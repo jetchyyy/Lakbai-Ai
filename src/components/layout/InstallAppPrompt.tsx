@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useRewards } from '../../lib/rewards';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, PlusSquare, Share, Smartphone, X } from 'lucide-react';
@@ -150,8 +151,9 @@ export const InstallAppPrompt: React.FC = () => {
 
   const [iosGuideOpen, setIosGuideOpen] = useState(false);
 
+  const { open: rewardsOpen } = useRewards();
   const hiddenForRoute = QUIET_ROUTES.some((r) => pathname.startsWith(r));
-  const showFloatingBanner = shouldShowBanner && !hiddenForRoute && !iosGuideOpen;
+  const showFloatingBanner = shouldShowBanner && !hiddenForRoute && !iosGuideOpen && !rewardsOpen;
 
   const handleAction = async () => {
     if (canNativeInstall) {

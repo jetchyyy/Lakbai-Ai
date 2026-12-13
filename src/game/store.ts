@@ -101,3 +101,12 @@ export function claimDailyCoinBonus(bonus: number, opts: { storage?: Storage | n
   commit(storage, { ...progress, coins: progress.coins + bonus, coinBonusDate: today });
   return bonus;
 }
+
+/** Credits a daily reward's coins once per server log id. Returns the coins added (0 if already credited). */
+export function grantRewardCoins(id: string, coins: number, opts: { storage?: Storage | null; today?: string } = {}): number {
+  const storage = opts.storage === undefined ? defaultStorage() : opts.storage;
+  const progress = readProgress({ storage, today: opts.today });
+  if (!id || progress.rewardIds.includes(id) || !Number.isFinite(coins) || coins < 0) return 0;
+  commit(storage, { ...progress, coins: progress.coins + Math.floor(coins), rewardIds: [...progress.rewardIds, id].slice(-40) });
+  return Math.floor(coins);
+}

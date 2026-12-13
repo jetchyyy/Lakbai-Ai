@@ -16,6 +16,8 @@ export interface GameProgress {
   coins: number;
   /** Local date the Pro daily coin bonus was last claimed. */
   coinBonusDate: string;
+  /** Recent daily-reward log ids already credited, so a reward never pays twice. */
+  rewardIds: string[];
   badges: string[];
   missionsDate: string;
   missions: Mission[];
@@ -33,6 +35,7 @@ export function defaultProgress(): GameProgress {
     xp: 0,
     coins: 0,
     coinBonusDate: '',
+    rewardIds: [],
     badges: [],
     missionsDate: '',
     missions: [],
@@ -60,6 +63,7 @@ export function loadProgress(storage: Pick<Storage, 'getItem'>): GameProgress {
   p.xp = num(raw.xp, 0);
   p.coins = Math.floor(num(raw.coins, 0));
   if (typeof raw.coinBonusDate === 'string') p.coinBonusDate = raw.coinBonusDate;
+  if (Array.isArray(raw.rewardIds)) p.rewardIds = raw.rewardIds.filter((r): r is string => typeof r === 'string').slice(-40);
   if (Array.isArray(raw.badges)) p.badges = raw.badges.filter((b): b is string => typeof b === 'string');
   if (typeof raw.missionsDate === 'string' && Array.isArray(raw.missions)) {
     const ms = raw.missions.filter(

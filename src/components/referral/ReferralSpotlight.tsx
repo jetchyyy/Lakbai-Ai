@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Gift, Trophy, Users, X } from 'lucide-react';
 import { Button } from '../common/Button';
+import { isRewardsOpen } from '../../lib/rewards';
 import { SPOTLIGHT_MIN_QUESTIONS, markSpotlightSeen, spotlightSeen, totalAnswered } from './promo';
 
 /**
@@ -17,6 +18,8 @@ export const ReferralSpotlight: React.FC = () => {
   useEffect(() => {
     if (pathname !== '/' || spotlightSeen() || totalAnswered() < SPOTLIGHT_MIN_QUESTIONS) return;
     const t = window.setTimeout(() => {
+      // the daily rewards popup goes first; try again on a later visit to Home
+      if (isRewardsOpen()) return;
       markSpotlightSeen();
       setOpen(true);
     }, 3000);

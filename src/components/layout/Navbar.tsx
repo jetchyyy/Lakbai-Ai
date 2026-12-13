@@ -6,6 +6,7 @@ import { APP_NAME } from '../../lib/brand';
 import { useSession, initialsOf } from '../../lib/auth';
 import { useTheme } from '../../hooks/useTheme';
 import { proDaysLeft } from '../../lib/referral';
+import { RewardsChip } from '../rewards/RewardsChip';
 
 interface NavbarProps {
 
@@ -32,6 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
 
       {/* Action Bars (Streak + Theme Toggle + User Info) */}
       <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
+        <RewardsChip />
+
         {streak > 0 && (
           <div className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 font-bold text-xs select-none">
             <Flame className="w-4 h-4 fill-current text-amber-500" />

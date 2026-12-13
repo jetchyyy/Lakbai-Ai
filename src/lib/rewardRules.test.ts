@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { checkinReward, manilaDate, msUntilManilaMidnight, WHEEL } from './rewards';
+import { checkinReward, manilaDate, msUntilManilaMidnight, WHEEL } from '../shared/rewards';
+import sql from '../../supabase/migrations/20261213000000_daily_rewards.sql?raw';
 
 describe('checkinReward', () => {
   it('pays 5 coins on normal days and more on milestones', () => {
@@ -21,7 +21,6 @@ describe('WHEEL', () => {
     expect(WHEEL.find((w) => w.id === 'c100')?.weight).toBe(5);
   });
   it('matches the cumulative thresholds in the SQL migration', () => {
-    const sql = readFileSync(new URL('../../supabase/migrations/20261213000000_daily_rewards.sql', import.meta.url), 'utf8');
     let total = 0;
     for (const w of WHEEL.slice(0, -1)) {
       total += w.weight;
@@ -39,5 +38,22 @@ describe('Manila day', () => {
   it('dates by Philippine time', () => {
     expect(manilaDate(Date.UTC(2026, 11, 13, 15, 59))).toBe('2026-12-13');
     expect(manilaDate(Date.UTC(2026, 11, 13, 16, 1))).toBe('2026-12-14');
+  });
+});
+
+describe('wheel landing', () => {
+  it('stops with the won slice under the top pointer', async () => {
+    const { rotationFor, SLICE_ANGLES } = await import('../components/rewards/LuckyWheel');
+    let from = 0;
+    for (const s of SLICE_ANGLES) {
+      for (const r of [0, 0.5, 0.999]) {
+        const rot = rotationFor(s.id, from, () => r);
+        expect(rot - from).toBeGreaterThanOrEqual(360 * 5);
+        const under = (((-rot) % 360) + 360) % 360; // wheel angle now at the pointer
+        expect(under).toBeGreaterThan(s.start);
+        expect(under).toBeLessThan(s.end);
+        from = rot;
+      }
+    }
   });
 });

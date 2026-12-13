@@ -313,6 +313,17 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
       return json({ ok: true, referralReward: reward ?? null });
     }
 
+    case 'GET /api/rewards':
+    case 'POST /api/rewards/claim':
+    case 'POST /api/rewards/spin': {
+      // Daily check-in calendar and lucky spin. The SQL functions decide the day, the result and any Pro grant.
+      await requireUser(sb);
+      const fn = path === '/api/rewards' ? 'daily_rewards_status' : path.endsWith('/claim') ? 'claim_daily_checkin' : 'spin_daily_wheel';
+      const { data, error } = await sb.rpc(fn);
+      if (error || !data) throw new HttpError(503, 'Daily rewards are not set up yet.');
+      return json(data);
+    }
+
     case 'GET /api/referrals': {
       await requireUser(sb);
       const { data, error } = await sb.rpc('my_referrals');

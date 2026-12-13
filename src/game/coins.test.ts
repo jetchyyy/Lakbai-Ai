@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { coinsForEvent, pickChoicesToRemove, removableChoices } from './coins';
-import { claimDailyCoinBonus, recordEvents, spendCoins } from './store';
+import { claimDailyCoinBonus, grantRewardCoins, recordEvents, spendCoins } from './store';
 import { loadProgress } from './progress';
 import type { GameEvent } from './missions';
 
@@ -105,5 +105,14 @@ describe('XP for every correct answer', () => {
   it('pays nothing when nothing was answered correctly', () => {
     const s = memStorage();
     expect(recordEvents([{ type: 'round_exit', game: 'match', answered: 0, correct: 0 }], { storage: s, today }).xpGained).toBe(0);
+  });
+});
+
+describe('daily reward coins', () => {
+  it('credits each reward id once', () => {
+    const s = memStorage({ 'cpa-game-progress': JSON.stringify({ coins: 3 }) });
+    expect(grantRewardCoins('42', 25, { storage: s, today })).toBe(25);
+    expect(grantRewardCoins('42', 25, { storage: s, today })).toBe(0);
+    expect(loadProgress(s).coins).toBe(28);
   });
 });
