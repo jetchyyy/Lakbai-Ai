@@ -1,23 +1,22 @@
 import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { STUDY_TIME_GOAL_MINUTES } from '../game/coins';
 import { liveStreak, todayActivity } from '../lib/activity';
 import { useNavigate } from 'react-router-dom';
 import {
   Flame,
   Target,
-  Trophy,
   Clock,
   ArrowRight,
-  TrendingUp,
   Bookmark,
   BookOpen,
   Award,
   AlertCircle,
-  HelpCircle
 } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { ReferralPromoCard } from '../components/referral/ReferralPromoCard';
 import { Card } from '../components/common/Card';
+import { AnimatedIcon } from '../components/common/AnimatedIcon';
 import { Ody } from '../components/common/Ody';
 import { MeanderField } from '../components/common/Greek';
 import { DEFAULT_DAILY_QUESTIONS, useProfile } from '../lib/profile';
@@ -27,7 +26,37 @@ import { SubjectCard } from '../components/cards/SubjectCard';
 import subjectsData from '../data/subjects.json';
 import { subjectsOf, useTrack } from '../lib/tracks';
 import { DAILY_CHALLENGE_COUNT, readDailyChallengeResult } from '../lib/dailyChallenge';
+import { DURATION, EASE, EASE_EXPO } from '../lib/motion';
+import { useMotionLevel } from '../hooks/useMotionLevel';
 import { Subject, UserStats, QuizSession, Mistake } from '../types';
+
+const HeroWords: React.FC<{ text: string; delay?: number; reduced?: boolean }> = ({
+  text,
+  delay = 0.06,
+  reduced = false,
+}) => {
+  if (reduced) return <>{text}</>;
+  const words = text.split(' ');
+  return (
+    <>
+      {words.map((word, i) => (
+        <React.Fragment key={`${word}-${i}`}>
+          <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+            <motion.span
+              className="inline-block"
+              initial={{ y: '105%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.55, delay: delay + i * 0.045, ease: EASE_EXPO }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? ' ' : null}
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
 
 export const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -36,6 +65,9 @@ export const Home: React.FC = () => {
   const trackSubjects = subjectsOf(track);
   const dailyGoal = profile?.dailyQuestions ?? DEFAULT_DAILY_QUESTIONS;
   const dailyResult = readDailyChallengeResult(track.id);
+  const [motionLevel] = useMotionLevel();
+  const osReduce = useReducedMotion();
+  const reduceMotion = Boolean(osReduce) || motionLevel === 'off';
   const [stats, setStats] = useState<UserStats>({
     streak: 0,
     lastActiveDate: null,
@@ -91,61 +123,123 @@ export const Home: React.FC = () => {
   const accuracy = stats.totalQuestionsAttempted > 0
     ? Math.round((stats.totalCorrectQuestions / stats.totalQuestionsAttempted) * 100)
     : 0;
+  const streak = liveStreak(stats);
 
   // Find recently studied subject code
   const recentSubjectCode = history.length > 0 ? history[0].subjectId : null;
   const recentSubject = subjectsData.find(s => s.code === recentSubjectCode) as Subject | undefined;
 
+  const mobileHeading = dailyResult
+    ? `Challenge Complete · ${dailyResult.score}/${dailyResult.total}`
+    : "Today's Daily Challenge";
+  const desktopHeading = dailyResult
+    ? `Daily Challenge Complete · ${dailyResult.score}/${dailyResult.total}`
+    : `Today's ${track.short} Daily Challenge`;
+
   return (
     <PageWrapper>
       {/* Daily Challenge Banner */}
-      <div className="relative overflow-hidden bg-navy rounded-3xl p-6 md:p-10 text-warm-white mb-8 ring-1 ring-slate-800 flex items-center gap-8">
+      <div className="relative overflow-hidden bg-navy rounded-3xl p-5 md:p-10 text-warm-white mb-8 ring-1 ring-slate-800 flex items-center gap-8">
         <MeanderField className="text-white/[0.045]" />
-        <div className="relative z-10 max-w-2xl text-left">
-          <Ody expression={dailyResult ? 'celebrate' : 'happy'} size={88} panel className="flex w-fit md:hidden mb-4" />
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-orange-300 text-[11px] font-bold uppercase tracking-wider mb-3">
-            <Flame className="w-3.5 h-3.5" />
-            <span>Daily Challenge &middot; {track.short}</span>
+
+        {/* Mobile Ody badge (64px on warm-white panel, top-right) */}
+        <Ody
+          expression={dailyResult ? 'celebrate' : 'happy'}
+          size={64}
+          panel
+          animated
+          hopOnMount={Boolean(dailyResult)}
+          className="absolute top-5 right-5 z-20 md:hidden"
+        />
+
+        <div className="relative z-10 w-full min-w-0 md:flex-1 max-w-2xl text-left">
+          <div className="pr-24 min-h-[84px] md:pr-0 md:min-h-0">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION.base, ease: EASE }}
+              className="inline-flex items-center gap-1.5 px-2.5 md:px-3 py-1 rounded-full bg-white/10 text-orange-300 text-[10.5px] md:text-[11px] font-bold uppercase tracking-wider mb-3 max-w-full"
+            >
+              <AnimatedIcon icon={Flame} preset="flame" idle iconClassName="w-3.5 h-3.5" />
+              <span>Daily Challenge &middot; {track.short}</span>
+            </motion.div>
+            <h2 className="font-display font-bold text-2xl md:text-4xl tracking-tight leading-tight mb-2">
+              <span className="md:hidden">
+                <HeroWords text={mobileHeading} reduced={reduceMotion} />
+              </span>
+              <span className="hidden md:inline">
+                <HeroWords text={desktopHeading} reduced={reduceMotion} />
+              </span>
+            </h2>
           </div>
-          <h2 className="font-display font-bold text-3xl md:text-4xl tracking-tight leading-tight mb-2">
-            {dailyResult
-              ? `Daily Challenge Complete · ${dailyResult.score}/${dailyResult.total}`
-              : `Today's ${track.short} Daily Challenge`}
-          </h2>
-          <p className="text-xs md:text-sm text-mist font-medium leading-relaxed mb-6">
-            {dailyResult
-              ? `You finished today's ${DAILY_CHALLENGE_COUNT}-question ${track.short} set. Retake it to sharpen your score or jump into Play & Review.`
-              : `${DAILY_CHALLENGE_COUNT} fresh ${track.short} questions picked for today — keep your streak alive, spot weak areas, and earn bonus XP.`}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button variant="accent" onClick={() => navigate('/quiz?daily=1')}>
+
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: DURATION.slow, delay: 0.22, ease: EASE }}
+            className="text-xs md:text-sm text-mist font-medium leading-relaxed mb-5 md:mb-6"
+          >
+            <span className="md:hidden">
+              {dailyResult
+                ? `Today's ${DAILY_CHALLENGE_COUNT}-question set done · retake or play`
+                : `${DAILY_CHALLENGE_COUNT} fresh questions · keep your streak alive`}
+            </span>
+            <span className="hidden md:inline">
+              {dailyResult
+                ? `You finished today's ${DAILY_CHALLENGE_COUNT}-question ${track.short} set. Retake it to sharpen your score or jump into Play & Review.`
+                : `${DAILY_CHALLENGE_COUNT} fresh ${track.short} questions picked for today — keep your streak alive, spot weak areas, and earn bonus XP.`}
+            </span>
+          </motion.p>
+
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: DURATION.slow, delay: 0.3, ease: EASE }}
+            className="flex flex-col md:flex-row md:flex-wrap gap-2.5 md:gap-3"
+          >
+            <Button
+              variant="accent"
+              shine
+              onClick={() => navigate('/quiz?daily=1')}
+              className="w-full md:w-auto"
+            >
               {dailyResult ? 'Retake Daily Challenge' : 'Start Daily Challenge'}
-              <ArrowRight className="w-4 h-4 ml-2" />
+              <AnimatedIcon icon={ArrowRight} preset="nudge" idle iconClassName="w-4 h-4" className="ml-2" />
             </Button>
             <Button
               variant="ghost"
               onClick={() => navigate('/play')}
-              className="text-warm-white hover:bg-white/10 dark:text-warm-white"
+              className="w-full md:w-auto border border-white/20 md:border-transparent text-warm-white hover:bg-white/10 dark:text-warm-white dark:hover:bg-white/10"
             >
               Play &amp; Review
             </Button>
-          </div>
+          </motion.div>
         </div>
-        
-        {/* Ody welcomes the user (on a warm-white panel because the hero is navy) */}
-        <Ody expression={dailyResult ? 'celebrate' : 'happy'} size={150} panel className="relative hidden md:inline-flex shrink-0 ml-auto" />
+
+        {/* Ody welcomes the user on desktop (on a warm-white panel because the hero is navy) */}
+        <Ody
+          expression={dailyResult ? 'celebrate' : 'happy'}
+          size={150}
+          panel
+          animated
+          hopOnMount={Boolean(dailyResult)}
+          className="relative hidden md:inline-flex shrink-0 ml-auto"
+        />
       </div>
 
       {/* Main Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <StatisticsCard
+          index={0}
           title="Daily Streak"
-          value={`${liveStreak(stats)} ${liveStreak(stats) === 1 ? 'Day' : 'Days'}`}
+          value={`${streak} ${streak === 1 ? 'Day' : 'Days'}`}
           iconName="Flame"
+          idle={streak > 0}
           iconColorClass="text-orange-500"
           bgColorClass="bg-orange-50 dark:bg-orange-950/20"
         />
         <StatisticsCard
+          index={1}
           title="Questions Solved"
           value={stats.totalQuestionsAttempted}
           iconName="Trophy"
@@ -153,6 +247,7 @@ export const Home: React.FC = () => {
           bgColorClass="bg-blue-50 dark:bg-blue-950/20"
         />
         <StatisticsCard
+          index={2}
           title="Average Accuracy"
           value={`${accuracy}%`}
           iconName="TrendingUp"
@@ -160,6 +255,7 @@ export const Home: React.FC = () => {
           bgColorClass="bg-teal-50 dark:bg-teal-950/20"
         />
         <StatisticsCard
+          index={3}
           title="Mistakes Pool"
           value={mistakesCount}
           iconName="AlertCircle"
