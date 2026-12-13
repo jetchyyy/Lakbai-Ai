@@ -70,9 +70,11 @@ import { PROMO_HASH_RE } from './shared/billing';
 import { STUDENT_CODE_HASH_RE } from './shared/emails';
 import { isStandaloneMode } from './lib/pwaInstall';
 import { AuthProvider } from './components/auth/AuthProvider';
+import { MotionProvider } from './components/common/MotionProvider';
 import { FullScreenLoader, InlineLoader } from './components/common/Loader';
 
 export const App: React.FC = () => (
+  <MotionProvider>
   <AuthProvider>
     <Router>
       <Suspense fallback={<Splash />}>
@@ -94,6 +96,7 @@ export const App: React.FC = () => (
       </Suspense>
     </Router>
   </AuthProvider>
+  </MotionProvider>
 );
 
 const RETURN_KEY = 'ceepa-return-to';
