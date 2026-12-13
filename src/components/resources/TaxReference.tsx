@@ -3,6 +3,9 @@ import { Card } from '../common/Card';
 import { TAX_RATES, TAX_RATES_AS_OF } from '../../data/resources/taxRates';
 import { TAX_REMEDY_DATES, TAX_REMEDY_FLOWS } from '../../data/resources/taxRemedies';
 import { BIR_FORMS, BIR_FORMS_AS_OF } from '../../data/resources/birForms';
+import { BIR_GUIDES } from '../../data/resources/birGuides';
+import { BirGuideSheet } from './BirGuideSheet';
+import { BookOpenCheck } from 'lucide-react';
 import { FlowCharts } from './FlowChart';
 import { Basis, ItemTitle, Reference } from './Reference';
 import { SubTabs } from './SubTabs';
@@ -71,7 +74,31 @@ const Dates: React.FC = () => (
   </Card>
 );
 
-const Forms: React.FC = () => (
+const Forms: React.FC = () => {
+  const [open, setOpen] = useState<{ form: string; name: string } | null>(null);
+  return (
+  <>
+  {Object.keys(BIR_GUIDES).length > 0 && (
+    <Card className="p-4 mb-4">
+      <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">Filled-out examples</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">A short explanation and a sample return, line by line. Tap a form to open it.</p>
+      <div className="flex flex-wrap gap-2 mt-3">
+        {BIR_FORMS.flatMap((g) => g.forms)
+          .filter((f) => BIR_GUIDES[f.form])
+          .map((f) => (
+            <button
+              key={f.form}
+              type="button"
+              onClick={() => setOpen({ form: f.form, name: f.name })}
+              title={f.name}
+              className="rounded-lg border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/30 px-2.5 py-1 text-xs font-bold text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-950/60"
+            >
+              {f.form}
+            </button>
+          ))}
+      </div>
+    </Card>
+  )}
   <Reference
     groups={BIR_FORMS.map((g) => ({ id: g.id, title: g.title, items: g.forms }))}
     text={(f) => [f.form, f.name, f.who, f.deadline, f.platform, f.where, f.note]}
@@ -91,10 +118,22 @@ const Forms: React.FC = () => (
         </dl>
         {f.note && <p className="text-slate-700 dark:text-slate-200">{f.note}</p>}
         <Basis>{f.basis}</Basis>
+        {BIR_GUIDES[f.form] && (
+          <button
+            type="button"
+            onClick={() => setOpen({ form: f.form, name: f.name })}
+            className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-3.5 py-2"
+          >
+            <BookOpenCheck className="w-4 h-4" /> Example: how to fill it out
+          </button>
+        )}
       </>
     )}
   />
-);
+  <BirGuideSheet guide={open ? BIR_GUIDES[open.form] ?? null : null} name={open?.name} onClose={() => setOpen(null)} />
+  </>
+  );
+};
 
 export const TaxReference: React.FC = () => (
   <SubTabs tabs={[{ id: 'rates', label: 'Tax rates', content: <Rates /> }, { id: 'remedies', label: 'Remedies flow charts', content: <FlowCharts flows={TAX_REMEDY_FLOWS} /> }, { id: 'dates', label: 'Dates to memorise', content: <Dates /> }, { id: 'forms', label: 'BIR forms', content: <Forms /> }]} />
