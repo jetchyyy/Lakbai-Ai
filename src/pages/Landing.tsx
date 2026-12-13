@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Trophy, Dices, Layers, ListChecks, Moon, PenLine, Puzzle, Quote, Sun, Timer, Zap } from 'lucide-react';
+import { ArrowRight, BookOpen, Trophy, Dices, Gamepad2, Layers, ListChecks, Moon, PenLine, Puzzle, Quote, Sun, Timer, Zap } from 'lucide-react';
 import { BrandMark } from '../components/common/BrandMark';
 import { CeepaMark } from '../components/common/CeepaMark';
 import { Ody } from '../components/common/Ody';
@@ -21,6 +21,16 @@ import { PricingSection } from '../components/landing/PricingSection';
 import { CompareSection } from '../components/landing/CompareSection';
 import { PartnerInquirySection } from '../components/plans/PartnerInquirySection';
 import { GreekKey, Laurel, MeanderField } from '../components/common/Greek';
+import { IPhone } from '../components/landing/IPhone';
+import { PhoneHome } from '../components/landing/PhoneHome';
+
+/** Inline highlight in the hero copy: soft orange pill with an icon. */
+const HeroChip: React.FC<{ icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }> = ({ icon: Icon, children }) => (
+  <span className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 px-3 py-0.5 leading-normal font-medium">
+    <Icon className="w-[0.9em] h-[0.9em]" />
+    {children}
+  </span>
+);
 
 const GAME_ICONS = [Zap, Layers, Puzzle, Timer, PenLine, Dices];
 
@@ -72,7 +82,14 @@ export const Landing: React.FC = () => {
   const { scrollYProgress: heroOut } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroY = useTransform(heroOut, [0, 1], [0, -80]);
   const heroFade = useTransform(heroOut, [0, 0.9], [1, 0.25]);
-  const odyY = useTransform(heroOut, [0, 1], [0, 60]);
+  // Phone size: smaller on phones, larger from tablet up.
+  const [phoneW, setPhoneW] = useState(() => (typeof window !== 'undefined' && window.innerWidth >= 768 ? 330 : 290));
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const on = () => setPhoneW(mq.matches ? 330 : 290);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -130,84 +147,95 @@ export const Landing: React.FC = () => {
         </motion.header>
 
         <main>
-          {/* Hero */}
-          <section ref={heroRef} className="max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-14 pb-10">
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.8, ease: EASE_EXPO }}
-              className="relative overflow-hidden bg-navy rounded-3xl px-6 py-10 md:p-14 text-warm-white ring-1 ring-slate-800"
-            >
-              <MeanderField className="text-white/[0.045]" />
-              <motion.div style={reduce ? undefined : { y: heroY, opacity: heroFade }} className="relative grid md:grid-cols-[1fr_auto] gap-10 items-center">
-                <div className="max-w-2xl">
-                  <h1 className="font-display font-bold text-4xl md:text-6xl tracking-tight leading-[1.05] mb-5">
-                    <WordRise text="Review for the CPALE like a game." delay={0.2} />
-                  </h1>
-                  <motion.p
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.55, ease: EASE_EXPO }}
-                    className="text-base md:text-lg text-mist leading-relaxed mb-8 max-w-xl"
-                  >
-                    Questions, flashcards and games for all six subjects.
-                  </motion.p>
-                  <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.68, ease: EASE_EXPO }}
-                    className="flex flex-wrap gap-3"
-                  >
-                    <Link
-                      to="/signup"
-                      className="group inline-flex items-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition"
-                    >
-                      Start free
-                      <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" />
-                    </Link>
-                    <a
-                      href="#try"
-                      className="inline-flex items-center h-12 px-5 rounded-xl text-warm-white font-semibold hover:bg-white/10 active:scale-[0.97] transition"
-                    >
-                      Try a question
-                    </a>
-                  </motion.div>
-                </div>
+          {/* Hero: the app on an iPhone, headline with highlight chips */}
+          <section ref={heroRef} className="relative max-w-6xl mx-auto px-4 md:px-6 pt-6 md:pt-14 pb-10">
+            <div className="grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-center">
+              {/* Phone (first on mobile, right column on desktop) */}
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 0.1, ease: EASE_EXPO }}
+                className="relative order-first md:order-last flex justify-center [perspective:1600px]"
+              >
+                {/* Soft brand glow behind the phone */}
+                <div aria-hidden className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] md:w-[460px] md:h-[460px] rounded-full bg-blue-500/20 dark:bg-blue-500/15 blur-3xl" />
                 <motion.div
-                  style={reduce ? undefined : { y: odyY }}
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8, delay: 0.4, ease: EASE_EXPO }}
-                  className="hidden md:block shrink-0"
+                  animate={reduce ? undefined : { y: [0, -10, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="relative [mask-image:linear-gradient(to_bottom,black_62%,transparent_92%)] md:[mask-image:none]"
                 >
-                  {/* Gentle idle float; Ody is never tilted (mascot guidelines). */}
-                  <motion.div animate={reduce ? undefined : { y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
-                    <Ody expression="happy" size={190} panel className="inline-flex" />
-                  </motion.div>
+                  <div className="md:[transform:rotateY(-14deg)_rotateX(5deg)_rotateZ(1deg)] transition-transform duration-700">
+                    <IPhone width={phoneW}>
+                      <PhoneHome />
+                    </IPhone>
+                  </div>
                 </motion.div>
               </motion.div>
 
-              {/* Greek key divider, drawn on load */}
-              <GreekKey trigger="mount" delay={0.6} height={16} className="relative mt-10 text-blue-500/70" />
-
-              {/* Counts */}
-              <dl className="relative mt-6 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden bg-white/10">
-                {STATS.map((s, i) => (
-                  <motion.div
-                    key={s.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.8 + i * 0.08, ease: EASE_EXPO }}
-                    className="bg-navy px-5 py-5"
+              {/* Copy */}
+              <motion.div style={reduce ? undefined : { y: heroY, opacity: heroFade }} className="relative -mt-8 md:mt-0 text-center md:text-left">
+                <h1 className="font-display font-bold text-[2.6rem] leading-[1.08] md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
+                  <WordRise text="Review for the" delay={0.2} />{' '}
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.6, delay: 0.45, ease: EASE_EXPO }}
+                    className="inline-block align-middle -mt-[0.12em] rounded-full bg-slate-900 text-warm-white dark:bg-blue-500 dark:text-slate-900 px-[0.42em] py-[0.08em] text-[0.82em]"
                   >
-                    <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-300 font-semibold">{s.label}</dt>
-                    <dd className="font-display font-bold text-3xl md:text-4xl text-warm-white mt-1 tabular-nums">
-                      <CountUp to={s.value} />
-                    </dd>
-                  </motion.div>
-                ))}
-              </dl>
-            </motion.div>
+                    CPALE
+                  </motion.span>{' '}
+                  <WordRise text="like a game." delay={0.5} />
+                </h1>
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.65, ease: EASE_EXPO }}
+                  className="mt-5 text-lg md:text-xl text-slate-500 dark:text-slate-300 leading-[1.9] max-w-xl mx-auto md:mx-0"
+                >
+                  Answer <HeroChip icon={ListChecks}>board-style questions</HeroChip>, flip{' '}
+                  <HeroChip icon={Layers}>flashcards</HeroChip> that stick, and level up in{' '}
+                  <HeroChip icon={Gamepad2}>study games</HeroChip>. All six subjects, free to start.
+                </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.78, ease: EASE_EXPO }}
+                  className="mt-7 flex flex-wrap justify-center md:justify-start gap-3"
+                >
+                  <Link
+                    to="/signup"
+                    className="group inline-flex items-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition"
+                  >
+                    Start free
+                    <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                  <a
+                    href="#try"
+                    className="inline-flex items-center h-12 px-5 rounded-xl text-slate-800 dark:text-warm-white font-semibold ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-[0.97] transition"
+                  >
+                    Try a question
+                  </a>
+                </motion.div>
+              </motion.div>
+            </div>
+
+            {/* Counts */}
+            <dl className="relative mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {STATS.map((s, i) => (
+                <motion.div
+                  key={s.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.9 + i * 0.08, ease: EASE_EXPO }}
+                  className="rounded-2xl bg-white dark:bg-slate-900 ring-1 ring-slate-100 dark:ring-slate-800 px-5 py-5"
+                >
+                  <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 font-semibold">{s.label}</dt>
+                  <dd className="font-display font-bold text-3xl md:text-4xl text-slate-900 dark:text-slate-50 mt-1 tabular-nums">
+                    <CountUp to={s.value} />
+                  </dd>
+                </motion.div>
+              ))}
+            </dl>
           </section>
 
           {/* Topics marquee */}
