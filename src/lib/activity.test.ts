@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { recordStudyActivity, logMistake, currentStreak, liveStreak } from './activity';
+import { recordStudyActivity, logMistake, currentStreak, liveStreak, todayActivity } from './activity';
 
 function memStorage(): Storage {
   const m = new Map<string, string>();
@@ -61,5 +61,15 @@ describe('liveStreak', () => {
   it('shows 0 with no study yet', () => {
     expect(liveStreak(null)).toBe(0);
     expect(liveStreak({ streak: 0, lastActiveDate: null })).toBe(0);
+  });
+});
+
+describe('todayActivity', () => {
+  it('counts only today, so the daily goals reset each day', () => {
+    const s = memStorage();
+    recordStudyActivity({ questionsAnswered: 35, correct: 20, seconds: 1800 }, '2026-12-12', s);
+    expect(todayActivity(s, '2026-12-13')).toEqual({ minutes: 0, questionsSolved: 0 });
+    recordStudyActivity({ questionsAnswered: 4, correct: 3, seconds: 300 }, '2026-12-13', s);
+    expect(todayActivity(s, '2026-12-13')).toEqual({ minutes: 5, questionsSolved: 4 });
   });
 });

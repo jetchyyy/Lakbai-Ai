@@ -107,3 +107,14 @@ export function liveStreak(stats: { streak?: number; lastActiveDate?: string | n
   const gap = daysBetween(stats.lastActiveDate, today);
   return gap === 0 || gap === 1 ? stats.streak : 0;
 }
+
+/** Minutes studied and questions solved on `today` (zeros if nothing yet), for the daily goals. */
+export function todayActivity(
+  storage: Storage | null = defaultStorage(),
+  today: string = dateKey(),
+): { minutes: number; questionsSolved: number } {
+  if (!storage) return { minutes: 0, questionsSolved: 0 };
+  const list = readJson<unknown>(storage, ACTIVITY_KEY, []);
+  const entry = Array.isArray(list) ? (list as { date?: string; minutes?: number; questionsSolved?: number }[]).find((x) => x?.date === today) : undefined;
+  return { minutes: Number(entry?.minutes) || 0, questionsSolved: Number(entry?.questionsSolved) || 0 };
+}

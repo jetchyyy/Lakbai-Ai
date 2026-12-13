@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { liveStreak } from '../lib/activity';
+import { liveStreak, todayActivity } from '../lib/activity';
 import { useNavigate } from 'react-router-dom';
 import {
   Flame,
@@ -43,6 +43,8 @@ export const Home: React.FC = () => {
     totalCorrectQuestions: 0,
   });
   
+  // Daily goals count today only; the totals above are all-time.
+  const [today, setToday] = useState({ minutes: 0, questionsSolved: 0 });
   const [history, setHistory] = useState<QuizSession[]>([]);
   const [mistakesCount, setMistakesCount] = useState(0);
   const [bookmarksCount, setBookmarksCount] = useState(0);
@@ -63,6 +65,7 @@ export const Home: React.FC = () => {
     try {
       const storedStats = localStorage.getItem('cpa-user-stats');
       if (storedStats) setStats(JSON.parse(storedStats));
+      setToday(todayActivity());
 
       const storedHistory = localStorage.getItem('cpa-quiz-history');
       if (storedHistory) setHistory(JSON.parse(storedHistory));
@@ -191,11 +194,11 @@ export const Home: React.FC = () => {
                 <div className="flex justify-between items-baseline mb-2">
                   <span className="text-xs font-bold text-slate-400 uppercase">Study Time</span>
                   <span className="text-sm font-extrabold text-slate-700 dark:text-slate-200">
-                    {stats.totalStudyTime} mins
+                    {today.minutes} mins
                   </span>
                 </div>
                 <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-blue-600 rounded-full" style={{ width: `${Math.min((stats.totalStudyTime / 60) * 100, 100)}%` }} />
+                  <div className="h-full bg-blue-600 rounded-full" style={{ width: `${Math.min((today.minutes / 60) * 100, 100)}%` }} />
                 </div>
                 <span className="text-[10px] text-slate-400 font-semibold mt-2 block">Daily Goal: 60 mins</span>
               </div>
@@ -204,11 +207,11 @@ export const Home: React.FC = () => {
                 <div className="flex justify-between items-baseline mb-2">
                   <span className="text-xs font-bold text-slate-400 uppercase">Questions Solved</span>
                   <span className="text-sm font-extrabold text-slate-700 dark:text-slate-200">
-                    {stats.totalQuestionsAttempted} / {dailyGoal}
+                    {today.questionsSolved} / {dailyGoal}
                   </span>
                 </div>
                 <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-teal-500 rounded-full" style={{ width: `${Math.min((stats.totalQuestionsAttempted / dailyGoal) * 100, 100)}%` }} />
+                  <div className="h-full bg-teal-500 rounded-full" style={{ width: `${Math.min((today.questionsSolved / dailyGoal) * 100, 100)}%` }} />
                 </div>
                 <span className="text-[10px] text-slate-400 font-semibold mt-2 block">Daily Goal: {dailyGoal} Qs</span>
               </div>
