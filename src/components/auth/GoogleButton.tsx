@@ -1,12 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { api } from '../../lib/api';
+import { authProviders } from '../../lib/authProviders';
 
-/** Asked once per page load: is Google sign-in switched on in Supabase? */
-let googleCheck: Promise<boolean> | null = null;
-const isGoogleEnabled = () =>
-  (googleCheck ??= api<{ google: boolean }>('/api/auth/providers')
-    .then((r) => r.google)
-    .catch(() => false));
+/** Is Google sign-in switched on in Supabase? */
+const isGoogleEnabled = () => authProviders().then((p) => p.google);
 
 /**
  * "Continue with Google" plus the "or use email" divider. Renders nothing until

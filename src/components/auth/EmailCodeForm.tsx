@@ -4,6 +4,9 @@ import { inputClass } from './styles';
 import { api } from '../../lib/api';
 import { authErrorText } from '../../lib/auth';
 import { cn } from '../../lib/utils';
+import { ApiError } from '../../lib/api';
+import { GoogleSignIn } from './GoogleButton';
+import { BOT_CHECK_FAILED, BOT_CHECK_WAIT, EMAIL_COOLDOWN_S, TurnstileNote, useCooldown, useTurnstile } from './useTurnstile';
 
 /**
  * Enter the code from a confirm or login email. The email also has a link, but on a phone
@@ -14,6 +17,11 @@ export const EmailCodeForm: React.FC<{ email: string; onVerified: () => Promise<
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // Email is down or out of quota: offer Google instead.
+  const [emailDown, setEmailDown] = useState(false);
+  const ts = useTurnstile();
+  // a code was just sent when this form appears
+  const cooldown = useCooldown(EMAIL_COOLDOWN_S, true);
 
   const run = async (work: () => Promise<void>) => {
     setBusy(true);
@@ -37,12 +45,22 @@ export const EmailCodeForm: React.FC<{ email: string; onVerified: () => Promise<
     });
   };
 
-  const resend = () =>
-    run(async () => {
-      await api('/api/auth/code', { body: { email } });
+  const resend = () => {
+    if (!ts.ready) return setError(ts.failed ? BOT_CHECK_FAILED : BOT_CHECK_WAIT);
+    return run(async () => {
+      try {
+        await api('/api/auth/code', { body: { email, turnstile: ts.token } });
+      } catch (err) {
+        if (err instanceof ApiError && err.status >= 500) setEmailDown(true);
+        throw err;
+      } finally {
+        ts.reset();
+      }
       setCode('');
       setNotice('New code sent.');
+      cooldown.start();
     });
+  };
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4 text-left">
@@ -67,10 +85,17 @@ export const EmailCodeForm: React.FC<{ email: string; onVerified: () => Promise<
       </Button>
       <p className="text-center text-sm text-slate-500 dark:text-slate-400">
         Nothing yet? Check spam, or{' '}
-        <button type="button" onClick={resend} disabled={busy} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-          send a new code
-        </button>
+        {cooldown.left > 0 ? (
+          <span className="font-semibold tabular-nums">send a new code in 0:{String(cooldown.left).padStart(2, '0')}</span>
+        ) : (
+          <button type="button" onClick={resend} disabled={busy} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+            send a new code
+          </button>
+        )}
       </p>
+      {ts.widget}
+      <TurnstileNote ts={ts} />
+      {emailDown && <GoogleSignIn below />}
     </form>
   );
 };

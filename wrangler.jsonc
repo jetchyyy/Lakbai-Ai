@@ -22,6 +22,11 @@
     // Only /api reaches the Worker code; everything else is served straight from the assets.
     "run_worker_first": ["/api/*"]
   },
+  // Most account emails (login code, sign-up, reset) the app sends per day. Resend Free = 100/day.
+  // Turnstile keys are secrets: `npx wrangler secret put TURNSTILE_SITE_KEY` and TURNSTILE_SECRET.
+  "vars": { "EMAIL_DAILY_CAP": "90" },
+  // Don't delete plain-text variables set in the dashboard (e.g. MAIL_FROM) on deploy.
+  "keep_vars": true,
   // 10 auth attempts per minute per visitor per endpoint.
   "ratelimits": [
     { "name": "AUTH_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }

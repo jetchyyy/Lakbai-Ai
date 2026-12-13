@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { BOT_CHECK_FAILED, BOT_CHECK_WAIT, TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -95,6 +96,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
   const completing = mode === 'complete';
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const ts = useTurnstile();
   /** True once sign-up succeeds, so the "signed in" redirect doesn't skip the done screen. */
   const [created, setCreated] = useState(false);
   /** The account exists but its email isn't confirmed yet. */
@@ -204,12 +206,13 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     if (!agreed) return setError('Please tick the box to agree to the Terms and Privacy Policy.');
     const code = refCode.trim();
     if (code && !REF_CODE_RE.test(code)) return setError('That referral code doesn’t look right. Check it or leave it blank.');
+    if (!ts.ready) return setError(ts.failed ? BOT_CHECK_FAILED : BOT_CHECK_WAIT);
 
     setBusy(true);
     try {
       await api('/api/auth/signup', {
-        body: { email: addr, profile: toApiProfile(buildProfile(), name.trim()), acceptTerms: true, referralCode: code ? normalizeRefCode(code) : undefined },
-      });
+        body: { email: addr, profile: toApiProfile(buildProfile(), name.trim()), acceptTerms: true, referralCode: code ? normalizeRefCode(code) : undefined, turnstile: ts.token },
+      }).finally(ts.reset);
       clearRefCode(); // the server linked it at sign-up
       setCreated(true);
       setNeedsConfirm(true);
@@ -420,6 +423,8 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                     />
                   </label>
                   {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+                  {ts.widget}
+                  <TurnstileNote ts={ts} />
                   <Button type="submit" variant="accent" size="lg" fullWidth disabled={busy}>
                     {busy ? 'Sending…' : 'Continue with email'}
                   </Button>

@@ -4,6 +4,7 @@ import { MailCheck } from 'lucide-react';
 import { AuthShell } from '../components/auth/AuthShell';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
 import { Button } from '../components/common/Button';
+import { BOT_CHECK_FAILED, BOT_CHECK_WAIT, TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
 import { authErrorText } from '../lib/auth';
 import { api } from '../lib/api';
 
@@ -12,14 +13,16 @@ export const ForgotPassword: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const ts = useTurnstile();
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const addr = email.trim();
     if (!EMAIL_RE.test(addr)) return setError('Enter a valid email address.');
+    if (!ts.ready) return setError(ts.failed ? BOT_CHECK_FAILED : BOT_CHECK_WAIT);
     setBusy(true);
     try {
-      await api('/api/auth/forgot', { body: { email: addr } });
+      await api('/api/auth/forgot', { body: { email: addr, turnstile: ts.token } }).finally(ts.reset);
       setSent(true); // shown whether or not the email has an account, so accounts can't be probed
     } catch (err) {
       setError(authErrorText(err));
@@ -61,6 +64,8 @@ export const ForgotPassword: React.FC = () => {
                   />
                 </label>
                 {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+                {ts.widget}
+                <TurnstileNote ts={ts} />
                 <Button type="submit" variant="accent" size="lg" fullWidth disabled={busy}>
                   {busy ? 'Sending…' : 'Send reset link'}
                 </Button>

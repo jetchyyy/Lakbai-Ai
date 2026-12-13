@@ -5,6 +5,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { AuthShell } from '../components/auth/AuthShell';
 import { EmailCodeForm } from '../components/auth/EmailCodeForm';
+import { BOT_CHECK_FAILED, BOT_CHECK_WAIT, TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
 import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
 import { authErrorText, friendlyAuthError, useSession } from '../lib/auth';
@@ -25,6 +26,7 @@ export const Login: React.FC = () => {
   // New accounts have no password, so a code is the default; older accounts can still use theirs.
   const [usePassword, setUsePassword] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const ts = useTurnstile();
 
   if (status === 'ready' || status === 'syncing') return <Navigate to="/" replace />;
 
@@ -33,10 +35,15 @@ export const Login: React.FC = () => {
     const addr = email.trim();
     if (!EMAIL_RE.test(addr)) return setError('Enter a valid email address.');
     if (usePassword && !password) return setError('Enter your password.');
+    if (!usePassword && !ts.ready) return setError(ts.failed ? BOT_CHECK_FAILED : BOT_CHECK_WAIT);
     setBusy(true);
     try {
       if (!usePassword) {
-        await api('/api/auth/code', { body: { email: addr } });
+        try {
+          await api('/api/auth/code', { body: { email: addr, turnstile: ts.token } });
+        } finally {
+          ts.reset(); // tokens are single-use
+        }
         setSentTo(addr);
         return;
       }
@@ -125,6 +132,8 @@ export const Login: React.FC = () => {
 
             {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
+            {!usePassword && ts.widget}
+            {!usePassword && <TurnstileNote ts={ts} />}
             <Button type="submit" variant="accent" size="lg" fullWidth disabled={busy}>
               {usePassword ? (busy ? 'Logging in…' : 'Log in') : busy ? 'Sending…' : 'Email me a login code'}
             </Button>

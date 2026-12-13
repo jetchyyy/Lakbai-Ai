@@ -75,6 +75,11 @@ interface Env extends RoomsEnv, HitpayEnv {
   VAPID_JWK?: string;
   /** Cloudflare rate limiting binding (see wrangler.jsonc). */
   AUTH_LIMITER?: RateLimit;
+  /** Cloudflare Turnstile keys: the bot check on sign-up, login-code and reset emails. Off when unset. */
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET?: string;
+  /** Most account emails the whole app sends per day (keep under the Resend plan). 0 or unset = no cap. */
+  EMAIL_DAILY_CAP?: string;
 }
 
 const MAX_BODY = 2_000_000;
@@ -189,8 +194,9 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'POST /api/auth/signup': {
       // No password: the account opens once the email is confirmed. Later logins use an emailed code or Google.
-      const b = await body<{ email: string; profile: Partial<ApiProfile>; acceptTerms: boolean; referralCode?: string }>(request);
+      const b = await body<{ email: string; profile: Partial<ApiProfile>; acceptTerms: boolean; referralCode?: string; turnstile?: string }>(request);
       if (b.acceptTerms !== true) throw new HttpError(400, 'Please agree to the Terms and Privacy Policy.');
+      await verifyHuman(request, env, b.turnstile);
       const p = cleanProfile(b.profile ?? {});
       // The database trigger turns this metadata into the profile row.
       await sendAccountEmail(env, url.origin, 'signup', b.email, {
@@ -209,7 +215,8 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
     }
 
     case 'POST /api/auth/code': {
-      const { email } = await body<{ email: string }>(request);
+      const { email, turnstile } = await body<{ email: string; turnstile?: string }>(request);
+      await verifyHuman(request, env, turnstile);
       await sendAccountEmail(env, url.origin, 'login', email);
       return json({ ok: true }); // same answer either way, so accounts can't be probed
     }
@@ -219,7 +226,8 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
       return json({ ok: true });
 
     case 'POST /api/auth/forgot': {
-      const { email } = await body<{ email: string }>(request);
+      const { email, turnstile } = await body<{ email: string; turnstile?: string }>(request);
+      await verifyHuman(request, env, turnstile);
       await sendAccountEmail(env, url.origin, 'reset', email);
       return json({ ok: true }); // same answer either way, so accounts can't be probed
     }
@@ -252,7 +260,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
     }
 
     case 'GET /api/auth/providers':
-      return json({ google: await googleEnabled(env) }, 200, 'public, max-age=300');
+      return json({ google: await googleEnabled(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY ?? null }, 200, 'public, max-age=300');
 
     case 'GET /api/auth/google': {
       if (!(await googleEnabled(env))) return redirect(`${url.origin}/login?error=google`);
@@ -1606,10 +1614,25 @@ function cleanEmail(v: unknown): string {
 async function sendAccountEmail(env: Env, origin: string, kind: 'signup' | 'login' | 'reset', rawEmail: unknown, meta?: Record<string, unknown>) {
   const email = cleanEmail(rawEmail);
   const svc = serviceClient(env);
-  const claim = await svc.rpc('claim_email_send', { p_email: email });
-  if (claim.error) console.error('claim_email_send failed', claim.error.message); // before its migration is run: send anyway
-  else if (!claim.data) throw new HttpError(429, 'We just emailed you. Check your inbox and spam, or try again later.');
+  const claim = await svc.rpc('claim_auth_email', { p_email: email, p_daily_cap: Number(env.EMAIL_DAILY_CAP) || 0 });
+  if (claim.error) console.error('claim_auth_email failed', claim.error.message); // before its migration is run: send anyway
+  else if (claim.data === 'address') throw new HttpError(429, 'We just emailed you. Check your inbox and spam, or try again later.');
+  else if (claim.data === 'busy') throw new HttpError(503, 'Email login is busy right now. Continue with Google, or try again tomorrow.');
 
+  try {
+    const sent = await generateAndSend(env, svc, origin, kind, email, meta);
+    // No account for that address: nothing went out, so it mustn't count toward the daily cap.
+    // (The per-address limit stays, so the reply looks the same either way.)
+    if (!sent && !claim.error) await svc.rpc('release_auth_email', { p_email: email, p_daily: true, p_address: false }).then(undefined, () => undefined);
+  } catch (err) {
+    // Nothing was sent: give the claim back so they can retry right away.
+    if (!claim.error) await svc.rpc('release_auth_email', { p_email: email }).then(undefined, () => undefined);
+    throw err;
+  }
+}
+
+/** Makes the Supabase link and emails it. False when there's no account to email (login/reset). */
+async function generateAndSend(env: Env, svc: SupabaseClient, origin: string, kind: 'signup' | 'login' | 'reset', email: string, meta?: Record<string, unknown>): Promise<boolean> {
   let make = kind === 'signup' ? confirmEmail : kind === 'login' ? loginEmail : resetPasswordEmail;
   let link =
     kind === 'signup'
@@ -1621,12 +1644,13 @@ async function sendAccountEmail(env: Env, origin: string, kind: 'signup' | 'logi
     link = await svc.auth.admin.generateLink({ type: 'recovery', email });
   }
   if (link.error) {
-    if (link.error.code === 'user_not_found') return;
+    if (link.error.code === 'user_not_found') return false;
     if (link.error.code === 'email_address_invalid' || link.error.code === 'validation_failed') throw new HttpError(400, 'Enter a valid email address.');
     throw new Error(`generateLink ${kind}: ${link.error.message}`);
   }
   const { email_otp: code, hashed_token: tokenHash } = link.data.properties!;
   await sendMail(env, email, make({ code, tokenHash }, origin));
+  return true;
 }
 
 /** Sends an email (HTML with a plain-text version) through Resend. */
@@ -1639,7 +1663,7 @@ async function sendMail(env: Env, to: string, message: EmailMessage) {
   });
   if (!res.ok) {
     console.error('Resend send failed', res.status, await res.text());
-    throw new HttpError(502, 'We couldn’t send the email. Try again in a minute.');
+    throw new HttpError(502, 'We couldn’t send the email right now. Try again in a minute, or continue with Google.');
   }
 }
 
@@ -1884,6 +1908,22 @@ function cleanProfile(p: Partial<ApiProfile>): ApiProfile {
     focusSubjects: Array.isArray(p.focusSubjects) ? p.focusSubjects.filter((s) => (SUBJECTS as readonly string[]).includes(s)) : [],
     dailyQuestions: Number.isInteger(daily) && daily >= 1 && daily <= 500 ? daily : 30,
   };
+}
+
+/** Cloudflare Turnstile check. Skipped until TURNSTILE_SECRET is set. */
+async function verifyHuman(request: Request, env: Env, token: unknown) {
+  if (!env.TURNSTILE_SECRET) return;
+  if (typeof token !== 'string' || !token || token.length > 2048) throw new HttpError(400, 'Please wait for the security check to finish, then try again.');
+  const form = new FormData();
+  form.append('secret', env.TURNSTILE_SECRET);
+  form.append('response', token);
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) form.append('remoteip', ip);
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form }).catch(() => null);
+  // If Turnstile itself is down, don't lock everyone out; the rate limits still apply.
+  if (!res || !res.ok) return;
+  const out = (await res.json().catch(() => ({}))) as { success?: boolean };
+  if (!out.success) throw new HttpError(400, 'We couldn’t confirm you’re not a bot. Refresh the page and try again.');
 }
 
 async function rateLimit(request: Request, env: Env, path: string) {
