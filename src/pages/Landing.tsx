@@ -3,6 +3,7 @@ import { MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll,
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Trophy, Dices, Layers, ListChecks, Moon, PenLine, Puzzle, Quote, Sun, Timer, Zap } from 'lucide-react';
 import { BrandMark } from '../components/common/BrandMark';
+import { CeepaMark } from '../components/common/CeepaMark';
 import { Ody } from '../components/common/Ody';
 import { useTheme } from '../hooks/useTheme';
 import { SITE_CERTS, SITE_GAMES, SITE_RESOURCES, SITE_STATS, SITE_SUBJECTS } from '../data/siteStats';
@@ -88,7 +89,7 @@ export const Landing: React.FC = () => {
         >
           <div className="max-w-6xl mx-auto h-16 px-4 md:px-6 flex items-center justify-between gap-3">
             <Link to="/welcome" className="flex items-center gap-3 min-w-0">
-              <BrandMark height={32} />
+              <CeepaMark size={32} />
               <span className="font-display font-bold text-slate-900 dark:text-slate-50 truncate">{APP_NAME}</span>
             </Link>
             <nav className="flex items-center gap-1 sm:gap-2">

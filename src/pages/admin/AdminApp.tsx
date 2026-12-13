@@ -16,7 +16,7 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import { BrandMark } from '../../components/common/BrandMark';
+import { CeepaMark } from '../../components/common/CeepaMark';
 import { GreekKey, MeanderField } from '../../components/common/Greek';
 import { useTheme } from '../../hooks/useTheme';
 import { useSession } from '../../lib/auth';
@@ -63,7 +63,7 @@ const AdminApp: React.FC = () => {
         <MeanderField className="text-white/[0.04]" />
         <div className="relative flex items-center justify-between gap-3 px-4 lg:px-6 h-16 lg:h-20">
           <div className="flex items-center gap-2.5">
-            <BrandMark height={32} reverse />
+            <CeepaMark size={32} />
             <div className="leading-tight">
               <p className="font-display font-bold">CEEPA Admin</p>
               <p className="text-[11px] text-mist">Signed in as {session?.role}</p>

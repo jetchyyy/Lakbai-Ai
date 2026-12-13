@@ -25,6 +25,7 @@ import { useSession } from '../../lib/auth';
 import { APP_NAME, APP_TAGLINE } from '../../lib/brand';
 import { cn } from '../../lib/utils';
 import { BrandMark } from '../common/BrandMark';
+import { CeepaMark } from '../common/CeepaMark';
 import { GreekKey } from '../common/Greek';
 
 interface SidebarProps {
@@ -64,7 +65,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
     >
       {/* Brand Header */}
       <div className="flex items-center gap-3 px-6 py-6 border-b border-slate-50 dark:border-slate-800/50">
-        <BrandMark variant="monogram" height={32} className="shrink-0" />
+        <CeepaMark size={36} className="shrink-0" />
         <div>
           <h1 className="font-display font-bold text-base leading-tight tracking-tight text-slate-900 dark:text-white">
             {APP_NAME}

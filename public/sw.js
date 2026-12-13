@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceepa-v9';
+const CACHE_NAME = 'ceepa-v10';
 // Only files that exist in the production build. Hashed JS/CSS in /assets is
 // cached on first use by the fetch handler below.
 const ASSETS = [
@@ -7,8 +7,7 @@ const ASSETS = [
   '/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/brand/odyssey-logo-stacked-color.svg',
-  '/brand/odyssey-logo-stacked-reverse.svg',
+  '/brand/ceepa-mark.svg',
 ];
 
 // Install Event

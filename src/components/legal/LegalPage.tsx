@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, type LucideIcon } from 'lucide-react';
-import { BrandMark } from '../common/BrandMark';
+import { CeepaMark } from '../common/CeepaMark';
 import { GreekKey, MeanderField } from '../common/Greek';
 import { useTheme } from '../../hooks/useTheme';
 import { APP_NAME } from '../../lib/brand';
@@ -43,7 +43,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ eyebrow, title, intro, upd
         <div className="relative max-w-6xl mx-auto px-4 md:px-6">
           <div className="flex items-center justify-between h-20">
             <Link to={back.to} className="flex items-center gap-3">
-              <BrandMark height={36} reverse />
+              <CeepaMark size={36} />
               <span className="font-display font-bold">{APP_NAME}</span>
             </Link>
             <Link to={back.to} className="inline-flex items-center gap-2 text-sm font-semibold text-mist hover:text-white">

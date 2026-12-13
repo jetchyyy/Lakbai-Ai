@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { BrandMark } from '../common/BrandMark';
+import { CeepaMark } from '../common/CeepaMark';
 import { Ody } from '../common/Ody';
 import { GreekKey, MeanderField } from '../common/Greek';
 import { useTheme } from '../../hooks/useTheme';
@@ -26,7 +26,10 @@ export const AuthShell: React.FC<AuthShellProps> = ({ panelTitle, backTo = '/wel
       {/* Desktop brand panel */}
       <aside className="relative overflow-hidden hidden lg:flex flex-col justify-between bg-navy text-warm-white p-12">
         <MeanderField className="text-white/[0.045]" />
-        <BrandMark height={40} reverse className="relative" />
+        <span className="relative flex items-center gap-3">
+          <CeepaMark size={44} />
+          <span className="font-display font-bold text-xl">{APP_NAME}</span>
+        </span>
         <div className="relative">
           <Ody expression="happy" size={140} panel className="inline-flex mb-8" />
           <h2 className="font-display font-bold text-4xl leading-tight tracking-tight max-w-md">{panelTitle}</h2>
@@ -54,7 +57,7 @@ export const AuthShell: React.FC<AuthShellProps> = ({ panelTitle, backTo = '/wel
               <span className="w-9" />
             )}
             <span className="flex items-center gap-2">
-              <BrandMark height={32} reverse />
+              <CeepaMark size={32} />
               <span className="font-display font-bold">{APP_NAME}</span>
             </span>
             <span className="w-9" />
