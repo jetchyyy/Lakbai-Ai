@@ -52,18 +52,22 @@ export const AnimatedIcon: React.FC<AnimatedIconProps> = ({
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
   // Bumping `plays` remounts the svg with the play class, restarting the keyframes.
   const [plays, setPlays] = useState(playOnMount ? 1 : 0);
-  const firstTrigger = useRef(true);
+  // Cleared when the one-shot finishes so an idle loop can take over again.
+  const [playing, setPlaying] = useState(playOnMount);
+  // Compare against the last value (not a "first run" flag) so StrictMode's double effect doesn't fire a play.
+  const lastTrigger = useRef(trigger);
 
   useEffect(() => {
-    if (playInView && inView) setPlays((n) => n + 1);
+    if (!playInView || !inView) return;
+    setPlays((n) => n + 1);
+    setPlaying(true);
   }, [playInView, inView]);
 
   useEffect(() => {
-    if (firstTrigger.current) {
-      firstTrigger.current = false;
-      return;
-    }
+    if (Object.is(lastTrigger.current, trigger)) return;
+    lastTrigger.current = trigger;
     setPlays((n) => n + 1);
+    setPlaying(true);
   }, [trigger]);
 
   return (
@@ -79,7 +83,12 @@ export const AnimatedIcon: React.FC<AnimatedIconProps> = ({
       )}
       {...rest}
     >
-      <Icon key={plays} strokeWidth={strokeWidth} className={cn(plays > 0 && 'ai-play', iconClassName)} />
+      <Icon
+        key={plays}
+        strokeWidth={strokeWidth}
+        className={cn(playing && 'ai-play', iconClassName)}
+        onAnimationEnd={() => setPlaying(false)}
+      />
     </span>
   );
 };
