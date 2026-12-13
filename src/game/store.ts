@@ -71,7 +71,9 @@ export function recordEvents(events: GameEvent[], opts: { storage?: Storage | nu
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: { key: PROGRESS_KEY, value: progress } }));
     const coinsGained = progress.coins - coinsBefore;
-    if (coinsGained > 0 && storage === defaultStorage()) {
+    // Per-answer +1/+2 already gets the green "correct" ring; only celebrate bigger
+    // payouts (missions, session bonuses) so a coin burst doesn't cover every question.
+    if (coinsGained >= 3 && storage === defaultStorage()) {
       celebrate('coins', { amount: coinsGained });
     }
   }

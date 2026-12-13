@@ -71,6 +71,7 @@ import { STUDENT_CODE_HASH_RE } from './shared/emails';
 import { isStandaloneMode } from './lib/pwaInstall';
 import { AuthProvider } from './components/auth/AuthProvider';
 import { MotionProvider } from './components/common/MotionProvider';
+import { CelebrateHost } from './components/common/CelebrateHost';
 import { FullScreenLoader, InlineLoader } from './components/common/Loader';
 
 export const App: React.FC = () => (
@@ -96,6 +97,7 @@ export const App: React.FC = () => (
       </Suspense>
     </Router>
   </AuthProvider>
+  <CelebrateHost />
   </MotionProvider>
 );
 
