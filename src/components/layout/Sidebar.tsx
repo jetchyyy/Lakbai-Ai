@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { requestLeave, useDailyGoal } from '../../lib/dailyGoal';
 import { NavLink } from 'react-router-dom';
 import {
   Home,
   BookOpen,
   Award,
-  Bookmark,
   BookMarked,
   AlertCircle,
   BarChart2,
@@ -19,11 +19,14 @@ import {
   ShieldCheck,
   Gift,
   Crown,
-  Trophy
+  Trophy,
+  type LucideIcon,
 } from 'lucide-react';
 import { useSession } from '../../lib/auth';
 import { APP_NAME, APP_TAGLINE } from '../../lib/brand';
+import { DURATION, EASE, SPRING, stagger } from '../../lib/motion';
 import { cn } from '../../lib/utils';
+import { AnimatedIcon, type IconPreset } from '../common/AnimatedIcon';
 import { BrandMark } from '../common/BrandMark';
 import { CeepaMark } from '../common/CeepaMark';
 import { GreekKey } from '../common/Greek';
@@ -34,26 +37,82 @@ interface SidebarProps {
   streak?: number;
 }
 
+interface SidebarNavItem {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  preset: IconPreset;
+  end?: boolean;
+}
+
+interface SidebarNavContentProps {
+  isActive: boolean;
+  icon: LucideIcon;
+  preset: IconPreset;
+  label: string;
+  pillLayoutId: string;
+}
+
+const SidebarNavContent: React.FC<SidebarNavContentProps> = ({
+  isActive,
+  icon,
+  preset,
+  label,
+  pillLayoutId,
+}) => {
+  const prevActive = useRef(isActive);
+  const [activePlays, setActivePlays] = useState(0);
+
+  useEffect(() => {
+    if (isActive && !prevActive.current) {
+      setActivePlays((n) => n + 1);
+    }
+    prevActive.current = isActive;
+  }, [isActive]);
+
+  return (
+    <>
+      {isActive && (
+        <motion.div
+          layoutId={pillLayoutId}
+          transition={SPRING.gentle}
+          aria-hidden
+          className="absolute inset-0 rounded-xl bg-blue-50 dark:bg-slate-800 shadow-[inset_3px_0_0_var(--color-voyage)] pointer-events-none"
+        />
+      )}
+      <AnimatedIcon
+        icon={icon}
+        preset={preset}
+        trigger={activePlays}
+        iconClassName="w-5 h-5"
+        className="relative z-10"
+      />
+      <span className="relative z-10">{label}</span>
+    </>
+  );
+};
+
 export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0 }) => {
   const { signOut, session } = useSession();
   const goal = useDailyGoal();
+  const pillLayoutId = `sidebar-active-pill-${useId()}`;
   const isStaff = session?.role === 'admin' || session?.role === 'viewer';
-  const navItems = [
-    { to: '/', label: 'Home', icon: Home },
-    { to: '/play', label: 'Play', icon: Gamepad2 },
-    { to: '/leaderboard', label: 'Leaderboard', icon: Trophy },
-    { to: '/subjects', label: 'Subjects', icon: BookOpen },
-    { to: '/flashcards', label: 'Flashcards', icon: Award },
-    { to: '/mistakes', label: 'Mistakes', icon: AlertCircle },
-    { to: '/analytics', label: 'Analytics', icon: BarChart2 },
-    { to: '/resources', label: 'Resources', icon: FileText },
-    { to: '/about-cpa', label: 'About CPALE', icon: Scale },
-    { to: '/sources', label: 'Our sources', icon: BookMarked },
-    { to: '/plans', label: 'Plans', icon: Crown },
-    { to: '/refer', label: 'Refer & earn Pro', icon: Gift },
-    { to: '/feedback', label: 'Send feedback', icon: MessageSquareHeart },
-    { to: '/settings', label: 'Settings', icon: Settings },
-    ...(isStaff ? [{ to: '/admin', label: 'Admin', icon: ShieldCheck }] : []),
+  const navItems: SidebarNavItem[] = [
+    { to: '/', label: 'Home', icon: Home, preset: 'pop', end: true },
+    { to: '/play', label: 'Play', icon: Gamepad2, preset: 'tilt' },
+    { to: '/leaderboard', label: 'Leaderboard', icon: Trophy, preset: 'bounce' },
+    { to: '/subjects', label: 'Subjects', icon: BookOpen, preset: 'tilt' },
+    { to: '/flashcards', label: 'Flashcards', icon: Award, preset: 'pop' },
+    { to: '/mistakes', label: 'Mistakes', icon: AlertCircle, preset: 'pulse' },
+    { to: '/analytics', label: 'Analytics', icon: BarChart2, preset: 'draw' },
+    { to: '/resources', label: 'Resources', icon: FileText, preset: 'tilt' },
+    { to: '/about-cpa', label: 'About CPALE', icon: Scale, preset: 'wiggle' },
+    { to: '/sources', label: 'Our sources', icon: BookMarked, preset: 'tilt' },
+    { to: '/plans', label: 'Plans', icon: Crown, preset: 'bounce' },
+    { to: '/refer', label: 'Refer & earn Pro', icon: Gift, preset: 'wiggle' },
+    { to: '/feedback', label: 'Send feedback', icon: MessageSquareHeart, preset: 'pop' },
+    { to: '/settings', label: 'Settings', icon: Settings, preset: 'spin' },
+    ...(isStaff ? [{ to: '/admin', label: 'Admin', icon: ShieldCheck, preset: 'pop' as const }] : []),
   ];
 
   return (
@@ -78,9 +137,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
 
       {/* Streak Badge Widget */}
       {streak > 0 && (
-        <div className="mx-4 mt-5 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30 flex items-center justify-between">
+        <div className="group mx-4 mt-5 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Flame className="w-5 h-5 text-amber-500 fill-amber-500 animate-pulse" />
+            <AnimatedIcon
+              icon={Flame}
+              preset="flame"
+              idle
+              trigger={streak}
+              iconClassName="w-5 h-5 text-amber-500 fill-amber-500"
+            />
             <span className="text-sm font-semibold text-amber-800 dark:text-amber-300">Daily Streak</span>
           </div>
           <span className="text-sm font-extrabold text-amber-600 dark:text-amber-400 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full shadow-sm">
@@ -91,27 +156,38 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
 
       {/* Navigation List */}
       <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          return (
+        {navItems.map((item, index) => (
+          <motion.div
+            key={item.to}
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: DURATION.base, delay: stagger(index, 0.035), ease: EASE }}
+          >
             <NavLink
-              key={item.to}
               to={item.to}
+              end={item.end}
               onClick={onClose}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group",
+                  "relative isolate flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors duration-200 group",
                   isActive
-                    ? "bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-[inset_3px_0_0_var(--color-voyage)]"
+                    ? "text-blue-600 dark:text-blue-400"
                     : "text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-800 dark:hover:text-slate-200"
                 )
               }
             >
-              <Icon className="w-5 h-5 transition-transform duration-200 group-hover:scale-105" />
-              <span>{item.label}</span>
+              {({ isActive }) => (
+                <SidebarNavContent
+                  isActive={isActive}
+                  icon={item.icon}
+                  preset={item.preset}
+                  label={item.label}
+                  pillLayoutId={pillLayoutId}
+                />
+              )}
             </NavLink>
-          );
-        })}
+          </motion.div>
+        ))}
         <button
           type="button"
           onClick={() => requestLeave(signOut, goal.questionsDone)}
