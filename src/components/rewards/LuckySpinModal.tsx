@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { CoinIcon } from '../play/CoinIcon';
 import { formatCountdown } from '../../game/daily';
+import { celebrate, originOf } from '../../lib/celebrate';
 import type { WheelSliceId } from '../../shared/rewards';
 import { closeRewards, spinWheel, useResetCountdown, useRewards } from '../../lib/rewards';
 import { LuckyWheel, rotationFor } from './LuckyWheel';
@@ -43,6 +44,7 @@ export const LuckySpinModal: React.FC = () => {
   const [spinning, setSpinning] = useState(false);
   const [win, setWin] = useState<Win | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const wheelRef = useRef<HTMLDivElement | null>(null);
   const isOpen = open === 'spin';
 
   useEffect(() => {
@@ -78,6 +80,7 @@ export const LuckySpinModal: React.FC = () => {
       window.setTimeout(() => {
         setSpinning(false);
         setWin({ slice, coins: r.coins });
+        if (r.coins > 0) celebrate('coins', { amount: r.coins, ...originOf(wheelRef.current) });
       }, SPIN_MS);
     } catch {
       setSpinning(false);
@@ -127,7 +130,7 @@ export const LuckySpinModal: React.FC = () => {
             </h2>
             <p className="relative text-center text-sm text-violet-200 mt-1">Win up to 100 coins every day</p>
 
-            <div className="relative mt-6">
+            <div ref={wheelRef} className="relative mt-6">
               <LuckyWheel rotation={rotation} spinning={spinning} onSpin={spin} canSpin={canSpin} size={280} />
 
               <AnimatePresence>

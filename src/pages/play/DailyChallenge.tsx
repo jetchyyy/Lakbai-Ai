@@ -15,6 +15,7 @@ import { useGameProgress } from '../../hooks/useGameProgress';
 import { usePlayFilters } from '../../hooks/usePlayFilters';
 import { getPool, subjectOf } from '../../data/questionBank';
 import { logMistake, recordStudyActivity } from '../../lib/activity';
+import { celebrate } from '../../lib/celebrate';
 import { readDailyActivity, remainingFreeQuestions, useFreeLimits } from '../../lib/plan';
 import { BADGES } from '../../game/badges';
 import type { Mission } from '../../game/missions';
@@ -200,6 +201,7 @@ export const DailyChallenge: React.FC = () => {
     saveStrip(today, results);
     absorb(record({ type: 'daily_complete', date: today, score: correctCount, total: questions.length }));
     logRunActivity(questions.length, correctCount);
+    celebrate('confetti');
     setPhase('done');
   };
 

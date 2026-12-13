@@ -1,4 +1,5 @@
 import { currentStreak } from '../lib/activity';
+import { celebrate } from '../lib/celebrate';
 import { dateKey } from './random';
 import { weakestSubject, type GameEvent, type Mission } from './missions';
 import { trackOf } from '../lib/tracks';
@@ -54,6 +55,7 @@ export function readProgress(opts: { storage?: Storage | null; today?: string } 
 export function recordEvents(events: GameEvent[], opts: { storage?: Storage | null; today?: string } = {}): RecordResult {
   const storage = opts.storage === undefined ? defaultStorage() : opts.storage;
   let progress = readProgress({ storage, today: opts.today });
+  const coinsBefore = progress.coins;
   const streak = storage ? currentStreak(storage) : 0;
   const result: RecordResult = { progress, xpGained: 0, rankedUp: false, newBadges: [], completedMissions: [] };
   for (const e of events) {
@@ -68,6 +70,10 @@ export function recordEvents(events: GameEvent[], opts: { storage?: Storage | nu
   if (storage) saveProgress(storage, progress);
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: { key: PROGRESS_KEY, value: progress } }));
+    const coinsGained = progress.coins - coinsBefore;
+    if (coinsGained > 0 && storage === defaultStorage()) {
+      celebrate('coins', { amount: coinsGained });
+    }
   }
   return result;
 }

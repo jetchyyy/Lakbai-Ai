@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Clock, ExternalLink, Loader2, X } from 'lucide-react';
 import { Button } from '../common/Button';
 import { ApiError, api } from '../../lib/api';
+import { celebrate } from '../../lib/celebrate';
 import type { CheckoutVerifyResponse, Subscription, SubscriptionStateResponse } from '../../shared/billing';
 import { formatBillingDate, isSafeExternalUrl } from './billingUi';
 
@@ -78,6 +79,7 @@ export const CheckoutReturn: React.FC<CheckoutReturnProps> = ({
 
         if (res.status === 'approved') {
           finishCheckout({ phase: 'checkout_approved', proUntil: res.proUntil }, true);
+          celebrate('confetti');
           return;
         }
         if (res.status === 'expired' || res.status === 'rejected') {
@@ -149,7 +151,9 @@ export const CheckoutReturn: React.FC<CheckoutReturnProps> = ({
           schedule(() => void pollSubscription(attempt + 1));
           return;
         }
-        finishSubscription(interpretSubscription(sub, res.proUntil), res);
+        const nextState = interpretSubscription(sub, res.proUntil);
+        finishSubscription(nextState, res);
+        if (nextState.phase === 'sub_active') celebrate('confetti');
       } catch (err) {
         if (cancelled) return;
         if (err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 429) {

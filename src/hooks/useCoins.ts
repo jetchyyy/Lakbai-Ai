@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import { PRO_DAILY_COIN_BONUS } from '../game/coins';
 import { claimDailyCoinBonus, spendCoins } from '../game/store';
+import { celebrate } from '../lib/celebrate';
 import { useIsPro } from '../lib/plan';
 import { useGameProgress } from './useGameProgress';
 
@@ -10,7 +11,9 @@ export function useCoins(): { coins: number; spend: (amount: number) => boolean 
   const isPro = useIsPro();
 
   useEffect(() => {
-    if (isPro) claimDailyCoinBonus(PRO_DAILY_COIN_BONUS);
+    if (!isPro) return;
+    const gained = claimDailyCoinBonus(PRO_DAILY_COIN_BONUS);
+    if (gained > 0) celebrate('coins', { amount: gained });
   }, [isPro]);
 
   const spend = useCallback((amount: number) => spendCoins(amount) !== null, []);

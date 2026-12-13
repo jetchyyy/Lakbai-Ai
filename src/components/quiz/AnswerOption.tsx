@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
+import { celebrate, originOf } from '../../lib/celebrate';
 import { cn } from '../../lib/utils';
 
 interface AnswerOptionProps {
@@ -26,8 +27,45 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
   disabled = false,
   removed = false,
 }) => {
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const wasShownRef = useRef(showFeedback);
+
+  useEffect(() => {
+    if (showFeedback && !wasShownRef.current && isSelected) {
+      const el = buttonRef.current;
+      if (isCorrect) {
+        celebrate('correct', originOf(el));
+      } else if (isIncorrect) {
+        celebrate('wrong', originOf(el));
+        const motionOff =
+          document.documentElement.dataset.motion === 'off' ||
+          (typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (!motionOff && el && typeof el.animate === 'function') {
+          try {
+            el.animate(
+              [
+                { transform: 'translateX(0)' },
+                { transform: 'translateX(-6px)' },
+                { transform: 'translateX(6px)' },
+                { transform: 'translateX(-4px)' },
+                { transform: 'translateX(4px)' },
+                { transform: 'translateX(0)' },
+              ],
+              { duration: 300, easing: 'ease-out' },
+            );
+          } catch {
+            // ignore environments without Web Animations API support
+          }
+        }
+      }
+    }
+    wasShownRef.current = showFeedback;
+  }, [showFeedback, isSelected, isCorrect, isIncorrect]);
+
   return (
     <button
+      ref={buttonRef}
       onClick={onClick}
       disabled={disabled || removed}
       aria-label={removed ? `${letter}: removed by hint` : undefined}

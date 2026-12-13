@@ -5,6 +5,7 @@ import { CoinIcon } from '../play/CoinIcon';
 import { DAILY_GOAL_COINS } from '../../game/coins';
 import { dateKey } from '../../game/random';
 import { grantRewardCoins } from '../../game/store';
+import { celebrate } from '../../lib/celebrate';
 import { useDailyGoal } from '../../lib/dailyGoal';
 
 /** Pays a few coins the first time each daily goal is reached today, with a small toast. */
@@ -19,7 +20,9 @@ export const DailyGoalReward: React.FC = () => {
     if (goal.questionsDone && grantRewardCoins(`goal-q:${today}`, DAILY_GOAL_COINS) > 0) won.push(`${goal.questionGoal} questions`);
     if (goal.timeDone && grantRewardCoins(`goal-t:${today}`, DAILY_GOAL_COINS) > 0) won.push(`${goal.minuteGoal} minutes`);
     if (!won.length) return;
-    setToast(`Daily goal reached: ${won.join(' and ')}! +${DAILY_GOAL_COINS * won.length} coins`);
+    const coinsWon = DAILY_GOAL_COINS * won.length;
+    celebrate('coins', { amount: coinsWon });
+    setToast(`Daily goal reached: ${won.join(' and ')}! +${coinsWon} coins`);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setToast(null), 6000);
   }, [goal.questionsDone, goal.timeDone, goal.questionGoal, goal.minuteGoal]);

@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { recordStudyActivity, logMistake, currentStreak, liveStreak, todayActivity } from './activity';
+import { CELEBRATE_EVENT, type CelebrateDetail } from './celebrate';
 
 function memStorage(): Storage {
   const m = new Map<string, string>();
@@ -37,6 +38,28 @@ describe('recordStudyActivity', () => {
   it('does not throw when storage is broken', () => {
     const broken = { ...memStorage(), getItem: () => { throw new Error(); }, setItem: () => { throw new Error(); } } as Storage;
     expect(() => recordStudyActivity({ questionsAnswered: 1, correct: 1, seconds: 1 }, '2026-11-28', broken)).not.toThrow();
+  });
+  it('fires a streak celebration once per day when the streak goes up', () => {
+    const s = memStorage();
+    const events: CelebrateDetail[] = [];
+    vi.stubGlobal('localStorage', s);
+    vi.stubGlobal('window', {
+      dispatchEvent: (e: Event) => {
+        if (e.type === CELEBRATE_EVENT) events.push((e as CustomEvent<CelebrateDetail>).detail);
+        return true;
+      },
+    });
+    try {
+      recordStudyActivity({ questionsAnswered: 1, correct: 1, seconds: 10 }, '2026-12-20');
+      recordStudyActivity({ questionsAnswered: 2, correct: 2, seconds: 10 }, '2026-12-20');
+      recordStudyActivity({ questionsAnswered: 1, correct: 1, seconds: 10 }, '2026-12-21');
+      expect(events).toEqual([
+        { kind: 'streak', amount: 1 },
+        { kind: 'streak', amount: 1 },
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

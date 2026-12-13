@@ -1,10 +1,12 @@
 import { dateKey } from '../game/random';
+import { celebrate } from './celebrate';
 import type { Mistake } from '../types';
 
 export const ACTIVITY_KEY = 'cpa-daily-activity';
 const STATS_KEY = 'cpa-user-stats';
 const MISTAKES_KEY = 'cpa-mistakes';
 const SYNC_EVENT = 'local-storage-sync';
+let lastCelebratedStreakDate = '';
 
 interface UserStats {
   streak: number;
@@ -61,7 +63,9 @@ export function recordStudyActivity(
     window.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail: { key: ACTIVITY_KEY, value: list } }));
   }
 
-  const stats = readJson<UserStats | null>(storage, STATS_KEY, null) ?? {
+  const existing = readJson<UserStats | null>(storage, STATS_KEY, null);
+  const prevStreak = liveStreak(existing, today);
+  const stats = existing ?? {
     streak: 1,
     lastActiveDate: today,
     totalStudyTime: 0,
@@ -77,6 +81,15 @@ export function recordStudyActivity(
     stats.lastActiveDate = today;
   }
   writeJson(storage, STATS_KEY, stats);
+  if (
+    stats.streak > prevStreak &&
+    typeof window !== 'undefined' &&
+    storage === defaultStorage() &&
+    lastCelebratedStreakDate !== today
+  ) {
+    lastCelebratedStreakDate = today;
+    celebrate('streak', { amount: 1 });
+  }
   return { streak: stats.streak };
 }
 

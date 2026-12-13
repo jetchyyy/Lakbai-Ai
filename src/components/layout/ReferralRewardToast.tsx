@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Gift, X } from 'lucide-react';
+import { celebrate } from '../../lib/celebrate';
 import { REFERRAL_REWARD_EVENT } from '../../lib/sync';
 
 /** "You unlocked N days of Pro" when this account's referral qualifies (fired by the progress sync). */
@@ -9,7 +10,10 @@ const ReferralRewardToast: React.FC = () => {
   const [days, setDays] = useState<number | null>(null);
 
   useEffect(() => {
-    const on = (e: Event) => setDays((e as CustomEvent<{ rewardDays: number }>).detail.rewardDays);
+    const on = (e: Event) => {
+      setDays((e as CustomEvent<{ rewardDays: number }>).detail.rewardDays);
+      celebrate('confetti');
+    };
     window.addEventListener(REFERRAL_REWARD_EVENT, on);
     return () => window.removeEventListener(REFERRAL_REWARD_EVENT, on);
   }, []);

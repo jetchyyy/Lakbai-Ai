@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { allowUnload } from '../lib/dailyGoal';
-import { Settings as SettingsIcon, Sun, Moon, Trash2, ShieldAlert, CheckCircle2, Download, Lock, UserX, Smartphone } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Settings as SettingsIcon, Sun, Moon, Sparkles, Trash2, ShieldAlert, CheckCircle2, Download, Lock, UserX, Smartphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { DPO_EMAIL, friendlyAuthError, useSession } from '../lib/auth';
+import { SPRING, type MotionLevel } from '../lib/motion';
 import { pushState } from '../lib/sync';
+import { cn } from '../lib/utils';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { IosInstallModal } from '../components/layout/InstallAppPrompt';
 import { Card } from '../components/common/Card';
@@ -12,11 +15,38 @@ import { Button } from '../components/common/Button';
 import { NotificationSettings } from '../components/settings/NotificationSettings';
 import { TrackSetting } from '../components/settings/TrackSetting';
 import { useTheme } from '../hooks/useTheme';
+import { useMotionLevel } from '../hooks/useMotionLevel';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
 
+const MOTION_OPTIONS: readonly { value: MotionLevel; label: string; help: string }[] = [
+  { value: 'full', label: 'Full', help: 'Icons, mascot and celebrations move.' },
+  { value: 'subtle', label: 'Subtle', help: 'Quick feedback only, no looping motion.' },
+  { value: 'off', label: 'Off', help: 'No animations.' },
+];
+
 export const Settings: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const [motionLevel, setMotionLevel] = useMotionLevel();
+  const motionRadioRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const activeMotion = MOTION_OPTIONS.find((o) => o.value === motionLevel) ?? MOTION_OPTIONS[0];
+
+  const onMotionKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIdx = (idx + 1) % MOTION_OPTIONS.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIdx = (idx - 1 + MOTION_OPTIONS.length) % MOTION_OPTIONS.length;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = MOTION_OPTIONS.length - 1;
+    }
+    if (nextIdx === null) return;
+    e.preventDefault();
+    setMotionLevel(MOTION_OPTIONS[nextIdx].value);
+    motionRadioRefs.current[nextIdx]?.focus();
+  };
   const { isInstalled, platform, isSafariOnIos, canNativeInstall, promptNativeInstall } = useInstallPrompt();
   const [iosGuideOpen, setIosGuideOpen] = useState(false);
   
@@ -105,6 +135,59 @@ export const Settings: React.FC = () => {
             <Button variant="secondary" size="sm" onClick={toggleTheme}>
               Switch to {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
             </Button>
+          </div>
+        </Card>
+
+        {/* Animations Settings */}
+        <Card className="p-6">
+          <h3 className="font-display font-bold text-base text-slate-800 dark:text-slate-100 mb-4 flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-orange-500" />
+            Animations
+          </h3>
+          <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+            <div>
+              <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Motion Level</p>
+              <p className="text-[10px] text-slate-400 mt-0.5">{activeMotion.help}</p>
+            </div>
+            <div
+              role="radiogroup"
+              aria-label="Animations"
+              className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 shrink-0 self-start sm:self-auto"
+            >
+              {MOTION_OPTIONS.map((opt, idx) => {
+                const active = opt.value === motionLevel;
+                return (
+                  <button
+                    key={opt.value}
+                    ref={(el) => {
+                      motionRadioRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    tabIndex={active ? 0 : -1}
+                    onClick={() => setMotionLevel(opt.value)}
+                    onKeyDown={(e) => onMotionKeyDown(e, idx)}
+                    className={cn(
+                      'relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
+                      active
+                        ? 'text-slate-900 dark:text-slate-50'
+                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200',
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="settings-motion-highlight"
+                        transition={SPRING.snappy}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-lg bg-white dark:bg-slate-900 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700"
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Card>
 

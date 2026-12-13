@@ -4,6 +4,7 @@ import { Check, Crown, Gift, X } from 'lucide-react';
 import { Button } from '../common/Button';
 import { CoinIcon } from '../play/CoinIcon';
 import { useSession } from '../../lib/auth';
+import { celebrate, originOf } from '../../lib/celebrate';
 import { formatCountdown } from '../../game/daily';
 import { CHECKIN_DAYS, checkinReward } from '../../shared/rewards';
 import { claimCheckin, closeRewards, openSpin, useResetCountdown, useRewards } from '../../lib/rewards';
@@ -39,7 +40,8 @@ export const DailyRewardsModal: React.FC = () => {
 
   if (!status) return null;
 
-  const claim = async () => {
+  const claim = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    const origin = originOf(e.currentTarget);
     setBusy(true);
     setError(null);
     try {
@@ -47,8 +49,10 @@ export const DailyRewardsModal: React.FC = () => {
       if (r.proDays > 0) {
         setProUntil(r.proUntil);
         setMessage(`Day ${r.day}! You won ${r.proDays} days of CEEPA Pro.`);
+        celebrate('confetti', origin);
       } else if (r.claimed) {
         setMessage(`Day ${r.day} claimed: +${r.coins} coins`);
+        if (r.coins > 0) celebrate('coins', { amount: r.coins, ...origin });
       }
     } catch {
       setError('Could not claim right now. Check your connection and try again.');

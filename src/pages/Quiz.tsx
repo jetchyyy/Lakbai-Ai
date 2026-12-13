@@ -18,6 +18,7 @@ import { shuffleArray } from '../lib/utils';
 import { QUESTION_TYPE_LABELS, filterByQuestionType, parseQuestionType } from '../lib/questionCategory';
 import { parseTopic } from '../lib/topics';
 import { useTrack } from '../lib/tracks';
+import { celebrate } from '../lib/celebrate';
 import { getDailyChallengeQuestions, saveDailyChallengeResult } from '../lib/dailyChallenge';
 import type { SubjectCode } from '../types';
 import { Question } from '../types';
@@ -105,6 +106,7 @@ export const Quiz: React.FC = () => {
   useEffect(() => {
     if (isDaily && isFinished && quizQuestions.length > 0) {
       saveDailyChallengeResult(track.id, score, quizQuestions.length);
+      celebrate('confetti');
     }
   }, [isDaily, isFinished, score, quizQuestions.length, track.id]);
 

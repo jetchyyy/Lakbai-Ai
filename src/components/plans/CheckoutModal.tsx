@@ -9,6 +9,7 @@ import { canOfferAutoRenew, formatBillingDate } from './billingUi';
 import { inputClass } from '../auth/styles';
 import { api } from '../../lib/api';
 import { useSession } from '../../lib/auth';
+import { celebrate } from '../../lib/celebrate';
 import { formatPhp } from '../../lib/plan';
 import { cn } from '../../lib/utils';
 import {
@@ -211,6 +212,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       if (res.free) {
         setDoneProUntil(res.proUntil);
         setBusy(false);
+        celebrate('confetti');
         onSubmitted();
         return;
       }
