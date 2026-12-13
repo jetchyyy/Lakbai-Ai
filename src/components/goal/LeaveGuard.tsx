@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Target } from 'lucide-react';
 import { Button } from '../common/Button';
+import { Ody } from '../common/Ody';
 import { CoinIcon } from '../play/CoinIcon';
 import { DAILY_GOAL_COINS } from '../../game/coins';
 import { isStandaloneMode } from '../../lib/pwaInstall';
@@ -11,7 +11,7 @@ import { isUnloadAllowed, resolveLeave, useDailyGoal, useLeavePrompt, type Daily
 const LeaveModal: React.FC<{ goal: DailyGoal; leaveLabel: string; note?: string; onStay: () => void; onLeave: () => void }> = ({ goal, leaveLabel, note, onStay, onLeave }) => {
   const left = Math.max(0, goal.questionGoal - goal.questions);
   return (
-    <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-4">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]" onClick={onStay} />
       <motion.div
         role="alertdialog"
@@ -20,14 +20,27 @@ const LeaveModal: React.FC<{ goal: DailyGoal; leaveLabel: string; note?: string;
         initial={{ y: 32, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 32, opacity: 0 }}
-        className="relative w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] sm:pb-6 text-center"
+        className="relative w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 text-center"
       >
-        <Target className="w-10 h-10 mx-auto text-blue-600 dark:text-blue-400" />
-        <h2 id="leave-title" className="font-display font-extrabold text-xl text-slate-900 dark:text-slate-50 mt-3">
-          Leave before your daily goal?
+        {/* Ody pleads: approved "concerned" artwork, only bobbing (never tilted, per the mascot guidelines) */}
+        <div className="flex flex-col items-center">
+          <div className="relative rounded-2xl bg-blue-50 dark:bg-slate-800 px-4 py-2.5 text-sm font-bold text-blue-900 dark:text-blue-100 shadow-sm">
+            Wait, please don&rsquo;t go yet!
+            <span className="absolute left-1/2 -bottom-2 -translate-x-1/2 w-0 h-0 border-l-[9px] border-r-[9px] border-t-[9px] border-l-transparent border-r-transparent border-t-blue-50 dark:border-t-slate-800" />
+          </div>
+          <motion.div
+            className="mt-4"
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <Ody expression="concerned" size={112} />
+          </motion.div>
+        </div>
+        <h2 id="leave-title" className="font-display font-extrabold text-xl text-slate-900 dark:text-slate-50 mt-4">
+          {left === 1 ? 'Just 1 more question!' : `Just ${left} more questions!`}
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
-          You&rsquo;ve answered <b>{goal.questions}</b> of {goal.questionGoal} questions today. Just <b>{left} more</b> to reach your goal and earn{' '}
+          You&rsquo;ve answered <b>{goal.questions}</b> of {goal.questionGoal} today. Stay a little longer with me, finish your daily goal and earn{' '}
           <span className="inline-flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400 align-middle">
             <CoinIcon className="w-4 h-4" />+{DAILY_GOAL_COINS}
           </span>
@@ -35,7 +48,7 @@ const LeaveModal: React.FC<{ goal: DailyGoal; leaveLabel: string; note?: string;
         </p>
         <div className="mt-6 flex flex-col gap-2">
           <Button variant="accent" size="lg" fullWidth onClick={onStay}>
-            Keep studying
+            Okay, I&rsquo;ll stay
           </Button>
           <Button variant="ghost" size="lg" fullWidth onClick={onLeave}>
             {leaveLabel}
