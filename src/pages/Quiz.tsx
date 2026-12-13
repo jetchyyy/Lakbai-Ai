@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { allowUnload } from '../lib/dailyGoal';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { HelpCircle, AlertCircle, ArrowLeft, ChevronRight, Bookmark } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
@@ -193,7 +194,7 @@ export const Quiz: React.FC = () => {
           score={score}
           total={totalQuestions}
           timeSpent={timeSpent}
-          onRetry={() => window.location.reload()}
+          onRetry={() => { allowUnload(); window.location.reload(); }}
           onHome={() => navigate('/')}
           onReviewMistakes={() => navigate('/mistakes')}
         />

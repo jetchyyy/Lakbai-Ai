@@ -73,3 +73,11 @@ describe('todayActivity', () => {
     expect(todayActivity(s, '2026-12-13')).toEqual({ minutes: 5, questionsSolved: 4 });
   });
 });
+
+describe('goalStatus', () => {
+  it('marks each daily goal done once reached', async () => {
+    const { goalStatus } = await import('./dailyGoal');
+    expect(goalStatus({ minutes: 59, questionsSolved: 29 }, 30)).toMatchObject({ questionsDone: false, timeDone: false });
+    expect(goalStatus({ minutes: 60, questionsSolved: 30 }, 30)).toMatchObject({ questionsDone: true, timeDone: true });
+  });
+});

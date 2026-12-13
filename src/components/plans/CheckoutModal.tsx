@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { allowUnload } from '../../lib/dailyGoal';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, CreditCard, Info, Lock, RefreshCw, Tag, X } from 'lucide-react';
@@ -189,6 +190,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         const res = await api<SubscriptionStartResponse>('/api/subscription', {
           body: { planId: plan.id },
         });
+        allowUnload();
         window.location.assign(res.url);
       } catch (err) {
         setError((err as Error).message);
@@ -212,6 +214,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         onSubmitted();
         return;
       }
+      allowUnload();
       window.location.assign(res.url);
     } catch (err) {
       setError((err as Error).message);

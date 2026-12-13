@@ -1,4 +1,5 @@
 import React from 'react';
+import { requestLeave, useDailyGoal } from '../../lib/dailyGoal';
 import { NavLink } from 'react-router-dom';
 import {
   Home,
@@ -34,6 +35,7 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0 }) => {
   const { signOut, session } = useSession();
+  const goal = useDailyGoal();
   const isStaff = session?.role === 'admin' || session?.role === 'viewer';
   const navItems = [
     { to: '/', label: 'Home', icon: Home },
@@ -111,7 +113,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
         })}
         <button
           type="button"
-          onClick={signOut}
+          onClick={() => requestLeave(signOut, goal.questionsDone)}
           className="md:hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50"
         >
           <LogOut className="w-5 h-5" />

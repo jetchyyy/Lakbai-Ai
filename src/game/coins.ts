@@ -11,6 +11,10 @@ export const COIN_CORRECT_BONUS = 1;
 export const COIN_WIN_BONUS = 5;
 /** Pro members get this once per day, the first time they open a page with coins. */
 export const PRO_DAILY_COIN_BONUS = 30;
+/** Paid once a day for each daily goal reached (questions goal, study-time goal). */
+export const DAILY_GOAL_COINS = 10;
+/** The daily study-time goal, in minutes. */
+export const STUDY_TIME_GOAL_MINUTES = 60;
 
 export const HINTS = {
   /** Remove one wrong choice. */

@@ -6,6 +6,8 @@ import ReferralRewardToast from './components/layout/ReferralRewardToast';
 import NotificationPrompt from './components/layout/NotificationPrompt';
 import ReferralSpotlight from './components/referral/ReferralSpotlight';
 import RewardsHost from './components/rewards/RewardsHost';
+import DailyGoalReward from './components/goal/DailyGoalReward';
+import LeaveGuard from './components/goal/LeaveGuard';
 import InstallAppPrompt from './components/layout/InstallAppPrompt';
 import PetBuddy from './components/play/PetBuddy';
 import Sidebar from './components/layout/Sidebar';
@@ -255,6 +257,8 @@ const AppShell: React.FC = () => {
           <PetBuddy />
           <ReferralSpotlight />
           <RewardsHost />
+          <DailyGoalReward />
+          <LeaveGuard />
         </div>
 
       </div>

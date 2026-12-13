@@ -1,4 +1,5 @@
 import React from 'react';
+import { requestLeave, useDailyGoal } from '../../lib/dailyGoal';
 import { Link } from 'react-router-dom';
 import { Sun, Moon, Flame, LogOut, Gift } from 'lucide-react';
 import { BrandMark } from '../common/BrandMark';
@@ -16,6 +17,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
   const { theme, toggleTheme } = useTheme();
   const { session, signOut } = useSession();
+  const goal = useDailyGoal();
   const isPro = proDaysLeft(session?.proUntil) > 0;
 
   return (
@@ -83,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
             )}
           </div>
           <button
-            onClick={signOut}
+            onClick={() => requestLeave(signOut, goal.questionsDone)}
             className="hidden md:inline-flex p-2 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             aria-label="Log out"
             title="Log out"

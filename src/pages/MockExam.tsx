@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { allowUnload } from '../lib/dailyGoal';
 import { useNavigate } from 'react-router-dom';
 import { Clock, AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, CheckCircle2, Bookmark } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
@@ -146,7 +147,7 @@ const MockExamSession: React.FC = () => {
           isMock={true}
           passing={mock.passing}
           examLabel={track.short}
-          onRetry={() => window.location.reload()}
+          onRetry={() => { allowUnload(); window.location.reload(); }}
           onHome={() => navigate('/')}
         />
       ) : isConfirmingSubmit ? (

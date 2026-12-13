@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { STUDY_TIME_GOAL_MINUTES } from '../game/coins';
 import { liveStreak, todayActivity } from '../lib/activity';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -198,9 +199,9 @@ export const Home: React.FC = () => {
                   </span>
                 </div>
                 <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-blue-600 rounded-full" style={{ width: `${Math.min((today.minutes / 60) * 100, 100)}%` }} />
+                  <div className="h-full bg-blue-600 rounded-full" style={{ width: `${Math.min((today.minutes / STUDY_TIME_GOAL_MINUTES) * 100, 100)}%` }} />
                 </div>
-                <span className="text-[10px] text-slate-400 font-semibold mt-2 block">Daily Goal: 60 mins</span>
+                <span className="text-[10px] text-slate-400 font-semibold mt-2 block">Daily Goal: {STUDY_TIME_GOAL_MINUTES} mins</span>
               </div>
 
               <div className="p-4 rounded-2xl border border-slate-50 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30">

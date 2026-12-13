@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { allowUnload } from '../lib/dailyGoal';
 import { Settings as SettingsIcon, Sun, Moon, Trash2, ShieldAlert, CheckCircle2, Download, Lock, UserX, Smartphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -68,6 +69,7 @@ export const Settings: React.FC = () => {
         .finally(() => {
           setTimeout(() => {
             setIsResetDone(false);
+            allowUnload();
             window.location.href = '/'; // Redirect to dashboard
           }, 800);
         });
