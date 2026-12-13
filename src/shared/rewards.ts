@@ -2,6 +2,9 @@
 
 export const CHECKIN_DAYS = 30;
 
+/** Most lucky spins that can be saved up. Must match _spins_available in the spin_stacking migration. */
+export const SPIN_STACK_MAX = 7;
+
 /** Calendar reward for a day (1–30). Must match claim_daily_checkin in the daily_rewards migration. */
 export function checkinReward(day: number): { coins: number; proDays: number } {
   if (day === 30) return { coins: 0, proDays: 30 };
@@ -40,7 +43,7 @@ export interface RewardsStatus {
   claimedToday: boolean;
   /** They had a streak and skipped a day, so they're back to Day 1. */
   missed: boolean;
-  /** Spins still available today. */
+  /** Spins available now: one per day, unused ones saved up to SPIN_STACK_MAX. */
   spinsLeft: number;
   proUntil: string | null;
 }

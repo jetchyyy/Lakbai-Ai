@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { CoinIcon } from '../play/CoinIcon';
 import { formatCountdown } from '../../game/daily';
 import { celebrate, originOf } from '../../lib/celebrate';
-import type { WheelSliceId } from '../../shared/rewards';
+import { SPIN_STACK_MAX, type WheelSliceId } from '../../shared/rewards';
 import { closeRewards, spinWheel, useResetCountdown, useRewards } from '../../lib/rewards';
 import { LuckyWheel, rotationFor } from './LuckyWheel';
 
@@ -129,6 +129,7 @@ export const LuckySpinModal: React.FC = () => {
               LUCKY SPIN
             </h2>
             <p className="relative text-center text-sm text-violet-200 mt-1">Win up to 100 coins every day</p>
+            <p className="relative text-center text-[11px] text-violet-300/80 mt-0.5">Unused spins are saved for later, up to {SPIN_STACK_MAX}</p>
 
             <div ref={wheelRef} className="relative mt-6">
               <LuckyWheel rotation={rotation} spinning={spinning} onSpin={spin} canSpin={canSpin} size={280} />
@@ -174,6 +175,7 @@ export const LuckySpinModal: React.FC = () => {
               {error ? (
                 <p className="text-sm text-rose-300">{error}</p>
               ) : canSpin ? (
+                <>
                 <button
                   type="button"
                   onClick={spin}
@@ -182,6 +184,16 @@ export const LuckySpinModal: React.FC = () => {
                 >
                   {spinning ? 'Good luck…' : status.spinsLeft > 1 ? `SPIN (${status.spinsLeft} left)` : 'FREE SPIN'}
                 </button>
+                {!spinning && (
+                  <button
+                    type="button"
+                    onClick={closeRewards}
+                    className="mt-3 text-sm font-semibold text-violet-200 underline-offset-4 hover:underline"
+                  >
+                    Save {status.spinsLeft > 1 ? 'them' : 'it'} for later
+                  </button>
+                )}
+                </>
               ) : (
                 <div className="rounded-2xl bg-black/30 border border-white/10 py-3">
                   <p className="text-xs uppercase tracking-[0.2em] text-violet-300">Next free spin in</p>

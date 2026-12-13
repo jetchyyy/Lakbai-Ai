@@ -88,6 +88,45 @@ export async function spinWheel(): Promise<SpinResult> {
   return r;
 }
 
+const SPIN_HIDDEN_KEY = 'ceepa-spin-widget-hidden';
+
+function readSpinHidden(): string | null {
+  try {
+    return localStorage.getItem(SPIN_HIDDEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+let spinHidden = readSpinHidden();
+const hiddenListeners = new Set<() => void>();
+
+/**
+ * Whether the floating mini wheel was closed for this Manila day. It comes back at the
+ * next reset, when a new free spin arrives; saved spins stay usable from the check-in popup.
+ */
+export function useSpinWidgetHidden(userId: string | undefined, today: string | undefined): boolean {
+  const value = useSyncExternalStore(
+    (l) => {
+      hiddenListeners.add(l);
+      return () => hiddenListeners.delete(l);
+    },
+    () => spinHidden,
+    () => spinHidden,
+  );
+  return !!userId && !!today && value === `${userId}:${today}`;
+}
+
+export function hideSpinWidget(userId: string, today: string): void {
+  spinHidden = `${userId}:${today}`;
+  try {
+    localStorage.setItem(SPIN_HIDDEN_KEY, spinHidden);
+  } catch {
+    // storage blocked: hidden until the page reloads
+  }
+  hiddenListeners.forEach((l) => l());
+}
+
 const POPUP_KEY = 'ceepa-rewards-popup:';
 
 /** Whether to pop the check-in up on its own: once per Manila day, only while it's unclaimed. */

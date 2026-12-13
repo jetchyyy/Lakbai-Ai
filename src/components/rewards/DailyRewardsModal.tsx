@@ -168,7 +168,7 @@ export const DailyRewardsModal: React.FC = () => {
                 onClick={openSpin}
                 className="mt-3 w-full rounded-2xl bg-gradient-to-b from-yellow-300 to-amber-500 py-3 font-display font-black text-red-800 shadow-[0_4px_0_#92400E] active:translate-y-[2px] active:shadow-[0_2px_0_#92400E]"
               >
-                Try your free Lucky Spin
+                {status.spinsLeft > 1 ? `Use your ${status.spinsLeft} saved Lucky Spins` : 'Try your free Lucky Spin'}
               </button>
             )}
           </motion.div>
