@@ -33,7 +33,7 @@ export const SpinWidget: React.FC = () => {
         <span className="absolute left-1/2 -top-1 -translate-x-1/2 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[8px] border-l-transparent border-r-transparent border-t-red-600" />
       </span>
       <span
-        className={`-mt-2 px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums shadow ${
+        className={`relative z-10 -mt-2 px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums shadow ${
           ready ? 'bg-red-600 text-white animate-bounce' : 'bg-slate-900 text-yellow-200 border border-amber-400/50'
         }`}
       >
