@@ -1,4 +1,5 @@
 import React from 'react';
+import { useCalculatorFor } from '../calculator/calcStore';
 import { ReportQuestion } from './ReportQuestion';
 import { Bookmark, HelpCircle } from 'lucide-react';
 import { Question } from '../../types';
@@ -30,6 +31,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   hintSlot,
 }) => {
   const letters: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
+  useCalculatorFor(question.category === 'problem');
 
   return (
     <div className="space-y-5">

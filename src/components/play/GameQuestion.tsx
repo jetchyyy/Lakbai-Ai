@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useCalculatorFor } from '../calculator/calcStore';
 import { ReportQuestion } from '../quiz/ReportQuestion';
 import { CheckCircle2, ChevronDown, XCircle } from 'lucide-react';
 import type { Question } from '../../types';
@@ -37,6 +38,7 @@ export const GameQuestion: React.FC<GameQuestionProps> = ({
     };
   }, [question]);
   const [chosen, setChosen] = useState<number | null>(null);
+  useCalculatorFor(question.category === 'problem');
   const [showWhy, setShowWhy] = useState(!compact);
 
   useEffect(() => {
@@ -57,6 +59,7 @@ export const GameQuestion: React.FC<GameQuestionProps> = ({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (answered || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if ((e.target as Element | null)?.closest?.('[data-calculator]')) return; // typing into the calculator
       const i = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
       if (i >= 0 && i < shuffled.options.length) choose(i);
     };

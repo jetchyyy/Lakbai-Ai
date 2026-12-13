@@ -288,6 +288,7 @@ export const QuizRoom: React.FC<QuizRoomProps> = ({ conn, view, you, onExit }) =
     if (!lockQuestion) return;
     const blockKeys = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if ((e.target as Element | null)?.closest?.('[data-calculator]')) return;
       if ('1234abcd'.includes(e.key.toLowerCase())) e.stopImmediatePropagation();
     };
     window.addEventListener('keydown', blockKeys, true);

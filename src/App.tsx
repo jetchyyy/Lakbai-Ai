@@ -8,6 +8,7 @@ import ReferralSpotlight from './components/referral/ReferralSpotlight';
 import RewardsHost from './components/rewards/RewardsHost';
 import DailyGoalReward from './components/goal/DailyGoalReward';
 import LeaveGuard from './components/goal/LeaveGuard';
+import FloatingCalculator from './components/calculator/FloatingCalculator';
 import InstallAppPrompt from './components/layout/InstallAppPrompt';
 import PetBuddy from './components/play/PetBuddy';
 import Sidebar from './components/layout/Sidebar';
@@ -259,6 +260,7 @@ const AppShell: React.FC = () => {
           <RewardsHost />
           <DailyGoalReward />
           <LeaveGuard />
+          <FloatingCalculator />
         </div>
 
       </div>

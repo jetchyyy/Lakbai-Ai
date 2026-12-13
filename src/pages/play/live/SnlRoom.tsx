@@ -175,6 +175,7 @@ export const SnlRoom: React.FC<SnlRoomProps> = ({ conn, view, you, onExit }) => 
     const block = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if ((e.target as Element | null)?.closest?.('[data-calculator]')) return;
       if ('1234abcd'.includes(e.key.toLowerCase())) {
         e.stopPropagation();
         e.stopImmediatePropagation();

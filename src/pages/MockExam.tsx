@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useCalculatorFor } from '../components/calculator/calcStore';
 import { allowUnload } from '../lib/dailyGoal';
 import { useNavigate } from 'react-router-dom';
 import { Clock, AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, CheckCircle2, Bookmark } from 'lucide-react';
@@ -80,6 +81,9 @@ const MockExamSession: React.FC = () => {
     timeLeft,
     score
   } = useQuiz('MOCK_EXAM', examQuestions, true, TIME_LIMIT);
+
+  // before the early return below: hooks must run on every render
+  useCalculatorFor(examQuestions[currentIdx]?.category === 'problem');
 
   if (!isReady || examQuestions.length === 0) {
     return (
