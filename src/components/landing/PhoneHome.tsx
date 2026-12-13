@@ -8,7 +8,7 @@ import { CoinIcon } from '../play/CoinIcon';
  * A still of the CEEPA home screen for the landing-page iPhone.
  * Laid out at 393 x 852 points; IPhone scales it. Sample data only.
  */
-const StatusBar: React.FC = () => (
+export const StatusBar: React.FC = () => (
   <div className="flex h-[54px] items-center justify-between px-8 pt-1 text-[15px] font-semibold text-slate-900 dark:text-slate-50">
     <span className="w-14 text-center">9:41</span>
     <span className="flex items-center gap-1.5">

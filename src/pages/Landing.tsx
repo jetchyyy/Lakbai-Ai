@@ -23,6 +23,7 @@ import { PartnerInquirySection } from '../components/plans/PartnerInquirySection
 import { GreekKey, Laurel, MeanderField } from '../components/common/Greek';
 import { IPhone } from '../components/landing/IPhone';
 import { PhoneHome } from '../components/landing/PhoneHome';
+import { ShowcaseMarquee } from '../components/landing/ShowcaseMarquee';
 
 /** Inline highlight in the hero copy: soft orange pill with an icon. */
 const HeroChip: React.FC<{ icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }> = ({ icon: Icon, children }) => (
@@ -236,6 +237,14 @@ export const Landing: React.FC = () => {
                 </motion.div>
               ))}
             </dl>
+          </section>
+
+          {/* App screenshots marquee */}
+          <section className="py-10">
+            <div className="max-w-6xl mx-auto px-4 md:px-6 mb-6">
+              <SectionHead eyebrow="Inside the app" title="Everything you need to pass, in one app" />
+            </div>
+            <ShowcaseMarquee />
           </section>
 
           {/* Topics marquee */}
