@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useCalculatorFor } from '../components/calculator/calcStore';
 import { allowUnload } from '../lib/dailyGoal';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Clock, AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, CheckCircle2, Bookmark } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
@@ -11,8 +11,9 @@ import { ScoreModal } from '../components/quiz/ScoreModal';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useQuiz } from '../hooks/useQuiz';
 import { useFreeLimits } from '../lib/plan';
-import { shuffleArray } from '../lib/utils';
-import { Question } from '../types';
+import { buildMockPaper } from '../lib/mockExam';
+import { Question, SubjectCode } from '../types';
+import subjectsData from '../data/subjects.json';
 
 import { getPool } from '../data/questionBank';
 import { useTrack } from '../lib/tracks';
@@ -21,6 +22,12 @@ export const MockExam: React.FC = () => {
   const { isPro, canTakeMock, mockLimit } = useFreeLimits();
   // Latch eligibility on mount so finishing the 1 free mock exam still shows the score report.
   const [allowed] = useState(() => isPro || canTakeMock);
+
+  const track = useTrack();
+  const [params] = useSearchParams();
+  const papers = track.mock.papers;
+  const picked = params.get('subject')?.toUpperCase() as SubjectCode | undefined;
+  const subject = papers && picked && papers[picked] ? picked : undefined;
 
   if (!isPro && !allowed) {
     return (
@@ -34,10 +41,63 @@ export const MockExam: React.FC = () => {
     );
   }
 
-  return <MockExamSession />;
+  // Board style: pick one subject paper first.
+  if (papers && !subject) return <MockPaperPicker papers={papers} freeLeft={isPro ? null : mockLimit} />;
+  return <MockExamSession key={subject ?? 'all'} subject={subject} />;
 };
 
-const MockExamSession: React.FC = () => {
+const SUBJECT_NAMES = Object.fromEntries((subjectsData as { code: string; name: string }[]).map((s) => [s.code, s.name]));
+
+/** Choose which board exam paper to take, like one CPALE session. */
+const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; freeLeft: number | null }> = ({ papers, freeLeft }) => {
+  const navigate = useNavigate();
+  const track = useTrack();
+  const hours = track.mock.minutes / 60;
+  return (
+    <PageWrapper>
+      <button
+        onClick={() => navigate('/')}
+        className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors mb-6"
+      >
+        <ArrowLeft className="w-4 h-4" /> Back
+      </button>
+      <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">Mock Board Exam</h1>
+      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
+        Pick a subject and take its paper the way the {track.short} runs it: {hours} hours, one sitting, passing mark {track.mock.passing}%. Every
+        paper is freshly shuffled from the question bank, so no two are the same.
+      </p>
+      {freeLeft !== null && (
+        <p className="mt-3 inline-block text-xs font-semibold rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 px-3 py-1.5">
+          Free plan: {freeLeft} mock paper included. Pro unlocks unlimited papers.
+        </p>
+      )}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+        {(Object.entries(papers) as [SubjectCode, number][]).map(([code, items]) => (
+          <button
+            key={code}
+            type="button"
+            onClick={() => navigate(`/mock-exam?subject=${code}`)}
+            className="group text-left"
+          >
+            <Card className="p-5 h-full border-2 border-transparent group-hover:border-blue-300 dark:group-hover:border-blue-800 transition-colors">
+              <div className="flex items-center justify-between">
+                <span className="font-display font-extrabold text-xl text-slate-900 dark:text-slate-50">{code}</span>
+                <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 min-h-[2rem]">{SUBJECT_NAMES[code] ?? code}</p>
+              <p className="flex items-center gap-3 mt-3 text-xs font-bold text-slate-600 dark:text-slate-300">
+                <span>{items} items</span>
+                <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {hours} hours</span>
+              </p>
+            </Card>
+          </button>
+        ))}
+      </div>
+    </PageWrapper>
+  );
+};
+
+const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
   const navigate = useNavigate();
   const [examQuestions, setExamQuestions] = useState<Question[]>([]);
   const [isReady, setIsReady] = useState(false);
@@ -47,26 +107,13 @@ const MockExamSession: React.FC = () => {
   const TIME_LIMIT = mock.minutes * 60;
 
   useEffect(() => {
-    // The mock draws from every subject of the user's track (CPA: all of it; certifications: their exam length)
-    const combinedPool = getPool('ALL', 'all', null, track.subjects);
-    const drawn = shuffleArray(combinedPool).slice(0, mock.items === 'all' ? undefined : mock.items);
-    const shuffled = drawn.map((q, idx) => {
-      // Safe option shuffling keeping correct answer index aligned
-      const originalOptions = [...q.options];
-      const correctText = originalOptions[q.answer];
-      const shuffledOptions = shuffleArray(originalOptions);
-      const newAnswerIdx = shuffledOptions.indexOf(correctText);
-      return {
-        ...q,
-        id: `mock-${idx}-${q.id}`,
-        options: shuffledOptions,
-        answer: newAnswerIdx
-      };
-    });
-
-    setExamQuestions(shuffled);
+    // Board style (CPA): one subject's paper. Otherwise the track's whole pool (certifications: their exam length).
+    const paper = subject
+      ? buildMockPaper(getPool(subject, 'all'), mock.papers?.[subject] ?? mock.items)
+      : buildMockPaper(getPool('ALL', 'all', null, track.subjects), mock.items);
+    setExamQuestions(paper);
     setIsReady(true);
-  }, [track, mock.items]);
+  }, [track, mock.items, mock.papers, subject]);
 
   const {
     currentIdx,
@@ -150,7 +197,7 @@ const MockExamSession: React.FC = () => {
           timeSpent={timeSpent}
           isMock={true}
           passing={mock.passing}
-          examLabel={track.short}
+          examLabel={subject ? `${track.short} ${subject}` : track.short}
           onRetry={() => { allowUnload(); window.location.reload(); }}
           onHome={() => navigate('/')}
         />
@@ -161,7 +208,7 @@ const MockExamSession: React.FC = () => {
             Submit Examination?
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
-            You are about to submit your simulated {track.short} mock exam. You have completed {totalQuestions - unansweredCount} of {totalQuestions} questions.
+            You are about to submit your simulated {track.short}{subject ? ` ${subject}` : ''} mock exam. You have completed {totalQuestions - unansweredCount} of {totalQuestions} questions.
             {unansweredCount > 0 && ` You still have ${unansweredCount} unanswered questions.`}
           </p>
           <div className="flex gap-3">

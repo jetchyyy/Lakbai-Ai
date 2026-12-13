@@ -293,7 +293,11 @@ export const Home: React.FC = () => {
                 </div>
                 <div className="text-left">
                   <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Simulate Mock Exam</p>
-                  <p className="text-[10px] text-slate-400 font-medium">100 Board Exam timed items</p>
+                  <p className="text-[10px] text-slate-400 font-medium">
+                    {track.mock.papers
+                      ? `Board style: ${Math.min(...Object.values(track.mock.papers).map(Number))}–${Math.max(...Object.values(track.mock.papers).map(Number))} items per subject`
+                      : `${track.mock.items === 'all' ? 'All' : track.mock.items} timed items`}
+                  </p>
                 </div>
               </div>
               <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />

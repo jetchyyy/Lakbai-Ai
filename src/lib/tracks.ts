@@ -15,8 +15,12 @@ export interface Track {
   /** Who runs the exam, shown under the name in onboarding. */
   issuer: string;
   subjects: SubjectCode[];
-  /** The mock exam: items drawn from the track's pool, time limit, passing mark. */
-  mock: { items: number | 'all'; minutes: number; passing: number };
+  /**
+   * The mock exam: items drawn from the track's pool, time limit, passing mark.
+   * With `papers`, it's board style: the person picks one subject paper with that many items
+   * (and `minutes` is per paper), freshly reshuffled from the bank every time.
+   */
+  mock: { items: number | 'all'; minutes: number; passing: number; papers?: Partial<Record<SubjectCode, number>> };
 }
 
 const ALL_TRACKS: Record<TrackId, Track> = {
@@ -26,7 +30,8 @@ const ALL_TRACKS: Record<TrackId, Track> = {
     short: 'CPALE',
     issuer: 'PRC Board of Accountancy · 6 subjects',
     subjects: ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS'],
-    mock: { items: 'all', minutes: 120, passing: 75 },
+    // CPALE: one 3-hour paper per subject, 70 items each, RFBT 100.
+    mock: { items: 70, minutes: 180, passing: 75, papers: { FAR: 70, AFAR: 70, AUD: 70, TAX: 70, MAS: 70, RFBT: 100 } },
   },
   ctt: {
     id: 'ctt',
