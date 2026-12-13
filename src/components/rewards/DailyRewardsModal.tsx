@@ -5,22 +5,18 @@ import { Button } from '../common/Button';
 import { CoinIcon } from '../play/CoinIcon';
 import { useSession } from '../../lib/auth';
 import { formatCountdown } from '../../game/daily';
-import { CHECKIN_DAYS, checkinReward, msUntilManilaMidnight, WHEEL } from '../../shared/rewards';
-import { claimCheckin, closeRewards, spinWheel, useRewards } from '../../lib/rewards';
-import { LuckyWheel, rotationFor } from './LuckyWheel';
+import { CHECKIN_DAYS, checkinReward } from '../../shared/rewards';
+import { claimCheckin, closeRewards, openSpin, useResetCountdown, useRewards } from '../../lib/rewards';
 
-const SPIN_MS = 4300;
-
-/** The daily rewards popup: 30-day check-in calendar, then the lucky spin. */
+/** The daily check-in popup: the 30-day calendar. The lucky spin has its own popup. */
 export const DailyRewardsModal: React.FC = () => {
-  const { status, open } = useRewards();
+  const { status, open: which } = useRewards();
+  const open = which === 'checkin';
+  const ms = useResetCountdown();
   const { setProUntil } = useSession();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [rotation, setRotation] = useState(0);
-  const [spinning, setSpinning] = useState(false);
-  const [showOdds, setShowOdds] = useState(false);
   // remember "you missed a day" from before the claim, since the claim clears it
   const [missed, setMissed] = useState(false);
 
@@ -36,10 +32,10 @@ export const DailyRewardsModal: React.FC = () => {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !spinning && closeRewards();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeRewards();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, spinning]);
+  }, [open]);
 
   if (!status) return null;
 
@@ -61,32 +57,6 @@ export const DailyRewardsModal: React.FC = () => {
     }
   };
 
-  const spin = async () => {
-    setBusy(true);
-    setError(null);
-    setMessage(null);
-    try {
-      const r = await spinWheel();
-      if (!r.spun || !r.slice) {
-        setBusy(false);
-        return;
-      }
-      const slice = r.slice;
-      setSpinning(true);
-      setRotation((from) => rotationFor(slice, from));
-      window.setTimeout(() => {
-        setSpinning(false);
-        setBusy(false);
-        if (slice === 'again') setMessage('Spin Again! You get another free spin.');
-        else if (slice === 'c100') setMessage('JACKPOT! +100 coins');
-        else setMessage(`+${r.coins} ${r.coins === 1 ? 'coin' : 'coins'}`);
-      }, SPIN_MS);
-    } catch {
-      setError('Could not spin right now. Check your connection and try again.');
-      setBusy(false);
-    }
-  };
-
   const done = (d: number) => d < status.day || (d === status.day && status.claimedToday);
 
   return (
@@ -98,7 +68,7 @@ export const DailyRewardsModal: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"
-            onClick={() => !spinning && closeRewards()}
+            onClick={closeRewards}
           />
           <motion.div
             role="dialog"
@@ -113,7 +83,6 @@ export const DailyRewardsModal: React.FC = () => {
             <button
               type="button"
               onClick={closeRewards}
-              disabled={spinning}
               aria-label="Close"
               className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40"
             >
@@ -175,7 +144,7 @@ export const DailyRewardsModal: React.FC = () => {
             <div className="mt-4">
               {status.claimedToday ? (
                 <p className="text-center text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-                  Today&rsquo;s check-in is done. Next one in {formatCountdown(msUntilManilaMidnight())}.
+                  Today&rsquo;s check-in is done. Next one in {formatCountdown(ms)}.
                 </p>
               ) : (
                 <Button variant="accent" size="lg" fullWidth onClick={claim} disabled={busy}>
@@ -184,45 +153,20 @@ export const DailyRewardsModal: React.FC = () => {
               )}
             </div>
 
-            {/* Lucky spin */}
-            <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
-              <div className="flex items-center justify-between">
-                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-slate-50">Lucky spin</h3>
-                <button type="button" onClick={() => setShowOdds((v) => !v)} className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-                  {showOdds ? 'Hide odds' : 'Odds'}
-                </button>
-              </div>
-              {showOdds && (
-                <table className="mt-2 w-full text-xs text-slate-600 dark:text-slate-300">
-                  <tbody>
-                    {WHEEL.map((w) => (
-                      <tr key={w.id} className="border-b border-slate-100 dark:border-slate-800 last:border-0">
-                        <td className="py-1">{w.id === 'again' ? 'Spin Again' : `${w.coins} ${w.coins === 1 ? 'coin' : 'coins'}${w.id === 'c100' ? ' (jackpot)' : ''}`}</td>
-                        <td className="py-1 text-right tabular-nums">{(w.weight / 10).toLocaleString(undefined, { maximumFractionDigits: 1 })}%</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              <div className="mt-4">
-                <LuckyWheel rotation={rotation} spinning={spinning} />
-              </div>
-              <div aria-live="polite" className="min-h-[1.5rem] mt-3 text-center text-sm font-bold text-slate-800 dark:text-slate-100">
-                {message}
-                {error && <span className="text-rose-600 dark:text-rose-400 font-medium">{error}</span>}
-              </div>
-              <div className="mt-2">
-                {status.spinsLeft > 0 || spinning ? (
-                  <Button variant="primary" size="lg" fullWidth onClick={spin} disabled={busy || spinning}>
-                    {spinning ? 'Spinning…' : 'Spin the wheel'}
-                  </Button>
-                ) : (
-                  <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-                    Next free spin in {formatCountdown(msUntilManilaMidnight())}.
-                  </p>
-                )}
-              </div>
+            <div aria-live="polite" className="min-h-[1.25rem] mt-3 text-center text-sm font-bold text-slate-800 dark:text-slate-100">
+              {message}
+              {error && <span className="text-rose-600 dark:text-rose-400 font-medium">{error}</span>}
             </div>
+
+            {status.claimedToday && status.spinsLeft > 0 && (
+              <button
+                type="button"
+                onClick={openSpin}
+                className="mt-3 w-full rounded-2xl bg-gradient-to-b from-yellow-300 to-amber-500 py-3 font-display font-black text-red-800 shadow-[0_4px_0_#92400E] active:translate-y-[2px] active:shadow-[0_2px_0_#92400E]"
+              >
+                Try your free Lucky Spin
+              </button>
+            )}
           </motion.div>
         </div>
       )}

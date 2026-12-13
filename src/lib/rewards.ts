@@ -1,7 +1,7 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { api } from './api';
 import { grantRewardCoins } from '../game/store';
-import type { ClaimResult, RewardsStatus, SpinResult } from '../shared/rewards';
+import { msUntilManilaMidnight, type ClaimResult, type RewardsStatus, type SpinResult } from '../shared/rewards';
 
 /**
  * Daily rewards state shared by the popup and the top-bar chip. The server decides every
@@ -9,10 +9,11 @@ import type { ClaimResult, RewardsStatus, SpinResult } from '../shared/rewards';
  */
 interface RewardsState {
   status: RewardsStatus | null;
-  open: boolean;
+  /** Which popup is showing: the check-in calendar, the lucky spin, or neither. */
+  open: 'checkin' | 'spin' | null;
 }
 
-let state: RewardsState = { status: null, open: false };
+let state: RewardsState = { status: null, open: null };
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<RewardsState>) {
@@ -29,14 +30,31 @@ export function useRewards(): RewardsState {
   return useSyncExternalStore(subscribe, () => state, () => state);
 }
 
-/** True while the rewards popup is open, so other prompts can wait their turn. */
-export const isRewardsOpen = () => state.open;
+/** True while a rewards popup is open, so other prompts can wait their turn. */
+export const isRewardsOpen = () => state.open !== null;
 
-export const openRewards = () => set({ open: true });
-export const closeRewards = () => set({ open: false });
+export const openRewards = () => set({ open: 'checkin' });
+export const openSpin = () => set({ open: 'spin' });
+export const closeRewards = () => set({ open: null });
 
-/** Something to collect today: the check-in or a spin. */
-export const hasUnclaimed = (s: RewardsStatus | null) => !!s && (!s.claimedToday || s.spinsLeft > 0);
+/** Today's check-in hasn't been claimed yet. */
+export const checkinWaiting = (s: RewardsStatus | null) => !!s && !s.claimedToday;
+
+/** Milliseconds until the daily reset, ticking every second. Refreshes the status when a new day starts. */
+export function useResetCountdown(): number {
+  const [ms, setMs] = useState(() => msUntilManilaMidnight());
+  useEffect(() => {
+    let prev = msUntilManilaMidnight();
+    const t = window.setInterval(() => {
+      const left = msUntilManilaMidnight();
+      if (left > prev) loadRewards(); // a new day just started
+      prev = left;
+      setMs(left);
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, []);
+  return ms;
+}
 
 let loading: Promise<RewardsStatus | null> | null = null;
 
@@ -72,9 +90,9 @@ export async function spinWheel(): Promise<SpinResult> {
 
 const POPUP_KEY = 'ceepa-rewards-popup:';
 
-/** Whether to pop the rewards up on its own: once per Manila day, only when something is waiting. */
+/** Whether to pop the check-in up on its own: once per Manila day, only while it's unclaimed. */
 export function shouldAutoOpen(userId: string, s: RewardsStatus | null): boolean {
-  if (!hasUnclaimed(s)) return false;
+  if (!checkinWaiting(s)) return false;
   try {
     return localStorage.getItem(POPUP_KEY + userId) !== s!.today;
   } catch {

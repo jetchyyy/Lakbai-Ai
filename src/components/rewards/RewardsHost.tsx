@@ -3,11 +3,13 @@ import { useLocation } from 'react-router-dom';
 import { useSession } from '../../lib/auth';
 import { loadRewards, markAutoOpened, openRewards, shouldAutoOpen, useRewards } from '../../lib/rewards';
 import { DailyRewardsModal } from './DailyRewardsModal';
+import { LuckySpinModal } from './LuckySpinModal';
+import { SPIN_WIDGET_PAGES, SpinWidget } from './SpinWidget';
 
 /** Pages where popping up is fine: never during a quiz, exam, live room or game round. */
-const CALM_PAGES = ['/', '/play', '/subjects', '/analytics', '/mistakes', '/leaderboard'];
+const CALM_PAGES = SPIN_WIDGET_PAGES;
 
-/** Loads today's rewards and pops them up once a day on a calm page. */
+/** Loads today's rewards, pops the check-in up once a day on a calm page, and hosts the lucky spin. */
 export const RewardsHost: React.FC = () => {
   const { session, status: authStatus } = useSession();
   const { status } = useRewards();
@@ -25,7 +27,13 @@ export const RewardsHost: React.FC = () => {
     openRewards();
   }, [userId, status, pathname]);
 
-  return <DailyRewardsModal />;
+  return (
+    <>
+      <DailyRewardsModal />
+      <LuckySpinModal />
+      <SpinWidget />
+    </>
+  );
 };
 
 export default RewardsHost;

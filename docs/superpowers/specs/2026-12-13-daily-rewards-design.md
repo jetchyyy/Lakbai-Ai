@@ -30,7 +30,6 @@ rate), and a visible share of users reach Day 7, 14, 21, 30.
 ## Anti-goals (it fails even if it "works" when...)
 
 - People can farm Pro by changing their phone's date or replaying requests.
-- The wheel looks easier to win than it is.
 - The popup stacks on top of the other prompts (install, notifications,
   referral spotlight, offer banner) or nags more than once a day.
 - It weakens the Free tier or the value of paid Pro (see the monetization notes:
@@ -90,8 +89,11 @@ rate), and a visible share of users reach Day 7, 14, 21, 30.
 4. **Spin Again** gives one extra spin right away and can repeat. Each extra
    spin is its own server call, allowed only while an unused re-spin from that
    day exists.
-5. **Honest wheel:** slice widths on the wheel match the odds (the jackpot slice
-   is visibly thin), and an "Odds" link shows the table above.
+5. **Wheel look (user decision, 2026-12-13, replaces the "honest wheel" call):** a
+   game-style wheel with 8 equal slots (100 jackpot, 1, 20, 5, Spin Again, 10,
+   50, 1). Odds are not shown to players. The server's odds are unchanged.
+   The spin is separate from the check-in: it has its own popup, opened from a
+   floating mini wheel that shows "SPIN!" or a countdown to the next free spin.
 6. **Already Pro on Day 30:** the 30 days stack on top of any remaining Pro
    (`greatest(coalesce(pro_until, now()), now()) + 30 days`, same as other
    credits).

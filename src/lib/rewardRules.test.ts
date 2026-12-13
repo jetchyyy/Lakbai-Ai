@@ -42,18 +42,25 @@ describe('Manila day', () => {
 });
 
 describe('wheel landing', () => {
-  it('stops with the won slice under the top pointer', async () => {
-    const { rotationFor, SLICE_ANGLES } = await import('../components/rewards/LuckyWheel');
+  it('stops with a slot showing the won prize under the top pointer', async () => {
+    const { rotationFor, WHEEL_SLOTS } = await import('../components/rewards/LuckyWheel');
+    const deg = 360 / WHEEL_SLOTS.length;
     let from = 0;
-    for (const s of SLICE_ANGLES) {
+    for (const w of WHEEL) {
       for (const r of [0, 0.5, 0.999]) {
-        const rot = rotationFor(s.id, from, () => r);
-        expect(rot - from).toBeGreaterThanOrEqual(360 * 5);
+        const rot = rotationFor(w.id, from, () => r);
+        expect(rot - from).toBeGreaterThanOrEqual(360 * 6);
         const under = (((-rot) % 360) + 360) % 360; // wheel angle now at the pointer
-        expect(under).toBeGreaterThan(s.start);
-        expect(under).toBeLessThan(s.end);
+        const slot = WHEEL_SLOTS[Math.floor(under / deg)];
+        expect(slot.id).toBe(w.id);
+        expect(under % deg).toBeGreaterThan(0.1 * deg); // not on a slot edge
+        expect(under % deg).toBeLessThan(0.9 * deg);
         from = rot;
       }
     }
+  });
+  it('paints every prize at least once', async () => {
+    const { WHEEL_SLOTS } = await import('../components/rewards/LuckyWheel');
+    for (const w of WHEEL) expect(WHEEL_SLOTS.some((s) => s.id === w.id)).toBe(true);
   });
 });
