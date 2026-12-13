@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { AlertTriangle, ClipboardList, FileText, UserRound, X } from 'lucide-react';
 import type { BirGuide } from '../../data/resources/birGuides';
 
@@ -93,6 +94,13 @@ export const BirGuideSheet: React.FC<{ guide: BirGuide | null; name?: string; on
               </section>
 
               <p className="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-200 font-semibold px-4 py-3">{guide.result}</p>
+
+              <Link
+                to={`/play/bir-forms/${encodeURIComponent(guide.form)}`}
+                className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-3"
+              >
+                <FileText className="w-4 h-4" /> Practice filling out Form {guide.form}
+              </Link>
 
               <section>
                 <h3 className="flex items-center gap-2 font-bold text-slate-900 dark:text-slate-50 mb-2">

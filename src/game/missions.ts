@@ -3,7 +3,7 @@ import { SUBJECT_CODES } from '../types';
 import { pick, seededRandom, shuffleWith } from './random';
 
 export type { SubjectCode };
-export type GameId = 'run' | 'swipe' | 'match' | 'lightning' | 'crossword' | 'snl' | 'pet' | 'boss' | 'daily' | 'journal' | 'hangman' | 'spot';
+export type GameId = 'run' | 'swipe' | 'match' | 'lightning' | 'crossword' | 'snl' | 'pet' | 'boss' | 'daily' | 'journal' | 'hangman' | 'spot' | 'birform';
 
 export type GameEvent =
   | { type: 'answer'; subject: SubjectCode; category: QuestionCategory; correct: boolean; combo: number; source: GameId | 'practice' | 'quiz' | 'mock' }
@@ -18,7 +18,7 @@ export type GameEvent =
   /** Today's Daily Challenge was finished; `date` is the local YYYY-MM-DD it was played for. */
   | { type: 'daily_complete'; date: string; score: number; total: number }
   /** A round of a puzzle game (Journal Entry Builder, Term Hangman, Spot the Error) ended. */
-  | { type: 'puzzle_complete'; game: 'journal' | 'hangman' | 'spot'; correct: number; total: number }
+  | { type: 'puzzle_complete'; game: 'journal' | 'hangman' | 'spot' | 'birform'; correct: number; total: number }
   /**
    * The player left a round before finishing it. Pays XP and coins for what they got right
    * (and coins for what they answered) without counting as a finished round for missions,

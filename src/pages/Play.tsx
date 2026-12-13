@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarCheck, ChevronRight, Dices, Egg, NotebookPen, ScanSearch, SpellCheck, Swords, Layers, PenLine, Puzzle, Radio, Timer, Trophy, X, Zap } from 'lucide-react';
+import { FileText, CalendarCheck, ChevronRight, Dices, Egg, NotebookPen, ScanSearch, SpellCheck, Swords, Layers, PenLine, Puzzle, Radio, Timer, Trophy, X, Zap } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Ody } from '../components/common/Ody';
 import { RankCard } from '../components/play/RankCard';
@@ -12,6 +12,7 @@ import { useGameProgress } from '../hooks/useGameProgress';
 import { useCoins } from '../hooks/useCoins';
 import { usePlayFilters } from '../hooks/usePlayFilters';
 import { RANKS, rankForXp } from '../game/xp';
+import { useTrack } from '../lib/tracks';
 
 const RANK_SEEN_KEY = 'cpa-rank-seen';
 
@@ -28,6 +29,7 @@ const GAMES = [
   { path: 'journal', name: 'Journal Entries', blurb: 'Build the debit and credit entry', icon: NotebookPen },
   { path: 'term-guess', name: 'Term Guess', blurb: 'Guess the term letter by letter', icon: SpellCheck },
   { path: 'spot-the-error', name: 'Spot the Error', blurb: 'Find the wrong line in a statement', icon: ScanSearch },
+  { path: 'bir-forms', name: 'Fill the BIR Form', blurb: 'Fill out a real-style return, then check it', icon: FileText, tracks: ['cpa', 'ctt'] },
 ];
 
 function readSeen(): string | null {
@@ -47,6 +49,7 @@ function writeSeen(id: string) {
 
 export const Play: React.FC = () => {
   const { progress } = useGameProgress();
+  const track = useTrack();
   const { coins } = useCoins();
   const { subject, type, topic, setFilters, query } = usePlayFilters();
   const current = rankForXp(progress.xp).rank;
@@ -128,7 +131,7 @@ export const Play: React.FC = () => {
           <PlayFilters subject={subject} type={type} topic={topic} onChange={setFilters} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-          {GAMES.map(({ path, name, blurb, icon: Icon }) => (
+          {GAMES.filter((g) => !('tracks' in g) || (g.tracks as string[]).includes(track.id)).map(({ path, name, blurb, icon: Icon }) => (
             <Link
               key={path}
               to={`/play/${path}${query}`}

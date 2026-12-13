@@ -61,6 +61,7 @@ const DailyChallenge = lazy(() => import('./pages/play/DailyChallenge'));
 const JournalBuilder = lazy(() => import('./pages/play/JournalBuilder'));
 const TermGuess = lazy(() => import('./pages/play/TermGuess'));
 const SpotTheError = lazy(() => import('./pages/play/SpotTheError'));
+const BirFormPractice = lazy(() => import('./pages/play/BirFormPractice'));
 const LiveHub = lazy(() => import('./pages/play/live/LiveHub'));
 const LiveRoom = lazy(() => import('./pages/play/live/LiveRoom'));
 
@@ -229,6 +230,8 @@ const AppShell: React.FC = () => {
               <Route path="/play/boss" element={<BossBattle />} />
               <Route path="/play/daily" element={<DailyChallenge />} />
               <Route path="/play/journal" element={<JournalBuilder />} />
+              <Route path="/play/bir-forms" element={<BirFormPractice />} />
+              <Route path="/play/bir-forms/:form" element={<BirFormPractice />} />
               <Route path="/play/term-guess" element={<TermGuess />} />
               <Route path="/play/spot-the-error" element={<SpotTheError />} />
               <Route path="/play/live" element={<LiveHub />} />
