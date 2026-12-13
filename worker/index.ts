@@ -1913,7 +1913,8 @@ function cleanProfile(p: Partial<ApiProfile>): ApiProfile {
 /** Cloudflare Turnstile check. Skipped until TURNSTILE_SECRET is set. */
 async function verifyHuman(request: Request, env: Env, token: unknown) {
   if (!env.TURNSTILE_SECRET) return;
-  if (typeof token !== 'string' || !token || token.length > 2048) throw new HttpError(400, 'Please wait for the security check to finish, then try again.');
+  // 403 tells the app to get a fresh token and try once more on its own.
+  if (typeof token !== 'string' || !token || token.length > 2048) throw new HttpError(403, 'Please wait for the security check to finish, then try again.');
   const form = new FormData();
   form.append('secret', env.TURNSTILE_SECRET);
   form.append('response', token);
@@ -1923,7 +1924,7 @@ async function verifyHuman(request: Request, env: Env, token: unknown) {
   // If Turnstile itself is down, don't lock everyone out; the rate limits still apply.
   if (!res || !res.ok) return;
   const out = (await res.json().catch(() => ({}))) as { success?: boolean };
-  if (!out.success) throw new HttpError(400, 'We couldn’t confirm you’re not a bot. Refresh the page and try again.');
+  if (!out.success) throw new HttpError(403, 'We couldn’t confirm you’re not a bot. Refresh the page and try again.');
 }
 
 async function rateLimit(request: Request, env: Env, path: string) {

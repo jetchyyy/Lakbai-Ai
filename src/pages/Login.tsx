@@ -5,7 +5,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { AuthShell } from '../components/auth/AuthShell';
 import { EmailCodeForm } from '../components/auth/EmailCodeForm';
-import { BOT_CHECK_FAILED, BOT_CHECK_WAIT, TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
+import { TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
 import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
 import { authErrorText, friendlyAuthError, useSession } from '../lib/auth';
@@ -35,15 +35,10 @@ export const Login: React.FC = () => {
     const addr = email.trim();
     if (!EMAIL_RE.test(addr)) return setError('Enter a valid email address.');
     if (usePassword && !password) return setError('Enter your password.');
-    if (!usePassword && !ts.ready) return setError(ts.failed ? BOT_CHECK_FAILED : BOT_CHECK_WAIT);
     setBusy(true);
     try {
       if (!usePassword) {
-        try {
-          await api('/api/auth/code', { body: { email: addr, turnstile: ts.token } });
-        } finally {
-          ts.reset(); // tokens are single-use
-        }
+        await ts.run((turnstile) => api('/api/auth/code', { body: { email: addr, turnstile } }));
         setSentTo(addr);
         return;
       }

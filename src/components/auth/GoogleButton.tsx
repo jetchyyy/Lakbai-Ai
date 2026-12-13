@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { authProviders } from '../../lib/authProviders';
 
 /** Is Google sign-in switched on in Supabase? */
-const isGoogleEnabled = () => authProviders().then((p) => p.google);
+const isGoogleEnabled = () => authProviders().then((p) => p.google, () => false);
 
 /**
  * "Continue with Google" plus the "or use email" divider. Renders nothing until

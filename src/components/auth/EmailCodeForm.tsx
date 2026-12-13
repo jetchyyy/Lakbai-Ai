@@ -6,7 +6,7 @@ import { authErrorText } from '../../lib/auth';
 import { cn } from '../../lib/utils';
 import { ApiError } from '../../lib/api';
 import { GoogleSignIn } from './GoogleButton';
-import { BOT_CHECK_FAILED, BOT_CHECK_WAIT, EMAIL_COOLDOWN_S, TurnstileNote, useCooldown, useTurnstile } from './useTurnstile';
+import { EMAIL_COOLDOWN_S, TurnstileNote, useCooldown, useTurnstile } from './useTurnstile';
 
 /**
  * Enter the code from a confirm or login email. The email also has a link, but on a phone
@@ -45,22 +45,18 @@ export const EmailCodeForm: React.FC<{ email: string; onVerified: () => Promise<
     });
   };
 
-  const resend = () => {
-    if (!ts.ready) return setError(ts.failed ? BOT_CHECK_FAILED : BOT_CHECK_WAIT);
-    return run(async () => {
+  const resend = () =>
+    run(async () => {
       try {
-        await api('/api/auth/code', { body: { email, turnstile: ts.token } });
+        await ts.run((turnstile) => api('/api/auth/code', { body: { email, turnstile } }));
       } catch (err) {
         if (err instanceof ApiError && err.status >= 500) setEmailDown(true);
         throw err;
-      } finally {
-        ts.reset();
       }
       setCode('');
       setNotice('New code sent.');
       cooldown.start();
     });
-  };
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4 text-left">
@@ -95,7 +91,7 @@ export const EmailCodeForm: React.FC<{ email: string; onVerified: () => Promise<
       </p>
       {ts.widget}
       <TurnstileNote ts={ts} />
-      {emailDown && <GoogleSignIn below />}
+      {(emailDown || ts.failed) && <GoogleSignIn below />}
     </form>
   );
 };

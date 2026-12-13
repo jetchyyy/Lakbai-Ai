@@ -4,7 +4,7 @@ import { MailCheck } from 'lucide-react';
 import { AuthShell } from '../components/auth/AuthShell';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
 import { Button } from '../components/common/Button';
-import { BOT_CHECK_FAILED, BOT_CHECK_WAIT, TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
+import { TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
 import { authErrorText } from '../lib/auth';
 import { api } from '../lib/api';
 
@@ -19,10 +19,9 @@ export const ForgotPassword: React.FC = () => {
     e.preventDefault();
     const addr = email.trim();
     if (!EMAIL_RE.test(addr)) return setError('Enter a valid email address.');
-    if (!ts.ready) return setError(ts.failed ? BOT_CHECK_FAILED : BOT_CHECK_WAIT);
     setBusy(true);
     try {
-      await api('/api/auth/forgot', { body: { email: addr, turnstile: ts.token } }).finally(ts.reset);
+      await ts.run((turnstile) => api('/api/auth/forgot', { body: { email: addr, turnstile } }));
       setSent(true); // shown whether or not the email has an account, so accounts can't be probed
     } catch (err) {
       setError(authErrorText(err));

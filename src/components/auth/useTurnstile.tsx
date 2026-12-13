@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { authProviders } from '../../lib/authProviders';
+import { ApiError } from '../../lib/api';
+import { authProviders, resetAuthProviders } from '../../lib/authProviders';
 
 interface TurnstileApi {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
@@ -12,87 +13,184 @@ declare global {
   }
 }
 
-let scriptLoad: Promise<TurnstileApi | null> | null = null;
-function loadTurnstile(): Promise<TurnstileApi | null> {
-  return (scriptLoad ??= new Promise((resolve) => {
+/** Loads Cloudflare's script once. A failed load isn't cached, so a later call tries again. */
+let scriptLoad: Promise<TurnstileApi> | null = null;
+function loadTurnstile(): Promise<TurnstileApi> {
+  return (scriptLoad ??= new Promise<TurnstileApi>((resolve, reject) => {
     if (window.turnstile) return resolve(window.turnstile);
     const s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     s.async = true;
-    s.onload = () => resolve(window.turnstile ?? null);
+    s.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('turnstile missing')));
     s.onerror = () => {
-      scriptLoad = null;
-      resolve(null);
+      s.remove();
+      reject(new Error('turnstile blocked'));
     };
     document.head.appendChild(s);
+  }).catch((err) => {
+    scriptLoad = null;
+    throw err;
   }));
+}
+
+export const BOT_CHECK_FAILED = 'The security check couldn’t finish. Check your connection, turn off ad blockers for this site, or continue with Google.';
+
+/** How long a click waits for the check to finish before giving up. */
+const WAIT_MS = 45_000; // long enough to tick the checkbox if Cloudflare shows one
+/** Automatic re-tries of the widget after an error, before telling the person. */
+const MAX_AUTO_RETRIES = 3;
+
+/** Shown as-is by authErrorText (status 0 = never reached the server). */
+class BotCheckError extends ApiError {
+  constructor(message: string) {
+    super(0, message);
+  }
 }
 
 /**
  * Cloudflare Turnstile bot check for the forms that send emails. Usually invisible; it only
- * shows a checkbox when Cloudflare is unsure. Tokens are single-use, so call `reset()` after
- * each request. While the check is off (no site key), `token` is undefined and `ready` is true.
+ * shows a checkbox when Cloudflare is unsure.
+ *
+ * Use `run(token => api(...))`: it waits for a token (no "wait and click again"), retries the
+ * widget after errors, and if the server rejects the token (expired or already used) it gets
+ * a fresh one and tries once more. Tokens are single-use, so it resets the widget afterwards.
  */
 export function useTurnstile() {
-  // callback ref: the form can unmount and come back (e.g. "use a different email")
-  const [box, setBox] = useState<HTMLDivElement | null>(null);
+  const [box, setBox] = useState<HTMLDivElement | null>(null); // callback ref: the form can unmount and come back
   const widget = useRef<string | null>(null);
-  const [siteKey, setSiteKey] = useState<string | null | undefined>(undefined);
-  const [token, setToken] = useState<string | null>(null);
+  const siteKey = useRef<string | null | undefined>(undefined);
+  const token = useRef<string | null>(null);
+  const waiters = useRef<((t: string | null) => void)[]>([]);
+  const errors = useRef(0);
+  const [renderKey, setRenderKey] = useState(0);
   const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
-    let alive = true;
-    void authProviders().then((p) => alive && setSiteKey(p.turnstileSiteKey));
-    return () => {
-      alive = false;
-    };
+  const settle = (t: string | null) => {
+    token.current = t;
+    if (t) {
+      errors.current = 0;
+      setFailed(false);
+      waiters.current.splice(0).forEach((w) => w(t));
+    }
+  };
+  const giveUp = () => {
+    setFailed(true);
+    waiters.current.splice(0).forEach((w) => w(null));
+  };
+
+  const loadSiteKey = useCallback(async () => {
+    if (siteKey.current !== undefined) return siteKey.current;
+    try {
+      siteKey.current = (await authProviders()).turnstileSiteKey;
+      if (siteKey.current) setRenderKey((k) => k + 1);
+    } catch {
+      // unknown (network): ask again on the next try
+    }
+    return siteKey.current;
   }, []);
 
   useEffect(() => {
-    if (!siteKey || !box) return;
+    void loadSiteKey();
+  }, [loadSiteKey]);
+
+  // (re)render the widget whenever the container mounts, the key arrives, or a retry asks for it
+  useEffect(() => {
+    if (!box || !siteKey.current) return;
     let alive = true;
-    void loadTurnstile().then((ts) => {
-      if (!alive) return;
-      if (!ts) return setFailed(true);
-      widget.current = ts.render(box, {
-        sitekey: siteKey,
-        appearance: 'interaction-only',
-        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
-        callback: (t: string) => {
-          setToken(t);
-          setFailed(false);
-        },
-        'expired-callback': () => setToken(null),
-        'error-callback': () => {
-          setToken(null);
-          setFailed(true);
-        },
-      });
-    });
+    loadTurnstile().then(
+      (ts) => {
+        if (!alive) return;
+        widget.current = ts.render(box, {
+          sitekey: siteKey.current,
+          appearance: 'interaction-only',
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+          retry: 'auto',
+          'retry-interval': 3000,
+          'refresh-expired': 'auto',
+          callback: (t: string) => settle(t),
+          'expired-callback': () => settle(null),
+          'timeout-callback': () => settle(null),
+          'error-callback': () => {
+            settle(null);
+            errors.current += 1;
+            if (errors.current > MAX_AUTO_RETRIES) giveUp();
+            else window.setTimeout(() => widget.current && window.turnstile?.reset(widget.current), 1500 * errors.current);
+            return true; // handled here
+          },
+        });
+      },
+      () => alive && giveUp(), // script blocked or offline; getToken() tries loading again
+    );
     return () => {
       alive = false;
       if (widget.current) window.turnstile?.remove(widget.current);
       widget.current = null;
-      setToken(null);
+      token.current = null;
     };
-  }, [siteKey, box]);
+  }, [box, renderKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const reset = useCallback(() => {
-    if (!widget.current) return;
-    setToken(null);
-    window.turnstile?.reset(widget.current);
+  /** Starts over: fresh widget, fresh token. */
+  const retry = useCallback(() => {
+    errors.current = 0;
+    token.current = null;
+    setFailed(false);
+    if (widget.current && window.turnstile) window.turnstile.reset(widget.current);
+    else setRenderKey((k) => k + 1); // script never loaded or widget gone: load and render again
   }, []);
 
-  const required = !!siteKey;
+  /** A token for one request: waits for the check (up to 45 s), undefined when the check is off. */
+  const getToken = useCallback(async (): Promise<string | undefined> => {
+    const key = await loadSiteKey();
+    if (key === null) return undefined; // bot check is off
+    if (key === undefined) throw new BotCheckError(BOT_CHECK_FAILED); // couldn't even ask (offline)
+    if (token.current) return token.current;
+    if (failed || !widget.current) retry();
+    const t = await new Promise<string | null>((resolve) => {
+      const timer = window.setTimeout(() => {
+        waiters.current = waiters.current.filter((w) => w !== done);
+        resolve(null);
+      }, WAIT_MS);
+      const done = (v: string | null) => {
+        window.clearTimeout(timer);
+        resolve(v);
+      };
+      waiters.current.push(done);
+    });
+    if (!t) {
+      setFailed(true);
+      throw new BotCheckError(BOT_CHECK_FAILED);
+    }
+    return t;
+  }, [failed, loadSiteKey, retry]);
+
+  /**
+   * Runs one email request with a token. If the server says the check failed (403: expired,
+   * already used, or missing), it gets a fresh token and tries once more.
+   */
+  const run = useCallback(
+    async <T,>(send: (turnstile: string | undefined) => Promise<T>): Promise<T> => {
+      try {
+        return await send(await getToken());
+      } catch (err) {
+        if (!(err instanceof ApiError && err.status === 403)) throw err;
+        // the check may have been switched on after this page loaded: ask the server again
+        resetAuthProviders();
+        siteKey.current = undefined;
+        retry();
+        return await send(await getToken());
+      } finally {
+        token.current = null; // single-use
+        if (widget.current) window.turnstile?.reset(widget.current);
+      }
+    },
+    [getToken, retry],
+  );
+
   return {
-    /** Put this inside the form. */
+    /** Put this inside the form; usually empty unless Cloudflare needs a click. */
     widget: <div ref={setBox} className="flex justify-center empty:hidden" />,
-    /** Send as `turnstile` in the request body. */
-    token: required ? token ?? '' : undefined,
-    ready: siteKey === null || (required && !!token),
+    run,
     failed,
-    reset,
   };
 }
 
@@ -112,9 +210,10 @@ export function useCooldown(seconds: number, startNow = false) {
 /** Seconds between account emails to the same address (matches the server's claim_auth_email). */
 export const EMAIL_COOLDOWN_S = 30;
 
-export const BOT_CHECK_WAIT = 'Checking you’re not a bot…';
-export const BOT_CHECK_FAILED = 'The security check didn’t load. Refresh the page, or continue with Google.';
-
 export type Turnstile = ReturnType<typeof useTurnstile>;
 export const TurnstileNote: React.FC<{ ts: Turnstile }> = ({ ts }) =>
-  ts.failed ? <p role="alert" className="text-sm text-red-600 dark:text-red-400 text-center">{BOT_CHECK_FAILED}</p> : null;
+  ts.failed ? (
+    <p role="status" className="text-sm text-amber-700 dark:text-amber-400 text-center">
+      The security check is having trouble loading. It will try again when you continue.
+    </p>
+  ) : null;

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BOT_CHECK_FAILED, BOT_CHECK_WAIT, TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
+import { TurnstileNote, useTurnstile } from '../components/auth/useTurnstile';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -206,13 +206,14 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     if (!agreed) return setError('Please tick the box to agree to the Terms and Privacy Policy.');
     const code = refCode.trim();
     if (code && !REF_CODE_RE.test(code)) return setError('That referral code doesn’t look right. Check it or leave it blank.');
-    if (!ts.ready) return setError(ts.failed ? BOT_CHECK_FAILED : BOT_CHECK_WAIT);
 
     setBusy(true);
     try {
-      await api('/api/auth/signup', {
-        body: { email: addr, profile: toApiProfile(buildProfile(), name.trim()), acceptTerms: true, referralCode: code ? normalizeRefCode(code) : undefined, turnstile: ts.token },
-      }).finally(ts.reset);
+      await ts.run((turnstile) =>
+        api('/api/auth/signup', {
+          body: { email: addr, profile: toApiProfile(buildProfile(), name.trim()), acceptTerms: true, referralCode: code ? normalizeRefCode(code) : undefined, turnstile },
+        }),
+      );
       clearRefCode(); // the server linked it at sign-up
       setCreated(true);
       setNeedsConfirm(true);
