@@ -1670,7 +1670,7 @@ async function sendDuePushes(env: Env) {
   const due = (data ?? []) as (PushTarget & PushPayload & { subscription_id: number; expires_at: string })[];
   if (!due.length) return;
 
-  const sign = await vapidSigner(env.VAPID_JWK, 'https://ceepa.odysseyph.com');
+  const sign = await vapidSigner(env.VAPID_JWK, 'https://lakbai.odysseyph.com');
   const gone: number[] = [];
   await Promise.all(
     due.map(async (n) => {

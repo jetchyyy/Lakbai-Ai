@@ -7,7 +7,7 @@
  * Ody appears on welcome moments only, never on login or password emails (Ody Mascot Guidelines).
  * Nothing a user typed goes into an email, so sign-up can't be used to send someone a message.
  */
-const SITE = 'https://ceepa.odysseyph.com';
+const SITE = 'https://lakbai.odysseyph.com';
 const FONT = "font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif";
 const DISPLAY = "font-family:Poppins,'Segoe UI',Helvetica,Arial,sans-serif";
 

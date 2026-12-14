@@ -4,15 +4,21 @@
 //   Local: put them in .dev.vars. Production: `npx wrangler secret put SUPABASE_KEY` (and _URL),
 //   or Workers > ceepa-app > Settings > Variables and Secrets.
 // HitPay (automated payments, optional): HITPAY_API_KEY, HITPAY_WEBHOOK_SALT (the webhook endpoint's own salt),
-//   and HITPAY_SANDBOX=true while testing. Webhook URL: https://ceepa.odysseyph.com/api/hitpay/webhook
+//   and HITPAY_SANDBOX=true while testing. Webhook URL: https://lakbai.odysseyph.com/api/hitpay/webhook
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ceepa-app",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
-  // Served at ceepa.odysseyph.com (Cloudflare creates the DNS record and certificate on deploy).
-  "routes": [{ "pattern": "ceepa.odysseyph.com", "custom_domain": true }],
+  // Served at lakbai.odysseyph.com (Cloudflare creates the DNS records and certificates on deploy).
+  // ceepa.odysseyph.com stays attached so old links, QR codes and installed apps still resolve;
+  // a Cloudflare Redirect Rule sends its pages to the same path on lakbai (see docs/deploy-lakbai-domain.md).
+  // The Worker keeps its name (ceepa-app) so its secrets and Durable Objects stay in place.
+  "routes": [
+    { "pattern": "lakbai.odysseyph.com", "custom_domain": true },
+    { "pattern": "ceepa.odysseyph.com", "custom_domain": true }
+  ],
   // Turn off the *.workers.dev address so there is one canonical site (and one login cookie).
   "workers_dev": false,
   "assets": {

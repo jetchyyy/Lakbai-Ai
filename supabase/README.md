@@ -70,9 +70,10 @@ after the Worker checks the caller is an admin (or acting on their own account),
 and must never be put in the app or committed.
 
 ## 3. Authentication → URL Configuration
-- **Site URL:** `https://ceepa.odysseyph.com`
+- **Site URL:** `https://lakbai.odysseyph.com`
 - **Redirect URLs:** add
-  - `https://ceepa.odysseyph.com/**`
+  - `https://lakbai.odysseyph.com/**`
+  - `https://ceepa.odysseyph.com/**` (old address, kept while it redirects)
   - `http://localhost:5173/**` (local development)
 
   These cover the Google sign-in return address, `/api/auth/callback`.
