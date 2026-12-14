@@ -124,8 +124,8 @@ const AI_FEATURES: { icon: React.ComponentType<{ className?: string }>; title: s
   },
   {
     icon: CalendarClock,
-    title: 'Your AI study plan',
-    desc: 'Chat with Ody about your scores and it builds a day-by-day plan around your weakest topics. Included with Pro.',
+    title: 'Chat with Ody, your study coach',
+    desc: 'Tell Ody your score and it tells you what to practice next, then builds a day-by-day study plan around your weakest topics. Included with Pro.',
     soon: false,
   },
   {
