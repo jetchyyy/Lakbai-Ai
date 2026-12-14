@@ -50,6 +50,8 @@ export interface Features {
   nursing: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
+  /** Chat with Ody is switched on (it still needs Pro). */
+  odyChat?: boolean;
 }
 
 /** Days between license switches. */
