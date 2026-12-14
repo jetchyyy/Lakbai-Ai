@@ -1,3 +1,4 @@
+import { StudyPlanCard } from '../components/studyPlan/StudyPlanCard';
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { STUDY_TIME_GOAL_MINUTES } from '../game/coins';
@@ -243,6 +244,34 @@ export const Home: React.FC = () => {
         />
       </div>
 
+      {/* Ody: chat and study plan */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 empty:hidden">
+        {showOdyChat && (
+          <Link to="/ody" className="block">
+            <Card hoverable borderType="accent" className="p-4">
+              <div className="flex items-center gap-3">
+                <Ody expression="happy" size={64} decorative className="shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p className="flex items-center gap-1.5 font-display text-sm font-bold text-slate-900 dark:text-slate-50">
+                    <span>Chat with Ody</span>
+                    {!isOdyAllowed && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                        <Lock className="h-2.5 w-2.5" aria-hidden /> Pro
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    Ask what to practice next or plan your week.
+                  </p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-1 group-hover:text-blue-600" aria-hidden />
+              </div>
+            </Card>
+          </Link>
+        )}
+        <StudyPlanCard />
+      </div>
+
       {/* Main Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <StatisticsCard
@@ -372,30 +401,6 @@ export const Home: React.FC = () => {
         {/* Right Sidebar Column */}
         <div className="space-y-6">
 
-          {showOdyChat && (
-            <Link to="/ody" className="block">
-              <Card hoverable borderType="accent" className="p-4">
-                <div className="flex items-center gap-3">
-                  <Ody expression="happy" size={64} decorative className="shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-1.5 font-display text-sm font-bold text-slate-900 dark:text-slate-50">
-                      <span>Chat with Ody</span>
-                      {!isOdyAllowed && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                          <Lock className="h-2.5 w-2.5" aria-hidden /> Pro
-                        </span>
-                      )}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                      Ask what to practice next or plan your week.
-                    </p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-1 group-hover:text-blue-600" aria-hidden />
-                </div>
-              </Card>
-            </Link>
-          )}
-          
           {/* Study Tip Panel */}
           <Card className="p-6 border-l-4 border-l-blue-600 bg-blue-50/10">
             <div className="flex items-center gap-2 mb-3 text-blue-600 dark:text-blue-400">
