@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { STUDY_TIME_GOAL_MINUTES } from '../game/coins';
 import { liveStreak, todayActivity } from '../lib/activity';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Flame,
   Target,
@@ -12,7 +12,10 @@ import {
   BookOpen,
   Award,
   AlertCircle,
+  Lock,
 } from 'lucide-react';
+import { useSession } from '../lib/auth';
+import { useIsPro } from '../lib/plan';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { ReferralPromoCard } from '../components/referral/ReferralPromoCard';
 import { Card } from '../components/common/Card';
@@ -61,6 +64,10 @@ const HeroWords: React.FC<{ text: string; delay?: number; reduced?: boolean }> =
 
 export const Home: React.FC = () => {
   const navigate = useNavigate();
+  const { session } = useSession();
+  const isPro = useIsPro();
+  const showOdyChat = Boolean(session?.features.odyChat);
+  const isOdyAllowed = isPro || session?.role === 'admin';
   const { profile } = useProfile();
   const track = useTrack();
   const trackSubjects = subjectsOf(track);
@@ -364,6 +371,30 @@ export const Home: React.FC = () => {
 
         {/* Right Sidebar Column */}
         <div className="space-y-6">
+
+          {showOdyChat && (
+            <Link to="/ody" className="block">
+              <Card hoverable borderType="accent" className="p-4">
+                <div className="flex items-center gap-3">
+                  <Ody expression="happy" size={64} decorative className="shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-1.5 font-display text-sm font-bold text-slate-900 dark:text-slate-50">
+                      <span>Chat with Ody</span>
+                      {!isOdyAllowed && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                          <Lock className="h-2.5 w-2.5" aria-hidden /> Pro
+                        </span>
+                      )}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      Ask what to practice next or plan your week.
+                    </p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-1 group-hover:text-blue-600" aria-hidden />
+                </div>
+              </Card>
+            </Link>
+          )}
           
           {/* Study Tip Panel */}
           <Card className="p-6 border-l-4 border-l-blue-600 bg-blue-50/10">

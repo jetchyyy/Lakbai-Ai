@@ -14,6 +14,8 @@ import { ScoreModal } from '../components/quiz/ScoreModal';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useQuiz } from '../hooks/useQuiz';
 import { useFreeLimits } from '../lib/plan';
+import { useSession } from '../lib/auth';
+import { buildQuizContext } from '../lib/odySnapshot';
 import { shuffleArray } from '../lib/utils';
 import { QUESTION_TYPE_LABELS, filterByQuestionType, parseQuestionType } from '../lib/questionCategory';
 import { parseTopic } from '../lib/topics';
@@ -27,6 +29,7 @@ import { QUESTIONS_BY_SUBJECT } from '../data/questionBank';
 export const Quiz: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { session } = useSession();
   const { isPro, remainingQuestions, dailyLimit } = useFreeLimits();
   const [allowed] = useState(() => isPro || remainingQuestions > 0);
   const initialRemainingRef = useRef(remainingQuestions);
@@ -196,6 +199,20 @@ export const Quiz: React.FC = () => {
           onRetry={() => { allowUnload(); window.location.reload(); }}
           onHome={() => navigate('/')}
           onReviewMistakes={() => navigate('/mistakes')}
+          onAskOdy={
+            session?.features.odyChat
+              ? () => {
+                  const quiz = buildQuizContext({
+                    subjectId,
+                    questions: quizQuestions,
+                    userAnswers: selectedAnswers,
+                    score,
+                    isMock: false,
+                  });
+                  navigate('/ody', { state: { quiz } });
+                }
+              : undefined
+          }
         />
       ) : (
         <div className="max-w-3xl w-full mx-auto space-y-6">

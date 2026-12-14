@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, AlertCircle, RefreshCw, Home, ArrowRight } from 'lucide-react';
+import { Award, AlertCircle, RefreshCw, Home, ArrowRight, Sparkles } from 'lucide-react';
 import { Card } from '../common/Card';
 import { Button } from '../common/Button';
 import { formatTime } from '../../lib/utils';
@@ -12,6 +12,7 @@ interface ScoreModalProps {
   onRetry: () => void;
   onHome: () => void;
   onReviewMistakes?: () => void;
+  onAskOdy?: () => void;
   /** Passing percentage (CPALE: 75, with a 65-74 conditional band). */
   passing?: number;
   /** Exam name in the mock result heading. */
@@ -26,6 +27,7 @@ export const ScoreModal: React.FC<ScoreModalProps> = ({
   onRetry,
   onHome,
   onReviewMistakes,
+  onAskOdy,
   passing = 75,
   examLabel = 'CPALE',
 }) => {
@@ -103,6 +105,12 @@ export const ScoreModal: React.FC<ScoreModalProps> = ({
           <Button variant="accent" onClick={onReviewMistakes} fullWidth>
             <ArrowRight className="w-4 h-4 mr-2" />
             Review Incorrect Answers
+          </Button>
+        )}
+        {onAskOdy && (
+          <Button variant="secondary" onClick={onAskOdy} fullWidth>
+            <Sparkles className="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" />
+            Ask Ody about this quiz
           </Button>
         )}
         <div className="grid grid-cols-2 gap-2">
