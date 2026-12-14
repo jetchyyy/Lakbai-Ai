@@ -21,7 +21,7 @@ import { usePageTitle, usePublicFeatures, usePublicPlans } from '../../component
 import { Reveal, WordRise } from '../../components/landing/motion';
 import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
 import { EcgLine } from '../../components/landing/nursing/EcgLine';
-import { IPhone } from '../../components/landing/IPhone';
+import { IPhoneDuo } from '../../components/landing/IPhoneDuo';
 import { NurseHome, NurseQuiz } from '../../components/landing/nursing/NursingScreens';
 import { NursingShowcase } from '../../components/landing/nursing/NursingShowcase';
 import { WaitlistForm } from '../../components/landing/nursing/WaitlistForm';
@@ -79,11 +79,11 @@ export const NursingLanding: React.FC = () => {
   // Once admins open Nursing to everyone, this page invites sign-ups instead of waitlist joins.
   const open = usePublicFeatures().nursing;
   const reduce = useReducedMotion();
-  // Phone size: smaller on phones, larger from tablet up (same as the CEEPA hero).
-  const [phoneW, setPhoneW] = useState(() => (typeof window !== 'undefined' && window.innerWidth >= 768 ? 230 : 160));
+  // Open iPhone Duo width: fits a 390px phone screen, larger from tablet up.
+  const [duoW, setDuoW] = useState(() => (typeof window !== 'undefined' && window.innerWidth >= 768 ? 500 : 330));
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
-    const on = () => setPhoneW(mq.matches ? 230 : 160);
+    const on = () => setDuoW(mq.matches ? 500 : 330);
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
@@ -148,43 +148,27 @@ export const NursingLanding: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Two iPhones: the Nursing home screen and a situational question */}
+          {/* iPhone Duo (foldable), open: the Nursing home screen and a situational question side by side */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.15, ease: EASE_EXPO }}
-            className="relative mx-auto w-full max-w-[460px]"
-            style={{ height: phoneW * 2.04 + 70 }}
+            className="relative mx-auto flex w-full max-w-[520px] flex-col items-center"
             role="img"
-            aria-label="The Nursing reviewer on two phones: the home screen and an NLE situational question"
+            aria-label="The Nursing reviewer on an open iPhone Duo: the home screen and an NLE situational question side by side"
           >
-            <div aria-hidden className="absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] md:w-[420px] md:h-[420px] rounded-full bg-blue-500/20 dark:bg-blue-500/15 blur-3xl" />
+            <div aria-hidden className="absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] md:w-[460px] md:h-[460px] rounded-full bg-blue-500/20 dark:bg-blue-500/15 blur-3xl" />
             <div aria-hidden className="absolute inset-x-0 top-[44%] opacity-60">
               <EcgLine className="text-blue-500" />
             </div>
             <motion.div
-              className="absolute left-0 top-0"
+              className="relative"
               animate={reduce ? undefined : { y: [0, -10, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <div style={{ transform: 'rotate(-6deg)' }}>
-                <IPhone width={phoneW}>
-                  <NurseHome />
-                </IPhone>
-              </div>
+              <IPhoneDuo width={duoW} left={<NurseHome />} right={<NurseQuiz />} />
             </motion.div>
-            <motion.div
-              className="absolute right-0 top-[60px]"
-              animate={reduce ? undefined : { y: [0, -10, 0] }}
-              transition={{ duration: 6, delay: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div style={{ transform: 'rotate(5deg)' }}>
-                <IPhone width={phoneW} finish="orange">
-                  <NurseQuiz />
-                </IPhone>
-              </div>
-            </motion.div>
-            <span className="absolute left-1/2 bottom-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy px-4 py-2 text-[13px] font-bold text-warm-white shadow-lg dark:ring-1 dark:ring-white/10">
+            <span className="relative mt-6 whitespace-nowrap rounded-full bg-navy px-4 py-2 text-[13px] font-bold text-warm-white shadow-lg dark:ring-1 dark:ring-white/10">
               {open ? '✓ Now open' : 'Preview · Coming soon'}
             </span>
           </motion.div>
