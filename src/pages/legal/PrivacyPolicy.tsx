@@ -137,6 +137,12 @@ const sections: LegalSection[] = [
           first names of friends who joined with your code and whether they qualified. Nothing else about either account is shared.
         </li>
         <li>
+          <strong>Anthropic (AI provider for Ask Ody):</strong> when you use Ask Ody, we send the practice question, its answer choices and
+          explanation, the choice you picked and any follow-up you type to Anthropic&rsquo;s Claude model to write the reply. We never send your
+          name, email, account details or progress. Don&rsquo;t type personal information into Ask Ody. Anthropic processes this under its
+          commercial terms and does not use it to train its models; its servers may be outside the Philippines.
+        </li>
+        <li>
           <strong>HitPay (payment processor):</strong> when you pay online, we share your name, email address, the plan and the amount
           with HitPay to process your payment. HitPay collects your payment details directly under its own privacy policy. If you choose
           monthly auto-renew, HitPay keeps the payment authorization needed to charge you monthly until you cancel.

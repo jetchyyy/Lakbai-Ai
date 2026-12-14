@@ -6,6 +6,7 @@ import { Question } from '../../types';
 import { AnswerOption } from './AnswerOption';
 import { Card } from '../common/Card';
 import { CATEGORY_LABELS } from '../../lib/questionCategory';
+import { AskOdy } from './AskOdy';
 
 interface QuestionCardProps {
   question: Question;
@@ -115,6 +116,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           <ReportQuestion questionId={question.id} className="mt-4" />
         </Card>
       )}
+
+      {/* Ask Ody (AI): Pro only; renders nothing while the feature is switched off */}
+      {showFeedback && <AskOdy questionId={question.id} pick={selectedIdx ?? null} />}
     </div>
   );
 };

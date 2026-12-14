@@ -60,6 +60,8 @@ import { cleanSettings } from '../src/shared/mpRoom';
 import { NONCE_COOKIE, STATE_COOKIE, buildGoogleAuthUrl, exchangeCode, oauthCookie, randomToken, readCookie, safeEqual, sha256Hex } from './googleAuth';
 import { EXAM_MONTH_RE, isWaitlistLicense, type WaitlistBody, type WaitlistEntry } from '../src/shared/waitlist';
 import { ROOM_CODE_ALPHABET, ROOM_CODE_RE, type CreateRoomBody, type RoomKind } from '../src/shared/multiplayer';
+import { AI_DAILY_LIMIT, AI_KB_PREFIX, AI_MESSAGE_MAX, AI_MODES, type AiExplainBody, type AiExplainResponse, type AiMode, type AiStatus } from '../src/shared/aiTutor';
+import { askOdy, cleanStudentMessage, loadKbQuestion } from './aiTutor';
 
 export { GameRoom, RoomDirectory };
 
@@ -90,6 +92,11 @@ interface Env extends RoomsEnv, HitpayEnv {
   GOOGLE_CLIENT_SECRET?: string;
   /** "on" turns on the own-domain Google redirect (wrangler.jsonc vars). Anything else uses the Supabase flow. */
   GOOGLE_OWN_REDIRECT?: string;
+  /** Ask Ody: Anthropic API key (secret), per-minute limiter, daily quotas (wrangler.jsonc vars). */
+  ANTHROPIC_API_KEY?: string;
+  AI_LIMITER?: RateLimit;
+  AI_DAILY_LIMIT?: string;
+  AI_GLOBAL_DAILY_LIMIT?: string;
 }
 
 const MAX_BODY = 2_000_000;
@@ -111,6 +118,8 @@ class HttpError extends Error {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    // Ask Ody's private question bank: only the Worker reads it (through ASSETS), never the public.
+    if (url.pathname.startsWith(AI_KB_PREFIX)) return new Response('Not found', { status: 404 });
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
 
     const cookies: string[] = [];
@@ -193,6 +202,12 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
   switch (`${method} ${path}`) {
     case 'GET /api/me':
       return me(sb, env);
+
+    case 'GET /api/ai/status':
+      return aiStatus(sb, env);
+
+    case 'POST /api/ai/explain':
+      return aiExplain(request, url, sb, env);
 
     case 'POST /api/auth/login': {
       const { email, password } = await body<{ email: string; password: string }>(request);
@@ -803,13 +818,14 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
   const user = data.user;
   if (!user) return json({ user: null } satisfies MeResponse);
 
-  const [profileRes, stateRes, annRes, offerRes, nursingOpen] = await Promise.all([
+  const [profileRes, stateRes, annRes, offerRes, nursingOpen, aiOn] = await Promise.all([
     // select('*') keeps working if the admin migration hasn't been run yet (no role/suspended columns).
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('user_state').select('key, data').eq('user_id', user.id),
     sb.from('announcements').select('id, message, link_url, link_label, tone').order('starts_at', { ascending: false }).limit(1).maybeSingle(),
     sb.rpc('live_offer', { p_place: 'app' }),
     flagOn(env, 'nursing_enabled'),
+    flagOn(env, 'ai_tutor'),
   ]);
   if (profileRes.error || stateRes.error) throw new Error('Could not load account data');
 
@@ -843,6 +859,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     offer: r?.pro_until && Date.parse(r.pro_until) > Date.now() ? null : ((offerRes.data as Offer | null) ?? null),
     features: {
       nursing: nursingOpen || (r?.early_access ?? []).includes('nursing') || r?.role === 'admin' || r?.role === 'viewer',
+      aiTutor: aiOn && Boolean(env.ANTHROPIC_API_KEY),
     } satisfies Features,
   } satisfies MeResponse);
 }
@@ -2037,6 +2054,90 @@ async function roomSocket(request: Request, url: URL, env: Env, code: string, co
   const out = new Headers(res.headers);
   for (const c of cookies) out.append('Set-Cookie', c);
   return new Response(null, { status: res.status, webSocket: res.webSocket, headers: out });
+}
+
+// ---------------------------------------------------------------------------
+// Ask Ody (AI study partner). Pro and admins only; rate limited for everyone.
+// ---------------------------------------------------------------------------
+
+const aiLimit = (env: Env) => {
+  const n = Number(env.AI_DAILY_LIMIT);
+  return Number.isInteger(n) && n > 0 ? n : AI_DAILY_LIMIT;
+};
+
+/** May this account use Ask Ody? Reads Pro from the database with the secret key, never from the browser. */
+async function aiAccess(env: Env, userId: string): Promise<{ enabled: boolean; allowed: boolean }> {
+  const svc = serviceClient(env);
+  const [on, prof] = await Promise.all([flagOn(env, 'ai_tutor'), svc.from('profiles').select('pro_until, role, suspended').eq('id', userId).maybeSingle()]);
+  const enabled = on && Boolean(env.ANTHROPIC_API_KEY);
+  const p = prof.data;
+  const pro = Boolean(p?.pro_until && Date.parse(p.pro_until) > Date.now());
+  return { enabled, allowed: enabled && !p?.suspended && (pro || p?.role === 'admin') };
+}
+
+async function aiStatus(sb: SupabaseClient, env: Env): Promise<Response> {
+  const user = await requireUser(sb);
+  const { enabled, allowed } = await aiAccess(env, user.id);
+  let used = 0;
+  if (allowed) {
+    const { data } = await serviceClient(env).rpc('ai_used_today', { p_user: user.id });
+    used = Number(data ?? 0);
+  }
+  return json({ enabled, allowed, used, limit: aiLimit(env) } satisfies AiStatus);
+}
+
+async function aiExplain(request: Request, url: URL, sb: SupabaseClient, env: Env): Promise<Response> {
+  const user = await requireUser(sb);
+
+  // Check the input before spending anything.
+  const b = await body<Partial<AiExplainBody>>(request);
+  const questionId = typeof b.questionId === 'string' ? b.questionId : '';
+  if (!QUESTION_ID_RE.test(questionId)) throw new HttpError(400, 'Invalid question.');
+  const mode = (AI_MODES as readonly string[]).includes(b.mode as string) ? (b.mode as AiMode) : null;
+  if (!mode) throw new HttpError(400, 'Invalid request.');
+  const pick = b.pick === null || b.pick === undefined ? null : Number(b.pick);
+  if (pick !== null && !(Number.isInteger(pick) && pick >= 0 && pick <= 3)) throw new HttpError(400, 'Invalid request.');
+  let message = '';
+  if (mode === 'ask') {
+    if (typeof b.message !== 'string' || b.message.length > AI_MESSAGE_MAX * 2) throw new HttpError(400, `Keep your question under ${AI_MESSAGE_MAX} characters.`);
+    message = cleanStudentMessage(b.message);
+    if (message.length < 2) throw new HttpError(400, 'Type your question first.');
+  }
+
+  // Burst limit per account (Pro included), before touching the database.
+  if (env.AI_LIMITER) {
+    const { success } = await env.AI_LIMITER.limit({ key: `ai:${user.id}` });
+    if (!success) throw new HttpError(429, 'Ody needs a breather. Try again in a minute.');
+  }
+
+  const { enabled, allowed } = await aiAccess(env, user.id);
+  if (!enabled) throw new HttpError(503, 'Ask Ody is not available right now.');
+  if (!allowed) throw new HttpError(402, 'Ask Ody is part of Pro.');
+
+  const q = await loadKbQuestion(env.ASSETS, url.origin, questionId);
+  if (!q || pick !== null && pick >= q.options.length) throw new HttpError(404, 'We couldn’t find that question.');
+
+  // Daily quota (per user) and the app-wide daily cap, counted in one database statement.
+  const svc = serviceClient(env);
+  const limit = aiLimit(env);
+  const globalLimit = Math.max(0, Number(env.AI_GLOBAL_DAILY_LIMIT) || 0);
+  const { data: taken, error: takeErr } = await svc.rpc('ai_take', { p_user: user.id, p_limit: limit, p_global_limit: globalLimit });
+  if (takeErr) throw new Error(`ai_take: ${takeErr.message}`);
+  const used = Number(taken);
+  if (used === -1) throw new HttpError(429, `You’ve used all ${limit} Ask Ody answers for today. They reset at midnight.`);
+  if (used === -2) throw new HttpError(503, 'Ody is very busy today. Please try again tomorrow.');
+
+  let result;
+  try {
+    result = await askOdy(env.ANTHROPIC_API_KEY!, q, pick, mode, message);
+  } catch (e) {
+    console.error('ask ody', e instanceof Error ? e.message : e);
+    await svc.rpc('ai_finish', { p_user: user.id, p_input: 0, p_output: 0, p_refund: true });
+    throw new HttpError(503, 'Ody couldn’t answer just now. Try again in a moment.');
+  }
+  await svc.rpc('ai_finish', { p_user: user.id, p_input: result.inputTokens, p_output: result.outputTokens, p_refund: result.failed });
+  if (result.failed && !result.answer) throw new HttpError(503, 'Ody couldn’t answer just now. Try again in a moment.');
+  return json({ answer: result.answer, onTopic: result.onTopic, used: result.failed ? used - 1 : used, limit } satisfies AiExplainResponse);
 }
 
 async function requireUser(sb: SupabaseClient) {

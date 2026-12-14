@@ -12,6 +12,11 @@ interface FlagCopy {
 }
 
 const FLAG_COPY: Record<string, FlagCopy> = {
+  ai_tutor: {
+    label: 'Ask Ody (AI study partner)',
+    description:
+      'When on, Pro users (and admins) can ask Ody, the AI, about a checked question; free users see a locked teaser. Needs the ANTHROPIC_API_KEY secret on the Worker. Turn off at any time to stop all AI spending.',
+  },
   nursing_enabled: {
     label: 'Nursing (NLE) for everyone',
     description:

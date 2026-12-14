@@ -48,6 +48,8 @@ export interface ApiProfile {
 export interface Features {
   /** The Nursing (NLE) track: flag on, early access, or staff. */
   nursing: boolean;
+  /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
+  aiTutor?: boolean;
 }
 
 /** Days between license switches. */

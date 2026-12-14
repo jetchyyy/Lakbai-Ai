@@ -26,18 +26,24 @@
     // Unknown paths (e.g. /play/run on refresh) serve index.html so React Router handles them.
     "not_found_handling": "single-page-application",
     // Only /api reaches the Worker code; everything else is served straight from the assets.
-    "run_worker_first": ["/api/*"]
+    // /ai-kb/* is Ask Ody's private copy of the question bank: the Worker answers 404 to the public
+    // and reads it itself through ASSETS.
+    "run_worker_first": ["/api/*", "/ai-kb/*"]
   },
   // Most account emails (login code, sign-up, reset) the app sends per day. Resend Free = 100/day.
   // Turnstile keys are secrets: `npx wrangler secret put TURNSTILE_SITE_KEY` and TURNSTILE_SECRET.
   // GOOGLE_OWN_REDIRECT: "on" = Google returns to /api/auth/google/callback on this domain (needs that
   // URI on the Google OAuth client, plus GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET secrets). "off" = Supabase flow.
-  "vars": { "EMAIL_DAILY_CAP": "90", "GOOGLE_OWN_REDIRECT": "on" },
+  // AI_DAILY_LIMIT: Ask Ody answers per Pro user per day. AI_GLOBAL_DAILY_LIMIT: all users together
+  // per day (a spending cap, about $5/day at 20,000). ANTHROPIC_API_KEY is a secret.
+  "vars": { "EMAIL_DAILY_CAP": "90", "GOOGLE_OWN_REDIRECT": "on", "AI_DAILY_LIMIT": "30", "AI_GLOBAL_DAILY_LIMIT": "20000" },
   // Don't delete plain-text variables set in the dashboard (e.g. MAIL_FROM) on deploy.
   "keep_vars": true,
   // 10 auth attempts per minute per visitor per endpoint.
   "ratelimits": [
-    { "name": "AUTH_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
+    { "name": "AUTH_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    // Ask Ody: 6 answers per minute per user (on top of the daily quota in the database).
+    { "name": "AI_LIMITER", "namespace_id": "1002", "simple": { "limit": 6, "period": 60 } }
   ],
   // Live multiplayer: one GameRoom per room code, one RoomDirectory listing public rooms.
   "durable_objects": {
