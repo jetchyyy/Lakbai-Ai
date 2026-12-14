@@ -284,8 +284,8 @@ export const LAB_VALUES: LabValue[] = [
     group: 'ABG',
     range: '95%–100%',
     unit: '%',
+    // Lower limit only: saturation can't go above 100%, so there is no "high" to quiz.
     low: 95,
-    high: 100,
     note: 'In stable COPD clients, target SpO₂ is typically 88%–92% to avoid worsening hypercapnia.',
     reference: 'Brunner & Suddarth, 15th ed., Appendix A',
   },
@@ -350,10 +350,10 @@ export const LAB_VALUES: LabValue[] = [
     id: 'hdl',
     test: 'HDL Cholesterol (Protective)',
     group: 'Lipids',
-    range: '40–60 mg/dL (1.04–1.55 mmol/L)',
+    range: '≥ 40 mg/dL (≥ 1.04 mmol/L); ≥ 60 is protective',
     unit: 'mg/dL',
+    // Lower limit only: a high HDL is good, not abnormal, so it isn't quizzed as "high".
     low: 40,
-    high: 60,
     note: 'HDL < 40 mg/dL (men) or < 50 mg/dL (women) increases cardiovascular risk; ≥ 60 mg/dL is cardioprotective.',
     reference: "Pagana's Manual of Diagnostic and Laboratory Tests, 7th ed.",
   },

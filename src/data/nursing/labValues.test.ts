@@ -39,10 +39,12 @@ describe('LAB_VALUES dataset', () => {
 describe('generateLabChallenge and classifyLabValue', () => {
   it('always produces values that classify accurately for every lab and target state', () => {
     for (const lab of LAB_VALUES) {
-      const targets: LabClassification[] =
-        lab.low !== undefined && lab.high !== undefined
-          ? ['low', 'normal', 'high']
-          : ['normal', 'high'];
+      // Each lab can only be quizzed on the sides it has a limit for.
+      const targets: LabClassification[] = [
+        ...(lab.low !== undefined ? (['low'] as const) : []),
+        'normal',
+        ...(lab.high !== undefined ? (['high'] as const) : []),
+      ];
 
       for (const target of targets) {
         for (let i = 0; i < 10; i++) {
