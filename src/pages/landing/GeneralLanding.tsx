@@ -119,8 +119,8 @@ const AI_FEATURES: { icon: React.ComponentType<{ className?: string }>; title: s
   {
     icon: MessageCircleQuestion,
     title: 'Ask Ody why',
-    desc: 'Stuck on an answer? Ask Ody, your AI study partner, to explain it another way until it clicks.',
-    soon: true,
+    desc: 'Stuck on an answer? Ask Ody, your AI study partner, to explain it simpler, show the steps or give you a memory tip. Included with Pro.',
+    soon: false,
   },
   {
     icon: CalendarClock,
