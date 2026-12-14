@@ -1,7 +1,424 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  Compass,
+  Flame,
+  Gamepad2,
+  Layers,
+  ListChecks,
+  Quote,
+  RotateCcw,
+  Smartphone,
+  Timer,
+  Trophy,
+} from 'lucide-react';
+import { LICENSES } from '../../data/licenses';
+import { SITE_GAMES } from '../../data/siteStats';
+import { APP_NAME } from '../../lib/brand';
+import { cn } from '../../lib/utils';
+import { Laurel, MeanderField } from '../../components/common/Greek';
+import { Ody } from '../../components/common/Ody';
 import { LandingShell } from '../../components/landing/LandingShell';
+import { Reveal, WordRise } from '../../components/landing/motion';
+import { PricingSection } from '../../components/landing/PricingSection';
+import { usePageTitle, usePublicPlans, useTestimonials } from '../../components/landing/publicData';
+import { SectionHead } from '../../components/landing/SectionHead';
+import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
+import { PartnerInquirySection } from '../../components/plans/PartnerInquirySection';
 
-/** Placeholder: being built. */
-export const GeneralLanding: React.FC = () => <LandingShell>{null}</LandingShell>;
+const NAV = [
+  { href: '#licenses', label: 'Licenses' },
+  { href: '#features', label: 'Features' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#partner', label: 'For schools' },
+];
+
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950';
+
+const CARD_FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900';
+
+const CORE_FEATURES = [
+  {
+    icon: ListChecks,
+    title: 'Board-style questions with explanations',
+    desc: 'Practice with items built like the real board exam, complete with clear explanations after every answer.',
+  },
+  {
+    icon: Layers,
+    title: 'Flashcards',
+    desc: 'Drill key terms, concepts, and rules in quick sessions designed to help important details stick.',
+  },
+  {
+    icon: Timer,
+    title: 'Timed mock board exams',
+    desc: 'Simulate exam-day pacing and stamina with full timed practice tests before you sit for the boards.',
+  },
+  {
+    icon: RotateCcw,
+    title: 'Mistakes list to re-drill',
+    desc: 'Every missed question is saved automatically so you can review and re-drill weak topics until they stick.',
+  },
+  {
+    icon: Gamepad2,
+    title: `${SITE_GAMES.length} study games`,
+    desc: `Turn daily recall into a habit with ${SITE_GAMES.length} quick study games when you want a break from long drills.`,
+  },
+  {
+    icon: Flame,
+    title: 'Streaks, ranks and daily rewards',
+    desc: 'Stay consistent through review season with study streaks, progression ranks, and daily rewards for showing up.',
+  },
+] as const;
+
+/** General public landing page (/welcome) for Lakbai AI by ODC across all licenses. */
+export const GeneralLanding: React.FC = () => {
+  const reduce = useReducedMotion();
+  const testimonials = useTestimonials();
+  const { plans, offer } = usePublicPlans();
+  usePageTitle('Lakbai AI by ODC | Philippine board exam reviewer');
+
+  return (
+    <LandingShell nav={NAV} offer={offer}>
+      {/* Hero */}
+      <section className="relative max-w-6xl mx-auto px-4 md:px-6 pt-10 md:pt-16 pb-12 md:pb-16">
+        <div className="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center">
+          <div className="text-center md:text-left">
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.06, ease: EASE_EXPO }}
+              className="mb-3 text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-600 dark:text-blue-400"
+            >
+              {APP_NAME} by ODC
+            </motion.p>
+            <h1 className="font-display font-bold text-[2.25rem] sm:text-[2.75rem] leading-[1.08] md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
+              <WordRise text="Your board exam journey, guided." delay={0.14} />
+            </h1>
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.45, ease: EASE_EXPO }}
+              className="mt-5 text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0"
+            >
+              Board-style practice, flashcards, timed mock boards and study games for Philippine licensure exams, on
+              any phone.
+            </motion.p>
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.58, ease: EASE_EXPO }}
+              className="mt-7 flex flex-wrap justify-center md:justify-start gap-3"
+            >
+              <a
+                href="#licenses"
+                className={cn(
+                  'group inline-flex items-center justify-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition',
+                  FOCUS_RING,
+                )}
+              >
+                Pick your license
+                <ArrowRight
+                  className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden
+                />
+              </a>
+              <Link
+                to="/signup"
+                className={cn(
+                  'inline-flex items-center justify-center h-12 px-5 rounded-xl text-slate-800 dark:text-warm-white font-semibold ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-[0.97] transition',
+                  FOCUS_RING,
+                )}
+              >
+                Start free
+              </Link>
+            </motion.div>
+          </div>
+
+          <div className="relative flex justify-center md:justify-end">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 md:w-72 md:h-72 rounded-full bg-blue-500/15 dark:bg-blue-500/10 blur-3xl"
+            />
+            <div className="relative">
+              <Ody expression="happy" size={184} animated hopOnMount />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Licenses */}
+      <section id="licenses" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <SectionHead eyebrow="Licenses" title="Choose your license" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          {LICENSES.map((license, i) => {
+            const isLive = license.status === 'live';
+            return (
+              <Reveal
+                key={license.id}
+                as="article"
+                delay={stagger(i, 0.08)}
+                from={{ y: 36, scale: 0.96 }}
+                className="h-full"
+              >
+                <motion.div
+                  whileHover={reduce ? undefined : { y: -5 }}
+                  transition={{ duration: 0.25, ease: EASE }}
+                  className="h-full flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900 p-6 transition-colors"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      {license.short}
+                    </span>
+                    {!isLive && (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-[0.06em] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                        Coming soon
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="mt-3 font-display font-bold text-xl text-slate-900 dark:text-slate-50 leading-snug">
+                    {license.brand}
+                  </h3>
+                  <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mt-0.5">{license.exam}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{license.audience}</p>
+
+                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{license.blurb}</p>
+
+                  <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-200 flex-1">
+                    {license.facts.map((fact) => (
+                      <li key={fact} className="flex items-start gap-2.5">
+                        <Check
+                          className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                          aria-hidden
+                        />
+                        <span>{fact}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <Link
+                      to={license.path}
+                      className={cn(
+                        'group w-full inline-flex items-center justify-center h-11 px-4 rounded-xl text-sm font-semibold active:scale-[0.97] transition',
+                        isLive
+                          ? 'bg-blue-500 hover:bg-blue-400 text-slate-900'
+                          : 'border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-800 dark:text-slate-100',
+                        CARD_FOCUS_RING,
+                      )}
+                    >
+                      {isLive ? "See what's inside" : 'Join the waitlist'}
+                      <ArrowRight
+                        className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden
+                      />
+                    </Link>
+                  </div>
+                </motion.div>
+              </Reveal>
+            );
+          })}
+
+          {/* Muted card for future tracks */}
+          <Reveal
+            as="article"
+            delay={stagger(LICENSES.length, 0.08)}
+            from={{ y: 36, scale: 0.96 }}
+            className="h-full"
+          >
+            <div className="h-full flex flex-col justify-between rounded-2xl bg-slate-100/70 dark:bg-slate-900/50 border border-dashed border-slate-300 dark:border-slate-700 p-6">
+              <div>
+                <span
+                  aria-hidden
+                  className="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400"
+                >
+                  <Compass className="w-5 h-5" />
+                </span>
+                <h3 className="mt-4 font-display font-bold text-xl text-slate-700 dark:text-slate-200 leading-snug">
+                  More licenses on the way
+                </h3>
+                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                  We are expanding {APP_NAME} to cover more Philippine board exams over time. New tracks will appear
+                  here as they open.
+                </p>
+              </div>
+              <p className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                One account and one Pro plan work across every live track.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section id="features" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <SectionHead eyebrow="Features" title="What every license gets" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          {CORE_FEATURES.map(({ icon: Icon, title, desc }, i) => (
+            <Reveal
+              key={title}
+              as="article"
+              delay={stagger(i)}
+              from={{ y: 32, scale: 0.96 }}
+              className="h-full"
+            >
+              <motion.div
+                whileHover={reduce ? undefined : { y: -4 }}
+                transition={{ duration: 0.25, ease: EASE }}
+                className="h-full flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900 p-6 transition-colors"
+              >
+                <span
+                  aria-hidden
+                  className="w-11 h-11 shrink-0 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400"
+                >
+                  <Icon className="w-5 h-5" />
+                </span>
+                <h3 className="mt-4 font-display font-semibold text-base text-slate-900 dark:text-slate-50 leading-snug">
+                  {title}
+                </h3>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{desc}</p>
+              </motion.div>
+            </Reveal>
+          ))}
+
+          {/* Full-width card for browser / home screen access */}
+          <Reveal
+            as="article"
+            delay={stagger(CORE_FEATURES.length)}
+            from={{ y: 32, scale: 0.96 }}
+            className="sm:col-span-2 lg:col-span-3"
+          >
+            <motion.div
+              whileHover={reduce ? undefined : { y: -4 }}
+              transition={{ duration: 0.25, ease: EASE }}
+              className="h-full flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900 p-6 transition-colors"
+            >
+              <span
+                aria-hidden
+                className="w-12 h-12 shrink-0 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400"
+              >
+                <Smartphone className="w-6 h-6" />
+              </span>
+              <div>
+                <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-50 leading-snug">
+                  Works on any phone or laptop, no app store needed
+                </h3>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Study right in your browser on Android, iPhone, or desktop, and add {APP_NAME} to your home screen
+                  for quick access without an app store download.
+                </p>
+              </div>
+            </motion.div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Brand story band */}
+      <section className="max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <div className="relative overflow-hidden rounded-3xl bg-navy text-warm-white px-6 py-10 md:p-14">
+          <MeanderField className="text-white/[0.04]" />
+          <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <Reveal className="max-w-2xl">
+              <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-400 mb-2">Our story</p>
+              <h2 className="font-display font-bold text-2xl md:text-4xl tracking-tight">Lakbay means journey.</h2>
+              <p className="mt-4 text-base md:text-lg text-mist leading-relaxed">
+                Earning a Philippine professional license is every reviewee&rsquo;s odyssey—built on steady daily
+                practice, not overnight cramming. {APP_NAME} by ODC is here to guide that journey, giving you one
+                focused place to practice, track progress, and walk into exam day prepared.
+              </p>
+            </Reveal>
+            <Reveal delay={0.12} from={{ y: 20, scale: 0.94 }} className="hidden md:flex shrink-0">
+              <Laurel size={108} className="text-blue-400">
+                <Compass className="w-9 h-9 text-blue-400" aria-hidden />
+              </Laurel>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <SectionHead eyebrow="Pricing" title="Start free. Go Pro when you're ready." />
+        <p className="-mt-4 mb-6 text-sm text-slate-500 dark:text-slate-400">One Pro plan covers every license.</p>
+        <PricingSection plans={plans} />
+      </section>
+
+      {/* Schools & councils */}
+      <div className="max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <Reveal from={{ y: 28 }}>
+          <PartnerInquirySection />
+        </Reveal>
+      </div>
+
+      {/* Testimonials */}
+      {testimonials.length > 0 && (
+        <section id="feedback" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+          <SectionHead eyebrow="Feedback" title="From reviewees" />
+          <div className="grid md:grid-cols-3 gap-4">
+            {testimonials.map((t, i) => (
+              <Reveal
+                as="figure"
+                key={i}
+                delay={stagger(i, 0.1)}
+                from={{ y: 50, rotate: i % 2 ? 3 : -3 }}
+                duration={0.9}
+              >
+                <motion.div
+                  whileHover={reduce ? undefined : { y: -4, rotate: i % 2 ? 0.6 : -0.6 }}
+                  className="h-full flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6"
+                >
+                  <Quote className="w-7 h-7 text-blue-500 mb-3" aria-hidden />
+                  <blockquote className="text-lg font-medium text-slate-800 dark:text-slate-100 leading-snug flex-1">
+                    {t.quote}
+                  </blockquote>
+                  <figcaption className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p className="font-semibold text-sm text-slate-900 dark:text-slate-50">{t.name}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{t.role}</p>
+                  </figcaption>
+                </motion.div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Final CTA */}
+      <section className="max-w-6xl mx-auto px-4 md:px-6 pt-6 pb-16">
+        <Reveal
+          from={{ y: 40, scale: 0.92 }}
+          duration={0.9}
+          className="rounded-3xl bg-blue-500 px-6 py-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-6"
+        >
+          <div className="flex items-center gap-4 md:gap-6">
+            <Laurel size={88} className="text-navy shrink-0">
+              <Trophy className="w-8 h-8 text-navy" aria-hidden />
+            </Laurel>
+            <h2 className="font-display font-bold text-3xl md:text-5xl tracking-tight text-slate-900">
+              Start your journey
+            </h2>
+          </div>
+          <Link
+            to="/signup"
+            className="group inline-flex items-center justify-center h-14 px-7 rounded-xl bg-navy text-warm-white text-lg font-semibold hover:bg-slate-800 active:scale-[0.97] transition shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500"
+          >
+            <BookOpen className="w-5 h-5 mr-2" aria-hidden />
+            Start free
+            <ArrowRight
+              className="w-5 h-5 ml-2 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden
+            />
+          </Link>
+        </Reveal>
+      </section>
+    </LandingShell>
+  );
+};
 
 export default GeneralLanding;
