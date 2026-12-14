@@ -57,6 +57,7 @@ import {
   type HitpayEnv,
 } from './hitpay';
 import { cleanSettings } from '../src/shared/mpRoom';
+import { NONCE_COOKIE, STATE_COOKIE, buildGoogleAuthUrl, exchangeCode, oauthCookie, randomToken, readCookie, safeEqual, sha256Hex } from './googleAuth';
 import { EXAM_MONTH_RE, isWaitlistLicense, type WaitlistBody, type WaitlistEntry } from '../src/shared/waitlist';
 import { ROOM_CODE_ALPHABET, ROOM_CODE_RE, type CreateRoomBody, type RoomKind } from '../src/shared/multiplayer';
 
@@ -81,6 +82,12 @@ interface Env extends RoomsEnv, HitpayEnv {
   TURNSTILE_SECRET?: string;
   /** Most account emails the whole app sends per day (keep under the Resend plan). 0 or unset = no cap. */
   EMAIL_DAILY_CAP?: string;
+  /**
+   * Google OAuth client (the same one set in Supabase > Auth > Google). When both are set, Google
+   * sign-in returns to this site (/api/auth/google/callback) instead of the Supabase project URL.
+   */
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 }
 
 const MAX_BODY = 2_000_000;
@@ -265,12 +272,50 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'GET /api/auth/google': {
       if (!(await googleEnabled(env))) return redirect(`${url.origin}/login?error=google`);
+      if (env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
+        // Our own redirect: Google returns to this domain, then we sign in to Supabase with the ID token.
+        const state = randomToken();
+        const nonce = randomToken();
+        const secure = url.protocol === 'https:';
+        const res = redirect(buildGoogleAuthUrl({ clientId: env.GOOGLE_CLIENT_ID, origin: url.origin, state, hashedNonce: await sha256Hex(nonce) }));
+        res.headers.append('Set-Cookie', oauthCookie(STATE_COOKIE, state, secure));
+        res.headers.append('Set-Cookie', oauthCookie(NONCE_COOKIE, nonce, secure));
+        return res;
+      }
+      // Fallback (e.g. local dev without the client secret): Supabase hosts the redirect.
       const { data, error } = await sb.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: `${url.origin}/api/auth/callback`, skipBrowserRedirect: true },
       });
       if (error || !data.url) return redirect(`${url.origin}/login?error=google`);
       return redirect(data.url);
+    }
+
+    case 'GET /api/auth/google/callback': {
+      const secure = url.protocol === 'https:';
+      const fail = () => {
+        const res = redirect(`${url.origin}/login?error=google`);
+        res.headers.append('Set-Cookie', oauthCookie(STATE_COOKIE, '', secure, 0));
+        res.headers.append('Set-Cookie', oauthCookie(NONCE_COOKIE, '', secure, 0));
+        return res;
+      };
+      const cookieHeader = request.headers.get('Cookie');
+      const state = url.searchParams.get('state') ?? '';
+      const code = url.searchParams.get('code');
+      const savedState = readCookie(cookieHeader, STATE_COOKIE);
+      const nonce = readCookie(cookieHeader, NONCE_COOKIE);
+      if (!code || !savedState || !nonce || !safeEqual(state, savedState) || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return fail();
+      const idToken = await exchangeCode({ code, clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, origin: url.origin });
+      if (!idToken) return fail();
+      const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: idToken, nonce });
+      if (error) {
+        console.error('google id-token sign-in', error.message);
+        return fail();
+      }
+      const res = redirect(`${url.origin}/`);
+      res.headers.append('Set-Cookie', oauthCookie(STATE_COOKIE, '', secure, 0));
+      res.headers.append('Set-Cookie', oauthCookie(NONCE_COOKIE, '', secure, 0));
+      return res;
     }
 
     case 'GET /api/auth/callback': {
