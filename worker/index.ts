@@ -273,6 +273,9 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
       return json({ google: await googleEnabled(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY ?? null }, 200, 'public, max-age=300');
 
     case 'GET /api/auth/google': {
+      // Old address (ceepa.odysseyph.com, e.g. a home-screen install): start Google sign-in on the main
+      // domain instead, the only return address registered with Google.
+      if (url.hostname === 'ceepa.odysseyph.com') return redirect('https://lakbai.odysseyph.com/api/auth/google');
       if (!(await googleEnabled(env))) return redirect(`${url.origin}/login?error=google`);
       if (env.GOOGLE_OWN_REDIRECT === 'on' && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
         // Our own redirect: Google returns to this domain, then we sign in to Supabase with the ID token.
