@@ -8,7 +8,7 @@ import { StatusBar } from './PhoneHome';
  * Stills of Lakbai AI screens for the landing showcase. Each is laid out at 393 x 852
  * points (IPhone scales it) and uses sample data only.
  */
-const Screen: React.FC<{ title: string; tag?: string; children: React.ReactNode }> = ({ title, tag, children }) => (
+export const Screen: React.FC<{ title: string; tag?: string; children: React.ReactNode }> = ({ title, tag, children }) => (
   <div className="h-full w-full bg-slate-50 font-sans text-slate-800 dark:bg-slate-950 dark:text-slate-100">
     <StatusBar />
     <div className="flex items-center gap-2 px-5 pb-4 pt-1">
@@ -20,7 +20,7 @@ const Screen: React.FC<{ title: string; tag?: string; children: React.ReactNode 
   </div>
 );
 
-const card = 'rounded-2xl border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900';
+export const card = 'rounded-2xl border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900';
 
 export const QuizScreen: React.FC = () => (
   <Screen title="Quick Run" tag="FAR">

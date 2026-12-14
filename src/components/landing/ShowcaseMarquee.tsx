@@ -6,7 +6,7 @@ import { AnalyticsScreen, FlashcardScreen, GamesScreen, LeaderboardScreen, QuizS
 
 type Tone = 'navy' | 'orange' | 'light';
 
-interface Shot {
+export interface Shot {
   title: string;
   body: string;
   screen: React.ReactNode;
@@ -86,13 +86,13 @@ const ShotCard: React.FC<{ shot: Shot }> = ({ shot }) => {
  * App-store style screenshot cards: the app's main screens on iPhones, sliding past
  * in a seamless loop (two copies, the track moves by one). Pauses on hover / touch.
  */
-export const ShowcaseMarquee: React.FC = () => (
-  <div className="marquee" aria-label="Inside the Lakbai AI app">
+export const ShowcaseMarquee: React.FC<{ shots?: Shot[]; label?: string }> = ({ shots = SHOTS, label = 'Inside the Lakbai AI app' }) => (
+  <div className="marquee" aria-label={label}>
     <div className="overflow-hidden py-2">
       <div className="marquee-track flex w-max" style={{ animationDuration: '70s' }}>
         {[0, 1].map((copy) => (
           <div key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0 gap-5 pr-5">
-            {SHOTS.map((s) => (
+            {shots.map((s) => (
               <ShotCard key={s.title} shot={s} />
             ))}
           </div>

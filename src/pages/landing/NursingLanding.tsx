@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -20,9 +20,10 @@ import { SectionHead } from '../../components/landing/SectionHead';
 import { usePageTitle, usePublicFeatures, usePublicPlans } from '../../components/landing/publicData';
 import { Reveal, WordRise } from '../../components/landing/motion';
 import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
-import { MeanderField } from '../../components/common/Greek';
-import { Ody } from '../../components/common/Ody';
 import { EcgLine } from '../../components/landing/nursing/EcgLine';
+import { IPhone } from '../../components/landing/IPhone';
+import { NurseHome, NurseQuiz } from '../../components/landing/nursing/NursingScreens';
+import { NursingShowcase } from '../../components/landing/nursing/NursingShowcase';
 import { WaitlistForm } from '../../components/landing/nursing/WaitlistForm';
 
 const nursing = licenseById('nursing')!;
@@ -77,6 +78,15 @@ export const NursingLanding: React.FC = () => {
   const { offer } = usePublicPlans();
   // Once admins open Nursing to everyone, this page invites sign-ups instead of waitlist joins.
   const open = usePublicFeatures().nursing;
+  const reduce = useReducedMotion();
+  // Phone size: smaller on phones, larger from tablet up (same as the CEEPA hero).
+  const [phoneW, setPhoneW] = useState(() => (typeof window !== 'undefined' && window.innerWidth >= 768 ? 230 : 160));
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const on = () => setPhoneW(mq.matches ? 230 : 160);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   const nav = open ? NAV.filter((n) => n.href !== '#waitlist') : NAV;
   usePageTitle('Nursing (NLE) reviewer: join the waitlist | Lakbai AI by ODC');
 
@@ -138,46 +148,58 @@ export const NursingLanding: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Teaser visual card with ECG waveform and Ody */}
+          {/* Two iPhones: the Nursing home screen and a situational question */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.2, ease: EASE_EXPO }}
-            className="relative"
+            transition={{ duration: 1, delay: 0.15, ease: EASE_EXPO }}
+            className="relative mx-auto w-full max-w-[460px]"
+            style={{ height: phoneW * 2.04 + 70 }}
+            role="img"
+            aria-label="The Nursing reviewer on two phones: the home screen and an NLE situational question"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 rounded-full bg-blue-500/15 dark:bg-blue-500/10 blur-3xl"
-            />
-            <div className="relative overflow-hidden rounded-3xl bg-navy text-warm-white border border-slate-800 p-6 sm:p-8 shadow-sm">
-              <MeanderField className="text-white/[0.04]" />
-
-              <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="inline-flex items-center gap-2 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30 px-3 py-1 font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" aria-hidden="true" />
-                  In development
-                </span>
-                <span className="font-mono text-slate-300 tracking-wide">{nursing.short} · NP I – NP V</span>
-              </div>
-
-              <div className="relative my-6 py-3 px-2 rounded-2xl bg-slate-950/50 border border-white/10">
-                <EcgLine className="text-blue-500" />
-              </div>
-
-              <div className="relative flex items-center gap-4">
-                <Ody expression="happy" size={80} panel animated className="shrink-0" />
-                <div className="min-w-0">
-                  <p className="font-display font-bold text-lg text-warm-white leading-snug">
-                    {nursing.brand} Waitlist
-                  </p>
-                  <p className="text-sm text-slate-300 mt-1 leading-relaxed">
-                    Built for {nursing.audience.charAt(0).toLowerCase() + nursing.audience.slice(1)}. Sign up below to get notified first.
-                  </p>
-                </div>
-              </div>
+            <div aria-hidden className="absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] md:w-[420px] md:h-[420px] rounded-full bg-blue-500/20 dark:bg-blue-500/15 blur-3xl" />
+            <div aria-hidden className="absolute inset-x-0 top-[44%] opacity-60">
+              <EcgLine className="text-blue-500" />
             </div>
+            <motion.div
+              className="absolute left-0 top-0"
+              animate={reduce ? undefined : { y: [0, -10, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <div style={{ transform: 'rotate(-6deg)' }}>
+                <IPhone width={phoneW}>
+                  <NurseHome />
+                </IPhone>
+              </div>
+            </motion.div>
+            <motion.div
+              className="absolute right-0 top-[60px]"
+              animate={reduce ? undefined : { y: [0, -10, 0] }}
+              transition={{ duration: 6, delay: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <div style={{ transform: 'rotate(5deg)' }}>
+                <IPhone width={phoneW} finish="orange">
+                  <NurseQuiz />
+                </IPhone>
+              </div>
+            </motion.div>
+            <span className="absolute left-1/2 bottom-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy px-4 py-2 text-[13px] font-bold text-warm-white shadow-lg dark:ring-1 dark:ring-white/10">
+              {open ? '✓ Now open' : 'Preview · Coming soon'}
+            </span>
           </motion.div>
         </div>
+      </section>
+
+      {/* Inside the app: phone screenshots marquee (like the CEEPA page) */}
+      <section className="py-10">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 mb-6">
+          <SectionHead eyebrow={open ? 'Inside the app' : 'A look inside'} title="Everything you need for the NLE, in one app" />
+          {!open && (
+            <p className="-mt-4 text-sm text-slate-500 dark:text-slate-400">A preview of the Nursing reviewer we&rsquo;re building. Sample screens.</p>
+          )}
+        </div>
+        <NursingShowcase />
       </section>
 
       {/* 2. Five NLE papers */}
