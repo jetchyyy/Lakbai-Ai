@@ -29,7 +29,7 @@ import {
 
 import { SUBJECT_CODES } from '../types';
 
-const QUESTION_ID_RE = /^[a-z]{2,4}-[0-9a-z-]{1,40}$/;
+const QUESTION_ID_RE = /^[a-z][a-z0-9]{1,3}-[0-9a-z-]{1,40}$/;
 
 interface PlayerState {
   id: string;

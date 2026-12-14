@@ -1,4 +1,8 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { beforeAll, describe, it, expect, beforeEach, vi } from 'vitest';
+import { loadSubjects as loadAllSubjects } from '../data/content';
+import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
+
+beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
 import {
   DAILY_CHALLENGE_COUNT,
   getDailyChallengeQuestions,

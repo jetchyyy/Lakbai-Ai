@@ -1,6 +1,6 @@
-/** CPA board subjects, then one subject per technician certification (see lib/tracks.ts). */
-export type SubjectCode = 'FAR' | 'AFAR' | 'AUD' | 'TAX' | 'RFBT' | 'MAS' | 'CTT' | 'CTB' | 'CB' | 'CAT';
-export const SUBJECT_CODES: SubjectCode[] = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT'];
+/** CPA board subjects, one subject per technician certification, then the five NLE papers (see lib/tracks.ts). */
+export type SubjectCode = 'FAR' | 'AFAR' | 'AUD' | 'TAX' | 'RFBT' | 'MAS' | 'CTT' | 'CTB' | 'CB' | 'CAT' | 'NP1' | 'NP2' | 'NP3' | 'NP4' | 'NP5';
+export const SUBJECT_CODES: SubjectCode[] = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT', 'NP1', 'NP2', 'NP3', 'NP4', 'NP5'];
 
 /** Theory = concepts and rules; problem = computations, entries and adjustments. */
 export type QuestionCategory = 'theory' | 'problem';

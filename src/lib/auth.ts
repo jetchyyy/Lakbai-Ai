@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import { ApiError } from './api';
 import type { Offer } from '../shared/billing';
-import type { Announcement, Role } from '../shared/sync-keys';
+import type { Announcement, Features, Role } from '../shared/sync-keys';
 
 export interface Session {
   userId: string;
@@ -12,6 +12,8 @@ export interface Session {
   needsOnboarding: boolean;
   /** When free (referral) or paid Pro time ends, ISO; null if never had Pro. */
   proUntil?: string | null;
+  /** Features this account can use (e.g. the Nursing track before it opens to everyone). */
+  features: Features;
 }
 
 /**

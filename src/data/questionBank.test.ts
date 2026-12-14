@@ -1,8 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
+import { loadSubjects } from './content';
 import { getPool, subjectOf, QUESTIONS_BY_SUBJECT } from './questionBank';
 import { SUBJECT_CODES } from '../types';
 
 describe('questionBank', () => {
+  beforeAll(() => loadSubjects(SUBJECT_CODES));
   it('holds at least 600 questions, one pool per subject code', () => {
     const perSubject = Object.values(QUESTIONS_BY_SUBJECT).reduce((n, qs) => n + qs.length, 0);
     expect(getPool('ALL', 'all')).toHaveLength(perSubject);

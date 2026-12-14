@@ -1,4 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
+import { loadSubjects as loadAllSubjects } from '../data/content';
+import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
+
+beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
 import { topicsFor, parseTopic, byTopic, playQuery } from './topics';
 import { getPool } from '../data/questionBank';
 

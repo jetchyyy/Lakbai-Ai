@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadSubjects as loadAllSubjects } from '../data/content';
+import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
+
+beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
 import { buildMockPaper } from './mockExam';
 import { getPool } from '../data/questionBank';
 import { trackOf } from './tracks';

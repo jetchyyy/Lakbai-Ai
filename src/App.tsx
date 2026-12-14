@@ -75,6 +75,8 @@ import { AuthProvider } from './components/auth/AuthProvider';
 import { MotionProvider } from './components/common/MotionProvider';
 import { CelebrateHost } from './components/common/CelebrateHost';
 import { FullScreenLoader, InlineLoader } from './components/common/Loader';
+import { ContentGate } from './data/content';
+import { useTrack } from './lib/tracks';
 
 export const App: React.FC = () => (
   <MotionProvider>
@@ -175,6 +177,7 @@ const AppShell: React.FC = () => {
   const [streak, setStreak] = useState(0);
   const { offer } = useSession();
   const { pathname } = useLocation();
+  const track = useTrack();
 
   useEffect(() => {
     // Read daily streak on load
@@ -225,6 +228,8 @@ const AppShell: React.FC = () => {
           <main className="flex-1 flex flex-col md:overflow-y-auto md:overscroll-contain md:pb-[env(safe-area-inset-bottom)]">
             {/* Inside the shell, keep the sidebar and top bar while a page loads. */}
             <Suspense fallback={<PageSpinner />}>
+            {/* Baseline: the active license's content loads once (only that license's subjects). */}
+            <ContentGate subjects={track.subjects} kinds={['quizzes']} fallback={<InlineLoader label="Loading your questions" />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/play" element={<Play />} />
@@ -260,6 +265,7 @@ const AppShell: React.FC = () => {
               <Route path="/plans" element={<Plans />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </ContentGate>
             </Suspense>
             <Footer />
           </main>

@@ -1,0 +1,30 @@
+import { describe, it, expect } from 'vitest';
+import { isLoaded, loadSubjects, questionsOf, flashcardsOf } from './content';
+import { getPool, QUESTIONS_BY_SUBJECT } from './questionBank';
+
+describe('content loader', () => {
+  it('reads nothing until a subject is loaded, then caches it', async () => {
+    expect(isLoaded(['AUD'], ['quizzes'])).toBe(false);
+    expect(questionsOf(['AUD'])).toEqual([]);
+    await loadSubjects(['AUD'], ['quizzes']);
+    expect(isLoaded(['AUD'], ['quizzes'])).toBe(true);
+    expect(questionsOf(['AUD']).length).toBeGreaterThan(0);
+    // Same array every read, so React memo deps stay stable.
+    expect(QUESTIONS_BY_SUBJECT.AUD).toBe(questionsOf(['AUD']));
+    expect(getPool('AUD', 'all').every((q) => q.id.startsWith('aud-'))).toBe(true);
+    // Only what was asked for is loaded.
+    expect(isLoaded(['AUD'], ['flashcards'])).toBe(false);
+    expect(flashcardsOf(['AUD'])).toEqual([]);
+  });
+
+  it('loads a subject without files as empty instead of failing', async () => {
+    await loadSubjects(['NP5']);
+    expect(isLoaded(['NP5'])).toBe(true);
+    expect(questionsOf(['NP5'])).toEqual([]);
+  });
+
+  it('shares one download between parallel callers', async () => {
+    await Promise.all([loadSubjects(['TAX'], ['quizzes']), loadSubjects(['TAX'], ['quizzes'])]);
+    expect(questionsOf(['TAX']).length).toBeGreaterThan(0);
+  });
+});

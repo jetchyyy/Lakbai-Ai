@@ -8,7 +8,7 @@
  */
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
 import { createClient, type EmailOtpType, type SupabaseClient, type User } from '@supabase/supabase-js';
-import { isSyncedKey, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type MeResponse, type Role } from '../src/shared/sync-keys';
+import { isSyncedKey, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type Features, type MeResponse, type Role } from '../src/shared/sync-keys';
 import {
   extendProUntil,
   isSchoolEmail,
@@ -86,7 +86,7 @@ interface Env extends RoomsEnv, HitpayEnv {
 const MAX_BODY = 2_000_000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const QUESTION_ID_RE = /^[a-z]{2,4}-[0-9a-z-]{1,40}$/;
+const QUESTION_ID_RE = /^[a-z][a-z0-9]{1,3}-[0-9a-z-]{1,40}$/;
 const OTP_TYPES: EmailOtpType[] = ['signup', 'email', 'recovery', 'invite', 'magiclink', 'email_change'];
 const REPORT_REASONS = ['wrong-answer', 'unclear', 'outdated', 'typo', 'other'];
 const REFERRAL_CODE_RE = /^[A-Za-z0-9]{4,12}$/;
@@ -183,7 +183,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
   switch (`${method} ${path}`) {
     case 'GET /api/me':
-      return me(sb);
+      return me(sb, env);
 
     case 'POST /api/auth/login': {
       const { email, password } = await body<{ email: string; password: string }>(request);
@@ -295,7 +295,8 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
       if (p.firstName) row.first_name = p.firstName;
       if (b.acceptTerms === true) row.terms_accepted_at = new Date().toISOString();
       const { data, error } = await sb.from('profiles').update(row).eq('id', user.id).select('id');
-      if (error) throw new HttpError(400, 'Could not save your profile.');
+      // The database refuses Nursing before it opens and switches within 30 days; pass its message on.
+      if (error) throw new HttpError(400, error.code === 'P0001' ? error.message : 'Could not save your profile.');
       if (!data?.length) {
         const { error: insertError } = await sb.from('profiles').insert({ id: user.id, ...row });
         if (insertError) throw new HttpError(400, 'Could not save your profile.');
@@ -355,6 +356,11 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
       if (!REFERRAL_CODE_RE.test(code)) return json({ name: null });
       const { data } = await sb.rpc('referral_inviter', { p_code: code });
       return json({ name: typeof data === 'string' ? data : null }, 200, 'private, max-age=300');
+    }
+
+    case 'GET /api/features': {
+      // Signed-out pages (landing, sign-up) ask whether Nursing is open to everyone.
+      return json({ nursing: await flagOn(env, 'nursing_enabled') } satisfies Features, 200, 'public, max-age=60');
     }
 
     case 'GET /api/plans/public': {
@@ -735,17 +741,25 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 }
 
 /** Everything the app needs on load, in one round trip. */
-async function me(sb: SupabaseClient): Promise<Response> {
+/** Is an admin feature flag on? False when the flag (or its table) doesn't exist yet. */
+async function flagOn(env: Env, key: string): Promise<boolean> {
+  if (!env.SUPABASE_SECRET_KEY) return false;
+  const { data, error } = await serviceClient(env).from('app_flags').select('enabled').eq('key', key).maybeSingle();
+  return !error && Boolean(data?.enabled);
+}
+
+async function me(sb: SupabaseClient, env: Env): Promise<Response> {
   const { data } = await sb.auth.getUser();
   const user = data.user;
   if (!user) return json({ user: null } satisfies MeResponse);
 
-  const [profileRes, stateRes, annRes, offerRes] = await Promise.all([
+  const [profileRes, stateRes, annRes, offerRes, nursingOpen] = await Promise.all([
     // select('*') keeps working if the admin migration hasn't been run yet (no role/suspended columns).
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('user_state').select('key, data').eq('user_id', user.id),
     sb.from('announcements').select('id, message, link_url, link_label, tone').order('starts_at', { ascending: false }).limit(1).maybeSingle(),
     sb.rpc('live_offer', { p_place: 'app' }),
+    flagOn(env, 'nursing_enabled'),
   ]);
   if (profileRes.error || stateRes.error) throw new Error('Could not load account data');
 
@@ -770,12 +784,16 @@ async function me(sb: SupabaseClient): Promise<Response> {
           targetExam: r.target_exam,
           focusSubjects: r.focus_subjects ?? [],
           dailyQuestions: r.daily_questions,
+          trackChangedAt: r.track_changed_at ?? null,
         }
       : null,
     state: stateRes.data,
     announcement: a ? { id: a.id, message: a.message, linkUrl: a.link_url, linkLabel: a.link_label, tone: a.tone } : null,
     // People who already have Pro aren't shown offers.
     offer: r?.pro_until && Date.parse(r.pro_until) > Date.now() ? null : ((offerRes.data as Offer | null) ?? null),
+    features: {
+      nursing: nursingOpen || (r?.early_access ?? []).includes('nursing') || r?.role === 'admin' || r?.role === 'viewer',
+    } satisfies Features,
   } satisfies MeResponse);
 }
 
@@ -831,7 +849,28 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       const { data, error } = await s.svc.rpc('admin_user_detail', { p_id: id });
       if (error) throw new Error(error.message);
       if (!data?.user) throw new HttpError(404, 'User not found.');
-      return json(data);
+      // License and early access, for the admin's "Nursing early access" control.
+      const { data: lic } = await s.svc.from('profiles').select('track, early_access, track_changed_at').eq('id', id).maybeSingle();
+      return json({
+        ...data,
+        license: lic ? { track: lic.track, earlyAccess: lic.early_access ?? [], trackChangedAt: lic.track_changed_at } : null,
+      });
+    }
+    if (action === 'early-access' && method === 'POST') {
+      // Testers: give or take early access to Nursing; optionally move them onto the Nursing track.
+      const { nursing, switchToNursing } = await body<{ nursing: boolean; switchToNursing?: boolean }>(request);
+      if (typeof nursing !== 'boolean') throw new HttpError(400, 'Invalid value.');
+      const { data: cur, error: readErr } = await s.svc.from('profiles').select('early_access, track').eq('id', id).maybeSingle();
+      if (readErr || !cur) throw new HttpError(404, 'User not found.');
+      const others = ((cur.early_access ?? []) as string[]).filter((f) => f !== 'nursing');
+      const patch: Record<string, unknown> = { early_access: nursing ? [...others, 'nursing'] : others };
+      if (nursing && switchToNursing) patch.track = 'nle';
+      // Taking access away also moves them off Nursing, back to CPA.
+      if (!nursing && cur.track === 'nle') patch.track = 'cpa';
+      const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
+      if (error) throw new HttpError(400, error.message);
+      await audit(s, nursing ? 'user.nursing_access_on' : 'user.nursing_access_off', id, { track: patch.track ?? cur.track });
+      return json({ ok: true });
     }
     if (action === 'export' && method === 'GET') {
       if (s.role !== 'admin') throw new HttpError(403, 'Only admins can export personal data.');
@@ -1276,6 +1315,23 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       if (error) throw new HttpError(400, error.message);
       await audit(s, count ? 'promo.deactivate' : 'promo.delete', id);
       return json({ ok: true, hidden: Boolean(count) });
+    }
+  }
+
+  if (section === 'flags') {
+    if (!id && method === 'GET') {
+      const { data, error } = await s.svc.from('app_flags').select('key, enabled, updated_at').order('key');
+      if (error) throw new Error(error.message);
+      return json({ items: (data ?? []).map((f) => ({ key: f.key, enabled: f.enabled, updatedAt: f.updated_at })) });
+    }
+    if (id && method === 'PUT') {
+      const { enabled } = await body<{ enabled: boolean }>(request);
+      if (typeof enabled !== 'boolean') throw new HttpError(400, 'Invalid value.');
+      const { data, error } = await s.svc.from('app_flags').update({ enabled, updated_at: new Date().toISOString() }).eq('key', id).select('key');
+      if (error) throw new HttpError(400, error.message);
+      if (!data?.length) throw new HttpError(404, 'Unknown flag.');
+      await audit(s, `flag.${enabled ? 'on' : 'off'}`, id);
+      return json({ ok: true });
     }
   }
 

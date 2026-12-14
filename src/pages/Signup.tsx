@@ -24,8 +24,7 @@ import {
   Scale,
   Sparkles,
   Zap,
-  type LucideIcon,
-} from 'lucide-react';
+  type LucideIcon, Stethoscope } from 'lucide-react';
 import { AuthShell } from '../components/auth/AuthShell';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
 import { Button } from '../components/common/Button';
@@ -47,7 +46,7 @@ const EXPO = [0.16, 1, 0.3, 1] as const;
 
 type Option<T> = { value: T; label: string; hint?: string; icon?: LucideIcon };
 
-const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator };
+const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope };
 const TRACK_OPTIONS: Option<TrackId>[] = TRACKS.map((t) => ({
   value: t.id,
   label: t.id === 'cpa' ? 'CPA Licensure Exam (CPALE)' : `${t.name} (${t.short})`,

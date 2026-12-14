@@ -1,4 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
+import { loadSubjects as loadAllSubjects } from './content';
+import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
+
+beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
 import glossaryRaw from './glossary';
 import lightningRaw from './lightning';
 import { SUBJECT_CODES, type GlossaryEntry, type LightningItem } from '../types';

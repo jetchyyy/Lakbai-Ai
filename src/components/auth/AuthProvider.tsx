@@ -116,6 +116,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       role: me.user.role ?? 'user',
       needsOnboarding: !profile?.status,
       proUntil: me.user.proUntil ?? null,
+      features: { nursing: Boolean(me.features?.nursing) },
     });
   }, [begin, reset]);
 

@@ -1,29 +1,17 @@
 import type { Question, SubjectCode } from '../types';
 import { SUBJECT_CODES } from '../types';
 import { filterByQuestionType, type QuestionTypeFilter } from '../lib/questionCategory';
-import far from './quizzes/far.json';
-import afar from './quizzes/afar.json';
-import aud from './quizzes/aud.json';
-import tax from './quizzes/tax.json';
-import rfbt from './quizzes/rfbt.json';
-import mas from './quizzes/mas.json';
-import ctt from './quizzes/ctt.json';
-import ctb from './quizzes/ctb.json';
-import cb from './quizzes/cb.json';
-import cat from './quizzes/cat.json';
+import { questionsOf } from './content';
 
-export const QUESTIONS_BY_SUBJECT: Record<SubjectCode, Question[]> = {
-  FAR: far as Question[],
-  AFAR: afar as Question[],
-  AUD: aud as Question[],
-  TAX: tax as Question[],
-  RFBT: rfbt as Question[],
-  MAS: mas as Question[],
-  CTT: ctt as Question[],
-  CTB: ctb as Question[],
-  CB: cb as Question[],
-  CAT: cat as Question[],
-};
+/**
+ * Questions per subject, read from the content store (see ./content.ts). A subject that
+ * hasn't been loaded yet reads as []. Getters keep `Object.entries(QUESTIONS_BY_SUBJECT)`
+ * and `QUESTIONS_BY_SUBJECT[code]` working at existing call sites.
+ */
+export const QUESTIONS_BY_SUBJECT = Object.defineProperties(
+  {} as Record<SubjectCode, Question[]>,
+  Object.fromEntries(SUBJECT_CODES.map((c) => [c, { enumerable: true, get: () => questionsOf([c]) }])),
+);
 
 /**
  * Questions for a subject (or all of `scope`, the user's track subjects), question type

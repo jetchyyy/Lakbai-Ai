@@ -1,0 +1,112 @@
+import React, { useEffect, useSyncExternalStore } from 'react';
+import type { Flashcard, GlossaryEntry, LightningItem, Question, SubjectCode } from '../types';
+
+/**
+ * Study content, loaded one subject at a time.
+ *
+ * Each subject's quizzes, flashcards, glossary and true/false files become their own small
+ * chunk (import.meta.glob), so a user downloads only the subjects of their license instead of
+ * every question in the app. Loaded subjects are cached for the session.
+ *
+ * Reading is synchronous (questionsOf, flashcardsOf, ...) and returns [] for subjects that
+ * aren't loaded yet. Pages that need content render inside <ContentGate subjects={...}>,
+ * or call loadSubjects() first.
+ */
+
+export type ContentKind = 'quizzes' | 'flashcards' | 'glossary' | 'lightning';
+export const CONTENT_KINDS: ContentKind[] = ['quizzes', 'flashcards', 'glossary', 'lightning'];
+
+type Loader = () => Promise<{ default: unknown }>;
+const FILES: Record<ContentKind, Record<string, Loader>> = {
+  quizzes: import.meta.glob<{ default: unknown }>('./quizzes/*.json'),
+  flashcards: import.meta.glob<{ default: unknown }>('./flashcards/*.json'),
+  glossary: import.meta.glob<{ default: unknown }>('./glossary/*.json'),
+  lightning: import.meta.glob<{ default: unknown }>('./lightning/*.json'),
+};
+
+const store: Record<ContentKind, Map<SubjectCode, unknown[]>> = {
+  quizzes: new Map(),
+  flashcards: new Map(),
+  glossary: new Map(),
+  lightning: new Map(),
+};
+const pending = new Map<string, Promise<void>>();
+
+// Subscribers re-render when more content arrives; `version` changes on every load.
+let version = 0;
+const listeners = new Set<() => void>();
+const notify = () => {
+  version += 1;
+  listeners.forEach((l) => l());
+};
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+
+function loadOne(kind: ContentKind, code: SubjectCode): Promise<void> {
+  if (store[kind].has(code)) return Promise.resolve();
+  const key = `${kind}:${code}`;
+  let p = pending.get(key);
+  if (!p) {
+    const load = FILES[kind][`./${kind}/${code.toLowerCase()}.json`];
+    p = (load ? load().then((m) => (Array.isArray(m.default) ? m.default : [])) : Promise.resolve([]))
+      .then((items) => {
+        store[kind].set(code, items);
+        notify();
+      })
+      .finally(() => pending.delete(key));
+    pending.set(key, p);
+  }
+  return p;
+}
+
+/** Downloads (once) the given subjects' content. Subjects without a file load as empty. */
+export function loadSubjects(codes: readonly SubjectCode[], kinds: readonly ContentKind[] = CONTENT_KINDS): Promise<void> {
+  return Promise.all(codes.flatMap((c) => kinds.map((k) => loadOne(k, c)))).then(() => undefined);
+}
+
+export function isLoaded(codes: readonly SubjectCode[], kinds: readonly ContentKind[] = CONTENT_KINDS): boolean {
+  return codes.every((c) => kinds.every((k) => store[k].has(c)));
+}
+
+/** Changes whenever more content has loaded: use it as a memo dependency. */
+export function useContentVersion(): number {
+  return useSyncExternalStore(subscribe, () => version, () => version);
+}
+
+/** Loads the subjects and reports when they're all in. */
+export function useSubjectsLoaded(codes: readonly SubjectCode[], kinds: readonly ContentKind[] = CONTENT_KINDS): boolean {
+  useContentVersion();
+  const key = `${codes.join(',')}|${kinds.join(',')}`;
+  useEffect(() => {
+    void loadSubjects(codes, kinds);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return isLoaded(codes, kinds);
+}
+
+/** Renders children once the subjects' content is loaded; `fallback` until then. */
+export const ContentGate: React.FC<{
+  subjects: readonly SubjectCode[];
+  kinds?: readonly ContentKind[];
+  fallback?: React.ReactNode;
+  children: React.ReactNode;
+}> = ({ subjects, kinds = CONTENT_KINDS, fallback = null, children }) =>
+  useSubjectsLoaded(subjects, kinds) ? React.createElement(React.Fragment, null, children) : React.createElement(React.Fragment, null, fallback);
+
+const EMPTY: never[] = [];
+/** One subject returns the cached array itself (stable for React deps); several are combined. */
+const read = <T,>(kind: ContentKind, codes: readonly SubjectCode[]): T[] =>
+  codes.length === 1 ? ((store[kind].get(codes[0]) ?? EMPTY) as T[]) : codes.flatMap((c) => (store[kind].get(c) ?? EMPTY) as T[]);
+
+export const questionsOf = (codes: readonly SubjectCode[]) => read<Question>('quizzes', codes);
+export const flashcardsOf = (codes: readonly SubjectCode[]) => read<Flashcard>('flashcards', codes);
+export const glossaryOf = (codes: readonly SubjectCode[]) => read<GlossaryEntry>('glossary', codes);
+export const lightningOf = (codes: readonly SubjectCode[]) => read<LightningItem>('lightning', codes);
+
+/** Test helper: put content straight into the store. */
+export function _setContent(kind: ContentKind, code: SubjectCode, items: unknown[]) {
+  store[kind].set(code, items);
+  notify();
+}

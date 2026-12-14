@@ -25,9 +25,9 @@ export type SyncedKey = (typeof SYNCED_KEYS)[number];
 
 export const isSyncedKey = (k: unknown): k is SyncedKey => typeof k === 'string' && (SYNCED_KEYS as readonly string[]).includes(k);
 
-export const SUBJECTS = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT'] as const;
-/** What the user reviews for: the CPA board exam or a technician certification. */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat'] as const;
+export const SUBJECTS = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT', 'NP1', 'NP2', 'NP3', 'NP4', 'NP5'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, or the Nursing board exam (NLE). */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle'] as const;
 export type TrackId = (typeof TRACKS)[number];
 export const STATUSES = ['student', 'first-taker', 'retaker', 'working'] as const;
 
@@ -40,7 +40,18 @@ export interface ApiProfile {
   targetExam: string | null;
   focusSubjects: string[];
   dailyQuestions: number;
+  /** When the license last changed (ISO); switching is allowed again 30 days later. Read-only. */
+  trackChangedAt?: string | null;
 }
+
+/** Features this user (or, signed out, any visitor) can use. */
+export interface Features {
+  /** The Nursing (NLE) track: flag on, early access, or staff. */
+  nursing: boolean;
+}
+
+/** Days between license switches. */
+export const TRACK_SWITCH_DAYS = 30;
 
 export type Role = 'user' | 'viewer' | 'admin';
 
@@ -62,6 +73,7 @@ export interface MeResponse {
   offer?: Offer | null;
   /** The account was suspended by an admin (the session has been ended). */
   suspended?: boolean;
+  features?: Features;
 }
 
 /** GET /api/referrals */

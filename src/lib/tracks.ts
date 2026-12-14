@@ -2,10 +2,12 @@ import subjectsData from '../data/subjects.json';
 import { TRACKS as TRACK_IDS, type TrackId } from '../shared/sync-keys';
 import type { Subject, SubjectCode } from '../types';
 import { useProfile } from './profile';
+import { useSession } from './auth';
+import type { Features } from '../shared/sync-keys';
 
 export type { TrackId };
 
-/** What a user reviews for: the CPA board exam or one technician certification. */
+/** What a user reviews for: the CPA board exam, one technician certification, or the Nursing board exam. */
 export interface Track {
   id: TrackId;
   /** Full name, e.g. "Certified Tax Technician". */
@@ -69,19 +71,49 @@ const ALL_TRACKS: Record<TrackId, Track> = {
     // NIAT doesn't publish item counts or a passing mark; a 3-hour sitting is the only evidence
     mock: { items: 50, minutes: 90, passing: 70 },
   },
+  nle: {
+    id: 'nle',
+    name: 'Nursing Licensure Exam',
+    short: 'NLE',
+    issuer: 'PRC Board of Nursing · 5 papers',
+    subjects: ['NP1', 'NP2', 'NP3', 'NP4', 'NP5'],
+    // RA 9173: 75% general average, no paper below 60%. 100 items per paper (PRC exam program).
+    // Minutes per paper: confirm against docs/research/nle/overview.md.
+    mock: { items: 100, minutes: 120, passing: 75, papers: { NP1: 100, NP2: 100, NP3: 100, NP4: 100, NP5: 100 } },
+  },
 };
+
+/** Tracks behind a feature flag: shown only to users whose `features` allow them. */
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));
 
-/** Tracks whose content has shipped (every subject is in subjects.json), in display order. */
-export const TRACKS: Track[] = TRACK_IDS.map((id) => ALL_TRACKS[id]).filter((t) => t.subjects.every((s) => LIVE_CODES.has(s)));
+const hasContent = (t: Track) => t.subjects.every((s) => LIVE_CODES.has(s));
+
+/** Tracks whose content has shipped and that aren't behind a flag, in display order (signed-out pages). */
+export const TRACKS: Track[] = TRACK_IDS.map((id) => ALL_TRACKS[id]).filter((t) => hasContent(t) && !GATED[t.id]);
+
+/** Tracks this user may pick: shipped content, and any flagged track their features allow. */
+export function tracksFor(features?: Features | null): Track[] {
+  return TRACK_IDS.map((id) => ALL_TRACKS[id]).filter((t) => hasContent(t) && (!GATED[t.id] || Boolean(features?.[GATED[t.id]!])));
+}
+
+/** Tracks the signed-in user may pick (see tracksFor). */
+export function useTracks(): Track[] {
+  const { session } = useSession();
+  return tracksFor(session?.features);
+}
 
 export const DEFAULT_TRACK: TrackId = 'cpa';
 
-/** The track for an id, falling back to CPA for unknown or not-yet-live tracks. */
+/**
+ * The track for an id, falling back to CPA for unknown tracks or ones without content yet.
+ * Flags are not checked here: the database only lets allowed users onto a gated track.
+ */
 export function trackOf(id?: string | null): Track {
-  return TRACKS.find((t) => t.id === id) ?? ALL_TRACKS[DEFAULT_TRACK];
+  const t = ALL_TRACKS[id as TrackId];
+  return t && hasContent(t) ? t : ALL_TRACKS[DEFAULT_TRACK];
 }
 
 /** The track a subject belongs to (each subject is in exactly one). */
