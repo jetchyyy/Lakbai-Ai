@@ -139,8 +139,10 @@ const sections: LegalSection[] = [
         <li>
           <strong>Anthropic (AI provider for Ask Ody):</strong> when you use Ask Ody, we send the practice question, its answer choices and
           explanation, the choice you picked and any follow-up you type to Anthropic&rsquo;s Claude model to write the reply. We never send your
-          name, email, account details or progress. Don&rsquo;t type personal information into Ask Ody. Anthropic processes this under its
-          commercial terms and does not use it to train its models; its servers may be outside the Philippines.
+          name, email or account details. When you chat with Ody, we also send your message, the last few messages of that chat and a
+          short summary of your own progress (scores, streak, study time and weak topics, as numbers and topic names) so Ody can coach
+          you. Don&rsquo;t type personal information into Ody. Your Ody chats are kept only on your device, not on our servers. Anthropic
+          processes this under its commercial terms and does not use it to train its models; its servers may be outside the Philippines.
         </li>
         <li>
           <strong>HitPay (payment processor):</strong> when you pay online, we share your name, email address, the plan and the amount

@@ -12,6 +12,11 @@ interface FlagCopy {
 }
 
 const FLAG_COPY: Record<string, FlagCopy> = {
+  ody_chat: {
+    label: 'Chat with Ody (AI study coach)',
+    description:
+      'When on, Pro users (and admins) can chat with Ody about their progress, what to practice next and a study plan. Shares the Ask Ody daily limit. Free users see a locked teaser. Turn off at any time to stop it.',
+  },
   ai_tutor: {
     label: 'Ask Ody (AI study partner)',
     description:
