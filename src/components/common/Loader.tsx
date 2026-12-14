@@ -82,6 +82,11 @@ export const FullScreenLoader: React.FC<{ target: number; text: string }> = ({ t
           {slow ? 'Still working. A slow connection can take a little longer.' : text}
         </p>
       </div>
+      <div className="odc-load-foot">
+        <p>Powered by</p>
+        <img className="col" src="/brand/odyssey-logo-stacked-color.svg" alt="Odyssey" />
+        <img className="rev" src="/brand/odyssey-logo-stacked-reverse.svg" alt="" />
+      </div>
     </div>
   );
 };

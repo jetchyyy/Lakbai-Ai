@@ -73,13 +73,20 @@
        The logo itself is never animated beyond a fade (p.12). */
     html, body { margin: 0; background: #F9F8F3; }
     html.dark, html.dark body { background: #0C1A26; }
-    .odc-load { background: #F9F8F3; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 24px; box-sizing: border-box; text-align: center; }
+    .odc-load { position: relative; background: #F9F8F3; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 24px 24px calc(120px + env(safe-area-inset-bottom)); box-sizing: border-box; text-align: center; }
     .odc-load-logo { height: 72px; width: auto; animation: odc-fade .6s ease-out both; }
     .odc-load-logo.rev, html.dark .odc-load-logo.col { display: none; }
     html.dark .odc-load { background: #152839; }
     html.dark .odc-load-logo.rev { display: block; }
     .odc-load-text { margin: 0; min-height: 22px; font: 400 15px/22px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #45546A; animation: odc-fade .6s .2s ease-out both; }
     html.dark .odc-load-text { color: #DCE1E8; }
+    /* Footer: "Powered by" + the Odyssey logo, muted so it doesn't compete with the progress bar. */
+    .odc-load-foot { position: absolute; left: 0; right: 0; bottom: calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: .72; animation: odc-fade .6s .3s ease-out both; }
+    .odc-load-foot p { margin: 0; font: 600 10px/1 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #6B7A8F; padding-left: .32em; }
+    .odc-load-foot img { height: 30px; width: auto; display: block; }
+    .odc-load-foot .rev, html.dark .odc-load-foot .col { display: none; }
+    html.dark .odc-load-foot .rev { display: block; }
+    html.dark .odc-load-foot p { color: #AAB4C2; }
     .odc-steps { display: block; height: 32px; width: auto; overflow: visible; }
     .odc-steps .wall { fill: none; stroke: #152839; stroke-width: 4; }
     .odc-steps .fill { fill: #152839; opacity: 0; animation: odc-step 2.4s cubic-bezier(.22, 1, .36, 1) infinite; }
@@ -104,7 +111,7 @@
     @keyframes odc-step { 0%, 8% { opacity: 0; } 22%, 70% { opacity: 1; } 88%, 100% { opacity: 0; } }
     @keyframes odc-fade { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .odc-load-logo, .odc-load-text, .odc-load-meta { animation: none; }
+      .odc-load-logo, .odc-load-text, .odc-load-meta, .odc-load-foot { animation: none; }
       .odc-bar-fill { transition: none; }
       .odc-steps .fill { animation: odc-step-calm 3s ease-in-out infinite; animation-delay: 0s !important; }
     }
@@ -129,6 +136,11 @@
         </div>
         <p class="odc-load-pct">0%</p>
         <p class="odc-load-text" aria-live="polite">Loading Lakbai AI</p>
+      </div>
+      <div class="odc-load-foot">
+        <p>Powered by</p>
+        <img class="col" src="/brand/odyssey-logo-stacked-color.svg" alt="Odyssey" />
+        <img class="rev" src="/brand/odyssey-logo-stacked-reverse.svg" alt="" />
       </div>
       <script>
         // Before the app's code arrives the browser can't report real progress, so the
