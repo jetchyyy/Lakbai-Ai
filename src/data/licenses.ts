@@ -1,0 +1,73 @@
+import { SITE_CERTS, SITE_STATS } from './siteStats';
+import type { WaitlistLicense } from '../shared/waitlist';
+
+/**
+ * Every license Lakbai AI reviews for, in display order. The general landing page lists
+ * these; each one has its own page at `path`. To add a license: add an entry here,
+ * then its page and route. A `waitlist` license shows a sign-up form instead of "Start free".
+ */
+export type LicenseStatus = 'live' | 'waitlist';
+
+export interface License {
+  id: string;
+  /** Public page, e.g. /cpa. */
+  path: string;
+  /** What students call it on our side, e.g. CEEPA for the CPA track. */
+  brand: string;
+  /** Full exam name. */
+  exam: string;
+  /** Short exam name, e.g. CPALE. */
+  short: string;
+  /** Who it's for, one line. */
+  audience: string;
+  status: LicenseStatus;
+  /** One line for cards. */
+  blurb: string;
+  /** Up to three short facts for cards (only facts that are true today). */
+  facts: string[];
+  /** Waitlist key, for `waitlist` licenses. */
+  waitlist?: WaitlistLicense;
+}
+
+const fmt = (n: number) => `${(Math.floor(n / 100) * 100).toLocaleString('en-PH')}+`;
+
+export const LICENSES: License[] = [
+  {
+    id: 'cpa',
+    path: '/cpa',
+    brand: 'CEEPA',
+    exam: 'CPA Licensure Exam',
+    short: 'CPALE',
+    audience: 'Accountancy graduates and BSA students',
+    status: 'live',
+    blurb: 'Board-style questions, flashcards, mock boards and study games for all six CPALE subjects.',
+    facts: [
+      `${fmt(SITE_STATS.questions)} board-style questions`,
+      `${SITE_STATS.subjects} subjects: FAR, AFAR, AUD, TAX, RFBT, MAS`,
+      ...(SITE_CERTS.length ? [`Plus ${SITE_CERTS.length} technician certifications`] : []),
+    ],
+  },
+  {
+    id: 'nursing',
+    path: '/nursing',
+    brand: 'Nursing',
+    exam: 'Nursing Licensure Exam',
+    short: 'NLE',
+    audience: 'Nursing graduates and BSN students',
+    status: 'waitlist',
+    blurb: 'An NLE reviewer is on the way. Join the waitlist and be first in when it opens.',
+    facts: ['Nursing Practice I to V', 'Board-style practice and study games', 'Coming soon'],
+    waitlist: 'nursing',
+  },
+];
+
+export const licenseById = (id: string) => LICENSES.find((l) => l.id === id);
+
+/** The five NLE papers (PRC exam program; 100 items each). */
+export const NLE_PAPERS = [
+  { code: 'NP I', name: 'Community Health Nursing' },
+  { code: 'NP II', name: 'Care of Healthy and At-Risk Mother and Child' },
+  { code: 'NP III', name: 'Care of Clients with Physiologic and Psychosocial Alterations (Part A)' },
+  { code: 'NP IV', name: 'Care of Clients with Physiologic and Psychosocial Alterations (Part B)' },
+  { code: 'NP V', name: 'Care of Clients with Physiologic and Psychosocial Alterations (Part C)' },
+] as const;

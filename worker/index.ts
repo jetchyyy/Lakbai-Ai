@@ -57,6 +57,7 @@ import {
   type HitpayEnv,
 } from './hitpay';
 import { cleanSettings } from '../src/shared/mpRoom';
+import { EXAM_MONTH_RE, isWaitlistLicense, type WaitlistBody, type WaitlistEntry } from '../src/shared/waitlist';
 import { ROOM_CODE_ALPHABET, ROOM_CODE_RE, type CreateRoomBody, type RoomKind } from '../src/shared/multiplayer';
 
 export { GameRoom, RoomDirectory };
@@ -174,7 +175,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
   const method = request.method;
 
   if (
-    (method === 'POST' && (path.startsWith('/api/auth/') || path.startsWith('/api/student/') || path.startsWith('/api/push/') || path === '/api/reports' || path === '/api/feedback' || path === '/api/referrals/claim' || path === '/api/payments' || path === '/api/checkout' || path === '/api/subscription' || path === '/api/subscription/cancel' || path === '/api/partners' || path === '/api/promo/quote' || path === '/api/mp/rooms')) ||
+    (method === 'POST' && (path.startsWith('/api/auth/') || path.startsWith('/api/student/') || path.startsWith('/api/push/') || path === '/api/reports' || path === '/api/feedback' || path === '/api/referrals/claim' || path === '/api/payments' || path === '/api/checkout' || path === '/api/subscription' || path === '/api/subscription/cancel' || path === '/api/partners' || path === '/api/waitlist' || path === '/api/promo/quote' || path === '/api/mp/rooms')) ||
     path === '/api/referrals/inviter'
   ) {
     await rateLimit(request, env, path);
@@ -602,6 +603,27 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         ? await sb.from('partner_inquiries').insert({ ...row, user_id: who.user.id })
         : await serviceClient(env).from('partner_inquiries').insert({ ...row, user_id: null });
       if (error) throw new HttpError(400, 'Could not send your inquiry.');
+      return json({ ok: true });
+    }
+
+    case 'POST /api/waitlist': {
+      // Visitors usually have no account: the Worker writes with the secret key (rate-limited above).
+      const b = await body<Partial<WaitlistBody>>(request);
+      if (!isWaitlistLicense(b.license)) throw new HttpError(400, 'That waitlist isn’t open.');
+      const name = str(b.name, 80);
+      const email = str(b.email, 200).toLowerCase();
+      const examMonth = optStr(b.examMonth, 7);
+      if (name.length < 2) throw new HttpError(400, 'Enter your name.');
+      if (!EMAIL_RE.test(email)) throw new HttpError(400, 'Enter a valid email address.');
+      if (examMonth && !EXAM_MONTH_RE.test(examMonth)) throw new HttpError(400, 'Pick the month you plan to take the exam.');
+      const { data: who } = await sb.auth.getUser();
+      const { error } = await serviceClient(env)
+        .from('waitlist')
+        .upsert(
+          { license: b.license, email, name, school: optStr(b.school, 120), exam_month: examMonth, user_id: who.user?.id ?? null },
+          { onConflict: 'license,email', ignoreDuplicates: true },
+        );
+      if (error) throw new HttpError(400, 'Could not add you to the waitlist. Try again.');
       return json({ ok: true });
     }
 
@@ -1255,6 +1277,28 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       await audit(s, count ? 'promo.deactivate' : 'promo.delete', id);
       return json({ ok: true, hidden: Boolean(count) });
     }
+  }
+
+  if (section === 'waitlist' && !id && method === 'GET') {
+    const license = q.get('license') ?? 'nursing';
+    if (!isWaitlistLicense(license)) throw new HttpError(400, 'Unknown waitlist.');
+    const { data, error, count } = await s.svc
+      .from('waitlist')
+      .select('*', { count: 'exact' })
+      .eq('license', license)
+      .order('created_at', { ascending: false })
+      .limit(1000);
+    if (error) throw new Error(error.message);
+    const items: WaitlistEntry[] = (data ?? []).map((r) => ({
+      id: r.id,
+      license: r.license,
+      email: r.email,
+      name: r.name,
+      school: r.school,
+      examMonth: r.exam_month,
+      createdAt: r.created_at,
+    }));
+    return json({ items, total: count ?? items.length });
   }
 
   if (section === 'partners') {

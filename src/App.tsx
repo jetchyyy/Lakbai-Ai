@@ -33,7 +33,9 @@ const Resources = lazy(() => import('./pages/Resources'));
 const AboutCPA = lazy(() => import('./pages/AboutCPA'));
 const Settings = lazy(() => import('./pages/Settings'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const Landing = lazy(() => import('./pages/Landing'));
+const GeneralLanding = lazy(() => import('./pages/landing/GeneralLanding'));
+const CpaLanding = lazy(() => import('./pages/landing/CpaLanding'));
+const NursingLanding = lazy(() => import('./pages/landing/NursingLanding'));
 const Login = lazy(() => import('./pages/Login'));
 const Signup = lazy(() => import('./pages/Signup'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
@@ -80,7 +82,9 @@ export const App: React.FC = () => (
     <Router>
       <Suspense fallback={<Splash />}>
       <Routes>
-        <Route path="/welcome" element={<Landing />} />
+        <Route path="/welcome" element={<GeneralLanding />} />
+        <Route path="/cpa" element={<CpaLanding />} />
+        <Route path="/nursing" element={<NursingLanding />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />

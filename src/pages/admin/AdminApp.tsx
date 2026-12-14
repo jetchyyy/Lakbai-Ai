@@ -14,8 +14,7 @@ import {
   TicketPercent,
   TrendingUp,
   Users,
-  Wallet,
-} from 'lucide-react';
+  Wallet, ListPlus } from 'lucide-react';
 import { AppMark } from '../../components/common/AppMark';
 import { GreekKey, MeanderField } from '../../components/common/Greek';
 import { useTheme } from '../../hooks/useTheme';
@@ -30,6 +29,7 @@ import Revenue from './Revenue';
 import Billing from './Billing';
 import Promos from './Promos';
 import Partners from './Partners';
+import Waitlist from './Waitlist';
 import Content from './Content';
 import FeedbackAdmin from './FeedbackAdmin';
 import Announcements from './Announcements';
@@ -44,6 +44,7 @@ const NAV = [
   { to: '/admin/billing', label: 'Plans & payment setup', icon: CreditCard, end: false },
   { to: '/admin/promos', label: 'Promo codes', icon: TicketPercent, end: false },
   { to: '/admin/partners', label: 'Partners', icon: School, end: false },
+  { to: '/admin/waitlist', label: 'Waitlist', icon: ListPlus, end: false },
   { to: '/admin/content', label: 'Content', icon: FileWarning, end: false },
   { to: '/admin/feedback', label: 'Feedback', icon: MessageSquareHeart, end: false },
   { to: '/admin/announcements', label: 'Announcements', icon: Megaphone, end: false },
@@ -115,6 +116,7 @@ const AdminApp: React.FC = () => {
             <Route path="billing" element={<Billing />} />
             <Route path="promos" element={<Promos />} />
             <Route path="partners" element={<Partners />} />
+            <Route path="waitlist" element={<Waitlist />} />
             <Route path="content" element={<Content />} />
             <Route path="feedback" element={<FeedbackAdmin />} />
             <Route path="announcements" element={<Announcements />} />

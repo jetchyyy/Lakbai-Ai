@@ -1,29 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Trophy, Dices, Gamepad2, Layers, ListChecks, Moon, PenLine, Puzzle, Quote, Sun, Timer, Zap } from 'lucide-react';
-import { BrandMark } from '../components/common/BrandMark';
-import { AppMark, AppWordmark } from '../components/common/AppMark';
-import { Ody } from '../components/common/Ody';
-import { useTheme } from '../hooks/useTheme';
-import { SITE_CERTS, SITE_GAMES, SITE_RESOURCES, SITE_STATS, SITE_SUBJECTS } from '../data/siteStats';
-import { api } from '../lib/api';
-import { APP_NAME } from '../lib/brand';
-import { cn } from '../lib/utils';
-import type { Offer, Plan } from '../shared/billing';
-import { OfferBanner } from '../components/layout/OfferBanner';
-import { CountUp, Reveal, ScrollProgress, WordRise } from '../components/landing/motion';
-import { EASE, EASE_EXPO, stagger } from '../components/landing/tokens';
-import { TryQuestion } from '../components/landing/TryQuestion';
-import { TopicMarquee } from '../components/landing/TopicMarquee';
-import { RankClimb } from '../components/landing/RankClimb';
-import { PricingSection } from '../components/landing/PricingSection';
-import { CompareSection } from '../components/landing/CompareSection';
-import { PartnerInquirySection } from '../components/plans/PartnerInquirySection';
-import { GreekKey, Laurel, MeanderField } from '../components/common/Greek';
-import { IPhone } from '../components/landing/IPhone';
-import { PhoneHome } from '../components/landing/PhoneHome';
-import { ShowcaseMarquee } from '../components/landing/ShowcaseMarquee';
+import { ArrowRight, BookOpen, Trophy, Dices, Gamepad2, Layers, ListChecks, PenLine, Puzzle, Quote, Timer, Zap } from 'lucide-react';
+import { SITE_CERTS, SITE_GAMES, SITE_RESOURCES, SITE_STATS, SITE_SUBJECTS } from '../../data/siteStats';
+import { licenseById } from '../../data/licenses';
+import { APP_NAME } from '../../lib/brand';
+import { CountUp, Reveal, WordRise } from '../../components/landing/motion';
+import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
+import { TryQuestion } from '../../components/landing/TryQuestion';
+import { TopicMarquee } from '../../components/landing/TopicMarquee';
+import { RankClimb } from '../../components/landing/RankClimb';
+import { PricingSection } from '../../components/landing/PricingSection';
+import { CompareSection } from '../../components/landing/CompareSection';
+import { PartnerInquirySection } from '../../components/plans/PartnerInquirySection';
+import { Laurel, MeanderField } from '../../components/common/Greek';
+import { IPhone } from '../../components/landing/IPhone';
+import { PhoneHome } from '../../components/landing/PhoneHome';
+import { ShowcaseMarquee } from '../../components/landing/ShowcaseMarquee';
+import { LandingShell } from '../../components/landing/LandingShell';
+import { SectionHead } from '../../components/landing/SectionHead';
+import { usePageTitle, usePublicPlans, useTestimonials } from '../../components/landing/publicData';
+
+const cpa = licenseById('cpa')!;
 
 /** Inline highlight in the hero copy: soft orange pill with an icon. */
 const HeroChip: React.FC<{ icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }> = ({ icon: Icon, children }) => (
@@ -46,37 +44,12 @@ const MAX_SUBJECT_QS = Math.max(...SITE_SUBJECTS.map((s) => SITE_STATS.questions
 /** Subject cards are dealt in from a slight tilt, like cards off a deck. */
 const DEAL_TILT = [-6, 5, -4, 6, -5, 4];
 
-export const Landing: React.FC = () => {
-  const { theme, toggleTheme } = useTheme();
+/** CEEPA: the CPA Licensure Exam page (/cpa). Everything inside the CPA track. */
+export const CpaLanding: React.FC = () => {
   const reduce = useReducedMotion();
-
-  // Real, approved testimonials only (admin dashboard > Feedback). Hidden until there are some.
-  const [testimonials, setTestimonials] = useState<{ quote: string; name: string; role: string }[]>([]);
-  useEffect(() => {
-    api<{ items: { quote: string; name: string; role: string }[] }>('/api/testimonials')
-      .then((r) => setTestimonials(r.items))
-      .catch(() => undefined);
-  }, []);
-
-  // Plan prices and the live offer banner.
-  const [plans, setPlans] = useState<Plan[] | null>(null);
-  const [offer, setOffer] = useState<Offer | null>(null);
-  useEffect(() => {
-    api<{ plans?: Plan[]; offer?: Offer | null }>('/api/plans/public')
-      .then((r) => {
-        setPlans(Array.isArray(r.plans) ? r.plans.filter((p) => p.active) : []);
-        setOffer(r.offer ?? null);
-      })
-      .catch(() => setPlans([]));
-  }, []);
-
-  // Header slides away while scrolling down and returns on the way up.
-  const { scrollY } = useScroll();
-  const [hideHeader, setHideHeader] = useState(false);
-  useMotionValueEvent(scrollY, 'change', (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHideHeader(y > 160 && y > prev);
-  });
+  const testimonials = useTestimonials();
+  const { plans, offer } = usePublicPlans();
+  usePageTitle(`${cpa.brand}: ${cpa.exam} reviewer | ${APP_NAME} by ODC`);
 
   // Hero drifts up and dims as it leaves; Ody sinks a little slower (depth).
   const heroRef = useRef<HTMLElement>(null);
@@ -92,62 +65,17 @@ export const Landing: React.FC = () => {
     return () => mq.removeEventListener('change', on);
   }, []);
 
+  const nav = [
+    { href: '#try', label: 'Try it' },
+    { href: '#subjects', label: 'Subjects' },
+    { href: '#games', label: 'Games' },
+    { href: '#compare', label: 'Compare' },
+    { href: '#pricing', label: 'Pricing' },
+    ...(testimonials.length ? [{ href: '#feedback', label: 'Feedback' }] : []),
+  ];
+
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-dvh w-full overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans">
-        <ScrollProgress />
-
-        <OfferBanner offer={offer} />
-
-        {/* Top bar */}
-        <motion.header
-          animate={{ y: hideHeader ? '-100%' : '0%' }}
-          transition={{ duration: 0.3, ease: EASE }}
-          className="sticky top-0 z-40 pt-[env(safe-area-inset-top)] bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800"
-        >
-          <div className="max-w-6xl mx-auto h-16 px-4 md:px-6 flex items-center justify-between gap-3">
-            <Link to="/welcome" className="flex items-center gap-3 min-w-0">
-              <AppMark size={32} />
-              <span className="font-display font-bold text-slate-900 dark:text-slate-50 truncate"><AppWordmark /></span>
-            </Link>
-            <nav className="flex items-center gap-1 sm:gap-2">
-              {[
-                ['#try', 'Try it'],
-                ['#subjects', 'Subjects'],
-                ['#games', 'Games'],
-                ['#compare', 'Compare'],
-                ['#pricing', 'Pricing'],
-                ['#partner', 'For schools'],
-                ...(testimonials.length ? [['#feedback', 'Feedback']] : []),
-              ].map(([href, label]) => (
-                <a
-                  key={href}
-                  href={href}
-                  className="relative hidden md:inline whitespace-nowrap px-2.5 lg:px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 after:absolute after:left-2.5 after:right-2.5 lg:after:left-3 lg:after:right-3 after:bottom-1 after:h-0.5 after:bg-blue-500 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
-                >
-                  {label}
-                </a>
-              ))}
-              <button
-                onClick={toggleTheme}
-                className="p-2.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-transform"
-                aria-label="Toggle theme mode"
-              >
-                <motion.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} className="block">
-                  {theme === 'dark' ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5" />}
-                </motion.span>
-              </button>
-              <Link
-                to="/login"
-                className="inline-flex items-center h-10 px-4 rounded-xl bg-slate-900 text-slate-50 dark:bg-blue-500 dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-blue-400 active:scale-[0.97] transition"
-              >
-                Log in
-              </Link>
-            </nav>
-          </div>
-        </motion.header>
-
-        <main>
+    <LandingShell nav={nav} offer={offer}>
           {/* Hero: the app on an iPhone, headline with highlight chips */}
           <section ref={heroRef} className="relative max-w-6xl mx-auto px-4 md:px-6 pt-6 md:pt-14 pb-10">
             <div className="grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-center">
@@ -175,6 +103,14 @@ export const Landing: React.FC = () => {
 
               {/* Copy */}
               <motion.div style={reduce ? undefined : { y: heroY, opacity: heroFade }} className="relative -mt-8 md:mt-0 text-center md:text-left">
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.1, ease: EASE_EXPO }}
+                  className="mb-3 text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-600 dark:text-blue-400"
+                >
+                  {cpa.brand} · {cpa.exam}
+                </motion.p>
                 <h1 className="font-display font-bold text-[2.6rem] leading-[1.08] md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
                   <WordRise text="Review for the" delay={0.2} />{' '}
                   <motion.span
@@ -377,15 +313,16 @@ export const Landing: React.FC = () => {
             </div>
           </section>
 
-          {/* How Lakbai AI compares with other CPALE apps */}
+          {/* How CEEPA compares with other CPALE apps */}
           <section id="compare" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
-            <SectionHead eyebrow="Compare" title="Why reviewees pick Lakbai AI" />
+            <SectionHead eyebrow="Compare" title={`Why reviewees pick ${cpa.brand}`} />
             <CompareSection plans={plans} flashcards={SITE_STATS.flashcards} games={SITE_GAMES.length} />
           </section>
 
           {/* Pricing & referral strip */}
           <section id="pricing" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
             <SectionHead eyebrow="Pricing" title="Start free. Go Pro when you're ready." />
+            <p className="-mt-4 mb-6 text-sm text-slate-500 dark:text-slate-400">One Pro plan covers every license on {APP_NAME}.</p>
             <PricingSection plans={plans} />
           </section>
 
@@ -471,39 +408,8 @@ export const Landing: React.FC = () => {
               </Link>
             </Reveal>
           </section>
-        </main>
-
-        <GreekKey height={18} className="text-blue-500" />
-        <footer className="bg-navy text-slate-300 pb-[env(safe-area-inset-bottom)]">
-          <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
-            <p>&copy; {new Date().getFullYear()} {APP_NAME} by ODC. All rights reserved.</p>
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-              <Link to="/sources" className="hover:text-white">Our sources</Link>
-              <Link to="/terms" className="hover:text-white">Terms &amp; Conditions</Link>
-              <Link to="/privacy" className="hover:text-white">Data Privacy Policy</Link>
-            </div>
-            <div className="flex items-center gap-2">
-              <span>Built by</span>
-              <BrandMark height={32} reverse />
-            </div>
-          </div>
-        </footer>
-      </div>
-    </MotionConfig>
+    </LandingShell>
   );
 };
 
-/** Section title: the small label slides in, then the heading rises. */
-const SectionHead: React.FC<{ eyebrow: string; title: React.ReactNode; tight?: boolean }> = ({ eyebrow, title, tight }) => (
-  <div className={cn(tight ? 'mb-6' : 'mb-8 max-w-2xl')}>
-    <Reveal from={{ x: -16 }} duration={0.6}>
-      <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-600 dark:text-blue-400 mb-2">{eyebrow}</p>
-    </Reveal>
-    <Reveal delay={0.08}>
-      <h2 className="font-display font-bold text-3xl md:text-4xl text-slate-900 dark:text-slate-50 tracking-tight">{title}</h2>
-    </Reveal>
-    <GreekKey units={10} height={12} delay={0.2} className="mt-4 !w-[120px] text-blue-500" />
-  </div>
-);
-
-export default Landing;
+export default CpaLanding;
