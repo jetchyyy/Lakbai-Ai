@@ -10,7 +10,8 @@ import { ScrollProgress } from './motion';
 import { EASE } from './tokens';
 import { useTheme } from '../../hooks/useTheme';
 import { APP_NAME } from '../../lib/brand';
-import { LICENSES } from '../../data/licenses';
+import { LICENSES, isLicenseOpen } from '../../data/licenses';
+import { usePublicFeatures } from './publicData';
 import { cn } from '../../lib/utils';
 import type { Offer } from '../../shared/billing';
 
@@ -26,6 +27,7 @@ export interface ShellNavItem {
  */
 export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null; children: React.ReactNode }> = ({ nav = [], offer = null, children }) => {
   const { theme, toggleTheme } = useTheme();
+  const features = usePublicFeatures();
 
   // Header slides away while scrolling down and returns on the way up.
   const { scrollY } = useScroll();
@@ -68,7 +70,7 @@ export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null
                     }
                   >
                     {l.brand}
-                    {l.status === 'waitlist' && (
+                    {!isLicenseOpen(l, features) && (
                       <span className="text-[10px] uppercase tracking-wide font-bold text-blue-700 dark:text-blue-300">Soon</span>
                     )}
                   </NavLink>
@@ -113,7 +115,7 @@ export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null
               {LICENSES.map((l) => (
                 <Link key={l.id} to={l.path} className="hover:text-white">
                   {l.brand} · {l.short}
-                  {l.status === 'waitlist' ? ' (soon)' : ''}
+                  {isLicenseOpen(l, features) ? '' : ' (soon)'}
                 </Link>
               ))}
             </div>

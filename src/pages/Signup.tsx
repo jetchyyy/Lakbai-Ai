@@ -154,6 +154,15 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
   const licenseGroups = useMemo(() => groupTracks(availableTracks), [availableTracks]);
   const hasNursing = availableTracks.some((t) => t.id === 'nle');
 
+  // /signup?license=nle (from the Nursing page) preselects that license once it's available.
+  const wantedLicense = params.get('license');
+  useEffect(() => {
+    if (!wantedLicense || answers.track) return;
+    if (availableTracks.some((t) => t.id === wantedLicense)) {
+      setAnswers((a) => (a.track ? a : { ...a, track: wantedLicense as TrackId }));
+    }
+  }, [wantedLicense, availableTracks, answers.track]);
+
   const track = trackOf(answers.track);
   // The track question only appears when more than one license is available. Students get the year
   // question; everyone else gets the exam date question. One-subject tracks skip subjects.

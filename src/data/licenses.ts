@@ -1,5 +1,6 @@
 import { SITE_CERTS, SITE_STATS } from './siteStats';
 import type { WaitlistLicense } from '../shared/waitlist';
+import type { Features } from '../shared/sync-keys';
 
 /**
  * Every license Lakbai AI reviews for, in display order. The general landing page lists
@@ -62,6 +63,10 @@ export const LICENSES: License[] = [
 ];
 
 export const licenseById = (id: string) => LICENSES.find((l) => l.id === id);
+
+/** Live for everyone: shipped, or a waitlist license whose admin flag is now on. */
+export const isLicenseOpen = (l: License, features: Features): boolean =>
+  l.status === 'live' || (l.waitlist === 'nursing' && features.nursing);
 
 /** The five NLE papers (PRC exam program; 100 items each). */
 export const NLE_PAPERS = [

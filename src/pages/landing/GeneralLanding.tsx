@@ -16,7 +16,7 @@ import {
   Timer,
   Trophy,
 } from 'lucide-react';
-import { LICENSES } from '../../data/licenses';
+import { LICENSES, isLicenseOpen } from '../../data/licenses';
 import { SITE_GAMES, SITE_STATS } from '../../data/siteStats';
 import { APP_NAME } from '../../lib/brand';
 import { cn } from '../../lib/utils';
@@ -25,7 +25,7 @@ import { LandingShell } from '../../components/landing/LandingShell';
 import { CountUp, Reveal, WordRise } from '../../components/landing/motion';
 import { DeviceStage } from '../../components/landing/general/DeviceStage';
 import { PricingSection } from '../../components/landing/PricingSection';
-import { usePageTitle, usePublicPlans, useTestimonials } from '../../components/landing/publicData';
+import { usePageTitle, usePublicFeatures, usePublicPlans, useTestimonials } from '../../components/landing/publicData';
 import { SectionHead } from '../../components/landing/SectionHead';
 import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
 import { PartnerInquirySection } from '../../components/plans/PartnerInquirySection';
@@ -98,6 +98,7 @@ export const GeneralLanding: React.FC = () => {
   const reduce = useReducedMotion();
   const testimonials = useTestimonials();
   const { plans, offer } = usePublicPlans();
+  const features = usePublicFeatures();
   usePageTitle('Lakbai AI by ODC | Philippine board exam reviewer');
 
   return (
@@ -191,7 +192,7 @@ export const GeneralLanding: React.FC = () => {
         <SectionHead eyebrow="Licenses" title="Choose your license" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
           {LICENSES.map((license, i) => {
-            const isLive = license.status === 'live';
+            const isLive = isLicenseOpen(license, features);
             return (
               <Reveal
                 key={license.id}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../lib/api';
 import type { Offer, Plan } from '../../shared/billing';
+import type { Features } from '../../shared/sync-keys';
 
 /** Active plan prices and the live offer banner, for public pages. `plans` is null while loading. */
 export function usePublicPlans() {
@@ -43,4 +44,20 @@ export function usePageTitle(title: string) {
       document.title = prev;
     };
   }, [title]);
+}
+
+let featuresRequest: Promise<Features> | null = null;
+
+/** Features open to everyone (e.g. Nursing once the admin flag is on). One request per page load. */
+export function usePublicFeatures(): Features {
+  const [features, setFeatures] = useState<Features>({ nursing: false });
+  useEffect(() => {
+    featuresRequest ??= api<Features>('/api/features').catch(() => ({ nursing: false }));
+    let alive = true;
+    void featuresRequest.then((f) => alive && setFeatures(f));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return features;
 }

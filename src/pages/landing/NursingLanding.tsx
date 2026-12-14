@@ -17,7 +17,7 @@ import {
 import { licenseById, NLE_PAPERS } from '../../data/licenses';
 import { LandingShell, type ShellNavItem } from '../../components/landing/LandingShell';
 import { SectionHead } from '../../components/landing/SectionHead';
-import { usePageTitle, usePublicPlans } from '../../components/landing/publicData';
+import { usePageTitle, usePublicFeatures, usePublicPlans } from '../../components/landing/publicData';
 import { Reveal, WordRise } from '../../components/landing/motion';
 import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
 import { MeanderField } from '../../components/common/Greek';
@@ -75,10 +75,13 @@ const WAITLIST_PROMISES = [
 /** Nursing (NLE) waitlist landing page (/nursing). */
 export const NursingLanding: React.FC = () => {
   const { offer } = usePublicPlans();
+  // Once admins open Nursing to everyone, this page invites sign-ups instead of waitlist joins.
+  const open = usePublicFeatures().nursing;
+  const nav = open ? NAV.filter((n) => n.href !== '#waitlist') : NAV;
   usePageTitle('Nursing (NLE) reviewer: join the waitlist | Lakbai AI by ODC');
 
   return (
-    <LandingShell nav={NAV} offer={offer}>
+    <LandingShell nav={nav} offer={offer}>
       {/* 1. Hero */}
       <section className="relative max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-14 pb-12">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-center">
@@ -103,8 +106,14 @@ export const NursingLanding: React.FC = () => {
               transition={{ duration: 0.7, delay: 0.5, ease: EASE_EXPO }}
               className="mt-5 text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0"
             >
-              A {nursing.exam} reviewer is on the way: board-style practice and study games, on your phone. Join the
-              waitlist and we&apos;ll tell you first when it opens.
+              {open ? (
+                <>A {nursing.exam} reviewer with board-style practice, flashcards, mock boards and study games, on your phone. Free to start.</>
+              ) : (
+                <>
+                  A {nursing.exam} reviewer is on the way: board-style practice and study games, on your phone. Join the
+                  waitlist and we&apos;ll tell you first when it opens.
+                </>
+              )}
             </motion.p>
 
             <motion.div
@@ -114,10 +123,10 @@ export const NursingLanding: React.FC = () => {
               className="mt-7 flex flex-wrap justify-center lg:justify-start gap-3"
             >
               <a
-                href="#waitlist"
+                href={open ? '/signup?license=nle' : '#waitlist'}
                 className="group inline-flex items-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition"
               >
-                Join the waitlist
+                {open ? 'Start free' : 'Join the waitlist'}
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
               <a
@@ -242,7 +251,8 @@ export const NursingLanding: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Waitlist form */}
+      {/* 4. Waitlist form (until Nursing opens to everyone) */}
+      {!open && (
       <section id="waitlist" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <Reveal from={{ y: 28 }}>
           <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 md:p-10">
@@ -274,6 +284,7 @@ export const NursingLanding: React.FC = () => {
           </div>
         </Reveal>
       </section>
+      )}
 
       {/* 5. FAQ */}
       <section id="faq" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 pt-12 pb-16">
