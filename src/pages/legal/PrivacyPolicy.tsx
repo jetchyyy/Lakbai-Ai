@@ -62,6 +62,10 @@ const sections: LegalSection[] = [
           role, email and phone number, the estimated number of students, and the message sent.
         </li>
         <li>
+          <strong>Waitlists for upcoming reviewers (such as Nursing):</strong> your name, email, school if you give it, and the month
+          you plan to take the exam if you give it.
+        </li>
+        <li>
           <strong>Notifications (only if you turn them on):</strong> the address your browser gives us to reach that device, and which
           kinds of notification you chose.
         </li>
@@ -98,6 +102,7 @@ const sections: LegalSection[] = [
             To keep payment records for tax and accounting, including after you delete your account (legal obligation).
           </li>
           <li>To reply to school and organization inquiries about partnerships (legitimate interest, or steps you asked for before a contract).</li>
+          <li>To email you when a reviewer you joined the waitlist for opens, and to plan which exams to build first (consent).</li>
           <li>To reply to your feedback and to show it on our website as a testimonial, only if you allow it (consent).</li>
           <li>To post service announcements inside the app, such as new content or exam reminders (legitimate interest).</li>
           <li>To send the notifications you turn on: study reminders based on your streak, payment and renewal updates and, only if you choose them, news and Pro offers (consent). You can turn each kind off in Settings.</li>
@@ -206,6 +211,10 @@ const sections: LegalSection[] = [
             <tr>
               <td>School and organization inquiries</td>
               <td>Up to 2 years after our last contact, or longer if a partnership agreement is signed.</td>
+            </tr>
+            <tr>
+              <td>Waitlists</td>
+              <td>Until that reviewer opens and we have told you, then up to 6 months. Email us any time to be removed sooner.</td>
             </tr>
             <tr>
               <td>Question reports</td>
