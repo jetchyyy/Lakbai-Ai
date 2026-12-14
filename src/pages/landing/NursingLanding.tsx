@@ -162,7 +162,7 @@ export const NursingLanding: React.FC = () => {
                     {nursing.brand} Waitlist
                   </p>
                   <p className="text-sm text-slate-300 mt-1 leading-relaxed">
-                    Built for {nursing.audience.toLowerCase()}. Sign up below to get notified first.
+                    Built for {nursing.audience.charAt(0).toLowerCase() + nursing.audience.slice(1)}. Sign up below to get notified first.
                   </p>
                 </div>
               </div>
@@ -173,12 +173,7 @@ export const NursingLanding: React.FC = () => {
 
       {/* 2. Five NLE papers */}
       <section id="papers" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <SectionHead eyebrow="In development" title="Built around the five NLE papers" tight />
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-500/30 px-3 py-1 text-xs font-semibold">
-            In development
-          </span>
-        </div>
+        <SectionHead eyebrow="In development" title="Built around the five NLE papers" tight />
 
         <Reveal delay={0.08}>
           <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
