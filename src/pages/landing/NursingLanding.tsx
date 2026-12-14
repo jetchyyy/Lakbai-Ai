@@ -21,8 +21,8 @@ import { usePageTitle, usePublicFeatures, usePublicPlans } from '../../component
 import { Reveal, WordRise } from '../../components/landing/motion';
 import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
 import { EcgLine } from '../../components/landing/nursing/EcgLine';
-import { IPhoneDuo } from '../../components/landing/IPhoneDuo';
-import { NurseHome, NurseQuiz } from '../../components/landing/nursing/NursingScreens';
+import { IPhoneDuoWide } from '../../components/landing/IPhoneDuo';
+import { NurseWide } from '../../components/landing/nursing/NursingScreens';
 import { NursingShowcase } from '../../components/landing/nursing/NursingShowcase';
 import { WaitlistForm } from '../../components/landing/nursing/WaitlistForm';
 
@@ -80,10 +80,10 @@ export const NursingLanding: React.FC = () => {
   const open = usePublicFeatures().nursing;
   const reduce = useReducedMotion();
   // Open iPhone Duo width: fits a 390px phone screen, larger from tablet up.
-  const [duoW, setDuoW] = useState(() => (typeof window !== 'undefined' && window.innerWidth >= 768 ? 500 : 330));
+  const [duoW, setDuoW] = useState(() => (typeof window !== 'undefined' && window.innerWidth >= 768 ? 520 : 340));
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
-    const on = () => setDuoW(mq.matches ? 500 : 330);
+    const on = () => setDuoW(mq.matches ? 520 : 340);
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
@@ -148,14 +148,14 @@ export const NursingLanding: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* iPhone Duo (foldable), open: the Nursing home screen and a situational question side by side */}
+          {/* iPhone Duo held sideways, inner display open as one wide screen (like Apple's product shots) */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.15, ease: EASE_EXPO }}
             className="relative mx-auto flex w-full max-w-[520px] flex-col items-center"
             role="img"
-            aria-label="The Nursing reviewer on an open iPhone Duo: the home screen and an NLE situational question side by side"
+            aria-label="The Nursing reviewer on an iPhone Duo held sideways: an NLE situational question with its explanation and progress by paper"
           >
             <div aria-hidden className="absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] md:w-[460px] md:h-[460px] rounded-full bg-blue-500/20 dark:bg-blue-500/15 blur-3xl" />
             <div aria-hidden className="absolute inset-x-0 top-[44%] opacity-60">
@@ -166,7 +166,7 @@ export const NursingLanding: React.FC = () => {
               animate={reduce ? undefined : { y: [0, -10, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <IPhoneDuo width={duoW} left={<NurseHome />} right={<NurseQuiz />} />
+              <IPhoneDuoWide width={duoW} screen={<NurseWide />} />
             </motion.div>
             <span className="relative mt-6 whitespace-nowrap rounded-full bg-navy px-4 py-2 text-[13px] font-bold text-warm-white shadow-lg dark:ring-1 dark:ring-white/10">
               {open ? '✓ Now open' : 'Preview · Coming soon'}

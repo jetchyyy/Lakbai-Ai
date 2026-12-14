@@ -132,4 +132,102 @@ export const IPhoneDuo: React.FC<{
   );
 };
 
+
+
+/** The wide (held sideways) inner display, laid out at this size and scaled to fit. */
+export const DUO_WIDE_W = 1000;
+export const DUO_WIDE_H = 790;
+
+/**
+ * The iPhone Duo held sideways with the inner display open as one wide screen, folded gently
+ * toward the viewer (both outer edges come forward, the crease sits back), like Apple's product
+ * shots. `screen` is laid out at 1000 x 790 and drawn across both halves; keep a gap around the
+ * middle (x 470 to 530) so no text sits on the crease. No logos.
+ */
+export const IPhoneDuoWide: React.FC<{ width: number; finish?: DuoFinish; fold?: number; screen: React.ReactNode; className?: string }> = ({
+  width,
+  finish = 'star',
+  fold = 12,
+  screen,
+  className,
+}) => {
+  const f = FINISHES[finish];
+  const half = width / 2;
+  const height = width * (DUO_WIDE_H / DUO_WIDE_W);
+  const rim = Math.max(3, width * 0.007);
+  const bezel = width * 0.014;
+  const radius = width * 0.045;
+  const screenW = width - 2 * (rim + bezel);
+  const scale = screenW / DUO_WIDE_W;
+
+  return (
+    <div className={cn('relative', className)} style={{ width, height, perspective: width * 2 }}>
+      <div className="relative flex h-full w-full" style={{ transformStyle: 'preserve-3d' }}>
+        {(['l', 'r'] as const).map((side) => {
+          const l = side === 'l';
+          return (
+            <div
+              key={side}
+              className="relative shadow-[0_60px_90px_-35px_rgba(12,26,38,0.55),0_26px_44px_-22px_rgba(12,26,38,0.45)]"
+              style={{
+                width: half,
+                height,
+                padding: l ? `${rim}px 0 ${rim}px ${rim}px` : `${rim}px ${rim}px ${rim}px 0`,
+                background: f.frame,
+                borderRadius: l ? `${radius}px 0 0 ${radius}px` : `0 ${radius}px ${radius}px 0`,
+                transformOrigin: l ? 'right center' : 'left center',
+                // Outer edges toward the viewer, crease back.
+                transform: `rotateY(${l ? fold : -fold}deg)`,
+              }}
+            >
+              <div
+                className="h-full w-full bg-black"
+                style={{
+                  borderRadius: l ? `${radius - rim}px 0 0 ${radius - rim}px` : `0 ${radius - rim}px ${radius - rim}px 0`,
+                  padding: l ? `${bezel}px 0 ${bezel}px ${bezel}px` : `${bezel}px ${bezel}px ${bezel}px 0`,
+                }}
+              >
+                <div
+                  className="relative h-full w-full overflow-hidden bg-slate-50 dark:bg-slate-950"
+                  style={{ borderRadius: l ? `${radius - rim - bezel}px 0 0 ${radius - rim - bezel}px` : `0 ${radius - rim - bezel}px ${radius - rim - bezel}px 0` }}
+                >
+                  {/* The same wide screen on both halves, shifted so each shows its side. */}
+                  <div
+                    className="absolute top-0 origin-top-left"
+                    style={{ left: l ? 0 : -screenW / 2, width: DUO_WIDE_W, height: DUO_WIDE_H, transform: `scale(${scale})` }}
+                  >
+                    {screen}
+                  </div>
+                  {/* Crease shading */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-0"
+                    style={
+                      l
+                        ? { right: 0, width: half * 0.12, background: 'linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.08) 70%,rgba(0,0,0,.2))' }
+                        : { left: 0, width: half * 0.12, background: 'linear-gradient(270deg,rgba(0,0,0,0),rgba(0,0,0,.05) 70%,rgba(0,0,0,.14))' }
+                    }
+                  />
+                  {/* Glass glare */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background: l
+                        ? 'linear-gradient(120deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 46%)'
+                        : 'linear-gradient(240deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%)',
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {/* Hinge cover along the fold */}
+      <span aria-hidden className="absolute left-1/2 -translate-x-1/2 rounded-full" style={{ top: rim * 0.4, bottom: rim * 0.4, width: width * 0.012, background: f.hinge, opacity: 0.85 }} />
+    </div>
+  );
+};
+
 export default IPhoneDuo;
