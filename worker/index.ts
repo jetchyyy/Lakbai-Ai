@@ -88,6 +88,8 @@ interface Env extends RoomsEnv, HitpayEnv {
    */
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+  /** "on" turns on the own-domain Google redirect (wrangler.jsonc vars). Anything else uses the Supabase flow. */
+  GOOGLE_OWN_REDIRECT?: string;
 }
 
 const MAX_BODY = 2_000_000;
@@ -272,7 +274,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'GET /api/auth/google': {
       if (!(await googleEnabled(env))) return redirect(`${url.origin}/login?error=google`);
-      if (env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
+      if (env.GOOGLE_OWN_REDIRECT === 'on' && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
         // Our own redirect: Google returns to this domain, then we sign in to Supabase with the ID token.
         const state = randomToken();
         const nonce = randomToken();
