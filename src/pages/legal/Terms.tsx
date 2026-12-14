@@ -4,7 +4,7 @@ import { BookOpenCheck, Gift, UserCheck } from 'lucide-react';
 import { LegalPage, type LegalSection } from '../../components/legal/LegalPage';
 import { DPO_EMAIL } from '../../lib/auth';
 
-const TERMS_UPDATED = 'December 10, 2026';
+const TERMS_UPDATED = 'December 15, 2026';
 const mail = <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a>;
 
 const sections: LegalSection[] = [
@@ -15,7 +15,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           These terms are an agreement between you and <strong>OdysseyPH IT Solutions</strong> (&ldquo;Odyssey&rdquo;, &ldquo;we&rdquo;)
-          for the use of Lakbai AI, our Philippine CPA Licensure Examination reviewer. By creating an account or using Lakbai AI, you agree to
+          for the use of Lakbai AI, our reviewer for Philippine licensure examinations (such as the CPA Licensure Examination and the Nursing
+          Licensure Examination). By creating an account or using Lakbai AI, you agree to
           them and to our <Link to="/privacy">Data Privacy Policy</Link>.
         </p>
         <p>
@@ -57,6 +58,10 @@ const sections: LegalSection[] = [
           </li>
           <li>
             Pro is for your own account only. It cannot be transferred, sold or exchanged for cash.
+          </li>
+          <li>
+            Your account reviews for <strong>one license at a time</strong> (for example the CPALE or the NLE). You can switch license in
+            Settings <strong>once every 30 days</strong>; your progress in each license is kept. Pro applies to whichever license is active.
           </li>
           <li>
             The <strong>student plan</strong> is only for people currently enrolled in a school. You confirm a school email
@@ -224,13 +229,19 @@ const sections: LegalSection[] = [
       <ul>
         <li>
           Lakbai AI is an independent study aid. It is <strong>not affiliated with or endorsed by</strong> the Professional Regulation
-          Commission (PRC) or the Board of Accountancy (BOA).
+          Commission (PRC), the Board of Accountancy (BOA), the Board of Nursing (BON) or the other exam bodies we cover.
         </li>
         <li>
-          Questions, explanations and notes follow the current CPALE syllabus, laws and standards, but these change. Always check
-          official sources such as PRC announcements, the NIRC and BIR issuances, and the PFRS and PSA in force for your exam.
+          Questions, explanations and notes follow the current syllabus or tables of specifications, laws, standards and guidelines for
+          each exam, but these change. Always check official sources such as PRC announcements and, for your exam, the NIRC and BIR
+          issuances, the PFRS and PSA, or Department of Health issuances in force.
         </li>
-        <li>Using Lakbai AI does not guarantee that you will pass the CPA Licensure Examination.</li>
+        <li>
+          <strong>Nursing content is for exam review only.</strong> It is not medical advice and does not replace clinical training, your
+          hospital&rsquo;s policies and protocols, or a doctor&rsquo;s orders. Drug calculations are practice: always double-check doses in
+          real care. Laboratory reference ranges differ between laboratories.
+        </li>
+        <li>Using Lakbai AI does not guarantee that you will pass any licensure examination.</li>
         <li>Found a mistake? Use &ldquo;Report a problem&rdquo; under the question. We review every report.</li>
       </ul>
     ),
@@ -313,7 +324,7 @@ const Terms: React.FC = () => (
   <LegalPage
     eyebrow="Odyssey Agreements"
     title="Terms & Conditions"
-    intro="Please read these terms before using Lakbai AI, the Philippine CPALE reviewer by OdysseyPH IT Solutions."
+    intro="Please read these terms before using Lakbai AI, the Philippine licensure exam reviewer by OdysseyPH IT Solutions."
     updated={TERMS_UPDATED}
     cards={[
       { icon: Gift, title: 'Free plan, always', text: 'Pro is optional, auto-renew is always your choice, and you see the price before you pay.' },

@@ -2,11 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { BookMarked, Bot, Flag } from 'lucide-react';
 import { LegalPage, Short, type LegalSection } from '../../components/legal/LegalPage';
-import { SITE_STATS } from '../../data/siteStats';
 import { DPO_EMAIL } from '../../lib/auth';
 
-const SOURCES_UPDATED = 'December 8, 2026';
-const questions = SITE_STATS.questions.toLocaleString('en-PH');
+const SOURCES_UPDATED = 'December 15, 2026';
 const site = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
 
 const sections: LegalSection[] = [
@@ -18,6 +16,11 @@ const sections: LegalSection[] = [
         <p>
           The CPALE topics follow the official syllabus, <strong>Board of Accountancy Resolution No. 30, Series of 2022</strong>, which
           covers board exams through 2028. A new syllabus, Resolution No. 20, Series of 2026, starts with the 2029 exams.
+        </p>
+        <p>
+          The NLE (Nursing Licensure Examination) topics follow the <strong>Board of Nursing&rsquo;s Enhanced Tables of Specifications
+          (BON Resolution No. 10, Series of 2025)</strong>, used from the November 2025 exam, and the PRC exam program for the five Nursing
+          Practice papers.
         </p>
         <p>
           For CTT, CTB, CB and CAT, we follow what the exam bodies and their training partners have published. Some of them don&rsquo;t
@@ -39,6 +42,7 @@ const sections: LegalSection[] = [
           <li><strong>RFBT:</strong> the Civil Code, the Revised Corporation Code and other business laws, read on {site('https://lawphil.net', 'Lawphil')}, the {site('https://www.officialgazette.gov.ph', 'Official Gazette')} and the {site('https://elibrary.judiciary.gov.ph', 'Supreme Court E-Library')}; plus rules from agencies such as the SEC, BSP, PDIC, AMLC and DOLE.</li>
           <li><strong>Management Services:</strong> standard cost accounting, finance and economics methods taught in accountancy programs.</li>
           <li><strong>CTT, CTB, CB and CAT:</strong> the Tax Code, BIR rules and bookkeeping standards, with exam details from PACTT, NIT, NIAT and ICB Philippines.</li>
+          <li><strong>Nursing (NLE):</strong> RA 9173 (the Philippine Nursing Act); programs and issuances of the {site('https://doh.gov.ph', 'Department of Health')}, such as the immunization program, IMCI and essential newborn care; laws such as the Universal Health Care Act (RA 11223) and the Mental Health Act (RA 11036); {site('https://www.who.int', 'WHO')} guidelines; and standard nursing textbooks for medical-surgical, maternal and child, community health and psychiatric nursing. Where Philippine and foreign guidance differ, we follow the Philippine guidance.</li>
         </ul>
         <p>
           When we couldn&rsquo;t open an official document, we used summaries from accounting firms, law firms and news reports. This
@@ -68,11 +72,12 @@ const sections: LegalSection[] = [
     title: 'What to keep in mind',
     body: (
       <ul>
-        <li><strong>Mistakes can still happen.</strong> AI can be wrong, and a licensed CPA or lawyer has not reviewed every item.</li>
+        <li><strong>Mistakes can still happen.</strong> AI can be wrong, and a licensed CPA, lawyer or nurse has not reviewed every item.</li>
         <li><strong>Laws and standards change.</strong> If Lakbai AI and the official text disagree, follow the official text.</li>
         <li><strong>These are practice questions.</strong> They are not official PRC questions, and we can&rsquo;t promise that similar ones will appear on your exam.</li>
-        <li><strong>Lakbai AI is independent.</strong> We are not connected with or endorsed by the PRC, the Board of Accountancy or the other exam bodies named here.</li>
-        <li><strong>Lakbai AI is for studying.</strong> Please don&rsquo;t use it as tax, legal or accounting advice.</li>
+        <li><strong>Lakbai AI is independent.</strong> We are not connected with or endorsed by the PRC, the Board of Accountancy, the Board of Nursing or the other exam bodies named here.</li>
+        <li><strong>Lakbai AI is for studying.</strong> Please don&rsquo;t use it as tax, legal, accounting or medical advice. In real patient care, follow your hospital&rsquo;s protocols and a doctor&rsquo;s orders.</li>
+        <li><strong>Lab values vary.</strong> Normal ranges differ a little between laboratories and textbooks. We use commonly taught adult ranges.</li>
       </ul>
     ),
   },
@@ -82,7 +87,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          All {questions} questions have a reference, such as a law, a standard or the method used. You&rsquo;ll see it with the question
+          Every question has a reference, such as a law, a standard, a guideline or the method used. You&rsquo;ll see it with the question
           in quizzes and practice.
         </p>
         <p>
@@ -113,7 +118,7 @@ const Sources: React.FC = () => (
     intro="Where Lakbai AI's facts come from, how the questions are written, and what to do if you find a mistake."
     updated={SOURCES_UPDATED}
     cards={[
-      { icon: BookMarked, title: 'Based on the official syllabus', text: 'CPALE topics follow Board of Accountancy Resolution No. 30, Series of 2022.' },
+      { icon: BookMarked, title: 'Based on the official syllabus', text: 'CPALE: BOA Resolution No. 30, s. 2022. NLE: BON Resolution No. 10, s. 2025.' },
       { icon: Bot, title: 'Written with AI tools', text: 'Each question has a reference and goes through a separate AI check.' },
       { icon: Flag, title: 'Corrected with your help', text: 'Tap "Report a problem" on a question and our team will look into it.' },
     ]}
