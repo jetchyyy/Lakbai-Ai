@@ -51,11 +51,11 @@ const LedgerMeter: React.FC<{ misses: number }> = ({ misses }) => {
         : 'bg-red-500 dark:bg-red-400';
 
   return (
-    <div className="space-y-2.5" aria-label={`Ledger balance: ${left} of ${MAX_MISSES} tries left`}>
+    <div className="space-y-2.5" aria-label={`Tries left: ${left} of ${MAX_MISSES} tries left`}>
       <div className="flex items-center justify-between text-xs font-semibold">
         <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
           <BookOpen className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" aria-hidden />
-          Ledger balance
+          Tries left
         </span>
         <span
           className={`tabular-nums ${
