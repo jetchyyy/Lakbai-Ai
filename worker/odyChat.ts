@@ -90,7 +90,8 @@ export function validateSnapshot(raw: unknown, track: TrackId): OdySnapshot {
   const obj = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
   const examMonth = typeof obj.examMonth === 'string' && EXAM_MONTH_RE.test(obj.examMonth) ? obj.examMonth : null;
 
-  const rawSubjects = Array.isArray(obj.subjects) ? obj.subjects : [];
+  // Look at a bounded number of raw entries, so an oversized body can't burn CPU.
+  const rawSubjects = Array.isArray(obj.subjects) ? obj.subjects.slice(0, 200) : [];
   const seenSubjects = new Set<SubjectCode>();
   const subjects: OdySubjectStat[] = [];
   for (const item of rawSubjects) {
@@ -107,7 +108,8 @@ export function validateSnapshot(raw: unknown, track: TrackId): OdySnapshot {
     });
   }
 
-  const rawTopics = Array.isArray(obj.topics) ? obj.topics : [];
+  // Look at a bounded number of raw entries, so an oversized body can't burn CPU.
+  const rawTopics = Array.isArray(obj.topics) ? obj.topics.slice(0, 200) : [];
   const topics: OdyTopicStat[] = [];
   for (const item of rawTopics) {
     if (topics.length >= ODY_SNAPSHOT_LIMITS.topics) break;
@@ -124,7 +126,7 @@ export function validateSnapshot(raw: unknown, track: TrackId): OdySnapshot {
     });
   }
 
-  const rawQuizzes = Array.isArray(obj.recentQuizzes) ? obj.recentQuizzes : [];
+  const rawQuizzes = Array.isArray(obj.recentQuizzes) ? obj.recentQuizzes.slice(0, 200) : [];
   const recentQuizzes: OdyRecentQuiz[] = [];
   for (const item of rawQuizzes) {
     if (recentQuizzes.length >= ODY_SNAPSHOT_LIMITS.recentQuizzes) break;
@@ -165,7 +167,8 @@ export function validateQuizContext(raw: unknown, track: TrackId): OdyQuizContex
 
   const total = clampInt(obj.total, 0, 500);
   const score = Math.min(total, clampInt(obj.score, 0, 500));
-  const rawTopics = Array.isArray(obj.topics) ? obj.topics : [];
+  // Look at a bounded number of raw entries, so an oversized body can't burn CPU.
+  const rawTopics = Array.isArray(obj.topics) ? obj.topics.slice(0, 200) : [];
   const topics: OdyQuizContext['topics'] = [];
 
   for (const item of rawTopics) {
@@ -256,6 +259,8 @@ export async function filterTurns(
       out.push({ role: 'user', text: cleaned });
     } else if (t.role === 'ody') {
       const actions = Array.isArray(t.actions) ? (t.actions as OdyAction[]) : [];
+      // Ody never sends more than ODY_MAX_ACTIONS; a bigger list is forged (and costly to hash).
+      if (actions.length > ODY_MAX_ACTIONS || t.text.length > ODY_TURN_TEXT_MAX * 2) continue;
       const ok = await verifyOdyTurn(opts.apiKey, opts.userId, opts.conversationId, t.text, actions, t.sig);
       if (!ok) continue;
       const cleaned = cleanStudentMessage(t.text, ODY_TURN_TEXT_MAX);
