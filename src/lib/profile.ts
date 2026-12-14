@@ -16,6 +16,8 @@ export interface Profile {
   focusSubjects: SubjectCode[];
   /** Questions per day; drives the Home daily goal. */
   dailyQuestions: number;
+  /** When the license last changed (ISO); switching is allowed again 30 days later. Read-only. */
+  trackChangedAt?: string | null;
 }
 
 export const DEFAULT_DAILY_QUESTIONS = 30;

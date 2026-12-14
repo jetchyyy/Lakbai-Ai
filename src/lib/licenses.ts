@@ -1,0 +1,47 @@
+import { TRACK_SWITCH_DAYS } from '../shared/sync-keys';
+import type { Track } from './tracks';
+
+const MS_PER_DAY = 86_400_000;
+
+export interface LicenseGroup {
+  id: 'accounting' | 'nursing';
+  label: string;
+  tracks: Track[];
+}
+
+/** Groups available tracks into Accounting (CPALE + certifications) and Nursing (NLE). */
+export function groupTracks(tracks: readonly Track[]): LicenseGroup[] {
+  const accounting = tracks.filter((t) => t.id !== 'nle');
+  const nursing = tracks.filter((t) => t.id === 'nle');
+  const groups: LicenseGroup[] = [];
+  if (accounting.length > 0) groups.push({ id: 'accounting', label: 'Accounting', tracks: accounting });
+  if (nursing.length > 0) groups.push({ id: 'nursing', label: 'Nursing', tracks: nursing });
+  return groups;
+}
+
+/**
+ * Date when the user may switch licenses again, or `null` if switching is allowed now
+ * (first-ever switch, invalid timestamp, or at least 30 days have passed).
+ */
+export function nextSwitchDate(trackChangedAt: string | null | undefined, now = new Date()): Date | null {
+  if (!trackChangedAt) return null;
+  const changed = new Date(trackChangedAt);
+  if (Number.isNaN(changed.getTime())) return null;
+  const unlock = new Date(changed.getTime() + TRACK_SWITCH_DAYS * MS_PER_DAY);
+  return unlock.getTime() > now.getTime() ? unlock : null;
+}
+
+/** Whether the user is allowed to switch licenses at `now`. */
+export function canSwitch(trackChangedAt: string | null | undefined, now = new Date()): boolean {
+  return nextSwitchDate(trackChangedAt, now) === null;
+}
+
+/** Formats a switch-unlock date in `en-PH` (e.g. "Jan 14, 2027"). */
+export function formatSwitchDate(date: Date): string {
+  return date.toLocaleDateString('en-PH', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'Asia/Manila',
+  });
+}

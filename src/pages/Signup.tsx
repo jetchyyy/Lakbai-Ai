@@ -37,9 +37,11 @@ import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EmailCodeForm } from '../components/auth/EmailCodeForm';
 import { TermsConsent } from '../components/auth/TermsConsent';
 import { nextMonths, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
-import { TRACKS, subjectsOf, trackOf, type TrackId } from '../lib/tracks';
+import { groupTracks } from '../lib/licenses';
+import { subjectsOf, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
 import { cn } from '../lib/utils';
 import { REF_CODE_RE, clearRefCode, normalizeRefCode, readRefCode, saveRefCode } from '../lib/referral';
+import type { Features } from '../shared/sync-keys';
 import type { SubjectCode } from '../types';
 
 const EXPO = [0.16, 1, 0.3, 1] as const;
@@ -47,15 +49,15 @@ const EXPO = [0.16, 1, 0.3, 1] as const;
 type Option<T> = { value: T; label: string; hint?: string; icon?: LucideIcon };
 
 const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope };
-const TRACK_OPTIONS: Option<TrackId>[] = TRACKS.map((t) => ({
+const toTrackOption = (t: Track): Option<TrackId> => ({
   value: t.id,
   label: t.id === 'cpa' ? 'CPA Licensure Exam (CPALE)' : `${t.name} (${t.short})`,
   hint: t.issuer,
   icon: TRACK_ICONS[t.id],
-}));
+});
 
-const STATUS: Option<ReviewerStatus>[] = [
-  { value: 'student', label: 'BSA student', hint: 'Still in college', icon: GraduationCap },
+const statusOptionsFor = (trackId: TrackId): Option<ReviewerStatus>[] => [
+  { value: 'student', label: trackId === 'nle' ? 'Nursing student' : 'BSA student', hint: 'Still in college', icon: GraduationCap },
   { value: 'first-taker', label: 'First-time taker', hint: 'Graduated, reviewing now', icon: Rocket },
   { value: 'retaker', label: 'Retaker', hint: 'Going for it again', icon: RotateCcw },
   { value: 'working', label: 'Working while reviewing', hint: 'Studying around a job', icon: Briefcase },
@@ -130,12 +132,34 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     return () => window.clearTimeout(t);
   }, [refCode]);
 
+  const signedInTracks = useTracks();
+  const [publicFeatures, setPublicFeatures] = useState<Features | null>(null);
+  useEffect(() => {
+    if (completing) return;
+    let active = true;
+    api<Features>('/api/features')
+      .then((f) => {
+        if (active) setPublicFeatures(f);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [completing]);
+
+  const availableTracks = useMemo(
+    () => (completing ? signedInTracks : tracksFor(publicFeatures)),
+    [completing, publicFeatures, signedInTracks],
+  );
+  const licenseGroups = useMemo(() => groupTracks(availableTracks), [availableTracks]);
+  const hasNursing = availableTracks.some((t) => t.id === 'nle');
+
   const track = trackOf(answers.track);
-  // The track question only appears once a certification is live. Students get the year
+  // The track question only appears when more than one license is available. Students get the year
   // question; everyone else gets the exam date question. One-subject tracks skip subjects.
   const steps: StepId[] = useMemo(
     () => [
-      ...(TRACKS.length > 1 ? (['track'] as StepId[]) : []),
+      ...(availableTracks.length > 1 ? (['track'] as StepId[]) : []),
       'status',
       answers.status === 'student' ? 'year' : 'exam',
       ...(track.subjects.length > 1 ? (['subjects'] as StepId[]) : []),
@@ -143,13 +167,16 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
       completing ? 'agree' : 'account',
       'done',
     ],
-    [answers.status, completing, track],
+    [answers.status, availableTracks.length, completing, track],
   );
   const step = steps[stepIndex];
   const questionCount = steps.length - 1; // "done" is not a question
 
-  // CPALE: the next May/October sittings; certifications run batches through the year.
-  const sittings = useMemo(() => (track.id === 'cpa' ? nextSittings() : nextMonths()), [track]);
+  // CPALE: the next May/October sittings; NLE: next 12 months; certifications: next 3 months.
+  const sittings = useMemo(
+    () => (track.id === 'cpa' ? nextSittings() : track.id === 'nle' ? nextMonths(new Date(), 12) : nextMonths()),
+    [track],
+  );
   const EXAMS: Option<string>[] = [
     ...sittings.map((s, i) => ({ value: s.value, label: s.label, icon: i === 0 ? CalendarCheck : CalendarDays })),
     { value: 'later', label: 'Later than that', icon: CalendarClock },
@@ -255,7 +282,16 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
   const finish = () => navigate('/', { replace: true });
 
   return (
-    <AuthShell panelTitle={completing ? `Welcome, ${firstName || 'future CPA'}. A few taps to set you up.` : 'Your odyssey to CPA starts with a few taps.'} backTo={null}>
+    <AuthShell
+      panelTitle={
+        completing
+          ? firstName
+            ? `Welcome, ${firstName}. A few taps to set you up.`
+            : 'Welcome! A few taps to set you up.'
+          : 'Your board exam journey starts with a few taps.'
+      }
+      backTo={null}
+    >
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col pt-5 lg:pt-10">
         {/* Progress + back */}
         {step !== 'done' && (
@@ -298,14 +334,44 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
             className="flex-1 flex flex-col"
           >
             {step === 'track' && (
-              <Question title="What are you reviewing for?" sub="You can switch anytime in Settings.">
-                <Choices options={TRACK_OPTIONS} selected={answers.track} onPick={chooseTrack} />
+              <Question title="What are you reviewing for?">
+                <div role="radiogroup" aria-label="License" className="space-y-5">
+                  {licenseGroups.map((group) => (
+                    <div key={group.id} role="group" aria-labelledby={`license-group-${group.id}`}>
+                      <p id={`license-group-${group.id}`} className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        {group.label}
+                      </p>
+                      <div className="grid gap-3">
+                        {group.tracks.map((t, i) => (
+                          <ChoiceButton
+                            key={t.id}
+                            option={toTrackOption(t)}
+                            selected={answers.track === t.id}
+                            index={i}
+                            onPick={chooseTrack}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-4">
+                  You can switch license once every 30 days in Settings.
+                </p>
               </Question>
             )}
 
             {step === 'status' && (
-              <Question title={track.id === 'cpa' ? 'Where are you in your CPA journey?' : `Where are you in your ${track.short} review?`}>
-                <Choices options={STATUS} selected={answers.status} onPick={(v) => choose('status', v)} />
+              <Question
+                title={
+                  track.id === 'cpa'
+                    ? 'Where are you in your CPA journey?'
+                    : track.id === 'nle'
+                      ? 'Where are you in your nursing journey?'
+                      : `Where are you in your ${track.short} review?`
+                }
+              >
+                <Choices options={statusOptionsFor(track.id)} selected={answers.status} onPick={(v) => choose('status', v)} />
               </Question>
             )}
 
@@ -316,7 +382,15 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
             )}
 
             {step === 'exam' && (
-              <Question title={`When will you take the ${track.id === 'cpa' ? 'CPALE' : `${track.short} exam`}?`}>
+              <Question
+                title={
+                  track.id === 'cpa'
+                    ? 'When will you take the CPALE?'
+                    : track.id === 'nle'
+                      ? 'When will you take the NLE?'
+                      : `When will you take the ${track.short} exam?`
+                }
+              >
                 <Choices options={EXAMS} selected={answers.targetExam} onPick={(v) => choose('targetExam', v)} />
               </Question>
             )}
@@ -514,7 +588,11 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
         {step !== 'done' && (
           <div className="mt-auto pt-6 lg:hidden">
             <AnimatePresence mode="wait" initial={false}>
-              <OdyTip key={step + tipFor(step, answers, sittingLabel)} text={tipFor(step, answers, sittingLabel)} greet={step === steps[0]} />
+              <OdyTip
+                key={step + tipFor(step, answers, sittingLabel, hasNursing)}
+                text={tipFor(step, answers, sittingLabel, hasNursing)}
+                greet={step === steps[0]}
+              />
             </AnimatePresence>
           </div>
         )}
@@ -534,15 +612,19 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
 };
 
 /** One short, useful line per step. The goal step does the maths for the chosen exam. */
-function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string | undefined): string {
+function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string | undefined, hasNursing: boolean): string {
   switch (step) {
     case 'track':
-      return "Hi, I'm Ody! CPA board or a technician certification, I've got reviewers for both.";
+      return hasNursing
+        ? "Hi, I'm Ody! Pick your license or certification and I'll set up your reviewer."
+        : "Hi, I'm Ody! CPA board or a technician certification, I've got reviewers for both.";
     case 'status':
+      if (a.track === 'nle') return "Hi, I'm Ody! Steady daily practice makes all the difference for the NLE.";
       return a.track && a.track !== 'cpa' ? 'Nice pick. Certifications reward steady practice.' : "Hi, I'm Ody! A few taps and your review is set up.";
     case 'year':
       return 'Starting early pays off. Even 10 questions a day adds up.';
     case 'exam':
+      if (a.track === 'nle') return 'NLE schedules vary by year. Your best guess is fine.';
       return a.track && a.track !== 'cpa' ? 'Exam batches vary by provider. Your best guess is fine.' : 'The CPALE runs every May and October.';
     case 'subjects':
       return 'Not sure? Skip it. Your mistakes pool will show your weak spots.';
@@ -603,6 +685,58 @@ const Tick: React.FC<{ on: boolean }> = ({ on }) => (
   </AnimatePresence>
 );
 
+/** Big tappable answer card; used by `Choices` and grouped pickers. */
+function ChoiceButton<T extends string | number>({
+  option: o,
+  selected: on,
+  index: i,
+  columns,
+  onPick,
+}: {
+  option: Option<T>;
+  selected: boolean;
+  index: number;
+  columns?: boolean;
+  onPick: (v: T) => void;
+}) {
+  const Icon = o.icon;
+  return (
+    <motion.button
+      type="button"
+      role="radio"
+      aria-checked={on}
+      onClick={() => onPick(o.value)}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: i * 0.05, ease: EXPO }}
+      whileTap={{ scale: 0.97 }}
+      className={cn(
+        'relative flex items-center gap-4 w-full text-left rounded-2xl border-2 px-4 min-h-16 py-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
+        columns && 'justify-center text-center min-h-20',
+        on
+          ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/30'
+          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-800',
+      )}
+    >
+      {Icon && (
+        <span
+          className={cn(
+            'w-11 h-11 shrink-0 rounded-xl flex items-center justify-center transition-colors',
+            on ? 'bg-blue-500 text-slate-900' : 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400',
+          )}
+        >
+          <Icon className="w-5 h-5" />
+        </span>
+      )}
+      <span className="min-w-0">
+        <span className="block font-semibold text-slate-900 dark:text-slate-50">{o.label}</span>
+        {o.hint && <span className="block text-sm text-slate-500 dark:text-slate-400">{o.hint}</span>}
+      </span>
+      <Tick on={on} />
+    </motion.button>
+  );
+}
+
 /** Big tappable answer cards; the chosen one gets a tick before the flow moves on. */
 function Choices<T extends string | number>({
   options,
@@ -617,39 +751,9 @@ function Choices<T extends string | number>({
 }) {
   return (
     <div className={cn('grid gap-3', columns && 'grid-cols-2')} role="radiogroup">
-      {options.map((o, i) => {
-        const on = o.value === selected;
-        const Icon = o.icon;
-        return (
-          <motion.button
-            key={String(o.value)}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            onClick={() => onPick(o.value)}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: i * 0.05, ease: EXPO }}
-            whileTap={{ scale: 0.97 }}
-            className={cn(
-              'relative flex items-center gap-4 w-full text-left rounded-2xl border-2 px-4 min-h-16 py-3 transition-colors',
-              columns && 'justify-center text-center min-h-20',
-              on ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/30' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-800',
-            )}
-          >
-            {Icon && (
-              <span className={cn('w-11 h-11 shrink-0 rounded-xl flex items-center justify-center transition-colors', on ? 'bg-blue-500 text-slate-900' : 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400')}>
-                <Icon className="w-5 h-5" />
-              </span>
-            )}
-            <span className="min-w-0">
-              <span className="block font-semibold text-slate-900 dark:text-slate-50">{o.label}</span>
-              {o.hint && <span className="block text-sm text-slate-500 dark:text-slate-400">{o.hint}</span>}
-            </span>
-            <Tick on={on} />
-          </motion.button>
-        );
-      })}
+      {options.map((o, i) => (
+        <ChoiceButton key={String(o.value)} option={o} selected={o.value === selected} index={i} columns={columns} onPick={onPick} />
+      ))}
     </div>
   );
 }

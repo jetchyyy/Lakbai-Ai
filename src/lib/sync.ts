@@ -138,6 +138,7 @@ export function applyProfile(p: ApiProfile | null | undefined): void {
     targetExam: p.targetExam ?? undefined,
     focusSubjects: p.focusSubjects as SubjectCode[],
     dailyQuestions: p.dailyQuestions,
+    trackChangedAt: p.trackChangedAt ?? null,
   };
   write(PROFILE_KEY, JSON.stringify(profile));
 }
