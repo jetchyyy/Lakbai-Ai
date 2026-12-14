@@ -51,8 +51,8 @@ export const GAME_CATALOG: GameEntry[] = [
   { id: 'bir-forms', path: 'bir-forms', name: 'Fill the BIR Form', blurb: 'Fill out a real-style return, then check it', icon: FileText, tracks: ACCOUNTING_TRACKS },
   // Reserved Nursing (NLE) games
   { id: 'dosage-drill', path: 'dosage-drill', name: 'Dosage Drill', blurb: 'Drug calculations, mL and IV drip rates', icon: Activity, tracks: ['nle'], comingSoon: false },
-  { id: 'lab-values', path: 'lab-values', name: 'Lab Values', blurb: 'Match lab tests to adult normal ranges', icon: FlaskConical, tracks: ['nle'], comingSoon: true },
-  { id: 'priority-call', path: 'priority-call', name: 'Priority Call', blurb: 'Decide who to see first using ABC and ADPIE', icon: Stethoscope, tracks: ['nle'], comingSoon: true },
+  { id: 'lab-values', path: 'lab-values', name: 'Lab Values', blurb: 'Match lab tests to adult normal ranges', icon: FlaskConical, tracks: ['nle'], comingSoon: false },
+  { id: 'priority-call', path: 'priority-call', name: 'Priority Call', blurb: 'Decide who to see first using ABC and ADPIE', icon: Stethoscope, tracks: ['nle'], comingSoon: false },
 ];
 
 /** Games available for the given license track (including coming-soon games for that track). */

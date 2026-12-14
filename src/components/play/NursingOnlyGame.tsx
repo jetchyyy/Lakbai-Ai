@@ -33,3 +33,5 @@ export const NursingOnlyGame: React.FC<{ children: React.ReactNode }> = ({ child
     </PageWrapper>
   );
 };
+
+export default NursingOnlyGame;

@@ -65,6 +65,8 @@ const TermGuess = lazy(() => import('./pages/play/TermGuess'));
 const SpotTheError = lazy(() => import('./pages/play/SpotTheError'));
 const BirFormPractice = lazy(() => import('./pages/play/BirFormPractice'));
 const DosageDrill = lazy(() => import('./pages/play/DosageDrill'));
+const LabValues = lazy(() => import('./pages/play/LabValues'));
+const PriorityCall = lazy(() => import('./pages/play/PriorityCall'));
 const LiveHub = lazy(() => import('./pages/play/live/LiveHub'));
 const LiveRoom = lazy(() => import('./pages/play/live/LiveRoom'));
 
@@ -263,6 +265,8 @@ const AppShell: React.FC = () => {
               <Route path="/play/term-guess" element={<Needs kinds={['glossary']}><TermGuess /></Needs>} />
               <Route path="/play/spot-the-error" element={<AccountingOnlyGame><SpotTheError /></AccountingOnlyGame>} />
               <Route path="/play/dosage-drill" element={<NursingOnlyGame><DosageDrill /></NursingOnlyGame>} />
+              <Route path="/play/lab-values" element={<NursingOnlyGame><LabValues /></NursingOnlyGame>} />
+              <Route path="/play/priority-call" element={<NursingOnlyGame><PriorityCall /></NursingOnlyGame>} />
               <Route path="/play/live" element={<Needs kinds={['quizzes']}><LiveHub /></Needs>} />
               <Route path="/play/live/:code" element={<Needs kinds={['quizzes']}><LiveRoom /></Needs>} />
               <Route path="/subjects" element={<Needs kinds={['quizzes']}><Subjects /></Needs>} />
