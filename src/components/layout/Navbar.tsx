@@ -11,6 +11,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { DURATION, EASE, EASE_EXPO, SPRING } from '../../lib/motion';
 import { proDaysLeft } from '../../lib/referral';
 import { RewardsChip } from '../rewards/RewardsChip';
+import { UsageMenu } from './UsageMenu';
 
 interface NavbarProps {
   streak?: number;
@@ -108,6 +109,11 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
 
         {/* Quick User Avatar */}
         <div className="flex items-center gap-2 pl-1.5 sm:pl-2 border-l border-slate-100 dark:border-slate-800">
+          <UsageMenu
+            isPro={isPro}
+            displayName={session?.name || `${track.short} Candidate`}
+            onSignOut={() => requestLeave(signOut, goal.questionsDone)}
+          >
           <div className="relative isolate flex items-center justify-center">
             {isPro && (
               <motion.span
@@ -136,6 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
               <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Batch 2026</p>
             )}
           </div>
+          </UsageMenu>
           <button
             onClick={() => requestLeave(signOut, goal.questionsDone)}
             className="hidden md:inline-flex p-2 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
