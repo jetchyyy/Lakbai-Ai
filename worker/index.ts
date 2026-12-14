@@ -97,6 +97,10 @@ interface Env extends RoomsEnv, HitpayEnv {
   AI_LIMITER?: RateLimit;
   AI_DAILY_LIMIT?: string;
   AI_GLOBAL_DAILY_LIMIT?: string;
+  /** Cloudflare AI Gateway URL for Anthropic (wrangler.jsonc vars). Unset = call Anthropic directly. */
+  AI_GATEWAY_URL?: string;
+  /** Token for the AI Gateway when it is an Authenticated Gateway (secret). */
+  AI_GATEWAY_TOKEN?: string;
 }
 
 const MAX_BODY = 2_000_000;
@@ -2129,7 +2133,7 @@ async function aiExplain(request: Request, url: URL, sb: SupabaseClient, env: En
 
   let result;
   try {
-    result = await askOdy(env.ANTHROPIC_API_KEY!, q, pick, mode, message);
+    result = await askOdy(env.ANTHROPIC_API_KEY!, q, pick, mode, message, env.AI_GATEWAY_URL ? { url: env.AI_GATEWAY_URL, token: env.AI_GATEWAY_TOKEN } : undefined);
   } catch (e) {
     console.error('ask ody', e instanceof Error ? e.message : e);
     await svc.rpc('ai_finish', { p_user: user.id, p_input: 0, p_output: 0, p_refund: true });

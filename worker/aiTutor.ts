@@ -101,21 +101,65 @@ export interface OdyResult {
   onTopic: boolean;
   /** The model declined or its reply couldn't be read: give the quota back. */
   failed: boolean;
+  /** Served from the AI Gateway cache: Anthropic didn't run (or bill) it. */
+  cached: boolean;
   inputTokens: number;
   outputTokens: number;
 }
 
-/** One answer from Ody. Throws on network or API errors (the caller refunds the quota). */
-export async function askOdy(apiKey: string, q: AiKbQuestion, pick: number | null, mode: AiMode, message: string): Promise<OdyResult> {
-  const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 25_000 });
-  const res = await client.messages.create({
+/** Cloudflare AI Gateway's longest cache life (seconds). Saved answers for the preset buttons. */
+const CACHE_TTL_SECONDS = 2_592_000;
+
+/**
+ * One answer from Ody. Throws on network or API errors (the caller refunds the quota).
+ *
+ * With `gateway` (Cloudflare AI Gateway's Anthropic URL), preset answers are cached there for
+ * a month: the request is identical for everyone who picks the same choice on the same
+ * question, so repeats cost nothing. Typed follow-ups skip the cache. If the gateway fails
+ * for any reason, the call goes straight to Anthropic, so Ody keeps working.
+ */
+export interface AiGateway {
+  url: string;
+  /** Token for an Authenticated Gateway (sent as cf-aig-authorization). */
+  token?: string;
+}
+
+export async function askOdy(
+  apiKey: string,
+  q: AiKbQuestion,
+  pick: number | null,
+  mode: AiMode,
+  message: string,
+  gateway?: AiGateway,
+): Promise<OdyResult> {
+  const params = {
     model: AI_MODEL,
     max_tokens: 2000,
-    output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
+    output_config: { effort: 'low' as const, format: { type: 'json_schema' as const, schema: SCHEMA } },
     system: SYSTEM,
-    messages: [{ role: 'user', content: userPrompt(q, pick, mode, message) }],
-  });
-  const usage = { inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens };
+    messages: [{ role: 'user' as const, content: userPrompt(q, pick, mode, message) }],
+  };
+  const direct = () => new Anthropic({ apiKey, maxRetries: 1, timeout: 25_000 }).messages.create(params).withResponse();
+  let res: Anthropic.Message;
+  let cached = false;
+  if (gateway) {
+    try {
+      const client = new Anthropic({ apiKey, baseURL: gateway.url, maxRetries: 0, timeout: 25_000 });
+      const headers: Record<string, string> = mode === 'ask' ? { 'cf-aig-skip-cache': 'true' } : { 'cf-aig-cache-ttl': String(CACHE_TTL_SECONDS) };
+      if (gateway.token) headers['cf-aig-authorization'] = `Bearer ${gateway.token}`;
+      const out = await client.messages.create(params, { headers }).withResponse();
+      res = out.data;
+      cached = out.response.headers.get('cf-aig-cache-status') === 'HIT';
+    } catch (e) {
+      // Gateway down, misconfigured or unauthorized: log it and answer straight from Anthropic.
+      console.warn('ai gateway failed, calling Anthropic directly', e instanceof Error ? e.message : e);
+      res = (await direct()).data;
+    }
+  } else {
+    res = (await direct()).data;
+  }
+  // A cached answer wasn't billed, so it adds no tokens to the user's usage record.
+  const usage = cached ? { cached, inputTokens: 0, outputTokens: 0 } : { cached, inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens };
   if (res.stop_reason === 'refusal') return { answer: REFUSED_REPLY, onTopic: true, failed: true, ...usage };
 
   const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('');

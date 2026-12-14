@@ -36,7 +36,9 @@
   // URI on the Google OAuth client, plus GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET secrets). "off" = Supabase flow.
   // AI_DAILY_LIMIT: Ask Ody answers per Pro user per day. AI_GLOBAL_DAILY_LIMIT: all users together
   // per day (a spending cap, about $5/day at 20,000). ANTHROPIC_API_KEY is a secret.
-  "vars": { "EMAIL_DAILY_CAP": "90", "GOOGLE_OWN_REDIRECT": "on", "AI_DAILY_LIMIT": "30", "AI_GLOBAL_DAILY_LIMIT": "20000" },
+  // AI_GATEWAY_URL: Cloudflare AI Gateway "lakbai" (caches preset answers for a month; logs off).
+  "vars": { "EMAIL_DAILY_CAP": "90", "GOOGLE_OWN_REDIRECT": "on", "AI_DAILY_LIMIT": "30", "AI_GLOBAL_DAILY_LIMIT": "20000",
+    "AI_GATEWAY_URL": "https://gateway.ai.cloudflare.com/v1/39714cf13c3b287e4afd23ba17e56586/lakbai/anthropic" },
   // Don't delete plain-text variables set in the dashboard (e.g. MAIL_FROM) on deploy.
   "keep_vars": true,
   // 10 auth attempts per minute per visitor per endpoint.
