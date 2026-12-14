@@ -1,4 +1,5 @@
 import type { QuestionCategory } from '../types';
+import type { TrackId } from '../shared/sync-keys';
 
 export type RankId = 'reviewee' | 'staff' | 'senior' | 'manager' | 'partner' | 'cpa';
 
@@ -16,6 +17,19 @@ export const RANKS: Rank[] = [
   { id: 'partner', name: 'Partner', minXp: 7000 },
   { id: 'cpa', name: 'Board-Ready CPA', minXp: 12000 },
 ];
+
+export const NLE_RANKS: Rank[] = [
+  { id: 'reviewee', name: 'Reviewee', minXp: 0 },
+  { id: 'staff', name: 'Student Nurse', minXp: 500 },
+  { id: 'senior', name: 'Staff Nurse', minXp: 1500 },
+  { id: 'manager', name: 'Charge Nurse', minXp: 3500 },
+  { id: 'partner', name: 'Head Nurse', minXp: 7000 },
+  { id: 'cpa', name: 'Board-Ready RN', minXp: 12000 },
+];
+
+export function ranksFor(trackId?: TrackId): Rank[] {
+  return trackId === 'nle' ? NLE_RANKS : RANKS;
+}
 
 export const XP_LIGHTNING_CORRECT = 5;
 export const XP_MATCH_COMPLETE = 30;
@@ -38,11 +52,12 @@ export function xpForAnswer(category: QuestionCategory, combo: number): number {
   return base + Math.min(2 * Math.max(0, combo - 1), 10);
 }
 
-export function rankForXp(xp: number): { rank: Rank; next: Rank | null; progress: number } {
+export function rankForXp(xp: number, trackId?: TrackId): { rank: Rank; next: Rank | null; progress: number } {
+  const ranks = ranksFor(trackId);
   let idx = 0;
-  for (let i = 0; i < RANKS.length; i++) if (xp >= RANKS[i].minXp) idx = i;
-  const rank = RANKS[idx];
-  const next = RANKS[idx + 1] ?? null;
+  for (let i = 0; i < ranks.length; i++) if (xp >= ranks[i].minXp) idx = i;
+  const rank = ranks[idx];
+  const next = ranks[idx + 1] ?? null;
   const progress = next ? (xp - rank.minXp) / (next.minXp - rank.minXp) : 1;
   return { rank, next, progress: Math.min(1, Math.max(0, progress)) };
 }

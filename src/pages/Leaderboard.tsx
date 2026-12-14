@@ -266,8 +266,8 @@ export const Leaderboard: React.FC = () => {
         ) : (
           <ul className="divide-y divide-slate-100 dark:divide-slate-800">
             {entries.map((entry) => {
-              const rankTitle = rankForXp(entry.xp).rank.name;
               const entryTrack = trackOf(entry.track);
+              const rankTitle = rankForXp(entry.xp, entryTrack.id).rank.name;
               return (
                 <li key={entry.userId} className={entry.isMe ? 'bg-blue-50/60 dark:bg-blue-950/25' : ''}>
                 <div

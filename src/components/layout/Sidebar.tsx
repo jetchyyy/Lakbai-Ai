@@ -23,7 +23,8 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useSession } from '../../lib/auth';
-import { APP_NAME, APP_TAGLINE } from '../../lib/brand';
+import { APP_NAME, taglineFor } from '../../lib/brand';
+import { useTrack } from '../../lib/tracks';
 import { DURATION, EASE, SPRING, stagger } from '../../lib/motion';
 import { cn } from '../../lib/utils';
 import { AnimatedIcon, type IconPreset } from '../common/AnimatedIcon';
@@ -94,6 +95,7 @@ const SidebarNavContent: React.FC<SidebarNavContentProps> = ({
 
 export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0 }) => {
   const { signOut, session } = useSession();
+  const track = useTrack();
   const goal = useDailyGoal();
   const pillLayoutId = `sidebar-active-pill-${useId()}`;
   const isStaff = session?.role === 'admin' || session?.role === 'viewer';
@@ -106,7 +108,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
     { to: '/mistakes', label: 'Mistakes', icon: AlertCircle, preset: 'pulse' },
     { to: '/analytics', label: 'Analytics', icon: BarChart2, preset: 'draw' },
     { to: '/resources', label: 'Resources', icon: FileText, preset: 'tilt' },
-    { to: '/about-cpa', label: 'About CPALE', icon: Scale, preset: 'wiggle' },
+    ...(track.id === 'cpa' ? [{ to: '/about-cpa', label: 'About CPALE', icon: Scale, preset: 'wiggle' as const }] : []),
     { to: '/sources', label: 'Our sources', icon: BookMarked, preset: 'tilt' },
     { to: '/plans', label: 'Plans', icon: Crown, preset: 'bounce' },
     { to: '/refer', label: 'Refer & earn Pro', icon: Gift, preset: 'wiggle' },
@@ -129,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
           <h1 className="font-display font-bold text-base leading-tight tracking-tight text-slate-900 dark:text-white">
             <AppWordmark />
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">{APP_TAGLINE}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">{taglineFor(track)}</p>
         </div>
       </div>
 

@@ -25,6 +25,7 @@ import { StatisticsCard } from '../components/cards/StatisticsCard';
 import { SubjectCard } from '../components/cards/SubjectCard';
 import subjectsData from '../data/subjects.json';
 import { subjectsOf, useTrack } from '../lib/tracks';
+import { isAccountingTrack } from '../game/catalog';
 import { DAILY_CHALLENGE_COUNT, readDailyChallengeResult } from '../lib/dailyChallenge';
 import { DURATION, EASE, EASE_EXPO } from '../lib/motion';
 import { useMotionLevel } from '../hooks/useMotionLevel';
@@ -83,13 +84,21 @@ export const Home: React.FC = () => {
   const [bookmarksCount, setBookmarksCount] = useState(0);
 
   // Tips of the day array
-  const studyTips = [
+  const accountingTips = [
     { title: "Master T-Accounts", text: "Whenever you solve complex FAR or AFAR problems, quickly sketch a T-Account. Visualizing debits and credits prevents sign errors." },
-    { title: "Focus on Tax Thresholds", text: "CPALE Taxation questions love testing specific threshold numbers (like the P3M VAT limit or P250k individual exemption). Keep a summary sheet handy!" },
+    { title: "Focus on Tax Thresholds", text: "Taxation questions love testing specific threshold numbers (like the P3M VAT limit or P250k individual exemption). Keep a summary sheet handy!" },
     { title: "Statute of Frauds Tip", text: "Under RFBT, remember that contracts covered by the Statute of Frauds are still valid, they are just unenforceable in court if not in writing." },
     { title: "Audit Opinion Hierarchy", text: "Remember: Material misstatement + Pervasive = Adverse. Material scope limitation + Pervasive = Disclaimer of Opinion." },
     { title: "CVP Relationships", text: "Contribution Margin (CM) represents selling price minus variable costs. At the breakeven point, total CM exactly equals total fixed costs." }
   ];
+  const generalTips = [
+    { title: "Read Every Rationale", text: "After each question, read why the right choice fits and why the other three options fall short. Rationales lock in concepts faster than scores." },
+    { title: "Clear Your Mistakes Pool", text: "Revisit missed questions within 24 hours. Fixing a weak topic early prevents the same error from showing up on mock day." },
+    { title: "Mix Theory and Scenarios", text: "Alternate quick flashcard drills with full situational questions so you build both recall speed and clinical or exam judgment." },
+    { title: "Pace Your Mock Sittings", text: "Use timed practice to build a steady rhythm—flag tough items, keep moving, and leave a few minutes to double-check your answers." },
+    { title: "Stay Consistent Daily", text: "Short, focused daily sessions beat marathon cramming. Hit your daily question goal to keep your streak and recall sharp." }
+  ];
+  const studyTips = isAccountingTrack(track.id) ? accountingTips : generalTips;
 
   const [activeTip, setActiveTip] = useState(0);
 
@@ -361,7 +370,7 @@ export const Home: React.FC = () => {
             <div className="flex items-center gap-2 mb-3 text-blue-600 dark:text-blue-400">
               <Award className="w-5 h-5" />
               <h4 className="font-display font-bold text-xs uppercase tracking-wider">
-                CPALE Study Tip of the Day
+                {track.short} Study Tip of the Day
               </h4>
             </div>
             <h5 className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-1 leading-snug">

@@ -5,8 +5,8 @@ import { Link } from 'react-router-dom';
 import { Sun, Moon, Flame, LogOut, Gift } from 'lucide-react';
 import { AnimatedIcon } from '../common/AnimatedIcon';
 import { AppMark, AppWordmark } from '../common/AppMark';
-import { APP_NAME } from '../../lib/brand';
 import { useSession, initialsOf } from '../../lib/auth';
+import { useTrack } from '../../lib/tracks';
 import { useTheme } from '../../hooks/useTheme';
 import { DURATION, EASE, EASE_EXPO, SPRING } from '../../lib/motion';
 import { proDaysLeft } from '../../lib/referral';
@@ -19,6 +19,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
   const { theme, toggleTheme } = useTheme();
   const { session, signOut } = useSession();
+  const track = useTrack();
   const goal = useDailyGoal();
   const isPro = proDaysLeft(session?.proUntil) > 0;
 
@@ -127,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
           </div>
           <div className="hidden sm:block text-left">
             <p className="text-xs font-bold text-slate-700 dark:text-slate-200 leading-tight">
-              {session?.name || 'Candidate CPA'}
+              {session?.name || `${track.short} Candidate`}
             </p>
             {isPro ? (
               <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Pro</p>

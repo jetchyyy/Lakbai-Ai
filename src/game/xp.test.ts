@@ -42,6 +42,10 @@ describe('rankForXp', () => {
     expect(r.next).toBeNull();
     expect(r.progress).toBe(1);
   });
+  it('returns nursing rank titles for the nle track', () => {
+    expect(rankForXp(500, 'nle').rank.name).toBe('Student Nurse');
+    expect(rankForXp(12000, 'nle').rank.name).toBe('Board-Ready RN');
+  });
 });
 
 describe('crosswordReward', () => {

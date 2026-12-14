@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, CalendarCheck, ChevronRight, Dices, Egg, NotebookPen, ScanSearch, SpellCheck, Swords, Layers, PenLine, Puzzle, Radio, Timer, Trophy, X, Zap } from 'lucide-react';
+import { ChevronRight, Radio, Trophy, X } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Ody } from '../components/common/Ody';
 import { RankCard } from '../components/play/RankCard';
@@ -11,26 +11,11 @@ import { FreeQuestionsHint } from '../components/plan/FreeQuestionsHint';
 import { useGameProgress } from '../hooks/useGameProgress';
 import { useCoins } from '../hooks/useCoins';
 import { usePlayFilters } from '../hooks/usePlayFilters';
-import { RANKS, rankForXp } from '../game/xp';
+import { gamesFor } from '../game/catalog';
+import { ranksFor, rankForXp } from '../game/xp';
 import { useTrack } from '../lib/tracks';
 
 const RANK_SEEN_KEY = 'cpa-rank-seen';
-
-const GAMES = [
-  { path: 'daily', name: 'Daily Challenge', blurb: 'Same 5 questions for everyone today', icon: CalendarCheck },
-  { path: 'boss', name: 'Boss Battle', blurb: 'Answer right to defeat the subject boss', icon: Swords },
-  { path: 'run', name: 'Quick Run', blurb: '5-10 questions, build combos', icon: Zap },
-  { path: 'swipe', name: 'Swipe Cards', blurb: 'Got it or not yet', icon: Layers },
-  { path: 'match', name: 'Match', blurb: 'Pair terms with meanings', icon: Puzzle },
-  { path: 'lightning', name: 'Lightning', blurb: '60 seconds of true or false', icon: Timer },
-  { path: 'crossword', name: 'Crossword', blurb: 'CPA terms, laws and rates', icon: PenLine },
-  { path: 'snakes-ladders', name: 'Snakes & Ladders', blurb: 'vs Ody or friends', icon: Dices },
-  { path: 'pet', name: 'Study Buddy', blurb: 'Raise a pet by answering questions', icon: Egg },
-  { path: 'journal', name: 'Journal Entries', blurb: 'Build the debit and credit entry', icon: NotebookPen },
-  { path: 'term-guess', name: 'Term Guess', blurb: 'Guess the term letter by letter', icon: SpellCheck },
-  { path: 'spot-the-error', name: 'Spot the Error', blurb: 'Find the wrong line in a statement', icon: ScanSearch },
-  { path: 'bir-forms', name: 'Fill the BIR Form', blurb: 'Fill out a real-style return, then check it', icon: FileText, tracks: ['cpa', 'ctt'] },
-];
 
 function readSeen(): string | null {
   try {
@@ -52,16 +37,17 @@ export const Play: React.FC = () => {
   const track = useTrack();
   const { coins } = useCoins();
   const { subject, type, topic, setFilters, query } = usePlayFilters();
-  const current = rankForXp(progress.xp).rank;
+  const ranks = ranksFor(track.id);
+  const current = rankForXp(progress.xp, track.id).rank;
   const [promoted, setPromoted] = useState(false);
 
   useEffect(() => {
     const seen = readSeen();
-    const seenIdx = RANKS.findIndex((r) => r.id === seen);
-    const curIdx = RANKS.findIndex((r) => r.id === current.id);
+    const seenIdx = ranks.findIndex((r) => r.id === seen);
+    const curIdx = ranks.findIndex((r) => r.id === current.id);
     if (seen === null) writeSeen(current.id);
     else if (curIdx > seenIdx) setPromoted(true);
-  }, [current.id]);
+  }, [current.id, ranks]);
 
   const dismiss = () => {
     writeSeen(current.id);
@@ -73,7 +59,9 @@ export const Play: React.FC = () => {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-bold text-2xl md:text-3xl text-slate-900 dark:text-slate-50">Play &amp; Review</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Earn XP, clear missions and climb from Reviewee to Board-Ready CPA.</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Earn XP, clear missions and climb from {ranks[0].name} to {ranks[ranks.length - 1].name}.
+          </p>
         </div>
         <Link
           to="/leaderboard"
@@ -131,19 +119,36 @@ export const Play: React.FC = () => {
           <PlayFilters subject={subject} type={type} topic={topic} onChange={setFilters} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-          {GAMES.filter((g) => !('tracks' in g) || (g.tracks as string[]).includes(track.id)).map(({ path, name, blurb, icon: Icon }) => (
-            <Link
-              key={path}
-              to={`/play/${path}${query}`}
-              className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 md:p-5 hover:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors"
-            >
-              <span className="inline-flex p-2.5 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400 mb-3">
-                <Icon className="w-5 h-5" aria-hidden />
-              </span>
-              <p className="font-display font-bold text-sm md:text-base text-slate-900 dark:text-slate-50">{name}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{blurb}</p>
-            </Link>
-          ))}
+          {gamesFor(track.id).map(({ id, path, name, blurb, icon: Icon, comingSoon }) =>
+            comingSoon ? (
+              <div
+                key={id}
+                aria-disabled="true"
+                className="relative rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50 p-4 md:p-5 opacity-75 cursor-not-allowed select-none"
+              >
+                <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  Soon
+                </span>
+                <span className="inline-flex p-2.5 rounded-xl bg-slate-200/70 text-slate-500 dark:bg-slate-800 dark:text-slate-400 mb-3">
+                  <Icon className="w-5 h-5" aria-hidden />
+                </span>
+                <p className="font-display font-bold text-sm md:text-base text-slate-700 dark:text-slate-200">{name}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{blurb}</p>
+              </div>
+            ) : (
+              <Link
+                key={id}
+                to={`/play/${path}${query}`}
+                className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 md:p-5 hover:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors"
+              >
+                <span className="inline-flex p-2.5 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400 mb-3">
+                  <Icon className="w-5 h-5" aria-hidden />
+                </span>
+                <p className="font-display font-bold text-sm md:text-base text-slate-900 dark:text-slate-50">{name}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{blurb}</p>
+              </Link>
+            ),
+          )}
         </div>
       </section>
 

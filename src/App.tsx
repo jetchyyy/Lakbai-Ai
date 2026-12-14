@@ -77,6 +77,7 @@ import { CelebrateHost } from './components/common/CelebrateHost';
 import { FullScreenLoader, InlineLoader } from './components/common/Loader';
 import { ContentGate, type ContentKind } from './data/content';
 import { useTrack } from './lib/tracks';
+import { AccountingOnlyGame } from './components/play/AccountingOnlyGame';
 
 /** Waits for the active track's requested content kinds before rendering a content route. */
 export const Needs: React.FC<{ kinds: readonly ContentKind[]; label?: string; children: React.ReactNode }> = ({
@@ -254,11 +255,11 @@ const AppShell: React.FC = () => {
               <Route path="/play/pet" element={<Needs kinds={['quizzes']}><Pet /></Needs>} />
               <Route path="/play/boss" element={<Needs kinds={['quizzes']}><BossBattle /></Needs>} />
               <Route path="/play/daily" element={<Needs kinds={['quizzes']}><DailyChallenge /></Needs>} />
-              <Route path="/play/journal" element={<JournalBuilder />} />
-              <Route path="/play/bir-forms" element={<BirFormPractice />} />
-              <Route path="/play/bir-forms/:form" element={<BirFormPractice />} />
+              <Route path="/play/journal" element={<AccountingOnlyGame><JournalBuilder /></AccountingOnlyGame>} />
+              <Route path="/play/bir-forms" element={<AccountingOnlyGame><BirFormPractice /></AccountingOnlyGame>} />
+              <Route path="/play/bir-forms/:form" element={<AccountingOnlyGame><BirFormPractice /></AccountingOnlyGame>} />
               <Route path="/play/term-guess" element={<Needs kinds={['glossary']}><TermGuess /></Needs>} />
-              <Route path="/play/spot-the-error" element={<SpotTheError />} />
+              <Route path="/play/spot-the-error" element={<AccountingOnlyGame><SpotTheError /></AccountingOnlyGame>} />
               <Route path="/play/live" element={<Needs kinds={['quizzes']}><LiveHub /></Needs>} />
               <Route path="/play/live/:code" element={<Needs kinds={['quizzes']}><LiveRoom /></Needs>} />
               <Route path="/subjects" element={<Needs kinds={['quizzes']}><Subjects /></Needs>} />

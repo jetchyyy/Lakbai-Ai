@@ -5,6 +5,8 @@ import { TopicStudy } from '../components/resources/TopicStudy';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Card } from '../components/common/Card';
 import { InlineLoader } from '../components/common/Loader';
+import { isAccountingTrack } from '../game/catalog';
+import { useTrack } from '../lib/tracks';
 import formulasData from '../data/formulas.json';
 
 // Each tab's content downloads when first opened; together they're large for mobile data.
@@ -17,9 +19,11 @@ const TABS = ['topics', 'solutions', 'formulas', 'mas', 'rfbt', 'tax', 'audit', 
 type Tab = (typeof TABS)[number];
 
 export const Resources: React.FC = () => {
+  const track = useTrack();
+  const isAccounting = isAccountingTrack(track.id);
   const [params, setParams] = useSearchParams();
   const rawTab = params.get('tab');
-  const activeTab: Tab = TABS.includes(rawTab as Tab) ? (rawTab as Tab) : 'topics';
+  const activeTab: Tab = isAccounting && TABS.includes(rawTab as Tab) ? (rawTab as Tab) : 'topics';
   const setActiveTab = (tab: Tab) => {
     const p = new URLSearchParams(params);
     p.set('tab', tab);
@@ -34,7 +38,7 @@ export const Resources: React.FC = () => {
     if (bar && tab) bar.scrollLeft = tab.offsetLeft - bar.offsetLeft - 16;
   }, [activeTab]);
 
-  const tabs = [
+  const allTabs = [
     { id: 'topics', label: 'By Topic', icon: ListTree },
     { id: 'solutions', label: 'FAR & AFAR Solutions', icon: BookOpenCheck },
     { id: 'formulas', label: 'Accounting Formulas', icon: Activity },
@@ -44,6 +48,7 @@ export const Resources: React.FC = () => {
     { id: 'audit', label: 'Audit Flow & Checklists', icon: FileText },
     { id: 'mnemonics', label: 'Study Mnemonics', icon: Key },
   ];
+  const tabs = isAccounting ? allTabs : allTabs.filter((t) => t.id === 'topics');
 
   return (
     <PageWrapper>
@@ -53,7 +58,9 @@ export const Resources: React.FC = () => {
           Study Resources
         </h2>
         <p className="text-xs text-slate-400 font-medium mt-0.5">
-          Study any syllabus topic by reading its key facts, terms and flashcards, or browse solution guides, formulas, RFBT rules, tax rates, BIR forms, audit flow charts and mnemonics.
+          {isAccounting
+            ? 'Study any syllabus topic by reading its key facts, terms and flashcards, or browse solution guides, formulas, RFBT rules, tax rates, BIR forms, audit flow charts and mnemonics.'
+            : 'Study any syllabus topic by reading its key facts, terms and flashcards.'}
         </p>
       </div>
 
@@ -84,8 +91,19 @@ export const Resources: React.FC = () => {
       <div className="space-y-6">
         {activeTab === 'topics' && <TopicStudy />}
 
+        {!isAccounting && (
+          <Card className="p-6 text-center">
+            <p className="font-display font-bold text-sm text-slate-800 dark:text-slate-100">
+              Nursing study guides are coming soon.
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Use By Topic above to review key facts, terms, flashcards, and explained questions.
+            </p>
+          </Card>
+        )}
+
         {/* Formulas Panel */}
-        {activeTab === 'formulas' && (
+        {isAccounting && activeTab === 'formulas' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {formulasData.map((f) => (
               <Card key={f.id} className="p-5 border-t-4 border-t-blue-500">
@@ -126,16 +144,18 @@ export const Resources: React.FC = () => {
           </div>
         )}
 
-        <Suspense fallback={<InlineLoader label="Opening" />}>
-          {activeTab === 'solutions' && <SolutionGuides />}
-          {activeTab === 'mas' && <MasFormulas />}
-          {activeTab === 'rfbt' && <RfbtReference />}
-          {activeTab === 'tax' && <TaxReference />}
-          {activeTab === 'audit' && <AuditReference />}
-        </Suspense>
+        {isAccounting && (
+          <Suspense fallback={<InlineLoader label="Opening" />}>
+            {activeTab === 'solutions' && <SolutionGuides />}
+            {activeTab === 'mas' && <MasFormulas />}
+            {activeTab === 'rfbt' && <RfbtReference />}
+            {activeTab === 'tax' && <TaxReference />}
+            {activeTab === 'audit' && <AuditReference />}
+          </Suspense>
+        )}
 
         {/* Mnemonics Panel */}
-        {activeTab === 'mnemonics' && (
+        {isAccounting && activeTab === 'mnemonics' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
             <Card className="p-5 border-l-4 border-l-purple-500">
               <h4 className="font-display font-bold text-sm text-purple-600 dark:text-purple-400 uppercase tracking-wider mb-2">

@@ -1,3 +1,11 @@
+import type { TrackId } from '../shared/sync-keys';
+
 /** App identity. Lakbai AI ("lakbay" = journey) by ODC; CEEPA lives on as the CPA track's nickname. */
 export const APP_NAME = 'Lakbai AI';
 export const APP_TAGLINE = 'Philippine CPALE Reviewer';
+
+export function taglineFor(track: { id: TrackId; short: string }): string {
+  if (track.id === 'cpa') return 'CEEPA · CPALE';
+  if (track.id === 'nle') return 'Nursing · NLE';
+  return `${track.short} Reviewer`;
+}

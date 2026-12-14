@@ -2,16 +2,21 @@ import React from 'react';
 import { Award } from 'lucide-react';
 import { iconByName } from '../../lib/icons';
 import { BADGES } from '../../game/badges';
+import { ranksFor } from '../../game/xp';
 import { Card } from '../common/Card';
 import { useTrack } from '../../lib/tracks';
 
 export const BadgeShelf: React.FC<{ earned: string[] }> = ({ earned }) => {
   const owned = new Set(earned);
-  const { subjects } = useTrack();
+  const { id: trackId, subjects } = useTrack();
+  const rankMap = new Map(ranksFor(trackId).map((r) => [`rank_${r.id}`, r.name]));
   // Subject badges of other tracks are hidden unless already earned.
   const shown = BADGES.filter((b) => {
     const code = b.id.startsWith('subject_80_') ? b.id.slice('subject_80_'.length) : null;
     return !code || (subjects as string[]).includes(code) || owned.has(b.id);
+  }).map((b) => {
+    const rankName = rankMap.get(b.id);
+    return rankName ? { ...b, name: rankName, description: `Reach the ${rankName} rank` } : b;
   });
   return (
     <Card className="p-5">

@@ -1,10 +1,12 @@
 import React from 'react';
 import { Compass } from 'lucide-react';
 import { rankForXp } from '../../game/xp';
+import { useTrack } from '../../lib/tracks';
 import { CoinIcon } from './CoinIcon';
 
 export const RankCard: React.FC<{ xp: number; coins?: number }> = ({ xp, coins }) => {
-  const { rank, next, progress } = rankForXp(xp);
+  const track = useTrack();
+  const { rank, next, progress } = rankForXp(xp, track.id);
   return (
     <div className="bg-navy text-warm-white rounded-2xl p-5 flex items-center gap-4 ring-1 ring-slate-800">
       <div className="p-3 rounded-xl bg-white/10 text-blue-400 shrink-0">

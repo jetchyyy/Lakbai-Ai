@@ -270,7 +270,7 @@ export const Settings: React.FC = () => {
               className="text-xs rounded-lg border border-slate-200 dark:border-slate-800 p-2 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none"
             >
               <option value={60}>60 Seconds (Fast)</option>
-              <option value={90}>90 Seconds (CPALE Standard)</option>
+              <option value={90}>90 Seconds (Standard)</option>
               <option value={120}>120 Seconds (Relaxed)</option>
               <option value={0}>No Timer (Untimed)</option>
             </select>
