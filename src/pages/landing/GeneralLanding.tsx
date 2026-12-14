@@ -115,7 +115,7 @@ export const GeneralLanding: React.FC = () => {
             {APP_NAME} by ODC
           </motion.p>
           <h1 className="font-display font-bold text-[2.5rem] leading-[1.08] md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
-            <WordRise text="Your board exam journey," delay={0.14} />{' '}
+            <WordRise text="Your journey to become a professional," delay={0.14} />{' '}
             <motion.span
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
