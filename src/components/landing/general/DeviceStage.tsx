@@ -8,7 +8,7 @@ import { DesktopHome, LicensePicker } from './DeviceScreens';
 
 /** Logical stage size; the whole set scales down to fit narrower screens. */
 const STAGE_W = 1000;
-const STAGE_H = 660;
+const STAGE_H = 720;
 
 /**
  * Hero device set for the general landing: a laptop showing the dashboard, flanked by
@@ -58,7 +58,7 @@ export const DeviceStage: React.FC = () => {
           animate={{ opacity: 1, y: 0, rotate: -4 }}
           transition={{ duration: 1.1, delay: 0.35, ease: EASE_EXPO }}
           className="absolute"
-          style={{ left: 18, top: 240 }}
+          style={{ left: 18, top: 330 }}
         >
           <motion.div {...float(0)}>
             <IPhone width={190}>
@@ -72,7 +72,7 @@ export const DeviceStage: React.FC = () => {
           animate={{ opacity: 1, y: 0, rotate: 4 }}
           transition={{ duration: 1.1, delay: 0.5, ease: EASE_EXPO }}
           className="absolute"
-          style={{ left: 792, top: 220 }}
+          style={{ left: 792, top: 310 }}
         >
           <motion.div {...float(1.5)}>
             <IPhone width={190} finish="orange">
