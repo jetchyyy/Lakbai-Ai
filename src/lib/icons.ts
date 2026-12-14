@@ -20,6 +20,7 @@ import {
   TrendingUp,
   Trophy,
   Zap,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -50,6 +51,7 @@ const ICONS: Record<string, LucideIcon> = {
   TrendingUp,
   Trophy,
   Zap,
+  Users,
 };
 
 export const iconByName = (name: string, fallback: LucideIcon = HelpCircle): LucideIcon => ICONS[name] ?? fallback;
