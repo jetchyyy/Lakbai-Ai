@@ -5,7 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   Brain,
-  CalendarClock,
+  MessageCircle,
   MessageCircleQuestion,
   ShieldCheck,
   Sparkles,
@@ -30,6 +30,7 @@ import { Laurel, MeanderField } from '../../components/common/Greek';
 import { LandingShell } from '../../components/landing/LandingShell';
 import { CountUp, Reveal, WordRise } from '../../components/landing/motion';
 import { DeviceStage } from '../../components/landing/general/DeviceStage';
+import { AiStage } from '../../components/landing/general/AiStage';
 import { PricingSection } from '../../components/landing/PricingSection';
 import { usePageTitle, usePublicFeatures, usePublicPlans, useTestimonials } from '../../components/landing/publicData';
 import { SectionHead } from '../../components/landing/SectionHead';
@@ -123,8 +124,8 @@ const AI_FEATURES: { icon: React.ComponentType<{ className?: string }>; title: s
     soon: false,
   },
   {
-    icon: CalendarClock,
-    title: 'Chat with Ody, your study coach',
+    icon: MessageCircle,
+    title: 'Chat with Ody, your coach',
     desc: 'Tell Ody your score and it tells you what to practice next, then builds a day-by-day study plan around your weakest topics. Included with Pro.',
     soon: false,
   },
@@ -248,40 +249,42 @@ export const GeneralLanding: React.FC = () => {
                 walks you there, one topic at a time.
               </p>
             </Reveal>
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {AI_FEATURES.map(({ icon: Icon, title, desc, soon }, i) => (
-                <Reveal key={title} as="article" delay={stagger(i)} from={{ y: 28, scale: 0.96 }} className="h-full">
-                  <div className="h-full rounded-2xl bg-white/[0.06] ring-1 ring-white/10 p-6">
-                    <div className="flex items-center justify-between gap-3">
-                      <span aria-hidden className="w-11 h-11 rounded-xl bg-blue-500 text-slate-900 flex items-center justify-center">
-                        <Icon className="w-5 h-5" />
-                      </span>
-                      {soon && (
-                        <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-mist">
-                          Soon
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="mt-4 font-display font-semibold text-lg leading-snug">{title}</h3>
-                    <p className="mt-1.5 text-sm text-mist leading-relaxed">{desc}</p>
-                  </div>
+            <div className="mt-10">
+              <AiStage />
+            </div>
+
+            {/* Short labels under the devices: what each screen is */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {AI_FEATURES.filter((f) => !f.soon).map(({ icon: Icon, title }, i) => (
+                <Reveal key={title} delay={stagger(i)} from={{ y: 16 }} className="flex items-center gap-3 rounded-2xl bg-white/[0.06] ring-1 ring-white/10 px-4 py-3">
+                  <span aria-hidden className="w-9 h-9 shrink-0 rounded-xl bg-blue-500 text-slate-900 flex items-center justify-center">
+                    <Icon className="w-[18px] h-[18px]" />
+                  </span>
+                  <span className="font-display font-semibold text-sm leading-snug">{title}</span>
                 </Reveal>
               ))}
-              <Reveal as="article" delay={stagger(AI_FEATURES.length)} from={{ y: 28, scale: 0.96 }} className="h-full">
-                <Link
-                  to="/signup"
-                  className={cn(
-                    'group h-full flex flex-col justify-between rounded-2xl bg-blue-500 text-slate-900 p-6 transition hover:bg-blue-400',
-                    CARD_FOCUS_RING,
-                  )}
-                >
-                  <p className="font-display font-bold text-2xl leading-tight">Study with AI on your side.</p>
-                  <span className="mt-6 inline-flex items-center font-semibold">
-                    Start free
-                    <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
-                  </span>
-                </Link>
-              </Reveal>
+            </div>
+
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1.5 text-sm text-mist">
+                <p>Ask Ody, chat and study plans are included with Pro.</p>
+                {AI_FEATURES.filter((f) => f.soon).map((f) => (
+                  <p key={f.title} className="flex items-center gap-2">
+                    <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">Soon</span>
+                    {f.title}
+                  </p>
+                ))}
+              </div>
+              <Link
+                to="/signup"
+                className={cn(
+                  'group inline-flex shrink-0 items-center justify-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition',
+                  CARD_FOCUS_RING,
+                )}
+              >
+                Study with AI on your side
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+              </Link>
             </div>
           </div>
         </div>

@@ -103,7 +103,7 @@ const TabBar: React.FC<{ active: Tab }> = ({ active }) => (
  * A phone screen of the app: status bar, top bar, the page, tab bar. `scroll` shifts the page
  * up (in points) to show it scrolled, as a real screenshot taken mid-page would.
  */
-const AppScreen: React.FC<{ tab: Tab; scroll?: number; children: React.ReactNode }> = ({ tab, scroll = 0, children }) => (
+export const AppScreen: React.FC<{ tab: Tab; scroll?: number; children: React.ReactNode }> = ({ tab, scroll = 0, children }) => (
   <div className="relative flex h-full w-full flex-col overflow-hidden bg-slate-50 font-sans text-slate-800 dark:bg-slate-950 dark:text-slate-100">
     <div className="relative z-10 bg-white dark:bg-slate-900">
       <StatusBar />
