@@ -10,7 +10,6 @@ import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
 import { authErrorText, friendlyAuthError, useSession } from '../lib/auth';
 import { api } from '../lib/api';
-import { SITE_STATS } from '../data/siteStats';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -53,7 +52,7 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <AuthShell panelTitle={<>{SITE_STATS.questions.toLocaleString('en-PH')} questions are waiting for you.</>}>
+    <AuthShell panelTitle="Your journey continues here.">
       <div className="flex-1 flex items-center justify-center py-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
