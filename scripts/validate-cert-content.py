@@ -90,7 +90,7 @@ if part in ('study', 'all'):
         need(0.35 <= share <= 0.65, f'lightning: {share:.0%} true (need 35-65%)')
     for t in topics:
         need(sum(f.get('topic') == t for f in fc) >= 12, f'flashcards: need 12+ for topic: {t}')
-        need(sum(g.get('topic') == t for g in gl) >= 6, f'glossary: need 6+ for topic: {t}')
+        need(sum(g.get('topic') == t for g in gl) >= 12, f'glossary: need 12+ for topic: {t}')
         need(sum(l.get('topic') == t for l in lt) >= 6, f'lightning: need 6+ for topic: {t}')
     print(f'study: {len(fc)} flashcards, {len(gl)} glossary, {len(lt)} lightning')
 
