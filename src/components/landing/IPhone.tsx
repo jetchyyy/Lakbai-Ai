@@ -5,12 +5,35 @@ import { cn } from '../../lib/utils';
 const SCREEN_W = 393;
 const SCREEN_H = 852;
 
+/** Frame and button colours per finish. */
+const FINISHES = {
+  titanium: {
+    frame: 'linear-gradient(135deg,#d9dce0 0%,#8a8e94 18%,#5d6168 35%,#a7abb0 52%,#6b6f75 70%,#c9ccd0 86%,#7c8086 100%)',
+    button: (dir: string) => `linear-gradient(${dir},#55595f,#b9bdc2 45%,#7d8187)`,
+  },
+  orange: {
+    frame: 'linear-gradient(135deg,#ffc69a 0%,#f07a2a 18%,#b9480d 36%,#f59a52 52%,#c75614 70%,#ffb27a 86%,#d0601c 100%)',
+    button: (dir: string) => `linear-gradient(${dir},#a8460f,#ffb27a 45%,#d0601c)`,
+  },
+  silver: {
+    frame: 'linear-gradient(135deg,#f4f5f7 0%,#c4c8cd 18%,#9ea3a9 35%,#e3e5e8 52%,#a9adb3 70%,#eef0f2 86%,#b5b9be 100%)',
+    button: (dir: string) => `linear-gradient(${dir},#8f9399,#eef0f2 45%,#b5b9be)`,
+  },
+} as const;
+export type PhoneFinish = keyof typeof FINISHES;
+
 /**
- * A realistic iPhone 15 Pro drawn in CSS: titanium frame, black bezel, Dynamic Island,
- * side buttons and a soft glass glare. `children` is laid out at 393 x 852 points
- * and scaled to fit, so the screen stays crisp at any size.
+ * A realistic iPhone Pro drawn in CSS: metal frame (titanium, orange or silver), black bezel,
+ * Dynamic Island, side buttons and a soft glass glare. `children` is laid out at 393 x 852
+ * points and scaled to fit, so the screen stays crisp at any size.
  */
-export const IPhone: React.FC<{ width: number; className?: string; children: React.ReactNode }> = ({ width, className, children }) => {
+export const IPhone: React.FC<{ width: number; finish?: PhoneFinish; className?: string; children: React.ReactNode }> = ({
+  width,
+  finish = 'titanium',
+  className,
+  children,
+}) => {
+  const f = FINISHES[finish];
   const screenRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
@@ -48,10 +71,7 @@ export const IPhone: React.FC<{ width: number; className?: string; children: Rea
             height: `${h}%`,
             width: rim * 1.4,
             [side === 'l' ? 'left' : 'right']: -rim * 1.1,
-            background:
-              side === 'l'
-                ? 'linear-gradient(90deg,#55595f,#b9bdc2 45%,#7d8187)'
-                : 'linear-gradient(270deg,#55595f,#b9bdc2 45%,#7d8187)',
+            background: f.button(side === 'l' ? '90deg' : '270deg'),
           }}
         />
       ))}
@@ -62,8 +82,7 @@ export const IPhone: React.FC<{ width: number; className?: string; children: Rea
         style={{
           borderRadius: radius,
           padding: rim,
-          background:
-            'linear-gradient(135deg,#d9dce0 0%,#8a8e94 18%,#5d6168 35%,#a7abb0 52%,#6b6f75 70%,#c9ccd0 86%,#7c8086 100%)',
+          background: f.frame,
         }}
       >
         {/* Inner edge highlight */}

@@ -17,13 +17,13 @@ import {
   Trophy,
 } from 'lucide-react';
 import { LICENSES } from '../../data/licenses';
-import { SITE_GAMES } from '../../data/siteStats';
+import { SITE_GAMES, SITE_STATS } from '../../data/siteStats';
 import { APP_NAME } from '../../lib/brand';
 import { cn } from '../../lib/utils';
 import { Laurel, MeanderField } from '../../components/common/Greek';
-import { Ody } from '../../components/common/Ody';
 import { LandingShell } from '../../components/landing/LandingShell';
-import { Reveal, WordRise } from '../../components/landing/motion';
+import { CountUp, Reveal, WordRise } from '../../components/landing/motion';
+import { DeviceStage } from '../../components/landing/general/DeviceStage';
 import { PricingSection } from '../../components/landing/PricingSection';
 import { usePageTitle, usePublicPlans, useTestimonials } from '../../components/landing/publicData';
 import { SectionHead } from '../../components/landing/SectionHead';
@@ -35,6 +35,23 @@ const NAV = [
   { href: '#features', label: 'Features' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#partner', label: 'For schools' },
+];
+
+/** Inline highlight in the hero copy (same as the CEEPA hero). */
+const HeroChip: React.FC<{ icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }> = ({ icon: Icon, children }) => (
+  <span className="inline-flex items-center gap-1.5 align-middle whitespace-nowrap rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 px-3 py-0.5 leading-normal font-medium">
+    <Icon className="w-[0.9em] h-[0.9em]" />
+    {children}
+  </span>
+);
+
+const LIVE = LICENSES.filter((l) => l.status === 'live').length;
+const SOON = LICENSES.length - LIVE;
+const STATS: { value: number; label: string; suffix?: string }[] = [
+  { value: LIVE, label: LIVE === 1 ? 'License live' : 'Licenses live', suffix: SOON ? `+${SOON} coming soon` : undefined },
+  { value: SITE_STATS.questions, label: 'Board-style questions' },
+  { value: SITE_STATS.flashcards, label: 'Flashcards' },
+  { value: SITE_GAMES.length, label: 'Study games' },
 ];
 
 const FOCUS_RING =
@@ -85,71 +102,88 @@ export const GeneralLanding: React.FC = () => {
 
   return (
     <LandingShell nav={NAV} offer={offer}>
-      {/* Hero */}
-      <section className="relative max-w-6xl mx-auto px-4 md:px-6 pt-10 md:pt-16 pb-12 md:pb-16">
-        <div className="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center">
-          <div className="text-center md:text-left">
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.06, ease: EASE_EXPO }}
-              className="mb-3 text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-600 dark:text-blue-400"
+      {/* Hero: headline, then the laptop and two phones (same language as the CEEPA hero) */}
+      <section className="relative max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-14 pb-10">
+        <div className="text-center max-w-3xl mx-auto">
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.06, ease: EASE_EXPO }}
+            className="mb-3 text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-600 dark:text-blue-400"
+          >
+            {APP_NAME} by ODC
+          </motion.p>
+          <h1 className="font-display font-bold text-[2.5rem] leading-[1.08] md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
+            <WordRise text="Your board exam journey," delay={0.14} />{' '}
+            <motion.span
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.45, ease: EASE_EXPO }}
+              className="inline-block align-middle -mt-[0.12em] rounded-full bg-slate-900 text-warm-white dark:bg-blue-500 dark:text-slate-900 px-[0.42em] py-[0.08em] text-[0.82em]"
             >
-              {APP_NAME} by ODC
-            </motion.p>
-            <h1 className="font-display font-bold text-[2.25rem] sm:text-[2.75rem] leading-[1.08] md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
-              <WordRise text="Your board exam journey, guided." delay={0.14} />
-            </h1>
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.45, ease: EASE_EXPO }}
-              className="mt-5 text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0"
+              guided.
+            </motion.span>
+          </h1>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6, ease: EASE_EXPO }}
+            className="mt-5 text-lg md:text-xl text-slate-500 dark:text-slate-300 leading-[1.9]"
+          >
+            Answer <HeroChip icon={ListChecks}>board-style questions</HeroChip>, flip <HeroChip icon={Layers}>flashcards</HeroChip>,
+            take <HeroChip icon={Timer}>timed mock boards</HeroChip> and play{' '}
+            <HeroChip icon={Gamepad2}>study games</HeroChip> for Philippine licensure exams. On your phone or laptop.
+          </motion.p>
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.72, ease: EASE_EXPO }}
+            className="mt-7 flex flex-wrap justify-center gap-3"
+          >
+            <a
+              href="#licenses"
+              className={cn(
+                'group inline-flex items-center justify-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition',
+                FOCUS_RING,
+              )}
             >
-              Board-style practice, flashcards, timed mock boards and study games for Philippine licensure exams, on
-              any phone.
-            </motion.p>
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.58, ease: EASE_EXPO }}
-              className="mt-7 flex flex-wrap justify-center md:justify-start gap-3"
+              Pick your license
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+            </a>
+            <Link
+              to="/signup"
+              className={cn(
+                'inline-flex items-center justify-center h-12 px-5 rounded-xl text-slate-800 dark:text-warm-white font-semibold ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-[0.97] transition',
+                FOCUS_RING,
+              )}
             >
-              <a
-                href="#licenses"
-                className={cn(
-                  'group inline-flex items-center justify-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition',
-                  FOCUS_RING,
-                )}
-              >
-                Pick your license
-                <ArrowRight
-                  className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden
-                />
-              </a>
-              <Link
-                to="/signup"
-                className={cn(
-                  'inline-flex items-center justify-center h-12 px-5 rounded-xl text-slate-800 dark:text-warm-white font-semibold ring-1 ring-slate-200 dark:ring-slate-700 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-[0.97] transition',
-                  FOCUS_RING,
-                )}
-              >
-                Start free
-              </Link>
-            </motion.div>
-          </div>
-
-          <div className="relative flex justify-center md:justify-end">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 md:w-72 md:h-72 rounded-full bg-blue-500/15 dark:bg-blue-500/10 blur-3xl"
-            />
-            <div className="relative">
-              <Ody expression="happy" size={184} animated hopOnMount />
-            </div>
-          </div>
+              Start free
+            </Link>
+          </motion.div>
         </div>
+
+        <div className="mt-12 md:mt-16">
+          <DeviceStage />
+        </div>
+
+        {/* Counts */}
+        <dl className="relative mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {STATS.map((st, i) => (
+            <motion.div
+              key={st.label}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.9 + i * 0.08, ease: EASE_EXPO }}
+              className="rounded-2xl bg-white dark:bg-slate-900 ring-1 ring-slate-100 dark:ring-slate-800 px-5 py-5"
+            >
+              <dt className="text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 font-semibold">{st.label}</dt>
+              <dd className="font-display font-bold text-3xl md:text-4xl text-slate-900 dark:text-slate-50 mt-1 tabular-nums">
+                <CountUp to={st.value} />
+                {st.suffix && <span className="text-base md:text-lg font-semibold text-slate-500 dark:text-slate-400 ml-1.5">{st.suffix}</span>}
+              </dd>
+            </motion.div>
+          ))}
+        </dl>
       </section>
 
       {/* Licenses */}
