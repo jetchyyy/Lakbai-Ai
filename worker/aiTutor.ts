@@ -66,12 +66,12 @@ export async function loadKbQuestion(assets: Fetcher, origin: string, questionId
 }
 
 /** Removes control characters and angle brackets (so a message can't close our tags), and trims. */
-export function cleanStudentMessage(raw: string): string {
+export function cleanStudentMessage(raw: string, max = AI_MESSAGE_MAX): string {
   return raw
     .replace(/[\u0000-\u0008\u000B-\u001F\u007F​-‏‪-‮⁦-⁩]/g, '')
     .replace(/[<>]/g, '')
     .trim()
-    .slice(0, AI_MESSAGE_MAX);
+    .slice(0, max);
 }
 
 function userPrompt(q: AiKbQuestion, pick: number | null, mode: AiMode, message: string): string {

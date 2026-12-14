@@ -8,7 +8,7 @@
  */
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
 import { createClient, type EmailOtpType, type SupabaseClient, type User } from '@supabase/supabase-js';
-import { isSyncedKey, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type Features, type MeResponse, type Role } from '../src/shared/sync-keys';
+import { isSyncedKey, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type Features, type MeResponse, type Role, type TrackId } from '../src/shared/sync-keys';
 import {
   extendProUntil,
   isSchoolEmail,
@@ -61,7 +61,9 @@ import { NONCE_COOKIE, STATE_COOKIE, buildGoogleAuthUrl, exchangeCode, oauthCook
 import { EXAM_MONTH_RE, isWaitlistLicense, type WaitlistBody, type WaitlistEntry } from '../src/shared/waitlist';
 import { ROOM_CODE_ALPHABET, ROOM_CODE_RE, type CreateRoomBody, type RoomKind } from '../src/shared/multiplayer';
 import { AI_DAILY_LIMIT, AI_KB_PREFIX, AI_MESSAGE_MAX, AI_MODES, type AiExplainBody, type AiExplainResponse, type AiMode, type AiStatus } from '../src/shared/aiTutor';
+import { ODY_MESSAGE_MAX, type OdyChatBody, type OdyChatResponse } from '../src/shared/odyChat';
 import { askOdy, cleanStudentMessage, loadKbQuestion } from './aiTutor';
+import { chatWithOdy, filterTurns, isValidConversationId, validateQuizContext, validateSnapshot } from './odyChat';
 
 export { GameRoom, RoomDirectory };
 
@@ -212,6 +214,9 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'POST /api/ai/explain':
       return aiExplain(request, url, sb, env);
+
+    case 'POST /api/ody/chat':
+      return odyChat(request, sb, env);
 
     case 'POST /api/auth/login': {
       const { email, password } = await body<{ email: string; password: string }>(request);
@@ -822,7 +827,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
   const user = data.user;
   if (!user) return json({ user: null } satisfies MeResponse);
 
-  const [profileRes, stateRes, annRes, offerRes, nursingOpen, aiOn] = await Promise.all([
+  const [profileRes, stateRes, annRes, offerRes, nursingOpen, aiOn, odyChatOn] = await Promise.all([
     // select('*') keeps working if the admin migration hasn't been run yet (no role/suspended columns).
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('user_state').select('key, data').eq('user_id', user.id),
@@ -830,6 +835,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     sb.rpc('live_offer', { p_place: 'app' }),
     flagOn(env, 'nursing_enabled'),
     flagOn(env, 'ai_tutor'),
+    flagOn(env, 'ody_chat'),
   ]);
   if (profileRes.error || stateRes.error) throw new Error('Could not load account data');
 
@@ -864,6 +870,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     features: {
       nursing: nursingOpen || (r?.early_access ?? []).includes('nursing') || r?.role === 'admin' || r?.role === 'viewer',
       aiTutor: aiOn && Boolean(env.ANTHROPIC_API_KEY),
+      odyChat: odyChatOn && Boolean(env.ANTHROPIC_API_KEY),
     } satisfies Features,
   } satisfies MeResponse);
 }
@@ -2069,22 +2076,39 @@ const aiLimit = (env: Env) => {
   return Number.isInteger(n) && n > 0 ? n : AI_DAILY_LIMIT;
 };
 
-/** May this account use Ask Ody? Reads Pro from the database with the secret key, never from the browser. */
-async function aiAccess(env: Env, userId: string): Promise<{ enabled: boolean; allowed: boolean }> {
+/** May this account use an Ody AI feature? Reads Pro and track from the database with the secret key, never from the browser. */
+async function aiAccess(
+  env: Env,
+  userId: string,
+  flagKey: 'ai_tutor' | 'ody_chat' = 'ai_tutor',
+): Promise<{ enabled: boolean; allowed: boolean; track: TrackId }> {
   const svc = serviceClient(env);
-  const [on, prof] = await Promise.all([flagOn(env, 'ai_tutor'), svc.from('profiles').select('pro_until, role, suspended').eq('id', userId).maybeSingle()]);
+  const [on, prof] = await Promise.all([
+    flagOn(env, flagKey),
+    svc.from('profiles').select('pro_until, role, suspended, track').eq('id', userId).maybeSingle(),
+  ]);
   const enabled = on && Boolean(env.ANTHROPIC_API_KEY);
   const p = prof.data;
   const pro = Boolean(p?.pro_until && Date.parse(p.pro_until) > Date.now());
-  return { enabled, allowed: enabled && !p?.suspended && (pro || p?.role === 'admin') };
+  const track: TrackId = (TRACKS as readonly string[]).includes(p?.track as string) ? (p!.track as TrackId) : 'cpa';
+  return { enabled, allowed: enabled && !p?.suspended && (pro || p?.role === 'admin'), track };
 }
 
 async function aiStatus(sb: SupabaseClient, env: Env): Promise<Response> {
   const user = await requireUser(sb);
-  const { enabled, allowed } = await aiAccess(env, user.id);
+  const svc = serviceClient(env);
+  const [tutorOn, chatOn, prof] = await Promise.all([
+    flagOn(env, 'ai_tutor'),
+    flagOn(env, 'ody_chat'),
+    svc.from('profiles').select('pro_until, role, suspended').eq('id', user.id).maybeSingle(),
+  ]);
+  const enabled = (tutorOn || chatOn) && Boolean(env.ANTHROPIC_API_KEY);
+  const p = prof.data;
+  const pro = Boolean(p?.pro_until && Date.parse(p.pro_until) > Date.now());
+  const allowed = enabled && !p?.suspended && (pro || p?.role === 'admin');
   let used = 0;
   if (allowed) {
-    const { data } = await serviceClient(env).rpc('ai_used_today', { p_user: user.id });
+    const { data } = await svc.rpc('ai_used_today', { p_user: user.id });
     used = Number(data ?? 0);
   }
   return json({ enabled, allowed, used, limit: aiLimit(env) } satisfies AiStatus);
@@ -2114,7 +2138,7 @@ async function aiExplain(request: Request, url: URL, sb: SupabaseClient, env: En
     if (!success) throw new HttpError(429, 'Ody needs a breather. Try again in a minute.');
   }
 
-  const { enabled, allowed } = await aiAccess(env, user.id);
+  const { enabled, allowed } = await aiAccess(env, user.id, 'ai_tutor');
   if (!enabled) throw new HttpError(503, 'Ask Ody is not available right now.');
   if (!allowed) throw new HttpError(402, 'Ask Ody is part of Pro.');
 
@@ -2142,6 +2166,87 @@ async function aiExplain(request: Request, url: URL, sb: SupabaseClient, env: En
   await svc.rpc('ai_finish', { p_user: user.id, p_input: result.inputTokens, p_output: result.outputTokens, p_refund: result.failed });
   if (result.failed && !result.answer) throw new HttpError(503, 'Ody couldn’t answer just now. Try again in a moment.');
   return json({ answer: result.answer, onTopic: result.onTopic, used: result.failed ? used - 1 : used, limit } satisfies AiExplainResponse);
+}
+
+async function odyChat(request: Request, sb: SupabaseClient, env: Env): Promise<Response> {
+  const user = await requireUser(sb);
+
+  // Check the input before spending anything.
+  const b = await body<Partial<OdyChatBody>>(request);
+  if (!isValidConversationId(b.conversationId)) throw new HttpError(400, 'Invalid request.');
+  if (typeof b.message !== 'string' || b.message.length > ODY_MESSAGE_MAX * 2) {
+    throw new HttpError(400, `Keep your message under ${ODY_MESSAGE_MAX} characters.`);
+  }
+  const message = cleanStudentMessage(b.message, ODY_MESSAGE_MAX);
+  if (message.length < 2) throw new HttpError(400, 'Type your message first.');
+  if (!b.snapshot || typeof b.snapshot !== 'object' || Array.isArray(b.snapshot)) {
+    throw new HttpError(400, 'Invalid request.');
+  }
+  if (b.turns !== undefined && !Array.isArray(b.turns)) {
+    throw new HttpError(400, 'Invalid request.');
+  }
+
+  // Burst limit per account (Pro included), before touching the database.
+  if (env.AI_LIMITER) {
+    const { success } = await env.AI_LIMITER.limit({ key: `ai:${user.id}` });
+    if (!success) throw new HttpError(429, 'Ody needs a breather. Try again in a minute.');
+  }
+
+  const { enabled, allowed, track } = await aiAccess(env, user.id, 'ody_chat');
+  if (!enabled) throw new HttpError(503, 'Chat with Ody is not available right now.');
+  if (!allowed) throw new HttpError(402, 'Chat with Ody is part of Pro.');
+
+  const snapshot = validateSnapshot(b.snapshot, track);
+  const quiz = validateQuizContext(b.quiz, track);
+  const turns = await filterTurns(b.turns ?? [], {
+    apiKey: env.ANTHROPIC_API_KEY!,
+    userId: user.id,
+    conversationId: b.conversationId,
+  });
+
+  // Daily quota (per user) and the app-wide daily cap, counted in one database statement.
+  const svc = serviceClient(env);
+  const limit = aiLimit(env);
+  const globalLimit = Math.max(0, Number(env.AI_GLOBAL_DAILY_LIMIT) || 0);
+  const { data: taken, error: takeErr } = await svc.rpc('ai_take', { p_user: user.id, p_limit: limit, p_global_limit: globalLimit });
+  if (takeErr) throw new Error(`ai_take: ${takeErr.message}`);
+  const used = Number(taken);
+  if (used === -1) throw new HttpError(429, `You’ve used all ${limit} Ody messages for today. They reset at midnight.`);
+  if (used === -2) throw new HttpError(503, 'Ody is very busy today. Please try again tomorrow.');
+
+  let result;
+  try {
+    result = await chatWithOdy({
+      apiKey: env.ANTHROPIC_API_KEY!,
+      userId: user.id,
+      conversationId: b.conversationId,
+      track,
+      message,
+      turns,
+      snapshot,
+      quiz,
+      gateway: env.AI_GATEWAY_URL ? { url: env.AI_GATEWAY_URL, token: env.AI_GATEWAY_TOKEN } : undefined,
+    });
+  } catch (e) {
+    console.error('ody chat', e instanceof Error ? e.message : e);
+    await svc.rpc('ai_finish', { p_user: user.id, p_input: 0, p_output: 0, p_refund: true });
+    throw new HttpError(503, "Ody couldn't answer just now. Try again in a moment.");
+  }
+
+  await svc.rpc('ai_finish', { p_user: user.id, p_input: result.inputTokens, p_output: result.outputTokens, p_refund: result.failed });
+  if (result.failed && !result.reply) {
+    throw new HttpError(503, "Ody couldn't answer just now. Try again in a moment.");
+  }
+
+  return json({
+    reply: result.reply,
+    actions: result.actions,
+    sig: result.sig,
+    ...(result.plan ? { plan: result.plan } : {}),
+    onTopic: result.onTopic,
+    used: result.failed ? used - 1 : used,
+    limit,
+  } satisfies OdyChatResponse);
 }
 
 async function requireUser(sb: SupabaseClient) {
