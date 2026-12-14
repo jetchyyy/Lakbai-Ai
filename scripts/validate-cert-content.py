@@ -3,7 +3,8 @@
 
 Usage: python3 scripts/validate-cert-content.py CTT [quizzes|study|all]
 
-Topics come from docs/research/certs/topics.json ({"CTT": ["topic", ...], ...}).
+Topics come from docs/research/certs/topics.json ({"CTT": ["topic", ...], ...}),
+or docs/research/nle/topics.json for the NLE papers (NP1-NP5).
 Mirrors src/data/content.test.ts and questionBank.test.ts so writers can check
 their files before the subject goes live in subjects.json.
 """
@@ -14,7 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 code = sys.argv[1].upper()
 part = sys.argv[2] if len(sys.argv) > 2 else 'all'
 low = code.lower()
-topics = json.loads((ROOT / 'docs/research/certs/topics.json').read_text())[code]
+# NLE papers (NP1-NP5) keep their syllabus in docs/research/nle/topics.json.
+topics_file = 'docs/research/nle/topics.json' if re.fullmatch(r'NP[1-5]', code) else 'docs/research/certs/topics.json'
+topics = json.loads((ROOT / topics_file).read_text())[code]
 errors = []
 
 def load(kind):

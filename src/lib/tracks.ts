@@ -78,7 +78,7 @@ const ALL_TRACKS: Record<TrackId, Track> = {
     issuer: 'PRC Board of Nursing · 5 papers',
     subjects: ['NP1', 'NP2', 'NP3', 'NP4', 'NP5'],
     // RA 9173: 75% general average, no paper below 60%. 100 items per paper (PRC exam program).
-    // Minutes per paper: confirm against docs/research/nle/overview.md.
+    // Two hours per paper over two days (PRC exam program, Feb 2026; docs/research/nle/overview.md).
     mock: { items: 100, minutes: 120, passing: 75, papers: { NP1: 100, NP2: 100, NP3: 100, NP4: 100, NP5: 100 } },
   },
 };
