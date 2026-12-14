@@ -32,7 +32,7 @@
   // Turnstile keys are secrets: `npx wrangler secret put TURNSTILE_SITE_KEY` and TURNSTILE_SECRET.
   // GOOGLE_OWN_REDIRECT: "on" = Google returns to /api/auth/google/callback on this domain (needs that
   // URI on the Google OAuth client, plus GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET secrets). "off" = Supabase flow.
-  "vars": { "EMAIL_DAILY_CAP": "90", "GOOGLE_OWN_REDIRECT": "off" },
+  "vars": { "EMAIL_DAILY_CAP": "90", "GOOGLE_OWN_REDIRECT": "on" },
   // Don't delete plain-text variables set in the dashboard (e.g. MAIL_FROM) on deploy.
   "keep_vars": true,
   // 10 auth attempts per minute per visitor per endpoint.
