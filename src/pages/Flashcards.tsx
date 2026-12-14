@@ -113,7 +113,7 @@ export const Flashcards: React.FC = () => {
             Concept Flashcards
           </h2>
           <p className="text-xs text-slate-400 font-medium mt-0.5">
-            Active recall memory drills for codal articles, tax laws, and GAAP standards.
+            Active recall drills for key terms, rules and facts.
           </p>
         </div>
 
