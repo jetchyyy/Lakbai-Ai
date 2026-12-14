@@ -47,7 +47,7 @@ const CORE_FEATURES = [
   {
     icon: ListChecks,
     title: 'Board-style questions with explanations',
-    desc: 'Practice with items built like the real board exam, complete with clear explanations after every answer.',
+    desc: 'Practice with items written like the real board exam, each with an explanation of the answer.',
   },
   {
     icon: Layers,
@@ -62,7 +62,7 @@ const CORE_FEATURES = [
   {
     icon: RotateCcw,
     title: 'Mistakes list to re-drill',
-    desc: 'Every missed question is saved automatically so you can review and re-drill weak topics until they stick.',
+    desc: 'Questions you get wrong go to a mistakes list, so you can come back and re-drill your weak topics.',
   },
   {
     icon: Gamepad2,
