@@ -14,7 +14,7 @@ describe('gamesFor', () => {
     }
   });
 
-  it('excludes accounting-only games and includes coming-soon nursing games for nle', () => {
+  it('excludes accounting-only games and includes the nursing games for nle', () => {
     expect(isAccountingTrack('nle')).toBe(false);
     const nleGames = gamesFor('nle');
     const ids = nleGames.map((g) => g.id);
@@ -23,7 +23,8 @@ describe('gamesFor', () => {
     for (const id of NURSING_ONLY_IDS) {
       const entry = nleGames.find((g) => g.id === id);
       expect(entry).toBeDefined();
-      expect(entry?.comingSoon).toBe(true);
+      // Nursing games are for the NLE track only.
+      expect(entry?.tracks).toEqual(['nle']);
     }
   });
 

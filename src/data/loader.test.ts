@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, it, expect } from 'vitest';
 import { ContentGate, isLoaded, loadSubjects, questionsOf, flashcardsOf } from './content';
 import { getPool, QUESTIONS_BY_SUBJECT } from './questionBank';
+import type { SubjectCode } from '../types';
 
 describe('content loader', () => {
   it('reads nothing until a subject is loaded, then caches it', async () => {
@@ -20,9 +21,11 @@ describe('content loader', () => {
   });
 
   it('loads a subject without files as empty instead of failing', async () => {
-    await loadSubjects(['NP5']);
-    expect(isLoaded(['NP5'])).toBe(true);
-    expect(questionsOf(['NP5'])).toEqual([]);
+    // A code with no data files (cast: every real subject has files now).
+    const none = 'ZZZ' as SubjectCode;
+    await loadSubjects([none]);
+    expect(isLoaded([none])).toBe(true);
+    expect(questionsOf([none])).toEqual([]);
   });
 
   it('shares one download between parallel callers', async () => {
