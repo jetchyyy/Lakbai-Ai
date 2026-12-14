@@ -1,0 +1,95 @@
+import { describe, expect, it } from 'vitest';
+import { ApiError } from '../../../lib/api';
+import { formatWaitlistError, validateWaitlistForm, type WaitlistFormValues } from './waitlistValidation';
+
+const base: WaitlistFormValues = {
+  name: 'Maria Clara Santos',
+  email: 'Maria.Santos@Example.com',
+  school: '',
+  examMonth: '',
+};
+
+describe('validateWaitlistForm', () => {
+  it('accepts required fields only and normalizes name and email', () => {
+    const res = validateWaitlistForm({
+      name: '  Maria Clara Santos  ',
+      email: '  Maria.Santos@Example.com  ',
+      school: '   ',
+      examMonth: '',
+    });
+
+    expect(res).toEqual({
+      ok: true,
+      body: {
+        license: 'nursing',
+        name: 'Maria Clara Santos',
+        email: 'maria.santos@example.com',
+      },
+    });
+  });
+
+  it('includes optional school and examMonth when provided', () => {
+    const res = validateWaitlistForm({
+      ...base,
+      school: '  University of Santo Tomas  ',
+      examMonth: '2027-05',
+    });
+
+    expect(res).toEqual({
+      ok: true,
+      body: {
+        license: 'nursing',
+        name: 'Maria Clara Santos',
+        email: 'maria.santos@example.com',
+        school: 'University of Santo Tomas',
+        examMonth: '2027-05',
+      },
+    });
+  });
+
+  it('rejects empty, too-short, or too-long names', () => {
+    expect(validateWaitlistForm({ ...base, name: '   ' })).toMatchObject({ ok: false, field: 'name' });
+    expect(validateWaitlistForm({ ...base, name: 'A' })).toMatchObject({ ok: false, field: 'name' });
+    expect(validateWaitlistForm({ ...base, name: 'A'.repeat(81) })).toMatchObject({ ok: false, field: 'name' });
+  });
+
+  it('accepts boundary name lengths (2 and 80 characters)', () => {
+    expect(validateWaitlistForm({ ...base, name: 'Jo' }).ok).toBe(true);
+    expect(validateWaitlistForm({ ...base, name: 'A'.repeat(80) }).ok).toBe(true);
+  });
+
+  it('rejects missing or invalid email addresses', () => {
+    expect(validateWaitlistForm({ ...base, email: '' })).toMatchObject({ ok: false, field: 'email' });
+    expect(validateWaitlistForm({ ...base, email: 'not-an-email' })).toMatchObject({ ok: false, field: 'email' });
+    expect(validateWaitlistForm({ ...base, email: 'a@b' })).toMatchObject({ ok: false, field: 'email' });
+    expect(validateWaitlistForm({ ...base, email: `${'a'.repeat(196)}@b.co` })).toMatchObject({ ok: false, field: 'email' });
+  });
+
+  it('rejects school names over 120 characters', () => {
+    expect(validateWaitlistForm({ ...base, school: 'S'.repeat(121) })).toMatchObject({ ok: false, field: 'school' });
+    expect(validateWaitlistForm({ ...base, school: 'S'.repeat(120) }).ok).toBe(true);
+  });
+
+  it('validates optional examMonth against EXAM_MONTH_RE', () => {
+    expect(validateWaitlistForm({ ...base, examMonth: '2026-11' }).ok).toBe(true);
+    expect(validateWaitlistForm({ ...base, examMonth: '2030-01' }).ok).toBe(true);
+
+    expect(validateWaitlistForm({ ...base, examMonth: 'May 2027' })).toMatchObject({ ok: false, field: 'examMonth' });
+    expect(validateWaitlistForm({ ...base, examMonth: '2027-13' })).toMatchObject({ ok: false, field: 'examMonth' });
+    expect(validateWaitlistForm({ ...base, examMonth: '2027-00' })).toMatchObject({ ok: false, field: 'examMonth' });
+    expect(validateWaitlistForm({ ...base, examMonth: '1999-05' })).toMatchObject({ ok: false, field: 'examMonth' });
+  });
+});
+
+describe('formatWaitlistError', () => {
+  it('returns the server message for ApiError responses', () => {
+    expect(formatWaitlistError(new ApiError(400, 'Enter a valid email address.'))).toBe('Enter a valid email address.');
+    expect(formatWaitlistError(new ApiError(429, 'Slow down and try again in a minute.'))).toBe(
+      'Slow down and try again in a minute.',
+    );
+  });
+
+  it('falls back to a clear message on unexpected errors', () => {
+    expect(formatWaitlistError(new TypeError('Failed to fetch'))).toMatch(/connection/i);
+  });
+});
