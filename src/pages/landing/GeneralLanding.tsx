@@ -125,8 +125,8 @@ const AI_FEATURES: { icon: React.ComponentType<{ className?: string }>; title: s
   {
     icon: CalendarClock,
     title: 'Your AI study plan',
-    desc: 'Tell Lakbai AI your exam date and it builds a daily plan around your weakest topics.',
-    soon: true,
+    desc: 'Chat with Ody about your scores and it builds a day-by-day plan around your weakest topics. Included with Pro.',
+    soon: false,
   },
   {
     icon: Brain,

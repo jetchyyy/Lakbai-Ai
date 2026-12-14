@@ -392,3 +392,34 @@ describe('chatWithOdy', () => {
     expect(result.actions).toEqual([]);
   });
 });
+
+describe('plan requests', () => {
+  it('builds the plan in code before the model runs and allows the plan action', async () => {
+    const { chatWithOdy, PLAN_REQUEST_RE } = await import('./odyChat');
+    expect(PLAN_REQUEST_RE.test('Plan my week please')).toBe(true);
+    expect(PLAN_REQUEST_RE.test('Explain the planning function in MAS')).toBe(false);
+    let sent = '';
+    const result = await chatWithOdy({
+      apiKey: 'test-key',
+      userId: '11111111-1111-4111-8111-111111111111',
+      conversationId: '22222222-2222-4222-8222-222222222222',
+      track: 'cpa',
+      message: 'Plan my week please',
+      turns: [],
+      snapshot: { track: 'cpa', examMonth: null, streak: 0, minutes7d: 0, answered: 0, accuracy: null, subjects: [], topics: [], recentQuizzes: [] },
+      quiz: null,
+      manilaDate: '2026-12-16',
+      callModel: async (params) => {
+        sent = JSON.stringify(params.messages);
+        return {
+          id: 'm', type: 'message', role: 'assistant', model: 'x', stop_reason: 'end_turn', stop_sequence: null,
+          usage: { input_tokens: 10, output_tokens: 5 },
+          content: [{ type: 'text', text: JSON.stringify({ on_topic: true, reply: 'Here is your week.', actions: [{ type: 'plan' }] }) }],
+        } as never;
+      },
+    });
+    expect(sent).toContain('study_plan_ready');
+    expect(result.plan?.days).toHaveLength(7);
+    expect(result.actions).toEqual([{ type: 'plan' }]);
+  });
+});

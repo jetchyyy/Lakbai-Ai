@@ -497,7 +497,8 @@ Style:
 Actions & Tools:
 - Propose up to ${ODY_MAX_ACTIONS} actions only from the allowed types: ${ODY_ACTION_TYPES.join(', ')}.
 - Use exact subject codes from the student's track and exact official topic names (call search_topics when unsure of an exact topic name).
-- When the student asks for a study plan or schedule, call make_study_plan and include a {"type": "plan"} action.
+- If <study_plan_ready> is present, a plan was just made for the student: summarize it in a few sentences (focus, what this week looks like) and include a {"type": "plan"} action. Never say you made a plan unless <study_plan_ready> is present or you called make_study_plan.
+- For other plan requests (for example a different number of days), call make_study_plan and include a {"type": "plan"} action.
 
 Reply only with JSON matching the schema: {"on_topic": boolean, "reply": string, "actions": [...]}.`;
 
@@ -602,12 +603,32 @@ export interface OdyChatResult {
   outputTokens: number;
 }
 
+/** Messages asking for a plan or schedule: the plan is made before the model runs (no tool round). */
+export const PLAN_REQUEST_RE = /\b(study\s*plan|plan\s+(my|a|the|for)|schedule|timetable|roadmap)\b/i;
+
 export async function chatWithOdy(opts: OdyChatParams): Promise<OdyChatResult> {
   const callModel = opts.callModel ?? defaultModelCaller(opts.apiKey, opts.gateway);
   const messages = buildMessages(opts.snapshot, opts.quiz, opts.turns, opts.message);
   const date = opts.manilaDate ?? manilaToday();
 
   let latestPlan: StudyPlan | undefined;
+
+  // Common case done in code: build a 7-day plan now, so it always exists when Ody talks
+  // about it and no tool round is spent on it.
+  if (PLAN_REQUEST_RE.test(opts.message)) {
+    const made = runOdyTool('make_study_plan', { days: 7 }, {
+      track: opts.track,
+      snapshot: opts.snapshot,
+      manilaDate: date,
+      onPlan: (p) => {
+        latestPlan = p;
+      },
+    });
+    const last = messages[messages.length - 1];
+    if (!made.isError && Array.isArray(last.content)) {
+      last.content.push({ type: 'text', text: `<study_plan_ready>\n${made.content}\n</study_plan_ready>` });
+    }
+  }
   let inputTokens = 0;
   let outputTokens = 0;
 
