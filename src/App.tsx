@@ -64,6 +64,7 @@ const JournalBuilder = lazy(() => import('./pages/play/JournalBuilder'));
 const TermGuess = lazy(() => import('./pages/play/TermGuess'));
 const SpotTheError = lazy(() => import('./pages/play/SpotTheError'));
 const BirFormPractice = lazy(() => import('./pages/play/BirFormPractice'));
+const DosageDrill = lazy(() => import('./pages/play/DosageDrill'));
 const LiveHub = lazy(() => import('./pages/play/live/LiveHub'));
 const LiveRoom = lazy(() => import('./pages/play/live/LiveRoom'));
 
@@ -78,6 +79,7 @@ import { FullScreenLoader, InlineLoader } from './components/common/Loader';
 import { ContentGate, type ContentKind } from './data/content';
 import { useTrack } from './lib/tracks';
 import { AccountingOnlyGame } from './components/play/AccountingOnlyGame';
+import { NursingOnlyGame } from './components/play/NursingOnlyGame';
 
 /** Waits for the active track's requested content kinds before rendering a content route. */
 export const Needs: React.FC<{ kinds: readonly ContentKind[]; label?: string; children: React.ReactNode }> = ({
@@ -260,6 +262,7 @@ const AppShell: React.FC = () => {
               <Route path="/play/bir-forms/:form" element={<AccountingOnlyGame><BirFormPractice /></AccountingOnlyGame>} />
               <Route path="/play/term-guess" element={<Needs kinds={['glossary']}><TermGuess /></Needs>} />
               <Route path="/play/spot-the-error" element={<AccountingOnlyGame><SpotTheError /></AccountingOnlyGame>} />
+              <Route path="/play/dosage-drill" element={<NursingOnlyGame><DosageDrill /></NursingOnlyGame>} />
               <Route path="/play/live" element={<Needs kinds={['quizzes']}><LiveHub /></Needs>} />
               <Route path="/play/live/:code" element={<Needs kinds={['quizzes']}><LiveRoom /></Needs>} />
               <Route path="/subjects" element={<Needs kinds={['quizzes']}><Subjects /></Needs>} />
