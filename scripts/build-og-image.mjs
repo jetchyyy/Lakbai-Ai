@@ -39,7 +39,7 @@ body{background:${NAVY} url("data:image/svg+xml,${encodeURIComponent(meander)}")
 .brand em{font-style:normal;color:#ff8a3d}
 .brand small{font:500 20px Inter;color:#b7c2cc;margin-top:6px}
 .eyebrow{margin-top:34px;font:700 18px Inter;letter-spacing:.16em;text-transform:uppercase;color:${ORANGE}}
-h1{margin-top:10px;font:800 58px/1.05 Poppins;letter-spacing:-.02em}
+h1{margin-top:10px;font:800 54px/1.05 Poppins;letter-spacing:-.02em}
 h1 em{font-style:normal;color:${ORANGE}}
 .sub{margin-top:22px;font:500 22px/1.4 Inter;color:#b7c2cc;max-width:560px}
 .pill{display:inline-block;margin-top:30px;padding:10px 18px;border-radius:999px;background:${ORANGE};color:${NAVY};font:700 18px Inter}
@@ -52,13 +52,13 @@ h1 em{font-style:normal;color:${ORANGE}}
 </style></head><body>
 <div class="left">
   <div class="brand"><img class="logo" src="${b64('src/assets/brand/lakbai-mark.svg', 'image/svg+xml')}" alt=""><span>Lakbai <em>AI</em></span><small>by ODC</small></div>
-  <p class="eyebrow">Philippine board exam reviewer</p>
-  <h1>Your journey to become a professional, <em>guided.</em></h1>
-  <p class="sub">Board-style questions, flashcards, mock exams and study games, on your phone.</p>
+  <p class="eyebrow">Your AI study partner</p>
+  <h1>Your journey to become a professional, <em>guided by AI.</em></h1>
+  <p class="sub">Practice for Philippine license exams. AI finds your weak spots and tells you what to review next.</p>
   <span class="pill">Free to start · no card</span>
 </div>
 <div class="card"><img src="${b64('src/assets/ody/ody-core-celebrate.svg', 'image/svg+xml')}" alt=""></div>
-<div class="q"><small>Daily challenge</small><p>10 new questions a day</p><div class="ok">✓ Correct · explained</div></div>
+<div class="q"><small>✦ Lakbai AI</small><p>Your weakest topic today. Review it next?</p><div class="ok">✓ Weak spot found</div></div>
 <div class="band"></div>
 </body></html>`;
 

@@ -4,6 +4,12 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  Brain,
+  CalendarClock,
+  MessageCircleQuestion,
+  ShieldCheck,
+  Sparkles,
+  Target,
   Check,
   Compass,
   Flame,
@@ -31,6 +37,7 @@ import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
 import { PartnerInquirySection } from '../../components/plans/PartnerInquirySection';
 
 const NAV = [
+  { href: '#ai', label: 'AI' },
   { href: '#licenses', label: 'Licenses' },
   { href: '#features', label: 'Features' },
   { href: '#pricing', label: 'Pricing' },
@@ -49,7 +56,7 @@ const LIVE = LICENSES.filter((l) => l.status === 'live').length;
 const SOON = LICENSES.length - LIVE;
 const STATS: { value: number; label: string; suffix?: string }[] = [
   { value: LIVE, label: LIVE === 1 ? 'License live' : 'Licenses live', suffix: SOON ? `+${SOON} coming soon` : undefined },
-  { value: SITE_STATS.questions, label: 'Board-style questions' },
+  { value: SITE_STATS.questions, label: 'Practice questions' },
   { value: SITE_STATS.flashcards, label: 'Flashcards' },
   { value: SITE_GAMES.length, label: 'Study games' },
 ];
@@ -63,8 +70,8 @@ const CARD_FOCUS_RING =
 const CORE_FEATURES = [
   {
     icon: ListChecks,
-    title: 'Board-style questions with explanations',
-    desc: 'Practice with items written like the real board exam, each with an explanation of the answer.',
+    title: 'Exam-style questions with explanations',
+    desc: 'Practice with items written like the real exam, each with an explanation of the answer and its source.',
   },
   {
     icon: Layers,
@@ -73,8 +80,8 @@ const CORE_FEATURES = [
   },
   {
     icon: Timer,
-    title: 'Timed mock board exams',
-    desc: 'Simulate exam-day pacing and stamina with full timed practice tests before you sit for the boards.',
+    title: 'Timed mock exams',
+    desc: 'Simulate exam-day pacing and stamina with full timed practice tests before the real thing.',
   },
   {
     icon: RotateCcw,
@@ -93,13 +100,49 @@ const CORE_FEATURES = [
   },
 ] as const;
 
+/**
+ * The AI study partner. `soon: true` shows a "Soon" tag; flip it to false when the feature ships.
+ */
+const AI_FEATURES: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string; soon: boolean }[] = [
+  {
+    icon: ShieldCheck,
+    title: 'Built by AI, checked by the books',
+    desc: 'Every question is drafted with AI, then fact-checked against the textbook, law or manual it cites.',
+    soon: false,
+  },
+  {
+    icon: Target,
+    title: 'Finds your weak spots',
+    desc: 'Lakbai AI tracks your accuracy topic by topic and points you to what needs work next.',
+    soon: false,
+  },
+  {
+    icon: MessageCircleQuestion,
+    title: 'Ask Ody why',
+    desc: 'Stuck on an answer? Ask Ody, your AI study partner, to explain it another way until it clicks.',
+    soon: true,
+  },
+  {
+    icon: CalendarClock,
+    title: 'Your AI study plan',
+    desc: 'Tell Lakbai AI your exam date and it builds a daily plan around your weakest topics.',
+    soon: true,
+  },
+  {
+    icon: Brain,
+    title: 'Mock exams that adapt to you',
+    desc: 'AI-built mock exams that lean on the topics you miss most, so every sitting counts.',
+    soon: true,
+  },
+];
+
 /** General public landing page (/welcome) for Lakbai AI by ODC across all licenses. */
 export const GeneralLanding: React.FC = () => {
   const reduce = useReducedMotion();
   const testimonials = useTestimonials();
   const { plans, offer } = usePublicPlans();
   const features = usePublicFeatures();
-  usePageTitle('Lakbai AI by ODC | Philippine board exam reviewer');
+  usePageTitle('Lakbai AI by ODC | AI-guided reviewer for Philippine license exams');
 
   return (
     <LandingShell nav={NAV} offer={offer}>
@@ -112,7 +155,7 @@ export const GeneralLanding: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.06, ease: EASE_EXPO }}
             className="mb-3 text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-600 dark:text-blue-400"
           >
-            {APP_NAME} by ODC
+            {APP_NAME} by ODC · Your AI study partner
           </motion.p>
           <h1 className="font-display font-bold text-[2.5rem] leading-[1.08] md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
             <WordRise text="Your journey to become a professional," delay={0.14} />{' '}
@@ -122,7 +165,7 @@ export const GeneralLanding: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.45, ease: EASE_EXPO }}
               className="inline-block align-middle -mt-[0.12em] rounded-full bg-slate-900 text-warm-white dark:bg-blue-500 dark:text-slate-900 px-[0.42em] py-[0.08em] text-[0.82em]"
             >
-              guided.
+              guided by AI.
             </motion.span>
           </h1>
           <motion.p
@@ -131,9 +174,10 @@ export const GeneralLanding: React.FC = () => {
             transition={{ duration: 0.7, delay: 0.6, ease: EASE_EXPO }}
             className="mt-5 text-lg md:text-xl text-slate-500 dark:text-slate-300 leading-[1.9]"
           >
-            Answer <HeroChip icon={ListChecks}>board-style questions</HeroChip>, flip <HeroChip icon={Layers}>flashcards</HeroChip>,
-            take <HeroChip icon={Timer}>timed mock boards</HeroChip> and play{' '}
-            <HeroChip icon={Gamepad2}>study games</HeroChip> for Philippine licensure exams. On your phone or laptop.
+            An <HeroChip icon={Sparkles}>AI study partner</HeroChip> that learns how you review, finds your weak spots and
+            tells you what to study next. With <HeroChip icon={ListChecks}>practice questions</HeroChip>,{' '}
+            <HeroChip icon={Layers}>flashcards</HeroChip>, <HeroChip icon={Timer}>mock exams</HeroChip> and{' '}
+            <HeroChip icon={Gamepad2}>study games</HeroChip> for Philippine license exams, on your phone or laptop.
           </motion.p>
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -185,6 +229,62 @@ export const GeneralLanding: React.FC = () => {
             </motion.div>
           ))}
         </dl>
+      </section>
+
+      {/* AI study partner */}
+      <section id="ai" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <div className="relative overflow-hidden rounded-3xl bg-navy text-warm-white px-6 py-10 md:p-12">
+          <MeanderField className="text-white/[0.04]" />
+          <div className="relative">
+            <Reveal className="max-w-2xl">
+              <p className="mb-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-400">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden /> The AI in {APP_NAME}
+              </p>
+              <h2 className="font-display font-bold text-3xl md:text-5xl tracking-tight leading-[1.08]">
+                Meet your AI study partner.
+              </h2>
+              <p className="mt-4 text-base md:text-lg text-mist leading-relaxed">
+                Reviewer books and question dumps don&rsquo;t know you. {APP_NAME} does. It learns where you slip and
+                walks you there, one topic at a time.
+              </p>
+            </Reveal>
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {AI_FEATURES.map(({ icon: Icon, title, desc, soon }, i) => (
+                <Reveal key={title} as="article" delay={stagger(i)} from={{ y: 28, scale: 0.96 }} className="h-full">
+                  <div className="h-full rounded-2xl bg-white/[0.06] ring-1 ring-white/10 p-6">
+                    <div className="flex items-center justify-between gap-3">
+                      <span aria-hidden className="w-11 h-11 rounded-xl bg-blue-500 text-slate-900 flex items-center justify-center">
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      {soon && (
+                        <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-mist">
+                          Soon
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-4 font-display font-semibold text-lg leading-snug">{title}</h3>
+                    <p className="mt-1.5 text-sm text-mist leading-relaxed">{desc}</p>
+                  </div>
+                </Reveal>
+              ))}
+              <Reveal as="article" delay={stagger(AI_FEATURES.length)} from={{ y: 28, scale: 0.96 }} className="h-full">
+                <Link
+                  to="/signup"
+                  className={cn(
+                    'group h-full flex flex-col justify-between rounded-2xl bg-blue-500 text-slate-900 p-6 transition hover:bg-blue-400',
+                    CARD_FOCUS_RING,
+                  )}
+                >
+                  <p className="font-display font-bold text-2xl leading-tight">Study with AI on your side.</p>
+                  <span className="mt-6 inline-flex items-center font-semibold">
+                    Start free
+                    <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+                  </span>
+                </Link>
+              </Reveal>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Licenses */}
@@ -280,8 +380,8 @@ export const GeneralLanding: React.FC = () => {
                   More licenses on the way
                 </h3>
                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                  We are expanding {APP_NAME} to cover more Philippine board exams over time. New tracks will appear
-                  here as they open.
+                  We are bringing {APP_NAME} to more Philippine licenses over time, from professional board exams to
+                  driver&rsquo;s licenses and certifications. New tracks will appear here as they open.
                 </p>
               </div>
               <p className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -364,9 +464,9 @@ export const GeneralLanding: React.FC = () => {
               <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-400 mb-2">Our story</p>
               <h2 className="font-display font-bold text-2xl md:text-4xl tracking-tight">Lakbay means journey.</h2>
               <p className="mt-4 text-base md:text-lg text-mist leading-relaxed">
-                Earning a Philippine professional license is every reviewee&rsquo;s odyssey—built on steady daily
-                practice, not overnight cramming. {APP_NAME} by ODC is here to guide that journey, giving you one
-                focused place to practice, track progress, and walk into exam day prepared.
+                Earning a Philippine license is every reviewee&rsquo;s odyssey, built on steady daily practice, not
+                overnight cramming. {APP_NAME} by ODC pairs that practice with an AI guide that knows where you are
+                and where to go next, so you walk into exam day prepared.
               </p>
             </Reveal>
             <Reveal delay={0.12} from={{ y: 20, scale: 0.94 }} className="hidden md:flex shrink-0">
