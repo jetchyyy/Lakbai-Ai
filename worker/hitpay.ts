@@ -152,7 +152,7 @@ export function createRecurringBilling(
   p: { amountPhp: number; email: string; name?: string | null; planName: string; reference: string; redirectUrl: string; methods: string[] },
 ): Promise<HitpayRecurring> {
   return call(env, 'POST', '/recurring-billing', {
-    name: `CEEPA ${p.planName}`.slice(0, 255),
+    name: `Lakbai AI ${p.planName}`.slice(0, 255),
     customer_email: p.email,
     customer_name: p.name ?? undefined,
     amount: p.amountPhp.toFixed(2),

@@ -16,7 +16,7 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import { CeepaMark } from '../../components/common/CeepaMark';
+import { AppMark } from '../../components/common/AppMark';
 import { GreekKey, MeanderField } from '../../components/common/Greek';
 import { useTheme } from '../../hooks/useTheme';
 import { useSession } from '../../lib/auth';
@@ -51,7 +51,7 @@ const NAV = [
   { to: '/admin/team', label: 'Team & audit log', icon: ScrollText, end: false },
 ];
 
-/** CEEPA admin dashboard. Every request is checked again on the Worker; this only hides the UI. */
+/** Lakbai AI admin dashboard. Every request is checked again on the Worker; this only hides the UI. */
 const AdminApp: React.FC = () => {
   useTheme();
   const { session } = useSession();
@@ -63,9 +63,9 @@ const AdminApp: React.FC = () => {
         <MeanderField className="text-white/[0.04]" />
         <div className="relative flex items-center justify-between gap-3 px-4 lg:px-6 h-16 lg:h-20">
           <div className="flex items-center gap-2.5">
-            <CeepaMark size={32} />
+            <AppMark size={32} />
             <div className="leading-tight">
-              <p className="font-display font-bold">CEEPA Admin</p>
+              <p className="font-display font-bold">Lakbai AI Admin</p>
               <p className="text-[11px] text-mist">Signed in as {session?.role}</p>
             </div>
           </div>

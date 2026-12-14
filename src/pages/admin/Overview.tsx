@@ -41,7 +41,7 @@ const Overview: React.FC = () => {
 
   return (
     <>
-      <PageTitle title="Overview" sub="CEEPA at a glance. Activity counts include only signed-in users." />
+      <PageTitle title="Overview" sub="Lakbai AI at a glance. Activity counts include only signed-in users." />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
         <Stat label="Total users" value={fmt(data.users)} hint={`+${fmt(data.newToday)} today`} />

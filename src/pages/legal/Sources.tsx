@@ -69,10 +69,10 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li><strong>Mistakes can still happen.</strong> AI can be wrong, and a licensed CPA or lawyer has not reviewed every item.</li>
-        <li><strong>Laws and standards change.</strong> If CEEPA and the official text disagree, follow the official text.</li>
+        <li><strong>Laws and standards change.</strong> If Lakbai AI and the official text disagree, follow the official text.</li>
         <li><strong>These are practice questions.</strong> They are not official PRC questions, and we can&rsquo;t promise that similar ones will appear on your exam.</li>
-        <li><strong>CEEPA is independent.</strong> We are not connected with or endorsed by the PRC, the Board of Accountancy or the other exam bodies named here.</li>
-        <li><strong>CEEPA is for studying.</strong> Please don&rsquo;t use it as tax, legal or accounting advice.</li>
+        <li><strong>Lakbai AI is independent.</strong> We are not connected with or endorsed by the PRC, the Board of Accountancy or the other exam bodies named here.</li>
+        <li><strong>Lakbai AI is for studying.</strong> Please don&rsquo;t use it as tax, legal or accounting advice.</li>
       </ul>
     ),
   },
@@ -110,7 +110,7 @@ const Sources: React.FC = () => (
   <LegalPage
     eyebrow="About our content"
     title="Our sources"
-    intro="Where CEEPA's facts come from, how the questions are written, and what to do if you find a mistake."
+    intro="Where Lakbai AI's facts come from, how the questions are written, and what to do if you find a mistake."
     updated={SOURCES_UPDATED}
     cards={[
       { icon: BookMarked, title: 'Based on the official syllabus', text: 'CPALE topics follow Board of Accountancy Resolution No. 30, Series of 2022.' },

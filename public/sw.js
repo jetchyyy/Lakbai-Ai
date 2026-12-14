@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceepa-v10';
+const CACHE_NAME = 'ceepa-v11';
 // Only files that exist in the production build. Hashed JS/CSS in /assets is
 // cached on first use by the fetch handler below.
 const ASSETS = [
@@ -7,7 +7,7 @@ const ASSETS = [
   '/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/brand/ceepa-mark.svg',
+  '/brand/lakbai-mark.svg',
 ];
 
 // Install Event
@@ -85,8 +85,8 @@ self.addEventListener('push', (e) => {
     // unreadable message: still show something, or browsers penalise the site
   }
   e.waitUntil(
-    self.registration.showNotification(n.title || 'CEEPA', {
-      body: n.body || 'Open CEEPA to see what’s new.',
+    self.registration.showNotification(n.title || 'Lakbai AI', {
+      body: n.body || 'Open Lakbai AI to see what’s new.',
       icon: '/icons/icon-192.png',
       tag: n.tag || 'ceepa',
       data: { url: n.url || '/' },

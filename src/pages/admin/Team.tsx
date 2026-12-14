@@ -52,7 +52,7 @@ const Team: React.FC = () => {
     await action.run(async () => {
       const found = await api<{ rows: UserRow[] }>(`/api/admin/users?q=${encodeURIComponent(email.trim())}`);
       const user = found.rows.find((r) => r.email.toLowerCase() === email.trim().toLowerCase());
-      if (!user) throw new Error('No CEEPA account uses that email. They need to sign up first.');
+      if (!user) throw new Error('No Lakbai AI account uses that email. They need to sign up first.');
       await api(`/api/admin/users/${user.id}/role`, { body: { role } });
     }, () => {
       setEmail('');
@@ -96,7 +96,7 @@ const Team: React.FC = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Their CEEPA account email"
+                  placeholder="Their Lakbai AI account email"
                   required
                   className="w-full h-10 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base sm:text-sm"
                 />

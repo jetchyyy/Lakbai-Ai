@@ -371,7 +371,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                     <Gift className="w-5 h-5 shrink-0 text-blue-600 dark:text-blue-400" />
                     <p className="text-sm text-slate-700 dark:text-slate-200">
                       <span className="font-semibold">{inviter}</span> invited you. Answer your first 20 questions and you both get{' '}
-                      <span className="font-semibold">7 days of CEEPA Pro</span>, free.
+                      <span className="font-semibold">7 days of Lakbai AI Pro</span>, free.
                     </p>
                   </div>
                 ) : showRefField || refCode ? (
@@ -434,7 +434,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
             )}
 
             {step === 'agree' && (
-              <Question title="One last thing" sub="Please read and agree to how CEEPA works and how we handle your data.">
+              <Question title="One last thing" sub="Please read and agree to how Lakbai AI works and how we handle your data.">
                 <TermsConsent checked={agreed} onChange={(v) => { setAgreed(v); setError(null); }} />
                 {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400 mb-4">{error}</p>}
                 <Button variant="accent" size="lg" fullWidth onClick={completeProfile} disabled={busy || !agreed}>

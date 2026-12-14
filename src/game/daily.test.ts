@@ -118,13 +118,13 @@ describe('dailyStreak', () => {
 describe('formatShareText', () => {
   it('formats exact per-question squares when results are provided', () => {
     expect(formatShareText('2026-12-09', 4, 5, [true, true, false, true, true])).toBe(
-      'CEEPA Daily Challenge 2026-12-09: 4/5 🟩🟩🟥🟩🟩 — ceepa',
+      'Lakbai AI Daily Challenge 2026-12-09: 4/5 🟩🟩🟥🟩🟩 — Lakbai AI',
     );
   });
 
   it('falls back to score-based squares when per-question results are absent', () => {
     expect(formatShareText('2026-12-09', 3, 5)).toBe(
-      'CEEPA Daily Challenge 2026-12-09: 3/5 🟩🟩🟩🟥🟥 — ceepa',
+      'Lakbai AI Daily Challenge 2026-12-09: 3/5 🟩🟩🟩🟥🟥 — Lakbai AI',
     );
   });
 });

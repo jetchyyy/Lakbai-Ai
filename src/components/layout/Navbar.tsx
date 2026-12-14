@@ -4,7 +4,7 @@ import { requestLeave, useDailyGoal } from '../../lib/dailyGoal';
 import { Link } from 'react-router-dom';
 import { Sun, Moon, Flame, LogOut, Gift } from 'lucide-react';
 import { AnimatedIcon } from '../common/AnimatedIcon';
-import { CeepaMark } from '../common/CeepaMark';
+import { AppMark, AppWordmark } from '../common/AppMark';
 import { APP_NAME } from '../../lib/brand';
 import { useSession, initialsOf } from '../../lib/auth';
 import { useTheme } from '../../hooks/useTheme';
@@ -26,12 +26,12 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
     <header className="sticky top-0 z-40 flex shrink-0 items-center justify-between w-full h-[calc(3.5rem+env(safe-area-inset-top))] md:h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-6 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-colors duration-200">
       {/* Mobile Toggle & Logo */}
       <div className="flex items-center gap-2.5 min-w-0">
-        <span className="md:hidden shrink-0"><CeepaMark size={32} /></span>
+        <span className="md:hidden shrink-0"><AppMark size={32} /></span>
         <span className="font-display font-semibold text-slate-700 dark:text-slate-200 hidden md:inline">
-          {APP_NAME} <span className="font-medium text-slate-400">by ODC</span>
+          <AppWordmark /> <span className="font-medium text-slate-400">by ODC</span>
         </span>
         <span className="font-display font-semibold text-slate-700 dark:text-slate-200 md:hidden whitespace-nowrap max-[359px]:hidden">
-          {APP_NAME}
+          <AppWordmark />
         </span>
       </div>
 

@@ -60,7 +60,7 @@ h1 em{font-style:normal;color:${ORANGE}}
 </style></head><body>
 <div class="left">
   <img class="logo" src="${b64('src/assets/brand/logo-mono-rev.svg', 'image/svg+xml')}" alt="">
-  <p class="eyebrow">CEEPA · Philippine CPALE reviewer</p>
+  <p class="eyebrow">Lakbai AI · Philippine CPALE reviewer</p>
   <h1>Practice for the CPA board, <em>every day.</em></h1>
   <div class="stats">
     <div class="stat"><b>${round(questions)}</b><span>board-style questions</span></div>

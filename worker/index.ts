@@ -1,5 +1,5 @@
 /**
- * CEEPA Worker: serves the app's static files and a small /api in front of Supabase.
+ * Lakbai AI Worker: serves the app's static files and a small /api in front of Supabase.
  *
  * The browser never talks to Supabase. The Supabase keys live here as secrets,
  * and the login session lives in HttpOnly cookies that page scripts cannot read.
@@ -515,7 +515,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
           amountPhp: c.amountPhp,
           email: c.email,
           name: c.name,
-          purpose: `CEEPA ${c.planName}`,
+          purpose: `Lakbai AI ${c.planName}`,
           reference: c.reference ?? `CEEPA-P${c.id}`,
           redirectUrl: `${url.origin}/plans?checkout=${c.id}`,
         });
@@ -685,7 +685,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         .eq('allow_testimonial', true)
         .order('created_at', { ascending: false })
         .limit(6);
-      const items = (data ?? []).map((f) => ({ quote: f.message, rating: f.rating, name: f.display_name || 'CEEPA reviewee', role: f.display_role || 'CPALE reviewee' }));
+      const items = (data ?? []).map((f) => ({ quote: f.message, rating: f.rating, name: f.display_name || 'Lakbai AI reviewee', role: f.display_role || 'CPALE reviewee' }));
       return json({ items }, 200, 'public, max-age=300');
     }
 
@@ -988,7 +988,7 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       const title = str(b.title, PUSH_TITLE_MAX);
       const text = str(b.body, PUSH_BODY_MAX);
       if (!title || !text) throw new HttpError(400, 'Add a title and a message.');
-      if (!isAppPath(b.url)) throw new HttpError(400, 'The page must be in CEEPA and start with /, like /plans.');
+      if (!isAppPath(b.url)) throw new HttpError(400, 'The page must be in Lakbai AI and start with /, like /plans.');
       const { data, error } = await s.svc.rpc('queue_offer_push', { p_title: title, p_body: text, p_url: b.url });
       if (error) throw new HttpError(503, 'Notifications are not set up yet.');
       await audit(s, 'push.send', null, { title, body: text, url: b.url, people: data });
@@ -1659,7 +1659,7 @@ async function sendMail(env: Env, to: string, message: EmailMessage) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}` },
-    body: JSON.stringify({ from: `CEEPA <${env.MAIL_FROM}>`, to: [to], ...message }),
+    body: JSON.stringify({ from: `Lakbai AI <${env.MAIL_FROM}>`, to: [to], ...message }),
   });
   if (!res.ok) {
     console.error('Resend send failed', res.status, await res.text());
@@ -1806,7 +1806,7 @@ async function exportUser(svc: SupabaseClient, id: string) {
   const u = auth.user;
   return {
     exportedAt: new Date().toISOString(),
-    service: 'CEEPA by OdysseyPH IT Solutions',
+    service: 'Lakbai AI by OdysseyPH IT Solutions',
     account: u ? { id: u.id, email: u.email, signInMethod: u.app_metadata?.provider ?? 'email', createdAt: u.created_at, lastSignInAt: u.last_sign_in_at } : null,
     profile: profile.data,
     progress: Object.fromEntries((state.data ?? []).map((r) => [r.key, r.data])),

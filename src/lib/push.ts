@@ -38,7 +38,7 @@ export const isPushOn = (userId: string) => pushSupport() === 'ok' && Notificati
 const registration = () =>
   Promise.race([
     navigator.serviceWorker.ready,
-    new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error('Notifications aren’t ready. Reload CEEPA and try again.')), 8000)),
+    new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error('Notifications aren’t ready. Reload Lakbai AI and try again.')), 8000)),
   ]);
 
 const keyBytes = (key: string) => Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
@@ -53,7 +53,7 @@ async function subscribe(publicKey: string, offers?: boolean): Promise<void> {
 
 /** Asks for permission and turns notifications on. Call from a tap: browsers ignore the request otherwise. */
 export async function enablePush(userId: string, publicKey: string, offers?: boolean): Promise<void> {
-  if ((await Notification.requestPermission()) !== 'granted') throw new Error('Notifications are blocked. Allow them for CEEPA in your browser or phone settings.');
+  if ((await Notification.requestPermission()) !== 'granted') throw new Error('Notifications are blocked. Allow them for Lakbai AI in your browser or phone settings.');
   await subscribe(publicKey, offers);
   saveOwner(userId);
 }

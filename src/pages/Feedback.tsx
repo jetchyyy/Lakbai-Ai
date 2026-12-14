@@ -44,7 +44,7 @@ const Feedback: React.FC = () => {
           <MessageSquareHeart className="w-7 h-7 text-blue-600 dark:text-blue-400" />
           <h1 className="font-display font-extrabold text-2xl text-slate-800 dark:text-slate-100">Send feedback</h1>
         </div>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-8">What helps, what doesn&rsquo;t, what you wish CEEPA had. We read every message.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-8">What helps, what doesn&rsquo;t, what you wish Lakbai AI had. We read every message.</p>
 
         {sent ? (
           <motion.div
@@ -56,7 +56,7 @@ const Feedback: React.FC = () => {
               <Check className="w-6 h-6 text-white" strokeWidth={3} />
             </span>
             <h2 className="font-display font-bold text-xl text-slate-900 dark:text-slate-50">Salamat! Thank you.</h2>
-            <p className="text-slate-500 dark:text-slate-400 mt-2">Your feedback was sent to the CEEPA team.</p>
+            <p className="text-slate-500 dark:text-slate-400 mt-2">Your feedback was sent to the Lakbai AI team.</p>
             <Link to="/" className="inline-block mt-6 font-semibold text-blue-600 dark:text-blue-400 hover:underline">
               Back to Home
             </Link>
@@ -64,7 +64,7 @@ const Feedback: React.FC = () => {
         ) : (
           <form onSubmit={submit} className="space-y-6">
             <fieldset>
-              <legend className="text-sm font-medium text-slate-700 dark:text-slate-200 mb-2">How is CEEPA so far? (optional)</legend>
+              <legend className="text-sm font-medium text-slate-700 dark:text-slate-200 mb-2">How is Lakbai AI so far? (optional)</legend>
               <div className="flex gap-1" role="radiogroup" aria-label="Rating">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
@@ -99,7 +99,7 @@ const Feedback: React.FC = () => {
               <label className="flex items-start gap-3 cursor-pointer">
                 <input type="checkbox" checked={allow} onChange={(e) => setAllow(e.target.checked)} className="mt-1 w-5 h-5 accent-[#FF6F07]" />
                 <span className="text-sm text-slate-700 dark:text-slate-200">
-                  CEEPA may show this on its website as a testimonial. You can withdraw this any time.
+                  Lakbai AI may show this on its website as a testimonial. You can withdraw this any time.
                 </span>
               </label>
               {allow && (

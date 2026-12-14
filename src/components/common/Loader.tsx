@@ -72,7 +72,7 @@ export const FullScreenLoader: React.FC<{ target: number; text: string }> = ({ t
   const pct = Math.round(value * 100);
   return (
     <div className="odc-load">
-      <img className="odc-load-logo" src="/brand/ceepa-mark.svg" alt="CEEPA" width={72} height={72} />
+      <img className="odc-load-logo" src="/brand/lakbai-mark.svg" alt="Lakbai AI" width={72} height={72} />
       <div className="odc-load-meta">
         <div className="odc-bar" role="progressbar" aria-label={text} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <div className="odc-bar-fill" style={{ transform: `scaleX(${value})` }} />

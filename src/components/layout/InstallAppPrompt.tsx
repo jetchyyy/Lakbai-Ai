@@ -12,7 +12,7 @@ interface IosInstallModalProps {
   onClose: () => void;
 }
 
-/** Step-by-step instructions for adding CEEPA to the iOS home screen. */
+/** Step-by-step instructions for adding Lakbai AI to the iOS home screen. */
 export const IosInstallModal: React.FC<IosInstallModalProps> = ({ open, isSafariOnIos, onClose }) => {
   useEffect(() => {
     if (!open) return;
@@ -56,7 +56,7 @@ export const IosInstallModal: React.FC<IosInstallModalProps> = ({ open, isSafari
             <div className="flex items-center gap-3">
               <img
                 src="/icons/icon-192.png"
-                alt="CEEPA app icon"
+                alt="Lakbai AI app icon"
                 width={44}
                 height={44}
                 className="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0"
@@ -66,13 +66,13 @@ export const IosInstallModal: React.FC<IosInstallModalProps> = ({ open, isSafari
                   iPhone &amp; iPad
                 </p>
                 <h2 id="ios-install-title" className="font-display font-extrabold text-xl text-slate-900 dark:text-slate-50">
-                  Install CEEPA as an app
+                  Install Lakbai AI as an app
                 </h2>
               </div>
             </div>
 
             <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Add CEEPA to your home screen for full-screen study and quick offline access.
+              Add Lakbai AI to your home screen for full-screen study and quick offline access.
             </p>
 
             <ol className="mt-5 space-y-3.5 text-sm text-slate-700 dark:text-slate-200">
@@ -109,7 +109,7 @@ export const IosInstallModal: React.FC<IosInstallModalProps> = ({ open, isSafari
                   3
                 </span>
                 <span className="leading-snug">
-                  Tap <span className="font-semibold text-slate-900 dark:text-white">Add</span> in the top-right corner, then open <span className="font-semibold text-slate-900 dark:text-white">CEEPA</span> from your home screen.
+                  Tap <span className="font-semibold text-slate-900 dark:text-white">Add</span> in the top-right corner, then open <span className="font-semibold text-slate-900 dark:text-white">Lakbai AI</span> from your home screen.
                 </span>
               </li>
             </ol>
@@ -170,7 +170,7 @@ export const InstallAppPrompt: React.FC = () => {
       <AnimatePresence>
         {showFloatingBanner && (
           <motion.aside
-            aria-label="Install CEEPA app"
+            aria-label="Install Lakbai AI app"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
@@ -180,7 +180,7 @@ export const InstallAppPrompt: React.FC = () => {
             <div className="flex items-start gap-3">
               <img
                 src="/icons/icon-192.png"
-                alt="CEEPA"
+                alt="Lakbai AI"
                 width={44}
                 height={44}
                 className="w-11 h-11 rounded-xl border border-slate-100 dark:border-slate-800 shrink-0"
@@ -188,7 +188,7 @@ export const InstallAppPrompt: React.FC = () => {
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2">
                   <p className="font-display font-bold text-sm text-slate-900 dark:text-slate-50 leading-snug">
-                    Install CEEPA as an app
+                    Install Lakbai AI as an app
                   </p>
                   <button
                     type="button"

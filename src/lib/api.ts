@@ -1,4 +1,4 @@
-/** Calls the CEEPA Worker's /api. The session travels in HttpOnly cookies, never in JS. */
+/** Calls the Lakbai AI Worker's /api. The session travels in HttpOnly cookies, never in JS. */
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {

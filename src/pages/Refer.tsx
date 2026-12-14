@@ -44,7 +44,7 @@ const Refer: React.FC = () => {
   const link = inviteLink(data.code);
   const s = data.settings;
   const daysLeft = proDaysLeft(data.proUntil);
-  const shareText = `I'm reviewing for the CPALE on CEEPA. Sign up with my link and we both get ${s.refereeDays} days of CEEPA Pro free: ${link}`;
+  const shareText = `I'm reviewing for the CPALE on Lakbai AI. Sign up with my link and we both get ${s.refereeDays} days of Lakbai AI Pro free: ${link}`;
 
   const copy = async (what: 'link' | 'code') => {
     try {
@@ -57,7 +57,7 @@ const Refer: React.FC = () => {
   };
   const share = async () => {
     if (navigator.share) {
-      await navigator.share({ title: 'Review for the CPALE with me on CEEPA', text: shareText, url: link }).catch(() => undefined);
+      await navigator.share({ title: 'Review for the CPALE with me on Lakbai AI', text: shareText, url: link }).catch(() => undefined);
     } else {
       void copy('link');
     }

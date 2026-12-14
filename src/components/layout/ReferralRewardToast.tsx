@@ -30,7 +30,7 @@ const ReferralRewardToast: React.FC = () => {
         >
           <Gift className="w-6 h-6 text-blue-400 shrink-0 mt-0.5" />
           <div className="flex-1 text-sm">
-            <p className="font-bold">You unlocked {days} days of CEEPA Pro!</p>
+            <p className="font-bold">You unlocked {days} days of Lakbai AI Pro!</p>
             <p className="text-slate-300 mt-0.5">Your friend&rsquo;s invite paid off. Invite your own friends to earn more.</p>
             <Link to="/refer" onClick={() => setDays(null)} className="inline-block mt-2 font-semibold text-blue-400 hover:underline">
               Get my invite link

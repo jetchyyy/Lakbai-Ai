@@ -95,7 +95,7 @@ export const PartnerInquirySection: React.FC = () => {
               Schools &amp; Councils
             </div>
             <h2 className="font-display font-extrabold text-2xl text-slate-900 dark:text-slate-50">
-              Bring CEEPA Pro to your batch
+              Bring Lakbai AI Pro to your batch
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               Working with a BSA department, JPIA chapter, student council, or review center? Tell us about your group

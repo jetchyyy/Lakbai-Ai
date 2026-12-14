@@ -39,7 +39,7 @@ export const ReferralPromoCard: React.FC = () => {
             </span>
             <div className="flex-1 min-w-0 pr-6 sm:pr-0">
               <p className="font-display font-bold text-slate-900 dark:text-slate-50">
-                {isPro ? 'Keep your Pro going, free' : 'Get CEEPA Pro free: review with your barkada'}
+                {isPro ? 'Keep your Pro going, free' : 'Get Lakbai AI Pro free: review with your barkada'}
               </p>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
                 Every friend who joins with your link and answers 20 questions gives you both 7 days of Pro. Invite 10 and earn a whole review season.

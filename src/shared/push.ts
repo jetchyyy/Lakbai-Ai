@@ -60,5 +60,5 @@ export function isPushEndpoint(raw: unknown): raw is string {
   }
 }
 
-/** A page in CEEPA, e.g. /plans. Never another site. */
+/** A page in Lakbai AI, e.g. /plans. Never another site. */
 export const isAppPath = (v: unknown): v is string => typeof v === 'string' && /^\/(?![/\\])[\w\-/?=&#%.]{0,200}$/.test(v);

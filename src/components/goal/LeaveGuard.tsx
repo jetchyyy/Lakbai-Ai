@@ -63,7 +63,7 @@ const LeaveModal: React.FC<{ goal: DailyGoal; leaveLabel: string; note?: string;
 /**
  * Asks before leaving while today's question goal isn't met:
  * - log out buttons (via requestLeave)
- * - the phone's back button on Home in the installed app (which would close CEEPA)
+ * - the phone's back button on Home in the installed app (which would close Lakbai AI)
  * - closing or reloading the tab (the browser's own "Leave site?" dialog; its text can't be changed)
  */
 export const LeaveGuard: React.FC = () => {
@@ -120,7 +120,7 @@ export const LeaveGuard: React.FC = () => {
         <LeaveModal key="logout" goal={goal} leaveLabel="Log out anyway" onStay={() => resolveLeave(false)} onLeave={() => resolveLeave(true)} />
       )}
       {backPrompt && !pendingLeave && (
-        <LeaveModal key="back" goal={goal} leaveLabel="Leave anyway" note="Then press back once more to close CEEPA." onStay={stayFromBack} onLeave={leaveFromBack} />
+        <LeaveModal key="back" goal={goal} leaveLabel="Leave anyway" note="Then press back once more to close Lakbai AI." onStay={stayFromBack} onLeave={leaveFromBack} />
       )}
     </AnimatePresence>
   );

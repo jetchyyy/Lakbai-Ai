@@ -14,8 +14,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          CEEPA is a CPA Licensure Examination reviewer operated by <strong>OdysseyPH IT Solutions</strong> (&ldquo;Odyssey&rdquo;,
-          &ldquo;we&rdquo;). We decide how and why your personal data is used in CEEPA, so we are the{' '}
+          Lakbai AI is a CPA Licensure Examination reviewer operated by <strong>OdysseyPH IT Solutions</strong> (&ldquo;Odyssey&rdquo;,
+          &ldquo;we&rdquo;). We decide how and why your personal data is used in Lakbai AI, so we are the{' '}
           <em>personal information controller</em> under Republic Act No. 10173, the Data Privacy Act of 2012.
         </p>
         <p>Our Data Protection Officer can be reached at {mail}.</p>
@@ -116,7 +116,7 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>
-          <strong>Our authorised staff</strong>, only as needed to run CEEPA and help you. Admin access is limited by role, and every admin
+          <strong>Our authorised staff</strong>, only as needed to run Lakbai AI and help you. Admin access is limited by role, and every admin
           action is logged.
         </li>
         <li>
@@ -241,11 +241,11 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Many accountancy students are under 18, and they are welcome to use CEEPA. If you are under 18, please use CEEPA with the
+          Many accountancy students are under 18, and they are welcome to use Lakbai AI. If you are under 18, please use Lakbai AI with the
           consent of a parent or guardian, and read this policy with them. By creating an account, you confirm that they agree.
         </p>
         <p>
-          We collect only what CEEPA needs to work, and we never show a minor&rsquo;s feedback publicly without that permission. A parent
+          We collect only what Lakbai AI needs to work, and we never show a minor&rsquo;s feedback publicly without that permission. A parent
           or guardian can ask to see, correct or delete a minor&rsquo;s data by emailing {mail}. If we learn a minor&rsquo;s data was
           collected without that consent, we will delete it.
         </p>
@@ -293,7 +293,7 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>
-          <strong>Login cookies:</strong> keep you signed in securely. They are required for CEEPA to work.
+          <strong>Login cookies:</strong> keep you signed in securely. They are required for Lakbai AI to work.
         </li>
         <li>
           <strong>On-device storage:</strong> your progress and preferences (such as dark mode) are also saved on your device, so the app
@@ -320,7 +320,7 @@ const PrivacyPolicy: React.FC = () => (
   <LegalPage
     eyebrow="Odyssey Trust Center"
     title="Data Privacy Policy"
-    intro="How your personal data is collected, used, kept and deleted when you review with CEEPA, in line with Republic Act No. 10173, the Data Privacy Act of 2012."
+    intro="How your personal data is collected, used, kept and deleted when you review with Lakbai AI, in line with Republic Act No. 10173, the Data Privacy Act of 2012."
     updated={PRIVACY_UPDATED}
     cards={[
       { icon: ShieldCheck, title: 'Used only to run your review', text: 'Your data powers your progress and goals. We never sell it or use it for ads.' },

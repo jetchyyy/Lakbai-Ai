@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, type LucideIcon } from 'lucide-react';
-import { CeepaMark } from '../common/CeepaMark';
+import { AppMark, AppWordmark } from '../common/AppMark';
 import { GreekKey, MeanderField } from '../common/Greek';
 import { useTheme } from '../../hooks/useTheme';
 import { APP_NAME } from '../../lib/brand';
@@ -31,7 +31,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ eyebrow, title, intro, upd
   useEffect(() => {
     document.title = `${title} | ${APP_NAME} by ODC`;
     return () => {
-      document.title = 'CEEPA by ODC | Philippine CPALE Reviewer';
+      document.title = 'Lakbai AI by ODC | Philippine CPALE Reviewer';
     };
   }, [title]);
 
@@ -43,8 +43,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ eyebrow, title, intro, upd
         <div className="relative max-w-6xl mx-auto px-4 md:px-6">
           <div className="flex items-center justify-between h-20">
             <Link to={back.to} className="flex items-center gap-3">
-              <CeepaMark size={36} />
-              <span className="font-display font-bold">{APP_NAME}</span>
+              <AppMark size={36} />
+              <span className="font-display font-bold"><AppWordmark /></span>
             </Link>
             <Link to={back.to} className="inline-flex items-center gap-2 text-sm font-semibold text-mist hover:text-white">
               <ArrowLeft className="w-4 h-4" />

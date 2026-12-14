@@ -48,7 +48,7 @@ export const DailyRewardsModal: React.FC = () => {
       const r = await claimCheckin();
       if (r.proDays > 0) {
         setProUntil(r.proUntil);
-        setMessage(`Day ${r.day}! You won ${r.proDays} days of CEEPA Pro.`);
+        setMessage(`Day ${r.day}! You won ${r.proDays} days of Lakbai AI Pro.`);
         celebrate('confetti', origin);
       } else if (r.claimed) {
         setMessage(`Day ${r.day} claimed: +${r.coins} coins`);
@@ -100,7 +100,7 @@ export const DailyRewardsModal: React.FC = () => {
               Day {status.day} of {CHECKIN_DAYS}
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Open CEEPA every day. On Day 30 you get <b className="text-slate-700 dark:text-slate-200">30 days of Pro</b> free. Miss a day and you start over at Day 1.
+              Open Lakbai AI every day. On Day 30 you get <b className="text-slate-700 dark:text-slate-200">30 days of Pro</b> free. Miss a day and you start over at Day 1.
             </p>
             {missed && (
               <p className="mt-3 text-sm rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 px-3 py-2">

@@ -18,7 +18,7 @@ import { useIsPro } from '../lib/plan';
 import { playQuery } from '../lib/topics';
 import { type DailyActivity, type SubjectCode, type QuizSession, type UserStats } from '../types';
 
-/** The pass mark used across CEEPA (the CPALE requires 75% average). */
+/** The pass mark used across Lakbai AI (the CPALE requires 75% average). */
 const PASS = 75;
 /** Fewer answers than this in a subject isn't enough to call it strong or weak. */
 const MIN_FOR_INSIGHT = 10;

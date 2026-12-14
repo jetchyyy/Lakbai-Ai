@@ -87,7 +87,7 @@ const ShotCard: React.FC<{ shot: Shot }> = ({ shot }) => {
  * in a seamless loop (two copies, the track moves by one). Pauses on hover / touch.
  */
 export const ShowcaseMarquee: React.FC = () => (
-  <div className="marquee" aria-label="Inside the CEEPA app">
+  <div className="marquee" aria-label="Inside the Lakbai AI app">
     <div className="overflow-hidden py-2">
       <div className="marquee-track flex w-max" style={{ animationDuration: '70s' }}>
         {[0, 1].map((copy) => (

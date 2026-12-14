@@ -15,11 +15,11 @@ const sections: LegalSection[] = [
       <>
         <p>
           These terms are an agreement between you and <strong>OdysseyPH IT Solutions</strong> (&ldquo;Odyssey&rdquo;, &ldquo;we&rdquo;)
-          for the use of CEEPA, our Philippine CPA Licensure Examination reviewer. By creating an account or using CEEPA, you agree to
+          for the use of Lakbai AI, our Philippine CPA Licensure Examination reviewer. By creating an account or using Lakbai AI, you agree to
           them and to our <Link to="/privacy">Data Privacy Policy</Link>.
         </p>
         <p>
-          If you are under 18, you may use CEEPA with the consent of a parent or guardian, who should read these terms with you. By
+          If you are under 18, you may use Lakbai AI with the consent of a parent or guardian, who should read these terms with you. By
           creating an account, you confirm that they agree.
         </p>
       </>
@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          CEEPA has a <strong>Free plan</strong> that stays free, and a paid <strong>Pro plan</strong> that removes the Free plan&rsquo;s
+          Lakbai AI has a <strong>Free plan</strong> that stays free, and a paid <strong>Pro plan</strong> that removes the Free plan&rsquo;s
           limits. The current plans, prices, limits and what Pro includes are shown on the Plans page in the app before you pay.
         </p>
         <ul>
@@ -163,7 +163,7 @@ const sections: LegalSection[] = [
           </li>
           <li>
             Once Pro is active, payments are not refundable for change of mind. This does not limit your rights under the Consumer Act
-            of the Philippines, for example if CEEPA does not work as described.
+            of the Philippines, for example if Lakbai AI does not work as described.
           </li>
           <li>
             Please contact us at {mail} before filing a chargeback or dispute with your bank or wallet so we can help resolve it first.
@@ -213,7 +213,7 @@ const sections: LegalSection[] = [
       <p>
         Schools, student councils, review centers and other organizations can ask us about Pro for their members. Any such arrangement,
         including its price, number of seats and duration, is agreed separately in writing. These terms still apply to each student
-        who uses CEEPA.
+        who uses Lakbai AI.
       </p>
     ),
   },
@@ -223,14 +223,14 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>
-          CEEPA is an independent study aid. It is <strong>not affiliated with or endorsed by</strong> the Professional Regulation
+          Lakbai AI is an independent study aid. It is <strong>not affiliated with or endorsed by</strong> the Professional Regulation
           Commission (PRC) or the Board of Accountancy (BOA).
         </li>
         <li>
           Questions, explanations and notes follow the current CPALE syllabus, laws and standards, but these change. Always check
           official sources such as PRC announcements, the NIRC and BIR issuances, and the PFRS and PSA in force for your exam.
         </li>
-        <li>Using CEEPA does not guarantee that you will pass the CPA Licensure Examination.</li>
+        <li>Using Lakbai AI does not guarantee that you will pass the CPA Licensure Examination.</li>
         <li>Found a mistake? Use &ldquo;Report a problem&rdquo; under the question. We review every report.</li>
       </ul>
     ),
@@ -240,11 +240,11 @@ const sections: LegalSection[] = [
     title: 'Acceptable use',
     body: (
       <>
-        <p>When using CEEPA, you agree not to:</p>
+        <p>When using Lakbai AI, you agree not to:</p>
         <ul>
           <li>Copy, scrape, download in bulk, resell or republish the question bank, flashcards or other content.</li>
           <li>Share your account or use bots or scripts to play games, answer questions or collect XP.</li>
-          <li>Try to break, overload or get around the security of CEEPA, or access other people&rsquo;s data.</li>
+          <li>Try to break, overload or get around the security of Lakbai AI, or access other people&rsquo;s data.</li>
           <li>Send abusive, misleading or unlawful content in feedback or reports, or pretend to be someone else.</li>
         </ul>
         <p>We may suspend or close accounts that break these rules. Where possible, we will tell you why.</p>
@@ -256,7 +256,7 @@ const sections: LegalSection[] = [
     title: 'Feedback and reports',
     body: (
       <p>
-        You can send feedback and question reports at any time. We may use them to improve CEEPA without owing you anything. We show your
+        You can send feedback and question reports at any time. We may use them to improve Lakbai AI without owing you anything. We show your
         feedback publicly as a testimonial only if you tick the box allowing it, using the name you choose, and you can withdraw that
         permission at any time by emailing {mail}.
       </p>
@@ -267,9 +267,9 @@ const sections: LegalSection[] = [
     title: 'Intellectual property',
     body: (
       <p>
-        CEEPA, the Odyssey and ODC names and logos, Ody the mascot, and the questions, explanations, flashcards, games and design are
+        Lakbai AI, the Odyssey and ODC names and logos, Ody the mascot, and the questions, explanations, flashcards, games and design are
         owned by Odyssey or used with permission. Laws, regulations and official standards belong to their respective authorities. We
-        give you a personal, non-transferable right to use CEEPA for your own review. You may not use our content for commercial
+        give you a personal, non-transferable right to use Lakbai AI for your own review. You may not use our content for commercial
         purposes without written permission.
       </p>
     ),
@@ -279,7 +279,7 @@ const sections: LegalSection[] = [
     title: 'Availability and changes',
     body: (
       <p>
-        We work to keep CEEPA available, but it may sometimes be down for maintenance or because of problems outside our control. We may
+        We work to keep Lakbai AI available, but it may sometimes be down for maintenance or because of problems outside our control. We may
         add, change or remove features and content. Your progress is saved on your device and synced to your account, so short outages
         should not lose your work.
       </p>
@@ -290,7 +290,7 @@ const sections: LegalSection[] = [
     title: 'Responsibility and liability',
     body: (
       <p>
-        CEEPA is provided &ldquo;as is&rdquo;. To the extent allowed by Philippine law, Odyssey is not liable for indirect or consequential
+        Lakbai AI is provided &ldquo;as is&rdquo;. To the extent allowed by Philippine law, Odyssey is not liable for indirect or consequential
         losses, including exam results or decisions you make based on the content. Nothing in these terms limits rights you have under
         the Consumer Act of the Philippines (Republic Act No. 7394) or other laws that cannot be waived.
       </p>
@@ -302,7 +302,7 @@ const sections: LegalSection[] = [
     body: (
       <p>
         We may update these terms and will show the new date at the top. Significant changes are announced in the app, and continuing to
-        use CEEPA after that means you accept them. These terms are governed by the laws of the Republic of the Philippines. For
+        use Lakbai AI after that means you accept them. These terms are governed by the laws of the Republic of the Philippines. For
         questions, contact us at {mail}. See also our <Link to="/privacy">Data Privacy Policy</Link>.
       </p>
     ),
@@ -313,7 +313,7 @@ const Terms: React.FC = () => (
   <LegalPage
     eyebrow="Odyssey Agreements"
     title="Terms & Conditions"
-    intro="Please read these terms before using CEEPA, the Philippine CPALE reviewer by OdysseyPH IT Solutions."
+    intro="Please read these terms before using Lakbai AI, the Philippine CPALE reviewer by OdysseyPH IT Solutions."
     updated={TERMS_UPDATED}
     cards={[
       { icon: Gift, title: 'Free plan, always', text: 'Pro is optional, auto-renew is always your choice, and you see the price before you pay.' },

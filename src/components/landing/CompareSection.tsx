@@ -7,7 +7,7 @@ import { fmt } from './tokens';
 import { Reveal } from './motion';
 
 /**
- * CEEPA next to other CPALE reviewer apps.
+ * Lakbai AI next to other CPALE reviewer apps.
  *
  * Every competitor fact comes from that app's own website or App Store page (checked
  * December 2026). Anything not stated there shows "Not listed" rather than a guess.
@@ -22,7 +22,7 @@ interface Column {
 }
 
 const COLUMNS: Column[] = [
-  { name: 'CEEPA', since: 'Web app, any phone', us: true },
+  { name: 'Lakbai AI', since: 'Web app, any phone', us: true },
   { name: 'OneTake PH', since: 'iOS and Android' },
   { name: 'LisensyaLab', since: 'iOS and Android' },
   { name: 'CPALE Reviewer 2026', since: 'iPhone and iPad' },
@@ -35,7 +35,7 @@ interface Prices {
 }
 
 /**
- * Only rows CEEPA wins outright. Competitor 6-month costs are their monthly price x 6
+ * Only rows Lakbai AI wins outright. Competitor 6-month costs are their monthly price x 6
  * (OneTake doesn't state a period, so its lowest listed price is used, which is still
  * above our Season Pass).
  */
@@ -77,11 +77,11 @@ export const CompareSection: React.FC<{ plans: Plan[] | null; flashcards: number
     <>
       <Reveal from={{ y: 24 }}>
         <p className="max-w-2xl -mt-3 mb-8 text-slate-600 dark:text-slate-300">
-          Six months of CEEPA Pro costs less than any other app here, and the free plan doesn't expire. You also get flashcards and games.
+          Six months of Lakbai AI Pro costs less than any other app here, and the free plan doesn't expire. You also get flashcards and games.
         </p>
       </Reveal>
 
-      {/* Phones: one card per row, CEEPA first. */}
+      {/* Phones: one card per row, Lakbai AI first. */}
       <div className="md:hidden space-y-4">
         {data.map((r, i) => (
           <Reveal key={r.label} delay={Math.min(i, 4) * 0.05} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5">
@@ -103,7 +103,7 @@ export const CompareSection: React.FC<{ plans: Plan[] | null; flashcards: number
       {/* Tablets and up: the full table. */}
       <Reveal from={{ y: 32 }} className="hidden md:block rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 overflow-hidden">
         <table className="w-full text-sm table-fixed">
-          <caption className="sr-only">CEEPA compared with other CPALE reviewer apps</caption>
+          <caption className="sr-only">Lakbai AI compared with other CPALE reviewer apps</caption>
           <thead>
             <tr className="border-b border-slate-100 dark:border-slate-800">
               <th scope="col" className="w-[20%] p-4" />
@@ -132,7 +132,7 @@ export const CompareSection: React.FC<{ plans: Plan[] | null; flashcards: number
 
       <p className="mt-4 text-xs text-slate-500 dark:text-slate-400 max-w-3xl">
         Details are from each app's own website or App Store page as of December 2026, and may have changed since. "Not listed" means the
-        app's page doesn't say. OneTake, LisensyaLab and CPALE Reviewer 2026 belong to their owners. CEEPA is not affiliated with or endorsed by any of them.
+        app's page doesn't say. OneTake, LisensyaLab and CPALE Reviewer 2026 belong to their owners. Lakbai AI is not affiliated with or endorsed by any of them.
       </p>
     </>
   );

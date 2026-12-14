@@ -1,11 +1,11 @@
 import React from 'react';
 import { BookOpen, Flame, Gamepad2, Home, Layers, ListChecks, Menu, Timer, TriangleAlert, TrendingUp, Award } from 'lucide-react';
-import { CeepaMark } from '../common/CeepaMark';
+import { AppMark } from '../common/AppMark';
 import { Ody } from '../common/Ody';
 import { CoinIcon } from '../play/CoinIcon';
 
 /**
- * A still of the CEEPA home screen for the landing-page iPhone.
+ * A still of the Lakbai AI home screen for the landing-page iPhone.
  * Laid out at 393 x 852 points; IPhone scales it. Sample data only.
  */
 export const StatusBar: React.FC = () => (
@@ -52,8 +52,8 @@ export const PhoneHome: React.FC = () => (
     {/* App header */}
     <div className="flex items-center justify-between px-5 pb-3 pt-1">
       <span className="flex items-center gap-2.5">
-        <CeepaMark size={34} />
-        <span className="font-display text-[17px] font-bold text-slate-900 dark:text-slate-50">CEEPA</span>
+        <AppMark size={34} />
+        <span className="font-display text-[17px] font-bold text-slate-900 dark:text-slate-50">Lakbai AI</span>
       </span>
       <span className="flex items-center gap-2">
         <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[13px] font-bold text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">

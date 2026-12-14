@@ -1,5 +1,5 @@
 /**
- * Every email CEEPA sends, in the Odyssey brand (colours, Greek key, Ody).
+ * Every email Lakbai AI sends, in the Odyssey brand (colours, Greek key, Ody).
  *
  * Email apps ignore stylesheets, web fonts and SVG, so this uses tables, inline styles
  * and the PNGs in public/email. Those PNGs have their own warm-white or navy background:
@@ -45,7 +45,7 @@ function render(c: Content): EmailMessage {
     : '';
   return {
     subject: c.subject,
-    text: [c.title, c.code, c.intro, `${c.button.label}:\n${c.button.url}`, c.ignore, 'CEEPA by OdysseyPH IT Solutions'].filter(Boolean).join('\n\n'),
+    text: [c.title, c.code, c.intro, `${c.button.label}:\n${c.button.url}`, c.ignore, 'Lakbai AI by OdysseyPH IT Solutions'].filter(Boolean).join('\n\n'),
     html: `<!doctype html>
 <html lang="en">
 <head>
@@ -73,7 +73,7 @@ ${codeBox}
 </td></tr>
 ${c.note ? `<tr><td align="center" style="padding:12px 24px 28px;${FONT};font-size:14px;line-height:20px;color:#5F6A7C">${esc(c.note)}</td></tr>` : ''}
 <tr><td align="center" style="border-top:1px solid #DCE1E8;padding:20px 24px 24px;${FONT};font-size:13px;line-height:20px;color:#5F6A7C">
-${c.ody ? `${MARK}<div style="height:10px;line-height:10px">&nbsp;</div>` : ''}CEEPA by OdysseyPH IT Solutions<br>${esc(c.ignore)}
+${c.ody ? `${MARK}<div style="height:10px;line-height:10px">&nbsp;</div>` : ''}Lakbai AI by OdysseyPH IT Solutions<br>${esc(c.ignore)}
 </td></tr>
 </table>
 </td></tr>
@@ -89,7 +89,7 @@ export const STUDENT_CODE_HASH_RE = /^#student-code=(\d{6})$/;
 /** Emails can't run a copy button, so this one's button opens checkout with the code filled in. */
 export const studentCodeEmail = (code: string, origin: string) =>
   render({
-    subject: `${code} is your CEEPA student code`,
+    subject: `${code} is your Lakbai AI student code`,
     title: 'Your student code.',
     intro: 'Enter it in checkout to get the student price. It works for 15 minutes.',
     code,
@@ -110,30 +110,30 @@ const confirmUrl = (origin: string, t: AuthToken, type: 'email' | 'recovery') =>
 
 export const confirmEmail = (t: AuthToken, origin: string) =>
   render({
-    subject: `${t.code} is your CEEPA confirmation code`,
-    title: 'Welcome to CEEPA.',
-    intro: 'Confirm your email to start reviewing. Tap the button, or enter this code in CEEPA within 1 hour.',
+    subject: `${t.code} is your Lakbai AI confirmation code`,
+    title: 'Welcome to Lakbai AI.',
+    intro: 'Confirm your email to start reviewing. Tap the button, or enter this code in Lakbai AI within 1 hour.',
     code: t.code,
     button: { label: 'Confirm my email', url: confirmUrl(origin, t, 'email') },
-    note: 'Using the CEEPA app? Enter the code there. The button opens your browser.',
+    note: 'Using the Lakbai AI app? Enter the code there. The button opens your browser.',
     ody: true,
     ignore: "Didn't sign up? Ignore this email.",
   });
 
 export const loginEmail = (t: AuthToken, origin: string) =>
   render({
-    subject: `${t.code} is your CEEPA login code`,
+    subject: `${t.code} is your Lakbai AI login code`,
     title: 'Your login code.',
-    intro: 'Enter this code in CEEPA, or tap the button to log in. It works once, for 1 hour.',
+    intro: 'Enter this code in Lakbai AI, or tap the button to log in. It works once, for 1 hour.',
     code: t.code,
-    button: { label: 'Log in to CEEPA', url: confirmUrl(origin, t, 'email') },
-    note: 'Using the CEEPA app? Enter the code there. The button opens your browser.',
+    button: { label: 'Log in to Lakbai AI', url: confirmUrl(origin, t, 'email') },
+    note: 'Using the Lakbai AI app? Enter the code there. The button opens your browser.',
     ignore: "Didn't ask to log in? Ignore this email and don't share the code.",
   });
 
 export const resetPasswordEmail = (t: AuthToken, origin: string) =>
   render({
-    subject: 'Set a new CEEPA password',
+    subject: 'Set a new Lakbai AI password',
     title: 'Set a new password.',
     intro: 'Tap the button to choose a new password. The link works once, for 1 hour.',
     button: { label: 'Set a new password', url: confirmUrl(origin, t, 'recovery') },

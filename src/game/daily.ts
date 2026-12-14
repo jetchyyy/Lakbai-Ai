@@ -64,7 +64,7 @@ export function formatShareText(date: string, score: number, total: number, resu
       ? results
       : Array.from({ length: total }, (_, i) => i < score);
   const squares = strip.map((ok) => (ok ? '🟩' : '🟥')).join('');
-  return `CEEPA Daily Challenge ${date}: ${score}/${total} ${squares} — ceepa`;
+  return `Lakbai AI Daily Challenge ${date}: ${score}/${total} ${squares} — Lakbai AI`;
 }
 
 /** Milliseconds remaining until local midnight (start of the next calendar day). */

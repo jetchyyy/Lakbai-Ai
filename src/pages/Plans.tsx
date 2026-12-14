@@ -401,7 +401,7 @@ const Plans: React.FC = () => {
                 : 'One-time plans never renew. Auto-renew is opt-in only when offered on eligible monthly plans.'}
             </FaqItem>
             <FaqItem question="Can I get Pro free?">
-              Yes. Invite friends to review on CEEPA and earn free Pro days when they join and answer questions.{' '}
+              Yes. Invite friends to review on Lakbai AI and earn free Pro days when they join and answer questions.{' '}
               <Link to="/refer" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
                 Go to Refer &amp; earn
               </Link>

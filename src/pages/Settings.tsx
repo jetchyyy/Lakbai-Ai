@@ -200,12 +200,12 @@ export const Settings: React.FC = () => {
             </h3>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
               <div>
-                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Use CEEPA like a native app</p>
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Use Lakbai AI like a native app</p>
                 <p className="text-[10px] text-slate-400 mt-0.5">
                   {platform === 'ios'
-                    ? 'Add CEEPA to your iPhone or iPad home screen for full-screen, offline-ready review.'
+                    ? 'Add Lakbai AI to your iPhone or iPad home screen for full-screen, offline-ready review.'
                     : canNativeInstall
-                      ? 'Install CEEPA on your device for faster, full-screen access.'
+                      ? 'Install Lakbai AI on your device for faster, full-screen access.'
                       : 'Open your browser menu (⋮) and tap “Install app” or “Add to Home screen”.'}
                 </p>
               </div>
@@ -303,7 +303,7 @@ export const Settings: React.FC = () => {
             Privacy &amp; account
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-5">
-            Get a copy of everything CEEPA stores about you, or delete your account. Questions? Email{' '}
+            Get a copy of everything Lakbai AI stores about you, or delete your account. Questions? Email{' '}
             <a href={`mailto:${DPO_EMAIL}`} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">{DPO_EMAIL}</a>.
           </p>
           <div className="flex flex-wrap gap-3">

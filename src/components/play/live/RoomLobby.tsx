@@ -37,7 +37,7 @@ export const RoomLobby: React.FC<RoomLobbyProps> = ({ conn, view, you }) => {
 
   const share = async () => {
     try {
-      await navigator.share({ title: ROOM_KIND_LABELS[view.kind], text: `Join my ${ROOM_KIND_LABELS[view.kind]} on CEEPA. Code ${view.code}`, url: link });
+      await navigator.share({ title: ROOM_KIND_LABELS[view.kind], text: `Join my ${ROOM_KIND_LABELS[view.kind]} on Lakbai AI. Code ${view.code}`, url: link });
     } catch {
       // share sheet dismissed
     }

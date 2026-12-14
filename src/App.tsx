@@ -163,7 +163,7 @@ const Splash: React.FC = () => {
   const { status } = useSession();
   if (status === 'loading') return <FullScreenLoader target={0.8} text="Checking your account" />;
   if (status === 'syncing') return <FullScreenLoader target={0.95} text="Loading your progress" />;
-  return <FullScreenLoader target={0.9} text="Opening CEEPA" />;
+  return <FullScreenLoader target={0.9} text="Opening Lakbai AI" />;
 };
 
 const AppShell: React.FC = () => {

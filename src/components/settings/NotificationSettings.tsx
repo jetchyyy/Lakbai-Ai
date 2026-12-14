@@ -14,8 +14,8 @@ const CHOICES: { key: keyof PushPrefs; label: string; hint: string }[] = [
 ];
 
 const WHY = {
-  'needs-install': 'On iPhone and iPad, add CEEPA to your Home Screen first, then open it from there to turn on notifications.',
-  blocked: 'Notifications are blocked for CEEPA. Allow them in your browser or phone settings, then reload this page.',
+  'needs-install': 'On iPhone and iPad, add Lakbai AI to your Home Screen first, then open it from there to turn on notifications.',
+  blocked: 'Notifications are blocked for Lakbai AI. Allow them in your browser or phone settings, then reload this page.',
   unsupported: 'This browser can’t show notifications. Try Chrome, or Safari on a recent iPhone.',
 } as const;
 
