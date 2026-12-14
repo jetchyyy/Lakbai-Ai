@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircle, Trash2, ArrowRight, BookOpen, Check, HelpCircle } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
@@ -10,7 +10,8 @@ import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { partitionMistakes, useFreeLimits } from '../lib/plan';
 import { Mistake } from '../types';
-import { findQuestion } from '../data/questionBank';
+import { useSubjectsLoaded } from '../data/content';
+import { findQuestion, subjectOf } from '../data/questionBank';
 import { useTrack } from '../lib/tracks';
 
 
@@ -29,6 +30,11 @@ export const Mistakes: React.FC = () => {
   const partitioned = partitionMistakes(mistakes, isPro);
   const allowedMistakes = partitioned.visible.filter(inTrack);
   const hiddenMistakes = partitioned.hidden.filter(inTrack);
+  const mistakeSubjects = useMemo(
+    () => Array.from(new Set(allowedMistakes.map((m) => subjectOf(m.questionId)))),
+    [allowedMistakes],
+  );
+  useSubjectsLoaded(mistakeSubjects, ['quizzes']);
 
   const getFilteredMistakes = () => {
     if (activeSubject === 'ALL') return allowedMistakes;

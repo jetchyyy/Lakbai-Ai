@@ -11,6 +11,7 @@ import { GameQuestion } from '../../../components/play/GameQuestion';
 import { GameReview } from '../../../components/play/GameReview';
 import { SnlBoard } from '../../../components/play/SnlBoard';
 import { RoomLobby } from '../../../components/play/live/RoomLobby';
+import { useSubjectsLoaded } from '../../../data/content';
 import { findQuestion, subjectOf } from '../../../data/questionBank';
 import { boardById, type SnlPlayer } from '../../../game/snakesLadders';
 import type { ReviewItem } from '../../../game/review';
@@ -18,7 +19,7 @@ import { useGameProgress } from '../../../hooks/useGameProgress';
 import type { RoomConnection } from '../../../hooks/useRoom';
 import { logMistake, recordStudyActivity } from '../../../lib/activity';
 import type { SnlEvent, SnlSeat, SnlView } from '../../../shared/multiplayer';
-import type { Question } from '../../../types';
+import type { Question, SubjectCode } from '../../../types';
 
 export interface SnlRoomProps {
   conn: RoomConnection;
@@ -200,6 +201,12 @@ export const SnlRoom: React.FC<SnlRoomProps> = ({ conn, view, you, onExit }) => 
     [view.seats],
   );
 
+  const roomSubjects = useMemo(() => {
+    const ids = [view.pending?.questionId, ...view.log.map((e) => e.questionId)].filter((id): id is string => Boolean(id));
+    return Array.from(new Set([...view.settings.subjects, ...ids.map((id) => subjectOf(id))])) as SubjectCode[];
+  }, [view.settings.subjects, view.pending?.questionId, view.log]);
+  const questionsReady = useSubjectsLoaded(roomSubjects, ['quizzes']);
+
   const reviewItems: ReviewItem[] = useMemo(() => {
     if (view.phase !== 'ended') return [];
     return view.log.flatMap((e, idx) => {
@@ -217,7 +224,7 @@ export const SnlRoom: React.FC<SnlRoomProps> = ({ conn, view, you, onExit }) => 
         tag: e.kind ? `${who} · ${e.kind}` : who,
       }];
     });
-  }, [view.phase, view.log, nameById]);
+  }, [view.phase, view.log, nameById, questionsReady]);
 
   const lastAnswer = useMemo(() => {
     for (let i = view.log.length - 1; i >= 0; i -= 1) {

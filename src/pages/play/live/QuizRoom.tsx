@@ -10,7 +10,9 @@ import { GameHeader } from '../../../components/play/GameHeader';
 import { GameQuestion } from '../../../components/play/GameQuestion';
 import { GameReview } from '../../../components/play/GameReview';
 import { RoomLobby } from '../../../components/play/live/RoomLobby';
+import { useSubjectsLoaded } from '../../../data/content';
 import { findQuestion, subjectOf } from '../../../data/questionBank';
+import type { SubjectCode } from '../../../types';
 import type { ReviewItem } from '../../../game/review';
 import { useGameProgress } from '../../../hooks/useGameProgress';
 import type { RoomConnection } from '../../../hooks/useRoom';
@@ -276,7 +278,16 @@ export const QuizRoom: React.FC<QuizRoomProps> = ({ conn, view, you, onExit }) =
     onExit();
   }, [conn, onExit]);
 
-  const question = useMemo(() => (view.questionId ? findQuestion(view.questionId) : undefined), [view.questionId]);
+  const roomSubjects = useMemo(() => {
+    const ids = [view.questionId, ...view.rounds.map((r) => r.questionId)].filter((id): id is string => Boolean(id));
+    return Array.from(new Set([...view.settings.subjects, ...ids.map((id) => subjectOf(id))])) as SubjectCode[];
+  }, [view.settings.subjects, view.questionId, view.rounds]);
+  const questionsReady = useSubjectsLoaded(roomSubjects, ['quizzes']);
+
+  const question = useMemo(
+    () => (view.questionId ? findQuestion(view.questionId) : undefined),
+    [view.questionId, questionsReady],
+  );
   const sortedPlayers = useMemo(() => sortPlayers(view.players), [view.players]);
   const answeredLocally = localAnsweredKey === `${view.index}:${view.questionId ?? ''}`;
   const answeredOnServer = view.answered.includes(you);
@@ -324,7 +335,7 @@ export const QuizRoom: React.FC<QuizRoomProps> = ({ conn, view, you, onExit }) =
         tag: q ? `${subjectOf(q.id)} · ${q.topic}` : undefined,
       };
     });
-  }, [view.phase, view.rounds, you]);
+  }, [view.phase, view.rounds, you, questionsReady]);
 
   const secondsLeft = Math.ceil(remainingMs / 1000);
   const lowTime = view.phase === 'question' && remainingMs < 5000;

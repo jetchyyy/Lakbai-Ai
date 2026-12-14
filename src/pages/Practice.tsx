@@ -21,11 +21,6 @@ import { QUESTIONS_BY_SUBJECT, subjectOf } from '../data/questionBank';
 import { recordStudyActivity } from '../lib/activity';
 import { readDailyActivity, remainingFreeQuestions, useFreeLimits } from '../lib/plan';
 
-/** Question pools keyed by the lowercase subject in the URL (?subject=far). */
-const questionsMap: Record<string, Question[]> = Object.fromEntries(
-  Object.entries(QUESTIONS_BY_SUBJECT).map(([code, qs]) => [code.toLowerCase(), qs]),
-);
-
 export const Practice: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -49,7 +44,9 @@ export const Practice: React.FC = () => {
     const sub = searchParams.get('subject') || defaultSubject;
     setSubjectId(sub);
 
-    const subjectPool = questionsMap[sub] || questionsMap[defaultSubject];
+    const code = sub.toUpperCase() as SubjectCode;
+    const fallbackCode = defaultSubject.toUpperCase() as SubjectCode;
+    const subjectPool = QUESTIONS_BY_SUBJECT[code]?.length ? QUESTIONS_BY_SUBJECT[code] : QUESTIONS_BY_SUBJECT[fallbackCode] ?? [];
     const typed = filterByQuestionType(subjectPool, questionType);
     const filtered = topic ? typed.filter((q) => q.topic === topic) : typed;
     const fullPool = filtered.length > 0 ? filtered : subjectPool;
@@ -69,7 +66,7 @@ export const Practice: React.FC = () => {
 
     setPracticeQuestions(shuffled);
     setIsReady(true);
-  }, [searchParams, questionType, topic]);
+  }, [searchParams, questionType, topic, defaultSubject]);
 
   const {
     currentIdx,

@@ -17,9 +17,7 @@ import { dateKey } from '../../game/random';
 import { recordStudyActivity } from '../../lib/activity';
 import { useFreeLimits } from '../../lib/plan';
 import type { Mission } from '../../game/missions';
-import glossaryRaw from '../../data/glossary';
-import flashcardsRaw from '../../data/flashcards';
-import type { Flashcard, GlossaryEntry } from '../../types';
+import { flashcardsOf, glossaryOf, useContentVersion } from '../../data/content';
 
 interface SwipeCard {
   id: string;
@@ -30,16 +28,13 @@ interface SwipeCard {
   topic?: string;
 }
 
-const ALL_CARDS: SwipeCard[] = [
-  ...(glossaryRaw as GlossaryEntry[]).map((g) => ({ id: g.id, subject: g.subjectCode, prompt: g.clue, answer: g.answer, detail: g.meaning, topic: g.topic })),
-  ...(flashcardsRaw as Flashcard[]).map((f) => ({ id: f.id, subject: f.subjectCode, prompt: f.question, answer: f.answer, topic: f.topic })),
-];
 const SESSION_SIZE = 20;
 const storage = () => (typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => undefined } : localStorage);
 
 export const SwipeCards: React.FC = () => {
   const navigate = useNavigate();
-  const { subject, topic, query, scope, matches } = usePlayFilters();
+  const { subject, topic, query, scope } = usePlayFilters();
+  const contentVersion = useContentVersion();
   const { record } = useGameProgress();
   const { isPro, remainingQuestions, dailyLimit } = useFreeLimits();
   const [allowed] = useState(() => isPro || remainingQuestions > 0);
@@ -49,7 +44,14 @@ export const SwipeCards: React.FC = () => {
   const reduceMotion = useReducedMotion();
   const today = dateKey();
 
-  const cards = useMemo(() => byTopic(ALL_CARDS.filter((c) => matches(c.subject)), topic), [subject, topic, scope]);
+  const cards = useMemo(() => {
+    const subjects = subject === 'ALL' ? scope : [subject];
+    const all: SwipeCard[] = [
+      ...glossaryOf(subjects).map((g) => ({ id: g.id, subject: g.subjectCode, prompt: g.clue, answer: g.answer, detail: g.meaning, topic: g.topic })),
+      ...flashcardsOf(subjects).map((f) => ({ id: f.id, subject: f.subjectCode, prompt: f.question, answer: f.answer, topic: f.topic })),
+    ];
+    return byTopic(all, topic);
+  }, [subject, topic, scope, contentVersion]);
   const [srs, setSrs] = useState<SrsState>(() => loadSrs(storage()));
   const [deck] = useState<string[]>(() => dueCardIds(cards.map((c) => c.id), loadSrs(storage()), today).slice(0, SESSION_SIZE));
   const [pos, setPos] = useState(0);

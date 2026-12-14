@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { api } from '../../lib/api';
+import { useSubjectsLoaded } from '../../data/content';
 import { findQuestion } from '../../data/questionBank';
+import { SUBJECT_CODES } from '../../types';
 import { useAdminAction, useAdminData } from './useAdmin';
 import { Badge, Bars, Btn, ErrorNote, Loading, PageTitle, Panel, Tabs, dateTime, fmt, pct, useCanEdit } from './ui';
 
@@ -114,6 +116,7 @@ const Reports: React.FC = () => {
 };
 
 const Content: React.FC = () => {
+  useSubjectsLoaded(SUBJECT_CODES, ['quizzes']);
   const { data, error, loading } = useAdminData<QuestionStats>('/api/admin/questions');
   const [open, setOpen] = useState<string | null>(null);
 

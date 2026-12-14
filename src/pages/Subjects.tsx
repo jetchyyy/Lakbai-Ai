@@ -18,24 +18,10 @@ import { Button } from '../components/common/Button';
 import { FreeQuestionsHint } from '../components/plan/FreeQuestionsHint';
 import subjectsData from '../data/subjects.json';
 import { subjectsOf, useTrack } from '../lib/tracks';
-import farData from '../data/quizzes/far.json';
-import afarData from '../data/quizzes/afar.json';
-import audData from '../data/quizzes/aud.json';
-import taxData from '../data/quizzes/tax.json';
-import rfbtData from '../data/quizzes/rfbt.json';
-import masData from '../data/quizzes/mas.json';
+import { questionsOf } from '../data/content';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { QUESTION_TYPE_LABELS, QuestionTypeFilter, filterByQuestionType } from '../lib/questionCategory';
-import { Subject, QuizSession, Question } from '../types';
-
-const questionsMap: Record<string, Question[]> = {
-  far: farData as Question[],
-  afar: afarData as Question[],
-  aud: audData as Question[],
-  tax: taxData as Question[],
-  rfbt: rfbtData as Question[],
-  mas: masData as Question[],
-};
+import { Subject, SubjectCode, QuizSession } from '../types';
 
 const QUESTION_TYPES: QuestionTypeFilter[] = ['all', 'theory', 'problem'];
 
@@ -249,7 +235,7 @@ export const Subjects: React.FC = () => {
             
             <ul className="space-y-3.5 pl-1">
               {selectedSubject.coverage.map((item, idx) => {
-                const count = filterByQuestionType(questionsMap[selectedSubject.id] ?? [], questionType).filter((q) => q.topic === item).length;
+                const count = filterByQuestionType(questionsOf([selectedSubject.code as SubjectCode]), questionType).filter((q) => q.topic === item).length;
                 const params = new URLSearchParams({ subject: selectedSubject.id, type: questionType, topic: item }).toString();
                 const playParams = new URLSearchParams({ subject: selectedSubject.code, type: questionType, topic: item }).toString();
                 return (
@@ -313,7 +299,7 @@ export const Subjects: React.FC = () => {
               </span>
               <div role="radiogroup" aria-label="Question type" className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
                 {QUESTION_TYPES.map((t) => {
-                  const pool = questionsMap[selectedSubject.id] ?? [];
+                  const pool = questionsOf([selectedSubject.code as SubjectCode]);
                   const count = filterByQuestionType(pool, t).length;
                   const active = questionType === t;
                   return (
@@ -364,7 +350,7 @@ export const Subjects: React.FC = () => {
                 Start Graded Quiz
               </Button>
               <p className="text-[10px] text-slate-400 font-medium text-center">
-                Timed {Math.min(10, filterByQuestionType(questionsMap[selectedSubject.id] ?? [], questionType).length || 10)}-item quiz, score reports, logged stats.
+                Timed {Math.min(10, filterByQuestionType(questionsOf([selectedSubject.code as SubjectCode]), questionType).length || 10)}-item quiz, score reports, logged stats.
               </p>
             </div>
 

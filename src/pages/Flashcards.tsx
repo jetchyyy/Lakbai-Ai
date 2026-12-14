@@ -5,8 +5,8 @@ import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { Flashcard } from '../components/cards/Flashcard';
-import flashcardsData from '../data/flashcards';
-import { Flashcard as FlashcardType, Bookmark } from '../types';
+import { flashcardsOf, useContentVersion } from '../data/content';
+import { Flashcard as FlashcardType, Bookmark, SubjectCode } from '../types';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { shuffleArray } from '../lib/utils';
 import { useTrack } from '../lib/tracks';
@@ -25,6 +25,7 @@ export const Flashcards: React.FC = () => {
   const [bookmarks, setBookmarks] = useLocalStorage<Bookmark[]>('cpa-bookmarks', []);
 
   const track = useTrack();
+  const contentVersion = useContentVersion();
   const subjects = ['ALL', ...track.subjects];
 
   useEffect(() => {
@@ -36,14 +37,14 @@ export const Flashcards: React.FC = () => {
 
     // Filter cards
     const filtered = activeSub === 'ALL'
-      ? flashcardsData.filter(c => (track.subjects as string[]).includes(c.subjectCode))
-      : flashcardsData.filter(c => c.subjectCode === activeSub);
+      ? flashcardsOf(track.subjects)
+      : flashcardsOf([activeSub as SubjectCode]);
     
-    setCards(filtered as FlashcardType[]);
+    setCards(filtered);
     setCurrentIdx(0);
     setKnownCount(0);
     setReviewCount(0);
-  }, [searchParams, track]);
+  }, [searchParams, track, contentVersion]);
 
   const handleSubjectChange = (sub: string) => {
     setSearchParams({ subject: sub.toLowerCase() });

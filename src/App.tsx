@@ -75,8 +75,22 @@ import { AuthProvider } from './components/auth/AuthProvider';
 import { MotionProvider } from './components/common/MotionProvider';
 import { CelebrateHost } from './components/common/CelebrateHost';
 import { FullScreenLoader, InlineLoader } from './components/common/Loader';
-import { ContentGate } from './data/content';
+import { ContentGate, type ContentKind } from './data/content';
 import { useTrack } from './lib/tracks';
+
+/** Waits for the active track's requested content kinds before rendering a content route. */
+export const Needs: React.FC<{ kinds: readonly ContentKind[]; label?: string; children: React.ReactNode }> = ({
+  kinds,
+  label = 'Loading study content',
+  children,
+}) => {
+  const { subjects } = useTrack();
+  return (
+    <ContentGate subjects={subjects} kinds={kinds} fallback={<InlineLoader label={label} />}>
+      {children}
+    </ContentGate>
+  );
+};
 
 export const App: React.FC = () => (
   <MotionProvider>
@@ -177,7 +191,6 @@ const AppShell: React.FC = () => {
   const [streak, setStreak] = useState(0);
   const { offer } = useSession();
   const { pathname } = useLocation();
-  const track = useTrack();
 
   useEffect(() => {
     // Read daily streak on load
@@ -228,36 +241,34 @@ const AppShell: React.FC = () => {
           <main className="flex-1 flex flex-col md:overflow-y-auto md:overscroll-contain md:pb-[env(safe-area-inset-bottom)]">
             {/* Inside the shell, keep the sidebar and top bar while a page loads. */}
             <Suspense fallback={<PageSpinner />}>
-            {/* Baseline: the active license's content loads once (only that license's subjects). */}
-            <ContentGate subjects={track.subjects} kinds={['quizzes']} fallback={<InlineLoader label="Loading your questions" />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/play" element={<Play />} />
               <Route path="/leaderboard" element={<Leaderboard />} />
-              <Route path="/play/run" element={<QuickRun />} />
-              <Route path="/play/swipe" element={<SwipeCards />} />
-              <Route path="/play/match" element={<Match />} />
-              <Route path="/play/lightning" element={<Lightning />} />
-              <Route path="/play/crossword" element={<Crossword />} />
-              <Route path="/play/snakes-ladders" element={<SnakesLadders />} />
-              <Route path="/play/pet" element={<Pet />} />
-              <Route path="/play/boss" element={<BossBattle />} />
-              <Route path="/play/daily" element={<DailyChallenge />} />
+              <Route path="/play/run" element={<Needs kinds={['quizzes']}><QuickRun /></Needs>} />
+              <Route path="/play/swipe" element={<Needs kinds={['glossary', 'flashcards']}><SwipeCards /></Needs>} />
+              <Route path="/play/match" element={<Needs kinds={['glossary']}><Match /></Needs>} />
+              <Route path="/play/lightning" element={<Needs kinds={['lightning']}><Lightning /></Needs>} />
+              <Route path="/play/crossword" element={<Needs kinds={['glossary']}><Crossword /></Needs>} />
+              <Route path="/play/snakes-ladders" element={<Needs kinds={['quizzes']}><SnakesLadders /></Needs>} />
+              <Route path="/play/pet" element={<Needs kinds={['quizzes']}><Pet /></Needs>} />
+              <Route path="/play/boss" element={<Needs kinds={['quizzes']}><BossBattle /></Needs>} />
+              <Route path="/play/daily" element={<Needs kinds={['quizzes']}><DailyChallenge /></Needs>} />
               <Route path="/play/journal" element={<JournalBuilder />} />
               <Route path="/play/bir-forms" element={<BirFormPractice />} />
               <Route path="/play/bir-forms/:form" element={<BirFormPractice />} />
-              <Route path="/play/term-guess" element={<TermGuess />} />
+              <Route path="/play/term-guess" element={<Needs kinds={['glossary']}><TermGuess /></Needs>} />
               <Route path="/play/spot-the-error" element={<SpotTheError />} />
-              <Route path="/play/live" element={<LiveHub />} />
-              <Route path="/play/live/:code" element={<LiveRoom />} />
-              <Route path="/subjects" element={<Subjects />} />
-              <Route path="/quiz" element={<Quiz />} />
-              <Route path="/practice" element={<Practice />} />
-              <Route path="/mock-exam" element={<MockExam />} />
-              <Route path="/flashcards" element={<Flashcards />} />
-              <Route path="/mistakes" element={<Mistakes />} />
+              <Route path="/play/live" element={<Needs kinds={['quizzes']}><LiveHub /></Needs>} />
+              <Route path="/play/live/:code" element={<Needs kinds={['quizzes']}><LiveRoom /></Needs>} />
+              <Route path="/subjects" element={<Needs kinds={['quizzes']}><Subjects /></Needs>} />
+              <Route path="/quiz" element={<Needs kinds={['quizzes']}><Quiz /></Needs>} />
+              <Route path="/practice" element={<Needs kinds={['quizzes']}><Practice /></Needs>} />
+              <Route path="/mock-exam" element={<Needs kinds={['quizzes']}><MockExam /></Needs>} />
+              <Route path="/flashcards" element={<Needs kinds={['flashcards']}><Flashcards /></Needs>} />
+              <Route path="/mistakes" element={<Needs kinds={['quizzes']}><Mistakes /></Needs>} />
               <Route path="/analytics" element={<Analytics />} />
-              <Route path="/resources" element={<Resources />} />
+              <Route path="/resources" element={<Needs kinds={['quizzes', 'flashcards', 'glossary', 'lightning']}><Resources /></Needs>} />
               <Route path="/about-cpa" element={<AboutCPA />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="/feedback" element={<Feedback />} />
@@ -265,7 +276,6 @@ const AppShell: React.FC = () => {
               <Route path="/plans" element={<Plans />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-            </ContentGate>
             </Suspense>
             <Footer />
           </main>

@@ -2,9 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { BookMarked, CheckCircle2, ChevronDown, Gamepad2, GraduationCap, Layers, Lightbulb, PenLine } from 'lucide-react';
 import { Card } from '../common/Card';
-import { GLOSSARY } from '../../data/glossary';
-import { LIGHTNING } from '../../data/lightning';
-import { FLASHCARDS } from '../../data/flashcards';
+import { flashcardsOf, glossaryOf, lightningOf, useContentVersion } from '../../data/content';
 import { QUESTIONS_BY_SUBJECT } from '../../data/questionBank';
 import type { SubjectCode } from '../../types';
 import { parseTopic, topicsFor } from '../../lib/topics';
@@ -35,6 +33,7 @@ export const TopicStudy: React.FC = () => {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const scope = useTrack().subjects;
+  const contentVersion = useContentVersion();
   const subject = parseSubject(params.get('subject'), scope);
   const topics = topicsFor(subject);
   const topic = parseTopic(subject, params.get('topic')) ?? topics[0];
@@ -55,19 +54,18 @@ export const TopicStudy: React.FC = () => {
   };
 
   const data = useMemo(() => {
-    const inTopic = <T extends { subjectCode: string; topic?: string }>(items: T[]) =>
-      items.filter((i) => i.subjectCode === subject && i.topic === topic);
+    const inTopic = <T extends { topic?: string }>(items: T[]) => items.filter((i) => i.topic === topic);
     return {
       // a false statement is studied through its correction, so every fact reads as true
-      facts: inTopic(LIGHTNING).map((l) => ({ id: l.id, text: l.isTrue ? l.statement : l.correction, note: l.isTrue ? l.correction : '' })),
-      terms: inTopic(GLOSSARY).sort((a, b) => a.answer.localeCompare(b.answer)),
-      cards: inTopic(FLASHCARDS),
+      facts: inTopic(lightningOf([subject])).map((l) => ({ id: l.id, text: l.isTrue ? l.statement : l.correction, note: l.isTrue ? l.correction : '' })),
+      terms: inTopic(glossaryOf([subject])).sort((a, b) => a.answer.localeCompare(b.answer)),
+      cards: inTopic(flashcardsOf([subject])),
       // theory first, then problems, so reading builds from concepts to computations
       questions: QUESTIONS_BY_SUBJECT[subject]
         .filter((q) => q.topic === topic)
         .sort((a, b) => (a.category === b.category ? 0 : a.category === 'theory' ? -1 : 1)),
     };
-  }, [subject, topic]);
+  }, [subject, topic, contentVersion]);
 
   const counts: Record<SectionId, number> = { facts: data.facts.length, terms: data.terms.length, cards: data.cards.length, worked: data.questions.length };
   const practiceQuery = new URLSearchParams({ subject: subject.toLowerCase(), type: 'all', topic }).toString();

@@ -22,16 +22,15 @@ import { generateCrossword } from '../../game/crossword';
 import { pickMatchRound } from '../../game/match';
 import { recordStudyActivity } from '../../lib/activity';
 import { readDailyActivity, remainingFreeQuestions, useFreeLimits } from '../../lib/plan';
-import glossaryRaw from '../../data/glossary';
-import type { GlossaryEntry } from '../../types';
+import { glossaryOf, useContentVersion } from '../../data/content';
 
-const GLOSSARY = glossaryRaw as GlossaryEntry[];
 const PAIRS = 6;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export const Match: React.FC = () => {
   const navigate = useNavigate();
-  const { subject, topic, query, scope, matches } = usePlayFilters();
+  const { subject, topic, query, scope } = usePlayFilters();
+  const contentVersion = useContentVersion();
   const { progress, record } = useGameProgress();
   const { coins, spend } = useCoins();
   const { isPro, remainingQuestions, dailyLimit } = useFreeLimits();
@@ -45,7 +44,7 @@ export const Match: React.FC = () => {
   const lastShown = useRef(new Map<string, number>());
   const entries = useMemo(() => {
     const rng = seededRandom(`match:${subject}:${Date.now()}:${round}`);
-    const pool = byTopic(GLOSSARY.filter((g) => matches(g.subjectCode)), topic);
+    const pool = byTopic(glossaryOf(subject === 'ALL' ? scope : [subject]), topic);
     if (pool.length <= PAIRS) return shuffleWith(rng, pool);
     // Today's crossword words are a tiebreaker only: preferring them away used to pin the
     // few remaining terms of a topic into every round.
@@ -56,7 +55,7 @@ export const Match: React.FC = () => {
       ).words.map((w) => w.id),
     );
     return pickMatchRound(pool, PAIRS, rng, lastShown.current, cwIds);
-  }, [subject, topic, round, scope]);
+  }, [subject, topic, round, scope, contentVersion]);
   useEffect(() => {
     entries.forEach((e) => lastShown.current.set(e.id, round));
   }, [entries]);

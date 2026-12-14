@@ -16,10 +16,9 @@ import { usePlayFilters } from '../../hooks/usePlayFilters';
 import { shuffleWith } from '../../game/random';
 import { recordStudyActivity } from '../../lib/activity';
 import { readDailyActivity, remainingFreeQuestions, useFreeLimits } from '../../lib/plan';
-import lightningRaw from '../../data/lightning';
+import { lightningOf, useContentVersion } from '../../data/content';
 import type { LightningItem } from '../../types';
 
-const ITEMS = lightningRaw as LightningItem[];
 const ROUND_MS = 60_000;
 const FEEDBACK_MS = 1500;
 
@@ -27,10 +26,14 @@ type Phase = 'ready' | 'play' | 'done';
 
 export const Lightning: React.FC = () => {
   const navigate = useNavigate();
-  const { subject, topic, query, scope, matches } = usePlayFilters();
+  const { subject, topic, query, scope } = usePlayFilters();
+  const contentVersion = useContentVersion();
   const { progress, record } = useGameProgress();
   const { isPro, remainingQuestions, dailyLimit } = useFreeLimits();
-  const pool = useMemo(() => byTopic(ITEMS.filter((i) => matches(i.subjectCode)), topic), [subject, topic, scope]);
+  const pool = useMemo(
+    () => byTopic(lightningOf(subject === 'ALL' ? scope : [subject]), topic),
+    [subject, topic, scope, contentVersion],
+  );
 
   const [phase, setPhase] = useState<Phase>('ready');
   const [hitLimit, setHitLimit] = useState(false);

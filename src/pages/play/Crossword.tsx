@@ -19,10 +19,7 @@ import { crosswordExitCounts, generateCrossword, type PlacedWord } from '../../g
 import { dateKey } from '../../game/random';
 import { recordStudyActivity } from '../../lib/activity';
 import { readDailyActivity, remainingFreeQuestions, useFreeLimits } from '../../lib/plan';
-import glossaryRaw from '../../data/glossary';
-import type { GlossaryEntry } from '../../types';
-
-const GLOSSARY = glossaryRaw as GlossaryEntry[];
+import { glossaryOf, useContentVersion } from '../../data/content';
 const key = (r: number, c: number) => `${r},${c}`;
 const cellsOf = (w: PlacedWord) =>
   Array.from({ length: w.answer.length }, (_, i) => (w.dir === 'across' ? key(w.row, w.col + i) : key(w.row + i, w.col)));
@@ -44,7 +41,8 @@ function saveLetters(seed: string, letters: Record<string, string>) {
 
 export const Crossword: React.FC = () => {
   const navigate = useNavigate();
-  const { subject, topic, query, scope, matches } = usePlayFilters();
+  const { subject, topic, query, scope } = usePlayFilters();
+  const contentVersion = useContentVersion();
   const { record } = useGameProgress();
   const { coins, spend } = useCoins();
   const { isPro, remainingQuestions, dailyLimit } = useFreeLimits();
@@ -55,9 +53,9 @@ export const Crossword: React.FC = () => {
   useEffect(() => setSeed(`daily:${subject}:${topic ?? 'all'}:${dateKey()}`), [subject, topic]);
 
   const puzzle = useMemo(() => {
-    const entries = byTopic(GLOSSARY.filter((g) => matches(g.subjectCode)), topic).map((g) => ({ id: g.id, answer: g.answer, clue: g.clue }));
+    const entries = byTopic(glossaryOf(subject === 'ALL' ? scope : [subject]), topic).map((g) => ({ id: g.id, answer: g.answer, clue: g.clue }));
     return generateCrossword(entries, seed);
-  }, [subject, topic, seed, scope]);
+  }, [subject, topic, seed, scope, contentVersion]);
 
   const cellWords = useMemo(() => {
     const m = new Map<string, number[]>();
@@ -319,7 +317,7 @@ export const Crossword: React.FC = () => {
                   correct: !hintedWords.has(w.id),
                   yourAnswer: hintedWords.has(w.id) ? `${w.answer} (solved with a hint)` : `${w.answer} (solved on your own)`,
                   correctAnswer: w.answer,
-                  explanation: GLOSSARY.find((g) => g.id === w.id)?.meaning,
+                  explanation: glossaryOf(subject === 'ALL' ? scope : [subject]).find((g) => g.id === w.id)?.meaning,
                 }))}
               />
             </div>

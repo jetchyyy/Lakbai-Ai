@@ -33,10 +33,8 @@ import {
   pickTerms,
   type TermGuessState,
 } from '../../game/termGuess';
-import glossaryRaw from '../../data/glossary';
+import { glossaryOf, useContentVersion } from '../../data/content';
 import type { GlossaryEntry } from '../../types';
-
-const GLOSSARY = glossaryRaw as GlossaryEntry[];
 
 interface CompletedTerm {
   state: TermGuessState<GlossaryEntry>;
@@ -108,6 +106,7 @@ const LedgerMeter: React.FC<{ misses: number }> = ({ misses }) => {
 export const TermGuess: React.FC = () => {
   const navigate = useNavigate();
   const { subject, topic, query, scope } = usePlayFilters();
+  const contentVersion = useContentVersion();
   const { record } = useGameProgress();
   const { coins, spend } = useCoins();
   const { isPro, remainingQuestions, dailyLimit } = useFreeLimits();
@@ -120,11 +119,11 @@ export const TermGuess: React.FC = () => {
     () =>
       eligibleTerms(
         byTopic(
-          GLOSSARY.filter((g) => (subject === 'ALL' ? (scope as string[]).includes(g.subjectCode) : g.subjectCode === subject)),
+          glossaryOf(subject === 'ALL' ? scope : [subject]),
           topic,
         ),
       ),
-    [subject, topic, scope],
+    [subject, topic, scope, contentVersion],
   );
 
   const [roundSeed, setRoundSeed] = useState(() => `${Date.now()}-${Math.random()}`);

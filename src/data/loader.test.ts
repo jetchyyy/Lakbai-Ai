@@ -1,5 +1,7 @@
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, it, expect } from 'vitest';
-import { isLoaded, loadSubjects, questionsOf, flashcardsOf } from './content';
+import { ContentGate, isLoaded, loadSubjects, questionsOf, flashcardsOf } from './content';
 import { getPool, QUESTIONS_BY_SUBJECT } from './questionBank';
 
 describe('content loader', () => {
@@ -26,5 +28,20 @@ describe('content loader', () => {
   it('shares one download between parallel callers', async () => {
     await Promise.all([loadSubjects(['TAX'], ['quizzes']), loadSubjects(['TAX'], ['quizzes'])]);
     expect(questionsOf(['TAX']).length).toBeGreaterThan(0);
+  });
+
+  it('gates children behind ContentGate until the requested kind is loaded', async () => {
+    const gate = (label: string) =>
+      renderToStaticMarkup(
+        React.createElement(ContentGate, {
+          subjects: ['CB'],
+          kinds: ['glossary'],
+          fallback: React.createElement('span', null, 'loading'),
+          children: React.createElement('span', null, label),
+        }),
+      );
+    expect(gate('ready')).toBe('<span>loading</span>');
+    await loadSubjects(['CB'], ['glossary']);
+    expect(gate('ready')).toBe('<span>ready</span>');
   });
 });

@@ -1,28 +1,26 @@
 import { beforeAll, describe, it, expect } from 'vitest';
-import { loadSubjects as loadAllSubjects } from './content';
+import { flashcardsOf, glossaryOf, lightningOf, loadSubjects as loadAllSubjects } from './content';
 import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
 
 beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
-import glossaryRaw from './glossary';
-import lightningRaw from './lightning';
-import { SUBJECT_CODES, type GlossaryEntry, type LightningItem } from '../types';
+import { SUBJECT_CODES } from '../types';
 import liveSubjects from './subjects.json';
 
 /** Subjects whose content has shipped (a subject goes live by being added to subjects.json). */
 const LIVE = (liveSubjects as { code: string }[]).map((s) => s.code);
 
-const glossary = glossaryRaw as GlossaryEntry[];
-const lightning = lightningRaw as LightningItem[];
-
 describe('glossary.json', () => {
   it('has unique, well-formed ids', () => {
+    const glossary = glossaryOf(ALL_SUBJECT_CODES);
     expect(new Set(glossary.map((g) => g.id)).size).toBe(glossary.length);
     for (const g of glossary) expect(g.id).toMatch(new RegExp(`^gl-${g.subjectCode.toLowerCase()}-\\d{3}$`));
   });
   it('has at least 25 entries per subject', () => {
+    const glossary = glossaryOf(ALL_SUBJECT_CODES);
     for (const s of LIVE) expect(glossary.filter((g) => g.subjectCode === s).length).toBeGreaterThanOrEqual(25);
   });
   it('uses single-word answers of 3-10 capital letters, unique within a subject', () => {
+    const glossary = glossaryOf(ALL_SUBJECT_CODES);
     for (const g of glossary) expect(g.answer, g.id).toMatch(/^[A-Z]{3,10}$/);
     for (const s of LIVE) {
       const answers = glossary.filter((g) => g.subjectCode === s).map((g) => g.answer);
@@ -30,6 +28,7 @@ describe('glossary.json', () => {
     }
   });
   it('keeps clues and meanings short, and clues never give away the answer', () => {
+    const glossary = glossaryOf(ALL_SUBJECT_CODES);
     for (const g of glossary) {
       expect(g.clue.length, g.id).toBeLessThanOrEqual(80);
       expect(g.meaning.length, g.id).toBeLessThanOrEqual(90);
@@ -43,6 +42,7 @@ describe('glossary.json', () => {
 
 describe('lightning.json', () => {
   it('has unique, well-formed ids and all fields', () => {
+    const lightning = lightningOf(ALL_SUBJECT_CODES);
     expect(new Set(lightning.map((l) => l.id)).size).toBe(lightning.length);
     for (const l of lightning) {
       expect(l.id).toMatch(new RegExp(`^lt-${l.subjectCode.toLowerCase()}-\\d{3}$`));
@@ -53,6 +53,7 @@ describe('lightning.json', () => {
     }
   });
   it('has at least 25 statements per subject with 35-65% true', () => {
+    const lightning = lightningOf(ALL_SUBJECT_CODES);
     for (const s of LIVE) {
       const items = lightning.filter((l) => l.subjectCode === s);
       expect(items.length, s).toBeGreaterThanOrEqual(25);
@@ -63,12 +64,11 @@ describe('lightning.json', () => {
   });
 });
 
-import { FLASHCARDS } from './flashcards';
-
 describe('flashcards', () => {
   it('has unique ids and complete cards for known subjects', () => {
-    expect(new Set(FLASHCARDS.map((f) => f.id)).size).toBe(FLASHCARDS.length);
-    for (const f of FLASHCARDS) {
+    const flashcards = flashcardsOf(ALL_SUBJECT_CODES);
+    expect(new Set(flashcards.map((f) => f.id)).size).toBe(flashcards.length);
+    for (const f of flashcards) {
       expect(SUBJECT_CODES as string[]).toContain(f.subjectCode);
       expect(f.question.length, f.id).toBeGreaterThan(5);
       expect(f.answer.length, f.id).toBeGreaterThan(2);
@@ -82,18 +82,20 @@ import subjectsRaw from './subjects.json';
 describe('topic tags', () => {
   const coverage = Object.fromEntries((subjectsRaw as { code: string; coverage: string[] }[]).map((s) => [s.code, s.coverage]));
   it('every glossary term and lightning statement has an official topic of its subject', () => {
-    for (const item of [...glossary, ...lightning]) {
+    for (const item of [...glossaryOf(ALL_SUBJECT_CODES), ...lightningOf(ALL_SUBJECT_CODES)]) {
       expect(coverage[item.subjectCode], item.id).toContain(item.topic);
     }
   });
   it('every flashcard topic is an official topic of its subject', () => {
-    for (const f of FLASHCARDS) expect(coverage[f.subjectCode], f.id).toContain(f.topic);
+    for (const f of flashcardsOf(ALL_SUBJECT_CODES)) expect(coverage[f.subjectCode], f.id).toContain(f.topic);
   });
 });
 
 describe('per-topic play', () => {
   const subjects = subjectsRaw as { code: string; coverage: string[] }[];
   it('every syllabus topic has at least 12 glossary terms and 6 lightning statements', () => {
+    const glossary = glossaryOf(ALL_SUBJECT_CODES);
+    const lightning = lightningOf(ALL_SUBJECT_CODES);
     for (const s of subjects) {
       for (const t of s.coverage) {
         expect(glossary.filter((g) => g.subjectCode === s.code && g.topic === t).length, `${s.code} glossary: ${t}`).toBeGreaterThanOrEqual(12);
@@ -109,10 +111,11 @@ import type { SubjectCode } from '../types';
 describe('exam-ready depth', () => {
   const subjects = subjectsRaw as { code: SubjectCode; coverage: string[] }[];
   it('every syllabus topic has at least 15 questions and 12 flashcards', () => {
+    const flashcards = flashcardsOf(ALL_SUBJECT_CODES);
     for (const s of subjects) {
       for (const t of s.coverage) {
         expect(QUESTIONS_BY_SUBJECT[s.code].filter((q) => q.topic === t).length, `${s.code} questions: ${t}`).toBeGreaterThanOrEqual(15);
-        expect(FLASHCARDS.filter((f) => f.subjectCode === s.code && f.topic === t).length, `${s.code} flashcards: ${t}`).toBeGreaterThanOrEqual(12);
+        expect(flashcards.filter((f) => f.subjectCode === s.code && f.topic === t).length, `${s.code} flashcards: ${t}`).toBeGreaterThanOrEqual(12);
       }
     }
   });

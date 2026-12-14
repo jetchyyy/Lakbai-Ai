@@ -2,6 +2,7 @@ import React from 'react';
 import { QUESTION_TYPE_LABELS, type QuestionTypeFilter } from '../../lib/questionCategory';
 import type { PlaySubject } from '../../hooks/usePlayFilters';
 import { topicsFor } from '../../lib/topics';
+import { useSubjectsLoaded } from '../../data/content';
 import { getPool } from '../../data/questionBank';
 import { useTrack } from '../../lib/tracks';
 
@@ -21,6 +22,7 @@ const chip = (active: boolean) =>
 
 export const PlayFilters: React.FC<PlayFiltersProps> = ({ subject, type, topic, onChange }) => {
   const { subjects } = useTrack();
+  const quizzesLoaded = useSubjectsLoaded(subjects, ['quizzes']);
   return (
   <div className="space-y-3">
     {/* A one-subject track (a certification) has nothing to choose between */}
@@ -48,10 +50,10 @@ export const PlayFilters: React.FC<PlayFiltersProps> = ({ subject, type, topic, 
           onChange={(e) => onChange({ topic: e.target.value || null })}
           className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
-          <option value="">Whole subject ({getPool(subject, type).length} questions)</option>
+          <option value="">Whole subject{quizzesLoaded ? ` (${getPool(subject, type).length} questions)` : ''}</option>
           {topicsFor(subject).map((t) => (
             <option key={t} value={t}>
-              {t} ({getPool(subject, type, t).length})
+              {t}{quizzesLoaded ? ` (${getPool(subject, type, t).length})` : ''}
             </option>
           ))}
         </select>
