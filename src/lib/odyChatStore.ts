@@ -1,3 +1,4 @@
+import { STUDY_PLAN_CHANGED_EVENT } from './studyPlanStore';
 import { ODY_CHAT_STORAGE_KEY, STUDY_PLAN_STORAGE_KEY, type OdyTurn, type StudyPlan } from '../shared/odyChat';
 
 export const MAX_ODY_CONVERSATIONS = 5;
@@ -9,7 +10,12 @@ export interface OdyConversation {
 }
 
 function defaultStorage(): Storage | null {
-  return typeof localStorage === 'undefined' ? null : localStorage;
+  // Reading localStorage itself can throw (blocked site data, some private modes).
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage;
+  } catch {
+    return null;
+  }
 }
 
 function makeUuid(): string {
@@ -109,5 +115,12 @@ export function saveStudyPlan(plan: StudyPlan, storage: Storage | null = default
     storage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(plan));
   } catch {
     // storage blocked or full
+    return;
+  }
+  // Refresh the study plan card and page in this tab (see studyPlanStore).
+  try {
+    window.dispatchEvent(new Event(STUDY_PLAN_CHANGED_EVENT));
+  } catch {
+    // no window (tests) or restricted environment
   }
 }
