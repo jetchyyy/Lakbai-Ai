@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Rebuilds public/og-image.png (1200x630 share card) with the live counts from src/data.
- * Run after adding content:  node scripts/build-og-image.mjs
+ * Rebuilds public/og-image.png, the 1200x630 share card for every page and license.
+ * It names no single exam, so it stays true as licenses are added. Run: node scripts/build-og-image.mjs
  * Needs Google Chrome installed (uses its headless screenshot mode, no npm deps).
  */
 import { execFileSync } from 'node:child_process';
@@ -15,16 +15,6 @@ const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/M
 const read = (p) => readFileSync(join(ROOT, p));
 const json = (p) => JSON.parse(read(p).toString());
 const b64 = (p, mime) => `data:${mime};base64,${read(p).toString('base64')}`;
-
-const CPA = ['far', 'afar', 'aud', 'tax', 'rfbt', 'mas'];
-const questions = CPA.reduce((n, s) => n + json(`src/data/quizzes/${s}.json`).length, 0);
-const flashcards = CPA.reduce((n, s) => {
-  const f = `src/data/flashcards/${s}.json`;
-  return n + (existsSync(join(ROOT, f)) ? json(f).length : 0);
-}, 0);
-const fmt = (n) => n.toLocaleString('en-PH');
-// Rounded down so the card stays true as content changes: 2,641 -> "2,600+".
-const round = (n) => `${fmt(Math.floor(n / 100) * 100)}+`;
 
 const font = (file, weight, family) =>
   `@font-face{font-family:${family};font-weight:${weight};src:url(${b64(`src/assets/fonts/${file}`, 'font/woff2')}) format('woff2')}`;
@@ -43,13 +33,15 @@ html,body{width:1200px;height:630px;overflow:hidden}
 body{background:${NAVY} url("data:image/svg+xml,${encodeURIComponent(meander)}");color:${WW};font-family:Inter;position:relative}
 .band{position:absolute;left:0;right:0;bottom:0;height:28px;background:${NAVY} url("data:image/svg+xml,${encodeURIComponent(key)}") repeat-x center;border-top:2px solid ${ORANGE}}
 .left{position:absolute;left:80px;top:72px;width:640px}
-.logo{height:56px;display:block}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{height:56px;width:56px;display:block}
+.brand span{font:700 34px Poppins}
+.brand em{font-style:normal;color:#ff8a3d}
+.brand small{font:500 20px Inter;color:#b7c2cc;margin-top:6px}
 .eyebrow{margin-top:34px;font:700 18px Inter;letter-spacing:.16em;text-transform:uppercase;color:${ORANGE}}
-h1{margin-top:10px;font:800 64px/1.02 Poppins;letter-spacing:-.02em}
+h1{margin-top:10px;font:800 58px/1.05 Poppins;letter-spacing:-.02em}
 h1 em{font-style:normal;color:${ORANGE}}
-.stats{display:flex;gap:28px;margin-top:34px}
-.stat b{display:block;font:800 40px Poppins;color:${WW}}
-.stat span{font:500 17px Inter;color:#b7c2cc}
+.sub{margin-top:22px;font:500 22px/1.4 Inter;color:#b7c2cc;max-width:560px}
 .pill{display:inline-block;margin-top:30px;padding:10px 18px;border-radius:999px;background:${ORANGE};color:${NAVY};font:700 18px Inter}
 .card{position:absolute;right:80px;top:96px;width:330px;height:400px;border-radius:32px;background:${WW};display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .card img{width:300px;margin-bottom:-6px}
@@ -59,18 +51,14 @@ h1 em{font-style:normal;color:${ORANGE}}
 .q .ok{margin-top:10px;padding:8px 10px;border-radius:10px;background:#e7f6ee;color:#11734b;font:700 14px Inter}
 </style></head><body>
 <div class="left">
-  <img class="logo" src="${b64('src/assets/brand/logo-mono-rev.svg', 'image/svg+xml')}" alt="">
-  <p class="eyebrow">Lakbai AI · Philippine CPALE reviewer</p>
-  <h1>Practice for the CPA board, <em>every day.</em></h1>
-  <div class="stats">
-    <div class="stat"><b>${round(questions)}</b><span>board-style questions</span></div>
-    <div class="stat"><b>${round(flashcards)}</b><span>flashcards</span></div>
-    <div class="stat"><b>6</b><span>subjects, 6 games</span></div>
-  </div>
+  <div class="brand"><img class="logo" src="${b64('src/assets/brand/lakbai-mark.svg', 'image/svg+xml')}" alt=""><span>Lakbai <em>AI</em></span><small>by ODC</small></div>
+  <p class="eyebrow">Philippine board exam reviewer</p>
+  <h1>Your journey to become a professional, <em>guided.</em></h1>
+  <p class="sub">Board-style questions, flashcards, mock exams and study games, on your phone.</p>
   <span class="pill">Free to start · no card</span>
 </div>
 <div class="card"><img src="${b64('src/assets/ody/ody-core-celebrate.svg', 'image/svg+xml')}" alt=""></div>
-<div class="q"><small>FAR · PFRS 16</small><p>Lease liability at commencement?</p><div class="ok">✓ Correct · explained</div></div>
+<div class="q"><small>Daily challenge</small><p>10 new questions a day</p><div class="ok">✓ Correct · explained</div></div>
 <div class="band"></div>
 </body></html>`;
 
@@ -79,4 +67,4 @@ const page = join(dir, 'og.html');
 writeFileSync(page, html);
 const out = join(ROOT, 'public/og-image.png');
 execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', `--screenshot=${out}`, `file://${page}`], { stdio: 'ignore' });
-console.log(`og-image.png: ${round(questions)} questions, ${round(flashcards)} flashcards`);
+console.log('og-image.png rebuilt');
