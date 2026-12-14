@@ -97,3 +97,27 @@ export interface ReferralsResponse {
 }
 
 export type ReferralStatus = 'pending' | 'qualified' | 'capped' | 'rejected';
+
+/** GET /api/admin/flags */
+export interface AdminFlag {
+  key: string;
+  enabled: boolean;
+  updatedAt: string;
+}
+
+export interface AdminFlagsResponse {
+  items: AdminFlag[];
+}
+
+/** License & early access slice on GET /api/admin/users/:id */
+export interface AdminUserLicense {
+  track: TrackId | string;
+  earlyAccess: string[];
+  trackChangedAt: string | null;
+}
+
+/** POST /api/admin/users/:id/early-access */
+export interface AdminEarlyAccessBody {
+  nursing: boolean;
+  switchToNursing?: boolean;
+}

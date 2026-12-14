@@ -12,6 +12,7 @@ import {
   ScrollText,
   ShieldCheck,
   TicketPercent,
+  ToggleRight,
   TrendingUp,
   Users,
   Wallet, ListPlus } from 'lucide-react';
@@ -34,6 +35,7 @@ import Content from './Content';
 import FeedbackAdmin from './FeedbackAdmin';
 import Announcements from './Announcements';
 import Notifications from './Notifications';
+import Flags from './Flags';
 import Team from './Team';
 
 const NAV = [
@@ -49,6 +51,7 @@ const NAV = [
   { to: '/admin/feedback', label: 'Feedback', icon: MessageSquareHeart, end: false },
   { to: '/admin/announcements', label: 'Announcements', icon: Megaphone, end: false },
   { to: '/admin/notifications', label: 'Notifications', icon: BellRing, end: false },
+  { to: '/admin/flags', label: 'Feature flags', icon: ToggleRight, end: false },
   { to: '/admin/team', label: 'Team & audit log', icon: ScrollText, end: false },
 ];
 
@@ -121,6 +124,7 @@ const AdminApp: React.FC = () => {
             <Route path="feedback" element={<FeedbackAdmin />} />
             <Route path="announcements" element={<Announcements />} />
             <Route path="notifications" element={<Notifications />} />
+            <Route path="flags" element={<Flags />} />
             <Route path="team" element={<Team />} />
           </Routes>
         </div>

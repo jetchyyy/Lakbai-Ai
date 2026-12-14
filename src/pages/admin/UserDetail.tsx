@@ -5,6 +5,8 @@ import { api } from '../../lib/api';
 import { useSession } from '../../lib/auth';
 import { proDaysLeft } from '../../lib/referral';
 import { extendProUntil, PRO_MAX_DAYS } from '../../shared/billing';
+import { TRACK_SWITCH_DAYS, type AdminEarlyAccessBody, type AdminUserLicense } from '../../shared/sync-keys';
+import { cn } from '../../lib/utils';
 import { rankForXp } from '../../game/xp';
 import { BADGES } from '../../game/badges';
 import { useAdminAction, useAdminData } from './useAdmin';
@@ -32,6 +34,25 @@ interface Detail {
   activity: { date: string; minutes: number; questionsSolved: number }[] | null;
   reports: number;
   feedback: number;
+  license: AdminUserLicense | null;
+}
+
+const TRACK_LABEL: Record<string, string> = {
+  cpa: 'CPA Licensure Exam',
+  ctt: 'Certified Tax Technician',
+  ctb: 'Certified Tax Bookkeeper',
+  cb: 'Certified Bookkeeper',
+  cat: 'Certified Accounting Technician',
+  nle: 'Nursing Licensure Exam',
+};
+
+function nextSwitchLabel(trackChangedAt: string | null | undefined, isStaff: boolean): string {
+  if (isStaff) return 'Anytime (staff exempt)';
+  if (!trackChangedAt) return 'Anytime';
+  const nextMs = Date.parse(trackChangedAt) + TRACK_SWITCH_DAYS * 86_400_000;
+  if (Number.isNaN(nextMs)) return '–';
+  if (nextMs <= Date.now()) return 'Anytime (cooldown ended)';
+  return date(new Date(nextMs).toISOString());
 }
 
 const UserDetail: React.FC = () => {
@@ -46,12 +67,18 @@ const UserDetail: React.FC = () => {
   const [proDays, setProDays] = useState('30');
   const [proNote, setProNote] = useState('');
   const [revokeOpen, setRevokeOpen] = useState(false);
+  const [switchToNursing, setSwitchToNursing] = useState(false);
+  const [removeAccessOpen, setRemoveAccessOpen] = useState(false);
 
   if (loading && !data) return <Loading />;
   if (error) return <ErrorNote error={error} />;
   if (!data) return null;
 
   const p = data.profile;
+  const lic = data.license;
+  const hasNursingAccess = Boolean(lic?.earlyAccess?.includes('nursing'));
+  const isOnNursing = lic?.track === 'nle';
+  const isStaff = p?.role === 'admin' || p?.role === 'viewer';
   const self = id === session?.userId;
   const daysLeft = proDaysLeft(p?.pro_until);
   const parsedDays = Number(proDays.trim());
@@ -92,6 +119,36 @@ const UserDetail: React.FC = () => {
         reload();
       },
     );
+  };
+
+  const setNursingAccess = (body: AdminEarlyAccessBody, msg: string) => {
+    action.run(
+      () => api(`/api/admin/users/${id}/early-access`, { body }),
+      () => {
+        setRemoveAccessOpen(false);
+        setSwitchToNursing(false);
+        setNotice(msg);
+        reload();
+      },
+    );
+  };
+
+  const handleNursingToggle = () => {
+    if (!canEdit || action.busy) return;
+    if (!hasNursingAccess) {
+      setNursingAccess(
+        { nursing: true, ...(switchToNursing ? { switchToNursing: true } : {}) },
+        switchToNursing
+          ? `Granted Nursing early access and switched ${p?.first_name || data.user.email} to Nursing.`
+          : `Granted Nursing early access to ${p?.first_name || data.user.email}.`,
+      );
+      return;
+    }
+    if (isOnNursing) {
+      setRemoveAccessOpen(true);
+      return;
+    }
+    setNursingAccess({ nursing: false }, `Removed Nursing early access from ${p?.first_name || data.user.email}.`);
   };
 
   return (
@@ -260,6 +317,68 @@ const UserDetail: React.FC = () => {
         )}
       </Panel>
 
+      <Panel
+        title="License & early access"
+        className="mb-6"
+        right={hasNursingAccess ? <Badge tone="green">Nursing early access</Badge> : undefined}
+      >
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
+          <dt className="text-slate-500">Current license</dt>
+          <dd className="font-medium text-slate-900 dark:text-slate-50">
+            {lic ? (TRACK_LABEL[lic.track] ?? lic.track) : '–'}
+          </dd>
+          <dt className="text-slate-500">Last license change</dt>
+          <dd>{lic?.trackChangedAt ? date(lic.trackChangedAt) : 'Never'}</dd>
+          <dt className="text-slate-500">Next self-switch</dt>
+          <dd>{nextSwitchLabel(lic?.trackChangedAt, isStaff)}</dd>
+        </dl>
+
+        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-slate-900 dark:text-slate-50">Early access to Nursing</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {hasNursingAccess && isOnNursing
+                  ? 'Turning access off will also move this user back to CPA Licensure Exam.'
+                  : 'Lets this user pick Nursing (NLE) while the global feature flag is off.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hasNursingAccess}
+              aria-label="Early access to Nursing"
+              disabled={!canEdit || action.busy}
+              onClick={handleNursingToggle}
+              className={cn(
+                'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
+                hasNursingAccess ? 'bg-blue-500' : 'bg-slate-300 dark:bg-slate-700',
+              )}
+            >
+              <span
+                className={cn(
+                  'inline-block h-4.5 w-4.5 rounded-full bg-white shadow transition-transform',
+                  hasNursingAccess ? 'translate-x-5.5' : 'translate-x-1',
+                )}
+              />
+            </button>
+          </div>
+
+          {!hasNursingAccess && (
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200 select-none">
+              <input
+                type="checkbox"
+                checked={switchToNursing}
+                disabled={!canEdit || action.busy}
+                onChange={(e) => setSwitchToNursing(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-blue-500 disabled:opacity-50"
+              />
+              <span>Also switch them to Nursing now</span>
+            </label>
+          )}
+        </div>
+      </Panel>
+
       <Panel title="Actions">
         <div className="flex flex-wrap gap-2">
           {canEdit && <a
@@ -345,6 +464,30 @@ const UserDetail: React.FC = () => {
           </Btn>
           <Btn tone="danger" disabled={action.busy} onClick={revokePro}>
             Revoke Pro
+          </Btn>
+        </div>
+      </Dialog>
+
+      <Dialog open={removeAccessOpen} title="Remove Nursing early access?" onClose={() => setRemoveAccessOpen(false)} busy={action.busy}>
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          <strong>{p?.first_name || data.user.email}</strong> is currently on <strong>Nursing Licensure Exam</strong>. Turning early access off will also move them back to{' '}
+          <strong>CPA Licensure Exam</strong>.
+        </p>
+        <div className="flex justify-end gap-2 mt-5">
+          <Btn disabled={action.busy} onClick={() => setRemoveAccessOpen(false)}>
+            Cancel
+          </Btn>
+          <Btn
+            tone="danger"
+            disabled={action.busy}
+            onClick={() =>
+              setNursingAccess(
+                { nursing: false },
+                `Removed Nursing early access from ${p?.first_name || data.user.email} and moved them back to CPA.`,
+              )
+            }
+          >
+            Remove access
           </Btn>
         </div>
       </Dialog>
