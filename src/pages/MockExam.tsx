@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useCalculatorFor } from '../components/calculator/calcStore';
 import { allowUnload } from '../lib/dailyGoal';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Clock, AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, CheckCircle2, Bookmark } from 'lucide-react';
+import { Clock, AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, CheckCircle2, Bookmark, Check } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
@@ -11,7 +11,8 @@ import { ScoreModal } from '../components/quiz/ScoreModal';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useQuiz } from '../hooks/useQuiz';
 import { useFreeLimits } from '../lib/plan';
-import { buildMockPaper, buildSituationPaper, type SituationItem } from '../lib/mockExam';
+import { buildCasePaper, buildMockPaper, buildSituationPaper, type MixedItem } from '../lib/mockExam';
+import { OPTION_LETTERS, isPicked, isSata } from '../lib/sata';
 import { Question, SubjectCode } from '../types';
 import subjectsData from '../data/subjects.json';
 
@@ -100,7 +101,7 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
 
 const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
   const navigate = useNavigate();
-  const [examQuestions, setExamQuestions] = useState<(Question & Partial<SituationItem>)[]>([]);
+  const [examQuestions, setExamQuestions] = useState<MixedItem[]>([]);
   const [isReady, setIsReady] = useState(false);
   const [isConfirmingSubmit, setIsConfirmingSubmit] = useState(false);
   const track = useTrack();
@@ -111,11 +112,14 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
     // Board style (CPA): one subject's paper. Otherwise the track's whole pool (certifications: their exam length).
     // Situational boards (NLE): 20 situations x 5 items, when the paper has enough situations.
     const situations = subject && mock.situations ? situationsOf([subject]) : [];
+    // Mixed paper (NCLEX-RN): case studies spread among standalone items from every subject, SATA included.
     const paper = subject && mock.situations && situations.length >= mock.situations
       ? buildSituationPaper(situations, mock.situations)
       : subject
-        ? buildMockPaper(getPool(subject, 'all'), mock.papers?.[subject] ?? mock.items)
-        : buildMockPaper(getPool('ALL', 'all', null, track.subjects), mock.items);
+        ? buildMockPaper(getPool(subject, 'all', null, undefined, true), mock.papers?.[subject] ?? mock.items)
+        : mock.caseStudies
+          ? buildCasePaper(situationsOf(track.subjects), getPool('ALL', 'all', null, track.subjects, true), Number(mock.items), mock.caseStudies)
+          : buildMockPaper(getPool('ALL', 'all', null, track.subjects, true), mock.items);
     setExamQuestions(paper);
     setIsReady(true);
   }, [track, mock.items, mock.papers, subject]);
@@ -176,7 +180,6 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
     finishQuiz();
   };
 
-  const letters: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
   const unansweredCount = totalQuestions - Object.keys(selectedAnswers).length;
 
   return (
@@ -238,7 +241,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
             {currentQuestion.situation && (
               <Card className="p-5 md:p-6 border-l-4 border-l-blue-600">
                 <p className="text-[10px] font-extrabold tracking-wider text-blue-600 dark:text-blue-400 uppercase mb-2">
-                  Situation {situationNo} &bull; Items {situationItems[0]}&ndash;{situationItems[situationItems.length - 1]}
+                  {mock.caseStudies ? 'Case study' : 'Situation'} {situationNo} &bull; Items {situationItems[0]}&ndash;{situationItems[situationItems.length - 1]}
                 </p>
                 <p className="text-sm md:text-[15px] italic leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
                   {currentQuestion.situation}
@@ -264,28 +267,38 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
                 {currentQuestion.question}
               </p>
 
+              {isSata(currentQuestion) && (
+                <p className="-mt-3 mb-4 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Select all that apply</p>
+              )}
+
               {/* Option list */}
               <div className="grid grid-cols-1 gap-3">
-                {currentQuestion.options.map((option, idx) => (
+                {currentQuestion.options.map((option, idx) => {
+                  const picked = isPicked(currentQuestion, selectedAnswers[currentIdx], idx);
+                  const multi = isSata(currentQuestion);
+                  return (
                   <button
                     key={idx}
+                    role={multi ? 'checkbox' : undefined}
+                    aria-checked={multi ? picked : undefined}
                     onClick={() => selectAnswer(currentIdx, idx)}
                     className={`w-full text-left flex items-start gap-4 p-4 rounded-xl border font-sans text-sm font-medium transition-all ${
-                      selectedAnswers[currentIdx] === idx
+                      picked
                         ? 'border-blue-600 bg-blue-50/20 text-blue-800 dark:border-blue-500 dark:bg-blue-950/10 dark:text-blue-300'
                         : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/40'
                     }`}
                   >
-                    <span className={`flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold shrink-0 border ${
-                      selectedAnswers[currentIdx] === idx
+                    <span className={`flex items-center justify-center w-7 h-7 ${multi ? 'rounded-md' : 'rounded-lg'} text-xs font-bold shrink-0 border ${
+                      picked
                         ? 'bg-blue-600 border-blue-600 text-white'
                         : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
                     }`}>
-                      {letters[idx]}
+                      {multi && picked ? <Check className="w-4 h-4" /> : OPTION_LETTERS[idx]}
                     </span>
                     <span className="pt-0.5 leading-relaxed">{option}</span>
                   </button>
-                ))}
+                  );
+                })}
               </div>
             </Card>
 
@@ -331,7 +344,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
                     <button
                       key={idx}
                       onClick={() => setCurrentIdx(idx)}
-                      title={q.situationNo ? `Situation ${q.situationNo}` : undefined}
+                      title={q.situationNo ? `${mock.caseStudies ? 'Case study' : 'Situation'} ${q.situationNo}` : undefined}
                       className={`h-8 rounded-lg ${inCurrentSituation && !isCurrent ? 'ring-1 ring-blue-300 dark:ring-blue-800' : ''} flex items-center justify-center text-xs font-bold border transition-all ${
                         isCurrent
                           ? 'border-blue-600 bg-blue-600 text-white shadow-sm'

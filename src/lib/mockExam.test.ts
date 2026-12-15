@@ -3,10 +3,10 @@ import { loadSubjects as loadAllSubjects } from '../data/content';
 import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
 
 beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
-import { buildMockPaper, buildSituationPaper } from './mockExam';
-import type { Situation } from '../types';
+import { buildCasePaper, buildMockPaper, buildSituationPaper } from './mockExam';
+import type { Question, Situation } from '../types';
 import { getPool } from '../data/questionBank';
-import { trackOf } from './tracks';
+import { ALL_TRACKS, trackOf } from './tracks';
 
 describe('board-style mock papers', () => {
   const cpa = trackOf('cpa');
@@ -75,5 +75,86 @@ describe('situational mock papers (NLE)', () => {
       expect(block.map((q) => q.id.slice(-1))).toEqual(['1', '2', '3', '4', '5']);
     }
     for (const q of paper) expect(q.options[q.answer]).toBe(['w', 'x', 'y', 'z'][Number(q.id.slice(-1)) % 4]);
+  });
+});
+
+describe('mixed case-study mock paper (NCLEX-RN)', () => {
+  const nclex = ALL_TRACKS.nclex; // hidden by trackOf until its content ships
+  const q = (id: string, sata = false): Question => ({
+    id,
+    question: `Q ${id}`,
+    options: ['a', 'b', 'c', 'd', 'e'],
+    answer: sata ? 0 : 2,
+    ...(sata ? { select: [0, 2, 4] } : {}),
+    explanation: 'e',
+    difficulty: 'medium',
+    topic: 't',
+    reference: 'r',
+    category: 'theory',
+  });
+  const subjects = ['rn1', 'rn2', 'rn3', 'rn4'];
+  const pool = subjects.flatMap((s) => Array.from({ length: 60 }, (_, i) => q(`${s}-${String(i + 1).padStart(3, '0')}`, i % 4 === 0)));
+  const cases: Situation[] = subjects.flatMap((s) =>
+    Array.from({ length: 10 }, (_, n) => ({
+      id: `${s}-s${String(n + 1).padStart(2, '0')}`,
+      topic: 't',
+      text: `Case ${s} ${n + 1}`,
+      questions: [1, 2, 3, 4, 5, 6].map((k) => q(`${s}-s${String(n + 1).padStart(2, '0')}-${k}`, k === 3)),
+    })),
+  );
+
+  it('is configured as 85 items with 3 case studies', () => {
+    expect(nclex.mock).toMatchObject({ items: 85, caseStudies: 3 });
+  });
+
+  it('builds 85 items: 3 cases of 6 kept together in order, 67 standalone', () => {
+    const paper = buildCasePaper(cases, pool, 85, 3);
+    expect(paper).toHaveLength(85);
+    expect(paper.filter((i) => i.situationNo === undefined)).toHaveLength(67);
+    for (const no of [1, 2, 3]) {
+      const idx = paper.flatMap((i, n) => (i.situationNo === no ? [n] : []));
+      expect(idx).toHaveLength(6);
+      expect(idx[5] - idx[0]).toBe(5); // consecutive
+      expect(idx.map((n) => paper[n].id.slice(-1))).toEqual(['1', '2', '3', '4', '5', '6']);
+      expect(new Set(idx.map((n) => paper[n].situation)).size).toBe(1);
+    }
+    expect(new Set(paper.map((i) => i.id)).size).toBe(85);
+  });
+
+  it('spreads the case studies out instead of grouping them', () => {
+    for (let n = 0; n < 20; n++) {
+      const paper = buildCasePaper(cases, pool, 85, 3);
+      const starts = [1, 2, 3].map((no) => paper.findIndex((i) => i.situationNo === no));
+      expect(starts[0]).toBeGreaterThan(5);
+      expect(starts[1] - starts[0]).toBeGreaterThan(15);
+      expect(starts[2] - starts[1]).toBeGreaterThan(15);
+      expect(starts[2]).toBeLessThan(85 - 6 - 5);
+    }
+  });
+
+  it('draws standalone items across all four subjects, SATA included, with select following the shuffle', () => {
+    const paper = buildCasePaper(cases, pool, 85, 3);
+    const standalone = paper.filter((i) => i.situationNo === undefined);
+    expect(new Set(standalone.map((i) => i.id.split('-')[0]))).toEqual(new Set(subjects));
+    expect(standalone.some((i) => i.select)).toBe(true);
+    for (const i of paper.filter((x) => x.select)) {
+      expect(i.answer).toBe(i.select![0]);
+      expect(i.select!.map((n) => i.options[n]).sort()).toEqual(['a', 'c', 'e']);
+    }
+  });
+
+  it('takes the cases from different subjects when it can', () => {
+    for (let n = 0; n < 20; n++) {
+      const paper = buildCasePaper(cases, pool, 85, 3);
+      const subs = [1, 2, 3].map((no) => paper.find((i) => i.situationNo === no)!.id.split('-')[0]);
+      expect(new Set(subs).size).toBe(3);
+    }
+  });
+
+  it('fills with standalone items when there are not enough cases', () => {
+    const paper = buildCasePaper(cases.slice(0, 1), pool, 85, 3);
+    expect(paper).toHaveLength(85);
+    expect(paper.filter((i) => i.situationNo === 1)).toHaveLength(6);
+    expect(buildCasePaper([], pool, 85, 3)).toHaveLength(85);
   });
 });

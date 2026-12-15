@@ -38,7 +38,8 @@ export interface Track {
   };
 }
 
-const ALL_TRACKS: Record<TrackId, Track> = {
+/** Every track definition, including ones still hidden for lack of content (trackOf hides those). */
+export const ALL_TRACKS: Record<TrackId, Track> = {
   cpa: {
     id: 'cpa',
     name: 'CPA Licensure Exam',
