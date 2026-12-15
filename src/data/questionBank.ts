@@ -1,6 +1,7 @@
 import type { Question, SubjectCode } from '../types';
 import { SUBJECT_CODES } from '../types';
 import { filterByQuestionType, type QuestionTypeFilter } from '../lib/questionCategory';
+import { singleAnswerOnly } from '../lib/sata';
 import { questionsOf, situationsOf } from './content';
 
 /**
@@ -16,15 +17,20 @@ export const QUESTIONS_BY_SUBJECT = Object.defineProperties(
 /**
  * Questions for a subject (or all of `scope`, the user's track subjects), question type
  * and, optionally, one syllabus topic.
+ *
+ * Select-all-that-apply items are left out unless `withSata`: the games, daily challenge and
+ * live rooms can only ask single-answer questions, so they all go through here. Quiz,
+ * Practice, Mock exam and Mistakes read SATA items (they render checkboxes).
  */
 export function getPool(
   subject: SubjectCode | 'ALL',
   type: QuestionTypeFilter,
   topic: string | null = null,
   scope: SubjectCode[] = SUBJECT_CODES,
+  withSata = false,
 ): Question[] {
   const base = subject === 'ALL' ? scope.flatMap((s) => QUESTIONS_BY_SUBJECT[s]) : QUESTIONS_BY_SUBJECT[subject] ?? [];
-  const typed = filterByQuestionType(base, type);
+  const typed = filterByQuestionType(withSata ? base : singleAnswerOnly(base), type);
   return topic ? typed.filter((q) => q.topic === topic) : typed;
 }
 

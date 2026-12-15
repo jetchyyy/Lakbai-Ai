@@ -5,6 +5,7 @@ import { useSubjectsLoaded } from '../../data/content';
 import { findQuestion } from '../../data/questionBank';
 import { SUBJECT_CODES } from '../../types';
 import { useAdminAction, useAdminData } from './useAdmin';
+import { correctIndexes } from '../../lib/sata';
 import { Badge, Bars, Btn, ErrorNote, Loading, PageTitle, Panel, Tabs, dateTime, fmt, pct, useCanEdit } from './ui';
 
 const REASON: Record<string, string> = {
@@ -14,7 +15,7 @@ const REASON: Record<string, string> = {
   typo: 'Typo or formatting',
   other: 'Something else',
 };
-const LETTERS = ['A', 'B', 'C', 'D'];
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 interface Report {
   id: number;
@@ -38,8 +39,8 @@ const QuestionPreview: React.FC<{ id: string }> = ({ id }) => {
       <p className="font-medium text-slate-900 dark:text-slate-50">{q.question}</p>
       <ol className="mt-2 space-y-1">
         {q.options.map((o, i) => (
-          <li key={i} className={i === q.answer ? 'font-semibold text-green-700 dark:text-green-400' : 'text-slate-600 dark:text-slate-300'}>
-            {LETTERS[i]}. {o} {i === q.answer && '✓'}
+          <li key={i} className={correctIndexes(q).includes(i) ? 'font-semibold text-green-700 dark:text-green-400' : 'text-slate-600 dark:text-slate-300'}>
+            {LETTERS[i]}. {o} {correctIndexes(q).includes(i) && '✓'}
           </li>
         ))}
       </ol>

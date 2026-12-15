@@ -7,6 +7,7 @@ import { QUESTIONS_BY_SUBJECT } from '../../data/questionBank';
 import type { SubjectCode } from '../../types';
 import { parseTopic, topicsFor } from '../../lib/topics';
 import { useTrack } from '../../lib/tracks';
+import { correctIndexes } from '../../lib/sata';
 
 /** A subject of the user's track from the URL, else the track's first subject. */
 function parseSubject(raw: string | null, scope: SubjectCode[]): SubjectCode {
@@ -228,7 +229,7 @@ export const TopicStudy: React.FC = () => {
                   {q.options.map((o, j) => (
                     <li
                       key={j}
-                      className={`rounded-lg px-3 py-2 ${j === q.answer ? 'bg-green-50 dark:bg-green-950/30 text-green-800 dark:text-green-300 font-semibold' : 'text-slate-600 dark:text-slate-300'}`}
+                      className={`rounded-lg px-3 py-2 ${correctIndexes(q).includes(j) ? 'bg-green-50 dark:bg-green-950/30 text-green-800 dark:text-green-300 font-semibold' : 'text-slate-600 dark:text-slate-300'}`}
                     >
                       {String.fromCharCode(65 + j)}. {o}
                     </li>

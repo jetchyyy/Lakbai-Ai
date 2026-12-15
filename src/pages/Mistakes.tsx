@@ -9,9 +9,10 @@ import { AnswerOption } from '../components/quiz/AnswerOption';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { partitionMistakes, useFreeLimits } from '../lib/plan';
-import { Mistake } from '../types';
+import { Mistake, Question } from '../types';
 import { useSubjectsLoaded } from '../data/content';
 import { findQuestion, subjectOf } from '../data/questionBank';
+import { OPTION_LETTERS, correctIndexes, isCorrectAnswer, isPicked, isSata, toggleOption } from '../lib/sata';
 import { useTrack } from '../lib/tracks';
 
 
@@ -49,22 +50,19 @@ export const Mistakes: React.FC = () => {
     return findQuestion(qId);
   };
 
-  const handleSelectOption = (mistakeId: string, optionIdx: number) => {
-    if (checkedMistakes[mistakeId]) return;
-    setSelectedAnswers(prev => ({
-      ...prev,
-      [mistakeId]: optionIdx
-    }));
+  // A select-all-that-apply pick is a bitmask of options (see lib/sata.ts); others are an option index.
+  const handleSelectOption = (q: Question, optionIdx: number) => {
+    if (checkedMistakes[q.id]) return;
+    setSelectedAnswers(prev => {
+      if (!isSata(q)) return { ...prev, [q.id]: optionIdx };
+      const next = toggleOption(prev[q.id], optionIdx);
+      const { [q.id]: _old, ...rest } = prev;
+      return next === undefined ? rest : { ...rest, [q.id]: next };
+    });
   };
 
-  const handleCheckAnswer = (mistakeId: string, correctAnswerIdx: number) => {
+  const handleCheckAnswer = (mistakeId: string) => {
     setCheckedMistakes(prev => ({ ...prev, [mistakeId]: true }));
-    const chosen = selectedAnswers[mistakeId];
-
-    // If answer is correct, remove it from mistakes array after a short delay or allow them to clear it
-    if (chosen === correctAnswerIdx) {
-      // Correct! Show success state
-    }
   };
 
   const handleRemoveMistake = (qId: string) => {
@@ -86,7 +84,6 @@ export const Mistakes: React.FC = () => {
   };
 
   const filteredMistakes = getFilteredMistakes();
-  const letters: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
 
   return (
     <PageWrapper>
@@ -140,7 +137,9 @@ export const Mistakes: React.FC = () => {
 
             const isChecked = checkedMistakes[q.id] === true;
             const chosen = selectedAnswers[q.id];
-            const isCorrect = chosen === q.answer;
+            const isCorrect = isCorrectAnswer(q, chosen);
+            const sata = isSata(q);
+            const correct = correctIndexes(q);
 
             return (
               <Card key={q.id} className="p-5 border-l-4 border-l-red-500 overflow-hidden relative">
@@ -169,19 +168,25 @@ export const Mistakes: React.FC = () => {
                   {q.question}
                 </p>
 
+                {sata && (
+                  <p className="-mt-2 mb-3 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Select all that apply</p>
+                )}
+
                 {/* Options Grid */}
                 <div className="grid grid-cols-1 gap-2.5 mb-4">
                   {q.options.map((option, idx) => (
                     <AnswerOption
                       key={idx}
-                      letter={letters[idx]}
+                      letter={OPTION_LETTERS[idx]}
                       text={option}
-                      isSelected={chosen === idx}
-                      isCorrect={idx === q.answer}
-                      isIncorrect={chosen === idx && idx !== q.answer}
+                      isSelected={isPicked(q, chosen, idx)}
+                      isCorrect={correct.includes(idx)}
+                      isIncorrect={isPicked(q, chosen, idx) && !correct.includes(idx)}
                       showFeedback={isChecked}
-                      onClick={() => handleSelectOption(q.id, idx)}
+                      onClick={() => handleSelectOption(q, idx)}
                       disabled={isChecked}
+                      multi={sata}
+                      missed={sata && correct.includes(idx) && !isPicked(q, chosen, idx)}
                     />
                   ))}
                 </div>
@@ -205,7 +210,7 @@ export const Mistakes: React.FC = () => {
                         variant="primary"
                         size="sm"
                         disabled={chosen === undefined}
-                        onClick={() => handleCheckAnswer(q.id, q.answer)}
+                        onClick={() => handleCheckAnswer(q.id)}
                       >
                         Check Answer
                       </Button>

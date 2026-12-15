@@ -3,6 +3,7 @@ import { Question, QuizSession, Bookmark } from '../types';
 import { useLocalStorage } from './useLocalStorage';
 import { logMistake, recordStudyActivity } from '../lib/activity';
 import { subjectOf } from '../data/questionBank';
+import { isCorrectAnswer, isSata, toggleOption } from '../lib/sata';
 import { recordEvents } from '../game/store';
 import type { GameEvent } from '../game/missions';
 
@@ -46,6 +47,17 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
     // For normal quiz mode, once verified, cannot change
     if (!isMock && isAnswered[questionIdx]) return;
 
+    // Select-all-that-apply: each tap flips one option in the bitmask (see lib/sata.ts).
+    const q = questions[questionIdx];
+    if (q && isSata(q)) {
+      setSelectedAnswers((prev) => {
+        const next = toggleOption(prev[questionIdx], optionIdx);
+        const { [questionIdx]: _old, ...rest } = prev;
+        return next === undefined ? rest : { ...rest, [questionIdx]: next };
+      });
+      return;
+    }
+
     setSelectedAnswers((prev) => ({
       ...prev,
       [questionIdx]: optionIdx,
@@ -63,7 +75,7 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
     const chosen = selectedAnswers[questionIdx];
     
     // Add to mistakes if incorrect
-    if (chosen !== undefined && chosen !== question.answer) {
+    if (chosen !== undefined && !isCorrectAnswer(question, chosen)) {
       addMistake(question.id, chosen);
     }
   };
@@ -98,7 +110,7 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
   const calculateScore = useCallback(() => {
     let score = 0;
     questions.forEach((q, idx) => {
-      if (selectedAnswers[idx] === q.answer) {
+      if (isCorrectAnswer(q, selectedAnswers[idx])) {
         score++;
       }
     });
@@ -124,7 +136,7 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
     questions.forEach((q, idx) => {
       const chosen = selectedAnswers[idx];
       if (chosen === undefined) return;
-      const correct = chosen === q.answer;
+      const correct = isCorrectAnswer(q, chosen);
       combo = correct ? combo + 1 : 0;
       events.push({ type: 'answer', subject: subjectOf(q.id), category: q.category ?? 'theory', correct, combo, source: isMock ? 'mock' : 'quiz' });
     });
@@ -139,7 +151,7 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
     if (isMock) {
       questions.forEach((q, idx) => {
         const chosen = selectedAnswers[idx];
-        if (chosen !== undefined && chosen !== q.answer) {
+        if (chosen !== undefined && !isCorrectAnswer(q, chosen)) {
           addMistake(q.id, chosen);
         }
       });
@@ -176,7 +188,7 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
       questions.forEach((q, idx) => {
         const chosen = selectedAnswers[idx];
         if (chosen === undefined) return;
-        const correct = chosen === q.answer;
+        const correct = isCorrectAnswer(q, chosen);
         combo = correct ? combo + 1 : 0;
         events.push({ type: 'answer', subject: subjectOf(q.id), category: q.category ?? 'theory', correct, combo, source: isMock ? 'mock' : 'quiz' });
       });

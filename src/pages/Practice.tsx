@@ -18,6 +18,7 @@ import type { SubjectCode } from '../types';
 import { Question } from '../types';
 import { recordEvents } from '../game/store';
 import { QUESTIONS_BY_SUBJECT, subjectOf } from '../data/questionBank';
+import { isCorrectAnswer, isSata, shuffleChoices } from '../lib/sata';
 import { recordStudyActivity } from '../lib/activity';
 import { readDailyActivity, remainingFreeQuestions, useFreeLimits } from '../lib/plan';
 
@@ -51,18 +52,7 @@ export const Practice: React.FC = () => {
     const filtered = topic ? typed.filter((q) => q.topic === topic) : typed;
     const fullPool = filtered.length > 0 ? filtered : subjectPool;
     // Practice mode shuffles the entire pool for endless studying
-    const shuffled = shuffleArray(fullPool).map(q => {
-      // Safe option shuffling keeping correct answer in sync
-      const originalOptions = [...q.options];
-      const correctText = originalOptions[q.answer];
-      const shuffledOptions = shuffleArray(originalOptions);
-      const newAnswerIdx = shuffledOptions.indexOf(correctText);
-      return {
-        ...q,
-        options: shuffledOptions,
-        answer: newAnswerIdx
-      };
-    });
+    const shuffled = shuffleArray(fullPool).map(shuffleChoices);
 
     setPracticeQuestions(shuffled);
     setIsReady(true);
@@ -131,7 +121,7 @@ export const Practice: React.FC = () => {
     verifyAnswer(currentIdx);
     setChecked(prev => ({ ...prev, [currentIdx]: true }));
     // Practice has no end, so XP and daily activity are recorded on every checked answer
-    const correct = selectedAnswers[currentIdx] === currentQuestion.answer;
+    const correct = isCorrectAnswer(currentQuestion, selectedAnswers[currentIdx]);
     const nextCombo = correct ? combo + 1 : 0;
     setCombo(nextCombo);
     recordEvents([{ type: 'answer', subject: subjectOf(currentQuestion.id), category: currentQuestion.category ?? 'theory', correct, combo: nextCombo, source: 'practice' }]);
@@ -195,7 +185,7 @@ export const Practice: React.FC = () => {
           onBookmarkToggle={() => toggleBookmark(currentQuestion.id)}
           onSelectOption={(idx) => selectAnswer(currentIdx, idx)}
           removedOptions={hints.removed}
-          hintSlot={<HintBar hints={hints} disabled={hasSelected || isQuestionChecked} />}
+          hintSlot={isSata(currentQuestion) ? undefined : <HintBar hints={hints} disabled={hasSelected || isQuestionChecked} />}
         />
 
         {/* Verify / Next buttons */}
@@ -203,11 +193,11 @@ export const Practice: React.FC = () => {
           <div>
             {isQuestionChecked && (
               <span className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold ${
-                selectedAnswers[currentIdx] === currentQuestion.answer
+                isCorrectAnswer(currentQuestion, selectedAnswers[currentIdx])
                   ? 'bg-green-50 text-green-600 dark:bg-green-950/20'
                   : 'bg-red-50 text-red-600 dark:bg-red-950/20'
               }`}>
-                {selectedAnswers[currentIdx] === currentQuestion.answer ? 'Correct Answer' : 'Incorrect Answer'}
+                {isCorrectAnswer(currentQuestion, selectedAnswers[currentIdx]) ? 'Correct Answer' : 'Incorrect Answer'}
               </span>
             )}
           </div>

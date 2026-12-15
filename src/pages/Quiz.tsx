@@ -25,6 +25,7 @@ import { getDailyChallengeQuestions, saveDailyChallengeResult } from '../lib/dai
 import type { SubjectCode } from '../types';
 import { Question } from '../types';
 import { QUESTIONS_BY_SUBJECT } from '../data/questionBank';
+import { isSata, shuffleChoices } from '../lib/sata';
 
 export const Quiz: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -63,21 +64,8 @@ export const Quiz: React.FC = () => {
     const fullPool = filtered.length > 0 ? filtered : subjectPool;
     // For normal quiz, select 10 randomized questions
     const shuffled = shuffleArray(fullPool);
-    const selected = shuffled.slice(0, 10).map(q => {
-      // Shuffling choices is optional but requested.
-      // If we shuffle choices, the original answer index changes!
-      // Let's implement choice shuffling safely:
-      const originalOptions = [...q.options];
-      const correctText = originalOptions[q.answer];
-      const shuffledOptions = shuffleArray(originalOptions);
-      const newAnswerIdx = shuffledOptions.indexOf(correctText);
-      
-      return {
-        ...q,
-        options: shuffledOptions,
-        answer: newAnswerIdx
-      };
-    });
+    // Choices are reshuffled; answer and select follow.
+    const selected = shuffled.slice(0, 10).map(shuffleChoices);
 
     setQuizQuestions(selected);
     setIsReady(true);
@@ -113,6 +101,7 @@ export const Quiz: React.FC = () => {
   // Hints for the current question: off in the Daily Challenge, locked once an answer is picked.
   const hintQ = quizQuestions[currentIdx];
   const hints = useChoiceHints(hintQ ? `${currentIdx}:${hintQ.id}` : 'none', hintQ?.options.length ?? 0, hintQ?.answer ?? -1, false);
+  const noHints = isDaily || (hintQ ? isSata(hintQ) : false);
 
   if (blocked) {
     return (
@@ -228,7 +217,7 @@ export const Quiz: React.FC = () => {
             onBookmarkToggle={() => toggleBookmark(currentQuestion.id)}
             onSelectOption={(idx) => selectAnswer(currentIdx, idx)}
             removedOptions={hints.removed}
-            hintSlot={isDaily ? undefined : <HintBar hints={hints} disabled={hasSelected} />}
+            hintSlot={noHints ? undefined : <HintBar hints={hints} disabled={hasSelected} />}
           />
 
           {/* Next / Submit buttons */}

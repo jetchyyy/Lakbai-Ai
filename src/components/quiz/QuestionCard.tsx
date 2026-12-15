@@ -7,9 +7,11 @@ import { AnswerOption } from './AnswerOption';
 import { Card } from '../common/Card';
 import { CATEGORY_LABELS } from '../../lib/questionCategory';
 import { AskOdy } from './AskOdy';
+import { OPTION_LETTERS, isPicked, isSata, correctIndexes } from '../../lib/sata';
 
 interface QuestionCardProps {
   question: Question;
+  /** The pick: an option index, or a bitmask of options for select-all-that-apply (see lib/sata.ts). */
   selectedIdx?: number;
   showFeedback: boolean;
   isBookmarked: boolean;
@@ -31,7 +33,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   removedOptions,
   hintSlot,
 }) => {
-  const letters: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
+  const sata = isSata(question);
+  const correct = correctIndexes(question);
   useCalculatorFor(question.category === 'problem');
 
   return (
@@ -74,19 +77,25 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {question.question}
         </p>
 
+        {sata && (
+          <p className="-mt-3 mb-4 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            Select all that apply
+          </p>
+        )}
+
         {hintSlot && <div className="-mt-2 mb-4">{hintSlot}</div>}
 
         {/* Option Choices */}
         <div className="grid grid-cols-1 gap-3">
           {question.options.map((option, idx) => {
-            const isSelected = selectedIdx === idx;
-            const isCorrect = idx === question.answer;
+            const isSelected = isPicked(question, selectedIdx, idx);
+            const isCorrect = correct.includes(idx);
             const isIncorrect = isSelected && !isCorrect;
 
             return (
               <AnswerOption
                 key={idx}
-                letter={letters[idx]}
+                letter={OPTION_LETTERS[idx]}
                 text={option}
                 isSelected={isSelected}
                 isCorrect={isCorrect}
@@ -95,6 +104,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 onClick={() => onSelectOption(idx)}
                 disabled={showFeedback}
                 removed={removedOptions?.has(idx)}
+                multi={sata}
+                missed={sata && isCorrect && !isSelected}
               />
             );
           })}
@@ -118,7 +129,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       )}
 
       {/* Ask Ody (AI): Pro only; renders nothing while the feature is switched off */}
-      {showFeedback && <AskOdy questionId={question.id} pick={selectedIdx ?? null} />}
+      {/* Ask Ody's explain API takes one picked option, so it skips select-all-that-apply items */}
+      {showFeedback && !sata && <AskOdy questionId={question.id} pick={selectedIdx ?? null} />}
     </div>
   );
 };

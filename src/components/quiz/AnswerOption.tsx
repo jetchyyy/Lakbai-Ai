@@ -4,7 +4,7 @@ import { celebrate, originOf } from '../../lib/celebrate';
 import { cn } from '../../lib/utils';
 
 interface AnswerOptionProps {
-  letter: 'A' | 'B' | 'C' | 'D';
+  letter: string;
   text: string;
   isSelected: boolean;
   isCorrect?: boolean; // defined after answer verification
@@ -14,6 +14,10 @@ interface AnswerOptionProps {
   disabled?: boolean;
   /** Taken out by a hint: shown struck through and not selectable. */
   removed?: boolean;
+  /** Select-all-that-apply: shown as a checkbox, several can be on. */
+  multi?: boolean;
+  /** Feedback only: a correct option the person left out. */
+  missed?: boolean;
 }
 
 export const AnswerOption: React.FC<AnswerOptionProps> = ({
@@ -26,6 +30,8 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
   onClick,
   disabled = false,
   removed = false,
+  multi = false,
+  missed = false,
 }) => {
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const wasShownRef = useRef(showFeedback);
@@ -68,6 +74,8 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
       ref={buttonRef}
       onClick={onClick}
       disabled={disabled || removed}
+      role={multi ? 'checkbox' : undefined}
+      aria-checked={multi ? isSelected : undefined}
       aria-label={removed ? `${letter}: removed by hint` : undefined}
       className={cn(
         removed && "opacity-40 line-through pointer-events-none",
@@ -83,6 +91,7 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
         !isSelected && !showFeedback && "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200",
         
         // Correct Feedback style
+        showFeedback && missed && "border-dashed",
         showFeedback && isCorrect && "border-green-500 bg-green-50/20 dark:border-green-600 dark:bg-green-950/10 text-green-800 dark:text-green-300",
         
         // Incorrect Feedback style
@@ -95,9 +104,10 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
       {/* Option Badge */}
       <span
         className={cn(
-          "flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold shrink-0 border transition-colors",
+          "flex items-center justify-center w-7 h-7 text-xs font-bold shrink-0 border transition-colors",
           
           // Default styling
+          multi ? "rounded-md" : "rounded-lg",
           !isSelected && !showFeedback && "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400",
           
           // Selected
@@ -114,6 +124,8 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
           <Check className="w-4 h-4" />
         ) : showFeedback && isIncorrect ? (
           <X className="w-4 h-4" />
+        ) : multi && isSelected && !showFeedback ? (
+          <Check className="w-4 h-4" />
         ) : (
           letter
         )}
@@ -121,6 +133,11 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
 
       {/* Option Text */}
       <span className="pt-0.5 leading-relaxed">{text}</span>
+      {showFeedback && multi && (
+        <span className="ml-auto shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider">
+          {isCorrect && isSelected ? 'Correct pick' : isCorrect ? 'Missed' : isIncorrect ? 'Not correct' : ''}
+        </span>
+      )}
     </button>
   );
 };

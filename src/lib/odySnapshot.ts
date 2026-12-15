@@ -1,5 +1,6 @@
 import { dateKey } from '../game/random';
 import { findQuestion, subjectOf } from '../data/questionBank';
+import { isCorrectAnswer } from './sata';
 import { ACTIVITY_KEY, liveStreak } from './activity';
 import { QUIZ_HISTORY_KEY } from './plan';
 import { topicsFor } from './topics';
@@ -123,7 +124,7 @@ export function buildOdySnapshot({
       const sub = trackSubjectSet.has(qSub) ? qSub : sessionSub && trackSubjectSet.has(sessionSub) ? sessionSub : null;
       if (!sub) continue;
 
-      const isCorrect = picked === q.answer;
+      const isCorrect = isCorrectAnswer(q, picked);
       const sEntry = subAcc.get(sub)!;
       sEntry.answered += 1;
       if (isCorrect) sEntry.correct += 1;
@@ -274,7 +275,7 @@ export function buildQuizContext({
       topicMap.set(q.topic, entry);
     }
     entry.total += 1;
-    if (userAnswers[i] === q.answer) {
+    if (isCorrectAnswer(q, userAnswers[i])) {
       entry.correct += 1;
     }
   }
