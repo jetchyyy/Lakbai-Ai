@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { STUDY_TIME_GOAL_MINUTES } from '../game/coins';
 import { liveStreak, todayActivity } from '../lib/activity';
+import { trackTotals } from '../lib/trackStats';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Flame,
@@ -33,7 +34,7 @@ import { isAccountingTrack } from '../game/catalog';
 import { DAILY_CHALLENGE_COUNT, readDailyChallengeResult } from '../lib/dailyChallenge';
 import { DURATION, EASE, EASE_EXPO } from '../lib/motion';
 import { useMotionLevel } from '../hooks/useMotionLevel';
-import { Subject, UserStats, QuizSession, Mistake } from '../types';
+import { Subject, UserStats, QuizSession } from '../types';
 
 const HeroWords: React.FC<{ text: string; delay?: number; reduced?: boolean }> = ({
   text,
@@ -88,7 +89,6 @@ export const Home: React.FC = () => {
   // Daily goals count today only; the totals above are all-time.
   const [today, setToday] = useState({ minutes: 0, questionsSolved: 0 });
   const [history, setHistory] = useState<QuizSession[]>([]);
-  const [mistakesCount, setMistakesCount] = useState(0);
   const [bookmarksCount, setBookmarksCount] = useState(0);
 
   // Tips of the day array
@@ -120,11 +120,6 @@ export const Home: React.FC = () => {
       const storedHistory = localStorage.getItem('cpa-quiz-history');
       if (storedHistory) setHistory(JSON.parse(storedHistory));
 
-      const storedMistakes = localStorage.getItem('cpa-mistakes');
-      if (storedMistakes) {
-        const parsedMistakes: Mistake[] = JSON.parse(storedMistakes);
-        setMistakesCount(parsedMistakes.length);
-      }
 
       const storedBookmarks = localStorage.getItem('cpa-bookmarks');
       if (storedBookmarks) setBookmarksCount(JSON.parse(storedBookmarks).length);
@@ -137,13 +132,13 @@ export const Home: React.FC = () => {
   }, []);
 
   // Compute overall completion metric (ratio of subjects studied or quizzes done)
-  const accuracy = stats.totalQuestionsAttempted > 0
-    ? Math.round((stats.totalCorrectQuestions / stats.totalQuestionsAttempted) * 100)
-    : 0;
+  // Answered, accuracy and mistakes count the active license only; the streak is account-wide.
+  const { answered, correct, mistakes: mistakesCount } = trackTotals(track, localStorage);
+  const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   const streak = liveStreak(stats);
 
   // Find recently studied subject code
-  const recentSubjectCode = history.length > 0 ? history[0].subjectId : null;
+  const recentSubjectCode = history.find((h) => (track.subjects as string[]).includes(h.subjectId))?.subjectId ?? null;
   const recentSubject = subjectsData.find(s => s.code === recentSubjectCode) as Subject | undefined;
 
   const mobileHeading = dailyResult
@@ -286,7 +281,7 @@ export const Home: React.FC = () => {
         <StatisticsCard
           index={1}
           title="Questions Solved"
-          value={stats.totalQuestionsAttempted}
+          value={answered}
           iconName="Trophy"
           iconColorClass="text-blue-500"
           bgColorClass="bg-blue-50 dark:bg-blue-950/20"

@@ -3,6 +3,7 @@ import { findQuestion, subjectOf } from '../data/questionBank';
 import { ACTIVITY_KEY, liveStreak } from './activity';
 import { QUIZ_HISTORY_KEY } from './plan';
 import { topicsFor } from './topics';
+import { trackTotals } from './trackStats';
 import {
   ODY_SNAPSHOT_LIMITS,
   type OdyQuizContext,
@@ -89,8 +90,10 @@ export function buildOdySnapshot({
   }
   const minutes7d = Math.round(minutes7dRaw);
 
-  const answered = Math.max(0, Math.round(Number(stats?.totalQuestionsAttempted) || 0));
-  const totalCorrect = Math.max(0, Math.round(Number(stats?.totalCorrectQuestions) || 0));
+  // Totals for the active license only (shared totals would mix in other licenses).
+  const { answered, correct: totalCorrect } = storage
+    ? trackTotals({ id: track, subjects }, storage)
+    : { answered: 0, correct: 0 };
   const accuracy = toAccuracy(totalCorrect, answered);
 
   const trackSubjects = subjects.slice(0, ODY_SNAPSHOT_LIMITS.subjects);

@@ -12,6 +12,7 @@ import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { loadProgress } from '../game/progress';
 import { dateKey } from '../game/random';
 import { liveStreak } from '../lib/activity';
+import { trackTotals } from '../lib/trackStats';
 import { useTrack } from '../lib/tracks';
 import { useSession } from '../lib/auth';
 import { useIsPro } from '../lib/plan';
@@ -52,7 +53,7 @@ export const Analytics: React.FC = () => {
     const stats = readJson<Partial<UserStats> | null>('cpa-user-stats', null);
     const history = readJson<QuizSession[]>('cpa-quiz-history', []);
     const activity = readJson<DailyActivity[]>('cpa-daily-activity', []);
-    const mistakes = readJson<unknown[]>('cpa-mistakes', []);
+    const totals = trackTotals(track, localStorage);
     const progress = loadProgress(localStorage);
 
     // Per subject: every answered question in quizzes, mock exams, practice and games.
@@ -70,8 +71,8 @@ export const Analytics: React.FC = () => {
       return { day: d.toLocaleDateString('en-PH', { weekday: 'short' }), minutes: a?.minutes ?? 0, questions: a?.questionsSolved ?? 0 };
     });
 
-    const answered = stats?.totalQuestionsAttempted ?? 0;
-    const correct = stats?.totalCorrectQuestions ?? 0;
+    // Answered, accuracy and mistakes count the active license only.
+    const { answered, correct } = totals;
     const rated = subjects.filter((s) => s.answered >= MIN_FOR_INSIGHT && s.accuracy !== null);
     const weakest = rated.length ? rated.reduce((a, b) => ((a.accuracy ?? 0) <= (b.accuracy ?? 0) ? a : b)) : null;
     const strongest = rated.length > 1 ? rated.reduce((a, b) => ((a.accuracy ?? 0) >= (b.accuracy ?? 0) ? a : b)) : null;
@@ -81,14 +82,14 @@ export const Analytics: React.FC = () => {
       accuracy: answered ? Math.round((correct / answered) * 100) : null,
       minutes: stats?.totalStudyTime ?? 0,
       streak: liveStreak(stats ? { streak: stats.streak, lastActiveDate: stats.lastActiveDate } : null),
-      mistakes: Array.isArray(mistakes) ? mistakes.length : 0,
+      mistakes: totals.mistakes,
       subjects,
       week,
       weekMinutes: week.reduce((n, d) => n + d.minutes, 0),
       weekDays: week.filter((d) => d.minutes > 0 || d.questions > 0).length,
       weakest,
       strongest: strongest && strongest.code !== weakest?.code ? strongest : null,
-      history: [...(Array.isArray(history) ? history : [])].sort((a, b) => b.timestamp - a.timestamp).slice(0, 20),
+      history: (Array.isArray(history) ? history : []).filter((h) => (track.subjects as string[]).includes(h.subjectId)).sort((a, b) => b.timestamp - a.timestamp).slice(0, 20),
     };
   }, [track]);
 
