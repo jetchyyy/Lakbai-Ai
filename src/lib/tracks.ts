@@ -91,9 +91,9 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
     short: 'NCLEX-RN',
     issuer: 'NCSBN · US & Canada RN licensure',
     subjects: ['RN1', 'RN2', 'RN3', 'RN4'],
-    // Placeholder until docs/research/nclex/overview.md lands: 85 items is the NCLEX-RN minimum length,
+    // docs/research/nclex/overview.md: 85 items is the NCLEX-RN minimum length; 150 min and a 65% readiness target (not an NCSBN number; real NCLEX is CAT),
     // 3 Next Gen case studies (6 items each) plus standalone items across RN1-RN4.
-    mock: { items: 85, minutes: 150, passing: 70, caseStudies: 3 },
+    mock: { items: 85, minutes: 150, passing: 65, caseStudies: 3 },
   },
   nle: {
     id: 'nle',
