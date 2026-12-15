@@ -5,7 +5,7 @@ import { api } from '../../lib/api';
 import { useSession } from '../../lib/auth';
 import { proDaysLeft } from '../../lib/referral';
 import { extendProUntil, PRO_MAX_DAYS } from '../../shared/billing';
-import { TRACK_SWITCH_DAYS, type AdminEarlyAccessBody, type AdminUserLicense } from '../../shared/sync-keys';
+import { TRACK_SWITCH_DAYS, type AdminEarlyAccessBody, type AdminNclexAccessBody, type AdminUserLicense } from '../../shared/sync-keys';
 import { cn } from '../../lib/utils';
 import { rankForXp } from '../../game/xp';
 import { BADGES } from '../../game/badges';
@@ -44,6 +44,7 @@ const TRACK_LABEL: Record<string, string> = {
   cb: 'Certified Bookkeeper',
   cat: 'Certified Accounting Technician',
   nle: 'Nursing Licensure Exam',
+  nclex: 'NCLEX-RN',
 };
 
 function nextSwitchLabel(trackChangedAt: string | null | undefined, isStaff: boolean): string {
@@ -69,6 +70,7 @@ const UserDetail: React.FC = () => {
   const [revokeOpen, setRevokeOpen] = useState(false);
   const [switchToNursing, setSwitchToNursing] = useState(false);
   const [removeAccessOpen, setRemoveAccessOpen] = useState(false);
+  const [switchToNclex, setSwitchToNclex] = useState(false);
 
   if (loading && !data) return <Loading />;
   if (error) return <ErrorNote error={error} />;
@@ -78,6 +80,8 @@ const UserDetail: React.FC = () => {
   const lic = data.license;
   const hasNursingAccess = Boolean(lic?.earlyAccess?.includes('nursing'));
   const isOnNursing = lic?.track === 'nle';
+  const hasNclexAccess = Boolean(lic?.earlyAccess?.includes('nclex'));
+  const isOnNclex = lic?.track === 'nclex';
   const isStaff = p?.role === 'admin' || p?.role === 'viewer';
   const self = id === session?.userId;
   const daysLeft = proDaysLeft(p?.pro_until);
@@ -149,6 +153,30 @@ const UserDetail: React.FC = () => {
       return;
     }
     setNursingAccess({ nursing: false }, `Removed Nursing early access from ${p?.first_name || data.user.email}.`);
+  };
+
+  const setNclexAccess = (body: AdminNclexAccessBody, msg: string) => {
+    action.run(
+      () => api(`/api/admin/users/${id}/nclex-access`, { body }),
+      () => {
+        setSwitchToNclex(false);
+        setNotice(msg);
+        reload();
+      },
+    );
+  };
+
+  const handleNclexToggle = () => {
+    if (!canEdit || action.busy) return;
+    const who = p?.first_name || data.user.email;
+    if (!hasNclexAccess) {
+      setNclexAccess(
+        { nclex: true, ...(switchToNclex ? { switchToNclex: true } : {}) },
+        switchToNclex ? `Granted NCLEX-RN early access and switched ${who} to NCLEX-RN.` : `Granted NCLEX-RN early access to ${who}.`,
+      );
+      return;
+    }
+    setNclexAccess({ nclex: false }, isOnNclex ? `Removed NCLEX-RN early access from ${who} and moved them back to CPA.` : `Removed NCLEX-RN early access from ${who}.`);
   };
 
   return (
@@ -320,7 +348,14 @@ const UserDetail: React.FC = () => {
       <Panel
         title="License & early access"
         className="mb-6"
-        right={hasNursingAccess ? <Badge tone="green">Nursing early access</Badge> : undefined}
+        right={
+          hasNursingAccess || hasNclexAccess ? (
+            <span className="inline-flex gap-1.5">
+              {hasNursingAccess && <Badge tone="green">Nursing early access</Badge>}
+              {hasNclexAccess && <Badge tone="green">NCLEX-RN early access</Badge>}
+            </span>
+          ) : undefined
+        }
       >
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
           <dt className="text-slate-500">Current license</dt>
@@ -374,6 +409,49 @@ const UserDetail: React.FC = () => {
                 className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-blue-500 disabled:opacity-50"
               />
               <span>Also switch them to Nursing now</span>
+            </label>
+          )}
+
+          <div className="flex items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-slate-900 dark:text-slate-50">Early access to NCLEX-RN</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {hasNclexAccess && isOnNclex
+                  ? 'Turning access off will also move this user back to CPA Licensure Exam.'
+                  : 'Lets this user pick NCLEX-RN while the global feature flag is off.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hasNclexAccess}
+              aria-label="Early access to NCLEX-RN"
+              disabled={!canEdit || action.busy}
+              onClick={handleNclexToggle}
+              className={cn(
+                'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
+                hasNclexAccess ? 'bg-blue-500' : 'bg-slate-300 dark:bg-slate-700',
+              )}
+            >
+              <span
+                className={cn(
+                  'inline-block h-4.5 w-4.5 rounded-full bg-white shadow transition-transform',
+                  hasNclexAccess ? 'translate-x-5.5' : 'translate-x-1',
+                )}
+              />
+            </button>
+          </div>
+
+          {!hasNclexAccess && (
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200 select-none">
+              <input
+                type="checkbox"
+                checked={switchToNclex}
+                disabled={!canEdit || action.busy}
+                onChange={(e) => setSwitchToNclex(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-blue-500 disabled:opacity-50"
+              />
+              <span>Also switch them to NCLEX-RN now</span>
             </label>
           )}
         </div>

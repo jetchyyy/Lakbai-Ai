@@ -434,7 +434,8 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'GET /api/features': {
       // Signed-out pages (landing, sign-up) ask whether Nursing is open to everyone.
-      return json({ nursing: await flagOn(env, 'nursing_enabled') } satisfies Features, 200, 'public, max-age=60');
+      const [nursing, nclex] = await Promise.all([flagOn(env, 'nursing_enabled'), flagOn(env, 'nclex_enabled')]);
+      return json({ nursing, nclex } satisfies Features, 200, 'public, max-age=60');
     }
 
     case 'GET /api/plans/public': {
@@ -829,13 +830,14 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
   const user = data.user;
   if (!user) return json({ user: null } satisfies MeResponse);
 
-  const [profileRes, stateRes, annRes, offerRes, nursingOpen, aiOn, odyChatOn] = await Promise.all([
+  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, aiOn, odyChatOn] = await Promise.all([
     // select('*') keeps working if the admin migration hasn't been run yet (no role/suspended columns).
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('user_state').select('key, data').eq('user_id', user.id),
     sb.from('announcements').select('id, message, link_url, link_label, tone').order('starts_at', { ascending: false }).limit(1).maybeSingle(),
     sb.rpc('live_offer', { p_place: 'app' }),
     flagOn(env, 'nursing_enabled'),
+    flagOn(env, 'nclex_enabled'),
     flagOn(env, 'ai_tutor'),
     flagOn(env, 'ody_chat'),
   ]);
@@ -871,6 +873,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     offer: r?.pro_until && Date.parse(r.pro_until) > Date.now() ? null : ((offerRes.data as Offer | null) ?? null),
     features: {
       nursing: nursingOpen || (r?.early_access ?? []).includes('nursing') || r?.role === 'admin' || r?.role === 'viewer',
+      nclex: nclexOpen || (r?.early_access ?? []).includes('nclex') || r?.role === 'admin' || r?.role === 'viewer',
       aiTutor: aiOn && Boolean(env.ANTHROPIC_API_KEY),
       odyChat: odyChatOn && Boolean(env.ANTHROPIC_API_KEY),
     } satisfies Features,
@@ -950,6 +953,22 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
       if (error) throw new HttpError(400, error.message);
       await audit(s, nursing ? 'user.nursing_access_on' : 'user.nursing_access_off', id, { track: patch.track ?? cur.track });
+      return json({ ok: true });
+    }
+    if (action === 'nclex-access' && method === 'POST') {
+      // Testers: give or take early access to NCLEX-RN; optionally move them onto the track.
+      const { nclex, switchToNclex } = await body<{ nclex: boolean; switchToNclex?: boolean }>(request);
+      if (typeof nclex !== 'boolean') throw new HttpError(400, 'Invalid value.');
+      const { data: cur, error: readErr } = await s.svc.from('profiles').select('early_access, track').eq('id', id).maybeSingle();
+      if (readErr || !cur) throw new HttpError(404, 'User not found.');
+      const others = ((cur.early_access ?? []) as string[]).filter((f) => f !== 'nclex');
+      const patch: Record<string, unknown> = { early_access: nclex ? [...others, 'nclex'] : others };
+      if (nclex && switchToNclex) patch.track = 'nclex';
+      // Taking access away also moves them off NCLEX-RN, back to CPA.
+      if (!nclex && cur.track === 'nclex') patch.track = 'cpa';
+      const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
+      if (error) throw new HttpError(400, error.message);
+      await audit(s, nclex ? 'user.nclex_access_on' : 'user.nclex_access_off', id, { track: patch.track ?? cur.track });
       return json({ ok: true });
     }
     if (action === 'export' && method === 'GET') {

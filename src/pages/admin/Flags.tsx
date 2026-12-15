@@ -27,6 +27,11 @@ const FLAG_COPY: Record<string, FlagCopy> = {
     description:
       'When on, every user can pick Nursing in sign-up and Settings, and the public /nursing page can switch from waitlist to sign-up. Leave off while testing with early-access users.',
   },
+  nclex_enabled: {
+    label: 'NCLEX-RN for everyone',
+    description:
+      'When on, every user can pick NCLEX-RN in sign-up and Settings. Leave off while testing with early-access users.',
+  },
 };
 
 function describeFlag(key: string): FlagCopy {
@@ -138,7 +143,9 @@ const Flags: React.FC = () => {
         <p className="text-sm text-slate-600 dark:text-slate-300">
           {confirmOn?.key === 'nursing_enabled'
             ? 'This opens the Nursing (NLE) track to every user in sign-up and Settings, and allows the public /nursing page to switch from waitlist to sign-up.'
-            : confirmCopy?.description}
+            : confirmOn?.key === 'nclex_enabled'
+              ? 'This opens the NCLEX-RN track to every user in sign-up and Settings.'
+              : confirmCopy?.description}
         </p>
         <div className="flex justify-end gap-2 mt-5">
           <Btn disabled={action.busy} onClick={() => setConfirmOn(null)}>
