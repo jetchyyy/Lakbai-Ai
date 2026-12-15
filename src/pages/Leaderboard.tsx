@@ -7,7 +7,7 @@ import { Button } from '../components/common/Button';
 import { rankForXp } from '../game/xp';
 import { SPECIES, stageFor, type PetSpecies } from '../game/pet';
 import { PetAvatar } from '../components/play/PetAvatar';
-import { TRACKS, trackOf, useTrack, type TrackId } from '../lib/tracks';
+import { trackOf, useTrack, useTracks, type TrackId } from '../lib/tracks';
 import {
   fetchLeaderboard,
   formatLeaderboardScore,
@@ -84,6 +84,7 @@ export const Leaderboard: React.FC = () => {
     return LEADERBOARD_BOARDS.find((x) => x.id === b)?.id ?? 'overall';
   });
   const [visiting, setVisiting] = useState<string | null>(null);
+  const tracks = useTracks();
   const [trackFilter, setTrackFilter] = useState<TrackId | 'all'>(userTrack.id);
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [me, setMe] = useState<LeaderboardEntry | null>(null);
@@ -146,7 +147,7 @@ export const Leaderboard: React.FC = () => {
           >
             All Tracks
           </button>
-          {TRACKS.map((t) => (
+          {tracks.map((t) => (
             <button
               key={t.id}
               type="button"

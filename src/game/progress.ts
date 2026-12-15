@@ -1,4 +1,5 @@
 import type { SubjectCode } from '../types';
+import { TRACKS, type TrackId } from '../shared/sync-keys';
 import { SUBJECT_CODES } from '../types';
 import { coinsForEvent, COIN_WIN_BONUS } from './coins';
 import { advanceMissions, generateDailyMissions, type GameEvent, type Mission } from './missions';
@@ -11,7 +12,10 @@ export const PROGRESS_KEY = 'cpa-game-progress';
 
 export interface GameProgress {
   version: 1;
+  /** Account-wide XP (every license). Ranks and the leaderboard use trackXp() instead. */
   xp: number;
+  /** XP earned while each license was active. XP from before this existed is in `xp` only. */
+  xpByTrack: Partial<Record<TrackId, number>>;
   /** Spendable on hints; earned by answering (see game/coins.ts). */
   coins: number;
   /** Local date the Pro daily coin bonus was last claimed. */
@@ -33,6 +37,7 @@ export function defaultProgress(): GameProgress {
   return {
     version: 1,
     xp: 0,
+    xpByTrack: {},
     coins: 0,
     coinBonusDate: '',
     rewardIds: [],
@@ -61,6 +66,12 @@ export function loadProgress(storage: Pick<Storage, 'getItem'>): GameProgress {
   if (!isObj(raw)) return p;
 
   p.xp = num(raw.xp, 0);
+  if (isObj(raw.xpByTrack)) {
+    for (const t of TRACKS) {
+      const v = raw.xpByTrack[t];
+      if (typeof v === 'number' && Number.isFinite(v) && v > 0) p.xpByTrack[t] = v;
+    }
+  }
   p.coins = Math.floor(num(raw.coins, 0));
   if (typeof raw.coinBonusDate === 'string') p.coinBonusDate = raw.coinBonusDate;
   if (Array.isArray(raw.rewardIds)) p.rewardIds = raw.rewardIds.filter((r): r is string => typeof r === 'string').slice(-40);
@@ -84,6 +95,17 @@ export function loadProgress(storage: Pick<Storage, 'getItem'>): GameProgress {
     for (const k of Object.keys(p.counters) as (keyof GameProgress['counters'])[]) p.counters[k] = num(raw.counters[k], 0);
   }
   return p;
+}
+
+/**
+ * XP for one license. Each license only counts XP earned while it was active, so switching
+ * CPALE to NLE starts the NLE rank from its own XP. XP logged before per-license tracking
+ * (all accounting, since Nursing came later) is credited to the accounting licenses only.
+ */
+export function trackXp(p: Pick<GameProgress, 'xp' | 'xpByTrack'>, track: TrackId): number {
+  const tracked = Object.values(p.xpByTrack).reduce((n: number, v) => n + (v ?? 0), 0);
+  const legacy = Math.max(0, p.xp - tracked);
+  return (p.xpByTrack[track] ?? 0) + (track === 'nle' ? 0 : legacy);
 }
 
 export function saveProgress(storage: Pick<Storage, 'setItem'>, p: GameProgress): void {
@@ -126,13 +148,14 @@ function eventXp(e: GameEvent): number {
   }
 }
 
-export function applyEvent(p: GameProgress, event: GameEvent, ctx: { streak: number }): ApplyResult {
+export function applyEvent(p: GameProgress, event: GameEvent, ctx: { streak: number; track?: TrackId }): ApplyResult {
   const next: GameProgress = {
     ...p,
     best: { ...p.best },
     subjectStats: { ...p.subjectStats },
     counters: { ...p.counters },
     badges: [...p.badges],
+    xpByTrack: { ...p.xpByTrack },
   };
 
   switch (event.type) {
@@ -187,8 +210,11 @@ export function applyEvent(p: GameProgress, event: GameEvent, ctx: { streak: num
 
   const xpGained = eventXp(event) + completedMissions.reduce((sum, m) => sum + m.reward, 0);
   next.xp = p.xp + xpGained;
+  if (ctx.track && xpGained > 0) next.xpByTrack[ctx.track] = (p.xpByTrack[ctx.track] ?? 0) + xpGained;
   next.coins = p.coins + coinsForEvent(event) + COIN_WIN_BONUS * completedMissions.length;
-  const rankedUp = rankForXp(next.xp).rank.id !== rankForXp(p.xp).rank.id;
+  const rankedUp = ctx.track
+    ? rankForXp(trackXp(next, ctx.track), ctx.track).rank.id !== rankForXp(trackXp(p, ctx.track), ctx.track).rank.id
+    : rankForXp(next.xp).rank.id !== rankForXp(p.xp).rank.id;
 
   const newBadges = evaluateBadges(next, ctx);
   next.badges.push(...newBadges);

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { loadProgress, defaultProgress, ensureToday, applyEvent } from './progress';
+import { loadProgress, defaultProgress, ensureToday, applyEvent, trackXp } from './progress';
 import type { GameEvent } from './missions';
 
 const store = (value: string | null) => ({ getItem: () => value });
@@ -94,5 +94,18 @@ describe('applyEvent', () => {
     const puzzle = applyEvent({ ...today, missions: [] }, { type: 'puzzle_complete', game: 'spot', correct: 3, total: 5 }, ctx);
     expect(puzzle.xpGained).toBe(30);
     expect(puzzle.progress.best['spot:best']).toBe(3);
+  });
+});
+
+describe('XP per license', () => {
+  it('credits XP to the active license and keeps NLE separate from older accounting XP', () => {
+    const start = { ...defaultProgress(), xp: 1500 }; // legacy CPALE XP, before per-license tracking
+    expect(trackXp(start, 'cpa')).toBe(1500);
+    expect(trackXp(start, 'nle')).toBe(0);
+    const r = applyEvent(start, { type: 'answer', subject: 'NP1', category: 'theory', correct: true, combo: 1, source: 'quiz' }, { streak: 0, track: 'nle' });
+    expect(r.xpGained).toBeGreaterThan(0);
+    expect(trackXp(r.progress, 'nle')).toBe(r.xpGained);
+    expect(trackXp(r.progress, 'cpa')).toBe(1500);
+    expect(r.progress.xp).toBe(1500 + r.xpGained);
   });
 });

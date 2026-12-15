@@ -27,14 +27,15 @@ function readArray(storage: Storage, key: string): unknown[] {
   }
 }
 
-/** Subjects of the track saved in the device profile (CPA when none). */
-function trackSubjectsFromStorage(storage: Storage) {
+/** The track saved in the device profile (CPA when none). */
+function trackFromStorage(storage: Storage) {
   try {
-    return trackOf((JSON.parse(storage.getItem('cpa-profile') ?? 'null') as { track?: string } | null)?.track).subjects;
+    return trackOf((JSON.parse(storage.getItem('cpa-profile') ?? 'null') as { track?: string } | null)?.track);
   } catch {
-    return trackOf(null).subjects;
+    return trackOf(null);
   }
 }
+const trackSubjectsFromStorage = (storage: Storage) => trackFromStorage(storage).subjects;
 
 export function weakestFromStorage(storage: Storage): ReturnType<typeof weakestSubject> {
   return weakestSubject(
@@ -57,9 +58,10 @@ export function recordEvents(events: GameEvent[], opts: { storage?: Storage | nu
   let progress = readProgress({ storage, today: opts.today });
   const coinsBefore = progress.coins;
   const streak = storage ? currentStreak(storage) : 0;
+  const track = storage ? trackFromStorage(storage).id : undefined;
   const result: RecordResult = { progress, xpGained: 0, rankedUp: false, newBadges: [], completedMissions: [] };
   for (const e of events) {
-    const r = applyEvent(progress, e, { streak });
+    const r = applyEvent(progress, e, { streak, track });
     progress = r.progress;
     result.xpGained += r.xpGained;
     result.rankedUp ||= r.rankedUp;

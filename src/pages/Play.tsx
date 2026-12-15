@@ -13,6 +13,7 @@ import { useCoins } from '../hooks/useCoins';
 import { usePlayFilters } from '../hooks/usePlayFilters';
 import { gamesFor } from '../game/catalog';
 import { ranksFor, rankForXp } from '../game/xp';
+import { trackXp } from '../game/progress';
 import { useTrack } from '../lib/tracks';
 
 const RANK_SEEN_KEY = 'cpa-rank-seen';
@@ -38,7 +39,8 @@ export const Play: React.FC = () => {
   const { coins } = useCoins();
   const { subject, type, topic, setFilters, query } = usePlayFilters();
   const ranks = ranksFor(track.id);
-  const current = rankForXp(progress.xp, track.id).rank;
+  const xp = trackXp(progress, track.id);
+  const current = rankForXp(xp, track.id).rank;
   const [promoted, setPromoted] = useState(false);
 
   useEffect(() => {
@@ -88,7 +90,7 @@ export const Play: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         <div className="lg:col-span-2 flex items-center gap-4">
           <div className="flex-1">
-            <RankCard xp={progress.xp} coins={coins} />
+            <RankCard xp={xp} coins={coins} />
           </div>
           {!promoted && <Ody expression="happy" size={104} className="hidden sm:inline-flex shrink-0" />}
         </div>
