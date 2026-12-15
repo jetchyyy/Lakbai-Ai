@@ -1,5 +1,5 @@
 import React, { useEffect, useSyncExternalStore } from 'react';
-import type { Flashcard, GlossaryEntry, LightningItem, Question, SubjectCode } from '../types';
+import type { Flashcard, GlossaryEntry, LightningItem, Question, Situation, SubjectCode } from '../types';
 
 /**
  * Study content, loaded one subject at a time.
@@ -13,8 +13,8 @@ import type { Flashcard, GlossaryEntry, LightningItem, Question, SubjectCode } f
  * or call loadSubjects() first.
  */
 
-export type ContentKind = 'quizzes' | 'flashcards' | 'glossary' | 'lightning';
-export const CONTENT_KINDS: ContentKind[] = ['quizzes', 'flashcards', 'glossary', 'lightning'];
+export type ContentKind = 'quizzes' | 'flashcards' | 'glossary' | 'lightning' | 'situations';
+export const CONTENT_KINDS: ContentKind[] = ['quizzes', 'flashcards', 'glossary', 'lightning', 'situations'];
 
 type Loader = () => Promise<{ default: unknown }>;
 const FILES: Record<ContentKind, Record<string, Loader>> = {
@@ -22,6 +22,7 @@ const FILES: Record<ContentKind, Record<string, Loader>> = {
   flashcards: import.meta.glob<{ default: unknown }>('./flashcards/*.json'),
   glossary: import.meta.glob<{ default: unknown }>('./glossary/*.json'),
   lightning: import.meta.glob<{ default: unknown }>('./lightning/*.json'),
+  situations: import.meta.glob<{ default: unknown }>('./situations/*.json'),
 };
 
 const store: Record<ContentKind, Map<SubjectCode, unknown[]>> = {
@@ -29,6 +30,7 @@ const store: Record<ContentKind, Map<SubjectCode, unknown[]>> = {
   flashcards: new Map(),
   glossary: new Map(),
   lightning: new Map(),
+  situations: new Map(),
 };
 const pending = new Map<string, Promise<void>>();
 
@@ -104,6 +106,8 @@ export const questionsOf = (codes: readonly SubjectCode[]) => read<Question>('qu
 export const flashcardsOf = (codes: readonly SubjectCode[]) => read<Flashcard>('flashcards', codes);
 export const glossaryOf = (codes: readonly SubjectCode[]) => read<GlossaryEntry>('glossary', codes);
 export const lightningOf = (codes: readonly SubjectCode[]) => read<LightningItem>('lightning', codes);
+/** Board-style situations (case + 5 items); only some subjects (the NLE papers) have them. */
+export const situationsOf = (codes: readonly SubjectCode[]) => read<Situation>('situations', codes);
 
 /** Test helper: put content straight into the store. */
 export function _setContent(kind: ContentKind, code: SubjectCode, items: unknown[]) {

@@ -15,6 +15,19 @@ export interface Question {
   topic: string;
   reference: string; // E.g., "PFRS 15", "NIRC Sec. 24"
   category: QuestionCategory;
+  /** Board-style situation (case) this item belongs to; shared by the situation's 5 items. */
+  situation?: string;
+}
+
+/**
+ * A board-exam "situation": one case followed by its items (NLE papers: 5 items each,
+ * 20 situations per 100-item paper). Lives in src/data/situations/<subject>.json.
+ */
+export interface Situation {
+  id: string; // e.g. "np1-s01"
+  topic: string;
+  text: string;
+  questions: Question[]; // ids like "np1-s01-1"
 }
 
 export interface Subject {

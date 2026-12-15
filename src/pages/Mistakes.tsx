@@ -158,6 +158,12 @@ export const Mistakes: React.FC = () => {
                   </button>
                 </div>
 
+                {q.situation && (
+                  <p className="text-xs italic leading-relaxed text-slate-500 dark:text-slate-400 mb-3 pl-3 border-l-2 border-slate-200 dark:border-slate-700 whitespace-pre-line">
+                    {q.situation}
+                  </p>
+                )}
+
                 {/* Question */}
                 <p className="font-sans font-bold text-sm text-slate-800 dark:text-slate-100 leading-relaxed mb-4">
                   {q.question}

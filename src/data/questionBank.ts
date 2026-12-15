@@ -1,7 +1,7 @@
 import type { Question, SubjectCode } from '../types';
 import { SUBJECT_CODES } from '../types';
 import { filterByQuestionType, type QuestionTypeFilter } from '../lib/questionCategory';
-import { questionsOf } from './content';
+import { questionsOf, situationsOf } from './content';
 
 /**
  * Questions per subject, read from the content store (see ./content.ts). A subject that
@@ -32,6 +32,15 @@ export function subjectOf(questionId: string): SubjectCode {
   return questionId.split('-')[0].toUpperCase() as SubjectCode;
 }
 
+/** Situation items flattened, each carrying its situation's text. */
+export function situationQuestionsOf(subject: SubjectCode): Question[] {
+  return situationsOf([subject]).flatMap((s) => s.questions.map((q) => ({ ...q, situation: s.text })));
+}
+
 export function findQuestion(questionId: string): Question | undefined {
-  return QUESTIONS_BY_SUBJECT[subjectOf(questionId)]?.find((q) => q.id === questionId);
+  const subject = subjectOf(questionId);
+  return (
+    QUESTIONS_BY_SUBJECT[subject]?.find((q) => q.id === questionId) ??
+    situationQuestionsOf(subject).find((q) => q.id === questionId)
+  );
 }

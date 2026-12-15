@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check one certification's content files against the app's content rules.
 
-Usage: python3 scripts/validate-cert-content.py CTT [quizzes|study|all]
+Usage: python3 scripts/validate-cert-content.py CTT [quizzes|study|situations|all]
+       (situations: NLE papers only, src/data/situations/<code>.json; not part of "all")
 
 Topics come from docs/research/certs/topics.json ({"CTT": ["topic", ...], ...}),
 or docs/research/nle/topics.json for the NLE papers (NP1-NP5).
@@ -93,6 +94,42 @@ if part in ('study', 'all'):
         need(sum(g.get('topic') == t for g in gl) >= 12, f'glossary: need 12+ for topic: {t}')
         need(sum(l.get('topic') == t for l in lt) >= 6, f'lightning: need 6+ for topic: {t}')
     print(f'study: {len(fc)} flashcards, {len(gl)} glossary, {len(lt)} lightning')
+
+if part == 'situations':
+    # Board-style cases: 25+ situations, each a case text + exactly 5 items (a 100-item paper is 20 of them).
+    sits = json.loads((ROOT / f'src/data/situations/{low}.json').read_text())
+    keys = {'id', 'question', 'options', 'answer', 'explanation', 'difficulty', 'topic', 'reference', 'category'}
+    sids = [x.get('id') for x in sits]
+    need(len(set(sids)) == len(sids), 'situations: duplicate ids')
+    need(len(sits) >= 25, f'situations: {len(sits)} (need 25+)')
+    qs = []
+    for x in sits:
+        sid = x.get('id')
+        need(set(x) == {'id', 'topic', 'text', 'questions'}, f'{sid}: fields must be exactly id, topic, text, questions')
+        need(re.fullmatch(rf'{low}-s\d{{2}}', str(sid)) is not None, f'{sid}: id must look like {low}-s01')
+        need(x.get('topic') in topics, f'{sid}: topic not in syllabus: {x.get("topic")}')
+        need(len(x.get('text', '')) >= 120, f'{sid}: situation text too short (120+ chars)')
+        items = x.get('questions', [])
+        need(len(items) == 5, f'{sid}: needs exactly 5 questions (got {len(items)})')
+        for k, q in enumerate(items, 1):
+            i = q.get('id')
+            qs.append(q)
+            need(set(q) == keys, f'{i}: fields must be exactly {sorted(keys)}')
+            need(i == f'{sid}-{k}', f'{i}: id must be {sid}-{k}')
+            need(isinstance(q.get('options'), list) and len(q['options']) == 4 and len(set(q['options'])) == 4, f'{i}: needs 4 distinct options')
+            need(q.get('answer') in (0, 1, 2, 3), f'{i}: answer must be 0-3')
+            need(q.get('difficulty') in ('easy', 'medium', 'hard'), f'{i}: bad difficulty')
+            need(q.get('category') in ('theory', 'problem'), f'{i}: bad category')
+            need(q.get('topic') in topics, f'{i}: topic not in syllabus')
+            need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
+            need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
+    used = {x.get('topic') for x in sits}
+    need(len(used) >= min(8, len(topics)), f'situations: cover 8+ syllabus topics (got {len(used)})')
+    if qs:
+        answers = [q['answer'] for q in qs if q.get('answer') in (0, 1, 2, 3)]
+        share = max(answers.count(k) for k in range(4)) / len(answers)
+        need(share <= 0.35, f'situations: answer key is lopsided ({share:.0%} on one letter)')
+    print(f'situations: {len(sits)} situations, {len(qs)} items')
 
 if errors:
     print(f'{len(errors)} problem(s):')

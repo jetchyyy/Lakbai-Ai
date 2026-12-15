@@ -274,9 +274,9 @@ const AppShell: React.FC = () => {
               <Route path="/subjects" element={<Needs kinds={['quizzes']}><Subjects /></Needs>} />
               <Route path="/quiz" element={<Needs kinds={['quizzes']}><Quiz /></Needs>} />
               <Route path="/practice" element={<Needs kinds={['quizzes']}><Practice /></Needs>} />
-              <Route path="/mock-exam" element={<Needs kinds={['quizzes']}><MockExam /></Needs>} />
+              <Route path="/mock-exam" element={<Needs kinds={['quizzes', 'situations']}><MockExam /></Needs>} />
               <Route path="/flashcards" element={<Needs kinds={['flashcards']}><Flashcards /></Needs>} />
-              <Route path="/mistakes" element={<Needs kinds={['quizzes']}><Mistakes /></Needs>} />
+              <Route path="/mistakes" element={<Needs kinds={['quizzes', 'situations']}><Mistakes /></Needs>} />
               <Route path="/ody" element={<Needs kinds={['quizzes']}><OdyChat /></Needs>} />
               <Route path="/study-plan" element={<StudyPlan />} />
               <Route path="/analytics" element={<Analytics />} />

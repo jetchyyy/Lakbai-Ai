@@ -21,8 +21,16 @@ export interface Track {
    * The mock exam: items drawn from the track's pool, time limit, passing mark.
    * With `papers`, it's board style: the person picks one subject paper with that many items
    * (and `minutes` is per paper), freshly reshuffled from the bank every time.
+   * With `situations`, a paper is that many situations (a case + its items, 5 each) instead of
+   * standalone items, when the subject has enough situations in src/data/situations.
    */
-  mock: { items: number | 'all'; minutes: number; passing: number; papers?: Partial<Record<SubjectCode, number>> };
+  mock: {
+    items: number | 'all';
+    minutes: number;
+    passing: number;
+    papers?: Partial<Record<SubjectCode, number>>;
+    situations?: number;
+  };
 }
 
 const ALL_TRACKS: Record<TrackId, Track> = {
@@ -79,7 +87,8 @@ const ALL_TRACKS: Record<TrackId, Track> = {
     subjects: ['NP1', 'NP2', 'NP3', 'NP4', 'NP5'],
     // RA 9173: 75% general average, no paper below 60%. 100 items per paper (PRC exam program).
     // Two hours per paper over two days (PRC exam program, Feb 2026; docs/research/nle/overview.md).
-    mock: { items: 100, minutes: 120, passing: 75, papers: { NP1: 100, NP2: 100, NP3: 100, NP4: 100, NP5: 100 } },
+    // Each paper is 20 situations x 5 items (PRC NLE format; e.g. NP1 simulated exams).
+    mock: { items: 100, minutes: 120, passing: 75, papers: { NP1: 100, NP2: 100, NP3: 100, NP4: 100, NP5: 100 }, situations: 20 },
   },
 };
 

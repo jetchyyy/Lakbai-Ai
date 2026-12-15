@@ -11,11 +11,12 @@ import { ScoreModal } from '../components/quiz/ScoreModal';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useQuiz } from '../hooks/useQuiz';
 import { useFreeLimits } from '../lib/plan';
-import { buildMockPaper } from '../lib/mockExam';
+import { buildMockPaper, buildSituationPaper, type SituationItem } from '../lib/mockExam';
 import { Question, SubjectCode } from '../types';
 import subjectsData from '../data/subjects.json';
 
 import { getPool } from '../data/questionBank';
+import { situationsOf } from '../data/content';
 import { useTrack } from '../lib/tracks';
 
 export const MockExam: React.FC = () => {
@@ -99,7 +100,7 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
 
 const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
   const navigate = useNavigate();
-  const [examQuestions, setExamQuestions] = useState<Question[]>([]);
+  const [examQuestions, setExamQuestions] = useState<(Question & Partial<SituationItem>)[]>([]);
   const [isReady, setIsReady] = useState(false);
   const [isConfirmingSubmit, setIsConfirmingSubmit] = useState(false);
   const track = useTrack();
@@ -108,9 +109,13 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
 
   useEffect(() => {
     // Board style (CPA): one subject's paper. Otherwise the track's whole pool (certifications: their exam length).
-    const paper = subject
-      ? buildMockPaper(getPool(subject, 'all'), mock.papers?.[subject] ?? mock.items)
-      : buildMockPaper(getPool('ALL', 'all', null, track.subjects), mock.items);
+    // Situational boards (NLE): 20 situations x 5 items, when the paper has enough situations.
+    const situations = subject && mock.situations ? situationsOf([subject]) : [];
+    const paper = subject && mock.situations && situations.length >= mock.situations
+      ? buildSituationPaper(situations, mock.situations)
+      : subject
+        ? buildMockPaper(getPool(subject, 'all'), mock.papers?.[subject] ?? mock.items)
+        : buildMockPaper(getPool('ALL', 'all', null, track.subjects), mock.items);
     setExamQuestions(paper);
     setIsReady(true);
   }, [track, mock.items, mock.papers, subject]);
@@ -144,6 +149,11 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
 
   const currentQuestion = examQuestions[currentIdx];
   const totalQuestions = examQuestions.length;
+  // Item range of the current situation, e.g. items 6-10.
+  const situationNo = currentQuestion.situationNo;
+  const situationItems = situationNo
+    ? examQuestions.flatMap((q, i) => (q.situationNo === situationNo ? [i + 1] : []))
+    : [];
 
   const handleNext = () => {
     if (currentIdx < totalQuestions - 1) {
@@ -225,6 +235,16 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
           
           {/* Question panel (Left 3 columns) */}
           <div className="lg:col-span-3 space-y-6">
+            {currentQuestion.situation && (
+              <Card className="p-5 md:p-6 border-l-4 border-l-blue-600">
+                <p className="text-[10px] font-extrabold tracking-wider text-blue-600 dark:text-blue-400 uppercase mb-2">
+                  Situation {situationNo} &bull; Items {situationItems[0]}&ndash;{situationItems[situationItems.length - 1]}
+                </p>
+                <p className="text-sm md:text-[15px] italic leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
+                  {currentQuestion.situation}
+                </p>
+              </Card>
+            )}
             <Card className="p-6 relative">
               {/* Question metadata */}
               <div className="flex justify-between items-center mb-4">
@@ -302,15 +322,17 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
               </h4>
 
               <div className="grid grid-cols-5 gap-2 max-h-[250px] overflow-y-auto pr-1">
-                {examQuestions.map((_, idx) => {
+                {examQuestions.map((q, idx) => {
                   const isAnswered = selectedAnswers[idx] !== undefined;
                   const isCurrent = idx === currentIdx;
+                  const inCurrentSituation = !!situationNo && q.situationNo === situationNo;
 
                   return (
                     <button
                       key={idx}
                       onClick={() => setCurrentIdx(idx)}
-                      className={`h-8 rounded-lg flex items-center justify-center text-xs font-bold border transition-all ${
+                      title={q.situationNo ? `Situation ${q.situationNo}` : undefined}
+                      className={`h-8 rounded-lg ${inCurrentSituation && !isCurrent ? 'ring-1 ring-blue-300 dark:ring-blue-800' : ''} flex items-center justify-center text-xs font-bold border transition-all ${
                         isCurrent
                           ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
                           : isAnswered

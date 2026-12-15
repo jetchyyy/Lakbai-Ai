@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Check that the right answer can't be spotted by its length.
+
+Usage: python3 scripts/check-choice-bias.py RFBT [--list]
+       python3 scripts/check-choice-bias.py NP1 --situations [--list]
+
+Reads src/data/quizzes/<code>.json (or src/data/situations/<code>.json with --situations).
+Fails when, across the file:
+  - the correct choice is the single longest choice in more than 30% of items (random is ~25%),
+  - the correct choice is a giveaway (over 1.25x and 10+ characters longer than every other choice) in more than 5%,
+  - the correct choice is the single shortest choice in more than 35% (the bias flipped).
+--list prints the ids of the giveaway items and the longest-correct items to fix.
+"""
+import json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+code = sys.argv[1].lower()
+sit = '--situations' in sys.argv
+path = ROOT / f'src/data/{"situations" if sit else "quizzes"}/{code}.json'
+data = json.loads(path.read_text())
+qs = [q for s in data for q in s['questions']] if sit else data
+
+longest, giveaway, shortest = [], [], []
+for q in qs:
+    lens = [len(o) for o in q['options']]
+    c = lens[q['answer']]
+    others = [l for i, l in enumerate(lens) if i != q['answer']]
+    if c > max(others):
+        longest.append(q['id'])
+        if c > 1.25 * max(others) and c - max(others) >= 10:
+            giveaway.append(q['id'])
+    if c < min(others):
+        shortest.append(q['id'])
+
+n = len(qs)
+rows = [('longest', longest, 0.30), ('giveaway', giveaway, 0.05), ('shortest', shortest, 0.35)]
+ok = True
+for name, ids, cap in rows:
+    share = len(ids) / n if n else 0
+    flag = 'OK ' if share <= cap else 'BAD'
+    ok &= share <= cap
+    print(f'{flag} {name:9s} {len(ids):4d}/{n} = {share:.0%} (max {cap:.0%})')
+if '--list' in sys.argv:
+    print('giveaway:', ' '.join(giveaway))
+    print('longest :', ' '.join(i for i in longest if i not in giveaway))
+sys.exit(0 if ok else 1)
