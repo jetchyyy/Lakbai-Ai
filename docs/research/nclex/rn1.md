@@ -4,6 +4,12 @@
 
 > **Main finding:** RN1 is the largest block of the exam, and it is the block where Filipino-trained nurses lose points: **who may do what (delegation), who decides what (consent, orders), what to do first (priorities), and what protective gear when (CDC precautions)**. Items are US-law and US-policy based; never use Philippine rules. When two answers are both "good care", NCLEX wants the **safest, most within-scope, most client-centered, and first** action.
 
+**Do not test (too uncertain or state-specific for items):**
+- LPN/LVN IV push, central line, blood or IV-start tasks; UAP glucose checks, antiembolic stockings, medication-aide duties (state or facility rules).
+- Hospital color codes; non-violent restraint renewal intervals (CMS details); verbal-order bans for chemotherapy.
+- State-specific mandated reporting (IPV, gunshot/stab wounds); whether refusing a staffing assignment is abandonment.
+- SARS-CoV-2 precaution type; negative-pressure air-change numbers; protective-environment food rules.
+
 General rules for writers (apply to every topic below):
 - "Client" and "primary health care provider (HCP)" are the exam's words [O]. UAP means any unlicensed assistive personnel [O].
 - Default client is an adult; default setting is a hospital unless stated [O].
@@ -14,16 +20,16 @@ General rules for writers (apply to every topic below):
 
 ## Topic 1. Delegation, Assignment & Supervision (RN, LPN/LVN & UAP)
 
-Definitions [O/S; ANA/NCSBN Joint Statement on Delegation 2016]:
+Definitions [S; ANA/NCSBN Joint Statement on Delegation 2016; wording not re-read from the PDF]:
 - **Assignment** = the transfer of responsibility and **accountability** for tasks within the person's **scope** (routine assignment to LPN/UAP per role). **Delegation** = transfer of responsibility for a task while the **RN retains accountability** for the overall outcome.
-- **Five Rights of Delegation:** right **task**, right **circumstance**, right **person**, right **direction/communication**, right **supervision/evaluation** [O, test plan names these].
+- **Five Rights of Delegation:** right **task**, right **circumstance**, right **person**, right **direction/communication**, right **supervision/evaluation** [O NCSBN/ANA; names confirmed from search excerpts of the 2016 NCSBN guidelines, the PDF text itself could not be read].
 - Delegation decision order: law/scope of practice first, then facility policy and job description, then client stability and complexity, then the delegatee's competency.
 
 **RN-only (cannot delegate to LPN/LVN or UAP):**
 - Initial and **comprehensive assessment**, nursing diagnosis, care planning, evaluation of care [S].
 - **Initial teaching** and teaching of new/complex content (discharge teaching of new diagnosis, new insulin).
 - **Unstable or unpredictable** clients, new admissions (initial), clients with **changing conditions**.
-- Triage and **clinical judgment**, interpreting data (e.g., interpret lab values/ECG), **IV push meds in many states** for LPN [W], blood transfusion initiation (RN) [S/W per state], central line care [S].
+- Triage and **clinical judgment**, interpreting data (e.g., interpret lab values/ECG), **IV push meds** (LPN scope varies by state; NCSBN notes boards of nursing differ widely, so unverified as a key: avoid) [W], blood transfusion initiation (RN) [S/W per state], central line care [S].
 - Making a final decision on care after a change in condition; **evaluating** response to an intervention.
 
 **LPN/LVN may [S]:** care for **stable** clients with predictable outcomes; reinforce teaching the RN did; collect data (vitals, intake and output, focused observations); give oral, subcutaneous, intramuscular, topical meds; tube feeding and bolus; insert/remove urinary catheter; **wound care, dressing changes** (simple); suction; trach care on established trach; **monitor** IV fluids at a **peripheral** site (starting/adding IV meds varies by state [W]). Cannot do: initial assessment/teaching, develop plan of care, give **IV push meds** or blood products [S, many states], manage **central lines**.
@@ -152,15 +158,15 @@ Source: CDC/HICPAC **2007 Guideline for Isolation Precautions** (updated 2019 ap
 - **Needle-stick:** **wash with soap and water**, **report immediately**, seek **post-exposure prophylaxis** (HIV PEP **within hours (ideally ≤2 h, no later than 72 h)**), follow-up testing [O, CDC].
 - **Bloodborne pathogen exposure** is reported to **employee health/supervisor** at once [S].
 
-**Transmission-based precautions** (in addition to standard) [O CDC]:
+**Transmission-based precautions** (in addition to standard) [S; CDC Isolation Precautions Guideline 2007, last updated 2023. The Appendix A page could not be opened here; C. difficile = contact + soap and water was confirmed from the CDC table listing, the rest is standard textbook content]:
 
 | Type | Diseases (common NCLEX) | PPE / room |
 |---|---|---|
 | **Airborne** | **Tuberculosis (pulmonary/laryngeal), measles (rubeola), varicella (chickenpox), disseminated or immunocompromised herpes zoster (shingles)**, SARS-CoV-2 (per current CDC healthcare guidance: N95 for aerosol-generating procedures, and often for suspected/confirmed per local policy) [O/W] | **Airborne infection isolation room (AIIR)**: **negative pressure**, 6-12 air changes/hour (existing) or ≥12 (new construction), door closed; **N95 respirator (fit-tested)** or PAPR; client wears **surgical mask** outside the room (transport); non-immune staff should **not** enter for measles/varicella |
-| **Droplet** (large particles >5 microns, travel ≤3-6 ft) | **Influenza, pertussis, mumps, rubella, adenovirus, RSV, parvovirus B19, meningococcal meningitis (until 24 h of effective therapy), **Haemophilus influenzae type b**, diphtheria (pharyngeal), **Mycoplasma pneumoniae**, group A strep pneumonia/pharyngitis (first 24 h), SARS-CoV-2 (often droplet + contact + eye protection in older guidance) | **Private room** (or cohort); **surgical mask** when within 3-6 ft of client; client wears mask for transport; door may stay open |
-| **Contact** | **MRSA, VRE, *C. difficile*, norovirus, rotavirus, scabies, lice, impetigo, **RSV** (also), abscess, wound infection, **CRE**, ESBL, **Candida auris**, **herpes simplex (neonatal/disseminated)**, hepatitis A (diapered), **respiratory syncytial virus**, **cellulitis with drainage**, localized zoster in immunocompetent (standard + cover lesions) | **Gown and gloves** on room entry; **private room** (or cohort); **dedicated equipment** (stethoscope, BP cuff, thermometer) left in room; **soap and water** for C. diff/norovirus; **bleach-based (sporicidal) cleaning** for C. diff |
+| **Droplet** (large particles >5 microns, travel ≤3-6 ft) | Influenza, pertussis, mumps, rubella, adenovirus, parvovirus B19, meningococcal meningitis (until 24 h of effective therapy), Haemophilus influenzae type b, diphtheria (pharyngeal), Mycoplasma pneumoniae, group A strep pneumonia/pharyngitis (first 24 h), SARS-CoV-2 (often droplet + contact + eye protection in older guidance) | **Private room** (or cohort); **surgical mask** when within 3-6 ft of client; client wears mask for transport; door may stay open |
+| **Contact** | MRSA, VRE, *C. difficile*, norovirus, rotavirus, scabies, lice, impetigo, abscess, wound infection, CRE, ESBL, Candida auris, herpes simplex (neonatal/disseminated), hepatitis A (diapered), respiratory syncytial virus (RSV), cellulitis with drainage, localized zoster in immunocompetent (standard + cover lesions) | **Gown and gloves** on room entry; **private room** (or cohort); **dedicated equipment** (stethoscope, BP cuff, thermometer) left in room; **soap and water** for C. diff/norovirus; **bleach-based (sporicidal) cleaning** for C. diff |
 
-- **Special combinations:** **Disseminated varicella/zoster, SARS-CoV-2** (some guidance), **hemorrhagic fever** (viral) require contact + extra (airborne/droplet) precautions in a special isolation room [S/W].
+- **Special combinations:** **varicella and disseminated zoster = airborne + contact**; **viral hemorrhagic fever** needs special isolation per CDC [S]. **SARS-CoV-2** wording changes often: unverified, avoid [W].
 - **Standard precautions only:** **HIV, hepatitis B/C, tetanus, non-draining localized, chlamydia/gonorrhea/syphilis**, pneumonia pneumococcal, **TB meningitis without pulmonary** involvement [O/S], **cytomegalovirus**, **lyme**.
 - **Protective environment / reverse isolation:** for **allogeneic hematopoietic stem cell transplant (HSCT)** recipients: **positive-pressure room**, HEPA filtration, **no live plants/fresh flowers**, no fresh fruits with thin skin per older guidance [S/W], **neutropenic precautions** (ANC <500 or <1,000): private room, **hand hygiene**, no rectal temps/suppositories/enemas, no fresh-cut flowers, avoid sick visitors, **no raw/undercooked foods**, daily bath; **fever ≥38.3 C (101 F) single or ≥38.0 C (100.4 F) ≥1 h = emergency** (cultures, antibiotics within 60 min) [S/O IDSA].
 - **Transporting** client in isolation: limit; mask the client for airborne/droplet; cover wounds for contact; **notify receiving area**.
@@ -248,8 +254,9 @@ Source: CDC/HICPAC **2007 Guideline for Isolation Precautions** (updated 2019 ap
 10. **Safety > comfort**; **client's request** is respected unless it is unsafe/illegal.
 
 ## Items I could not verify (use [W], avoid as an answer key)
+- Table rows above for **SARS-CoV-2** and the exact air-change numbers.
 - State-specific LPN/LVN limits (IV push, central line, blood) and UAP glucose/stocking tasks.
 - Current facility **color codes**.
 - Exact CMS **non-violent restraint** renewal intervals; use "per facility policy" in keys.
 - Present **COVID-19 isolation** wording (CDC healthcare guidance changes often); avoid SARS-CoV-2 as a key.
-- AHA 2025 infant/child choking specifics (see rn4).
+- Infant/child choking and CPR numbers are now verified against AHA 2025 text (see rn4).
