@@ -7,7 +7,7 @@ describe('questionBank', () => {
   beforeAll(() => loadSubjects(SUBJECT_CODES));
   it('holds at least 600 questions, one pool per subject code', () => {
     const perSubject = Object.values(QUESTIONS_BY_SUBJECT).reduce((n, qs) => n + qs.length, 0);
-    expect(getPool('ALL', 'all')).toHaveLength(perSubject);
+    expect(getPool('ALL', 'all', null, undefined, true)).toHaveLength(perSubject);
     expect(perSubject).toBeGreaterThanOrEqual(600);
     expect(Object.keys(QUESTIONS_BY_SUBJECT).sort()).toEqual([...SUBJECT_CODES].sort());
   });
