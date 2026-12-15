@@ -50,3 +50,9 @@ CHECKS before committing:
      checkout, symlink the main repo's node_modules temporarily and remove the link afterwards).
 Commit only your target file: "content(<code>): stronger distractors[ <id range>]" (Conventional Commits).
 Final reply: commit SHA, how many items you changed, and 3 before/after examples.
+
+## Lean mode (when the task says "lean")
+Save usage: skim each item once; only rewrite choices that are clearly weak (absurd, wrong context,
+overstatement, shape tell). Leave computation items and already-plausible choices alone. Edit the
+explanation by adding or replacing one short sentence about the new choices; do not rewrite it.
+Run the checks once at the end, not after every item. Keep your final reply under 10 lines.
