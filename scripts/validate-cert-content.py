@@ -2,10 +2,16 @@
 """Check one certification's content files against the app's content rules.
 
 Usage: python3 scripts/validate-cert-content.py CTT [quizzes|study|situations|all]
-       (situations: NLE papers only, src/data/situations/<code>.json; not part of "all")
+       (situations: NLE papers and NCLEX-RN subjects, src/data/situations/<code>.json; not part of "all")
 
 Topics come from docs/research/certs/topics.json ({"CTT": ["topic", ...], ...}),
-or docs/research/nle/topics.json for the NLE papers (NP1-NP5).
+docs/research/nle/topics.json for the NLE papers (NP1-NP5), or
+docs/research/nclex/topics.json for the NCLEX-RN subjects (RN1-RN4).
+
+NCLEX-RN items may be select-all-that-apply (SATA): they carry an extra `select` list (sorted,
+unique indexes of every correct option, 2+), have 5-6 distinct options, and `answer` equals
+`select[0]`. Everything else is a 4-option multiple-choice item with the usual rules.
+NCLEX-RN case studies have exactly 6 items (NLE situations have 5), and a subject needs 10+.
 Mirrors src/data/content.test.ts and questionBank.test.ts so writers can check
 their files before the subject goes live in subjects.json.
 """
@@ -16,8 +22,14 @@ ROOT = Path(__file__).resolve().parent.parent
 code = sys.argv[1].upper()
 part = sys.argv[2] if len(sys.argv) > 2 else 'all'
 low = code.lower()
-# NLE papers (NP1-NP5) keep their syllabus in docs/research/nle/topics.json.
-topics_file = 'docs/research/nle/topics.json' if re.fullmatch(r'NP[1-5]', code) else 'docs/research/certs/topics.json'
+# NLE papers (NP1-NP5) and NCLEX-RN subjects (RN1-RN4) keep their syllabus in their own topics.json.
+rn = re.fullmatch(r'RN[1-4]', code) is not None
+if rn:
+    topics_file = 'docs/research/nclex/topics.json'
+elif re.fullmatch(r'NP[1-5]', code):
+    topics_file = 'docs/research/nle/topics.json'
+else:
+    topics_file = 'docs/research/certs/topics.json'
 topics = json.loads((ROOT / topics_file).read_text())[code]
 errors = []
 
@@ -28,32 +40,62 @@ def need(cond, msg):
     if not cond:
         errors.append(msg)
 
+BASE_KEYS = {'id', 'question', 'options', 'answer', 'explanation', 'difficulty', 'topic', 'reference', 'category'}
+
+def check_choices(q, i):
+    """Options and answer key: 4-option MCQ, or (NCLEX-RN only) SATA with `select`."""
+    opts = q.get('options')
+    if 'select' in q:
+        need(rn, f'{i}: select-all-that-apply items are for NCLEX-RN subjects only')
+        need(set(q) == BASE_KEYS | {'select'}, f'{i}: SATA fields must be exactly {sorted(BASE_KEYS | {"select"})}')
+        need(isinstance(opts, list) and len(opts) in (5, 6) and len(set(opts)) == len(opts), f'{i}: SATA needs 5-6 distinct options')
+        sel = q.get('select')
+        ok = isinstance(sel, list) and len(sel) >= 2 and all(isinstance(k, int) and not isinstance(k, bool) for k in sel)
+        need(ok, f'{i}: select must be a list of 2+ option indexes')
+        if ok:
+            need(sel == sorted(set(sel)), f'{i}: select must be sorted and unique')
+            need(all(0 <= k < len(opts or []) for k in sel), f'{i}: select index out of range')
+            need(len(sel) < len(opts or []), f'{i}: select cannot be every option')
+            need(q.get('answer') == sel[0], f'{i}: answer must equal select[0]')
+    else:
+        need(set(q) == BASE_KEYS, f'{i}: fields must be exactly {sorted(BASE_KEYS)} (got {sorted(q)})')
+        need(isinstance(opts, list) and len(opts) == 4 and len(set(opts)) == 4, f'{i}: needs 4 distinct options')
+        need(q.get('answer') in (0, 1, 2, 3), f'{i}: answer must be 0-3')
+
+def key_shares(items):
+    """Share of MCQ items on the most common answer letter (SATA items have no single key)."""
+    answers = [q['answer'] for q in items if 'select' not in q and q.get('answer') in (0, 1, 2, 3)]
+    return max(answers.count(k) for k in range(4)) / len(answers) if answers else 0
+
 if part in ('quizzes', 'all'):
     qs = load('quizzes')
     ids = [q.get('id') for q in qs]
     need(len(set(ids)) == len(ids), 'quizzes: duplicate ids')
-    keys = {'id', 'question', 'options', 'answer', 'explanation', 'difficulty', 'topic', 'reference', 'category'}
     for q in qs:
         i = q.get('id')
-        need(set(q) == keys, f'{i}: fields must be exactly {sorted(keys)} (got {sorted(q)})')
+        check_choices(q, i)
         need(re.fullmatch(rf'{low}-\d{{3}}', str(i)) is not None, f'{i}: id must look like {low}-001')
-        need(isinstance(q.get('options'), list) and len(q['options']) == 4 and len(set(q['options'])) == 4, f'{i}: needs 4 distinct options')
-        need(q.get('answer') in (0, 1, 2, 3), f'{i}: answer must be 0-3')
         need(q.get('difficulty') in ('easy', 'medium', 'hard'), f'{i}: bad difficulty')
         need(q.get('category') in ('theory', 'problem'), f'{i}: bad category')
         need(q.get('topic') in topics, f'{i}: topic not in syllabus: {q.get("topic")}')
         need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
         need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
+    # NCLEX-RN subjects have more topics for fewer items, so their per-topic floors are lower.
+    min_q, min_fc, min_gl, min_lt = (8, 5, 3, 3) if rn else (15, 12, 12, 6)
     for t in topics:
         n = sum(q.get('topic') == t for q in qs)
-        need(n >= 15, f'quizzes: topic has {n} questions (need 15+): {t}')
+        need(n >= min_q, f'quizzes: topic has {n} questions (need {min_q}+): {t}')
     if qs:
-        answers = [q['answer'] for q in qs if q.get('answer') in (0, 1, 2, 3)]
-        share = max(answers.count(k) for k in range(4)) / len(answers)
+        share = key_shares(qs)
         need(share <= 0.4, f'quizzes: answer key is lopsided ({share:.0%} on one letter)')
         probs = sum(q.get('category') == 'problem' for q in qs) / len(qs)
         need(probs >= 0.3, f'quizzes: only {probs:.0%} problem questions (need 30%+)')
-    print(f'quizzes: {len(qs)} questions')
+    if rn:
+        nsata = sum('select' in q for q in qs)
+        need(nsata >= 0.15 * len(qs), f'quizzes: only {nsata} SATA items of {len(qs)} (need about 25%, at least 15%)')
+        print(f'quizzes: {len(qs)} questions ({nsata} select-all-that-apply)')
+    else:
+        print(f'quizzes: {len(qs)} questions')
 
 if part in ('study', 'all'):
     fc, gl, lt = load('flashcards'), load('glossary'), load('lightning')
@@ -90,18 +132,20 @@ if part in ('study', 'all'):
         share = sum(bool(l.get('isTrue')) for l in lt) / len(lt)
         need(0.35 <= share <= 0.65, f'lightning: {share:.0%} true (need 35-65%)')
     for t in topics:
-        need(sum(f.get('topic') == t for f in fc) >= 12, f'flashcards: need 12+ for topic: {t}')
-        need(sum(g.get('topic') == t for g in gl) >= 12, f'glossary: need 12+ for topic: {t}')
-        need(sum(l.get('topic') == t for l in lt) >= 6, f'lightning: need 6+ for topic: {t}')
+        need(sum(f.get('topic') == t for f in fc) >= min_fc, f'flashcards: need {min_fc}+ for topic: {t}')
+        need(sum(g.get('topic') == t for g in gl) >= min_gl, f'glossary: need {min_gl}+ for topic: {t}')
+        need(sum(l.get('topic') == t for l in lt) >= min_lt, f'lightning: need {min_lt}+ for topic: {t}')
     print(f'study: {len(fc)} flashcards, {len(gl)} glossary, {len(lt)} lightning')
 
 if part == 'situations':
-    # Board-style cases: 25+ situations, each a case text + exactly 5 items (a 100-item paper is 20 of them).
+    # NLE board situations: 25+, each a case text + exactly 5 items (a 100-item paper is 20 of them).
+    # NCLEX-RN case studies (Next Gen): 10+, each a case text + exactly 6 items, MCQ or SATA.
     sits = json.loads((ROOT / f'src/data/situations/{low}.json').read_text())
-    keys = {'id', 'question', 'options', 'answer', 'explanation', 'difficulty', 'topic', 'reference', 'category'}
+    per_case = 6 if rn else 5
+    min_cases = 10 if rn else 25
     sids = [x.get('id') for x in sits]
     need(len(set(sids)) == len(sids), 'situations: duplicate ids')
-    need(len(sits) >= 25, f'situations: {len(sits)} (need 25+)')
+    need(len(sits) >= min_cases, f'situations: {len(sits)} (need {min_cases}+)')
     qs = []
     for x in sits:
         sid = x.get('id')
@@ -110,14 +154,12 @@ if part == 'situations':
         need(x.get('topic') in topics, f'{sid}: topic not in syllabus: {x.get("topic")}')
         need(len(x.get('text', '')) >= 120, f'{sid}: situation text too short (120+ chars)')
         items = x.get('questions', [])
-        need(len(items) == 5, f'{sid}: needs exactly 5 questions (got {len(items)})')
+        need(len(items) == per_case, f'{sid}: needs exactly {per_case} questions (got {len(items)})')
         for k, q in enumerate(items, 1):
             i = q.get('id')
             qs.append(q)
-            need(set(q) == keys, f'{i}: fields must be exactly {sorted(keys)}')
+            check_choices(q, i)
             need(i == f'{sid}-{k}', f'{i}: id must be {sid}-{k}')
-            need(isinstance(q.get('options'), list) and len(q['options']) == 4 and len(set(q['options'])) == 4, f'{i}: needs 4 distinct options')
-            need(q.get('answer') in (0, 1, 2, 3), f'{i}: answer must be 0-3')
             need(q.get('difficulty') in ('easy', 'medium', 'hard'), f'{i}: bad difficulty')
             need(q.get('category') in ('theory', 'problem'), f'{i}: bad category')
             need(q.get('topic') in topics, f'{i}: topic not in syllabus')
@@ -126,8 +168,7 @@ if part == 'situations':
     used = {x.get('topic') for x in sits}
     need(len(used) >= min(8, len(topics)), f'situations: cover 8+ syllabus topics (got {len(used)})')
     if qs:
-        answers = [q['answer'] for q in qs if q.get('answer') in (0, 1, 2, 3)]
-        share = max(answers.count(k) for k in range(4)) / len(answers)
+        share = key_shares(qs)
         need(share <= 0.35, f'situations: answer key is lopsided ({share:.0%} on one letter)')
     print(f'situations: {len(sits)} situations, {len(qs)} items')
 

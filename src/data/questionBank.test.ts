@@ -23,11 +23,20 @@ describe('questionBank', () => {
   });
   // The public "Our sources" page promises both of these.
   it('gives every question a valid answer key, an explanation and a reference', () => {
-    const all = getPool('ALL', 'all');
+    const all = getPool('ALL', 'all', null, undefined, true);
     expect(new Set(all.map((q) => q.id)).size).toBe(all.length);
     for (const q of all) {
       expect(q.options[q.answer], q.id).toBeTruthy();
       expect(new Set(q.options).size, q.id).toBe(q.options.length);
+      if (q.select) {
+        // select-all-that-apply: 5-6 options, 2+ sorted unique correct indexes, answer = select[0]
+        expect(q.options.length, q.id).toBeGreaterThanOrEqual(5);
+        expect(q.options.length, q.id).toBeLessThanOrEqual(6);
+        expect(q.select.length, q.id).toBeGreaterThanOrEqual(2);
+        expect(q.select, q.id).toEqual([...new Set(q.select)].sort((a, b) => a - b));
+        expect(q.select.every((i) => i >= 0 && i < q.options.length), q.id).toBe(true);
+        expect(q.answer, q.id).toBe(q.select[0]);
+      }
       expect(q.explanation?.trim(), q.id).toBeTruthy();
       expect(q.reference?.trim(), q.id).toBeTruthy();
     }
