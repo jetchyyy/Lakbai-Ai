@@ -14,6 +14,7 @@ import {
   Stethoscope,
   Swords,
   Timer,
+  Users,
   Zap,
   type LucideIcon,
 } from 'lucide-react';
@@ -54,6 +55,7 @@ export const GAME_CATALOG: GameEntry[] = [
   { id: 'dosage-drill', path: 'dosage-drill', name: 'Dosage Drill', blurb: 'Drug calculations, mL and IV drip rates', icon: Activity, tracks: NURSING_GAME_TRACKS, comingSoon: false },
   { id: 'lab-values', path: 'lab-values', name: 'Lab Values', blurb: 'Match lab tests to adult normal ranges', icon: FlaskConical, tracks: NURSING_GAME_TRACKS, comingSoon: false },
   { id: 'priority-call', path: 'priority-call', name: 'Priority Call', blurb: 'Decide who to see first using ABC and ADPIE', icon: Stethoscope, tracks: NURSING_GAME_TRACKS, comingSoon: false },
+  { id: 'delegation-desk', path: 'delegation-desk', name: 'Delegation Desk', blurb: 'Assign tasks to RN, LPN/LVN, or UAP', icon: Users, tracks: ['nclex'], comingSoon: false },
 ];
 
 /** Games available for the given license track (including coming-soon games for that track). */
