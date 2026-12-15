@@ -14,6 +14,7 @@ import { Dialog } from './Dialog';
 interface ReviewResponse {
   status: PaymentStatus;
   daysGranted?: number;
+  messagesGranted?: number | null;
   proUntil?: string;
 }
 
@@ -115,7 +116,14 @@ const PaymentCard: React.FC<{
           {p.amountPhp === 0 && <Badge tone="green">Free with promo</Badge>}
           {p.status === 'pending' && <Badge tone="orange">Pending</Badge>}
           {p.status === 'approved' && (
-            <Badge tone="green">Approved{p.daysGranted ? ` · +${p.daysGranted}d` : ''}</Badge>
+            <Badge tone="green">
+              Approved
+              {p.messagesGranted
+                ? ` · +${p.messagesGranted.toLocaleString('en-PH')} Ody messages`
+                : p.daysGranted
+                  ? ` · +${p.daysGranted}d`
+                  : ''}
+            </Badge>
           )}
           {p.status === 'approved' && hasRefund && (
             <Badge tone="red">Partially refunded · {formatPeso(p.refundedPhp)}</Badge>
@@ -340,7 +348,7 @@ const Payments: React.FC = () => {
     const remaining = Math.max(0, p.amountPhp - (p.refundedPhp ?? 0));
     setModalError(null);
     setRefundAmount(String(remaining));
-    setRevokePro(true);
+    setRevokePro(!p.messagesGranted);
     setRefundNote('');
     setRefunding(p);
   };
@@ -354,8 +362,12 @@ const Payments: React.FC = () => {
         body: { approve: true },
       });
       const who = displayName(approving);
-      const granted = res.daysGranted ? ` Added ${res.daysGranted} days of Pro` : ' Added Pro days';
-      const until = res.proUntil ? ` (Pro until ${date(res.proUntil)})` : '';
+      const granted = res.messagesGranted
+        ? ` Added ${res.messagesGranted.toLocaleString('en-PH')} Ody messages`
+        : res.daysGranted
+          ? ` Added ${res.daysGranted} days of Pro`
+          : ' Added Pro days';
+      const until = !res.messagesGranted && res.proUntil ? ` (Pro until ${date(res.proUntil)})` : '';
       setNotice(`Approved ${formatPhp(approving.amountPhp)} for ${who}.${granted}${until}.`);
       setApproving(null);
       pending.reload();
@@ -651,19 +663,25 @@ const Payments: React.FC = () => {
               </span>
             </label>
 
-            <label className="inline-flex items-start gap-2.5 text-sm cursor-pointer">
-              <input
-                type="checkbox"
-                checked={revokePro}
-                onChange={(e) => setRevokePro(e.target.checked)}
-                disabled={busy}
-                className="w-4 h-4 mt-0.5 rounded accent-blue-500"
-              />
-              <span className="text-slate-700 dark:text-slate-200">
-                Also remove the Pro days from this account
-                {refunding.daysGranted ? ` (${refunding.daysGranted} days)` : ''}
-              </span>
-            </label>
+            {refunding.messagesGranted ? (
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                Ody message pack ({refunding.messagesGranted.toLocaleString('en-PH')} messages) — message credits are not removed automatically.
+              </p>
+            ) : (
+              <label className="inline-flex items-start gap-2.5 text-sm cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={revokePro}
+                  onChange={(e) => setRevokePro(e.target.checked)}
+                  disabled={busy}
+                  className="w-4 h-4 mt-0.5 rounded accent-blue-500"
+                />
+                <span className="text-slate-700 dark:text-slate-200">
+                  Also remove the Pro days from this account
+                  {refunding.daysGranted ? ` (${refunding.daysGranted} days)` : ''}
+                </span>
+              </label>
+            )}
 
             <label className="block text-sm">
               <span className="text-slate-600 dark:text-slate-300">Note (optional)</span>

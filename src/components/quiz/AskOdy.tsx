@@ -28,21 +28,23 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [rateLimited, setRateLimited] = useState(false);
   const [draft, setDraft] = useState('');
-  const [quota, setQuota] = useState<{ used: number; limit: number } | null>(null);
+  const [quota, setQuota] = useState<{ used: number; limit: number; credits: number } | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   // New question: start a fresh conversation.
   useEffect(() => {
     setTurns([]);
     setError(null);
+    setRateLimited(false);
     setDraft('');
   }, [questionId]);
 
   useEffect(() => {
     if (!enabled || !allowed || quota) return;
     api<AiStatus>('/api/ai/status')
-      .then((s) => setQuota({ used: s.used, limit: s.limit }))
+      .then((s) => setQuota({ used: s.used, limit: s.limit, credits: s.credits }))
       .catch(() => undefined);
   }, [enabled, allowed, quota]);
 
@@ -77,20 +79,26 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
   }
 
   const left = quota ? Math.max(0, quota.limit - quota.used) : null;
-  const outOfAnswers = left === 0;
+  const outOfAnswers = quota !== null && left === 0 && quota.credits === 0;
 
   const ask = async (mode: AiMode, message?: string) => {
     if (busy || outOfAnswers) return;
     setBusy(true);
     setError(null);
+    setRateLimited(false);
     try {
       const res = await api<AiExplainResponse>('/api/ai/explain', { body: { questionId, pick, mode, message } });
       setTurns((t) => [...t, { mode, prompt: mode === 'ask' ? (message ?? '') : AI_MODE_LABELS[mode], answer: res.answer }]);
-      setQuota({ used: res.used, limit: res.limit });
+      setQuota({ used: res.used, limit: res.limit, credits: res.credits });
       if (mode === 'ask') setDraft('');
     } catch (e) {
       setError(e instanceof ApiError ? e.message : 'Ody couldn’t answer just now. Try again in a moment.');
-      if (e instanceof ApiError && e.status === 429 && quota && /reset at midnight/.test(e.message)) setQuota({ ...quota, used: quota.limit });
+      if (e instanceof ApiError && e.status === 429) {
+        setRateLimited(true);
+        if (/reset at midnight/i.test(e.message)) {
+          setQuota((q) => (q ? { ...q, used: q.limit, credits: 0 } : { used: 30, limit: 30, credits: 0 }));
+        }
+      }
     } finally {
       setBusy(false);
     }
@@ -106,6 +114,7 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
         {left !== null && (
           <span className="text-[11px] font-semibold text-slate-400 tabular-nums">
             {left} of {quota!.limit} left today
+            {quota!.credits > 0 ? ` · +${quota!.credits.toLocaleString('en-PH')} extra` : ''}
           </span>
         )}
       </div>
@@ -128,13 +137,23 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
 
       {busy && <p className="mt-4 animate-pulse text-sm font-medium text-slate-400">Ody is thinking…</p>}
       {error && (
-        <p role="alert" className="mt-4 text-sm font-medium text-red-600 dark:text-red-400">
-          {error}
-        </p>
+        <div role="alert" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-red-600 dark:text-red-400">
+          <span>{error}</span>
+          {rateLimited && !outOfAnswers && (
+            <Link to="/plans#ody-topup" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
+              Buy more Ody messages
+            </Link>
+          )}
+        </div>
       )}
 
       {outOfAnswers ? (
-        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">You’ve used today’s Ask Ody answers. They reset at midnight.</p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-500 dark:text-slate-400">
+          <span>You’ve used today’s Ask Ody answers. They reset at midnight.</span>
+          <Link to="/plans#ody-topup" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
+            Buy more Ody messages
+          </Link>
+        </div>
       ) : (
         <>
           <div className="mt-4 flex flex-wrap gap-2">

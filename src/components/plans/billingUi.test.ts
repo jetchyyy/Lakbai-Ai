@@ -79,6 +79,7 @@ describe('canOfferAutoRenew', () => {
     expect(canOfferAutoRenew({ mode: 'automated', online: true, autoRenew: true }, { autoRenew: true })).toBe(true);
     expect(canOfferAutoRenew({ mode: 'automated', online: true, autoRenew: false }, { autoRenew: true })).toBe(false);
     expect(canOfferAutoRenew({ mode: 'automated', online: true, autoRenew: true }, { autoRenew: false })).toBe(false);
+    expect(canOfferAutoRenew({ mode: 'automated', online: true, autoRenew: true }, { autoRenew: true, kind: 'topup' })).toBe(false);
     expect(canOfferAutoRenew({ mode: 'manual', online: false, autoRenew: true }, { autoRenew: true })).toBe(false);
     expect(canOfferAutoRenew({ mode: 'automated', online: true, autoRenew: true }, null)).toBe(false);
   });
@@ -87,6 +88,7 @@ describe('canOfferAutoRenew', () => {
 describe('paymentStatusBadge & partialRefundLabel', () => {
   it('handles all payment statuses including expired, refunded, and pending hitpay/manual', () => {
     expect(paymentStatusBadge({ status: 'approved', provider: 'hitpay', daysGranted: 30, amountPhp: 299, refundedPhp: 0 }).text).toBe('Approved, +30 days');
+    expect(paymentStatusBadge({ status: 'approved', provider: 'hitpay', daysGranted: 0, messagesGranted: 150, amountPhp: 69, refundedPhp: 0 }).text).toBe('Approved, +150 Ody messages');
     expect(paymentStatusBadge({ status: 'expired', provider: 'hitpay', daysGranted: null, amountPhp: 299, refundedPhp: 0 }).text).toBe('Not completed');
     expect(paymentStatusBadge({ status: 'refunded', provider: 'hitpay', daysGranted: 30, amountPhp: 299, refundedPhp: 299 }).text).toBe('Refunded ₱299');
     expect(paymentStatusBadge({ status: 'refunded', provider: 'hitpay', daysGranted: 30, amountPhp: 299, refundedPhp: 0 }).text).toBe('Refunded ₱299');

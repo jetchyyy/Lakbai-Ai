@@ -68,7 +68,8 @@ export function isSafeExternalUrl(url: string | null | undefined): url is string
 }
 
 /** True when the checkout modal should offer the opt-in monthly auto-renew toggle. */
-export function canOfferAutoRenew(checkout: CheckoutInfo, plan: Pick<Plan, 'autoRenew'> | null): boolean {
+export function canOfferAutoRenew(checkout: CheckoutInfo, plan: Pick<Plan, 'autoRenew'> & Partial<Pick<Plan, 'kind'>> | null): boolean {
+  if (plan?.kind === 'topup') return false;
   return Boolean(checkout.online && checkout.autoRenew && plan?.autoRenew);
 }
 
@@ -83,11 +84,19 @@ export interface BadgeSpec {
 }
 
 /** Status badge for a user's payment history row. */
-export function paymentStatusBadge(p: Pick<Payment, 'status' | 'provider' | 'daysGranted' | 'amountPhp' | 'refundedPhp'>): BadgeSpec {
+export function paymentStatusBadge(
+  p: Pick<Payment, 'status' | 'provider' | 'daysGranted' | 'amountPhp' | 'refundedPhp'> & {
+    messagesGranted?: number | null;
+  },
+): BadgeSpec {
   if (p.status === 'approved') {
-    const days = p.daysGranted ? `, +${p.daysGranted} ${p.daysGranted === 1 ? 'day' : 'days'}` : '';
+    const granted = p.messagesGranted
+      ? `, +${p.messagesGranted.toLocaleString('en-PH')} Ody messages`
+      : p.daysGranted
+        ? `, +${p.daysGranted} ${p.daysGranted === 1 ? 'day' : 'days'}`
+        : '';
     return {
-      text: `Approved${days}`,
+      text: `Approved${granted}`,
       cls: 'bg-green-50 text-green-700 dark:bg-green-950/40 dark:text-green-400',
     };
   }

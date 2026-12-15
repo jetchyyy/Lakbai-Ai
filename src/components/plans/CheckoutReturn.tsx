@@ -3,7 +3,7 @@ import { AlertCircle, CheckCircle2, Clock, ExternalLink, Loader2, X } from 'luci
 import { Button } from '../common/Button';
 import { ApiError, api } from '../../lib/api';
 import { celebrate } from '../../lib/celebrate';
-import type { CheckoutVerifyResponse, Subscription, SubscriptionStateResponse } from '../../shared/billing';
+import { AI_PACK_VALID_DAYS, type CheckoutVerifyResponse, type Subscription, type SubscriptionStateResponse } from '../../shared/billing';
 import { formatBillingDate, isSafeExternalUrl } from './billingUi';
 
 export type ReturnIntent =
@@ -12,6 +12,8 @@ export type ReturnIntent =
 
 interface CheckoutReturnProps {
   intent: ReturnIntent;
+  /** Number of Ody messages when returning from a top-up pack checkout; null/undefined for Pro plans. */
+  packMessages?: number | null;
   onClearQuery: () => void;
   onResolved: () => void;
   onSubscriptionSynced: (state: SubscriptionStateResponse) => void;
@@ -38,12 +40,14 @@ type ReturnState =
 /** Verifies a HitPay checkout or auto-renew return and removes the URL query param once settled. */
 export const CheckoutReturn: React.FC<CheckoutReturnProps> = ({
   intent,
+  packMessages,
   onClearQuery,
   onResolved,
   onSubscriptionSynced,
   onTryAgain,
   onDismiss,
 }) => {
+  const isTopup = Boolean(packMessages && packMessages > 0);
   const [state, setState] = useState<ReturnState>({ phase: 'polling' });
 
   const callbacksRef = useRef({ onClearQuery, onResolved, onSubscriptionSynced });
@@ -212,10 +216,16 @@ export const CheckoutReturn: React.FC<CheckoutReturnProps> = ({
           <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400 shrink-0 mt-0.5" />
           <div className="min-w-0">
             <p className="font-semibold text-sm md:text-base text-slate-900 dark:text-slate-50">
-              {until ? `Pro is on until ${until}` : 'Pro is on!'}
+              {isTopup
+                ? `${packMessages!.toLocaleString('en-PH')} Ody messages added`
+                : until
+                  ? `Pro is on until ${until}`
+                  : 'Pro is on!'}
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-              Your payment is confirmed and your Pro access is ready.
+              {isTopup
+                ? `Your payment is confirmed and your extra Ody messages are ready for ${AI_PACK_VALID_DAYS} days.`
+                : 'Your payment is confirmed and your Pro access is ready.'}
             </p>
           </div>
         </div>
@@ -272,7 +282,9 @@ export const CheckoutReturn: React.FC<CheckoutReturnProps> = ({
         <div className="flex items-start gap-3 min-w-0">
           <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <p className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
-            We&rsquo;re still waiting for HitPay. This page updates by itself — you can close it, Pro starts as soon as the payment lands.
+            {isTopup
+              ? 'We’re still waiting for HitPay. This page updates by itself — you can close it, your Ody messages are added as soon as the payment lands.'
+              : 'We’re still waiting for HitPay. This page updates by itself — you can close it, Pro starts as soon as the payment lands.'}
           </p>
         </div>
         <button

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Plus, Send } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Ody } from '../components/common/Ody';
@@ -48,7 +48,8 @@ export const OdyChat: React.FC = () => {
   const [draft, setDraft] = useState(() => (searchParams.get('ask') === 'plan' ? 'Plan my week' : ''));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [quota, setQuota] = useState<{ used: number; limit: number } | null>(null);
+  const [rateLimited, setRateLimited] = useState(false);
+  const [quota, setQuota] = useState<{ used: number; limit: number; credits: number } | null>(null);
 
   useEffect(() => {
     if (routeQuiz) {
@@ -65,7 +66,7 @@ export const OdyChat: React.FC = () => {
   useEffect(() => {
     if (!enabled || !allowed || proRequired || quota) return;
     api<AiStatus>('/api/ai/status')
-      .then((s) => setQuota({ used: s.used, limit: s.limit }))
+      .then((s) => setQuota({ used: s.used, limit: s.limit, credits: s.credits }))
       .catch(() => undefined);
   }, [enabled, allowed, proRequired, quota]);
 
@@ -90,7 +91,7 @@ export const OdyChat: React.FC = () => {
   }
 
   const left = quota ? Math.max(0, quota.limit - quota.used) : null;
-  const outOfAnswers = left === 0;
+  const outOfAnswers = quota !== null && left === 0 && quota.credits === 0;
   const userMessageCount = conversation.turns.filter((t) => t.role === 'user').length;
   const isFull = userMessageCount >= ODY_MAX_USER_MESSAGES;
 
@@ -100,6 +101,7 @@ export const OdyChat: React.FC = () => {
     setConversation(fresh);
     setQuizContext(null);
     setError(null);
+    setRateLimited(false);
   };
 
   const sendMessage = async (rawText: string) => {
@@ -108,6 +110,7 @@ export const OdyChat: React.FC = () => {
 
     setBusy(true);
     setError(null);
+    setRateLimited(false);
 
     const recentTurns: OdyTurn[] = conversation.turns.slice(-ODY_MAX_TURNS).map((t) => ({
       role: t.role,
@@ -141,7 +144,7 @@ export const OdyChat: React.FC = () => {
       };
       const updated = appendTurns(conversation.id, [userTurn, odyTurn]);
       setConversation(updated);
-      setQuota({ used: res.used, limit: res.limit });
+      setQuota({ used: res.used, limit: res.limit, credits: res.credits });
       if (res.plan) saveStudyPlan(res.plan);
       setDraft('');
     } catch (e) {
@@ -149,10 +152,13 @@ export const OdyChat: React.FC = () => {
         setProRequired(true);
         return;
       }
-      if (e instanceof ApiError && e.status === 429 && /reset at midnight/i.test(e.message)) {
-        setQuota((q) => (q ? { ...q, used: q.limit } : { used: 30, limit: 30 }));
-        setError("You've used today's Ody messages. They reset at midnight.");
-        return;
+      if (e instanceof ApiError && e.status === 429) {
+        setRateLimited(true);
+        if (/reset at midnight/i.test(e.message)) {
+          setQuota((q) => (q ? { ...q, used: q.limit, credits: 0 } : { used: 30, limit: 30, credits: 0 }));
+          setError("You've used today's Ody messages. They reset at midnight.");
+          return;
+        }
       }
       setError(e instanceof ApiError ? e.message : "Ody couldn't answer just now. Try again in a moment.");
     } finally {
@@ -174,6 +180,7 @@ export const OdyChat: React.FC = () => {
               {left !== null && (
                 <p className="text-[11px] font-semibold tabular-nums text-slate-400">
                   {left} of {quota!.limit} left today
+                  {quota!.credits > 0 ? ` · +${quota!.credits.toLocaleString('en-PH')} extra` : ''}
                 </p>
               )}
             </div>
@@ -202,9 +209,14 @@ export const OdyChat: React.FC = () => {
 
         {/* Error */}
         {error && (
-          <p role="alert" className="mb-3 text-sm font-medium text-red-600 dark:text-red-400">
-            {error}
-          </p>
+          <div role="alert" className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-red-600 dark:text-red-400">
+            <span>{error}</span>
+            {rateLimited && !outOfAnswers && (
+              <Link to="/plans#ody-topup" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
+                Buy more Ody messages
+              </Link>
+            )}
+          </div>
         )}
 
         {/* Composer or status banner */}
@@ -222,9 +234,12 @@ export const OdyChat: React.FC = () => {
             </button>
           </div>
         ) : outOfAnswers ? (
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            You've used today's Ody messages. They reset at midnight.
-          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-500 dark:text-slate-400">
+            <span>You've used today's Ody messages. They reset at midnight.</span>
+            <Link to="/plans#ody-topup" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
+              Buy more Ody messages
+            </Link>
+          </div>
         ) : (
           <form
             className="mt-2 space-y-1.5"

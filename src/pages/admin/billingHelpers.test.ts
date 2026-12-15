@@ -36,6 +36,23 @@ const CUSTOM_PLAN: Plan = {
     aiMessages: null,
 };
 
+const TOPUP_PLAN: Plan = {
+  id: 'ody-150',
+  name: '150 Ody messages',
+  kind: 'topup',
+  pricePhp: 69,
+  comparePhp: 87,
+  durationDays: 0,
+  periodLabel: null,
+  tagline: 'Most popular pack for heavy review days.',
+  features: [],
+  highlight: true,
+  active: true,
+  sort: 20,
+  autoRenew: false,
+  aiMessages: 150,
+};
+
 describe('fitDimensions', () => {
   it('keeps images already within bounds at their original size', () => {
     expect(fitDimensions(400, 300, 600)).toEqual({ width: 400, height: 300 });
@@ -86,5 +103,43 @@ describe('diffPlanPatch', () => {
       patch: { name: 'Schools & JPIA' },
       error: null,
     });
+  });
+
+  it('handles topup packs: validates aiMessages (1-100000) and never emits durationDays or autoRenew', () => {
+    expect(diffPlanPatch(TOPUP_PLAN, planToDraft(TOPUP_PLAN))).toEqual({ patch: {}, error: null });
+
+    const validDraft = {
+      ...planToDraft(TOPUP_PLAN),
+      name: 'Ody 200',
+      pricePhp: '79',
+      comparePhp: '99',
+      aiMessages: '200',
+      durationDays: '30',
+      tagline: 'Updated tagline',
+      highlight: false,
+      active: false,
+      sort: '25',
+    };
+    const res = diffPlanPatch(TOPUP_PLAN, validDraft);
+    expect(res).toEqual({
+      patch: {
+        name: 'Ody 200',
+        pricePhp: 79,
+        comparePhp: 99,
+        aiMessages: 200,
+        tagline: 'Updated tagline',
+        highlight: false,
+        active: false,
+        sort: 25,
+      },
+      error: null,
+    });
+    expect('durationDays' in res.patch).toBe(false);
+    expect('autoRenew' in res.patch).toBe(false);
+
+    expect(diffPlanPatch(TOPUP_PLAN, { ...planToDraft(TOPUP_PLAN), aiMessages: '' }).error).toMatch(/message/i);
+    expect(diffPlanPatch(TOPUP_PLAN, { ...planToDraft(TOPUP_PLAN), aiMessages: '0' }).error).toMatch(/1 to 100000/i);
+    expect(diffPlanPatch(TOPUP_PLAN, { ...planToDraft(TOPUP_PLAN), aiMessages: '100001' }).error).toMatch(/1 to 100000/i);
+    expect(diffPlanPatch(TOPUP_PLAN, { ...planToDraft(TOPUP_PLAN), pricePhp: '' }).error).toMatch(/price/i);
   });
 });

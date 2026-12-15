@@ -71,6 +71,7 @@ export interface PlanDraft {
   pricePhp: string;
   comparePhp: string;
   durationDays: string;
+  aiMessages: string;
   periodLabel: string;
   tagline: string;
   featuresText: string;
@@ -85,6 +86,7 @@ export function planToDraft(plan: Plan): PlanDraft {
     pricePhp: plan.pricePhp === null ? '' : String(plan.pricePhp),
     comparePhp: plan.comparePhp === null ? '' : String(plan.comparePhp),
     durationDays: plan.durationDays === null ? '' : String(plan.durationDays),
+    aiMessages: plan.aiMessages === null ? '' : String(plan.aiMessages),
     periodLabel: plan.periodLabel ?? '',
     tagline: plan.tagline ?? '',
     featuresText: plan.features.join('\n'),
@@ -115,8 +117,11 @@ export function diffPlanPatch(original: Plan, draft: PlanDraft): { patch: PlanIn
   if (original.kind !== 'custom') {
     const price = parseOptionalInt(draft.pricePhp, 'Price', 0, 1_000_000);
     if (price.error) return { patch, error: price.error };
-    if (original.kind === 'paid' && price.value === null) {
-      return { patch, error: 'Paid plans need a price in pesos.' };
+    if ((original.kind === 'paid' || original.kind === 'topup') && price.value === null) {
+      return {
+        patch,
+        error: original.kind === 'topup' ? 'Message packs need a price in pesos.' : 'Paid plans need a price in pesos.',
+      };
     }
     if (price.value !== original.pricePhp) patch.pricePhp = price.value;
 
@@ -130,6 +135,13 @@ export function diffPlanPatch(original: Plan, draft: PlanDraft): { patch: PlanIn
     if (days.error) return { patch, error: days.error };
     if (days.value === null) return { patch, error: 'Paid plans need a duration in days.' };
     if (days.value !== original.durationDays) patch.durationDays = days.value;
+  }
+
+  if (original.kind === 'topup') {
+    const msgs = parseOptionalInt(draft.aiMessages, 'Messages', 1, 100_000);
+    if (msgs.error) return { patch, error: msgs.error };
+    if (msgs.value === null) return { patch, error: 'Message packs need a message count.' };
+    if (msgs.value !== original.aiMessages) patch.aiMessages = msgs.value;
   }
 
   const periodLabel = draft.periodLabel.trim() || null;

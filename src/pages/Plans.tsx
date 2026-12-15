@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, ChevronDown, Crown, ExternalLink, Gift, HelpCircle, Receipt } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Crown, ExternalLink, Gift, HelpCircle, Receipt, Zap } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { InlineLoader } from '../components/common/Loader';
@@ -23,6 +23,7 @@ import { FIVE_PLAN_GRID, FREE_LIMITS, formatPhp } from '../lib/plan';
 import { proDaysLeft } from '../lib/referral';
 import { cn } from '../lib/utils';
 import {
+  AI_PACK_VALID_DAYS,
   CHECKOUT_RETURN_PARAM,
   PROMO_HASH_RE,
   STUDENT_PLAN_ID,
@@ -31,6 +32,7 @@ import {
   type PlansResponse,
   type SubscriptionStateResponse,
 } from '../shared/billing';
+import { AI_DAILY_LIMIT, type AiStatus } from '../shared/aiTutor';
 import { STUDENT_CODE_HASH_RE } from '../shared/emails';
 
 const COMPARISON_ROWS = [
@@ -53,6 +55,8 @@ function readReturnIntent(search: string): ReturnIntent | null {
 /** Plans page: compare Free & Pro, pay online or manually, manage auto-renew, or inquire for a school/council. */
 const Plans: React.FC = () => {
   const [data, setData] = useState<PlansResponse | null>(null);
+  const [aiStatus, setAiStatus] = useState<AiStatus | null>(null);
+  const [highlightPlans, setHighlightPlans] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [checkoutPlan, setCheckoutPlan] = useState<Plan | null>(null);
   // The student email's button links here with its code; open checkout with it filled in, once.
@@ -62,7 +66,7 @@ const Plans: React.FC = () => {
   const [promoCode, setPromoCode] = useState<string | null>(null);
   const { hash, search } = useLocation();
   const navigate = useNavigate();
-  const { offer, setProUntil } = useSession();
+  const { offer, session, setProUntil } = useSession();
   const [returnIntent, setReturnIntent] = useState<ReturnIntent | null>(() => readReturnIntent(search));
 
   const load = useCallback((silent = false) => {
@@ -72,6 +76,9 @@ const Plans: React.FC = () => {
       .catch((e: Error) => {
         if (!silent) setError(e.message);
       });
+    api<AiStatus>('/api/ai/status')
+      .then(setAiStatus)
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -103,6 +110,14 @@ const Plans: React.FC = () => {
     // A one-plan offer goes straight to that plan's checkout.
     if (offer?.code === code && offer.plan) setCheckoutPlan(data.plans.find((p) => p.id === offer.plan?.id && p.active) ?? null);
   }, [data, hash, offer, navigate]);
+
+  useEffect(() => {
+    if (!data || hash !== '#ody-topup') return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('ody-topup')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [data, hash]);
 
   const clearReturnQuery = useCallback(() => {
     navigate('/plans', { replace: true });
@@ -137,14 +152,44 @@ const Plans: React.FC = () => {
 
   const daysLeft = proDaysLeft(data.proUntil);
   const isPro = daysLeft > 0;
+  const canBuyPacks = isPro || session?.role === 'admin';
   const proUntilLabel = formatBillingDate(data.proUntil);
   const activePlans = data.plans.filter((p) => p.active);
+  const activePacks = data.packs.filter((p) => p.active);
   const activeMethods = data.methods.filter((m) => m.active);
   const hasAutoRenewPlan = data.checkout.online && data.checkout.autoRenew && activePlans.some((p) => p.autoRenew);
+
+  let bestValuePackId: string | null = null;
+  let lowestPerMsg = Infinity;
+  for (const p of activePacks) {
+    if (p.pricePhp !== null && p.aiMessages && p.aiMessages > 0) {
+      const perMsg = p.pricePhp / p.aiMessages;
+      if (perMsg < lowestPerMsg) {
+        lowestPerMsg = perMsg;
+        bestValuePackId = p.id;
+      }
+    }
+  }
+
+  const returnPayment =
+    returnIntent?.kind === 'checkout'
+      ? data.payments.find((p) => p.id === returnIntent.id) ?? null
+      : null;
+  const returnPackMessages = returnPayment
+    ? returnPayment.messagesGranted ??
+      data.packs.find((pk) => pk.id === returnPayment.planId)?.aiMessages ??
+      null
+    : null;
 
   const scrollToPartner = () => {
     const el = document.getElementById('partner');
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const scrollToPlans = () => {
+    document.getElementById('available-plans')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setHighlightPlans(true);
+    window.setTimeout(() => setHighlightPlans(false), 1800);
   };
 
   const handleReturnTryAgain = (intent: ReturnIntent) => {
@@ -156,7 +201,9 @@ const Plans: React.FC = () => {
           ? data.subscription.planId
           : undefined;
     const planToOpen = matchingPlanId
-      ? activePlans.find((p) => p.id === matchingPlanId && p.kind === 'paid') ?? null
+      ? activePlans.find((p) => p.id === matchingPlanId && p.kind === 'paid') ??
+        activePacks.find((p) => p.id === matchingPlanId) ??
+        null
       : null;
     if (planToOpen) {
       setCheckoutPlan(planToOpen);
@@ -185,6 +232,7 @@ const Plans: React.FC = () => {
           {returnIntent && (
             <CheckoutReturn
               intent={returnIntent}
+              packMessages={returnPackMessages}
               onClearQuery={clearReturnQuery}
               onResolved={() => load(true)}
               onSubscriptionSynced={applySubscriptionState}
@@ -228,7 +276,14 @@ const Plans: React.FC = () => {
         </header>
 
         {/* Plan cards */}
-        <section id="available-plans" aria-label="Available plans">
+        <section
+          id="available-plans"
+          aria-label="Available plans"
+          className={cn(
+            'scroll-mt-20 rounded-3xl transition-shadow duration-300',
+            highlightPlans && 'ring-2 ring-blue-500 ring-offset-4 ring-offset-slate-50 dark:ring-offset-slate-950',
+          )}
+        >
           <div className={cn('grid gap-5 items-stretch', activePlans.length === 5 ? FIVE_PLAN_GRID : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-4')}>
             {activePlans.map((plan, index) => (
               <PlanCard
@@ -242,6 +297,50 @@ const Plans: React.FC = () => {
             ))}
           </div>
         </section>
+
+        {/* Ody message packs */}
+        {activePacks.length > 0 && (
+          <section id="ody-topup" aria-labelledby="ody-topup-heading" className="scroll-mt-20 space-y-4">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <Zap className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <h2 id="ody-topup-heading" className="font-display font-bold text-xl text-slate-900 dark:text-slate-50">
+                  Ody message packs
+                </h2>
+              </div>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                Extra Ody messages for heavy review days. Used only after your {AI_DAILY_LIMIT} daily messages, and they last {AI_PACK_VALID_DAYS} days.
+              </p>
+            </div>
+
+            {aiStatus && aiStatus.credits > 0 && (
+              <div className="rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 px-5 py-3.5 flex items-center gap-3">
+                <Zap className="w-4.5 h-4.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                <p className="text-sm font-medium text-slate-800 dark:text-slate-100 tabular-nums">
+                  You have {aiStatus.credits.toLocaleString('en-PH')} extra messages
+                  {formatBillingDate(aiStatus.creditsExpireAt)
+                    ? `, usable until ${formatBillingDate(aiStatus.creditsExpireAt)}`
+                    : ''}
+                  .
+                </p>
+              </div>
+            )}
+
+            <div className="grid gap-5 items-stretch grid-cols-1 md:grid-cols-3">
+              {activePacks.map((pack, index) => (
+                <PackCard
+                  key={pack.id}
+                  pack={pack}
+                  index={index}
+                  isBestValue={pack.id === bestValuePackId}
+                  canBuy={canBuyPacks}
+                  onBuy={() => setCheckoutPlan(pack)}
+                  onGetProFirst={scrollToPlans}
+                />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Free vs Pro comparison */}
         <section
@@ -293,13 +392,23 @@ const Plans: React.FC = () => {
             </h2>
             <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {data.payments.map((p) => {
-                const badge = paymentStatusBadge(p);
+                const packMessages =
+                  p.messagesGranted ??
+                  data.packs.find((pk) => pk.id === p.planId)?.aiMessages ??
+                  null;
+                const badge = paymentStatusBadge({
+                  ...p,
+                  messagesGranted: p.messagesGranted ?? (p.status === 'approved' ? packMessages : null),
+                });
                 const partialRefund = partialRefundLabel(p);
                 const providerLabels = paymentProviderLabels(p);
                 const paymentDate = formatBillingDate(p.paidAt ?? p.createdAt);
                 const finishable = canFinishPayment(p);
 
                 const metaParts: string[] = [];
+                if (p.status === 'pending' && packMessages) {
+                  metaParts.push(`+${packMessages.toLocaleString('en-PH')} Ody messages`);
+                }
                 if (p.provider === 'hitpay') {
                   metaParts.push(...providerLabels);
                   if (p.referenceNo) metaParts.push(`Ref: ${p.referenceNo}`);
@@ -549,6 +658,101 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, index, isPro, onSelectPaid, o
             <ArrowRight className="w-4 h-4 ml-1.5" />
           </Button>
         )}
+      </div>
+    </motion.article>
+  );
+};
+
+interface PackCardProps {
+  pack: Plan;
+  index: number;
+  isBestValue: boolean;
+  canBuy: boolean;
+  onBuy: () => void;
+  onGetProFirst: () => void;
+}
+
+const PackCard: React.FC<PackCardProps> = ({ pack, index, isBestValue, canBuy, onBuy, onGetProFirst }) => {
+  const messages = pack.aiMessages ?? 0;
+  const price = pack.pricePhp ?? 0;
+  const perMsg = messages > 0 ? price / messages : null;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, delay: index * 0.04 }}
+      className={cn(
+        'relative flex flex-col rounded-2xl bg-white dark:bg-slate-900 p-6',
+        pack.highlight
+          ? 'border-2 border-blue-500 shadow-sm'
+          : 'border border-slate-200/80 dark:border-slate-800',
+      )}
+    >
+      <div className="flex items-start justify-between gap-2 min-h-7">
+        <h3 className="font-display font-bold text-lg text-slate-900 dark:text-slate-50">
+          {pack.name}
+        </h3>
+        <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+          {pack.highlight && (
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500 text-slate-900">
+              Most popular
+            </span>
+          )}
+          {isBestValue && (
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+              Best value
+            </span>
+          )}
+        </div>
+      </div>
+
+      <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mt-2 tabular-nums">
+        {messages.toLocaleString('en-PH')} Ody messages
+      </p>
+
+      {/* Price */}
+      <div className="mt-3">
+        <div className="flex items-baseline gap-2 flex-wrap">
+          <span className="font-display font-extrabold text-3xl text-slate-900 dark:text-slate-50 tabular-nums">
+            {formatPhp(price)}
+          </span>
+          {pack.comparePhp !== null && (
+            <span className="text-sm font-medium text-slate-400 dark:text-slate-500 line-through tabular-nums">
+              {formatPhp(pack.comparePhp)}
+            </span>
+          )}
+        </div>
+        {perMsg !== null && (
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+            ₱{perMsg.toFixed(2)} per message
+          </p>
+        )}
+      </div>
+
+      {pack.tagline && (
+        <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+          {pack.tagline}
+        </p>
+      )}
+
+      {/* Action */}
+      <div className="mt-auto pt-6">
+        <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+          {canBuy ? (
+            <Button
+              variant={pack.highlight ? 'accent' : 'primary'}
+              fullWidth
+              onClick={onBuy}
+            >
+              Buy {pack.name}
+            </Button>
+          ) : (
+            <Button variant="secondary" fullWidth onClick={onGetProFirst}>
+              Get Pro first
+            </Button>
+          )}
+        </div>
       </div>
     </motion.article>
   );

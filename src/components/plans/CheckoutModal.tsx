@@ -13,6 +13,7 @@ import { celebrate } from '../../lib/celebrate';
 import { formatPhp } from '../../lib/plan';
 import { cn } from '../../lib/utils';
 import {
+  AI_PACK_VALID_DAYS,
   PROMO_CODE_RE,
   STUDENT_PLAN_ID,
   type CheckoutBody,
@@ -59,8 +60,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Manual payment success (days granted after review) or instant free-promo activation (proUntil).
+  // Manual payment success (days or Ody messages granted after review) or instant free-promo activation (proUntil).
   const [doneDays, setDoneDays] = useState<number | null>(null);
+  const [doneMessages, setDoneMessages] = useState<number | null>(null);
   const [doneProUntil, setDoneProUntil] = useState<string | null>(null);
   // Online auto-renew opt-in state.
   const [agreeAutoRenew, setAgreeAutoRenew] = useState(false);
@@ -83,12 +85,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   openPlanId.current = planId;
   const [justVerified, setJustVerified] = useState<string | null>(null);
   const [studentProof, setStudentProof] = useState<string | null>(null);
+  const isTopup = plan?.kind === 'topup';
   const schoolEmail = justVerified ?? studentEmail;
-  const isStudentPlan = planId === STUDENT_PLAN_ID;
+  const isStudentPlan = !isTopup && planId === STUDENT_PLAN_ID;
   const studentVerified = Boolean(schoolEmail || studentProof);
 
   const online = checkout.online;
-  const offersAutoRenew = canOfferAutoRenew(checkout, plan);
+  const offersAutoRenew = !isTopup && canOfferAutoRenew(checkout, plan);
   // Monthly plans are auto-renew only while auto-renew is on; one-time plans never renew.
   const renewing = offersAutoRenew;
 
@@ -115,7 +118,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   useEffect(() => {
     if (!planId) return;
     previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const initialPromo = initialPromoRef.current;
+    const initialPromo = isTopup ? null : initialPromoRef.current;
     setMethodId(null);
     setReferenceNo('');
     setPayerName(defaultPayerRef.current);
@@ -124,6 +127,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     setBusy(false);
     setError(null);
     setDoneDays(null);
+    setDoneMessages(null);
     setDoneProUntil(null);
     setAgreeAutoRenew(false);
     setPromoOpen(Boolean(initialPromo));
@@ -137,7 +141,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       window.cancelAnimationFrame(frame);
       previousFocusRef.current?.focus();
     };
-  }, [planId]);
+  }, [planId, isTopup]);
 
   // Close on Escape.
   useEffect(() => {
@@ -205,7 +209,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     try {
       const payload: CheckoutBody = {
         planId: plan.id,
-        promoCode: promo?.code,
+        promoCode: isTopup ? undefined : promo?.code,
         studentProof: isStudentPlan && !schoolEmail ? (studentProof ?? undefined) : undefined,
       };
       const res = await api<CheckoutResponse>('/api/checkout', { body: payload });
@@ -248,11 +252,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         referenceNo: free ? '' : ref,
         payerName: free ? '' : payer,
         note: note.trim() || undefined,
-        promoCode: promo?.code,
+        promoCode: isTopup ? undefined : promo?.code,
         studentProof: isStudentPlan && !schoolEmail ? (studentProof ?? undefined) : undefined,
       };
       await api('/api/payments', { body: payload });
-      setDoneDays(plan.durationDays ?? 0);
+      if (isTopup) {
+        setDoneMessages(plan.aiMessages ?? 0);
+      } else {
+        setDoneDays(plan.durationDays ?? 0);
+      }
       onSubmitted();
     } catch (err) {
       setError((err as Error).message);
@@ -265,9 +273,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const modalTitle =
     doneProUntil !== null
       ? 'Pro is on'
-      : doneDays !== null
+      : doneDays !== null || doneMessages !== null
         ? 'Payment submitted'
-        : `Get ${plan?.name ?? ''}`;
+        : isTopup
+          ? plan?.aiMessages
+            ? `Buy ${plan.aiMessages.toLocaleString('en-PH')} Ody messages`
+            : `Buy ${plan?.name ?? ''}`
+          : `Get ${plan?.name ?? ''}`;
 
   return (
     <AnimatePresence>
@@ -333,7 +345,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </Button>
                   </div>
                 </div>
-              ) : doneDays !== null ? (
+              ) : doneDays !== null || doneMessages !== null ? (
                 <div className="py-6 text-center space-y-4">
                   <span className="w-12 h-12 rounded-full bg-green-500 inline-flex items-center justify-center">
                     <Check className="w-6 h-6 text-white" strokeWidth={3} />
@@ -343,9 +355,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       We got your payment details
                     </h3>
                     <p className="text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto leading-relaxed">
-                      We&rsquo;ll verify your payment within 24 hours and add{' '}
-                      {doneDays > 0 ? `${doneDays} ${doneDays === 1 ? 'day' : 'days'} of Pro` : 'your Pro days'}.
-                      You&rsquo;ll see it on this page.
+                      {doneMessages !== null ? (
+                        <>We&rsquo;ll add your messages once we confirm your payment. You&rsquo;ll see it on this page.</>
+                      ) : (
+                        <>
+                          We&rsquo;ll verify your payment within 24 hours and add{' '}
+                          {doneDays! > 0 ? `${doneDays} ${doneDays === 1 ? 'day' : 'days'} of Pro` : 'your Pro days'}.
+                          You&rsquo;ll see it on this page.
+                        </>
+                      )}
                     </p>
                   </div>
                   <div className="pt-2">
@@ -360,17 +378,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <div className="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 p-4 flex items-center justify-between gap-4">
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                        Selected plan
+                        {isTopup ? 'Selected pack' : 'Selected plan'}
                       </p>
                       <p className="font-display font-bold text-base text-slate-900 dark:text-slate-50 truncate mt-0.5">
                         {plan.name}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        {renewing
-                          ? 'Renews every month · Cancel any time'
-                          : plan.durationDays
-                            ? `Adds ${plan.durationDays} days of Pro · One-time payment`
-                            : plan.periodLabel ?? 'One-time payment'}
+                        {isTopup
+                          ? `${plan.aiMessages ? `${plan.aiMessages.toLocaleString('en-PH')} extra Ody messages` : 'Extra Ody messages'} · usable for ${AI_PACK_VALID_DAYS} days · one-time payment`
+                          : renewing
+                            ? 'Renews every month · Cancel any time'
+                            : plan.durationDays
+                              ? `Adds ${plan.durationDays} days of Pro · One-time payment`
+                              : plan.periodLabel ?? 'One-time payment'}
                       </p>
                     </div>
                     <div className="text-right shrink-0">
@@ -429,8 +449,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         </div>
                       )}
 
-                      {/* Promo code (hidden when renewing) */}
-                      {!renewing && (
+                      {/* Promo code (hidden when renewing or buying a message pack) */}
+                      {!renewing && !isTopup && (
                         promo ? (
                           <div className="rounded-2xl border border-green-200 dark:border-green-900/60 bg-green-50 dark:bg-green-950/30 p-4 flex items-center justify-between gap-3">
                             <div className="min-w-0 text-sm">

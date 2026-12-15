@@ -180,6 +180,12 @@ const PlanCard: React.FC<{ plan: Plan; canEdit: boolean; onSaved: () => void }> 
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-display font-bold text-lg text-slate-900 dark:text-slate-50">{plan.name}</h3>
           <Badge tone={kindInfo.tone}>{kindInfo.label}</Badge>
+          {plan.kind === 'topup' && plan.aiMessages !== null && (
+            <Badge>{plan.aiMessages.toLocaleString('en-PH')} messages</Badge>
+          )}
+          {plan.kind === 'paid' && plan.durationDays !== null && (
+            <Badge>{plan.durationDays} {plan.durationDays === 1 ? 'day' : 'days'}</Badge>
+          )}
           {!plan.active && <Badge>Inactive</Badge>}
           {plan.highlight && <Badge tone="orange">Highlighted</Badge>}
           {plan.kind === 'paid' && plan.autoRenew && <Badge tone="green">Auto-renew</Badge>}
@@ -212,7 +218,7 @@ const PlanCard: React.FC<{ plan: Plan; canEdit: boolean; onSaved: () => void }> 
                 step={1}
                 value={draft.pricePhp}
                 onChange={set('pricePhp')}
-                required={plan.kind === 'paid'}
+                required={plan.kind === 'paid' || plan.kind === 'topup'}
                 disabled={!canEdit}
                 placeholder="0"
                 className={`${field} mt-1 tabular-nums`}
@@ -259,17 +265,38 @@ const PlanCard: React.FC<{ plan: Plan; canEdit: boolean; onSaved: () => void }> 
           </label>
         )}
 
-        <label className="block text-sm">
-          <span className="text-slate-600 dark:text-slate-300">Period label</span>
-          <input
-            value={draft.periodLabel}
-            onChange={set('periodLabel')}
-            maxLength={40}
-            disabled={!canEdit}
-            placeholder="e.g. per 30 days, forever"
-            className={`${field} mt-1`}
-          />
-        </label>
+        {plan.kind === 'topup' && (
+          <label className="block text-sm">
+            <span className="text-slate-600 dark:text-slate-300">Messages</span>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={100000}
+              step={1}
+              value={draft.aiMessages}
+              onChange={set('aiMessages')}
+              required
+              disabled={!canEdit}
+              placeholder="150"
+              className={`${field} mt-1 tabular-nums`}
+            />
+          </label>
+        )}
+
+        {plan.kind !== 'topup' && (
+          <label className="block text-sm">
+            <span className="text-slate-600 dark:text-slate-300">Period label</span>
+            <input
+              value={draft.periodLabel}
+              onChange={set('periodLabel')}
+              maxLength={40}
+              disabled={!canEdit}
+              placeholder="e.g. per 30 days, forever"
+              className={`${field} mt-1`}
+            />
+          </label>
+        )}
 
         <label className="block text-sm">
           <span className="text-slate-600 dark:text-slate-300">Sort order</span>
@@ -298,17 +325,19 @@ const PlanCard: React.FC<{ plan: Plan; canEdit: boolean; onSaved: () => void }> 
           />
         </label>
 
-        <label className="block text-sm sm:col-span-2">
-          <span className="text-slate-600 dark:text-slate-300">Features (one per line, up to 12)</span>
-          <textarea
-            value={draft.featuresText}
-            onChange={set('featuresText')}
-            rows={5}
-            disabled={!canEdit}
-            placeholder={'Unlimited questions every day\nAll timed mock board exams'}
-            className={`${field} h-auto py-2 mt-1`}
-          />
-        </label>
+        {plan.kind !== 'topup' && (
+          <label className="block text-sm sm:col-span-2">
+            <span className="text-slate-600 dark:text-slate-300">Features (one per line, up to 12)</span>
+            <textarea
+              value={draft.featuresText}
+              onChange={set('featuresText')}
+              rows={5}
+              disabled={!canEdit}
+              placeholder={'Unlimited questions every day\nAll timed mock board exams'}
+              className={`${field} h-auto py-2 mt-1`}
+            />
+          </label>
+        )}
       </div>
 
       <div className="flex flex-wrap gap-5 text-sm">

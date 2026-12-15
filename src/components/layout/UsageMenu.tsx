@@ -8,12 +8,13 @@ import { FREE_LIMITS, useFreeLimits } from '../../lib/plan';
 import { proDaysLeft } from '../../lib/referral';
 import { DURATION, EASE } from '../../lib/motion';
 import type { AiStatus } from '../../shared/aiTutor';
+import { formatBillingDate } from '../plans/billingUi';
 
 /**
  * Turn on when Ody message top-ups can be bought (a top-up plan and its checkout). Until then
  * the button shows with a "Soon" tag so the spot is ready.
  */
-export const AI_TOPUP_AVAILABLE = false;
+export const AI_TOPUP_AVAILABLE = true;
 export const AI_TOPUP_HREF = '/plans#ody-topup';
 
 /** Milliseconds until the next midnight in the Philippines (Ody quotas reset then). */
@@ -192,12 +193,29 @@ export const UsageMenu: React.FC<{ isPro: boolean; displayName: string; onSignOu
               <Section title="Ody AI" icon={<Sparkles className="h-3 w-3" />}>
                 {aiAllowed ? (
                   ai ? (
-                    <Meter
-                      label="Ody messages today"
-                      used={ai.used}
-                      limit={ai.limit}
-                      note={`Ask Ody and chat share this. Resets in ${formatResetIn(msUntilManilaMidnight(now))}.`}
-                    />
+                    <div className="space-y-2">
+                      <Meter
+                        label="Ody messages today"
+                        used={ai.used}
+                        limit={ai.limit}
+                        note={`Ask Ody and chat share this. Resets in ${formatResetIn(msUntilManilaMidnight(now))}.`}
+                      />
+                      {ai.credits > 0 && (
+                        <div className="text-xs text-slate-600 dark:text-slate-300 tabular-nums space-y-0.5">
+                          <p>
+                            Extra messages: {ai.credits.toLocaleString('en-PH')}
+                            {formatBillingDate(ai.creditsExpireAt)
+                              ? ` · until ${formatBillingDate(ai.creditsExpireAt)}`
+                              : ''}
+                          </p>
+                          {ai.used >= ai.limit && (
+                            <p className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                              Now using your extra messages
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   ) : (
                     <p className="text-[13px] text-slate-400">{aiError ? 'Couldn’t load your usage. Try again later.' : 'Loading…'}</p>
                   )
