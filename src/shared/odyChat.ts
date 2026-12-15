@@ -262,4 +262,6 @@ export interface OdyChatResponse {
   /** Shared Ask Ody + chat quota. */
   used: number;
   limit: number;
+  /** Purchased Ody messages left (used after the daily limit). */
+  credits: number;
 }

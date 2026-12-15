@@ -31,6 +31,7 @@ const FREE_PLAN: Plan = {
   active: true,
   sort: 10,
   autoRenew: false,
+    aiMessages: null,
 };
 
 const MONTHLY_PLAN: Plan = {
@@ -47,6 +48,7 @@ const MONTHLY_PLAN: Plan = {
   active: true,
   sort: 20,
   autoRenew: false,
+    aiMessages: null,
 };
 
 const SEASON_PLAN: Plan = {
@@ -63,6 +65,7 @@ const SEASON_PLAN: Plan = {
   active: true,
   sort: 30,
   autoRenew: false,
+    aiMessages: null,
 };
 
 const CUSTOM_PLAN: Plan = {
@@ -79,6 +82,7 @@ const CUSTOM_PLAN: Plan = {
   active: true,
   sort: 40,
   autoRenew: false,
+    aiMessages: null,
 };
 
 const ALL_PLANS: Plan[] = [FREE_PLAN, MONTHLY_PLAN, SEASON_PLAN, CUSTOM_PLAN];

@@ -38,6 +38,7 @@ const KIND_BADGE: Record<PlanKind, { label: string; tone: 'default' | 'orange' |
   free: { label: 'Free', tone: 'default' },
   paid: { label: 'Paid', tone: 'orange' },
   custom: { label: 'Custom', tone: 'navy' },
+  topup: { label: 'Ody pack', tone: 'orange' },
 };
 
 const AUTO_RENEW_METHOD_LABELS: Record<AutoRenewMethod, string> = {

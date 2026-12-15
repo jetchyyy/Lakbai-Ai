@@ -23,7 +23,11 @@ export function isSchoolEmail(raw: string): boolean {
   return SCHOOL_EMAIL_DOMAINS.some((d) => domain === d || domain.endsWith(`.${d}`));
 }
 
-export type PlanKind = 'free' | 'paid' | 'custom';
+/** 'topup' = an Ody message pack: adds message credits, no Pro days (duration_days 0). */
+export type PlanKind = 'free' | 'paid' | 'custom' | 'topup';
+
+/** Days purchased Ody message credits stay usable (counted from the latest purchase). */
+export const AI_PACK_VALID_DAYS = 180;
 
 export interface Plan {
   id: string;
@@ -42,6 +46,8 @@ export interface Plan {
   sort: number;
   /** Can be bought with monthly auto-renew (HitPay recurring billing). */
   autoRenew: boolean;
+  /** Ody messages a 'topup' pack adds; null for other plans. */
+  aiMessages: number | null;
 }
 
 export interface PaymentMethod {
@@ -84,6 +90,8 @@ export interface Payment {
   note: string | null;
   status: PaymentStatus;
   daysGranted: number | null;
+  /** Ody messages an approved pack added (kind 'topup'), else null. */
+  messagesGranted: number | null;
   adminNote: string | null;
   createdAt: string;
   reviewedAt: string | null;
@@ -157,6 +165,8 @@ export interface PlansResponse {
   checkout: CheckoutInfo;
   /** The user's live (pending, active or past_due) auto-renew, else their latest one, else null. */
   subscription: Subscription | null;
+  /** Ody message packs (plans of kind 'topup'); not included in `plans`. Pro members only can buy them. */
+  packs: Plan[];
 }
 
 /** POST /api/checkout: open a HitPay checkout (online mode only). */

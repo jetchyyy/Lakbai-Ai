@@ -442,7 +442,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
       if (!env.SUPABASE_SECRET_KEY) return json({ plans: [], offer: null }, 200, 'public, max-age=60');
       const svc = serviceClient(env);
       const [plans, offer] = await Promise.all([
-        svc.from('plans').select('*').eq('active', true).order('sort'),
+        svc.from('plans').select('*').eq('active', true).neq('kind', 'topup').order('sort'),
         svc.rpc('live_offer', { p_place: 'landing' }),
       ]);
       // Short cache, so an offer turned off in the dashboard goes away within a minute.
@@ -461,8 +461,10 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         latestSubscription(sb, user.id),
       ]);
       if (plans.error) throw new HttpError(503, 'Plans are not set up yet.');
+      const allPlans = (plans.data ?? []).map(toPlan);
       return json({
-        plans: (plans.data ?? []).map(toPlan),
+        plans: allPlans.filter((p) => p.kind !== 'topup'),
+        packs: allPlans.filter((p) => p.kind === 'topup' && p.active),
         methods: (methods.data ?? []).map(toMethod),
         payments: (payments.data ?? []).map(toPayment),
         proUntil: profile.data?.pro_until ?? null,
@@ -1220,7 +1222,7 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       const { data: paid } = await s.svc.from('payments').select('user_id').eq('id', Number(id)).maybeSingle();
       if (paid?.user_id) {
         const note = b.approve === true
-          ? { p_title: 'Payment approved', p_body: `${data?.daysGranted ?? 'Your'} days of Pro added. Happy reviewing!` }
+          ? { p_title: 'Payment approved', p_body: data?.daysGranted === 0 ? 'Your Ody messages were added. Happy reviewing!' : `${data?.daysGranted ?? 'Your'} days of Pro added. Happy reviewing!` }
           : { p_title: 'We couldn’t approve your payment', p_body: 'Tap to see why on the Plans page.' };
         // The review already went through, so a failed notification is only logged.
         const { error: pushError } = await s.svc.rpc('queue_account_push', { p_user: paid.user_id, ...note, p_url: '/plans' });
@@ -1491,6 +1493,7 @@ function toPlan(r: Row): Plan {
     active: r.active,
     sort: r.sort,
     autoRenew: r.auto_renew === true,
+    aiMessages: r.ai_messages ?? null,
   };
 }
 
@@ -1522,6 +1525,7 @@ function toPayment(r: Row): Payment {
     note: r.note,
     status: r.status,
     daysGranted: r.days_granted,
+    messagesGranted: r.messages_granted ?? null,
     adminNote: r.admin_note,
     createdAt: r.created_at,
     reviewedAt: r.reviewed_at,
@@ -1623,7 +1627,7 @@ async function confirmCheckout(env: Env, providerRef: string): Promise<string> {
     const { error: pushError } = await svc.rpc('queue_account_push', {
       p_user: r.userId,
       p_title: 'Payment received',
-      p_body: `${r.daysGranted ?? 'Your'} days of Pro added. Happy reviewing!`,
+      p_body: r.daysGranted === 0 ? 'Your Ody messages were added. Happy reviewing!' : `${r.daysGranted ?? 'Your'} days of Pro added. Happy reviewing!`,
       p_url: '/plans',
     });
     if (pushError) console.error('queue_account_push', pushError.message);
@@ -1950,6 +1954,7 @@ function cleanPlanPatch(b: Row) {
   if ('pricePhp' in b) row.price_php = optInt(b.pricePhp, 0, 1000000);
   if ('comparePhp' in b) row.compare_php = optInt(b.comparePhp, 0, 1000000);
   if ('durationDays' in b) row.duration_days = optInt(b.durationDays, 1, 3650);
+  if ('aiMessages' in b) row.ai_messages = optInt(b.aiMessages, 1, 100000);
   if ('periodLabel' in b) row.period_label = optStr(b.periodLabel, 40);
   if ('tagline' in b) row.tagline = optStr(b.tagline, 120);
   if ('features' in b) {
@@ -2107,12 +2112,53 @@ async function aiStatus(sb: SupabaseClient, env: Env): Promise<Response> {
   const pro = Boolean(p?.pro_until && Date.parse(p.pro_until) > Date.now());
   const allowed = enabled && !p?.suspended && (pro || p?.role === 'admin');
   let used = 0;
+  let credits = 0;
+  let creditsExpireAt: string | null = null;
   if (allowed) {
-    const { data } = await svc.rpc('ai_used_today', { p_user: user.id });
-    used = Number(data ?? 0);
+    const { data } = await svc.rpc('ai_status_v2', { p_user: user.id });
+    const st = (data ?? {}) as { used?: number; credits?: number; creditsExpireAt?: string | null };
+    used = Number(st.used ?? 0);
+    credits = Number(st.credits ?? 0);
+    creditsExpireAt = st.creditsExpireAt ?? null;
   }
-  return json({ enabled, allowed, used, limit: aiLimit(env) } satisfies AiStatus);
+  return json({ enabled, allowed, used, limit: aiLimit(env), credits, creditsExpireAt } satisfies AiStatus);
 }
+
+interface AiTaken {
+  used: number;
+  limit: number;
+  /** A purchased message was spent (the daily quota was already used). */
+  credit: boolean;
+  /** Purchased messages left after this one. */
+  credits: number;
+}
+
+/**
+ * Takes one Ody message for a Pro user: the daily quota first, then a purchased message.
+ * Throws 429 when both are used up, 503 when the app-wide daily cap is reached.
+ */
+async function aiTake(svc: SupabaseClient, env: Env, userId: string, noun: string): Promise<AiTaken> {
+  const limit = aiLimit(env);
+  const globalLimit = Math.max(0, Number(env.AI_GLOBAL_DAILY_LIMIT) || 0);
+  const { data, error } = await svc.rpc('ai_take_v2', { p_user: userId, p_limit: limit, p_global_limit: globalLimit });
+  if (error) throw new Error(`ai_take_v2: ${error.message}`);
+  const t = (data ?? {}) as { status?: string; used?: number; credit?: boolean; credits?: number };
+  if (t.status === 'busy') throw new HttpError(503, 'Ody is very busy today. Please try again tomorrow.');
+  if (t.status !== 'ok') throw new HttpError(429, `You’ve used all ${limit} ${noun} for today. They reset at midnight, or get more with an Ody message pack.`);
+  return { used: Number(t.used ?? 0), limit, credit: Boolean(t.credit), credits: Number(t.credits ?? 0) };
+}
+
+/** Records tokens, or gives the message back (to the pack when it came from one). */
+async function aiFinish(svc: SupabaseClient, userId: string, taken: AiTaken, input: number, output: number, refund: boolean) {
+  await svc.rpc('ai_finish_v2', { p_user: userId, p_input: input, p_output: output, p_refund: refund, p_credit: refund && taken.credit });
+}
+
+/** Usage numbers for a response, after a possible refund. */
+const aiCounts = (t: AiTaken, refunded: boolean) => ({
+  used: refunded && !t.credit ? t.used - 1 : t.used,
+  limit: t.limit,
+  credits: refunded && t.credit ? t.credits + 1 : t.credits,
+});
 
 async function aiExplain(request: Request, url: URL, sb: SupabaseClient, env: Env): Promise<Response> {
   const user = await requireUser(sb);
@@ -2145,27 +2191,21 @@ async function aiExplain(request: Request, url: URL, sb: SupabaseClient, env: En
   const q = await loadKbQuestion(env.ASSETS, url.origin, questionId);
   if (!q || pick !== null && pick >= q.options.length) throw new HttpError(404, 'We couldn’t find that question.');
 
-  // Daily quota (per user) and the app-wide daily cap, counted in one database statement.
+  // Daily quota, then purchased messages, and the app-wide daily cap, counted in the database.
   const svc = serviceClient(env);
-  const limit = aiLimit(env);
-  const globalLimit = Math.max(0, Number(env.AI_GLOBAL_DAILY_LIMIT) || 0);
-  const { data: taken, error: takeErr } = await svc.rpc('ai_take', { p_user: user.id, p_limit: limit, p_global_limit: globalLimit });
-  if (takeErr) throw new Error(`ai_take: ${takeErr.message}`);
-  const used = Number(taken);
-  if (used === -1) throw new HttpError(429, `You’ve used all ${limit} Ask Ody answers for today. They reset at midnight.`);
-  if (used === -2) throw new HttpError(503, 'Ody is very busy today. Please try again tomorrow.');
+  const taken = await aiTake(svc, env, user.id, 'Ody messages');
 
   let result;
   try {
     result = await askOdy(env.ANTHROPIC_API_KEY!, q, pick, mode, message, env.AI_GATEWAY_URL ? { url: env.AI_GATEWAY_URL, token: env.AI_GATEWAY_TOKEN } : undefined);
   } catch (e) {
     console.error('ask ody', e instanceof Error ? e.message : e);
-    await svc.rpc('ai_finish', { p_user: user.id, p_input: 0, p_output: 0, p_refund: true });
+    await aiFinish(svc, user.id, taken, 0, 0, true);
     throw new HttpError(503, 'Ody couldn’t answer just now. Try again in a moment.');
   }
-  await svc.rpc('ai_finish', { p_user: user.id, p_input: result.inputTokens, p_output: result.outputTokens, p_refund: result.failed });
+  await aiFinish(svc, user.id, taken, result.inputTokens, result.outputTokens, result.failed);
   if (result.failed && !result.answer) throw new HttpError(503, 'Ody couldn’t answer just now. Try again in a moment.');
-  return json({ answer: result.answer, onTopic: result.onTopic, used: result.failed ? used - 1 : used, limit } satisfies AiExplainResponse);
+  return json({ answer: result.answer, onTopic: result.onTopic, ...aiCounts(taken, result.failed) } satisfies AiExplainResponse);
 }
 
 async function odyChat(request: Request, sb: SupabaseClient, env: Env): Promise<Response> {
@@ -2204,15 +2244,9 @@ async function odyChat(request: Request, sb: SupabaseClient, env: Env): Promise<
     conversationId: b.conversationId,
   });
 
-  // Daily quota (per user) and the app-wide daily cap, counted in one database statement.
+  // Daily quota, then purchased messages, and the app-wide daily cap, counted in the database.
   const svc = serviceClient(env);
-  const limit = aiLimit(env);
-  const globalLimit = Math.max(0, Number(env.AI_GLOBAL_DAILY_LIMIT) || 0);
-  const { data: taken, error: takeErr } = await svc.rpc('ai_take', { p_user: user.id, p_limit: limit, p_global_limit: globalLimit });
-  if (takeErr) throw new Error(`ai_take: ${takeErr.message}`);
-  const used = Number(taken);
-  if (used === -1) throw new HttpError(429, `You’ve used all ${limit} Ody messages for today. They reset at midnight.`);
-  if (used === -2) throw new HttpError(503, 'Ody is very busy today. Please try again tomorrow.');
+  const taken = await aiTake(svc, env, user.id, 'Ody messages');
 
   let result;
   try {
@@ -2229,11 +2263,11 @@ async function odyChat(request: Request, sb: SupabaseClient, env: Env): Promise<
     });
   } catch (e) {
     console.error('ody chat', e instanceof Error ? e.message : e);
-    await svc.rpc('ai_finish', { p_user: user.id, p_input: 0, p_output: 0, p_refund: true });
+    await aiFinish(svc, user.id, taken, 0, 0, true);
     throw new HttpError(503, "Ody couldn't answer just now. Try again in a moment.");
   }
 
-  await svc.rpc('ai_finish', { p_user: user.id, p_input: result.inputTokens, p_output: result.outputTokens, p_refund: result.failed });
+  await aiFinish(svc, user.id, taken, result.inputTokens, result.outputTokens, result.failed);
   if (result.failed && !result.reply) {
     throw new HttpError(503, "Ody couldn't answer just now. Try again in a moment.");
   }
@@ -2244,8 +2278,7 @@ async function odyChat(request: Request, sb: SupabaseClient, env: Env): Promise<
     sig: result.sig,
     ...(result.plan ? { plan: result.plan } : {}),
     onTopic: result.onTopic,
-    used: result.failed ? used - 1 : used,
-    limit,
+    ...aiCounts(taken, result.failed),
   } satisfies OdyChatResponse);
 }
 

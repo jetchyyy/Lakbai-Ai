@@ -45,6 +45,8 @@ export interface AiExplainResponse {
   onTopic: boolean;
   used: number;
   limit: number;
+  /** Purchased Ody messages left (used after the daily limit). */
+  credits: number;
 }
 
 export interface AiStatus {
@@ -54,6 +56,10 @@ export interface AiStatus {
   allowed: boolean;
   used: number;
   limit: number;
+  /** Purchased Ody messages left (used after the daily limit, while Pro). */
+  credits: number;
+  /** When the purchased messages expire (ISO), or null. */
+  creditsExpireAt: string | null;
 }
 
 /** Private copy of the question bank the Worker reads (blocked from the public). */
