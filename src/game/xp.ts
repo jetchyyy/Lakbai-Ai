@@ -1,5 +1,5 @@
 import type { QuestionCategory } from '../types';
-import type { TrackId } from '../shared/sync-keys';
+import { isNursingTrack, type TrackId } from '../shared/sync-keys';
 
 export type RankId = 'reviewee' | 'staff' | 'senior' | 'manager' | 'partner' | 'cpa';
 
@@ -28,7 +28,7 @@ export const NLE_RANKS: Rank[] = [
 ];
 
 export function ranksFor(trackId?: TrackId): Rank[] {
-  return trackId === 'nle' ? NLE_RANKS : RANKS;
+  return isNursingTrack(trackId) ? NLE_RANKS : RANKS;
 }
 
 export const XP_LIGHTNING_CORRECT = 5;

@@ -23,13 +23,18 @@ describe('gamesFor', () => {
     for (const id of NURSING_ONLY_IDS) {
       const entry = nleGames.find((g) => g.id === id);
       expect(entry).toBeDefined();
-      // Nursing games are for the NLE track only.
-      expect(entry?.tracks).toEqual(['nle']);
+      expect(entry?.tracks).toEqual(['nle', 'nclex']);
     }
   });
 
+  it('opens the nursing games for nclex and keeps accounting games out', () => {
+    const ids = gamesFor('nclex').map((g) => g.id);
+    for (const id of NURSING_ONLY_IDS) expect(ids).toContain(id);
+    for (const id of ACCOUNTING_ONLY_IDS) expect(ids).not.toContain(id);
+  });
+
   it('keeps generic games available across all tracks', () => {
-    for (const trackId of [...ACCOUNTING_TRACKS, 'nle'] as const) {
+    for (const trackId of [...ACCOUNTING_TRACKS, 'nle', 'nclex'] as const) {
       const ids = gamesFor(trackId).map((g) => g.id);
       expect(ids).toContain('daily');
       expect(ids).toContain('boss');

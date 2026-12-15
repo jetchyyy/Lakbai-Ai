@@ -41,14 +41,14 @@ import { groupTracks } from '../lib/licenses';
 import { subjectsOf, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
 import { cn } from '../lib/utils';
 import { REF_CODE_RE, clearRefCode, normalizeRefCode, readRefCode, saveRefCode } from '../lib/referral';
-import type { Features } from '../shared/sync-keys';
+import { isNursingTrack, type Features } from '../shared/sync-keys';
 import type { SubjectCode } from '../types';
 
 const EXPO = [0.16, 1, 0.3, 1] as const;
 
 type Option<T> = { value: T; label: string; hint?: string; icon?: LucideIcon };
 
-const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope };
+const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope };
 const toTrackOption = (t: Track): Option<TrackId> => ({
   value: t.id,
   label: t.id === 'cpa' ? 'CPA Licensure Exam (CPALE)' : `${t.name} (${t.short})`,
@@ -57,7 +57,7 @@ const toTrackOption = (t: Track): Option<TrackId> => ({
 });
 
 const statusOptionsFor = (trackId: TrackId): Option<ReviewerStatus>[] => [
-  { value: 'student', label: trackId === 'nle' ? 'Nursing student' : 'BSA student', hint: 'Still in college', icon: GraduationCap },
+  { value: 'student', label: isNursingTrack(trackId) ? 'Nursing student' : 'BSA student', hint: 'Still in college', icon: GraduationCap },
   { value: 'first-taker', label: 'First-time taker', hint: 'Graduated, reviewing now', icon: Rocket },
   { value: 'retaker', label: 'Retaker', hint: 'Going for it again', icon: RotateCcw },
   { value: 'working', label: 'Working while reviewing', hint: 'Studying around a job', icon: Briefcase },
@@ -152,7 +152,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     [completing, publicFeatures, signedInTracks],
   );
   const licenseGroups = useMemo(() => groupTracks(availableTracks), [availableTracks]);
-  const hasNursing = availableTracks.some((t) => t.id === 'nle');
+  const hasNursing = availableTracks.some((t) => isNursingTrack(t.id));
 
   // /signup?license=nle (from the Nursing page) preselects that license once it's available.
   const wantedLicense = params.get('license');
@@ -183,7 +183,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
 
   // CPALE: the next May/October sittings; NLE: next 12 months; certifications: next 3 months.
   const sittings = useMemo(
-    () => (track.id === 'cpa' ? nextSittings() : track.id === 'nle' ? nextMonths(new Date(), 12) : nextMonths()),
+    () => (track.id === 'cpa' ? nextSittings() : isNursingTrack(track.id) ? nextMonths(new Date(), 12) : nextMonths()),
     [track],
   );
   const EXAMS: Option<string>[] = [
@@ -375,7 +375,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                 title={
                   track.id === 'cpa'
                     ? 'Where are you in your CPA journey?'
-                    : track.id === 'nle'
+                    : isNursingTrack(track.id)
                       ? 'Where are you in your nursing journey?'
                       : `Where are you in your ${track.short} review?`
                 }
@@ -395,8 +395,8 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                 title={
                   track.id === 'cpa'
                     ? 'When will you take the CPALE?'
-                    : track.id === 'nle'
-                      ? 'When will you take the NLE?'
+                    : isNursingTrack(track.id)
+                      ? `When will you take the ${track.short}?`
                       : `When will you take the ${track.short} exam?`
                 }
               >
@@ -628,12 +628,12 @@ function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string |
         ? "Hi, I'm Ody! Pick your license or certification and I'll set up your reviewer."
         : "Hi, I'm Ody! CPA board or a technician certification, I've got reviewers for both.";
     case 'status':
-      if (a.track === 'nle') return "Hi, I'm Ody! Steady daily practice makes all the difference for the NLE.";
+      if (isNursingTrack(a.track)) return `Hi, I'm Ody! Steady daily practice makes all the difference for the ${a.track === 'nclex' ? 'NCLEX-RN' : 'NLE'}.`;
       return a.track && a.track !== 'cpa' ? 'Nice pick. Certifications reward steady practice.' : "Hi, I'm Ody! A few taps and your review is set up.";
     case 'year':
       return 'Starting early pays off. Even 10 questions a day adds up.';
     case 'exam':
-      if (a.track === 'nle') return 'NLE schedules vary by year. Your best guess is fine.';
+      if (isNursingTrack(a.track)) return `${a.track === 'nclex' ? 'NCLEX' : 'NLE'} schedules vary by year. Your best guess is fine.`;
       return a.track && a.track !== 'cpa' ? 'Exam batches vary by provider. Your best guess is fine.' : 'The CPALE runs every May and October.';
     case 'subjects':
       return 'Not sure? Skip it. Your mistakes pool will show your weak spots.';

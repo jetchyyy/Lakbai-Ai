@@ -3,6 +3,7 @@
 
 Usage: python3 scripts/check-choice-bias.py RFBT [--list]
        python3 scripts/check-choice-bias.py NP1 --situations [--list]
+(select-all-that-apply items, with a `select` list, are skipped)
 
 Reads src/data/quizzes/<code>.json (or src/data/situations/<code>.json with --situations).
 Fails when, across the file:
@@ -22,6 +23,7 @@ data = json.loads(path.read_text())
 qs = [q for s in data for q in s['questions']] if sit else data
 
 longest, giveaway, shortest = [], [], []
+qs = [q for q in qs if not q.get('select')]  # select-all-that-apply items have no single key
 for q in qs:
     lens = [len(o) for o in q['options']]
     c = lens[q['answer']]

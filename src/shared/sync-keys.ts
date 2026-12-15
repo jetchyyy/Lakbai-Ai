@@ -25,10 +25,13 @@ export type SyncedKey = (typeof SYNCED_KEYS)[number];
 
 export const isSyncedKey = (k: unknown): k is SyncedKey => typeof k === 'string' && (SYNCED_KEYS as readonly string[]).includes(k);
 
-export const SUBJECTS = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT', 'NP1', 'NP2', 'NP3', 'NP4', 'NP5'] as const;
-/** What the user reviews for: the CPA board exam, a technician certification, or the Nursing board exam (NLE). */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle'] as const;
+export const SUBJECTS = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT', 'NP1', 'NP2', 'NP3', 'NP4', 'NP5', 'RN1', 'RN2', 'RN3', 'RN4'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), or the US NCLEX-RN. */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex'] as const;
 export type TrackId = (typeof TRACKS)[number];
+/** Nursing licenses (NLE in the Philippines, NCLEX-RN in the US): no legacy CPA XP, nursing ranks and games. */
+export const NURSING_TRACKS: readonly TrackId[] = ['nle', 'nclex'];
+export const isNursingTrack = (id: string | null | undefined): boolean => (NURSING_TRACKS as readonly string[]).includes(id ?? '');
 export const STATUSES = ['student', 'first-taker', 'retaker', 'working'] as const;
 
 /** Profile as the app sends and receives it over /api. */
@@ -48,6 +51,8 @@ export interface ApiProfile {
 export interface Features {
   /** The Nursing (NLE) track: flag on, early access, or staff. */
   nursing: boolean;
+  /** The NCLEX-RN track: flag on, early access, or staff. */
+  nclex?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */
@@ -124,4 +129,10 @@ export interface AdminUserLicense {
 export interface AdminEarlyAccessBody {
   nursing: boolean;
   switchToNursing?: boolean;
+}
+
+/** POST /api/admin/users/:id/early-access-nclex */
+export interface AdminNclexAccessBody {
+  nclex: boolean;
+  switchToNclex?: boolean;
 }

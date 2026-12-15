@@ -1,5 +1,5 @@
 import type { SubjectCode } from '../types';
-import { TRACKS, type TrackId } from '../shared/sync-keys';
+import { TRACKS, isNursingTrack, type TrackId } from '../shared/sync-keys';
 import { SUBJECT_CODES } from '../types';
 import { coinsForEvent, COIN_WIN_BONUS } from './coins';
 import { advanceMissions, generateDailyMissions, type GameEvent, type Mission } from './missions';
@@ -105,7 +105,7 @@ export function loadProgress(storage: Pick<Storage, 'getItem'>): GameProgress {
 export function trackXp(p: Pick<GameProgress, 'xp' | 'xpByTrack'>, track: TrackId): number {
   const tracked = Object.values(p.xpByTrack).reduce((n: number, v) => n + (v ?? 0), 0);
   const legacy = Math.max(0, p.xp - tracked);
-  return (p.xpByTrack[track] ?? 0) + (track === 'nle' ? 0 : legacy);
+  return (p.xpByTrack[track] ?? 0) + (isNursingTrack(track) ? 0 : legacy);
 }
 
 export function saveProgress(storage: Pick<Storage, 'setItem'>, p: GameProgress): void {

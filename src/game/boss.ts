@@ -192,6 +192,42 @@ export const BOSSES: Record<BossSubject, BossProfile> = {
     taunt: 'Therapeutic words only. One wrong response and the maze closes.',
     enragedTaunt: 'Defense mechanisms up! Strikes deal less damage.',
   },
+  RN1: {
+    subject: 'RN1',
+    name: 'The Chart Warden',
+    title: 'Keeper of Safe and Effective Care',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'gavel',
+    taunt: 'Delegate wrong, document late, and every patient pays for it.',
+    enragedTaunt: 'Policy armor up! Strikes deal less damage.',
+  },
+  RN2: {
+    subject: 'RN2',
+    name: 'The Bedside Oracle',
+    title: 'Guardian of Health and Mind',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'seal',
+    taunt: 'Listen first, then speak. One cold reply and the client shuts down.',
+    enragedTaunt: 'Defenses rising! Strikes deal less damage.',
+  },
+  RN3: {
+    subject: 'RN3',
+    name: 'The Dose Dragon',
+    title: 'Warden of Medications and Comfort',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'hydra',
+    taunt: 'Right patient, right drug, right dose. Miss one right and I bite.',
+    enragedTaunt: 'High-alert armor! Strikes deal less damage.',
+  },
+  RN4: {
+    subject: 'RN4',
+    name: 'The Rapid Response Titan',
+    title: 'Lord of Risk and Physiological Change',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'eye',
+    taunt: 'Spot the early cue before the patient crashes. Seconds count.',
+    enragedTaunt: 'Code blue armor! Strikes deal less damage.',
+  },
 };
 
 export const FALLBACK_BOSS: BossProfile = {

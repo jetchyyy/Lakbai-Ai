@@ -1,4 +1,4 @@
-import { TRACK_SWITCH_DAYS } from '../shared/sync-keys';
+import { TRACK_SWITCH_DAYS, isNursingTrack } from '../shared/sync-keys';
 import type { Track } from './tracks';
 
 const MS_PER_DAY = 86_400_000;
@@ -9,10 +9,10 @@ export interface LicenseGroup {
   tracks: Track[];
 }
 
-/** Groups available tracks into Accounting (CPALE + certifications) and Nursing (NLE). */
+/** Groups available tracks into Accounting (CPALE + certifications) and Nursing (NLE, NCLEX-RN). */
 export function groupTracks(tracks: readonly Track[]): LicenseGroup[] {
-  const accounting = tracks.filter((t) => t.id !== 'nle');
-  const nursing = tracks.filter((t) => t.id === 'nle');
+  const accounting = tracks.filter((t) => !isNursingTrack(t.id));
+  const nursing = tracks.filter((t) => isNursingTrack(t.id));
   const groups: LicenseGroup[] = [];
   if (accounting.length > 0) groups.push({ id: 'accounting', label: 'Accounting', tracks: accounting });
   if (nursing.length > 0) groups.push({ id: 'nursing', label: 'Nursing', tracks: nursing });

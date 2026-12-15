@@ -1,6 +1,6 @@
-/** CPA board subjects, one subject per technician certification, then the five NLE papers (see lib/tracks.ts). */
-export type SubjectCode = 'FAR' | 'AFAR' | 'AUD' | 'TAX' | 'RFBT' | 'MAS' | 'CTT' | 'CTB' | 'CB' | 'CAT' | 'NP1' | 'NP2' | 'NP3' | 'NP4' | 'NP5';
-export const SUBJECT_CODES: SubjectCode[] = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT', 'NP1', 'NP2', 'NP3', 'NP4', 'NP5'];
+/** CPA board subjects, one subject per technician certification, then the five NLE papers, then the four NCLEX-RN subjects (see lib/tracks.ts). */
+export type SubjectCode = 'FAR' | 'AFAR' | 'AUD' | 'TAX' | 'RFBT' | 'MAS' | 'CTT' | 'CTB' | 'CB' | 'CAT' | 'NP1' | 'NP2' | 'NP3' | 'NP4' | 'NP5' | 'RN1' | 'RN2' | 'RN3' | 'RN4';
+export const SUBJECT_CODES: SubjectCode[] = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT', 'NP1', 'NP2', 'NP3', 'NP4', 'NP5', 'RN1', 'RN2', 'RN3', 'RN4'];
 
 /** Theory = concepts and rules; problem = computations, entries and adjustments. */
 export type QuestionCategory = 'theory' | 'problem';
@@ -10,6 +10,11 @@ export interface Question {
   question: string;
   options: string[];
   answer: number; // Index 0-3 (A, B, C, D)
+  /**
+   * Select-all-that-apply (NCLEX-RN): sorted indexes of every correct option (2+), with 5-6 options.
+   * `answer` is always `select[0]` so code that only knows single-answer items keeps working.
+   */
+  select?: number[];
   explanation: string;
   difficulty: 'easy' | 'medium' | 'hard';
   topic: string;
@@ -21,7 +26,7 @@ export interface Question {
 
 /**
  * A board-exam "situation": one case followed by its items (NLE papers: 5 items each,
- * 20 situations per 100-item paper). Lives in src/data/situations/<subject>.json.
+ * 20 situations per 100-item paper; NCLEX-RN case studies: 6 items each). Lives in src/data/situations/<subject>.json.
  */
 export interface Situation {
   id: string; // e.g. "np1-s01"

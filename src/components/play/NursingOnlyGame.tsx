@@ -4,11 +4,12 @@ import { ArrowLeft, Lock } from 'lucide-react';
 import { PageWrapper } from '../layout/PageWrapper';
 import { Card } from '../common/Card';
 import { useTrack } from '../../lib/tracks';
+import { isNursingTrack } from '../../shared/sync-keys';
 
 /** Guards nursing-only game routes so non-NLE tracks see a friendly redirect card. */
 export const NursingOnlyGame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const track = useTrack();
-  if (track.id === 'nle') return <>{children}</>;
+  if (isNursingTrack(track.id)) return <>{children}</>;
 
   return (
     <PageWrapper>

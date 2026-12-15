@@ -30,6 +30,11 @@ export interface Track {
     passing: number;
     papers?: Partial<Record<SubjectCode, number>>;
     situations?: number;
+    /**
+     * Next Gen case studies (6 items each, kept together) mixed into the `items` total with
+     * standalone items drawn across all the track's subjects (NCLEX-RN).
+     */
+    caseStudies?: number;
   };
 }
 
@@ -79,6 +84,16 @@ const ALL_TRACKS: Record<TrackId, Track> = {
     // NIAT doesn't publish item counts or a passing mark; a 3-hour sitting is the only evidence
     mock: { items: 50, minutes: 90, passing: 70 },
   },
+  nclex: {
+    id: 'nclex',
+    name: 'NCLEX-RN',
+    short: 'NCLEX-RN',
+    issuer: 'NCSBN · US & Canada RN licensure',
+    subjects: ['RN1', 'RN2', 'RN3', 'RN4'],
+    // Placeholder until docs/research/nclex/overview.md lands: 85 items is the NCLEX-RN minimum length,
+    // 3 Next Gen case studies (6 items each) plus standalone items across RN1-RN4.
+    mock: { items: 85, minutes: 150, passing: 70, caseStudies: 3 },
+  },
   nle: {
     id: 'nle',
     name: 'Nursing Licensure Exam',
@@ -93,12 +108,16 @@ const ALL_TRACKS: Record<TrackId, Track> = {
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));
 
-const hasContent = (t: Track) => t.subjects.every((s) => LIVE_CODES.has(s));
+// A subject's questions file; a track stays hidden until every subject has one (subjects.json
+// entries can land before the content does).
+const QUIZ_FILES = new Set(Object.keys(import.meta.glob('../data/quizzes/*.json')));
+const hasContent = (t: Track) =>
+  t.subjects.every((s) => LIVE_CODES.has(s) && QUIZ_FILES.has(`../data/quizzes/${s.toLowerCase()}.json`));
 
 /** Tracks whose content has shipped and that aren't behind a flag, in display order (signed-out pages). */
 export const TRACKS: Track[] = TRACK_IDS.map((id) => ALL_TRACKS[id]).filter((t) => hasContent(t) && !GATED[t.id]);

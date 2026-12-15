@@ -20,6 +20,7 @@ import {
 import type { TrackId } from '../shared/sync-keys';
 
 export const ACCOUNTING_TRACKS: TrackId[] = ['cpa', 'ctt', 'ctb', 'cb', 'cat'];
+const NURSING_GAME_TRACKS: TrackId[] = ['nle', 'nclex'];
 
 export function isAccountingTrack(trackId: TrackId): boolean {
   return ACCOUNTING_TRACKS.includes(trackId);
@@ -50,9 +51,9 @@ export const GAME_CATALOG: GameEntry[] = [
   { id: 'spot-the-error', path: 'spot-the-error', name: 'Spot the Error', blurb: 'Find the wrong line in a statement', icon: ScanSearch, tracks: ACCOUNTING_TRACKS },
   { id: 'bir-forms', path: 'bir-forms', name: 'Fill the BIR Form', blurb: 'Fill out a real-style return, then check it', icon: FileText, tracks: ACCOUNTING_TRACKS },
   // Reserved Nursing (NLE) games
-  { id: 'dosage-drill', path: 'dosage-drill', name: 'Dosage Drill', blurb: 'Drug calculations, mL and IV drip rates', icon: Activity, tracks: ['nle'], comingSoon: false },
-  { id: 'lab-values', path: 'lab-values', name: 'Lab Values', blurb: 'Match lab tests to adult normal ranges', icon: FlaskConical, tracks: ['nle'], comingSoon: false },
-  { id: 'priority-call', path: 'priority-call', name: 'Priority Call', blurb: 'Decide who to see first using ABC and ADPIE', icon: Stethoscope, tracks: ['nle'], comingSoon: false },
+  { id: 'dosage-drill', path: 'dosage-drill', name: 'Dosage Drill', blurb: 'Drug calculations, mL and IV drip rates', icon: Activity, tracks: NURSING_GAME_TRACKS, comingSoon: false },
+  { id: 'lab-values', path: 'lab-values', name: 'Lab Values', blurb: 'Match lab tests to adult normal ranges', icon: FlaskConical, tracks: NURSING_GAME_TRACKS, comingSoon: false },
+  { id: 'priority-call', path: 'priority-call', name: 'Priority Call', blurb: 'Decide who to see first using ABC and ADPIE', icon: Stethoscope, tracks: NURSING_GAME_TRACKS, comingSoon: false },
 ];
 
 /** Games available for the given license track (including coming-soon games for that track). */
