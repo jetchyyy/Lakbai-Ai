@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check one certification's content files against the app's content rules.
 
-Usage: python3 scripts/validate-cert-content.py CTT [quizzes|study|situations|all]
+Usage: python3 scripts/validate-cert-content.py CTT [quizzes|study|situations|all] [slice.json]
        (situations: NLE papers and NCLEX-RN subjects, src/data/situations/<code>.json; not part of "all")
 
 Topics come from docs/research/certs/topics.json ({"CTT": ["topic", ...], ...}),
@@ -42,9 +42,14 @@ def need(cond, msg):
 
 BASE_KEYS = {'id', 'question', 'options', 'answer', 'explanation', 'difficulty', 'topic', 'reference', 'category'}
 
-def check_choices(q, i):
-    """Options and answer key: 4-option MCQ, or (NCLEX-RN only) SATA with `select`."""
+BLOOM = ('remembering', 'understanding', 'applying', 'analyzing', 'evaluating', 'creating')
+HIGHER = set(BLOOM[2:])
+
+def check_choices(q, i, extra=frozenset()):
+    """Options and answer key: 4-option MCQ, or (NCLEX-RN only) SATA with `select`.
+    `extra`: optional fields allowed here (NLE situation items carry `bloom`)."""
     opts = q.get('options')
+    q = {k: v for k, v in q.items() if k not in extra}
     if 'select' in q:
         need(rn, f'{i}: select-all-that-apply items are for NCLEX-RN subjects only')
         need(set(q) == BASE_KEYS | {'select'}, f'{i}: SATA fields must be exactly {sorted(BASE_KEYS | {"select"})}')
@@ -140,25 +145,31 @@ if part in ('study', 'all'):
 if part == 'situations':
     # NLE board situations: 25+, each a case text + exactly 5 items (a 100-item paper is 20 of them).
     # NCLEX-RN case studies (Next Gen): 10+, each a case text + exactly 6 items, MCQ or SATA.
-    sits = json.loads((ROOT / f'src/data/situations/{low}.json').read_text())
+    # Optional 3rd argument: a slice file (e.g. src/data/situations/parts/np1-a.json); pool-wide checks are skipped.
+    part_file = sys.argv[3] if len(sys.argv) > 3 else None
+    sits = json.loads((Path(part_file) if part_file else ROOT / f'src/data/situations/{low}.json').read_text())
+    nle = not rn
     per_case = 6 if rn else 5
     min_cases = 10 if rn else 25
     sids = [x.get('id') for x in sits]
     need(len(set(sids)) == len(sids), 'situations: duplicate ids')
-    need(len(sits) >= min_cases, f'situations: {len(sits)} (need {min_cases}+)')
+    if not part_file:
+        need(len(sits) >= min_cases, f'situations: {len(sits)} (need {min_cases}+)')
     qs = []
     for x in sits:
         sid = x.get('id')
         need(set(x) == {'id', 'topic', 'text', 'questions'}, f'{sid}: fields must be exactly id, topic, text, questions')
         need(re.fullmatch(rf'{low}-s\d{{2}}', str(sid)) is not None, f'{sid}: id must look like {low}-s01')
         need(x.get('topic') in topics, f'{sid}: topic not in syllabus: {x.get("topic")}')
-        need(len(x.get('text', '')) >= 120, f'{sid}: situation text too short (120+ chars)')
+        need(len(x.get('text', '')) >= (150 if nle else 120), f'{sid}: situation text too short ({150 if nle else 120}+ chars)')
         items = x.get('questions', [])
         need(len(items) == per_case, f'{sid}: needs exactly {per_case} questions (got {len(items)})')
         for k, q in enumerate(items, 1):
             i = q.get('id')
             qs.append(q)
-            check_choices(q, i)
+            check_choices(q, i, frozenset({'bloom'}) if nle else frozenset())
+            if nle:
+                need(q.get('bloom') in BLOOM, f'{i}: bloom must be one of {", ".join(BLOOM)}')
             need(i == f'{sid}-{k}', f'{i}: id must be {sid}-{k}')
             need(q.get('difficulty') in ('easy', 'medium', 'hard'), f'{i}: bad difficulty')
             need(q.get('category') in ('theory', 'problem'), f'{i}: bad category')
@@ -166,7 +177,33 @@ if part == 'situations':
             need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
             need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
     used = {x.get('topic') for x in sits}
-    need(len(used) >= min(8, len(topics)), f'situations: cover 8+ syllabus topics (got {len(used)})')
+    if not part_file:
+        need(len(used) >= min(8, len(topics)), f'situations: cover 8+ syllabus topics (got {len(used)})')
+    if nle and sits:
+        # PRC Table of Specifications: mostly application-level items, each situation a mix of
+        # recall, SATA-style combination items, prioritization and application (tester feedback, Dec 2026).
+        combo = lambda q: re.search(r'(^|\s)1\)', q.get('question', '')) and re.search(r'(^|\s)3\)', q.get('question', ''))
+        prio = lambda q: re.search(r'priority|first|initial|most important|immediate|highest|best', q.get('question', ''), re.I)
+        for x in sits:
+            items = x.get('questions', [])
+            hi = sum(q.get('bloom') in HIGHER for q in items)
+            need(hi >= 3, f'{x.get("id")}: needs 3+ items at applying level or higher (got {hi})')
+            need(sum(q.get('bloom') == 'remembering' for q in items) <= 1, f'{x.get("id")}: at most 1 remembering item')
+        n = max(len(qs), 1)
+        rem = sum(q.get('bloom') == 'remembering' for q in qs) / n
+        hi = sum(q.get('bloom') in HIGHER for q in qs) / n
+        need(rem <= 0.15, f'situations: {rem:.0%} remembering items (max 15%)')
+        need(hi >= 0.65, f'situations: {hi:.0%} items at applying or higher (need 65%+)')
+        with_combo = sum(any(combo(q) for q in x.get('questions', [])) for x in sits) / len(sits)
+        need(with_combo >= 0.7, f'situations: {with_combo:.0%} have a SATA-style combination item "1) ... 3) ..." (need 70%+)')
+        with_prio = sum(any(prio(q) for q in x.get('questions', [])) for x in sits) / len(sits)
+        need(with_prio >= 0.6, f'situations: {with_prio:.0%} have a prioritization item (need 60%+)')
+        if not part_file:
+            bp = json.loads((ROOT / 'src/data/nursing/nleBlueprint.json').read_text())[code]
+            for t, w in bp.items():
+                have = sum(x.get('topic') == t for x in sits)
+                want = -(-w // 5) + 1
+                need(have >= want, f'situations: {have} for "{t}" (Table of Specifications weight {w}: need {want}+)')
     if qs:
         share = key_shares(qs)
         need(share <= 0.35, f'situations: answer key is lopsided ({share:.0%} on one letter)')

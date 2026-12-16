@@ -22,6 +22,8 @@ export interface Question {
   category: QuestionCategory;
   /** Board-style situation (case) this item belongs to; shared by the situation's 5 items. */
   situation?: string;
+  /** Bloom's level from the PRC Table of Specifications (NLE situation items). */
+  bloom?: 'remembering' | 'understanding' | 'applying' | 'analyzing' | 'evaluating' | 'creating';
 }
 
 /**

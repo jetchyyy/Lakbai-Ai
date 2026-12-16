@@ -11,6 +11,7 @@ import { ScoreModal } from '../components/quiz/ScoreModal';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useQuiz } from '../hooks/useQuiz';
 import { useFreeLimits } from '../lib/plan';
+import nleBlueprint from '../data/nursing/nleBlueprint.json';
 import { buildCasePaper, buildMockPaper, buildSituationPaper, type MixedItem } from '../lib/mockExam';
 import { OPTION_LETTERS, isPicked, isSata } from '../lib/sata';
 import { Question, SubjectCode } from '../types';
@@ -47,6 +48,9 @@ export const MockExam: React.FC = () => {
   if (papers && !subject) return <MockPaperPicker papers={papers} freeLeft={isPro ? null : mockLimit} />;
   return <MockExamSession key={subject ?? 'all'} subject={subject} />;
 };
+
+/** NLE papers: items per syllabus topic from the PRC Table of Specifications (keys starting with _ are notes). */
+const NLE_BLUEPRINT = nleBlueprint as unknown as Partial<Record<SubjectCode, Record<string, number>>>;
 
 const SUBJECT_NAMES = Object.fromEntries((subjectsData as { code: string; name: string }[]).map((s) => [s.code, s.name]));
 
@@ -114,7 +118,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
     const situations = subject && mock.situations ? situationsOf([subject]) : [];
     // Mixed paper (NCLEX-RN): case studies spread among standalone items from every subject, SATA included.
     const paper = subject && mock.situations && situations.length >= mock.situations
-      ? buildSituationPaper(situations, mock.situations)
+      ? buildSituationPaper(situations, mock.situations, NLE_BLUEPRINT[subject])
       : subject
         ? buildMockPaper(getPool(subject, 'all', null, undefined, true), mock.papers?.[subject] ?? mock.items)
         : mock.caseStudies

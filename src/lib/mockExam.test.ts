@@ -3,7 +3,7 @@ import { loadSubjects as loadAllSubjects } from '../data/content';
 import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
 
 beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
-import { buildCasePaper, buildMockPaper, buildSituationPaper } from './mockExam';
+import { buildCasePaper, buildMockPaper, buildSituationPaper, situationQuotas } from './mockExam';
 import type { Question, Situation } from '../types';
 import { getPool } from '../data/questionBank';
 import { ALL_TRACKS, trackOf } from './tracks';
@@ -75,6 +75,29 @@ describe('situational mock papers (NLE)', () => {
       expect(block.map((q) => q.id.slice(-1))).toEqual(['1', '2', '3', '4', '5']);
     }
     for (const q of paper) expect(q.options[q.answer]).toBe(['w', 'x', 'y', 'z'][Number(q.id.slice(-1)) % 4]);
+  });
+});
+
+describe('NLE papers follow the Table of Specifications', () => {
+  it('splits 20 situations by topic weight', () => {
+    const q = situationQuotas({ a: 20, b: 20, c: 60 }, 20);
+    expect(q).toEqual({ a: 4, b: 4, c: 12 });
+    const r = situationQuotas({ a: 4, b: 4, c: 4, d: 4, e: 4, f: 80 }, 20);
+    expect(Object.values(r).reduce((x, y) => x + y, 0)).toBe(20);
+    expect(r.f).toBe(16);
+  });
+
+  it('picks situations per topic and fills short topics from the rest', () => {
+    const sits = Array.from({ length: 30 }, (_, i) => ({
+      id: `np1-s${String(i + 1).padStart(2, '0')}`,
+      topic: i < 4 ? 'small' : 'big',
+      text: 'case',
+      questions: [1, 2, 3, 4, 5].map((k) => ({ id: `s${i}-${k}`, question: 'q', options: ['w', 'x', 'y', 'z'], answer: 0, explanation: 'e', difficulty: 'easy' as const, topic: 't', reference: 'r', category: 'theory' as const })),
+    }));
+    const paper = buildSituationPaper(sits, 20, { small: 50, big: 50 });
+    expect(paper).toHaveLength(100);
+    const small = new Set(paper.filter((q) => Number(q.id.slice(1).split('-')[0]) < 4).map((q) => q.situationNo));
+    expect(small.size).toBe(4); // wanted 10, only 4 exist; the rest come from 'big'
   });
 });
 

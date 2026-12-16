@@ -2,7 +2,7 @@
 """Check that the right answer can't be spotted by its length.
 
 Usage: python3 scripts/check-choice-bias.py RFBT [--list]
-       python3 scripts/check-choice-bias.py NP1 --situations [--list]
+       python3 scripts/check-choice-bias.py NP1 --situations [--list] [--file slice.json]
 (select-all-that-apply items, with a `select` list, are skipped)
 
 Reads src/data/quizzes/<code>.json (or src/data/situations/<code>.json with --situations).
@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 code = sys.argv[1].lower()
 sit = '--situations' in sys.argv
 path = ROOT / f'src/data/{"situations" if sit else "quizzes"}/{code}.json'
+if '--file' in sys.argv:  # check a slice file instead (situation format with --situations)
+    path = Path(sys.argv[sys.argv.index('--file') + 1])
 data = json.loads(path.read_text())
 qs = [q for s in data for q in s['questions']] if sit else data
 

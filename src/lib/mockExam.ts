@@ -17,14 +17,42 @@ export function buildMockPaper(pool: Question[], items: number | 'all'): Questio
 export type SituationItem = Question & { situation: string; situationNo: number };
 
 /**
- * A board-style situational paper (NLE): `count` situations picked at random, each keeping its
- * items together and in order (items 1-5 under situation 1, 6-10 under situation 2, ...).
- * Choices are reshuffled per item.
+ * A board-style situational paper (NLE): `count` situations, each keeping its items together and in
+ * order (items 1-5 under situation 1, 6-10 under situation 2, ...). Choices are reshuffled per item.
+ * With `weights` (items per topic out of 100, from the PRC Table of Specifications), situations are
+ * picked per topic in those proportions; topics short of situations are filled from the rest.
  */
-export function buildSituationPaper(situations: Situation[], count: number): SituationItem[] {
-  return shuffleArray(situations)
-    .slice(0, count)
+export function buildSituationPaper(situations: Situation[], count: number, weights?: Record<string, number>): SituationItem[] {
+  return pickSituations(situations, count, weights)
     .flatMap((s, i) => s.questions.map((q) => ({ ...shuffleChoices(q), situation: s.text, situationNo: i + 1 })));
+}
+
+/** How many situations each topic gets: largest remainder, ties and leftovers drawn at random. */
+export function situationQuotas(weights: Record<string, number>, count: number): Record<string, number> {
+  const total = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
+  const exact = Object.entries(weights).map(([t, w]) => ({ t, x: (w / total) * count }));
+  const quota: Record<string, number> = Object.fromEntries(exact.map(({ t, x }) => [t, Math.floor(x)]));
+  let left = count - Object.values(quota).reduce((a, b) => a + b, 0);
+  // Remaining slots go to the largest remainders; equal remainders are broken at random.
+  const order = shuffleArray(exact).sort((a, b) => (b.x - Math.floor(b.x)) - (a.x - Math.floor(a.x)));
+  for (const { t } of order) {
+    if (left <= 0) break;
+    quota[t]++;
+    left--;
+  }
+  return quota;
+}
+
+function pickSituations(situations: Situation[], count: number, weights?: Record<string, number>): Situation[] {
+  if (!weights) return shuffleArray(situations).slice(0, count);
+  const quota = situationQuotas(weights, count);
+  const byTopic = new Map<string, Situation[]>();
+  for (const s of shuffleArray(situations)) byTopic.set(s.topic, [...(byTopic.get(s.topic) ?? []), s]);
+  const picked: Situation[] = [];
+  for (const [t, n] of Object.entries(quota)) picked.push(...(byTopic.get(t) ?? []).slice(0, n));
+  const used = new Set(picked.map((s) => s.id));
+  picked.push(...shuffleArray(situations).filter((s) => !used.has(s.id)).slice(0, count - picked.length));
+  return shuffleArray(picked);
 }
 
 /** An item of a mixed paper: standalone, or part of a numbered case study. */
