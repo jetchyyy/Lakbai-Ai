@@ -8,6 +8,7 @@ import {
   Gamepad2,
   Layers,
   ListChecks,
+  Quote,
   MailCheck,
   RotateCcw,
   ShieldCheck,
@@ -17,7 +18,7 @@ import {
 import { licenseById, NLE_PAPERS } from '../../data/licenses';
 import { LandingShell, type ShellNavItem } from '../../components/landing/LandingShell';
 import { SectionHead } from '../../components/landing/SectionHead';
-import { usePageTitle, usePublicFeatures, usePublicPlans } from '../../components/landing/publicData';
+import { usePageTitle, usePublicFeatures, usePublicPlans, useTestimonials } from '../../components/landing/publicData';
 import { Reveal, WordRise } from '../../components/landing/motion';
 import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
 import { EcgLine } from '../../components/landing/nursing/EcgLine';
@@ -78,6 +79,7 @@ export const NursingLanding: React.FC = () => {
   const { offer } = usePublicPlans();
   // Once admins open Nursing to everyone, this page invites sign-ups instead of waitlist joins.
   const open = usePublicFeatures().nursing;
+  const testimonials = useTestimonials('nle');
   const reduce = useReducedMotion();
   // Open iPhone Duo width: fits a 390px phone screen, larger from tablet up.
   const [duoW, setDuoW] = useState(() => (typeof window !== 'undefined' && window.innerWidth >= 768 ? 520 : 340));
@@ -87,7 +89,11 @@ export const NursingLanding: React.FC = () => {
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
-  const nav = open ? NAV.filter((n) => n.href !== '#waitlist') : NAV;
+  const nav = [
+    ...(open ? NAV.filter((n) => n.href !== '#waitlist') : NAV).filter((n) => n.href !== '#faq'),
+    ...(testimonials.length ? [{ href: '#feedback', label: 'Feedback' }] : []),
+    { href: '#faq', label: 'FAQ' },
+  ];
   usePageTitle(open ? 'Nursing (NLE) reviewer | Lakbai AI by ODC' : 'Nursing (NLE) reviewer: join the waitlist | Lakbai AI by ODC');
 
   return (
@@ -294,6 +300,30 @@ export const NursingLanding: React.FC = () => {
           </div>
         </Reveal>
       </section>
+      )}
+
+      {/* Testimonials from NLE reviewees (admin dashboard > Feedback) */}
+      {testimonials.length > 0 && (
+        <section id="feedback" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+          <SectionHead eyebrow="Feedback" title="From reviewees" />
+          <div className="grid md:grid-cols-3 gap-4">
+            {testimonials.map((t, i) => (
+              <Reveal as="figure" key={i} delay={stagger(i, 0.1)} from={{ y: 50, rotate: i % 2 ? 3 : -3 }} duration={0.9}>
+                <motion.div
+                  whileHover={reduce ? undefined : { y: -4, rotate: i % 2 ? 0.6 : -0.6 }}
+                  className="h-full flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6"
+                >
+                  <Quote className="w-7 h-7 text-blue-500 mb-3" aria-hidden />
+                  <blockquote className="text-lg font-medium text-slate-800 dark:text-slate-100 leading-snug flex-1">{t.quote}</blockquote>
+                  <figcaption className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p className="font-semibold text-sm text-slate-900 dark:text-slate-50">{t.name}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{t.role}</p>
+                  </figcaption>
+                </motion.div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* 5. FAQ */}

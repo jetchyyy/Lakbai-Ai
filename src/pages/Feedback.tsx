@@ -8,10 +8,16 @@ import { inputClass } from '../components/auth/styles';
 import { api } from '../lib/api';
 import { friendlyAuthError, useSession } from '../lib/auth';
 import { cn } from '../lib/utils';
+import { useTrack } from '../lib/tracks';
+import type { FeedbackTopic } from '../shared/feedback';
 
 /** Send feedback; optionally let us show it on the website as a testimonial. */
 const Feedback: React.FC = () => {
   const { session } = useSession();
+  const track = useTrack();
+  // Tagged with the license they're reviewing for; they can switch it to the app in general.
+  const [about, setAbout] = useState<'track' | 'general'>('track');
+  const topic: FeedbackTopic = about === 'track' ? track.id : 'general';
   const [rating, setRating] = useState(0);
   const [message, setMessage] = useState('');
   const [allow, setAllow] = useState(false);
@@ -27,7 +33,7 @@ const Feedback: React.FC = () => {
     setBusy(true);
     try {
       await api('/api/feedback', {
-        body: { rating: rating || undefined, message: message.trim(), allowTestimonial: allow, displayName, displayRole },
+        body: { rating: rating || undefined, message: message.trim(), allowTestimonial: allow, displayName, displayRole, track: topic },
       });
       setSent(true);
     } catch (err) {
@@ -82,6 +88,32 @@ const Feedback: React.FC = () => {
               </div>
             </fieldset>
 
+            <fieldset>
+              <legend className="text-sm font-medium text-slate-700 dark:text-slate-200 mb-2">What is it about?</legend>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="What is it about?">
+                {([
+                  ['track', `The ${track.short} reviewer`],
+                  ['general', 'The app in general'],
+                ] as const).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    role="radio"
+                    aria-checked={about === value}
+                    onClick={() => setAbout(value)}
+                    className={cn(
+                      'min-h-11 px-4 rounded-xl text-sm font-semibold border transition-colors active:scale-[0.97]',
+                      about === value
+                        ? 'bg-blue-600 border-blue-600 text-white'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300',
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
             <label className="block">
               <span className="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">Your message</span>
               <textarea
@@ -89,7 +121,7 @@ const Feedback: React.FC = () => {
                 onChange={(e) => { setMessage(e.target.value); setError(null); }}
                 maxLength={1000}
                 rows={5}
-                placeholder="The Lightning drills helped my RFBT a lot. I wish…"
+                placeholder={track.id === 'nle' || track.id === 'nclex' ? 'The situations helped my NP III a lot. I wish…' : 'The Lightning drills helped my RFBT a lot. I wish…'}
                 className={cn(inputClass, 'h-auto py-3 resize-y')}
               />
               <span className="block text-right text-xs text-slate-400 mt-1">{message.length}/1000</span>
@@ -110,7 +142,7 @@ const Feedback: React.FC = () => {
                   </label>
                   <label className="block">
                     <span className="block text-xs font-medium text-slate-500 mb-1">Shown as (optional)</span>
-                    <input className={inputClass} value={displayRole} onChange={(e) => setDisplayRole(e.target.value)} maxLength={60} placeholder="BSA 4th year, PUP" />
+                    <input className={inputClass} value={displayRole} onChange={(e) => setDisplayRole(e.target.value)} maxLength={60} placeholder={track.id === 'nle' || track.id === 'nclex' ? 'BSN graduate, UST' : 'BSA 4th year, PUP'} />
                   </label>
                 </div>
               )}

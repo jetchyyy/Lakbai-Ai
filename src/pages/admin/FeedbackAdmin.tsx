@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, EyeOff, Star, Sparkles } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAdminAction, useAdminData } from './useAdmin';
+import { FEEDBACK_SHORT, isFeedbackTopic } from '../../shared/feedback';
 import { Badge, Btn, ErrorNote, Loading, PageTitle, Tabs, dateTime, useCanEdit } from './ui';
 
 interface FeedbackItem {
@@ -11,6 +12,7 @@ interface FeedbackItem {
   allow_testimonial: boolean;
   display_name: string | null;
   display_role: string | null;
+  track: string | null;
   status: string;
   created_at: string;
 }
@@ -33,6 +35,7 @@ const Item: React.FC<{ f: FeedbackItem; onChange: () => void }> = ({ f, onChange
             ))}
           </span>
         ) : null}
+        <Badge tone="navy">{isFeedbackTopic(f.track) ? FEEDBACK_SHORT[f.track] : 'General'}</Badge>
         {f.allow_testimonial ? <Badge tone="green">OK to show publicly</Badge> : <Badge>Private</Badge>}
         <span className="text-xs text-slate-500">{dateTime(f.created_at)}</span>
       </div>
@@ -82,12 +85,26 @@ const Item: React.FC<{ f: FeedbackItem; onChange: () => void }> = ({ f, onChange
 
 const FeedbackAdmin: React.FC = () => {
   const [status, setStatus] = useState('new');
-  const { data, error, loading, reload } = useAdminData<{ items: FeedbackItem[] }>(`/api/admin/feedback?status=${status}`);
+  const [license, setLicense] = useState('all');
+  const { data, error, loading, reload } = useAdminData<{ items: FeedbackItem[] }>(
+    `/api/admin/feedback?status=${status}${license === 'all' ? '' : `&license=${license}`}`,
+  );
   return (
     <>
       <PageTitle
         title="Feedback"
-        sub="Messages from reviewees. Approved ones with permission appear on the landing page as testimonials (within about 5 minutes)."
+        sub="Messages from reviewees, tagged with the license they were reviewing for. Approved ones with permission appear on that license's page and the main landing page (within about 5 minutes)."
+      />
+      <Tabs
+        value={license}
+        onChange={setLicense}
+        options={[
+          { value: 'all', label: 'All licenses' },
+          { value: 'cpa', label: 'CEEPA (CPALE + certs)' },
+          { value: 'nle', label: 'NLE' },
+          { value: 'nclex', label: 'NCLEX-RN' },
+          { value: 'general', label: 'General' },
+        ]}
       />
       <Tabs
         value={status}

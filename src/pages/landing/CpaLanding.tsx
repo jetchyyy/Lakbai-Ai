@@ -47,7 +47,7 @@ const DEAL_TILT = [-6, 5, -4, 6, -5, 4];
 /** CEEPA: the CPA Licensure Exam page (/cpa). Everything inside the CPA track. */
 export const CpaLanding: React.FC = () => {
   const reduce = useReducedMotion();
-  const testimonials = useTestimonials();
+  const testimonials = useTestimonials('cpa');
   const { plans, offer } = usePublicPlans();
   usePageTitle(`${cpa.brand}: ${cpa.exam} reviewer | ${APP_NAME} by ODC`);
 

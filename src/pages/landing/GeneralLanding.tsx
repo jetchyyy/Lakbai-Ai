@@ -521,7 +521,9 @@ export const GeneralLanding: React.FC = () => {
                   </blockquote>
                   <figcaption className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
                     <p className="font-semibold text-sm text-slate-900 dark:text-slate-50">{t.name}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{t.role}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {t.exam && !t.role.includes(t.exam) ? `${t.role} · ${t.exam}` : t.role}
+                    </p>
                   </figcaption>
                 </motion.div>
               </Reveal>

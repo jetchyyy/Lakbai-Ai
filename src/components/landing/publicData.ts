@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../../lib/api';
 import type { Offer, Plan } from '../../shared/billing';
 import type { Features } from '../../shared/sync-keys';
+import type { FeedbackGroup } from '../../shared/feedback';
 
 /** Active plan prices and the live offer banner, for public pages. `plans` is null while loading. */
 export function usePublicPlans() {
@@ -22,16 +23,18 @@ export interface Testimonial {
   quote: string;
   name: string;
   role: string;
+  /** Short exam name (CPALE, NLE…), null for feedback about the app in general. */
+  exam?: string | null;
 }
 
 /** Real, approved testimonials only (admin dashboard > Feedback). Empty until there are some. */
-export function useTestimonials() {
+export function useTestimonials(license?: FeedbackGroup) {
   const [items, setItems] = useState<Testimonial[]>([]);
   useEffect(() => {
-    api<{ items: Testimonial[] }>('/api/testimonials')
+    api<{ items: Testimonial[] }>(license ? `/api/testimonials?license=${license}` : '/api/testimonials')
       .then((r) => setItems(r.items))
       .catch(() => undefined);
-  }, []);
+  }, [license]);
   return items;
 }
 

@@ -8,6 +8,7 @@
  */
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
 import { createClient, type EmailOtpType, type SupabaseClient, type User } from '@supabase/supabase-js';
+import { FEEDBACK_GROUPS, FEEDBACK_SHORT, feedbackRole, isFeedbackGroup, isFeedbackTopic } from '../src/shared/feedback';
 import { isSyncedKey, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type Features, type MeResponse, type Role, type TrackId } from '../src/shared/sync-keys';
 import {
   extendProUntil,
@@ -723,7 +724,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'POST /api/feedback': {
       const user = await requireUser(sb);
-      const b = await body<{ rating?: number; message: string; allowTestimonial?: boolean; displayName?: string; displayRole?: string }>(request);
+      const b = await body<{ rating?: number; message: string; allowTestimonial?: boolean; displayName?: string; displayRole?: string; track?: string }>(request);
       const message = typeof b.message === 'string' ? b.message.trim() : '';
       if (!message || message.length > 1000) throw new HttpError(400, 'Write a message (up to 1,000 characters).');
       const rating = Number.isInteger(b.rating) && (b.rating as number) >= 1 && (b.rating as number) <= 5 ? b.rating : null;
@@ -733,6 +734,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         rating,
         message,
         allow_testimonial: allow,
+        track: isFeedbackTopic(b.track) ? b.track : 'general',
         display_name: allow && typeof b.displayName === 'string' ? b.displayName.trim().slice(0, 40) || null : null,
         display_role: allow && typeof b.displayRole === 'string' ? b.displayRole.trim().slice(0, 60) || null : null,
       });
@@ -783,14 +785,22 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'GET /api/testimonials': {
       if (!env.SUPABASE_SECRET_KEY) return json({ items: [] }, 200, 'public, max-age=300');
-      const { data } = await serviceClient(env)
+      // ?license=cpa|nle|nclex|general narrows to one license's page; no param mixes all of them.
+      const group = url.searchParams.get('license');
+      let tq = serviceClient(env)
         .from('feedback')
-        .select('message, rating, display_name, display_role')
+        .select('message, rating, display_name, display_role, track')
         .eq('status', 'approved')
-        .eq('allow_testimonial', true)
-        .order('created_at', { ascending: false })
-        .limit(6);
-      const items = (data ?? []).map((f) => ({ quote: f.message, rating: f.rating, name: f.display_name || 'Lakbai AI reviewee', role: f.display_role || 'CPALE reviewee' }));
+        .eq('allow_testimonial', true);
+      if (isFeedbackGroup(group)) tq = tq.in('track', [...FEEDBACK_GROUPS[group]]);
+      const { data } = await tq.order('created_at', { ascending: false }).limit(6);
+      const items = (data ?? []).map((f) => ({
+        quote: f.message,
+        rating: f.rating,
+        name: f.display_name || 'Lakbai AI reviewee',
+        role: f.display_role || feedbackRole(f.track),
+        exam: isFeedbackTopic(f.track) && f.track !== 'general' ? FEEDBACK_SHORT[f.track] : null,
+      }));
       return json({ items }, 200, 'public, max-age=300');
     }
 
@@ -1082,12 +1092,13 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
   if (section === 'feedback') {
     if (!id && method === 'GET') {
       const status = q.get('status') || 'new';
-      const { data, error } = await s.svc
+      const group = q.get('license');
+      let fq = s.svc
         .from('feedback')
-        .select('id, rating, message, allow_testimonial, display_name, display_role, status, created_at')
-        .eq('status', status)
-        .order('created_at', { ascending: false })
-        .limit(200);
+        .select('id, rating, message, allow_testimonial, display_name, display_role, track, status, created_at')
+        .eq('status', status);
+      if (isFeedbackGroup(group)) fq = fq.in('track', [...FEEDBACK_GROUPS[group]]);
+      const { data, error } = await fq.order('created_at', { ascending: false }).limit(200);
       if (error) throw new Error(error.message);
       return json({ items: data });
     }
@@ -1997,7 +2008,7 @@ async function exportUser(svc: SupabaseClient, id: string) {
     svc.auth.admin.getUserById(id),
     svc.from('profiles').select('*').eq('id', id).maybeSingle(),
     svc.from('user_state').select('key, data, updated_at').eq('user_id', id),
-    svc.from('feedback').select('rating, message, allow_testimonial, display_name, display_role, status, created_at').eq('user_id', id),
+    svc.from('feedback').select('rating, message, allow_testimonial, display_name, display_role, track, status, created_at').eq('user_id', id),
     svc.from('question_reports').select('question_id, reason, note, status, created_at').eq('user_id', id),
     svc.from('referrals').select('status, referrer_days, referee_days, created_at, qualified_at').or(`referrer_id.eq.${id},referee_id.eq.${id}`),
     svc.from('payments').select('plan_id, amount_php, original_amount_php, discount_php, reference_no, payer_name, student_proof, status, days_granted, created_at, reviewed_at').eq('user_id', id),
