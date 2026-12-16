@@ -22,7 +22,8 @@ import {
   Timer,
   Trophy,
 } from 'lucide-react';
-import { LICENSES, isLicenseOpen } from '../../data/licenses';
+import { LICENSES, isLicenseOpen, licenseCopy } from '../../data/licenses';
+import type { Features } from '../../shared/sync-keys';
 import { SITE_GAMES, SITE_STATS } from '../../data/siteStats';
 import { APP_NAME } from '../../lib/brand';
 import { cn } from '../../lib/utils';
@@ -53,14 +54,16 @@ const HeroChip: React.FC<{ icon: React.ComponentType<{ className?: string }>; ch
   </span>
 );
 
-const LIVE = LICENSES.filter((l) => l.status === 'live').length;
-const SOON = LICENSES.length - LIVE;
-const STATS: { value: number; label: string; suffix?: string }[] = [
-  { value: LIVE, label: LIVE === 1 ? 'License live' : 'Licenses live', suffix: SOON ? `+${SOON} coming soon` : undefined },
-  { value: SITE_STATS.questions, label: 'Practice questions' },
-  { value: SITE_STATS.flashcards, label: 'Flashcards' },
-  { value: SITE_GAMES.length, label: 'Study games' },
-];
+const statsFor = (features: Features): { value: number; label: string; suffix?: string }[] => {
+  const live = LICENSES.filter((l) => isLicenseOpen(l, features)).length;
+  const soon = LICENSES.length - live;
+  return [
+    { value: live, label: live === 1 ? 'License live' : 'Licenses live', suffix: soon ? `+${soon} coming soon` : undefined },
+    { value: SITE_STATS.questions, label: 'Practice questions' },
+    { value: SITE_STATS.flashcards, label: 'Flashcards' },
+    { value: SITE_GAMES.length, label: 'Study games' },
+  ];
+};
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950';
@@ -214,7 +217,7 @@ export const GeneralLanding: React.FC = () => {
 
         {/* Counts */}
         <dl className="relative mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {STATS.map((st, i) => (
+          {statsFor(features).map((st, i) => (
             <motion.div
               key={st.label}
               initial={{ opacity: 0, y: 20 }}
@@ -326,10 +329,10 @@ export const GeneralLanding: React.FC = () => {
                   <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mt-0.5">{license.exam}</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{license.audience}</p>
 
-                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{license.blurb}</p>
+                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{licenseCopy(license, isLive).blurb}</p>
 
                   <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-200 flex-1">
-                    {license.facts.map((fact) => (
+                    {licenseCopy(license, isLive).facts.map((fact) => (
                       <li key={fact} className="flex items-start gap-2.5">
                         <Check
                           className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"

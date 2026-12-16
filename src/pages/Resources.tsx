@@ -91,16 +91,6 @@ export const Resources: React.FC = () => {
       <div className="space-y-6">
         {activeTab === 'topics' && <TopicStudy />}
 
-        {!isAccounting && (
-          <Card className="p-6 text-center">
-            <p className="font-display font-bold text-sm text-slate-800 dark:text-slate-100">
-              Nursing study guides are coming soon.
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Use By Topic above to review key facts, terms, flashcards, and explained questions.
-            </p>
-          </Card>
-        )}
 
         {/* Formulas Panel */}
         {isAccounting && activeTab === 'formulas' && (

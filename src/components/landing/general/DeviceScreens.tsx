@@ -17,7 +17,8 @@ import { AppMark } from '../../common/AppMark';
 import { Ody } from '../../common/Ody';
 import { CoinIcon } from '../../play/CoinIcon';
 import { StatusBar } from '../PhoneHome';
-import { LICENSES } from '../../../data/licenses';
+import { LICENSES, isLicenseOpen } from '../../../data/licenses';
+import { usePublicFeatures } from '../publicData';
 import { SITE_CERTS, SITE_SUBJECTS } from '../../../data/siteStats';
 
 /**
@@ -151,7 +152,9 @@ export const DesktopHome: React.FC = () => (
 );
 
 /** Phone still: picking a license (the general product's entry point). */
-export const LicensePicker: React.FC = () => (
+export const LicensePicker: React.FC = () => {
+  const features = usePublicFeatures();
+  return (
   <div className="relative h-full w-full bg-slate-50 font-sans text-slate-800 dark:bg-slate-950 dark:text-slate-100">
     <StatusBar />
     <div className="px-5 pt-3">
@@ -189,7 +192,7 @@ export const LicensePicker: React.FC = () => (
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-500 text-slate-900">
                   <Check className="h-4 w-4" strokeWidth={3} />
                 </span>
-              ) : l.status === 'waitlist' ? (
+              ) : !isLicenseOpen(l, features) ? (
                 <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
                   Soon
                 </span>
@@ -211,4 +214,5 @@ export const LicensePicker: React.FC = () => (
       <span className="flex h-14 items-center justify-center rounded-2xl bg-blue-500 font-display text-[16px] font-bold text-slate-900">Continue</span>
     </div>
   </div>
-);
+  );
+};

@@ -28,6 +28,9 @@ export interface License {
   facts: string[];
   /** Waitlist key, for `waitlist` licenses. */
   waitlist?: WaitlistLicense;
+  /** Card copy once a waitlist license's admin flag is on (falls back to blurb/facts). */
+  openBlurb?: string;
+  openFacts?: string[];
 }
 
 const fmt = (n: number) => `${(Math.floor(n / 100) * 100).toLocaleString('en-PH')}+`;
@@ -59,6 +62,8 @@ export const LICENSES: License[] = [
     blurb: 'An NLE reviewer is on the way. Join the waitlist and be first in when it opens.',
     facts: ['Nursing Practice I to V', 'Board-style practice and study games', 'Coming soon'],
     waitlist: 'nursing',
+    openBlurb: 'Board-style situations, flashcards, mock boards and study games for all five NLE papers.',
+    openFacts: ['Nursing Practice I to V', 'Mock boards built on the PRC table of specifications', 'Study games for nurses'],
   },
 ];
 
@@ -67,6 +72,12 @@ export const licenseById = (id: string) => LICENSES.find((l) => l.id === id);
 /** Live for everyone: shipped, or a waitlist license whose admin flag is now on. */
 export const isLicenseOpen = (l: License, features: Features): boolean =>
   l.status === 'live' || (l.waitlist === 'nursing' && features.nursing);
+
+/** Card blurb and facts for a license, as of today's flags. */
+export const licenseCopy = (l: License, open: boolean) => ({
+  blurb: (open && l.openBlurb) || l.blurb,
+  facts: (open && l.openFacts) || l.facts,
+});
 
 /** The five NLE papers (PRC exam program; 100 items each). */
 export const NLE_PAPERS = [

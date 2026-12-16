@@ -88,7 +88,7 @@ export const NursingLanding: React.FC = () => {
     return () => mq.removeEventListener('change', on);
   }, []);
   const nav = open ? NAV.filter((n) => n.href !== '#waitlist') : NAV;
-  usePageTitle('Nursing (NLE) reviewer: join the waitlist | Lakbai AI by ODC');
+  usePageTitle(open ? 'Nursing (NLE) reviewer | Lakbai AI by ODC' : 'Nursing (NLE) reviewer: join the waitlist | Lakbai AI by ODC');
 
   return (
     <LandingShell nav={nav} offer={offer}>
@@ -103,7 +103,7 @@ export const NursingLanding: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.1, ease: EASE_EXPO }}
               className="mb-3 text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-600 dark:text-blue-400"
             >
-              {nursing.brand} · {nursing.exam} · Coming soon
+              {nursing.brand} · {nursing.exam} · {open ? 'Now open' : 'Coming soon'}
             </motion.p>
 
             <h1 className="font-display font-bold text-[2.35rem] leading-[1.08] sm:text-5xl md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
@@ -188,12 +188,15 @@ export const NursingLanding: React.FC = () => {
 
       {/* 2. Five NLE papers */}
       <section id="papers" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
-        <SectionHead eyebrow="In development" title="Built around the five NLE papers" tight />
+        <SectionHead eyebrow={open ? 'The papers' : 'In development'} title="Built around the five NLE papers" tight />
 
         <Reveal delay={0.08}>
           <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
-            Each paper on the board exam has 100 items. We are organizing our upcoming {nursing.short} reviewer around
-            all five official PRC papers.
+            {open ? (
+              <>Each paper on the board exam has 100 items. Our {nursing.short} reviewer covers all five official PRC papers, with mock boards that follow the PRC table of specifications.</>
+            ) : (
+              <>Each paper on the board exam has 100 items. We are organizing our upcoming {nursing.short} reviewer around all five official PRC papers.</>
+            )}
           </p>
         </Reveal>
 
@@ -219,7 +222,7 @@ export const NursingLanding: React.FC = () => {
                   </h3>
                 </div>
                 <p className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Planned track · In development
+                  {open ? 'Practice, flashcards and mock boards' : 'Planned track · In development'}
                 </p>
               </motion.div>
             </Reveal>
@@ -229,11 +232,12 @@ export const NursingLanding: React.FC = () => {
 
       {/* 3. Planned features */}
       <section className="max-w-6xl mx-auto px-4 md:px-6 py-12">
-        <SectionHead eyebrow="Planned features" title="What you'll get" tight />
+        <SectionHead eyebrow={open ? 'Features' : 'Planned features'} title="What you'll get" tight />
         <Reveal delay={0.08}>
           <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
-            These tools are planned for the {nursing.brand} reviewer as we build it, following the same phone-first
-            experience as CEEPA.
+            {open
+              ? <>Everything in the {nursing.brand} reviewer, with the same phone-first experience as CEEPA.</>
+              : <>These tools are planned for the {nursing.brand} reviewer as we build it, following the same phone-first experience as CEEPA.</>}
           </p>
         </Reveal>
 
@@ -300,14 +304,14 @@ export const NursingLanding: React.FC = () => {
           <Reveal delay={0.04}>
             <details className="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 open:border-blue-200 dark:open:border-blue-900 transition-colors">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[52px] font-display font-semibold text-slate-900 dark:text-slate-50 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-2xl [&::-webkit-details-marker]:hidden">
-                <span>When will it open?</span>
+                <span>{open ? 'Is it open now?' : 'When will it open?'}</span>
                 <ChevronDown
                   className="w-5 h-5 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
               <p className="px-5 pb-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                No date yet. Waitlist members hear first, by email.
+                {open ? 'Yes. Sign up free and pick Nursing (NLE) as your license.' : 'No date yet. Waitlist members hear first, by email.'}
               </p>
             </details>
           </Reveal>
@@ -322,11 +326,14 @@ export const NursingLanding: React.FC = () => {
                 />
               </summary>
               <p className="px-5 pb-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Yes, like CEEPA there will be a free plan, and one Pro plan covers every license.
+                {open
+                  ? 'Yes, like CEEPA there is a free plan, and one Pro plan covers every license.'
+                  : 'Yes, like CEEPA there will be a free plan, and one Pro plan covers every license.'}
               </p>
             </details>
           </Reveal>
 
+          {!open && (
           <Reveal delay={0.12}>
             <details className="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 open:border-blue-200 dark:open:border-blue-900 transition-colors">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 min-h-[52px] font-display font-semibold text-slate-900 dark:text-slate-50 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-2xl [&::-webkit-details-marker]:hidden">
@@ -341,6 +348,7 @@ export const NursingLanding: React.FC = () => {
               </p>
             </details>
           </Reveal>
+          )}
 
           <Reveal delay={0.16}>
             <details className="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 open:border-blue-200 dark:open:border-blue-900 transition-colors">
