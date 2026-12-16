@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { evaluateBadges, BADGES } from './badges';
-import { defaultProgress, applyEvent, ensureToday } from './progress';
+import { defaultProgress, applyEvent, ensureToday, trackBadges } from './progress';
 
 const p0 = () => defaultProgress();
 
@@ -63,5 +63,21 @@ describe('applyEvent with badges', () => {
     expect(r.progress.badges).toEqual(expect.arrayContaining(['first_run', 'flawless_run']));
     const again = applyEvent(r.progress, { type: 'run_complete', correct: 5, total: 5 }, { streak: 1 });
     expect(again.newBadges).toEqual([]);
+  });
+
+  it('keeps accounting badges and XP isolated from NLE and NCLEX tracks', () => {
+    let p = ensureToday(defaultProgress(), '2026-11-28', null);
+    p = applyEvent(p, { type: 'run_complete', correct: 5, total: 5 }, { streak: 1, track: 'cpa' }).progress;
+    p = applyEvent(p, { type: 'lightning_complete', subject: 'MAS', score: 22 }, { streak: 1, track: 'cpa' }).progress;
+    p = { ...p, xp: 3000, xpByTrack: { ...p.xpByTrack, cpa: 3000 } };
+
+    expect(trackBadges(p, 'cpa')).toEqual(expect.arrayContaining(['first_run', 'flawless_run', 'lightning_20']));
+    expect(trackBadges(p, 'nle')).toEqual([]);
+    expect(trackBadges(p, 'nclex')).toEqual([]);
+
+    // Answering one NLE question must not leak CPALE's run, lightning, or rank badges onto NLE.
+    const nleRes = applyEvent(p, { type: 'answer', subject: 'NP1', category: 'theory', correct: true, combo: 1, source: 'practice' }, { streak: 1, track: 'nle' });
+    expect(nleRes.newBadges).toEqual([]);
+    expect(trackBadges(nleRes.progress, 'nle')).toEqual([]);
   });
 });

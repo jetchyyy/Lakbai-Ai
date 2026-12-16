@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Snowflake, X } from 'lucide-react';
 import { PetAvatar } from './PetAvatar';
 import { usePet, usePetRoam } from '../../hooks/usePet';
+import { useDraggableOffset } from '../../hooks/useDraggableOffset';
 import { FREEZE_WARNING_MS, isFrozen, moodOf, msUntilFreeze, neediest, stageFor, THAW_NEEDED, type PetStat } from '../../game/pet';
 
 /** Pages where the buddy would cover answers or distract: games, quizzes, exams and its own page. */
@@ -32,6 +33,7 @@ export const PetBuddy: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [cheer, setCheer] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const { offset, dragHandlers } = useDraggableOffset('lakbai-pet-buddy-pos');
 
   const hidden = !pet || !roam || HIDDEN_PREFIXES.some((p) => pathname.startsWith(p));
 
@@ -89,6 +91,7 @@ export const PetBuddy: React.FC = () => {
   return (
     <div
       ref={panelRef}
+      style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
       className="fixed right-3 md:right-6 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] md:bottom-6 z-30 flex flex-col items-end gap-2 print:hidden"
     >
       {open && (
@@ -161,10 +164,11 @@ export const PetBuddy: React.FC = () => {
       )}
 
       <button
+        {...dragHandlers}
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={`${pet.name}, your Study Buddy${status.line ? `: ${status.line}` : ''}`}
-        className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 pet-roam"
+        className="relative rounded-full touch-none select-none cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 pet-roam"
       >
         <PetAvatar
           species={pet.species}

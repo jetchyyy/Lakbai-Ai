@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { formatCountdown } from '../../game/daily';
 import { WHEEL_SLOTS } from './LuckyWheel';
 import { useSession } from '../../lib/auth';
+import { useDraggableOffset } from '../../hooks/useDraggableOffset';
 import { hideSpinWidget, openSpin, useResetCountdown, useRewards, useSpinWidgetHidden } from '../../lib/rewards';
 
 /** Pages where the floating wheel shows; never over a quiz, exam, live room or game. */
@@ -21,12 +22,17 @@ export const SpinWidget: React.FC = () => {
   const { pathname } = useLocation();
   const ms = useResetCountdown();
   const hidden = useSpinWidgetHidden(session?.userId, status?.today);
+  const { offset, dragHandlers } = useDraggableOffset('lakbai-spin-widget-pos');
   if (!status || open || hidden || !SPIN_WIDGET_PAGES.includes(pathname)) return null;
   const ready = status.spinsLeft > 0;
   const saved = status.spinsLeft > 1;
 
   return (
-    <div className="fixed z-30 left-3 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] md:left-[17.5rem] md:bottom-6 print:hidden">
+    <div
+      {...dragHandlers}
+      style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
+      className="fixed z-30 left-3 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] md:left-[17.5rem] md:bottom-6 touch-none select-none cursor-grab active:cursor-grabbing print:hidden"
+    >
     <button
       type="button"
       onClick={openSpin}

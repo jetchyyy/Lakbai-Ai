@@ -23,6 +23,8 @@ export interface GameProgress {
   /** Recent daily-reward log ids already credited, so a reward never pays twice. */
   rewardIds: string[];
   badges: string[];
+  /** Badges earned while each license was active. Legacy `badges` applies to accounting tracks only. */
+  badgesByTrack: Partial<Record<TrackId, string[]>>;
   missionsDate: string;
   missions: Mission[];
   best: Record<string, number>;
@@ -42,6 +44,7 @@ export function defaultProgress(): GameProgress {
     coinBonusDate: '',
     rewardIds: [],
     badges: [],
+    badgesByTrack: {},
     missionsDate: '',
     missions: [],
     best: {},
@@ -76,6 +79,12 @@ export function loadProgress(storage: Pick<Storage, 'getItem'>): GameProgress {
   if (typeof raw.coinBonusDate === 'string') p.coinBonusDate = raw.coinBonusDate;
   if (Array.isArray(raw.rewardIds)) p.rewardIds = raw.rewardIds.filter((r): r is string => typeof r === 'string').slice(-40);
   if (Array.isArray(raw.badges)) p.badges = raw.badges.filter((b): b is string => typeof b === 'string');
+  if (isObj(raw.badgesByTrack)) {
+    for (const t of TRACKS) {
+      const v = raw.badgesByTrack[t];
+      if (Array.isArray(v)) p.badgesByTrack[t] = v.filter((b): b is string => typeof b === 'string');
+    }
+  }
   if (typeof raw.missionsDate === 'string' && Array.isArray(raw.missions)) {
     const ms = raw.missions.filter(
       (m): m is Mission => isObj(m) && typeof m.id === 'string' && typeof m.templateId === 'string' && typeof m.label === 'string'
@@ -106,6 +115,11 @@ export function trackXp(p: Pick<GameProgress, 'xp' | 'xpByTrack'>, track: TrackI
   const tracked = Object.values(p.xpByTrack).reduce((n: number, v) => n + (v ?? 0), 0);
   const legacy = Math.max(0, p.xp - tracked);
   return (p.xpByTrack[track] ?? 0) + (isNursingTrack(track) ? 0 : legacy);
+}
+
+/** Badges for one license. Nursing tracks start clean instead of inheriting legacy accounting badges. */
+export function trackBadges(p: Pick<GameProgress, 'badges' | 'badgesByTrack'>, track: TrackId): string[] {
+  return p.badgesByTrack[track] ?? (isNursingTrack(track) ? [] : p.badges);
 }
 
 export function saveProgress(storage: Pick<Storage, 'setItem'>, p: GameProgress): void {
@@ -155,6 +169,7 @@ export function applyEvent(p: GameProgress, event: GameEvent, ctx: { streak: num
     subjectStats: { ...p.subjectStats },
     counters: { ...p.counters },
     badges: [...p.badges],
+    badgesByTrack: { ...p.badgesByTrack },
     xpByTrack: { ...p.xpByTrack },
   };
 
@@ -216,8 +231,13 @@ export function applyEvent(p: GameProgress, event: GameEvent, ctx: { streak: num
     ? rankForXp(trackXp(next, ctx.track), ctx.track).rank.id !== rankForXp(trackXp(p, ctx.track), ctx.track).rank.id
     : rankForXp(next.xp).rank.id !== rankForXp(p.xp).rank.id;
 
-  const newBadges = evaluateBadges(next, ctx);
-  next.badges.push(...newBadges);
+  const newBadges = evaluateBadges(next, { ...ctx, event });
+  if (ctx.track) {
+    next.badgesByTrack[ctx.track] = [...new Set([...trackBadges(next, ctx.track), ...newBadges])];
+    if (!isNursingTrack(ctx.track)) next.badges.push(...newBadges);
+  } else {
+    next.badges.push(...newBadges);
+  }
 
   return { progress: next, xpGained, rankedUp, newBadges, completedMissions };
 }

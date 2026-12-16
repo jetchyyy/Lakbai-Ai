@@ -13,7 +13,7 @@ import { useCoins } from '../hooks/useCoins';
 import { usePlayFilters } from '../hooks/usePlayFilters';
 import { gamesFor } from '../game/catalog';
 import { ranksFor, rankForXp } from '../game/xp';
-import { trackXp } from '../game/progress';
+import { trackBadges, trackXp } from '../game/progress';
 import { useTrack } from '../lib/tracks';
 
 const RANK_SEEN_KEY = 'cpa-rank-seen';
@@ -154,7 +154,7 @@ export const Play: React.FC = () => {
         </div>
       </section>
 
-      <BadgeShelf earned={progress.badges} />
+      <BadgeShelf earned={trackBadges(progress, track.id)} xp={trackXp(progress, track.id)} />
     </PageWrapper>
   );
 };
