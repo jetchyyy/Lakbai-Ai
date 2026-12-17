@@ -60,8 +60,13 @@ function splitCandidates(explanation: string): string[] {
 
   const candidates: string[] = [];
   for (const line of lines) {
-    // Split multi-sentence paragraphs into individual sentences
-    const parts = line.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).map((p) => p.trim()).filter(Boolean);
+    // Split multi-sentence paragraphs into individual sentences.
+    // No regex lookbehind here: iOS Safari < 16.4 can't parse it, and the whole chunk fails to load.
+    const parts = line
+      .replace(/([.!?])\s+(?=[A-Z0-9"'(])/g, '$1\n')
+      .split('\n')
+      .map((p) => p.trim())
+      .filter(Boolean);
     candidates.push(...parts);
   }
   return candidates;
