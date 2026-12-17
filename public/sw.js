@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceepa-v13';
+const CACHE_NAME = 'ceepa-v14';
 // Only files that exist in the production build. Hashed JS/CSS in /assets is
 // cached on first use by the fetch handler below.
 const ASSETS = [
@@ -59,10 +59,10 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  // Everything else from this site: serve from cache, refresh it in the background,
-  // and save anything not cached yet so the app keeps working offline.
+  // Everything else from this site: let fingerprinted /assets/* use the browser's
+  // immutable HTTP cache directly so dynamic import() never hits SW races on iOS.
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (e.request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/assets/')) return;
 
   e.respondWith(
     caches.open(CACHE_NAME).then((cache) =>

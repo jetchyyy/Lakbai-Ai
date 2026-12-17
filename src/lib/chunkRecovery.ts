@@ -4,7 +4,7 @@ const RELOAD_KEY = 'lakbai-chunk-reload-at';
 const RELOAD_COOLDOWN_MS = 15_000;
 
 const CHUNK_ERROR_RE =
-  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\d]+ failed|ChunkLoadError|Unable to preload CSS|not a valid JavaScript MIME type|Load failed/i;
+  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\d]+ failed|ChunkLoadError|Unable to preload CSS|not a valid JavaScript MIME type|Load failed|_result\.default/i;
 
 export function isChunkLoadError(err: unknown): boolean {
   if (!err) return false;
@@ -40,7 +40,14 @@ export function lazyWithRetry<T extends ComponentType<any>>(
 ): LazyExoticComponent<T> {
   return lazy(async () => {
     try {
-      return await importer();
+      const mod = await importer();
+      if (!mod || !mod.default) {
+        if (reloadOnceForChunkError()) {
+          return new Promise<{ default: T }>(() => {});
+        }
+        throw new Error('ChunkLoadError: Module resolved without default export');
+      }
+      return mod;
     } catch (err) {
       if (isChunkLoadError(err) && reloadOnceForChunkError()) {
         // Keep the Suspense fallback visible while the browser reloads
