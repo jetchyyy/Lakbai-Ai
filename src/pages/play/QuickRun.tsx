@@ -13,6 +13,7 @@ import { UpgradePrompt } from '../../components/plan/UpgradePrompt';
 import { FreeQuestionsHint } from '../../components/plan/FreeQuestionsHint';
 import type { ReviewItem } from '../../game/review';
 import { useChoiceHints } from '../../hooks/useChoiceHints';
+import { buildQuestionClue } from '../../game/clue';
 import { useGameProgress } from '../../hooks/useGameProgress';
 import { usePlayFilters } from '../../hooks/usePlayFilters';
 import { getPool, subjectOf } from '../../data/questionBank';
@@ -116,7 +117,7 @@ export const QuickRun: React.FC = () => {
   };
 
   const currentQ = phase === 'play' ? questions[idx] : undefined;
-  const clue = currentQ ? (currentQ.reference ? `Reference: ${currentQ.reference}` : undefined) : undefined;
+  const clue = currentQ ? buildQuestionClue(currentQ) : undefined;
   const hints = useChoiceHints(
     currentQ ? `${idx}:${currentQ.id}` : 'none',
     currentQ?.options.length ?? 0,

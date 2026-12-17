@@ -12,6 +12,7 @@ import { PetAvatar } from '../../components/play/PetAvatar';
 import { UpgradePrompt } from '../../components/plan/UpgradePrompt';
 import { FreeQuestionsHint } from '../../components/plan/FreeQuestionsHint';
 import { useChoiceHints } from '../../hooks/useChoiceHints';
+import { buildQuestionClue } from '../../game/clue';
 import { useGameProgress } from '../../hooks/useGameProgress';
 import { usePlayFilters } from '../../hooks/usePlayFilters';
 import { usePet, usePetRoam } from '../../hooks/usePet';
@@ -143,7 +144,7 @@ export const Pet: React.FC = () => {
   };
 
   const turnQ = turn?.question;
-  const clue = turnQ ? (turnQ.reference ? `Reference: ${turnQ.reference}` : undefined) : undefined;
+  const clue = turnQ ? buildQuestionClue(turnQ) : undefined;
   const hints = useChoiceHints(
     turn ? `${turn.seq}:${turn.question.id}` : 'none',
     turnQ?.options.length ?? 0,

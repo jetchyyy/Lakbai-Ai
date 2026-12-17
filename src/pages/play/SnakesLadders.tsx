@@ -15,6 +15,7 @@ import { FreeQuestionsHint } from '../../components/plan/FreeQuestionsHint';
 import type { ReviewItem } from '../../game/review';
 import { SnlBoard } from '../../components/play/SnlBoard';
 import { useChoiceHints } from '../../hooks/useChoiceHints';
+import { buildQuestionClue } from '../../game/clue';
 import { useGameProgress } from '../../hooks/useGameProgress';
 import { usePlayFilters } from '../../hooks/usePlayFilters';
 import { getPool, subjectOf } from '../../data/questionBank';
@@ -250,9 +251,7 @@ export const SnakesLadders: React.FC = () => {
 
   const activePending = state && state.winner === null && !state.players[state.turn]?.isOdy ? state.pending : null;
   const activePendingQuestion = activePending ? questionById.get(activePending.questionId) : undefined;
-  const clue = activePendingQuestion
-    ? (activePendingQuestion.reference ? `Reference: ${activePendingQuestion.reference}` : undefined)
-    : undefined;
+  const clue = activePendingQuestion ? buildQuestionClue(activePendingQuestion) : undefined;
   const hints = useChoiceHints(
     state && activePending && activePendingQuestion
       ? `${state.turn}:${activePending.from}:${activePendingQuestion.id}`

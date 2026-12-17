@@ -30,7 +30,7 @@ const ICONS: Record<ChoiceHintId, React.ElementType> = { removeOne: Scissors, fi
  */
 export const HintBar: React.FC<{
   hints: ChoiceHints;
-  /** Topic and reference shown by the clue hint. Omit to hide the clue button. */
+  /** Reasoning clue shown by the clue hint. Omit to hide the clue button. */
   clue?: string;
   disabled?: boolean;
   className?: string;

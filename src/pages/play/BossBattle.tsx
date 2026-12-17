@@ -24,6 +24,7 @@ import {
   type BossBattleState,
 } from '../../game/boss';
 import { useChoiceHints } from '../../hooks/useChoiceHints';
+import { buildQuestionClue } from '../../game/clue';
 import { useGameProgress } from '../../hooks/useGameProgress';
 import { usePlayFilters } from '../../hooks/usePlayFilters';
 import { getPool, subjectOf } from '../../data/questionBank';
@@ -275,7 +276,7 @@ export const BossBattle: React.FC = () => {
   };
 
   const currentQ = phase === 'play' ? deck[idx] : undefined;
-  const clue = currentQ ? (currentQ.reference ? `Reference: ${currentQ.reference}` : undefined) : undefined;
+  const clue = currentQ ? buildQuestionClue(currentQ) : undefined;
   const hints = useChoiceHints(
     currentQ ? `${turnKey}:${currentQ.id}` : 'none',
     currentQ?.options.length ?? 0,
