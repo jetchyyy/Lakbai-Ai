@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceepa-v12';
+const CACHE_NAME = 'ceepa-v13';
 // Only files that exist in the production build. Hashed JS/CSS in /assets is
 // cached on first use by the fetch handler below.
 const ASSETS = [
@@ -69,7 +69,11 @@ self.addEventListener('fetch', (e) => {
       cache.match(e.request).then((cached) => {
         const network = fetch(e.request)
           .then((res) => {
-            if (res.status === 200) cache.put(e.request, res.clone());
+            // Never cache HTML SPA fallbacks under JS/CSS/JSON asset URLs after a new deploy.
+            const ct = res.headers.get('content-type') || '';
+            if (res.status === 200 && !ct.includes('text/html')) {
+              cache.put(e.request, res.clone());
+            }
             return res;
           })
           .catch(() => cached);

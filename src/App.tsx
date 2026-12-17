@@ -1,4 +1,5 @@
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
+import { lazyWithRetry as lazy } from './lib/chunkRecovery';
 import { liveStreak } from './lib/activity';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { saveRefCode } from './lib/referral';
