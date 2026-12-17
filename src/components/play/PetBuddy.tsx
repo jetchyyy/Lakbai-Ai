@@ -153,43 +153,47 @@ export const PetBuddy: React.FC = () => {
         </div>
       )}
 
-      {!open && bubble && (
-        <p
-          role="status"
-          className={`max-w-[12rem] rounded-2xl rounded-br-sm px-3 py-1.5 text-xs font-semibold shadow-md pet-bubble ${
-            status.urgent
-              ? 'bg-sky-600 text-white'
-              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-100 border border-slate-200 dark:border-slate-700'
-          }`}
-        >
-          {bubble}
-        </p>
-      )}
-
-      <button
-        type="button"
+      <div
         {...dragHandlers}
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-label={`${pet.name}, your Study Buddy${status.line ? `: ${status.line}` : ''}`}
-        className="relative rounded-full touch-none select-none cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className={`flex ${openBelow ? 'flex-col-reverse' : 'flex-col'} ${alignLeft ? 'items-start' : 'items-end'} gap-2 touch-none select-none cursor-grab active:cursor-grabbing`}
       >
-        <span className={`block ${dragging ? '' : 'pet-roam'}`}>
-          <PetAvatar
-            species={pet.species}
-            stage={status.stage}
-            mood={status.mood}
-            wearing={pet.wearing}
-            frozen={status.frozen}
-            size={112}
-            tight
-            className="w-24 h-24 md:w-28 md:h-28 drop-shadow-lg pointer-events-none"
-          />
-        </span>
-        {status.urgent && (
-          <span className="absolute top-1 right-1 w-3 h-3 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900 pointer-events-none" aria-hidden />
+        {!open && bubble && (
+          <p
+            role="status"
+            className={`max-w-[12rem] rounded-2xl rounded-br-sm px-3 py-1.5 text-xs font-semibold shadow-md pet-bubble ${
+              status.urgent
+                ? 'bg-sky-600 text-white'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-100 border border-slate-200 dark:border-slate-700'
+            }`}
+          >
+            {bubble}
+          </p>
         )}
-      </button>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={`${pet.name}, your Study Buddy${status.line ? `: ${status.line}` : ''}`}
+          className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        >
+          <span className={`block ${dragging ? '' : 'pet-roam'}`}>
+            <PetAvatar
+              species={pet.species}
+              stage={status.stage}
+              mood={status.mood}
+              wearing={pet.wearing}
+              frozen={status.frozen}
+              size={112}
+              tight
+              className="w-24 h-24 md:w-28 md:h-28 drop-shadow-lg pointer-events-none"
+            />
+          </span>
+          {status.urgent && (
+            <span className="absolute top-1 right-1 w-3 h-3 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900 pointer-events-none" aria-hidden />
+          )}
+        </button>
+      </div>
     </div>
   );
 };
