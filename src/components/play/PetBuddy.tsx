@@ -33,7 +33,7 @@ export const PetBuddy: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [cheer, setCheer] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const { offset, dragHandlers } = useDraggableOffset('lakbai-pet-buddy-pos');
+  const { offset, dragging, dragHandlers } = useDraggableOffset('lakbai-pet-buddy-pos');
 
   const hidden = !pet || !roam || HIDDEN_PREFIXES.some((p) => pathname.startsWith(p));
 
@@ -88,11 +88,14 @@ export const PetBuddy: React.FC = () => {
   const bubble = status.urgent ? status.line : cheer ?? status.line;
   const careAction = status.frozen ? 'thaw' : 'feed';
 
+  const openBelow = offset.y < -200;
+  const alignLeft = offset.x < -140;
+
   return (
     <div
       ref={panelRef}
       style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
-      className="fixed right-3 md:right-6 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] md:bottom-6 z-30 flex flex-col items-end gap-2 print:hidden"
+      className={`fixed right-3 md:right-6 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] md:bottom-6 z-30 flex ${openBelow ? 'flex-col-reverse' : 'flex-col'} ${alignLeft ? 'items-start' : 'items-end'} gap-2 print:hidden`}
     >
       {open && (
         <div
@@ -164,24 +167,27 @@ export const PetBuddy: React.FC = () => {
       )}
 
       <button
+        type="button"
         {...dragHandlers}
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={`${pet.name}, your Study Buddy${status.line ? `: ${status.line}` : ''}`}
-        className="relative rounded-full touch-none select-none cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 pet-roam"
+        className="relative rounded-full touch-none select-none cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
-        <PetAvatar
-          species={pet.species}
-          stage={status.stage}
-          mood={status.mood}
-          wearing={pet.wearing}
-          frozen={status.frozen}
-          size={112}
-          tight
-          className="w-24 h-24 md:w-28 md:h-28 drop-shadow-lg"
-        />
+        <span className={`block ${dragging ? '' : 'pet-roam'}`}>
+          <PetAvatar
+            species={pet.species}
+            stage={status.stage}
+            mood={status.mood}
+            wearing={pet.wearing}
+            frozen={status.frozen}
+            size={112}
+            tight
+            className="w-24 h-24 md:w-28 md:h-28 drop-shadow-lg pointer-events-none"
+          />
+        </span>
         {status.urgent && (
-          <span className="absolute top-1 right-1 w-3 h-3 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900" aria-hidden />
+          <span className="absolute top-1 right-1 w-3 h-3 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900 pointer-events-none" aria-hidden />
         )}
       </button>
     </div>

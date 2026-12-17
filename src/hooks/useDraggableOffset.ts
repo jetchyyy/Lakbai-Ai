@@ -41,6 +41,7 @@ export function useDraggableOffset(storageKey: string) {
   offsetRef.current = offset;
 
   const dragRef = useRef<{
+    el: HTMLElement;
     pointerId: number;
     startX: number;
     startY: number;
@@ -54,21 +55,26 @@ export function useDraggableOffset(storageKey: string) {
   } | null>(null);
 
   const suppressClickRef = useRef(false);
+  const suppressTimerRef = useRef<number | null>(null);
 
   const onPointerDown = useCallback((e: ReactPointerEvent<HTMLElement>) => {
-    // Only primary mouse button or touch/pen
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const el = e.currentTarget;
     const rect = el.getBoundingClientRect();
     const cur = offsetRef.current;
     const pad = 8;
-    // Allowed delta from current offset so the element stays within [pad, innerWidth - pad]
     const minDx = pad - rect.left;
     const maxDx = window.innerWidth - pad - rect.right;
     const minDy = pad - rect.top;
     const maxDy = window.innerHeight - pad - rect.bottom;
 
+    if (suppressTimerRef.current !== null) {
+      window.clearTimeout(suppressTimerRef.current);
+      suppressTimerRef.current = null;
+    }
+
     dragRef.current = {
+      el,
       pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
@@ -93,6 +99,11 @@ export function useDraggableOffset(storageKey: string) {
       if (!d.moved) {
         d.moved = true;
         setDragging(true);
+        try {
+          d.el.setPointerCapture(d.pointerId);
+        } catch {
+          // ignore if capture is unsupported
+        }
       }
       const nextX = Math.min(d.maxX, Math.max(d.minX, d.originX + dx));
       const nextY = Math.min(d.maxY, Math.max(d.minY, d.originY + dy));
@@ -105,9 +116,15 @@ export function useDraggableOffset(storageKey: string) {
       if (d.moved) {
         suppressClickRef.current = true;
         saveOffset(storageKey, offsetRef.current);
-        window.setTimeout(() => {
+        try {
+          if (d.el.hasPointerCapture(d.pointerId)) d.el.releasePointerCapture(d.pointerId);
+        } catch {
+          // ignore
+        }
+        suppressTimerRef.current = window.setTimeout(() => {
           suppressClickRef.current = false;
-        }, 0);
+          suppressTimerRef.current = null;
+        }, 350);
       }
       dragRef.current = null;
       setDragging(false);
@@ -120,6 +137,7 @@ export function useDraggableOffset(storageKey: string) {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
+      if (suppressTimerRef.current !== null) window.clearTimeout(suppressTimerRef.current);
     };
   }, [storageKey]);
 
@@ -128,6 +146,10 @@ export function useDraggableOffset(storageKey: string) {
       e.preventDefault();
       e.stopPropagation();
       suppressClickRef.current = false;
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+        suppressTimerRef.current = null;
+      }
     }
   }, []);
 
