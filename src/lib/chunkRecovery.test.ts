@@ -17,16 +17,16 @@ describe('isChunkLoadError', () => {
 
 describe('reloadOnceForChunkError', () => {
   const store = new Map<string, string>();
-  const reload = vi.fn();
+  const replace = vi.fn();
 
   beforeEach(() => {
     store.clear();
-    reload.mockClear();
+    replace.mockClear();
     vi.stubGlobal('sessionStorage', {
       getItem: (k: string) => store.get(k) ?? null,
       setItem: (k: string, v: string) => { store.set(k, v); },
     });
-    vi.stubGlobal('window', { location: { reload } });
+    vi.stubGlobal('window', { location: { href: 'https://lakbai.odysseyph.com/play', replace } });
   });
 
   afterEach(() => {
@@ -35,14 +35,15 @@ describe('reloadOnceForChunkError', () => {
 
   it('reloads once and suppresses immediate repeat reloads within cooldown', () => {
     expect(reloadOnceForChunkError(100_000)).toBe(true);
-    expect(reload).toHaveBeenCalledTimes(1);
+    expect(replace).toHaveBeenCalledTimes(1);
+    expect(replace).toHaveBeenCalledWith('https://lakbai.odysseyph.com/play?_r=100000');
 
     // Within 15s cooldown -> does not reload again
     expect(reloadOnceForChunkError(105_000)).toBe(false);
-    expect(reload).toHaveBeenCalledTimes(1);
+    expect(replace).toHaveBeenCalledTimes(1);
 
     // After 15s cooldown -> allows reload again
     expect(reloadOnceForChunkError(120_000)).toBe(true);
-    expect(reload).toHaveBeenCalledTimes(2);
+    expect(replace).toHaveBeenCalledTimes(2);
   });
 });

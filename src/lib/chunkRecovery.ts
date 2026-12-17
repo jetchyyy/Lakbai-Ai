@@ -27,7 +27,13 @@ export function reloadOnceForChunkError(now = Date.now()): boolean {
     // If sessionStorage is blocked, avoid looping
     return false;
   }
-  window.location.reload();
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('_r', String(now));
+    window.location.replace(url.toString());
+  } catch {
+    window.location.reload();
+  }
   return true;
 }
 
