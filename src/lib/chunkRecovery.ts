@@ -4,7 +4,7 @@ const RELOAD_KEY = 'lakbai-chunk-reload-at';
 const RELOAD_COOLDOWN_MS = 15_000;
 
 const CHUNK_ERROR_RE =
-  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\d]+ failed|ChunkLoadError|Unable to preload CSS/i;
+  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\d]+ failed|ChunkLoadError|Unable to preload CSS|not a valid JavaScript MIME type|Load failed/i;
 
 export function isChunkLoadError(err: unknown): boolean {
   if (!err) return false;

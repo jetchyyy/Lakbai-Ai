@@ -56,6 +56,11 @@ export class ErrorBoundary extends React.Component<Props, State> {
               ? 'Lakbai AI was just updated. Tap below to reload the latest version.'
               : 'An unexpected error interrupted this page. Reloading usually fixes it right away.'}
           </p>
+          {!isChunk && error.message && (
+            <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 rounded-lg px-3 py-2 break-words">
+              {error.name}: {error.message}
+            </p>
+          )}
           <div className="flex flex-col sm:flex-row gap-2 justify-center pt-1">
             <button
               type="button"
