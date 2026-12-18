@@ -3,6 +3,7 @@ import { GraduationCap } from 'lucide-react';
 import { Button } from '../common/Button';
 import { Card } from '../common/Card';
 import { api, ApiError } from '../../lib/api';
+import { useSession } from '../../lib/auth';
 import { formatSwitchDate, groupTracks, nextSwitchDate } from '../../lib/licenses';
 import { useProfile, DEFAULT_DAILY_QUESTIONS, type Profile } from '../../lib/profile';
 import { toApiProfile } from '../../lib/sync';
@@ -12,11 +13,14 @@ import { cn } from '../../lib/utils';
 /**
  * Settings card for switching between licenses (Accounting / Nursing).
  * Progress is kept per license, and switching is limited to once every 30 days.
+ * Staff (admin/viewer) can switch any time, for testing; the database exempts them too.
  */
 export const TrackSetting: React.FC = () => {
   const { profile, setProfile } = useProfile();
   const tracks = useTracks();
   const current = useTrack();
+  const { session } = useSession();
+  const isStaff = session?.role === 'admin' || session?.role === 'viewer';
   const [pendingId, setPendingId] = useState<TrackId | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,7 +28,7 @@ export const TrackSetting: React.FC = () => {
   if (tracks.length < 2) return null;
 
   const groups = groupTracks(tracks);
-  const unlockDate = nextSwitchDate(profile?.trackChangedAt);
+  const unlockDate = isStaff ? null : nextSwitchDate(profile?.trackChangedAt);
   const locked = unlockDate !== null;
   const pendingTrack = pendingId ? tracks.find((t) => t.id === pendingId) ?? null : null;
 
@@ -65,9 +69,11 @@ export const TrackSetting: React.FC = () => {
         What you&rsquo;re reviewing for
       </h3>
       <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-4">
-        {locked
-          ? `You can switch again on ${formatSwitchDate(unlockDate)}.`
-          : 'You can switch once every 30 days. Your progress in each license is kept.'}
+        {isStaff
+          ? 'Staff account: you can switch licenses any time for testing. Your progress in each license is kept.'
+          : locked
+            ? `You can switch again on ${formatSwitchDate(unlockDate)}.`
+            : 'You can switch once every 30 days. Your progress in each license is kept.'}
       </p>
       <div role="radiogroup" aria-label="License" className="space-y-4">
         {groups.map((group) => (
@@ -124,7 +130,8 @@ export const TrackSetting: React.FC = () => {
           className="mt-4 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-3.5"
         >
           <p className="text-xs font-medium text-slate-800 dark:text-slate-100">
-            Switch to {pendingTrack.id === 'cpa' ? 'CPA Licensure Exam' : pendingTrack.name}? You won&rsquo;t be able to switch again for 30 days.
+            Switch to {pendingTrack.id === 'cpa' ? 'CPA Licensure Exam' : pendingTrack.name}?
+            {isStaff ? '' : ' You won\u2019t be able to switch again for 30 days.'}
           </p>
           <div className="mt-3 flex items-center gap-2">
             <Button type="button" variant="accent" size="sm" disabled={saving} onClick={() => void confirmSwitch(pendingTrack.id)}>
