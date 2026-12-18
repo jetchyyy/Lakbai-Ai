@@ -5,6 +5,7 @@ import { Home, Gamepad2, BookOpen, Award, Menu, type LucideIcon } from 'lucide-r
 import { SPRING } from '../../lib/motion';
 import { cn } from '../../lib/utils';
 import { AnimatedIcon } from '../common/AnimatedIcon';
+import { useWhatsNew } from '../../lib/whatsNew';
 
 const TABS = [
   { to: '/', label: 'Home', icon: Home, end: true },
@@ -61,7 +62,9 @@ const BottomTabContent: React.FC<BottomTabContentProps> = ({ isActive, icon, lab
 };
 
 /** Phone tab bar (iOS / Android style). "More" opens the full menu drawer. */
-export const BottomNav: React.FC<{ onMore: () => void; moreOpen: boolean }> = ({ onMore, moreOpen }) => (
+export const BottomNav: React.FC<{ onMore: () => void; moreOpen: boolean }> = ({ onMore, moreOpen }) => {
+  const { unseen } = useWhatsNew();
+  return (
   <nav
     aria-label="Main"
     className="md:hidden sticky bottom-0 z-40 shrink-0 flex bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
@@ -86,12 +89,15 @@ export const BottomNav: React.FC<{ onMore: () => void; moreOpen: boolean }> = ({
       transition={SPRING.snappy}
       className={cn(tab, moreOpen ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400')}
     >
-      <span className="flex items-center justify-center w-12 h-7 rounded-full">
+      <span className="relative flex items-center justify-center w-12 h-7 rounded-full">
         <Menu className="w-5 h-5" />
+        {unseen && <span className="absolute top-0.5 right-2.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900" />}
       </span>
       More
+      {unseen && <span className="sr-only">(what’s new)</span>}
     </motion.button>
   </nav>
-);
+  );
+};
 
 export default BottomNav;

@@ -11,6 +11,7 @@ import {
   BarChart2,
   FileText,
   Settings,
+  Sparkles,
   Flame,
   Scale,
   Gamepad2,
@@ -32,6 +33,7 @@ import { BrandMark } from '../common/BrandMark';
 import { AppMark, AppWordmark } from '../common/AppMark';
 import { GreekKey } from '../common/Greek';
 import { IS_STORE_APP } from '../../lib/storeApp';
+import { useWhatsNew } from '../../lib/whatsNew';
 
 interface SidebarProps {
   className?: string;
@@ -45,6 +47,8 @@ interface SidebarNavItem {
   icon: LucideIcon;
   preset: IconPreset;
   end?: boolean;
+  /** Shows an unread dot. */
+  dot?: boolean;
 }
 
 interface SidebarNavContentProps {
@@ -100,6 +104,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
   const goal = useDailyGoal();
   const pillLayoutId = `sidebar-active-pill-${useId()}`;
   const isStaff = session?.role === 'admin' || session?.role === 'viewer';
+  const whatsNew = useWhatsNew();
   const navItems: SidebarNavItem[] = [
     { to: '/', label: 'Home', icon: Home, preset: 'pop', end: true },
     { to: '/play', label: 'Play', icon: Gamepad2, preset: 'tilt' },
@@ -110,6 +115,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
     { to: '/analytics', label: 'Analytics', icon: BarChart2, preset: 'draw' },
     { to: '/resources', label: 'Resources', icon: FileText, preset: 'tilt' },
     ...(track.id === 'cpa' ? [{ to: '/about-cpa', label: 'About CPALE', icon: Scale, preset: 'wiggle' as const }] : []),
+    { to: '/whats-new', label: 'What’s new', icon: Sparkles, preset: 'pop', dot: whatsNew.unseen },
     { to: '/sources', label: 'Our sources', icon: BookMarked, preset: 'tilt' },
     ...(IS_STORE_APP ? [] : [{ to: '/plans', label: 'Plans', icon: Crown, preset: 'bounce' as const }]),
     { to: '/refer', label: 'Refer & earn Pro', icon: Gift, preset: 'wiggle' },
@@ -162,6 +168,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
         {navItems.map((item, index) => (
           <motion.div
             key={item.to}
+            className="relative"
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: DURATION.base, delay: stagger(index, 0.035), ease: EASE }}
@@ -189,6 +196,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
                 />
               )}
             </NavLink>
+            {item.dot && (
+              <span aria-label="Unread" role="img" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-red-500" />
+            )}
           </motion.div>
         ))}
         <button

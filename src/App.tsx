@@ -34,6 +34,7 @@ const Analytics = lazy(() => import('./pages/Analytics'));
 const Resources = lazy(() => import('./pages/Resources'));
 const AboutCPA = lazy(() => import('./pages/AboutCPA'));
 const Settings = lazy(() => import('./pages/Settings'));
+const WhatsNew = lazy(() => import('./pages/WhatsNew'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const StorePlansNotice = lazy(() => import('./components/plans/StorePlansNotice'));
 const GeneralLanding = lazy(() => import('./pages/landing/GeneralLanding'));
@@ -289,6 +290,7 @@ const AppShell: React.FC = () => {
               <Route path="/resources" element={<Needs kinds={['quizzes', 'flashcards', 'glossary', 'lightning']}><Resources /></Needs>} />
               <Route path="/about-cpa" element={<AboutCPA />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/whats-new" element={<WhatsNew />} />
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/refer" element={<Refer />} />
               <Route path="/plans" element={IS_STORE_APP ? <StorePlansNotice /> : <Plans />} />
