@@ -2,7 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { requestLeave, useDailyGoal } from '../../lib/dailyGoal';
 import { Link } from 'react-router-dom';
-import { Sun, Moon, Flame, LogOut, Gift, Sparkles } from 'lucide-react';
+import { Sun, Moon, Flame, LogOut, Gift, Megaphone } from 'lucide-react';
 import { AnimatedIcon } from '../common/AnimatedIcon';
 import { AppMark, AppWordmark } from '../common/AppMark';
 import { useSession, initialsOf } from '../../lib/auth';
@@ -71,14 +71,14 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
           </Link>
         )}
 
-        {/* What's new, with a dot when there's an unseen entry. Phones get it in the More menu. */}
+        {/* What’s new (megaphone), with a dot when there's an unseen entry. Phones get it in the More menu. */}
         <Link
           to="/whats-new"
           className="relative hidden sm:inline-flex p-2.5 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200"
           aria-label={whatsNew.unseen ? "What's new (unread updates)" : "What's new"}
           title="What's new"
         >
-          <Sparkles className="w-5 h-5" />
+          <Megaphone className="w-5 h-5" />
           {whatsNew.unseen && (
             <span aria-hidden className="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900" />
           )}
