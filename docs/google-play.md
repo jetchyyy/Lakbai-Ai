@@ -26,8 +26,8 @@ outside this repo.
 1. Upload the first `.aab` to Play Console (internal testing is fine).
 2. Play Console → Test and release → App integrity → App signing: copy the **SHA-256** of the
    app signing key.
-3. Put it in `public/.well-known/assetlinks.json` in place of `REPLACE_WITH_PLAY_APP_SIGNING_SHA256`
-   (add the upload key's SHA-256 too if you test builds installed outside Play), then deploy.
+3. Add it to `sha256_cert_fingerprints` in `public/.well-known/assetlinks.json`, next to the
+   upload key's fingerprint that is already there (from PWABuilder, `B3:03:FC…07:0F`), then deploy.
 4. Check https://lakbai.odysseyph.com/.well-known/assetlinks.json. Until this matches, the app
    shows a Chrome address bar at the top.
 
