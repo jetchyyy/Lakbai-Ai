@@ -19,6 +19,7 @@ import { useTheme } from '../hooks/useTheme';
 import { useMotionLevel } from '../hooks/useMotionLevel';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
+import { IS_STORE_APP } from '../lib/storeApp';
 
 const MOTION_OPTIONS: readonly { value: MotionLevel; label: string; help: string }[] = [
   { value: 'full', label: 'Full', help: 'Icons, mascot and celebrations move.' },
@@ -193,7 +194,7 @@ export const Settings: React.FC = () => {
         </Card>
 
         {/* Install App (PWA) */}
-        {!isInstalled && (canNativeInstall || platform === 'ios' || platform === 'android') && (
+        {!IS_STORE_APP && !isInstalled && (canNativeInstall || platform === 'ios' || platform === 'android') && (
           <Card className="p-6">
             <h3 className="font-display font-bold text-base text-slate-800 dark:text-slate-100 mb-4 flex items-center gap-2">
               <Smartphone className="w-5 h-5 text-blue-600" />

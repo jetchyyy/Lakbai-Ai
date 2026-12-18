@@ -29,6 +29,7 @@ import {
   type OdyQuizContext,
   type OdyTurn,
 } from '../shared/odyChat';
+import { IS_STORE_APP } from '../lib/storeApp';
 
 export const OdyChat: React.FC = () => {
   const { session } = useSession();
@@ -211,7 +212,7 @@ export const OdyChat: React.FC = () => {
         {error && (
           <div role="alert" className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-red-600 dark:text-red-400">
             <span>{error}</span>
-            {rateLimited && !outOfAnswers && (
+            {!IS_STORE_APP && rateLimited && !outOfAnswers && (
               <Link to="/plans#ody-topup" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
                 Buy more Ody messages
               </Link>
@@ -236,9 +237,11 @@ export const OdyChat: React.FC = () => {
         ) : outOfAnswers ? (
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-500 dark:text-slate-400">
             <span>You've used today's Ody messages. They reset at midnight.</span>
+            {!IS_STORE_APP && (
             <Link to="/plans#ody-topup" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
               Buy more Ody messages
             </Link>
+            )}
           </div>
         ) : (
           <form

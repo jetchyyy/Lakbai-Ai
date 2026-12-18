@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, Sparkles } from 'lucide-react';
 import { Ody } from '../common/Ody';
+import { IS_STORE_APP } from '../../lib/storeApp';
 
 /** Locked teaser shown to free users (or on 402) for Chat with Ody. */
 export const OdyChatTeaser: React.FC = () => {
@@ -20,12 +21,14 @@ export const OdyChatTeaser: React.FC = () => {
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             Your AI study coach reviews your progress, recommends what to practice next, and builds your study plan.
           </p>
+          {!IS_STORE_APP && (
           <Link
             to="/plans"
             className="mt-4 inline-flex h-10 items-center rounded-xl bg-blue-500 px-4 text-xs font-bold text-slate-900 transition-colors hover:bg-blue-400"
           >
             Unlock with Pro
           </Link>
+          )}
         </div>
       </div>
     </div>

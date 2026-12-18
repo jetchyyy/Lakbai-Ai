@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useId } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Crown, Gift, Sparkles, X } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { IS_STORE_APP } from '../../lib/storeApp';
 
 export interface UpgradePromptProps {
   variant?: 'inline' | 'modal';
@@ -80,7 +81,7 @@ export const UpgradePrompt: React.FC<UpgradePromptProps> = ({
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className={cn('mt-5 grid grid-cols-1 gap-3', !IS_STORE_APP && 'sm:grid-cols-2')}>
         <Link
           to="/refer"
           className={cn(actionBase, 'bg-blue-500 hover:bg-blue-400 text-slate-900')}
@@ -88,6 +89,7 @@ export const UpgradePrompt: React.FC<UpgradePromptProps> = ({
           <Gift className="w-4 h-4 shrink-0" aria-hidden />
           <span>Invite friends, get Pro free</span>
         </Link>
+        {!IS_STORE_APP && (
         <Link
           to="/plans"
           className={cn(
@@ -98,6 +100,7 @@ export const UpgradePrompt: React.FC<UpgradePromptProps> = ({
           <Crown className="w-4 h-4 shrink-0" aria-hidden />
           <span>See Pro plans</span>
         </Link>
+        )}
       </div>
 
       {variant === 'modal' && (

@@ -9,6 +9,7 @@ import { proDaysLeft } from '../../lib/referral';
 import { DURATION, EASE } from '../../lib/motion';
 import type { AiStatus } from '../../shared/aiTutor';
 import { formatBillingDate } from '../plans/billingUi';
+import { IS_STORE_APP } from '../../lib/storeApp';
 
 /**
  * Turn on when Ody message top-ups can be bought (a top-up plan and its checkout). Until then
@@ -224,7 +225,7 @@ export const UsageMenu: React.FC<{ isPro: boolean; displayName: string; onSignOu
                     Ask Ody, chat and study plans are included with Pro.
                   </p>
                 )}
-                {aiAllowed &&
+                {aiAllowed && !IS_STORE_APP &&
                   (AI_TOPUP_AVAILABLE ? (
                     <Link
                       to={AI_TOPUP_HREF}
@@ -268,7 +269,7 @@ export const UsageMenu: React.FC<{ isPro: boolean; displayName: string; onSignOu
 
             {/* Actions */}
             <div className="space-y-2 border-t border-slate-100 px-4 py-4 dark:border-slate-800">
-              {!isPro && (
+              {!IS_STORE_APP && !isPro && (
                 <Link
                   to="/plans"
                   onClick={() => setOpen(false)}
@@ -277,7 +278,7 @@ export const UsageMenu: React.FC<{ isPro: boolean; displayName: string; onSignOu
                   <Crown className="h-4 w-4" /> Upgrade to Pro
                 </Link>
               )}
-              {isPro && (
+              {!IS_STORE_APP && isPro && (
                 <Link
                   to="/plans"
                   onClick={() => setOpen(false)}

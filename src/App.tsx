@@ -35,6 +35,7 @@ const Resources = lazy(() => import('./pages/Resources'));
 const AboutCPA = lazy(() => import('./pages/AboutCPA'));
 const Settings = lazy(() => import('./pages/Settings'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const StorePlansNotice = lazy(() => import('./components/plans/StorePlansNotice'));
 const GeneralLanding = lazy(() => import('./pages/landing/GeneralLanding'));
 const CpaLanding = lazy(() => import('./pages/landing/CpaLanding'));
 const NursingLanding = lazy(() => import('./pages/landing/NursingLanding'));
@@ -86,6 +87,7 @@ import { useTrack } from './lib/tracks';
 import { AccountingOnlyGame } from './components/play/AccountingOnlyGame';
 import { NursingOnlyGame } from './components/play/NursingOnlyGame';
 import { NclexOnlyGame } from './components/play/NclexOnlyGame';
+import { IS_STORE_APP } from './lib/storeApp';
 
 /** Waits for the active track's requested content kinds before rendering a content route. */
 export const Needs: React.FC<{ kinds: readonly ContentKind[]; label?: string; children: React.ReactNode }> = ({
@@ -107,9 +109,10 @@ export const App: React.FC = () => (
     <Router>
       <Suspense fallback={<Splash />}>
       <Routes>
-        <Route path="/welcome" element={<GeneralLanding />} />
-        <Route path="/cpa" element={<CpaLanding />} />
-        <Route path="/nursing" element={<NursingLanding />} />
+        {/* The Play app skips the marketing pages (they show prices it can't sell). */}
+        <Route path="/welcome" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <GeneralLanding />} />
+        <Route path="/cpa" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <CpaLanding />} />
+        <Route path="/nursing" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <NursingLanding />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -245,7 +248,7 @@ const AppShell: React.FC = () => {
           <Navbar streak={streak} />
           <AnnouncementBanner />
           {/* Only here, so it never interrupts a quiz or game. */}
-          {(pathname === '/' || pathname === '/plans') && <OfferBanner offer={offer} />}
+          {!IS_STORE_APP && (pathname === '/' || pathname === '/plans') && <OfferBanner offer={offer} />}
           
           <main className="flex-1 flex flex-col md:overflow-y-auto md:overscroll-contain md:pb-[env(safe-area-inset-bottom)]">
             {/* Inside the shell, keep the sidebar and top bar while a page loads. */}
@@ -288,13 +291,13 @@ const AppShell: React.FC = () => {
               <Route path="/settings" element={<Settings />} />
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/refer" element={<Refer />} />
-              <Route path="/plans" element={<Plans />} />
+              <Route path="/plans" element={IS_STORE_APP ? <StorePlansNotice /> : <Plans />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>
           </main>
           <BottomNav onMore={toggleMobileMenu} moreOpen={isMobileMenuOpen} />
-          <InstallAppPrompt />
+          {!IS_STORE_APP && <InstallAppPrompt />}
           <NotificationPrompt />
           <ReferralRewardToast />
           <PetBuddy />

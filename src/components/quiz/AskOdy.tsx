@@ -6,6 +6,7 @@ import { useSession } from '../../lib/auth';
 import { useIsPro } from '../../lib/plan';
 import { AI_MESSAGE_MAX, AI_MODE_LABELS, type AiExplainResponse, type AiMode, type AiStatus } from '../../shared/aiTutor';
 import { Ody } from '../common/Ody';
+import { IS_STORE_APP } from '../../lib/storeApp';
 
 interface Turn {
   mode: AiMode;
@@ -69,9 +70,11 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
             <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               Still unsure? Your AI study partner explains it another way, shows the steps or gives you a memory tip.
             </p>
+            {!IS_STORE_APP && (
             <Link to="/plans" className="mt-3 inline-flex h-9 items-center rounded-xl bg-blue-500 px-4 text-xs font-bold text-slate-900 hover:bg-blue-400">
               Unlock with Pro
             </Link>
+            )}
           </div>
         </div>
       </div>
@@ -139,7 +142,7 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
       {error && (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-red-600 dark:text-red-400">
           <span>{error}</span>
-          {rateLimited && !outOfAnswers && (
+          {!IS_STORE_APP && rateLimited && !outOfAnswers && (
             <Link to="/plans#ody-topup" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
               Buy more Ody messages
             </Link>
@@ -150,9 +153,11 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
       {outOfAnswers ? (
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-500 dark:text-slate-400">
           <span>You’ve used today’s Ask Ody answers. They reset at midnight.</span>
+          {!IS_STORE_APP && (
           <Link to="/plans#ody-topup" className="font-semibold text-blue-600 hover:underline dark:text-blue-400">
             Buy more Ody messages
           </Link>
+          )}
         </div>
       ) : (
         <>

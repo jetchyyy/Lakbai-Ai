@@ -31,6 +31,7 @@ import { AnimatedIcon, type IconPreset } from '../common/AnimatedIcon';
 import { BrandMark } from '../common/BrandMark';
 import { AppMark, AppWordmark } from '../common/AppMark';
 import { GreekKey } from '../common/Greek';
+import { IS_STORE_APP } from '../../lib/storeApp';
 
 interface SidebarProps {
   className?: string;
@@ -110,7 +111,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
     { to: '/resources', label: 'Resources', icon: FileText, preset: 'tilt' },
     ...(track.id === 'cpa' ? [{ to: '/about-cpa', label: 'About CPALE', icon: Scale, preset: 'wiggle' as const }] : []),
     { to: '/sources', label: 'Our sources', icon: BookMarked, preset: 'tilt' },
-    { to: '/plans', label: 'Plans', icon: Crown, preset: 'bounce' },
+    ...(IS_STORE_APP ? [] : [{ to: '/plans', label: 'Plans', icon: Crown, preset: 'bounce' as const }]),
     { to: '/refer', label: 'Refer & earn Pro', icon: Gift, preset: 'wiggle' },
     { to: '/feedback', label: 'Send feedback', icon: MessageSquareHeart, preset: 'pop' },
     { to: '/settings', label: 'Settings', icon: Settings, preset: 'spin' },
