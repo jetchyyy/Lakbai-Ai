@@ -2,6 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import { useSession } from '../../lib/auth';
 import { InlineLoader } from '../../components/common/Loader';
+import { isNursingTrack } from '../../shared/sync-keys';
 
 /** Shared bits for the admin pages. */
 
@@ -23,11 +24,39 @@ export const ago = (iso?: string | null) => {
 };
 
 export const STATUS_LABEL: Record<string, string> = {
-  student: 'BSA student',
+  student: 'Student',
   'first-taker': 'First-time taker',
   retaker: 'Retaker',
   working: 'Working reviewee',
   unanswered: 'Not answered',
+};
+
+/** Full license names, keyed by profile track. */
+export const TRACK_LABEL: Record<string, string> = {
+  cpa: 'CPA Licensure Exam',
+  ctt: 'Certified Tax Technician',
+  ctb: 'Certified Tax Bookkeeper',
+  cb: 'Certified Bookkeeper',
+  cat: 'Certified Accounting Technician',
+  nle: 'Nursing Licensure Exam',
+  nclex: 'NCLEX-RN',
+};
+
+/** Short license names for badges. */
+export const TRACK_SHORT: Record<string, string> = {
+  cpa: 'CPALE',
+  ctt: 'CTT',
+  ctb: 'CTB',
+  cb: 'CB',
+  cat: 'CAT',
+  nle: 'NLE',
+  nclex: 'NCLEX-RN',
+};
+
+/** Reviewer type for one user; students are labeled by their license's degree. */
+export const statusLabel = (status: string | null | undefined, track?: string | null) => {
+  if (status === 'student' && track) return isNursingTrack(track) ? 'Nursing student' : 'BSA student';
+  return STATUS_LABEL[status ?? 'unanswered'] ?? status ?? '–';
 };
 
 export const examLabel = (v?: string | null) => {

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useAdminData } from './useAdmin';
-import { Bars, ErrorNote, Loading, PageTitle, Panel, Stat, STATUS_LABEL, examLabel, fmt, pct } from './ui';
+import { Bars, ErrorNote, Loading, PageTitle, Panel, Stat, STATUS_LABEL, TRACK_LABEL, examLabel, fmt, pct } from './ui';
 
 interface OverviewData {
   users: number;
@@ -18,6 +18,8 @@ interface OverviewData {
   byStatus: Record<string, number>;
   byExam: Record<string, number>;
   focus: Record<string, number>;
+  /** Users per license; empty until the 20261218000000 migration is run. */
+  byTrack?: Record<string, number>;
   openReports: number;
   newFeedback: number;
   daily: { date: string; signups: number; questions: number; activeUsers: number }[];
@@ -81,6 +83,9 @@ const Overview: React.FC = () => {
       </Panel>
 
       <div className="grid md:grid-cols-2 gap-6">
+        <Panel title="Users per license">
+          <Bars data={toBars(data.byTrack ?? {}, (k) => TRACK_LABEL[k] ?? k)} empty="Run the license migration to see this." />
+        </Panel>
         <Panel title="Sign-in method">
           <Bars data={toBars(data.byProvider, (k) => (k === 'google' ? 'Google' : k === 'email' ? 'Email' : k))} />
         </Panel>

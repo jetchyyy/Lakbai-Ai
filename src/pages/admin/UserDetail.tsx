@@ -11,7 +11,7 @@ import { rankForXp } from '../../game/xp';
 import { BADGES } from '../../game/badges';
 import { useAdminAction, useAdminData } from './useAdmin';
 import { Dialog } from './Dialog';
-import { Badge, Bars, Btn, ErrorNote, Loading, PageTitle, Panel, Stat, STATUS_LABEL, ago, date, dateTime, examLabel, fmt, pct, useCanEdit } from './ui';
+import { Badge, Bars, Btn, ErrorNote, Loading, PageTitle, Panel, Stat, TRACK_LABEL, ago, date, dateTime, examLabel, fmt, pct, statusLabel, useCanEdit } from './ui';
 
 interface Detail {
   user: { id: string; email: string; provider: string; createdAt: string; lastSignInAt: string | null; emailConfirmedAt: string | null };
@@ -36,16 +36,6 @@ interface Detail {
   feedback: number;
   license: AdminUserLicense | null;
 }
-
-const TRACK_LABEL: Record<string, string> = {
-  cpa: 'CPA Licensure Exam',
-  ctt: 'Certified Tax Technician',
-  ctb: 'Certified Tax Bookkeeper',
-  cb: 'Certified Bookkeeper',
-  cat: 'Certified Accounting Technician',
-  nle: 'Nursing Licensure Exam',
-  nclex: 'NCLEX-RN',
-};
 
 function nextSwitchLabel(trackChangedAt: string | null | undefined, isStaff: boolean): string {
   if (isStaff) return 'Anytime (staff exempt)';
@@ -230,7 +220,7 @@ const UserDetail: React.FC = () => {
         <Panel title="Onboarding answers">
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
             <dt className="text-slate-500">Reviewer</dt>
-            <dd>{STATUS_LABEL[p?.status ?? 'unanswered']}</dd>
+            <dd>{statusLabel(p?.status, lic?.track)}</dd>
             <dt className="text-slate-500">{p?.status === 'student' ? 'Year level' : 'Target exam'}</dt>
             <dd>{p?.status === 'student' ? (p.year_level ? `Year ${p.year_level}` : '–') : examLabel(p?.target_exam)}</dd>
             <dt className="text-slate-500">Focus subjects</dt>

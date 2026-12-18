@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { proDaysLeft } from '../../lib/referral';
 import { useAdminData } from './useAdmin';
-import { Badge, Btn, ErrorNote, Loading, PageTitle, STATUS_LABEL, ago, date, examLabel, fmt, pct } from './ui';
+import { Badge, Btn, ErrorNote, Loading, PageTitle, STATUS_LABEL, TRACK_LABEL, TRACK_SHORT, ago, date, examLabel, fmt, pct, statusLabel } from './ui';
 
 export interface UserRow {
   id: string;
@@ -13,6 +13,8 @@ export interface UserRow {
   status: string | null;
   year_level: number | null;
   target_exam: string | null;
+  /** License; missing until the 20261218000000 migration is run. */
+  track?: string;
   daily_questions: number | null;
   role: 'user' | 'viewer' | 'admin';
   suspended: boolean;
@@ -78,6 +80,14 @@ const UsersPage: React.FC = () => {
             <option key={v} value={v}>{l}</option>
           ))}
         </select>
+        <select className={select} value={params.get('track') ?? ''} onChange={(e) => set('track', e.target.value)} aria-label="License">
+          <option value="">All licenses</option>
+          <option value="accounting">All accounting</option>
+          <option value="nursing">All nursing</option>
+          {Object.entries(TRACK_LABEL).map(([v, l]) => (
+            <option key={v} value={v}>{l}</option>
+          ))}
+        </select>
         <select className={select} value={params.get('role') ?? ''} onChange={(e) => set('role', e.target.value)} aria-label="Role">
           <option value="">All roles</option>
           <option value="user">Users</option>
@@ -122,7 +132,8 @@ const UsersPage: React.FC = () => {
                         <span className="font-semibold text-slate-900 dark:text-slate-50 hover:text-blue-600">{u.first_name || '(no name)'}</span>
                         <span className="block text-xs text-slate-500">{u.email}</span>
                       </Link>
-                      <span className="flex gap-1 mt-1">
+                      <span className="flex flex-wrap gap-1 mt-1">
+                        {u.track && <Badge tone="green">{TRACK_SHORT[u.track] ?? u.track}</Badge>}
                         {proDaysLeft(u.pro_until) > 0 && <Badge tone="orange">Pro</Badge>}
                         {u.provider === 'google' && <Badge>Google</Badge>}
                         {u.role !== 'user' && <Badge tone="navy">{u.role}</Badge>}
@@ -130,7 +141,7 @@ const UsersPage: React.FC = () => {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
-                      {STATUS_LABEL[u.status ?? 'unanswered']}
+                      {statusLabel(u.status, u.track)}
                       <span className="block text-xs text-slate-500">
                         {u.status === 'student' ? (u.year_level ? `Year ${u.year_level}` : '') : examLabel(u.target_exam)}
                       </span>
@@ -158,13 +169,14 @@ const UsersPage: React.FC = () => {
                       <p className="text-xs text-slate-500 truncate">{u.email}</p>
                     </div>
                     <div className="flex gap-1 shrink-0">
+                      {u.track && <Badge tone="green">{TRACK_SHORT[u.track] ?? u.track}</Badge>}
                       {proDaysLeft(u.pro_until) > 0 && <Badge tone="orange">Pro</Badge>}
                       {u.role !== 'user' && <Badge tone="navy">{u.role}</Badge>}
                       {u.suspended && <Badge tone="red">Suspended</Badge>}
                     </div>
                   </div>
                   <p className="text-xs text-slate-500 mt-2">
-                    {STATUS_LABEL[u.status ?? 'unanswered']} · {fmt(u.answered)} answered · {pct(u.correct, u.answered)} · active {ago(u.last_active_at).toLowerCase()}
+                    {statusLabel(u.status, u.track)} · {fmt(u.answered)} answered · {pct(u.correct, u.answered)} · active {ago(u.last_active_at).toLowerCase()}
                   </p>
                 </Link>
               </li>

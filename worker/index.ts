@@ -917,9 +917,10 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
   const s = await requireStaff(sb, env, method === 'GET' ? 'viewer' : 'admin');
 
   if (section === 'overview' && method === 'GET') {
-    const { data, error } = await s.svc.rpc('admin_overview');
+    const [{ data, error }, tracks] = await Promise.all([s.svc.rpc('admin_overview'), s.svc.rpc('admin_track_counts')]);
     if (error) throw new Error(error.message);
-    return json(data);
+    // byTrack stays empty until the 20261218000000 migration is run.
+    return json({ ...data, byTrack: tracks.error ? {} : (tracks.data ?? {}) });
   }
 
   if (section === 'users') {
@@ -932,6 +933,8 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
         p_sort: q.get('sort') || 'joined',
         p_limit: 25,
         p_offset: page * 25,
+        // Only sent when filtering, so the list still loads before the license migration is run.
+        ...(q.get('track') ? { p_track: q.get('track') } : {}),
       });
       if (error) throw new Error(error.message);
       return json(data);
