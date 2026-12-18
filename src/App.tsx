@@ -14,7 +14,6 @@ import InstallAppPrompt from './components/layout/InstallAppPrompt';
 import PetBuddy from './components/play/PetBuddy';
 import Sidebar from './components/layout/Sidebar';
 import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
 import BottomNav from './components/layout/BottomNav';
 import AnnouncementBanner from './components/layout/AnnouncementBanner';
 import { OfferBanner } from './components/layout/OfferBanner';
@@ -293,7 +292,6 @@ const AppShell: React.FC = () => {
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>
-            <Footer />
           </main>
           <BottomNav onMore={toggleMobileMenu} moreOpen={isMobileMenuOpen} />
           <InstallAppPrompt />

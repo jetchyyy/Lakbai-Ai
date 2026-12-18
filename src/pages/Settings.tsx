@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Settings as SettingsIcon, Sun, Moon, Sparkles, Trash2, ShieldAlert, CheckCircle2, Download, Lock, UserX, Smartphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
+import { APP_NAME } from '../lib/brand';
 import { DPO_EMAIL, friendlyAuthError, useSession } from '../lib/auth';
 import { SPRING, type MotionLevel } from '../lib/motion';
 import { pushState } from '../lib/sync';
@@ -342,6 +343,9 @@ export const Settings: React.FC = () => {
             <Link to="/sources" className="hover:text-blue-600">Our sources</Link>
             <Link to="/terms" className="hover:text-blue-600">Terms &amp; Conditions</Link>
             <Link to="/privacy" className="hover:text-blue-600">Data Privacy Policy</Link>
+          </p>
+          <p className="text-xs text-slate-400 mt-3">
+            &copy; {new Date().getFullYear()} {APP_NAME} by ODC. All rights reserved.
           </p>
         </Card>
 
