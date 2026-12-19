@@ -9,6 +9,8 @@ answer-length check (scripts/check-choice-bias.py), then the mock-board rules:
   - per 50 items: 5+ combination SATA items ("1) ... 2) ... 3) ..."), 5+ prioritization items,
     2+ "early sign" items, 2+ "immediate intervention/action" items, 2+ "further teaching" items
   - no stem or situation text repeats the practice bank (8-word overlap with any bank item)
+  - no item tests the same thing as an item in another slice of the same board (word overlap of
+    stem + answer above 0.30, same parts folder, same bNN prefix)
 """
 import json, re, subprocess, sys
 from pathlib import Path
@@ -63,6 +65,22 @@ for s in sits:
     need(not (grams(s['text']) & bank), f"{s['id']}: situation text repeats the practice bank")
     for q in s['questions']:
         need(not (grams(q['question']) & bank), f"{q['id']}: stem repeats the practice bank")
+
+STOP = set('the a of to and is in for which what should nurse with her his on be that at most client patient by an or '
+            'as first this from are does how when who will under about after before into its their has have best following '
+            'finding findings action actions priority indicates need teaching statement'.split())
+def words(t):
+    return {x for x in re.findall(r"[a-z0-9]+", t.lower()) if x not in STOP and len(x) > 2}
+prefix = path.name.split('-')[0]
+for other in sorted(path.parent.glob(f'{prefix}-*.json')):
+    if other.resolve() == path.resolve():
+        continue
+    theirs = [(q['id'], words(q['question'] + ' ' + q['options'][q['answer']])) for x in json.loads(other.read_text()) for q in x['questions']]
+    for q in qs:
+        mine = words(q['question'] + ' ' + q['options'][q['answer']])
+        for oid, w in theirs:
+            j = len(mine & w) / max(1, len(mine | w))
+            need(j <= 0.30, f"{q['id']}: tests the same thing as {oid} in {other.name} (overlap {j:.2f})")
 
 print(f'board slice: {len(sits)} situations, {len(qs)} items, {hard:.0%} hard, combo {combo}, prio {prio}')
 if errors:
