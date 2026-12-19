@@ -63,6 +63,7 @@ Date: 2026-12-19. Source: a licensed nurse's review of the Nursing track, PRC Re
 - Each 100-item paper must have at least: 10 roman-numeral SATA, 10 prioritization items (ABC, Maslow, who to see first),
   5 "early sign" items, 5 "requires immediate intervention" items and 5 "needs further teaching" items.
 - Difficulty goes up by tier: boards 1–5 are 30% hard, boards 6–10 are 45% hard, boards 11–15 are 60% hard.
+  Confirmed by the user on 2026-12-19: a licensed nurse found the current questions too easy.
 - Every board also covers the thin sub-topics listed above, so Annex A is fully covered across the 15 boards.
 - Paraphrase only: no stem may match the review-center papers word for word. The validator checks
   against `scripts/` fixtures of the simulated exams (n-gram overlap).
