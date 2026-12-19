@@ -26,7 +26,9 @@ import { liveStreak } from '../lib/activity';
 import { requestLeave, useDailyGoal } from '../lib/dailyGoal';
 import { activityItems, monthDays, relativeDay, weeklyTotals, type ActivityItem } from '../lib/profileStats';
 import { inviteLink, proDaysLeft } from '../lib/referral';
-import { shareProfileCard } from '../lib/shareCard';
+import { wrappedStats } from '../lib/wrapped';
+import { loadProgress, trackXp } from '../game/progress';
+import { rankForXp } from '../game/xp';
 import { IS_STORE_APP } from '../lib/storeApp';
 import { trackTotals } from '../lib/trackStats';
 import { subjectsOf, useTrack } from '../lib/tracks';
@@ -34,7 +36,7 @@ import { useWhatsNew } from '../lib/whatsNew';
 import { api } from '../lib/api';
 import { cn } from '../lib/utils';
 import { useTheme } from '../hooks/useTheme';
-import type { DailyActivity, QuizSession, UserStats } from '../types';
+import type { DailyActivity, QuizSession, SubjectCode, UserStats } from '../types';
 import type { ReferralsResponse } from '../shared/sync-keys';
 
 type Tab = 'progress' | 'activities' | 'more';
@@ -93,18 +95,24 @@ const Profile: React.FC = () => {
     setShareNote(null);
     try {
       const code = await api<ReferralsResponse>('/api/referrals').then((r) => r.code).catch(() => null);
+      const progress = loadProgress(localStorage);
+      const wrapped = wrappedStats(
+        readJson<DailyActivity[]>('cpa-daily-activity', []),
+        subjectsOf(track).map((sub) => ({ code: sub.code, name: sub.name, answered: progress.subjectStats[sub.code as SubjectCode]?.answered ?? 0 })),
+      );
+      // Loaded on tap: the card and QR code aren't needed until then.
+      const { shareProfileCard } = await import('../lib/shareCard');
       const result = await shareProfileCard(
         {
           name: session?.name ?? '',
-          license: track.name,
-          streak: data.streak,
-          answered: data.answered,
-          accuracy: data.accuracy,
-          minutes: data.minutes,
+          initials: session ? initialsOf(session) : '',
+          license: track.short,
+          rank: rankForXp(trackXp(progress, track.id), track.id).rank.name,
+          wrapped,
         },
-        code ? inviteLink(code) : null,
+        code ? inviteLink(code) : window.location.origin,
       );
-      if (result === 'downloaded') setShareNote('Saved your profile card as an image. Post it anywhere.');
+      if (result === 'downloaded') setShareNote('Saved your Wrapped card as an image. Post it anywhere.');
     } finally {
       setSharing(false);
     }
