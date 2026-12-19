@@ -26,6 +26,23 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    id: '2026-12-19-nle-mock-boards',
+    date: '2026-12-19',
+    kind: 'new',
+    title: 'Full NLE mock boards',
+    body: 'Take a full board: NP1 to NP5, 100 items and 2 hours each, with Day 1 (NP1 to NP3) and Day 2 (NP4 and NP5), or all five in one go. You pass by the NLE rule: a 75% average with no paper below 60%. Finish a board to open the next; Board 1 is free and new boards are added regularly, each set harder than the last.',
+    link: '/mock-boards',
+    linkLabel: 'Start Board 1',
+    tracks: ['nle'],
+  },
+  {
+    id: '2026-12-19-numbered-statements',
+    date: '2026-12-19',
+    kind: 'improved',
+    title: 'Easier-to-read select-all questions',
+    body: 'Questions that list statements 1, 2, 3 and 4 now show each statement on its own line instead of one long sentence.',
+  },
+  {
     id: '2026-12-19-profile',
     date: '2026-12-19',
     kind: 'new',

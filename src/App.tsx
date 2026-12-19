@@ -26,6 +26,7 @@ const Subjects = lazy(() => import('./pages/Subjects'));
 const Quiz = lazy(() => import('./pages/Quiz'));
 const Practice = lazy(() => import('./pages/Practice'));
 const MockExam = lazy(() => import('./pages/MockExam'));
+const MockBoards = lazy(() => import('./pages/MockBoards'));
 const OdyChat = lazy(() => import('./pages/OdyChat'));
 const StudyPlan = lazy(() => import('./pages/StudyPlan'));
 const Flashcards = lazy(() => import('./pages/Flashcards'));
@@ -283,6 +284,9 @@ const AppShell: React.FC = () => {
               <Route path="/quiz" element={<Needs kinds={['quizzes']}><Quiz /></Needs>} />
               <Route path="/practice" element={<Needs kinds={['quizzes']}><Practice /></Needs>} />
               <Route path="/mock-exam" element={<Needs kinds={['quizzes', 'situations']}><MockExam /></Needs>} />
+              <Route path="/mock-boards" element={<MockBoards />} />
+              <Route path="/mock-boards/:board" element={<MockBoards />} />
+              <Route path="/mock-boards/:board/:paper" element={<MockBoards />} />
               <Route path="/flashcards" element={<Needs kinds={['flashcards']}><Flashcards /></Needs>} />
               <Route path="/mistakes" element={<Needs kinds={['quizzes', 'situations']}><Mistakes /></Needs>} />
               <Route path="/ody" element={<Needs kinds={['quizzes']}><OdyChat /></Needs>} />

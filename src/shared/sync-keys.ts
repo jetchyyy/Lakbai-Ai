@@ -19,6 +19,7 @@ export const SYNCED_KEYS = [
   'cpa-settings-daily-goal',
   'cpa-settings-difficulty',
   'cpa-settings-timer-preset',
+  'cpa-mock-boards',
 ] as const;
 
 export type SyncedKey = (typeof SYNCED_KEYS)[number];

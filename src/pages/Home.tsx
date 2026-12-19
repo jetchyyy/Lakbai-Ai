@@ -15,6 +15,7 @@ import {
   Award,
   AlertCircle,
   Lock,
+  Trophy,
 } from 'lucide-react';
 import { useSession } from '../lib/auth';
 import { useIsPro } from '../lib/plan';
@@ -417,6 +418,25 @@ export const Home: React.FC = () => {
             <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
               Review Actions
             </h4>
+
+            {/* NLE mock boards: 15 fixed full boards */}
+            {track.id === 'nle' && (
+              <div
+                onClick={() => navigate('/mock-boards')}
+                className="group flex items-center justify-between p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-indigo-200 hover:bg-indigo-50/10 cursor-pointer transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/20 text-indigo-600">
+                    <Trophy className="w-5 h-5" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Mock Boards</p>
+                    <p className="text-[10px] text-slate-400 font-medium">15 full NLE boards, NP1 to NP5, harder as you go</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all" />
+              </div>
+            )}
 
             {/* Timed Mock Exam Link */}
             <div

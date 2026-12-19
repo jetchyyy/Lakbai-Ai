@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useCalculatorFor } from '../components/calculator/calcStore';
 import { allowUnload } from '../lib/dailyGoal';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Clock, AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, CheckCircle2, Bookmark, Check } from 'lucide-react';
+import { Clock, AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, CheckCircle2, Bookmark, Check, Trophy } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
@@ -78,7 +78,26 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
           Free plan: {freeLeft} mock paper included. Pro unlocks unlimited papers.
         </p>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+      {track.id === 'nle' && (
+        <button type="button" onClick={() => navigate('/mock-boards')} className="group mt-6 w-full text-left">
+          <Card className="p-5 flex items-center justify-between gap-4 border-2 border-indigo-100 dark:border-indigo-900/40 group-hover:border-indigo-300 dark:group-hover:border-indigo-700 transition-colors">
+            <div className="flex items-center gap-3">
+              <Trophy className="w-6 h-6 text-indigo-600" />
+              <div>
+                <p className="font-display font-bold text-slate-900 dark:text-slate-50">Full mock boards</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  15 fixed boards, all five papers each, scored by the NLE rule. Board 1 is free.
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all" />
+          </Card>
+        </button>
+      )}
+      {track.id === 'nle' && (
+        <h2 className="mt-8 text-xs font-extrabold uppercase tracking-wider text-slate-400">Quick mock: one paper, freshly shuffled</h2>
+      )}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-3">
         {(Object.entries(papers) as [SubjectCode, number][]).map(([code, items]) => (
           <button
             key={code}
