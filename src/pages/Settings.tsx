@@ -341,7 +341,7 @@ export const Settings: React.FC = () => {
             </div>
           )}
           <p className="text-xs text-slate-400 mt-5 flex flex-wrap gap-x-4 gap-y-2">
-            <Link to="/whats-new" className="hover:text-blue-600">What’s new</Link>
+            <Link to="/notifications" className="hover:text-blue-600">What’s new</Link>
             <Link to="/sources" className="hover:text-blue-600">Our sources</Link>
             <Link to="/terms" className="hover:text-blue-600">Terms &amp; Conditions</Link>
             <Link to="/privacy" className="hover:text-blue-600">Data Privacy Policy</Link>

@@ -1,18 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import { Home, Gamepad2, BookOpen, Award, Menu, type LucideIcon } from 'lucide-react';
+import { Home, Gamepad2, BookOpen, Award, type LucideIcon } from 'lucide-react';
 import { SPRING } from '../../lib/motion';
 import { cn } from '../../lib/utils';
 import { AnimatedIcon } from '../common/AnimatedIcon';
-import { useWhatsNew } from '../../lib/whatsNew';
+import { initialsOf, useSession } from '../../lib/auth';
 
-const TABS = [
+const LEFT = [
   { to: '/', label: 'Home', icon: Home, end: true },
-  { to: '/play', label: 'Play', icon: Gamepad2, end: false },
   { to: '/subjects', label: 'Subjects', icon: BookOpen, end: false },
-  { to: '/flashcards', label: 'Cards', icon: Award, end: false },
 ];
+const RIGHT = [{ to: '/flashcards', label: 'Cards', icon: Award, end: false }];
 
 const tab = 'flex-1 flex flex-col items-center justify-center gap-1 min-h-14 text-[11px] font-semibold select-none';
 
@@ -61,42 +60,69 @@ const BottomTabContent: React.FC<BottomTabContentProps> = ({ isActive, icon, lab
   );
 };
 
-/** Phone tab bar (iOS / Android style). "More" opens the full menu drawer. */
-export const BottomNav: React.FC<{ onMore: () => void; moreOpen: boolean }> = ({ onMore, moreOpen }) => {
-  const { unseen } = useWhatsNew();
-  return (
-  <nav
-    aria-label="Main"
-    className="md:hidden sticky bottom-0 z-40 shrink-0 flex bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
-  >
-    {TABS.map(({ to, label, icon, end }) => (
-      <NavLink
-        key={to}
-        to={to}
-        end={end}
-        className={({ isActive }) =>
-          cn(tab, 'group', isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400')
-        }
-      >
-        {({ isActive }) => <BottomTabContent isActive={isActive} icon={icon} label={label} />}
-      </NavLink>
-    ))}
-    <motion.button
-      type="button"
-      onClick={onMore}
-      aria-expanded={moreOpen}
-      whileTap={{ scale: 0.9 }}
-      transition={SPRING.snappy}
-      className={cn(tab, moreOpen ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400')}
+/** Phone tab bar: Home · Subjects · Play (center) · Cards · Profile. The full menu is in the top bar. */
+export const BottomNav: React.FC = () => {
+  const { session } = useSession();
+  const item = (t: { to: string; label: string; icon: LucideIcon; end: boolean }) => (
+    <NavLink
+      key={t.to}
+      to={t.to}
+      end={t.end}
+      className={({ isActive }) => cn(tab, 'group', isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400')}
     >
-      <span className="relative flex items-center justify-center w-12 h-7 rounded-full">
-        <Menu className="w-5 h-5" />
-        {unseen && <span className="absolute top-0.5 right-2.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900" />}
-      </span>
-      More
-      {unseen && <span className="sr-only">(what’s new)</span>}
-    </motion.button>
-  </nav>
+      {({ isActive }) => <BottomTabContent isActive={isActive} icon={t.icon} label={t.label} />}
+    </NavLink>
+  );
+
+  return (
+    <nav
+      aria-label="Main"
+      className="md:hidden sticky bottom-0 z-40 shrink-0 flex bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
+    >
+      {LEFT.map(item)}
+
+      {/* Play, raised in the center */}
+      <NavLink
+        to="/play"
+        className={({ isActive }) => cn(tab, isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-700 dark:text-slate-200')}
+      >
+        {({ isActive }) => (
+          <motion.span whileTap={{ scale: 0.9 }} transition={SPRING.snappy} className="flex flex-col items-center justify-center gap-1 w-full h-full">
+            <span
+              className={cn(
+                'flex items-center justify-center w-12 h-12 -mt-5 rounded-full shadow-lg ring-4 ring-white dark:ring-slate-900 transition-colors',
+                isActive ? 'bg-blue-500 text-slate-900' : 'bg-[#152839] text-white dark:bg-blue-500 dark:text-slate-900',
+              )}
+            >
+              <Gamepad2 className="w-6 h-6" aria-hidden />
+            </span>
+            Play
+          </motion.span>
+        )}
+      </NavLink>
+
+      {RIGHT.map(item)}
+
+      {/* Profile (avatar) */}
+      <NavLink
+        to="/profile"
+        className={({ isActive }) => cn(tab, isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400')}
+      >
+        {({ isActive }) => (
+          <motion.span whileTap={{ scale: 0.9 }} transition={SPRING.snappy} className="flex flex-col items-center justify-center gap-1 w-full h-full">
+            <span
+              className={cn(
+                'flex items-center justify-center w-7 h-7 rounded-full bg-blue-500 text-slate-900 text-[10px] font-bold font-display',
+                isActive && 'ring-2 ring-blue-600 dark:ring-blue-400 ring-offset-2 ring-offset-white dark:ring-offset-slate-900',
+              )}
+            >
+              {session ? initialsOf(session) : 'PH'}
+            </span>
+            Profile
+          </motion.span>
+        )}
+      </NavLink>
+    </nav>
   );
 };
 

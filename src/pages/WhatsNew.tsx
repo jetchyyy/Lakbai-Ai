@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Megaphone } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Card } from '../components/common/Card';
 import { markSeen, readSeen, useWhatsNew } from '../lib/whatsNew';
@@ -33,9 +33,9 @@ const WhatsNew: React.FC = () => {
       <div className="max-w-2xl w-full mx-auto">
         <header className="mb-6">
           <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50 flex items-center gap-2">
-            <Megaphone className="w-6 h-6 text-blue-500" aria-hidden /> What’s new
+            Notifications
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">New features, improvements and fixes in the app.</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">What’s new: features, improvements and fixes in the app.</p>
         </header>
 
         {entries.length === 0 ? (

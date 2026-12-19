@@ -36,6 +36,8 @@ export interface AuthValue {
   refresh: () => Promise<void>;
   /** Updates when Pro ends in place (after a payment), without re-syncing the whole session. */
   setProUntil: (proUntil: string | null) => void;
+  /** Updates the shown first name after a profile edit, without a re-sync. */
+  setName: (name: string) => void;
 }
 
 export const AuthContext = createContext<AuthValue | null>(null);

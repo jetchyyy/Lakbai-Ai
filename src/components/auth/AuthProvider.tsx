@@ -139,10 +139,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     reset(true);
   }, [reset]);
 
-  const setProUntil = useCallback((proUntil: string | null) => {
+  /** Updates fields of the signed-in session in place (after a payment or a profile edit). */
+  const patchSession = useCallback((patch: Partial<Pick<Session, 'proUntil' | 'name'>>) => {
     const s = sessionRef.current;
-    if (!s || s.proUntil === proUntil) return;
-    const next = { ...s, proUntil };
+    if (!s || Object.entries(patch).every(([k, v]) => s[k as keyof Session] === v)) return;
+    const next = { ...s, ...patch };
     sessionRef.current = next;
     setSession(next);
     try {
@@ -151,10 +152,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       /* ignore */
     }
   }, []);
+  const setProUntil = useCallback((proUntil: string | null) => patchSession({ proUntil }), [patchSession]);
+  const setName = useCallback((name: string) => patchSession({ name }), [patchSession]);
 
   const value = useMemo(
-    () => ({ status, session, signOut, signedOutToLogin, refresh, setProUntil, announcement, offer }),
-    [status, session, signOut, signedOutToLogin, refresh, setProUntil, announcement, offer],
+    () => ({ status, session, signOut, signedOutToLogin, refresh, setProUntil, setName, announcement, offer }),
+    [status, session, signOut, signedOutToLogin, refresh, setProUntil, setName, announcement, offer],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

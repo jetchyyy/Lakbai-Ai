@@ -2,7 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { requestLeave, useDailyGoal } from '../../lib/dailyGoal';
 import { Link } from 'react-router-dom';
-import { Sun, Moon, Flame, LogOut, Gift, Megaphone } from 'lucide-react';
+import { Sun, Moon, Flame, LogOut, Gift, Bell, Menu } from 'lucide-react';
 import { AnimatedIcon } from '../common/AnimatedIcon';
 import { AppMark, AppWordmark } from '../common/AppMark';
 import { useSession, initialsOf } from '../../lib/auth';
@@ -16,9 +16,11 @@ import { useWhatsNew } from '../../lib/whatsNew';
 
 interface NavbarProps {
   streak?: number;
+  /** Opens the full menu drawer (phones). */
+  onMenu?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
+export const Navbar: React.FC<NavbarProps> = ({ streak = 0, onMenu }) => {
   const { theme, toggleTheme } = useTheme();
   const { session, signOut } = useSession();
   const track = useTrack();
@@ -27,14 +29,14 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
   const whatsNew = useWhatsNew();
 
   return (
-    <header className="sticky top-0 z-40 flex shrink-0 items-center justify-between w-full h-[calc(3.5rem+env(safe-area-inset-top))] md:h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-6 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-colors duration-200">
+    <header className="sticky top-0 z-40 flex shrink-0 items-center justify-between gap-2 w-full h-[calc(3.5rem+env(safe-area-inset-top))] md:h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-6 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-colors duration-200">
       {/* Mobile Toggle & Logo */}
       <div className="flex items-center gap-2.5 min-w-0">
         <span className="md:hidden shrink-0"><AppMark size={32} /></span>
         <span className="font-display font-semibold text-slate-700 dark:text-slate-200 hidden md:inline">
           <AppWordmark /> <span className="font-medium text-slate-400">by ODC</span>
         </span>
-        <span className="font-display font-semibold text-slate-700 dark:text-slate-200 md:hidden whitespace-nowrap max-[359px]:hidden">
+        <span className="font-display font-semibold text-slate-700 dark:text-slate-200 md:hidden whitespace-nowrap max-[374px]:hidden">
           <AppWordmark />
         </span>
       </div>
@@ -63,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
         {session && !isPro && (
           <Link
             to="/refer"
-            className="group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 font-bold text-xs hover:bg-blue-100 dark:hover:bg-blue-950/50 transition-colors"
+            className="group hidden md:flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 font-bold text-xs hover:bg-blue-100 dark:hover:bg-blue-950/50 transition-colors"
             aria-label="Get Pro free by inviting friends"
           >
             <AnimatedIcon icon={Gift} preset="wiggle" idle iconClassName="w-4 h-4" />
@@ -71,18 +73,28 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
           </Link>
         )}
 
-        {/* What’s new (megaphone), with a dot when there's an unseen entry. Phones get it in the More menu. */}
+        {/* Notifications (What's new), with a dot when there's an unseen entry */}
         <Link
-          to="/whats-new"
-          className="relative hidden sm:inline-flex p-2.5 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200"
-          aria-label={whatsNew.unseen ? "What's new (unread updates)" : "What's new"}
-          title="What's new"
+          to="/notifications"
+          className="relative inline-flex p-2 md:p-2.5 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200"
+          aria-label={whatsNew.unseen ? 'Notifications (unread)' : 'Notifications'}
+          title="Notifications"
         >
-          <Megaphone className="w-5 h-5" />
+          <Bell className="w-5 h-5" />
           {whatsNew.unseen && (
-            <span aria-hidden className="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900" />
+            <span aria-hidden className="absolute top-1.5 right-1.5 md:top-2 md:right-2 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-900" />
           )}
         </Link>
+
+        {/* Phones: the full menu (theme, Get Pro free and the rest live there) */}
+        <button
+          type="button"
+          onClick={onMenu}
+          className="md:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200"
+          aria-label="Open menu"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
 
         {/* Theme Toggle */}
         <motion.button
@@ -90,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
           onClick={toggleTheme}
           whileTap={{ scale: 0.9 }}
           transition={SPRING.snappy}
-          className="p-2.5 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200"
+          className="hidden md:block p-2.5 rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200"
           aria-label="Toggle theme mode"
         >
           <span className="relative block w-5 h-5">
@@ -123,7 +135,8 @@ export const Navbar: React.FC<NavbarProps> = ({ streak = 0 }) => {
         </motion.button>
 
         {/* Quick User Avatar */}
-        <div className="flex items-center gap-2 pl-1.5 sm:pl-2 border-l border-slate-100 dark:border-slate-800">
+        {/* Phones: the avatar is the Profile tab in the bottom bar */}
+        <div className="hidden md:flex items-center gap-2 pl-2 border-l border-slate-100 dark:border-slate-800">
           <UsageMenu
             isPro={isPro}
             displayName={session?.name || `${track.short} Candidate`}

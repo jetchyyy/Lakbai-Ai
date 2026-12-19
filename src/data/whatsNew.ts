@@ -20,11 +20,20 @@ export interface WhatsNewEntry {
 }
 
 /**
- * Release notes shown on /whats-new, newest first. Add an entry when a deploy changes
+ * Release notes shown on /notifications, newest first. Add an entry when a deploy changes
  * something reviewees will notice. Don't mention prices or buying (store mode, see
  * docs/google-play.md).
  */
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    id: '2026-12-19-profile',
+    date: '2026-12-19',
+    kind: 'new',
+    title: 'Your profile, and a new menu',
+    body: 'Tap Profile at the bottom to see your weekly progress, streak calendar and past quizzes, edit your details, or share a card of your stats. Play now sits in the middle, and the menu and notifications are at the top right.',
+    link: '/profile',
+    linkLabel: 'Open your profile',
+  },
   {
     id: '2026-12-18-hint-clues',
     date: '2026-12-18',

@@ -11,7 +11,10 @@ import {
   BarChart2,
   FileText,
   Settings,
-  Megaphone,
+  Bell,
+  UserRound,
+  Sun,
+  Moon,
   Flame,
   Scale,
   Gamepad2,
@@ -34,6 +37,7 @@ import { AppMark, AppWordmark } from '../common/AppMark';
 import { GreekKey } from '../common/Greek';
 import { IS_STORE_APP } from '../../lib/storeApp';
 import { useWhatsNew } from '../../lib/whatsNew';
+import { useTheme } from '../../hooks/useTheme';
 
 interface SidebarProps {
   className?: string;
@@ -105,17 +109,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
   const pillLayoutId = `sidebar-active-pill-${useId()}`;
   const isStaff = session?.role === 'admin' || session?.role === 'viewer';
   const whatsNew = useWhatsNew();
+  const { theme, toggleTheme } = useTheme();
   const navItems: SidebarNavItem[] = [
     { to: '/', label: 'Home', icon: Home, preset: 'pop', end: true },
     { to: '/play', label: 'Play', icon: Gamepad2, preset: 'tilt' },
     { to: '/leaderboard', label: 'Leaderboard', icon: Trophy, preset: 'bounce' },
+    { to: '/profile', label: 'Profile', icon: UserRound, preset: 'pop' },
     { to: '/subjects', label: 'Subjects', icon: BookOpen, preset: 'tilt' },
     { to: '/flashcards', label: 'Flashcards', icon: Award, preset: 'pop' },
     { to: '/mistakes', label: 'Mistakes', icon: AlertCircle, preset: 'pulse' },
     { to: '/analytics', label: 'Analytics', icon: BarChart2, preset: 'draw' },
     { to: '/resources', label: 'Resources', icon: FileText, preset: 'tilt' },
     ...(track.id === 'cpa' ? [{ to: '/about-cpa', label: 'About CPALE', icon: Scale, preset: 'wiggle' as const }] : []),
-    { to: '/whats-new', label: 'What’s new', icon: Megaphone, preset: 'pop', dot: whatsNew.unseen },
+    { to: '/notifications', label: 'Notifications', icon: Bell, preset: 'wiggle', dot: whatsNew.unseen },
     { to: '/sources', label: 'Our sources', icon: BookMarked, preset: 'tilt' },
     ...(IS_STORE_APP ? [] : [{ to: '/plans', label: 'Plans', icon: Crown, preset: 'bounce' as const }]),
     { to: '/refer', label: 'Refer & earn Pro', icon: Gift, preset: 'wiggle' },
@@ -201,6 +207,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
             )}
           </motion.div>
         ))}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="md:hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+        >
+          {theme === 'dark' ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5" />}
+          <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+        </button>
         <button
           type="button"
           onClick={() => requestLeave(signOut, goal.questionsDone)}

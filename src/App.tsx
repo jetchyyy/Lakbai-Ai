@@ -35,6 +35,7 @@ const Resources = lazy(() => import('./pages/Resources'));
 const AboutCPA = lazy(() => import('./pages/AboutCPA'));
 const Settings = lazy(() => import('./pages/Settings'));
 const WhatsNew = lazy(() => import('./pages/WhatsNew'));
+const Profile = lazy(() => import('./pages/Profile'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const StorePlansNotice = lazy(() => import('./components/plans/StorePlansNotice'));
 const GeneralLanding = lazy(() => import('./pages/landing/GeneralLanding'));
@@ -238,7 +239,7 @@ const AppShell: React.FC = () => {
               onClick={toggleMobileMenu}
               className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
             />
-            <div className="relative flex flex-col w-64 h-full animate-slide-in pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] bg-white dark:bg-slate-900">
+            <div className="relative ml-auto flex flex-col w-64 h-full animate-slide-in-right pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] bg-white dark:bg-slate-900">
               <Sidebar streak={streak} onClose={toggleMobileMenu} />
             </div>
           </div>
@@ -246,7 +247,7 @@ const AppShell: React.FC = () => {
 
         {/* MAIN BODY WRAPPER */}
         <div className="flex-1 flex flex-col min-w-0 md:h-full md:overflow-hidden">
-          <Navbar streak={streak} />
+          <Navbar streak={streak} onMenu={toggleMobileMenu} />
           <AnnouncementBanner />
           {/* Only here, so it never interrupts a quiz or game. */}
           {!IS_STORE_APP && (pathname === '/' || pathname === '/plans') && <OfferBanner offer={offer} />}
@@ -290,7 +291,9 @@ const AppShell: React.FC = () => {
               <Route path="/resources" element={<Needs kinds={['quizzes', 'flashcards', 'glossary', 'lightning']}><Resources /></Needs>} />
               <Route path="/about-cpa" element={<AboutCPA />} />
               <Route path="/settings" element={<Settings />} />
-              <Route path="/whats-new" element={<WhatsNew />} />
+              <Route path="/notifications" element={<WhatsNew />} />
+              <Route path="/whats-new" element={<Navigate to="/notifications" replace />} />
+              <Route path="/profile" element={<Profile />} />
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/refer" element={<Refer />} />
               <Route path="/plans" element={IS_STORE_APP ? <StorePlansNotice /> : <Plans />} />
@@ -298,7 +301,7 @@ const AppShell: React.FC = () => {
             </Routes>
             </Suspense>
           </main>
-          <BottomNav onMore={toggleMobileMenu} moreOpen={isMobileMenuOpen} />
+          <BottomNav />
           {!IS_STORE_APP && <InstallAppPrompt />}
           <NotificationPrompt />
           <ReferralRewardToast />
