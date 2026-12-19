@@ -1,22 +1,30 @@
-import type { BoardData } from '../../lib/mockBoards';
+import type { Situation } from '../../types';
+import { BOARD_PAPERS, type BoardPaper } from '../../lib/mockBoards';
 
 /**
- * Mock board files (board-01.json …), each loaded on demand in its own chunk.
- * A board is listed as available only once its file exists (scripts/build-mock-board.py writes it).
+ * Mock board papers (board-01/np1.json …), each loaded on demand in its own chunk, so taking or
+ * reviewing a paper downloads only that paper (about 120 KB, 35 KB compressed).
+ * A board is listed as available once all five of its paper files exist
+ * (scripts/build-mock-board.py writes them).
  */
-const files = import.meta.glob<{ default: BoardData }>('./board-*.json');
+const files = import.meta.glob<{ default: Situation[] }>('./board-*/np*.json');
 
-const numberOf = (path: string): number => Number(path.match(/board-(\d+)\.json$/)?.[1] ?? 0);
+const keyOf = (board: number, paper: BoardPaper) => `./board-${String(board).padStart(2, '0')}/${paper.toLowerCase()}.json`;
 
-/** Board numbers that have content, in order. */
-export const AVAILABLE_BOARDS: readonly number[] = Object.keys(files).map(numberOf).filter(Boolean).sort((a, b) => a - b);
+/** Board numbers that have all five papers, in order. */
+export const AVAILABLE_BOARDS: readonly number[] = [
+  ...new Set(Object.keys(files).map((p) => Number(p.match(/board-(\d+)\//)?.[1] ?? 0))),
+]
+  .filter((b) => b > 0 && BOARD_PAPERS.every((paper) => keyOf(b, paper) in files))
+  .sort((a, b) => a - b);
 
-const cache = new Map<number, Promise<BoardData>>();
+const cache = new Map<string, Promise<Situation[]>>();
 
-/** Loads one board's questions. */
-export function loadBoard(board: number): Promise<BoardData> {
-  const path = Object.keys(files).find((p) => numberOf(p) === board);
-  if (!path) return Promise.reject(new Error(`Mock board ${board} is not available`));
-  if (!cache.has(board)) cache.set(board, files[path]().then((m) => m.default));
-  return cache.get(board)!;
+/** Loads one paper of one board: its 20 situations. */
+export function loadPaper(board: number, paper: BoardPaper): Promise<Situation[]> {
+  const key = keyOf(board, paper);
+  const load = files[key];
+  if (!load) return Promise.reject(new Error(`Mock board ${board} ${paper} is not available`));
+  if (!cache.has(key)) cache.set(key, load().then((m) => m.default));
+  return cache.get(key)!;
 }

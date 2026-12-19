@@ -13,7 +13,7 @@ import { useTrack } from '../lib/tracks';
 import { OPTION_LETTERS, isCorrectAnswer } from '../lib/sata';
 import { recordStudyActivity } from '../lib/activity';
 import { recordEvents } from '../game/store';
-import { AVAILABLE_BOARDS, loadBoard } from '../data/mockBoards';
+import { AVAILABLE_BOARDS, loadPaper } from '../data/mockBoards';
 import {
   BOARD_COUNT,
   BOARD_DAYS,
@@ -30,12 +30,11 @@ import {
   nleResult,
   paperDone,
   secondsLeft,
-  type BoardData,
   type BoardPaper,
   type BoardsProgress,
   type PaperProgress,
 } from '../lib/mockBoards';
-import type { Question } from '../types';
+import type { Question, Situation } from '../types';
 
 type Item = Question & { situation: string; situationNo: number };
 
@@ -140,20 +139,21 @@ const BoardList: React.FC = () => {
   );
 };
 
-/** Checks the board can be opened, loads it, then shows the overview or a paper. */
+/** Checks the board can be opened, then shows the overview, or loads one paper and shows it. */
 const BoardGate: React.FC<{ board: number; paper?: BoardPaper }> = ({ board, paper }) => {
   const isPro = useIsPro();
   const [progress] = useBoardsProgress();
-  const [data, setData] = useState<BoardData | null>(null);
+  const [data, setData] = useState<Situation[] | null>(null);
   const [error, setError] = useState(false);
   const lock = boardLock(progress, board, { isPro, available: AVAILABLE_BOARDS });
 
   useEffect(() => {
-    if (lock !== null) return;
+    if (lock !== null || !paper) return;
     let live = true;
-    loadBoard(board).then((d) => live && setData(d)).catch(() => live && setError(true));
+    setData(null);
+    loadPaper(board, paper).then((d) => live && setData(d)).catch(() => live && setError(true));
     return () => { live = false; };
-  }, [board, lock]);
+  }, [board, paper, lock]);
 
   if (lock === 'pro') {
     return (
@@ -175,16 +175,16 @@ const BoardGate: React.FC<{ board: number; paper?: BoardPaper }> = ({ board, pap
       </PageWrapper>
     );
   }
+  if (!paper) return <BoardOverview board={board} />;
   if (!data) {
     return (
       <PageWrapper>
         <div className="flex items-center justify-center min-h-[400px]">
-          <p className="text-sm text-slate-400 font-bold animate-pulse">Loading Board {board}...</p>
+          <p className="text-sm text-slate-400 font-bold animate-pulse">Loading Board {board} {paper}...</p>
         </div>
       </PageWrapper>
     );
   }
-  if (!paper) return <BoardOverview board={board} />;
   const p = progress[board]?.[paper];
   if (paperDone(p)) return <PaperReview board={board} paper={paper} data={data} />;
   // Papers go in order, like the real exam.
@@ -287,14 +287,14 @@ const BoardOverview: React.FC<{ board: number }> = ({ board }) => {
   );
 };
 
-function itemsOf(data: BoardData, paper: BoardPaper): Item[] {
-  return data.papers[paper].flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
+function itemsOf(data: Situation[]): Item[] {
+  return data.flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
 }
 
-const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: BoardData }> = ({ board, paper, data }) => {
+const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation[] }> = ({ board, paper, data }) => {
   const navigate = useNavigate();
   const [progress, setProgress] = useBoardsProgress();
-  const items = useMemo(() => itemsOf(data, paper), [data, paper]);
+  const items = useMemo(() => itemsOf(data), [data]);
   const p = progress[board]?.[paper];
   const [idx, setIdx] = useState(0);
   const [confirming, setConfirming] = useState(false);
@@ -476,10 +476,10 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: BoardData
 };
 
 /** After a paper: every item with your answer, the key and the explanation. */
-const PaperReview: React.FC<{ board: number; paper: BoardPaper; data: BoardData }> = ({ board, paper, data }) => {
+const PaperReview: React.FC<{ board: number; paper: BoardPaper; data: Situation[] }> = ({ board, paper, data }) => {
   const [progress] = useBoardsProgress();
   const p = progress[board]?.[paper]!;
-  const items = useMemo(() => itemsOf(data, paper), [data, paper]);
+  const items = useMemo(() => itemsOf(data), [data]);
   const [wrongOnly, setWrongOnly] = useState(false);
   const shown = items.map((q, i) => ({ q, i, correct: isCorrectAnswer(q, p.answers[i]) })).filter((x) => !wrongOnly || !x.correct);
   const percent = Math.round(((p.score ?? 0) / (p.total || items.length)) * 1000) / 10;

@@ -4,8 +4,8 @@
 Usage: python3 scripts/build-mock-board.py 1 [--hard 0.30]
 
 Reads src/data/mockBoards/parts/b01-np1-a.json, b01-np1-b.json, ... (two slices per paper, NP1–NP5),
-checks each with scripts/validate-board-slice.py, then writes src/data/mockBoards/board-01.json:
-  { "board": 1, "papers": { "NP1": [20 situations], ... } }
+checks each with scripts/validate-board-slice.py, then writes one file per paper, src/data/mockBoards/board-01/np1.json … np5.json
+(each a list of 20 situations), so the app downloads only the paper being taken.
 Ids get the board number (np1-s01 -> np1-b01-s01, np1-s01-1 -> np1-b01-s01-1) so board items
 never mix with the practice bank. Mirrors boardItemId() in src/lib/mockBoards.ts.
 """
@@ -44,7 +44,9 @@ for p in ('NP1', 'NP2', 'NP3', 'NP4', 'NP5'):
     papers[p] = sits
 if failed:
     sys.exit(1)
-out = ROOT / f'src/data/mockBoards/board-{board:02d}.json'
-out.write_text(json.dumps({'board': board, 'papers': papers}, ensure_ascii=False, indent=1) + '\n')
+out = ROOT / f'src/data/mockBoards/board-{board:02d}'
+out.mkdir(exist_ok=True)
+for p, sits in papers.items():
+    (out / f'{p.lower()}.json').write_text(json.dumps(sits, ensure_ascii=False, indent=1) + '\n')
 items = sum(len(x['questions']) for s in papers.values() for x in s)
-print(f'wrote {out.relative_to(ROOT)}: {items} items')
+print(f'wrote {out.relative_to(ROOT)}/np1-np5.json: {items} items')

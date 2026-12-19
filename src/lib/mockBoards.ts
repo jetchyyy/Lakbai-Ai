@@ -18,11 +18,8 @@ export const PASS_MINIMUM = 60;
 /** Share of hard items per board: boards 1–5, 6–10, 11–15. */
 export const boardTier = (board: number): 1 | 2 | 3 => (board <= 5 ? 1 : board <= 10 ? 2 : 3);
 
-/** One board's content: 20 situations per paper. */
-export interface BoardData {
-  board: number;
-  papers: Record<BoardPaper, Situation[]>;
-}
+/** One board's content: 20 situations per paper (each paper is its own file). */
+export type BoardData = Record<BoardPaper, Situation[]>;
 
 export interface PaperProgress {
   /** Answer per item index (0–99). */
