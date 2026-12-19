@@ -7,6 +7,7 @@ import { AnswerOption } from '../quiz/AnswerOption';
 import { Card } from '../common/Card';
 import { CATEGORY_LABELS } from '../../lib/questionCategory';
 import { shuffleArray } from '../../lib/utils';
+import { QuestionStem } from '../quiz/QuestionStem';
 
 interface GameQuestionProps {
   question: Question;
@@ -78,9 +79,10 @@ export const GameQuestion: React.FC<GameQuestionProps> = ({
           </span>
           <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{question.topic}</span>
         </div>
-        <p className="font-semibold text-base md:text-lg leading-relaxed whitespace-pre-line text-slate-900 dark:text-slate-50 mb-5">
-          {question.question}
-        </p>
+        <QuestionStem
+          text={question.question}
+          className="font-semibold text-base md:text-lg leading-relaxed text-slate-900 dark:text-slate-50 mb-5"
+        />
         {hintSlot && <div className="-mt-1 mb-4">{hintSlot}</div>}
         <div className="grid gap-3">
           {shuffled.options.map((opt, idx) => (

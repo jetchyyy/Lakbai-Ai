@@ -20,6 +20,7 @@ import subjectsData from '../data/subjects.json';
 import { getPool } from '../data/questionBank';
 import { situationsOf } from '../data/content';
 import { useTrack } from '../lib/tracks';
+import { QuestionStem } from '../components/quiz/QuestionStem';
 
 export const MockExam: React.FC = () => {
   const { isPro, canTakeMock, mockLimit } = useFreeLimits();
@@ -267,9 +268,10 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
               </div>
 
               {/* Question stem */}
-              <p className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line mb-6">
-                {currentQuestion.question}
-              </p>
+              <QuestionStem
+                text={currentQuestion.question}
+                className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed mb-6"
+              />
 
               {isSata(currentQuestion) && (
                 <p className="-mt-3 mb-4 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Select all that apply</p>

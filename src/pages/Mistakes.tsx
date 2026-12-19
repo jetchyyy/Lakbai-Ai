@@ -14,6 +14,7 @@ import { useSubjectsLoaded } from '../data/content';
 import { findQuestion, subjectOf } from '../data/questionBank';
 import { OPTION_LETTERS, correctIndexes, isCorrectAnswer, isPicked, isSata, toggleOption } from '../lib/sata';
 import { useTrack } from '../lib/tracks';
+import { QuestionStem } from '../components/quiz/QuestionStem';
 
 
 export const Mistakes: React.FC = () => {
@@ -164,9 +165,10 @@ export const Mistakes: React.FC = () => {
                 )}
 
                 {/* Question */}
-                <p className="font-sans font-bold text-sm text-slate-800 dark:text-slate-100 leading-relaxed mb-4">
-                  {q.question}
-                </p>
+                <QuestionStem
+                  text={q.question}
+                  className="font-sans font-bold text-sm text-slate-800 dark:text-slate-100 leading-relaxed mb-4"
+                />
 
                 {sata && (
                   <p className="-mt-2 mb-3 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Select all that apply</p>

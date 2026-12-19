@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, ChevronDown, ListChecks, XCircle } from 'lucide-react';
 import { filterReview, reviewCounts, type ReviewFilter, type ReviewItem } from '../../game/review';
+import { QuestionStem } from '../quiz/QuestionStem';
 
 interface GameReviewProps {
   items: ReviewItem[];
@@ -88,7 +89,7 @@ export const GameReview: React.FC<GameReviewProps> = ({ items, title = 'Review y
                     {item.correct ? 'Right' : 'Wrong'}
                     {item.tag && <span className="font-medium normal-case tracking-normal text-slate-500 dark:text-slate-400">· {item.tag}</span>}
                   </p>
-                  <p className="mt-1.5 text-sm font-medium text-slate-900 dark:text-slate-50 whitespace-pre-line">{item.prompt}</p>
+                  <QuestionStem text={item.prompt} className="mt-1.5 text-sm font-medium text-slate-900 dark:text-slate-50" />
                   {(item.yourAnswer || item.correctAnswer) && (
                     <dl className="mt-2 grid gap-1 text-sm">
                       {item.yourAnswer && (

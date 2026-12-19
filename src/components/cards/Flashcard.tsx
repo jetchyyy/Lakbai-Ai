@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Bookmark, RotateCw, Check, X } from 'lucide-react';
 import { Flashcard as FlashcardType } from '../../types';
 import { Card } from '../common/Card';
+import { QuestionStem } from '../quiz/QuestionStem';
 
 interface FlashcardProps {
   card: FlashcardType;
@@ -63,9 +64,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
           {/* Question Text */}
           <div className="flex-1 flex flex-col justify-center items-center text-center px-2">
-            <p className="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug">
-              {card.question}
-            </p>
+            <QuestionStem text={card.question} className="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug" />
           </div>
 
           {/* Footer Instruction */}

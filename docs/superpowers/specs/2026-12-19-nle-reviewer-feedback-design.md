@@ -23,7 +23,9 @@ Date: 2026-12-19. Source: a licensed nurse's review of the Nursing track, PRC Re
   - NP3: WHO checklist sign-out, gas-exchange disorders, STDs, breast/liver cancer, AML, staffing/medication-error QI
   - NP4: dementia, head injury, eye trauma, conjunctivitis, Ménière's, otosclerosis, acromegaly
   - NP5: Piaget/Beck, NANDA, MI/HF/cardiomyopathy, pulmonary hypertension, foreign-body airway, head injury
-- Styles: 0 Select All That Apply items in the NP bank, 1–2 "further teaching" items and 0–4
+- Styles: Select All That Apply items exist (~180, written inline as "1) … 2) …" with combo answers such as "1, 2 & 4 only"), but
+  the stem used to be shown as one long sentence. Fixed 2026-12-19: `QuestionStem` shows the statements as a numbered list.
+  There are 1–2 "further teaching" items and 0–4
   "early sign" items per paper. Most situation items are medium; only 15–30% are hard.
 - Size: ~160 practice questions + ~35 situations per paper (~1,650 items in total).
 

@@ -8,6 +8,7 @@ import { Card } from '../common/Card';
 import { CATEGORY_LABELS } from '../../lib/questionCategory';
 import { AskOdy } from './AskOdy';
 import { OPTION_LETTERS, isPicked, isSata, correctIndexes } from '../../lib/sata';
+import { QuestionStem } from './QuestionStem';
 
 interface QuestionCardProps {
   question: Question;
@@ -73,9 +74,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
 
         {/* Question Text */}
-        <p className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line mb-6">
-          {question.question}
-        </p>
+        <QuestionStem
+          text={question.question}
+          className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed mb-6"
+        />
 
         {sata && (
           <p className="-mt-3 mb-4 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
