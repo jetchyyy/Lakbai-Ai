@@ -12,6 +12,7 @@ answer-length check (scripts/check-choice-bias.py), then the mock-board rules:
   - no item tests the same thing as an item in another slice of the same board (word overlap of
     stem + answer above 0.30, same parts folder, same bNN prefix)
   - no item near-copies an item of an EARLIER board (overlap above 0.40), so boards don't repeat
+  - with --easy-max, at most that many easy items
   - with --hard-max, at most that share of hard items (keeps the 30% / 45% / 60% ramp across boards)
 """
 import json, re, subprocess, sys
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 code, path = sys.argv[1].upper(), Path(sys.argv[2])
 hard_min = float(sys.argv[sys.argv.index('--hard') + 1]) if '--hard' in sys.argv else 0.30
 hard_max = float(sys.argv[sys.argv.index('--hard-max') + 1]) if '--hard-max' in sys.argv else 1.0
+easy_max = int(sys.argv[sys.argv.index('--easy-max') + 1]) if '--easy-max' in sys.argv else 50
 low = code.lower()
 errors = []
 
@@ -43,6 +45,8 @@ scale = n / 50
 
 hard = sum(q.get('difficulty') == 'hard' for q in qs) / n
 need(hard >= hard_min - 1e-9, f'only {hard:.0%} hard items (need {hard_min:.0%}+)')
+easy = sum(q.get('difficulty') == 'easy' for q in qs)
+need(easy <= easy_max, f'{easy} easy items (at most {easy_max}); make some harder')
 need(hard <= hard_max + 1e-9, f'{hard:.0%} hard items (at most {hard_max:.0%} for this board; relabel or simplify some)')
 combo = sum(bool(re.search(r'(^|\s)1\)', stem(q)) and re.search(r'(^|\s)3\)', stem(q))) for q in qs)
 need(combo >= 5 * scale, f'{combo} combination SATA items (need {5 * scale:.0f}+)')

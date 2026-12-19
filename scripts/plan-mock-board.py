@@ -16,6 +16,7 @@ TOPICS = json.loads((ROOT / 'docs/research/nle/topics.json').read_text())
 SUBS = json.loads((ROOT / 'docs/research/nle/mock-board-subtopics.json').read_text())
 tier = 1 if board <= 5 else 2 if board <= 10 else 3
 HARD = {1: (0.30, 0.45), 2: (0.45, 0.60), 3: (0.60, 1.0)}[tier]
+EASY = {1: 5, 2: 5, 3: 2}[tier]
 
 # Situations per topic (in topics.json order) for slice a and slice b: 10 each, 20 per paper.
 PLAN = {
@@ -42,12 +43,12 @@ for paper, (a, b) in PLAN.items():
         first, last = (1, 10) if slice_ == 'a' else (11, 20)
         low = paper.lower()
         file = f'src/data/mockBoards/parts/b{board:02d}-{low}-{slice_}.json'
-        check = f'python3 scripts/validate-board-slice.py {paper} {file} --hard {HARD[0]:.2f} --hard-max {HARD[1]:.2f}'
+        check = f'python3 scripts/validate-board-slice.py {paper} {file} --hard {HARD[0]:.2f} --hard-max {HARD[1]:.2f} --easy-max {EASY}'
         tasks[f'{paper}-{slice_}'] = f"""You are writing NLE mock-board content in the repo at the current working directory (Lakbai AI reviewer app).
 
 Task: write mock board {board}, paper {paper}, slice {slice_}: 10 situations x 5 items = 50 items.
 Output file: {file}  (situation ids {low}-s{first:02d} to {low}-s{last:02d})
-Difficulty tier {tier} of 3: between {HARD[0]:.0%} and {HARD[1]:.0%} of items "hard" ({round(HARD[0] * 50)}{'' if HARD[1] >= 1 else f'-{round(HARD[1] * 50)}'} of 50). Later boards must be harder than earlier ones, so make hard items genuinely demanding.
+Difficulty tier {tier} of 3: between {HARD[0]:.0%} and {HARD[1]:.0%} of items "hard" ({round(HARD[0] * 50)}{'' if HARD[1] >= 1 else f'-{round(HARD[1] * 50)}'} of 50), at most {EASY} easy. Later boards must be harder than earlier ones, so make hard items genuinely demanding.
 
 Follow docs/research/nle/mock-board-brief.md exactly; read it first, then the files it lists for {paper}.
 

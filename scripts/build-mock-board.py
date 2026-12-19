@@ -18,6 +18,8 @@ tier = 1 if board <= 5 else 2 if board <= 10 else 3
 hard = sys.argv[sys.argv.index('--hard') + 1] if '--hard' in sys.argv else {1: '0.30', 2: '0.45', 3: '0.60'}[tier]
 # Board 1 predates the cap (its writers labeled 44-56% hard).
 hard_max = '1.0' if board == 1 else {1: '0.45', 2: '0.60', 3: '1.0'}[tier]
+# Boards 1-2 predate the easy cap.
+easy_max = '50' if board <= 2 else {1: '5', 2: '5', 3: '2'}[tier]
 tag = f'b{board:02d}'
 parts = ROOT / 'src/data/mockBoards/parts'
 
@@ -33,7 +35,7 @@ for p in ('NP1', 'NP2', 'NP3', 'NP4', 'NP5'):
         f = parts / f'{tag}-{p.lower()}-{s}.json'
         if not f.exists():
             print(f'missing {f.name}'); failed = True; continue
-        r = subprocess.run(['python3', 'scripts/validate-board-slice.py', p, str(f), '--hard', hard, '--hard-max', hard_max], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run(['python3', 'scripts/validate-board-slice.py', p, str(f), '--hard', hard, '--hard-max', hard_max, '--easy-max', easy_max], cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0:
             print(f'{f.name} fails its checks:\n{r.stdout}'); failed = True
         sits += json.loads(f.read_text())
