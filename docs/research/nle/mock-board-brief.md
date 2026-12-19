@@ -24,7 +24,7 @@ Write a JSON array of 10 situations to the file named in your task. Same shape a
 - `reference`: the Philippine source (DOH program/AO, RA number, PRC/BON resolution, WHO guideline, standard textbook).
 
 ## Rules for every slice (the checker enforces these)
-1. **Difficulty:** at least the hard share named in your task (Board 1: **30% = 15+ of 50 hard**). No more than 5 easy items.
+1. **Difficulty:** the hard share named in your task (boards 1–5: 30–45%, boards 6–10: 45–60%, boards 11–15: 60%+). No more than 5 easy items (boards 11–15: no more than 2).
    A *hard* item makes the examinee reason, not recall: all four options are plausible actions, the key is the
    best/first one, it needs two facts combined, or it hinges on one detail in the case (age, time since surgery, a lab value).
 2. **Bloom:** each situation has 3+ items at applying or higher and at most 1 remembering item.
@@ -40,7 +40,8 @@ Write a JSON array of 10 situations to the file named in your task. Same shape a
    - **2+ "requires immediate intervention"** items ("Which finding requires immediate intervention?").
    - **2+ "need for further teaching"** items ("Which statement indicates a need for further teaching?").
 4. **Topics:** use exactly the topics listed in your task, the number of situations given for each.
-   Cover the **thin sub-topics** listed in your task — the practice bank barely tests them.
+   Build each situation around the **focus sub-topics** your task gives it (Board 1 used a list of thin sub-topics instead).
+   Other writers are covering the other sub-topics at the same time, so stay on yours.
 5. **Philippine context:** Filipino names and settings (RHU, BHS, barangay, DOH programs, PhilHealth), current DOH/PRC rules.
    Avoid anything on the "do not test / unsure" list in `<paper>.md`. If you are unsure of a fact, don't test it.
 6. **Original writing:** do not copy or lightly reword any item from the practice bank or any review-center material.
@@ -56,10 +57,10 @@ Write a JSON array of 10 situations to the file named in your task. Same shape a
 
 ## Check before you finish
 ```
-python3 scripts/validate-board-slice.py <PAPER> <your file> --hard 0.30
+python3 scripts/validate-board-slice.py <PAPER> <your file> --hard <min> --hard-max <max>   (exact command in your task)
 ```
 It must print `OK`. Fix every problem it lists and run it again. Then commit only your file:
-`git add <your file> && git commit -m "content(nle): mock board 1 <paper> slice <a|b>"`.
+`git add <your file> <your notes> && git commit -m "content(nle): mock board <N> <paper> slice <a|b>"`.
 
-Also write `docs/research/nle/mock-boards/b01-<paper>-<slice>-notes.md`: a short table of any item whose fact you are less than sure of
+Also write `docs/research/nle/mock-boards/b<NN>-<paper>-<slice>-notes.md`: a short table of any item whose fact you are less than sure of
 (id, claim, source). Commit it with your slice.
