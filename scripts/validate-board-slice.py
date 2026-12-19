@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Check one mock-board slice (10 NLE situations x 5 items) before it is merged into a board.
+
+Usage: python3 scripts/validate-board-slice.py NP1 src/data/mockBoards/parts/b01-np1-a.json [--hard 0.30]
+
+Runs the normal situation checks (scripts/validate-cert-content.py NP1 situations <slice>) and the
+answer-length check (scripts/check-choice-bias.py), then the mock-board rules:
+  - at least --hard share of items are "hard" (board tier: 0.30 / 0.45 / 0.60)
+  - per 50 items: 5+ combination SATA items ("1) ... 2) ... 3) ..."), 5+ prioritization items,
+    2+ "early sign" items, 2+ "immediate intervention/action" items, 2+ "further teaching" items
+  - no stem or situation text repeats the practice bank (8-word overlap with any bank item)
+"""
+import json, re, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+code, path = sys.argv[1].upper(), Path(sys.argv[2])
+hard_min = float(sys.argv[sys.argv.index('--hard') + 1]) if '--hard' in sys.argv else 0.30
+low = code.lower()
+errors = []
+
+def need(cond, msg):
+    if not cond:
+        errors.append(msg)
+
+for cmd in (['python3', 'scripts/validate-cert-content.py', code, 'situations', str(path)],
+            ['python3', 'scripts/check-choice-bias.py', code, '--situations', '--file', str(path)]):
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    print(r.stdout.strip())
+    need(r.returncode == 0, f'{cmd[1]} failed')
+
+sits = json.loads(path.read_text())
+qs = [q for s in sits for q in s['questions']]
+n = max(len(qs), 1)
+stem = lambda q: q['question']
+count = lambda rx: sum(bool(re.search(rx, stem(q), re.I)) for q in qs)
+scale = n / 50
+
+hard = sum(q.get('difficulty') == 'hard' for q in qs) / n
+need(hard >= hard_min - 1e-9, f'only {hard:.0%} hard items (need {hard_min:.0%}+)')
+combo = sum(bool(re.search(r'(^|\s)1\)', stem(q)) and re.search(r'(^|\s)3\)', stem(q))) for q in qs)
+need(combo >= 5 * scale, f'{combo} combination SATA items (need {5 * scale:.0f}+)')
+prio = count(r'priority|first|initial|most important|highest|best')
+need(prio >= 5 * scale, f'{prio} prioritization items (need {5 * scale:.0f}+)')
+for label, rx in (('early sign', r'\bearl(y|iest)\b.*\b(sign|indicat|manifest|symptom|finding)'),
+                  ('immediate intervention', r'immediate (intervention|action|attention|follow-up|report)|requires? immediate|most urgent'),
+                  ('further teaching', r'further (teaching|instruction|education)|additional (teaching|instruction)|needs? (more|re-?)teach|teaching (has|was) (not )?(been )?(effective|successful)|misunderst')):
+    c = count(rx)
+    need(c >= 2 * scale, f'{c} "{label}" items (need {2 * scale:.0f}+)')
+
+def grams(t, k=8):
+    w = re.findall(r"[a-z0-9']+", t.lower())
+    return {' '.join(w[i:i + k]) for i in range(len(w) - k + 1)}
+
+bank = set()
+for f in (ROOT / f'src/data/situations/{low}.json', ROOT / f'src/data/quizzes/{low}.json'):
+    data = json.loads(f.read_text())
+    for x in data:
+        bank |= grams(x.get('text', '')) if 'text' in x else set()
+        for q in x.get('questions', [x]):
+            bank |= grams(q['question'])
+for s in sits:
+    need(not (grams(s['text']) & bank), f"{s['id']}: situation text repeats the practice bank")
+    for q in s['questions']:
+        need(not (grams(q['question']) & bank), f"{q['id']}: stem repeats the practice bank")
+
+print(f'board slice: {len(sits)} situations, {len(qs)} items, {hard:.0%} hard, combo {combo}, prio {prio}')
+if errors:
+    print(f'{len(errors)} problem(s):')
+    for e in errors:
+        print(' -', e)
+    sys.exit(1)
+print('OK')
