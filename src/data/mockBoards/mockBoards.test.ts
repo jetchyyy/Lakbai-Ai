@@ -1,22 +1,17 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BOARD_PAPERS, boardItemId, type BoardData } from '../../lib/mockBoards';
 
-const dir = __dirname;
-const boards = readdirSync(dir).filter((f) => /^board-\d+\.json$/.test(f));
+const boardFiles = import.meta.glob<{ default: BoardData }>('./board-*.json', { eager: true });
+const bankFiles = import.meta.glob<{ default: { id: string; questions?: { id: string }[] }[] }>(
+  ['../quizzes/np*.json', '../situations/np*.json'],
+  { eager: true },
+);
 const bankIds = new Set<string>();
-for (const paper of BOARD_PAPERS) {
-  const low = paper.toLowerCase();
-  for (const kind of ['quizzes', 'situations']) {
-    const data = JSON.parse(readFileSync(join(dir, '..', kind, `${low}.json`), 'utf8'));
-    for (const x of data) for (const q of x.questions ?? [x]) bankIds.add(q.id);
-  }
-}
+for (const m of Object.values(bankFiles)) for (const x of m.default) for (const q of x.questions ?? [x]) bankIds.add(q.id);
+const boards: [string, BoardData][] = Object.entries(boardFiles).map(([path, m]) => [path, m.default]);
 
-describe.each(boards)('%s', (file) => {
-  const board: BoardData = JSON.parse(readFileSync(join(dir, file), 'utf8'));
-  const n = Number(file.match(/\d+/)![0]);
+describe.each(boards)('%s', (file, board) => {
+  const n = Number(file.match(/board-(\d+)/)![1]);
 
   it('has five papers of 20 situations x 5 items', () => {
     expect(board.board).toBe(n);
