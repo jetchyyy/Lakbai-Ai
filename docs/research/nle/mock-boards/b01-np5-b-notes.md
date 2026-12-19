@@ -6,11 +6,12 @@ All 50 items (`np5-s11-1` to `np5-s20-5`) passed `scripts/validate-board-slice.p
 
 | Id | Claim | Source |
 |---|---|---|
-| `np5-s11-1` | RA 11036 Secs. 2, 5 & 15 guarantee least-restrictive care, primary care integration, and protection from stigma/discrimination | RA 11036 (Philippine Mental Health Act of 2018) |
-| `np5-s13-2` | Refeeding syndrome marked by severe hypophosphatemia (1.6 mg/dL) with muscle weakness in early nutritional rehabilitation | Townsend & Morgan, *Psychiatric Mental Health Nursing* |
-| `np5-s13-4` | RA 9262 (Anti-VAWC Act) supports private interviewing, forensic documentation, and BPO/TPO referral (couples mediation contraindicated) | RA 9262; DOH WCPU Protocol |
+| `np5-s11-1` | RA 11036 Secs. 9 & 13 establish presumption of legal capacity, substitute consent by a designated representative only during temporary incapacity, and psychiatric advance directives | RA 11036 (Philippine Mental Health Act of 2018) |
+| `np5-s12-1`, `np5-s12-5` | Acute methamphetamine (shabu) intoxication presents with hypertensive urgency/tachycardia/chest tightness; early opioid withdrawal manifests with lacrimation, rhinorrhea, yawning, and restlessness (COWS) | Videbeck, *Psychiatric-Mental Health Nursing*; COWS |
+| `np5-s13-2` | Severe bradycardia (<40 bpm), hypotension (78/48 mmHg), and syncope in anorexia nervosa require immediate medical stabilization | APA Eating Disorders Guideline; Townsend & Morgan |
 | `np5-s16-1` | Continuous IV epoprostenol has an ultra-short half-life (<6 min); occlusion requires immediate restoration via patent access without bolusing to prevent rebound PAH/RV collapse | ESC/ERS Pulmonary Hypertension Guidelines; Urden, *Critical Care Nursing* |
-| `np5-s17-1` | Hold IV insulin in DKA and replace K+ first when serum K+ < 3.3 mEq/L | ADA Hyperglycemic Crises Consensus Guidelines |
-| `np5-s18-2`, `np5-s18-4` | Surviving Sepsis Hour-1 Bundle: blood cultures before antibiotics, lactate, 30 mL/kg crystalloid (1,800 mL for 60 kg), norepinephrine first-line for MAP >= 65 mmHg | Surviving Sepsis Campaign Guidelines |
-| `np5-s19-4` | Hang D10W at same rate if central-line TPN runs dry to prevent rebound hypoglycemia | Brunner & Suddarth's *Textbook of Medical-Surgical Nursing* |
-| `np5-s20-4` | Uncapped ABG sample left 30 min at room temperature invalidates PaO2, PaCO2, and pH | Brunner & Suddarth's; Urden, *Critical Care Nursing* |
+| `np5-s16-4` | Beck's triad (hypotension, JVD, muffled heart sounds) indicates cardiac tamponade requiring emergent pericardiocentesis and cautious fluid bolus | Urden, *Critical Care Nursing* |
+| `np5-s17-1`, `np5-s17-5` | Acute pancreatitis priority is strict NPO, IV crystalloid hydration, and IV analgesia; early hepatic encephalopathy presents with sleep-wake reversal, mild confusion, and asterixis | ACG Acute Pancreatitis Guidelines; AASLD Hepatic Encephalopathy Guidelines |
+| `np5-s18-2`, `np5-s18-4` | Abdominal compartment syndrome (bladder pressure >20 mmHg with organ dysfunction) requires emergent surgical decompression; norepinephrine is first-line for septic shock MAP >= 65 mmHg | WSACS Consensus Guidelines; Surviving Sepsis Campaign Guidelines |
+| `np5-s19-4` | Suspected central-line TPN CLABSI (fever, rigors, purulent exit-site drainage) requires stopping infusion through that catheter, notifying the provider, and obtaining blood cultures | ASPEN Parenteral Nutrition Safety Guidelines; CDC CLABSI Prevention |
+| `np5-s20-4`, `np5-s20-5` | Uncapped ABG sample left 30 min at room temperature invalidates PaO2, PaCO2, and pH; dialysis disequilibrium syndrome presents with headache, vomiting, restlessness, and disorientation requiring slowing/stopping dialysis | Brunner & Suddarth's; Urden, *Critical Care Nursing* |
