@@ -48,6 +48,12 @@ Write a JSON array of 10 situations to the file named in your task. Same shape a
 7. No answer giveaways: the key must not be the longest option more than about 25% of the time; options are similar in length and grammar.
    No "all of the above" / "none of the above".
 
+## Lessons from Board 1 (for whoever plans the next board)
+- Slices a and b of a paper are written at the same time, so each writer must get **its own sub-topics**
+  (for example a: DKA/HHS, b: hypoglycemia/foot care). Board 1's b slices repeated about 45 items of the a slices and had to be redone.
+- Writers also label more items "hard" than asked (Board 1 came out 44–56% hard vs 30%). Later boards must stay above the earlier ones.
+- The checker now fails any item that overlaps an item in another slice of the same board.
+
 ## Check before you finish
 ```
 python3 scripts/validate-board-slice.py <PAPER> <your file> --hard 0.30
