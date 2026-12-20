@@ -11,7 +11,8 @@ answer-length check (scripts/check-choice-bias.py), then the mock-board rules:
   - no stem or situation text repeats the practice bank (8-word overlap with any bank item)
   - no item tests the same thing as an item in another slice of the same board (word overlap of
     stem + answer above 0.30, same parts folder, same bNN prefix)
-  - no item near-copies an item of an EARLIER board (overlap above 0.40), so boards don't repeat
+  - no item near-copies an item of an EARLIER board (overlap above 0.40, or 58%+ of the shorter
+    item's words shared), so boards don't repeat
   - with --easy-max, at most that many easy items
   - with --hard-max, at most that share of hard items (keeps the 30% / 45% / 60% ramp across boards)
 """
@@ -81,8 +82,12 @@ def words(t):
     return {x for x in re.findall(r"[a-z0-9]+", t.lower()) if x not in STOP and len(x) > 2}
 prefix = path.name.split('-')[0]
 this_board = int(prefix[1:])
+ECHO_SCOPE = 0.40
+# Added during board 6: boards 1-5 predate it (25 echoes there are a known follow-up), board 6 must
+# avoid the plainest echoes, and boards 7+ get the full check.
+ECHO_MAX = 9.0 if this_board <= 5 else 0.65 if this_board == 6 else 0.58
 others = [(o, 0.30) for o in sorted(path.parent.glob(f'{prefix}-*.json'))]
-others += [(o, 0.40) for o in sorted(path.parent.glob('b*-*.json')) if int(o.name.split('-')[0][1:]) < this_board]
+others += [(o, ECHO_SCOPE) for o in sorted(path.parent.glob('b*-*.json')) if int(o.name.split('-')[0][1:]) < this_board]
 for other, limit in others:
     if other.resolve() == path.resolve():
         continue
@@ -92,6 +97,11 @@ for other, limit in others:
         for oid, w in theirs:
             j = len(mine & w) / max(1, len(mine | w))
             need(j <= limit, f"{q['id']}: tests the same thing as {oid} in {other.name} (overlap {j:.2f}, max {limit:.2f})")
+            if limit == ECHO_SCOPE and min(len(mine), len(w)) >= 6:
+                # Earlier boards: also catch a shorter item that reuses most of a longer one's words
+                # (same fact asked the same way with a new name or a longer stem).
+                c = len(mine & w) / min(len(mine), len(w))
+                need(c < ECHO_MAX, f"{q['id']}: echoes {oid} in {other.name} (shared words {c:.2f}, max {ECHO_MAX:.2f}); ask a different fact or angle")
 
 print(f'board slice: {len(sits)} situations, {len(qs)} items, {hard:.0%} hard, combo {combo}, prio {prio}')
 if errors:
