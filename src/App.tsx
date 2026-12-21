@@ -110,6 +110,7 @@ export const App: React.FC = () => (
   <MotionProvider>
   <AuthProvider>
     <Router>
+      <ScrollToTop />
       <Suspense fallback={<Splash />}>
       <Routes>
         {/* The Play app skips the marketing pages (they show prices it can't sell). */}
@@ -154,6 +155,15 @@ function returnPath(current: string): string | null {
     return null;
   }
 }
+
+/** A new page opens at its top (e.g. a license card's "See what's inside" lands on that license's hero and its Start free). */
+const ScrollToTop: React.FC = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
 
 /** Signed-out visitors see the landing page first; signed-in ones wait until their progress is on the device. */
 const RequireSession: React.FC<{ children: React.ReactNode; staff?: boolean }> = ({ children, staff }) => {
