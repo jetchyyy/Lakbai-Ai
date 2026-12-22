@@ -27,6 +27,8 @@ background). Add a new angle instead.
 - PhilPEN chart inputs
 
 ## Maternal and child (NP2)
+- Calcium and iron 2 hours apart; BBT rises after ovulation; BSE timing; physiologic gynecomastia; vaccinate with mild illness
+- Parens patriae emergency surgery; acetaminophen 4-hour level and NAC; CP persistent primitive reflexes
 - Vulvar hematoma; no COCs with migraine with aura; do not massage DMPA site; shoulder pain from CO2 after laparoscopy; supine hypotension wedge
 - Bowlby despair stage; illness is not punishment (preschool); no honey before 12 months; physiologic anorexia; no benzocaine for teething
 - Recumbent length under 24 months; bruises in different healing stages; RA 7610 exact quotes and 48-hour report
@@ -47,6 +49,9 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Myasthenia: pyridostigmine 30 to 60 min before meals; cholinergic vs myasthenic crisis; levodopa competes with protein
+- Alendronate with water upright 30 min; Meniere aura of ear fullness; dawn phenomenon; hyponatremia early headache and confusion
+- Ethics: autonomy for a competent refusal; QI vs research
 - Papillary muscle rupture (new holosystolic murmur); S3 gallop as early LV failure
 - Burns: titrate LR to urine output 0.5 mL/kg/h; remobilization phase diuresis and hypokalemia
 - Intranasal desmopressin: report nasal congestion
