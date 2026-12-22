@@ -14,6 +14,7 @@ answer-length check (scripts/check-choice-bias.py), then the mock-board rules:
   - no item near-copies an item of an EARLIER board (overlap above 0.40, or 58%+ of the shorter
     item's words shared), so boards don't repeat
   - (board 8+) no combination answer key on more than 40% of the slice's combination items
+  - (board 9+) each answer letter A-D is the key for 16% to 34% of items
   - with --easy-max, at most that many easy items
   - with --hard-max, at most that share of hard items (keeps the 30% / 45% / 60% ramp across boards)
 """
@@ -58,6 +59,12 @@ if int(path.name.split('-')[0][1:]) >= 8:
     keys = Counter(q['options'][q['answer']] for q in qs if re.search(r'(^|\s)1\)', stem(q)) and re.search(r'(^|\s)3\)', stem(q)))
     top, top_n = keys.most_common(1)[0] if keys else ('', 0)
     need(top_n <= max(2, 0.4 * sum(keys.values())), f'answer key "{top}" used by {top_n} of {sum(keys.values())} combination items; run scripts/shuffle-combo-statements.py on the slice')
+if int(path.name.split('-')[0][1:]) >= 9:
+    # Added during board 9: keep each answer letter between 16% and 34% of the slice.
+    from collections import Counter
+    letters = Counter(q['answer'] for q in qs)
+    for i, L in enumerate('ABCD'):
+        need(0.16 * n - 1e-9 <= letters[i] <= 0.34 * n + 1e-9, f'{letters[i]} answers are option {L} (keep each letter between {0.16 * n:.0f} and {0.34 * n:.0f}); move some answers to other letters')
 prio = count(r'priority|first|initial|most important|highest|best')
 need(prio >= 5 * scale, f'{prio} prioritization items (need {5 * scale:.0f}+)')
 for label, rx in (('early sign', r'\bearl(y|iest)\b.*\b(sign|indicat|manifest|symptom|finding)'),
