@@ -37,6 +37,13 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Earliest aspiration sign: wet, gurgly voice after swallowing
+- Beta blockers mask hypoglycemia tachycardia (sweating remains)
+- Multiple sclerosis worsens with heat
+- Weber/Rinne pattern for cerumen (conductive) loss
+- Late entry: chart with the current time and state when the care was given
+- SBAR bedside handoff to verify lines together
+- Colchicine: stop for nausea, vomiting or diarrhea
 - Citrate in massive transfusion causes hypocalcemia
 - Hyponatremia correction no faster than 8 to 10 mEq/L in 24 hours; 0.45% NaCl shifts water into cells
 - Guillain-Barre: falling vital capacity means prepare to intubate
