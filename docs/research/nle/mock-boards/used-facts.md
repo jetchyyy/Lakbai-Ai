@@ -28,6 +28,7 @@ background). Add a new angle instead.
 - Level I / II / III water supply definitions
 - Notifiable disease categories (cholera Category I)
 - PhilPEN chart inputs
+- Board 14: Krathwohl characterization level; DMPA 4-week grace (to 17 weeks); non-palpable implant needs backup; praziquantel 60 mg/kg divided; IMCI Plan C NG ORS 20 mL/kg/h for 6 h; small BP cuff reads falsely high; aspirin-induced bronchospasm; low-dose aspirin for preeclampsia risk
 
 ## Maternal and child (NP2)
 - Late decelerations: left side, stop oxytocin; CRL dating; subinvolution; back-to-sleep; dengue warning signs; treat the STI partner
@@ -54,6 +55,7 @@ background). Add a new angle instead.
 - Caput succedaneum crosses suture lines
 - Neutropenic precautions list (no fresh flowers, no rectal temperatures, cooked food)
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
+- Board 14: implant fertility returns within weeks; compensated dengue shock 10-20 mL/kg over 1 h (child); rotavirus vaccine contraindications (SCID, intussusception); iliopsoas bleed in hemophilia; single umbilical artery; Kohlberg stage 1; corrected age for preterm growth; CRAFFT; NS1 vs IgM timing
 
 ## Medical-surgical (NP3, NP4)
 - Venturi mask; beta blockers in asthma; normalizing PaCO2 in asthma; orthostatic BP in deficit; osmotic demyelination; biphasic anaphylaxis
@@ -115,6 +117,7 @@ background). Add a new angle instead.
 - Benner: a new graduate following checklists
 - Pheochromocytoma: alpha blocker before beta blocker
 - Ear drops: pinna down and back under 3, up and back after
+- Board 14: second-victim support; intention-to-treat analysis; Kramer reality shock; perioperative DNR reconsideration; potassium citrate; CGM lag time; hydrocortisone before levothyroxine; prozone phenomenon; INO in MS; smart-pump hard limits; IVC collapsibility; MSO4 do-not-use; high-dose vitamin C and oxalate; linezolid myelosuppression; Pemberton sign; sustained head lift for reversal
 
 ## Critical care and psychiatric (NP5)
 - Screen for mania before antidepressants; nitroglycerin in RV infarct; Dressler pericarditis; MAOI crisis phentolamine; norepinephrine to MAP 65
@@ -153,3 +156,4 @@ background). Add a new angle instead.
 - Acute pulmonary edema: sit upright with legs dependent, high-flow oxygen
 - Ventilator low-pressure alarm: check circuit connections and cuff
 - BPD splitting: one consistent team plan, do not take sides
+- Board 14: Brøset score above 2 = very high risk; phenytoin nystagmus; carbamazepine autoinduction; amiodarone non-PVC tubing; Sengstaken balloon pressure; fat overload syndrome; DKA K+ 3.3-5.2 add 20-30 mEq/L; psychotherapy notes kept separate; C-SSRS
