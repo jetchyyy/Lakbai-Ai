@@ -14,14 +14,15 @@ from collections import Counter
 from pathlib import Path
 
 STMT = re.compile(r'(?:(?<=\s)|^)(\d)\)\s')
-OPT = re.compile(r'^(\d(?:, \d)*)(?: (&|and) (\d))?( only)?$')
+OPT = re.compile(r'^(\d(?:, \d)*)(,?)(?: (&|and) (\d))?( only)?$')
+LIST = re.compile(r'\((\d(?:(?:,\s*|\s*(?:,\s*)?(?:&|and|or)\s+)\d)+)\)')
 REF = re.compile(r'\b([Ss]tatements?|[Ii]tems?|[Nn]umbers?)(\s+)(\d(?:(?:,\s*|\s*(?:,\s*)?(?:&|and|or)\s+)\d)*)')
 
 
-def fmt(nums, joiner, only):
+def fmt(nums, joiner, only, comma=''):
     nums = sorted(nums)
     head = ', '.join(map(str, nums[:-1]))
-    body = f'{head} {joiner} {nums[-1]}' if len(nums) > 1 else str(nums[0])
+    body = f'{head}{comma if len(nums) > 2 else ""} {joiner} {nums[-1]}' if len(nums) > 1 else str(nums[0])
     return body + (' only' if only else '')
 
 
@@ -56,14 +57,20 @@ def shuffle(q, salt=''):
         (' ' + text[tail_at:] if tail_at < len(text) else '')
     opts = []
     for m in parsed:
-        old = [int(x) for x in m.group(1).split(', ')] + ([int(m.group(3))] if m.group(3) else [])
-        opts.append(fmt([new_of[x] for x in old], m.group(2) or '&', bool(m.group(4))))
+        old = [int(x) for x in m.group(1).split(', ')] + ([int(m.group(4))] if m.group(4) else [])
+        opts.append(fmt([new_of[x] for x in old], m.group(3) or '&', bool(m.group(5)), m.group(2)))
     if len(set(opts)) != len(opts):
         return False
     q['question'] = re.sub(r'\s{2,}', ' ', stem)
     q['options'] = opts
     swap = lambda d: str(new_of.get(int(d.group()), d.group()))
     q['explanation'] = re.sub(r'\((\d)\)', lambda m: '(' + swap(re.match(r'\d', m.group(1))) + ')', q['explanation'])
+    # Grouped references such as "(1, 2, and 4)" or "(2 & 3)": renumber, then list in order.
+    def group(m):
+        nums = sorted(new_of.get(int(d), int(d)) for d in re.findall(r'\d', m.group(1)))
+        tokens = re.split(r'\d', m.group(1))
+        return '(' + ''.join(t + str(n) for t, n in zip(tokens, nums)) + tokens[-1] + ')'
+    q['explanation'] = LIST.sub(group, q['explanation'])
     q['explanation'] = REF.sub(lambda m: m.group(1) + m.group(2) + re.sub(r'\d', lambda d: str(new_of.get(int(d.group()), d.group())), m.group(3)), q['explanation'])
     return True
 
