@@ -41,6 +41,7 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Prealbumin as the early marker of protein status; never stop baclofen abruptly
 - Malignant hyperthermia: avoid volatile agents and succinylcholine (TIVA)
 - Cardiac tamponade as obstructive shock; compensated shock = tachycardia before hypotension; stop rehab exercise if SBP drops
 - SIADH fluid restriction 800 to 1,000 mL; desmopressin over-effect (water intoxication); hypophosphatemia muscle weakness
