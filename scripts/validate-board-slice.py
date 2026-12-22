@@ -97,9 +97,9 @@ def words(t):
 prefix = path.name.split('-')[0]
 this_board = int(prefix[1:])
 ECHO_SCOPE = 0.40
-# Added during board 6: boards 1-5 predate it (25 echoes there are a known follow-up), board 6 must
-# avoid the plainest echoes, and boards 7+ get the full check.
-ECHO_MAX = 9.0 if this_board <= 5 else 0.65 if this_board == 6 else 0.58
+# Added during board 6. Boards 2-6 must avoid the plainest echoes (their 26 were fixed after board 14);
+# boards 7+ get the full check.
+ECHO_MAX = 0.65 if this_board <= 6 else 0.58
 others = [(o, 0.30) for o in sorted(path.parent.glob(f'{prefix}-*.json'))]
 others += [(o, ECHO_SCOPE) for o in sorted(path.parent.glob('b*-*.json')) if int(o.name.split('-')[0][1:]) < this_board]
 for other, limit in others:
