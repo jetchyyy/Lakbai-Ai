@@ -92,6 +92,7 @@ background). Add a new angle instead.
 - Ear drops: pinna down and back under 3, up and back after
 
 ## Critical care and psychiatric (NP5)
+- Acute-on-chronic respiratory acidosis in COPD (pH 7.24, PaCO2 68); ARDS plateau pressure 30 or less; delirium vs dementia onset
 - Peplau exploitation phase
 - Hallucinations: 'I do not hear the voices, but I see you are frightened'; command hallucinations to self-harm need immediate action
 - Escalating aggression cues (pacing, clenched fists); stand 1 to 2 arm lengths away; move to a quieter area
