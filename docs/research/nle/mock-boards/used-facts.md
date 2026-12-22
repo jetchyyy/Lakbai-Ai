@@ -5,6 +5,8 @@ item whose keyed answer is one of these facts (you may still use them as wrong o
 background). Add a new angle instead.
 
 ## Community health (NP1)
+- Expressed breastmilk: fridge up to 4 days, never microwave; iron tablets turn stools dark
+- START: no radial pulse = red; TCL tracks cohorts and defaulters
 - Home-visit priority: newborn and postpartum first; IMCI pneumonia = amoxicillin 5 days; SAM = MUAC below 11.5 cm or edema
 - Milk Code free formula samples; RA 10028 lactation station; research with minors: parental consent plus assent
 - Iron-folate with calamansi between meals, not with tea or milk
@@ -41,6 +43,9 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Papillary muscle rupture (new holosystolic murmur); S3 gallop as early LV failure
+- Burns: titrate LR to urine output 0.5 mL/kg/h; remobilization phase diuresis and hypokalemia
+- Intranasal desmopressin: report nasal congestion
 - Prealbumin as the early marker of protein status; never stop baclofen abruptly
 - Malignant hyperthermia: avoid volatile agents and succinylcholine (TIVA)
 - Cardiac tamponade as obstructive shock; compensated shock = tachycardia before hypotension; stop rehab exercise if SBP drops
