@@ -56,3 +56,6 @@ background). Add a new angle instead.
 - Suicide: ask directly about thoughts of ending life; giving belongings away; no-suicide contracts
 - Lithium level of 1.7: hold the dose and notify
 - Gift and phone-number boundary at termination
+- Acute pulmonary edema: sit upright with legs dependent, high-flow oxygen
+- Ventilator low-pressure alarm: check circuit connections and cuff
+- BPD splitting: one consistent team plan, do not take sides
