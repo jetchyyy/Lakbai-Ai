@@ -5,6 +5,8 @@ item whose keyed answer is one of these facts (you may still use them as wrong o
 background). Add a new angle instead.
 
 ## Community health (NP1)
+- Home-visit priority: newborn and postpartum first; IMCI pneumonia = amoxicillin 5 days; SAM = MUAC below 11.5 cm or edema
+- Milk Code free formula samples; RA 10028 lactation station; research with minors: parental consent plus assent
 - Iron-folate with calamansi between meals, not with tea or milk
 - START triage: breathing after airway opened = red; Summary Table compiled from and checked against the TCL
 - LAM conditions; no combined pills while breastfeeding
@@ -39,6 +41,11 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Malignant hyperthermia: avoid volatile agents and succinylcholine (TIVA)
+- Cardiac tamponade as obstructive shock; compensated shock = tachycardia before hypotension; stop rehab exercise if SBP drops
+- SIADH fluid restriction 800 to 1,000 mL; desmopressin over-effect (water intoxication); hypophosphatemia muscle weakness
+- Transfusion reaction: stop blood, new tubing with 0.9% NaCl; TRALI vs TACO; escharotomy; third-spacing hemoconcentration
+- Winter's formula; normal-anion-gap acidosis from diarrhea
 - Earliest aspiration sign: wet, gurgly voice after swallowing
 - Beta blockers mask hypoglycemia tachycardia (sweating remains)
 - Multiple sclerosis worsens with heat
