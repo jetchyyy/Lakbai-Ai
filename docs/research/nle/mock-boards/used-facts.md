@@ -5,6 +5,7 @@ item whose keyed answer is one of these facts (you may still use them as wrong o
 background). Add a new angle instead.
 
 ## Community health (NP1)
+- Dengue defervescence = critical phase; naming the Family Coping Index; lapse/relapse is normal in stages of change; Hawthorne effect; FIT vs guaiac test
 - FCI score meaning; stunting from length-for-age below -2 SD; incidence counts only new cases
 - FHSIS zero reporting; refusing to release HIV-positive names; anonymity vs confidentiality in research; scoliosis rib-hump referral
 - Expressed breastmilk: fridge up to 4 days, never microwave; iron tablets turn stools dark
@@ -55,6 +56,10 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Venturi mask; beta blockers in asthma; normalizing PaCO2 in asthma; orthostatic BP in deficit; osmotic demyelination; biphasic anaphylaxis
+- Nurse-driven catheter removal; teach-back; jaw thrust after anesthesia; total spinal; TB negative-pressure room; ACE angioedema
+- Hemolyzed-sample pseudohyperkalemia; beta-2 agonists shift potassium; potassium and calcium shifts in acid-base changes; barcode bypass
+- Bismuth black stool; meningitis cultures then antibiotics; amputation prone position; acetazolamide sulfa allergy; Benner proficient; wound photos in chats
 - Salem sump vent; NG-suction metabolic alkalosis; thyroidectomy neck bleeding; thiazides in hyperparathyroidism; cauda equina; FMEA
 - Refused-medication documentation; pre-charting
 - Hold metformin before IV contrast; hold IV potassium when urine output is low; ACE inhibitor plus spironolactone hyperkalemia
