@@ -24,6 +24,7 @@ import {
   Gift,
   Crown,
   Trophy,
+  ClipboardList,
   type LucideIcon,
 } from 'lucide-react';
 import { useSession } from '../../lib/auth';
@@ -116,6 +117,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
     { to: '/leaderboard', label: 'Leaderboard', icon: Trophy, preset: 'bounce' },
     { to: '/profile', label: 'Profile', icon: UserRound, preset: 'pop' },
     { to: '/subjects', label: 'Subjects', icon: BookOpen, preset: 'tilt' },
+    ...(track.id === 'nle' ? [{ to: '/mock-boards', label: 'Mock boards', icon: ClipboardList, preset: 'pop' as const }] : []),
     { to: '/flashcards', label: 'Flashcards', icon: Award, preset: 'pop' },
     { to: '/mistakes', label: 'Mistakes', icon: AlertCircle, preset: 'pulse' },
     { to: '/analytics', label: 'Analytics', icon: BarChart2, preset: 'draw' },
