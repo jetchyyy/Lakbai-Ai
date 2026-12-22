@@ -5,6 +5,10 @@ item whose keyed answer is one of these facts (you may still use them as wrong o
 background). Add a new angle instead.
 
 ## Community health (NP1)
+- LAM conditions; no combined pills while breastfeeding
+- Bag technique: wash hands before opening the bag
+- VVM: discard when the inner square matches or is darker than the outer circle
+- ITR is the source record at the point of care
 - RA 7305: night differential, 40-hour week and overtime, hazard allowance rates, protection from transfer
 - Garantisadong Pambata: albendazole start age and dose; vitamin A doses by age
 - Td schedule in pregnancy (Td2 4 weeks after Td1, Td3 6 months later); 6-week EPI doses (Penta 1, OPV 1, PCV 1)
@@ -15,6 +19,13 @@ background). Add a new angle instead.
 - PhilPEN chart inputs
 
 ## Maternal and child (NP2)
+- Signs of placental separation (cord lengthens, gush, uterus rises and turns globular)
+- Postpartum HR 50s and temperature up to 38 C in the first 24 hours are normal
+- Piaget: object permanence; conservation and reversibility
+- Erikson industry vs inferiority (schoolwork, peer projects)
+- Dengue: narrowing pulse pressure as early shock
+- Paracetamol does not prevent febrile seizures
+- Asthma: silent chest; controller inhaler is not for acute wheezing
 - Kerosene ingestion: protect the airway and do not induce vomiting
 - Iron poisoning: deferoxamine; charcoal does not bind iron; latent phase
 - Gestational age from LMP by date counting
@@ -24,6 +35,11 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Colonoscopy deferred 6 to 8 weeks after diverticulitis
+- HbA1c unreliable after a recent transfusion
+- Fat embolism first action (oxygen, upright, call)
+- Benner competent stage (2 to 3 years, deliberate planning)
+- Early hypercapnia signs (restlessness, morning headache); pursed-lip breathing keeps airways open
 - CK-MB to detect reinfarction; troponin stays elevated 7 to 14 days
 - Parkland 4 mL x kg x %TBSA for a 70 kg / 40% burn; adjusting for delayed arrival; why albumin is deferred
 - Lactated Ringer's versus saline for burns
@@ -42,6 +58,11 @@ background). Add a new angle instead.
 - Ear drops: pinna down and back under 3, up and back after
 
 ## Critical care and psychiatric (NP5)
+- Neurogenic shock (hypotension, bradycardia, warm dry skin)
+- Stop alteplase for sudden headache or neuro decline
+- PTSD needs symptoms for more than 1 month
+- Autism meltdown: move to a quiet, low-stimulation area
+- Countertransference: seek supervision; naming reflecting and silence as techniques
 - ABG errors: air bubbles raise PaO2; excess heparin dilutes PaCO2 and HCO3-; delayed analysis; venous sample by mistake
 - DKA: switch to subcutaneous insulin 1 to 2 hours before stopping the drip; hold insulin if K+ below 3.3; cerebral edema during treatment; glucose fall of 50 to 75 mg/dL per hour
 - HHS: 0.9% NaCl first
