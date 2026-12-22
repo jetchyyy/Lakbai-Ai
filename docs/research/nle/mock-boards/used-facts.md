@@ -29,6 +29,9 @@ background). Add a new angle instead.
 - PhilPEN chart inputs
 
 ## Maternal and child (NP2)
+- Late decelerations: left side, stop oxytocin; CRL dating; subinvolution; back-to-sleep; dengue warning signs; treat the STI partner
+- Erikson autonomy (two choices), Freud phallic and latency; Piaget centration; Kohlberg stage 2; cooperative play; car seat / front seat age
+- Nephrotic relapse dipstick; kerosene charcoal; iron stool color; acetaminophen stages
 - Bandl's retraction ring; skeletal survey in suspected abuse; RA 7610 good-faith reporting immunity
 - Calcium and iron 2 hours apart; BBT rises after ovulation; BSE timing; physiologic gynecomastia; vaccinate with mild illness
 - Parens patriae emergency surgery; acetaminophen 4-hour level and NAC; CP persistent primitive reflexes
@@ -52,6 +55,8 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Salem sump vent; NG-suction metabolic alkalosis; thyroidectomy neck bleeding; thiazides in hyperparathyroidism; cauda equina; FMEA
+- Refused-medication documentation; pre-charting
 - Hold metformin before IV contrast; hold IV potassium when urine output is low; ACE inhibitor plus spironolactone hyperkalemia
 - Hypercalcemia: saline then furosemide; QTc and torsades; calcium citrate with PPIs; NG irrigation with saline
 - Neutropenic fever: cultures then antibiotics; no potassium salt substitutes in CKD; gout diet; allopurinol rash
@@ -107,6 +112,9 @@ background). Add a new angle instead.
 - Ear drops: pinna down and back under 3, up and back after
 
 ## Critical care and psychiatric (NP5)
+- Screen for mania before antidepressants; nitroglycerin in RV infarct; Dressler pericarditis; MAOI crisis phentolamine; norepinephrine to MAP 65
+- CRRT hypophosphatemia; SYNC on for cardioversion, off for VF; mechanical CPR cup on the lower sternum; CO-oximetry vs pulse oximetry
+- Nurse self-disclosure; declining personal invitations; transference responses; asking what the voices say
 - Techniques already keyed: reflecting, silence, focusing, making observations, exploring, summarizing, clarifying, offering self, formulating a plan; Peplau resource person
 - Liver failure: avoid diazepam (use lorazepam)
 - Acute-on-chronic respiratory acidosis in COPD (pH 7.24, PaCO2 68); ARDS plateau pressure 30 or less; delirium vs dementia onset
