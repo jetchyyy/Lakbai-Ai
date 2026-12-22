@@ -24,11 +24,18 @@ const EMPTY_TTL_MS = 10 * 60_000;
 /** Finished or abandoned rooms are wiped after this long even with someone still connected. */
 const MAX_AGE_MS = 6 * 60 * 60_000;
 const MAX_MESSAGE = 64_000;
+/**
+ * A player who drops in the lobby (or after the game) keeps their seat this long, so reloading
+ * the page or a short network drop doesn't remove them (or wipe a room the host is alone in).
+ */
+const LOBBY_GRACE_MS = 30_000;
 
 export class GameRoom extends DurableObject<RoomsEnv> {
   private room: RoomState | null | undefined;
   /** Last listing sent to the directory, so unchanged rooms don't call it on every answer. */
   private listing: string | undefined;
+  /** Lobby players who dropped, with when (kept in storage so it survives hibernation). */
+  private away: Record<string, number> | undefined;
 
   constructor(ctx: DurableObjectState, env: RoomsEnv) {
     super(ctx, env);
@@ -59,6 +66,7 @@ export class GameRoom extends DurableObject<RoomsEnv> {
 
     try {
       this.room = join(room, id, name);
+      await this.setAway(id, null);
       await this.commit();
     } catch (e) {
       server.send(JSON.stringify({ t: 'error', message: e instanceof RoomError ? e.message : 'Could not join.', fatal: true } satisfies ServerMsg));
@@ -104,7 +112,16 @@ export class GameRoom extends DurableObject<RoomsEnv> {
     const connected = this.connected();
     if (connected.size === 0 && now - (await this.lastSeen()) >= EMPTY_TTL_MS) return this.wipe();
     if (now - room.createdAt >= MAX_AGE_MS) return this.wipe();
-    this.room = tick(room, now, connected, Math.random);
+    let next = room;
+    for (const [id, at] of Object.entries(await this.loadAway())) {
+      if (connected.has(id)) await this.setAway(id, null);
+      else if (now - at >= LOBBY_GRACE_MS) {
+        next = leave(next, id);
+        await this.setAway(id, null);
+      }
+    }
+    if (next.players.length === 0) return this.wipe();
+    this.room = tick(next, now, connected, Math.random);
     await this.commit();
   }
 
@@ -115,10 +132,15 @@ export class GameRoom extends DurableObject<RoomsEnv> {
     const room = await this.load();
     if (!me || !room) return;
     const connected = this.connected(ws);
-    if (connected.size === 0) await this.ctx.storage.put('lastSeen', Date.now());
-    // In the lobby, players are whoever is connected; in a game they keep their seat.
-    this.room = connected.has(me.id) ? room : settle(leave(room, me.id), Date.now(), connected);
-    if (this.room.players.length === 0) return this.wipe();
+    const now = Date.now();
+    if (connected.size === 0) await this.ctx.storage.put('lastSeen', now);
+    if (!connected.has(me.id)) {
+      // In the lobby a dropped player keeps their seat for a short grace (a page reload), then the
+      // alarm removes them. In a game they keep their seat for good.
+      if ((room.phase === 'lobby' || room.phase === 'ended') && room.players.some((p) => p.id === me.id)) await this.setAway(me.id, now);
+      else this.room = settle(room, now, connected);
+    }
+    if ((this.room ?? room).players.length === 0) return this.wipe();
     await this.commit(ws);
   }
 
@@ -129,6 +151,20 @@ export class GameRoom extends DurableObject<RoomsEnv> {
 
   private async save() {
     if (this.room) await this.ctx.storage.put('room', this.room);
+  }
+
+  private async loadAway(): Promise<Record<string, number>> {
+    if (this.away === undefined) this.away = (await this.ctx.storage.get<Record<string, number>>('away')) ?? {};
+    return this.away;
+  }
+
+  private async setAway(id: string, at: number | null) {
+    const away = await this.loadAway();
+    if (at === null) {
+      if (!(id in away)) return;
+      delete away[id];
+    } else away[id] = at;
+    await this.ctx.storage.put('away', away);
   }
 
   private async lastSeen(): Promise<number> {
@@ -166,8 +202,8 @@ export class GameRoom extends DurableObject<RoomsEnv> {
       }
       this.trySend(ws, { t: 'state', view, you: a.id });
     }
-    const next = room.deadline ?? now + EMPTY_TTL_MS;
-    await this.ctx.storage.setAlarm(Math.min(next, now + EMPTY_TTL_MS));
+    const graceEnds = Object.values(await this.loadAway()).map((at) => at + LOBBY_GRACE_MS);
+    await this.ctx.storage.setAlarm(Math.max(now + 50, Math.min(room.deadline ?? Infinity, now + EMPTY_TTL_MS, ...graceEnds)));
     await this.publish(room);
   }
 
@@ -188,6 +224,7 @@ export class GameRoom extends DurableObject<RoomsEnv> {
     const code = this.room?.code;
     for (const ws of this.ctx.getWebSockets()) ws.close(4003, 'room closed');
     this.room = null;
+    this.away = {};
     await this.ctx.storage.deleteAll();
     if (code) await this.env.ROOM_DIRECTORY.get(this.env.ROOM_DIRECTORY.idFromName('global')).remove(code);
   }
