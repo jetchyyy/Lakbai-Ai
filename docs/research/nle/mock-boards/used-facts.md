@@ -9,6 +9,8 @@ background). Add a new angle instead.
 - Bag technique: wash hands before opening the bag
 - VVM: discard when the inner square matches or is darker than the outer circle
 - ITR is the source record at the point of care
+- Copper IUD timing after birth (48 hours or from 4 weeks); missed progestin-only pill rule
+- Shake test for freeze-sensitive vials
 - RA 7305: night differential, 40-hour week and overtime, hazard allowance rates, protection from transfer
 - Garantisadong Pambata: albendazole start age and dose; vitamin A doses by age
 - Td schedule in pregnancy (Td2 4 weeks after Td1, Td3 6 months later); 6-week EPI doses (Penta 1, OPV 1, PCV 1)
