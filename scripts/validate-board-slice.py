@@ -13,6 +13,7 @@ answer-length check (scripts/check-choice-bias.py), then the mock-board rules:
     stem + answer above 0.30, same parts folder, same bNN prefix)
   - no item near-copies an item of an EARLIER board (overlap above 0.40, or 58%+ of the shorter
     item's words shared), so boards don't repeat
+  - (board 8+) no combination answer key on more than 40% of the slice's combination items
   - with --easy-max, at most that many easy items
   - with --hard-max, at most that share of hard items (keeps the 30% / 45% / 60% ramp across boards)
 """
@@ -51,6 +52,12 @@ need(easy <= easy_max, f'{easy} easy items (at most {easy_max}); make some harde
 need(hard <= hard_max + 1e-9, f'{hard:.0%} hard items (at most {hard_max:.0%} for this board; relabel or simplify some)')
 combo = sum(bool(re.search(r'(^|\s)1\)', stem(q)) and re.search(r'(^|\s)3\)', stem(q))) for q in qs)
 need(combo >= 5 * scale, f'{combo} combination SATA items (need {5 * scale:.0f}+)')
+if int(path.name.split('-')[0][1:]) >= 8:
+    # Added during board 8: writers kept the true statements first ("1, 2 & 4 only" again and again).
+    from collections import Counter
+    keys = Counter(q['options'][q['answer']] for q in qs if re.search(r'(^|\s)1\)', stem(q)) and re.search(r'(^|\s)3\)', stem(q)))
+    top, top_n = keys.most_common(1)[0] if keys else ('', 0)
+    need(top_n <= max(2, 0.4 * sum(keys.values())), f'answer key "{top}" used by {top_n} of {sum(keys.values())} combination items; run scripts/shuffle-combo-statements.py on the slice')
 prio = count(r'priority|first|initial|most important|highest|best')
 need(prio >= 5 * scale, f'{prio} prioritization items (need {5 * scale:.0f}+)')
 for label, rx in (('early sign', r'\bearl(y|iest)\b.*\b(sign|indicat|manifest|symptom|finding)'),
