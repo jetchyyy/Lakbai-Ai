@@ -218,6 +218,8 @@ const AppShell: React.FC = () => {
   const [streak, setStreak] = useState(0);
   const { offer } = useSession();
   const { pathname } = useLocation();
+  // Inside a game (not the Play menu or the Live hub), hide the top bar and tab bar; GameHeader's back button exits.
+  const inGame = pathname.startsWith('/play/') && pathname !== '/play/live';
 
   useEffect(() => {
     // Read daily streak on load
@@ -260,12 +262,12 @@ const AppShell: React.FC = () => {
 
         {/* MAIN BODY WRAPPER */}
         <div className="flex-1 flex flex-col min-w-0 md:h-full md:overflow-hidden">
-          <Navbar streak={streak} onMenu={toggleMobileMenu} />
-          <AnnouncementBanner />
+          {!inGame && <Navbar streak={streak} onMenu={toggleMobileMenu} />}
+          {!inGame && <AnnouncementBanner />}
           {/* Only here, so it never interrupts a quiz or game. */}
           {!IS_STORE_APP && (pathname === '/' || pathname === '/plans') && <OfferBanner offer={offer} />}
           
-          <main className="flex-1 flex flex-col md:overflow-y-auto md:overscroll-contain md:pb-[env(safe-area-inset-bottom)]">
+          <main className={`flex-1 flex flex-col ${inGame ? 'pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]' : ''} md:overflow-y-auto md:overscroll-contain md:pb-[env(safe-area-inset-bottom)]`}>
             {/* Inside the shell, keep the sidebar and top bar while a page loads. */}
             <Suspense fallback={<PageSpinner />}>
             <Routes>
@@ -317,7 +319,7 @@ const AppShell: React.FC = () => {
             </Routes>
             </Suspense>
           </main>
-          <BottomNav />
+          {!inGame && <BottomNav />}
           {!IS_STORE_APP && <InstallAppPrompt />}
           <NotificationPrompt />
           <ReferralRewardToast />
