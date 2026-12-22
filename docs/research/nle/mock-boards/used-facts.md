@@ -24,7 +24,7 @@ background). Add a new angle instead.
 - Piaget: object permanence; conservation and reversibility
 - Erikson industry vs inferiority (schoolwork, peer projects)
 - Dengue: narrowing pulse pressure as early shock
-- Paracetamol does not prevent febrile seizures
+- Paracetamol does not prevent febrile seizures; no alcohol sponge baths
 - Asthma: silent chest; controller inhaler is not for acute wheezing
 - Kerosene ingestion: protect the airway and do not induce vomiting
 - Iron poisoning: deferoxamine; charcoal does not bind iron; latent phase
