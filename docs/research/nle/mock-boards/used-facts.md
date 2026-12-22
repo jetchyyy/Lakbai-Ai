@@ -27,6 +27,10 @@ background). Add a new angle instead.
 - PhilPEN chart inputs
 
 ## Maternal and child (NP2)
+- Vulvar hematoma; no COCs with migraine with aura; do not massage DMPA site; shoulder pain from CO2 after laparoscopy; supine hypotension wedge
+- Bowlby despair stage; illness is not punishment (preschool); no honey before 12 months; physiologic anorexia; no benzocaine for teething
+- Recumbent length under 24 months; bruises in different healing stages; RA 7610 exact quotes and 48-hour report
+- Hemophilia: prolonged aPTT, no ibuprofen or aspirin; never omit basal insulin on sick days
 - Signs of placental separation (cord lengthens, gush, uterus rises and turns globular)
 - Postpartum HR 50s and temperature up to 38 C in the first 24 hours are normal
 - Piaget: object permanence; conservation and reversibility
