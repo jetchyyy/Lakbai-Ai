@@ -22,7 +22,7 @@ import {
   Timer,
   Trophy,
 } from 'lucide-react';
-import { LICENSES, isLicenseOpen, licenseCopy } from '../../data/licenses';
+import { visibleLicenses, isLicenseOpen, licenseCopy } from '../../data/licenses';
 import type { Features } from '../../shared/sync-keys';
 import { SITE_GAMES, SITE_STATS } from '../../data/siteStats';
 import { APP_NAME } from '../../lib/brand';
@@ -55,8 +55,9 @@ const HeroChip: React.FC<{ icon: React.ComponentType<{ className?: string }>; ch
 );
 
 const statsFor = (features: Features): { value: number; label: string; suffix?: string }[] => {
-  const live = LICENSES.filter((l) => isLicenseOpen(l, features)).length;
-  const soon = LICENSES.length - live;
+  const shown = visibleLicenses(features);
+  const live = shown.filter((l) => isLicenseOpen(l, features)).length;
+  const soon = shown.length - live;
   return [
     { value: live, label: live === 1 ? 'License live' : 'Licenses live', suffix: soon ? `+${soon} coming soon` : undefined },
     { value: SITE_STATS.questions, label: 'Practice questions' },
@@ -297,7 +298,7 @@ export const GeneralLanding: React.FC = () => {
       <section id="licenses" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <SectionHead eyebrow="Licenses" title="Choose your license" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-          {LICENSES.map((license, i) => {
+          {visibleLicenses(features).map((license, i) => {
             const isLive = isLicenseOpen(license, features);
             return (
               <Reveal
@@ -370,7 +371,7 @@ export const GeneralLanding: React.FC = () => {
           {/* Muted card for future tracks */}
           <Reveal
             as="article"
-            delay={stagger(LICENSES.length, 0.08)}
+            delay={stagger(visibleLicenses(features).length, 0.08)}
             from={{ y: 36, scale: 0.96 }}
             className="h-full"
           >

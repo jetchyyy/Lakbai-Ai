@@ -17,7 +17,7 @@ import { AppMark } from '../../common/AppMark';
 import { Ody } from '../../common/Ody';
 import { CoinIcon } from '../../play/CoinIcon';
 import { StatusBar } from '../PhoneHome';
-import { LICENSES, isLicenseOpen } from '../../../data/licenses';
+import { visibleLicenses, isLicenseOpen } from '../../../data/licenses';
 import { usePublicFeatures } from '../publicData';
 import { SITE_CERTS, SITE_SUBJECTS } from '../../../data/siteStats';
 
@@ -170,7 +170,7 @@ export const LicensePicker: React.FC = () => {
       <p className="mt-1 text-[14px] text-slate-500 dark:text-slate-400">One account for every board exam.</p>
 
       <div className="mt-5 space-y-3">
-        {LICENSES.map((l, i) => {
+        {visibleLicenses(features).map((l, i) => {
           const selected = i === 0;
           return (
             <div

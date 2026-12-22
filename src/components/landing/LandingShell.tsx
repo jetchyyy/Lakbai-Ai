@@ -10,7 +10,7 @@ import { ScrollProgress } from './motion';
 import { EASE } from './tokens';
 import { useTheme } from '../../hooks/useTheme';
 import { APP_NAME } from '../../lib/brand';
-import { LICENSES, isLicenseOpen } from '../../data/licenses';
+import { visibleLicenses, isLicenseOpen } from '../../data/licenses';
 import { usePublicFeatures } from './publicData';
 import { cn } from '../../lib/utils';
 import type { Offer } from '../../shared/billing';
@@ -56,7 +56,7 @@ export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null
             <nav className="flex items-center gap-1 sm:gap-2">
               {/* License pages */}
               <div className="hidden md:flex items-center gap-1 mr-1 lg:mr-2 pr-1 lg:pr-2 border-r border-slate-200 dark:border-slate-800">
-                {LICENSES.map((l) => (
+                {visibleLicenses(features).map((l) => (
                   <NavLink
                     key={l.id}
                     to={l.path}
@@ -112,7 +112,7 @@ export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null
           <div className="max-w-6xl mx-auto px-4 md:px-6 py-8 flex flex-col gap-6 text-xs text-slate-300">
             <div className="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-2 text-sm">
               <Link to="/welcome" className="font-semibold text-white hover:underline">All licenses</Link>
-              {LICENSES.map((l) => (
+              {visibleLicenses(features).map((l) => (
                 <Link key={l.id} to={l.path} className="hover:text-white">
                   {l.brand} · {l.short}
                   {isLicenseOpen(l, features) ? '' : ' (soon)'}

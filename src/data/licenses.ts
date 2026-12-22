@@ -31,6 +31,10 @@ export interface License {
   /** Card copy once a waitlist license's admin flag is on (falls back to blurb/facts). */
   openBlurb?: string;
   openFacts?: string[];
+  /** Feature flag that opens this license to everyone (GET /api/features). */
+  flag?: keyof Features;
+  /** Leave off the landing pages entirely until the flag is on (no waitlist for it). */
+  hiddenUntilOpen?: boolean;
 }
 
 const fmt = (n: number) => `${(Math.floor(n / 100) * 100).toLocaleString('en-PH')}+`;
@@ -62,8 +66,24 @@ export const LICENSES: License[] = [
     blurb: 'An NLE reviewer is on the way. Join the waitlist and be first in when it opens.',
     facts: ['Nursing Practice I to V', 'Board-style practice and study games', 'Coming soon'],
     waitlist: 'nursing',
+    flag: 'nursing',
     openBlurb: 'Board-style situations, flashcards, mock boards and study games for all five NLE papers.',
     openFacts: ['Nursing Practice I to V', 'Mock boards built on the PRC table of specifications', 'Study games for nurses'],
+  },
+  {
+    id: 'nclex',
+    path: '/nclex',
+    brand: 'NCLEX-RN',
+    exam: 'NCLEX-RN Examination',
+    short: 'NCLEX-RN',
+    audience: 'Filipino nurses heading for US or Canada RN licensure',
+    status: 'waitlist',
+    flag: 'nclex',
+    hiddenUntilOpen: true,
+    blurb: 'An NCLEX-RN reviewer built on the NCSBN Client Needs categories.',
+    facts: ['All four Client Needs categories', 'Select-all-that-apply and Next Gen case studies'],
+    openBlurb: 'Select-all-that-apply items, Next Gen case studies, flashcards and an 85-item practice exam for the NCLEX-RN.',
+    openFacts: ['All four NCSBN Client Needs categories', '400 practice items, 100 of them select-all-that-apply', '40 Next Gen case studies'],
   },
 ];
 
@@ -71,7 +91,11 @@ export const licenseById = (id: string) => LICENSES.find((l) => l.id === id);
 
 /** Live for everyone: shipped, or a waitlist license whose admin flag is now on. */
 export const isLicenseOpen = (l: License, features: Features): boolean =>
-  l.status === 'live' || (l.waitlist === 'nursing' && features.nursing);
+  l.status === 'live' || (l.flag !== undefined && Boolean(features[l.flag]));
+
+/** Licenses to list on the landing pages, as of today's flags. */
+export const visibleLicenses = (features: Features): License[] =>
+  LICENSES.filter((l) => !l.hiddenUntilOpen || isLicenseOpen(l, features));
 
 /** Card blurb and facts for a license, as of today's flags. */
 export const licenseCopy = (l: License, open: boolean) => ({
