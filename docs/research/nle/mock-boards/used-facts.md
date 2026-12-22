@@ -27,6 +27,7 @@ background). Add a new angle instead.
 - PhilPEN chart inputs
 
 ## Maternal and child (NP2)
+- Bandl's retraction ring; skeletal survey in suspected abuse; RA 7610 good-faith reporting immunity
 - Calcium and iron 2 hours apart; BBT rises after ovulation; BSE timing; physiologic gynecomastia; vaccinate with mild illness
 - Parens patriae emergency surgery; acetaminophen 4-hour level and NAC; CP persistent primitive reflexes
 - Vulvar hematoma; no COCs with migraine with aura; do not massage DMPA site; shoulder pain from CO2 after laparoscopy; supine hypotension wedge
