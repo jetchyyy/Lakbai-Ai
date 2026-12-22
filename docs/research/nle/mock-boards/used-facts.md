@@ -5,6 +5,8 @@ item whose keyed answer is one of these facts (you may still use them as wrong o
 background). Add a new angle instead.
 
 ## Community health (NP1)
+- Iron-folate with calamansi between meals, not with tea or milk
+- START triage: breathing after airway opened = red; Summary Table compiled from and checked against the TCL
 - LAM conditions; no combined pills while breastfeeding
 - Bag technique: wash hands before opening the bag
 - VVM: discard when the inner square matches or is darker than the outer circle
@@ -77,6 +79,14 @@ background). Add a new angle instead.
 - Ear drops: pinna down and back under 3, up and back after
 
 ## Critical care and psychiatric (NP5)
+- Peplau exploitation phase
+- Hallucinations: 'I do not hear the voices, but I see you are frightened'; command hallucinations to self-harm need immediate action
+- Escalating aggression cues (pacing, clenched fists); stand 1 to 2 arm lengths away; move to a quieter area
+- False reassurance as a block; 1:1 observation and remove lethal means
+- PEEP lowers venous return and BP; bladder pressure technique for intra-abdominal pressure
+- NMS versus serotonin syndrome; COPD oxygen target 88 to 92%
+- DKA: add dextrose when glucose falls to about 250; phlebostatic axis leveling
+- Charting errors: single line, never delete; prolonged (complicated) grief
 - Neurogenic shock (hypotension, bradycardia, warm dry skin)
 - Stop alteplase for sudden headache or neuro decline
 - PTSD needs symptoms for more than 1 month
