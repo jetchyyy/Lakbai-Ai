@@ -30,6 +30,7 @@ background). Add a new angle instead.
 - PhilPEN chart inputs
 - Board 14: Krathwohl characterization level; DMPA 4-week grace (to 17 weeks); non-palpable implant needs backup; praziquantel 60 mg/kg divided; IMCI Plan C NG ORS 20 mL/kg/h for 6 h; small BP cuff reads falsely high; aspirin-induced bronchospasm; low-dose aspirin for preeclampsia risk
 
+- Board 15: DOH DPRI price ceiling; Health Impact Assessment (UHC); measles IgM repeat 4-28 days after rash; PIMAM MUAC technique; MNP preparation; cup feeding; ABCX family stress model; CycleBeads; Ottawa Charter; post-neonatal mortality; TB workplace non-discrimination (DOLE DO 73-05)
 ## Maternal and child (NP2)
 - Late decelerations: left side, stop oxytocin; CRL dating; subinvolution; back-to-sleep; dengue warning signs; treat the STI partner
 - Erikson autonomy (two choices), Freud phallic and latency; Piaget centration; Kohlberg stage 2; cooperative play; car seat / front seat age
@@ -57,6 +58,7 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 - Board 14: implant fertility returns within weeks; compensated dengue shock 10-20 mL/kg over 1 h (child); rotavirus vaccine contraindications (SCID, intussusception); iliopsoas bleed in hemophilia; single umbilical artery; Kohlberg stage 1; corrected age for preterm growth; CRAFFT; NS1 vs IgM timing
 
+- Board 15: PROM at 34+ weeks = deliver; artificialism; AHT bulging fontanel; DMPA MEC 1 with rifampicin; Kleihauer-Betke; endometrial thickness 4 mm; Marcia moratorium; NRP 21% O2 and preductal SpO2; nephrotic peritonitis/thrombosis; emicizumab and aPTT; Factor VIII inhibitors (Bethesda); GBS penicillin 4 h before birth; Montevideo units; intrahepatic cholestasis
 ## Medical-surgical (NP3, NP4)
 - Venturi mask; beta blockers in asthma; normalizing PaCO2 in asthma; orthostatic BP in deficit; osmotic demyelination; biphasic anaphylaxis
 - Nurse-driven catheter removal; teach-back; jaw thrust after anesthesia; total spinal; TB negative-pressure room; ACE angioedema
@@ -119,6 +121,7 @@ background). Add a new angle instead.
 - Ear drops: pinna down and back under 3, up and back after
 - Board 14: second-victim support; intention-to-treat analysis; Kramer reality shock; perioperative DNR reconsideration; potassium citrate; CGM lag time; hydrocortisone before levothyroxine; prozone phenomenon; INO in MS; smart-pump hard limits; IVC collapsibility; MSO4 do-not-use; high-dose vitamin C and oxalate; linezolid myelosuppression; Pemberton sign; sustained head lift for reversal
 
+- Board 15: heparin-induced hyperkalemia; I² heterogeneity; Carhart notch; Tumarkin crisis; teriparatide 24 months; demeclocycline delayed onset; desalination in SIADH; HLA-B*5801 before allopurinol; MuSK myasthenia; Wallenberg syndrome; copeptin for DI; TA-GVHD irradiation; licorice alkalosis; Figge-corrected anion gap; DPYD and capecitabine; Killip class; BK virus nephropathy; MMF monitoring; methotrexate with TMP-SMX
 ## Critical care and psychiatric (NP5)
 - Screen for mania before antidepressants; nitroglycerin in RV infarct; Dressler pericarditis; MAOI crisis phentolamine; norepinephrine to MAP 65
 - CRRT hypophosphatemia; SYNC on for cardioversion, off for VF; mechanical CPR cup on the lower sternum; CO-oximetry vs pulse oximetry
@@ -157,3 +160,4 @@ background). Add a new angle instead.
 - Ventilator low-pressure alarm: check circuit connections and cuff
 - BPD splitting: one consistent team plan, do not take sides
 - Board 14: Brøset score above 2 = very high risk; phenytoin nystagmus; carbamazepine autoinduction; amiodarone non-PVC tubing; Sengstaken balloon pressure; fat overload syndrome; DKA K+ 3.3-5.2 add 20-30 mEq/L; psychotherapy notes kept separate; C-SSRS
+- Board 15: carbamazepine with grapefruit; Fragile X; RA 11036 advance health directive; RA 9262 who may file (4th civil degree); HIT: wait for platelets before warfarin; fentanyl chest wall rigidity; labial frenulum sentinel injury; Barbeau test; re-expansion pulmonary edema; vasopressin fixed 0.03 U/min; chloramine hemolysis in dialysis
