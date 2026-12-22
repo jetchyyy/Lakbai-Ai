@@ -1,0 +1,58 @@
+# Facts already tested on earlier mock boards
+
+The repeat checker compares wording, so it misses the same fact asked in new words. Do not build an
+item whose keyed answer is one of these facts (you may still use them as wrong options or as case
+background). Add a new angle instead.
+
+## Community health (NP1)
+- RA 7305: night differential, 40-hour week and overtime, hazard allowance rates, protection from transfer
+- Garantisadong Pambata: albendazole start age and dose; vitamin A doses by age
+- Td schedule in pregnancy (Td2 4 weeks after Td1, Td3 6 months later); 6-week EPI doses (Penta 1, OPV 1, PCV 1)
+- Bailon-Maglaya: modifiability carries weight 2; salience score change
+- IMCI Plan B (75 mL/kg) and Plan C volumes; fast-breathing cut-offs by age
+- Level I / II / III water supply definitions
+- Notifiable disease categories (cholera Category I)
+- PhilPEN chart inputs
+
+## Maternal and child (NP2)
+- Kerosene ingestion: protect the airway and do not induce vomiting
+- Iron poisoning: deferoxamine; charcoal does not bind iron; latent phase
+- Gestational age from LMP by date counting
+- Simple versus complex febrile seizure definition
+- Caput succedaneum crosses suture lines
+- Neutropenic precautions list (no fresh flowers, no rectal temperatures, cooked food)
+- HPV two-dose schedule under age 15; RA 11166 consent from age 15
+
+## Medical-surgical (NP3, NP4)
+- CK-MB to detect reinfarction; troponin stays elevated 7 to 14 days
+- Parkland 4 mL x kg x %TBSA for a 70 kg / 40% burn; adjusting for delayed arrival; why albumin is deferred
+- Lactated Ringer's versus saline for burns
+- Three-sided occlusive dressing for a dislodged chest tube or open chest wound
+- Daily weight as the best fluid-status measure
+- Refeeding syndrome: start feeds slowly and watch phosphorus, potassium, magnesium
+- Wernicke encephalopathy: thiamine before dextrose
+- Witnessing consent when risks were not explained; patient may withdraw consent
+- SBAR: which statement is Assessment, Background or Recommendation
+- PDSA: which phase compares results with the prediction (Study)
+- Incident report is not mentioned in the chart
+- Percent change in a fall rate
+- CPD (RA 10912): new nurses exempt at first renewal
+- Benner: a new graduate following checklists
+- Pheochromocytoma: alpha blocker before beta blocker
+- Ear drops: pinna down and back under 3, up and back after
+
+## Critical care and psychiatric (NP5)
+- ABG errors: air bubbles raise PaO2; excess heparin dilutes PaCO2 and HCO3-; delayed analysis; venous sample by mistake
+- DKA: switch to subcutaneous insulin 1 to 2 hours before stopping the drip; hold insulin if K+ below 3.3; cerebral edema during treatment; glucose fall of 50 to 75 mg/dL per hour
+- HHS: 0.9% NaCl first
+- Acute pancreatitis: Trousseau sign and hypocalcemia, Cullen sign, lipase
+- Alteplase blood pressure limits (below 185/110 before, below 180/105 after)
+- Tension pneumothorax: needle decompression
+- Central line removal or disconnection: Valsalva, lying flat
+- Ventilator high-pressure alarm (suction or bag); auto-PEEP (disconnect briefly)
+- CRRT: rising TMP means a clotting filter; dialysis disequilibrium syndrome
+- Peripheral norepinephrine extravasation: phentolamine
+- Hyperkalemia: calcium gluconate stabilizes the heart without lowering potassium
+- Suicide: ask directly about thoughts of ending life; giving belongings away; no-suicide contracts
+- Lithium level of 1.7: hold the dose and notify
+- Gift and phone-number boundary at termination
