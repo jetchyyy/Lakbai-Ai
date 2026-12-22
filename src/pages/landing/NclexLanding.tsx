@@ -214,6 +214,9 @@ export const NclexLanding: React.FC = () => {
             </Reveal>
           ))}
         </div>
+        <p className="mt-8 max-w-3xl text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          NCLEX®, NCLEX-RN® and Next Generation NCLEX® are registered trademarks of the National Council of State Boards of Nursing, Inc. (NCSBN). Lakbai AI is an independent study aid and is not affiliated with or endorsed by NCSBN.
+        </p>
       </section>
     </LandingShell>
   );

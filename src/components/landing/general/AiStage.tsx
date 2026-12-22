@@ -41,7 +41,7 @@ export const AiStage: React.FC = () => {
       <div aria-hidden className="absolute left-1/2 top-[45%] h-[70%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/20 blur-3xl" />
       <div
         role="img"
-        aria-label="Lakbai AI's AI features on a laptop and two iPhones: Chat with Ody suggesting what to practice and making a study plan, Ask Ody explaining a FAR question step by step, and the day-by-day study plan"
+        aria-label="Lakbai AI's AI features on a laptop and two phones: Chat with Ody suggesting what to practice and making a study plan, Ask Ody explaining a FAR question step by step, and the day-by-day study plan"
         className="absolute left-1/2 top-0 origin-top"
         style={{ width: STAGE_W, height: STAGE_H, transform: `translateX(-50%) scale(${scale})` }}
       >

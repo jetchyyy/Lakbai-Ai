@@ -229,7 +229,9 @@ const sections: LegalSection[] = [
       <ul>
         <li>
           Lakbai AI is an independent study aid. It is <strong>not affiliated with or endorsed by</strong> the Professional Regulation
-          Commission (PRC), the Board of Accountancy (BOA), the Board of Nursing (BON) or the other exam bodies we cover.
+          Commission (PRC), the Board of Accountancy (BOA), the Board of Nursing (BON), the National Council of State Boards of
+          Nursing (NCSBN) or the other exam bodies we cover. NCLEX®, NCLEX-RN® and Next Generation NCLEX® are registered trademarks of the National Council of State Boards of Nursing, Inc. (NCSBN). Other exam names belong to their owners and are used only to say
+          which exam our content helps with.
         </li>
         <li>
           Questions, explanations and notes follow the current syllabus or tables of specifications, laws, standards and guidelines for

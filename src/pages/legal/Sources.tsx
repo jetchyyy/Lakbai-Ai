@@ -75,7 +75,7 @@ const sections: LegalSection[] = [
         <li><strong>Mistakes can still happen.</strong> AI can be wrong, and a licensed CPA, lawyer or nurse has not reviewed every item.</li>
         <li><strong>Laws and standards change.</strong> If Lakbai AI and the official text disagree, follow the official text.</li>
         <li><strong>These are practice questions.</strong> They are not official PRC questions, and we can&rsquo;t promise that similar ones will appear on your exam.</li>
-        <li><strong>Lakbai AI is independent.</strong> We are not connected with or endorsed by the PRC, the Board of Accountancy, the Board of Nursing or the other exam bodies named here.</li>
+        <li><strong>Lakbai AI is independent.</strong> We are not connected with or endorsed by the PRC, the Board of Accountancy, the Board of Nursing, NCSBN or the other exam bodies named here. NCLEX®, NCLEX-RN® and Next Generation NCLEX® are registered trademarks of the National Council of State Boards of Nursing, Inc. (NCSBN).</li>
         <li><strong>Lakbai AI is for studying.</strong> Please don&rsquo;t use it as tax, legal, accounting or medical advice. In real patient care, follow your hospital&rsquo;s protocols and a doctor&rsquo;s orders.</li>
         <li><strong>Lab values vary.</strong> Normal ranges differ a little between laboratories and textbooks. We use commonly taught adult ranges.</li>
       </ul>

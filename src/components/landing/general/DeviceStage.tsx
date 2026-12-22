@@ -39,7 +39,7 @@ export const DeviceStage: React.FC = () => {
       <div aria-hidden className="absolute left-1/2 top-[40%] h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/15 blur-3xl dark:bg-blue-500/10" />
       <div
         role="img"
-        aria-label="Lakbai AI on a laptop, an iPhone and an iPhone Duo held sideways: the study dashboard, the home screen and a Nursing question"
+        aria-label="Lakbai AI on a laptop, a phone and a foldable phone held sideways: the study dashboard, the home screen and a Nursing question"
         className="absolute left-1/2 top-0 origin-top"
         style={{ width: STAGE_W, height: STAGE_H, transform: `translateX(-50%) scale(${scale})` }}
       >

@@ -161,7 +161,7 @@ export const NursingLanding: React.FC = () => {
             transition={{ duration: 1, delay: 0.15, ease: EASE_EXPO }}
             className="relative mx-auto flex w-full max-w-[520px] flex-col items-center"
             role="img"
-            aria-label="The Nursing reviewer on an iPhone Duo held sideways: an NLE situational question with its explanation and progress by paper"
+            aria-label="The Nursing reviewer on a foldable phone held sideways: an NLE situational question with its explanation and progress by paper"
           >
             <div aria-hidden className="absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] md:w-[460px] md:h-[460px] rounded-full bg-blue-500/20 dark:bg-blue-500/15 blur-3xl" />
             <div aria-hidden className="absolute inset-x-0 top-[44%] opacity-60">
