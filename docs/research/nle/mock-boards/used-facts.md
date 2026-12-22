@@ -49,6 +49,9 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Hold metformin before IV contrast; hold IV potassium when urine output is low; ACE inhibitor plus spironolactone hyperkalemia
+- Hypercalcemia: saline then furosemide; QTc and torsades; calcium citrate with PPIs; NG irrigation with saline
+- Neutropenic fever: cultures then antibiotics; no potassium salt substitutes in CKD; gout diet; allopurinol rash
 - Myasthenia: pyridostigmine 30 to 60 min before meals; cholinergic vs myasthenic crisis; levodopa competes with protein
 - Alendronate with water upright 30 min; Meniere aura of ear fullness; dawn phenomenon; hyponatremia early headache and confusion
 - Ethics: autonomy for a competent refusal; QI vs research
