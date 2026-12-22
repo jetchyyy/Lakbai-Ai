@@ -18,7 +18,8 @@ import type { ReviewItem } from '../../../game/review';
 import { useGameProgress } from '../../../hooks/useGameProgress';
 import type { RoomConnection } from '../../../hooks/useRoom';
 import { logMistake, recordStudyActivity } from '../../../lib/activity';
-import type { SnlEvent, SnlSeat, SnlView } from '../../../shared/multiplayer';
+import { SNL_ANSWER_MS, SNL_ROLL_MS, type SnlEvent, type SnlSeat, type SnlView } from '../../../shared/multiplayer';
+import { cn } from '../../../lib/utils';
 import type { Question, SubjectCode } from '../../../types';
 
 export interface SnlRoomProps {
@@ -109,6 +110,50 @@ const AnswerResultCard: React.FC<{
         </p>
       )}
     </Card>
+  );
+};
+
+/** Big, always-visible turn clock: whose turn, what they must do, seconds left and a draining bar. */
+const TurnTimer: React.FC<{ msLeft: number; totalMs: number; label: string; mine: boolean }> = ({ msLeft, totalMs, label, mine }) => {
+  const secs = Math.max(0, Math.ceil(msLeft / 1000));
+  const pct = Math.max(0, Math.min(100, (msLeft / totalMs) * 100));
+  const urgent = secs <= 5;
+  const warn = secs <= 10;
+  return (
+    <div
+      role="timer"
+      aria-label={`${label}: ${secs} seconds left`}
+      className={cn(
+        'sticky top-[env(safe-area-inset-top)] md:top-0 z-30 mb-4 rounded-2xl border px-4 py-3 shadow-sm backdrop-blur-md transition-colors',
+        urgent
+          ? 'border-red-300 bg-red-50/95 dark:border-red-800 dark:bg-red-950/90'
+          : warn
+            ? 'border-amber-300 bg-amber-50/95 dark:border-amber-800 dark:bg-amber-950/90'
+            : mine
+              ? 'border-blue-300 bg-blue-50/95 dark:border-blue-800 dark:bg-blue-950/90'
+              : 'border-slate-200 bg-white/95 dark:border-slate-800 dark:bg-slate-900/95',
+      )}
+    >
+      <div className="flex items-center gap-3">
+        <Clock className={cn('w-6 h-6 shrink-0', urgent ? 'text-red-600 dark:text-red-400 animate-pulse' : warn ? 'text-amber-600 dark:text-amber-400' : 'text-blue-600 dark:text-blue-400')} aria-hidden />
+        <p className="flex-1 min-w-0 font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 truncate">{label}</p>
+        <span
+          className={cn(
+            'font-display font-extrabold tabular-nums text-3xl leading-none',
+            urgent ? 'text-red-600 dark:text-red-400' : warn ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-slate-50',
+          )}
+        >
+          {secs}
+          <span className="text-base font-bold ml-0.5">s</span>
+        </span>
+      </div>
+      <div className="mt-2 h-2 rounded-full bg-slate-200/80 dark:bg-slate-700/80 overflow-hidden" aria-hidden>
+        <div
+          className={cn('h-full rounded-full transition-[width] duration-200 ease-linear', urgent ? 'bg-red-500' : warn ? 'bg-amber-500' : 'bg-blue-500')}
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+    </div>
   );
 };
 
@@ -292,7 +337,6 @@ export const SnlRoom: React.FC<SnlRoomProps> = ({ conn, view, you, onExit }) => 
     view.pending && latestLog?.questionId === view.pending.questionId && latestLog.correct !== undefined ? latestLog : null;
   const lastAnswerQuestion = lastAnswer?.event.questionId ? findQuestion(lastAnswer.event.questionId) : undefined;
   const recentFeed = view.log.slice(-6).reverse();
-  const secsLeft = Math.ceil(msLeft / 1000);
   const DiceIcon = view.lastRoll !== null ? DICE_ICONS[Math.max(0, Math.min(5, view.lastRoll - 1))] : null;
   const standings = [...view.seats].sort((a, b) => (a.id === view.winner ? -1 : b.id === view.winner ? 1 : b.position - a.position));
 
@@ -325,6 +369,19 @@ export const SnlRoom: React.FC<SnlRoomProps> = ({ conn, view, you, onExit }) => 
           </Card>
         )}
 
+        {view.phase === 'playing' && view.deadline !== null && (
+          <TurnTimer
+            msLeft={msLeft}
+            totalMs={view.pending ? SNL_ANSWER_MS : SNL_ROLL_MS}
+            mine={isMyTurn}
+            label={
+              isMyTurn
+                ? view.pending ? 'Your question: answer before time runs out' : 'Your turn: roll the die'
+                : view.pending ? `${currentSeat?.name ?? 'Player'} is answering` : `${currentSeat?.name ?? 'Player'}'s turn to roll`
+            }
+          />
+        )}
+
         <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-6 items-start">
           <div className="min-w-0">
             <SnlBoard board={board} players={boardPlayers} activeTurn={view.phase === 'playing' ? view.turn : -1} />
@@ -335,20 +392,12 @@ export const SnlRoom: React.FC<SnlRoomProps> = ({ conn, view, you, onExit }) => 
               {view.seats.map((s, idx) => (
                 <SeatRow key={s.id} seat={s} isYou={s.id === you} active={view.phase === 'playing' && idx === view.turn} offline={!(connectedById.get(s.id) ?? true)} />
               ))}
-              {(DiceIcon || (view.phase === 'playing' && view.deadline !== null)) && (
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  {DiceIcon ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                      <DiceIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden />
-                      <span>Last roll: {view.lastRoll}</span>
-                    </span>
-                  ) : <span />}
-                  {view.phase === 'playing' && view.deadline !== null && (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                      <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden />
-                      {view.pending ? `Auto-answer in ${secsLeft}s` : `Auto-roll in ${secsLeft}s`}
-                    </span>
-                  )}
+              {DiceIcon && (
+                <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <DiceIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden />
+                    <span>Last roll: {view.lastRoll}</span>
+                  </span>
                 </div>
               )}
             </Card>
