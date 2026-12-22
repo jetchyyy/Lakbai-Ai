@@ -35,6 +35,14 @@ background). Add a new angle instead.
 - HPV two-dose schedule under age 15; RA 11166 consent from age 15
 
 ## Medical-surgical (NP3, NP4)
+- Citrate in massive transfusion causes hypocalcemia
+- Hyponatremia correction no faster than 8 to 10 mEq/L in 24 hours; 0.45% NaCl shifts water into cells
+- Guillain-Barre: falling vital capacity means prepare to intubate
+- Urine bag below bladder level; remove concentrated KCl from ward stock; RCA looks for system flaws
+- No NSAIDs after bariatric surgery; Somogyi effect (lower evening NPH)
+- Low magnesium blocks PTH and keeps calcium or potassium low
+- No nasogastric tube with a basilar skull fracture
+- Compartment syndrome: pain on passive stretch early, pulselessness late
 - Colonoscopy deferred 6 to 8 weeks after diverticulitis
 - HbA1c unreliable after a recent transfusion
 - Fat embolism first action (oxygen, upright, call)
