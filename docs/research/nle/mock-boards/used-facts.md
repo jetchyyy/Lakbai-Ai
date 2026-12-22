@@ -42,6 +42,7 @@ background). Add a new angle instead.
 - No NSAIDs after bariatric surgery; Somogyi effect (lower evening NPH)
 - Low magnesium blocks PTH and keeps calcium or potassium low
 - No nasogastric tube with a basilar skull fracture
+- Traction weights must hang freely (not resting on the floor)
 - Compartment syndrome: pain on passive stretch early, pulselessness late
 - Colonoscopy deferred 6 to 8 weeks after diverticulitis
 - HbA1c unreliable after a recent transfusion
