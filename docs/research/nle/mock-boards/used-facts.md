@@ -5,6 +5,8 @@ item whose keyed answer is one of these facts (you may still use them as wrong o
 background). Add a new angle instead.
 
 ## Community health (NP1)
+- FCI score meaning; stunting from length-for-age below -2 SD; incidence counts only new cases
+- FHSIS zero reporting; refusing to release HIV-positive names; anonymity vs confidentiality in research; scoliosis rib-hump referral
 - Expressed breastmilk: fridge up to 4 days, never microwave; iron tablets turn stools dark
 - START: no radial pulse = red; TCL tracks cohorts and defaulters
 - Home-visit priority: newborn and postpartum first; IMCI pneumonia = amoxicillin 5 days; SAM = MUAC below 11.5 cm or edema
