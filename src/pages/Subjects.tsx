@@ -9,7 +9,8 @@ import {
   FileText,
   Clock,
   Activity,
-  Gauge
+  Gauge,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Breadcrumb } from '../components/common/Breadcrumb';
@@ -352,6 +353,15 @@ export const Subjects: React.FC = () => {
               <p className="text-[10px] text-slate-400 font-medium text-center">
                 Timed {Math.min(10, filterByQuestionType(questionsOf([selectedSubject.code as SubjectCode]), questionType).length || 10)}-item quiz, score reports, logged stats.
               </p>
+              <Button
+                variant="ghost"
+                onClick={() => navigate(`/quiz/custom?subject=${selectedSubject.code}`)}
+                fullWidth
+                className="border border-slate-200 dark:border-slate-800 text-slate-600 hover:bg-slate-50 dark:text-slate-300"
+              >
+                <SlidersHorizontal className="w-4 h-4 mr-2" />
+                Build a custom quiz
+              </Button>
             </div>
 
             {/* Launch Flashcards */}

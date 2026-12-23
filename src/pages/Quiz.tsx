@@ -90,7 +90,7 @@ const QuizSessionView: React.FC<QuizSessionViewProps> = ({ isCustom, customConfi
   const topic = parseTopic((searchParams.get('subject') || defaultSubject).toUpperCase() as SubjectCode, searchParams.get('topic'));
 
   const customLabel = useMemo(() => (isCustom && customConfig ? customQuizLabel(customConfig) : undefined), [isCustom, customConfig]);
-  const customTimeLimit = isCustom && customConfig?.timer ? customConfig.timer * 60 : 0;
+  const customTimeLimit = isCustom && customConfig?.timer ? customConfig.timer * Math.max(1, quizQuestions.length) : 0;
 
   useEffect(() => {
     if (isCustom && customConfig) {

@@ -24,6 +24,7 @@ import { OfferBanner } from './components/layout/OfferBanner';
 const Home = lazy(() => import('./pages/Home'));
 const Subjects = lazy(() => import('./pages/Subjects'));
 const Quiz = lazy(() => import('./pages/Quiz'));
+const CustomQuiz = lazy(() => import('./pages/CustomQuiz'));
 const Practice = lazy(() => import('./pages/Practice'));
 const MockExam = lazy(() => import('./pages/MockExam'));
 const MockBoards = lazy(() => import('./pages/MockBoards'));
@@ -296,6 +297,7 @@ const AppShell: React.FC = () => {
               <Route path="/play/live/:code" element={<Needs kinds={['quizzes']}><LiveRoom /></Needs>} />
               <Route path="/subjects" element={<Needs kinds={['quizzes']}><Subjects /></Needs>} />
               <Route path="/quiz" element={<Needs kinds={['quizzes']}><Quiz /></Needs>} />
+              <Route path="/quiz/custom" element={<Needs kinds={['quizzes']}><CustomQuiz /></Needs>} />
               <Route path="/practice" element={<Needs kinds={['quizzes']}><Practice /></Needs>} />
               <Route path="/mock-exam" element={<Needs kinds={['quizzes', 'situations']}><MockExam /></Needs>} />
               <Route path="/mock-boards" element={<MockBoards />} />
