@@ -9,6 +9,8 @@ export type { TrackId };
 
 /** What a user reviews for: the CPA board exam, one technician certification, or the Nursing board exam. */
 export interface Track {
+  /** In-app calculator; default 'basic' (the desk type PRC allows for CPALE). */
+  calculator?: 'basic' | 'scientific';
   id: TrackId;
   /** Full name, e.g. "Certified Tax Technician". */
   name: string;

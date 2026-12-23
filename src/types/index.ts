@@ -1,3 +1,4 @@
+import type { Figure } from './figure';
 /** CPA board subjects, one subject per technician certification, then the five NLE papers, four NCLEX-RN subjects, and ten LET subjects (see lib/tracks.ts). */
 export type SubjectCode =
   | 'FAR' | 'AFAR' | 'AUD' | 'TAX' | 'RFBT' | 'MAS'
@@ -35,6 +36,10 @@ export interface Question {
   category: QuestionCategory;
   /** Board-style situation (case) this item belongs to; shared by the situation's 5 items. */
   situation?: string;
+  /** Text fields contain $...$ formulas (engineering). Without this flag, "$" is an ordinary character. */
+  math?: boolean;
+  /** Drawing shown under the question text. */
+  figure?: Figure;
   /** Bloom's level from the PRC Table of Specifications (NLE situation items). */
   bloom?: 'remembering' | 'understanding' | 'applying' | 'analyzing' | 'evaluating' | 'creating';
 }
@@ -90,6 +95,8 @@ export interface Mistake {
 }
 
 export interface Flashcard {
+  /** Text fields contain $...$ formulas (see Question.math). */
+  math?: boolean;
   id: string;
   subjectCode: string;
   question: string;
@@ -137,6 +144,8 @@ export interface MockExamResult {
 }
 
 export interface GlossaryEntry {
+  /** Text fields contain $...$ formulas (see Question.math). */
+  math?: boolean;
   id: string; // gl-far-001
   subjectCode: SubjectCode;
   answer: string; // one word, A-Z, 3-10 letters
@@ -148,6 +157,8 @@ export interface GlossaryEntry {
 }
 
 export interface LightningItem {
+  /** Text fields contain $...$ formulas (see Question.math). */
+  math?: boolean;
   id: string; // lt-tax-001
   subjectCode: SubjectCode;
   statement: string;

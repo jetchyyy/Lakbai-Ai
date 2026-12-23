@@ -1,6 +1,6 @@
 # Civil Engineering (CELE) track: design
 
-Date: 2026-12-23. Status: waiting for owner approval, nothing built.
+Date: 2026-12-23. Status: approved 2026-12-23, being built.
 
 ## Why
 
@@ -15,7 +15,7 @@ Target sitting: **September 25-26, 2027**. The March 1-2, 2027 sitting is for te
 | Figures and formulas | Real formulas plus vector drawings on about 20-30% of items |
 | Content | About 1,000 practice questions plus 3 full mock boards (600 items). More boards after testers check quality |
 | Release | Same as LET: public landing page + waitlist; app track behind an admin flag with early access |
-| Calculator | Owner asked whether CPA and others would get the scientific mode. Design: **no, only Civil does** (section 5). To confirm |
+| Calculator | Owner asked whether CPA and others would get the scientific mode. **No, only Civil does** (section 5) |
 
 Standing rules that apply: one Pro covers every license, 30-day license switch, English copy, "license exam" wording, at most 10 agents per job, Opus orchestrates.
 
