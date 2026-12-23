@@ -4,7 +4,7 @@ import { BookOpenCheck, Gift, UserCheck } from 'lucide-react';
 import { LegalPage, type LegalSection } from '../../components/legal/LegalPage';
 import { DPO_EMAIL } from '../../lib/auth';
 
-const TERMS_UPDATED = 'December 15, 2026';
+const TERMS_UPDATED = 'December 23, 2026';
 const mail = <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a>;
 
 const sections: LegalSection[] = [
@@ -15,8 +15,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           These terms are an agreement between you and <strong>OdysseyPH IT Solutions</strong> (&ldquo;Odyssey&rdquo;, &ldquo;we&rdquo;)
-          for the use of Lakbai AI, our reviewer for Philippine licensure examinations (such as the CPA Licensure Examination and the Nursing
-          Licensure Examination). By creating an account or using Lakbai AI, you agree to
+          for the use of Lakbai AI, our reviewer for Philippine licensure examinations (such as the CPA Licensure Examination, the Nursing
+          Licensure Examination and the Licensure Examination for Teachers). By creating an account or using Lakbai AI, you agree to
           them and to our <Link to="/privacy">Data Privacy Policy</Link>.
         </p>
         <p>
@@ -62,6 +62,7 @@ const sections: LegalSection[] = [
           <li>
             Your account reviews for <strong>one license at a time</strong> (for example the CPALE or the NLE). You can switch license in
             Settings <strong>once every 30 days</strong>; your progress in each license is kept. Pro applies to whichever license is active.
+            For the LET, changing your level or major is not a license switch and can be done any time.
           </li>
           <li>
             The <strong>student plan</strong> is only for people currently enrolled in a school. You confirm a school email
@@ -229,14 +230,14 @@ const sections: LegalSection[] = [
       <ul>
         <li>
           Lakbai AI is an independent study aid. It is <strong>not affiliated with or endorsed by</strong> the Professional Regulation
-          Commission (PRC), the Board of Accountancy (BOA), the Board of Nursing (BON), the National Council of State Boards of
-          Nursing (NCSBN) or the other exam bodies we cover. NCLEX®, NCLEX-RN® and Next Generation NCLEX® are registered trademarks of the National Council of State Boards of Nursing, Inc. (NCSBN). Other exam names belong to their owners and are used only to say
+          Commission (PRC), the Board of Accountancy (BOA), the Board of Nursing (BON), the Board for Professional Teachers (BPT), the
+          National Council of State Boards of Nursing (NCSBN) or the other exam bodies we cover. NCLEX®, NCLEX-RN® and Next Generation NCLEX® are registered trademarks of the National Council of State Boards of Nursing, Inc. (NCSBN). Other exam names belong to their owners and are used only to say
           which exam our content helps with.
         </li>
         <li>
           Questions, explanations and notes follow the current syllabus or tables of specifications, laws, standards and guidelines for
           each exam, but these change. Always check official sources such as PRC announcements and, for your exam, the NIRC and BIR
-          issuances, the PFRS and PSA, or Department of Health issuances in force.
+          issuances, the PFRS and PSA, Department of Health issuances, or DepEd and CHED issuances in force.
         </li>
         <li>
           <strong>Nursing content is for exam review only.</strong> It is not medical advice and does not replace clinical training, your

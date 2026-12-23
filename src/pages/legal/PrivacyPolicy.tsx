@@ -4,7 +4,7 @@ import { Download, Lock, ShieldCheck } from 'lucide-react';
 import { LegalPage, Short, type LegalSection } from '../../components/legal/LegalPage';
 import { DPO_EMAIL } from '../../lib/auth';
 
-const PRIVACY_UPDATED = 'December 15, 2026';
+const PRIVACY_UPDATED = 'December 23, 2026';
 const mail = <a href={`mailto:${DPO_EMAIL}`}>{DPO_EMAIL}</a>;
 
 const sections: LegalSection[] = [
@@ -33,14 +33,15 @@ const sections: LegalSection[] = [
           address and profile picture link with us; we use only your name and email.
         </li>
         <li>
-          <strong>Onboarding answers:</strong> the license you are reviewing for (for example the CPALE or the NLE) and when you last
-          switched license; whether you are a student, first-time taker, retaker or working reviewee; your year level or target exam date;
+          <strong>Onboarding answers:</strong> the license you are reviewing for (for example the CPALE, the NLE or the LET) and when you last
+          switched license; for the LET, your level (Elementary or Secondary) and your major; whether you are a student, first-time taker, retaker or working reviewee; your year level or target exam date;
           the subjects you want to focus on; and your daily goal. If our team gives you early access to a feature we are testing, we keep
           a note of that too.
         </li>
         <li>
-          <strong>Study progress:</strong> your quiz and game results, scores, mistakes, bookmarks, flashcard review schedule, streak,
-          XP, badges, saved games and study settings.
+          <strong>Study progress:</strong> your quiz and game results (including custom quizzes and mock boards), scores, mistakes,
+          bookmarks, flashcard review schedule, streak, XP, badges, saved games and study settings; and your study plan, whether you build
+          it yourself or Ody makes it: its start and exam dates, the topics on each day and which ones you have ticked off.
         </li>
         <li>
           <strong>Things you send us:</strong> feedback and ratings, permission to show your feedback as a testimonial, and reports about
@@ -64,7 +65,7 @@ const sections: LegalSection[] = [
           role, email and phone number, the estimated number of students, and the message sent.
         </li>
         <li>
-          <strong>Waitlists for upcoming reviewers (such as Nursing):</strong> your name, email, school if you give it, and the month
+          <strong>Waitlists for upcoming reviewers (such as Nursing or the LET):</strong> your name, email, school if you give it, and the month
           you plan to take the exam if you give it.
         </li>
         <li>
@@ -260,7 +261,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Many accountancy and nursing students are under 18, and they are welcome to use Lakbai AI. If you are under 18, please use Lakbai AI with the
+          Many accountancy, nursing and education students are under 18, and they are welcome to use Lakbai AI. If you are under 18, please use Lakbai AI with the
           consent of a parent or guardian, and read this policy with them. By creating an account, you confirm that they agree.
         </p>
         <p>
