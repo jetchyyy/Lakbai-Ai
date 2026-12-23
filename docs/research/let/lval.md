@@ -22,7 +22,7 @@ Per PrepPH [S]: Foundations of Values Education 20% (27); Personhood Development
 
 ## Key laws and references to cite
 
-RA 11476 (GMRC and Values Education Act); Code of Ethics for Professional Teachers; DepEd Order 35 s. 2016; Philippine Constitution preamble and Art. II; CHED CMO 78 s. 2017 area guidelines for Values Education (BSEd).
+RA 11476 (GMRC and Values Education Act); Code of Ethics for Professional Teachers; DepEd Order 35 s. 2016; Philippine Constitution preamble and Art. II; CHED CMO 75 s. 2017 (BSEd, Values Education major; CMO 78 is BTLEd).
 
 ## Common trap areas
 
