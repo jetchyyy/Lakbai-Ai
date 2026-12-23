@@ -1,0 +1,77 @@
+# Keyed facts: b01-lge-b (lge-b01-076 to lge-b01-150)
+
+- lge-b01-076: Economic globalization via transnational production networks (multi-country assembly)
+- lge-b01-077: Bretton Woods Conference (1944) established the IMF and World Bank (IBRD)
+- lge-b01-078: Wallerstein's World-Systems Theory: periphery exports raw materials and relies on foreign capital
+- lge-b01-079: UN Charter Art. 27: one permanent Security Council member's negative vote vetoes a substantive draft
+- lge-b01-080: Saskia Sassen's global city: concentration of advanced finance, legal, and producer services
+- lge-b01-081: ASEAN five founding members (1967 Bangkok Declaration): Philippines, Indonesia, Malaysia, Singapore, Thailand
+- lge-b01-082: Brain drain (emigration of skilled workers) paired with remittance inflows
+- lge-b01-083: Demographic Transition Model Stage 2 (early expanding): falling death rates and high birth rates
+- lge-b01-084: Neoliberalism: privatization, deregulation, and tariff reduction
+- lge-b01-085: International Court of Justice (ICJ) in The Hague is the UN's principal judicial organ
+- lge-b01-086: Sustainable Development Goals (2015): 17 universal goals applying to both rich and poor nations
+- lge-b01-087: Principle of emphasis via strong color and value contrast creating a focal point
+- lge-b01-088: Complementary color scheme pairs hues opposite each other on the color wheel
+- lge-b01-089: Chiaroscuro models 3D form through strong light-dark contrast
+- lge-b01-090: 1884 Madrid Exposition: Juan Luna's Spoliarium (gold) and Felix Resurreccion Hidalgo's Virgenes Cristianas (silver)
+- lge-b01-091: Bulul: Ifugao carved wooden rice-granary guardian figure
+- lge-b01-092: Bahay na bato sliding window panes use translucent capiz shell (Placuna placenta)
+- lge-b01-093: Victorio Edades (The Builders, 1928): Father of Modern Philippine Painting
+- lge-b01-094: RA 7355 (1992): Gawad sa Manlilikha ng Bayan (National Living Treasures)
+- lge-b01-095: Sculpture in the round: freestanding 3D sculpture viewable from 360 degrees
+- lge-b01-096: Leandro V. Locsin designed the CCP Complex and UP Diliman Church of the Holy Sacrifice
+- lge-b01-097: Formalist art criticism evaluates internal visual and structural elements
+- lge-b01-098: Thomas Kuhn's paradigm shift triggered by persistent, unresolved anomalies
+- lge-b01-099: Galileo's 1610 observation of Venus's full set of phases proved Venus orbits the Sun
+- lge-b01-100: Martin Heidegger's enframing (Gestell) reduces nature to standing-reserve
+- lge-b01-101: Fe del Mundo: National Scientist for Pediatrics, improvised bamboo radiant-warmer incubator
+- lge-b01-102: Angel C. Alcala: marine biologist (2014 National Scientist), pioneered artificial coral reefs
+- lge-b01-103: RA 9003 (Ecological Solid Waste Management Act of 2000): waste segregation and barangay MRFs
+- lge-b01-104: RA 10173 (Data Privacy Act of 2012): protects personal and sensitive health data
+- lge-b01-105: Jason Hickel's de-development (degrowth) thesis critiques endless material GDP growth
+- lge-b01-106: Nanotechnology manipulates matter at the 1 to 100 nanometer scale
+- lge-b01-107: Darwinian natural selection: better-adapted variants survive predation and leave more offspring
+- lge-b01-108: Bt corn expresses Bacillus thuringiensis protein to resist insect pests like the Asian corn borer
+- lge-b01-109: Partitive proportion 3:5:7 of P90,000 gives P24,000 difference between largest and smallest shares
+- lge-b01-110: Successive discounts of 20% and 15% on P2,500 yield P1,700
+- lge-b01-111: Work-rate problem (6 h and 4 h, 1 h head start) gives 3.0 hours total
+- lge-b01-112: Linear age system (6 years ago 4x, 6 years hence 2x) gives father's present age 30 years
+- lge-b01-113: Mixture evaporation (40 L of 15% salt raised to 25%) requires evaporating 16 liters
+- lge-b01-114: Arithmetic series (a4=19, a10=43) gives S12 = 348
+- lge-b01-115: Compound interest (P20,000 at 6% compounded semi-annually for 2 years) gives P22,510.18
+- lge-b01-116: Linear system (3n+2p=195, 2n+5p=240) gives n+p = P75
+- lge-b01-117: Downstream/upstream boat speed (36 km in 2 h / 3 h) gives current speed 3 km/h
+- lge-b01-118: Number property a*b = GCF(a,b)*LCM(a,b) with GCF 12, LCM 180, a=36 gives b=60
+- lge-b01-119: Rectangle perimeter 58 cm with l=2w+5 gives area 168 cm^2
+- lge-b01-120: DepEd DO 8 s. 2015 weighted mean (40% of 85, 30% of 90, 30% of 80) equals 85.0
+- lge-b01-121: Mean shift (8 scores mean 24, 9 scores mean 26) gives 9th score 42
+- lge-b01-122: Empirical rule (mean 75, SD 5): 81.5% of scores lie between 70 (-1 SD) and 85 (+2 SD)
+- lge-b01-123: Probability of sum >= 10 on two fair six-sided dice is 6/36 = 1/6
+- lge-b01-124: Combinations: committee of 3 from 5 teachers and 4 parents with >=2 teachers equals 50
+- lge-b01-125: Probability without replacement (4 red, 6 blue; 2 draws both red) equals 2/15
+- lge-b01-126: Modulo 7 arithmetic: 100 days after Wednesday is Friday (100 mod 7 = 2)
+- lge-b01-127: Fibonacci sequence (F8=21, F9=34) gives F11 = 89
+- lge-b01-128: Expected net value of P50 raffle ticket (200 tickets, P7,000 total prizes) is -P15 (loss of P15)
+- lge-b01-129: Contrapositive of p -> q is not-q -> not-p (logically equivalent)
+- lge-b01-130: Standardized z-score comparison: z_Math = +2.0 exceeds z_English = +1.0
+- lge-b01-131: Kohlberg Pre-conventional Stage 1: obedience strictly to avoid punishment/fine
+- lge-b01-132: Kant's universalizability formulation of the Categorical Imperative
+- lge-b01-133: Aristotle's Golden Mean: courage between cowardice and rashness (Nicomachean Ethics)
+- lge-b01-134: Mill's qualitative utilitarianism vs. Bentham's quantitative hedonic calculus
+- lge-b01-135: John Rawls's Veil of Ignorance within the Original Position
+- lge-b01-136: Aquinas's Principle of Double Effect distinguishing intended vs. foreseen effects
+- lge-b01-137: Appeal to common practice (ad populum) fallacy equating frequency with moral rightness
+- lge-b01-138: Virgilio Enriquez's Sikolohiyang Pilipino: kapwa as shared identity (pakikipagkapwa)
+- lge-b01-139: James Rachels's minimum conception of morality: reason and impartiality
+- lge-b01-140: Moral autonomy: principled action despite peer or institutional pressure
+- lge-b01-141: Plato's tripartite soul: rational part (logistikon) governs spirited and appetitive parts
+- lge-b01-142: David Hume's bundle theory: self as a stream of fleeting impressions and ideas
+- lge-b01-143: Gilbert Ryle's critique of Cartesian dualism as the 'Ghost in the Machine'
+- lge-b01-144: Charles Horton Cooley's Looking-Glass Self (self-feeling from others' imagined judgments)
+- lge-b01-145: George Herbert Mead's Game Stage: coordinating multiple roles via the Generalized Other
+- lge-b01-146: Erving Goffman's dramaturgy: front stage (public performance) vs. back stage (private)
+- lge-b01-147: Carl Rogers: incongruence between real self and ideal self causes psychological distress
+- lge-b01-148: Albert Bandura's self-efficacy: confidence in executing tasks to achieve a goal
+- lge-b01-149: John Suler's online disinhibition effect: weakened restraint under digital anonymity
+- lge-b01-150: Viktor Frankl's logotherapy: human motivation centered on the will to meaning
