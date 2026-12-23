@@ -426,3 +426,20 @@ describe('rescheduleMissed', () => {
     expect(reviewTopics.map((t) => t.id)).toEqual(['t-FAR-0', 't-AFAR-1', 't-AUD-2']);
   });
 });
+
+describe('rescheduleMissed review tasks', () => {
+  it('leaves missed spaced-review tasks in place', () => {
+    const plan = {
+      version: 2 as const, source: 'self' as const, createdAt: 'c', track: 'cpa' as const, examMonth: '2027-01', focus: '',
+      startDate: '2027-01-01', examDate: '2027-01-10',
+      days: [
+        { date: '2027-01-01', tasks: [{ id: 'r-x', kind: 'topic' as const, subject: 'FAR' as const, topic: 'A', count: 5 }] },
+        { date: '2027-01-02', tasks: [{ id: 't-FAR-0', kind: 'topic' as const, subject: 'FAR' as const, topic: 'B', count: 10 }] },
+        { date: '2027-01-05', tasks: [{ kind: 'flashcards' as const, subject: 'FAR' as const, count: 15 }] },
+      ],
+    };
+    const out = rescheduleMissed(plan, new Set(), '2027-01-05', (_p, d, i) => `${d}|${i}`);
+    expect(out.days[0].tasks.map((t) => t.id)).toEqual(['r-x']);
+    expect(out.days[2].tasks.map((t) => t.id)).toEqual(['t-FAR-0', undefined]);
+  });
+});

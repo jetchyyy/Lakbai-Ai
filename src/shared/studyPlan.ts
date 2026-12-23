@@ -436,7 +436,8 @@ export function rescheduleMissed(
     const kept: StudyTask[] = [];
     for (let i = 0; i < day.tasks.length; i++) {
       const task = day.tasks[i];
-      if (task.kind === 'topic' && !doneKeys.has(keyOf(plan, day.date, i))) {
+      const isReview = task.id?.startsWith('r-') ?? false;
+      if (task.kind === 'topic' && !isReview && !doneKeys.has(keyOf(plan, day.date, i))) {
         unfinished.push(task);
       } else {
         kept.push(task);
