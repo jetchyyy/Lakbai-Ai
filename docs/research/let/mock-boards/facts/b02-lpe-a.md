@@ -1,0 +1,77 @@
+# Keyed facts: b02-lpe-a (LPE mock board 2, slice a)
+
+- lpe-b02-001: Code of Ethics Art. IV Sec. 3 — duty to participate in continuing professional education (CPE) to improve competence
+- lpe-b02-002: Code of Ethics Art. V Sec. 4 — hold inviolate confidential school and associate records until officially released
+- lpe-b02-003: Code of Ethics Art. VII Sec. 2 — school officials must introduce policy changes cooperatively with teachers
+- lpe-b02-004: Code of Ethics Art. X Sec. 1 — teachers may engage in legitimate income generation that does not impair teaching
+- lpe-b02-005: RA 7836 Sec. 15 (as amended by RA 9293) — non-education bachelor's holders need at least 18 units in professional education for secondary LET
+- lpe-b02-006: RA 7836 Sec. 27 — no person may practice teaching without a valid certificate of registration and professional license
+- lpe-b02-007: Code of Ethics Art. III Sec. 2 — teacher leadership and initiative in community betterment movements
+- lpe-b02-008: DO 42 s. 2017 (PPST) — Career Stage 3 (Highly Proficient Teachers) mentor colleagues and collaborate to improve practice
+- lpe-b02-009: Code of Ethics Art. VIII Sec. 5 — prohibition on accepting unauthorized remuneration for tutoring one's own pupils
+- lpe-b02-010: Code of Ethics Art. XI Sec. 1-2 — teachers must live with dignity and self-discipline at all times
+- lpe-b02-011: RA 9293 Sec. 2 (amending RA 7836 Sec. 26) — special permit for widely acknowledged international experts
+- lpe-b02-012: RA 9155 Sec. 2, 5 — School-Based Management and shared governance at the school level
+- lpe-b02-013: RA 10157 Sec. 5 — learner's mother tongue as primary medium of instruction in Kindergarten
+- lpe-b02-014: RA 10533 Sec. 8 — part-time specialized hires in TVET/arts/sports are exempt from the LET requirement
+- lpe-b02-015: RA 10912 Sec. 6-7 — CPD Council chaired by a Professional Regulatory Board member accredits CPD providers and programs
+- lpe-b02-016: RA 10968 Sec. 5 — PQF National Coordinating Council harmonizes credit transfer and pathways across TVET and higher education
+- lpe-b02-017: RA 11476 — replaced Edukasyon sa Pagpapakatao (EsP) with GMRC and Values Education
+- lpe-b02-018: RA 9155 Sec. 7(E) — School Head is authorized to accept donations and grants for the school with proper accounting
+- lpe-b02-019: RA 10533 Sec. 4 — Enhanced Basic Education spans 1 year kindergarten, 6 years elementary, and 6 years secondary
+- lpe-b02-020: 1987 Constitution Art. XIV Sec. 2(2) — free public elementary and high school, with elementary compulsory
+- lpe-b02-021: Perennialism (Hutchins/Adler) — cultivating the intellect through enduring universal truths and classic works
+- lpe-b02-022: Realism (Aristotle) — grounding knowledge in sensory observation and empirical laws of an objective world
+- lpe-b02-023: Pragmatism (Peirce/James/Dewey) — judging the truth and value of ideas by their practical consequences
+- lpe-b02-024: Structural functionalism (Durkheim/Parsons) — socializing youth into shared norms and sorting occupational roles
+- lpe-b02-025: Symbolic interactionism (Mead/Blumer) — micro-level classroom interactions and labels shaping learner self-concept
+- lpe-b02-026: Bourdieu's cultural capital — inherited linguistic styles and academic habits rewarded by schools
+- lpe-b02-027: Pre-colonial Philippine education — informal and vocational, led by parents and babaylan/katalonan
+- lpe-b02-028: Japanese Military Order No. 2 (1942) — prioritized vocational-technical skills, love of labor, and Nippongo
+- lpe-b02-029: Trifocalization (1994) — division of governance across DepEd (formerly DECS), TESDA (RA 7796), and CHED (RA 7722)
+- lpe-b02-030: Curriculum modification — altering expected grade-level content standards or learning expectations
+- lpe-b02-031: Banks' Transformation Approach — restructuring curriculum so learners examine events from diverse cultural perspectives
+- lpe-b02-032: UDL (CAST) Multiple Means of Action and Expression — allowing varied output modes (report, podcast, 3D model)
+- lpe-b02-033: Dysgraphia — specific learning difficulty affecting handwriting legibility, spacing, and written expression
+- lpe-b02-034: ADHD classroom support — chunked tasks, visual checklists, and structured movement breaks
+- lpe-b02-035: Autism spectrum support — advance visual transition cues and quiet sensory corners to prevent overload
+- lpe-b02-036: RA 11650 Sec. 6-7 — Inclusive Learning Resource Centers (ILRCs) deliver multidisciplinary assessment and support services
+- lpe-b02-037: DO 32 s. 2017 (Gender-Responsive Basic Education) — eliminating gender-based barriers in sports and school roles
+- lpe-b02-038: Gifted enrichment — deepening inquiry within the same grade placement without grade acceleration
+- lpe-b02-039: MATATAG agenda — "MA" stands for Make the curriculum relevant for competent, active citizenship
+- lpe-b02-040: Vertical articulation — aligning prerequisite skills across successive grade levels without gaps or overlap
+- lpe-b02-041: Indigenization (DO 21 s. 2019 / RA 10533) — integrating indigenous knowledge systems and cultural heritage
+- lpe-b02-042: Curriculum balance (Ornstein & Hunkins) — proportional weight across cognitive, affective, and psychomotor domains
+- lpe-b02-043: K to 12 SHS four exits (DO 21 s. 2019) — Higher Education, Entrepreneurship, Employment, Middle-Level Skills
+- lpe-b02-044: MATATAG Grade 1 decongestion — streamlining seven learning areas to five to strengthen foundational literacy
+- lpe-b02-045: Formative curriculum evaluation — gathering pilot feedback during rollout to refine pacing and activities
+- lpe-b02-046: Curricularist roles — classroom teacher as primary implementer translating written guides into daily lessons
+- lpe-b02-047: McNeil's curriculum substitution — replacing an old textbook with a newer equivalent without altering structure
+- lpe-b02-048: Ralph Tyler's rationale — deductive model beginning with determining educational purposes and objectives
+- lpe-b02-049: Saylor, Alexander & Lewis model — Curriculum Designing immediately follows Goals, Objectives, and Domains
+- lpe-b02-050: Glatthorn's taught curriculum — what teachers actually deliver and emphasize in the classroom
+- lpe-b02-051: Problem-centered curriculum design — organizing interdisciplinary learning around real-life community issues
+- lpe-b02-052: Backward Design / UbD (Wiggins & McTighe) — Stage 1 identifies desired results, enduring understandings, and essential questions
+- lpe-b02-053: DO 42 s. 2016 DLL — Reflection section logs 80% mastery rates, remediation needs, and instructional adjustments
+- lpe-b02-054: ABCD objective model — "with 90% accuracy" specifies the Degree (criterion of acceptable mastery)
+- lpe-b02-055: Glatthorn's supported curriculum — textbooks, laboratory equipment, and facilities enabling instruction
+- lpe-b02-056: Curriculum scope — breadth and depth of content covered at a given grade level
+- lpe-b02-057: Deductive method — presenting a general rule or formula first, then applying it to specific cases
+- lpe-b02-058: Explicit instruction / Gradual Release (Rosenshine; Fisher & Frey) — I do, We do, You do progression
+- lpe-b02-059: Bybee's 5E model — Explore phase gives hands-on investigation before formal terminology is introduced
+- lpe-b02-060: Gallery Walk — groups post artifacts and rotate to inspect and leave peer feedback
+- lpe-b02-061: Fishbowl discussion — inner circle discusses while outer circle observes argumentation before swapping roles
+- lpe-b02-062: Numbered Heads Together (Kagan) — numbered team members ensure all know the answer before one number is called
+- lpe-b02-063: Reciprocal teaching (Palincsar & Brown) — student-led text dialogue using predicting, questioning, clarifying, and summarizing
+- lpe-b02-064: Probing questions — follow-up prompts asking learners to clarify or justify answers with evidence
+- lpe-b02-065: Divergent questions — open-ended prompts inviting multiple reasoned solutions or interpretations
+- lpe-b02-066: Project-Based Learning — sustained inquiry culminating in creating and presenting a tangible public product
+- lpe-b02-067: Kounin's withitness — communicating awareness of all classroom behavior and intervening before disruption spreads
+- lpe-b02-068: Kounin's dangle — abruptly leaving an instructional activity hanging midstream to attend to something else
+- lpe-b02-069: Glasser's Choice Theory — helping learners evaluate whether behavior meets basic needs and plan better choices
+- lpe-b02-070: Dreikurs' mistaken goal of Power — defiance provoking the teacher into a confrontation or power struggle
+- lpe-b02-071: Dreikurs' natural consequence — outcome occurring directly from reality without teacher intervention
+- lpe-b02-072: Proximity control — moving calmly near an off-task learner to redirect behavior non-verbally
+- lpe-b02-073: Gordon's TET I-message — non-judgmentally stating behavior, tangible effect, and teacher feeling
+- lpe-b02-074: U-shape / semicircle seating — arrangement maximizing eye contact and peer dialogue in whole-class seminars
+- lpe-b02-075: DO 40 s. 2012 (Child Protection Policy) — prohibits corporal punishment and mandates positive, non-violent discipline
