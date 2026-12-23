@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Clock, Crown, Lock, XCircle, LockOpen } from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Clock, Crown, Lock, LockOpen, XCircle } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
@@ -10,12 +10,14 @@ import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useIsPro } from '../lib/plan';
 import { useTrack, type Track } from '../lib/tracks';
-import { paperMinutesFor, papersFor } from '../lib/mockExam';
 import subjectsData from '../data/subjects.json';
-import { OPTION_LETTERS, isCorrectAnswer } from '../lib/sata';
+import { OPTION_LETTERS, correctIndexes, isCorrectAnswer, isPicked, isSata, toggleOption } from '../lib/sata';
 import { recordStudyActivity } from '../lib/activity';
 import { recordEvents } from '../game/store';
 import { AVAILABLE_BOARDS, loadPaper } from '../data/mockBoards';
+import { AVAILABLE_LET_BOARDS, loadLetPaper } from '../data/mockBoards/let';
+import { loadSubjects } from '../data/content';
+import { QUESTIONS_BY_SUBJECT } from '../data/questionBank';
 import {
   BOARD_COUNT,
   BOARD_DAYS,
@@ -33,18 +35,40 @@ import {
   paperDone,
   secondsLeft,
   type BoardPaper,
+  type BoardResult,
   type BoardsProgress,
   type PaperProgress,
 } from '../lib/mockBoards';
-import type { Question, Situation } from '../types';
+import {
+  LET_BOARDS_KEY,
+  LET_BOARD_COUNT,
+  LET_PASS_AVERAGE,
+  LET_PASS_MINIMUM,
+  letBoardDone,
+  letBoardLock,
+  letBoardTier,
+  letNextPaper,
+  letPaperItems,
+  letPaperSeconds,
+  letPapersFor,
+  letResult,
+  majorBoardItems,
+  type LetBoardsProgress,
+  type LetMajor,
+  type LetPaper,
+} from '../lib/letBoards';
+import type { Question, Situation, SubjectCode } from '../types';
 
-type Item = Question & { situation: string; situationNo: number };
+type BoardItem = Question & { situation?: string; situationNo?: number };
+type AnyProgress = Record<string, Partial<Record<string, PaperProgress>>>;
 
 const TIER_LABEL = { 1: 'Standard', 2: 'Harder', 3: 'Hardest' } as const;
+const SUBJECT_NAMES = Object.fromEntries((subjectsData as { code: string; name: string }[]).map((s) => [s.code, s.name]));
 
-function useBoardsProgress() {
-  return useLocalStorage<BoardsProgress>(MOCK_BOARDS_KEY, {});
-}
+const formatHours = (seconds: number): string => {
+  const h = seconds / 3600;
+  return `${h} ${h === 1 ? 'hour' : 'hours'}`;
+};
 
 const BackLink: React.FC<{ to: string; label?: string }> = ({ to, label = 'Back' }) => {
   const navigate = useNavigate();
@@ -58,79 +82,190 @@ const BackLink: React.FC<{ to: string; label?: string }> = ({ to, label = 'Back'
   );
 };
 
-const SUBJECT_NAMES = Object.fromEntries((subjectsData as { code: string; name: string }[]).map((s) => [s.code, s.name]));
+function itemsOf(data: Situation[]): BoardItem[] {
+  return data.flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
+}
 
-const LetMockBoardsComingSoon: React.FC<{ track: Track }> = ({ track }) => {
-  const navigate = useNavigate();
-  const papers = papersFor(track) ?? {};
-  const major = track.subjects.find((s) => s !== 'LGE' && s !== 'LPE');
-  const levelLabel = major ? `Secondary · ${SUBJECT_NAMES[major] ?? major}` : 'Elementary';
-  const minPaper = track.mock.minPaper ?? 50;
-
-  return (
-    <PageWrapper>
-      <BackLink to="/" />
-      <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">Mock Boards</h1>
-      <p className="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">{levelLabel}</p>
-      <p className="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-        {track.mock.passing}% average, no test below {minPaper}%.
-      </p>
-
-      <Card className="mt-6 p-6 md:p-8 max-w-xl">
-        <p className="font-display font-bold text-lg text-slate-900 dark:text-slate-50">LET mock boards are coming soon</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
-          Full curated LET board sittings are not ready yet. You can still take timed per-paper mock exams drawn fresh from your papers:
-        </p>
-        <ul className="mt-4 space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-          {Object.entries(papers).map(([code, items]) => (
-            <li key={code}>
-              · {code} ({SUBJECT_NAMES[code] ?? code}) · {items} items · {paperMinutesFor(track.mock, code as keyof typeof papers) / 60} hours
-            </li>
-          ))}
-        </ul>
-        <Button className="mt-6" onClick={() => navigate('/mock-exam')}>
-          Go to timed Mock Exam
-        </Button>
-      </Card>
-    </PageWrapper>
-  );
-};
-
-/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE boards + LET coming-soon state. */
+/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE and LET mock boards. */
 export const MockBoards: React.FC = () => {
   const track = useTrack();
   const { board, paper } = useParams();
-  if (track.id === 'let') return <LetMockBoardsComingSoon track={track} />;
+  if (track.id === 'let') return <LetMockBoards track={track} board={board} paper={paper} />;
   if (track.id !== 'nle') return <Navigate to="/mock-exam" replace />;
+  return <NleMockBoards board={board} paper={paper} />;
+};
+
+const NleMockBoards: React.FC<{ board?: string; paper?: string }> = ({ board, paper }) => {
+  const isPro = useIsPro();
+  const [progress, setProgress] = useLocalStorage<BoardsProgress>(MOCK_BOARDS_KEY, {});
   const n = Number(board);
-  if (!board) return <BoardList />;
+
+  if (!board) {
+    return (
+      <BoardList
+        boardCount={BOARD_COUNT}
+        description={`${BOARD_COUNT} full NLE mock boards. Each has the five papers, NP1 to NP5, 100 items and 2 hours each. Day 1 is NP1 to NP3 and Day 2 is NP4 and NP5, or take all five in one go. Finish a board to open the next one. Each set of five boards is harder than the last.`}
+        ruleText={`You pass when your average is ${PASS_AVERAGE}% or higher and no paper is below ${PASS_MINIMUM}%, the same rule as the real NLE.`}
+        progress={progress}
+        papers={BOARD_PAPERS}
+        getLock={(b) => boardLock(progress, b, { isPro, available: AVAILABLE_BOARDS })}
+        getResult={(b) => nleResult(progress[b])}
+        isDone={(b) => boardDone(progress, b)}
+        getNext={(b) => nextPaper(progress, b)}
+        cardMeta={(b) => `${TIER_LABEL[boardTier(b)]} · 500 items · 5 papers${b === 1 ? ' · Free' : ''}`}
+      />
+    );
+  }
+
   if (!Number.isInteger(n) || n < 1 || n > BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
   const code = paper?.toUpperCase() as BoardPaper | undefined;
   if (paper && !BOARD_PAPERS.includes(code!)) return <Navigate to={`/mock-boards/${n}`} replace />;
-  return <BoardGate board={n} paper={code} />;
+
+  return (
+    <BoardGate
+      board={n}
+      boardCount={BOARD_COUNT}
+      paper={code}
+      lock={boardLock(progress, n, { isPro, available: AVAILABLE_BOARDS })}
+      progress={progress}
+      setProgress={setProgress as React.Dispatch<React.SetStateAction<AnyProgress>>}
+      loadItems={(b, p) => loadPaper(b, p as BoardPaper).then(itemsOf)}
+      nextPaper={nextPaper(progress, n)}
+      boardDone={boardDone(progress, n)}
+      result={nleResult(progress[n])}
+      passAverage={PASS_AVERAGE}
+      passMinimum={PASS_MINIMUM}
+      overviewSubtitle={`${TIER_LABEL[boardTier(n)]} difficulty · 5 papers · 100 items and 2 hours each. Answers are shown only after you submit a paper.`}
+      sections={BOARD_DAYS.map((papersOfDay, d) => ({
+        title: `Day ${d + 1}`,
+        papers: papersOfDay.map((c) => ({ code: c, items: 100, seconds: PAPER_SECONDS })),
+      }))}
+      day1Banner={
+        BOARD_DAYS[0].every((p) => paperDone(progress[n]?.[p])) && !BOARD_DAYS[1].some((p) => progress[n]?.[p])
+          ? {
+              title: 'Day 1 is done.',
+              body: 'On the real NLE, Day 2 (NP4 and NP5) is the next day. Rest and come back, or take Day 2 now to see your board result sooner.',
+            }
+          : undefined
+      }
+      paperSeconds={() => PAPER_SECONDS}
+      dayLabel={(p) => `Day ${dayOf(p as BoardPaper)}`}
+      hasSituations
+    />
+  );
 };
 
-const BoardList: React.FC = () => {
-  const navigate = useNavigate();
+const LetMockBoards: React.FC<{ track: Track; board?: string; paper?: string }> = ({ track, board, paper }) => {
   const isPro = useIsPro();
-  const [progress] = useBoardsProgress();
+  const [progress, setProgress] = useLocalStorage<LetBoardsProgress>(LET_BOARDS_KEY, {});
+  const major = track.subjects.find((s) => s !== 'LGE' && s !== 'LPE') as LetMajor | undefined;
+  const papers = letPapersFor(major);
+  const levelLabel = major ? `Secondary · ${SUBJECT_NAMES[major] ?? major}` : 'Elementary';
+  const totalItems = papers.reduce((sum, p) => sum + letPaperItems(p), 0);
+  const n = Number(board);
+
+  if (!board) {
+    return (
+      <BoardList
+        boardCount={LET_BOARD_COUNT}
+        levelLabel={levelLabel}
+        description={`${LET_BOARD_COUNT} full LET mock boards. Papers go in order: ${papers.join(' → ')}. Finish a board to open the next one. Each set of five boards is harder than the last.`}
+        ruleText={`Pass: ${LET_PASS_AVERAGE}% average, no test below ${LET_PASS_MINIMUM}%.`}
+        progress={progress}
+        papers={papers}
+        getLock={(b) => letBoardLock(progress, b, { isPro, available: AVAILABLE_LET_BOARDS, letMajor: major })}
+        getResult={(b) => letResult(progress[b], major)}
+        isDone={(b) => letBoardDone(progress, b, major)}
+        getNext={(b) => letNextPaper(progress, b, major)}
+        cardMeta={(b) =>
+          `${TIER_LABEL[letBoardTier(b)]} · ${totalItems} items · ${papers.length} papers${b === 1 ? ' · Free' : ''}`
+        }
+      />
+    );
+  }
+
+  if (!Number.isInteger(n) || n < 1 || n > LET_BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
+  const code = paper?.toUpperCase() as LetPaper | undefined;
+  if (paper && !papers.includes(code!)) return <Navigate to={`/mock-boards/${n}`} replace />;
+
+  const loadLetItems = async (b: number, p: string): Promise<BoardItem[]> => {
+    if (p === 'LGE' || p === 'LPE') return loadLetPaper(b, p);
+    const subj = p as SubjectCode;
+    await loadSubjects([subj], ['quizzes']);
+    return majorBoardItems(b, subj, QUESTIONS_BY_SUBJECT[subj] ?? [], letPaperItems(p as LetPaper));
+  };
+
+  return (
+    <BoardGate
+      board={n}
+      boardCount={LET_BOARD_COUNT}
+      paper={code}
+      lock={letBoardLock(progress, n, { isPro, available: AVAILABLE_LET_BOARDS, letMajor: major })}
+      progress={progress}
+      setProgress={setProgress as React.Dispatch<React.SetStateAction<AnyProgress>>}
+      loadItems={loadLetItems}
+      nextPaper={letNextPaper(progress, n, major)}
+      boardDone={letBoardDone(progress, n, major)}
+      result={letResult(progress[n], major)}
+      passAverage={LET_PASS_AVERAGE}
+      passMinimum={LET_PASS_MINIMUM}
+      overviewSubtitle={`${levelLabel} · ${TIER_LABEL[letBoardTier(n)]} difficulty · ${papers.length} papers. Answers are shown only after you submit a paper.`}
+      sections={[
+        {
+          papers: papers.map((c) => ({
+            code: c,
+            label: `${c} · ${SUBJECT_NAMES[c] ?? c}`,
+            items: letPaperItems(c),
+            seconds: letPaperSeconds(c),
+          })),
+        },
+      ]}
+      paperSeconds={(p) => letPaperSeconds(p as LetPaper)}
+    />
+  );
+};
+
+interface BoardListProps {
+  boardCount: number;
+  levelLabel?: string;
+  description: string;
+  ruleText: string;
+  progress: AnyProgress;
+  papers: readonly string[];
+  getLock: (board: number) => 'soon' | 'pro' | 'previous' | null;
+  getResult: (board: number) => BoardResult<string>;
+  isDone: (board: number) => boolean;
+  getNext: (board: number) => string | null;
+  cardMeta: (board: number) => string;
+}
+
+const BoardList: React.FC<BoardListProps> = ({
+  boardCount,
+  levelLabel,
+  description,
+  ruleText,
+  progress,
+  papers,
+  getLock,
+  getResult,
+  isDone,
+  getNext,
+  cardMeta,
+}) => {
+  const navigate = useNavigate();
   return (
     <PageWrapper>
       <BackLink to="/" />
       <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">Mock Boards</h1>
-      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-        {BOARD_COUNT} full NLE mock boards. Each has the five papers, NP1 to NP5, 100 items and 2 hours each. Day 1 is NP1 to NP3
-        and Day 2 is NP4 and NP5, or take all five in one go. Finish a board to open the next one. Each set of five boards is harder than the last.
-      </p>
-      <p className="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
-        You pass when your average is {PASS_AVERAGE}% or higher and no paper is below {PASS_MINIMUM}%, the same rule as the real NLE.
-      </p>
+      {levelLabel && <p className="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">{levelLabel}</p>}
+      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">{description}</p>
+      <p className="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">{ruleText}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-        {Array.from({ length: BOARD_COUNT }, (_, i) => i + 1).map((b) => {
-          const lock = boardLock(progress, b, { isPro, available: AVAILABLE_BOARDS });
-          const result = nleResult(progress[b]);
-          const done = boardDone(progress, b);
-          const started = BOARD_PAPERS.some((p) => progress[b]?.[p]);
+        {Array.from({ length: boardCount }, (_, i) => i + 1).map((b) => {
+          const lock = getLock(b);
+          const result = getResult(b);
+          const done = isDone(b);
+          const started = papers.some((p) => progress[b]?.[p]);
           const openable = lock === null || lock === 'pro';
           return (
             <button
@@ -140,20 +275,24 @@ const BoardList: React.FC = () => {
               onClick={() => navigate(`/mock-boards/${b}`)}
               className="group text-left disabled:cursor-not-allowed"
             >
-              <Card className={`p-5 h-full border-2 border-transparent transition-colors ${openable ? 'group-hover:border-blue-300 dark:group-hover:border-blue-800' : 'opacity-60'}`}>
+              <Card
+                className={`p-5 h-full border-2 border-transparent transition-colors ${
+                  openable ? 'group-hover:border-blue-300 dark:group-hover:border-blue-800' : 'opacity-60'
+                }`}
+              >
                 <div className="flex items-center justify-between">
                   <span className="font-display font-extrabold text-xl text-slate-900 dark:text-slate-50">Board {b}</span>
                   {lock === 'pro' ? (
-                    <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-600"><Crown className="w-3.5 h-3.5" /> Pro</span>
+                    <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-600">
+                      <Crown className="w-3.5 h-3.5" /> Pro
+                    </span>
                   ) : lock ? (
                     <Lock className="w-4 h-4 text-slate-400" />
                   ) : (
                     <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
                   )}
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  {TIER_LABEL[boardTier(b)]} · 500 items · 5 papers{b === 1 ? ' · Free' : ''}
-                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{cardMeta(b)}</p>
                 <p className="mt-3 text-xs font-bold">
                   {lock === 'soon' ? (
                     <span className="text-slate-400">Coming soon</span>
@@ -166,7 +305,7 @@ const BoardList: React.FC = () => {
                       <span className="text-red-600">Not passed · {result.average}% average</span>
                     )
                   ) : started ? (
-                    <span className="text-blue-600">In progress · next {nextPaper(progress, b)}</span>
+                    <span className="text-blue-600">In progress · next {getNext(b)}</span>
                   ) : (
                     <span className="text-slate-600 dark:text-slate-300">Not started</span>
                   )}
@@ -180,20 +319,68 @@ const BoardList: React.FC = () => {
   );
 };
 
+interface OverviewSection {
+  title?: string;
+  papers: { code: string; label?: string; items: number; seconds: number }[];
+}
+
+interface BoardGateProps {
+  board: number;
+  boardCount: number;
+  paper?: string;
+  lock: 'soon' | 'pro' | 'previous' | null;
+  progress: AnyProgress;
+  setProgress: React.Dispatch<React.SetStateAction<AnyProgress>>;
+  loadItems: (board: number, paper: string) => Promise<BoardItem[]>;
+  nextPaper: string | null;
+  boardDone: boolean;
+  result: BoardResult<string>;
+  passAverage: number;
+  passMinimum: number;
+  overviewSubtitle: string;
+  sections: OverviewSection[];
+  day1Banner?: { title: string; body: string };
+  paperSeconds: (paper: string) => number;
+  dayLabel?: (paper: string) => string;
+  hasSituations?: boolean;
+}
+
 /** Checks the board can be opened, then shows the overview, or loads one paper and shows it. */
-const BoardGate: React.FC<{ board: number; paper?: BoardPaper }> = ({ board, paper }) => {
-  const isPro = useIsPro();
-  const [progress] = useBoardsProgress();
-  const [data, setData] = useState<Situation[] | null>(null);
+const BoardGate: React.FC<BoardGateProps> = ({
+  board,
+  boardCount,
+  paper,
+  lock,
+  progress,
+  setProgress,
+  loadItems,
+  nextPaper: next,
+  boardDone: done,
+  result,
+  passAverage,
+  passMinimum,
+  overviewSubtitle,
+  sections,
+  day1Banner,
+  paperSeconds,
+  dayLabel,
+  hasSituations,
+}) => {
+  const [items, setItems] = useState<BoardItem[] | null>(null);
   const [error, setError] = useState(false);
-  const lock = boardLock(progress, board, { isPro, available: AVAILABLE_BOARDS });
 
   useEffect(() => {
     if (lock !== null || !paper) return;
     let live = true;
-    setData(null);
-    loadPaper(board, paper).then((d) => live && setData(d)).catch(() => live && setError(true));
-    return () => { live = false; };
+    setItems(null);
+    setError(false);
+    loadItems(board, paper)
+      .then((d) => live && setItems(d))
+      .catch(() => live && setError(true));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [board, paper, lock]);
 
   if (lock === 'pro') {
@@ -216,8 +403,24 @@ const BoardGate: React.FC<{ board: number; paper?: BoardPaper }> = ({ board, pap
       </PageWrapper>
     );
   }
-  if (!paper) return <BoardOverview board={board} />;
-  if (!data) {
+  if (!paper) {
+    return (
+      <BoardOverview
+        board={board}
+        boardCount={boardCount}
+        progress={progress}
+        next={next}
+        done={done}
+        result={result}
+        passAverage={passAverage}
+        passMinimum={passMinimum}
+        subtitle={overviewSubtitle}
+        sections={sections}
+        day1Banner={day1Banner}
+      />
+    );
+  }
+  if (!items) {
     return (
       <PageWrapper>
         <div className="flex items-center justify-center min-h-[400px]">
@@ -227,28 +430,63 @@ const BoardGate: React.FC<{ board: number; paper?: BoardPaper }> = ({ board, pap
     );
   }
   const p = progress[board]?.[paper];
-  if (paperDone(p)) return <PaperReview board={board} paper={paper} data={data} />;
+  if (paperDone(p)) {
+    return <PaperReview board={board} paper={paper} items={items} progress={p!} passMinimum={passMinimum} />;
+  }
   // Papers go in order, like the real exam.
-  if (nextPaper(progress, board) !== paper) return <Navigate to={`/mock-boards/${board}`} replace />;
-  return <PaperSession key={`${board}-${paper}`} board={board} paper={paper} data={data} />;
+  if (next !== paper) return <Navigate to={`/mock-boards/${board}`} replace />;
+  return (
+    <PaperSession
+      key={`${board}-${paper}`}
+      board={board}
+      paper={paper}
+      dayLabel={dayLabel?.(paper)}
+      items={items}
+      paperSeconds={paperSeconds(paper)}
+      hasSituations={hasSituations}
+      progress={p}
+      onSave={(nextProgress) =>
+        setProgress((prev) => ({ ...prev, [board]: { ...prev[board], [paper]: nextProgress } }))
+      }
+    />
+  );
 };
 
-const BoardOverview: React.FC<{ board: number }> = ({ board }) => {
+interface BoardOverviewProps {
+  board: number;
+  boardCount: number;
+  progress: AnyProgress;
+  next: string | null;
+  done: boolean;
+  result: BoardResult<string>;
+  passAverage: number;
+  passMinimum: number;
+  subtitle: string;
+  sections: OverviewSection[];
+  day1Banner?: { title: string; body: string };
+}
+
+const BoardOverview: React.FC<BoardOverviewProps> = ({
+  board,
+  boardCount,
+  progress,
+  next,
+  done,
+  result,
+  passAverage,
+  passMinimum,
+  subtitle,
+  sections,
+  day1Banner,
+}) => {
   const navigate = useNavigate();
-  const [progress] = useBoardsProgress();
   const papers = progress[board];
-  const next = nextPaper(progress, board);
-  const result = nleResult(papers);
-  const day1Done = BOARD_DAYS[0].every((p) => paperDone(papers?.[p]));
-  const day2Started = BOARD_DAYS[1].some((p) => papers?.[p]);
 
   return (
     <PageWrapper>
       <BackLink to="/mock-boards" label="All boards" />
       <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">Mock Board {board}</h1>
-      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-        {TIER_LABEL[boardTier(board)]} difficulty · 5 papers · 100 items and 2 hours each. Answers are shown only after you submit a paper.
-      </p>
+      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{subtitle}</p>
 
       {result.average !== null && (
         <Card className={`mt-6 p-5 border-l-4 ${result.passed ? 'border-l-emerald-500' : 'border-l-red-500'}`}>
@@ -260,31 +498,35 @@ const BoardOverview: React.FC<{ board: number }> = ({ board }) => {
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {result.passed
-                  ? `Average of ${PASS_AVERAGE}% or more and every paper at ${PASS_MINIMUM}% or more.`
+                  ? `Average of ${passAverage}% or more and every paper at ${passMinimum}% or more.`
                   : [
-                      result.average < PASS_AVERAGE ? `Your average is below ${PASS_AVERAGE}%.` : null,
-                      result.below.length ? `${result.below.join(', ')} ${result.below.length > 1 ? 'are' : 'is'} below ${PASS_MINIMUM}%.` : null,
-                    ].filter(Boolean).join(' ')}
+                      result.average < passAverage ? `Your average is below ${passAverage}%.` : null,
+                      result.below.length
+                        ? `${result.below.join(', ')} ${result.below.length > 1 ? 'are' : 'is'} below ${passMinimum}%.`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
               </p>
             </div>
           </div>
         </Card>
       )}
 
-      {day1Done && !day2Started && (
+      {day1Banner && (
         <Card className="mt-6 p-5 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40">
-          <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Day 1 is done.</p>
-          <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-            On the real NLE, Day 2 (NP4 and NP5) is the next day. Rest and come back, or take Day 2 now to see your board result sooner.
-          </p>
+          <p className="text-sm font-bold text-slate-800 dark:text-slate-100">{day1Banner.title}</p>
+          <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{day1Banner.body}</p>
         </Card>
       )}
 
-      {BOARD_DAYS.map((papersOfDay, d) => (
-        <section key={d} className="mt-6">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Day {d + 1}</h2>
+      {sections.map((sec, sIdx) => (
+        <section key={sec.title ?? sIdx} className="mt-6">
+          {sec.title && (
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">{sec.title}</h2>
+          )}
           <div className="grid gap-3">
-            {papersOfDay.map((code) => {
+            {sec.papers.map(({ code, label, items, seconds }) => {
               const p = papers?.[code];
               const isNext = next === code;
               const percent = result.percents[code];
@@ -292,23 +534,27 @@ const BoardOverview: React.FC<{ board: number }> = ({ board }) => {
               return (
                 <Card key={code} className="p-4 flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-display font-extrabold text-slate-900 dark:text-slate-50">{code}</p>
+                    <p className="font-display font-extrabold text-slate-900 dark:text-slate-50">{label ?? code}</p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       {percent !== undefined ? (
-                        <span className={percent < PASS_MINIMUM ? 'text-red-600 font-bold' : 'text-emerald-600 font-bold'}>
+                        <span className={percent < passMinimum ? 'text-red-600 font-bold' : 'text-emerald-600 font-bold'}>
                           {p?.score}/{p?.total} · {percent}%
                         </span>
                       ) : running ? (
                         <span className="text-blue-600 font-bold">In progress</span>
                       ) : (
-                        '100 items · 2 hours'
+                        `${items} items · ${formatHours(seconds)}`
                       )}
                     </p>
                   </div>
                   {paperDone(p) ? (
-                    <Button variant="secondary" onClick={() => navigate(`/mock-boards/${board}/${code.toLowerCase()}`)}>Review</Button>
+                    <Button variant="secondary" onClick={() => navigate(`/mock-boards/${board}/${code.toLowerCase()}`)}>
+                      Review
+                    </Button>
                   ) : isNext ? (
-                    <Button onClick={() => navigate(`/mock-boards/${board}/${code.toLowerCase()}`)}>{running ? 'Continue' : 'Start'}</Button>
+                    <Button onClick={() => navigate(`/mock-boards/${board}/${code.toLowerCase()}`)}>
+                      {running ? 'Continue' : 'Start'}
+                    </Button>
                   ) : (
                     <Lock className="w-4 h-4 text-slate-300" />
                   )}
@@ -319,7 +565,7 @@ const BoardOverview: React.FC<{ board: number }> = ({ board }) => {
         </section>
       ))}
 
-      {boardDone(progress, board) && board < BOARD_COUNT && (
+      {done && board < boardCount && (
         <Button className="mt-6" onClick={() => navigate('/mock-boards')}>
           <LockOpen className="w-4 h-4 mr-1.5" /> Board {board + 1} is open
         </Button>
@@ -328,50 +574,76 @@ const BoardOverview: React.FC<{ board: number }> = ({ board }) => {
   );
 };
 
-function itemsOf(data: Situation[]): Item[] {
-  return data.flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
+interface PaperSessionProps {
+  board: number;
+  paper: string;
+  dayLabel?: string;
+  items: BoardItem[];
+  paperSeconds: number;
+  hasSituations?: boolean;
+  progress?: PaperProgress;
+  onSave: (next: PaperProgress) => void;
 }
 
-const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation[] }> = ({ board, paper, data }) => {
+const PaperSession: React.FC<PaperSessionProps> = ({
+  board,
+  paper,
+  dayLabel,
+  items,
+  paperSeconds,
+  hasSituations,
+  progress: p,
+  onSave,
+}) => {
   const navigate = useNavigate();
-  const [progress, setProgress] = useBoardsProgress();
-  const items = useMemo(() => itemsOf(data), [data]);
-  const p = progress[board]?.[paper];
   const [idx, setIdx] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
-  const save = (next: PaperProgress) =>
-    setProgress((prev) => ({ ...prev, [board]: { ...prev[board], [paper]: next } }));
-
   const finish = (current: PaperProgress) => {
     const score = items.reduce((a, q, i) => a + (isCorrectAnswer(q, current.answers[i]) ? 1 : 0), 0);
     const answered = Object.keys(current.answers).length;
-    save({ ...current, finishedAt: Date.now(), score, total: items.length });
+    onSave({ ...current, finishedAt: Date.now(), score, total: items.length });
     if (answered > 0) {
-      recordStudyActivity({ questionsAnswered: answered, correct: score, seconds: Math.min(PAPER_SECONDS, Math.round((Date.now() - current.startedAt) / 1000)) });
+      recordStudyActivity({
+        questionsAnswered: answered,
+        correct: score,
+        seconds: Math.min(paperSeconds, Math.round((Date.now() - current.startedAt) / 1000)),
+      });
       let combo = 0;
-      recordEvents(items.flatMap((q, i) => {
-        const chosen = current.answers[i];
-        if (chosen === undefined) return [];
-        const correct = isCorrectAnswer(q, chosen);
-        combo = correct ? combo + 1 : 0;
-        return [{ type: 'answer' as const, subject: paper, category: q.category ?? 'theory', correct, combo, source: 'mock' as const }];
-      }));
+      recordEvents(
+        items.flatMap((q, i) => {
+          const chosen = current.answers[i];
+          if (chosen === undefined) return [];
+          const correct = isCorrectAnswer(q, chosen);
+          combo = correct ? combo + 1 : 0;
+          return [
+            {
+              type: 'answer' as const,
+              subject: paper as SubjectCode,
+              category: q.category ?? 'theory',
+              correct,
+              combo,
+              source: 'mock' as const,
+            },
+          ];
+        }),
+      );
     }
     navigate(`/mock-boards/${board}`);
   };
 
-  const left = p ? secondsLeft(p, now) : PAPER_SECONDS;
+  const clampedLeft = p ? secondsLeft(p, now, paperSeconds) : paperSeconds;
+
   useEffect(() => {
     if (!p) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, [p]);
   useEffect(() => {
-    if (p && left === 0) finish(p);
+    if (p && clampedLeft === 0) finish(p);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [left, p]);
+  }, [clampedLeft, p]);
 
   if (!p) {
     return (
@@ -379,14 +651,19 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
         <BackLink to={`/mock-boards/${board}`} />
         <Card className="max-w-lg mx-auto p-6 md:p-8 text-center border-t-8 border-t-blue-600">
           <Clock className="w-10 h-10 text-blue-600 mx-auto mb-3" />
-          <h1 className="font-display font-bold text-xl text-slate-900 dark:text-slate-50">Board {board} · {paper} · Day {dayOf(paper)}</h1>
+          <h1 className="font-display font-bold text-xl text-slate-900 dark:text-slate-50">
+            Board {board} · {paper}
+            {dayLabel ? ` · ${dayLabel}` : ''}
+          </h1>
           <ul className="text-sm text-slate-600 dark:text-slate-300 mt-4 space-y-2 text-left">
-            <li>· {items.length} items in 20 situations, 2 hours.</li>
+            <li>
+              · {items.length} items{hasSituations ? ' in 20 situations' : ''}, {formatHours(paperSeconds)}.
+            </li>
             <li>· The clock keeps running if you leave the page, like the real exam. Your answers are saved as you go.</li>
             <li>· Correct answers and explanations are shown after you submit.</li>
             <li>· When time runs out, the paper is submitted for you.</li>
           </ul>
-          <Button className="mt-6" fullWidth onClick={() => save({ answers: {}, startedAt: Date.now() })}>
+          <Button className="mt-6" fullWidth onClick={() => onSave({ answers: {}, startedAt: Date.now() })}>
             Start {paper}
           </Button>
         </Card>
@@ -395,9 +672,21 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
   }
 
   const q = items[idx];
-  const situationItems = items.flatMap((x, i) => (x.situationNo === q.situationNo ? [i + 1] : []));
+  const situationItems =
+    q.situationNo !== undefined ? items.flatMap((x, i) => (x.situationNo === q.situationNo ? [i + 1] : [])) : [];
   const answeredCount = Object.keys(p.answers).length;
-  const pick = (option: number) => save({ ...p, answers: { ...p.answers, [idx]: option } });
+  const sata = isSata(q);
+  const pick = (option: number) => {
+    if (!sata) {
+      onSave({ ...p, answers: { ...p.answers, [idx]: option } });
+      return;
+    }
+    const nextMask = toggleOption(p.answers[idx], option);
+    const nextAnswers = { ...p.answers };
+    if (nextMask === undefined) delete nextAnswers[idx];
+    else nextAnswers[idx] = nextMask;
+    onSave({ ...p, answers: nextAnswers });
+  };
 
   if (confirming) {
     return (
@@ -407,11 +696,16 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
           <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">Submit {paper}?</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
             You answered {answeredCount} of {items.length} items.
-            {answeredCount < items.length && ` ${items.length - answeredCount} are still blank and will count as wrong.`} You can't change answers after submitting.
+            {answeredCount < items.length && ` ${items.length - answeredCount} are still blank and will count as wrong.`} You can't
+            change answers after submitting.
           </p>
           <div className="flex gap-3">
-            <Button variant="secondary" onClick={() => setConfirming(false)} fullWidth>Go back</Button>
-            <Button variant="success" onClick={() => finish(p)} fullWidth>Submit</Button>
+            <Button variant="secondary" onClick={() => setConfirming(false)} fullWidth>
+              Go back
+            </Button>
+            <Button variant="success" onClick={() => finish(p)} fullWidth>
+              Submit
+            </Button>
           </div>
         </Card>
       </PageWrapper>
@@ -427,25 +721,35 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
         >
           <ArrowLeft className="w-4 h-4" /> Leave (clock keeps running)
         </button>
-        <Timer time={left} isCountdown totalTime={PAPER_SECONDS} />
+        <Timer time={clampedLeft} isCountdown totalTime={paperSeconds} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         <div className="lg:col-span-3 space-y-6">
-          <Card className="p-5 md:p-6 border-l-4 border-l-blue-600">
-            <p className="text-[10px] font-extrabold tracking-wider text-blue-600 dark:text-blue-400 uppercase mb-2">
-              {paper} · Situation {q.situationNo} · Items {situationItems[0]}&ndash;{situationItems[situationItems.length - 1]}
-            </p>
-            <p className="text-sm md:text-[15px] italic leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">{q.situation}</p>
-          </Card>
+          {q.situation && (
+            <Card className="p-5 md:p-6 border-l-4 border-l-blue-600">
+              <p className="text-[10px] font-extrabold tracking-wider text-blue-600 dark:text-blue-400 uppercase mb-2">
+                {paper} · Situation {q.situationNo} · Items {situationItems[0]}&ndash;{situationItems[situationItems.length - 1]}
+              </p>
+              <p className="text-sm md:text-[15px] italic leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
+                {q.situation}
+              </p>
+            </Card>
+          )}
           <Card className="p-6">
             <span className="inline-block mb-4 text-[10px] font-extrabold px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400">
               ITEM {idx + 1} OF {items.length}
             </span>
-            <QuestionStem text={q.question} className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed mb-6" />
+            <QuestionStem
+              text={q.question}
+              className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed mb-6"
+            />
+            {sata && (
+              <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-3">Select all that apply.</p>
+            )}
             <div className="grid grid-cols-1 gap-3">
               {q.options.map((option, o) => {
-                const picked = p.answers[idx] === o;
+                const picked = isPicked(q, p.answers[idx], o);
                 return (
                   <button
                     key={o}
@@ -456,9 +760,13 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
                         : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/40'
                     }`}
                   >
-                    <span className={`flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold shrink-0 border ${
-                      picked ? 'bg-blue-600 border-blue-600 text-white' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
-                    }`}>
+                    <span
+                      className={`flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold shrink-0 border ${
+                        picked
+                          ? 'bg-blue-600 border-blue-600 text-white'
+                          : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
                       {OPTION_LETTERS[o]}
                     </span>
                     <span className="pt-0.5 leading-relaxed">{option}</span>
@@ -472,9 +780,13 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
               <ChevronLeft className="w-4 h-4 mr-1" /> Previous
             </Button>
             {idx === items.length - 1 ? (
-              <Button variant="success" onClick={() => setConfirming(true)}>Submit {paper} <CheckCircle2 className="w-4 h-4 ml-1.5" /></Button>
+              <Button variant="success" onClick={() => setConfirming(true)}>
+                Submit {paper} <CheckCircle2 className="w-4 h-4 ml-1.5" />
+              </Button>
             ) : (
-              <Button onClick={() => setIdx(idx + 1)}>Next <ChevronRight className="w-4 h-4 ml-1" /></Button>
+              <Button onClick={() => setIdx(idx + 1)}>
+                Next <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
             )}
           </div>
         </div>
@@ -488,12 +800,13 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
               {items.map((x, i) => {
                 const current = i === idx;
                 const answered = p.answers[i] !== undefined;
+                const sameSituation = q.situationNo !== undefined && x.situationNo === q.situationNo && !current;
                 return (
                   <button
                     key={i}
                     onClick={() => setIdx(i)}
-                    title={`Situation ${x.situationNo}`}
-                    className={`h-8 rounded-lg ${x.situationNo === q.situationNo && !current ? 'ring-1 ring-blue-300 dark:ring-blue-800' : ''} flex items-center justify-center text-xs font-bold border transition-all ${
+                    title={x.situationNo !== undefined ? `Situation ${x.situationNo}` : undefined}
+                    className={`h-8 rounded-lg ${sameSituation ? 'ring-1 ring-blue-300 dark:ring-blue-800' : ''} flex items-center justify-center text-xs font-bold border transition-all ${
                       current
                         ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
                         : answered
@@ -506,7 +819,12 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
                 );
               })}
             </div>
-            <Button variant="ghost" fullWidth onClick={() => setConfirming(true)} className="mt-6 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+            <Button
+              variant="ghost"
+              fullWidth
+              onClick={() => setConfirming(true)}
+              className="mt-6 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
+            >
               Submit {paper}
             </Button>
           </Card>
@@ -516,13 +834,20 @@ const PaperSession: React.FC<{ board: number; paper: BoardPaper; data: Situation
   );
 };
 
+interface PaperReviewProps {
+  board: number;
+  paper: string;
+  items: BoardItem[];
+  progress: PaperProgress;
+  passMinimum: number;
+}
+
 /** After a paper: every item with your answer, the key and the explanation. */
-const PaperReview: React.FC<{ board: number; paper: BoardPaper; data: Situation[] }> = ({ board, paper, data }) => {
-  const [progress] = useBoardsProgress();
-  const p = progress[board]?.[paper]!;
-  const items = useMemo(() => itemsOf(data), [data]);
+const PaperReview: React.FC<PaperReviewProps> = ({ board, paper, items, progress: p, passMinimum }) => {
   const [wrongOnly, setWrongOnly] = useState(false);
-  const shown = items.map((q, i) => ({ q, i, correct: isCorrectAnswer(q, p.answers[i]) })).filter((x) => !wrongOnly || !x.correct);
+  const shown = items
+    .map((q, i) => ({ q, i, correct: isCorrectAnswer(q, p.answers[i]) }))
+    .filter((x) => !wrongOnly || !x.correct);
   const percent = Math.round(((p.score ?? 0) / (p.total || items.length)) * 1000) / 10;
 
   return (
@@ -530,47 +855,60 @@ const PaperReview: React.FC<{ board: number; paper: BoardPaper; data: Situation[
       <BackLink to={`/mock-boards/${board}`} label={`Board ${board}`} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">Board {board} · {paper} review</h1>
-          <p className={`text-sm font-bold mt-1 ${percent < PASS_MINIMUM ? 'text-red-600' : 'text-emerald-600'}`}>{p.score}/{p.total} · {percent}%</p>
+          <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">
+            Board {board} · {paper} review
+          </h1>
+          <p className={`text-sm font-bold mt-1 ${percent < passMinimum ? 'text-red-600' : 'text-emerald-600'}`}>
+            {p.score}/{p.total} · {percent}%
+          </p>
         </div>
         <label className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
           <input type="checkbox" checked={wrongOnly} onChange={(e) => setWrongOnly(e.target.checked)} /> Show only wrong or blank items
         </label>
       </div>
       <div className="mt-6 space-y-4">
-        {shown.map(({ q, i, correct }) => (
-          <Card key={q.id} className={`p-5 border-l-4 ${correct ? 'border-l-emerald-500' : 'border-l-red-500'}`}>
-            {(i === 0 || items[i - 1].situationNo !== q.situationNo || wrongOnly) && (
-              <p className="text-xs italic text-slate-500 dark:text-slate-400 mb-3 whitespace-pre-line">
-                <span className="not-italic font-bold">Situation {q.situationNo}:</span> {q.situation}
+        {shown.map(({ q, i, correct }) => {
+          const correctSet = correctIndexes(q);
+          return (
+            <Card key={q.id} className={`p-5 border-l-4 ${correct ? 'border-l-emerald-500' : 'border-l-red-500'}`}>
+              {q.situation && (i === 0 || items[i - 1].situationNo !== q.situationNo || wrongOnly) && (
+                <p className="text-xs italic text-slate-500 dark:text-slate-400 mb-3 whitespace-pre-line">
+                  <span className="not-italic font-bold">Situation {q.situationNo}:</span> {q.situation}
+                </p>
+              )}
+              <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
+                Item {i + 1} · {q.topic}
               </p>
-            )}
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Item {i + 1} · {q.topic}</p>
-            <QuestionStem text={q.question} className="font-bold text-sm text-slate-800 dark:text-slate-100 leading-relaxed mb-3" />
-            <ul className="space-y-1.5 text-sm">
-              {q.options.map((o, k) => {
-                const isKey = k === q.answer;
-                const isMine = p.answers[i] === k;
-                return (
-                  <li
-                    key={k}
-                    className={`flex gap-2 rounded-lg px-3 py-2 ${
-                      isKey ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300' : isMine ? 'bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300' : 'text-slate-600 dark:text-slate-300'
-                    }`}
-                  >
-                    <span className="font-bold">{OPTION_LETTERS[k]}.</span>
-                    <span className="flex-1">{o}</span>
-                    {isKey && <span className="text-[10px] font-extrabold uppercase">Answer</span>}
-                    {isMine && !isKey && <span className="text-[10px] font-extrabold uppercase">Yours</span>}
-                  </li>
-                );
-              })}
-            </ul>
-            {p.answers[i] === undefined && <p className="mt-2 text-xs font-bold text-red-600">Left blank</p>}
-            <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{q.explanation}</p>
-            <p className="mt-2 text-[11px] text-slate-400">Reference: {q.reference}</p>
-          </Card>
-        ))}
+              <QuestionStem text={q.question} className="font-bold text-sm text-slate-800 dark:text-slate-100 leading-relaxed mb-3" />
+              <ul className="space-y-1.5 text-sm">
+                {q.options.map((o, k) => {
+                  const isKey = correctSet.includes(k);
+                  const isMine = isPicked(q, p.answers[i], k);
+                  return (
+                    <li
+                      key={k}
+                      className={`flex gap-2 rounded-lg px-3 py-2 ${
+                        isKey
+                          ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300'
+                          : isMine
+                            ? 'bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300'
+                            : 'text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      <span className="font-bold">{OPTION_LETTERS[k]}.</span>
+                      <span className="flex-1">{o}</span>
+                      {isKey && <span className="text-[10px] font-extrabold uppercase">Answer</span>}
+                      {isMine && !isKey && <span className="text-[10px] font-extrabold uppercase">Yours</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+              {p.answers[i] === undefined && <p className="mt-2 text-xs font-bold text-red-600">Left blank</p>}
+              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{q.explanation}</p>
+              <p className="mt-2 text-[11px] text-slate-400">Reference: {q.reference}</p>
+            </Card>
+          );
+        })}
       </div>
     </PageWrapper>
   );

@@ -62,8 +62,8 @@ export function nextPaper(progress: BoardsProgress, board: number): BoardPaper |
 export const dayOf = (paper: BoardPaper): 1 | 2 => (BOARD_DAYS[0].includes(paper) ? 1 : 2);
 
 /** Seconds left on a started paper (0 when its time is up). */
-export function secondsLeft(p: Pick<PaperProgress, 'startedAt'>, now = Date.now()): number {
-  return Math.max(0, Math.ceil((p.startedAt + PAPER_SECONDS * 1000 - now) / 1000));
+export function secondsLeft(p: Pick<PaperProgress, 'startedAt'>, now = Date.now(), paperSeconds = PAPER_SECONDS): number {
+  return Math.max(0, Math.ceil((p.startedAt + paperSeconds * 1000 - now) / 1000));
 }
 
 export interface BoardResult<P extends string = string> {
