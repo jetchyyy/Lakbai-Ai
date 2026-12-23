@@ -44,7 +44,7 @@ Difficulty tier {tier} of 3: between {HARD[0]:.0%} and {HARD[1]:.0%} of items "h
 Read first:
   - docs/content/briefs/let.md (content rules, item format, fields, sources and tone)
   - docs/research/let/{low}.md and docs/research/let/{low}-factcheck.md (the facts you may use)
-  - docs/research/let/mock-boards/used-facts.md (facts already keyed on other boards; do not key them again)
+  - docs/research/let/mock-boards/facts/*.md (facts already keyed on earlier boards; do not key them again)
 
 Topics for this slice (copy each topic string exactly; each needs 8+ items, 75 in all, no topic from the other half):
 {lines}
@@ -57,8 +57,8 @@ Rules:
   - Spread difficulty: no more than the tier maximum of hard items, and no pile of easy ones.
 
 When done, `{check}` must print OK. Fix what it reports and rerun until clean.
-Then append the facts your keyed answers test to docs/research/let/mock-boards/used-facts.md (one short line each, prefixed "Board {board}:") under the {NAMES[code]} ({code}) heading.
-Commit only your slice file and used-facts.md. Do not edit any other file.
+Then write the facts your keyed answers test to docs/research/let/mock-boards/facts/b{board:02d}-{code.lower()}-{half}.md (one short line per item: id, then the fact).
+Commit only your slice file and that facts file. Do not edit any other file.
 Reply with the checker's final output and your commit hash.
 """
         f = out / f'{tag}-{low}-{half}.md'
