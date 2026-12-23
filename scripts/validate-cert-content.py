@@ -100,21 +100,25 @@ def key_shares(items):
     answers = [q['answer'] for q in items if 'select' not in q and q.get('answer') in (0, 1, 2, 3)]
     return max(answers.count(k) for k in range(4)) / len(answers) if answers else 0
 
+def check_quiz_item(q, id_pattern, id_example):
+    """Per-item rules for a practice-bank item; mock-board slices reuse them with their own id pattern."""
+    i = q.get('id')
+    check_choices(q, i)
+    need(re.fullmatch(id_pattern, str(i)) is not None, f'{i}: id must look like {id_example}')
+    need(q.get('difficulty') in ('easy', 'medium', 'hard'), f'{i}: bad difficulty')
+    need(q.get('category') in ('theory', 'problem'), f'{i}: bad category')
+    need(q.get('topic') in topics, f'{i}: topic not in syllabus: {q.get("topic")}')
+    need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
+    need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
+    if let:
+        check_lang(q, i)
+
 if part in ('quizzes', 'all'):
     qs = load('quizzes')
     ids = [q.get('id') for q in qs]
     need(len(set(ids)) == len(ids), 'quizzes: duplicate ids')
     for q in qs:
-        i = q.get('id')
-        check_choices(q, i)
-        need(re.fullmatch(rf'{low}-\d{{3}}', str(i)) is not None, f'{i}: id must look like {low}-001')
-        need(q.get('difficulty') in ('easy', 'medium', 'hard'), f'{i}: bad difficulty')
-        need(q.get('category') in ('theory', 'problem'), f'{i}: bad category')
-        need(q.get('topic') in topics, f'{i}: topic not in syllabus: {q.get("topic")}')
-        need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
-        need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
-        if let:
-            check_lang(q, i)
+        check_quiz_item(q, rf'{low}-\d{{3}}', f'{low}-001')
     # NCLEX-RN and LET subjects have more topics for fewer items, so their per-topic floors are lower.
     # LET majors carry 60 flashcards / 30 glossary / 30 true-false over 8-16 topics, so their study floors are lower still.
     min_q, min_fc, min_gl, min_lt = (8, 3, 2, 2) if let else (8, 5, 3, 3) if rn else (15, 12, 12, 6)
@@ -239,6 +243,16 @@ if part == 'situations':
         share = key_shares(qs)
         need(share <= 0.35, f'situations: answer key is lopsided ({share:.0%} on one letter)')
     print(f'situations: {len(sits)} situations, {len(qs)} items')
+
+if part == 'board':
+    # LET mock-board slice: a plain array of practice-bank-style items with ids like lge-b01-001.
+    # Third argument: the slice file. Slice-wide rules (topic half, floors, hard share...) live in validate-let-board-slice.py.
+    qs = json.loads(Path(sys.argv[3]).read_text())
+    ids = [q.get('id') for q in qs]
+    need(len(set(ids)) == len(ids), 'board slice: duplicate ids')
+    for q in qs:
+        check_quiz_item(q, rf'{low}-b\d{{2}}-\d{{3}}', f'{low}-b01-001')
+    print(f'board slice: {len(qs)} items')
 
 if errors:
     print(f'{len(errors)} problem(s):')
