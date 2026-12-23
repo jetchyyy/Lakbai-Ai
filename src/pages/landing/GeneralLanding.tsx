@@ -8,7 +8,7 @@ import {
   MessageCircle,
   MessageCircleQuestion,
   ShieldCheck,
-  Sparkles,
+  Bot,
   Target,
   Check,
   Compass,
@@ -179,7 +179,7 @@ export const GeneralLanding: React.FC = () => {
             transition={{ duration: 0.7, delay: 0.6, ease: EASE_EXPO }}
             className="mt-5 text-lg md:text-xl text-slate-500 dark:text-slate-300 leading-[1.9]"
           >
-            An <HeroChip icon={Sparkles}>AI study partner</HeroChip> that learns how you review, finds your weak spots and
+            An <HeroChip icon={Bot}>AI study partner</HeroChip> that learns how you review, finds your weak spots and
             tells you what to study next. With <HeroChip icon={ListChecks}>practice questions</HeroChip>,{' '}
             <HeroChip icon={Layers}>flashcards</HeroChip>, <HeroChip icon={Timer}>mock exams</HeroChip> and{' '}
             <HeroChip icon={Gamepad2}>study games</HeroChip> for Philippine license exams, on your phone or laptop.
@@ -243,7 +243,7 @@ export const GeneralLanding: React.FC = () => {
           <div className="relative">
             <Reveal className="max-w-2xl">
               <p className="mb-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-blue-400">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden /> The AI in {APP_NAME}
+                <Bot className="w-3.5 h-3.5" aria-hidden /> The AI in {APP_NAME}
               </p>
               <h2 className="font-display font-bold text-3xl md:text-5xl tracking-tight leading-[1.08]">
                 Meet your AI study partner.

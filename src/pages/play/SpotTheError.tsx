@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertTriangle, Award, CheckCircle2, Lightbulb, Search, Sparkles, Target, Wrench, XCircle } from 'lucide-react';
+import { AlertTriangle, Award, CheckCircle2, Lightbulb, Search, Target, Wrench, XCircle, Star } from 'lucide-react';
 import { PageWrapper } from '../../components/layout/PageWrapper';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
@@ -348,7 +348,7 @@ export const SpotTheError: React.FC = () => {
             <>
               <CoinBalance coins={coins} />
               <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
-                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden />
+                <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden />
                 {score.toLocaleString('en-PH')}<span className="hidden sm:inline"> pts</span>
               </span>
               <span className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 tabular-nums">

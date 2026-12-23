@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, EyeOff, Star, Sparkles } from 'lucide-react';
+import { Check, EyeOff, Star, Globe } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAdminAction, useAdminData } from './useAdmin';
 import { FEEDBACK_SHORT, isFeedbackTopic } from '../../shared/feedback';
@@ -59,7 +59,7 @@ const Item: React.FC<{ f: FeedbackItem; onChange: () => void }> = ({ f, onChange
         <div className="flex flex-wrap gap-2 mt-4">
           {f.allow_testimonial && f.status !== 'approved' && (
             <Btn tone="primary" disabled={action.busy} onClick={() => set('approved')}>
-              <Sparkles className="w-4 h-4" /> Show on website
+              <Globe className="w-4 h-4" /> Show on website
             </Btn>
           )}
           {f.status === 'new' && (

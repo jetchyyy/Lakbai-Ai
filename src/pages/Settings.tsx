@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { allowUnload } from '../lib/dailyGoal';
 import { motion } from 'framer-motion';
-import { Settings as SettingsIcon, Sun, Moon, Sparkles, Trash2, ShieldAlert, CheckCircle2, Download, Lock, UserX, Smartphone } from 'lucide-react';
+import { Settings as SettingsIcon, Sun, Moon, Trash2, ShieldAlert, CheckCircle2, Download, Lock, UserX, Smartphone, Clapperboard } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { APP_NAME } from '../lib/brand';
@@ -143,7 +143,7 @@ export const Settings: React.FC = () => {
         {/* Animations Settings */}
         <Card className="p-6">
           <h3 className="font-display font-bold text-base text-slate-800 dark:text-slate-100 mb-4 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-orange-500" />
+            <Clapperboard className="w-5 h-5 text-orange-500" />
             Animations
           </h3>
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">

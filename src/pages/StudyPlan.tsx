@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CalendarDays, Lock, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, Lock, Trash2, Bot } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { PageWrapper } from '../components/layout/PageWrapper';
@@ -84,7 +84,7 @@ export const StudyPlan: React.FC = () => {
           <Card className="p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400">
-                <Sparkles className="h-4 w-4" aria-hidden />
+                <Bot className="h-4 w-4" aria-hidden />
               </span>
               <h1 className="font-display text-xl font-bold text-slate-900 dark:text-slate-50">
                 Get a study plan from Ody

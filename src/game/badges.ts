@@ -15,7 +15,7 @@ export interface Badge {
 
 export const BADGES: Badge[] = [
   { id: 'first_run', name: 'First Run', description: 'Finish your first Quick Run', icon: 'Zap' },
-  { id: 'flawless_run', name: 'Flawless', description: 'Get every answer right in a run of 5 or more', icon: 'Sparkles' },
+  { id: 'flawless_run', name: 'Flawless', description: 'Get every answer right in a run of 5 or more', icon: 'BadgeCheck' },
   { id: 'streak_7', name: 'One-Week Streak', description: 'Study 7 days in a row', icon: 'Flame' },
   { id: 'streak_30', name: 'One-Month Streak', description: 'Study 30 days in a row', icon: 'Flame' },
   { id: 'first_crossword', name: 'Wordsmith', description: 'Finish your first crossword', icon: 'PenLine' },

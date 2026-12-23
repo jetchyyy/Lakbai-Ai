@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, CheckCircle2, Lock, Sparkles } from 'lucide-react';
+import { ArrowRight, CalendarDays, CheckCircle2, Lock, Bot } from 'lucide-react';
 import { useSession } from '../../lib/auth';
 import { useIsPro } from '../../lib/plan';
 import { dayFor, useStudyPlan } from '../../lib/studyPlanStore';
@@ -32,7 +32,7 @@ export const StudyPlanCard: React.FC = () => {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400">
-                <Sparkles className="h-4 w-4" aria-hidden />
+                <Bot className="h-4 w-4" aria-hidden />
               </span>
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-50">
                 Get a study plan from Ody

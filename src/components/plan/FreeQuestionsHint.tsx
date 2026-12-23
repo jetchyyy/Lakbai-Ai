@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Ticket } from 'lucide-react';
 import { useFreeLimits } from '../../lib/plan';
 import { cn } from '../../lib/utils';
 
@@ -22,7 +22,7 @@ export const FreeQuestionsHint: React.FC<FreeQuestionsHintProps> = ({ className 
         className,
       )}
     >
-      <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden />
+      <Ticket className="w-3.5 h-3.5 shrink-0" aria-hidden />
       <span>
         {remainingQuestions === 0
           ? '0 free questions left today (resets at midnight)'

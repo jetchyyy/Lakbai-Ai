@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Crown, LogOut, Sparkles, Zap } from 'lucide-react';
+import { Crown, LogOut, Zap, Bot } from 'lucide-react';
 import { api } from '../../lib/api';
 import { initialsOf, useSession } from '../../lib/auth';
 import { FREE_LIMITS, useFreeLimits } from '../../lib/plan';
@@ -191,7 +191,7 @@ export const UsageMenu: React.FC<{ isPro: boolean; displayName: string; onSignOu
 
             {/* Ody AI */}
             {aiOn && (
-              <Section title="Ody AI" icon={<Sparkles className="h-3 w-3" />}>
+              <Section title="Ody AI" icon={<Bot className="h-3 w-3" />}>
                 {aiAllowed ? (
                   ai ? (
                     <div className="space-y-2">

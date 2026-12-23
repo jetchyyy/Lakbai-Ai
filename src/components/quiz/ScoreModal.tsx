@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, AlertCircle, RefreshCw, Home, ArrowRight, Sparkles } from 'lucide-react';
+import { Award, AlertCircle, RefreshCw, Home, ArrowRight, Bot } from 'lucide-react';
 import { Card } from '../common/Card';
 import { Button } from '../common/Button';
 import { formatTime } from '../../lib/utils';
@@ -109,7 +109,7 @@ export const ScoreModal: React.FC<ScoreModalProps> = ({
         )}
         {onAskOdy && (
           <Button variant="secondary" onClick={onAskOdy} fullWidth>
-            <Sparkles className="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" />
+            <Bot className="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" />
             Ask Ody about this quiz
           </Button>
         )}

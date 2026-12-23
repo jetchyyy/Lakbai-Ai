@@ -12,7 +12,7 @@ import {
   MailCheck,
   RotateCcw,
   ShieldCheck,
-  Sparkles,
+  Gift,
   Timer,
 } from 'lucide-react';
 import { licenseById, NLE_PAPERS } from '../../data/licenses';
@@ -71,7 +71,7 @@ const PLANNED_FEATURES = [
 const WAITLIST_PROMISES = [
   { icon: MailCheck, text: 'First notice by email when the Nursing reviewer opens' },
   { icon: ShieldCheck, text: 'No account required — just your name and email' },
-  { icon: Sparkles, text: 'Free plan to start, just like CEEPA' },
+  { icon: Gift, text: 'Free plan to start, just like CEEPA' },
 ] as const;
 
 /** Nursing (NLE) waitlist landing page (/nursing). */

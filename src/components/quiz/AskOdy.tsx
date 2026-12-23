@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, Send, Sparkles } from 'lucide-react';
+import { Lock, Send, Bot } from 'lucide-react';
 import { api, ApiError } from '../../lib/api';
 import { useSession } from '../../lib/auth';
 import { useIsPro } from '../../lib/plan';
@@ -62,7 +62,7 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
           <Ody expression="thinking" size={64} decorative className="shrink-0" />
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 font-display text-sm font-bold text-slate-900 dark:text-slate-50">
-              <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden /> Ask Ody why
+              <Bot className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden /> Ask Ody why
               <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                 <Lock className="h-3 w-3" aria-hidden /> Pro
               </span>

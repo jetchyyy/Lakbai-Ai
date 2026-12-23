@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Clock, Crown, Lock, Sparkles, XCircle } from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Clock, Crown, Lock, XCircle, LockOpen } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
@@ -280,7 +280,7 @@ const BoardOverview: React.FC<{ board: number }> = ({ board }) => {
 
       {boardDone(progress, board) && board < BOARD_COUNT && (
         <Button className="mt-6" onClick={() => navigate('/mock-boards')}>
-          <Sparkles className="w-4 h-4 mr-1.5" /> Board {board + 1} is open
+          <LockOpen className="w-4 h-4 mr-1.5" /> Board {board + 1} is open
         </Button>
       )}
     </PageWrapper>

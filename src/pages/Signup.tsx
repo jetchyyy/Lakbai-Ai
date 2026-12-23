@@ -22,7 +22,6 @@ import {
   Rocket,
   RotateCcw,
   Scale,
-  Sparkles,
   Zap,
   type LucideIcon, Stethoscope } from 'lucide-react';
 import { AuthShell } from '../components/auth/AuthShell';
@@ -72,7 +71,7 @@ const GOALS: Option<number>[] = [
   { value: 10, label: 'Casual', hint: '10 questions a day', icon: Leaf },
   { value: 20, label: 'Regular', hint: '20 questions a day', icon: Zap },
   { value: 30, label: 'Serious', hint: '30 questions a day', icon: Flame },
-  { value: 50, label: 'Intense', hint: '50 questions a day', icon: Sparkles },
+  { value: 50, label: 'Intense', hint: '50 questions a day', icon: Rocket },
 ];
 
 type StepId = 'track' | 'status' | 'year' | 'exam' | 'subjects' | 'goal' | 'account' | 'agree' | 'done';

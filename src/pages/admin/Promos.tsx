@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Copy, Megaphone, Pencil, Plus, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
+import { Check, Copy, Megaphone, Pencil, Plus, RefreshCw, Trash2, Shuffle } from 'lucide-react';
 import { api } from '../../lib/api';
 import { formatPhp } from '../../lib/plan';
 import { cn } from '../../lib/utils';
@@ -484,7 +484,7 @@ const Promos: React.FC = () => {
                   disabled={saving}
                   className="shrink-0 h-10"
                 >
-                  <Sparkles className="w-4 h-4" /> Generate
+                  <Shuffle className="w-4 h-4" /> Generate
                 </Btn>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">

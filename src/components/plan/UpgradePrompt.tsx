@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Crown, Gift, Sparkles, X } from 'lucide-react';
+import { Crown, Gift, X } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { IS_STORE_APP } from '../../lib/storeApp';
 
@@ -69,7 +69,7 @@ export const UpgradePrompt: React.FC<UpgradePromptProps> = ({
 
       <div className="flex items-start gap-3.5 pr-8">
         <span className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-          <Sparkles className="w-5 h-5" aria-hidden />
+          <Crown className="w-5 h-5" aria-hidden />
         </span>
         <div className="min-w-0">
           <h3 id={titleId} className="font-display font-bold text-lg text-slate-900 dark:text-slate-50 leading-snug">

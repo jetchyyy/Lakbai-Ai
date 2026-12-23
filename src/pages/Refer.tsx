@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy, Crown, Gift, Link2, Share2, Sparkles, Trophy, UserPlus, Users } from 'lucide-react';
+import { Check, Copy, Crown, Gift, Link2, Share2, Trophy, UserPlus, Users, CalendarPlus } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { inputClass } from '../components/auth/styles';
@@ -145,7 +145,7 @@ const Refer: React.FC = () => {
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Stat icon={Users} label="Friends who qualified" value={String(data.qualified)} />
-          <Stat icon={Sparkles} label="Pro days earned" value={`${data.daysEarned}`} />
+          <Stat icon={CalendarPlus} label="Pro days earned" value={`${data.daysEarned}`} />
           <Stat
             icon={Crown}
             label="Your Pro"
