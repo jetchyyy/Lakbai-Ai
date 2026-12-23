@@ -26,6 +26,24 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    id: '2026-12-23-my-study-plan',
+    date: '2026-12-23',
+    kind: 'new',
+    title: 'Build your own study plan',
+    body: 'Pick your start date, your exam date and the topics you want to cover. We divide the topics across the days so you finish before the exam, with the last days kept for review and a mock exam. Move a topic to another day anytime, and your plan follows you to every device.',
+    link: '/study-plan/new',
+    linkLabel: 'Build my plan',
+  },
+  {
+    id: '2026-12-23-custom-quiz',
+    date: '2026-12-23',
+    kind: 'new',
+    title: 'Custom quizzes',
+    body: 'Choose the topics and how many questions you want, from 5 to 100, with an optional timer. Questions are spread evenly across the topics you pick.',
+    link: '/quiz/custom',
+    linkLabel: 'Build a quiz',
+  },
+  {
     id: '2026-12-19-nle-mock-boards',
     date: '2026-12-19',
     kind: 'new',
