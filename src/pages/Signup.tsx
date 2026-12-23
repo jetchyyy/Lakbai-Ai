@@ -6,22 +6,32 @@ import {
   ArrowLeft,
   ArrowRight,
   BookCheck,
+  BookOpen,
   Briefcase,
   Calculator,
   CalendarCheck,
   CalendarClock,
   CalendarDays,
   Check,
+  Dumbbell,
   Flame,
+  FlaskConical,
   Gift,
+  Globe,
   GraduationCap,
   HelpCircle,
+  Languages,
+  Laptop,
   Leaf,
+  Palette,
   Percent,
   Receipt,
   Rocket,
   RotateCcw,
   Scale,
+  Sprout,
+  Utensils,
+  Wrench,
   Zap,
   type LucideIcon, Stethoscope } from 'lucide-react';
 import { AuthShell } from '../components/auth/AuthShell';
@@ -35,12 +45,12 @@ import { PENDING_PROFILE_KEY, toApiProfile } from '../lib/sync';
 import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EmailCodeForm } from '../components/auth/EmailCodeForm';
 import { TermsConsent } from '../components/auth/TermsConsent';
-import { nextMonths, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
+import { nextLetSittings, nextMonths, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
 import { groupTracks } from '../lib/licenses';
-import { subjectsOf, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
+import { letMajors, subjectsOf, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
 import { cn } from '../lib/utils';
 import { REF_CODE_RE, clearRefCode, normalizeRefCode, readRefCode, saveRefCode } from '../lib/referral';
-import { isNursingTrack, type Features } from '../shared/sync-keys';
+import { isNursingTrack, isTeachingTrack, type Features } from '../shared/sync-keys';
 import type { SubjectCode } from '../types';
 
 const EXPO = [0.16, 1, 0.3, 1] as const;
@@ -56,11 +66,39 @@ const toTrackOption = (t: Track): Option<TrackId> => ({
 });
 
 const statusOptionsFor = (trackId: TrackId): Option<ReviewerStatus>[] => [
-  { value: 'student', label: isNursingTrack(trackId) ? 'Nursing student' : 'BSA student', hint: 'Still in college', icon: GraduationCap },
+  {
+    value: 'student',
+    label: isNursingTrack(trackId) ? 'Nursing student' : isTeachingTrack(trackId) ? 'Education student' : 'BSA student',
+    hint: 'Still in college',
+    icon: GraduationCap,
+  },
   { value: 'first-taker', label: 'First-time taker', hint: 'Graduated, reviewing now', icon: Rocket },
   { value: 'retaker', label: 'Retaker', hint: 'Going for it again', icon: RotateCcw },
   { value: 'working', label: 'Working while reviewing', hint: 'Studying around a job', icon: Briefcase },
 ];
+
+type LetLevel = 'elementary' | 'secondary';
+
+const LET_LEVELS: Option<LetLevel>[] = [
+  { value: 'elementary', label: 'Elementary (BEEd)', hint: 'General Education and Professional Education', icon: BookOpen },
+  { value: 'secondary', label: 'Secondary (BSEd)', hint: 'Plus your major', icon: GraduationCap },
+];
+
+const LET_MAJOR_ICONS: Record<string, LucideIcon> = {
+  LENG: BookOpen,
+  LFIL: Languages,
+  LMAT: Calculator,
+  LSCI: FlaskConical,
+  LSOC: Globe,
+  LVAL: Scale,
+  LPED: Dumbbell,
+  LCAR: Palette,
+  LAFA: Sprout,
+  LHE: Utensils,
+  LIA: Wrench,
+  LICT: Laptop,
+  LTVT: Briefcase,
+};
 
 const YEARS: Option<number>[] = [1, 2, 3, 4, 5].map((y) => ({
   value: y,
@@ -74,10 +112,12 @@ const GOALS: Option<number>[] = [
   { value: 50, label: 'Intense', hint: '50 questions a day', icon: Rocket },
 ];
 
-type StepId = 'track' | 'status' | 'year' | 'exam' | 'subjects' | 'goal' | 'account' | 'agree' | 'done';
+type StepId = 'track' | 'level' | 'major' | 'status' | 'year' | 'exam' | 'subjects' | 'goal' | 'account' | 'agree' | 'done';
 
 interface Answers {
   track?: TrackId;
+  letLevel?: LetLevel;
+  letMajor?: SubjectCode | null;
   status?: ReviewerStatus;
   yearLevel?: number;
   targetExam?: string;
@@ -151,7 +191,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     [completing, publicFeatures, signedInTracks],
   );
   const licenseGroups = useMemo(() => groupTracks(availableTracks), [availableTracks]);
-  const hasNursing = availableTracks.some((t) => isNursingTrack(t.id));
+  const hasExtraTracks = availableTracks.some((t) => isNursingTrack(t.id) || isTeachingTrack(t.id));
 
   // /signup?license=nle (from the Nursing page) preselects that license once it's available.
   const wantedLicense = params.get('license');
@@ -163,27 +203,40 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
   }, [wantedLicense, availableTracks, answers.track]);
 
   const track = trackOf(answers.track);
+  const isLet = isTeachingTrack(track.id);
+  const majorOptions = useMemo<Option<SubjectCode>[]>(
+    () =>
+      letMajors().map((m) => ({
+        value: m.code as SubjectCode,
+        label: m.name,
+        icon: LET_MAJOR_ICONS[m.code] ?? BookOpen,
+      })),
+    [],
+  );
+
   // The track question only appears when more than one license is available. Students get the year
-  // question; everyone else gets the exam date question. One-subject tracks skip subjects.
+  // question; everyone else gets the exam date question. LET picks level (+ major for Secondary) and skips focus subjects.
   const steps: StepId[] = useMemo(
     () => [
       ...(availableTracks.length > 1 ? (['track'] as StepId[]) : []),
+      ...(isLet ? (['level'] as StepId[]) : []),
+      ...(isLet && answers.letLevel === 'secondary' ? (['major'] as StepId[]) : []),
       'status',
       answers.status === 'student' ? 'year' : 'exam',
-      ...(track.subjects.length > 1 ? (['subjects'] as StepId[]) : []),
+      ...(!isLet && track.subjects.length > 1 ? (['subjects'] as StepId[]) : []),
       'goal',
       completing ? 'agree' : 'account',
       'done',
     ],
-    [answers.status, availableTracks.length, completing, track],
+    [answers.letLevel, answers.status, availableTracks.length, completing, isLet, track],
   );
   const step = steps[stepIndex];
   const questionCount = steps.length - 1; // "done" is not a question
 
-  // CPALE: the next May/October sittings; NLE: next 12 months; certifications: next 3 months.
+  // CPALE: May/October sittings; LET: March/September sittings; NLE/NCLEX: next 12 months; certifications: next 3 months.
   const sittings = useMemo(
-    () => (track.id === 'cpa' ? nextSittings() : isNursingTrack(track.id) ? nextMonths(new Date(), 12) : nextMonths()),
-    [track],
+    () => (track.id === 'cpa' ? nextSittings() : isLet ? nextLetSittings() : isNursingTrack(track.id) ? nextMonths(new Date(), 12) : nextMonths()),
+    [isLet, track],
   );
   const EXAMS: Option<string>[] = [
     ...sittings.map((s, i) => ({ value: s.value, label: s.label, icon: i === 0 ? CalendarCheck : CalendarDays })),
@@ -211,9 +264,18 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     window.setTimeout(() => go(1), 260);
   };
 
-  /** Changing the track clears subjects and the exam date picked for the old one. */
+  /** Changing the track clears subjects, LET level/major, and the exam date picked for the old one. */
   const chooseTrack = (value: TrackId) => {
-    setAnswers((a) => (a.track === value ? a : { ...a, track: value, focusSubjects: [], targetExam: undefined }));
+    setAnswers((a) => (a.track === value ? a : { ...a, track: value, letLevel: undefined, letMajor: undefined, focusSubjects: [], targetExam: undefined }));
+    window.setTimeout(() => go(1), 260);
+  };
+
+  const chooseLetLevel = (value: LetLevel) => {
+    setAnswers((a) => ({
+      ...a,
+      letLevel: value,
+      letMajor: value === 'elementary' ? null : a.letMajor,
+    }));
     window.setTimeout(() => go(1), 260);
   };
 
@@ -229,6 +291,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     yearLevel: answers.status === 'student' ? answers.yearLevel : undefined,
     targetExam: answers.status === 'student' ? undefined : answers.targetExam,
     focusSubjects: answers.focusSubjects,
+    letMajor: isLet && answers.letLevel === 'secondary' ? (answers.letMajor ?? null) : null,
     dailyQuestions: answers.dailyQuestions ?? 30,
   });
 
@@ -369,6 +432,18 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
               </Question>
             )}
 
+            {step === 'level' && (
+              <Question title="Which LET level are you taking?">
+                <Choices options={LET_LEVELS} selected={answers.letLevel} onPick={chooseLetLevel} />
+              </Question>
+            )}
+
+            {step === 'major' && (
+              <Question title="What's your Secondary major?" sub="Pick your specialization.">
+                <Choices options={majorOptions} selected={answers.letMajor ?? undefined} onPick={(v) => choose('letMajor', v)} />
+              </Question>
+            )}
+
             {step === 'status' && (
               <Question
                 title={
@@ -376,7 +451,9 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                     ? 'Where are you in your CPA journey?'
                     : isNursingTrack(track.id)
                       ? 'Where are you in your nursing journey?'
-                      : `Where are you in your ${track.short} review?`
+                      : isTeachingTrack(track.id)
+                        ? 'Where are you in your teaching journey?'
+                        : `Where are you in your ${track.short} review?`
                 }
               >
                 <Choices options={statusOptionsFor(track.id)} selected={answers.status} onPick={(v) => choose('status', v)} />
@@ -597,8 +674,8 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
           <div className="mt-auto pt-6 lg:hidden">
             <AnimatePresence mode="wait" initial={false}>
               <OdyTip
-                key={step + tipFor(step, answers, sittingLabel, hasNursing)}
-                text={tipFor(step, answers, sittingLabel, hasNursing)}
+                key={step + tipFor(step, answers, sittingLabel, hasExtraTracks)}
+                text={tipFor(step, answers, sittingLabel, hasExtraTracks)}
                 greet={step === steps[0]}
               />
             </AnimatePresence>
@@ -620,19 +697,25 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
 };
 
 /** One short, useful line per step. The goal step does the maths for the chosen exam. */
-function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string | undefined, hasNursing: boolean): string {
+function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string | undefined, hasExtraTracks: boolean): string {
   switch (step) {
     case 'track':
-      return hasNursing
+      return hasExtraTracks
         ? "Hi, I'm Ody! Pick your license or certification and I'll set up your reviewer."
         : "Hi, I'm Ody! CPA board or a technician certification, I've got reviewers for both.";
+    case 'level':
+      return "General Ed and Prof Ed are shared by every LET taker, so we'll start there.";
+    case 'major':
+      return 'Your major is 40% of the Secondary LET.';
     case 'status':
       if (isNursingTrack(a.track)) return `Hi, I'm Ody! Steady daily practice makes all the difference for the ${a.track === 'nclex' ? 'NCLEX-RN' : 'NLE'}.`;
+      if (isTeachingTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the LET.";
       return a.track && a.track !== 'cpa' ? 'Nice pick. Certifications reward steady practice.' : "Hi, I'm Ody! A few taps and your review is set up.";
     case 'year':
       return 'Starting early pays off. Even 10 questions a day adds up.';
     case 'exam':
       if (isNursingTrack(a.track)) return `${a.track === 'nclex' ? 'NCLEX' : 'NLE'} schedules vary by year. Your best guess is fine.`;
+      if (isTeachingTrack(a.track)) return 'The LET runs every March and September.';
       return a.track && a.track !== 'cpa' ? 'Exam batches vary by provider. Your best guess is fine.' : 'The CPALE runs every May and October.';
     case 'subjects':
       return 'Not sure? Skip it. Your mistakes pool will show your weak spots.';

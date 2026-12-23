@@ -45,9 +45,10 @@ export const TrackSetting: React.FC = () => {
       dailyQuestions: profile?.dailyQuestions ?? DEFAULT_DAILY_QUESTIONS,
       ...profile,
       track: id,
-      // focus subjects and the exam date belong to the old track
+      // focus subjects, exam date, and LET major belong to the old track
       focusSubjects: [],
       targetExam: undefined,
+      letMajor: null,
     };
     setSaving(true);
     setError(null);

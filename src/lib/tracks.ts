@@ -1,5 +1,5 @@
 import subjectsData from '../data/subjects.json';
-import { TRACKS as TRACK_IDS, type TrackId } from '../shared/sync-keys';
+import { LET_MAJORS, TRACKS as TRACK_IDS, type TrackId } from '../shared/sync-keys';
 import type { Subject, SubjectCode } from '../types';
 import { useProfile } from './profile';
 import { useSession } from './auth';
@@ -164,8 +164,28 @@ export function subjectsOf(track: Track): Subject[] {
   return track.subjects.map((c) => SUBJECTS.find((s) => s.code === c)).filter((s): s is Subject => Boolean(s));
 }
 
+/** subjects.json entries for the 13 Secondary LET majors, in display order. */
+export function letMajors(): Subject[] {
+  return LET_MAJORS.map((c) => SUBJECTS.find((s) => s.code === c)).filter((s): s is Subject => Boolean(s));
+}
+
+const LET_CORE: readonly SubjectCode[] = ['LGE', 'LPE'];
+
+/**
+ * Returns the track tailored to the user's profile. For LET, narrows `subjects`
+ * to `['LGE', 'LPE']` plus the chosen Secondary major (if any).
+ */
+export function trackForProfile(track: Track, letMajor?: SubjectCode | null): Track {
+  if (track.id !== 'let') return track;
+  const validMajor = letMajor && (LET_MAJORS as readonly string[]).includes(letMajor) ? letMajor : null;
+  return {
+    ...track,
+    subjects: validMajor ? [...LET_CORE, validMajor] : [...LET_CORE],
+  };
+}
+
 /** The signed-in user's track (CPA until they pick another). */
 export function useTrack(): Track {
   const { profile } = useProfile();
-  return trackOf(profile?.track);
+  return trackForProfile(trackOf(profile?.track), profile?.letMajor);
 }

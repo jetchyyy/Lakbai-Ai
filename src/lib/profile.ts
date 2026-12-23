@@ -14,6 +14,8 @@ export interface Profile {
   /** Target exam sitting, e.g. "2027-05", or "later" / "unsure". */
   targetExam?: string;
   focusSubjects: SubjectCode[];
+  /** Secondary LET major (one of the 13 major subject codes), or null for Elementary / non-LET tracks. */
+  letMajor?: SubjectCode | null;
   /** Questions per day; drives the Home daily goal. */
   dailyQuestions: number;
   /** When the license last changed (ISO); switching is allowed again 30 days later. Read-only. */
@@ -44,6 +46,22 @@ export function nextSittings(now = new Date()): { value: string; label: string }
   const out: { value: string; label: string }[] = [];
   for (let y = now.getFullYear(); out.length < 2; y++) {
     for (const m of [4, 9]) {
+      if (new Date(y, m, 1) > now && out.length < 2) {
+        out.push({
+          value: `${y}-${String(m + 1).padStart(2, '0')}`,
+          label: `${new Date(y, m).toLocaleString('en-PH', { month: 'long' })} ${y}`,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+/** The next two LET sittings (March and September) after `now`. */
+export function nextLetSittings(now = new Date()): { value: string; label: string }[] {
+  const out: { value: string; label: string }[] = [];
+  for (let y = now.getFullYear(); out.length < 2; y++) {
+    for (const m of [2, 8]) {
       if (new Date(y, m, 1) > now && out.length < 2) {
         out.push({
           value: `${y}-${String(m + 1).padStart(2, '0')}`,

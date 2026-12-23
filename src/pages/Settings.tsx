@@ -15,6 +15,7 @@ import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
 import { NotificationSettings } from '../components/settings/NotificationSettings';
 import { TrackSetting } from '../components/settings/TrackSetting';
+import { LetMajorSetting } from '../components/settings/LetMajorSetting';
 import { useTheme } from '../hooks/useTheme';
 import { useMotionLevel } from '../hooks/useMotionLevel';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -122,6 +123,7 @@ export const Settings: React.FC = () => {
 
       <div className="max-w-2xl mx-auto space-y-6 text-left">
         <TrackSetting />
+        <LetMajorSetting />
         
         {/* Appearance Settings */}
         <Card className="p-6">
