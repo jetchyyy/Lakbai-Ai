@@ -1,5 +1,5 @@
-import { STUDY_PLAN_CHANGED_EVENT } from './studyPlanStore';
-import { ODY_CHAT_STORAGE_KEY, STUDY_PLAN_STORAGE_KEY, type OdyTurn, type StudyPlan } from '../shared/odyChat';
+import { saveStudyPlan as saveStudyPlanToStore } from './studyPlanStore';
+import { ODY_CHAT_STORAGE_KEY, type OdyTurn, type StudyPlan } from '../shared/odyChat';
 
 export const MAX_ODY_CONVERSATIONS = 5;
 
@@ -108,19 +108,7 @@ export function appendTurns(
   return updated;
 }
 
-/** Saves the generated study plan to device-only localStorage. */
+/** Saves the generated study plan to localStorage. */
 export function saveStudyPlan(plan: StudyPlan, storage: Storage | null = defaultStorage()): void {
-  if (!storage) return;
-  try {
-    storage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(plan));
-  } catch {
-    // storage blocked or full
-    return;
-  }
-  // Refresh the study plan card and page in this tab (see studyPlanStore).
-  try {
-    window.dispatchEvent(new Event(STUDY_PLAN_CHANGED_EVENT));
-  } catch {
-    // no window (tests) or restricted environment
-  }
+  saveStudyPlanToStore(plan, storage);
 }

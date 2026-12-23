@@ -1,13 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { STUDY_PLAN_STORAGE_KEY, type StudyPlan } from '../shared/odyChat';
+import { STUDY_PLAN_STORAGE_KEY, studyTaskAction, type StudyPlan } from '../shared/odyChat';
 import {
   clearStudyPlan,
   dayFor,
   isTaskDone,
   loadStudyPlan,
+  migrateLegacyStudyPlan,
   planProgress,
+  saveStudyPlan,
   STUDY_PLAN_CHANGED_EVENT,
   STUDY_PLAN_DONE_KEY,
+  taskKey,
   todayManila,
   toggleTaskDone,
 } from './studyPlanStore';
@@ -60,10 +63,25 @@ describe('studyPlanStore', () => {
       expect(loadStudyPlan()).toBeNull();
     });
 
-    it('accepts a valid StudyPlan', () => {
-      const plan = makePlan();
-      localStorage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(plan));
-      expect(loadStudyPlan()).toEqual(plan);
+    it('accepts a valid v1 StudyPlan and a valid v2 StudyPlan', () => {
+      const v1 = makePlan();
+      localStorage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(v1));
+      expect(loadStudyPlan()).toEqual(v1);
+
+      const v2 = makePlan({
+        version: 2,
+        source: 'self',
+        startDate: '2026-12-24',
+        examDate: '2027-01-17',
+        days: [
+          {
+            date: '2026-12-24',
+            tasks: [{ id: 't-1', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 10 }],
+          },
+        ],
+      });
+      localStorage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(v2));
+      expect(loadStudyPlan()).toEqual(v2);
     });
 
     it('rejects malformed JSON and invalid shapes', () => {
@@ -71,7 +89,10 @@ describe('studyPlanStore', () => {
         'not-json{',
         null,
         [],
-        { ...makePlan(), version: 2 },
+        { ...makePlan(), version: 3 },
+        { ...makePlan(), source: 'other' },
+        { ...makePlan(), startDate: '2026-02-30' },
+        { ...makePlan(), examDate: '12-25-2026' },
         { ...makePlan(), createdAt: '' },
         { ...makePlan(), track: 'unknown-track' },
         { ...makePlan(), focus: 123 },
@@ -80,6 +101,7 @@ describe('studyPlanStore', () => {
         { ...makePlan(), days: [{ date: '2026-02-30', tasks: [] }] },
         { ...makePlan(), days: [{ date: '2026-12-15', tasks: 'bad' }] },
         { ...makePlan(), days: [{ date: '2026-12-15', tasks: [{ kind: 'unknown' }] }] },
+        { ...makePlan(), days: [{ date: '2026-12-15', tasks: [{ kind: 'topic', id: '' }] }] },
         { ...makePlan(), days: [{ date: '2026-12-15', tasks: [{ kind: 'practice', count: -5 }] }] },
       ];
 
@@ -181,6 +203,139 @@ describe('studyPlanStore', () => {
       expect(toggleTaskDone(plan, '2026-12-15', 0)).toBe(true);
       expect(planProgress(plan)).toEqual({ done: 0, total: 3 });
       expect(() => clearStudyPlan()).not.toThrow();
+    });
+  });
+
+  describe('taskKey and id-based done ticks', () => {
+    it('uses task id when present and falls back to date+index when absent', () => {
+      const plan = makePlan({
+        version: 2,
+        days: [
+          {
+            date: '2026-12-24',
+            tasks: [
+              { id: 'topic-far-leases', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 10 },
+              { kind: 'mistakes' },
+            ],
+          },
+        ],
+      });
+
+      expect(taskKey(plan, '2026-12-24', 0)).toBe(`${plan.createdAt}|id:topic-far-leases`);
+      expect(taskKey(plan, '2026-12-24', 1)).toBe(`${plan.createdAt}|2026-12-24|1`);
+    });
+
+    it('preserves done tick when a task with an id is moved to another day', () => {
+      const planBefore = makePlan({
+        version: 2,
+        days: [
+          {
+            date: '2026-12-24',
+            tasks: [{ id: 'task-1', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 10 }],
+          },
+          {
+            date: '2026-12-25',
+            tasks: [{ id: 'task-2', kind: 'topic', subject: 'TAX', topic: 'VAT', count: 10 }],
+          },
+        ],
+      });
+
+      expect(toggleTaskDone(planBefore, '2026-12-24', 0)).toBe(true);
+      expect(isTaskDone(planBefore, '2026-12-24', 0)).toBe(true);
+
+      // Move task-1 to 2026-12-25 at index 1
+      const planAfter: StudyPlan = {
+        ...planBefore,
+        days: [
+          { date: '2026-12-24', tasks: [] },
+          {
+            date: '2026-12-25',
+            tasks: [
+              { id: 'task-2', kind: 'topic', subject: 'TAX', topic: 'VAT', count: 10 },
+              { id: 'task-1', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 10 },
+            ],
+          },
+        ],
+      };
+
+      expect(isTaskDone(planAfter, '2026-12-25', 1)).toBe(true);
+      expect(isTaskDone(planAfter, '2026-12-25', 0)).toBe(false);
+      expect(planProgress(planAfter)).toEqual({ done: 1, total: 2 });
+    });
+
+    it('maps topic tasks to practice action with subject and topic', () => {
+      expect(
+        studyTaskAction({ id: 't1', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 10 }),
+      ).toEqual({ type: 'practice', subject: 'FAR', topic: 'Leases' });
+    });
+  });
+
+  describe('migrateLegacyStudyPlan', () => {
+    it('migrates legacy keys to synced keys, removes old keys, and is idempotent', () => {
+      const legacyPlan = makePlan();
+      const legacyDone = [`${legacyPlan.createdAt}|2026-12-15|0`];
+      localStorage.setItem('lakbai-study-plan', JSON.stringify(legacyPlan));
+      localStorage.setItem('lakbai-study-plan-done', JSON.stringify(legacyDone));
+
+      expect(loadStudyPlan()).toEqual(legacyPlan);
+      expect(localStorage.getItem(STUDY_PLAN_STORAGE_KEY)).toBe(JSON.stringify(legacyPlan));
+      expect(localStorage.getItem(STUDY_PLAN_DONE_KEY)).toBe(JSON.stringify(legacyDone));
+      expect(localStorage.getItem('lakbai-study-plan')).toBeNull();
+      expect(localStorage.getItem('lakbai-study-plan-done')).toBeNull();
+
+      // Calling again is a safe no-op.
+      migrateLegacyStudyPlan();
+      expect(loadStudyPlan()).toEqual(legacyPlan);
+      expect(isTaskDone(legacyPlan, '2026-12-15', 0)).toBe(true);
+    });
+
+    it('does not overwrite existing new keys during migration', () => {
+      const oldPlan = makePlan({ focus: 'Old plan' });
+      const newPlan = makePlan({ focus: 'New synced plan' });
+      const oldDone = [`${oldPlan.createdAt}|2026-12-15|0`];
+      const newDone = [`${newPlan.createdAt}|2026-12-16|0`];
+
+      localStorage.setItem('lakbai-study-plan', JSON.stringify(oldPlan));
+      localStorage.setItem('lakbai-study-plan-done', JSON.stringify(oldDone));
+      localStorage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(newPlan));
+      localStorage.setItem(STUDY_PLAN_DONE_KEY, JSON.stringify(newDone));
+
+      migrateLegacyStudyPlan();
+
+      expect(loadStudyPlan()).toEqual(newPlan);
+      expect(localStorage.getItem(STUDY_PLAN_DONE_KEY)).toBe(JSON.stringify(newDone));
+      expect(localStorage.getItem('lakbai-study-plan')).toBeNull();
+      expect(localStorage.getItem('lakbai-study-plan-done')).toBeNull();
+    });
+  });
+
+  describe('saveStudyPlan', () => {
+    it('writes valid plan, clears ticks from other createdAt, and emits change event', () => {
+      const dispatchEvent = vi.fn();
+      vi.stubGlobal('window', { dispatchEvent });
+
+      const oldPlan = makePlan({ createdAt: '2026-12-15T01:00:00.000Z' });
+      const newPlan = makePlan({ createdAt: '2026-12-16T01:00:00.000Z' });
+
+      localStorage.setItem(
+        STUDY_PLAN_DONE_KEY,
+        JSON.stringify([`${oldPlan.createdAt}|2026-12-15|0`, `${newPlan.createdAt}|2026-12-15|1`]),
+      );
+
+      saveStudyPlan(newPlan);
+
+      expect(loadStudyPlan()).toEqual(newPlan);
+      expect(JSON.parse(localStorage.getItem(STUDY_PLAN_DONE_KEY)!)).toEqual([
+        `${newPlan.createdAt}|2026-12-15|1`,
+      ]);
+      expect(dispatchEvent).toHaveBeenCalledTimes(1);
+      expect((dispatchEvent.mock.calls[0][0] as Event).type).toBe(STUDY_PLAN_CHANGED_EVENT);
+      vi.unstubAllGlobals();
+    });
+
+    it('does not write invalid plans', () => {
+      saveStudyPlan({ ...makePlan(), version: 99 as 1 });
+      expect(localStorage.getItem(STUDY_PLAN_STORAGE_KEY)).toBeNull();
     });
   });
 });

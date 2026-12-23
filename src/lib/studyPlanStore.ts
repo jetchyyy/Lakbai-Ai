@@ -8,11 +8,15 @@ import {
 } from '../shared/odyChat';
 import { TRACKS } from '../shared/sync-keys';
 
-export const STUDY_PLAN_DONE_KEY = 'lakbai-study-plan-done';
+export const STUDY_PLAN_DONE_KEY = 'cpa-study-plan-done';
 export const STUDY_PLAN_CHANGED_EVENT = 'lakbai-study-plan-changed';
+
+const LEGACY_STUDY_PLAN_KEY = 'lakbai-study-plan';
+const LEGACY_STUDY_PLAN_DONE_KEY = 'lakbai-study-plan-done';
 
 const VALID_KINDS: ReadonlySet<string> = new Set<StudyTaskKind>([
   'practice',
+  'topic',
   'mistakes',
   'flashcards',
   'mock',
@@ -35,6 +39,7 @@ function isValidDateString(v: unknown): v is string {
 function isValidTask(v: unknown): v is StudyTask {
   if (!isRecord(v)) return false;
   if (typeof v.kind !== 'string' || !VALID_KINDS.has(v.kind)) return false;
+  if (v.id !== undefined && (typeof v.id !== 'string' || v.id.length === 0)) return false;
   if (v.subject !== undefined && typeof v.subject !== 'string') return false;
   if (v.topic !== undefined && typeof v.topic !== 'string') return false;
   if (
@@ -55,7 +60,10 @@ function isValidDay(v: unknown): v is StudyDay {
 
 function isValidStudyPlan(v: unknown): v is StudyPlan {
   if (!isRecord(v)) return false;
-  if (v.version !== 1) return false;
+  if (v.version !== 1 && v.version !== 2) return false;
+  if (v.source !== undefined && v.source !== 'ody' && v.source !== 'self') return false;
+  if (v.startDate !== undefined && !isValidDateString(v.startDate)) return false;
+  if (v.examDate !== undefined && !isValidDateString(v.examDate)) return false;
   if (typeof v.createdAt !== 'string' || v.createdAt.length === 0) return false;
   if (typeof v.track !== 'string' || !VALID_TRACKS.has(v.track)) return false;
   if (v.examMonth !== null && typeof v.examMonth !== 'string') return false;
@@ -81,8 +89,36 @@ function emitPlanChanged(): void {
   }
 }
 
-/** Loads and validates the device-only study plan from localStorage, or returns null. */
+/**
+ * Copies legacy device-only study plan keys to the synced keys if the new keys
+ * are absent, then removes the legacy keys. Safe to call repeatedly.
+ */
+export function migrateLegacyStudyPlan(): void {
+  const storage = getStorage();
+  if (!storage) return;
+  try {
+    const legacyPlan = storage.getItem(LEGACY_STUDY_PLAN_KEY);
+    if (legacyPlan !== null) {
+      if (storage.getItem(STUDY_PLAN_STORAGE_KEY) === null) {
+        storage.setItem(STUDY_PLAN_STORAGE_KEY, legacyPlan);
+      }
+      storage.removeItem(LEGACY_STUDY_PLAN_KEY);
+    }
+    const legacyDone = storage.getItem(LEGACY_STUDY_PLAN_DONE_KEY);
+    if (legacyDone !== null) {
+      if (storage.getItem(STUDY_PLAN_DONE_KEY) === null) {
+        storage.setItem(STUDY_PLAN_DONE_KEY, legacyDone);
+      }
+      storage.removeItem(LEGACY_STUDY_PLAN_DONE_KEY);
+    }
+  } catch {
+    // Ignore storage access or quota errors.
+  }
+}
+
+/** Loads and validates the study plan from localStorage, or returns null. */
 export function loadStudyPlan(): StudyPlan | null {
+  migrateLegacyStudyPlan();
   const storage = getStorage();
   if (!storage) return null;
   try {
@@ -93,6 +129,41 @@ export function loadStudyPlan(): StudyPlan | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Validates and saves a study plan to localStorage, clears any done ticks that
+ * belong to a different `createdAt`, and emits the change event.
+ */
+export function saveStudyPlan(plan: StudyPlan, storage: Storage | null = getStorage()): void {
+  if (!isValidStudyPlan(plan)) return;
+  if (!storage) return;
+  try {
+    storage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(plan));
+    const rawDone = storage.getItem(STUDY_PLAN_DONE_KEY);
+    if (rawDone !== null) {
+      try {
+        const parsed: unknown = JSON.parse(rawDone);
+        if (Array.isArray(parsed)) {
+          const prefix = `${plan.createdAt}|`;
+          const kept = parsed.filter(
+            (item): item is string => typeof item === 'string' && item.startsWith(prefix),
+          );
+          if (kept.length !== parsed.length) {
+            if (kept.length === 0) storage.removeItem(STUDY_PLAN_DONE_KEY);
+            else storage.setItem(STUDY_PLAN_DONE_KEY, JSON.stringify(kept));
+          }
+        } else {
+          storage.removeItem(STUDY_PLAN_DONE_KEY);
+        }
+      } catch {
+        storage.removeItem(STUDY_PLAN_DONE_KEY);
+      }
+    }
+  } catch {
+    return;
+  }
+  emitPlanChanged();
 }
 
 /** Removes the saved study plan and its task completion state from this device. */
@@ -109,11 +180,17 @@ export function clearStudyPlan(): void {
   emitPlanChanged();
 }
 
-function taskDoneKey(createdAt: string, date: string, taskIndex: number): string {
-  return `${createdAt}|${date}|${taskIndex}`;
+/** Returns the done-state key for a task, preferring its stable `id` when present. */
+export function taskKey(plan: StudyPlan, date: string, taskIndex: number): string {
+  const task = dayFor(plan, date)?.tasks[taskIndex];
+  if (task?.id) {
+    return `${plan.createdAt}|id:${task.id}`;
+  }
+  return `${plan.createdAt}|${date}|${taskIndex}`;
 }
 
 function loadDoneSet(): Set<string> {
+  migrateLegacyStudyPlan();
   const storage = getStorage();
   if (!storage) return new Set();
   try {
@@ -139,12 +216,12 @@ function saveDoneSet(done: Set<string>): void {
 
 /** Returns whether a specific task in the given plan is marked done on this device. */
 export function isTaskDone(plan: StudyPlan, date: string, taskIndex: number): boolean {
-  return loadDoneSet().has(taskDoneKey(plan.createdAt, date, taskIndex));
+  return loadDoneSet().has(taskKey(plan, date, taskIndex));
 }
 
 /** Toggles a task's done state on this device, returning the new boolean state. */
 export function toggleTaskDone(plan: StudyPlan, date: string, taskIndex: number): boolean {
-  const key = taskDoneKey(plan.createdAt, date, taskIndex);
+  const key = taskKey(plan, date, taskIndex);
   const done = loadDoneSet();
   const next = !done.has(key);
   if (next) done.add(key);
@@ -178,7 +255,7 @@ export function planProgress(plan: StudyPlan): { done: number; total: number } {
   for (const day of plan.days) {
     for (let i = 0; i < day.tasks.length; i += 1) {
       total += 1;
-      if (doneSet.has(taskDoneKey(plan.createdAt, day.date, i))) {
+      if (doneSet.has(taskKey(plan, day.date, i))) {
         done += 1;
       }
     }

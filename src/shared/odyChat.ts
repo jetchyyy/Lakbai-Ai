@@ -169,13 +169,15 @@ export function odyActionLabel(a: OdyAction): string {
 // Study plan (Phase 3): made by the Worker's make_study_plan tool, kept on the device
 // ---------------------------------------------------------------------------
 
-export type StudyTaskKind = 'practice' | 'mistakes' | 'flashcards' | 'mock' | 'daily';
+export type StudyTaskKind = 'practice' | 'topic' | 'mistakes' | 'flashcards' | 'mock' | 'daily';
 
 export interface StudyTask {
+  /** Optional stable id so done ticks survive moving a task between days. */
+  id?: string;
   kind: StudyTaskKind;
   subject?: SubjectCode;
   topic?: string;
-  /** Questions or cards for practice/flashcards; omitted for mock/daily/mistakes. */
+  /** Questions or cards for practice/topic/flashcards; omitted for mock/daily/mistakes. */
   count?: number;
 }
 
@@ -186,7 +188,13 @@ export interface StudyDay {
 }
 
 export interface StudyPlan {
-  version: 1;
+  version: 1 | 2;
+  /** Who created the plan; missing means 'ody' (legacy v1 plans). */
+  source?: 'ody' | 'self';
+  /** YYYY-MM-DD, v2. */
+  startDate?: string;
+  /** YYYY-MM-DD, v2 (exact exam date). */
+  examDate?: string;
   /** ISO time it was made. */
   createdAt: string;
   track: TrackId;
@@ -196,8 +204,8 @@ export interface StudyPlan {
   days: StudyDay[];
 }
 
-/** localStorage key for the saved plan (device only, not synced). */
-export const STUDY_PLAN_STORAGE_KEY = 'lakbai-study-plan';
+/** localStorage key for the saved plan (synced to the account). */
+export const STUDY_PLAN_STORAGE_KEY = 'cpa-study-plan';
 /** localStorage key for chat conversations (device only, not synced). */
 export const ODY_CHAT_STORAGE_KEY = 'lakbai-ody-chat';
 
@@ -205,6 +213,7 @@ export const ODY_CHAT_STORAGE_KEY = 'lakbai-ody-chat';
 export function studyTaskAction(t: StudyTask): OdyAction {
   switch (t.kind) {
     case 'practice':
+    case 'topic':
       return t.subject ? { type: 'practice', subject: t.subject, topic: t.topic } : { type: 'daily' };
     case 'mistakes':
       return { type: 'mistakes' };
