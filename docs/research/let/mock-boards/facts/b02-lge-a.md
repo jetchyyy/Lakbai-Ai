@@ -62,7 +62,7 @@
 - lge-b02-060: Aguinaldo captured at Palanan, March 23, 1901.
 - lge-b02-061: Laurel: president of the Second Republic (Oct 14, 1943).
 - lge-b02-062: Bell Trade Act 1946: free trade then tariffs, parity rights.
-- lge-b02-063: Tobacco monopoly: 1782-1881 under Basco.
+- lge-b02-063: Tobacco monopoly: 1782-1882 under Basco.
 - lge-b02-064: Taft: first civil governor, July 4, 1901.
 - lge-b02-065: 1986 Con-Com president: Cecilia Muñoz-Palma; ratified Feb 2, 1987.
 - lge-b02-066: Rizal: born June 19, 1861, seventh of eleven children.
