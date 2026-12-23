@@ -69,7 +69,7 @@ lpe-b01-143 Action research vs. basic research: systematic inquiry to solve a lo
 lpe-b01-144 Kemmis & McTaggart action research cycle: Plan, Act, Observe, Reflect
 lpe-b01-145 DO 16 s. 2017 Annex 2: Research Proposal Template for BERF proposals
 lpe-b01-146 DO 35 s. 2016 LAC: school-based collaborative community of practice improving instruction
-lpe-b01-147 DO 42 s. 2016 DLP rule: newly hired teachers without experience prepare DLP for one year
+lpe-b01-147 Kemmis & McTaggart action research cycle: after plan, act and observe comes reflect.
 lpe-b01-148 Internship professionalism: raising classroom concerns privately and respectfully with cooperating teacher
 lpe-b01-149 Action research triangulation: cross-checking findings across three independent data sources
 lpe-b01-150 Reflective teaching portfolio: documenting both setbacks and revisions to show professional growth
