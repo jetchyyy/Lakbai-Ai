@@ -19,7 +19,7 @@ import {
   TopicPicker,
   type TopicSelection,
 } from '../components/topics/TopicPicker';
-import { loadStudyPlan, saveStudyPlan, todayManila } from '../lib/studyPlanStore';
+import { isTaskDone, loadStudyPlan, saveStudyPlan, todayManila } from '../lib/studyPlanStore';
 import { useTrack } from '../lib/tracks';
 import { cn } from '../lib/utils';
 import type { StudyDay } from '../shared/odyChat';
@@ -125,10 +125,28 @@ export const StudyPlanBuilder: React.FC = () => {
   const track = useTrack();
   const today = useMemo(() => todayManila(), []);
 
+  // "Edit plan" opens this page: start from the saved self plan's exam date and its unfinished topics.
+  const existing = useMemo(() => {
+    const plan = loadStudyPlan();
+    if (!plan || plan.source !== 'self' || plan.track !== track.id || !plan.examDate || plan.examDate <= today) return null;
+    const seen = new Set<string>();
+    const topics: TopicSelection[] = [];
+    plan.days.forEach((day) =>
+      day.tasks.forEach((t, i) => {
+        if (t.kind !== 'topic' || !t.subject || !t.topic || t.id?.startsWith('r-')) return;
+        const key = `${t.subject}|${t.topic}`;
+        if (seen.has(key) || isTaskDone(plan, day.date, i)) return;
+        seen.add(key);
+        topics.push({ subject: t.subject, topic: t.topic });
+      }),
+    );
+    return { examDate: plan.examDate, topics };
+  }, [today, track.id]);
+
   const [startDate, setStartDate] = useState<string>(today);
-  const [examDate, setExamDate] = useState<string>(() => addDaysUtc(today, 30));
+  const [examDate, setExamDate] = useState<string>(() => existing?.examDate ?? addDaysUtc(today, 30));
   const [selectedTopics, setSelectedTopics] = useState<TopicSelection[]>(() =>
-    allTopics(track.subjects),
+    existing && existing.topics.length > 0 ? existing.topics : allTopics(track.subjects),
   );
   const [restDays, setRestDays] = useState<number[]>([]);
   const [reviewDays, setReviewDays] = useState<number>(3);
