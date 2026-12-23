@@ -26,6 +26,16 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    id: '2026-12-23-let-open',
+    date: '2026-12-23',
+    kind: 'new',
+    title: 'LET reviewer for teachers',
+    body: 'Lakbai AI now covers the Licensure Examination for Teachers: General Education, Professional Education and all 13 Secondary majors, with Filipino items written in Filipino. Pick LET in Settings, choose Elementary or Secondary and your major, and start practicing.',
+    link: '/settings',
+    linkLabel: 'Switch to LET',
+    feature: 'let',
+  },
+  {
     id: '2026-12-23-my-study-plan',
     date: '2026-12-23',
     kind: 'new',
