@@ -1,6 +1,6 @@
 import { EMAIL_RE } from '../../auth/styles';
 import { ApiError } from '../../../lib/api';
-import { EXAM_MONTH_RE, type WaitlistBody } from '../../../shared/waitlist';
+import { EXAM_MONTH_RE, type WaitlistBody, type WaitlistLicense } from '../../../shared/waitlist';
 
 export interface WaitlistFormValues {
   name: string;
@@ -22,8 +22,11 @@ export const WAITLIST_LIMITS = {
   schoolMax: 120,
 } as const;
 
-/** Validates and normalizes the Nursing waitlist form into the POST /api/waitlist payload. */
-export function validateWaitlistForm(values: WaitlistFormValues): WaitlistValidationResult {
+/** Validates and normalizes a waitlist form into the POST /api/waitlist payload. */
+export function validateWaitlistForm(
+  values: WaitlistFormValues,
+  license: WaitlistLicense = 'nursing',
+): WaitlistValidationResult {
   const name = values.name.trim();
   const email = values.email.trim();
   const school = values.school.trim();
@@ -55,7 +58,7 @@ export function validateWaitlistForm(values: WaitlistFormValues): WaitlistValida
   }
 
   const body: WaitlistBody = {
-    license: 'nursing',
+    license,
     name,
     email: email.toLowerCase(),
     ...(school ? { school } : {}),

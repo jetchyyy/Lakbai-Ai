@@ -47,6 +47,18 @@ describe('validateWaitlistForm', () => {
     });
   });
 
+  it('supports specifying license="let"', () => {
+    const res = validateWaitlistForm(base, 'let');
+    expect(res).toEqual({
+      ok: true,
+      body: {
+        license: 'let',
+        name: 'Maria Clara Santos',
+        email: 'maria.santos@example.com',
+      },
+    });
+  });
+
   it('rejects empty, too-short, or too-long names', () => {
     expect(validateWaitlistForm({ ...base, name: '   ' })).toMatchObject({ ok: false, field: 'name' });
     expect(validateWaitlistForm({ ...base, name: 'A' })).toMatchObject({ ok: false, field: 'name' });

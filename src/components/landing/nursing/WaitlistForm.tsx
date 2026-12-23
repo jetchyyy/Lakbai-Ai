@@ -11,6 +11,7 @@ import {
   type WaitlistField,
   type WaitlistFormValues,
 } from './waitlistValidation';
+import type { WaitlistLicense } from '../../../shared/waitlist';
 
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
@@ -21,8 +22,25 @@ const INITIAL_VALUES: WaitlistFormValues = {
   examMonth: '',
 };
 
-/** Waitlist sign-up form for the upcoming Nursing (NLE) reviewer. */
-export const WaitlistForm: React.FC = () => {
+const LICENSE_COPY: Record<
+  WaitlistLicense,
+  { name: string; short: string; schoolPlaceholder: string }
+> = {
+  nursing: {
+    name: 'Nursing',
+    short: 'NLE',
+    schoolPlaceholder: 'e.g. UST, UP Manila',
+  },
+  let: {
+    name: 'LET',
+    short: 'LET',
+    schoolPlaceholder: 'e.g. PNU, UP Diliman',
+  },
+};
+
+/** Waitlist sign-up form for upcoming reviewers (Nursing, LET). */
+export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license = 'nursing' }) => {
+  const copy = LICENSE_COPY[license];
   const baseId = useId();
   const [values, setValues] = useState<WaitlistFormValues>(INITIAL_VALUES);
   const [status, setStatus] = useState<SubmitState>('idle');
@@ -49,7 +67,7 @@ export const WaitlistForm: React.FC = () => {
     e.preventDefault();
     if (status === 'sending') return;
 
-    const result = validateWaitlistForm(values);
+    const result = validateWaitlistForm(values, license);
     if (!result.ok) {
       setStatus('error');
       setError(result.error);
@@ -171,14 +189,14 @@ export const WaitlistForm: React.FC = () => {
             onChange={updateField('school')}
             disabled={sending}
             aria-invalid={errorField === 'school' || undefined}
-            placeholder="e.g. UST, UP Manila"
+            placeholder={copy.schoolPlaceholder}
             className={fieldClass('school')}
           />
         </div>
 
         <div className="min-w-0">
           <label htmlFor={monthId} className="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">
-            When do you plan to take the NLE?{' '}
+            When do you plan to take the {copy.short}?{' '}
             <span className="font-normal text-slate-400 dark:text-slate-500">(optional)</span>
           </label>
           <input
@@ -217,7 +235,7 @@ export const WaitlistForm: React.FC = () => {
         </button>
 
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-          We&apos;ll only use this to tell you when the Nursing reviewer opens. Read our{' '}
+          We&apos;ll only use this to tell you when the {copy.name} reviewer opens. Read our{' '}
           <Link
             to="/privacy"
             className="font-medium text-slate-700 dark:text-slate-300 underline underline-offset-2 hover:text-blue-600 dark:hover:text-blue-400"
