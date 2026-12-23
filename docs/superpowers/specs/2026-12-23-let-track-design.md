@@ -2,6 +2,8 @@
 
 Date: 2026-12-23. Status: plan, not built.
 
+> **Update 2026-12-23 (after research, `docs/research/let/overview.md`):** 15 subjects. MAPEH is replaced by LPED (Physical Education) + LCAR (Culture and Arts), and TLE is split into LAFA (Agri-Fishery Arts), LHE (Home Economics), LIA (Industrial Arts), LICT (ICT), plus LTVT (TVTEd). `LMPH` and `LTLE` are dropped. Mock items: 150 per test, LMAT 120, LTVT 100. Minutes: GenEd 2 h, ProfEd 3 h, Specialization 3.5 h. Sittings: Mar 21 and Sep 19, 2027. The owner kept **all 13 majors in v1** (~3,200 questions), so content runs as about 4 jobs of ≤10 agents each across quota windows. Facts not yet confirmed from PRC are listed in the overview.
+
 ## Decisions (owner, 2026-12-23)
 
 | Question | Decision |
