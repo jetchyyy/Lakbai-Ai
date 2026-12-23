@@ -159,3 +159,13 @@ Each content subject merges only after `validate-cert-content.py` and `check-cho
 - **Filipino quality:** use a Sonnet fact-checker fluent in Filipino, and have a Filipino-major tester review before the flag opens.
 - **Volume:** about 2,200 questions across 10 subjects is the biggest content job so far, so it's split over 2–3 quota windows.
 - **Free competition** (Facebook groups, free PDFs): stand out with mock boards, games, Ody and the study plan builder.
+
+## 10. LET mock boards (decided 2026-12-23)
+
+Owner: same as NLE boards. 15 boards, unlocked in order (board N opens when board N-1 is finished), board 1 free, boards 2–15 Pro, harder each board (hard share 30% boards 1–5, 45% boards 6–10, 60% boards 11–15).
+
+- **Papers per board, real LET timing, in this order:** GenEd `LGE` (150 items, 2 h) → ProfEd `LPE` (150, 3 h) → the taker's major (150; LMAT 120, LTVT 100; 3.5 h). Elementary takers (no major) take only LGE + LPE. No answers shown during a paper; one timer per paper that runs from its start even if the app is closed (like NLE).
+- **Pass:** general average ≥ 75% over the expected papers and no paper below 50%.
+- **Content:** LGE and LPE are NEW hand-written standalone items per board (not from the practice bank): `src/data/mockBoards/let/board-NN/lge.json` and `lpe.json`, each an array of `Question` (150), ids `lge-bNN-001`..`lge-bNN-150` / `lpe-bNN-…`. The major paper is drawn from that major's practice bank, a fixed set per (board, major) via a seeded shuffle, with the board's hard share where the bank allows.
+- **Progress:** synced key `cpa-let-mock-boards`: board number → paper code → `{ answers, startedAt, finishedAt?, score?, total? }` (same shape as NLE `PaperProgress`). A board is done when every expected paper for the user's current level/major is finished.
+- **Slices:** each board's LGE and LPE are written in two slices of 75 (`a` = first half of the topics, `b` = second half) at `src/data/mockBoards/let/parts/bNN-lge-a.json` etc.; checked with `scripts/validate-let-board-slice.py`, merged with `scripts/build-let-board.py NN`.
