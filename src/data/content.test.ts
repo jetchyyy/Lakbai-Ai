@@ -1,3 +1,4 @@
+import { ALL_TRACKS } from '../lib/tracks';
 import { beforeAll, describe, it, expect } from 'vitest';
 import { flashcardsOf, glossaryOf, lightningOf, loadSubjects as loadAllSubjects } from './content';
 import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
@@ -93,6 +94,9 @@ describe('topic tags', () => {
   });
 });
 
+/** LET subjects (src/lib/tracks.ts ALL_TRACKS.let). */
+const LET_CODES = new Set<string>(ALL_TRACKS.let.subjects);
+
 describe('per-topic play', () => {
   const subjects = (subjectsRaw as { code: string; coverage: string[] }[]).filter((s) => LIVE.includes(s.code));
   it('every syllabus topic has at least 12 glossary terms and 6 lightning statements', () => {
@@ -101,8 +105,9 @@ describe('per-topic play', () => {
     for (const s of subjects) {
       for (const t of s.coverage) {
         const rn = s.code.startsWith('RN'); // NCLEX-RN: 30 terms and 30 statements spread over more topics
-        expect(glossary.filter((g) => g.subjectCode === s.code && g.topic === t).length, `${s.code} glossary: ${t}`).toBeGreaterThanOrEqual(rn ? 3 : 12);
-        expect(lightning.filter((l) => l.subjectCode === s.code && l.topic === t).length, `${s.code} lightning: ${t}`).toBeGreaterThanOrEqual(rn ? 3 : 6);
+        const let_ = LET_CODES.has(s.code); // LET: 30-40 terms and statements over 8-16 topics
+        expect(glossary.filter((g) => g.subjectCode === s.code && g.topic === t).length, `${s.code} glossary: ${t}`).toBeGreaterThanOrEqual(let_ ? 2 : rn ? 3 : 12);
+        expect(lightning.filter((l) => l.subjectCode === s.code && l.topic === t).length, `${s.code} lightning: ${t}`).toBeGreaterThanOrEqual(let_ ? 2 : rn ? 3 : 6);
       }
     }
   });
@@ -118,8 +123,9 @@ describe('exam-ready depth', () => {
     for (const s of subjects) {
       for (const t of s.coverage) {
         const rn = s.code.startsWith('RN');
-        expect(QUESTIONS_BY_SUBJECT[s.code].filter((q) => q.topic === t).length, `${s.code} questions: ${t}`).toBeGreaterThanOrEqual(rn ? 8 : 15);
-        expect(flashcards.filter((f) => f.subjectCode === s.code && f.topic === t).length, `${s.code} flashcards: ${t}`).toBeGreaterThanOrEqual(rn ? 5 : 12);
+        const let_ = LET_CODES.has(s.code);
+        expect(QUESTIONS_BY_SUBJECT[s.code].filter((q) => q.topic === t).length, `${s.code} questions: ${t}`).toBeGreaterThanOrEqual(rn || let_ ? 8 : 15);
+        expect(flashcards.filter((f) => f.subjectCode === s.code && f.topic === t).length, `${s.code} flashcards: ${t}`).toBeGreaterThanOrEqual(let_ ? 3 : rn ? 5 : 12);
       }
     }
   });
