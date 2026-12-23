@@ -1,0 +1,77 @@
+# Keyed facts: b02-lge-b (lge-b02-076 to lge-b02-150)
+
+- lge-b02-076: Arjun Appadurai's ethnoscapes: global flow of migrants, travelers, and guest workers
+- lge-b02-077: WTO Most-Favored-Nation (MFN) principle: trade advantages extended unconditionally to all members
+- lge-b02-078: Roland Robertson's glocalization: adapting global products to local cultural preferences
+- lge-b02-079: Westphalian sovereignty (1648): exclusive territorial authority and non-interference in domestic affairs
+- lge-b02-080: The ASEAN Way (1976 TAC): consultation, consensus (musyawarah/mufakat), and non-interference
+- lge-b02-081: UN Economic and Social Council (ECOSOC): coordinates UN specialized agencies (WHO, UNESCO, ILO)
+- lge-b02-082: Manfred Steger: globalism as market-oriented political ideology vs. globalization as social process
+- lge-b02-083: Prebisch-Singer thesis & dependency theory: deteriorating terms of trade for primary commodity exporters
+- lge-b02-084: Paris Agreement (2015): Nationally Determined Contributions (NDCs) updated every five years
+- lge-b02-085: Global North vs. Global South (Brandt Line): socioeconomic wealth divide rather than latitude
+- lge-b02-086: FAO food security access pillar: economic and physical ability to obtain available food
+- lge-b02-087: Asymmetrical balance: offsetting unequal visual weights across an axis
+- lge-b02-088: Analogous color harmony: pairing three adjacent hues on the color wheel
+- lge-b02-089: One-point linear perspective: parallel receding lines converging at a single vanishing point
+- lge-b02-090: Guillermo E. Tolentino (1973 National Artist): Bonifacio Monument and UP Oblation
+- lge-b02-091: Fernando C. Amorsolo (Proclamation No. 1001, 1972): first National Artist, backlighting mastery
+- lge-b02-092: T'nalak: T'boli tie-dyed abaca cloth woven by dreamweavers (e.g., GAMABA awardee Lang Dulay)
+- lge-b02-093: Manunggul Jar (Tabon Caves): boatman motif symbolizing the soul's voyage to the afterlife
+- lge-b02-094: Panolong: flared carved ornamental beam ends with okir motifs on a Maranao torogan
+- lge-b02-095: Feldman's art criticism Interpretation step: explaining symbols, meaning, and theme
+- lge-b02-096: Artistic appropriation: borrowing and recontextualizing existing imagery for new meaning
+- lge-b02-097: Intaglio printmaking: ink held inside incised grooves below the plate surface
+- lge-b02-098: Nicolaus Copernicus (1543): heliocentric model displacing Earth from the Ptolemaic center
+- lge-b02-099: Sigmund Freud's psychoanalytic revolution: unconscious drives governing human behavior
+- lge-b02-100: Aristotle's eudaimonia in STS: human flourishing through virtue and practical wisdom
+- lge-b02-101: Gregorio Y. Zara (1978 National Scientist): two-way videophone (1955) and Zara effect
+- lge-b02-102: RA 11035 (Balik Scientist Act of 2018): DOST program supporting returning Filipino experts
+- lge-b02-103: Johannes Gutenberg's movable-type printing press (c. 1440s): widespread reproduction of data and diagrams
+- lge-b02-104: Invasive alien species (golden apple snail): non-native organism displacing native biodiversity
+- lge-b02-105: Montreal Protocol (1987): phased out CFCs for stratospheric ozone depletion, distinct from CO2 warming
+- lge-b02-106: Somatic vs. germline gene therapy: somatic edits affect only the patient and are not inherited
+- lge-b02-107: Geothermal energy in the Philippines (Tiwi, MakBan, Tongonan): subterranean volcanic steam
+- lge-b02-108: Bill Joy (2000): self-replicating risks of GNR (Genetics, Nanotechnology, Robotics)
+- lge-b02-109: Simple interest principal (I=P5,400, r=4.5%, t=3 yr) equals P40,000
+- lge-b02-110: Markup +25% on P480 followed by 10% discount yields P540
+- lge-b02-111: Inverse variation (12 volunteers in 10 hours) gives 15 volunteers in 8.0 hours
+- lge-b02-112: Exponential doubling every 3 h from 150 at 8:00 AM gives 2,400 at 8:00 PM
+- lge-b02-113: Opposite-direction travel (55 km/h and 65 km/h, 420 km apart) takes 3.5 h (9:30 AM)
+- lge-b02-114: Consecutive positive even integers with product 168 (12 and 14) have sum 26
+- lge-b02-115: Mixture (x L of 40% + 6 L of 15% = 25% solution) gives x = 4.0 liters
+- lge-b02-116: Fractional remainder (2/5 spent, 1/3 of remainder spent, P48,000 left) gives P120,000 total
+- lge-b02-117: LCM(18, 24, 30) = 360 min (6 h) after 7:30 AM gives 1:30 PM
+- lge-b02-118: Pythagorean ladder (15 m, base 9 m, slips 3 m down) gives new base 12 m
+- lge-b02-119: Linear inequality (150 + 3.50p <= 500) gives maximum 100 whole pages
+- lge-b02-120: Median of skewed household incomes (12..95) is P16,000, resisting the extreme outlier
+- lge-b02-121: Smaller standard deviation (2.4 vs 8.6) indicates tighter clustering around the mean
+- lge-b02-122: Permutations of 5 presenters with Ana fixed first equals 4! = 24
+- lge-b02-123: Probability of at least one tail in 3 fair coin tosses equals 1 - 1/8 = 7/8
+- lge-b02-124: Inclusion-exclusion (40 faculty, 24 Sci, 18 Math, 8 both) leaves 6 teaching neither
+- lge-b02-125: Limit of consecutive Fibonacci ratios F(n+1)/F(n) is the Golden Ratio phi (~1.618)
+- lge-b02-126: Negation of universal conjunction ('Every x: P and Q') is existential disjunction ('At least one x: not P or not Q')
+- lge-b02-127: Modulo 12 clock arithmetic: 53 hours after 9:00 AM is 2:00 PM (53 mod 12 = 5)
+- lge-b02-128: Regular pentagon (108-degree interior angle) cannot monohedrally tessellate the plane
+- lge-b02-129: Pearson r = -0.88 shows strong negative linear association without proving causation
+- lge-b02-130: Euler circuit theorem: connected graph has closed edge-traversal iff every vertex has even degree
+- lge-b02-131: Kant's Formula of Humanity: treat persons always as ends, never merely as means
+- lge-b02-132: Kohlberg Stage 6: universal ethical principles of human dignity overriding unjust rules
+- lge-b02-133: Aquinas's Natural Law synderesis: 'Good is to be done and pursued, and evil is to be avoided'
+- lge-b02-134: James Rachels's critique of cultural relativism: eliminates cross-cultural critique and moral progress
+- lge-b02-135: Rule utilitarianism: evaluates acts by conformity to utility-maximizing general rules
+- lge-b02-136: Thomistic modifiers of human acts: violence and grave fear diminish voluntariness and culpability
+- lge-b02-137: Carol Gilligan's ethics of care: relational responsibility and empathy over abstract justice
+- lge-b02-138: David Hume's is-ought problem: cannot derive prescriptive 'ought' solely from descriptive 'is'
+- lge-b02-139: W. D. Ross's prima facie duties: duty of fidelity overridden by stronger duty of beneficence
+- lge-b02-140: Distortion of utang na loob: personal gratitude misapplied to compromise public integrity
+- lge-b02-141: St. Augustine: immortal soul finds true self-knowledge and fulfillment in God
+- lge-b02-142: John Locke: personal identity grounded in continuity of consciousness and memory
+- lge-b02-143: Maurice Merleau-Ponty: embodied subjectivity uniting mind and body in lived perception
+- lge-b02-144: Paul Churchland: eliminative materialism replacing folk psychology with neuroscience
+- lge-b02-145: William James: the 'I' (pure knower) vs. the 'Me' (empirical self as known)
+- lge-b02-146: D. W. Winnicott: False Self as a defensive, compliant mask hiding spontaneous needs
+- lge-b02-147: Carol Dweck: growth mindset viewing intelligence as malleable through effort and strategy
+- lge-b02-148: Clifford Geertz: humans as incomplete animals completed by shared symbolic culture
+- lge-b02-149: Russell Belk: the extended self integrating meaningful possessions into personal identity
+- lge-b02-150: Erik Erikson: Identity vs. Role Confusion in adolescence/young adulthood (career/value commitment)
