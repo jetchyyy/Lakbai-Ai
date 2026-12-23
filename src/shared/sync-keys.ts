@@ -1,4 +1,5 @@
 import type { Offer } from './billing';
+import type { SubjectCode } from '../types';
 
 /**
  * localStorage keys mirrored to the account (shared by the app and the Worker,
@@ -28,13 +29,24 @@ export type SyncedKey = (typeof SYNCED_KEYS)[number];
 
 export const isSyncedKey = (k: unknown): k is SyncedKey => typeof k === 'string' && (SYNCED_KEYS as readonly string[]).includes(k);
 
-export const SUBJECTS = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS', 'CTT', 'CTB', 'CB', 'CAT', 'NP1', 'NP2', 'NP3', 'NP4', 'NP5', 'RN1', 'RN2', 'RN3', 'RN4'] as const;
-/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), or the US NCLEX-RN. */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex'] as const;
+export const SUBJECTS = [
+  'FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS',
+  'CTT', 'CTB', 'CB', 'CAT',
+  'NP1', 'NP2', 'NP3', 'NP4', 'NP5',
+  'RN1', 'RN2', 'RN3', 'RN4',
+  'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE',
+] as const;
+/** LET Secondary majors (8 specialization codes). Elementary takers have `letMajor: null`. */
+export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, or the LET. */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'let'] as const;
 export type TrackId = (typeof TRACKS)[number];
 /** Nursing licenses (NLE in the Philippines, NCLEX-RN in the US): no legacy CPA XP, nursing ranks and games. */
 export const NURSING_TRACKS: readonly TrackId[] = ['nle', 'nclex'];
 export const isNursingTrack = (id: string | null | undefined): boolean => (NURSING_TRACKS as readonly string[]).includes(id ?? '');
+/** Teaching licenses (LET): no legacy CPA XP. */
+export const TEACHING_TRACKS: readonly TrackId[] = ['let'];
+export const isTeachingTrack = (id: string | null | undefined): boolean => (TEACHING_TRACKS as readonly string[]).includes(id ?? '');
 export const STATUSES = ['student', 'first-taker', 'retaker', 'working'] as const;
 
 /** Profile as the app sends and receives it over /api. */
@@ -46,6 +58,8 @@ export interface ApiProfile {
   targetExam: string | null;
   focusSubjects: string[];
   dailyQuestions: number;
+  /** Secondary LET major (one of the 8 major subject codes), or null for Elementary / non-LET tracks. */
+  letMajor?: SubjectCode | null;
   /** When the license last changed (ISO); switching is allowed again 30 days later. Read-only. */
   trackChangedAt?: string | null;
 }
@@ -140,4 +154,10 @@ export interface AdminEarlyAccessBody {
 export interface AdminNclexAccessBody {
   nclex: boolean;
   switchToNclex?: boolean;
+}
+
+/** POST /api/admin/users/:id/let-access */
+export interface AdminLetAccessBody {
+  let: boolean;
+  switchToLet?: boolean;
 }

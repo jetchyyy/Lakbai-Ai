@@ -16,6 +16,7 @@ export const FEEDBACK_SHORT: Record<FeedbackTopic, string> = {
   cat: 'CAT',
   nle: 'NLE',
   nclex: 'NCLEX-RN',
+  let: 'LET',
   general: 'General',
 };
 
@@ -27,6 +28,7 @@ export const FEEDBACK_GROUPS = {
   cpa: ['cpa', 'ctt', 'ctb', 'cb', 'cat'],
   nle: ['nle'],
   nclex: ['nclex'],
+  let: ['let'],
   general: ['general'],
 } as const satisfies Record<string, readonly FeedbackTopic[]>;
 export type FeedbackGroup = keyof typeof FEEDBACK_GROUPS;

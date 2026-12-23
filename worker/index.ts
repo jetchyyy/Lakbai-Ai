@@ -9,7 +9,8 @@
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
 import { createClient, type EmailOtpType, type SupabaseClient, type User } from '@supabase/supabase-js';
 import { FEEDBACK_GROUPS, FEEDBACK_SHORT, feedbackRole, isFeedbackGroup, isFeedbackTopic } from '../src/shared/feedback';
-import { isSyncedKey, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type Features, type MeResponse, type Role, type TrackId } from '../src/shared/sync-keys';
+import { isSyncedKey, LET_MAJORS, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type Features, type MeResponse, type Role, type TrackId } from '../src/shared/sync-keys';
+import type { SubjectCode } from '../src/types';
 import {
   extendProUntil,
   isSchoolEmail,
@@ -242,6 +243,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         target_exam: p.targetExam,
         focus_subjects: p.focusSubjects,
         daily_questions: p.dailyQuestions,
+        ...(p.track === 'let' ? { let_major: p.letMajor ?? null } : {}),
         terms_accepted: true,
         // The database trigger links the new account to the inviter.
         referral_code: typeof b.referralCode === 'string' && REFERRAL_CODE_RE.test(b.referralCode.trim()) ? b.referralCode.trim().toUpperCase() : undefined,
@@ -367,6 +369,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         focus_subjects: p.focusSubjects,
         daily_questions: p.dailyQuestions,
       };
+      if (p.track === 'let') row.let_major = p.letMajor ?? null;
       if (p.firstName) row.first_name = p.firstName;
       if (b.acceptTerms === true) row.terms_accepted_at = new Date().toISOString();
       const { data, error } = await sb.from('profiles').update(row).eq('id', user.id).select('id');
@@ -434,9 +437,13 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
     }
 
     case 'GET /api/features': {
-      // Signed-out pages (landing, sign-up) ask whether Nursing is open to everyone.
-      const [nursing, nclex] = await Promise.all([flagOn(env, 'nursing_enabled'), flagOn(env, 'nclex_enabled')]);
-      return json({ nursing, nclex } satisfies Features, 200, 'public, max-age=60');
+      // Signed-out pages (landing, sign-up) ask whether gated tracks are open to everyone.
+      const [nursing, nclex, letOpen] = await Promise.all([
+        flagOn(env, 'nursing_enabled'),
+        flagOn(env, 'nclex_enabled'),
+        flagOn(env, 'let_enabled'),
+      ]);
+      return json({ nursing, nclex, let: letOpen } satisfies Features, 200, 'public, max-age=60');
     }
 
     case 'GET /api/plans/public': {
@@ -840,7 +847,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
   const user = data.user;
   if (!user) return json({ user: null } satisfies MeResponse);
 
-  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, aiOn, odyChatOn] = await Promise.all([
+  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, letOpen, aiOn, odyChatOn] = await Promise.all([
     // select('*') keeps working if the admin migration hasn't been run yet (no role/suspended columns).
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('user_state').select('key, data').eq('user_id', user.id),
@@ -848,6 +855,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     sb.rpc('live_offer', { p_place: 'app' }),
     flagOn(env, 'nursing_enabled'),
     flagOn(env, 'nclex_enabled'),
+    flagOn(env, 'let_enabled'),
     flagOn(env, 'ai_tutor'),
     flagOn(env, 'ody_chat'),
   ]);
@@ -874,6 +882,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
           targetExam: r.target_exam,
           focusSubjects: r.focus_subjects ?? [],
           dailyQuestions: r.daily_questions,
+          letMajor: (r.let_major as SubjectCode | null) ?? null,
           trackChangedAt: r.track_changed_at ?? null,
         }
       : null,
@@ -884,6 +893,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     features: {
       nursing: nursingOpen || (r?.early_access ?? []).includes('nursing') || r?.role === 'admin' || r?.role === 'viewer',
       nclex: nclexOpen || (r?.early_access ?? []).includes('nclex') || r?.role === 'admin' || r?.role === 'viewer',
+      let: letOpen || (r?.early_access ?? []).includes('let') || r?.role === 'admin' || r?.role === 'viewer',
       aiTutor: aiOn && Boolean(env.ANTHROPIC_API_KEY),
       odyChat: odyChatOn && Boolean(env.ANTHROPIC_API_KEY),
     } satisfies Features,
@@ -982,6 +992,22 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
       if (error) throw new HttpError(400, error.message);
       await audit(s, nclex ? 'user.nclex_access_on' : 'user.nclex_access_off', id, { track: patch.track ?? cur.track });
+      return json({ ok: true });
+    }
+    if (action === 'let-access' && method === 'POST') {
+      // Testers: give or take early access to LET; optionally move them onto the track.
+      const { let: allowLet, switchToLet } = await body<{ let: boolean; switchToLet?: boolean }>(request);
+      if (typeof allowLet !== 'boolean') throw new HttpError(400, 'Invalid value.');
+      const { data: cur, error: readErr } = await s.svc.from('profiles').select('early_access, track').eq('id', id).maybeSingle();
+      if (readErr || !cur) throw new HttpError(404, 'User not found.');
+      const others = ((cur.early_access ?? []) as string[]).filter((f) => f !== 'let');
+      const patch: Record<string, unknown> = { early_access: allowLet ? [...others, 'let'] : others };
+      if (allowLet && switchToLet) patch.track = 'let';
+      // Taking access away also moves them off LET, back to CPA.
+      if (!allowLet && cur.track === 'let') patch.track = 'cpa';
+      const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
+      if (error) throw new HttpError(400, error.message);
+      await audit(s, allowLet ? 'user.let_access_on' : 'user.let_access_off', id, { track: patch.track ?? cur.track });
       return json({ ok: true });
     }
     if (action === 'export' && method === 'GET') {
@@ -2325,14 +2351,19 @@ async function requireUser(sb: SupabaseClient) {
 function cleanProfile(p: Partial<ApiProfile>): ApiProfile {
   const year = Number(p.yearLevel);
   const daily = Number(p.dailyQuestions);
+  const track = (TRACKS as readonly string[]).includes(p.track as string) ? (p.track as ApiProfile['track']) : 'cpa';
   return {
     firstName: typeof p.firstName === 'string' ? p.firstName.trim().slice(0, 60) : '',
-    track: (TRACKS as readonly string[]).includes(p.track as string) ? (p.track as ApiProfile['track']) : 'cpa',
+    track,
     status: (STATUSES as readonly string[]).includes(p.status as string) ? (p.status as ApiProfile['status']) : null,
     yearLevel: Number.isInteger(year) && year >= 1 && year <= 5 ? year : null,
     targetExam: typeof p.targetExam === 'string' && /^(\d{4}-\d{2}|later|unsure)$/.test(p.targetExam) ? p.targetExam : null,
     focusSubjects: Array.isArray(p.focusSubjects) ? p.focusSubjects.filter((s) => (SUBJECTS as readonly string[]).includes(s)) : [],
     dailyQuestions: Number.isInteger(daily) && daily >= 1 && daily <= 500 ? daily : 30,
+    letMajor:
+      track === 'let' && typeof p.letMajor === 'string' && (LET_MAJORS as readonly string[]).includes(p.letMajor)
+        ? (p.letMajor as SubjectCode)
+        : null,
   };
 }
 

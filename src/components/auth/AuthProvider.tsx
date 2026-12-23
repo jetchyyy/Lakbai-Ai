@@ -116,7 +116,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       role: me.user.role ?? 'user',
       needsOnboarding: !profile?.status,
       proUntil: me.user.proUntil ?? null,
-      features: { nursing: Boolean(me.features?.nursing), nclex: Boolean(me.features?.nclex), aiTutor: Boolean(me.features?.aiTutor), odyChat: Boolean(me.features?.odyChat) },
+      features: { nursing: Boolean(me.features?.nursing), nclex: Boolean(me.features?.nclex), let: Boolean(me.features?.let), aiTutor: Boolean(me.features?.aiTutor), odyChat: Boolean(me.features?.odyChat) },
     });
   }, [begin, reset]);
 

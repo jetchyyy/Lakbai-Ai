@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import { useSession } from '../../lib/auth';
 import { InlineLoader } from '../../components/common/Loader';
-import { isNursingTrack } from '../../shared/sync-keys';
+import { isNursingTrack, isTeachingTrack } from '../../shared/sync-keys';
 
 /** Shared bits for the admin pages. */
 
@@ -40,6 +40,7 @@ export const TRACK_LABEL: Record<string, string> = {
   cat: 'Certified Accounting Technician',
   nle: 'Nursing Licensure Exam',
   nclex: 'NCLEX-RN',
+  let: 'Licensure Examination for Teachers',
 };
 
 /** Short license names for badges. */
@@ -51,11 +52,12 @@ export const TRACK_SHORT: Record<string, string> = {
   cat: 'CAT',
   nle: 'NLE',
   nclex: 'NCLEX-RN',
+  let: 'LET',
 };
 
 /** Reviewer type for one user; students are labeled by their license's degree. */
 export const statusLabel = (status: string | null | undefined, track?: string | null) => {
-  if (status === 'student' && track) return isNursingTrack(track) ? 'Nursing student' : 'BSA student';
+  if (status === 'student' && track) return isNursingTrack(track) ? 'Nursing student' : isTeachingTrack(track) ? 'Education student' : 'BSA student';
   return STATUS_LABEL[status ?? 'unanswered'] ?? status ?? '–';
 };
 
