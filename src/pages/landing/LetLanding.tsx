@@ -70,8 +70,13 @@ const SECONDARY_MAJORS = [
   'Science',
   'Social Studies',
   'Values Education',
-  'MAPEH',
-  'TLE',
+  'Physical Education',
+  'Culture and Arts',
+  'TLE: Agri-Fishery Arts',
+  'TLE: Home Economics',
+  'TLE: Industrial Arts',
+  'TLE: ICT',
+  'TVTEd',
 ] as const;
 
 const FEATURES = [
@@ -125,7 +130,7 @@ const FAQ_ITEMS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'Which Secondary majors are covered?',
-    a: 'All eight Secondary majors: English, Filipino, Mathematics, Science, Social Studies, Values Education, MAPEH and TLE. You can switch your major anytime without losing progress.',
+    a: 'All 13 Secondary majors: English, Filipino, Mathematics, Science, Social Studies, Values Education, Physical Education, Culture and Arts, the four TLE areas (Agri-Fishery Arts, Home Economics, Industrial Arts, ICT) and TVTEd. You can switch your major anytime without losing progress.',
   },
   {
     q: 'Are Filipino items written in Filipino?',

@@ -81,14 +81,14 @@ export const LICENSES: License[] = [
     blurb: 'A LET reviewer for Elementary and Secondary takers is on the way. Join the waitlist and be first in when it opens.',
     facts: [
       'General Education & Professional Education',
-      'All 8 Secondary majors, with Filipino items in Filipino',
+      'All 13 Secondary majors, with Filipino items in Filipino',
       'Built on the PRC Enhanced TOS (2025)',
     ],
     waitlist: 'let',
     flag: 'let',
     openBlurb: 'Board-style practice, flashcards, mock boards, study plans and Ody for Elementary and Secondary LET takers.',
     openFacts: [
-      'GenEd, ProfEd & all 8 Secondary majors',
+      'GenEd, ProfEd & all 13 Secondary majors',
       'Built on the PRC Enhanced TOS (2025)',
       'Mock boards scored by the LET passing rule',
     ],
