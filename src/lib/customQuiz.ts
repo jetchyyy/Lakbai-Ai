@@ -16,6 +16,7 @@ export interface CustomQuizConfig {
   topics: CustomQuizTopic[];
   count: number;
   type: QuestionTypeFilter;
+  /** Seconds per question; the quiz counts down timer × questions. Omitted = no limit. */
   timer?: number;
 }
 
