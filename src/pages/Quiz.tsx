@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { allowUnload } from '../lib/dailyGoal';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { HelpCircle, AlertCircle, ArrowLeft, ChevronRight, Bookmark } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ChevronRight } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
@@ -22,6 +22,7 @@ import { parseTopic } from '../lib/topics';
 import { useTrack } from '../lib/tracks';
 import { celebrate } from '../lib/celebrate';
 import { getDailyChallengeQuestions, saveDailyChallengeResult } from '../lib/dailyChallenge';
+import { buildCustomQuiz, customQuizLabel, decodeConfig, type CustomQuizConfig } from '../lib/customQuiz';
 import type { SubjectCode } from '../types';
 import { Question } from '../types';
 import { QUESTIONS_BY_SUBJECT } from '../data/questionBank';
@@ -30,22 +31,75 @@ import { isSata, shuffleChoices } from '../lib/sata';
 export const Quiz: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const customParam = searchParams.get('custom');
+  const isCustom = customParam !== null;
+  const customConfig = useMemo(() => (isCustom ? decodeConfig(customParam) : null), [isCustom, customParam]);
+  const [retryKey, setRetryKey] = useState(0);
+
+  if (isCustom && !customConfig) {
+    return (
+      <PageWrapper>
+        <Card className="max-w-md w-full mx-auto p-6 md:p-8 text-center">
+          <AlertCircle className="w-10 h-10 text-amber-500 mx-auto mb-3" />
+          <h2 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">
+            This custom quiz link is not valid.
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
+            The link may be incomplete or corrupted. Build a new custom quiz to get started.
+          </p>
+          <Button variant="primary" onClick={() => navigate('/quiz/custom')}>
+            Build Custom Quiz
+          </Button>
+        </Card>
+      </PageWrapper>
+    );
+  }
+
+  return (
+    <QuizSessionView
+      key={isCustom ? `custom:${customParam}:${retryKey}` : 'standard'}
+      isCustom={isCustom}
+      customConfig={customConfig}
+      onRetryCustom={() => setRetryKey((k) => k + 1)}
+    />
+  );
+};
+
+interface QuizSessionViewProps {
+  isCustom: boolean;
+  customConfig: CustomQuizConfig | null;
+  onRetryCustom: () => void;
+}
+
+const QuizSessionView: React.FC<QuizSessionViewProps> = ({ isCustom, customConfig, onRetryCustom }) => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { session } = useSession();
   const { isPro, remainingQuestions, dailyLimit } = useFreeLimits();
   const [allowed] = useState(() => isPro || remainingQuestions > 0);
   const initialRemainingRef = useRef(remainingQuestions);
   const [hitLimit, setHitLimit] = useState(false);
   const blocked = !isPro && (!allowed || hitLimit);
-  const [subjectId, setSubjectId] = useState('');
+  const [subjectId, setSubjectId] = useState(() => (isCustom ? 'custom' : ''));
   const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
   const [isReady, setIsReady] = useState(false);
-  const isDaily = searchParams.get('daily') === '1';
+  const isDaily = !isCustom && searchParams.get('daily') === '1';
   const track = useTrack();
   const questionType = parseQuestionType(searchParams.get('type'));
   const defaultSubject = track.subjects[0].toLowerCase();
   const topic = parseTopic((searchParams.get('subject') || defaultSubject).toUpperCase() as SubjectCode, searchParams.get('topic'));
 
+  const customLabel = useMemo(() => (isCustom && customConfig ? customQuizLabel(customConfig) : undefined), [isCustom, customConfig]);
+  const customTimeLimit = isCustom && customConfig?.timer ? customConfig.timer * 60 : 0;
+
   useEffect(() => {
+    if (isCustom && customConfig) {
+      setSubjectId('custom');
+      setQuizQuestions(buildCustomQuiz(customConfig));
+      setIsReady(true);
+      return;
+    }
+
     if (isDaily) {
       setSubjectId('daily');
       setQuizQuestions(getDailyChallengeQuestions(track.id, track.subjects));
@@ -69,7 +123,7 @@ export const Quiz: React.FC = () => {
 
     setQuizQuestions(selected);
     setIsReady(true);
-  }, [searchParams, questionType, topic, isDaily, track.id, track.subjects, defaultSubject]);
+  }, [searchParams, questionType, topic, isDaily, isCustom, customConfig, track.id, track.subjects, defaultSubject]);
 
   // Hook to handle states
   const {
@@ -84,8 +138,9 @@ export const Quiz: React.FC = () => {
     isFinished,
     setIsPaused,
     timeSpent,
+    timeLeft,
     score
-  } = useQuiz(subjectId, quizQuestions, false);
+  } = useQuiz(subjectId, quizQuestions, false, customTimeLimit, customLabel);
 
   useEffect(() => {
     setIsPaused(blocked);
@@ -111,6 +166,25 @@ export const Quiz: React.FC = () => {
           title="Daily question limit reached"
           message={`You've answered all ${dailyLimit} free questions for today — resets at midnight, or unlock unlimited practice with Pro.`}
         />
+      </PageWrapper>
+    );
+  }
+
+  if (isCustom && isReady && quizQuestions.length === 0) {
+    return (
+      <PageWrapper>
+        <Card className="max-w-md w-full mx-auto p-6 md:p-8 text-center">
+          <AlertCircle className="w-10 h-10 text-amber-500 mx-auto mb-3" />
+          <h2 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">
+            No matching questions found.
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
+            Try picking more topics or changing the question type.
+          </p>
+          <Button variant="primary" onClick={() => navigate('/quiz/custom')}>
+            Build Custom Quiz
+          </Button>
+        </Card>
       </PageWrapper>
     );
   }
@@ -143,7 +217,7 @@ export const Quiz: React.FC = () => {
 
   const handleBackToSubject = () => {
     if (!isFinished) recordPartialProgress();
-    navigate(isDaily ? '/' : `/subjects?code=${subjectId}`);
+    navigate(isDaily ? '/' : isCustom ? '/quiz/custom' : `/subjects?code=${subjectId}`);
   };
 
   return (
@@ -164,18 +238,28 @@ export const Quiz: React.FC = () => {
               Daily Challenge &middot; {track.short}
             </span>
           )}
-          {topic && (
+          {isCustom && customLabel && (
+            <span
+              className="max-w-[45vw] truncate text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 px-2.5 py-1 rounded-lg"
+              title={customLabel}
+            >
+              Custom quiz &middot; {customLabel}
+            </span>
+          )}
+          {!isCustom && topic && (
             <span className="max-w-[45vw] truncate text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg" title={topic}>
               {topic}
             </span>
           )}
-          {questionType !== 'all' && (
+          {!isCustom && questionType !== 'all' && (
             <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 px-2.5 py-1 rounded-lg">
               {QUESTION_TYPE_LABELS[questionType]}
             </span>
           )}
           {!isFinished && (
-            <Timer time={timeSpent} isCountdown={false} />
+            customTimeLimit > 0
+              ? <Timer time={timeLeft} isCountdown={true} totalTime={customTimeLimit} />
+              : <Timer time={timeSpent} isCountdown={false} />
           )}
         </div>
       </div>
@@ -185,14 +269,25 @@ export const Quiz: React.FC = () => {
           score={score}
           total={totalQuestions}
           timeSpent={timeSpent}
-          onRetry={() => { allowUnload(); window.location.reload(); }}
+          onRetry={() => {
+            allowUnload();
+            if (isCustom) {
+              onRetryCustom();
+            } else {
+              window.location.reload();
+            }
+          }}
           onHome={() => navigate('/')}
           onReviewMistakes={() => navigate('/mistakes')}
           onAskOdy={
             session?.features.odyChat
               ? () => {
+                  const odySubject =
+                    isCustom && customConfig?.subjects.length === 1
+                      ? customConfig.subjects[0]
+                      : subjectId;
                   const quiz = buildQuizContext({
-                    subjectId,
+                    subjectId: odySubject,
                     questions: quizQuestions,
                     userAnswers: selectedAnswers,
                     score,
@@ -205,6 +300,13 @@ export const Quiz: React.FC = () => {
         />
       ) : (
         <div className="max-w-3xl w-full mx-auto space-y-6">
+          {isCustom && customLabel && (
+            <div>
+              <h1 className="font-display font-bold text-lg text-slate-900 dark:text-slate-50">Custom quiz</h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{customLabel}</p>
+            </div>
+          )}
+
           {/* Progress bar */}
           <ProgressBar current={currentIdx + 1} total={totalQuestions} />
 

@@ -7,7 +7,13 @@ import { isCorrectAnswer, isSata, toggleOption } from '../lib/sata';
 import { recordEvents } from '../game/store';
 import type { GameEvent } from '../game/missions';
 
-export function useQuiz(subjectId: string, questions: Question[], isMock = false, totalTimeLimit = 0) {
+export function useQuiz(
+  subjectId: string,
+  questions: Question[],
+  isMock = false,
+  totalTimeLimit = 0,
+  sessionLabel?: string,
+) {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [isAnswered, setIsAnswered] = useState<Record<number, boolean>>({});
@@ -16,10 +22,14 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
   
   // Timer State
   const [timeSpent, setTimeSpent] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(isMock ? totalTimeLimit : 0);
+  const [timeLeft, setTimeLeft] = useState(totalTimeLimit > 0 ? totalTimeLimit : 0);
   const [isPaused, setIsPaused] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const recordedRef = useRef(false);
+
+  useEffect(() => {
+    setTimeLeft(totalTimeLimit > 0 ? totalTimeLimit : 0);
+  }, [totalTimeLimit]);
 
   // Sync Timer countdown
   useEffect(() => {
@@ -27,7 +37,7 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
 
     const timer = setInterval(() => {
       setTimeSpent((prev) => prev + 1);
-      if (isMock && totalTimeLimit > 0) {
+      if (totalTimeLimit > 0) {
         setTimeLeft((prev) => {
           if (prev <= 1) {
             setIsFinished(true);
@@ -40,7 +50,7 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isFinished, isPaused, isMock, totalTimeLimit]);
+  }, [isFinished, isPaused, totalTimeLimit]);
 
   const selectAnswer = (questionIdx: number, optionIdx: number) => {
     if (isFinished) return;
@@ -94,7 +104,7 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
           ...prev,
           {
             questionId,
-            subjectCode: subjectId.toUpperCase(),
+            subjectCode: subjectOf(questionId) || subjectId.toUpperCase(),
             timestamp: Date.now(),
           },
         ];
@@ -161,12 +171,13 @@ export function useQuiz(subjectId: string, questions: Question[], isMock = false
     const session: QuizSession = {
       id: `session-${Date.now()}`,
       subjectId: subjectId.toUpperCase(),
+      ...(sessionLabel ? { label: sessionLabel } : {}),
       isMock,
       questions,
       userAnswers: selectedAnswers,
       score: finalScore,
       timeSpent,
-      totalTime: isMock ? totalTimeLimit : 0,
+      totalTime: totalTimeLimit > 0 ? totalTimeLimit : 0,
       timestamp: Date.now(),
       isCompleted: true,
     };

@@ -78,6 +78,20 @@ describe('activityItems', () => {
   it('survives bad data', () => {
     expect(activityItems(null as unknown as QuizSession[], ['FAR'])).toEqual([]);
   });
+
+  it('keeps custom quizzes for this track and preserves custom labels', () => {
+    const items = activityItems(
+      [
+        session({ id: 'c1', subjectId: 'CUSTOM', label: 'Custom · FAR, AUD · 2 Qs', questions: [q('far-001'), q('aud-001')], timestamp: 2 }),
+        session({ id: 'c2', subjectId: 'CUSTOM', questions: [q('far-001')], timestamp: 1 }),
+        session({ id: 'c3', subjectId: 'CUSTOM', label: 'Custom · NP1 · 1 Q', questions: [q('np1-001')], timestamp: 3 }),
+      ],
+      ['FAR', 'AUD'],
+    );
+    expect(items.map((i) => i.id)).toEqual(['c1', 'c2']);
+    expect(items[0].label).toBe('Custom · FAR, AUD · 2 Qs');
+    expect(items[1].label).toBe('Custom quiz');
+  });
 });
 
 describe('relativeDay', () => {

@@ -320,7 +320,7 @@ const ActivitiesTab: React.FC<{ items: ActivityItem[]; subjectNames: { code: str
       {items.map((a) => {
         const pct = a.total ? Math.round((a.correct / a.total) * 100) : 0;
         const kind = a.isMock ? 'Mock exam' : 'Quiz';
-        const title = a.subject ? nameOf(a.subject) : 'All subjects';
+        const title = a.label ?? (a.subject ? nameOf(a.subject) : 'All subjects');
         return (
           <li key={a.id}>
             <Card className="p-4">

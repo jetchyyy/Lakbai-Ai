@@ -61,6 +61,7 @@ export function monthDays(activity: DailyActivity[], today = new Date()): { date
 export interface ActivityItem {
   id: string;
   subject: SubjectCode | null;
+  label?: string;
   isMock: boolean;
   correct: number;
   total: number;
@@ -79,9 +80,11 @@ export function activityItems(history: QuizSession[], subjects: readonly Subject
     const named = String(s.subjectId).toUpperCase();
     const code: SubjectCode | null = allowed.has(named) ? (named as SubjectCode) : codes.size === 1 ? [...codes][0] : null;
     if (![...codes].some((c) => c && allowed.has(c)) && !(code && allowed.has(code))) continue;
+    const label = s.label ?? (named === 'CUSTOM' ? 'Custom quiz' : undefined);
     items.push({
       id: s.id,
       subject: code,
+      ...(label ? { label } : {}),
       isMock: Boolean(s.isMock),
       correct: Number(s.score) || 0,
       total: s.questions.length,

@@ -51,6 +51,8 @@ export interface Subject {
 export interface QuizSession {
   id: string;
   subjectId: string;
+  /** Optional display label (e.g., for custom quizzes). */
+  label?: string;
   isMock: boolean;
   questions: Question[];
   userAnswers: Record<number, number>; // questionIndex -> selectedOptionIndex

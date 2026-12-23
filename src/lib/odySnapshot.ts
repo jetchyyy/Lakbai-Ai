@@ -202,6 +202,9 @@ export function buildOdySnapshot({
     let subject: SubjectCode | 'ALL' | null = null;
     if (rawSub === 'ALL' || rawSub === 'DAILY') {
       subject = 'ALL';
+    } else if (rawSub === 'CUSTOM') {
+      const hasTrackQuestion = session.questions.some((q) => q && typeof q.id === 'string' && trackSubjectSet.has(subjectOf(q.id)));
+      if (hasTrackQuestion) subject = 'ALL';
     } else if (trackSubjectSet.has(rawSub as SubjectCode)) {
       subject = rawSub as SubjectCode;
     }

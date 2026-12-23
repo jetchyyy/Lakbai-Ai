@@ -17,6 +17,7 @@ import { useTrack } from '../lib/tracks';
 import { useSession } from '../lib/auth';
 import { useIsPro } from '../lib/plan';
 import { playQuery } from '../lib/topics';
+import { subjectOf } from '../data/questionBank';
 import { type DailyActivity, type SubjectCode, type QuizSession, type UserStats } from '../types';
 
 /** The pass mark used across Lakbai AI (the CPALE requires 75% average). */
@@ -89,7 +90,16 @@ export const Analytics: React.FC = () => {
       weekDays: week.filter((d) => d.minutes > 0 || d.questions > 0).length,
       weakest,
       strongest: strongest && strongest.code !== weakest?.code ? strongest : null,
-      history: (Array.isArray(history) ? history : []).filter((h) => (track.subjects as string[]).includes(h.subjectId)).sort((a, b) => b.timestamp - a.timestamp).slice(0, 20),
+      history: (Array.isArray(history) ? history : [])
+        .filter(
+          (h) =>
+            (track.subjects as string[]).includes(h.subjectId) ||
+            (h.subjectId === 'CUSTOM' &&
+              Array.isArray(h.questions) &&
+              h.questions.some((q) => q && typeof q.id === 'string' && (track.subjects as string[]).includes(subjectOf(q.id)))),
+        )
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .slice(0, 20),
     };
   }, [track]);
 
@@ -281,8 +291,12 @@ export const Analytics: React.FC = () => {
                           <td className="py-2.5 pr-4 whitespace-nowrap text-slate-600 dark:text-slate-300">
                             {new Date(s.timestamp).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                           </td>
-                          <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-50">{s.subjectId}</td>
-                          <td className="py-2.5 pr-4 text-slate-600 dark:text-slate-300">{s.isMock ? 'Mock exam' : 'Quiz'}</td>
+                          <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-50">
+                            {s.label ?? (s.subjectId === 'CUSTOM' ? 'Custom quiz' : s.subjectId)}
+                          </td>
+                          <td className="py-2.5 pr-4 text-slate-600 dark:text-slate-300">
+                            {s.isMock ? 'Mock exam' : s.subjectId === 'CUSTOM' ? 'Custom' : 'Quiz'}
+                          </td>
                           <td className={`py-2.5 pr-4 font-semibold whitespace-nowrap ${pct >= PASS ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
                             {s.score} / {total} ({pct}%)
                           </td>
