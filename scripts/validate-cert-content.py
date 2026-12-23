@@ -116,7 +116,8 @@ if part in ('quizzes', 'all'):
         if let:
             check_lang(q, i)
     # NCLEX-RN and LET subjects have more topics for fewer items, so their per-topic floors are lower.
-    min_q, min_fc, min_gl, min_lt = (8, 5, 3, 3) if (rn or let) else (15, 12, 12, 6)
+    # LET majors carry 60 flashcards / 30 glossary / 30 true-false over 8-16 topics, so their study floors are lower still.
+    min_q, min_fc, min_gl, min_lt = (8, 3, 2, 2) if let else (8, 5, 3, 3) if rn else (15, 12, 12, 6)
     for t in topics:
         n = sum(q.get('topic') == t for q in qs)
         need(n >= min_q, f'quizzes: topic has {n} questions (need {min_q}+): {t}')
