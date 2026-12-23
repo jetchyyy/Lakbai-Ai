@@ -111,9 +111,9 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
     name: 'Licensure Examination for Teachers',
     short: 'LET',
     issuer: 'PRC Board for Professional Teachers',
-    subjects: ['LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE'],
+    subjects: ['LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'],
     // provisional until docs/research/let/overview.md
-    mock: { items: 150, minutes: 180, passing: 75, papers: { LGE: 150, LPE: 150, LENG: 150, LFIL: 150, LMAT: 150, LSCI: 150, LSOC: 150, LVAL: 150, LMPH: 150, LTLE: 150 } },
+    mock: { items: 150, minutes: 180, passing: 75, papers: { LGE: 150, LPE: 150, LENG: 150, LFIL: 150, LMAT: 120, LSCI: 150, LSOC: 150, LVAL: 150, LPED: 150, LCAR: 150, LAFA: 150, LHE: 150, LIA: 150, LICT: 150, LTVT: 100 } },
   },
 };
 

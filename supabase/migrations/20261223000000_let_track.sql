@@ -35,13 +35,13 @@ alter table public.profiles add constraint profiles_focus_subjects_check
     'CTT','CTB','CB','CAT',
     'NP1','NP2','NP3','NP4','NP5',
     'RN1','RN2','RN3','RN4',
-    'LGE','LPE','LENG','LFIL','LMAT','LSCI','LSOC','LVAL','LMPH','LTLE'
+    'LGE','LPE','LENG','LFIL','LMAT','LSCI','LSOC','LVAL','LPED','LCAR','LAFA','LHE','LIA','LICT','LTVT'
   ]);
 
 alter table public.profiles add column if not exists let_major text;
 alter table public.profiles drop constraint if exists profiles_let_major_check;
 alter table public.profiles add constraint profiles_let_major_check
-  check (let_major is null or let_major in ('LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE'));
+  check (let_major is null or let_major in ('LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'));
 
 -- Feedback: allow 'let' as a feedback track.
 do $$
@@ -154,7 +154,7 @@ begin
           'CTT', 'CTB', 'CB', 'CAT',
           'NP1', 'NP2', 'NP3', 'NP4', 'NP5',
           'RN1', 'RN2', 'RN3', 'RN4',
-          'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE'
+          'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'
         )
       ),
       '{}'
@@ -162,7 +162,7 @@ begin
     case when (meta ->> 'daily_questions') ~ '^\d{1,3}$' and (meta ->> 'daily_questions')::int between 1 and 500
          then (meta ->> 'daily_questions')::smallint else 30 end,
     case when meta ->> 'track' = 'let' and let_open
-          and (meta ->> 'let_major') in ('LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE')
+          and (meta ->> 'let_major') in ('LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT')
          then meta ->> 'let_major' end,
     case when (meta ->> 'terms_accepted') = 'true' then now() end
   )

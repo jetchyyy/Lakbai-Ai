@@ -25,8 +25,13 @@ the Philippine teaching context. Spec: `docs/superpowers/specs/2026-12-23-let-tr
 | LSCI | Major: Biological/General Science | English |
 | LSOC | Major: Social Studies | English |
 | LVAL | Major: Values Education | English |
-| LMPH | Major: MAPEH | English |
-| LTLE | Major: TLE | English |
+| LPED | Major: Physical Education | English |
+| LCAR | Major: Culture and Arts Education | English |
+| LAFA | Major: TLE Agri-Fishery Arts | English |
+| LHE | Major: TLE Home Economics | English |
+| LIA | Major: TLE Industrial Arts | English |
+| LICT | Major: TLE ICT | English |
+| LTVT | Major: TVTEd | English |
 
 ## Targets per subject
 

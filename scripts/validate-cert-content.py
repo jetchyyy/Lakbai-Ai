@@ -12,7 +12,7 @@ NCLEX-RN items may be select-all-that-apply (SATA): they carry an extra `select`
 unique indexes of every correct option, 2+), have 5-6 distinct options, and `answer` equals
 `select[0]`. Everything else is a 4-option multiple-choice item with the usual rules.
 NCLEX-RN case studies have exactly 6 items (NLE situations have 5), and a subject needs 10+.
-LET subjects (LGE LPE LENG LFIL LMAT LSCI LSOC LVAL LMPH LTLE) read docs/research/let/topics.json and use
+LET subjects (LGE LPE LENG LFIL LMAT LSCI LSOC LVAL LPED LCAR LAFA LHE LIA LICT LTVT) read docs/research/let/topics.json and use
 4-option items like the NLE ones. They add an optional `lang` field on quiz items: "fil" marks an item
 written in Filipino. LFIL items must all carry it; it is only allowed in LFIL and LGE; LGE items whose topic
 is a Filipino topic must carry it. LGE Filipino topics are those containing the word "Filipino" or listed
@@ -29,7 +29,7 @@ part = sys.argv[2] if len(sys.argv) > 2 else 'all'
 low = code.lower()
 # NLE papers (NP1-NP5) and NCLEX-RN subjects (RN1-RN4) keep their syllabus in their own topics.json.
 rn = re.fullmatch(r'RN[1-4]', code) is not None
-let = re.fullmatch(r'L(GE|PE|ENG|FIL|MAT|SCI|SOC|VAL|MPH|TLE)', code) is not None
+let = re.fullmatch(r'L(GE|PE|ENG|FIL|MAT|SCI|SOC|VAL|PED|CAR|AFA|HE|IA|ICT|TVT)', code) is not None
 if let:
     topics_file = 'docs/research/let/topics.json'
 elif rn:

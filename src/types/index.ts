@@ -4,13 +4,13 @@ export type SubjectCode =
   | 'CTT' | 'CTB' | 'CB' | 'CAT'
   | 'NP1' | 'NP2' | 'NP3' | 'NP4' | 'NP5'
   | 'RN1' | 'RN2' | 'RN3' | 'RN4'
-  | 'LGE' | 'LPE' | 'LENG' | 'LFIL' | 'LMAT' | 'LSCI' | 'LSOC' | 'LVAL' | 'LMPH' | 'LTLE';
+  | 'LGE' | 'LPE' | 'LENG' | 'LFIL' | 'LMAT' | 'LSCI' | 'LSOC' | 'LVAL' | 'LPED' | 'LCAR' | 'LAFA' | 'LHE' | 'LIA' | 'LICT' | 'LTVT';
 export const SUBJECT_CODES: SubjectCode[] = [
   'FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS',
   'CTT', 'CTB', 'CB', 'CAT',
   'NP1', 'NP2', 'NP3', 'NP4', 'NP5',
   'RN1', 'RN2', 'RN3', 'RN4',
-  'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE',
+  'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT',
 ];
 
 /** Theory = concepts and rules; problem = computations, entries and adjustments. */
@@ -26,6 +26,8 @@ export interface Question {
    * `answer` is always `select[0]` so code that only knows single-answer items keeps working.
    */
   select?: number[];
+  /** 'fil' for LET items written in Filipino (LFIL, and Filipino topics of LGE). */
+  lang?: 'fil';
   explanation: string;
   difficulty: 'easy' | 'medium' | 'hard';
   topic: string;

@@ -34,10 +34,10 @@ export const SUBJECTS = [
   'CTT', 'CTB', 'CB', 'CAT',
   'NP1', 'NP2', 'NP3', 'NP4', 'NP5',
   'RN1', 'RN2', 'RN3', 'RN4',
-  'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE',
+  'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT',
 ] as const;
 /** LET Secondary majors (8 specialization codes). Elementary takers have `letMajor: null`. */
-export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LMPH', 'LTLE'] as const;
+export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'] as const;
 /** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, or the LET. */
 export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'let'] as const;
 export type TrackId = (typeof TRACKS)[number];
