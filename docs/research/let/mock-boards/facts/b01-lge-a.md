@@ -1,0 +1,77 @@
+# Facts keyed in board 1, LGE slice a
+
+- lge-b01-001: Schramm: meaning is shared only in the overlap of the sender's and receiver's fields of experience.
+- lge-b01-002: Lasswell's 'in which channel' element corresponds to media analysis.
+- lge-b01-003: Halliday's register variables: field, tenor, mode; tenor = relationship of participants.
+- lge-b01-004: Joos's intimate style is a private code with shared meanings, unlike casual in-group slang.
+- lge-b01-005: Idiolect = an individual's own distinctive speech.
+- lge-b01-006: Chavacano is a Spanish-lexicon creole with native speakers.
+- lge-b01-007: Poplack's three code-switching types: tag, intersentential, intrasentential.
+- lge-b01-008: Diglossia: a high variety for formal domains and a low variety for everyday use.
+- lge-b01-009: Osgood-Schramm is a circular model with each party encoding and decoding.
+- lge-b01-010: Sarcasm flouts Grice's maxim of quality.
+- lge-b01-011: Promises are commissive speech acts in Searle's taxonomy.
+- lge-b01-012: A thesis is an arguable claim with reasons, not a fact or an announcement of topic.
+- lge-b01-013: Ellipsis is omission of recoverable items; substitution replaces them with a place-holder.
+- lge-b01-014: Patchwriting = mosaic plagiarism: lightly altered borrowed text without credit.
+- lge-b01-015: APA 7 direct quote format: (Author, Year, p. #).
+- lge-b01-016: SQ3R steps: Survey, Question, Read, Recite, Review.
+- lge-b01-017: Inferential comprehension draws unstated conclusions from textual clues.
+- lge-b01-018: The New London Group's spatial mode covers layout and placement.
+- lge-b01-019: Proximity groups related elements; the four principles are contrast, repetition, alignment, proximity.
+- lge-b01-020: Hasty generalization: conclusion from an insufficient sample.
+- lge-b01-021: Ethos: persuasion through the speaker's credibility.
+- lge-b01-022: CRAAP: Currency, Relevance, Authority, Accuracy, Purpose.
+- lge-b01-023: Dayalek: barayti ng wikang nakabatay sa lugar o rehiyon.
+- lge-b01-024: Sosyolek: salitang ginagamit ng pangkat panlipunan, hal. salitang kabataan.
+- lge-b01-025: Ekolek: barayti ng wika sa loob ng tahanan o pamilya.
+- lge-b01-026: Etnolek: salita mula sa kultura ng pangkating etniko, hal. vakul.
+- lge-b01-027: Tenor ng rehistro: ugnayan ng mga kalahok; field = paksa; mode = paraan.
+- lge-b01-028: Heuristiko: gamit ng wika sa pagkatuto at pagtatanong.
+- lge-b01-029: Regulatori: wikang kumokontrol o gumagabay sa kilos ng iba (paalala, patakaran).
+- lge-b01-030: Pidgin: pinasimpleng wikang pangkontak na walang katutubong tagapagsalita.
+- lge-b01-031: Multilingguwal: tatlo o higit pang wika ang nagagamit.
+- lge-b01-032: SB 1987 Art. XIV Sek. 7: opisyal na wika ang Filipino at, hangga't walang batas, Ingles.
+- lge-b01-033: Rehistro: barayti ayon sa larangan o propesyon, hal. wika ng batas.
+- lge-b01-034: Iskaning: paghahanap ng tiyak na impormasyon; iskiming: pangkalahatang ideya.
+- lge-b01-035: Gray: sa mga linya, sa pagitan ng mga linya, lampas sa mga linya.
+- lge-b01-036: Abstrak: buod ng pananaliksik (layunin, metodo, resulta, konklusyon).
+- lge-b01-037: Bionote: maikling talang nasa ikatlong panauhan tungkol sa kredensiyal ng awtor.
+- lge-b01-038: Memorandum: maikling opisyal na komunikasyon sa loob ng organisasyon.
+- lge-b01-039: Adyenda: listahan ng paksa ng pulong na inihahanda bago ito.
+- lge-b01-040: Posisyong papel: argumento at ebidensiya para sa isang paninindigan.
+- lge-b01-041: Replektibong sanaysay: pagninilay sa sariling karanasan.
+- lge-b01-042: Ekspresibong pagsulat: pagpapahayag ng sariling damdamin.
+- lge-b01-043: Sapagkat: pang-ugnay ng sanhi.
+- lge-b01-044: Lakbay-sanaysay: salaysay ng paglalakbay at natuklasan sa lugar.
+- lge-b01-045: Primary sources are produced at the time by participants, e.g. Mabini's letters.
+- lge-b01-046: External criticism verifies authenticity (paper, ink, handwriting); internal checks credibility.
+- lge-b01-047: Internal criticism asks about author's motive, bias and reliability of content.
+- lge-b01-048: Pigafetta's eyewitness account is a primary source even when translated.
+- lge-b01-049: Pantayong pananaw (Zeus Salazar): history by and for the community in its own language.
+- lge-b01-050: Colonial historiography portrays conquest as civilizing mission.
+- lge-b01-051: Blair & Robertson: 55-volume translated document collection (1903-1909).
+- lge-b01-052: The Code of Kalantiaw is a forgery by Jose E. Marco, exposed by W. H. Scott (1968).
+- lge-b01-053: Presentism: judging the past by today's standards.
+- lge-b01-054: Corroboration: cross-checking independent sources.
+- lge-b01-055: Order: Tejeros (Mar 1897), Biak-na-Bato (Dec 1897), Manila Bay (May 1898), Kawit (June 1898).
+- lge-b01-056: Encomienda: grant to collect tribute in exchange for protection and evangelization.
+- lge-b01-057: Bandala: compulsory sale of produce to the colonial government.
+- lge-b01-058: Galleon trade ran Manila-Acapulco (1565-1815).
+- lge-b01-059: Cavite Mutiny trigger: Izquierdo ended arsenal workers' tribute and labor exemptions.
+- lge-b01-060: Jacinto wrote the Kartilya; Bonifacio wrote the earlier Decalogo.
+- lge-b01-061: Treaty of Paris 1898: Spain ceded the Philippines to the U.S. for $20 million.
+- lge-b01-062: Malolos Constitution: unicameral assembly; church and state separated.
+- lge-b01-063: Tydings-McDuffie (1934): ten-year Commonwealth then independence.
+- lge-b01-064: Macapagal moved Independence Day to June 12 in 1962; July 4 became Republic Day.
+- lge-b01-065: Maximo Viola financed the Noli printing in Berlin (1887).
+- lge-b01-066: Kabesang Tales loses land to friars and becomes the bandit Matanglawin.
+- lge-b01-067: Rizal studied ophthalmology under Otto Becker in Heidelberg (1886).
+- lge-b01-068: 'Pobres Frailes' leaflets found in his sister's baggage led to exile in Dapitan (1892).
+- lge-b01-069: Rizal blamed colonial conditions, not race, for supposed indolence.
+- lge-b01-070: Rizal annotated Morga (Paris, 1890) to show pre-colonial Filipino civilization.
+- lge-b01-071: Mi Ultimo Adios was found in the alcohol stove given to Trinidad.
+- lge-b01-072: A la juventud filipina won the 1879 Liceo Artistico-Literario contest.
+- lge-b01-073: Lt. Luis Taviel de Andrade defended Rizal at the 1896 court-martial.
+- lge-b01-074: Rizal was convicted of rebellion, sedition and illegal association (1896).
+- lge-b01-075: After Rizal's arrest, La Liga split into the Katipunan and the Cuerpo de Compromisarios.
