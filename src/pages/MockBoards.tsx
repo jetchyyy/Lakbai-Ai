@@ -9,7 +9,9 @@ import { QuestionStem } from '../components/quiz/QuestionStem';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useIsPro } from '../lib/plan';
-import { useTrack } from '../lib/tracks';
+import { useTrack, type Track } from '../lib/tracks';
+import { paperMinutesFor, papersFor } from '../lib/mockExam';
+import subjectsData from '../data/subjects.json';
 import { OPTION_LETTERS, isCorrectAnswer } from '../lib/sata';
 import { recordStudyActivity } from '../lib/activity';
 import { recordEvents } from '../game/store';
@@ -56,10 +58,49 @@ const BackLink: React.FC<{ to: string; label?: string }> = ({ to, label = 'Back'
   );
 };
 
-/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE only. */
+const SUBJECT_NAMES = Object.fromEntries((subjectsData as { code: string; name: string }[]).map((s) => [s.code, s.name]));
+
+const LetMockBoardsComingSoon: React.FC<{ track: Track }> = ({ track }) => {
+  const navigate = useNavigate();
+  const papers = papersFor(track) ?? {};
+  const major = track.subjects.find((s) => s !== 'LGE' && s !== 'LPE');
+  const levelLabel = major ? `Secondary · ${SUBJECT_NAMES[major] ?? major}` : 'Elementary';
+  const minPaper = track.mock.minPaper ?? 50;
+
+  return (
+    <PageWrapper>
+      <BackLink to="/" />
+      <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">Mock Boards</h1>
+      <p className="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">{levelLabel}</p>
+      <p className="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+        {track.mock.passing}% average, no test below {minPaper}%.
+      </p>
+
+      <Card className="mt-6 p-6 md:p-8 max-w-xl">
+        <p className="font-display font-bold text-lg text-slate-900 dark:text-slate-50">LET mock boards are coming soon</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+          Full curated LET board sittings are not ready yet. You can still take timed per-paper mock exams drawn fresh from your papers:
+        </p>
+        <ul className="mt-4 space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          {Object.entries(papers).map(([code, items]) => (
+            <li key={code}>
+              · {code} ({SUBJECT_NAMES[code] ?? code}) · {items} items · {paperMinutesFor(track.mock, code as keyof typeof papers) / 60} hours
+            </li>
+          ))}
+        </ul>
+        <Button className="mt-6" onClick={() => navigate('/mock-exam')}>
+          Go to timed Mock Exam
+        </Button>
+      </Card>
+    </PageWrapper>
+  );
+};
+
+/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE boards + LET coming-soon state. */
 export const MockBoards: React.FC = () => {
   const track = useTrack();
   const { board, paper } = useParams();
+  if (track.id === 'let') return <LetMockBoardsComingSoon track={track} />;
   if (track.id !== 'nle') return <Navigate to="/mock-exam" replace />;
   const n = Number(board);
   if (!board) return <BoardList />;

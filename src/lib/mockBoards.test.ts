@@ -3,6 +3,7 @@ import {
   boardDone,
   boardItemId,
   boardLock,
+  boardResult,
   boardTier,
   dayOf,
   nextPaper,
@@ -12,6 +13,7 @@ import {
   type BoardsProgress,
   type PaperProgress,
 } from './mockBoards';
+import { ALL_TRACKS } from './tracks';
 
 const done = (score: number, total = 100): PaperProgress => ({ answers: {}, startedAt: 0, finishedAt: 1, score, total });
 const all = (scores: number[]) => Object.fromEntries(['NP1', 'NP2', 'NP3', 'NP4', 'NP5'].map((p, i) => [p, done(scores[i])]));
@@ -41,6 +43,43 @@ describe('nleResult', () => {
     expect(r.passed).toBeNull();
     expect(r.below).toEqual(['NP2']);
     expect(r.percents).toEqual({ NP1: 90, NP2: 50 });
+  });
+});
+
+describe('LET boardResult (75% average, no paper below 50%)', () => {
+  const letRule = { passing: ALL_TRACKS.let.mock.passing, minPaper: ALL_TRACKS.let.mock.minPaper };
+
+  it('passes at 75% average with a 50% paper', () => {
+    const r = boardResult(
+      { LGE: done(100), LPE: done(75), LENG: done(50) },
+      ['LGE', 'LPE', 'LENG'],
+      letRule,
+    );
+    expect(r.average).toBe(75);
+    expect(r.below).toEqual([]);
+    expect(r.passed).toBe(true);
+  });
+
+  it('fails when one paper is 49% even with a high average', () => {
+    const r = boardResult(
+      { LGE: done(100), LPE: done(100), LMAT: done(49) },
+      ['LGE', 'LPE', 'LMAT'],
+      letRule,
+    );
+    expect(r.average).toBeGreaterThan(75);
+    expect(r.below).toEqual(['LMAT']);
+    expect(r.passed).toBe(false);
+  });
+
+  it('fails at 74.9% average even when all papers are at least 50%', () => {
+    const r = boardResult(
+      { LGE: done(749, 1000), LPE: done(749, 1000) },
+      ['LGE', 'LPE'],
+      letRule,
+    );
+    expect(r.average).toBe(74.9);
+    expect(r.below).toEqual([]);
+    expect(r.passed).toBe(false);
   });
 });
 

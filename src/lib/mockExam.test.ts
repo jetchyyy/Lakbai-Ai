@@ -3,7 +3,7 @@ import { loadSubjects as loadAllSubjects } from '../data/content';
 import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
 
 beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
-import { buildCasePaper, buildMockPaper, buildSituationPaper, situationQuotas } from './mockExam';
+import { buildCasePaper, buildMockPaper, buildSituationPaper, paperMinutesFor, papersFor, situationQuotas } from './mockExam';
 import type { Question, Situation } from '../types';
 import { getPool } from '../data/questionBank';
 import { ALL_TRACKS, trackOf } from './tracks';
@@ -179,5 +179,33 @@ describe('mixed case-study mock paper (NCLEX-RN)', () => {
     expect(paper).toHaveLength(85);
     expect(paper.filter((i) => i.situationNo === 1)).toHaveLength(6);
     expect(buildCasePaper([], pool, 85, 3)).toHaveLength(85);
+  });
+});
+
+describe('LET mock exam config and per-paper timing', () => {
+  const letTrack = ALL_TRACKS.let;
+
+  it('configures per-paper minutes and 50% minimum per paper', () => {
+    expect(letTrack.mock.passing).toBe(75);
+    expect(letTrack.mock.minPaper).toBe(50);
+    expect(paperMinutesFor(letTrack.mock, 'LGE')).toBe(120);
+    expect(paperMinutesFor(letTrack.mock, 'LPE')).toBe(180);
+    expect(paperMinutesFor(letTrack.mock, 'LMAT')).toBe(210);
+    expect(paperMinutesFor(letTrack.mock, 'LTVT')).toBe(210);
+    expect(paperMinutesFor(ALL_TRACKS.nle.mock, 'NP1')).toBe(120);
+  });
+
+  it('derives LET papers from the active track subjects (Elementary vs Secondary)', () => {
+    expect(papersFor({ subjects: ['LGE', 'LPE'], mock: letTrack.mock })).toEqual({ LGE: 150, LPE: 150 });
+    expect(papersFor({ subjects: ['LGE', 'LPE', 'LMAT'], mock: letTrack.mock })).toEqual({
+      LGE: 150,
+      LPE: 150,
+      LMAT: 120,
+    });
+    expect(papersFor({ subjects: ['LGE', 'LPE', 'LTVT'], mock: letTrack.mock })).toEqual({
+      LGE: 150,
+      LPE: 150,
+      LTVT: 100,
+    });
   });
 });

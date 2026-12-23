@@ -33,8 +33,15 @@ describe('gamesFor', () => {
     for (const id of ACCOUNTING_ONLY_IDS) expect(ids).not.toContain(id);
   });
 
+  it('excludes accounting-only and nursing-only games for let', () => {
+    expect(isAccountingTrack('let')).toBe(false);
+    const ids = gamesFor('let').map((g) => g.id);
+    for (const id of ACCOUNTING_ONLY_IDS) expect(ids).not.toContain(id);
+    for (const id of [...NURSING_ONLY_IDS, 'delegation-desk']) expect(ids).not.toContain(id);
+  });
+
   it('keeps generic games available across all tracks', () => {
-    for (const trackId of [...ACCOUNTING_TRACKS, 'nle', 'nclex'] as const) {
+    for (const trackId of [...ACCOUNTING_TRACKS, 'nle', 'nclex', 'let'] as const) {
       const ids = gamesFor(trackId).map((g) => g.id);
       expect(ids).toContain('daily');
       expect(ids).toContain('boss');

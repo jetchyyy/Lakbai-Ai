@@ -1,6 +1,25 @@
-import type { Question, Situation } from '../types';
+import type { Question, Situation, SubjectCode } from '../types';
+import type { Track } from './tracks';
 import { shuffleArray } from './utils';
 import { shuffleChoices } from './sata';
+
+/** Time limit in minutes for a mock paper, preferring per-paper minutes when configured. */
+export function paperMinutesFor(
+  mock: Pick<Track['mock'], 'minutes' | 'paperMinutes'>,
+  subject?: SubjectCode,
+): number {
+  return (subject ? mock.paperMinutes?.[subject] : undefined) ?? mock.minutes;
+}
+
+/** Board-style papers filtered to the track's active subjects (e.g. LET Elementary vs Secondary major). */
+export function papersFor(track: Pick<Track, 'subjects' | 'mock'>): Partial<Record<SubjectCode, number>> | undefined {
+  if (!track.mock.papers) return undefined;
+  return Object.fromEntries(
+    track.subjects
+      .filter((s) => track.mock.papers![s] !== undefined)
+      .map((s) => [s, track.mock.papers![s]!]),
+  ) as Partial<Record<SubjectCode, number>>;
+}
 
 /**
  * One mock exam paper: `items` questions drawn at random from `pool` (all of it if smaller),

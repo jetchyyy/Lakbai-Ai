@@ -27,7 +27,9 @@ export interface Track {
   mock: {
     items: number | 'all';
     minutes: number;
+    paperMinutes?: Partial<Record<SubjectCode, number>>;
     passing: number;
+    minPaper?: number;
     papers?: Partial<Record<SubjectCode, number>>;
     situations?: number;
     /**
@@ -104,7 +106,7 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
     // RA 9173: 75% general average, no paper below 60%. 100 items per paper (PRC exam program).
     // Two hours per paper over two days (PRC exam program, Feb 2026; docs/research/nle/overview.md).
     // Each paper is 20 situations x 5 items (PRC NLE format; e.g. NP1 simulated exams).
-    mock: { items: 100, minutes: 120, passing: 75, papers: { NP1: 100, NP2: 100, NP3: 100, NP4: 100, NP5: 100 }, situations: 20 },
+    mock: { items: 100, minutes: 120, passing: 75, minPaper: 60, papers: { NP1: 100, NP2: 100, NP3: 100, NP4: 100, NP5: 100 }, situations: 20 },
   },
   let: {
     id: 'let',
@@ -112,8 +114,15 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
     short: 'LET',
     issuer: 'PRC Board for Professional Teachers',
     subjects: ['LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'],
-    // provisional until docs/research/let/overview.md
-    mock: { items: 150, minutes: 180, passing: 75, papers: { LGE: 150, LPE: 150, LENG: 150, LFIL: 150, LMAT: 120, LSCI: 150, LSOC: 150, LVAL: 150, LPED: 150, LCAR: 150, LAFA: 150, LHE: 150, LIA: 150, LICT: 150, LTVT: 100 } },
+    // BPT Res. No. 228 s. 1996: 75% general average, no test below 50%. GenEd 2h, ProfEd 3h, majors 3.5h; LMAT 120, LTVT 100.
+    mock: {
+      items: 150,
+      minutes: 180,
+      paperMinutes: { LGE: 120, LPE: 180, LENG: 210, LFIL: 210, LMAT: 210, LSCI: 210, LSOC: 210, LVAL: 210, LPED: 210, LCAR: 210, LAFA: 210, LHE: 210, LIA: 210, LICT: 210, LTVT: 210 },
+      passing: 75,
+      minPaper: 50,
+      papers: { LGE: 150, LPE: 150, LENG: 150, LFIL: 150, LMAT: 120, LSCI: 150, LSOC: 150, LVAL: 150, LPED: 150, LCAR: 150, LAFA: 150, LHE: 150, LIA: 150, LICT: 150, LTVT: 100 },
+    },
   },
 };
 

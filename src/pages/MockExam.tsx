@@ -12,7 +12,7 @@ import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useQuiz } from '../hooks/useQuiz';
 import { useFreeLimits } from '../lib/plan';
 import nleBlueprint from '../data/nursing/nleBlueprint.json';
-import { buildCasePaper, buildMockPaper, buildSituationPaper, type MixedItem } from '../lib/mockExam';
+import { buildCasePaper, buildMockPaper, buildSituationPaper, paperMinutesFor, papersFor, type MixedItem } from '../lib/mockExam';
 import { OPTION_LETTERS, isPicked, isSata } from '../lib/sata';
 import { Question, SubjectCode } from '../types';
 import subjectsData from '../data/subjects.json';
@@ -29,7 +29,7 @@ export const MockExam: React.FC = () => {
 
   const track = useTrack();
   const [params] = useSearchParams();
-  const papers = track.mock.papers;
+  const papers = papersFor(track);
   const picked = params.get('subject')?.toUpperCase() as SubjectCode | undefined;
   const subject = papers && picked && papers[picked] ? picked : undefined;
 
@@ -70,8 +70,18 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
       </button>
       <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">Mock Board Exam</h1>
       <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
-        Pick a subject and take its paper the way the {track.short} runs it: {hours} hours, one sitting, passing mark {track.mock.passing}%. Every
-        paper is freshly shuffled from the question bank, so no two are the same.
+        {track.mock.paperMinutes ? (
+          <>
+            Pick a subject and take its paper the way the {track.short} runs it: one sitting, passing mark {track.mock.passing}%
+            {track.mock.minPaper !== undefined ? `, no test below ${track.mock.minPaper}%` : ''}. Every paper is freshly shuffled from the
+            question bank, so no two are the same.
+          </>
+        ) : (
+          <>
+            Pick a subject and take its paper the way the {track.short} runs it: {hours} hours, one sitting, passing mark {track.mock.passing}%. Every
+            paper is freshly shuffled from the question bank, so no two are the same.
+          </>
+        )}
       </p>
       {freeLeft !== null && (
         <p className="mt-3 inline-block text-xs font-semibold rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 px-3 py-1.5">
@@ -98,7 +108,9 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
         <h2 className="mt-8 text-xs font-extrabold uppercase tracking-wider text-slate-400">Quick mock: one paper, freshly shuffled</h2>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-3">
-        {(Object.entries(papers) as [SubjectCode, number][]).map(([code, items]) => (
+        {(Object.entries(papers) as [SubjectCode, number][]).map(([code, items]) => {
+          const paperHours = paperMinutesFor(track.mock, code) / 60;
+          return (
           <button
             key={code}
             type="button"
@@ -113,11 +125,12 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 min-h-[2rem]">{SUBJECT_NAMES[code] ?? code}</p>
               <p className="flex items-center gap-3 mt-3 text-xs font-bold text-slate-600 dark:text-slate-300">
                 <span>{items} items</span>
-                <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {hours} hours</span>
+                <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {paperHours} hours</span>
               </p>
             </Card>
           </button>
-        ))}
+          );
+        })}
       </div>
     </PageWrapper>
   );
@@ -130,7 +143,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
   const [isConfirmingSubmit, setIsConfirmingSubmit] = useState(false);
   const track = useTrack();
   const { mock } = track;
-  const TIME_LIMIT = mock.minutes * 60;
+  const TIME_LIMIT = paperMinutesFor(mock, subject) * 60;
 
   useEffect(() => {
     // Board style (CPA): one subject's paper. Otherwise the track's whole pool (certifications: their exam length).

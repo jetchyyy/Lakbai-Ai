@@ -1,4 +1,5 @@
 import type { Situation } from '../types';
+import { ALL_TRACKS } from './tracks';
 
 /**
  * NLE mock boards: 15 fixed boards, each the five NLE papers (NP1–NP5, 100 items, 2 hours each).
@@ -13,8 +14,8 @@ export const BOARD_DAYS: readonly (readonly BoardPaper[])[] = [['NP1', 'NP2', 'N
 export const PAPER_SECONDS = 2 * 60 * 60;
 export const FREE_BOARDS = 1;
 /** NLE rule (RA 9173 §15): general average of 75% and no paper below 60%. */
-export const PASS_AVERAGE = 75;
-export const PASS_MINIMUM = 60;
+export const PASS_AVERAGE = ALL_TRACKS.nle.mock.passing;
+export const PASS_MINIMUM = ALL_TRACKS.nle.mock.minPaper ?? 60;
 /** Share of hard items per board: boards 1–5, 6–10, 11–15. */
 export const boardTier = (board: number): 1 | 2 | 3 => (board <= 5 ? 1 : board <= 10 ? 2 : 3);
 
@@ -65,27 +66,54 @@ export function secondsLeft(p: Pick<PaperProgress, 'startedAt'>, now = Date.now(
   return Math.max(0, Math.ceil((p.startedAt + PAPER_SECONDS * 1000 - now) / 1000));
 }
 
-export interface NleResult {
+export interface BoardResult<P extends string = string> {
   /** Percent per finished paper. */
-  percents: Partial<Record<BoardPaper, number>>;
-  /** General average of the five papers (null until all five are done). */
+  percents: Partial<Record<P, number>>;
+  /** General average of the expected papers (null until all expected papers are done). */
   average: number | null;
   passed: boolean | null;
-  /** Papers below 60%. */
-  below: BoardPaper[];
+  /** Papers below `minPaper`. */
+  below: P[];
+}
+
+export type NleResult = BoardResult<BoardPaper>;
+
+/** Evaluate a mock board against a track's passing average and optional per-paper minimum. */
+export function boardResult<P extends string>(
+  papers: Partial<Record<P, PaperProgress>> | undefined,
+  expectedPapers: readonly P[],
+  rule: { passing: number; minPaper?: number; weights?: Partial<Record<P, number>> },
+): BoardResult<P> {
+  const percents: Partial<Record<P, number>> = {};
+  for (const code of expectedPapers) {
+    const p = papers?.[code];
+    if (paperDone(p) && p?.total) percents[code] = Math.round(((p.score ?? 0) / p.total) * 1000) / 10;
+  }
+  const minPaper = rule.minPaper;
+  const below = minPaper !== undefined
+    ? expectedPapers.filter((c) => percents[c] !== undefined && percents[c]! < minPaper)
+    : [];
+  const done = expectedPapers.length > 0 && expectedPapers.every((c) => percents[c] !== undefined);
+  let average: number | null = null;
+  if (done) {
+    const w = rule.weights;
+    const totalWeight = w ? expectedPapers.reduce((a, c) => a + (w[c] ?? 0), 0) : 0;
+    const rawAvg = totalWeight > 0
+      ? expectedPapers.reduce((a, c) => a + percents[c]! * (w![c] ?? 0), 0) / totalWeight
+      : expectedPapers.reduce((a, c) => a + percents[c]!, 0) / expectedPapers.length;
+    average = Math.round(rawAvg * 10) / 10;
+  }
+  return {
+    percents,
+    average,
+    passed: average === null ? null : average >= rule.passing && below.length === 0,
+    below,
+  };
 }
 
 /** Board result by the NLE rule: average of 75%+ and no paper under 60%. */
 export function nleResult(papers: Partial<Record<BoardPaper, PaperProgress>> | undefined): NleResult {
-  const percents: Partial<Record<BoardPaper, number>> = {};
-  for (const code of BOARD_PAPERS) {
-    const p = papers?.[code];
-    if (paperDone(p) && p?.total) percents[code] = Math.round(((p.score ?? 0) / p.total) * 1000) / 10;
-  }
-  const below = BOARD_PAPERS.filter((c) => percents[c] !== undefined && percents[c]! < PASS_MINIMUM);
-  const done = BOARD_PAPERS.every((c) => percents[c] !== undefined);
-  const average = done ? Math.round((BOARD_PAPERS.reduce((a, c) => a + percents[c]!, 0) / BOARD_PAPERS.length) * 10) / 10 : null;
-  return { percents, average, passed: average === null ? null : average >= PASS_AVERAGE && below.length === 0, below };
+  return boardResult(papers, BOARD_PAPERS, { passing: PASS_AVERAGE, minPaper: PASS_MINIMUM });
 }
 
 /** Board items get their own ids (np1-s01-1 → np1-b01-s01-1) so they never mix with the practice bank. */
