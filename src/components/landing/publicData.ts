@@ -50,12 +50,23 @@ export function usePageTitle(title: string) {
 }
 
 let featuresRequest: Promise<Features> | null = null;
+let featuresAt = 0;
+/** How long one /api/features answer is reused across pages before asking again. */
+const FEATURES_TTL_MS = 30_000;
 
-/** Features open to everyone (e.g. Nursing once the admin flag is on). One request per page load. */
+/** Forget the cached answer so the next page asks again (e.g. right after an admin flips a flag). */
+export function refreshPublicFeatures(): void {
+  featuresRequest = null;
+}
+
+/** Features open to everyone (e.g. Nursing once the admin flag is on), re-checked every 30 seconds. */
 export function usePublicFeatures(): Features {
   const [features, setFeatures] = useState<Features>({ nursing: false });
   useEffect(() => {
-    featuresRequest ??= api<Features>('/api/features').catch(() => ({ nursing: false }));
+    if (!featuresRequest || Date.now() - featuresAt > FEATURES_TTL_MS) {
+      featuresAt = Date.now();
+      featuresRequest = api<Features>('/api/features').catch(() => ({ nursing: false }));
+    }
     let alive = true;
     void featuresRequest.then((f) => alive && setFeatures(f));
     return () => {

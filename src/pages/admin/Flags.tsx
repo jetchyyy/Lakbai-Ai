@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { api } from '../../lib/api';
+import { useSession } from '../../lib/auth';
+import { refreshPublicFeatures } from '../../components/landing/publicData';
 import { cn } from '../../lib/utils';
 import type { AdminFlag, AdminFlagsResponse } from '../../shared/sync-keys';
 import { Dialog } from './Dialog';
@@ -46,6 +48,7 @@ function describeFlag(key: string): FlagCopy {
 /** Admin controls for global feature flags. */
 const Flags: React.FC = () => {
   const canEdit = useCanEdit();
+  const { refresh } = useSession();
   const { data, error, loading, reload } = useAdminData<AdminFlagsResponse>('/api/admin/flags');
   const action = useAdminAction();
   const [notice, setNotice] = useState<string | null>(null);
@@ -64,6 +67,9 @@ const Flags: React.FC = () => {
         setConfirmOn(null);
         setNotice(`${label} is now ${enabled ? 'on' : 'off'}.`);
         reload();
+        // Landing pages and this admin's own session pick up the new flag without a full reload.
+        refreshPublicFeatures();
+        void refresh();
       },
     );
   };
