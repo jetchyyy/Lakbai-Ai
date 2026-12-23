@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_TRACKS, trackForProfile, trackOf, trackOfSubject } from './tracks';
+import { ALL_TRACKS, trackForProfile, trackOf, tracksFor, trackOfSubject } from './tracks';
 import { LET_MAJORS } from '../shared/sync-keys';
 
 describe('trackForProfile', () => {
@@ -34,7 +34,9 @@ describe('trackForProfile', () => {
     expect(trackOfSubject('LPE').id).toBe('let');
   });
 
-  it('keeps LET hidden in trackOf until all 15 quiz files exist', () => {
-    expect(trackOf('let').id).toBe('cpa');
+  it('resolves LET now that all 15 subjects have quiz files (still gated by the let flag in tracksFor)', () => {
+    expect(trackOf('let').id).toBe('let');
+    expect(tracksFor({ nursing: false }).some((t) => t.id === 'let')).toBe(false);
+    expect(tracksFor({ nursing: false, let: true }).some((t) => t.id === 'let')).toBe(true);
   });
 });
