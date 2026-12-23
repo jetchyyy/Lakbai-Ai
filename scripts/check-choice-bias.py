@@ -10,12 +10,15 @@ Fails when, across the file:
   - the correct choice is the single longest choice in more than 30% of items (random is ~25%),
   - the correct choice is a giveaway (over 1.25x and 10+ characters longer than every other choice) in more than 5%,
   - the correct choice is the single shortest choice in more than 35% (the bias flipped).
+Choice length is measured the same way for every language: Unicode-normalised (NFC), trimmed, whitespace
+runs collapsed, counted in characters. Nothing depends on English words or articles, so Filipino items
+("ang", "ng", "sa", long affixed words) are measured like any other and never mis-flagged for grammar.
 --list prints the ids of the giveaway items and the longest-correct items to fix.
 """
-import json, sys
+import json, os, re, sys, unicodedata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get('CONTENT_ROOT') or Path(__file__).resolve().parent.parent)
 code = sys.argv[1].lower()
 sit = '--situations' in sys.argv
 path = ROOT / f'src/data/{"situations" if sit else "quizzes"}/{code}.json'
@@ -24,10 +27,13 @@ if '--file' in sys.argv:  # check a slice file instead (situation format with --
 data = json.loads(path.read_text())
 qs = [q for s in data for q in s['questions']] if sit else data
 
+def measure(text):
+    return len(re.sub(r'\s+', ' ', unicodedata.normalize('NFC', text)).strip())
+
 longest, giveaway, shortest = [], [], []
 qs = [q for q in qs if not q.get('select')]  # select-all-that-apply items have no single key
 for q in qs:
-    lens = [len(o) for o in q['options']]
+    lens = [measure(o) for o in q['options']]
     c = lens[q['answer']]
     others = [l for i, l in enumerate(lens) if i != q['answer']]
     if c > max(others):

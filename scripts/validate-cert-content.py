@@ -12,25 +12,37 @@ NCLEX-RN items may be select-all-that-apply (SATA): they carry an extra `select`
 unique indexes of every correct option, 2+), have 5-6 distinct options, and `answer` equals
 `select[0]`. Everything else is a 4-option multiple-choice item with the usual rules.
 NCLEX-RN case studies have exactly 6 items (NLE situations have 5), and a subject needs 10+.
+LET subjects (LGE LPE LENG LFIL LMAT LSCI LSOC LVAL LMPH LTLE) read docs/research/let/topics.json and use
+4-option items like the NLE ones. They add an optional `lang` field on quiz items: "fil" marks an item
+written in Filipino. LFIL items must all carry it; it is only allowed in LFIL and LGE; LGE items whose topic
+is a Filipino topic must carry it. LGE Filipino topics are those containing the word "Filipino" or listed
+under the optional "LGE_FIL" key of topics.json.
 Mirrors src/data/content.test.ts and questionBank.test.ts so writers can check
 their files before the subject goes live in subjects.json.
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get('CONTENT_ROOT') or Path(__file__).resolve().parent.parent)
 code = sys.argv[1].upper()
 part = sys.argv[2] if len(sys.argv) > 2 else 'all'
 low = code.lower()
 # NLE papers (NP1-NP5) and NCLEX-RN subjects (RN1-RN4) keep their syllabus in their own topics.json.
 rn = re.fullmatch(r'RN[1-4]', code) is not None
-if rn:
+let = re.fullmatch(r'L(GE|PE|ENG|FIL|MAT|SCI|SOC|VAL|MPH|TLE)', code) is not None
+if let:
+    topics_file = 'docs/research/let/topics.json'
+elif rn:
     topics_file = 'docs/research/nclex/topics.json'
 elif re.fullmatch(r'NP[1-5]', code):
     topics_file = 'docs/research/nle/topics.json'
 else:
     topics_file = 'docs/research/certs/topics.json'
-topics = json.loads((ROOT / topics_file).read_text())[code]
+topics_all = json.loads((ROOT / topics_file).read_text())
+topics = topics_all[code]
+# LGE topics written in Filipino: the word "Filipino" in the topic, or the optional "LGE_FIL" list.
+fil_topics = {t for t in topics if re.search(r'\bfilipino\b', t, re.I)} | set(topics_all.get('LGE_FIL', [])) if code == 'LGE' else set()
+FIL_MARKERS = {'ang', 'ng', 'sa', 'mga', 'ay', 'na', 'at', 'ni', 'si', 'ang', 'kung', 'alin', 'ito'}
 errors = []
 
 def load(kind):
@@ -50,6 +62,8 @@ def check_choices(q, i, extra=frozenset()):
     `extra`: optional fields allowed here (NLE situation items carry `bloom`)."""
     opts = q.get('options')
     q = {k: v for k, v in q.items() if k not in extra}
+    if let:
+        q = {k: v for k, v in q.items() if k != 'lang'}
     if 'select' in q:
         need(rn, f'{i}: select-all-that-apply items are for NCLEX-RN subjects only')
         need(set(q) == BASE_KEYS | {'select'}, f'{i}: SATA fields must be exactly {sorted(BASE_KEYS | {"select"})}')
@@ -66,6 +80,20 @@ def check_choices(q, i, extra=frozenset()):
         need(set(q) == BASE_KEYS, f'{i}: fields must be exactly {sorted(BASE_KEYS)} (got {sorted(q)})')
         need(isinstance(opts, list) and len(opts) == 4 and len(set(opts)) == 4, f'{i}: needs 4 distinct options')
         need(q.get('answer') in (0, 1, 2, 3), f'{i}: answer must be 0-3')
+
+def check_lang(q, i):
+    """LET `lang` rules: only "fil" is a valid value; LFIL needs it on every item; LGE on Filipino topics."""
+    lang = q.get('lang')
+    need('lang' not in q or lang == 'fil', f'{i}: lang must be "fil" when present (English items omit it)')
+    if lang == 'fil':
+        need(code in ('LFIL', 'LGE'), f'{i}: lang "fil" is only allowed in LFIL and LGE')
+        text = ' '.join([q.get('question', ''), q.get('explanation', '')] + [o for o in q.get('options', []) if isinstance(o, str)])
+        hits = sum(w in FIL_MARKERS for w in re.findall(r"[\w']+", text.lower()))
+        need(hits >= 2, f'{i}: lang is "fil" but the text does not look like Filipino')
+    elif code == 'LFIL':
+        need(False, f'{i}: LFIL items must have "lang": "fil"')
+    elif code == 'LGE' and q.get('topic') in fil_topics:
+        need(False, f'{i}: LGE Filipino-topic items must have "lang": "fil"')
 
 def key_shares(items):
     """Share of MCQ items on the most common answer letter (SATA items have no single key)."""
@@ -85,8 +113,10 @@ if part in ('quizzes', 'all'):
         need(q.get('topic') in topics, f'{i}: topic not in syllabus: {q.get("topic")}')
         need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
         need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
-    # NCLEX-RN subjects have more topics for fewer items, so their per-topic floors are lower.
-    min_q, min_fc, min_gl, min_lt = (8, 5, 3, 3) if rn else (15, 12, 12, 6)
+        if let:
+            check_lang(q, i)
+    # NCLEX-RN and LET subjects have more topics for fewer items, so their per-topic floors are lower.
+    min_q, min_fc, min_gl, min_lt = (8, 5, 3, 3) if (rn or let) else (15, 12, 12, 6)
     for t in topics:
         n = sum(q.get('topic') == t for q in qs)
         need(n >= min_q, f'quizzes: topic has {n} questions (need {min_q}+): {t}')
