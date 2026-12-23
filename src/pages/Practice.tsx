@@ -21,6 +21,7 @@ import { QUESTIONS_BY_SUBJECT, subjectOf } from '../data/questionBank';
 import { isCorrectAnswer, isSata, shuffleChoices } from '../lib/sata';
 import { recordStudyActivity } from '../lib/activity';
 import { readDailyActivity, remainingFreeQuestions, useFreeLimits } from '../lib/plan';
+import { markTopicPracticed } from '../lib/studyPlanStore';
 
 export const Practice: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -133,6 +134,9 @@ export const Practice: React.FC = () => {
     unloggedSecRef.current -= wholeMinSec;
     answeredAnyRef.current = true;
     recordStudyActivity({ questionsAnswered: 1, correct: correct ? 1 : 0, seconds: wholeMinSec });
+    if (currentQuestion.topic) {
+      markTopicPracticed(subjectOf(currentQuestion.id), currentQuestion.topic, 1);
+    }
   };
 
   const handleNext = () => {

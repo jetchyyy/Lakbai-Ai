@@ -1,6 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, CheckCircle2, Lock, Bot } from 'lucide-react';
+import {
+  ArrowRight,
+  Bot,
+  CalendarDays,
+  CheckCircle2,
+  Lock,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { useSession } from '../../lib/auth';
 import { useIsPro } from '../../lib/plan';
 import { dayFor, useStudyPlan } from '../../lib/studyPlanStore';
@@ -16,6 +23,12 @@ function formatTaskText(task: StudyTask): string {
   return base;
 }
 
+function diffDaysUtc(fromYmd: string, toYmd: string): number {
+  const [fy, fm, fd] = fromYmd.split('-').map(Number);
+  const [ty, tm, td] = toYmd.split('-').map(Number);
+  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86_400_000);
+}
+
 export const StudyPlanCard: React.FC = () => {
   const { session } = useSession();
   const isPro = useIsPro();
@@ -28,32 +41,41 @@ export const StudyPlanCard: React.FC = () => {
   if (!plan) {
     return (
       <Card className="mb-8 p-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400">
-                <Bot className="h-4 w-4" aria-hidden />
+                <CalendarDays className="h-4 w-4" aria-hidden />
               </span>
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-50">
-                Get a study plan from Ody
+                Create a study plan
               </h2>
-              {showProBadge && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                  <Lock className="h-3 w-3" aria-hidden /> Pro
-                </span>
-              )}
             </div>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-              Ody builds a day-by-day plan around your weakest topics.
+              Build your own day-by-day schedule for free, or let Ody build one around your weakest topics.
             </p>
           </div>
-          <Link
-            to="/ody?ask=plan"
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-blue-500 px-4 text-xs font-bold text-slate-900 transition-colors hover:bg-blue-400"
-          >
-            Ask Ody
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/study-plan/new"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-teal-500 px-4 text-xs font-bold text-slate-950 transition-colors hover:bg-teal-400"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
+              Build my own
+            </Link>
+            <Link
+              to="/ody?ask=plan"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-blue-500 px-4 text-xs font-bold text-slate-900 transition-colors hover:bg-blue-400"
+            >
+              <Bot className="h-3.5 w-3.5" aria-hidden />
+              Ask Ody
+              {showProBadge && (
+                <span className="ml-0.5 inline-flex items-center gap-0.5 rounded-full bg-slate-900/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-900">
+                  <Lock className="h-2.5 w-2.5" aria-hidden /> Pro
+                </span>
+              )}
+            </Link>
+          </div>
         </div>
       </Card>
     );
@@ -61,6 +83,7 @@ export const StudyPlanCard: React.FC = () => {
 
   const lastDate = plan.days.length > 0 ? plan.days[plan.days.length - 1].date : null;
   const isFinished = lastDate !== null && today > lastDate;
+  const isSelfPlan = plan.source === 'self';
 
   if (isFinished) {
     return (
@@ -72,7 +95,9 @@ export const StudyPlanCard: React.FC = () => {
                 <CheckCircle2 className="h-4 w-4" aria-hidden />
               </span>
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-50">
-                Your plan finished. Ask Ody for a new one
+                {isSelfPlan
+                  ? 'Your study plan finished'
+                  : 'Your plan finished. Ask Ody for a new one'}
               </h2>
             </div>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
@@ -86,10 +111,10 @@ export const StudyPlanCard: React.FC = () => {
             </p>
           </div>
           <Link
-            to="/ody?ask=plan"
+            to={isSelfPlan ? '/study-plan/new' : '/ody?ask=plan'}
             className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-blue-500 px-4 text-xs font-bold text-slate-900 transition-colors hover:bg-blue-400"
           >
-            Ask Ody for a new one
+            {isSelfPlan ? 'Build a new plan' : 'Ask Ody for a new one'}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         </div>
@@ -99,6 +124,79 @@ export const StudyPlanCard: React.FC = () => {
 
   const todayEntry = dayFor(plan, today);
   const todayTasks = todayEntry?.tasks ?? [];
+
+  if (isSelfPlan) {
+    const daysLeft = plan.examDate ? diffDaysUtc(today, plan.examDate) : null;
+    const topicNames = todayTasks
+      .filter((t) => t.kind === 'topic')
+      .map((t) => (t.subject && t.topic ? `${t.subject}: ${t.topic}` : (t.topic ?? t.subject ?? 'Topic')));
+    const visibleTopics = topicNames.slice(0, 3);
+    const extraCount = topicNames.length - visibleTopics.length;
+
+    return (
+      <Card className="mb-8 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-950/40 dark:text-teal-400">
+                <CalendarDays className="h-4 w-4" aria-hidden />
+              </span>
+              <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-50">
+                Today&apos;s plan
+              </h2>
+              {daysLeft !== null && daysLeft >= 0 && (
+                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-700 dark:bg-teal-950/50 dark:text-teal-300">
+                  {daysLeft === 0
+                    ? 'Exam today!'
+                    : daysLeft === 1
+                      ? 'Exam in 1 day'
+                      : `Exam in ${daysLeft} days`}
+                </span>
+              )}
+              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                {progress.done} of {progress.total} done
+              </span>
+            </div>
+          </div>
+          <Link
+            to="/study-plan"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+          >
+            See full plan
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </Link>
+        </div>
+
+        {visibleTopics.length > 0 ? (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {visibleTopics.map((name, i) => (
+              <Link
+                key={i}
+                to="/study-plan"
+                className="inline-flex max-w-full items-center truncate rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              >
+                {name}
+              </Link>
+            ))}
+            {extraCount > 0 && (
+              <Link
+                to="/study-plan"
+                className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+              >
+                +{extraCount} more
+              </Link>
+            )}
+          </div>
+        ) : (
+          <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+            {todayTasks.length > 0
+              ? 'Review day — open your plan to see today’s tasks.'
+              : 'No topics scheduled for today.'}
+          </p>
+        )}
+      </Card>
+    );
+  }
 
   return (
     <Card className="mb-8 p-5">

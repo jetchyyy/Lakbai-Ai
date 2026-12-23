@@ -6,6 +6,8 @@ import { subjectOf } from '../data/questionBank';
 import { isCorrectAnswer, isSata, toggleOption } from '../lib/sata';
 import { recordEvents } from '../game/store';
 import type { GameEvent } from '../game/missions';
+import { markTopicPracticed } from '../lib/studyPlanStore';
+import type { SubjectCode } from '../types';
 
 export function useQuiz(
   subjectId: string,
@@ -196,14 +198,25 @@ export function useQuiz(
       // XP for each answered question, with combos for consecutive correct answers
       let combo = 0;
       const events: GameEvent[] = [];
+      const topicCounts = new Map<string, { subject: SubjectCode; topic: string; count: number }>();
       questions.forEach((q, idx) => {
         const chosen = selectedAnswers[idx];
         if (chosen === undefined) return;
         const correct = isCorrectAnswer(q, chosen);
         combo = correct ? combo + 1 : 0;
-        events.push({ type: 'answer', subject: subjectOf(q.id), category: q.category ?? 'theory', correct, combo, source: isMock ? 'mock' : 'quiz' });
+        const sub = subjectOf(q.id);
+        events.push({ type: 'answer', subject: sub, category: q.category ?? 'theory', correct, combo, source: isMock ? 'mock' : 'quiz' });
+        if (q.topic) {
+          const mapKey = `${sub}|${q.topic}`;
+          const entry = topicCounts.get(mapKey);
+          if (entry) entry.count += 1;
+          else topicCounts.set(mapKey, { subject: sub, topic: q.topic, count: 1 });
+        }
       });
       recordEvents(events);
+      for (const { subject, topic, count } of topicCounts.values()) {
+        markTopicPracticed(subject, topic, count);
+      }
     }
   };
 

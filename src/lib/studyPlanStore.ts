@@ -9,6 +9,7 @@ import {
 import { TRACKS } from '../shared/sync-keys';
 
 export const STUDY_PLAN_DONE_KEY = 'cpa-study-plan-done';
+export const STUDY_PLAN_PROGRESS_KEY = 'cpa-study-plan-progress';
 export const STUDY_PLAN_CHANGED_EVENT = 'lakbai-study-plan-changed';
 
 const LEGACY_STUDY_PLAN_KEY = 'lakbai-study-plan';
@@ -160,6 +161,32 @@ export function saveStudyPlan(plan: StudyPlan, storage: Storage | null = getStor
         storage.removeItem(STUDY_PLAN_DONE_KEY);
       }
     }
+    const rawProgress = storage.getItem(STUDY_PLAN_PROGRESS_KEY);
+    if (rawProgress !== null) {
+      try {
+        const parsed: unknown = JSON.parse(rawProgress);
+        if (isRecord(parsed)) {
+          const prefix = `${plan.createdAt}|`;
+          const kept: Record<string, number> = {};
+          let changed = false;
+          for (const [k, v] of Object.entries(parsed)) {
+            if (k.startsWith(prefix) && typeof v === 'number' && Number.isFinite(v) && v > 0) {
+              kept[k] = v;
+            } else {
+              changed = true;
+            }
+          }
+          if (changed) {
+            if (Object.keys(kept).length === 0) storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
+            else storage.setItem(STUDY_PLAN_PROGRESS_KEY, JSON.stringify(kept));
+          }
+        } else {
+          storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
+        }
+      } catch {
+        storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
+      }
+    }
   } catch {
     return;
   }
@@ -173,6 +200,7 @@ export function clearStudyPlan(): void {
     try {
       storage.removeItem(STUDY_PLAN_STORAGE_KEY);
       storage.removeItem(STUDY_PLAN_DONE_KEY);
+      storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
     } catch {
       // Ignore storage errors.
     }
@@ -189,7 +217,8 @@ export function taskKey(plan: StudyPlan, date: string, taskIndex: number): strin
   return `${plan.createdAt}|${date}|${taskIndex}`;
 }
 
-function loadDoneSet(): Set<string> {
+/** Loads the set of completed task keys from localStorage. */
+export function loadDoneKeys(): Set<string> {
   migrateLegacyStudyPlan();
   const storage = getStorage();
   if (!storage) return new Set();
@@ -214,21 +243,135 @@ function saveDoneSet(done: Set<string>): void {
   }
 }
 
+function loadProgressMap(): Record<string, number> {
+  const storage = getStorage();
+  if (!storage) return {};
+  try {
+    const raw = storage.getItem(STUDY_PLAN_PROGRESS_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return {};
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (typeof v === 'number' && Number.isFinite(v) && v > 0) {
+        out[k] = v;
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function saveProgressMap(progress: Record<string, number>): void {
+  const storage = getStorage();
+  if (!storage) return;
+  try {
+    if (Object.keys(progress).length === 0) {
+      storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
+    } else {
+      storage.setItem(STUDY_PLAN_PROGRESS_KEY, JSON.stringify(progress));
+    }
+  } catch {
+    // Ignore storage quota/access errors.
+  }
+}
+
 /** Returns whether a specific task in the given plan is marked done on this device. */
 export function isTaskDone(plan: StudyPlan, date: string, taskIndex: number): boolean {
-  return loadDoneSet().has(taskKey(plan, date, taskIndex));
+  return loadDoneKeys().has(taskKey(plan, date, taskIndex));
 }
 
 /** Toggles a task's done state on this device, returning the new boolean state. */
 export function toggleTaskDone(plan: StudyPlan, date: string, taskIndex: number): boolean {
   const key = taskKey(plan, date, taskIndex);
-  const done = loadDoneSet();
+  const done = loadDoneKeys();
   const next = !done.has(key);
   if (next) done.add(key);
   else done.delete(key);
   saveDoneSet(done);
   emitPlanChanged();
   return next;
+}
+
+/**
+ * Records `answered` questions for `subject` + `topic` and automatically ticks
+ * the earliest undone 'topic' task due on or before today (Manila) once its
+ * accumulated answered count reaches the task's `count`. No-op when no plan exists.
+ */
+export function markTopicPracticed(subject: string, topic: string, answered: number): void {
+  if (!topic || !Number.isFinite(answered) || answered <= 0) return;
+  const targetSubject = subject.trim().toUpperCase();
+  if (!targetSubject) return;
+
+  const plan = loadStudyPlan();
+  if (!plan) return;
+
+  const today = todayManila();
+  const done = loadDoneKeys();
+  const dueDays = [...plan.days]
+    .filter((d) => d.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  for (const day of dueDays) {
+    for (let i = 0; i < day.tasks.length; i += 1) {
+      const task = day.tasks[i];
+      if (
+        task.kind === 'topic' &&
+        task.subject?.toUpperCase() === targetSubject &&
+        task.topic === topic
+      ) {
+        const key = taskKey(plan, day.date, i);
+        if (done.has(key)) continue;
+
+        const targetCount = typeof task.count === 'number' && task.count > 0 ? task.count : 1;
+        const progress = loadProgressMap();
+        const nextTotal = (progress[key] ?? 0) + answered;
+        if (nextTotal >= targetCount) {
+          done.add(key);
+          saveDoneSet(done);
+          delete progress[key];
+          saveProgressMap(progress);
+          emitPlanChanged();
+        } else {
+          progress[key] = nextTotal;
+          saveProgressMap(progress);
+        }
+        return;
+      }
+    }
+  }
+}
+
+/**
+ * Returns a new StudyPlan with the task at `(fromDate, taskIndex)` moved to `toDate`
+ * (preserving its `id` so done ticks survive).
+ */
+export function moveTaskToDay(
+  plan: StudyPlan,
+  fromDate: string,
+  taskIndex: number,
+  toDate: string,
+): StudyPlan {
+  if (fromDate === toDate) return plan;
+  const fromDay = plan.days.find((d) => d.date === fromDate);
+  const toDay = plan.days.find((d) => d.date === toDate);
+  if (!fromDay || !toDay) return plan;
+  const task = fromDay.tasks[taskIndex];
+  if (!task) return plan;
+
+  return {
+    ...plan,
+    days: plan.days.map((d) => {
+      if (d.date === fromDate) {
+        return { ...d, tasks: d.tasks.filter((_, idx) => idx !== taskIndex) };
+      }
+      if (d.date === toDate) {
+        return { ...d, tasks: [...d.tasks, task] };
+      }
+      return d;
+    }),
+  };
 }
 
 const manilaDateFormatter = new Intl.DateTimeFormat('en-CA', {
@@ -249,7 +392,7 @@ export function todayManila(now: Date = new Date()): string {
 
 /** Counts completed and total tasks across all days in the plan. */
 export function planProgress(plan: StudyPlan): { done: number; total: number } {
-  const doneSet = loadDoneSet();
+  const doneSet = loadDoneKeys();
   let done = 0;
   let total = 0;
   for (const day of plan.days) {

@@ -4,12 +4,16 @@ import {
   clearStudyPlan,
   dayFor,
   isTaskDone,
+  loadDoneKeys,
   loadStudyPlan,
+  markTopicPracticed,
   migrateLegacyStudyPlan,
+  moveTaskToDay,
   planProgress,
   saveStudyPlan,
   STUDY_PLAN_CHANGED_EVENT,
   STUDY_PLAN_DONE_KEY,
+  STUDY_PLAN_PROGRESS_KEY,
   taskKey,
   todayManila,
   toggleTaskDone,
@@ -336,6 +340,117 @@ describe('studyPlanStore', () => {
     it('does not write invalid plans', () => {
       saveStudyPlan({ ...makePlan(), version: 99 as 1 });
       expect(localStorage.getItem(STUDY_PLAN_STORAGE_KEY)).toBeNull();
+    });
+  });
+
+  describe('moveTaskToDay', () => {
+    it('moves a task to another day and keeps its done tick via stable id', () => {
+      const plan = makePlan({
+        version: 2,
+        source: 'self',
+        startDate: '2026-12-23',
+        examDate: '2027-01-17',
+        days: [
+          {
+            date: '2026-12-23',
+            tasks: [{ id: 't-FAR-0', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 10 }],
+          },
+          {
+            date: '2026-12-24',
+            tasks: [{ id: 't-TAX-0', kind: 'topic', subject: 'TAX', topic: 'VAT', count: 10 }],
+          },
+        ],
+      });
+      saveStudyPlan(plan);
+      toggleTaskDone(plan, '2026-12-23', 0);
+      expect(isTaskDone(plan, '2026-12-23', 0)).toBe(true);
+
+      const moved = moveTaskToDay(plan, '2026-12-23', 0, '2026-12-24');
+      saveStudyPlan(moved);
+
+      const loaded = loadStudyPlan()!;
+      expect(loaded.days[0].tasks).toHaveLength(0);
+      expect(loaded.days[1].tasks).toHaveLength(2);
+      expect(loaded.days[1].tasks[1].id).toBe('t-FAR-0');
+      expect(isTaskDone(loaded, '2026-12-24', 1)).toBe(true);
+      expect(isTaskDone(loaded, '2026-12-24', 0)).toBe(false);
+    });
+  });
+
+  describe('markTopicPracticed', () => {
+    it('is a no-op when there is no plan', () => {
+      markTopicPracticed('FAR', 'Leases', 10);
+      expect(localStorage.getItem(STUDY_PLAN_DONE_KEY)).toBeNull();
+      expect(localStorage.getItem(STUDY_PLAN_PROGRESS_KEY)).toBeNull();
+    });
+
+    it('ticks the earliest undone due task when answered >= count in one go', () => {
+      const today = todayManila();
+      const plan = makePlan({
+        version: 2,
+        source: 'self',
+        days: [
+          {
+            date: '2020-01-01',
+            tasks: [{ id: 't-early', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 10 }],
+          },
+          {
+            date: today,
+            tasks: [{ id: 't-today', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 10 }],
+          },
+        ],
+      });
+      saveStudyPlan(plan);
+
+      markTopicPracticed('FAR', 'Leases', 10);
+
+      expect(isTaskDone(plan, '2020-01-01', 0)).toBe(true);
+      expect(isTaskDone(plan, today, 0)).toBe(false);
+      expect(loadDoneKeys().has(taskKey(plan, '2020-01-01', 0))).toBe(true);
+    });
+
+    it('ignores future days', () => {
+      const plan = makePlan({
+        version: 2,
+        source: 'self',
+        days: [
+          {
+            date: '2099-12-31',
+            tasks: [{ id: 't-future', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 5 }],
+          },
+        ],
+      });
+      saveStudyPlan(plan);
+
+      markTopicPracticed('FAR', 'Leases', 10);
+
+      expect(isTaskDone(plan, '2099-12-31', 0)).toBe(false);
+      expect(localStorage.getItem(STUDY_PLAN_PROGRESS_KEY)).toBeNull();
+    });
+
+    it('accumulates partial answers and ticks when total reaches count', () => {
+      const today = todayManila();
+      const plan = makePlan({
+        version: 2,
+        source: 'self',
+        days: [
+          {
+            date: today,
+            tasks: [{ id: 't-today', kind: 'topic', subject: 'FAR', topic: 'Leases', count: 3 }],
+          },
+        ],
+      });
+      saveStudyPlan(plan);
+
+      markTopicPracticed('FAR', 'Leases', 1);
+      expect(isTaskDone(plan, today, 0)).toBe(false);
+
+      markTopicPracticed('FAR', 'Leases', 1);
+      expect(isTaskDone(plan, today, 0)).toBe(false);
+
+      markTopicPracticed('FAR', 'Leases', 1);
+      expect(isTaskDone(plan, today, 0)).toBe(true);
+      expect(localStorage.getItem(STUDY_PLAN_PROGRESS_KEY)).toBeNull();
     });
   });
 });
