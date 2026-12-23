@@ -27,7 +27,7 @@ Focus here: trainers' methodology, competency-based training, assessment in TVET
 
 ## Key laws and references to cite
 
-RA 7796 (TESDA Act); RA 10533; RA 10968 (PQF); RA 10647 (Ladderized Education); TESDA Training Regulations; DepEd Order 21 s. 2019; CHED CMO 79 s. 2017 (BTLEd). RA 7796; RA 8292 (HE Modernization Act) context.
+RA 7796 (TESDA Act); RA 10533; RA 10968 (PQF); RA 10647 (Ladderized Education); TESDA Training Regulations; DepEd Order 21 s. 2019; CHED CMO 78 s. 2017 (BTLEd); CMO 79 s. 2017 (BTVTEd). RA 7796; RA 8292 (HE Modernization Act) context.
 
 ## Common trap areas
 

@@ -27,7 +27,7 @@ Focus here: computer systems servicing, programming, web, media, cybersecurity. 
 
 ## Key laws and references to cite
 
-RA 7796 (TESDA Act); RA 10533; RA 10968 (PQF); RA 10647 (Ladderized Education); TESDA Training Regulations; DepEd Order 21 s. 2019; CHED CMO 79 s. 2017 (BTLEd). RA 10175 (Cybercrime Prevention Act); RA 10173 (Data Privacy Act); RA 8792 (E-Commerce Act).
+RA 7796 (TESDA Act); RA 10533; RA 10968 (PQF); RA 10647 (Ladderized Education); TESDA Training Regulations; DepEd Order 21 s. 2019; CHED CMO 78 s. 2017 (BTLEd); CMO 79 s. 2017 (BTVTEd). RA 10175 (Cybercrime Prevention Act); RA 10173 (Data Privacy Act); RA 8792 (E-Commerce Act).
 
 ## Common trap areas
 

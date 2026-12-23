@@ -28,7 +28,7 @@ Focus here: drafting, carpentry, electrical, electronics, plumbing, automotive, 
 
 ## Key laws and references to cite
 
-RA 7796 (TESDA Act); RA 10533; RA 10968 (PQF); RA 10647 (Ladderized Education); TESDA Training Regulations; DepEd Order 21 s. 2019; CHED CMO 79 s. 2017 (BTLEd). Philippine Electrical Code.
+RA 7796 (TESDA Act); RA 10533; RA 10968 (PQF); RA 10647 (Ladderized Education); TESDA Training Regulations; DepEd Order 21 s. 2019; CHED CMO 78 s. 2017 (BTLEd); CMO 79 s. 2017 (BTVTEd). Philippine Electrical Code.
 
 ## Common trap areas
 
