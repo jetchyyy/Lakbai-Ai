@@ -56,6 +56,8 @@ export interface Features {
   nursing: boolean;
   /** The NCLEX-RN track: flag on, early access, or staff. */
   nclex?: boolean;
+  /** The LET (teachers) track: flag on, early access, or staff. */
+  let?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */
