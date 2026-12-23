@@ -28,7 +28,7 @@ Scope: all 300 quiz items, 80 flashcards, 40 glossary terms, 40 true/false state
 | lpe-245 | Sample item had no vowel option, so the stated flaw was not shown | Sample stem and options replaced so only the key starts with a vowel | Haladyna et al. |
 | lpe-293 (flagged) | "Annex 1" is the application form; proposal templates are Annex 2 | Reference Annex 2 | https://www.teacherph.com/deped-research-management-guidelines/ |
 | lpe-297 (flagged) | Reference unclear | Reference names CMO 74 (BEEd) and 75 (BSEd) | CHED CMOs |
-| lpe-024, lpe-036, lpe-038 (refs) | "RA 9155 Sec. 6.2" does not exist | Replaced by Sec. 6(D) (school level) | https://lawphil.net/statutes/repacts/ra2001/ra_9155_2001.html |
+| lpe-024, lpe-038 (refs) | "RA 9155 Sec. 6.2" does not exist | Replaced by Sec. 6(D) (school level) | https://lawphil.net/statutes/repacts/ra2001/ra_9155_2001.html |
 | fc-lpe-006 | Para-teachers described as "at least 5 points below"; the Act says not lower than 5 points below the passing average (70 to 74) | Reworded | https://lawphil.net/statutes/repacts/ra2004/ra_9293_2004.html |
 | gl-lpe-040 | CMO 104 s. 2017 is the all-programs Student Internship Program (SIPP), not the teacher-education field study courses | Reference now CMO 74 and 75 s. 2017 | CHED |
 
