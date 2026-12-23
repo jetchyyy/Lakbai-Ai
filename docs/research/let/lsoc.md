@@ -23,7 +23,7 @@ Per PrepPH [S]: Socio-Cultural Anthropology 20% (30); Geography 15% (23); Govern
 
 ## Key laws and references to cite
 
-1987 Constitution; RA 7160 (Local Government Code); RA 8371 (IPRA); RA 7942 (Mining Act); Philippine Declaration of Independence and Treaty of Paris; DepEd Order 21 s. 2019; CHED CMO 77 s. 2017 (BSEd Social Studies).
+1987 Constitution; RA 7160 (Local Government Code); RA 8371 (IPRA); RA 7942 (Mining Act); Philippine Declaration of Independence and Treaty of Paris; DepEd Order 21 s. 2019; CHED CMO 75 s. 2017 (BSEd).
 
 ## Common trap areas
 

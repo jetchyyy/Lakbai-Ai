@@ -26,7 +26,7 @@ No item counts or percentages found (unconfirmed). Super Tutor: the creative exp
 
 ## Key laws and references to cite
 
-RA 10066 (National Cultural Heritage Act 2009); RA 7356 (NCCA); RA 10533; DepEd Order 21 s. 2019; CHED CMO on BCAEd (CMO 85 s. 2017); IPRA (RA 8371) for indigenous arts.
+RA 10066 (National Cultural Heritage Act 2009); RA 7356 (NCCA); RA 10533; DepEd Order 21 s. 2019; CHED CMO on BCAEd (CMO 82 s. 2017); IPRA (RA 8371) for indigenous arts.
 
 ## Common trap areas
 
