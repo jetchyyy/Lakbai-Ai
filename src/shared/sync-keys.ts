@@ -22,6 +22,7 @@ export const SYNCED_KEYS = [
   'cpa-settings-timer-preset',
   'cpa-mock-boards',
   'cpa-let-mock-boards',
+  'cpa-civil-mock-boards',
   'cpa-study-plan',
   'cpa-study-plan-done',
 ] as const;

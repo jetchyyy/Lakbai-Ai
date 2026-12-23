@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Check one Civil mock-board slice (a paper, or half of one) before it is merged into a board.
+
+Usage: python3 scripts/validate-civil-board-slice.py CSTR src/data/mockBoards/civil/parts/b01-cstr-a.json [--hard 0.30]
+
+The file name must be bNN-<code>.json (whole paper: CSTR 75, CMST 75, CHGE 50 items) or bNN-<code>-<a|b>.json
+(half: a is the first half of the ids, b the rest). Checks:
+  - item fields and formats; ids <code>-bNN-NNN inside the slice's range; optional `math` (boolean) and `figure`
+  - topics from docs/research/civil/topics.json
+  - answer-length bias (scripts/check-choice-bias.py CODE --file FILE)
+  - hard share within 5 points of 30% / 40% / 50% for boards 1 / 2 / 3 (--hard sets another target)
+  - each answer letter A-D is the key for 16% to 34% of items
+  - no item near-copies another item of this slice, the practice bank (src/data/quizzes/<code>.json), the other
+    half of this board, or an EARLIER board (word and number overlap of stem, figure values and keyed option)
+It does not recompute answers; run the answer checker for that.
+CONTENT_ROOT overrides the repo root (used by the tests).
+"""
+import json, os, re, subprocess, sys
+from collections import Counter
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get('CONTENT_ROOT') or SCRIPTS.parent)
+SIZES = {'CSTR': 75, 'CMST': 75, 'CHGE': 50}
+FIELDS = {'id', 'question', 'options', 'answer', 'explanation', 'difficulty', 'topic', 'reference', 'category'}
+OPTIONAL = {'math', 'figure'}
+FIGURES = {'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot'}
+# Overlap above which two items count as the same. Computation items share much more engineering wording.
+LIMIT_PROBLEM, LIMIT_OTHER = 0.70, 0.45
+STOP = set('the a an of to and is in for which what on be that at by or as this from are does how when will '
+           'its their has have following shown most nearly value'.split())
+
+args = sys.argv[1:]
+code, path = args[0].upper(), Path(args[1])
+low = code.lower()
+if code not in SIZES:
+    sys.exit('CODE must be CSTR, CMST or CHGE')
+m = re.fullmatch(rf'b(\d{{2}})-{low}(?:-([ab]))?\.json', path.name)
+if not m:
+    sys.exit(f'file name must look like b01-{low}.json or b01-{low}-a.json (got {path.name})')
+board, part = int(m.group(1)), m.group(2)
+if board not in (1, 2, 3):
+    sys.exit('board must be 01, 02 or 03')
+size = SIZES[code]
+half = (size + 1) // 2
+lo, hi = {None: (1, size), 'a': (1, half), 'b': (half + 1, size)}[part]
+target = float(args[args.index('--hard') + 1]) if '--hard' in args else {1: 0.30, 2: 0.40, 3: 0.50}[board]
+errors = []
+
+def need(cond, msg):
+    if not cond:
+        errors.append(msg)
+
+qs = json.loads(path.read_text())
+n = max(len(qs), 1)
+need(len(qs) == hi - lo + 1, f'slice needs exactly {hi - lo + 1} items (got {len(qs)})')
+topics = json.loads((ROOT / 'docs/research/civil/topics.json').read_text())[code]
+
+ids = [q.get('id') for q in qs]
+need(len(set(ids)) == len(ids), 'duplicate ids')
+for q in qs:
+    i = q.get('id')
+    need(not (FIELDS - set(q)), f'{i}: missing field(s): {", ".join(sorted(FIELDS - set(q)))}')
+    need(not (set(q) - FIELDS - OPTIONAL), f'{i}: unknown field(s): {", ".join(sorted(set(q) - FIELDS - OPTIONAL))}')
+    mm = re.fullmatch(rf'{low}-b(\d{{2}})-(\d{{3}})', str(i))
+    need(mm is not None, f'{i}: id must look like {low}-b{board:02d}-{lo:03d}')
+    if mm:
+        need(int(mm.group(1)) == board, f'{i}: board number must be {board:02d}')
+        need(lo <= int(mm.group(2)) <= hi, f'{i}: this slice\'s ids run {lo:03d}-{hi:03d}')
+    opts = q.get('options')
+    need(isinstance(opts, list) and len(opts) == 4 and len(set(opts)) == 4, f'{i}: needs 4 distinct options')
+    need(q.get('answer') in (0, 1, 2, 3), f'{i}: answer must be 0-3')
+    need(q.get('difficulty') in ('easy', 'medium', 'hard'), f'{i}: bad difficulty')
+    need(q.get('category') in ('theory', 'problem'), f'{i}: bad category')
+    need(q.get('topic') in topics, f'{i}: topic not in syllabus: {q.get("topic")}')
+    need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
+    need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
+    need(isinstance(q.get('math', False), bool), f'{i}: math must be true or false')
+    if 'figure' in q:
+        f = q['figure']
+        need(isinstance(f, dict) and f.get('type') in FIGURES, f'{i}: figure type must be one of {", ".join(sorted(FIGURES))}')
+if errors:  # the checks below assume well-formed items
+    print('\n'.join([f'{len(errors)} problem(s):'] + [f' - {e}' for e in errors[:60]]))
+    sys.exit(1)
+
+r = subprocess.run([sys.executable, str(SCRIPTS / 'check-choice-bias.py'), code, '--file', str(path)],
+                   env={**os.environ, 'CONTENT_ROOT': str(ROOT)}, capture_output=True, text=True)
+print(r.stdout.strip() + r.stderr.strip())
+need(r.returncode == 0, 'check-choice-bias.py failed')
+
+hard = sum(q['difficulty'] == 'hard' for q in qs) / n
+need(abs(hard - target) <= 0.05 + 1e-9, f'{hard:.0%} hard items (board {board} needs {target:.0%}, within 5 points)')
+letters = Counter(q['answer'] for q in qs)
+for i, L in enumerate('ABCD'):
+    need(0.16 * n - 1e-9 <= letters[i] <= 0.34 * n + 1e-9,
+         f'{letters[i]} answers are option {L} (keep each letter between {0.16 * n:.0f} and {0.34 * n:.0f}); move some answers')
+
+def values(x):
+    """The numbers and labels in a figure (not its field names, which every figure of a type shares)."""
+    if isinstance(x, dict):
+        return ' '.join(values(v) for k, v in x.items() if k not in ('type', 'kind'))
+    if isinstance(x, list):
+        return ' '.join(values(v) for v in x)
+    return str(x)
+
+def sig(q):
+    text = f"{q['question']} {q['options'][q['answer']]} {values(q.get('figure', {}))}".lower()
+    return {w for w in re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+', text) if w not in STOP and (len(w) > 1 or w.isdigit())}
+
+civil = ROOT / 'src/data/mockBoards/civil'
+others = [ROOT / f'src/data/quizzes/{low}.json']
+for f in sorted((civil / 'parts').glob(f'b*-{low}*.json')):
+    fm = re.fullmatch(rf'b(\d{{2}})-{low}(?:-([ab]))?\.json', f.name)
+    if not fm:
+        continue
+    ob, op = int(fm.group(1)), fm.group(2)
+    # Same board: only the other half (a whole file and its halves hold the same items).
+    if ob < board or (ob == board and part and op and op != part):
+        others.append(f)
+others += [f for f in sorted(civil.glob(f'board-*/{low}.json')) if int(f.parent.name.split('-')[1]) < board]
+
+mine = [(q, sig(q)) for q in qs]
+pool = [(o, sig(o), f.name) for f in others if f.exists() for o in json.loads(f.read_text())]
+for k, (q, s) in enumerate(mine):
+    for o, w, name in pool + [(o, w, path.name) for o, w in mine[:k]]:
+        limit = LIMIT_PROBLEM if q['category'] == o.get('category') == 'problem' else LIMIT_OTHER
+        j = len(s & w) / max(1, len(s | w))
+        if j > limit:
+            need(False, f"{q['id']}: tests the same thing as {o['id']} in {name} (overlap {j:.2f}, max {limit:.2f})")
+            break  # one report per item is enough
+
+print(f'board slice: {len(qs)} items, {hard:.0%} hard, keys {[letters[i] for i in range(4)]}')
+if errors:
+    print(f'{len(errors)} problem(s):')
+    for e in errors[:60]:
+        print(' -', e)
+    sys.exit(1)
+print('OK')

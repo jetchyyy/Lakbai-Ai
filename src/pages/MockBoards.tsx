@@ -16,6 +16,7 @@ import { recordStudyActivity } from '../lib/activity';
 import { recordEvents } from '../game/store';
 import { AVAILABLE_BOARDS, loadPaper } from '../data/mockBoards';
 import { AVAILABLE_LET_BOARDS, loadLetPaper } from '../data/mockBoards/let';
+import { AVAILABLE_CIVIL_BOARDS, loadCivilPaper } from '../data/mockBoards/civil';
 import { loadSubjects } from '../data/content';
 import { QUESTIONS_BY_SUBJECT } from '../data/questionBank';
 import {
@@ -57,6 +58,24 @@ import {
   type LetMajor,
   type LetPaper,
 } from '../lib/letBoards';
+import {
+  CIVIL_BOARDS_KEY,
+  CIVIL_BOARD_COUNT,
+  CIVIL_DAYS,
+  CIVIL_PAPERS,
+  CIVIL_PASS_AVERAGE,
+  CIVIL_PASS_MINIMUM,
+  CIVIL_WEIGHTS,
+  civilBoardDone,
+  civilBoardLock,
+  civilBoardTier,
+  civilNextPaper,
+  civilPaperItems,
+  civilPaperSeconds,
+  civilResult,
+  type CivilBoardsProgress,
+  type CivilPaper,
+} from '../lib/civilBoards';
 import type { Question, Situation, SubjectCode } from '../types';
 
 type BoardItem = Question & { situation?: string; situationNo?: number };
@@ -86,10 +105,11 @@ function itemsOf(data: Situation[]): BoardItem[] {
   return data.flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
 }
 
-/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE and LET mock boards. */
+/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET and Civil mock boards. */
 export const MockBoards: React.FC = () => {
   const track = useTrack();
   const { board, paper } = useParams();
+  if ((track.id as string) === 'civil') return <CivilMockBoards board={board} paper={paper} />;
   if (track.id === 'let') return <LetMockBoards track={track} board={board} paper={paper} />;
   if (track.id !== 'nle') return <Navigate to="/mock-exam" replace />;
   return <NleMockBoards board={board} paper={paper} />;
@@ -225,9 +245,82 @@ const LetMockBoards: React.FC<{ track: Track; board?: string; paper?: string }> 
   );
 };
 
+const CIVIL_PAPER_NAMES: Record<CivilPaper, string> = {
+  CSTR: 'Structural Analysis and Design',
+  CMST: 'Math, Surveying, Transportation and Construction',
+  CHGE: 'Hydraulics and Geotechnical',
+};
+
+const CivilMockBoards: React.FC<{ board?: string; paper?: string }> = ({ board, paper }) => {
+  const isPro = useIsPro();
+  const [progress, setProgress] = useLocalStorage<CivilBoardsProgress>(CIVIL_BOARDS_KEY, {});
+  const n = Number(board);
+  const totalItems = CIVIL_PAPERS.reduce((sum, p) => sum + civilPaperItems(p), 0);
+  const lockOf = (b: number) => civilBoardLock(progress, b, { isPro, available: AVAILABLE_CIVIL_BOARDS });
+
+  if (!board) {
+    return (
+      <BoardList
+        boardCount={CIVIL_BOARD_COUNT}
+        notice={
+          AVAILABLE_CIVIL_BOARDS.length === 0
+            ? 'The mock boards are coming soon. We are still writing and checking them. Practice questions are a good place to start while you wait.'
+            : undefined
+        }
+        description={`${CIVIL_BOARD_COUNT} full civil engineering mock boards. Day 1 is Structural (CSTR). Day 2 is CMST, then CHGE. Finish a board to open the next one. Each board is harder than the last.`}
+        ruleText={`You pass when your weighted average (CSTR ${CIVIL_WEIGHTS.CSTR}%, CMST ${CIVIL_WEIGHTS.CMST}%, CHGE ${CIVIL_WEIGHTS.CHGE}%) is ${CIVIL_PASS_AVERAGE}% or higher and no paper is below ${CIVIL_PASS_MINIMUM}%.`}
+        progress={progress}
+        papers={CIVIL_PAPERS}
+        getLock={lockOf}
+        getResult={(b) => civilResult(progress[b])}
+        isDone={(b) => civilBoardDone(progress, b)}
+        getNext={(b) => civilNextPaper(progress, b)}
+        cardMeta={(b) =>
+          `${TIER_LABEL[civilBoardTier(b)]} · ${totalItems} items · ${CIVIL_PAPERS.length} papers${b === 1 ? ' · Free' : ''}`
+        }
+      />
+    );
+  }
+
+  if (!Number.isInteger(n) || n < 1 || n > CIVIL_BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
+  const code = paper?.toUpperCase() as CivilPaper | undefined;
+  if (paper && !CIVIL_PAPERS.includes(code!)) return <Navigate to={`/mock-boards/${n}`} replace />;
+
+  return (
+    <BoardGate
+      board={n}
+      boardCount={CIVIL_BOARD_COUNT}
+      paper={code}
+      lock={lockOf(n)}
+      progress={progress}
+      setProgress={setProgress as React.Dispatch<React.SetStateAction<AnyProgress>>}
+      loadItems={(b, p) => loadCivilPaper(b, p as CivilPaper)}
+      nextPaper={civilNextPaper(progress, n)}
+      boardDone={civilBoardDone(progress, n)}
+      result={civilResult(progress[n])}
+      passAverage={CIVIL_PASS_AVERAGE}
+      passMinimum={CIVIL_PASS_MINIMUM}
+      weights={CIVIL_WEIGHTS}
+      overviewSubtitle={`${TIER_LABEL[civilBoardTier(n)]} difficulty · ${CIVIL_PAPERS.length} papers. Answers are shown only after you submit a paper.`}
+      sections={CIVIL_DAYS.map((papersOfDay, d) => ({
+        title: d === 0 ? 'Day 1: Structural' : 'Day 2: CMST and CHGE',
+        papers: papersOfDay.map((c) => ({
+          code: c,
+          label: `${c} · ${CIVIL_PAPER_NAMES[c]}`,
+          items: civilPaperItems(c),
+          seconds: civilPaperSeconds(c),
+        })),
+      }))}
+      paperSeconds={(p) => civilPaperSeconds(p as CivilPaper)}
+      dayLabel={(p) => (p === 'CSTR' ? 'Day 1' : 'Day 2')}
+    />
+  );
+};
+
 interface BoardListProps {
   boardCount: number;
   levelLabel?: string;
+  notice?: string;
   description: string;
   ruleText: string;
   progress: AnyProgress;
@@ -242,6 +335,7 @@ interface BoardListProps {
 const BoardList: React.FC<BoardListProps> = ({
   boardCount,
   levelLabel,
+  notice,
   description,
   ruleText,
   progress,
@@ -260,6 +354,11 @@ const BoardList: React.FC<BoardListProps> = ({
       {levelLabel && <p className="text-sm font-semibold text-slate-600 dark:text-slate-300 mt-1">{levelLabel}</p>}
       <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">{description}</p>
       <p className="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">{ruleText}</p>
+      {notice && (
+        <Card className="mt-4 p-5 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40">
+          <p className="text-sm text-slate-700 dark:text-slate-200">{notice}</p>
+        </Card>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
         {Array.from({ length: boardCount }, (_, i) => i + 1).map((b) => {
           const lock = getLock(b);
@@ -337,6 +436,8 @@ interface BoardGateProps {
   result: BoardResult<string>;
   passAverage: number;
   passMinimum: number;
+  /** Set when papers count unequally; the result then lists each paper with its weight. */
+  weights?: Record<string, number>;
   overviewSubtitle: string;
   sections: OverviewSection[];
   day1Banner?: { title: string; body: string };
@@ -359,6 +460,7 @@ const BoardGate: React.FC<BoardGateProps> = ({
   result,
   passAverage,
   passMinimum,
+  weights,
   overviewSubtitle,
   sections,
   day1Banner,
@@ -389,7 +491,7 @@ const BoardGate: React.FC<BoardGateProps> = ({
         <UpgradePrompt
           variant="modal"
           title={`Board ${board} is a Pro board`}
-          message="Board 1 is free. Pro opens all 15 mock boards, each one harder than the last."
+          message={`Board 1 is free. Pro opens all ${boardCount} mock boards, each one harder than the last.`}
         />
       </PageWrapper>
     );
@@ -414,6 +516,7 @@ const BoardGate: React.FC<BoardGateProps> = ({
         result={result}
         passAverage={passAverage}
         passMinimum={passMinimum}
+        weights={weights}
         subtitle={overviewSubtitle}
         sections={sections}
         day1Banner={day1Banner}
@@ -461,6 +564,7 @@ interface BoardOverviewProps {
   result: BoardResult<string>;
   passAverage: number;
   passMinimum: number;
+  weights?: Record<string, number>;
   subtitle: string;
   sections: OverviewSection[];
   day1Banner?: { title: string; body: string };
@@ -475,6 +579,7 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
   result,
   passAverage,
   passMinimum,
+  weights,
   subtitle,
   sections,
   day1Banner,
@@ -494,13 +599,13 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
             {result.passed ? <CheckCircle2 className="w-8 h-8 text-emerald-500" /> : <XCircle className="w-8 h-8 text-red-500" />}
             <div>
               <p className="font-display font-bold text-lg text-slate-900 dark:text-slate-50">
-                {result.passed ? 'Passed' : 'Not passed'} · {result.average}% average
+                {result.passed ? 'Passed' : 'Not passed'} · {result.average}% {weights ? 'weighted average' : 'average'}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {result.passed
-                  ? `Average of ${passAverage}% or more and every paper at ${passMinimum}% or more.`
+                  ? `${weights ? 'Weighted average' : 'Average'} of ${passAverage}% or more and every paper at ${passMinimum}% or more.`
                   : [
-                      result.average < passAverage ? `Your average is below ${passAverage}%.` : null,
+                      result.average < passAverage ? `Your ${weights ? 'weighted ' : ''}average is below ${passAverage}%.` : null,
                       result.below.length
                         ? `${result.below.join(', ')} ${result.below.length > 1 ? 'are' : 'is'} below ${passMinimum}%.`
                         : null,
@@ -510,6 +615,18 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
               </p>
             </div>
           </div>
+          {weights && (
+            <ul className="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+              {Object.entries(weights).map(([code, weight]) => (
+                <li key={code} className="flex justify-between gap-3">
+                  <span className="font-bold">{code}</span>
+                  <span className="tabular-nums">
+                    {result.percents[code]}% · weight {weight}%
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       )}
 
