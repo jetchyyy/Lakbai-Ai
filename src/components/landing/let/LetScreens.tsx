@@ -204,7 +204,7 @@ export const LetDesktopHome: React.FC = () => (
 const PROFED_ITEM = {
   topic: 'Child & Adolescent Development',
   question:
-    'A Grade 2 pupil insists that a tall, narrow glass holds more juice than a short, wide glass even after watching the same amount poured between them. According to Piaget, what does this illustrate?',
+    'A kindergarten pupil insists that a tall, narrow glass holds more juice than a short, wide glass even after watching the same amount poured between them. According to Piaget, what does this illustrate?',
   choices: ['Egocentrism', 'Centration', 'Object permanence', 'Abstract reasoning'],
   correctIndex: 1,
   explanation:
