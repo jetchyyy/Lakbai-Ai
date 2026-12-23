@@ -233,7 +233,7 @@
       "P1,200"
     ],
     "answer": 3,
-    "explanation": "At most 2 more rounds are needed. The 4 equally likely outcomes for (round 4, round 5) are AA, AB, BA, BB. B wins the match only on BB (probability 1/4), so A wins with probability 3/4. Thus A's fair share is (3/4) * P1,600 = P1,200. P1,067 or P1,000 uses the flawed 2:1 ratio of current scores; P800 splits evenly.",
+    "explanation": "At most 2 more rounds are needed. The 4 equally likely outcomes for (round 4, round 5) are AA, AB, BA, BB. B wins the match only on BB (probability 1/4), so A wins with probability 3/4. Thus A's fair share is (3/4) * P1,600 = P1,200. Splitting by current wins (2:1) would give about P1,067, and an even split gives P800; neither accounts for how many rounds each player still needs. P1,000 and P1,400 are near-miss guesses.",
     "difficulty": "hard",
     "topic": "History of Mathematics",
     "reference": "Boyer & Merzbach (2011), A History of Mathematics",
@@ -457,7 +457,7 @@
       "x = -1 or x = 2"
     ],
     "answer": 1,
-    "explanation": "Note 9^(x+1) = 9 * (3^x)^2. Let u = 3^x > 0: 9u^2 - 28u + 3 = 0 => (9u - 1)(u - 3) = 0. Thus u = 1/9 or u = 3, which gives 3^x = 3^(-2)? Wait: 1/9 = 3^(-2), so x = -2 or x = 1! Wait \u2014 let's check: 9^(-2+1) = 9^(-1) = 1/9, 28*(1/9) = 28/9, 1/9 - 28/9 + 3 = -27/9 + 3 = 0! Good thing we checked! Let's fix the option to x = -2 or x = 1.",
+    "explanation": "Note 9^(x+1) = 9 * (3^x)^2. Let u = 3^x > 0: 9u^2 - 28u + 3 = 0 => (9u - 1)(u - 3) = 0. Thus u = 1/9 or u = 3, so 3^x = 3^(-2) or 3^x = 3^1, giving x = -2 or x = 1. Check x = -2: 9^(-1) - 28*(1/9) + 3 = 1/9 - 28/9 + 27/9 = 0. Check x = 1: 81 - 84 + 3 = 0.",
     "difficulty": "hard",
     "topic": "College and Advanced Algebra",
     "reference": "Stewart, Redlin & Watson (2015), Precalculus",
@@ -473,7 +473,7 @@
       "-1/3"
     ],
     "answer": 2,
-    "explanation": "Factor x^2 - x - 2 = (x - 2)(x + 1). Multiply both sides: 5x + 1 = A(x + 1) + B(x - 2). Setting x = 2 gives 11 = 3A => A = 11/3. Setting x = -1 gives -4 = -3B => B = 4/3. Wait: A - B = 11/3 - 4/3 = 7/3! Let's double check: 11/3(x+1) + 4/3(x-2) = (15x + 3)/3 = 5x + 1. Yes! A - B = 7/3. So answer is 2 (7/3).",
+    "explanation": "Factor x^2 - x - 2 = (x - 2)(x + 1). Multiply both sides: 5x + 1 = A(x + 1) + B(x - 2). Setting x = 2 gives 11 = 3A => A = 11/3. Setting x = -1 gives -4 = -3B => B = 4/3. Then A - B = 11/3 - 4/3 = 7/3. Check: (11/3)(x + 1) + (4/3)(x - 2) = (15x + 3)/3 = 5x + 1.",
     "difficulty": "medium",
     "topic": "College and Advanced Algebra",
     "reference": "Leithold (2002), College Algebra and Trigonometry",
@@ -537,7 +537,7 @@
       "sqrt(113)"
     ],
     "answer": 2,
-    "explanation": "By the Law of Cosines, c^2 = a^2 + b^2 - 2ab*cos(C) = 49 + 64 - 2(7)(8)(1/2) = 113 - 56 = 57, so c = sqrt(57). Adding 56 instead of subtracting gives sqrt(169) = 13; forgetting cos(60) = 1/2 gives sqrt(113) (if dropped) or wrong value.",
+    "explanation": "By the Law of Cosines, c^2 = a^2 + b^2 - 2ab*cos(C) = 49 + 64 - 2(7)(8)(1/2) = 113 - 56 = 57, so c = sqrt(57). Adding 56 instead of subtracting gives sqrt(169) = 13; omitting the -2ab*cos(C) term altogether gives sqrt(113); sqrt(65) comes from using 2ab*cos(C) = 48.",
     "difficulty": "easy",
     "topic": "Trigonometry",
     "reference": "Leithold (2002), College Algebra and Trigonometry",
@@ -697,7 +697,7 @@
       "20 km"
     ],
     "answer": 3,
-    "explanation": "The angle between N 30 deg E and S 60 deg E at the turn: the first leg goes 30 deg east of north (60 deg north of east), and the second leg goes 60 deg east of south (30 deg south of east). The interior angle between the two legs is 30 + 60 = 90 degrees! By the Pythagorean theorem, distance = sqrt(10^2 + (10*sqrt(3))^2) = sqrt(100 + 300) = 20 km.",
+    "explanation": "The first leg goes 30 degrees east of north (60 degrees north of east), and the second leg goes 60 degrees east of south (30 degrees south of east). The angle between the two legs' directions is 60 + 30 = 90 degrees. By the Pythagorean theorem, distance = sqrt(10^2 + (10*sqrt(3))^2) = sqrt(100 + 300) = 20 km.",
     "difficulty": "hard",
     "topic": "Trigonometry",
     "reference": "Leithold (2002), College Algebra and Trigonometry",
@@ -1929,7 +1929,7 @@
       "37"
     ],
     "answer": 1,
-    "explanation": "Expand along row 1: det(A) = 2*((-1)(5) - (4)(2)) - 1*((3)(5) - (4)(1)) + 0 = 2*(-5 - 8) - 1*(15 - 4) = 2(-13) - 11 = -26 - 11 = -37? Wait: let's re-calculate! 2*(-5 - 8) = -26; -1*(15 - 4) = -11; -26 - 11 = -37! Good thing we checked! Let's update options to -37, -15, 37, -5.",
+    "explanation": "Expand along row 1: det(A) = 2*((-1)(5) - (4)(2)) - 1*((3)(5) - (4)(1)) + 0 = 2*(-13) - 1*(11) = -26 - 11 = -37.",
     "difficulty": "medium",
     "topic": "Modern Geometry, Linear and Abstract Algebra",
     "reference": "Anton & Rorres (2014), Elementary Linear Algebra",
@@ -2505,7 +2505,7 @@
       "P7,500"
     ],
     "answer": 0,
-    "explanation": "Find corner points of the feasible region: (0, 0) -> 0; (20, 0) -> 300(20) = 6,000; (0, 25) -> 200(25) = 5,000; intersection of 2x + y = 40 and x + 2y = 50: multiply first by 2 -> 4x + 2y = 80, subtract second -> 3x = 30 => x = 10, y = 20 -> P = 300(10) + 200(20) = 3,000 + 4,000 = 7,000! Wait: 3,000 + 4,000 = 7,000! Good thing we checked! Let's update option 0 to P7,000.",
+    "explanation": "Find the corner points of the feasible region: (0, 0) -> P0; (20, 0) -> 300(20) = P6,000; (0, 25) -> 200(25) = P5,000; intersection of 2x + y = 40 and x + 2y = 50: 4x + 2y = 80 minus x + 2y = 50 gives 3x = 30, so x = 10 and y = 20 -> P = 300(10) + 200(20) = 3,000 + 4,000 = P7,000. The maximum is at a corner point, so the answer is P7,000.",
     "difficulty": "hard",
     "topic": "Problem Solving, Mathematical Investigations and Modeling",
     "reference": "Anton & Rorres (2014), Elementary Linear Algebra",
@@ -2617,7 +2617,7 @@
       "Statistical literacy and financial accounting"
     ],
     "answer": 0,
-    "explanation": "The DepEd K to 12 (and MATATAG) Mathematics Curriculum framework explicitly defines Critical Thinking and Problem Solving as the twin goals of Philippine basic education mathematics, supported by five content strands and mathematical processes.",
+    "explanation": "The DepEd K to 12 Mathematics Curriculum Guide states that the twin goals of mathematics in basic education are critical thinking and problem solving, supported by the content strands (Number Sense, Measurement, Geometry, Patterns and Algebra, Statistics and Probability) and mathematical processes.",
     "difficulty": "easy",
     "topic": "Principles and Practices in Teaching Mathematics",
     "reference": "DepEd K to 12 Mathematics Curriculum Guide (RA 10533)",
@@ -2724,12 +2724,12 @@
     "question": "Which DepEd policy establishes the Philippine Professional Standards for Teachers (PPST), including Domain 1 (Content Knowledge and Pedagogy) for mathematics teachers?",
     "options": [
       "DepEd Order No. 42, s. 2017",
-      "CHED CMO No. 76, s. 2017",
+      "CHED CMO No. 75, s. 2017",
       "DepEd Order No. 21, s. 2019",
       "DepEd Order No. 8, s. 2015"
     ],
     "answer": 0,
-    "explanation": "DepEd Order No. 42, s. 2017 adopted the Philippine Professional Standards for Teachers (PPST). DO 8, s. 2015 covers classroom assessment; DO 21, s. 2019 sets K to 12 policy guidelines; CHED CMO 76, s. 2017 covers BSEd pre-service curricula.",
+    "explanation": "DepEd Order No. 42, s. 2017 adopted the Philippine Professional Standards for Teachers (PPST). DO 8, s. 2015 covers classroom assessment; DO 21, s. 2019 sets K to 12 policy guidelines; CHED CMO 75, s. 2017 covers BSEd pre-service curricula.",
     "difficulty": "medium",
     "topic": "Principles and Practices in Teaching Mathematics",
     "reference": "DepEd Order No. 42, s. 2017 (PPST)",
@@ -2753,7 +2753,7 @@
   },
   {
     "id": "lmat-173",
-    "question": "Under CHED CMO No. 76, s. 2017 (Policies, Standards, and Guidelines for Bachelor of Secondary Education), which degree program prepares pre-service teachers specializing in LMAT?",
+    "question": "Under CHED CMO No. 75, s. 2017 (Policies, Standards, and Guidelines for the Bachelor of Secondary Education), which degree program prepares pre-service secondary teachers specializing in mathematics?",
     "options": [
       "BS Applied Mathematics",
       "BSEd Major in Mathematics",
@@ -2761,10 +2761,10 @@
       "BTVTEd Major in Mathematics"
     ],
     "answer": 1,
-    "explanation": "CHED CMO No. 76, s. 2017 governs the Bachelor of Secondary Education (BSEd) program, including the Major in Mathematics specialization aligned with the LET Mathematics major.",
+    "explanation": "CHED CMO No. 75, s. 2017 governs the Bachelor of Secondary Education (BSEd) program, including the Major in Mathematics specialization aligned with the LET Mathematics major.",
     "difficulty": "easy",
     "topic": "Principles and Practices in Teaching Mathematics",
-    "reference": "CHED CMO No. 76, s. 2017",
+    "reference": "CHED CMO No. 75, s. 2017",
     "category": "theory"
   },
   {
@@ -2929,7 +2929,7 @@
   },
   {
     "id": "lmat-184",
-    "question": "On a 100-point Grading Scale, a Grade 8 student earns an initial grade of 75.20 in Mathematics. Using the DepEd Order No. 8, s. 2015 transmutation table (where 75.20\u201376.79 transmutes to 84), what is the student's final quarterly grade on the report card?",
+    "question": "On a 100-point Grading Scale, a Grade 8 student earns an initial grade of 75.20 in Mathematics. Using the DepEd Order No. 8, s. 2015 transmutation table (where 74.40\u201375.99 transmutes to 84), what is the student's final quarterly grade on the report card?",
     "options": [
       "75",
       "85",
@@ -2937,7 +2937,7 @@
       "84"
     ],
     "answer": 3,
-    "explanation": "Under DepEd Order No. 8, s. 2015, initial grades are transmuted before appearing on SF9/report cards. An initial grade of 75.20 falls in the 75.20\u201376.79 bracket, which transmutes to 84.",
+    "explanation": "Under DepEd Order No. 8, s. 2015, initial grades are transmuted before appearing on SF9/report cards. In the transmutation table (Appendix B), an initial grade of 60 becomes 75 and each additional 1.60 points adds 1 to the transmuted grade, so the bracket 74.40\u201375.99 transmutes to 84. An initial grade of 75.20 falls in that bracket, so the quarterly grade is 84.",
     "difficulty": "medium",
     "topic": "Assessment and Evaluation in Mathematics",
     "reference": "DepEd Order No. 8, s. 2015 (Transmutation Table)",

@@ -28,7 +28,7 @@ Per PrepPH [S]: History of Mathematics 8% (9); College and Advanced Algebra 7% (
 
 ## Key laws and references to cite
 
-RA 10533; DepEd Order 21 s. 2019; PRC Res. 25 s. 2019 (calculators for Math majors); CHED CMO 76 s. 2017 (BSEd Mathematics).
+RA 10533; DepEd Order 21 s. 2019; PRC Res. 25 s. 2019 (calculators for Math majors); CHED CMO 75 s. 2017 (BSEd Mathematics).
 
 ## Common trap areas
 
