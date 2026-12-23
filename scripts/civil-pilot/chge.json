@@ -1,0 +1,293 @@
+[
+  {
+    "id": "chge-001",
+    "question": "A rectangular gate $2\\text{ m}$ wide and $3\\text{ m}$ long (measured along its slope) is inclined $60^\\circ$ to the horizontal. It is hinged along its top edge, which is $1.5\\text{ m}$ vertically below the water surface, and water stands against its upper face. Neglect the weight of the gate and hinge friction, and take $\\gamma_w = 9.81\\text{ kN/m}^3$. What force applied normal to the gate at its bottom edge is needed to keep it closed?",
+    "options": [
+      "$82.4\\text{ kN}$",
+      "$95.1\\text{ kN}$",
+      "$101\\text{ kN}$",
+      "$165\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 2\\text{ m}$, $L = 3\\text{ m}$, $\\theta = 60^\\circ$, top edge depth $h_1 = 1.5\\text{ m}$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $F = \\gamma_w \\bar{y}\\sin\\theta\\, A$, $y_{cp} = \\bar{y} + \\frac{L^2}{12\\bar{y}}$, where $\\bar{y}$ is measured along the gate plane from the water line. Moments about the hinge: $P L = F (y_{cp} - y_{top})$.\nSubstitution: $y_{top} = 1.5/\\sin 60^\\circ = 1.732\\text{ m}$, $\\bar{y} = 3.232\\text{ m}$, $F = 9.81(3.232\\sin 60^\\circ)(6) = 164.75\\text{ kN}$, $y_{cp} = 3.232 + 0.232 = 3.464\\text{ m}$, $P = 164.75(3.464 - 1.732)/3$.\nAnswer: $P = 95.1\\text{ kN}$.\n$82.4\\text{ kN}$ places the water force at the centroid instead of the center of pressure; $101\\text{ kN}$ adds the $1.5\\text{ m}$ half-length straight to the depth as if the gate were vertical when finding the centroid depth; $165\\text{ kN}$ is the total water force, not the force needed at the bottom.",
+    "difficulty": "hard",
+    "topic": "Hydrostatic forces on plane surfaces",
+    "reference": "Fluid mechanics: center of pressure on an inclined plane surface",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "caption": "Inclined gate, 2 m wide, hinged at the top",
+      "layout": {
+        "kind": "gate",
+        "topDepth": 1.5,
+        "height": 3,
+        "angle": 60,
+        "hinge": "top",
+        "label": "3 m gate, 2 m wide"
+      }
+    }
+  },
+  {
+    "id": "chge-002",
+    "question": "A concrete gravity dam has a vertical upstream face, a top width of $2\\text{ m}$, a base width of $6\\text{ m}$ and a height of $8\\text{ m}$; the downstream face slopes uniformly. Water stands $7\\text{ m}$ deep on the upstream face, with no tailwater. Concrete weighs $23.5\\text{ kN/m}^3$ and $\\gamma_w = 9.81\\text{ kN/m}^3$. Neglect uplift and silt. What is the factor of safety against overturning about the toe?",
+    "options": [
+      "$2.91$",
+      "$3.43$",
+      "$4.25$",
+      "$5.14$"
+    ],
+    "answer": 3,
+    "explanation": "Given: top $2\\text{ m}$, base $6\\text{ m}$, height $8\\text{ m}$, water depth $7\\text{ m}$, $\\gamma_c = 23.5\\text{ kN/m}^3$, per $1\\text{ m}$ length of dam.\nFormula: $FS = \\frac{\\sum W x_{toe}}{P\\,(h/3)}$, $P = \\frac{1}{2}\\gamma_w h^2$.\nSubstitution: rectangle $W_1 = 376\\text{ kN}$ at $5\\text{ m}$ from the toe; triangle $W_2 = 376\\text{ kN}$ at $\\frac{2}{3}(4) = 2.667\\text{ m}$; $M_R = 2882.7\\text{ kN-m}$. $P = 240.3\\text{ kN}$, $M_O = 240.3(7/3) = 560.8\\text{ kN-m}$.\nAnswer: $FS = 2882.7/560.8 = 5.14$.\n$2.91$ takes the weight arms from the heel instead of the toe; $3.43$ puts the water force at mid-depth $h/2$ instead of $h/3$; $4.25$ puts the triangle centroid $\\frac{1}{3}$ of its base from the toe instead of $\\frac{2}{3}$.",
+    "difficulty": "hard",
+    "topic": "Stability of gravity dams",
+    "reference": "Statics of gravity dams: overturning stability",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Gravity dam section",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 8
+        }
+      ],
+      "left": [
+        {
+          "kind": "water",
+          "top": 7,
+          "label": "Water, 7 m"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 6,
+            "y": 0
+          },
+          "label": "6 m"
+        },
+        {
+          "from": {
+            "x": 0,
+            "y": 8
+          },
+          "to": {
+            "x": 2,
+            "y": 8
+          },
+          "label": "2 m"
+        },
+        {
+          "from": {
+            "x": 6,
+            "y": 0
+          },
+          "to": {
+            "x": 6,
+            "y": 8
+          },
+          "label": "8 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-003",
+    "question": "A closed rectangular pontoon $6\\text{ m}$ long, $3\\text{ m}$ wide and $1.5\\text{ m}$ deep weighs $150\\text{ kN}$ and floats level in fresh water ($\\gamma_w = 9.81\\text{ kN/m}^3$). What is the largest additional load, placed centrally, that leaves a freeboard of $0.3\\text{ m}$?",
+    "options": [
+      "$61.9\\text{ kN}$",
+      "$53.0\\text{ kN}$",
+      "$115\\text{ kN}$",
+      "$212\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: plan area $6 \\times 3 = 18\\text{ m}^2$, depth $1.5\\text{ m}$, freeboard $0.3\\text{ m}$, weight $150\\text{ kN}$.\nFormula: $W + P = \\gamma_w A d$, where $d$ is the draft.\nSubstitution: $d = 1.5 - 0.3 = 1.2\\text{ m}$; $P = 9.81(18)(1.2) - 150$.\nAnswer: $P = 61.9\\text{ kN}$.\n$53.0\\text{ kN}$ is only the buoyant force on the freeboard volume; $115\\text{ kN}$ submerges the whole depth and ignores the freeboard; $212\\text{ kN}$ forgets to subtract the pontoon weight.",
+    "difficulty": "easy",
+    "topic": "Buoyancy and flotation",
+    "reference": "Fluid mechanics: Archimedes principle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-004",
+    "question": "Water flows at $50\\text{ L/s}$ through $500\\text{ m}$ of pipe with an inside diameter of $200\\text{ mm}$. The Darcy friction factor is $0.020$ and $g = 9.81\\text{ m/s}^2$. Neglecting minor losses, what is the friction head loss?",
+    "options": [
+      "$0.40\\text{ m}$",
+      "$1.61\\text{ m}$",
+      "$6.45\\text{ m}$",
+      "$12.9\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $Q = 0.050\\text{ m}^3/\\text{s}$, $D = 0.20\\text{ m}$, $L = 500\\text{ m}$, $f = 0.020$.\nFormula: $h_f = f\\frac{L}{D}\\frac{V^2}{2g}$, $V = \\frac{4Q}{\\pi D^2}$.\nSubstitution: $V = 1.592\\text{ m/s}$; $h_f = 0.020\\left(\\frac{500}{0.20}\\right)\\frac{1.592^2}{2(9.81)}$.\nAnswer: $h_f = 6.45\\text{ m}$.\n$0.40\\text{ m}$ uses $\\pi D^2$ as the flow area; $1.61\\text{ m}$ uses a quarter of $0.020$, mixing up the Darcy and Fanning factors; $12.9\\text{ m}$ drops the 2 in $2g$.",
+    "difficulty": "medium",
+    "topic": "Head loss in pipes",
+    "reference": "Darcy-Weisbach equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-005",
+    "question": "A trapezoidal channel has a bottom width of $3\\text{ m}$ and side slopes of $1.5$ horizontal to $1$ vertical. It carries uniform flow at a depth of $1.2\\text{ m}$ on a bed slope of $0.001$. Using Manning's $n = 0.015$, what is the discharge?",
+    "options": [
+      "$5.79\\text{ m}^3\\text{/s}$",
+      "$10.3\\text{ m}^3\\text{/s}$",
+      "$12.7\\text{ m}^3\\text{/s}$",
+      "$13.7\\text{ m}^3\\text{/s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 3\\text{ m}$, $y = 1.2\\text{ m}$, $z = 1.5$, $S = 0.001$, $n = 0.015$.\nFormula: $Q = \\frac{1}{n} A R^{2/3} S^{1/2}$, $A = (b + zy)y$, $P = b + 2y\\sqrt{1+z^2}$, $R = A/P$.\nSubstitution: $A = 5.76\\text{ m}^2$, $P = 7.327\\text{ m}$, $R = 0.786\\text{ m}$; $Q = \\frac{1}{0.015}(5.76)(0.786)^{2/3}(0.001)^{1/2}$.\nAnswer: $Q = 10.3\\text{ m}^3/\\text{s}$.\n$5.79\\text{ m}^3/\\text{s}$ treats the section as a $3\\text{ m}$ rectangle; $12.7\\text{ m}^3/\\text{s}$ uses the vertical depth instead of the slant length for the wetted sides; $13.7\\text{ m}^3/\\text{s}$ takes $R$ equal to the depth.",
+    "difficulty": "medium",
+    "topic": "Open channel flow",
+    "reference": "Manning's equation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "caption": "Trapezoidal channel section",
+      "layout": {
+        "kind": "channel",
+        "shape": "trapezoid",
+        "b": 3,
+        "y": 1.2,
+        "z": 1.5,
+        "labels": {
+          "b": "3 m",
+          "y": "1.2 m",
+          "z": "1.5H : 1V"
+        }
+      }
+    }
+  },
+  {
+    "id": "chge-006",
+    "question": "A moist soil specimen has a total volume of $0.0012\\text{ m}^3$ and a mass of $2.29\\text{ kg}$. After oven drying its mass is $2.00\\text{ kg}$. The specific gravity of solids is $2.70$ and the density of water is $1000\\text{ kg/m}^3$. What was the degree of saturation?",
+    "options": [
+      "$14.5\\%$",
+      "$38.3\\%$",
+      "$63.1\\%$",
+      "$82.4\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $V = 0.0012\\text{ m}^3$, $M = 2.29\\text{ kg}$, $M_s = 2.00\\text{ kg}$, $G_s = 2.70$.\nFormula: $V_s = \\frac{M_s}{G_s \\rho_w}$, $V_v = V - V_s$, $S = \\frac{V_w}{V_v}$.\nSubstitution: $V_s = 0.000741\\text{ m}^3$, $V_v = 0.000459\\text{ m}^3$, $V_w = 0.29/1000 = 0.000290\\text{ m}^3$.\nAnswer: $S = 63.1\\%$.\n$14.5\\%$ is the water content; $38.3\\%$ is the porosity; $82.4\\%$ computes the solids volume from the moist mass.",
+    "difficulty": "medium",
+    "topic": "Soil phase relationships",
+    "reference": "Soil mechanics: phase relations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-007",
+    "question": "A soil profile has $5\\text{ m}$ of sand over $4\\text{ m}$ of saturated clay. The water table is $2\\text{ m}$ below the ground surface. The sand weighs $17.0\\text{ kN/m}^3$ above the water table and $19.5\\text{ kN/m}^3$ saturated; the clay weighs $18.5\\text{ kN/m}^3$ saturated. With hydrostatic pore pressure and $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the vertical effective stress at a depth of $7\\text{ m}$?",
+    "options": [
+      "$60.8\\text{ kPa}$",
+      "$130\\text{ kPa}$",
+      "$85.5\\text{ kPa}$",
+      "$80.5\\text{ kPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: sand $0$ to $5\\text{ m}$, clay below; water table at $2\\text{ m}$; point at $7\\text{ m}$.\nFormula: $\\sigma' = \\sigma - u$, $\\sigma = \\sum \\gamma h$, $u = \\gamma_w h_w$.\nSubstitution: $\\sigma = 17(2) + 19.5(3) + 18.5(2) = 129.5\\text{ kPa}$; $u = 9.81(5) = 49.05\\text{ kPa}$.\nAnswer: $\\sigma' = 80.5\\text{ kPa}$.\n$60.8\\text{ kPa}$ measures the water head from the ground surface; $85.5\\text{ kPa}$ uses the saturated unit weight for the sand above the water table; $130\\text{ kPa}$ is the total stress.",
+    "difficulty": "medium",
+    "topic": "Effective stress",
+    "reference": "Terzaghi effective stress principle",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 5,
+          "name": "Sand",
+          "kind": "sand",
+          "props": [
+            "γ = 17.0 kN/m³ above water table",
+            "γsat = 19.5 kN/m³"
+          ]
+        },
+        {
+          "thickness": 4,
+          "name": "Clay",
+          "kind": "clay",
+          "props": [
+            "γsat = 18.5 kN/m³"
+          ]
+        }
+      ],
+      "waterTable": 2,
+      "points": [
+        {
+          "depth": 7,
+          "label": "Point at 7 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-008",
+    "question": "A $4\\text{ m}$ clay layer lies under $3\\text{ m}$ of sand, with the water table at the top of the clay. The sand weighs $17\\text{ kN/m}^3$ and the clay $19\\text{ kN/m}^3$ saturated ($\\gamma_w = 9.81\\text{ kN/m}^3$). The clay has $e_0 = 0.90$, $C_c = 0.35$, $C_s = 0.06$ and a preconsolidation pressure of $120\\text{ kPa}$. A wide fill adds $100\\text{ kPa}$ throughout the layer. Treating the layer as one sublayer with stresses at mid-depth, what is the primary consolidation settlement?",
+    "options": [
+      "$140\\text{ mm}$",
+      "$49\\text{ mm}$",
+      "$162\\text{ mm}$",
+      "$286\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $H = 4\\text{ m}$, $e_0 = 0.90$, $C_c = 0.35$, $C_s = 0.06$, $\\sigma'_c = 120\\text{ kPa}$, $\\Delta\\sigma = 100\\text{ kPa}$.\nFormula: since $\\sigma'_0 < \\sigma'_c < \\sigma'_0 + \\Delta\\sigma$, $S = \\frac{C_s H}{1+e_0}\\log\\frac{\\sigma'_c}{\\sigma'_0} + \\frac{C_c H}{1+e_0}\\log\\frac{\\sigma'_0+\\Delta\\sigma}{\\sigma'_c}$.\nSubstitution: $\\sigma'_0 = 17(3) + (19-9.81)(2) = 69.38\\text{ kPa}$; $S = \\frac{0.06(4)}{1.9}\\log\\frac{120}{69.38} + \\frac{0.35(4)}{1.9}\\log\\frac{169.38}{120} = 0.0301 + 0.1103\\text{ m}$.\nAnswer: $S = 140\\text{ mm}$.\n$49\\text{ mm}$ uses $C_s$ for the whole stress increase; $162\\text{ mm}$ uses total stress instead of effective stress for the initial condition; $286\\text{ mm}$ treats the clay as normally consolidated.",
+    "difficulty": "hard",
+    "topic": "Consolidation settlement",
+    "reference": "One-dimensional consolidation of overconsolidated clay",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-009",
+    "question": "A retaining wall with a smooth vertical back holds $5\\text{ m}$ of dry cohesionless sand with a level surface, unit weight $18\\text{ kN/m}^3$ and friction angle $30^\\circ$. A uniform surcharge of $12\\text{ kPa}$ acts on the surface. Using Rankine theory, what is the total active force per metre of wall?",
+    "options": [
+      "$75.0\\text{ kN/m}$",
+      "$85.0\\text{ kN/m}$",
+      "$95.0\\text{ kN/m}$",
+      "$143\\text{ kN/m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H = 5\\text{ m}$, $\\gamma = 18\\text{ kN/m}^3$, $\\phi = 30^\\circ$, $q = 12\\text{ kPa}$.\nFormula: $K_a = \\frac{1-\\sin\\phi}{1+\\sin\\phi}$, $P_a = \\frac{1}{2}K_a\\gamma H^2 + K_a q H$.\nSubstitution: $K_a = 1/3$; $P_a = \\frac{1}{2}(1/3)(18)(5)^2 + (1/3)(12)(5) = 75 + 20$.\nAnswer: $P_a = 95.0\\text{ kN/m}$.\n$75.0\\text{ kN/m}$ leaves out the surcharge; $85.0\\text{ kN/m}$ treats the surcharge pressure as triangular; $143\\text{ kN/m}$ uses the at-rest coefficient $1-\\sin\\phi = 0.5$.",
+    "difficulty": "medium",
+    "topic": "Lateral earth pressure",
+    "reference": "Rankine active earth pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-010",
+    "question": "An inorganic soil has $60\\%$ passing the No. 200 sieve, a liquid limit of $58$ and a plasticity index of $35$. Its point on the plasticity chart is above the A-line, $PI = 0.73(LL - 20)$. What is its group symbol in the Unified Soil Classification System?",
+    "options": [
+      "CH (fat clay)",
+      "MH (elastic silt)",
+      "CL (lean clay)",
+      "SC (clayey sand)"
+    ],
+    "answer": 0,
+    "explanation": "Answer: CH. With $50\\%$ or more passing No. 200 the soil is fine-grained; $LL \\ge 50$ means high plasticity; and $PI = 35$ is above the A-line value of $0.73(58-20) = 27.7$, so it is a clay.\nMH would apply to a point below the A-line; CL is for a liquid limit below 50; SC needs more than half the soil retained on the No. 200 sieve.",
+    "difficulty": "easy",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (Unified Soil Classification System)",
+    "category": "theory",
+    "math": true
+  }
+]
