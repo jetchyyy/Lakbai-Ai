@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { buildStudyPlan } from './studyPlan';
-import type { OdySnapshot } from './odyChat';
+import {
+  buildSelfPlan,
+  buildStudyPlan,
+  rescheduleMissed,
+  summarizeSelfPlan,
+  type SelfPlanInput,
+} from './studyPlan';
+import type { OdySnapshot, StudyPlan } from './odyChat';
 
 const sampleSnapshot: OdySnapshot = {
   track: 'cpa',
@@ -106,5 +112,317 @@ describe('buildStudyPlan', () => {
     const plan = buildStudyPlan(sampleSnapshot, '2026-06-01', 3, ['TAX']);
     expect(plan.days[0].tasks[0].subject).toBe('TAX');
     expect(plan.days[2].tasks.some((t) => t.kind === 'mock' && t.subject === 'TAX')).toBe(true);
+  });
+});
+
+function makeTopics(count: number): SelfPlanInput['topics'] {
+  const subjects = ['FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS'] as const;
+  return Array.from({ length: count }, (_, i) => ({
+    subject: subjects[i % subjects.length],
+    topic: `Topic ${i + 1}`,
+  }));
+}
+
+function testKeyOf(plan: StudyPlan, date: string, i: number): string {
+  const day = plan.days.find((d) => d.date === date);
+  const task = day?.tasks[i];
+  return task?.id ? `${plan.createdAt}|id:${task.id}` : `${plan.createdAt}|${date}|${i}`;
+}
+
+describe('summarizeSelfPlan & buildSelfPlan', () => {
+  it('handles Dec 24 2026 -> Jan 17 2027 with 84 topics (24 days: 21 topic, 3 review)', () => {
+    const input: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2027-01-17',
+      topics: makeTopics(84),
+      createdAt: '2026-12-23T10:00:00.000Z',
+    };
+
+    const summary = summarizeSelfPlan(input, '2026-12-23');
+    expect(summary).toEqual({
+      studyDays: 24,
+      topicDays: 21,
+      reviewDays: 3,
+      topics: 84,
+      maxPerDay: 4,
+      minPerDay: 4,
+      finishDate: '2027-01-13',
+      reviewStart: '2027-01-14',
+      warning: null,
+      error: null,
+    });
+
+    const plan = buildSelfPlan(input, '2026-12-23');
+    expect(plan).not.toBeNull();
+    expect(plan!.version).toBe(2);
+    expect(plan!.source).toBe('self');
+    expect(plan!.startDate).toBe('2026-12-24');
+    expect(plan!.examDate).toBe('2027-01-17');
+    expect(plan!.examMonth).toBe('2027-01');
+    expect(plan!.track).toBe('cpa');
+    expect(plan!.createdAt).toBe('2026-12-23T10:00:00.000Z');
+    expect(plan!.focus).toBe('84 topics over 21 days, then 3 review days.');
+    expect(plan!.days).toHaveLength(24);
+    expect(plan!.days[0].date).toBe('2026-12-24');
+    expect(plan!.days[23].date).toBe('2027-01-16');
+
+    for (let i = 0; i < 21; i++) {
+      const day = plan!.days[i];
+      const topicTasks = day.tasks.filter((t) => t.kind === 'topic');
+      const flashcardTasks = day.tasks.filter((t) => t.kind === 'flashcards');
+      expect(topicTasks).toHaveLength(4);
+      expect(flashcardTasks).toHaveLength(1);
+      expect(flashcardTasks[0]).toEqual({
+        kind: 'flashcards',
+        subject: topicTasks[0].subject,
+        count: 15,
+      });
+      for (const t of topicTasks) {
+        expect(t.count).toBe(10);
+        expect(t.id).toMatch(/^t-/);
+      }
+    }
+
+    // Review days: first 2 have mistakes + mock, very last day has mistakes only
+    expect(plan!.days[21].tasks).toEqual([{ kind: 'mistakes' }, { kind: 'mock' }]);
+    expect(plan!.days[22].tasks).toEqual([{ kind: 'mistakes' }, { kind: 'mock' }]);
+    expect(plan!.days[23].tasks).toEqual([{ kind: 'mistakes' }]);
+  });
+
+  it('distributes remainder evenly with larger days first (40 topics / 38 topic days)', () => {
+    const input: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2027-02-03', // 41 days -> 38 topic days, 3 review days
+      topics: makeTopics(40),
+    };
+    const summary = summarizeSelfPlan(input, '2026-12-24');
+    expect(summary.topicDays).toBe(38);
+    expect(summary.maxPerDay).toBe(2);
+    expect(summary.minPerDay).toBe(1);
+
+    const plan = buildSelfPlan(input, '2026-12-24')!;
+    const topicCounts = plan.days.slice(0, 38).map((d) => d.tasks.filter((t) => t.kind === 'topic').length);
+    expect(topicCounts.slice(0, 2)).toEqual([2, 2]);
+    expect(topicCounts.slice(2).every((c) => c === 1)).toBe(true);
+  });
+
+  it('turns extra days into spaced review (3 and 7 days earlier) or daily, capped at 4 tasks', () => {
+    const input: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2027-01-05', // 12 days -> 3 review, 9 topic days
+      topics: makeTopics(4),
+      reviewDays: 3,
+    };
+    const summary = summarizeSelfPlan(input, '2026-12-24');
+    expect(summary.topicDays).toBe(9);
+    expect(summary.finishDate).toBe('2026-12-27');
+
+    const plan = buildSelfPlan(input, '2026-12-24')!;
+    // Day 0..3 (Dec 24..27) have 1 topic + flashcards
+    expect(plan.days[0].tasks[0].id).toBe('t-FAR-0');
+    // Day 4 (Dec 28): -3d is Dec 25 (Topic 2, id t-AFAR-1)
+    expect(plan.days[4].tasks).toEqual([
+      { id: 'r-2026-12-28-t-AFAR-1', kind: 'topic', subject: 'AFAR', topic: 'Topic 2', count: 5 },
+    ]);
+    // Day 7 (Dec 31): -3d is Dec 28 (none), -7d is Dec 24 (Topic 1)
+    expect(plan.days[7].tasks).toEqual([
+      { id: 'r-2026-12-31-t-FAR-0', kind: 'topic', subject: 'FAR', topic: 'Topic 1', count: 5 },
+    ]);
+    // Extra day with no -3d or -7d match gets daily
+    const emptyReviewInput: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2026-12-27', // 3 days -> 0 review, 3 topic days
+      topics: makeTopics(1),
+    };
+    const shortPlan = buildSelfPlan(emptyReviewInput, '2026-12-24')!;
+    expect(shortPlan.days[1].tasks).toEqual([{ kind: 'daily' }]);
+    expect(shortPlan.days[2].tasks).toEqual([{ kind: 'daily' }]);
+
+    // Cap at 4 tasks on extra spaced-review days when >4 candidates exist
+    const cappedInput: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2027-01-01', // 8 days -> 2 review, 6 topic days
+      topics: makeTopics(5), // day 0..4 each get 1? No, 5 topics over 6 days -> day 0..4 get 1, day 5 gets 1 review
+      reviewDays: 2,
+    };
+    const cappedPlan = buildSelfPlan(cappedInput, '2026-12-24')!;
+    for (const d of cappedPlan.days) {
+      expect(d.tasks.length).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('warns when maxPerDay > 6 without blocking plan creation', () => {
+    const input: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2026-12-26', // 2 days, 0 review
+      topics: makeTopics(15), // 8 on day 1, 7 on day 2
+    };
+    const summary = summarizeSelfPlan(input, '2026-12-24');
+    expect(summary.error).toBeNull();
+    expect(summary.maxPerDay).toBe(8);
+    expect(summary.warning).toBe("That's 8 topics a day. Pick fewer topics or start earlier.");
+
+    const plan = buildSelfPlan(input, '2026-12-24');
+    expect(plan).not.toBeNull();
+    expect(plan!.days[0].tasks.filter((t) => t.kind === 'topic')).toHaveLength(8);
+  });
+
+  it('excludes restDays and omits them from plan.days', () => {
+    // 2026-12-24 is Thu, 25 Fri, 26 Sat, 27 Sun, 28 Mon, 29 Tue, 30 Wed, 31 Thu
+    const input: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2027-01-01', // 8 calendar days, 1 Sunday (Dec 27) -> 7 study days
+      topics: makeTopics(6),
+      restDays: [0], // Sunday
+      reviewDays: 1,
+    };
+    const summary = summarizeSelfPlan(input, '2026-12-24');
+    expect(summary.studyDays).toBe(7);
+    expect(summary.reviewDays).toBe(1);
+    expect(summary.topicDays).toBe(6);
+
+    const plan = buildSelfPlan(input, '2026-12-24')!;
+    expect(plan.days.map((d) => d.date)).not.toContain('2026-12-27');
+    expect(plan.days).toHaveLength(7);
+    expect(plan.days[6].tasks).toEqual([{ kind: 'mistakes' }, { kind: 'mock' }]);
+  });
+
+  it('supports a 1-day plan by shrinking reviewDays to 0', () => {
+    const input: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2026-12-25',
+      topics: makeTopics(2),
+      reviewDays: 3,
+    };
+    const summary = summarizeSelfPlan(input, '2026-12-24');
+    expect(summary.error).toBeNull();
+    expect(summary.studyDays).toBe(1);
+    expect(summary.topicDays).toBe(1);
+    expect(summary.reviewDays).toBe(0);
+    expect(summary.reviewStart).toBeNull();
+
+    const plan = buildSelfPlan(input, '2026-12-24')!;
+    expect(plan.days).toHaveLength(1);
+    expect(plan.focus).toBe('2 topics over 1 day.');
+  });
+
+  it('returns clear English errors for invalid inputs and null from buildSelfPlan', () => {
+    const base: SelfPlanInput = {
+      track: 'cpa',
+      startDate: '2026-12-24',
+      examDate: '2026-12-30',
+      topics: makeTopics(3),
+    };
+
+    const sameDay = summarizeSelfPlan({ ...base, examDate: '2026-12-24' }, '2026-12-24');
+    expect(sameDay.error).toBeTruthy();
+    expect(buildSelfPlan({ ...base, examDate: '2026-12-24' }, '2026-12-24')).toBeNull();
+
+    const beforeToday = summarizeSelfPlan(base, '2026-12-25');
+    expect(beforeToday.error).toBeTruthy();
+    expect(buildSelfPlan(base, '2026-12-25')).toBeNull();
+
+    const noTopics = summarizeSelfPlan({ ...base, topics: [] }, '2026-12-24');
+    expect(noTopics.error).toBeTruthy();
+    expect(buildSelfPlan({ ...base, topics: [] }, '2026-12-24')).toBeNull();
+
+    const allRest = summarizeSelfPlan(
+      { ...base, examDate: '2026-12-25', restDays: [4] }, // 2026-12-24 is Thursday (4)
+      '2026-12-24',
+    );
+    expect(allRest.error).toBeTruthy();
+    expect(buildSelfPlan({ ...base, examDate: '2026-12-25', restDays: [4] }, '2026-12-24')).toBeNull();
+  });
+
+  it('orders topics subject-by-subject by default and round-robin when interleave is true', () => {
+    const topics: SelfPlanInput['topics'] = [
+      { subject: 'FAR', topic: 'F1' },
+      { subject: 'FAR', topic: 'F2' },
+      { subject: 'TAX', topic: 'T1' },
+      { subject: 'TAX', topic: 'T2' },
+      { subject: 'AUD', topic: 'A1' },
+    ];
+    const seqPlan = buildSelfPlan(
+      { track: 'cpa', startDate: '2026-12-24', examDate: '2026-12-29', topics, reviewDays: 0 },
+      '2026-12-24',
+    )!;
+    expect(seqPlan.days.map((d) => d.tasks[0].topic)).toEqual(['F1', 'F2', 'T1', 'T2', 'A1']);
+
+    const interleavedPlan = buildSelfPlan(
+      {
+        track: 'cpa',
+        startDate: '2026-12-24',
+        examDate: '2026-12-29',
+        topics,
+        reviewDays: 0,
+        interleave: true,
+      },
+      '2026-12-24',
+    )!;
+    expect(interleavedPlan.days.map((d) => d.tasks[0].topic)).toEqual(['F1', 'T1', 'A1', 'F2', 'T2']);
+  });
+});
+
+describe('rescheduleMissed', () => {
+  it('moves unfinished past topics onto remaining topic days, keeps ids, and preserves done ticks', () => {
+    const plan = buildSelfPlan(
+      {
+        track: 'cpa',
+        startDate: '2026-12-24',
+        examDate: '2026-12-29', // 5 days: 4 topic days (Dec 24..27), 1 review day (Dec 28)
+        topics: makeTopics(4),
+        reviewDays: 1,
+        createdAt: '2026-12-23T00:00:00.000Z',
+      },
+      '2026-12-24',
+    )!;
+
+    // Today is Dec 26. Dec 24 was done, Dec 25 was missed.
+    const doneKeys = new Set<string>([testKeyOf(plan, '2026-12-24', 0)]);
+    const rescheduled = rescheduleMissed(plan, doneKeys, '2026-12-26', testKeyOf);
+
+    // Dec 24 keeps its done topic; Dec 25 has its unfinished topic removed
+    expect(rescheduled.days[0].tasks.filter((t) => t.kind === 'topic')).toHaveLength(1);
+    expect(rescheduled.days[1].tasks.filter((t) => t.kind === 'topic')).toHaveLength(0);
+
+    // Remaining topic days (Dec 26, Dec 27) receive 3 unfinished topics (2 + 1), review day (Dec 28) untouched
+    const dec26Topics = rescheduled.days[2].tasks.filter((t) => t.kind === 'topic');
+    const dec27Topics = rescheduled.days[3].tasks.filter((t) => t.kind === 'topic');
+    expect(dec26Topics).toHaveLength(2);
+    expect(dec27Topics).toHaveLength(1);
+    expect(rescheduled.days[4].tasks).toEqual([{ kind: 'mistakes' }, { kind: 'mock' }]);
+
+    // No lost or duplicated topics, and original ids preserved
+    const allTopicIds = rescheduled.days.flatMap((d) =>
+      d.tasks.filter((t) => t.kind === 'topic').map((t) => t.id),
+    );
+    expect(allTopicIds).toEqual(['t-FAR-0', 't-AFAR-1', 't-AUD-2', 't-TAX-3']);
+  });
+
+  it('falls back to review days when no topic days remain', () => {
+    const plan = buildSelfPlan(
+      {
+        track: 'cpa',
+        startDate: '2026-12-24',
+        examDate: '2026-12-28', // 4 days: 3 topic days (24,25,26), 1 review day (27)
+        topics: makeTopics(3),
+        reviewDays: 1,
+        createdAt: '2026-12-23T00:00:00.000Z',
+      },
+      '2026-12-24',
+    )!;
+
+    // Today is Dec 27 (only review day remains); none done
+    const rescheduled = rescheduleMissed(plan, new Set(), '2026-12-27', testKeyOf);
+    const reviewTopics = rescheduled.days[3].tasks.filter((t) => t.kind === 'topic');
+    expect(reviewTopics.map((t) => t.id)).toEqual(['t-FAR-0', 't-AFAR-1', 't-AUD-2']);
   });
 });

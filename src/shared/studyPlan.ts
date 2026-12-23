@@ -163,3 +163,310 @@ export function buildStudyPlan(
     days: studyDays,
   };
 }
+
+// ---------------------------------------------------------------------------
+// Self-built study plan (v2)
+// ---------------------------------------------------------------------------
+
+export interface SelfPlanInput {
+  track: TrackId;
+  startDate: string;
+  examDate: string;
+  topics: { subject: SubjectCode; topic: string }[];
+  restDays?: number[];
+  reviewDays?: number;
+  questionsPerTopic?: number;
+  interleave?: boolean;
+  createdAt?: string;
+}
+
+export interface SelfPlanSummary {
+  studyDays: number;
+  topicDays: number;
+  reviewDays: number;
+  topics: number;
+  maxPerDay: number;
+  minPerDay: number;
+  finishDate: string | null;
+  reviewStart: string | null;
+  warning: string | null;
+  error: string | null;
+}
+
+const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidYmd(ymd: string): boolean {
+  if (!YMD_RE.test(ymd)) return false;
+  const [y, m, d] = ymd.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+function utcWeekday(ymd: string): number {
+  const [y, m, d] = ymd.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+}
+
+function spreadCounts(totalItems: number, buckets: number): number[] {
+  if (buckets <= 0) return [];
+  const base = Math.floor(totalItems / buckets);
+  const rem = totalItems % buckets;
+  return Array.from({ length: buckets }, (_, i) => base + (i < rem ? 1 : 0));
+}
+
+function orderTopics(
+  topics: readonly { subject: SubjectCode; topic: string }[],
+  interleave: boolean,
+): { subject: SubjectCode; topic: string }[] {
+  if (!interleave) return [...topics];
+  const bySubject = new Map<SubjectCode, { subject: SubjectCode; topic: string }[]>();
+  for (const item of topics) {
+    const list = bySubject.get(item.subject);
+    if (list) list.push(item);
+    else bySubject.set(item.subject, [item]);
+  }
+  const queues = [...bySubject.values()];
+  const result: { subject: SubjectCode; topic: string }[] = [];
+  let idx = 0;
+  while (result.length < topics.length) {
+    for (const q of queues) {
+      if (idx < q.length) result.push(q[idx]);
+    }
+    idx += 1;
+  }
+  return result;
+}
+
+interface ComputedSelfPlanLayout {
+  summary: SelfPlanSummary;
+  topicDates: string[];
+  reviewDates: string[];
+  counts: number[];
+}
+
+function computeSelfPlanLayout(input: SelfPlanInput, today: string): ComputedSelfPlanLayout {
+  const topicCount = input.topics.length;
+  const emptySummary = (error: string): ComputedSelfPlanLayout => ({
+    summary: {
+      studyDays: 0,
+      topicDays: 0,
+      reviewDays: 0,
+      topics: topicCount,
+      maxPerDay: 0,
+      minPerDay: 0,
+      finishDate: null,
+      reviewStart: null,
+      warning: null,
+      error,
+    },
+    topicDates: [],
+    reviewDates: [],
+    counts: [],
+  });
+
+  if (!isValidYmd(input.startDate) || !isValidYmd(input.examDate) || input.examDate <= input.startDate) {
+    return emptySummary('Exam date must be after start date.');
+  }
+  if (input.startDate < today) {
+    return emptySummary('Start date cannot be before today.');
+  }
+  if (topicCount === 0) {
+    return emptySummary('Pick at least one topic.');
+  }
+
+  const restSet = new Set(input.restDays ?? []);
+  const studyDates: string[] = [];
+  for (let d = input.startDate; d < input.examDate; d = addDaysUtc(d, 1)) {
+    if (!restSet.has(utcWeekday(d))) {
+      studyDates.push(d);
+    }
+  }
+
+  const totalDays = studyDates.length;
+  if (totalDays === 0) {
+    return emptySummary('No study days available before the exam.');
+  }
+
+  const requestedReview = Math.max(0, Math.min(7, Math.floor(input.reviewDays ?? 3)));
+  const effectiveReviewDays = Math.min(requestedReview, Math.floor(totalDays / 4));
+  const topicDays = totalDays - effectiveReviewDays;
+
+  if (topicDays <= 0) {
+    return emptySummary('No study days available for topics.');
+  }
+
+  const topicDates = studyDates.slice(0, topicDays);
+  const reviewDates = studyDates.slice(topicDays);
+  const counts = spreadCounts(topicCount, topicDays);
+  const maxPerDay = Math.max(...counts);
+  const minPerDay = Math.min(...counts);
+  const finishDate = topicDates[Math.min(topicCount, topicDays) - 1] ?? null;
+  const reviewStart = reviewDates[0] ?? null;
+  const warning =
+    maxPerDay > 6
+      ? `That's ${maxPerDay} topics a day. Pick fewer topics or start earlier.`
+      : null;
+
+  return {
+    summary: {
+      studyDays: totalDays,
+      topicDays,
+      reviewDays: effectiveReviewDays,
+      topics: topicCount,
+      maxPerDay,
+      minPerDay,
+      finishDate,
+      reviewStart,
+      warning,
+      error: null,
+    },
+    topicDates,
+    reviewDates,
+    counts,
+  };
+}
+
+/**
+ * Computes validation, day counts, and pacing summary for a self-built study plan.
+ */
+export function summarizeSelfPlan(input: SelfPlanInput, today: string): SelfPlanSummary {
+  return computeSelfPlanLayout(input, today).summary;
+}
+
+/**
+ * Builds a v2 self-directed study plan, or returns null when validation fails.
+ */
+export function buildSelfPlan(input: SelfPlanInput, today: string): StudyPlan | null {
+  const { summary, topicDates, reviewDates, counts } = computeSelfPlanLayout(input, today);
+  if (summary.error) return null;
+
+  const questionsPerTopic = Math.max(1, Math.floor(input.questionsPerTopic ?? 10));
+  const ordered = orderTopics(input.topics, input.interleave ?? false);
+  const days: StudyDay[] = [];
+  const placedByDate = new Map<string, StudyTask[]>();
+  let cursor = 0;
+
+  for (let i = 0; i < topicDates.length; i++) {
+    const date = topicDates[i];
+    const n = counts[i];
+
+    if (n > 0) {
+      const slice = ordered.slice(cursor, cursor + n);
+      const tasks: StudyTask[] = slice.map((item, offset) => ({
+        id: `t-${item.subject}-${cursor + offset}`,
+        kind: 'topic',
+        subject: item.subject,
+        topic: item.topic,
+        count: questionsPerTopic,
+      }));
+      placedByDate.set(date, tasks);
+      cursor += n;
+      days.push({
+        date,
+        tasks: [...tasks, { kind: 'flashcards', subject: slice[0].subject, count: 15 }],
+      });
+    } else {
+      const candidates = [
+        ...(placedByDate.get(addDaysUtc(date, -3)) ?? []),
+        ...(placedByDate.get(addDaysUtc(date, -7)) ?? []),
+      ];
+      const tasks: StudyTask[] = [];
+      for (const t of candidates) {
+        if (tasks.length >= 4) break;
+        tasks.push({
+          id: `r-${date}-${t.id ?? tasks.length}`,
+          kind: 'topic',
+          subject: t.subject,
+          topic: t.topic,
+          count: 5,
+        });
+      }
+      if (tasks.length === 0) {
+        tasks.push({ kind: 'daily' });
+      }
+      days.push({ date, tasks });
+    }
+  }
+
+  for (let i = 0; i < reviewDates.length; i++) {
+    const isLightLastDay = reviewDates.length >= 2 && i === reviewDates.length - 1;
+    days.push({
+      date: reviewDates[i],
+      tasks: isLightLastDay ? [{ kind: 'mistakes' }] : [{ kind: 'mistakes' }, { kind: 'mock' }],
+    });
+  }
+
+  const topicWord = ordered.length === 1 ? 'topic' : 'topics';
+  const dayWord = summary.topicDays === 1 ? 'day' : 'days';
+  const reviewPart =
+    summary.reviewDays > 0
+      ? `, then ${summary.reviewDays} ${summary.reviewDays === 1 ? 'review day' : 'review days'}`
+      : '';
+
+  return {
+    version: 2,
+    source: 'self',
+    startDate: input.startDate,
+    examDate: input.examDate,
+    examMonth: input.examDate.slice(0, 7),
+    track: input.track,
+    createdAt: input.createdAt ?? new Date().toISOString(),
+    focus: `${ordered.length} ${topicWord} over ${summary.topicDays} ${dayWord}${reviewPart}.`,
+    days,
+  };
+}
+
+function isReviewOnlyDay(day: StudyDay): boolean {
+  return day.tasks.length > 0 && day.tasks.every((t) => t.kind === 'mistakes' || t.kind === 'mock');
+}
+
+/**
+ * Collects unfinished 'topic' tasks from days before `today` and from `today` onward,
+ * removes them from past days, and spreads them evenly across remaining topic days
+ * (or review days if no topic days remain), preserving task ids.
+ */
+export function rescheduleMissed(
+  plan: StudyPlan,
+  doneKeys: Set<string>,
+  today: string,
+  keyOf: (plan: StudyPlan, date: string, i: number) => string,
+): StudyPlan {
+  const unfinished: StudyTask[] = [];
+  const nextDays: StudyDay[] = plan.days.map((day) => {
+    const kept: StudyTask[] = [];
+    for (let i = 0; i < day.tasks.length; i++) {
+      const task = day.tasks[i];
+      if (task.kind === 'topic' && !doneKeys.has(keyOf(plan, day.date, i))) {
+        unfinished.push(task);
+      } else {
+        kept.push(task);
+      }
+    }
+    return { date: day.date, tasks: kept };
+  });
+
+  if (unfinished.length === 0) {
+    return { ...plan, days: plan.days.map((d) => ({ ...d, tasks: [...d.tasks] })) };
+  }
+
+  const remaining = nextDays.filter((d) => d.date >= today);
+  const topicTargets = remaining.filter((d) => !isReviewOnlyDay(d));
+  const targets = topicTargets.length > 0 ? topicTargets : remaining;
+
+  if (targets.length === 0) {
+    return plan;
+  }
+
+  const counts = spreadCounts(unfinished.length, targets.length);
+  let cursor = 0;
+  for (let i = 0; i < targets.length; i++) {
+    const n = counts[i];
+    if (n > 0) {
+      const slice = unfinished.slice(cursor, cursor + n);
+      cursor += n;
+      targets[i].tasks = [...slice, ...targets[i].tasks];
+    }
+  }
+
+  return { ...plan, days: nextDays };
+}
