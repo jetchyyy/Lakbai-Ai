@@ -1,0 +1,77 @@
+# Keyed facts: b01-lpe-a (LPE mock board 1, slice a)
+
+- lpe-b01-001: Code of Ethics Art. X Sec. 3 — teacher cannot act as agent for commercial supplier of textbooks/school commodities
+- lpe-b01-002: Code of Ethics Art. VI Sec. 2-4 — submit valid charges against superiors under oath through proper channels, not anonymous posts
+- lpe-b01-003: RA 7836 Sec. 23 — chronic inebriety, habitual drug use, or gross negligence as grounds to revoke/suspend license
+- lpe-b01-004: Code of Ethics Art. VIII Sec. 8 — no grade/scholastic rating deductions as punishment for non-academic conduct
+- lpe-b01-005: Code of Ethics Art. VIII Sec. 7 — utmost discretion to avoid scandal, gossip, and favoritism in mutual attraction with an adult learner
+- lpe-b01-006: Code of Ethics Art. V — professional loyalty and refraining from disparaging colleagues before parents
+- lpe-b01-007: DO 42 s. 2017 (PPST) — Domain 6 is Community Linkages and Professional Engagement
+- lpe-b01-008: Code of Ethics Art. VIII Sec. 4 — decline favors or gifts from parents/learners offered for undeserved concessions
+- lpe-b01-009: Code of Ethics Art. II Sec. 5 — prohibition on using teaching position for partisan political promotion
+- lpe-b01-010: Code of Ethics Art. IX — hear parents' complaints with sympathy and explain grading records with candor and tact
+- lpe-b01-011: RA 9293 Sec. 2 — teachers inactive for 5+ years must take 12 units (6 pedagogy, 6 content) before returning
+- lpe-b01-012: RA 9293 Sec. 2 — LET examinees scoring within 5 points below passing (e.g., 72% vs 75%) qualify as para-teachers in shortage areas
+- lpe-b01-013: RA 10533 Sec. 8(a) — full-time STEM/shortage hires without LET must pass the LET within 5 years of hiring
+- lpe-b01-014: RA 9155 Sec. 6(D), Sec. 7 — School Head is both instructional leader and administrative manager at the school level
+- lpe-b01-015: RA 10157 — Kindergarten Education Act makes Kindergarten mandatory and compulsory for 5-year-olds
+- lpe-b01-016: RA 10912 — CPD credit units are required for renewal of the PRC Professional Identification Card
+- lpe-b01-017: RA 10968 — PQF Level 6 corresponds to a Baccalaureate / Bachelor's degree
+- lpe-b01-018: RA 11476 — GMRC and Values Education is a core learning area with its own dedicated time allotment
+- lpe-b01-019: 1987 Constitution Art. XIV Sec. 3(3) — optional religious instruction in public schools during class hours requires written parent consent and no added government cost
+- lpe-b01-020: RA 10533 Sec. 5 — spiral progression revisits foundational concepts across grade levels at increasing depth
+- lpe-b01-021: Essentialism (Bagley) — mastery of core academic knowledge and basic skills via teacher-directed instruction
+- lpe-b01-022: Social Reconstructionism (Counts/Freire) — learners investigate community issues and take civic action to reform society
+- lpe-b01-023: Self-fulfilling prophecy (Rosenthal & Jacobson) — lowered teacher expectations alter instruction and depress learner achievement
+- lpe-b01-024: Act No. 74 of 1901 — established centralized public school system and Philippine Normal School
+- lpe-b01-025: Commonwealth Act No. 586 (Education Act of 1940) — shortened elementary schooling to 6 years and introduced double-single sessions
+- lpe-b01-026: Existentialism — learner freedom, personal choice, and self-determined meaning and evaluation
+- lpe-b01-027: Conflict theory (Bowles & Gintis) — differential tracking reproduces social class inequalities
+- lpe-b01-028: Progressivism (Dewey) — learning by doing and collaborative problem-solving centered on learner experience
+- lpe-b01-029: Educational Decree of 1863 — mandated primary schools for boys and girls in every town plus a normal school for men
+- lpe-b01-030: Accommodations vs modifications — audio text and extended time without lowering grade-level standards are accommodations
+- lpe-b01-031: RA 11650 Sec. 3(g), 4(c) — Child Find System locates and evaluates out-of-school children with disabilities
+- lpe-b01-032: UDL (CAST) — providing varied formats (video, tactile models, graphic organizers) is multiple means of representation
+- lpe-b01-033: Banks' Multicultural Approaches — adding a cultural week without restructuring the curriculum is the Additive approach
+- lpe-b01-034: RA 11650 Sec. 12 — multidisciplinary team's written plan of annual goals and services is the Individualized Education Plan (IEP)
+- lpe-b01-035: DO 32 s. 2015 / DO 62 s. 2011 — IPEd Curriculum Framework guides contextualization with indigenous knowledge and elders
+- lpe-b01-036: Gender-fair education (RA 9710 / GAD) — challenge textbook gender stereotypes through discussion and diverse role models
+- lpe-b01-037: Dyscalculia — specific learning difficulty in number sense, estimation, and time despite intact reading/writing
+- lpe-b01-038: Least Restrictive Environment (LRE) — educating learners with disabilities alongside non-disabled peers to the maximum extent appropriate
+- lpe-b01-039: MATATAG Curriculum — decongests overcrowded competencies to focus on foundational literacy, numeracy, and socio-emotional skills
+- lpe-b01-040: Horizontal articulation — aligning content across different subjects at the same grade level simultaneously
+- lpe-b01-041: Curriculum sequence (Tyler / Ornstein & Hunkins) — each successive learning experience builds deeper upon the preceding one
+- lpe-b01-042: MATATAG agenda — "G" stands for Give support to teachers to teach better
+- lpe-b01-043: Localization (RA 10533 / DO 21 s. 2019) — relating curriculum content to local community materials and data
+- lpe-b01-044: Spiral progression in Science (RA 10533 Sec. 5) — teaching all four branches each year from Grades 7-10 at increasing depth
+- lpe-b01-045: Curriculum implementation (pilot testing) — trialing a draft module in sample schools before nationwide rollout
+- lpe-b01-046: DO 21 s. 2019 (SHS Tracks) — STEM strand aligns with Civil Engineering
+- lpe-b01-047: DO 21 s. 2019 — comprehensive Policy Guidelines on the K to 12 Basic Education Program
+- lpe-b01-048: Backward Design / UbD (Wiggins & McTighe) — Stage 2 determines acceptable evidence (performance tasks and rubrics)
+- lpe-b01-049: Hilda Taba's grassroots model — inductive approach starting with teachers diagnosing learner needs
+- lpe-b01-050: Glatthorn's types of curriculum — what learners actually internalize and apply is the learned curriculum
+- lpe-b01-051: Eisner's null curriculum — topics and perspectives omitted from school instruction
+- lpe-b01-052: DO 42 s. 2016 — newly hired teachers without prior professional teaching experience must prepare a DLP for at least 1 year before using a DLL
+- lpe-b01-053: ABCD objective model — "Given a blank map" specifies the Condition
+- lpe-b01-054: Broad fields curriculum design — fusing related subjects (History, Geography, Economics, Civics) into Social Studies
+- lpe-b01-055: Hidden curriculum (Jackson) — unwritten norms, values, and attitudes conveyed through school routines
+- lpe-b01-056: Gagné's Nine Events — using a surprising concrete hook at lesson start is Gaining attention
+- lpe-b01-057: Jigsaw (Aronson) — expert groups master segments and return to teach home groups
+- lpe-b01-058: Inductive discovery method — testing concrete cases to formulate a general theorem
+- lpe-b01-059: Ausubel's comparative advance organizer — bridging unfamiliar content to familiar concepts before reading
+- lpe-b01-060: Wait time (Rowe) — 3-5 second silent pause yields longer, more reasoned responses and wider participation
+- lpe-b01-061: Johnson & Johnson cooperative learning — preventing free-riding requires individual accountability
+- lpe-b01-062: Flipped classroom (Bergmann & Sams) — video instruction at home, guided problem-solving in class
+- lpe-b01-063: KWL Chart (Ogle) — Know, Want to know, Learned three-column inquiry tool
+- lpe-b01-064: Socratic questioning — probing misconceptions using targeted counter-examples
+- lpe-b01-065: Problem-Based Learning (Barrows) — investigating an ill-structured real-world scenario to propose solutions
+- lpe-b01-066: Think-Pair-Share (Lyman) — individual thinking, partner rehearsal, then whole-class sharing
+- lpe-b01-067: Kounin's overlapping — handling two classroom events simultaneously without interrupting instructional flow
+- lpe-b01-068: Kounin's flip-flop — terminating one activity, starting another, then jumping back to the first
+- lpe-b01-069: Dreikurs' logical consequence — cleaning up a mess one caused as a rational, non-punitive consequence
+- lpe-b01-070: Dreikurs' mistaken goal of assumed inadequacy — learner withdraws and claims helplessness, making teacher want to give up
+- lpe-b01-071: Ginott's congruent communication — addressing the situation rather than attacking the learner's character
+- lpe-b01-072: Canter's Assertive Discipline — clear rules, consistent hierarchy of consequences, calm broken-record response
+- lpe-b01-073: Harry Wong — modeling and rehearsing daily routines establishes classroom procedures
+- lpe-b01-074: Kounin's ripple effect — correcting a high-status student prompts nearby peers to self-correct
+- lpe-b01-075: DO 40 s. 2012 (Child Protection Policy) — convene Child Protection Committee to investigate and protect against bullying
