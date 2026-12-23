@@ -1,0 +1,77 @@
+# Facts keyed in board 2, LGE slice a
+
+- lge-b02-001: Shannon-Weaver: physical (channel) noise vs semantic noise.
+- lge-b02-002: Berlo SMCR: source and receiver share five factors (skills, attitudes, knowledge, social system, culture).
+- lge-b02-003: Transactional model: simultaneous sending and receiving; interactive model alternates roles.
+- lge-b02-004: Jakobson: phatic function maintains contact (small talk).
+- lge-b02-005: Grice: maxim of quantity (under-informative reply).
+- lge-b02-006: Joos: frozen style = fixed texts like pledges.
+- lge-b02-007: Kachru: Philippines is Outer Circle.
+- lge-b02-008: Brown & Levinson: negative politeness = hedging, apology, respect for freedom from imposition.
+- lge-b02-009: Hall: high-context vs low-context communication.
+- lge-b02-010: Hymes SPEAKING: Key = tone or manner.
+- lge-b02-011: Hall proxemics: personal distance is 1.5-4 ft.
+- lge-b02-012: Paragraph unity: all sentences support one controlling idea.
+- lge-b02-013: Summary: main ideas in own words; copied topic sentences are not a summary.
+- lge-b02-014: Fact vs opinion: judgment words signal opinion.
+- lge-b02-015: Multimodal text: gestural mode = body movement and facial expression.
+- lge-b02-016: Pattern of development: cause and effect.
+- lge-b02-017: Self-plagiarism: reusing own previous work without disclosure.
+- lge-b02-018: APA 7 ordering: single-author entries by year first, then multi-author entries.
+- lge-b02-019: Writing process: revising (content, organization) comes before editing and proofreading.
+- lge-b02-020: Straw man fallacy: misrepresenting an argument to attack it.
+- lge-b02-021: Toulmin model: warrant links grounds to claim.
+- lge-b02-022: Loaded language signals bias through connotation.
+- lge-b02-023: Gamit ng wika ni Halliday: interaksyonal = pagpapanatili ng ugnayan.
+- lge-b02-024: Halliday: instrumental = pagtugon sa pangangailangan.
+- lge-b02-025: Halliday: imahinatibo = malikhaing gamit ng wika.
+- lge-b02-026: Lingua franca: wikang tulay ng mga pangkat na magkaiba ang wika.
+- lge-b02-027: R.A. 7104 (1991) lumikha sa KWF.
+- lge-b02-028: SB 1987 Art. XIV Sek. 6: Filipino ang wikang pambansa, payayabungin sa umiiral na wika.
+- lge-b02-029: Antas ng wika: kolokyal = pinaikling salita sa araw-araw na usapan.
+- lge-b02-030: DO 74 s. 2009: MTB-MLE, unang wika sa Baitang 1-3.
+- lge-b02-031: "Nang" bilang pangatnig (noong) at pang-abay; "ng" para sa layon o paari.
+- lge-b02-032: Pang-angkop: -ng pagkatapos ng patinig, "na" pagkatapos ng katinig.
+- lge-b02-033: Halliday: personal = sariling damdamin at pagkakakilanlan.
+- lge-b02-034: Katitikan ng pulong: tala ng napag-usapan at napagpasyahan.
+- lge-b02-035: Panukalang proyekto: badyet = gastusin at pondo.
+- lge-b02-036: Akademikong sulatin: pormal, obhetibo, may ebidensiya.
+- lge-b02-037: Top-down: dating kaalaman/iskema ang gabay sa pag-unawa.
+- lge-b02-038: Pananaliksik: kaugnay na literatura at pag-aaral = naunang pag-aaral, puwang.
+- lge-b02-039: Tuwirang sipi: eksaktong salita, panipi, kredito.
+- lge-b02-040: Balita: baligtad na piramide = pinakamahalaga muna.
+- lge-b02-041: Paksang pangungusap: pangunahing kaisipan ng talata.
+- lge-b02-042: Konotasyon: haligi ng tahanan = pangunahing tagasuporta.
+- lge-b02-043: Liham pangangalakal: patunguhan = tatanggap.
+- lge-b02-044: Sintesis: pagsasama ng ideya mula sa maraming batis.
+- lge-b02-045: Primary (diary), secondary (scholarly book), tertiary (encyclopedia).
+- lge-b02-046: Ileto: Pasyon and Revolution (1979) reads the Revolution through folk texts.
+- lge-b02-047: Laguna Copperplate Inscription: dated 900 AD, debt cancellation, primary source.
+- lge-b02-048: Oral tradition (hudhud) is evidence to be corroborated.
+- lge-b02-049: Wineburg: contextualization = situating a source in its time and place.
+- lge-b02-050: La Solidaridad: founded 1889 in Barcelona; del Pilar succeeded López Jaena as editor.
+- lge-b02-051: Historiography: study of how history is written.
+- lge-b02-052: Memoirs are primary but retrospective; evaluate for hindsight bias.
+- lge-b02-053: Zhu Fan Zhi (c. 1225) mentions Ma-i; Spanish accounts are post-1521.
+- lge-b02-054: Constantino: people-centered critique of elite history and colonial mentality.
+- lge-b02-055: Legazpi founded Manila as capital in 1571 (June 24).
+- lge-b02-056: Polo y servicios: 40 days forced labor; falla exemption.
+- lge-b02-057: Dagohoy Rebellion (Bohol, 1744-1829): longest revolt.
+- lge-b02-058: GOMBURZA executed Feb 17, 1872; secularization.
+- lge-b02-059: Katipunan founded July 7, 1892 (Tondo); Liga Filipina July 3.
+- lge-b02-060: Aguinaldo captured at Palanan, March 23, 1901.
+- lge-b02-061: Laurel: president of the Second Republic (Oct 14, 1943).
+- lge-b02-062: Bell Trade Act 1946: free trade then tariffs, parity rights.
+- lge-b02-063: Tobacco monopoly: 1782-1881 under Basco.
+- lge-b02-064: Taft: first civil governor, July 4, 1901.
+- lge-b02-065: 1986 Con-Com president: Cecilia Muñoz-Palma; ratified Feb 2, 1987.
+- lge-b02-066: Rizal: born June 19, 1861, seventh of eleven children.
+- lge-b02-067: Rizal studied at the Universidad Central de Madrid (Medicine, Philosophy and Letters).
+- lge-b02-068: El Filibusterismo (Ghent, 1891): dedicated to Gomburza; Valentin Ventura funded.
+- lge-b02-069: Filipinas dentro de cien años: no reforms means eventual independence by force.
+- lge-b02-070: Letter to the Women of Malolos (1889): night school petition to Weyler.
+- lge-b02-071: El Fili: Isagani throws Simoun's explosive lamp into the river.
+- lge-b02-072: Dapitan: waterworks, school, medicine.
+- lge-b02-073: R.A. 1425 (1956): Rizal courses in all schools; unexpurgated Noli and Fili.
+- lge-b02-074: Blumentritt of Leitmeritz was Rizal's closest European friend.
+- lge-b02-075: Rizal left Dapitan in July 1896 to serve as volunteer doctor in Cuba (Blanco approved).
