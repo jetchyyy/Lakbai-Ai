@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check, MessageSquareHeart, Star } from 'lucide-react';
+import { Check, Heart, MessageSquareHeart } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { inputClass } from '../components/auth/styles';
@@ -78,11 +78,11 @@ const Feedback: React.FC = () => {
                     type="button"
                     role="radio"
                     aria-checked={rating === n}
-                    aria-label={`${n} star${n > 1 ? 's' : ''}`}
+                    aria-label={`${n} heart${n > 1 ? 's' : ''}`}
                     onClick={() => setRating(n === rating ? 0 : n)}
                     className="p-1.5 rounded-lg active:scale-90 transition"
                   >
-                    <Star className={cn('w-8 h-8 transition-colors', n <= rating ? 'fill-blue-500 text-blue-500' : 'text-slate-300 dark:text-slate-600')} />
+                    <Heart className={cn('w-8 h-8 transition-colors', n <= rating ? 'fill-blue-500 text-blue-500' : 'text-slate-300 dark:text-slate-600')} />
                   </button>
                 ))}
               </div>

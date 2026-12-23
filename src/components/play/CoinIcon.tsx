@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 
-/** A gold game coin: thick rim, embossed star and a shine, readable from 12px up. */
+/** A gold game coin: thick rim, embossed diamond and a shine, readable from 12px up. */
 export const CoinIcon: React.FC<{ className?: string }> = ({ className }) => {
   const id = useId();
   const face = `${id}-face`;
@@ -23,7 +23,7 @@ export const CoinIcon: React.FC<{ className?: string }> = ({ className }) => {
       <circle cx="12" cy="11.5" r="10.5" fill={`url(#${face})`} stroke="#B45309" strokeWidth="1" />
       <circle cx="12" cy="11.5" r="7.6" fill="none" stroke="#D97706" strokeWidth="1.1" opacity="0.75" />
       <path
-        d="M12 6.6l1.5 3.05 3.36.49-2.43 2.37.57 3.35L12 14.28l-3 1.58.57-3.35-2.43-2.37 3.36-.49z"
+        d="M12 7l3.6 4.5L12 16l-3.6-4.5z"
         fill="#FBBF24"
         stroke="#B45309"
         strokeWidth="0.9"

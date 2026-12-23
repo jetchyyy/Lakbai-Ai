@@ -9,7 +9,7 @@ import {
   FileText,
   Clock,
   Activity,
-  Star
+  Gauge
 } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Breadcrumb } from '../components/common/Breadcrumb';
@@ -218,7 +218,7 @@ export const Subjects: React.FC = () => {
               <div className="text-center">
                 <span className="block text-[10px] text-slate-400 font-bold uppercase">Subject Grade</span>
                 <span className="text-sm font-extrabold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1 mt-1">
-                  <Star className="w-4 h-4 text-amber-500" />
+                  <Gauge className="w-4 h-4 text-amber-500" />
                   {currentProg.avgScore > 0 ? `${currentProg.avgScore.toFixed(0)}%` : 'N/A'}
                 </span>
               </div>

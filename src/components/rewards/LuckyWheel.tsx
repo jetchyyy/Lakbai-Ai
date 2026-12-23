@@ -132,7 +132,7 @@ export const LuckyWheel: React.FC<Props> = ({ rotation, spinning, onSpin, canSpi
                   ) : (
                     <>
                       <circle cx={R} cy={R - 74} r={jackpot ? 9 : 7.5} fill={`url(#coin-${id})`} stroke="#92400E" strokeWidth="1" />
-                      <text x={R} y={R - 73} textAnchor="middle" dominantBaseline="central" fontSize={jackpot ? 9 : 8} fill="#92400E" fontWeight="900">★</text>
+                      <text x={R} y={R - 73} textAnchor="middle" dominantBaseline="central" fontSize={jackpot ? 9 : 8} fill="#92400E" fontWeight="900">◆</text>
                       <text
                         x={R}
                         y={R - 50}

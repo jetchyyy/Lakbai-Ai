@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, EyeOff, Star, Globe } from 'lucide-react';
+import { Check, EyeOff, Globe, Heart } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAdminAction, useAdminData } from './useAdmin';
 import { FEEDBACK_SHORT, isFeedbackTopic } from '../../shared/feedback';
@@ -29,9 +29,9 @@ const Item: React.FC<{ f: FeedbackItem; onChange: () => void }> = ({ f, onChange
     <li className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5">
       <div className="flex flex-wrap items-center gap-2 mb-3">
         {f.rating ? (
-          <span className="inline-flex" aria-label={`${f.rating} of 5 stars`}>
+          <span className="inline-flex" aria-label={`${f.rating} of 5 hearts`}>
             {[1, 2, 3, 4, 5].map((n) => (
-              <Star key={n} className={`w-4 h-4 ${n <= (f.rating ?? 0) ? 'fill-blue-500 text-blue-500' : 'text-slate-300 dark:text-slate-700'}`} />
+              <Heart key={n} className={`w-4 h-4 ${n <= (f.rating ?? 0) ? 'fill-blue-500 text-blue-500' : 'text-slate-300 dark:text-slate-700'}`} />
             ))}
           </span>
         ) : null}
