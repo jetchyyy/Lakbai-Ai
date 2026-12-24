@@ -79,3 +79,223 @@ def mtec_015():
     n,a,b,h,d,rate,cost=40,46,18,12,30,12,24000
     ans=cost/(n*(a-b)*h*d/1000*rate)
     return ans
+
+def mtec_016():
+    V,R=400,19.2
+    ans=sqrt(3)*V/R
+    return ans
+
+def mtec_017():
+    P0=12
+    ans=P0*2/3
+    return ans
+
+def mtec_018():
+    P0,V=9,400
+    R=V**2/(P0*1000)
+    ans=V**2/(2*R)/1000
+    return ans
+
+def mtec_019():
+    P0=6
+    ans=3*P0
+    return ans
+
+def mtec_020():
+    V,hp,eff,pf=230,3,0.80,0.82
+    ans=hp*746/(V*eff*pf)
+    return ans
+
+def mtec_021():
+    V,hp,eff,pf=400,15,0.88,0.85
+    ans=hp*746/(sqrt(3)*V*eff*pf)
+    return ans
+
+def mtec_022():
+    V,I,P0=400,52,30000
+    ans=P0/(sqrt(3)*V*I)
+    return ans
+
+def mtec_023():
+    P0,a,b=40,0.70,0.95
+    ans=P0*(tan(acos(a))-tan(acos(b)))
+    return ans
+
+def mtec_024():
+    V,R,X=230,12,16
+    ans=V/sqrt(R**2+X**2)
+    return ans
+
+def mtec_026():
+    Vs,Vc,Rc=48,24,480
+    I=Vc/Rc
+    ans=(Vs-Vc)*I
+    return ans
+
+def mtec_027():
+    Vs,Vl,Pl=24,6,0.5
+    I=Pl/Vl
+    ans=(Vs-Vl)/I
+    return ans
+
+def mtec_028():
+    V,E,r=14.4,12.0,0.16
+    v,i=solve([('V','a',0,V),('R','a','b',r),('V','b',0,E)])
+    ans=i[1]
+    return ans
+
+def mtec_029():
+    E,V,I=25.2,23.4,60
+    ans=(E-V)/I
+    return ans
+
+def mtec_030():
+    R1,R2,T1=1.20,1.44,25
+    ans=R2/R1*(234.5+T1)-234.5
+    return ans
+
+def mtec_031():
+    R,r=8.6,21.5
+    ans=R/r*1000
+    return ans
+
+def mtec_032():
+    Ia,Ib,Ic=20,20,0
+    import cmath
+    ans=abs(Ia+Ib*cmath.rect(1,-2*pi/3)+Ic*cmath.rect(1,2*pi/3))
+    return ans
+
+def mtec_033():
+    VL,R1,R2=400,20,60
+    v,i=solve([('V','a',0,VL),('R','a','b',R1),('R','b',0,R2)])
+    ans=VL-v['b']
+    return ans
+
+def mtec_034():
+    V,I,R2=120,6,30
+    ans=1/(I/V-1/R2)
+    return ans
+
+def mtec_035():
+    Ilim,now,P1,V=80,58,1500,230
+    ans=floor((Ilim-now)/(P1/V))
+    return ans
+
+def mtec_036():
+    V,a,b,I=48,13,29,2
+    ans=(V-a-b)/I
+    return ans
+
+def mtec_037():
+    V,I=400,45
+    S=sqrt(3)*V*I/1000
+    sizes=[15,25,37.5,50,75]
+    ans=min(s for s in sizes if s>=S)
+    return ans
+
+def mtec_038():
+    V,rw,RL=230,0.45,13
+    I=V/(RL+2*rw)
+    ans=I**2*2*rw
+    return ans
+
+def mtec_039():
+    a,b=230,400
+    ans=(a/b)**2*100
+    return ans
+
+def mtec_040():
+    K,n,t,V=600,15,50,230
+    P0=n/K/(t/3600)*1000
+    ans=P0/V
+    return ans
+
+def mtec_033():
+    VL,R1,R2=400,20,60
+    v,i=solve([('V','a',0,VL),('R','a','b',R1),('R','b',0,R2)])
+    ans=VL-v['b']
+    return ans
+
+def mtec_034():
+    V,I,R2=120,6,30
+    ans=1/(I/V-1/R2)
+    return ans
+
+def mtec_035():
+    Ilim,now,P1,V=80,58,1500,230
+    ans=floor((Ilim-now)/(P1/V))
+    return ans
+
+def mtec_036():
+    V,a,b,I=48,13,29,2
+    ans=(V-a-b)/I
+    return ans
+
+def mtec_037():
+    V,I=400,45
+    S=sqrt(3)*V*I/1000
+    sizes=[15,25,37.5,50,75]
+    ans=min(s for s in sizes if s>=S)
+    return ans
+
+def mtec_038():
+    V,rw,RL=230,0.45,13
+    I=V/(RL+2*rw)
+    ans=I**2*2*rw
+    return ans
+
+def mtec_039():
+    a,b=230,400
+    ans=(a/b)**2*100
+    return ans
+
+def mtec_040():
+    K,n,t,V=600,15,50,230
+    P0=n/K/(t/3600)*1000
+    ans=P0/V
+    return ans
+
+def mtec_033():
+    VL,R1,R2=400,20,60
+    v,i=solve([('V','a',0,VL),('R','a','b',R1),('R','b',0,R2)])
+    ans=VL-v['b']
+    return ans
+
+def mtec_034():
+    V,I,R2=120,6,30
+    ans=1/(I/V-1/R2)
+    return ans
+
+def mtec_035():
+    Ilim,now,P1,V=80,58,1500,230
+    ans=floor((Ilim-now)/(P1/V))
+    return ans
+
+def mtec_036():
+    V,a,b,I=48,13,29,2
+    ans=(V-a-b)/I
+    return ans
+
+def mtec_037():
+    V,I=400,45
+    S=sqrt(3)*V*I/1000
+    sizes=[15,25,37.5,50,75]
+    ans=min(s for s in sizes if s>=S)
+    return ans
+
+def mtec_038():
+    V,rw,RL=230,0.45,13
+    I=V/(RL+2*rw)
+    ans=I**2*2*rw
+    return ans
+
+def mtec_039():
+    a,b=230,400
+    ans=(a/b)**2*100
+    return ans
+
+def mtec_040():
+    K,n,t,V=600,15,50,230
+    P0=n/K/(t/3600)*1000
+    ans=P0/V
+    return ans

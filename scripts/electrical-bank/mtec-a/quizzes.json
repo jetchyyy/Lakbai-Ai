@@ -701,5 +701,725 @@
   "reference": "Circuit calculations: energy savings",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "mtec-016",
+  "question": "A balanced delta-connected oven has three $19.2\\,\\Omega$ elements on a $400\\text{ V}$, three-phase supply. What current flows in each line wire?",
+  "options": [
+   "$12.0\\text{ A}$",
+   "$20.8\\text{ A}$",
+   "$36.1\\text{ A}$",
+   "$62.5\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V_L = 400$ V, $R = 19.2\\,\\Omega$ per delta element\nFormula: $I_L = \\sqrt{3}\\,V_L/R$\nSubstitution: element current $= 400/19.2 = 20.83$ A; line $= 1.732(20.83)$\nAnswer: $36.1\\text{ A}$\n$20.8\\text{ A}$ is the current inside each element, not the line current. $12.0\\text{ A}$ treats the elements as wye connected. $62.5\\text{ A}$ multiplies the element current by three instead of by $\\sqrt{3}$.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Three-phase circuits: delta loads",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-017",
+  "question": "A three-phase delta heater with three equal elements is rated $12\\text{ kW}$ at $400\\text{ V}$. One element burns open while the three supply lines stay live. What power does the heater now give?",
+  "options": [
+   "$12.0\\text{ kW}$",
+   "$4.0\\text{ kW}$",
+   "$8.0\\text{ kW}$",
+   "$6.0\\text{ kW}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $12$ kW total, $4$ kW per element\nFormula: each remaining element still has full line voltage\nSubstitution: $12 - 4 = 8$\nAnswer: $8.0\\text{ kW}$\n$4.0\\text{ kW}$ counts only one of the two elements that still work. $6.0\\text{ kW}$ applies the result for a blown line fuse, not an open element. $12.0\\text{ kW}$ assumes the line voltage keeps all of the output up.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Three-phase circuits: open element",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-018",
+  "question": "A wye-connected heater with three equal elements and no neutral is rated $9\\text{ kW}$ at $400\\text{ V}$. One line fuse blows. What power does the heater draw on the two remaining lines?",
+  "options": [
+   "$4.5\\text{ kW}$",
+   "$3.0\\text{ kW}$",
+   "$6.0\\text{ kW}$",
+   "$9.0\\text{ kW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $9$ kW, $400$ V, no neutral\nFormula: with one line open, two elements are in series across $400$ V\nSubstitution: $R = 17.78\\,\\Omega$; $P = 400^2/35.56 = 4\\,500$ W\nAnswer: $4.5\\text{ kW}$\n$6.0\\text{ kW}$ assumes the two working elements still get their normal phase voltage. $3.0\\text{ kW}$ counts only one element as working. $9.0\\text{ kW}$ assumes a wye heater is not affected by losing a line.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Three-phase circuits: single phasing of a wye load",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-019",
+  "question": "Three heating elements draw $6\\text{ kW}$ total when connected in wye on a $400\\text{ V}$, three-phase supply. A helper reconnects the same elements in delta on the same supply. What total power will they now draw, taking resistance as unchanged?",
+  "options": [
+   "$10.4\\text{ kW}$",
+   "$2.0\\text{ kW}$",
+   "$18.0\\text{ kW}$",
+   "$12.0\\text{ kW}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: wye $6$ kW; delta puts $\\sqrt{3}$ times the voltage on each element\nFormula: $P \\propto V^2$\nSubstitution: $6(\\sqrt{3})^2 = 18$\nAnswer: $18.0\\text{ kW}$\n$10.4\\text{ kW}$ uses $\\sqrt{3}$, the voltage ratio, although power varies as voltage squared. $2.0\\text{ kW}$ applies the change from delta to wye. $12.0\\text{ kW}$ guesses a doubling without computing element voltage. The wiring and breaker sized for wye would be badly overloaded.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Three-phase circuits: wye and delta power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-020",
+  "question": "A single-phase $230\\text{ V}$ motor delivers $3\\text{ hp}$ with an efficiency of $80\\%$ and a power factor of $0.82$ lagging. What current does it draw?",
+  "options": [
+   "$12.2\\text{ A}$",
+   "$11.9\\text{ A}$",
+   "$8.6\\text{ A}$",
+   "$14.8\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $3$ hp, $230$ V, $\\eta = 0.80$, pf $0.82$ lagging\nFormula: $I = \\dfrac{746\\,\\text{hp}}{V \\eta\\,pf}$\nSubstitution: $2238/(230 \\times 0.80 \\times 0.82)$\nAnswer: $14.8\\text{ A}$\n$12.2\\text{ A}$ leaves out the power factor. $11.9\\text{ A}$ leaves out the efficiency. $8.6\\text{ A}$ uses the three-phase formula on a single-phase motor.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "AC circuits: motor current",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-021",
+  "question": "A $15\\text{ hp}$, $400\\text{ V}$, three-phase induction motor runs at full load with $88\\%$ efficiency and $0.85$ power factor lagging. What is its line current?",
+  "options": [
+   "$19.0\\text{ A}$",
+   "$12.5\\text{ A}$",
+   "$37.4\\text{ A}$",
+   "$21.6\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $15$ hp, $400$ V, $\\eta = 0.88$, pf $0.85$\nFormula: $I = \\dfrac{746\\,\\text{hp}}{\\sqrt{3}\\,V \\eta\\,pf}$\nSubstitution: $11\\,190/(1.732 \\times 400 \\times 0.88 \\times 0.85)$\nAnswer: $21.6\\text{ A}$\n$37.4\\text{ A}$ omits $\\sqrt{3}$. $12.5\\text{ A}$ divides by $3$ although $400$ V is the line voltage. $19.0\\text{ A}$ leaves out the efficiency.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "AC circuits: motor current",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-022",
+  "question": "A clamp meter shows $52\\text{ A}$ in each line of a balanced $400\\text{ V}$, three-phase load, and a kilowatt meter on the same feeder shows $30\\text{ kW}$. What is the power factor?",
+  "options": [
+   "$0.58$",
+   "$0.83$",
+   "$0.55$",
+   "$0.48$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $400$ V, $52$ A, $30$ kW\nFormula: pf $= \\dfrac{P}{\\sqrt{3}\\,V_L I_L}$\nSubstitution: $30\\,000/36\\,027$\nAnswer: $0.83$\n$0.48$ treats the line voltage as the phase voltage. $0.58$ only compares the two formulas and ignores the measured kilowatts. $0.55$ gives the reactive factor, the sine of the angle.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "AC circuits: power factor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-023",
+  "question": "A shop draws $40\\text{ kW}$ at $0.70$ power factor lagging. What capacitor bank rating, in kVAR, raises the power factor to $0.95$ lagging?",
+  "options": [
+   "$10.0\\text{ kVAR}$",
+   "$15.0\\text{ kVAR}$",
+   "$27.7\\text{ kVAR}$",
+   "$40.8\\text{ kVAR}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P = 40$ kW, pf from $0.70$ to $0.95$\nFormula: $Q_c = P(\\tan\\theta_1 - \\tan\\theta_2)$\nSubstitution: $40(1.0202 - 0.3287)$\nAnswer: $27.7\\text{ kVAR}$\n$40.8\\text{ kVAR}$ cancels all the reactive power, which gives unity power factor. $10.0\\text{ kVAR}$ subtracts the power factors and multiplies by the load. $15.0\\text{ kVAR}$ is the reduction in kVA, not the reactive power to be supplied.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "AC circuits: power factor correction",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-024",
+  "question": "A coil with $12\\,\\Omega$ resistance and $16\\,\\Omega$ inductive reactance is connected to $230\\text{ V}$, $60\\text{ Hz}$, as shown. What current does it take?",
+  "options": [
+   "$11.5\\text{ A}$",
+   "$19.2\\text{ A}$",
+   "$8.2\\text{ A}$",
+   "$14.4\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R = 12\\,\\Omega$, $X_L = 16\\,\\Omega$\nFormula: $I = V/\\sqrt{R^2 + X_L^2}$\nSubstitution: $Z = 20\\,\\Omega$; $230/20$\nAnswer: $11.5\\text{ A}$\n$8.2\\text{ A}$ adds resistance and reactance arithmetically. $19.2\\text{ A}$ ignores the reactance, as if the supply were DC. $14.4\\text{ A}$ ignores the resistance.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "AC circuits: impedance",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "12 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "16 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-025",
+  "question": "A contactor coil marked $230\\text{ V AC}$ is connected by mistake to $230\\text{ V DC}$. What is the most likely result?",
+  "options": [
+   "The coil stays cool, since direct current cannot pass through a winding",
+   "The coil pulls in weakly, since its inductive reactance rises on DC",
+   "The coil overheats, since only its winding resistance limits current",
+   "The coil draws its normal current, since the voltage rating is the same"
+  ],
+  "answer": 2,
+  "explanation": "On AC the current is limited mainly by inductive reactance. On DC the reactance is zero in steady state, leaving only the small resistance, so current is many times larger and the coil burns. A winding does pass DC. The reactance falls to zero rather than rising. The same voltage figure does not give the same current.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "AC circuits: inductive reactance",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mtec-026",
+  "question": "A $24\\text{ V}$ relay coil of $480\\,\\Omega$ must be operated from a $48\\text{ V}$ DC supply. What power must the series dropping resistor dissipate?",
+  "options": [
+   "$4.80\\text{ W}$",
+   "$0.60\\text{ W}$",
+   "$1.20\\text{ W}$",
+   "$2.40\\text{ W}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: coil $24$ V, $480\\,\\Omega$; supply $48$ V\nFormula: $P_R = (V_s - V_c) I$, with $I = V_c/R_c$\nSubstitution: $I = 0.05$ A; $P = 24(0.05)$\nAnswer: $1.20\\text{ W}$\n$2.40\\text{ W}$ is the total power taken from the supply. $4.80\\text{ W}$ puts the whole $48$ V on one resistance of $480\\,\\Omega$. $0.60\\text{ W}$ uses the total circuit resistance for the dropping resistor alone.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: series dropping resistor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-027",
+  "question": "A $6\\text{ V}$, $0.5\\text{ W}$ pilot lamp is to be run from a $24\\text{ V}$ DC control supply through a series resistor. What resistance is needed for the lamp to get its rated voltage?",
+  "options": [
+   "$72\\text{ Ω}$",
+   "$216\\text{ Ω}$",
+   "$288\\text{ Ω}$",
+   "$36\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: lamp $6$ V, $0.5$ W; supply $24$ V\nFormula: $R = (V_s - V_L)/I$\nSubstitution: $I = 0.5/6 = 0.0833$ A; $18/0.0833$\nAnswer: $216\\text{ Ω}$\n$288\\text{ Ω}$ forgets that the lamp itself takes $6$ V of the supply. $72\\text{ Ω}$ is the resistance of the lamp, not of the dropping resistor. $36\\text{ Ω}$ divides the voltage by the lamp's watts instead of its current.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: series dropping resistor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-028",
+  "question": "A battery charger set at $14.4\\text{ V}$ DC is connected to a battery whose internal emf is $12.0\\text{ V}$. The leads and battery resistance total $0.16\\,\\Omega$. Positive is connected to positive. What charging current flows?",
+  "options": [
+   "$15.0\\text{ A}$",
+   "$90.0\\text{ A}$",
+   "$165.0\\text{ A}$",
+   "$75.0\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $14.4$ V charger, $12.0$ V emf, $0.16\\,\\Omega$\nFormula: $I = (V - E)/r$\nSubstitution: $2.4/0.16$\nAnswer: $15.0\\text{ A}$\n$90.0\\text{ A}$ ignores the battery emf that opposes the charger. $165.0\\text{ A}$ adds the two voltages, which is what reversed polarity would do. $75.0\\text{ A}$ is the battery's short-circuit current, not the charging current.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: opposing sources",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "14.4 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "0.16 Ω"
+    },
+    {
+     "kind": "battery",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "12.0 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-029",
+  "question": "A standby battery reads $25.2\\text{ V}$ with no load. When it supplies $60\\text{ A}$ to a fire pump controller, its terminals drop to $23.4\\text{ V}$. What is its internal resistance?",
+  "options": [
+   "$0.077\\text{ Ω}$",
+   "$0.390\\text{ Ω}$",
+   "$0.420\\text{ Ω}$",
+   "$0.030\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $E = 25.2$ V, $V_t = 23.4$ V, $I = 60$ A\nFormula: $r = (E - V_t)/I$\nSubstitution: $1.8/60$\nAnswer: $0.030\\text{ Ω}$\n$0.390\\text{ Ω}$ is the resistance of the external load. $0.420\\text{ Ω}$ divides the whole emf by the load current. $0.077\\text{ Ω}$ divides the drop by the terminal voltage, which gives a ratio, not a resistance.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: internal resistance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-030",
+  "question": "A motor winding measures $1.20\\,\\Omega$ cold at $25^\\circ\\text{C}$. Right after a long run it measures $1.44\\,\\Omega$. Using $R_2/R_1 = (234.5 + T_2)/(234.5 + T_1)$ for copper, what is the winding temperature?",
+  "options": [
+   "$30.0\\text{ °C}$",
+   "$76.9\\text{ °C}$",
+   "$311.4\\text{ °C}$",
+   "$84.6\\text{ °C}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $R_1 = 1.20\\,\\Omega$ at $25^\\circ$C, $R_2 = 1.44\\,\\Omega$\nFormula: $T_2 = \\dfrac{R_2}{R_1}(234.5 + T_1) - 234.5$\nSubstitution: $1.2(259.5) - 234.5$\nAnswer: $76.9\\text{ °C}$\n$30.0\\text{ °C}$ scales the Celsius temperature directly with resistance. $311.4\\text{ °C}$ forgets to subtract $234.5$ at the end. $84.6\\text{ °C}$ uses the kelvin offset instead of the copper constant.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: resistance and temperature",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-031",
+  "question": "A coil of magnet wire measures $8.6\\,\\Omega$. The same kind of copper wire has a resistance of $21.5\\,\\Omega$ per kilometre. About how many metres of wire are on the coil?",
+  "options": [
+   "$185\\text{ m}$",
+   "$200\\text{ m}$",
+   "$250\\text{ m}$",
+   "$400\\text{ m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $8.6\\,\\Omega$, $21.5\\,\\Omega$/km\nFormula: $\\ell = R/r$\nSubstitution: $8.6/21.5 = 0.4$ km\nAnswer: $400\\text{ m}$\n$200\\text{ m}$ halves the length as though the coil had a go and a return conductor. $250\\text{ m}$ inverts the ratio of the two resistances. $185\\text{ m}$ multiplies the two resistances together.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: resistance and length",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-032",
+  "question": "A $400/230\\text{ V}$ four-wire system supplies resistive lamps on the three phases. Phase A takes $20\\text{ A}$, phase B takes $20\\text{ A}$ and phase C is switched off. What current flows in the neutral?",
+  "options": [
+   "$20.0\\text{ A}$",
+   "$10.0\\text{ A}$",
+   "$40.0\\text{ A}$",
+   "$34.6\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I_A = I_B = 20$ A, $I_C = 0$, currents $120^\\circ$ apart\nFormula: neutral is the phasor sum; two equal currents $120^\\circ$ apart add to one of the same size\nSubstitution: $|20 + 20\\angle{-120^\\circ}| = 20$\nAnswer: $20.0\\text{ A}$\n$40.0\\text{ A}$ adds the two currents as if they were in phase. $34.6\\text{ A}$ uses the line-to-line relation, which does not apply to a neutral. $10.0\\text{ A}$ takes only the in-phase part of one current.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Three-phase circuits: neutral current",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-033",
+  "question": "A $400/230\\text{ V}$ four-wire supply feeds two resistive heaters that are each on their own phase. The neutral is broken between the heaters and the source, so they end up in series across two lines, as shown. What voltage appears across the $20\\,\\Omega$ heater?",
+  "options": [
+   "$230\\text{ V}$",
+   "$100\\text{ V}$",
+   "$200\\text{ V}$",
+   "$300\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $400$ V across $20\\,\\Omega$ and $60\\,\\Omega$ in series\nFormula: $V_1 = V_L \\dfrac{R_1}{R_1 + R_2}$\nSubstitution: $400(20/80)$\nAnswer: $100\\text{ V}$\n$300\\text{ V}$ is the voltage across the $60\\,\\Omega$ heater, which is the one that gets overvoltage. $200\\text{ V}$ splits the line voltage equally although the resistances differ. $230\\text{ V}$ assumes the phase voltage is kept even with the neutral open.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Three-phase circuits: open neutral",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "400 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "20 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "60 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-034",
+  "question": "In the circuit shown, the ammeter in the source line reads $6\\text{ A}$. What is the resistance $R$?",
+  "options": [
+   "$12.0\\text{ Ω}$",
+   "$60.0\\text{ Ω}$",
+   "$20.0\\text{ Ω}$",
+   "$10.0\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $120$ V, $6$ A total, one branch $30\\,\\Omega$\nFormula: $I_R = I - V/30$; $R = V/I_R$\nSubstitution: $I_R = 6 - 4 = 2$ A; $120/2$\nAnswer: $60.0\\text{ Ω}$\n$20.0\\text{ Ω}$ is the combined resistance of the two branches, not $R$. $10.0\\text{ Ω}$ shares the resistance in direct proportion to current, instead of inversely. $12.0\\text{ Ω}$ adds the known branch current to the total instead of subtracting it.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: parallel circuits",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "120 V"
+    },
+    {
+     "kind": "ammeter",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "6 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "30 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "R = ?"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-035",
+  "question": "A feeder breaker is rated $100\\text{ A}$ and the shop wants the running current to stay within $80\\text{ A}$. A clamp meter shows $58\\text{ A}$ already on the $230\\text{ V}$ single-phase feeder. How many more $1\\,500\\text{ W}$, $230\\text{ V}$ resistive heaters may be added?",
+  "options": [
+   "$12$",
+   "$3$",
+   "$4$",
+   "$6$"
+  ],
+  "answer": 1,
+  "explanation": "Given: limit $80$ A, present $58$ A, each heater $1500/230$ A\nFormula: $n = (I_{limit} - I_{present})/I_{heater}$, rounded down\nSubstitution: $I_{heater} = 6.52$ A; $22/6.52 = 3.37$\nAnswer: $3$\n$6$ loads the feeder up to the full breaker rating. $4$ rounds up, which pushes the current past the limit. $12$ ignores the $58$ A already on the feeder.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: load on a feeder",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-036",
+  "question": "Around a single loop, a $48\\text{ V}$ DC source feeds three parts in series. A voltmeter shows $13\\text{ V}$ across the first and $29\\text{ V}$ across the second. The loop current is $2\\text{ A}$. What is the resistance of the third part?",
+  "options": [
+   "$3.0\\text{ Ω}$",
+   "$9.5\\text{ Ω}$",
+   "$24.0\\text{ Ω}$",
+   "$17.5\\text{ Ω}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $48$ V, drops $13$ V and $29$ V, $I = 2$ A\nFormula: $V_3 = V - V_1 - V_2$; $R_3 = V_3/I$\nSubstitution: $V_3 = 6$ V; $6/2$\nAnswer: $3.0\\text{ Ω}$\n$17.5\\text{ Ω}$ leaves out the drop across the second part. $24.0\\text{ Ω}$ is the resistance of the whole loop. $9.5\\text{ Ω}$ leaves out the drop across the first part.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: Kirchhoff's voltage law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-037",
+  "question": "A balanced three-phase load draws $45\\text{ A}$ per line at $400\\text{ V}$. What is the smallest standard transformer among $15$, $25$, $37.5$, $50$ and $75\\text{ kVA}$ that can carry it without overload?",
+  "options": [
+   "$75.0\\text{ kVA}$",
+   "$37.5\\text{ kVA}$",
+   "$50.0\\text{ kVA}$",
+   "$25.0\\text{ kVA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $400$ V, $45$ A, balanced\nFormula: $S = \\sqrt{3}\\,V_L I_L$\nSubstitution: $S = 31.18$ kVA, next size up\nAnswer: $37.5\\text{ kVA}$\n$25.0\\text{ kVA}$ leaves $\\sqrt{3}$ out of the load kVA. $75.0\\text{ kVA}$ uses $3VI$ with the line voltage, which overstates the load. $50.0\\text{ kVA}$ adds a $25\\%$ allowance that the question did not ask for.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Three-phase circuits: apparent power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-038",
+  "question": "A $230\\text{ V}$ extension cord has two copper wires with $0.45\\,\\Omega$ each. A purely resistive heater of $13\\,\\Omega$ is plugged into its far end. What power is lost as heat in the cord?",
+  "options": [
+   "$246\\text{ W}$",
+   "$3{,}559\\text{ W}$",
+   "$123\\text{ W}$",
+   "$282\\text{ W}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $0.45\\,\\Omega$ per wire, load $13\\,\\Omega$\nFormula: $I = V/(R_L + 2r)$; $P = I^2(2r)$\nSubstitution: $I = 230/13.9 = 16.55$ A; $(16.55)^2(0.9)$\nAnswer: $246\\text{ W}$\n$123\\text{ W}$ counts the loss in only one of the two wires. $282\\text{ W}$ uses the current the heater would draw with no cord. $3{,}559\\text{ W}$ is the power delivered to the heater.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: line loss",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "0.45 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "13 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "label": "0.45 Ω"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-039",
+  "question": "The same kilowatts at the same power factor can be sent over the same three wires at $230\\text{ V}$ or at $400\\text{ V}$, three phase. Compared with $230\\text{ V}$, the copper loss at $400\\text{ V}$ is what percentage?",
+  "options": [
+   "$66.9\\%$",
+   "$57.5\\%$",
+   "$302.5\\%$",
+   "$33.1\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: same $P$ and pf, voltages $230$ and $400$ V\nFormula: $I \\propto 1/V$, loss $\\propto I^2$\nSubstitution: $(230/400)^2 = 0.3306$\nAnswer: $33.1\\%$\n$57.5\\%$ follows the current ratio without squaring it. $302.5\\%$ inverts the ratio, giving a larger loss at the higher voltage. $66.9\\%$ is the percentage saved, not the percentage that remains.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: line loss and voltage",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-040",
+  "question": "The disc of a watt-hour meter is marked $600$ revolutions per kWh. With only one appliance on, the disc makes $15$ turns in $50\\text{ s}$. What current does the appliance draw from $230\\text{ V}$ if its power factor is $1.0$?",
+  "options": [
+   "$4.7\\text{ A}$",
+   "$4.5\\text{ A}$",
+   "$7.8\\text{ A}$",
+   "$6.5\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $K = 600$ rev/kWh, $15$ rev in $50$ s\nFormula: $P = \\dfrac{n/K}{t\\ (\\text{h})}$; $I = P/V$\nSubstitution: $P = 0.025/0.013889 = 1.8$ kW; $1800/230$\nAnswer: $7.8\\text{ A}$\n$6.5\\text{ A}$ treats the 50 s count as if it covered a full minute. $4.7\\text{ A}$ leaves out the meter constant of $600$ revolutions per kWh and counts each turn as a watt-hour. $4.5\\text{ A}$ applies the three-phase factor to a single-phase appliance.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: power from a meter disc",
+  "category": "problem",
+  "math": true
  }
 ]
