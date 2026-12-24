@@ -32,3 +32,15 @@ def mpec_139():
 
 def mpec_157():
     return 0.5 * (80 / 40) ** 2
+
+
+def mpec_162():
+    return 1.0 * 13.8
+
+
+def mpec_188():
+    return 100_000 * 6
+
+
+def mpec_200():
+    return 60 + 60
