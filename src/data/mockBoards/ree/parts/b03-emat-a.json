@@ -103,15 +103,15 @@
   },
   {
     "id": "emat-b03-007",
-    "question": "Variation of parameters is applied to $y'' + y = \\tan x$ with $y_p = u_1\\cos x + u_2\\sin x$. Which is a correct expression for $u_2$?",
+    "question": "Which of these first-order equations is both linear in $y$ and separable?",
     "options": [
-      "$u_2 = \\cos x$",
-      "$u_2 = \\sin x$",
-      "$u_2 = -\\cos x$",
-      "$u_2 = \\ln|\\sec x|$"
+      "$y' = 2xy + 4$",
+      "$y' = 2x + 4y$",
+      "$y' = 2xy + 4x$",
+      "$y' = 2xy^2 + 4x$"
     ],
     "answer": 2,
-    "explanation": "The Wronskian is $1$, so $u_2' = y_1 \\tan x = \\sin x$ and $u_2 = -\\cos x$. That comes from taking $u_2' = \\cos x$, not $\\sin x$. The sign is reversed, since the integral of $\\sin x$ is $-\\cos x$. That is the integral of $\\tan x$, which omits the factor $y_1 = \\cos x$.",
+    "explanation": "$y' = 2xy + 4x$ factors as $2x(y + 2)$, so it separates, and it is linear because $y$ appears only to the first power. The equation $y' = 2xy + 4$ is linear but its right side does not factor. The equation $y' = 2x + 4y$ is linear but is a sum of a function of $x$ and one of $y$. The equation $y' = 2xy^2 + 4x$ separates as $2x(y^2 + 2)$ but is not linear.",
     "difficulty": "medium",
     "topic": "Differential equations",
     "reference": "Variation of parameters",
@@ -171,15 +171,15 @@
   },
   {
     "id": "emat-b03-011",
-    "question": "What is the smallest positive value of $\\lambda$ for which $y'' + \\lambda y = 0$, $y(0) = 0$, $y'(2) = 0$ has a solution other than $y = 0$?",
+    "question": "A fish pond follows $\\dfrac{dP}{dt} = P(4 - P) - h$, where $P$ is in thousands of fish, $t$ in years and $h$ is a constant harvest rate. What is the largest $h$ for which some starting population never dies out?",
     "options": [
-      "$0.617$",
-      "$2.47$",
-      "$0.785$",
-      "$9.87$"
+      "$4.00$",
+      "$2.00$",
+      "$3.00$",
+      "$16.0$"
     ],
     "answer": 0,
-    "explanation": "Given: $y = \\sin(\\sqrt{\\lambda}x)$\nFormula: $y'(2) = 0$ requires $\\cos(2\\sqrt{\\lambda}) = 0$\nSubstitution: $2\\sqrt{\\lambda} = \\pi/2$\nAnswer: $0.617$\n$2.47$ uses the condition $y(2) = 0$ instead of $y'(2) = 0$. $0.785$ gives $\\sqrt{\\lambda}$. $9.87$ takes $\\sin 2\\sqrt{\\lambda} = 0$ with the factor $2$ dropped.",
+    "explanation": "Given: $P' = -P^2 + 4P - h$\nFormula: a positive equilibrium exists only while $16 - 4h \\ge 0$\nSubstitution: $h \\le 4$\nAnswer: $4.00$\n$2.00$ gives the population at which growth is fastest, not the rate. $3.00$ takes the growth rate at $P = 1$ instead of at its maximum. $16.0$ takes $h$ as the square of the growth coefficient, without dividing by $4$.",
     "difficulty": "hard",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -264,7 +264,7 @@
       "$8.00$"
     ],
     "answer": 1,
-    "explanation": "Given: $dx/dy - x/y = 2y$\nFormula: factor $1/y$ gives $x/y = 2y + C$\nSubstitution: $C = 1$, so $x = 2y^2 + y$ at $y = 2$\nAnswer: $10.0$\n$8.00$ drops the constant of integration, giving $x = 2y^2$. $9.00$ integrates $2y^2$ with respect to $y$ without the integrating factor. $6.00$ keeps only the homogeneous solution $x = 3y$.",
+    "explanation": "Given: $dx/dy - x/y = 2y$\nFormula: factor $1/y$ gives $x/y = 2y + C$\nSubstitution: $C = 1$, so $x = 2y^2 + y$ at $y = 2$\nAnswer: $10.0$\n$8.00$ drops the constant of integration, giving $x = 2y^2$. $9.00$ adds the constant $1$ to $2y^2$ without multiplying it by $y$. $6.00$ keeps only the homogeneous solution $x = 3y$.",
     "difficulty": "hard",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -273,15 +273,15 @@
   },
   {
     "id": "emat-b03-017",
-    "question": "The radius of a cylindrical coil former is measured with a $1\\%$ error and its length with a $2\\%$ error. Using differentials, what is the largest percentage error in the computed volume?",
+    "question": "What is the slope of the tangent to the cardioid $r = 2(1 + \\cos\\theta)$ at $\\theta = \\pi/2$?",
     "options": [
-      "$2.83\\%$",
-      "$5.00\\%$",
-      "$4.00\\%$",
-      "$3.00\\%$"
+      "$0.00$",
+      "$-1.00$",
+      "$1.00$",
+      "$-2.00$"
     ],
     "answer": 2,
-    "explanation": "Given: $V = \\pi r^2 L$\nFormula: $dV/V = 2\\,dr/r + dL/L$\nSubstitution: $2(1) + 2$\nAnswer: $4.00\\%$\n$3.00\\%$ adds the two errors without doubling the radius term. $2.83\\%$ combines the two terms as independent random errors. $5.00\\%$ doubles the length error and adds the radius error.",
+    "explanation": "Given: at $\\theta = \\pi/2$: $r = 2$, $r' = -2$\nFormula: $\\dfrac{dy}{dx} = \\dfrac{r'\\sin\\theta + r\\cos\\theta}{r'\\cos\\theta - r\\sin\\theta}$\nSubstitution: $(-2)/(-2)$\nAnswer: $1.00$\n$0.00$ drops the term with $r'$ when differentiating $y = r\\sin\\theta$. $-1.00$ gives $r/r'$, the tangent of the angle measured from the radius line. $-2.00$ takes $dr/d\\theta$ as the slope.",
     "difficulty": "medium",
     "topic": "Differential calculus",
     "reference": "Differential calculus",
@@ -298,7 +298,7 @@
       "$561\\text{ J}$"
     ],
     "answer": 1,
-    "explanation": "Given: $p_1V_1 = 1\\,000\\text{ J}$, $n = 1.4$\nFormula: $W = \\int p\\,dV = \\dfrac{p_1V_1}{n-1}\\left[1 - (V_1/V_2)^{n-1}\\right]$\nSubstitution: $2\\,500(1 - 3^{-0.4})$\nAnswer: $889\\text{ J}$\n$1{,}100\\text{ J}$ uses the isothermal law $pV = C$. $2{,}000\\text{ J}$ keeps the pressure constant at its initial value. $561\\text{ J}$ raises $V^{-1.4}$ to the power $-2.4$ as if differentiating it.",
+    "explanation": "Given: $p_1V_1 = 1\\,000\\text{ J}$, $n = 1.4$\nFormula: $W = \\int p\\,dV = \\dfrac{p_1V_1}{n-1}\\left[1 - (V_1/V_2)^{n-1}\\right]$\nSubstitution: $2\\,500(1 - 3^{-0.4})$\nAnswer: $889\\text{ J}$\n$1{,}100\\text{ J}$ uses the isothermal law $pV = C$. $2{,}000\\text{ J}$ keeps the pressure constant at its initial value. $561\\text{ J}$ uses $n$ in place of $n - 1$ in both the divisor and the exponent.",
     "difficulty": "hard",
     "topic": "Integral calculus",
     "reference": "Integral calculus",
@@ -324,15 +324,15 @@
   },
   {
     "id": "emat-b03-020",
-    "question": "Simpson's 1/3 rule with $n = 2$ and then $n = 4$ gives $2.400$ and $2.160$ for an integral. Using Richardson extrapolation for an $O(h^4)$ rule, what is the improved estimate?",
+    "question": "The composite midpoint rule with two equal intervals is applied to $\\displaystyle\\int_0^2 \\dfrac{dx}{1 + x^3}$. What value does it give?",
     "options": [
-      "$2.144$",
-      "$2.080$",
-      "$2.384$",
-      "$2.280$"
+      "$1.12$",
+      "$1.00$",
+      "$1.04$",
+      "$1.06$"
     ],
     "answer": 0,
-    "explanation": "Given: $S_2 = 2.400$, $S_4 = 2.160$\nFormula: $S = S_4 + (S_4 - S_2)/15$\nSubstitution: $2.160 - 0.240/15$\nAnswer: $2.144$\n$2.080$ uses the divisor $3$, which belongs to the trapezoidal rule. $2.384$ applies the correction to the coarser value. $2.280$ averages the two estimates.",
+    "explanation": "Given: $h = 1$, midpoints $0.5$ and $1.5$\nFormula: $M = h[f(0.5) + f(1.5)]$\nSubstitution: $0.8889 + 0.2286$\nAnswer: $1.12$\n$1.00$ uses a single interval, $2f(1)$. $1.04$ is Simpson's 1/3 rule. $1.06$ is the trapezoidal rule.",
     "difficulty": "medium",
     "topic": "Numerical methods",
     "reference": "Numerical methods",
@@ -341,15 +341,15 @@
   },
   {
     "id": "emat-b03-021",
-    "question": "The Laplace transform of a response is $Y(s) = \\dfrac{6}{s^2 + 2s}$. What is $y(t)$ at $t = 1$?",
+    "question": "The solution of $\\dfrac{dy}{dx} = 1 + y^2$ with $y(0) = 1$ grows without bound as $x$ approaches a finite value from below. What is that value, with angles in radians?",
     "options": [
-      "$5.19$",
-      "$0.812$",
-      "$3.41$",
-      "$2.59$"
+      "$0.571$",
+      "$1.00$",
+      "$1.57$",
+      "$0.785$"
     ],
     "answer": 3,
-    "explanation": "Given: $Y = 6/(s(s+2))$\nFormula: $Y = 3/s - 3/(s+2)$\nSubstitution: $y(1) = 3(1 - e^{-2})$\nAnswer: $2.59$\n$5.19$ does not divide by the pole value $2$ in the partial fractions. $3.41$ adds the two terms of the partial fractions. $0.812$ inverts $6/(s+2)$, leaving out the integration from $1/s$.",
+    "explanation": "Given: $\\arctan y = x + C$\nFormula: $C = \\arctan 1 = \\pi/4$, and $y \\to \\infty$ when $x + \\pi/4 = \\pi/2$\nSubstitution: $x = \\pi/4$\nAnswer: $0.785$\n$0.571$ takes $C = 1$ in place of $\\arctan 1$. $1.00$ drops the $1$ on the right side and solves $y' = y^2$. $1.57$ leaves out the initial condition.",
     "difficulty": "medium",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -392,15 +392,15 @@
   },
   {
     "id": "emat-b03-024",
-    "question": "A voltage $v = 100\\sin\\omega t\\text{ V}$ and a current $i = 8\\sin(\\omega t - 60^\\circ)\\text{ A}$ are applied to a load. Averaging $p = vi$ over one period, what is the mean power?",
+    "question": "A load has $v = 100\\sin\\omega t + 30\\sin 3\\omega t\\text{ V}$ and draws $i = 8\\sin(\\omega t - 60^\\circ) + 2\\sin 3\\omega t\\text{ A}$. Averaging $p = vi$ over one period, what is the mean power?",
     "options": [
-      "$283\\text{ W}$",
-      "$346\\text{ W}$",
       "$200\\text{ W}$",
-      "$400\\text{ W}$"
+      "$325\\text{ W}$",
+      "$230\\text{ W}$",
+      "$460\\text{ W}$"
     ],
     "answer": 2,
-    "explanation": "Given: $V_m = 100$, $I_m = 8$, $\\phi = 60^\\circ$\nFormula: $\\sin a\\sin(a - \\phi) = \\tfrac12[\\cos\\phi - \\cos(2a - \\phi)]$, whose average is $\\tfrac12\\cos\\phi$\nSubstitution: $400(0.5)$\nAnswer: $200\\text{ W}$\n$400\\text{ W}$ does not halve the product of the two peak values. $346\\text{ W}$ uses the sine of the phase angle, giving the reactive power. $283\\text{ W}$ converts only one of the two peak values to RMS.",
+    "explanation": "Given: two harmonics\nFormula: products of different frequencies average to zero, so $P = \\Sigma \\tfrac12 V_m I_m\\cos\\phi$\nSubstitution: $\\tfrac12(100)(8)(0.5) + \\tfrac12(30)(2)(1)$\nAnswer: $230\\text{ W}$\n$200\\text{ W}$ ignores the third harmonic. $325\\text{ W}$ adds the peak values first and applies $\\cos 60^\\circ$ to the totals. $460\\text{ W}$ leaves out the factor $\\tfrac12$.",
     "difficulty": "hard",
     "topic": "Integral calculus",
     "reference": "Integral calculus",
@@ -409,15 +409,15 @@
   },
   {
     "id": "emat-b03-025",
-    "question": "Three-point Gauss-Legendre quadrature on $[-1, 1]$ uses nodes $0$ and $\\pm\\sqrt{3/5}$ with weights $8/9$ and $5/9$. What does it give for $\\int_{-1}^{1}\\dfrac{dx}{1.25 + x}$?",
+    "question": "The boundary value problem $y'' = 9y$, $y(0) = 0$, $y(1) = 1$ is solved by central differences with three equal intervals. What value is obtained for $y$ at $x = 2/3$?",
     "options": [
-      "$2.034$",
-      "$1.443$",
-      "$2.265$",
-      "$2.154$"
+      "$0.125$",
+      "$0.208$",
+      "$0.667$",
+      "$0.375$"
     ],
     "answer": 3,
-    "explanation": "Given: $f(x) = 1/(1.25+x)$\nFormula: $\\tfrac89 f(0) + \\tfrac59[f(-\\sqrt{0.6}) + f(\\sqrt{0.6})]$\nSubstitution: $\\tfrac89(0.8) + \\tfrac59(2.1035 + 0.49393)$\nAnswer: $2.154$\n$2.034$ uses the two-point rule instead. $2.265$ gives all three nodes equal weights. $1.443$ omits the middle node.",
+    "explanation": "Given: $h = 1/3$, so $h^2 \\cdot 9 = 1$\nFormula: $y_{i-1} - 2y_i + y_{i+1} = y_i$ at the two interior points\nSubstitution: $y_2 = 3y_1$ and $y_1 + 1 = 3y_2$, so $y_1 = 1/8$\nAnswer: $0.375$\n$0.125$ is the value at $x = 1/3$. $0.208$ multiplies the right side by $h$ instead of $h^2$. $0.667$ interpolates a straight line between the boundary values.",
     "difficulty": "hard",
     "topic": "Numerical methods",
     "reference": "Numerical methods",
@@ -443,15 +443,15 @@
   },
   {
     "id": "emat-b03-027",
-    "question": "In a two-out-of-three voting scheme, each of three independent channels trips correctly with probability $0.80$. What is the probability that the scheme trips correctly?",
+    "question": "Three fair dice are rolled together. What is the probability that the largest number showing is exactly $5$?",
     "options": [
-      "$0.9920$",
-      "$0.8960$",
-      "$0.5120$",
-      "$0.3840$"
+      "$0.347$",
+      "$0.282$",
+      "$0.421$",
+      "$0.579$"
     ],
     "answer": 1,
-    "explanation": "Given: $p = 0.80$\nFormula: $R = 3p^2(1 - p) + p^3$\nSubstitution: $0.38400 + 0.51200$\nAnswer: $0.8960$\n$0.3840$ counts only the cases with exactly two channels tripping. $0.5120$ requires all three channels. $0.9920$ requires only one channel.",
+    "explanation": "Given: three independent dice\nFormula: $P(\\max = 5) = P(\\max \\le 5) - P(\\max \\le 4)$\nSubstitution: $(125 - 64)/216$\nAnswer: $0.282$\n$0.347$ counts exactly one $5$ with the other two different from $5$. $0.421$ counts at least one $5$ and allows a $6$. $0.579$ is the probability that the largest number is at most $5$.",
     "difficulty": "medium",
     "topic": "Probability and statistics",
     "reference": "Probability and statistics",
@@ -460,15 +460,15 @@
   },
   {
     "id": "emat-b03-028",
-    "question": "A solution of $y'' - 3y' + 2y = 0$ is bounded by the conditions $y(0) = 0$ and $y(\\ln 2) = 6$. What is $y'(0)$?",
+    "question": "A solution of $y'' - y' - 6y = 0$ starts at $y(0) = 5$ and tends to zero as $x \\to \\infty$. What is $y'(0)$?",
     "options": [
-      "$-3.00$",
-      "$6.00$",
-      "$8.66$",
-      "$3.00$"
+      "$10.0$",
+      "$15.0$",
+      "$-15.0$",
+      "$-10.0$"
     ],
     "answer": 3,
-    "explanation": "Given: $y = C_1e^{t} + C_2e^{2t}$ with $C_2 = -C_1$\nFormula: $y(\\ln 2) = C_2(4 - 2) = 6$\nSubstitution: $C_2 = 3$, $C_1 = -3$, $y'(0) = -3 + 6$\nAnswer: $3.00$\n$8.66$ takes the average slope between the two points. $6.00$ gives a coefficient equal to $y(\\ln 2)$, without solving for it. $-3.00$ writes the solution as $C(e^{t} - e^{2t})$ and loses the sign of $C$.",
+    "explanation": "Given: roots $m = 3$ and $m = -2$\nFormula: a solution that decays must drop $e^{3x}$, so $y = 5e^{-2x}$\nSubstitution: $y' = -10e^{-2x}$\nAnswer: $-10.0$\n$10.0$ loses the sign of the decaying root. $15.0$ keeps the growing term $5e^{3x}$. $-15.0$ takes the roots with the wrong signs and decays as $e^{-3x}$.",
     "difficulty": "hard",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -477,15 +477,15 @@
   },
   {
     "id": "emat-b03-029",
-    "question": "A series solution $y = \\sum a_n x^n$ of $y' = x y + 1$ has $y(0) = 0$. What is the coefficient $a_3$?",
+    "question": "Source A has twice the activity of source B at present. The half-life of A is $3\\text{ h}$ and that of B is $6\\text{ h}$. After how many hours will their activities be equal?",
     "options": [
-      "$0.0667$",
-      "$0.333$",
-      "$0.500$",
-      "$0.167$"
+      "$2.00\\text{ h}$",
+      "$6.00\\text{ h}$",
+      "$3.00\\text{ h}$",
+      "$4.50\\text{ h}$"
     ],
     "answer": 1,
-    "explanation": "Given: $a_0 = 0$\nFormula: match powers: $a_1 = 1$, $(n+1)a_{n+1} = a_{n-1}$\nSubstitution: $3a_3 = a_1 = 1$\nAnswer: $0.333$\n$0.500$ divides by $2$, as for the term $a_2$ of $y' = y$. $0.167$ takes the coefficient as $1/3!$. $0.0667$ is the next coefficient, $a_5$.",
+    "explanation": "Given: $A_A = 2A_0\\,2^{-t/3}$, $A_B = A_0\\,2^{-t/6}$\nFormula: set them equal: $1 - t/3 = -t/6$\nSubstitution: $t/6 = 1$\nAnswer: $6.00\\text{ h}$\n$2.00\\text{ h}$ adds the two decay exponents. $3.00\\text{ h}$ halves source A once and leaves B unchanged. $4.50\\text{ h}$ averages the two half-lives.",
     "difficulty": "medium",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -621,7 +621,7 @@
       "$\\dfrac{3x + 1}{x - 2}$"
     ],
     "answer": 2,
-    "explanation": "Its quotient of derivatives, $1 + \\cos x$, has no limit, yet $1 + \\sin x/x$ tends to $1$. For this quotient the rule gives zero, which is correct. Two applications of the rule give zero. One application gives the correct value of 3.",
+    "explanation": "Its quotient of derivatives, $1 + \\cos x$, has no limit, yet $1 + \\sin x/x$ tends to $1$. The rule succeeds on the others: one application gives $3$ for the linear quotient and $0$ for $\\ln x/x$, and two applications give $0$ for $x^2/e^x$.",
     "difficulty": "hard",
     "topic": "Differential calculus",
     "reference": "Conditions of L'Hôpital's rule",
@@ -663,15 +663,15 @@
   },
   {
     "id": "emat-b03-040",
-    "question": "A camera $300\\text{ m}$ from a launch point tracks a balloon rising vertically at $8\\text{ m/s}$. How fast is the camera's elevation angle changing when the balloon is $400\\text{ m}$ high, in radians per second?",
+    "question": "A function has $f'(3) = 5$. What is $\\displaystyle\\lim_{h \\to 0} \\dfrac{f(3 + 2h) - f(3 - h)}{h}$?",
     "options": [
-      "$0.00960\\text{ rad/s}$",
-      "$0.0160\\text{ rad/s}$",
-      "$0.0128\\text{ rad/s}$",
-      "$0.0267\\text{ rad/s}$"
+      "$15.0$",
+      "$5.00$",
+      "$7.50$",
+      "$10.0$"
     ],
     "answer": 0,
-    "explanation": "Given: $x = 300$, $y = 400$, $dy/dt = 8$\nFormula: $\\theta = \\arctan(y/300)$, $\\dot\\theta = 300\\dot{y}/(300^2 + y^2)$\nSubstitution: $2\\,400/250\\,000$\nAnswer: $0.00960\\text{ rad/s}$\n$0.0267\\text{ rad/s}$ omits $\\cos^2\\theta$ from the derivative of $\\tan\\theta$. $0.0160\\text{ rad/s}$ divides the speed by the line of sight without the factor $\\cos\\theta$. $0.0128\\text{ rad/s}$ uses the component of the velocity along the line of sight.",
+    "explanation": "Given: $f'(3) = 5$\nFormula: split: $\\dfrac{f(3+2h) - f(3)}{h} + \\dfrac{f(3) - f(3-h)}{h}$\nSubstitution: $2(5) + 5$\nAnswer: $15.0$\n$5.00$ subtracts the two step sizes as $2 - 1$. $7.50$ divides the result by the factor $2$ of a central difference. $10.0$ counts only the first term.",
     "difficulty": "medium",
     "topic": "Differential calculus",
     "reference": "Differential calculus",
@@ -697,15 +697,15 @@
   },
   {
     "id": "emat-b03-042",
-    "question": "One step of a second-order Taylor series method with $h = 0.2$ is applied to $y' = x + y^2$, $y(0) = 1$. What is $y(0.2)$?",
+    "question": "Picard's method is applied to $y' = x + y$ with $y(0) = 1$, starting from $y_0(x) = 1$. What is the second approximation $y_2$ at $x = 0.5$?",
     "options": [
-      "$1.320$",
-      "$1.200$",
-      "$1.220$",
-      "$1.260$"
+      "$1.625$",
+      "$1.750$",
+      "$1.797$",
+      "$1.771$"
     ],
     "answer": 3,
-    "explanation": "Given: $y' = 1$, $y'' = 1 + 2yy' = 3$ at $x = 0$\nFormula: $y_1 = y_0 + hy' + \\tfrac{h^2}{2}y''$\nSubstitution: $1 + 0.2 + 0.02(3)$\nAnswer: $1.260$\n$1.200$ is the Euler value, without the second-order term. $1.220$ differentiates only $x$ and omits $2yy'$. $1.320$ does not divide the second-order term by $2!$.",
+    "explanation": "Given: $y_{n+1} = 1 + \\int_0^x (t + y_n)\\,dt$\nFormula: $y_1 = 1 + x + x^2/2$, $y_2 = 1 + x + x^2 + x^3/6$\nSubstitution: $1 + 0.5 + 0.25 + 0.0208$\nAnswer: $1.771$\n$1.625$ stops at the first approximation. $1.750$ drops the cubic term of the second. $1.797$ is the exact solution $2e^x - x - 1$.",
     "difficulty": "medium",
     "topic": "Numerical methods",
     "reference": "Numerical methods",
@@ -799,15 +799,15 @@
   },
   {
     "id": "emat-b03-048",
-    "question": "A plate fills the region under $y = 4 - x^2$ for $0 \\le x \\le 2$ above the $x$-axis. What is the $x$-coordinate of its centroid?",
+    "question": "What is the value of $\\displaystyle\\int_0^1 e^{\\sqrt{x}}\\,dx$?",
     "options": [
-      "$0.750$",
-      "$4.00$",
-      "$1.60$",
-      "$1.00$"
+      "$2.00$",
+      "$1.00$",
+      "$1.72$",
+      "$3.44$"
     ],
     "answer": 0,
-    "explanation": "Given: area $16/3$\nFormula: $\\bar{x} = \\int_0^2 x(4 - x^2)\\,dx / A$\nSubstitution: $4/(16/3)$\nAnswer: $0.750$\n$1.00$ takes the midpoint of the base. $1.60$ gives the $y$-coordinate of the centroid. $4.00$ gives the first moment and does not divide by the area.",
+    "explanation": "Given: $u = \\sqrt{x}$, $dx = 2u\\,du$\nFormula: $\\int_0^1 2u e^u\\,du = 2\\left[(u - 1)e^u\\right]_0^1$\nSubstitution: $2(0 + 1)$\nAnswer: $2.00$\n$1.00$ omits the factor $2$ in $dx = 2u\\,du$. $1.72$ replaces $dx$ by $du$. $3.44$ doubles $\\int e^u du$ and leaves out the factor $u$.",
     "difficulty": "medium",
     "topic": "Integral calculus",
     "reference": "Integral calculus",
@@ -825,7 +825,7 @@
     ],
     "answer": 2,
     "explanation": "Given: $A = 5$, $B = 4$, $C = 2$\nFormula: $\\tan 2\\theta = B/(A - C)$\nSubstitution: $\\tan 2\\theta = 4/3$\nAnswer: $26.6^\\circ$\n$53.1^\\circ$ does not halve the angle $2\\theta$. $14.9^\\circ$ uses $\\tan 2\\theta = B/(A + C)$. $45.0^\\circ$ applies the rule for $A = C$.",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "topic": "Analytic geometry",
     "reference": "Analytic geometry",
     "category": "problem",
@@ -842,7 +842,7 @@
     ],
     "answer": 2,
     "explanation": "Given: $s = 2$, $n = 20$, $x_0 = \\bar{x}$\nFormula: half-width $= t\\,s\\sqrt{1 + 1/n}$\nSubstitution: $2.101(2)\\sqrt{1.05}$\nAnswer: $4.31$\n$0.940$ gives the half-width for the mean response. $4.10$ subtracts $1/n$ inside the root. $5.94$ uses $1 + 1$ inside the root, as for comparing two observations.",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
     "category": "problem",
