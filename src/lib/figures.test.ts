@@ -7,7 +7,7 @@ import { SAMPLE_FIGURES } from '../components/figures/samples';
 import type { Figure } from '../types/figure';
 import { figureAlt, validateFigure } from './figures';
 
-const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/civil-bank/*/quizzes.json', '../../src/data/mockBoards/civil/parts/*.json'], { eager: true, import: 'default' });
+const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme}/parts/*.json'], { eager: true, import: 'default' });
 const pilot: Figure[] = Object.values(files).flatMap((items) => items.flatMap((q) => (q.figure ? [q.figure] : [])));
 
 const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView, { figure }));
@@ -24,7 +24,7 @@ describe('figures', () => {
   it('has two samples of every type', () => {
     const counts = new Map<string, number>();
     for (const f of SAMPLE_FIGURES) counts.set(f.type, (counts.get(f.type) ?? 0) + 1);
-    expect(counts.size).toBe(10);
+    expect(counts.size).toBe(16);
     expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(2);
   });
 
@@ -72,6 +72,14 @@ describe('figures', () => {
       { type: 'hydraulic', layout: { kind: 'gate', topDepth: 1, height: 0, angle: 60 } },
       { type: 'picture', src: 'https://example.com/a.png', alt: 'A machine on a site' },
       { type: 'nothing' },
+      { type: 'circuit', elements: [{ kind: 'resistor', from: [0, 0], to: [2, 1] }] },
+      { type: 'circuit', elements: [{ kind: 'battery', from: [0, 0], to: [0, 2] }, { kind: 'resistor', from: [0, 2], to: [2, 2] }] },
+      { type: 'circuit', elements: [{ kind: 'battery', from: [0, 0], to: [0, 2] }, { kind: 'resistor', from: [0, 0], to: [0, 2] }] },
+      { type: 'oneline', buses: [{ id: '1', x: 0, y: 0 }], branches: [{ from: '1', to: '2', kind: 'line' }] },
+      { type: 'phasor', phasors: [{ mag: 1, angle: 0, label: 'V', from: 'I' }] },
+      { type: 'ladder', rungs: [[]] },
+      { type: 'logic', inputs: ['A'], gates: [{ id: 'X', kind: 'and', column: 0, row: 0, in: ['A', 'Q'] }], outputs: [{ from: 'X', label: 'F' }] },
+      { type: 'block', nodes: [{ id: 'G', kind: 'block', at: [0, 0] }], links: [{ from: 'G', to: 'H' }] },
       { type: 'frame' },
     ] as unknown as Figure[];
     for (const figure of bad) {

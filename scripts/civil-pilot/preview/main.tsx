@@ -6,18 +6,20 @@ import '../../../src/styles/index.css'
 import type { Question } from '../../../src/types'
 import { QuestionCard } from '../../../src/components/quiz/QuestionCard'
 import { FigureView } from '../../../src/components/figures/LazyFigure'
+import { SAMPLE_FIGURES } from '../../../src/components/figures/samples'
 import SciPanel from '../../../src/components/calculator/SciPanel'
 import { setCalcOpen, useCalcStore } from '../../../src/components/calculator/calcStore'
 import cstr from '../cstr.json'
 import cmst from '../cmst.json'
 import chge from '../chge.json'
 
-// ?bank=cstr-a (or a board slice, ?bank=b01-cstr-a) shows a writer's part instead of the pilot; &figures lists only its drawings
+// ?bank=<part or slice>, e.g. cstr-a, b01-cstr-a, eeps-a, b01-eeps; &figures lists only its drawings; ?bank=samples shows one of every drawing
 const params = new URLSearchParams(location.search)
-const parts = import.meta.glob<Question[]>('../../civil-bank/*/quizzes.json', { eager: true, import: 'default' })
-const slices = import.meta.glob<Question[]>('../../../src/data/mockBoards/civil/parts/*.json', { eager: true, import: 'default' })
-const part = parts[`../../civil-bank/${params.get('bank')}/quizzes.json`] ?? slices[`../../../src/data/mockBoards/civil/parts/${params.get('bank')}.json`]
-const ITEMS = part ?? ([...cstr, ...cmst, ...chge] as unknown as Question[])
+const bank = params.get('bank')
+const files = import.meta.glob<Question[]>(['../../{civil,electrical}-bank/*/quizzes.json', '../../../src/data/mockBoards/{civil,ree,rme}/parts/*.json'], { eager: true, import: 'default' })
+const part = Object.entries(files).find(([path]) => path.endsWith(`-bank/${bank}/quizzes.json`) || path.endsWith(`/parts/${bank}.json`))?.[1]
+const samples = SAMPLE_FIGURES.map((figure, i) => ({ id: `${i}-${figure.type}`, question: '', options: [], answer: 0, explanation: '', figure }))
+const ITEMS = bank === 'samples' ? (samples as unknown as Question[]) : (part ?? ([...cstr, ...cmst, ...chge] as unknown as Question[]))
 const button = 'rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200'
 
 function Preview() {

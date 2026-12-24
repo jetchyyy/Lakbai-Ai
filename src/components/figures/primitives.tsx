@@ -19,6 +19,8 @@ export interface LabelOpts {
   bold?: boolean;
   /** No background box (text inside a filled shape that should stay visible). */
   bare?: boolean;
+  /** Never move it (text that names the shape around it). */
+  pin?: boolean;
 }
 interface LabelReq extends LabelOpts { x: number; y: number; lines: string[] }
 
@@ -246,7 +248,7 @@ export class Sheet {
       const first = q.push ? unit(q.push) : pt(0, -1);
       const dirs = [first, pt(-first.y, first.x), pt(first.y, -first.x), mul(first, -1), unit(add(first, pt(-first.y, first.x))), unit(add(first, pt(first.y, -first.x)))];
       let best: { cost: number; box: Box } | undefined;
-      for (let step = 0; step <= 48 && !(best && best.cost < 1); step += 4) {
+      for (let step = 0; step <= (q.pin ? 0 : 48) && !(best && best.cost < 1); step += 4) {
         for (let k = 0; k < (step ? dirs.length : 1); k++) {
           const x = clamp(cx + dirs[k].x * step - w / 2, 1, Math.max(1, W - w - 1));
           const y = q.y + dirs[k].y * step - h / 2;

@@ -125,10 +125,91 @@ export interface PlotFigure extends FigureBase {
   marks?: { x: number; y: number; label: string }[];
 }
 
+/** A grid point [x, y], y up. Circuits, logic and block diagrams use small whole numbers (0 to about 8). */
+export type GridPoint = [number, number];
+
+export type CircuitElementKind =
+  | 'wire' | 'resistor' | 'inductor' | 'capacitor' | 'impedance'
+  /** `voltage-source` is DC (+ at `to`), `battery` too, `ac-source` a sine, `current-source` an arrow toward `to`. */
+  | 'battery' | 'voltage-source' | 'ac-source' | 'current-source'
+  /** Dependent sources (diamonds), same directions. */
+  | 'dependent-voltage' | 'dependent-current'
+  /** Anode at `from`, cathode at `to`. */
+  | 'diode' | 'zener' | 'led' | 'scr'
+  | 'switch' | 'fuse' | 'breaker' | 'lamp'
+  | 'ammeter' | 'voltmeter' | 'wattmeter' | 'motor' | 'generator';
+
+export interface CircuitFigure extends FigureBase {
+  type: 'circuit';
+  /** Two-terminal parts between grid points, each horizontal or vertical. Give parts at least 2 grid units. */
+  elements: { kind: CircuitElementKind; from: GridPoint; to: GridPoint; label?: string; /** Arrow beside the part pointing toward `to`, e.g. "I1". */ current?: string }[];
+  /**
+   * Parts with three or four terminals, centred at `at`.
+   * opamp: inputs at (x-1, y+1) for `-` and (x-1, y-1) for `+` (`flip` swaps them), output at (x+1, y).
+   * npn, pnp: base (x-1, y), collector (x, y+1), emitter (x, y-1).
+   * transformer: primary (x-1, y+1) and (x-1, y-1), secondary (x+1, y+1) and (x+1, y-1).
+   */
+  parts?: { kind: 'opamp' | 'npn' | 'pnp' | 'transformer'; at: GridPoint; label?: string; flip?: boolean }[];
+  /** Open terminals (small circles), e.g. "a" and "b". */
+  terminals?: { at: GridPoint; label?: string }[];
+  grounds?: GridPoint[];
+  /** Node names or voltages at a point. */
+  notes?: { at: GridPoint; text: string }[];
+}
+
+/** Single-line diagram of a power system. Buses are thick bars; x to the right, y up. */
+export interface OneLineFigure extends FigureBase {
+  type: 'oneline';
+  buses: { id: string; x: number; y: number; label?: string }[];
+  /** Lines, cables and transformers between buses. Two branches between the same buses are drawn side by side. */
+  branches: { from: string; to: string; kind: 'line' | 'transformer'; label?: string; breakers?: boolean }[];
+  /** Equipment on a bus, drawn on the given side. */
+  devices?: { bus: string; kind: 'generator' | 'motor' | 'load' | 'capacitor' | 'grid'; side: 'left' | 'right' | 'up' | 'down'; label?: string }[];
+  /** Fault mark (lightning arrow) on a bus. */
+  fault?: { bus: string; label?: string };
+}
+
+export interface PhasorFigure extends FigureBase {
+  type: 'phasor';
+  /** Angles in degrees, counterclockwise from the reference (to the right). `from` starts the arrow at the tip of an earlier phasor (by label). */
+  phasors: { mag: number; angle: number; label: string; from?: string; dashed?: boolean }[];
+  /** Angle marks between two directions, in degrees. */
+  arcs?: { from: number; to: number; label: string }[];
+}
+
+export type LadderPart =
+  | { kind: 'no' | 'nc' | 'pb-no' | 'pb-nc' | 'overload' | 'coil' | 'lamp' | 'timer-no' | 'timer-nc'; label: string }
+  /** Parallel paths, each a series of parts. */
+  | { parallel: LadderPart[][] };
+
+/** Control circuit between two rails. Each rung is a series of parts, left to right. */
+export interface LadderFigure extends FigureBase {
+  type: 'ladder';
+  rails?: [string, string];
+  rungs: LadderPart[][];
+}
+
+/** Gates with signals from left to right. */
+export interface LogicFigure extends FigureBase {
+  type: 'logic';
+  inputs: string[];
+  /** Listed so that a gate only uses inputs and gates named before it. `column` and `row` place it (row 0 at the top; halves allowed). */
+  gates: { id: string; kind: 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor'; column: number; row: number; in: string[] }[];
+  outputs: { from: string; label: string }[];
+}
+
+/** Control system block diagram on a grid; y up. */
+export interface BlockFigure extends FigureBase {
+  type: 'block';
+  nodes: { id: string; kind: 'block' | 'sum' | 'pickoff' | 'input' | 'output'; at: GridPoint; label?: string }[];
+  /** `route` "vh" goes up or down first, then across; default across first. `sign` is shown where the arrow enters a sum. */
+  links: { from: string; to: string; route?: 'hv' | 'vh'; sign?: '+' | '-'; label?: string }[];
+}
+
 /** A picture (equipment, instrument, material, test) for "what is shown?" items. Never for anything with dimensions. */
 export interface PictureFigure extends FigureBase {
   type: 'picture';
-  /** `/civil/<name>.webp` or `.svg` in public/. The name must not give away the answer. */
+  /** `/civil/<name>.webp` or `/electrical/<name>.svg` in public/ (either extension). The name must not give away the answer. */
   src: string;
   /** What can be seen, without naming the answer. */
   alt: string;
@@ -136,5 +217,6 @@ export interface PictureFigure extends FigureBase {
 
 export type Figure =
   | BeamFigure | TrussFigure | FrameFigure | SectionFigure | ConnectionFigure
-  | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure;
+  | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure
+  | CircuitFigure | OneLineFigure | PhasorFigure | LadderFigure | LogicFigure | BlockFigure;
 export type FigureType = Figure['type'];

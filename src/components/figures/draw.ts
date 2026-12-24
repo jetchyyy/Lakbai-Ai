@@ -1,8 +1,14 @@
 import type { Figure } from '../../types/figure';
 import { drawBeam } from './Beam';
+import { drawBlock } from './Block';
+import { drawCircuit } from './Circuit';
 import { drawConnection } from './Connection';
 import { drawFrame } from './Frame';
 import { drawHydraulic } from './Hydraulic';
+import { drawLadder } from './Ladder';
+import { drawLogic } from './Logic';
+import { drawOneLine } from './OneLine';
+import { drawPhasor } from './Phasor';
 import { drawPlot } from './Plot';
 import { drawSection } from './Section';
 import { drawSoil } from './Soil';
@@ -23,6 +29,12 @@ export function draw(s: Sheet, f: Figure) {
     case 'hydraulic': return drawHydraulic(s, f);
     case 'survey': return drawSurvey(s, f);
     case 'plot': return drawPlot(s, f);
+    case 'circuit': return drawCircuit(s, f);
+    case 'oneline': return drawOneLine(s, f);
+    case 'phasor': return drawPhasor(s, f);
+    case 'ladder': return drawLadder(s, f);
+    case 'logic': return drawLogic(s, f);
+    case 'block': return drawBlock(s, f);
     case 'picture': return; // an <img>, see FigureView
   }
 }
