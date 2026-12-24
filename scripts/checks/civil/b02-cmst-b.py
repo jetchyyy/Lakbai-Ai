@@ -93,13 +93,10 @@ def cmst_b02_065():  # peak money tied up
     return -worst
 
 
-def cmst_b02_066():  # roofing sheets
-    def pieces(run, size, lap):
-        n = 1
-        while size + (n - 1) * (size - lap) < run - 1e-9:
-            n += 1
-        return n
-    return 2 * pieces(9.0, 0.90, 0.10) * pieces(4.7, 2.44, 0.20)
+def cmst_b02_066():  # spiral steel mass, eight columns
+    d = (500 - 2 * 40 - 10) / 1000
+    turns = 3.6 / 0.075 + 2 * 1.5
+    return 8 * turns * math.hypot(math.pi * d, 0.075) * 0.617
 
 
 def cmst_b02_071():  # traction-limited grade

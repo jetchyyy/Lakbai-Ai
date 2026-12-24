@@ -68,10 +68,9 @@ def cmst_b02_007():
 
 def cmst_b02_008():
     k = 200 * (sqrt(1.08) + sqrt(0.60))**2
-    L = 2.4 * 220**2 / k
-    if L < 220:
-        L = 2 * 220 - k / 2.4
-    return L
+    s = sqrt(k * 180 / 5.0)
+    assert s < 180
+    return 3.6 * _bisect(lambda v: 2.5 * v + v * v / (2 * 3.4) - s, 0, 100)
 
 
 def cmst_b02_009():
@@ -111,8 +110,10 @@ def cmst_b02_016():
 
 
 def cmst_b02_017():
-    lam = 0.8 * 35 / 10
-    return 100 * (1 - sum(exp(-lam) * lam**k / factorial(k) for k in range(2)))
+    clean = 1.0
+    for i in range(5):
+        clean *= (16 - i) / (20 - i)
+    return 100 * (1 - clean)
 
 
 def cmst_b02_018():
@@ -120,7 +121,7 @@ def cmst_b02_018():
 
 
 def cmst_b02_019():
-    return _bisect(lambda d: 0.44 * 3 + 0.14 * 0.90 * d + 0.11 * 0.90 * 8 - 4.10, 0, 60)
+    return max(100 * load * 1000 / 1935 / std for load, std in ((5.6, 6.9), (9.0, 10.3)))
 
 
 def cmst_b02_020():
@@ -166,10 +167,9 @@ def cmst_b02_025():
 
 
 def cmst_b02_026():
-    g = 9.81
-    fric = 0.20 * 60 * g * cos(radians(30))
-    tension = _bisect(lambda T: (T - 60 * g * sin(radians(30)) - fric) / 60 - (50 * g - T) / 50, 0, 1000)
-    return (50 * g - tension) / 50
+    theta = _bisect(lambda a: 6.0 * sin(a) - 2.0, 0, 1.5)
+    omega = sqrt(9.81 * (sin(theta) / cos(theta)) / 2.0)
+    return 2 * pi / omega
 
 
 def cmst_b02_027():
@@ -202,11 +202,9 @@ def cmst_b02_031():
 
 
 def cmst_b02_032():
-    vol_mix = 100 / 2.370
-    vol_agg = (100 - 5.2) / 2.680
-    vol_air = vol_mix - 100 / 2.480
-    vma = vol_mix - vol_agg
-    return 100 * (vma - vol_air) / vma
+    # 100 g of mix: absorbed volume = bulk minus effective aggregate volume
+    absorbed = (94.8 / 2.680 - 94.8 / 2.710) * 1.030
+    return 5.2 - absorbed
 
 
 def cmst_b02_033():
@@ -221,13 +219,13 @@ def cmst_b02_034():
 
 
 def cmst_b02_035():
-    return _rk4(lambda th, T: -0.25 * T, 0, 8.0, 2.25 * 2 * pi)
+    # dx/dv = -m / (k v)
+    return _simpson(lambda v: 200000 / (4000 * v), 1.0, 3.0)
 
 
 def cmst_b02_037():
-    sides = [(150, 40), (110, 130), (180, 215)]
-    end = sum(d * complex(cos(radians(a)), sin(radians(a))) for d, a in sides)
-    return abs(end)
+    tilt = atan((1.559 - 1.512) / 80)
+    return 4 * 0.002 / tilt
 
 
 def cmst_b02_038():

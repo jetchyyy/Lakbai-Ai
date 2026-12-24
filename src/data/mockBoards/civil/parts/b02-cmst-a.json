@@ -155,29 +155,29 @@
  },
  {
   "id": "cmst-b02-008",
-  "question": "A crest curve joins a $+1.2\\%$ grade to a $-1.2\\%$ grade. Stopping sight distance of $220\\text{ m}$ is required, with a driver eye height of $1.08\\text{ m}$ and an object height of $0.60\\text{ m}$. What minimum length of curve satisfies it? Check which sight distance case applies.",
+  "question": "A crest curve $180\\text{ m}$ long joins a $+3.0\\%$ grade to a $-2.0\\%$ grade. Take driver eye height $1.08\\text{ m}$, object height $0.60\\text{ m}$, a perception-reaction time of $2.5\\text{ s}$ and a deceleration of $3.4\\text{ m/s}^2$, neglecting the effect of grade on braking. What is the highest speed for which the curve still gives stopping sight distance?",
   "options": [
-   "$177\\text{ m}$",
-   "$272\\text{ m}$",
-   "$166\\text{ m}$",
-   "$82.9\\text{ m}$"
+   "$116\\text{ km/h}$",
+   "$99.0\\text{ km/h}$",
+   "$89.8\\text{ km/h}$",
+   "$68.5\\text{ km/h}$"
   ],
   "answer": 2,
-  "explanation": "Given: $A = 2.4\\%$; $S = 220\\text{ m}$; $h_1 = 1.08$, $h_2 = 0.60\\text{ m}$\nFormula: for $S < L$: $L = \\dfrac{AS^2}{200(\\sqrt{h_1} + \\sqrt{h_2})^2}$; for $S > L$: $L = 2S - \\dfrac{200(\\sqrt{h_1} + \\sqrt{h_2})^2}{A}$\nSubstitution: the first gives $177\\text{ m} < S$, so it does not apply; $L = 440 - 658/2.4$\nAnswer: $L = 166\\text{ m}$, which is less than $S$.\n$177\\text{ m}$ keeps the $S < L$ formula although its own result contradicts it. $272\\text{ m}$ uses the constant 404 for a different object height. $82.9\\text{ m}$ uses $S - 658/(2A)$, halving the whole expression.",
+  "explanation": "Given: $L = 180\\text{ m}$; $A = 5.0\\%$; $h_1 = 1.08$, $h_2 = 0.60\\text{ m}$; $t = 2.5\\text{ s}$; $a = 3.4\\text{ m/s}^2$\nFormula: for $S < L$: $L = \\dfrac{AS^2}{658}$, where $658 = 200(\\sqrt{h_1} + \\sqrt{h_2})^2$; $S = vt + \\dfrac{v^2}{2a}$\nSubstitution: $S = \\sqrt{658(180)/5.0} = 153.9\\text{ m} < L$, so the case holds; $153.9 = 2.5v + v^2/6.8$ gives $v = 24.95\\text{ m/s}$\nAnswer: $89.8\\text{ km/h}$.\n$116\\text{ km/h}$ leaves out the reaction distance. $99.0\\text{ km/h}$ takes the curve length as the sight distance. $68.5\\text{ km/h}$ uses $v^2/a$ for the braking distance.",
   "difficulty": "hard",
   "topic": "Highway engineering",
-  "reference": "Highway geometric design: crest curve for sight distance",
+  "reference": "Highway geometric design: speed allowed by a crest curve",
   "category": "problem",
   "math": true,
   "figure": {
    "type": "survey",
    "layout": {
     "kind": "vertical-curve",
-    "g1": 1.2,
-    "g2": -1.2,
+    "g1": 3.0,
+    "g2": -2.0,
     "labels": {
-     "g1": "+1.2%",
-     "g2": "-1.2%"
+     "g1": "+3.0%",
+     "g2": "-2.0%"
     }
    }
   }
@@ -333,18 +333,18 @@
  },
  {
   "id": "cmst-b02-017",
-  "question": "Surface cracks on a long retaining wall occur as a Poisson process averaging $0.8$ cracks per $10\\text{ m}$ of length. What is the probability of finding at least $2$ cracks in a $35\\text{ m}$ stretch?",
+  "question": "A delivery of $20$ precast drain covers contains $4$ cracked ones. An inspector picks $5$ covers at random, without replacement, and rejects the delivery if any of them is cracked. What is the probability that the delivery is rejected?",
   "options": [
-   "$93.9\\%$",
-   "$19.1\\%$",
-   "$23.8\\%$",
-   "$76.9\\%$"
+   "$67.2\\%$",
+   "$28.2\\%$",
+   "$47.0\\%$",
+   "$71.8\\%$"
   ],
   "answer": 3,
-  "explanation": "Given: rate $0.8$ per $10\\text{ m}$; length $35\\text{ m}$, so $\\lambda = 2.8$\nFormula: $P(X \\ge 2) = 1 - e^{-\\lambda}(1 + \\lambda)$\nSubstitution: $1 - e^{-2.8}(3.8) = 1 - 0.231$\nAnswer: $76.9\\%$.\n$93.9\\%$ is the probability of at least one crack. $19.1\\%$ keeps $\\lambda = 0.8$ without scaling to 35 m. $23.8\\%$ is the probability of exactly two.",
+  "explanation": "Given: $N = 20$, $4$ cracked; sample $n = 5$ without replacement\nFormula: $P(X \\ge 1) = 1 - \\dfrac{\\binom{16}{5}}{\\binom{20}{5}}$\nSubstitution: $1 - \\dfrac{4368}{15\\,504} = 1 - 0.282$\nAnswer: $71.8\\%$.\n$67.2\\%$ treats the picks as made with replacement, $1 - 0.8^5$. $28.2\\%$ is the chance the delivery is accepted. $47.0\\%$ is the chance of exactly one cracked cover.",
   "difficulty": "medium",
   "topic": "Probability and statistics",
-  "reference": "Probability: Poisson process over a scaled interval",
+  "reference": "Probability: sampling without replacement (hypergeometric)",
   "category": "problem",
   "math": true
  },
@@ -367,18 +367,18 @@
  },
  {
   "id": "cmst-b02-019",
-  "question": "A flexible pavement needs a structural number of $4.10$. The asphalt surface is $3.0\\text{ in}$ thick ($a_1 = 0.44$) and the granular subbase $8.0\\text{ in}$ ($a_3 = 0.11$, $m_3 = 0.90$). For the granular base, $a_2 = 0.14$ and $m_2 = 0.90$. What base thickness is required?",
+  "question": "In a laboratory CBR test, the corrected load on the $1\\,935\\text{ mm}^2$ piston is $5.6\\text{ kN}$ at $2.5\\text{ mm}$ penetration and $9.0\\text{ kN}$ at $5.0\\text{ mm}$. The standard crushed-stone stresses are $6.9\\text{ MPa}$ and $10.3\\text{ MPa}$ at these penetrations. The project specification takes the larger ratio. What CBR is reported?",
   "options": [
-   "$15.8\\text{ in}$",
-   "$13.6\\text{ in}$",
-   "$22.1\\text{ in}$",
-   "$32.5\\text{ in}$"
+   "$45.2\\%$",
+   "$41.9\\%$",
+   "$28.1\\%$",
+   "$67.4\\%$"
   ],
   "answer": 0,
-  "explanation": "Given: $SN = 4.10$; $D_1 = 3$, $D_3 = 8\\text{ in}$\nFormula: $SN = a_1D_1 + a_2m_2D_2 + a_3m_3D_3$\nSubstitution: $4.10 = 1.320 + 0.126D_2 + 0.792$\nAnswer: $D_2 = 15.8\\text{ in}$.\n$13.6\\text{ in}$ leaves out both drainage coefficients. $22.1\\text{ in}$ ignores the subbase. $32.5\\text{ in}$ gives the whole structural number to the base.",
+  "explanation": "Given: piston area $1935\\text{ mm}^2$; loads $5.6$ and $9.0\\text{ kN}$\nFormula: $\\text{CBR} = \\dfrac{\\text{test stress}}{\\text{standard stress}}(100)$ at the same penetration\nSubstitution: at $2.5\\text{ mm}$: $2.894/6.9 = 41.9\\%$; at $5.0\\text{ mm}$: $4.651/10.3 = 45.2\\%$\nAnswer: the larger value, $45.2\\%$.\n$41.9\\%$ stops at the $2.5\\text{ mm}$ value. $28.1\\%$ and $67.4\\%$ divide a test stress by the standard stress of the other penetration.",
   "difficulty": "medium",
   "topic": "Highway engineering",
-  "reference": "Flexible pavement: structural number design",
+  "reference": "Soil subgrade evaluation: California bearing ratio",
   "category": "problem",
   "math": true
  },
@@ -566,18 +566,18 @@
  },
  {
   "id": "cmst-b02-026",
-  "question": "A $60\\text{ kg}$ crate on a $30^\\circ$ ramp is tied by a light cable over a frictionless pulley at the top of the ramp to a hanging $50\\text{ kg}$ counterweight. The coefficient of kinetic friction on the ramp is $0.20$ and $g = 9.81\\text{ m/s}^2$. The counterweight is moving down. What is the acceleration of the system?",
+  "question": "A small bucket on a $6.0\\text{ m}$ hoist rope swings steadily in a horizontal circle of radius $2.0\\text{ m}$, the rope sweeping out a cone. Treat the bucket as a particle and use $g = 9.81\\text{ m/s}^2$. What is the time for one revolution?",
   "options": [
-   "$1.78\\text{ m/s}^2\\text{}$",
-   "$1.89\\text{ m/s}^2\\text{}$",
-   "$0.857\\text{ m/s}^2\\text{}$",
-   "$2.71\\text{ m/s}^2\\text{}$"
+   "$4.91\\text{ s}$",
+   "$2.84\\text{ s}$",
+   "$4.77\\text{ s}$",
+   "$0.759\\text{ s}$"
   ],
   "answer": 2,
-  "explanation": "Given: $m_1 = 60\\text{ kg}$ on the ramp; $m_2 = 50\\text{ kg}$ hanging; $\\mu = 0.20$\nFormula: $a = \\dfrac{g(m_2 - m_1\\sin 30^\\circ - \\mu m_1\\cos 30^\\circ)}{m_1 + m_2}$\nSubstitution: $a = \\dfrac{9.81(50 - 30 - 10.39)}{110}$\nAnswer: $a = 0.857\\text{ m/s}^2$.\n$1.78\\text{ m/s}^2$ ignores friction. $1.89\\text{ m/s}^2$ divides by the hanging mass only. $2.71\\text{ m/s}^2$ adds friction in the direction of motion.",
+  "explanation": "Given: rope $L = 6.0\\text{ m}$; circle radius $r = 2.0\\text{ m}$\nFormula: $\\tan\\theta = \\dfrac{\\omega^2 r}{g}$, so $T = 2\\pi\\sqrt{h/g}$ with $h = \\sqrt{L^2 - r^2}$\nSubstitution: $h = \\sqrt{36 - 4} = 5.657\\text{ m}$; $T = 2\\pi\\sqrt{5.657/9.81}$\nAnswer: $4.77\\text{ s}$.\n$4.91\\text{ s}$ uses the rope length as the height of the cone. $2.84\\text{ s}$ uses the radius as that height. $0.759\\text{ s}$ leaves out $2\\pi$.",
   "difficulty": "medium",
   "topic": "Physics for engineers",
-  "reference": "Dynamics: connected bodies, Newton's second law",
+  "reference": "Dynamics: conical pendulum",
   "category": "problem",
   "math": true
  },
@@ -668,18 +668,18 @@
  },
  {
   "id": "cmst-b02-032",
-  "question": "A compacted asphalt specimen has a bulk specific gravity of $2.370$. The maximum theoretical specific gravity of the mix is $2.480$, the aggregate bulk specific gravity is $2.680$, and the asphalt content is $5.2\\%$ by mass of total mix. What percentage of the voids in the mineral aggregate is filled with asphalt (VFA)?",
+  "question": "An asphalt mix has $5.2\\%$ total asphalt by mass of mix. The aggregate has a bulk specific gravity of $2.680$ and an effective specific gravity of $2.710$, and the asphalt has a specific gravity of $1.030$. What is the effective asphalt content, by mass of total mix?",
   "options": [
-   "$72.6\\%$",
-   "$61.7\\%$",
-   "$27.4\\%$",
-   "$11.7\\%$"
+   "$4.80\\%$",
+   "$5.60\\%$",
+   "$0.43\\%$",
+   "$2.27\\%$"
   ],
   "answer": 0,
-  "explanation": "Given: $G_{mb} = 2.370$; $G_{mm} = 2.480$; $G_{sb} = 2.680$; $P_s = 94.8\\%$\nFormula: $V_a = 100(1 - G_{mb}/G_{mm})$; $VMA = 100 - G_{mb}P_s/G_{sb}$; $VFA = 100(VMA - V_a)/VMA$\nSubstitution: $V_a = 4.44$; $VMA = 16.17$; $VFA = 100(11.73)/16.17$\nAnswer: $72.6\\%$.\n$61.7\\%$ takes $P_s = 100$. $27.4\\%$ is the air-filled share of VMA. $11.7\\%$ is the volume of effective asphalt as a percent of the whole mix.",
+  "explanation": "Given: $P_b = 5.2\\%$; $G_{sb} = 2.680$; $G_{se} = 2.710$; $G_b = 1.030$; $P_s = 94.8\\%$\nFormula: $P_{ba} = 100\\,\\dfrac{G_{se} - G_{sb}}{G_{sb}G_{se}}G_b$ (percent of aggregate); $P_{be} = P_b - \\dfrac{P_{ba}}{100}P_s$\nSubstitution: $P_{ba} = 0.426\\%$; $P_{be} = 5.2 - 0.00426(94.8)$\nAnswer: $4.80\\%$.\n$5.60\\%$ adds the absorbed asphalt. $0.43\\%$ is the absorbed asphalt itself. $2.27\\%$ leaves $G_{sb}G_{se}$ out of the denominator.",
   "difficulty": "medium",
   "topic": "Highway engineering",
-  "reference": "Asphalt mix design: volumetric properties",
+  "reference": "Asphalt mix design: absorbed and effective asphalt",
   "category": "problem",
   "math": true
  },
@@ -719,18 +719,18 @@
  },
  {
   "id": "cmst-b02-035",
-  "question": "A rope holding an $8.0\\text{ kN}$ load is wrapped $2.25$ full turns around a fixed horizontal pipe. Along the contact, the tension changes according to $dT/d\\theta = \\mu T$ with $\\mu = 0.25$. What is the smallest force at the free end that keeps the load from slipping down?",
+  "question": "A $200\\text{ t}$ barge moving at $3.0\\text{ m/s}$ in still water cuts its engine. The water resistance is $4.0v^2\\text{ kN}$, where $v$ is in $\\text{m/s}$. Neglecting other forces, how far does it travel while slowing to $1.0\\text{ m/s}$?",
   "options": [
-   "$1.37\\text{ kN}$",
-   "$0.233\\text{ kN}$",
-   "$4.56\\text{ kN}$",
-   "$1.76\\text{ kN}$"
+   "$22.2\\text{ m}$",
+   "$54.9\\text{ m}$",
+   "$100\\text{ m}$",
+   "$200\\text{ m}$"
   ],
   "answer": 1,
-  "explanation": "Given: load $= 8.0\\text{ kN}$; $\\theta = 2.25(2\\pi) = 14.14\\text{ rad}$; $\\mu = 0.25$\nFormula: integrating $dT/T = \\mu\\,d\\theta$ gives $T_{large} = T_{small}e^{\\mu\\theta}$\nSubstitution: $T_{small} = 8.0/e^{0.25(14.14)} = 8.0/34.27$\nAnswer: $0.233\\text{ kN}$.\n$1.37\\text{ kN}$ uses $\\pi$ radians per turn. $4.56\\text{ kN}$ uses the number of turns as the angle. $1.76\\text{ kN}$ replaces $e^{\\mu\\theta}$ with $1 + \\mu\\theta$.",
+  "explanation": "Given: $m = 200\\,000\\text{ kg}$; $R = kv^2$ with $k = 4\\,000\\text{ N}\\cdot\\text{s}^2\\text{/m}^2$; $v: 3.0 \\to 1.0\\text{ m/s}$\nFormula: $mv\\,\\dfrac{dv}{dx} = -kv^2$, so $x = \\dfrac{m}{k}\\ln\\dfrac{v_0}{v}$\nSubstitution: $x = 50\\ln 3$\nAnswer: $54.9\\text{ m}$.\n$22.2\\text{ m}$ holds the resistance at its starting value. $200\\text{ m}$ holds it at its final value. $100\\text{ m}$ takes the resistance as $4.0v$.",
   "difficulty": "medium",
   "topic": "Differential equations",
-  "reference": "Differential equations: rope friction on a drum",
+  "reference": "Differential equations: motion with resistance proportional to speed squared",
   "category": "problem",
   "math": true
  },
@@ -753,18 +753,18 @@
  },
  {
   "id": "cmst-b02-037",
-  "question": "In closed traverse ABCD, the measured sides are AB $= 150.0\\text{ m}$ at azimuth $40^\\circ$, BC $= 110.0\\text{ m}$ at azimuth $130^\\circ$ and CD $= 180.0\\text{ m}$ at azimuth $215^\\circ$ (azimuths from north). Side DA could not be measured. What is its length?",
+  "question": "To test a level tube with $2\\text{ mm}$ divisions, a staff $80\\text{ m}$ away is read with the bubble at one position, $1.512\\text{ m}$, and again after the bubble is moved $4$ divisions, $1.559\\text{ m}$. What is the radius of curvature of the tube?",
   "options": [
-   "$181\\text{ m}$",
-   "$103\\text{ m}$",
-   "$77.4\\text{ m}$",
-   "$129\\text{ m}$"
+   "$3.40\\text{ m}$",
+   "$54.5\\text{ m}$",
+   "$27.2\\text{ m}$",
+   "$13.6\\text{ m}$"
   ],
   "answer": 3,
-  "explanation": "Given: three sides with azimuths\nFormula: lat $= D\\cos\\alpha$, dep $= D\\sin\\alpha$; $DA = \\sqrt{(\\Sigma \\text{lat})^2 + (\\Sigma \\text{dep})^2}$\nSubstitution: $\\Sigma$lat $= -103.2$; $\\Sigma$dep $= +77.4$\nAnswer: $DA = 129\\text{ m}$.\n$181\\text{ m}$ adds the two components arithmetically. $103\\text{ m}$ is only the latitude of DA. $77.4\\text{ m}$ is only its departure.",
+  "explanation": "Given: staff change $0.047\\text{ m}$ at $80\\text{ m}$; bubble movement $4(2) = 8\\text{ mm}$\nFormula: tilt $\\theta = s/D$; bubble movement $= R\\theta$\nSubstitution: $\\theta = 0.047/80 = 5.875 \\times 10^{-4}\\text{ rad}$; $R = 0.008/\\theta$\nAnswer: $13.6\\text{ m}$.\n$3.40\\text{ m}$ uses the movement of one division with the tilt for four. $54.5\\text{ m}$ uses the tilt of one division with the movement of four. $27.2\\text{ m}$ halves the tilt, as if the staff change were twice the true value.",
   "difficulty": "medium",
   "topic": "Surveying and layout",
-  "reference": "Surveying: omitted measurement in a closed traverse",
+  "reference": "Surveying: sensitiveness of a level tube",
   "category": "problem",
   "math": true
  },
