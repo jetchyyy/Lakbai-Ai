@@ -60,7 +60,7 @@
    "$28{,}800\\text{ V/m}$"
   ],
   "answer": 0,
-  "explanation": "Given: uniform volume charge, $r = R/2$\nFormula: Gauss: $E(4\\pi r^2) = Q(r/R)^3/\\varepsilon_0$, so $E = \\dfrac{Qr}{4\\pi\\varepsilon_0 R^3}$\nSubstitution: $E = 8.988 \\times 10^9 (8 \\times 10^{-9})(0.05)/0.001$\nAnswer: $E = 3600$ V/m\n$28{,}800\\text{ V/m}$ treats all $8$ nC as inside the radius of $5$ cm. $7190\\text{ V/m}$ gives the field at the surface. $1800\\text{ V/m}$ takes half the value, as if the enclosed charge varied as $r^4$.",
+  "explanation": "Given: uniform volume charge, $r = R/2$\nFormula: Gauss: $E(4\\pi r^2) = Q(r/R)^3/\\varepsilon_0$, so $E = \\dfrac{Qr}{4\\pi\\varepsilon_0 R^3}$\nSubstitution: $E = 8.988 \\times 10^9 (8 \\times 10^{-9})(0.05)/0.001$\nAnswer: $E = 3600$ V/m\n$28{,}800\\text{ V/m}$ treats all $8$ nC as inside the radius of $5$ cm. $7190\\text{ V/m}$ gives the field at the surface. $1800\\text{ V/m}$ scales the surface field by $(r/R)^2$, although inside the sphere the field is proportional to $r$.",
   "difficulty": "hard",
   "topic": "Electromagnetism",
   "reference": "Electromagnetism: Gauss's law",
@@ -773,7 +773,7 @@
    "$5.00\\text{ kV}$"
   ],
   "answer": 0,
-  "explanation": "Given: $L = 0.5$ H, $I = 20$ A, $C = 2\\,\\mu$F\nFormula: all magnetic energy becomes electric: $\\tfrac12 LI^2 = \\tfrac12 CV^2$\nSubstitution: $V = 20\\sqrt{0.5/(2 \\times 10^{-6})}$\nAnswer: $V = 10.0$ kV\n$7.07\\text{ kV}$ omits the $\\tfrac12$ on the capacitor side. $14.1\\text{ kV}$ omits the $\\tfrac12$ on the inductor side. $5.00\\text{ kV}$ assumes half the energy is lost, although there is no resistance, and also drops the $\\tfrac12$.",
+  "explanation": "Given: $L = 0.5$ H, $I = 20$ A, $C = 2\\,\\mu$F\nFormula: all magnetic energy becomes electric: $\\tfrac12 LI^2 = \\tfrac12 CV^2$\nSubstitution: $V = 20\\sqrt{0.5/(2 \\times 10^{-6})}$\nAnswer: $V = 10.0$ kV\n$7.07\\text{ kV}$ omits the $\\tfrac12$ on the capacitor side. $14.1\\text{ kV}$ omits the $\\tfrac12$ on the inductor side. $5.00\\text{ kV}$ halves the correct voltage, borrowing the $\\tfrac12$ of the energy formula a second time.",
   "difficulty": "hard",
   "topic": "Electromagnetism",
   "reference": "Electromagnetism: stored magnetic energy",
@@ -2796,11 +2796,11 @@
   "options": [
    "$3.00\\text{ J}$",
    "$1.00\\text{ J}$",
-   "$2.12\\text{ J}$",
-   "$1.12\\text{ J}$"
+   "$2.13\\text{ J}$",
+   "$1.13\\text{ J}$"
   ],
   "answer": 2,
-  "explanation": "Given: DC steady state: inductor a short, capacitor open\nFormula: $i_L = 20/20 = 1$ A, $v_C = 15$ V, $W = \\tfrac12 Li^2 + \\tfrac12 Cv^2$\nSubstitution: $1.000 + 1.125$\nAnswer: $W = 2.13$ J\n$1.12\\text{ J}$ counts only the capacitor. $3.00\\text{ J}$ puts the full $20$ V on the capacitor. $1.00\\text{ J}$ counts only the inductor.",
+  "explanation": "Given: DC steady state: inductor a short, capacitor open\nFormula: $i_L = 20/20 = 1$ A, $v_C = 15$ V, $W = \\tfrac12 Li^2 + \\tfrac12 Cv^2$\nSubstitution: $1.000 + 1.125$\nAnswer: $W = 2.13$ J\n$1.13\\text{ J}$ counts only the capacitor. $3.00\\text{ J}$ puts the full $20$ V on the capacitor. $1.00\\text{ J}$ counts only the inductor.",
   "difficulty": "medium",
   "topic": "Electric circuits 1: DC and transients",
   "reference": "DC circuit analysis: steady state",
@@ -3503,7 +3503,7 @@
    "$15.0\\text{ A}$"
   ],
   "answer": 1,
-  "explanation": "Given: two points on the load line\nFormula: $r = \\Delta V/\\Delta I$, $E = V + Ir$, $I_{sc} = E/r$\nSubstitution: $r = 0.1\\,\\Omega$, $E = 12$ V\nAnswer: $I_{sc} = 120$ A\n$105\\text{ A}$ divides the lower reading by $r$. $115\\text{ A}$ divides the higher reading by $r$. $15.0\\text{ A}$ takes $r = 10.5/15$, a load resistance rather than the slope.",
+  "explanation": "Given: two points on the load line\nFormula: $r = \\Delta V/\\Delta I$, $E = V + Ir$, $I_{sc} = E/r$\nSubstitution: $r = 0.1\\,\\Omega$, $E = 12$ V\nAnswer: $I_{sc} = 120$ A\n$105\\text{ A}$ divides the lower reading by $r$. $115\\text{ A}$ divides the higher reading by $r$. $15.0\\text{ A}$ takes the larger of the two load currents as the short-circuit value.",
   "difficulty": "hard",
   "topic": "Electric circuits 1: DC and transients",
   "reference": "DC circuit analysis: source model",
