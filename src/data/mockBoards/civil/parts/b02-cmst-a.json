@@ -1,0 +1,788 @@
+[
+ {
+  "id": "cmst-b02-001",
+  "question": "An instrument is set $40\\text{ m}$ horizontally from a vertical hoist mast and follows a hoist car that rises at a steady $1.2\\text{ m/s}$. How fast is the vertical angle of the line of sight increasing when the car is $30\\text{ m}$ above the level of the instrument?",
+  "options": [
+   "$0.0300\\text{ rad/s}$",
+   "$0.0240\\text{ rad/s}$",
+   "$0.0192\\text{ rad/s}$",
+   "$0.0533\\text{ rad/s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $D = 40\\text{ m}$; $h = 30\\text{ m}$; $dh/dt = 1.2\\text{ m/s}$\nFormula: $\\tan\\theta = h/D$, so $\\dfrac{d\\theta}{dt} = \\dfrac{D}{D^2 + h^2}\\,\\dfrac{dh}{dt}$\nSubstitution: $\\dfrac{d\\theta}{dt} = \\dfrac{40}{40^2 + 30^2}(1.2)$\nAnswer: $0.0192\\text{ rad/s}$.\n$0.0300$ drops the $\\sec^2\\theta$ factor and uses $v/D$. $0.0240$ divides $v$ by the slant distance of $50\\text{ m}$. $0.0533$ puts $h^2$ alone in the denominator, using $D/h^2$.",
+  "difficulty": "medium",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: related rates with an inverse tangent",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-002",
+  "question": "A closed basement of $1\\,800\\text{ m}^3$ has $400\\text{ ppm}$ of carbon monoxide (by volume). Ventilation starts, supplying $150\\text{ m}^3\\text{/min}$ of air that carries $4\\text{ ppm}$, and the same flow is exhausted. Equipment inside keeps releasing $0.0036\\text{ m}^3\\text{/min}$ of the gas. Assuming complete mixing, how long until the concentration falls to $50\\text{ ppm}$?",
+  "options": [
+   "$33.9\\text{ min}$",
+   "$25.8\\text{ min}$",
+   "$11.3\\text{ min}$",
+   "$14.7\\text{ min}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V = 1800\\text{ m}^3$; $Q = 150\\text{ m}^3\\text{/min}$; $C_0 = 400$; $C_{in} = 4$; source $0.0036\\text{ m}^3\\text{/min}$\nFormula: $\\dfrac{dC}{dt} = \\dfrac{Q}{V}(C_{ss} - C)$, with $C_{ss} = C_{in} + 10^6 S/Q$\nSubstitution: $C_{ss} = 4 + 24 = 28\\text{ ppm}$; $50 = 28 + 372e^{-t/12}$, so $t = 12\\ln(372/22)$\nAnswer: $t = 33.9\\text{ min}$.\n$25.8\\text{ min}$ ignores the source inside. $11.3\\text{ min}$ keeps the initial rate of removal constant. $14.7\\text{ min}$ uses the base-10 logarithm.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: first-order linear mixing model",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-003",
+  "question": "On a project, $4\\%$ of welds are defective. A test flags a defective weld with probability $0.95$ and wrongly flags a sound weld with probability $0.08$. A weld is tested twice, the results being independent for a given weld condition, and is flagged both times. What is the probability that it is defective?",
+  "options": [
+   "$33.1\\%$",
+   "$90.3\\%$",
+   "$3.61\\%$",
+   "$85.5\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P(D) = 0.04$; $P(F|D) = 0.95$; $P(F|D') = 0.08$\nFormula: $P(D|FF) = \\dfrac{P(D)(0.95)^2}{P(D)(0.95)^2 + P(D')(0.08)^2}$\nSubstitution: $= \\dfrac{0.0361}{0.0361 + 0.96(0.0064)} = \\dfrac{0.0361}{0.04224}$\nAnswer: $85.5\\%$.\n$33.1\\%$ uses only one flag. $90.3\\%$ is $0.95^2$, the chance of two flags on a defective weld. $3.61\\%$ is the joint probability before dividing by the total probability of two flags.",
+  "difficulty": "hard",
+  "topic": "Probability and statistics",
+  "reference": "Probability: Bayes' theorem with repeated tests",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-004",
+  "question": "To check a bridge clearance, a level is set up and the following are read: backsight on a benchmark (elevation $52.360\\text{ m}$) $1.425\\text{ m}$; staff held upside down against the girder soffit $3.870\\text{ m}$; staff on the pavement directly below $1.610\\text{ m}$. What is the vertical clearance?",
+  "options": [
+   "$2.26\\text{ m}$",
+   "$5.48\\text{ m}$",
+   "$5.30\\text{ m}$",
+   "$3.87\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: inverted reading $3.870\\text{ m}$; pavement reading $1.610\\text{ m}$\nFormula: soffit $= HI + 3.870$; pavement $= HI - 1.610$; clearance $=$ soffit $-$ pavement\nSubstitution: $3.870 + 1.610$\nAnswer: $5.48\\text{ m}$.\n$2.26\\text{ m}$ subtracts the readings, ignoring the inversion. $5.30\\text{ m}$ uses the backsight in place of the pavement reading. $3.87\\text{ m}$ is only the height of the soffit above the line of sight.",
+  "difficulty": "easy",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: inverted staff reading",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-005",
+  "question": "A ₱1,500,000 loan is to be repaid in $5$ equal end-of-year payments at $9\\%$. Right after the second payment the rate rises to $12\\%$, and the remaining balance is to be paid in three equal end-of-year payments. What is the new annual payment?",
+  "options": [
+   "₱$416{,}115$",
+   "₱$406{,}424$",
+   "₱$303{,}404$",
+   "₱$385{,}638$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P =$ ₱1,500,000; $n = 5$; $9\\%$ then $12\\%$ after payment 2\nFormula: $A_1 = P(A/P, 9\\%, 5)$; balance $= A_1(P/A, 9\\%, 3)$; $A_2 = $ balance $(A/P, 12\\%, 3)$\nSubstitution: $A_1 = 385\\,638$; balance $= 976\\,162$; $A_2 = 976\\,162(0.41635)$\nAnswer: ₱406,424.\n₱416,115 applies 12% to the whole original loan over five years. ₱303,404 takes the balance as the loan minus two payments, ignoring interest. ₱385,638 keeps the old payment.",
+  "difficulty": "hard",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: loan with a change of interest rate",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-006",
+  "question": "A bolt comes loose from a construction hoist that is moving upward at $2.0\\text{ m/s}$. At that instant the bolt is $45\\text{ m}$ above the ground. Neglect air resistance and use $g = 9.81\\text{ m/s}^2$. How long after coming loose does it hit the ground?",
+  "options": [
+   "$3.03\\text{ s}$",
+   "$2.83\\text{ s}$",
+   "$3.44\\text{ s}$",
+   "$3.24\\text{ s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $v_0 = 2.0\\text{ m/s}$ upward; height $45\\text{ m}$\nFormula: $-45 = v_0 t - \\tfrac12 g t^2$\nSubstitution: $4.905t^2 - 2t - 45 = 0$\nAnswer: $t = 3.24\\text{ s}$.\n$3.03\\text{ s}$ takes the bolt as starting from rest. $2.83\\text{ s}$ takes the initial velocity downward. $3.44\\text{ s}$ adds the rise time to the fall time from 45 m, ignoring the height gained.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Kinematics: vertical motion with initial velocity",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-007",
+  "question": "Offsets from a base line to a curved boundary, taken every $4\\text{ m}$, are $2.0$, $6.5$, $8.8$, $9.4$, $7.6$ and $2.4\\text{ m}$. Estimate the area between the line and the boundary using Simpson's rules with no interval left out and no trapezoidal panels.",
+  "options": [
+   "$142\\text{ m}^2\\text{}$",
+   "$138\\text{ m}^2\\text{}$",
+   "$134\\text{ m}^2\\text{}$",
+   "$121\\text{ m}^2\\text{}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $h = 4\\text{ m}$; 5 intervals (odd)\nFormula: 1/3 rule over the first 2 intervals, $\\dfrac{h}{3}(y_0 + 4y_1 + y_2)$, then 3/8 rule over the last 3, $\\dfrac{3h}{8}(y_2 + 3y_3 + 3y_4 + y_5)$\nSubstitution: $\\dfrac{4}{3}(36.8) + 1.5(62.2) = 49.07 + 93.30$\nAnswer: $142\\text{ m}^2$.\n$138\\text{ m}^2$ is the trapezoidal rule. $134\\text{ m}^2$ forces the 1/3 rule over all five intervals with alternating 4 and 2. $121\\text{ m}^2$ applies the 1/3 rule to four intervals and drops the fifth.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: combined Simpson's rules",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Distance along base line (m)",
+   "yLabel": "Offset (m)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       2.0
+      ],
+      [
+       4,
+       6.5
+      ],
+      [
+       8,
+       8.8
+      ],
+      [
+       12,
+       9.4
+      ],
+      [
+       16,
+       7.6
+      ],
+      [
+       20,
+       2.4
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "cmst-b02-008",
+  "question": "A crest curve joins a $+1.2\\%$ grade to a $-1.2\\%$ grade. Stopping sight distance of $220\\text{ m}$ is required, with a driver eye height of $1.08\\text{ m}$ and an object height of $0.60\\text{ m}$. What minimum length of curve satisfies it? Check which sight distance case applies.",
+  "options": [
+   "$177\\text{ m}$",
+   "$272\\text{ m}$",
+   "$166\\text{ m}$",
+   "$82.9\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $A = 2.4\\%$; $S = 220\\text{ m}$; $h_1 = 1.08$, $h_2 = 0.60\\text{ m}$\nFormula: for $S < L$: $L = \\dfrac{AS^2}{200(\\sqrt{h_1} + \\sqrt{h_2})^2}$; for $S > L$: $L = 2S - \\dfrac{200(\\sqrt{h_1} + \\sqrt{h_2})^2}{A}$\nSubstitution: the first gives $177\\text{ m} < S$, so it does not apply; $L = 440 - 658/2.4$\nAnswer: $L = 166\\text{ m}$, which is less than $S$.\n$177\\text{ m}$ keeps the $S < L$ formula although its own result contradicts it. $272\\text{ m}$ uses the constant 404 for a different object height. $82.9\\text{ m}$ uses $S - 658/(2A)$, halving the whole expression.",
+  "difficulty": "hard",
+  "topic": "Highway engineering",
+  "reference": "Highway geometric design: crest curve for sight distance",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "survey",
+   "layout": {
+    "kind": "vertical-curve",
+    "g1": 1.2,
+    "g2": -1.2,
+    "labels": {
+     "g1": "+1.2%",
+     "g2": "-1.2%"
+    }
+   }
+  }
+ },
+ {
+  "id": "cmst-b02-009",
+  "question": "A road underpass has a semi-elliptical opening $14.0\\text{ m}$ wide at road level and $5.0\\text{ m}$ high at the centre. A load $4.2\\text{ m}$ high travels on the centreline and must keep a vertical clearance of at least $0.30\\text{ m}$ under the arch. What is the greatest width the load may have?",
+  "options": [
+   "$7.60\\text{ m}$",
+   "$4.43\\text{ m}$",
+   "$3.05\\text{ m}$",
+   "$6.10\\text{ m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $a = 7.0\\text{ m}$; $b = 5.0\\text{ m}$; required arch height at the load edge $y = 4.2 + 0.30 = 4.5\\text{ m}$\nFormula: $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$; width $= 2x$\nSubstitution: $x = 7\\sqrt{1 - (4.5/5)^2} = 3.05\\text{ m}$\nAnswer: width $= 6.10\\text{ m}$.\n$7.60\\text{ m}$ forgets the clearance and uses $y = 4.2$. $4.43\\text{ m}$ treats the arch as a parabola. $3.05\\text{ m}$ is only the half-width.",
+  "difficulty": "medium",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Analytic geometry: the ellipse",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-010",
+  "question": "Events A and B are mutually exclusive, and each has a probability greater than zero. Which statement about them is correct?",
+  "options": [
+   "They are independent, because neither one can cause the other to occur",
+   "They are dependent, because if one occurs the other cannot occur",
+   "They are independent, because their joint probability is equal to zero",
+   "They are complementary, because their probabilities must add up to one"
+  ],
+  "answer": 1,
+  "explanation": "Independence requires $P(A \\cap B) = P(A)P(B)$. Mutually exclusive events have $P(A \\cap B) = 0$ while $P(A)P(B) > 0$, so knowing that one occurred changes the chance of the other to zero: they are dependent.\nLack of a causal link is not the test for independence. A zero joint probability shows the opposite of independence here. Mutually exclusive events need not cover all outcomes, so their probabilities need not add to one.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Probability: independent and mutually exclusive events",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-011",
+  "question": "A hemispherical tank of radius $2.0\\text{ m}$, flat side up and open to the air, is full of water. It drains through a $75\\text{ mm}$ diameter orifice at its lowest point with a discharge coefficient of $0.60$. With $g = 9.81\\text{ m/s}^2$, how long does it take to empty?",
+  "options": [
+   "$50.5\\text{ min}$",
+   "$16.8\\text{ min}$",
+   "$23.5\\text{ min}$",
+   "$14.1\\text{ min}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $R = 2.0\\text{ m}$; $a = \\pi(0.0375)^2 = 0.004418\\text{ m}^2$; $C_d = 0.60$\nFormula: $-A(y)\\,dy = C_d a\\sqrt{2gy}\\,dt$, with $A(y) = \\pi(2Ry - y^2)$\nSubstitution: $t = \\dfrac{\\pi}{C_d a\\sqrt{2g}}\\int_0^2 (4y^{1/2} - y^{3/2})\\,dy = \\dfrac{14\\pi R^{5/2}}{15\\,C_d a\\sqrt{2g}} = 1413\\text{ s}$\nAnswer: $23.5\\text{ min}$.\n$50.5\\text{ min}$ treats the tank as a cylinder of radius $R$ and depth $R$. $16.8\\text{ min}$ divides the volume by the initial discharge. $14.1\\text{ min}$ leaves out $C_d$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: draining a tank of variable area",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-012",
+  "question": "$180\\text{ kg}$ of mixing water at $32^\\circ\\text{C}$ must be cooled to $20^\\circ\\text{C}$ by adding ice at $-5^\\circ\\text{C}$. Use specific heats of $4.19$ (water) and $2.10$ (ice) in $\\text{kJ/(kg}\\cdot\\text{K)}$ and a latent heat of fusion of $334\\text{ kJ/kg}$. Neglect other heat gains. What mass of ice is needed?",
+  "options": [
+   "$21.1\\text{ kg}$",
+   "$26.3\\text{ kg}$",
+   "$27.1\\text{ kg}$",
+   "$96.0\\text{ kg}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: water $180\\text{ kg}$, $32 \\to 20^\\circ\\text{C}$; ice from $-5^\\circ\\text{C}$\nFormula: heat lost by water $=$ $m[2.10(5) + 334 + 4.19(20)]$\nSubstitution: $180(4.19)(12) = 9050\\text{ kJ} = m(428.3)$\nAnswer: $m = 21.1\\text{ kg}$.\n$26.3\\text{ kg}$ forgets warming the melted ice to $20^\\circ$C. $27.1\\text{ kg}$ counts only the latent heat. $96.0\\text{ kg}$ leaves out the latent heat.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Heat: calorimetry with a change of phase",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-013",
+  "question": "A $-3\\%$ grade meets a $+4\\%$ grade at a PI of station $5+000$, elevation $120.00\\text{ m}$. A symmetrical parabolic curve must pass through the top of a culvert slab at station $5+030$, elevation $121.90\\text{ m}$, and that point must lie on the curve. What length of curve is required?",
+  "options": [
+   "$80.0\\text{ m}$",
+   "$180\\text{ m}$",
+   "$217\\text{ m}$",
+   "$20.0\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $g_1 = -0.03$; $g_2 = +0.04$; point $30\\text{ m}$ past the PI\nFormula: $y = y_{PC} + g_1 x + \\dfrac{g_2 - g_1}{2L}x^2$, with $x = L/2 + 30$ and $y_{PC} = 120 + 0.015L$\nSubstitution: $121.9 = 119.1 + 0.035(L/2 + 30)^2/L$, so $L^2 - 200L + 3600 = 0$\nAnswer: $L = 180\\text{ m}$.\n$20.0\\text{ m}$ is the other root, whose curve ends before the point. $80.0\\text{ m}$ takes the offset from the forward tangent as the offset at the PI. $217\\text{ m}$ takes the whole $1.90\\text{ m}$ above the PI as the middle offset.",
+  "difficulty": "hard",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: vertical curve through a fixed point",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "survey",
+   "layout": {
+    "kind": "vertical-curve",
+    "g1": -3,
+    "g2": 4,
+    "labels": {
+     "g1": "-3%",
+     "g2": "+4%",
+     "PI": "PI 5+000, 120.00 m"
+    }
+   }
+  }
+ },
+ {
+  "id": "cmst-b02-014",
+  "question": "An excavator costs ₱6,000,000, has a salvage value of ₱600,000 and a rated life of $12\\,000$ operating hours. It works $1\\,500$ hours in the first year and $2\\,200$ hours in the second. By the working-hours method, what is its book value at the end of the second year?",
+  "options": [
+   "₱$4{,}150{,}000$",
+   "₱$5{,}010{,}000$",
+   "₱$1{,}665{,}000$",
+   "₱$4{,}335{,}000$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C =$ ₱6,000,000; $S =$ ₱600,000; life $12\\,000$ h; used $3\\,700$ h\nFormula: $BV = C - (C - S)\\dfrac{\\text{hours used}}{\\text{rated hours}}$\nSubstitution: $6\\,000\\,000 - 5\\,400\\,000(3700/12000)$\nAnswer: ₱4,335,000.\n₱4,150,000 ignores the salvage value. ₱5,010,000 charges only the second year's hours. ₱1,665,000 is the accumulated depreciation, not the book value.",
+  "difficulty": "easy",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: working-hours depreciation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-015",
+  "question": "The central angle $\\theta$ (in radians) of a flow segment in a circular pipe satisfies $\\theta - \\sin\\theta = 2.5$. Starting from $\\theta_0 = 2.5$, what is $\\theta_1$ after one Newton-Raphson iteration?",
+  "options": [
+   "$2.17\\text{ rad}$",
+   "$5.51\\text{ rad}$",
+   "$2.83\\text{ rad}$",
+   "$3.25\\text{ rad}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $f(\\theta) = \\theta - \\sin\\theta - 2.5$; $\\theta_0 = 2.5$\nFormula: $\\theta_1 = \\theta_0 - f(\\theta_0)/f'(\\theta_0)$, with $f'(\\theta) = 1 - \\cos\\theta$\nSubstitution: $f = -0.5985$; $f' = 1.801$; $\\theta_1 = 2.5 + 0.332$\nAnswer: $\\theta_1 = 2.83\\text{ rad}$.\n$2.17\\text{ rad}$ adds $f/f'$ with the wrong sign. $5.51\\text{ rad}$ uses $f' = 1 + \\cos\\theta$. $3.25\\text{ rad}$ differentiates only the sine term, using $f' = -\\cos\\theta$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Newton-Raphson",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-016",
+  "question": "Two level passages meet at a right angle. One is $4.8\\text{ m}$ wide and the other is $1.8\\text{ m}$ wide. A straight rigid pipe of negligible diameter is carried horizontally from one passage into the other. What is the longest pipe that can get around the corner?",
+  "options": [
+   "$9.00\\text{ m}$",
+   "$9.33\\text{ m}$",
+   "$6.60\\text{ m}$",
+   "$5.13\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $a = 4.8\\text{ m}$; $b = 1.8\\text{ m}$\nFormula: the longest pipe equals the MINIMUM of $L(\\theta) = \\dfrac{a}{\\sin\\theta} + \\dfrac{b}{\\cos\\theta}$; setting $dL/d\\theta = 0$ gives $\\tan^3\\theta = a/b$ and $L = (a^{2/3} + b^{2/3})^{3/2}$\nSubstitution: $L = (4.8^{2/3} + 1.8^{2/3})^{3/2} = (2.846 + 1.480)^{3/2}$\nAnswer: $L = 9.00\\text{ m}$.\n$9.33\\text{ m}$ assumes the critical position is at $45^\\circ$. $6.60\\text{ m}$ adds the two widths. $5.13\\text{ m}$ is the diagonal of the corner square $\\sqrt{a^2 + b^2}$.",
+  "difficulty": "hard",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: maxima and minima",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-017",
+  "question": "Surface cracks on a long retaining wall occur as a Poisson process averaging $0.8$ cracks per $10\\text{ m}$ of length. What is the probability of finding at least $2$ cracks in a $35\\text{ m}$ stretch?",
+  "options": [
+   "$93.9\\%$",
+   "$19.1\\%$",
+   "$23.8\\%$",
+   "$76.9\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: rate $0.8$ per $10\\text{ m}$; length $35\\text{ m}$, so $\\lambda = 2.8$\nFormula: $P(X \\ge 2) = 1 - e^{-\\lambda}(1 + \\lambda)$\nSubstitution: $1 - e^{-2.8}(3.8) = 1 - 0.231$\nAnswer: $76.9\\%$.\n$93.9\\%$ is the probability of at least one crack. $19.1\\%$ keeps $\\lambda = 0.8$ without scaling to 35 m. $23.8\\%$ is the probability of exactly two.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Probability: Poisson process over a scaled interval",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-018",
+  "question": "A loose steel gauge rests on a form table that vibrates vertically in simple harmonic motion with an amplitude of $1.5\\text{ mm}$. With $g = 9.81\\text{ m/s}^2$, above what frequency does the gauge begin to leave the table?",
+  "options": [
+   "$80.9\\text{ Hz}$",
+   "$12.9\\text{ Hz}$",
+   "$9.10\\text{ Hz}$",
+   "$18.2\\text{ Hz}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $A = 0.0015\\text{ m}$\nFormula: contact is lost when the peak downward acceleration $A\\omega^2$ exceeds $g$, with $f = \\omega/2\\pi$\nSubstitution: $\\omega = \\sqrt{9.81/0.0015} = 80.9\\text{ rad/s}$; $f = 80.9/2\\pi$\nAnswer: $f = 12.9\\text{ Hz}$.\n$80.9$ is the angular frequency taken as hertz. $9.10\\text{ Hz}$ uses the peak-to-peak movement of 3 mm as the amplitude. $18.2\\text{ Hz}$ halves the amplitude.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Simple harmonic motion: loss of contact",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-019",
+  "question": "A flexible pavement needs a structural number of $4.10$. The asphalt surface is $3.0\\text{ in}$ thick ($a_1 = 0.44$) and the granular subbase $8.0\\text{ in}$ ($a_3 = 0.11$, $m_3 = 0.90$). For the granular base, $a_2 = 0.14$ and $m_2 = 0.90$. What base thickness is required?",
+  "options": [
+   "$15.8\\text{ in}$",
+   "$13.6\\text{ in}$",
+   "$22.1\\text{ in}$",
+   "$32.5\\text{ in}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $SN = 4.10$; $D_1 = 3$, $D_3 = 8\\text{ in}$\nFormula: $SN = a_1D_1 + a_2m_2D_2 + a_3m_3D_3$\nSubstitution: $4.10 = 1.320 + 0.126D_2 + 0.792$\nAnswer: $D_2 = 15.8\\text{ in}$.\n$13.6\\text{ in}$ leaves out both drainage coefficients. $22.1\\text{ in}$ ignores the subbase. $32.5\\text{ in}$ gives the whole structural number to the base.",
+  "difficulty": "medium",
+  "topic": "Highway engineering",
+  "reference": "Flexible pavement: structural number design",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-020",
+  "question": "The sway of a test frame obeys $y'' + 3y' + 16y = 0$, with $t$ in seconds. What is the time between two successive positive peaks of the motion?",
+  "options": [
+   "$1.57\\text{ s}$",
+   "$2.37\\text{ s}$",
+   "$1.69\\text{ s}$",
+   "$1.47\\text{ s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $y'' + 3y' + 16y = 0$\nFormula: roots $r = -1.5 \\pm i\\omega_d$, with $\\omega_d = \\sqrt{16 - 1.5^2}$; period $T_d = 2\\pi/\\omega_d$\nSubstitution: $\\omega_d = \\sqrt{13.75} = 3.708\\text{ rad/s}$; $T_d = 2\\pi/3.708$\nAnswer: $T_d = 1.69\\text{ s}$.\n$1.57\\text{ s}$ is the undamped period. $2.37\\text{ s}$ uses $\\sqrt{16 - 3^2}$ without halving the damping term. $1.47\\text{ s}$ adds $1.5^2$ instead of subtracting it.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: underdamped free vibration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-021",
+  "question": "A contractor can buy a generator for ₱850,000 (salvage ₱100,000 after $5$ years) and run it at ₱220 per hour, or rent one at ₱650 per hour with operation included. Money costs $10\\%$ per year. Above how many hours of use per year is buying cheaper?",
+  "options": [
+   "$521\\text{ h}$",
+   "$349\\text{ h}$",
+   "$483\\text{ h}$",
+   "$320\\text{ h}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P =$ ₱850,000; $S =$ ₱100,000; $n = 5$; $i = 10\\%$\nFormula: $P(A/P) - S(A/F) + 220h = 650h$\nSubstitution: $850\\,000(0.26380) - 100\\,000(0.16380) = 207\\,850$; $h = 207\\,850/430$\nAnswer: $483\\text{ h}$ per year.\n$521\\text{ h}$ ignores the salvage value. $349\\text{ h}$ uses straight-line recovery with no interest. $320\\text{ h}$ divides by the full rental rate, ignoring the running cost of the owned unit.",
+  "difficulty": "hard",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: break-even between owning and renting",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-022",
+  "question": "In a two-peg test, pegs A and B are $60\\text{ m}$ apart. With the level midway, the rod reads $1.482\\text{ m}$ on A and $1.927\\text{ m}$ on B. With the level set close beside A, it reads $1.605\\text{ m}$ on A and $2.068\\text{ m}$ on B. Ignoring curvature, refraction and the distance from the level to A, by what angle is the line of sight inclined to the horizontal?",
+  "options": [
+   "$30.9\\text{ seconds}$",
+   "$124\\text{ seconds}$",
+   "$423\\text{ seconds}$",
+   "$61.9\\text{ seconds}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: true difference $1.927 - 1.482 = 0.445\\text{ m}$; apparent difference $2.068 - 1.605 = 0.463\\text{ m}$\nFormula: inclination $=$ error $/$ distance, in radians\nSubstitution: $(0.463 - 0.445)/60 = 0.0003\\text{ rad} = 0.0003(206\\,265)$\nAnswer: $61.9$ seconds (line of sight tilted upward).\n$30.9$ divides by twice the distance. $124$ divides by the 30 m half distance. $423$ compares the two readings on A, which differ only because the instrument height changed.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: two-peg test",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-023",
+  "question": "Solve $y'' = x + y$ with $y(0) = 0$ and $y(1) = 0$ by central finite differences with $h = 1/3$. What is the approximate value of $y$ at $x = 1/3$?",
+  "options": [
+   "$-0.0494$",
+   "$-0.0440$",
+   "$-0.0560$",
+   "$-0.208$"
+  ],
+  "answer": 1,
+  "explanation": "Given: interior points $x_1 = 1/3$, $x_2 = 2/3$; $y_0 = y_3 = 0$\nFormula: $\\dfrac{y_{i-1} - 2y_i + y_{i+1}}{h^2} = x_i + y_i$\nSubstitution: $-\\dfrac{19}{9}y_1 + y_2 = \\dfrac{1}{27}$ and $y_1 - \\dfrac{19}{9}y_2 = \\dfrac{2}{27}$, so $y_1 = -37/840$\nAnswer: $y_1 = -0.0440$.\n$-0.0494$ drops the $y_i$ term on the right. $-0.0560$ is the value at $x = 2/3$. $-0.208$ leaves out $h^2$.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: finite-difference boundary value problem",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-024",
+  "question": "The roof of a small water tank is formed by revolving the curve $z = 4 - x^2/4$, from $x = 0$ to $x = 4$ (in metres), about the vertical $z$-axis. What is the curved surface area of the roof?",
+  "options": [
+   "$85.3\\text{ m}^2\\text{}$",
+   "$71.1\\text{ m}^2\\text{}$",
+   "$151\\text{ m}^2\\text{}$",
+   "$50.3\\text{ m}^2\\text{}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $z = 4 - x^2/4$; $0 \\le x \\le 4\\text{ m}$\nFormula: $S = \\int_0^4 2\\pi x\\sqrt{1 + (dz/dx)^2}\\,dx$, with $dz/dx = -x/2$\nSubstitution: $S = \\dfrac{8\\pi}{3}\\left[\\left(1 + \\dfrac{x^2}{4}\\right)^{3/2}\\right]_0^4 = \\dfrac{8\\pi}{3}(5^{3/2} - 1)$\nAnswer: $S = 85.3\\text{ m}^2$.\n$71.1\\text{ m}^2$ is a cone with the same base and height. $151\\text{ m}^2$ leaves out the square root in the arc element. $50.3\\text{ m}^2$ is only the plan area.",
+  "difficulty": "medium",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: area of a surface of revolution",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "x (m)",
+   "yLabel": "z (m)",
+   "series": [
+    {
+     "points": [
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.25,
+       3.984375
+      ],
+      [
+       0.5,
+       3.9375
+      ],
+      [
+       0.75,
+       3.859375
+      ],
+      [
+       1.0,
+       3.75
+      ],
+      [
+       1.25,
+       3.609375
+      ],
+      [
+       1.5,
+       3.4375
+      ],
+      [
+       1.75,
+       3.234375
+      ],
+      [
+       2.0,
+       3.0
+      ],
+      [
+       2.25,
+       2.734375
+      ],
+      [
+       2.5,
+       2.4375
+      ],
+      [
+       2.75,
+       2.109375
+      ],
+      [
+       3.0,
+       1.75
+      ],
+      [
+       3.25,
+       1.359375
+      ],
+      [
+       3.5,
+       0.9375
+      ],
+      [
+       3.75,
+       0.484375
+      ],
+      [
+       4.0,
+       0.0
+      ]
+     ],
+     "label": "z = 4 - x²/4"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cmst-b02-025",
+  "question": "A precast panel fits into a cast opening. The opening width is normal with mean $2\\,412\\text{ mm}$ and standard deviation $4\\text{ mm}$; the panel width is normal with mean $2\\,400\\text{ mm}$ and standard deviation $3\\text{ mm}$; the two are independent. The joint sealant needs a total gap of at least $4\\text{ mm}$. What is the probability that the gap is too small? Table values $P(Z < -z)$: $z = 1.14$, $0.127$; $1.60$, $0.0548$; $2.40$, $0.0082$; $3.02$, $0.0013$.",
+  "options": [
+   "$12.7\\%$",
+   "$5.48\\%$",
+   "$0.130\\%$",
+   "$0.820\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: gap $G = W_o - W_p$; $\\mu_G = 12\\text{ mm}$\nFormula: $\\sigma_G = \\sqrt{4^2 + 3^2}$; $z = \\dfrac{4 - \\mu_G}{\\sigma_G}$\nSubstitution: $\\sigma_G = 5\\text{ mm}$; $z = (4 - 12)/5 = -1.60$\nAnswer: $P = 5.48\\%$.\n$12.7\\%$ adds the standard deviations. $0.130\\%$ subtracts the variances. $0.820\\%$ finds the chance of a gap below zero instead of below 4 mm.",
+  "difficulty": "hard",
+  "topic": "Probability and statistics",
+  "reference": "Statistics: difference of independent normal variables",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-026",
+  "question": "A $60\\text{ kg}$ crate on a $30^\\circ$ ramp is tied by a light cable over a frictionless pulley at the top of the ramp to a hanging $50\\text{ kg}$ counterweight. The coefficient of kinetic friction on the ramp is $0.20$ and $g = 9.81\\text{ m/s}^2$. The counterweight is moving down. What is the acceleration of the system?",
+  "options": [
+   "$1.78\\text{ m/s}^2\\text{}$",
+   "$1.89\\text{ m/s}^2\\text{}$",
+   "$0.857\\text{ m/s}^2\\text{}$",
+   "$2.71\\text{ m/s}^2\\text{}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $m_1 = 60\\text{ kg}$ on the ramp; $m_2 = 50\\text{ kg}$ hanging; $\\mu = 0.20$\nFormula: $a = \\dfrac{g(m_2 - m_1\\sin 30^\\circ - \\mu m_1\\cos 30^\\circ)}{m_1 + m_2}$\nSubstitution: $a = \\dfrac{9.81(50 - 30 - 10.39)}{110}$\nAnswer: $a = 0.857\\text{ m/s}^2$.\n$1.78\\text{ m/s}^2$ ignores friction. $1.89\\text{ m/s}^2$ divides by the hanging mass only. $2.71\\text{ m/s}^2$ adds friction in the direction of motion.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Dynamics: connected bodies, Newton's second law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-027",
+  "question": "The degree of hydration $\\alpha$ of a paste is modelled by $d\\alpha/dt = k(1 - \\alpha)^2$ with $\\alpha = 0$ at $t = 0$. If $\\alpha = 0.50$ at $3\\text{ days}$, what does the model give at $14\\text{ days}$?",
+  "options": [
+   "$82.4\\%$",
+   "$96.1\\%$",
+   "$89.3\\%$",
+   "$78.6\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $\\alpha(0) = 0$; $\\alpha(3) = 0.50$\nFormula: separating and integrating gives $\\dfrac{1}{1 - \\alpha} = 1 + kt$\nSubstitution: $2 = 1 + 3k$, so $k = 1/3$ per day; $\\dfrac{1}{1-\\alpha} = 1 + 14/3 = 5.667$\nAnswer: $\\alpha = 82.4\\%$.\n$96.1\\%$ uses a first-order law $d\\alpha/dt = k(1-\\alpha)$. $89.3\\%$ drops the constant of integration before finding $k$. $78.6\\%$ finds $k$ correctly but drops the $1$ at 14 days.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: separable rate equation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-028",
+  "question": "A supplier offers a plate compactor for ₱500,000 cash, or for six payments of ₱90,000 at the end of each of the next six months. What effective annual interest rate is the buyer paying if the instalment plan is chosen?",
+  "options": [
+   "$26.9\\%$",
+   "$16.6\\%$",
+   "$16.0\\%$",
+   "$30.5\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: present value ₱500,000; $A =$ ₱90,000; $n = 6$ months\nFormula: $500\\,000 = 90\\,000\\,\\dfrac{1 - (1+i)^{-6}}{i}$; effective annual rate $= (1+i)^{12} - 1$\nSubstitution: by trial $i = 2.24\\%$ per month; $(1.0224)^{12} - 1$\nAnswer: $30.5\\%$.\n$26.9\\%$ is the nominal rate $12i$. $16.6\\%$ compounds the 8% total extra twice a year, as if all of it were due after six months. $16.0\\%$ doubles that 8% with no compounding.",
+  "difficulty": "hard",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: rate of return of an instalment plan",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-029",
+  "question": "A trapezoidal lot has two parallel sides: a $40\\text{ m}$ road frontage and a $70\\text{ m}$ rear line, $90\\text{ m}$ apart. The other two sides are straight. The lot is to be split into two equal areas by a fence parallel to the road. How far from the road should the fence be?",
+  "options": [
+   "$45.0\\text{ m}$",
+   "$51.0\\text{ m}$",
+   "$57.0\\text{ m}$",
+   "$39.0\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $a = 40\\text{ m}$; $b = 70\\text{ m}$; depth $90\\text{ m}$\nFormula: dividing width $w = \\sqrt{(a^2 + b^2)/2}$; distance $= 90(w - a)/(b - a)$\nSubstitution: $w = 57.01\\text{ m}$; distance $= 90(17.01)/30$\nAnswer: $51.0\\text{ m}$.\n$45.0\\text{ m}$ halves the depth. $57.0\\text{ m}$ is the fence length, not its distance. $39.0\\text{ m}$ is measured from the rear line.",
+  "difficulty": "hard",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: partition of land",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-030",
+  "question": "The bisection method is applied to $f(x) = x\\ln x - 4 = 0$ on the interval $[2, 6]$. What is the third midpoint computed?",
+  "options": [
+   "$3.00$",
+   "$4.00$",
+   "$3.25$",
+   "$3.50$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $f(2) < 0$, $f(6) > 0$\nFormula: $x_m = (x_L + x_U)/2$, keeping the half where $f$ changes sign\nSubstitution: $x_1 = 4$ ($f = 1.55$), interval $[2,4]$; $x_2 = 3$ ($f = -0.70$), interval $[3,4]$; $x_3 = 3.5$\nAnswer: $3.50$.\n$4.00$ is the first midpoint and $3.00$ is the second. $3.25$ is the fourth.",
+  "difficulty": "easy",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: bisection",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-031",
+  "question": "The volume of a cylindrical column is computed from its measured diameter and height. The diameter may be in error by $1.5\\%$ and the height by $2.0\\%$. Using differentials, what is the maximum percentage error in the computed volume?",
+  "options": [
+   "$3.50\\%$",
+   "$5.50\\%$",
+   "$5.00\\%$",
+   "$3.61\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $dD/D = 0.015$; $dh/h = 0.020$\nFormula: $V = \\pi D^2 h/4$, so $dV/V = 2\\,dD/D + dh/h$\nSubstitution: $dV/V = 2(1.5\\%) + 2.0\\%$\nAnswer: $5.00\\%$.\n$3.50\\%$ forgets that the diameter is squared. $5.50\\%$ doubles the height error instead of the diameter error. $3.61\\%$ combines the terms as a root sum of squares, which is a probable error and not the maximum.",
+  "difficulty": "easy",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: differentials and error propagation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-032",
+  "question": "A compacted asphalt specimen has a bulk specific gravity of $2.370$. The maximum theoretical specific gravity of the mix is $2.480$, the aggregate bulk specific gravity is $2.680$, and the asphalt content is $5.2\\%$ by mass of total mix. What percentage of the voids in the mineral aggregate is filled with asphalt (VFA)?",
+  "options": [
+   "$72.6\\%$",
+   "$61.7\\%$",
+   "$27.4\\%$",
+   "$11.7\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $G_{mb} = 2.370$; $G_{mm} = 2.480$; $G_{sb} = 2.680$; $P_s = 94.8\\%$\nFormula: $V_a = 100(1 - G_{mb}/G_{mm})$; $VMA = 100 - G_{mb}P_s/G_{sb}$; $VFA = 100(VMA - V_a)/VMA$\nSubstitution: $V_a = 4.44$; $VMA = 16.17$; $VFA = 100(11.73)/16.17$\nAnswer: $72.6\\%$.\n$61.7\\%$ takes $P_s = 100$. $27.4\\%$ is the air-filled share of VMA. $11.7\\%$ is the volume of effective asphalt as a percent of the whole mix.",
+  "difficulty": "medium",
+  "topic": "Highway engineering",
+  "reference": "Asphalt mix design: volumetric properties",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-033",
+  "question": "Driven pile lengths on a site are normally distributed. $10\\%$ of the piles are longer than $18.6\\text{ m}$ and $5\\%$ are shorter than $14.2\\text{ m}$. Use $z = 1.282$ for a $10\\%$ tail and $z = 1.645$ for a $5\\%$ tail. What is the standard deviation of the pile length?",
+  "options": [
+   "$1.50\\text{ m}$",
+   "$1.34\\text{ m}$",
+   "$1.72\\text{ m}$",
+   "$12.1\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $P(X > 18.6) = 0.10$; $P(X < 14.2) = 0.05$\nFormula: $18.6 = \\mu + 1.282\\sigma$ and $14.2 = \\mu - 1.645\\sigma$\nSubstitution: subtracting, $4.4 = (1.282 + 1.645)\\sigma$\nAnswer: $\\sigma = 1.50\\text{ m}$.\n$1.34\\text{ m}$ uses $1.645$ for both tails. $1.72\\text{ m}$ uses $1.282$ for both. $12.1\\text{ m}$ subtracts the two $z$ values as if both limits were on the same side of the mean.",
+  "difficulty": "hard",
+  "topic": "Probability and statistics",
+  "reference": "Statistics: normal distribution, solving for parameters",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-034",
+  "question": "A $1\\,200\\text{ kg}$ bucket hangs from a crane on a light cable. It is held with the cable $30^\\circ$ from the vertical and released from rest. Treating it as a particle and using $g = 9.81\\text{ m/s}^2$, what is the cable tension as it passes the lowest point?",
+  "options": [
+   "$11.8\\text{ kN}$",
+   "$10.2\\text{ kN}$",
+   "$13.4\\text{ kN}$",
+   "$14.9\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $m = 1200\\text{ kg}$; $\\theta_0 = 30^\\circ$\nFormula: $v^2 = 2gL(1 - \\cos\\theta_0)$; $T = mg + mv^2/L = mg(3 - 2\\cos\\theta_0)$\nSubstitution: $T = 1200(9.81)(3 - 1.732)$\nAnswer: $T = 14.9\\text{ kN}$.\n$11.8\\text{ kN}$ is the weight alone. $10.2\\text{ kN}$ is the tension at the release position. $13.4\\text{ kN}$ uses $v^2 = gL(1-\\cos\\theta_0)$, missing the 2.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Energy conservation and circular motion",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-035",
+  "question": "A rope holding an $8.0\\text{ kN}$ load is wrapped $2.25$ full turns around a fixed horizontal pipe. Along the contact, the tension changes according to $dT/d\\theta = \\mu T$ with $\\mu = 0.25$. What is the smallest force at the free end that keeps the load from slipping down?",
+  "options": [
+   "$1.37\\text{ kN}$",
+   "$0.233\\text{ kN}$",
+   "$4.56\\text{ kN}$",
+   "$1.76\\text{ kN}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: load $= 8.0\\text{ kN}$; $\\theta = 2.25(2\\pi) = 14.14\\text{ rad}$; $\\mu = 0.25$\nFormula: integrating $dT/T = \\mu\\,d\\theta$ gives $T_{large} = T_{small}e^{\\mu\\theta}$\nSubstitution: $T_{small} = 8.0/e^{0.25(14.14)} = 8.0/34.27$\nAnswer: $0.233\\text{ kN}$.\n$1.37\\text{ kN}$ uses $\\pi$ radians per turn. $4.56\\text{ kN}$ uses the number of turns as the angle. $1.76\\text{ kN}$ replaces $e^{\\mu\\theta}$ with $1 + \\mu\\theta$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: rope friction on a drum",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-036",
+  "question": "The equation $x^3 - x - 2 = 0$ has a root near $x = 1.52$. Which fixed-point iteration converges to it from a starting value close to the root?",
+  "options": [
+   "$x_{n+1} = x_n^3 - 2$",
+   "$x_{n+1} = 2/(x_n^2 - 1)$",
+   "$x_{n+1} = (x_n + 2)^{1/3}$",
+   "$x_{n+1} = (x_n + 2)/x_n^2$"
+  ],
+  "answer": 2,
+  "explanation": "A form $x = g(x)$ converges near the root when $|g'(x)| < 1$ there. For $g = (x+2)^{1/3}$, $g' = \\tfrac13(x+2)^{-2/3} \\approx 0.14$, so it converges.\nFor $x^3 - 2$, $g' = 3x^2 \\approx 6.9$. For $2/(x^2 - 1)$, $|g'| = 4x/(x^2-1)^2 \\approx 3.5$. For $(x+2)/x^2$, $|g'| = 1/x^2 + 4/x^3 \\approx 1.6$. All three diverge.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: convergence of fixed-point iteration",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-037",
+  "question": "In closed traverse ABCD, the measured sides are AB $= 150.0\\text{ m}$ at azimuth $40^\\circ$, BC $= 110.0\\text{ m}$ at azimuth $130^\\circ$ and CD $= 180.0\\text{ m}$ at azimuth $215^\\circ$ (azimuths from north). Side DA could not be measured. What is its length?",
+  "options": [
+   "$181\\text{ m}$",
+   "$103\\text{ m}$",
+   "$77.4\\text{ m}$",
+   "$129\\text{ m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: three sides with azimuths\nFormula: lat $= D\\cos\\alpha$, dep $= D\\sin\\alpha$; $DA = \\sqrt{(\\Sigma \\text{lat})^2 + (\\Sigma \\text{dep})^2}$\nSubstitution: $\\Sigma$lat $= -103.2$; $\\Sigma$dep $= +77.4$\nAnswer: $DA = 129\\text{ m}$.\n$181\\text{ m}$ adds the two components arithmetically. $103\\text{ m}$ is only the latitude of DA. $77.4\\text{ m}$ is only its departure.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: omitted measurement in a closed traverse",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b02-038",
+  "question": "A road project has a first cost of ₱40 million, yearly user benefits of ₱7.5 million, yearly disbenefits of ₱0.8 million and yearly operation and maintenance of ₱1.2 million, all over $20$ years at $10\\%$. What is its modified benefit-cost ratio (operation and maintenance subtracted in the numerator)?",
+  "options": [
+   "$1.14$",
+   "$1.17$",
+   "$1.12$",
+   "$1.34$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $B = 7.5$, $D = 0.8$, $OM = 1.2$ (₱ million per year); first cost 40; $(P/A, 10\\%, 20) = 8.514$\nFormula: modified $B/C = \\dfrac{PW(B - D - OM)}{\\text{first cost}}$\nSubstitution: $\\dfrac{(7.5 - 0.8 - 1.2)(8.514)}{40} = 46.82/40$\nAnswer: $1.17$.\n$1.14$ is the conventional ratio, with O&M in the denominator. $1.12$ treats both disbenefits and O&M as costs. $1.34$ leaves the disbenefits out.",
+  "difficulty": "medium",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: modified benefit-cost ratio",
+  "category": "problem",
+  "math": true
+ }
+]
