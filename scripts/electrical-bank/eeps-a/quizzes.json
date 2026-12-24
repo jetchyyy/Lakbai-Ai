@@ -813,5 +813,2610 @@
   "reference": "Electromagnetism: Maxwell's equations",
   "category": "theory",
   "math": true
+ },
+ {
+  "id": "eeps-041",
+  "question": "For the network shown, what current flows through the $6\\,\\Omega$ resistor?",
+  "options": [
+   "$0.800\\text{ A}$",
+   "$3.20\\text{ A}$",
+   "$2.40\\text{ A}$",
+   "$1.60\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $24$ V, $4$, $6$ and $3\\,\\Omega$, $2$ A source\nFormula: KCL at the top of the $6\\,\\Omega$: $\\dfrac{V - 24}{4} + \\dfrac{V}{6} = 2$\nSubstitution: $V = 19.2$ V\nAnswer: $I = V/6 = 3.20$ A\n$2.40\\text{ A}$ ignores the current source. $1.60\\text{ A}$ takes the current source as drawing current from the node. $0.800\\text{ A}$ counts only the current source, dividing $2$ A between $4$ and $6\\,\\Omega$.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: nodal analysis",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "24 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "3 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "2 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-042",
+  "question": "In the circuit shown, what current flows downward in the $10\\,\\Omega$ resistor?",
+  "options": [
+   "$2.00\\text{ A}$",
+   "$0.500\\text{ A}$",
+   "$1.00\\text{ A}$",
+   "$0\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $20$ V and $8$ V sources, both positive at the top\nFormula: $\\dfrac{V - 20}{5} + \\dfrac{V}{10} + \\dfrac{V - 8}{2} = 0$\nSubstitution: $0.8V = 8$, $V = 10$ V\nAnswer: $I = 1.00$ A\n$0.500\\text{ A}$ considers only the $20$ V source. $2.00\\text{ A}$ is the current in the $5\\,\\Omega$ resistor. $0\\text{ A}$ reverses the polarity of the $8$ V source, which would make the node voltage zero.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: mesh and nodal analysis",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "20 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "2 Ω"
+    },
+    {
+     "kind": "voltage-source",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "8 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-043",
+  "question": "Superposition is applied to the circuit shown. What part of the voltage across the $3\\,\\Omega$ resistor is due to the current source alone?",
+  "options": [
+   "$6.00\\text{ V}$",
+   "$12.0\\text{ V}$",
+   "$14.0\\text{ V}$",
+   "$8.00\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: with the current source alone, the $18$ V source becomes a short\nFormula: $V = I(6 \\parallel 3)$\nSubstitution: $4(2)$\nAnswer: $8.00$ V\n$14.0\\text{ V}$ is the total voltage from both sources. $12.0\\text{ V}$ sends all $4$ A through the $3\\,\\Omega$, as if the $6\\,\\Omega$ branch were open. $6.00\\text{ V}$ is the part due to the voltage source.",
+  "difficulty": "easy",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: superposition",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "18 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "3 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "4 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-044",
+  "question": "What is the Thevenin voltage of terminal a with respect to terminal b in the circuit shown?",
+  "options": [
+   "$16.0\\text{ V}$",
+   "$20.0\\text{ V}$",
+   "$8.00\\text{ V}$",
+   "$12.0\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: terminals open, so the $4\\,\\Omega$ carries no current\nFormula: $\\dfrac{V - 36}{12} + \\dfrac{V}{6} = 1$\nSubstitution: $V/4 = 4$\nAnswer: $V_{th} = 16.0$ V\n$12.0\\text{ V}$ ignores the $1$ A source. $20.0\\text{ V}$ adds a $4$ V drop across the $4\\,\\Omega$, which carries no open-circuit current. $8.00\\text{ V}$ subtracts the current source's effect instead of adding it.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: Thevenin theorem",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "36 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "12 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ]
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      5,
+      0
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "1 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      8,
+      3
+     ],
+     "label": "a"
+    },
+    {
+     "at": [
+      8,
+      0
+     ],
+     "label": "b"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-045",
+  "question": "For the circuit shown, the dependent source delivers $3I_x$ into the node of terminal a, where $I_x$ is the current in the $4\\,\\Omega$ resistor. What is the Thevenin resistance at a-b?",
+  "options": [
+   "$2.00\\text{ Ω}$",
+   "$4.00\\text{ Ω}$",
+   "$1.00\\text{ Ω}$",
+   "$16.0\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: kill the $10$ V source only and apply $V_t$ at a-b\nFormula: $I_x = -V_t/4$; KCL at a: $I_t + I_x + 3I_x = 0$\nSubstitution: $I_t = -4I_x = V_t$\nAnswer: $R_{th} = 1.00\\,\\Omega$\n$4.00\\text{ Ω}$ also removes the dependent source. $2.00\\text{ Ω}$ takes the dependent current in the opposite direction, giving a magnitude of $4/(3 - 1)$. $16.0\\text{ Ω}$ multiplies the resistance by $1 + 3$ instead of dividing.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: Thevenin with dependent sources",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "10 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "4 Ω",
+     "current": "Ix"
+    },
+    {
+     "kind": "dependent-current",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "3Ix"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      6,
+      3
+     ],
+     "label": "a"
+    },
+    {
+     "at": [
+      6,
+      0
+     ],
+     "label": "b"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-046",
+  "question": "A load resistor is to be connected across terminals a-b of the circuit shown and chosen for maximum power. How much power will it take?",
+  "options": [
+   "$4.17\\text{ W}$",
+   "$1.92\\text{ W}$",
+   "$8.33\\text{ W}$",
+   "$12.5\\text{ W}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: open circuit $V_{th} = 30(3)/9 = 10$ V\nFormula: $R_{th} = (6 \\parallel 3) + 4 = 6\\,\\Omega$, $P = V_{th}^2/4R_{th}$\nSubstitution: $100/24$\nAnswer: $P = 4.17$ W\n$12.5\\text{ W}$ leaves the series $4\\,\\Omega$ out of $R_{th}$. $1.92\\text{ W}$ finds $R_{th}$ as $4 + (6 + 3)$, leaving the two resistors in series. $8.33\\text{ W}$ uses $V_{th}^2/2R_{th}$.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: maximum power transfer",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "30 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "3 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      6,
+      3
+     ],
+     "label": "a"
+    },
+    {
+     "at": [
+      6,
+      0
+     ],
+     "label": "b"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-047",
+  "question": "What is the Norton current of the circuit shown at terminals a-b?",
+  "options": [
+   "$2.22\\text{ A}$",
+   "$3.20\\text{ A}$",
+   "$4.00\\text{ A}$",
+   "$2.00\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: short a to b\nFormula: $\\dfrac{V - 40}{10} + \\dfrac{V}{40} + \\dfrac{V}{8} = 0$, $I_N = V/8$\nSubstitution: $V = 16$ V\nAnswer: $I_N = 2.00$ A\n$3.20\\text{ A}$ divides the open-circuit voltage of $32$ V by $10\\,\\Omega$. $2.22\\text{ A}$ drops the $40\\,\\Omega$ branch and computes $40/(10 + 8)$. $4.00\\text{ A}$ divides $32$ V by the series $8\\,\\Omega$ alone.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: Norton theorem",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "40 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "40 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "8 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      6,
+      3
+     ],
+     "label": "a"
+    },
+    {
+     "at": [
+      6,
+      0
+     ],
+     "label": "b"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-048",
+  "question": "The bridge shown is out of balance and the meter between the midpoints has a resistance of $80\\,\\Omega$. What current does the meter carry?",
+  "options": [
+   "$14.3\\text{ mA}$",
+   "$10.0\\text{ mA}$",
+   "$33.3\\text{ mA}$",
+   "$3.03\\text{ mA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_a = 6.667$ V, $V_b = 4.000$ V with the meter removed\nFormula: $R_{th} = (100 \\parallel 200) + (300 \\parallel 200)$, $I = V_{th}/(R_{th} + R_m)$\nSubstitution: $2.667/(186.7 + 80)$\nAnswer: $I = 10.0$ mA\n$33.3\\text{ mA}$ ignores the Thevenin resistance. $14.3\\text{ mA}$ ignores the meter resistance. $3.03\\text{ mA}$ adds all four arms in series to the meter.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: bridge circuits",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      6
+     ],
+     "label": "10 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      4,
+      6
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      6
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "100 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "200 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      6
+     ],
+     "to": [
+      8,
+      6
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      8,
+      6
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "300 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "200 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "80 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      4,
+      3
+     ],
+     "text": "a"
+    },
+    {
+     "at": [
+      8,
+      3
+     ],
+     "text": "b"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-049",
+  "question": "What resistance does the source see in the ladder network shown, measured at terminals a-b?",
+  "options": [
+   "$5.71\\text{ Ω}$",
+   "$10.5\\text{ Ω}$",
+   "$36.0\\text{ Ω}$",
+   "$8.00\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: reduce from the far end\nFormula: series then parallel, repeated\nSubstitution: $2 + 4 = 6$; $6 \\parallel 12 = 4$; $4 + 2 = 6$; $6 \\parallel 12 = 4$; $4 + 4 = 8$\nAnswer: $R = 8.00\\,\\Omega$\n$10.5\\text{ Ω}$ drops the last section, using $4 + 12 \\parallel (2 + 12)$. $5.71\\text{ Ω}$ stops after the second resistor, using $4 + 12 \\parallel 2$. $36.0\\text{ Ω}$ adds every resistor in series.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: series-parallel reduction",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "12 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "2 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "12 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      9,
+      3
+     ],
+     "label": "2 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      9,
+      3
+     ],
+     "to": [
+      9,
+      0
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      9,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "label": "a"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "label": "b"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-050",
+  "question": "In the circuit shown, what is the voltage of node 1 with respect to ground?",
+  "options": [
+   "$8.00\\text{ V}$",
+   "$1.33\\text{ V}$",
+   "$11.3\\text{ V}$",
+   "$4.67\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $10$ V source between nodes 1 and 2, positive at node 1\nFormula: supernode KCL: $\\dfrac{V_1}{2} + \\dfrac{V_2}{4} = 6$, with $V_1 - V_2 = 10$\nSubstitution: $0.75V_2 = 1$, $V_2 = 1.333$ V\nAnswer: $V_1 = 11.3$ V\n$1.33\\text{ V}$ is the voltage of node 2. $4.67\\text{ V}$ reverses the polarity of the $10$ V source. $8.00\\text{ V}$ treats the voltage source as a short circuit.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: supernode",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "current-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "6 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "2 Ω"
+    },
+    {
+     "kind": "voltage-source",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "10 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "grounds": [
+    [
+     3,
+     0
+    ]
+   ],
+   "notes": [
+    {
+     "at": [
+      3,
+      3
+     ],
+     "text": "1"
+    },
+    {
+     "at": [
+      6,
+      3
+     ],
+     "text": "2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-051",
+  "question": "The dependent source in the circuit shown has a voltage of $2I_x$ volts, with its positive terminal at the top. What is $I_x$?",
+  "options": [
+   "$3.75\\text{ A}$",
+   "$2.14\\text{ A}$",
+   "$1.50\\text{ A}$",
+   "$2.73\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I_x$ is the current in the $2\\,\\Omega$ resistor\nFormula: at the node $V$: $I_x = \\dfrac{V}{6} + \\dfrac{V - 2I_x}{4}$ and $I_x = \\dfrac{12 - V}{2}$\nSubstitution: $V = 54/7$ V\nAnswer: $I_x = 2.14$ A\n$2.73\\text{ A}$ replaces the dependent source with a short. $3.75\\text{ A}$ reverses the polarity of the dependent source. $1.50\\text{ A}$ opens the dependent branch, leaving $12/8$.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: dependent sources",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      5
+     ],
+     "label": "12 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      5
+     ],
+     "to": [
+      3,
+      5
+     ],
+     "label": "2 Ω",
+     "current": "Ix"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "dependent-voltage",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "2Ix"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-052",
+  "question": "In the circuit shown, what current flows through the $6\\,\\Omega$ resistor?",
+  "options": [
+   "$1.50\\text{ A}$",
+   "$2.25\\text{ A}$",
+   "$3.00\\text{ A}$",
+   "$4.91\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: three parallel branches share $9$ A\nFormula: current divides as conductance: $I_6 = 9\\,\\dfrac{1/6}{1/6 + 1/3 + 1/2}$\nSubstitution: $9(1/6)$\nAnswer: $1.50$ A\n$4.91\\text{ A}$ divides in proportion to resistance. $3.00\\text{ A}$ applies the two-branch rule $9(3)/(6 + 3)$ and ignores the $2\\,\\Omega$. $2.25\\text{ A}$ uses $9(2)/(6 + 2)$ and ignores the $3\\,\\Omega$.",
+  "difficulty": "easy",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: current division",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "current-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "9 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "3 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "2 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-053",
+  "question": "What is the equivalent resistance between terminals a and b of the network shown?",
+  "options": [
+   "$14.6\\text{ Ω}$",
+   "$10.0\\text{ Ω}$",
+   "$10.8\\text{ Ω}$",
+   "$13.3\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: a bridge that is not balanced\nFormula: convert the $10$, $20$, $30\\,\\Omega$ delta to a wye: arms $\\dfrac{10(20)}{60}$, $\\dfrac{10(30)}{60}$, $\\dfrac{20(30)}{60}$\nSubstitution: $3.333 + (5 + 25) \\parallel (10 + 5)$\nAnswer: $R = 13.3\\,\\Omega$\n$14.6\\text{ Ω}$ removes the $30\\,\\Omega$ bridge resistor. $10.8\\text{ Ω}$ shorts the bridge resistor. $10.0\\text{ Ω}$ omits the $3.33\\,\\Omega$ arm joined to terminal a.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: delta-wye transformation",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      2,
+      6
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      6
+     ],
+     "to": [
+      2,
+      3
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      2,
+      6
+     ],
+     "to": [
+      6,
+      6
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      6
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "20 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "30 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      3
+     ],
+     "to": [
+      2,
+      0
+     ],
+     "label": "25 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      2,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      2,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      6
+     ],
+     "label": "a"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "label": "b"
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      2,
+      3
+     ],
+     "text": "c"
+    },
+    {
+     "at": [
+      6,
+      3
+     ],
+     "text": "d"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-054",
+  "question": "The capacitor in the circuit shown is uncharged and the switch closes at $t = 0$. What is the capacitor voltage at $t = 0.3\\text{ s}$?",
+  "options": [
+   "$18.6\\text{ V}$",
+   "$6.21\\text{ V}$",
+   "$3.15\\text{ V}$",
+   "$5.06\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_{th} = 24(3)/9 = 8$ V, $R_{th} = 6 \\parallel 3 = 2$ k$\\Omega$\nFormula: $v = V_{th}(1 - e^{-t/R_{th}C})$\nSubstitution: $\\tau = 0.2$ s; $v = 8(1 - e^{-1.5})$\nAnswer: $v = 6.21$ V\n$3.15\\text{ V}$ uses $\\tau = (6\\text{ k})C = 0.6$ s. $5.06\\text{ V}$ uses $\\tau = (3\\text{ k})C = 0.3$ s. $18.6\\text{ V}$ takes $24$ V as the final value.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: RC transients",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "24 V"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      2,
+      3
+     ],
+     "label": "t = 0"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "6 kΩ"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "3 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "100 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-055",
+  "question": "The switch in the circuit shown has been closed for a long time and opens at $t = 0$. What is the capacitor voltage at $t = 0.6\\text{ s}$?",
+  "options": [
+   "$2.71\\text{ V}$",
+   "$0.0809\\text{ V}$",
+   "$1.62\\text{ V}$",
+   "$3.61\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: before opening $v = 20(6)/10 = 12$ V\nFormula: afterwards the capacitor discharges through $6$ k$\\Omega$ only\nSubstitution: $\\tau = 6000(50 \\times 10^{-6}) = 0.3$ s; $v = 12e^{-2}$\nAnswer: $v = 1.62$ V\n$2.71\\text{ V}$ takes the initial voltage as $20$ V. $3.61\\text{ V}$ discharges through $10$ k$\\Omega$, including the disconnected $4$ k$\\Omega$. $0.0809\\text{ V}$ uses the closed-switch resistance $4 \\parallel 6$ k$\\Omega$.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: RC transients",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "20 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "4 kΩ"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "t = 0"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "6 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "50 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-056",
+  "question": "The switch in the circuit shown closes at $t = 0$ with no current in the $2\\text{ H}$ inductor. What is the inductor current at $t = 1\\text{ s}$?",
+  "options": [
+   "$2.33\\text{ A}$",
+   "$1.46\\text{ A}$",
+   "$0.669\\text{ A}$",
+   "$2.59\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R_{th} = 4 \\parallel 12 = 3\\,\\Omega$, final current $12/4 = 3$ A\nFormula: $i = I_\\infty(1 - e^{-tR_{th}/L})$\nSubstitution: $3(1 - e^{-1.5})$\nAnswer: $i = 2.33$ A\n$2.59\\text{ A}$ uses $R = 4\\,\\Omega$ in the time constant. $1.46\\text{ A}$ takes $\\tau = R_{th}/L$ instead of $L/R_{th}$. $0.669\\text{ A}$ gives the part still to be reached rather than the current.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: RL transients",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "12 V"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      2,
+      3
+     ],
+     "label": "t = 0"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "12 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ]
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "2 H"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-057",
+  "question": "The switch in the circuit shown has been closed for a long time and opens at $t = 0$. What is the magnitude of the inductor voltage just after it opens?",
+  "options": [
+   "$60.0\\text{ V}$",
+   "$133\\text{ V}$",
+   "$107\\text{ V}$",
+   "$26.7\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: closed, the inductor is a short: node voltage $60(8)/18 = 26.67$ V\nFormula: $i_L(0^+) = 26.67/10 = 2.667$ A flows around the $40\\,\\Omega$ and $10\\,\\Omega$ loop\nSubstitution: $v_L = 2.667(40 + 10)$\nAnswer: $133$ V\n$107\\text{ V}$ counts only the $40\\,\\Omega$ drop. $26.7\\text{ V}$ is the node voltage before opening. $60.0\\text{ V}$ assumes the source voltage appears across the inductor.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: RL transients",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      5
+     ],
+     "label": "60 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      5
+     ],
+     "to": [
+      3,
+      5
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      5,
+      5
+     ],
+     "label": "t = 0"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      5
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "40 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      5
+     ],
+     "to": [
+      8,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      8,
+      5
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "0.5 H"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-058",
+  "question": "The capacitor shown holds $4\\text{ V}$, positive at the top, when the switch closes at $t = 0$. What current flows into the capacitor just after closing?",
+  "options": [
+   "$2.00\\text{ A}$",
+   "$2.50\\text{ A}$",
+   "$1.00\\text{ A}$",
+   "$1.50\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $v_C(0^+) = 4$ V\nFormula: KCL at the top node\nSubstitution: in from the source $(12 - 4)/4 = 2$ A; into the $8\\,\\Omega$ $4/8 = 0.5$ A\nAnswer: $i_C = 1.50$ A\n$2.00\\text{ A}$ ignores the current in the $8\\,\\Omega$. $2.50\\text{ A}$ adds the resistor current instead of subtracting it. $1.00\\text{ A}$ is the final source current $12/12$.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: initial conditions",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "12 V"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      2,
+      3
+     ],
+     "label": "t = 0"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "8 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "10 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-059",
+  "question": "The circuit shown has been connected for a long time. What total energy is stored in the inductor and the capacitor?",
+  "options": [
+   "$3.00\\text{ J}$",
+   "$1.00\\text{ J}$",
+   "$2.12\\text{ J}$",
+   "$1.12\\text{ J}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: DC steady state: inductor a short, capacitor open\nFormula: $i_L = 20/20 = 1$ A, $v_C = 15$ V, $W = \\tfrac12 Li^2 + \\tfrac12 Cv^2$\nSubstitution: $1.000 + 1.125$\nAnswer: $W = 2.13$ J\n$1.12\\text{ J}$ counts only the capacitor. $3.00\\text{ J}$ puts the full $20$ V on the capacitor. $1.00\\text{ J}$ counts only the inductor.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: steady state",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "20 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "2 H"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "15 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      9,
+      3
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      9,
+      3
+     ],
+     "to": [
+      9,
+      0
+     ],
+     "label": "10 mF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      9,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-060",
+  "question": "A voltmeter of $200\\text{ k}\\Omega$ resistance is connected as shown. What does it read?",
+  "options": [
+   "$40.0\\text{ V}$",
+   "$25.0\\text{ V}$",
+   "$50.0\\text{ V}$",
+   "$60.0\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: meter in parallel with the lower $100$ k$\\Omega$\nFormula: $100 \\parallel 200 = 66.7$ k$\\Omega$, then voltage division\nSubstitution: $100(66.7)/166.7$\nAnswer: $40.0$ V\n$50.0\\text{ V}$ ignores the meter's loading. $25.0\\text{ V}$ puts the meter in series with the two resistors, giving $100(100)/400$. $60.0\\text{ V}$ gives the voltage on the upper resistor.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: voltage division and meter loading",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      6
+     ],
+     "label": "100 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      3,
+      6
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      6
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "100 kΩ"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "100 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "voltmeter",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-061",
+  "question": "For the circuit shown, what power does the $12\\text{ V}$ source absorb? A negative value means it delivers power.",
+  "options": [
+   "$36.0\\text{ W}$",
+   "$-54.0\\text{ W}$",
+   "$-18.0\\text{ W}$",
+   "$18.0\\text{ W}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: the node is held at $12$ V\nFormula: $I_R = 12/8 = 1.5$ A; the remaining $3 - 1.5$ A enters the positive terminal\nSubstitution: $P = 12(1.5)$\nAnswer: $18.0$ W absorbed\n$-18.0\\text{ W}$ takes the source current in the wrong direction. $36.0\\text{ W}$ sends all $3$ A into the source, ignoring the resistor. $-54.0\\text{ W}$ adds the two currents and has the source supply both.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: power balance",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "12 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ]
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "3 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "8 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-062",
+  "question": "What current flows from left to right in the $4\\,\\Omega$ resistor of the circuit shown?",
+  "options": [
+   "$2.33\\text{ A}$",
+   "$1.33\\text{ A}$",
+   "$3.33\\text{ A}$",
+   "$0.333\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: the $3$ A source feeds the node between the two resistors\nFormula: $\\dfrac{V - 20}{2} + \\dfrac{V - 6}{4} = 3$, $I = (V - 6)/4$\nSubstitution: $V = 19.33$ V\nAnswer: $I = 3.33$ A\n$0.333\\text{ A}$ is the current in the $2\\,\\Omega$ resistor. $1.33\\text{ A}$ reverses the direction of the current source. $2.33\\text{ A}$ leaves the current source out.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: supermesh and nodal analysis",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "20 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "2 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "3 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "voltage-source",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "6 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-063",
+  "question": "In the circuit shown the source supplies $3\\text{ A}$. What is the value of $R$?",
+  "options": [
+   "$4.00\\text{ Ω}$",
+   "$15.0\\text{ Ω}$",
+   "$6.00\\text{ Ω}$",
+   "$3.75\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: total resistance $24/3 = 8\\,\\Omega$\nFormula: $2 + (10 \\parallel R) = 8$\nSubstitution: $\\dfrac{10R}{10 + R} = 6$\nAnswer: $R = 15.0\\,\\Omega$\n$6.00\\text{ Ω}$ stops at the value of the parallel pair. $3.75\\text{ Ω}$ computes $10 \\parallel 6$. $4.00\\text{ Ω}$ subtracts the pair from $10\\,\\Omega$ as if they were in series.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: series-parallel reduction",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "24 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "2 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "R"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-064",
+  "question": "In the circuit shown, the current source delivers $50I_b$, where $I_b$ is the current in the $20\\text{ k}\\Omega$ resistor. What is the output voltage $V_o$?",
+  "options": [
+   "$6.00\\text{ V}$",
+   "$10.0\\text{ V}$",
+   "$0.120\\text{ V}$",
+   "$15.0\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I_b = 2/20\\text{ k} = 0.1$ mA\nFormula: $V_o = 50I_b\\,(2 \\parallel 3)$ k$\\Omega$\nSubstitution: $5\\text{ mA} \\times 1.2$ k$\\Omega$\nAnswer: $V_o = 6.00$ V\n$10.0\\text{ V}$ ignores the $3$ k$\\Omega$ resistor. $15.0\\text{ V}$ ignores the $2$ k$\\Omega$ resistor. $0.120\\text{ V}$ omits the gain of $50$.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: dependent sources",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "2 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "20 kΩ",
+     "current": "Ib"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "dependent-current",
+     "from": [
+      5,
+      0
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "50Ib"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "2 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      10,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      10,
+      3
+     ],
+     "to": [
+      10,
+      0
+     ],
+     "label": "3 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      0
+     ],
+     "to": [
+      10,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      10,
+      3
+     ],
+     "text": "Vo"
+    }
+   ]
+  }
  }
 ]

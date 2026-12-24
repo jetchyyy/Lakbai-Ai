@@ -227,3 +227,138 @@ def eeps_038():
 
 def eeps_039():
     return 3e8 / sqrt(2.25) / 1e6
+
+
+def eeps_041():
+    v, i = solve([('V', 'a', 0, 24), ('R', 'a', 'b', 4), ('R', 'b', 0, 6), ('R', 'b', 'c', 3), ('I', 0, 'c', 2)])
+    return i[2]
+
+
+def eeps_042():
+    v, i = solve([('V', 'a', 0, 20), ('R', 'a', 'b', 5), ('R', 'b', 0, 10), ('R', 'b', 'c', 2), ('V', 'c', 0, 8)])
+    return i[2]
+
+
+def eeps_043():
+    v, i = solve([('V', 'a', 0, 0), ('R', 'a', 'b', 6), ('R', 'b', 0, 3), ('I', 0, 'b', 4)])
+    return v['b']
+
+
+def eeps_044():
+    v, i = solve([('V', 'a', 0, 36), ('R', 'a', 'b', 12), ('R', 'b', 0, 6), ('I', 0, 'b', 1), ('R', 'b', 't', 4), ('R', 't', 0, 1e12)])
+    return v['t']
+
+
+def eeps_045():
+    # independent source off, 1 A test current into the terminals
+    v, i = solve([('R', 0, 'a', 4), ('F', 0, 'a', 3, 0), ('I', 0, 'a', 1)])
+    return v['a']
+
+
+def eeps_046():
+    def power(rl):
+        v, i = solve([('V', 'a', 0, 30), ('R', 'a', 'b', 6), ('R', 'b', 0, 3), ('R', 'b', 'c', 4), ('R', 'c', 0, rl)])
+        return i[4] ** 2 * rl
+    lo, hi = 0.1, 100.0
+    for _ in range(200):
+        a, b = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        lo, hi = (a, hi) if power(a) < power(b) else (lo, b)
+    return power(lo)
+
+
+def eeps_047():
+    v, i = solve([('V', 'a', 0, 40), ('R', 'a', 'b', 10), ('R', 'b', 0, 40), ('R', 'b', 't', 8), ('V', 't', 0, 0)])
+    return i[4]
+
+
+def eeps_048():
+    v, i = solve([('V', 's', 0, 10), ('R', 's', 'a', 100), ('R', 'a', 0, 200), ('R', 's', 'b', 300), ('R', 'b', 0, 200),
+                  ('R', 'a', 'b', 80)])
+    return i[5] * 1000
+
+
+def eeps_049():
+    v, i = solve([('I', 0, 'a', 1), ('R', 'a', 'b', 4), ('R', 'b', 0, 12), ('R', 'b', 'c', 2), ('R', 'c', 0, 12),
+                  ('R', 'c', 'd', 2), ('R', 'd', 0, 4)])
+    return v['a']
+
+
+def eeps_050():
+    v, i = solve([('I', 0, 'a', 6), ('R', 'a', 0, 2), ('V', 'a', 'b', 10), ('R', 'b', 0, 4)])
+    return v['a']
+
+
+def eeps_051():
+    v, i = solve([('V', 's', 0, 12), ('R', 's', 'a', 2), ('R', 'a', 0, 6), ('R', 'a', 'b', 4), ('H', 'b', 0, 2, 1)])
+    return i[1]
+
+
+def eeps_052():
+    v, i = solve([('I', 0, 'a', 9), ('R', 'a', 0, 6), ('R', 'a', 0, 3), ('R', 'a', 0, 2)])
+    return i[1]
+
+
+def eeps_053():
+    v, i = solve([('I', 0, 'a', 1), ('R', 'a', 'c', 10), ('R', 'a', 'd', 20), ('R', 'c', 'd', 30), ('R', 'c', 0, 25),
+                  ('R', 'd', 0, 5)])
+    return v['a']
+
+
+def eeps_054():
+    f = lambda t, y: [((24 - y[0]) / 6000 - y[0] / 3000) / 100e-6]
+    return _rk4(f, 0.0, [0.0], 0.3)[0]
+
+
+def eeps_055():
+    v, _ = solve([('V', 's', 0, 20), ('R', 's', 'a', 4000), ('R', 'a', 0, 6000)])
+    return _rk4(lambda t, y: [-y[0] / (6000 * 50e-6)], 0.0, [v['a']], 0.6)[0]
+
+
+def eeps_056():
+    def slope(t, y):
+        v, _ = solve([('V', 's', 0, 12), ('R', 's', 'a', 4), ('R', 'a', 0, 12), ('I', 'a', 0, y[0])])
+        return [v['a'] / 2]
+    return _rk4(slope, 0.0, [0.0], 1.0, 400)[0]
+
+
+def eeps_057():
+    _, i = solve([('V', 's', 0, 60), ('R', 's', 'a', 10), ('R', 'a', 0, 40), ('R', 'a', 'b', 10), ('V', 'b', 0, 0)])
+    il = i[3]
+    v, _ = solve([('R', 'a', 0, 40), ('I', 'a', 'b', il), ('R', 'b', 0, 10)])
+    return abs(v['a'] - v['b'])
+
+
+def eeps_058():
+    _, i = solve([('V', 's', 0, 12), ('R', 's', 'a', 4), ('R', 'a', 0, 8), ('V', 'a', 0, 4)])
+    return i[3]
+
+
+def eeps_059():
+    v, i = solve([('V', 's', 0, 20), ('R', 's', 'a', 5), ('V', 'a', 'b', 0), ('R', 'b', 0, 15)])
+    return 0.5 * 2 * i[2] ** 2 + 0.5 * 10e-3 * v['b'] ** 2
+
+
+def eeps_060():
+    v, _ = solve([('V', 's', 0, 100), ('R', 's', 'a', 100e3), ('R', 'a', 0, 100e3), ('R', 'a', 0, 200e3)])
+    return v['a']
+
+
+def eeps_061():
+    _, i = solve([('V', 'a', 0, 12), ('I', 0, 'a', 3), ('R', 'a', 0, 8)])
+    return 12 * i[0]
+
+
+def eeps_062():
+    v, i = solve([('V', 's', 0, 20), ('R', 's', 'a', 2), ('I', 0, 'a', 3), ('R', 'a', 'b', 4), ('V', 'b', 0, 6)])
+    return i[3]
+
+
+def eeps_063():
+    total = lambda rx: solve([('V', 's', 0, 24), ('R', 's', 'a', 2), ('R', 'a', 0, 10), ('R', 'a', 0, rx)])[1][1]
+    return _root(lambda rx: total(rx) - 3.0, 1.0, 1000.0)
+
+
+def eeps_064():
+    v, _ = solve([('V', 's', 0, 2), ('R', 's', 'b', 20e3), ('V', 'b', 0, 0), ('F', 0, 'c', 50, 1), ('R', 'c', 0, 2e3),
+                  ('R', 'c', 0, 3e3)])
+    return v['c']
