@@ -1,0 +1,274 @@
+[
+  {
+    "id": "esas-241",
+    "question": "An electrical contractor can borrow from three lenders: 11.90% compounded monthly, 12.40% compounded semi-annually, or 11.25% compounded continuously. What effective annual rate does the cheapest offer carry?",
+    "options": [
+      "$12.78\\%$",
+      "$11.91\\%$",
+      "$11.25\\%$",
+      "$12.57\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r_1 = 11.90\\%$ ($m = 12$), $r_2 = 12.40\\%$ ($m = 2$), $r_3 = 11.25\\%$ (continuous)\nFormula: $i_e = (1 + r/m)^m - 1$; continuous $i_e = e^r - 1$\nSubstitution: $i_1 = 12.57\\%$, $i_2 = 12.78\\%$, $i_3 = e^{0.1125} - 1 = 11.91\\%$\nAnswer: the lowest effective rate is $11.91\\%$\n$12.57\\%$ and $12.78\\%$ are the effective rates of the other two offers, which are higher. $11.25\\%$ reports the nominal rate of the continuous offer without converting it.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: effective interest rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-242",
+    "question": "A supplier lends ₱250,000 to a panel builder at 9% simple interest for 125 days. How much more interest is due under ordinary simple interest (360-day year) than under exact simple interest (365-day year)?",
+    "options": [
+      "₱107",
+      "₱7,705",
+      "₱7,813",
+      "₱308"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 250\\,000$, $i = 0.09$, $d = 125$ days\nFormula: $I = Pin$ with $n = d/360$ (ordinary) or $d/365$ (exact)\nSubstitution: $I_o = 250\\,000(0.09)(125/360) = 7{,}813.50$; $I_e = 250\\,000(0.09)(125/365) = 7{,}705$\nAnswer: the difference is ₱107\n₱7,813 is the ordinary interest itself. ₱7,705 is the exact interest itself. ₱308 takes only the 5-day difference between the two year lengths as the time.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: simple interest",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-243",
+    "question": "A reserve fund earns 8% compounded quarterly. How long will it take ₱400,000 to grow to ₱1,000,000 with no further deposits?",
+    "options": [
+      "$11.9\\text{ years}$",
+      "$11.6\\text{ years}$",
+      "$46.3\\text{ years}$",
+      "$18.8\\text{ years}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F/P = 2.5$, $i = 0.08/4 = 0.02$ per quarter\nFormula: $n = \\dfrac{\\ln(F/P)}{\\ln(1+i)}$ quarters\nSubstitution: $n = \\ln 2.5/\\ln 1.02 = 46.3$ quarters\nAnswer: $11.6$ years\n$11.9$ years compounds 8% annually. $18.8$ years uses simple interest. $46.3$ years reports the number of quarters as years.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: compound interest",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-244",
+    "question": "An investment plan promises an effective annual yield of 10.50%. What nominal annual rate compounded continuously gives this same yield?",
+    "options": [
+      "$9.98\\%$",
+      "$11.07\\%$",
+      "$10.24\\%$",
+      "$10.50\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $i_e = 0.1050$\nFormula: $i_e = e^r - 1$, so $r = \\ln(1 + i_e)$\nSubstitution: $r = \\ln(1.105)$\nAnswer: $r = 9.98\\%$\n$10.24\\%$ is the nominal rate compounded semi-annually, not continuously. $11.07\\%$ applies $e^r - 1$ to 10.50% instead of inverting it. $10.50\\%$ treats the effective and nominal rates as the same.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: continuous compounding",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-245",
+    "question": "A dealer discounts a one-year note with a face value of ₱300,000 at a bank discount rate of 12%. What effective rate of interest does the dealer pay on the money actually received?",
+    "options": [
+      "$10.71\\%$",
+      "$13.64\\%$",
+      "$12.00\\%$",
+      "$13.44\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F = 300\\,000$, $d = 0.12$\nFormula: proceeds $P = F(1 - d)$, $i = (F - P)/P = d/(1 - d)$\nSubstitution: $P = 264\\,000$, $i = 36\\,000/264\\,000$\nAnswer: $i = 13.64\\%$\n$12.00\\%$ is the discount rate itself, taken on the face value. $10.71\\%$ inverts the relation as $d/(1 + d)$. $13.44\\%$ multiplies the discount rate by $1 + d$.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: discount",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-246",
+    "question": "A firm owes ₱80,000 due at the end of year 2 and ₱120,000 due at the end of year 5. Money is worth 10% compounded annually. What single payment at the end of year 3 would settle both debts?",
+    "options": [
+      "₱187,174",
+      "₱217,927",
+      "₱208,000",
+      "₱200,000"
+    ],
+    "answer": 0,
+    "explanation": "Given: ₱80,000 at year 2, ₱120,000 at year 5, $i = 0.10$\nFormula: move each amount to year 3 with $(1+i)^n$\nSubstitution: $80\\,000(1.10) + 120\\,000(1.10)^{-2} = 88\\,000 + 99{,}174$\nAnswer: ₱187,174\n₱200,000 adds the two debts without moving them in time. ₱208,000 moves only the first debt. ₱217,927 moves each debt in the wrong direction.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: equivalence",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-247",
+    "question": "A company buys a ₱1,200,000 diesel generator on a loan at 12% compounded monthly, payable in equal end-of-month installments over 5 years. What is the monthly payment?",
+    "options": [
+      "₱32,000",
+      "₱26,693",
+      "₱20,000",
+      "₱27,741"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 1\\,200\\,000$, $i = 0.01$ per month, $n = 60$\nFormula: $A = P\\dfrac{i}{1 - (1+i)^{-n}}$\nSubstitution: $A = 1\\,200\\,000(0.01)/(1 - 1.01^{-60})$\nAnswer: ₱26,693\n₱20,000 ignores interest altogether. ₱27,741 computes an annual payment at 12% and divides it by 12. ₱32,000 charges add-on simple interest on the full principal.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: annuities and amortization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-248",
+    "question": "A ₱900,000 loan for a testing van is repaid in 48 equal end-of-month payments at 18% compounded monthly. What principal is still owed just after the 18th payment?",
+    "options": [
+      "₱634,919",
+      "₱424,125",
+      "₱793,125",
+      "₱562,500"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 900\\,000$, $i = 0.015$, $n = 48$, 18 payments made\nFormula: $A = Pi/(1 - (1+i)^{-48})$; balance $= A(P/A, i, 30)$\nSubstitution: $A = 26{,}437$; balance $= A(1 - 1.015^{-30})/0.015$\nAnswer: ₱634,919\n₱562,500 assumes equal principal shares. ₱793,125 adds the remaining payments without discounting. ₱424,125 subtracts the whole of each payment from the principal.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: outstanding balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-249",
+    "question": "A substation monitoring system is leased for ₱75,000 a quarter, paid at the beginning of each quarter for 3 years. At 12% compounded quarterly, what is the present worth of the lease?",
+    "options": [
+      "₱768,947",
+      "₱724,806",
+      "₱900,000",
+      "₱746,550"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A = 75\\,000$, $i = 0.03$, $n = 12$, payments in advance\nFormula: $P = A(P/A, i, n)(1 + i)$\nSubstitution: $P = 75\\,000[(1 - 1.03^{-12})/0.03](1.03)$\nAnswer: ₱768,947\n₱746,550 treats the payments as made at quarter end. ₱900,000 ignores the time value of money. ₱724,806 discounts one more quarter instead of advancing the payments.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: annuity due",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-250",
+    "question": "A scholarship trust will pay ₱60,000 at the end of each year for 6 years, with the first payment at the end of year 5. At 8% compounded annually, how much must be deposited now?",
+    "options": [
+      "₱203,877",
+      "₱402,605",
+      "₱277,373",
+      "₱188,775"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A = 60\\,000$, $n = 6$, first payment at year 5, $i = 0.08$\nFormula: $P = A(P/A, i, 6)(1+i)^{-4}$\nSubstitution: $P = 60\\,000(4.6229)(1.08)^{-4}$\nAnswer: ₱203,877\n₱277,373 leaves the annuity at year 4. ₱188,775 discounts 5 years although the annuity formula already places it one period before the first payment. ₱402,605 counts payments in every year from 1 to 10.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: deferred annuity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-251",
+    "question": "A cooperative wants a fund that can replace a ₱500,000 recloser every 8 years forever, the first replacement being 8 years from now. The fund earns 9% compounded annually. What amount must be set aside now?",
+    "options": [
+      "₱5,555,556",
+      "₱694,444",
+      "₱250,933",
+      "₱503,747"
+    ],
+    "answer": 3,
+    "explanation": "Given: $X = 500\\,000$ every $k = 8$ years, $i = 0.09$\nFormula: $P = \\dfrac{X}{(1+i)^k - 1}$\nSubstitution: $P = 500\\,000/(1.09^8 - 1)$\nAnswer: ₱503,747\n₱5,555,556 treats the replacement as an annual payment. ₱250,933 provides for only the first replacement. ₱694,444 spreads the cost evenly over 8 years without interest.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: perpetuity and capitalized cost",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-252",
+    "question": "Maintenance deposits into a fund are ₱20,000 at the end of year 1 and rise by ₱5,000 each year until year 6. At 10% compounded annually, what is the fund worth at the end of year 6?",
+    "options": [
+      "₱195,000",
+      "₱154,312",
+      "₱192,890",
+      "₱240,093"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A_1 = 20\\,000$, $G = 5\\,000$, $n = 6$, $i = 0.10$\nFormula: $F = A_1(F/A) + \\dfrac{G}{i}[(F/A) - n]$\nSubstitution: $F/A = 7.7156$; $F = 20\\,000(7.7156) + 50\\,000(7.7156 - 6)$\nAnswer: ₱240,093\n₱154,312 leaves out the gradient. ₱195,000 adds the deposits without interest. ₱192,890 treats the ₱5,000 increase as a constant extra deposit every year.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: arithmetic gradient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-253",
+    "question": "Energy savings from a power factor correction project are ₱180,000 at the end of year 1 and grow by 4% a year for a total of 10 years. At a minimum attractive rate of return of 10%, what is their present worth?",
+    "options": [
+      "₱1,800,000",
+      "₱1,324,816",
+      "₱1,106,022",
+      "₱1,287,905"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A_1 = 180\\,000$, $g = 0.04$, $i = 0.10$, $n = 10$\nFormula: $P = A_1\\dfrac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g}$\nSubstitution: $P = 180\\,000[1 - (1.04/1.10)^{10}]/0.06$\nAnswer: ₱1,287,905\n₱1,106,022 ignores the growth of the savings. ₱1,324,816 uses an ordinary annuity at the difference $i - g$. ₱1,800,000 ignores both interest and growth.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: geometric gradient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-254",
+    "question": "A transformer costs ₱850,000 and has a salvage value of ₱70,000 after 12 years. Using straight-line depreciation, what is its book value at the end of year 7?",
+    "options": [
+      "₱325,000",
+      "₱354,167",
+      "₱455,000",
+      "₱395,000"
+    ],
+    "answer": 3,
+    "explanation": "Given: $C = 850\\,000$, $S = 70\\,000$, $n = 12$\nFormula: $d = (C - S)/n$; $BV_t = C - td$\nSubstitution: $d = 65\\,000$; $BV_7 = 850\\,000 - 7(65\\,000)$\nAnswer: ₱395,000\n₱455,000 is the accumulated depreciation. ₱354,167 ignores the salvage value in the annual charge. ₱325,000 subtracts the salvage value a second time.",
+    "difficulty": "easy",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: straight-line depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-255",
+    "question": "A switchgear lineup costs ₱640,000 and will have a salvage value of ₱90,000 after 8 years. Using the declining balance (Matheson) method, what is its book value at the end of year 3?",
+    "options": [
+      "₱606,840",
+      "₱306,693",
+      "₱270,000",
+      "₱433,750"
+    ],
+    "answer": 1,
+    "explanation": "Given: $C = 640\\,000$, $S = 90\\,000$, $n = 8$\nFormula: $k = 1 - (S/C)^{1/n}$; $BV_t = C(1-k)^t$\nSubstitution: $k = 0.2175$; $BV_3 = 640\\,000(1 - k)^3$\nAnswer: ₱306,693\n₱433,750 is the straight-line value. ₱270,000 uses the double declining rate $2/n$. ₱606,840 takes the rate as $(S/C)/n$.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: declining balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-256",
+    "question": "A protective relay test set costs ₱500,000 with a salvage value of ₱50,000 after 8 years. Using the sum-of-the-years-digits method, what is its book value at the end of year 3?",
+    "options": [
+      "₱237,500",
+      "₱262,500",
+      "₱208,333",
+      "₱425,000"
+    ],
+    "answer": 0,
+    "explanation": "Given: $C = 500\\,000$, $S = 50\\,000$, $n = 8$, sum of digits $= 36$\nFormula: $BV_t = C - (C - S)\\dfrac{n + (n-1) + \\dots}{36}$ for $t$ terms\nSubstitution: $BV_3 = 500\\,000 - 450\\,000(8 + 7 + 6)/36$\nAnswer: ₱237,500\n₱262,500 is the accumulated depreciation. ₱425,000 uses the digits 1, 2 and 3 instead of 8, 7 and 6. ₱208,333 depreciates the full cost, ignoring salvage.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: sum-of-years-digits",
+    "category": "problem",
+    "math": true
+  }
+]
