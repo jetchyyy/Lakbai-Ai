@@ -38,6 +38,13 @@ describe('RichText', () => {
     expect(drawn('one\ntwo $x$')).toContain('one\ntwo ');
   });
 
+  it('keeps punctuation with the formula before it, once', () => {
+    const visible = (s: string) => drawn(s).replace(/<math.*?<\/math>/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+    expect(visible('use $d$. Next')).toBe('use d. Next');
+    expect(drawn('use $d$. Next')).toContain('</span> Next');
+    expect(drawn('bad $\\frac{1}{$. Next')).toBe('<p>bad $\\frac{1}{$. Next</p>');
+  });
+
   it('shows the source of broken LaTeX', () => {
     expect(drawn('bad $\\frac{1}{$ here')).toBe('<p>bad $\\frac{1}{$ here</p>');
     expect(drawn('$$\\nope{1}$$')).not.toContain('class="katex"');

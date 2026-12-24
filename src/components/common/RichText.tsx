@@ -33,18 +33,26 @@ export function renderFormula(k: Katex, tex: string, display: boolean): string |
 /** Longer inline formulas get their own box, so they can wrap or scroll instead of widening the page. */
 const LONG_TEX = 30;
 
+const TRAILING = /^[.,;:?!)]+/;
+
 export function formulaNodes(k: Katex, text: string): ReactNode[] {
   const parts = splitMath(text);
+  const broken = new Set<number>();
   return parts.map((p, i) => {
     if (p.kind === 'text') {
       // a display formula is already on its own line: drop the line break written around it
       let value = p.value;
       if (parts[i - 1]?.kind === 'display') value = value.replace(/^[ \t]*\n/, '');
       if (parts[i + 1]?.kind === 'display') value = value.replace(/\n[ \t]*$/, '');
+      if (parts[i - 1]?.kind === 'inline' && !broken.has(i - 1)) value = value.replace(TRAILING, '');
       return value;
     }
     const display = p.kind === 'display';
-    const html = renderFormula(k, p.value, display);
+    // draw the punctuation that follows with the formula, so it never starts the next line
+    const next = parts[i + 1];
+    const tail = !display && next?.kind === 'text' ? TRAILING.exec(next.value)?.[0] : undefined;
+    const html = renderFormula(k, tail ? `${p.value}\\text{${tail}}` : p.value, display);
+    if (html === null) broken.add(i);
     if (html === null) return display ? `$$${p.value}$$` : `$${p.value}$`;
     const box = display
       ? 'block max-w-full overflow-x-auto overflow-y-hidden py-1'
@@ -60,7 +68,9 @@ function MathText({ text, className = '' }: { text: string; className?: string }
   useEffect(() => {
     if (!k) loadKatex().then((loaded) => setK(() => loaded), () => {});
   }, [k]);
-  return <span className={`whitespace-pre-line ${className}`}>{k ? formulaNodes(k, text) : plainMath(text)}</span>;
+  // stacked fractions need taller lines
+  const tall = /\\[dt]?frac/.test(text) ? 'leading-[2.2]' : '';
+  return <span className={`whitespace-pre-line ${tall} ${className}`}>{k ? formulaNodes(k, text) : plainMath(text)}</span>;
 }
 
 /**
