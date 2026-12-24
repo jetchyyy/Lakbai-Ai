@@ -399,6 +399,65 @@ def emat_083():
     return (2.0**3) / factorial(3)
 
 
+def emat_086():
+    d, omega, theta_deg = 150.0, 0.40, 30.0
+    return d * omega / (cos(radians(theta_deg)) ** 2)
+
+
+def emat_087():
+    t = 2.0
+    dydt = 3.0 * t**2 - 3.0
+    dxdt = 4.0 * t
+    return dydt / dxdt
+
+
+def emat_088():
+    dc_pct, dl_pct = 6.0, -2.0
+    return -0.5 * dl_pct - 0.5 * dc_pct
+
+
+def emat_089():
+    from math import exp
+    return -exp(-1.0)
+
+
+def emat_090():
+    vol = 54.0 * pi
+    return (vol / (2.0 * pi)) ** (1.0 / 3.0)
+
+
+def emat_091():
+    # f(x) = sin(2x) => f'''(x) = -8 cos(2x)
+    return -8.0 * cos(0.0)
+
+
+def emat_092():
+    r, xl = 30.0, 40.0
+    return xl / sqrt(r**2 + xl**2)
+
+
+def emat_093():
+    r = 2.00
+    return r / sqrt(2.0)
+
+
+def emat_094():
+    l_ind, i, di_dt = 4.0, 5.0, 3.0
+    return l_ind * i * di_dt
+
+
+def emat_095():
+    from math import exp
+    h = 1e-4
+    return (exp(2.0 * h) - 1.0 - 2.0 * h) / (h**2)
+
+
+def emat_096():
+    f = lambda x: x**3 - 6.0 * x**2 + 9.0 * x + 2.0
+    return max(f(0.0), f(1.0), f(3.0), f(3.5))
+
+
+
 
 
 

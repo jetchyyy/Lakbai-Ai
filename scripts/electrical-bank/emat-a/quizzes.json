@@ -1503,5 +1503,226 @@
     "reference": "Differential calculus: concavity and inflection points",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-086",
+    "question": "A rotating searchlight beacon at a coastal station sits $150\\text{ m}$ from a straight shoreline and rotates at $0.40\\text{ rad/s}$. How fast is the light spot moving along the shoreline when the beam makes an angle of $30^\\circ$ with the perpendicular to the shore?",
+    "options": [
+      "$60.0\\text{ m/s}$",
+      "$52.0\\text{ m/s}$",
+      "$80.0\\text{ m/s}$",
+      "$240\\text{ m/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $d = 150\\text{ m}$, $\\frac{d\\theta}{dt} = 0.40\\text{ rad/s}$, $\\theta = 30^\\circ$\nFormula: $x = d\\tan\\theta \\implies \\dfrac{dx}{dt} = d\\sec^2\\theta\\,\\dfrac{d\\theta}{dt}$\nSubstitution: $\\sec 30^\\circ = \\dfrac{2}{\\sqrt{3}}$, $\\sec^2 30^\\circ = \\dfrac{4}{3}$; $\\dfrac{dx}{dt} = 150\\left(\\dfrac{4}{3}\\right)(0.40)$\nAnswer: $80.0\\text{ m/s}$\n$60.0\\text{ m/s}$ omits the $\\sec^2\\theta$ factor and computes $d\\,(d\\theta/dt)$; $52.0\\text{ m/s}$ multiplies by $\\cos 30^\\circ$ instead of $\\sec^2 30^\\circ$; $240\\text{ m/s}$ uses $\\csc^2 30^\\circ = 4$ instead of $\\sec^2 30^\\circ$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: trigonometric related rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-087",
+    "question": "A charged particle moves in an electric field along the parametric curve $x(t) = 2t^2 + 1$ and $y(t) = t^3 - 3t$. What is the slope $\\dfrac{dy}{dx}$ of its trajectory at $t = 2$?",
+    "options": [
+      "$0.889$",
+      "$1.50$",
+      "$2.25$",
+      "$1.125$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $x(t) = 2t^2 + 1$, $y(t) = t^3 - 3t$, $t = 2$\nFormula: $\\dfrac{dy}{dx} = \\dfrac{dy/dt}{dx/dt} = \\dfrac{3t^2 - 3}{4t}$\nSubstitution: At $t = 2$, $\\dfrac{dy}{dt} = 3(4) - 3 = 9$, $\\dfrac{dx}{dt} = 4(2) = 8$; $\\dfrac{dy}{dx} = \\dfrac{9}{8}$\nAnswer: $1.125$\n$0.889$ inverts the ratio to $dx/dy$; $1.50$ omits the $-3$ term in $dy/dt$ ($12/8$); $2.25$ differentiates $2t^2$ as $2t$ instead of $4t$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: parametric differentiation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-088",
+    "question": "In a resonant LC circuit, the resonant frequency is $f_r = \\dfrac{1}{2\\pi\\sqrt{LC}}$. Using differentials, if capacitance $C$ increases by $6.0\\%$ while inductance $L$ decreases by $2.0\\%$, what is the approximate percentage change in $f_r$?",
+    "options": [
+      "$-2.00\\%$",
+      "$-4.00\\%$",
+      "$2.00\\%$",
+      "$-1.00\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\dfrac{\\Delta C}{C} = +6.0\\%$, $\\dfrac{\\Delta L}{L} = -2.0\\%$\nFormula: Taking $\\ln f_r = -\\ln(2\\pi) - \\frac{1}{2}\\ln L - \\frac{1}{2}\\ln C$ gives $\\dfrac{\\Delta f_r}{f_r} \\approx -\\dfrac{1}{2}\\dfrac{\\Delta L}{L} - \\dfrac{1}{2}\\dfrac{\\Delta C}{C}$\nSubstitution: $\\dfrac{\\Delta f_r}{f_r} \\approx -0.5(-2.0\\%) - 0.5(+6.0\\%) = +1.0\\% - 3.0\\%$\nAnswer: $-2.00\\%$\n$-4.00\\%$ omits the $1/2$ exponent factor from $\\sqrt{LC}$; $2.00\\%$ reverses the signs of the changes; $-1.00\\%$ uses $+0.5(\\Delta L/L)$ instead of $-0.5(\\Delta L/L)$ or halves $-2.0\\%$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: logarithmic differentiation and sensitivity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-089",
+    "question": "What is the minimum value of the function $f(x) = x\\ln x$ for $x > 0$?",
+    "options": [
+      "$0.368$",
+      "$-0.368$",
+      "$-1.00$",
+      "$0.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $f(x) = x\\ln x$, $x > 0$\nFormula: $f'(x) = \\ln x + 1 = 0$\nSubstitution: $\\ln x = -1 \\implies x = e^{-1}$; $f(e^{-1}) = e^{-1}(-1) = -\\dfrac{1}{e}$\nAnswer: $-0.368$\n$0.368$ drops the negative sign; $-1.00$ gives $\\ln x$ at the critical point rather than $x\\ln x$; $0.00$ evaluates $f(1)$ instead of the minimum.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: extrema of logarithmic functions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-090",
+    "question": "A closed cylindrical metal capacitor housing must enclose a volume of $54\\pi\\text{ cm}^3$. What cylinder radius $r$ minimizes the total exterior surface area (top, bottom, and lateral wall)?",
+    "options": [
+      "$3.78\\text{ cm}$",
+      "$2.38\\text{ cm}$",
+      "$3.00\\text{ cm}$",
+      "$6.00\\text{ cm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $V = \\pi r^2 h = 54\\pi\\text{ cm}^3$, closed cylinder\nFormula: $A(r) = 2\\pi r^2 + 2\\pi r h = 2\\pi r^2 + \\dfrac{2V}{r}$; set $A'(r) = 4\\pi r - \\dfrac{2V}{r^2} = 0$\nSubstitution: $r^3 = \\dfrac{V}{2\\pi} = \\dfrac{54\\pi}{2\\pi} = 27$\nAnswer: $r = 3.00\\text{ cm}$\n$3.78\\text{ cm}$ uses $r^3 = 54$ (forgetting the factor of $2$ in $2\\pi$); $2.38\\text{ cm}$ uses $r^3 = 54/4$ (doubling the denominator); $6.00\\text{ cm}$ is the optimal height $h = 2r$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: cylinder surface-area optimization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-091",
+    "question": "For the function $f(x) = \\sin(2x)$, what is the value of the third derivative $f'''(0)$?",
+    "options": [
+      "$8.00$",
+      "$-4.00$",
+      "$0.00$",
+      "$-8.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $f(x) = \\sin(2x)$, $x = 0$\nFormula: Differentiate three times using the chain rule\nSubstitution: $f'(x) = 2\\cos(2x)$, $f''(x) = -4\\sin(2x)$, $f'''(x) = -8\\cos(2x)$; $f'''(0) = -8\\cos(0)$\nAnswer: $-8.00$\n$8.00$ drops the negative sign from differentiating $\\cos(2x)$; $-4.00$ omits the third chain-rule factor of $2$; $0.00$ confuses $f'''(0)$ with $f''(0)$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: higher-order derivatives",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-092",
+    "question": "For a series RL circuit with resistance $R = 30.0\\ \\Omega$ and inductive reactance $X_L = 40.0\\ \\Omega$, the impedance magnitude is $Z(R, X_L) = \\sqrt{R^2 + X_L^2}$. What is the partial derivative $\\dfrac{\\partial Z}{\\partial X_L}$ at this operating point?",
+    "options": [
+      "$0.800$",
+      "$0.600$",
+      "$1.60$",
+      "$0.400$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $R = 30.0\\ \\Omega$, $X_L = 40.0\\ \\Omega$, $Z = (R^2 + X_L^2)^{1/2}$\nFormula: $\\dfrac{\\partial Z}{\\partial X_L} = \\dfrac{2X_L}{2\\sqrt{R^2 + X_L^2}} = \\dfrac{X_L}{Z}$\nSubstitution: $Z = \\sqrt{30.0^2 + 40.0^2} = 50.0\\ \\Omega$; $\\dfrac{\\partial Z}{\\partial X_L} = \\dfrac{40.0}{50.0}$\nAnswer: $0.800$\n$0.600$ computes $\\partial Z/\\partial R = R/Z$; $1.60$ forgets the $1/2$ factor from differentiating the square root; $0.400$ divides by $100$ instead of $50.0$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: partial derivatives of impedance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-093",
+    "question": "A lamp hangs at height $h$ directly above the center of a circular inspection table of radius $r = 2.00\\text{ m}$. The illuminance at the rim of the table is proportional to $\\dfrac{h}{(h^2 + r^2)^{3/2}}$. What height $h$ maximizes the illuminance at the rim?",
+    "options": [
+      "$2.00\\text{ m}$",
+      "$1.41\\text{ m}$",
+      "$2.83\\text{ m}$",
+      "$1.00\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r = 2.00\\text{ m}$, $E(h) \\propto h(h^2 + r^2)^{-3/2}$\nFormula: $\\dfrac{dE}{dh} \\propto (h^2 + r^2)^{-3/2} - 3h^2(h^2 + r^2)^{-5/2} = \\dfrac{r^2 - 2h^2}{(h^2 + r^2)^{5/2}} = 0$\nSubstitution: $2h^2 = r^2 \\implies h = \\dfrac{r}{\\sqrt{2}} = \\dfrac{2.00}{\\sqrt{2}}$\nAnswer: $1.41\\text{ m}$\n$2.00\\text{ m}$ sets $h = r$; $2.83\\text{ m}$ multiplies $r$ by $\\sqrt{2}$ instead of dividing; $1.00\\text{ m}$ sets $h = r/2$ without taking the square root of $2$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: illumination optimization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-094",
+    "question": "The magnetic energy stored in a $4.0\\text{ H}$ inductor is $W(t) = \\dfrac{1}{2}L\\,i(t)^2$. At the instant when $i = 5.0\\text{ A}$ and $\\dfrac{di}{dt} = 3.0\\text{ A/s}$, at what rate is the stored energy increasing?",
+    "options": [
+      "$30.0\\text{ W}$",
+      "$12.0\\text{ W}$",
+      "$60.0\\text{ W}$",
+      "$50.0\\text{ W}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 4.0\\text{ H}$, $i = 5.0\\text{ A}$, $\\dfrac{di}{dt} = 3.0\\text{ A/s}$\nFormula: $\\dfrac{dW}{dt} = \\dfrac{d}{dt}\\left(\\frac{1}{2}Li^2\\right) = L\\,i\\,\\dfrac{di}{dt}$\nSubstitution: $\\dfrac{dW}{dt} = 4.0(5.0)(3.0)$\nAnswer: $60.0\\text{ W}$\n$30.0\\text{ W}$ keeps the $1/2$ factor without cancelling it against the $2$ from differentiating $i^2$; $12.0\\text{ W}$ computes $L(di/dt)$, which is the inductor voltage $12.0\\text{ V}$; $50.0\\text{ W}$ computes the stored energy $\\frac{1}{2}Li^2$ in joules.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: chain rule and inductor power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-095",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{e^{2x} - 1 - 2x}{x^2}$.",
+    "options": [
+      "$0.00$",
+      "$1.00$",
+      "$4.00$",
+      "$2.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\lim_{x \\to 0} \\dfrac{e^{2x} - 1 - 2x}{x^2}$ (indeterminate form $0/0$)\nFormula: Apply L'Hôpital's rule twice\nSubstitution: $\\lim_{x \\to 0} \\dfrac{2e^{2x} - 2}{2x} = \\lim_{x \\to 0} \\dfrac{4e^{2x}}{2} = \\dfrac{4(1)}{2}$\nAnswer: $2.00$\n$0.00$ substitutes $x = 0$ after one differentiation without dividing by $2x$; $1.00$ drops the factor of $2$ in the exponent of $e^{2x}$; $4.00$ omits the denominator $2$ from differentiating $x^2$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: L'Hôpital's rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-096",
+    "question": "What is the absolute maximum value of $f(x) = x^3 - 6x^2 + 9x + 2$ on the closed interval $[0, 3.5]$?",
+    "options": [
+      "$6.00$",
+      "$2.88$",
+      "$2.00$",
+      "$1.00$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $f(x) = x^3 - 6x^2 + 9x + 2$ on $[0, 3.5]$\nFormula: Evaluate $f(x)$ at critical points ($f'(x) = 0$) and endpoints\nSubstitution: $f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3) = 0 \\implies x = 1, 3$; $f(0) = 2$, $f(1) = 6.00$, $f(3) = 2$, $f(3.5) = 2.875$\nAnswer: $6.00$\n$2.88$ is the right-endpoint value $f(3.5)$; $2.00$ is $f(0) = f(3)$ (the local minimum); $1.00$ is the $x$-coordinate of the maximum rather than $f(1)$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: absolute extrema on a closed interval",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-097",
+    "question": "Before applying L'Hôpital's rule directly to $\\lim_{x \\to a} \\dfrac{f(x)}{g(x)}$, which indeterminate form must the quotient have?",
+    "options": [
+      "$0/0$ or $\\infty/\\infty$",
+      "$0/\\infty$ or $\\infty/0$",
+      "$1/0$ or $0/1$",
+      "$\\infty - \\infty$ or $0 \\cdot \\infty$"
+    ],
+    "answer": 0,
+    "explanation": "L'Hôpital's rule applies directly only to quotient indeterminate forms $0/0$ or $\\pm\\infty/\\pm\\infty$, where both numerator and denominator approach $0$ or both approach $\\pm\\infty$.\n$0/\\infty = 0$ and $\\infty/0$ are not indeterminate; $1/0$ and $0/1$ are not indeterminate; $\\infty - \\infty$ and $0 \\cdot \\infty$ must first be rewritten as $0/0$ or $\\infty/\\infty$ before differentiating.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: conditions for L'Hôpital's rule",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-098",
+    "question": "If a two-variable function $f(x, y)$ has continuous second-order partial derivatives $f_{xy}$ and $f_{yx}$ on an open disk, what does Clairaut's theorem state?",
+    "options": [
+      "$f_{xy}(x, y) + f_{yx}(x, y) = 0$ everywhere on the disk",
+      "$f_{xy}(x, y) = f_{yx}(x, y)$ everywhere on the disk",
+      "$f_{xx}(x, y) = f_{yy}(x, y)$ everywhere on the disk",
+      "$f_x(x, y) = f_y(x, y)$ everywhere on the disk"
+    ],
+    "answer": 1,
+    "explanation": "Clairaut's theorem (symmetry of mixed partials) states that if $f_{xy}$ and $f_{yx}$ are both continuous on an open disk, then $f_{xy}(x, y) = f_{yx}(x, y)$ throughout that disk.\n$f_{xy} + f_{yx} = 0$ has the wrong sign; $f_{xx} = f_{yy}$ and $f_x = f_y$ do not hold for general functions.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: Clairaut's theorem",
+    "category": "theory",
+    "math": true
   }
 ]
