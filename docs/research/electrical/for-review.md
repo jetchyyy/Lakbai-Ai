@@ -9,6 +9,8 @@ whether the **rule** is current and worded fairly. Rule sheet: `pec-rules.md`.
   112, 116-122, 162-164, 174-176
 - EEPS: 273, 274, 275, 287
 - ESAS: 228, 231, 232, 233, 239, 240
+- MPEC mock boards (46), board 1: 009, 010, 016, 018, 020, 021, 026, 027, 031, 034, 035, 038, 039, 044-047; board 2: 010, 017,
+  018, 022-024, 026, 030, 036, 037, 040, 041, 047; board 3: 001, 011, 016, 018, 020, 025-027, 029, 035, 038, 041, 042, 044, 048, 049
 
 ## Then: judgement or weaker sources
 - ESAS 199-205: ethics themes; no article of the code of ethics could be confirmed. ESAS 227: hierarchy of controls.
