@@ -1,0 +1,908 @@
+[
+  {
+    "id": "esas-b01-051",
+    "question": "A processor's instructions take these shares of a program: $50\\%$ take 1 clock cycle, $30\\%$ take 2 cycles and $20\\%$ take 5 cycles. The clock is $80\\text{ MHz}$. How many million instructions per second does it execute on this program?",
+    "options": [
+      "$16.0$",
+      "$80.0$",
+      "$38.1$",
+      "$30.0$"
+    ],
+    "answer": 2,
+    "explanation": "Given: mix 0.5 at 1, 0.3 at 2, 0.2 at 5 cycles; $f = 80\\text{ MHz}$\nFormula: $\\text{CPI} = \\sum (\\text{share} \\times \\text{cycles})$; $\\text{MIPS} = f/\\text{CPI}$\nSubstitution: $\\text{CPI} = 0.5 + 0.6 + 1.0 = 2.1$; $80/2.1$\nAnswer: $38.1$\n$80.0$ assumes one instruction every cycle. $30.0$ divides the clock by the unweighted average of 1, 2 and 5 cycles, 2.67. $16.0$ divides by the slowest instruction, 5 cycles.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Processor performance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-052",
+    "question": "In the circuit shown, D is a data bit and S is a select line. Which block does this network of gates form?",
+    "options": [
+      "A 1-to-2 demultiplexer that steers D to $Y_0$ or $Y_1$ according to S",
+      "A 2-to-1 multiplexer that passes D or S to the output set by $Y_0$",
+      "A half adder in which $Y_0$ is the sum of D and S and $Y_1$ is their carry",
+      "A 1-bit comparator in which $Y_1$ shows that D is greater than S"
+    ],
+    "answer": 0,
+    "explanation": "$Y_0 = D\\overline{S}$ and $Y_1 = DS$: exactly one output can follow D, chosen by S, which is a 1-to-2 demultiplexer. A multiplexer has several data inputs and one output. A half adder would need an XOR for the sum, and a comparator output for D greater than S would be $D\\overline{S}$, which is $Y_0$, not $Y_1$.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Combinational building blocks",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "logic",
+      "inputs": [
+        "D",
+        "S"
+      ],
+      "gates": [
+        {
+          "id": "N",
+          "kind": "not",
+          "column": 0,
+          "row": 1.5,
+          "in": [
+            "S"
+          ]
+        },
+        {
+          "id": "P",
+          "kind": "and",
+          "column": 1,
+          "row": 0.2,
+          "in": [
+            "D",
+            "N"
+          ]
+        },
+        {
+          "id": "R",
+          "kind": "and",
+          "column": 1,
+          "row": 2.2,
+          "in": [
+            "D",
+            "S"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "from": "P",
+          "label": "Y0"
+        },
+        {
+          "from": "R",
+          "label": "Y1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "esas-b01-053",
+    "question": "A solar installer wants to show on one page how the firm creates, delivers and earns from value, with blocks such as customer segments, value propositions, channels and revenue streams. Which tool is this?",
+    "options": [
+      "Feasibility study report",
+      "Business model canvas",
+      "Balanced scorecard chart",
+      "Organizational chart"
+    ],
+    "answer": 1,
+    "explanation": "The business model canvas lays out on one page the building blocks of how a firm creates, delivers and captures value, including customer segments, value propositions, channels and revenue streams. A feasibility study is a longer analysis, a balanced scorecard tracks performance measures, and an organizational chart shows reporting lines.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Business model canvas",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-054",
+    "question": "A project network has these activities: A (5 days), B (7 days), C (4 days, after A), D (6 days, after A and B), E (3 days, after C and D). Activity C is delayed by 6 days. By how many days is the project finish delayed?",
+    "options": [
+      "2 days",
+      "0 days",
+      "6 days",
+      "4 days"
+    ],
+    "answer": 0,
+    "explanation": "Given: A 5, B 7, C 4 after A, D 6 after A and B, E 3 after C and D\nFormula: early finish times and total float\nSubstitution: D starts at 7 and ends at 13; C ends at 9, so it has 4 days of float; a 6-day delay ends C at 15, 2 days past 13\nAnswer: 2 days\n0 days assumes that an activity off the critical path can slip by any amount. 6 days adds the whole delay to the project and ignores float. 4 days finds a float of only 2 days by starting D on day 5, after A alone, instead of day 7.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Critical path and float",
+    "category": "problem"
+  },
+  {
+    "id": "esas-b01-055",
+    "question": "An electric power company transmits from the generators to the distribution utilities. Under RA 9136 (EPIRA), how is transmission classed?",
+    "options": [
+      "A supply business that sells to end users",
+      "A competitive business open to any generator",
+      "A franchise-free activity of the spot market",
+      "A regulated common electricity carrier business"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 7 of RA 9136 makes transmission a regulated common electricity carrier business, subject to ERC rate regulation. Generation is the competitive sector, supply is selling to end users, and the wholesale spot market trades energy but does not transmit it.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 9136, Sec. 7",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-056",
+    "question": "A $1\\,200\\text{ kg}$ service car coasting at $15\\text{ m/s}$ strikes a stationary $800\\text{ kg}$ trailer. The collision is perfectly elastic and head on, and both roll on a level road. What is the speed of the trailer just after the impact?",
+    "options": [
+      "$18.0\\text{ m/s}$",
+      "$15.0\\text{ m/s}$",
+      "$9.00\\text{ m/s}$",
+      "$22.5\\text{ m/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $m_1 = 1200$, $m_2 = 800\\text{ kg}$; $u_1 = 15$, $u_2 = 0$\nFormula: $v_2 = \\dfrac{2m_1}{m_1 + m_2}u_1$\nSubstitution: $v_2 = (2400/2000)(15)$\nAnswer: $18.0\\text{ m/s}$\n$9.00\\text{ m/s}$ is the common speed if the two locked together. $15.0\\text{ m/s}$ assumes the whole speed is handed over, which needs equal masses. $22.5\\text{ m/s}$ solves momentum with the car stopping dead, $1200(15)/800$, and ignores energy conservation.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Elastic collisions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-057",
+    "question": "Two identical transformers are moved up to the same roof, one in 2 minutes by a small hoist and the other in 30 seconds by a larger one. Losses aside, how do the hoists compare?",
+    "options": [
+      "Both do equal work on the load, but the faster one delivers four times the power",
+      "The slower one does more work, since it holds the load up for much longer",
+      "Both do equal work and deliver equal power, since the height climbed is the same",
+      "The faster one does four times the work on the load at the same average power"
+    ],
+    "answer": 0,
+    "explanation": "The work done against gravity is $mgh$ and depends only on the change in height, so it is equal. Power is work per unit time; finishing in a quarter of the time takes four times the average power. Holding time does no work on a load that is not moving upward.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Work and power",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b01-058",
+    "question": "A PV module is rated $400\\text{ W}$ at a cell temperature of $25^\\circ\\text{C}$, and its maximum power changes by $-0.36\\%$ of rating per $^\\circ\\text{C}$. On a clear noon the cells reach $63^\\circ\\text{C}$ under $1\\,000\\text{ W/m}^2$. What maximum power can be expected?",
+    "options": [
+      "$345\\text{ W}$",
+      "$399\\text{ W}$",
+      "$309\\text{ W}$",
+      "$455\\text{ W}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P_{25} = 400\\text{ W}$; $\\gamma = -0.0036\\text{ per }^\\circ\\text{C}$; $T = 63^\\circ\\text{C}$\nFormula: $P = P_{25}[1 + \\gamma(T - 25)]$\nSubstitution: $P = 400[1 - 0.0036(38)]$\nAnswer: $345\\text{ W}$\n$309\\text{ W}$ applies the coefficient to the full 63 degrees instead of the rise above 25. $455\\text{ W}$ takes the coefficient as positive. $399\\text{ W}$ treats the 0.36% per degree as a loss of only 0.36% in all.",
+    "difficulty": "medium",
+    "topic": "Chemistry and energy sources",
+    "reference": "PV temperature coefficient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-059",
+    "question": "A uniform boom of mass $60\\text{ kg}$ and length $4.0\\text{ m}$ is pinned to a pole at one end and held horizontal by a cable from its outer end. The cable makes $30^\\circ$ with the boom. A $150\\text{ kg}$ transformer hangs $3.0\\text{ m}$ from the pin. With $g = 9.81\\text{ m/s}^2$, what is the cable tension?",
+    "options": [
+      "$3.53\\text{ kN}$",
+      "$1.40\\text{ kN}$",
+      "$1.61\\text{ kN}$",
+      "$2.80\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: boom 60 kg at 2.0 m; load 150 kg at 3.0 m; cable at the 4.0 m end, $30^\\circ$\nFormula: $\\Sigma M_{pin} = 0$: $T\\sin30^\\circ(4.0) = 60g(2.0) + 150g(3.0)$\nSubstitution: $T(2.0) = 9.81(120 + 450)$\nAnswer: $2.80\\text{ kN}$\n$1.40\\text{ kN}$ takes the whole tension as perpendicular to the boom. $1.61\\text{ kN}$ uses $\\cos 30^\\circ$ for the perpendicular part. $3.53\\text{ kN}$ hangs the transformer at the outer end of the boom.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Equilibrium of moments",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-060",
+    "question": "A solar pump costs ₱350,000 and saves ₱95,000 in fuel at the end of each year for 6 years, with a salvage value of ₱40,000 at the end of year 6. At $14\\%$ interest, what is the equivalent uniform annual worth of the investment?",
+    "options": [
+      "₱9\\,681",
+      "₱43\\,333",
+      "₱15\\,281",
+      "₱4\\,995"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 350\\,000$; $A = 95\\,000$; $S = 40\\,000$; $n = 6$; $i = 14\\%$\nFormula: $\\text{AW} = A - P(A/P) + S(A/F)$\nSubstitution: $95\\,000 - 350\\,000(0.257157) + 40\\,000(0.117157)$\nAnswer: ₱9\\,681\n₱43\\,333 spreads cost less salvage evenly over 6 years with no interest. ₱15\\,281 credits the salvage with $(A/P)$ instead of $(A/F)$. ₱4\\,995 leaves out the salvage value.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Annual worth analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-061",
+    "question": "A microcontroller's firmware must survive power loss, be rewritten a few times during the product's life in the field, and hold its contents for years. Which memory type fits this use?",
+    "options": [
+      "Mask ROM, whose contents are fixed during chip fabrication",
+      "Dynamic RAM, which must be refreshed many times a second",
+      "Flash memory, which can be erased and reprogrammed in circuit",
+      "Static RAM, which holds data as long as it stays powered"
+    ],
+    "answer": 2,
+    "explanation": "Flash is non-volatile and can be erased and rewritten in the finished product, which suits updatable firmware. Both static and dynamic RAM lose their contents without power, and mask ROM cannot be rewritten after manufacture.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Semiconductor memory",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-062",
+    "question": "A parallel-plate capacitor with air between its plates holds $80\\text{ pF}$. A solid insulating slab of relative permittivity 4.0 is then slid in to fill half the plate area, with the full gap thickness; the other half stays air. What is the new capacitance?",
+    "options": [
+      "$160\\text{ pF}$",
+      "$320\\text{ pF}$",
+      "$200\\text{ pF}$",
+      "$128\\text{ pF}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $C_0 = 80\\text{ pF}$; $\\epsilon_r = 4.0$ over half the area\nFormula: two capacitors in parallel, $C = C_0/2 + \\epsilon_r C_0/2$\nSubstitution: $C = 40 + 4(40)$\nAnswer: $200\\text{ pF}$\n$320\\text{ pF}$ fills the whole gap with the slab. $128\\text{ pF}$ treats the two halves as in series, as if the slab filled half the gap thickness: $2\\epsilon_r C_0/(\\epsilon_r + 1)$. $160\\text{ pF}$ uses only the slab half and leaves out the air half.",
+    "difficulty": "hard",
+    "topic": "Materials and environmental science",
+    "reference": "Dielectrics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-063",
+    "question": "An engineer is offered a gift package by a cable manufacturer just before the engineer must choose the cable brand for a client's project. What is the ethical response?",
+    "options": [
+      "Decline it, since accepting it would compromise judgment on the client's behalf",
+      "Accept it and share it with the client's staff so that no one person benefits",
+      "Accept it, then choose whatever brand is best so the gift makes no difference",
+      "Accept it only if the manufacturer's cable is the cheapest of all the bids"
+    ],
+    "answer": 0,
+    "explanation": "The engineer acts as the client's trusted adviser. Gifts from a supplier at the time of selection create a conflict of interest and the appearance of a bought decision, so they are declined; no payment from another party is acceptable without full written disclosure and consent. Promising oneself to stay impartial, price conditions or sharing the gift do not remove the conflict.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "Code of ethics for electrical engineering practitioners: conflict of interest",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-064",
+    "question": "A utility plans a fund to overhaul a turbine ten years from now at a cost that is ₱5,000,000 in today's prices. Overhaul costs rise $5\\%$ a year and the fund earns $9\\%$ a year. What equal end-of-year deposit for 10 years will pay for it?",
+    "options": [
+      "₱536\\,070",
+      "₱814\\,447",
+      "₱779\\,100",
+      "₱329\\,100"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 5\\,000\\,000$; inflation 5%; $i = 9\\%$; $n = 10$\nFormula: $F = P(1.05)^{10}$; $A = F\\dfrac{i}{(1+i)^n - 1}$\nSubstitution: $F = 8\\,144\\,473$; $A = 8\\,144\\,473 \\times 0.065820$\nAnswer: ₱536\\,070\n₱329\\,100 sinks the fund to today's ₱5,000,000 without inflation. ₱779\\,100 recovers ₱5,000,000 as a capital-recovery payment at 9%, $5\\,000\\,000(A/P)$. ₱814\\,447 is one tenth of the inflated cost with no interest.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Sinking fund with inflation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-065",
+    "question": "A permanent magnet for a meter movement and a core for a $60\\text{ Hz}$ transformer are chosen from their hysteresis loops. Which pairing is correct?",
+    "options": [
+      "Magnet: narrow loop with low coercivity; core: a wide loop with high coercivity",
+      "Magnet: wide loop with high coercivity; core: narrow loop with low coercivity",
+      "Both: wide loop, since each must keep its flux when the current is removed",
+      "Both: narrow loop, since each must lose as little energy as possible"
+    ],
+    "answer": 1,
+    "explanation": "A permanent magnet must keep its magnetism against demagnetizing fields, which needs high remanence and coercivity and so a wide loop. A transformer core is reversed 120 times a second, so it needs a narrow, soft-material loop to keep the hysteresis loss small. Swapping them, or giving both the same loop, fails one of the two jobs.",
+    "difficulty": "medium",
+    "topic": "Materials and environmental science",
+    "reference": "Hard and soft magnetic materials",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b01-066",
+    "question": "Air in a cylinder is at $100\\text{ kPa}$ and $27^\\circ\\text{C}$ with a volume of $0.040\\text{ m}^3$. It is heated at constant volume until its pressure is $250\\text{ kPa}$, then expands at constant pressure until its volume is $0.060\\text{ m}^3$. How much work does the air do over both steps?",
+    "options": [
+      "$5.00\\text{ kJ}$",
+      "$8.00\\text{ kJ}$",
+      "$15.0\\text{ kJ}$",
+      "$2.00\\text{ kJ}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: state 1: 100 kPa, 0.040; state 2: 250 kPa, 0.040; state 3: 250 kPa, 0.060\nFormula: $W = \\int p\\,dV$; no work at constant volume\nSubstitution: $W = 250(0.060 - 0.040)$\nAnswer: $5.00\\text{ kJ}$\n$15.0\\text{ kJ}$ uses the final volume times the final pressure instead of the volume change. $2.00\\text{ kJ}$ uses the initial pressure for the expansion. $8.00\\text{ kJ}$ adds a work term for the constant-volume pressure rise, $150 \\times 0.020$, to the real expansion work.",
+    "difficulty": "hard",
+    "topic": "Basic thermodynamics",
+    "reference": "Boundary work",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-067",
+    "question": "A machine costs ₱800,000, has a salvage value of ₱50,000 after 10 years, and is depreciated by the sinking-fund method at $8\\%$. What is its book value at the end of year 4?",
+    "options": [
+      "₱500\\,000",
+      "₱566\\,709",
+      "₱592\\,912",
+      "₱336\\,364"
+    ],
+    "answer": 1,
+    "explanation": "Given: $C = 800\\,000$; $S = 50\\,000$; $n = 10$; $i = 8\\%$\nFormula: $d = (C - S)\\dfrac{i}{(1+i)^n-1}$; accumulated depreciation $= d\\dfrac{(1+i)^m - 1}{i}$\nSubstitution: $d = 750\\,000(0.069029) = 51\\,772$; after 4 years $233\\,291$\nAnswer: ₱566\\,709\n₱500\\,000 is the straight-line book value. ₱336\\,364 applies the sum-of-the-years-digits schedule, removing $34/55$ of the depreciable amount. ₱592\\,912 subtracts four annual deposits without their interest from the first cost.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Sinking-fund depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-068",
+    "question": "A steel stay is loaded below its proportional limit. A second stay of the same length and load is made of the same steel but with twice the diameter. How do the stress and elongation of the second compare with the first?",
+    "options": [
+      "Both the stress and the elongation are one half of the first stay's values",
+      "The stress is one quarter, but the elongation is the same as before",
+      "The stress is the same, but the elongation is one quarter as much",
+      "Both the stress and the elongation are one quarter of the first stay's values"
+    ],
+    "answer": 3,
+    "explanation": "Stress is $P/A$ and area grows with the square of the diameter, so doubling the diameter quarters the stress. Elongation is $PL/(AE)$, which also falls in proportion to area, to one quarter. Halving would hold for twice the area, and the elongation cannot stay fixed while the stress falls in the same elastic material.",
+    "difficulty": "medium",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Stress, strain and Hooke's law",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b01-069",
+    "question": "Why is the two's complement form used for signed integers in most arithmetic units, rather than sign and magnitude?",
+    "options": [
+      "It makes overflow impossible when two large positive numbers are added",
+      "One adder handles both signs, and there is only a single pattern for zero",
+      "It can store twice as many distinct values within the same number of bits",
+      "It needs no inverting or adding of any kind to form a negative number"
+    ],
+    "answer": 1,
+    "explanation": "In two's complement, addition of signed numbers is ordinary binary addition with the final carry dropped, so subtraction is just adding the complement, and zero has one code. The number of codes is still $2^n$, overflow can still happen, and forming a negative needs inversion followed by adding one.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Signed number representation",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b01-070",
+    "question": "A bank quotes $10\\%$ compounded continuously. A borrower takes ₱200,000 for 3 years at that rate and repays it in one sum. How much is repaid?",
+    "options": [
+      "₱266\\,200",
+      "₱269\\,972",
+      "₱285\\,714",
+      "₱260\\,000"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 200\\,000$; $r = 0.10$; $n = 3$\nFormula: $F = Pe^{rn}$\nSubstitution: $F = 200\\,000 e^{0.30}$\nAnswer: ₱269\\,972\n₱266\\,200 compounds annually, $1.1^3$. ₱260\\,000 uses simple interest. ₱285\\,714 treats 30% as a discount on the repayment, $200\\,000/(1 - 0.30)$.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Continuous compounding",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-071",
+    "question": "A spanner is dropped from a crossarm and falls freely. It passes a mark at some height with a speed of $6.0\\text{ m/s}$ and reaches the ground $1.2\\text{ s}$ later. With $g = 9.81\\text{ m/s}^2$ and air resistance neglected, how high above the ground is the mark?",
+    "options": [
+      "$21.3\\text{ m}$",
+      "$7.20\\text{ m}$",
+      "$7.06\\text{ m}$",
+      "$14.3\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $v_0 = 6.0\\text{ m/s}$ downward at the mark; $t = 1.2\\text{ s}$\nFormula: $h = v_0 t + \\dfrac12 g t^2$\nSubstitution: $h = 6.0(1.2) + 4.905(1.2)^2$\nAnswer: $14.3\\text{ m}$\n$7.06\\text{ m}$ leaves out the speed already held at the mark. $7.20\\text{ m}$ leaves out gravity during the last 1.2 s. $21.3\\text{ m}$ drops the factor of one half on the gravity term.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Uniformly accelerated motion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-072",
+    "question": "A solid copper bus bar $3.0\\text{ m}$ long is free to expand, then is restrained so that it cannot lengthen at all. It warms from $25^\\circ\\text{C}$ to $75^\\circ\\text{C}$. Its section is $500\\text{ mm}^2$, $E = 110\\text{ GPa}$ and $\\alpha = 17\\times10^{-6}\\text{ per }^\\circ\\text{C}$. If instead a $1.0\\text{ mm}$ expansion gap is left at one end, what compressive stress develops?",
+    "options": [
+      "$36.7\\text{ MPa}$",
+      "$93.5\\text{ MPa}$",
+      "$56.8\\text{ MPa}$",
+      "$130\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 3000\\text{ mm}$, gap $= 1.0\\text{ mm}$, $\\Delta T = 50$\nFormula: $\\sigma = E(\\alpha\\Delta T L - \\text{gap})/L$\nSubstitution: free expansion $= 17\\times10^{-6}(50)(3000) = 2.55\\text{ mm}$; $\\sigma = 110\\,000(1.55)/3000$\nAnswer: $56.8\\text{ MPa}$\n$93.5\\text{ MPa}$ is the stress with no gap. $36.7\\text{ MPa}$ is the stress that closing the gap alone would take, $E(1.0/3000)$. $130\\text{ MPa}$ adds the gap to the free expansion instead of subtracting it.",
+    "difficulty": "medium",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Thermal stress with a gap",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-073",
+    "question": "A sealed water tank on a fire system has $2.5\\text{ m}$ of water above its outlet, with compressed air above the water at a gauge pressure of $80\\text{ kPa}$. With water at $1\\,000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$, what is the gauge pressure at the outlet?",
+    "options": [
+      "$24.5\\text{ kPa}$",
+      "$105\\text{ kPa}$",
+      "$55.5\\text{ kPa}$",
+      "$206\\text{ kPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p_{air} = 80\\text{ kPa}$ gauge; $h = 2.5\\text{ m}$\nFormula: $p = p_{air} + \\rho g h$\nSubstitution: $p = 80 + 1000(9.81)(2.5)/1000$\nAnswer: $105\\text{ kPa}$\n$24.5\\text{ kPa}$ counts only the water column. $206\\text{ kPa}$ adds atmospheric pressure of 101 kPa to a reading that should be gauge. $55.5\\text{ kPa}$ subtracts the water column from the air pressure.",
+    "difficulty": "medium",
+    "topic": "Fluid mechanics",
+    "reference": "Hydrostatic pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-074",
+    "question": "A contractor must run emergency system wiring to exit lights in a hotel and proposes drawing it through the same conduit as the general lighting circuits to save material. What does the Philippine Electrical Code require?",
+    "options": [
+      "Share the conduit if the emergency conductors use a different colour",
+      "Share the conduit if the run is shorter than fifteen metres in all",
+      "Keep emergency wiring independent of all other wiring and equipment",
+      "Share the conduit if both circuits are fed from the same panelboard"
+    ],
+    "answer": 2,
+    "explanation": "Emergency system wiring is kept independent of all other wiring and equipment, so that a fault in normal circuits cannot disable it. Colour coding, a common panel or a short run do not provide that separation.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-154 (PEC Part 1)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-075",
+    "question": "A circuit must remember the value on a data line only at the instant a clock edge arrives and ignore changes at all other times. Which device does this?",
+    "options": [
+      "A level-sensitive D latch",
+      "An edge-triggered D flip-flop",
+      "A 2-input XOR gate",
+      "A cross-coupled NOR SR latch"
+    ],
+    "answer": 1,
+    "explanation": "An edge-triggered D flip-flop samples D only at the clock edge and holds it until the next. A level-sensitive latch follows D for as long as its enable is active. An SR latch built from NOR gates has no clock and responds to its inputs at any time, and a gate has no memory at all.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Flip-flops and latches",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-076",
+    "question": "A supplier warns that a lithium-ion battery pack in an outdoor cabinet must not be charged while its cells are below freezing. What is the main hazard of doing so?",
+    "options": [
+      "The cathode releases hydrogen freely, which builds up as in a flooded battery",
+      "Lithium plates as metal on the anode, which can grow and later short the cell",
+      "The electrolyte turns into sulfuric acid, which eats through the cell casing",
+      "The cell voltage falls to zero, which makes the charger reverse its polarity"
+    ],
+    "answer": 1,
+    "explanation": "At low temperature lithium ions cannot enter the graphite anode fast enough, so they deposit as metallic lithium on its surface. The deposit is not fully reversible and can form dendrites that pierce the separator and cause an internal short and thermal runaway. Sulfuric acid and routine hydrogen release belong to lead-acid batteries, and cold does not drive the voltage to zero or reverse a charger.",
+    "difficulty": "medium",
+    "topic": "Chemistry and energy sources",
+    "reference": "Lithium-ion battery safety",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-077",
+    "question": "A mod-12 counter is built from four flip-flops that count in natural binary from 0000. A NAND gate clears all flip-flops asynchronously when the count reaches the value that must not stay. A $1.2\\text{ MHz}$ clock drives it. What is the frequency of the most significant output?",
+    "options": [
+      "$150\\text{ kHz}$",
+      "$75.0\\text{ kHz}$",
+      "$92.3\\text{ kHz}$",
+      "$100\\text{ kHz}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: clock $1.2\\text{ MHz}$; modulus 12\nFormula: the counter repeats every 12 clock pulses, so the MSB completes one cycle per 12 pulses\nSubstitution: $f = 1200/12\\text{ kHz}$\nAnswer: $100\\text{ kHz}$\n$75.0\\text{ kHz}$ divides by 16 as if the clear gate did nothing. $92.3\\text{ kHz}$ divides by 13, counting the momentary state 1100 as a full state. $150\\text{ kHz}$ divides by 8, the weight of the top bit.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Truncated-sequence counters",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-078",
+    "question": "A firm's president, who is not an engineer, asks to register the company itself as a professional electrical engineer so that it can seal plans in its own name. What does RA 7920 provide?",
+    "options": [
+      "A firm may be registered for supervision work, though it may not seal any plans",
+      "A corporation may be registered once it employs at least one full-time licensed engineer",
+      "A corporation may be registered if most of its directors are licensed engineers",
+      "No firm or corporation may be registered as a licensed electrical practitioner"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 35 of RA 7920 says no firm or corporation may be registered; practice is personal to the licensee, though professional electrical engineers may form a partnership among themselves. Neither the make-up of the board of directors nor employing an engineer changes this, and there is no firm registration for supervision only.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 35",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-079",
+    "question": "A maintenance team in a coastal town finds that a copper lug bolted directly to an aluminium busbar has corroded badly, mostly on the aluminium side. What explains this?",
+    "options": [
+      "Creep: copper slowly flows into the aluminium and leaves pits behind it",
+      "Galvanic action: copper is the more active metal and so wastes away as the anode",
+      "Galvanic action: aluminium is the more active metal and wastes away as the anode",
+      "Ozone: the corona at the joint attacks aluminium but leaves copper alone"
+    ],
+    "answer": 2,
+    "explanation": "Two different metals joined in the presence of moisture and salt form a galvanic cell. Aluminium is more active (anodic) than copper, so it corrodes while the copper is protected; bimetal connectors or sealed joint compounds prevent this. Copper is the less active metal, creep is deformation rather than corrosion, and a low-voltage joint has no corona.",
+    "difficulty": "medium",
+    "topic": "Materials and environmental science",
+    "reference": "Galvanic corrosion",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-080",
+    "question": "A nozzle on a cooling spray header is fed by a $40\\text{ mm}$ pipe and discharges to the atmosphere through a $20\\text{ mm}$ opening at the same height. Water leaves at $16\\text{ m/s}$. Friction is neglected. What gauge pressure is needed in the pipe at the nozzle inlet?",
+    "options": [
+      "$128\\text{ kPa}$",
+      "$240\\text{ kPa}$",
+      "$120\\text{ kPa}$",
+      "$96.0\\text{ kPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D_1 = 40$, $D_2 = 20\\text{ mm}$; $v_2 = 16\\text{ m/s}$; $p_2 = 0$ gauge\nFormula: $v_1 = v_2(D_2/D_1)^2$; $p_1 = \\dfrac{\\rho}{2}(v_2^2 - v_1^2)$\nSubstitution: $v_1 = 4.0\\text{ m/s}$; $p_1 = 500(256 - 16)\\text{ Pa}$\nAnswer: $120\\text{ kPa}$\n$128\\text{ kPa}$ neglects the inlet velocity head. $96.0\\text{ kPa}$ takes the inlet velocity from the diameter ratio instead of the area ratio. $240\\text{ kPa}$ leaves out the factor of one half in the velocity head.",
+    "difficulty": "hard",
+    "topic": "Fluid mechanics",
+    "reference": "Bernoulli equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-081",
+    "question": "A process signal from 0 to $10\\text{ V}$ must be digitized so that a change of $5\\text{ mV}$ always changes the output code. What is the minimum number of bits for the analog-to-digital converter?",
+    "options": [
+      "11",
+      "10",
+      "12",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Given: span $10\\text{ V}$; resolution needed $5\\text{ mV}$\nFormula: need $10/2^n \\le 0.005$, so $2^n \\ge 2000$\nSubstitution: $2^{10} = 1024$ is too few; $2^{11} = 2048$ is enough\nAnswer: 11\n10 rounds $\\log_2 2000 = 10.97$ down. 12 adds a sign bit that this positive-only signal does not need. 8 chooses the common 8-bit size, whose step is about 39 mV.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "ADC resolution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-082",
+    "question": "A designer prepares a plan set for a new two-storey office to be submitted for approval under the DOLE electrical safety standards. Which item belongs in that set?",
+    "options": [
+      "A riser or single-line diagram with the load schedule and the legend",
+      "A sworn statement of the electricity bills expected for the first year",
+      "A copy of the manufacturer's warranty for every breaker to be used",
+      "A list of all workers' names with their safety seminar certificates"
+    ],
+    "answer": 0,
+    "explanation": "Rule 1214 of the OSH Standards calls for a location plan, electrical layout, riser or single-line diagram, load schedule and legend, plus substation details where applicable. Training records, forecast bills and warranties are not part of electrical plans.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "DOLE OSHS Rule 1210 (1214)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-083",
+    "question": "A routine sets $a = 1$, $b = 1$, and then repeats this step while $b \\le 50$: set $c = a + b$, then set $a = b$, then set $b = c$. What is the value of $a$ when the loop ends?",
+    "options": [
+      "55",
+      "21",
+      "89",
+      "34"
+    ],
+    "answer": 3,
+    "explanation": "Given: start $a = 1$, $b = 1$\nFormula: trace the loop, testing $b \\le 50$ before each pass\nSubstitution: $(a, b)$ goes $(1,2), (2,3), (3,5), (5,8), (8,13), (13,21), (21,34), (34,55)$; the test fails at $b = 55$\nAnswer: 34\n55 reports $b$ instead of $a$. 21 stops one pass early, as if the loop ended when the next sum passed 50. 89 runs one pass after the test has failed, giving the next $b$.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Program tracing with loops",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-084",
+    "question": "A supervisor sends a helper up a pole where the helper finds a bare energized conductor within reach and no insulating equipment on site. The helper believes injury is imminent. Under RA 11058, what may the helper do?",
+    "options": [
+      "Refuse to work until the danger is corrected, without being penalized for refusing",
+      "Continue the work and later claim hazard pay for the time spent near the line",
+      "Refuse to work, but forfeit the day's wage and be open to dismissal for it",
+      "Refuse to work only after writing to DOLE and waiting for its written reply"
+    ],
+    "answer": 0,
+    "explanation": "Sec. 6 of RA 11058 gives a worker the right to refuse unsafe work in a situation of imminent danger without reprisal. No written reply from DOLE is needed first, hazard pay does not replace protection, and the law protects the worker from being penalized.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 11058, Sec. 6",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-085",
+    "question": "A firm is deciding whether to replace a working but old compressor. It paid ₱400,000 for it and its market value today is ₱90,000. In the analysis of keeping it, what first cost should the old compressor carry?",
+    "options": [
+      "₱90,000, the market value given up by keeping it",
+      "₱310,000, the loss that replacing it would record",
+      "₱400,000, the price the firm originally paid",
+      "Zero, since the firm already owns the machine"
+    ],
+    "answer": 0,
+    "explanation": "In a replacement study the defender is charged its current market value, the opportunity cost of keeping rather than selling it. The original price and the loss against it are sunk and do not change with the decision, and keeping the machine is not free because it forgoes the ₱90,000.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Replacement analysis: defender value",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-086",
+    "question": "A diesel engine driving a generator burns fuel that releases $1\\,200\\text{ kW}$ of heat. It delivers $430\\text{ kW}$ of shaft power, and $330\\text{ kW}$ leaves in the exhaust. The rest is carried away by the jacket water, which rises by $12^\\circ\\text{C}$ with $c_p = 4.19\\text{ kJ/(kg}\\cdot\\text{K)}$. What water flow rate is needed?",
+    "options": [
+      "$36.7\\text{ kg/s}$",
+      "$15.3\\text{ kg/s}$",
+      "$8.75\\text{ kg/s}$",
+      "$23.9\\text{ kg/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: input 1200 kW; shaft 430 kW; exhaust 330 kW; $\\Delta T = 12\\text{ K}$\nFormula: $\\dot Q_{w} = \\dot Q_{in} - P - \\dot Q_{ex} = \\dot m c_p \\Delta T$\nSubstitution: $\\dot Q_w = 440\\text{ kW}$; $\\dot m = 440/(4.19 \\times 12)$\nAnswer: $8.75\\text{ kg/s}$\n$15.3\\text{ kg/s}$ charges the exhaust heat to the water too, using 770 kW. $23.9\\text{ kg/s}$ charges everything released to the water. $36.7\\text{ kg/s}$ leaves out $c_p$ and divides 440 by 12.",
+    "difficulty": "medium",
+    "topic": "Basic thermodynamics",
+    "reference": "Energy balance of an engine",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-087",
+    "question": "A project's net present worth at a $12\\%$ minimum attractive rate of return is positive. What does this imply, assuming a conventional cash flow of one outlay followed by receipts?",
+    "options": [
+      "Its undiscounted receipts are smaller than the initial outlay it needs",
+      "Its payback period is always shorter than that of every other project",
+      "Its internal rate of return equals 12% and it only recovers its own cost",
+      "Its internal rate of return exceeds 12% and it adds value beyond that rate"
+    ],
+    "answer": 3,
+    "explanation": "For a conventional cash flow, present worth falls as the rate rises and crosses zero at the internal rate of return, so a positive value at 12% means the return is above 12%. A return equal to 12% would give zero. Positive present worth needs receipts larger than the outlay, and it says nothing about ranking paybacks.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Net present worth and rate of return",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b01-088",
+    "question": "The speed of sound is $345\\text{ m/s}$. A vibrating tie wire gives a $500\\text{ Hz}$ tone while a neighbouring one gives a slightly higher tone, and together they beat 4 times a second. The tension of the higher wire is then lowered until the beating stops. By what percent was its tension reduced?",
+    "options": [
+      "$1.61\\%$",
+      "$1.58\\%$",
+      "$0.800\\%$",
+      "$0.794\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $f_1 = 500\\text{ Hz}$; beat 4 Hz, so $f_2 = 504\\text{ Hz}$\nFormula: for a stretched wire $f \\propto \\sqrt{T}$, so $T_{new}/T = (500/504)^2$\nSubstitution: reduction $= 1 - (500/504)^2$\nAnswer: $1.58\\%$\n$0.794\\%$ takes tension as proportional to frequency. $0.800\\%$ uses $4/500$, the ratio of the beat rate to the lower tone, again linearly. $1.61\\%$ computes $(504/500)^2 - 1$, the increase needed to go the other way.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Vibrating strings and beats",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-089",
+    "question": "A flanged coupling on a generator shaft transmits $5\\,000\\text{ N}\\cdot\\text{m}$ through six bolts set on a $200\\text{ mm}$ diameter bolt circle. The bolts share the load equally, each in single shear, and the allowable shear stress is $60\\text{ MPa}$. What is the smallest bolt diameter needed?",
+    "options": [
+      "$9.40\\text{ mm}$",
+      "$18.8\\text{ mm}$",
+      "$13.3\\text{ mm}$",
+      "$32.6\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T = 5000\\text{ N}\\cdot\\text{m}$; $n = 6$; $r = 0.100\\text{ m}$; $\\tau = 60\\text{ MPa}$\nFormula: force per bolt $F = T/(nr)$; $F = \\tau\\pi d^2/4$\nSubstitution: $F = 5000/(6 \\times 0.100) = 8333\\text{ N}$; $d = \\sqrt{4(8333)/(\\pi(60))}$\nAnswer: $13.3\\text{ mm}$\n$9.40\\text{ mm}$ uses the bolt circle diameter as the radius, halving the force. $32.6\\text{ mm}$ puts the whole torque on one bolt. $18.8\\text{ mm}$ omits the 4 in the circle area and solves $F = \\tau\\pi d^2/2$ instead.",
+    "difficulty": "hard",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Shear in bolted couplings",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-090",
+    "question": "The speed of a lift car over one trip is shown in the graph. What is the average speed of the car for the whole $12\\text{ s}$?",
+    "options": [
+      "$2.00\\text{ m/s}$",
+      "$1.50\\text{ m/s}$",
+      "$3.00\\text{ m/s}$",
+      "$2.13\\text{ m/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: speed rises from 0 to 3.0 m/s in 3 s, holds until 8 s, then falls to 0 at 12 s\nFormula: distance $=$ area under the graph; average speed $=$ distance$/$time\nSubstitution: $d = 4.5 + 15 + 6 = 25.5\\text{ m}$; $25.5/12$\nAnswer: $2.13\\text{ m/s}$\n$1.50\\text{ m/s}$ averages the zero and top speeds. $3.00\\text{ m/s}$ counts the two sloping parts as full rectangles, without the one half. $2.00\\text{ m/s}$ takes a simple mean of the three stages' average speeds, ignoring how long each lasts.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Kinematics graphs",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Time (s)",
+      "yLabel": "Speed (m/s)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "esas-b01-091",
+    "question": "A company's after-tax cost of capital must be found. It is financed $40\\%$ by debt at $10\\%$ interest before tax and $60\\%$ by equity that costs $15\\%$. With a $25\\%$ income tax rate and interest deductible, what is the weighted average cost of capital?",
+    "options": [
+      "$9.75\\%$",
+      "$10.5\\%$",
+      "$13.0\\%$",
+      "$12.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: debt 40% at 10%; equity 60% at 15%; tax 25%\nFormula: $\\text{WACC} = w_d r_d (1 - t) + w_e r_e$\nSubstitution: $0.40(10)(0.75) + 0.60(15)$\nAnswer: $12.0\\%$\n$13.0\\%$ forgets that interest is tax deductible. $9.75\\%$ applies the tax factor to the equity return too. $10.5\\%$ swaps the two weights.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Cost of capital",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-092",
+    "question": "A master electrician is asked to lead the wiring of a $750\\text{ kVA}$ commercial building. The owner says no engineer is needed because master electricians install commercial buildings. Which statement follows RA 7920?",
+    "options": [
+      "The master electrician may lead it, provided the service voltage does not exceed 250 V",
+      "Above 500 kVA the work may only be done by a professional electrical engineer personally",
+      "Above 500 kVA the work must be done under a professional or registered electrical engineer",
+      "The master electrician may lead it, since 750 kVA is under the 1,000 kVA statutory limit"
+    ],
+    "answer": 2,
+    "explanation": "Sec. 31(c) says work of a registered master electrician above 500 kVA or 600 V must be under a professional or registered electrical engineer. There is no 1,000 kVA limit, a REE also qualifies to take charge, and keeping the voltage low does not remove the kVA limit.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 31(c)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b01-093",
+    "question": "A project team lists each piece of work in a tree, breaking the whole job down into smaller deliverables before any dates or durations are assigned. What is this tool called?",
+    "options": [
+      "Cash flow diagram",
+      "Critical path network plan",
+      "Work breakdown structure",
+      "Gantt bar chart"
+    ],
+    "answer": 2,
+    "explanation": "A work breakdown structure decomposes the project scope into smaller, manageable deliverables, and is the basis for later scheduling. A critical path network adds sequence and durations, a Gantt chart places tasks on a time scale, and a cash flow diagram shows money over time.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project planning tools",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-094",
+    "question": "An REE is found to have presented a certificate of registration obtained by submitting a falsified transcript. Which body has the power to investigate the case and suspend or revoke the certificate?",
+    "options": [
+      "The city building official, with an appeal to the regional trial court",
+      "The Board of Electrical Engineering, with an appeal to the Commission",
+      "The Integrated Institute of Electrical Engineers, with an appeal to the Board",
+      "The Department of Labor and Employment, with an appeal to the Board"
+    ],
+    "answer": 1,
+    "explanation": "Secs. 4 and 29 of RA 7920 give the Board the power to investigate and to suspend or revoke certificates, including for fraud, and a decision may be appealed to the Commission and then the Court of Appeals. The professional organization does not revoke licences, DOLE enforces workplace safety, and a building official handles permits.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Secs. 4 and 29",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-095",
+    "question": "A power quality filter costs ₱900,000 and saves ₱260,000 at the end of each year. It has no salvage value. At an interest rate of $12\\%$, how many full years of service are needed for the present worth of the savings to repay the cost?",
+    "options": [
+      "3 years",
+      "5 years",
+      "6 years",
+      "4 years"
+    ],
+    "answer": 1,
+    "explanation": "Given: cost 900\\,000; saving 260\\,000; $i = 12\\%$\nFormula: find the smallest $n$ with $260\\,000\\dfrac{1-(1.12)^{-n}}{0.12} \\ge 900\\,000$\nSubstitution: $n = 4$ gives 789\\,712; $n = 5$ gives 937\\,242\nAnswer: 5 years\n4 years is the simple payback of 3.46 years rounded up. 3 years rounds the simple payback down. 6 years takes one year more than needed, the first year in which the surplus passes ₱150,000.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Discounted payback",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-096",
+    "question": "A product sells for ₱2,500 per unit with a variable cost of ₱1,600. Fixed costs are ₱540,000 a year. How many units must be sold in a year to earn a profit of ₱360,000?",
+    "options": [
+      "360 units",
+      "1\\,000 units",
+      "600 units",
+      "400 units"
+    ],
+    "answer": 1,
+    "explanation": "Given: price 2\\,500; variable cost 1\\,600; fixed 540\\,000; target profit 360\\,000\nFormula: $Q = (F + \\text{profit})/(p - v)$\nSubstitution: $Q = 900\\,000/900$\nAnswer: 1\\,000 units\n600 units is the break-even quantity with no profit. 400 units covers the profit alone and leaves out the fixed costs. 360 units divides the fixed cost plus profit by the selling price instead of the unit contribution.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Break-even with target profit",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b01-097",
+    "question": "A commercial office has a general lighting load computed from floor area. Under the Philippine Electrical Code, which unit load applies to the office's general lighting?",
+    "options": [
+      "35 VA per square metre",
+      "18 VA per square metre",
+      "28 VA per square metre",
+      "24 VA per square metre"
+    ],
+    "answer": 2,
+    "explanation": "The PEC computes the general lighting load of office buildings at not less than 28 VA per square metre. 24 VA per square metre is the figure for dwelling units; 35 and 18 are not the office value.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-044 (PEC Part 1)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-098",
+    "question": "A start-up presents investors with a total market of every electric meter in the country, the segment its smart-meter add-on can serve with its present channels, and the share it expects to win in three years. What do these three figures correspond to, in order?",
+    "options": [
+      "Serviceable available market, total addressable market, serviceable obtainable market",
+      "Total addressable market, serviceable obtainable market, serviceable available market",
+      "Serviceable obtainable market, serviceable available market, total addressable market",
+      "Total addressable market, serviceable available market, serviceable obtainable market"
+    ],
+    "answer": 3,
+    "explanation": "The widest figure, all possible buyers, is the total addressable market. The part the product and channels can actually reach is the serviceable available market, and the share the firm realistically expects to capture is the serviceable obtainable market. The other orders swap the levels of the funnel.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Market sizing",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-099",
+    "question": "A meter technician standing still hears a siren. The siren then moves steadily toward the technician in still air. Compared with the source frequency, what does the technician hear while it approaches?",
+    "options": [
+      "A lower frequency, because the moving siren stretches out the waves ahead of it",
+      "A higher frequency, because each wavefront starts closer to the listener",
+      "The same frequency, because only motion of the listener is able to change it",
+      "A higher frequency, because the sound travels faster out of a moving source"
+    ],
+    "answer": 1,
+    "explanation": "A source moving toward the listener emits each crest from a point nearer than the last, so the wavelength ahead shortens and more crests arrive each second. The speed of sound in the medium does not depend on the source's motion, the waves ahead are compressed rather than stretched, and motion of the source also produces the Doppler effect.",
+    "difficulty": "easy",
+    "topic": "Physics for engineers",
+    "reference": "Doppler effect",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b01-100",
+    "question": "Under RA 11285, which agency is responsible for implementing the energy efficiency and conservation programme in the Philippines?",
+    "options": [
+      "The Energy Regulatory Commission",
+      "The Department of Labor and Employment",
+      "The Professional Regulation Commission",
+      "The Department of Energy"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 5 of RA 11285 gives implementation to the Department of Energy. The ERC regulates the electric power industry's rates and codes, DOLE handles labour and safety standards, and the PRC administers professional licensing.",
+    "difficulty": "easy",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 11285, Sec. 5",
+    "category": "theory"
+  }
+]
