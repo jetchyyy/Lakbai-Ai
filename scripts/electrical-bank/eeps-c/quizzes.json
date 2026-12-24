@@ -1,0 +1,821 @@
+[
+ {
+  "id": "eeps-161",
+  "question": "A $4$-pole lap-wound DC generator has $480$ armature conductors and $30\\text{ mWb}$ per pole. What emf does it generate at $1\\,200\\text{ rpm}$?",
+  "options": [
+   "$17{,}300\\text{ V}$",
+   "$576\\text{ V}$",
+   "$72.0\\text{ V}$",
+   "$288\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P = 4$, $Z = 480$, $\\Phi = 0.03$ Wb, $a = 4$ (lap)\nFormula: $E = \\dfrac{P\\Phi ZN}{60a}$\nSubstitution: $E = 0.03(480)(1200)/60$\nAnswer: $288$ V\n$576\\text{ V}$ uses the wave winding value $a = 2$. $72.0\\text{ V}$ leaves out the number of poles. $17{,}300\\text{ V}$ uses rpm without dividing by $60$.",
+  "difficulty": "easy",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: generated emf",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-162",
+  "question": "A $230\\text{ V}$ shunt motor with $R_a = 0.5\\,\\Omega$ runs at $1\\,200\\text{ rpm}$ on no load with $10\\text{ A}$ armature current. What is its speed when the armature draws $50\\text{ A}$? Take the flux as constant.",
+  "options": [
+   "$1070\\text{ rpm}$",
+   "$1093\\text{ rpm}$",
+   "$1200\\text{ rpm}$",
+   "$1317\\text{ rpm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $E_0 = 230 - 5 = 225$ V, $E = 230 - 25 = 205$ V\nFormula: $N \\propto E$ at constant flux\nSubstitution: $1200(205/225)$\nAnswer: $1093$ rpm\n$1317\\text{ rpm}$ inverts the emf ratio. $1200\\text{ rpm}$ ignores the armature drop change. $1070\\text{ rpm}$ takes the no-load emf as the full $230$ V.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: motor speed",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-163",
+  "question": "A $240\\text{ V}$ shunt motor with $R_a = 1.0\\,\\Omega$ takes $20\\text{ A}$ armature current at $800\\text{ rpm}$. The field is weakened to $75\\%$ flux while the load torque stays the same. What is the new speed?",
+  "options": [
+   "$1034\\text{ rpm}$",
+   "$581.8\\text{ rpm}$",
+   "$1067\\text{ rpm}$",
+   "$1000\\text{ rpm}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $E_1 = 220$ V, $\\Phi_2 = 0.75\\Phi_1$\nFormula: same torque: $I_{a2} = I_{a1}/0.75$; $N \\propto E/\\Phi$\nSubstitution: $I_{a2} = 26.67$ A, $E_2 = 213.3$ V; $N_2 = 800(213.3/220)/0.75$\nAnswer: $1034$ rpm\n$1067\\text{ rpm}$ ignores the change in armature drop. $581.8\\text{ rpm}$ multiplies by $0.75$, as if speed followed flux. $1000\\text{ rpm}$ adds $25\\%$ to the speed.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: field control",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-164",
+  "question": "The shunt motor shown runs at $1\\,000\\text{ rpm}$. What torque does its armature develop?",
+  "options": [
+   "$8.40\\text{ N·m}$",
+   "$504\\text{ N·m}$",
+   "$80.2\\text{ N·m}$",
+   "$88.2\\text{ N·m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I_L = 42$ A, $R_f = 110\\,\\Omega$, $R_a = 0.25\\,\\Omega$\nFormula: $I_a = I_L - I_f$, $E = V - I_aR_a$, $T = EI_a/\\omega$\nSubstitution: $I_a = 40$ A, $E = 210$ V; $T = 8400/104.7$\nAnswer: $80.2$ N·m\n$88.2\\text{ N·m}$ uses the whole input power. $504\\text{ N·m}$ divides by revolutions per second instead of rad/s. $8.40\\text{ N·m}$ divides by the rpm figure.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: torque",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      5
+     ],
+     "label": "220 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      5
+     ],
+     "to": [
+      3,
+      5
+     ],
+     "current": "42 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "110 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "0.25 Ω"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "E"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-165",
+  "question": "A starter resistor $R$ is to limit the starting current of the armature shown to $150\\%$ of its rated $40\\text{ A}$. What value of $R$ is needed?",
+  "options": [
+   "$4.13\\text{ Ω}$",
+   "$5.45\\text{ Ω}$",
+   "$3.53\\text{ Ω}$",
+   "$3.83\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: at standstill $E = 0$\nFormula: $I_{st} = V/(R_a + R)$\nSubstitution: $230/60 = 3.833$; $R = 3.833 - 0.3$\nAnswer: $R = 3.53\\,\\Omega$\n$5.45\\text{ Ω}$ limits to the rated current. $3.83\\text{ Ω}$ forgets the armature resistance. $4.13\\text{ Ω}$ adds the armature resistance.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: starting",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "R"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "0.3 Ω"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "E"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-166",
+  "question": "The DC shunt generator shown delivers $20\\text{ kW}$ to its load at $250\\text{ V}$. The total brush drop is $2\\text{ V}$. What electrical power is developed in the armature?",
+  "options": [
+   "$25.0\\text{ kW}$",
+   "$23.6\\text{ kW}$",
+   "$20.0\\text{ kW}$",
+   "$21.2\\text{ kW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I_L = 80$ A, $I_f = 250/50 = 5$ A\nFormula: $I_a = I_L + I_f$, $E = V + I_aR_a + V_b$, $P = EI_a$\nSubstitution: $E = 250 + 42.5 + 2 = 294.5$ V; $P = 294.5(85)$\nAnswer: $25.0$ kW\n$23.6\\text{ kW}$ uses the load current in the product. $21.2\\text{ kW}$ is terminal voltage times armature current. $20.0\\text{ kW}$ is the load power only.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: generator power",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "motor",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "E"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      0,
+      5
+     ],
+     "label": "0.5 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      5
+     ],
+     "to": [
+      3,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "50 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "20 kW load"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      6,
+      5
+     ],
+     "text": "250 V"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-167",
+  "question": "The external characteristics of four DC generators, all with the same no-load voltage, are shown. Which curve belongs to a differentially compounded generator?",
+  "options": [
+   "Curve A",
+   "Curve D",
+   "Curve B",
+   "Curve C"
+  ],
+  "answer": 1,
+  "explanation": "In a differential compound machine the series field opposes the shunt field, so flux and terminal voltage collapse steeply as load rises: curve D.\nA rising curve is over-compounded, a level one flat-compounded, and a gentle droop is the plain shunt generator.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: external characteristics",
+  "category": "theory",
+  "figure": {
+   "type": "plot",
+   "xLabel": "Load current (A)",
+   "yLabel": "Terminal voltage (V)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       230
+      ],
+      [
+       25,
+       238
+      ],
+      [
+       50,
+       244
+      ],
+      [
+       75,
+       248
+      ],
+      [
+       100,
+       250
+      ]
+     ],
+     "label": "A"
+    },
+    {
+     "points": [
+      [
+       0,
+       230
+      ],
+      [
+       25,
+       233
+      ],
+      [
+       50,
+       234
+      ],
+      [
+       75,
+       233
+      ],
+      [
+       100,
+       230
+      ]
+     ],
+     "label": "B"
+    },
+    {
+     "points": [
+      [
+       0,
+       230
+      ],
+      [
+       25,
+       226
+      ],
+      [
+       50,
+       221
+      ],
+      [
+       75,
+       214
+      ],
+      [
+       100,
+       205
+      ]
+     ],
+     "label": "C"
+    },
+    {
+     "points": [
+      [
+       0,
+       230
+      ],
+      [
+       25,
+       212
+      ],
+      [
+       50,
+       188
+      ],
+      [
+       75,
+       155
+      ],
+      [
+       100,
+       105
+      ]
+     ],
+     "label": "D"
+    }
+   ],
+   "marks": [
+    {
+     "x": 90,
+     "y": 249,
+     "label": "A"
+    },
+    {
+     "x": 90,
+     "y": 232,
+     "label": "B"
+    },
+    {
+     "x": 90,
+     "y": 209,
+     "label": "C"
+    },
+    {
+     "x": 90,
+     "y": 125,
+     "label": "D"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-168",
+  "question": "A $400\\text{ V}$ series motor with $0.5\\,\\Omega$ total armature and field resistance draws $30\\text{ A}$ at $900\\text{ rpm}$. The load torque doubles. Neglecting saturation, what is the new speed?",
+  "options": [
+   "$1250\\text{ rpm}$",
+   "$885\\text{ rpm}$",
+   "$450\\text{ rpm}$",
+   "$626\\text{ rpm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $T \\propto I^2$, $N \\propto E/I$\nFormula: $I_2 = 30\\sqrt2$, $N_2 = N_1\\,\\dfrac{E_2}{E_1}\\,\\dfrac{I_1}{I_2}$\nSubstitution: $E_1 = 385$ V, $E_2 = 378.8$ V, $I_2 = 42.4$ A\nAnswer: $626$ rpm\n$450\\text{ rpm}$ takes speed inversely proportional to torque. $885\\text{ rpm}$ treats the flux as constant. $1250\\text{ rpm}$ inverts the flux ratio.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: series motor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-169",
+  "question": "A $250\\text{ V}$ DC generator has constant losses of $980\\text{ W}$ and an armature resistance of $0.2\\,\\Omega$. Neglecting the shunt field current in the armature, at what load current is efficiency highest?",
+  "options": [
+   "$3.92\\text{ A}$",
+   "$70.0\\text{ A}$",
+   "$49.5\\text{ A}$",
+   "$99.0\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P_c = 980$ W, $R_a = 0.2\\,\\Omega$\nFormula: efficiency peaks when $I^2R_a = P_c$\nSubstitution: $I = \\sqrt{980/0.2}$\nAnswer: $70.0$ A\n$49.5\\text{ A}$ uses $2R_a$. $99.0\\text{ A}$ uses twice the constant loss. $3.92\\text{ A}$ divides the constant loss by the voltage, which is the current that carries that power.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-170",
+  "question": "Why are interpoles, connected in series with the armature, fitted to a DC machine?",
+  "options": [
+   "To cancel the reactance voltage in the coils being commutated",
+   "To reduce hysteresis loss in the teeth of the armature core",
+   "To limit the current drawn by the machine during starting",
+   "To raise the main field flux as the load current increases"
+  ],
+  "answer": 0,
+  "explanation": "Interpoles produce a flux in the neutral zone proportional to armature current that induces a voltage opposing the reactance voltage of the short-circuited coil, reducing sparking.\nRaising main flux with load is the series field's role. Interpoles do not reduce iron loss and their resistance is far too small to limit starting current.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machines: commutation",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-171",
+  "question": "A $60\\text{ Hz}$ transformer core has a net area of $80\\text{ cm}^2$ and a peak flux density of $1.2\\text{ T}$. About how many turns does a $240\\text{ V}$ rms winding need?",
+  "options": [
+   "$104$",
+   "$66.3$",
+   "$93.8$",
+   "$113$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\Phi_m = 1.2(0.008) = 9.6$ mWb\nFormula: $E = 4.44fN\\Phi_m$\nSubstitution: $N = 240/(4.44 \\times 60 \\times 0.0096)$\nAnswer: $N = 93.8$\n$66.3$ uses $2\\pi$ with the rms voltage. $113$ uses $50$ Hz. $104$ uses the square-wave factor $4$.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: emf equation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-172",
+  "question": "A transformer has a core loss of $300\\text{ W}$ and a full-load copper loss of $700\\text{ W}$. What are its total losses at three-quarter load, rated voltage?",
+  "options": [
+   "$562\\text{ W}$",
+   "$825\\text{ W}$",
+   "$1000\\text{ W}$",
+   "$694\\text{ W}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $x = 0.75$\nFormula: $P = P_{core} + x^2P_{cu}$\nSubstitution: $300 + 0.5625(700)$\nAnswer: $694$ W\n$825\\text{ W}$ scales copper loss linearly with load. $562\\text{ W}$ scales the core loss too. $1000\\text{ W}$ is the full-load total.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: losses",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-173",
+  "question": "The equivalent circuit of a loaded transformer, in per cent of its rating, is shown. What is the approximate voltage regulation at full load, $0.80$ power factor lagging?",
+  "options": [
+   "$3.96\\%$",
+   "$-2.04\\%$",
+   "$6.20\\%$",
+   "$4.72\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R = 1.2\\%$, $X = 5\\%$, $\\cos\\theta = 0.8$\nFormula: regulation $\\approx R\\cos\\theta + X\\sin\\theta$ (lagging)\nSubstitution: $1.2(0.8) + 5(0.6)$\nAnswer: $3.96\\%$\n$-2.04\\%$ uses the leading power factor sign. $4.72\\%$ interchanges sine and cosine. $6.20\\%$ adds the two percentages directly.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: voltage regulation",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "V1"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "R = 1.2%"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "X = 5%"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "load"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-174",
+  "question": "A $100\\text{ kVA}$ transformer has $950\\text{ W}$ core loss and $1\\,400\\text{ W}$ full-load copper loss. At what kVA load is its efficiency highest?",
+  "options": [
+   "$67.9\\text{ kVA}$",
+   "$40.4\\text{ kVA}$",
+   "$82.4\\text{ kVA}$",
+   "$121\\text{ kVA}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P_i = 950$, $P_{cu} = 1400$ W\nFormula: $x = \\sqrt{P_i/P_{cu}}$\nSubstitution: $100\\sqrt{0.6786}$\nAnswer: $82.4$ kVA\n$67.9\\text{ kVA}$ omits the square root. $121\\text{ kVA}$ inverts the ratio. $40.4\\text{ kVA}$ takes the core loss share of the total.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: maximum efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-175",
+  "question": "A $20\\text{ kVA}$ transformer has $150\\text{ W}$ core loss and $400\\text{ W}$ full-load copper loss. It is energized all day, carries full load for $8\\text{ h}$, half load for $6\\text{ h}$ and no load for $10\\text{ h}$. What energy does it lose per day?",
+  "options": [
+   "$8.00\\text{ kWh}$",
+   "$13.2\\text{ kWh}$",
+   "$5.90\\text{ kWh}$",
+   "$7.40\\text{ kWh}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: core loss for $24$ h, copper loss follows $x^2$\nFormula: $W = P_i(24) + \\sum x^2P_{cu}t$\nSubstitution: $3.6 + 3.2 + 0.6$\nAnswer: $7.40$ kWh\n$5.90\\text{ kWh}$ counts core loss only while loaded. $8.00\\text{ kWh}$ scales half-load copper loss linearly. $13.2\\text{ kWh}$ applies full-load losses all day.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: all-day efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-176",
+  "question": "A $500\\text{ kVA}$, three-phase transformer with a $400\\text{ V}$ secondary has $5\\%$ impedance. Assuming an infinite supply, what is the symmetrical fault current at its secondary terminals?",
+  "options": [
+   "$0.722\\text{ kA}$",
+   "$14.4\\text{ kA}$",
+   "$25.0\\text{ kA}$",
+   "$8.33\\text{ kA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $Z = 0.05$ pu\nFormula: $I_{sc} = I_{FL}/Z_{pu}$, $I_{FL} = S/(\\sqrt3 V_L)$\nSubstitution: $721.7/0.05$\nAnswer: $14.4$ kA\n$25.0\\text{ kA}$ omits $\\sqrt3$. $8.33\\text{ kA}$ divides by $3$ with the line voltage. $0.722\\text{ kA}$ stops at the full-load current.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: short circuit current",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-177",
+  "question": "A $10\\text{ kVA}$, $230/23\\text{ V}$ two-winding transformer is reconnected as an autotransformer to boost $230\\text{ V}$ to $253\\text{ V}$. What load kVA can it now supply without overloading a winding?",
+  "options": [
+   "$110\\text{ kVA}$",
+   "$10.0\\text{ kVA}$",
+   "$100\\text{ kVA}$",
+   "$11.0\\text{ kVA}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: the $23$ V winding is in series with the output\nFormula: $S = V_H I_{series}$, $I_{series} = 10\\,000/23$\nSubstitution: $253(434.8)$\nAnswer: $110$ kVA\n$10.0\\text{ kVA}$ assumes the rating is unchanged. $11.0\\text{ kVA}$ multiplies the rating by $253/230$. $100\\text{ kVA}$ counts only the transformed ratio $230/23$ times $10$ kVA.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: autotransformers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-178",
+  "question": "One unit of a delta-delta bank of three $50\\text{ kVA}$ transformers is removed for repair. What balanced load can the open delta carry without overload?",
+  "options": [
+   "$50.0\\text{ kVA}$",
+   "$100\\text{ kVA}$",
+   "$86.6\\text{ kVA}$",
+   "$75.0\\text{ kVA}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: two $50$ kVA units in open delta\nFormula: $S = \\sqrt3 V_LI_{ph}$, $\\sqrt3$ times one unit\nSubstitution: $1.732(50)$\nAnswer: $86.6$ kVA\n$100\\text{ kVA}$ adds the two nameplate ratings. $50.0\\text{ kVA}$ counts a single unit. $75.0\\text{ kVA}$ takes half of the original bank.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: open delta",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-179",
+  "question": "The two transformers shown share a $400\\text{ kVA}$ load. Their impedances are on their own ratings and have equal $X/R$ ratios. How much does T1 carry?",
+  "options": [
+   "$218.2\\text{ kVA}$",
+   "$181.8\\text{ kVA}$",
+   "$160.0\\text{ kVA}$",
+   "$222.2\\text{ kVA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: T1 $200$ kVA, $4\\%$; T2 $300$ kVA, $5\\%$\nFormula: share $\\propto S_{rated}/Z\\%$\nSubstitution: $400 \\times 50/(50 + 60)$\nAnswer: $181.8$ kVA\n$160.0\\text{ kVA}$ shares in proportion to rating alone. $222.2\\text{ kVA}$ shares inversely to per cent impedance alone. $218.2\\text{ kVA}$ is the load on T2.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: parallel operation",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "T1 200 kVA 4%"
+    },
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "T2 300 kVA 5%"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "400 kVA"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-180",
+  "question": "Which pair of three-phase transformer connections must not be operated in parallel, even with matching voltage ratios and impedances?",
+  "options": [
+   "A wye-wye bank with a delta-delta bank",
+   "A delta-wye bank with a wye-delta bank",
+   "A delta-delta bank with a second delta-delta",
+   "A wye-wye bank with a delta-wye bank"
+  ],
+  "answer": 3,
+  "explanation": "Delta-wye shifts the secondary by $30^\\circ$ while wye-wye does not, so a large circulating current would flow.\nWye-wye and delta-delta both have zero shift. Delta-wye and wye-delta banks can be arranged with matching $30^\\circ$ shifts, and identical banks are the ideal case.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformers: parallel operation",
+  "category": "theory",
+  "math": true
+ }
+]
