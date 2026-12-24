@@ -35,18 +35,18 @@
   },
   {
     "id": "emat-b01-053",
-    "question": "Which expression is the derivative of $\\displaystyle F(t) = \\int_{t}^{5} e^{-u^2}\\,du$ with respect to $t$?",
+    "question": "A student writes $\\displaystyle\\int_{-1}^{1} \\dfrac{dx}{x^2} = \\left[-\\dfrac{1}{x}\\right]_{-1}^{1} = -2$. What is the correct assessment?",
     "options": [
-      "$-2t\\,e^{-t^2}$",
-      "$e^{-25} - e^{-t^2}$",
-      "$e^{-t^2}$",
-      "$-e^{-t^2}$"
+      "The limits must be reversed, so the correct value of the integral is $+2$",
+      "The antiderivative should be $1/x$, so the correct value is $+2$",
+      "Nothing is wrong, since some definite integrals are negative",
+      "The integrand is unbounded at $x = 0$, so the integral diverges"
     ],
     "answer": 3,
-    "explanation": "Swapping the limits gives $F = -\\int_5^t e^{-u^2}du$, and the fundamental theorem gives the negated integrand. The variable is the lower limit, which reverses the sign. The constant upper limit contributes nothing to the derivative. The integrand is evaluated at the limit, not differentiated.",
+    "explanation": "The fundamental theorem needs an integrand that is continuous on the whole interval, and $1/x^2$ grows without bound at $x = 0$. Each half of the improper integral is infinite. Reversing the limits only changes a sign and leaves the discontinuity. The antiderivative $-1/x$ is correct. A positive integrand cannot have a negative integral.",
     "difficulty": "medium",
     "topic": "Integral calculus",
-    "reference": "Fundamental theorem of calculus",
+    "reference": "Integral calculus: improper integrals",
     "category": "theory",
     "math": true
   },
@@ -103,52 +103,52 @@
   },
   {
     "id": "emat-b01-057",
-    "question": "For which forcing function does $y'' + 16y = f(x)$ require a particular solution that grows with $x$ in amplitude?",
+    "question": "What is true of the initial value problem $y' = 3y^{2/3}$, $y(0) = 0$?",
     "options": [
-      "$f(x) = 3x^2$",
-      "$f(x) = 3\\sin 2x$",
-      "$f(x) = 3\\sin 4x$",
-      "$f(x) = 3e^{4x}$"
+      "It has only one solution through that point, namely $y = 0$",
+      "It has only one solution through that point, namely $y = x^3$",
+      "It has more than one solution, such as $y = 0$ and $y = x^3$",
+      "It has no solution at all, because the slope is zero at that point"
     ],
     "answer": 2,
-    "explanation": "The natural frequency is 4 rad per unit, so forcing at that frequency is resonant and the particular solution carries a factor $x$. A frequency of 2 differs from the natural frequency, so the response stays bounded. A real exponential is not a solution of the homogeneous equation and keeps its own shape. A polynomial forcing gives a polynomial particular solution with no oscillating amplitude.",
+    "explanation": "Both $y = 0$ and $y = x^3$ satisfy the equation and the initial condition. Uniqueness is not guaranteed because $\\partial f/\\partial y = 2y^{-1/3}$ is unbounded at $y = 0$. A zero slope at one point does not prevent a solution from starting there.",
     "difficulty": "hard",
     "topic": "Differential equations",
-    "reference": "Resonance in second-order linear equations",
+    "reference": "Differential equations: existence and uniqueness",
     "category": "theory",
     "math": true
   },
   {
     "id": "emat-b01-058",
-    "question": "One step of the secant method is applied to $f(x) = x^4 - 20$ with $x_0 = 2$ and $x_1 = 3$. What is the estimate $x_2$?",
+    "question": "A golden-section search for the minimum of $f(x) = (x - 2)^2$ starts on $[0, 5]$. After two reductions of the interval, what is the midpoint of the remaining interval?",
     "options": [
-      "$2.500$",
-      "$2.435$",
-      "$2.125$",
-      "$2.062$"
+      "$0.955$",
+      "$1.55$",
+      "$3.45$",
+      "$2.14$"
     ],
     "answer": 3,
-    "explanation": "Given: $f(2) = -4$, $f(3) = 61$\nFormula: $x_2 = x_1 - f(x_1)\\dfrac{x_1 - x_0}{f(x_1) - f(x_0)}$\nSubstitution: $3 - 61/65$\nAnswer: $2.062$\n$2.500$ is the bisection midpoint, not the secant estimate. $2.435$ takes a Newton step from $x = 3$. $2.125$ takes a Newton step from $x = 2$.",
+    "explanation": "Given: $[0, 5]$, ratio $0.618$\nFormula: interior points at $a + 0.382L$ and $a + 0.618L$; keep the side holding the smaller $f$\nSubstitution: first cut keeps $[0, 3.090]$; the second keeps $[1.180, 3.090]$\nAnswer: $2.14$\n$1.55$ is the midpoint after only one reduction. $0.955$ keeps the lower part at the second step although the smaller value is at the upper point. $3.45$ keeps the upper part at the first step although the smaller value is at the lower point.",
     "difficulty": "medium",
     "topic": "Numerical methods",
-    "reference": "Numerical methods",
+    "reference": "Numerical methods: golden-section search",
     "category": "problem",
     "math": true
   },
   {
     "id": "emat-b01-059",
-    "question": "The equation $y'' - 6y' + 25y = 0$ has $y(0) = 0$ and $y'(0) = 8$. What is $y$ at $x = 0.5$? Angles are in radians.",
+    "question": "The problem $y'' + \\lambda y = 0$, $y(0) = 0$, $y(2) = 0$ has nonzero solutions only for certain values of $\\lambda$. What is the second smallest positive such value?",
     "options": [
-      "$0.406$",
-      "$32.6$",
-      "$-3.73$",
-      "$8.15$"
+      "$2.47$",
+      "$3.14$",
+      "$39.5$",
+      "$9.87$"
     ],
     "answer": 3,
-    "explanation": "Given: roots $3 \\pm j4$\nFormula: $y = e^{3x}(A\\cos 4x + B\\sin 4x)$\nSubstitution: $A = 0$, $4B = 8$, so $y = 2e^{3x}\\sin 4x$\nAnswer: $8.15$\n$32.6$ does not divide the initial slope by the frequency 4. $0.406$ uses $-3$ for the real part of the roots. $-3.73$ uses the cosine solution, which does not give $y(0) = 0$.",
+    "explanation": "Given: $y = \\sin\\sqrt{\\lambda}\\,x$, interval length $2$\nFormula: $\\sqrt{\\lambda}\\,(2) = n\\pi$, so $\\lambda_n = (n\\pi/2)^2$\nSubstitution: $n = 2$: $\\lambda = \\pi^2$\nAnswer: $9.87$\n$2.47$ is the smallest value, $n = 1$. $3.14$ reports $\\sqrt{\\lambda}$ without squaring it. $39.5$ takes the interval length as $1$.",
     "difficulty": "hard",
     "topic": "Differential equations",
-    "reference": "Differential equations",
+    "reference": "Differential equations: eigenvalue problem",
     "category": "problem",
     "math": true
   },
@@ -239,52 +239,52 @@
   },
   {
     "id": "emat-b01-065",
-    "question": "A wire is bent along $y = \\tfrac{2}{3}x^{3/2}$ from $x = 0$ to $x = 8\\text{ cm}$. What is its length?",
+    "question": "Evaluate $\\displaystyle\\int_0^{\\pi/2} \\dfrac{\\sqrt{\\sin x}}{\\sqrt{\\sin x} + \\sqrt{\\cos x}}\\,dx$.",
     "options": [
-      "$18.0\\text{ cm}$",
-      "$15.1\\text{ cm}$",
-      "$17.3\\text{ cm}$",
-      "$26.0\\text{ cm}$"
+      "$0.393$",
+      "$0.500$",
+      "$0.785$",
+      "$1.57$"
     ],
     "answer": 2,
-    "explanation": "Given: $y' = x^{1/2}$\nFormula: $L = \\int_0^8 \\sqrt{1 + x}\\,dx = \\tfrac{2}{3}(1+x)^{3/2}$\nSubstitution: $\\tfrac{2}{3}(27 - 1)$\nAnswer: $17.3\\text{ cm}$\n$18.0\\text{ cm}$ omits the value of the antiderivative at the lower limit. $15.1\\text{ cm}$ gives only the rise of the curve, the integral of $\\sqrt{x}$. $26.0\\text{ cm}$ forgets the factor $2/3$ from integrating $\\sqrt{1+x}$.",
+    "explanation": "Given: integral $I$ on $[0, \\pi/2]$\nFormula: replace $x$ by $\\pi/2 - x$ and add the two forms\nSubstitution: $2I = \\int_0^{\\pi/2} 1\\,dx = \\pi/2$\nAnswer: $0.785$\n$1.57$ reports $2I$ without halving. $0.393$ halves twice. $0.500$ takes the typical value of the integrand as the integral, without the interval length.",
     "difficulty": "medium",
     "topic": "Integral calculus",
-    "reference": "Integral calculus",
+    "reference": "Integral calculus: symmetry property of definite integrals",
     "category": "problem",
     "math": true
   },
   {
     "id": "emat-b01-066",
-    "question": "Heun's (improved Euler) method with one step of $h = 0.5$ is applied to $y' = x^2 - 2y$ with $y(0) = 2$. What is the estimate of $y(0.5)$?",
+    "question": "The backward (implicit) Euler method with one step of $h = 0.5$ is applied to $y' = -2y^2$ with $y(0) = 1$. What is the estimate of $y(0.5)$?",
     "options": [
-      "$2.125$",
-      "$0.06250$",
       "$0.000$",
-      "$1.063$"
+      "$0.414$",
+      "$0.500$",
+      "$0.618$"
     ],
     "answer": 3,
-    "explanation": "Given: $f(0, 2) = -4$, predictor $y^* = 0$\nFormula: $y_1 = y_0 + \\tfrac{h}{2}[f_0 + f(x_1, y^*)]$\nSubstitution: $2 + 0.25(-4 + 0.25)$\nAnswer: $1.063$\n$0.000$ is the Euler predictor alone. $2.125$ uses only the slope at the predicted end point. $0.06250$ evaluates the end slope with the old value $y = 2$.",
+    "explanation": "Given: $y_0 = 1$, $h = 0.5$\nFormula: $y_1 = y_0 + h f(x_1, y_1)$\nSubstitution: $y_1 = 1 - y_1^2$, so $y_1 = (\\sqrt{5} - 1)/2$\nAnswer: $0.618$\n$0.000$ is the explicit Euler step. $0.414$ averages the two end slopes, which is the implicit trapezoidal method. $0.500$ is the exact solution, not the estimate asked for.",
     "difficulty": "hard",
     "topic": "Numerical methods",
-    "reference": "Numerical methods",
+    "reference": "Numerical methods: implicit Euler method",
     "category": "problem",
     "math": true
   },
   {
     "id": "emat-b01-067",
-    "question": "A lot of relays has a defect rate $p$. A sample of $10$ is tested and the lot is accepted if at most $1$ fails. When $p = 0.10$, what is the probability that the lot is accepted?",
+    "question": "Two identical units are in active parallel, each with an exponential life of mean $1\\,000\\text{ h}$, and there is no repair. What is the mean time to failure of the pair?",
     "options": [
-      "$0.387$",
-      "$0.736$",
-      "$0.264$",
-      "$0.349$"
+      "$500\\text{ h}$",
+      "$1\\,500\\text{ h}$",
+      "$1\\,000\\text{ h}$",
+      "$2\\,000\\text{ h}$"
     ],
     "answer": 1,
-    "explanation": "Given: $n = 10$, $p = 0.10$, acceptance number $1$\nFormula: $P_a = q^{10} + 10pq^{9}$\nSubstitution: $0.3487 + 0.3874$\nAnswer: $0.736$\n$0.349$ accepts only a sample with no failures. $0.264$ gives the probability of rejection. $0.387$ counts only the samples with exactly one failure.",
+    "explanation": "Given: $\\lambda = 0.001$ per hour\nFormula: $R(t) = 2e^{-\\lambda t} - e^{-2\\lambda t}$, $\\text{MTTF} = \\int_0^\\infty R\\,dt$\nSubstitution: $2/\\lambda - 1/(2\\lambda) = 1.5/\\lambda$\nAnswer: $1\\,500\\text{ h}$\n$500\\text{ h}$ is the value for two units in series. $1\\,000\\text{ h}$ gives no credit for the second unit. $2\\,000\\text{ h}$ adds the two lives, which is true of a standby arrangement.",
     "difficulty": "hard",
     "topic": "Engineering data analysis",
-    "reference": "Engineering data analysis",
+    "reference": "Reliability: mean time to failure of a parallel system",
     "category": "problem",
     "math": true
   },
@@ -307,18 +307,18 @@
   },
   {
     "id": "emat-b01-069",
-    "question": "What is the area of the region enclosed by the cardioid $r = 2(1 + \\cos\\theta)$, in square units?",
+    "question": "One arch of a cam profile follows the cycloid $x = 2(\\theta - \\sin\\theta)$, $y = 2(1 - \\cos\\theta)$, $0 \\le \\theta \\le 2\\pi$, in centimetres. What is the area between the arch and the $x$-axis?",
     "options": [
-      "$37.7\\text{ units}^2$",
-      "$18.8\\text{ units}^2$",
-      "$12.6\\text{ units}^2$",
-      "$9.42\\text{ units}^2$"
+      "$12.6\\text{ cm}^2$",
+      "$37.7\\text{ cm}^2$",
+      "$25.1\\text{ cm}^2$",
+      "$50.3\\text{ cm}^2$"
     ],
     "answer": 1,
-    "explanation": "Given: $r = 2(1+\\cos\\theta)$, $0 \\le \\theta < 2\\pi$\nFormula: $A = \\tfrac{1}{2}\\int_0^{2\\pi} r^2\\,d\\theta$\nSubstitution: $2\\int_0^{2\\pi}(1 + 2\\cos\\theta + \\cos^2\\theta)\\,d\\theta = 6\\pi$\nAnswer: $18.8\\text{ units}^2$\n$37.7\\text{ units}^2$ omits the factor $1/2$ in $\\int\\tfrac{1}{2}r^2\\,d\\theta$. $12.6\\text{ units}^2$ drops the $\\cos^2\\theta$ term after expanding. $9.42\\text{ units}^2$ integrates only from $0$ to $\\pi$.",
+    "explanation": "Given: parametric arch with $a = 2$\nFormula: $A = \\int_0^{2\\pi} y\\,\\dfrac{dx}{d\\theta}\\,d\\theta$\nSubstitution: $A = 4\\int_0^{2\\pi}(1 - \\cos\\theta)^2\\,d\\theta = 12\\pi$\nAnswer: $37.7\\text{ cm}^2$\n$12.6\\text{ cm}^2$ integrates $y\\,d\\theta$ and omits $dx/d\\theta$. $25.1\\text{ cm}^2$ drops the $\\cos^2\\theta$ term after expanding. $50.3\\text{ cm}^2$ takes the whole bounding rectangle.",
     "difficulty": "medium",
     "topic": "Integral calculus",
-    "reference": "Integral calculus",
+    "reference": "Integral calculus: area under a parametric curve",
     "category": "problem",
     "math": true
   },
@@ -332,7 +332,7 @@
       "$62.3\\text{ kV}$"
     ],
     "answer": 0,
-    "explanation": "Given: $s^2 = 30$, so $\\Sigma(x_i - \\bar{x})^2 = 90$\nFormula: $\\Sigma x^2 - (\\Sigma x)^2/4 = 90$\nSubstitution: $0.75x^2 - 107.5x + 3\\,786.75 = 0$, so $x = (107.5 \\pm 14)/1.5$\nAnswer: $81.0\\text{ kV}$\n$62.3\\text{ kV}$ takes the smaller root of the quadratic, which breaks the condition $x > 75$. $82.9\\text{ kV}$ uses the divisor $n = 4$ in place of $n - 1$. $77.1\\text{ kV}$ puts $x$ one standard deviation above the mean of the other three.",
+    "explanation": "Given: $s^2 = 30$, so $\\Sigma(x_i - \\bar{x})^2 = 90$\nFormula: $\\Sigma x^2 - (\\Sigma x)^2/4 = 90$\nSubstitution: $0.75x^2 - 107.5x + 3\\,786.75 = 0$, so $x = (107.5 \\pm 14)/1.5$\nAnswer: $81.0\\text{ kV}$\n$62.3\\text{ kV}$ takes the smaller root of the quadratic, which breaks the condition $x > 75$. $82.9\\text{ kV}$ uses the divisor $n = 4$ in place of $n - 1$. $77.1\\text{ kV}$ adds $\\sqrt{30}$ to the mean of the other three.",
     "difficulty": "hard",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
@@ -553,7 +553,7 @@
       "$8.13^\\circ$"
     ],
     "answer": 3,
-    "explanation": "Given: slopes $m_1 = 2$, $m_2 = 3$\nFormula: $\\tan\\theta = \\dfrac{m_2 - m_1}{1 + m_1 m_2}$\nSubstitution: $\\tan\\theta = 1/7$\nAnswer: $8.13^\\circ$\n$11.3^\\circ$ uses $(m_2 - m_1)/(1 + m_1)$ and leaves $m_2$ out of the product. $45.0^\\circ$ uses $\\tan\\theta = m_2 - m_1$ without the denominator. $26.6^\\circ$ measures the steeper tangent from the line $y = x$.",
+    "explanation": "Given: slopes $m_1 = 2$, $m_2 = 3$\nFormula: $\\tan\\theta = \\dfrac{m_2 - m_1}{1 + m_1 m_2}$\nSubstitution: $\\tan\\theta = 1/7$\nAnswer: $8.13^\\circ$\n$11.3^\\circ$ divides the difference of the slopes by their sum. $45.0^\\circ$ uses $\\tan\\theta = m_2 - m_1$ without the denominator. $26.6^\\circ$ measures the steeper tangent from the line $y = x$.",
     "difficulty": "medium",
     "topic": "Differential calculus",
     "reference": "Differential calculus",
@@ -579,18 +579,18 @@
   },
   {
     "id": "emat-b01-085",
-    "question": "Using Simpson's 1/3 rule, the area of a transformer tank base is found from widths of $2.0$, $3.0$, $3.1$, $3.4$ and $2.2\\text{ m}$ measured every $1.5\\text{ m}$ along its length. What is the area?",
+    "question": "The Rayleigh quotient estimates an eigenvalue of the matrix with rows $(5, 2)$ and $(2, 1)$ from the trial vector $(1, 1)$. What is the estimate?",
     "options": [
-      "$18.00\\text{ m}^2$",
-      "$21.10\\text{ m}^2$",
-      "$14.70\\text{ m}^2$",
-      "$17.40\\text{ m}^2$"
+      "$5.00$",
+      "$3.00$",
+      "$7.00$",
+      "$10.0$"
     ],
     "answer": 0,
-    "explanation": "Given: $h = 1.5\\text{ m}$, $5$ ordinates\nFormula: $A = \\tfrac{h}{3}(y_0 + 4y_1 + 2y_2 + 4y_3 + y_4)$\nSubstitution: $0.5(2.0 + 12.0 + 6.2 + 13.6 + 2.2)$\nAnswer: $18.00\\text{ m}^2$\n$17.40\\text{ m}^2$ uses the trapezoidal rule. $14.70\\text{ m}^2$ interchanges the weights $4$ and $2$. $21.10\\text{ m}^2$ gives every interior width the weight $4$.",
+    "explanation": "Given: $x = (1, 1)^T$\nFormula: $\\lambda \\approx x^TAx / x^Tx$\nSubstitution: $Ax = (7, 3)^T$, so $\\lambda \\approx 10/2$\nAnswer: $5.00$\n$10.0$ does not divide by $x^Tx$. $7.00$ is the largest component of $Ax$, the power-method scaling. $3.00$ takes the other component ratio of $Ax$ to $x$.",
     "difficulty": "medium",
     "topic": "Numerical methods",
-    "reference": "Numerical methods",
+    "reference": "Numerical methods: Rayleigh quotient",
     "category": "problem",
     "math": true
   },
@@ -748,18 +748,18 @@
   },
   {
     "id": "emat-b01-095",
-    "question": "A capacitor charges through a resistor from a $100\\text{ V}$ source so that $RC\\,\\dfrac{dv}{dt} + v = 100$, with $v(0) = 20\\text{ V}$ and $RC = 4.0\\text{ ms}$. At what time does $v = 80\\text{ V}$?",
+    "question": "For $\\dfrac{dy}{dx} = x^2 + 4y^2$, the isocline on which every solution curve has slope $36$ is a closed curve. What area does it enclose?",
     "options": [
-      "$6.44\\text{ ms}$",
-      "$5.55\\text{ ms}$",
-      "$2.04\\text{ ms}$",
-      "$3.00\\text{ ms}$"
+      "$18.0$",
+      "$56.5$",
+      "$28.3$",
+      "$113$"
     ],
     "answer": 1,
-    "explanation": "Given: final $100$, initial $20$\nFormula: $v = 100 - 80e^{-t/4}$ with $t$ in ms\nSubstitution: $80e^{-t/4} = 20$, so $t = 4\\ln 4$\nAnswer: $5.55\\text{ ms}$\n$6.44\\text{ ms}$ ignores the initial $20\\text{ V}$, writing the remaining gap as $100e^{-t/RC} = 20$. $3.00\\text{ ms}$ assumes the voltage rises at its initial rate throughout. $2.04\\text{ ms}$ takes the voltage gained, $60\\text{ V}$, as the gap still remaining.",
+    "explanation": "Given: isocline $x^2 + 4y^2 = 36$\nFormula: ellipse with semi-axes $a$, $b$: area $\\pi ab$\nSubstitution: $a = 6$, $b = 3$, area $18\\pi$\nAnswer: $56.5$\n$113$ treats the curve as a circle of radius $6$. $28.3$ uses a circle of radius $3$. $18.0$ leaves out $\\pi$.",
     "difficulty": "medium",
     "topic": "Differential equations",
-    "reference": "Differential equations",
+    "reference": "Differential equations: isoclines",
     "category": "problem",
     "math": true
   },
@@ -807,7 +807,7 @@
       "$4$ and $29$"
     ],
     "answer": 0,
-    "explanation": "Between groups has $k - 1 = 4$ and within groups has $N - k = 30 - 5 = 25$. One degree of freedom is lost among the five group means, not among the within values. $29$ is the total degrees of freedom, not the within-group one. Those are the counts of groups and samples before subtracting.",
+    "explanation": "Between groups has $k - 1 = 4$ and within groups has $N - k = 30 - 5 = 25$. One degree of freedom is lost among the five group means, not among the within values. $29$ is the total degrees of freedom, not the within-group one. $5$ and $30$ are the counts of groups and observations before any subtraction, and $5$ and $24$ subtracts from the wrong terms.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "One-way analysis of variance",
@@ -816,18 +816,18 @@
   },
   {
     "id": "emat-b01-099",
-    "question": "A processor without a divide instruction finds $1/7$ by the iteration $x_{n+1} = x_n(2 - 7x_n)$. Starting from $x_0 = 0.2$, what is $x_2$?",
+    "question": "The second-order Taylor series method with one step of $h = 0.2$ is applied to $y' = x + y^2$, $y(0) = 1$. What is the estimate of $y(0.2)$?",
     "options": [
-      "$0.1200$",
-      "$0.1392$",
-      "$0.07200$",
-      "$0.1428$"
+      "$1.20$",
+      "$1.26$",
+      "$1.22$",
+      "$1.32$"
     ],
     "answer": 1,
-    "explanation": "Given: $x_0 = 0.2$\nFormula: $x_{n+1} = x_n(2 - 7x_n)$\nSubstitution: $x_1 = 0.2(0.6) = 0.12$, $x_2 = 0.12(1.16)$\nAnswer: $0.1392$\n$0.1200$ is $x_1$, one iteration short. $0.1428$ is $x_3$, one iteration too many. $0.07200$ keeps $x_0$ inside the bracket for the second step.",
+    "explanation": "Given: $y(0) = 1$, $y'(0) = 1$\nFormula: $y'' = 1 + 2yy'$, $y_1 = y_0 + hy'_0 + \\tfrac{h^2}{2}y''_0$\nSubstitution: $y''_0 = 3$, $y_1 = 1 + 0.2 + 0.02(3)$\nAnswer: $1.26$\n$1.20$ stops after the first derivative, as in Euler's method. $1.22$ differentiates only $x$ and takes $y'' = 1$. $1.32$ leaves out the $2!$ in the second-order term.",
     "difficulty": "medium",
     "topic": "Numerical methods",
-    "reference": "Numerical methods",
+    "reference": "Numerical methods: Taylor series method",
     "category": "problem",
     "math": true
   },
@@ -841,7 +841,7 @@
       "About $63\\%$"
     ],
     "answer": 1,
-    "explanation": "The response is $K(1 - e^{-t/\\tau})$, and $1 - e^{-3} = 0.950$. That is the fraction reached after one time constant. That is the fraction reached after two time constants. That level needs about five time constants.",
+    "explanation": "The response is $K(1 - e^{-t/\\tau})$, and $1 - e^{-3} = 0.950$. $63\\%$ is reached after one time constant and $86\\%$ after two. Reaching $99\\%$ needs about five time constants.",
     "difficulty": "medium",
     "topic": "Differential equations",
     "reference": "First-order step response",

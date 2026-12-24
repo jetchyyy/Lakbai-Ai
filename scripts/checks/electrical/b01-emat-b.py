@@ -75,12 +75,20 @@ def emat_b01_056():
 
 
 def emat_b01_058():
-    f = lambda x: x**4 - 20
-    return 3 - f(3) * (3 - 2) / (f(3) - f(2))
+    f = lambda x: (x - 2)**2
+    a, b, g = 0.0, 5.0, (sqrt(5) - 1) / 2
+    for _ in range(2):
+        p, q = b - g * (b - a), a + g * (b - a)
+        a, b = (a, q) if f(p) < f(q) else (p, b)
+    return (a + b) / 2
 
 
 def emat_b01_059():
-    return _ode(lambda x, y: [y[1], 6 * y[1] - 25 * y[0]], [0.0, 8.0], 0, 0.5)[0]
+    roots = []
+    for k in (1, 2):
+        lo, hi = (k - 0.5) * pi / 2, (k + 0.5) * pi / 2
+        roots.append(_root(lambda w: sin(2 * w), lo, hi)**2)
+    return roots[1]
 
 
 def emat_b01_060():
@@ -105,18 +113,17 @@ def emat_b01_064():
 
 
 def emat_b01_065():
-    return _quad(lambda x: sqrt(1 + _d(lambda u: 2 / 3 * u**1.5, x + 1e-9, 1e-10)**2), 0, 8)
+    return _quad(lambda x: sqrt(sin(x)) / (sqrt(sin(x)) + sqrt(max(cos(x), 0))), 0, pi / 2)
 
 
 def emat_b01_066():
-    f = lambda x, y: x * x - 2 * y
-    k1 = f(0, 2)
-    k2 = f(0.5, 2 + 0.5 * k1)
-    return 2 + 0.5 * (k1 + k2) / 2
+    h, y0 = 0.5, 1.0
+    return _root(lambda y: y - y0 + 2 * h * y**2, 0, 1)
 
 
 def emat_b01_067():
-    return sum(comb(10, k) * 0.1**k * 0.9**(10 - k) for k in (0, 1))
+    lam = 1 / 1000
+    return _quad(lambda t: 1 - (1 - exp(-lam * t))**2, 0, 40000, 40000)
 
 
 def emat_b01_068():
@@ -124,7 +131,9 @@ def emat_b01_068():
 
 
 def emat_b01_069():
-    return _quad(lambda t: 0.5 * (2 * (1 + cos(t)))**2, 0, 2 * pi)
+    x = lambda t: 2 * (t - sin(t))
+    y = lambda t: 2 * (1 - cos(t))
+    return _quad(lambda t: y(t) * _d(x, t), 0, 2 * pi)
 
 
 def emat_b01_070():
@@ -191,8 +200,9 @@ def emat_b01_084():
 
 
 def emat_b01_085():
-    y = [2.0, 3.0, 3.1, 3.4, 2.2]
-    return sum((y[i] + 4 * y[i + 1] + y[i + 2]) * 1.5 / 3 for i in (0, 2))
+    A, x = [[5, 2], [2, 1]], [1, 1]
+    Ax = [sum(a * v for a, v in zip(row, x)) for row in A]
+    return sum(a * b for a, b in zip(x, Ax)) / sum(v * v for v in x)
 
 
 def emat_b01_086():
@@ -231,7 +241,8 @@ def emat_b01_094():
 
 
 def emat_b01_095():
-    return _root(lambda t: _ode(lambda s, v: [(100 - v[0]) / 4], [20.0], 0, t, 500)[0] - 80, 0.1, 30)
+    slope = 36
+    return 4 * _quad(lambda t: sqrt(max(slope - (sqrt(slope) * sin(t))**2, 0) / 4) * sqrt(slope) * cos(t), 0, pi / 2)
 
 
 def emat_b01_096():
@@ -243,7 +254,8 @@ def emat_b01_097():
 
 
 def emat_b01_099():
-    x = 0.2
-    for _ in range(2):
-        x = 2 * x - 7 * x * x
-    return x
+    x, y, h = 0.0, 1.0, 0.2
+    f = lambda x, y: x + y**2
+    d1 = f(x, y)
+    d2 = _d(lambda t: f(x + t, y + d1 * t), 0.0)
+    return y + h * d1 + h**2 / 2 * d2
