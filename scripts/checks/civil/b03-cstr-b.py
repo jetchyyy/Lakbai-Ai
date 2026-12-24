@@ -98,12 +98,12 @@ def cstr_b03_053():
 
 
 def cstr_b03_054():
-    be = min(2*20+16, (212-52)/2)
+    be = min(2*20+16, (300-121)/2)
     tens = 0.75*400*2*20*be
-    shear = 0.75*0.6*400*2*20*(80+50/2)
-    gross = 0.9*248*212*20
-    return min(tens, shear, gross)/1000
-
+    shear = 0.75*0.6*400*2*20*(80+120/2)
+    bearing = 0.75*1.8*248*120*20
+    gross = 0.9*248*300*20
+    return min(tens, shear, bearing, gross)/1000
 
 def cstr_b03_055():
     As, Fy, C = 9480, 345, 2000e3
@@ -125,9 +125,10 @@ def cstr_b03_057():
 
 
 def cstr_b03_058():
-    left = 14 - 150e6/18e6
-    return (left+3)*27e6/1e6
-
+    net = 300*300 - 8000
+    def stress(N):
+        return 1250e3/(net + 6*99*N) - N*99*1300*0.8/net
+    return next(N for N in range(1, 40) if stress(N) <= 2.0)
 
 def cstr_b03_060():
     w, Ag = 150, 1500
@@ -201,8 +202,9 @@ def cstr_b03_069():
 
 def cstr_b03_070():
     Vu = 2*250/1.0*1000
-    return 0.75*4*pi*10**2/4*415*340/Vu
-
+    Vs = Vu/0.75
+    assert Vs <= 0.66*sqrt(28)*500*440
+    return 4*pi*10**2/4*415*440/Vs
 
 def cstr_b03_071():
     need = 9.81*6*20/2 + 1.0*200  # kN per m of height

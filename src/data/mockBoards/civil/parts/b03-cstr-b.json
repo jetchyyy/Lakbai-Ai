@@ -272,27 +272,27 @@
    "bolts": [
     {
      "x": 100,
-     "y": 100
+     "y": 90
     },
     {
      "x": 100,
-     "y": 200
+     "y": 210
     },
     {
      "x": 200,
-     "y": 40
+     "y": 30
     },
     {
      "x": 200,
-     "y": 110
+     "y": 90
     },
     {
      "x": 200,
-     "y": 190
+     "y": 210
     },
     {
      "x": 200,
-     "y": 260
+     "y": 270
     }
    ],
    "boltDia": 20,
@@ -332,7 +332,7 @@
   ],
   "answer": 3,
   "explanation": "Given: projection $= (1.6 - 0.2)/2 = 0.7\\text{ m}$; per 1 m of wall\nFormula: $M_u = q_u l^2/2$; $S_m = b h_e^2/6$\nSubstitution: $M_u = 36.75\\text{ kN}\\cdot\\text{m}$; $h_e = \\sqrt{6(36.75 \\times 10^6)/(0.60 \\times 1.925 \\times 1000)} = 437\\text{ mm}$; add 50\nAnswer: $h = 487\\text{ mm}$\n437 forgets the 50 mm. 407 uses $\\phi = 0.90$. 549 measures the cantilever to the wall centerline.",
-  "difficulty": "hard",
+  "difficulty": "medium",
   "topic": "Reinforced concrete: columns and footings",
   "reference": "NSCP 2015 structural plain concrete footings",
   "category": "problem",
@@ -368,7 +368,7 @@
  },
  {
   "id": "cstr-b03-051",
-  "question": "A simply supported beam ($b = 300\\text{ mm}$, $d_p = 500\\text{ mm}$) has $990\\text{ mm}^2$ of unbonded tendons with $f_{se} = 1100\\text{ MPa}$ and no bonded bars counted. Use $f_{ps} = f_{se} + 70 + f'_c/(100\\rho_p)$, which is within its limits here, with $\\rho_p = A_{ps}/(bd_p)$, $f'_c = 35\\text{ MPa}$ and $\\phi = 0.90$. What is the design moment strength?",
+  "question": "A simply supported beam with a span-to-depth ratio of 20 ($b = 300\\text{ mm}$, $d_p = 500\\text{ mm}$) has $990\\text{ mm}^2$ of unbonded tendons with $f_{se} = 1100\\text{ MPa}$ and no bonded bars counted. Use $f_{ps} = f_{se} + 70 + f'_c/(100\\rho_p)$, which is within its limits here, with $\\rho_p = A_{ps}/(bd_p)$, $f'_c = 35\\text{ MPa}$ and $\\phi = 0.90$. What is the design moment strength?",
   "options": [
    "$658\\text{ kN}\\cdot\\text{m}$",
    "$471\\text{ kN}\\cdot\\text{m}$",
@@ -381,17 +381,7 @@
   "topic": "Prestressed concrete",
   "reference": "NSCP 2015 stress in unbonded tendons",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "section",
-   "unit": "mm",
-   "shape": {
-    "kind": "rect",
-    "b": 300,
-    "h": 600
-   },
-   "d": 500
-  }
+  "math": true
  },
  {
   "id": "cstr-b03-052",
@@ -447,41 +437,20 @@
  },
  {
   "id": "cstr-b03-054",
-  "question": "The pin-connected A36 plate shown is $20\\text{ mm}$ thick and $212\\text{ mm}$ wide with a $52\\text{ mm}$ hole for a $50\\text{ mm}$ pin; the edge beyond the hole is $80\\text{ mm}$. Take tension rupture $0.75F_u(2tb_e)$ with $b_e = 2t + 16\\text{ mm}$ but not more than the side distance, shear rupture $0.75(0.6F_u)[2t(a + d/2)]$ with $a = 80\\text{ mm}$ and pin diameter $d$, and gross yield $0.90F_yA_g$. With $F_y = 248$, $F_u = 400\\text{ MPa}$, what is the design strength?",
+  "question": "A pin-connected A36 plate is $20\\text{ mm}$ thick and $300\\text{ mm}$ wide, with a $121\\text{ mm}$ hole centered in the width for a $120\\text{ mm}$ pin; the edge beyond the hole is $80\\text{ mm}$. Take tension rupture $0.75F_u(2tb_e)$ with $b_e = 2t + 16\\text{ mm}$ but not more than the side distance, shear rupture $0.75(0.6F_u)[2t(a + d/2)]$ with $a = 80\\text{ mm}$ and pin diameter $d$, bearing $0.75(1.8F_ydt)$, and gross yield $0.90F_yA_g$. With $F_y = 248$, $F_u = 400\\text{ MPa}$, what is the design strength?",
   "options": [
    "$672\\text{ kN}$",
-   "$756\\text{ kN}$",
-   "$896\\text{ kN}$",
-   "$946\\text{ kN}$"
+   "$804\\text{ kN}$",
+   "$1010\\text{ kN}$",
+   "$1070\\text{ kN}$"
   ],
   "answer": 0,
-  "explanation": "Given: side distance $80\\text{ mm}$, $t = 20$\nFormula: least of the three limit states\nSubstitution: $b_e = 56$, rupture $= 672$; shear $= 0.75(240)(40)(105) = 756$; yield $= 0.90(248)(4240) = 946\\text{ kN}$\nAnswer: $672\\text{ kN}$\n756 is shear rupture and 946 is gross yielding, neither governing. 896 omits $\\phi$ on tension rupture.",
+  "explanation": "Given: side distance $(300 - 121)/2 = 89.5\\text{ mm}$, $t = 20$, $d = 120\\text{ mm}$\nFormula: least of the four limit states\nSubstitution: $b_e = 56$, rupture $= 672$; shear $= 1008$; bearing $= 804$; yield $= 1339\\text{ kN}$\nAnswer: $672\\text{ kN}$\n804 is bearing and 1010 is shear rupture, neither governing. 1070 takes the whole side distance as $b_e$.",
   "difficulty": "medium",
   "topic": "Tension members and connections",
   "reference": "NSCP 2015 pin-connected members",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "connection",
-   "plate": {
-    "width": 320,
-    "height": 212,
-    "label": "20 mm plate"
-   },
-   "bolts": [
-    {
-     "x": 214,
-     "y": 106
-    }
-   ],
-   "boltDia": 50,
-   "load": {
-    "x": 0,
-    "y": 106,
-    "dir": "left",
-    "label": "Pu"
-   }
-  }
+  "math": true
  },
  {
   "id": "cstr-b03-055",
@@ -543,32 +512,22 @@
   "topic": "Reinforced concrete: columns and footings",
   "reference": "NSCP 2015 slender column minimum moment",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "section",
-   "unit": "mm",
-   "shape": {
-    "kind": "rect",
-    "b": 400,
-    "h": 400
-   },
-   "material": "concrete"
-  }
+  "math": true
  },
  {
   "id": "cstr-b03-058",
-  "question": "A pretensioned precast beam (bottom section modulus $18 \\times 10^6\\text{ mm}^3$) is erected unshored and receives a cast-in-place topping. The composite section has a bottom modulus of $27 \\times 10^6\\text{ mm}^3$. At midspan, effective prestress gives $14\\text{ MPa}$ compression in the bottom fiber, and beam plus wet topping cause $150\\text{ kN}\\cdot\\text{m}$. If bottom tension may reach $3\\text{ MPa}$, what is the largest live-load moment?",
+  "question": "A $300\\text{ mm}$ square post-tensioned concrete tie has ducts totaling $8000\\text{ mm}^2$. Strands of $99\\text{ mm}^2$ each are jacked to $1300\\text{ MPa}$, lose $20\\%$ in all, and are then grouted. A service tension of $1250\\text{ kN}$ is applied after grouting and resisted by the transformed section: net concrete plus $nA_{ps}$, with $n = 6$. Concrete tension may reach $2.0\\text{ MPa}$. What is the least number of strands?",
   "options": [
-   "$234\\text{ kN}\\cdot\\text{m}$",
-   "$309\\text{ kN}\\cdot\\text{m}$",
-   "$459\\text{ kN}\\cdot\\text{m}$",
-   "$156\\text{ kN}\\cdot\\text{m}$"
+   "10 strands",
+   "8 strands",
+   "11 strands",
+   "12 strands"
   ],
   "answer": 0,
-  "explanation": "Given: $f_{pe} = 14$, $M_D = 150$, allowable tension $3\\text{ MPa}$\nFormula: $f_{pe} - M_D/S_b - M_L/S_{bc} = -3$\nSubstitution: $14 - 8.33 = 5.67\\text{ MPa}$; $M_L = (5.67 + 3)(27 \\times 10^6)$\nAnswer: $M_L = 234\\text{ kN}\\cdot\\text{m}$\n309 puts the dead moment on the composite section. 156 puts the live load on the precast section. 459 leaves out the dead moment.",
+  "explanation": "Given: net area $90\\,000 - 8000 = 82\\,000\\text{ mm}^2$; force per strand $= 99(0.80)(1300) = 102.96\\text{ kN}$ after losses\nFormula: $\\dfrac{T}{A_n + nA_{ps}} - \\dfrac{P_e}{A_n} \\le 2.0$; the prestress acts on the net section, the later load on the transformed one\nSubstitution: 9 strands: $1250/87\\,346$ gives $14.31 - 11.30 = 3.01\\text{ MPa}$; 10 strands: $14.21 - 12.56 = 1.66\\text{ MPa}$\nAnswer: 10 strands\n8 forgets the losses. 11 puts the service load on the net concrete only. 12 allows no tension.",
   "difficulty": "hard",
   "topic": "Prestressed concrete",
-  "reference": "Composite prestressed beams, unshored construction",
+  "reference": "Stresses in post-tensioned tension members before cracking",
   "category": "problem",
   "math": true
  },
@@ -608,7 +567,7 @@
  },
  {
   "id": "cstr-b03-061",
-  "question": "A $4\\text{ m}$ pin-ended timber post, $150\\text{ mm} \\times 200\\text{ mm}$, carries $90\\text{ kN}$ in compression and a uniform lateral load that bends it about its stronger axis. Check $(f_c/F'_c)^2 + f_b/[F'_b(1 - f_c/F_{cE})] \\le 1$ with $F'_c = 7.5$, $F'_b = 10$ and, for the bending plane, $F_{cE} = 9.0\\text{ MPa}$. What is the largest lateral load?",
+  "question": "A $4\\text{ m}$ pin-ended timber post, $150\\text{ mm} \\times 200\\text{ mm}$, carries $90\\text{ kN}$ in compression and a uniform lateral load that bends it about its stronger axis; it is braced against buckling about the weaker axis. Check $(f_c/F'_c)^2 + f_b/[F'_b(1 - f_c/F_{cE})] \\le 1$ with $F'_c = 7.5$, $F'_b = 10$ and, for the bending plane, $F_{cE} = 9.0\\text{ MPa}$. What is the largest lateral load?",
   "options": [
    "$2.80\\text{ kN/m}$",
    "$4.20\\text{ kN/m}$",
@@ -748,7 +707,7 @@
   ],
   "answer": 1,
   "explanation": "Given: $A_s^+ = 1473$, $A_s^- = 628\\text{ mm}^2$\nFormula: $\\phi M_n = \\phi A_s f_y (d - a/2)$; $M_B = w(2.5)^2/2$; $R_A = w(8.5)(1.75)/6$, $M^+ = R_A^2/(2w)$\nSubstitution: $\\phi M_n^+ = 273.5$, $\\phi M_n^- = 122.4\\text{ kN}\\cdot\\text{m}$; $M_B = 3.125w$ gives $w = 39.2$; $M^+ = 3.07w$ gives $w = 89.0$\nAnswer: $w_u = 39.2\\text{ kN/m}$ (support B governs)\n89.0 checks only the span. 60.8 uses $wL^2/8$ for the span alone. 43.5 omits $\\phi$ at support B.",
-  "difficulty": "medium",
+  "difficulty": "hard",
   "topic": "Reinforced concrete: flexure",
   "reference": "NSCP 2015 flexural strength; overhanging beam statics",
   "category": "problem",
@@ -798,7 +757,7 @@
  },
  {
   "id": "cstr-b03-069",
-  "question": "A fully braced wide-flange beam has flange slenderness $b_f/2t_f = 11.5$, $F_y = 345\\text{ MPa}$, $Z_x = 1.50 \\times 10^6$ and $S_x = 1.36 \\times 10^6\\text{ mm}^3$. The flange limits are $\\lambda_p = 0.38\\sqrt{E/F_y}$, $\\lambda_r = 1.0\\sqrt{E/F_y}$, and $M_n$ falls linearly from $M_p$ to $0.7F_yS_x$ between them. With $\\phi = 0.90$, what is $\\phi M_n$?",
+  "question": "A fully braced wide-flange beam has flange slenderness $b_f/2t_f = 11.5$, $F_y = 345\\text{ MPa}$, $E = 200\\text{ GPa}$, $Z_x = 1.50 \\times 10^6$ and $S_x = 1.36 \\times 10^6\\text{ mm}^3$. The flange limits are $\\lambda_p = 0.38\\sqrt{E/F_y}$, $\\lambda_r = 1.0\\sqrt{E/F_y}$, and $M_n$ falls linearly from $M_p$ to $0.7F_yS_x$ between them. With $\\phi = 0.90$, what is $\\phi M_n$?",
   "options": [
    "$308\\text{ kN}\\cdot\\text{m}$",
    "$422\\text{ kN}\\cdot\\text{m}$",
@@ -815,31 +774,20 @@
  },
  {
   "id": "cstr-b03-070",
-  "question": "A $400\\text{ mm}$ square column has a $3.0\\text{ m}$ clear height, but masonry infill holds its lower $2.0\\text{ m}$, leaving the top $1.0\\text{ m}$ free to flex. Both ends of the free length can reach a probable moment of $250\\text{ kN}\\cdot\\text{m}$. Neglect $V_c$ for this seismic check. With four legs of $10\\text{ mm}$ ties, $f_{yt} = 415\\text{ MPa}$, $d = 340\\text{ mm}$ and $\\phi = 0.75$, what tie spacing does shear strength require?",
+  "question": "A $500\\text{ mm}$ square column ($f'_c = 28\\text{ MPa}$) has a $3.0\\text{ m}$ clear height, but masonry infill holds its lower $2.0\\text{ m}$, leaving the top $1.0\\text{ m}$ free to flex. Both ends of the free length can reach a probable moment of $250\\text{ kN}\\cdot\\text{m}$. Neglect $V_c$ for this seismic check. With four legs of $10\\text{ mm}$ ties, $f_{yt} = 415\\text{ MPa}$, $d = 440\\text{ mm}$ and $\\phi = 0.75$, what tie spacing does shear strength require?",
   "options": [
-   "$133\\text{ mm}$",
-   "$66.5\\text{ mm}$",
-   "$199\\text{ mm}$",
-   "$88.7\\text{ mm}$"
+   "$115\\text{ mm}$",
+   "$86.0\\text{ mm}$",
+   "$172\\text{ mm}$",
+   "$258\\text{ mm}$"
   ],
   "answer": 1,
-  "explanation": "Given: $M_{pr} = 250\\text{ kN}\\cdot\\text{m}$, free length $1.0\\text{ m}$, $A_v = 314\\text{ mm}^2$\nFormula: $V_u = 2M_{pr}/l_u$; $s = \\phi A_v f_{yt} d/V_u$\nSubstitution: $V_u = 500\\text{ kN}$; $s = 0.75(314.2)(415)(340)/500\\,000$\nAnswer: $s = 66.5\\text{ mm}$\n199 uses the full 3.0 m clear height. 133 counts only one end moment. 88.7 omits $\\phi$.",
+  "explanation": "Given: $M_{pr} = 250\\text{ kN}\\cdot\\text{m}$, free length $1.0\\text{ m}$, $A_v = 314\\text{ mm}^2$\nFormula: $V_u = 2M_{pr}/l_u$; $s = \\phi A_v f_{yt} d/V_u$\nSubstitution: $V_u = 500\\text{ kN}$; $s = 0.75(314.2)(415)(440)/500\\,000$\nAnswer: $s = 86.0\\text{ mm}$\n258 uses the full 3.0 m clear height. 172 counts only one end moment. 115 omits $\\phi$.",
   "difficulty": "hard",
   "topic": "Reinforced concrete: columns and footings",
   "reference": "NSCP 2015 seismic shear in columns (captive column)",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "section",
-   "unit": "mm",
-   "shape": {
-    "kind": "rect",
-    "b": 400,
-    "h": 400
-   },
-   "stirrups": true,
-   "material": "concrete"
-  }
+  "math": true
  },
  {
   "id": "cstr-b03-071",
