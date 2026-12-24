@@ -4,6 +4,7 @@
 Usage: python3 scripts/check-choice-bias.py RFBT [--list]
        python3 scripts/check-choice-bias.py NP1 --situations [--list] [--file slice.json]
 (select-all-that-apply items, with a `select` list, are skipped)
+On items with "math": true, LaTeX markup is dropped before counting, so only what the reader sees counts.
 
 Reads src/data/quizzes/<code>.json (or src/data/situations/<code>.json with --situations).
 Fails when, across the file:
@@ -27,13 +28,20 @@ if '--file' in sys.argv:  # check a slice file instead (situation format with --
 data = json.loads(path.read_text())
 qs = [q for s in data for q in s['questions']] if sit else data
 
+def shown(text):
+    """Roughly what KaTeX displays: no delimiters, braces or wrappers; any other command is one symbol."""
+    text = text.replace('$', '').replace('{,}', ',')
+    text = re.sub(r'\\(?:text|mathrm|textrm|[dt]?frac|left|right)(?![A-Za-z])|\\[,;:! ]', '', text)
+    text = re.sub(r'\\[A-Za-z]+', '#', text).replace('\\', '')
+    return re.sub(r'[{}^_]', '', text)
+
 def measure(text):
     return len(re.sub(r'\s+', ' ', unicodedata.normalize('NFC', text)).strip())
 
 longest, giveaway, shortest = [], [], []
 qs = [q for q in qs if not q.get('select')]  # select-all-that-apply items have no single key
 for q in qs:
-    lens = [measure(o) for o in q['options']]
+    lens = [measure(shown(o) if q.get('math') else o) for o in q['options']]
     c = lens[q['answer']]
     others = [l for i, l in enumerate(lens) if i != q['answer']]
     if c > max(others):

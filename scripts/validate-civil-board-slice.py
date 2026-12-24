@@ -12,7 +12,8 @@ The file name must be bNN-<code>.json (whole paper: CSTR 75, CMST 75, CHGE 50 it
   - each answer letter A-D is the key for 16% to 34% of items
   - no item near-copies another item of this slice, the practice bank (src/data/quizzes/<code>.json), the other
     half of this board, or an EARLIER board (word and number overlap of stem, figure values and keyed option)
-It does not recompute answers; run the answer checker for that.
+  - every problem item's key matches its recomputed answer (scripts/check-civil-answers.py), with the checks
+    in scripts/checks/civil/<slice file stem>.py, e.g. b01-cstr-a.py
 CONTENT_ROOT overrides the repo root (used by the tests).
 """
 import json, os, re, subprocess, sys
@@ -87,6 +88,11 @@ r = subprocess.run([sys.executable, str(SCRIPTS / 'check-choice-bias.py'), code,
                    env={**os.environ, 'CONTENT_ROOT': str(ROOT)}, capture_output=True, text=True)
 print(r.stdout.strip() + r.stderr.strip())
 need(r.returncode == 0, 'check-choice-bias.py failed')
+r = subprocess.run([sys.executable, str(SCRIPTS / 'check-civil-answers.py'), code, '--items', str(path),
+                    '--checks', str(ROOT / f'scripts/checks/civil/{path.stem}.py')],
+                   capture_output=True, text=True)
+print(r.stdout.strip() + r.stderr.strip())
+need(r.returncode == 0, 'check-civil-answers.py failed')
 
 hard = sum(q['difficulty'] == 'hard' for q in qs) / n
 need(abs(hard - target) <= 0.05 + 1e-9, f'{hard:.0%} hard items (board {board} needs {target:.0%}, within 5 points)')

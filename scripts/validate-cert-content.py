@@ -2,6 +2,7 @@
 """Check one certification's content files against the app's content rules.
 
 Usage: python3 scripts/validate-cert-content.py CTT [quizzes|study|situations|all] [slice.json]
+       (quizzes slice.json: Civil only, per-item rules for one writer's part)
        (situations: NLE papers and NCLEX-RN subjects, src/data/situations/<code>.json; not part of "all")
 
 Topics come from docs/research/certs/topics.json ({"CTT": ["topic", ...], ...}),
@@ -17,6 +18,10 @@ LET subjects (LGE LPE LENG LFIL LMAT LSCI LSOC LVAL LPED LCAR LAFA LHE LIA LICT 
 written in Filipino. LFIL items must all carry it; it is only allowed in LFIL and LGE; LGE items whose topic
 is a Filipino topic must carry it. LGE Filipino topics are those containing the word "Filipino" or listed
 under the optional "LGE_FIL" key of topics.json.
+Civil subjects (CSTR CMST CHGE) read docs/research/civil/topics.json. Their items may add `math` (boolean) and,
+on questions only, `figure` (object with a known `type`). Text with LaTeX or $...$ needs math true, and "$"
+is never money. Full files need the counts, figure share and problem share of the Civil design spec (section 6).
+Recompute the answers separately with scripts/check-civil-answers.py.
 Mirrors src/data/content.test.ts and questionBank.test.ts so writers can check
 their files before the subject goes live in subjects.json.
 """
@@ -30,7 +35,13 @@ low = code.lower()
 # NLE papers (NP1-NP5) and NCLEX-RN subjects (RN1-RN4) keep their syllabus in their own topics.json.
 rn = re.fullmatch(r'RN[1-4]', code) is not None
 let = re.fullmatch(r'L(GE|PE|ENG|FIL|MAT|SCI|SOC|VAL|PED|CAR|AFA|HE|IA|ICT|TVT)', code) is not None
-if let:
+civil = code in ('CSTR', 'CMST', 'CHGE')
+FIGURES = {'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot'}
+# Full-file minimums: questions, flashcards, glossary, true/false.
+CIVIL_MIN = {'CSTR': (375, 80, 40, 40), 'CMST': (375, 80, 40, 40), 'CHGE': (250, 60, 30, 30)}
+if civil:
+    topics_file = 'docs/research/civil/topics.json'
+elif let:
     topics_file = 'docs/research/let/topics.json'
 elif rn:
     topics_file = 'docs/research/nclex/topics.json'
@@ -64,6 +75,8 @@ def check_choices(q, i, extra=frozenset()):
     q = {k: v for k, v in q.items() if k not in extra}
     if let:
         q = {k: v for k, v in q.items() if k != 'lang'}
+    if civil:
+        q = {k: v for k, v in q.items() if k not in ('math', 'figure')}
     if 'select' in q:
         need(rn, f'{i}: select-all-that-apply items are for NCLEX-RN subjects only')
         need(set(q) == BASE_KEYS | {'select'}, f'{i}: SATA fields must be exactly {sorted(BASE_KEYS | {"select"})}')
@@ -95,6 +108,37 @@ def check_lang(q, i):
     elif code == 'LGE' and q.get('topic') in fil_topics:
         need(False, f'{i}: LGE Filipino-topic items must have "lang": "fil"')
 
+def check_math(x, i, fields, figure_ok):
+    """Civil formula and figure rules for one item of any kind."""
+    math = x.get('math', False)
+    need(isinstance(math, bool), f'{i}: math must be true or false')
+    if 'figure' in x:
+        f = x['figure']
+        need(figure_ok, f'{i}: this kind of content takes no figure')
+        need(isinstance(f, dict) and f.get('type') in FIGURES, f'{i}: figure type must be one of {", ".join(sorted(FIGURES))}')
+    for name in fields:
+        value = x.get(name, '')
+        for text in (value if isinstance(value, list) else [value]):
+            text = str(text)
+            if re.search(r'[\t\f\b\r]', text):
+                need(False, f'{i}: {name} has a control character (bad JSON escaping: write \\\\times, \\\\frac, \\\\text)')
+                continue
+            if '\\$' in text:
+                need(False, f'{i}: {name} has $ used as money (write ₱ or PHP)')
+                continue
+            parts = re.split(r'\${1,2}', text)  # odd parts are formulas
+            formulas, plain = parts[1::2], parts[0::2]
+            latex = re.search(r'\\[A-Za-z%]', text)
+            if math is not True:
+                need(not latex and '$' not in text, f'{i}: {name} has LaTeX or $, so it needs "math": true (money is ₱, not $)')
+                continue
+            if len(parts) % 2 == 0:
+                need(False, f'{i}: {name} has an unbalanced $')
+                continue
+            need(all(f and f == f.strip() for f in formulas) and not any(p[:1].isdigit() for p in plain[1:]),
+                 f'{i}: {name} has $ used as money, or a space just inside $...$')
+            need(not any(re.search(r'\\[A-Za-z%]', p) for p in plain), f'{i}: {name} has LaTeX outside $...$')
+
 def key_shares(items):
     """Share of MCQ items on the most common answer letter (SATA items have no single key)."""
     answers = [q['answer'] for q in items if 'select' not in q and q.get('answer') in (0, 1, 2, 3)]
@@ -112,20 +156,36 @@ def check_quiz_item(q, id_pattern, id_example):
     need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
     if let:
         check_lang(q, i)
+    if civil:
+        check_math(q, i, ('question', 'options', 'explanation'), True)
+
+# NCLEX-RN and LET subjects have more topics for fewer items, so their per-topic floors are lower.
+# LET majors carry 60 flashcards / 30 glossary / 30 true-false over 8-16 topics, so their study floors are lower still. Civil uses the LET floors.
+min_q, min_fc, min_gl, min_lt = (8, 3, 2, 2) if let or civil else (8, 5, 3, 3) if rn else (15, 12, 12, 6)
 
 if part in ('quizzes', 'all'):
-    qs = load('quizzes')
+    # Civil only: a third argument checks one writer's part (per-item rules, no file-wide counts).
+    slice_file = sys.argv[3] if civil and part == 'quizzes' and len(sys.argv) > 3 else None
+    qs = json.loads(Path(slice_file).read_text()) if slice_file else load('quizzes')
     ids = [q.get('id') for q in qs]
     need(len(set(ids)) == len(ids), 'quizzes: duplicate ids')
     for q in qs:
         check_quiz_item(q, rf'{low}-\d{{3}}', f'{low}-001')
-    # NCLEX-RN and LET subjects have more topics for fewer items, so their per-topic floors are lower.
-    # LET majors carry 60 flashcards / 30 glossary / 30 true-false over 8-16 topics, so their study floors are lower still.
-    min_q, min_fc, min_gl, min_lt = (8, 3, 2, 2) if let else (8, 5, 3, 3) if rn else (15, 12, 12, 6)
-    for t in topics:
+    for t in [] if slice_file else topics:
         n = sum(q.get('topic') == t for q in qs)
         need(n >= min_q, f'quizzes: topic has {n} questions (need {min_q}+): {t}')
-    if qs:
+    if civil and not slice_file:
+        n = max(len(qs), 1)
+        need(len(qs) >= CIVIL_MIN[code][0], f'quizzes: {len(qs)} questions (need {CIVIL_MIN[code][0]}+)')
+        for k, letter in enumerate('ABCD'):
+            share = sum(q.get('answer') == k for q in qs) / n
+            need(0.16 <= share <= 0.34, f'quizzes: option {letter} is the key for {share:.0%} (keep each letter 16-34%)')
+        floor = 0.5 if code == 'CMST' else 0.6
+        probs = sum(q.get('category') == 'problem' for q in qs) / n
+        need(probs >= floor, f'quizzes: only {probs:.0%} problem questions (need {floor:.0%}+)')
+        figs = sum('figure' in q for q in qs) / n
+        need(code == 'CMST' or figs >= 0.2, f'quizzes: only {figs:.0%} of items have figures (need 20%+)')
+    if qs and not civil:
         share = key_shares(qs)
         need(share <= 0.4, f'quizzes: answer key is lopsided ({share:.0%} on one letter)')
         probs = sum(q.get('category') == 'problem' for q in qs) / len(qs)
@@ -145,6 +205,10 @@ if part in ('study', 'all'):
         for x in items:
             need(x.get('subjectCode') == code, f'{x.get("id")}: subjectCode must be {code}')
             need(x.get('topic') in topics, f'{x.get("id")}: topic not in syllabus: {x.get("topic")}')
+    if civil:
+        for items, fields in ((fc, ('question', 'answer')), (gl, ('clue', 'meaning')), (lt, ('statement', 'correction'))):
+            for x in items:
+                check_math(x, x.get('id'), fields, False)
     for f in fc:
         need(re.fullmatch(rf'fc-{low}-\d{{3}}', str(f.get('id'))) is not None, f'{f.get("id")}: id must look like fc-{low}-001')
         need(len(f.get('question', '')) > 5 and len(f.get('answer', '')) > 2, f'{f.get("id")}: question/answer too short')
@@ -166,8 +230,10 @@ if part in ('study', 'all'):
         need(isinstance(l.get('isTrue'), bool), f'{i}: isTrue must be a boolean')
         need(len(l.get('statement', '')) > 10 and len(l.get('correction', '')) > 10, f'{i}: statement/correction too short')
         need(len(l.get('reference', '')) > 0, f'{i}: missing reference')
-    need(len(gl) >= 25, f'glossary: {len(gl)} entries (need 25+)')
-    need(len(lt) >= 25, f'lightning: {len(lt)} statements (need 25+)')
+    _, fc_total, gl_total, lt_total = CIVIL_MIN[code] if civil else (0, 0, 25, 25)
+    need(len(fc) >= fc_total, f'flashcards: {len(fc)} cards (need {fc_total}+)')
+    need(len(gl) >= gl_total, f'glossary: {len(gl)} entries (need {gl_total}+)')
+    need(len(lt) >= lt_total, f'lightning: {len(lt)} statements (need {lt_total}+)')
     if lt:
         share = sum(bool(l.get('isTrue')) for l in lt) / len(lt)
         need(0.35 <= share <= 0.65, f'lightning: {share:.0%} true (need 35-65%)')

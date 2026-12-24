@@ -22,7 +22,7 @@ def item(code, board, n, key=0, hard=False, **extra):
     q = {
         'id': f'{code}-b{board:02d}-{n:03d}',
         'question': f'For {w[0]} {w[1]} {w[2]} {w[3]}, what is the value?',
-        'options': [f'{n * 10 + k} kN {w[k]}' for k in range(4)],
+        'options': [f'{(k + 1) * 1000 + n} kN' for k in range(4)],
         'answer': key,
         'explanation': f'Option {key} follows from the givens of case {n}; the others drop a factor or a unit.',
         'difficulty': 'hard' if hard else 'medium', 'topic': TOPICS[code.upper()][n % 10],
@@ -54,8 +54,16 @@ class Root:
         p.write_text(json.dumps(data, ensure_ascii=False))
         return str(p)
 
+    def checks(self, stem, items):
+        """A check module that recomputes each item's keyed value."""
+        p = self.r / f'scripts/checks/civil/{stem}.py'
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(''.join(f"def {q['id'].replace('-', '_')}():\n    return {q['options'][q['answer']].split()[0]} * 1\n"
+                             for q in items))
+
     def part(self, code, board, items, part=None):
         tail = f'-{part}' if part else ''
+        self.checks(f'b{board:02d}-{code}{tail}', items)
         return self.write(f'src/data/mockBoards/civil/parts/b{board:02d}-{code}{tail}.json', items)
 
     def run(self, script, *args):
@@ -85,6 +93,15 @@ class ValidateSlice(unittest.TestCase):
         items = paper()
         items[0].update(math=True, figure={'type': 'beam', 'length': 6, 'supports': [], 'loads': []})
         self.check(items)
+
+    def test_answers_are_recomputed(self):
+        items = paper()
+        path = self.root.part('cstr', 1, items)
+        items[4]['answer'] = (items[4]['answer'] + 1) % 4  # key no longer matches the check file
+        self.root.write('src/data/mockBoards/civil/parts/b01-cstr.json', items)
+        rc, out = self.root.run('validate-civil-board-slice.py', 'CSTR', path)
+        self.assertNotEqual(rc, 0, out)
+        self.assertIn('keyed option', out)
 
     def test_bad_figure_and_unknown_field_fail(self):
         items = paper()
