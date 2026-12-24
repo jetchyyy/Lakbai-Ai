@@ -342,5 +342,354 @@
   "topic": "Programming, microprocessors and logic circuits",
   "reference": "Direct memory access",
   "category": "theory"
+ },
+ {
+  "id": "esas-113",
+  "question": "A production counter must count items from $0$ to $599$ and then reset. What is the minimum number of flip-flops it needs?",
+  "options": [
+   "$10$",
+   "$9.0$",
+   "$600$",
+   "$3.0$"
+  ],
+  "answer": 0,
+  "explanation": "Given: states $0$ to $599$, that is $600$ states\nFormula: $2^n \\ge N$\nSubstitution: $2^9 = 512 < 600 \\le 2^{10} = 1024$\nAnswer: $10$\n$9.0$ stops at $2^9 = 512$ states, fewer than the $600$ needed. $600$ uses one flip-flop for each state. $3.0$ uses one flip-flop for each decimal digit.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Counters",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-114",
+  "question": "A $4$-bit ripple counter uses flip-flops that each delay $12\\text{ ns}$. The count must settle completely before it is decoded, and the decoding gate adds $8\\text{ ns}$. What is the highest clock frequency at which the decoded count is valid in every cycle?",
+  "options": [
+   "$20.8\\text{ MHz}$",
+   "$50.0\\text{ MHz}$",
+   "$17.9\\text{ MHz}$",
+   "$83.3\\text{ MHz}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $4$ stages at $12$ ns, decoder $8$ ns\nFormula: $f_{max} = \\dfrac{1}{n t_{ff} + t_d}$\nSubstitution: $f = 1/(56\\text{ ns})$\nAnswer: $17.9\\text{ MHz}$\n$20.8\\text{ MHz}$ leaves out the decoding gate delay. $50.0\\text{ MHz}$ treats the counter as synchronous, with only one flip-flop delay. $83.3\\text{ MHz}$ considers one flip-flop only.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Ripple counter timing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-115",
+  "question": "A $1\\text{ MHz}$ clock is divided by a MOD-$10$ counter followed by a MOD-$16$ counter and then one JK flip-flop with $J = K = 1$. What is the frequency at the output of that flip-flop?",
+  "options": [
+   "$6.25\\text{ kHz}$",
+   "$35.7\\text{ kHz}$",
+   "$1.56\\text{ kHz}$",
+   "$3.13\\text{ kHz}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $f_{in} = 1$ MHz, moduli $10$, $16$ and $2$\nFormula: $f_{out} = f_{in}/(N_1N_2N_3)$\nSubstitution: $f = 1\\,000\\text{ kHz}/320$\nAnswer: $3.13\\text{ kHz}$\n$6.25\\text{ kHz}$ omits the divide-by-two of the toggling flip-flop. $35.7\\text{ kHz}$ adds the moduli instead of multiplying them. $1.56\\text{ kHz}$ divides by four for the flip-flop as if it had two stages.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Frequency division",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-116",
+  "question": "A JK flip-flop in its normal clocked mode has J = 1 and K = 1. What does the output do on each active clock edge?",
+  "options": [
+   "It is set to 1 and stays there on later clock edges",
+   "It toggles to the opposite of its present state",
+   "It holds its present state through every clock edge",
+   "It becomes unpredictable, as in an SR with both inputs 1"
+  ],
+  "answer": 1,
+  "explanation": "With both inputs 1 the JK complements its output on each clock edge. Setting needs J = 1 and K = 0. Holding needs J = 0 and K = 0. The JK was designed to remove the forbidden state of the SR flip-flop.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "JK flip-flop",
+  "category": "theory"
+ },
+ {
+  "id": "esas-117",
+  "question": "A designer wants to build a T flip-flop from a D flip-flop with one gate. What must drive the D input?",
+  "options": [
+   "The AND of the T input and the present output Q",
+   "The OR of the T input and the present output Q",
+   "The XNOR of the T input and the present output Q",
+   "The XOR of the T input and the present output Q"
+  ],
+  "answer": 3,
+  "explanation": "$D = T \\oplus Q$ gives $Q$ unchanged for $T = 0$ and $\\overline{Q}$ for $T = 1$. AND would force 0 whenever T is 0, destroying the hold condition. With OR, Q stays 1 once set and cannot toggle back. XNOR complements Q when T is 0, the reverse of a T flip-flop.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Flip-flop conversion",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-118",
+  "question": "A 3-bit shift register feeds the inverted output of its last stage back to its first stage, starting at 000. How many distinct states appear in its cycle?",
+  "options": [
+   "Eight states",
+   "Three states",
+   "Six states",
+   "Seven states"
+  ],
+  "answer": 2,
+  "explanation": "This Johnson counter cycles 000, 100, 110, 111, 011, 001, then repeats: 2n = 6 states. All eight states would need a binary counter or maximal-length feedback. That is the length of a ring counter with one circulating 1. That is the maximal length with XOR feedback, not inverted feedback.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Johnson counter",
+  "category": "theory"
+ },
+ {
+  "id": "esas-119",
+  "question": "A 4-to-1 multiplexer has select lines A and B and data inputs I0 to I3, with A the more significant select bit. To realize F = A XOR B, how should the data inputs be tied?",
+  "options": [
+   "I0 = 1, I1 = 0, I2 = 0, I3 = 1",
+   "I0 = 0, I1 = 1, I2 = 1, I3 = 0",
+   "I0 = 0, I1 = 1, I2 = 1, I3 = 1",
+   "I0 = 0, I1 = 0, I2 = 0, I3 = 1"
+  ],
+  "answer": 1,
+  "explanation": "Each data input equals the function value for its select code: codes 01 and 10 give 1. This gives XNOR. This gives OR. This gives AND.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Multiplexers",
+  "category": "theory"
+ },
+ {
+  "id": "esas-120",
+  "question": "A 4-to-1 multiplexer has select inputs $A$ (more significant) and $B$. Its data inputs are $I_0 = 0$, $I_1 = C$, $I_2 = \\overline{C}$ and $I_3 = 1$. What function of $A$, $B$, $C$ does it produce?",
+  "options": [
+   "$\\overline{A}BC + A\\overline{B}\\,\\overline{C} + AB$",
+   "$\\overline{A}B\\overline{C} + A\\overline{B}C + AB$",
+   "$A\\overline{B}C + \\overline{A}B\\overline{C} + A\\overline{B}$",
+   "$\\overline{A}BC + A\\overline{B}\\,\\overline{C}$"
+  ],
+  "answer": 0,
+  "explanation": "Each input is ANDed with its select code: $\\overline{A}B\\cdot C$, $A\\overline{B}\\cdot\\overline{C}$ and $AB\\cdot 1$. $\\overline{A}B\\overline{C} + A\\overline{B}C + AB$ swaps $C$ and $\\overline{C}$ between $I_1$ and $I_2$. $A\\overline{B}C + \\overline{A}B\\overline{C} + A\\overline{B}$ takes the select code of $I_3$ as $10$. $\\overline{A}BC + A\\overline{B}\\,\\overline{C}$ omits the term for $I_3 = 1$.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Multiplexer realization",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-121",
+  "question": "The circuit shown drives output F from inputs A and B through three gates. Which single gate is it equivalent to?",
+  "options": [
+   "An XNOR gate",
+   "A NOR gate",
+   "A NAND gate",
+   "An XOR gate"
+  ],
+  "answer": 3,
+  "explanation": "$F = (A + B)\\cdot\\overline{AB}$, which is 1 only when exactly one input is 1. XNOR would give 1 when both inputs are equal; this circuit gives 0 then. NOR gives 1 only when both inputs are 0, where this circuit gives 0. NAND gives 1 for A = B = 0, where this circuit gives 0.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Gate equivalence",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "logic",
+   "inputs": [
+    "A",
+    "B"
+   ],
+   "gates": [
+    {
+     "id": "P",
+     "kind": "or",
+     "column": 0,
+     "row": 0,
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "id": "Q",
+     "kind": "nand",
+     "column": 0,
+     "row": 1.5,
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "id": "R",
+     "kind": "and",
+     "column": 1,
+     "row": 0.75,
+     "in": [
+      "P",
+      "Q"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "from": "R",
+     "label": "F"
+    }
+   ]
+  }
+ },
+ {
+  "id": "esas-122",
+  "question": "Using only NOR gates, the circuit shown is built. What function is $F$?",
+  "options": [
+   "$F = (A + B)\\,\\overline{C}$",
+   "$F = \\overline{A}\\,\\overline{B} + C$",
+   "$F = AB + \\overline{C}$",
+   "$F = (A + B) + C$"
+  ],
+  "answer": 0,
+  "explanation": "The first gate gives $\\overline{A + B}$; the second gives $\\overline{\\overline{A + B} + C} = (A + B)\\overline{C}$. $\\overline{A}\\,\\overline{B} + C$ is the OR of the two signals entering the second NOR, without the final inversion. $AB + \\overline{C}$ treats the NOR gates as NAND gates. $A + B + C$ treats both NOR gates as plain OR gates.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "NOR logic",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "logic",
+   "inputs": [
+    "A",
+    "B",
+    "C"
+   ],
+   "gates": [
+    {
+     "id": "X",
+     "kind": "nor",
+     "column": 0,
+     "row": 0.5,
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "id": "Y",
+     "kind": "nor",
+     "column": 1,
+     "row": 1.25,
+     "in": [
+      "X",
+      "C"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "from": "Y",
+     "label": "F"
+    }
+   ]
+  }
+ },
+ {
+  "id": "esas-123",
+  "question": "A motor starting interlock must light a warning if at least two of three guard sensors A, B and C report an open guard. Using only two-input NAND or larger NAND gates, which arrangement does this?",
+  "options": [
+   "Three 2-input ANDs feeding one 3-input NAND",
+   "Three 2-input NANDs feeding one 3-input AND",
+   "Three 2-input NANDs feeding one 3-input NAND",
+   "One 3-input NAND fed directly by A, B and C"
+  ],
+  "answer": 2,
+  "explanation": "The majority function is $AB + BC + AC$; a two-level AND-OR converts directly to NAND-NAND: $\\overline{\\overline{AB}\\cdot\\overline{BC}\\cdot\\overline{AC}}$. AND gates followed by a NAND give the complement of the majority. ANDing the NAND outputs gives 1 only when no pair is active, the complement. This is 0 only when all three are active and 1 otherwise.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "NAND-NAND realization",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-124",
+  "question": "An SR latch made of two cross-coupled NOR gates receives S = 1 and R = 1, after which both return to 0 at exactly the same time. What can be said about the latch?",
+  "options": [
+   "It returns to the state it had before S and R rose",
+   "Its final state cannot be predicted from the inputs",
+   "It stays with both outputs low until the next pulse",
+   "It settles with Q = 1, since set has the priority"
+  ],
+  "answer": 1,
+  "explanation": "The two outputs race; gate delays and noise decide which wins. Both outputs were forced to 0, so the earlier state is lost. With both inputs 0 the cross-coupled gates cannot both stay low. A plain NOR latch gives neither input priority.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "SR latch",
+  "category": "theory"
+ },
+ {
+  "id": "esas-125",
+  "question": "A program loop is written as: set s to 0; for k from 1 to 5, add $k \\times k$ to s. What value is in s when the loop ends?",
+  "options": [
+   "$30$",
+   "$55$",
+   "$25$",
+   "$225$"
+  ],
+  "answer": 1,
+  "explanation": "Given: loop k = 1 to 5 inclusive, s = s + k*k\nFormula: $s = \\sum_{k=1}^{5} k^2$\nSubstitution: $1 + 4 + 9 + 16 + 25$\nAnswer: $55$\n$30$ stops after k = 4. $25$ keeps only the last term. $225$ squares the sum 15 instead of summing the squares.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Program loops",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-126",
+  "question": "A function is defined as: $f(n) = 1$ if $n \\le 1$; otherwise $f(n) = f(n-1) + 2 f(n-2)$. What is $f(5)$?",
+  "options": [
+   "$21$",
+   "$11$",
+   "$43$",
+   "$8$"
+  ],
+  "answer": 0,
+  "explanation": "Given: f(0) = f(1) = 1, f(n) = f(n-1) + 2f(n-2)\nFormula: evaluate upward from the base cases\nSubstitution: f(2) = 3, f(3) = 5, f(4) = 11, f(5) = 21\nAnswer: $21$\n$11$ stops at f(4). $43$ goes on to f(6). $8$ drops the factor 2 and adds the two earlier values as in a Fibonacci sequence.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Recursion",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-127",
+  "question": "A routine does this: set n to $90$ and c to $0$; while n is greater than $1$, replace n by the integer part of $n/2$ and add $1$ to c. What is c at the end?",
+  "options": [
+   "$7$",
+   "$5$",
+   "$45$",
+   "$6$"
+  ],
+  "answer": 3,
+  "explanation": "Given: n = 90, integer division by 2 until n is not greater than 1\nFormula: count the halvings\nSubstitution: 90, 45, 22, 11, 5, 2, 1\nAnswer: $6$\n$7$ counts the starting value as a halving. $5$ stops when n reaches 2. $45$ takes the number of halvings as half the starting value.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Loop tracing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-128",
+  "question": "A sorted table of 1,000 relay settings is searched for one value. Which method, and about how many comparisons in the worst case, is best?",
+  "options": [
+   "Linear search, about 10 comparisons",
+   "Binary search, about 500 comparisons",
+   "Binary search, about 10 comparisons",
+   "Linear search, about 500 comparisons"
+  ],
+  "answer": 2,
+  "explanation": "Each comparison halves a sorted list, and $2^{10} = 1024 > 1000$. A linear search may need all 1,000 comparisons. Halving 1,000 takes only about 10 steps. That is the average for a linear search, not the best method.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Search complexity",
+  "category": "theory",
+  "math": true
  }
 ]
