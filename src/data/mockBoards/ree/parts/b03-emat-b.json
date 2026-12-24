@@ -1,0 +1,851 @@
+[
+  {
+    "id": "emat-b03-051",
+    "question": "A regression has $\\text{SST} = 500$ and $r = 0.80$. What is the error sum of squares?",
+    "options": [
+      "$400$",
+      "$180$",
+      "$320$",
+      "$100$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r^2 = 0.64$\nFormula: $\\text{SSE} = (1 - r^2)\\,\\text{SST}$\nSubstitution: $0.36(500)$\nAnswer: $180$\n$320$ gives the regression sum of squares. $100$ uses $r$ in place of $r^2$. $400$ multiplies the total by $r$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-052",
+    "question": "Forward elimination without pivoting is applied to $2x + y - z = 8$, $-3x - y + 2z = -11$ and $-2x + y + 2z = -3$. What is the last pivot element $a_{33}$?",
+    "options": [
+      "$3.00$",
+      "$2.00$",
+      "$-1.00$",
+      "$0.500$"
+    ],
+    "answer": 2,
+    "explanation": "Given: multipliers $-1.5$ and $-1$\nFormula: rows 2 and 3 become $(0.5, 0.5, 1)$ and $(2, 1, 5)$; then subtract $4$ times row 2\nSubstitution: $a_{33} = 1 - 4(0.5)$\nAnswer: $-1.00$\n$2.00$ is the original element $a_{33}$. $3.00$ adds instead of subtracting in the last elimination step. $0.500$ is the second pivot.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-053",
+    "question": "A shooting method for $y'' = f(x, y, y')$, linear, finds $y(1) = 2.0$ with $y'(0) = 0$ and $y(1) = 5.0$ with $y'(0) = 2$. What initial slope gives $y(1) = 4.0$?",
+    "options": [
+      "$1.33$",
+      "$0.667$",
+      "$1.00$",
+      "$1.60$"
+    ],
+    "answer": 0,
+    "explanation": "Given: two trials of a linear problem\nFormula: linear interpolation $s = s_1 + (s_2 - s_1)\\dfrac{4 - y_1}{y_2 - y_1}$\nSubstitution: $2(2/3)$\nAnswer: $1.33$\n$1.60$ scales the second trial alone. $1.00$ takes the midpoint of the two trial slopes. $0.667$ measures the fraction from the wrong end.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-054",
+    "question": "A linear system $\\dot{\\mathbf{x}} = A\\mathbf{x}$ has a matrix with trace $-2$ and determinant $5$. What is the behaviour near the origin?",
+    "options": [
+      "A saddle with one escaping branch",
+      "A stable spiral toward the origin",
+      "An unstable spiral away from it",
+      "A stable node with no oscillation"
+    ],
+    "answer": 1,
+    "explanation": "The eigenvalues satisfy $\\lambda^2 + 2\\lambda + 5 = 0$, giving $-1 \\pm j2$: decaying oscillation. A spiral is unstable when the trace is positive. A saddle needs a negative determinant. A node needs real eigenvalues, that is $\\text{tr}^2 \\ge 4\\det$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Stability of linear systems",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b03-055",
+    "question": "Four lamps with independent exponential lives, each of mean $2\\,000\\text{ h}$, are switched on together. What is the expected time to the first failure?",
+    "options": [
+      "$500\\text{ h}$",
+      "$4{,}167\\text{ h}$",
+      "$8{,}000\\text{ h}$",
+      "$2{,}000\\text{ h}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: rate of each lamp $1/2\\,000$, $4$ lamps\nFormula: the minimum is exponential with the sum of the rates\nSubstitution: $2\\,000/4$\nAnswer: $500\\text{ h}$\n$2{,}000\\text{ h}$ takes the mean life of a single lamp. $8{,}000\\text{ h}$ multiplies the mean life by the number of lamps. $4{,}167\\text{ h}$ gives the expected time until the last lamp fails.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-056",
+    "question": "What is the sum of the infinite series $1 + \\dfrac{4}{5} + \\dfrac{7}{5^2} + \\dfrac{10}{5^3} + \\cdots$?",
+    "options": [
+      "$1.250$",
+      "$5.938$",
+      "$2.188$",
+      "$2.000$"
+    ],
+    "answer": 2,
+    "explanation": "Given: numerators rise by $3$, ratio $1/5$\nFormula: $S = \\dfrac{a}{1-r} + \\dfrac{dr}{(1-r)^2}$\nSubstitution: $1.25 + 3(0.2)/0.64$\nAnswer: $2.188$\n$2.000$ adds the common difference as a single geometric series with first term $3/5$. $1.250$ sums the geometric part and ignores the growing numerators. $5.938$ does not multiply the second sum by the ratio $1/5$.",
+    "difficulty": "hard",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra and complex numbers",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-057",
+    "question": "An aircraft heads due east with an airspeed of $240\\text{ km/h}$ while a wind of $60\\text{ km/h}$ blows from the southwest. What is its ground speed?",
+    "options": [
+      "$300\\text{ km/h}$",
+      "$202\\text{ km/h}$",
+      "$247\\text{ km/h}$",
+      "$286\\text{ km/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: wind from the southwest blows toward the northeast, $45^\\circ$ from east\nFormula: $v^2 = 240^2 + 60^2 + 2(240)(60)\\cos 45^\\circ$\nSubstitution: $v = \\sqrt{81\\,565}$\nAnswer: $286\\text{ km/h}$\n$202\\text{ km/h}$ treats the wind as blowing toward the southwest. $247\\text{ km/h}$ treats the wind as crossing at a right angle. $300\\text{ km/h}$ adds the two speeds directly.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-058",
+    "question": "Two fair dice are rolled. Given that their sum is at least $9$, what is the probability that at least one die shows a $6$?",
+    "options": [
+      "$0.636$",
+      "$0.194$",
+      "$0.306$",
+      "$0.700$"
+    ],
+    "answer": 3,
+    "explanation": "Given: sums of $9$ or more: $4 + 3 + 2 + 1 = 10$ outcomes\nFormula: $P(6 \\mid S \\ge 9) = n(6 \\cap S \\ge 9)/n(S \\ge 9)$\nSubstitution: $7/10$\nAnswer: $0.700$\n$0.306$ ignores the condition on the sum. $0.194$ is the joint probability over all $36$ outcomes. $0.636$ divides by the number of outcomes that contain a $6$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Probability and statistics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-059",
+    "question": "Which value of $k$ makes $y = x^{k}$ with $k < 0$ a solution of $x^2y'' + 4xy' + 2y = 0$, choosing the more rapidly decaying one?",
+    "options": [
+      "$-1.00$",
+      "$-4.00$",
+      "$-3.00$",
+      "$-2.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: substitute $y = x^k$\nFormula: $k(k-1) + 4k + 2 = k^2 + 3k + 2 = 0$\nSubstitution: $k = -1$ or $-2$\nAnswer: $-2.00$\n$-1.00$ is the slower decaying root. $-3.00$ gives the sum of the two roots. $-4.00$ reads the coefficient of $xy'$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-060",
+    "question": "For a continuous $f$ with $f(x) \\ge 0$, how does $\\displaystyle\\int_0^{a} f(a - x)\\,dx$ compare with $\\displaystyle\\int_0^{a} f(x)\\,dx$?",
+    "options": [
+      "They differ only in their sign",
+      "Their sum is zero for every $f$",
+      "They are equal for every such $f$",
+      "They are equal only for even $f$"
+    ],
+    "answer": 2,
+    "explanation": "Substituting $u = a - x$ turns the first integral into the second. No symmetry of $f$ is needed for the substitution. The reversal of limits cancels the minus sign from $du = -dx$. Both integrals of a non-negative function are non-negative.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Definite integrals: substitution symmetry",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b03-061",
+    "question": "Cable drum lengths are normal with mean $505\\text{ m}$. What standard deviation is needed so that only $2.5\\%$ of drums are shorter than $500\\text{ m}$? Use $z_{0.025} = 1.960$ and $z_{0.05} = 1.645$.",
+    "options": [
+      "$3.04\\text{ m}$",
+      "$2.55\\text{ m}$",
+      "$9.80\\text{ m}$",
+      "$5.13\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P(X < 500) = 0.025$\nFormula: $(500 - 505)/\\sigma = -1.960$\nSubstitution: $\\sigma = 5/1.960$\nAnswer: $2.55\\text{ m}$\n$3.04\\text{ m}$ uses the $5\\%$ value of $z$. $9.80\\text{ m}$ multiplies the margin by $z$. $5.13\\text{ m}$ divides by the cumulative probability instead of the $z$ value.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-062",
+    "question": "A $100\\text{ cm}$ wire is cut into two pieces. One is bent into a square and the other into a circle. What length should go to the square so that the total area is least?",
+    "options": [
+      "$44.0\\text{ cm}$",
+      "$56.0\\text{ cm}$",
+      "$71.8\\text{ cm}$",
+      "$50.0\\text{ cm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: square gets $s$, circle $100 - s$\nFormula: $A = s^2/16 + (100 - s)^2/(4\\pi)$, $A' = 0$\nSubstitution: $s = 400/(4 + \\pi)$\nAnswer: $56.0\\text{ cm}$\n$44.0\\text{ cm}$ is the length that goes to the circle. $50.0\\text{ cm}$ splits the wire equally. $71.8\\text{ cm}$ takes the circle area as $c^2/(2\\pi)$ instead of $c^2/(4\\pi)$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-063",
+    "question": "The current through a fuse is $i(t) = 20e^{-t/0.5}\\text{ A}$ for $t \\ge 0$. What is the value of $\\int_0^{\\infty} i^2\\,dt$, the melting integral?",
+    "options": [
+      "$200\\text{ A}^2\\cdot\\text{s}$",
+      "$50.0\\text{ A}^2\\cdot\\text{s}$",
+      "$100\\text{ A}^2\\cdot\\text{s}$",
+      "$10.0\\text{ A}^2\\cdot\\text{s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $i^2 = 400e^{-4t}$\nFormula: $\\int_0^\\infty e^{-4t}dt = 1/4$\nSubstitution: $400/4$\nAnswer: $100\\text{ A}^2\\cdot\\text{s}$\n$200\\text{ A}^2\\cdot\\text{s}$ does not double the exponent when squaring. $10.0\\text{ A}^2\\cdot\\text{s}$ integrates the current without squaring it. $50.0\\text{ A}^2\\cdot\\text{s}$ halves the result again.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-064",
+    "question": "For $x\\,y'' - y' = 0$ with $y(1) = 2$ and $y'(1) = 4$, what is $y(3)$?",
+    "options": [
+      "$10.0$",
+      "$20.0$",
+      "$36.0$",
+      "$18.0$"
+    ],
+    "answer": 3,
+    "explanation": "Given: let $p = y'$, so $x p' = p$\nFormula: $p = Cx$ with $C = 4$, $y = 2x^2 + D$\nSubstitution: $D = 0$, $y(3) = 18$\nAnswer: $18.0$\n$10.0$ extends the initial slope in a straight line. $36.0$ takes $y = 4x^2$, using the slope as the coefficient. $20.0$ sets $C_1 = 2$ and keeps the constant at $2$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-065",
+    "question": "A continuous random variable has density $f(x) = kx(2 - x)$ for $0 \\le x \\le 2$. What is the variance of $X$?",
+    "options": [
+      "$0.200$",
+      "$1.00$",
+      "$0.447$",
+      "$1.20$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $k = 3/4$, mean $1$ by symmetry\nFormula: $\\text{Var} = E[X^2] - \\mu^2$, $E[X^2] = \\tfrac34\\int_0^2 x^3(2 - x)\\,dx = 1.2$\nSubstitution: $1.2 - 1$\nAnswer: $0.200$\n$1.20$ reports $E[X^2]$ without subtracting the square of the mean. $1.00$ gives the mean. $0.447$ gives the standard deviation.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-066",
+    "question": "The tangent to the curve $\\sqrt{x} + \\sqrt{y} = 4$ at any point cuts both axes. What is the sum of its two intercepts?",
+    "options": [
+      "$4.00$",
+      "$32.0$",
+      "$8.00$",
+      "$16.0$"
+    ],
+    "answer": 3,
+    "explanation": "Given: slope $y' = -\\sqrt{y/x}$ at $(a, b)$\nFormula: intercepts $a + \\sqrt{ab}$ and $b + \\sqrt{ab}$\nSubstitution: sum $= (\\sqrt{a} + \\sqrt{b})^2 = 16$\nAnswer: $16.0$\n$4.00$ gives the constant on the right side of the equation. $8.00$ takes the intercepts at the midpoint $(4,4)$ and reports only one of them. $32.0$ takes the square of the constant and doubles it.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-067",
+    "question": "What is $\\displaystyle\\int_0^{4} \\dfrac{dx}{1 + \\sqrt{x}}$?",
+    "options": [
+      "$1.80$",
+      "$2.20$",
+      "$6.20$",
+      "$1.10$"
+    ],
+    "answer": 0,
+    "explanation": "Given: let $u = \\sqrt{x}$, $dx = 2u\\,du$, limits $0$ to $2$\nFormula: $\\int_0^2 \\left(2 - \\dfrac{2}{1+u}\\right)du$\nSubstitution: $4 - 2\\ln 3$\nAnswer: $1.80$\n$2.20$ keeps only the logarithm from the substitution. $1.10$ also omits the factor $2u$ from $dx$. $6.20$ adds the logarithm instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-068",
+    "question": "The Richardson-improved derivative combines central differences $D(h) = 4.160$ and $D(h/2) = 4.040$. What is the improved value?",
+    "options": [
+      "$4.100$",
+      "$4.000$",
+      "$3.920$",
+      "$4.200$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D(h) = 4.160$, $D(h/2) = 4.040$\nFormula: $D = [4D(h/2) - D(h)]/3$\nSubstitution: $(16.160 - 4.160)/3$\nAnswer: $4.000$\n$4.200$ interchanges the coarse and fine values. $4.100$ averages the two estimates. $3.920$ applies the first-order rule $2D(h/2) - D(h)$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-069",
+    "question": "Solve $\\sin 2x = \\cos x$ for $0 \\le x < 360^\\circ$. What is the sum of all the solutions, in degrees?",
+    "options": [
+      "$450^\\circ$",
+      "$360^\\circ$",
+      "$540^\\circ$",
+      "$180^\\circ$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\cos x(2\\sin x - 1) = 0$\nFormula: $\\cos x = 0$ or $\\sin x = 1/2$\nSubstitution: $90^\\circ + 270^\\circ + 30^\\circ + 150^\\circ$\nAnswer: $540^\\circ$\n$180^\\circ$ divides by $\\cos x$ and keeps only $\\sin x = 1/2$. $360^\\circ$ keeps only the solutions of $\\cos x = 0$. $450^\\circ$ loses the solution at $90^\\circ$.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-070",
+    "question": "What is the acute angle between the planes $2x - y + 2z = 5$ and $3x + 6y - 2z = 1$?",
+    "options": [
+      "$79.0^\\circ$",
+      "$11.0^\\circ$",
+      "$67.6^\\circ$",
+      "$83.4^\\circ$"
+    ],
+    "answer": 0,
+    "explanation": "Given: normals $(2, -1, 2)$ and $(3, 6, -2)$\nFormula: $\\cos\\theta = |n_1 \\cdot n_2|/(|n_1||n_2|)$\nSubstitution: $|6 - 6 - 4|/(3 \\cdot 7)$\nAnswer: $79.0^\\circ$\n$11.0^\\circ$ takes the inverse sine in place of the inverse cosine. $67.6^\\circ$ takes the $z$ product as $+4$, giving a dot product of $8$. $83.4^\\circ$ uses $\\sqrt{25}$ as the length of the first normal, adding the absolute components.",
+    "difficulty": "hard",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-071",
+    "question": "The side $a$ and side $b$ of a triangle are $5.0$ and $8.0\\text{ m}$, and the included angle grows at $0.10\\text{ rad/s}$. When the angle is $60^\\circ$, how fast is the third side lengthening?",
+    "options": [
+      "$0.990\\text{ m/s}$",
+      "$0.495\\text{ m/s}$",
+      "$0.286\\text{ m/s}$",
+      "$0.0707\\text{ m/s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $c^2 = 25 + 64 - 80\\cos C$, so $c = 7$ at $60^\\circ$\nFormula: $2c\\,\\dot{c} = 80\\sin C\\,\\dot{C}$\nSubstitution: $14\\dot{c} = 80(0.8660)(0.10)$\nAnswer: $0.495\\text{ m/s}$\n$0.286\\text{ m/s}$ differentiates $\\cos C$ as $\\cos C$. $0.990\\text{ m/s}$ keeps the factor $2$ on the right but not on the left. $0.0707\\text{ m/s}$ divides by $c^2$ instead of $c$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-072",
+    "question": "The composite trapezoidal rule with three equal intervals is used for $\\int_0^3 x^2\\,dx$. By how much does it overestimate the integral?",
+    "options": [
+      "$0.500$",
+      "$1.50$",
+      "$0.250$",
+      "$9.50$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h = 1$, $f'' = 2$\nFormula: error $= (b - a)h^2 f''/12$\nSubstitution: $3(1)(2)/12$\nAnswer: $0.500$\n$9.50$ is the trapezoidal estimate itself. $0.250$ uses $24$ in place of $12$ in the error term. $1.50$ omits $f'' = 2$ and divides by $2$ only.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-073",
+    "question": "A $5 \\times 5$ Latin square compares five relay settings while blocking on operator and on day. How many degrees of freedom are left for error?",
+    "options": [
+      "$20$",
+      "$12$",
+      "$24$",
+      "$16$"
+    ],
+    "answer": 1,
+    "explanation": "The total is $24$ and treatments, rows and columns each take $4$, leaving $12$. That leaves out only the treatment and one blocking factor. That subtracts just the treatment degrees of freedom. That is the total degrees of freedom.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Latin square design",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b03-074",
+    "question": "A paraboloidal reflector is formed by revolving $y = x^2/4$, $0 \\le x \\le 2$, about the $y$-axis. What volume of liquid fills it to the rim?",
+    "options": [
+      "$12.6\\text{ units}^3$",
+      "$4.19\\text{ units}^3$",
+      "$6.28\\text{ units}^3$",
+      "$1.26\\text{ units}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: rim at $y = 1$, $x^2 = 4y$\nFormula: $V = \\pi\\int_0^1 x^2\\,dy$\nSubstitution: $\\pi\\int_0^1 4y\\,dy = 2\\pi$\nAnswer: $6.28\\text{ units}^3$\n$12.6\\text{ units}^3$ takes the enclosing cylinder. $4.19\\text{ units}^3$ treats the bowl as a cone. $1.26\\text{ units}^3$ revolves the region about the $x$-axis.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-075",
+    "question": "A function satisfies $f(a) = f(b)$, is continuous on $[a, b]$ and differentiable inside. What does Rolle's theorem guarantee?",
+    "options": [
+      "Some interior point where $f(c) = 0$",
+      "A maximum of $f$ at the midpoint",
+      "Only one interior point where $f'(c) = 0$",
+      "Some interior point where $f'(c) = 0$"
+    ],
+    "answer": 3,
+    "explanation": "Equal end values force the function to turn somewhere inside, or to be constant. The theorem concerns the derivative, not a root of the function. It guarantees at least one point and allows more. The theorem says nothing about where the point lies.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Rolle's theorem",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b03-076",
+    "question": "Ten lamps with exponential lives are tested for $500\\text{ h}$. Three fail, at $100$, $200$ and $400\\text{ h}$, and seven are still working at the end. What is the maximum likelihood estimate of the mean life?",
+    "options": [
+      "$420\\text{ h}$",
+      "$1{,}400\\text{ h}$",
+      "$233\\text{ h}$",
+      "$1{,}667\\text{ h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: total time on test $700 + 7(500) = 4\\,200\\text{ h}$, $r = 3$\nFormula: $\\hat{\\theta} = T/r$\nSubstitution: $4\\,200/3$\nAnswer: $1{,}400\\text{ h}$\n$233\\text{ h}$ averages the three failure times only. $420\\text{ h}$ divides the total time on test by the number of lamps. $1{,}667\\text{ h}$ charges the failed lamps the full $500\\text{ h}$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-077",
+    "question": "The sum of the first $n$ terms of a sequence is $S_n = 3n^2 + 5n$ for every $n \\ge 1$. What is the $20$th term?",
+    "options": [
+      "$1{,}300$",
+      "$122$",
+      "$125$",
+      "$65$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $S_n = 3n^2 + 5n$\nFormula: $a_n = S_n - S_{n-1}$\nSubstitution: $1\\,300 - 1\\,178$\nAnswer: $122$\n$1{,}300$ is the sum of the first $20$ terms. $65$ is the average of the first $20$ terms. $125$ differentiates $S_n$ with respect to $n$ and evaluates $6n + 5$.",
+    "difficulty": "hard",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra and complex numbers",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-078",
+    "question": "What is $\\displaystyle\\iint_R (x^2 + y^2)\\,dA$ if $R$ is the disk $x^2 + y^2 \\le 4$?",
+    "options": [
+      "$25.1$",
+      "$50.3$",
+      "$16.8$",
+      "$12.6$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $x^2 + y^2 = r^2$, $dA = r\\,dr\\,d\\theta$\nFormula: $\\int_0^{2\\pi}\\int_0^2 r^3\\,dr\\,d\\theta$\nSubstitution: $2\\pi(4)$\nAnswer: $25.1$\n$16.8$ leaves out the factor $r$ in the polar area element. $12.6$ uses $\\theta$ from $0$ to $\\pi$ only. $50.3$ multiplies the largest integrand value $4$ by the area.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-079",
+    "question": "The midpoint (second-order Runge-Kutta) method with $h = 0.3$ is applied to $y' = -10y$, $y(0) = 1$. What value does it give after two steps?",
+    "options": [
+      "$6.25$",
+      "$2.50$",
+      "$4.00$",
+      "$0.00248$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $z = hk = -3$\nFormula: growth factor $1 + z + z^2/2$\nSubstitution: $2.5^2$\nAnswer: $6.25$\n$2.50$ is the value after one step. $4.00$ uses Euler steps, each with factor $-2$. $0.00248$ gives the exact solution at $x = 0.6$.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-080",
+    "question": "For $y'' - 2y' + y = 6t\\,e^{t}$ with $y(0) = 0$ and $y'(0) = 0$, what is $y(1)$?",
+    "options": [
+      "$8.15$",
+      "$2.72$",
+      "$1.36$",
+      "$16.3$"
+    ],
+    "answer": 1,
+    "explanation": "Given: let $y = ue^t$\nFormula: the equation reduces to $u'' = 6t$\nSubstitution: $u = t^3$, so $y(1) = e$\nAnswer: $2.72$\n$16.3$ takes $y = 6t^3e^t$, without dividing by the factor from differentiating twice. $8.15$ integrates $6t$ only once, giving $3t^2e^t$. $1.36$ takes $y = \\tfrac12 t^3 e^t$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-081",
+    "question": "Two readings have standard deviations of $3$ and $4$ units and a correlation coefficient of $0.5$. What is the standard deviation of their sum?",
+    "options": [
+      "$5.00$",
+      "$5.57$",
+      "$6.08$",
+      "$7.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\sigma_X = 3$, $\\sigma_Y = 4$, $\\rho = 0.5$\nFormula: $\\sigma^2 = \\sigma_X^2 + \\sigma_Y^2 + 2\\rho\\sigma_X\\sigma_Y$\nSubstitution: $\\sqrt{9 + 16 + 12}$\nAnswer: $6.08$\n$5.00$ treats the readings as uncorrelated. $7.00$ adds the standard deviations, as for a correlation of $1$. $5.57$ omits the factor $2$ on the covariance term.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-082",
+    "question": "Assume each of the $12$ months is equally likely to be a birth month. What is the probability that at least two of four technicians share a birth month?",
+    "options": [
+      "$0.333$",
+      "$0.573$",
+      "$0.500$",
+      "$0.427$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $4$ people, $12$ months\nFormula: $1 - \\dfrac{12 \\cdot 11 \\cdot 10 \\cdot 9}{12^4}$\nSubstitution: $1 - 11\\,880/20\\,736$\nAnswer: $0.427$\n$0.573$ is the probability that all four months differ. $0.500$ multiplies the $6$ possible pairs by $1/12$. $0.333$ divides the number of people by the number of months.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Probability and statistics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-083",
+    "question": "Positive numbers $x$ and $y$ satisfy $x + 2y = 24$. What is the largest possible value of $x y^2$?",
+    "options": [
+      "$512$",
+      "$432$",
+      "$256$",
+      "$384$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $x = 24 - 2y$\nFormula: $f = (24 - 2y)y^2$, $f' = 48y - 6y^2 = 0$\nSubstitution: $y = 8$, $x = 8$\nAnswer: $512$\n$432$ maximizes $xy$, giving $x = 12$ and $y = 6$. $256$ takes $x = 16$, two thirds of the total, for the unsquared factor. $384$ takes $x = 6$, one quarter of the total.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-084",
+    "question": "Eight successive subgroup means fall above the centre line of a control chart, all inside the limits. What should the engineer conclude?",
+    "options": [
+      "A shift in the process mean is likely",
+      "The process is in statistical control",
+      "The within-subgroup spread has grown",
+      "The control limits are set too wide"
+    ],
+    "answer": 0,
+    "explanation": "Run rules treat eight points on one side of the centre line as a signal of an assignable cause. A long run on one side is unlikely by chance even inside the limits. A run of points does not show that the limits are wrong. A change in spread is read from a range or standard deviation chart.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Control chart run rules",
+    "category": "theory"
+  },
+  {
+    "id": "emat-b03-085",
+    "question": "A point $P$ moves on the circle $x^2 + y^2 = 36$, and $M$ is the midpoint of the segment from $P$ to the fixed point $(10, 0)$. The path of $M$ is a circle. What is its radius?",
+    "options": [
+      "$8.00$",
+      "$6.00$",
+      "$3.00$",
+      "$5.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P = (6\\cos t, 6\\sin t)$\nFormula: $M = ((6\\cos t + 10)/2, 6\\sin t/2)$\nSubstitution: $(x - 5)^2 + y^2 = 3^2$\nAnswer: $3.00$\n$6.00$ keeps the radius of the original circle. $5.00$ gives the $x$-coordinate of the centre of the path. $8.00$ averages the radius $6$ with the distance $10$.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-086",
+    "question": "By Gershgorin's theorem, what is the upper bound on the eigenvalues of the symmetric matrix with rows $(4, 1, 1)$, $(1, 3, 0)$ and $(1, 0, 8)$?",
+    "options": [
+      "$8.00$",
+      "$6.00$",
+      "$9.00$",
+      "$15.0$"
+    ],
+    "answer": 2,
+    "explanation": "Given: disks centred at $4$, $3$, $8$ with radii $2$, $1$, $1$\nFormula: bound $= \\max(a_{ii} + R_i)$\nSubstitution: $\\max(6, 4, 9)$\nAnswer: $9.00$\n$8.00$ takes the largest diagonal element. $15.0$ adds the three diagonal elements. $6.00$ uses only the disk of the first row.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-087",
+    "question": "A function $f$ is increasing and concave upward, with a differentiable inverse $g$. How does the graph of $g$ behave?",
+    "options": [
+      "Decreasing and concave upward",
+      "Decreasing and concave downward",
+      "Increasing and concave upward",
+      "Increasing and concave downward"
+    ],
+    "answer": 3,
+    "explanation": "Since $g' = 1/f'$ is positive and falls as $f'$ rises, $g$ rises while bending downward. Reflection in $y = x$ reverses the bending of an increasing curve. The inverse of an increasing function is also increasing. A negative slope would need $f$ to be decreasing.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Derivatives of inverse functions",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b03-088",
+    "question": "Six specimens of one epoxy average $52\\text{ kV}$ with $s = 3\\text{ kV}$; eight of another average $48\\text{ kV}$ with $s = 4\\text{ kV}$. Assuming equal population variances, what is the $t$ statistic for the difference?",
+    "options": [
+      "$3.79$",
+      "$1.11$",
+      "$2.14$",
+      "$2.05$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n_1 = 6$, $n_2 = 8$, difference $4$\nFormula: $s_p^2 = \\dfrac{5(9) + 7(16)}{12}$, $t = \\dfrac{\\Delta}{s_p\\sqrt{1/6 + 1/8}}$\nSubstitution: $4/(3.617\\sqrt{0.2917})$\nAnswer: $2.05$\n$2.14$ keeps the variances separate although they are assumed equal. $1.11$ omits the factor $1/n_1 + 1/n_2$. $3.79$ does not take the square root of $1/n_1 + 1/n_2$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-089",
+    "question": "A fair die is rolled repeatedly. What is the expected number of rolls needed until both a $5$ and a $6$ have appeared, in either order?",
+    "options": [
+      "$3.00$",
+      "$12.0$",
+      "$6.00$",
+      "$9.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: chance of a $5$ or $6$ is $1/3$, then of the other face $1/6$\nFormula: expected waits add: $1/(1/3) + 1/(1/6)$\nSubstitution: $3 + 6$\nAnswer: $9.00$\n$12.0$ adds the two separate waiting times of $6$ rolls. $6.00$ uses the waiting time for one particular face. $3.00$ uses only the wait for the first of the two faces.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Probability and statistics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-090",
+    "question": "A temperature sensor obeys $5\\,\\dfrac{dy}{dt} + y = 2t$ with $y(0) = 0$, where $t$ is in seconds and $y$ in degrees. What does it read at $t = 5\\text{ s}$?",
+    "options": [
+      "$13.7^\\circ$",
+      "$10.0^\\circ$",
+      "$3.68^\\circ$",
+      "$6.32^\\circ$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\tau = 5$, ramp slope $2$\nFormula: $y = 2(t - \\tau + \\tau e^{-t/\\tau})$\nSubstitution: $2(5 - 5 + 5e^{-1})$\nAnswer: $3.68^\\circ$\n$10.0^\\circ$ assumes the sensor follows the input with no lag. $6.32^\\circ$ applies the step response to the input value at $5\\text{ s}$. $13.7^\\circ$ adds the lag term in place of subtracting the time constant.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-091",
+    "question": "One solution of $x^2y'' - xy' + y = 0$ is $y_1 = x$ for $x > 0$. Which is a second, linearly independent solution?",
+    "options": [
+      "$x^2$",
+      "$1/x$",
+      "$\\ln x$",
+      "$x\\ln x$"
+    ],
+    "answer": 3,
+    "explanation": "The indicial equation $(m-1)^2 = 0$ has a repeated root, so the second solution carries $\\ln x$. Substituting $x^2$ leaves $x^2$, not zero. Substituting $1/x$ leaves $4/x$, not zero. Substituting $\\ln x$ leaves $\\ln x - 2$, not zero.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Reduction of order",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b03-092",
+    "question": "Linear interpolation is used for $f(x) = e^x$ between $x = 0$ and $x = 0.2$. What upper bound does the standard error formula give for $|f - p|$ on that interval?",
+    "options": [
+      "$0.00611$",
+      "$0.00407$",
+      "$0.00500$",
+      "$0.0244$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h = 0.2$, $\\max|f''| = e^{0.2}$\nFormula: $|f - p| \\le \\dfrac{h^2}{8}\\max|f''|$\nSubstitution: $(0.04/8)(1.2214)$\nAnswer: $0.00611$\n$0.00500$ evaluates $f''$ at the left end instead of where it is largest. $0.0244$ uses $h^2/2$ in the bound. $0.00407$ uses the trapezoidal rule factor $1/12$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-093",
+    "question": "What is the value of $\\displaystyle\\int_0^{\\infty} x^3 e^{-2x}\\,dx$?",
+    "options": [
+      "$6.00$",
+      "$0.375$",
+      "$0.125$",
+      "$0.750$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 3$, $a = 2$\nFormula: $\\int_0^\\infty x^n e^{-ax}dx = n!/a^{n+1}$\nSubstitution: $6/16$\nAnswer: $0.375$\n$6.00$ does not divide by the power of $2$ from the substitution. $0.750$ divides by $2^3$ instead of $2^4$. $0.125$ uses $2!$ in place of $3!$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-094",
+    "question": "What is $\\lim_{x \\to 0} \\dfrac{1}{x^3}\\displaystyle\\int_0^x \\sin(t^2)\\,dt$?",
+    "options": [
+      "$1.00$",
+      "$0.500$",
+      "$0.333$",
+      "$0.167$"
+    ],
+    "answer": 2,
+    "explanation": "Given: form $0/0$\nFormula: L'Hôpital and the fundamental theorem: $\\dfrac{\\sin x^2}{3x^2}$\nSubstitution: $\\sin x^2/x^2 \\to 1$\nAnswer: $0.333$\n$1.00$ differentiates only the numerator, comparing $\\sin x^2$ with $x^2$. $0.500$ divides by the second derivative factor $2$ in place of $3$. $0.167$ also applies the $1/3!$ of the sine series.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-095",
+    "question": "The life of a fan bearing follows a Weibull law with shape $2$ and scale $2\\,000\\text{ h}$. Using $\\Gamma(1.5) = 0.8862$, what is its mean life?",
+    "options": [
+      "$2{,}000\\text{ h}$",
+      "$1{,}665\\text{ h}$",
+      "$3{,}545\\text{ h}$",
+      "$1{,}772\\text{ h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\eta = 2\\,000$, $\\beta = 2$\nFormula: mean $= \\eta\\,\\Gamma(1 + 1/\\beta)$\nSubstitution: $2\\,000(0.8862)$\nAnswer: $1{,}772\\text{ h}$\n$2{,}000\\text{ h}$ takes the scale parameter as the mean, true only for shape $1$. $1{,}665\\text{ h}$ gives the median life. $3{,}545\\text{ h}$ multiplies by the shape parameter.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-096",
+    "question": "Successive iterates of a linearly converging sequence are $3.0$, $2.5$ and $2.3$. What value does Aitken's $\\Delta^2$ process give?",
+    "options": [
+      "$3.83$",
+      "$2.17$",
+      "$1.33$",
+      "$2.30$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\Delta x_0 = -0.5$, $\\Delta^2 x_0 = 0.3$\nFormula: $\\hat{x} = x_0 - (\\Delta x_0)^2/\\Delta^2 x_0$\nSubstitution: $3.0 - 0.25/0.3$\nAnswer: $2.17$\n$2.30$ keeps the last iterate without accelerating. $3.83$ adds the correction instead of subtracting it. $1.33$ does not square the first difference.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-097",
+    "question": "What is the inverse Laplace transform of $\\dfrac{1}{s(s^2 + 4)}$, evaluated at $t = 1$ with angles in radians?",
+    "options": [
+      "$0.708$",
+      "$0.455$",
+      "$0.354$",
+      "$1.42$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\mathcal{L}^{-1}\\{1/(s^2+4)\\} = \\tfrac12\\sin 2t$\nFormula: division by $s$ integrates from $0$ to $t$\nSubstitution: $(1 - \\cos 2)/4$\nAnswer: $0.354$\n$0.455$ ignores the factor $1/s$, which calls for an integration. $0.708$ divides by $2$ only, using the factor for the sine but not that of its integral. $1.42$ leaves out the division by $4$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-098",
+    "question": "The region under $y = \\sqrt{x}$ from $x = 0$ to $x = 4$ and above the $x$-axis is revolved about the line $y = -1$. What is the volume of the solid?",
+    "options": [
+      "$58.6\\text{ units}^3$",
+      "$25.1\\text{ units}^3$",
+      "$4.19\\text{ units}^3$",
+      "$71.2\\text{ units}^3$"
+    ],
+    "answer": 0,
+    "explanation": "Given: outer radius $\\sqrt{x} + 1$, inner radius $1$\nFormula: $V = \\pi\\int_0^4 [(\\sqrt{x} + 1)^2 - 1]\\,dx$\nSubstitution: $\\pi(8 + 32/3)$\nAnswer: $58.6\\text{ units}^3$\n$25.1\\text{ units}^3$ revolves about the $x$-axis. $71.2\\text{ units}^3$ does not subtract the inner cylinder of radius $1$. $4.19\\text{ units}^3$ takes the outer radius as $\\sqrt{x} - 1$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-099",
+    "question": "The segment of the line $y = \\tfrac34 x$ from $x = 0$ to $x = 4$ is revolved about the $x$-axis. What is the area of the surface generated?",
+    "options": [
+      "$94.2\\text{ units}^2$",
+      "$47.1\\text{ units}^2$",
+      "$37.7\\text{ units}^2$",
+      "$28.3\\text{ units}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y' = 3/4$, $ds = \\tfrac54 dx$\nFormula: $S = \\int_0^4 2\\pi y\\,ds$\nSubstitution: $2\\pi(6)(5/4)$\nAnswer: $47.1\\text{ units}^2$\n$37.7\\text{ units}^2$ uses $dx$ in place of the arc length element. $28.3\\text{ units}^2$ gives the area of the circular base. $94.2\\text{ units}^2$ leaves out the factor $1/2$ from integrating $x$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b03-100",
+    "question": "If $\\cos\\theta = \\tfrac13$, what is the value of $\\cos 3\\theta$?",
+    "options": [
+      "$1.00$",
+      "$-0.778$",
+      "$-0.852$",
+      "$0.852$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\cos\\theta = 1/3$\nFormula: $\\cos 3\\theta = 4\\cos^3\\theta - 3\\cos\\theta$\nSubstitution: $4/27 - 1$\nAnswer: $-0.852$\n$0.852$ reverses the two terms of the triple-angle identity. $-0.778$ is the value of $\\cos 2\\theta$. $1.00$ multiplies the cosine by $3$.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry",
+    "category": "problem",
+    "math": true
+  }
+]
