@@ -294,10 +294,10 @@
    "1.60",
    "0.38",
    "0.63",
-   "0.77"
+   "0.60"
   ],
   "answer": 2,
-  "explanation": "Given: connected load = 48 kVA; maximum demand = 30 kVA\nFormula: demand factor = maximum demand / total connected load\nSubstitution: 30 / 48 = 0.625\nAnswer: 0.63\n1.60 inverts the ratio. 0.38 is the unused part of the load, 18/48, not the demand. 0.77 divides 48 by the sum 48 + 30/2 as if only part of the demand counted.",
+  "explanation": "Given: connected load = 48 kVA; maximum demand = 30 kVA\nFormula: demand factor = maximum demand / total connected load\nSubstitution: 30 / 48 = 0.625\nAnswer: 0.63\n1.60 inverts the ratio. 0.38 is the unused part of the load, 18/48, not the demand. 0.60 divides the unused 18 kVA by the 30 kVA demand.",
   "difficulty": "medium",
   "topic": "Installation requirements and definitions",
   "reference": "PEC-013 (PEC)",
@@ -369,18 +369,18 @@
  },
  {
   "id": "mpec-024",
-  "question": "A punch press motor runs all shift without stopping, but it works hard only during each stroke and turns freely with no load between strokes. How is this duty best classed?",
+  "question": "A room has a ceiling box with a lampholder wired to it, a wall box with a plug-in device, a box holding only the light switch, and a junction box used only for splices. How many of these four are outlets?",
   "options": [
-   "Continuous, since the motor shaft never stops turning",
-   "Varying, since the current changes during each stroke",
-   "Intermittent, since load and no-load intervals alternate",
-   "Continuous, since the shift itself lasts eight hours"
+   "One outlet",
+   "Three outlets",
+   "Two outlets",
+   "Four outlets"
   ],
   "answer": 2,
-  "explanation": "Intermittent duty includes alternate intervals of load and no load, even if the motor keeps turning.\nContinuous duty needs a substantially constant load, which this is not, whatever the shift length. Varying duty is for loads and time intervals that both change widely, not a steady load and no-load cycle.",
+  "explanation": "An outlet is a point on the wiring system where current is taken to supply utilization equipment. The lampholder box and the plug-in device box are such points, so there are two.\nOne outlet counts only the plug-in point and misses the lamp. Three adds the switch box, which only controls the current. Four counts every box, including the splice box where nothing is supplied.",
   "difficulty": "hard",
   "topic": "Installation requirements and definitions",
-  "reference": "PEC-016 (PEC)",
+  "reference": "PEC-017 (PEC Part 1: 2017)",
   "category": "theory"
  },
  {
@@ -473,7 +473,7 @@
    "460 V"
   ],
   "answer": 0,
-  "explanation": "Given: 115 V to neutral; 230 V between ungrounded conductors\nFormula: voltage of a circuit = greatest rms difference of potential between any two of its conductors\nSubstitution: greatest of 115, 115 and 230\nAnswer: 230 V\n115 V takes only the line-to-neutral reading. 345 V adds one line-to-neutral reading to the line-to-line reading. 460 V adds the two line-to-line halves twice.",
+  "explanation": "Given: 115 V to neutral; 230 V between ungrounded conductors\nFormula: voltage of a circuit = greatest rms difference of potential between any two of its conductors\nSubstitution: greatest of 115, 115 and 230\nAnswer: 230 V\n115 V takes only the line-to-neutral reading. 345 V adds one line-to-neutral reading to the line-to-line reading. 460 V doubles the line-to-line reading, as if each ungrounded conductor carried 230 V to neutral.",
   "difficulty": "medium",
   "topic": "Installation requirements and definitions",
   "reference": "PEC-022 (PEC)",
@@ -577,50 +577,50 @@
  },
  {
   "id": "mpec-037",
-  "question": "A foreman wants the panel schedule checked. A 30 A breaker feeds one water-heater outlet, and a 100 A breaker feeds a subpanel with its own breakers. Which run is a branch circuit?",
+  "question": "A helper is asked to bring a receptacle for a kitchen counter. In code terms, which item is it?",
   "options": [
-   "The run from the 100 A breaker to the subpanel",
-   "The run from the 30 A breaker to the heater outlet",
-   "Both runs, since each begins at a main panel",
-   "Neither run, since neither one begins at the meter"
+   "The attachment plug on the toaster cord that pushes into the wall",
+   "The contact device at the outlet that takes the toaster's plug",
+   "The metal box in the wall that holds the device and its splices",
+   "The breaker in the panel that protects the kitchen counter run"
   ],
   "answer": 1,
-  "explanation": "A branch circuit runs from the final overcurrent device to the outlet. The 30 A breaker is the last device before the heater outlet.\nThe 100 A run ends at further breakers, so it is a feeder. Beginning at the panel does not decide the class, and branch circuits do not start at the meter.",
+  "explanation": "A receptacle is a contact device at an outlet for the connection of an attachment plug.\nThe plug is the part that connects into it, the box only encloses the device and splices, and the breaker is an overcurrent device.",
   "difficulty": "medium",
   "topic": "Installation requirements and definitions",
-  "reference": "PEC-009 (PEC Part 1: 2017)",
+  "reference": "PEC-019 (PEC)",
   "category": "theory"
  },
  {
   "id": "mpec-038",
-  "question": "A parking area light circuit is switched on at 6 p.m. and off at 10 p.m. every night at full current. A shop tool circuit on the same panel runs full load 10 minutes at a time, all day. Which is continuous?",
+  "question": "A shop has 40 kVA of connected load and a maximum demand of 26 kVA. Its signboard lamps draw full current from 6 p.m. to midnight, and its compressor runs 15 minutes at a time. Which pair of statements is right?",
   "options": [
-   "Only the tool, since it is used many more times during a day",
-   "Only the lights, since their full current lasts 3 hours or more",
-   "Both circuits, since each is used on every working day",
-   "Neither circuit, since neither one stays on around the clock"
+   "Demand factor 1.54, and the lamps are a continuous load",
+   "Demand factor 0.65, and the lamps are a continuous load",
+   "Demand factor 0.65, and the compressor is a continuous load",
+   "Demand factor 1.54, and the compressor is a continuous load"
   ],
   "answer": 1,
-  "explanation": "A continuous load is one whose maximum current is expected to last 3 hours or more. The lights hold full current for 4 hours.\nRepeated short runs do not add up to one continuous run, daily use is not the test, and a load need not run around the clock to be continuous.",
+  "explanation": "Demand factor = maximum demand / total connected load = 26 / 40 = 0.65. A continuous load is one whose maximum current is expected to last 3 hours or more, and the lamps run for 6 hours.\n1.54 inverts the ratio. The compressor runs far less than 3 hours at a time, so starting often does not make it continuous.",
   "difficulty": "hard",
   "topic": "Installation requirements and definitions",
-  "reference": "PEC-007 (PEC)",
+  "reference": "PEC-013 (PEC); PEC-007 (PEC)",
   "category": "theory"
  },
  {
   "id": "mpec-039",
-  "question": "Which statement about a code-compliant installation is correct?",
+  "question": "A contractor is offered four jobs. Which one falls outside what the installation rules of the code cover?",
   "options": [
-   "It is certain to be convenient to use, though it may still be unsafe",
-   "It is certain to be efficient, since waste is treated as a hazard",
-   "It may still be inconvenient to use or short of capacity for later loads",
-   "It is certain to serve future loads, since spare circuits are required"
+   "Lighting the waiting hall of a train station",
+   "Power outlets in an aircraft repair hangar",
+   "Wiring inside a railway passenger coach",
+   "Wiring a workshop beside a railway depot"
   ],
   "answer": 2,
-  "explanation": "The code aims at freedom from hazard, not at efficiency, convenience, good service or future expansion.\nThe others claim promises the code does not make, and the first of them also reverses the safety aim.",
+  "explanation": "The installation rules do not cover aircraft or railway rolling stock, and a passenger coach is rolling stock.\nA station hall, a hangar and a depot workshop are buildings. Being near or serving trains or aircraft does not take their wiring out of the code.",
   "difficulty": "medium",
   "topic": "Installation requirements and definitions",
-  "reference": "PEC-002 (PEC Part 1: 2017)",
+  "reference": "PEC-005 (PEC)",
   "category": "theory"
  },
  {
@@ -657,15 +657,15 @@
  },
  {
   "id": "mpec-042",
-  "question": "A feeder to a commercial panel carries 40 A of noncontinuous load and 80 A of continuous load. Before any other correction, what minimum ampacity must the feeder conductors have?",
+  "question": "A feeder to a commercial panel carries 40 A of noncontinuous load and 88 A of continuous load. What is the smallest rating its overcurrent device may have under the code rule?",
   "options": [
-   "140 A",
-   "120 A",
-   "130 A",
-   "150 A"
+   "150 A",
+   "125 A",
+   "135 A",
+   "175 A"
   ],
   "answer": 0,
-  "explanation": "Given: noncontinuous = 40 A; continuous = 80 A\nFormula: ampacity not less than noncontinuous + 1.25 x continuous\nSubstitution: 40 + 1.25(80)\nAnswer: 140 A\n120 A simply adds the two loads. 130 A puts the 125% on the noncontinuous load instead. 150 A puts 125% on both loads.",
+  "explanation": "Given: noncontinuous = 40 A; continuous = 88 A\nFormula: feeder device rating not less than noncontinuous + 1.25 x continuous\nSubstitution: 40 + 1.25(88)\nAnswer: 150 A\n125 A falls short of even the simple sum of 128 A. 135 A adds 128 A without the 125% and rounds to a breaker size. 175 A applies 125% to both loads, 160 A, and takes the next rating.",
   "difficulty": "medium",
   "topic": "Wiring and protection",
   "reference": "PEC-032 (PEC)",
@@ -721,7 +721,7 @@
  },
  {
   "id": "mpec-046",
-  "question": "A commercial building has 90 duplex receptacles, each on its own yoke and counted at 180 VA. For non-dwelling receptacle loads, the first 10 kVA is taken at 100% and the rest at 50%. What is the demand load?",
+  "question": "A commercial building has 90 duplex receptacles, each on its own yoke, with each yoke counted as 180 VA. For non-dwelling receptacle loads, the first 10 kVA is taken at 100% and the rest at 50%. What is the demand load?",
   "options": [
    "8,100 VA",
    "13,100 VA",
@@ -769,7 +769,7 @@
  },
  {
   "id": "mpec-049",
-  "question": "A calculation shows that a feeder breaker must be rated at least 137 A. Breakers on the market include 125, 140, 150 and 175 A frames, but only standard code ratings are to be used. Which is the smallest suitable rating?",
+  "question": "A calculation shows that a feeder breaker must be rated at least 137 A. The supplier lists 125, 140, 150 and 175 A breakers, but only standard code ratings are to be used. Which is the smallest suitable rating?",
   "options": [
    "125 A",
    "140 A",
@@ -921,7 +921,7 @@
    "75 A"
   ],
   "answer": 1,
-  "explanation": "A one-family dwelling with six or more 2-wire branch circuits needs a service disconnect rated at least 100 A, and nine circuits fall in that group.\n30 A is the figure for two branch circuits, 60 A is the minimum for a large computed load in the general rule, and 75 A has no basis in this rule.",
+  "explanation": "A one-family dwelling with six or more 2-wire branch circuits needs a service disconnect rated at least 100 A, and nine circuits fall in that group.\n30 A is the figure for two branch circuits, 60 A is the figure for a computed load of 10 kVA or more, and 75 A has no basis in this rule.",
   "difficulty": "medium",
   "topic": "Wiring and protection",
   "reference": "PEC-061 (PEC Part 1: 2017)",
@@ -1347,13 +1347,13 @@
   "id": "mpec-085",
   "question": "A square wireway 100 mm by 100 mm inside will carry conductors of 33 mm² total area each, including insulation. Conductors may fill no more than 20% of the cross-section. What is the most conductors it can hold?",
   "options": [
-   "75",
+   "61",
    "227",
    "60",
    "303"
   ],
   "answer": 2,
-  "explanation": "Given: wireway 100 mm x 100 mm; 33 mm² per conductor; 20% fill\nFormula: number = 0.20 x area / conductor area, rounded down\nSubstitution: 0.20 x 10,000 = 2,000 mm²; 2,000 / 33 = 60.6\nAnswer: 60\n75 uses 25% fill. 227 uses the 75% figure that applies to splices and taps. 303 fills the whole cross-section.",
+  "explanation": "Given: wireway 100 mm x 100 mm; 33 mm² per conductor; 20% fill\nFormula: number = 0.20 x area / conductor area, rounded down\nSubstitution: 0.20 x 10,000 = 2,000 mm²; 2,000 / 33 = 60.6\nAnswer: 60\n61 rounds 60.6 up, which overfills the wireway. 227 uses the 75% figure that applies to splices and taps. 303 fills the whole cross-section.",
   "difficulty": "hard",
   "topic": "Wiring methods and materials",
   "reference": "PEC-104 (PEC)",
@@ -1365,11 +1365,11 @@
   "options": [
    "3,000 mm²",
    "11,250 mm²",
-   "9,000 mm²",
+   "12,000 mm²",
    "15,000 mm²"
   ],
   "answer": 1,
-  "explanation": "Given: gutter area 15,000 mm²; splices and taps may fill no more than 75%\nFormula: maximum area = 0.75 x gutter area\nSubstitution: 0.75 x 15,000\nAnswer: 11,250 mm²\n3,000 mm² uses the 20% limit for conductors in a wireway. 9,000 mm² uses 60%. 15,000 mm² fills the gutter completely.",
+  "explanation": "Given: gutter area 15,000 mm²; splices and taps may fill no more than 75%\nFormula: maximum area = 0.75 x gutter area\nSubstitution: 0.75 x 15,000\nAnswer: 11,250 mm²\n3,000 mm² uses the 20% limit for conductors in a wireway. 12,000 mm² uses the 80% figure for panelboard loading. 15,000 mm² fills the gutter completely.",
   "difficulty": "hard",
   "topic": "Wiring methods and materials",
   "reference": "PEC-105 (PEC)",
@@ -1509,11 +1509,11 @@
   "options": [
    "60 A",
    "30 A",
-   "40 A",
-   "100 A"
+   "33.6 A",
+   "75 A"
   ],
   "answer": 0,
-  "explanation": "Given: full-load current 24 A; inverse-time breaker\nFormula: maximum rating = 250% of full-load current\nSubstitution: 2.50 x 24\nAnswer: 60 A\n30 A uses the 125% conductor figure. 40 A uses about 170%, which is below the permitted maximum. 100 A is above the limit, at more than 400%.",
+  "explanation": "Given: full-load current 24 A; inverse-time breaker\nFormula: maximum rating = 250% of full-load current\nSubstitution: 2.50 x 24\nAnswer: 60 A\n30 A uses the 125% conductor figure. 33.6 A uses the 140% figure for a motor-compressor overload relay. 75 A applies 125% first and then 250%.",
   "difficulty": "hard",
   "topic": "Equipment for general use",
   "reference": "PEC-120 (PEC)",

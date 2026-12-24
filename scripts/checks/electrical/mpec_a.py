@@ -20,7 +20,8 @@ def mpec_041():
 
 
 def mpec_042():
-    return 40 + 1.25 * 80
+    need = 40 + 1.25 * 88
+    return min(r for r in (125, 135, 150, 175) if r >= need)
 
 
 def mpec_043():
