@@ -251,8 +251,9 @@ def eeps_b02_039():
 
 
 def eeps_b02_040():
-    phase=21.2*0.85*0.95*1.0*log(3.0*100/1.0)
-    return abs(polar(phase,0)-polar(phase,-120))
+    Vm = 69*sqrt(2/3)
+    t = 1e6/(2*10e3)
+    return 2*Vm/t
 
 
 def eeps_b02_041():

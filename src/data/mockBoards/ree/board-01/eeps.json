@@ -1,0 +1,3778 @@
+[
+ {
+  "id": "eeps-b01-001",
+  "question": "Two wound-rotor induction motors with $6$ and $4$ poles share one shaft. The first is fed from a $60\\text{ Hz}$ supply and its rotor feeds the stator of the second in cumulative cascade. Neglecting slip in the second machine, at about what speed does the set run?",
+  "options": [
+   "$1\\,800\\text{ rpm}$",
+   "$1\\,200\\text{ rpm}$",
+   "$720\\text{ rpm}$",
+   "$3\\,600\\text{ rpm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P_1 = 6$, $P_2 = 4$, $f = 60$ Hz\nFormula: cumulative cascade: $N = 120f/(P_1 + P_2)$\nSubstitution: $120(60)/10$\nAnswer: $720\\text{ rpm}$.\n$1\\,200\\text{ rpm}$ ignores the second machine and gives the first motor's synchronous speed. $3\\,600\\text{ rpm}$ uses the pole difference, which applies to differential cascade. $1\\,800\\text{ rpm}$ takes the second machine as fed directly from the supply.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Speed control: cascade connection",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-002",
+  "question": "Bus 1 connects to bus 2 by a line of series impedance $0.10 + j0.50$ pu with total charging susceptance $0.30$ pu, and to bus 3 by a line of $j0.80$ pu with total charging susceptance $0.50$ pu. What is the diagonal element $Y_{11}$?",
+  "options": [
+   "$0.38 - j2.77\\text{ pu}$",
+   "$0.38 - j2.37\\text{ pu}$",
+   "$0.38 - j3.17\\text{ pu}$",
+   "$0.38 - j3.57\\text{ pu}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $y_{12} = 1/(0.10 + j0.50)$, $y_{13} = 1/j0.80$, half charging $j0.15 + j0.25$\nFormula: $Y_{11} = y_{12} + y_{13} + j(B_{12} + B_{13})/2$\nSubstitution: $(0.385 - j1.923) - j1.25 + j0.40$\nAnswer: $0.38 - j2.77\\text{ pu}$.\n$0.38 - j2.37\\text{ pu}$ adds the whole charging susceptance of each line at bus 1. $0.38 - j3.17\\text{ pu}$ leaves out the line charging. $0.38 - j3.57\\text{ pu}$ gives the capacitive charging a negative susceptance.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Bus admittance matrix with line charging",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 1,
+     "label": "2"
+    },
+    {
+     "id": "3",
+     "x": 4,
+     "y": -1,
+     "label": "3"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "0.10 + j0.50"
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "kind": "line",
+     "label": "j0.80"
+    }
+   ],
+   "devices": []
+  }
+ },
+ {
+  "id": "eeps-b01-003",
+  "question": "A lossless line of reactance $0.50$ pu must deliver a load of $1.0 + j0.60$ pu with both end voltages held at $1.0$ pu. What reactive power must a compensator at the receiving end supply?",
+  "options": [
+   "$0.332\\text{ pu}$",
+   "$0.868\\text{ pu}$",
+   "$0.600\\text{ pu}$",
+   "$0.268\\text{ pu}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $X = 0.50$, $V_s = V_r = 1.0$, $P + jQ = 1.0 + j0.60$\nFormula: $P = \\dfrac{V_sV_r}{X}\\sin\\delta$, $Q_r = \\dfrac{V_sV_r}{X}\\cos\\delta - \\dfrac{V_r^2}{X}$\nSubstitution: $\\delta = 30^\\circ$, $Q_r = -0.268$ pu; $Q_c = 0.60 - Q_r$\nAnswer: $0.868\\text{ pu}$.\n$0.600\\text{ pu}$ supplies the load's reactive power only, as if the line needed none. $0.268\\text{ pu}$ supplies only what the line demands and forgets the load. $0.332\\text{ pu}$ takes the line as delivering reactive power when it is in fact drawing it.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Power transfer and reactive compensation",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1.0 pu"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "1.0 pu"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "j0.50"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right"
+    },
+    {
+     "bus": "2",
+     "kind": "capacitor",
+     "side": "down",
+     "label": "Qc = ?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-004",
+  "question": "In the circuit shown, the dependent current source delivers $0.2V_1$ amperes upward, where $V_1$ is the voltage across the $4\\,\\Omega$ resistor, positive at its left end. What is the voltage across the $10\\,\\Omega$ resistor?",
+  "options": [
+   "$16.4\\text{ V}$",
+   "$14.3\\text{ V}$",
+   "$6.67\\text{ V}$",
+   "$33.3\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $20$ V, $4\\,\\Omega$, $10\\,\\Omega$, source $0.2V_1$ with $V_1 = 20 - V_x$\nFormula: KCL at the node: $\\dfrac{20 - V_x}{4} + 0.2(20 - V_x) = \\dfrac{V_x}{10}$\nSubstitution: $5 - 0.25V_x + 4 - 0.2V_x = 0.1V_x$, so $0.55V_x = 9$\nAnswer: $16.4\\text{ V}$.\n$14.3\\text{ V}$ leaves out the dependent source and takes a plain voltage divider. $6.67\\text{ V}$ reverses the dependent source so that it draws current out of the node. $33.3\\text{ V}$ writes the controlling voltage as $V_x$ instead of $20 - V_x$.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "Nodal analysis with a dependent source",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "20 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ]
+    },
+    {
+     "kind": "dependent-current",
+     "from": [
+      7,
+      0
+     ],
+     "to": [
+      7,
+      3
+     ],
+     "label": "0.2V1"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      4,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      2,
+      4
+     ],
+     "text": "+ V1 −"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-005",
+  "question": "A pumped-storage plant raises water using $400\\text{ MWh}$ from the grid overnight. Its pumping efficiency is $86\\%$ and its generating efficiency is $89\\%$. The off-peak energy costs ₱2.50 per kWh. What is the energy cost of each kWh it sends back at the peak?",
+  "options": [
+   "₱2.81",
+   "₱2.42",
+   "₱3.27",
+   "₱1.91"
+  ],
+  "answer": 2,
+  "explanation": "Given: $400$ MWh in, $\\eta_p = 0.86$, $\\eta_g = 0.89$, ₱2.50/kWh\nFormula: cost $=$ price$/(\\eta_p\\eta_g)$\nSubstitution: $2.50/0.7654$\nAnswer: ₱3.27.\n₱1.91 multiplies the price by the round-trip efficiency. ₱2.81 counts only the generating loss. ₱2.42 divides one efficiency by the other instead of multiplying them.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Pumped storage round-trip efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-006",
+  "question": "A common-emitter stage is biased at an emitter current of $1.3\\text{ mA}$. It has $R_C = 3.3\\text{ k}\\Omega$, no external load, and an unbypassed emitter resistor of $270\\,\\Omega$. Take $r_e = 25\\text{ mV}/I_E$, $\\beta$ large and $r_o$ infinite. What is the magnitude of the voltage gain?",
+  "options": [
+   "$12.2$",
+   "$172$",
+   "$184$",
+   "$11.4$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $I_E = 1.3$ mA, $R_C = 3300\\,\\Omega$, $R_E = 270\\,\\Omega$\nFormula: $|A_v| = R_C/(r_e + R_E)$\nSubstitution: $r_e = 19.2\\,\\Omega$; $3300/(19.2 + 270)$\nAnswer: $11.4$.\n$172$ treats the emitter resistor as bypassed. $12.2$ neglects the internal resistance $r_e$. $184$ combines $r_e$ and the emitter resistor in parallel instead of in series.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "BJT small-signal gain with emitter degeneration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-007",
+  "question": "A long straight wire carries $50\\text{ A}$. A rectangular loop carrying $8\\text{ A}$ lies in the same plane, with its two $60\\text{ cm}$ sides parallel to the wire at $2\\text{ cm}$ and $7\\text{ cm}$ from it. What is the magnitude of the net force on the loop? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$960\\text{ µN}$",
+   "$2\\,400\\text{ µN}$",
+   "$1\\,710\\text{ µN}$",
+   "$3\\,090\\text{ µN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I_1 = 50$ A, $I_2 = 8$ A, sides $0.60$ m at $0.020$ and $0.070$ m\nFormula: $F = \\dfrac{\\mu_0 I_1 I_2 l}{2\\pi}\\left(\\dfrac{1}{d_1} - \\dfrac{1}{d_2}\\right)$; forces on the short sides cancel\nSubstitution: $F = (9.6 \\times 10^{-6}\\times 5)(50 - 14.29)$ N\nAnswer: $1\\,710\\text{ µN}$.\n$2\\,400\\text{ µN}$ takes the force on the near side only and ignores the far side. $3\\,090\\text{ µN}$ adds the two long-side forces although their currents run opposite ways. $960\\text{ µN}$ treats the loop width of 5 cm as the distance from the wire.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Ampere force law between currents",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-008",
+  "question": "A $250\\text{ V}$ shunt motor takes a line current of $5.0\\text{ A}$ on no load. Its field takes $1.0\\text{ A}$ and the armature resistance is $0.25\\,\\Omega$. Using Swinburne's method and neglecting brush drop and stray-load loss, what is its efficiency when it draws $40\\text{ A}$ from the line?",
+  "options": [
+   "$96.2\\%$",
+   "$83.7\\%$",
+   "$93.7\\%$",
+   "$86.0\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V = 250$ V, $I_0 = 5$ A, $I_f = 1$ A, $R_a = 0.25\\,\\Omega$, $I_L = 40$ A\nFormula: $P_{const} = VI_0 - I_{a0}^2R_a$; $\\eta = (VI_L - P_{const} - I_a^2R_a)/VI_L$\nSubstitution: $P_{const} = 1\\,246$ W, $I_a = 39$ A, losses $1\\,626$ W\nAnswer: $83.7\\%$.\n$96.2\\%$ counts only the armature copper loss and drops the no-load losses. $86.0\\%$ applies the generator form, output over output plus losses. $93.7\\%$ takes the field loss as the only constant loss, leaving out the rotational loss.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Swinburne (no-load) test",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-009",
+  "question": "The capacitor shown is uncharged and both switches are open. S1 closes at $t = 0$. At $t = 1\\text{ s}$, S1 opens and S2 closes at the same instant. What is the capacitor voltage at $t = 3\\text{ s}$?",
+  "options": [
+   "$3.89\\text{ V}$",
+   "$6.16\\text{ V}$",
+   "$2.79\\text{ V}$",
+   "$1.03\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: charge through $10$ kΩ for $1$ s, discharge through $30$ kΩ for $2$ s, $C = 100$ µF\nFormula: $v(1) = 12(1 - e^{-1/\\tau_1})$; $v(3) = v(1)e^{-2/\\tau_2}$\nSubstitution: $\\tau_1 = 1$ s, $v(1) = 7.585$ V; $\\tau_2 = 3$ s\nAnswer: $3.89\\text{ V}$.\n$1.03\\text{ V}$ discharges with the charging time constant of 1 s. $6.16\\text{ V}$ assumes the capacitor was fully charged to 12 V before S1 opened. $2.79\\text{ V}$ times the discharge from $t = 0$ instead of from $t = 1$ s.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "First-order RC switching in two intervals",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "12 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "10 kΩ"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "S1"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "100 µF"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "S2"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "30 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      5,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-010",
+  "question": "A series circuit of $R = 100\\,\\Omega$, $L = 0.1\\text{ H}$ and $C = 10\\,\\mu\\text{F}$ is fed by a sine source of constant voltage and variable frequency. At what frequency is the voltage across the capacitor greatest?",
+  "options": [
+   "$138\\text{ Hz}$",
+   "$159\\text{ Hz}$",
+   "$225\\text{ Hz}$",
+   "$113\\text{ Hz}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $R = 100\\,\\Omega$, $L = 0.1$ H, $C = 10$ µF\nFormula: $|V_C|$ peaks at $\\omega = \\sqrt{\\dfrac{1}{LC} - \\dfrac{R^2}{2L^2}}$\nSubstitution: $\\omega = \\sqrt{10^6 - 5\\times 10^5} = 707$ rad/s\nAnswer: $113\\text{ Hz}$.\n$159\\text{ Hz}$ is the resonant frequency, where the current rather than the capacitor voltage is greatest. $138\\text{ Hz}$ is the damped natural frequency of the circuit. $225\\text{ Hz}$ is where the inductor voltage is greatest.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Series resonance: frequency of maximum capacitor voltage",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-011",
+  "question": "Two metal spheres of radius $6\\text{ cm}$ and $2\\text{ cm}$ are far apart in air. The large one holds $12\\text{ nC}$ and the small one is uncharged. A thin wire joins them and is then removed. What is the electric field just outside the small sphere? Use $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}$.",
+  "options": [
+   "$67.4\\text{ kV/m}$",
+   "$202\\text{ kV/m}$",
+   "$7.49\\text{ kV/m}$",
+   "$135\\text{ kV/m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $a = 0.06$ m, $b = 0.02$ m, $Q = 12$ nC\nFormula: equal potentials give $q \\propto$ radius; $E = q/(4\\pi\\varepsilon_0 r^2)$\nSubstitution: $q_b = 12(2/8) = 3.00$ nC; $E = 3\\times 10^{-9}/(4\\pi\\varepsilon_0 \\times 0.02^2)$\nAnswer: $67.4\\text{ kV/m}$.\n$135\\text{ kV/m}$ splits the charge equally between the spheres. $202\\text{ kV/m}$ gives the small sphere the larger share of the charge. $7.49\\text{ kV/m}$ applies the small sphere's charge at the large sphere's radius.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electrostatics: conductors at a common potential",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-012",
+  "question": "A gapped inductor core has an iron path of $400\\text{ mm}$ with $\\mu_r = 2\\,000$ and an air gap of $1\\text{ mm}$, both of the same cross section, with fringing neglected. While it carries current, where is most of the magnetic field energy stored?",
+  "options": [
+   "Almost all in the iron, since its flux density is two thousand times that in the gap",
+   "Half in each, since the same flux passes through the iron and through the air gap",
+   "About five sixths in the iron, since the iron path is four hundred times as long as the gap",
+   "About five sixths in the air gap, since its reluctance is five times that of the iron"
+  ],
+  "answer": 3,
+  "explanation": "With equal flux and area, energy divides as reluctance, $\\tfrac12\\Phi^2\\mathcal{R}$. The gap counts as $1$ mm and the iron as $400/2000 = 0.2$ mm of air, so the gap holds $1/1.2$ of the total. Length alone does not decide it: the iron's permeability cuts its reluctance to one fifth of the gap's. Equal flux does not mean equal energy, because energy is $\\tfrac12\\Phi^2\\mathcal{R}$ and the reluctances differ. The flux density is the same in both when fringing is neglected.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Magnetic circuits: stored energy and reluctance",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-013",
+  "question": "An alternator winding must have its fifth-harmonic emf removed while keeping as much of the fundamental as possible. Which coil span does this?",
+  "options": [
+   "Short-pitch the coils to two thirds of a pole pitch, an angle of 120 electrical degrees",
+   "Short-pitch the coils to four fifths of a pole pitch, an angle of 144 electrical degrees",
+   "Short-pitch the coils to three fifths of a pole pitch, an angle of 108 electrical degrees",
+   "Short-pitch the coils to six sevenths of a pole pitch, an angle of 154 electrical degrees"
+  ],
+  "answer": 1,
+  "explanation": "The pitch factor of harmonic $n$ is $\\cos(n\\beta/2)$, with $\\beta$ the short-pitch angle. It is zero for $n = 5$ at $\\beta = 36^\\circ$, a span of $144^\\circ$. A two-thirds span removes the third harmonic, not the fifth. A six-sevenths span is the one that removes the seventh harmonic. A three-fifths span also cancels the fifth, but it gives away far more of the fundamental.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "AC windings: chording and harmonics",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-014",
+  "question": "An SCR switches a $100\\text{ V}$ DC source onto a series load of $20\\,\\Omega$ and $0.5\\text{ H}$. The latching current is $40\\text{ mA}$ and the SCR drop is neglected. What is the shortest gate pulse that leaves the SCR latched?",
+  "options": [
+   "$8\\,000\\text{ µs}$",
+   "$201\\text{ µs}$",
+   "$25\\,000\\text{ µs}$",
+   "$121\\,000\\text{ µs}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V = 100$ V, $R = 20\\,\\Omega$, $L = 0.5$ H, $I_L = 40$ mA\nFormula: $i = (V/R)(1 - e^{-tR/L})$\nSubstitution: $0.040 = 5(1 - e^{-40t})$\nAnswer: $201\\text{ µs}$.\n$25\\,000\\text{ µs}$ waits one full time constant of the load. $121\\,000\\text{ µs}$ solves $e^{-t/\\tau} = 0.008$, which is the expression for a decaying current. $8\\,000\\text{ µs}$ takes the current ratio 0.008 itself as the time in seconds.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "SCR latching current with an inductive load",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "100 V"
+    },
+    {
+     "kind": "scr",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "SCR"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "20 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "0.5 H"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-015",
+  "question": "In a retardation test a DC machine with total rotor inertia $2.5\\text{ kg}\\cdot\\text{m}^2$ is run above rated speed and disconnected from the armature supply, with the field kept on. Passing through $1\\,500\\text{ rpm}$, its speed falls from $1\\,530$ to $1\\,470\\text{ rpm}$ in $1.2\\text{ s}$. What are the rotational losses at $1\\,500\\text{ rpm}$?",
+  "options": [
+   "$327\\text{ W}$",
+   "$2\\,060\\text{ W}$",
+   "$19\\,600\\text{ W}$",
+   "$1\\,030\\text{ W}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $J = 2.5$ kg·m², $n$ from $1530$ to $1470$ rpm in $1.2$ s\nFormula: $P = J\\omega\\,\\dfrac{d\\omega}{dt}$\nSubstitution: $\\omega = 157.1$ rad/s, $d\\omega/dt = 5.236$ rad/s²\nAnswer: $2\\,060\\text{ W}$.\n$19\\,600\\text{ W}$ uses 1500 rpm directly in place of $\\omega$. $327\\text{ W}$ uses revolutions per second in place of angular speed for $\\omega$. $1\\,030\\text{ W}$ puts a factor of one half into $J\\omega\\,d\\omega/dt$.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "DC machine testing: retardation test",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-016",
+  "question": "Power in a resistor is found as $P = I^2R$ and checked as $P = V^2/R$. The limiting errors are $\\pm 1.0\\%$ for $V$, $\\pm 1.5\\%$ for $I$ and $\\pm 0.5\\%$ for $R$. By how much does the limiting error of the $I^2R$ result exceed that of the $V^2/R$ result?",
+  "options": [
+   "$3.50\\%$",
+   "$2.50\\%$",
+   "$1.00\\%$",
+   "$0.500\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\delta V = 1.0\\%$, $\\delta I = 1.5\\%$, $\\delta R = 0.5\\%$\nFormula: limiting errors add, with a factor equal to the power of each quantity\nSubstitution: $\\delta_{I^2R} = 3.0 + 0.5 = 3.5\\%$; $\\delta_{V^2/R} = 2.0 + 0.5 = 2.5\\%$\nAnswer: $1.00\\%$.\n$3.50\\%$ quotes the error of the $I^2R$ result itself. $2.50\\%$ quotes the error of the $V^2/R$ result itself. $0.500\\%$ compares the errors of $I$ and $V$ without doubling them for the square.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Measurement error propagation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-017",
+  "question": "A $500\\text{ kV}$ surge travels on an overhead line of surge impedance $400\\,\\Omega$ and reaches the junction with a long cable of surge impedance $50\\,\\Omega$. What is the voltage of the wave that enters the cable?",
+  "options": [
+   "$55.6\\text{ kV}$",
+   "$62.5\\text{ kV}$",
+   "$389\\text{ kV}$",
+   "$111\\text{ kV}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_i = 500$ kV, $Z_1 = 400\\,\\Omega$, $Z_2 = 50\\,\\Omega$\nFormula: $V_t = \\dfrac{2Z_2}{Z_1 + Z_2}V_i$\nSubstitution: $500(100/450)$\nAnswer: $111\\text{ kV}$.\n$55.6\\text{ kV}$ leaves out the factor 2. $62.5\\text{ kV}$ scales the surge by the ratio $50/400$. $389\\text{ kV}$ is the size of the reflected wave, not the transmitted one.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Traveling waves: transmission at a junction",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Line"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "J"
+    },
+    {
+     "id": "3",
+     "x": 8,
+     "y": 0,
+     "label": "Cable"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "400 Ω"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "kind": "line",
+     "label": "50 Ω"
+    }
+   ],
+   "devices": []
+  }
+ },
+ {
+  "id": "eeps-b01-018",
+  "question": "A balanced delta of three equal resistors on a balanced three-phase supply draws $17.3\\text{ A}$ in each line. One resistor burns open while all three lines stay energized. What do the three line currents become?",
+  "options": [
+   "All three lines fall to 11.5 A, two thirds of the former value, as the load is shared",
+   "One line falls to zero and the other two lines each carry 15.0 A in series with the load",
+   "Two lines stay at 17.3 A and the line not touching the open resistor falls to 10.0 A",
+   "Two lines carry 10.0 A and the line joining the two healthy resistors stays at 17.3 A"
+  ],
+  "answer": 3,
+  "explanation": "Each healthy resistor still has full line voltage, so it carries $17.3/\\sqrt3 = 10.0$ A. The two lines at the ends of the open resistor feed one resistor each, while the common corner carries the phasor sum of both, still $17.3$ A. The supply does not share the loss: each remaining resistor keeps its own voltage and current. It is the two lines touching the open resistor that each lose one of their two phase currents. No line is isolated, because each corner of the delta still has at least one resistor.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Balanced delta load with one phase open",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-019",
+  "question": "The current source in the parallel circuit shown is set to the resonant frequency. What is the rms current in the capacitor?",
+  "options": [
+   "$70.7\\text{ mA}$",
+   "$0.160\\text{ mA}$",
+   "$100\\text{ mA}$",
+   "$4.00\\text{ mA}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I = 4$ mA rms, $R = 5$ kΩ, $L = 20$ mH, $C = 0.5$ µF\nFormula: at resonance $V = IR$ and $I_C = V\\omega_0 C$ (that is, $QI$ with $Q = R/\\omega_0 L$)\nSubstitution: $\\omega_0 = 10\\,000$ rad/s, $V = 20$ V, $I_C = 20(10\\,000)(0.5\\times 10^{-6})$\nAnswer: $100\\text{ mA}$.\n$4.00\\text{ mA}$ assumes the capacitor simply carries the source current. $0.160\\text{ mA}$ uses the series-circuit ratio $\\omega_0 L/R$ as the quality factor. $70.7\\text{ mA}$ divides the rms result by $\\sqrt2$ once more.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Parallel resonance current magnification",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "current-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "4 mA"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "5 kΩ"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "20 mH"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      9,
+      3
+     ],
+     "to": [
+      9,
+      0
+     ],
+     "label": "0.5 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      9,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      9,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-020",
+  "question": "A downlight has an average intensity of $1\\,000\\text{ cd}$ throughout the zone from $0^\\circ$ to $30^\\circ$ from the downward vertical. How much luminous flux does it emit into that zone?",
+  "options": [
+   "$842\\text{ lm}$",
+   "$524\\text{ lm}$",
+   "$3\\,140\\text{ lm}$",
+   "$6\\,280\\text{ lm}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I = 1000$ cd, zone $0^\\circ$ to $30^\\circ$\nFormula: $\\Phi = 2\\pi I(\\cos\\theta_1 - \\cos\\theta_2)$\nSubstitution: $2\\pi(1000)(1 - 0.8660)$\nAnswer: $842\\text{ lm}$.\n$524\\text{ lm}$ multiplies the intensity by the half angle in radians. $3\\,140\\text{ lm}$ uses $\\sin 30^\\circ$ in place of $1 - \\cos 30^\\circ$. $6\\,280\\text{ lm}$ takes the whole lower hemisphere.",
+  "difficulty": "medium",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Illumination: zonal flux",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-021",
+  "question": "A $500/5\\text{ A}$ current transformer is tested with exactly $400\\text{ A}$ in its primary and delivers $3.80\\text{ A}$ to its burden. What is its ratio error, defined as $(K_n I_s - I_p)/I_p$?",
+  "options": [
+   "$-4.00\\%$",
+   "$-5.00\\%$",
+   "$-5.26\\%$",
+   "$5.00\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $K_n = 100$, $I_s = 3.80$ A, $I_p = 400$ A\nFormula: ratio error $= (K_nI_s - I_p)/I_p$\nSubstitution: $(380 - 400)/400$\nAnswer: $-5.00\\%$.\n$5.00\\%$ reverses the sign convention of the definition. $-4.00\\%$ divides the error by the rated primary current. $-5.26\\%$ divides the error by the indicated primary current.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrument transformers: ratio error",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-022",
+  "question": "Two units have hourly fuel costs $C_1 = 200P_1 + 0.50P_1^2$ and $C_2 = 300P_2 + 0.25P_2^2$ in pesos, with $P$ in MW. They now share $600\\text{ MW}$ equally. How much would economic dispatch save each hour, limits and losses ignored?",
+  "options": [
+   "₱556",
+   "₱278",
+   "₱833",
+   "₱1,670"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C_1 = 200P_1 + 0.5P_1^2$, $C_2 = 300P_2 + 0.25P_2^2$, $P_D = 600$ MW\nFormula: $dC_1/dP_1 = dC_2/dP_2$; saving $=$ cost at $300/300$ minus cost at the optimum\nSubstitution: $200 + P_1 = 300 + 0.5(600 - P_1)$, so $P_1 = 266.7$ MW; cost falls from ₱217,500 to ₱216,667\nAnswer: ₱833.\n₱1,670 multiplies the initial difference in incremental cost by the whole shift, without the factor of one half. ₱556 uses the quadratic coefficient of unit 1 alone. ₱278 uses the quadratic coefficient of unit 2 alone.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Economic dispatch",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-023",
+  "question": "A bolted line-to-line fault between phases b and c of an unloaded generator draws $5.0\\text{ kA}$ in phase b. What is the magnitude of the positive-sequence current in the fault?",
+  "options": [
+   "$2.89\\text{ kA}$",
+   "$1.67\\text{ kA}$",
+   "$2.50\\text{ kA}$",
+   "$8.66\\text{ kA}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I_b = 5.0$ kA, $I_c = -I_b$, $I_a = 0$\nFormula: $I_1 = (I_a + aI_b + a^2I_c)/3$\nSubstitution: $I_1 = 5(a - a^2)/3$, magnitude $5/\\sqrt3$\nAnswer: $2.89\\text{ kA}$.\n$1.67\\text{ kA}$ divides the phase current by three, as for a single line-to-ground fault. $8.66\\text{ kA}$ multiplies by $\\sqrt3$ instead of dividing. $2.50\\text{ kA}$ halves the phase current between the two faulted phases.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: line-to-line fault",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-024",
+  "question": "A demand meter behind $400/5\\text{ A}$ current transformers gives one pulse per $1.8\\text{ Wh}$ measured at its own terminals. The busiest $15$ minute interval of the month has $1\\,500$ pulses. What is the maximum demand?",
+  "options": [
+   "$864\\text{ kW}$",
+   "$10.8\\text{ kW}$",
+   "$54.0\\text{ kW}$",
+   "$216\\text{ kW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $1\\,500$ pulses, $1.8$ Wh each, CT ratio $80$, $15$ min\nFormula: demand $=$ pulses $\\times$ Wh per pulse $\\times$ CT ratio $/$ hours\nSubstitution: $1\\,500(1.8)(80) = 216$ kWh; $216/0.25$\nAnswer: $864\\text{ kW}$.\n$216\\text{ kW}$ reports the interval energy in kWh as the demand. $10.8\\text{ kW}$ leaves out the CT ratio. $54.0\\text{ kW}$ multiplies the energy by the quarter hour instead of dividing.",
+  "difficulty": "medium",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Demand metering: maximum demand",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-025",
+  "question": "The Schering bridge shown is balanced at $60\\text{ Hz}$ with the detector between b and c. What is the dissipation factor of the specimen in the arm between points a and b, represented as $C_x$ in series with $r_x$?",
+  "options": [
+   "$0.0000120$",
+   "$16.7$",
+   "$0.00954$",
+   "$0.0599$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C_2 = 100$ pF, $R_3 = 300\\,\\Omega$, $R_4 = 318\\,\\Omega$, $C_4 = 0.5$ µF, $f = 60$ Hz\nFormula: $D = \\omega C_4 R_4$\nSubstitution: $D = 377(0.5\\times 10^{-6})(318)$\nAnswer: $0.0599$.\n$16.7$ inverts the result, giving the quality factor. $0.00954$ uses the frequency in hertz in place of $\\omega$. $0.0000120$ uses the standard capacitor in place of the capacitor across $R_4$.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "AC bridges: Schering bridge",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      6
+     ],
+     "label": "60 Hz"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      4,
+      6
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      6
+     ],
+     "to": [
+      8,
+      6
+     ]
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      4,
+      6
+     ],
+     "to": [
+      4,
+      3
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      8,
+      6
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "100 pF"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "300 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "318 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      12,
+      3
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      12,
+      3
+     ],
+     "to": [
+      12,
+      0
+     ],
+     "label": "0.5 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      8,
+      0
+     ],
+     "to": [
+      12,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      4,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      4,
+      6
+     ],
+     "text": "a"
+    },
+    {
+     "at": [
+      4,
+      3
+     ],
+     "text": "b"
+    },
+    {
+     "at": [
+      8,
+      3
+     ],
+     "text": "c"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-026",
+  "question": "In a passive resistive network, a $12\\text{ V}$ source in branch x produces $0.30\\text{ A}$ in a short-circuited branch y. The source is removed from x, which is then shorted, and a $20\\text{ V}$ source is placed in branch y. What current flows in branch x?",
+  "options": [
+   "0.18 A, since the current varies inversely with the voltage of the new source",
+   "0.30 A, since exchanging source and response leaves the branch current unchanged",
+   "Unknown, since the resistances seen from the two branches have not been stated",
+   "0.50 A, since the ratio of response current to source voltage carries over"
+  ],
+  "answer": 3,
+  "explanation": "Reciprocity gives $I_x/V_y = I_y/V_x = 0.30/12$, so $I_x = 20(0.025) = 0.50$ A. Reciprocity fixes the ratio of current to voltage, so a larger source gives a larger current. The network is linear, so the current is proportional to the source voltage. The transfer ratio is enough; the individual resistances are not needed.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "Reciprocity theorem",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-027",
+  "question": "A three-winding transformer has leakage reactances, on a common base, of $X_{ps} = 0.08$, $X_{pt} = 0.10$ and $X_{st} = 0.14$ pu, each measured with the third winding open. What is the tertiary branch reactance in its star equivalent?",
+  "options": [
+   "$0.0800\\text{ pu}$",
+   "$0.0600\\text{ pu}$",
+   "$0.0200\\text{ pu}$",
+   "$0.160\\text{ pu}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $X_{ps} = 0.08$, $X_{pt} = 0.10$, $X_{st} = 0.14$ pu\nFormula: $X_t = \\tfrac12(X_{pt} + X_{st} - X_{ps})$\nSubstitution: $\\tfrac12(0.10 + 0.14 - 0.08)$\nAnswer: $0.0800\\text{ pu}$.\n$0.0200\\text{ pu}$ gives the primary branch. $0.0600\\text{ pu}$ gives the secondary branch. $0.160\\text{ pu}$ leaves out the factor of one half.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Three-winding transformer equivalent",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-028",
+  "question": "Each phase of a delta-connected alternator winding has an emf with a $230\\text{ V}$ rms fundamental and a $12\\text{ V}$ rms third harmonic. One corner of the delta is opened and a true-rms voltmeter is put across the opening. What does it read?",
+  "options": [
+   "$20.8\\text{ V}$",
+   "$12.0\\text{ V}$",
+   "$233\\text{ V}$",
+   "$36.0\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $E_1 = 230$ V, $E_3 = 12$ V per phase\nFormula: around the delta the fundamentals cancel and the third harmonics are in phase\nSubstitution: $V = 3(12)$\nAnswer: $36.0\\text{ V}$.\n$12.0\\text{ V}$ reads the third harmonic of one phase only. $20.8\\text{ V}$ multiplies one third-harmonic emf by $\\sqrt3$, as for a line voltage in wye. $233\\text{ V}$ leaves one fundamental phase emf in the sum.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Triplen harmonics in delta windings",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-029",
+  "question": "Two identical alternators, each with a synchronous impedance of $0.05 + j0.50\\,\\Omega$ per phase, run in parallel with no external load. Their emfs per phase are in phase at $240\\text{ V}$ and $230\\text{ V}$. What circulating current flows?",
+  "options": [
+   "$100\\text{ A}$",
+   "$9.95\\text{ A}$",
+   "$19.9\\text{ A}$",
+   "$5.74\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $E_A - E_B = 10$ V, $Z_A = Z_B = 0.05 + j0.50\\,\\Omega$\nFormula: $I_c = (E_A - E_B)/|Z_A + Z_B|$\nSubstitution: $10/|0.10 + j1.00|$\nAnswer: $9.95\\text{ A}$.\n$19.9\\text{ A}$ uses the impedance of one machine only. $100\\text{ A}$ uses the resistances only and drops the reactances. $5.74\\text{ A}$ divides the per-phase voltage difference by $\\sqrt3$ again.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Parallel operation of alternators",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "240 V"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "0.05 + j0.50 Ω"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ],
+     "label": "0.05 + j0.50 Ω"
+    },
+    {
+     "kind": "ac-source",
+     "from": [
+      7,
+      0
+     ],
+     "to": [
+      7,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-030",
+  "question": "A search coil of $200$ turns, $30\\text{ cm}^2$ and $15\\,\\Omega$ is connected to a charge meter of $5\\,\\Omega$. It lies flat in a uniform $0.40\\text{ T}$ field and is quickly turned over through $180^\\circ$. What charge passes through the meter?",
+  "options": [
+   "$12.0\\text{ mC}$",
+   "$24.0\\text{ mC}$",
+   "$96.0\\text{ mC}$",
+   "$32.0\\text{ mC}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N = 200$, $A = 30\\times 10^{-4}$ m², $B = 0.40$ T, total $R = 20\\,\\Omega$\nFormula: $q = N\\,\\Delta\\Phi/R$\nSubstitution: $\\Delta\\Phi = 2BA = 2.4$ mWb; $q = 200(0.0024)/20$\nAnswer: $24.0\\text{ mC}$.\n$12.0\\text{ mC}$ takes the flux change as $BA$ instead of $2BA$. $32.0\\text{ mC}$ leaves out the meter resistance. $96.0\\text{ mC}$ leaves out the coil resistance.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Faraday's law: induced charge",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-031",
+  "question": "The characteristic equation of a closed loop is $s^4 + 2s^3 + 3s^2 + 8s + 2 = 0$. How many of its roots lie in the right half of the s-plane?",
+  "options": [
+   "$0$",
+   "$2$",
+   "$1$",
+   "$3$"
+  ],
+  "answer": 1,
+  "explanation": "Given: coefficients $1, 2, 3, 8, 2$\nFormula: Routh array: roots in the right half plane equal the sign changes in the first column\nSubstitution: first column $1, 2, -1, 12, 2$: two sign changes\nAnswer: $2$.\n$0$ checks only that every coefficient of the polynomial is positive. $1$ counts the negative entry in the first column instead of the sign changes. $3$ counts the terms after the first sign change as unstable roots.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Routh-Hurwitz criterion",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-032",
+  "question": "In the coupled circuit shown, the source is $100\\text{ V}$ rms at $\\omega = 1\\,000\\text{ rad/s}$, the coils have $L_1 = 20\\text{ mH}$, $L_2 = 80\\text{ mH}$ and $M = 30\\text{ mH}$, and coil resistance is negligible. What is the rms current in the $80\\,\\Omega$ load?",
+  "options": [
+   "$1.19\\text{ A}$",
+   "$1.25\\text{ A}$",
+   "$1.77\\text{ A}$",
+   "$1.02\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $Z_{11} = 10 + j20$, $Z_{22} = 80 + j80$, $Z_M = j30\\,\\Omega$\nFormula: $Z_{in} = Z_{11} + (\\omega M)^2/Z_{22}$; $I_2 = \\omega M I_1/|Z_{22}|$\nSubstitution: $Z_{in} = 15.625 + j14.375\\,\\Omega$, $I_1 = 4.71$ A\nAnswer: $1.25\\text{ A}$.\n$1.19\\text{ A}$ ignores the impedance reflected from the secondary into the primary. $1.02\\text{ A}$ subtracts the reflected impedance with the wrong sign. $1.77\\text{ A}$ divides $\\omega M I_1$ by the secondary reactance alone, leaving out the load resistance.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Magnetically coupled circuits",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "100 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "L1"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "L2"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      9,
+      3
+     ],
+     "to": [
+      9,
+      0
+     ],
+     "label": "80 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      9,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      9,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      4.5,
+      3.6
+     ],
+     "text": "M = 30 mH"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-033",
+  "question": "An $80\\text{ m}$ single-phase feeder carries $100\\text{ A}$ for $2\\,000$ hours a year. Using a larger conductor lowers its resistance from $0.524$ to $0.268\\,\\Omega/\\text{km}$ at an extra cost of ₱36,000. With energy at ₱11.00 per kWh, what is the simple payback period?",
+  "options": [
+   "$0.912\\text{ years}$",
+   "$1.95\\text{ years}$",
+   "$7.99\\text{ years}$",
+   "$4.00\\text{ years}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $80$ m run, $100$ A, $\\Delta r = 0.256\\,\\Omega$/km\nFormula: $\\Delta P = I^2\\,\\Delta r\\,(2l)$; payback $=$ extra cost$/$yearly saving\nSubstitution: $\\Delta P = 409.6$ W, $819$ kWh a year, saving ₱9,011\nAnswer: $4.00\\text{ years}$.\n$7.99\\text{ years}$ counts the loss in one conductor only. $1.95\\text{ years}$ counts the whole loss of the smaller conductor as the saving. $0.912\\text{ years}$ takes the load as running all year.",
+  "difficulty": "hard",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Conductor sizing: cost of losses",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-034",
+  "question": "A $15\\text{ MVA}$, $69\\text{ kV}$ feeder is protected from a $200/5\\text{ A}$ CT. The overcurrent element is to pick up at $130\\%$ of full-load current. What secondary current setting is needed?",
+  "options": [
+   "$4.08\\text{ A}$",
+   "$7.07\\text{ A}$",
+   "$3.14\\text{ A}$",
+   "$2.36\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $S = 15$ MVA, $V = 69$ kV, CT $200/5$\nFormula: $I_{set} = 1.3\\,I_{FL}/40$\nSubstitution: $I_{FL} = 126$ A\nAnswer: $4.08\\text{ A}$.\n$3.14\\text{ A}$ sets the pickup at full load without the 130% margin. $7.07\\text{ A}$ leaves $\\sqrt3$ out of the line current. $2.36\\text{ A}$ divides by 3 instead of $\\sqrt3$.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Overcurrent relay pickup setting",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-035",
+  "question": "Twelve $6\\,\\Omega$ resistors form the edges of a cube. What is the resistance measured between two corners joined by one edge?",
+  "options": [
+   "$6.00\\,\\Omega$",
+   "$4.50\\,\\Omega$",
+   "$3.50\\,\\Omega$",
+   "$5.00\\,\\Omega$"
+  ],
+  "answer": 2,
+  "explanation": "Given: cube of $6\\,\\Omega$ edges, terminals on one edge\nFormula: fold the cube by symmetry, joining points at equal potential\nSubstitution: $R = \\tfrac{7}{12}R_e$\nAnswer: $3.50\\,\\Omega$.\n$5.00\\,\\Omega$ gives the value between diagonally opposite corners of the cube. $4.50\\,\\Omega$ gives the value between opposite corners of one face. $6.00\\,\\Omega$ assumes that only the edge joining the two corners carries current.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "Network reduction by symmetry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-036",
+  "question": "A three-phase diode bridge is fed from a $400\\text{ V}$ line-to-line supply and feeds a highly inductive load. Neglecting overlap and diode drops, what is the average output voltage?",
+  "options": [
+   "$312\\text{ V}$",
+   "$270\\text{ V}$",
+   "$566\\text{ V}$",
+   "$540\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_{LL} = 400$ V\nFormula: $V_{dc} = \\dfrac{3\\sqrt2}{\\pi}V_{LL}$\nSubstitution: $V_{dc} = 1.3505(400)$\nAnswer: $540\\text{ V}$.\n$312\\text{ V}$ uses the phase voltage in the line-voltage formula. $566\\text{ V}$ gives the peak of the line voltage instead of the average. $270\\text{ V}$ uses $0.675V_{LL}$, half of the bridge factor, as if only one diode group conducted.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Three-phase bridge rectifier",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-037",
+  "question": "An audio amplifier with $50\\text{ k}\\Omega$ input resistance delivers $4.0\\text{ V}$ rms to an $8\\,\\Omega$ speaker when its input is $10\\text{ mV}$ rms. What is its power gain in decibels?",
+  "options": [
+   "$90.0\\text{ dB}$",
+   "$52.0\\text{ dB}$",
+   "$180\\text{ dB}$",
+   "$26.0\\text{ dB}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_i = 10$ mV, $R_i = 50$ kΩ, $V_o = 4$ V, $R_o = 8\\,\\Omega$\nFormula: $G = 10\\log(P_o/P_i)$\nSubstitution: $P_o = 2$ W, $P_i = 2$ nW\nAnswer: $90.0\\text{ dB}$.\n$52.0\\text{ dB}$ takes the voltage ratio as if input and output resistances were equal. $180\\text{ dB}$ applies 20 log to a power ratio. $26.0\\text{ dB}$ applies 10 log to the voltage ratio.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Decibel power gain",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-038",
+  "question": "A plant's $300\\text{ kW}$ average load runs at $0.70$ power factor lagging. The utility adds a penalty of ₱18,000 a month below $0.90$. A capacitor bank costs ₱900 per kvar installed. To reach $0.90$, what is the simple payback period?",
+  "options": [
+   "$15.3\\text{ months}$",
+   "$8.04\\text{ months}$",
+   "$4.76\\text{ months}$",
+   "$3.00\\text{ months}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P = 300$ kW, $0.70$ to $0.90$, ₱900/kvar, ₱18,000/month\nFormula: $Q_c = P(\\tan\\theta_1 - \\tan\\theta_2)$; payback $=$ cost$/$saving\nSubstitution: $Q_c = 161$ kvar, cost ₱145,000\nAnswer: $8.04\\text{ months}$.\n$15.3\\text{ months}$ buys capacitors for all the reactive load. $4.76\\text{ months}$ sizes the bank from the change in kVA rather than in kvar. $3.00\\text{ months}$ multiplies the load by the change in power factor.",
+  "difficulty": "medium",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Power factor correction economics",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-039",
+  "question": "An open-circuit test on the $230\\text{ V}$ winding of a transformer reads $2.0\\text{ A}$ and $120\\text{ W}$. Neglecting the winding impedance, what is the magnetizing reactance referred to that winding?",
+  "options": [
+   "$156\\,\\Omega$",
+   "$441\\,\\Omega$",
+   "$119\\,\\Omega$",
+   "$115\\,\\Omega$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V = 230$ V, $I_0 = 2.0$ A, $P_0 = 120$ W\nFormula: $\\cos\\theta_0 = P_0/(VI_0)$; $X_m = V/(I_0\\sin\\theta_0)$\nSubstitution: $\\cos\\theta_0 = 0.261$, $I_m = 1.93$ A\nAnswer: $119\\,\\Omega$.\n$115\\,\\Omega$ uses the whole no-load current as the magnetizing current. $441\\,\\Omega$ gives the core-loss resistance instead. $156\\,\\Omega$ subtracts the core-loss current from the no-load current arithmetically.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformer open-circuit test",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-040",
+  "question": "A rooftop solar array of $80\\text{ m}^2$ has a module efficiency of $20\\%$ and a performance ratio of $0.78$. The site receives $5.0\\text{ kWh/m}^2$ on the array plane on an average day. What energy does it deliver in a $30$ day month?",
+  "options": [
+   "$1\\,870\\text{ kWh}$",
+   "$9\\,360\\text{ kWh}$",
+   "$3\\,080\\text{ kWh}$",
+   "$2\\,400\\text{ kWh}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $A = 80$ m², $\\eta = 0.20$, $PR = 0.78$, $5.0$ kWh/m²/day\nFormula: $E = G A \\eta\\,PR \\times$ days\nSubstitution: $5.0(80)(0.20)(0.78)(30)$\nAnswer: $1\\,870\\text{ kWh}$.\n$2\\,400\\text{ kWh}$ leaves out the performance ratio. $3\\,080\\text{ kWh}$ divides by the performance ratio instead of multiplying by it. $9\\,360\\text{ kWh}$ leaves out the module efficiency.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Solar PV energy yield",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-041",
+  "question": "A $13.8\\text{ kV}$ bus has a three-phase fault level of $400\\text{ MVA}$. A $20\\text{ Mvar}$ capacitor bank is connected to it. At about what harmonic order will the system and the bank resonate?",
+  "options": [
+   "$20.0$",
+   "$7.75$",
+   "$2.58$",
+   "$4.47$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $S_{sc} = 400$ MVA, $Q_c = 20$ Mvar\nFormula: $h = \\sqrt{S_{sc}/Q_c}$\nSubstitution: $h = \\sqrt{20}$\nAnswer: $4.47$.\n$20.0$ takes the ratio of MVA without the square root. $2.58$ divides the result by $\\sqrt3$ for a phase quantity. $7.75$ sets one phase's share of the bank against the three-phase fault level.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Harmonic resonance with capacitor banks",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "13.8 kV"
+    }
+   ],
+   "branches": [],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left",
+     "label": "400 MVA"
+    },
+    {
+     "bus": "1",
+     "kind": "capacitor",
+     "side": "down",
+     "label": "20 Mvar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-042",
+  "question": "A conductor weighing $10\\text{ N/m}$ is strung at $15\\text{ kN}$ tension between towers $300\\text{ m}$ apart, one support $8\\text{ m}$ higher than the other. Using the parabolic form, how far horizontally from the lower support is the lowest point?",
+  "options": [
+   "$110\\text{ m}$",
+   "$150\\text{ m}$",
+   "$190\\text{ m}$",
+   "$130\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $w = 10$ N/m, $T = 15\\,000$ N, $L = 300$ m, $h = 8$ m\nFormula: $x_1 = \\dfrac{L}{2} - \\dfrac{Th}{wL}$\nSubstitution: $150 - 40$\nAnswer: $110\\text{ m}$.\n$190\\text{ m}$ measures from the higher support. $150\\text{ m}$ places the low point at midspan as for level supports. $130\\text{ m}$ halves the correction term for the level difference.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Sag with unequal support heights",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-043",
+  "question": "A square loop of side $20\\text{ cm}$ carries $10\\text{ A}$ in air. What is the flux density at its centre? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$56.6\\text{ µT}$",
+   "$80.0\\text{ µT}$",
+   "$62.8\\text{ µT}$",
+   "$14.1\\text{ µT}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $a = 0.20$ m, $I = 10$ A\nFormula: each side gives $B = \\dfrac{\\mu_0 I}{4\\pi d}(2\\sin 45^\\circ)$ with $d = a/2$; four sides add\nSubstitution: $B = 2\\sqrt2\\,\\mu_0 I/(\\pi a)$\nAnswer: $56.6\\text{ µT}$.\n$14.1\\text{ µT}$ counts one side only. $62.8\\text{ µT}$ treats the square as a circular loop inscribed in it. $80.0\\text{ µT}$ uses the infinitely long wire formula for each of the four sides.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Biot-Savart law: finite straight segments",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-044",
+  "question": "A cylindrical-rotor synchronous motor with $X_s = 0.90$ pu and negligible resistance carries $1.0$ pu shaft power from a $1.0$ pu bus with an excitation emf of $1.50$ pu. By how many per cent may the excitation emf be reduced before it falls out of step?",
+  "options": [
+   "$40.0\\%$",
+   "$33.3\\%$",
+   "$60.0\\%$",
+   "$66.7\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $X_s = 0.90$, $P = 1.0$, $V = 1.0$, $E_f = 1.50$ pu\nFormula: pull-out when $P = E_fV/X_s$ (at $\\delta = 90^\\circ$)\nSubstitution: $E_{min} = 0.90$ pu; $(1.50 - 0.90)/1.50$\nAnswer: $40.0\\%$.\n$60.0\\%$ reports the emf that remains rather than the reduction. $66.7\\%$ expresses the reduction as a percentage of the final emf. $33.3\\%$ assumes synchronism is lost once the emf falls below the bus voltage.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous motor steady-state stability",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-045",
+  "question": "The circuit shown has been in steady state with switch S open. S is then closed, shorting the $15\\,\\Omega$ resistor. How long after closing does the current reach $8.0\\text{ A}$?",
+  "options": [
+   "$22.0\\text{ ms}$",
+   "$80.5\\text{ ms}$",
+   "$54.9\\text{ ms}$",
+   "$33.3\\text{ ms}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $100$ V, $10\\,\\Omega$, $15\\,\\Omega$, $0.5$ H\nFormula: $i = I_f - (I_f - I_0)e^{-t/\\tau}$\nSubstitution: $I_0 = 4$ A, $I_f = 10$ A, $\\tau = 0.05$ s; $8 = 10 - 6e^{-20t}$\nAnswer: $54.9\\text{ ms}$.\n$80.5\\text{ ms}$ starts the current from zero instead of from 4 A. $22.0\\text{ ms}$ keeps the 15 Ω resistor in the time constant after it is shorted. $33.3\\text{ ms}$ assumes the current rises linearly over one time constant.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "RL switching with a nonzero initial current",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "100 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "15 Ω"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ],
+     "label": "S"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      5
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      5
+     ]
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "0.5 H"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-046",
+  "question": "An alternator generates $480\\text{ V}$ at $60\\text{ Hz}$. It is driven for $50\\text{ Hz}$ and its field current is then raised to give $10\\%$ more flux per pole than before. What is its open-circuit voltage?",
+  "options": [
+   "$634\\text{ V}$",
+   "$528\\text{ V}$",
+   "$400\\text{ V}$",
+   "$440\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $E_1 = 480$ V at $60$ Hz; $50$ Hz; flux $1.10$\nFormula: $E \\propto f\\Phi$\nSubstitution: $480(50/60)(1.10)$\nAnswer: $440\\text{ V}$.\n$400\\text{ V}$ keeps the flux unchanged and allows only for the speed. $528\\text{ V}$ allows for the extra flux but not for the lower frequency. $634\\text{ V}$ takes the voltage as inversely proportional to frequency.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Alternator emf equation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-047",
+  "question": "A single continuous-duty motor with a full-load current of $52\\text{ A}$ runs on a $460\\text{ V}$ system. Under the PEC, what is the smallest ampere rating its disconnecting means may have?",
+  "options": [
+   "$130\\text{ A}$",
+   "$52.0\\text{ A}$",
+   "$59.8\\text{ A}$",
+   "$65.0\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I_{FL} = 52$ A\nFormula: disconnect rating $\\ge 1.15\\,I_{FL}$ for motor circuits of $600$ V or less\nSubstitution: $1.15(52)$\nAnswer: $59.8\\text{ A}$.\n$65.0\\text{ A}$ applies the 125% used for the branch-circuit conductor. $52.0\\text{ A}$ sizes the disconnect at the full-load current itself. $130\\text{ A}$ applies a 250% breaker multiplier to the disconnect.",
+  "difficulty": "medium",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Philippine Electrical Code",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-048",
+  "question": "A lossless generator on an infinite bus is running at no load, and its maximum transferable power is $2.0\\text{ pu}$. What is the largest mechanical input that can be applied suddenly, and then held, without loss of synchronism?",
+  "options": [
+   "$1.00\\text{ pu}$",
+   "$1.45\\text{ pu}$",
+   "$1.27\\text{ pu}$",
+   "$2.00\\text{ pu}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P_{max} = 2.0$ pu, $\\delta_0 = 0$\nFormula: equal areas up to $\\delta_u = \\pi - \\delta_1$: $P_m\\delta_u = P_{max}(1 - \\cos\\delta_u)$ with $P_m = P_{max}\\sin\\delta_u$\nSubstitution: $\\delta_u\\sin\\delta_u = 1 - \\cos\\delta_u$ gives $\\delta_u = 133.6^\\circ$\nAnswer: $1.45\\text{ pu}$.\n$2.00\\text{ pu}$ is the steady-state limit, reached only by a slow increase. $1.27\\text{ pu}$ does not let the rotor swing past $90^\\circ$. $1.00\\text{ pu}$ assumes the angle overshoots to twice its final value, as in a linear system.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Equal-area criterion: sudden increase of input",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Infinite bus"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "Pmax = 2.0"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "grid",
+     "side": "right"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-049",
+  "question": "An AM transmitter radiates a $1\\,000\\text{ W}$ carrier modulated $80\\%$. It is replaced by a single-sideband, suppressed-carrier set carrying the same information in one sideband of the same power. What percentage of the former total power is saved?",
+  "options": [
+   "$84.0\\%$",
+   "$75.8\\%$",
+   "$87.9\\%$",
+   "$80.5\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P_c = 1000$ W, $m = 0.8$\nFormula: each sideband $= m^2P_c/4$; total $= P_c(1 + m^2/2)$\nSubstitution: $160$ W kept of $1320$ W\nAnswer: $87.9\\%$.\n$75.8\\%$ saves the carrier only and keeps both sidebands. $84.0\\%$ compares the remaining sideband with the carrier alone. $80.5\\%$ counts each sideband as $m^2P_c/2$.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Amplitude modulation power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-050",
+  "question": "A temperature probe behaves as a first-order system with a $20\\text{ s}$ time constant. At $30^\\circ\\text{C}$ it is plunged into a bath at $100^\\circ\\text{C}$. What does it indicate $30\\text{ s}$ later?",
+  "options": [
+   "$45.6^\\circ\\text{C}$",
+   "$64.1^\\circ\\text{C}$",
+   "$84.4^\\circ\\text{C}$",
+   "$77.7^\\circ\\text{C}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\tau = 20$ s, from $30$ to $100^\\circ$C, $t = 30$ s\nFormula: $T = T_f - (T_f - T_0)e^{-t/\\tau}$\nSubstitution: $100 - 70e^{-1.5}$\nAnswer: $84.4^\\circ\\text{C}$.\n$77.7^\\circ\\text{C}$ ignores the initial temperature of 30 degrees. $45.6^\\circ\\text{C}$ uses the decaying term as the rise. $64.1^\\circ\\text{C}$ inverts the ratio of time to time constant.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "First-order instrument response",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-051",
+  "question": "A $230\\text{ V}$ single-phase branch circuit supplies $30\\text{ A}$ at unity power factor through copper conductors of $4.3\\,\\Omega/\\text{km}$ each. What is the longest one-way run that keeps the voltage drop within $2\\%$?",
+  "options": [
+   "$17.8\\text{ m}$",
+   "$20.6\\text{ m}$",
+   "$35.7\\text{ m}$",
+   "$26.7\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V = 230$ V, $I = 30$ A, $r = 4.3\\,\\Omega$/km, $2\\%$\nFormula: $VD = 2IrL$\nSubstitution: $4.6 = 2(30)(0.0043)L$\nAnswer: $17.8\\text{ m}$.\n$35.7\\text{ m}$ counts only one conductor of the two-wire run. $20.6\\text{ m}$ uses the three-phase factor $\\sqrt3$. $26.7\\text{ m}$ allows 3% of the voltage instead of the 2% given.",
+  "difficulty": "medium",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Voltage drop calculation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-052",
+  "question": "A centre-zero ammeter in one rotor lead of a $60\\text{ Hz}$ wound-rotor motor swings through $90$ complete cycles per minute. The air-gap power is $45\\text{ kW}$. What is the rotor copper loss?",
+  "options": [
+   "$1.13\\text{ kW}$",
+   "$1.15\\text{ kW}$",
+   "$0.675\\text{ kW}$",
+   "$2.25\\text{ kW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f_r = 1.5$ Hz, $P_{ag} = 45$ kW\nFormula: $s = f_r/f$, $P_{cu2} = sP_{ag}$\nSubstitution: $s = 0.025$; $0.025(45)$\nAnswer: $1.13\\text{ kW}$.\n$0.675\\text{ kW}$ reads the rotor frequency of 1.5 Hz as a slip of 1.5%. $2.25\\text{ kW}$ counts each complete swing as two cycles. $1.15\\text{ kW}$ multiplies the air-gap power by $s/(1 - s)$, which applies to the mechanical power.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction motor rotor frequency and power split",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-053",
+  "question": "A $1\\text{ mA}$, $100\\,\\Omega$ movement uses the Ayrton shunt shown. Its total resistance $R_1 + R_2$ gives a $10\\text{ mA}$ range at terminal A. What value of $R_1$ gives a $100\\text{ mA}$ range at terminal B?",
+  "options": [
+   "$1.11\\,\\Omega$",
+   "$5.56\\,\\Omega$",
+   "$10.0\\,\\Omega$",
+   "$1.01\\,\\Omega$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R_m = 100\\,\\Omega$, $I_{fs} = 1$ mA\nFormula: $R_1 + R_2 = R_m/(n - 1)$; on range B, $100R_1 = 1\\times(R_m + R_1 + R_2)$\nSubstitution: $R_1 + R_2 = 11.11\\,\\Omega$; $R_1 = (100 + 11.11)/100$\nAnswer: $1.11\\,\\Omega$.\n$1.01\\,\\Omega$ designs a separate shunt and ignores that $R_2$ is then in series with the meter. $10.0\\,\\Omega$ gives $R_2$, the other section. $5.56\\,\\Omega$ splits the total shunt equally between the sections.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Ayrton (universal) shunt",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "R1"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "R2"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "100 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "label": "common"
+    },
+    {
+     "at": [
+      3,
+      0
+     ],
+     "label": "B"
+    },
+    {
+     "at": [
+      6,
+      0
+     ],
+     "label": "A"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-054",
+  "question": "Slack bus 1 at $1.0\\angle 0^\\circ$ pu feeds bus 2 through $j0.25$ pu. Bus 2 is a PV bus at $1.0$ pu whose net injection is $-0.80$ pu. Starting at $\\delta_2 = 30^\\circ$, what is $\\delta_2$ after one Newton-Raphson iteration?",
+  "options": [
+   "$-10.1^\\circ$",
+   "$-16.3^\\circ$",
+   "$-11.5^\\circ$",
+   "$-13.2^\\circ$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $B = 4$ pu, $P_{sch} = -0.80$, $\\delta = 30^\\circ$\nFormula: $\\delta_{new} = \\delta + \\dfrac{P_{sch} - 4\\sin\\delta}{4\\cos\\delta}$\nSubstitution: mismatch $-2.8$, Jacobian $3.464$, step $-46.31^\\circ$\nAnswer: $-16.3^\\circ$.\n$-10.1^\\circ$ takes the Jacobian at a flat start, dropping the cosine. $-13.2^\\circ$ uses the scheduled power as the mismatch and ignores the starting angle. $-11.5^\\circ$ gives the fully converged solution instead of one iteration.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Newton-Raphson load flow",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-055",
+  "question": "A MOSFET with $R_{DS(on)} = 0.08\\,\\Omega$ carries $10\\text{ A}$ rms. At $20\\text{ kHz}$ it switches $15\\text{ A}$ against $300\\text{ V}$, with $100\\text{ ns}$ rise and $150\\text{ ns}$ fall times and linear transitions. What is its total power loss?",
+  "options": [
+   "$30.5\\text{ W}$",
+   "$19.3\\text{ W}$",
+   "$13.6\\text{ W}$",
+   "$11.3\\text{ W}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $10$ A rms, $0.08\\,\\Omega$; $300$ V, $15$ A, $t_r + t_f = 250$ ns, $20$ kHz\nFormula: $P = I^2R_{on} + \\tfrac12 VI(t_r + t_f)f_s$\nSubstitution: $8.00 + 11.3$\nAnswer: $19.3\\text{ W}$.\n$30.5\\text{ W}$ omits the one half in the switching energy of a linear transition. $11.3\\text{ W}$ counts the switching loss only. $13.6\\text{ W}$ averages the rise and fall times instead of adding them.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Power MOSFET losses",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-056",
+  "question": "The leads of a thermocouple are extended to its meter with ordinary copper wire, joined at a terminal box inside a hot panel. The meter compensates for its own terminal temperature only. What results?",
+  "options": [
+   "The reading is unchanged, since copper wire adds no emf anywhere in the loop",
+   "The reading doubles, since two more junctions are now connected into the loop",
+   "The reading falls to zero, since the copper wires short out the couple's emf",
+   "The reading is in error, since the reference junction has moved to the hot box"
+  ],
+  "answer": 3,
+  "explanation": "A thermocouple responds to the temperature difference between its hot end and the point where the thermocouple metals end. Joining to copper in the hot box puts that reference point there, while the meter corrects for its own terminals. Copper of one kind adds no net emf only when both of its ends are at one temperature, and here they are not. The added junctions do not double the signal, and two separate leads do not short the couple. Matching extension wire avoids the error.",
+  "difficulty": "easy",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Thermocouples: reference junction and extension wire",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-057",
+  "question": "At standstill a split-phase motor's main winding takes $6\\text{ A}$ lagging the voltage by $65^\\circ$, and its auxiliary winding takes $4\\text{ A}$ lagging by $25^\\circ$. A capacitor then makes the auxiliary current lead by $25^\\circ$, at the same magnitude. By what factor does the starting torque rise?",
+  "options": [
+   "$2.14$",
+   "$1.19$",
+   "$2.25$",
+   "$1.56$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $I_m = 6\\angle -65^\\circ$; $I_a$ from $4\\angle -25^\\circ$ to $4\\angle 25^\\circ$\nFormula: $T_{st} \\propto I_mI_a\\sin\\alpha$\nSubstitution: $\\sin 90^\\circ/\\sin 40^\\circ$\nAnswer: $1.56$.\n$1.19$ takes the new angle between the currents as 50 degrees. $2.25$ takes the torque as proportional to the angle rather than to its sine. $2.14$ compares cosines of the winding angles with the voltage.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Single-phase motor starting torque",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-058",
+  "question": "A conductor bent into a semicircle of $15\\text{ cm}$ radius carries $40\\text{ A}$. A uniform field of $0.25\\text{ T}$ is perpendicular to the plane of the semicircle. What is the magnitude of the net force on the semicircular part?",
+  "options": [
+   "$3.00\\text{ N}$",
+   "$4.71\\text{ N}$",
+   "$1.50\\text{ N}$",
+   "$9.42\\text{ N}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R = 0.15$ m, $I = 40$ A, $B = 0.25$ T\nFormula: in a uniform field the net force on any path equals that on the straight chord, $F = BI(2R)$\nSubstitution: $0.25(40)(0.30)$\nAnswer: $3.00\\text{ N}$.\n$4.71\\text{ N}$ multiplies $BI$ by the arc length although the force directions differ. $1.50\\text{ N}$ takes the radius rather than the diameter as the effective length. $9.42\\text{ N}$ uses the circumference of a whole circle.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Force on a current-carrying conductor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-059",
+  "question": "Two balanced loads share a $400\\text{ V}$ three-phase feeder: one takes $12\\text{ kVA}$ at $0.60$ power factor lagging, the other $10\\text{ kVA}$ at $0.80$ power factor leading. What is the total line current?",
+  "options": [
+   "$21.9\\text{ A}$",
+   "$31.8\\text{ A}$",
+   "$22.5\\text{ A}$",
+   "$39.1\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $S_1 = 7.2 + j9.6$ kVA, $S_2 = 8 - j6$ kVA\nFormula: $I = |S_1 + S_2|/(\\sqrt3 V_L)$\nSubstitution: $|15.2 + j3.6| = 15.62$ kVA\nAnswer: $22.5\\text{ A}$.\n$31.8\\text{ A}$ adds the two kVA figures arithmetically. $21.9\\text{ A}$ uses the total real power alone and drops the net reactive power. $39.1\\text{ A}$ leaves $\\sqrt3$ out of the line current.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Three-phase complex power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-060",
+  "question": "An air capacitor is connected to a constant DC source. A slab with $\\varepsilon_r = 4$, as thick as the gap, is slid in until it fills exactly half of the plate area. By what factor does the charge drawn from the source change?",
+  "options": [
+   "It becomes 4.0 times as large, the dielectric raising the field over the plates",
+   "It becomes 2.5 times as large, the two halves acting as capacitors in parallel",
+   "It becomes 1.6 times as large, the two halves acting as capacitors in series",
+   "It stays the same, since the source holds the voltage across the plates fixed"
+  ],
+  "answer": 1,
+  "explanation": "Both halves see the full voltage, so they are in parallel: $C = C_0/2 + 4C_0/2 = 2.5C_0$, and $Q = CV$. A slab spanning the whole gap over half the area puts the halves side by side, not in series. Only the filled half gains the factor of four. A fixed voltage with a larger capacitance draws more charge.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electrostatics: capacitors with mixed dielectric",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-061",
+  "question": "A quarter bridge has one active $350\\,\\Omega$ strain gauge of gauge factor $2.0$ and three $350\\,\\Omega$ resistors, fed with $10\\text{ V}$. The bridge is balanced unstrained and the meter draws no current. About what output does $800$ microstrain give?",
+  "options": [
+   "$4.00\\text{ mV}$",
+   "$2.00\\text{ mV}$",
+   "$8.00\\text{ mV}$",
+   "$16.0\\text{ mV}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V = 10$ V, $GF = 2.0$, $\\varepsilon = 800\\times 10^{-6}$\nFormula: $V_o \\approx V\\,GF\\,\\varepsilon/4$\nSubstitution: $10(0.0016)/4$\nAnswer: $4.00\\text{ mV}$.\n$16.0\\text{ mV}$ omits the factor of one quarter for a single active arm. $8.00\\text{ mV}$ uses the half-bridge factor of one half. $2.00\\text{ mV}$ leaves out the gauge factor.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Strain gauge bridge",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      -4,
+      0
+     ],
+     "to": [
+      -4,
+      6
+     ],
+     "label": "10 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "350 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "label": "gauge"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      6
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "350 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "350 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      -4,
+      6
+     ],
+     "to": [
+      0,
+      6
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      5,
+      6
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      -4,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      5,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "label": "+"
+    },
+    {
+     "at": [
+      5,
+      3
+     ],
+     "label": "−"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-062",
+  "question": "A $220\\text{ V}$ series motor with armature resistance $0.20\\,\\Omega$ and field resistance $0.30\\,\\Omega$ takes $40\\text{ A}$ at $800\\text{ rpm}$. A $0.30\\,\\Omega$ diverter is then connected across the field. With the load torque unchanged and no saturation, what is the new speed?",
+  "options": [
+   "$566\\text{ rpm}$",
+   "$1\\,080\\text{ rpm}$",
+   "$1\\,130\\text{ rpm}$",
+   "$1\\,650\\text{ rpm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $E_1 = 200$ V at $40$ A; diverter halves the field current\nFormula: $T \\propto I_fI_a$, $N \\propto E/I_f$\nSubstitution: $I_{a2} = 40\\sqrt2 = 56.6$ A, $E_2 = 200$ V, $I_{f2} = 28.3$ A\nAnswer: $1\\,130\\text{ rpm}$.\n$1\\,650\\text{ rpm}$ keeps the line current at 40 A although the weaker field must draw more. $566\\text{ rpm}$ forgets that only half of the line current flows in the field. $1\\,080\\text{ rpm}$ keeps the full field resistance in the voltage drop.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Speed control of series motors: field diverter",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-063",
+  "question": "A wire of $5.0\\,\\Omega$ is drawn through dies until its diameter is half the original value, its volume unchanged. What is its new resistance?",
+  "options": [
+   "$10.0\\,\\Omega$",
+   "$20.0\\,\\Omega$",
+   "$80.0\\,\\Omega$",
+   "$40.0\\,\\Omega$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $R_1 = 5.0\\,\\Omega$, $d_2 = d_1/2$\nFormula: $R = \\rho l/A$ with $lA$ constant\nSubstitution: $A_2 = A_1/4$, $l_2 = 4l_1$, so $R_2 = 16R_1$\nAnswer: $80.0\\,\\Omega$.\n$20.0\\,\\Omega$ reduces the area but leaves the length unchanged. $10.0\\,\\Omega$ takes the area as halved and ignores the length. $40.0\\,\\Omega$ quarters the area but only doubles the length.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "Resistance and conductor dimensions",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-064",
+  "question": "A three-phase line has conductors of $1.0\\text{ cm}$ radius in equilateral spacing of $300\\text{ cm}$. Take surface factor $m = 0.85$, air density factor $\\delta = 0.95$ and $V_d = 21.1\\,m\\delta r\\ln(D/r)\\text{ kV}$ rms to neutral, $r$ and $D$ in cm. What is the line-to-line disruptive critical voltage?",
+  "options": [
+   "$73.1\\text{ kV}$",
+   "$168\\text{ kV}$",
+   "$97.2\\text{ kV}$",
+   "$208\\text{ kV}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $r = 1$ cm, $D = 300$ cm, $m = 0.85$, $\\delta = 0.95$\nFormula: $V_{LL} = \\sqrt3\\,V_d$\nSubstitution: $V_d = 21.1(0.85)(0.95)(1)\\ln 300 = 97.2$ kV\nAnswer: $168\\text{ kV}$.\n$97.2\\text{ kV}$ stops at the value to neutral. $208\\text{ kV}$ leaves out the surface and air density factors. $73.1\\text{ kV}$ uses the common logarithm in place of the natural one.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Corona: disruptive critical voltage",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-065",
+  "question": "A point charge of $24\\text{ nC}$ sits exactly at one corner of an imaginary cube. What is the total electric flux leaving through the surface of the cube?",
+  "options": [
+   "$24.0\\text{ nC}$",
+   "$12.0\\text{ nC}$",
+   "$3.00\\text{ nC}$",
+   "$6.00\\text{ nC}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $q = 24$ nC at a corner\nFormula: Gauss's law: eight cubes meeting at the corner share the flux equally\nSubstitution: $\\Psi = q/8$\nAnswer: $3.00\\text{ nC}$.\n$24.0\\text{ nC}$ counts the whole charge as enclosed, as for a charge inside the cube. $12.0\\text{ nC}$ treats the charge as lying on a face, where half of the flux enters. $6.00\\text{ nC}$ treats the charge as lying on an edge, shared by four cubes.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Gauss's law and symmetry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-066",
+  "question": "A $230/400\\text{ V}$, three-phase standby generator has a nameplate full-load current of $144\\text{ A}$. Under the PEC, what is the minimum ampacity of the conductors from its terminals to the first overcurrent device?",
+  "options": [
+   "$180\\text{ A}$",
+   "$166\\text{ A}$",
+   "$287\\text{ A}$",
+   "$144\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I = 144$ A\nFormula: ampacity $\\ge 1.15\\,I_{nameplate}$\nSubstitution: $1.15(144)$\nAnswer: $166\\text{ A}$.\n$144\\text{ A}$ sizes the conductors at the nameplate current itself. $180\\text{ A}$ applies the 125% rule for continuous and motor loads. $287\\text{ A}$ multiplies by $\\sqrt3$ although the nameplate current is already a line current.",
+  "difficulty": "easy",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Philippine Electrical Code",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-067",
+  "question": "In the system shown, two $25\\text{ MVA}$ generators of $0.15$ pu subtransient reactance feed bus 2 through a $50\\text{ MVA}$ transformer of $0.10$ pu, each on its own rating. What is the three-phase fault level at bus 2?",
+  "options": [
+   "$571\\text{ MVA}$",
+   "$125\\text{ MVA}$",
+   "$333\\text{ MVA}$",
+   "$200\\text{ MVA}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $100$ MVA base: each generator $0.60$, transformer $0.20$ pu\nFormula: $X_{th} = (0.60 \\parallel 0.60) + 0.20$; $S_{sc} = S_b/X_{th}$\nSubstitution: $100/0.50$\nAnswer: $200\\text{ MVA}$.\n$333\\text{ MVA}$ gives the fault level at the generator bus, ahead of the transformer. $125\\text{ MVA}$ counts only one generator. $571\\text{ MVA}$ combines the per-unit values without changing them to a common base.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Short-circuit MVA",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "2"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "50 MVA, 0.10"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left"
+    },
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "down"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "3-ph"
+   }
+  }
+ },
+ {
+  "id": "eeps-b01-068",
+  "question": "A plant's annual generating cost is ₱36,000 per kW of maximum demand plus ₱4.00 per kWh generated. It runs at an annual load factor of $50\\%$ ($8\\,760$ hours per year). What is the overall cost per kWh?",
+  "options": [
+   "₱8.11",
+   "₱6.05",
+   "₱4.68",
+   "₱12.2"
+  ],
+  "answer": 3,
+  "explanation": "Given: ₱36,000/kW-year, ₱4.00/kWh, $LF = 0.50$\nFormula: cost/kWh $= e + F/(8760\\,LF)$\nSubstitution: $4 + 36000/4380$\nAnswer: ₱12.2.\n₱8.11 spreads the demand charge over 8760 hours, as if the load factor were 100%. ₱6.05 multiplies the demand charge by the load factor instead of dividing by it. ₱4.68 spreads only one month's share of the annual demand charge over the year.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Economics of generation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-069",
+  "question": "Three resistors are joined in wye, with free ends a, b and c. With the third end open each time, a-b measures $14\\,\\Omega$, b-c measures $18\\,\\Omega$ and c-a measures $20\\,\\Omega$. What is the resistance of the arm connected to terminal a?",
+  "options": [
+   "$6.00\\,\\Omega$",
+   "$12.0\\,\\Omega$",
+   "$7.00\\,\\Omega$",
+   "$8.00\\,\\Omega$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $R_a + R_b = 14$, $R_b + R_c = 18$, $R_c + R_a = 20$\nFormula: $R_a = (R_{ab} + R_{ca} - R_{bc})/2$\nSubstitution: $(14 + 20 - 18)/2$\nAnswer: $8.00\\,\\Omega$.\n$6.00\\,\\Omega$ solves for the arm at terminal b. $12.0\\,\\Omega$ solves for the arm at terminal c. $7.00\\,\\Omega$ splits the a-b reading equally between its two arms.",
+  "difficulty": "easy",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "Star network terminal measurements",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-070",
+  "question": "A $50\\text{ V}$ rms source with internal impedance $20 + j30\\,\\Omega$ feeds a load whose resistance is fixed at $50\\,\\Omega$ and whose series reactance can be set to any value. What is the largest power the load can receive?",
+  "options": [
+   "$14.7\\text{ W}$",
+   "$31.3\\text{ W}$",
+   "$21.6\\text{ W}$",
+   "$25.5\\text{ W}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V = 50$ V, $Z_s = 20 + j30$, $R_L = 50\\,\\Omega$\nFormula: set $X_L = -30\\,\\Omega$, then $P = V^2R_L/(R_s + R_L)^2$\nSubstitution: $2500(50)/70^2$\nAnswer: $25.5\\text{ W}$.\n$21.6\\text{ W}$ leaves the load reactance at zero instead of cancelling the source reactance. $31.3\\text{ W}$ gives the matched-load power, which needs a load resistance of 20 Ω. $14.7\\text{ W}$ gives the load reactance the same sign as the source reactance.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Maximum power transfer with a restricted load",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "50 V"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "20 + j30 Ω"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "jX"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "50 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-071",
+  "question": "The phasor diagram shows the three branch currents of a parallel RLC circuit, with the supply voltage as reference. What is the magnitude of the supply current?",
+  "options": [
+   "$10.0\\text{ A}$",
+   "$20.0\\text{ A}$",
+   "$14.4\\text{ A}$",
+   "$14.0\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I_R = 8$ A, $I_L = 9$ A, $I_C = 3$ A\nFormula: $I = \\sqrt{I_R^2 + (I_L - I_C)^2}$\nSubstitution: $\\sqrt{64 + 36}$\nAnswer: $10.0\\text{ A}$.\n$20.0\\text{ A}$ adds the three magnitudes arithmetically. $14.4\\text{ A}$ adds the two reactive currents although they oppose. $14.0\\text{ A}$ adds the net reactive current to the resistive current arithmetically.",
+  "difficulty": "easy",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Parallel RLC phasor addition",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "phasor",
+   "phasors": [
+    {
+     "mag": 8,
+     "angle": 0,
+     "label": "IR = 8 A"
+    },
+    {
+     "mag": 9,
+     "angle": -90,
+     "label": "IL = 9 A"
+    },
+    {
+     "mag": 3,
+     "angle": 90,
+     "label": "IC = 3 A"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-072",
+  "question": "A line has $A = 0.95\\angle 2^\\circ$ and $B = 100\\angle 75^\\circ\\,\\Omega$, with both ends held at $220\\text{ kV}$ line to line. What is the greatest real power the receiving end can take?",
+  "options": [
+   "$365\\text{ MW}$",
+   "$350\\text{ MW}$",
+   "$484\\text{ MW}$",
+   "$618\\text{ MW}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $|A| = 0.95$, $\\alpha = 2^\\circ$, $|B| = 100\\,\\Omega$, $\\beta = 75^\\circ$\nFormula: $P_{max} = \\dfrac{|V_S||V_R|}{|B|} - \\dfrac{|A||V_R|^2}{|B|}\\cos(\\beta - \\alpha)$\nSubstitution: $484 - 459.8\\cos 73^\\circ$\nAnswer: $350\\text{ MW}$.\n$365\\text{ MW}$ leaves out the angle of $A$. $484\\text{ MW}$ drops the second term altogether. $618\\text{ MW}$ adds the second term instead of subtracting it.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Receiving-end power circle",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "220 kV"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "220 kV"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "A, B"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-073",
+  "question": "The phase a sequence currents of a line are $I_0 = 1.0\\angle 0^\\circ$, $I_1 = 5.0\\angle -30^\\circ$ and $I_2 = 2.0\\angle 45^\\circ\\text{ A}$, sequence abc. What is the current in phase b?",
+  "options": [
+   "$3.42\\angle 63.7^\\circ\\text{ A}$",
+   "$6.83\\angle -9.1^\\circ\\text{ A}$",
+   "$5.62\\angle -159.4^\\circ\\text{ A}$",
+   "$6.57\\angle -162.4^\\circ\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I_0$, $I_1$, $I_2$ as given\nFormula: $I_b = I_0 + a^2I_1 + aI_2$\nSubstitution: $1.0\\angle 0^\\circ + 5.0\\angle -150^\\circ + 2.0\\angle 165^\\circ$\nAnswer: $5.62\\angle -159.4^\\circ\\text{ A}$.\n$3.42\\angle 63.7^\\circ\\text{ A}$ interchanges the operators and so obtains phase c. $6.83\\angle -9.1^\\circ\\text{ A}$ adds the phase a components without rotation, giving phase a. $6.57\\angle -162.4^\\circ\\text{ A}$ leaves out the zero-sequence component.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: synthesis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-074",
+  "question": "A half-wave charger applies $v = 50\\sin\\omega t$ volts through an ideal diode and a $5\\,\\Omega$ resistor to a $25\\text{ V}$ battery. What is the average charging current?",
+  "options": [
+   "$1.09\\text{ A}$",
+   "$2.76\\text{ A}$",
+   "$2.18\\text{ A}$",
+   "$1.59\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_m = 50$ V, $E = 25$ V, $R = 5\\,\\Omega$\nFormula: conduction from $30^\\circ$ to $150^\\circ$; $I_{av} = \\dfrac{1}{2\\pi R}(2V_m\\cos\\theta_1 - E(\\pi - 2\\theta_1))$\nSubstitution: $(86.60 - 52.36)/(10\\pi)$\nAnswer: $1.09\\text{ A}$.\n$2.18\\text{ A}$ averages the conducting interval over half a cycle instead of a full cycle. $2.76\\text{ A}$ integrates the source over the conduction angle but omits the battery voltage. $1.59\\text{ A}$ treats the excess of peak over battery voltage as a full half sine wave.",
+  "difficulty": "hard",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Rectifier with a battery load",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "50 V pk"
+    },
+    {
+     "kind": "diode",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "D"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "voltage-source",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "25 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-075",
+  "question": "In the circuit shown, the output of the op amp saturates at $\\pm 13\\text{ V}$. What is the width of its hysteresis band, the difference between the two input switching thresholds?",
+  "options": [
+   "$5.53\\text{ V}$",
+   "$2.28\\text{ V}$",
+   "$4.56\\text{ V}$",
+   "$21.4\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $R_1 = 10$ kΩ, $R_2 = 47$ kΩ, $\\pm 13$ V\nFormula: thresholds $= \\pm \\dfrac{R_1}{R_1 + R_2}V_{sat}$\nSubstitution: $\\pm 13(10/57) = \\pm 2.281$ V\nAnswer: $4.56\\text{ V}$.\n$2.28\\text{ V}$ gives the upper threshold alone. $5.53\\text{ V}$ uses $R_1/R_2$ as the feedback fraction. $21.4\\text{ V}$ takes the voltage across the 47 kΩ resistor as the feedback.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Op amp Schmitt trigger",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "wire",
+     "from": [
+      -2,
+      4
+     ],
+     "to": [
+      2,
+      4
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      2,
+      2
+     ],
+     "to": [
+      2,
+      0
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "47 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      0
+     ],
+     "to": [
+      2,
+      -3
+     ],
+     "label": "10 kΩ"
+    }
+   ],
+   "parts": [
+    {
+     "kind": "opamp",
+     "at": [
+      3,
+      3
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      -2,
+      4
+     ],
+     "label": "Vi"
+    },
+    {
+     "at": [
+      6,
+      3
+     ],
+     "label": "Vo"
+    }
+   ],
+   "grounds": [
+    [
+     2,
+     -3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-076",
+  "question": "A solid round nonmagnetic conductor of $4\\text{ mm}$ radius carries $120\\text{ A}$ DC spread uniformly over its cross section. What is the flux density $2\\text{ mm}$ from its axis? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$12.0\\text{ mT}$",
+   "$1.50\\text{ mT}$",
+   "$3.00\\text{ mT}$",
+   "$6.00\\text{ mT}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I = 120$ A, $R = 4$ mm, $r = 2$ mm\nFormula: Ampere's law: $B = \\dfrac{\\mu_0 I r}{2\\pi R^2}$\nSubstitution: enclosed current $= 120/4 = 30$ A at $r = 2$ mm\nAnswer: $3.00\\text{ mT}$.\n$12.0\\text{ mT}$ takes the whole current as enclosed at the 2 mm radius. $1.50\\text{ mT}$ scales the enclosed current by the area ratio but divides by the outer radius. $6.00\\text{ mT}$ gives the value at the surface of the conductor.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Ampere's circuital law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-077",
+  "question": "A $60\\text{ Hz}$ generator with $H = 5\\text{ MJ/MVA}$ delivers $0.90$ pu where $P_{max} = 1.80$ pu. Neglecting damping, at what frequency does its rotor oscillate after a small disturbance?",
+  "options": [
+   "$1.22\\text{ Hz}$",
+   "$7.67\\text{ Hz}$",
+   "$0.927\\text{ Hz}$",
+   "$1.31\\text{ Hz}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $H = 5$, $f = 60$ Hz, $\\delta_0 = 30^\\circ$\nFormula: $\\omega_n = \\sqrt{\\pi f P_s/H}$, $P_s = P_{max}\\cos\\delta_0$\nSubstitution: $P_s = 1.56$, $\\omega_n = 7.67$ rad/s\nAnswer: $1.22\\text{ Hz}$.\n$1.31\\text{ Hz}$ uses $P_{max}$ in place of the synchronizing coefficient at the operating angle. $7.67\\text{ Hz}$ gives the angular frequency in rad/s as if it were in hertz. $0.927\\text{ Hz}$ uses the delivered power as the synchronizing coefficient.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Small-signal rotor oscillation",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Gen"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Bus"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "Pmax 1.80"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left",
+     "label": "H = 5"
+    },
+    {
+     "bus": "2",
+     "kind": "grid",
+     "side": "right"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-078",
+  "question": "In the circuit shown, the source is $230\\angle 0^\\circ\\text{ V}$. What is the magnitude of the voltage between points a and b?",
+  "options": [
+   "$28.3\\text{ V}$",
+   "$344\\text{ V}$",
+   "$396\\text{ V}$",
+   "$198\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: branches $6 + j8$ and $5 - j12\\,\\Omega$; a and b between the two parts of each branch\nFormula: voltage dividers, then $V_{ab} = V_a - V_b$\nSubstitution: $V_a = 184\\angle 36.87^\\circ$ V, $V_b = 212\\angle -22.62^\\circ$ V\nAnswer: $198\\text{ V}$.\n$28.3\\text{ V}$ subtracts the two magnitudes instead of the phasors. $344\\text{ V}$ adds the two node voltages. $396\\text{ V}$ adds the two magnitudes.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC bridge voltages",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      8
+     ],
+     "label": "230∠0° V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      8
+     ],
+     "to": [
+      3,
+      4
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      4
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "j8 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      7,
+      8
+     ],
+     "to": [
+      7,
+      4
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      7,
+      4
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "−j12 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      8
+     ],
+     "to": [
+      3,
+      8
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      8
+     ],
+     "to": [
+      7,
+      8
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      3,
+      4
+     ],
+     "label": "a"
+    },
+    {
+     "at": [
+      7,
+      4
+     ],
+     "label": "b"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-079",
+  "question": "Two alternators rated $200\\text{ MW}$ with $4\\%$ droop and $300\\text{ MW}$ with $5\\%$ droop run in parallel on a $60\\text{ Hz}$ system. The load rises by $100\\text{ MW}$. How much of the rise does the $200\\text{ MW}$ unit take?",
+  "options": [
+   "$55.6\\text{ MW}$",
+   "$40.0\\text{ MW}$",
+   "$50.0\\text{ MW}$",
+   "$45.5\\text{ MW}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $200$ MW at $4\\%$, $300$ MW at $5\\%$, $\\Delta P = 100$ MW\nFormula: unit stiffness $= P_{rated}/(R\\,f)$; shares are proportional\nSubstitution: $83.33$ and $100$ MW/Hz\nAnswer: $45.5\\text{ MW}$.\n$40.0\\text{ MW}$ shares in proportion to rating alone, as for equal droops. $55.6\\text{ MW}$ shares inversely to droop alone and ignores the ratings. $50.0\\text{ MW}$ splits the rise equally between the two units.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Governor droop and load sharing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-080",
+  "question": "A dwelling's bathroom receptacle and its outdoor receptacle share one circuit with no ground-fault protection. Under the PEC, which of them must be given ground-fault circuit-interrupter protection?",
+  "options": [
+   "Only the bathroom one, since water is present inside the room where it is used",
+   "Neither, provided both receptacles are of the three-pole grounding type",
+   "Only the outdoor one, since it alone is exposed to rain and standing water",
+   "Both, the bathroom and the outdoor receptacles of a dwelling each being listed"
+  ],
+  "answer": 3,
+  "explanation": "The code requires ground-fault circuit-interrupter protection for receptacles in dwelling-unit bathrooms and, by a separate rule, for outdoor receptacles of dwelling units, so both receptacles on this circuit need it. Covering one location does not excuse the other. A grounding-type receptacle does not replace ground-fault protection.",
+  "difficulty": "medium",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Philippine Electrical Code, Art. 2.10",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-b01-081",
+  "question": "An alternator supplies a purely capacitive load. What does its armature reaction do to the main field?",
+  "options": [
+   "It opposes the field, so the terminal voltage tends to fall",
+   "It aids the field, so the terminal voltage tends to rise",
+   "It only cross-magnetizes, distorting the field across the poles",
+   "It has no effect, since a capacitive load takes no real power"
+  ],
+  "answer": 1,
+  "explanation": "A current leading the excitation emf by $90^\\circ$ sets up an armature mmf along the field axis in the same direction as the field mmf, so it magnetizes. A lagging current at zero power factor is the demagnetizing case. Cross-magnetizing action belongs to current in phase with the emf. Reactive current still produces armature mmf even with no real power.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Alternator armature reaction",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-082",
+  "question": "An emergency lighting load of $600\\text{ W}$ must run for $2$ hours from a $24\\text{ V}$ battery. Only $80\\%$ of the battery capacity may be discharged, and wiring and electronics are $90\\%$ efficient. What capacity is needed?",
+  "options": [
+   "$36.0\\text{ Ah}$",
+   "$50.0\\text{ Ah}$",
+   "$69.4\\text{ Ah}$",
+   "$62.5\\text{ Ah}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $600$ W, $2$ h, $24$ V, depth $0.80$, efficiency $0.90$\nFormula: $C = \\dfrac{Pt}{V\\,d\\,\\eta}$\nSubstitution: $1\\,200/(24 \\times 0.80 \\times 0.90)$\nAnswer: $69.4\\text{ Ah}$.\n$50.0\\text{ Ah}$ ignores both the depth limit and the efficiency. $62.5\\text{ Ah}$ leaves out the efficiency. $36.0\\text{ Ah}$ multiplies by the two factors instead of dividing.",
+  "difficulty": "medium",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Emergency lighting: battery capacity",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-083",
+  "question": "A bar of p-type semiconductor carries current in the $+x$ direction in a magnetic field directed along $+z$. Which face of the bar becomes positive?",
+  "options": [
+   "The $+y$ face, as the holes are pushed toward it",
+   "The $+z$ face, as the holes drift along the field",
+   "The $-y$ face, as the holes are pushed toward it",
+   "Neither, as the current and field are at right angles"
+  ],
+  "answer": 2,
+  "explanation": "Holes drift with the current, along $+x$, and the force $q\\mathbf{v}\\times\\mathbf{B}$ on a positive charge is along $\\hat{x}\\times\\hat{z} = -\\hat{y}$. Collecting on the $-y$ face, they make it positive. The $+y$ direction would follow from reversing the cross product. The magnetic force is always at right angles to the field, so it cannot push charge along $z$. Right angles between current and field give the largest Hall voltage, not none.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Hall effect",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-084",
+  "question": "At a bus with $X_1 = X_2 = 0.20$ and $X_0 = 0.10$ pu and $1.0$ pu prefault voltage, phase a is bolted to ground. What is the voltage to ground of phase b during the fault, in per unit?",
+  "options": [
+   "$0.872\\text{ pu}$",
+   "$1.73\\text{ pu}$",
+   "$1.00\\text{ pu}$",
+   "$0.917\\text{ pu}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $X_1 = X_2 = 0.20$, $X_0 = 0.10$ pu\nFormula: $I_1 = 1/j(X_1 + X_2 + X_0)$; $V_b = V_0 + a^2V_1 + aV_2$\nSubstitution: $V_0 = -0.20$, $V_1 = 0.60$, $V_2 = -0.40$ pu\nAnswer: $0.917\\text{ pu}$.\n$1.00\\text{ pu}$ assumes the sound phases keep their prefault voltage. $0.872\\text{ pu}$ leaves out the zero-sequence voltage. $1.73\\text{ pu}$ applies the ungrounded-system rise to line voltage.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Unfaulted phase voltages in a ground fault",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-085",
+  "question": "On a balanced lagging load at $400\\text{ V}$ and $20\\text{ A}$ with power factor $0.80$, a wattmeter has its current coil in line a and its potential coil across lines b and c. What does its magnitude read?",
+  "options": [
+   "$2\\,770\\text{ W}$",
+   "$4\\,800\\text{ W}$",
+   "$8\\,310\\text{ W}$",
+   "$6\\,400\\text{ W}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_L = 400$ V, $I_L = 20$ A, $\\sin\\theta = 0.6$\nFormula: the angle between $V_{bc}$ and $I_a$ is $90^\\circ - \\theta$, so $W = V_LI_L\\sin\\theta$\nSubstitution: $400(20)(0.6)$\nAnswer: $4\\,800\\text{ W}$.\n$6\\,400\\text{ W}$ takes $V_LI_L\\cos\\theta$, as if the angle between the coil voltage and current were $\\theta$. $8\\,310\\text{ W}$ reads the three-phase reactive power. $2\\,770\\text{ W}$ uses the phase voltage across the potential coil.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "Reactive power measurement with one wattmeter",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-086",
+  "question": "A signal flow graph has one forward path of gain $20$ and three loops of gains $-2$, $-3$ and $-4$. Only the loops of gain $-2$ and $-3$ do not touch each other, and the forward path touches all three. What is the overall gain?",
+  "options": [
+   "$3.75$",
+   "$2.00$",
+   "$1.25$",
+   "$5.00$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P_1 = 20$; loops $-2$, $-3$, $-4$\nFormula: $T = P_1\\Delta_1/\\Delta$, $\\Delta = 1 - \\Sigma L + \\Sigma L_iL_j$\nSubstitution: $\\Delta = 1 + 9 + 6 = 16$, $\\Delta_1 = 1$\nAnswer: $1.25$.\n$2.00$ leaves out the product of the two non-touching loops. $5.00$ subtracts the product of the non-touching loops. $3.75$ multiplies the path by a cofactor although it touches every loop.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Mason's gain formula",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-087",
+  "question": "A moving-iron voltmeter and a permanent-magnet moving-coil voltmeter are both connected across an ideal half-wave rectified sine voltage of $100\\text{ V}$ peak. Which readings are expected, moving-iron first?",
+  "options": [
+   "31.8 V and 50.0 V, one responding to average and the other to rms value",
+   "50.0 V and 50.0 V, both instruments being calibrated to read in rms terms",
+   "50.0 V and 31.8 V, one responding to rms value and the other to average",
+   "70.7 V and 63.7 V, the values for a full sine wave before rectification"
+  ],
+  "answer": 2,
+  "explanation": "For a half-wave sine the rms value is $V_m/2 = 50.0$ V and the average is $V_m/\\pi = 31.8$ V. With half of each cycle missing, both the rms and the average are smaller. The moving-iron instrument follows the rms value, the moving-coil the average. A moving-coil meter used on its own indicates the average.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrument response to rectified waveforms",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-088",
+  "question": "A branch consisting of an ideal $12\\text{ V}$ source in parallel with a $4\\,\\Omega$ resistor feeds a load at its two terminals. Seen from the load, to what is the branch equivalent?",
+  "options": [
+   "A 12 V source in series with 4 Ω, since the resistor sets the internal resistance",
+   "A 3 A current source in parallel with 4 Ω, since source transformation applies here",
+   "A 6 V source in series with 2 Ω, since the resistor divides the source voltage in half",
+   "The ideal 12 V source alone, since the parallel resistor does not change the terminal voltage"
+  ],
+  "answer": 3,
+  "explanation": "The source holds 12 V across its terminals whatever current the resistor and load draw. The resistor is across the source, not in series with it; the terminal voltage stays 12 V at any load. Transformation needs a resistance in series with the voltage source. A resistor straight across an ideal source divides nothing.",
+  "difficulty": "easy",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "Source transformation and equivalence",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-089",
+  "question": "A $20\\text{ MVA}$, $69/13.8\\text{ kV}$ delta-wye transformer has $200/5$ CTs connected in wye on the delta side and $1\\,500/5$ CTs connected in delta on the wye side. At full load, what current flows in the differential operating path?",
+  "options": [
+   "$9.01\\text{ A}$",
+   "$0.647\\text{ A}$",
+   "$2.57\\text{ A}$",
+   "$1.39\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I_H = 167.3$ A, $I_L = 836.7$ A\nFormula: $I_{d} = |\\sqrt3 I_L/300 - I_H/40|$\nSubstitution: $4.830 - 4.184$\nAnswer: $0.647\\text{ A}$.\n$1.39\\text{ A}$ ignores the $\\sqrt3$ increase given by the delta-connected CTs. $9.01\\text{ A}$ adds the two secondary currents, as for a reversed CT. $2.57\\text{ A}$ divides by $\\sqrt3$ for the delta connection.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Transformer differential protection",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "69 kV"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "13.8 kV"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "20 MVA"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left",
+     "label": "CT 200/5"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "CT 1500/5"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-090",
+  "question": "An induction motor draws $5.5$ times its full-load current when started direct on line, and its full-load slip is $4\\%$. Neglecting magnetizing current, what is its starting torque as a multiple of full-load torque?",
+  "options": [
+   "$30.3$",
+   "$1.21$",
+   "$0.403$",
+   "$0.220$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I_{st}/I_{fl} = 5.5$, $s_{fl} = 0.04$\nFormula: $T_{st}/T_{fl} = (I_{st}/I_{fl})^2 s_{fl}$\nSubstitution: $30.25(0.04)$\nAnswer: $1.21$.\n$30.3$ leaves out the slip ratio. $0.220$ does not square the current ratio. $0.403$ applies the one-third factor of wye-delta starting to a direct start.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction motor torque and current relation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-091",
+  "question": "In the circuit shown, what current flows downward in the $10\\,\\Omega$ resistor at node b?",
+  "options": [
+   "$2.00\\text{ A}$",
+   "$2.67\\text{ A}$",
+   "$1.33\\text{ A}$",
+   "$1.00\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $30$ V, $2$ A from node b to node c\nFormula: KCL at b: $\\dfrac{30 - V_b}{5} = \\dfrac{V_b}{10} + 2$\nSubstitution: $6 - 2 = 0.3V_b$, $V_b = 13.33$ V\nAnswer: $1.33\\text{ A}$.\n$2.67\\text{ A}$ reverses the direction of the current source. $2.00\\text{ A}$ treats the current source branch as open with no current drawn from node b. $1.00\\text{ A}$ also connects the other 10 Ω resistor to node b.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "Nodal analysis with a current source",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      4
+     ],
+     "label": "30 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      4
+     ],
+     "to": [
+      3,
+      4
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      4
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      3,
+      4
+     ],
+     "to": [
+      8,
+      4
+     ],
+     "label": "2 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      8,
+      4
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      8,
+      6
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      4
+     ],
+     "to": [
+      0,
+      6
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      8,
+      4
+     ],
+     "to": [
+      8,
+      6
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      3,
+      4.6
+     ],
+     "text": "b"
+    },
+    {
+     "at": [
+      8.6,
+      4
+     ],
+     "text": "c"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-092",
+  "question": "A $10\\text{ kVA}$, $2\\,300/230\\text{ V}$ transformer is short-circuit tested from the high side: $96\\text{ V}$, $4.35\\text{ A}$, $190\\text{ W}$. Using the approximate regulation formula, what is its regulation at rated load, $0.80$ power factor lagging?",
+  "options": [
+   "$3.75\\%$",
+   "$1.52\\%$",
+   "$3.34\\%$",
+   "$4.17\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_{sc} = 96$ V, $I_{sc} = 4.35$ A, $P_{sc} = 190$ W\nFormula: $\\%VR = I(R\\cos\\theta + X\\sin\\theta)/V \\times 100$\nSubstitution: $R = 10.0\\,\\Omega$, $X = 19.7\\,\\Omega$\nAnswer: $3.75\\%$.\n$1.52\\%$ keeps the resistive drop and leaves out the reactive term. $3.34\\%$ treats the whole impedance as resistance at this power factor. $4.17\\%$ gives the per-unit impedance in per cent instead of the regulation.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 1: DC machines and transformers",
+  "reference": "Transformer short-circuit test and regulation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-093",
+  "question": "A $100\\text{ MW}$ steam unit has a thermal efficiency of $36\\%$, and $85\\%$ of the heat not converted goes to the condenser. The cooling water, with $c = 4.187\\text{ kJ/kg}\\cdot\\text{K}$, rises $8\\text{ K}$. What cooling water flow is needed?",
+  "options": [
+   "$2\\,990\\text{ kg/s}$",
+   "$5\\,310\\text{ kg/s}$",
+   "$7\\,050\\text{ kg/s}$",
+   "$4\\,510\\text{ kg/s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $100$ MW, $\\eta = 0.36$, $85\\%$ to the condenser, $\\Delta T = 8$ K\nFormula: $Q_c = 0.85(P/\\eta - P)$; $\\dot m = Q_c/(c\\,\\Delta T)$\nSubstitution: $Q_c = 151.1$ MW; $\\dot m = 151\\,100/33.50$\nAnswer: $4\\,510\\text{ kg/s}$.\n$5\\,310\\text{ kg/s}$ sends all the unconverted heat to the condenser. $7\\,050\\text{ kg/s}$ takes $85\\%$ of the heat input instead of the unconverted heat. $2\\,990\\text{ kg/s}$ removes heat equal to the electrical output.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Thermal plant heat balance: cooling water",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-094",
+  "question": "A DC chopper feeds a motor from $220\\text{ V}$ at $500\\text{ Hz}$. The average motor current is $30\\text{ A}$, the armature resistance is $0.5\\,\\Omega$ and the back emf is $117\\text{ V}$. Neglecting device drops and with continuous current, what on-time does the chopper need?",
+  "options": [
+   "$1.20\\text{ ms}$",
+   "$1.06\\text{ ms}$",
+   "$0.800\\text{ ms}$",
+   "$0.927\\text{ ms}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_s = 220$ V, $T = 2$ ms, $E = 117$ V, $I_aR_a = 15$ V\nFormula: $V_a = DV_s = E + I_aR_a$\nSubstitution: $D = 132/220 = 0.60$\nAnswer: $1.20\\text{ ms}$.\n$1.06\\text{ ms}$ leaves out the armature resistance drop. $0.927\\text{ ms}$ subtracts the resistance drop, as for a generator. $0.800\\text{ ms}$ gives the off-time of each period.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Chopper-fed DC motor",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "220 V"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "chopper"
+    },
+    {
+     "kind": "diode",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "D"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "0.5 Ω"
+    },
+    {
+     "kind": "voltage-source",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "117 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-095",
+  "question": "A $9.1\\text{ V}$, $1\\text{ W}$ zener needs at least $10\\text{ mA}$ to regulate and feeds a $910\\,\\Omega$ load that may be disconnected. The input varies from $14$ to $18\\text{ V}$. What is the largest series resistance that still keeps regulation under every condition?",
+  "options": [
+   "$490\\,\\Omega$",
+   "$245\\,\\Omega$",
+   "$81.0\\,\\Omega$",
+   "$445\\,\\Omega$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_Z = 9.1$ V, $I_{Z,min} = 10$ mA, $I_L = 10$ mA, $V_{in,min} = 14$ V\nFormula: $R_{max} = (V_{in,min} - V_Z)/(I_{Z,min} + I_L)$\nSubstitution: $4.9/0.020$\nAnswer: $245\\,\\Omega$.\n$490\\,\\Omega$ gives the load no current in the low-input case. $445\\,\\Omega$ checks regulation at the highest input instead of the lowest. $81.0\\,\\Omega$ gives the smallest resistance that protects the zener, not the largest.",
+  "difficulty": "hard",
+  "topic": "Electronics and communications",
+  "reference": "Zener regulator design limits",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "14–18 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "R = ?"
+    },
+    {
+     "kind": "zener",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "9.1 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "910 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-b01-096",
+  "question": "A $150\\text{ kVA}$, $230\\text{ V}$ three-phase transformer has $2\\%$ impedance. Running motors on its secondary total $100\\text{ A}$ full load and can be taken to feed back $4$ times that current into a fault. Neglecting source impedance, what symmetrical fault current must the secondary main breaker's bus be rated for?",
+  "options": [
+   "$33.0\\text{ kA}$",
+   "$19.2\\text{ kA}$",
+   "$18.8\\text{ kA}$",
+   "$38.8\\text{ kA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $S = 150$ kVA, $V = 230$ V, $Z = 2\\%$, motors $100$ A\nFormula: $I_{sc} = I_{FL}/Z_{pu} + 4I_M$\nSubstitution: $I_{FL} = 377$ A\nAnswer: $19.2\\text{ kA}$.\n$18.8\\text{ kA}$ leaves out the motor contribution. $33.0\\text{ kA}$ leaves $\\sqrt3$ out of the transformer full-load current. $38.8\\text{ kA}$ divides the motor contribution by the transformer impedance as well.",
+  "difficulty": "hard",
+  "topic": "Electrical systems and illumination design",
+  "reference": "Short-circuit current with motor contribution",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Primary"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "230 V"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "150 kVA, 2%"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "motor",
+     "side": "right",
+     "label": "100 A"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "3-ph"
+   }
+  }
+ },
+ {
+  "id": "eeps-b01-097",
+  "question": "A line section has $A = D = 0.95$ and $B = j60\\,\\Omega$. Two such sections are connected end to end to form one line. What is the $A$ constant of the whole line?",
+  "options": [
+   "$0.805$",
+   "$0.903$",
+   "$1.00$",
+   "$1.90$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $A = D = 0.95$, $B = j60\\,\\Omega$\nFormula: $C = (AD - 1)/B$; cascade $A_{eq} = A^2 + BC$\nSubstitution: $0.9025 + (-0.0975)$\nAnswer: $0.805$.\n$0.903$ multiplies only the two $A$ constants and drops the $BC$ term. $1.90$ adds the two $A$ constants. $1.00$ takes $BC$ with the opposite sign, so that the result is unity.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Cascaded ABCD constants",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-098",
+  "question": "A $138\\text{ kV}$ line carries far less than its surge impedance loading late at night. Which equipment, switched in at the receiving end, would hold the voltage down?",
+  "options": [
+   "A shunt reactor, which absorbs the surplus reactive power made by the line",
+   "A series resistor, which drops the surplus voltage along the lightly loaded line",
+   "A shunt capacitor, which absorbs the surplus reactive power made by the line",
+   "A series capacitor, which cancels part of the reactance of the lightly loaded line"
+  ],
+  "answer": 0,
+  "explanation": "A lightly loaded line generates more reactive power in its capacitance than it absorbs in its inductance, raising the voltage; a shunt reactor absorbs the excess. A shunt capacitor supplies reactive power and would push the voltage higher. Series compensation raises the transfer limit and does little about charging reactive power. With so little current the drop would be small, and the losses would be permanent.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Reactive compensation of lines",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-099",
+  "question": "A station has four $25\\text{ MW}$ units and supplies a peak demand of $70\\text{ MW}$. Its annual load factor is $0.60$. What is its annual plant capacity factor?",
+  "options": [
+   "$0.420$",
+   "$0.857$",
+   "$0.700$",
+   "$0.560$"
+  ],
+  "answer": 0,
+  "explanation": "Given: installed $100$ MW, peak $70$ MW, $LF = 0.60$\nFormula: $CF = LF \\times P_{max}/P_{installed}$\nSubstitution: $0.60(70/100)$\nAnswer: $0.420$.\n$0.857$ multiplies the load factor by the reserve ratio the wrong way up. $0.560$ leaves the reserve unit out of the installed capacity. $0.700$ gives the utilization factor.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Power plant factors",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-b01-100",
+  "question": "A $0.20\\text{ H}$ coil carrying $10\\text{ A}$ is suddenly switched into series with an unenergized $0.30\\text{ H}$ coil, so that both must carry the same current. Mutual coupling and resistance drop during switching are neglected. How much stored energy is lost in the switching?",
+  "options": [
+   "$6.00\\text{ J}$",
+   "$3.75\\text{ J}$",
+   "$4.00\\text{ J}$",
+   "$10.0\\text{ J}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $L_1 = 0.20$ H at $10$ A, $L_2 = 0.30$ H at $0$\nFormula: flux linkage is conserved: $L_1I_1 = (L_1 + L_2)I$\nSubstitution: $I = 2.0/0.50 = 4$ A; $W$ falls from $10$ J to $4$ J\nAnswer: $6.00\\text{ J}$.\n$4.00\\text{ J}$ is the energy that remains. $10.0\\text{ J}$ takes all the initial energy as lost. $3.75\\text{ J}$ assumes the current simply halves to $5$ A.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "Switching of inductors: conservation of flux linkage",
+  "category": "problem",
+  "math": true
+ }
+]

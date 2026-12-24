@@ -600,68 +600,20 @@
   },
   {
     "id": "eeps-b03-018",
-    "question": "A distance relay at bus A looks along line AB of $16\\,\\Omega$ and beyond. A source at bus B feeds a current into a fault on line BC equal to $1.5$ times the current from A. For a fault $10\\,\\Omega$ down line BC, what impedance does the relay measure?",
+    "question": "A control area is scheduled to export $200\\text{ MW}$ but is exporting $230\\text{ MW}$ while the frequency of the $60\\text{ Hz}$ system is $59.95\\text{ Hz}$. Its frequency bias is $500\\text{ MW/Hz}$, taken as positive. With $\\text{ACE} = \\Delta P_{tie} + B\\,\\Delta f$, what is its area control error?",
     "options": [
-      "$26.0\\,\\Omega$",
-      "$31.0\\,\\Omega$",
-      "$20.0\\,\\Omega$",
-      "$41.0\\,\\Omega$"
+      "$+55.0\\text{ MW}$",
+      "$-5.0\\text{ MW}$",
+      "$+30.0\\text{ MW}$",
+      "$+5.0\\text{ MW}$"
     ],
     "answer": 3,
-    "explanation": "Given: $Z_{AB} = 16$, fault $10\\,\\Omega$ beyond B, $I_B = 1.5I_A$\nFormula: $Z = Z_{AB} + (1 + I_B/I_A)Z_{BF}$\nSubstitution: $16 + 2.5(10)$\nAnswer: $41.0\\,\\Omega$.\n$26.0\\,\\Omega$ ignores the infeed from bus B. $31.0\\,\\Omega$ multiplies the far section by the infeed ratio instead of the total current ratio. $20.0\\,\\Omega$ divides the far section by the current ratio.",
+    "explanation": "Given: $\\Delta P_{tie} = 230 - 200 = 30$ MW, $\\Delta f = 59.95 - 60 = -0.05$ Hz\nFormula: $\\text{ACE} = \\Delta P_{tie} + B\\,\\Delta f$\nSubstitution: $30 + 500(-0.05)$\nAnswer: $+5.0\\text{ MW}$, a small over-generation once its help to the low frequency is credited.\n$+55.0\\text{ MW}$ takes the frequency error as positive. $-5.0\\text{ MW}$ reverses the signs of both terms. $+30.0\\text{ MW}$ looks at the tie line only.",
     "difficulty": "hard",
     "topic": "Power system analysis",
-    "reference": "Distance relay with infeed",
+    "reference": "Load frequency control: area control error",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "oneline",
-      "buses": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0,
-          "label": "A"
-        },
-        {
-          "id": "B",
-          "x": 4,
-          "y": 0,
-          "label": "B"
-        },
-        {
-          "id": "C",
-          "x": 8,
-          "y": 0,
-          "label": "C"
-        }
-      ],
-      "branches": [
-        {
-          "from": "A",
-          "to": "B",
-          "kind": "line",
-          "label": "16 Ω"
-        },
-        {
-          "from": "B",
-          "to": "C",
-          "kind": "line"
-        }
-      ],
-      "devices": [
-        {
-          "bus": "A",
-          "kind": "grid",
-          "side": "left"
-        },
-        {
-          "bus": "B",
-          "kind": "generator",
-          "side": "down"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "eeps-b03-019",
@@ -1122,18 +1074,18 @@
   },
   {
     "id": "eeps-b03-033",
-    "question": "At a point the phase a sequence voltages are $V_0 = 10\\angle 0^\\circ$, $V_1 = 230\\angle 0^\\circ$, $V_2 = 40\\angle 60^\\circ\\text{ V}$ and the sequence currents are $I_0 = 2\\angle 0^\\circ$, $I_1 = 20\\angle -30^\\circ$, $I_2 = 10\\angle 60^\\circ\\text{ A}$. What total three-phase real power flows?",
+    "question": "A distribution feeder has a load factor of $0.60$ and a loss of $120\\text{ kW}$ at peak load. Taking the loss factor as $0.3\\,LF + 0.7\\,LF^2$, where $LF$ is the load factor, what energy is lost in the feeder in a year of $8\\,760\\text{ h}$?",
     "options": [
-      "$15.1\\text{ kW}$",
-      "$4.40\\text{ kW}$",
-      "$12.0\\text{ kW}$",
-      "$13.2\\text{ kW}$"
+      "$631\\text{ MWh}$",
+      "$378\\text{ MWh}$",
+      "$1\\,050\\text{ MWh}$",
+      "$454\\text{ MWh}$"
     ],
     "answer": 3,
-    "explanation": "Given: the six sequence phasors\nFormula: $S = 3(V_0I_0^* + V_1I_1^* + V_2I_2^*)$\nSubstitution: $P = 3(20 + 4600\\cos 30^\\circ + 400)$ W\nAnswer: $13.2\\text{ kW}$.\n$4.40\\text{ kW}$ leaves out the factor of 3 for the three phases. $12.0\\text{ kW}$ counts the positive-sequence power only. $15.1\\text{ kW}$ multiplies magnitudes and ignores the phase angles.",
+    "explanation": "Given: $LF = 0.60$, peak loss $120$ kW\nFormula: loss factor $= 0.3LF + 0.7LF^2$; energy $=$ peak loss $\\times$ loss factor $\\times\\,8\\,760$\nSubstitution: loss factor $= 0.432$; $120(0.432)(8\\,760)$\nAnswer: $454\\text{ MWh}$\n$631\\text{ MWh}$ uses the load factor itself. $378\\text{ MWh}$ uses only its square. $1\\,050\\text{ MWh}$ assumes the peak loss all year.",
     "difficulty": "hard",
     "topic": "Power system analysis",
-    "reference": "Power from symmetrical components",
+    "reference": "Distribution: loss factor",
     "category": "problem",
     "math": true
   },

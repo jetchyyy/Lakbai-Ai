@@ -127,8 +127,7 @@ def eeps_b03_069():
 
 
 def eeps_b03_070():
-    kp=0.6*20; ti=4/2
-    return kp/ti
+    return 2.00*65/100
 
 
 def eeps_b03_071():
@@ -158,7 +157,9 @@ def eeps_b03_074():
 
 
 def eeps_b03_075():
-    return max((k/1000 for k in range(1,5000)),key=lambda h: h/(h*h+2.25)**1.5)
+    cost = lambda f: 3000/cos(f) + 900*(tan(acos(0.70)) - tan(f))
+    best = min((k/100000 for k in range(0, 79000)), key=cost)
+    return round(cos(best), 4)
 
 
 def eeps_b03_076():
@@ -208,8 +209,8 @@ def eeps_b03_084():
 
 
 def eeps_b03_085():
-    types=['slack']+['pv']*5+['pq']*24
-    return float(sum(t!='slack' for t in types)+sum(t=='pq' for t in types))
+    I, R, V = 2000, 10, 500e3
+    return 100*2*I**2*R/(2*V*I)
 
 
 def eeps_b03_086():

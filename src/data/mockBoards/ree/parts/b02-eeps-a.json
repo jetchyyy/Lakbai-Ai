@@ -1247,18 +1247,18 @@
   },
   {
     "id": "eeps-b02-040",
-    "question": "For an overhead line, take the disruptive critical voltage to neutral as $21.2\\,m_0\\,\\delta\\,r\\ln(D/r)$ kV rms, with $r$ and $D$ in cm. With $r = 1.0\\text{ cm}$, $D = 3.0\\text{ m}$, $m_0 = 0.85$ and $\\delta = 0.95$, what line-to-line voltage starts corona on this three-phase line?",
+    "question": "A breaker on a $69\\text{ kV}$ solidly grounded system clears a fault to ground at current zero, when the phase voltage is at its peak. The recovery voltage oscillates undamped at $10\\text{ kHz}$ and swings to twice that peak. What is its average rate of rise up to the first peak?",
     "options": [
-      "$199\\text{ kV}$",
-      "$97.6\\text{ kV}$",
-      "$169\\text{ kV}$",
-      "$32.6\\text{ kV}$"
+      "$1.13\\text{ kV/µs}$",
+      "$3.90\\text{ kV/µs}$",
+      "$2.25\\text{ kV/µs}$",
+      "$1.59\\text{ kV/µs}$"
     ],
     "answer": 2,
-    "explanation": "Given: $r = 1.0$ cm, $D = 300$ cm, $m_0 = 0.85$, $\\delta = 0.95$\nFormula: $V_{LL} = \\sqrt3\\,(21.2\\,m_0\\delta r\\ln(D/r))$\nSubstitution: $V_{ph} = 97.6$ kV\nAnswer: $169\\text{ kV}$.\n$97.6\\text{ kV}$ gives the voltage to neutral instead of line to line. $32.6\\text{ kV}$ leaves $D$ in metres while $r$ is in centimetres. $199\\text{ kV}$ leaves out the surface irregularity factor.",
+    "explanation": "Given: $69$ kV line to line, $f_0 = 10$ kHz\nFormula: peak $= 2V_m$ with $V_m = \\dfrac{\\sqrt2}{\\sqrt3}V_{LL}$; time to peak $= \\dfrac{1}{2f_0}$\nSubstitution: $V_m = 56.3$ kV; $112.7/50$\nAnswer: $2.25\\text{ kV/µs}$\n$1.13\\text{ kV/µs}$ forgets that the swing reaches twice the peak. $3.90\\text{ kV/µs}$ uses the line-to-line peak. $1.59\\text{ kV/µs}$ uses the rms phase voltage.",
     "difficulty": "hard",
     "topic": "Power system analysis",
-    "reference": "Corona: disruptive critical voltage",
+    "reference": "Circuit breakers: transient recovery voltage",
     "category": "problem",
     "math": true
   },

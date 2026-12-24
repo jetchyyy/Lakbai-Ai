@@ -361,18 +361,18 @@
   },
   {
     "id": "esas-b03-073",
-    "question": "A firm sells a test instrument whose book value is ₱200,000 for ₱300,000. The gain over book value is taxed at $25\\%$. What after-tax cash does the sale bring in?",
+    "question": "A cooperative borrows ₱1,000,000 for 5 years, paying the lender only the interest of $10\\%$ at the end of each year. To repay the principal, it also makes equal end-of-year deposits into a fund earning $6\\%$. What is the total yearly outlay?",
     "options": [
-      "₱300,000",
-      "₱225,000",
-      "₱275,000",
-      "₱250,000"
+      "₱263,797",
+      "₱177,396",
+      "₱277,396",
+      "₱300,000"
     ],
     "answer": 2,
-    "explanation": "Given: price 300,000; book value 200,000; tax 25%\nFormula: cash $=$ price $-\\,t$(price $-$ book value)\nSubstitution: $300\\,000 - 0.25(100\\,000)$\nAnswer: ₱275,000\n₱225,000 taxes the whole selling price. ₱300,000 ignores the tax. ₱250,000 taxes the book value instead of the gain.",
+    "explanation": "Given: loan ₱1,000,000, interest $10\\%$, fund at $6\\%$, $5$ years\nFormula: outlay $= 0.10P + P\\,\\dfrac{0.06}{1.06^5 - 1}$\nSubstitution: $100\\,000 + 177\\,396$\nAnswer: ₱277,396.\n₱263,797 amortizes the loan at $10\\%$, as if the fund also earned $10\\%$. ₱177,396 is the deposit alone. ₱300,000 sets aside one fifth of the principal each year and ignores the fund's interest.",
     "difficulty": "hard",
     "topic": "Engineering economics",
-    "reference": "After-tax salvage value",
+    "reference": "Engineering economics: sinking fund repayment",
     "category": "problem",
     "math": true
   },
@@ -705,18 +705,18 @@
   },
   {
     "id": "esas-b03-087",
-    "question": "A uniform thin rod $1.2\\text{ m}$ long swings with small amplitude about a horizontal pivot at one end. With $g = 9.81\\text{ m/s}^2$, what is its period?",
+    "question": "A resistor bank casing has $0.50\\text{ m}^2$ of surface at $400\\text{ K}$ with emissivity $0.80$, inside a large room at $300\\text{ K}$. With $\\sigma = 5.67\\times10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$, what net heat does it lose by radiation?",
     "options": [
-      "$1.79\\text{ s}$",
-      "$1.55\\text{ s}$",
-      "$2.20\\text{ s}$",
-      "$3.11\\text{ s}$"
+      "$397\\text{ W}$",
+      "$581\\text{ W}$",
+      "$496\\text{ W}$",
+      "$2.27\\text{ W}$"
     ],
     "answer": 0,
-    "explanation": "Given: $L = 1.2\\text{ m}$; pivot at one end\nFormula: physical pendulum $T = 2\\pi\\sqrt{I/(mgd)}$ with $I = mL^2/3$, $d = L/2$, so $T = 2\\pi\\sqrt{2L/(3g)}$\nSubstitution: $T = 2\\pi\\sqrt{2(1.2)/(3 \\times 9.81)}$\nAnswer: $1.79\\text{ s}$\n$2.20\\text{ s}$ treats it as a simple pendulum of length $L$. $1.55\\text{ s}$ treats it as a simple pendulum of length $L/2$. $3.11\\text{ s}$ uses the moment of inertia about one end with $d = L/6$.",
+    "explanation": "Given: $A = 0.50$ m$^2$, $\\varepsilon = 0.80$, $T = 400$ K, surroundings $300$ K\nFormula: $P = \\varepsilon\\sigma A(T^4 - T_0^4)$\nSubstitution: $0.80(5.67\\times10^{-8})(0.50)(400^4 - 300^4)$\nAnswer: $397\\text{ W}$\n$581\\text{ W}$ leaves out the heat received from the room. $496\\text{ W}$ takes the casing as a black body. $2.27\\text{ W}$ raises the temperature difference to the fourth power.",
     "difficulty": "medium",
     "topic": "Physics for engineers",
-    "reference": "Physical pendulum",
+    "reference": "Heat transfer: radiation",
     "category": "problem",
     "math": true
   },

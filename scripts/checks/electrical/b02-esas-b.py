@@ -110,7 +110,7 @@ def esas_b02_068():
 
 
 def esas_b02_074():
-    return 600/(1 - 0.40)
+    return 45 + 30 - 40
 
 
 def esas_b02_086():

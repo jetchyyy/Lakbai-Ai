@@ -1,0 +1,1701 @@
+[
+ {
+  "id": "emat-b01-001",
+  "question": "The region under $y = x^2$ from $x = 0$ to $x = 4$ is to be split into two parts of equal area by the vertical line $x = c$. What is $c$?",
+  "options": [
+   "$3.17$",
+   "$2.00$",
+   "$2.83$",
+   "$3.00$"
+  ],
+  "answer": 0,
+  "explanation": "Given: total area under $x^2$ on $[0, 4]$\nFormula: $\\int_0^c x^2\\,dx = \\tfrac{1}{2}\\int_0^4 x^2\\,dx$\nSubstitution: $c^3/3 = 32/3$, so $c^3 = 32$\nAnswer: $3.17$\n$2.00$ halves the interval, not the area. $2.83$ treats the area as growing with $x^2$, taking $4/\\sqrt{2}$. $3.00$ is the centroid of the region, which does not split the area equally.",
+  "difficulty": "medium",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus: area",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-002",
+  "question": "A sensor output is $y = -5$, $-1$ and $7$ at $x = 0$, $1$ and $2$. Using inverse interpolation, with $x$ written as a second-degree Lagrange polynomial in $y$, what value of $x$ gives $y = 0$?",
+  "options": [
+   "$1.16$",
+   "$1.13$",
+   "$1.20$",
+   "$0.833$"
+  ],
+  "answer": 2,
+  "explanation": "Given: points $(y, x) = (-5, 0), (-1, 1), (7, 2)$\nFormula: $x = \\sum x_i L_i(y)$ at $y = 0$\nSubstitution: $x = 1\\cdot\\dfrac{(5)(-7)}{(4)(-8)} + 2\\cdot\\dfrac{(5)(1)}{(12)(8)}$\nAnswer: $1.20$\n$1.16$ fits $y$ as a quadratic in $x$ and solves for its root, which is direct and not inverse interpolation. $1.13$ interpolates linearly between the two points that bracket zero. $0.833$ interpolates linearly between the two end points.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-003",
+  "question": "The equation $y'' + ay' + by = 0$ has a solution $y = e^{-3x}\\cos 4x$, with $a$ and $b$ constants. What is the value of $b$?",
+  "options": [
+   "$25.0$",
+   "$6.00$",
+   "$7.00$",
+   "$16.0$"
+  ],
+  "answer": 0,
+  "explanation": "Given: roots $r = -3 \\pm j4$\nFormula: $b = r_1 r_2 = \\alpha^2 + \\beta^2$\nSubstitution: $b = 9 + 16$\nAnswer: $25.0$\n$7.00$ takes $b = \\beta^2 - \\alpha^2$ instead of the sum of squares. $16.0$ uses only the frequency, $\\beta^2$, as if there were no damping. $6.00$ gives the coefficient $a$ instead of $b$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-004",
+  "question": "The current $i(t)$ is an odd function of $t$. What is the value of $\\displaystyle\\int_{-a}^{a} i(t)\\,dt$ for any $a > 0$ in its domain?",
+  "options": [
+   "Twice the integral from $0$ to $a$",
+   "Twice the integral from $-a$ to $0$",
+   "Zero, because the two halves cancel",
+   "Half the integral from $0$ to $a$"
+  ],
+  "answer": 2,
+  "explanation": "For an odd function $i(-t) = -i(t)$, so the area on the negative side is the negative of the area on the positive side. Doubling the half-range integral is the rule for even functions. Doubling either half ignores that the two halves have opposite signs. No symmetry rule halves the integral over one side.",
+  "difficulty": "easy",
+  "topic": "Integral calculus",
+  "reference": "Definite integrals of odd functions",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-005",
+  "question": "Every curve of the family $y = Cx^2 + x$, with $C$ an arbitrary constant, satisfies one differential equation $dy/dx = F(x, y)$. What is the value of $F$ at the point $(2, 10)$?",
+  "options": [
+   "$8.00$",
+   "$10.0$",
+   "$9.00$",
+   "$17.0$"
+  ],
+  "answer": 2,
+  "explanation": "Given: family $y = Cx^2 + x$\nFormula: $C = (y - x)/x^2$, so $y' = 2Cx + 1 = 2(y - x)/x + 1$\nSubstitution: $F = 2(8)/2 + 1$\nAnswer: $9.00$\n$8.00$ drops the derivative of the term $x$. $10.0$ eliminates the constant as if the family were $y = Cx^2$, giving $2y/x$. $17.0$ solves for $C$ with $x$ in place of $x^2$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: elimination of an arbitrary constant",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-006",
+  "question": "A p-chart monitors the fraction of defective solder joints in subgroups of $150$. The average fraction defective is $\\bar{p} = 0.040$. What is the three-sigma upper control limit?",
+  "options": [
+   "$0.0560$",
+   "$0.0714$",
+   "$0.628$",
+   "$0.0880$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\bar{p} = 0.040$, $n = 150$\nFormula: $\\text{UCL} = \\bar{p} + 3\\sqrt{\\bar{p}(1-\\bar{p})/n}$\nSubstitution: $0.040 + 3(0.016)$\nAnswer: $0.0880$\n$0.0560$ adds only one standard error. $0.0714$ uses the $95\\%$ value $1.96$ in place of three sigma. $0.628$ does not divide the variance by the subgroup size.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Statistical quality control: p-chart",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-007",
+  "question": "In the Cholesky factorization $A = LL^T$ of the matrix with rows $(4, 2, 2)$, $(2, 10, 7)$ and $(2, 7, 21)$, what is $l_{33}$?",
+  "options": [
+   "$4.12$",
+   "$4.47$",
+   "$16.0$",
+   "$4.00$"
+  ],
+  "answer": 3,
+  "explanation": "Given: symmetric positive definite $A$\nFormula: $l_{33} = \\sqrt{a_{33} - l_{31}^2 - l_{32}^2}$\nSubstitution: $l_{11} = 2$, $l_{21} = l_{31} = 1$, $l_{22} = 3$, $l_{32} = 2$, so $l_{33} = \\sqrt{21 - 1 - 4}$\nAnswer: $4.00$\n$4.47$ omits $l_{32}^2$. $4.12$ omits $l_{31}^2$. $16.0$ does not take the square root.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Cholesky factorization",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-008",
+  "question": "The number of defective connectors $X$ in a box follows a binomial distribution with mean $4.8$ and variance $3.84$. What is the number of connectors $n$ in a box?",
+  "options": [
+   "$6.00$",
+   "$19.2$",
+   "$24.0$",
+   "$96.0$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $np = 4.8$, $npq = 3.84$\nFormula: $q = npq/np$, $p = 1 - q$, $n = \\text{mean}/p$\nSubstitution: $q = 0.8$, $p = 0.2$, $n = 4.8/0.2$\nAnswer: $24.0$\n$6.00$ divides the mean by $0.8$, using $q$ where $p$ belongs. $96.0$ divides the variance by $p^2$. $19.2$ divides the variance by $p$ instead of the mean.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-009",
+  "question": "Of $80$ motors inspected, $30$ are from Plant X and $50$ from Plant Y. A total of $20$ have bearing noise, $12$ of them from Plant X. A motor picked at random is from Plant Y. What is the probability that it has no bearing noise?",
+  "options": [
+   "$0.700$",
+   "$0.160$",
+   "$0.525$",
+   "$0.840$"
+  ],
+  "answer": 3,
+  "explanation": "Given: Plant Y has $50$ motors, $20 - 12 = 8$ of them noisy\nFormula: $P(\\bar{N}\\mid Y) = n(Y \\cap \\bar{N})/n(Y)$\nSubstitution: $(50 - 8)/50$\nAnswer: $0.840$\n$0.525$ is the joint probability of Plant Y and no noise, out of all 80 motors. $0.700$ conditions the other way: the chance of Plant Y given that there is no noise. $0.160$ gives the chance that the Plant Y motor does have noise.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Probability and statistics",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-010",
+  "question": "A $2.0\\text{ m}$ by $2.0\\text{ m}$ vertical square inspection plate in the side of a cooling-water pit has its top edge $1.5\\text{ m}$ below the water surface. With $\\gamma = 9.81\\text{ kN/m}^3$, what is the moment of the water force on the plate about its top edge?",
+  "options": [
+   "$258\\text{ kN}\\cdot\\text{m}$",
+   "$98.1\\text{ kN}\\cdot\\text{m}$",
+   "$111\\text{ kN}\\cdot\\text{m}$",
+   "$52.3\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: width $2\\text{ m}$, depth below top edge $s$ from $0$ to $2\\text{ m}$, pressure $\\gamma(1.5 + s)$\nFormula: $M = \\int_0^2 \\gamma(1.5+s)(2)\\,s\\,ds$\nSubstitution: $M = 9.81(2)(3 + 8/3)$\nAnswer: $111\\text{ kN}\\cdot\\text{m}$\n$98.1\\text{ kN}\\cdot\\text{m}$ puts the resultant at the centre of the plate, not at the centre of pressure. $258\\text{ kN}\\cdot\\text{m}$ takes the moment about the water surface instead of the top edge. $52.3\\text{ kN}\\cdot\\text{m}$ ignores the $1.5\\text{ m}$ of water above the top edge.",
+  "difficulty": "hard",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-011",
+  "question": "A differentiable efficiency curve $\\eta(I)$ has $\\eta'(I) > 0$ for $I < I_0$ and $\\eta'(I) < 0$ for $I > I_0$ on the whole operating range. What can be concluded about $I = I_0$?",
+  "options": [
+   "It gives the greatest efficiency on the range",
+   "It is an inflection point of the efficiency curve",
+   "It gives a local maximum but maybe not the greatest",
+   "It gives the least efficiency on the range"
+  ],
+  "answer": 0,
+  "explanation": "The curve rises up to $I_0$ and falls afterwards, so no other current on the range can give a higher value. The least value would need the slope to change from negative to positive. An inflection point is where the concavity changes, which the sign of the first derivative alone does not show. Calling it only local ignores that the curve rises everywhere before it and falls everywhere after it.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "First derivative test",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-012",
+  "question": "Two parallel cable trays are drawn on a plan as the lines $3x + 4y - 10 = 0$ and $6x + 8y + 25 = 0$, with coordinates in metres. What is the perpendicular distance between the trays?",
+  "options": [
+   "$3.50\\text{ m}$",
+   "$4.50\\text{ m}$",
+   "$0.500\\text{ m}$",
+   "$7.00\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: second line divided by 2: $3x + 4y + 12.5 = 0$\nFormula: $d = |C_1 - C_2|/\\sqrt{A^2 + B^2}$\nSubstitution: $d = |-10 - 12.5|/5$\nAnswer: $4.50\\text{ m}$\n$7.00\\text{ m}$ subtracts $-10$ and $25$ without first dividing the second equation by 2. $0.500\\text{ m}$ subtracts the constants $10$ and $12.5$ without regard to their signs. $3.50\\text{ m}$ divides the unmatched constants by the norm 10 of the second line.",
+  "difficulty": "medium",
+  "topic": "Analytic geometry",
+  "reference": "Analytic geometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-013",
+  "question": "The region under $y = k x (6 - x)$ and above the $x$-axis, with $k > 0$, is revolved about the $x$-axis. For what value of $k$ is the volume $1\\,000\\text{ cm}^3$, if $x$ and $y$ are in centimetres?",
+  "options": [
+   "$1.23$",
+   "$1.47$",
+   "$1.96$",
+   "$1.11$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V = 1\\,000\\text{ cm}^3$, roots at $0$ and $6$\nFormula: $V = \\pi k^2\\int_0^6 x^2(6-x)^2\\,dx = \\pi k^2 (6^5/30)$\nSubstitution: $k^2 = 1\\,000/(259.2\\pi) = 1.228$\nAnswer: $1.11$\n$1.23$ does not take the square root after solving for $k^2$. $1.96$ omits the factor $\\pi$ of the disk method. $1.47$ uses Pappus with the area but takes the centroid height as the radius 3 cm.",
+  "difficulty": "hard",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-014",
+  "question": "A test of $H_0$: a new varnish does not raise mean breakdown strength gives a $p$-value of $0.30$ with only $4$ specimens per group. Which conclusion is justified?",
+  "options": [
+   "The data do not show a rise; a real one may be missed",
+   "The varnish raises strength with $70\\%$ certainty",
+   "The data prove the varnish leaves the strength unchanged",
+   "There is a $30\\%$ chance that the varnish has no effect"
+  ],
+  "answer": 0,
+  "explanation": "A large $p$-value means the data are compatible with no rise, and such small samples give low power to detect one. Failing to reject a null hypothesis never proves it. A $p$-value is computed assuming the null hypothesis is true, so it is not the chance that it is true. One minus the $p$-value is not the probability that the alternative is true.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Hypothesis testing: interpretation of p-values",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-015",
+  "question": "Let $g$ be the inverse function of $f(x) = x^3 + 2x + 1$. What is the value of $g'(4)$?",
+  "options": [
+   "$0.0200$",
+   "$0.200$",
+   "$0.250$",
+   "$5.00$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $f(1) = 4$, so $g(4) = 1$\nFormula: $g'(y) = 1/f'(g(y))$\nSubstitution: $1/(3(1)^2 + 2)$\nAnswer: $0.200$\n$0.0200$ evaluates $f'$ at $4$ instead of at $g(4) = 1$. $5.00$ is $f'(1)$ without taking the reciprocal. $0.250$ takes the reciprocal of $f(1)$.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus: derivative of an inverse function",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-016",
+  "question": "A lot of $12$ relays contains $3$ that are out of tolerance. A sample of $4$ is drawn without replacement. What is the probability that exactly $1$ relay in the sample is out of tolerance?",
+  "options": [
+   "$0.422$",
+   "$0.170$",
+   "$0.509$",
+   "$0.127$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $N = 12$, $3$ bad, $n = 4$\nFormula: hypergeometric, $\\dbinom{3}{1}\\dbinom{9}{3}\\big/\\dbinom{12}{4}$\nSubstitution: $3(84)/495$\nAnswer: $0.509$\n$0.422$ uses the binomial formula, as if each relay were put back. $0.170$ does not count the 3 ways of choosing which bad relay is drawn. $0.127$ finds the chance of one particular order and leaves out the other three.",
+  "difficulty": "hard",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-017",
+  "question": "The errors in three successive iterations of a root-finding method are $4.0\\times 10^{-2}$, $8.0\\times 10^{-3}$ and $5.9\\times 10^{-4}$. What order of convergence do these errors indicate?",
+  "options": [
+   "$0.617$",
+   "$2.00$",
+   "$2.71$",
+   "$1.62$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $e_1 = 0.040$, $e_2 = 0.0080$, $e_3 = 0.00059$\nFormula: $e_{n+1} \\approx C e_n^{\\,p}$, so $p = \\dfrac{\\ln(e_3/e_2)}{\\ln(e_2/e_1)}$\nSubstitution: $p = \\ln(0.07375)/\\ln(0.20)$\nAnswer: $1.62$\n$0.617$ inverts the ratio of the logarithms. $2.71$ divides the error reduction factors $13.6$ and $5$ without taking logarithms. $2.00$ assumes Newton-Raphson behaviour without using the errors.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: order of convergence",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-018",
+  "question": "A curve is given by $x = t^2 + 1$ and $y = t^3 - t$. What is the value of $\\dfrac{d^2y}{dx^2}$ at $t = 1$?",
+  "options": [
+   "$1.00$",
+   "$3.00$",
+   "$1.50$",
+   "$2.00$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $dx/dt = 2t$, $dy/dt = 3t^2 - 1$\nFormula: $\\dfrac{d^2y}{dx^2} = \\dfrac{d}{dt}\\left(\\dfrac{dy}{dx}\\right)\\div\\dfrac{dx}{dt}$\nSubstitution: $\\dfrac{dy}{dx} = \\dfrac{3t}{2} - \\dfrac{1}{2t}$; its derivative at $t=1$ is $2$; divide by $2$\nAnswer: $1.00$\n$3.00$ divides the second derivative of $y$ by that of $x$. $2.00$ differentiates $dy/dx$ with respect to $t$ and does not divide by $dx/dt$. $1.50$ divides $d^2y/dt^2$ by $(dx/dt)^2$ only.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-019",
+  "question": "A $4.0\\text{ m}$ wide corridor turns at a right angle into a $1.5\\text{ m}$ wide corridor. Neglecting the width of the conduit, what is the longest rigid conduit that can be carried horizontally around the corner?",
+  "options": [
+   "$5.50\\text{ m}$",
+   "$7.50\\text{ m}$",
+   "$7.78\\text{ m}$",
+   "$4.27\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: widths $a = 4.0\\text{ m}$, $b = 1.5\\text{ m}$\nFormula: minimize $L = a/\\sin\\theta + b/\\cos\\theta$; this gives $\\tan^3\\theta = a/b$ and $L = (a^{2/3} + b^{2/3})^{3/2}$\nSubstitution: $(2.520 + 1.310)^{3/2}$\nAnswer: $7.50\\text{ m}$\n$4.27\\text{ m}$ takes the diagonal of the corner rectangle. $7.78\\text{ m}$ holds the conduit at $45^\\circ$, which is optimal only for equal widths. $5.50\\text{ m}$ adds the two widths.",
+  "difficulty": "hard",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-020",
+  "question": "For $y'' + 2\\zeta\\omega y' + \\omega^2 y = 0$ with $\\omega > 0$, what form does the free response take when $\\zeta = 1$?",
+  "options": [
+   "$C_1\\cos\\omega t + C_2\\sin\\omega t$",
+   "$(C_1 + C_2 t)e^{-\\omega t}$",
+   "$(C_1 + C_2 e^{-\\omega t})t$",
+   "$C_1 e^{-\\omega t} + C_2 e^{\\omega t}$"
+  ],
+  "answer": 1,
+  "explanation": "With $\\zeta = 1$ the characteristic equation $(r + \\omega)^2 = 0$ has a repeated root $-\\omega$. A term in $e^{\\omega t}$ would grow, which positive damping cannot produce. A pure sinusoid is the undamped case $\\zeta = 0$. A repeated root multiplies one exponential by $t$; it does not multiply $t$ by the whole expression.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Second-order linear equations: critical damping",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-021",
+  "question": "When $f(x) = 2x^3 + ax^2 + bx - 6$ is divided by $(x - 2)$ the remainder is $20$, and $(x + 3)$ is a factor of $f(x)$. What is the value of $a$?",
+  "options": [
+   "$3.00$",
+   "$-21.0$",
+   "$-5.00$",
+   "$5.00$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $f(2) = 20$ and $f(-3) = 0$\nFormula: the remainder on division by $x - r$ is $f(r)$\nSubstitution: $4a + 2b = 10$ and $9a - 3b = 60$, so $2a + b = 5$ and $3a - b = 20$\nAnswer: $5.00$\n$-5.00$ is the value of $b$, not of $a$. $3.00$ sets $f(2) = 0$, as if $x - 2$ were also a factor. $-21.0$ uses $f(3) = 0$ for the factor $x + 3$ in place of $f(-3) = 0$.",
+  "difficulty": "hard",
+  "topic": "Algebra and complex numbers",
+  "reference": "Algebra and complex numbers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-022",
+  "question": "From a point on level ground $35.0\\text{ m}$ from the foot of a building, the angle of elevation of the bottom of a rooftop antenna is $40.0^\\circ$ and that of its top is $47.5^\\circ$. How tall is the antenna?",
+  "options": [
+   "$3.31\\text{ m}$",
+   "$8.83\\text{ m}$",
+   "$38.2\\text{ m}$",
+   "$4.61\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $d = 35.0\\text{ m}$, elevations $40.0^\\circ$ and $47.5^\\circ$\nFormula: $h = d(\\tan\\theta_2 - \\tan\\theta_1)$\nSubstitution: $h = 35.0(1.091 - 0.8391)$\nAnswer: $8.83\\text{ m}$\n$4.61\\text{ m}$ multiplies the distance by the tangent of the difference of the angles. $3.31\\text{ m}$ uses sines, as if $35\\text{ m}$ were the line of sight. $38.2\\text{ m}$ is the height of the antenna top above the ground, not the antenna length.",
+  "difficulty": "medium",
+  "topic": "Trigonometry",
+  "reference": "Trigonometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-023",
+  "question": "A joint distribution of two relay flags is $P(0,0) = 0.40$, $P(0,1) = 0.20$, $P(1,0) = 0.10$, $P(1,1) = 0.30$, where each pair is $(X, Y)$. What is the covariance of $X$ and $Y$?",
+  "options": [
+   "$0.300$",
+   "$0.200$",
+   "$0.210$",
+   "$0.100$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P(X=1) = 0.40$, $P(Y=1) = 0.50$\nFormula: $\\text{Cov} = E[XY] - E[X]E[Y]$\nSubstitution: $0.30 - 0.40(0.50)$\nAnswer: $0.100$\n$0.300$ reports $E[XY]$ without subtracting the product of the means. $0.210$ uses the joint probability $P(1,1)$ in place of each marginal mean. $0.200$ reports the product of the means.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-024",
+  "question": "A feeder's peak demand grows by $6\\%$ each year, compounded yearly. After how many years will the peak demand be $2.5$ times its present value?",
+  "options": [
+   "$15.7\\text{ years}$",
+   "$6.96\\text{ years}$",
+   "$15.3\\text{ years}$",
+   "$25.0\\text{ years}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: yearly factor $1.06$, target factor $2.5$\nFormula: $1.06^{n} = 2.5$, so $n = \\log 2.5/\\log 1.06$\nSubstitution: $n = 0.3979/0.02531$\nAnswer: $15.7\\text{ years}$\n$25.0\\text{ years}$ assumes straight-line growth of $6\\%$ of the present value each year. $6.96\\text{ years}$ uses $1.5$, the increase, as the required multiplier. $15.3\\text{ years}$ treats the growth as continuous, using $e^{0.06t}$.",
+  "difficulty": "medium",
+  "topic": "Algebra and complex numbers",
+  "reference": "Algebra and complex numbers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-025",
+  "question": "A trolley moving at $20\\text{ m/s}$ is braked so that its deceleration is $(2 + 0.02v^2)\\text{ m/s}^2$, where $v$ is its speed in m/s. How far does it travel before stopping?",
+  "options": [
+   "$20.0\\text{ m}$",
+   "$40.2\\text{ m}$",
+   "$80.5\\text{ m}$",
+   "$100\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $v_0 = 20$\nFormula: $v\\,\\dfrac{dv}{dx} = -(2 + 0.02v^2)$, so $x = \\int_0^{20}\\dfrac{v\\,dv}{2 + 0.02v^2}$\nSubstitution: $x = 25\\ln\\dfrac{2 + 8}{2} = 25\\ln 5$\nAnswer: $40.2\\text{ m}$\n$100\\text{ m}$ keeps only the constant part of the deceleration. $20.0\\text{ m}$ holds the deceleration at its initial value $10\\text{ m/s}^2$. $80.5\\text{ m}$ loses the factor $1/2$ that comes from integrating $v\\,dv$ over $v^2$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: velocity-dependent deceleration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-026",
+  "question": "Two independent protective devices detect a given fault with probabilities $0.92$ and $0.85$. What is the probability that exactly one of them detects it?",
+  "options": [
+   "$0.988$",
+   "$0.138$",
+   "$0.782$",
+   "$0.206$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $p_1 = 0.92$, $p_2 = 0.85$\nFormula: $p_1(1-p_2) + (1-p_1)p_2$\nSubstitution: $0.92(0.15) + 0.08(0.85)$\nAnswer: $0.206$\n$0.988$ is the chance that at least one device detects the fault. $0.782$ is the chance that both detect it. $0.138$ counts only the case where the first device alone detects it.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Probability and statistics",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-027",
+  "question": "The line $x - y + 1 = 0$ cuts the circle $x^2 + y^2 - 6x - 4y - 12 = 0$. What is the length of the chord between the two points of intersection?",
+  "options": [
+   "$4.80\\text{ units}$",
+   "$9.59\\text{ units}$",
+   "$9.17\\text{ units}$",
+   "$10.0\\text{ units}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: centre $(3, 2)$, radius $5$\nFormula: $c = 2\\sqrt{r^2 - d^2}$ with $d$ the distance from the centre to the line\nSubstitution: $d = |3 - 2 + 1|/\\sqrt{2} = \\sqrt{2}$\nAnswer: $9.59\\text{ units}$\n$4.80\\text{ units}$ gives half the chord. $9.17\\text{ units}$ uses the value $2$ of the line expression at the centre as the distance, without dividing by $\\sqrt{2}$. $10.0\\text{ units}$ is the diameter, as if the line passed through the centre.",
+  "difficulty": "hard",
+  "topic": "Analytic geometry",
+  "reference": "Analytic geometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-028",
+  "question": "What is the Laplace transform of $e^{-at}f(t)$, if $F(s)$ is the transform of $f(t)$?",
+  "options": [
+   "$F(s + a)$",
+   "$F(s - a)$",
+   "$e^{-as}F(s)$",
+   "$F(s)/(s + a)$"
+  ],
+  "answer": 0,
+  "explanation": "The factor $e^{-at}$ combines with $e^{-st}$ inside the integral, replacing $s$ by $s + a$. A shift to $s - a$ belongs to multiplication by $e^{at}$. An exponential factor in $s$ comes from a delay in time. Dividing by $s + a$ corresponds to a convolution with $e^{-at}$, not a product in time.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Laplace transforms: first shifting theorem",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-029",
+  "question": "Using the Gershgorin discs of the rows, what is the upper bound on the real eigenvalues of the matrix with rows $(6, 1, 1)$, $(2, 9, 1)$ and $(1, 1, 3)$?",
+  "options": [
+   "$9.00$",
+   "$10.0$",
+   "$11.0$",
+   "$12.0$"
+  ],
+  "answer": 3,
+  "explanation": "Given: row discs: centre $a_{ii}$, radius $\\sum_{j \\ne i}|a_{ij}|$\nFormula: upper bound $= \\max(a_{ii} + R_i)$\nSubstitution: $\\max(6 + 2,\\ 9 + 3,\\ 3 + 2)$\nAnswer: $12.0$\n$11.0$ uses the column discs instead of the row discs. $10.0$ adds only the entry to the right of the diagonal in the second row. $9.00$ takes the largest diagonal entry with no radius.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Gershgorin circle theorem",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-030",
+  "question": "The mean value of $f(x) = kx^2 + 2$ over $0 \\le x \\le 3$ is $14$. What is the value of $k$?",
+  "options": [
+   "$4.00$",
+   "$2.67$",
+   "$4.67$",
+   "$1.33$"
+  ],
+  "answer": 0,
+  "explanation": "Given: average $14$ on $[0, 3]$\nFormula: $\\frac{1}{3}\\int_0^3 (kx^2 + 2)\\,dx = 3k + 2$\nSubstitution: $3k + 2 = 14$\nAnswer: $4.00$\n$1.33$ sets the value at $x = 3$ minus 2 equal to 12 instead of averaging. $4.67$ sets the average of $kx^2$ alone equal to 14. $2.67$ averages the two end values, $(2 + 9k + 2)/2 = 14$.",
+  "difficulty": "medium",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-031",
+  "question": "Two instruments read the same $5$ voltages, and the differences (new minus reference) are $0.3$, $0.5$, $0.1$, $0.4$ and $0.2\\text{ V}$. For a paired $t$-test of zero mean difference, what is the test statistic?",
+  "options": [
+   "$1.90$",
+   "$26.8$",
+   "$4.24$",
+   "$4.74$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\bar{d} = 0.30$, $s_d = 0.1581$, $n = 5$\nFormula: $t = \\bar{d}/(s_d/\\sqrt{n})$\nSubstitution: $t = 0.30/(0.1581/\\sqrt{5})$\nAnswer: $4.24$\n$1.90$ does not divide the standard deviation by $\\sqrt{n}$. $4.74$ uses the population divisor $n$ for the standard deviation. $26.8$ uses the variance where the standard deviation belongs.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-032",
+  "question": "An approximation $\\pi \\approx 22/7$ is used. What is the percent relative error, taking $\\pi = 3.14159265$?",
+  "options": [
+   "$0.126\\%$",
+   "$0.00126\\%$",
+   "$0.0402\\%$",
+   "$0.000402\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: approximate $22/7$, true $3.14159265$\nFormula: $\\epsilon = |x - \\hat{x}|/|x| \\times 100$\nSubstitution: $0.001264/3.14159265 \\times 100$\nAnswer: $0.0402\\%$\n$0.00126\\%$ is the absolute error, not a percentage. $0.126\\%$ multiplies the absolute error by 100 without dividing by the true value. $0.000402\\%$ leaves the relative error as a fraction.",
+  "difficulty": "easy",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-033",
+  "question": "One of the three cube roots of a complex number $z$ is $2\\angle 100^\\circ$. What is the real part of the cube root of $z$ that lies in the fourth quadrant?",
+  "options": [
+   "$-0.347$",
+   "$1.88$",
+   "$-1.53$",
+   "$-0.684$"
+  ],
+  "answer": 1,
+  "explanation": "Given: one root $2\\angle 100^\\circ$\nFormula: the three cube roots share one magnitude and are spaced $120^\\circ$ apart\nSubstitution: roots at $100^\\circ$, $220^\\circ$ and $340^\\circ$; the fourth-quadrant one is $2\\angle 340^\\circ$\nAnswer: $1.88$\n$-0.684$ is the imaginary part of that root. $-1.53$ is the real part of the third-quadrant root. $-0.347$ is the real part of the given root.",
+  "difficulty": "hard",
+  "topic": "Algebra and complex numbers",
+  "reference": "Algebra and complex numbers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-034",
+  "question": "Both $f(x)$ and $g(x)$ grow without bound as $x \\to \\infty$, and $\\lim f'(x)/g'(x) = 0$. What does L'Hôpital's rule then state about $f$ and $g$?",
+  "options": [
+   "$g(x)/f(x)$ tends to zero",
+   "$f(x) - g(x)$ tends to zero",
+   "$f(x)/g(x)$ grows without bound",
+   "$f(x)/g(x)$ tends to zero"
+  ],
+  "answer": 3,
+  "explanation": "For the form $\\infty/\\infty$, the limit of the quotient equals the limit of the quotient of derivatives when that limit exists. The rule concerns the quotient and says nothing about the difference. A quotient that grows without bound would need $f'(x)/g'(x)$ to grow too. The reciprocal $g(x)/f(x)$ cannot shrink when $f(x)/g(x)$ already shrinks.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "L'Hôpital's rule",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-035",
+  "question": "The curve $y = ax^3 + bx^2 + 4$ has an inflection point at $x = 2$ and a slope of $-24$ there. What is the value of $a$?",
+  "options": [
+   "$-0.667$",
+   "$2.00$",
+   "$-12.0$",
+   "$-2.00$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $y''(2) = 0$, $y'(2) = -24$\nFormula: $y' = 3ax^2 + 2bx$, $y'' = 6ax + 2b$\nSubstitution: $b = -6a$ and $12a + 4b = -24$\nAnswer: $2.00$\n$-12.0$ gives $b$, the other coefficient. $-0.667$ takes $b = +6a$, a sign slip in solving the inflection condition. $-2.00$ ignores the $bx^2$ term and solves $12a = -24$.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-036",
+  "question": "A $95\\%$ confidence interval for the difference of two mean contact resistances, A minus B, is $-0.8$ to $-0.2\\text{ m}\\Omega$. What does it indicate at the $5\\%$ level?",
+  "options": [
+   "Every A reading is below every B reading",
+   "Contact A has a lower mean resistance than B",
+   "The two mean resistances cannot be told apart",
+   "Contact A has a higher mean resistance than B"
+  ],
+  "answer": 1,
+  "explanation": "Zero lies outside the interval and the difference is negative, so the mean for A is significantly lower. A higher mean for A would need positive limits. Saying the means cannot be told apart would need the interval to include zero. The interval concerns the means, not individual readings.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Confidence intervals and two-sided tests",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-037",
+  "question": "A power series $y = \\sum a_n x^n$ solves $y'' - xy = 0$ with $y(0) = 1$ and $y'(0) = 0$. What is the coefficient $a_6$?",
+  "options": [
+   "$0.00139$",
+   "$0.0278$",
+   "$0.0333$",
+   "$0.00556$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $a_0 = 1$, $a_1 = 0$\nFormula: $(n+2)(n+1)a_{n+2} = a_{n-1}$\nSubstitution: $a_3 = 1/6$, $a_6 = a_3/30 = 1/180$\nAnswer: $0.00556$\n$0.00139$ is $1/6!$, the pattern of an exponential series. $0.0333$ leaves out $a_3$ and takes $1/30$. $0.0278$ reuses the factor $6$ of the first step and takes $1/36$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: power series solution",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-038",
+  "question": "The response of a filter to a pulse is $v(t) = 10\\left(e^{-2t} - e^{-5t}\\right)\\text{ V}$ for $t \\ge 0$, with $t$ in seconds. What is the peak value of $v$?",
+  "options": [
+   "$3.26$",
+   "$2.86$",
+   "$6.00$",
+   "$3.02$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $v = 10(e^{-2t} - e^{-5t})$\nFormula: $v' = 0$ gives $5e^{-5t} = 2e^{-2t}$, so $t = \\ln 2.5/3$\nSubstitution: $t = 0.3054\\text{ s}$\nAnswer: $3.26$\n$3.02$ evaluates the response at the faster time constant, $t = 0.2\\text{ s}$. $2.86$ evaluates it at the slower time constant, $t = 0.5\\text{ s}$. $6.00$ takes the peak as $10(1 - 2/5)$, using the two decay rates instead of finding the maximum.",
+  "difficulty": "hard",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-039",
+  "question": "A spring in a breaker mechanism needs $40\\text{ N}$ to hold it compressed $25\\text{ mm}$ from its free length. How much work is needed to compress it further, from $25\\text{ mm}$ to $60\\text{ mm}$?",
+  "options": [
+   "$1.40\\text{ J}$",
+   "$0.980\\text{ J}$",
+   "$2.88\\text{ J}$",
+   "$2.38\\text{ J}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $k = 40/0.025 = 1\\,600\\text{ N/m}$\nFormula: $W = \\int_{x_1}^{x_2} kx\\,dx$\nSubstitution: $W = 800(0.060^2 - 0.025^2)$\nAnswer: $2.38\\text{ J}$\n$0.980\\text{ J}$ squares the extra compression $35\\text{ mm}$ instead of subtracting the two squares. $1.40\\text{ J}$ keeps the force constant at $40\\text{ N}$. $2.88\\text{ J}$ measures the work from the free length.",
+  "difficulty": "medium",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-040",
+  "question": "A solid has a circular base of radius $3.0\\text{ cm}$. Every cross-section perpendicular to one fixed diameter is an equilateral triangle. What is the volume of the solid?",
+  "options": [
+   "$15.6\\text{ cm}^3$",
+   "$31.2\\text{ cm}^3$",
+   "$62.4\\text{ cm}^3$",
+   "$144\\text{ cm}^3$"
+  ],
+  "answer": 2,
+  "explanation": "Given: side $s = 2\\sqrt{9 - x^2}$\nFormula: $V = \\int_{-3}^{3} \\frac{\\sqrt{3}}{4}s^2\\,dx$\nSubstitution: $V = \\sqrt{3}\\int_{-3}^{3}(9 - x^2)\\,dx = 36\\sqrt{3}$\nAnswer: $62.4\\text{ cm}^3$\n$144\\text{ cm}^3$ uses squares for the cross-sections. $15.6\\text{ cm}^3$ takes the triangle side as the half chord. $31.2\\text{ cm}^3$ integrates over only one half of the diameter with the full chord side.",
+  "difficulty": "hard",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-041",
+  "question": "A test for partial discharge is positive for $95\\%$ of defective bushings and for $6\\%$ of sound ones. If $2\\%$ of bushings are defective and a bushing tests positive on two independent runs of the test, what is the probability that it is defective?",
+  "options": [
+   "$0.837$",
+   "$0.244$",
+   "$0.903$",
+   "$0.996$"
+  ],
+  "answer": 0,
+  "explanation": "Given: prior $0.02$, $P(+|D) = 0.95$, $P(+|S) = 0.06$\nFormula: Bayes' theorem with $P(++) = P(+)^2$ for each condition\nSubstitution: $0.01805/(0.01805 + 0.003528)$\nAnswer: $0.837$\n$0.244$ uses only one positive result. $0.903$ is the chance that a defective bushing gives two positives. $0.996$ leaves out the $2\\%$ prior rate of defects.",
+  "difficulty": "hard",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-042",
+  "question": "A trip scheme has three identical independent relays, each working with probability $0.90$, and acts correctly when at least two of them work. What is its reliability?",
+  "options": [
+   "$0.243$",
+   "$0.729$",
+   "$0.972$",
+   "$0.999$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $R = 0.90$, two-out-of-three\nFormula: $R_s = 3R^2(1-R) + R^3$\nSubstitution: $3(0.81)(0.10) + 0.729$\nAnswer: $0.972$\n$0.729$ requires all three relays to work. $0.999$ requires only one of the three. $0.243$ counts only the cases with exactly two working.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Reliability: k-out-of-n system",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-043",
+  "question": "A hyperbolic reflector profile has asymptotes $y = \\pm\\dfrac{3}{4}x$ and passes through the point $(8, 3\\sqrt{3})$. What is the length of its transverse axis, along the $x$-axis?",
+  "options": [
+   "$4.00\\text{ units}$",
+   "$21.2\\text{ units}$",
+   "$6.00\\text{ units}$",
+   "$8.00\\text{ units}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $b/a = 3/4$, point $(8, 3\\sqrt{3})$\nFormula: $x^2/a^2 - y^2/b^2 = 1$ with $b^2 = 9a^2/16$\nSubstitution: $64 - 27(16/9) = a^2 = 16$\nAnswer: $8.00\\text{ units}$\n$4.00\\text{ units}$ gives the semi-transverse axis $a$ only. $6.00\\text{ units}$ gives the conjugate axis $2b$. $21.2\\text{ units}$ adds the two terms, which is the form of an ellipse.",
+  "difficulty": "medium",
+  "topic": "Analytic geometry",
+  "reference": "Analytic geometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-044",
+  "question": "Fitting $y = a + bx$ to calibration data gives $b = 1.8$, with $\\bar{x} = 12$ and $\\bar{y} = 25$. What is the residual of the observation $(15, 28)$?",
+  "options": [
+   "$-2.40$",
+   "$3.00$",
+   "$1.00$",
+   "$2.40$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $b = 1.8$, means $(12, 25)$\nFormula: $\\hat{y} = \\bar{y} + b(x - \\bar{x})$, residual $= y - \\hat{y}$\nSubstitution: $\\hat{y} = 25 + 1.8(3) = 30.4$\nAnswer: $-2.40$\n$1.00$ omits the intercept from the fitted value. $2.40$ takes predicted minus observed. $3.00$ subtracts the mean of $y$ instead of the fitted value.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-045",
+  "question": "Fixed-point iteration $x_{n+1} = 2e^{-x_n}$ is started at $x_0 = 1$. What is $x_3$?",
+  "options": [
+   "$0.9583$",
+   "$0.9287$",
+   "$0.7671$",
+   "$0.7358$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $g(x) = 2e^{-x}$\nFormula: $x_{n+1} = g(x_n)$\nSubstitution: $x_1 = 0.73576$, $x_2 = 0.95828$\nAnswer: $0.7671$\n$0.9583$ is $x_2$, one iteration short. $0.9287$ is $x_4$, one iteration too many. $0.7358$ is only $x_1$.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-046",
+  "question": "A matrix has a very large condition number. What does this mean for solving $Ax = b$?",
+  "options": [
+   "Small data errors can cause large solution errors",
+   "The determinant of the matrix must be very large",
+   "The matrix has no inverse and no unique solution",
+   "Iterative methods are sure to converge quickly"
+  ],
+  "answer": 0,
+  "explanation": "The condition number bounds how much relative errors in the data are magnified in the solution. A singular matrix has no finite condition number; a large finite one still has an inverse. Poor conditioning tends to slow convergence rather than speed it. The size of the determinant is not a measure of conditioning.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Condition number and error propagation",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-047",
+  "question": "Two boats leave a pier at the same time. One sails on a bearing of N $25^\\circ$ E at $12\\text{ km/h}$ and the other on a bearing of S $70^\\circ$ E at $9\\text{ km/h}$. How far apart are they after $2.0\\text{ h}$?",
+  "options": [
+   "$28.7\\text{ km}$",
+   "$17.0\\text{ km}$",
+   "$30.0\\text{ km}$",
+   "$31.2\\text{ km}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: distances $24\\text{ km}$ and $18\\text{ km}$; angle between courses $180^\\circ - 25^\\circ - 70^\\circ = 85^\\circ$\nFormula: $d^2 = a^2 + b^2 - 2ab\\cos\\theta$\nSubstitution: $d^2 = 24^2 + 18^2 - 2(24)(18)\\cos 85^\\circ$\nAnswer: $28.7\\text{ km}$\n$17.0\\text{ km}$ takes the angle between the courses as $70^\\circ - 25^\\circ$. $31.2\\text{ km}$ measures the second bearing from north, taking the angle as $95^\\circ$. $30.0\\text{ km}$ treats the two courses as perpendicular.",
+  "difficulty": "hard",
+  "topic": "Trigonometry",
+  "reference": "Trigonometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-048",
+  "question": "What is the shortest distance from the point $(4, 0)$ to the curve $y = \\sqrt{x}$?",
+  "options": [
+   "$2.00$",
+   "$3.50$",
+   "$1.94$",
+   "$3.75$"
+  ],
+  "answer": 2,
+  "explanation": "Given: a point $(x, \\sqrt{x})$ on the curve\nFormula: minimize $D = (x - 4)^2 + x$\nSubstitution: $2(x - 4) + 1 = 0$ gives $x = 3.5$ and $D = 3.75$\nAnswer: $1.94$\n$2.00$ is the vertical distance at $x = 4$. $3.50$ is the $x$-coordinate of the nearest point. $3.75$ is the square of the distance.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus: minimum distance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-049",
+  "question": "A current obeys $\\dfrac{di}{dt} + 5i = 20e^{-3t}$ with $i(0) = 0$, in amperes and seconds. What is $i$ at $t = 0.40\\text{ s}$?",
+  "options": [
+   "$3.32\\text{ A}$",
+   "$1.66\\text{ A}$",
+   "$1.04\\text{ A}$",
+   "$3.01\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P = 5$, forcing $20e^{-3t}$\nFormula: $\\mu = e^{5t}$, so $i = 10(e^{-3t} - e^{-5t})$\nSubstitution: $10(e^{-1.2} - e^{-2})$\nAnswer: $1.66\\text{ A}$\n$3.32\\text{ A}$ does not divide by the difference $5 - 3$. $1.04\\text{ A}$ treats the forcing as a constant $20$ and multiplies by the decay afterwards. $3.01\\text{ A}$ keeps only the particular solution and ignores $i(0) = 0$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-050",
+  "question": "Two successive positive peaks, one damped period apart, in the free vibration of a relay contact arm are $8.0\\text{ mm}$ and $2.0\\text{ mm}$. What is the damping ratio $\\zeta$?",
+  "options": [
+   "$0.404$",
+   "$0.215$",
+   "$0.750$",
+   "$1.39$"
+  ],
+  "answer": 1,
+  "explanation": "Given: peaks $8.0$ and $2.0$\nFormula: $\\delta = \\ln(x_1/x_2)$, $\\zeta = \\delta/\\sqrt{4\\pi^2 + \\delta^2}$\nSubstitution: $\\delta = \\ln 4 = 1.386$, $\\zeta = 1.386/6.434$\nAnswer: $0.215$\n$1.39$ reports the logarithmic decrement itself. $0.404$ uses $\\pi^2$ in place of $4\\pi^2$, as if the peaks were half a period apart. $0.750$ takes the fractional drop in amplitude.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: logarithmic decrement",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-051",
+  "question": "If $\\log_2 x + \\log_4 x + \\log_8 x = 11$, what is the value of $x$?",
+  "options": [
+   "$3.56$",
+   "$12.7$",
+   "$64.0$",
+   "$6.00$"
+  ],
+  "answer": 2,
+  "explanation": "Given: bases $2$, $4$, $8$\nFormula: $\\log_4 x = \\tfrac{1}{2}\\log_2 x$, $\\log_8 x = \\tfrac{1}{3}\\log_2 x$\nSubstitution: $\\tfrac{11}{6}\\log_2 x = 11$, so $\\log_2 x = 6$\nAnswer: $64.0$\n$12.7$ replaces every logarithm by $\\log_2 x$ and writes $3\\log_2 x = 11$. $3.56$ takes the sum of the coefficients, $11/6$, as $\\log_2 x$. $6.00$ is $\\log_2 x$, not $x$.",
+  "difficulty": "medium",
+  "topic": "Algebra and complex numbers",
+  "reference": "Algebra and complex numbers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-052",
+  "question": "For what value of $k$ is the matrix with rows $(1, 2, 3)$, $(2, k, 7)$ and $(3, 7, 10)$ singular?",
+  "options": [
+   "$4.68$",
+   "$5.00$",
+   "$9.00$",
+   "$4.00$"
+  ],
+  "answer": 1,
+  "explanation": "Given: determinant expanded along the first row\nFormula: $\\det = (10k - 49) - 2(20 - 21) + 3(14 - 3k)$\nSubstitution: $\\det = k - 5 = 0$\nAnswer: $5.00$\n$9.00$ gives the middle cofactor term the wrong sign. $4.00$ makes only the first two entries of rows one and two proportional. $4.68$ subtracts the third cofactor term where it must be added.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-053",
+  "question": "A student writes $\\displaystyle\\int_{-1}^{1} \\dfrac{dx}{x^2} = \\left[-\\dfrac{1}{x}\\right]_{-1}^{1} = -2$. What is the correct assessment?",
+  "options": [
+   "The limits must be reversed, so the correct value of the integral is $+2$",
+   "The antiderivative should be $1/x$, so the correct value is $+2$",
+   "Nothing is wrong, since some definite integrals are negative",
+   "The integrand is unbounded at $x = 0$, so the integral diverges"
+  ],
+  "answer": 3,
+  "explanation": "The fundamental theorem needs an integrand that is continuous on the whole interval, and $1/x^2$ grows without bound at $x = 0$. Each half of the improper integral is infinite. Reversing the limits only changes a sign and leaves the discontinuity. The antiderivative $-1/x$ is correct. A positive integrand cannot have a negative integral.",
+  "difficulty": "medium",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus: improper integrals",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-054",
+  "question": "A rectified supply $v(\\theta) = 325\\sin\\theta\\text{ V}$ feeds a load only for $\\alpha \\le \\theta \\le \\pi$ and gives $0$ for $0 \\le \\theta < \\alpha$, repeating every $\\pi$ radians. For what firing angle $\\alpha$ is the average output $150\\text{ V}$?",
+  "options": [
+   "$63.3^\\circ$",
+   "$117^\\circ$",
+   "$27.5^\\circ$",
+   "$43.5^\\circ$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_m = 325$, period $\\pi$\nFormula: $V_{avg} = \\dfrac{V_m}{\\pi}(1 + \\cos\\alpha)$\nSubstitution: $\\cos\\alpha = 150\\pi/325 - 1$\nAnswer: $63.3^\\circ$\n$117^\\circ$ writes $1 - \\cos\\alpha$ for the area, which is the area before firing. $43.5^\\circ$ uses $(2V_m/\\pi)\\cos\\alpha$, the formula for a controlled bridge with continuous current. $27.5^\\circ$ sets the instantaneous voltage at firing equal to the required average.",
+  "difficulty": "hard",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-055",
+  "question": "A tank of $2.0\\text{ m}^2$ cross-section drains through a hole so that $\\dfrac{dh}{dt} = -0.004\\sqrt{h}$ with $h$ in metres and $t$ in seconds. Starting at $h = 4\\text{ m}$, how many minutes does it take to reach $h = 1\\text{ m}$?",
+  "options": [
+   "$12.5\\text{ min}$",
+   "$16.7\\text{ min}$",
+   "$6.25\\text{ min}$",
+   "$8.33\\text{ min}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $h_0 = 4$, final $h = 1$\nFormula: $\\int h^{-1/2}dh = -0.004t$, so $2\\sqrt{h} = 4 - 0.004t$\nSubstitution: $2 = 4 - 0.004t$, $t = 500\\text{ s}$\nAnswer: $8.33\\text{ min}$\n$12.5\\text{ min}$ treats $\\sqrt{h}$ as $1$, so the level falls at a constant rate. $6.25\\text{ min}$ holds the rate at its initial value $0.008\\text{ m/s}$. $16.7\\text{ min}$ is the time to empty the tank completely.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-056",
+  "question": "An overhead earth wire is modelled by the parabola with vertex at $(0, 0)$, axis along the positive $y$-axis, passing through $(40, 5)$, in metres. How far is the focus from the vertex?",
+  "options": [
+   "$320\\text{ m}$",
+   "$80.0\\text{ m}$",
+   "$160\\text{ m}$",
+   "$0.156\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: point $(40, 5)$\nFormula: $x^2 = 4py$, focal distance $p$\nSubstitution: $1\\,600 = 20p$\nAnswer: $80.0\\text{ m}$\n$320\\text{ m}$ is the length of the latus rectum, $4p$. $160\\text{ m}$ uses $x^2 = 2py$ and reports $p$. $0.156\\text{ m}$ uses $y^2 = 4px$, the axis along $x$.",
+  "difficulty": "medium",
+  "topic": "Analytic geometry",
+  "reference": "Analytic geometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-057",
+  "question": "What is true of the initial value problem $y' = 3y^{2/3}$, $y(0) = 0$?",
+  "options": [
+   "It has only one solution through that point, namely $y = 0$",
+   "It has only one solution through that point, namely $y = x^3$",
+   "It has more than one solution, such as $y = 0$ and $y = x^3$",
+   "It has no solution at all, because the slope is zero at that point"
+  ],
+  "answer": 2,
+  "explanation": "Both $y = 0$ and $y = x^3$ satisfy the equation and the initial condition. Uniqueness is not guaranteed because $\\partial f/\\partial y = 2y^{-1/3}$ is unbounded at $y = 0$. A zero slope at one point does not prevent a solution from starting there.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: existence and uniqueness",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-058",
+  "question": "A golden-section search for the minimum of $f(x) = (x - 2)^2$ starts on $[0, 5]$. After two reductions of the interval, what is the midpoint of the remaining interval?",
+  "options": [
+   "$0.955$",
+   "$1.55$",
+   "$3.45$",
+   "$2.14$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $[0, 5]$, ratio $0.618$\nFormula: interior points at $a + 0.382L$ and $a + 0.618L$; keep the side holding the smaller $f$\nSubstitution: first cut keeps $[0, 3.090]$; the second keeps $[1.180, 3.090]$\nAnswer: $2.14$\n$1.55$ is the midpoint after only one reduction. $0.955$ keeps the lower part at the second step although the smaller value is at the upper point. $3.45$ keeps the upper part at the first step although the smaller value is at the lower point.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: golden-section search",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-059",
+  "question": "The problem $y'' + \\lambda y = 0$, $y(0) = 0$, $y(2) = 0$ has nonzero solutions only for certain values of $\\lambda$. What is the second smallest positive such value?",
+  "options": [
+   "$2.47$",
+   "$3.14$",
+   "$39.5$",
+   "$9.87$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $y = \\sin\\sqrt{\\lambda}\\,x$, interval length $2$\nFormula: $\\sqrt{\\lambda}\\,(2) = n\\pi$, so $\\lambda_n = (n\\pi/2)^2$\nSubstitution: $n = 2$: $\\lambda = \\pi^2$\nAnswer: $9.87$\n$2.47$ is the smallest value, $n = 1$. $3.14$ reports $\\sqrt{\\lambda}$ without squaring it. $39.5$ takes the interval length as $1$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: eigenvalue problem",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-060",
+  "question": "If $\\tan A = \\tfrac{3}{4}$ with $A$ in the third quadrant and $\\cos B = -\\tfrac{5}{13}$ with $B$ in the second quadrant, what is $\\cos(A + B)$?",
+  "options": [
+   "$-0.508$",
+   "$0.862$",
+   "$-0.246$",
+   "$-0.862$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\sin A = -3/5$, $\\cos A = -4/5$, $\\sin B = 12/13$, $\\cos B = -5/13$\nFormula: $\\cos(A+B) = \\cos A\\cos B - \\sin A\\sin B$\nSubstitution: $(-4/5)(-5/13) - (-3/5)(12/13)$\nAnswer: $0.862$\n$-0.246$ computes $\\cos(A-B)$, using the wrong sign in the expansion. $-0.508$ evaluates $\\sin(A+B)$ in place of $\\cos(A+B)$. $-0.862$ takes $\\cos A$ positive as if $A$ were in the first quadrant, and the same for its sine.",
+  "difficulty": "medium",
+  "topic": "Trigonometry",
+  "reference": "Trigonometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-061",
+  "question": "An engineer fits a straight line and finds that the residuals form a clear U-shaped pattern against $x$. What does this most directly suggest?",
+  "options": [
+   "The relation has curvature the line misses",
+   "The predictor was measured without error",
+   "The slope of the fitted line equals zero",
+   "The random errors have a constant variance"
+  ],
+  "answer": 0,
+  "explanation": "Residuals that are positive at both ends and negative in the middle show that a curved term is missing. A constant spread with no pattern is what a good fit shows. A patterned residual plot does not show that the slope is zero. Measurement accuracy of $x$ cannot be read from a curved residual pattern.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Regression diagnostics",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-062",
+  "question": "A function has $f(1.0) = 2.718$, $f(1.2) = 3.320$ and $f(1.4) = 4.055$. What is the forward-difference estimate of $f'(1.0)$ using all three points (second-order accurate)?",
+  "options": [
+   "$2.678$",
+   "$3.343$",
+   "$3.675$",
+   "$3.010$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $h = 0.2$\nFormula: $f'(x_0) = \\dfrac{-3f_0 + 4f_1 - f_2}{2h}$\nSubstitution: $(-8.154 + 13.280 - 4.055)/0.4$\nAnswer: $2.678$\n$3.010$ uses only the first two points. $3.343$ takes the average slope from $1.0$ to $1.4$. $3.675$ takes the slope of the second interval, which belongs near $x = 1.3$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-063",
+  "question": "The efficiency of a transformer at load fraction $x$ and unity power factor is $\\eta = \\dfrac{100x}{100x + 0.6 + 1.5x^2}$, with the numbers in kW. What value of $x$ gives the greatest efficiency?",
+  "options": [
+   "$0.632$",
+   "$0.400$",
+   "$0.447$",
+   "$1.58$"
+  ],
+  "answer": 0,
+  "explanation": "Given: iron loss $0.6$, copper loss $1.5x^2$\nFormula: maximize $\\eta$; equivalent to minimizing $0.6/x + 1.5x$\nSubstitution: $-0.6/x^2 + 1.5 = 0$, so $x = \\sqrt{0.4}$\nAnswer: $0.632$\n$0.400$ sets $x$ equal to the loss ratio $0.6/1.5$ without the square root. $1.58$ inverts the ratio of the two losses. $0.447$ keeps a factor $2$ from $1.5x^2$ after dividing by $x$, solving $3x^2 = 0.6$.",
+  "difficulty": "hard",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-064",
+  "question": "What is $\\lim_{x \\to \\infty}\\left(\\sqrt{9x^2 + 12x} - 3x\\right)$?",
+  "options": [
+   "$0.667$",
+   "$2.00$",
+   "$4.00$",
+   "$6.00$"
+  ],
+  "answer": 1,
+  "explanation": "Given: form $\\infty - \\infty$\nFormula: multiply by the conjugate: $12x/(\\sqrt{9x^2+12x} + 3x)$\nSubstitution: $12/(3 + 3)$\nAnswer: $2.00$\n$4.00$ divides $12x$ by $3x$ only, although the conjugate denominator is $6x$. $6.00$ halves $12$, as if the coefficient of $x^2$ were $1$. $0.667$ divides the result $2$ again by the $3$ of the root.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-065",
+  "question": "Evaluate $\\displaystyle\\int_0^{\\pi/2} \\dfrac{\\sqrt{\\sin x}}{\\sqrt{\\sin x} + \\sqrt{\\cos x}}\\,dx$.",
+  "options": [
+   "$0.393$",
+   "$0.500$",
+   "$0.785$",
+   "$1.57$"
+  ],
+  "answer": 2,
+  "explanation": "Given: integral $I$ on $[0, \\pi/2]$\nFormula: replace $x$ by $\\pi/2 - x$ and add the two forms\nSubstitution: $2I = \\int_0^{\\pi/2} 1\\,dx = \\pi/2$\nAnswer: $0.785$\n$1.57$ reports $2I$ without halving. $0.393$ halves twice. $0.500$ takes the typical value of the integrand as the integral, without the interval length.",
+  "difficulty": "medium",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus: symmetry property of definite integrals",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-066",
+  "question": "The backward (implicit) Euler method with one step of $h = 0.5$ is applied to $y' = -2y^2$ with $y(0) = 1$. What is the estimate of $y(0.5)$?",
+  "options": [
+   "$0.000$",
+   "$0.414$",
+   "$0.500$",
+   "$0.618$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $y_0 = 1$, $h = 0.5$\nFormula: $y_1 = y_0 + h f(x_1, y_1)$\nSubstitution: $y_1 = 1 - y_1^2$, so $y_1 = (\\sqrt{5} - 1)/2$\nAnswer: $0.618$\n$0.000$ is the explicit Euler step. $0.414$ averages the two end slopes, which is the implicit trapezoidal method. $0.500$ is the exact solution, not the estimate asked for.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: implicit Euler method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-067",
+  "question": "Two identical units are in active parallel, each with an exponential life of mean $1\\,000\\text{ h}$, and there is no repair. What is the mean time to failure of the pair?",
+  "options": [
+   "$500\\text{ h}$",
+   "$1\\,500\\text{ h}$",
+   "$1\\,000\\text{ h}$",
+   "$2\\,000\\text{ h}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\lambda = 0.001$ per hour\nFormula: $R(t) = 2e^{-\\lambda t} - e^{-2\\lambda t}$, $\\text{MTTF} = \\int_0^\\infty R\\,dt$\nSubstitution: $2/\\lambda - 1/(2\\lambda) = 1.5/\\lambda$\nAnswer: $1\\,500\\text{ h}$\n$500\\text{ h}$ is the value for two units in series. $1\\,000\\text{ h}$ gives no credit for the second unit. $2\\,000\\text{ h}$ adds the two lives, which is true of a standby arrangement.",
+  "difficulty": "hard",
+  "topic": "Engineering data analysis",
+  "reference": "Reliability: mean time to failure of a parallel system",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-068",
+  "question": "For the function $y = x^{x}$ with $x > 0$, what is the slope of the curve at $x = 2$?",
+  "options": [
+   "$6.77$",
+   "$4.00$",
+   "$2.77$",
+   "$1.69$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $y = x^x$\nFormula: $\\ln y = x\\ln x$, so $y' = x^x(\\ln x + 1)$\nSubstitution: $y' = 4(\\ln 2 + 1)$\nAnswer: $6.77$\n$4.00$ applies the power rule, treating the exponent as a constant. $2.77$ differentiates as an exponential with a constant base. $1.69$ stops at $d(\\ln y)/dx$ without multiplying by $y = 4$.",
+  "difficulty": "hard",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-069",
+  "question": "One arch of a cam profile follows the cycloid $x = 2(\\theta - \\sin\\theta)$, $y = 2(1 - \\cos\\theta)$, $0 \\le \\theta \\le 2\\pi$, in centimetres. What is the area between the arch and the $x$-axis?",
+  "options": [
+   "$12.6\\text{ cm}^2$",
+   "$37.7\\text{ cm}^2$",
+   "$25.1\\text{ cm}^2$",
+   "$50.3\\text{ cm}^2$"
+  ],
+  "answer": 1,
+  "explanation": "Given: parametric arch with $a = 2$\nFormula: $A = \\int_0^{2\\pi} y\\,\\dfrac{dx}{d\\theta}\\,d\\theta$\nSubstitution: $A = 4\\int_0^{2\\pi}(1 - \\cos\\theta)^2\\,d\\theta = 12\\pi$\nAnswer: $37.7\\text{ cm}^2$\n$12.6\\text{ cm}^2$ integrates $y\\,d\\theta$ and omits $dx/d\\theta$. $25.1\\text{ cm}^2$ drops the $\\cos^2\\theta$ term after expanding. $50.3\\text{ cm}^2$ takes the whole bounding rectangle.",
+  "difficulty": "medium",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus: area under a parametric curve",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-070",
+  "question": "Four flashover tests give $68$, $72$, $75$ and $x\\text{ kV}$, with $x > 75$. The sample variance of the four values is $30\\text{ kV}^2$. What is $x$?",
+  "options": [
+   "$81.0\\text{ kV}$",
+   "$77.1\\text{ kV}$",
+   "$82.9\\text{ kV}$",
+   "$62.3\\text{ kV}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $s^2 = 30$, so $\\Sigma(x_i - \\bar{x})^2 = 90$\nFormula: $\\Sigma x^2 - (\\Sigma x)^2/4 = 90$\nSubstitution: $0.75x^2 - 107.5x + 3\\,786.75 = 0$, so $x = (107.5 \\pm 14)/1.5$\nAnswer: $81.0\\text{ kV}$\n$62.3\\text{ kV}$ takes the smaller root of the quadratic, which breaks the condition $x > 75$. $82.9\\text{ kV}$ uses the divisor $n = 4$ in place of $n - 1$. $77.1\\text{ kV}$ adds $\\sqrt{30}$ to the mean of the other three.",
+  "difficulty": "hard",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-071",
+  "question": "A junction box holds $5$ red, $4$ yellow and $3$ blue ferrules. Three are drawn at random without replacement. What is the probability that there is one of each colour?",
+  "options": [
+   "$0.0455$",
+   "$0.208$",
+   "$0.273$",
+   "$0.0347$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $12$ ferrules, draw $3$\nFormula: $\\dbinom{5}{1}\\dbinom{4}{1}\\dbinom{3}{1}\\big/\\dbinom{12}{3}$\nSubstitution: $60/220$\nAnswer: $0.273$\n$0.0455$ counts only one order of the three colours. $0.208$ treats the draws as if each ferrule were replaced. $0.0347$ replaces each ferrule and also counts one order only.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Probability and statistics",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-072",
+  "question": "A $95\\%$ confidence interval for a mean transformer loss, computed with a known $\\sigma$, runs from $482\\text{ W}$ to $518\\text{ W}$ using $z = 1.96$ and $n = 49$. What is the value of $\\sigma$?",
+  "options": [
+   "$76.6\\text{ W}$",
+   "$129\\text{ W}$",
+   "$450\\text{ W}$",
+   "$64.3\\text{ W}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: margin $E = 18\\text{ W}$, $n = 49$\nFormula: $E = z\\sigma/\\sqrt{n}$\nSubstitution: $\\sigma = 18(7)/1.96$\nAnswer: $64.3\\text{ W}$\n$129\\text{ W}$ uses the whole width of the interval as the margin. $450\\text{ W}$ multiplies by $n$ instead of $\\sqrt{n}$. $76.6\\text{ W}$ uses the $90\\%$ value $1.645$.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-073",
+  "question": "The diameters of turned shafts are normal with mean $25.00\\text{ mm}$ and standard deviation $0.02\\text{ mm}$. The limits are $24.96$ to $25.03\\text{ mm}$. Using $\\Phi(1.5) = 0.9332$ and $\\Phi(2.0) = 0.9772$, what fraction of shafts is within the limits?",
+  "options": [
+   "$0.866$",
+   "$0.954$",
+   "$0.910$",
+   "$0.0440$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $z_1 = -2.0$, $z_2 = 1.5$\nFormula: $P = \\Phi(1.5) - \\Phi(-2.0)$\nSubstitution: $0.9332 - 0.0228$\nAnswer: $0.910$\n$0.866$ takes both limits as $1.5$ standard deviations from the mean. $0.954$ takes both limits as $2$ standard deviations from the mean. $0.0440$ subtracts the two table values, as if both limits lay above the mean.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-074",
+  "question": "A twice-differentiable load curve $p(t)$ is rising while $p''(t) < 0$ over an interval. How is the demand behaving there?",
+  "options": [
+   "Falling, and by smaller amounts each hour",
+   "Rising, and by larger amounts each hour",
+   "Rising, but by smaller amounts each hour",
+   "Rising by the same amount in each hour"
+  ],
+  "answer": 2,
+  "explanation": "The first derivative is positive but decreasing, so the curve is concave down while it climbs. A growing rate of rise needs a positive second derivative. The stem gives that the curve is rising. A constant rate of rise means a zero second derivative.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "Meaning of the second derivative",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-075",
+  "question": "On a sphere of radius $6\\,371\\text{ km}$, two radio stations lie on the parallel of latitude $60^\\circ$ N, at longitudes $20^\\circ$ E and $140^\\circ$ E. What is the great-circle distance between them?",
+  "options": [
+   "$13{,}300\\text{ km}$",
+   "$5{,}710\\text{ km}$",
+   "$6{,}670\\text{ km}$",
+   "$5{,}520\\text{ km}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\phi = 60^\\circ$ for both, $\\Delta\\lambda = 120^\\circ$\nFormula: $\\cos c = \\sin^2\\phi + \\cos^2\\phi\\cos\\Delta\\lambda$\nSubstitution: $\\cos c = 0.75 + 0.25(-0.5) = 0.625$, $c = 0.89566\\text{ rad}$\nAnswer: $5{,}710\\text{ km}$\n$6{,}670\\text{ km}$ measures along the parallel of latitude, which is not a great circle. $13{,}300\\text{ km}$ measures $120^\\circ$ along the equator. $5{,}520\\text{ km}$ is the straight chord through the Earth, not the distance along the surface.",
+  "difficulty": "hard",
+  "topic": "Trigonometry",
+  "reference": "Trigonometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-076",
+  "question": "Evaluate $\\displaystyle\\int_0^4 \\dfrac{x}{\\sqrt{2x + 1}}\\,dx$.",
+  "options": [
+   "$6.67$",
+   "$5.33$",
+   "$3.33$",
+   "$4.33$"
+  ],
+  "answer": 2,
+  "explanation": "Given: let $u = \\sqrt{2x+1}$, limits $1$ to $3$\nFormula: $\\int \\tfrac{u^2 - 1}{2}\\,du$\nSubstitution: $\\tfrac{1}{2}\\left[\\tfrac{26}{3} - 2\\right]$\nAnswer: $3.33$\n$6.67$ omits the factor $1/2$ from $dx = u\\,du$ and $x = (u^2-1)/2$. $5.33$ adds the constant term instead of subtracting it. $4.33$ keeps only the $u^2$ term and drops the $-1$.",
+  "difficulty": "medium",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-077",
+  "question": "A discrete variable $X$ has $E[X] = 6$ and $E[X^2] = 40$. What is the variance of $Y = 5 - 3X$?",
+  "options": [
+   "$12.0$",
+   "$41.0$",
+   "$36.0$",
+   "$-12.0$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\text{Var}(X) = 40 - 36 = 4$\nFormula: $\\text{Var}(a + bX) = b^2\\text{Var}(X)$\nSubstitution: $9(4)$\nAnswer: $36.0$\n$-12.0$ multiplies the variance by $-3$ without squaring. $12.0$ multiplies the variance by $3$, the rule for the standard deviation of a variance. $41.0$ adds the constant $5$ to the variance.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-078",
+  "question": "Two brands of crimp lugs give pull strengths with sample means of $412$ and $396\\text{ N}$, standard deviations of $12$ and $9\\text{ N}$, and sizes of $36$ and $27$. What is the two-sample $z$ statistic for the difference?",
+  "options": [
+   "$1.07$",
+   "$4.29$",
+   "$2.29$",
+   "$6.05$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\bar{x}_1 - \\bar{x}_2 = 16$\nFormula: $z = \\Delta\\bar{x}\\big/\\sqrt{s_1^2/n_1 + s_2^2/n_2}$\nSubstitution: $16/\\sqrt{4 + 3}$\nAnswer: $6.05$\n$1.07$ does not divide the variances by the sample sizes. $4.29$ adds the two standard errors instead of their squares. $2.29$ does not take the square root of the variance of the difference.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-079",
+  "question": "The line density of a $4.0\\text{ m}$ tapered bar is $\\lambda(x) = 3 + 0.5x\\text{ kg/m}$ from the left end. How far from the left end is its centre of mass?",
+  "options": [
+   "$2.67\\text{ m}$",
+   "$2.00\\text{ m}$",
+   "$2.17\\text{ m}$",
+   "$0.667\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\lambda = 3 + 0.5x$, $L = 4$\nFormula: $\\bar{x} = \\int x\\lambda\\,dx \\big/ \\int\\lambda\\,dx$\nSubstitution: $(24 + 10.667)/(12 + 4)$\nAnswer: $2.17\\text{ m}$\n$2.00\\text{ m}$ takes the midpoint, as if the bar were uniform. $2.67\\text{ m}$ finds the centroid of the added triangle alone without the uniform part. $0.667\\text{ m}$ divides the moment of the added triangle alone by the total mass.",
+  "difficulty": "medium",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-080",
+  "question": "For $z = f(x, y)$ with a stationary point where $f_{xx}f_{yy} - f_{xy}^2 < 0$, what kind of point is it?",
+  "options": [
+   "A local maximum",
+   "An undecided point",
+   "A local minimum",
+   "A saddle point"
+  ],
+  "answer": 3,
+  "explanation": "A negative discriminant means the surface curves upward in one direction and downward in another. A local maximum needs a positive discriminant with $f_{xx} < 0$. A local minimum needs a positive discriminant with $f_{xx} > 0$. The test is inconclusive only when the discriminant equals zero.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "Second partial derivative test",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-081",
+  "question": "Lamp lives are exponential with a mean of $2\\,000\\text{ h}$. Ten lamps are burned independently. What is the expected number still burning after $1\\,000\\text{ h}$?",
+  "options": [
+   "$1.35$",
+   "$6.07$",
+   "$3.93$",
+   "$5.00$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $n = 10$, $\\theta = 2\\,000$, $t = 1\\,000$\nFormula: expected survivors $= n e^{-t/\\theta}$\nSubstitution: $10e^{-0.5}$\nAnswer: $6.07$\n$3.93$ gives the expected number that have failed. $1.35$ inverts the ratio, using $2\\,000/1\\,000$. $5.00$ assumes that half the mean life means half the lamps fail.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-082",
+  "question": "The solution of $\\dfrac{dy}{dx} = y(1 - \\tfrac{y}{10})$ starts at $y(0) = 2$. What is $y(3)$?",
+  "options": [
+   "$40.2$",
+   "$8.34$",
+   "$9.60$",
+   "$8.01$"
+  ],
+  "answer": 1,
+  "explanation": "Given: carrying value $10$, $y_0 = 2$\nFormula: logistic solution $y = 10/(1 + Ae^{-x})$ with $A = 10/y_0 - 1$\nSubstitution: $A = 4$, $y = 10/(1 + 4e^{-3})$\nAnswer: $8.34$\n$40.2$ drops the limiting factor, giving unlimited exponential growth. $8.01$ uses $10/2$ for the constant instead of $10/2 - 1$. $9.60$ treats the growth as a first-order approach to $10$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-083",
+  "question": "At what positive acute angle, in degrees, do the curves $y = x^2$ and $y = x^3$ intersect at the point $(1, 1)$?",
+  "options": [
+   "$11.3^\\circ$",
+   "$45.0^\\circ$",
+   "$26.6^\\circ$",
+   "$8.13^\\circ$"
+  ],
+  "answer": 3,
+  "explanation": "Given: slopes $m_1 = 2$, $m_2 = 3$\nFormula: $\\tan\\theta = \\dfrac{m_2 - m_1}{1 + m_1 m_2}$\nSubstitution: $\\tan\\theta = 1/7$\nAnswer: $8.13^\\circ$\n$11.3^\\circ$ divides the difference of the slopes by their sum. $45.0^\\circ$ uses $\\tan\\theta = m_2 - m_1$ without the denominator. $26.6^\\circ$ measures the steeper tangent from the line $y = x$.",
+  "difficulty": "medium",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-084",
+  "question": "In how many ways can $7$ different cables be laid side by side in a tray if two particular power cables must not be next to each other?",
+  "options": [
+   "$1{,}440$",
+   "$1{,}800$",
+   "$4{,}320$",
+   "$3{,}600$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $7$ cables, $2$ kept apart\nFormula: all orders minus adjacent orders, $7! - 2(6!)$\nSubstitution: $5\\,040 - 1\\,440$\nAnswer: $3{,}600$\n$4{,}320$ subtracts only one of the two orders of the adjacent pair. $1{,}440$ counts the arrangements with the two cables adjacent. $1{,}800$ places the two cables in the gaps without regard to which goes where.",
+  "difficulty": "hard",
+  "topic": "Probability and statistics",
+  "reference": "Probability and statistics",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-085",
+  "question": "The Rayleigh quotient estimates an eigenvalue of the matrix with rows $(5, 2)$ and $(2, 1)$ from the trial vector $(1, 1)$. What is the estimate?",
+  "options": [
+   "$5.00$",
+   "$3.00$",
+   "$7.00$",
+   "$10.0$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $x = (1, 1)^T$\nFormula: $\\lambda \\approx x^TAx / x^Tx$\nSubstitution: $Ax = (7, 3)^T$, so $\\lambda \\approx 10/2$\nAnswer: $5.00$\n$10.0$ does not divide by $x^Tx$. $7.00$ is the largest component of $Ax$, the power-method scaling. $3.00$ takes the other component ratio of $Ax$ to $x$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Rayleigh quotient",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-086",
+  "question": "An $R^2$ of $0.81$ is reported for a regression of winding temperature on load current, and the slope is negative. What is the sample correlation coefficient?",
+  "options": [
+   "$-0.900$",
+   "$0.656$",
+   "$0.900$",
+   "$-0.810$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R^2 = 0.81$, slope negative\nFormula: $r = \\pm\\sqrt{R^2}$ with the sign of the slope\nSubstitution: $-\\sqrt{0.81}$\nAnswer: $-0.900$\n$0.900$ takes the positive square root although the slope is negative. $-0.810$ uses $R^2$ itself with the sign of the slope. $0.656$ squares $R^2$.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "Engineering data analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-087",
+  "question": "Which change most directly reduces the round-off error that builds up when a very small step size is used in numerical integration?",
+  "options": [
+   "Round each ordinate to fewer digits",
+   "Add the terms from largest to smallest",
+   "Halve the step size again with the same rule",
+   "Use a higher-order rule with fewer steps"
+  ],
+  "answer": 3,
+  "explanation": "A higher-order rule reaches the same truncation error with far fewer evaluations, so fewer rounded operations accumulate. More steps mean more arithmetic operations and more round-off. Fewer digits increase the rounding in every term. Adding small terms to a large sum first loses their digits.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Truncation and round-off error trade-off",
+  "category": "theory"
+ },
+ {
+  "id": "emat-b01-088",
+  "question": "For $y'' + 2y' + y = 2e^{-x}$ with $y(0) = 0$ and $y'(0) = 0$, what is $y(2)$?",
+  "options": [
+   "$1.08$",
+   "$0.271$",
+   "$0.541$",
+   "$0.135$"
+  ],
+  "answer": 2,
+  "explanation": "Given: double root $-1$, forcing $2e^{-x}$\nFormula: try $y_p = Cx^2e^{-x}$, giving $2C = 2$\nSubstitution: $y = x^2e^{-x}$, so $y(2) = 4e^{-2}$\nAnswer: $0.541$\n$1.08$ leaves out the factor $1/2$ and uses $y_p = 2x^2e^{-x}$. $0.271$ takes $y_p = xe^{-x}$, ignoring that $-1$ is a double root. $0.135$ takes $y_p = x^2e^{-x}/4$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-089",
+  "question": "A force $F(x) = \\dfrac{200}{(1 + x)^2}\\text{ N}$ acts on an armature as it travels from $x = 0$ toward larger $x$, with $x$ in metres. How far must it travel for the force to do $150\\text{ J}$ of work?",
+  "options": [
+   "$4.00\\text{ m}$",
+   "$3.00\\text{ m}$",
+   "$1.12\\text{ m}$",
+   "$0.750\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $W = 150\\text{ J}$\nFormula: $W = \\int_0^X 200(1+x)^{-2}dx = 200\\left(1 - \\dfrac{1}{1+X}\\right)$\nSubstitution: $1 - 1/(1+X) = 0.75$\nAnswer: $3.00\\text{ m}$\n$0.750\\text{ m}$ takes the force as constant at $200\\text{ N}$. $4.00\\text{ m}$ omits the shift of $1$ in the antiderivative and reports $1 + x$. $1.12\\text{ m}$ integrates $200/(1+x)$, giving a logarithm.",
+  "difficulty": "hard",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-090",
+  "question": "What is the largest value of $f(\\theta) = 9\\cos\\theta + 40\\sin\\theta + 7$?",
+  "options": [
+   "$48.0$",
+   "$56.0$",
+   "$47.0$",
+   "$41.0$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $a = 9$, $b = 40$\nFormula: $a\\cos\\theta + b\\sin\\theta = \\sqrt{a^2+b^2}\\cos(\\theta - \\delta)$\nSubstitution: $\\sqrt{81 + 1\\,600} + 7 = 41 + 7$\nAnswer: $48.0$\n$56.0$ adds the two amplitudes as if both peaked together. $41.0$ leaves out the constant $7$. $47.0$ takes only the larger amplitude.",
+  "difficulty": "medium",
+  "topic": "Trigonometry",
+  "reference": "Trigonometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-091",
+  "question": "A point moves so that the sum of its distances from $(-3, 0)$ and $(3, 0)$ is always $10$. What is the $y$-coordinate of the highest point of its path?",
+  "options": [
+   "$4.00$",
+   "$5.83$",
+   "$5.00$",
+   "$9.54$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $2a = 10$, $c = 3$\nFormula: $b^2 = a^2 - c^2$\nSubstitution: $b^2 = 25 - 9 = 16$\nAnswer: $4.00$\n$5.00$ is the semi-major axis. $5.83$ adds the squares, $a^2 + c^2$, as for a hyperbola. $9.54$ takes $10$ as the semi-major axis.",
+  "difficulty": "medium",
+  "topic": "Analytic geometry",
+  "reference": "Analytic geometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-092",
+  "question": "A battery room has $40\\text{ L}$ of electrolyte that is $30\\%$ acid by volume. How many litres must be drained and replaced with $50\\%$ acid to give $40\\text{ L}$ of $36\\%$ acid?",
+  "options": [
+   "$8.00\\text{ L}$",
+   "$4.80\\text{ L}$",
+   "$17.1\\text{ L}$",
+   "$12.0\\text{ L}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: replace $x$ litres\nFormula: $0.30(40 - x) + 0.50x = 0.36(40)$\nSubstitution: $12 + 0.20x = 14.4$\nAnswer: $12.0\\text{ L}$\n$8.00\\text{ L}$ adds $50\\%$ acid without draining, $40(0.06)/0.30$. $4.80\\text{ L}$ treats the liquid added as pure acid replacing water only. $17.1\\text{ L}$ adds the stronger acid to the full 40 L and solves $(12 + 0.5x)/(40 + x) = 0.36$.",
+  "difficulty": "hard",
+  "topic": "Algebra and complex numbers",
+  "reference": "Algebra and complex numbers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-093",
+  "question": "The Jacobi method is applied to $4x + y = 9$ and $2x + 5y = 16$ from $x = y = 0$. What is the value of $x$ after three iterations?",
+  "options": [
+   "$1.675$",
+   "$1.450$",
+   "$2.250$",
+   "$1.618$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $x = (9 - y)/4$, $y = (16 - 2x)/5$\nFormula: both unknowns are updated from the previous iteration\nSubstitution: $(x, y) = (2.25, 3.2)$, then $(1.45, 2.3)$, then $x = (9 - 2.3)/4$\nAnswer: $1.675$\n$1.450$ is the value after two iterations. $1.618$ uses each new value at once, which is the Gauss-Seidel method. $2.250$ is the value after one iteration.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-094",
+  "question": "The region bounded by $y = 4 - x^2$, the $x$-axis and the $y$-axis in the first quadrant is revolved about the line $x = 3$. What is the volume of the solid?",
+  "options": [
+   "$25.1\\text{ units}^3$",
+   "$126\\text{ units}^3$",
+   "$75.4\\text{ units}^3$",
+   "$101\\text{ units}^3$"
+  ],
+  "answer": 2,
+  "explanation": "Given: shell radius $3 - x$, height $4 - x^2$, $0 \\le x \\le 2$\nFormula: $V = 2\\pi\\int_0^2 (3 - x)(4 - x^2)\\,dx$\nSubstitution: $2\\pi[3(16/3) - 4] = 24\\pi$\nAnswer: $75.4\\text{ units}^3$\n$25.1\\text{ units}^3$ revolves about the $y$-axis. $101\\text{ units}^3$ uses a shell radius of $3$ for every strip. $126\\text{ units}^3$ takes the radius as $3 + x$, which is for the line $x = -3$.",
+  "difficulty": "hard",
+  "topic": "Integral calculus",
+  "reference": "Integral calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-095",
+  "question": "For $\\dfrac{dy}{dx} = x^2 + 4y^2$, the isocline on which every solution curve has slope $36$ is a closed curve. What area does it enclose?",
+  "options": [
+   "$18.0$",
+   "$56.5$",
+   "$28.3$",
+   "$113$"
+  ],
+  "answer": 1,
+  "explanation": "Given: isocline $x^2 + 4y^2 = 36$\nFormula: ellipse with semi-axes $a$, $b$: area $\\pi ab$\nSubstitution: $a = 6$, $b = 3$, area $18\\pi$\nAnswer: $56.5$\n$113$ treats the curve as a circle of radius $6$. $28.3$ uses a circle of radius $3$. $18.0$ leaves out $\\pi$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: isoclines",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-096",
+  "question": "Two roads cross at right angles. Car A is $3.0\\text{ km}$ from the crossing and approaching at $60\\text{ km/h}$; car B is $4.0\\text{ km}$ from it and moving away at $40\\text{ km/h}$. At what rate is the distance between them changing?",
+  "options": [
+   "$72.1\\text{ km/h}$",
+   "$68.0\\text{ km/h}$",
+   "$-4.00\\text{ km/h}$",
+   "$-20.0\\text{ km/h}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $x = 3$, $dx/dt = -60$; $y = 4$, $dy/dt = 40$\nFormula: $s\\,ds/dt = x\\,dx/dt + y\\,dy/dt$\nSubstitution: $5\\,ds/dt = -180 + 160$\nAnswer: $-4.00\\text{ km/h}$\n$68.0\\text{ km/h}$ takes both distances as increasing. $72.1\\text{ km/h}$ combines the two speeds as if they were the rate of the separation. $-20.0\\text{ km/h}$ does not divide by the separation $5\\text{ km}$.",
+  "difficulty": "hard",
+  "topic": "Differential calculus",
+  "reference": "Differential calculus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-097",
+  "question": "A substation alarm is true with probability $0.02$ on any night, independently of other nights. What is the smallest number of nights for which the probability of at least one true alarm exceeds $0.50$?",
+  "options": [
+   "$25$",
+   "$50$",
+   "$35$",
+   "$34$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $p = 0.02$\nFormula: $1 - 0.98^n > 0.50$\nSubstitution: $n > \\ln 0.5/\\ln 0.98 = 34.31$\nAnswer: $35$\n$25$ multiplies the nightly probability by the number of nights until it reaches $0.50$. $34$ rounds the solution of $0.98^n = 0.5$ down. $50$ takes the mean waiting time $1/p$.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Probability and statistics",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-098",
+  "question": "A one-way layout compares $5$ insulating oils with $6$ samples of each. What are the degrees of freedom of the $F$ statistic, between oils and within oils?",
+  "options": [
+   "$4$ and $25$",
+   "$5$ and $30$",
+   "$5$ and $24$",
+   "$4$ and $29$"
+  ],
+  "answer": 0,
+  "explanation": "Between groups has $k - 1 = 4$ and within groups has $N - k = 30 - 5 = 25$. One degree of freedom is lost among the five group means, not among the within values. $29$ is the total degrees of freedom, not the within-group one. $5$ and $30$ are the counts of groups and observations before any subtraction, and $5$ and $24$ subtracts from the wrong terms.",
+  "difficulty": "medium",
+  "topic": "Engineering data analysis",
+  "reference": "One-way analysis of variance",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-b01-099",
+  "question": "The second-order Taylor series method with one step of $h = 0.2$ is applied to $y' = x + y^2$, $y(0) = 1$. What is the estimate of $y(0.2)$?",
+  "options": [
+   "$1.20$",
+   "$1.26$",
+   "$1.22$",
+   "$1.32$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $y(0) = 1$, $y'(0) = 1$\nFormula: $y'' = 1 + 2yy'$, $y_1 = y_0 + hy'_0 + \\tfrac{h^2}{2}y''_0$\nSubstitution: $y''_0 = 3$, $y_1 = 1 + 0.2 + 0.02(3)$\nAnswer: $1.26$\n$1.20$ stops after the first derivative, as in Euler's method. $1.22$ differentiates only $x$ and takes $y'' = 1$. $1.32$ leaves out the $2!$ in the second-order term.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Taylor series method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-b01-100",
+  "question": "A first-order system obeys $\\tau\\,\\dfrac{dy}{dt} + y = K$ with $y(0) = 0$. What fraction of $K$ has $y$ reached at $t = 3\\tau$?",
+  "options": [
+   "About $86\\%$",
+   "About $95\\%$",
+   "About $99\\%$",
+   "About $63\\%$"
+  ],
+  "answer": 1,
+  "explanation": "The response is $K(1 - e^{-t/\\tau})$, and $1 - e^{-3} = 0.950$. $63\\%$ is reached after one time constant and $86\\%$ after two. Reaching $99\\%$ needs about five time constants.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "First-order step response",
+  "category": "theory",
+  "math": true
+ }
+]

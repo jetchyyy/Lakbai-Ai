@@ -358,7 +358,7 @@
   "explanation": "Given: unbalanced load $320$ A\nFormula: first $200$ A at $100\\%$, the portion above at $70\\%$\nSubstitution: $200 + 0.70(120)$\nAnswer: $284\\text{ A}$.\n$224\\text{ A}$ applies 70% to the whole neutral load. $320\\text{ A}$ applies no reduction. $236\\text{ A}$ adds only 30% of the excess, taking 70% as the part removed.",
   "difficulty": "medium",
   "topic": "Electrical systems and illumination design",
-  "reference": "PEC-050",
+  "reference": "Philippine Electrical Code, Art. 2.20",
   "category": "problem",
   "math": true
  },
@@ -577,7 +577,7 @@
   "explanation": "Three quarter bends give $270^\\circ$ and the offset's two $45^\\circ$ bends give $90^\\circ$, for $360^\\circ$, the limit of four quarter bends. Each bend of the offset counts, so both are included. The limit counts the total angle bent, not the net change of direction.",
   "difficulty": "medium",
   "topic": "Electrical systems and illumination design",
-  "reference": "PEC-097 (bends between pull points)",
+  "reference": "Philippine Electrical Code",
   "category": "theory",
   "math": true
  },
@@ -600,68 +600,20 @@
  },
  {
   "id": "eeps-b03-018",
-  "question": "A distance relay at bus A looks along line AB of $16\\,\\Omega$ and beyond. A source at bus B feeds a current into a fault on line BC equal to $1.5$ times the current from A. For a fault $10\\,\\Omega$ down line BC, what impedance does the relay measure?",
+  "question": "A control area is scheduled to export $200\\text{ MW}$ but is exporting $230\\text{ MW}$ while the frequency of the $60\\text{ Hz}$ system is $59.95\\text{ Hz}$. Its frequency bias is $500\\text{ MW/Hz}$, taken as positive. With $\\text{ACE} = \\Delta P_{tie} + B\\,\\Delta f$, what is its area control error?",
   "options": [
-   "$26.0\\,\\Omega$",
-   "$31.0\\,\\Omega$",
-   "$20.0\\,\\Omega$",
-   "$41.0\\,\\Omega$"
+   "$+55.0\\text{ MW}$",
+   "$-5.0\\text{ MW}$",
+   "$+30.0\\text{ MW}$",
+   "$+5.0\\text{ MW}$"
   ],
   "answer": 3,
-  "explanation": "Given: $Z_{AB} = 16$, fault $10\\,\\Omega$ beyond B, $I_B = 1.5I_A$\nFormula: $Z = Z_{AB} + (1 + I_B/I_A)Z_{BF}$\nSubstitution: $16 + 2.5(10)$\nAnswer: $41.0\\,\\Omega$.\n$26.0\\,\\Omega$ ignores the infeed from bus B. $31.0\\,\\Omega$ multiplies the far section by the infeed ratio instead of the total current ratio. $20.0\\,\\Omega$ divides the far section by the current ratio.",
+  "explanation": "Given: $\\Delta P_{tie} = 230 - 200 = 30$ MW, $\\Delta f = 59.95 - 60 = -0.05$ Hz\nFormula: $\\text{ACE} = \\Delta P_{tie} + B\\,\\Delta f$\nSubstitution: $30 + 500(-0.05)$\nAnswer: $+5.0\\text{ MW}$, a small over-generation once its help to the low frequency is credited.\n$+55.0\\text{ MW}$ takes the frequency error as positive. $-5.0\\text{ MW}$ reverses the signs of both terms. $+30.0\\text{ MW}$ looks at the tie line only.",
   "difficulty": "hard",
   "topic": "Power system analysis",
-  "reference": "Distance relay with infeed",
+  "reference": "Load frequency control: area control error",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "oneline",
-   "buses": [
-    {
-     "id": "A",
-     "x": 0,
-     "y": 0,
-     "label": "A"
-    },
-    {
-     "id": "B",
-     "x": 4,
-     "y": 0,
-     "label": "B"
-    },
-    {
-     "id": "C",
-     "x": 8,
-     "y": 0,
-     "label": "C"
-    }
-   ],
-   "branches": [
-    {
-     "from": "A",
-     "to": "B",
-     "kind": "line",
-     "label": "16 Ω"
-    },
-    {
-     "from": "B",
-     "to": "C",
-     "kind": "line"
-    }
-   ],
-   "devices": [
-    {
-     "bus": "A",
-     "kind": "grid",
-     "side": "left"
-    },
-    {
-     "bus": "B",
-     "kind": "generator",
-     "side": "down"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "eeps-b03-019",
@@ -1066,7 +1018,7 @@
   "explanation": "Additional services are permitted for special cases such as fire pumps and emergency systems, and for loads above 2,000 A at 600 V or less. Separate metering alone is not among the listed cases. Convenience of wiring is not a ground for another service. The load ground applies above 2,000 A at 600 V or less.",
   "difficulty": "medium",
   "topic": "Electrical systems and illumination design",
-  "reference": "PEC-056, PEC-057, PEC-058",
+  "reference": "Philippine Electrical Code, Part 1 (2017), Art. 2.30",
   "category": "theory"
  },
  {
@@ -1122,18 +1074,18 @@
  },
  {
   "id": "eeps-b03-033",
-  "question": "At a point the phase a sequence voltages are $V_0 = 10\\angle 0^\\circ$, $V_1 = 230\\angle 0^\\circ$, $V_2 = 40\\angle 60^\\circ\\text{ V}$ and the sequence currents are $I_0 = 2\\angle 0^\\circ$, $I_1 = 20\\angle -30^\\circ$, $I_2 = 10\\angle 60^\\circ\\text{ A}$. What total three-phase real power flows?",
+  "question": "A distribution feeder has a load factor of $0.60$ and a loss of $120\\text{ kW}$ at peak load. Taking the loss factor as $0.3\\,LF + 0.7\\,LF^2$, where $LF$ is the load factor, what energy is lost in the feeder in a year of $8\\,760\\text{ h}$?",
   "options": [
-   "$15.1\\text{ kW}$",
-   "$4.40\\text{ kW}$",
-   "$12.0\\text{ kW}$",
-   "$13.2\\text{ kW}$"
+   "$631\\text{ MWh}$",
+   "$378\\text{ MWh}$",
+   "$1\\,050\\text{ MWh}$",
+   "$454\\text{ MWh}$"
   ],
   "answer": 3,
-  "explanation": "Given: the six sequence phasors\nFormula: $S = 3(V_0I_0^* + V_1I_1^* + V_2I_2^*)$\nSubstitution: $P = 3(20 + 4600\\cos 30^\\circ + 400)$ W\nAnswer: $13.2\\text{ kW}$.\n$4.40\\text{ kW}$ leaves out the factor of 3 for the three phases. $12.0\\text{ kW}$ counts the positive-sequence power only. $15.1\\text{ kW}$ multiplies magnitudes and ignores the phase angles.",
+  "explanation": "Given: $LF = 0.60$, peak loss $120$ kW\nFormula: loss factor $= 0.3LF + 0.7LF^2$; energy $=$ peak loss $\\times$ loss factor $\\times\\,8\\,760$\nSubstitution: loss factor $= 0.432$; $120(0.432)(8\\,760)$\nAnswer: $454\\text{ MWh}$\n$631\\text{ MWh}$ uses the load factor itself. $378\\text{ MWh}$ uses only its square. $1\\,050\\text{ MWh}$ assumes the peak loss all year.",
   "difficulty": "hard",
   "topic": "Power system analysis",
-  "reference": "Power from symmetrical components",
+  "reference": "Distribution: loss factor",
   "category": "problem",
   "math": true
  },
@@ -2755,24 +2707,24 @@
   "explanation": "Given: $135$ slots\nFormula: at least $5\\%$ of slots in new buildings with $20$ or more\nSubstitution: $0.05(135) = 6.75$, rounded up\nAnswer: $7$.\n$6$ rounds the share down, which falls short of the minimum. $14$ applies a 10% share. $27$ applies a 20% share, reading the 20-slot threshold as the percentage.",
   "difficulty": "medium",
   "topic": "Electrical systems and illumination design",
-  "reference": "PEC-192 (RA 11697)",
+  "reference": "RA 11697",
   "category": "problem",
   "math": true
  },
  {
   "id": "eeps-b03-070",
-  "question": "A loop under proportional control oscillates steadily at a gain of $20$ with a period of $4\\text{ s}$. Using the Ziegler-Nichols PID rules $K_p = 0.6K_u$, $T_i = P_u/2$ and $T_d = P_u/8$, what integral gain $K_i = K_p/T_i$ results?",
+  "question": "A dual-slope digital voltmeter integrates the unknown voltage for a fixed $100\\text{ ms}$, then integrates a $2.00\\text{ V}$ reference of opposite polarity and returns to zero after $65\\text{ ms}$. What is the unknown voltage?",
   "options": [
-   "$3.00\\text{ /s}$",
-   "$24.0\\text{ /s}$",
-   "$10.0\\text{ /s}$",
-   "$6.00\\text{ /s}$"
+   "$3.08\\text{ V}$",
+   "$0.650\\text{ V}$",
+   "$0.700\\text{ V}$",
+   "$1.30\\text{ V}$"
   ],
   "answer": 3,
-  "explanation": "Given: $K_u = 20$, $P_u = 4$ s\nFormula: $K_p = 0.6K_u$, $T_i = P_u/2$\nSubstitution: $K_p = 12$, $T_i = 2$ s\nAnswer: $6.00\\text{ /s}$.\n$3.00\\text{ /s}$ uses the full period as the integral time. $24.0\\text{ /s}$ multiplies the proportional gain by the integral time. $10.0\\text{ /s}$ leaves out the factor 0.6 on the ultimate gain.",
+  "explanation": "Given: $T_1 = 100$ ms, $T_2 = 65$ ms, $V_r = 2.00$ V\nFormula: equal charge gives $V_xT_1 = V_rT_2$\nSubstitution: $V_x = 2.00(65/100)$\nAnswer: $1.30\\text{ V}$\n$3.08\\text{ V}$ turns the ratio of times upside down. $0.650\\text{ V}$ leaves out the reference voltage. $0.700\\text{ V}$ uses the $35$ ms difference between the two times.",
   "difficulty": "medium",
   "topic": "Instrumentation, control and research methods",
-  "reference": "Ziegler-Nichols tuning",
+  "reference": "Digital instruments: dual-slope conversion",
   "category": "problem",
   "math": true
  },
@@ -2930,18 +2882,18 @@
  },
  {
   "id": "eeps-b03-075",
-  "question": "A small lamp of equal intensity in all directions hangs above the centre of a round table of radius $1.5\\text{ m}$. At what height above the table is the illuminance at the edge greatest?",
+  "question": "A plant pays ₱3,000 a year for each kVA of maximum demand. Capacitors cost it ₱900 a year for each kvar installed. The kW demand is fixed and the present power factor is $0.70$ lagging. To what power factor should it correct for the least total yearly cost?",
   "options": [
-   "$1.06\\text{ m}$",
-   "$1.50\\text{ m}$",
-   "$2.12\\text{ m}$",
-   "$0.866\\text{ m}$"
+   "$0.954$",
+   "$0.300$",
+   "$0.700$",
+   "$0.910$"
   ],
   "answer": 0,
-  "explanation": "Given: $r = 1.5$ m, uniform intensity $I$\nFormula: $E = \\dfrac{Ih}{(h^2 + r^2)^{3/2}}$; $dE/dh = 0$ gives $h = r/\\sqrt2$\nSubstitution: $1.5/1.414$\nAnswer: $1.06\\text{ m}$.\n$1.50\\text{ m}$ assumes a $45^\\circ$ ray is best. $2.12\\text{ m}$ inverts the ratio and uses $r\\sqrt2$. $0.866\\text{ m}$ differentiates with the fourth power of the slant distance in place of the cube.",
+  "explanation": "Given: demand charge $a = 3\\,000$ per kVA, capacitor cost $b = 900$ per kvar\nFormula: cost $= aP\\sec\\phi + bP(\\tan\\phi_1 - \\tan\\phi)$, least when $\\sin\\phi = b/a$\nSubstitution: $\\sin\\phi = 0.30$; $\\cos\\phi = \\sqrt{1 - 0.30^2}$\nAnswer: $0.954$\n$0.300$ gives $\\sin\\phi$ as the power factor. $0.700$ subtracts $b/a$ from $1$, which only repeats the present value. $0.910$ omits the square root.",
   "difficulty": "hard",
   "topic": "Electrical systems and illumination design",
-  "reference": "Best lamp height over a round table",
+  "reference": "Power factor correction: most economical power factor",
   "category": "problem",
   "math": true
  },
@@ -3491,7 +3443,7 @@
   "explanation": "Emergency power must be available within 10 seconds after the normal supply fails. The longer times of 30, 60 and 90 seconds all exceed that limit.",
   "difficulty": "easy",
   "topic": "Electrical systems and illumination design",
-  "reference": "PEC-152",
+  "reference": "Philippine Electrical Code",
   "category": "theory"
  },
  {
@@ -3530,18 +3482,18 @@
  },
  {
   "id": "eeps-b03-085",
-  "question": "A $30$-bus system has one slack bus, $5$ voltage-controlled (PV) buses and the rest load buses. In a polar-form Newton-Raphson load flow with no reactive limits reached, how many rows does the Jacobian matrix have?",
+  "question": "A bipolar HVDC link sends power at $\\pm500\\text{ kV}$ with $2.0\\text{ kA}$ in each pole. Each pole conductor has a resistance of $10\\,\\Omega$ and no current flows in the ground. What percentage of the sending-end power is lost in the line?",
   "options": [
-   "$58$",
-   "$48$",
-   "$53$",
-   "$60$"
+   "$2.0\\%$",
+   "$8.0\\%$",
+   "$4.0\\%$",
+   "$16.0\\%$"
   ],
   "answer": 2,
-  "explanation": "Given: $30$ buses: $1$ slack, $5$ PV, $24$ PQ\nFormula: unknowns: an angle at every non-slack bus and a magnitude at every PQ bus\nSubstitution: $29 + 24$\nAnswer: $53$.\n$58$ also treats the PV voltage magnitudes as unknown. $48$ counts the load buses only, dropping the PV angles. $60$ takes two unknowns at every bus, including the slack.",
+  "explanation": "Given: $V = 500$ kV and $I = 2.0$ kA in each of two poles\nFormula: loss $= 2I^2R$; sending power $= 2VI$\nSubstitution: $80$ MW lost out of $2\\,000$ MW\nAnswer: $4.0\\%$\n$2.0\\%$ counts the loss of one pole against the power of both. $8.0\\%$ counts the loss of both poles against the power of one. $16.0\\%$ puts both pole currents through one conductor and compares with one pole's power.",
   "difficulty": "medium",
   "topic": "Power system analysis",
-  "reference": "Size of the Newton-Raphson Jacobian",
+  "reference": "HVDC transmission: line losses",
   "category": "problem",
   "math": true
  },

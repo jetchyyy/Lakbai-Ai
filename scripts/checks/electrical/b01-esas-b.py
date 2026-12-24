@@ -8,9 +8,7 @@ def esas_b01_051():
 
 
 def esas_b01_054():
-    work_left=5000000-2000000
-    money_left=5000000-2500000
-    return work_left/money_left
+    return 24/6 - 15/6
 
 
 def esas_b01_056():

@@ -23,8 +23,8 @@ def esas_b03_072():
 
 
 def esas_b03_073():
-    k = 300000-0.25*100000
-    return k
+    P = 1000000
+    return 0.10*P + P*0.06/(1.06**5 - 1)
 
 
 def esas_b03_074():
@@ -76,8 +76,7 @@ def esas_b03_085():
 
 
 def esas_b03_087():
-    k = 2*pi*sqrt(2*1.2/(3*9.81))
-    return k
+    return 0.80*5.67e-8*0.50*(400**4 - 300**4)
 
 
 def esas_b03_088():

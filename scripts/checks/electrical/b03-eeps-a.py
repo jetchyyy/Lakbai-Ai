@@ -104,9 +104,7 @@ def eeps_b03_015():
 
 
 def eeps_b03_018():
-    Ia=1.0; Ib=1.5
-    V=Ia*16+(Ia+Ib)*10
-    return V/Ia
+    return (230 - 200) + 500*(59.95 - 60)
 
 
 def eeps_b03_019():
@@ -188,12 +186,8 @@ def eeps_b03_032():
 
 
 def eeps_b03_033():
-    a=polar(1,120)
-    v0,v1,v2=polar(10,0),polar(230,0),polar(40,60)
-    i0,i1,i2=polar(2,0),polar(20,-30),polar(10,60)
-    va,vb,vc=v0+v1+v2, v0+a*a*v1+a*v2, v0+a*v1+a*a*v2
-    ia,ib,ic=i0+i1+i2, i0+a*a*i1+a*i2, i0+a*i1+a*a*i2
-    return (va*ia.conjugate()+vb*ib.conjugate()+vc*ic.conjugate()).real/1000
+    LF = 0.60
+    return 120*(0.3*LF + 0.7*LF**2)*8760/1000
 
 
 def eeps_b03_034():

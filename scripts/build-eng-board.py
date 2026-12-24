@@ -15,6 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 from engineering import SUBJECTS, track_papers
+from references import public_reference
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('CONTENT_ROOT') or SCRIPTS.parent)
@@ -64,5 +65,7 @@ out = ROOT / f'src/data/mockBoards/{track}/board-{board:02d}'
 out.mkdir(parents=True, exist_ok=True)
 for low, (items, _) in papers.items():
     items.sort(key=lambda q: q['id'])
+    for q in items:
+        q['reference'] = public_reference(q.get('reference', ''))
     (out / f'{low}.json').write_text(json.dumps(items, ensure_ascii=False, indent=1) + '\n')
     print(f'wrote {out.relative_to(ROOT)}/{low}.json: {len(items)} items')

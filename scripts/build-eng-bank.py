@@ -17,6 +17,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 from engineering import SUBJECTS
+from references import public_reference
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -138,6 +139,9 @@ def build(code):
                 for b in items[x + 1:]:
                     if a['topic'] == b['topic'] and SequenceMatcher(None, a['question'], b['question'], autojunk=False).ratio() > 0.8:
                         print(f' - near repeat: {a["id"]} {b["id"]}')
+        for i in items:
+            if 'reference' in i:
+                i['reference'] = public_reference(i['reference'])
         out = ROOT / f'src/data/{kind}/{low}.json'
         out.write_text(json.dumps(items, indent=2, ensure_ascii=False) + '\n')
         print(f'{kind}: {len(items)}')

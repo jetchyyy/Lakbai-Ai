@@ -18,3 +18,7 @@ whether the **rule** is current and worded fairly. Rule sheet: `pec-rules.md`.
 - MTEC 003 (4% drop given as a shop rule), 019 (230 V elements on a 231 V phase), 056, 067
 - MPEC Part 2 items: they come from the Distribution Code, RA 11361, construction specifications and engineering
   practice, not from the text of PEC Part 2. Grid and Distribution Code copies are from 2001, Fire Code rules from 2008.
+- EEPS mock boards: b01-047, 066, 080 (code items), b02-071 (60 A or 100 A service disconnect), b03-016 (bend limit)
+- MTEC mock boards: b03-037 (medical check after a shock), b03-047 (fire class after power is cut)
+- ESAS mock boards: b03-037 (ethics)
+- Net metering limit (100 kW, reported to have changed in 2026): no item uses it now.
