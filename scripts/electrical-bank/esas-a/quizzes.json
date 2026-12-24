@@ -874,5 +874,324 @@
   "reference": "Newton's second law",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "esas-049",
+  "question": "The graph shows the speed of a motorized cable trolley along a straight track. How far does it travel in the $14\\text{ s}$ shown?",
+  "options": [
+   "$42.0\\text{ m}$",
+   "$18.0\\text{ m}$",
+   "$30.0\\text{ m}$",
+   "$24.0\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: ramp $0$ to $3$ m/s in $4$ s, $3$ m/s from $4$ to $10$ s, stop at $14$ s\nFormula: distance $=$ area under the speed-time graph\nSubstitution: $s = \\tfrac12(4)(3) + 6(3) + \\tfrac12(4)(3)$\nAnswer: $30.0\\text{ m}$\n$42.0\\text{ m}$ treats the trolley as running at $3$ m/s for the whole time. $18.0\\text{ m}$ counts only the constant-speed part. $24.0\\text{ m}$ leaves out the final slowing interval.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Kinematics graphs",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Time (s)",
+   "yLabel": "Speed (m/s)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       10,
+       3
+      ],
+      [
+       14,
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "esas-050",
+  "question": "The graph shows the force a spring-charging mechanism needs as its handle moves. Starting at rest, the handle end is loaded with a $1.5\\text{ kg}$ link that receives all of this work as kinetic energy, with no losses. What speed does the link reach?",
+  "options": [
+   "$8.00\\text{ m/s}$",
+   "$8.94\\text{ m/s}$",
+   "$5.66\\text{ m/s}$",
+   "$6.32\\text{ m/s}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: force rises $0$ to $120$ N over $0.20$ m, then stays $120$ N to $0.50$ m\nFormula: $W =$ area; $v = \\sqrt{2W/m}$\nSubstitution: $W = 12 + 36 = 48$ J; $v = \\sqrt{96/1.5}$\nAnswer: $8.00\\text{ m/s}$\n$8.94\\text{ m/s}$ takes the maximum force as acting over the whole $0.50$ m. $5.66\\text{ m/s}$ leaves out the factor $2$ in the kinetic energy. $6.32\\text{ m/s}$ takes the whole graph as one triangle.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Work of a variable force",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Displacement (m)",
+   "yLabel": "Force (N)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       120
+      ],
+      [
+       0.5,
+       120
+      ]
+     ],
+     "fill": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "esas-051",
+  "question": "A satellite used for grid time signals moves in a circular orbit of radius $26\\,600\\text{ km}$ about the earth. Take $GM = 3.986\\times10^{14}\\text{ m}^3\\text{/s}^2$. What is its orbital period?",
+  "options": [
+   "$1.91\\text{ h}$",
+   "$7.95\\text{ h}$",
+   "$16.6\\text{ h}$",
+   "$12.0\\text{ h}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $r = 2.66\\times10^7$ m\nFormula: $T = 2\\pi\\sqrt{r^3/GM}$\nSubstitution: $T = 2\\pi\\sqrt{(2.66\\times10^7)^3/3.986\\times10^{14}} = 43\\,175$ s\nAnswer: $12.0\\text{ h}$\n$1.91\\text{ h}$ leaves out the factor $2\\pi$. $7.95\\text{ h}$ subtracts the earth radius of $6\\,371$ km from a radius already measured from the center. $16.6\\text{ h}$ adds the earth radius to the orbit radius.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Gravitation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-052",
+  "question": "An immersion heater rated $2.0\\text{ kW}$ warms $40\\text{ L}$ of water from $22^\\circ\\text{C}$ to $70^\\circ\\text{C}$. It delivers $90\\%$ of its electrical energy to the water. Take $c = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$ and $1\\text{ L} = 1\\text{ kg}$. How long does it take?",
+  "options": [
+   "$67.0\\text{ min}$",
+   "$74.4\\text{ min}$",
+   "$60.3\\text{ min}$",
+   "$109\\text{ min}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $m = 40$ kg, $\\Delta T = 48$ K, $P = 2.0$ kW, $\\eta = 0.90$\nFormula: $t = \\dfrac{mc\\Delta T}{\\eta P}$\nSubstitution: $t = \\dfrac{40(4.186)(48)}{0.90(2.0)}$ s\nAnswer: $74.4\\text{ min}$\n$67.0\\text{ min}$ ignores the heat losses. $60.3\\text{ min}$ multiplies by the efficiency instead of dividing. $109\\text{ min}$ uses the final temperature as the temperature rise.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Heat and energy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-053",
+  "question": "A $150\\text{ g}$ copper test piece at $95^\\circ\\text{C}$ is dropped into $200\\text{ g}$ of water at $20^\\circ\\text{C}$ held in an insulated cup of negligible heat capacity. Specific heats: copper $0.385$, water $4.186\\text{ J/(g}\\cdot\\text{K)}$. What is the final temperature?",
+  "options": [
+   "$24.8\\text{ °C}$",
+   "$52.1\\text{ °C}$",
+   "$57.5\\text{ °C}$",
+   "$86.8\\text{ °C}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m_{Cu} = 150$ g at $95^\\circ$C, $m_w = 200$ g at $20^\\circ$C\nFormula: $m_{Cu}c_{Cu}(95 - T) = m_wc_w(T - 20)$\nSubstitution: $57.75(95 - T) = 837.2(T - 20)$\nAnswer: $24.8\\text{ °C}$\n$52.1\\text{ °C}$ weights the temperatures by mass only and ignores the specific heats. $57.5\\text{ °C}$ averages the two starting temperatures. $86.8\\text{ °C}$ swaps the two specific heats.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Calorimetry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-054",
+  "question": "A $4.0\\text{ m}$ uniform ladder of mass $15\\text{ kg}$ leans against a smooth wall at $65^\\circ$ to the level floor. A $70\\text{ kg}$ technician stands $3.0\\text{ m}$ up along the ladder. Take $g = 9.81\\text{ m/s}^2$. What friction force must the floor supply?",
+  "options": [
+   "$1260\\text{ N}$",
+   "$274\\text{ N}$",
+   "$249\\text{ N}$",
+   "$240\\text{ N}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $L = 4.0$ m, $65^\\circ$, ladder $15$ kg at $2.0$ m, person $70$ kg at $3.0$ m\nFormula: $F_{wall}L\\sin\\theta = g\\cos\\theta(15\\cdot2 + 70\\cdot3)$; floor friction $= F_{wall}$\nSubstitution: $F = \\dfrac{9.81(240)\\cos 65^\\circ}{4\\sin 65^\\circ}$\nAnswer: $274\\text{ N}$\n$1260\\text{ N}$ swaps the moment arms of the weights and the wall force. $249\\text{ N}$ uses the ladder length as the arm of the wall force. $240\\text{ N}$ leaves out the weight of the ladder.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Statics: ladder",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-055",
+  "question": "While a utility truck accelerates, a cable reel on its bed speeds up with it without slipping. Which statement about the friction force on the reel pallet is correct?",
+  "options": [
+   "Static friction on the pallet points backward and resists it",
+   "Kinetic friction on the pallet points forward and drives it",
+   "No friction acts, since the pallet does not slide on the bed",
+   "Static friction on the pallet points forward and drives it"
+  ],
+  "answer": 3,
+  "explanation": "The pallet accelerates forward, so a forward force acts on it; with no relative motion it is static friction. A backward force would slow the pallet, yet it is speeding up. Kinetic friction needs sliding, and there is none. Without a horizontal force the pallet could not accelerate.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Newton's laws",
+  "category": "theory"
+ },
+ {
+  "id": "esas-056",
+  "question": "A transformer is raised from the ground to a platform, first by a vertical crane lift and then, for an identical unit, by pushing it up a long frictionless ramp to the same height. How do the works done against gravity compare?",
+  "options": [
+   "Larger on the ramp, since the path travelled is longer",
+   "Larger for the crane, since its force is much greater",
+   "Equal, since the change in height is the same for both",
+   "Zero on the ramp, since the ramp carries the weight"
+  ],
+  "answer": 2,
+  "explanation": "Gravity is conservative, so the work against it is mgh whatever the path. The longer path needs a proportionally smaller force along it. The larger force acts over a shorter distance. The ramp carries only part of the weight; the push still raises the load.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Work and energy",
+  "category": "theory"
+ },
+ {
+  "id": "esas-057",
+  "question": "A lineworker on a hoisted platform throws a tool horizontally at the moment another tool slips off and falls from the same height. Neglecting air resistance, which statement is correct?",
+  "options": [
+   "The dropped one lands first, since its path is shorter",
+   "Both land together, but the thrown one lands faster",
+   "Both land together and strike at the same speed",
+   "The thrown one lands later and strikes more slowly"
+  ],
+  "answer": 1,
+  "explanation": "Vertical motion is the same for both: same start height and zero initial vertical velocity. Horizontal motion does not affect the vertical fall. The thrown tool keeps its horizontal velocity in addition to the same vertical velocity. Its vertical motion is identical and its speed is greater.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Projectile motion",
+  "category": "theory"
+ },
+ {
+  "id": "esas-058",
+  "question": "A $60\\text{ kg}$ worker falls with a fall-arrest lanyard and is moving at $6.0\\text{ m/s}$ when the lanyard starts to stop the fall. The stop takes $0.15\\text{ s}$. Take $g = 9.81\\text{ m/s}^2$. What is the average force from the lanyard on the worker during the stop?",
+  "options": [
+   "$2.99\\text{ kN}$",
+   "$2.40\\text{ kN}$",
+   "$1.81\\text{ kN}$",
+   "$7.20\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m = 60$ kg, $v = 6.0$ m/s, $\\Delta t = 0.15$ s\nFormula: $(F - mg)\\Delta t = mv$\nSubstitution: $F = 60(6.0)/0.15 + 60(9.81)$ N\nAnswer: $2.99\\text{ kN}$\n$2.40\\text{ kN}$ gives the net force and leaves out the weight the lanyard must also support. $1.81\\text{ kN}$ subtracts the weight instead of adding it. $7.20\\text{ kN}$ divides the kinetic energy by the stopping time.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Impulse and momentum",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-059",
+  "question": "A $15\\text{ g}$ projectile fired horizontally into a $2.0\\text{ kg}$ block hanging on a long cord stays in the block, which then rises $0.12\\text{ m}$. Take $g = 9.81\\text{ m/s}^2$. What was the projectile speed?",
+  "options": [
+   "$17.8\\text{ m/s}$",
+   "$1.53\\text{ m/s}$",
+   "$206\\text{ m/s}$",
+   "$146\\text{ m/s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $m = 0.015$ kg, $M = 2.0$ kg, $h = 0.12$ m\nFormula: $V = \\sqrt{2gh}$; $mv = (M+m)V$\nSubstitution: $V = 1.534$ m/s; $v = (2.015/0.015)(1.534)$\nAnswer: $206\\text{ m/s}$\n$17.8\\text{ m/s}$ conserves mechanical energy through the impact. $1.53\\text{ m/s}$ gives the speed of the block just after impact. $146\\text{ m/s}$ leaves out the factor $2$ in the rise equation.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Ballistic pendulum",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-060",
+  "question": "A $0.50\\text{ kg}$ rubber test ball dropped from $2.0\\text{ m}$ onto a floor plate rebounds to $1.28\\text{ m}$. Air resistance is neglected. What is the coefficient of restitution between ball and plate?",
+  "options": [
+   "$0.640$",
+   "$0.360$",
+   "$0.600$",
+   "$0.800$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $h_1 = 2.0$ m, $h_2 = 1.28$ m\nFormula: $e = \\sqrt{h_2/h_1}$\nSubstitution: $e = \\sqrt{0.64}$\nAnswer: $0.800$\n$0.640$ takes the ratio of heights instead of the ratio of speeds. $0.360$ gives the fraction of energy lost. $0.600$ takes the root of the lost height ratio.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Restitution",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-061",
+  "question": "A wound rotor spinning at $1\\,800\\text{ rpm}$ coasts to rest with uniform angular deceleration in $45\\text{ s}$. How many revolutions does it make while stopping?",
+  "options": [
+   "$1350\\text{ rev}$",
+   "$675\\text{ rev}$",
+   "$40{,}500\\text{ rev}$",
+   "$4240\\text{ rev}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N = 1\\,800$ rpm, $t = 45$ s\nFormula: $\\theta = \\tfrac12(\\omega_0 + 0)t$\nSubstitution: $\\theta = \\tfrac12(30)(45)$\nAnswer: $675\\text{ rev}$\n$1350\\text{ rev}$ assumes it keeps full speed until it stops. $40{,}500\\text{ rev}$ mixes revolutions per minute with seconds. $4240\\text{ rev}$ gives the angle in radians and calls it revolutions.",
+  "difficulty": "easy",
+  "topic": "Physics for engineers",
+  "reference": "Rotational kinematics",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-062",
+  "question": "A $75\\text{ kg}$ solid cylindrical cable drum rolls without slipping from rest down a ramp that drops $1.2\\text{ m}$. Take $g = 9.81\\text{ m/s}^2$ and neglect rolling resistance. What is the speed of its center at the bottom?",
+  "options": [
+   "$4.85\\text{ m/s}$",
+   "$3.43\\text{ m/s}$",
+   "$3.96\\text{ m/s}$",
+   "$4.10\\text{ m/s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $h = 1.2$ m, solid cylinder $I = \\tfrac12 mr^2$\nFormula: $mgh = \\tfrac12 mv^2 + \\tfrac12 I\\omega^2 = \\tfrac34 mv^2$\nSubstitution: $v = \\sqrt{4(9.81)(1.2)/3}$\nAnswer: $3.96\\text{ m/s}$\n$4.85\\text{ m/s}$ ignores the rotational kinetic energy. $3.43\\text{ m/s}$ treats the drum as a thin ring with $I = mr^2$. $4.10\\text{ m/s}$ uses the inertia of a solid sphere.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Rolling motion",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-063",
+  "question": "A spinning flywheel has its axle pointing north. A torque is applied that tends to tip the north end of the axle downward. How does the axle respond while the wheel keeps spinning fast?",
+  "options": [
+   "It tips straight down in the vertical plane, along the torque push",
+   "It tips upward in the vertical plane, opposing the applied push",
+   "It stays exactly fixed, since angular momentum cannot be changed",
+   "It swings in the horizontal plane, at right angles to the push"
+  ],
+  "answer": 3,
+  "explanation": "The change in angular momentum is along the torque vector, which is horizontal (east-west), so the axle precesses horizontally. That is the response of a wheel that is not spinning. The torque does not produce a reaction rotation against itself. An external torque does change angular momentum; it changes its direction.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Gyroscopic precession",
+  "category": "theory"
+ },
+ {
+  "id": "esas-064",
+  "question": "A $900\\text{ W}$ motor hoist raises a $150\\text{ kg}$ load at constant speed through $8.0\\text{ m}$ in $20\\text{ s}$. Take $g = 9.81\\text{ m/s}^2$. The $900\\text{ W}$ is the electrical input. What is the overall efficiency?",
+  "options": [
+   "$65.4\\%$",
+   "$6.67\\%$",
+   "$34.6\\%$",
+   "$13.1\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m = 150$ kg, $h = 8.0$ m, $t = 20$ s, input $900$ W\nFormula: $\\eta = \\dfrac{mgh/t}{P_{in}}$\nSubstitution: $P_{out} = 588.6$ W; $\\eta = 588.6/900$\nAnswer: $65.4\\%$\n$6.67\\%$ uses the mass as if it were the weight. $34.6\\%$ gives the share of the input that is lost. $13.1\\%$ divides the work in joules by the power in watts, leaving out the time.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Power and efficiency",
+  "category": "problem",
+  "math": true
  }
 ]

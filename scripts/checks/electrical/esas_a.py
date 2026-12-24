@@ -214,3 +214,65 @@ def esas_047():
 def esas_048():
     a = (8-5)*9.81/13
     return 8*(9.81 - a)
+
+
+def esas_049():
+    return (14 + 6)/2*3
+
+
+def esas_050():
+    W = 120*(0.50 + 0.30)/2
+    return sqrt(2*W/1.5)
+
+
+def esas_051():
+    r = 2.66e7
+    v = sqrt(3.986e14/r)
+    return 2*pi*r/v/3600
+
+
+def esas_052():
+    heat = 40*4.186*(70-22)
+    return heat/(0.90*2.0)/60
+
+
+def esas_053():
+    a, b = 150*0.385, 200*4.186
+    return 20 + a*(95-20)/(a+b)
+
+
+def esas_054():
+    moment = 15*9.81*2*cos(radians(65)) + 70*9.81*3*cos(radians(65))
+    return moment/(4*sin(radians(65)))
+
+
+def esas_058():
+    decel = 6.0/0.15
+    return 60*(decel + 9.81)/1000
+
+
+def esas_059():
+    V = sqrt(2*9.81*0.12)
+    return (2.0+0.015)*V/0.015
+
+
+def esas_060():
+    v1 = sqrt(2*9.81*2.0)
+    v2 = sqrt(2*9.81*1.28)
+    return v2/v1
+
+
+def esas_061():
+    n0 = 1800/60
+    decel = n0/45
+    return n0*45 - 0.5*decel*45**2
+
+
+def esas_062():
+    k = 0.5
+    return sqrt(2*9.81*1.2/(1+k))
+
+
+def esas_064():
+    output = 150*9.81*(8.0/20)
+    return 100*output/900
