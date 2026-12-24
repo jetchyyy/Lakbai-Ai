@@ -80,14 +80,15 @@ def eeps_b01_062():
 
 
 def eeps_b01_063():
-    v,i=solve([('V','a',0,48),('R','a','n',4),('V','b',0,36),('R','b','n',6),('V','c',0,-12),('R','c','n',12),('R','n',0,8)])
-    return v['n']
+    d1, d2, r1, v = 1.0, 0.5, 5.0, 1.0
+    a1, a2 = pi * d1**2 / 4, pi * d2**2 / 4
+    rho = r1 * a1 / (v / a1)
+    return rho * (v / a2) / a2
 
 
 def eeps_b01_064():
-    ip = 100e6/(sqrt(3)*132e3)
-    v_sec = 132e3/sqrt(3)*(110/132e3)
-    return v_sec/(ip/600)
+    r, D, m, delta = 1.0, 300.0, 0.85, 0.95
+    return sqrt(3) * 21.1 * m * delta * r * log(D / r)
 
 
 def eeps_b01_065():
@@ -132,9 +133,13 @@ def eeps_b01_071():
 
 
 def eeps_b01_072():
-    bl = 2*pi*60*400e3/3e8
-    A = cmath.cosh(1j*bl)
-    return 345/abs(A)
+    A, B, V = polar(0.95, 2), polar(100, 75), 220.0
+    def p(d):
+        Vs = polar(V, d)
+        Vr = V
+        I = (Vs - A * Vr) / B
+        return (Vr * I.conjugate()).real
+    return max(p(k / 100) for k in range(18000))
 
 
 def eeps_b01_073():
@@ -175,9 +180,9 @@ def eeps_b01_079():
 
 
 def eeps_b01_082():
-    lm=400*200/0.50
-    kw_old=lm/70/1000; kw_new=lm/140/1000
-    return (kw_old-kw_new)*3000*11
+    P, hours, volts, depth, eff = 600, 2, 24, 0.80, 0.90
+    drawn_wh = P * hours / eff
+    return drawn_wh / volts / depth
 
 
 def eeps_b01_084():
@@ -226,8 +231,9 @@ def eeps_b01_092():
 
 
 def eeps_b01_093():
-    joules=5e6*1000*9.81*80*0.85
-    return joules/3.6e9
+    P, eta, share, c, rise = 100e3, 0.36, 0.85, 4.187, 8
+    heat_in = P / eta
+    return share * (heat_in - P) / (c * rise)
 
 
 def eeps_b01_094():
@@ -261,9 +267,6 @@ def eeps_b01_099():
 
 
 def eeps_b01_100():
-    i,v,t,h=0.0,50.0,0.0,1e-7
-    while True:
-        di=(v-40*i)/0.1
-        if di<=0: break
-        i+=h*di; v-=h*i/100e-6; t+=h
-    return t*1000
+    L1, L2, I0 = 0.20, 0.30, 10.0
+    I = L1 * I0 / (L1 + L2)
+    return 0.5 * L1 * I0**2 - 0.5 * (L1 + L2) * I**2

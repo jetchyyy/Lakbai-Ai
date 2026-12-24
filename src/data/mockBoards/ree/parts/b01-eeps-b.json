@@ -172,19 +172,20 @@
   },
   {
     "id": "eeps-b01-056",
-    "question": "A study's null hypothesis is that a new cable joint fails no more often than the standard one. The researcher rejects this hypothesis, although the two joints in fact fail equally often. What has occurred?",
+    "question": "The leads of a thermocouple are extended to its meter with ordinary copper wire, joined at a terminal box inside a hot panel. The meter compensates for its own terminal temperature only. What results?",
     "options": [
-      "A Type II error, since a true null hypothesis has been rejected",
-      "A sampling bias, since a true null hypothesis has been rejected",
-      "A validity error, since a true null hypothesis has been rejected",
-      "A Type I error, since a true null hypothesis has been rejected"
+      "The reading is unchanged, since copper wire adds no emf anywhere in the loop",
+      "The reading doubles, since two more junctions are now connected into the loop",
+      "The reading falls to zero, since the copper wires short out the couple's emf",
+      "The reading is in error, since the reference junction has moved to the hot box"
     ],
     "answer": 3,
-    "explanation": "Rejecting a null hypothesis that is true is a Type I error, whose probability is the significance level. A Type II error is failing to reject a null hypothesis that is false. Bias is a fault in how units were selected; a wrong decision can happen with a perfectly random sample. Validity asks whether the measure captures what it claims to, not whether the statistical decision was right.",
+    "explanation": "A thermocouple responds to the temperature difference between its hot end and the point where the thermocouple metals end. Joining to copper in the hot box puts that reference point there, while the meter corrects for its own terminals. Copper of one kind adds no net emf only when both of its ends are at one temperature, and here they are not. The added junctions do not double the signal, and two separate leads do not short the couple. Matching extension wire avoids the error.",
     "difficulty": "easy",
     "topic": "Instrumentation, control and research methods",
-    "reference": "Hypothesis testing: error types",
-    "category": "theory"
+    "reference": "Thermocouples: reference junction and extension wire",
+    "category": "theory",
+    "math": true
   },
   {
     "id": "eeps-b01-057",
@@ -403,10 +404,10 @@
       "$566\\text{ rpm}$",
       "$1\\,080\\text{ rpm}$",
       "$1\\,130\\text{ rpm}$",
-      "$1\\,600\\text{ rpm}$"
+      "$1\\,650\\text{ rpm}$"
     ],
     "answer": 2,
-    "explanation": "Given: $E_1 = 200$ V at $40$ A; diverter halves the field current\nFormula: $T \\propto I_fI_a$, $N \\propto E/I_f$\nSubstitution: $I_{a2} = 40\\sqrt2 = 56.6$ A, $E_2 = 200$ V, $I_{f2} = 28.3$ A\nAnswer: $1\\,130\\text{ rpm}$.\n$1\\,600\\text{ rpm}$ keeps the line current at 40 A although the weaker field must draw more. $566\\text{ rpm}$ forgets that only half of the line current flows in the field. $1\\,080\\text{ rpm}$ keeps the full field resistance in the voltage drop.",
+    "explanation": "Given: $E_1 = 200$ V at $40$ A; diverter halves the field current\nFormula: $T \\propto I_fI_a$, $N \\propto E/I_f$\nSubstitution: $I_{a2} = 40\\sqrt2 = 56.6$ A, $E_2 = 200$ V, $I_{f2} = 28.3$ A\nAnswer: $1\\,130\\text{ rpm}$.\n$1\\,650\\text{ rpm}$ keeps the line current at 40 A although the weaker field must draw more. $566\\text{ rpm}$ forgets that only half of the line current flows in the field. $1\\,080\\text{ rpm}$ keeps the full field resistance in the voltage drop.",
     "difficulty": "hard",
     "topic": "Electrical machines 1: DC machines and transformers",
     "reference": "Speed control of series motors: field diverter",
@@ -415,190 +416,35 @@
   },
   {
     "id": "eeps-b01-063",
-    "question": "In the circuit shown, the three source branches and an $8\\,\\Omega$ load are in parallel, and the $12\\text{ V}$ source has its positive terminal at the bottom. What is the voltage across the load?",
+    "question": "A wire of $5.0\\,\\Omega$ is drawn through dies until its diameter is half the original value, its volume unchanged. What is its new resistance?",
     "options": [
-      "$30.4\\text{ V}$",
-      "$24.0\\text{ V}$",
-      "$27.2\\text{ V}$",
-      "$34.0\\text{ V}$"
+      "$10.0\\,\\Omega$",
+      "$20.0\\,\\Omega$",
+      "$80.0\\,\\Omega$",
+      "$40.0\\,\\Omega$"
     ],
     "answer": 2,
-    "explanation": "Given: $48$ V/$4\\,\\Omega$, $36$ V/$6\\,\\Omega$, $-12$ V/$12\\,\\Omega$, load $8\\,\\Omega$\nFormula: Millman: $V = \\dfrac{\\Sigma E_k/R_k}{\\Sigma 1/R_k + 1/R_L}$\nSubstitution: $(12 + 6 - 1)/0.625$\nAnswer: $27.2\\text{ V}$.\n$30.4\\text{ V}$ takes the reversed source as aiding the other two. $34.0\\text{ V}$ leaves the load conductance out of the denominator. $24.0\\text{ V}$ averages the three source voltages without regard to the resistances.",
+    "explanation": "Given: $R_1 = 5.0\\,\\Omega$, $d_2 = d_1/2$\nFormula: $R = \\rho l/A$ with $lA$ constant\nSubstitution: $A_2 = A_1/4$, $l_2 = 4l_1$, so $R_2 = 16R_1$\nAnswer: $80.0\\,\\Omega$.\n$20.0\\,\\Omega$ reduces the area but leaves the length unchanged. $10.0\\,\\Omega$ takes the area as halved and ignores the length. $40.0\\,\\Omega$ quarters the area but only doubles the length.",
     "difficulty": "medium",
     "topic": "Electric circuits 1: DC and transients",
-    "reference": "Millman's theorem",
+    "reference": "Resistance and conductor dimensions",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "circuit",
-      "elements": [
-        {
-          "kind": "voltage-source",
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            0,
-            3
-          ],
-          "label": "48 V"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            0,
-            3
-          ],
-          "to": [
-            0,
-            6
-          ],
-          "label": "4 Ω"
-        },
-        {
-          "kind": "voltage-source",
-          "from": [
-            3,
-            0
-          ],
-          "to": [
-            3,
-            3
-          ],
-          "label": "36 V"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            3,
-            3
-          ],
-          "to": [
-            3,
-            6
-          ],
-          "label": "6 Ω"
-        },
-        {
-          "kind": "voltage-source",
-          "from": [
-            6,
-            3
-          ],
-          "to": [
-            6,
-            0
-          ],
-          "label": "12 V"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            6,
-            3
-          ],
-          "to": [
-            6,
-            6
-          ],
-          "label": "12 Ω"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            9,
-            6
-          ],
-          "to": [
-            9,
-            0
-          ],
-          "label": "8 Ω"
-        },
-        {
-          "kind": "wire",
-          "from": [
-            0,
-            6
-          ],
-          "to": [
-            3,
-            6
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            3,
-            6
-          ],
-          "to": [
-            6,
-            6
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            6,
-            6
-          ],
-          "to": [
-            9,
-            6
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            3,
-            0
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            3,
-            0
-          ],
-          "to": [
-            6,
-            0
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            6,
-            0
-          ],
-          "to": [
-            9,
-            0
-          ]
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "eeps-b01-064",
-    "question": "A distance relay is fed by a $600/1\\text{ A}$ CT and a $132\\text{ kV}/110\\text{ V}$ VT. The protected line carries $100\\text{ MVA}$ at $132\\text{ kV}$. What impedance magnitude does the relay see on its secondary side?",
+    "question": "A three-phase line has conductors of $1.0\\text{ cm}$ radius in equilateral spacing of $300\\text{ cm}$. Take surface factor $m = 0.85$, air density factor $\\delta = 0.95$ and $V_d = 21.1\\,m\\delta r\\ln(D/r)\\text{ kV}$ rms to neutral, $r$ and $D$ in cm. What is the line-to-line disruptive critical voltage?",
     "options": [
-      "$50.3\\,\\Omega$",
-      "$87.1\\,\\Omega$",
-      "$174\\,\\Omega$",
-      "$348\\,\\Omega$"
+      "$73.1\\text{ kV}$",
+      "$168\\text{ kV}$",
+      "$97.2\\text{ kV}$",
+      "$208\\text{ kV}$"
     ],
     "answer": 1,
-    "explanation": "Given: $S = 100$ MVA, $V = 132$ kV, CT $600$, VT $1200$\nFormula: $Z_{sec} = Z_{pri}\\,\\dfrac{CTR}{VTR}$, $Z_{pri} = V_{LL}^2/S$\nSubstitution: $174.24(600/1200)$\nAnswer: $87.1\\,\\Omega$.\n$174\\,\\Omega$ gives the primary ohms without referring them to the secondary. $348\\,\\Omega$ inverts the CT and VT ratios in the conversion. $50.3\\,\\Omega$ takes $\\sqrt3$ out a second time from the phase impedance.",
+    "explanation": "Given: $r = 1$ cm, $D = 300$ cm, $m = 0.85$, $\\delta = 0.95$\nFormula: $V_{LL} = \\sqrt3\\,V_d$\nSubstitution: $V_d = 21.1(0.85)(0.95)(1)\\ln 300 = 97.2$ kV\nAnswer: $168\\text{ kV}$.\n$97.2\\text{ kV}$ stops at the value to neutral. $208\\text{ kV}$ leaves out the surface and air density factors. $73.1\\text{ kV}$ uses the common logarithm in place of the natural one.",
     "difficulty": "medium",
     "topic": "Power system analysis",
-    "reference": "Distance relay: secondary impedance",
+    "reference": "Corona: disruptive critical voltage",
     "category": "problem",
     "math": true
   },
@@ -681,13 +527,12 @@
           "bus": "1",
           "kind": "generator",
           "side": "left",
-          "label": "25 MVA, 0.15"
+          "label": "25 MVA, 0.15 each"
         },
         {
           "bus": "1",
           "kind": "generator",
-          "side": "down",
-          "label": "25 MVA, 0.15"
+          "side": "down"
         }
       ],
       "fault": {
@@ -850,20 +695,57 @@
   },
   {
     "id": "eeps-b01-072",
-    "question": "A lossless $60\\text{ Hz}$ overhead line $400\\text{ km}$ long has a wave velocity of $3 \\times 10^8\\text{ m/s}$. Its sending end is held at $345\\text{ kV}$ and the receiving end is open. Using the long-line equations, what is the receiving-end voltage?",
+    "question": "A line has $A = 0.95\\angle 2^\\circ$ and $B = 100\\angle 75^\\circ\\,\\Omega$, with both ends held at $220\\text{ kV}$ line to line. What is the greatest real power the receiving end can take?",
     "options": [
-      "$345.0\\text{ kV}$",
-      "$393.7\\text{ kV}$",
-      "$461.6\\text{ kV}$",
-      "$302.3\\text{ kV}$"
+      "$365\\text{ MW}$",
+      "$350\\text{ MW}$",
+      "$484\\text{ MW}$",
+      "$618\\text{ MW}$"
     ],
     "answer": 1,
-    "explanation": "Given: $l = 400$ km, $v = 3\\times 10^8$ m/s, $f = 60$ Hz\nFormula: $V_r = V_s/\\cos\\beta l$, $\\beta = \\omega/v$\nSubstitution: $\\beta l = 0.5027$ rad\nAnswer: $393.7\\text{ kV}$.\n$461.6\\text{ kV}$ writes $A = 1 - (\\beta l)^2$, dropping the factor of one half. $302.3\\text{ kV}$ multiplies by $\\cos\\beta l$, which gives a voltage fall. $345.0\\text{ kV}$ neglects the line charging, so that no rise occurs.",
+    "explanation": "Given: $|A| = 0.95$, $\\alpha = 2^\\circ$, $|B| = 100\\,\\Omega$, $\\beta = 75^\\circ$\nFormula: $P_{max} = \\dfrac{|V_S||V_R|}{|B|} - \\dfrac{|A||V_R|^2}{|B|}\\cos(\\beta - \\alpha)$\nSubstitution: $484 - 459.8\\cos 73^\\circ$\nAnswer: $350\\text{ MW}$.\n$365\\text{ MW}$ leaves out the angle of $A$. $484\\text{ MW}$ drops the second term altogether. $618\\text{ MW}$ adds the second term instead of subtracting it.",
     "difficulty": "hard",
     "topic": "Power system analysis",
-    "reference": "Long line: Ferranti effect",
+    "reference": "Receiving-end power circle",
     "category": "problem",
-    "math": true
+    "math": true,
+    "figure": {
+      "type": "oneline",
+      "buses": [
+        {
+          "id": "1",
+          "x": 0,
+          "y": 0,
+          "label": "220 kV"
+        },
+        {
+          "id": "2",
+          "x": 4,
+          "y": 0,
+          "label": "220 kV"
+        }
+      ],
+      "branches": [
+        {
+          "from": "1",
+          "to": "2",
+          "kind": "line",
+          "label": "A, B"
+        }
+      ],
+      "devices": [
+        {
+          "bus": "1",
+          "kind": "grid",
+          "side": "left"
+        },
+        {
+          "bus": "2",
+          "kind": "load",
+          "side": "right"
+        }
+      ]
+    }
   },
   {
     "id": "eeps-b01-073",
@@ -1325,7 +1207,7 @@
       "Both, the bathroom and the outdoor receptacles of a dwelling each being listed"
     ],
     "answer": 3,
-    "explanation": "The code requires ground-fault circuit-interrupter protection for bathroom receptacles and for outdoor receptacles of dwelling units. Outdoor receptacles of dwelling units are listed as well. Bathroom receptacles of dwelling units are listed as well. A grounding pole does not replace ground-fault protection.",
+    "explanation": "The code requires ground-fault circuit-interrupter protection for receptacles in dwelling-unit bathrooms and, by a separate rule, for outdoor receptacles of dwelling units, so both receptacles on this circuit need it. Covering one location does not excuse the other. A grounding-type receptacle does not replace ground-fault protection.",
     "difficulty": "medium",
     "topic": "Electrical systems and illumination design",
     "reference": "PEC-033, PEC-034",
@@ -1333,52 +1215,54 @@
   },
   {
     "id": "eeps-b01-081",
-    "question": "An over-excited synchronous motor on an infinite bus has its field current gradually reduced while the load is unchanged. What happens to the armature current?",
+    "question": "An alternator supplies a purely capacitive load. What does its armature reaction do to the main field?",
     "options": [
-      "It rises steadily, the power factor moving from leading through unity to lagging",
-      "It falls to a minimum at unity power factor and then rises with a lagging power factor",
-      "It falls steadily toward zero, the power factor staying leading the whole way down",
-      "It stays constant, only the power factor angle changing from leading to lagging"
+      "It opposes the field, so the terminal voltage tends to fall",
+      "It aids the field, so the terminal voltage tends to rise",
+      "It only cross-magnetizes, distorting the field across the poles",
+      "It has no effect, since a capacitive load takes no real power"
     ],
     "answer": 1,
-    "explanation": "This is the V-curve: at fixed load the current is least at unity power factor and larger for either over or under excitation. The load still needs real current, and below unity excitation the motor draws lagging magnetizing current. It falls first, because the leading reactive component is being removed. Real power fixes only the in-phase component, so the total changes with the reactive part.",
+    "explanation": "A current leading the excitation emf by $90^\\circ$ sets up an armature mmf along the field axis in the same direction as the field mmf, so it magnetizes. A lagging current at zero power factor is the demagnetizing case. Cross-magnetizing action belongs to current in phase with the emf. Reactive current still produces armature mmf even with no real power.",
     "difficulty": "medium",
     "topic": "Electrical machines 2: AC machines",
-    "reference": "Synchronous motor V-curves",
-    "category": "theory"
+    "reference": "Alternator armature reaction",
+    "category": "theory",
+    "math": true
   },
   {
     "id": "eeps-b01-082",
-    "question": "A hall of $200\\text{ m}^2$ is relit with LED luminaires of $140\\text{ lm/W}$ in place of fluorescent ones of $70\\text{ lm/W}$. It keeps $400\\text{ lux}$ with $CU \\times MF = 0.50$. Running $3\\,000\\text{ h}$ a year at ₱11.00 per kWh, what is the yearly saving?",
+    "question": "An emergency lighting load of $600\\text{ W}$ must run for $2$ hours from a $24\\text{ V}$ battery. Only $80\\%$ of the battery capacity may be discharged, and wiring and electronics are $90\\%$ efficient. What capacity is needed?",
     "options": [
-      "₱18,900",
-      "₱9,430",
-      "₱37,700",
-      "₱75,400"
+      "$36.0\\text{ Ah}$",
+      "$50.0\\text{ Ah}$",
+      "$69.4\\text{ Ah}$",
+      "$62.5\\text{ Ah}$"
     ],
     "answer": 2,
-    "explanation": "Given: $E = 400$ lux, $A = 200$ m², $CU\\cdot MF = 0.50$\nFormula: lamp lumens $= EA/(CU\\cdot MF)$; $P = \\Phi/\\eta$\nSubstitution: $160\\,000$ lm; $2.286$ kW against $1.143$ kW\nAnswer: ₱37,700.\n₱18,900 omits the utilization and maintenance factors from the lumens needed. ₱75,400 reports the old system's whole yearly bill. ₱9,430 multiplies the lumens by the utilization and maintenance factors instead of dividing.",
+    "explanation": "Given: $600$ W, $2$ h, $24$ V, depth $0.80$, efficiency $0.90$\nFormula: $C = \\dfrac{Pt}{V\\,d\\,\\eta}$\nSubstitution: $1\\,200/(24 \\times 0.80 \\times 0.90)$\nAnswer: $69.4\\text{ Ah}$.\n$50.0\\text{ Ah}$ ignores both the depth limit and the efficiency. $62.5\\text{ Ah}$ leaves out the efficiency. $36.0\\text{ Ah}$ multiplies by the two factors instead of dividing.",
     "difficulty": "medium",
     "topic": "Electrical systems and illumination design",
-    "reference": "Lighting energy comparison",
+    "reference": "Emergency lighting: battery capacity",
     "category": "problem",
     "math": true
   },
   {
     "id": "eeps-b01-083",
-    "question": "A long bar magnet is dropped, north pole first, through a short closed copper ring. Which forces does the ring exert on the magnet as the magnet approaches and then leaves?",
+    "question": "A bar of p-type semiconductor carries current in the $+x$ direction in a magnetic field directed along $+z$. Which face of the bar becomes positive?",
     "options": [
-      "Upward while it approaches and downward as it moves away below",
-      "Downward while it approaches and upward as it moves away below",
-      "Upward while it approaches and upward again as it moves away below",
-      "Upward while it approaches and nothing as it moves away below"
+      "The $+y$ face, as the holes are pushed toward it",
+      "The $+z$ face, as the holes drift along the field",
+      "The $-y$ face, as the holes are pushed toward it",
+      "Neither, as the current and field are at right angles"
     ],
     "answer": 2,
-    "explanation": "Lenz's law: the induced current always opposes the change, so it repels the arriving pole and attracts the departing one. Both forces on the falling magnet point upward. A downward force while leaving would speed the magnet up and create energy. Pulling the approaching magnet in would raise the flux faster, which the induced current opposes. The flux is still changing as it leaves, so current and force remain.",
+    "explanation": "Holes drift with the current, along $+x$, and the force $q\\mathbf{v}\\times\\mathbf{B}$ on a positive charge is along $\\hat{x}\\times\\hat{z} = -\\hat{y}$. Collecting on the $-y$ face, they make it positive. The $+y$ direction would follow from reversing the cross product. The magnetic force is always at right angles to the field, so it cannot push charge along $z$. Right angles between current and field give the largest Hall voltage, not none.",
     "difficulty": "medium",
     "topic": "Electromagnetism",
-    "reference": "Lenz's law",
-    "category": "theory"
+    "reference": "Hall effect",
+    "category": "theory",
+    "math": true
   },
   {
     "id": "eeps-b01-084",
@@ -1711,18 +1595,18 @@
   },
   {
     "id": "eeps-b01-093",
-    "question": "A hydro reservoir releases $5 \\times 10^6\\text{ m}^3$ of water through a net head of $80\\text{ m}$ with an overall efficiency of $85\\%$. Taking water as $1\\,000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$, what electrical energy is obtained?",
+    "question": "A $100\\text{ MW}$ steam unit has a thermal efficiency of $36\\%$, and $85\\%$ of the heat not converted goes to the condenser. The cooling water, with $c = 4.187\\text{ kJ/kg}\\cdot\\text{K}$, rises $8\\text{ K}$. What cooling water flow is needed?",
     "options": [
-      "$1\\,090\\text{ MWh}$",
-      "$788\\text{ MWh}$",
-      "$94.4\\text{ MWh}$",
-      "$927\\text{ MWh}$"
+      "$2\\,990\\text{ kg/s}$",
+      "$5\\,310\\text{ kg/s}$",
+      "$7\\,050\\text{ kg/s}$",
+      "$4\\,510\\text{ kg/s}$"
     ],
     "answer": 3,
-    "explanation": "Given: $V = 5\\times 10^6$ m³, $H = 80$ m, $\\eta = 0.85$\nFormula: $E = \\rho g V H\\eta$; $1$ MWh $= 3.6\\times 10^9$ J\nSubstitution: $5\\times 10^9(9.81)(80)(0.85)$ J\nAnswer: $927\\text{ MWh}$.\n$1\\,090\\text{ MWh}$ leaves out the efficiency. $94.4\\text{ MWh}$ omits $g$, treating kilograms of water as newtons. $788\\text{ MWh}$ applies the efficiency twice.",
+    "explanation": "Given: $100$ MW, $\\eta = 0.36$, $85\\%$ to the condenser, $\\Delta T = 8$ K\nFormula: $Q_c = 0.85(P/\\eta - P)$; $\\dot m = Q_c/(c\\,\\Delta T)$\nSubstitution: $Q_c = 151.1$ MW; $\\dot m = 151\\,100/33.50$\nAnswer: $4\\,510\\text{ kg/s}$.\n$5\\,310\\text{ kg/s}$ sends all the unconverted heat to the condenser. $7\\,050\\text{ kg/s}$ takes $85\\%$ of the heat input instead of the unconverted heat. $2\\,990\\text{ kg/s}$ removes heat equal to the electrical output.",
     "difficulty": "medium",
     "topic": "Power plants, distribution and substations",
-    "reference": "Hydroelectric energy",
+    "reference": "Thermal plant heat balance: cooling water",
     "category": "problem",
     "math": true
   },
@@ -2034,18 +1918,18 @@
   },
   {
     "id": "eeps-b01-100",
-    "question": "A $100\\,\\mu\\text{F}$ capacitor charged to $50\\text{ V}$ is connected at $t = 0$ across a series combination of $40\\,\\Omega$ and $0.1\\text{ H}$. At what time does the current first reach its peak?",
+    "question": "A $0.20\\text{ H}$ coil carrying $10\\text{ A}$ is suddenly switched into series with an unenergized $0.30\\text{ H}$ coil, so that both must carry the same current. Mutual coupling and resistance drop during switching are neglected. How much stored energy is lost in the switching?",
     "options": [
-      "$3.62\\text{ ms}$",
-      "$4.97\\text{ ms}$",
-      "$12.8\\text{ ms}$",
-      "$6.41\\text{ ms}$"
+      "$6.00\\text{ J}$",
+      "$3.75\\text{ J}$",
+      "$4.00\\text{ J}$",
+      "$10.0\\text{ J}$"
     ],
     "answer": 0,
-    "explanation": "Given: $R = 40\\,\\Omega$, $L = 0.1$ H, $C = 100$ µF\nFormula: $i \\propto e^{-\\alpha t}\\sin\\omega_d t$, peak when $\\tan\\omega_d t = \\omega_d/\\alpha$\nSubstitution: $\\alpha = 200$, $\\omega_0 = 316.2$, $\\omega_d = 244.9$ rad/s\nAnswer: $3.62\\text{ ms}$.\n$6.41\\text{ ms}$ places the peak at a quarter of the damped period. $4.97\\text{ ms}$ ignores the resistance and uses a quarter of the undamped period. $12.8\\text{ ms}$ gives the first current zero, half a damped period.",
+    "explanation": "Given: $L_1 = 0.20$ H at $10$ A, $L_2 = 0.30$ H at $0$\nFormula: flux linkage is conserved: $L_1I_1 = (L_1 + L_2)I$\nSubstitution: $I = 2.0/0.50 = 4$ A; $W$ falls from $10$ J to $4$ J\nAnswer: $6.00\\text{ J}$.\n$4.00\\text{ J}$ is the energy that remains. $10.0\\text{ J}$ takes all the initial energy as lost. $3.75\\text{ J}$ assumes the current simply halves to $5$ A.",
     "difficulty": "hard",
     "topic": "Electric circuits 1: DC and transients",
-    "reference": "Source-free series RLC response",
+    "reference": "Switching of inductors: conservation of flux linkage",
     "category": "problem",
     "math": true
   }
