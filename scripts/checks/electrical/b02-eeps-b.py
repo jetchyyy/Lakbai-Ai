@@ -207,8 +207,9 @@ def eeps_b02_084():
 
 
 def eeps_b02_086():
-    energy_per_cycle=400*2.5e-3
-    return energy_per_cycle*60
+    n,a,b=100000,0.005,0.015
+    dr=(b-a)/n
+    return sum(1e12*dr/(2*pi*(a+(k+0.5)*dr)*1000) for k in range(n))/1e6
 
 
 def eeps_b02_087():
