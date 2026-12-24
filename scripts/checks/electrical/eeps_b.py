@@ -358,3 +358,67 @@ def eeps_139():
     fif, f = 455e3, 1000e3
     lo = f + fif
     return (lo + fif) / 1000
+
+
+def eeps_143():
+    vm = 230 * sqrt(2)
+    return _integral(lambda t: vm * sin(t), radians(60), pi) / (2 * pi)
+
+
+def eeps_144():
+    vm = 230 * sqrt(2)
+    a = radians(120)
+    return _integral(lambda t: vm * sin(t), a, a + pi) / pi
+
+
+def eeps_145():
+    vm = 230 * sqrt(2)
+    target = 150
+    return degrees(_root(lambda a: _integral(lambda t: vm * sin(t), a, pi) / pi - target, 0.01, 3.1))
+
+
+def eeps_146():
+    vm = 230 * sqrt(2)
+    a = radians(90)
+    mean_square = 2 * _integral(lambda t: (vm * sin(t)) ** 2, a, pi) / (2 * pi)
+    return mean_square / 46 / 1000
+
+
+def eeps_147():
+    r, c, eta = 20e3, 0.1e-6, 0.65
+    t = _root(lambda t: (1 - exp(-t / (r * c))) - eta, 1e-6, 0.1)
+    return 1 / t
+
+
+def eeps_149():
+    # inductor volt-seconds balance over one period, then the ripple during the on time
+    d = _root(lambda d: (48 - 12) * d - 12 * (1 - d), 0.0, 1.0)
+    return (48 - 12) / 100e-6 * d / 50e3
+
+
+def eeps_150():
+    d = _root(lambda d: 24 * d + (24 - 60) * (1 - d), 0.0, 1.0)
+    return 2.0 / (1 - d)
+
+
+def eeps_152():
+    return 460 / 60 * 45
+
+
+def eeps_153():
+    period = 2 * pi
+    wave = lambda t: 200 if t % period < pi else -200
+    b1 = 2 / period * (_integral(lambda t: 200 * sin(t), 0, pi) + _integral(lambda t: -200 * sin(t), pi, 2 * pi))
+    return b1 / sqrt(2)
+
+
+def eeps_157():
+    return _root(lambda c: 30 / c - 200e6, 1e-9, 1e-3) * 1e6
+
+
+def eeps_158():
+    return _root(lambda tj: (tj - 40) / (0.8 + 0.3 + 1.9) - 25, 0.0, 500.0)
+
+
+def eeps_160():
+    return _root(lambda p: 4 + p / 10 * 16 - 13.6, 0.0, 10.0)

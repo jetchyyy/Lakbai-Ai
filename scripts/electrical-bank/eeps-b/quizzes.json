@@ -84,7 +84,71 @@
   "topic": "Electric circuits 2: AC and three-phase",
   "reference": "AC circuit analysis: series impedance",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "60 Hz"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "20 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "0.15 H"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "100 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "eeps-083",
@@ -431,7 +495,59 @@
   "topic": "Electric circuits 2: AC and three-phase",
   "reference": "AC circuit analysis: maximum power transfer",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "120 V"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "6 + j8 Ω"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "ZL"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      4,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "eeps-088",
@@ -550,7 +666,71 @@
   "topic": "Electric circuits 2: AC and three-phase",
   "reference": "AC circuit analysis: series resonance",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "10 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "20 mH"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "50 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "eeps-095",
@@ -921,7 +1101,7 @@
   ],
   "answer": 1,
   "explanation": "Given: KCL at terminal a\nFormula: $I_a = I_{ab} - I_{ca}$\nSubstitution: $(8.66 - j5) - (-4 + j6.93)$\nAnswer: $I_a = 17.4\\angle -43.3^\\circ$ A\n$5.04\\angle 22.5^\\circ\\text{ A}$ adds the phase currents. $17.4\\angle 136.7^\\circ\\text{ A}$ subtracts in the reverse order. $17.3\\angle -60.0^\\circ\\text{ A}$ applies the balanced rule $\\sqrt3 I_{ab}$ at $-30^\\circ$, although the currents are unbalanced.",
-  "difficulty": "medium",
+  "difficulty": "hard",
   "topic": "Electric circuits 2: AC and three-phase",
   "reference": "AC circuit analysis: unbalanced three-phase",
   "category": "problem",
@@ -1159,7 +1339,88 @@
   "topic": "Electric circuits 2: AC and three-phase",
   "reference": "AC circuit analysis: two-port networks",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "impedance",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "j2 Ω"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "−j5 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "label": "1"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "label": "1′"
+    },
+    {
+     "at": [
+      6,
+      3
+     ],
+     "label": "2"
+    },
+    {
+     "at": [
+      6,
+      0
+     ],
+     "label": "2′"
+    }
+   ]
+  }
  },
  {
   "id": "eeps-117",
@@ -1249,7 +1510,59 @@
   "topic": "Electric circuits 2: AC and three-phase",
   "reference": "AC circuit analysis: superposition of frequencies",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "v"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "12 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "j16 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "eeps-121",
@@ -2116,7 +2429,7 @@
   ],
   "answer": 0,
   "explanation": "Given: unclipped peak $20$ V, limit $12$ V\nFormula: clipped where $|\\sin\\theta| > 0.6$\nSubstitution: per half cycle from $36.9^\\circ$ to $143.1^\\circ$, that is $106.3^\\circ$ of $180^\\circ$\nAnswer: $59.0\\%$\n$29.5\\%$ counts only one half cycle against the whole cycle. $41.0\\%$ gives the unclipped fraction. $40.0\\%$ compares voltages, $8/20$, instead of angles.",
-  "difficulty": "medium",
+  "difficulty": "hard",
   "topic": "Electronics and communications",
   "reference": "Electronics: amplifier limits",
   "category": "problem",
@@ -2255,5 +2568,570 @@
   "topic": "Electronics and communications",
   "reference": "Electronics: feedback",
   "category": "theory"
+ },
+ {
+  "id": "eeps-141",
+  "question": "An SCR in a DC circuit has been triggered into conduction. Which action will turn it off?",
+  "options": [
+   "Forcing the anode current below the holding current",
+   "Raising the anode voltage above the breakover value",
+   "Applying a small positive pulse to the gate again",
+   "Removing the gate current that first triggered it"
+  ],
+  "answer": 0,
+  "explanation": "A conducting SCR is latched by its internal regeneration; only reducing anode current below the holding value (by interrupting it or commutating it) turns it off.\nThe gate loses control once the device latches. Another positive gate pulse or a higher forward voltage only drives it further into conduction.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: thyristors",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-142",
+  "question": "A lamp dimmer uses a TRIAC with a DIAC in series with its gate. What is the DIAC for?",
+  "options": [
+   "It clamps the lamp voltage to a fixed value when the supply surges",
+   "It rectifies the gate current so the TRIAC fires only on one half cycle",
+   "It carries the lamp current while the TRIAC is waiting to be triggered",
+   "It gives a sharp, nearly symmetrical trigger pulse in each half cycle"
+  ],
+  "answer": 3,
+  "explanation": "The DIAC blocks until its breakover voltage in either polarity and then discharges the timing capacitor into the gate, giving consistent firing on both half cycles.\nIt does not rectify, carries only the brief gate pulse rather than load current, and is not used as a surge clamp here.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: triggering devices",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-143",
+  "question": "In the circuit shown the SCR is fired $60^\\circ$ after each positive zero crossing. What is the average load voltage? Neglect the SCR drop.",
+  "options": [
+   "$104\\text{ V}$",
+   "$54.9\\text{ V}$",
+   "$77.7\\text{ V}$",
+   "$155\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V_m = 325$ V, $\\alpha = 60^\\circ$, resistive load\nFormula: half wave: $V_{dc} = \\dfrac{V_m}{2\\pi}(1 + \\cos\\alpha)$\nSubstitution: $325(1.5)/6.283$\nAnswer: $77.6$ V\n$155\\text{ V}$ is the full-wave formula. $104\\text{ V}$ is the uncontrolled half-wave value. $54.9\\text{ V}$ uses the rms value as the peak.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: controlled rectifiers",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "scr",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "α = 60°"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "R"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      4,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-144",
+  "question": "A single-phase full converter on $230\\text{ V}$ supplies a highly inductive load with continuous current. What is the average output voltage at a firing angle of $120^\\circ$?",
+  "options": [
+   "$-179\\text{ V}$",
+   "$-104\\text{ V}$",
+   "$51.8\\text{ V}$",
+   "$104\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_m = 325$ V, continuous current\nFormula: $V_{dc} = \\dfrac{2V_m}{\\pi}\\cos\\alpha$\nSubstitution: $207\\cos 120^\\circ$\nAnswer: $-104$ V (inverting)\n$104\\text{ V}$ drops the sign. $51.8\\text{ V}$ uses the semiconverter formula $\\dfrac{V_m}{\\pi}(1 + \\cos\\alpha)$, which cannot go negative. $-179\\text{ V}$ uses $\\cos 150^\\circ$.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: controlled rectifiers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-145",
+  "question": "A single-phase semiconverter on $230\\text{ V}$ must deliver $150\\text{ V}$ average to a highly inductive load. What firing angle is needed?",
+  "options": [
+   "$117^\\circ$",
+   "$63.3^\\circ$",
+   "$72.3^\\circ$",
+   "$43.6^\\circ$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_m = 325$ V, $V_{dc} = 150$ V\nFormula: $V_{dc} = \\dfrac{V_m}{\\pi}(1 + \\cos\\alpha)$\nSubstitution: $\\cos\\alpha = 150\\pi/325 - 1 = 0.449$\nAnswer: $\\alpha = 63.3^\\circ$\n$43.6^\\circ$ uses the full-converter formula. $72.3^\\circ$ takes the output as $\\dfrac{V}{2}(1 + \\cos\u0007lpha)$ with $V = 230$ V rms. $117^\\circ$ takes the supplement, measuring from the wrong zero crossing.",
+  "difficulty": "hard",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: controlled rectifiers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-146",
+  "question": "A $230\\text{ V}$ AC voltage controller (two antiparallel SCRs) feeds a $46\\,\\Omega$ heater with both SCRs fired at $90^\\circ$. What power does the heater take?",
+  "options": [
+   "$0.287\\text{ kW}$",
+   "$0.813\\text{ kW}$",
+   "$1.15\\text{ kW}$",
+   "$0.575\\text{ kW}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\alpha = 90^\\circ$, resistive load\nFormula: symmetrical firing at $90^\\circ$ keeps half of each half cycle's energy: $V_{rms} = V/\\sqrt2$\nSubstitution: $P = (162.6)^2/46$\nAnswer: $0.575$ kW\n$1.15\\text{ kW}$ is the power with full conduction. $0.287\\text{ kW}$ halves the rms voltage. $0.813\\text{ kW}$ divides the power by $\\sqrt2$ instead of $2$.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: AC voltage controllers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-147",
+  "question": "A UJT relaxation oscillator uses $R = 20\\text{ k}\\Omega$ and $C = 0.1\\,\\mu\\text{F}$ with intrinsic standoff ratio $\\eta = 0.65$. Neglecting the discharge time and valley voltage, what is its frequency?",
+  "options": [
+   "$476\\text{ Hz}$",
+   "$769\\text{ Hz}$",
+   "$500\\text{ Hz}$",
+   "$1160\\text{ Hz}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $RC = 2$ ms, $\\eta = 0.65$\nFormula: $T = RC\\ln\\dfrac{1}{1 - \\eta}$\nSubstitution: $T = 2\\ln 2.857 = 2.10$ ms\nAnswer: $f = 476$ Hz\n$500\\text{ Hz}$ takes $T = RC$. $1160\\text{ Hz}$ uses $\\ln(1/\\eta)$. $769\\text{ Hz}$ takes $T = \\eta RC$.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: triggering circuits",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-148",
+  "question": "A gate trigger circuit uses only a resistor from the AC line to the gate of a half-wave SCR. What limits its control range?",
+  "options": [
+   "It cannot fire the SCR earlier than $90^\\circ$",
+   "It needs a separate DC supply to fire at all",
+   "It cannot delay firing much beyond $90^\\circ$",
+   "It fires only during the negative half cycle"
+  ],
+  "answer": 2,
+  "explanation": "Gate current follows the supply sine, so if it has not reached the trigger level by the voltage peak at $90^\\circ$ it never will; delays beyond that need an RC or separate pulse circuit.\nSmall resistance fires very early. The SCR blocks in the negative half cycle, and the line itself supplies the gate current.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: triggering circuits",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-149",
+  "question": "A buck converter steps $48\\text{ V}$ down to $12\\text{ V}$ with $100\\,\\mu\\text{H}$ at $50\\text{ kHz}$ in continuous conduction. What is the peak-to-peak inductor current ripple?",
+  "options": [
+   "$1.80\\text{ A}$",
+   "$5.40\\text{ A}$",
+   "$7.20\\text{ A}$",
+   "$2.40\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $D = 12/48 = 0.25$, $T = 20\\,\\mu$s\nFormula: during the on time $\\Delta i = (V_s - V_o)DT/L$\nSubstitution: $36(5 \\times 10^{-6})/10^{-4}$\nAnswer: $1.80$ A\n$2.40\\text{ A}$ uses the input voltage across the inductor. $7.20\\text{ A}$ applies it for the whole period. $5.40\\text{ A}$ uses the off-time fraction with the on-time voltage.",
+  "difficulty": "hard",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: choppers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-150",
+  "question": "A boost converter raises $24\\text{ V}$ to $60\\text{ V}$ and delivers $2\\text{ A}$ to its load. Neglecting losses and ripple, what is the average input current?",
+  "options": [
+   "$3.33\\text{ A}$",
+   "$0.800\\text{ A}$",
+   "$2.00\\text{ A}$",
+   "$5.00\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_s = 24$, $V_o = 60$ V, $I_o = 2$ A\nFormula: $D = 1 - V_s/V_o = 0.6$, $I_s = I_o/(1 - D)$\nSubstitution: $2/0.4$\nAnswer: $5.00$ A\n$2.00\\text{ A}$ assumes the current is unchanged. $0.800\\text{ A}$ scales the current down with the voltage ratio, $2(24/60)$. $3.33\\text{ A}$ uses $I_o/D$.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: choppers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-151",
+  "question": "A designer chooses an IGBT over a power MOSFET for a $1\\,200\\text{ V}$ motor drive switching at $8\\text{ kHz}$. What is the best reason?",
+  "options": [
+   "No gate drive needed once the device is turned on",
+   "Lower conduction drop at high voltage and current",
+   "Faster turn-off than any MOSFET of equal rating",
+   "Ability to block equal reverse voltage without help"
+  ],
+  "answer": 1,
+  "explanation": "High-voltage MOSFETs have large on-resistance, while the IGBT's conductivity modulation keeps its on-state drop low; at a moderate switching frequency its slower turn-off is acceptable.\nMOSFETs switch faster. The IGBT is voltage gated and turns off when the gate is removed. Most drive IGBTs need an antiparallel diode and have little reverse blocking.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: power semiconductor selection",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-152",
+  "question": "A $460\\text{ V}$, $60\\text{ Hz}$ motor runs from a variable-frequency drive with constant volts-per-hertz control. What voltage should the drive apply at $45\\text{ Hz}$, neglecting boost?",
+  "options": [
+   "$460\\text{ V}$",
+   "$613\\text{ V}$",
+   "$345\\text{ V}$",
+   "$259\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V/f = 460/60 = 7.67$ V/Hz\nFormula: $V = (V/f)f$\nSubstitution: $7.67(45)$\nAnswer: $345$ V\n$460\\text{ V}$ keeps rated voltage, which would over-flux the motor. $259\\text{ V}$ scales with the square of frequency. $613\\text{ V}$ inverts the ratio.",
+  "difficulty": "easy",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: variable frequency drives",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-153",
+  "question": "A single-phase bridge inverter produces a $\\pm 200\\text{ V}$ square wave. What is the rms value of its fundamental component?",
+  "options": [
+   "$180\\text{ V}$",
+   "$200\\text{ V}$",
+   "$255\\text{ V}$",
+   "$141\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: square wave of amplitude $200$ V\nFormula: $V_{1,rms} = \\dfrac{4V_{dc}}{\\pi\\sqrt2}$\nSubstitution: $800/(3.1416 \\times 1.414)$\nAnswer: $180$ V\n$255\\text{ V}$ is the peak of the fundamental. $200\\text{ V}$ is the rms of the whole square wave. $141\\text{ V}$ treats the wave as sinusoidal.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: inverters",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-154",
+  "question": "In the PLC program shown, each contact symbol examines the status bit of its label. Which combination of bits turns Y1 on?",
+  "options": [
+   "X1 = 1 and X2 = 1, with X3 = 0",
+   "X1 = 1 and X2 = 1, with X3 = 1",
+   "X1 = 1 or X2 = 1, with X3 = 1",
+   "X1 = 1 or X2 = 1, with X3 = 0"
+  ],
+  "answer": 3,
+  "explanation": "X1 and X2 are in parallel, so either one gives a path (OR); the normally closed X3 in series conducts only when its bit is 0.\nRequiring both X1 and X2 would need them in series. With X3 = 1 the normally closed instruction opens the rung.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: programmable logic controllers",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "parallel": [
+       [
+        {
+         "kind": "no",
+         "label": "X1"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "X2"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "nc",
+      "label": "X3"
+     },
+     {
+      "kind": "coil",
+      "label": "Y1"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "eeps-155",
+  "question": "The control rung shown is meant to start and stop a motor contactor M, but the motor runs only while the START button is held. Which fault explains this?",
+  "options": [
+   "The contactor coil M is open circuited inside its case",
+   "The STOP button contacts are welded permanently shut",
+   "The auxiliary contact M across START does not close",
+   "The overload contact OL has tripped and stayed open"
+  ],
+  "answer": 2,
+  "explanation": "The M auxiliary in parallel with START seals the circuit in; if it fails to close, the coil drops out when the button is released.\nA welded STOP would keep the motor from being stopped, not from latching. An open OL or an open coil would prevent the contactor from picking up at all.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: motor control circuits",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-nc",
+      "label": "STOP"
+     },
+     {
+      "parallel": [
+       [
+        {
+         "kind": "pb-no",
+         "label": "START"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "M"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "nc",
+      "label": "OL"
+     },
+     {
+      "kind": "coil",
+      "label": "M"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "eeps-156",
+  "question": "In the ladder shown, T is an on-delay timer set to $5\\text{ s}$ and its contact controls lamp L. Switch S is closed for $8\\text{ s}$ and then opened. When is the lamp lit?",
+  "options": [
+   "From 0 s to 13 s after S is closed",
+   "From 5 s to 8 s after S is closed",
+   "From 0 s to 5 s after S is closed",
+   "From 5 s to 13 s after S is closed"
+  ],
+  "answer": 1,
+  "explanation": "An on-delay timer changes its contact only after its coil has been energized for the preset time, and resets at once when de-energized, so the lamp is lit from $5$ to $8$ s.\nLighting from $0$ to $5$ s would need a timed-open contact of another kind. Staying on to $13$ s, or starting at once, describes an off-delay timer.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: timers in control circuits",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "no",
+      "label": "S"
+     },
+     {
+      "kind": "coil",
+      "label": "T"
+     }
+    ],
+    [
+     {
+      "kind": "timer-no",
+      "label": "T"
+     },
+     {
+      "kind": "lamp",
+      "label": "L"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "eeps-157",
+  "question": "A thyristor switches a circuit where the off-state voltage can rise as the load current of $30\\text{ A}$ charges a snubber capacitor. The device rating is $200\\text{ V}/\\mu\\text{s}$. What minimum capacitance keeps within it?",
+  "options": [
+   "$6.67\\text{ µF}$",
+   "$0.0150\\text{ µF}$",
+   "$1.50\\text{ µF}$",
+   "$0.150\\text{ µF}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $I = 30$ A, $dv/dt_{max} = 200$ V/$\\mu$s\nFormula: $i = C\\,dv/dt$, so $C \\ge I/(dv/dt)$\nSubstitution: $30/(2 \\times 10^8)$\nAnswer: $0.150\\,\\mu$F\n$6.67\\text{ µF}$ divides the rating by the current. $0.0150\\text{ µF}$ slips a power of ten down in converting V/$\\mu$s. $1.50\\text{ µF}$ slips a power of ten up.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: device protection",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-158",
+  "question": "A device dissipates $25\\text{ W}$ with $\\theta_{jc} = 0.8$, $\\theta_{cs} = 0.3$ and $\\theta_{sa} = 1.9\\ ^\\circ\\text{C/W}$ in $40^\\circ\\text{C}$ ambient. What is its junction temperature?",
+  "options": [
+   "$75.0\\text{ °C}$",
+   "$87.5\\text{ °C}$",
+   "$115\\text{ °C}$",
+   "$108\\text{ °C}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: thermal resistances in series, $3.0^\\circ$C/W\nFormula: $T_j = T_a + P\\,\\Sigma\\theta$\nSubstitution: $40 + 25(3.0)$\nAnswer: $115^\\circ$C\n$75.0\\text{ °C}$ omits the ambient temperature. $108\\text{ °C}$ omits the case-to-sink resistance. $87.5\\text{ °C}$ counts only the sink-to-ambient resistance.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: thermal management",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-159",
+  "question": "In the circuit shown, what does diode D do when the switch S opens?",
+  "options": [
+   "Charges the coil from the source while the switch is open",
+   "Gives the coil current a path and limits the voltage spike",
+   "Rectifies the supply so the coil receives a smoother current",
+   "Blocks the coil current so that it stops at the same instant"
+  ],
+  "answer": 1,
+  "explanation": "The inductor current cannot stop at once; it circulates through the now forward-biased diode and decays, holding the switch voltage near the supply plus one diode drop.\nIt conducts rather than blocks at that moment. With the switch open the source cannot feed the coil, and there is no AC to rectify.",
+  "difficulty": "medium",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: freewheeling diode",
+  "category": "theory",
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      5
+     ],
+     "label": "24 V"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      5
+     ],
+     "to": [
+      3,
+      5
+     ],
+     "label": "S"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ]
+    },
+    {
+     "kind": "diode",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      5
+     ],
+     "label": "D"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "R"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "L"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-160",
+  "question": "A $4$ to $20\\text{ mA}$ pressure transmitter is ranged $0$ to $10\\text{ bar}$. The loop current reads $13.6\\text{ mA}$. What is the pressure?",
+  "options": [
+   "$6.00\\text{ bar}$",
+   "$4.80\\text{ bar}$",
+   "$6.80\\text{ bar}$",
+   "$8.50\\text{ bar}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: span $16$ mA over $10$ bar, live zero $4$ mA\nFormula: $p = 10(I - 4)/16$\nSubstitution: $10(9.6)/16$\nAnswer: $6.00$ bar\n$6.80\\text{ bar}$ treats $0$ to $20$ mA as the scale. $8.50\\text{ bar}$ divides by the $16$ mA span without removing the live zero. $4.80\\text{ bar}$ removes the zero but divides by $20$.",
+  "difficulty": "easy",
+  "topic": "Electrical devices and industrial electronics",
+  "reference": "Industrial electronics: sensors and signals",
+  "category": "problem",
+  "math": true
  }
 ]
