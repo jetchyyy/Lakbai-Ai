@@ -1345,5 +1345,260 @@
     "reference": "Grouped data mean",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "emat-156",
+    "question": "The time to failure of a power-electronics IGBT module follows a Weibull distribution with reliability function $R(t) = \\exp\\left(-(t/\\eta)^\\beta\\right)$, where scale parameter $\\eta = 10{,}000\\text{ h}$ and shape parameter $\\beta = 2.0$. At what operating time $t$ (the $B_{20}$ life) does reliability drop to $R(t) = 0.80$?",
+    "options": [
+      "$2{,}231\\text{ h}$",
+      "$4{,}472\\text{ h}$",
+      "$4{,}724\\text{ h}$",
+      "$12{,}686\\text{ h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\eta = 10{,}000\\text{ h}$, $\\beta = 2.0$, $R(t) = 0.80$\nFormula: $t = \\eta\\left[-\\ln R(t)\\right]^{1/\\beta}$\nSubstitution: $t = 10{,}000\\left[-\\ln(0.80)\\right]^{1/2} = 10{,}000\\sqrt{0.22314}$\nAnswer: $t = 4{,}724\\text{ h}$\n$2{,}231\\text{ h}$ omits the exponent $1/\\beta = 1/2$ (treating $\\beta = 1$); $4{,}472\\text{ h}$ replaces $-\\ln(0.80)$ with $1 - 0.80 = 0.20$; $12{,}686\\text{ h}$ substitutes $1 - R = 0.20$ inside $-\\ln(\\cdot)$ instead of $0.80$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Weibull reliability distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-157",
+    "question": "A factory produces smart meters with a true defect rate of $p = 0.20$. In a random sample of $n = 100$ meters, using the normal approximation to the binomial with continuity correction, what is the probability that at least $25$ meters are defective? (Use $\\Phi(1.125) = 0.8697$, $\\Phi(1.250) = 0.8944$, $\\Phi(1.375) = 0.9154$.)",
+    "options": [
+      "$10.56\\%$",
+      "$8.46\\%$",
+      "$86.97\\%$",
+      "$13.03\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n = 100$, $p = 0.20$, $P(X \\ge 25)$\nFormula: $\\mu = np$, $\\sigma = \\sqrt{np(1-p)}$, $z = \\dfrac{(25 - 0.5) - \\mu}{\\sigma}$, $P(X \\ge 25) \\approx 1 - \\Phi(z)$\nSubstitution: $\\mu = 20$, $\\sigma = \\sqrt{100(0.20)(0.80)} = 4.0$; $z = \\dfrac{24.5 - 20}{4.0} = 1.125$; $P \\approx 1 - 0.8697$\nAnswer: $13.03\\%$\n$10.56\\%$ omits the continuity correction ($z = 1.250$); $8.46\\%$ applies the continuity correction in the wrong direction ($25.5$ instead of $24.5$, giving $z = 1.375$); $86.97\\%$ takes the lower tail $\\Phi(1.125)$ instead of $1 - \\Phi(1.125)$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Normal approximation to the binomial",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-158",
+    "question": "The operating time $X$ (in $\\text{ms}$) of a protective relay follows a lognormal distribution such that $\\ln X$ is normal with mean $\\mu_y = 3.0$ and standard deviation $\\sigma_y = 0.4$. What is the mean operating time $E[X]$?",
+    "options": [
+      "$21.76\\text{ ms}$",
+      "$20.09\\text{ ms}$",
+      "$23.57\\text{ ms}$",
+      "$24.53\\text{ ms}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\ln X \\sim N(\\mu_y = 3.0, \\sigma_y^2 = 0.4^2)$\nFormula: $E[X] = \\exp\\left(\\mu_y + \\dfrac{\\sigma_y^2}{2}\\right)$\nSubstitution: $E[X] = \\exp\\left(3.0 + \\dfrac{0.16}{2}\\right) = e^{3.08}$\nAnswer: $E[X] = 21.76\\text{ ms}$\n$20.09\\text{ ms}$ computes the median $e^{\\mu_y} = e^{3.0}$; $23.57\\text{ ms}$ omits the factor $1/2$ in $\\sigma_y^2/2$; $24.53\\text{ ms}$ uses $\\sigma_y/2$ instead of $\\sigma_y^2/2$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Lognormal distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-159",
+    "question": "Brand A LED drivers have lifetime $\\mu_A = 50{,}000\\text{ h}$, $\\sigma_A = 4{,}000\\text{ h}$, and Brand B drivers have $\\mu_B = 48{,}500\\text{ h}$, $\\sigma_B = 3{,}000\\text{ h}$. Independent samples of $n_A = 25$ and $n_B = 25$ are tested. Using $\\Phi(0.40) = 0.6554$, $\\Phi(1.43) = 0.9236$, and $\\Phi(2.00) = 0.9772$, what is $P(\\bar{X}_A - \\bar{X}_B > 3{,}500\\text{ h})$?",
+    "options": [
+      "$7.64\\%$",
+      "$2.28\\%$",
+      "$34.46\\%$",
+      "$97.72\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\mu_A - \\mu_B = 1{,}500\\text{ h}$, $\\sigma_A = 4{,}000\\text{ h}$, $\\sigma_B = 3{,}000\\text{ h}$, $n_A = n_B = 25$\nFormula: $\\sigma_{\\bar{X}_A - \\bar{X}_B} = \\sqrt{\\dfrac{\\sigma_A^2}{n_A} + \\dfrac{\\sigma_B^2}{n_B}}$, $z = \\dfrac{3{,}500 - (\\mu_A - \\mu_B)}{\\sigma_{\\bar{X}_A - \\bar{X}_B}}$\nSubstitution: $\\sigma_{\\bar{X}_A - \\bar{X}_B} = \\sqrt{\\dfrac{4{,}000^2}{25} + \\dfrac{3{,}000^2}{25}} = 1{,}000\\text{ h}$; $z = \\dfrac{3{,}500 - 1{,}500}{1{,}000} = 2.00$; $P = 1 - \\Phi(2.00)$\nAnswer: $2.28\\%$\n$7.64\\%$ adds the standard errors linearly ($800 + 600 = 1{,}400\\text{ h}$) instead of in quadrature; $34.46\\%$ omits $n = 25$ in the standard error; $97.72\\%$ returns $\\Phi(2.00)$ instead of $1 - \\Phi(2.00)$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Sampling distribution of difference between means",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-160",
+    "question": "In a utility service area, $p = 0.20$ of residential meters exceed a harmonic distortion threshold. In a random sample of $n = 400$ meters, using $\\Phi(1.20) = 0.8849$, $\\Phi(1.50) = 0.9332$, and $\\Phi(3.00) = 0.9987$, what is the probability that the sample proportion $\\hat{p}$ exceeds $0.23$?",
+    "options": [
+      "$0.13\\%$",
+      "$11.51\\%$",
+      "$6.68\\%$",
+      "$93.32\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $p = 0.20$, $n = 400$, $\\hat{p}_0 = 0.23$\nFormula: $\\sigma_{\\hat{p}} = \\sqrt{\\dfrac{p(1 - p)}{n}}$, $z = \\dfrac{\\hat{p}_0 - p}{\\sigma_{\\hat{p}}}$, $P(\\hat{p} > \\hat{p}_0) = 1 - \\Phi(z)$\nSubstitution: $\\sigma_{\\hat{p}} = \\sqrt{\\dfrac{0.20(0.80)}{400}} = 0.02$; $z = \\dfrac{0.23 - 0.20}{0.02} = 1.50$; $P = 1 - 0.9332$\nAnswer: $6.68\\%$\n$0.13\\%$ uses $p^2$ instead of $p(1 - p)$ under the square root; $11.51\\%$ uses the worst-case standard error $\\sqrt{0.25/400} = 0.025$ ($z = 1.20$); $93.32\\%$ gives the lower tail $\\Phi(1.50)$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Sampling distribution of a proportion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-161",
+    "question": "A substation district contains $N = 121$ distribution transformers whose load ratings have population standard deviation $\\sigma = 15.0\\text{ kVA}$. If a random sample of $n = 25$ transformers is selected without replacement, what is the standard error of the sample mean $\\sigma_{\\bar{X}}$?",
+    "options": [
+      "$3.000\\text{ kVA}$",
+      "$2.400\\text{ kVA}$",
+      "$13.416\\text{ kVA}$",
+      "$2.683\\text{ kVA}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $N = 121$, $n = 25$, $\\sigma = 15.0\\text{ kVA}$\nFormula: $\\sigma_{\\bar{X}} = \\dfrac{\\sigma}{\\sqrt{n}}\\sqrt{\\dfrac{N - n}{N - 1}}$\nSubstitution: $\\sigma_{\\bar{X}} = \\dfrac{15.0}{\\sqrt{25}}\\sqrt{\\dfrac{121 - 25}{121 - 1}} = 3.0\\sqrt{\\dfrac{96}{120}} = 3.0\\sqrt{0.80}$\nAnswer: $\\sigma_{\\bar{X}} = 2.683\\text{ kVA}$\n$3.000\\text{ kVA}$ omits the finite population correction factor; $2.400\\text{ kVA}$ omits the square root on the correction factor $(N-n)/(N-1)$; $13.416\\text{ kVA}$ omits $\\sqrt{n}$ in the denominator.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Finite population correction factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-162",
+    "question": "Precision resistors from a normal population have known standard deviation $\\sigma = 5.0\\text{ }\\Omega$. A random sample of $n = 15$ resistors yields a sample standard deviation $s = 6.5\\text{ }\\Omega$. What is the chi-square statistic $\\chi^2$?",
+    "options": [
+      "$23.66$",
+      "$25.35$",
+      "$18.20$",
+      "$8.28$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n = 15$, $\\sigma = 5.0\\text{ }\\Omega$, $s = 6.5\\text{ }\\Omega$\nFormula: $\\chi^2 = \\dfrac{(n - 1)s^2}{\\sigma^2}$\nSubstitution: $\\chi^2 = \\dfrac{(15 - 1)(6.5)^2}{5.0^2} = \\dfrac{14(42.25)}{25}$\nAnswer: $\\chi^2 = 23.66$\n$25.35$ uses $n = 15$ instead of $n - 1 = 14$; $18.20$ omits the squares on $s$ and $\\sigma$; $8.28$ inverts the variance ratio to $\\sigma^2 / s^2$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Chi-square sampling distribution of variance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-163",
+    "question": "A shipment of $N = 20$ surge arresters contains $K = 4$ defective units. If $n = 3$ arresters are drawn at random without replacement, what is the probability that exactly $1$ is defective?",
+    "options": [
+      "$0.3840$",
+      "$0.4211$",
+      "$0.1053$",
+      "$0.5088$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $N = 20$, $K = 4$, $n = 3$, $k = 1$\nFormula: $P(X = k) = \\dfrac{\\binom{K}{k}\\binom{N - K}{n - k}}{\\binom{N}{n}}$\nSubstitution: $P(X = 1) = \\dfrac{\\binom{4}{1}\\binom{16}{2}}{\\binom{20}{3}} = \\dfrac{4(120)}{1{,}140} = \\dfrac{480}{1{,}140}$\nAnswer: $0.4211$\n$0.3840$ uses the binomial formula with replacement $3(0.2)(0.8)^2$; $0.1053$ omits the factor $\\binom{4}{1} = 4$; $0.5088$ computes the probability of at least $1$ defective unit.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Hypergeometric distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-164",
+    "question": "A random sample of $n = 16$ power-meter readings has a sample standard deviation $s = 12.0\\text{ W}$. What is the estimated standard error of the sample mean?",
+    "options": [
+      "$0.75\\text{ W}$",
+      "$3.10\\text{ W}$",
+      "$3.00\\text{ W}$",
+      "$9.00\\text{ W}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 16$, $s = 12.0\\text{ W}$\nFormula: $\\text{SE} = \\dfrac{s}{\\sqrt{n}}$\nSubstitution: $\\text{SE} = \\dfrac{12.0}{\\sqrt{16}} = \\dfrac{12.0}{4}$\nAnswer: $\\text{SE} = 3.00\\text{ W}$\n$0.75\\text{ W}$ divides by $n = 16$ instead of $\\sqrt{n} = 4$; $3.10\\text{ W}$ divides by $\\sqrt{n - 1} = \\sqrt{15}$; $9.00\\text{ W}$ computes the variance of the mean $s^2 / n$.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Standard error of the mean",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-165",
+    "question": "Protective relays fail according to a Poisson process at a constant rate $\\lambda = 0.5\\text{ failures/year}$. A substation has $1$ active relay and $2$ cold-standby spares (so the system fails on the $3$rd failure). What is the probability that the system survives at least $4\\text{ years}$?",
+    "options": [
+      "$13.53\\%$",
+      "$40.60\\%$",
+      "$32.33\\%$",
+      "$67.67\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\lambda = 0.5\\text{ yr}^{-1}$, $t = 4\\text{ yr}$, system survives if at most $2$ failures occur\nFormula: $\\mu = \\lambda t$, $P(N(t) \\le 2) = e^{-\\mu}\\left(1 + \\mu + \\dfrac{\\mu^2}{2!}\\right)$\nSubstitution: $\\mu = 0.5(4) = 2.0$; $P = e^{-2}\\left(1 + 2 + \\dfrac{4}{2}\\right) = 5e^{-2}$\nAnswer: $67.67\\%$\n$13.53\\%$ computes $P(N = 0) = e^{-2}$ (no spares); $40.60\\%$ computes $P(N \\le 1) = 3e^{-2}$ (only $1$ spare); $32.33\\%$ gives the failure probability $1 - 5e^{-2}$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Erlang / gamma standby reliability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-166",
+    "question": "Two independent series-connected voltage sources have random outputs $V_1 \\sim N(115\\text{ V}, 3^2\\text{ V}^2)$ and $V_2 \\sim N(115\\text{ V}, 4^2\\text{ V}^2)$. Using $\\Phi(0.40) = 0.6554$, $\\Phi(1.43) = 0.9236$, and $\\Phi(2.00) = 0.9772$, what is the probability that the total voltage $V_1 + V_2$ exceeds $240\\text{ V}$?",
+    "options": [
+      "$2.28\\%$",
+      "$7.64\\%$",
+      "$34.46\\%$",
+      "$97.72\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V_1 \\sim N(115, 9)$, $V_2 \\sim N(115, 16)$ independent\nFormula: $\\mu_{\\text{tot}} = \\mu_1 + \\mu_2$, $\\sigma_{\\text{tot}} = \\sqrt{\\sigma_1^2 + \\sigma_2^2}$, $z = \\dfrac{240 - \\mu_{\\text{tot}}}{\\sigma_{\\text{tot}}}$\nSubstitution: $\\mu_{\\text{tot}} = 230\\text{ V}$, $\\sigma_{\\text{tot}} = \\sqrt{3^2 + 4^2} = 5\\text{ V}$; $z = \\dfrac{240 - 230}{5} = 2.00$; $P = 1 - \\Phi(2.00)$\nAnswer: $2.28\\%$\n$7.64\\%$ adds the standard deviations ($3 + 4 = 7\\text{ V}$) instead of the variances; $34.46\\%$ uses the total variance $25\\text{ V}$ without taking the square root; $97.72\\%$ returns $\\Phi(2.00)$ instead of $1 - \\Phi(2.00)$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Sum of independent normal random variables",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-167",
+    "question": "As the degrees of freedom $\\nu$ increase without bound ($\\nu \\to \\infty$), how does Student's $t$-distribution compare to the standard normal $Z$-distribution?",
+    "options": [
+      "Its tails become progressively heavier than the normal tails",
+      "It converges to the standard normal $Z$-distribution",
+      "Its variance increases toward $\\nu / (\\nu - 2) \\to \\infty$",
+      "It becomes skewed toward positive values"
+    ],
+    "answer": 1,
+    "explanation": "As $\\nu \\to \\infty$, the sample standard deviation $S$ converges to $\\sigma$, and Student's $t$-distribution converges to the standard normal $Z$-distribution (variance $\\nu/(\\nu - 2) \\to 1$). The $t$-distribution is always symmetric around zero and has heavier tails than $Z$ only for finite $\\nu$.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Student's t-distribution properties",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-168",
+    "question": "In component reliability modeling with a two-parameter Weibull lifetime distribution, what does a shape parameter $\\beta > 1$ signify about the hazard (instantaneous failure) rate over time?",
+    "options": [
+      "The failure rate is constant, matching an exponential lifetime",
+      "The failure rate decreases with age, representing infant mortality",
+      "The failure rate increases with age, representing wear-out",
+      "The failure rate is zero until the characteristic life $\\eta$"
+    ],
+    "answer": 2,
+    "explanation": "The Weibull hazard rate is $h(t) = (\\beta/\\eta)(t/\\eta)^{\\beta - 1}$. When $\\beta > 1$, $\\beta - 1 > 0$, so $h(t)$ increases with time $t$, modeling wear-out failures. $\\beta = 1$ gives a constant hazard rate (exponential), and $0 < \\beta < 1$ gives a decreasing hazard rate (infant mortality).",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Weibull hazard rate interpretation",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-169",
+    "question": "Two independent samples of bus voltage fluctuations are measured: Sample 1 ($n_1 = 10$, $s_1 = 6.0\\text{ V}$) and Sample 2 ($n_2 = 13$, $s_2 = 4.0\\text{ V}$). Testing $H_0: \\sigma_1^2 = \\sigma_2^2$, what is the $F$-test statistic $s_1^2 / s_2^2$?",
+    "options": [
+      "$1.50$",
+      "$0.44$",
+      "$1.69$",
+      "$2.25$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $s_1 = 6.0\\text{ V}$, $s_2 = 4.0\\text{ V}$\nFormula: $F = \\dfrac{s_1^2}{s_2^2}$\nSubstitution: $F = \\dfrac{6.0^2}{4.0^2} = \\dfrac{36}{16}$\nAnswer: $F = 2.25$\n$1.50$ takes the ratio of standard deviations $s_1/s_2$ without squaring; $0.44$ inverts the ratio to $s_2^2 / s_1^2$; $1.69$ multiplies by the degrees-of-freedom ratio $9/12$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Two-sample F-test for variances",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-170",
+    "question": "In meter calibration testing, what distinguishes systematic bias from random sampling error?",
+    "options": [
+      "Bias shifts readings consistently from the true value, while random error fluctuates around the mean",
+      "Bias decreases as the sample size $n$ grows, while random error stays constant regardless of $n$",
+      "Bias affects only the variance of repeated readings, while random error shifts only the sample mean",
+      "Bias can be eliminated simply by averaging a larger number of repeated meter readings together"
+    ],
+    "answer": 0,
+    "explanation": "Systematic bias is a consistent offset between the expected reading and the true value (not reduced by larger $n$), whereas random error fluctuates unpredictably around the mean and averages out as $n$ grows. Repeating a biased measurement without recalibration does not remove bias.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Measurement bias vs random error",
+    "category": "theory",
+    "math": true
   }
 ]

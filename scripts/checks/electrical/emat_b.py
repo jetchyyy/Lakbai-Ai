@@ -278,3 +278,69 @@ def emat_154():
 def emat_155():
     classes = [(5.0, 15.0, 2), (15.0, 25.0, 6), (25.0, 35.0, 14), (35.0, 45.0, 8)]
     return sum(0.5 * (lo + hi) * f for lo, hi, f in classes) / sum(f for _, _, f in classes)
+
+
+def emat_156():
+    eta, beta, r_target = 10000.0, 2.0, 0.80
+    return eta * (-log(r_target)) ** (1.0 / beta)
+
+
+def emat_157():
+    # Binomial(100, 0.20), P(X >= 25) with continuity correction; Phi(1.125) = 0.8697
+    phi_z = 0.8697
+    return (1.0 - phi_z) * 100.0
+
+
+def emat_158():
+    mu_y, sigma_y = 3.0, 0.4
+    return exp(mu_y + 0.5 * sigma_y**2)
+
+
+def emat_159():
+    # P(Xbar_A - Xbar_B > 3500) -> z = 2.00, Phi(2.00) = 0.9772
+    phi_2 = 0.9772
+    return (1.0 - phi_2) * 100.0
+
+
+def emat_160():
+    # P(phat > 0.23) for p=0.20, n=400 -> z = 1.50, Phi(1.50) = 0.9332
+    phi_15 = 0.9332
+    return (1.0 - phi_15) * 100.0
+
+
+def emat_161():
+    cap_n, n, sigma = 121.0, 25.0, 15.0
+    return (sigma / sqrt(n)) * sqrt((cap_n - n) / (cap_n - 1.0))
+
+
+def emat_162():
+    n, sigma, s = 15.0, 5.0, 6.5
+    return (n - 1.0) * (s**2) / (sigma**2)
+
+
+def emat_163():
+    from math import comb
+    cap_n, cap_k, n, k = 20, 4, 3, 1
+    return comb(cap_k, k) * comb(cap_n - cap_k, n - k) / comb(cap_n, n)
+
+
+def emat_164():
+    n, s = 16.0, 12.0
+    return s / sqrt(n)
+
+
+def emat_165():
+    lam, t = 0.5, 4.0
+    mu = lam * t
+    return exp(-mu) * (1.0 + mu + (mu**2) / 2.0) * 100.0
+
+
+def emat_166():
+    # V1 + V2 > 240 -> z = 2.00, Phi(2.00) = 0.9772
+    phi_2 = 0.9772
+    return (1.0 - phi_2) * 100.0
+
+
+def emat_169():
+    s1, s2 = 6.0, 4.0
+    return (s1**2) / (s2**2)
