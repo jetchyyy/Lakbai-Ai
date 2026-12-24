@@ -465,11 +465,11 @@
   "options": [
    "$\\overline{A}BC + A\\overline{B}\\,\\overline{C} + AB$",
    "$\\overline{A}B\\overline{C} + A\\overline{B}C + AB$",
-   "$A\\overline{B}C + \\overline{A}B\\overline{C} + A\\overline{B}$",
+   "$\\overline{A}BC + A\\overline{B}\\,\\overline{C} + \\overline{A}\\,\\overline{B}$",
    "$\\overline{A}BC + A\\overline{B}\\,\\overline{C}$"
   ],
   "answer": 0,
-  "explanation": "Each input is ANDed with its select code: $\\overline{A}B\\cdot C$, $A\\overline{B}\\cdot\\overline{C}$ and $AB\\cdot 1$. $\\overline{A}B\\overline{C} + A\\overline{B}C + AB$ swaps $C$ and $\\overline{C}$ between $I_1$ and $I_2$. $A\\overline{B}C + \\overline{A}B\\overline{C} + A\\overline{B}$ takes the select code of $I_3$ as $10$. $\\overline{A}BC + A\\overline{B}\\,\\overline{C}$ omits the term for $I_3 = 1$.",
+  "explanation": "Each input is ANDed with its select code: $\\overline{A}B\\cdot C$, $A\\overline{B}\\cdot\\overline{C}$ and $AB\\cdot 1$. $\\overline{A}B\\overline{C} + A\\overline{B}C + AB$ swaps $C$ and $\\overline{C}$ between $I_1$ and $I_2$. $\\overline{A}BC + A\\overline{B}\\,\\overline{C} + \\overline{A}\\,\\overline{B}$ takes the select code of $I_3$ as $00$. $\\overline{A}BC + A\\overline{B}\\,\\overline{C}$ omits the term for $I_3 = 1$.",
   "difficulty": "hard",
   "topic": "Programming, microprocessors and logic circuits",
   "reference": "Multiplexer realization",
@@ -689,6 +689,274 @@
   "difficulty": "medium",
   "topic": "Programming, microprocessors and logic circuits",
   "reference": "Search complexity",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-129",
+  "question": "A full adder has inputs $A$, $B$ and carry-in $C$. Which expression gives its carry-out?",
+  "options": [
+   "$AB + C(A \\odot B)$",
+   "$A \\oplus B \\oplus C$",
+   "$AB + C(A \\oplus B)$",
+   "$AB + (A \\oplus B)$"
+  ],
+  "answer": 2,
+  "explanation": "A carry occurs when both A and B are 1, or when exactly one is 1 and the carry-in is 1. $AB + C(A \\odot B)$ uses XNOR, which gives no carry for $A = 1$, $B = 0$, $C = 1$. $A \\oplus B \\oplus C$ is the sum output, not the carry. $AB + (A \\oplus B)$ leaves out $C$, so a carry appears for a single 1 with no carry-in.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Full adder",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-130",
+  "question": "A 3-to-8 decoder with active-high outputs $Y_0$ to $Y_7$ has inputs $A$ (most significant), $B$, $C$. The outputs $Y_1$, $Y_2$, $Y_4$ and $Y_7$ are ORed together. What does the OR gate produce?",
+  "options": [
+   "The sum bit of $A + B + C$",
+   "The carry bit of $A + B + C$",
+   "The majority of $A$, $B$ and $C$",
+   "The even-parity check, 1 for an even count"
+  ],
+  "answer": 0,
+  "explanation": "Codes 1, 2, 4, 7 are those with an odd number of ones, so the output is $A \\oplus B \\oplus C$. The carry is 1 for codes 3, 5, 6 and 7. Majority also means codes 3, 5, 6 and 7. Codes 1, 2, 4 and 7 have an odd number of ones.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Decoder realization",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-131",
+  "question": "A control byte holds $10110101_2$. A program must set bit 1 and leave the others unchanged, with bit 0 as the rightmost bit. Which operation does this?",
+  "options": [
+   "AND the byte with $00000010_2$",
+   "XOR the byte with $11111101_2$",
+   "OR the byte with $00000001_2$",
+   "OR the byte with $00000010_2$"
+  ],
+  "answer": 3,
+  "explanation": "OR with a mask of 1 at the target sets it; ORing with 0 leaves the other bits. AND with this mask clears every bit except bit 1, and cannot set it. This toggles all other bits and leaves bit 1 as it was. This mask acts on bit 0.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Bit masking",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-132",
+  "question": "An unsigned 8-bit register holds $00010110_2$. It is shifted left twice with zeros entering on the right. What is the new value, and what arithmetic was done?",
+  "options": [
+   "$00101100_2$, a multiplication by $2$",
+   "$01011000_2$, a multiplication by $4$",
+   "$00000101_2$, a division by $4$",
+   "$01011000_2$, a multiplication by $2$"
+  ],
+  "answer": 1,
+  "explanation": "Each left shift doubles the value: $22 \\to 44 \\to 88 = 01011000_2$. That is the result of one shift only. That is a shift to the right. Two left shifts multiply by 4.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Shift operations",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-133",
+  "question": "What is the decimal value of the hexadecimal number $2\\text{F}5$?",
+  "options": [
+   "$607$",
+   "$757$",
+   "$355$",
+   "$22.0$"
+  ],
+  "answer": 1,
+  "explanation": "Given: digits 2, F (15), 5\nFormula: $N = \\sum d_i 16^i$\nSubstitution: $2(256) + 15(16) + 5$\nAnswer: $757$\n$607$ reverses the places of the F and the 5. $355$ uses powers of ten. $22.0$ adds the digits without place value.",
+  "difficulty": "easy",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Number bases",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-134",
+  "question": "A sensor feeds a $10$-bit analog-to-digital converter with a $0$ to $5.00\\text{ V}$ input range. What input change corresponds to one step of the output code, taking the step as the range divided by $2^{10}$?",
+  "options": [
+   "$4.88\\text{ mV}$",
+   "$19.5\\text{ mV}$",
+   "$50.0\\text{ mV}$",
+   "$500\\text{ mV}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: range $5.00$ V, $n = 10$\nFormula: $\\Delta V = V_{FS}/2^n$\nSubstitution: $\\Delta V = 5\\,000/1\\,024$ mV\nAnswer: $4.88\\text{ mV}$\n$19.5\\text{ mV}$ uses $8$ bits. $50.0\\text{ mV}$ divides by ten times the number of bits. $500\\text{ mV}$ divides the range by the number of bits.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "ADC resolution",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-135",
+  "question": "A microcontroller runs from a $16\\text{ MHz}$ clock and needs $4$ clock cycles per instruction. How long does a loop of $250$ instructions repeated $400$ times take?",
+  "options": [
+   "$6.25\\text{ ms}$",
+   "$0.0625\\text{ ms}$",
+   "$25.0\\text{ ms}$",
+   "$50.0\\text{ ms}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $f = 16$ MHz, $4$ cycles per instruction, $250 \\times 400$ instructions\nFormula: $t = N\\cdot CPI/f$\nSubstitution: $t = 100\\,000(4)/16\\times10^6$ s\nAnswer: $25.0\\text{ ms}$\n$6.25\\text{ ms}$ assumes one clock cycle per instruction. $0.0625\\text{ ms}$ leaves out the repetition of the loop. $50.0\\text{ ms}$ uses half the clock frequency.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Execution time",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-136",
+  "question": "A $20\\text{ kHz}$ PWM output from a timer drives a heater. Its counter runs at $16\\text{ MHz}$ and resets after counting $800$ ticks per period, with the output high for the first $280$ ticks. What is the duty cycle?",
+  "options": [
+   "$65.0\\%$",
+   "$53.8\\%$",
+   "$28.0\\%$",
+   "$35.0\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: period $800$ ticks, high $280$ ticks\nFormula: $D = t_{on}/T$\nSubstitution: $D = 280/800$\nAnswer: $35.0\\%$\n$65.0\\%$ gives the off portion of the period. $53.8\\%$ divides the on time by the off time. $28.0\\%$ assumes a period of $1\\,000$ ticks.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "PWM",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-137",
+  "question": "An industrial controller must reset itself if its software stops responding because of a hang. Which on-chip feature is designed for this?",
+  "options": [
+   "A real-time clock that records the calendar time",
+   "A DMA channel that moves data without the core",
+   "A brown-out detector that watches supply voltage",
+   "A watchdog timer that the program must refresh"
+  ],
+  "answer": 3,
+  "explanation": "The program must restart the watchdog regularly; if it fails to, the timer overflows and resets the chip. A clock keeps time but takes no action when the program stalls. DMA transfers data; it does not supervise software. This guards against low supply voltage, not against a software hang.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Watchdog timer",
+  "category": "theory"
+ },
+ {
+  "id": "esas-138",
+  "question": "Why is a microcontroller, rather than a bare microprocessor, usually chosen for a small motor controller?",
+  "options": [
+   "It has memory and I/O peripherals on the same chip",
+   "It runs at higher clock speeds than any processor",
+   "It has a larger address space for huge databases",
+   "It needs no program, since it is wired in hardware"
+  ],
+  "answer": 0,
+  "explanation": "A single chip with ROM, RAM, timers and ports reduces parts and cost for embedded control. Microcontrollers are usually slower than general processors. Their address space is typically smaller. It still runs firmware stored in its memory.",
+  "difficulty": "easy",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Microcontrollers",
+  "category": "theory"
+ },
+ {
+  "id": "esas-139",
+  "question": "A pushbutton wired to a counter input makes the count jump by several units for one press. What is the most likely cause and fix?",
+  "options": [
+   "Low clock frequency, cured by a faster clock source",
+   "Contact bounce, cured by a debounce circuit or delay",
+   "Metastability, cured by removing the pull-up resistor",
+   "Fan-out overload, cured by adding more gates in series"
+  ],
+  "answer": 1,
+  "explanation": "Mechanical contacts bounce open and closed for a few milliseconds, giving several edges. A faster clock would register even more bounces. Removing the pull-up leaves the input floating, which makes it worse. One button input does not overload a driver.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Switch debouncing",
+  "category": "theory"
+ },
+ {
+  "id": "esas-140",
+  "question": "An input of a CMOS logic gate is left unconnected on a panel board. What is the expected behaviour?",
+  "options": [
+   "It always reads as logic 0, so the output is well defined",
+   "It always reads as logic 1, as in all logic families",
+   "It floats, so noise can switch the output unpredictably",
+   "It draws a large current and blows the supply fuse"
+  ],
+  "answer": 2,
+  "explanation": "CMOS inputs are very high impedance; unused inputs are tied to a definite level. An open CMOS input has no defined level. That tendency belongs to TTL, not CMOS. The input is a high-impedance gate and draws little current.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "CMOS logic",
+  "category": "theory"
+ },
+ {
+  "id": "esas-141",
+  "question": "A memory has a $16$-bit address bus and an $8$-bit data bus. What is its capacity in kilobytes, with $1\\text{ KB} = 1\\,024$ bytes?",
+  "options": [
+   "$16\\text{ KB}$",
+   "$64\\text{ KB}$",
+   "$510\\text{ KB}$",
+   "$32\\text{ KB}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $16$ address lines, $8$ data lines\nFormula: capacity $= 2^{16}\\times 1$ byte\nSubstitution: $65\\,536/1\\,024$\nAnswer: $64\\text{ KB}$\n$16\\text{ KB}$ takes the number of address lines as the capacity. $510\\text{ KB}$ multiplies the $64$K locations by $8$ and calls bits bytes. $32\\text{ KB}$ uses $15$ address lines.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Memory capacity",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-142",
+  "question": "A synchronous counter has flip-flops with $t_{pd} = 10\\text{ ns}$ and setup time $3\\text{ ns}$, and the longest next-state gate path between flip-flops is two gates of $5\\text{ ns}$ each. What is the maximum clock frequency?",
+  "options": [
+   "$50.0\\text{ MHz}$",
+   "$55.6\\text{ MHz}$",
+   "$100\\text{ MHz}$",
+   "$43.5\\text{ MHz}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $t_{pd} = 10$, $t_{gates} = 10$, $t_{su} = 3$ ns\nFormula: $f_{max} = 1/(t_{pd} + t_{gates} + t_{su})$\nSubstitution: $f = 1/(23\\text{ ns})$\nAnswer: $43.5\\text{ MHz}$\n$50.0\\text{ MHz}$ leaves out the setup time. $55.6\\text{ MHz}$ counts only one of the two gates. $100\\text{ MHz}$ considers the flip-flop delay alone.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Synchronous timing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-143",
+  "question": "Two D flip-flops share a clock. $D_1 = \\overline{Q_2}$ and $D_2 = Q_1$. Both start at $Q_1Q_2 = 00$. What sequence does $Q_1Q_2$ follow over the next clock pulses?",
+  "options": [
+   "10, 01, 11, 00, then repeats",
+   "11, 00, 11, 00, then repeats",
+   "10, 11, 01, 00, then repeats",
+   "01, 11, 10, 00, then repeats"
+  ],
+  "answer": 2,
+  "explanation": "Both capture old values on the edge: 00 to 10, 10 to 11, 11 to 01, 01 to 00. From 10 the next state has D1 = 1 and D2 = 1, giving 11. D2 takes the old Q1, which was 0 at the first edge. This loads Q2 first, although Q1 receives the inverted Q2.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "State sequences",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-144",
+  "question": "Which is the complement of $F = A + \\overline{B}C$?",
+  "options": [
+   "$\\overline{A}(B + \\overline{C})$",
+   "$\\overline{A} + B\\overline{C}$",
+   "$\\overline{A}(\\overline{B} + C)$",
+   "$\\overline{A}\\,B + \\overline{C}$"
+  ],
+  "answer": 0,
+  "explanation": "By De Morgan, $\\overline{A + \\overline{B}C} = \\overline{A}\\cdot\\overline{\\overline{B}C} = \\overline{A}(B + \\overline{C})$. $\\overline{A} + B\\overline{C}$ complements the variables but keeps the operators. $\\overline{A}(\\overline{B} + C)$ changes the operators but leaves $B$ and $C$ uncomplemented. $\\overline{A}B + \\overline{C}$ loses the grouping of the OR inside the product.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "De Morgan law",
   "category": "theory",
   "math": true
  }

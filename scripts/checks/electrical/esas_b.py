@@ -57,3 +57,36 @@ def esas_127():
         n //= 2
         c += 1
     return c
+
+
+def esas_133():
+    total = 0
+    for ch in '2F5':
+        total = total*16 + '0123456789ABCDEF'.index(ch)
+    return total
+
+
+def esas_134():
+    levels = 2**10
+    return 5.00/levels*1000
+
+
+def esas_135():
+    cycle = 1/16e6
+    return 400*250*4*cycle*1000
+
+
+def esas_136():
+    period = 16e6/20e3
+    return 100*280/period
+
+
+def esas_141():
+    words = 2**16
+    bytes_each = 8//8
+    return words*bytes_each/1024
+
+
+def esas_142():
+    T = 10 + 2*5 + 3
+    return 1000/T
