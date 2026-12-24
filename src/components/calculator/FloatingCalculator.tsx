@@ -1,31 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { Calculator, Delete, GripHorizontal, Minus } from 'lucide-react';
 import { displayOf, keyFromKeyboard, type CalcKey } from '../../lib/calculator';
-import { pressCalc, setCalcOpen, useCalcStore } from './calcStore';
+import { useTrack } from '../../lib/tracks';
+import { lazyWithRetry } from '../../lib/chunkRecovery';
+import { calcModeFor, pressCalc, setCalcMode, setCalcOpen, useCalcStore } from './calcStore';
+import { useDragPanel } from './useDragPanel';
 
-const POS_KEY = 'ceepa-calc-pos';
 const PANEL_W = 232;
-
-type Pos = { x: number; y: number } | null;
-
-const readPos = (): Pos => {
-  try {
-    const p = JSON.parse(localStorage.getItem(POS_KEY) ?? 'null') as Pos;
-    return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? p : null;
-  } catch {
-    return null;
-  }
-};
-
-/** Keeps the panel fully on screen. */
-const clamp = (p: { x: number; y: number }, el: HTMLElement | null) => {
-  const w = el?.offsetWidth ?? PANEL_W;
-  const h = el?.offsetHeight ?? 380;
-  return {
-    x: Math.min(Math.max(8, p.x), Math.max(8, window.innerWidth - w - 8)),
-    y: Math.min(Math.max(8, p.y), Math.max(8, window.innerHeight - h - 8)),
-  };
-};
+// Its own download: only tracks with a scientific calculator ever fetch it.
+const SciPanel = lazyWithRetry(() => import('./SciPanel'));
 
 const KEYS: { k: CalcKey; label: React.ReactNode; tone?: 'mem' | 'fn' | 'op' | 'eq' }[][] = [
   [{ k: 'MC', label: 'MC', tone: 'mem' }, { k: 'MR', label: 'MR', tone: 'mem' }, { k: 'M-', label: 'M−', tone: 'mem' }, { k: 'M+', label: 'M+', tone: 'mem' }],
@@ -45,29 +28,16 @@ const TONE = {
 };
 
 /**
- * Basic calculator (the non-programmable kind PRC allows) that floats over problem-solving
- * questions, so nobody has to switch apps. Closed by default to a small button; open, it can
- * be dragged anywhere and minimised. Typing works on desktop while it has focus.
+ * The active license's calculator (basic, the non-programmable kind PRC allows, or scientific for
+ * engineering), floating over problem-solving questions so nobody has to switch apps. Closed by
+ * default to a small button; open, it can be dragged anywhere and minimised. Typing works on desktop while it has focus.
  */
 export const FloatingCalculator: React.FC = () => {
   const { active, open, calc } = useCalcStore();
-  const panel = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<Pos>(readPos);
-  const drag = useRef<{ dx: number; dy: number } | null>(null);
-  const lastPos = useRef<Pos>(pos);
+  const mode = calcModeFor(useTrack());
+  const { panel, pos, handle } = useDragPanel(open, active, PANEL_W);
 
-  // focus the panel when it opens, so the keyboard works right away (desktop)
-  useEffect(() => {
-    if (open && active) panel.current?.focus({ preventScroll: true });
-  }, [open, active]);
-
-  // keep it on screen when the window changes size
-  useEffect(() => {
-    if (!pos) return;
-    const onResize = () => setPos((p) => (p ? clamp(p, panel.current) : p));
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, [pos]);
+  useEffect(() => setCalcMode(mode), [mode]);
 
   if (!active) return null;
 
@@ -86,27 +56,13 @@ export const FloatingCalculator: React.FC = () => {
     );
   }
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    const r = panel.current?.getBoundingClientRect();
-    if (!r) return;
-    drag.current = { dx: e.clientX - r.left, dy: e.clientY - r.top };
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-  };
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (!drag.current) return;
-    const next = clamp({ x: e.clientX - drag.current.dx, y: e.clientY - drag.current.dy }, panel.current);
-    lastPos.current = next;
-    setPos(next);
-  };
-  const onPointerUp = () => {
-    if (!drag.current) return;
-    drag.current = null;
-    try {
-      if (lastPos.current) localStorage.setItem(POS_KEY, JSON.stringify(lastPos.current));
-    } catch {
-      /* storage blocked: it just won't remember the spot */
-    }
-  };
+  if (mode === 'scientific') {
+    return (
+      <Suspense fallback={null}>
+        <SciPanel />
+      </Suspense>
+    );
+  }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const k = keyFromKeyboard(e.key);
@@ -135,10 +91,7 @@ export const FloatingCalculator: React.FC = () => {
     >
       {/* drag handle */}
       <div
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        {...handle}
         className="flex items-center justify-between px-2 pt-1.5 pb-1 cursor-grab active:cursor-grabbing touch-none select-none"
       >
         <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
