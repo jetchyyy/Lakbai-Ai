@@ -1,0 +1,101 @@
+[
+  {
+    "id": "lt-cstr-001",
+    "subjectCode": "CSTR",
+    "statement": "In the flat-belt friction formula $T_1 / T_2 = e^{\\mu_s \\beta}$, increasing the pulley radius increases the tension ratio $T_1 / T_2$ for the same wrap angle $\\beta$.",
+    "isTrue": false,
+    "correction": "The tension ratio $T_1 / T_2 = e^{\\mu_s \\beta}$ is independent of the pulley radius; only $\\mu_s$ and the wrap angle $\\beta$ (in radians) affect it.",
+    "reference": "Statics: flat belt friction",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-002",
+    "subjectCode": "CSTR",
+    "statement": "According to the parallel-axis theorem $I = \\bar{I} + Ad^2$, the centroidal moment of inertia $\\bar{I}$ is always smaller than the moment of inertia about any other parallel axis.",
+    "isTrue": true,
+    "correction": "Since $A > 0$ and $d^2 > 0$ for any axis not passing through the centroid, $I = \\bar{I} + Ad^2 > \\bar{I}$.",
+    "reference": "Statics: parallel-axis theorem",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-003",
+    "subjectCode": "CSTR",
+    "statement": "A particle moving along a circular path at constant speed has zero total acceleration.",
+    "isTrue": false,
+    "correction": "At constant speed on a circular path, tangential acceleration $a_t = 0$, but normal acceleration $a_n = v^2/r$ is nonzero and points toward the center.",
+    "reference": "Dynamics: curvilinear motion",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-004",
+    "subjectCode": "CSTR",
+    "statement": "In an inelastic collision ($0 < e < 1$) between two isolated spheres, total linear momentum is conserved even though kinetic energy is lost.",
+    "isTrue": true,
+    "correction": "Internal impact forces are equal and opposite, so their impulses cancel and total linear momentum is conserved regardless of $e$.",
+    "reference": "Dynamics: impact and momentum",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-005",
+    "subjectCode": "CSTR",
+    "statement": "For a parabolic cable carrying a uniform horizontal load between supports at the same elevation, the cable tension is maximum at the lowest point (midspan).",
+    "isTrue": false,
+    "correction": "Tension is minimum at midspan (where $T = H$) and maximum at the supports, where $T_{\\max} = \\sqrt{H^2 + (wL/2)^2}$.",
+    "reference": "Statics: parabolic cables",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-006",
+    "subjectCode": "CSTR",
+    "statement": "Along a beam segment carrying a uniformly distributed downward load $w$, the shear diagram is linear and the bending moment diagram is parabolic.",
+    "isTrue": true,
+    "correction": "Integrating $dV/dx = -w$ gives linear shear, and integrating $dM/dx = V$ gives a parabolic moment curve.",
+    "reference": "Structural analysis: load-shear-moment relations",
+    "topic": "Loads, beams, frames and trusses",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-007",
+    "subjectCode": "CSTR",
+    "statement": "Satisfying $m + r = 2j$ guarantees that a planar pin-jointed truss is both statically determinate and geometrically stable.",
+    "isTrue": false,
+    "correction": "The count $m + r = 2j$ is only a necessary condition; improper support alignment or missing panel bracing can still make the truss unstable.",
+    "reference": "Structural analysis: truss determinacy",
+    "topic": "Loads, beams, frames and trusses",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-008",
+    "subjectCode": "CSTR",
+    "statement": "At an unloaded truss joint where two collinear members meet a single non-collinear third member, the third member carries zero force.",
+    "isTrue": true,
+    "correction": "Summing forces perpendicular to the two collinear members leaves only the component of the third member, forcing it to zero.",
+    "reference": "Statics: zero-force members",
+    "topic": "Loads, beams, frames and trusses"
+  },
+  {
+    "id": "lt-cstr-009",
+    "subjectCode": "CSTR",
+    "statement": "In NSCP 2015 strength design, wind uplift overturning checks use $1.2D + 1.0W$ so that dead load provides a conservative stabilizing margin.",
+    "isTrue": false,
+    "correction": "When dead load counteracts uplift or overturning, NSCP 2015 uses $0.9D + 1.0W$ (a lower bound on $D$), not $1.2D$.",
+    "reference": "NSCP 2015: load combinations",
+    "topic": "Loads, beams, frames and trusses",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-010",
+    "subjectCode": "CSTR",
+    "statement": "In a three-hinged frame, the internal hinge forces the internal bending moment to zero at that joint and provides one extra equilibrium equation.",
+    "isTrue": true,
+    "correction": "Setting $\\Sigma M_{\\text{hinge}} = 0$ for one separated half of the frame yields the fourth equation needed to find all four pin-support reaction components.",
+    "reference": "Structural analysis: three-hinged frames",
+    "topic": "Loads, beams, frames and trusses",
+    "math": true
+  }
+]
