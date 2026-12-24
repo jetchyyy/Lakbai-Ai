@@ -35,18 +35,18 @@
   },
   {
     "id": "esas-b03-003",
-    "question": "Air is compressed in a cylinder following $pV^{1.3} = \\text{constant}$ from $100\\text{ kPa}$ and $0.050\\text{ m}^3$ to $600\\text{ kPa}$. How much work is done on the air in the compression?",
+    "question": "A regenerative steam cycle has one open feedwater heater. Bled steam enters it at $2\\,800\\text{ kJ/kg}$, condensate enters at $200\\text{ kJ/kg}$, and saturated water leaves at $640\\text{ kJ/kg}$. Neglecting heat loss, what mass of steam is bled per kilogram of water leaving the heater?",
     "options": [
-      "$8.96\\text{ kJ}$",
-      "$13.1\\text{ kJ}$",
-      "$8.53\\text{ kJ}$",
-      "$2.56\\text{ kJ}$"
+      "$0.157\\text{ kg}$",
+      "$0.204\\text{ kg}$",
+      "$0.169\\text{ kg}$",
+      "$0.831\\text{ kg}$"
     ],
     "answer": 2,
-    "explanation": "Given: $p_1 = 100$, $V_1 = 0.050$, $p_2 = 600\\text{ kPa}$; $n = 1.3$\nFormula: $V_2 = V_1(p_1/p_2)^{1/n}$; $W_{on} = (p_2V_2 - p_1V_1)/(n - 1)$\nSubstitution: $V_2 = 0.01260\\text{ m}^3$; $p_2V_2 = 7.566$, $p_1V_1 = 5.0\\text{ kJ}$\nAnswer: $8.53\\text{ kJ}$\n$2.56\\text{ kJ}$ leaves out the division by $n - 1$. $8.96\\text{ kJ}$ uses the isothermal formula $p_1V_1\\ln 6$. $13.1\\text{ kJ}$ multiplies the average of the end pressures by the volume change.",
+    "explanation": "Given: $h_{bled} = 2\\,800$, $h_{in} = 200$, $h_{out} = 640\\text{ kJ/kg}$\nFormula: $y h_{bled} + (1 - y)h_{in} = h_{out}$\nSubstitution: $y = (640 - 200)/(2\\,800 - 200)$\nAnswer: $0.169\\text{ kg}$\n$0.157\\text{ kg}$ divides the condensate's enthalpy rise by the bled enthalpy alone. $0.204\\text{ kg}$ is the bled steam per kilogram of condensate, not per kilogram leaving. $0.831\\text{ kg}$ is the condensate share.",
     "difficulty": "hard",
     "topic": "Basic thermodynamics",
-    "reference": "Polytropic process",
+    "reference": "Open feedwater heater balance",
     "category": "problem",
     "math": true
   },
@@ -69,18 +69,18 @@
   },
   {
     "id": "esas-b03-005",
-    "question": "A stepped solid steel shaft has a $1.0\\text{ m}$ length of $60\\text{ mm}$ diameter joined to a $0.80\\text{ m}$ length of $40\\text{ mm}$ diameter. A torque of $800\\text{ N}\\cdot\\text{m}$ passes through both. With $G = 80\\text{ GPa}$, what is the total angle of twist in degrees?",
+    "question": "A thin steel flywheel rim of $0.50\\text{ m}$ mean radius spins at $3\\,000\\text{ rpm}$. The density is $7\\,850\\text{ kg/m}^3$. Neglecting the spokes, what hoop stress does rotation produce in the rim?",
     "options": [
-      "$4.55^\\circ$",
-      "$1.82^\\circ$",
-      "$0.450^\\circ$",
-      "$2.27^\\circ$"
+      "$96.8\\text{ MPa}$",
+      "$387\\text{ MPa}$",
+      "$4.91\\text{ MPa}$",
+      "$194\\text{ MPa}$"
     ],
     "answer": 3,
-    "explanation": "Given: $T = 800\\text{ N}\\cdot\\text{m}$; segments $(1.0\\text{ m}, 60\\text{ mm})$, $(0.80\\text{ m}, 40\\text{ mm})$; $G = 80\\text{ GPa}$\nFormula: $\\theta = \\sum TL/(GJ)$, $J = \\pi d^4/32$\nSubstitution: $\\theta_1 = 0.00786$, $\\theta_2 = 0.0318\\text{ rad}$; sum in degrees\nAnswer: $2.27^\\circ$\n$0.450^\\circ$ counts the larger segment alone. $1.82^\\circ$ counts the smaller segment alone. $4.55^\\circ$ uses $J = \\pi d^4/64$, the second moment about a diameter.",
+    "explanation": "Given: $r = 0.50\\text{ m}$; $N = 3\\,000\\text{ rpm}$; $\\rho = 7\\,850\\text{ kg/m}^3$\nFormula: thin ring: $\\sigma = \\rho v^2$, $v = \\omega r$\nSubstitution: $v = 314.16(0.50) = 157.1\\text{ m/s}$; $\\sigma = 7\\,850(157.1)^2$\nAnswer: $194\\text{ MPa}$\n$96.8\\text{ MPa}$ puts in a factor of one half, as for kinetic energy. $387\\text{ MPa}$ uses $\\rho\\omega^2 r$ instead of $\\rho\\omega^2 r^2$. $4.91\\text{ MPa}$ uses revolutions per second as radians per second.",
     "difficulty": "hard",
     "topic": "Mechanics of deformable bodies",
-    "reference": "Torsion of stepped shafts",
+    "reference": "Hoop stress in a rotating ring",
     "category": "problem",
     "math": true
   },
@@ -239,11 +239,11 @@
     "options": [
       "Lowering the cold reservoir temperature by the step",
       "Raising both reservoir temperatures by the step",
-      "Lowering both reservoir temperatures by nothing",
+      "Lowering both reservoir temperatures by the step",
       "Raising the hot reservoir temperature by the step"
     ],
     "answer": 0,
-    "explanation": "With $\\eta = 1 - T_L/T_H$, the derivative with respect to $T_L$ is $-1/T_H$, larger in size than that with respect to $T_H$, which is $T_L/T_H^2$. So lowering the cold side gains more for the same step. Raising both reduces the gain, and changing nothing gains nothing.",
+    "explanation": "With $\\eta = 1 - T_L/T_H$, the derivative with respect to $T_L$ is $-1/T_H$, larger in size than that with respect to $T_H$, which is $T_L/T_H^2$. So lowering the cold side gains more for the same step. Raising both reduces the gain, and lowering both gains less than lowering the cold side alone.",
     "difficulty": "medium",
     "topic": "Basic thermodynamics",
     "reference": "Carnot efficiency",
@@ -421,18 +421,18 @@
   },
   {
     "id": "esas-b03-024",
-    "question": "A repair shop has fixed costs of ₱240,000 a month and keeps a contribution margin of $40\\%$ of each peso of sales. What monthly sales are needed to break even?",
+    "question": "An electrical supply store had a cost of goods sold of ₱4,800,000 in a year. Its inventory was ₱700,000 at the start and ₱900,000 at the end. Using average inventory, how many times did the inventory turn over?",
     "options": [
-      "₱400,000",
-      "₱96,000",
-      "₱600,000",
-      "₱336,000"
+      "6.86 turns",
+      "5.33 turns",
+      "6.00 turns",
+      "3.00 turns"
     ],
     "answer": 2,
-    "explanation": "Given: fixed cost 240,000; contribution margin ratio 0.40\nFormula: break-even sales $=$ fixed cost$/$ratio\nSubstitution: $240\\,000/0.40$\nAnswer: ₱600,000\n₱400,000 divides by the variable-cost share 0.60. ₱336,000 adds 40% to the fixed cost. ₱96,000 multiplies the fixed cost by the ratio.",
+    "explanation": "Given: cost of goods sold ₱4,800,000; inventory ₱700,000 and ₱900,000\nFormula: turnover $=$ cost of goods sold$/$average inventory\nSubstitution: $4\\,800\\,000/800\\,000$\nAnswer: 6.00 turns\n6.86 turns uses the opening inventory only. 5.33 turns uses the closing inventory only. 3.00 turns divides by the sum of the two inventories.",
     "difficulty": "medium",
     "topic": "Technopreneurship and project management",
-    "reference": "Contribution margin and break-even",
+    "reference": "Inventory turnover",
     "category": "problem",
     "math": true
   },
@@ -454,18 +454,18 @@
   },
   {
     "id": "esas-b03-026",
-    "question": "Two ways to build a small pumping plant exist. Plan A costs ₱3,000,000 and ₱150,000 a year forever. Plan B costs ₱4,200,000 and ₱60,000 a year forever. At $12\\%$, by how much is the capitalized cost of plan A lower than that of plan B?",
+    "question": "A dealer lends ₱100,000 at a $12\\%$ add-on rate for one year: interest of $12\\%$ on the full amount is added, and the total is repaid in 12 equal end-of-month payments. What effective annual rate does the borrower pay?",
     "options": [
-      "₱750,000",
-      "₱450,000",
-      "₱1,200,000",
-      "₱1,110,000"
+      "$21.5\\%$",
+      "$23.7\\%$",
+      "$12.7\\%$",
+      "$12.0\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: A: 3,000,000 and 150,000; B: 4,200,000 and 60,000; $i = 12\\%$\nFormula: capitalized cost $= P + A/i$\nSubstitution: A: $3\\,000\\,000 + 1\\,250\\,000 = 4\\,250\\,000$; B: $4\\,200\\,000 + 500\\,000 = 4\\,700\\,000$\nAnswer: ₱450,000\n₱1,200,000 is the difference in first cost only. ₱750,000 is the difference in capitalized annual cost only, $90\\,000/0.12$. ₱1,110,000 adds one year's cost to each first cost instead of capitalizing it.",
+    "explanation": "Given: ₱100,000; 12% add-on; 12 equal monthly payments\nFormula: $A = 112\\,000/12$; solve $(P/A, i, 12) = P/A$; effective rate $= (1+i)^{12} - 1$\nSubstitution: $A = 9\\,333.33$; $(P/A) = 10.714$ gives $i = 1.788\\%$ a month\nAnswer: $23.7\\%$\n$21.5\\%$ is the nominal rate, $12 \\times 1.788\\%$, not the effective one. $12.7\\%$ is the effective rate of 12% compounded monthly. $12.0\\%$ takes the add-on rate at face value.",
     "difficulty": "hard",
     "topic": "Engineering economics",
-    "reference": "Capitalized cost comparison",
+    "reference": "Add-on interest",
     "category": "problem",
     "math": true
   },
@@ -604,18 +604,18 @@
   },
   {
     "id": "esas-b03-035",
-    "question": "Two open water tanks differ in surface level by $12\\text{ m}$ and are joined by $200\\text{ m}$ of $100\\text{ mm}$ pipe. The Darcy friction factor is $0.020$; neglect other losses. With $g = 9.81\\text{ m/s}^2$, what is the flow rate?",
+    "question": "A sharp-crested rectangular weir $0.80\\text{ m}$ wide measures the discharge of a cooling-water channel. The head over the crest is $150\\text{ mm}$ and the discharge coefficient is $0.62$. Using $Q = \\tfrac23 C_d b\\sqrt{2g}\\,H^{3/2}$ and $g = 9.81\\text{ m/s}^2$, what is the flow?",
     "options": [
-      "$9.53\\text{ L/s}$",
-      "$24.3\\text{ L/s}$",
-      "$19.1\\text{ L/s}$",
-      "$13.5\\text{ L/s}$"
+      "$128\\text{ L/s}$",
+      "$220\\text{ L/s}$",
+      "$85.1\\text{ L/s}$",
+      "$137\\text{ L/s}$"
     ],
     "answer": 2,
-    "explanation": "Given: $H = 12\\text{ m}$; $L = 200$, $D = 0.10\\text{ m}$; $f = 0.020$\nFormula: $H = f\\dfrac{L}{D}\\dfrac{v^2}{2g}$, $Q = vA$\nSubstitution: $v = \\sqrt{2(9.81)(12)/40} = 2.426\\text{ m/s}$; $Q = 2.426(0.007854)$\nAnswer: $19.1\\text{ L/s}$\n$9.53\\text{ L/s}$ puts in four times the friction factor, as if 0.020 were the Fanning value. $13.5\\text{ L/s}$ drops the 2 in $v^2/2g$. $24.3\\text{ L/s}$ uses $d^2$ for the pipe area without $\\pi/4$.",
+    "explanation": "Given: $b = 0.80$, $H = 0.150\\text{ m}$; $C_d = 0.62$\nFormula: $Q = \\tfrac23 C_d b\\sqrt{2g}\\,H^{3/2}$\nSubstitution: $Q = \\tfrac23(0.62)(0.80)(4.429)(0.05809)$\nAnswer: $85.1\\text{ L/s}$\n$128\\text{ L/s}$ leaves out the factor $2/3$. $220\\text{ L/s}$ uses $H$ in place of $H^{3/2}$. $137\\text{ L/s}$ leaves out the discharge coefficient.",
     "difficulty": "hard",
     "topic": "Fluid mechanics",
-    "reference": "Pipe friction",
+    "reference": "Rectangular weir",
     "category": "problem",
     "math": true
   },
@@ -648,7 +648,7 @@
     "explanation": "The code puts public safety and welfare first, so an engineer should take only work within competence or bring in someone who has it. A licence does not give expertise in every field, copying another design may be unsafe, and a disclaimer does not protect the public.",
     "difficulty": "hard",
     "topic": "EE laws, ethics, safety and standards",
-    "reference": "Code of ethics for electrical engineering practitioners: competence",
+    "reference": "Code of ethics for electrical engineering practitioners: public safety first",
     "category": "theory"
   },
   {
@@ -854,18 +854,18 @@
   },
   {
     "id": "esas-b03-048",
-    "question": "A machine costing ₱1,200,000 has a salvage value of ₱200,000 after 5 years. By the straight-line method, at the end of how many years does the book value first fall to ₱600,000 or below?",
+    "question": "₱500,000 is invested for 4 years at $10\\%$ a year. How much more does it earn with annual compounding than with simple interest?",
     "options": [
-      "3 years",
-      "5 years",
-      "2 years",
-      "4 years"
+      "₱32,050",
+      "₱232,050",
+      "₱200,000",
+      "₱165,500"
     ],
     "answer": 0,
-    "explanation": "Given: $C = 1\\,200\\,000$; $S = 200\\,000$; $n = 5$\nFormula: $D = (C - S)/n$; $BV_t = C - tD$\nSubstitution: $D = 200\\,000$; $BV_2 = 800\\,000$, $BV_3 = 600\\,000$\nAnswer: 3 years\n2 years stops a year early, when the book value is still ₱800,000. 4 years is one year late, at ₱400,000. 5 years is the end of the asset's life, at the salvage value.",
+    "explanation": "Given: ₱500,000; 10% a year; 4 years\nFormula: difference $= P(1+i)^n - P(1 + ni)$\nSubstitution: $732\\,050 - 700\\,000$\nAnswer: ₱32,050\n₱232,050 is all the compound interest. ₱200,000 is all the simple interest. ₱165,500 is the compound interest for 3 years, not a difference.",
     "difficulty": "medium",
     "topic": "Engineering economics",
-    "reference": "Straight-line book value",
+    "reference": "Simple and compound interest",
     "category": "problem",
     "math": true
   },

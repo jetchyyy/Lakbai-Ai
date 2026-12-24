@@ -14,23 +14,9 @@ def esas_b03_002():
     return k
 
 
-def esas_b03_003():
-    V2 = 0.05*(1/6)**(1/1.3)
-    k = (600*V2-100*0.05)/0.3
-    Vb = 0.05*(1/6)**(1/1.4)
-    return k
-
-
 def esas_b03_004():
     n = -log(1-200000*0.1/50000)/log(1.1)
     k = floor(n)
-    return k
-
-
-def esas_b03_005():
-    J = lambda d: pi*d**4/32
-    t1 = 800*1.0/(80e9*J(0.06)); t2 = 800*0.8/(80e9*J(0.04))
-    k = degrees(t1+t2)
     return k
 
 
@@ -81,16 +67,6 @@ def esas_b03_023():
     return k
 
 
-def esas_b03_024():
-    k = 240000/0.4
-    return k
-
-
-def esas_b03_026():
-    k = (4200000+60000/0.12)-(3000000+150000/0.12)
-    return k
-
-
 def esas_b03_028():
     k = 2*pi*sqrt(1.2*cos(radians(35))/9.81)
     return k
@@ -111,13 +87,6 @@ def esas_b03_033():
 
 def esas_b03_034():
     k = 5+0.08*80
-    return k
-
-
-def esas_b03_035():
-    v = sqrt(2*9.81*12/40)
-    A = pi*0.1**2/4
-    k = v*A*1000
     return k
 
 
@@ -143,11 +112,6 @@ def esas_b03_045():
     return k
 
 
-def esas_b03_048():
-    k = next(t for t in range(1,6) if 1200000-t*200000<=600000)
-    return k
-
-
 def esas_b03_049():
     k = next(r for r in range(1,10) if 2**r >= 11+r+1)
     return k
@@ -156,3 +120,33 @@ def esas_b03_049():
 def esas_b03_050():
     k = 3000+0.35*11000
     return k
+
+
+def esas_b03_003():
+    return (640 - 200)/(2800 - 200)
+
+
+def esas_b03_005():
+    w = 3000*2*pi/60
+    return 7850*(w*0.50)**2/1e6
+
+
+def esas_b03_024():
+    return 4800000/((700000 + 900000)/2)
+
+
+def esas_b03_026():
+    A = 112000/12
+    lo, hi = 1e-6, 0.2
+    for _ in range(100):
+        i = (lo + hi)/2
+        lo, hi = (i, hi) if A*(1 - (1 + i)**-12)/i > 100000 else (lo, i)
+    return 100*((1 + i)**12 - 1)
+
+
+def esas_b03_035():
+    return 1000*2/3*0.62*0.80*sqrt(2*9.81)*0.150**1.5
+
+
+def esas_b03_048():
+    return 500000*1.1**4 - 500000*(1 + 4*0.10)
