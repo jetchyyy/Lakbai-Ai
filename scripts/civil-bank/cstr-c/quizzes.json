@@ -490,8 +490,7 @@
           "y": 120,
           "label": "2-25 mm"
         }
-      ],
-      "d": 516
+      ]
     }
   },
   {
@@ -1094,9 +1093,24 @@
       },
       "bars": [
         {
-          "count": 8,
+          "count": 2,
           "dia": 28,
-          "y": 65,
+          "y": 73
+        },
+        {
+          "count": 2,
+          "dia": 28,
+          "y": 162
+        },
+        {
+          "count": 2,
+          "dia": 28,
+          "y": 288
+        },
+        {
+          "count": 2,
+          "dia": 28,
+          "y": 377,
           "label": "8-28 mm"
         }
       ],
@@ -1503,7 +1517,7 @@
   },
   {
     "id": "cstr-256",
-    "question": "The square spread footing shown supports a $400\\text{ mm} \\times 400\\text{ mm}$ column carrying unfactored service loads $P_D = 680\\text{ kN}$ and $P_L = 520\\text{ kN}$. The base of the $500\\text{ mm}$ thick footing sits $1.5\\text{ m}$ below finished grade, with $1.0\\text{ m}$ of compacted soil above it. Use $\\gamma_c = 23.6\\text{ kN/m}^3$, $\\gamma_s = 18.0\\text{ kN/m}^3$, and gross allowable soil bearing pressure $q_a = 210\\text{ kPa}$. Based on net allowable soil pressure, what is the minimum required square footing width $B$?",
+    "question": "A square spread footing supports a $400\\text{ mm} \\times 400\\text{ mm}$ column carrying unfactored service loads $P_D = 680\\text{ kN}$ and $P_L = 520\\text{ kN}$. The base of the $500\\text{ mm}$ thick footing sits $1.5\\text{ m}$ below finished grade, with $1.0\\text{ m}$ of compacted soil above it. Use $\\gamma_c = 23.6\\text{ kN/m}^3$, $\\gamma_s = 18.0\\text{ kN/m}^3$, and gross allowable soil bearing pressure $q_a = 210\\text{ kPa}$. Based on net allowable soil pressure, what is the minimum required square footing width $B$?",
     "options": [
       "$2.581\\text{ m}$",
       "$2.390\\text{ m}$",
@@ -1516,30 +1530,11 @@
     "topic": "Reinforced concrete: columns and footings",
     "reference": "NSCP 2015 (ACI 318-14 based), spread footing sizing",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "soil",
-      "layers": [
-        {
-          "thickness": 2.5,
-          "name": "Compacted Sand",
-          "kind": "sand",
-          "props": [
-            "γs = 18.0 kN/m³",
-            "qa = 210 kPa (gross)"
-          ]
-        }
-      ],
-      "footing": {
-        "width": 2.6,
-        "depth": 1.5,
-        "label": "h = 0.5 m"
-      }
-    }
+    "math": true
   },
   {
     "id": "cstr-257",
-    "question": "The continuous wall footing shown carries unfactored service loads $w_D = 180\\text{ kN/m}$ and $w_L = 140\\text{ kN/m}$. The footing is $400\\text{ mm}$ thick with its base $1.2\\text{ m}$ below finished grade, leaving $0.8\\text{ m}$ of soil above the footing. Use $\\gamma_c = 23.6\\text{ kN/m}^3$, $\\gamma_s = 17.5\\text{ kN/m}^3$, and gross allowable bearing capacity $q_a = 165\\text{ kPa}$. Based on net allowable soil pressure, what is the minimum required footing width $B$?",
+    "question": "A continuous wall footing carries unfactored service loads $w_D = 180\\text{ kN/m}$ and $w_L = 140\\text{ kN/m}$. The footing is $400\\text{ mm}$ thick with its base $1.2\\text{ m}$ below finished grade, leaving $0.8\\text{ m}$ of soil above the footing. Use $\\gamma_c = 23.6\\text{ kN/m}^3$, $\\gamma_s = 17.5\\text{ kN/m}^3$, and gross allowable bearing capacity $q_a = 165\\text{ kPa}$. Based on net allowable soil pressure, what is the minimum required footing width $B$?",
     "options": [
       "$1.939\\text{ m}$",
       "$2.261\\text{ m}$",
@@ -1552,26 +1547,7 @@
     "topic": "Reinforced concrete: columns and footings",
     "reference": "NSCP 2015 (ACI 318-14 based), wall footing sizing",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "soil",
-      "layers": [
-        {
-          "thickness": 2.2,
-          "name": "Silty Sand",
-          "kind": "sand",
-          "props": [
-            "γs = 17.5 kN/m³",
-            "qa = 165 kPa (gross)"
-          ]
-        }
-      ],
-      "footing": {
-        "width": 2.3,
-        "depth": 1.2,
-        "label": "h = 0.4 m"
-      }
-    }
+    "math": true
   },
   {
     "id": "cstr-258",
@@ -1605,25 +1581,7 @@
     "topic": "Reinforced concrete: columns and footings",
     "reference": "NSCP 2015 (ACI 318-14 based), footing one-way shear demand",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "soil",
-      "layers": [
-        {
-          "thickness": 2.2,
-          "name": "Dense Sand",
-          "kind": "sand",
-          "props": [
-            "qu = 280 kPa (factored net)"
-          ]
-        }
-      ],
-      "footing": {
-        "width": 2.8,
-        "depth": 1.3,
-        "label": "d = 420 mm"
-      }
-    }
+    "math": true
   },
   {
     "id": "cstr-260",
@@ -1644,7 +1602,7 @@
   },
   {
     "id": "cstr-261",
-    "question": "The $2.8\\text{ m} \\times 3.2\\text{ m}$ rectangular footing shown has an effective depth $d = 420\\text{ mm}$ and supports a concentric $400\\text{ mm} \\times 500\\text{ mm}$ rectangular column. The factored net upward soil pressure is $q_u = 260\\text{ kPa}$. Under NSCP 2015, what is the factored two-way (punching) shear force $V_u$ acting on the critical perimeter located $d/2$ from the column faces?",
+    "question": "A $2.8\\text{ m} \\times 3.2\\text{ m}$ rectangular footing has an effective depth $d = 420\\text{ mm}$ and supports a concentric $400\\text{ mm} \\times 500\\text{ mm}$ rectangular column. The factored net upward soil pressure is $q_u = 260\\text{ kPa}$. Under NSCP 2015, what is the factored two-way (punching) shear force $V_u$ acting on the critical perimeter located $d/2$ from the column faces?",
     "options": [
       "$2{,}329.6\\text{ kN}$",
       "$2{,}133.5\\text{ kN}$",
@@ -1657,25 +1615,7 @@
     "topic": "Reinforced concrete: columns and footings",
     "reference": "NSCP 2015 (ACI 318-14 based), punching shear demand",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "soil",
-      "layers": [
-        {
-          "thickness": 2.4,
-          "name": "Stiff Clay",
-          "kind": "clay",
-          "props": [
-            "qu = 260 kPa (factored net)"
-          ]
-        }
-      ],
-      "footing": {
-        "width": 2.8,
-        "depth": 1.4,
-        "label": "d = 420 mm"
-      }
-    }
+    "math": true
   },
   {
     "id": "cstr-262",
@@ -1726,25 +1666,7 @@
     "topic": "Reinforced concrete: columns and footings",
     "reference": "NSCP 2015 (ACI 318-14 based), footing flexural reinforcement",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "soil",
-      "layers": [
-        {
-          "thickness": 2.3,
-          "name": "Compacted Fill",
-          "kind": "fill",
-          "props": [
-            "qu = 250 kPa (factored net)"
-          ]
-        }
-      ],
-      "footing": {
-        "width": 2.6,
-        "depth": 1.4,
-        "label": "d = 420 mm"
-      }
-    }
+    "math": true
   },
   {
     "id": "cstr-265",

@@ -1311,7 +1311,7 @@
       "$72.0\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 1,
-    "explanation": "Given: $h = 4.0\\text{ m}$ ($I$); $L = 6.0\\text{ m}$ ($2I$); $w = 24\\text{ kN/m}$; symmetric (no sidesway)\nFormula: $k_{BA} = \\dfrac{I}{h}$, $k_{BC,\\text{sym}} = \\dfrac{1}{2}\\dfrac{2I}{L}$ (antisymmetric joint rotation); $M_B = \\text{FEM}_{BC}\\cdot DF_{BA}$\nSubstitution: $k_{BA} = 0.25I$, $k_{BC,\\text{sym}} = 0.1667I$; $DF_{BA} = \\dfrac{0.25}{0.25 + 0.1667} = 0.60$; $\\text{FEM}_{BC} = \\dfrac{24(6)^2}{12} = 72.0\\text{ kN}\\cdot\\text{m}$; $|M_B| = 0.60(72.0)$\nAnswer: $|M_B| = 43.2\\text{ kN}\\cdot\\text{m}$\n38.1 kN·m uses the pinned-base stiffness $0.75 I/h$ for column AB instead of fixed-base $I/h$. 54.0 kN·m forgets the $2I$ factor on beam BC. 72.0 kN·m is the fixed-end moment before joint rotation.",
+    "explanation": "Given: $h = 4.0\\text{ m}$ ($I$); $L = 6.0\\text{ m}$ ($2I$); $w = 24\\text{ kN/m}$; symmetric (no sidesway)\nFormula: $k_{BA} = \\dfrac{I}{h}$, $k_{BC,\\text{sym}} = \\dfrac{1}{2}\\dfrac{2I}{L}$ (symmetric frame, equal and opposite joint rotations); $M_B = \\text{FEM}_{BC}\\cdot DF_{BA}$\nSubstitution: $k_{BA} = 0.25I$, $k_{BC,\\text{sym}} = 0.1667I$; $DF_{BA} = \\dfrac{0.25}{0.25 + 0.1667} = 0.60$; $\\text{FEM}_{BC} = \\dfrac{24(6)^2}{12} = 72.0\\text{ kN}\\cdot\\text{m}$; $|M_B| = 0.60(72.0)$\nAnswer: $|M_B| = 43.2\\text{ kN}\\cdot\\text{m}$\n38.1 kN·m uses the pinned-base stiffness $0.75 I/h$ for column AB instead of fixed-base $I/h$. 54.0 kN·m forgets the $2I$ factor on beam BC. 72.0 kN·m is the fixed-end moment before joint rotation.",
     "difficulty": "hard",
     "topic": "Deflection and indeterminate structures",
     "reference": "Structural analysis: symmetric portal frames",

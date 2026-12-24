@@ -21,6 +21,36 @@ const STYLES = [
   { className: 'text-amber-600 dark:text-amber-400', dash: '9 3 2 3' },
 ];
 
+/**
+ * Sampled curves (7+ points that keep bending) drawn smoothly; straight-line diagrams are left alone.
+ * Each piece stays between its two points, so the curve never overshoots a peak.
+ */
+export function smooth(points: [number, number][]): [number, number][] {
+  const slope = (i: number) => (points[i + 1][1] - points[i][1]) / (points[i + 1][0] - points[i][0]);
+  const n = points.length;
+  if (n < 7 || points.some((p, i) => i > 0 && p[0] <= points[i - 1][0])) return points;
+  const size = Math.max(...points.slice(1).map((_, i) => Math.abs(slope(i)))) || 1;
+  if (points.slice(2).some((_, i) => Math.abs(slope(i + 1) - slope(i)) < size * 1e-3)) return points;
+  // Slope at each point: zero at a peak, else the mean of its two sides (monotone cubic).
+  const m = points.map((_, i) => {
+    if (i === 0) return slope(0);
+    if (i === n - 1) return slope(n - 2);
+    const [a, b] = [slope(i - 1), slope(i)];
+    return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+  });
+  const out: [number, number][] = [points[0]];
+  for (let i = 0; i < n - 1; i++) {
+    const [[x0, y0], [x1, y1]] = [points[i], points[i + 1]];
+    const h = x1 - x0;
+    for (let k = 1; k <= 8; k++) {
+      const t = k / 8;
+      const [t2, t3] = [t * t, t * t * t];
+      out.push([x0 + h * t, (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * m[i] + (3 * t2 - 2 * t3) * y1 + (t3 - t2) * h * m[i + 1]]);
+    }
+  }
+  return out;
+}
+
 export function drawPlot(s: Sheet, f: PlotFigure) {
   const all = [...f.series.flatMap((x) => x.points), ...(f.marks ?? []).map((m): [number, number] => [m.x, m.y])];
   const xs = all.map((p) => p[0]);
@@ -40,7 +70,7 @@ export function drawPlot(s: Sheet, f: PlotFigure) {
   const zeroY = Y(0);
   f.series.forEach((series, i) => {
     if (!series.fill) return;
-    const pts = series.points.map(([x, y]) => pt(X(x), Y(y)));
+    const pts = smooth(series.points).map(([x, y]) => pt(X(x), Y(y)));
     s.poly([pt(pts[0].x, zeroY), ...pts, pt(pts[pts.length - 1].x, zeroY)], { w: 0, fill: 'currentColor', className: `opacity-15 ${STYLES[i % 4].className}`, avoid: false });
   });
   s.arrow(pt(left, zeroY), pt(right + 8, zeroY), 1.3);
@@ -57,7 +87,7 @@ export function drawPlot(s: Sheet, f: PlotFigure) {
   }
   f.series.forEach((series, i) => {
     const style = STYLES[i % 4];
-    s.poly(series.points.map(([x, y]) => pt(X(x), Y(y))), { w: 2.4, closed: false, className: style.className, dash: series.dashed ? '7 5' : style.dash });
+    s.poly(smooth(series.points).map(([x, y]) => pt(X(x), Y(y))), { w: 2.4, closed: false, className: style.className, dash: series.dashed ? '7 5' : style.dash });
   });
   for (const m of f.marks ?? []) {
     const p = pt(X(m.x), Y(m.y));

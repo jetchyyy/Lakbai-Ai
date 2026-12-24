@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { FigureView } from '../components/figures/FigureView';
+import { smooth } from '../components/figures/Plot';
 import { SAMPLE_FIGURES } from '../components/figures/samples';
 import type { Figure } from '../types/figure';
 import { figureAlt, validateFigure } from './figures';
@@ -46,6 +47,16 @@ describe('figures', () => {
       { type: 'plot', xLabel: 'x', yLabel: 'y', series: [{ points: [[2, 0], [2, 0]] }] },
     ];
     extremes.forEach(expectDrawn);
+  });
+
+  it('smooths sampled curves through their points but leaves straight diagrams alone', () => {
+    const parabola = Array.from({ length: 9 }, (_, i): [number, number] => [i, 16 - (i - 4) ** 2]);
+    const curve = smooth(parabola);
+    expect(curve.length).toBe(65);
+    for (const p of parabola) expect(curve).toContainEqual(p);
+    expect(Math.max(...curve.map((p) => p[1]))).toBe(16);
+    const steps = Array.from({ length: 8 }, (_, i): [number, number] => [i, i < 4 ? i : 4]);
+    expect(smooth(steps)).toBe(steps);
   });
 
   it('rejects bad data and renders nothing for it', () => {
