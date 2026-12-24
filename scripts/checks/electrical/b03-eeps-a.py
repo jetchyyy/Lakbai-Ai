@@ -6,10 +6,8 @@ from netlist import par, polar, solve
 
 
 def eeps_b03_001():
-    def vc(f):
-        w=2*pi*f
-        return abs((-1j/(w*20e-6))/(20+1j*w*50e-3-1j/(w*20e-6)))
-    return max((k/100 for k in range(5000,25000)),key=vc)
+    w=2*pi*1000
+    return abs(100/(20+1j*w*8e-3)+100/(20-1j/(w*20e-6)))
 
 
 def eeps_b03_002():
@@ -22,9 +20,8 @@ def eeps_b03_002():
 
 
 def eeps_b03_003():
-    I=polar(230/10,-degrees(atan(6/8)))
-    Vph=230+I*(0.3+0.4j)
-    return abs(Vph)*sqrt(3)
+    z=polar(200/10,degrees(acos(0.6)))
+    return 200/abs(z.real+2j*z.imag)
 
 
 def eeps_b03_004():
@@ -66,14 +63,15 @@ def eeps_b03_009():
 
 
 def eeps_b03_010():
-    # Im part of the characteristic polynomial zero on the jw axis
-    def p(w,K): s=1j*w; return s*(s+1)*(s+2)*(s+3)+K
-    lo,hi=0.5,1.5
-    for _ in range(100):
-        m=(lo+hi)/2
-        if p(m,0).imag>0: lo=m
-        else: hi=m
-    return -p(lo,0).real
+    def re_im(T):
+        lo,hi=0.01,100.0
+        for _ in range(100):
+            m=(lo+hi)/2
+            if abs(2/(1j*m*(1j*m+1)))>1: lo=m
+            else: hi=m
+        return lo
+    w=re_im(0)
+    return (pi+cmath.phase(2/(1j*w*(1j*w+1))))/w
 
 
 def eeps_b03_011():
@@ -88,13 +86,14 @@ def eeps_b03_012():
 
 
 def eeps_b03_013():
-    df=100/(400+600)
-    return 600*df
+    cs=0.90/3
+    cc=(0.60-cs)/2
+    return cs+3*cc
 
 
 def eeps_b03_014():
-    v,i=solve([('V','a',0,231+0j),('V','b',0,227+0j),('R','a','x',0.004+0.012j),('R','x','b',0.004+0.012j)])
-    return abs(i[2])
+    loss=(400+600)/2
+    return 100*10000/(10000+loss)
 
 
 def eeps_b03_015():
@@ -170,19 +169,8 @@ def eeps_b03_027():
 
 
 def eeps_b03_028():
-    # swing from 0: find Pm whose first swing just reaches pi - asin(Pm/Pmax)
-    def peak(P):
-        d,w,h=0.0,0.0,1e-3
-        du=pi-asin(P/1.8)
-        while w>=0 and d<=du:
-            w+=h*(P-1.8*sin(d)); d+=h*w
-        return d-du
-    lo,hi=0.1,1.79
-    for _ in range(40):
-        m=(lo+hi)/2
-        if peak(m)<=0: lo=m
-        else: hi=m
-    return lo
+    L,C,i=5.0,1e-8,8.0
+    return sqrt(L*i*i/C)/1000
 
 
 def eeps_b03_030():
@@ -262,8 +250,7 @@ def eeps_b03_041():
 
 
 def eeps_b03_042():
-    v,i=solve([('V','a',0,12),('R','a','w',5000),('R','w',0,5000),('R','w',0,20000)])
-    return (6-v['w'])/6*100
+    return max(1.5*n/(3+0.5*n/(24//n)) for n in range(1,25) if 24%n==0)
 
 
 def eeps_b03_043():
@@ -290,11 +277,10 @@ def eeps_b03_045():
 
 
 def eeps_b03_046():
-    h=1e-7; vo=0; lo=hi=0
-    for k in range(20000):
-        vin=2 if (k*h)%0.002<0.001 else -2
-        vo-=vin*h/(10e3*0.1e-6); lo=min(lo,vo); hi=max(hi,vo)
-    return hi-lo
+    v,t,dt=2/3,0.0,1e-7
+    while v>1/3:
+        v-=v/(20e3*0.1e-6)*dt; t+=dt
+    return t*1000
 
 
 def eeps_b03_047():
