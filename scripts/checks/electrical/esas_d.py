@@ -171,3 +171,62 @@ def esas_268():
 
 def esas_269():
     return 2_000_000 / 1.06 ** 8
+
+
+def esas_273():
+    worth = 320_000 - 50_000 / 1.11 ** 7
+    return worth * _crf(0.11, 7) + 28_000
+
+
+def esas_274():
+    return _bisect(lambda p: 900 * p - (1_800_000 + 240 * 900) - 360_000, 0, 10_000)
+
+
+def esas_275():
+    saving, dep = 400_000, (1_000_000 - 100_000) / 10
+    tax = (saving - dep) * 0.25
+    return saving - tax
+
+
+def esas_276():
+    def yearly(price, life, watts):
+        return price * _crf(0.10, life) + watts * 3_000 / 1_000 * 12
+    return yearly(350, 2, 72) - yearly(1_400, 5, 40)
+
+
+def esas_277():
+    return _bisect(lambda r: (1 + r / 12) ** 12 - (1 + 0.12 / 4) ** 4, 0, 1) * 100
+
+
+def esas_278():
+    return (180 * 420 + 50_400 * 7.80) / 50_400
+
+
+def esas_279():
+    def yearly(n):
+        sal = [150_000, 115_000, 90_000, 70_000][n - 1]
+        flows = [200_000] + [30_000, 38_000, 50_000, 70_000][:n]
+        flows[-1] -= sal
+        return _pv(0.10, flows) * _crf(0.10, n)
+    return min(range(1, 5), key=yearly)
+
+
+def esas_280():
+    price = 800_000
+    for _ in range(6):
+        price *= 1.05
+    return price / sum(1.09 ** k for k in range(6))
+
+
+def esas_281():
+    return _bisect(lambda i: 120_000 * (1 + i) ** 9 - 250_000, 0, 1) * 100
+
+
+def esas_282():
+    extra_cost, extra_save = 550_000 - 400_000, 144_000 - 110_000
+    return _bisect(lambda r: _pv(r, [-extra_cost] + [extra_save] * 8), 0.001, 0.6) * 100
+
+
+def esas_288():
+    earned = 3_000_000 * 0.07
+    return earned - earned / 5
