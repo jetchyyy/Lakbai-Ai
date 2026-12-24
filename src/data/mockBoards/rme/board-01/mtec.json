@@ -1,0 +1,1679 @@
+[
+ {
+  "id": "mtec-b01-001",
+  "question": "Two copper cables of the same size are connected in parallel to feed a 150 A load, but the installer ran them by different routes, one 40 m long and the other 60 m long. Neglect reactance and joint resistance. What current does the 40 m cable carry?",
+  "options": [
+   "$75.0\\text{ A}$",
+   "$90.0\\text{ A}$",
+   "$100\\text{ A}$",
+   "$60.0\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: same size, so resistance is proportional to length; total $150$ A\nFormula: current divides inversely as resistance: $I_{40} = I \\times 60/(40 + 60)$\nSubstitution: $150 \\times 60/100$\nAnswer: $90.0\\text{ A}$\n$60.0\\text{ A}$ gives the shorter cable the smaller share, which is the longer cable's current. $75.0\\text{ A}$ assumes the two cables share equally. $100\\text{ A}$ takes the ratio 40/60 of the total instead of dividing over the combined 100 m.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: current division",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      1,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      1,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "40 m"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      1,
+      3
+     ],
+     "to": [
+      1,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      1,
+      5
+     ],
+     "to": [
+      5,
+      5
+     ],
+     "label": "60 m"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      5
+     ],
+     "to": [
+      5,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ]
+    },
+    {
+     "kind": "lamp",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "150 A load"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-002",
+  "question": "A 1 kW, 230 V heater gets a LOW setting by putting a diode in series with it, as shown with the switch open. Taking the heater resistance as constant and the diode as ideal, what power does the heater take on LOW?",
+  "options": [
+   "$203\\text{ W}$",
+   "$500\\text{ W}$",
+   "$250\\text{ W}$",
+   "$707\\text{ W}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: 1 000 W at 230 V with the full sine wave; on LOW only one half of each cycle passes\nFormula: heating depends on $v^2$ over the whole cycle, so half the cycles give half the power\nSubstitution: $1000/2$\nAnswer: $500\\text{ W}$\n$250\\text{ W}$ assumes the diode halves the effective voltage. $707\\text{ W}$ multiplies the power by 0.707, the factor that applies to the rms voltage. $203\\text{ W}$ uses the average voltage, $0.45 \\times 230$, to compute heating.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Diodes: half-wave control of a resistive load",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      1,
+      3
+     ]
+    },
+    {
+     "kind": "diode",
+     "from": [
+      1,
+      3
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "D"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      1,
+      3
+     ],
+     "to": [
+      1,
+      5
+     ]
+    },
+    {
+     "kind": "switch",
+     "from": [
+      1,
+      5
+     ],
+     "to": [
+      5,
+      5
+     ],
+     "label": "HIGH"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      5
+     ],
+     "to": [
+      5,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "1 kW heater"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-003",
+  "question": "In the DC circuit shown, what is the voltage across the 40 Ω resistor?",
+  "options": [
+   "$53.3\\text{ V}$",
+   "$96.0\\text{ V}$",
+   "$26.7\\text{ V}$",
+   "$80.0\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $10\\,\\Omega$ in series with $30\\,\\Omega$ parallel to $(20 + 40)\\,\\Omega$; source $120$ V\nFormula: reduce the circuit, then divide the voltage\nSubstitution: $30 \\parallel 60 = 20\\,\\Omega$; $I = 120/30 = 4$ A; group voltage $80$ V; $V_{40} = 80 \\times 40/60$\nAnswer: $53.3\\text{ V}$\n$80.0\\text{ V}$ stops at the voltage of the parallel group. $26.7\\text{ V}$ is the voltage across the $20\\,\\Omega$ resistor. $96.0\\text{ V}$ treats the $10\\,\\Omega$ and $40\\,\\Omega$ resistors as a simple two-resistor divider.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: series-parallel networks",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      4
+     ],
+     "label": "120 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      4
+     ],
+     "to": [
+      3,
+      4
+     ],
+     "label": "10 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      4
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "30 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      4
+     ],
+     "to": [
+      6,
+      4
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      4
+     ],
+     "to": [
+      6,
+      2
+     ],
+     "label": "20 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      2
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "40 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-004",
+  "question": "A $7.5\\text{ hp}$ motor delivers its rated output at $1\\,750\\text{ rpm}$ through a $200\\text{ mm}$ diameter pulley. What is the difference in pull between the tight and slack sides of the belt? Use $1\\text{ hp} = 746\\text{ W}$.",
+  "options": [
+   "$409\\text{ N}$",
+   "$32.0\\text{ N}$",
+   "$305\\text{ N}$",
+   "$153\\text{ N}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P = 7.5(746) = 5595$ W; $N = 1750$ rpm; pulley radius $0.10$ m\nFormula: $T = P/\\omega$, $\\omega = 2\\pi N/60$; belt pull difference $= T/r$\nSubstitution: $\\omega = 183.3$ rad/s; $T = 30.5$ N·m; $30.5/0.10$\nAnswer: $305\\text{ N}$\n$153\\text{ N}$ divides the torque by the diameter instead of the radius. $32.0\\text{ N}$ uses rpm directly in place of radians per second. $409\\text{ N}$ takes 1 hp as 1 000 W.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Motors: shaft torque",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-005",
+  "question": "A $12\\text{ V}$, $200\\text{ Ah}$ battery runs four $9\\text{ W}$ lamps, a $12\\text{ W}$ router and a $60\\text{ W}$ fan through an inverter that is $85\\%$ efficient. Only $50\\%$ of the battery's capacity is to be used. About how long can the loads run?",
+  "options": [
+   "$11.1\\text{ h}$",
+   "$13.1\\text{ h}$",
+   "$18.9\\text{ h}$",
+   "$9.44\\text{ h}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: load $= 36 + 12 + 60 = 108$ W; battery $12 \\times 200 = 2400$ Wh; use half; $\\eta = 0.85$\nFormula: $t = E_{usable}\\,\\eta / P$\nSubstitution: $1200 \\times 0.85 / 108$\nAnswer: $9.44\\text{ h}$\n$18.9\\text{ h}$ uses the whole capacity. $11.1\\text{ h}$ ignores the inverter losses. $13.1\\text{ h}$ divides by the efficiency instead of multiplying by it.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Energy calculations: battery backup",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-006",
+  "question": "After a repair, a DC compound motor speeds up as load is added instead of slowing slightly, and it draws more current than before for the same work. Which connection error fits?",
+  "options": [
+   "The series field is shorted out, so the motor acts as a shunt motor",
+   "The shunt field is across the armature alone, not across the line",
+   "Both field windings are reversed with respect to the armature leads",
+   "The series field is connected so that it opposes the shunt field"
+  ],
+  "answer": 3,
+  "explanation": "An opposing series field takes away flux as load current rises, so the motor speeds up and needs more armature current for the same torque: a differential connection. Reversing both fields together only reverses rotation and leaves them aiding. Moving the shunt field between short-shunt and long-shunt changes performance very little. A shorted series field gives shunt behaviour, where speed drops slightly with load.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "DC compound motors",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-007",
+  "question": "A helper wiring a motor control put an NC auxiliary contact of M in series with coil M, as shown. What happens while the Start button is held in?",
+  "options": [
+   "The contactor pulls in once and stays in after Start is released",
+   "The contactor never moves, since the NC contact blocks the coil",
+   "The contactor chatters, pulling in and dropping out over and over",
+   "The contactor pulls in once and stays quiet until Start is let go"
+  ],
+  "answer": 2,
+  "explanation": "The NC contact is closed while the contactor is out, so Start energizes the coil. As soon as the armature moves in, that contact opens and drops the coil; the contact then closes again and the cycle repeats. It cannot seal, because there is no NO contact across Start. It is not blocked at first, since the contact starts closed, and it cannot stay quietly in, since pulling in opens its own circuit.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: self-interrupting coil circuit",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop"
+     },
+     {
+      "kind": "pb-no",
+      "label": "Start"
+     },
+     {
+      "kind": "nc",
+      "label": "M"
+     },
+     {
+      "kind": "coil",
+      "label": "M"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-008",
+  "question": "A pump must deliver $0.006\\text{ m}^3/\\text{s}$ of water against a total head of $25\\text{ m}$. The pump is $60\\%$ efficient. Water has a density of $1\\,000\\text{ kg/m}^3$, $g = 9.81\\text{ m/s}^2$ and $1\\text{ hp} = 746\\text{ W}$. What shaft power must the motor deliver to the pump?",
+  "options": [
+   "$1.97\\text{ hp}$",
+   "$2.45\\text{ hp}$",
+   "$1.18\\text{ hp}$",
+   "$3.29\\text{ hp}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $Q = 0.006$ m³/s; $H = 25$ m; pump $\\eta = 0.60$\nFormula: $P = \\rho g Q H / \\eta$\nSubstitution: $1000(9.81)(0.006)(25)/0.60 = 2452.5$ W; divide by 746\nAnswer: $3.29\\text{ hp}$\n$1.97\\text{ hp}$ leaves out the pump efficiency. $1.18\\text{ hp}$ multiplies by the efficiency instead of dividing. $2.45\\text{ hp}$ reads the kilowatt figure as if it were horsepower.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Power calculations: pump drive",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-009",
+  "question": "Conveyor M1 takes material away from conveyor M2, using the control circuit shown. Both conveyors are running when the M1 overload trips. What happens, including after the overload is reset?",
+  "options": [
+   "Both conveyors stop, then both restart by themselves when the overload is reset",
+   "Only M1 stops, while M2 keeps running through its own holding contact M2",
+   "M1 stops and M2 keeps running until the operator presses its own Stop 2 button",
+   "Both conveyors stop and stay stopped until Start 1 and then Start 2 are pressed"
+  ],
+  "answer": 3,
+  "explanation": "Tripping OL1 drops coil M1. Its holding contact opens, and so does the M1 contact in the second rung, which drops coil M2 and opens M2's holding contact. Resetting the overload only closes OL1; both seals are open, so M1 must be started first, then M2. M2 cannot keep running through its holding contact, because the open M1 contact is in series after it, and for the same reason it does not wait for Stop 2. Nothing restarts by itself with a three-wire start-stop circuit.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: sequence interlocking",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop 1"
+     },
+     {
+      "parallel": [
+       [
+        {
+         "kind": "pb-no",
+         "label": "Start 1"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "M1"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "overload",
+      "label": "OL1"
+     },
+     {
+      "kind": "coil",
+      "label": "M1"
+     }
+    ],
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop 2"
+     },
+     {
+      "parallel": [
+       [
+        {
+         "kind": "pb-no",
+         "label": "Start 2"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "M2"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "no",
+      "label": "M1"
+     },
+     {
+      "kind": "overload",
+      "label": "OL2"
+     },
+     {
+      "kind": "coil",
+      "label": "M2"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-010",
+  "question": "A contactor coil marked $230\\text{ V}$, $50\\text{ Hz}$ draws $0.120\\text{ A}$ when sealed on that supply. It is used on $230\\text{ V}$, $60\\text{ Hz}$. Its resistance is negligible next to its reactance and its inductance is unchanged. What current does it draw now?",
+  "options": [
+   "$0.0833\\text{ A}$",
+   "$0.100\\text{ A}$",
+   "$0.144\\text{ A}$",
+   "$0.120\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: same voltage; frequency rises from 50 to 60 Hz\nFormula: $X_L = 2\\pi fL$, so $I = V/X_L$ is inversely proportional to $f$\nSubstitution: $0.120 \\times 50/60$\nAnswer: $0.100\\text{ A}$\n$0.144\\text{ A}$ multiplies by 60/50, as if current rose with frequency. $0.120\\text{ A}$ assumes frequency has no effect on a coil. $0.0833\\text{ A}$ applies the frequency ratio twice.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "AC circuits: inductive reactance and frequency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-011",
+  "question": "Four identical shunt field coils of a DC motor are connected in series across 200 V DC for a voltage drop test. The readings are shown. What do they indicate?",
+  "options": [
+   "Coil F3 has a loose joint that adds resistance in series",
+   "Coil F3 has shorted turns, which lowers its resistance",
+   "Coils F1, F2 and F4 all have shorted turns of equal number",
+   "Coil F3 is open, so that only a small voltage reaches it"
+  ],
+  "answer": 1,
+  "explanation": "In a series string the same current flows, so each drop is proportional to resistance. A coil reading lower than its identical neighbours has less resistance: shorted turns. An open coil would show almost the whole 200 V across itself and nothing across the others. A loose joint adds resistance and would raise that coil's reading. Equal faults in three coils at once are far less likely than one fault in the odd coil.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Field coil testing: voltage drop method",
+  "category": "theory",
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "200 V"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "F1: 53 V"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "F2: 53 V"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      9,
+      3
+     ],
+     "label": "F3: 41 V"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      9,
+      3
+     ],
+     "to": [
+      9,
+      0
+     ],
+     "label": "F4: 53 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      9,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-012",
+  "question": "A star-delta starter drives a large blower that needs about eight seconds to reach speed in star. After a new timer was fitted, it changes to delta one second after Start. What is the result?",
+  "options": [
+   "The blower stays at low speed, since delta cannot be reached from a low speed",
+   "The supply is short-circuited, since both contactors must then close together",
+   "A heavy current surge at changeover, close to that of a direct-on-line start",
+   "The blower stalls, since torque in delta is one third of the torque in star"
+  ],
+  "answer": 2,
+  "explanation": "Star connection keeps the starting current low only while the motor gets up to speed. Changing over after one second puts full winding voltage on a motor that is still nearly at rest, so it draws close to direct-on-line current and may trip the protection. The delta connection has three times the torque of star, so the blower neither stalls nor stays slow. A short setting does not by itself close both contactors together; their interlock still works.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: star-delta starting",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-013",
+  "question": "In the circuit shown, a diode meant to clamp the relay coil's voltage spike has been installed the wrong way round. What happens when the switch is closed?",
+  "options": [
+   "The diode shorts the supply, so the fuse blows or the diode burns out",
+   "The relay works normally, but the spike at switch-off is left unclamped",
+   "The relay gets no current, since the diode blocks the path from supply",
+   "The relay pulls in slowly, since the diode takes a share of its current"
+  ],
+  "answer": 0,
+  "explanation": "With the anode on the positive side of the coil, the diode is forward biased as soon as the switch closes. It is then nearly a short circuit across the supply. It does not merely fail to clamp, because it conducts during normal operation. It does not share current gently with the coil, since its forward resistance is far lower than the coil's. A parallel diode cannot block the coil's path; only a series one could.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Diodes: flyback (freewheeling) diode polarity",
+  "category": "theory",
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      4
+     ],
+     "label": "24 V"
+    },
+    {
+     "kind": "fuse",
+     "from": [
+      0,
+      4
+     ],
+     "to": [
+      2,
+      4
+     ],
+     "label": "F"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      2,
+      4
+     ],
+     "to": [
+      5,
+      4
+     ],
+     "label": "S"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      5,
+      4
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "Relay coil"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      4
+     ],
+     "to": [
+      8,
+      4
+     ]
+    },
+    {
+     "kind": "diode",
+     "from": [
+      8,
+      4
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "D"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      8,
+      0
+     ],
+     "to": [
+      5,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-014",
+  "question": "Three $1\\,000\\text{ W}$, $230\\text{ V}$ halogen floodlights are switched together by one switch. A cold filament has only one twelfth of its hot resistance. What current does the switch carry at the instant of closing?",
+  "options": [
+   "$157\\text{ A}$",
+   "$52.2\\text{ A}$",
+   "$1.09\\text{ A}$",
+   "$13.0\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: three 1 000 W lamps in parallel; $R_{cold} = R_{hot}/12$\nFormula: $I_{hot} = P/V$; $I_{cold} = 12 I_{hot}$\nSubstitution: $3000/230 = 13.04$ A; $13.04 \\times 12$\nAnswer: $157\\text{ A}$\n$13.0\\text{ A}$ is the normal running current with hot filaments. $52.2\\text{ A}$ is the inrush of only one lamp. $1.09\\text{ A}$ divides the running current by 12, as if cold resistance were higher.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Resistance and temperature: lamp inrush",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-015",
+  "question": "A lamp will not light although its switch is on. Using the neutral bar in the panel as reference, a voltmeter reads 230 V at each of points A, B, C and D of the circuit shown. Where is the open?",
+  "options": [
+   "In the fuse, between point A and point B of the circuit",
+   "Inside the switch, between point B and point C",
+   "In the return wire between point D and the panel neutral",
+   "In the lamp filament, between point C and point D"
+  ],
+  "answer": 2,
+  "explanation": "Full line voltage appears at every point up to D, so the path from the source to D is continuous and no current is flowing to drop any voltage. D should read about zero, so the break is between D and the neutral bar. An open filament would leave D at zero. An open switch would make C read zero, and a blown fuse would make B read zero.",
+  "difficulty": "hard",
+  "topic": "Test equipment",
+  "reference": "Troubleshooting with a voltmeter",
+  "category": "theory",
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "fuse",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "F"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "S"
+    },
+    {
+     "kind": "lamp",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "Lamp"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "text": "A"
+    },
+    {
+     "at": [
+      3,
+      3
+     ],
+     "text": "B"
+    },
+    {
+     "at": [
+      6,
+      3
+     ],
+     "text": "C"
+    },
+    {
+     "at": [
+      6,
+      0
+     ],
+     "text": "D"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-016",
+  "question": "Two 12 V batteries of unequal charge are paralleled to feed a load, as shown. Their open-circuit voltages and internal resistances are marked. What charging current flows into the weaker, 12.0 V battery?",
+  "options": [
+   "$3.04\\text{ A}$",
+   "$2.96\\text{ A}$",
+   "$6.00\\text{ A}$",
+   "$6.07\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: 12.6 V and 12.0 V batteries, each 0.05 Ω inside; load 2 Ω\nFormula: the common terminal voltage is $V = (E_1/r + E_2/r)/(1/r + 1/r + 1/R)$\nSubstitution: $V = (252 + 240)/40.5 = 12.15$ V, which is above 12.0 V, so $I = (12.15 - 12.0)/0.05$\nAnswer: $2.96\\text{ A}$\n$3.04\\text{ A}$ assumes the two batteries share the 6.07 A load equally. $6.00\\text{ A}$ is the circulating current with the load removed, $0.6/0.1$. $6.07\\text{ A}$ is the load current itself.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: paralleled batteries",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "battery",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      2
+     ],
+     "label": "12.6 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      2
+     ],
+     "to": [
+      0,
+      5
+     ],
+     "label": "0.05 Ω"
+    },
+    {
+     "kind": "battery",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      2
+     ],
+     "label": "12.0 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      2
+     ],
+     "to": [
+      3,
+      5
+     ],
+     "label": "0.05 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      5
+     ],
+     "to": [
+      3,
+      5
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "2 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-017",
+  "question": "A control transformer rated 230 V primary, 24 V secondary is connected by mistake between two lines of a 400 V system, with only a small load on its secondary. What should be expected?",
+  "options": [
+   "The core saturates and the primary overheats from a large magnetizing current",
+   "The secondary gives about 42 V and the unit stays cool because its load is light",
+   "The primary current falls, since a higher voltage needs less current for one load",
+   "The secondary stays at 24 V and only the primary insulation is under more stress"
+  ],
+  "answer": 0,
+  "explanation": "A transformer's flux rises with applied voltage per turn. At about 1.7 times rated voltage the iron is driven far into saturation, so the primary takes a very large magnetizing current whatever the load, and it overheats. A light load does not protect it, because the heating does not come from the load current. The secondary cannot stay at 24 V, since its voltage follows the applied voltage. The rule that higher voltage means less current applies to equipment designed for that voltage.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Transformers: rated voltage and saturation",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-018",
+  "question": "A hot plate has two identical coils. On HIGH they are connected in parallel on $230\\text{ V}$ and the line current is $8.70\\text{ A}$. On LOW the switch connects the same two coils in series. Taking the coil resistance as unchanged, what is the line current on LOW?",
+  "options": [
+   "$1.09\\text{ A}$",
+   "$4.35\\text{ A}$",
+   "$17.4\\text{ A}$",
+   "$2.18\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: two equal coils; $I_{high} = 8.70$ A at $230$ V\nFormula: each coil carries half of the HIGH current; in series the resistance is $2R$\nSubstitution: $R = 230/4.35 = 52.9\\,\\Omega$; $I_{low} = 230/(2 \\times 52.9)$\nAnswer: $2.18\\text{ A}$\n$4.35\\text{ A}$ is what one coil takes alone on the full voltage. $1.09\\text{ A}$ quarters the current of one coil instead of the total HIGH current. $17.4\\text{ A}$ doubles the HIGH current, treating a series connection as if it added current.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: series and parallel loads",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-019",
+  "question": "An imported motor is rated $50\\text{ Hz}$, $1\\,380\\text{ rpm}$. It is run on a $60\\text{ Hz}$ supply at a suitably higher voltage, so its percent slip stays about the same. About what full-load speed will it have?",
+  "options": [
+   "$1{,}150\\text{ rpm}$",
+   "$1{,}656\\text{ rpm}$",
+   "$1{,}800\\text{ rpm}$",
+   "$1{,}380\\text{ rpm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: 1 380 rpm at 50 Hz means 4 poles, synchronous speed 1 500 rpm\nFormula: $N_s = 120f/P$; slip $= (N_s - N)/N_s$\nSubstitution: slip $= 120/1500 = 8\\%$; at 60 Hz $N_s = 1800$; $N = 1800(1 - 0.08)$\nAnswer: $1{,}656\\text{ rpm}$\n$1{,}800\\text{ rpm}$ is the synchronous speed, which an induction motor does not reach. $1{,}380\\text{ rpm}$ assumes speed does not depend on frequency. $1{,}150\\text{ rpm}$ scales the speed by 50/60 instead of 60/50.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Induction motors: speed and frequency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-020",
+  "question": "A motor frame faults to the live conductor. The resistances of the fault loop are shown. The 30 A breaker's instantaneous trip needs at least 300 A. By how much must the resistance of the equipment grounding conductor be reduced so that the fault current just reaches 300 A?",
+  "options": [
+   "$0.317\\,\\Omega$",
+   "$0.767\\,\\Omega$",
+   "$0.233\\,\\Omega$",
+   "$0.133\\,\\Omega$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $230$ V; loop $0.10 + 0.35 + 0.55 = 1.00\\,\\Omega$; needed $300$ A\nFormula: $R_{loop,max} = V/I$\nSubstitution: $230/300 = 0.767\\,\\Omega$; reduction $= 1.00 - 0.767$\nAnswer: $0.233\\,\\Omega$\n$0.133\\,\\Omega$ leaves the source resistance out of the loop. $0.317\\,\\Omega$ is the new resistance of the grounding conductor, not the reduction. $0.767\\,\\Omega$ is the largest resistance allowed for the whole loop.",
+  "difficulty": "hard",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Circuit calculations: ground-fault loop",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "Source 0.10 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ],
+     "label": "Live 0.35 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      7,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "label": "Ground 0.55 Ω"
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      7,
+      1.5
+     ],
+     "text": "Fault at frame"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-b01-021",
+  "question": "A coil in a 230 V machine has 60 turns of 1.00 mm² copper. It is to be rewound for 400 V at the same speed, frequency and flux, using the same slot space and copper fill. About what conductor area should the new coil use?",
+  "options": [
+   "$1.00\\text{ mm}^2$",
+   "$0.331\\text{ mm}^2$",
+   "$1.74\\text{ mm}^2$",
+   "$0.575\\text{ mm}^2$"
+  ],
+  "answer": 3,
+  "explanation": "Given: 60 turns, 1.00 mm², 230 V to 400 V\nFormula: turns vary directly with voltage; in the same slot space, area varies inversely with turns\nSubstitution: $N = 60(400/230) = 104$; $A = 1.00(230/400)$\nAnswer: $0.575\\text{ mm}^2$\n$1.74\\text{ mm}^2$ raises the area with the voltage, which would not fit the slot. $1.00\\text{ mm}^2$ keeps the old wire although about 104 turns must fit. $0.331\\text{ mm}^2$ applies the voltage ratio twice.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Motor rewinding: turns and wire size for a new voltage",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-022",
+  "question": "A standby generating set reads $242\\text{ V}$ with no load and $220\\text{ V}$ when carrying its rated load, with speed and excitation settings untouched. What is its voltage regulation?",
+  "options": [
+   "$10.0\\%$",
+   "$110\\%$",
+   "$9.09\\%$",
+   "$90.9\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_{NL} = 242$ V; $V_{FL} = 220$ V\nFormula: regulation $= (V_{NL} - V_{FL})/V_{FL}$\nSubstitution: $22/220$\nAnswer: $10.0\\%$\n$9.09\\%$ divides the change by the no-load voltage. $90.9\\%$ is the full-load voltage as a share of no-load voltage. $110\\%$ is the no-load voltage as a share of full-load voltage.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Alternators: voltage regulation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-023",
+  "question": "A clamp meter that measures AC only is closed around one DC output lead of a battery charger that is clearly delivering current. It reads zero. What should the electrician use?",
+  "options": [
+   "The same meter with the lead looped through the jaws five times",
+   "A meter with a higher AC range, to catch a larger current",
+   "A clamp meter with a Hall-effect sensor set to measure DC",
+   "The same meter clamped around both DC output leads at once"
+  ],
+  "answer": 2,
+  "explanation": "An ordinary AC clamp works like a current transformer, which needs a changing magnetic field, so a steady current induces nothing. A Hall-effect clamp senses the steady field itself. Clamping both leads cancels the field. Looping the lead or changing the AC range still gives the transformer no changing flux to work with.",
+  "difficulty": "easy",
+  "topic": "Test equipment",
+  "reference": "Clamp meters: AC and DC types",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-024",
+  "question": "A receptacle is protected by a 5 mA ground-fault circuit interrupter. A worker standing on a dry insulating mat touches the live wire with one hand and the neutral with the other. What will the device do?",
+  "options": [
+   "It trips at once, since any current through a person is a fault",
+   "It trips once the body current passes the breaker's ampere rating",
+   "It may not trip, since the same current goes out and returns",
+   "It cuts the live side only, so the worker is freed from the circuit"
+  ],
+  "answer": 2,
+  "explanation": "A ground-fault device compares the current in the live and neutral wires and trips on a difference. A person between those two wires, insulated from ground, looks like any other load: the currents match. It does not sense current in a body as such, has no link to the breaker rating, and does not open one side just because a person is touching it.",
+  "difficulty": "medium",
+  "topic": "Electrical safety",
+  "reference": "Electric shock: limits of ground-fault protection",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-025",
+  "question": "A company brings in a foreign electrical specialist, not registered in the Philippines, to work on a special project. Under RA 7920, on what terms may the specialist work?",
+  "options": [
+   "No permit at all, as long as a Filipino PEE signs the plans for the project",
+   "A special permit for six months, renewable for six, with a Filipino understudy",
+   "A temporary license for one year, after passing only the technical subjects",
+   "A special permit for two years, renewable yearly, with a PEE sealing the work"
+  ],
+  "answer": 1,
+  "explanation": "Sec. 14 exempts foreign experts on special projects from examination if they hold a special permit, good for six months and renewable for six, and have a registered Filipino understudy. The law gives no two-year permit. A PEE's signature on plans does not let an unregistered foreigner practise. There is no partial examination for a temporary license.",
+  "difficulty": "medium",
+  "topic": "Electrical engineering law",
+  "reference": "RA 7920, Sec. 14 (exemptions)",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-026",
+  "question": "A motor and pump coupling is checked with a dial indicator fixed to one half and riding on the rim of the other. Turning the shafts one full turn, the needle moves a total of 0.50 mm. How far apart are the two shaft centre lines?",
+  "options": [
+   "$0.500\\text{ mm}$",
+   "$1.00\\text{ mm}$",
+   "$0.250\\text{ mm}$",
+   "$0.125\\text{ mm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: total indicator reading 0.50 mm over one turn\nFormula: parallel offset $= TIR/2$, because the indicator sees the offset once on each side\nSubstitution: $0.50/2$\nAnswer: $0.250\\text{ mm}$\n$0.500\\text{ mm}$ takes the total reading as the offset. $1.00\\text{ mm}$ doubles the reading instead of halving it. $0.125\\text{ mm}$ halves it twice.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Shaft alignment: rim indicator reading",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-027",
+  "question": "A farm owner has a worker without any license look after the farm's own 230 V, 30 kVA generating set. Under RA 7920, must the worker be registered to do this?",
+  "options": [
+   "Yes, any person who runs a generator must be an RME",
+   "Yes, unless an REE signs the set's log every day",
+   "No, but only for the first six months of operation",
+   "No, tending a private set of that size is exempt"
+  ],
+  "answer": 3,
+  "explanation": "Sec. 14 exempts persons in charge of the operation and tending of a private generating set of not more than 250 V and 50 kVA. The owner must still have the set inspected at least once a year. The law asks for no daily signature, and the exemption has no six-month limit.",
+  "difficulty": "easy",
+  "topic": "Electrical engineering law",
+  "reference": "RA 7920, Sec. 14 (private generating sets)",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-028",
+  "question": "A three-storey workshop has a fire alarm with one small bell beside the ground floor door. Workers on the third floor cannot hear it over the machines. Judged by the DOLE safety standard, what is needed?",
+  "options": [
+   "Nothing more, since the building already has a working bell",
+   "A guard on each floor who passes the warning by shouting",
+   "A louder bell at the ground floor door, aimed to the street",
+   "Signals that everyone inside the building can clearly hear"
+  ],
+  "answer": 3,
+  "explanation": "For buildings of two or more storeys, the standard calls for a fire alarm system with distinctive signals clearly audible to everyone inside. A bell that the top floor cannot hear fails that test, however well it works downstairs. Shouting guards are not an alarm system, and sounding toward the street warns the wrong people.",
+  "difficulty": "hard",
+  "topic": "Occupational safety and health",
+  "reference": "PEC-206 (OSHS Rule 1948.01)",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-029",
+  "question": "A three-wire PNP proximity sensor has its brown lead on +24 V and its blue lead on 0 V. Its black lead is the output. How should a small relay coil be connected so that it picks up when the sensor detects?",
+  "options": [
+   "Between the black lead and +24 V, as the output switches 0 V to it",
+   "In series with the blue lead, between the sensor and the 0 V rail",
+   "Between the brown and blue leads, across the sensor's supply wires",
+   "Between the black lead and 0 V, as the output switches +24 V to it"
+  ],
+  "answer": 3,
+  "explanation": "A PNP output sources current: on detection it connects the output lead to the positive supply, so the load goes from output to 0 V. Connecting the load to +24 V suits an NPN (sinking) output. A coil across brown and blue is powered all the time, whatever the sensor sees. A coil in series with the supply lead starves the sensor and does not follow its output.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Sensors: three-wire PNP outputs",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-030",
+  "question": "A straight run of rigid conduit 47 m long is made from 3 m lengths joined end to end with couplings. The last length is cut to fit. How many couplings join the pieces together?",
+  "options": [
+   "15",
+   "16",
+   "14",
+   "17"
+  ],
+  "answer": 0,
+  "explanation": "Given: 47 m run; 3 m lengths\nFormula: pieces $= 47/3$ rounded up; joints between pieces $=$ pieces $- 1$\nSubstitution: $47/3 = 15.7$, so 16 pieces and $16 - 1$ joints\nAnswer: 15\n16 counts one coupling for every piece. 14 rounds the pieces down to 15 before taking one off. 17 adds a coupling at each of the two ends.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Conduit work: material take-off",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-031",
+  "question": "An oscilloscope is set to 2 ms per division. One full cycle of a generator's test signal covers 8 divisions across the screen. What is the frequency of the signal?",
+  "options": [
+   "$125\\text{ Hz}$",
+   "$500\\text{ Hz}$",
+   "$62.5\\text{ Hz}$",
+   "$31.3\\text{ Hz}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: 2 ms/div; one cycle spans 8 divisions\nFormula: $T =$ divisions $\\times$ time per division; $f = 1/T$\nSubstitution: $T = 8 \\times 2 = 16$ ms; $f = 1/0.016$\nAnswer: $62.5\\text{ Hz}$\n$125\\text{ Hz}$ takes the 8 divisions as half a cycle. $500\\text{ Hz}$ uses the time of one division as the period. $31.3\\text{ Hz}$ takes the 8 divisions as two cycles' worth of period, doubling it.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Oscilloscopes: period and frequency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-032",
+  "question": "Before working on a circuit, an electrician tests it with a voltage tester and gets no reading. Which further step shows that the reading can be trusted?",
+  "options": [
+   "Test a second time on the same dead circuit with the same leads",
+   "Check that the tester's case carries a high voltage rating",
+   "Switch the tester to a higher range and read the circuit again",
+   "Try the tester on a known live source before and after the test"
+  ],
+  "answer": 3,
+  "explanation": "A tester with a flat battery or broken lead also shows nothing. Proving it on a known live source before and after shows it worked at the time of the test. Repeating on the same circuit would repeat the same failure, a voltage rating on the case says nothing about its present condition, and a higher range does not reveal a broken lead.",
+  "difficulty": "easy",
+  "topic": "Electrical safety",
+  "reference": "Safe work: proving the voltage tester",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-033",
+  "question": "A motor in a rice mill draws normal, balanced current at rated voltage, yet its frame runs much hotter than before. Its fins and fan cover are caked with husk dust. What is the first remedy?",
+  "options": [
+   "Rewind the stator with a larger size of copper conductor",
+   "Raise the overload setting so that the motor can run on",
+   "Clear the dust from the fan, fan cover and cooling fins",
+   "Fit a larger capacitor bank to lower the line current"
+  ],
+  "answer": 2,
+  "explanation": "With normal load current, the losses are about as usual, so the higher temperature points to heat not being carried away, and the caked dust blocks the airflow. Raising the overload setting does nothing for cooling and removes protection. Rewinding is costly and leaves the blocked airflow in place. A capacitor does not change the current inside the motor windings.",
+  "difficulty": "easy",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Motor maintenance: cooling and ventilation",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-034",
+  "question": "A coil of building wire has 42 turns with an average diameter of 0.40 m. Without unrolling it, about how much wire is in the coil?",
+  "options": [
+   "$52.8\\text{ m}$",
+   "$16.8\\text{ m}$",
+   "$26.4\\text{ m}$",
+   "$106\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: 42 turns; mean diameter 0.40 m\nFormula: length $= N\\pi D$\nSubstitution: $42 \\times 3.1416 \\times 0.40$\nAnswer: $52.8\\text{ m}$\n$16.8\\text{ m}$ leaves out $\\pi$. $26.4\\text{ m}$ puts the radius in place of the diameter. $106\\text{ m}$ uses $2\\pi D$, as if 0.40 m were the radius.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Wiring materials: estimating wire on a coil",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-035",
+  "question": "A grid-tied rooftop solar system has its AC breaker and utility supply switched off. It is mid-morning and sunny. How should the DC cables from the panels be treated?",
+  "options": [
+   "As dead, since the inverter stops when the grid is removed",
+   "As dead, since the panels need grid power to make voltage",
+   "As live, since the panels still produce voltage in sunlight",
+   "As safe, since DC voltage cannot drive current through skin"
+  ],
+  "answer": 2,
+  "explanation": "Panels make voltage whenever light falls on them, whether or not the inverter or grid is on. Turning off the AC side stops export, not the source on the roof. DC can certainly injure, and a string of panels adds to a high voltage.",
+  "difficulty": "medium",
+  "topic": "Electrical safety",
+  "reference": "Solar PV: DC side stays energized",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-036",
+  "question": "A firm has an OSH committee, but its electrician notices that nobody has been assigned to oversee the safety program day to day. What does RA 11058 require?",
+  "options": [
+   "A safety officer is required only after a disabling injury occurs",
+   "The workers are to elect one and share the cost among themselves",
+   "The committee chairperson covers the role, so none is required",
+   "The employer is to designate a safety officer for the workplace"
+  ],
+  "answer": 3,
+  "explanation": "Sec. 14 requires covered workplaces to have a safety officer, in addition to the committee of Sec. 13. The committee plans and reviews but does not replace the officer. The duty does not wait for an injury, and the cost of the safety program falls on the employer, not the workers.",
+  "difficulty": "medium",
+  "topic": "Occupational safety and health",
+  "reference": "RA 11058, Sec. 14 (safety officer)",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-037",
+  "question": "A contactor coil has burned out twice. A meter shows that its control voltage sags from 230 V to about 165 V whenever it is energized while large motors are running. Why does the low voltage burn the coil?",
+  "options": [
+   "The coil draws less current, and the weaker current heats its copper unevenly",
+   "The armature fails to seal, so the coil keeps drawing its high pull-in current",
+   "The shading ring stops working and sends its full share of current to the coil",
+   "The main contacts drop out, so the motor current returns through the coil wire"
+  ],
+  "answer": 1,
+  "explanation": "An AC coil draws several times its holding current while the magnet is open, because its reactance is low until the armature closes. If weak voltage cannot pull the armature fully home, that high current continues and the coil overheats. Less current cannot by itself burn copper. Main contacts are not connected to the coil circuit in a way that could pass motor current into it. The shading ring is a separate closed turn that only steadies the pull.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Magnetic contactors: coil voltage",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-038",
+  "question": "A newly hired electrician is told to work beside equipment whose hazards nobody has explained, and the foreman says to just follow the others. Which right under RA 11058 is being denied?",
+  "options": [
+   "The right to know about the hazards of the job",
+   "The right to free protective gear for the task",
+   "The right to be paid extra for dangerous work",
+   "The right to report accidents to the government"
+  ],
+  "answer": 0,
+  "explanation": "Sec. 5 gives workers the right to know the hazards they face, which includes instruction before they are exposed. Reporting and free protective equipment are also rights, but neither is what is missing when hazards go unexplained. The law does not create a hazard premium as a safety right.",
+  "difficulty": "easy",
+  "topic": "Occupational safety and health",
+  "reference": "RA 11058, Sec. 5 (right to know)",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-039",
+  "question": "A run wired with $30\\text{ mm}^2$ copper is to be replaced by aluminium with the same resistance per metre. Resistivity is $0.0172\\,\\Omega\\cdot\\text{mm}^2/\\text{m}$ for copper and $0.0282\\,\\Omega\\cdot\\text{mm}^2/\\text{m}$ for aluminium. What aluminium cross-section is needed, before rounding to a standard size?",
+  "options": [
+   "$38.4\\text{ mm}^2$",
+   "$80.6\\text{ mm}^2$",
+   "$18.3\\text{ mm}^2$",
+   "$49.2\\text{ mm}^2$"
+  ],
+  "answer": 3,
+  "explanation": "Given: copper 30 mm²; $\\rho_{Cu} = 0.0172$, $\\rho_{Al} = 0.0282$\nFormula: equal $R = \\rho l/A$ means $A_{Al} = A_{Cu}\\,\\rho_{Al}/\\rho_{Cu}$\nSubstitution: $30 \\times 0.0282/0.0172$\nAnswer: $49.2\\text{ mm}^2$\n$18.3\\text{ mm}^2$ inverts the resistivity ratio. $38.4\\text{ mm}^2$ takes the square root of the ratio, as if the size were a diameter. $80.6\\text{ mm}^2$ applies the ratio twice.",
+  "difficulty": "medium",
+  "topic": "Ohm's law and circuit calculations",
+  "reference": "Resistivity: conductor materials",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-040",
+  "question": "A capacitor is to be connected directly across a $230\\text{ V}$ rms supply that may run $10\\%$ high. What peak voltage must its insulation be able to withstand?",
+  "options": [
+   "$358\\text{ V}$",
+   "$325\\text{ V}$",
+   "$228\\text{ V}$",
+   "$253\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: 230 V rms, up to 10% high\nFormula: $V_{peak} = \\sqrt{2}\\,V_{rms}$\nSubstitution: $\\sqrt{2} \\times 1.10 \\times 230$\nAnswer: $358\\text{ V}$\n$253\\text{ V}$ is the raised rms value, not the peak. $325\\text{ V}$ is the peak at exactly 230 V and ignores the rise. $228\\text{ V}$ takes the rectified average of the raised voltage.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "AC voltage values and capacitor ratings",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-041",
+  "question": "A customer's electrician asks a utility to open and ground its line at the connection point so that work can be done. Under the Distribution Code, how are the points of isolation and grounding settled?",
+  "options": [
+   "The requester decides them alone and informs the utility later",
+   "The crew doing the work chooses them after arriving on site",
+   "The requester proposes them and both coordinators agree on them",
+   "The regulator assigns them when the service is first connected"
+  ],
+  "answer": 2,
+  "explanation": "The requesting safety coordinator states the proposed points of isolation and grounding, and the two coordinators agree on them. One side deciding alone, or a crew choosing on arrival, loses the check by the party that controls the other side. The regulator does not fix the points for each job.",
+  "difficulty": "medium",
+  "topic": "Electrical safety",
+  "reference": "PEC-218 (Philippine Distribution Code 7.8.4)",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-042",
+  "question": "A small closed switch room has just been flooded with carbon dioxide to put out a panel fire. The flames are out. What is the right next move?",
+  "options": [
+   "Go in at once, since carbon dioxide is harmless to breathe",
+   "Keep out and air the room well before anyone goes back in",
+   "Go in holding a wet cloth over the nose to filter the gas",
+   "Close the door and go back in as soon as the frost is gone"
+  ],
+  "answer": 1,
+  "explanation": "Carbon dioxide puts out fire partly by displacing air, so a closed room can be left without enough oxygen. People stay out until it is ventilated and the fire is confirmed out. A wet cloth adds no oxygen, and keeping the door closed holds the gas in.",
+  "difficulty": "medium",
+  "topic": "Occupational safety and health",
+  "reference": "Fire extinguishing: carbon dioxide in closed rooms",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-043",
+  "question": "A contactor designed only for AC motor duty is used to switch a DC motor of the same voltage and current. Why are its contacts likely to fail early?",
+  "options": [
+   "A DC motor draws no back emf, so the contacts always break full current",
+   "A DC arc has no current zero to help put it out, so it burns longer",
+   "A DC current crowds to the contact surface and overheats that layer",
+   "A DC supply makes the contacts bounce apart many times each second"
+  ],
+  "answer": 1,
+  "explanation": "Alternating current passes through zero twice each cycle, which helps extinguish the arc as the contacts part. Direct current does not, so the arc lasts longer and burns the contacts unless the device is rated for DC with suitable arc control. Surface crowding is an AC effect. Contacts do not chatter because the load supply is DC, since the coil circuit sets the pull. A DC motor does develop back emf while running.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Contactors: AC and DC utilization",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-044",
+  "question": "A labor inspector arrives at a plant during the night shift and asks to check the electrical safety records and look around the work area. What does RA 11058 provide?",
+  "options": [
+   "The inspector may enter at any time that work is being done",
+   "The inspector may enter only during the regular day shift",
+   "The inspector may enter only after giving a week's notice",
+   "The inspector may enter only with a court's search warrant"
+  ],
+  "answer": 0,
+  "explanation": "Sec. 22 gives the Secretary of Labor and Employment and authorized representatives visitorial power: they may enter workplaces at any time of the day or night where work is being done, to examine records and investigate. The Act does not limit this to day hours, to notice given ahead, or to a warrant.",
+  "difficulty": "easy",
+  "topic": "Occupational safety and health",
+  "reference": "RA 11058, Sec. 22 (visitorial power)",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-045",
+  "question": "A metal halide floodlight goes out after a brief dip in supply and relights only several minutes later, though the power returned almost at once. What explains it?",
+  "options": [
+   "The lamp holder expands and opens until it cools down",
+   "The photocell needs minutes to sense that power is back",
+   "The hot arc tube must cool before the arc can strike again",
+   "The ballast has a timer that saves energy after every dip"
+  ],
+  "answer": 2,
+  "explanation": "In a high-intensity discharge lamp the arc tube is at high pressure when hot, and the ignition voltage cannot restart the arc until the pressure falls with cooling. An ordinary ballast has no energy-saving timer, a photocell responds to light within seconds, and a lamp holder opening with heat would be a fault that cuts the lamp while hot, not after a dip.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Lighting: HID restrike",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-046",
+  "question": "A bar-to-bar test is made around a DC armature commutator with a low DC current. All adjacent pairs read about the same except one pair, which reads far higher. What does this point to?",
+  "options": [
+   "A shorted coil connected between those two bars",
+   "An open or poorly joined coil connected between those two bars",
+   "A grounded coil touching the armature core at one slot",
+   "A worn brush that no longer covers those two bars"
+  ],
+  "answer": 1,
+  "explanation": "With current fed through the winding, the voltage between neighbouring bars follows the resistance between them. A much higher reading means a high resistance there: a broken wire or bad riser joint. A shorted coil reads lower than the rest, a ground is found by testing bar to shaft, and brushes are not part of a bar-to-bar measurement.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Armature testing: bar-to-bar test",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-047",
+  "question": "A factory has a 400 kVA, 400 V installation in operation on three 8-hour shifts, and it relies on Registered Master Electricians. What does the minimum personnel rule of RA 7920 require?",
+  "options": [
+   "One RME complement for each of the three shifts",
+   "One RME on the day shift and a PEE on retainer",
+   "One RME for the whole plant, on call at night",
+   "One RME who certifies the plant once every year"
+  ],
+  "answer": 0,
+  "explanation": "Within 500 kVA and 600 V a Registered Master Electrician is enough, but Sec. 33 asks for one complement per shift, so each shift needs its own. A single person on call, or one day-shift RME with an engineer on retainer, leaves shifts without the required personnel. A yearly certification applies to small or automatic installations exempt from resident personnel, not to this plant.",
+  "difficulty": "medium",
+  "topic": "Electrical engineering law",
+  "reference": "RA 7920, Sec. 33 (minimum personnel)",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-048",
+  "question": "A $200\\,\\Omega$ rheostat is rated $50\\text{ W}$ with its whole winding in use. It is then set so that only $50\\,\\Omega$ is in the circuit. About what power can that part safely take?",
+  "options": [
+   "$25.0\\text{ W}$",
+   "$12.5\\text{ W}$",
+   "$3.13\\text{ W}$",
+   "$50.0\\text{ W}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: 200 Ω, 50 W for the full winding; 50 Ω in use\nFormula: the limit is the current the wire can carry, $I = \\sqrt{P/R}$, and then $P' = I^2 R'$\nSubstitution: $I = \\sqrt{50/200} = 0.5$ A; $P' = 0.5^2 \\times 50$\nAnswer: $12.5\\text{ W}$\n$50.0\\text{ W}$ assumes the rating applies to any part of the winding. $3.13\\text{ W}$ squares the fraction in use. $25.0\\text{ W}$ takes the square root of the fraction.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Resistors: rheostat power rating",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-b01-049",
+  "question": "A meter marked CAT II 1000 V is offered for readings inside a building's main distribution panel, where CAT III is called for. Why is the higher voltage figure not enough?",
+  "options": [
+   "The category reflects the highest frequency the meter can read without error",
+   "The category reflects the number of readings allowed before the next calibration",
+   "The category reflects the accuracy the meter keeps at loads of higher current",
+   "The category reflects the surge energy the meter can withstand at that point"
+  ],
+  "answer": 3,
+  "explanation": "The measurement category shows where in an installation the meter can be used safely: nearer the service, transient surges have more energy behind them, so a CAT III instrument is built and tested to survive stronger ones. The voltage figure alone does not show that. Accuracy, frequency response and calibration interval are stated separately and have nothing to do with the category.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test instruments: measurement categories",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-b01-050",
+  "question": "A crew has locked off a disconnect labelled for Pump 2 and tested for voltage at the point of work. Which step best shows that they locked the correct source?",
+  "options": [
+   "Try to start Pump 2 from its controls, then return them to off",
+   "Compare the disconnect label with the panel schedule again",
+   "Ask the operator whether that disconnect has been used before",
+   "Check that the padlock cannot be pulled off the handle"
+  ],
+  "answer": 0,
+  "explanation": "Labels and schedules can be wrong. Trying the normal start after locking shows whether the machine can still be energized; the controls are then put back to off so it cannot start later. Rereading the paperwork only repeats the same possible error, memory is not a test, and a sound padlock can be on the wrong switch.",
+  "difficulty": "hard",
+  "topic": "Electrical safety",
+  "reference": "Lockout: try-start verification",
+  "category": "theory"
+ }
+]
