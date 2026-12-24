@@ -291,7 +291,7 @@
       "Void ratio $e$ is always smaller than porosity $n$ because solid volume exceeds total volume"
     ],
     "answer": 2,
-    "explanation": "By definition, $n = V_v / V < 1$ because $V_v < V$, while $e = V_v / V_s$ can exceed $1$ whenever $V_v > V_s$ (common in soft or organic clays).\nThe second option swaps the denominators of $e$ and $n$; the third is false because $n = e/(1+e) < e$ regardless of saturation; the fourth is false because $V_s < V$, so $e > n$ whenever $V_v > 0$.",
+    "explanation": "By definition, $n = V_v / V < 1$ because $V_v < V$, while $e = V_v / V_s$ can exceed $1$ whenever $V_v > V_s$ (common in soft or organic clays).\nDividing by total volume gives $n$, and dividing by solid volume gives $e$, not the reverse. The two are never equal, even at full saturation, because $n = e/(1+e) < e$. Since $V_s < V$, $e$ is always the larger one.",
     "difficulty": "easy",
     "topic": "Soil properties and phase relations",
     "reference": "Soil mechanics: void ratio and porosity",
@@ -2717,7 +2717,7 @@
       "$\\text{OCR} = e_0 / e_{\\min}$; it means the clay has reached its shrinkage limit in situ"
     ],
     "answer": 0,
-    "explanation": "By definition, $\\text{OCR} = \\sigma'_c / \\sigma'_0$, where $\\sigma'_c$ is the maximum past effective stress (preconsolidation pressure) and $\\sigma'_0$ is the current effective overburden stress. When $\\text{OCR} > 1$, prior overburden (such as eroded soil or melted ice) has been removed.\nThe second option inverts the ratio; the third and fourth confuse OCR with compression-index or void-ratio ratios.",
+    "explanation": "By definition, $\\text{OCR} = \\sigma'_c / \\sigma'_0$, where $\\sigma'_c$ is the maximum past effective stress (preconsolidation pressure) and $\\sigma'_0$ is the current effective overburden stress. When $\\text{OCR} > 1$, prior overburden (such as eroded soil or melted ice) has been removed.\n$\\sigma'_0 / \\sigma'_c$ is the ratio upside down. $C_c / C_s$ compares the slopes of the consolidation curve and $e_0 / e_{\\min}$ compares void ratios; neither one describes past stress.",
     "difficulty": "easy",
     "topic": "Compaction, consolidation and settlement",
     "reference": "Overconsolidation ratio (OCR)",

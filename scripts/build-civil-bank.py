@@ -28,7 +28,7 @@ FIELDS = {
 
 # A writer's scratch notes left in the text, and explanations that name an option by its letter.
 NOTES = re.compile(r"\b(wait|hmm|oops|let me|let's|actually,|recalculat\w*|TODO|I should)\b", re.I)
-LETTERS = re.compile(r'\b[Oo]ptions? [A-D]\b|\([A-D]\) (?:is|uses|omits)')
+LETTERS = re.compile(r'\b[Oo]ptions? [A-D]\b|\([A-D]\) (?:is|uses|omits)|\b(?:[Ff]irst|[Ss]econd|[Tt]hird|[Ff]ourth|[Ll]ast) (?:options?|choices?|statements?)\b')
 
 
 def shuffled(q):
@@ -69,7 +69,7 @@ def check(stem):
             if NOTES.search(text):
                 errors.append(f'{i.get("id")}: looks like a scratch note: "{NOTES.search(text)[0]}"')
             if LETTERS.search(text):
-                errors.append(f'{i.get("id")}: names an option by letter; give its value')
+                errors.append(f'{i.get("id")}: names an option by letter or position (options are shuffled); give its value')
         if kind == 'quizzes':
             continue
         for i in items:
