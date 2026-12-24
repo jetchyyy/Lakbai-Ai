@@ -1,0 +1,1159 @@
+[
+  {
+    "id": "cstr-b03-001",
+    "question": "On a linearly elastic girder, a single $10\\text{ kN}$ test load at C produces measured deflections of $2.5$, $6.0$ and $4.0\\text{ mm}$ at points D, E and F. The test load is removed, and loads of $40\\text{ kN}$ at D, $20\\text{ kN}$ at E and $30\\text{ kN}$ at F are applied together, all in the direction of the test load. What is the deflection at C?",
+    "options": [
+      "$37.5\\text{ mm}$",
+      "$34.0\\text{ mm}$",
+      "$12.5\\text{ mm}$",
+      "$35.5\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: deflections at D, E, F per $10\\text{ kN}$ at C; loads $40, 20, 30\\text{ kN}$\nFormula: reciprocity: deflection at C per unit load at D equals deflection at D per unit load at C\nSubstitution: $\\delta_C = 4(2.5) + 2(6.0) + 3(4.0)$\nAnswer: $\\delta_C = 34.0\\text{ mm}$\n37.5 multiplies the total load by the average deflection, 12.5 adds the three test readings, and 35.5 swaps the loads at D and F.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Influence lines: Maxwell reciprocal theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-002",
+    "question": "A straight $5.0\\text{ m}$ pole leans against a vertical wall with its foot on a level floor. The foot is pulled directly away from the wall at a steady $0.60\\text{ m/s}$ while the top stays against the wall. At the instant the foot is $3.0\\text{ m}$ from the wall, what is the speed of the midpoint of the pole?",
+    "options": [
+      "$0.300\\text{ m/s}$",
+      "$0.750\\text{ m/s}$",
+      "$0.375\\text{ m/s}$",
+      "$0.450\\text{ m/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 5\\text{ m}$, $x = 3\\text{ m}$, $y = 4\\text{ m}$, $v_A = 0.60\\text{ m/s}$\nFormula: instantaneous center: $\\omega = v_A / y$; the midpoint is $L/2$ from that center\nSubstitution: $\\omega = 0.60/4 = 0.15\\text{ rad/s}$; $v = 0.15(2.5)$\nAnswer: $v = 0.375\\text{ m/s}$\n0.450 is the speed of the top end, 0.300 is only the horizontal part of the midpoint velocity, and 0.750 uses the full length as the radius.",
+    "difficulty": "medium",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Kinematics: instantaneous center of rotation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-003",
+    "question": "Simply supported beam AB shown has a span of $8\\text{ m}$, with a pin at A and a roller at B. A rigid arm DE, $1.5\\text{ m}$ high, is welded upright on the beam at D, $3\\text{ m}$ from A, and a $24\\text{ kN}$ horizontal force acts to the right at E. Neglecting self-weight, what is the largest bending moment in the beam?",
+    "options": [
+      "$18.0\\text{ kN}\\cdot\\text{m}$",
+      "$36.0\\text{ kN}\\cdot\\text{m}$",
+      "$22.5\\text{ kN}\\cdot\\text{m}$",
+      "$13.5\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 8\\text{ m}$, couple at D $= 24(1.5) = 36\\text{ kN}\\cdot\\text{m}$\nFormula: vertical reactions $= M_0/L$; moment each side of D\nSubstitution: reactions $4.5\\text{ kN}$; left of D $4.5(3) = 13.5$; right of D $4.5(5) = 22.5$\nAnswer: $22.5\\text{ kN}\\cdot\\text{m}$\n36.0 is the applied couple, which splits between the two sides, 13.5 is the shorter side, and 18.0 splits the couple equally.",
+    "difficulty": "medium",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Statics: moment from an eccentric force",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "frame",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "D",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "id": "E",
+          "x": 3,
+          "y": 1.5
+        }
+      ],
+      "members": [
+        {
+          "from": "A",
+          "to": "D"
+        },
+        {
+          "from": "D",
+          "to": "B"
+        },
+        {
+          "from": "D",
+          "to": "E"
+        }
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "pin"
+        },
+        {
+          "at": "B",
+          "kind": "roller"
+        }
+      ],
+      "loads": [
+        {
+          "at": "E",
+          "dir": "right",
+          "label": "24 kN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-b03-004",
+    "question": "A one-storey building, $20\\text{ m}$ along x and $10\\text{ m}$ along y, has a rigid roof diaphragm. Three walls resist force in the y direction, at $x = 0$, $8$ and $20\\text{ m}$, with relative stiffnesses $3$, $1$ and $2$. Two walls along the x direction, at $y = 0$ and $10\\text{ m}$, each have relative stiffness $2$. A $300\\text{ kN}$ force in the $+y$ direction acts at $x = 10\\text{ m}$. Neglecting accidental eccentricity and wall torsional stiffness, what force does the wall at $x = 0$ resist?",
+    "options": [
+      "$120\\text{ kN}$",
+      "$125\\text{ kN}$",
+      "$150\\text{ kN}$",
+      "$175\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: y walls $k = 3, 1, 2$; x walls $k = 2$ at $\\pm 5\\text{ m}$\nFormula: $x_r = \\Sigma kx/\\Sigma k$; $J = \\Sigma kd^2$ (all walls); $V_i = V\\dfrac{k_i}{\\Sigma k} + \\dfrac{Ve\\,k_i d_i}{J}$, sign by rotation\nSubstitution: $x_r = 8\\text{ m}$, $e = 2\\text{ m}$, $J = 480 + 100 = 580$; $V = 150 - 600(3)(8)/580 = 150 - 24.8$\nAnswer: $125\\text{ kN}$\n175 adds the torsional shear on the relieved side, 150 ignores torsion, and 120 leaves the x walls out of $J$.",
+    "difficulty": "hard",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Lateral loads: rigid diaphragm with torsion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-005",
+    "question": "A steel hoisting rope with a metallic area of $500\\text{ mm}^2$ hangs $600\\text{ m}$ down a vertical shaft and carries a $40\\text{ kN}$ skip at its lower end. The steel weighs $77\\text{ kN/m}^3$ and the rope's effective modulus is $200\\text{ GPa}$. What is the total elongation of the rope?",
+    "options": [
+      "$240\\text{ mm}$",
+      "$309\\text{ mm}$",
+      "$69.3\\text{ mm}$",
+      "$379\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 600\\text{ m}$, $A = 500\\text{ mm}^2$, $P = 40\\text{ kN}$, $\\gamma = 77\\text{ kN/m}^3$\nFormula: $\\delta = \\dfrac{PL}{AE} + \\dfrac{\\gamma L^2}{2E}$\nSubstitution: $\\delta = 240 + 69.3\\text{ mm}$\nAnswer: $\\delta = 309\\text{ mm}$\n379 hangs the whole rope weight at the lower end, 240 neglects the rope weight, and 69.3 is the self-weight stretch only.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: axial deformation under self-weight",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-006",
+    "question": "A davit is a bar bent into a quarter circle of $2.0\\text{ m}$ radius. It is fixed at its base, where its axis is vertical, and curves over until its axis is horizontal at the free tip. A $5.0\\text{ kN}$ load hangs from the tip. With $EI = 2\\,000\\text{ kN}\\cdot\\text{m}^2$ and bending deformation only, what is the vertical deflection of the tip?",
+    "options": [
+      "$15.7\\text{ mm}$",
+      "$6.67\\text{ mm}$",
+      "$10.0\\text{ mm}$",
+      "$25.8\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $R = 2.0\\text{ m}$, $P = 5.0\\text{ kN}$, $EI = 2\\,000\\text{ kN}\\cdot\\text{m}^2$\nFormula: $M = PR\\cos\\phi$ ($\\phi$ from the base); $\\delta_v = \\dfrac{1}{EI}\\int_0^{\\pi/2} M (R\\cos\\phi) R\\, d\\phi = \\dfrac{\\pi PR^3}{4EI}$\nSubstitution: $\\delta_v = \\pi(5)(8)/8\\,000$\nAnswer: $15.7\\text{ mm}$\n10.0 is the horizontal movement $PR^3/2EI$, 6.67 is a straight cantilever of length $R$, and 25.8 straightens the arc into a cantilever.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Virtual work: curved members",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-007",
+    "question": "A long roof girder has a central bay of $12\\text{ m}$ between columns B and C. It continues past B and C into heavy anchor bays, and a suspended span is hinged into the central bay with each hinge at the same distance $a$ from the nearer column. The central bay carries a uniform load, and the anchor bays keep the girder stable. What value of $a$ makes the moment at B equal in size to the largest moment in the suspended span?",
+    "options": [
+      "$3.00\\text{ m}$",
+      "$2.00\\text{ m}$",
+      "$2.54\\text{ m}$",
+      "$1.76\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 12\\text{ m}$, uniform load $w$\nFormula: $M_{susp} = w(L - 2a)^2/8$; $M_B = \\dfrac{w(L - 2a)}{2}a + \\dfrac{wa^2}{2}$\nSubstitution: equating gives $8a^2 - 8aL + L^2 = 0$, so $a = \\dfrac{L}{2}\\left(1 - \\dfrac{1}{\\sqrt{2}}\\right)$\nAnswer: $a = 1.76\\text{ m}$\n2.00 omits the load on the short cantilever, 2.54 is the inflection point of a fixed-ended beam, and 3.00 simply takes $a = L/4$.",
+    "difficulty": "hard",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Statics: compound (cantilever and suspended span) beams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-008",
+    "question": "A $6\\text{ m}$ beam $400\\text{ mm}$ deep is fixed at A and held at B by a roller that can push or pull vertically. The bottom face is then heated $30^\\circ\\text{C}$ more than the top face, with a linear change through the depth. Take $\\alpha = 12 \\times 10^{-6}\\text{ per }^\\circ\\text{C}$ and $EI = 30\\,000\\text{ kN}\\cdot\\text{m}^2$, and ignore loads and self-weight. What force does the support at B exert on the beam?",
+    "options": [
+      "$6.75\\text{ kN}$",
+      "$1.69\\text{ kN}$",
+      "$4.50\\text{ kN}$",
+      "$13.5\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 6\\text{ m}$, $h = 0.4\\text{ m}$, $\\Delta T = 30^\\circ\\text{C}$\nFormula: free curvature $\\kappa = \\alpha\\Delta T/h$; cantilever tip movement $\\kappa L^2/2$; removed by $RL^3/3EI$\nSubstitution: $\\kappa = 9\\times 10^{-4}\\text{ per m}$; movement $= 16.2\\text{ mm}$ upward; $R = 3(30\\,000)(0.0162)/6^3$\nAnswer: $R = 6.75\\text{ kN}$ downward\n13.5 takes the movement as $\\kappa L^2$, 4.50 divides the fully restrained moment $EI\\kappa$ by $L$, and 1.69 uses $\\kappa L^2/8$ for a simple span.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Force method: temperature gradient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-009",
+    "question": "In the frame shown, a rigid girder ties the tops of two columns, each with $EI = 10\\,000\\text{ kN}\\cdot\\text{m}^2$. Column AC is $4\\text{ m}$ high and fixed at its base. Column BD is $3\\text{ m}$ high and pinned at its base. Both columns are rigidly connected to the girder, which stays level. What is the sidesway under a $50\\text{ kN}$ horizontal force at girder level? Neglect axial deformation.",
+    "options": [
+      "$10.2\\text{ mm}$",
+      "$22.5\\text{ mm}$",
+      "$7.91\\text{ mm}$",
+      "$16.7\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $h_1 = 4\\text{ m}$ (fixed base), $h_2 = 3\\text{ m}$ (pinned base), $H = 50\\text{ kN}$\nFormula: with a rigid girder, $k = 12EI/h^3$ fixed base, $3EI/h^3$ pinned base; $\\Delta = H/\\Sigma k$\nSubstitution: $k = 1\\,875 + 1\\,111 = 2\\,986\\text{ kN/m}$\nAnswer: $\\Delta = 16.7\\text{ mm}$\n7.91 treats both bases as fixed, 10.2 swaps the two base conditions, and 22.5 gives the pinned column half the force.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Lateral stiffness of frames with rigid girder",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "frame",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "C",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "id": "D",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "id": "B",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "members": [
+        {
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "label": "rigid"
+        },
+        {
+          "from": "D",
+          "to": "B"
+        }
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "fixed"
+        },
+        {
+          "at": "B",
+          "kind": "pin"
+        }
+      ],
+      "loads": [
+        {
+          "at": "C",
+          "dir": "right",
+          "label": "50 kN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-b03-010",
+    "question": "A rigid horizontal bar is pinned at its left end A and hung by two vertical rods: a steel rod $1.0\\text{ m}$ from A ($A = 400\\text{ mm}^2$, $E = 200\\text{ GPa}$, $1.5\\text{ m}$ long) and an aluminum rod $2.0\\text{ m}$ from A ($A = 600\\text{ mm}^2$, $E = 70\\text{ GPa}$, $\\alpha = 23 \\times 10^{-6}\\text{ per }^\\circ\\text{C}$, $2.0\\text{ m}$ long). The rods are unstressed at first. Only the aluminum rod is then heated by $60^\\circ\\text{C}$. Neglecting the bar weight, what force develops in the steel rod?",
+    "options": [
+      "$22.5\\text{ kN}$",
+      "$64.9\\text{ kN}$",
+      "$73.6\\text{ kN}$",
+      "$45.0\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: free expansion $\\alpha\\Delta T L = 2.76\\text{ mm}$\nFormula: $\\Sigma M_A$: $F_s(1) = F_a(2)$; compatibility $\\delta_a = 2\\delta_s$ with $\\delta_a = 2.76 - \\dfrac{F_a L_a}{A_a E_a}$\nSubstitution: $2.76 - 4.762\\times 10^{-5}F_a = 2(1.875\\times 10^{-5})(2F_a)$, so $F_a = 22.5\\text{ kN}$\nAnswer: $F_s = 2F_a = 45.0\\text{ kN}$ (tension)\n22.5 is the aluminum rod force, 64.9 gives both rods the same elongation, and 73.6 treats the aluminum rod as rigid.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: thermal stress in an indeterminate system",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "truss",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "C",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "S",
+          "x": 1,
+          "y": 1.5
+        },
+        {
+          "id": "T",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "members": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "S"
+        ],
+        [
+          "C",
+          "T"
+        ]
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "pin"
+        },
+        {
+          "at": "S",
+          "kind": "pin"
+        },
+        {
+          "at": "T",
+          "kind": "pin"
+        }
+      ],
+      "loads": [],
+      "caption": "Steel rod BS and aluminum rod CT"
+    }
+  },
+  {
+    "id": "cstr-b03-011",
+    "question": "An $8\\text{ t}$ tractor pulls a $12\\text{ t}$ trailer down a straight $6\\%$ grade. The driver brakes with the tractor wheels only, giving a total braking force of $60\\text{ kN}$; the trailer brakes are not working. Neglecting rolling and air resistance and using $\\sin\\theta \\approx 0.06$, what compressive force acts in the drawbar during braking?",
+    "options": [
+      "$60.0\\text{ kN}$",
+      "$43.1\\text{ kN}$",
+      "$28.9\\text{ kN}$",
+      "$36.0\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m_1 = 8\\text{ t}$, $m_2 = 12\\text{ t}$, $F_b = 60\\text{ kN}$, $\\sin\\theta = 0.06$\nFormula: whole rig: $F_b - (m_1 + m_2)g\\sin\\theta = (m_1 + m_2)a$; trailer: $C - m_2 g\\sin\\theta = m_2 a$\nSubstitution: $a = 3 - 0.589 = 2.411\\text{ m/s}^2$ uphill; $C = 12(2.411) + 7.06$\nAnswer: $C = 36.0\\text{ kN}$\n28.9 leaves the grade off the trailer free body, 43.1 adds the grade component to $12 \\times 3$, and 60.0 puts the whole braking force into the drawbar.",
+    "difficulty": "medium",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Dynamics: connected bodies",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-012",
+    "question": "Cantilever AB shown is $3\\text{ m}$ long, fixed at A, with $EI = 8\\,000\\text{ kN}\\cdot\\text{m}^2$. A uniform load of $15\\text{ kN/m}$ covers only the $2\\text{ m}$ next to the support. What is the deflection at the free end B?",
+    "options": [
+      "$19.0\\text{ mm}$",
+      "$3.75\\text{ mm}$",
+      "$6.25\\text{ mm}$",
+      "$7.50\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 3$, $a = 2\\text{ m}$, $w = 15\\text{ kN/m}$, $EI = 8\\,000$\nFormula: $\\delta_B = \\dfrac{wa^4}{8EI} + \\dfrac{wa^3}{6EI}(L - a)$\nSubstitution: $\\delta_B = 3.75 + 2.50\\text{ mm}$\nAnswer: $6.25\\text{ mm}$\n3.75 is the deflection at the end of the load only, 19.0 loads the whole length, and 7.50 uses $wa^3L/6EI$.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Moment-area: partially loaded cantilever",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 3,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed",
+          "label": "A"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 2,
+          "w1": 15,
+          "label": "15 kN/m"
+        }
+      ],
+      "dims": [
+        0,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "cstr-b03-013",
+    "question": "A rigid slab is to rest on three equally spaced timber posts in line, each $10\\,000\\text{ mm}^2$ in area with $E = 10\\text{ GPa}$, and a load P acts at the slab center, over the middle post. The outer posts are $1.500\\text{ m}$ long, but the middle post was cut $0.60\\text{ mm}$ short. If no post may be stressed above $8.0\\text{ MPa}$, what is the largest safe P? Neglect the slab weight and buckling.",
+    "options": [
+      "$160\\text{ kN}$",
+      "$200\\text{ kN}$",
+      "$240\\text{ kN}$",
+      "$120\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A = 10\\,000\\text{ mm}^2$, $E = 10\\,000\\text{ MPa}$, $L \\approx 1\\,500\\text{ mm}$, gap $0.60\\text{ mm}$\nFormula: $\\delta = \\sigma L/E$; the middle post shortens $0.60\\text{ mm}$ less than the outer posts\nSubstitution: outer posts at $8\\text{ MPa}$ shorten $1.20\\text{ mm}$; middle shortens $0.60\\text{ mm}$, so $\\sigma = 4\\text{ MPa}$; $P = 10\\,000(8 + 8 + 4)$\nAnswer: $P = 200\\text{ kN}$\n240 lets all three posts reach 8 MPa, 160 ignores the middle post after the gap closes, and 120 limits every post to the 4 MPa of the middle one.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: statically indeterminate axial members with a gap",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-014",
+    "question": "A $1\\,200\\text{ kg}$ car with a $3.0\\text{ m}$ wheelbase has its center of gravity $1.2\\text{ m}$ behind the front axle and $1.1\\text{ m}$ above the level road. Its front brakes have failed, and hard braking locks only the rear wheels, with $\\mu = 0.70$ between tire and road. Neglecting air and rolling resistance and taking $g = 9.81\\text{ m/s}^2$, what is the shortest stopping distance from $54\\text{ km/h}$?",
+    "options": [
+      "$30.4\\text{ m}$",
+      "$41.0\\text{ m}$",
+      "$51.5\\text{ m}$",
+      "$16.4\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 3.0$, front-axle distance $a_f = 1.2$, $h = 1.1\\text{ m}$, $\\mu = 0.70$, $v = 15\\text{ m/s}$\nFormula: rear normal $N_r = \\dfrac{m(g a_f - a h)}{L}$; $ma = \\mu N_r$, so $a = \\dfrac{\\mu g a_f}{L + \\mu h}$; $s = \\dfrac{v^2}{2a}$\nSubstitution: $a = 0.70(9.81)(1.2)/3.77 = 2.186\\text{ m/s}^2$; $s = 225/4.372$\nAnswer: $s = 51.5\\text{ m}$\n41.0 m ignores the load shifting off the rear axle, 30.4 m shifts it onto the rear axle instead, and 16.4 m lets all four wheels brake.",
+    "difficulty": "hard",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Dynamics: inertia forces and axle load transfer",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-015",
+    "question": "A $150\\text{ mm}$ wide steel canopy arm cantilevers from a masonry wall and is built $250\\text{ mm}$ into it. It carries a $10\\text{ kN}$ load $1.0\\text{ m}$ from the wall face. Assuming the bearing pressure on the embedded length varies linearly (compression on the top or bottom surface as needed) and neglecting the arm's weight, what is the greatest bearing pressure?",
+    "options": [
+      "$2.67\\text{ MPa}$",
+      "$7.47\\text{ MPa}$",
+      "$7.20\\text{ MPa}$",
+      "$6.67\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 10\\text{ kN}$, $a = 1\\,000$, $e = 250$, $b = 150\\text{ mm}$\nFormula: move $P$ to the middle of the embedment: $p = \\dfrac{P}{be} + \\dfrac{6P(a + e/2)}{be^2}$\nSubstitution: $p = 0.267 + 7.20$\nAnswer: $7.47\\text{ MPa}$, at the wall face\n6.67 takes the arm only to the face, 7.20 omits the direct force, and 2.67 uses two forces at the ends of the embedment, each spread over half of it.",
+    "difficulty": "medium",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Statics: bearing under an embedded cantilever",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-016",
+    "question": "A closed rectangular frame is the cross section of a buried duct, $4\\text{ m}$ wide and $2\\text{ m}$ high on member centerlines, with rigid corners and the same $EI$ throughout. An internal pressure acts outward on all four sides, giving $30\\text{ kN/m}$ on every member. Neglecting axial deformation, what is the bending moment at each corner?",
+    "options": [
+      "$25.0\\text{ kN}\\cdot\\text{m}$",
+      "$40.0\\text{ kN}\\cdot\\text{m}$",
+      "$10.0\\text{ kN}\\cdot\\text{m}$",
+      "$30.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $a = 4$, $b = 2\\text{ m}$, $w = 30\\text{ kN/m}$\nFormula: slope-deflection with symmetry, each side $M = \\pm\\dfrac{wl^2}{12} + \\dfrac{2EI\\theta}{l}$; joint equilibrium gives $M = \\dfrac{w(a^3 + b^3)}{12(a + b)}$\nSubstitution: $M = 30(64 + 8)/[12(6)]$\nAnswer: $M = 30.0\\text{ kN}\\cdot\\text{m}$\n40.0 is $wa^2/12$ of the long side, 10.0 is $wb^2/12$ of the short side, and 25.0 averages those two.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Slope-deflection: closed rigid frame",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-017",
+    "question": "A concrete T-shaped cross section has a web $200\\text{ mm}$ wide and $300\\text{ mm}$ deep below a $150\\text{ mm}$ thick flange. What flange width places the centroid of the section exactly at the underside of the flange?",
+    "options": [
+      "$1\\,200\\text{ mm}$",
+      "$1\\,600\\text{ mm}$",
+      "$400\\text{ mm}$",
+      "$800\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: web $200 \\times 300$, flange thickness $150\\text{ mm}$\nFormula: first moments of area about the underside of the flange must balance\nSubstitution: $b_f(150)(75) = 200(300)(150)$\nAnswer: $b_f = 800\\text{ mm}$\n400 equates the two areas and ignores the arms, 1 600 takes the web arm as the full 300 mm, and 1 200 takes it as half the total depth.",
+    "difficulty": "medium",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Statics: centroid of a composite area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-018",
+    "question": "Two simply supported girders, of $8\\text{ m}$ and $12\\text{ m}$ span, meet on a common pier. A vehicle with a $120\\text{ kN}$ axle and an $80\\text{ kN}$ axle $4\\text{ m}$ apart may cross in either direction. Ignoring the short gap between bearings, what is the largest total reaction it can place on the pier?",
+    "options": [
+      "$160\\text{ kN}$",
+      "$200\\text{ kN}$",
+      "$173\\text{ kN}$",
+      "$120\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: spans $8$ and $12\\text{ m}$; axles $120$ and $80\\text{ kN}$ at $4\\text{ m}$\nFormula: pier influence line rises to $1.0$ over the $8\\text{ m}$ span and falls to zero over the $12\\text{ m}$ span\nSubstitution: $120$ on the pier with $80$ on the long span: $120 + 80(8/12)$\nAnswer: $173\\text{ kN}$\n160 keeps the second axle on the short span, 200 places both axles on the pier, and 120 counts only one axle.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Influence lines: pier reaction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-019",
+    "question": "A loaded truck with a track width of $1.8\\text{ m}$ and its center of gravity $1.6\\text{ m}$ above the road, on the truck centerline, rounds a curve of $60\\text{ m}$ radius. The road is banked $5^\\circ$ toward the center of the curve, and the tire friction coefficient is $0.70$. Treating the truck as rigid and taking $g = 9.81\\text{ m/s}^2$, what is the highest speed it can hold without skidding or overturning?",
+    "options": [
+      "$80.0\\text{ km/h}$",
+      "$72.2\\text{ km/h}$",
+      "$65.5\\text{ km/h}$",
+      "$58.8\\text{ km/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b/2h = 0.9/1.6 = 0.5625$, $\\tan 5^\\circ = 0.0875$, $\\mu = 0.70$, $r = 60\\text{ m}$\nFormula: tipping $v^2 = gr\\dfrac{b/2h + \\tan\\theta}{1 - (b/2h)\\tan\\theta}$; skidding $v^2 = gr\\dfrac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}$\nSubstitution: tipping $v = 20.06\\text{ m/s}$; skidding $v = 22.22\\text{ m/s}$, so tipping governs\nAnswer: $v = 72.2\\text{ km/h}$\n80.0 checks skidding only, 65.5 ignores the banking, and 58.8 takes the bank as sloping outward.",
+    "difficulty": "hard",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Dynamics: motion on a banked curve, overturning versus skidding",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-020",
+    "question": "A square floor opening is framed with four identical level beams, each $4\\text{ m}$ long, in a pinwheel pattern: each beam has its outer end on a wall and its inner end resting on the midspan of the next beam. Each beam carries a uniform load of $4\\text{ kN/m}$, self-weight included. Treating all bearings as simple supports, what is the maximum bending moment in each beam?",
+    "options": [
+      "$24.0\\text{ kN}\\cdot\\text{m}$",
+      "$32.0\\text{ kN}\\cdot\\text{m}$",
+      "$8.00\\text{ kN}\\cdot\\text{m}$",
+      "$16.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 4\\text{ m}$, $w = 4\\text{ kN/m}$; by symmetry every inner-end reaction is $R$\nFormula: each beam carries $R$ from the previous beam at midspan; $\\Sigma M_{wall} = 0$: $RL = wL^2/2 + RL/2$\nSubstitution: $R = wL = 16\\text{ kN}$; wall reaction $= 16\\text{ kN}$; $M_{mid} = 16(2) - 4(2)^2/2$\nAnswer: $M = 24.0\\text{ kN}\\cdot\\text{m}$\n8.00 ignores the neighbor's reaction, 16.0 takes that reaction as only half a beam load, and 32.0 takes $wL^2/2$.",
+    "difficulty": "hard",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Statics: interdependent beams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-021",
+    "question": "A band brake acts on a $600\\text{ mm}$ diameter drum. The band wraps $240^\\circ$ of the drum with $\\mu = 0.25$; one end is pinned at the lever pivot O and the other is pinned to the lever $100\\text{ mm}$ from O. A $200\\text{ N}$ force applied to the lever $600\\text{ mm}$ from O, at right angles to it, tightens the band. The drum turns so that the band tension is greater at the end anchored at O. Both band ends pull at right angles to the lever. What braking torque is developed?",
+    "options": [
+      "$234\\text{ N}\\cdot\\text{m}$",
+      "$1\\,330\\text{ N}\\cdot\\text{m}$",
+      "$666\\text{ N}\\cdot\\text{m}$",
+      "$1\\,030\\text{ N}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $r = 0.30\\text{ m}$, $\\beta = 240^\\circ = 4.189\\text{ rad}$, $\\mu = 0.25$\nFormula: lever: $T_L(100) = P(600)$; belt: $T_1/T_2 = e^{\\mu\\beta}$; torque $= (T_1 - T_2)r$\nSubstitution: the lever end is the slack side, $T_2 = 1\\,200\\text{ N}$; $T_1 = 1\\,200(2.850) = 3\\,420\\text{ N}$; torque $= 2\\,220(0.30)$\nAnswer: $666\\text{ N}\\cdot\\text{m}$\n234 puts the tight side on the lever, 1 030 forgets to subtract the slack tension, and 1 330 uses the drum diameter as the radius.",
+    "difficulty": "hard",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Statics: band brake and belt friction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-022",
+    "question": "A uniform pontoon $20\\text{ m}$ long floats level. It carries two equal $150\\text{ kN}$ machines, each $4\\text{ m}$ from one end. Its own weight is balanced by the buoyancy it causes, so only the two machines bend it, and the added buoyancy is uniform along the length. What is the largest bending moment, in size, in the pontoon?",
+    "options": [
+      "$600\\text{ kN}\\cdot\\text{m}$",
+      "$120\\text{ kN}\\cdot\\text{m}$",
+      "$750\\text{ kN}\\cdot\\text{m}$",
+      "$150\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: loads $150\\text{ kN}$ at $4$ and $16\\text{ m}$; upward $w = 300/20 = 15\\text{ kN/m}$\nFormula: cut and sum moments at the load and at midlength\nSubstitution: at $4\\text{ m}$: $15(4^2)/2 = 120$; at $10\\text{ m}$: $15(10^2)/2 - 150(6) = -150$\nAnswer: $150\\text{ kN}\\cdot\\text{m}$, hogging at midlength\n120 checks only under a machine, 750 is the buoyancy term at midlength without the machine, and 600 is $150 \\times 4$.",
+    "difficulty": "medium",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Statics: shear and bending moment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-023",
+    "question": "A stick of chalk, which is much weaker in tension than in shear, is twisted by its ends until it breaks. What fracture surface is expected, and why?",
+    "options": [
+      "A helix near $45^\\circ$ to the axis, along which the tensile stress is greatest",
+      "A flat face square to the axis, along which the shearing stress is greatest",
+      "A flat face square to the axis, along which the tensile stress is greatest",
+      "A helix near $45^\\circ$ to the axis, along which the shearing stress is greatest"
+    ],
+    "answer": 0,
+    "explanation": "Pure torsion produces pure shear on transverse and longitudinal planes, and principal tension and compression of the same size on planes at 45° to the axis. A brittle material fails in tension first, so the crack follows the 45° helix.\nA flat square break is typical of a ductile bar, which yields in shear. A transverse face carries no normal stress in pure torsion, and the 45° surface carries no shearing stress.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: principal stresses in torsion",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-024",
+    "question": "A three-hinged parabolic arch has a span of $30\\text{ m}$ and a rise of $6\\text{ m}$, with level supports and the third hinge at the crown. A two-axle vehicle with loads of $100\\text{ kN}$ and $60\\text{ kN}$, $3\\text{ m}$ apart, crosses it in either direction. What is the largest horizontal thrust it produces?",
+    "options": [
+      "$185\\text{ kN}$",
+      "$175\\text{ kN}$",
+      "$92.5\\text{ kN}$",
+      "$200\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 30$, $h = 6\\text{ m}$, axles $100$ and $60\\text{ kN}$ at $3\\text{ m}$\nFormula: thrust influence line is a triangle with peak $L/4h$ at the crown\nSubstitution: peak $= 1.25$; ordinate $3\\text{ m}$ away $= 1.00$; $H = 100(1.25) + 60(1.00)$\nAnswer: $H = 185\\text{ kN}$\n175 puts the lighter axle on the crown, 200 puts both axles on the crown, and 92.5 uses a peak of $L/8h$.",
+    "difficulty": "hard",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Influence lines: three-hinged arch thrust",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-025",
+    "question": "A uniform gate $3.6\\text{ m}$ wide weighs $1.2\\text{ kN}$ and swings on two hinges $1.2\\text{ m}$ apart, one directly above the other, along one vertical edge. The lower hinge carries all of the vertical load. With a $0.50\\text{ kN}$ person hanging at the free end, what is the total force on the lower hinge?",
+    "options": [
+      "$1.70\\text{ kN}$",
+      "$5.00\\text{ kN}$",
+      "$3.71\\text{ kN}$",
+      "$3.30\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: width $3.6\\text{ m}$, hinge spacing $1.2\\text{ m}$, loads $1.2\\text{ kN}$ at $1.8\\text{ m}$ and $0.50\\text{ kN}$ at $3.6\\text{ m}$\nFormula: $H(1.2) = \\Sigma Wx$; lower hinge $R = \\sqrt{H^2 + V^2}$\nSubstitution: $H = (2.16 + 1.80)/1.2 = 3.30\\text{ kN}$; $V = 1.70\\text{ kN}$\nAnswer: $R = 3.71\\text{ kN}$\n3.30 is the horizontal force alone, 1.70 is the vertical force alone, and 5.00 adds the two as scalars.",
+    "difficulty": "medium",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Statics: reactions at hinges",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-026",
+    "question": "A drilled core with a length-to-diameter ratio of $1.2$ is crushed in compression. Why is its measured strength multiplied by a correction factor below $1.0$?",
+    "options": [
+      "A short core buckles before the concrete can reach its full strength",
+      "End restraint from the platens raises the strength of a short specimen",
+      "Drilling damage weakens a short core more than it does a long one",
+      "A short core has less material, so it fails at a lower unit stress"
+    ],
+    "answer": 1,
+    "explanation": "Friction at the steel platens restrains lateral expansion near each end. In a short specimen these restrained zones cover most of the height, so it tests stronger than a specimen of ratio about 2, and the result is reduced to compare with one.\nDrilling damage or lower unit stress would call for a factor above 1.0, and buckling is a concern only for slender specimens, not short ones.",
+    "difficulty": "medium",
+    "topic": "Construction materials testing and mix design",
+    "reference": "Testing of drilled cores: length-to-diameter correction (ASTM C42)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-027",
+    "question": "A free-standing $9\\text{ m}$ cantilever mast is fixed at its base. Wind applies a uniform horizontal load of $1.0\\text{ kN/m}$ on the lower $6\\text{ m}$ and $1.6\\text{ kN/m}$ on the upper $3\\text{ m}$, both in the same direction, as shown. What is the bending moment at the base?",
+    "options": [
+      "$48.6\\text{ kN}\\cdot\\text{m}$",
+      "$54.0\\text{ kN}\\cdot\\text{m}$",
+      "$64.8\\text{ kN}\\cdot\\text{m}$",
+      "$25.2\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $1.0\\text{ kN/m}$ from $0$ to $6\\text{ m}$; $1.6\\text{ kN/m}$ from $6$ to $9\\text{ m}$\nFormula: $M = \\Sigma F_i \\bar{y}_i$\nSubstitution: $M = 6(3) + 4.8(7.5)$\nAnswer: $54.0\\text{ kN}\\cdot\\text{m}$\n48.6 puts the total force at mid-height, 25.2 measures the upper resultant from the 6 m level only, and 64.8 applies 1.6 kN/m over the full height.",
+    "difficulty": "easy",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Statics: cantilever under distributed load",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "frame",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "C",
+          "x": 0,
+          "y": 9
+        }
+      ],
+      "members": [
+        {
+          "from": "A",
+          "to": "B",
+          "w": {
+            "value": 1.0,
+            "dir": "right",
+            "label": "1.0 kN/m"
+          }
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "w": {
+            "value": 1.6,
+            "dir": "right",
+            "label": "1.6 kN/m"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "fixed"
+        }
+      ],
+      "loads": []
+    }
+  },
+  {
+    "id": "cstr-b03-028",
+    "question": "The cantilevered K-truss shown is pinned to a wall at A and B, is $4\\text{ m}$ deep and has three $3\\text{ m}$ panels. The K joints are at mid-depth of the verticals. Loads of $30\\text{ kN}$ at L2 and $50\\text{ kN}$ at L3 act downward. What is the force in top chord member AU1?",
+    "options": [
+      "$97.5\\text{ kN}$",
+      "$158\\text{ kN}$",
+      "$37.5\\text{ kN}$",
+      "$195\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: panels $3\\text{ m}$, depth $4\\text{ m}$, $30\\text{ kN}$ at $x = 6$, $50\\text{ kN}$ at $x = 9\\text{ m}$\nFormula: cut AU1, both halves of vertical U1L1 and BL1; take moments about L1 for the part to the right\nSubstitution: $F(4) = 30(6 - 3) + 50(9 - 3) = 390$\nAnswer: $F = 97.5\\text{ kN}$ (tension)\n37.5 takes moments at the next vertical, 158 takes them at the wall, and 195 uses the half depth as the lever arm.",
+    "difficulty": "hard",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Truss analysis: method of sections, K-truss",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "truss",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "U1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "id": "K1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "id": "L1",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "U2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "id": "K2",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "id": "L2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "id": "U3",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "id": "K3",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "id": "L3",
+          "x": 9,
+          "y": 0
+        }
+      ],
+      "members": [
+        [
+          "A",
+          "U1"
+        ],
+        [
+          "B",
+          "L1"
+        ],
+        [
+          "U1",
+          "K1"
+        ],
+        [
+          "K1",
+          "L1"
+        ],
+        [
+          "K1",
+          "A"
+        ],
+        [
+          "K1",
+          "B"
+        ],
+        [
+          "U1",
+          "U2"
+        ],
+        [
+          "L1",
+          "L2"
+        ],
+        [
+          "U2",
+          "K2"
+        ],
+        [
+          "K2",
+          "L2"
+        ],
+        [
+          "K2",
+          "U1"
+        ],
+        [
+          "K2",
+          "L1"
+        ],
+        [
+          "U2",
+          "U3"
+        ],
+        [
+          "L2",
+          "L3"
+        ],
+        [
+          "U3",
+          "K3"
+        ],
+        [
+          "K3",
+          "L3"
+        ],
+        [
+          "K3",
+          "U2"
+        ],
+        [
+          "K3",
+          "L2"
+        ]
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "pin"
+        },
+        {
+          "at": "B",
+          "kind": "pin"
+        }
+      ],
+      "loads": [
+        {
+          "at": "L2",
+          "dir": "down",
+          "label": "30 kN"
+        },
+        {
+          "at": "L3",
+          "dir": "down",
+          "label": "50 kN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-b03-029",
+    "question": "A continuous beam carries fixed loads and has also suffered a known settlement of one interior support. The designer doubles $EI$ of every span equally, keeping the loads and the settlement the same. Neglecting the change in self-weight, what happens to the support moments?",
+    "options": [
+      "Both parts stay the same because every span was stiffened by one ratio",
+      "Only the part caused by the loads doubles; the settlement part is unchanged",
+      "Only the part caused by the settlement doubles; the load part is unchanged",
+      "Both the load part and the settlement part double with the stiffer section"
+    ],
+    "answer": 2,
+    "explanation": "Moments from loads depend on the ratios of stiffness between spans, which do not change. Moments forced by a given displacement are proportional to EI itself, such as 6EIΔ/L², so they double.\nThe load part does not grow with a uniform change in EI, so the second and third statements are wrong. The last one is true for loads but overlooks that an imposed settlement produces moments proportional to EI.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Indeterminate structures: effect of stiffness",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-030",
+    "question": "A concrete mix has, per cubic metre, $175\\text{ kg}$ of water, $350\\text{ kg}$ of cement and $760\\text{ kg}$ of sand, but its slump is only $60\\text{ mm}$ against a target of $130\\text{ mm}$. The mix designer adds $2\\text{ kg}$ of water per $10\\text{ mm}$ of extra slump, keeps the water-cement ratio and the coarse aggregate unchanged, and takes the added volume out of the sand. With specific gravities of $3.15$ for cement and $2.65$ for sand, what is the revised sand content?",
+    "options": [
+      "$699\\text{ kg}$",
+      "$821\\text{ kg}$",
+      "$736\\text{ kg}$",
+      "$723\\text{ kg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: slump gain $70\\text{ mm}$, so water $+14\\text{ kg}$; $w/c = 0.50$, so cement $+28\\text{ kg}$\nFormula: added volume $= \\dfrac{14}{1.00} + \\dfrac{28}{3.15}$ litres; sand removed $= V(2.65)$\nSubstitution: $V = 22.89\\text{ L}$; sand removed $60.7\\text{ kg}$\nAnswer: $760 - 60.7 = 699\\text{ kg}$\n723 removes sand for the water only, 736 removes it for the cement only, and 821 adds the sand instead of removing it.",
+    "difficulty": "hard",
+    "topic": "Construction materials testing and mix design",
+    "reference": "Concrete mix design: trial batch adjustment (absolute volume)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-031",
+    "question": "The flat cover on one end of a $500\\text{ mm}$ inside diameter pressure cylinder is held by M20 bolts, each with a tensile stress area of $245\\text{ mm}^2$ and an allowable tensile stress of $120\\text{ MPa}$. The internal pressure is $2.2\\text{ MPa}$. Neglecting initial tightening and prying, and taking the pressure to act over the inside diameter, what is the least number of bolts required?",
+    "options": [
+      "$15\\text{ bolts}$",
+      "$14\\text{ bolts}$",
+      "$22\\text{ bolts}$",
+      "$12\\text{ bolts}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $p = 2.2\\text{ MPa}$, $D = 500\\text{ mm}$, $A_b = 245\\text{ mm}^2$, $\\sigma = 120\\text{ MPa}$\nFormula: $n \\ge \\dfrac{p\\pi D^2/4}{\\sigma A_b}$\nSubstitution: $n \\ge 431\\,970/29\\,400 = 14.69$\nAnswer: $15$ bolts\n14 rounds down, 12 uses the gross $314\\text{ mm}^2$ shank area, and 22 takes the pressure over a 600 mm circle.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: bolted pressure closure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-032",
+    "question": "Two timber planks, each $200\\text{ mm}$ wide, are laid one on the other without glue or fasteners to span $2.0\\text{ m}$ simply supported. The top plank is $40\\text{ mm}$ thick and the bottom one $60\\text{ mm}$ thick. A $3.0\\text{ kN}$ load is applied at midspan. Assuming no friction between the planks and equal deflection, what is the largest bending stress in either plank?",
+    "options": [
+      "$8.65\\text{ MPa}$",
+      "$9.64\\text{ MPa}$",
+      "$4.50\\text{ MPa}$",
+      "$14.1\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $M = PL/4 = 1.5\\text{ kN}\\cdot\\text{m}$; thicknesses $40$ and $60\\text{ mm}$\nFormula: equal curvature, so the moment divides as $I$, that is as $t^3$; $\\sigma = 6M/(bt^2)$\nSubstitution: $M_{60} = 1.5(216/280) = 1.157\\text{ kN}\\cdot\\text{m}$; $\\sigma = 6(1.157\\times 10^6)/(200 \\times 60^2)$\nAnswer: $9.64\\text{ MPa}$\n4.50 treats them as one bonded 100 mm section, 8.65 divides the moment as $t^2$, and 14.1 splits it equally and reads the thin plank.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: unbonded layered beams",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 2,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 2,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 1,
+          "value": 3,
+          "label": "3.0 kN"
+        }
+      ],
+      "dims": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "cstr-b03-033",
+    "question": "A rigid plane truss satisfies $m + r = 2j$ as a whole and rests on three link supports. The truss itself is a stable, simple truss. In which arrangement of the three links is the structure still unstable?",
+    "options": [
+      "The lines of action of all three links pass through one point",
+      "Two links are vertical and the third one is horizontal",
+      "Two links share one joint and the third passes clear of it",
+      "The three links meet the truss at three different joints"
+    ],
+    "answer": 0,
+    "explanation": "When the three reaction lines are concurrent, none of them has a moment about the common point, so any load with a moment about that point cannot be resisted: the count of unknowns is right but the support arrangement is not.\nTwo vertical links with one horizontal link is the usual stable layout. Separate joints are fine if the lines do not meet at one point or run parallel. A pin formed by two links plus a third link that misses it is a pin and roller, which is stable.",
+    "difficulty": "medium",
+    "topic": "Loads, beams, frames and trusses",
+    "reference": "Structural stability: support arrangement",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-034",
+    "question": "A strain gauge bonded to the surface of a solid $80\\text{ mm}$ diameter steel shaft, at $45^\\circ$ to the shaft axis, reads $350 \\times 10^{-6}$ while the shaft is in pure torsion. Take $E = 200\\text{ GPa}$ and $\\nu = 0.30$. What torque is the shaft transmitting?",
+    "options": [
+      "$10.8\\text{ kN}\\cdot\\text{m}$",
+      "$2.71\\text{ kN}\\cdot\\text{m}$",
+      "$7.04\\text{ kN}\\cdot\\text{m}$",
+      "$5.41\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\epsilon_{45} = 350\\times 10^{-6}$, $d = 80\\text{ mm}$\nFormula: $\\gamma = 2\\epsilon_{45}$; $G = \\dfrac{E}{2(1 + \\nu)}$; $T = \\tau \\pi d^3/16$\nSubstitution: $G = 76.92\\text{ GPa}$; $\\tau = 76\\,920(700\\times 10^{-6}) = 53.85\\text{ MPa}$\nAnswer: $T = 5.41\\text{ kN}\\cdot\\text{m}$\n2.71 takes $\\gamma$ equal to the gauge reading, 7.04 uses $\\tau = E\\epsilon$, and 10.8 uses $\\pi d^3/8$ as the section modulus.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: torsion and strain transformation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "material": "plain",
+      "shape": {
+        "kind": "circle",
+        "d": 80
+      },
+      "caption": "Shaft cross section"
+    }
+  },
+  {
+    "id": "cstr-b03-035",
+    "question": "A uniform precast wall panel $6\\text{ m}$ long weighing $90\\text{ kN}$ is being tilted up about its bottom edge A, which rests against a stop on the ground. At the position considered, the panel makes $30^\\circ$ with the ground. A single cable at the top edge B makes $70^\\circ$ with the panel face, sloping up and back over the panel toward the A side. Neglecting acceleration and treating the problem as two-dimensional, what is the magnitude of the total reaction at A?",
+    "options": [
+      "$70.9\\text{ kN}$",
+      "$63.3\\text{ kN}$",
+      "$48.5\\text{ kN}$",
+      "$41.5\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 6\\text{ m}$, $W = 90\\text{ kN}$, panel at $30^\\circ$, cable $70^\\circ$ to the panel\nFormula: $\\Sigma M_A = 0$: $T(6\\sin 70^\\circ) = 90(3\\cos 30^\\circ)$; the cable acts at $40^\\circ$ above the horizontal, toward the A side\nSubstitution: $T = 41.47\\text{ kN}$; $A_x = 41.47\\cos 40^\\circ = 31.77$; $A_y = 90 - 41.47\\sin 40^\\circ = 63.34\\text{ kN}$\nAnswer: $A = \\sqrt{31.77^2 + 63.34^2} = 70.9\\text{ kN}$\n63.3 keeps only the vertical part, 48.5 subtracts the cable tension directly from the weight, and 41.5 is the cable tension.",
+    "difficulty": "hard",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Statics: equilibrium of a rigid body",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-036",
+    "question": "A free-standing circular masonry chimney has an outside diameter of $2.0\\text{ m}$ and an inside diameter of $1.4\\text{ m}$ for its full height, and weighs $20\\text{ kN/m}^3$. It is exposed to a uniform wind pressure of $1.2\\text{ kPa}$ on its projected (diametral) area, with any shape factor already included. What is the greatest height for which no tension develops at the base?",
+    "options": [
+      "$4.97\\text{ m}$",
+      "$9.95\\text{ m}$",
+      "$8.90\\text{ m}$",
+      "$6.68\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 2.0$, $d = 1.4\\text{ m}$, $\\gamma = 20\\text{ kN/m}^3$, $p = 1.2\\text{ kPa}$\nFormula: no tension when $M \\le W e_k$, with kern radius $e_k = \\dfrac{D^2 + d^2}{8D}$\nSubstitution: $W = 32.04H$; $e_k = 0.3725\\text{ m}$; $M = 1.2(2.0)H^2/2 = 1.2H^2$; $1.2H^2 = 11.94H$\nAnswer: $H = 9.95\\text{ m}$\n6.68 uses the solid-circle kern $D/8$, 8.90 uses the rectangular kern $D/6$, and 4.97 puts the whole wind force at the top.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: combined axial and bending stress, kern",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 2000,
+        "di": 1400
+      },
+      "caption": "Chimney cross section"
+    }
+  },
+  {
+    "id": "cstr-b03-037",
+    "question": "A solid aluminum cylinder $200\\text{ mm}$ long fits exactly inside a rigid, frictionless sleeve. It is compressed axially to a stress of $90\\text{ MPa}$. Take $E = 70\\text{ GPa}$ and $\\nu = 0.33$. By how much does the cylinder shorten?",
+    "options": [
+      "$0.257\\text{ mm}$",
+      "$0.201\\text{ mm}$",
+      "$0.0874\\text{ mm}$",
+      "$0.174\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\sigma = 90\\text{ MPa}$, $E = 70\\,000\\text{ MPa}$, $\\nu = 0.33$, $L = 200\\text{ mm}$\nFormula: zero lateral strain gives $\\sigma_r = \\dfrac{\\nu}{1 - \\nu}\\sigma$; $\\epsilon = \\dfrac{\\sigma - 2\\nu\\sigma_r}{E}$\nSubstitution: $\\sigma_r = 44.3\\text{ MPa}$; $\\epsilon = (90 - 29.27)/70\\,000 = 8.68\\times 10^{-4}$\nAnswer: $\\delta = 0.174\\text{ mm}$\n0.257 ignores the confinement, 0.201 takes the lateral stress as $\\nu\\sigma$, and 0.0874 takes it equal to the axial stress.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: generalized Hooke law",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-b03-038",
+    "question": "A uniform $6\\text{ m}$ steel gangway of mass $240\\text{ kg}$ is hinged to a wharf at end A and held level by a vertical rope at the other end B. The rope suddenly breaks. Taking $g = 9.81\\text{ m/s}^2$ and a frictionless hinge, what force does the hinge exert on the gangway at the instant just after the break?",
+    "options": [
+      "$1\\,770\\text{ N}$",
+      "$1\\,180\\text{ N}$",
+      "$589\\text{ N}$",
+      "$2\\,350\\text{ N}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $m = 240\\text{ kg}$, $L = 6\\text{ m}$, released from rest, horizontal\nFormula: $\\alpha = \\dfrac{mgL/2}{mL^2/3} = \\dfrac{3g}{2L}$; $mg - R = m\\alpha L/2$\nSubstitution: the mass center accelerates at $0.75g$, so $R = mg/4 = 240(9.81)/4$\nAnswer: $R = 589\\text{ N}$ upward\n1 180 N is the static hinge force with the rope intact, 1 770 N reports $ma$ of the mass center as the hinge force, and 2 350 N is the whole weight.",
+    "difficulty": "hard",
+    "topic": "Statics and dynamics of rigid bodies",
+    "reference": "Dynamics: rotation about a fixed axis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "truss",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "G",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "id": "C",
+          "x": 6,
+          "y": 2.5
+        }
+      ],
+      "members": [
+        [
+          "A",
+          "G"
+        ],
+        [
+          "G",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "pin"
+        },
+        {
+          "at": "C",
+          "kind": "pin"
+        }
+      ],
+      "loads": [
+        {
+          "at": "G",
+          "dir": "down",
+          "label": "240 kg"
+        }
+      ],
+      "caption": "Before the rope BC breaks"
+    }
+  }
+]
