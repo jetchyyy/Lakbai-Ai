@@ -1,0 +1,395 @@
+[
+  {
+    "id": "lt-cstr-001",
+    "subjectCode": "CSTR",
+    "statement": "In the flat-belt friction formula $T_1 / T_2 = e^{\\mu_s \\beta}$, increasing the pulley radius increases the tension ratio $T_1 / T_2$ for the same wrap angle $\\beta$.",
+    "isTrue": false,
+    "correction": "The tension ratio $T_1 / T_2 = e^{\\mu_s \\beta}$ is independent of the pulley radius; only $\\mu_s$ and the wrap angle $\\beta$ (in radians) affect it.",
+    "reference": "Statics: flat belt friction",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-002",
+    "subjectCode": "CSTR",
+    "statement": "According to the parallel-axis theorem $I = \\bar{I} + Ad^2$, the centroidal moment of inertia $\\bar{I}$ is always smaller than the moment of inertia about any other parallel axis.",
+    "isTrue": true,
+    "correction": "Since $A > 0$ and $d^2 > 0$ for any axis not passing through the centroid, $I = \\bar{I} + Ad^2 > \\bar{I}$.",
+    "reference": "Statics: parallel-axis theorem",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-003",
+    "subjectCode": "CSTR",
+    "statement": "A particle moving along a circular path at constant speed has zero total acceleration.",
+    "isTrue": false,
+    "correction": "At constant speed on a circular path, tangential acceleration $a_t = 0$, but normal acceleration $a_n = v^2/r$ is nonzero and points toward the center.",
+    "reference": "Dynamics: curvilinear motion",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-004",
+    "subjectCode": "CSTR",
+    "statement": "In an inelastic collision ($0 < e < 1$) between two isolated spheres, total linear momentum is conserved even though kinetic energy is lost.",
+    "isTrue": true,
+    "correction": "Internal impact forces are equal and opposite, so their impulses cancel and total linear momentum is conserved regardless of $e$.",
+    "reference": "Dynamics: impact and momentum",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-005",
+    "subjectCode": "CSTR",
+    "statement": "For a parabolic cable carrying a uniform horizontal load between supports at the same elevation, the cable tension is maximum at the lowest point (midspan).",
+    "isTrue": false,
+    "correction": "Tension is minimum at midspan (where $T = H$) and maximum at the supports, where $T_{\\max} = \\sqrt{H^2 + (wL/2)^2}$.",
+    "reference": "Statics: parabolic cables",
+    "topic": "Statics and dynamics of rigid bodies",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-006",
+    "subjectCode": "CSTR",
+    "statement": "Along a beam segment carrying a uniformly distributed downward load $w$, the shear diagram is linear and the bending moment diagram is parabolic.",
+    "isTrue": true,
+    "correction": "Integrating $dV/dx = -w$ gives linear shear, and integrating $dM/dx = V$ gives a parabolic moment curve.",
+    "reference": "Structural analysis: load-shear-moment relations",
+    "topic": "Loads, beams, frames and trusses",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-007",
+    "subjectCode": "CSTR",
+    "statement": "Satisfying $m + r = 2j$ guarantees that a planar pin-jointed truss is both statically determinate and geometrically stable.",
+    "isTrue": false,
+    "correction": "The count $m + r = 2j$ is only a necessary condition; improper support alignment or missing panel bracing can still make the truss unstable.",
+    "reference": "Structural analysis: truss determinacy",
+    "topic": "Loads, beams, frames and trusses",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-008",
+    "subjectCode": "CSTR",
+    "statement": "At an unloaded truss joint where two collinear members meet a single non-collinear third member, the third member carries zero force.",
+    "isTrue": true,
+    "correction": "Summing forces perpendicular to the two collinear members leaves only the component of the third member, forcing it to zero.",
+    "reference": "Statics: zero-force members",
+    "topic": "Loads, beams, frames and trusses"
+  },
+  {
+    "id": "lt-cstr-009",
+    "subjectCode": "CSTR",
+    "statement": "In NSCP 2015 strength design, wind uplift overturning checks use $1.2D + 1.0W$ so that dead load provides a conservative stabilizing margin.",
+    "isTrue": false,
+    "correction": "When dead load counteracts uplift or overturning, NSCP 2015 uses $0.9D + 1.0W$ (a lower bound on $D$), not $1.2D$.",
+    "reference": "NSCP 2015: load combinations",
+    "topic": "Loads, beams, frames and trusses",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-010",
+    "subjectCode": "CSTR",
+    "statement": "In a three-hinged frame, the internal hinge forces the internal bending moment to zero at that joint and provides one extra equilibrium equation.",
+    "isTrue": true,
+    "correction": "Setting $\\Sigma M_{\\text{hinge}} = 0$ for one separated half of the frame yields the fourth equation needed to find all four pin-support reaction components.",
+    "reference": "Structural analysis: three-hinged frames",
+    "topic": "Loads, beams, frames and trusses",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-011",
+    "subjectCode": "CSTR",
+    "statement": "In a thin-walled cylindrical pressure vessel, the circumferential (hoop) stress is twice the longitudinal axial stress.",
+    "isTrue": true,
+    "correction": "Hoop stress is $pD/2t$ and longitudinal stress is $pD/4t$.",
+    "reference": "Mechanics of materials: thin-walled pressure vessels",
+    "topic": "Stress, strain and mechanics of materials",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-012",
+    "subjectCode": "CSTR",
+    "statement": "For a solid rectangular beam under vertical shear, the maximum transverse shear stress occurs at the extreme top and bottom fibers.",
+    "isTrue": false,
+    "correction": "The maximum transverse shear stress ($1.5V/A$) occurs at the neutral axis, while the extreme fibers have zero shear stress.",
+    "reference": "Mechanics of materials: transverse shear stress",
+    "topic": "Stress, strain and mechanics of materials",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-013",
+    "subjectCode": "CSTR",
+    "statement": "When a statically determinate steel truss undergoes a uniform temperature rise with no external loads, all member forces remain zero.",
+    "isTrue": true,
+    "correction": "With no redundant members or supports, the bars expand freely, so no force develops.",
+    "reference": "Structural analysis: thermal effects",
+    "topic": "Stress, strain and mechanics of materials"
+  },
+  {
+    "id": "lt-cstr-014",
+    "subjectCode": "CSTR",
+    "statement": "The Euler buckling load of a pin-ended column is independent of the steel's yield strength as long as buckling occurs elastically.",
+    "isTrue": true,
+    "correction": "$P_{cr} = \\pi^2EI/(KL)^2$ depends on stiffness and length, not on $F_y$.",
+    "reference": "Mechanics of materials: Euler buckling",
+    "topic": "Stress, strain and mechanics of materials",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-015",
+    "subjectCode": "CSTR",
+    "statement": "In the conjugate beam method, a fixed support on the real beam must also be modeled as a fixed support on the conjugate beam.",
+    "isTrue": false,
+    "correction": "A real fixed support (zero slope and deflection) maps to a free end (zero shear and moment) on the conjugate beam.",
+    "reference": "Structural analysis: conjugate beam method",
+    "topic": "Deflection and indeterminate structures"
+  },
+  {
+    "id": "lt-cstr-016",
+    "subjectCode": "CSTR",
+    "statement": "In Hardy Cross moment distribution for a prismatic member, a moment applied at one end induces a carry-over moment of one-half at a fixed far end.",
+    "isTrue": true,
+    "correction": "The carry-over factor of a prismatic member with a fixed far end is $1/2$.",
+    "reference": "Structural analysis: moment distribution",
+    "topic": "Deflection and indeterminate structures",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-017",
+    "subjectCode": "CSTR",
+    "statement": "When a propped cantilever beam carries a uniform load over its entire span, the roller prop carries half of the total downward load.",
+    "isTrue": false,
+    "correction": "By consistent deformation, the roller prop of a uniform-load propped cantilever carries $3wL/8$ (37.5%), while the fixed end carries $5wL/8$.",
+    "reference": "Structural analysis: propped cantilevers",
+    "topic": "Deflection and indeterminate structures",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-018",
+    "subjectCode": "CSTR",
+    "statement": "By Maxwell's reciprocal theorem, the deflection at point A due to a unit load at B equals the deflection at point B due to a unit load at A.",
+    "isTrue": true,
+    "correction": "This holds for any linear elastic structure on unyielding supports.",
+    "reference": "Structural analysis: reciprocal theorem",
+    "topic": "Deflection and indeterminate structures"
+  },
+  {
+    "id": "lt-cstr-019",
+    "subjectCode": "CSTR",
+    "statement": "By the Müller-Breslau principle, the influence line for bending moment in any statically indeterminate beam consists solely of straight-line segments.",
+    "isTrue": false,
+    "correction": "Only statically determinate beams have straight-line influence lines; indeterminate beams bend elastically and produce curved influence lines.",
+    "reference": "Structural analysis: Müller-Breslau principle",
+    "topic": "Influence lines, moving loads and pattern loading"
+  },
+  {
+    "id": "lt-cstr-020",
+    "subjectCode": "CSTR",
+    "statement": "To maximize the negative bending moment at an interior support of a continuous beam, live load should be placed on both spans adjacent to that support.",
+    "isTrue": true,
+    "correction": "Loading the two adjacent spans, then alternate spans beyond them, gives the largest hogging moment.",
+    "reference": "Structural analysis: pattern loading",
+    "topic": "Influence lines, moving loads and pattern loading"
+  },
+  {
+    "id": "lt-cstr-021",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015, the stress-block factor $\\beta_1$ remains $0.85$ for all concrete strengths $f'_c$ up to $56\\text{ MPa}$.",
+    "isTrue": false,
+    "correction": "$\\beta_1 = 0.85$ only for $f'_c \\le 28\\text{ MPa}$; it decreases by $0.05$ per $7\\text{ MPa}$ above $28\\text{ MPa}$ down to $0.65$ at $56\\text{ MPa}$.",
+    "reference": "NSCP 2015 (ACI 318-14 based), rectangular stress block",
+    "topic": "Reinforced concrete: flexure",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-022",
+    "subjectCode": "CSTR",
+    "statement": "A T-beam under positive bending behaves as a rectangular beam of width $b_f$ whenever the compression block depth $a$ does not exceed the flange thickness $h_f$.",
+    "isTrue": true,
+    "correction": "When $a \\le h_f$, the entire compression zone lies within the flange of width $b_f$, and cracked concrete below the neutral axis is neglected.",
+    "reference": "NSCP 2015 (ACI 318-14 based), T-beam flexure",
+    "topic": "Reinforced concrete: flexure",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-023",
+    "subjectCode": "CSTR",
+    "statement": "In a doubly reinforced beam, compression steel $A'_s$ always yields at nominal flexural strength regardless of its depth $d'$ from the compression face.",
+    "isTrue": false,
+    "correction": "Compression steel yields only when $f'_s = 600(c - d')/c \\ge f_y$; for shallow neutral axes, $f'_s < f_y$ must be used.",
+    "reference": "NSCP 2015 (ACI 318-14 based), doubly reinforced beams",
+    "topic": "Reinforced concrete: flexure",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-024",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015, the strength reduction factor $\\phi$ for shear and torsion in reinforced concrete is $0.75$.",
+    "isTrue": true,
+    "correction": "NSCP 2015 specifies $\\phi = 0.75$ for both shear and torsion.",
+    "reference": "NSCP 2015 (ACI 318-14 based), strength reduction factors",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-025",
+    "subjectCode": "CSTR",
+    "statement": "For a standard $90^\\circ$ hook in tension, the straight-bar top-bar factor $\\psi_t = 1.3$ is applied to increase the basic hook development length $l_{dh}$.",
+    "isTrue": false,
+    "correction": "The basic hook development length $l_{dh} = 0.24 f_y \\psi_e d_b / (\\lambda\\sqrt{f'_c})$ uses the coating factor $\\psi_e$ and $\\lambda$, not the straight-bar factor $\\psi_t$.",
+    "reference": "NSCP 2015 (ACI 318-14 based), hook development length",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-026",
+    "subjectCode": "CSTR",
+    "statement": "When stirrup shear $V_s$ exceeds $0.33\\sqrt{f'_c}\\,b_w d$, NSCP 2015 halves the maximum vertical stirrup spacing limits to $\\min(d/4,\\ 300\\text{ mm})$.",
+    "isTrue": true,
+    "correction": "The standard spacing limit $\\min(d/2,\\ 600\\text{ mm})$ tightens to $\\min(d/4,\\ 300\\text{ mm})$ once $V_s > 0.33\\sqrt{f'_c}\\,b_w d$.",
+    "reference": "NSCP 2015 (ACI 318-14 based), maximum stirrup spacing",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-027",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015, the longitudinal reinforcement ratio $\\rho_g$ of a nonprestressed concrete column may be as low as $0.005$ if axial capacity is adequate.",
+    "isTrue": false,
+    "correction": "NSCP 2015 requires $0.01 \\le \\rho_g \\le 0.08$ in columns; $0.005 A_g$ is the minimum for interface dowels, not column longitudinal steel.",
+    "reference": "NSCP 2015 (ACI 318-14 based), column reinforcement limits",
+    "topic": "Reinforced concrete: columns and footings",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-028",
+    "subjectCode": "CSTR",
+    "statement": "In spread footing design, the plan area is proportioned using unfactored service loads and net allowable soil bearing pressure, while footing thickness and steel use factored loads.",
+    "isTrue": true,
+    "correction": "Allowable soil bearing pressure already includes a geotechnical safety factor, whereas structural concrete strength checks require LRFD factored loads.",
+    "reference": "NSCP 2015 (ACI 318-14 based), footing design",
+    "topic": "Reinforced concrete: columns and footings",
+    "math": false
+  },
+  {
+    "id": "lt-cstr-029",
+    "subjectCode": "CSTR",
+    "statement": "For a spread footing supporting a concrete column, two-way punching shear is checked at a distance $d$ from the column faces, while one-way shear is checked at $d/2$.",
+    "isTrue": false,
+    "correction": "Two-way punching shear is checked at $d/2$ from the column faces, whereas one-way (beam) shear is checked at $d$ from the column face.",
+    "reference": "NSCP 2015 (ACI 318-14 based), footing shear critical sections",
+    "topic": "Reinforced concrete: columns and footings",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-030",
+    "subjectCode": "CSTR",
+    "statement": "For concrete cast against and permanently exposed to earth, such as the bottom of a spread footing, NSCP 2015 requires at least $75\\text{ mm}$ of clear cover.",
+    "isTrue": true,
+    "correction": "NSCP 2015 specifies $75\\text{ mm}$ minimum cover for concrete cast directly against ground.",
+    "reference": "NSCP 2015 (ACI 318-14 based), concrete cover",
+    "topic": "Reinforced concrete: columns and footings",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-031",
+    "subjectCode": "CSTR",
+    "statement": "Elastic shortening of concrete is an immediate prestress loss in a pretensioned member, whereas creep and shrinkage are time-dependent losses.",
+    "isTrue": true,
+    "correction": "This statement is true: elastic shortening occurs at tendon release, while creep, shrinkage, and relaxation develop over time.",
+    "reference": "NSCP 2015, prestress losses",
+    "topic": "Prestressed concrete"
+  },
+  {
+    "id": "lt-cstr-032",
+    "subjectCode": "CSTR",
+    "statement": "In a simply supported prestressed beam with a parabolic tendon of midspan sag $e$, the upward equivalent load is $w = 4 P_e e / L^2$.",
+    "isTrue": false,
+    "correction": "For a parabolic tendon, the uniform upward balanced load is $w = 8 P_e e / L^2$, not $4 P_e e / L^2$.",
+    "reference": "Prestressed concrete: load-balancing method",
+    "topic": "Prestressed concrete",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-033",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015 (ACI 318-14 based), the allowable extreme-fiber compression in a prestressed beam at sustained service load ($0.45 f'_c$) is stricter than at total service load ($0.60 f'_c$).",
+    "isTrue": true,
+    "correction": "This statement is true: sustained service compression is limited to $0.45 f'_c$, while total service compression is limited to $0.60 f'_c$.",
+    "reference": "NSCP 2015, serviceability stress limits",
+    "topic": "Prestressed concrete",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-034",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015 (AISC 360-10 based) LRFD, a continuously laterally braced compact steel I-beam has nominal flexural strength $M_n = F_y S_x$ based on the elastic section modulus.",
+    "isTrue": false,
+    "correction": "A compact, laterally braced I-beam reaches its full plastic moment $M_n = F_y Z_x$ based on the plastic section modulus $Z_x$, not $S_x$.",
+    "reference": "NSCP 2015, flexural strength of compact beams",
+    "topic": "Steel and timber beams and columns",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-035",
+    "subjectCode": "CSTR",
+    "statement": "For a steel column with identical unbraced lengths and end conditions about both principal axes, buckling is governed by the smaller radius of gyration $r_y$.",
+    "isTrue": true,
+    "correction": "This statement is true: a smaller radius of gyration produces a larger slenderness ratio $KL/r$ and lower critical buckling stress.",
+    "reference": "NSCP 2015, flexural buckling of columns",
+    "topic": "Steel and timber beams and columns",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-036",
+    "subjectCode": "CSTR",
+    "statement": "In NSCP 2015 Chapter 6 timber beam design, the critical section for horizontal shear must always be taken directly at the face of the support without any $d$-distance reduction.",
+    "isTrue": false,
+    "correction": "When loads act on the top edge, NSCP 2015 Chapter 6 permits evaluating horizontal shear at a distance $d$ from the face of the support.",
+    "reference": "NSCP 2015 Chapter 6, timber horizontal shear",
+    "topic": "Steel and timber beams and columns",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-037",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015 (AISC 360-10 based), the net hole width for tension members is taken as the nominal hole dimension plus $2\\text{ mm}$ (or bolt diameter plus $4\\text{ mm}$ for standard holes up to $22\\text{ mm}$).",
+    "isTrue": true,
+    "correction": "This statement is true: NSCP 2015 adds $2\\text{ mm}$ to the nominal hole dimension for damage allowance.",
+    "reference": "NSCP 2015, net area of tension members",
+    "topic": "Tension members and connections",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-038",
+    "subjectCode": "CSTR",
+    "statement": "An A325-N bolt (threads included in the shear plane) has a higher nominal shear strength $F_{nv}$ than an A325-X bolt (threads excluded from the shear plane).",
+    "isTrue": false,
+    "correction": "A325-X bolts have a higher nominal shear stress ($469\\text{ MPa}$) than A325-N bolts ($372\\text{ MPa}$) because the full unthreaded shank resists shear.",
+    "reference": "NSCP 2015, high-strength bolt shear",
+    "topic": "Tension members and connections",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-039",
+    "subjectCode": "CSTR",
+    "statement": "When computing the fineness modulus of fine aggregate, the cumulative percentage retained on the bottom pan is excluded from the summation.",
+    "isTrue": true,
+    "correction": "This statement is true: fineness modulus sums cumulative percent retained on the $150\\text{ }\\mu\\text{m}$ and coarser standard sieves only, excluding the pan.",
+    "reference": "ASTM C136 / C33, fineness modulus",
+    "topic": "Construction materials testing and mix design",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-040",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015, drilled concrete cores are considered adequate if their average strength is at least $0.75 f'_c$ and no single core is below $0.65 f'_c$.",
+    "isTrue": false,
+    "correction": "NSCP 2015 requires the average of three cores to be at least $0.85 f'_c$ and no single core to be less than $0.75 f'_c$.",
+    "reference": "NSCP 2015 / ACI 318-14, core test adequacy",
+    "topic": "Construction materials testing and mix design",
+    "math": true
+  }
+]
