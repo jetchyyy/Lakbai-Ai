@@ -12,3 +12,49 @@ def mpec_020():
 
 def mpec_030():
     return max(115, 115, 230)
+
+
+def mpec_041():
+    need = 18 + 1.25 * 32
+    return min(r for r in (40, 50, 60, 70) if r >= need)
+
+
+def mpec_042():
+    return 40 + 1.25 * 80
+
+
+def mpec_043():
+    return 150 * 24
+
+
+def mpec_044():
+    return 3000 + 0.35 * (9000 - 3000)
+
+
+def mpec_045():
+    return 250 * 28
+
+
+def mpec_046():
+    connected = 90 * 180
+    return 10000 + 0.5 * (connected - 10000)
+
+
+def mpec_047():
+    return 200 + 0.7 * (320 - 200)
+
+
+def mpec_048():
+    return 0.05 * 230 - 4.6
+
+
+def mpec_049():
+    return min(r for r in (100, 110, 125, 150, 175, 200) if r >= 137)
+
+
+def mpec_067():
+    return ceil(14400 / (2 * 1800))
+
+
+def mpec_068():
+    return 0.8 * 30

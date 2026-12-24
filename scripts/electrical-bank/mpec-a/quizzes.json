@@ -638,5 +638,453 @@
   "topic": "Installation requirements and definitions",
   "reference": "PEC-008 (PEC)",
   "category": "theory"
+ },
+ {
+  "id": "mpec-041",
+  "question": "A branch circuit will carry 18 A of noncontinuous load and 32 A of continuous load. Standard breaker ratings near these values are 40, 50, 60 and 70 A. What is the smallest breaker rating that meets the code rule?",
+  "options": [
+   "40 A",
+   "60 A",
+   "50 A",
+   "70 A"
+  ],
+  "answer": 1,
+  "explanation": "Given: noncontinuous = 18 A; continuous = 32 A\nFormula: rating not less than noncontinuous + 1.25 x continuous\nSubstitution: 18 + 1.25(32) = 58 A, then the next standard rating\nAnswer: 60 A\n40 A counts only 1.25 x 32 and forgets the noncontinuous load. 50 A adds 18 and 32 with no 125% factor. 70 A applies 125% to the whole 50 A, giving 62.5 A, and rounds up.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-031 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-042",
+  "question": "A feeder to a commercial panel carries 40 A of noncontinuous load and 80 A of continuous load. Before any other correction, what minimum ampacity must the feeder conductors have?",
+  "options": [
+   "140 A",
+   "120 A",
+   "130 A",
+   "150 A"
+  ],
+  "answer": 0,
+  "explanation": "Given: noncontinuous = 40 A; continuous = 80 A\nFormula: ampacity not less than noncontinuous + 1.25 x continuous\nSubstitution: 40 + 1.25(80)\nAnswer: 140 A\n120 A simply adds the two loads. 130 A puts the 125% on the noncontinuous load instead. 150 A puts 125% on both loads.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-032 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-043",
+  "question": "A one-family house has a floor area of 150 m² to be counted for general lighting at the code figure of 24 VA per square metre. What is the general lighting load before any demand factor?",
+  "options": [
+   "3,000 VA",
+   "3,210 VA",
+   "3,600 VA",
+   "4,200 VA"
+  ],
+  "answer": 2,
+  "explanation": "Given: area = 150 m²; unit load = 24 VA/m²\nFormula: load = area x unit load\nSubstitution: 150 x 24\nAnswer: 3,600 VA\n3,000 VA keeps only the first block of the dwelling demand table. 3,210 VA applies that demand table although the question asks for the load before it. 4,200 VA uses the office figure of 28 VA/m².",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-043 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-044",
+  "question": "A dwelling's general lighting load totals 9,000 VA. The demand factors are: first 3,000 VA at 100%, the next part up to 120,000 VA at 35%. What demand load goes into the feeder computation?",
+  "options": [
+   "2,100 VA",
+   "5,100 VA",
+   "3,150 VA",
+   "9,000 VA"
+  ],
+  "answer": 1,
+  "explanation": "Given: load = 9,000 VA; first 3,000 VA at 100%, the rest at 35%\nFormula: demand = 3,000 + 0.35 x (load - 3,000)\nSubstitution: 3,000 + 0.35(6,000)\nAnswer: 5,100 VA\n2,100 VA takes 35% of the excess and leaves out the first 3,000 VA. 3,150 VA applies 35% to all 9,000 VA. 9,000 VA uses no demand factor.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-048 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-045",
+  "question": "An office floor of 250 m² is computed for general lighting at 28 VA per square metre, the code figure for office buildings. What is the load?",
+  "options": [
+   "3,500 VA",
+   "7,000 VA",
+   "6,000 VA",
+   "8,750 VA"
+  ],
+  "answer": 1,
+  "explanation": "Given: area = 250 m²; unit load = 28 VA/m²\nFormula: load = area x unit load\nSubstitution: 250 x 28\nAnswer: 7,000 VA\n3,500 VA halves the result as if a demand factor applied. 6,000 VA uses the dwelling figure of 24 VA/m². 8,750 VA adds a further 25% that the question does not ask for.",
+  "difficulty": "easy",
+  "topic": "Wiring and protection",
+  "reference": "PEC-044 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-046",
+  "question": "A commercial building has 90 duplex receptacles, each on its own yoke and counted at 180 VA. For non-dwelling receptacle loads, the first 10 kVA is taken at 100% and the rest at 50%. What is the demand load?",
+  "options": [
+   "8,100 VA",
+   "13,100 VA",
+   "16,200 VA",
+   "21,200 VA"
+  ],
+  "answer": 1,
+  "explanation": "Given: 90 yokes at 180 VA; first 10,000 VA at 100%, rest at 50%\nFormula: connected = yokes x 180; demand = 10,000 + 0.5 x (connected - 10,000)\nSubstitution: 90 x 180 = 16,200 VA; 10,000 + 0.5(6,200)\nAnswer: 13,100 VA\n8,100 VA takes 50% of the whole load. 16,200 VA uses no demand factor. 21,200 VA counts each duplex as two receptacles of 180 VA each.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-049 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-047",
+  "question": "The maximum unbalanced load on a service neutral is computed as 320 A. The code allows 70% demand on the portion above 200 A. What neutral load may be used?",
+  "options": [
+   "284 A",
+   "84 A",
+   "224 A",
+   "320 A"
+  ],
+  "answer": 0,
+  "explanation": "Given: unbalanced load = 320 A; 70% applies only above 200 A\nFormula: neutral load = 200 + 0.70 x (load - 200)\nSubstitution: 200 + 0.70(120)\nAnswer: 284 A\n84 A takes 70% of the excess and drops the first 200 A. 224 A applies 70% to the whole 320 A. 320 A applies no reduction.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-050 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-048",
+  "question": "A 230 V installation follows the code recommendation of not more than 5% total voltage drop on feeder plus branch circuit. The feeder already drops 4.6 V. How many volts may the branch circuit drop?",
+  "options": [
+   "6.9 V",
+   "2.3 V",
+   "11.5 V",
+   "16.1 V"
+  ],
+  "answer": 0,
+  "explanation": "Given: supply = 230 V; total limit 5%; feeder drop = 4.6 V\nFormula: branch drop = 0.05 x 230 - feeder drop\nSubstitution: 11.5 - 4.6\nAnswer: 6.9 V\n2.3 V takes the feeder drop off twice. 11.5 V gives the whole 5% to the branch circuit. 16.1 V adds the feeder drop instead of subtracting it. The 5% is a recommendation in an informational note, not a mandatory rule.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-081 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-049",
+  "question": "A calculation shows that a feeder breaker must be rated at least 137 A. Breakers on the market include 125, 140, 150 and 175 A frames, but only standard code ratings are to be used. Which is the smallest suitable rating?",
+  "options": [
+   "125 A",
+   "140 A",
+   "175 A",
+   "150 A"
+  ],
+  "answer": 3,
+  "explanation": "Given: required rating at least 137 A\nFormula: smallest standard rating not below the requirement (..., 100, 110, 125, 150, 175, 200, ...)\nSubstitution: 125 is below 137 and the next standard step is 150\nAnswer: 150 A\n125 A is standard but too small. 140 A is above 137 but is not in the standard list. 175 A is standard but is not the smallest that works.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-052 (PEC Part 1: 2017)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-050",
+  "question": "You are roughing in a house bathroom with one receptacle beside the lavatory. What protection does the code require for it?",
+  "options": [
+   "Arc-fault circuit-interrupter protection only",
+   "Ground-fault circuit-interrupter protection",
+   "A separate fused disconnect in the bathroom",
+   "Surge protection placed at the receptacle"
+  ],
+  "answer": 1,
+  "explanation": "Receptacles in dwelling-unit bathrooms need ground-fault circuit-interrupter (GFCI) protection, because wet hands and floors make leakage to ground through a person likely.\nArc-fault protection answers a different hazard, a fused disconnect does not trip on small leakage current, and surge protection guards equipment rather than people.",
+  "difficulty": "easy",
+  "topic": "Wiring and protection",
+  "reference": "PEC-033 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-051",
+  "question": "A homeowner wants a plain receptacle on the outside wall by the front gate, fed from an ordinary breaker, saying it is only for a Christmas light string. What should you do?",
+  "options": [
+   "Provide ground-fault protection, since outdoor dwelling receptacles need it",
+   "Install it plain, since a light string draws only a very small current",
+   "Install it plain, since the rule covers only bathrooms inside a dwelling",
+   "Use a bigger breaker so the light string never trips the circuit outdoors"
+  ],
+  "answer": 0,
+  "explanation": "Outdoor receptacles of dwelling units need ground-fault circuit-interrupter protection.\nThe size of the load does not remove the shock risk, the rule is not limited to bathrooms, and a bigger breaker does nothing to protect a person from leakage current.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-034 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-052",
+  "question": "A maintenance man wants to put two 60 A fuses side by side in parallel to carry a 110 A load, instead of buying a larger fuse. What does the code say?",
+  "options": [
+   "Allowed, provided both fuses are of the same make and rating",
+   "Allowed, provided the two fuses are mounted in one enclosure",
+   "Allowed, provided the load stays below the sum of the ratings",
+   "Not allowed, unless factory-assembled and approved as one unit"
+  ],
+  "answer": 3,
+  "explanation": "Fuses and circuit breakers are not connected in parallel unless they are factory-assembled and approved as a single unit, since the current may not divide equally.\nMatching make, sharing an enclosure and keeping the load under the sum do not make a field-made parallel set acceptable.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-053 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-053",
+  "question": "A contractor plans to mount the breaker panel behind a fixed built-in cabinet, so it is reached only by unscrewing the cabinet back. What is the problem?",
+  "options": [
+   "Overcurrent devices may be hidden if their circuits are clearly labelled",
+   "Overcurrent devices must be readily accessible, with limited exceptions",
+   "Overcurrent devices may be hidden if the cabinet back is made of metal",
+   "Overcurrent devices must only be accessible to a licensed electrician"
+  ],
+  "answer": 1,
+  "explanation": "Overcurrent devices must be readily accessible, apart from the cases the code allows, so that they can be operated or reset without removing fixed parts.\nLabels and a metal back do not restore access, and ready access is not limited to electricians.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-054 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-054",
+  "question": "A mall tenant asks for a second utility service to the same building just because it wants its own meter base beside its stall. Which is a recognized reason for an additional service?",
+  "options": [
+   "A supply for a fire pump or for emergency systems",
+   "A tenant wishing to have a shorter feeder to a stall",
+   "A tenant wishing to split its own lighting and outlets",
+   "An owner wishing to avoid upsizing the main breaker"
+  ],
+  "answer": 0,
+  "explanation": "A building is normally supplied by only one service; additional services are permitted for special cases such as fire pumps and emergency systems.\nA shorter feeder, splitting a tenant's lighting from outlets and avoiding a larger main breaker are conveniences, not those special cases.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-057 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-055",
+  "question": "A factory on a 400 V system has a computed load of 2,600 A. Which statement about additional services is right?",
+  "options": [
+   "They are barred, since a building may never have more than one service",
+   "They are permitted, since the load exceeds 2,000 A at 600 V or less",
+   "They are permitted only if the supply voltage is raised above 600 V",
+   "They are permitted only for loads that exceed 6,000 A at this voltage"
+  ],
+  "answer": 1,
+  "explanation": "Additional services are permitted where the load exceeds 2,000 A at 600 V or less, and this 400 V load is 2,600 A.\nThe one-service rule has exceptions, the voltage does not need to rise, and the threshold is 2,000 A, not 6,000 A.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-058 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-056",
+  "question": "What is the smallest copper service-lateral conductor the code allows in the general case?",
+  "options": [
+   "2.0 mm²",
+   "5.5 mm²",
+   "3.5 mm²",
+   "8.0 mm²"
+  ],
+  "answer": 1,
+  "explanation": "Service-lateral copper conductors are not smaller than 5.5 mm².\n2.0 mm² is the common minimum for branch-circuit wiring, 3.5 mm² is allowed only for a service feeding one limited branch circuit, and 8.0 mm² is larger than the minimum asked.",
+  "difficulty": "easy",
+  "topic": "Wiring and protection",
+  "reference": "PEC-059 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-057",
+  "question": "A small roadside billboard light is supplied by its own service feeding a single limited branch circuit, and nothing else. What is the smallest copper service-entrance conductor the code permits here?",
+  "options": [
+   "2.0 mm²",
+   "5.5 mm²",
+   "3.5 mm²",
+   "8.0 mm²"
+  ],
+  "answer": 2,
+  "explanation": "A service supplying only a single limited branch circuit may use service-entrance conductors as small as 3.5 mm² copper.\n2.0 mm² is a branch-circuit minimum and is too small for a service, while 5.5 mm² (the lateral minimum) and 8.0 mm² are not the smallest permitted for this special case.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-060 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-058",
+  "question": "A one-family house will have nine 2-wire branch circuits. What is the smallest rating of its service disconnect?",
+  "options": [
+   "30 A",
+   "100 A",
+   "60 A",
+   "75 A"
+  ],
+  "answer": 1,
+  "explanation": "A one-family dwelling with six or more 2-wire branch circuits needs a service disconnect rated at least 100 A, and nine circuits fall in that group.\n30 A is the figure for two branch circuits, 60 A is the minimum for a large computed load in the general rule, and 75 A has no basis in this rule.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-061 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-059",
+  "question": "A warehouse service is planned with eight separate breakers grouped beside the meter as the service disconnecting means, with no main. Why is this not acceptable?",
+  "options": [
+   "The service disconnect must be one breaker, so two or more are barred",
+   "The service disconnect may have eight if each is labelled for its load",
+   "The service disconnect may have eight if they sit in one enclosure",
+   "The service disconnect may be at most six switches or breakers, grouped"
+  ],
+  "answer": 3,
+  "explanation": "The service disconnecting means is at most six switches or breakers, grouped together. Eight exceeds that, so a main breaker or a smaller number of devices is needed.\nUp to six are allowed, not only one, and neither labels nor a common enclosure raise the limit.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-064 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-060",
+  "question": "A service drop will pass over a public street where trucks travel. What minimum vertical clearance should you give it?",
+  "options": [
+   "3,000 mm",
+   "3,700 mm",
+   "4,600 mm",
+   "5,500 mm"
+  ],
+  "answer": 3,
+  "explanation": "Service-drop conductors over public streets, roads, truck parking areas and non-residential driveways need at least 5,500 mm of vertical clearance.\n3,000 mm, 3,700 mm and 4,600 mm are lower heights that would leave too little room for a truck on a public street.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-065 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-061",
+  "question": "A single ground rod at a house tests at 40 ohms to ground, and the owner does not want any more digging. What must you do?",
+  "options": [
+   "Accept the rod, since any reading below 50 ohms is considered good",
+   "Add one more electrode, since the single rod is above 25 ohms",
+   "Drive the same rod deeper only until it reads below 100 ohms",
+   "Remove the rod and rely on the neutral of the utility service"
+  ],
+  "answer": 1,
+  "explanation": "A single rod, pipe or plate electrode that does not reach 25 ohms or less must be supplemented by one more electrode.\nThe limit is not 50 or 100 ohms, and relying on the utility neutral alone leaves the premises without the required electrode.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-069 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-062",
+  "question": "A crew hits rock and wants to cut a 2,400 mm ground rod to 1,500 mm and drive the short piece. What is wrong with that?",
+  "options": [
+   "A rod electrode needs only 1,500 mm if a second rod is installed",
+   "A rod electrode needs no set length if the clamp is made of bronze",
+   "A rod electrode needs at least 2,400 mm in contact with the soil",
+   "A rod electrode needs 3,000 mm in contact, so cutting is allowed"
+  ],
+  "answer": 2,
+  "explanation": "Rod and pipe electrodes must have at least 2,400 mm in contact with the soil, so a 1,500 mm piece is too short.\nA second rod does not shorten the required length, the clamp material does not affect it, and 3,000 mm is the figure used for a water pipe, which would not justify cutting.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-070 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-063",
+  "question": "The old steel water pipe of a house is proposed as a grounding electrode. About 1,200 mm of it is buried, then it turns into plastic pipe. Can it serve?",
+  "options": [
+   "Yes, any length of buried metal water pipe qualifies as an electrode",
+   "Yes, since 1,200 mm is more than the 750 mm needed for a ground ring",
+   "No, a metal water pipe can never be used as a grounding electrode",
+   "No, a metal water pipe needs 3,000 mm or more in contact with earth"
+  ],
+  "answer": 3,
+  "explanation": "A metal underground water pipe serves as an electrode when it is in contact with earth for 3,000 mm or more; this one has 1,200 mm.\nShort lengths do not qualify, the 750 mm figure is the burial depth for a ground ring, and a long enough metal pipe can be used.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-074 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-064",
+  "question": "A 60 A feeder is being run to a subpanel. From which item is the size of its equipment grounding conductor chosen?",
+  "options": [
+   "The size of the largest ungrounded service-entrance wire",
+   "The computed load in amperes on the subpanel it supplies",
+   "The number of branch breakers installed in the subpanel",
+   "The rating of the overcurrent device ahead of the circuit"
+  ],
+  "answer": 3,
+  "explanation": "Equipment grounding conductor size is chosen from the rating of the overcurrent device ahead of the circuit; the code table gives 5.5 mm² copper for 60 A.\nThe largest service-entrance conductor sizes the grounding electrode conductor, and neither the computed load nor the number of breakers is used.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-078 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-065",
+  "question": "Inside the service equipment a screw connects the neutral bar to the metal enclosure and the equipment grounding bar. What is it and what is it for?",
+  "options": [
+   "The grounding electrode conductor, running from the panel to the earth",
+   "The equipment grounding conductor, protecting one branch circuit run",
+   "The neutral splice, carrying the unbalanced load back to the utility",
+   "The main bonding jumper, joining the grounded and grounding conductors"
+  ],
+  "answer": 3,
+  "explanation": "The main bonding jumper, which may be a wire, bus or screw, joins the grounded conductor to the equipment grounding conductors and the service enclosure at the service.\nThe grounding electrode conductor goes to the electrode, an equipment grounding conductor runs with a circuit, and the screw is not the load-carrying neutral splice.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-079 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-066",
+  "question": "Which covering identifies an insulated equipment grounding conductor?",
+  "options": [
+   "Continuous white, or white with green stripes",
+   "Continuous gray, or gray with yellow stripes",
+   "Continuous green, or green with yellow stripes",
+   "Continuous red, or red with a green stripe"
+  ],
+  "answer": 2,
+  "explanation": "An insulated equipment grounding conductor has a continuous green finish, or green with one or more yellow stripes.\nWhite and gray identify the grounded (neutral) conductor, and red is used as an ungrounded conductor colour.",
+  "difficulty": "easy",
+  "topic": "Wiring and protection",
+  "reference": "PEC-029 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-067",
+  "question": "A dwelling living room has one unbroken wall space 14.4 m long between two doorways. No point along the floor line may be more than 1,800 mm from a receptacle. What is the fewest receptacle outlets that wall needs?",
+  "options": [
+   "2",
+   "5",
+   "4",
+   "8"
+  ],
+  "answer": 2,
+  "explanation": "Given: wall length 14.4 m; reach 1.8 m on each side of a receptacle\nFormula: one outlet covers 2 x 1.8 = 3.6 m of wall; number = length / 3.6, rounded up\nSubstitution: 14.4 / 3.6\nAnswer: 4\n2 lets each outlet cover 3.6 m on each side. 5 puts an outlet at each end of the wall and then every 3.6 m. 8 lets each outlet cover only 1.8 m in all.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-037 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-068",
+  "question": "A single cord-and-plug connected machine will be the load on a 30 A branch circuit. What is the largest rating the equipment may have?",
+  "options": [
+   "15 A",
+   "30 A",
+   "37.5 A",
+   "24 A"
+  ],
+  "answer": 3,
+  "explanation": "Given: branch circuit 30 A; one cord-and-plug connected utilization equipment\nFormula: equipment rating not more than 80% of the circuit rating\nSubstitution: 0.80 x 30\nAnswer: 24 A\n15 A takes half the circuit rating. 30 A uses the full rating. 37.5 A divides by 0.80 instead of multiplying.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-041 (PEC)",
+  "category": "problem"
  }
 ]
