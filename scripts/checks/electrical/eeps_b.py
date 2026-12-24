@@ -260,3 +260,101 @@ def eeps_120():
     dc = 24 / 12
     ac = abs(100 / (12 + 16j))
     return sqrt(dc ** 2 + ac ** 2)
+
+
+def eeps_121():
+    vm = 12 * sqrt(2)
+    return _integral(lambda t: max(vm * sin(t) - 0.7, 0.0), 0.0, 2 * pi, 20000) / (2 * pi)
+
+
+def eeps_122():
+    charge = 0.5 / 120                 # load charge drawn between peaks
+    return charge / 2200e-6
+
+
+def eeps_123():
+    v, i = solve([('V', 's', 0, 20), ('R', 's', 'a', 200), ('R', 'a', 0, 600), ('V', 'a', 0, 12)])
+    return i[3] * 1000
+
+
+def eeps_124():
+    return _root(lambda rl: (18 - 10) / 160 - 10 / rl - 0.005, 50.0, 100000.0)
+
+
+def eeps_125():
+    # diodes as a 0.7 V drop plus a very small forward resistance; KCL at the common cathode
+    def surplus(va):
+        return sum(max(0.0, v - 0.7 - va) / 1e-3 for v in (9, 5)) - va / 2200
+    return _root(surplus, 0.0, 20.0) / 2200 * 1000
+
+
+def eeps_126():
+    ib = (12 - 0.7) / 470e3
+    return 12 - 100 * ib * 2200
+
+
+def eeps_127():
+    # nodal solution with the base-emitter as a 0.7 V drop and the collector current source beta * IB
+    v, i = solve([('V', 'cc', 0, 15), ('R', 'cc', 'b', 33e3), ('R', 'b', 0, 10e3), ('V', 'b', 'e', 0.7),
+                  ('R', 'e', 0, 1e3), ('F', 'cc', 'e', 100, 3)])
+    return i[4] * 1000
+
+
+def eeps_128():
+    return _root(lambda rb: 30 * (5 - 0.7) / rb - 5 * (24 - 0.2) / 240, 100.0, 1e6)
+
+
+def eeps_129():
+    k = 8e-3 / (4 - 2) ** 2
+    return k * (3.5 - 2) ** 2 * 1000
+
+
+def eeps_130():
+    v, _ = solve([('V', 'i', 0, 0.5), ('R', 'i', 'n', 4.7e3), ('R', 'n', 'o', 47e3), ('E', 'o', 0, 1e9, 0, 'n')])
+    return v['o']
+
+
+def eeps_131():
+    v, _ = solve([('V', 'x', 0, 1), ('V', 'y', 0, -3), ('R', 'x', 'n', 10e3), ('R', 'y', 'n', 20e3),
+                  ('R', 'n', 'o', 40e3), ('E', 'o', 0, 1e9, 0, 'n')])
+    return v['o']
+
+
+def eeps_132():
+    vm = 2.0
+    out = lambda t: max(-12.0, min(12.0, 10 * vm * sin(t)))
+    return _integral(lambda t: 1.0 if out(t) >= 11.999999 or out(t) <= -11.999999 else 0.0, 0.0, 2 * pi, 200000) / (2 * pi) * 100
+
+
+def eeps_133():
+    return _integral(lambda t: -2.0 / (100e3 * 1e-6), 0.0, 0.3)
+
+
+def eeps_135():
+    return 2e-3 * 10 ** (-6 / 10) * 10 ** (30 / 10) * 10 ** (-3 / 10) * 1000
+
+
+def eeps_136():
+    m = (150 - 50) / (150 + 50)
+    carrier = (150 + 50) / 2
+    wc, wm = 2 * pi * 50, 2 * pi
+    p = lambda a: _integral(lambda t: (a(t) * cos(wc * t)) ** 2, 0.0, 1.0, 20000)
+    total = p(lambda t: carrier * (1 + m * cos(wm * t)))
+    return (total / p(lambda t: carrier) - 1) / (total / p(lambda t: carrier)) * 100
+
+
+def eeps_137():
+    deviation, fm = 75e3, 15e3
+    beta = deviation / fm
+    return 2 * fm * (beta + 1) / 1000
+
+
+def eeps_138():
+    fs, f = 1000, 780
+    return min(abs(f - k * fs) for k in range(4))
+
+
+def eeps_139():
+    fif, f = 455e3, 1000e3
+    lo = f + fif
+    return (lo + fif) / 1000

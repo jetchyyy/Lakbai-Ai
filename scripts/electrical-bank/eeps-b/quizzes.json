@@ -1250,5 +1250,1010 @@
   "reference": "AC circuit analysis: superposition of frequencies",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "eeps-121",
+  "question": "A half-wave rectifier with a silicon diode ($0.7\\text{ V}$ drop) is fed by $12\\text{ V}$ rms and has a resistive load. What is the average load voltage?",
+  "options": [
+   "$9.91\\text{ V}$",
+   "$5.40\\text{ V}$",
+   "$5.06\\text{ V}$",
+   "$3.82\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V_m = 16.97$ V, drop $0.7$ V\nFormula: the diode conducts only while $v > 0.7$ V: $V_{dc} \\approx (V_m - 0.7)/\\pi$ less a small correction for the late start\nSubstitution: integrating $(16.97\\sin\\theta - 0.7)$ over the conduction angle and dividing by $2\\pi$\nAnswer: $5.06$ V\n$5.40\\text{ V}$ ignores the diode drop. $3.82\\text{ V}$ uses the rms value as the peak. $9.91\\text{ V}$ is a full-wave bridge result.",
+  "difficulty": "hard",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: rectifiers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-122",
+  "question": "A full-wave rectifier on a $60\\text{ Hz}$ supply feeds a $0.5\\text{ A}$ load with a $2\\,200\\,\\mu\\text{F}$ filter capacitor. What is the approximate peak-to-peak ripple voltage?",
+  "options": [
+   "$0.603\\text{ V}$",
+   "$0.947\\text{ V}$",
+   "$3.79\\text{ V}$",
+   "$1.89\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: ripple frequency $120$ Hz\nFormula: $V_r \\approx I/(f_rC)$\nSubstitution: $0.5/(120 \\times 0.0022)$\nAnswer: $1.89$ V\n$3.79\\text{ V}$ uses $60$ Hz, the half-wave ripple frequency. $0.947\\text{ V}$ halves the peak-to-peak value. $0.603\\text{ V}$ uses $\\omega$ in place of the ripple frequency.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: filters and ripple",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-123",
+  "question": "In the regulator shown, the zener holds $12\\text{ V}$ when it conducts. What current does the zener carry?",
+  "options": [
+   "$20.0\\text{ mA}$",
+   "$40.0\\text{ mA}$",
+   "$10.0\\text{ mA}$",
+   "$60.0\\text{ mA}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_s = 20$ V, $R_s = 200\\,\\Omega$, $R_L = 600\\,\\Omega$\nFormula: $I_Z = I_s - I_L$\nSubstitution: $I_s = 8/200 = 40$ mA, $I_L = 12/600 = 20$ mA\nAnswer: $20.0$ mA\n$40.0\\text{ mA}$ is the series resistor current. $60.0\\text{ mA}$ adds the two currents. $10.0\\text{ mA}$ takes half the load current.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: zener regulator",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "20 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "200 Ω"
+    },
+    {
+     "kind": "zener",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "12 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "600 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-124",
+  "question": "A $10\\text{ V}$ zener regulator has $18\\text{ V}$ input and a $160\\,\\Omega$ series resistor. The zener needs at least $5\\text{ mA}$ to stay in regulation. What is the smallest load resistance allowed?",
+  "options": [
+   "$200\\text{ Ω}$",
+   "$222\\text{ Ω}$",
+   "$182\\text{ Ω}$",
+   "$178\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I_s = 8/160 = 50$ mA\nFormula: $I_{L,max} = I_s - I_{Z,min}$, $R_{L,min} = V_Z/I_{L,max}$\nSubstitution: $10/0.045$\nAnswer: $222\\,\\Omega$\n$200\\text{ Ω}$ lets the zener current fall to zero. $182\\text{ Ω}$ adds the minimum zener current. $178\\text{ Ω}$ divides the series resistor voltage by the load current.",
+  "difficulty": "hard",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: zener regulator",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-125",
+  "question": "In the circuit shown, each silicon diode drops $0.7\\text{ V}$ when conducting. What current flows in the $2.2\\text{ k}\\Omega$ resistor?",
+  "options": [
+   "$4.09\\text{ mA}$",
+   "$1.95\\text{ mA}$",
+   "$5.73\\text{ mA}$",
+   "$3.77\\text{ mA}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: sources $9$ V and $5$ V, common cathodes\nFormula: the diode with the higher source conducts and reverse biases the other\nSubstitution: $v = 9 - 0.7 = 8.3$ V; $I = 8.3/2.2$ k$\\Omega$\nAnswer: $3.77$ mA\n$1.95\\text{ mA}$ lets the $5$ V diode conduct instead. $5.73\\text{ mA}$ adds the two diode outputs as if in series. $4.09\\text{ mA}$ neglects the diode drop.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: diode circuits",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      6
+     ],
+     "label": "9 V"
+    },
+    {
+     "kind": "diode",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      4,
+      6
+     ],
+     "label": "D1"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      6
+     ],
+     "to": [
+      6,
+      6
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      6
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "voltage-source",
+     "from": [
+      2,
+      0
+     ],
+     "to": [
+      2,
+      3
+     ],
+     "label": "5 V"
+    },
+    {
+     "kind": "diode",
+     "from": [
+      2,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "D2"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "2.2 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-126",
+  "question": "For the fixed-bias stage shown, with $V_{BE} = 0.7\\text{ V}$ and $\\beta = 100$, what is $V_{CE}$?",
+  "options": [
+   "$5.29\\text{ V}$",
+   "$6.71\\text{ V}$",
+   "$0.700\\text{ V}$",
+   "$11.9\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_{CC} = 12$ V, $R_B = 470$ k$\\Omega$, $R_C = 2.2$ k$\\Omega$\nFormula: $I_B = (V_{CC} - 0.7)/R_B$, $V_{CE} = V_{CC} - \\beta I_BR_C$\nSubstitution: $I_C = 2.404$ mA; $V_{CE} = 12 - 5.29$\nAnswer: $6.71$ V\n$5.29\\text{ V}$ is the drop across $R_C$. $11.9\\text{ V}$ uses the base current in $R_C$, omitting $\\beta$. $0.700\\text{ V}$ takes $V_{CE}$ equal to $V_{BE}$.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: BJT biasing",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      5
+     ],
+     "to": [
+      5,
+      3
+     ],
+     "label": "2.2 kΩ"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      5
+     ],
+     "to": [
+      2,
+      2
+     ],
+     "label": "470 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      2,
+      5
+     ],
+     "to": [
+      5,
+      5
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      2,
+      2
+     ],
+     "to": [
+      4,
+      2
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      5,
+      1
+     ],
+     "to": [
+      5,
+      0
+     ]
+    }
+   ],
+   "grounds": [
+    [
+     5,
+     0
+    ]
+   ],
+   "parts": [
+    {
+     "kind": "npn",
+     "at": [
+      5,
+      2
+     ],
+     "label": "β = 100"
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      3.5,
+      5
+     ],
+     "text": "+12 V"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-127",
+  "question": "For the voltage-divider biased transistor shown, take $V_{BE} = 0.7\\text{ V}$ and $\\beta = 100$, and do not neglect the base current. What is the emitter current?",
+  "options": [
+   "$0.321\\text{ mA}$",
+   "$2.79\\text{ mA}$",
+   "$2.59\\text{ mA}$",
+   "$3.49\\text{ mA}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V_{th} = 15(10)/43 = 3.49$ V, $R_{th} = 33 \\parallel 10 = 7.67$ k$\\Omega$\nFormula: $I_E = \\dfrac{V_{th} - V_{BE}}{R_E + R_{th}/(\\beta + 1)}$\nSubstitution: $2.79/(1000 + 76.0)$\nAnswer: $2.59$ mA\n$2.79\\text{ mA}$ ignores the base current. $0.321\\text{ mA}$ does not divide $R_{th}$ by $\\beta + 1$. $3.49\\text{ mA}$ also forgets $V_{BE}$.",
+  "difficulty": "hard",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: BJT biasing",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      6
+     ],
+     "to": [
+      2,
+      3
+     ],
+     "label": "33 kΩ"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      2,
+      3
+     ],
+     "to": [
+      2,
+      0
+     ],
+     "label": "10 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      2,
+      6
+     ],
+     "to": [
+      5,
+      6
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      6
+     ],
+     "to": [
+      5,
+      4
+     ],
+     "label": "2 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      2,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      5,
+      2
+     ],
+     "to": [
+      5,
+      0
+     ],
+     "label": "1 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      2,
+      0
+     ],
+     "to": [
+      5,
+      0
+     ]
+    }
+   ],
+   "grounds": [
+    [
+     2,
+     0
+    ]
+   ],
+   "parts": [
+    {
+     "kind": "npn",
+     "at": [
+      5,
+      3
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      3.5,
+      6
+     ],
+     "text": "+15 V"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-128",
+  "question": "A transistor switches a $240\\,\\Omega$ relay coil from $24\\text{ V}$. It has $V_{CE(sat)} = 0.2\\text{ V}$, $V_{BE} = 0.7\\text{ V}$ and a minimum $\\beta$ of $30$. The drive is $5\\text{ V}$ and an overdrive factor of $5$ is required. What is the largest base resistor?",
+  "options": [
+   "$260\\text{ Ω}$",
+   "$303\\text{ Ω}$",
+   "$1300\\text{ Ω}$",
+   "$8.67\\text{ Ω}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I_{C(sat)} = 23.8/240 = 99.2$ mA\nFormula: $I_B = 5I_{C(sat)}/\\beta_{min}$, $R_B = (V_{in} - V_{BE})/I_B$\nSubstitution: $I_B = 16.5$ mA; $R_B = 4.3/0.01653$\nAnswer: $260\\,\\Omega$\n$1300\\text{ Ω}$ leaves out the overdrive factor. $303\\text{ Ω}$ ignores $V_{BE}$. $8.67\\text{ Ω}$ leaves $\\beta$ out of the base current.",
+  "difficulty": "hard",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: transistor switching",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-129",
+  "question": "An n-channel enhancement MOSFET has $V_T = 2\\text{ V}$ and passes $8\\text{ mA}$ in saturation at $V_{GS} = 4\\text{ V}$. What current flows at $V_{GS} = 3.5\\text{ V}$ in saturation?",
+  "options": [
+   "$3.00\\text{ mA}$",
+   "$4.50\\text{ mA}$",
+   "$6.00\\text{ mA}$",
+   "$24.5\\text{ mA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_T = 2$ V, $I_D = 8$ mA at $4$ V\nFormula: $I_D = k(V_{GS} - V_T)^2$\nSubstitution: $k = 2$ mA/V$^2$; $2(1.5)^2$\nAnswer: $4.50$ mA\n$6.00\\text{ mA}$ takes current proportional to the overdrive $V_{GS} - V_T$. $24.5\\text{ mA}$ squares the gate voltages and ignores the threshold. $3.00\\text{ mA}$ uses $k(V_{GS} - V_T)$ without squaring.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: field-effect transistors",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-130",
+  "question": "What is the output voltage of the ideal op amp circuit shown?",
+  "options": [
+   "$5.00\\text{ V}$",
+   "$5.50\\text{ V}$",
+   "$-5.00\\text{ V}$",
+   "$-0.0500\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $R_i = 4.7$ k$\\Omega$, $R_f = 47$ k$\\Omega$, $v_i = 0.5$ V\nFormula: inverting: $v_o = -(R_f/R_i)v_i$\nSubstitution: $-10(0.5)$\nAnswer: $-5.00$ V\n$5.00\\text{ V}$ drops the sign. $5.50\\text{ V}$ uses the non-inverting gain $1 + R_f/R_i$. $-0.0500\\text{ V}$ inverts the resistor ratio.",
+  "difficulty": "easy",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: operational amplifiers",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "0.5 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "4.7 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ],
+     "label": "47 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      2
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      2
+     ],
+     "to": [
+      8,
+      2
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      1
+     ],
+     "to": [
+      4,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      4,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      8,
+      2
+     ],
+     "label": "vo"
+    }
+   ],
+   "grounds": [
+    [
+     4,
+     0
+    ]
+   ],
+   "parts": [
+    {
+     "kind": "opamp",
+     "at": [
+      5,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-131",
+  "question": "What is the output voltage of the ideal summing amplifier shown?",
+  "options": [
+   "$-2.00\\text{ V}$",
+   "$-10.0\\text{ V}$",
+   "$-4.00\\text{ V}$",
+   "$2.00\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_1 = 1$ V through $10$ k$\\Omega$, $V_2 = -3$ V through $20$ k$\\Omega$, $R_f = 40$ k$\\Omega$\nFormula: $v_o = -R_f\\left(\\dfrac{V_1}{R_1} + \\dfrac{V_2}{R_2}\\right)$\nSubstitution: $-40(0.10 - 0.15)$\nAnswer: $2.00$ V\n$-10.0\\text{ V}$ takes $V_2$ as positive. $-4.00\\text{ V}$ counts only $V_1$. $-2.00\\text{ V}$ drops the inversion.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: operational amplifiers",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      5
+     ],
+     "label": "V1 = 1 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ],
+     "label": "10 kΩ"
+    },
+    {
+     "kind": "voltage-source",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "V2 = −3 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "20 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      7
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      7
+     ],
+     "to": [
+      11,
+      7
+     ],
+     "label": "40 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      11,
+      7
+     ],
+     "to": [
+      11,
+      2
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      10,
+      2
+     ],
+     "to": [
+      12,
+      2
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      8,
+      1
+     ],
+     "to": [
+      8,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      12,
+      2
+     ],
+     "label": "vo"
+    }
+   ],
+   "grounds": [
+    [
+     8,
+     0
+    ]
+   ],
+   "parts": [
+    {
+     "kind": "opamp",
+     "at": [
+      9,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-132",
+  "question": "A non-inverting amplifier of gain $10$ runs from supplies that limit its output to $\\pm 12\\text{ V}$. The input is a sine wave of $2\\text{ V}$ peak. For what fraction of each cycle is the output clipped?",
+  "options": [
+   "$59.0\\%$",
+   "$41.0\\%$",
+   "$29.5\\%$",
+   "$40.0\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: unclipped peak $20$ V, limit $12$ V\nFormula: clipped where $|\\sin\\theta| > 0.6$\nSubstitution: per half cycle from $36.9^\\circ$ to $143.1^\\circ$, that is $106.3^\\circ$ of $180^\\circ$\nAnswer: $59.0\\%$\n$29.5\\%$ counts only one half cycle against the whole cycle. $41.0\\%$ gives the unclipped fraction. $40.0\\%$ compares voltages, $8/20$, instead of angles.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: amplifier limits",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-133",
+  "question": "An ideal op amp integrator has $R = 100\\text{ k}\\Omega$ and $C = 1\\,\\mu\\text{F}$, with the capacitor initially uncharged. A constant $+2\\text{ V}$ is applied. What is the output after $0.3\\text{ s}$?",
+  "options": [
+   "$-20.0\\text{ V}$",
+   "$-6.00\\text{ V}$",
+   "$6.00\\text{ V}$",
+   "$-0.600\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $RC = 0.1$ s\nFormula: $v_o = -\\dfrac{1}{RC}\\int v_i\\,dt$\nSubstitution: $-10(2)(0.3)$\nAnswer: $-6.00$ V\n$6.00\\text{ V}$ drops the inversion. $-0.600\\text{ V}$ omits $1/RC$. $-20.0\\text{ V}$ gives the slope in V/s instead of the value at $0.3$ s.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: operational amplifiers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-134",
+  "question": "Why does a difference amplifier with a high common-mode rejection ratio help when reading a shunt located far from the controller?",
+  "options": [
+   "It raises the shunt voltage without using any resistors",
+   "It draws a large current that swamps the induced noise",
+   "It suppresses noise that appears between the two leads",
+   "It suppresses noise that appears equally on both leads"
+  ],
+  "answer": 3,
+  "explanation": "Interference picked up along the run affects both leads almost alike, a common-mode signal that a high CMRR rejects while amplifying the difference across the shunt.\nNoise between the leads is differential and is amplified with the signal. Gain is still set by resistors, and an instrumentation input draws very little current.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: differential amplifiers",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-135",
+  "question": "A $2\\text{ mW}$ signal passes a cable with $6\\text{ dB}$ loss, an amplifier with $30\\text{ dB}$ gain and a filter with $3\\text{ dB}$ loss. What is the output power?",
+  "options": [
+   "$42.0\\text{ mW}$",
+   "$15{,}900\\text{ mW}$",
+   "$252\\text{ mW}$",
+   "$22.4\\text{ mW}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: net gain $-6 + 30 - 3 = 21$ dB\nFormula: $P_o = P_i\\,10^{dB/10}$\nSubstitution: $2(10^{2.1})$ mW\nAnswer: $252$ mW\n$22.4\\text{ mW}$ uses $20$ in the exponent, the voltage rule. $15{,}900\\text{ mW}$ adds all three as gains. $42.0\\text{ mW}$ multiplies by the decibel number.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: decibels",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-136",
+  "question": "An AM signal seen on an oscilloscope swings between a maximum peak-to-peak height of $150\\text{ V}$ and a minimum of $50\\text{ V}$. What percentage of the total power is in the sidebands?",
+  "options": [
+   "$11.1\\%$",
+   "$20.0\\%$",
+   "$12.5\\%$",
+   "$33.3\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m = (150 - 50)/(150 + 50) = 0.5$\nFormula: $P_t = P_c(1 + m^2/2)$, fraction $= \\dfrac{m^2/2}{1 + m^2/2}$\nSubstitution: $0.125/1.125$\nAnswer: $11.1\\%$\n$12.5\\%$ refers the sideband power to the carrier instead of the total. $20.0\\%$ omits the division by $2$. $33.3\\%$ uses $m$ instead of $m^2/2$.",
+  "difficulty": "hard",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: amplitude modulation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-137",
+  "question": "An FM transmitter has a peak deviation of $75\\text{ kHz}$ and a highest modulating frequency of $15\\text{ kHz}$. What bandwidth does Carson's rule give?",
+  "options": [
+   "$150\\text{ kHz}$",
+   "$90.0\\text{ kHz}$",
+   "$180\\text{ kHz}$",
+   "$30.0\\text{ kHz}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\Delta f = 75$, $f_m = 15$ kHz\nFormula: $BW = 2(\\Delta f + f_m)$\nSubstitution: $2(90)$\nAnswer: $180$ kHz\n$150\\text{ kHz}$ ignores $f_m$. $30.0\\text{ kHz}$ is the AM bandwidth $2f_m$. $90.0\\text{ kHz}$ omits the factor $2$.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: frequency modulation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-138",
+  "question": "A power quality meter samples at $1\\,000$ samples per second with no anti-aliasing filter. A $780\\text{ Hz}$ component is present. At what frequency does it appear in the record?",
+  "options": [
+   "$280\\text{ Hz}$",
+   "$220\\text{ Hz}$",
+   "$500\\text{ Hz}$",
+   "$780\\text{ Hz}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $f_s = 1000$ Hz, Nyquist $500$ Hz\nFormula: alias $= |f - kf_s|$ folded into $0$ to $f_s/2$\nSubstitution: $|780 - 1000|$\nAnswer: $220$ Hz\n$780\\text{ Hz}$ assumes sampling keeps the true frequency. $280\\text{ Hz}$ takes the excess above the Nyquist frequency as the alias. $500\\text{ Hz}$ assumes it is held at the Nyquist limit.",
+  "difficulty": "hard",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: sampling",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-139",
+  "question": "A superheterodyne AM receiver with a $455\\text{ kHz}$ intermediate frequency and high-side local oscillator is tuned to $1\\,000\\text{ kHz}$. What is the image frequency?",
+  "options": [
+   "$1910\\text{ kHz}$",
+   "$545.0\\text{ kHz}$",
+   "$90.00\\text{ kHz}$",
+   "$1455\\text{ kHz}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f_{LO} = 1455$ kHz\nFormula: image $= f_s + 2f_{IF}$\nSubstitution: $1000 + 910$\nAnswer: $1910$ kHz\n$1455\\text{ kHz}$ is the oscillator frequency. $90.00\\text{ kHz}$ uses $1000 - 2(455)$, the low-side case. $545.0\\text{ kHz}$ uses $f_s - f_{IF}$.",
+  "difficulty": "medium",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: receivers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-140",
+  "question": "What does applying negative feedback to an amplifier generally do?",
+  "options": [
+   "Raises the gain and widens the bandwidth",
+   "Raises the gain and narrows the bandwidth",
+   "Lowers the gain and narrows the bandwidth",
+   "Lowers the gain and widens the bandwidth"
+  ],
+  "answer": 3,
+  "explanation": "Negative feedback trades gain for stability, lower distortion and wider bandwidth; the gain-bandwidth product stays roughly constant for a single-pole amplifier.\nGain cannot rise when part of the output opposes the input, and bandwidth grows as the gain is reduced, not the reverse.",
+  "difficulty": "easy",
+  "topic": "Electronics and communications",
+  "reference": "Electronics: feedback",
+  "category": "theory"
  }
 ]
