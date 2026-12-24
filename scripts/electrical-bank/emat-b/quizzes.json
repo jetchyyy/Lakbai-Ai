@@ -631,5 +631,243 @@
     "reference": "Fundamental Theorem of Calculus",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-114",
+    "question": "A load current contains a DC offset and two AC harmonics: $i(\\theta) = 4 + 6\\sin\\theta + 2\\sqrt{2}\\cos(3\\theta)\\text{ A}$. What is the RMS value of the current over one fundamental period $[0, 2\\pi]$?",
+    "options": [
+      "$7.75\\text{ A}$",
+      "$6.16\\text{ A}$",
+      "$10.24\\text{ A}$",
+      "$4.69\\text{ A}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $i(\\theta) = 4 + 6\\sin\\theta + 2\\sqrt{2}\\cos(3\\theta)\\text{ A}$ on $[0, 2\\pi]$\nFormula: $I_{\\text{rms}} = \\sqrt{\\dfrac{1}{2\\pi}\\int_0^{2\\pi} i(\\theta)^2\\,d\\theta} = \\sqrt{I_0^2 + \\frac{1}{2}I_1^2 + \\frac{1}{2}I_3^2}$\nSubstitution: $I_{\\text{rms}} = \\sqrt{4^2 + \\frac{6^2}{2} + \\frac{(2\\sqrt{2})^2}{2}} = \\sqrt{16 + 18 + 4} = \\sqrt{38}$\nAnswer: $I_{\\text{rms}} = 6.16\\text{ A}$\n$7.75\\text{ A}$ forgets the $1/2$ factor on the squared AC amplitudes; $10.24\\text{ A}$ adds the DC and RMS harmonic components linearly instead of in quadrature; $4.69\\text{ A}$ omits the DC component.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "RMS value of nonsinusoidal periodic waveforms",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-115",
+    "question": "The region bounded by $y = 2x$ and $y = x^2$ (with $x$ and $y$ in $\\text{cm}$) is revolved $360^\\circ$ about the horizontal line $y = 5\\text{ cm}$. What is the volume of the solid formed?",
+    "options": [
+      "$13.40\\text{ cm}^3$",
+      "$55.29\\text{ cm}^3$",
+      "$28.48\\text{ cm}^3$",
+      "$9.07\\text{ cm}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = 2x$ (upper) and $y = x^2$ (lower) intersecting at $x = 0$ and $x = 2$, axis $y = 5$\nFormula: $V = \\pi\\int_0^2 \\left[(5 - x^2)^2 - (5 - 2x)^2\\right]dx$\nSubstitution: $V = \\pi\\int_0^2 (x^4 - 14x^2 + 20x)\\,dx = \\pi\\left[\\frac{x^5}{5} - \\frac{14x^3}{3} + 10x^2\\right]_0^2 = \\frac{136\\pi}{15}$\nAnswer: $V = 28.48\\text{ cm}^3$\n$13.40\\text{ cm}^3$ revolves the region about the $x$-axis instead of $y = 5$; $55.29\\text{ cm}^3$ uses radii $5 + 2x$ and $5 + x^2$ (revolving about $y = -5$); $9.07\\text{ cm}^3$ omits the factor $\\pi$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Volumes of revolution: washer method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-116",
+    "question": "In polar coordinates, a directional antenna gain pattern forms a four-leaved rose $r = 4\\cos(2\\theta)\\text{ m}$. What is the area enclosed by one petal?",
+    "options": [
+      "$12.57\\text{ m}^2$",
+      "$2.00\\text{ m}^2$",
+      "$3.14\\text{ m}^2$",
+      "$6.28\\text{ m}^2$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r = 4\\cos(2\\theta)$, one petal spans $\\theta \\in [-\\pi/4, \\pi/4]$\nFormula: $A = \\dfrac{1}{2}\\int_{-\\pi/4}^{\\pi/4} r^2\\,d\\theta = \\dfrac{1}{2}\\int_{-\\pi/4}^{\\pi/4} 16\\cos^2(2\\theta)\\,d\\theta$\nSubstitution: $A = 4\\int_{-\\pi/4}^{\\pi/4} (1 + \\cos 4\\theta)\\,d\\theta = 4\\left(\\frac{\\pi}{2}\\right) = 2\\pi$\nAnswer: $A = 6.28\\text{ m}^2$\n$12.57\\text{ m}^2$ omits the $1/2$ factor in the polar area formula; $2.00\\text{ m}^2$ integrates $r$ instead of $r^2$; $3.14\\text{ m}^2$ integrates only over $[0, \\pi/4]$ (half of one petal).",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Area in polar coordinates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-117",
+    "question": "The curve $y = x^3$ from $x = 0\\text{ m}$ to $x = 1\\text{ m}$ is revolved $360^\\circ$ about the $x$-axis. What is the lateral surface area of the resulting solid?",
+    "options": [
+      "$3.56\\text{ m}^2$",
+      "$1.78\\text{ m}^2$",
+      "$3.14\\text{ m}^2$",
+      "$2.70\\text{ m}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $y = x^3$ on $[0, 1]\\text{ m}$, $y' = 3x^2$\nFormula: $S = 2\\pi\\int_0^1 y\\sqrt{1 + (y')^2}\\,dx = 2\\pi\\int_0^1 x^3\\sqrt{1 + 9x^4}\\,dx$\nSubstitution: let $u = 1 + 9x^4$, $du = 36x^3\\,dx$; $S = \\dfrac{2\\pi}{36}\\cdot\\dfrac{2}{3}\\left[u^{3/2}\\right]_1^{10} = \\dfrac{\\pi}{27}(10\\sqrt{10} - 1)$\nAnswer: $S = 3.56\\text{ m}^2$\n$1.78\\text{ m}^2$ omits the factor $2$ in $2\\pi y$; $3.14\\text{ m}^2$ drops the $+1$ under the square root; $2.70\\text{ m}^2$ uses $3x^2$ instead of $(3x^2)^2 = 9x^4$ under the square root.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Surface area of revolution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-118",
+    "question": "What is the geometric moment of inertia $I_x$ about the $x$-axis of the plane region bounded by the parabola $y = 4 - x^2$ and the $x$-axis (with $x$ and $y$ in $\\text{cm}$)?",
+    "options": [
+      "$117.03\\text{ cm}^4$",
+      "$39.01\\text{ cm}^4$",
+      "$58.51\\text{ cm}^4$",
+      "$8.53\\text{ cm}^4$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y = 4 - x^2$ above $y = 0$, intersecting at $x = \\pm 2\\text{ cm}$\nFormula: $I_x = \\dfrac{1}{3}\\int_{-2}^{2} y^3\\,dx = \\dfrac{2}{3}\\int_0^2 (4 - x^2)^3\\,dx$\nSubstitution: $\\int_0^2 (64 - 48x^2 + 12x^4 - x^6)\\,dx = 128 - 128 + \\frac{384}{5} - \\frac{128}{7} = \\frac{2048}{35}$; $I_x = \\frac{2}{3}\\cdot\\frac{2048}{35}$\nAnswer: $I_x = 39.01\\text{ cm}^4$\n$117.03\\text{ cm}^4$ omits the factor $1/3$; $58.51\\text{ cm}^4$ uses $1/2$ instead of $1/3$ (computing the first moment $M_x$); $8.53\\text{ cm}^4$ computes $I_y$ instead of $I_x$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Moment of inertia of a plane area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-119",
+    "question": "A voltage pulse $v_L(t) = 12t\\left(1 - \\frac{t}{2}\\right)\\text{ V}$ for $0 \\le t \\le 2\\text{ s}$ is applied across a $0.5\\text{ H}$ inductor carrying zero initial current. What is the magnetic energy stored in the inductor at $t = 2\\text{ s}$?",
+    "options": [
+      "$16.0\\text{ J}$",
+      "$128.0\\text{ J}$",
+      "$64.0\\text{ J}$",
+      "$32.0\\text{ J}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $v_L(t) = 12t - 6t^2\\text{ V}$ on $[0, 2]\\text{ s}$, $L = 0.5\\text{ H}$, $i(0) = 0\\text{ A}$\nFormula: $i(2) = \\dfrac{1}{L}\\int_0^2 v_L(t)\\,dt$, and $W = \\dfrac{1}{2} L\\,i(2)^2$\nSubstitution: $\\int_0^2 (12t - 6t^2)\\,dt = \\left[6t^2 - 2t^3\\right]_0^2 = 8\\text{ Wb}$; $i(2) = \\frac{8}{0.5} = 16\\text{ A}$; $W = \\frac{1}{2}(0.5)(16)^2$\nAnswer: $W = 64.0\\text{ J}$\n$16.0\\text{ J}$ omits dividing by $L$ when finding $i(2)$; $128.0\\text{ J}$ omits the $1/2$ factor in $\\frac{1}{2}Li^2$; $32.0\\text{ J}$ omits $L$ in the energy formula and computes $\\frac{1}{2}(\\int v_L\\,dt)^2$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Inductor current and stored energy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-120",
+    "question": "A $500\\text{ }\\mu\\text{F}$ capacitor initially charged to $10.0\\text{ V}$ receives a current $i(t) = 4e^{-2t}\\text{ mA}$ for $t \\ge 0\\text{ s}$. What is the capacitor voltage at $t = 1.0\\text{ s}$?",
+    "options": [
+      "$3.46\\text{ V}$",
+      "$16.92\\text{ V}$",
+      "$6.54\\text{ V}$",
+      "$13.46\\text{ V}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $C = 500\\times 10^{-6}\\text{ F}$, $v(0) = 10.0\\text{ V}$, $i(t) = 4\\times 10^{-3}e^{-2t}\\text{ A}$\nFormula: $v(1) = v(0) + \\dfrac{1}{C}\\int_0^1 i(t)\\,dt$\nSubstitution: $v(1) = 10.0 + \\dfrac{4\\times 10^{-3}}{500\\times 10^{-6}}\\int_0^1 e^{-2t}\\,dt = 10.0 + 8\\left[\\dfrac{1 - e^{-2}}{2}\\right] = 10.0 + 4(0.8647)$\nAnswer: $v(1) = 13.46\\text{ V}$\n$3.46\\text{ V}$ omits the initial voltage $v(0) = 10.0\\text{ V}$; $16.92\\text{ V}$ omits the factor $1/2$ when integrating $e^{-2t}$; $6.54\\text{ V}$ subtracts the voltage rise from $10.0\\text{ V}$ instead of adding it.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Capacitor voltage from charging current",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-121",
+    "question": "Evaluate the definite integral $\\displaystyle \\int_0^2 \\dfrac{12}{x^2 + 4}\\,dx$.",
+    "options": [
+      "$4.712$",
+      "$9.425$",
+      "$2.356$",
+      "$6.643$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\int_0^2 \\dfrac{12}{x^2 + 4}\\,dx$\nFormula: $\\int \\dfrac{dx}{x^2 + a^2} = \\dfrac{1}{a}\\arctan\\left(\\dfrac{x}{a}\\right) + C$ with $a = 2$\nSubstitution: $12\\left[\\dfrac{1}{2}\\arctan\\left(\\dfrac{x}{2}\\right)\\right]_0^2 = 6(\\arctan 1 - \\arctan 0) = 6\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{3\\pi}{2}$\nAnswer: $4.712$\n$9.425$ omits the $1/a = 1/2$ factor in the arctangent antiderivative; $2.356$ uses $1/a^2 = 1/4$ instead of $1/2$; $6.643$ evaluates $6\\arctan(2)$ instead of $6\\arctan(1)$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Inverse trigonometric integration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-122",
+    "question": "Evaluate the improper integral $\\displaystyle \\int_1^{\\infty} \\dfrac{8\\ln x}{x^3}\\,dx$.",
+    "options": [
+      "$4.00$",
+      "$2.00$",
+      "$2.67$",
+      "$1.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\int_1^{\\infty} \\dfrac{8\\ln x}{x^3}\\,dx$\nFormula: integration by parts with $u = 8\\ln x$, $dv = x^{-3}\\,dx$, so $du = \\dfrac{8}{x}\\,dx$ and $v = -\\dfrac{1}{2x^2}$\nSubstitution: $\\left[-\\dfrac{4\\ln x}{x^2}\\right]_1^{\\infty} + \\int_1^{\\infty} \\dfrac{4}{x^3}\\,dx = 0 + \\left[-\\dfrac{2}{x^2}\\right]_1^{\\infty} = 0 - (-2)$\nAnswer: $2.00$\n$4.00$ omits the $1/2$ factor when integrating $x^{-3}$; $2.67$ uses $1/3$ instead of $1/4$ for the resulting coefficient; $1.00$ divides by an extra factor of $2$ in the second integration.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Improper integrals with integration by parts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-123",
+    "question": "When evaluating a definite integral $\\displaystyle \\int_a^b f(g(x))g'(x)\\,dx$ using the substitution $u = g(x)$, how must the limits of integration be handled if you do not back-substitute in terms of $x$?",
+    "options": [
+      "Keep the original limits $a$ and $b$ unchanged",
+      "Multiply the original limits $a$ and $b$ by $g'(a)$ and $g'(b)$",
+      "Replace $a$ and $b$ with $g(a)$ and $g(b)$",
+      "Replace $a$ and $b$ with $g^{-1}(a)$ and $g^{-1}(b)$"
+    ],
+    "answer": 2,
+    "explanation": "Under the substitution $u = g(x)$, when $x = a$ the new variable is $u = g(a)$, and when $x = b$ it is $u = g(b)$, so the transformed integral runs from $g(a)$ to $g(b)$. Keeping $a$ and $b$ evaluates $u$ at $x$-limits; multiplying by $g'$ confuses the differential $du = g'(x)\\,dx$ with the limits; using $g^{-1}$ inverts the mapping.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Definite integration by substitution",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-124",
+    "question": "For a periodic current waveform $i(t)$ with period $T$ whose shape is not a constant-magnitude square wave, how does its RMS value $I_{\\text{rms}}$ compare to its full-wave rectified average value $I_{\\text{avg,rect}} = \\frac{1}{T}\\int_0^T |i(t)|\\,dt$?",
+    "options": [
+      "$I_{\\text{rms}}$ is always less than $I_{\\text{avg,rect}}$",
+      "$I_{\\text{rms}}$ equals $I_{\\text{avg,rect}}$ for all symmetric waveforms",
+      "$I_{\\text{rms}}$ can be larger or smaller depending on frequency",
+      "$I_{\\text{rms}}$ is strictly greater than $I_{\\text{avg,rect}}$"
+    ],
+    "answer": 3,
+    "explanation": "By the Cauchy-Schwarz (or Jensen) inequality, $\\left(\\frac{1}{T}\\int_0^T |i(t)|\\,dt\\right)^2 \\le \\frac{1}{T}\\int_0^T i(t)^2\\,dt$, with equality only when $|i(t)|$ is constant almost everywhere; thus $I_{\\text{rms}} > I_{\\text{avg,rect}}$ (form factor $> 1$). Symmetric waveforms such as sine waves still have form factor $\\pi/(2\\sqrt{2}) \\approx 1.11 > 1$, and scaling time/frequency does not change the inequality.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Form factor and RMS-average inequality",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-125",
+    "question": "What is the area of the region bounded by the curves $y = e^x$, $y = e^{-x}$, and the vertical line $x = 1$?",
+    "options": [
+      "$1.086$",
+      "$2.350$",
+      "$3.086$",
+      "$1.718$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $y_{\\text{upper}} = e^x$, $y_{\\text{lower}} = e^{-x}$ on $[0, 1]$ (intersecting at $x = 0$)\nFormula: $A = \\int_0^1 (e^x - e^{-x})\\,dx$\nSubstitution: $A = \\left[e^x + e^{-x}\\right]_0^1 = (e + e^{-1}) - (1 + 1) = e + e^{-1} - 2$\nAnswer: $A = 1.086$\n$2.350$ writes the antiderivative of $-e^{-x}$ as $-e^{-x}$ instead of $+e^{-x}$; $3.086$ omits the lower limit value $e^0 + e^0 = 2$; $1.718$ integrates $e^x$ alone without subtracting $e^{-x}$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Area between exponential curves",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-126",
+    "question": "For what positive constant $a$ does the region enclosed between the line $y = ax$ and the parabola $y = x^2$ (with $x$ and $y$ in $\\text{m}$) have an area of $36\\text{ m}^2$?",
+    "options": [
+      "$4.76\\text{ m}^{-1}$",
+      "$6.00\\text{ m}^{-1}$",
+      "$4.16\\text{ m}^{-1}$",
+      "$7.56\\text{ m}^{-1}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y = ax$ and $y = x^2$ ($a > 0$), enclosed area $A = 36\\text{ m}^2$\nFormula: intersections at $x = 0$ and $x = a$; $A = \\int_0^a (ax - x^2)\\,dx = \\dfrac{a^3}{6}$\nSubstitution: $\\dfrac{a^3}{6} = 36 \\implies a^3 = 216$\nAnswer: $a = 6.00\\text{ m}^{-1}$\n$4.76\\text{ m}^{-1}$ uses $a^3/3 = 36$; $4.16\\text{ m}^{-1}$ uses $a^3/2 = 36$; $7.56\\text{ m}^{-1}$ uses $a^3/12 = 36$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Area between curves: parameter determination",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-127",
+    "question": "For which real values of $p$ does the improper integral $\\displaystyle \\int_1^{\\infty} \\dfrac{1}{x^p}\\,dx$ converge?",
+    "options": [
+      "$p \\ge 1$",
+      "$p < 1$",
+      "$p > 1$",
+      "$p > 0$"
+    ],
+    "answer": 2,
+    "explanation": "For $p \\neq 1$, $\\int_1^b x^{-p}\\,dx = \\frac{b^{1-p} - 1}{1 - p}$, which has a finite limit as $b \\to \\infty$ if and only if $1 - p < 0$, i.e., $p > 1$. At $p = 1$, the antiderivative is $\\ln b \\to \\infty$ (divergent), and for $p < 1$ (including $0 < p < 1$) $b^{1-p} \\to \\infty$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "p-integral convergence test",
+    "category": "theory",
+    "math": true
   }
 ]

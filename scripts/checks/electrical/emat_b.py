@@ -84,3 +84,70 @@ def emat_111():
 def emat_112():
     # int_0^(pi/2) sin^3(x) cos^2(x) dx
     return _simpson(lambda x: (sin(x) ** 3) * (cos(x) ** 2), 0.0, pi / 2.0)
+
+
+def emat_114():
+    # RMS of 4 + 6*sin(th) + 2*sqrt(2)*cos(3*th) over [0, 2*pi]
+    return sqrt(_simpson(lambda th: (4.0 + 6.0 * sin(th) + 2.0 * sqrt(2.0) * cos(3.0 * th)) ** 2, 0.0, 2.0 * pi) / (2.0 * pi))
+
+
+def emat_115():
+    # Volume of y = 2x and y = x^2 revolved about y = 5
+    return pi * _simpson(lambda x: (5.0 - x**2) ** 2 - (5.0 - 2.0 * x) ** 2, 0.0, 2.0)
+
+
+def emat_116():
+    # Area of one petal of r = 4*cos(2*th)
+    return 0.5 * _simpson(lambda th: (4.0 * cos(2.0 * th)) ** 2, -pi / 4.0, pi / 4.0)
+
+
+def emat_117():
+    # Surface area of y = x^3 on [0, 1] about x-axis
+    return 2.0 * pi * _simpson(lambda x: (x**3) * sqrt(1.0 + 9.0 * x**4), 0.0, 1.0)
+
+
+def emat_118():
+    # I_x of region under y = 4 - x^2 above y = 0
+    return (1.0 / 3.0) * _simpson(lambda x: (4.0 - x**2) ** 3, -2.0, 2.0)
+
+
+def emat_119():
+    # Stored energy in L = 0.5 H after v_L(t) = 12t(1 - t/2) on [0, 2]
+    l_ind = 0.5
+    i_final = _simpson(lambda t: 12.0 * t * (1.0 - t / 2.0), 0.0, 2.0) / l_ind
+    return 0.5 * l_ind * i_final**2
+
+
+def emat_120():
+    # Capacitor voltage v(1) with C = 500 uF, v(0) = 10 V, i(t) = 4e^-2t mA
+    c_cap, v0 = 500e-6, 10.0
+    return v0 + _simpson(lambda t: 4e-3 * exp(-2.0 * t), 0.0, 1.0) / c_cap
+
+
+def emat_121():
+    # int_0^2 12 / (x^2 + 4) dx
+    return _simpson(lambda x: 12.0 / (x**2 + 4.0), 0.0, 2.0)
+
+
+def emat_122():
+    # int_1^inf 8*ln(x)/x^3 dx; substitute u = ln(x) -> int_0^inf 8*u*exp(-2u) du
+    return _simpson(lambda u: 8.0 * u * exp(-2.0 * u), 0.0, 25.0, n=4000)
+
+
+def emat_125():
+    # Area between y = exp(x) and y = exp(-x) on [0, 1]
+    return _simpson(lambda x: exp(x) - exp(-x), 0.0, 1.0)
+
+
+def emat_126():
+    # Find a > 0 such that int_0^a (a*x - x^2) dx = 36
+    # Binary search on numerical integral
+    lo, hi = 0.1, 20.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        area = _simpson(lambda x: mid * x - x**2, 0.0, mid, n=200)
+        if area < 36.0:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
