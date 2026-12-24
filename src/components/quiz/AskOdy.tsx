@@ -6,6 +6,7 @@ import { useSession } from '../../lib/auth';
 import { useIsPro } from '../../lib/plan';
 import { AI_MESSAGE_MAX, AI_MODE_LABELS, type AiExplainResponse, type AiMode, type AiStatus } from '../../shared/aiTutor';
 import { Ody } from '../common/Ody';
+import { RichText } from '../common/RichText';
 import { IS_STORE_APP } from '../../lib/storeApp';
 
 interface Turn {
@@ -20,7 +21,7 @@ const PRESETS: AiMode[] = ['why', 'simpler', 'steps', 'tip'];
  * "Ask Ody" under a checked question. Pro (and admins) only; free users see a locked teaser.
  * Answers are plain text from the Worker, rendered as text (never HTML).
  */
-export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ questionId, pick }) => {
+export const AskOdy: React.FC<{ questionId: string; pick: number | null; math?: boolean }> = ({ questionId, pick, math }) => {
   const { session } = useSession();
   const isPro = useIsPro();
   const enabled = Boolean(session?.features.aiTutor);
@@ -130,7 +131,8 @@ export const AskOdy: React.FC<{ questionId: string; pick: number | null }> = ({ 
                 {t.prompt}
               </p>
               <p className="whitespace-pre-line rounded-2xl rounded-bl-md bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700 dark:bg-slate-800/60 dark:text-slate-200">
-                {t.answer}
+                {/* Ody is given plain text, but may still write a formula on a math item */}
+                <RichText text={t.answer} math={math} />
               </p>
             </div>
           ))}

@@ -3,6 +3,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import { AI_KB_PREFIX, AI_KB_SHARDS, aiShardOf, type AiKbQuestion } from './src/shared/aiTutor.ts'
+import { aiKbQuestion, type AiKbSource } from './src/lib/aiKb.ts'
 
 /** Public pages search engines should index (the rest of the app is behind login). */
 const PUBLIC_ROUTES = ['/welcome', '/login', '/signup', '/terms', '/privacy', '/sources']
@@ -88,11 +89,11 @@ function aiKnowledge(): Plugin {
     const dir = new URL('./src/data/quizzes/', import.meta.url)
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
       const subject = f.replace('.json', '')
-      for (const q of readJson(`./src/data/quizzes/${f}`) as AiKbQuestion[]) {
+      for (const q of readJson(`./src/data/quizzes/${f}`) as AiKbSource[]) {
         if (!q?.id || !Array.isArray(q.options)) continue
         const key = `${subject}/${aiShardOf(q.id)}`
         const list = files.get(key) ?? []
-        list.push({ id: q.id, question: q.question, options: q.options, answer: q.answer, explanation: q.explanation, topic: q.topic, reference: q.reference })
+        list.push(aiKbQuestion(q))
         files.set(key, list)
       }
     }

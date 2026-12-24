@@ -136,7 +136,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
       {/* Ask Ody (AI): Pro only; renders nothing while the feature is switched off */}
       {/* Ask Ody's explain API takes one picked option, so it skips select-all-that-apply items */}
-      {showFeedback && !sata && <AskOdy questionId={question.id} pick={selectedIdx ?? null} />}
+      {showFeedback && !sata && <AskOdy questionId={question.id} pick={selectedIdx ?? null} math={question.math} />}
     </div>
   );
 };

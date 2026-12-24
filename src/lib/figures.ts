@@ -1,4 +1,4 @@
-import type { Figure } from '../types/figure';
+import type { Figure } from '../types/figure.ts';
 
 const n = (v: number) => String(Number(Number(v).toFixed(3)));
 const list = (items: (string | undefined)[]) => items.filter(Boolean).join('; ');
