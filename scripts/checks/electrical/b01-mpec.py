@@ -17,8 +17,7 @@ def mpec_b01_024():
 
 
 def mpec_b01_026():
-    need = 9 + 1.25 * 28
-    return min(r for r in (40, 45, 50, 60) if r >= need)
+    return 3 * 600 + max(800, 1200)
 
 
 def mpec_b01_028():
