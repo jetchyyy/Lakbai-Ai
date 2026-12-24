@@ -67,6 +67,9 @@ wire connector.
 ## Philippine Electrical Code (MPEC, and the code items in ESAS and MTEC)
 The code is copyrighted and nobody here has a copy. Use **only** rules in `docs/research/electrical/pec-rules.md`:
 - Write in your own words. Put the rule id in `reference`, e.g. `PEC-042 (PEC Part 1: 2017)`.
+- Not every row is a code rule (see Section, Edition and Confidence in the sheet). Name the row's real origin in the stem and
+  `reference`: a law, DOLE standard or Distribution Code rule is called that, never "the PEC" or "Part 2". `2E` rows are
+  engineering practice: ask the reason or the safe action, not "what is required". `2B` rows: simple recall only.
 - Never state an article, section or value that the sheet does not give. A value from a table goes in the stem as given.
 - Never take a rule from the US NEC or from memory. Not enough rules for a topic: write fewer items on it, make them
   situations that apply the rules you have in different ways, and say so in your final reply.
