@@ -1,0 +1,334 @@
+[
+ {
+  "id": "esas-001",
+  "question": "A copper busbar is built up by electrorefining. A steady current of $250\\text{ A}$ passes for $8.0\\text{ h}$ through copper sulfate solution. Copper has $M = 63.55\\text{ g/mol}$ and deposits as $\\text{Cu}^{2+}$; $F = 96\\,485\\text{ C/mol}$. If the current efficiency is $100\\%$, what mass of copper is deposited?",
+  "options": [
+   "$2.37\\text{ kg}$",
+   "$4.74\\text{ kg}$",
+   "$0.0395\\text{ kg}$",
+   "$1.19\\text{ kg}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I = 250$ A, $t = 8.0$ h $= 28\\,800$ s, $M = 63.55$ g/mol, $n = 2$\nFormula: $m = \\dfrac{MIt}{nF}$\nSubstitution: $m = \\dfrac{63.55(250)(28\\,800)}{2(96\\,485)}$ g\nAnswer: $2.37\\text{ kg}$\n$4.74\\text{ kg}$ takes one electron per ion, so it divides by $F$ only. $0.0395\\text{ kg}$ converts the hours to seconds with $60$ instead of $3600$. $1.19\\text{ kg}$ uses $n = 4$, counting the two electrons twice.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Faraday's laws of electrolysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-002",
+  "question": "A silver layer $12\\text{ µm}$ thick must be plated on a contact surface of total area $0.040\\text{ m}^2$. The plating current is $6.0\\text{ A}$ at a current efficiency of $90\\%$. Silver has $M = 107.87\\text{ g/mol}$, $n = 1$ and density $10\\,500\\text{ kg/m}^3$; $F = 96\\,485\\text{ C/mol}$. How long must plating run?",
+  "options": [
+   "$12.5\\text{ min}$",
+   "$13.9\\text{ min}$",
+   "$11.3\\text{ min}$",
+   "$27.8\\text{ min}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: thickness $12$ µm, area $0.040$ m², $\\rho = 10\\,500$ kg/m³, $I = 6.0$ A, $\\eta = 0.90$\nFormula: $m = \\rho A t_h$; $t = \\dfrac{mnF}{MI\\eta}$\nSubstitution: $m = 10\\,500(0.040)(12\\times10^{-6}) = 5.04$ g; $t = \\dfrac{5.04(96\\,485)}{107.87(6.0)(0.90)} = 835$ s\nAnswer: $13.9\\text{ min}$\n$12.5\\text{ min}$ ignores the current efficiency. $11.3\\text{ min}$ multiplies by the efficiency instead of dividing by it. $27.8\\text{ min}$ takes two electrons per silver ion.",
+  "difficulty": "hard",
+  "topic": "Chemistry and energy sources",
+  "reference": "Faraday's laws of electrolysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-003",
+  "question": "A cell is made of a silver half-cell ($E^\\circ = +0.80\\text{ V}$) and a nickel half-cell ($E^\\circ = -0.25\\text{ V}$), both reduction potentials at standard conditions. Its internal resistance is $0.60\\,\\Omega$. What is its terminal voltage while it delivers $0.50\\text{ A}$?",
+  "options": [
+   "$0.250\\text{ V}$",
+   "$1.35\\text{ V}$",
+   "$1.05\\text{ V}$",
+   "$0.750\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $E_{cathode} = +0.80$ V (Ag), $E_{anode} = -0.25$ V (Ni), $r = 0.60\\,\\Omega$, $I = 0.50$ A\nFormula: $E = E_{cathode} - E_{anode}$; $V = E - Ir$\nSubstitution: $E = 0.80 - (-0.25) = 1.05$ V; $V = 1.05 - 0.50(0.60)$\nAnswer: $0.750\\text{ V}$\n$0.250\\text{ V}$ adds the two reduction potentials instead of subtracting the anode from the cathode. $1.35\\text{ V}$ adds the internal drop, which is the charging case. $1.05\\text{ V}$ gives the open-circuit emf and leaves out the internal drop.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Electrochemical cells",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-004",
+  "question": "The $24\\text{ V}$ supply in the circuit shown charges a battery whose emf is $12.4\\text{ V}$ and internal resistance $0.20\\,\\Omega$. What series resistance $R$ limits the charging current to $8.0\\text{ A}$?",
+  "options": [
+   "$1.45\\text{ Ω}$",
+   "$2.80\\text{ Ω}$",
+   "$1.25\\text{ Ω}$",
+   "$4.35\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V_s = 24$ V, $E = 12.4$ V, $r = 0.20\\,\\Omega$, $I = 8.0$ A\nFormula: $V_s = E + I(r + R)$\nSubstitution: $R = \\dfrac{24 - 12.4}{8.0} - 0.20 = 1.45 - 0.20$\nAnswer: $1.25\\text{ Ω}$\n$1.45\\text{ Ω}$ leaves out the internal resistance of the battery. $2.80\\text{ Ω}$ ignores the battery emf that opposes the supply. $4.35\\text{ Ω}$ adds the battery emf to the supply voltage instead of opposing it.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Battery charging circuit",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "caption": "Battery on charge",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "24 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "R = ?"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "0.20 Ω"
+    },
+    {
+     "kind": "battery",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "12.4 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "esas-005",
+  "question": "A $48\\text{ V}$ battery bank must carry a constant $1.2\\text{ kW}$ AC load for $5.0\\text{ h}$ through an inverter that is $90\\%$ efficient. The batteries may be discharged to a depth of $60\\%$. What rated capacity, in ampere-hours at $48\\text{ V}$, is needed?",
+  "options": [
+   "$231\\text{ Ah}$",
+   "$208\\text{ Ah}$",
+   "$139\\text{ Ah}$",
+   "$188\\text{ Ah}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $P = 1\\,200$ W, $t = 5.0$ h, $\\eta = 0.90$, $V = 48$ V, depth of discharge $0.60$\nFormula: $C = \\dfrac{Pt}{\\eta V \\cdot DoD}$\nSubstitution: $C = \\dfrac{1\\,200(5.0)}{0.90(48)(0.60)}$\nAnswer: $231\\text{ Ah}$\n$208\\text{ Ah}$ leaves out the inverter efficiency. $139\\text{ Ah}$ allows the battery to be discharged completely. $188\\text{ Ah}$ multiplies by the inverter efficiency instead of dividing.",
+  "difficulty": "hard",
+  "topic": "Chemistry and energy sources",
+  "reference": "Battery capacity sizing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-006",
+  "question": "A solar module of area $1.95\\text{ m}^2$ delivers a maximum power of $390\\text{ W}$ when the irradiance on it is $950\\text{ W/m}^2$. What is its conversion efficiency?",
+  "options": [
+   "$20.0\\%$",
+   "$21.1\\%$",
+   "$41.1\\%$",
+   "$80.1\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P_{max} = 390$ W, $G = 950$ W/m², $A = 1.95$ m²\nFormula: $\\eta = \\dfrac{P_{max}}{GA}$\nSubstitution: $\\eta = \\dfrac{390}{950(1.95)}$\nAnswer: $21.1\\%$\n$20.0\\%$ uses the standard-test irradiance of 1000 W/m² instead of the measured value. $41.1\\%$ leaves out the module area. $80.1\\%$ divides the irradiance by the area instead of multiplying.",
+  "difficulty": "easy",
+  "topic": "Chemistry and energy sources",
+  "reference": "Photovoltaic efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-007",
+  "question": "A solar cell has an open-circuit voltage of $0.68\\text{ V}$, a short-circuit current of $9.8\\text{ A}$, and at maximum power operates at $0.57\\text{ V}$ and $9.2\\text{ A}$. What is its fill factor?",
+  "options": [
+   "$1.27$",
+   "$0.838$",
+   "$0.787$",
+   "$0.939$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V_{oc} = 0.68$ V, $I_{sc} = 9.8$ A, $V_{mp} = 0.57$ V, $I_{mp} = 9.2$ A\nFormula: $FF = \\dfrac{V_{mp}I_{mp}}{V_{oc}I_{sc}}$\nSubstitution: $FF = \\dfrac{0.57(9.2)}{0.68(9.8)} = \\dfrac{5.244}{6.664}$\nAnswer: $0.787$\n$1.27$ inverts the ratio. $0.838$ compares the voltages only. $0.939$ compares the currents only.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Photovoltaic fill factor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-008",
+  "question": "PV modules with $V_{oc} = 49.5\\text{ V}$ at $25^\\circ\\text{C}$ are connected in series to an inverter whose DC input must never exceed $600\\text{ V}$. $V_{oc}$ rises by $0.28\\%$ of the $25^\\circ\\text{C}$ value for each degree the cells fall below $25^\\circ\\text{C}$. The lowest expected cell temperature is $10^\\circ\\text{C}$. The string is made as long as the limit allows. What is its open-circuit voltage at $10^\\circ\\text{C}$?",
+  "options": [
+   "$619\\text{ V}$",
+   "$594\\text{ V}$",
+   "$545\\text{ V}$",
+   "$567\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_{oc} = 49.5$ V at $25^\\circ$C, $k = 0.28\\%$ per degree, $T_{min} = 10^\\circ$C, limit $600$ V\nFormula: $V_{cold} = V_{oc}[1 + k(25 - T)]$; $N = \\lfloor 600/V_{cold} \\rfloor$\nSubstitution: $V_{cold} = 49.5[1 + 0.0028(15)] = 51.58$ V; $N = \\lfloor 11.6 \\rfloor = 11$; $11(51.58)$\nAnswer: $567\\text{ V}$\n$619\\text{ V}$ rounds $600/51.58 = 11.6$ up to $12$ modules, which breaks the limit. $594\\text{ V}$ sizes the string and reports it with the $25^\\circ\text{C}$ voltage, giving $12$ modules. $545\\text{ V}$ finds $11$ modules but reports their voltage at $25^\\circ\text{C}$.",
+  "difficulty": "hard",
+  "topic": "Chemistry and energy sources",
+  "reference": "Photovoltaic string sizing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-009",
+  "question": "A galvanic cell built from a zinc electrode and a copper electrode is delivering current to a lamp. Which statement describes the zinc electrode?",
+  "options": [
+   "It is the anode: zinc is oxidized there and electrons leave it",
+   "It is the cathode: copper ions are reduced on its surface there",
+   "It is the anode: zinc ions are reduced there and electrons enter it",
+   "It is the positive terminal: electrons flow into it from the lamp"
+  ],
+  "answer": 0,
+  "explanation": "Zinc has the lower reduction potential, so it gives up electrons: oxidation, which defines the anode. Copper ions are reduced at the copper electrode, not on the zinc. Reduction happens at the cathode, so an anode cannot reduce ions. In a discharging galvanic cell the anode is the negative terminal and electrons flow out of it.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Electrochemical cells",
+  "category": "theory"
+ },
+ {
+  "id": "esas-010",
+  "question": "During routine checks of a flooded lead-acid station battery, the specific gravity of the electrolyte in one cell reads well below that of the others after a full charge. What does this most directly indicate?",
+  "options": [
+   "The water in that cell has been boiled away by overcharging",
+   "The cell is holding more charge than the others in the bank",
+   "The cell electrolyte has turned into pure lead sulfate paste",
+   "The sulfuric acid in that cell has not been fully restored"
+  ],
+  "answer": 3,
+  "explanation": "Discharge consumes acid and forms water, so specific gravity tracks the state of charge. A cell that stays low after charging is sulfated or faulty and has not returned its acid to solution. Losing water leaves a stronger acid and raises the specific gravity. A higher state of charge gives a higher, not lower, specific gravity. Lead sulfate forms on the plates; the electrolyte stays a liquid solution.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Lead-acid battery behavior",
+  "category": "theory"
+ },
+ {
+  "id": "esas-011",
+  "question": "A utility wants a renewable source whose energy does not originate, directly or indirectly, from radiation of the sun. Which source meets this?",
+  "options": [
+   "Run-of-river hydro fed by mountain rainfall all year",
+   "Wind turbines placed along an exposed coastal ridge",
+   "Geothermal steam drawn from a deep volcanic reservoir",
+   "Biogas digested from crop residue and animal waste"
+  ],
+  "answer": 2,
+  "explanation": "Geothermal heat comes from the earth's interior (residual heat and radioactive decay). Rain comes from solar-driven evaporation. Wind is caused by uneven solar heating. The stored chemical energy came from photosynthesis.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Renewable energy sources",
+  "category": "theory"
+ },
+ {
+  "id": "esas-012",
+  "question": "A diesel generator delivers $500\\text{ kW}$ with an overall fuel-to-electric efficiency of $36\\%$. The fuel has a heating value of $45\\text{ MJ/kg}$ and a density of $0.85\\text{ kg/L}$. How many litres of fuel does it burn per hour?",
+  "options": [
+   "$47.1\\text{ L}$",
+   "$131\\text{ L}$",
+   "$111\\text{ L}$",
+   "$94.4\\text{ L}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P = 500$ kW, $\\eta = 0.36$, $HV = 45$ MJ/kg, $\\rho = 0.85$ kg/L\nFormula: $\\dot m = \\dfrac{P(3600)}{\\eta\\, HV}$; volume $= \\dot m/\\rho$\nSubstitution: $\\dot m = \\dfrac{500(3600)}{0.36(45\\,000)} = 111.1$ kg/h; volume $= 111.1/0.85$\nAnswer: $131\\text{ L}$\n$47.1\\text{ L}$ treats the generator as 100% efficient. $111\\text{ L}$ stops at the mass in kilograms and calls it litres. $94.4\\text{ L}$ multiplies the mass by the density instead of dividing.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Fuel consumption of engine-generators",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-013",
+  "question": "Methane burns completely as $\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$. Using molar masses $\\text{CH}_4 = 16$, $\\text{CO}_2 = 44$ and $\\text{O}_2 = 32\\text{ g/mol}$, what mass of $\\text{CO}_2$ is released by burning $250\\text{ kg}$ of methane?",
+  "options": [
+   "$1000\\text{ kg}$",
+   "$90.9\\text{ kg}$",
+   "$138\\text{ kg}$",
+   "$688\\text{ kg}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $m = 250$ kg of $\\text{CH}_4$; 1 mol $\\text{CH}_4$ gives 1 mol $\\text{CO}_2$\nFormula: $m_{CO_2} = m_{CH_4}\\dfrac{M_{CO_2}}{M_{CH_4}}$\nSubstitution: $m_{CO_2} = 250(44/16)$\nAnswer: $688\\text{ kg}$\n$1000\\text{ kg}$ gives the mass of oxygen consumed, not of carbon dioxide formed. $90.9\\text{ kg}$ inverts the molar mass ratio. $138\\text{ kg}$ divides by the combined molar mass of the reactants.",
+  "difficulty": "medium",
+  "topic": "Chemistry and energy sources",
+  "reference": "Combustion stoichiometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-014",
+  "question": "A portable tool pack must deliver $1.44\\text{ kWh}$ using no more than $80\\%$ of its rated energy. Lithium-ion cells give $180\\text{ Wh/kg}$ and lead-acid gives $35\\text{ Wh/kg}$, both rated. How much less does the lithium-ion pack weigh than the lead-acid pack, counting cells only?",
+  "options": [
+   "$41.4\\text{ kg}$",
+   "$33.1\\text{ kg}$",
+   "$51.4\\text{ kg}$",
+   "$26.5\\text{ kg}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: usable $1.44$ kWh, depth $0.80$, $180$ and $35$ Wh/kg\nFormula: $E_{rated} = E/0.80$; $m = E_{rated}/e$\nSubstitution: $E_{rated} = 1\\,800$ Wh; $m = 1\\,800/35 - 1\\,800/180 = 51.4 - 10.0$\nAnswer: $41.4\\text{ kg}$\n$33.1\\text{ kg}$ ignores the usable-depth limit. $51.4\\text{ kg}$ gives the whole lead-acid mass instead of the difference. $26.5\\text{ kg}$ multiplies by 0.8 instead of dividing.",
+  "difficulty": "hard",
+  "topic": "Chemistry and energy sources",
+  "reference": "Battery specific energy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-015",
+  "question": "A sealed valve-regulated lead-acid battery on constant-voltage float in a warm, unventilated cabinet begins to draw steadily more current while its case grows hotter. What is the correct reading of this and the first action?",
+  "options": [
+   "Deep discharge: raise the float voltage to recharge it",
+   "Normal equalization: leave it on float until current falls",
+   "Thermal runaway: reduce or cut off the charging supply",
+   "Low electrolyte: open the valves and add distilled water"
+  ],
+  "answer": 2,
+  "explanation": "Higher temperature lets the cell take more float current, which makes more heat. Removing the charging energy breaks the loop. A discharged battery does not keep drawing rising current while heating, and more voltage worsens the heating. On float the current of a healthy battery stays small and steady. A VRLA battery is sealed and is not topped up, and water does not stop the overheating.",
+  "difficulty": "hard",
+  "topic": "Chemistry and energy sources",
+  "reference": "VRLA battery maintenance",
+  "category": "theory"
+ },
+ {
+  "id": "esas-016",
+  "question": "Two identical batteries are to be charged: one is a primary alkaline cell and the other a nickel-metal hydride cell. Why is only the second meant to be recharged?",
+  "options": [
+   "Its electrolyte supplies extra energy whenever current is reversed",
+   "Its electrode reactions can be reversed by an external current",
+   "Its internal resistance is zero, so charging produces no heat",
+   "Its open-circuit voltage is higher than the charger voltage"
+  ],
+  "answer": 1,
+  "explanation": "A secondary cell has reactions that rebuild the original active materials when current is forced backwards; primary cells do not do this reliably and can leak or burst. The energy put back on charge comes from the charger, not from the electrolyte. Every real cell has internal resistance and warms on charge. A charger must exceed the cell emf to push current into it.",
+  "difficulty": "hard",
+  "topic": "Chemistry and energy sources",
+  "reference": "Primary and secondary cells",
+  "category": "theory"
+ }
+]
