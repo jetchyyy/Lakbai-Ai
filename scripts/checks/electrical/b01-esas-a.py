@@ -9,8 +9,8 @@ def esas_b01_001():
 
 
 def esas_b01_002():
-    k = sum(1 for a in (0,1) for b in (0,1) for c in (0,1) if (a and b) or not c)
-    return k
+    digits='abcdef bc abdeg abcdg bcfg acdfg acdefg abc abcdefg abcdfg'.split()
+    return sum('e' in d for d in digits)
 
 
 def esas_b01_003():
@@ -57,9 +57,12 @@ def esas_b01_012():
 
 
 def esas_b01_013():
-    H = 85*0.92
-    k = 2e6/(0.86*9810*H)
-    return k
+    r,v,dt=0.001,0.0,1e-6
+    m=7800*4/3*pi*r**3
+    for _ in range(20000):
+        F=(7800-900)*4/3*pi*r**3*9.81-6*pi*0.80*r*v
+        v+=F/m*dt
+    return v*1000
 
 
 def esas_b01_018():
@@ -107,8 +110,8 @@ def esas_b01_028():
 
 
 def esas_b01_030():
-    k = 180*0.7**2*1.2**2
-    return k
+    ic=8000*2*pi*60*0.30e-6
+    return 8000*ic*sin(atan(0.004))/cos(atan(0.004))
 
 
 def esas_b01_032():
@@ -128,9 +131,8 @@ def esas_b01_039():
 
 
 def esas_b01_041():
-    n = 8.0*5*3600/(2*96485)
-    k = 24*n*24.5
-    return k
+    RT_F=8.314*298.15/96485
+    return 1.10-RT_F/2*log(1.0/0.010)
 
 
 def esas_b01_043():
@@ -151,5 +153,7 @@ def esas_b01_045():
 
 
 def esas_b01_049():
-    k = 0.9/(1+sqrt(9/4))
-    return k
+    L,g,n=1.5,9.81,100000
+    I=sum(((k+0.5)*L/n)**2 for k in range(n))/n
+    d=sum((k+0.5)*L/n for k in range(n))/n
+    return 2*pi*sqrt(I/(g*d))

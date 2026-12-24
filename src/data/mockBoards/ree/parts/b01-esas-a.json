@@ -18,65 +18,19 @@
   },
   {
     "id": "esas-b01-002",
-    "question": "For the circuit shown, how many of the eight possible input combinations of A, B and C give $F = 1$?",
+    "question": "A BCD-to-seven-segment driver shows one decimal digit, 0 to 9, on a display whose segments are lettered a to g in the usual way. For how many of the ten digits is segment e, the lower left bar, lit?",
     "options": [
-      "3",
       "6",
-      "4",
-      "5"
+      "7",
+      "3",
+      "4"
     ],
     "answer": 3,
-    "explanation": "Given: $X = AB$, $Y = \\overline{C}$, $F = X + Y$\nFormula: count combinations where $AB = 1$ or $C = 0$\nSubstitution: $C = 0$ gives 4 rows; $C = 1$ adds the one row with $A = B = 1$\nAnswer: 5\n3 counts the rows where F is 0. 6 adds the 4 rows with $C = 0$ and both rows with $AB = 1$, counting one row twice. 4 counts only the rows with $C = 0$.",
+    "explanation": "Given: segment e is the lower left vertical bar\nFormula: list the digits whose shape uses that bar\nSubstitution: only 0, 2, 6 and 8\nAnswer: 4.\nThe count of 6 includes the digits 4 and 5, whose lower halves use only other bars. The count of 7 is the figure for segment g, the middle bar. The count of 3 leaves out one of the four digits, most often the 0.",
     "difficulty": "medium",
     "topic": "Programming, microprocessors and logic circuits",
-    "reference": "Logic gate analysis",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "logic",
-      "inputs": [
-        "A",
-        "B",
-        "C"
-      ],
-      "gates": [
-        {
-          "id": "X",
-          "kind": "and",
-          "column": 0,
-          "row": 0.5,
-          "in": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "id": "Y",
-          "kind": "not",
-          "column": 0,
-          "row": 2,
-          "in": [
-            "C"
-          ]
-        },
-        {
-          "id": "Z",
-          "kind": "or",
-          "column": 1,
-          "row": 1.25,
-          "in": [
-            "X",
-            "Y"
-          ]
-        }
-      ],
-      "outputs": [
-        {
-          "from": "Z",
-          "label": "F"
-        }
-      ]
-    }
+    "reference": "Seven-segment display decoding",
+    "category": "problem"
   },
   {
     "id": "esas-b01-003",
@@ -191,7 +145,7 @@
     "explanation": "A conflict of interest must be disclosed fully to the client, who decides whether the engineer may continue; good intentions do not remove it. Waiting to be challenged hides the conflict, altering scores is itself dishonest, and picking the better bid without disclosure leaves the client unable to judge the engineer's independence.",
     "difficulty": "medium",
     "topic": "EE laws, ethics, safety and standards",
-    "reference": "Code of ethics for electrical engineering practitioners: relations with client",
+    "reference": "Revised Code of Ethics for Licensed Electrical Engineering Practitioners (BEE Res. 65, s. 2024)",
     "category": "theory"
   },
   {
@@ -247,18 +201,18 @@
   },
   {
     "id": "esas-b01-013",
-    "question": "A hydro turbine-generator must deliver $2.0\\text{ MW}$. The gross head is $85\\text{ m}$, the penstock loses 8% of the gross head, and the turbine and generator together convert 86% of the hydraulic power at the turbine. With water at $1\\,000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$, what flow rate is needed?",
+    "question": "A small steel ball, $2.0\\text{ mm}$ in diameter and of density $7\\,800\\text{ kg/m}^3$, sinks slowly through oil of density $900\\text{ kg/m}^3$ and viscosity $0.80\\text{ Pa}\\cdot\\text{s}$. With $g = 9.81\\text{ m/s}^2$ and Stokes' law, what steady speed does it reach?",
     "options": [
-      "$2.61\\text{ m}^3\\text{/s}$",
-      "$2.79\\text{ m}^3\\text{/s}$",
-      "$2.24\\text{ m}^3\\text{/s}$",
-      "$3.03\\text{ m}^3\\text{/s}$"
+      "$21.3\\text{ mm/s}$",
+      "$75.2\\text{ mm/s}$",
+      "$9.40\\text{ mm/s}$",
+      "$18.8\\text{ mm/s}$"
     ],
     "answer": 3,
-    "explanation": "Given: $P = 2.0\\times10^6\\text{ W}$; $H_g = 85\\text{ m}$; loss 8%; $\\eta = 0.86$\nFormula: $P = \\eta\\rho g Q H_{net}$\nSubstitution: $H_{net} = 0.92(85) = 78.2\\text{ m}$; $Q = 2.0\\times10^6/(0.86 \\times 9810 \\times 78.2)$\nAnswer: $3.03\\text{ m}^3\\text{/s}$\n$2.79\\text{ m}^3\\text{/s}$ uses the gross head without the penstock loss. $2.61\\text{ m}^3\\text{/s}$ leaves out the 86% efficiency. $2.24\\text{ m}^3\\text{/s}$ multiplies the output by the efficiency instead of dividing by it.",
+    "explanation": "Given: $r = 0.0010$ m, $\\rho_s = 7\\,800$, $\\rho_f = 900$, $\\mu = 0.80$\nFormula: $6\\pi\\mu rv = \\dfrac43\\pi r^3(\\rho_s - \\rho_f)g$, so $v = \\dfrac{2r^2g(\\rho_s - \\rho_f)}{9\\mu}$\nSubstitution: $\\dfrac{2(10^{-6})(9.81)(6\\,900)}{9(0.80)}$\nAnswer: $18.8\\text{ mm/s}$.\n$21.3\\text{ mm/s}$ leaves out buoyancy. $75.2\\text{ mm/s}$ uses the diameter in place of the radius. $9.40\\text{ mm/s}$ halves the correct result by dropping the 2 in the numerator.",
     "difficulty": "hard",
     "topic": "Fluid mechanics",
-    "reference": "Hydraulic power",
+    "reference": "Stokes' law and terminal velocity",
     "category": "problem",
     "math": true
   },
@@ -312,18 +266,18 @@
   },
   {
     "id": "esas-b01-017",
-    "question": "An owner wants a new electrical installation built from a sketch drawn by the registered electrical engineer who runs the maintenance section. What does Sec. 34 of RA 7920 require before the work proceeds?",
+    "question": "Under RA 7920, which is a ground on which the Board of Electrical Engineering may refuse to register a successful examinee?",
     "options": [
-      "Plans signed by the maintenance REE, with a construction permit filed after completion",
-      "A notice to the Board of Electrical Engineering, with no plans needed for private work",
-      "A written work order from the owner, with a registered master electrician in charge",
-      "Plans signed and sealed by a professional electrical engineer and a construction permit"
+      "Not yet being a member of a local chapter of engineers",
+      "A general average that falls below 80 per cent",
+      "Being employed outside the profession at the time",
+      "Conviction of an offence involving moral turpitude"
     ],
     "answer": 3,
-    "explanation": "Sec. 34 says installation needs plans prepared, signed and sealed by a professional electrical engineer and a construction permit, with the work done under the Philippine Electrical Code and under the charge of a PEE, REE or RME as the case may be. An REE has no authority to seal plans, a work order does not replace them, and the Board does not issue construction notices.",
+    "explanation": "Sec. 28 of RA 7920 lets the Board refuse registration to a person convicted of an offence involving moral turpitude, guilty of immoral or dishonorable conduct, or of unsound mind. Chapter membership is not one of the grounds, the passing general average is 70 per cent, and the kind of job held at the time does not bar registration.",
     "difficulty": "medium",
     "topic": "EE laws, ethics, safety and standards",
-    "reference": "RA 7920, Sec. 34",
+    "reference": "RA 7920, Sec. 28",
     "category": "theory"
   },
   {
@@ -419,7 +373,7 @@
       "₱3,657"
     ],
     "answer": 0,
-    "explanation": "Given: $P = 500\\,000$; $i = 0.01$; $n = 36$\nFormula: $A = P\\dfrac{i}{1-(1+i)^{-n}}$; balance after 12 payments $= A\\dfrac{1-(1+i)^{-24}}{i}$; interest $=$ balance $\\times i$\nSubstitution: $A = 16\\,607.15$; balance $= 352\\,792$; interest $= 0.01(352\\,794)$, then shown to the peso\nAnswer: ₱3,528\n₱5,000 charges interest on the original principal. ₱3,657 uses the balance after 11 payments, one payment early. ₱3,397 uses the balance after 13 payments, one payment late.",
+    "explanation": "Given: $P = 500\\,000$; $i = 0.01$; $n = 36$\nFormula: $A = P\\dfrac{i}{1-(1+i)^{-n}}$; balance after 12 payments $= A\\dfrac{1-(1+i)^{-24}}{i}$; interest $=$ balance $\\times i$\nSubstitution: $A = 16\\,607.15$; balance $= 352\\,792$; interest $= 0.01(352\\,792)$\nAnswer: ₱3,528\n₱5,000 charges interest on the original principal. ₱3,657 uses the balance after 11 payments, one payment early. ₱3,397 uses the balance after 13 payments, one payment late.",
     "difficulty": "hard",
     "topic": "Engineering economics",
     "reference": "Loan amortization",
@@ -529,101 +483,37 @@
   },
   {
     "id": "esas-b01-030",
-    "question": "A transformer core of $0.50\\text{ mm}$ laminations has an eddy-current loss of $180\\text{ W}$ at $50\\text{ Hz}$. It is rebuilt with $0.35\\text{ mm}$ laminations of the same steel and volume and run at $60\\text{ Hz}$ with the same peak flux density. Eddy-current loss varies as the square of thickness, frequency and peak flux density. What is the new eddy-current loss?",
+    "question": "A cable's insulation has a capacitance of $0.30\\text{ µF}$ and a dissipation factor $\\tan\\delta = 0.004$. With $8.0\\text{ kV}$ rms at $60\\text{ Hz}$ across it, what power is lost in the dielectric?",
     "options": [
-      "$181\\text{ W}$",
-      "$106\\text{ W}$",
-      "$127\\text{ W}$",
-      "$88.2\\text{ W}$"
+      "$4.61\\text{ W}$",
+      "$14.5\\text{ W}$",
+      "$29.0\\text{ W}$",
+      "$7\\,240\\text{ W}$"
     ],
     "answer": 2,
-    "explanation": "Given: $P_1 = 180\\text{ W}$; $t$: $0.50 \\to 0.35\\text{ mm}$; $f$: $50 \\to 60\\text{ Hz}$; same $B_m$\nFormula: $P_2 = P_1 (t_2/t_1)^2 (f_2/f_1)^2$\nSubstitution: $P_2 = 180(0.7)^2(1.2)^2$\nAnswer: $127\\text{ W}$\n$181\\text{ W}$ scales thickness to the first power. $88.2\\text{ W}$ applies the thickness change and forgets the frequency change. $106\\text{ W}$ scales frequency to the first power only.",
+    "explanation": "Given: $C = 0.30$ µF, $\\tan\\delta = 0.004$, $V = 8\\,000$ V, $f = 60$ Hz\nFormula: $P = V^2\\omega C\\tan\\delta$\nSubstitution: $(8\\,000)^2(377)(0.30 \\times 10^{-6})(0.004)$\nAnswer: $29.0\\text{ W}$.\n$4.61\\text{ W}$ uses the frequency in hertz for $\\omega$. $14.5\\text{ W}$ halves the result, as if the voltage given were a peak value. $7\\,240\\text{ W}$ is the reactive power, with $\\tan\\delta$ left out.",
     "difficulty": "medium",
     "topic": "Materials and environmental science",
-    "reference": "Eddy-current loss",
+    "reference": "Dielectric loss",
     "category": "problem",
     "math": true
   },
   {
     "id": "esas-b01-031",
-    "question": "The circuit shown has inputs A and B. Which expression is equal to its output F?",
+    "question": "The function $F = AB + \\overline{A}C$ is built as two AND terms feeding an OR gate, and the output can glitch low when $A$ changes while $B = C = 1$. Which added product term removes this hazard?",
     "options": [
-      "$F = \\overline{A}\\,\\overline{B}$",
-      "$F = \\overline{A} + \\overline{B}$",
-      "$F = A \\oplus B$",
-      "$F = \\overline{A \\oplus B}$"
+      "$A\\overline{B}$",
+      "$\\overline{B}\\,\\overline{C}$",
+      "$AC$",
+      "$BC$"
     ],
     "answer": 3,
-    "explanation": "The first NAND gives $X = \\overline{AB}$. The next two give $\\overline{AX}$ and $\\overline{BX}$, and the fourth gives $\\overline{\\overline{AX}\\cdot\\overline{BX}} = AX + BX = A \\oplus B$. The inverter after it gives $F = \\overline{A \\oplus B}$, the XNOR. $A \\oplus B$ is the signal before the inverter, $\\overline{A} + \\overline{B}$ is only the first gate, and $\\overline{A}\\,\\overline{B}$ misses the case where both inputs are 1.",
+    "explanation": "With $B = C = 1$ the output should stay 1 whichever way $A$ goes, but one AND gate may turn off before the other turns on. The consensus term $BC$ holds the output high through the change and does not alter the truth table. $A\\overline{B}$, $\\overline{B}\\,\\overline{C}$ and $AC$ are all 0 when $B = C = 1$ and $A = 0$, so none of them can hold the output, and the first two also change the function.",
     "difficulty": "hard",
     "topic": "Programming, microprocessors and logic circuits",
-    "reference": "Boolean analysis of gate networks",
+    "reference": "Static hazards and the consensus term",
     "category": "theory",
-    "math": true,
-    "figure": {
-      "type": "logic",
-      "inputs": [
-        "A",
-        "B"
-      ],
-      "gates": [
-        {
-          "id": "X",
-          "kind": "nand",
-          "column": 0,
-          "row": 0.7,
-          "in": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "id": "P",
-          "kind": "nand",
-          "column": 1,
-          "row": 0,
-          "in": [
-            "A",
-            "X"
-          ]
-        },
-        {
-          "id": "R",
-          "kind": "nand",
-          "column": 1,
-          "row": 1.5,
-          "in": [
-            "X",
-            "B"
-          ]
-        },
-        {
-          "id": "S",
-          "kind": "nand",
-          "column": 2,
-          "row": 0.7,
-          "in": [
-            "P",
-            "R"
-          ]
-        },
-        {
-          "id": "N",
-          "kind": "not",
-          "column": 3,
-          "row": 0.7,
-          "in": [
-            "S"
-          ]
-        }
-      ],
-      "outputs": [
-        {
-          "from": "N",
-          "label": "F"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "esas-b01-032",
@@ -677,20 +567,19 @@
   },
   {
     "id": "esas-b01-035",
-    "question": "A one-family house has an initial computed load of $14\\text{ kVA}$ and only four 2-wire branch circuits. Under the Philippine Electrical Code service disconnect rules, what is the smallest rating its service disconnecting means may have?",
+    "question": "Under RA 11058, what is required of the safety signs that warn of a hazard at a workplace?",
     "options": [
-      "15 A",
-      "30 A",
-      "60 A",
-      "100 A"
+      "Posted only in the safety officer's room, for reference during inspections",
+      "Written in English only, using the exact wording found in the equipment manual",
+      "Placed prominently, warning workers and the public in a language they understand",
+      "Shown to newly hired workers once at orientation and then removed from the area"
     ],
     "answer": 2,
-    "explanation": "A one-family dwelling with an initial computed load of 10 kVA or more needs a service disconnect of at least 60 A. The 100 A minimum applies to a one-family dwelling with six or more 2-wire branch circuits, which this house does not have. 30 A is the minimum for two 2-wire branch circuits, and 15 A for a single branch circuit installation.",
+    "explanation": "Sec. 9 of RA 11058 requires safety signage that warns both workers and the public of hazards, posted in prominent positions and in a language understandable to all. A sign kept in an office or removed after orientation warns nobody at the hazard, and English-only wording need not be understood by everyone who is exposed.",
     "difficulty": "medium",
     "topic": "EE laws, ethics, safety and standards",
-    "reference": "PEC-062 (PEC Part 1: 2017)",
-    "category": "theory",
-    "math": true
+    "reference": "RA 11058, Sec. 9",
+    "category": "theory"
   },
   {
     "id": "esas-b01-036",
@@ -776,18 +665,18 @@
   },
   {
     "id": "esas-b01-041",
-    "question": "A battery of 24 lead-acid cells in series is held on overcharge at a steady $8.0\\text{ A}$ for $5.0\\text{ h}$. Assume all of this current electrolyses water. With $F = 96\\,485\\text{ C/mol}$ and a gas molar volume of $24.5\\text{ L/mol}$, what volume of hydrogen does the whole battery release?",
+    "question": "A zinc-copper cell has a standard emf of $1.10\\text{ V}$. At $25^\\circ\\text{C}$ the zinc ion concentration is $1.0\\text{ M}$ and the copper ion concentration is $0.010\\text{ M}$. Using $E = E^\\circ - \\dfrac{0.0592}{n}\\log Q$, what is its emf?",
     "options": [
-      "$439\\text{ L}$",
-      "$878\\text{ L}$",
-      "$219\\text{ L}$",
-      "$18.3\\text{ L}$"
+      "$1.04\\text{ V}$",
+      "$1.16\\text{ V}$",
+      "$0.982\\text{ V}$",
+      "$1.10\\text{ V}$"
     ],
     "answer": 0,
-    "explanation": "Given: 24 cells in series; $I = 8.0\\text{ A}$; $t = 5.0\\text{ h} = 18\\,000\\text{ s}$\nFormula: each cell gives $n = It/(2F)$ moles of $\\text{H}_2$\nSubstitution: $n = 8(18\\,000)/(2 \\times 96\\,485) = 0.746\\text{ mol}$ per cell; $V = 24(0.746)(24.5)$\nAnswer: $439\\text{ L}$\n$878\\text{ L}$ takes one electron per hydrogen molecule instead of two. $18.3\\text{ L}$ stops at one cell although the same current passes through all 24. $219\\text{ L}$ takes four electrons per molecule, which is the figure for oxygen.",
+    "explanation": "Given: $E^\\circ = 1.10$ V, $[\\text{Zn}^{2+}] = 1.0$, $[\\text{Cu}^{2+}] = 0.010$\nFormula: $Q = [\\text{Zn}^{2+}]/[\\text{Cu}^{2+}]$, $n = 2$\nSubstitution: $1.10 - 0.0296\\log 100$\nAnswer: $1.04\\text{ V}$.\n$1.16\\text{ V}$ inverts the reaction quotient. $0.982\\text{ V}$ takes one electron instead of two. $1.10\\text{ V}$ ignores the concentrations.",
     "difficulty": "hard",
     "topic": "Chemistry and energy sources",
-    "reference": "Faraday's laws of electrolysis",
+    "reference": "Nernst equation",
     "category": "problem",
     "math": true
   },
@@ -887,39 +776,39 @@
     "explanation": "Computer programs are protected by copyright as literary works from the moment of creation, without registration. A patent must be applied for and needs a new, inventive technical solution. A trademark protects signs that identify goods, and an industrial design protects appearance, not the way a program works.",
     "difficulty": "medium",
     "topic": "Technopreneurship and project management",
-    "reference": "Intellectual property: copyright",
+    "reference": "RA 8293, Secs. 172.1(n) and 172.2",
     "category": "theory"
   },
   {
     "id": "esas-b01-048",
-    "question": "A hotel plans a dwelling-type suite bathroom with a receptacle beside the washbasin and an outdoor receptacle on the balcony of a dwelling unit. An installer proposes plain receptacles for both, protected by a 20 A breaker. What does the Philippine Electrical Code require for dwelling units?",
+    "question": "Under Rule 1212.02 of the DOLE Occupational Safety and Health Standards, which installation is excluded from the requirement that electrical plans be approved before work starts?",
     "options": [
-      "Ground-fault interrupter protection for both of these receptacles",
-      "A 15 A breaker in place of the 20 A breaker, with no other added protection needed",
-      "Ground-fault circuit-interrupter protection for the bathroom receptacle only, not outdoors",
-      "A separate equipment grounding rod at each receptacle in place of added protection"
+      "The plant of a franchised electric generating utility",
+      "The wiring of a new three-storey office building",
+      "The power system of a small private furniture factory",
+      "The installation of a privately owned cold storage"
     ],
     "answer": 0,
-    "explanation": "The PEC requires ground-fault circuit-interrupter protection for receptacles in dwelling-unit bathrooms and for outdoor receptacles of dwelling units, because wet skin and surfaces make a small leakage current dangerous. A breaker only protects against overcurrent at many amperes, and a separate rod does not interrupt a shock current.",
+    "explanation": "Rule 1212.02 excludes franchised generating plants, radio and television station plants and installations, and water-transport conveyances. An office building, a factory and a cold storage are ordinary workplaces, so their electrical plans need approval before the work starts.",
     "difficulty": "hard",
     "topic": "EE laws, ethics, safety and standards",
-    "reference": "PEC-033 and PEC-034 (PEC Part 1)",
+    "reference": "DOLE OSHS Rule 1210 (1212.02)",
     "category": "theory"
   },
   {
     "id": "esas-b01-049",
-    "question": "Two small charged test spheres are fixed $0.90\\text{ m}$ apart on a line. Sphere P carries $+4.0\\text{ µC}$ and sphere Q carries $+9.0\\text{ µC}$. At what distance from P, on the line between them, is the electric field zero?",
+    "question": "A thin uniform rod $1.5\\text{ m}$ long swings as a pendulum about a pivot at one end. With $g = 9.81\\text{ m/s}^2$ and a small amplitude, what is its period?",
     "options": [
-      "$0.36\\text{ m}$",
-      "$0.28\\text{ m}$",
-      "$0.54\\text{ m}$",
-      "$0.45\\text{ m}$"
+      "$2.01\\text{ s}$",
+      "$2.46\\text{ s}$",
+      "$1.74\\text{ s}$",
+      "$1.00\\text{ s}$"
     ],
     "answer": 0,
-    "explanation": "Given: $q_P = 4\\text{ µC}$, $q_Q = 9\\text{ µC}$, $d = 0.90\\text{ m}$\nFormula: $\\dfrac{q_P}{x^2} = \\dfrac{q_Q}{(d-x)^2}$\nSubstitution: $(d - x)/x = \\sqrt{9/4} = 1.5$, so $x = 0.90/2.5$\nAnswer: $0.36\\text{ m}$\n$0.54\\text{ m}$ is the distance from Q. $0.28\\text{ m}$ divides the spacing in the ratio of the charges, without the square root. $0.45\\text{ m}$ puts the point midway, where the two fields are still unequal.",
+    "explanation": "Given: $L = 1.5$ m, pivot at one end\nFormula: $T = 2\\pi\\sqrt{I/(mgd)}$ with $I = mL^2/3$, $d = L/2$\nSubstitution: $2\\pi\\sqrt{2(1.5)/(3 \\times 9.81)}$\nAnswer: $2.01\\text{ s}$.\n$2.46\\text{ s}$ treats it as a simple pendulum of length $L$. $1.74\\text{ s}$ treats it as a simple pendulum of length $L/2$. $1.00\\text{ s}$ uses the moment of inertia about the centre of the rod.",
     "difficulty": "hard",
     "topic": "Physics for engineers",
-    "reference": "Coulomb's law and superposition",
+    "reference": "Physical pendulum",
     "category": "problem",
     "math": true
   },
