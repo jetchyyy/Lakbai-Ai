@@ -5,14 +5,18 @@ import { Calculator } from 'lucide-react'
 import '../../../src/styles/index.css'
 import type { Question } from '../../../src/types'
 import { QuestionCard } from '../../../src/components/quiz/QuestionCard'
+import { FigureView } from '../../../src/components/figures/LazyFigure'
 import SciPanel from '../../../src/components/calculator/SciPanel'
 import { setCalcOpen, useCalcStore } from '../../../src/components/calculator/calcStore'
 import cstr from '../cstr.json'
 import cmst from '../cmst.json'
 import chge from '../chge.json'
 
-const ITEMS = [...cstr, ...cmst, ...chge] as unknown as Question[]
+// ?bank=cstr-a shows a writer's part instead of the pilot; &figures lists only its drawings
 const params = new URLSearchParams(location.search)
+const parts = import.meta.glob<Question[]>('../../civil-bank/*/quizzes.json', { eager: true, import: 'default' })
+const part = parts[`../../civil-bank/${params.get('bank')}/quizzes.json`]
+const ITEMS = part ?? ([...cstr, ...cmst, ...chge] as unknown as Question[])
 const button = 'rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200'
 
 function Preview() {
@@ -57,4 +61,12 @@ function Preview() {
   )
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(<MemoryRouter><Preview /></MemoryRouter>)
+function Figures() {
+  return (
+    <div className="grid grid-cols-4 gap-2 bg-white p-2 text-xs">
+      {ITEMS.map((q) => q.figure && <div key={q.id}><b>{q.id}</b><FigureView figure={q.figure} /></div>)}
+    </div>
+  )
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(<MemoryRouter>{params.has('figures') ? <Figures /> : <Preview />}</MemoryRouter>)

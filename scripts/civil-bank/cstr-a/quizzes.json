@@ -86,7 +86,7 @@
   },
   {
     "id": "cstr-016",
-    "question": "The cable ABCD shown is pinned at A and D at the same elevation, $12\\text{ m}$ apart. It carries downward loads of $30\\text{ kN}$ at B ($4\\text{ m}$ from A) and $50\\text{ kN}$ at C ($8\\text{ m}$ from A). If B sags $3\\text{ m}$ below A, what is the tension in segment AB?",
+    "question": "A light cable ABCD is pinned at A and D at the same elevation, $12\\text{ m}$ apart. It carries downward loads of $30\\text{ kN}$ at B ($4\\text{ m}$ from A) and $50\\text{ kN}$ at C ($8\\text{ m}$ from A). If B sags $3\\text{ m}$ below A, what is the tension in segment AB?",
     "options": [
       "$48.89\\text{ kN}$",
       "$53.33\\text{ kN}$",
@@ -99,70 +99,7 @@
     "topic": "Statics and dynamics of rigid bodies",
     "reference": "Statics: cables with concentrated loads",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "truss",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 4
-        },
-        {
-          "id": "B",
-          "x": 4,
-          "y": 1
-        },
-        {
-          "id": "C",
-          "x": 8,
-          "y": 0.4
-        },
-        {
-          "id": "D",
-          "x": 12,
-          "y": 4
-        }
-      ],
-      "members": [
-        [
-          "A",
-          "B"
-        ],
-        [
-          "B",
-          "C"
-        ],
-        [
-          "C",
-          "D"
-        ]
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "pin"
-        },
-        {
-          "at": "D",
-          "kind": "pin"
-        }
-      ],
-      "loads": [
-        {
-          "at": "B",
-          "dir": "down",
-          "value": 30,
-          "label": "30 kN"
-        },
-        {
-          "at": "C",
-          "dir": "down",
-          "value": 50,
-          "label": "50 kN"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "cstr-017",
@@ -171,7 +108,7 @@
       "$175\\text{ kN}\\cdot\\text{m}$",
       "$205\\text{ kN}\\cdot\\text{m}$",
       "$235\\text{ kN}\\cdot\\text{m}$",
-      "$265\\text{ kN}\\cdot\\text{m}$"
+      "$260\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 2,
     "explanation": "Given: $P_1 = 40\\text{ kN}$ at $2\\text{ m}$, $P_2 = 25\\text{ kN}$ at $5\\text{ m}$, $M_0 = 30\\text{ kN}\\cdot\\text{m}$ clockwise\nFormula: $\\Sigma M_A = 0$: $M_A = P_1(2) + P_2(5) + M_0$\nSubstitution: $M_A = 40(2) + 25(5) + 30 = 80 + 125 + 30$\nAnswer: $M_A = 235\\text{ kN}\\cdot\\text{m}$ counterclockwise\n175 kN·m subtracts the couple instead of adding it. 205 kN·m omits the $30\\text{ kN}\\cdot\\text{m}$ couple. 265 kN·m takes the $25\\text{ kN}$ load at $6\\text{ m}$ instead of $5\\text{ m}$ and adds a wrong arm.",
@@ -1183,7 +1120,7 @@
       "$4.50\\text{ m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $L = 9\\text{ m}$, $P = 24\\text{ kN}$ at $3\\text{ m}$, $w = 12\\text{ kN/m}$ on $4$ to $9\\text{ m}$\nFormula: $\\Sigma M_B = 0$: $R_A(9) = 24(6) + 12(5)(2.5)$; $V(x) = R_A - P - w(x - 4) = 0$\nSubstitution: $R_A = \\dfrac{144 + 150}{9} = 32.67\\text{ kN}$; $x = 4 + \\dfrac{32.67 - 24}{12}$\nAnswer: $x = 4.72\\text{ m}$ from A\n2.72 m divides $R_A$ by $w$ without subtracting the $24\\text{ kN}$ point load? Wait: $32.67/12 = 2.72\\text{ m}$! 6.72 m omits the $24\\text{ kN}$ load when solving $4 + R_A/w$. 4.50 m assumes zero shear is at midspan.",
+    "explanation": "Given: $L = 9\\text{ m}$, $P = 24\\text{ kN}$ at $3\\text{ m}$, $w = 12\\text{ kN/m}$ on $4$ to $9\\text{ m}$\nFormula: $\\Sigma M_B = 0$: $R_A(9) = 24(6) + 12(5)(2.5)$; $V(x) = R_A - P - w(x - 4) = 0$\nSubstitution: $R_A = \\dfrac{144 + 150}{9} = 32.67\\text{ kN}$; $x = 4 + \\dfrac{32.67 - 24}{12}$\nAnswer: $x = 4.72\\text{ m}$ from A\n2.72 m stops at $R_A/w$, forgetting both the 24 kN load and the 4 m where the uniform load starts. 6.72 m omits the 24 kN load, using $4 + R_A/w$. 4.50 m assumes zero shear is at midspan.",
     "difficulty": "medium",
     "topic": "Loads, beams, frames and trusses",
     "reference": "Structural analysis: locating zero shear",
@@ -1817,7 +1754,7 @@
   },
   {
     "id": "cstr-073",
-    "question": "The cantilever truss shown has two $4\\text{ m}$ horizontal panels and a depth of $3\\text{ m}$, supported by a pin at A $(0, 3)$ and a roller at B $(0, 0)$. It carries downward loads of $24\\text{ kN}$ at C $(4, 3)$ and $36\\text{ kN}$ at E $(8, 3)$. Neglect member weights. What is the tensile force in top-chord member CE?",
+    "question": "The cantilever truss shown has two $4\\text{ m}$ horizontal panels and a depth of $3\\text{ m}$, supported by wall pins at A $(0, 3)$ and B $(0, 0)$. It carries downward loads of $24\\text{ kN}$ at C $(4, 3)$ and $36\\text{ kN}$ at E $(8, 3)$. Neglect member weights. What is the tensile force in top-chord member CE?",
     "options": [
       "$60.0\\text{ kN}$",
       "$36.0\\text{ kN}$",
@@ -1897,7 +1834,7 @@
         },
         {
           "at": "B",
-          "kind": "roller"
+          "kind": "pin"
         }
       ],
       "loads": [

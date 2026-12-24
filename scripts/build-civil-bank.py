@@ -7,7 +7,7 @@
 A part is scripts/civil-bank/<stem>/{quizzes,flashcards,glossary,lightning}.json. Its topics, id ranges and
 counts are in scripts/civil-bank/plan.json. Answer checks: scripts/checks/civil/<stem with _>.py.
 """
-import json, re, subprocess, sys
+import json, random, re, subprocess, sys
 from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -21,6 +21,18 @@ FIELDS = {
     'glossary': {'id', 'subjectCode', 'answer', 'clue', 'meaning', 'reference', 'topic'},
     'lightning': {'id', 'subjectCode', 'statement', 'isTrue', 'correction', 'reference', 'topic'},
 }
+
+
+# A writer's scratch notes left in the text, and explanations that name an option by its letter.
+NOTES = re.compile(r"\b(wait|hmm|oops|let me|let's|actually,|recalculat\w*|TODO|I should)\b", re.I)
+LETTERS = re.compile(r'\b[Oo]ptions? [A-D]\b|\([A-D]\) (?:is|uses|omits)')
+
+
+def shuffled(q):
+    """The item with its options in a random but repeatable order, so keys never follow a pattern."""
+    order = list(range(4))
+    random.Random(q['id']).shuffle(order)
+    return {**q, 'options': [q['options'][k] for k in order], 'answer': order.index(q['answer'])}
 
 
 def load(stem, kind):
@@ -48,6 +60,12 @@ def check(stem):
             least = n if kind == 'quizzes' else {'flashcards': 3, 'glossary': 2, 'lightning': 2}[kind]
             if want and count[topic] < least:
                 errors.append(f'{kind}: {topic} has {count[topic]}, needs {least}')
+        for i in items:
+            text = ' '.join(str(v) for k, v in i.items() if k != 'figure')
+            if NOTES.search(text):
+                errors.append(f'{i.get("id")}: looks like a scratch note: "{NOTES.search(text)[0]}"')
+            if LETTERS.search(text):
+                errors.append(f'{i.get("id")}: names an option by letter; give its value')
         if kind == 'quizzes':
             continue
         for i in items:
@@ -86,7 +104,7 @@ def build(code):
     for kind in KINDS:
         items = json.loads((ROOT / f'scripts/civil-pilot/{low}.json').read_text()) if kind == 'quizzes' else []
         for s in stems:
-            items += load(s, kind)
+            items += [shuffled(q) for q in load(s, kind)] if kind == 'quizzes' else load(s, kind)
         ids = Counter(i['id'] for i in items)
         assert max(ids.values()) == 1, [i for i, n in ids.items() if n > 1]
         if kind == 'glossary':
