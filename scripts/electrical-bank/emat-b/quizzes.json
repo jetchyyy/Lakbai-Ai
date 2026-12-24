@@ -1,0 +1,635 @@
+[
+  {
+    "id": "emat-099",
+    "question": "The figure shows the curve $y = 10x - x^2$ and the line $y = 4x$, with $x$ and $y$ in metres. What is the area of the region enclosed between them?",
+    "options": [
+      "$27\\text{ m}^2$",
+      "$36\\text{ m}^2$",
+      "$72\\text{ m}^2$",
+      "$108\\text{ m}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: upper boundary $y = 10x - x^2$, lower boundary $y = 4x$\nFormula: $A = \\int_{x_1}^{x_2} (y_{\\text{upper}} - y_{\\text{lower}})\\,dx$, where $10x - x^2 = 4x$ gives $x = 0$ and $x = 6$\nSubstitution: $A = \\int_0^6 (6x - x^2)\\,dx = 3(6)^2 - \\frac{6^3}{3}$\nAnswer: $A = 36\\text{ m}^2$\n$27\\text{ m}^2$ treats the region as a triangle with base $6\\text{ m}$ and height $9\\text{ m}$; $72\\text{ m}^2$ is only the area under the line; $108\\text{ m}^2$ is the area under the curve without subtracting the line.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: area between two curves",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = 10x \u2212 x\u00b2",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              4.75
+            ],
+            [
+              1.0,
+              9.0
+            ],
+            [
+              1.5,
+              12.75
+            ],
+            [
+              2.0,
+              16.0
+            ],
+            [
+              2.5,
+              18.75
+            ],
+            [
+              3.0,
+              21.0
+            ],
+            [
+              3.5,
+              22.75
+            ],
+            [
+              4.0,
+              24.0
+            ],
+            [
+              4.5,
+              24.75
+            ],
+            [
+              5.0,
+              25.0
+            ],
+            [
+              5.5,
+              24.75
+            ],
+            [
+              6.0,
+              24.0
+            ]
+          ]
+        },
+        {
+          "label": "y = 4x",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              24
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 6,
+          "y": 24,
+          "label": "(6, 24)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "emat-100",
+    "question": "The figure shows the parabolic curve $y = 9 - x^2$ and the line $y = x + 3$, with $x$ and $y$ in metres. What is the area of the region enclosed between them?",
+    "options": [
+      "$20.83\\text{ m}^2$",
+      "$15.83\\text{ m}^2$",
+      "$33.33\\text{ m}^2$",
+      "$41.67\\text{ m}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: upper boundary $y = 9 - x^2$, lower boundary $y = x + 3$\nFormula: $A = \\int_{x_1}^{x_2} (y_{\\text{upper}} - y_{\\text{lower}})\\,dx$, where $9 - x^2 = x + 3$ gives $x = -3$ and $x = 2$\nSubstitution: $A = \\int_{-3}^{2} (6 - x - x^2)\\,dx = \\left[6x - \\frac{x^2}{2} - \\frac{x^3}{3}\\right]_{-3}^{2} = \\frac{22}{3} - \\left(-\\frac{27}{2}\\right) = \\frac{125}{6}$\nAnswer: $A = 20.83\\text{ m}^2$\n$15.83\\text{ m}^2$ uses $+x$ instead of $-x$ in the integrand; $33.33\\text{ m}^2$ integrates only the parabola above the x-axis from $-3$ to $2$; $41.67\\text{ m}^2$ doubles the enclosed area.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: area between two curves",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = 9 - x\u00b2",
+          "points": [
+            [
+              -3.0,
+              0.0
+            ],
+            [
+              -2.5,
+              2.75
+            ],
+            [
+              -2.0,
+              5.0
+            ],
+            [
+              -1.5,
+              6.75
+            ],
+            [
+              -1.0,
+              8.0
+            ],
+            [
+              -0.5,
+              8.75
+            ],
+            [
+              0.0,
+              9.0
+            ],
+            [
+              0.5,
+              8.75
+            ],
+            [
+              1.0,
+              8.0
+            ],
+            [
+              1.5,
+              6.75
+            ],
+            [
+              2.0,
+              5.0
+            ]
+          ]
+        },
+        {
+          "label": "y = x + 3",
+          "points": [
+            [
+              -3.0,
+              0.0
+            ],
+            [
+              2.0,
+              5.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "emat-101",
+    "question": "The figure shows the curve $y = \\sqrt{x}$ from $x = 0$ to $x = 4$, with $x$ and $y$ in metres. If the region between the curve and the $x$-axis on $[0, 4]$ is revolved $360^\\circ$ about the $x$-axis, what is the volume of the solid formed?",
+    "options": [
+      "$25.13\\text{ m}^3$",
+      "$50.27\\text{ m}^3$",
+      "$67.02\\text{ m}^3$",
+      "$8.00\\text{ m}^3$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $y = \\sqrt{x}$ on $[0, 4]$, revolved about the $x$-axis\nFormula: $V = \\pi \\int_{0}^{4} y^2\\,dx$\nSubstitution: $V = \\pi \\int_{0}^{4} x\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_{0}^{4} = 8\\pi$\nAnswer: $V = 25.13\\text{ m}^3$\n$8.00\\text{ m}^3$ omits the factor $\\pi$; $50.27\\text{ m}^3$ uses $2\\pi$ instead of $\\pi$; $67.02\\text{ m}^3$ integrates $x^2$ instead of $x$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: volume of revolution by disk method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = \u221ax",
+          "fill": true,
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.5
+            ],
+            [
+              0.5,
+              0.71
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.5,
+              1.22
+            ],
+            [
+              2.0,
+              1.41
+            ],
+            [
+              2.5,
+              1.58
+            ],
+            [
+              3.0,
+              1.73
+            ],
+            [
+              3.5,
+              1.87
+            ],
+            [
+              4.0,
+              2.0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 4,
+          "y": 2,
+          "label": "(4, 2)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "emat-102",
+    "question": "A semicircular copper busbar plate of radius $3.0\\text{ cm}$ is revolved $360^\\circ$ about the line tangent to the semicircle at its crown, parallel to its bounding diameter. Using Pappus's theorem, what is the volume of the solid generated?",
+    "options": [
+      "$379.6\\text{ cm}^3$",
+      "$153.4\\text{ cm}^3$",
+      "$266.5\\text{ cm}^3$",
+      "$113.1\\text{ cm}^3$"
+    ],
+    "answer": 1,
+    "explanation": "Given: semicircular plate with $r = 3.0\\text{ cm}$\nFormula: $A = \\frac{1}{2}\\pi r^2$, centroid distance from diameter $\\bar{y} = \\frac{4r}{3\\pi}$, distance to crown tangent $d = r - \\bar{y}$, $V = 2\\pi d A$\nSubstitution: $A = 4.5\\pi\\text{ cm}^2$; $\\bar{y} = \\frac{4}{\\pi}\\text{ cm} \\approx 1.273\\text{ cm}$; $d = 3 - 1.273 = 1.727\\text{ cm}$; $V = 2\\pi(1.727)(4.5\\pi)$\nAnswer: $V = 153.4\\text{ cm}^3$\n$113.1\\text{ cm}^3$ uses $d = \\bar{y}$ (revolving about the diameter, giving a sphere); $266.5\\text{ cm}^3$ uses $d = r$ (putting the centroid at the diameter); $379.6\\text{ cm}^3$ uses $d = r + \\bar{y}$ (revolving about the opposite tangent).",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: Pappus's theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-103",
+    "question": "The figure shows the parabola $y = 4x - x^2$ above the $x$-axis from $x = 0$ to $x = 4$, with $x$ and $y$ in metres. If this enclosed region is revolved $360^\\circ$ about the $y$-axis, what is the volume of the solid formed?",
+    "options": [
+      "$201.06\\text{ m}^3$",
+      "$107.23\\text{ m}^3$",
+      "$134.04\\text{ m}^3$",
+      "$67.02\\text{ m}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = 4x - x^2$ on $[0, 4]$, revolved about the $y$-axis\nFormula: Cylindrical shell method $V = 2\\pi \\int_{0}^{4} x y\\,dx$\nSubstitution: $V = 2\\pi \\int_{0}^{4} (4x^2 - x^3)\\,dx = 2\\pi \\left[\\frac{4}{3}x^3 - \\frac{1}{4}x^4\\right]_{0}^{4} = 2\\pi \\left(\\frac{256}{3} - 64\\right) = \\frac{128\\pi}{3}$\nAnswer: $V = 134.04\\text{ m}^3$\n$67.02\\text{ m}^3$ omits the factor of $2$ in $2\\pi$; $107.23\\text{ m}^3$ revolves the region about the $x$-axis instead of the $y$-axis; $201.06\\text{ m}^3$ is the volume of the enclosing cylinder of radius $4\\text{ m}$ and height $4\\text{ m}$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: cylindrical shell method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = 4x - x\u00b2",
+          "fill": true,
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              1.75
+            ],
+            [
+              1.0,
+              3.0
+            ],
+            [
+              1.5,
+              3.75
+            ],
+            [
+              2.0,
+              4.0
+            ],
+            [
+              2.5,
+              3.75
+            ],
+            [
+              3.0,
+              3.0
+            ],
+            [
+              3.5,
+              1.75
+            ],
+            [
+              4.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 2,
+          "y": 4,
+          "label": "(2, 4)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "emat-104",
+    "question": "The figure shows the curve $y = \\frac{x^3}{6} + \\frac{1}{2x}$ from $x = 1\\text{ m}$ to $x = 3\\text{ m}$. What is the arc length of this curve on $[1, 3]$?",
+    "options": [
+      "$4.47\\text{ m}$",
+      "$4.00\\text{ m}$",
+      "$6.00\\text{ m}$",
+      "$4.67\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $y = \\frac{x^3}{6} + \\frac{1}{2x}$ on $[1, 3]$\nFormula: $L = \\int_{1}^{3} \\sqrt{1 + (y')^2}\\,dx$, with $y' = \\frac{x^2}{2} - \\frac{1}{2x^2}$\nSubstitution: $1 + (y')^2 = \\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right)^2$, so $L = \\int_{1}^{3} \\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right)\\,dx = \\left[\\frac{x^3}{6} - \\frac{1}{2x}\\right]_{1}^{3} = \\left(\\frac{9}{2} - \\frac{1}{6}\\right) - \\left(\\frac{1}{6} - \\frac{1}{2}\\right)$\nAnswer: $L = 4.67\\text{ m}$\n$4.00\\text{ m}$ uses $+\\frac{1}{2x}$ instead of $-\\frac{1}{2x}$ when integrating $x^{-2}$; $4.47\\text{ m}$ is the straight-line chord between the endpoints $(1, 0.67)$ and $(3, 4.67)$; $6.00\\text{ m}$ integrates $1 + y'$ without taking the square root.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: arc length of a plane curve",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = x\u00b3/6 + 1/(2x)",
+          "points": [
+            [
+              1.0,
+              0.67
+            ],
+            [
+              1.25,
+              0.73
+            ],
+            [
+              1.5,
+              0.9
+            ],
+            [
+              1.75,
+              1.18
+            ],
+            [
+              2.0,
+              1.58
+            ],
+            [
+              2.25,
+              2.12
+            ],
+            [
+              2.5,
+              2.8
+            ],
+            [
+              2.75,
+              3.65
+            ],
+            [
+              3.0,
+              4.67
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "emat-105",
+    "question": "The figure shows the region enclosed by $y = 2x$ and $y = x^2$, with $x$ and $y$ in metres. What is the $y$-coordinate $\\bar{y}$ of the centroid of this region?",
+    "options": [
+      "$3.20\\text{ m}$",
+      "$1.60\\text{ m}$",
+      "$2.00\\text{ m}$",
+      "$1.00\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y_{\\text{top}} = 2x$, $y_{\\text{bot}} = x^2$, intersecting at $x = 0$ and $x = 2$\nFormula: $A = \\int_{0}^{2} (2x - x^2)\\,dx$, $M_x = \\frac{1}{2}\\int_{0}^{2} (y_{\\text{top}}^2 - y_{\\text{bot}}^2)\\,dx$, $\\bar{y} = \\frac{M_x}{A}$\nSubstitution: $A = \\left[x^2 - \\frac{x^3}{3}\\right]_{0}^{2} = \\frac{4}{3}\\text{ m}^2$; $M_x = \\frac{1}{2}\\int_{0}^{2} (4x^2 - x^4)\\,dx = \\frac{1}{2}\\left(\\frac{32}{3} - \\frac{32}{5}\\right) = \\frac{32}{15}\\text{ m}^3$; $\\bar{y} = \\frac{32/15}{4/3}$\nAnswer: $\\bar{y} = 1.60\\text{ m}$\n$1.00\\text{ m}$ is the $x$-coordinate $\\bar{x}$ of the centroid; $2.00\\text{ m}$ averages the extreme $y$-values $0$ and $4$; $3.20\\text{ m}$ omits the factor $\\frac{1}{2}$ in $M_x$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: centroid of a plane area",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = 2x",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              4.0
+            ]
+          ]
+        },
+        {
+          "label": "y = x\u00b2",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.06
+            ],
+            [
+              0.5,
+              0.25
+            ],
+            [
+              0.75,
+              0.56
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.25,
+              1.56
+            ],
+            [
+              1.5,
+              2.25
+            ],
+            [
+              1.75,
+              3.06
+            ],
+            [
+              2.0,
+              4.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "emat-106",
+    "question": "The current entering a capacitor is $i(t) = 6t e^{-t/2}\\text{ A}$ for $t \\ge 0\\text{ s}$. What is the total electric charge transferred from $t = 0\\text{ s}$ to $t = 2\\text{ s}$?",
+    "options": [
+      "$7.59\\text{ C}$",
+      "$4.41\\text{ C}$",
+      "$6.34\\text{ C}$",
+      "$17.66\\text{ C}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $i(t) = 6t e^{-t/2}\\text{ A}$ on $[0, 2]\\text{ s}$\nFormula: $Q = \\int_0^2 i(t)\\,dt = \\int_0^2 6t e^{-t/2}\\,dt$ using integration by parts ($u = 6t$, $dv = e^{-t/2}\\,dt$)\nSubstitution: $Q = \\left[-12t e^{-t/2} - 24 e^{-t/2}\\right]_0^2 = (-24e^{-1} - 24e^{-1}) - (0 - 24) = 24 - 48e^{-1}$\nAnswer: $Q = 6.34\\text{ C}$\n$7.59\\text{ C}$ omits the factor $t$ and integrates $6e^{-t/2}$; $4.41\\text{ C}$ uses a single-step trapezoidal approximation $i(2) = 12e^{-1}$; $17.66\\text{ C}$ drops the lower-limit term $24$ at $t = 0$ and takes the magnitude of $-48e^{-1}$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integration by parts: electric charge",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-107",
+    "question": "The instantaneous power absorbed by a load is $p(t) = \\dfrac{60}{(t + 1)(t + 3)}\\text{ W}$ for $t \\ge 0\\text{ s}$. How much energy is delivered to the load from $t = 0\\text{ s}$ to $t = 3\\text{ s}$?",
+    "options": [
+      "$12.16\\text{ J}$",
+      "$41.59\\text{ J}$",
+      "$62.38\\text{ J}$",
+      "$20.79\\text{ J}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p(t) = \\dfrac{60}{(t + 1)(t + 3)}\\text{ W}$ on $[0, 3]\\text{ s}$\nFormula: $W = \\int_0^3 p(t)\\,dt = \\int_0^3 \\left(\\dfrac{30}{t + 1} - \\dfrac{30}{t + 3}\\right)dt$\nSubstitution: $W = 30\\left[\\ln\\left|\\dfrac{t + 1}{t + 3}\\right|\\right]_0^3 = 30\\left(\\ln\\frac{4}{6} - \\ln\\frac{1}{3}\\right) = 30\\ln 2$\nAnswer: $W = 20.79\\text{ J}$\n$41.59\\text{ J}$ omits the $1/2$ factor in partial fractions and uses $A = 60, B = -60$; $62.38\\text{ J}$ adds the logarithms instead of subtracting; $12.16\\text{ J}$ evaluates $30\\ln(4/6)$ at $t = 3$ only and takes the magnitude.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Partial fractions: energy from power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-108",
+    "question": "A phase-controlled thyristor passes a current $i(\\theta) = 12\\sin\\theta\\text{ A}$ for $\\pi/3 \\le \\theta \\le \\pi$ and $0\\text{ A}$ elsewhere in each $2\\pi$ cycle. What is the RMS value of this current?",
+    "options": [
+      "$5.38\\text{ A}$",
+      "$9.32\\text{ A}$",
+      "$2.86\\text{ A}$",
+      "$6.00\\text{ A}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $i(\\theta) = 12\\sin\\theta\\text{ A}$ on $[\\pi/3, \\pi]$, period $T = 2\\pi$\nFormula: $I_{\\text{rms}} = \\sqrt{\\dfrac{1}{2\\pi}\\int_{\\pi/3}^{\\pi} (12\\sin\\theta)^2\\,d\\theta} = \\sqrt{\\dfrac{72}{2\\pi}\\int_{\\pi/3}^{\\pi} (1 - \\cos 2\\theta)\\,d\\theta}$\nSubstitution: $I_{\\text{rms}} = \\sqrt{\\dfrac{36}{\\pi}\\left[\\theta - \\frac{1}{2}\\sin 2\\theta\\right]_{\\pi/3}^{\\pi}} = \\sqrt{\\dfrac{36}{\\pi}\\left(\\frac{2\\pi}{3} + \\frac{\\sqrt{3}}{4}\\right)} = \\sqrt{28.962}$\nAnswer: $I_{\\text{rms}} = 5.38\\text{ A}$\n$9.32\\text{ A}$ divides by the conduction interval $2\\pi/3$ instead of the full period $2\\pi$; $2.86\\text{ A}$ computes the average current instead of the RMS current; $6.00\\text{ A}$ uses the un-delayed half-wave formula $I_m/2$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "RMS value of a phase-controlled waveform",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-109",
+    "question": "A periodic current pulse has $i(t) = 8t\\text{ A}$ for $0 \\le t \\le 2\\text{ s}$ and $i(t) = 0\\text{ A}$ for $2 < t \\le 4\\text{ s}$, with period $T = 4\\text{ s}$. What is the average (DC) value of the current?",
+    "options": [
+      "$8.00\\text{ A}$",
+      "$4.00\\text{ A}$",
+      "$6.53\\text{ A}$",
+      "$16.00\\text{ A}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $i(t) = 8t\\text{ A}$ on $[0, 2]\\text{ s}$, $0$ on $(2, 4]\\text{ s}$, $T = 4\\text{ s}$\nFormula: $I_{\\text{avg}} = \\dfrac{1}{T}\\int_0^T i(t)\\,dt = \\dfrac{1}{4}\\int_0^2 8t\\,dt$\nSubstitution: $I_{\\text{avg}} = \\dfrac{1}{4}\\left[4t^2\\right]_0^2 = \\dfrac{16}{4}$\nAnswer: $I_{\\text{avg}} = 4.00\\text{ A}$\n$8.00\\text{ A}$ averages only over the active $2\\text{ s}$ interval; $6.53\\text{ A}$ computes the RMS value instead of the average value; $16.00\\text{ A}$ computes the integral without dividing by the period $T = 4\\text{ s}$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Average value of a periodic waveform",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-110",
+    "question": "Evaluate the definite integral $\\displaystyle \\int_0^3 \\dfrac{27}{(x^2 + 9)^{3/2}}\\,dx$.",
+    "options": [
+      "$0.707$",
+      "$6.364$",
+      "$2.121$",
+      "$3.000$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\int_0^3 \\dfrac{27}{(x^2 + 9)^{3/2}}\\,dx$\nFormula: substitute $x = 3\\tan\\theta$, $dx = 3\\sec^2\\theta\\,d\\theta$, $(x^2 + 9)^{3/2} = 27\\sec^3\\theta$\nSubstitution: $\\int_0^{\\pi/4} \\dfrac{27(3\\sec^2\\theta)}{27\\sec^3\\theta}\\,d\\theta = \\int_0^{\\pi/4} 3\\cos\\theta\\,d\\theta = \\left[3\\sin\\theta\\right]_0^{\\pi/4} = \\dfrac{3}{\\sqrt{2}}$\nAnswer: $2.121$\n$0.707$ omits the factor $3$ from $dx = 3\\sec^2\\theta\\,d\\theta$; $6.364$ keeps $9$ instead of $3$ after canceling $27$; $3.000$ evaluates $3\\sin(\\pi/2)$ instead of $3\\sin(\\pi/4)$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Trigonometric substitution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-111",
+    "question": "A transient current $i(t) = 6t e^{-t}\\text{ A}$ ($t \\ge 0$) flows through a $2\\text{ }\\Omega$ resistor. What is the total energy dissipated in the resistor for $0 \\le t < \\infty$?",
+    "options": [
+      "$12.0\\text{ J}$",
+      "$9.0\\text{ J}$",
+      "$36.0\\text{ J}$",
+      "$18.0\\text{ J}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $i(t) = 6t e^{-t}\\text{ A}$, $R = 2\\text{ }\\Omega$, $t \\in [0, \\infty)$\nFormula: $W = \\int_0^{\\infty} i(t)^2 R\\,dt = 72\\int_0^{\\infty} t^2 e^{-2t}\\,dt$\nSubstitution: integrating by parts twice gives $\\int_0^{\\infty} t^2 e^{-2t}\\,dt = \\dfrac{2!}{2^3} = \\dfrac{1}{4}$, so $W = 72\\left(\\dfrac{1}{4}\\right)$\nAnswer: $W = 18.0\\text{ J}$\n$9.0\\text{ J}$ omits the resistance $R = 2\\text{ }\\Omega$; $12.0\\text{ J}$ integrates $i(t)R$ without squaring $i(t)$; $36.0\\text{ J}$ evaluates $\\int_0^{\\infty} t^2 e^{-2t}\\,dt$ as $1/2$ instead of $1/4$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Improper integrals: resistor energy dissipation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-112",
+    "question": "Evaluate $\\displaystyle \\int_0^{\\pi/2} \\sin^3 x \\cos^2 x\\,dx$.",
+    "options": [
+      "$0.1333$",
+      "$0.5333$",
+      "$0.3333$",
+      "$0.2094$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\int_0^{\\pi/2} \\sin^3 x \\cos^2 x\\,dx$\nFormula: let $u = \\cos x$, $du = -\\sin x\\,dx$, and $\\sin^2 x = 1 - u^2$\nSubstitution: $\\int_0^1 (1 - u^2) u^2\\,du = \\left[\\dfrac{u^3}{3} - \\dfrac{u^5}{5}\\right]_0^1 = \\dfrac{1}{3} - \\dfrac{1}{5} = \\dfrac{2}{15}$\nAnswer: $0.1333$\n$0.5333$ adds $1/3 + 1/5$ instead of subtracting; $0.3333$ omits the $(1 - u^2)$ factor and integrates $u^2$ alone; $0.2094$ ($\\pi/15$) wrongly multiplies Wallis's formula by $\\pi/2$ when the sine power is odd.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Trigonometric integrals",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-113",
+    "question": "If $f(t)$ is continuous on $[0, \\infty)$ and $G(x) = \\displaystyle \\int_1^{x^2} f(t)\\,dt$, what is the derivative $G'(x)$?",
+    "options": [
+      "$f(x^2)$",
+      "$2x f(x^2)$",
+      "$2x f(x)$",
+      "$f(x^2) - f(1)$"
+    ],
+    "answer": 1,
+    "explanation": "By the Fundamental Theorem of Calculus and the chain rule, $\\frac{d}{dx}\\int_1^{u(x)} f(t)\\,dt = f(u(x))\\cdot u'(x)$; with $u(x) = x^2$, this gives $2x f(x^2)$. $f(x^2)$ omits the chain-rule factor $u'(x) = 2x$; $2x f(x)$ fails to substitute $t = x^2$ into $f$; $f(x^2) - f(1)$ confuses differentiation of an integral with evaluating an antiderivative.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Fundamental Theorem of Calculus",
+    "category": "theory",
+    "math": true
+  }
+]
