@@ -39,15 +39,18 @@ def eeps_b02_005():
 
 def eeps_b02_006():
     a=polar(1,120)
-    i1=1/(1j*(0.2+0.2*0.1/0.3))
-    v=1-i1*0.2j
-    i2=-v/0.2j; i0=-v/0.1j
-    ib=i0+a*a*i1+a*i2; ic=i0+a*i1+a*a*i2
-    return abs(ib+ic)
+    V=[polar(10,0),polar(230,0),polar(20,60)]
+    I=[polar(5,-60),polar(40,-30),polar(8,0)]
+    phase=lambda s,k: s[0]+s[1]*a**(-k)+s[2]*a**k
+    return sum(phase(V,k)*phase(I,k).conjugate() for k in range(3)).real/1000
 
 
 def eeps_b02_007():
-    return max(120*sin(2*pi*k/100000+radians(30))-80*sin(2*pi*k/100000-radians(60)) for k in range(100000))
+    lo,hi=0.0,pi/2/314
+    for _ in range(60):
+        mid=(lo+hi)/2
+        lo,hi=(mid,hi) if 325*sin(314*mid)<200 else (lo,mid)
+    return lo*1000
 
 
 def eeps_b02_008():
@@ -59,8 +62,8 @@ def eeps_b02_008():
 
 
 def eeps_b02_009():
-    d=[80*0.7,60*0.8,40*0.5]
-    return sum(d)/1.20*1.25
+    rho,L,a=100,3.0,0.008
+    return rho/(2*pi*L)*(log(4*L/a)-1)
 
 
 def eeps_b02_011():
@@ -106,32 +109,20 @@ def eeps_b02_015():
 
 
 def eeps_b02_016():
-    best=min((40*p+0.1*p*p+50*(450-p)+0.05*(450-p)**2,p) for p in [x/10 for x in range(500,2501)] if 50<=450-p<=250)
-    p1=best[1]
-    # the unit not at a limit sets lambda
-    return 40+0.2*p1
+    unknowns=0
+    for bus in ['slack']+['pv']*6+['pq']*23:
+        unknowns+={'slack':0,'pv':1,'pq':2}[bus]
+    return unknowns
 
 
 def eeps_b02_017():
-    lamp=(0.0,6.0); pt=(4.5,0.0)
-    r=(lamp[0]-pt[0],lamp[1]-pt[1]); d=sqrt(r[0]**2+r[1]**2)
-    normal=(-1.0,0.0)
-    return 3000/d**2*(r[0]*normal[0]+r[1]*normal[1])/d
+    seen=0.6*(0.6*cos(radians(60)))
+    return 1800/seen
 
 
 def eeps_b02_018():
-    R,L,C=60,0.1,1e-6
-    def mag(f):
-        w=2*pi*f
-        return abs(1/(R+1j*w*L-1j/(w*C)))
-    f0=1/(2*pi*sqrt(L*C)); target=mag(f0)/sqrt(2)
-    def root(a,b):
-        for _ in range(100):
-            m=(a+b)/2
-            if (mag(m)-target)*(mag(a)-target)>0: a=m
-            else: b=m
-        return a
-    return root(f0,5*f0)-root(f0/5,f0)
+    y=1/complex(6,8)
+    return 1/y.real
 
 
 def eeps_b02_019():
@@ -161,13 +152,10 @@ def eeps_b02_022():
 
 
 def eeps_b02_023():
-    best=0
-    for k in range(0,18001):
-        d=radians(k/100)
-        i=(polar(132e3,degrees(d))-132e3)/complex(10,40)/sqrt(3)
-        p=3*(132e3/sqrt(3))*i.real
-        best=max(best,p)
-    return best/1e6
+    a,b,c=0.20j,0.12j,0.25j
+    det=a*c-b*b
+    y11,y12,y22=c/det,-b/det,a/det+1/0.15j
+    return y22/(y11*y22-y12*y12)
 
 
 def eeps_b02_024():
@@ -180,7 +168,10 @@ def eeps_b02_025():
 
 
 def eeps_b02_026():
-    return (sqrt((0.8+0.05)**2+(0.6+0.8)**2)-1)*100
+    def torque(r,x):
+        i=1/complex(r,x)
+        return abs(i)**2*r
+    return torque(2.0,1.0)/torque(0.4,4.0)
 
 
 def eeps_b02_028():
@@ -195,10 +186,12 @@ def eeps_b02_029():
 
 
 def eeps_b02_030():
-    def cost(r):
-        R=2*50*r/1000
-        return 40**2*R*3000/1000*12
-    return cost(3.4)-cost(2.0)
+    E=lambda h: h/(h*h+81)**1.5
+    lo,hi=0.1,30.0
+    for _ in range(200):
+        a,b=lo+(hi-lo)/3,hi-(hi-lo)/3
+        lo,hi=(a,hi) if E(a)<E(b) else (lo,b)
+    return (lo+hi)/2
 
 
 def eeps_b02_031():
@@ -230,8 +223,8 @@ def eeps_b02_035():
 
 
 def eeps_b02_036():
-    n=10000
-    return sum(8000*2*pi*sin((k+0.5)*radians(30)/n) for k in range(n))*radians(30)/n
+    daylight=12000*2.0/100
+    return max(0,500-daylight)
 
 
 def eeps_b02_037():
@@ -240,8 +233,9 @@ def eeps_b02_037():
 
 
 def eeps_b02_038():
-    v,i=solve([('V','e',0,1+0j),('R','e','p',0.25j),('R','p','q',0.05j),('R','q',0,0.20j)])
-    return abs(i[1]*sqrt(3))
+    ia,ib=1000,2000
+    va=ia*10+(ia+ib)*6
+    return va/ia
 
 
 def eeps_b02_039():
@@ -278,8 +272,15 @@ def eeps_b02_043():
 
 
 def eeps_b02_044():
-    L,A=1.2, 1/1.2
-    return 5.00*L/A
+    parts=[('R','t',0,1.2)]
+    for s in range(3):
+        low=0
+        for k in range(4):
+            a,b='e%d%d'%(s,k),('t' if k==3 else 'n%d%d'%(s,k))
+            parts+=[('V',a,low,1.5),('R',a,b,0.6)]
+            low=b
+    v,i=solve(parts)
+    return v['t']/1.2
 
 
 def eeps_b02_045():
@@ -317,8 +318,8 @@ def eeps_b02_049():
 
 
 def eeps_b02_050():
-    i,h=0.0,1e-6
-    for _ in range(30000):
-        v,c=solve([('V','s',0,24),('R','s','n',8),('R','n',0,8),('R','n','m',4),('I','m',0,i)])
-        i+=h*v['m']/0.2
-    return i
+    v1,v2,h=100.0,0.0,1e-6
+    for _ in range(150000):
+        i=(v1-v2)/2000
+        v1-=i*h/100e-6; v2+=i*h/300e-6
+    return v2
