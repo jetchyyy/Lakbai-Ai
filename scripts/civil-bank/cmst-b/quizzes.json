@@ -6,10 +6,10 @@
       "$16.00\\%$",
       "$16.64\\%$",
       "$17.23\\%$",
-      "$18.14\\%$"
+      "$18.79\\%$"
     ],
     "answer": 2,
-    "explanation": "Given: nominal rate $r = 16\\%$ per year, compounding frequency $m = 12$ periods per year\nFormula: $i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$\nSubstitution: $i_{\\text{eff}} = \\left(1 + \\frac{0.16}{12}\\right)^{12} - 1 = (1.013333)^{12} - 1$\nAnswer: $17.23\\%$\n$16.00\\%$ uses the nominal rate without compounding; $16.64\\%$ compounds semi-annually ($m = 2$) instead of monthly; $18.14\\%$ uses an exponent of $13$ periods instead of $12$.",
+    "explanation": "Given: nominal rate $r = 16\\%$ per year, compounding frequency $m = 12$ periods per year\nFormula: $i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$\nSubstitution: $i_{\\text{eff}} = \\left(1 + \\frac{0.16}{12}\\right)^{12} - 1 = (1.013333)^{12} - 1$\nAnswer: $17.23\\%$\n$16.00\\%$ uses the nominal rate without compounding; $16.64\\%$ compounds semi-annually ($m = 2$) instead of monthly; $18.79\\%$ uses an exponent of $13$ periods instead of $12$.",
     "difficulty": "easy",
     "topic": "Engineering economy",
     "reference": "Effective and nominal interest rates",
@@ -108,10 +108,10 @@
       "₱213,397",
       "₱341,626",
       "₱384,306",
-      "₱418,912"
+      "₱512,153"
     ],
     "answer": 1,
-    "explanation": "Given: $A_1 = \\text{₱}40{,}000$, arithmetic gradient $G = \\text{₱}8{,}000$, $n = 8$ years, $i = 10\\%$ compounded annually, end-of-year cash flows\nFormula: $P = A_1(P/A, i, n) + G(P/G, i, n)$, where $(P/G, i, n) = \\frac{1}{i}\\left[\\frac{1-(1+i)^{-n}}{i} - n(1+i)^{-n}\\right]$\nSubstitution: $(P/A, 10\\%, 8) = 5.33493$, $(P/G, 10\\%, 8) = 16.0287$; $P = 40{,}000(5.33493) + 8{,}000(16.0287)$\nAnswer: ₱341,626\n₱213,397 omits the gradient term; ₱384,306 uses $A_1 + G$ as the uniform base instead of $A_1$; ₱418,912 applies $(P/A)$ to $A_1 + nG/2$ without discounting the gradient properly.",
+    "explanation": "Given: $A_1 = \\text{₱}40{,}000$, arithmetic gradient $G = \\text{₱}8{,}000$, $n = 8$ years, $i = 10\\%$ compounded annually, end-of-year cash flows\nFormula: $P = A_1(P/A, i, n) + G(P/G, i, n)$, where $(P/G, i, n) = \\frac{1}{i}\\left[\\frac{1-(1+i)^{-n}}{i} - n(1+i)^{-n}\\right]$\nSubstitution: $(P/A, 10\\%, 8) = 5.33493$, $(P/G, 10\\%, 8) = 16.0287$; $P = 40{,}000(5.33493) + 8{,}000(16.0287)$\nAnswer: ₱341,626\n₱213,397 omits the gradient term; ₱384,306 uses $A_1 + G$ as the uniform base instead of $A_1$; ₱512,153 treats the year-8 cost of ₱96,000 as the uniform amount for all 8 years.",
     "difficulty": "hard",
     "topic": "Engineering economy",
     "reference": "Arithmetic gradient series present worth",
@@ -531,10 +531,10 @@
       "$98.49\\text{ m}$",
       "$50.00\\text{ m}$",
       "$130.00\\text{ m}$",
-      "$134.54\\text{ m}$"
+      "$201.25\\text{ m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $\\text{lat}_{AB}=+85, \\text{dep}_{AB}=+30$; $\\text{lat}_{BC}=+25, \\text{dep}_{BC}=+75$; $\\text{lat}_{CD}=-70, \\text{dep}_{CD}=-15$\nFormula: $\\text{lat}_{DA} = -\\sum \\text{lat}$, $\\text{dep}_{DA} = -\\sum \\text{dep}$, $L_{DA} = \\sqrt{\\text{lat}_{DA}^2 + \\text{dep}_{DA}^2}$\nSubstitution: $\\text{lat}_{DA} = -(85 + 25 - 70) = -40\\text{ m}$; $\\text{dep}_{DA} = -(30 + 75 - 15) = -90\\text{ m}$; $L_{DA} = \\sqrt{(-40)^2 + (-90)^2}$\nAnswer: $98.49\\text{ m}$\n$50.00\\text{ m}$ takes $|\\text{dep}_{DA}| - |\\text{lat}_{DA}|$; $130.00\\text{ m}$ adds the two magnitudes instead of using the Pythagorean theorem; $134.54\\text{ m}$ reverses the sign of $\\text{lat}_{CD}$.",
+    "explanation": "Given: $\\text{lat}_{AB}=+85, \\text{dep}_{AB}=+30$; $\\text{lat}_{BC}=+25, \\text{dep}_{BC}=+75$; $\\text{lat}_{CD}=-70, \\text{dep}_{CD}=-15$\nFormula: $\\text{lat}_{DA} = -\\sum \\text{lat}$, $\\text{dep}_{DA} = -\\sum \\text{dep}$, $L_{DA} = \\sqrt{\\text{lat}_{DA}^2 + \\text{dep}_{DA}^2}$\nSubstitution: $\\text{lat}_{DA} = -(85 + 25 - 70) = -40\\text{ m}$; $\\text{dep}_{DA} = -(30 + 75 - 15) = -90\\text{ m}$; $L_{DA} = \\sqrt{(-40)^2 + (-90)^2}$\nAnswer: $98.49\\text{ m}$\n$50.00\\text{ m}$ takes $|\\text{dep}_{DA}| - |\\text{lat}_{DA}|$; $130.00\\text{ m}$ adds the two magnitudes instead of using the Pythagorean theorem; $201.25\\text{ m}$ reverses the sign of $\\text{lat}_{CD}$.",
     "difficulty": "medium",
     "topic": "Surveying and layout",
     "reference": "Closed traverse: missing closing course",
@@ -694,13 +694,13 @@
     "id": "cmst-168",
     "question": "A transit with stadia constants $K = 100$ and $C = 0.30\\text{ m}$ is set up at station A (elevation $42.50\\text{ m}$) with height of instrument $\\text{HI} = 1.48\\text{ m}$. Sighting a rod at station B at a vertical angle of $+18^\\circ 00'$, the stadia intercept is $s = 1.85\\text{ m}$ and the middle crosshair reading is $1.60\\text{ m}$. What is the elevation of station B?",
     "options": [
-      "$96.83\\text{ m}$",
+      "$96.84\\text{ m}$",
       "$-12.08\\text{ m}$",
       "$99.64\\text{ m}$",
-      "$209.91\\text{ m}$"
+      "$210.00\\text{ m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $\\text{Elev}_A = 42.50\\text{ m}$, $\\text{HI} = 1.48\\text{ m}$, $K = 100$, $C = 0.30\\text{ m}$, $s = 1.85\\text{ m}$, $\\theta = +18^\\circ$, rod reading $RR = 1.60\\text{ m}$\nFormula: $V = \\frac{1}{2}Ks\\sin 2\\theta + C\\sin\\theta$; $\\text{Elev}_B = \\text{Elev}_A + \\text{HI} + V - RR$\nSubstitution: $V = 0.5(100)(1.85)\\sin 36^\\circ + 0.30\\sin 18^\\circ = 54.46\\text{ m}$; $\\text{Elev}_B = 42.50 + 1.48 + 54.46 - 1.60$\nAnswer: $96.83\\text{ m}$\n$-12.08\\text{ m}$ subtracts $V$ as if the vertical angle were negative; $99.64\\text{ m}$ uses $\\sin\\theta$ instead of $\\frac{1}{2}\\sin 2\\theta$; $209.91\\text{ m}$ uses the horizontal distance $H$ in place of $V$.",
+    "explanation": "Given: $\\text{Elev}_A = 42.50\\text{ m}$, $\\text{HI} = 1.48\\text{ m}$, $K = 100$, $C = 0.30\\text{ m}$, $s = 1.85\\text{ m}$, $\\theta = +18^\\circ$, rod reading $RR = 1.60\\text{ m}$\nFormula: $V = \\frac{1}{2}Ks\\sin 2\\theta + C\\sin\\theta$; $\\text{Elev}_B = \\text{Elev}_A + \\text{HI} + V - RR$\nSubstitution: $V = 0.5(100)(1.85)\\sin 36^\\circ + 0.30\\sin 18^\\circ = 54.46\\text{ m}$; $\\text{Elev}_B = 42.50 + 1.48 + 54.46 - 1.60$\nAnswer: $96.84\\text{ m}$\n$-12.08\\text{ m}$ subtracts $V$ as if the vertical angle were negative; $99.64\\text{ m}$ uses $\\sin\\theta$ instead of $\\frac{1}{2}\\sin 2\\theta$; $210.00\\text{ m}$ uses the horizontal distance $H$ in place of $V$.",
     "difficulty": "medium",
     "topic": "Surveying and layout",
     "reference": "Inclined stadia surveying",
@@ -796,13 +796,13 @@
     "id": "cmst-172",
     "question": "A compound curve connects two tangents through a point of compound curvature (PCC). The first simple curve has $R_1 = 150\\text{ m}$ and $I_1 = 24^\\circ$, and the second simple curve has $R_2 = 300\\text{ m}$ and $I_2 = 40^\\circ$. What is the length of the common tangent between the two tangent intersections?",
     "options": [
-      "$93.66\\text{ m}$",
+      "$93.73\\text{ m}$",
       "$129.04\\text{ m}$",
-      "$141.09\\text{ m}$",
-      "$187.31\\text{ m}$"
+      "$141.07\\text{ m}$",
+      "$187.46\\text{ m}$"
     ],
     "answer": 2,
-    "explanation": "Given: $R_1 = 150\\text{ m}$, $I_1 = 24^\\circ$, $R_2 = 300\\text{ m}$, $I_2 = 40^\\circ$\nFormula: $t_1 = R_1\\tan(I_1/2)$, $t_2 = R_2\\tan(I_2/2)$, common tangent $T_c = t_1 + t_2$\nSubstitution: $t_1 = 150\\tan 12^\\circ = 31.88\\text{ m}$; $t_2 = 300\\tan 20^\\circ = 109.19\\text{ m}$; $T_c = 31.88 + 109.19$\nAnswer: $141.09\\text{ m}$\n$93.66\\text{ m}$ uses a single curve of radius $R_1$ for the total $64^\\circ$; $129.04\\text{ m}$ uses $(R_1 + R_2)\\tan((I_1+I_2)/4)$; $187.31\\text{ m}$ uses a single curve of radius $R_2$ for the total $64^\\circ$.",
+    "explanation": "Given: $R_1 = 150\\text{ m}$, $I_1 = 24^\\circ$, $R_2 = 300\\text{ m}$, $I_2 = 40^\\circ$\nFormula: $t_1 = R_1\\tan(I_1/2)$, $t_2 = R_2\\tan(I_2/2)$, common tangent $T_c = t_1 + t_2$\nSubstitution: $t_1 = 150\\tan 12^\\circ = 31.88\\text{ m}$; $t_2 = 300\\tan 20^\\circ = 109.19\\text{ m}$; $T_c = 31.88 + 109.19$\nAnswer: $141.07\\text{ m}$\n$93.73\\text{ m}$ uses a single curve of radius $R_1$ for the total $64^\\circ$; $129.04\\text{ m}$ uses $(R_1 + R_2)\\tan((I_1+I_2)/4)$; $187.46\\text{ m}$ uses a single curve of radius $R_2$ for the total $64^\\circ$.",
     "difficulty": "hard",
     "topic": "Surveying and layout",
     "reference": "Compound horizontal curve: common tangent",
@@ -814,12 +814,12 @@
     "question": "A symmetrical parabolic crest curve of length $L = 240\\text{ m}$ joins an entering grade $g_1 = +4.5\\%$ to a departing grade $g_2 = -1.5\\%$. How many metres above the PC is the highest point on the curve?",
     "options": [
       "$4.05\\text{ m}$",
-      "$2.70\\text{ m}$",
+      "$3.60\\text{ m}$",
       "$5.40\\text{ m}$",
       "$8.10\\text{ m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $g_1 = +0.045$, $g_2 = -0.015$, $L = 240\\text{ m}$\nFormula: $x_{\\max} = \\frac{g_1 L}{g_1 - g_2}$; $\\Delta y = g_1 x_{\\max} + \\frac{g_2 - g_1}{2L} x_{\\max}^2$\nSubstitution: $x_{\\max} = \\frac{0.045(240)}{0.060} = 180\\text{ m}$; $\\Delta y = 0.045(180) - \\frac{0.060(180)^2}{480} = 8.10 - 4.05$\nAnswer: $4.05\\text{ m}$\n$2.70\\text{ m}$ evaluates the curve at the PI ($x = 120\\text{ m}$) instead of $x_{\\max}$; $5.40\\text{ m}$ is the tangent rise at the PI; $8.10\\text{ m}$ follows the initial tangent to $x = 180\\text{ m}$ without subtracting the parabolic offset.",
+    "explanation": "Given: $g_1 = +0.045$, $g_2 = -0.015$, $L = 240\\text{ m}$\nFormula: $x_{\\max} = \\frac{g_1 L}{g_1 - g_2}$; $\\Delta y = g_1 x_{\\max} + \\frac{g_2 - g_1}{2L} x_{\\max}^2$\nSubstitution: $x_{\\max} = \\frac{0.045(240)}{0.060} = 180\\text{ m}$; $\\Delta y = 0.045(180) - \\frac{0.060(180)^2}{480} = 8.10 - 4.05$\nAnswer: $4.05\\text{ m}$\n$3.60\\text{ m}$ evaluates the curve at the PI ($x = 120\\text{ m}$) instead of $x_{\\max}$; $5.40\\text{ m}$ is the tangent rise at the PI; $8.10\\text{ m}$ follows the initial tangent to $x = 180\\text{ m}$ without subtracting the parabolic offset.",
     "difficulty": "medium",
     "topic": "Surveying and layout",
     "reference": "Symmetrical parabolic crest curve: highest point",
@@ -1049,13 +1049,13 @@
     "id": "cmst-185",
     "question": "A rural highway has a design speed of $100\\text{ km/h}$, a maximum superelevation rate $e_{\\max} = 8\\%$, and a maximum side friction factor $f_{\\max} = 0.12$. What is the minimum horizontal curve radius?",
     "options": [
-      "$357.5\\text{ m}$",
+      "$357.9\\text{ m}$",
       "$984.3\\text{ m}$",
       "$656.2\\text{ m}$",
       "$393.7\\text{ m}$"
     ],
     "answer": 3,
-    "explanation": "Given: $V = 100\\text{ km/h}$, $e_{\\max} = 0.08$, $f_{\\max} = 0.12$\nFormula: $R_{\\min} = \\frac{V^2}{127(e_{\\max} + f_{\\max})}$\nSubstitution: $R_{\\min} = \\frac{100^2}{127(0.08 + 0.12)} = \\frac{10{,}000}{25.4}$\nAnswer: $393.7\\text{ m}$\n$357.5\\text{ m}$ adds an extra $10\\%$ safety factor in the denominator; $656.2\\text{ m}$ omits superelevation $e_{\\max}$; $984.3\\text{ m}$ omits side friction $f_{\\max}$.",
+    "explanation": "Given: $V = 100\\text{ km/h}$, $e_{\\max} = 0.08$, $f_{\\max} = 0.12$\nFormula: $R_{\\min} = \\frac{V^2}{127(e_{\\max} + f_{\\max})}$\nSubstitution: $R_{\\min} = \\frac{100^2}{127(0.08 + 0.12)} = \\frac{10{,}000}{25.4}$\nAnswer: $393.7\\text{ m}$\n$357.9\\text{ m}$ adds an extra $10\\%$ safety factor in the denominator; $656.2\\text{ m}$ omits superelevation $e_{\\max}$; $984.3\\text{ m}$ omits side friction $f_{\\max}$.",
     "difficulty": "medium",
     "topic": "Highway engineering",
     "reference": "Minimum horizontal curve radius",
@@ -1170,11 +1170,11 @@
     "options": [
       "$235.0\\text{ m}$",
       "$308.6\\text{ m}$",
-      "$295.3\\text{ m}$",
+      "$295.4\\text{ m}$",
       "$259.2\\text{ m}$"
     ],
     "answer": 3,
-    "explanation": "Given: $A = |{-3.2} - 2.8| = 6.0\\%$, $S = 180\\text{ m}$\nFormula: $L = \\frac{A S^2}{120 + 3.5 S}$\nSubstitution: $L = \\frac{6.0(180)^2}{120 + 3.5(180)} = \\frac{194{,}400}{750} = 259.2\\text{ m} > 180\\text{ m}$\nAnswer: $259.2\\text{ m}$\n$235.0\\text{ m}$ uses the $S > L$ sag formula; $295.3\\text{ m}$ applies the crest curve constant $658.0$ instead of $120 + 3.5S$; $308.6\\text{ m}$ omits the $120$ term in the denominator.",
+    "explanation": "Given: $A = |{-3.2} - 2.8| = 6.0\\%$, $S = 180\\text{ m}$\nFormula: $L = \\frac{A S^2}{120 + 3.5 S}$\nSubstitution: $L = \\frac{6.0(180)^2}{120 + 3.5(180)} = \\frac{194{,}400}{750} = 259.2\\text{ m} > 180\\text{ m}$\nAnswer: $259.2\\text{ m}$\n$235.0\\text{ m}$ uses the $S > L$ sag formula; $295.4\\text{ m}$ applies the crest curve constant $658.0$ instead of $120 + 3.5S$; $308.6\\text{ m}$ omits the $120$ term in the denominator.",
     "difficulty": "medium",
     "topic": "Highway engineering",
     "reference": "Sag vertical curve headlight sight distance",
@@ -1230,13 +1230,13 @@
     "id": "cmst-192",
     "question": "A flexible highway pavement has an asphalt surface ($a_1 = 0.44$, $D_1 = 4.0\\text{ in}$), a crushed-stone base ($a_2 = 0.14$, $D_2 = 8.0\\text{ in}$, drainage coefficient $m_2 = 1.25$), and a granular subbase ($a_3 = 0.11$, $D_3 = 10.0\\text{ in}$, $m_3 = 1.00$). What is the Structural Number (SN)?",
     "options": [
-      "$2.99$",
+      "$3.16$",
       "$3.98$",
       "$4.26$",
-      "$5.10$"
+      "$4.70$"
     ],
     "answer": 2,
-    "explanation": "Given: $a_1=0.44, D_1=4.0\\text{ in}$; $a_2=0.14, D_2=8.0\\text{ in}, m_2=1.25$; $a_3=0.11, D_3=10.0\\text{ in}, m_3=1.00$\nFormula: $\\text{SN} = a_1 D_1 + a_2 D_2 m_2 + a_3 D_3 m_3$\nSubstitution: $\\text{SN} = 0.44(4.0) + 0.14(8.0)(1.25) + 0.11(10.0)(1.00) = 1.76 + 1.40 + 1.10$\nAnswer: $4.26$\n$2.99$ omits the subbase layer; $3.98$ omits the base drainage coefficient $m_2$; $5.10$ applies $m_2 = 1.25$ to the asphalt surface layer as well.",
+    "explanation": "Given: $a_1=0.44, D_1=4.0\\text{ in}$; $a_2=0.14, D_2=8.0\\text{ in}, m_2=1.25$; $a_3=0.11, D_3=10.0\\text{ in}, m_3=1.00$\nFormula: $\\text{SN} = a_1 D_1 + a_2 D_2 m_2 + a_3 D_3 m_3$\nSubstitution: $\\text{SN} = 0.44(4.0) + 0.14(8.0)(1.25) + 0.11(10.0)(1.00) = 1.76 + 1.40 + 1.10$\nAnswer: $4.26$\n$3.16$ omits the subbase layer; $3.98$ omits the base drainage coefficient $m_2$; $4.70$ applies $m_2 = 1.25$ to the asphalt surface layer as well.",
     "difficulty": "medium",
     "topic": "Highway engineering",
     "reference": "AASHTO flexible pavement Structural Number",
@@ -1447,12 +1447,12 @@
     "question": "In asphalt pavement construction, what is the difference between a prime coat and a tack coat?",
     "options": [
       "A prime coat seals an unbound granular base, whereas a tack coat bonds a new asphalt lift to an existing paved surface",
-      "A prime coat is applied between two asphalt lifts, whereas a tack coat is sprayed on top of the finished wearing course",
-      "A prime coat uses Portland cement slurry, whereas a tack coat uses crushed aggregate",
-      "A prime coat is only for concrete bridges, whereas a tack coat is only for gravel roads"
+      "A prime coat bonds a new asphalt lift to an existing paved surface, whereas a tack coat seals an unbound granular base",
+      "A prime coat rejuvenates an aged asphalt surface, whereas a tack coat holds cover aggregate on a granular base course",
+      "A prime coat is sprayed between successive asphalt lifts, whereas a tack coat is sprayed on the finished wearing course"
     ],
     "answer": 0,
-    "explanation": "A prime coat is a low-viscosity bituminous material applied to penetrate, bind, and waterproof a prepared unbound granular base before paving, while a tack coat is a light asphalt emulsion applied to bond a new HMA overlay to an existing asphalt or concrete surface.\nWrong options: their roles are not reversed, neither uses Portland cement slurry or aggregate, and prime coats are for unbound bases rather than concrete bridges.",
+    "explanation": "A prime coat is a low-viscosity bituminous material applied to penetrate, bind, and waterproof a prepared unbound granular base before paving, while a tack coat is a light asphalt emulsion applied to bond a new HMA overlay to an existing asphalt or concrete surface.\nWrong options: the first reverses the two roles; rejuvenating an aged surface and holding cover aggregate describe fog seals and surface treatments; a prime coat goes on the unbound base, and the finished wearing course needs no tack coat.",
     "difficulty": "easy",
     "topic": "Highway engineering",
     "reference": "Bituminous prime coat vs tack coat",
@@ -1617,10 +1617,10 @@
       "$1{,}375\\text{ veh/h}$",
       "$1{,}500\\text{ veh/h}$",
       "$1{,}625\\text{ veh/h}$",
-      "$1{,}875\\text{ veh/h}$"
+      "$1{,}125\\text{ veh/h}$"
     ],
     "answer": 2,
-    "explanation": "Given: $q_1 + q_2 = 3{,}000\\text{ veh/h}$, $t_1 = 10 + 0.005 q_1$, $t_2 = 14 + 0.003 q_2$\nFormula: $10 + 0.005 q_1 = 14 + 0.003(3{,}000 - q_1)$\nSubstitution: $0.008 q_1 = 14 + 9 - 10 = 13$\nAnswer: $1{,}625\\text{ veh/h}$\n$1{,}375\\text{ veh/h}$ is the flow $q_2$ on Route 2; $1{,}500\\text{ veh/h}$ splits demand equally; $1{,}875\\text{ veh/h}$ ignores the free-flow travel times $10$ and $14$.",
+    "explanation": "Given: $q_1 + q_2 = 3{,}000\\text{ veh/h}$, $t_1 = 10 + 0.005 q_1$, $t_2 = 14 + 0.003 q_2$\nFormula: $10 + 0.005 q_1 = 14 + 0.003(3{,}000 - q_1)$\nSubstitution: $0.008 q_1 = 14 + 9 - 10 = 13$\nAnswer: $1{,}625\\text{ veh/h}$\n$1{,}375\\text{ veh/h}$ is the flow $q_2$ on Route 2; $1{,}500\\text{ veh/h}$ splits demand equally; $1{,}125\\text{ veh/h}$ ignores the free-flow travel times $10$ and $14$.",
     "difficulty": "hard",
     "topic": "Transportation engineering",
     "reference": "Wardrop user equilibrium traffic assignment",
@@ -1795,31 +1795,31 @@
   },
   {
     "id": "cmst-226",
-    "question": "Under Philippine highway classification (PD 17 and DPWH classifications), which road category connects major cities, ports, and national highways across provinces under national jurisdiction?",
+    "question": "In the DPWH functional classification of national roads, which class directly connects major cities (about 100,000 people or more, outside metropolitan areas) and forms the main trunk of the national network?",
     "options": [
-      "Barangay roads",
-      "Municipal roads",
+      "National secondary roads",
+      "National tertiary roads",
       "Provincial roads",
-      "National roads"
+      "National primary roads"
     ],
     "answer": 3,
-    "explanation": "National roads form the main arterial trunk network connecting major cities, ports, and provincial capitals under DPWH jurisdiction, whereas provincial, municipal/city, and barangay roads serve local and regional access under local government units.\nWrong options: barangay, municipal, and provincial roads are local government roads of lower hierarchy.",
+    "explanation": "National primary roads directly connect major cities and form the backbone of the national road system.\nWrong options: secondary roads connect smaller cities and major ports, airports and tourist centres to the primary network; tertiary roads are the other national roads that serve a mainly local function; provincial roads are local roads under the provincial government.",
     "difficulty": "easy",
     "topic": "Transportation engineering",
-    "reference": "Philippine road classification (PD 17)",
+    "reference": "DPWH national road classification",
     "category": "theory"
   },
   {
     "id": "cmst-227",
-    "question": "Under Republic Act No. 10752 (as amended by RA 12289 in 2025) governing right-of-way acquisition for Philippine national infrastructure projects, what are the three primary modes of acquiring real property?",
+    "question": "Section 4 of Republic Act No. 10752, as amended by RA 12289 (2025), lets the government acquire right-of-way for national infrastructure projects through any mode provided by law. Which three modes does it name?",
     "options": [
-      "Bidding, leasing, and adverse possession",
+      "Negotiated sale, public bidding, and expropriation",
       "Donation, negotiated sale, and expropriation",
-      "Tax forfeiture, easement, and zoning",
-      "Public auction, barter, and condemnation without pay"
+      "Donation, negotiated sale, and public auction",
+      "Tax forfeiture, negotiated sale, and expropriation"
     ],
     "answer": 1,
-    "explanation": "RA 10752 (amended by RA 12289) authorizes implementing agencies to acquire right-of-way through donation, negotiated sale (at current market value), or expropriation when negotiation fails.\nWrong options: adverse possession, tax forfeiture, barter, and uncompensated condemnation are not the statutory ROW acquisition modes.",
+    "explanation": "Section 4 names donation, negotiated sale and expropriation, followed by any other mode of acquisition as provided by law.\nWrong options: public bidding and public auction are ways the government buys goods or disposes of property, and tax forfeiture is a remedy for unpaid real property tax; none is named as a right-of-way mode.",
     "difficulty": "medium",
     "topic": "Transportation engineering",
     "reference": "Philippine Right-of-Way Act (RA 10752 / RA 12289)",
@@ -1845,13 +1845,13 @@
     "id": "cmst-229",
     "question": "What is the primary coastal engineering function of a harbor breakwater?",
     "options": [
-      "To accelerate tidal currents inside the berthing basin",
+      "To retain reclaimed fill and provide a vertical face where vessels berth",
       "To dissipate or reflect wave energy and maintain a calm harbor basin",
-      "To increase littoral sediment drift directly into the navigation channel",
-      "To raise the design storm surge elevation at the quay wall"
+      "To trap littoral sand along the shore and widen the beach updrift of it",
+      "To guide river flow and keep the navigation channel deep by self-scouring"
     ],
     "answer": 1,
-    "explanation": "Breakwaters shelter harbors by absorbing (rubble-mound) or reflecting (vertical caisson) incoming wave energy so vessels can berth and transfer cargo safely.\nWrong options: breakwaters are designed to calm the basin rather than accelerate currents, trap rather than increase channel siltation, and protect against rather than amplify storm surge.",
+    "explanation": "Breakwaters shelter harbors by absorbing (rubble-mound) or reflecting (vertical caisson) incoming wave energy so vessels can berth and transfer cargo safely.\nWrong options: a berthing face that retains fill is a quay wall; trapping littoral sand to build a beach is the job of a groyne; training the flow to scour a channel is the job of a training wall or jetty.",
     "difficulty": "medium",
     "topic": "Transportation engineering",
     "reference": "Port and harbor engineering: breakwaters",
@@ -2131,12 +2131,12 @@
     "question": "Why does standard ASTM A615 carbon-steel reinforcing bar generally require special preheat or restriction against field welding compared with low-alloy weldable rebar (ASTM A706 / PNS 49 Weldable Grade)?",
     "options": [
       "ASTM A615 has a higher carbon equivalent, risking brittle heat-affected zones when welded",
-      "ASTM A615 has a lower yield strength that melts under normal arc voltage",
-      "ASTM A615 is galvanized with zinc that prevents arc initiation",
-      "ASTM A615 contains no manganese and cannot conduct welding current"
+      "ASTM A615 has a higher manganese cap, which keeps the weld metal from fusing with the bar",
+      "ASTM A615 is cold-twisted during rolling, so welding heat removes most of its yield strength",
+      "ASTM A615 has a higher minimum elongation, so the bar warps badly as the weld cools"
     ],
     "answer": 0,
-    "explanation": "Standard ASTM A615 bars have no strict cap on carbon equivalent, so rapid cooling after welding can form brittle martensite and cracks in the heat-affected zone; weldable grades control chemistry and carbon equivalent.\nWrong options: A615 does not melt more easily, is black steel rather than galvanized, and conducts welding current normally.",
+    "explanation": "Standard ASTM A615 bars have no strict cap on carbon equivalent, so rapid cooling after welding can form brittle martensite and cracks in the heat-affected zone; weldable grades control chemistry and carbon equivalent.\nWrong options: manganese does not stop fusion; A615 bars are hot-rolled deformed bars, not cold-twisted; elongation is a measure of ductility and does not cause warping on cooling.",
     "difficulty": "medium",
     "topic": "Construction materials",
     "reference": "Reinforcing steel weldability (ASTM A615 vs A706 / PNS 49)",
@@ -2180,13 +2180,13 @@
     "id": "cmst-249",
     "question": "What is the primary engineering purpose of intentionally introducing microscopic air bubbles into concrete with an air-entraining admixture?",
     "options": [
-      "To increase the hardened unit weight of mass concrete used in gravity dams",
+      "To raise the compressive strength of hardened paste by lowering its total porosity",
       "To provide microscopic relief chambers against internal freeze-thaw hydraulic pressure",
-      "To double the early-age compressive strength of concrete within the first 24 hours",
-      "To eliminate the need for deformed reinforcing steel in flexural beams and slabs"
+      "To lower the heat of hydration so mass concrete can be placed in thicker lifts",
+      "To delay initial setting so concrete can be hauled over long distances in hot weather"
     ],
     "answer": 1,
-    "explanation": "Entrained microscopic air bubbles act as pressure-relief reservoirs when water in capillary pores freezes and expands, preventing scaling and spalling.\nWrong options: air entrainment slightly lowers unit weight and compressive strength rather than increasing them, and it never replaces structural reinforcement.",
+    "explanation": "Entrained microscopic air bubbles act as pressure-relief reservoirs when water in capillary pores freezes and expands, preventing scaling and spalling.\nWrong options: entrained air adds porosity and slightly lowers strength; heat of hydration is controlled by cement type, pozzolans and cooling; delayed setting is the job of a retarding admixture.",
     "difficulty": "medium",
     "topic": "Construction materials",
     "reference": "Air-entrained concrete durability",
@@ -2213,12 +2213,12 @@
     "question": "How do pozzolanic supplementary cementitious materials (such as Class F fly ash or silica fume) contribute to strength and durability in concrete?",
     "options": [
       "They react with hydration calcium hydroxide ($\\text{Ca(OH)}_2$) and water to form extra $\\text{C-S-H}$ gel",
-      "They act solely as an inert fine mineral filler without undergoing any chemical reaction",
-      "They chemically dissolve coarse aggregate surfaces to increase fresh concrete slump",
-      "They release free oxygen bubbles into the paste to accelerate reinforcing bar passivation"
+      "They coat cement grains and disperse them, so less mixing water is needed for the same slump",
+      "They act only as inert fine fillers that pack the voids between cement grains without reacting",
+      "They react with tricalcium aluminate to form extra ettringite that expands and seals the pores"
     ],
     "answer": 0,
-    "explanation": "Pozzolans are siliceous or siliceous-aluminous materials that react with calcium hydroxide liberated during Portland cement hydration to form extra calcium silicate hydrate (C-S-H), densifying the pore structure.\nWrong options: pozzolans are chemically active rather than inert, do not dissolve aggregates, and do not release free oxygen.",
+    "explanation": "Pozzolans are siliceous or siliceous-aluminous materials that react with calcium hydroxide liberated during Portland cement hydration to form extra calcium silicate hydrate (C-S-H), densifying the pore structure.\nWrong options: dispersing cement grains is how water-reducing admixtures work; pozzolans do fill voids but are also chemically reactive; forming expansive ettringite is associated with sulfate attack, not pozzolanic action.",
     "difficulty": "hard",
     "topic": "Construction materials",
     "reference": "Pozzolanic reaction in blended concrete",
@@ -2263,12 +2263,12 @@
     "question": "Why does hot-dip galvanized steel reinforcing bar continue to protect steel against corrosion at small coating scratches or cut ends, whereas epoxy-coated bar relies strictly on an intact barrier?",
     "options": [
       "Zinc is anodic to steel and provides sacrificial cathodic protection",
-      "Zinc raises the concrete $w/c$ ratio around the bar",
-      "Epoxy coating conducts stray electrical currents into the concrete",
-      "Galvanizing converts the entire steel core into stainless alloy"
+      "Zinc is cathodic to steel and forms a harder barrier that seals each scratch",
+      "Zinc alloys through the whole bar section and makes the steel itself stainless",
+      "Zinc lowers the pH of the nearby concrete, which keeps the exposed steel passive"
     ],
     "answer": 0,
-    "explanation": "In the galvanic series, zinc has a more negative electrode potential than steel, so at small holidays or cut ends the zinc corrodes preferentially (sacrificially) to protect the exposed steel.\nWrong options: zinc does not alter $w/c$, epoxy is an electrical insulator rather than conductor, and hot-dip galvanizing is a surface coating rather than full-section alloying.",
+    "explanation": "In the galvanic series, zinc has a more negative electrode potential than steel, so at small holidays or cut ends the zinc corrodes preferentially (sacrificially) to protect the exposed steel.\nWrong options: zinc is anodic, not cathodic, to steel; hot-dip galvanizing is a surface coating; steel stays passive in highly alkaline concrete, so lowering the pH would not protect it.",
     "difficulty": "hard",
     "topic": "Construction materials",
     "reference": "Corrosion protection: galvanized vs epoxy-coated rebar",
