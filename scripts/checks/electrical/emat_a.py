@@ -70,3 +70,70 @@ def emat_011():
     perim, area = 140.0, 1200.0
     s = perim / 2.0
     return (s - sqrt(s**2 - 4.0 * area)) / 2.0
+
+
+def emat_015():
+    ab, ac, angle_deg = 45.0, 62.0, 72.0
+    return sqrt(ab**2 + ac**2 - 2.0 * ab * ac * cos(radians(angle_deg)))
+
+
+def emat_016():
+    a_deg, b_deg, dist = 34.0, 52.0, 40.0
+    cot_a = 1.0 / (sin(radians(a_deg)) / cos(radians(a_deg)))
+    cot_b = 1.0 / (sin(radians(b_deg)) / cos(radians(b_deg)))
+    return dist / (cot_a - cot_b)
+
+
+def emat_017():
+    hour, minute = 5, 12
+    a_hour = 30.0 * hour + 0.5 * minute
+    a_min = 6.0 * minute
+    diff = abs(a_hour - a_min)
+    return min(diff, 360.0 - diff)
+
+
+def emat_018():
+    from math import acos
+    s, pf = 24.0, 0.80
+    return s * sin(acos(pf))
+
+
+def emat_019():
+    i1, i2, delta_deg = 10.0, 6.0, 60.0
+    return sqrt(i1**2 + i2**2 + 2.0 * i1 * i2 * cos(radians(delta_deg)))
+
+
+def emat_020():
+    from math import asin, degrees
+    # 2 sin^2(theta) - 3 sin(theta) + 1 = 0, theta < 90 => sin(theta) = 0.5
+    return degrees(asin(0.5))
+
+
+def emat_021():
+    sin_t = 5.0 / 13.0
+    cos_t = -sqrt(1.0 - sin_t**2)
+    return 2.0 * sin_t * cos_t
+
+
+def emat_022():
+    rpm, t = 1800.0, 0.025
+    return (2.0 * pi * rpm / 60.0) * t
+
+
+def emat_023():
+    pole, ground, lean_deg = 25.0, 18.0, 8.0
+    angle_deg = 90.0 - lean_deg
+    return sqrt(pole**2 + ground**2 - 2.0 * pole * ground * cos(radians(angle_deg)))
+
+
+def emat_024():
+    r, xl = 15.0, 20.0
+    z = sqrt(r**2 + xl**2)
+    return 2.0 * (xl / z) * (r / z)
+
+
+def emat_025():
+    # 120*pi*t - pi/6 = pi/2
+    t_sec = (0.5 + 1.0 / 6.0) / 120.0
+    return t_sec * 1000.0
+

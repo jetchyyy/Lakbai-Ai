@@ -236,5 +236,243 @@
     "reference": "Linear algebra: invertibility and determinants",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-015",
+    "question": "Two straight underground cable trenches meet at manhole A. Trench AB measures $45.0\\text{ m}$, trench AC measures $62.0\\text{ m}$, and the interior angle at A is $72^\\circ$. What is the straight-line distance between B and C?",
+    "options": [
+      "$87.14\\text{ m}$",
+      "$70.76\\text{ m}$",
+      "$76.61\\text{ m}$",
+      "$64.38\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $c = 45.0\\text{ m}$, $b = 62.0\\text{ m}$, $A = 72^\\circ$\nFormula: $a = \\sqrt{b^2 + c^2 - 2bc\\cos A}$\nSubstitution: $a = \\sqrt{62^2 + 45^2 - 2(62)(45)\\cos 72^\\circ} = \\sqrt{5869 - 1724.31}$\nAnswer: $a = 64.38\\text{ m}$\n$70.76\\text{ m}$ omits the factor of $2$ in $2bc\\cos A$; $76.61\\text{ m}$ assumes a right angle at A; $87.14\\text{ m}$ uses $+2bc\\cos A$ instead of $-2bc\\cos A$.",
+    "difficulty": "easy",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: law of cosines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-016",
+    "question": "From a transit station A on level ground, the angle of elevation to the top of a steel transmission tower is $34^\\circ$. Moving $40.0\\text{ m}$ closer along the same horizontal line toward the tower base to station B, the angle of elevation becomes $52^\\circ$. Neglect instrument height. What is the height of the tower?",
+    "options": [
+      "$26.98\\text{ m}$",
+      "$66.07\\text{ m}$",
+      "$51.20\\text{ m}$",
+      "$57.04\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\alpha = 34^\\circ$, $\\beta = 52^\\circ$, baseline $d = 40.0\\text{ m}$\nFormula: $h(\\cot\\alpha - \\cot\\beta) = d \\implies h = \\frac{d}{\\cot 34^\\circ - \\cot 52^\\circ}$\nSubstitution: $h = \\frac{40.0}{1.48256 - 0.78129} = \\frac{40.0}{0.70128}$\nAnswer: $h = 57.04\\text{ m}$\n$26.98\\text{ m}$ computes $40\\tan 34^\\circ$; $51.20\\text{ m}$ computes $40\\tan 52^\\circ$; $66.07\\text{ m}$ divides $40.0$ by $(\\tan 52^\\circ - \\tan 34^\\circ)$ instead of $(\\cot 34^\\circ - \\cot 52^\\circ)$.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: two-station vertical angle height determination",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-017",
+    "question": "A mechanical substation relay timer has standard hour and minute hands. At 5:12, what is the smaller angle between the hour hand and the minute hand?",
+    "options": [
+      "$78.0^\\circ$",
+      "$84.0^\\circ$",
+      "$90.0^\\circ$",
+      "$72.0^\\circ$"
+    ],
+    "answer": 1,
+    "explanation": "Given: time $5\\text{ h } 12\\text{ min}$\nFormula: $\\theta_{\\text{hour}} = 30H + 0.5M$, $\\theta_{\\text{min}} = 6M$, $\\Delta\\theta = |\\theta_{\\text{hour}} - \\theta_{\\text{min}}|$\nSubstitution: $\\theta_{\\text{hour}} = 30(5) + 0.5(12) = 156^\\circ$; $\\theta_{\\text{min}} = 6(12) = 72^\\circ$; $\\Delta\\theta = 156^\\circ - 72^\\circ$\nAnswer: $\\Delta\\theta = 84.0^\\circ$\n$72.0^\\circ$ subtracts the $6^\\circ$ hour-hand advance instead of adding it; $78.0^\\circ$ keeps the hour hand fixed at the 5 mark ($150^\\circ$); $90.0^\\circ$ advances the hour hand by $12^\\circ$ instead of $6^\\circ$.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: clock-hand angle problem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-018",
+    "question": "An inductive motor load draws $24.0\\text{ kVA}$ of apparent power at a lagging power factor of $\\cos\\theta = 0.80$. Using the power triangle, what is the reactive power $Q$?",
+    "options": [
+      "$14.4\\text{ kVAR}$",
+      "$19.2\\text{ kVAR}$",
+      "$30.0\\text{ kVAR}$",
+      "$18.0\\text{ kVAR}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $S = 24.0\\text{ kVA}$, $\\cos\\theta = 0.80$\nFormula: $\\sin\\theta = \\sqrt{1 - \\cos^2\\theta}$; $Q = S\\sin\\theta$\nSubstitution: $\\sin\\theta = \\sqrt{1 - 0.80^2} = 0.60$; $Q = 24.0(0.60)$\nAnswer: $14.4\\text{ kVAR}$\n$19.2\\text{ kVAR}$ computes real power $S\\cos\\theta$; $30.0\\text{ kVAR}$ divides $S$ by $\\cos\\theta$; $18.0\\text{ kVAR}$ computes $S\\tan\\theta$ instead of $S\\sin\\theta$.",
+    "difficulty": "easy",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: right-triangle ratios and AC power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-019",
+    "question": "Two $60\\text{ Hz}$ currents $i_1(t) = 10\\sin(\\omega t)\\text{ A}$ and $i_2(t) = 6\\sin(\\omega t + 60^\\circ)\\text{ A}$ enter a node. What is the peak amplitude of the resultant current $i(t) = i_1(t) + i_2(t)$?",
+    "options": [
+      "$11.7\\text{ A}$",
+      "$14.0\\text{ A}$",
+      "$8.72\\text{ A}$",
+      "$16.0\\text{ A}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $I_{m1} = 10\\text{ A}$ at $0^\\circ$, $I_{m2} = 6\\text{ A}$ at $60^\\circ$\nFormula: $I_m = \\sqrt{I_{m1}^2 + I_{m2}^2 + 2I_{m1}I_{m2}\\cos\\Delta\\theta}$\nSubstitution: $I_m = \\sqrt{10^2 + 6^2 + 2(10)(6)\\cos 60^\\circ} = \\sqrt{100 + 36 + 60} = \\sqrt{196}$\nAnswer: $14.0\\text{ A}$\n$11.7\\text{ A}$ omits the $2I_{m1}I_{m2}\\cos 60^\\circ$ term; $8.72\\text{ A}$ subtracts $60$ instead of adding it; $16.0\\text{ A}$ adds the amplitudes directly without accounting for the $60^\\circ$ phase shift.",
+    "difficulty": "hard",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: vector addition of sinusoids",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-020",
+    "question": "For an acute angle $\\theta < 90^\\circ$ satisfying $2\\sin^2\\theta - 3\\sin\\theta + 1 = 0$, what is the value of $\\theta$?",
+    "options": [
+      "$45.0^\\circ$",
+      "$60.0^\\circ$",
+      "$30.0^\\circ$",
+      "$15.0^\\circ$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $2\\sin^2\\theta - 3\\sin\\theta + 1 = 0$, $0^\\circ < \\theta < 90^\\circ$\nFormula: Factor as $(2\\sin\\theta - 1)(\\sin\\theta - 1) = 0$\nSubstitution: $\\sin\\theta = 1$ gives $\\theta = 90^\\circ$ (excluded since $\\theta < 90^\\circ$); $\\sin\\theta = \\frac{1}{2}$ gives $\\theta = \\arcsin(0.5)$\nAnswer: $30.0^\\circ$\n$60.0^\\circ$ confuses $\\sin\\theta = 1/2$ with $\\cos\\theta = 1/2$; $45.0^\\circ$ corresponds to $\\sin\\theta = \\sqrt{2}/2$; $15.0^\\circ$ halves $30^\\circ$ erroneously.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: quadratic trigonometric equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-021",
+    "question": "Given $\\sin\\theta = \\dfrac{5}{13}$ with $\\theta$ in Quadrant II, what is the value of $\\sin(2\\theta)$?",
+    "options": [
+      "$-0.710$",
+      "$0.710$",
+      "$0.769$",
+      "$-0.923$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\sin\\theta = 5/13$, $\\theta \\in \\text{Quadrant II}$\nFormula: $\\cos\\theta = -\\sqrt{1 - \\sin^2\\theta}$; $\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$\nSubstitution: $\\cos\\theta = -12/13$; $\\sin(2\\theta) = 2\\left(\\frac{5}{13}\\right)\\left(-\\frac{12}{13}\\right) = -\\frac{120}{169}$\nAnswer: $-0.710$\n$0.710$ treats $\\cos\\theta$ as positive; $0.769$ computes $2\\sin\\theta$ without multiplying by $\\cos\\theta$; $-0.923$ gives $\\cos\\theta = -12/13$ instead of $\\sin(2\\theta)$.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: double-angle identities",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-022",
+    "question": "A synchronous generator rotor turns at $1{,}800\\text{ rpm}$. Through what angle in radians does it rotate in $0.025\\text{ s}$?",
+    "options": [
+      "$45.0\\text{ rad}$",
+      "$0.750\\text{ rad}$",
+      "$4.71\\text{ rad}$",
+      "$47.1\\text{ rad}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $N = 1{,}800\\text{ rpm}$, $t = 0.025\\text{ s}$\nFormula: $\\omega = \\dfrac{2\\pi N}{60}$, $\\theta = \\omega t$\nSubstitution: $\\omega = \\dfrac{2\\pi(1{,}800)}{60} = 60\\pi\\text{ rad/s}$; $\\theta = 60\\pi(0.025) = 1.5\\pi$\nAnswer: $4.71\\text{ rad}$\n$45.0\\text{ rad}$ multiplies $1{,}800 \\times 0.025$ without converting rpm to rad/s; $0.750\\text{ rad}$ gives the number of revolutions $(30 \\times 0.025)$ without multiplying by $2\\pi$; $47.1\\text{ rad}$ misplaces the decimal in $t$ as $0.25\\text{ s}$.",
+    "difficulty": "easy",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: angular velocity and radians",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-023",
+    "question": "A $25.0\\text{ m}$ utility pole leans $8^\\circ$ from the vertical toward an anchor point on level ground. A guy wire attached to the top of the pole meets the ground $18.0\\text{ m}$ from the base of the pole on the leaning side. What is the length of the guy wire?",
+    "options": [
+      "$30.8\\text{ m}$",
+      "$28.7\\text{ m}$",
+      "$32.8\\text{ m}$",
+      "$17.3\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: pole length $a = 25.0\\text{ m}$, ground distance $b = 18.0\\text{ m}$, lean $8^\\circ$ toward anchor so included angle $C = 90^\\circ - 8^\\circ = 82^\\circ$\nFormula: $L = \\sqrt{a^2 + b^2 - 2ab\\cos C}$\nSubstitution: $L = \\sqrt{25.0^2 + 18.0^2 - 2(25.0)(18.0)\\cos 82^\\circ} = \\sqrt{625 + 324 - 125.26}$\nAnswer: $28.7\\text{ m}$\n$30.8\\text{ m}$ assumes the pole is vertical ($C = 90^\\circ$); $32.8\\text{ m}$ uses $C = 98^\\circ$ (leaning away from the anchor); $17.3\\text{ m}$ computes $\\sqrt{25^2 - 18^2}$ erroneously.",
+    "difficulty": "hard",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: oblique triangle applications",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-024",
+    "question": "A series RL circuit has resistance $R = 15.0\\ \\Omega$ and inductive reactance $X_L = 20.0\\ \\Omega$ at $60\\text{ Hz}$. If the impedance phase angle satisfies $\\tan\\phi = X_L/R$ with $0^\\circ < \\phi < 90^\\circ$, what is $\\sin(2\\phi)$?",
+    "options": [
+      "$0.960$",
+      "$0.800$",
+      "$0.600$",
+      "$0.280$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $R = 15.0\\ \\Omega$, $X_L = 20.0\\ \\Omega$, $\\tan\\phi = 20/15 = 4/3$\nFormula: $\\sin\\phi = \\dfrac{X_L}{\\sqrt{R^2 + X_L^2}}$, $\\cos\\phi = \\dfrac{R}{\\sqrt{R^2 + X_L^2}}$, $\\sin(2\\phi) = 2\\sin\\phi\\cos\\phi$\nSubstitution: $|Z| = \\sqrt{15^2 + 20^2} = 25.0\\ \\Omega$; $\\sin\\phi = 0.800$, $\\cos\\phi = 0.600$; $\\sin(2\\phi) = 2(0.800)(0.600)$\nAnswer: $0.960$\n$0.800$ is $\\sin\\phi$; $0.600$ is $\\cos\\phi$; $0.280$ is $|\\cos(2\\phi)| = |\\cos^2\\phi - \\sin^2\\phi|$.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: double-angle identity from tangent",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-025",
+    "question": "What is the smallest positive time $t$ (in milliseconds) at which the voltage waveform $v(t) = 100\\sin(120\\pi t - \\pi/6)\\text{ V}$ first reaches its positive peak of $100\\text{ V}$?",
+    "options": [
+      "$2.78\\text{ ms}$",
+      "$8.33\\text{ ms}$",
+      "$11.1\\text{ ms}$",
+      "$5.56\\text{ ms}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $v(t) = 100\\sin(120\\pi t - \\pi/6)$\nFormula: Positive peak occurs when the phase equals $\\pi/2$: $120\\pi t - \\dfrac{\\pi}{6} = \\dfrac{\\pi}{2}$\nSubstitution: $120\\pi t = \\dfrac{2\\pi}{3} \\implies t = \\dfrac{1}{180}\\text{ s} = 5.556\\times 10^{-3}\\text{ s}$\nAnswer: $5.56\\text{ ms}$\n$2.78\\text{ ms}$ solves $120\\pi t - \\pi/6 = \\pi/6$ (or takes $\\pi/3$ instead of $2\\pi/3$); $8.33\\text{ ms}$ is the half-period $1/120\\text{ s}$; $11.1\\text{ ms}$ solves $120\\pi t - \\pi/6 = 7\\pi/6$.",
+    "difficulty": "hard",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: phase shift and sinusoidal peaks",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-026",
+    "question": "What is the fundamental period $T$ of the sinusoidal signal $y(t) = A\\sin(\\omega t + \\phi)$ where $\\omega > 0$?",
+    "options": [
+      "$T = \\dfrac{2\\pi}{\\omega}$",
+      "$T = \\dfrac{\\omega}{2\\pi}$",
+      "$T = \\dfrac{\\pi}{\\omega}$",
+      "$T = 2\\pi\\omega$"
+    ],
+    "answer": 0,
+    "explanation": "A sine function repeats every $2\\pi$ radians of phase, so $\\omega T = 2\\pi$ gives $T = 2\\pi/\\omega$.\n$\\omega/(2\\pi)$ is the cyclic frequency $f = 1/T$; $\\pi/\\omega$ is the half-period; $2\\pi\\omega$ multiplies instead of dividing by $\\omega$.",
+    "difficulty": "easy",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: period of sinusoidal functions",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-027",
+    "question": "Which trigonometric identity holds for every angle $\\theta$ at which $\\cos\\theta \\neq 0$?",
+    "options": [
+      "$1 - \\tan^2\\theta = \\sec^2\\theta$",
+      "$1 + \\tan^2\\theta = \\sec^2\\theta$",
+      "$1 + \\cot^2\\theta = \\sec^2\\theta$",
+      "$\\tan^2\\theta + \\sec^2\\theta = 1$"
+    ],
+    "answer": 1,
+    "explanation": "Dividing the Pythagorean identity $\\sin^2\\theta + \\cos^2\\theta = 1$ by $\\cos^2\\theta$ gives $\\tan^2\\theta + 1 = \\sec^2\\theta$.\n$1 - \\tan^2\\theta = \\sec^2\\theta$ and $\\tan^2\\theta + \\sec^2\\theta = 1$ have incorrect signs; $1 + \\cot^2\\theta$ equals $\\csc^2\\theta$, not $\\sec^2\\theta$.",
+    "difficulty": "easy",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: Pythagorean identities",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-028",
+    "question": "In any plane triangle $ABC$ with sides $a, b, c$ opposite angles $A, B, C$, the ratio $\\dfrac{a}{\\sin A}$ equals which quantity?",
+    "options": [
+      "The area of triangle $ABC$",
+      "The radius $R$ of the circumscribed circle",
+      "The diameter $2R$ of the circumscribed circle",
+      "The perimeter $a + b + c$ of triangle $ABC$"
+    ],
+    "answer": 2,
+    "explanation": "By the extended Law of Sines, $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$, where $R$ is the circumradius of triangle $ABC$.\nThe radius $R$ is half of $a/\\sin A$; the area is $\\frac{1}{2}ab\\sin C$; the perimeter has no constant ratio equal to $a/\\sin A$.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry: extended law of sines",
+    "category": "theory",
+    "math": true
   }
 ]
