@@ -1,0 +1,941 @@
+[
+ {
+  "id": "cmst-b03-001",
+  "question": "Near a quarry the ground surface is $z = 150 + 0.02x - 0.0004x^2 - 0.001y^2$, with $x$ (east), $y$ (north) and $z$ in metres. A haul road leaving the point where $x = 200$ and $y = 50$ must climb at exactly $8\\%$. What angle should its horizontal alignment make with the direction of steepest ascent there?",
+  "options": [
+   "$62.3^\\circ$",
+   "$27.7^\\circ$",
+   "$55.2^\\circ$",
+   "$36.9^\\circ$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $z(x, y)$; point $(200, 50)$; required grade $0.08$\nFormula: grade along a direction $= |\\nabla z|\\cos\\phi$\nSubstitution: $\\partial z/\\partial x = 0.02 - 0.0008(200) = -0.14$; $\\partial z/\\partial y = -0.002(50) = -0.10$; $|\\nabla z| = 0.1720$; $\\cos\\phi = 0.08/0.1720$\nAnswer: $\\phi = 62.3^\\circ$.\n$55.2^\\circ$ uses only the $x$ slope as the steepest grade, $36.9^\\circ$ uses only the $y$ slope, and $27.7^\\circ$ takes the inverse sine instead of the inverse cosine.",
+  "difficulty": "hard",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: directional derivative of a surface",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-002",
+  "question": "The base of a precast concrete unit is the ellipse $x^2/9 + y^2/4 = 1$, in metres. Every vertical cross-section perpendicular to the $x$-axis (the longer axis) is an equilateral triangle with one side lying across the base. What is the volume of the unit?",
+  "options": [
+   "$64.0\\text{ m}^3$",
+   "$27.7\\text{ m}^3$",
+   "$6.93\\text{ m}^3$",
+   "$25.1\\text{ m}^3$"
+  ],
+  "answer": 1,
+  "explanation": "Given: chord across the base $w = 4\\sqrt{1 - x^2/9}$; $-3 \\le x \\le 3$\nFormula: $V = \\int A(x)\\,dx$ with $A = \\tfrac{\\sqrt3}{4}w^2$\nSubstitution: $V = 4\\sqrt3\\int_{-3}^{3}(1 - x^2/9)\\,dx = 4\\sqrt3(4)$\nAnswer: $V = 27.7\\text{ m}^3$.\n$25.1\\text{ m}^3$ uses semicircular sections, $64.0\\text{ m}^3$ uses square sections, and $6.93\\text{ m}^3$ takes the half-chord as the side of the triangle.",
+  "difficulty": "medium",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: volume by known cross-sections",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-003",
+  "question": "The profile of an earth mound is $y = 30 - x^2/400$, with $x$ and $y$ in metres. An instrument on a tower is at $x = -150$, elevation $5\\text{ m}$. A mast is to stand at $x = +150$. What is the lowest elevation on the mast that the instrument can see over the mound?",
+  "options": [
+   "$30.0\\text{ m}$",
+   "$33.7\\text{ m}$",
+   "$62.3\\text{ m}$",
+   "$55.0\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: instrument $(-150, 5)$; $y = 30 - x^2/400$; mast at $x = 150$\nFormula: the sight line is tangent at $x = t$: $y = y(t) + y'(t)(x - t)$ with $y' = -x/200$\nSubstitution: $5 = 30 + t^2/400 + 0.75t$ gives $t = -38.2$ (the point between the instrument and the mast); slope $= -t/200 = 0.191$\nAnswer: elevation $= 5 + 0.191(300) = 62.3\\text{ m}$.\n$55.0\\text{ m}$ aims the line at the crest $(0, 30)$, which the near slope blocks. $33.7\\text{ m}$ uses a run of $150\\text{ m}$ instead of $300\\text{ m}$. $30.0\\text{ m}$ takes a level line over the crest.",
+  "difficulty": "hard",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Analytic geometry: tangent to a parabola from an external point",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "x (m)",
+   "yLabel": "Elevation (m)",
+   "series": [
+    {
+     "points": [
+      [
+       -150,
+       -26.25
+      ],
+      [
+       -140,
+       -19.0
+      ],
+      [
+       -130,
+       -12.25
+      ],
+      [
+       -120,
+       -6.0
+      ],
+      [
+       -110,
+       -0.25
+      ],
+      [
+       -100,
+       5.0
+      ],
+      [
+       -90,
+       9.75
+      ],
+      [
+       -80,
+       14.0
+      ],
+      [
+       -70,
+       17.75
+      ],
+      [
+       -60,
+       21.0
+      ],
+      [
+       -50,
+       23.75
+      ],
+      [
+       -40,
+       26.0
+      ],
+      [
+       -30,
+       27.75
+      ],
+      [
+       -20,
+       29.0
+      ],
+      [
+       -10,
+       29.75
+      ],
+      [
+       0,
+       30.0
+      ],
+      [
+       10,
+       29.75
+      ],
+      [
+       20,
+       29.0
+      ],
+      [
+       30,
+       27.75
+      ],
+      [
+       40,
+       26.0
+      ],
+      [
+       50,
+       23.75
+      ],
+      [
+       60,
+       21.0
+      ],
+      [
+       70,
+       17.75
+      ],
+      [
+       80,
+       14.0
+      ],
+      [
+       90,
+       9.75
+      ],
+      [
+       100,
+       5.0
+      ],
+      [
+       110,
+       -0.25
+      ],
+      [
+       120,
+       -6.0
+      ],
+      [
+       130,
+       -12.25
+      ],
+      [
+       140,
+       -19.0
+      ],
+      [
+       150,
+       -26.25
+      ]
+     ],
+     "label": "y = 30 - x²/400"
+    }
+   ],
+   "marks": [
+    {
+     "x": -150,
+     "y": 5,
+     "label": "Instrument"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cmst-b03-004",
+  "question": "A lot is bounded by the $x$-axis and the curve $y = 6x - x^2$, with $x$ and $y$ in metres. It is to be split into two parts of equal area by a straight fence $y = mx$ through the origin. What slope $m$ is required?",
+  "options": [
+   "$2.22$",
+   "$4.76$",
+   "$3.00$",
+   "$1.24$"
+  ],
+  "answer": 3,
+  "explanation": "Given: total area $= \\int_0^6 (6x - x^2)\\,dx = 36\\text{ m}^2$\nFormula: area between the curve and the line $= \\int_0^{6-m}[(6 - m)x - x^2]\\,dx = (6 - m)^3/6$\nSubstitution: $(6 - m)^3/6 = 18$, so $6 - m = 108^{1/3} = 4.762$\nAnswer: $m = 1.24$.\n$3.00$ sends the fence to the vertex of the parabola, $2.22$ uses $(6 - m)^3/3$ for the area, and $4.76$ is $6 - m$, the end abscissa, not the slope.",
+  "difficulty": "hard",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: dividing an area into equal parts",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "x (m)",
+   "yLabel": "y (m)",
+   "series": [
+    {
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.25,
+       1.4375
+      ],
+      [
+       0.5,
+       2.75
+      ],
+      [
+       0.75,
+       3.9375
+      ],
+      [
+       1.0,
+       5.0
+      ],
+      [
+       1.25,
+       5.9375
+      ],
+      [
+       1.5,
+       6.75
+      ],
+      [
+       1.75,
+       7.4375
+      ],
+      [
+       2.0,
+       8.0
+      ],
+      [
+       2.25,
+       8.4375
+      ],
+      [
+       2.5,
+       8.75
+      ],
+      [
+       2.75,
+       8.9375
+      ],
+      [
+       3.0,
+       9.0
+      ],
+      [
+       3.25,
+       8.9375
+      ],
+      [
+       3.5,
+       8.75
+      ],
+      [
+       3.75,
+       8.4375
+      ],
+      [
+       4.0,
+       8.0
+      ],
+      [
+       4.25,
+       7.4375
+      ],
+      [
+       4.5,
+       6.75
+      ],
+      [
+       4.75,
+       5.9375
+      ],
+      [
+       5.0,
+       5.0
+      ],
+      [
+       5.25,
+       3.9375
+      ],
+      [
+       5.5,
+       2.75
+      ],
+      [
+       5.75,
+       1.4375
+      ],
+      [
+       6.0,
+       0.0
+      ]
+     ],
+     "label": "y = 6x - x²",
+     "fill": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "cmst-b03-005",
+  "question": "A travelling sprinkler wets a region bounded by the polar curve $r = 12 + 6\\cos\\theta$, with $r$ in metres, for $0 \\le \\theta \\le 2\\pi$. What area does it wet?",
+  "options": [
+   "$452\\text{ m}^2$",
+   "$1018\\text{ m}^2$",
+   "$509\\text{ m}^2$",
+   "$565\\text{ m}^2$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $r = 12 + 6\\cos\\theta$\nFormula: $A = \\tfrac12\\int_0^{2\\pi} r^2\\,d\\theta$\nSubstitution: $A = \\tfrac12\\int (144 + 144\\cos\\theta + 36\\cos^2\\theta)\\,d\\theta = \\tfrac12(288\\pi + 36\\pi)$\nAnswer: $A = 509\\text{ m}^2$.\n$452\\text{ m}^2$ is a circle of radius $12$, ignoring the cosine term. $565\\text{ m}^2$ integrates $\\cos^2\\theta$ as $2\\pi$. $1018\\text{ m}^2$ omits the factor $\\tfrac12$.",
+  "difficulty": "medium",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: area in polar coordinates",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-006",
+  "question": "A uniform chain $5.0\\text{ m}$ long lies straight on a smooth table with $1.0\\text{ m}$ hanging over the edge. It is released from rest, and the hanging part pulls the rest off. With $g = 9.81\\text{ m/s}^2$, how long after release does the last link leave the table?",
+  "options": [
+   "$2.02\\text{ s}$",
+   "$0.903\\text{ s}$",
+   "$1.64\\text{ s}$",
+   "$1.15\\text{ s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $L = 5\\text{ m}$; hanging length $x_0 = 1\\text{ m}$; released from rest\nFormula: $\\dfrac{d^2x}{dt^2} = \\dfrac{g}{L}x$, so $x = x_0\\cosh\\left(\\sqrt{g/L}\\,t\\right)$\nSubstitution: $\\cosh(1.401t) = 5$\nAnswer: $t = 1.64\\text{ s}$.\n$2.02\\text{ s}$ keeps the initial acceleration $g/5$ constant, $1.15\\text{ s}$ uses $x = x_0 e^{kt}$, which does not start from rest, and $0.903\\text{ s}$ treats the motion as free fall.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: chain sliding off a table",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-007",
+  "question": "Tank 1 holds $600\\text{ L}$ of brine with $30\\text{ kg}$ of salt. Fresh water enters it at $12\\text{ L/min}$ and the mixture flows at the same rate into Tank 2, which starts with $300\\text{ L}$ of pure water and also discharges $12\\text{ L/min}$. Both are kept well mixed. What is the greatest mass of salt Tank 2 ever holds?",
+  "options": [
+   "$15.0\\text{ kg}$",
+   "$10.0\\text{ kg}$",
+   "$11.0\\text{ kg}$",
+   "$7.50\\text{ kg}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_1 = 600\\text{ L}$; $V_2 = 300\\text{ L}$; $Q = 12\\text{ L/min}$; $x_1(0) = 30\\text{ kg}$\nFormula: $x_1 = 30e^{-t/50}$; $\\dfrac{dx_2}{dt} = \\dfrac{x_1}{50} - \\dfrac{x_2}{25}$\nSubstitution: $x_2 = 30(e^{-t/50} - e^{-t/25})$; the maximum is where $e^{-t/50} = 1/2$\nAnswer: $x_2 = 7.50\\text{ kg}$, at $t = 34.7\\text{ min}$.\n$10.0\\text{ kg}$ shares the salt between the tanks by volume, $11.0\\text{ kg}$ is the salt in Tank 1 after one residence time of $50\\text{ min}$, and $15.0\\text{ kg}$ is the salt left in Tank 1 when Tank 2 peaks.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: tanks in series",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-008",
+  "question": "A function satisfies $x^2 y'' - x y' - 3y = 0$ for $x > 0$, with $y(1) = 2$ and $y'(1) = 2$. What is $y(2)$?",
+  "options": [
+   "$4.00$",
+   "$8.50$",
+   "$20.5$",
+   "$6.60$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $y(1) = 2$; $y'(1) = 2$\nFormula: try $y = x^r$: $r(r - 1) - r - 3 = 0$, so $r = 3, -1$\nSubstitution: $c_1 + c_2 = 2$; $3c_1 - c_2 = 2$; $c_1 = c_2 = 1$; $y = x^3 + 1/x$\nAnswer: $y(2) = 8.50$.\n$6.60$ uses $r^2 - r - 3 = 0$ for the roots, $4.00$ uses $r^2 + 2r - 3 = 0$, and $20.5$ treats the roots as exponents of $e^{x-1}$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: Cauchy-Euler equation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-009",
+  "question": "A curve in the first quadrant passes through $(2, 9)$. At every point $P$ on it, the tangent line meets the $y$-axis at a height equal to three times the ordinate of $P$. What is the ordinate of the curve at $x = 6$?",
+  "options": [
+   "$5.20$",
+   "$3.00$",
+   "$0.333$",
+   "$1.00$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $y$-intercept of the tangent $= 3y$; curve through $(2, 9)$\nFormula: intercept $= y - x y'$, so $y - x y' = 3y$\nSubstitution: $\\dfrac{dy}{y} = -2\\dfrac{dx}{x}$, giving $y = C/x^2$ with $C = 36$\nAnswer: $y(6) = 1.00$.\n$3.00$ sets the intercept equal to $2y$, $0.333$ writes $-x y' = 3y$, and $5.20$ solves $y' = -y/(2x)$ by putting the factor on the wrong side.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: curve from a property of its tangent",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-010",
+  "question": "The motion of a machine mount obeys $y'' + 4y' + 20y = 40\\sin 4t$, with $y$ in millimetres and $t$ in seconds. After the transient has died out, what is the amplitude of the vibration?",
+  "options": [
+   "$2.00\\text{ mm}$",
+   "$10.0\\text{ mm}$",
+   "$1.56\\text{ mm}$",
+   "$2.43\\text{ mm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: forcing amplitude $40$; $\\omega = 4\\text{ rad/s}$\nFormula: $Y = \\dfrac{F}{\\sqrt{(20 - \\omega^2)^2 + (4\\omega)^2}}$\nSubstitution: $Y = 40/\\sqrt{4^2 + 16^2}$\nAnswer: $Y = 2.43\\text{ mm}$.\n$10.0\\text{ mm}$ drops the damping term, $1.56\\text{ mm}$ leaves out $-\\omega^2$, and $2.00\\text{ mm}$ is the static deflection $40/20$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: steady-state forced vibration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-011",
+  "question": "Two concrete trucks reach a site at independent times, each uniformly distributed between 8:00 and 9:00. There is one discharge bay. Truck A occupies it for $20\\text{ min}$ and truck B for $10\\text{ min}$, starting on arrival if the bay is free. What is the probability that one truck has to wait?",
+  "options": [
+   "$30.6\\%$",
+   "$50.0\\%$",
+   "$43.1\\%$",
+   "$55.6\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: arrivals $t_A$, $t_B$ uniform on $0$ to $60\\text{ min}$\nFormula: waiting occurs if $0 < t_B - t_A < 20$ or $0 < t_A - t_B < 10$; probability $=$ area in the $60 \\times 60$ square divided by $3600$\nSubstitution: $\\dfrac{(3600 - 40^2)/2 + (3600 - 50^2)/2}{3600} = \\dfrac{1550}{3600}$\nAnswer: $43.1\\%$.\n$55.6\\%$ gives both trucks $20\\text{ min}$, $30.6\\%$ gives both $10\\text{ min}$, and $50.0\\%$ adds $20/60$ and $10/60$.",
+  "difficulty": "hard",
+  "topic": "Probability and statistics",
+  "reference": "Probability: two random arrival times",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-012",
+  "question": "Each core taken from a pavement independently has a $0.20$ probability of failing the thickness requirement. Coring continues until the third failing core is found. What is the probability that this happens exactly on the tenth core?",
+  "options": [
+   "$6.04\\%$",
+   "$20.1\\%$",
+   "$32.2\\%$",
+   "$0.168\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $p = 0.20$; third failure on trial $10$\nFormula: $P = \\binom{9}{2}p^3(1 - p)^7$\nSubstitution: $36(0.008)(0.20972)$\nAnswer: $6.04\\%$.\n$20.1\\%$ is exactly three failures in ten cores in any order, $32.2\\%$ is at least three failures in ten, and $0.168\\%$ leaves out the number of arrangements.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Probability: negative binomial",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-013",
+  "question": "A batch of $12$ cylinders has a mean strength of $30.0\\text{ MPa}$ and sample standard deviation $2.0\\text{ MPa}$. A second batch of $18$ has a mean of $34.0\\text{ MPa}$ and sample standard deviation $3.0\\text{ MPa}$. If all $30$ results are treated as one sample, what is its standard deviation?",
+  "options": [
+   "$2.50\\text{ MPa}$",
+   "$2.65\\text{ MPa}$",
+   "$3.28\\text{ MPa}$",
+   "$1.99\\text{ MPa}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $n_1 = 12$, $\\bar{x}_1 = 30$, $s_1 = 2$; $n_2 = 18$, $\\bar{x}_2 = 34$, $s_2 = 3$\nFormula: $s^2 = \\dfrac{\\sum (n_i - 1)s_i^2 + \\sum n_i(\\bar{x}_i - \\bar{x})^2}{n - 1}$\nSubstitution: $\\bar{x} = 32.4$; $s^2 = \\dfrac{44 + 153 + 12(2.4)^2 + 18(1.6)^2}{29} = \\dfrac{312.2}{29}$\nAnswer: $s = 3.28\\text{ MPa}$.\n$2.65\\text{ MPa}$ is the pooled value, which ignores the gap between the means; $2.50\\text{ MPa}$ averages the two deviations; $1.99\\text{ MPa}$ keeps only the spread between the means.",
+  "difficulty": "hard",
+  "topic": "Probability and statistics",
+  "reference": "Statistics: standard deviation of two combined samples",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-014",
+  "question": "A supplier's bolts are $10\\%$ defective, independently. A lot of $200$ is rejected if more than $25$ are defective. Use the normal approximation with the continuity correction. Standard normal values: $\\Phi(1.179) = 0.8807$, $\\Phi(1.230) = 0.8907$, $\\Phi(1.296) = 0.9025$, $\\Phi(1.414) = 0.9214$. What is the probability of rejection?",
+  "options": [
+   "$11.9\\%$",
+   "$9.75\\%$",
+   "$7.86\\%$",
+   "$10.9\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $n = 200$; $p = 0.10$; reject if $X \\ge 26$\nFormula: $\\mu = np$, $\\sigma = \\sqrt{np(1 - p)}$, $z = (25.5 - \\mu)/\\sigma$\nSubstitution: $\\mu = 20$; $\\sigma = 4.243$; $z = 1.296$\nAnswer: $1 - 0.9025 = 9.75\\%$.\n$11.9\\%$ uses $25$ with no correction, $7.86\\%$ uses $26$, and $10.9\\%$ takes $\\sigma = \\sqrt{np}$.",
+  "difficulty": "hard",
+  "topic": "Probability and statistics",
+  "reference": "Probability: normal approximation to the binomial",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-015",
+  "question": "Four cores from a slab give a mean strength of $27.4\\text{ MPa}$ with a sample standard deviation of $4.0\\text{ MPa}$. Assume a normal population. With $t_{0.95,3} = 2.353$, $t_{0.975,3} = 3.182$ and $z_{0.95} = 1.645$, what is the $95\\%$ one-sided lower confidence bound on the mean?",
+  "options": [
+   "$21.0\\text{ MPa}$",
+   "$24.1\\text{ MPa}$",
+   "$18.0\\text{ MPa}$",
+   "$22.7\\text{ MPa}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $n = 4$; $\\bar{x} = 27.4$; $s = 4.0$\nFormula: $L = \\bar{x} - t_{0.95,n-1}\\,s/\\sqrt{n}$\nSubstitution: $L = 27.4 - 2.353(4.0/2)$\nAnswer: $22.7\\text{ MPa}$.\n$24.1\\text{ MPa}$ uses $z$ although $\\sigma$ is unknown, $21.0\\text{ MPa}$ uses the two-sided $t$, and $18.0\\text{ MPa}$ leaves out $\\sqrt{n}$.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Statistics: one-sided confidence bound with Student's t",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-016",
+  "question": "The integral $\\int_1^3 \\dfrac{dx}{x}$ is to be computed by the composite trapezoidal rule. Using the standard error bound $|E| \\le \\dfrac{(b - a)^3}{12n^2}\\max|f''(x)|$, what is the smallest number of equal subintervals that guarantees $|E| \\le 0.0005$?",
+  "options": [
+   "$74$",
+   "$52$",
+   "$10$",
+   "$26$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $f = 1/x$ on $[1, 3]$; tolerance $0.0005$\nFormula: $f'' = 2/x^3$, largest at $x = 1$, where it equals $2$\nSubstitution: $\\dfrac{8(2)}{12n^2} \\le 0.0005$, so $n \\ge 51.6$\nAnswer: $n = 52$.\n$10$ evaluates $f''$ at $x = 3$, $26$ uses $(b - a)$ instead of $(b - a)^3$, and $74$ uses $6$ in place of $12$.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: error bound of the trapezoidal rule",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-017",
+  "question": "A natural cubic spline is fitted through the three points $(0, 0)$, $(2, 3)$ and $(4, 2)$, with coordinates in millimetres. What value does the spline give at $x = 1$?",
+  "options": [
+   "$1.50\\text{ mm}$",
+   "$1.38\\text{ mm}$",
+   "$1.88\\text{ mm}$",
+   "$2.00\\text{ mm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $h = 2$; end second derivatives $M_0 = M_2 = 0$\nFormula: $h M_0 + 4h M_1 + h M_2 = \\dfrac{6}{h}(y_2 - 2y_1 + y_0)$, then $S(x) = \\dfrac{M_1 x^3}{6h} + \\left(\\dfrac{y_1}{h} - \\dfrac{M_1 h}{6}\\right)x$ on $[0, 2]$\nSubstitution: $8M_1 = -12$, so $M_1 = -1.5$; $S(x) = -0.125x^3 + 2x$\nAnswer: $S(1) = 1.88\\text{ mm}$.\n$1.50\\text{ mm}$ is linear interpolation, $2.00\\text{ mm}$ is the single parabola through the three points, and $1.38\\text{ mm}$ omits the $M_1 h/6$ term.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: natural cubic spline",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-018",
+  "question": "The system $x + y = 2$ and $x + 1.0001y = 2.0001$ is solved. When the second constant is changed to $2.0002$, the solution moves from $(1, 1)$ to $(0, 2)$. What does this show?",
+  "options": [
+   "The elimination is unstable only because the rows were not interchanged",
+   "The system is singular, so it has infinitely many solutions for any data",
+   "The system is ill-conditioned, so small data errors cause large changes",
+   "The rounding error has built up, so more decimal places would remove it"
+  ],
+  "answer": 2,
+  "explanation": "The two lines are nearly parallel: the determinant is only $0.0001$ compared with coefficients near $1$, so a tiny change in data moves the intersection far. That is ill-conditioning, a property of the system itself.\nInterchanging rows does not change how sensitive the exact solution is. The system is not singular, since its determinant is not zero and each data set has one solution. Rounding is not the cause: both solutions are exact.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: ill-conditioned linear systems",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-019",
+  "question": "The smaller root of $x^2 - 10{,}000x + 1 = 0$ is computed from the quadratic formula on a machine that keeps about seven significant digits, and most of the accuracy is lost. Which change in procedure fixes this?",
+  "options": [
+   "Find the larger root first, then divide the constant term by it",
+   "Start from the same difference and round it to fewer digits",
+   "Divide the equation by 10,000 before applying the same formula",
+   "Evaluate the square root first, then divide each term by two"
+  ],
+  "answer": 0,
+  "explanation": "The smaller root is the difference of two nearly equal numbers, $5000 - \\sqrt{25\\,000\\,000 - 1}$, so the leading digits cancel. The larger root uses an addition and keeps full accuracy, and the product of the roots equals the constant term, $1$, so the smaller root is $1/x_{large}$.\nDividing by two term by term or scaling the equation still subtracts the same nearly equal numbers. Rounding to fewer digits throws away even more of the difference.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: loss of significance",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-020",
+  "question": "The volume of water pumped from an excavation is read as $120\\text{ m}^3$, $151\\text{ m}^3$ and $174\\text{ m}^3$ at $t = 0$, $5$ and $10\\text{ min}$. Using a second-order (three-point forward) difference, what is the pumping rate at $t = 0$?",
+  "options": [
+   "$7.00\\text{ m}^3\\text{/min}$",
+   "$3.80\\text{ m}^3\\text{/min}$",
+   "$5.40\\text{ m}^3\\text{/min}$",
+   "$6.20\\text{ m}^3\\text{/min}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f_0 = 120$; $f_1 = 151$; $f_2 = 174$; $h = 5\\text{ min}$\nFormula: $f'(0) \\approx \\dfrac{-3f_0 + 4f_1 - f_2}{2h}$\nSubstitution: $\\dfrac{-360 + 604 - 174}{10}$\nAnswer: $7.00\\text{ m}^3\\text{/min}$.\n$6.20$ is the two-point forward difference, $5.40$ is the average over $10\\text{ min}$, and $3.80$ applies the backward-difference weights to the start point.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: three-point forward difference",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-021",
+  "question": "A stone rolls off the crest of a cut slope with a horizontal velocity of $12\\text{ m/s}$. The slope falls away at $30^\\circ$ below the horizontal. Neglecting air resistance and with $g = 9.81\\text{ m/s}^2$, how far down the slope from the crest does the stone land?",
+  "options": [
+   "$17.0\\text{ m}$",
+   "$33.9\\text{ m}$",
+   "$9.79\\text{ m}$",
+   "$19.6\\text{ m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $v = 12\\text{ m/s}$ horizontal; slope $30^\\circ$\nFormula: on the slope $\\tfrac12 g t^2 = vt\\tan 30^\\circ$; distance $= vt/\\cos 30^\\circ$\nSubstitution: $t = 2(12)\\tan 30^\\circ/9.81 = 1.412\\text{ s}$; $x = 16.95\\text{ m}$\nAnswer: $19.6\\text{ m}$.\n$17.0\\text{ m}$ is the horizontal distance, $9.79\\text{ m}$ is the vertical drop, and $33.9\\text{ m}$ divides $x$ by $\\sin 30^\\circ$.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Physics: projectile landing on a slope",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Horizontal distance (m)",
+   "yLabel": "Height (m)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       20
+      ],
+      [
+       34.64,
+       0
+      ]
+     ],
+     "label": "30° slope"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 20,
+     "label": "Crest, 12 m/s horizontal"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cmst-b03-022",
+  "question": "Sand falls vertically at $60\\text{ kg/s}$ onto a level conveyor belt that runs at a steady $2.5\\text{ m/s}$. How much extra power must the drive supply to keep the belt speed constant, ignoring friction in the machinery?",
+  "options": [
+   "$750\\text{ W}$",
+   "$188\\text{ W}$",
+   "$1470\\text{ W}$",
+   "$375\\text{ W}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\dot m = 60\\text{ kg/s}$; $v = 2.5\\text{ m/s}$\nFormula: $F = \\dot m v$ and $P = Fv = \\dot m v^2$\nSubstitution: $P = 60(2.5)^2$\nAnswer: $375\\text{ W}$.\n$188\\text{ W}$ counts only the kinetic energy gained and misses the equal amount lost as heat while the sand slips. $750\\text{ W}$ doubles $\\dot m v^2$. $1470\\text{ W}$ is $\\dot m g v$, as if the sand were lifted.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Physics: momentum of a continuously loaded conveyor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-023",
+  "question": "One plate compactor produces a sound level of $94\\text{ dB}$ at $5\\text{ m}$. Four identical compactors run together, each $20\\text{ m}$ from a site office. Treating each as a point source in the open with incoherent sound, what level reaches the office?",
+  "options": [
+   "$100\\text{ dB}$",
+   "$88.0\\text{ dB}$",
+   "$75.9\\text{ dB}$",
+   "$82.0\\text{ dB}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $94\\text{ dB}$ at $5\\text{ m}$; $4$ sources at $20\\text{ m}$\nFormula: $L = L_1 - 20\\log_{10}(r/r_1) + 10\\log_{10}N$\nSubstitution: $94 - 20\\log_{10}4 + 10\\log_{10}4 = 94 - 12.04 + 6.02$\nAnswer: $88.0\\text{ dB}$.\n$82.0\\text{ dB}$ is one compactor at $20\\text{ m}$, $100\\text{ dB}$ adds the four sources but ignores the distance, and $75.9\\text{ dB}$ subtracts the source term instead of adding it.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Physics: sound intensity level",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-024",
+  "question": "At an intersection, car A ($1500\\text{ kg}$, heading east) and truck B ($2500\\text{ kg}$, heading north) collide, lock together and skid $12\\text{ m}$ along a line $40^\\circ$ north of east. The coefficient of kinetic friction is $0.60$ and $g = 9.81\\text{ m/s}^2$. How fast was car A moving just before impact?",
+  "options": [
+   "$87.4\\text{ km/h}$",
+   "$73.3\\text{ km/h}$",
+   "$42.8\\text{ km/h}$",
+   "$44.0\\text{ km/h}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m_A = 1500$; $m_B = 2500$; skid $12\\text{ m}$ at $40^\\circ$\nFormula: $V = \\sqrt{2\\mu g d}$; eastward momentum $m_A v_A = (m_A + m_B)V\\cos 40^\\circ$\nSubstitution: $V = 11.89\\text{ m/s}$; $v_A = 4000(11.89)(0.7660)/1500 = 24.3\\text{ m/s}$\nAnswer: $87.4\\text{ km/h}$.\n$73.3\\text{ km/h}$ uses $\\sin 40^\\circ$ for the eastward part, $44.0\\text{ km/h}$ is truck B's speed, and $42.8\\text{ km/h}$ is the common speed just after impact.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Physics: two-dimensional inelastic collision",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-025",
+  "question": "A fixed sensor beside a road hears a passing truck's horn at $520\\text{ Hz}$ while it approaches and $430\\text{ Hz}$ after it has passed. The speed of sound is $343\\text{ m/s}$ and the air is still. How fast is the truck travelling?",
+  "options": [
+   "$117\\text{ km/h}$",
+   "$258\\text{ km/h}$",
+   "$129\\text{ km/h}$",
+   "$214\\text{ km/h}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f_1 = 520$; $f_2 = 430$; $c = 343\\text{ m/s}$\nFormula: $f_1 = f_0 c/(c - v)$ and $f_2 = f_0 c/(c + v)$, so $v = c\\,\\dfrac{f_1 - f_2}{f_1 + f_2}$\nSubstitution: $v = 343(90/950) = 32.5\\text{ m/s}$\nAnswer: $117\\text{ km/h}$.\n$129\\text{ km/h}$ divides the difference by $2f_2$, $214\\text{ km/h}$ divides by $f_1$ alone, and $258\\text{ km/h}$ divides by $f_2$ alone.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Physics: Doppler effect",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-026",
+  "question": "A pump costs ₱$900{,}000$. Its resale value at the end of years $1$ to $4$ is ₱$600{,}000$, ₱$450{,}000$, ₱$320{,}000$ and ₱$220{,}000$, and its operating cost in those years is ₱$100{,}000$, ₱$160{,}000$, ₱$240{,}000$ and ₱$350{,}000$ (end of year). At $10\\%$, what is the equivalent uniform annual cost at its economic life?",
+  "options": [
+   "₱$486{,}617$",
+   "₱$427{,}462$",
+   "₱$524{,}139$",
+   "₱$355{,}000$"
+  ],
+  "answer": 1,
+  "explanation": "Given: first cost, resale and operating costs; $i = 10\\%$\nFormula: $\\text{EUAC}_n = \\left[P + \\sum O_k(1+i)^{-k} - S_n(1+i)^{-n}\\right](A/P, i, n)$\nSubstitution: $\\text{EUAC}_1 = 490{,}000$; $\\text{EUAC}_2 = 432{,}857$; $\\text{EUAC}_3 = 427{,}462$; $\\text{EUAC}_4 = 439{,}214$\nAnswer: the economic life is $3$ years, with ₱427,462.\n₱355,000 ignores interest (the lowest simple average), ₱486,617 is the lowest value when resale is left out, and ₱524,139 is the three-year value without resale.",
+  "difficulty": "hard",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: economic life of equipment",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-027",
+  "question": "A machine costing ₱$2{,}000{,}000$ saves ₱$900{,}000$ a year before tax for $5$ years and has no salvage value. It is depreciated by the straight-line method, income tax is $25\\%$, and the after-tax minimum rate of return is $10\\%$. What is its after-tax equivalent annual worth?",
+  "options": [
+   "₱$147{,}405$",
+   "₱$372{,}405$",
+   "₱$247{,}405$",
+   "₱$547{,}405$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P = 2{,}000{,}000$; savings $900{,}000$; $D = 400{,}000$; tax $25\\%$\nFormula: $\\text{ATCF} = S(1 - t) + tD$; $\\text{AW} = \\text{ATCF} - P(A/P, 10\\%, 5)$\nSubstitution: $\\text{ATCF} = 675{,}000 + 100{,}000 = 775{,}000$; $P(A/P) = 527{,}595$\nAnswer: ₱247,405.\n₱372,405 ignores income tax, ₱147,405 omits the tax saving from depreciation, and ₱547,405 adds the whole depreciation to the after-tax savings.",
+  "difficulty": "hard",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: after-tax annual worth",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-028",
+  "question": "A loan of ₱$300{,}000$ at $3\\%$ per month is repaid by end-of-month payments of ₱$13{,}000$ for as long as needed, followed one month after the last full payment by a smaller final payment. How much is the final payment?",
+  "options": [
+   "₱$1{,}000$",
+   "₱$11{,}395$",
+   "₱$11{,}737$",
+   "₱$11{,}063$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P = 300{,}000$; $i = 3\\%$; $A = 13{,}000$\nFormula: $n$ from $P = A(P/A, i, n)$; final payment $=$ balance after the last full payment $\\times (1 + i)$\nSubstitution: $n = 39.87$, so there are $39$ full payments; balance after them $= 11{,}063$\nAnswer: ₱$11{,}395$.\n₱$11{,}063$ omits the last month's interest, ₱$11{,}737$ charges two months of interest on that balance, and ₱$1{,}000$ is the remainder after dividing the principal by the payment, ignoring interest.",
+  "difficulty": "hard",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: smaller final payment",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-029",
+  "question": "A contractor borrows on a $6$-month note that the bank discounts at $18\\%$ per year simple bank discount, deducting the discount in advance. What effective annual interest rate is the contractor paying?",
+  "options": [
+   "$20.8\\%$",
+   "$19.8\\%$",
+   "$18.8\\%$",
+   "$18.0\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: discount rate $18\\%$; term $0.5\\text{ yr}$\nFormula: proceeds per peso $= 1 - dt$; $i_{eff} = (1/(1 - dt))^{1/t} - 1$\nSubstitution: proceeds $= 0.91$; $i_{eff} = (1/0.91)^2 - 1$\nAnswer: $20.8\\%$.\n$19.8\\%$ is the simple annual rate $0.09/0.91 \\times 2$, $18.8\\%$ compounds $9\\%$ twice as if it were interest on the proceeds, and $18.0\\%$ is only the quoted discount rate.",
+  "difficulty": "medium",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: bank discount",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-030",
+  "question": "A quarry project has a large first cost, yearly income for several years, and a large cost in the final year to restore the site. Why should its internal rate of return be used with caution?",
+  "options": [
+   "Its restoration cost is sunk, so it has to be left out of every rate",
+   "Its cash flow changes sign twice, so there may be more than one rate",
+   "Its final cost is negative, so no interest rate can make worth zero",
+   "Its income is uniform, so the rate cannot differ from the payback rate"
+  ],
+  "answer": 1,
+  "explanation": "The signs run negative, positive, negative: two changes. By Descartes' rule the present worth equation can then have two positive rates, or none, so a single IRR may mislead; present worth at the minimum attractive rate, or a modified rate of return, avoids this.\nA negative final flow does not by itself rule out a rate that gives zero worth. Uniform income gives no link to a payback rate. A future restoration cost is not sunk; it must be included.",
+  "difficulty": "medium",
+  "topic": "Engineering economy",
+  "reference": "Engineering economy: multiple rates of return",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b03-031",
+  "question": "A $300\\text{ m}$ radius simple curve has an intersection angle of $40^\\circ$. The forward tangent must be moved $8.0\\text{ m}$ outward, parallel to itself, while the back tangent and the radius stay the same. How far along the back tangent does the PC move?",
+  "options": [
+   "$2.91\\text{ m}$",
+   "$12.4\\text{ m}$",
+   "$9.53\\text{ m}$",
+   "$23.4\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $R = 300\\text{ m}$; $I = 40^\\circ$; offset $p = 8.0\\text{ m}$\nFormula: the PI slides along the back tangent by $p/\\sin I$; with $R$ and $I$ unchanged, the PC moves the same amount\nSubstitution: $8.0/\\sin 40^\\circ$\nAnswer: $12.4\\text{ m}$.\n$9.53\\text{ m}$ uses $p/\\tan I$, $23.4\\text{ m}$ uses $p/\\sin(I/2)$, and $2.91\\text{ m}$ uses $p\\tan(I/2)$.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: shifting a forward tangent",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "survey",
+   "layout": {
+    "kind": "horizontal-curve",
+    "angle": 40,
+    "labels": {
+     "R": "R = 300 m",
+     "I": "I = 40°"
+    }
+   }
+  }
+ },
+ {
+  "id": "cmst-b03-032",
+  "question": "An unsymmetrical parabolic crest curve joins a $+4\\%$ grade to a $-2\\%$ grade. It extends $60\\text{ m}$ horizontally before the PI and $100\\text{ m}$ after it, as two parabolas with a common tangent at the point below the PI. How far horizontally from the PC is the highest point of the curve?",
+  "options": [
+   "$64.0\\text{ m}$",
+   "$40.0\\text{ m}$",
+   "$71.1\\text{ m}$",
+   "$107\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $g_1 = +4\\%$; $g_2 = -2\\%$; $L_1 = 60\\text{ m}$; $L_2 = 100\\text{ m}$\nFormula: grade at the common point $g_c = (g_1 L_1 + g_2 L_2)/(L_1 + L_2)$\nSubstitution: $g_c = +0.25\\%$, so the summit is on the second parabola: $x = 60 + 100(0.25)/(0.25 + 2)$\nAnswer: $71.1\\text{ m}$.\n$107\\text{ m}$ treats the curve as one symmetrical parabola, $64.0\\text{ m}$ puts the summit on the first parabola, and $40.0\\text{ m}$ uses $g_1 L_1/(g_1 - g_2)$.",
+  "difficulty": "hard",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: unsymmetrical vertical curve",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-033",
+  "question": "A closed traverse ABCD has these data, azimuths measured from north: AB, $45^\\circ$ and $200\\text{ m}$; BC, $125^\\circ$, length lost; CD, $220^\\circ$ and $242\\text{ m}$; DA, $320^\\circ$, length lost. Assuming no errors of closure, what is the length of BC?",
+  "options": [
+   "$151\\text{ m}$",
+   "$165\\text{ m}$",
+   "$170\\text{ m}$",
+   "$46.2\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: two courses with known length; azimuths of all four\nFormula: $\\sum D\\cos\\alpha = 0$ and $\\sum D\\sin\\alpha = 0$\nSubstitution: known courses give latitude $-43.96$ and departure $-14.13$; then $-0.5736a + 0.7660b = 43.96$ and $0.8192a - 0.6428b = 14.13$\nAnswer: BC $= 151\\text{ m}$.\n$170\\text{ m}$ is the length of DA, $46.2\\text{ m}$ is only the closing line of the two known courses, and $165\\text{ m}$ interchanges the sine and cosine of CD.",
+  "difficulty": "hard",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: omitted measurements in a closed traverse",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-034",
+  "question": "An old plan gives a boundary line a magnetic bearing of N $8^\\circ 10'$ E, when the magnetic declination was $1^\\circ 30'$ E. The declination is now $0^\\circ 45'$ W. What magnetic bearing angle, east of north, should be used to retrace the line today?",
+  "options": [
+   "$10.42^\\circ$",
+   "$9.67^\\circ$",
+   "$7.42^\\circ$",
+   "$8.92^\\circ$"
+  ],
+  "answer": 0,
+  "explanation": "Given: old bearing $8.167^\\circ$; old declination $1.5^\\circ$ E; present $0.75^\\circ$ W\nFormula: true azimuth $=$ magnetic $+$ east declination (west is negative)\nSubstitution: true $= 8.167 + 1.5 = 9.667^\\circ$; magnetic now $= 9.667 + 0.75$\nAnswer: $10.42^\\circ$ (N $10^\\circ 25'$ E).\n$8.92^\\circ$ applies the west declination with the wrong sign, $9.67^\\circ$ is the true bearing, and $7.42^\\circ$ subtracts the old east declination instead of adding it.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Surveying: change of magnetic declination",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-035",
+  "question": "On a vertical photograph whose scale at the elevation of a tower's base is $1:10\\,000$, taken with a $152\\text{ mm}$ focal-length camera, the image of the top of the tower is $92.0\\text{ mm}$ from the principal point. The image of the tower shows a radial relief displacement of $6.0\\text{ mm}$. How tall is the tower?",
+  "options": [
+   "$93.1\\text{ m}$",
+   "$106\\text{ m}$",
+   "$60.0\\text{ m}$",
+   "$99.1\\text{ m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $f = 152\\text{ mm}$; scale $1:10\\,000$; $r = 92.0\\text{ mm}$ to the top; $d = 6.0\\text{ mm}$\nFormula: $H = f \\times 10\\,000$ above the base; $h = dH/r$\nSubstitution: $H = 1520\\text{ m}$; $h = 6.0(1520)/92.0$\nAnswer: $99.1\\text{ m}$.\n$106\\text{ m}$ uses the radius to the base, $86\\text{ mm}$; $93.1\\text{ m}$ uses $98\\text{ mm}$; and $60.0\\text{ m}$ just scales the displacement as a horizontal length.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Photogrammetry: height from relief displacement",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-036",
+  "question": "A $200\\text{ m}$ sag curve joins a $-3\\%$ grade to a $+4\\%$ grade under a bridge with $5.2\\text{ m}$ clearance at the critical point. Driver eye height is $2.4\\text{ m}$ and object height $0.60\\text{ m}$. With $A$ in percent, $L = AS^2/[800(C - 1.5)]$ for $S < L$, and $L = 2S - 800(C - 1.5)/A$ for $S > L$. What sight distance does the curve provide under the bridge?",
+  "options": [
+   "$397\\text{ m}$",
+   "$291\\text{ m}$",
+   "$311\\text{ m}$",
+   "$423\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $L = 200$; $A = 7$; $C = 5.2$\nFormula: try each case and keep the one consistent with its assumption\nSubstitution: $S < L$ gives $S = 291 > 200$, so it is invalid; $S > L$: $S = [200 + 800(3.7)/7]/2$\nAnswer: $311\\text{ m}$.\n$291\\text{ m}$ keeps the invalid case, $423\\text{ m}$ is $800(C - 1.5)/A$ alone, and $397\\text{ m}$ leaves the eye and object heights out of $C - 1.5$.",
+  "difficulty": "hard",
+  "topic": "Highway engineering",
+  "reference": "AASHTO sag vertical curve at an undercrossing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-037",
+  "question": "A compacted asphalt mix has a bulk specific gravity of $2.380$ and a theoretical maximum specific gravity of $2.500$. Its asphalt content is $5.0\\%$ by total mass of mix, the aggregate bulk specific gravity is $2.650$, and the asphalt specific gravity is $1.02$. What percentage of the voids in the mineral aggregate is filled with asphalt (VFA)?",
+  "options": [
+   "$67.3\\%$",
+   "$52.9\\%$",
+   "$79.5\\%$",
+   "$32.7\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $G_{mb} = 2.380$; $G_{mm} = 2.500$; $P_s = 95\\%$; $G_{sb} = 2.650$\nFormula: $\\text{VMA} = 100 - G_{mb}P_s/G_{sb}$; $V_a = 100(1 - G_{mb}/G_{mm})$; $\\text{VFA} = (\\text{VMA} - V_a)/\\text{VMA}$\nSubstitution: $\\text{VMA} = 14.68\\%$; $V_a = 4.80\\%$\nAnswer: $\\text{VFA} = 67.3\\%$.\n$32.7\\%$ is $V_a/\\text{VMA}$, $52.9\\%$ drops $P_s$ from VMA, and $79.5\\%$ counts all the asphalt, including the part absorbed by the aggregate, as filling voids.",
+  "difficulty": "hard",
+  "topic": "Highway engineering",
+  "reference": "Asphalt mix volumetrics: voids filled with asphalt",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b03-038",
+  "question": "At an uncontrolled right-angle intersection, a building corner is $15\\text{ m}$ back from the conflict point measured along road A and $10\\text{ m}$ back measured along road B. Vehicle A approaches at $50\\text{ km/h}$. Each driver must be able to see the other while still a full stopping distance from the conflict point ($t = 2.5\\text{ s}$, $a = 3.4\\text{ m/s}^2$, level). What is the highest safe speed on road B?",
+  "options": [
+   "$18.9\\text{ km/h}$",
+   "$19.5\\text{ km/h}$",
+   "$34.0\\text{ km/h}$",
+   "$15.2\\text{ km/h}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: corner $(15, 10)$; $v_A = 13.89\\text{ m/s}$\nFormula: $d = vt + v^2/(2a)$; the sight line through the corner satisfies $15/d_A + 10/d_B = 1$\nSubstitution: $d_A = 63.09\\text{ m}$; $d_B = 13.12\\text{ m}$; $v_B^2 + 17v_B - 89.2 = 0$ gives $v_B = 4.21\\text{ m/s}$\nAnswer: $15.2\\text{ km/h}$.\n$19.5\\text{ km/h}$ swaps the two corner distances, $18.9\\text{ km/h}$ drops the braking distance, and $34.0\\text{ km/h}$ drops the reaction distance.",
+  "difficulty": "hard",
+  "topic": "Highway engineering",
+  "reference": "Intersection sight triangle with a corner obstruction",
+  "category": "problem",
+  "math": true
+ }
+]
