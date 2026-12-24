@@ -687,7 +687,7 @@
    "The continuous ampere rating of the trip unit"
   ],
   "answer": 0,
-  "explanation": "A breaker must be able to open the largest fault current it can see without damage; that is its interrupting (breaking) capacity at the applied voltage.\nThe continuous rating, frame size and long-time setting concern load current and are a few hundred amperes, not the fault duty.",
+  "explanation": "A breaker must be able to open the largest fault current it can see without damage; that is its interrupting (breaking) capacity at the applied voltage.\nThe continuous rating, frame size and long-time setting all describe load current, not the ability to interrupt a fault.",
   "difficulty": "medium",
   "topic": "Electrical systems and illumination design",
   "reference": "Electrical system design: protective device selection",
@@ -1001,7 +1001,7 @@
      "bus": "G",
      "kind": "motor",
      "side": "right",
-     "label": "start 200 kVA"
+     "label": "200 kVA"
     }
    ]
   }
@@ -1171,7 +1171,7 @@
  },
  {
   "id": "eeps-303",
-  "question": "The annual load duration curve of a system is the straight line shown. How much energy is supplied in the year?",
+  "question": "The annual load duration curve of a system is the straight line shown; the minimum load is $40\\text{ MW}$. How much energy is supplied in the year?",
   "options": [
    "$263\\text{ GWh}$",
    "$350\\text{ GWh}$",
@@ -1213,11 +1213,6 @@
      "x": 0,
      "y": 100,
      "label": "100 MW"
-    },
-    {
-     "x": 8760,
-     "y": 40,
-     "label": "40 MW"
     }
    ]
   }
@@ -1275,7 +1270,7 @@
  },
  {
   "id": "eeps-307",
-  "question": "The radial DC distributor shown is fed at one end. Its loop resistance, both conductors together, is $1\\,\\Omega/\\text{km}$. What is the voltage drop up to the far load?",
+  "question": "The radial DC distributor shown is fed at one end. Each resistance shown is that of the whole section, both conductors together. What is the voltage drop up to the far load?",
   "options": [
    "$25.0\\text{ V}$",
    "$8.00\\text{ V}$",
@@ -1283,7 +1278,7 @@
    "$10.0\\text{ V}$"
   ],
   "answer": 2,
-  "explanation": "Given: $60$ A at $100$ m, $40$ A at $250$ m\nFormula: each section carries all current beyond it\nSubstitution: $100(0.10) + 40(0.15)$\nAnswer: $16.0\\text{ V}$\n$25.0\\text{ V}$ carries the full $100$ A to the far end. $10.0\\text{ V}$ counts only the far load. $8.00\\text{ V}$ treats the loop value as if it were per conductor and then halves it.",
+  "explanation": "Given: section loop resistances $0.10$ and $0.15\\,\\Omega$; loads $60$ A and $40$ A\nFormula: each section carries all current beyond it\nSubstitution: $100(0.10) + 40(0.15)$\nAnswer: $16.0\\text{ V}$\n$25.0\\text{ V}$ carries the full $100$ A to the far end. $10.0\\text{ V}$ counts only the far load. $8.00\\text{ V}$ halves the given loop resistances, counting only one conductor.",
   "difficulty": "medium",
   "topic": "Power plants, distribution and substations",
   "reference": "Distribution: radial distributor",
@@ -1629,7 +1624,7 @@
    "Breaker-and-a-half arrangement"
   ],
   "answer": 3,
-  "explanation": "With two buses and three breakers per pair of circuits, any breaker can be opened with both circuits still fed, and a bus fault only removes breakers, not circuits.\nA sectionalized or main-and-transfer layout loses circuits for a bus fault. A ring has no bus, but with one breaker already out, a second fault can split the ring and strand circuits.",
+  "explanation": "With two buses and three breakers per pair of circuits, any breaker can be opened with both circuits still fed, and a bus fault only removes breakers, not circuits.\nA sectionalized or main-and-transfer layout loses circuits for a bus fault. In a ring, a fault on a bus section trips the breakers on both sides of it and drops the circuit tapped to that section.",
   "difficulty": "medium",
   "topic": "Power plants, distribution and substations",
   "reference": "Substations: bus schemes",
@@ -1641,11 +1636,11 @@
   "options": [
    "$6\\text{ breakers}$",
    "$9\\text{ breakers}$",
-   "$10\\text{ breakers}$",
+   "$12\\text{ breakers}$",
    "$7\\text{ breakers}$"
   ],
   "answer": 1,
-  "explanation": "Given: each diameter has three breakers and serves two circuits\nFormula: breakers $= 1.5 \\times$ circuits\nSubstitution: $1.5(6)$\nAnswer: $9\\text{ breakers}$\n$6\\text{ breakers}$ is the count for a ring bus. $10\\text{ breakers}$ is the count for a double-breaker scheme. $7\\text{ breakers}$ is one breaker per circuit plus a bus tie, as in a single bus layout.",
+  "explanation": "Given: each diameter has three breakers and serves two circuits\nFormula: breakers $= 1.5 \\times$ circuits\nSubstitution: $1.5(6)$\nAnswer: $9\\text{ breakers}$\n$6\\text{ breakers}$ is the count for a ring bus. $12\\text{ breakers}$ is the count for a double-breaker scheme, two per circuit. $7\\text{ breakers}$ is one breaker per circuit plus a bus tie, as in a single bus layout.",
   "difficulty": "medium",
   "topic": "Power plants, distribution and substations",
   "reference": "Substations: bus schemes",
