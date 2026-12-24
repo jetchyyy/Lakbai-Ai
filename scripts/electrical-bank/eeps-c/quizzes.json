@@ -467,28 +467,6 @@
      ],
      "label": "D"
     }
-   ],
-   "marks": [
-    {
-     "x": 90,
-     "y": 249,
-     "label": "A"
-    },
-    {
-     "x": 90,
-     "y": 232,
-     "label": "B"
-    },
-    {
-     "x": 90,
-     "y": 209,
-     "label": "C"
-    },
-    {
-     "x": 90,
-     "y": 125,
-     "label": "D"
-    }
    ]
   }
  },
@@ -873,13 +851,13 @@
   "id": "eeps-184",
   "question": "An induction motor takes $40\\text{ kW}$ with stator copper loss $1.5\\text{ kW}$, core loss $0.5\\text{ kW}$, slip $4\\%$ and friction and windage $0.9\\text{ kW}$. What is its efficiency?",
   "options": [
-   "$88.9\\%$",
-   "$94.0\\%$",
+   "$89.0\\%$",
+   "$93.8\\%$",
    "$91.2\\%$",
    "$92.8\\%$"
   ],
   "answer": 0,
-  "explanation": "Given: $P_{ag} = 38$ kW\nFormula: $P_o = P_{ag}(1 - s) - P_{fw}$\nSubstitution: $36.48 - 0.9 = 35.58$ kW\nAnswer: $89.0\\%$\n$91.2\\%$ leaves out friction and windage. $92.8\\%$ leaves out rotor copper loss. $94.0\\%$ leaves out the stator losses.",
+  "explanation": "Given: $P_{ag} = 38$ kW\nFormula: $P_o = P_{ag}(1 - s) - P_{fw}$\nSubstitution: $36.48 - 0.9 = 35.58$ kW\nAnswer: $89.0\\%$\n$91.2\\%$ leaves out friction and windage. $92.8\\%$ leaves out rotor copper loss. $93.8\\%$ leaves out the stator losses.",
   "difficulty": "hard",
   "topic": "Electrical machines 2: AC machines",
   "reference": "Induction machines: efficiency",
@@ -1042,10 +1020,10 @@
    "$0.900\\text{ Ω}$",
    "$1.50\\text{ Ω}$",
    "$1.20\\text{ Ω}$",
-   "$0.600\\text{ Ω}$"
+   "$1.16\\text{ Ω}$"
   ],
   "answer": 0,
-  "explanation": "Given: $R_2 = 0.3$, $X_2 = 1.2\\,\\Omega$\nFormula: maximum torque at $s = 1$ when $R_2 + R_x = X_2$\nSubstitution: $1.2 - 0.3$\nAnswer: $0.900\\,\\Omega$\n$1.20\\text{ Ω}$ forgets the rotor's own resistance. $1.50\\text{ Ω}$ adds it instead. $0.600\\text{ Ω}$ is twice the rotor resistance, with no link to the reactance.",
+  "explanation": "Given: $R_2 = 0.3$, $X_2 = 1.2\\,\\Omega$\nFormula: maximum torque at $s = 1$ when $R_2 + R_x = X_2$\nSubstitution: $1.2 - 0.3$\nAnswer: $0.900\\,\\Omega$\n$1.20\\text{ Ω}$ forgets the rotor's own resistance. $1.50\\text{ Ω}$ adds it instead. $1.16\\text{ Ω}$ combines the reactance and resistance at right angles, $\\sqrt{1.2^2 - 0.3^2}$.",
   "difficulty": "medium",
   "topic": "Electrical machines 2: AC machines",
   "reference": "Induction machines: wound rotor",
@@ -1402,7 +1380,7 @@
    "$22.9\\text{ A}$"
   ],
   "answer": 2,
-  "explanation": "Given: rotor branch $10 + j1$, magnetizing $j30$, stator $0.4 + j1\\,\\Omega$\nFormula: find $I_1$, then divide current between $jX_m$ and the rotor branch\nSubstitution: $I_2' = I_1\\,\\dfrac{j30}{10 + j31}$\nAnswer: $19.5$ A\n$22.9\\text{ A}$ is the stator current. $21.7\\text{ A}$ neglects the magnetizing branch altogether. $7.67\\text{ A}$ is the current $230$ V would drive through $X_m$.",
+  "explanation": "Given: rotor branch $10 + j1$, magnetizing $j30$, stator $0.4 + j1\\,\\Omega$\nFormula: find $I_1$, then divide current between $jX_m$ and the rotor branch\nSubstitution: $I_2' = I_1\\,\\dfrac{j30}{10 + j31}$\nAnswer: $21.1$ A\n$22.9\\text{ A}$ is the stator current. $21.7\\text{ A}$ neglects the magnetizing branch altogether. $7.67\\text{ A}$ is the current $230$ V would drive through $X_m$.",
   "difficulty": "hard",
   "topic": "Electrical machines 2: AC machines",
   "reference": "Induction machines: equivalent circuit",
@@ -2279,13 +2257,13 @@
   "id": "eeps-222",
   "question": "What series resistance $R_s$ turns the $1\\text{ mA}$, $100\\,\\Omega$ movement shown into a voltmeter with a $3\\text{ V}$ full scale?",
   "options": [
-   "$30.00\\text{ Ω}$",
+   "$3.45\\text{ Ω}$",
    "$2900\\text{ Ω}$",
    "$3000\\text{ Ω}$",
    "$3100\\text{ Ω}$"
   ],
   "answer": 1,
-  "explanation": "Given: full-scale current $1$ mA\nFormula: $R_s = V/I_m - R_m$\nSubstitution: $3000 - 100$\nAnswer: $2900\\,\\Omega$\n$3000\\text{ Ω}$ ignores the meter resistance. $3100\\text{ Ω}$ adds it. $30.00\\text{ Ω}$ divides the full-scale voltage by the meter resistance and scales it.",
+  "explanation": "Given: full-scale current $1$ mA\nFormula: $R_s = V/I_m - R_m$\nSubstitution: $3000 - 100$\nAnswer: $2900\\,\\Omega$\n$3000\\text{ Ω}$ ignores the meter resistance. $3100\\text{ Ω}$ adds it. $3.45\\text{ Ω}$ puts the voltage ratio $n = 30$ into the ammeter shunt formula $R_m/(n - 1)$.",
   "difficulty": "easy",
   "topic": "Instrumentation, control and research methods",
   "reference": "Instrumentation: voltmeter multipliers",
@@ -2672,10 +2650,10 @@
    "$120\\text{ mH}$",
    "$200\\text{ mH}$",
    "$300\\text{ mH}$",
-   "$480\\text{ mH}$"
+   "$240\\text{ mH}$"
   ],
   "answer": 0,
-  "explanation": "Given: $R_1 = 1$ k$\\Omega$ with $C_1 = 0.5\\,\\mu$F in parallel, $R_2 = 600$, $R_3 = 400\\,\\Omega$\nFormula: balance gives $L_x = R_2R_3C_1$\nSubstitution: $600(400)(0.5 \\times 10^{-6})$\nAnswer: $L_x = 120$ mH\n$300\\text{ mH}$ uses $R_1$ and $R_2$. $200\\text{ mH}$ uses $R_1$ and $R_3$. $480\\text{ mH}$ multiplies by an extra factor of four.",
+  "explanation": "Given: $R_1 = 1$ k$\\Omega$ with $C_1 = 0.5\\,\\mu$F in parallel, $R_2 = 600$, $R_3 = 400\\,\\Omega$\nFormula: balance gives $L_x = R_2R_3C_1$\nSubstitution: $600(400)(0.5 \\times 10^{-6})$\nAnswer: $L_x = 120$ mH\n$300\\text{ mH}$ uses $R_1$ and $R_2$. $200\\text{ mH}$ uses $R_1$ and $R_3$. $240\\text{ mH}$ takes $R_2R_3/R_1$, the expression for $R_x$, as the inductance.",
   "difficulty": "hard",
   "topic": "Instrumentation, control and research methods",
   "reference": "Instrumentation: AC bridges",
@@ -2858,12 +2836,12 @@
   "question": "An induction energy meter rated $750$ revolutions per kWh makes $15$ revolutions in $40\\text{ s}$ with one load switched on. What is that load's power?",
   "options": [
    "$0.0200\\text{ kW}$",
-   "$1.12\\text{ kW}$",
+   "$0.0300\\text{ kW}$",
    "$22.5\\text{ kW}$",
    "$1.80\\text{ kW}$"
   ],
   "answer": 3,
-  "explanation": "Given: $K = 750$ rev/kWh\nFormula: $P = \\dfrac{N/K}{t \\text{ (h)}}$\nSubstitution: $(15/750)/(40/3600)$\nAnswer: $1.80$ kW\n$0.0200\\text{ kW}$ is the energy in kWh, not power. $22.5\\text{ kW}$ is the speed in revolutions per minute. $1.12\\text{ kW}$ divides $750$ by $15$ and $40$ and scales the result.",
+  "explanation": "Given: $K = 750$ rev/kWh\nFormula: $P = \\dfrac{N/K}{t \\text{ (h)}}$\nSubstitution: $(15/750)/(40/3600)$\nAnswer: $1.80$ kW\n$0.0200\\text{ kW}$ is the energy in kWh, not power. $22.5\\text{ kW}$ is the speed in revolutions per minute. $0.0300\\text{ kW}$ divides the energy by the time in minutes instead of hours.",
   "difficulty": "medium",
   "topic": "Instrumentation, control and research methods",
   "reference": "Instrumentation: energy metering",
@@ -3520,7 +3498,7 @@
    "$64.0$"
   ],
   "answer": 1,
-  "explanation": "Given: $G = K/[s(s + 4)]$\nFormula: characteristic equation $s^2 + 4s + K = 0$, so $\\omega_n = \\sqrt K$, $2\\zeta\\omega_n = 4$\nSubstitution: $2(0.5)\\sqrt K = 4$\nAnswer: $K = 16.0$\n$4.00$ stops at $\\omega_n$. $64.0$ takes $2\\zeta\\omega_n = 8$. $8.00$ uses $\\zeta = \\omega_n/(\\ldots)$ with $K = 2 \\times 4$.",
+  "explanation": "Given: $G = K/[s(s + 4)]$\nFormula: characteristic equation $s^2 + 4s + K = 0$, so $\\omega_n = \\sqrt K$, $2\\zeta\\omega_n = 4$\nSubstitution: $2(0.5)\\sqrt K = 4$\nAnswer: $K = 16.0$\n$4.00$ stops at $\\omega_n$. $64.0$ takes $2\\zeta\\omega_n = 8$. $8.00$ divides the pole value by the damping ratio, $4/0.5$, and takes that as $K$.",
   "difficulty": "medium",
   "topic": "Instrumentation, control and research methods",
   "reference": "Control systems: design for damping",
@@ -3634,12 +3612,12 @@
   "question": "A unity feedback system has $G(s) = \\dfrac{20(s + 2)}{s(s + 4)(s + 5)}$. What is its steady-state error to the input $r(t) = 3t$?",
   "options": [
    "$0.500$",
-   "$0.750$",
+   "$0.300$",
    "$6.00$",
    "$1.50$"
   ],
   "answer": 3,
-  "explanation": "Given: type 1, ramp slope $3$\nFormula: $K_v = \\lim sG(s)$, $e_{ss} = A/K_v$\nSubstitution: $K_v = 20(2)/20 = 2$; $3/2$\nAnswer: $e_{ss} = 1.50$\n$0.500$ uses a unit ramp. $6.00$ multiplies the slope by $K_v$. $0.750$ omits the factor $4$ from the denominator product $(4)(5)$ and halves it, using $K_v = 4$.",
+  "explanation": "Given: type 1, ramp slope $3$\nFormula: $K_v = \\lim sG(s)$, $e_{ss} = A/K_v$\nSubstitution: $K_v = 20(2)/20 = 2$; $3/2$\nAnswer: $e_{ss} = 1.50$\n$0.500$ uses a unit ramp. $6.00$ multiplies the slope by $K_v$. $0.300$ leaves the $(s + 5)$ factor out of $K_v$, giving $10$.",
   "difficulty": "medium",
   "topic": "Instrumentation, control and research methods",
   "reference": "Control systems: steady state error",
@@ -4107,11 +4085,11 @@
   "options": [
    "$90.0^\\circ$",
    "$45.0^\\circ$",
-   "$54.7^\\circ$",
+   "$35.3^\\circ$",
    "$135^\\circ$"
   ],
   "answer": 1,
-  "explanation": "Given: gain crossover where $|G| = 1$\nFormula: $\\omega\\sqrt{\\omega^2 + 1} = \\sqrt2$ gives $\\omega = 1$\nSubstitution: $\\angle G = -90^\\circ - 45^\\circ = -135^\\circ$; $PM = 180 - 135$\nAnswer: $45.0^\\circ$\n$135^\\circ$ is the magnitude of the phase at crossover. $90.0^\\circ$ ignores the pole at $-1$. $54.7^\\circ$ takes the crossover frequency as $\\sqrt2$.",
+  "explanation": "Given: gain crossover where $|G| = 1$\nFormula: $\\omega\\sqrt{\\omega^2 + 1} = \\sqrt2$ gives $\\omega = 1$\nSubstitution: $\\angle G = -90^\\circ - 45^\\circ = -135^\\circ$; $PM = 180 - 135$\nAnswer: $45.0^\\circ$\n$135^\\circ$ is the magnitude of the phase at crossover. $90.0^\\circ$ ignores the pole at $-1$. $35.3^\\circ$ takes the crossover frequency as $\\sqrt2$.",
   "difficulty": "medium",
   "topic": "Instrumentation, control and research methods",
   "reference": "Control systems: frequency response",
