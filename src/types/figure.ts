@@ -91,7 +91,8 @@ export interface SoilFigure extends FigureBase {
   layers: { thickness: number; name: string; props?: string[]; kind?: 'sand' | 'clay' | 'gravel' | 'rock' | 'fill' }[];
   /** Depth of the water table below the ground surface. */
   waterTable?: number;
-  footing?: { width: number; depth: number; label?: string };
+  /** `widthLabel` replaces the printed width, e.g. "B = ?" when the question asks for it. */
+  footing?: { width: number; depth: number; label?: string; widthLabel?: string };
   pile?: { width: number; length: number; label?: string };
   surcharge?: string;
   /** Points of interest, by depth. */

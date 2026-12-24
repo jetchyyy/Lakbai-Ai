@@ -72,7 +72,7 @@ function describe(f: Figure): string {
         'Soil profile from the ground surface down',
         ...f.layers.map((l) => `${n(l.thickness)} ${u} of ${l.name}${l.props?.length ? ` (${l.props.join(', ')})` : ''}`),
         f.waterTable === undefined ? undefined : `water table at ${n(f.waterTable)} ${u}`,
-        f.footing && `footing ${n(f.footing.width)} ${u} wide at ${n(f.footing.depth)} ${u} depth`,
+        f.footing && `footing ${f.footing.widthLabel ? `(${f.footing.widthLabel})` : `${n(f.footing.width)} ${u} wide`} at ${n(f.footing.depth)} ${u} depth`,
         f.pile && `pile ${n(f.pile.width)} ${u} wide, ${n(f.pile.length)} ${u} long`,
         f.surcharge,
         ...(f.points ?? []).map((p) => `${p.label} at depth ${n(p.depth)} ${u}`),

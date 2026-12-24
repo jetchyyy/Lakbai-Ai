@@ -68,7 +68,7 @@ export function drawSoil(s: Sheet, f: SoilFigure) {
     const half = 34;
     concrete(cx - 7, -18, cx + 7, yf - 14);
     concrete(cx - half, yf - 14, cx + half, yf);
-    s.dim(pt(cx - half, yf), pt(cx + half, yf), `B = ${num(f.footing.width)} ${u}`, pt(0, 14));
+    s.dim(pt(cx - half, yf), pt(cx + half, yf), f.footing.widthLabel ?? `B = ${num(f.footing.width)} ${u}`, pt(0, 14));
     s.dim(pt(cx - half - 10, 0), pt(cx - half - 10, yf), `Df = ${num(f.footing.depth)} ${u}`);
     s.label(cx, -30, f.footing.label, { size: SMALL, push: pt(1, 0) });
   }
