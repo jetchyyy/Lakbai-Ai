@@ -117,3 +117,80 @@ def eeps_344():
 
 def eeps_345():
     return 2 * pi * 60 * 9e-9 * 150 * 115e3 / sqrt(3)
+
+
+def eeps_339():
+    zc = sqrt((1.0e-3 / 1000) / (11.5e-9 / 1000))
+    return 230e3 ** 2 / zc / 1e6
+
+
+def eeps_340():
+    y, z = 1.0e-3j, 100j
+    v, _ = solve([('V', 's', 0, 220), ('R', 's', 0, 2 / y), ('R', 's', 'r', z), ('R', 'r', 0, 2 / y)])
+    return abs(v['r'])
+
+
+def eeps_346():
+    w, l, t = 0.85 * 9.81, 250, 20000
+    a = t / w                                  # catenary parameter
+    return a * ((exp(l / 2 / a) + exp(-l / 2 / a)) / 2 - 1)
+
+
+def eeps_347():
+    weight, ice, wind = 8.0, 3.0, 12.0
+    resultant = abs(complex(wind, weight + ice))
+    return resultant * 200 ** 2 / (8 * 25000)
+
+
+def eeps_348():
+    k = 0.1
+    # ladder of three equal units with shunt capacitance k at each junction, solved as impedances
+    v, _ = solve([('V', 't', 0, 1), ('R', 't', 'b', -1j), ('R', 'b', 0, -1j / k), ('R', 'b', 'a', -1j),
+                  ('R', 'a', 0, -1j / k), ('R', 'a', 0, -1j)])
+    drops = [abs(v['a']), abs(v['b'] - v['a']), abs(1 - v['b'])]
+    return 1 / (3 * max(drops)) * 100
+
+
+def eeps_349():
+    p = lambda x: 1.0 * 1.0 / x
+    return (p(0.5 * (1 - 0.3)) - p(0.5)) / p(0.5) * 100
+
+
+def eeps_352():
+    z = complex(0, 50)
+    y = 0.002j
+    m1 = [[1, z], [0, 1]]
+    m2 = [[1, 0], [y, 1]]
+    return complex(sum(m1[0][k] * m2[k][0] for k in range(2)))
+
+
+def eeps_353():
+    vs, vr = polar(1.05, 20), polar(1.0, 0)
+    i = (vs - vr) / 0.4j
+    return (vs * i.conjugate()).imag
+
+
+def _seq(va, vb, vc):
+    a = polar(1, 120)
+    return ((va + vb + vc) / 3, (va + a * vb + a * a * vc) / 3, (va + a * a * vb + a * vc) / 3)
+
+
+def eeps_354():
+    return complex(_seq(polar(10, 0), polar(10, -90), polar(10, 120))[0])
+
+
+def eeps_355():
+    return complex(_seq(polar(230, 0), polar(230, -120), 0)[1])
+
+
+def eeps_356():
+    return complex(polar(0.1, 180) + polar(0.9, 0) + polar(0.2, 180))
+
+
+def eeps_357():
+    return abs(3 * polar(2.5, -35))
+
+
+def eeps_362():
+    _, v1, v2 = _seq(polar(231, 0), polar(220, -120), polar(220, 120))
+    return abs(v2) / abs(v1) * 100

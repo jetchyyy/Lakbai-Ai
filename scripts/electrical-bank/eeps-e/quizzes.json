@@ -438,6 +438,40 @@
   "category": "theory"
  },
  {
+  "id": "eeps-339",
+  "question": "A lossless $230\\text{ kV}$ line has $L = 1.0\\text{ mH/km}$ and $C = 11.5\\text{ nF/km}$ per phase. What is its surge impedance loading?",
+  "options": [
+   "$89.7\\text{ MW}$",
+   "$311\\text{ MW}$",
+   "$59.8\\text{ MW}$",
+   "$179\\text{ MW}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $L = 10^{-6}$ H/m, $C = 11.5 \\times 10^{-12}$ F/m\nFormula: $Z_c = \\sqrt{L/C}$, $SIL = V_{LL}^2/Z_c$\nSubstitution: $Z_c = 294.9\\,\\Omega$; $230^2/294.9$\nAnswer: $179\\text{ MW}$\n$59.8\\text{ MW}$ uses the phase voltage, giving one phase only. $311\\text{ MW}$ multiplies by an extra $\\sqrt3$. $89.7\\text{ MW}$ halves the loading, as if the load had to match twice the surge impedance.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: surge impedance loading",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-340",
+  "question": "A lossless line has $Z = j100\\,\\Omega$ and $Y = j10^{-3}\\text{ S}$. With $220\\text{ kV}$ at the sending end and the far end open, what is the receiving-end voltage by the nominal $\\pi$ model?",
+  "options": [
+   "$231.6\\text{ kV}$",
+   "$220.0\\text{ kV}$",
+   "$244.4\\text{ kV}$",
+   "$209.0\\text{ kV}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $ZY = -0.1$\nFormula: open circuit: $V_r = V_s/A$, $A = 1 + ZY/2$\nSubstitution: $220/0.95$\nAnswer: $231.6\\text{ kV}$\n$209.0\\text{ kV}$ multiplies by $A$, showing a fall instead of the Ferranti rise. $244.4\\text{ kV}$ uses $1 + ZY$. $220.0\\text{ kV}$ assumes no current, no change in voltage.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: Ferranti effect",
+  "category": "problem",
+  "math": true
+ },
+ {
   "id": "eeps-341",
   "question": "The short line shown delivers $5\\text{ MVA}$ at $33\\text{ kV}$, $0.80$ lagging. Using the exact phasor method, what is the sending-end line voltage?",
   "options": [
@@ -557,6 +591,582 @@
   "difficulty": "medium",
   "topic": "Power system analysis",
   "reference": "Transmission lines: charging current",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-346",
+  "question": "A level span of $250\\text{ m}$ carries a conductor of mass $0.85\\text{ kg/m}$ at a tension of $20\\text{ kN}$. What is the mid-span sag? Use $g = 9.81\\text{ m/s}^2$ and the parabolic formula.",
+  "options": [
+   "$0.332\\text{ m}$",
+   "$3.26\\text{ m}$",
+   "$32.0\\text{ m}$",
+   "$13.0\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $w = 0.85(9.81) = 8.339$ N/m, $L = 250$, $T = 20\\,000$ N\nFormula: $d = wL^2/8T$\nSubstitution: $8.339(62\\,500)/160\\,000$\nAnswer: $3.26\\text{ m}$\n$0.332\\text{ m}$ uses the mass per metre as a force. $13.0\\text{ m}$ uses $2T$ in place of $8T$. $32.0\\text{ m}$ divides the tension by $g$ after already converting the weight.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: sag and tension",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-347",
+  "question": "A conductor weighing $8.0\\text{ N/m}$ carries $3.0\\text{ N/m}$ of ice and a horizontal wind load of $12\\text{ N/m}$. Span $200\\text{ m}$, tension $25\\text{ kN}$. What is the slant sag in the plane of the conductor?",
+  "options": [
+   "$2.20\\text{ m}$",
+   "$3.48\\text{ m}$",
+   "$3.26\\text{ m}$",
+   "$4.60\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: vertical $8 + 3 = 11$ N/m, horizontal $12$ N/m\nFormula: $w = \\sqrt{11^2 + 12^2}$, $d = wL^2/8T$\nSubstitution: $16.28(40\\,000)/200\\,000$\nAnswer: $3.26\\text{ m}$\n$4.60\\text{ m}$ adds the three loads arithmetically. $2.20\\text{ m}$ ignores the wind. $3.48\\text{ m}$ combines wind with the bare weight and adds the ice afterwards.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: sag with ice and wind",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-348",
+  "question": "A string of three identical insulator discs has a capacitance from each link to the tower of one tenth of the disc capacitance. What is the string efficiency?",
+  "options": [
+   "$95.5\\%$",
+   "$76.3\\%$",
+   "$91.7\\%$",
+   "$86.8\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $K = 0.1$\nFormula: $V_2 = V_1(1 + K)$, $V_3 = V_1(1 + 3K + K^2)$, efficiency $= \\dfrac{V}{3V_{max}}$\nSubstitution: $V_1 : V_2 : V_3 = 1 : 1.1 : 1.31$; $3.41/(3 \\times 1.31)$\nAnswer: $86.8\\%$\n$76.3\\%$ is the ratio of the smallest disc voltage to the largest. $95.5\\%$ is the result for a string of two discs. $91.7\\%$ takes $V_3 = V_1(1 + 2K)$, missing the current of the second link capacitance.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: insulator strings",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      9
+     ],
+     "label": "V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      9
+     ],
+     "to": [
+      4,
+      9
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      4,
+      9
+     ],
+     "to": [
+      4,
+      6
+     ],
+     "label": "C"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      4,
+      6
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "C"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "C"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      4,
+      6
+     ],
+     "to": [
+      8,
+      6
+     ],
+     "label": "0.1C"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "0.1C"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      8,
+      6
+     ],
+     "to": [
+      8,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-349",
+  "question": "A lossless line of reactance $0.50$ pu has a series capacitor giving $30\\%$ compensation. With the same end voltages, by what percentage does the maximum transferable power increase?",
+  "options": [
+   "$42.9\\%$",
+   "$143\\%$",
+   "$30.0\\%$",
+   "$9.89\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $X = 0.50$, $X_C = 0.15$\nFormula: $P_{max} = V_sV_r/X_{net}$\nSubstitution: $X_{net} = 0.35$; $0.50/0.35 - 1$\nAnswer: $42.9\\%$\n$30.0\\%$ takes the increase equal to the compensation. $9.89\\%$ uses $1/(1 - k^2)$. $143\\%$ gives the new value as a percentage of the old, not the increase.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: series compensation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-350",
+  "question": "Which relation holds among the generalized constants of any passive, reciprocal two-port line model?",
+  "options": [
+   "$AD + BC = 1$",
+   "$AC - BD = 0$",
+   "$AD - BC = 1$",
+   "$AB - CD = 1$"
+  ],
+  "answer": 2,
+  "explanation": "Reciprocity gives $AD - BC = 1$; a symmetrical line also has $A = D$.\nThe other expressions mix constants of different dimensions or change the sign, and fail even for a simple series impedance with $A = D = 1$, $C = 0$.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: ABCD constants",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-351",
+  "question": "A long line is loaded well above its surge impedance loading. What does it do with reactive power?",
+  "options": [
+   "It supplies vars, so its voltage tends to rise along the line",
+   "It absorbs vars, so its voltage tends to sag along the line",
+   "It exchanges no vars, so its voltage profile stays flat",
+   "It absorbs active power only, so its voltage tends to rise"
+  ],
+  "answer": 1,
+  "explanation": "Above SIL the series $I^2X$ consumption exceeds the shunt $V^2B$ generation, so the line needs vars and voltage falls.\nBelow SIL the line supplies vars and voltage rises; exactly at SIL the two balance and the profile is flat.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: reactive behaviour",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-352",
+  "question": "In the circuit shown a series element is followed by a shunt element. What is the overall $A$ constant from the left port to the right port?",
+  "options": [
+   "$0.950 + j0\\text{ pu}$",
+   "$1.10 + j0\\text{ pu}$",
+   "$1.00 + j0\\text{ pu}$",
+   "$0.900 + j0\\text{ pu}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $Z = j50\\,\\Omega$, $Y = j0.002$ S\nFormula: multiply the series matrix by the shunt matrix: $A = 1 + ZY$\nSubstitution: $1 + (j50)(j0.002) = 1 - 0.1$\nAnswer: $0.900 + j0\\text{ pu}$\n$1.10 + j0\\text{ pu}$ takes $j \\cdot j = +1$. $0.950 + j0\\text{ pu}$ uses the $\\pi$ formula $1 + ZY/2$. $1.00 + j0\\text{ pu}$ takes the cascade in the reverse order, shunt first.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: ABCD constants",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "impedance",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "j50 Ω"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "−j500 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "label": "1"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "label": "1′"
+    },
+    {
+     "at": [
+      6,
+      3
+     ],
+     "label": "2"
+    },
+    {
+     "at": [
+      6,
+      0
+     ],
+     "label": "2′"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-353",
+  "question": "Two buses held at $1.05$ and $1.0$ pu are joined by a $0.40$ pu reactance, with the first leading by $20^\\circ$. What reactive power leaves the first bus?",
+  "options": [
+   "$-0.0333\\text{ pu}$",
+   "$0.898\\text{ pu}$",
+   "$0.290\\text{ pu}$",
+   "$0.131\\text{ pu}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V_1 = 1.05$, $V_2 = 1.0$, $X = 0.40$, $\\delta = 20^\\circ$\nFormula: $Q_1 = (V_1^2 - V_1V_2\\cos\\delta)/X$\nSubstitution: $(1.1025 - 0.9867)/0.4$\nAnswer: $0.290\\text{ pu}$\n$-0.0333\\text{ pu}$ is the reactive power arriving at the second bus. $0.898\\text{ pu}$ is the active power transferred. $0.131\\text{ pu}$ drops the cosine of the angle.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: power flow on a line",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1.05∠20°"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "1.0∠0°"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "j0.40 pu"
+    }
+   ],
+   "devices": []
+  }
+ },
+ {
+  "id": "eeps-354",
+  "question": "Line currents are $I_a = 10\\angle 0^\\circ$, $I_b = 10\\angle -90^\\circ$ and $I_c = 10\\angle 120^\\circ\\text{ A}$. What is the zero-sequence current?",
+  "options": [
+   "$5.18\\angle -15.0^\\circ\\text{ A}$",
+   "$1.73\\angle -135.0^\\circ\\text{ A}$",
+   "$9.70\\angle 9.9^\\circ\\text{ A}$",
+   "$1.73\\angle -15.0^\\circ\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: the three phasors\nFormula: $I_0 = (I_a + I_b + I_c)/3$\nSubstitution: $(10 - j10 - 5 + j8.66)/3$\nAnswer: $1.73\\angle -15.0^\\circ\\text{ A}$\n$5.18\\angle -15.0^\\circ\\text{ A}$ is the neutral current $3I_0$. $9.70\\angle 9.9^\\circ\\text{ A}$ is the positive-sequence component. $1.73\\angle -135.0^\\circ\\text{ A}$ is the negative-sequence component.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: zero sequence",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-355",
+  "question": "Phase c of a $230\\text{ V}$ (line to neutral), sequence abc supply is lost, so that $V_c = 0$ while $V_a$ and $V_b$ are unchanged. What is the positive-sequence voltage?",
+  "options": [
+   "$115\\angle -60.0^\\circ\\text{ V}$",
+   "$153\\angle 0.0^\\circ\\text{ V}$",
+   "$76.7\\angle 60.0^\\circ\\text{ V}$",
+   "$76.7\\angle -60.0^\\circ\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_a = 230\\angle 0^\\circ$, $V_b = 230\\angle -120^\\circ$, $V_c = 0$\nFormula: $V_1 = (V_a + aV_b + a^2V_c)/3$\nSubstitution: $(230 + 230 + 0)/3$\nAnswer: $153\\angle 0.0^\\circ\\text{ V}$\n$76.7\\angle 60.0^\\circ\\text{ V}$ is the negative-sequence voltage. $76.7\\angle -60.0^\\circ\\text{ V}$ is the zero-sequence voltage. $115\\angle -60.0^\\circ\\text{ V}$ averages the two remaining phasors.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: sequence components",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-356",
+  "question": "At a bus the phase a sequence voltages are $V_0 = 0.1\\angle 180^\\circ$, $V_1 = 0.9\\angle 0^\\circ$ and $V_2 = 0.2\\angle 180^\\circ$ pu. What is $V_a$?",
+  "options": [
+   "$0.600\\angle 0.0^\\circ\\text{ pu}$",
+   "$0.800\\angle 0.0^\\circ\\text{ pu}$",
+   "$1.20\\angle 0.0^\\circ\\text{ pu}$",
+   "$0.700\\angle 0.0^\\circ\\text{ pu}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: the three components of phase a\nFormula: $V_a = V_0 + V_1 + V_2$\nSubstitution: $-0.1 + 0.9 - 0.2$\nAnswer: $0.600\\angle 0.0^\\circ\\text{ pu}$\n$1.20\\angle 0.0^\\circ\\text{ pu}$ adds the magnitudes and ignores the angles. $0.700\\angle 0.0^\\circ\\text{ pu}$ leaves out $V_0$, giving $0.9 - 0.2$. $0.800\\angle 0.0^\\circ\\text{ pu}$ leaves out $V_2$, giving $0.9 - 0.1$.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: synthesis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-357",
+  "question": "A wye-connected generator has a zero-sequence current of $2.5\\angle -35^\\circ\\text{ A}$. What current flows in its neutral?",
+  "options": [
+   "$2.50\\text{ A}$",
+   "$4.33\\text{ A}$",
+   "$0.833\\text{ A}$",
+   "$7.50\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $I_0 = 2.5$ A magnitude\nFormula: $I_n = I_a + I_b + I_c = 3I_0$\nSubstitution: $3(2.5)$\nAnswer: $7.50\\text{ A}$\n$2.50\\text{ A}$ takes the neutral current equal to $I_0$. $4.33\\text{ A}$ uses $\\sqrt3$. $0.833\\text{ A}$ divides by three instead of multiplying.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: neutral current",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-358",
+  "question": "For the transformer shown, delta on the generator side and solidly grounded wye on the line side, how does the zero-sequence network look?",
+  "options": [
+   "Open on both sides, since a delta blocks all zero-sequence flow",
+   "Open on the line side, with a path from the generator to reference",
+   "Path from the line side to reference, open toward the generator",
+   "Path straight through from the line side to the generator side"
+  ],
+  "answer": 2,
+  "explanation": "Zero-sequence current can enter the grounded wye and is balanced by current circulating inside the delta, which never leaves it. So the line side sees the leakage reactance to reference and the generator side is isolated.\nNothing passes through. The generator side faces the delta, so no path exists there, and the grounded wye does provide one on the line side.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: zero-sequence networks",
+  "category": "theory",
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Δ side"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Y grounded"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "line"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-359",
+  "question": "For a single line-to-ground fault on the bus shown, how are the three sequence networks connected at the fault point?",
+  "options": [
+   "Positive in series with negative and zero in parallel",
+   "Positive, negative and zero networks all in series",
+   "Positive and negative in parallel, zero network open",
+   "Positive, negative and zero networks all in parallel"
+  ],
+  "answer": 1,
+  "explanation": "The boundary conditions $I_b = I_c = 0$ and $V_a = 0$ give $I_0 = I_1 = I_2$ and $V_0 + V_1 + V_2 = 0$, a series loop.\nParallel positive and negative describes a line-to-line fault. Series with a parallel pair is the double line-to-ground fault. All in parallel would mean equal voltages, which is not this case.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: sequence network connections",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "2"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "a to ground"
+   }
+  }
+ },
+ {
+  "id": "eeps-360",
+  "question": "Which fault is represented by the positive and negative sequence networks in parallel, with the zero-sequence network left out?",
+  "options": [
+   "A line-to-line fault clear of ground",
+   "A double line-to-ground fault",
+   "A line-to-ground fault on one phase",
+   "A bolted three-phase fault"
+  ],
+  "answer": 0,
+  "explanation": "With no ground connection $I_0 = 0$ and $V_1 = V_2$ at the fault, so only the positive and negative networks are joined.\nA ground fault involves the zero network, and a balanced three-phase fault uses the positive network alone.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: sequence network connections",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-361",
+  "question": "A generator runs for long periods with an unbalanced load. Why does negative-sequence current heat its rotor?",
+  "options": [
+   "It is a direct current that saturates the pole faces of the machine",
+   "Its field turns against the rotor, inducing double-frequency currents",
+   "Its field turns with the rotor, so it adds to the direct field current",
+   "It flows through the neutral and returns by way of the rotor shaft"
+  ],
+  "answer": 1,
+  "explanation": "The negative-sequence stator field rotates backward at synchronous speed, so the rotor sees it at twice line frequency and large currents flow in its surface and damper bars.\nA field turning with the rotor would induce nothing. Negative sequence has no neutral component and is alternating.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: effects of unbalance",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-362",
+  "question": "The phase voltages of a supply are $231\\angle 0^\\circ$, $220\\angle -120^\\circ$ and $220\\angle 120^\\circ\\text{ V}$. What is the voltage unbalance factor $|V_2|/|V_1|$?",
+  "options": [
+   "$4.92\\%$",
+   "$3.28\\%$",
+   "$4.76\\%$",
+   "$1.64\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: only phase a differs, by $11$ V\nFormula: $V_1 = (V_a + aV_b + a^2V_c)/3$, $V_2 = (V_a + a^2V_b + aV_c)/3$\nSubstitution: $V_1 = 223.7$ V, $V_2 = 3.667$ V\nAnswer: $1.64\\%$\n$4.92\\%$ forgets the division by three in $V_2$. $3.28\\%$ uses the largest deviation from the average magnitude, a different unbalance definition. $4.76\\%$ divides the difference between phases by the largest voltage.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Symmetrical components: unbalance factor",
   "category": "problem",
   "math": true
  }
