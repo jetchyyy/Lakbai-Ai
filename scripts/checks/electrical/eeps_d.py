@@ -189,3 +189,80 @@ def eeps_300():
     exitance = 500 * 0.7
     hemisphere = _integral(lambda t: 2 * pi * cos(t) * sin(t), 0, pi / 2)
     return exitance / hemisphere
+
+
+def eeps_301():
+    day = [20] * 6 + [50] * 6 + [60] * 6 + [30] * 6
+    return sum(day) / len(day) / max(day) * 100
+
+
+def eeps_302():
+    return 262800 / (50 * 6000) * 100
+
+
+def eeps_303():
+    return _integral(lambda t: 100 - 60 * t / 8760, 0, 8760, 100) / 1000
+
+
+def eeps_304():
+    mass_flow = 25 * 1000
+    return mass_flow * 9.81 * 60 * 0.85 / 1e6
+
+
+def eeps_305():
+    heat_per_hour = 100e3 * 10500          # kJ
+    return heat_per_hour / 23000 / 1000
+
+
+def eeps_306():
+    area = _integral(lambda r: 2 * pi * r, 0, 20, 100)
+    air_power_per_s = 0.5 * (1.225 * area * 8) * 8 ** 2
+    return 0.4 * air_power_per_s / 1000
+
+
+def eeps_307():
+    v, _ = solve([('V', 's', 0, 220), ('R', 's', 'a', 0.001 * 100), ('R', 'a', 'b', 0.001 * 150),
+                  ('I', 'a', 0, 60), ('I', 'b', 0, 40)])
+    return 220 - v['b']
+
+
+def eeps_308():
+    _, i = solve([('V', 'a', 0, 230), ('R', 'a', 'b', 0.1), ('R', 'b', 'c', 0.2), ('R', 'a', 'c', 0.2),
+                  ('I', 'b', 0, 50), ('I', 'c', 0, 30)])
+    return i[1]
+
+
+def eeps_309():
+    _, i = solve([('V', 'a', 0, 230), ('V', 'b', 0, 228), ('R', 'a', 'p', 0.1), ('R', 'p', 'q', 0.2), ('R', 'q', 'b', 0.2),
+                  ('I', 'p', 0, 40), ('I', 'q', 0, 60)])
+    return i[2]
+
+
+def eeps_311():
+    circuits = 6
+    diameters = circuits // 2
+    return diameters * 3
+
+
+def eeps_312():
+    units = [10, 10]
+    return (sum(units) - max(units)) * 1.25
+
+
+def eeps_314():
+    return 13.8 / sqrt(3) * 1.05
+
+
+def eeps_316():
+    current = lambda v: 1 / v                # same power
+    area = lambda v: current(v) ** 2         # loss = I^2 R with the same percentage, so area ~ I^2 / P
+    return area(13.8) / area(4.16) * 100
+
+
+def eeps_317():
+    return (500 - 455 - 5) / 500 * 100
+
+
+def eeps_319():
+    s_new = 1000 * 0.70 / 0.95
+    return 1000 - s_new

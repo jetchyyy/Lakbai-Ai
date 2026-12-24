@@ -495,7 +495,46 @@
   "topic": "Electrical systems and illumination design",
   "reference": "Electrical system design: conductor selection",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Panel"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Load"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "80 m, size ?"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left",
+     "label": "230 V"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "25 A"
+    }
+   ]
+  }
  },
  {
   "id": "eeps-282",
@@ -653,7 +692,47 @@
   "topic": "Electrical systems and illumination design",
   "reference": "Electrical system design: protective device selection",
   "category": "theory",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Panel"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "breakers": true
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "18 kA"
+   }
+  }
  },
  {
   "id": "eeps-286",
@@ -686,7 +765,37 @@
   "topic": "Electrical systems and illumination design",
   "reference": "PEC-124",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "400 V bus"
+    }
+   ],
+   "branches": [],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "1",
+     "kind": "load",
+     "side": "right"
+    },
+    {
+     "bus": "1",
+     "kind": "capacitor",
+     "side": "down",
+     "label": "50 kvar"
+    }
+   ]
+  }
  },
  {
   "id": "eeps-288",
@@ -736,7 +845,56 @@
   "topic": "Electrical systems and illumination design",
   "reference": "PEC-081 (recommendation)",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Service"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Panel"
+    },
+    {
+     "id": "3",
+     "x": 8,
+     "y": 0,
+     "label": "Outlet"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "feeder 2.8%"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "kind": "line",
+     "label": "branch ?"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "3",
+     "kind": "load",
+     "side": "right"
+    }
+   ]
+  }
  },
  {
   "id": "eeps-291",
@@ -932,5 +1090,800 @@
   "reference": "Illumination: luminance",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "eeps-301",
+  "question": "The daily load curve of a feeder is shown. What is its daily load factor?",
+  "options": [
+   "$150\\%$",
+   "$66.7\\%$",
+   "$80.0\\%$",
+   "$33.3\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $20, 50, 60, 30$ MW for six hours each\nFormula: load factor $=$ average / maximum\nSubstitution: average $= 960/24 = 40$ MW; $40/60$\nAnswer: $66.7\\%$\n$33.3\\%$ divides the minimum by the maximum. $80.0\\%$ divides by the second-highest step, $50$ MW. $150\\%$ is inverted.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Power plants: load curves",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Hour of day",
+   "yLabel": "Load (MW)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       20
+      ],
+      [
+       6,
+       20
+      ],
+      [
+       6,
+       50
+      ],
+      [
+       12,
+       50
+      ],
+      [
+       12,
+       60
+      ],
+      [
+       18,
+       60
+      ],
+      [
+       18,
+       30
+      ],
+      [
+       24,
+       30
+      ]
+     ],
+     "label": "load"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-302",
+  "question": "A $50\\text{ MW}$ unit generates $262\\,800\\text{ MWh}$ in a year while running $6\\,000$ hours. What is its plant use factor?",
+  "options": [
+   "$60.0\\%$",
+   "$68.5\\%$",
+   "$87.6\\%$",
+   "$114\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $E = 262\\,800$ MWh, $P = 50$ MW, $t = 6000$ h\nFormula: use factor $= E/(P \\cdot t_{operated})$\nSubstitution: $262\\,800/300\\,000$\nAnswer: $87.6\\%$\n$60.0\\%$ is the capacity factor, using all $8760$ hours. $68.5\\%$ is the fraction of the year in service. $114\\%$ is inverted.",
+  "difficulty": "hard",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Power plants: plant factors",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-303",
+  "question": "The annual load duration curve of a system is the straight line shown. How much energy is supplied in the year?",
+  "options": [
+   "$263\\text{ GWh}$",
+   "$350\\text{ GWh}$",
+   "$876\\text{ GWh}$",
+   "$613\\text{ GWh}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: from $100$ MW at $0$ h to $40$ MW at $8760$ h\nFormula: energy $=$ area under the curve\nSubstitution: $\\tfrac12(100 + 40)(8760) = 613\\,200$ MWh\nAnswer: $613\\text{ GWh}$\n$876\\text{ GWh}$ uses the peak for the whole year. $350\\text{ GWh}$ uses the minimum. $263\\text{ GWh}$ counts only the triangle above the minimum.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Power plants: load duration curve",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Hours in the year",
+   "yLabel": "Load (MW)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       100
+      ],
+      [
+       4380,
+       70
+      ],
+      [
+       8760,
+       40
+      ]
+     ],
+     "label": "load duration"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 100,
+     "label": "100 MW"
+    },
+    {
+     "x": 8760,
+     "y": 40,
+     "label": "40 MW"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-304",
+  "question": "A hydro unit takes $25\\text{ m}^3/\\text{s}$ through a net head of $60\\text{ m}$ with an overall efficiency of $85\\%$. What is its electrical output? Use $g = 9.81\\text{ m/s}^2$.",
+  "options": [
+   "$12.5\\text{ MW}$",
+   "$17.3\\text{ MW}$",
+   "$14.7\\text{ MW}$",
+   "$1.28\\text{ MW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $Q = 25$, $H = 60$, $\\eta = 0.85$\nFormula: $P = \\rho g Q H \\eta$\nSubstitution: $9.81(25)(60)(0.85)$ kW\nAnswer: $12.5\\text{ MW}$\n$14.7\\text{ MW}$ omits the efficiency. $17.3\\text{ MW}$ divides by it. $1.28\\text{ MW}$ omits $g$.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Power plants: hydro power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-305",
+  "question": "A coal unit produces $100\\text{ MW}$ with a heat rate of $10\\,500\\text{ kJ/kWh}$. The coal has $23\\,000\\text{ kJ/kg}$. What is the coal consumption?",
+  "options": [
+   "$15.7\\text{ t/h}$",
+   "$5.37\\text{ t/h}$",
+   "$12.7\\text{ t/h}$",
+   "$45.7\\text{ t/h}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P = 100\\,000$ kW, $HR = 10\\,500$, $CV = 23\\,000$\nFormula: $\\dot m = P \\cdot HR/CV$\nSubstitution: $1.05 \\times 10^9/23\\,000$ kg/h\nAnswer: $45.7\\text{ t/h}$\n$15.7\\text{ t/h}$ assumes a $100\\%$ efficient plant. $5.37\\text{ t/h}$ multiplies the ideal rate by the efficiency instead of dividing. $12.7\\text{ t/h}$ divides by $3600$, giving kg/s read as t/h.",
+  "difficulty": "hard",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Power plants: thermal plants",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-306",
+  "question": "A wind turbine with a $40\\text{ m}$ rotor diameter operates in an $8\\text{ m/s}$ wind of density $1.225\\text{ kg/m}^3$ with a power coefficient of $0.40$. What power does it capture?",
+  "options": [
+   "$158\\text{ kW}$",
+   "$631\\text{ kW}$",
+   "$19.7\\text{ kW}$",
+   "$394\\text{ kW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $r = 20$ m, $A = 1256.6$ m$^2$\nFormula: $P = \\tfrac12 \\rho A v^3 C_p$\nSubstitution: $0.5(1.225)(1256.6)(512)(0.4)$ W\nAnswer: $158\\text{ kW}$\n$394\\text{ kW}$ omits $C_p$. $631\\text{ kW}$ uses the diameter as the radius. $19.7\\text{ kW}$ uses $v^2$.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Power plants: wind power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-307",
+  "question": "The radial DC distributor shown is fed at one end. Its loop resistance, both conductors together, is $1\\,\\Omega/\\text{km}$. What is the voltage drop up to the far load?",
+  "options": [
+   "$25.0\\text{ V}$",
+   "$8.00\\text{ V}$",
+   "$16.0\\text{ V}$",
+   "$10.0\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $60$ A at $100$ m, $40$ A at $250$ m\nFormula: each section carries all current beyond it\nSubstitution: $100(0.10) + 40(0.15)$\nAnswer: $16.0\\text{ V}$\n$25.0\\text{ V}$ carries the full $100$ A to the far end. $10.0\\text{ V}$ counts only the far load. $8.00\\text{ V}$ treats the loop value as if it were per conductor and then halves it.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Distribution: radial distributor",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "220 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "0.10 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "60 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "0.15 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      8,
+      3
+     ],
+     "to": [
+      8,
+      0
+     ],
+     "label": "40 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-308",
+  "question": "In the ring distributor shown, fed at point A, what current flows from A toward B?",
+  "options": [
+   "$80\\text{ A}$",
+   "$52\\text{ A}$",
+   "$28\\text{ A}$",
+   "$40\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: loads $50$ A at B and $30$ A at C\nFormula: Kirchhoff around the ring: $\\sum IR = 0$\nSubstitution: $0.1x + 0.2(x - 50) + 0.2(x - 80) = 0$, so $0.5x = 26$\nAnswer: $52\\text{ A}$\n$40\\text{ A}$ splits the total equally. $28\\text{ A}$ is the current from A toward C. $80\\text{ A}$ is the total load, as if the ring were open at C.",
+  "difficulty": "hard",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Distribution: ring distributor",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      4
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      4
+     ],
+     "to": [
+      6,
+      4
+     ],
+     "label": "0.1 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      6,
+      4
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "B 50 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      4
+     ],
+     "to": [
+      10,
+      4
+     ],
+     "label": "0.2 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      10,
+      4
+     ],
+     "to": [
+      10,
+      0
+     ],
+     "label": "C 30 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      10,
+      4
+     ],
+     "to": [
+      10,
+      6
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      10,
+      6
+     ],
+     "to": [
+      0,
+      6
+     ],
+     "label": "0.2 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      0,
+      4
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      10,
+      0
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "at": [
+      0,
+      4
+     ],
+     "text": "A"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-309",
+  "question": "The DC distributor shown is fed at both ends at unequal voltages. What current enters from the $230\\text{ V}$ end?",
+  "options": [
+   "$56\\text{ A}$",
+   "$40\\text{ A}$",
+   "$60\\text{ A}$",
+   "$52\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: total loop resistance $0.5\\,\\Omega$\nFormula: $I_A = \\dfrac{\\sum I_k R_{kB}}{R} + \\dfrac{V_A - V_B}{R}$\nSubstitution: $(40 \\times 0.4 + 60 \\times 0.2)/0.5 + 2/0.5 = 56 + 4$\nAnswer: $60\\text{ A}$\n$56\\text{ A}$ treats the end voltages as equal. $52\\text{ A}$ subtracts the circulating current. $40\\text{ A}$ is the current from the $228$ V end.",
+  "difficulty": "hard",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Distribution: distributor fed at both ends",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "0.1 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "40 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ],
+     "label": "0.2 Ω"
+    },
+    {
+     "kind": "current-source",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "60 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      10,
+      3
+     ],
+     "label": "0.2 Ω"
+    },
+    {
+     "kind": "voltage-source",
+     "from": [
+      10,
+      0
+     ],
+     "to": [
+      10,
+      3
+     ],
+     "label": "228 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      10,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-310",
+  "question": "A transmission substation must allow any circuit breaker to be taken out for maintenance with no circuit lost, and a bus fault must not drop any circuit. Which scheme meets both?",
+  "options": [
+   "Single ring of one breaker per circuit",
+   "Main and transfer bus layout",
+   "Single bus with a sectionalizer",
+   "Breaker-and-a-half arrangement"
+  ],
+  "answer": 3,
+  "explanation": "With two buses and three breakers per pair of circuits, any breaker can be opened with both circuits still fed, and a bus fault only removes breakers, not circuits.\nA sectionalized or main-and-transfer layout loses circuits for a bus fault. A ring has no bus, but with one breaker already out, a second fault can split the ring and strand circuits.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Substations: bus schemes",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-311",
+  "question": "A breaker-and-a-half substation is to serve $6$ circuits. How many circuit breakers does it need?",
+  "options": [
+   "$6\\text{ breakers}$",
+   "$9\\text{ breakers}$",
+   "$10\\text{ breakers}$",
+   "$7\\text{ breakers}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: each diameter has three breakers and serves two circuits\nFormula: breakers $= 1.5 \\times$ circuits\nSubstitution: $1.5(6)$\nAnswer: $9\\text{ breakers}$\n$6\\text{ breakers}$ is the count for a ring bus. $10\\text{ breakers}$ is the count for a double-breaker scheme. $7\\text{ breakers}$ is one breaker per circuit plus a bus tie, as in a single bus layout.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Substations: bus schemes",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-312",
+  "question": "The substation shown has two $10\\text{ MVA}$ transformers, each allowed $125\\%$ loading in an emergency. What firm capacity does it have with one unit out?",
+  "options": [
+   "$12.5\\text{ MVA}$",
+   "$20.0\\text{ MVA}$",
+   "$10.0\\text{ MVA}$",
+   "$25.0\\text{ MVA}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: two units of $10$ MVA\nFormula: firm capacity $=$ capacity remaining after losing the largest unit, at its emergency rating\nSubstitution: $1 \\times 10 \\times 1.25$\nAnswer: $12.5\\text{ MVA}$\n$20.0\\text{ MVA}$ adds both nameplates. $10.0\\text{ MVA}$ ignores the emergency rating. $25.0\\text{ MVA}$ applies the emergency rating to both units.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Substations: firm capacity",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "H",
+     "x": 0,
+     "y": 0,
+     "label": "HV"
+    },
+    {
+     "id": "L",
+     "x": 4,
+     "y": 0,
+     "label": "LV"
+    }
+   ],
+   "branches": [
+    {
+     "from": "H",
+     "to": "L",
+     "kind": "transformer",
+     "label": "10 MVA"
+    },
+    {
+     "from": "H",
+     "to": "L",
+     "kind": "transformer",
+     "label": "10 MVA"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "H",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "L",
+     "kind": "load",
+     "side": "right"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-313",
+  "question": "Where should a surge arrester protecting a distribution transformer be connected for the best protection?",
+  "options": [
+   "On the low-voltage side only, after the secondary main breaker",
+   "At the far substation end of the feeder that supplies the unit",
+   "As close to the transformer terminals as practical, with short leads",
+   "At mid-span some distance ahead, to catch surges early on"
+  ],
+  "answer": 2,
+  "explanation": "Lead inductance and travelling-wave reflections add to the voltage seen by the winding, so the arrester and its ground lead should be short and right at the protected terminals.\nA distant arrester lets the voltage double at the transformer, and a secondary-side device does not protect the primary winding.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Substations: surge protection",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-314",
+  "question": "A surge arrester goes on a $13.8\\text{ kV}$ solidly grounded system whose voltage may run $5\\%$ high. What is the least maximum continuous operating voltage (line to ground) it should have?",
+  "options": [
+   "$8.37\\text{ kV}$",
+   "$4.83\\text{ kV}$",
+   "$7.97\\text{ kV}$",
+   "$14.5\\text{ kV}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_{LL} = 13.8$ kV, $+5\\%$\nFormula: $MCOV \\ge 1.05 V_{LL}/\\sqrt3$\nSubstitution: $1.05(7.967)$\nAnswer: $8.37\\text{ kV}$\n$14.5\\text{ kV}$ applies the line-to-line voltage. $7.97\\text{ kV}$ omits the $5\\%$ margin. $4.83\\text{ kV}$ divides by $3$.",
+  "difficulty": "hard",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Substations: surge arresters",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-315",
+  "question": "On an overhead feeder, a recloser is upstream of a sectionalizer on a lateral. A permanent fault occurs on that lateral. What happens?",
+  "options": [
+   "The recloser locks out and drops the whole feeder at the first trip",
+   "The sectionalizer recloses repeatedly until the fault burns clear",
+   "The sectionalizer interrupts the fault current before the recloser",
+   "The sectionalizer opens during a dead interval after counting trips"
+  ],
+  "answer": 3,
+  "explanation": "A sectionalizer cannot break fault current; it counts the recloser's interruptions and opens while the line is dead, after which the recloser restores the healthy part.\nReclosing is the recloser's job, and it does not lock out at the first operation.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Distribution: protection",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-316",
+  "question": "A feeder is converted from $4.16\\text{ kV}$ to $13.8\\text{ kV}$, delivering the same power the same distance at the same percentage power loss. What conductor material is needed, as a percentage of the original?",
+  "options": [
+   "$30.1\\%$",
+   "$9.09\\%$",
+   "$5.25\\%$",
+   "$90.9\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: voltage ratio $13.8/4.16 = 3.317$\nFormula: for fixed power, distance and loss fraction, area $\\propto 1/V^2$\nSubstitution: $(4.16/13.8)^2$\nAnswer: $9.09\\%$\n$30.1\\%$ takes the area inversely proportional to voltage. $90.9\\%$ is the percentage saved, not the amount needed. $5.25\\%$ brings in an extra $\\sqrt3$.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Distribution: voltage level",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-317",
+  "question": "In one month a utility buys $500\\text{ MWh}$, sells $455\\text{ MWh}$ and uses $5\\text{ MWh}$ in its own offices. What is its system loss?",
+  "options": [
+   "$9.89\\%$",
+   "$8.00\\%$",
+   "$9.00\\%$",
+   "$8.79\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: input $500$, sales $455$, own use $5$ MWh\nFormula: loss $=$ (input $-$ sales $-$ own use)/input\nSubstitution: $40/500$\nAnswer: $8.00\\%$\n$9.00\\%$ counts own use as loss. $8.79\\%$ divides by sales. $9.89\\%$ makes both errors.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Distribution: system loss",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-318",
+  "question": "A hospital needs supply to stay up when any one primary feeder fails, with automatic changeover. Which distribution arrangement fits at reasonable cost?",
+  "options": [
+   "Primary selective service from two feeders with automatic transfer",
+   "A single radial feeder with a larger conductor and fuse rating",
+   "A single radial feeder with a recloser placed at the substation",
+   "Two transformers in parallel fed from the same radial feeder"
+  ],
+  "answer": 0,
+  "explanation": "Two independent primary feeders with an automatic transfer switch keep the load supplied when either one is lost.\nA larger conductor or a recloser does not help when the only feeder is down, and two transformers on one feeder both lose supply together.",
+  "difficulty": "medium",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Distribution: reliability",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-319",
+  "question": "A $1\\,000\\text{ kVA}$ transformer is fully loaded at $0.70$ power factor. Capacitors raise the power factor to $0.95$ with the same kW load. How much transformer capacity is released?",
+  "options": [
+   "$300\\text{ kVA}$",
+   "$250\\text{ kVA}$",
+   "$263\\text{ kVA}$",
+   "$357\\text{ kVA}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P = 700$ kW\nFormula: new $S = P/0.95$; released $= S_{old} - S_{new}$\nSubstitution: $1000 - 736.8$\nAnswer: $263\\text{ kVA}$\n$250\\text{ kVA}$ is the extra kW the rating could carry at $0.95$, $950 - 700$. $300\\text{ kVA}$ subtracts the kW from the kVA. $357\\text{ kVA}$ scales the rating up by the ratio of power factors.",
+  "difficulty": "hard",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Substations: capacity release",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "H",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "L",
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "branches": [
+    {
+     "from": "H",
+     "to": "L",
+     "kind": "transformer",
+     "label": "1000 kVA"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "H",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "L",
+     "kind": "load",
+     "side": "up",
+     "label": "700 kW"
+    },
+    {
+     "bus": "L",
+     "kind": "capacitor",
+     "side": "down",
+     "label": "C"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-320",
+  "question": "A grid needs units that can start within minutes to cover the short evening peak. Which plant type is the usual choice?",
+  "options": [
+   "Nuclear steam",
+   "Coal-fired steam",
+   "Geothermal",
+   "Gas turbine"
+  ],
+  "answer": 3,
+  "explanation": "Gas turbines start and load quickly and have a low capital cost, which suits a few hours of peak duty despite costly fuel.\nGeothermal, coal and nuclear plants have high fixed investment or slow thermal response and are run as base load.",
+  "difficulty": "easy",
+  "topic": "Power plants, distribution and substations",
+  "reference": "Power plants: plant selection",
+  "category": "theory"
  }
 ]
