@@ -1618,5 +1618,554 @@
   "reference": "Synchronous machines: voltage regulation",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "eeps-201",
+  "question": "The per-phase phasor diagram of a synchronous machine connected to an infinite bus is shown. In what mode is it operating?",
+  "options": [
+   "Generating while overexcited, supplying vars",
+   "Motoring while underexcited, absorbing vars",
+   "Motoring while overexcited, supplying vars",
+   "Generating while underexcited, absorbing vars"
+  ],
+  "answer": 2,
+  "explanation": "$E_f$ lags $V$, so power flows into the machine: it is a motor. $E_f\\cos\\delta$ exceeds $V$, so it is overexcited and delivers reactive power like a capacitor.\nA generator has $E_f$ leading $V$. An underexcited machine has $E_f\\cos\\delta$ below $V$ and draws reactive power.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: phasor diagrams",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "phasor",
+   "phasors": [
+    {
+     "mag": 10,
+     "angle": 0,
+     "label": "V"
+    },
+    {
+     "mag": 15,
+     "angle": -25,
+     "label": "Ef"
+    }
+   ],
+   "arcs": [
+    {
+     "from": 0,
+     "to": -25,
+     "label": "δ"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-202",
+  "question": "A wye-connected cylindrical-rotor alternator has $E_f = 4\\,000\\text{ V}$ per phase, $X_s = 5\\,\\Omega$ and is tied to a $6.6\\text{ kV}$ bus. What three-phase power does it deliver at a power angle of $20^\\circ$?",
+  "options": [
+   "$8.59\\text{ MW}$",
+   "$3.13\\text{ MW}$",
+   "$1.04\\text{ MW}$",
+   "$5.42\\text{ MW}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_{ph} = 3810$ V, $\\delta = 20^\\circ$\nFormula: $P = \\dfrac{3E_fV}{X_s}\\sin\\delta$\nSubstitution: $3(4000)(3810)(0.342)/5$\nAnswer: $3.13$ MW\n$1.04\\text{ MW}$ is the power of one phase. $8.59\\text{ MW}$ uses $\\cos\\delta$. $5.42\\text{ MW}$ puts the line voltage in the per-phase formula.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: power angle",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-203",
+  "question": "A generator delivers $0.8$ pu power at a power angle of $30^\\circ$. Its excitation emf is then reduced by $20\\%$ with the turbine power unchanged. What is the new power angle?",
+  "options": [
+   "$30.0^\\circ$",
+   "$37.5^\\circ$",
+   "$23.6^\\circ$",
+   "$38.7^\\circ$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P = 0.8 = P_{max}\\sin 30^\\circ$, so $P_{max} = 1.6$\nFormula: $P_{max} \\propto E_f$\nSubstitution: new $P_{max} = 1.28$; $\\sin\\delta = 0.8/1.28 = 0.625$\nAnswer: $38.7^\\circ$\n$30.0^\\circ$ assumes the angle depends only on power. $23.6^\\circ$ reduces $\\sin\\delta$ instead of raising it. $37.5^\\circ$ scales the angle by $1/0.8$.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: stability",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-204",
+  "question": "Two alternators each share load with a droop slope of $1\\text{ MW/Hz}$. Their no-load frequencies are $61.0$ and $60.5\\text{ Hz}$. With a $2.5\\text{ MW}$ load, how much does the first unit supply?",
+  "options": [
+   "$1.50\\text{ MW}$",
+   "$1.00\\text{ MW}$",
+   "$2.00\\text{ MW}$",
+   "$1.25\\text{ MW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $P_1 = 61.0 - f$, $P_2 = 60.5 - f$ (MW)\nFormula: $P_1 + P_2 = 2.5$\nSubstitution: $121.5 - 2f = 2.5$, $f = 59.5$ Hz\nAnswer: $P_1 = 1.50$ MW\n$1.25\\text{ MW}$ splits the load equally. $1.00\\text{ MW}$ is the second unit's share. $2.00\\text{ MW}$ measures droop from $61.5$ Hz.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: load sharing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-205",
+  "question": "While synchronizing by the dark-lamp method, the incoming alternator is at $60.2\\text{ Hz}$ and the bus at $60.0\\text{ Hz}$. With phase sequence correct, how long is one complete dark-to-dark cycle of the lamps?",
+  "options": [
+   "$2.50\\text{ s}$",
+   "$0.200\\text{ s}$",
+   "$5.00\\text{ s}$",
+   "$10.0\\text{ s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: frequency difference $0.2$ Hz\nFormula: period $= 1/\\Delta f$\nSubstitution: $1/0.2$\nAnswer: $5.00$ s\n$2.50\\text{ s}$ takes half a cycle. $0.200\\text{ s}$ gives the difference in hertz as a time. $10.0\\text{ s}$ doubles the period.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: synchronizing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-206",
+  "question": "Two alternators run in parallel on one load. The field current of the first is raised while both governors are left alone. What mainly changes?",
+  "options": [
+   "The system frequency rises above its old value",
+   "The first takes on more of the reactive load",
+   "The first takes on less of the reactive load",
+   "The first takes on more of the active power"
+  ],
+  "answer": 1,
+  "explanation": "Active power is set by the prime movers. Excitation changes the division of reactive power, and the more excited machine supplies more lagging vars.\nWithout a governor change, kW share and frequency stay essentially the same. Raising the field cannot reduce that machine's reactive output.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: parallel operation",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-207",
+  "question": "A plant draws $500\\text{ kW}$ at $0.70$ lagging. A synchronous motor adding $100\\text{ kW}$ of load must bring the combined power factor to $0.95$ lagging. How many kvar must the motor supply?",
+  "options": [
+   "$313\\text{ kvar}$",
+   "$197\\text{ kvar}$",
+   "$510\\text{ kvar}$",
+   "$346\\text{ kvar}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $Q_1 = 500(1.020) = 510$ kvar, new $P = 600$ kW\nFormula: $Q_{motor} = Q_1 - P_{total}\\tan\\theta_2$\nSubstitution: $510 - 600(0.3287)$\nAnswer: $313$ kvar\n$346\\text{ kvar}$ leaves the motor's own kW out of the total. $510\\text{ kvar}$ corrects the plant to unity. $197\\text{ kvar}$ is the kvar remaining after correction.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: power factor correction",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-208",
+  "question": "The V-curve of a synchronous motor at constant load is shown. How does the motor behave at point R?",
+  "options": [
+   "Overexcited, drawing a lagging current",
+   "Underexcited, drawing a lagging current",
+   "Excited for unity power factor exactly",
+   "Overexcited, drawing a leading current"
+  ],
+  "answer": 3,
+  "explanation": "The bottom of the V is unity power factor. Point R is at a higher field current than that, so the motor is overexcited and its current leads.\nUnderexcitation with lagging current is the left branch. Unity power factor is at the minimum, not at R. An overexcited motor cannot draw lagging current.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: V curves",
+  "category": "theory",
+  "figure": {
+   "type": "plot",
+   "xLabel": "Field current (A)",
+   "yLabel": "Armature current (A)",
+   "series": [
+    {
+     "points": [
+      [
+       1,
+       80
+      ],
+      [
+       2,
+       60
+      ],
+      [
+       3,
+       48
+      ],
+      [
+       4,
+       42
+      ],
+      [
+       5,
+       48
+      ],
+      [
+       6,
+       60
+      ],
+      [
+       7,
+       80
+      ]
+     ],
+     "label": "full load"
+    }
+   ],
+   "marks": [
+    {
+     "x": 2,
+     "y": 60,
+     "label": "P"
+    },
+    {
+     "x": 4,
+     "y": 42,
+     "label": "Q"
+    },
+    {
+     "x": 6,
+     "y": 60,
+     "label": "R"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-209",
+  "question": "The mechanical load on a synchronous motor is increased, staying within its pull-out torque. What happens in the new steady state?",
+  "options": [
+   "Speed rises a little as more current is drawn",
+   "Speed is unchanged while the load angle grows",
+   "Speed falls a little while the slip increases",
+   "Speed is unchanged and the load angle shrinks"
+  ],
+  "answer": 1,
+  "explanation": "The rotor stays locked to the rotating field, so speed is fixed by frequency; it falls back by a larger angle to develop more torque.\nSlip with speed drop is induction motor behaviour. A smaller angle would give less torque. Loading cannot raise the speed.",
+  "difficulty": "easy",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: synchronous motors",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-210",
+  "question": "A salient-pole alternator has $E_f = 1.4$, $V = 1.0$, $X_d = 1.0$ and $X_q = 0.6$ pu. What power does it deliver at $\\delta = 30^\\circ$?",
+  "options": [
+   "$0.867\\text{ pu}$",
+   "$1.28\\text{ pu}$",
+   "$0.989\\text{ pu}$",
+   "$0.700\\text{ pu}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: values in per unit\nFormula: $P = \\dfrac{E_fV}{X_d}\\sin\\delta + \\dfrac{V^2}{2}\\left(\\dfrac{1}{X_q} - \\dfrac{1}{X_d}\\right)\\sin 2\\delta$\nSubstitution: $0.700 + 0.5(0.6667)(0.866)$\nAnswer: $0.989$ pu\n$0.700\\text{ pu}$ ignores saliency. $1.28\\text{ pu}$ omits the one half. $0.867\\text{ pu}$ uses $\\sin\\delta$ in the reluctance term.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: salient pole machines",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-211",
+  "question": "How is the direction of rotation of a capacitor-start single-phase motor reversed?",
+  "options": [
+   "Interchange the two leads of the auxiliary winding",
+   "Move the capacitor from one end of its winding over",
+   "Interchange the two supply leads at the terminals",
+   "Fit a capacitor with about twice the capacitance"
+  ],
+  "answer": 0,
+  "explanation": "Reversing one winding relative to the other reverses the phase progression, and the motor must restart so the auxiliary is in circuit.\nSwapping the supply leads reverses both windings together. The capacitor is in series, so its position in that branch does not matter. A larger capacitor changes torque, not direction.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Single phase motors: reversal",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-212",
+  "question": "What sets the direction of rotation of an ordinary shaded-pole motor?",
+  "options": [
+   "The size of the capacitor in the shading circuit",
+   "The polarity of the two leads that feed the winding",
+   "The order in which the supply lines are connected",
+   "The side of each pole that carries the shading coil"
+  ],
+  "answer": 3,
+  "explanation": "Flux in the shaded part lags, so the field sweeps from the unshaded toward the shaded side of each pole.\nReversing single-phase leads changes nothing about that sweep. A shaded-pole motor has no capacitor, and with one phase there is no line order.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Single phase motors: shaded pole",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-213",
+  "question": "Why can a universal motor run on both DC and AC?",
+  "options": [
+   "Field and armature currents reverse together, keeping torque one way",
+   "A capacitor shifts the field current to make a rotating field",
+   "A built-in rectifier turns the AC into DC before the armature",
+   "Its squirrel-cage rotor follows either kind of magnetic field"
+  ],
+  "answer": 0,
+  "explanation": "It is a series motor with a laminated core: both fluxes change sign at the same instant, so their product, the torque, keeps its direction.\nThere is no rectifier in the basic machine. It has a wound armature with a commutator, not a cage, and needs no capacitor or rotating field.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Single phase motors: universal motor",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-214",
+  "question": "A $4$-pole, $60\\text{ Hz}$ single-phase induction motor runs at $1\\,725\\text{ rpm}$. By double revolving field theory, what is the frequency of rotor currents induced by the backward field?",
+  "options": [
+   "$2.500\\text{ Hz}$",
+   "$117.5\\text{ Hz}$",
+   "$62.50\\text{ Hz}$",
+   "$57.50\\text{ Hz}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $s = (1800 - 1725)/1800 = 0.0417$\nFormula: backward slip $= 2 - s$, $f_b = (2 - s)f$\nSubstitution: $1.958(60)$\nAnswer: $117.5$ Hz\n$2.500\\text{ Hz}$ is the forward field frequency $sf$. $57.50\\text{ Hz}$ uses $(1 - s)f$. $62.50\\text{ Hz}$ uses $(1 + s)f$.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Single phase motors: double revolving field",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-215",
+  "question": "The main and auxiliary windings of a capacitor motor at standstill are shown. What capacitance puts the two currents $90^\\circ$ apart at $60\\text{ Hz}$?",
+  "options": [
+   "$204\\text{ µF}$",
+   "$758\\text{ µF}$",
+   "$176\\text{ µF}$",
+   "$211\\text{ µF}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: main angle $\\arctan(3.7/4.5) = 39.4^\\circ$ lagging\nFormula: auxiliary must lead the main current: its impedance angle is $39.4^\\circ - 90^\\circ = -50.6^\\circ$\nSubstitution: $(X_C - 3.5)/9.5 = \\tan 50.6^\\circ$, $X_C = 15.05\\,\\Omega$\nAnswer: $C = 176\\,\\mu$F\n$758\\text{ µF}$ only cancels the auxiliary reactance. $204\\text{ µF}$ makes the auxiliary angle $-45^\\circ$. $211\\text{ µF}$ uses $50$ Hz.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Single phase motors: capacitor motors",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ]
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "4.5 + j3.7 Ω"
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "C"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "9.5 + j3.5 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-216",
+  "question": "The open-circuit and short-circuit characteristics of a wye-connected alternator are shown. Neglecting armature resistance, what is its synchronous reactance per phase at a field current of $2.5\\text{ A}$?",
+  "options": [
+   "$38.1\\text{ Ω}$",
+   "$22.0\\text{ Ω}$",
+   "$7.33\\text{ Ω}$",
+   "$12.7\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: at $2.5$ A: $V_{oc} = 3300$ V line, $I_{sc} = 150$ A\nFormula: $X_s = \\dfrac{V_{oc}/\\sqrt3}{I_{sc}}$\nSubstitution: $1905/150$\nAnswer: $12.7\\,\\Omega$\n$22.0\\text{ Ω}$ uses the line voltage. $7.33\\text{ Ω}$ divides by $\\sqrt3$ twice. $38.1\\text{ Ω}$ multiplies by $\\sqrt3$ instead.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: synchronous impedance",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Field current (A)",
+   "yLabel": "Line voltage (hundreds of V), current (A)",
+   "series": [
+    {
+     "label": "open circuit (hundreds of V)",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       15
+      ],
+      [
+       2,
+       28
+      ],
+      [
+       2.5,
+       33
+      ],
+      [
+       3,
+       37
+      ],
+      [
+       4,
+       42
+      ]
+     ]
+    },
+    {
+     "label": "short circuit (A)",
+     "dashed": true,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       240
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": 2.5,
+     "y": 33,
+     "label": "3300 V"
+    },
+    {
+     "x": 2.5,
+     "y": 150,
+     "label": "150 A"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-217",
+  "question": "An alternator has a short-circuit ratio of $0.80$. What is its saturated synchronous reactance in per unit?",
+  "options": [
+   "$0.800\\text{ pu}$",
+   "$0.200\\text{ pu}$",
+   "$1.80\\text{ pu}$",
+   "$1.25\\text{ pu}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: SCR $= 0.80$\nFormula: $X_s\\,(\\text{pu}) = 1/\\text{SCR}$\nSubstitution: $1/0.8$\nAnswer: $1.25$ pu\n$0.800\\text{ pu}$ takes the reactance equal to the ratio. $0.200\\text{ pu}$ uses $1 - $SCR. $1.80\\text{ pu}$ uses $1 + $SCR.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: short circuit ratio",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-218",
+  "question": "An induction machine on a live grid is driven above synchronous speed. What happens to power flow?",
+  "options": [
+   "It draws active power but now exports reactive power",
+   "It exports both active and reactive power to the grid",
+   "It exports active power but still draws reactive power",
+   "It draws both active and reactive power from the grid"
+  ],
+  "answer": 2,
+  "explanation": "Negative slip reverses the active power, making it a generator, but it has no field winding and must still take magnetizing vars from the line.\nIt cannot supply vars without capacitors. Active power flows out, not in, above synchronous speed.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: induction generator",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-219",
+  "question": "A $6$-pole, $60\\text{ Hz}$ motor running at $1\\,140\\text{ rpm}$ is braked by swapping two supply leads. What is its slip at the instant after reversal?",
+  "options": [
+   "$1.05$",
+   "$1.95$",
+   "$0.0500$",
+   "$2.00$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N_s = 1200$ rpm, now opposite to rotation\nFormula: $s = (N_s - N)/N_s$ with $N = -1140$\nSubstitution: $(1200 + 1140)/1200$\nAnswer: $s = 1.95$\n$0.0500$ is the slip before reversal. $1.05$ adds it to one instead of subtracting it from two. $2.00$ takes the motor as running at full synchronous speed.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: braking",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-220",
+  "question": "A squirrel-cage motor settles and runs stably at about one seventh of synchronous speed while starting. What is this and its cause?",
+  "options": [
+   "Crawling, due to the seventh space harmonic of the mmf",
+   "Cogging, due to equal stator and rotor slot numbers",
+   "Single phasing, due to one open line to the stator",
+   "Hunting, due to rotor oscillation about its load angle"
+  ],
+  "answer": 0,
+  "explanation": "The seventh space harmonic makes a forward field at $N_s/7$ whose torque dip can hold the motor near that speed: crawling.\nCogging is failure to start at all from slot locking. Single phasing does not fix the speed at one seventh. Hunting belongs to synchronous machines.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: harmonic effects",
+  "category": "theory",
+  "math": true
  }
 ]

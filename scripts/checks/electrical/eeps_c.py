@@ -219,3 +219,69 @@ def eeps_200():
     i = polar(1.0, degrees(acos(0.8)))
     e = 1.0 + i * 1j * 0.8
     return (abs(e) - 1.0) * 100
+
+
+def eeps_202():
+    e, v = polar(4000, 20), 6600 / sqrt(3)
+    i = (e - v) / 5j
+    return 3 * (v * i.conjugate()).real / 1e6
+
+
+def eeps_203():
+    pmax = 1.6 * 0.8
+    return degrees(_root(lambda d: pmax * sin(d) - 0.8, 0.0, pi / 2))
+
+
+def eeps_204():
+    f = _root(lambda f: (61 - f) * 1.0 + (60.5 - f) * 1.0 - 2.5, 55.0, 65.0)
+    return (61 - f) * 1.0
+
+
+def eeps_205():
+    return 2 * pi / (2 * pi * 60.2 - 2 * pi * 60)
+
+
+def eeps_207():
+    q_plant = 500 * sqrt(1 - 0.7 ** 2) / 0.7
+    pf = lambda qc: 600 / abs(complex(600, q_plant - qc))
+    return _root(lambda qc: pf(qc) - 0.95, 0.0, q_plant)
+
+
+def eeps_210():
+    v, e, xd, xq, d = 1.0, 1.4, 1.0, 0.6, radians(30)
+    iq = v * sin(d) / xq
+    idr = (e - v * cos(d)) / xd
+    return v * sin(d) * idr + v * cos(d) * iq
+
+
+def eeps_214():
+    ns = 1800
+    s = (ns - 1725) / ns
+    return (2 - s) * 60
+
+
+def eeps_215():
+    main_angle = atan2(3.7, 4.5)
+    w = 2 * pi * 60
+
+    def gap(c):
+        aux = complex(9.5, 3.5 - 1 / (w * c))
+        return (main_angle - cmath.phase(aux)) - pi / 2
+    return _root(gap, 20e-6, 5000e-6) * 1e6
+
+
+def eeps_216():
+    voc = 3300.0
+    isc = 150.0
+    return voc / sqrt(3) / isc
+
+
+def eeps_217():
+    field_for_rated_voltage, field_for_rated_current = 0.8, 1.0
+    scr = field_for_rated_voltage / field_for_rated_current
+    return 1 / scr
+
+
+def eeps_219():
+    ns = 120 * 60 / 6
+    return (-ns - 1140) / -ns
