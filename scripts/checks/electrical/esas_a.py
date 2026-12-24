@@ -53,3 +53,83 @@ def esas_013():
 def esas_014():
     rated = 1.44*1000/0.80
     return rated/35 - rated/180
+
+
+def esas_017():
+    return 900*9.81/1000 + 900*1.5/1000
+
+
+def esas_018():
+    net_force = (1600-1200)*9.81
+    return net_force*1.6/0.75/1000
+
+
+def esas_019():
+    c, s = cos(pi/6), sin(pi/6)
+    return 0.40*120*9.81/(c + 0.40*s)
+
+
+def esas_020():
+    a = 9.81*(sin(radians(25)) - 0.20*cos(radians(25)))
+    return sqrt(2*a*4.0)
+
+
+def esas_021():
+    t = sqrt(2*18/9.81) - 1.0
+    return (18 - 9.81*t*t/2)/t
+
+
+def esas_022():
+    vy = 24*sin(radians(50))
+    return 20 - vy**2/(2*9.81)
+
+
+def esas_023():
+    heading = asin(1.5/3.9)
+    return 90/(3.9*cos(heading))
+
+
+def esas_024():
+    v = 2.0*6.0/(2.0+0.50)
+    before = 0.5*2.0*36
+    after = 0.5*2.5*v*v
+    return 100*(before-after)/before
+
+
+def esas_025():
+    m1, m2, u, e = 3.0, 1.0, 4.0, 0.60
+    v1 = (m1*u - m2*e*u)/(m1+m2)
+    return v1 + e*u
+
+
+def esas_026():
+    w = 2*pi*1500/60
+    v = w*0.180
+    return 0.25*v*v/0.180/1000
+
+
+def esas_027():
+    v = 54000/3600
+    return degrees(atan2(v*v/75, 9.81))
+
+
+def esas_028():
+    alpha = (1200*pi/30)/8.0
+    return 2.4*alpha
+
+
+def esas_029():
+    I = 200*0.40**2/2
+    w1, w2 = 2*pi*100, 2*pi*50
+    return (I*w1*w1/2 - I*w2*w2/2)/1000
+
+
+def esas_030():
+    belt_speed = pi*0.150*1750
+    return belt_speed/(pi*0.350)
+
+
+def esas_031():
+    T = 1/5.0
+    k_all = 4*pi*pi*12/T**2
+    return k_all/4/1000
