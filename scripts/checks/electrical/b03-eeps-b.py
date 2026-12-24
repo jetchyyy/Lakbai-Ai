@@ -46,12 +46,7 @@ def eeps_b03_055():
 
 
 def eeps_b03_056():
-    lo,hi=0.0,pi/2
-    for _ in range(100):
-        m=(lo+hi)/2
-        if 2.0*0.8*sin(m)<1.0: lo=m
-        else: hi=m
-    return degrees(lo)
+    return max(120*25/pm for pm in range(2,100,2) if (120*60/(120*25/pm))%2==0)
 
 
 def eeps_b03_057():
@@ -63,14 +58,13 @@ def eeps_b03_057():
 
 
 def eeps_b03_058():
-    n=100000; T=2*pi/1000; s=0
-    for k in range(n):
-        t=k*T/n; x=0
-        for V,w in ((20,1000),(12,3000)):
-            Z=6+1j*w*0.008
-            x+=V*sqrt(2)*sin(w*t-cmath.phase(Z))/abs(Z)
-        s+=x*x
-    return sqrt(s/n)
+    y=1/(12+16j); w=2*pi*60
+    lo,hi=50e-6,1e-3
+    for _ in range(100):
+        m=(lo+hi)/2
+        if abs(y+1j*w*m)<abs(y): lo=m
+        else: hi=m
+    return lo*1e6
 
 
 def eeps_b03_059():
@@ -101,8 +95,7 @@ def eeps_b03_062():
 
 
 def eeps_b03_063():
-    x_source=1/(1000/100+1500/100)
-    return 100/(x_source+0.10)
+    return float(ceil(145*25/292))
 
 
 def eeps_b03_064():
@@ -124,7 +117,9 @@ def eeps_b03_067():
 
 
 def eeps_b03_068():
-    return float(ceil(2000/(1+2000*0.05**2)))
+    xs=10000-9800
+    se=sqrt(500**2/25)
+    return xs/se
 
 
 def eeps_b03_069():
@@ -144,8 +139,8 @@ def eeps_b03_071():
 
 
 def eeps_b03_072():
-    y=1/(8+6j)+1/(-25j)
-    return -y.imag
+    th=acos(0.6)
+    return max(sqrt(2)*230*sin(t/1000)*sqrt(2)*10*sin(t/1000-th) for t in range(6300))/1000
 
 
 def eeps_b03_073():
@@ -163,9 +158,7 @@ def eeps_b03_074():
 
 
 def eeps_b03_075():
-    energy_from_battery=3000*2/0.90
-    usable=energy_from_battery/0.80
-    return usable/48
+    return max((k/1000 for k in range(1,5000)),key=lambda h: h/(h*h+2.25)**1.5)
 
 
 def eeps_b03_076():
@@ -199,10 +192,9 @@ def eeps_b03_080():
 
 
 def eeps_b03_081():
-    # apply 1 V at bus 1 with bus 2 shorted: ideal a:1 then the admittance
-    v2side=1/1.05
-    i_series=v2side*(-10j)
-    return i_series/1.05
+    y=-10j; a=1.05
+    y11=y/a**2; y12=-y/a
+    return y11+y12
 
 
 def eeps_b03_083():
@@ -210,13 +202,14 @@ def eeps_b03_083():
 
 
 def eeps_b03_084():
-    i=lambda pf: 10e6/(sqrt(3)*33e3*pf)
-    return 3*4*(i(0.70)**2-i(0.95)**2)/1000
+    x=100/300
+    b=6/100
+    return round(100*x*b/1, 6)
 
 
 def eeps_b03_085():
-    z0=sqrt(1.2e-3/9.6e-9)
-    return (2*z0-z0)/(2*z0+z0)
+    types=['slack']+['pv']*5+['pq']*24
+    return float(sum(t!='slack' for t in types)+sum(t=='pq' for t in types))
 
 
 def eeps_b03_086():
