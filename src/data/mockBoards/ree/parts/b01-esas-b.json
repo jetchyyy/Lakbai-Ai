@@ -131,18 +131,18 @@
   },
   {
     "id": "esas-b01-056",
-    "question": "A $1\\,200\\text{ kg}$ service car coasting at $15\\text{ m/s}$ strikes a stationary $800\\text{ kg}$ trailer. The collision is perfectly elastic and head on, and both roll on a level road. What is the speed of the trailer just after the impact?",
+    "question": "A winch drum of $150\\text{ mm}$ radius lifts a $500\\text{ kg}$ load at constant speed. It is driven through a $30\\!:\\!1$ speed reduction gearbox that is $80\\%$ efficient. With $g = 9.81\\text{ m/s}^2$, what torque must the motor supply?",
     "options": [
-      "$18.0\\text{ m/s}$",
-      "$15.0\\text{ m/s}$",
-      "$9.00\\text{ m/s}$",
-      "$22.5\\text{ m/s}$"
+      "$30.7\\text{ N}\\cdot\\text{m}$",
+      "$19.6\\text{ N}\\cdot\\text{m}$",
+      "$24.5\\text{ N}\\cdot\\text{m}$",
+      "$920\\text{ N}\\cdot\\text{m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $m_1 = 1200$, $m_2 = 800\\text{ kg}$; $u_1 = 15$, $u_2 = 0$\nFormula: $v_2 = \\dfrac{2m_1}{m_1 + m_2}u_1$\nSubstitution: $v_2 = (2400/2000)(15)$\nAnswer: $18.0\\text{ m/s}$\n$9.00\\text{ m/s}$ is the common speed if the two locked together. $15.0\\text{ m/s}$ assumes the whole speed is handed over, which needs equal masses. $22.5\\text{ m/s}$ solves momentum with the car stopping dead, $1200(15)/800$, and ignores energy conservation.",
+    "explanation": "Given: $r = 0.150\\text{ m}$; $m = 500$; ratio 30; $\\eta = 0.80$\nFormula: $T_{motor} = mgr/(G\\eta)$\nSubstitution: $T_{drum} = 500(9.81)(0.150) = 735.75$; divided by $30(0.80)$\nAnswer: $30.7\\text{ N}\\cdot\\text{m}$\n$24.5\\text{ N}\\cdot\\text{m}$ leaves out the gearbox efficiency. $19.6\\text{ N}\\cdot\\text{m}$ multiplies by the efficiency instead of dividing. $920\\text{ N}\\cdot\\text{m}$ divides the drum torque by the efficiency but forgets the gear ratio.",
     "difficulty": "hard",
     "topic": "Physics for engineers",
-    "reference": "Elastic collisions",
+    "reference": "Torque through a gear reduction",
     "category": "problem",
     "math": true
   },
@@ -199,18 +199,18 @@
   },
   {
     "id": "esas-b01-060",
-    "question": "A solar pump costs ₱350,000 and saves ₱95,000 in fuel at the end of each year for 6 years, with a salvage value of ₱40,000 at the end of year 6. At $14\\%$ interest, what is the equivalent uniform annual worth of the investment?",
+    "question": "A shop borrows ₱100,000 at $12\\%$ simple interest for one year and pays ₱40,000 at the end of month 4. Using the Merchant's rule, where each payment earns interest at the same rate until the final date, how much is due at the end of the year?",
     "options": [
-      "₱9\\,681",
-      "₱43\\,333",
-      "₱15\\,281",
-      "₱4\\,995"
+      "₱68,800",
+      "₱72,000",
+      "₱67,200",
+      "₱60,000"
     ],
     "answer": 0,
-    "explanation": "Given: $P = 350\\,000$; $A = 95\\,000$; $S = 40\\,000$; $n = 6$; $i = 14\\%$\nFormula: $\\text{AW} = A - P(A/P) + S(A/F)$\nSubstitution: $95\\,000 - 350\\,000(0.257157) + 40\\,000(0.117157)$\nAnswer: ₱9\\,681\n₱43\\,333 spreads cost less salvage evenly over 6 years with no interest. ₱15\\,281 credits the salvage with $(A/P)$ instead of $(A/F)$. ₱4\\,995 leaves out the salvage value.",
+    "explanation": "Given: loan 100,000 at 12% simple for 12 months; payment 40,000 at month 4\nFormula: balance $= P(1 + rt) - A(1 + r t_A)$, with $t_A$ the time left\nSubstitution: $112\\,000 - 40\\,000(1 + 0.12 \\times 8/12)$\nAnswer: ₱68,800\n₱72,000 deducts the payment without any interest on it. ₱67,200 gives the payment interest for the full year. ₱60,000 ignores interest altogether.",
     "difficulty": "medium",
     "topic": "Engineering economics",
-    "reference": "Annual worth analysis",
+    "reference": "Simple interest with partial payments",
     "category": "problem",
     "math": true
   },
@@ -265,18 +265,18 @@
   },
   {
     "id": "esas-b01-064",
-    "question": "A utility plans a fund to overhaul a turbine ten years from now at a cost that is ₱5,000,000 in today's prices. Overhaul costs rise $5\\%$ a year and the fund earns $9\\%$ a year. What equal end-of-year deposit for 10 years will pay for it?",
+    "question": "A company must pay ₱400,000 at the end of year 3 and ₱900,000 at the end of year 7. It will meet both from equal deposits at the end of each of the next 7 years in a fund paying $9\\%$. What must each deposit be?",
     "options": [
-      "₱536\\,070",
-      "₱814\\,447",
-      "₱779\\,100",
-      "₱329\\,100"
+      "₱159,192",
+      "₱219,843",
+      "₱141,298",
+      "₱185,714"
     ],
     "answer": 0,
-    "explanation": "Given: $P = 5\\,000\\,000$; inflation 5%; $i = 9\\%$; $n = 10$\nFormula: $F = P(1.05)^{10}$; $A = F\\dfrac{i}{(1+i)^n - 1}$\nSubstitution: $F = 8\\,144\\,473$; $A = 8\\,144\\,473 \\times 0.065820$\nAnswer: ₱536\\,070\n₱329\\,100 sinks the fund to today's ₱5,000,000 without inflation. ₱779\\,100 recovers ₱5,000,000 as a capital-recovery payment at 9%, $5\\,000\\,000(A/P)$. ₱814\\,447 is one tenth of the inflated cost with no interest.",
+    "explanation": "Given: 400,000 at year 3; 900,000 at year 7; $i = 9\\%$\nFormula: $A = [F_1(1+i)^{-3} + F_2(1+i)^{-7}](A/P, i, 7)$\nSubstitution: present worth $308\\,873 + 492\\,331 = 801\\,204$; $(A/P) = 0.198691$\nAnswer: ₱159,192\n₱185,714 divides the two sums by seven with no interest. ₱141,298 compounds no interest on the earlier sum, treating both as due at year 7 in the sinking-fund formula. ₱219,843 adds two separate sinking-fund deposits, one of which runs for only 3 years, so the equal 7-year deposit is not met.",
     "difficulty": "hard",
     "topic": "Engineering economics",
-    "reference": "Sinking fund with inflation",
+    "reference": "Equivalence of unequal future payments",
     "category": "problem",
     "math": true
   },
@@ -318,13 +318,13 @@
     "id": "esas-b01-067",
     "question": "A machine costs ₱800,000, has a salvage value of ₱50,000 after 10 years, and is depreciated by the sinking-fund method at $8\\%$. What is its book value at the end of year 4?",
     "options": [
-      "₱500\\,000",
-      "₱566\\,709",
-      "₱592\\,912",
-      "₱336\\,364"
+      "₱500,000",
+      "₱566,709",
+      "₱592,912",
+      "₱336,364"
     ],
     "answer": 1,
-    "explanation": "Given: $C = 800\\,000$; $S = 50\\,000$; $n = 10$; $i = 8\\%$\nFormula: $d = (C - S)\\dfrac{i}{(1+i)^n-1}$; accumulated depreciation $= d\\dfrac{(1+i)^m - 1}{i}$\nSubstitution: $d = 750\\,000(0.069029) = 51\\,772$; after 4 years $233\\,291$\nAnswer: ₱566\\,709\n₱500\\,000 is the straight-line book value. ₱336\\,364 applies the sum-of-the-years-digits schedule, removing $34/55$ of the depreciable amount. ₱592\\,912 subtracts four annual deposits without their interest from the first cost.",
+    "explanation": "Given: $C = 800\\,000$; $S = 50\\,000$; $n = 10$; $i = 8\\%$\nFormula: $d = (C - S)\\dfrac{i}{(1+i)^n-1}$; accumulated depreciation $= d\\dfrac{(1+i)^m - 1}{i}$\nSubstitution: $d = 750\\,000(0.069029) = 51\\,772$; after 4 years $233\\,291$\nAnswer: ₱566,709\n₱500,000 is the straight-line book value. ₱336,364 applies the sum-of-the-years-digits schedule, removing $34/55$ of the depreciable amount. ₱592,912 subtracts four annual deposits without their interest from the first cost.",
     "difficulty": "hard",
     "topic": "Engineering economics",
     "reference": "Sinking-fund depreciation",
@@ -369,13 +369,13 @@
     "id": "esas-b01-070",
     "question": "A bank quotes $10\\%$ compounded continuously. A borrower takes ₱200,000 for 3 years at that rate and repays it in one sum. How much is repaid?",
     "options": [
-      "₱266\\,200",
-      "₱269\\,972",
-      "₱285\\,714",
-      "₱260\\,000"
+      "₱266,200",
+      "₱269,972",
+      "₱285,714",
+      "₱260,000"
     ],
     "answer": 1,
-    "explanation": "Given: $P = 200\\,000$; $r = 0.10$; $n = 3$\nFormula: $F = Pe^{rn}$\nSubstitution: $F = 200\\,000 e^{0.30}$\nAnswer: ₱269\\,972\n₱266\\,200 compounds annually, $1.1^3$. ₱260\\,000 uses simple interest. ₱285\\,714 treats 30% as a discount on the repayment, $200\\,000/(1 - 0.30)$.",
+    "explanation": "Given: $P = 200\\,000$; $r = 0.10$; $n = 3$\nFormula: $F = Pe^{rn}$\nSubstitution: $F = 200\\,000 e^{0.30}$\nAnswer: ₱269,972\n₱266,200 compounds annually, $1.1^3$. ₱260,000 uses simple interest. ₱285,714 treats 30% as a discount on the repayment, $200\\,000/(1 - 0.30)$.",
     "difficulty": "medium",
     "topic": "Engineering economics",
     "reference": "Continuous compounding",
@@ -500,18 +500,18 @@
   },
   {
     "id": "esas-b01-078",
-    "question": "A firm's president, who is not an engineer, asks to register the company itself as a professional electrical engineer so that it can seal plans in its own name. What does RA 7920 provide?",
+    "question": "Several groups of electrical engineers want the law to recognise each of them as a separate accredited national professional organization. What does RA 7920 provide?",
     "options": [
-      "A firm may be registered for supervision work, though it may not seal any plans",
-      "A corporation may be registered once it employs at least one full-time licensed engineer",
-      "A corporation may be registered if most of its directors are licensed engineers",
-      "No firm or corporation may be registered as a licensed electrical practitioner"
+      "Professional organizations are left entirely outside the Act",
+      "Any group of at least fifty engineers may be accredited as one",
+      "Each region may register its own independent national association",
+      "There is to be one integrated national association of the profession"
     ],
     "answer": 3,
-    "explanation": "Sec. 35 of RA 7920 says no firm or corporation may be registered; practice is personal to the licensee, though professional electrical engineers may form a partnership among themselves. Neither the make-up of the board of directors nor employing an engineer changes this, and there is no firm registration for supervision only.",
+    "explanation": "Sec. 25 of RA 7920 provides for one integrated association of electrical engineering practitioners, so separate competing national organizations are not contemplated. The Act sets no regional or fifty-member rule, and it does deal with the organization.",
     "difficulty": "medium",
     "topic": "EE laws, ethics, safety and standards",
-    "reference": "RA 7920, Sec. 35",
+    "reference": "RA 7920, Sec. 25",
     "category": "theory"
   },
   {
@@ -599,19 +599,20 @@
   },
   {
     "id": "esas-b01-084",
-    "question": "A supervisor sends a helper up a pole where the helper finds a bare energized conductor within reach and no insulating equipment on site. The helper believes injury is imminent. Under RA 11058, what may the helper do?",
+    "question": "A farmer wants to plant a row of trees beneath a transmission line and says they will be harmless because they are still seedlings. The species can grow to $8\\text{ m}$. Under RA 11361, what is the position?",
     "options": [
-      "Refuse to work until the danger is corrected, without being penalized for refusing",
-      "Continue the work and later claim hazard pay for the time spent near the line",
-      "Refuse to work, but forfeit the day's wage and be open to dismissal for it",
-      "Refuse to work only after writing to DOLE and waiting for its written reply"
+      "Unlawful, since plants that can grow above 3 m are barred from the corridor",
+      "Lawful if the farmer signs a promise to trim them once every year",
+      "Unlawful only if the trees are planted directly under the outer phase",
+      "Lawful until the trees actually reach the height of the lowest conductor"
     ],
     "answer": 0,
-    "explanation": "Sec. 6 of RA 11058 gives a worker the right to refuse unsafe work in a situation of imminent danger without reprisal. No written reply from DOLE is needed first, hazard pay does not replace protection, and the law protects the worker from being penalized.",
+    "explanation": "RA 11361 defines tall growing plants as those that grow, or can grow, more than 3 metres high, and makes it unlawful to plant them inside a power line corridor. Waiting until they approach the conductors, a promise to trim, or their position within the corridor does not change that.",
     "difficulty": "medium",
     "topic": "EE laws, ethics, safety and standards",
-    "reference": "RA 11058, Sec. 6",
-    "category": "theory"
+    "reference": "PEC-229 and PEC-230 (RA 11361)",
+    "category": "theory",
+    "math": true
   },
   {
     "id": "esas-b01-085",
@@ -690,7 +691,7 @@
       "$32.6\\text{ mm}$"
     ],
     "answer": 2,
-    "explanation": "Given: $T = 5000\\text{ N}\\cdot\\text{m}$; $n = 6$; $r = 0.100\\text{ m}$; $\\tau = 60\\text{ MPa}$\nFormula: force per bolt $F = T/(nr)$; $F = \\tau\\pi d^2/4$\nSubstitution: $F = 5000/(6 \\times 0.100) = 8333\\text{ N}$; $d = \\sqrt{4(8333)/(\\pi(60))}$\nAnswer: $13.3\\text{ mm}$\n$9.40\\text{ mm}$ uses the bolt circle diameter as the radius, halving the force. $32.6\\text{ mm}$ puts the whole torque on one bolt. $18.8\\text{ mm}$ omits the 4 in the circle area and solves $F = \\tau\\pi d^2/2$ instead.",
+    "explanation": "Given: $T = 5000\\text{ N}\\cdot\\text{m}$; $n = 6$; $r = 0.100\\text{ m}$; $\\tau = 60\\text{ MPa}$\nFormula: force per bolt $F = T/(nr)$; $F = \\tau\\pi d^2/4$\nSubstitution: $F = 5000/(6 \\times 0.100) = 8333\\text{ N}$; $d = \\sqrt{4(8333)/(\\pi(60))}$\nAnswer: $13.3\\text{ mm}$\n$9.40\\text{ mm}$ uses the bolt circle diameter as the radius, halving the force. $32.6\\text{ mm}$ puts the whole torque on one bolt. $18.8\\text{ mm}$ takes the bolt area as $\\pi d^2/8$, half of $\\pi d^2/4$.",
     "difficulty": "hard",
     "topic": "Mechanics of deformable bodies",
     "reference": "Shear in bolted couplings",
@@ -699,42 +700,42 @@
   },
   {
     "id": "esas-b01-090",
-    "question": "The speed of a lift car over one trip is shown in the graph. What is the average speed of the car for the whole $12\\text{ s}$?",
+    "question": "A carriage starts from rest, and its acceleration varies with time as the graph shows. What is its speed at $t = 8\\text{ s}$?",
     "options": [
       "$2.00\\text{ m/s}$",
-      "$1.50\\text{ m/s}$",
-      "$3.00\\text{ m/s}$",
-      "$2.13\\text{ m/s}$"
+      "$10.0\\text{ m/s}$",
+      "$8.00\\text{ m/s}$",
+      "$6.00\\text{ m/s}$"
     ],
     "answer": 3,
-    "explanation": "Given: speed rises from 0 to 3.0 m/s in 3 s, holds until 8 s, then falls to 0 at 12 s\nFormula: distance $=$ area under the graph; average speed $=$ distance$/$time\nSubstitution: $d = 4.5 + 15 + 6 = 25.5\\text{ m}$; $25.5/12$\nAnswer: $2.13\\text{ m/s}$\n$1.50\\text{ m/s}$ averages the zero and top speeds. $3.00\\text{ m/s}$ counts the two sloping parts as full rectangles, without the one half. $2.00\\text{ m/s}$ takes a simple mean of the three stages' average speeds, ignoring how long each lasts.",
+    "explanation": "Given: $a = 2.0\\text{ m/s}^2$ from 0 to 4 s; $-0.50\\text{ m/s}^2$ from 4 to 8 s; starts from rest\nFormula: change in speed $=$ signed area under the $a$-$t$ graph\nSubstitution: $v = 2.0(4) - 0.50(4)$\nAnswer: $6.00\\text{ m/s}$\n$10.0\\text{ m/s}$ adds the two areas without regard to sign. $8.00\\text{ m/s}$ counts only the first interval. $2.00\\text{ m/s}$ is only the size of the second area.",
     "difficulty": "medium",
     "topic": "Physics for engineers",
-    "reference": "Kinematics graphs",
+    "reference": "Acceleration-time graphs",
     "category": "problem",
     "math": true,
     "figure": {
       "type": "plot",
       "xLabel": "Time (s)",
-      "yLabel": "Speed (m/s)",
+      "yLabel": "Acceleration (m/s²)",
       "series": [
         {
           "points": [
             [
               0,
-              0
+              2
             ],
             [
-              3,
-              3
+              4,
+              2
+            ],
+            [
+              4,
+              -0.5
             ],
             [
               8,
-              3
-            ],
-            [
-              12,
-              0
+              -0.5
             ]
           ]
         }
@@ -760,20 +761,19 @@
   },
   {
     "id": "esas-b01-092",
-    "question": "A master electrician is asked to lead the wiring of a $750\\text{ kVA}$ commercial building. The owner says no engineer is needed because master electricians install commercial buildings. Which statement follows RA 7920?",
+    "question": "In a solvent bottling room, ignitible vapour concentrations can be present during normal filling operations. Under the Philippine Electrical Code classification, what is this location?",
     "options": [
-      "The master electrician may lead it, provided the service voltage does not exceed 250 V",
-      "Above 500 kVA the work may only be done by a professional electrical engineer personally",
-      "Above 500 kVA the work must be done under a professional or registered electrical engineer",
-      "The master electrician may lead it, since 750 kVA is under the 1,000 kVA statutory limit"
+      "Class III, Division 1",
+      "Class II, Division 1",
+      "Class I, Division 1",
+      "Class I, Division 2"
     ],
     "answer": 2,
-    "explanation": "Sec. 31(c) says work of a registered master electrician above 500 kVA or 600 V must be under a professional or registered electrical engineer. There is no 1,000 kVA limit, a REE also qualifies to take charge, and keeping the voltage low does not remove the kVA limit.",
+    "explanation": "Class I covers flammable gases and vapours, and Division 1 applies where ignitible concentrations can exist in normal operation. Division 2 is for vapour normally confined that escapes only by accident, Class II is combustible dust, and Class III is ignitible fibres or flyings.",
     "difficulty": "medium",
     "topic": "EE laws, ethics, safety and standards",
-    "reference": "RA 7920, Sec. 31(c)",
-    "category": "theory",
-    "math": true
+    "reference": "PEC-130 and PEC-133 (PEC Part 1: 2017)",
+    "category": "theory"
   },
   {
     "id": "esas-b01-093",
@@ -809,18 +809,18 @@
   },
   {
     "id": "esas-b01-095",
-    "question": "A power quality filter costs ₱900,000 and saves ₱260,000 at the end of each year. It has no salvage value. At an interest rate of $12\\%$, how many full years of service are needed for the present worth of the savings to repay the cost?",
+    "question": "A thermal camera costs ₱500,000 and saves ₱110,000 at the end of each year for 5 years. At $10\\%$ interest, what salvage value at the end of year 5 is needed for the purchase just to break even?",
     "options": [
-      "3 years",
-      "5 years",
-      "6 years",
-      "4 years"
+      "₱0",
+      "₱133,694",
+      "₱243,694",
+      "₱83,013"
     ],
     "answer": 1,
-    "explanation": "Given: cost 900\\,000; saving 260\\,000; $i = 12\\%$\nFormula: find the smallest $n$ with $260\\,000\\dfrac{1-(1.12)^{-n}}{0.12} \\ge 900\\,000$\nSubstitution: $n = 4$ gives 789\\,712; $n = 5$ gives 937\\,242\nAnswer: 5 years\n4 years is the simple payback of 3.46 years rounded up. 3 years rounds the simple payback down. 6 years takes one year more than needed, the first year in which the surplus passes ₱150,000.",
+    "explanation": "Given: cost 500,000; $A = 110\\,000$; $n = 5$; $i = 10\\%$\nFormula: $S(1+i)^{-5} = P - A(P/A)$\nSubstitution: $(P/A) = 3.7908$; shortfall $500\\,000 - 416\\,987 = 83\\,013$; $S = 83\\,013(1.1)^5$\nAnswer: ₱133,694\n₱83,013 leaves the shortfall as a present value without moving it to year 5. ₱0 compares the undiscounted savings of ₱550,000 with the cost and finds no salvage needed. ₱243,694 discounts the savings for only four years before compounding the shortfall.",
     "difficulty": "hard",
     "topic": "Engineering economics",
-    "reference": "Discounted payback",
+    "reference": "Break-even salvage value",
     "category": "problem",
     "math": true
   },
@@ -829,12 +829,12 @@
     "question": "A product sells for ₱2,500 per unit with a variable cost of ₱1,600. Fixed costs are ₱540,000 a year. How many units must be sold in a year to earn a profit of ₱360,000?",
     "options": [
       "360 units",
-      "1\\,000 units",
+      "1,000 units",
       "600 units",
       "400 units"
     ],
     "answer": 1,
-    "explanation": "Given: price 2\\,500; variable cost 1\\,600; fixed 540\\,000; target profit 360\\,000\nFormula: $Q = (F + \\text{profit})/(p - v)$\nSubstitution: $Q = 900\\,000/900$\nAnswer: 1\\,000 units\n600 units is the break-even quantity with no profit. 400 units covers the profit alone and leaves out the fixed costs. 360 units divides the fixed cost plus profit by the selling price instead of the unit contribution.",
+    "explanation": "Given: price 2,500; variable cost 1,600; fixed 540,000; target profit 360,000\nFormula: $Q = (F + \\text{profit})/(p - v)$\nSubstitution: $Q = 900\\,000/900$\nAnswer: 1,000 units\n600 units is the break-even quantity with no profit. 400 units covers the profit alone and leaves out the fixed costs. 360 units divides the fixed cost plus profit by the selling price instead of the unit contribution.",
     "difficulty": "medium",
     "topic": "Technopreneurship and project management",
     "reference": "Break-even with target profit",
