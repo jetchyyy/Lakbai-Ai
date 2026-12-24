@@ -2,6 +2,8 @@ import type { Question, SubjectCode } from '../types';
 import { SUBJECT_CODES } from '../types';
 import { filterByQuestionType, type QuestionTypeFilter } from '../lib/questionCategory';
 import { singleAnswerOnly } from '../lib/sata';
+import { trackOfSubject } from '../lib/tracks';
+import { isEngineeringTrack } from '../shared/sync-keys';
 import { questionsOf, situationsOf } from './content';
 
 /**
@@ -14,6 +16,10 @@ export const QUESTIONS_BY_SUBJECT = Object.defineProperties(
   Object.fromEntries(SUBJECT_CODES.map((c) => [c, { enumerable: true, get: () => questionsOf([c]) }])),
 );
 
+/** Quick games ask only concept items from engineering tracks: no computations to work out, no drawings. */
+export const quickGameItems = (qs: Question[]): Question[] =>
+  qs.filter((q) => !isEngineeringTrack(trackOfSubject(subjectOf(q.id)).id) || (q.category === 'theory' && !q.figure));
+
 /**
  * Questions for a subject (or all of `scope`, the user's track subjects), question type
  * and, optionally, one syllabus topic.
@@ -21,6 +27,7 @@ export const QUESTIONS_BY_SUBJECT = Object.defineProperties(
  * Select-all-that-apply items are left out unless `withSata`: the games, daily challenge and
  * live rooms can only ask single-answer questions, so they all go through here. Quiz,
  * Practice, Mock exam and Mistakes read SATA items (they render checkboxes).
+ * Without `withSata` (the quick games), quickGameItems also applies.
  */
 export function getPool(
   subject: SubjectCode | 'ALL',
@@ -30,7 +37,7 @@ export function getPool(
   withSata = false,
 ): Question[] {
   const base = subject === 'ALL' ? scope.flatMap((s) => QUESTIONS_BY_SUBJECT[s]) : QUESTIONS_BY_SUBJECT[subject] ?? [];
-  const typed = filterByQuestionType(withSata ? base : singleAnswerOnly(base), type);
+  const typed = filterByQuestionType(withSata ? base : quickGameItems(singleAnswerOnly(base)), type);
   return topic ? typed.filter((q) => q.topic === topic) : typed;
 }
 

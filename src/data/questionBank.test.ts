@@ -1,5 +1,5 @@
 import { beforeAll, describe, it, expect } from 'vitest';
-import { loadSubjects } from './content';
+import { _setContent, loadSubjects } from './content';
 import { getPool, subjectOf, QUESTIONS_BY_SUBJECT } from './questionBank';
 import { SUBJECT_CODES } from '../types';
 
@@ -43,5 +43,28 @@ describe('questionBank', () => {
   });
   it('maps a question id to its subject', () => {
     expect(subjectOf('afar-012')).toBe('AFAR');
+  });
+});
+
+describe('quick games', () => {
+  const item = (id: string, category: 'theory' | 'problem', extra: object = {}) => ({
+    id, question: id, options: ['a', 'b', 'c', 'd'], answer: 0, explanation: '', difficulty: 'easy', topic: 't', reference: '', category, ...extra,
+  });
+  const items = (code: string) => [
+    item(`${code}-001`, 'theory'),
+    item(`${code}-002`, 'problem'),
+    item(`${code}-003`, 'theory', { figure: { type: 'plot' } }),
+  ];
+
+  it('ask only theory items without a figure for Civil, and leave other tracks alone', () => {
+    _setContent('quizzes', 'CSTR', items('cstr'));
+    _setContent('quizzes', 'FAR', items('far'));
+    expect(getPool('CSTR', 'all').map((q) => q.id)).toEqual(['cstr-001']);
+    expect(getPool('ALL', 'all', null, ['CSTR', 'FAR']).map((q) => q.id)).toEqual(['cstr-001', 'far-001', 'far-002', 'far-003']);
+  });
+
+  it('keeps every Civil item for mock papers', () => {
+    _setContent('quizzes', 'CSTR', items('cstr'));
+    expect(getPool('CSTR', 'all', null, undefined, true)).toHaveLength(3);
   });
 });
