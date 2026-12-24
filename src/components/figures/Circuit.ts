@@ -79,7 +79,8 @@ export function drawElement(s: Sheet, kind: CircuitFigure['elements'][number]['k
       }
       s.line(at(3), at(9), { w: 1.4, avoid: false });
       s.line(at(6, -3), at(6, 3), { w: 1.4, avoid: false });
-      s.line(at(-6, -3), at(-6, 3), { w: 1.4, avoid: false });
+      // the minus stays level, whichever way the source lies
+      s.line(pt(at(-6).x - 3, at(-6).y), pt(at(-6).x + 3, at(-6).y), { w: 1.4, avoid: false });
       return;
     case 'current-source':
     case 'dependent-current':
