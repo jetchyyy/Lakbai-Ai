@@ -62,8 +62,12 @@ def cmst_b03_051():  # hip and ridge length
     return (14 - 9) + 4 * hip
 
 
-def cmst_b03_053():  # ventilation time
-    return 60 / (12 * 0.5) * math.log(800 / 50)
+def cmst_b03_053():  # fewest scaffold counterweights
+    need = max(4 * 4.5, 1.5 * 13.5) * 0.45
+    n = 0
+    while n * 25 * 9.81 / 1000 * 3.0 + 0.60 * 1.2 < need:
+        n += 1
+    return n
 
 
 def cmst_b03_054():  # moving observer speed

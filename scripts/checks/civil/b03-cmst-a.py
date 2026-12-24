@@ -45,10 +45,10 @@ def cmst_b03_002():
 
 
 def cmst_b03_003():
-    y = lambda x: 30 - x * x / 400
+    y = lambda x: 60 - x * x / 400
     # steepest slope from the instrument to any ground point sets the horizon
-    slope = max((y(x / 100) - 5) / (x / 100 + 150) for x in range(-14000, 14001))
-    return 5 + slope * 300
+    slope = max((y(x / 100) - 35) / (x / 100 + 150) for x in range(-14000, 14001))
+    return 35 + slope * 300
 
 
 def cmst_b03_004():
@@ -260,14 +260,11 @@ def cmst_b03_036():
     return _bisect(lambda s: length(s) - 200, 201, 1000)
 
 
-def cmst_b03_037():
-    mass = 100.0
-    bulk = mass / 2.380
-    solid_mix = mass / 2.500
-    agg = 0.95 * mass / 2.650
-    vma = bulk - agg
-    air = bulk - solid_mix
-    return 100 * (vma - air) / vma
+def cmst_b03_037():  # largest share of stockpile A within all limits
+    sieves = [(100, 60, 70, 90), (85, 15, 44, 62), (11, 2, 4.0, 7.5)]
+    ok = [p for p in range(1001)
+          if all(lo <= b + (a - b) * p / 1000 <= hi for a, b, lo, hi in sieves)]
+    return max(ok) / 10
 
 
 def cmst_b03_038():

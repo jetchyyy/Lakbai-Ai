@@ -27,7 +27,7 @@
     ],
     "answer": 0,
     "explanation": "Under gravity load the bottom edge of a simply supported joist is in tension, and a knot interrupts the grain that carries it, so tension strength drops far more than compression strength. A knot kept in the compression edge does much less harm; it plainly affects bending, and ease of nailing is not the criterion.",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "topic": "Construction materials",
     "reference": "Timber: effect of knots on bending strength",
     "category": "theory"
@@ -84,18 +84,18 @@
   },
   {
     "id": "cmst-b03-044",
-    "question": "A cold storage room is being insulated in a warm, humid town. On which side of the insulation should the continuous vapor barrier go, and why?",
+    "question": "A three-phase, four-wire feeder supplies an office floor full of computers. Its three phase currents are equal, yet the neutral runs hot. What is the most likely reason?",
     "options": [
-      "Inner cold side, so room moisture cannot soak back into the insulation",
-      "Both sides, so any water already inside stays trapped and cannot escape",
-      "Outer warm side, so moist air cannot reach the cold layers and condense",
-      "Either side, since the insulation itself stops vapor from passing through"
+      "Small differences between the phase loads build up in the neutral over time",
+      "The low power factor of each phase stops the phase currents from cancelling",
+      "Third-order harmonic currents of the three phases add up in the neutral",
+      "Voltage drop in the long phase conductors sends extra current back by the neutral"
     ],
     "answer": 2,
-    "explanation": "Vapor moves from the warm, high-pressure side toward the cold side and condenses or freezes where it meets the dew point, so it must be stopped before entering the insulation. A barrier on the cold side or on both sides traps water, and most insulation is not vapor-tight.",
+    "explanation": "Balanced sinusoidal currents 120 degrees apart cancel in the neutral. The switching power supplies of computers draw distorted current rich in the third harmonic, and these components are in step in all three phases, so they add instead of cancelling.\nThe phase currents are already equal, so there is no load difference to carry. Equal power factors shift all three currents alike and they still cancel. Voltage drop does not create neutral current.",
     "difficulty": "hard",
     "topic": "Construction trades and specialties",
-    "reference": "Thermal insulation: vapor barrier placement",
+    "reference": "Electrical systems: harmonic currents in the neutral",
     "category": "theory"
   },
   {
@@ -233,18 +233,18 @@
   },
   {
     "id": "cmst-b03-053",
-    "question": "A $60\\text{ m}^3$ tank holds $800\\text{ ppm}$ of a contaminant with no further source. A blower supplies $12\\text{ m}^3\\text{/min}$ of fresh air, but short-circuiting makes only half of it effective. With perfect-mixing decay at the effective rate, how long until the concentration falls to $50\\text{ ppm}$?",
+    "question": "A suspended scaffold hangs from a roof beam that projects $0.45\\text{ m}$ beyond its front support and carries the hoist at its outer end. Counterweights of $25\\text{ kg}$ each sit $3.0\\text{ m}$ behind that support, and the $0.60\\text{ kN}$ beam has its centre of gravity $1.2\\text{ m}$ behind it. The hoist has a rated load of $4.5\\text{ kN}$ and a stall load of $13.5\\text{ kN}$. The resisting moment must be at least $4$ times the tipping moment at rated load, and at least $1.5$ times that at stall load. With $g = 9.81\\text{ m/s}^2$, what is the fewest number of counterweights?",
     "options": [
-      "$9.38\\text{ min}$",
-      "$12.0\\text{ min}$",
-      "$13.9\\text{ min}$",
-      "$27.7\\text{ min}$"
+      "$11$",
+      "$13$",
+      "$33$",
+      "$12$"
     ],
     "answer": 3,
-    "explanation": "Given: $V = 60\\text{ m}^3$; $Q_{eff} = 6\\text{ m}^3\\text{/min}$; $C_0 = 800$, $C = 50\\text{ ppm}$.\nFormula: $t = \\dfrac{V}{Q_{eff}} \\ln\\dfrac{C_0}{C}$\nSubstitution: $t = 10 \\ln 16$\nAnswer: $t = 27.7\\text{ min}$\n13.9 min ignores the short-circuiting, 9.38 min removes contaminant at a constant rate of 800 ppm per 10 min, and 12.0 min uses a base-10 logarithm.",
+    "explanation": "Given: reach $0.45\\text{ m}$; each weight $25(9.81) = 0.245\\text{ kN}$ at $3.0\\text{ m}$; beam $0.60\\text{ kN}$ at $1.2\\text{ m}$\nFormula: $n(0.245)(3.0) + 0.60(1.2) \\ge \\max(4P_{rated},\\ 1.5P_{stall})(0.45)$\nSubstitution: $4(4.5) = 18$ and $1.5(13.5) = 20.25$, so stall governs: $0.736n + 0.72 \\ge 9.11$ and $n \\ge 11.4$\nAnswer: $12$ counterweights.\n$11$ checks the rated load only, $13$ leaves out the weight of the beam, and $33$ applies the factor of $4$ to the stall load.",
     "difficulty": "hard",
     "topic": "Construction safety and health",
-    "reference": "Confined space ventilation: dilution time",
+    "reference": "Suspended scaffolds: counterweight stability",
     "category": "problem",
     "math": true
   },
@@ -370,11 +370,11 @@
     "options": [
       "To the anchor point provided on the boom or basket",
       "To the duct hanger rods already fixed to the slab",
-      "To the top rail of the basket with a knot in the lanyard",
+      "To the top rail of the basket, on the side nearest the work",
       "To the steel roof beam that the worker is working beside"
     ],
     "answer": 0,
-    "explanation": "The manufacturer's anchor moves with the worker and is designed for the load. Tying to the structure can drag the worker out when the basket moves, hanger rods are not anchorages, and a knot on a guardrail weakens the lanyard at a point not designed to arrest a fall.",
+    "explanation": "The manufacturer's anchor moves with the worker and is designed for the load. Tying to the structure can drag the worker out when the basket moves, hanger rods are not anchorages, and a guardrail is not designed to arrest a fall.",
     "difficulty": "medium",
     "topic": "Construction safety and health",
     "reference": "Fall protection: aerial work platforms",
@@ -458,7 +458,7 @@
     ],
     "answer": 0,
     "explanation": "Slurry microtunneling supports the face against water and soil pressure and steers to tight tolerances while jacking pipe. Open augering in running sand loses ground and settles the road, pipe bursting needs an existing pipe, and open cut breaks the no-excavation condition.",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "topic": "Construction equipment and methods",
     "reference": "Trenchless construction: microtunneling",
     "category": "theory"
@@ -583,13 +583,13 @@
     "id": "cmst-b03-074",
     "question": "A mechanic suspects a pinhole leak in a pressurized hydraulic hose on an excavator. What is the safe way to find it?",
     "options": [
-      "Relieve pressure, then check; never feel for a running leak by hand",
+      "Pass a piece of cardboard along the hose, keeping well clear of it",
       "Wrap the hose tightly in rags and watch where the oil soaks through",
       "Run a gloved hand along the hose while another person works the levers",
-      "Hold a lighter near the fittings and look for the mist to flash"
+      "Raise the engine speed and look closely along the hose for a fine mist"
     ],
     "answer": 0,
-    "explanation": "A fine jet of hydraulic oil can pierce gloves and skin and cause a severe injection injury, so the system is made safe before inspection (if a leak must be located, a piece of cardboard is used, never a hand). Handling or wrapping a live hose puts hands in the jet, and a flame can ignite the mist.",
+    "explanation": "A fine jet of hydraulic oil can pierce gloves and skin and cause a severe injection injury. Cardboard or wood shows where the jet hits while hands and face stay away.\nWrapping or running a hand along a live hose puts the hands in the jet, gloves included. Raising the engine speed and looking closely brings the face near a stronger jet.",
     "difficulty": "medium",
     "topic": "Construction safety and health",
     "reference": "Equipment maintenance safety: high-pressure fluid injection",
