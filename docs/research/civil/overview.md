@@ -2,7 +2,13 @@
 
 *Researched 2026-12-24.*
 
-> **Read first.** prc.gov.ph refused every connection (`curl: (7) Failed to connect`), and the Internet Archive was offline, so **no PRC document was read and nothing here is tagged [PRC].** Tags: **[2]** two independent secondary sources, **[W]** one secondary source. Open the PRC documents in section 8 before any of this goes on the `/civil` page.
+> **Read first.** Tags: **[PRC]** official PRC document read, **[2]** two independent secondary sources, **[W]** one secondary source. Three PRC documents were read on 2026-12-24 from Internet Archive copies (prc.gov.ph refuses our connections). The 2022 table of specifications (Annex A) has **not** been read; see section 8.
+
+PRC documents read:
+
+- **Program, March 2026** (revised, March 6, 2026): https://www.prc.gov.ph/sites/default/files/Revised%20Exam%20Program%20March%202026%20Civil%20Engg.pdf
+- **Program, September 2026**: https://www.prc.gov.ph/sites/default/files/exam%20program%20Sept%202026%20(CE).pdf
+- **Board Resolution No. 1, s. 2026**: https://www.prc.gov.ph/sites/default/files/2026-01%20Adjustments%20To%20Be%20Administered%20Starting%20With%20The%20March%202026%20Civil%20Engineers%20Licensure%20Exam.pdf
 
 Sources used below:
 
@@ -21,10 +27,14 @@ Sources used below:
 | `CMST` | Applied Mathematics, Surveying, Principles of Transportation and Highway Engineering, Construction Management and Methods | Day 2, 8:00–13:00 | 5 | 75 | 35% |
 | `CHGE` | Hydraulics and Principles of Geotechnical Engineering | Day 2, 14:00–18:00 | 4 | 50 | 30% |
 
-- Titles, days, times and hours: **[2]** OEP, ST.
-- Items 75 / 75 / 50: **[W]** OEP only, citing the 2022 table of specifications (TOS). OEP also says the hydraulics TOS sheet is headed "for 100 items" although its item column adds to 50. ST says PRC does not publish topic-level item counts.
-- Weights 35 / 35 / 30: **[2]** ST, BE, IH. OEP traces them to Board Resolution No. 68 (1998) and says current PRC documents do not restate them **[W]**.
-- The order changed from March 2026 (structural moved to day 1 and went from 5 to 6 hours), by Board Resolution No. 1, s. 2026: **[W]** OEP.
+- Titles, days, times, hours and weights 35 / 35 / 30: **[PRC]** both 2026 programs.
+- Structural is 75 items: **[PRC]** Resolution No. 1, s. 2026 ("seventy-five (75) test questions requiring computations").
+- Items for the other two papers, 75 and 50: **[W]** OEP only, citing the 2022 TOS. OEP also says the hydraulics TOS sheet is headed "for 100 items" although its item column adds to 50.
+- From March 2026 structural moved from day 2 to day 1 and went from 5 to 6 hours: **[PRC]** Resolution No. 1, s. 2026. Pages that still say 5 hours describe the old schedule.
+- Coverage printed in the programs **[PRC]**:
+  - `CSTR`: Engineering Mechanics; Strength of Materials; Theory of Structures; Reinforced Concrete Beams and Columns; Prestressed Concrete Beams; Steel Beams, Columns and Connections, Footings, Construction Materials Testing; Application of the Governing Codes of Practice.
+  - `CMST`: Calculus; Differential Equations; Engineering Data Analysis; Numerical Methods; Physics for Engineers; Economics; Construction Surveying and Layout; Materials for Construction; Highway Engineering; Construction Occupational Safety and Health; Transportation Engineering; Quantity Surveying; Construction Management Principles and Methods.
+  - `CHGE`: Fluid Properties; Hydrostatics; Fluid Flow; Buoyancy and Flotation; Relative Equilibrium of Liquids; Hydrodynamics; Water Supply; Soil Properties; Soils Classification; Fluid Flow through Soil Mass; Stresses in Soil Mass; Soil Strength and Tests; Bearing Capacity; Compaction; Consolidation and Settlement; Lateral Earth Pressures; Slope Stability.
 
 ## 2. Passing rule
 
@@ -46,11 +56,11 @@ Sources used below:
 
 ## 4. Calculators
 
-- One non-programmable calculator from the **Civil Engineering Board's own list**, under Board Resolution No. 05, s. 2024. **[2]** OEP, PP.
+- One non-programmable calculator from the **Civil Engineering Board's own list**, under Board Resolution No. 05, s. 2024. **[PRC]** both programs.
 - The Casio fx-570ES Plus was removed, with or without a transparent or smoked casing. **[2]** OEP, PP.
 - Listed models named by both OEP and PP: Casio fx-82ES Plus, fx-82EX, fx-350ES Plus, fx-350EX, fx-570MS, fx-991S, fx-991W; Canon F-718SGA, F-789SGA (transparent casing); Sharp EL-531XH, EL-W531TH-WH (transparent casing); TI-30XS, TI-36X Pro. **[2]**
 - fx-991ES, fx-991ES Plus and fx-991EX/CW are not on the list. fx-991ES Plus and EX: **[2]** OEP/PP; fx-991CW: **[W]** OEP.
-- Calculators are inspected and reset before the exam. **[W]** PP.
+- Calculators are inspected and reset before the exam. **[PRC]** both programs.
 - Do not copy lists from general "PRC calculator" pages: at least one found (totalcalchub.com) lists banned models as allowed.
 
 ## 5. 2027 dates
@@ -77,11 +87,8 @@ Sources used below:
 
 ## 8. Still to confirm from PRC
 
-1. Board Resolution No. 1, s. 2022 and Annex A: item counts, the structural competency split, the "100 items" heading.
-2. Board Resolution No. 1, s. 2026: day order and hours.
-3. The rating rule and the 35/35/30 weights.
-4. Board Resolution No. 05, s. 2024: the calculator annex.
-5. Resolution No. 2270, s. 2026: dates and filing windows.
-6. The code editions the Board expects.
-
-PRC files that search turned up (not opened): https://www.prc.gov.ph/sites/default/files/Revised%20Exam%20Program%20March%202026%20Civil%20Engg.pdf , https://www.prc.gov.ph/sites/default/files/exam%20program%20Sept%202026%20(CE).pdf , https://www.prc.gov.ph/2027-schedule-examination
+1. **Board Resolution No. 1, s. 2022, Annex A** (item counts for CMST and CHGE, the structural competency split): https://www.prc.gov.ph/sites/default/files/2022-01%20Annex%20A%20published%20TOS%20Civil%20Engineering.pdf . Refused from here and not archived. A search excerpt shows six Theory of Structures competencies (3.1-3.6) at 4% each, which agrees with 25 competencies of 3 items.
+2. The passing rule (70% average, no paper below 50%): the programs do not state it.
+3. Board Resolution No. 05, s. 2024: the calculator list itself.
+4. Resolution No. 2270, s. 2026: 2027 dates and filing windows.
+5. The code editions the Board expects; the programs say only "Governing Codes of Practice".
