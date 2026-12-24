@@ -1,0 +1,1303 @@
+[
+ {
+  "id": "chge-b02-001",
+  "question": "A $4\\text{ m} \\times 2\\text{ m}$ surface area carries a uniform $100\\text{ kPa}$. Point P on the surface lies $2\\text{ m}$ beyond one short side, on the line of one long side. At $2\\text{ m}$ below P, what is the added vertical stress? Corner influence factors at this depth: $I = 0.175$ for $2 \\times 2\\text{ m}$, $0.200$ for $4 \\times 2\\text{ m}$ and $0.203$ for $6 \\times 2\\text{ m}$.",
+  "options": [
+   "$2.8\\text{ kPa}$",
+   "$37.8\\text{ kPa}$",
+   "$20.3\\text{ kPa}$",
+   "$2.5\\text{ kPa}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $q = 100\\text{ kPa}$; loaded area from $2\\text{ m}$ to $6\\text{ m}$ from P\nFormula: $\\Delta\\sigma = q(I_{6 \\times 2} - I_{2 \\times 2})$\nSubstitution: $\\Delta\\sigma = 100(0.203 - 0.175)$\nAnswer: $\\Delta\\sigma = 2.8\\text{ kPa}$\n$20.3\\text{ kPa}$ forgets to remove the unloaded $2 \\times 2\\text{ m}$ part. $37.8\\text{ kPa}$ adds the two factors. $2.5\\text{ kPa}$ subtracts the factor of the $2 \\times 2\\text{ m}$ area from that of the $4 \\times 2\\text{ m}$ area.",
+  "difficulty": "hard",
+  "topic": "Stresses in soil and lateral earth pressure",
+  "reference": "Superposition of rectangular loaded areas",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-002",
+  "question": "Two reservoirs are joined by a single long pipe. To raise the flow, a second pipe of the same diameter and friction factor is laid beside the downstream half of the line and connected at mid-length and at the lower reservoir, as shown. With constant friction factor and minor losses neglected, by how much does the discharge increase?",
+  "options": [
+   "$60.0\\%$",
+   "$26.5\\%$",
+   "$41.4\\%$",
+   "$33.3\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: Same head $H$ before and after; upper half carries $Q'$, each lower pipe carries $Q'/2$\nFormula: $h_f = KQ^2$ with $K$ proportional to length\nSubstitution: $K Q^2 = \\frac{K}{2}Q'^2 + \\frac{K}{2}\\left(\\frac{Q'}{2}\\right)^2 = \\frac{5}{8}KQ'^2$\nAnswer: $Q'/Q = \\sqrt{8/5} = 1.265$, an increase of $26.5\\%$\n$41.4\\%$ treats the doubled half as having no loss at all. $33.3\\%$ splits losses in proportion to $Q$ instead of $Q^2$, giving $1/0.75$. $60.0\\%$ takes $8/5$ without the square root.",
+  "difficulty": "hard",
+  "topic": "Flow in pipes and open channels",
+  "reference": "Pipes in series and parallel",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "pipes",
+    "reservoirs": [
+     {
+      "id": "A",
+      "x": 0,
+      "elev": 30,
+      "label": "A"
+     },
+     {
+      "id": "B",
+      "x": 100,
+      "elev": 10,
+      "label": "B"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "M",
+      "x": 50,
+      "elev": 12,
+      "label": "mid-length"
+     },
+     {
+      "id": "N",
+      "x": 75,
+      "elev": 2,
+      "label": "added pipe"
+     }
+    ],
+    "pipes": [
+     {
+      "from": "A",
+      "to": "M",
+      "label": "L/2"
+     },
+     {
+      "from": "M",
+      "to": "B",
+      "label": "L/2"
+     },
+     {
+      "from": "M",
+      "to": "N"
+     },
+     {
+      "from": "N",
+      "to": "B"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "chge-b02-003",
+  "question": "A vertical plank wall holds water $4.5\\text{ m}$ deep. It is supported by three horizontal wales, and the wall is treated as three horizontal strips that each carry one third of the total water force. Each wale sits at the center of pressure of its own strip. How far below the water surface is the middle wale?",
+  "options": [
+   "$2.25\\text{ m}$",
+   "$3.00\\text{ m}$",
+   "$3.17\\text{ m}$",
+   "$3.67\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $h = 4.5\\text{ m}$; three strips of equal force\nFormula: Strip limits $y_1 = h\\sqrt{1/3}$, $y_2 = h\\sqrt{2/3}$; $y_{cp} = \\dfrac{2}{3}\\dfrac{y_2^3 - y_1^3}{y_2^2 - y_1^2}$\nSubstitution: $y_1 = 2.598\\text{ m}$, $y_2 = 3.674\\text{ m}$\nAnswer: $y_{cp} = 3.17\\text{ m}$\n$3.00\\text{ m}$ is the center of pressure of the whole wall. $3.67\\text{ m}$ is the lower limit of the middle strip. $2.25\\text{ m}$ spaces the strips equally and takes mid-depth of the wall.",
+  "difficulty": "medium",
+  "topic": "Hydrostatic pressure, gates and dams",
+  "reference": "Center of pressure of a horizontal strip of a vertical wall",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-004",
+  "question": "A clean sand has $D_{10} = 0.12\\text{ mm}$ and $D_{60} = 1.8\\text{ mm}$, as marked on the gradation curve. What is the smallest $D_{30}$ for which it can still be classified as well graded (SW)?",
+  "options": [
+   "$0.216\\text{ mm}$",
+   "$0.465\\text{ mm}$",
+   "$0.805\\text{ mm}$",
+   "$0.960\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $D_{10} = 0.12$; $D_{60} = 1.8\\text{ mm}$; $C_u = 15 \\ge 6$\nFormula: $C_c = D_{30}^2/(D_{10}D_{60})$, with $1 \\le C_c \\le 3$ for well graded\nSubstitution: Smallest $D_{30}$ at $C_c = 1$: $D_{30} = \\sqrt{0.12(1.8)}$\nAnswer: $D_{30} = 0.465\\text{ mm}$\n$0.805\\text{ mm}$ is the largest value, at $C_c = 3$. $0.216\\text{ mm}$ omits the square root. $0.960\\text{ mm}$ is the average of $D_{10}$ and $D_{60}$.",
+  "difficulty": "medium",
+  "topic": "Soil classification",
+  "reference": "Coefficient of curvature",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "log10 of grain size (mm)",
+   "yLabel": "Percent passing",
+   "series": [
+    {
+     "points": [
+      [
+       -1.3,
+       2
+      ],
+      [
+       -0.92,
+       10
+      ]
+     ],
+     "label": "known part"
+    },
+    {
+     "points": [
+      [
+       0.255,
+       60
+      ],
+      [
+       0.9,
+       98
+      ]
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "x": -0.92,
+     "y": 10,
+     "label": "D10 = 0.12 mm"
+    },
+    {
+     "x": 0.255,
+     "y": 60,
+     "label": "D60 = 1.8 mm"
+    }
+   ]
+  }
+ },
+ {
+  "id": "chge-b02-005",
+  "question": "Two sites are loaded by the same surface point load. One ground is three times as stiff as the other, and both behave as uniform elastic half-spaces. By Boussinesq, how do the added vertical stresses at the same point compare?",
+  "options": [
+   "Larger in the stiffer ground, under threefold",
+   "They are equal at both sites",
+   "Three times larger in the stiffer ground",
+   "Three times larger in the softer ground"
+  ],
+  "answer": 1,
+  "explanation": "Boussinesq's vertical stress depends only on the load and the position, not on the modulus of elasticity, so both sites see the same stress. Stiffness changes the settlement, which is larger in the softer ground; the three other choices wrongly carry that stiffness effect into the stress.",
+  "difficulty": "medium",
+  "topic": "Stresses in soil and lateral earth pressure",
+  "reference": "Boussinesq's elastic solution",
+  "category": "theory"
+ },
+ {
+  "id": "chge-b02-006",
+  "question": "A Venturi meter with a $300\\text{ mm}$ inlet and a $150\\text{ mm}$ throat is installed in an inclined water main. A differential mercury manometer ($SG = 13.6$) across the two sections reads $180\\text{ mm}$, and $C_d = 0.98$. Using $g = 9.81\\text{ m/s}^2$, what is the discharge?",
+  "options": [
+   "$124\\text{ L/s}$",
+   "$34\\text{ L/s}$",
+   "$116\\text{ L/s}$",
+   "$119\\text{ L/s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $D_1 = 0.30$, $D_2 = 0.15\\text{ m}$; reading $0.180\\text{ m}$; $C_d = 0.98$\nFormula: $\\Delta h = R(13.6 - 1)$; $Q = C_d A_2 \\sqrt{\\dfrac{2g\\Delta h}{1 - (D_2/D_1)^4}}$\nSubstitution: $\\Delta h = 2.268\\text{ m}$; $Q = 0.98(0.01767)\\sqrt{19.62(2.268)/0.9375}$\nAnswer: $Q = 119\\text{ L/s}$; the pipe's inclination is already in the manometer reading\n$124\\text{ L/s}$ uses $13.6$ in place of $12.6$. $116\\text{ L/s}$ omits the approach velocity term. $34\\text{ L/s}$ treats the mercury reading as a water head.",
+  "difficulty": "medium",
+  "topic": "Flow in pipes and open channels",
+  "reference": "Venturi meter",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-007",
+  "question": "A pump draws water from an open sump. Atmospheric pressure is $101.3\\text{ kPa}$, the vapor pressure of the water is $4.25\\text{ kPa}$, $\\gamma_w = 9.81\\text{ kN/m}^3$, suction-line losses are $1.1\\text{ m}$ and the pump requires an NPSH of $3.2\\text{ m}$. What is the highest the pump may be set above the sump level?",
+  "options": [
+   "$6.03\\text{ m}$",
+   "$7.79\\text{ m}$",
+   "$5.59\\text{ m}$",
+   "$8.79\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $p_{atm} = 101.3$, $p_v = 4.25\\text{ kPa}$; $h_L = 1.1$; $NPSH_R = 3.2\\text{ m}$\nFormula: $z_{max} = \\dfrac{p_{atm} - p_v}{\\gamma_w} - h_L - NPSH_R$\nSubstitution: $z_{max} = 9.893 - 1.1 - 3.2$\nAnswer: $z_{max} = 5.59\\text{ m}$\n$6.03\\text{ m}$ ignores vapor pressure. $8.79\\text{ m}$ omits the required NPSH. $7.79\\text{ m}$ adds the suction losses instead of subtracting them.",
+  "difficulty": "medium",
+  "topic": "Water supply",
+  "reference": "Net positive suction head",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-008",
+  "question": "A jet boat moves at a steady $9\\text{ m/s}$ through still water. It draws water in at the bow and discharges it straight astern through a $150\\text{ mm}$ nozzle at $22\\text{ m/s}$ relative to the boat. Using $\\rho = 1000\\text{ kg/m}^3$, what useful propulsive power does the jet system deliver to the boat?",
+  "options": [
+   "$77.0\\text{ kW}$",
+   "$26.9\\text{ kW}$",
+   "$45.5\\text{ kW}$",
+   "$94.1\\text{ kW}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $D = 0.150\\text{ m}$; boat speed $u = 9\\text{ m/s}$; jet speed relative to the boat $V_r = 22\\text{ m/s}$\nFormula: $Q = A V_r$; thrust $T = \\rho Q (V_r - u)$; $P = T u$\nSubstitution: $Q = 0.01767(22) = 0.3888\\text{ m}^3\\text{/s}$; $T = 1000(0.3888)(13) = 5054\\text{ N}$\nAnswer: $P = 5054(9) = 45.5\\text{ kW}$\n$26.9\\text{ kW}$ computes the flow with $V_r - u$ instead of $V_r$. $77.0\\text{ kW}$ takes the whole $22\\text{ m/s}$ as the velocity change. $94.1\\text{ kW}$ is $\\frac{1}{2}\\rho Q V_r^2$, the kinetic power of the jet seen from the boat.",
+  "difficulty": "medium",
+  "topic": "Hydrodynamics",
+  "reference": "Momentum: jet propulsion",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-009",
+  "question": "A circular gate $1.5\\text{ m}$ in diameter lies in a face inclined $50^\\circ$ to the horizontal. It pivots about a horizontal axis through its centroid, which is $4.0\\text{ m}$ below the water surface, with water on one side. Using $\\gamma_w = 9.81\\text{ kN/m}^3$, what moment about the pivot is needed to keep the gate closed?",
+  "options": [
+   "$2.44\\text{ kN}\\cdot\\text{m}$",
+   "$52.0\\text{ kN}\\cdot\\text{m}$",
+   "$3.73\\text{ kN}\\cdot\\text{m}$",
+   "$1.87\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $D = 1.5\\text{ m}$; $\\theta = 50^\\circ$; centroid depth $4.0\\text{ m}$\nFormula: $M = F(y_{cp} - \\bar y) = \\gamma_w \\sin\\theta\\, I_g$, with $I_g = \\pi D^4/64$\nSubstitution: $M = 9.81(\\sin 50^\\circ)(0.2485)$\nAnswer: $M = 1.87\\text{ kN}\\cdot\\text{m}$, independent of the depth\n$2.44\\text{ kN}\\cdot\\text{m}$ leaves out $\\sin\\theta$. $3.73\\text{ kN}\\cdot\\text{m}$ uses the polar moment $\\pi D^4/32$. $52.0\\text{ kN}\\cdot\\text{m}$ multiplies the whole force by the radius.",
+  "difficulty": "hard",
+  "topic": "Hydrostatic pressure, gates and dams",
+  "reference": "Moment on a plane gate pivoted at its centroid",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-010",
+  "question": "A horizontal permeameter holds $300\\text{ mm}$ of soil A ($k = 4 \\times 10^{-2}\\text{ cm/s}$) followed by $200\\text{ mm}$ of soil B ($k = 1 \\times 10^{-2}\\text{ cm/s}$). Water enters through A, and the total head drop is held at $500\\text{ mm}$. Taking the outlet as datum, what is the total head at the A-B interface?",
+  "options": [
+   "$364\\text{ mm}$",
+   "$136\\text{ mm}$",
+   "$400\\text{ mm}$",
+   "$200\\text{ mm}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $L_A = 300$, $L_B = 200\\text{ mm}$; $k_A = 4k_B$; $H = 500\\text{ mm}$\nFormula: Same velocity: head lost in each soil is proportional to $L/k$\nSubstitution: $\\Delta h_A = 500\\dfrac{300/4}{300/4 + 200/1} = 136\\text{ mm}$\nAnswer: $h = 500 - 136 = 364\\text{ mm}$\n$136\\text{ mm}$ is the head lost in A, not the head remaining. $200\\text{ mm}$ divides the head by length alone. $400\\text{ mm}$ divides it in proportion to permeability.",
+  "difficulty": "medium",
+  "topic": "Permeability and seepage",
+  "reference": "Flow through soils in series",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-011",
+  "question": "A town uses $8\\,000\\text{ m}^3$ a day, drawn in the four six-hour blocks as plotted. Pumps fill the distribution reservoir only from 6 a.m. to 6 p.m., at a constant rate that supplies exactly the daily demand. What equalizing storage is required?",
+  "options": [
+   "$3600\\text{ m}^3$",
+   "$2800\\text{ m}^3$",
+   "$2000\\text{ m}^3$",
+   "$800\\text{ m}^3$"
+  ],
+  "answer": 1,
+  "explanation": "Given: Demand $10, 35, 30, 25\\%$; supply $0, 50, 50, 0\\%$\nFormula: Storage = largest cumulative surplus minus largest cumulative deficit\nSubstitution: Cumulative supply minus demand: $-10, +5, +25, 0\\%$; range $= 25 - (-10) = 35\\%$\nAnswer: $0.35(8000) = 2800\\text{ m}^3$\n$2000$ takes only the largest surplus. $800$ takes only the early deficit. $3600$ adds the surpluses of both pumping blocks to the early deficit.",
+  "difficulty": "hard",
+  "topic": "Water supply",
+  "reference": "Distribution reservoir equalizing storage",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Hour of day",
+   "yLabel": "Share of daily demand in block (%)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       10
+      ],
+      [
+       6,
+       10
+      ],
+      [
+       6,
+       35
+      ],
+      [
+       12,
+       35
+      ],
+      [
+       12,
+       30
+      ],
+      [
+       18,
+       30
+      ],
+      [
+       18,
+       25
+      ],
+      [
+       24,
+       25
+      ]
+     ],
+     "label": "demand"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 10,
+     "label": "10%"
+    },
+    {
+     "x": 9,
+     "y": 35,
+     "label": "35%"
+    },
+    {
+     "x": 15,
+     "y": 30,
+     "label": "30%"
+    },
+    {
+     "x": 21,
+     "y": 25,
+     "label": "25%"
+    }
+   ]
+  }
+ },
+ {
+  "id": "chge-b02-012",
+  "question": "An embankment needs $10\\,000\\text{ m}^3$ compacted to $95\\%$ of a maximum dry unit weight of $18.5\\text{ kN/m}^3$. Trucks haul $8\\text{ m}^3$ of loose soil each, and the loose soil has a moist unit weight of $14.5\\text{ kN/m}^3$ at $9\\%$ water content. Ignoring wastage, how many truckloads are needed?",
+  "options": [
+   "$1652$ loads",
+   "$1250$ loads",
+   "$1515$ loads",
+   "$1739$ loads"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V = 10\\,000\\text{ m}^3$; $\\gamma_d = 0.95(18.5) = 17.575$; loose $\\gamma = 14.5$, $w = 0.09$\nFormula: Loads $= \\dfrac{\\gamma_{d,fill} V}{8\\,\\gamma_{loose}/(1+w)}$\nSubstitution: $175\\,750/106.4 = 1651.4$\nAnswer: $1652$ loads, rounded up\n$1515$ divides by the moist weight of a load. $1250$ simply divides the fill volume by the truck volume, as if the soil did not densify. $1739$ compacts to $100\\%$ of the maximum.",
+  "difficulty": "hard",
+  "topic": "Compaction, consolidation and settlement",
+  "reference": "Earthwork: borrow and compaction",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-013",
+  "question": "A U-tube of small bore has two vertical legs $0.50\\text{ m}$ apart, partly filled with water. It is spun about a vertical axis that lies between the legs, $0.15\\text{ m}$ from leg A. Using $g = 9.81\\text{ m/s}^2$, what rotational speed makes the water in leg B stand $120\\text{ mm}$ higher than in leg A?",
+  "options": [
+   "$73.3\\text{ rpm}$",
+   "$38.5\\text{ rpm}$",
+   "$29.3\\text{ rpm}$",
+   "$46.3\\text{ rpm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $r_A = 0.15\\text{ m}$; $r_B = 0.35\\text{ m}$; $\\Delta y = 0.12\\text{ m}$\nFormula: $\\Delta y = \\dfrac{\\omega^2 (r_B^2 - r_A^2)}{2g}$\nSubstitution: $0.12 = \\omega^2(0.1225 - 0.0225)/19.62$, so $\\omega = 4.85\\text{ rad/s}$\nAnswer: $N = 30\\omega/\\pi = 46.3\\text{ rpm}$\n$38.5\\text{ rpm}$ adds the squared radii. $73.3\\text{ rpm}$ squares the difference of the radii. $29.3\\text{ rpm}$ places the axis at leg A.",
+  "difficulty": "hard",
+  "topic": "Buoyancy, flotation and relative equilibrium",
+  "reference": "Relative equilibrium: rotation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-014",
+  "question": "A two-arm lawn sprinkler receives $1.2\\text{ L/s}$, shared equally by two $8\\text{ mm}$ nozzles, each $0.25\\text{ m}$ from the vertical axis and pointing tangentially in opposite directions. With no friction or external torque, how fast does it spin?",
+  "options": [
+   "$48\\text{ rpm}$",
+   "$456\\text{ rpm}$",
+   "$912\\text{ rpm}$",
+   "$228\\text{ rpm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $Q = 0.6\\text{ L/s}$ per nozzle; $d = 8\\text{ mm}$; $r = 0.25\\text{ m}$\nFormula: Zero torque means zero absolute tangential velocity at exit: $\\omega r = V_{rel}$\nSubstitution: $V_{rel} = 0.0006/(5.027\\times10^{-5}) = 11.94\\text{ m/s}$; $\\omega = 47.75\\text{ rad/s}$\nAnswer: $N = 456\\text{ rpm}$\n$912\\text{ rpm}$ sends the whole flow through each nozzle. $228\\text{ rpm}$ uses the tip-to-tip length as the radius. $48\\text{ rpm}$ is the value in rad/s left unconverted.",
+  "difficulty": "medium",
+  "topic": "Hydrodynamics",
+  "reference": "Momentum: reaction sprinkler",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-015",
+  "question": "A box-shaped barge $30\\text{ m}$ by $9\\text{ m}$ floats at a $2.00\\text{ m}$ draft in seawater ($SG = 1.025$). It moves up a river of fresh water and unloads cargo until its draft is $1.90\\text{ m}$. How much cargo mass was removed?",
+  "options": [
+   "$54.0\\text{ t}$",
+   "$27.0\\text{ t}$",
+   "$13.5\\text{ t}$",
+   "$40.5\\text{ t}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $A = 270\\text{ m}^2$; drafts $2.00\\text{ m}$ (sea) and $1.90\\text{ m}$ (river)\nFormula: $m = \\rho A d$; cargo $= m_{before} - m_{after}$\nSubstitution: $270(2.00)(1.025) - 270(1.90)(1.000) = 553.5 - 513.0$\nAnswer: $40.5\\text{ t}$\n$27.0\\text{ t}$ uses only the $0.10\\text{ m}$ draft change in fresh water. $13.5\\text{ t}$ is only the effect of the density change at $2.00\\text{ m}$. $54.0\\text{ t}$ uses a $0.20\\text{ m}$ draft change.",
+  "difficulty": "medium",
+  "topic": "Buoyancy, flotation and relative equilibrium",
+  "reference": "Archimedes principle: draft and displacement",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-016",
+  "question": "A long water transmission main follows rolling ground. Where are air release valves normally installed?",
+  "options": [
+   "At the sags of the pipe profile",
+   "At the middle of each level reach",
+   "At the inlet of every pipe bend",
+   "At the summits of the pipe profile"
+  ],
+  "answer": 3,
+  "explanation": "Air comes out of solution and collects at high points, where it reduces the flow area, so release valves go at summits. Sags are where blow-off (drain) valves remove sediment. Bends need thrust restraint, and the middle of a level reach has no tendency to trap air.",
+  "difficulty": "easy",
+  "topic": "Water supply",
+  "reference": "Appurtenances of transmission mains",
+  "category": "theory"
+ },
+ {
+  "id": "chge-b02-017",
+  "question": "A horizontal nozzle tapering from $150\\text{ mm}$ to $50\\text{ mm}$ is bolted to the end of a pipe and discharges $30\\text{ L/s}$ of water into air. Neglecting losses and using $\\rho = 1000\\text{ kg/m}^3$, what is the total tension in the flange bolts due to the flow?",
+  "options": [
+   "$2040\\text{ N}$",
+   "$458\\text{ N}$",
+   "$2440\\text{ N}$",
+   "$1630\\text{ N}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $Q = 0.030\\text{ m}^3\\text{/s}$; $V_1 = 1.698$, $V_2 = 15.28\\text{ m/s}$\nFormula: $p_1 = \\frac{\\rho}{2}(V_2^2 - V_1^2)$; $T = p_1 A_1 - \\rho Q (V_2 - V_1)$\nSubstitution: $p_1 = 115.3\\text{ kPa}$; $T = 2037 - 407$\nAnswer: $T = 1630\\text{ N}$\n$2040\\text{ N}$ ignores the momentum change. $2440\\text{ N}$ adds the momentum term. $458\\text{ N}$ is only $\\rho Q V_2$.",
+  "difficulty": "hard",
+  "topic": "Hydrodynamics",
+  "reference": "Momentum: force on a nozzle",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-018",
+  "question": "A well pumps steadily from an unconfined aquifer resting on an impervious bed. The saturated thickness is $12.0\\text{ m}$ at an observation well $10\\text{ m}$ from the pumped well and $13.5\\text{ m}$ at one $40\\text{ m}$ away. Under the Dupuit assumptions, what saturated thickness is expected $100\\text{ m}$ from the pumped well?",
+  "options": [
+   "$14.4\\text{ m}$",
+   "$16.5\\text{ m}$",
+   "$15.7\\text{ m}$",
+   "$16.1\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $h_1 = 12.0$ at $r_1 = 10$; $h_2 = 13.5$ at $r_2 = 40\\text{ m}$; $r = 100\\text{ m}$\nFormula: $h^2 = h_1^2 + (h_2^2 - h_1^2)\\dfrac{\\ln(r/r_1)}{\\ln(r_2/r_1)}$\nSubstitution: $h^2 = 144 + 38.25(2.303/1.386)$\nAnswer: $h = 14.4\\text{ m}$\n$15.7\\text{ m}$ adds the rise to $h_2^2$ instead of $h_1^2$. $16.1\\text{ m}$ interpolates $h^2$ linearly with radius. $16.5\\text{ m}$ interpolates $h$ linearly with radius.",
+  "difficulty": "medium",
+  "topic": "Permeability and seepage",
+  "reference": "Steady radial flow to a well, unconfined aquifer",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-019",
+  "question": "A soil has $70\\%$ passing the No. 4 sieve and $9\\%$ passing the No. 200 sieve, with $D_{10} = 0.09\\text{ mm}$, $D_{30} = 0.80\\text{ mm}$ and $D_{60} = 3.2\\text{ mm}$. Its fines have $LL = 38$ and $PI = 18$. The A-line is $PI = 0.73(LL - 20)$. What is its USCS group symbol?",
+  "options": [
+   "GW-GC",
+   "SP-SC",
+   "SW-SC",
+   "SW-SM"
+  ],
+  "answer": 2,
+  "explanation": "Coarse fraction is $91\\%$, of which gravel is $30\\%$ of the total and sand $61\\%$, so the soil is a sand. With $9\\%$ fines it takes a dual symbol. $C_u = 3.2/0.09 = 35.6 \\ge 6$ and $C_c = 0.80^2/(0.09 \\times 3.2) = 2.22$ lies between $1$ and $3$, so SW. The fines plot above the A-line ($13.1$) with $PI > 7$, so SC: SW-SC. SP-SC misjudges the grading, SW-SM puts the fines below the A-line, and GW-GC calls the coarse fraction gravel.",
+  "difficulty": "hard",
+  "topic": "Soil classification",
+  "reference": "ASTM D2487 Unified Soil Classification System",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "chge-b02-020",
+  "question": "A saturated clay pat is dried slowly from a water content well above its liquid limit. What marks the shrinkage limit?",
+  "options": [
+   "Further drying no longer reduces its volume",
+   "The pat first resists flow under light jarring",
+   "Further drying no longer reduces its mass",
+   "The pat first crumbles when rolled into thread"
+  ],
+  "answer": 0,
+  "explanation": "Down to the shrinkage limit the volume lost equals the water lost; below it, air enters the voids and the volume stays essentially constant. Mass keeps falling until the soil is oven dry. Crumbling of a rolled thread defines the plastic limit, and resistance to flow under jarring relates to the liquid limit test.",
+  "difficulty": "easy",
+  "topic": "Soil properties and phase relations",
+  "reference": "Atterberg limits",
+  "category": "theory"
+ },
+ {
+  "id": "chge-b02-021",
+  "question": "A sluice gate spans a horizontal rectangular channel $3.0\\text{ m}$ wide. The depth just upstream is $2.4\\text{ m}$ and the depth of the contracted jet just downstream is $0.40\\text{ m}$. Neglecting losses and using $g = 9.81\\text{ m/s}^2$, what is the discharge?",
+  "options": [
+   "$2.54\\text{ m}^3\\text{/s}$",
+   "$8.23\\text{ m}^3\\text{/s}$",
+   "$7.52\\text{ m}^3\\text{/s}$",
+   "$7.62\\text{ m}^3\\text{/s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $y_1 = 2.4\\text{ m}$; $y_2 = 0.40\\text{ m}$; $b = 3.0\\text{ m}$\nFormula: $y_1 + \\dfrac{q^2}{2gy_1^2} = y_2 + \\dfrac{q^2}{2gy_2^2}$, so $q = y_1 y_2\\sqrt{\\dfrac{2g}{y_1 + y_2}}$\nSubstitution: $q = 2.4(0.40)\\sqrt{19.62/2.8} = 2.541\\text{ m}^2\\text{/s}$\nAnswer: $Q = qb = 7.62\\text{ m}^3\\text{/s}$\n$8.23$ uses $V_2 = \\sqrt{2gy_1}$. $7.52$ uses $V_2 = \\sqrt{2g(y_1 - y_2)}$ and neglects the approach velocity. $2.54$ is the flow per metre of width.",
+  "difficulty": "medium",
+  "topic": "Flow in pipes and open channels",
+  "reference": "Energy equation across a sluice gate",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-022",
+  "question": "A dredged clay is pumped into a disposal pond as a saturated slurry with a unit weight of $13.0\\text{ kN/m}^3$. It settles and consolidates, staying saturated, until its unit weight is $16.5\\text{ kN/m}^3$. With $G_s = 2.70$ and $\\gamma_w = 9.81\\text{ kN/m}^3$, what volume of deposit results from $1000\\text{ m}^3$ of slurry, if no solids are lost?",
+  "options": [
+   "$741\\text{ m}^3$",
+   "$788\\text{ m}^3$",
+   "$477\\text{ m}^3$",
+   "$353\\text{ m}^3$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\gamma_1 = 13.0$, $\\gamma_2 = 16.5\\text{ kN/m}^3$; $G_s = 2.70$; $V_1 = 1000\\text{ m}^3$\nFormula: $\\gamma_{sat} = \\dfrac{(G_s + e)\\gamma_w}{1+e}$, so $e = \\dfrac{G_s\\gamma_w - \\gamma_{sat}}{\\gamma_{sat} - \\gamma_w}$; same solids: $V_2 = V_1\\dfrac{1+e_2}{1+e_1}$\nSubstitution: $e_1 = 4.229$; $e_2 = 1.493$; $V_2 = 1000(2.493/5.229)$\nAnswer: $V_2 = 477\\text{ m}^3$\n$788\\text{ m}^3$ takes the ratio of the unit weights, $13.0/16.5$. $353\\text{ m}^3$ takes the ratio of the void ratios. $741\\text{ m}^3$ takes the ratio of the porosities.",
+  "difficulty": "medium",
+  "topic": "Soil properties and phase relations",
+  "reference": "Phase relationships: volume of solids",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-023",
+  "question": "A town of $40\\,000$ people uses an average of $150\\text{ L}$ per person per day. The maximum-day factor is $1.8$, the peak-hour factor is $2.7$ (both on the average day), and the required fire flow is $70\\text{ L/s}$. Mains must carry the larger of peak-hour flow and maximum-day flow plus fire flow. What design flow governs?",
+  "options": [
+   "$195\\text{ L/s}$",
+   "$125\\text{ L/s}$",
+   "$258\\text{ L/s}$",
+   "$188\\text{ L/s}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: Population $40\\,000$; $150\\text{ L/person/day}$; factors $1.8$, $2.7$; fire $70\\text{ L/s}$\nFormula: $Q_{design} = \\max(2.7Q_{avg},\\ 1.8Q_{avg} + Q_{fire})$\nSubstitution: $Q_{avg} = 69.44\\text{ L/s}$; peak hour $187.5$; maximum day plus fire $125 + 70 = 195$\nAnswer: $195\\text{ L/s}$\n$188\\text{ L/s}$ is the peak-hour flow, which does not govern. $125\\text{ L/s}$ leaves out the fire flow. $258\\text{ L/s}$ stacks fire flow on the peak hour.",
+  "difficulty": "medium",
+  "topic": "Water supply",
+  "reference": "Design flow of distribution mains",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-024",
+  "question": "A reservoir feeds a $600\\text{ m}$ pipe of $300\\text{ mm}$ diameter ($f = 0.020$, entrance $K = 0.5$) that ends in a $100\\text{ mm}$ nozzle ($C_v = 0.98$, no contraction) discharging to air $45\\text{ m}$ below the reservoir surface. Using $g = 9.81\\text{ m/s}^2$, what is the discharge?",
+  "options": [
+   "$188\\text{ L/s}$",
+   "$326\\text{ L/s}$",
+   "$229\\text{ L/s}$",
+   "$99\\text{ L/s}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $H = 45\\text{ m}$; $fL/D = 40$; $K = 0.5$; $C_v = 0.98$; $V_{pipe} = V_j/9$\nFormula: $H = \\dfrac{V_j^2}{2g}\\left[\\dfrac{1}{C_v^2} + \\dfrac{fL/D + K}{81}\\right]$\nSubstitution: $45 = \\dfrac{V_j^2}{19.62}(1.041 + 0.500)$, so $V_j = 23.9\\text{ m/s}$\nAnswer: $Q = V_j A_j = 188\\text{ L/s}$\n$229\\text{ L/s}$ ignores the pipe losses. $326\\text{ L/s}$ leaves the nozzle off and uses the pipe area. $99\\text{ L/s}$ takes $V_{pipe} = V_j/3$, using the diameter ratio instead of the area ratio of $9$.",
+  "difficulty": "hard",
+  "topic": "Flow in pipes and open channels",
+  "reference": "Bernoulli with pipe and nozzle losses",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "pipes",
+    "reservoirs": [
+     {
+      "id": "A",
+      "x": 0,
+      "elev": 45,
+      "label": "El. 45 m"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "N",
+      "x": 600,
+      "elev": 0,
+      "label": "nozzle, El. 0"
+     }
+    ],
+    "pipes": [
+     {
+      "from": "A",
+      "to": "N",
+      "label": "600 m, 300 mm"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "chge-b02-025",
+  "question": "A rectangular pontoon $8\\text{ m}$ long, $4\\text{ m}$ wide and $2\\text{ m}$ deep weighs $200\\text{ kN}$ with its center of gravity $1.0\\text{ m}$ above the bottom. A $100\\text{ kN}$ unit is placed centrally on deck with its own center of gravity $3.0\\text{ m}$ above the bottom. In fresh water ($\\gamma_w = 9.81\\text{ kN/m}^3$), what is the metacentric height for rolling about the long axis?",
+  "options": [
+   "$1.40\\text{ m}$",
+   "$0.206\\text{ m}$",
+   "$0.873\\text{ m}$",
+   "$4.39\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $W = 300\\text{ kN}$; plan $8 \\times 4\\text{ m}$\nFormula: $d = W/(\\gamma_w A)$; $MG = \\dfrac{d}{2} + \\dfrac{b^2}{12d} - KG$\nSubstitution: $d = 0.956\\text{ m}$; $KB = 0.478$; $BM = 1.395$; $KG = \\dfrac{200(1) + 100(3)}{300} = 1.667\\text{ m}$\nAnswer: $MG = 0.206\\text{ m}$\n$0.873\\text{ m}$ keeps the center of gravity at $1.0\\text{ m}$. $4.39\\text{ m}$ uses the length in place of the width in $BM$. $1.40\\text{ m}$ stops at $BM$.",
+  "difficulty": "hard",
+  "topic": "Buoyancy, flotation and relative equilibrium",
+  "reference": "Metacentric height with added deck load",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-026",
+  "question": "The $8\\text{ m}$ clay stratum shown has free drainage at top and bottom. A thin, continuous, free-draining sand seam (neglect its thickness) lies $3\\text{ m}$ below the top of the clay. A wide fill will cause $300\\text{ mm}$ of final primary settlement, with the stress increase and soil properties uniform and $c_v = 1.2\\text{ m}^2\\text{/year}$. Using $T_v = (\\pi/4)U^2$ up to $60\\%$ and $T_v = 1.781 - 0.933\\log(100 - U\\%)$ above, what is the settlement after $1$ year?",
+  "options": [
+   "$92.7\\text{ mm}$",
+   "$181\\text{ mm}$",
+   "$192\\text{ mm}$",
+   "$148\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: sublayers of $3\\text{ m}$ and $5\\text{ m}$, each drained on both faces; $S_f = 300\\text{ mm}$; $c_v = 1.2$; $t = 1$\nFormula: $T_v = c_v t/H_{dr}^2$; $S = S_f\\,\\dfrac{3U_1 + 5U_2}{8}$\nSubstitution: $T_{v1} = 1.2/1.5^2 = 0.533$, $U_1 = 78.3\\%$; $T_{v2} = 1.2/2.5^2 = 0.192$, $U_2 = 49.4\\%$\nAnswer: $S = 300[3(0.783) + 5(0.494)]/8 = 181\\text{ mm}$\n$92.7\\text{ mm}$ ignores the seam and uses $H_{dr} = 4\\text{ m}$. $192\\text{ mm}$ averages $U_1$ and $U_2$ without weighting by thickness. $148\\text{ mm}$ applies the $5\\text{ m}$ sublayer's $U$ to the whole stratum.",
+  "difficulty": "hard",
+  "topic": "Compaction, consolidation and settlement",
+  "reference": "Consolidation with an internal drainage layer",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 2,
+     "name": "Sand",
+     "kind": "sand",
+     "props": []
+    },
+    {
+     "thickness": 3,
+     "name": "Clay",
+     "kind": "clay",
+     "props": []
+    },
+    {
+     "thickness": 5,
+     "name": "Clay, under the thin sand seam",
+     "kind": "clay",
+     "props": []
+    },
+    {
+     "thickness": 2,
+     "name": "Sand",
+     "kind": "sand",
+     "props": []
+    }
+   ],
+   "surcharge": "wide fill"
+  }
+ },
+ {
+  "id": "chge-b02-027",
+  "question": "Downstream of a sheet pile driven $4.0\\text{ m}$ into sand, the prism of soil that could heave has an average excess pore-pressure head of $2.4\\text{ m}$ on its base. The sand has $\\gamma_{sat} = 19.5\\text{ kN/m}^3$ and $\\gamma_w = 9.81\\text{ kN/m}^3$. A free-draining gravel filter weighing $17\\text{ kN/m}^3$, kept above water, is to be placed over the prism. What filter thickness gives a factor of safety of $2.5$ against heave?",
+  "options": [
+   "$2.07\\text{ m}$",
+   "$1.18\\text{ m}$",
+   "$2.80\\text{ m}$",
+   "$3.46\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $D = 4.0$; $h_{av} = 2.4\\text{ m}$; $\\gamma' = 9.69$; $\\gamma_f = 17\\text{ kN/m}^3$\nFormula: $FS = \\dfrac{\\gamma' D + \\gamma_f t}{\\gamma_w h_{av}}$\nSubstitution: $2.5(9.81)(2.4) = 9.69(4.0) + 17t$\nAnswer: $t = 1.18\\text{ m}$\n$2.07\\text{ m}$ gives the filter the sand's buoyant unit weight. $2.80\\text{ m}$ treats the filter as submerged. $3.46\\text{ m}$ ignores the weight of the sand prism.",
+  "difficulty": "hard",
+  "topic": "Permeability and seepage",
+  "reference": "Heave at the toe of a sheet pile wall (Terzaghi)",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-028",
+  "question": "A normally consolidated clay ($c' = 0$) is known to have $\\phi' = 28^\\circ$. A specimen consolidated at a cell pressure of $200\\text{ kPa}$ is then sheared undrained at constant cell pressure and fails at a deviator stress of $160\\text{ kPa}$. With no back pressure, what pore pressure is expected at failure?",
+  "options": [
+   "$40\\text{ kPa}$",
+   "$58\\text{ kPa}$",
+   "$110\\text{ kPa}$",
+   "$142\\text{ kPa}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\sigma_3 = 200$; $\\Delta\\sigma_d = 160\\text{ kPa}$; $\\phi' = 28^\\circ$\nFormula: $\\sigma'_1 = \\sigma'_3 N_\\phi$, so $\\sigma'_3 = \\Delta\\sigma_d/(N_\\phi - 1)$; $u = \\sigma_3 - \\sigma'_3$\nSubstitution: $N_\\phi = 2.770$; $\\sigma'_3 = 160/1.770 = 90.4\\text{ kPa}$\nAnswer: $u = 110\\text{ kPa}$\n$142\\text{ kPa}$ takes $\\sigma'_3 = \\Delta\\sigma_d/N_\\phi$. $58\\text{ kPa}$ reports that quotient itself. $40\\text{ kPa}$ subtracts the deviator stress from the cell pressure.",
+  "difficulty": "hard",
+  "topic": "Soil strength and slope stability",
+  "reference": "Effective stress failure criterion, CU triaxial test",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-029",
+  "question": "A radial (Tainter) gate $5\\text{ m}$ long has a skin plate of radius $4\\text{ m}$. Its pivot is level with the water surface, on the dry side. The plate is a circular arc, convex toward the water, that starts at the water surface and sweeps $30^\\circ$ downward about the pivot. Using $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the resultant water force on the gate?",
+  "options": [
+   "$134\\text{ kN}$",
+   "$98.1\\text{ kN}$",
+   "$228\\text{ kN}$",
+   "$104\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $R = 4\\text{ m}$; $\\theta = 30^\\circ$; length $5\\text{ m}$; depth of lower edge $h = R\\sin\\theta = 2\\text{ m}$\nFormula: $F_H = \\gamma \\frac{h}{2}(hL)$; $F_V = \\gamma L\\,(\\frac{R^2\\theta}{2} - \\frac{1}{2}R^2\\sin\\theta\\cos\\theta)$, the area between the water surface, the arc and a vertical through its lower edge\nSubstitution: $F_H = 98.1\\text{ kN}$; $F_V = 9.81(5)(4.189 - 3.464) = 35.5\\text{ kN}$ upward\nAnswer: $F = \\sqrt{F_H^2 + F_V^2} = 104\\text{ kN}$\n$98.1\\text{ kN}$ drops the vertical part. $134\\text{ kN}$ adds the components arithmetically. $228\\text{ kN}$ uses the whole sector as the water area.",
+  "difficulty": "hard",
+  "topic": "Hydrostatic pressure, gates and dams",
+  "reference": "Hydrostatic force on curved surfaces",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-030",
+  "question": "A thrust block $3\\text{ m}$ long resists a pipe force with a smooth vertical face $2\\text{ m}$ deep, its top at ground level. Sand ($\\gamma = 18\\text{ kN/m}^3$, $\\phi = 30^\\circ$) lies on both sides of the block. Taking passive pressure ahead and active pressure behind, and ignoring base and end friction, what net earth resistance is available?",
+  "options": [
+   "$96\\text{ kN}$",
+   "$360\\text{ kN}$",
+   "$324\\text{ kN}$",
+   "$288\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $H = 2$; $L = 3\\text{ m}$; $K_p = 3$; $K_a = 1/3$\nFormula: $R = \\frac{1}{2}\\gamma H^2 (K_p - K_a)L$\nSubstitution: $R = \\frac{1}{2}(18)(4)(3 - 0.333)(3)$\nAnswer: $R = 288\\text{ kN}$\n$324\\text{ kN}$ ignores the active force behind. $360\\text{ kN}$ adds the active force. $96\\text{ kN}$ is the value per metre of block.",
+  "difficulty": "medium",
+  "topic": "Stresses in soil and lateral earth pressure",
+  "reference": "Rankine active and passive forces on a buried block",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-031",
+  "question": "A closed tank holds water with air above it at a gage pressure of $30\\text{ kPa}$. A vertical square gate $1.5\\text{ m}$ on a side is set in one wall with its top edge $1.0\\text{ m}$ below the water surface. Using $\\gamma_w = 9.81\\text{ kN/m}^3$, how far below the centroid of the gate does the resultant water-side force act?",
+  "options": [
+   "$39\\text{ mm}$",
+   "$46\\text{ mm}$",
+   "$107\\text{ mm}$",
+   "$156\\text{ mm}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $p_{air} = 30\\text{ kPa}$; $b = 1.5\\text{ m}$; top edge $1.0\\text{ m}$ below the water surface\nFormula: $\\bar h = p_{air}/\\gamma_w + h_{top} + b/2$; $e = \\dfrac{I_g}{A\\bar h} = \\dfrac{b^2}{12\\bar h}$\nSubstitution: $\\bar h = 3.058 + 1.0 + 0.75 = 4.808\\text{ m}$; $e = 1.5^2/(12 \\times 4.808)$\nAnswer: $e = 39\\text{ mm}$\n$107\\text{ mm}$ ignores the air pressure. $46\\text{ mm}$ uses the pressure head at the top edge instead of at the centroid. $156\\text{ mm}$ takes the second moment of area about the top of the square, $b^4/3$.",
+  "difficulty": "medium",
+  "topic": "Hydrostatic pressure, gates and dams",
+  "reference": "Plane surfaces under a pressurized liquid surface",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "gate",
+    "topDepth": 1.0,
+    "height": 1.5,
+    "angle": 90,
+    "label": "1.5 m square gate"
+   },
+   "caption": "Air above the water at 30 kPa gage"
+  }
+ },
+ {
+  "id": "chge-b02-032",
+  "question": "A rigid steel vessel of $0.50\\text{ m}^3$ is completely full of water and sealed at zero gage pressure. The water then warms by $15^\\circ\\text{C}$. Its coefficient of volume expansion is $2.1 \\times 10^{-4}\\text{ per }^\\circ\\text{C}$ and its bulk modulus is $2.2\\text{ GPa}$. Ignoring any stretching of the vessel, what volume of water must a relief valve release to hold the pressure at $2.0\\text{ MPa}$?",
+  "options": [
+   "$1.12\\text{ L}$",
+   "$1.58\\text{ L}$",
+   "$2.03\\text{ L}$",
+   "$0.45\\text{ L}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V = 0.50\\text{ m}^3$; $\\beta = 2.1\\times10^{-4}$; $\\Delta T = 15^\\circ\\text{C}$; $E_v = 2.2\\text{ GPa}$; $p = 2.0\\text{ MPa}$\nFormula: $\\Delta V = V(\\beta\\Delta T - p/E_v)$\nSubstitution: $\\Delta V = 0.50(0.00315 - 0.000909)\\text{ m}^3$\nAnswer: $\\Delta V = 1.12\\text{ L}$\n$1.58\\text{ L}$ releases the whole thermal expansion, leaving zero pressure. $0.45\\text{ L}$ is only the compression allowed at $2.0\\text{ MPa}$. $2.03\\text{ L}$ adds that compression to the expansion.",
+  "difficulty": "medium",
+  "topic": "Fluid properties",
+  "reference": "Bulk modulus and thermal expansion of liquids",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-033",
+  "question": "The $4\\text{ m}$ clay layer shown has $m_v = 0.25\\text{ m}^2\\text{/MN}$. A new foundation raises the vertical stress by $80\\text{ kPa}$ at the top of the clay, $55\\text{ kPa}$ at mid-depth and $40\\text{ kPa}$ at the bottom. Averaging the stress increase by Simpson's rule, what is the primary consolidation settlement?",
+  "options": [
+   "$80.0\\text{ mm}$",
+   "$56.7\\text{ mm}$",
+   "$60.0\\text{ mm}$",
+   "$55.0\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $m_v = 0.25\\text{ m}^2\\text{/MN}$; $H = 4\\text{ m}$; $\\Delta\\sigma = 80, 55, 40\\text{ kPa}$\nFormula: $\\Delta\\sigma_{av} = (\\Delta\\sigma_t + 4\\Delta\\sigma_m + \\Delta\\sigma_b)/6$; $S = m_v\\Delta\\sigma_{av}H$\nSubstitution: $\\Delta\\sigma_{av} = 56.67\\text{ kPa}$; $S = 0.25(0.05667)(4)\\text{ m}$\nAnswer: $S = 56.7\\text{ mm}$\n$55.0\\text{ mm}$ uses the mid-depth value only. $60.0\\text{ mm}$ averages top and bottom. $80.0\\text{ mm}$ applies the top value to the whole layer.",
+  "difficulty": "medium",
+  "topic": "Compaction, consolidation and settlement",
+  "reference": "Settlement using coefficient of volume compressibility",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 2,
+     "name": "Sand",
+     "kind": "sand",
+     "props": []
+    },
+    {
+     "thickness": 4,
+     "name": "Clay",
+     "kind": "clay",
+     "props": [
+      "mv = 0.25 m²/MN"
+     ]
+    },
+    {
+     "thickness": 1.5,
+     "name": "Sand",
+     "kind": "sand",
+     "props": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "chge-b02-034",
+  "question": "A square footing must carry $900\\text{ kN}$ (total, including its weight) on the sand shown, with the water table at the base of the footing. Use Terzaghi's $q_{ult} = qN_q + 0.4\\gamma B N_\\gamma$ with $N_q = 22.5$, $N_\\gamma = 19.7$, $\\gamma_w = 9.81\\text{ kN/m}^3$ and a gross factor of safety of $3$. What is the minimum width?",
+  "options": [
+   "$2.36\\text{ m}$",
+   "$1.89\\text{ m}$",
+   "$2.04\\text{ m}$",
+   "$1.98\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $D_f = 1.2$; $\\gamma = 18$; $\\gamma_{sat} = 20\\text{ kN/m}^3$; $P = 900\\text{ kN}$; $FS = 3$\nFormula: $P/B^2 = (qN_q + 0.4\\gamma' B N_\\gamma)/3$, with $q = \\gamma D_f$\nSubstitution: $900 = B^2(162.0 + 26.77B)$, solved by trial\nAnswer: $B = 2.04\\text{ m}$\n$1.89\\text{ m}$ uses the moist unit weight below the base. $2.36\\text{ m}$ drops the $N_\\gamma$ term. $1.98\\text{ m}$ uses the strip coefficient $0.5$.",
+  "difficulty": "hard",
+  "topic": "Bearing capacity and foundations",
+  "reference": "Terzaghi bearing capacity with water table",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 5,
+     "name": "Sand",
+     "kind": "sand",
+     "props": [
+      "γ = 18 kN/m³",
+      "γsat = 20 kN/m³"
+     ]
+    }
+   ],
+   "waterTable": 1.2,
+   "footing": {
+    "width": 2.2,
+    "depth": 1.2,
+    "widthLabel": "B = ?"
+   }
+  }
+ },
+ {
+  "id": "chge-b02-035",
+  "question": "A soft clay specimen is badly disturbed during sampling before an oedometer test. How does this usually affect its $e$ versus $\\log\\sigma'$ curve?",
+  "options": [
+   "The bend flattens, obscuring the preconsolidation stress",
+   "The curve shifts upward, raising the initial void ratio",
+   "The bend sharpens, raising the preconsolidation stress",
+   "The virgin slope steepens, raising the compression index"
+  ],
+  "answer": 0,
+  "explanation": "Disturbance destroys structure, so the curve becomes rounder and lies lower, the knee is hard to locate and the preconsolidation stress and compression index tend to be underestimated. A sharper bend, an upward shift or a steeper virgin line are the features of a better-quality specimen or the reverse of disturbance.",
+  "difficulty": "medium",
+  "topic": "Compaction, consolidation and settlement",
+  "reference": "Sample disturbance in oedometer testing",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "chge-b02-036",
+  "question": "A conical stopper, narrow end down, seats in a $200\\text{ mm}$ circular hole in the flat floor of a tank open to air below. Above the floor the stopper widens to a flat top $300\\text{ mm}$ in diameter, $200\\text{ mm}$ above the floor. Water stands $1.5\\text{ m}$ deep over the floor. Using $\\gamma_w = 9.81\\text{ kN/m}^3$ and ignoring the stopper's weight, what is the net downward water force on it?",
+  "options": [
+   "$365\\text{ N}$",
+   "$1040\\text{ N}$",
+   "$462\\text{ N}$",
+   "$901\\text{ N}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: Top: radius $0.15\\text{ m}$ at depth $1.3\\text{ m}$; conical side from radius $0.10$ to $0.15\\text{ m}$, rising $0.20\\text{ m}$\nFormula: $F = \\gamma_w (V_{above\\ top} - V_{above\\ side})$, each volume measured up to the water surface\nSubstitution: $V_{top} = \\pi(0.15)^2(1.3) = 0.0919\\text{ m}^3$; $V_{side} = \\pi(0.15^2 - 0.10^2)(1.5) - \\left[\\pi(0.15)^2(0.2) - \\frac{\\pi(0.2)}{3}(0.15^2 + 0.015 + 0.10^2)\\right] = 0.0547\\text{ m}^3$\nAnswer: $F = 9.81(0.0919 - 0.0547)\\text{ kN} = 365\\text{ N}$\n$462\\text{ N}$ takes the water column standing over the hole. $901\\text{ N}$ counts only the force on the top and misses the upward push under the flare. $1040\\text{ N}$ puts the flat top at floor depth.",
+  "difficulty": "hard",
+  "topic": "Hydrostatic pressure, gates and dams",
+  "reference": "Hydrostatic force on a plug in a tank floor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-037",
+  "question": "A clay lump with a water content of $14\\%$ has a mass of $196\\text{ g}$. It is coated with wax, after which it has a mass of $209\\text{ g}$ in air and an apparent mass of $92\\text{ g}$ when hung submerged in water. The wax has a specific gravity of $0.90$, and the water density is $1.00\\text{ g/cm}^3$. Using $g = 9.81\\text{ m/s}^2$, what is the dry unit weight of the clay?",
+  "options": [
+   "$14.4\\text{ kN/m}^3$",
+   "$16.4\\text{ kN/m}^3$",
+   "$18.8\\text{ kN/m}^3$",
+   "$17.5\\text{ kN/m}^3$"
+  ],
+  "answer": 1,
+  "explanation": "Given: soil $196\\text{ g}$; coated $209\\text{ g}$; submerged $92\\text{ g}$; $G_{wax} = 0.90$; $w = 0.14$\nFormula: $V = (M_{coated} - M_{sub})/\\rho_w - M_{wax}/(G_{wax}\\rho_w)$; $\\gamma_d = \\dfrac{M g/V}{1+w}$\nSubstitution: $V = 117 - 13/0.90 = 102.6\\text{ cm}^3$; $\\rho = 196/102.6 = 1.911\\text{ g/cm}^3$\nAnswer: $\\gamma_d = 1.911(9.81)/1.14 = 16.4\\text{ kN/m}^3$\n$14.4\\text{ kN/m}^3$ does not subtract the volume of the wax. $18.8\\text{ kN/m}^3$ is the moist unit weight. $17.5\\text{ kN/m}^3$ divides the coated mass, wax included, by the soil volume.",
+  "difficulty": "medium",
+  "topic": "Soil properties and phase relations",
+  "reference": "Unit weight by the wax method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-038",
+  "question": "The square footing shown is $2.5\\text{ m}$ wide and applies a uniform net pressure $q$. Using the 2:1 (vertical to horizontal) spread, at what depth below its base has the added stress fallen to $0.20q$?",
+  "options": [
+   "$10.00\\text{ m}$",
+   "$3.09\\text{ m}$",
+   "$5.00\\text{ m}$",
+   "$1.55\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $B = 2.5\\text{ m}$; $\\Delta\\sigma/q = 0.20$\nFormula: $\\dfrac{\\Delta\\sigma}{q} = \\dfrac{B^2}{(B+z)^2}$\nSubstitution: $z = B(\\sqrt{5} - 1) = 2.5(1.236)$\nAnswer: $z = 3.09\\text{ m}$\n$10.00\\text{ m}$ spreads the load in one direction only, as for a strip. $5.00\\text{ m}$ is the $2B$ rule of thumb. $1.55\\text{ m}$ uses half the width.",
+  "difficulty": "medium",
+  "topic": "Stresses in soil and lateral earth pressure",
+  "reference": "Approximate 2:1 stress distribution",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 7,
+     "name": "Uniform soil",
+     "kind": "sand",
+     "props": []
+    }
+   ],
+   "footing": {
+    "width": 2.5,
+    "depth": 1.0,
+    "label": "2.5 m square"
+   }
+  }
+ },
+ {
+  "id": "chge-b02-039",
+  "question": "A wide excavation permanently removes $70\\text{ kPa}$ of vertical stress from the $4\\text{ m}$ overconsolidated clay layer shown. Before digging, the mid-depth effective stress is $140\\text{ kPa}$. The clay has $e_0 = 0.85$, $C_s = 0.06$ and $C_c = 0.30$. Treating it as one layer, how much long-term heave is expected at the top of the clay?",
+  "options": [
+   "$22.9\\text{ mm}$",
+   "$72.2\\text{ mm}$",
+   "$39.1\\text{ mm}$",
+   "$89.9\\text{ mm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $H = 4\\text{ m}$; $e_0 = 0.85$; $C_s = 0.06$; $\\sigma'_0 = 140$, removal $70\\text{ kPa}$\nFormula: unloading follows the swelling index: $\\delta = \\dfrac{C_s H}{1+e_0}\\log\\dfrac{\\sigma'_0}{\\sigma'_0 - \\Delta\\sigma}$\nSubstitution: $\\delta = \\dfrac{0.06(4)}{1.85}\\log(140/70)$\nAnswer: $\\delta = 39.1\\text{ mm}$\n$22.9\\text{ mm}$ uses $\\log[(140 + 70)/140]$, as for loading. $72.2\\text{ mm}$ omits $1 + e_0$. $89.9\\text{ mm}$ uses the natural logarithm.",
+  "difficulty": "medium",
+  "topic": "Compaction, consolidation and settlement",
+  "reference": "Swelling on unloading",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 3,
+     "name": "Fill",
+     "kind": "sand",
+     "props": []
+    },
+    {
+     "thickness": 4,
+     "name": "OC clay",
+     "kind": "clay",
+     "props": [
+      "e0 = 0.85",
+      "Cs = 0.06",
+      "Cc = 0.30"
+     ]
+    },
+    {
+     "thickness": 2,
+     "name": "Sand",
+     "kind": "sand",
+     "props": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "chge-b02-040",
+  "question": "A dry sand ($c = 0$) fails in direct shear at a normal stress of $150\\text{ kPa}$ and a shear stress of $90\\text{ kPa}$ on the horizontal failure plane. Treating that point as tangent to the Mohr circle, what is the major principal stress at failure?",
+  "options": [
+   "$240\\text{ kPa}$",
+   "$468\\text{ kPa}$",
+   "$204\\text{ kPa}$",
+   "$309\\text{ kPa}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\sigma = 150$; $\\tau = 90\\text{ kPa}$; $c = 0$\nFormula: $\\tan\\phi = \\tau/\\sigma$; center $p = \\sigma/\\cos^2\\phi$; $\\sigma_1 = p(1 + \\sin\\phi)$\nSubstitution: $\\phi = 30.96^\\circ$; $p = 204\\text{ kPa}$\nAnswer: $\\sigma_1 = 204(1.514) = 309\\text{ kPa}$\n$240\\text{ kPa}$ adds the two test stresses. $204\\text{ kPa}$ is the center of the circle. $468\\text{ kPa}$ takes $150\\text{ kPa}$ as the minor principal stress.",
+  "difficulty": "medium",
+  "topic": "Soil strength and slope stability",
+  "reference": "Mohr-Coulomb: principal stresses in direct shear",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-041",
+  "question": "A hemispherical cover of radius $0.60\\text{ m}$ bulges outward from the vertical wall of a water tank. The center of its circular opening is $2.4\\text{ m}$ below the water surface. Using $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the vertical component of the water force on the cover?",
+  "options": [
+   "$4.44\\text{ kN}$",
+   "$6.66\\text{ kN}$",
+   "$8.87\\text{ kN}$",
+   "$26.6\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $r = 0.60\\text{ m}$; depth of center $2.4\\text{ m}$\nFormula: $F_V = \\gamma_w V_{hemisphere} = \\gamma_w \\frac{2}{3}\\pi r^3$\nSubstitution: $F_V = 9.81(\\frac{2}{3})\\pi(0.60)^3$\nAnswer: $F_V = 4.44\\text{ kN}$, downward\n$8.87\\text{ kN}$ uses a full sphere. $6.66\\text{ kN}$ uses a cylinder of length $r$. $26.6\\text{ kN}$ is the horizontal component on the circular projection.",
+  "difficulty": "medium",
+  "topic": "Hydrostatic pressure, gates and dams",
+  "reference": "Hydrostatic force on curved surfaces",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-042",
+  "question": "The V-shaped concrete channel shown has side slopes of $1.5$ horizontal to $1$ vertical and Manning $n = 0.015$. It carries $4.0\\text{ m}^3\\text{/s}$. Using $g = 9.81\\text{ m/s}^2$, what bed slope makes uniform flow occur exactly at critical depth?",
+  "options": [
+   "$0.00138$",
+   "$0.00271$",
+   "$0.00347$",
+   "$0.00108$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $Q = 4.0\\text{ m}^3\\text{/s}$; $z = 1.5$; $n = 0.015$\nFormula: Critical: $Q^2/g = A^3/T = z^2 y^5/2$; then $S = \\left(\\dfrac{nV}{R^{2/3}}\\right)^2$\nSubstitution: $y_c = 1.077\\text{ m}$; $A = 1.740\\text{ m}^2$; $P = 2y\\sqrt{1+z^2} = 3.884\\text{ m}$; $V = 2.299\\text{ m/s}$\nAnswer: $S_c = 0.00347$\n$0.00108$ takes $R$ equal to the depth. $0.00271$ takes $R = y/2$, the hydraulic depth. $0.00138$ counts only one side in the wetted perimeter.",
+  "difficulty": "hard",
+  "topic": "Flow in pipes and open channels",
+  "reference": "Critical flow and Manning formula",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "channel",
+    "shape": "triangle",
+    "b": 0,
+    "y": 1.2,
+    "z": 1.5,
+    "labels": {
+     "y": "depth",
+     "z": "1.5"
+    }
+   }
+  }
+ },
+ {
+  "id": "chge-b02-043",
+  "question": "A smooth vertical wall retains the $6\\text{ m}$ of saturated clay shown ($c_u = 20\\text{ kPa}$, $\\phi_u = 0$). Tension cracks have opened to their full theoretical depth and then filled with rainwater; the clay no longer pulls on the wall there. Using $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the total short-term thrust per metre of wall?",
+  "options": [
+   "$153\\text{ kN}$",
+   "$84\\text{ kN}$",
+   "$128\\text{ kN}$",
+   "$177\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $H = 6$; $\\gamma = 18$; $c_u = 20\\text{ kPa}$; $K_a = 1$\nFormula: $z_c = 2c/\\gamma$; $P = \\frac{1}{2}(\\gamma H - 2c)(H - z_c) + \\frac{1}{2}\\gamma_w z_c^2$\nSubstitution: $z_c = 2.22\\text{ m}$; soil $= \\frac{1}{2}(68)(3.78) = 128$; water $= 24$\nAnswer: $P = 153\\text{ kN}$\n$128\\text{ kN}$ leaves the water out of the cracks. $84\\text{ kN}$ lets the tension zone reduce the thrust, $\\frac{1}{2}\\gamma H^2 - 2cH$. $177\\text{ kN}$ is water pressure alone over the full wall.",
+  "difficulty": "hard",
+  "topic": "Stresses in soil and lateral earth pressure",
+  "reference": "Active pressure in cohesive soil with tension cracks",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 6,
+     "name": "Saturated clay",
+     "kind": "clay",
+     "props": [
+      "γ = 18 kN/m³",
+      "cu = 20 kPa"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "chge-b02-044",
+  "question": "Water flows at a constant total rate through two parallel pipes between junctions. A valve in one branch is then partly closed. How do the flow in the other branch and the head loss between the junctions change?",
+  "options": [
+   "Its flow is unchanged and the head loss increases",
+   "Its flow increases and the head loss is unchanged",
+   "Its flow decreases and the head loss decreases",
+   "Its flow increases and the head loss increases"
+  ],
+  "answer": 3,
+  "explanation": "Throttling raises the resistance of one branch, so more of the fixed total must pass through the other. That branch now loses more head, and both branches share the same loss between junctions. An unchanged head loss cannot carry a larger flow in the open branch, and an unchanged or smaller flow there would not satisfy continuity.",
+  "difficulty": "medium",
+  "topic": "Flow in pipes and open channels",
+  "reference": "Parallel pipe systems",
+  "category": "theory"
+ },
+ {
+  "id": "chge-b02-045",
+  "question": "A submerged plane gate is lowered deeper into still water while its slope stays the same. What happens to the hydrostatic force on it and to the distance between its centroid and its center of pressure?",
+  "options": [
+   "The force increases and the distance increases",
+   "The force increases and the distance is unchanged",
+   "The force is unchanged and the distance decreases",
+   "The force increases and the distance decreases"
+  ],
+  "answer": 3,
+  "explanation": "The force is $\\gamma\\bar h A$, so it grows with the depth of the centroid. The offset $I_g/(\\bar y A)$ has the centroid distance $\\bar y$ in the denominator, so the center of pressure moves closer to the centroid. A distance that grows or stays fixed ignores $\\bar y$, and a constant force ignores the higher average pressure.",
+  "difficulty": "medium",
+  "topic": "Hydrostatic pressure, gates and dams",
+  "reference": "Center of pressure of plane surfaces",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "chge-b02-046",
+  "question": "A closed rectangular tank $3.0\\text{ m}$ long and $1.2\\text{ m}$ high is completely full of water and has a small open vent at its top front corner. It accelerates forward at $3.0\\text{ m/s}^2$. Using $\\rho = 1000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$, what is the gage pressure at the bottom rear corner?",
+  "options": [
+   "$9.0\\text{ kPa}$",
+   "$11.8\\text{ kPa}$",
+   "$20.8\\text{ kPa}$",
+   "$2.8\\text{ kPa}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $L = 3.0\\text{ m}$; $H = 1.2\\text{ m}$; $a = 3.0\\text{ m/s}^2$\nFormula: $p = \\rho a L + \\rho g H$, measured from the vent; pressure rises toward the rear\nSubstitution: $p = 1000(3.0)(3.0) + 1000(9.81)(1.2)$\nAnswer: $p = 20.8\\text{ kPa}$\n$11.8\\text{ kPa}$ is the static value. $9.0\\text{ kPa}$ is only the inertial part. $2.8\\text{ kPa}$ lets the pressure fall toward the rear.",
+  "difficulty": "medium",
+  "topic": "Buoyancy, flotation and relative equilibrium",
+  "reference": "Relative equilibrium: horizontal acceleration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-047",
+  "question": "The loose sand layer shown has $e_{max} = 0.90$ and $e_{min} = 0.50$. Vibroflotation raises its relative density from $35\\%$ to $70\\%$ with no lateral movement and no sand added. How much does the ground surface drop?",
+  "options": [
+   "$368\\text{ mm}$",
+   "$700\\text{ mm}$",
+   "$398\\text{ mm}$",
+   "$432\\text{ mm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $H = 5\\text{ m}$; $D_r$ from $35\\%$ to $70\\%$\nFormula: $e = e_{max} - D_r(e_{max} - e_{min})$; $\\Delta H = H\\dfrac{e_1 - e_2}{1 + e_1}$\nSubstitution: $e_1 = 0.76$; $e_2 = 0.62$; $\\Delta H = 5(0.14/1.76)$\nAnswer: $\\Delta H = 398\\text{ mm}$\n$700\\text{ mm}$ omits $1 + e$. $432\\text{ mm}$ divides by $1 + e_2$. $368\\text{ mm}$ divides by $1 + e_{max}$.",
+  "difficulty": "hard",
+  "topic": "Soil properties and phase relations",
+  "reference": "Relative density and volume change",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 5,
+     "name": "Loose sand",
+     "kind": "sand",
+     "props": [
+      "Dr = 35%"
+     ]
+    },
+    {
+     "thickness": 2,
+     "name": "Dense gravel",
+     "kind": "gravel",
+     "props": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "chge-b02-048",
+  "question": "A smooth vertical wall $5\\text{ m}$ high retains level dry sand ($\\gamma = 18\\text{ kN/m}^3$, $\\phi = 30^\\circ$) that carries a uniform surcharge of $20\\text{ kPa}$. Using Rankine active pressure, how high above the base of the wall does the resultant thrust act?",
+  "options": [
+   "$1.67\\text{ m}$",
+   "$2.08\\text{ m}$",
+   "$1.92\\text{ m}$",
+   "$2.24\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $H = 5\\text{ m}$; $\\gamma = 18$; $\\phi = 30^\\circ$; $q = 20\\text{ kPa}$\nFormula: $K_a = 1/3$; $P_q = K_a q H$ at $H/2$; $P_s = \\frac{1}{2}K_a\\gamma H^2$ at $H/3$; $\\bar y = \\dfrac{\\Sigma P y}{\\Sigma P}$\nSubstitution: $P_q = 33.33$, $P_s = 75.0\\text{ kN}$; $\\bar y = [33.33(2.5) + 75(1.667)]/108.33$\nAnswer: $\\bar y = 1.92\\text{ m}$\n$1.67\\text{ m}$ ignores the surcharge. $2.08\\text{ m}$ averages the two arms without weighting by force. $2.24\\text{ m}$ swaps the two arms.",
+  "difficulty": "medium",
+  "topic": "Stresses in soil and lateral earth pressure",
+  "reference": "Rankine active pressure with surcharge",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "chge-b02-049",
+  "question": "A $25\\text{ mm}$ oedometer specimen drained top and bottom reaches $60\\%$ consolidation in $12\\text{ minutes}$. The same clay forms the $6\\text{ m}$ stratum shown, which drains only upward. Using $T_v = (\\pi/4)U^2$ up to $60\\%$ and $T_v = 1.781 - 0.933\\log(100 - U\\%)$ above, how long will the stratum take to reach $90\\%$ consolidation?",
+  "options": [
+   "$11.8\\text{ years}$",
+   "$15.8\\text{ years}$",
+   "$5.3\\text{ years}$",
+   "$3.9\\text{ years}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: Lab $H_{dr} = 12.5\\text{ mm}$, $t_{60} = 12\\text{ min}$; field $H_{dr} = 6\\text{ m}$\nFormula: $t_{90} = t_{60}\\,\\dfrac{T_{90}}{T_{60}}\\left(\\dfrac{H_f}{H_l}\\right)^2$\nSubstitution: $T_{60} = 0.283$; $T_{90} = 0.848$; $t = 12(3.00)(480)^2\\text{ min}$\nAnswer: $t = 15.8\\text{ years}$\n$11.8$ uses $T_v$ proportional to $U^2$ up to $90\\%$. $5.3$ ignores the change in $U$. $3.9$ halves the field drainage path as if both faces drained.",
+  "difficulty": "hard",
+  "topic": "Compaction, consolidation and settlement",
+  "reference": "Terzaghi one-dimensional consolidation",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 2,
+     "name": "Sand",
+     "kind": "sand",
+     "props": []
+    },
+    {
+     "thickness": 6,
+     "name": "Clay",
+     "kind": "clay",
+     "props": []
+    },
+    {
+     "thickness": 2,
+     "name": "Impervious rock",
+     "kind": "rock",
+     "props": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "chge-b02-050",
+  "question": "The concrete gravity dam shown is $10\\text{ m}$ high, with a $2\\text{ m}$ crest, a $7\\text{ m}$ base and a vertical upstream face. Concrete weighs $23.5\\text{ kN/m}^3$ and $\\gamma_w = 9.81\\text{ kN/m}^3$. The coefficient of friction at the base is $0.65$. Uplift varies linearly from full headwater pressure at the heel to zero at the toe, and there is no tailwater. What is the greatest water depth that keeps a factor of safety of $1.5$ against sliding?",
+  "options": [
+   "$9.78\\text{ m}$",
+   "$9.67\\text{ m}$",
+   "$8.27\\text{ m}$",
+   "$7.10\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $W = 23.5(\\frac{2+7}{2})(10) = 1057.5\\text{ kN/m}$; $\\mu = 0.65$; $FS = 1.5$\nFormula: $FS = \\dfrac{\\mu (W - U)}{P}$, with $U = \\frac{1}{2}\\gamma_w h B$ and $P = \\frac{1}{2}\\gamma_w h^2$\nSubstitution: $1.5(4.905h^2) = 0.65(1057.5 - 34.34h)$\nAnswer: $h = 8.27\\text{ m}$\n$9.67\\text{ m}$ ignores uplift. $7.10\\text{ m}$ applies full headwater uplift over the whole base. $9.78\\text{ m}$ is the depth for a factor of safety of only $1.0$.",
+  "difficulty": "hard",
+  "topic": "Hydrostatic pressure, gates and dams",
+  "reference": "Gravity dam stability: sliding with uplift",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "wall",
+   "profile": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 10
+    },
+    {
+     "x": 2,
+     "y": 10
+    },
+    {
+     "x": 7,
+     "y": 0
+    }
+   ],
+   "left": [
+    {
+     "kind": "water",
+     "top": 6,
+     "label": "depth h"
+    }
+   ],
+   "dims": [
+    {
+     "from": {
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "x": 7,
+      "y": 0
+     },
+     "label": "7 m"
+    },
+    {
+     "from": {
+      "x": 0,
+      "y": 10
+     },
+     "to": {
+      "x": 2,
+      "y": 10
+     },
+     "label": "2 m"
+    },
+    {
+     "from": {
+      "x": 7,
+      "y": 0
+     },
+     "to": {
+      "x": 7,
+      "y": 10
+     },
+     "label": "10 m"
+    }
+   ]
+  }
+ }
+]
