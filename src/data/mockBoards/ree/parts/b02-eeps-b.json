@@ -31,44 +31,7 @@
     "topic": "Power system analysis",
     "reference": "Kron reduction",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "oneline",
-      "buses": [
-        {
-          "id": "1",
-          "x": 0,
-          "y": 0,
-          "label": "1"
-        },
-        {
-          "id": "3",
-          "x": 4,
-          "y": 0,
-          "label": "3"
-        },
-        {
-          "id": "2",
-          "x": 8,
-          "y": 0,
-          "label": "2"
-        }
-      ],
-      "branches": [
-        {
-          "from": "1",
-          "to": "3",
-          "kind": "line",
-          "label": "Y13 = j4"
-        },
-        {
-          "from": "3",
-          "to": "2",
-          "kind": "line"
-        }
-      ],
-      "devices": []
-    }
+    "math": true
   },
   {
     "id": "eeps-b02-053",
@@ -140,12 +103,14 @@
         {
           "bus": "1",
           "kind": "load",
-          "side": "up"
+          "side": "up",
+          "label": "18 + j24 Ω Δ"
         },
         {
           "bus": "1",
           "kind": "load",
-          "side": "down"
+          "side": "down",
+          "label": "10 Ω Y"
         }
       ]
     }
@@ -186,12 +151,14 @@
         {
           "bus": "1",
           "kind": "load",
-          "side": "right"
+          "side": "right",
+          "label": "60 kW, 0.60 lag"
         },
         {
           "bus": "1",
           "kind": "capacitor",
-          "side": "down"
+          "side": "down",
+          "label": "100 kvar"
         }
       ]
     }
@@ -249,18 +216,18 @@
   },
   {
     "id": "eeps-b02-060",
-    "question": "Line a of a three-wire feeder opens. The other line currents are $I_b = 10\\angle -90^\\circ\\text{ A}$ and $I_c = 10\\angle 90^\\circ\\text{ A}$. What is the magnitude of the negative-sequence current?",
+    "question": "A system has a combined speed droop of $0.050$ pu and a load damping constant of $1.0$ pu, both on the same base. Load suddenly rises by $0.10$ pu. With governor action only, what is the steady-state fall in frequency on a $60\\text{ Hz}$ system?",
     "options": [
-      "$5.77\\text{ A}$",
-      "$3.33\\text{ A}$",
-      "$10.0\\text{ A}$",
-      "$17.3\\text{ A}$"
+      "$0.286\\text{ Hz}$",
+      "$0.300\\text{ Hz}$",
+      "$6.00\\text{ Hz}$",
+      "$0.316\\text{ Hz}$"
     ],
     "answer": 0,
-    "explanation": "Given: $I_a = 0$, $I_b = -I_c$, $10$ A\nFormula: $I_2 = (I_a + a^2I_b + aI_c)/3$\nSubstitution: $|a - a^2|(10)/3 = 17.32/3$\nAnswer: $5.77\\text{ A}$.\n$3.33\\text{ A}$ divides one line current by three. $10.0\\text{ A}$ takes the line current itself as the sequence current. $17.3\\text{ A}$ omits the factor of one third.",
+    "explanation": "Given: $R = 0.050$, $D = 1.0$, $\\Delta P_L = 0.10$ pu, 60 Hz\nFormula: $\\Delta f = -\\Delta P_L/(1/R + D)$\nSubstitution: $0.10/21 = 0.004762$ pu; $\\times 60$\nAnswer: $0.286\\text{ Hz}$.\n$0.300\\text{ Hz}$ leaves out the load damping. $6.00\\text{ Hz}$ leaves out the governors. $0.316\\text{ Hz}$ subtracts the damping from $1/R$.",
     "difficulty": "medium",
     "topic": "Power system analysis",
-    "reference": "Symmetrical components: open conductor",
+    "reference": "Steady-state load-frequency response",
     "category": "problem",
     "math": true
   },
@@ -434,111 +401,20 @@
   },
   {
     "id": "eeps-b02-063",
-    "question": "In the circuit shown, the dependent source drives $20I_1$ into the middle node, where $I_1$ is the current entering terminal a. What resistance is seen between a and b?",
+    "question": "A $300\\text{ V}$ supply feeds a three-resistor series divider giving taps of $200\\text{ V}$ and $100\\text{ V}$. The $200\\text{ V}$ tap supplies $20\\text{ mA}$, the $100\\text{ V}$ tap supplies $10\\text{ mA}$ and the bleeder current in the bottom resistor is $5\\text{ mA}$. What is the resistance between the two taps?",
     "options": [
-      "$2.05\\text{ kΩ}$",
-      "$23.0\\text{ kΩ}$",
-      "$3.00\\text{ kΩ}$",
-      "$22.0\\text{ kΩ}$"
+      "$20.0\\text{ kΩ}$",
+      "$6.67\\text{ kΩ}$",
+      "$2.86\\text{ kΩ}$",
+      "$4.00\\text{ kΩ}$"
     ],
     "answer": 1,
-    "explanation": "Given: $2$ kΩ, $1$ kΩ, source $20I_1$\nFormula: $V = I_1R_1 + (1 + 20)I_1R_2$\nSubstitution: $R_{in} = 2 + 21(1)$ kΩ\nAnswer: $23.0\\text{ kΩ}$.\n$3.00\\text{ kΩ}$ ignores the dependent source and adds the resistors. $22.0\\text{ kΩ}$ multiplies $R_2$ by 20 and omits the input current itself. $2.05\\text{ kΩ}$ divides $R_2$ by 21 instead of multiplying.",
+    "explanation": "Given: taps 200 V (20 mA) and 100 V (10 mA), bleeder 5 mA\nFormula: current between taps $=$ bleeder $+$ $100\\text{ V}$ load; $R = \\Delta V/I$\nSubstitution: $100/(0.005 + 0.010)$\nAnswer: $6.67\\text{ kΩ}$.\n$20.0\\text{ kΩ}$ uses the bleeder current alone. $2.86\\text{ kΩ}$ is the top resistor, which carries all $35\\text{ mA}$. $4.00\\text{ kΩ}$ adds the $200\\text{ V}$ load to the bleeder instead of the $100\\text{ V}$ load.",
     "difficulty": "hard",
     "topic": "Electric circuits 1: DC and transients",
-    "reference": "Input resistance with a dependent source",
+    "reference": "Loaded voltage divider",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "circuit",
-      "elements": [
-        {
-          "kind": "resistor",
-          "from": [
-            0,
-            3
-          ],
-          "to": [
-            3,
-            3
-          ],
-          "label": "2 kΩ",
-          "current": "I1"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            3,
-            3
-          ],
-          "to": [
-            3,
-            0
-          ],
-          "label": "1 kΩ"
-        },
-        {
-          "kind": "dependent-current",
-          "from": [
-            6,
-            0
-          ],
-          "to": [
-            6,
-            3
-          ],
-          "label": "20I1"
-        },
-        {
-          "kind": "wire",
-          "from": [
-            3,
-            3
-          ],
-          "to": [
-            6,
-            3
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            3,
-            0
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            3,
-            0
-          ],
-          "to": [
-            6,
-            0
-          ]
-        }
-      ],
-      "terminals": [
-        {
-          "at": [
-            0,
-            3
-          ],
-          "label": "a"
-        },
-        {
-          "at": [
-            0,
-            0
-          ],
-          "label": "b"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "eeps-b02-064",
@@ -559,58 +435,20 @@
   },
   {
     "id": "eeps-b02-065",
-    "question": "A $100\\text{ kV}$ surge travelling on an overhead line of $400\\,\\Omega$ surge impedance reaches the junction with a long cable of $50\\,\\Omega$ surge impedance. What voltage is transmitted into the cable?",
+    "question": "A fault on a $100\\text{ km}$ line sends surges to both ends at $290\\text{ m/µs}$. The surge reaches end A $80\\text{ µs}$ before it reaches end B. How far from end A is the fault?",
     "options": [
-      "$11.1\\text{ kV}$",
-      "$22.2\\text{ kV}$",
-      "$178\\text{ kV}$",
-      "$77.8\\text{ kV}$"
+      "$61.6\\text{ km}$",
+      "$38.4\\text{ km}$",
+      "$23.2\\text{ km}$",
+      "$76.8\\text{ km}$"
     ],
     "answer": 1,
-    "explanation": "Given: $V = 100$ kV, $Z_1 = 400$, $Z_2 = 50\\,\\Omega$\nFormula: $V_t = 2Z_2V/(Z_1 + Z_2)$\nSubstitution: $100(100/450)$\nAnswer: $22.2\\text{ kV}$.\n$77.8\\text{ kV}$ gives the size of the reflected wave. $11.1\\text{ kV}$ treats the junction as a plain voltage divider and omits the factor of 2. $178\\text{ kV}$ uses the line impedance in the numerator.",
+    "explanation": "Given: $L = 100$ km, $v = 0.290$ km/µs, $\\Delta t = 80$ µs\nFormula: $d_A = (L - v\\Delta t)/2$\nSubstitution: $(100 - 23.2)/2$\nAnswer: $38.4\\text{ km}$.\n$61.6\\text{ km}$ is the distance from end B. $23.2\\text{ km}$ is only the path difference $v\\Delta t$. $76.8\\text{ km}$ forgets to halve.",
     "difficulty": "medium",
     "topic": "Power system analysis",
-    "reference": "Travelling waves at a junction",
+    "reference": "Travelling-wave fault location",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "oneline",
-      "buses": [
-        {
-          "id": "1",
-          "x": 0,
-          "y": 0,
-          "label": "Source"
-        },
-        {
-          "id": "2",
-          "x": 4,
-          "y": 0,
-          "label": "Junction"
-        },
-        {
-          "id": "3",
-          "x": 8,
-          "y": 0,
-          "label": "Far end"
-        }
-      ],
-      "branches": [
-        {
-          "from": "1",
-          "to": "2",
-          "kind": "line",
-          "label": "400 Ω line"
-        },
-        {
-          "from": "2",
-          "to": "3",
-          "kind": "line",
-          "label": "50 Ω cable"
-        }
-      ],
-      "devices": []
-    }
+    "math": true
   },
   {
     "id": "eeps-b02-066",
@@ -748,7 +586,7 @@
       "To make sure the chosen motors represent every motor used in the industry"
     ],
     "answer": 1,
-    "explanation": "Random assignment protects the comparison from confounding by differences between units. That is the aim of random sampling from a population, not of assignment. Instrument precision is not affected by how units are allotted. Random assignment is what makes the two groups comparable; both are still needed.",
+    "explanation": "Random assignment protects the comparison from confounding by differences between units. Making the motors represent the whole industry is the aim of random sampling from a population, not of assignment. Instrument precision is not affected by how units are allotted. Random assignment is what makes the two groups comparable; both are still needed.",
     "difficulty": "easy",
     "topic": "Instrumentation, control and research methods",
     "reference": "Research methods: experimental design",
@@ -791,57 +629,20 @@
   },
   {
     "id": "eeps-b02-070",
-    "question": "A $25\\text{ MVA}$, $69/4.16\\text{ kV}$ transformer of $10\\%$ reactance is fed from a system whose fault level at $69\\text{ kV}$ is $1\\,500\\text{ MVA}$. What is the three-phase fault current at the $4.16\\text{ kV}$ terminals?",
+    "question": "A transformer of admittance $-j10$ pu has an off-nominal tap, modelled as an ideal $1.05:1$ transformer on the bus 1 side in series with that admittance. What is the element $Y_{11}$ it contributes to the bus admittance matrix?",
     "options": [
-      "$17.2\\text{ kA}$",
-      "$34.7\\text{ kA}$",
-      "$29.7\\text{ kA}$",
-      "$208\\text{ kA}$"
+      "$-j9.52\\text{ pu}$",
+      "$-j10.0\\text{ pu}$",
+      "$-j9.07\\text{ pu}$",
+      "$-j11.0\\text{ pu}$"
     ],
     "answer": 2,
-    "explanation": "Given: $S_{sc} = 1500$ MVA, $25$ MVA, $10\\%$, $4.16$ kV\nFormula: $X = X_s + X_t$ on a common base; $I = I_b/X$\nSubstitution: $X = 0.0667 + 0.40 = 0.4667$ pu on $100$ MVA\nAnswer: $29.7\\text{ kA}$.\n$34.7\\text{ kA}$ treats the $69$ kV system as an infinite source. $208\\text{ kA}$ applies the high-side fault level to the low-side bus. $17.2\\text{ kA}$ divides by 3 instead of $\\sqrt3$ for the line current.",
+    "explanation": "Given: $y = -j10$ pu, $a = 1.05$ on the bus 1 side\nFormula: $Y_{11} = y/a^2$, $Y_{12} = -y/a$, $Y_{22} = y$\nSubstitution: $-j10/1.1025$\nAnswer: $-j9.07\\text{ pu}$.\n$-j9.52\\text{ pu}$ divides by $a$ only. $-j10.0\\text{ pu}$ ignores the tap, which is right only for $Y_{22}$. $-j11.0\\text{ pu}$ multiplies by $a^2$.",
     "difficulty": "hard",
     "topic": "Power system analysis",
-    "reference": "Fault current through a transformer",
+    "reference": "Off-nominal tap transformer in the bus admittance matrix",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "oneline",
-      "buses": [
-        {
-          "id": "1",
-          "x": 0,
-          "y": 0,
-          "label": "69 kV"
-        },
-        {
-          "id": "2",
-          "x": 4,
-          "y": 0,
-          "label": "4.16 kV"
-        }
-      ],
-      "branches": [
-        {
-          "from": "1",
-          "to": "2",
-          "kind": "transformer",
-          "label": "25 MVA, 10%"
-        }
-      ],
-      "devices": [
-        {
-          "bus": "1",
-          "kind": "grid",
-          "side": "left",
-          "label": "1500 MVA"
-        }
-      ],
-      "fault": {
-        "bus": "2",
-        "label": "3-ph"
-      }
-    }
+    "math": true
   },
   {
     "id": "eeps-b02-071",
@@ -913,18 +714,18 @@
   },
   {
     "id": "eeps-b02-075",
-    "question": "A standard inverse relay, $t = TMS \\times \\dfrac{0.14}{M^{0.02} - 1}$, is set to pick up at $500\\text{ A}$ primary. It must operate in $0.60\\text{ s}$ for a $4\\,000\\text{ A}$ fault. What time multiplier setting is needed?",
+    "question": "A $1\\,200/5\\text{ A}$ CT must not saturate for a $24\\text{ kA}$ fault at an $X/R$ of $10$. The winding is $0.5\\,\\Omega$, the leads $0.8\\,\\Omega$ and the relay $0.2\\,\\Omega$. Using $V_k \\geq I_s R\\,(1 + X/R)$, what is the least knee-point voltage?",
     "options": [
-      "$0.182$",
-      "$0.311$",
-      "$0.202$",
-      "$2.21$"
+      "$1\\,650\\text{ V}$",
+      "$150\\text{ V}$",
+      "$1\\,500\\text{ V}$",
+      "$770\\text{ V}$"
     ],
     "answer": 0,
-    "explanation": "Given: pickup $500$ A, fault $4000$ A, $t = 0.60$ s\nFormula: $M = 8$; $TMS = t(M^{0.02} - 1)/0.14$\nSubstitution: $0.60(0.04247)/0.14$\nAnswer: $0.182$.\n$0.202$ uses 400 A as the pickup current. $0.311$ applies the very inverse curve instead. $2.21$ misreads the exponent 0.02 as 0.2.",
+    "explanation": "Given: ratio 1200/5, $I_f = 24$ kA, $R = 0.5 + 0.8 + 0.2 = 1.5\\,\\Omega$, $X/R = 10$\nFormula: $V_k \\geq I_sR(1 + X/R)$, $I_s = I_f/240$\nSubstitution: $100(1.5)(11)$\nAnswer: $1\\,650\\text{ V}$.\n$150\\text{ V}$ ignores the DC offset term. $1\\,500\\text{ V}$ uses $X/R$ without adding 1. $770\\text{ V}$ takes the total resistance as $0.7\\,\\Omega$, leaving out the $0.8\\,\\Omega$ of the leads.",
     "difficulty": "hard",
     "topic": "Power system analysis",
-    "reference": "Inverse time overcurrent relay",
+    "reference": "CT knee-point voltage",
     "category": "problem",
     "math": true
   },
@@ -1052,7 +853,7 @@
       "$4.80\\text{ V}$"
     ],
     "answer": 2,
-    "explanation": "Given: $18$ V, $3$, $6$, $4\\,\\Omega$; $V_x - V_y = 2V_x$\nFormula: supernode: $\\dfrac{18 - V_x}{3} = \\dfrac{V_x}{6} + \\dfrac{V_y}{4}$, $V_y = -V_x$\nSubstitution: $6 = V_x(1/3 + 1/6 - 1/4)$\nAnswer: $24.0\\text{ V}$.\n$8.00\\text{ V}$ takes the dependent source as raising node y above node x. $12.0\\text{ V}$ leaves the $4\\,\\Omega$ resistor out of the supernode equation. $4.80\\text{ V}$ sets the voltage of node y to $3V_x$.",
+    "explanation": "Given: $18$ V, $3$, $6$, $4\\,\\Omega$; $V_x - V_y = 2V_x$\nFormula: supernode: $\\dfrac{18 - V_x}{3} = \\dfrac{V_x}{6} + \\dfrac{V_y}{4}$, $V_y = -V_x$\nSubstitution: $6 = V_x(1/3 + 1/6 - 1/4)$\nAnswer: $24.0\\text{ V}$.\n$4.80\\text{ V}$ takes the dependent source as raising node y above node x. $12.0\\text{ V}$ leaves the $4\\,\\Omega$ resistor out of the supernode equation. $8.00\\text{ V}$ replaces the dependent source with a plain wire.",
     "difficulty": "hard",
     "topic": "Electric circuits 1: DC and transients",
     "reference": "Supernode with a dependent source",
@@ -1153,18 +954,18 @@
   },
   {
     "id": "eeps-b02-080",
-    "question": "A transistor has a maximum junction temperature of $150^\\circ\\text{C}$, $\\theta_{jc} = 0.7$, $\\theta_{cs} = 0.2$ and $\\theta_{sa} = 1.6$ degrees per watt. In a $55^\\circ\\text{C}$ enclosure, what is the largest power it may dissipate?",
+    "question": "An SCR has an on-state rating of $35\\text{ A}$ rms. It conducts half sine waves over the full $180^\\circ$. What is the largest average current it may carry without exceeding the rms rating?",
     "options": [
-      "$136\\text{ W}$",
-      "$60.0\\text{ W}$",
-      "$38.0\\text{ W}$",
-      "$50.0\\text{ W}$"
+      "$35.0\\text{ A}$",
+      "$24.7\\text{ A}$",
+      "$22.3\\text{ A}$",
+      "$31.5\\text{ A}$"
     ],
     "answer": 2,
-    "explanation": "Given: $T_j = 150$, $T_a = 55^\\circ$C, $\\Sigma\\theta = 2.5$\nFormula: $P = (T_j - T_a)/\\Sigma\\theta$\nSubstitution: $95/2.5$\nAnswer: $38.0\\text{ W}$.\n$50.0\\text{ W}$ takes the ambient as $25^\\circ$C. $136\\text{ W}$ uses only the junction-to-case resistance. $60.0\\text{ W}$ leaves the ambient temperature out.",
+    "explanation": "Given: $I_{rms} = 35$ A, half sine wave\nFormula: $I_{rms} = I_m/2$, $I_{av} = I_m/\\pi$, so $I_{av} = 2I_{rms}/\\pi$\nSubstitution: $2(35)/\\pi$\nAnswer: $22.3\\text{ A}$.\n$35.0\\text{ A}$ takes average equal to rms. $24.7\\text{ A}$ divides by $\\sqrt2$. $31.5\\text{ A}$ applies the full-wave sine form factor of 1.11.",
     "difficulty": "medium",
     "topic": "Electrical devices and industrial electronics",
-    "reference": "Thermal rating of power devices",
+    "reference": "SCR current ratings and form factor",
     "category": "problem",
     "math": true
   },
@@ -1246,7 +1047,7 @@
       "From -14 V to 0 V, the positive peak being held at ground level"
     ],
     "answer": 3,
-    "explanation": "The diode conducts on the positive peak and charges the capacitor to 10 V, which then subtracts from the input: $+10 - 10 = 0$ and $-4 - 10 = -14$ V. That needs the diode reversed, with its cathode at the output. A clipper removes part of the wave; a clamper shifts it and keeps the 14 V swing. That is what a series capacitor with no diode would give for a symmetrical square wave.",
+    "explanation": "The diode conducts on the positive peak and charges the capacitor to 10 V, which then subtracts from the input: $+10 - 10 = 0$ and $-4 - 10 = -14$ V. Swinging from 0 V to +14 V needs the diode reversed, with its cathode at the output. A clipper removes part of the wave; a clamper shifts it and keeps the 14 V swing. A swing of -7 V to +7 V is what a series capacitor with no diode gives for an equal-time square wave.",
     "difficulty": "medium",
     "topic": "Electronics and communications",
     "reference": "Diode clamping circuits",
@@ -1272,51 +1073,52 @@
   },
   {
     "id": "eeps-b02-087",
-    "question": "A unity feedback system has $G(s) = \\dfrac{K}{s(s + 8)}$. What value of $K$ gives a $10\\%$ overshoot to a unit step?",
+    "question": "A plant $G(s) = \\dfrac{1}{(s + 1)^3}$ is tuned by the Ziegler-Nichols ultimate-cycle rules, $K_p = 0.6K_u$ and $T_i = T_u/2$. What integral gain $K_i = K_p/T_i$ results for the PID controller?",
     "options": [
-      "$183$",
-      "$45.8$",
-      "$1\\,600$",
-      "$6.77$"
+      "$1.32\\text{ s}^{-1}$",
+      "$2.65\\text{ s}^{-1}$",
+      "$4.41\\text{ s}^{-1}$",
+      "$8.71\\text{ s}^{-1}$"
     ],
     "answer": 1,
-    "explanation": "Given: $G = K/(s(s + 8))$, $M_p = 0.10$\nFormula: $M_p = e^{-\\pi\\zeta/\\sqrt{1 - \\zeta^2}}$; $\\omega_n^2 = K$, $2\\zeta\\omega_n = 8$\nSubstitution: $\\zeta = 0.591$, $\\omega_n = 6.77$\nAnswer: $45.8$.\n$183$ takes $2\\zeta\\omega_n$ as $\\zeta\\omega_n$. $6.77$ gives the natural frequency rather than the gain. $1\\,600$ takes the damping ratio as 0.10.",
+    "explanation": "Given: $G = 1/(s + 1)^3$\nFormula: $s^3 + 3s^2 + 3s + 1 + K = 0$ oscillates at $K_u = 8$, $\\omega_u = \\sqrt3$\nSubstitution: $T_u = 3.628$ s, $K_p = 4.8$, $T_i = 1.814$ s\nAnswer: $2.65\\text{ s}^{-1}$.\n$1.32\\text{ s}^{-1}$ takes $T_i$ equal to $T_u$. $4.41\\text{ s}^{-1}$ uses $K_u$ for $K_p$. $8.71\\text{ s}^{-1}$ multiplies $K_p$ by $T_i$.",
     "difficulty": "hard",
     "topic": "Instrumentation, control and research methods",
-    "reference": "Second-order overshoot design",
+    "reference": "Ziegler-Nichols tuning",
     "category": "problem",
     "math": true
   },
   {
     "id": "eeps-b02-088",
-    "question": "A customer in the Philippines installs a rooftop solar system and applies to export surplus energy under net metering. What is the largest renewable energy system size that net metering covers?",
+    "question": "Compared with a lamp of $6\\,500\\text{ K}$ correlated colour temperature, what is the light of a $2\\,700\\text{ K}$ lamp like?",
     "options": [
-      "A system of up to 500 kW installed by a qualified end-user",
-      "A system of up to 10 kW installed by a qualified end-user",
-      "A system of up to 100 kW installed by a qualified end-user",
-      "A system of up to 1,000 kW installed by a qualified end-user"
+      "A cooler white that looks more bluish than the other",
+      "A brighter white that gives more lumens for each watt",
+      "A warmer white that looks more yellowish or reddish",
+      "A truer white that renders every object colour better"
     ],
     "answer": 2,
-    "explanation": "Net metering covers renewable energy systems of up to 100 kW installed by qualified end-users. The limit is ten times larger than this. Larger systems fall outside net metering. Net metering is for small end-user systems, not megawatt plants.",
+    "explanation": "A low correlated colour temperature looks warm, toward yellow and red, and a high one looks cool and bluish, so the bluish description belongs to the 6 500 K lamp. Lumens per watt is luminous efficacy, which colour temperature alone does not fix. Faithfulness of object colours is measured by the colour rendering index, a separate property.",
     "difficulty": "easy",
     "topic": "Electrical systems and illumination design",
-    "reference": "PEC-193 (net metering rules)",
-    "category": "theory"
+    "reference": "Correlated colour temperature",
+    "category": "theory",
+    "math": true
   },
   {
     "id": "eeps-b02-089",
-    "question": "Two alternators are in parallel on an isolated bus. The voltage regulator of one is raised and nothing else is changed, so bus voltage is allowed to rise. What happens to the reactive power shared?",
+    "question": "Why are the rotor bars of a squirrel-cage induction motor usually skewed?",
     "options": [
-      "That machine takes less reactive load since its terminal voltage is up",
-      "That machine takes more of the reactive load while the other takes less",
-      "That machine takes more of the real load while the other takes less",
-      "Both machines take more reactive load in the same proportion as before"
+      "To raise the starting torque by adding much resistance to the bars",
+      "To reduce cogging and magnetic noise from the slot harmonics",
+      "To let an external resistance be connected for speed control",
+      "To remove the need for slip between the rotor and stator field"
     ],
     "answer": 1,
-    "explanation": "Excitation controls the reactive share: the more highly excited machine supplies more vars. Real load is set by the governors and prime movers, not by excitation. Raising one excitation alone shifts the share toward that machine. A higher excitation emf pushes more lagging current out of that machine.",
+    "explanation": "Skewing spreads each bar across a range of the stator slot positions, so slot-harmonic torques largely cancel: the motor runs quieter and is less likely to lock or cog at starting. It changes bar resistance only slightly. External resistance needs a wound rotor with slip rings. An induction motor always needs slip to induce rotor current.",
     "difficulty": "medium",
     "topic": "Electrical machines 2: AC machines",
-    "reference": "Parallel operation: reactive sharing",
+    "reference": "Squirrel-cage rotor construction",
     "category": "theory"
   },
   {
@@ -1398,164 +1200,20 @@
   },
   {
     "id": "eeps-b02-092",
-    "question": "The circuit shown has reached steady state from a DC source. What current flows through the inductor?",
+    "question": "A $900\\,\\Omega$ resistance is made of a carbon resistor, $\\alpha = -0.0005$ per $^\\circ\\text{C}$, in series with a copper one, $\\alpha = 0.0040$ per $^\\circ\\text{C}$, both at $20^\\circ\\text{C}$. What copper resistance keeps the total unchanged with temperature?",
     "options": [
-      "$0.750\\text{ A}$",
-      "$1.00\\text{ A}$",
-      "$1.80\\text{ A}$",
-      "$0.500\\text{ A}$"
+      "$800\\,\\Omega$",
+      "$113\\,\\Omega$",
+      "$450\\,\\Omega$",
+      "$100\\,\\Omega$"
     ],
     "answer": 3,
-    "explanation": "Given: $30$ V, $10\\,\\Omega$; branches $15\\,\\Omega$, $30\\,\\Omega$ + L, $20\\,\\Omega$ + C\nFormula: at steady state L is a short and C is open\nSubstitution: $V_n = 30(10)/(10 + 10) = 15$ V\nAnswer: $0.500\\text{ A}$.\n$0.750\\text{ A}$ treats the 15 Ω resistor as disconnected. $1.80\\text{ A}$ treats the capacitor as a short circuit and takes the whole source current. $1.00\\text{ A}$ gives the current of the 15 Ω resistor.",
+    "explanation": "Given: total $900\\,\\Omega$, $\\alpha_{Cu} = 0.0040$, $\\alpha_C = -0.0005$\nFormula: $R_{Cu}\\alpha_{Cu} + R_C\\alpha_C = 0$\nSubstitution: $0.0040R = 0.0005(900 - R)$\nAnswer: $100\\,\\Omega$.\n$800\\,\\Omega$ is the carbon part. $113\\,\\Omega$ divides $0.45$ by $0.0040$ alone, as if carbon made up the whole $900\\,\\Omega$. $450\\,\\Omega$ splits the total equally.",
     "difficulty": "medium",
     "topic": "Electric circuits 1: DC and transients",
-    "reference": "DC steady state with L and C",
+    "reference": "Temperature compensation of resistance",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "circuit",
-      "elements": [
-        {
-          "kind": "voltage-source",
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            0,
-            4
-          ],
-          "label": "30 V"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            0,
-            4
-          ],
-          "to": [
-            3,
-            4
-          ],
-          "label": "10 Ω"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            3,
-            4
-          ],
-          "to": [
-            3,
-            0
-          ],
-          "label": "15 Ω"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            6,
-            4
-          ],
-          "to": [
-            6,
-            2
-          ],
-          "label": "30 Ω"
-        },
-        {
-          "kind": "inductor",
-          "from": [
-            6,
-            2
-          ],
-          "to": [
-            6,
-            0
-          ],
-          "label": "L"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            9,
-            4
-          ],
-          "to": [
-            9,
-            2
-          ],
-          "label": "20 Ω"
-        },
-        {
-          "kind": "capacitor",
-          "from": [
-            9,
-            2
-          ],
-          "to": [
-            9,
-            0
-          ],
-          "label": "C"
-        },
-        {
-          "kind": "wire",
-          "from": [
-            3,
-            4
-          ],
-          "to": [
-            6,
-            4
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            6,
-            4
-          ],
-          "to": [
-            9,
-            4
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            3,
-            0
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            3,
-            0
-          ],
-          "to": [
-            6,
-            0
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            6,
-            0
-          ],
-          "to": [
-            9,
-            0
-          ]
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "eeps-b02-093",
@@ -1631,42 +1289,7 @@
     "topic": "Power system analysis",
     "reference": "Fault current through a delta-wye transformer",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "oneline",
-      "buses": [
-        {
-          "id": "1",
-          "x": 0,
-          "y": 0,
-          "label": "Δ"
-        },
-        {
-          "id": "2",
-          "x": 4,
-          "y": 0,
-          "label": "Y grounded"
-        }
-      ],
-      "branches": [
-        {
-          "from": "1",
-          "to": "2",
-          "kind": "transformer"
-        }
-      ],
-      "devices": [
-        {
-          "bus": "1",
-          "kind": "grid",
-          "side": "left"
-        }
-      ],
-      "fault": {
-        "bus": "2",
-        "label": "a-g"
-      }
-    }
+    "math": true
   },
   {
     "id": "eeps-b02-096",

@@ -64,8 +64,10 @@ def eeps_b02_059():
 
 
 def eeps_b02_060():
-    a=polar(1,120)
-    return abs((0 + a*a*polar(10,-90) + a*polar(10,90))/3)
+    df=0.0
+    for _ in range(20000):
+        df+=0.001*(-0.10-df/0.050-1.0*df)
+    return -df*60
 
 
 def eeps_b02_061():
@@ -79,8 +81,9 @@ def eeps_b02_062():
 
 
 def eeps_b02_063():
-    v,i=solve([('V','s',0,1),('R','s','n',2000),('F',0,'n',20,1),('R','n',0,1000)])
-    return 1/i[1]/1000
+    parts=[('V','s',0,300),('R','s','a',100/0.035),('R','a','b',100/0.015),('R','b',0,100/0.005),('I','a',0,0.020),('I','b',0,0.010)]
+    v,i=solve(parts)
+    return (v['a']-v['b'])/i[2]/1000
 
 
 def eeps_b02_064():
@@ -89,8 +92,12 @@ def eeps_b02_064():
 
 
 def eeps_b02_065():
-    gamma=(50-400)/(50+400)
-    return 100*(1+gamma)
+    lo,hi=0.0,100.0
+    for _ in range(60):
+        d=(lo+hi)/2
+        lag=((100-d)-d)/0.290
+        lo,hi=(d,hi) if lag>80 else (lo,d)
+    return (lo+hi)/2
 
 
 def eeps_b02_066():
@@ -108,8 +115,10 @@ def eeps_b02_069():
 
 
 def eeps_b02_070():
-    x=25/1500+0.10
-    return 25e6/(sqrt(3)*4160)/x/1000
+    y,a=-10j,1.05
+    v1,v2=1.0,0.0
+    i_secondary=(v1/a-v2)*y
+    return i_secondary/a
 
 
 def eeps_b02_071():
@@ -148,8 +157,8 @@ def eeps_b02_074():
 
 
 def eeps_b02_075():
-    m=4000/500
-    return 0.6*(m**0.02-1)/0.14
+    secondary=24000*5/1200
+    return secondary*(0.5+0.8+0.2)*(1+10)
 
 
 def eeps_b02_077():
@@ -169,7 +178,10 @@ def eeps_b02_079():
 
 
 def eeps_b02_080():
-    return (150-55)/(0.7+0.2+1.6)
+    n=100000
+    w=[max(0.0,sin(2*pi*(k+0.5)/n)) for k in range(n)]
+    rms=sqrt(sum(x*x for x in w)/n); av=sum(w)/n
+    return 35*av/rms
 
 
 def eeps_b02_081():
@@ -200,15 +212,10 @@ def eeps_b02_086():
 
 
 def eeps_b02_087():
-    def over(K):
-        wn=sqrt(K); z=8/(2*wn)
-        return exp(-pi*z/sqrt(1-z*z))
-    lo,hi=16.01,1000.0
-    for _ in range(100):
-        m=(lo+hi)/2
-        if over(m)<0.10: lo=m
-        else: hi=m
-    return lo
+    w=next(x for x in [sqrt(3)] if abs(((1j*x+1)**3).imag)<1e-9)
+    ku=-((1j*w+1)**3).real
+    tu=2*pi/w
+    return 0.6*ku/(tu/2)
 
 
 def eeps_b02_090():
@@ -226,8 +233,12 @@ def eeps_b02_091():
 
 
 def eeps_b02_092():
-    v,i=solve([('V','s',0,30),('R','s','n',10),('R','n',0,15),('R','n','m',30),('R','m',0,1e-9),('R','n','c',20),('R','c',0,1e12)])
-    return i[3]
+    total=lambda rc,dt: rc*(1+0.0040*dt)+(900-rc)*(1-0.0005*dt)
+    lo,hi=0.0,900.0
+    for _ in range(60):
+        mid=(lo+hi)/2
+        lo,hi=(mid,hi) if total(mid,50)<total(mid,0) else (lo,mid)
+    return (lo+hi)/2
 
 
 def eeps_b02_094():
