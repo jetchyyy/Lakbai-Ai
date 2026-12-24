@@ -378,3 +378,86 @@ def emat_262():
     pts = [(0.1, 1.2), (0.2, 2.0), (0.3, 3.1)]
     h = 1e-5
     return 0.5 * (_lagrange(pts, 0.2 + h) - _lagrange(pts, 0.2 - h)) / (2 * h)
+
+
+def _newton_cotes(ys, h, weights, factor):
+    return factor * h * sum(w * y for w, y in zip(weights, ys))
+
+
+def emat_263():
+    p = [40, 55, 90, 70, 45]
+    return sum((a + b) / 2 * 2 for a, b in zip(p, p[1:]))
+
+
+def emat_264():
+    ys = [exp(-(k / 4) ** 2) for k in range(5)]
+    # parabola through each pair of strips
+    return sum(_integral(lambda x, i=i: _lagrange([(j / 4, ys[j]) for j in (i, i + 1, i + 2)], x), i / 4, (i + 2) / 4, 2)
+               for i in (0, 2))
+
+
+def emat_265():
+    pts = [(x, sqrt(1 + x ** 3)) for x in range(4)]
+    return _integral(lambda x: _lagrange(pts, x), 0.0, 3.0, 100)
+
+
+def emat_266():
+    i = [0, 4, 7, 9, 8, 5, 2]
+    return sum(_integral(lambda t, k=k: _lagrange([(j, i[j]) for j in (k, k + 1, k + 2)], t), k, k + 2, 2)
+               for k in (0, 2, 4))
+
+
+def emat_268():
+    # fit T(h) = I + C h^2 to the two results and take h = 0
+    return _lagrange([(1.0 ** 2, 0.7600), (0.5 ** 2, 0.7925)], 0.0)
+
+
+def emat_269():
+    x = _root(lambda t: 3 * t * t - 1, 0.0, 1.0)     # zero of the Legendre polynomial P2
+    f = lambda u: u * exp(u)
+    return f(1 - x) + f(1 + x)
+
+
+def emat_271():
+    x, y = 0.0, 1.0
+    for _ in range(2):
+        y, x = y + 0.2 * (x + y), x + 0.2
+    return y
+
+
+def emat_272():
+    f = lambda v: (10 - v) / 0.5
+    return 0.2 * (f(0) + f(0 + 0.2 * f(0))) / 2
+
+
+def emat_273():
+    f = lambda x, y: y - x * x
+    return 1 + 0.4 * f(0.2, 1 + 0.2 * f(0, 1))
+
+
+def emat_274():
+    return _rk4(lambda x, y: -y * y, 0.0, 1.0, 0.5, 1)
+
+
+def emat_275():
+    return _root(lambda h: abs(1 - 50 * h) - 1, 0.001, 1.0)
+
+
+def emat_276():
+    pts = [(0.9, 2.70), (1.0, 3.00), (1.1, 3.36)]
+    h = 0.01
+    return (_lagrange(pts, 1 + h) - 2 * _lagrange(pts, 1.0) + _lagrange(pts, 1 - h)) / h ** 2
+
+
+def emat_277():
+    n = 1
+    while (2 - 1) * (1 / n) ** 2 * 2 / 12 > 1e-4:
+        n += 1
+    return n
+
+
+def emat_278():
+    f = [2 ** 2 + 0.5 ** 2 - 4, 2 * 0.5 - 1]
+    j = [[2 * 2, 2 * 0.5], [0.5, 2]]
+    dy = _det([[j[0][0], -f[0]], [j[1][0], -f[1]]]) / _det(j)
+    return 0.5 + dy
