@@ -1,0 +1,2797 @@
+[
+  {
+    "id": "cmst-011",
+    "question": "The figure shows the parabolic curve $y = 9 - x^2$ and the line $y = x + 3$, with $x$ and $y$ in metres. What is the area of the region enclosed between them?",
+    "options": [
+      "$15.83\\text{ m}^2$",
+      "$20.83\\text{ m}^2$",
+      "$33.33\\text{ m}^2$",
+      "$41.67\\text{ m}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: upper boundary $y = 9 - x^2$, lower boundary $y = x + 3$\nFormula: $A = \\int_{x_1}^{x_2} (y_{\\text{upper}} - y_{\\text{lower}})\\,dx$, where $9 - x^2 = x + 3$ gives $x = -3$ and $x = 2$\nSubstitution: $A = \\int_{-3}^{2} (6 - x - x^2)\\,dx = \\left[6x - \\frac{x^2}{2} - \\frac{x^3}{3}\\right]_{-3}^{2} = \\frac{22}{3} - \\left(-\\frac{27}{2}\\right) = \\frac{125}{6}$\nAnswer: $A = 20.83\\text{ m}^2$\n$15.83\\text{ m}^2$ uses $+x$ instead of $-x$ in the integrand; $33.33\\text{ m}^2$ integrates only the parabola above the x-axis from $-3$ to $2$; $41.67\\text{ m}^2$ doubles the enclosed area.",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Integral calculus: area between two curves",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = 9 - x²",
+          "points": [
+            [
+              -3.0,
+              0.0
+            ],
+            [
+              -2.5,
+              2.75
+            ],
+            [
+              -2.0,
+              5.0
+            ],
+            [
+              -1.5,
+              6.75
+            ],
+            [
+              -1.0,
+              8.0
+            ],
+            [
+              -0.5,
+              8.75
+            ],
+            [
+              0.0,
+              9.0
+            ],
+            [
+              0.5,
+              8.75
+            ],
+            [
+              1.0,
+              8.0
+            ],
+            [
+              1.5,
+              6.75
+            ],
+            [
+              2.0,
+              5.0
+            ]
+          ]
+        },
+        {
+          "label": "y = x + 3",
+          "points": [
+            [
+              -3.0,
+              0.0
+            ],
+            [
+              2.0,
+              5.0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": -3,
+          "y": 0,
+          "label": "(-3, 0)"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "label": "(2, 5)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-012",
+    "question": "An open-top rectangular concrete storage basin with a square base must hold $32\\text{ m}^3$ of water. Neglect wall thickness. What base side length minimizes the total interior surface area (base plus four walls)?",
+    "options": [
+      "$4.00\\text{ m}$",
+      "$3.17\\text{ m}$",
+      "$2.00\\text{ m}$",
+      "$5.04\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = x^2 h = 32\\text{ m}^3$, open top\nFormula: $A(x) = x^2 + 4xh = x^2 + \\frac{128}{x}$; set $A'(x) = 2x - \\frac{128}{x^2} = 0$\nSubstitution: $2x^3 = 128 \\implies x^3 = 64$\nAnswer: $x = 4.00\\text{ m}$\n$2.00\\text{ m}$ is the corresponding depth $h$; $3.17\\text{ m}$ is $\\sqrt[3]{32}$, which applies to a closed cube; $5.04\\text{ m}$ comes from doubling the wall area coefficient to $256$.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Differential calculus: optimization of surface area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-013",
+    "question": "Water is pumped into a vertical cylindrical tank of radius $2.5\\text{ m}$ at $0.40\\text{ m}^3\\text{/min}$ while leaking out at the bottom at $0.15\\text{ m}^3\\text{/min}$. How fast is the water surface rising?",
+    "options": [
+      "$3.18\\text{ mm/min}$",
+      "$12.7\\text{ mm/min}$",
+      "$15.9\\text{ mm/min}$",
+      "$20.4\\text{ mm/min}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r = 2.5\\text{ m}$, inflow $0.40\\text{ m}^3\\text{/min}$, outflow $0.15\\text{ m}^3\\text{/min}$\nFormula: $\\frac{dV}{dt} = \\pi r^2 \\frac{dh}{dt}$\nSubstitution: $\\frac{dV}{dt} = 0.40 - 0.15 = 0.25\\text{ m}^3\\text{/min}$; $\\frac{dh}{dt} = \\frac{0.25}{\\pi (2.5)^2} = 0.01273\\text{ m/min}$\nAnswer: $\\frac{dh}{dt} = 12.7\\text{ mm/min}$\n$3.18\\text{ mm/min}$ uses $5\\text{ m}$ as the radius; $15.9\\text{ mm/min}$ divides by $2\\pi r$ instead of $\\pi r^2$; $20.4\\text{ mm/min}$ ignores the leak.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Differential calculus: related rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-014",
+    "question": "The figure shows the curve $y = \\sqrt{x}$ from $x = 0$ to $x = 4$, with $x$ and $y$ in metres. If the region between the curve and the $x$-axis on $[0, 4]$ is revolved $360^\\circ$ about the $x$-axis, what is the volume of the solid formed?",
+    "options": [
+      "$8.00\\text{ m}^3$",
+      "$25.13\\text{ m}^3$",
+      "$50.27\\text{ m}^3$",
+      "$67.02\\text{ m}^3$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y = \\sqrt{x}$ on $[0, 4]$, revolved about the $x$-axis\nFormula: $V = \\pi \\int_{0}^{4} y^2\\,dx$\nSubstitution: $V = \\pi \\int_{0}^{4} x\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_{0}^{4} = 8\\pi$\nAnswer: $V = 25.13\\text{ m}^3$\n$8.00\\text{ m}^3$ omits the factor $\\pi$; $50.27\\text{ m}^3$ uses $2\\pi$ instead of $\\pi$; $67.02\\text{ m}^3$ integrates $x^2$ instead of $x$.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Integral calculus: volume of revolution by disk method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = √x",
+          "fill": true,
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.5
+            ],
+            [
+              0.5,
+              0.71
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.5,
+              1.22
+            ],
+            [
+              2.0,
+              1.41
+            ],
+            [
+              2.5,
+              1.58
+            ],
+            [
+              3.0,
+              1.73
+            ],
+            [
+              3.5,
+              1.87
+            ],
+            [
+              4.0,
+              2.0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 4,
+          "y": 2,
+          "label": "(4, 2)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-015",
+    "question": "On a site grid in metres, a proposed waterline runs along the line $3x - 4y + 12 = 0$, and a fire hydrant is located at $(6, -2)$. What is the perpendicular distance from the hydrant to the waterline?",
+    "options": [
+      "$2.80\\text{ m}$",
+      "$4.40\\text{ m}$",
+      "$5.20\\text{ m}$",
+      "$7.60\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: line $3x - 4y + 12 = 0$, point $(6, -2)$\nFormula: $d = \\frac{|Ax_1 + By_1 + C|}{\\sqrt{A^2 + B^2}}$\nSubstitution: $d = \\frac{|3(6) - 4(-2) + 12|}{\\sqrt{3^2 + (-4)^2}} = \\frac{|18 + 8 + 12|}{5} = \\frac{38}{5}$\nAnswer: $d = 7.60\\text{ m}$\n$2.80\\text{ m}$ subtracts $12$ instead of adding it; $4.40\\text{ m}$ misses the double negative in $-4(-2)$; $5.20\\text{ m}$ drops the constant $12$.",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Analytic geometry: distance from a point to a line",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-016",
+    "question": "A parabolic concrete arch has a clear span of $24\\text{ m}$ at its base and a maximum height of $6\\text{ m}$ at midspan. What is the height of the arch at a horizontal distance of $4\\text{ m}$ from midspan?",
+    "options": [
+      "$3.33\\text{ m}$",
+      "$4.00\\text{ m}$",
+      "$5.33\\text{ m}$",
+      "$5.83\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: span $24\\text{ m}$ (half-span $12\\text{ m}$), crown height $6\\text{ m}$, $x = 4\\text{ m}$ from midspan\nFormula: $y = H\\left(1 - \\frac{x^2}{a^2}\\right)$\nSubstitution: $y = 6\\left(1 - \\frac{4^2}{12^2}\\right) = 6\\left(1 - \\frac{16}{144}\\right) = 6\\left(\\frac{8}{9}\\right)$\nAnswer: $y = 5.33\\text{ m}$\n$3.33\\text{ m}$ uses $x = 8\\text{ m}$ from midspan; $4.00\\text{ m}$ assumes a linear (triangular) profile; $5.83\\text{ m}$ divides by $24^2$ instead of $12^2$.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Analytic geometry: parabolic arch profile",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-017",
+    "question": "A semicircular steel plate of radius $3.0\\text{ m}$ is revolved $360^\\circ$ about the line tangent to the semicircle at its crown, parallel to its bounding diameter. Using Pappus's theorem, what is the volume of the solid generated?",
+    "options": [
+      "$113.1\\text{ m}^3$",
+      "$153.4\\text{ m}^3$",
+      "$266.5\\text{ m}^3$",
+      "$379.6\\text{ m}^3$"
+    ],
+    "answer": 1,
+    "explanation": "Given: semicircle radius $R = 3.0\\text{ m}$, axis tangent at the crown\nFormula: $A = \\frac{1}{2}\\pi R^2$, centroid distance from diameter $\\bar{y} = \\frac{4R}{3\\pi}$, distance to axis $d = R - \\frac{4R}{3\\pi}$, $V = 2\\pi d A$\nSubstitution: $A = 4.5\\pi\\text{ m}^2$, $d = 3 - \\frac{4}{\\pi} = 1.7268\\text{ m}$, $V = 2\\pi (1.7268)(4.5\\pi)$\nAnswer: $V = 153.4\\text{ m}^3$\n$113.1\\text{ m}^3$ is the sphere formed by revolving about the diameter; $266.5\\text{ m}^3$ uses $d = R$ instead of subtracting $\\frac{4R}{3\\pi}$; $379.6\\text{ m}^3$ adds $\\frac{4R}{3\\pi}$ to $R$.",
+    "difficulty": "hard",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Integral calculus: Pappus's centroid theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-018",
+    "question": "Two straight property boundaries meet at corner A. Side AB measures $45.0\\text{ m}$, side AC measures $62.0\\text{ m}$, and the interior angle at A is $72^\\circ$. What is the length of the third side BC?",
+    "options": [
+      "$64.38\\text{ m}$",
+      "$70.76\\text{ m}$",
+      "$76.61\\text{ m}$",
+      "$87.14\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $c = 45.0\\text{ m}$, $b = 62.0\\text{ m}$, $A = 72^\\circ$\nFormula: $a = \\sqrt{b^2 + c^2 - 2bc\\cos A}$\nSubstitution: $a = \\sqrt{62^2 + 45^2 - 2(62)(45)\\cos 72^\\circ} = \\sqrt{5869 - 1724.31}$\nAnswer: $a = 64.38\\text{ m}$\n$70.76\\text{ m}$ omits the factor of $2$ in $2bc\\cos A$; $76.61\\text{ m}$ assumes a right angle at A; $87.14\\text{ m}$ uses $+2bc\\cos A$ instead of $-2bc\\cos A$.",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Trigonometry: law of cosines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-019",
+    "question": "Crew A can lay a concrete curb section in $6\\text{ hours}$ working alone, and Crew B can lay the same section in $9\\text{ hours}$ working alone. Both crews work together for $2\\text{ hours}$, after which Crew A leaves and Crew B finishes alone. How many additional hours does Crew B need to finish?",
+    "options": [
+      "$2.67\\text{ hours}$",
+      "$3.60\\text{ hours}$",
+      "$4.00\\text{ hours}$",
+      "$6.00\\text{ hours}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Crew A rate $1/6\\text{ job/h}$, Crew B rate $1/9\\text{ job/h}$, together for $2\\text{ h}$\nFormula: $\\text{Work remaining} = 1 - t\\left(\\frac{1}{6} + \\frac{1}{9}\\right)$; $t_B = \\frac{\\text{Work remaining}}{1/9}$\nSubstitution: $\\text{Work done} = 2\\left(\\frac{5}{18}\\right) = \\frac{5}{9}$; remaining $= \\frac{4}{9}$; $t_B = \\frac{4/9}{1/9}$\nAnswer: $t_B = 4.00\\text{ hours}$\n$2.67\\text{ hours}$ divides the remaining work by Crew A's rate; $3.60\\text{ hours}$ is the total time if both crews worked together for the whole job; $6.00\\text{ hours}$ includes the initial $2\\text{ hours}$ already worked.",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Algebra: combined work rate problems",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-020",
+    "question": "A roadway alignment in plan follows the parabola $y = 0.005x^2$, with $x$ and $y$ in metres. What is the radius of curvature of the alignment at $x = 60\\text{ m}$?",
+    "options": [
+      "$100.0\\text{ m}$",
+      "$116.6\\text{ m}$",
+      "$202.4\\text{ m}$",
+      "$158.6\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $y = 0.005x^2$, $x = 60\\text{ m}$\nFormula: $\\rho = \\frac{(1 + (y')^2)^{3/2}}{|y''|}$\nSubstitution: $y' = 0.01x = 0.60$, $y'' = 0.01$; $\\rho = \\frac{(1 + 0.60^2)^{3/2}}{0.01} = \\frac{1.36^{1.5}}{0.01}$\nAnswer: $\\rho = 158.6\\text{ m}$\n$100.0\\text{ m}$ uses $1/|y''|$ and omits $y'$; $116.6\\text{ m}$ uses the $1/2$ power instead of $3/2$; $202.4\\text{ m}$ forgets to square $y'$.",
+    "difficulty": "hard",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Differential calculus: radius of curvature",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-021",
+    "question": "A rectangular timber beam of width $b$ and depth $d$ is cut from a circular log of diameter $300\\text{ mm}$. Its bending strength is proportional to $bd^2$. What depth $d$ maximizes the bending strength?",
+    "options": [
+      "$173.2\\text{ mm}$",
+      "$200.0\\text{ mm}$",
+      "$212.1\\text{ mm}$",
+      "$244.9\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b^2 + d^2 = D^2 = 300^2\\text{ mm}^2$, maximize $S = bd^2$\nFormula: $S^2 = d^4(D^2 - d^2) = D^2 d^4 - d^6$; $\\frac{d(S^2)}{dd} = 4D^2 d^3 - 6d^5 = 0$\nSubstitution: $d = D\\sqrt{\\frac{2}{3}} = 300\\sqrt{\\frac{2}{3}}$\nAnswer: $d = 244.9\\text{ mm}$\n$173.2\\text{ mm}$ is the corresponding width $b$; $200.0\\text{ mm}$ omits the square root from $\\frac{2}{3}D$; $212.1\\text{ mm}$ maximizes the cross-sectional area $bd$ (a square) instead of $bd^2$.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Differential calculus: beam strength optimization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-022",
+    "question": "What type of conic section is represented by the equation $4x^2 - 9y^2 + 16x + 18y - 29 = 0$?",
+    "options": [
+      "Circle",
+      "Ellipse",
+      "Parabola",
+      "Hyperbola"
+    ],
+    "answer": 3,
+    "explanation": "For $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$, the discriminant is $B^2 - 4AC = 0^2 - 4(4)(-9) = +144 > 0$, which identifies a hyperbola (the $x^2$ and $y^2$ terms have opposite signs).\nA circle requires $A = C$ with the same sign; an ellipse requires $B^2 - 4AC < 0$; a parabola requires $B^2 - 4AC = 0$.",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Analytic geometry: classification of conic sections",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-023",
+    "question": "The figure shows the parabola $y = 4x - x^2$ above the $x$-axis from $x = 0$ to $x = 4$, with $x$ and $y$ in metres. If this enclosed region is revolved $360^\\circ$ about the $y$-axis, what is the volume of the solid formed?",
+    "options": [
+      "$67.02\\text{ m}^3$",
+      "$107.23\\text{ m}^3$",
+      "$201.06\\text{ m}^3$",
+      "$134.04\\text{ m}^3$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $y = 4x - x^2$ on $[0, 4]$, revolved about the $y$-axis\nFormula: Cylindrical shell method $V = 2\\pi \\int_{0}^{4} x y\\,dx$\nSubstitution: $V = 2\\pi \\int_{0}^{4} (4x^2 - x^3)\\,dx = 2\\pi \\left[\\frac{4}{3}x^3 - \\frac{1}{4}x^4\\right]_{0}^{4} = 2\\pi \\left(\\frac{256}{3} - 64\\right) = \\frac{128\\pi}{3}$\nAnswer: $V = 134.04\\text{ m}^3$\n$67.02\\text{ m}^3$ omits the factor of $2$ in $2\\pi$; $107.23\\text{ m}^3$ revolves the region about the $x$-axis instead of the $y$-axis; $201.06\\text{ m}^3$ uses $3\\pi$ or $64\\pi$.",
+    "difficulty": "hard",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Integral calculus: cylindrical shell method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = 4x - x²",
+          "fill": true,
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              1.75
+            ],
+            [
+              1.0,
+              3.0
+            ],
+            [
+              1.5,
+              3.75
+            ],
+            [
+              2.0,
+              4.0
+            ],
+            [
+              2.5,
+              3.75
+            ],
+            [
+              3.0,
+              3.0
+            ],
+            [
+              3.5,
+              1.75
+            ],
+            [
+              4.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 2,
+          "y": 4,
+          "label": "(2, 4)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-024",
+    "question": "Evaluate $\\lim_{x \\to 0} \\frac{1 - \\cos(3x)}{x^2}$.",
+    "options": [
+      "$0.00$",
+      "$1.50$",
+      "$3.00$",
+      "$4.50$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\lim_{x \\to 0} \\frac{1 - \\cos(3x)}{x^2}$ (indeterminate form $0/0$)\nFormula: Apply L'Hôpital's rule twice: $\\lim_{x \\to 0} \\frac{f'(x)}{g'(x)} = \\lim_{x \\to 0} \\frac{f''(x)}{g''(x)}$\nSubstitution: $\\lim_{x \\to 0} \\frac{3\\sin(3x)}{2x} = \\lim_{x \\to 0} \\frac{9\\cos(3x)}{2} = \\frac{9}{2}$\nAnswer: $4.50$\n$0.00$ substitutes $x = 0$ into $3\\sin(3x)$ without dividing by $2x$; $1.50$ forgets the chain rule factor $3$ on the second derivative; $3.00$ differentiates only once and drops the factor of $1/2$.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Differential calculus: L'Hôpital's rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-025",
+    "question": "At a point $x = c$ on a twice-differentiable curve $y = f(x)$, we have $f'(c) = 0$ and $f''(c) < 0$. What does this indicate about $f$ at $x = c$?",
+    "options": [
+      "$f$ has a local maximum at $x = c$",
+      "$f$ has a local minimum at $x = c$",
+      "$f$ has an inflection point at $x = c$",
+      "$f$ is strictly increasing at $x = c$"
+    ],
+    "answer": 0,
+    "explanation": "Because $f'(c) = 0$, $x = c$ is a stationary point, and $f''(c) < 0$ means the curve is concave downward there, so $f$ attains a local maximum at $x = c$.\nA local minimum requires $f''(c) > 0$; an inflection point requires $f''$ to change sign across $c$ (so $f''(c) = 0$ if continuous); a strictly increasing point has $f'(c) > 0$.",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Differential calculus: second derivative test",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-026",
+    "question": "Sand is poured onto a conical stockpile at $0.60\\text{ m}^3\\text{/min}$ so that the base radius always equals $1.5$ times the height ($r = 1.5h$). How fast is the height of the stockpile rising when $h = 2.0\\text{ m}$?",
+    "options": [
+      "$7.07\\text{ mm/min}$",
+      "$21.2\\text{ mm/min}$",
+      "$42.4\\text{ mm/min}$",
+      "$107.4\\text{ mm/min}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\frac{dV}{dt} = 0.60\\text{ m}^3\\text{/min}$, $r = 1.5h$, $h = 2.0\\text{ m}$\nFormula: $V = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi (1.5h)^2 h = 0.75\\pi h^3$; $\\frac{dV}{dt} = 2.25\\pi h^2 \\frac{dh}{dt}$\nSubstitution: $\\frac{dh}{dt} = \\frac{0.60}{2.25\\pi (2.0)^2} = \\frac{0.60}{9\\pi} = 0.02122\\text{ m/min}$\nAnswer: $\\frac{dh}{dt} = 21.2\\text{ mm/min}$\n$7.07\\text{ mm/min}$ divides by an extra factor of $3$ from keeping $\\pi r^2 h$ without the $1/3$ cone factor; $42.4\\text{ mm/min}$ forgets to square $h = 2.0\\text{ m}$ in the derivative; $107.4\\text{ mm/min}$ substitutes $r = h/1.5$ instead of $r = 1.5h$.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Differential calculus: related rates for a cone",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-027",
+    "question": "A circular highway tunnel arch has a horizontal roadway chord width of $12.0\\text{ m}$ at road level, and the crown of the arch is $4.0\\text{ m}$ above road level. What is the radius of the circular arch?",
+    "options": [
+      "$6.50\\text{ m}$",
+      "$6.00\\text{ m}$",
+      "$4.50\\text{ m}$",
+      "$7.21\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: chord width $c = 12.0\\text{ m}$ (half-chord $6.0\\text{ m}$), rise $h = 4.0\\text{ m}$\nFormula: $R^2 = \\left(\\frac{c}{2}\\right)^2 + (R - h)^2$\nSubstitution: $R^2 = 6.0^2 + (R - 4.0)^2 = 36 + R^2 - 8R + 16 \\implies 8R = 52$\nAnswer: $R = 6.50\\text{ m}$\n$4.50\\text{ m}$ omits the $h^2 = 16$ term when expanding $(R - h)^2$; $6.00\\text{ m}$ uses half the chord width as the radius; $7.21\\text{ m}$ computes $\\sqrt{6^2 + 4^2}$, the straight distance from the road edge to the crown.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Analytic geometry: circle chord and sagitta",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-028",
+    "question": "The figure shows the curve $y = \\frac{x^3}{6} + \\frac{1}{2x}$ from $x = 1\\text{ m}$ to $x = 3\\text{ m}$. What is the arc length of this curve on $[1, 3]$?",
+    "options": [
+      "$4.00\\text{ m}$",
+      "$4.47\\text{ m}$",
+      "$4.67\\text{ m}$",
+      "$6.00\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = \\frac{x^3}{6} + \\frac{1}{2x}$ on $[1, 3]$\nFormula: $L = \\int_{1}^{3} \\sqrt{1 + (y')^2}\\,dx$, with $y' = \\frac{x^2}{2} - \\frac{1}{2x^2}$\nSubstitution: $1 + (y')^2 = \\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right)^2$, so $L = \\int_{1}^{3} \\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right)\\,dx = \\left[\\frac{x^3}{6} - \\frac{1}{2x}\\right]_{1}^{3} = \\left(\\frac{9}{2} - \\frac{1}{6}\\right) - \\left(\\frac{1}{6} - \\frac{1}{2}\\right)$\nAnswer: $L = 4.67\\text{ m}$\n$4.00\\text{ m}$ uses $+\\frac{1}{2x}$ instead of $-\\frac{1}{2x}$ when integrating $x^{-2}$; $4.47\\text{ m}$ is the straight-line chord between the endpoints $(1, 0.67)$ and $(3, 4.67)$; $6.00\\text{ m}$ integrates $1 + y'$ without taking the square root.",
+    "difficulty": "hard",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Integral calculus: arc length of a plane curve",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = x³/6 + 1/(2x)",
+          "points": [
+            [
+              1.0,
+              0.67
+            ],
+            [
+              1.25,
+              0.73
+            ],
+            [
+              1.5,
+              0.9
+            ],
+            [
+              1.75,
+              1.18
+            ],
+            [
+              2.0,
+              1.58
+            ],
+            [
+              2.25,
+              2.12
+            ],
+            [
+              2.5,
+              2.8
+            ],
+            [
+              2.75,
+              3.65
+            ],
+            [
+              3.0,
+              4.67
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 1,
+          "y": 0.67,
+          "label": "(1, 0.67)"
+        },
+        {
+          "x": 3,
+          "y": 4.67,
+          "label": "(3, 4.67)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-029",
+    "question": "From a transit station A on level ground, the angle of elevation to the top of a communication tower is $34^\\circ$. Moving $40.0\\text{ m}$ closer along the same horizontal line toward the tower base to station B, the angle of elevation becomes $52^\\circ$. Neglect instrument height. What is the height of the tower?",
+    "options": [
+      "$26.98\\text{ m}$",
+      "$51.20\\text{ m}$",
+      "$66.07\\text{ m}$",
+      "$57.04\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\alpha = 34^\\circ$, $\\beta = 52^\\circ$, baseline $d = 40.0\\text{ m}$\nFormula: $h(\\cot\\alpha - \\cot\\beta) = d \\implies h = \\frac{d}{\\cot 34^\\circ - \\cot 52^\\circ}$\nSubstitution: $h = \\frac{40.0}{1.48256 - 0.78129} = \\frac{40.0}{0.70128}$\nAnswer: $h = 57.04\\text{ m}$\n$26.98\\text{ m}$ computes $40\\tan 34^\\circ$; $51.20\\text{ m}$ computes $40\\tan 52^\\circ$; $66.07\\text{ m}$ divides $40.0$ by $(\\tan 52^\\circ - \\tan 34^\\circ)$ instead of $(\\cot 34^\\circ - \\cot 52^\\circ)$.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Trigonometry: two-station vertical angle height determination",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-030",
+    "question": "The figure shows the region enclosed by $y = 2x$ and $y = x^2$, with $x$ and $y$ in metres. What is the $y$-coordinate $\\bar{y}$ of the centroid of this region?",
+    "options": [
+      "$1.00\\text{ m}$",
+      "$1.60\\text{ m}$",
+      "$2.00\\text{ m}$",
+      "$3.20\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y_{\\text{top}} = 2x$, $y_{\\text{bot}} = x^2$, intersecting at $x = 0$ and $x = 2$\nFormula: $A = \\int_{0}^{2} (2x - x^2)\\,dx$, $M_x = \\frac{1}{2}\\int_{0}^{2} (y_{\\text{top}}^2 - y_{\\text{bot}}^2)\\,dx$, $\\bar{y} = \\frac{M_x}{A}$\nSubstitution: $A = \\left[x^2 - \\frac{x^3}{3}\\right]_{0}^{2} = \\frac{4}{3}\\text{ m}^2$; $M_x = \\frac{1}{2}\\int_{0}^{2} (4x^2 - x^4)\\,dx = \\frac{1}{2}\\left(\\frac{32}{3} - \\frac{32}{5}\\right) = \\frac{32}{15}\\text{ m}^3$; $\\bar{y} = \\frac{32/15}{4/3}$\nAnswer: $\\bar{y} = 1.60\\text{ m}$\n$1.00\\text{ m}$ is the $x$-coordinate $\\bar{x}$ of the centroid; $2.00\\text{ m}$ averages the extreme $y$-values $0$ and $4$; $3.20\\text{ m}$ omits the factor $\\frac{1}{2}$ in $M_x$.",
+    "difficulty": "hard",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Integral calculus: centroid of a plane area",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y = 2x",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              4.0
+            ]
+          ]
+        },
+        {
+          "label": "y = x²",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.06
+            ],
+            [
+              0.5,
+              0.25
+            ],
+            [
+              0.75,
+              0.56
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.25,
+              1.56
+            ],
+            [
+              1.5,
+              2.25
+            ],
+            [
+              1.75,
+              3.06
+            ],
+            [
+              2.0,
+              4.0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 2,
+          "y": 4,
+          "label": "(2, 4)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-031",
+    "question": "Line $L_1$ passes through $(2, -3)$ and $(6, 5)$. Line $L_2$ is perpendicular to $L_1$ and passes through $(4, 1)$. What is the $y$-intercept of $L_2$?",
+    "options": [
+      "$-7.00$",
+      "$-1.00$",
+      "$3.00$",
+      "$9.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L_1$ through $(2, -3)$ and $(6, 5)$; $L_2 \\perp L_1$ through $(4, 1)$\nFormula: $m_1 = \\frac{y_2 - y_1}{x_2 - x_1}$, $m_2 = -\\frac{1}{m_1}$, $b = y_0 - m_2 x_0$\nSubstitution: $m_1 = \\frac{5 - (-3)}{6 - 2} = 2$; $m_2 = -0.5$; $b = 1 - (-0.5)(4)$\nAnswer: $b = 3.00$\n$-7.00$ uses $m_2 = m_1 = 2$ (parallel line); $-1.00$ uses $m_2 = +0.5$ (forgetting the negative sign); $9.00$ uses $m_2 = -2$ (forgetting the reciprocal).",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Analytic geometry: perpendicular lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-032",
+    "question": "A mechanical site timer has standard hour and minute hands. At 5:12, what is the smaller angle between the hour hand and the minute hand?",
+    "options": [
+      "$72.0^\\circ$",
+      "$78.0^\\circ$",
+      "$90.0^\\circ$",
+      "$84.0^\\circ$"
+    ],
+    "answer": 3,
+    "explanation": "Given: time $5\\text{ h } 12\\text{ min}$\nFormula: $\\theta_{\\text{hour}} = 30H + 0.5M$, $\\theta_{\\text{min}} = 6M$, $\\Delta\\theta = |\\theta_{\\text{hour}} - \\theta_{\\text{min}}|$\nSubstitution: $\\theta_{\\text{hour}} = 30(5) + 0.5(12) = 156^\\circ$; $\\theta_{\\text{min}} = 6(12) = 72^\\circ$; $\\Delta\\theta = 156^\\circ - 72^\\circ$\nAnswer: $\\Delta\\theta = 84.0^\\circ$\n$72.0^\\circ$ subtracts the $6^\\circ$ hour-hand advance instead of adding it; $78.0^\\circ$ keeps the hour hand fixed at the 5 mark ($150^\\circ$); $90.0^\\circ$ advances the hour hand by $12^\\circ$ instead of $6^\\circ$.",
+    "difficulty": "medium",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Algebra and trigonometry: clock-hand angle problem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-033",
+    "question": "A pumping station A is $3.0\\text{ km}$ north of a straight east-west highway, and a reservoir B is $7.0\\text{ km}$ north of the highway and $12.0\\text{ km}$ east of A. A pipeline must run from A to a junction P on the highway and then straight to B. What minimum total length $AP + PB$ is possible?",
+    "options": [
+      "$12.65\\text{ km}$",
+      "$15.62\\text{ km}$",
+      "$16.89\\text{ km}$",
+      "$22.00\\text{ km}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A(0, 3)$, $B(12, 7)$, highway along $y = 0$\nFormula: Reflect B across $y = 0$ to $B'(12, -7)$; minimum $AP + PB = AB' = \\sqrt{\\Delta x^2 + (y_A + y_B)^2}$\nSubstitution: $AB' = \\sqrt{12^2 + (3 + 7)^2} = \\sqrt{144 + 100} = \\sqrt{244}$\nAnswer: $15.62\\text{ km}$\n$12.65\\text{ km}$ is the direct distance $AB$ without touching the highway; $16.89\\text{ km}$ places the junction P directly south of A at $(0, 0)$; $22.00\\text{ km}$ uses Manhattan distance $3 + 12 + 7$.",
+    "difficulty": "hard",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Analytic geometry and calculus: shortest path via reflection",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-034",
+    "question": "A rectangular staging yard has a perimeter of $140\\text{ m}$ and an area of $1{,}200\\text{ m}^2$. What is the length of its shorter side?",
+    "options": [
+      "$20.0\\text{ m}$",
+      "$30.0\\text{ m}$",
+      "$35.0\\text{ m}$",
+      "$40.0\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $2(w + l) = 140\\text{ m} \\implies w + l = 70\\text{ m}$, $wl = 1{,}200\\text{ m}^2$\nFormula: $w(70 - w) = 1200 \\implies w^2 - 70w + 1200 = 0$\nSubstitution: $(w - 30)(w - 40) = 0$, so $w = 30\\text{ m}$ and $l = 40\\text{ m}$\nAnswer: $30.0\\text{ m}$\n$20.0\\text{ m}$ pairs with $50\\text{ m}$ to give $1{,}000\\text{ m}^2$ instead of $1{,}200\\text{ m}^2$; $35.0\\text{ m}$ assumes a square yard ($140/4$); $40.0\\text{ m}$ is the longer side.",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Algebra: quadratic equations from perimeter and area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-035",
+    "question": "Which statement is always true for a real-valued function $f(x)$ that is differentiable at $x = a$?",
+    "options": [
+      "$f$ is continuous at $x = a$",
+      "$f'(a)$ is equal to zero",
+      "$f$ has a local extremum at $x = a$",
+      "$f''(a)$ exists at $x = a$"
+    ],
+    "answer": 0,
+    "explanation": "Differentiability at $x = a$ implies that $\\lim_{x \\to a} [f(x) - f(a)] = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}(x - a) = f'(a)\\cdot 0 = 0$, so $f$ must be continuous at $x = a$.\nA differentiable function need not have $f'(a) = 0$ or a local extremum at $a$, and its first derivative need not be differentiable again at $a$.",
+    "difficulty": "easy",
+    "topic": "Calculus and analytic geometry",
+    "reference": "Differential calculus: differentiability and continuity",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-036",
+    "question": "A radioactive tracer used to detect underground pipe leaks has a half-life of $6.0\\text{ hours}$. If $80.0\\text{ mg}$ is injected into the line, how much tracer remains after $15.0\\text{ hours}$?",
+    "options": [
+      "$6.57\\text{ mg}$",
+      "$14.14\\text{ mg}$",
+      "$15.00\\text{ mg}$",
+      "$20.00\\text{ mg}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $Q_0 = 80.0\\text{ mg}$, $t_{1/2} = 6.0\\text{ h}$, $t = 15.0\\text{ h}$\nFormula: $Q(t) = Q_0 \\left(\\frac{1}{2}\\right)^{t / t_{1/2}}$\nSubstitution: $Q(15) = 80.0 (0.5)^{15/6} = 80.0 (0.5)^{2.5}$\nAnswer: $Q = 14.14\\text{ mg}$\n$6.57\\text{ mg}$ uses $e^{-t/t_{1/2}}$ and omits $\\ln 2$; $15.00\\text{ mg}$ linearly interpolates halfway between $20\\text{ mg}$ (at $12\\text{ h}$) and $10\\text{ mg}$ (at $18\\text{ h}$); $20.00\\text{ mg}$ is the amount after $12.0\\text{ h}$ (two half-lives).",
+    "difficulty": "easy",
+    "topic": "Differential equations",
+    "reference": "First-order ODE: exponential decay and half-life",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-037",
+    "question": "A steel beam leaves a furnace at $180^\\circ\\text{C}$ and cools in ambient air held at $25^\\circ\\text{C}$. After $10\\text{ min}$, its temperature is $115^\\circ\\text{C}$. Using Newton's law of cooling, what is its temperature $25\\text{ min}$ after leaving the furnace?",
+    "options": [
+      "$39.8^\\circ\\text{C}$",
+      "$58.6^\\circ\\text{C}$",
+      "$64.8^\\circ\\text{C}$",
+      "$93.7^\\circ\\text{C}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T_m = 25^\\circ\\text{C}$, $T(0) = 180^\\circ\\text{C}$, $T(10) = 115^\\circ\\text{C}$, $t = 25\\text{ min}$\nFormula: $T(t) = T_m + (T_0 - T_m)e^{-kt}$\nSubstitution: $115 - 25 = (180 - 25)e^{-10k} \\implies e^{-10k} = \\frac{90}{155}$; $T(25) = 25 + 155\\left(\\frac{90}{155}\\right)^{2.5}$\nAnswer: $T(25) = 64.8^\\circ\\text{C}$\n$39.8^\\circ\\text{C}$ forgets to add $T_m = 25^\\circ\\text{C}$ back to the temperature excess; $58.6^\\circ\\text{C}$ omits the ambient temperature $T_m$ from the exponential ratio; $93.7^\\circ\\text{C}$ evaluates at $t = 15\\text{ min}$ instead of $t = 25\\text{ min}$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "First-order ODE: Newton's law of cooling",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-038",
+    "question": "Solve the initial value problem $\\frac{dy}{dx} + \\frac{2}{x}y = 4x$ for $x > 0$, given $y(1) = 3$. What is $y(2)$?",
+    "options": [
+      "$3.50$",
+      "$4.00$",
+      "$6.17$",
+      "$4.50$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $y' + \\frac{2}{x}y = 4x$, $y(1) = 3$\nFormula: Integrating factor $\\mu(x) = e^{\\int \\frac{2}{x}\\,dx} = x^2$; $\\frac{d}{dx}(x^2 y) = 4x^3$\nSubstitution: $x^2 y = x^4 + C$; $y(1) = 3 \\implies C = 2$; $y(2) = 2^2 + \\frac{2}{2^2}$\nAnswer: $y(2) = 4.50$\n$3.50$ gives $C = -2$ from a sign error; $4.00$ drops the integration constant $C$; $6.17$ uses $\\mu(x) = x$ instead of $x^2$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "First-order linear ODE: integrating factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-039",
+    "question": "A vertical cylindrical tank of diameter $2.0\\text{ m}$ is filled with water to a depth of $4.0\\text{ m}$. A circular orifice of diameter $50\\text{ mm}$ at the bottom opens with discharge coefficient $C_d = 0.62$ and $g = 9.81\\text{ m/s}^2$. Using Torricelli's law $A_t \\frac{dh}{dt} = -C_d A_o \\sqrt{2gh}$, how many minutes does it take to drain the tank completely?",
+    "options": [
+      "$38.84\\text{ min}$",
+      "$24.08\\text{ min}$",
+      "$19.42\\text{ min}$",
+      "$54.93\\text{ min}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D_t = 2.0\\text{ m}$, $h_0 = 4.0\\text{ m}$, $D_o = 0.050\\text{ m}$, $C_d = 0.62$, $g = 9.81\\text{ m/s}^2$\nFormula: $T = \\frac{2 A_t \\sqrt{h_0}}{C_d A_o \\sqrt{2g}}$, where $\\frac{A_t}{A_o} = \\left(\\frac{D_t}{D_o}\\right)^2$\nSubstitution: $\\frac{A_t}{A_o} = \\left(\\frac{2.0}{0.050}\\right)^2 = 1600$; $T = \\frac{2(1600)\\sqrt{4.0}}{0.62\\sqrt{2(9.81)}} = 2330.4\\text{ s}$\nAnswer: $T = 38.84\\text{ min}$\n$19.42\\text{ min}$ assumes constant outflow at the initial head (omits the factor of $2$); $24.08\\text{ min}$ omits the discharge coefficient $C_d = 0.62$; $54.93\\text{ min}$ omits $\\sqrt{2}$ inside $\\sqrt{2gh}$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Separable ODE: Torricelli's law for tank draining",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-040",
+    "question": "Solve the initial value problem $y'' - 5y' + 6y = 0$ with $y(0) = 2$ and $y'(0) = 7$. What is $y(1)$?",
+    "options": [
+      "$2.08$",
+      "$27.47$",
+      "$52.87$",
+      "$67.65$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y'' - 5y' + 6y = 0$, $y(0) = 2$, $y'(0) = 7$\nFormula: Characteristic equation $r^2 - 5r + 6 = 0 \\implies r = 2, 3$; $y(x) = C_1 e^{2x} + C_2 e^{3x}$\nSubstitution: $C_1 + C_2 = 2$ and $2C_1 + 3C_2 = 7$ give $C_1 = -1$, $C_2 = 3$; $y(1) = -e^2 + 3e^3$\nAnswer: $y(1) = 52.87$\n$2.08$ swaps the constants to $C_1 = 3, C_2 = -1$; $27.47$ sets $C_1 = C_2 = 1$; $67.65$ uses $+e^2$ instead of $-e^2$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Second-order linear ODE: distinct real roots",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-041",
+    "question": "What are the order and linearity of the differential equation $\\left(\\frac{d^2 y}{dx^2}\\right)^3 + 4x\\frac{dy}{dx} - y = \\sin x$?",
+    "options": [
+      "Second-order, nonlinear",
+      "Third-order, nonlinear",
+      "Second-order, linear",
+      "Third-order, linear"
+    ],
+    "answer": 0,
+    "explanation": "The highest derivative present is the second derivative $\\frac{d^2 y}{dx^2}$, so the equation is second-order. Because that derivative is raised to the third power, the equation is nonlinear in $y$ and its derivatives.\nThird-order options confuse the exponent $3$ with the order of differentiation; linear options ignore the cubic power on $\\frac{d^2 y}{dx^2}$.",
+    "difficulty": "easy",
+    "topic": "Differential equations",
+    "reference": "Differential equations: order, degree and linearity",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-042",
+    "question": "The figure shows the salt mass curve $Q(t)$ in a $500\\text{ L}$ tank that initially holds pure water. Brine containing $0.08\\text{ kg/L}$ of salt enters at $10\\text{ L/min}$, and the well-stirred mixture leaves at $10\\text{ L/min}$. How many minutes does it take for the salt concentration in the tank to reach $0.05\\text{ kg/L}$?",
+    "options": [
+      "$49.04\\text{ min}$",
+      "$31.25\\text{ min}$",
+      "$23.50\\text{ min}$",
+      "$98.08\\text{ min}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = 500\\text{ L}$, $Q(0) = 0$, $c_{\\text{in}} = 0.08\\text{ kg/L}$, $r = 10\\text{ L/min}$, target $c = 0.05\\text{ kg/L}$ ($Q = 25\\text{ kg}$)\nFormula: $\\frac{dQ}{dt} = 0.8 - \\frac{10}{500}Q \\implies Q(t) = 40(1 - e^{-0.02t})$\nSubstitution: $25 = 40(1 - e^{-0.02t}) \\implies e^{-0.02t} = 0.375 \\implies t = -\\frac{\\ln(0.375)}{0.02}$\nAnswer: $t = 49.04\\text{ min}$\n$23.50\\text{ min}$ takes $\\ln(25/40)$ instead of $\\ln(1 - 25/40)$; $31.25\\text{ min}$ ignores the salt leaving in the outflow; $98.08\\text{ min}$ doubles the time by using $0.01$ instead of $0.02$ in the exponent.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "First-order linear ODE: constant-volume mixing tank",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "t (min)",
+      "yLabel": "Q (kg)",
+      "series": [
+        {
+          "label": "Q(t) = 40(1 - e⁻⁰·⁰²ᵗ)",
+          "points": [
+            [
+              0,
+              0.0
+            ],
+            [
+              10,
+              7.25
+            ],
+            [
+              20,
+              13.19
+            ],
+            [
+              30,
+              18.05
+            ],
+            [
+              40,
+              22.03
+            ],
+            [
+              50,
+              25.28
+            ],
+            [
+              60,
+              27.95
+            ],
+            [
+              70,
+              30.14
+            ],
+            [
+              80,
+              31.92
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 0,
+          "label": "Q(0) = 0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-043",
+    "question": "Solve the separable differential equation $\\frac{dy}{dx} = \\frac{2x}{y}$ with $y(0) = 3$. Taking the positive branch, what is $y(4)$?",
+    "options": [
+      "$5.000$",
+      "$5.657$",
+      "$5.916$",
+      "$6.403$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\frac{dy}{dx} = \\frac{2x}{y}$, $y(0) = 3$\nFormula: $y\\,dy = 2x\\,dx \\implies \\frac{1}{2}y^2 = x^2 + C \\implies y^2 = 2x^2 + C_1$\nSubstitution: $y(0) = 3 \\implies C_1 = 9$; $y(4) = \\sqrt{2(4)^2 + 9} = \\sqrt{41}$\nAnswer: $y(4) = 6.403$\n$5.000$ omits the factor of $2$ in $2x^2$; $5.657$ drops the integration constant $C_1 = 9$; $5.916$ sets $C_1 = 3$ instead of $3^2 = 9$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Separable first-order ODE",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-044",
+    "question": "Solve the initial value problem $y'' - 6y' + 9y = 0$ with $y(0) = 2$ and $y'(0) = 1$. What is $y(0.5)$?",
+    "options": [
+      "$-2.241$",
+      "$8.963$",
+      "$11.204$",
+      "$20.168$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $y'' - 6y' + 9y = 0$, $y(0) = 2$, $y'(0) = 1$\nFormula: $(r - 3)^2 = 0 \\implies y(x) = (C_1 + C_2 x)e^{3x}$\nSubstitution: $y(0) = C_1 = 2$; $y'(0) = 3C_1 + C_2 = 1 \\implies C_2 = -5$; $y(0.5) = (2 - 2.5)e^{1.5}$\nAnswer: $y(0.5) = -2.241$\n$8.963$ omits the $C_2 x e^{3x}$ term for a repeated root; $11.204$ sets $C_2 = y'(0) = 1$; $20.168$ uses $C_2 = +5$ instead of $-5$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Second-order linear ODE: repeated real root",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-045",
+    "question": "A municipality's daily water demand grows at a rate proportional to its current demand. It was $12.0\\text{ MLD}$ in 2020 and $15.0\\text{ MLD}$ in 2025. What is the projected water demand in 2035?",
+    "options": [
+      "$18.75\\text{ MLD}$",
+      "$21.00\\text{ MLD}$",
+      "$23.44\\text{ MLD}$",
+      "$29.30\\text{ MLD}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $Q(0) = 12.0\\text{ MLD}$ (2020), $Q(5) = 15.0\\text{ MLD}$ (2025), target $t = 15\\text{ yr}$ (2035)\nFormula: $Q(t) = Q_0 e^{kt} = Q_0 \\left(\\frac{Q(5)}{Q_0}\\right)^{t/5}$\nSubstitution: $Q(15) = 12.0 \\left(\\frac{15.0}{12.0}\\right)^{15/5} = 12.0 (1.25)^3$\nAnswer: $Q(15) = 23.44\\text{ MLD}$\n$18.75\\text{ MLD}$ projects only $10\\text{ years}$ from 2020 to 2030; $21.00\\text{ MLD}$ assumes linear growth of $+3.0\\text{ MLD}$ every $5\\text{ years}$; $29.30\\text{ MLD}$ applies $t = 15\\text{ years}$ starting from $15.0\\text{ MLD}$ in 2025.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "First-order ODE: exponential growth model",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-046",
+    "question": "The figure shows the free undamped vibration response $y(t)$ of a structural system governed by $y'' + 4y = 0$, with initial displacement $y(0) = 0.08\\text{ m}$ and initial velocity $y'(0) = 0.12\\text{ m/s}$. What is the displacement $y$ at $t = 1.0\\text{ s}$?",
+    "options": [
+      "$-75.0\\text{ mm}$",
+      "$21.3\\text{ mm}$",
+      "$75.8\\text{ mm}$",
+      "$82.0\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y'' + 4y = 0$ ($\\omega = 2\\text{ rad/s}$), $y(0) = 0.08\\text{ m}$, $y'(0) = 0.12\\text{ m/s}$, $t = 1.0\\text{ s}$\nFormula: $y(t) = y(0)\\cos(\\omega t) + \\frac{y'(0)}{\\omega}\\sin(\\omega t)$\nSubstitution: $y(1.0) = 0.08\\cos(2) + \\frac{0.12}{2}\\sin(2) = -0.03329 + 0.05456 = 0.02127\\text{ m}$\nAnswer: $y(1.0) = 21.3\\text{ mm}$\n$-75.0\\text{ mm}$ uses $\\omega = 4$ instead of $\\sqrt{4} = 2$; $75.8\\text{ mm}$ forgets to divide $y'(0)$ by $\\omega = 2$; $82.0\\text{ mm}$ evaluates the sine and cosine in degrees instead of radians.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Second-order ODE: undamped free vibration",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "t (s)",
+      "yLabel": "y (m)",
+      "series": [
+        {
+          "label": "y(t)",
+          "points": [
+            [
+              0.0,
+              0.08
+            ],
+            [
+              0.25,
+              0.099
+            ],
+            [
+              0.5,
+              0.094
+            ],
+            [
+              0.75,
+              0.066
+            ],
+            [
+              1.0,
+              0.021
+            ],
+            [
+              1.25,
+              -0.028
+            ],
+            [
+              1.5,
+              -0.071
+            ],
+            [
+              1.75,
+              -0.096
+            ],
+            [
+              2.0,
+              -0.098
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 0.08,
+          "label": "y(0) = 0.08 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-047",
+    "question": "Solve the exact differential equation $(2xy + 3)\\,dx + (x^2 + 4y)\\,dy = 0$ with $y(1) = 2$. Taking the positive root, what is $y(2)$?",
+    "options": [
+      "$0.646$",
+      "$0.916$",
+      "$1.449$",
+      "$1.121$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $(2xy + 3)\\,dx + (x^2 + 4y)\\,dy = 0$, $y(1) = 2$\nFormula: $F(x, y) = \\int (2xy + 3)\\,dx = x^2 y + 3x + g(y)$; $\\frac{\\partial F}{\\partial y} = x^2 + g'(y) = x^2 + 4y \\implies g(y) = 2y^2$\nSubstitution: $x^2 y + 3x + 2y^2 = C$; at $(1, 2)$, $C = 13$; at $x = 2$, $2y^2 + 4y - 7 = 0 \\implies y = \\frac{-4 + \\sqrt{72}}{4}$\nAnswer: $y(2) = 1.121$\n$0.646$ uses $y^2$ instead of $2y^2$ when integrating $4y$; $0.916$ integrates $2xy$ to $2x^2 y$ instead of $x^2 y$; $1.449$ omits the $3x$ term from $F(x, y)$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Exact first-order ODE",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-048",
+    "question": "A cantilever beam of length $L = 4.0\\text{ m}$ and flexural rigidity $EI = 20{,}000\\text{ kN}\\cdot\\text{m}^2$ is fixed at $x = 0$ and carries a downward point load $P = 15.0\\text{ kN}$ at the free end $x = L$. Solving $EI y'' = -P(L - x)$ with $y(0) = 0$ and $y'(0) = 0$, what is the downward deflection at $x = L$?",
+    "options": [
+      "$6.00\\text{ mm}$",
+      "$16.0\\text{ mm}$",
+      "$24.0\\text{ mm}$",
+      "$48.0\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 4.0\\text{ m}$, $EI = 20{,}000\\text{ kN}\\cdot\\text{m}^2$, $P = 15.0\\text{ kN}$\nFormula: Integrating $EI y'' = -P(L - x)$ twice with $y'(0) = y(0) = 0$ gives $y(L) = -\\frac{PL^3}{3EI}$\nSubstitution: $|y(L)| = \\frac{15.0(4.0)^3}{3(20{,}000)} = \\frac{960}{60{,}000} = 0.0160\\text{ m}$\nAnswer: $16.0\\text{ mm}$\n$6.00\\text{ mm}$ uses $PL^3/(8EI)$; $24.0\\text{ mm}$ uses $PL^3/(2EI)$; $48.0\\text{ mm}$ omits the denominator factor $3$.",
+    "difficulty": "easy",
+    "topic": "Differential equations",
+    "reference": "Beam deflection differential equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-049",
+    "question": "What is the general solution of the homogeneous differential equation $y'' + 8y' + 16y = 0$?",
+    "options": [
+      "$y = (C_1 + C_2 x)e^{-4x}$",
+      "$y = C_1 e^{-4x} + C_2 e^{4x}$",
+      "$y = e^{-4x}(C_1 \\cos 4x + C_2 \\sin 4x)$",
+      "$y = C_1 e^{-4x} + C_2 x e^{4x}$"
+    ],
+    "answer": 0,
+    "explanation": "The characteristic equation is $r^2 + 8r + 16 = (r + 4)^2 = 0$, which has a repeated real root $r = -4$. A repeated root requires multiplying the second independent solution by $x$, giving $y = (C_1 + C_2 x)e^{-4x}$.\n$C_1 e^{-4x} + C_2 e^{4x}$ corresponds to $r = \\pm 4$ ($r^2 - 16 = 0$); the sine-cosine form corresponds to complex roots $-4 \\pm 4i$; $e^{4x}$ in the second term uses the wrong sign on the root.",
+    "difficulty": "easy",
+    "topic": "Differential equations",
+    "reference": "Second-order linear ODE: repeated roots",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-050",
+    "question": "A tank initially holds $400\\text{ L}$ of brine containing $12.0\\text{ kg}$ of dissolved salt. Fresh water flows in at $6\\text{ L/min}$, while the well-stirred mixture flows out at $10\\text{ L/min}$. How much salt remains in the tank after $25\\text{ min}$?",
+    "options": [
+      "$5.85\\text{ kg}$",
+      "$6.42\\text{ kg}$",
+      "$7.79\\text{ kg}$",
+      "$8.25\\text{ kg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V_0 = 400\\text{ L}$, $Q_0 = 12.0\\text{ kg}$, $r_{\\text{in}} = 6\\text{ L/min}$ (fresh water), $r_{\\text{out}} = 10\\text{ L/min}$, $t = 25\\text{ min}$\nFormula: $V(t) = 400 - 4t$; $\\frac{dQ}{dt} = -\\frac{10 Q}{400 - 4t} = -\\frac{2.5 Q}{100 - t} \\implies Q(t) = Q_0 \\left(1 - \\frac{t}{100}\\right)^{2.5}$\nSubstitution: $Q(25) = 12.0 (1 - 0.25)^{2.5} = 12.0 (0.75)^{2.5}$\nAnswer: $Q(25) = 5.85\\text{ kg}$\n$6.42\\text{ kg}$ assumes a constant volume of $400\\text{ L}$ with $10\\text{ L/min}$ outflow; $7.79\\text{ kg}$ uses exponent $1.5$ ($6/4$) instead of $2.5$ ($10/4$); $8.25\\text{ kg}$ uses constant volume $400\\text{ L}$ with $6\\text{ L/min}$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "First-order linear ODE: draining mixing tank",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-051",
+    "question": "Solve the non-homogeneous differential equation $y'' - y = 2e^{2x}$ with $y(0) = 0$ and $y'(0) = 0$. What is $y(1)$?",
+    "options": [
+      "$2.330$",
+      "$3.495$",
+      "$4.926$",
+      "$7.767$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $y'' - y = 2e^{2x}$, $y(0) = 0$, $y'(0) = 0$\nFormula: $y_h = C_1 e^x + C_2 e^{-x}$, $y_p = A e^{2x}$ with $(4 - 1)A = 2 \\implies A = \\frac{2}{3}$\nSubstitution: $C_1 + C_2 + \\frac{2}{3} = 0$ and $C_1 - C_2 + \\frac{4}{3} = 0$ give $C_1 = -1$, $C_2 = \\frac{1}{3}$; $y(1) = -e + \\frac{1}{3}e^{-1} + \\frac{2}{3}e^2$\nAnswer: $y(1) = 2.330$\n$3.495$ sets $A = 1$ instead of $\\frac{2}{3}$; $4.926$ evaluates only the particular solution $\\frac{2}{3}e^2$; $7.767$ uses $+e$ instead of $-e$ for the $C_1 e^x$ term.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Second-order non-homogeneous ODE: undetermined coefficients",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-052",
+    "question": "A curve passes through $(0, 4)$ and has slope $\\frac{dy}{dx} = \\frac{x}{2}y$ at every point $(x, y)$. What is $y(2)$?",
+    "options": [
+      "$4.000$",
+      "$6.595$",
+      "$10.873$",
+      "$29.556$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\frac{dy}{dx} = \\frac{x}{2}y$, $y(0) = 4$\nFormula: $\\frac{dy}{y} = \\frac{x}{2}\\,dx \\implies \\ln y = \\frac{x^2}{4} + C \\implies y(x) = y(0)e^{x^2/4}$\nSubstitution: $y(2) = 4 e^{2^2 / 4} = 4 e^1$\nAnswer: $y(2) = 10.873$\n$4.000$ keeps $y$ constant; $6.595$ computes $4 e^{0.5}$; $29.556$ drops the factor of $\\frac{1}{2}$ when integrating $x\\,dx$, giving $4e^2$.",
+    "difficulty": "easy",
+    "topic": "Differential equations",
+    "reference": "Separable first-order ODE: exponential curve",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-053",
+    "question": "What is the general solution of the differential equation $y'' + 2y' + 5y = 0$?",
+    "options": [
+      "$y = e^{-x}(C_1 \\cos 2x + C_2 \\sin 2x)$",
+      "$y = e^{x}(C_1 \\cos 2x + C_2 \\sin 2x)$",
+      "$y = e^{-2x}(C_1 \\cos x + C_2 \\sin x)$",
+      "$y = C_1 e^{-x} + C_2 e^{-5x}$"
+    ],
+    "answer": 0,
+    "explanation": "The auxiliary equation $r^2 + 2r + 5 = 0$ has complex conjugate roots $r = \\frac{-2 \\pm \\sqrt{4 - 20}}{2} = -1 \\pm 2i$, giving $y = e^{-x}(C_1 \\cos 2x + C_2 \\sin 2x)$.\n$e^{x}$ has the wrong sign on the real part $\\alpha = -1$; $e^{-2x}(\\dots)$ swaps the real part $\\alpha = -1$ and imaginary part $\\beta = 2$; $C_1 e^{-x} + C_2 e^{-5x}$ treats the roots as real.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Second-order linear ODE: complex conjugate roots",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-054",
+    "question": "Consider the family of parabolas $y = c x^2$ (where $c$ is a constant). An orthogonal trajectory to this family passes through $(2, 1)$. What is the positive $y$-value on this orthogonal trajectory at $x = 0$?",
+    "options": [
+      "$1.414$",
+      "$1.732$",
+      "$2.236$",
+      "$3.000$"
+    ],
+    "answer": 1,
+    "explanation": "Given: family $y = c x^2$, orthogonal trajectory through $(2, 1)$\nFormula: $y' = 2cx = \\frac{2y}{x}$, so orthogonal trajectory satisfies $\\frac{dy}{dx} = -\\frac{x}{2y} \\implies y^2 + \\frac{x^2}{2} = K$\nSubstitution: At $(2, 1)$, $K = 1^2 + \\frac{2^2}{2} = 3$; at $x = 0$, $y^2 = 3 \\implies y = \\sqrt{3}$\nAnswer: $y(0) = 1.732$\n$1.414$ uses $y^2 + \\frac{x^2}{4} = K$; $2.236$ omits the factor of $2$ in the denominator ($y^2 + x^2 = K$); $3.000$ forgets to take the square root of $K = 3$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Orthogonal trajectories",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-055",
+    "question": "The temperature rise $\\Delta T$ of a mass concrete pour approaches its adiabatic limit of $42.0^\\circ\\text{C}$ according to $\\frac{d(\\Delta T)}{dt} = k(42.0 - \\Delta T)$, with $\\Delta T(0) = 0$. If $\\Delta T = 21.0^\\circ\\text{C}$ at $t = 18\\text{ hours}$, what is $\\Delta T$ at $t = 36\\text{ hours}$?",
+    "options": [
+      "$28.0^\\circ\\text{C}$",
+      "$31.5^\\circ\\text{C}$",
+      "$36.8^\\circ\\text{C}$",
+      "$42.0^\\circ\\text{C}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\Delta T_{\\max} = 42.0^\\circ\\text{C}$, $\\Delta T(0) = 0$, $\\Delta T(18) = 21.0^\\circ\\text{C}$\nFormula: $\\Delta T(t) = 42.0(1 - e^{-kt})$\nSubstitution: $21.0 = 42.0(1 - e^{-18k}) \\implies e^{-18k} = 0.5$; at $t = 36\\text{ h}$, $e^{-36k} = (0.5)^2 = 0.25$, so $\\Delta T(36) = 42.0(1 - 0.25)$\nAnswer: $\\Delta T(36) = 31.5^\\circ\\text{C}$\n$28.0^\\circ\\text{C}$ takes $2/3$ of the limit; $36.8^\\circ\\text{C}$ evaluates at $t = 54\\text{ h}$ ($1 - 0.5^3$); $42.0^\\circ\\text{C}$ assumes linear doubling over $36\\text{ hours}$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "First-order ODE: exponential approach to a limit",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-056",
+    "question": "The figure shows the solution $y(x)$ of the Bernoulli differential equation $\\frac{dy}{dx} + y = x y^2$ with $y(0) = 0.5$. What is $y(1)$?",
+    "options": [
+      "$0.184$",
+      "$0.212$",
+      "$0.422$",
+      "$0.500$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y' + y = x y^2$, $y(0) = 0.5$\nFormula: Substitute $u = y^{-1}$ ($u' = -y^{-2}y'$) to get $u' - u = -x$, with integrating factor $e^{-x}$, giving $u(x) = x + 1 + C e^x$\nSubstitution: $u(0) = 2 \\implies 1 + C = 2 \\implies C = 1$; $u(1) = 1 + 1 + e = 4.7183$, so $y(1) = \\frac{1}{4.7183}$\nAnswer: $y(1) = 0.212$\n$0.184$ drops the nonlinear $x y^2$ term and computes $0.5 e^{-1}$; $0.422$ uses $e^{-1}$ instead of $e^1$ in $u(1)$; $0.500$ sets $C = 0$ instead of $C = 1$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "First-order ODE: Bernoulli equation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x",
+      "yLabel": "y",
+      "series": [
+        {
+          "label": "y(x)",
+          "points": [
+            [
+              0.0,
+              0.5
+            ],
+            [
+              0.2,
+              0.403
+            ],
+            [
+              0.4,
+              0.334
+            ],
+            [
+              0.6,
+              0.284
+            ],
+            [
+              0.8,
+              0.244
+            ],
+            [
+              1.0,
+              0.212
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 0.5,
+          "label": "(0, 0.5)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-057",
+    "question": "For what value of the constant $k$ is the differential equation $(3x^2 y + k y^2)\\,dx + (x^3 + 6xy)\\,dy = 0$ exact?",
+    "options": [
+      "$1.50$",
+      "$2.00$",
+      "$3.00$",
+      "$6.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $M(x, y) = 3x^2 y + k y^2$, $N(x, y) = x^3 + 6xy$\nFormula: Exactness requires $\\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x}$\nSubstitution: $\\frac{\\partial M}{\\partial y} = 3x^2 + 2ky$ and $\\frac{\\partial N}{\\partial x} = 3x^2 + 6y$, so $2k = 6$\nAnswer: $k = 3.00$\n$1.50$ divides $3$ by $2$; $2.00$ sets $3k = 6$; $6.00$ equates $k$ directly to $6$ without differentiating $y^2$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Exact ODE: exactness condition",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-058",
+    "question": "What is the Laplace transform $\\mathcal{L}\\{e^{-3t}\\}$ for $s > -3$?",
+    "options": [
+      "$\\frac{1}{s + 3}$",
+      "$\\frac{1}{s - 3}$",
+      "$\\frac{3}{s^2 + 9}$",
+      "$\\frac{s}{s^2 + 9}$"
+    ],
+    "answer": 0,
+    "explanation": "By definition, $\\mathcal{L}\\{e^{at}\\} = \\int_0^\\infty e^{-(s-a)t}\\,dt = \\frac{1}{s - a}$ for $s > a$. Setting $a = -3$ gives $\\frac{1}{s + 3}$.\n$\\frac{1}{s - 3}$ is the transform of $e^{3t}$; $\\frac{3}{s^2 + 9}$ is $\\mathcal{L}\\{\\sin 3t\\}$; $\\frac{s}{s^2 + 9}$ is $\\mathcal{L}\\{\\cos 3t\\}$.",
+    "difficulty": "easy",
+    "topic": "Differential equations",
+    "reference": "Laplace transforms: basic exponential function",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-059",
+    "question": "Which pair of functions forms a fundamental set of solutions to $y'' + 9y = 0$?",
+    "options": [
+      "$\\cos 3x$ and $\\sin 3x$",
+      "$e^{3x}$ and $e^{-3x}$",
+      "$\\cos 9x$ and $\\sin 9x$",
+      "$e^{-3x}\\cos x$ and $e^{-3x}\\sin x$"
+    ],
+    "answer": 0,
+    "explanation": "The characteristic equation $r^2 + 9 = 0$ has purely imaginary roots $r = \\pm 3i$, which produce the linearly independent real solutions $\\cos 3x$ and $\\sin 3x$.\n$e^{\\pm 3x}$ solves $y'' - 9y = 0$; $\\cos 9x$ and $\\sin 9x$ forget to take $\\sqrt{9} = 3$; $e^{-3x}\\cos x$ and $e^{-3x}\\sin x$ correspond to roots $-3 \\pm i$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Second-order linear ODE: fundamental set of solutions",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-060",
+    "question": "Five concrete cylinder 28-day compressive strength tests yield $28.0, 30.0, 31.0, 29.0,\\text{ and } 32.0\\text{ MPa}$. What is the sample standard deviation of these strengths?",
+    "options": [
+      "$1.200\\text{ MPa}$",
+      "$1.414\\text{ MPa}$",
+      "$1.581\\text{ MPa}$",
+      "$2.500\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 5$ values: $28.0, 30.0, 31.0, 29.0, 32.0\\text{ MPa}$\nFormula: $\\bar{x} = \\frac{\\sum x_i}{n}$; $s = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n - 1}}$\nSubstitution: $\\bar{x} = 30.0\\text{ MPa}$; $\\sum (x_i - 30)^2 = (-2)^2 + 0^2 + 1^2 + (-1)^2 + 2^2 = 10$; $s = \\sqrt{\\frac{10}{5 - 1}} = \\sqrt{2.5}$\nAnswer: $s = 1.581\\text{ MPa}$\n$1.200\\text{ MPa}$ is the mean absolute deviation; $1.414\\text{ MPa}$ divides by $n = 5$ (population standard deviation) instead of $n - 1 = 4$; $2.500\\text{ MPa}$ is the sample variance $s^2$ without taking the square root.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Descriptive statistics: sample standard deviation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-061",
+    "question": "A busy urban intersection averages $\\lambda = 2.4$ minor traffic incidents per week, modeled as a Poisson process. What is the probability of observing at most $1$ incident in a given week?",
+    "options": [
+      "$9.07\\%$",
+      "$21.77\\%$",
+      "$30.84\\%$",
+      "$69.16\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Poisson mean $\\lambda = 2.4$, need $P(X \\le 1)$\nFormula: $P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$; $P(X \\le 1) = P(0) + P(1)$\nSubstitution: $P(X \\le 1) = e^{-2.4}(1 + 2.4) = 3.4 e^{-2.4}$\nAnswer: $30.84\\%$\n$9.07\\%$ is $P(X = 0)$ only; $21.77\\%$ is $P(X = 1)$ only; $69.16\\%$ is the complement $P(X \\ge 2)$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Poisson probability distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-062",
+    "question": "The figure shows the normal distribution of concrete cylinder strengths in a batch with mean $\\mu = 32.0\\text{ MPa}$ and standard deviation $\\sigma = 3.2\\text{ MPa}$. Using standard normal cumulative probabilities $\\Phi(1.00) = 0.8413$, $\\Phi(1.25) = 0.8944$, and $\\Phi(1.50) = 0.9332$, what percentage of cylinders test below $28.0\\text{ MPa}$?",
+    "options": [
+      "$6.68\\%$",
+      "$10.56\\%$",
+      "$15.87\\%$",
+      "$89.44\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\mu = 32.0\\text{ MPa}$, $\\sigma = 3.2\\text{ MPa}$, $x = 28.0\\text{ MPa}$\nFormula: $z = \\frac{x - \\mu}{\\sigma}$; $P(X < x) = \\Phi(z) = 1 - \\Phi(|z|)$ for $z < 0$\nSubstitution: $z = \\frac{28.0 - 32.0}{3.2} = -1.25$; $P(X < 28.0) = 1 - \\Phi(1.25) = 1 - 0.8944$\nAnswer: $10.56\\%$\n$6.68\\%$ uses $z = -1.50$; $15.87\\%$ uses $z = -1.00$; $89.44\\%$ is the upper tail $P(X > 28.0)$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Normal distribution: lower-tail probability",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Strength (MPa)",
+      "yLabel": "Density",
+      "series": [
+        {
+          "label": "Normal(32.0, 3.2²)",
+          "fill": true,
+          "points": [
+            [
+              22.4,
+              0.0014
+            ],
+            [
+              24.0,
+              0.0055
+            ],
+            [
+              25.6,
+              0.0169
+            ],
+            [
+              27.2,
+              0.0405
+            ],
+            [
+              28.8,
+              0.0756
+            ],
+            [
+              30.4,
+              0.11
+            ],
+            [
+              32.0,
+              0.1247
+            ],
+            [
+              33.6,
+              0.11
+            ],
+            [
+              35.2,
+              0.0756
+            ],
+            [
+              36.8,
+              0.0405
+            ],
+            [
+              38.4,
+              0.0169
+            ],
+            [
+              40.0,
+              0.0055
+            ],
+            [
+              41.6,
+              0.0014
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 28.0,
+          "y": 0.0571,
+          "label": "x = 28.0 MPa"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-063",
+    "question": "Two quarries supply crushed aggregate to a batching plant: Quarry A supplies $60\\%$ of the total volume with a $3\\%$ gradation rejection rate, and Quarry B supplies $40\\%$ with a $7\\%$ rejection rate. If a randomly selected truckload is rejected, what is the probability that it came from Quarry B?",
+    "options": [
+      "$7.00\\%$",
+      "$39.13\\%$",
+      "$60.87\\%$",
+      "$70.00\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P(A) = 0.60$, $P(R\\mid A) = 0.03$, $P(B) = 0.40$, $P(R\\mid B) = 0.07$\nFormula: Bayes' theorem $P(B\\mid R) = \\frac{P(B)P(R\\mid B)}{P(A)P(R\\mid A) + P(B)P(R\\mid B)}$\nSubstitution: $P(B\\mid R) = \\frac{0.40(0.07)}{0.60(0.03) + 0.40(0.07)} = \\frac{0.028}{0.018 + 0.028} = \\frac{0.028}{0.046}$\nAnswer: $60.87\\%$\n$7.00\\%$ confuses $P(B\\mid R)$ with $P(R\\mid B)$; $39.13\\%$ is $P(A\\mid R)$; $70.00\\%$ ignores the unequal supply shares ($60\\%$ vs $40\\%$).",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "Bayes' theorem: posterior probability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-064",
+    "question": "Five concrete mix trials relate water-cement ratio $x$ to 28-day compressive strength $y$ (in MPa): $(0.40, 42)$, $(0.45, 38)$, $(0.50, 35)$, $(0.55, 31)$, and $(0.60, 27)$. Using least-squares linear regression $y = a + bx$, what is the slope $b$?",
+    "options": [
+      "$-64.0\\text{ MPa}$",
+      "$-74.0\\text{ MPa}$",
+      "$-54.0\\text{ MPa}$",
+      "$+74.0\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 5$ pairs with $\\bar{x} = 0.50$ and $\\bar{y} = 34.6\\text{ MPa}$\nFormula: $b = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2}$\nSubstitution: $\\sum (x_i - \\bar{x})^2 = (-0.10)^2 + (-0.05)^2 + 0 + 0.05^2 + 0.10^2 = 0.025$; $\\sum (x_i - \\bar{x})(y_i - \\bar{y}) = -0.74 - 0.17 + 0 - 0.18 - 0.76 = -1.85$; $b = \\frac{-1.85}{0.025}$\nAnswer: $b = -74.0\\text{ MPa}$\n$-54.0\\text{ MPa}$ and $-64.0\\text{ MPa}$ miscalculate the numerator sum of cross-products; $+74.0\\text{ MPa}$ has the wrong sign for an inverse relationship.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Linear regression: least-squares slope",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-065",
+    "question": "A structural welder has an $85\\%$ probability of passing radiographic inspection on any single weld. If $4$ independent welds are inspected, what is the probability that all $4$ pass?",
+    "options": [
+      "$36.85\\%$",
+      "$47.80\\%$",
+      "$61.41\\%$",
+      "$52.20\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n = 4$ independent welds, $p = 0.85$\nFormula: $P(\\text{all } 4 \\text{ pass}) = p^4$\nSubstitution: $P = (0.85)^4$\nAnswer: $52.20\\%$\n$36.85\\%$ is the probability that exactly $3$ of the $4$ pass; $47.80\\%$ is $1 - 0.85^4$ (at least one fails); $61.41\\%$ computes $0.85^3$ for $3$ welds instead of $4$.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Binomial distribution: all successes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-066",
+    "question": "Steel reinforcing bars from a mill have yield strengths with mean $\\mu = 425\\text{ MPa}$ and standard deviation $\\sigma = 18\\text{ MPa}$. A random sample of $n = 36$ bars is tested. Using $\\Phi(0.333) = 0.6306$, $\\Phi(1.500) = 0.9332$, and $\\Phi(2.000) = 0.9772$, what is the probability that the sample mean exceeds $431\\text{ MPa}$?",
+    "options": [
+      "$2.28\\%$",
+      "$6.68\\%$",
+      "$36.94\\%$",
+      "$97.72\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\mu = 425\\text{ MPa}$, $\\sigma = 18\\text{ MPa}$, $n = 36$, $\\bar{x}_0 = 431\\text{ MPa}$\nFormula: $\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}$; $z = \\frac{\\bar{x}_0 - \\mu}{\\sigma_{\\bar{X}}}$; $P(\\bar{X} > \\bar{x}_0) = 1 - \\Phi(z)$\nSubstitution: $\\sigma_{\\bar{X}} = \\frac{18}{\\sqrt{36}} = 3.0\\text{ MPa}$; $z = \\frac{431 - 425}{3.0} = 2.000$; $P(\\bar{X} > 431) = 1 - 0.9772$\nAnswer: $2.28\\%$\n$6.68\\%$ uses $z = 1.500$; $36.94\\%$ uses $\\sigma = 18\\text{ MPa}$ without dividing by $\\sqrt{36}$; $97.72\\%$ is the lower-tail probability $P(\\bar{X} < 431)$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Sampling distribution of the sample mean",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-067",
+    "question": "A project director must select a $3$-person safety committee from $5$ civil engineers and $4$ architects, with at least $2$ civil engineers on the committee. How many distinct committees are possible?",
+    "options": [
+      "$30$",
+      "$40$",
+      "$50$",
+      "$84$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $5$ civil engineers, $4$ architects, committee size $3$, at least $2$ civil engineers\nFormula: $N = \\binom{5}{2}\\binom{4}{1} + \\binom{5}{3}\\binom{4}{0}$\nSubstitution: $N = 10(4) + 10(1) = 40 + 10$\nAnswer: $50$\n$30$ counts committees with exactly $1$ civil engineer and $2$ architects; $40$ counts only the case of exactly $2$ civil engineers; $84$ is $\\binom{9}{3}$, ignoring the requirement for at least $2$ civil engineers.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Combinatorics: committees with constraints",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-068",
+    "question": "A contractor bids on a bridge repair project. There is a $0.35$ probability of earning a profit of ₱1,200,000, a $0.45$ probability of earning ₱400,000, and a $0.20$ probability of losing ₱300,000. What is the expected profit?",
+    "options": [
+      "₱433,333",
+      "₱540,000",
+      "₱600,000",
+      "₱660,000"
+    ],
+    "answer": 1,
+    "explanation": "Given: $(0.35, +\\text{₱}1{,}200{,}000)$, $(0.45, +\\text{₱}400{,}000)$, $(0.20, -\\text{₱}300{,}000)$\nFormula: $E[X] = \\sum p_i x_i$\nSubstitution: $E[X] = 0.35(1{,}200{,}000) + 0.45(400{,}000) + 0.20(-300{,}000) = 420{,}000 + 180{,}000 - 60{,}000$\nAnswer: ₱540,000\n₱433,333 takes the unweighted average of the three outcomes; ₱600,000 omits the loss term; ₱660,000 adds the ₱300,000 loss instead of subtracting it.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Expected value of a discrete random variable",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-069",
+    "question": "The time between breakdowns of a concrete pump follows an exponential distribution with a mean of $120\\text{ hours}$. What is the probability that the pump operates for at least $150\\text{ hours}$ without a breakdown?",
+    "options": [
+      "$28.65\\%$",
+      "$36.79\\%$",
+      "$44.93\\%$",
+      "$71.35\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: mean $\\mu = 120\\text{ h}$ ($\\lambda = 1/120\\text{ h}^{-1}$), $t = 150\\text{ h}$\nFormula: $P(T \\ge t) = e^{-\\lambda t} = e^{-t/\\mu}$\nSubstitution: $P(T \\ge 150) = e^{-150/120} = e^{-1.25}$\nAnswer: $28.65\\%$\n$36.79\\%$ evaluates $e^{-1}$ at $t = \\mu = 120\\text{ h}$; $44.93\\%$ inverts the ratio to $e^{-120/150}$; $71.35\\%$ is the complement $1 - e^{-1.25}$ (breakdown within $150\\text{ hours}$).",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "Exponential distribution: reliability survival probability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-070",
+    "question": "Seven daily concrete slump measurements (in mm) are recorded as $75, 85, 70, 95, 80, 90,\\text{ and } 65$. What is the sample variance $s^2$ of these measurements?",
+    "options": [
+      "$10.8\\text{ mm}^2$",
+      "$100.0\\text{ mm}^2$",
+      "$116.7\\text{ mm}^2$",
+      "$140.0\\text{ mm}^2$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 7$ values with mean $\\bar{x} = \\frac{560}{7} = 80.0\\text{ mm}$\nFormula: $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$\nSubstitution: $\\sum (x_i - 80)^2 = (-15)^2 + (-10)^2 + (-5)^2 + 0^2 + 5^2 + 10^2 + 15^2 = 700$; $s^2 = \\frac{700}{7 - 1}$\nAnswer: $s^2 = 116.7\\text{ mm}^2$\n$10.8\\text{ mm}^2$ takes the square root (standard deviation); $100.0\\text{ mm}^2$ divides by $n = 7$ instead of $n - 1 = 6$; $140.0\\text{ mm}^2$ divides by $n - 2 = 5$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Descriptive statistics: sample variance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-071",
+    "question": "A random sample of $n = 25$ soil compaction tests gives a mean dry density of $1{,}840\\text{ kg/m}^3$. The population standard deviation is known to be $\\sigma = 40\\text{ kg/m}^3$. Using $z_{0.025} = 1.96$ (and $z_{0.05} = 1.645$), what is the margin of error of the $95\\%$ confidence interval for the true mean dry density?",
+    "options": [
+      "$3.14\\text{ kg/m}^3$",
+      "$13.16\\text{ kg/m}^3$",
+      "$78.40\\text{ kg/m}^3$",
+      "$15.68\\text{ kg/m}^3$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n = 25$, $\\sigma = 40\\text{ kg/m}^3$, $95\\%$ confidence ($z_{0.025} = 1.96$)\nFormula: $ME = z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}$\nSubstitution: $ME = 1.96 \\left(\\frac{40}{\\sqrt{25}}\\right) = 1.96(8.0)$\nAnswer: $ME = 15.68\\text{ kg/m}^3$\n$3.14\\text{ kg/m}^3$ divides by $n = 25$ instead of $\\sqrt{25} = 5$; $13.16\\text{ kg/m}^3$ uses the $90\\%$ critical value $z_{0.05} = 1.645$; $78.40\\text{ kg/m}^3$ omits $\\sqrt{n}$ altogether.",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "Confidence interval: margin of error for known sigma",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-072",
+    "question": "The figure shows the uniform probability density of a concrete mixer truck's arrival time between $0$ and $30\\text{ min}$ past 8:00 AM. What is the probability that the truck arrives between $10\\text{ min}$ and $22\\text{ min}$ past 8:00 AM?",
+    "options": [
+      "$26.7\\%$",
+      "$33.3\\%$",
+      "$40.0\\%$",
+      "$73.3\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $X \\sim \\text{Uniform}(0, 30)$, interval $[10, 22]$\nFormula: $P(a \\le X \\le b) = \\frac{b - a}{30 - 0}$\nSubstitution: $P(10 \\le X \\le 22) = \\frac{22 - 10}{30} = \\frac{12}{30}$\nAnswer: $40.0\\%$\n$26.7\\%$ is the remaining upper tail $(30 - 22)/30$; $33.3\\%$ is the lower tail $10/30$; $73.3\\%$ is $22/30$, which omits subtracting $10$.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Continuous uniform probability distribution",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Arrival time (min)",
+      "yLabel": "Density",
+      "series": [
+        {
+          "label": "f(t) = 1/30",
+          "fill": true,
+          "points": [
+            [
+              0,
+              0.0333
+            ],
+            [
+              30,
+              0.0333
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 10,
+          "y": 0.0333,
+          "label": "t = 10"
+        },
+        {
+          "x": 22,
+          "y": 0.0333,
+          "label": "t = 22"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-073",
+    "question": "In statistical hypothesis testing, what defines a Type I error?",
+    "options": [
+      "Rejecting a true null hypothesis",
+      "Failing to reject a false null hypothesis",
+      "Rejecting a false null hypothesis",
+      "Failing to reject a true null hypothesis"
+    ],
+    "answer": 0,
+    "explanation": "A Type I error occurs when the test rejects the null hypothesis $H_0$ even though $H_0$ is actually true; its probability is the significance level $\\alpha$.\nFailing to reject a false null hypothesis is a Type II error ($\\beta$); rejecting a false $H_0$ and failing to reject a true $H_0$ are both correct decisions.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Hypothesis testing: Type I and Type II errors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-074",
+    "question": "A geotechnical crew drills exploratory boreholes until they hit bedrock. Each borehole has an independent $0.30$ probability of reaching bedrock within $15\\text{ m}$. What is the probability that the first borehole to reach bedrock within $15\\text{ m}$ is the $4$th borehole?",
+    "options": [
+      "$1.89\\%$",
+      "$7.20\\%$",
+      "$10.29\\%$",
+      "$41.16\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: geometric trial with $p = 0.30$, first success at $k = 4$\nFormula: $P(X = k) = (1 - p)^{k - 1} p$\nSubstitution: $P(X = 4) = (0.70)^3 (0.30) = 0.343(0.30)$\nAnswer: $10.29\\%$\n$1.89\\%$ swaps $p$ and $1 - p$ to $(0.30)^3(0.70)$; $7.20\\%$ uses $(0.70)^4(0.30)$ with exponent $k$ instead of $k - 1$; $41.16\\%$ is the binomial probability of $1$ success in any position out of $4$ trials.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Geometric probability distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-075",
+    "question": "According to the Central Limit Theorem, as the sample size $n$ becomes large, how does the sampling distribution of the sample mean $\\bar{X}$ behave for any population with finite mean $\\mu$ and finite variance $\\sigma^2$?",
+    "options": [
+      "It approaches a normal distribution with mean $\\mu$ and variance $\\sigma^2 / n$",
+      "It approaches a normal distribution with mean $\\mu$ and variance $\\sigma^2$",
+      "It approaches a uniform distribution with mean $\\mu$ and variance $\\sigma^2 / n$",
+      "It retains the exact shape of the population distribution with variance $\\sigma^2 / n$"
+    ],
+    "answer": 0,
+    "explanation": "The Central Limit Theorem states that for independent, identically distributed samples of size $n$ from a population with finite mean $\\mu$ and variance $\\sigma^2$, the distribution of $\\bar{X}$ approaches $\\mathcal{N}(\\mu, \\sigma^2/n)$ as $n$ grows large.\nVariance $\\sigma^2$ ignores the $1/n$ reduction from averaging; the limiting shape is normal rather than uniform or the original skewed population shape.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Central Limit Theorem",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-076",
+    "question": "A bridge inspection team checked $200$ steel girders: $120$ are interior girders ($15$ have corrosion) and $80$ are exterior girders ($25$ have corrosion). Given that a randomly selected girder has corrosion, what is the probability that it is an exterior girder?",
+    "options": [
+      "$12.50\\%$",
+      "$31.25\\%$",
+      "$37.50\\%$",
+      "$62.50\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $15$ corroded interior girders, $25$ corroded exterior girders, $200$ total girders\nFormula: $P(\\text{Exterior}\\mid \\text{Corroded}) = \\frac{n(\\text{Exterior} \\cap \\text{Corroded})}{n(\\text{Corroded})}$\nSubstitution: $n(\\text{Corroded}) = 15 + 25 = 40$; $P(\\text{Exterior}\\mid \\text{Corroded}) = \\frac{25}{40}$\nAnswer: $62.50\\%$\n$12.50\\%$ is the joint probability $25/200$; $31.25\\%$ is $P(\\text{Corroded}\\mid \\text{Exterior}) = 25/80$; $37.50\\%$ is $P(\\text{Interior}\\mid \\text{Corroded}) = 15/40$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Conditional probability from a contingency table",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-077",
+    "question": "Three concrete mixes produced at a batching plant have 28-day mean compressive strengths of $26.0\\text{ MPa}$ ($15$ batches), $32.0\\text{ MPa}$ ($15$ batches), and $44.0\\text{ MPa}$ ($10$ batches). What is the overall batch-weighted mean strength?",
+    "options": [
+      "$31.10\\text{ MPa}$",
+      "$32.75\\text{ MPa}$",
+      "$34.00\\text{ MPa}$",
+      "$35.00\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $(15, 26.0\\text{ MPa})$, $(15, 32.0\\text{ MPa})$, $(10, 44.0\\text{ MPa})$\nFormula: $\\bar{x}_w = \\frac{\\sum n_i \\bar{x}_i}{\\sum n_i}$\nSubstitution: $\\bar{x}_w = \\frac{15(26.0) + 15(32.0) + 10(44.0)}{15 + 15 + 10} = \\frac{390 + 480 + 440}{40} = \\frac{1310}{40}$\nAnswer: $\\bar{x}_w = 32.75\\text{ MPa}$\n$31.10\\text{ MPa}$ uses an incorrect total batch count; $34.00\\text{ MPa}$ is the unweighted average of the three mix means; $35.00\\text{ MPa}$ swaps the batch counts $15$ and $10$ between the $26.0\\text{ MPa}$ and $44.0\\text{ MPa}$ mixes.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Descriptive statistics: weighted arithmetic mean",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-078",
+    "question": "For $n = 10$ highway pavement sections, a least-squares linear regression of International Roughness Index $y$ (in $\\text{m/km}$) on pavement age $x$ (in years) yields $\\bar{x} = 8.0\\text{ yr}$, $\\bar{y} = 2.60\\text{ m/km}$, and slope $b = 0.15\\text{ (m/km)/yr}$. What is the predicted roughness index at an age of $12.0\\text{ years}$?",
+    "options": [
+      "$1.80\\text{ m/km}$",
+      "$2.00\\text{ m/km}$",
+      "$3.20\\text{ m/km}$",
+      "$4.40\\text{ m/km}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\bar{x} = 8.0\\text{ yr}$, $\\bar{y} = 2.60\\text{ m/km}$, $b = 0.15$, $x = 12.0\\text{ yr}$\nFormula: $\\hat{y} = a + bx$, where $a = \\bar{y} - b\\bar{x}$, so $\\hat{y} = \\bar{y} + b(x - \\bar{x})$\nSubstitution: $a = 2.60 - 0.15(8.0) = 1.40\\text{ m/km}$; $\\hat{y}(12) = 1.40 + 0.15(12.0)$\nAnswer: $\\hat{y} = 3.20\\text{ m/km}$\n$1.80\\text{ m/km}$ omits the intercept $a$; $2.00\\text{ m/km}$ subtracts $b(x - \\bar{x})$ instead of adding it; $4.40\\text{ m/km}$ uses $\\bar{y} = 2.60$ as the intercept $a$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Linear regression: intercept and prediction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-079",
+    "question": "A traffic engineer needs to schedule $6$ signal-timing inspections in a week: $3$ in District North, $2$ in District Central, and $1$ in District South. In how many distinct orders can the $6$ district assignments be scheduled?",
+    "options": [
+      "$30$",
+      "$60$",
+      "$120$",
+      "$720$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 6$ total inspections with $n_1 = 3$, $n_2 = 2$, $n_3 = 1$\nFormula: $P = \\frac{n!}{n_1!\\,n_2!\\,n_3!}$\nSubstitution: $P = \\frac{6!}{3!\\,2!\\,1!} = \\frac{720}{6 \\times 2 \\times 1}$\nAnswer: $60$\n$30$ divides by an extra factor of $2$; $120$ divides by $3!$ only and omits $2!$; $720$ is $6!$, treating all $6$ assignments as distinct.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Combinatorics: permutations of a multiset",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-080",
+    "question": "A site dewatering system has two independent submersible pumps A and B connected in parallel (the system works if at least one pump works), followed in series by a single discharge main C. Pump A has reliability $0.90$, Pump B has reliability $0.85$, and main C has reliability $0.95$. What is the overall system reliability?",
+    "options": [
+      "$72.68\\%$",
+      "$85.50\\%$",
+      "$93.58\\%$",
+      "$98.50\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $R_A = 0.90$, $R_B = 0.85$ (parallel); $R_C = 0.95$ (series)\nFormula: $R_{AB} = 1 - (1 - R_A)(1 - R_B)$; $R_{\\text{sys}} = R_{AB} R_C$\nSubstitution: $R_{AB} = 1 - (0.10)(0.15) = 0.985$; $R_{\\text{sys}} = 0.985(0.95)$\nAnswer: $93.58\\%$\n$72.68\\%$ places all three components in series ($0.90 \\times 0.85 \\times 0.95$); $85.50\\%$ ignores Pump B ($0.90 \\times 0.95$); $98.50\\%$ is the reliability of the parallel pump pair without main C.",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "System reliability: series-parallel network",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-081",
+    "question": "Nine daily traffic counts (in thousands of vehicles) at a toll plaza are $18, 24, 15, 29, 21, 33, 20, 26,\\text{ and } 22$. What is the median daily traffic count?",
+    "options": [
+      "$21.0\\text{ thousand}$",
+      "$22.0\\text{ thousand}$",
+      "$23.1\\text{ thousand}$",
+      "$24.0\\text{ thousand}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 9$ values; sorted: $15, 18, 20, 21, 22, 24, 26, 29, 33$\nFormula: Median is the $\\frac{n + 1}{2} = 5$th ordered value\nSubstitution: The $5$th value in the sorted list is $22.0$\nAnswer: $22.0\\text{ thousand}$\n$21.0\\text{ thousand}$ is the $4$th ordered value; $23.1\\text{ thousand}$ is the arithmetic mean; $24.0\\text{ thousand}$ is the $6$th ordered value.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Descriptive statistics: median",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-082",
+    "question": "A highway agency tests $n = 64$ asphalt cores for air-void content, finding a sample mean $\\bar{x} = 4.65\\%$ with known population standard deviation $\\sigma = 0.80\\%$. Testing $H_0: \\mu = 4.50\\%$ against $H_a: \\mu \\neq 4.50\\%$, what is the $z$-test statistic?",
+    "options": [
+      "$0.19$",
+      "$1.20$",
+      "$1.50$",
+      "$12.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 64$, $\\bar{x} = 4.65\\%$, $\\mu_0 = 4.50\\%$, $\\sigma = 0.80\\%$\nFormula: $z = \\frac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}}$\nSubstitution: $z = \\frac{4.65 - 4.50}{0.80 / \\sqrt{64}} = \\frac{0.15}{0.10}$\nAnswer: $z = 1.50$\n$0.19$ omits $\\sqrt{n}$ from the denominator; $1.20$ multiplies $0.15$ by $\\sqrt{64} = 8$ without dividing by $\\sigma = 0.80$; $12.00$ divides $\\sigma$ by $n = 64$ instead of $\\sqrt{64}$.",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "Hypothesis testing: one-sample z-test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-083",
+    "question": "For a positively (right) skewed distribution of construction project durations, which relationship generally holds between the mean and the median?",
+    "options": [
+      "The mean is greater than the median",
+      "The mean is less than the median",
+      "The mean is equal to the median",
+      "The median is twice the mean"
+    ],
+    "answer": 0,
+    "explanation": "In a right-skewed distribution, extreme large values in the right tail pull the arithmetic mean upward more than the median, so the mean exceeds the median.\nThe mean is less than the median in left-skewed distributions, and equal to the median in symmetric distributions.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Descriptive statistics: skewness and measures of center",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-084",
+    "question": "The figure shows the curve $y = x^3$ from $x = 0$ to $x = 4$. Using the composite trapezoidal rule with $n = 4$ equal subintervals, what is the approximate value of $\\int_{0}^{4} x^3\\,dx$?",
+    "options": [
+      "$50.00$",
+      "$64.00$",
+      "$68.00$",
+      "$136.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $f(x) = x^3$ on $[0, 4]$, $n = 4 \\implies h = 1.0$, nodes $x = 0, 1, 2, 3, 4$\nFormula: $T = \\frac{h}{2}\\left[y_0 + 2(y_1 + y_2 + y_3) + y_4\\right]$\nSubstitution: $y = [0, 1, 8, 27, 64]$; $T = \\frac{1.0}{2}\\left[0 + 2(1 + 8 + 27) + 64\\right] = 0.5(72 + 64)$\nAnswer: $68.00$\n$50.00$ omits the factor of $2$ on the interior points; $64.00$ is the exact analytical integral rather than the trapezoidal approximation; $136.00$ forgets to divide by $2$ in $\\frac{h}{2}$.",
+    "difficulty": "easy",
+    "topic": "Numerical methods",
+    "reference": "Numerical integration: composite trapezoidal rule",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x",
+      "yLabel": "y",
+      "series": [
+        {
+          "label": "y = x³",
+          "fill": true,
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              2.0,
+              8.0
+            ],
+            [
+              3.0,
+              27.0
+            ],
+            [
+              4.0,
+              64.0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 4,
+          "y": 64,
+          "label": "(4, 64)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-085",
+    "question": "The depth of a river channel is measured at $2.0\\text{ m}$ intervals across an $8.0\\text{ m}$ width ($n = 4$ subintervals), giving depths of $0.0, 1.8, 2.6, 1.4,\\text{ and } 0.0\\text{ m}$. Using Simpson's $1/3$ rule, what is the cross-sectional area of the channel?",
+    "options": [
+      "$11.20\\text{ m}^2$",
+      "$11.60\\text{ m}^2$",
+      "$12.00\\text{ m}^2$",
+      "$18.00\\text{ m}^2$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $h = 2.0\\text{ m}$, $y = [0.0, 1.8, 2.6, 1.4, 0.0]\\text{ m}$\nFormula: $A = \\frac{h}{3}\\left(y_0 + 4y_1 + 2y_2 + 4y_3 + y_4\\right)$\nSubstitution: $A = \\frac{2.0}{3}\\left[0 + 4(1.8) + 2(2.6) + 4(1.4) + 0\\right] = \\frac{2.0}{3}(7.2 + 5.2 + 5.6) = \\frac{2.0}{3}(18.0)$\nAnswer: $A = 12.00\\text{ m}^2$\n$11.20\\text{ m}^2$ swaps the $4$ and $2$ weights on the interior ordinates; $11.60\\text{ m}^2$ uses the trapezoidal rule instead of Simpson's $1/3$ rule; $18.00\\text{ m}^2$ uses $\\frac{h}{2}$ instead of $\\frac{h}{3}$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical integration: Simpson's 1/3 rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-086",
+    "question": "Use the Newton-Raphson method to approximate a root of $f(x) = x^2 - 7 = 0$ starting from $x_0 = 2.0$. What is the second iterate $x_2$?",
+    "options": [
+      "$1.2500$",
+      "$2.6477$",
+      "$2.7500$",
+      "$3.5000$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $f(x) = x^2 - 7$, $f'(x) = 2x$, $x_0 = 2.0$\nFormula: $x_{k+1} = x_k - \\frac{f(x_k)}{f'(x_k)}$\nSubstitution: $x_1 = 2.0 - \\frac{2.0^2 - 7}{2(2.0)} = 2.7500$; $x_2 = 2.7500 - \\frac{2.75^2 - 7}{2(2.75)} = 2.7500 - \\frac{0.5625}{5.5}$\nAnswer: $x_2 = 2.6477$\n$1.2500$ adds $\\frac{f(x_0)}{f'(x_0)}$ instead of subtracting it; $2.7500$ stops after the first iteration $x_1$; $3.5000$ omits the factor of $2$ in $f'(x) = 2x$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Root finding: Newton-Raphson method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-087",
+    "question": "The bisection method is applied to locate a root of $f(x) = 0$ on the initial bracket $[1.0, 5.0]$. What is the minimum number of iterations required to guarantee that the bracket width after $n$ iterations is at most $0.01$?",
+    "options": [
+      "$7$",
+      "$8$",
+      "$9$",
+      "$10$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $a_0 = 1.0$, $b_0 = 5.0$, tolerance $\\epsilon = 0.01$\nFormula: $\\frac{b_0 - a_0}{2^n} \\le \\epsilon \\implies 2^n \\ge \\frac{b_0 - a_0}{\\epsilon}$\nSubstitution: $2^n \\ge \\frac{5.0 - 1.0}{0.01} = 400$; since $2^8 = 256 < 400$ and $2^9 = 512 \\ge 400$, we need $n = 9$\nAnswer: $9$\n$7$ ($2^7 = 128$) and $8$ ($2^8 = 256$) leave the bracket wider than $0.01$; $10$ performs one unnecessary extra iteration.",
+    "difficulty": "easy",
+    "topic": "Numerical methods",
+    "reference": "Root finding: bisection iteration count",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-088",
+    "question": "Given $f(1.8) = 3.12$, $f(2.0) = 3.80$, and $f(2.2) = 4.64$, estimate $f'(2.0)$ using the central finite-difference formula with step size $h = 0.2$.",
+    "options": [
+      "$3.40$",
+      "$3.80$",
+      "$4.20$",
+      "$7.60$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $x = 2.0$, $h = 0.2$, $f(1.8) = 3.12$, $f(2.2) = 4.64$\nFormula: $f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h}$\nSubstitution: $f'(2.0) \\approx \\frac{4.64 - 3.12}{2(0.2)} = \\frac{1.52}{0.4}$\nAnswer: $3.80$\n$3.40$ is the backward difference $(3.80 - 3.12)/0.2$; $4.20$ is the forward difference $(4.64 - 3.80)/0.2$; $7.60$ divides by $h$ instead of $2h$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical differentiation: central difference",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-089",
+    "question": "Given the data points $(1, 3)$, $(2, 7)$, and $(4, 21)$, use a quadratic Lagrange interpolating polynomial to estimate $y$ at $x = 3$.",
+    "options": [
+      "$11.00$",
+      "$13.00$",
+      "$14.00$",
+      "$15.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $(1, 3)$, $(2, 7)$, $(4, 21)$, evaluate at $x = 3$\nFormula: $P(x) = y_0 \\frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)} + y_1 \\frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)} + y_2 \\frac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)}$\nSubstitution: $P(3) = 3\\frac{(1)(-1)}{(-1)(-3)} + 7\\frac{(2)(-1)}{(1)(-2)} + 21\\frac{(2)(1)}{(3)(2)} = -1 + 7 + 7$\nAnswer: $13.00$\n$11.00$ linearly extrapolates from $(1, 3)$ and $(2, 7)$; $14.00$ linearly interpolates between $(2, 7)$ and $(4, 21)$; $15.00$ gets the sign of $L_0(3)$ wrong ($+1$ instead of $-1$).",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Interpolation: quadratic Lagrange polynomial",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-090",
+    "question": "Use Euler's method with step size $h = 0.25$ to approximate $y(0.5)$ for the initial value problem $\\frac{dy}{dx} = x + y$, $y(0) = 1.0$.",
+    "options": [
+      "$1.500$",
+      "$1.563$",
+      "$1.625$",
+      "$1.797$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $f(x, y) = x + y$, $x_0 = 0$, $y_0 = 1.0$, $h = 0.25$\nFormula: $y_{k+1} = y_k + h f(x_k, y_k)$\nSubstitution: $y_1 = 1.0 + 0.25(0 + 1.0) = 1.25$; $y_2 = 1.25 + 0.25(0.25 + 1.25) = 1.25 + 0.375$\nAnswer: $y(0.5) \\approx 1.625$\n$1.500$ takes a single Euler step of $h = 0.50$; $1.563$ omits $x_1 = 0.25$ in the second step; $1.797$ is the exact analytical solution rather than the Euler approximation.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical solution of ODEs: Euler's method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-091",
+    "question": "What is the order of local truncation error for the central finite-difference approximation $f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h}$?",
+    "options": [
+      "$O(h)$",
+      "$O(h^2)$",
+      "$O(h^3)$",
+      "$O(h^4)$"
+    ],
+    "answer": 1,
+    "explanation": "Expanding $f(x + h)$ and $f(x - h)$ in Taylor series cancels the $f''(x)h^2$ terms, leaving a leading error term proportional to $f'''(x)h^2/6$, which is $O(h^2)$.\n$O(h)$ applies to one-sided forward or backward differences; $O(h^3)$ and $O(h^4)$ correspond to higher-order multi-point stencils.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical differentiation: truncation error order",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-092",
+    "question": "Apply one iteration of the secant method to $f(x) = x^3 - 4 = 0$ using initial guesses $x_0 = 1.0$ and $x_1 = 2.0$. What is the next iterate $x_2$?",
+    "options": [
+      "$1.4286$",
+      "$1.5000$",
+      "$1.6667$",
+      "$2.5714$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $f(x) = x^3 - 4$, $x_0 = 1.0$, $x_1 = 2.0$\nFormula: $x_2 = x_1 - f(x_1)\\frac{x_1 - x_0}{f(x_1) - f(x_0)}$\nSubstitution: $f(1.0) = -3$, $f(2.0) = 4$; $x_2 = 2.0 - 4\\frac{2.0 - 1.0}{4 - (-3)} = 2.0 - \\frac{4}{7}$\nAnswer: $x_2 = 1.4286$\n$1.5000$ is the bisection midpoint; $1.6667$ is one Newton-Raphson step from $x_1 = 2.0$; $2.5714$ adds $\\frac{4}{7}$ instead of subtracting it.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Root finding: secant method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-093",
+    "question": "Apply one iteration of the Gauss-Seidel method to the linear system $4x_1 + x_2 = 9$ and $x_1 + 5x_2 = 7$, starting from $(x_1^{(0)}, x_2^{(0)}) = (0, 0)$. What is $x_2^{(1)}$?",
+    "options": [
+      "$0.950$",
+      "$1.400$",
+      "$1.850$",
+      "$2.250$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $4x_1 + x_2 = 9$, $x_1 + 5x_2 = 7$, $(x_1^{(0)}, x_2^{(0)}) = (0, 0)$\nFormula: $x_1^{(1)} = \\frac{9 - x_2^{(0)}}{4}$; $x_2^{(1)} = \\frac{7 - x_1^{(1)}}{5}$\nSubstitution: $x_1^{(1)} = \\frac{9 - 0}{4} = 2.250$; $x_2^{(1)} = \\frac{7 - 2.250}{5} = \\frac{4.750}{5}$\nAnswer: $x_2^{(1)} = 0.950$\n$1.400$ uses the Jacobi update $(7 - 0)/5$ without substituting $x_1^{(1)}$; $1.850$ adds $x_1^{(1)}$ instead of subtracting it; $2.250$ is $x_1^{(1)}$ instead of $x_2^{(1)}$.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Linear systems: Gauss-Seidel iteration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-094",
+    "question": "Approximate $\\int_{0}^{3} (x^3 + 1)\\,dx$ using Simpson's $3/8$ rule with $n = 3$ equal subintervals ($h = 1.0$).",
+    "options": [
+      "$19.125$",
+      "$20.667$",
+      "$23.250$",
+      "$25.500$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $f(x) = x^3 + 1$ on $[0, 3]$, $h = 1.0$, $y = [1, 2, 9, 28]$\nFormula: $I = \\frac{3h}{8}(y_0 + 3y_1 + 3y_2 + y_3)$\nSubstitution: $I = \\frac{3(1.0)}{8}[1 + 3(2) + 3(9) + 28] = \\frac{3}{8}(62)$\nAnswer: $I = 23.250$\n$19.125$ uses interior weights $2$ instead of $3$; $20.667$ multiplies $62$ by $\\frac{h}{3}$ instead of $\\frac{3h}{8}$; $25.500$ applies the composite trapezoidal rule.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical integration: Simpson's 3/8 rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-095",
+    "question": "Use Heun's method (predictor-corrector) with step size $h = 0.5$ to take one step from $x_0 = 0$, $y_0 = 1.0$ for $\\frac{dy}{dx} = x^2 + y$. What is the approximation to $y(0.5)$?",
+    "options": [
+      "$1.5000$",
+      "$1.6250$",
+      "$1.6875$",
+      "$1.8750$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $f(x, y) = x^2 + y$, $x_0 = 0$, $y_0 = 1.0$, $h = 0.5$\nFormula: $k_1 = f(x_0, y_0)$, $\\tilde{y}_1 = y_0 + h k_1$, $k_2 = f(x_0 + h, \\tilde{y}_1)$, $y_1 = y_0 + \\frac{h}{2}(k_1 + k_2)$\nSubstitution: $k_1 = 0 + 1.0 = 1.0$; $\\tilde{y}_1 = 1.0 + 0.5(1.0) = 1.5$; $k_2 = 0.5^2 + 1.5 = 1.75$; $y_1 = 1.0 + 0.25(1.0 + 1.75)$\nAnswer: $y_1 = 1.6875$\n$1.5000$ stops at the Euler predictor $\\tilde{y}_1$; $1.6250$ omits $x_1^2 = 0.25$ when computing $k_2$; $1.8750$ uses only $k_2$ instead of the average $\\frac{k_1 + k_2}{2}$.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Numerical ODEs: Heun's method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-096",
+    "question": "Apply one iteration of the false position (regula falsi) method to $f(x) = x^2 - 5 = 0$ on the initial bracket $[2.0, 3.0]$. What is the first root estimate $x_1$?",
+    "options": [
+      "$1.0000$",
+      "$2.2000$",
+      "$2.5000$",
+      "$3.6667$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $f(x) = x^2 - 5$, $a = 2.0$, $b = 3.0$\nFormula: $x_1 = \\frac{a f(b) - b f(a)}{f(b) - f(a)}$\nSubstitution: $f(2.0) = -1$, $f(3.0) = 4$; $x_1 = \\frac{2.0(4) - 3.0(-1)}{4 - (-1)} = \\frac{11}{5}$\nAnswer: $x_1 = 2.2000$\n$1.0000$ uses $+3.0(-1)$ instead of $-3.0(-1)$ in the numerator; $2.5000$ is the bisection midpoint; $3.6667$ adds $f(b) + f(a)$ in the denominator instead of subtracting.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Root finding: false position method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-097",
+    "question": "In a hydraulic table, a discharge coefficient is $C = 1.800$ at head $H = 0.40\\text{ m}$ and $C = 2.200$ at $H = 0.60\\text{ m}$. Using linear interpolation, what is $C$ at $H = 0.46\\text{ m}$?",
+    "options": [
+      "$1.824$",
+      "$1.920$",
+      "$2.000$",
+      "$2.080$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $(0.40, 1.800)$, $(0.60, 2.200)$, target $H = 0.46\\text{ m}$\nFormula: $C = C_0 + \\frac{H - H_0}{H_1 - H_0}(C_1 - C_0)$\nSubstitution: $C = 1.800 + \\frac{0.46 - 0.40}{0.60 - 0.40}(2.200 - 1.800) = 1.800 + 0.30(0.400)$\nAnswer: $C = 1.920$\n$1.824$ multiplies $0.400$ by $(0.46 - 0.40) = 0.06$ without dividing by $0.20$; $2.000$ takes the simple midpoint average; $2.080$ interpolates from the upper end $2.200 - 0.120$.",
+    "difficulty": "easy",
+    "topic": "Numerical methods",
+    "reference": "Interpolation: linear interpolation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-098",
+    "question": "Rewrite $x^2 - 3x + 1 = 0$ in fixed-point form $x_{k+1} = \\frac{1}{3}(x_k^2 + 1)$ and start with $x_0 = 0.5000$. What is $x_2$ after two iterations?",
+    "options": [
+      "$-0.2500$",
+      "$0.3820$",
+      "$0.3912$",
+      "$0.4167$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $g(x) = \\frac{x^2 + 1}{3}$, $x_0 = 0.5000$\nFormula: $x_{k+1} = \\frac{x_k^2 + 1}{3}$\nSubstitution: $x_1 = \\frac{0.5^2 + 1}{3} = 0.41667$; $x_2 = \\frac{0.41667^2 + 1}{3} = \\frac{1.17361}{3}$\nAnswer: $x_2 = 0.3912$\n$-0.2500$ uses $\\frac{x^2 - 1}{3}$ for $x_1$; $0.3820$ is the exact root $\\frac{3 - \\sqrt{5}}{2}$ rather than the second iterate; $0.4167$ stops after one iteration $x_1$.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Root finding: fixed-point iteration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-099",
+    "question": "Given the data points $(0, 2)$, $(1, 5)$, and $(3, 17)$, what is the second-order Newton divided difference $f[x_0, x_1, x_2]$?",
+    "options": [
+      "$1.000$",
+      "$1.500$",
+      "$3.000$",
+      "$6.000$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $(x_0, y_0) = (0, 2)$, $(x_1, y_1) = (1, 5)$, $(x_2, y_2) = (3, 17)$\nFormula: $f[x_0, x_1, x_2] = \\frac{f[x_1, x_2] - f[x_0, x_1]}{x_2 - x_0}$\nSubstitution: $f[x_0, x_1] = \\frac{5 - 2}{1 - 0} = 3$; $f[x_1, x_2] = \\frac{17 - 5}{3 - 1} = 6$; $f[x_0, x_1, x_2] = \\frac{6 - 3}{3 - 0}$\nAnswer: $1.000$\n$1.500$ divides by $x_2 - x_1 = 2$ instead of $x_2 - x_0 = 3$; $3.000$ omits the division by $x_2 - x_0$; $6.000$ reports the first divided difference $f[x_1, x_2]$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Interpolation: Newton divided differences",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-100",
+    "question": "The figure shows a lateral earth pressure diagram $p(z) = \\frac{24}{1 + z}\\text{ kPa}$ over a wall depth from $z = 0$ to $z = 4.0\\text{ m}$. Using Simpson's $1/3$ rule with $n = 4$ equal subintervals ($h = 1.0\\text{ m}$), what is the approximate total lateral force per metre width of wall?",
+    "options": [
+      "$32.27\\text{ kN/m}$",
+      "$38.93\\text{ kN/m}$",
+      "$40.40\\text{ kN/m}$",
+      "$58.40\\text{ kN/m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p(z) = \\frac{24}{1 + z}$ at $z = 0, 1, 2, 3, 4\\text{ m}$ giving $p = [24.0, 12.0, 8.0, 6.0, 4.8]\\text{ kPa}$, $h = 1.0\\text{ m}$\nFormula: $F = \\frac{h}{3}(p_0 + 4p_1 + 2p_2 + 4p_3 + p_4)$\nSubstitution: $F = \\frac{1.0}{3}[24.0 + 4(12.0) + 2(8.0) + 4(6.0) + 4.8] = \\frac{116.8}{3}$\nAnswer: $F = 38.93\\text{ kN/m}$\n$32.27\\text{ kN/m}$ swaps the $4$ and $2$ weights on the interior ordinates; $40.40\\text{ kN/m}$ uses the composite trapezoidal rule; $58.40\\text{ kN/m}$ multiplies by $\\frac{h}{2}$ instead of $\\frac{h}{3}$.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Numerical integration: Simpson's 1/3 rule on engineering data",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Depth z (m)",
+      "yLabel": "Pressure p (kPa)",
+      "series": [
+        {
+          "label": "p(z) = 24/(1 + z)",
+          "fill": true,
+          "points": [
+            [
+              0.0,
+              24.0
+            ],
+            [
+              0.5,
+              16.0
+            ],
+            [
+              1.0,
+              12.0
+            ],
+            [
+              1.5,
+              9.6
+            ],
+            [
+              2.0,
+              8.0
+            ],
+            [
+              2.5,
+              6.86
+            ],
+            [
+              3.0,
+              6.0
+            ],
+            [
+              3.5,
+              5.33
+            ],
+            [
+              4.0,
+              4.8
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 24,
+          "label": "(0, 24.0)"
+        },
+        {
+          "x": 4,
+          "y": 4.8,
+          "label": "(4, 4.8)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-101",
+    "question": "Given $f(1.0) = 2.00$, $f(1.5) = 3.25$, and $f(2.0) = 5.00$, estimate the second derivative $f''(1.5)$ using the central finite-difference formula with $h = 0.5$.",
+    "options": [
+      "$0.50$",
+      "$1.00$",
+      "$2.00$",
+      "$3.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $x = 1.5$, $h = 0.5$, $f(1.0) = 2.00$, $f(1.5) = 3.25$, $f(2.0) = 5.00$\nFormula: $f''(x) \\approx \\frac{f(x + h) - 2f(x) + f(x - h)}{h^2}$\nSubstitution: $f''(1.5) \\approx \\frac{5.00 - 2(3.25) + 2.00}{0.5^2} = \\frac{0.50}{0.25}$\nAnswer: $2.00$\n$0.50$ omits dividing by $h^2$; $1.00$ divides by $h = 0.5$ instead of $h^2 = 0.25$; $3.00$ computes the first derivative $f'(1.5) = (5.00 - 2.00)/1.0$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical differentiation: second derivative central difference",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-102",
+    "question": "Which matrix property guarantees that the Gauss-Seidel and Jacobi iterative methods converge for any initial guess?",
+    "options": [
+      "Strict diagonal dominance",
+      "Upper triangular structure",
+      "Zero determinant",
+      "All entries positive"
+    ],
+    "answer": 0,
+    "explanation": "If the coefficient matrix $A$ is strictly diagonally dominant ($|a_{ii}| > \\sum_{j \\ne i} |a_{ij}|$ for every row $i$), both Jacobi and Gauss-Seidel iterations are guaranteed to converge from any starting vector.\nAn upper triangular matrix is solved directly by back-substitution; a zero determinant means the system is singular; having all positive entries does not guarantee convergence.",
+    "difficulty": "easy",
+    "topic": "Numerical methods",
+    "reference": "Linear systems: convergence of iterative solvers",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-103",
+    "question": "Evaluate the determinant of the matrix $A = \\begin{pmatrix} 2 & 1 & -1 \\\\ 1 & 3 & 2 \\\\ -1 & 2 & 4 \\end{pmatrix}$.",
+    "options": [
+      "$5.00$",
+      "$15.00$",
+      "$17.00$",
+      "$21.00$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $3 \\times 3$ matrix $A$\nFormula: $\\det(A) = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31})$\nSubstitution: $\\det(A) = 2(12 - 4) - 1(4 - (-2)) + (-1)(2 - (-3)) = 16 - 6 - 5$\nAnswer: $\\det(A) = 5.00$\n$15.00$ adds $+5$ instead of $-5$ on the third cofactor; $17.00$ adds $+6$ instead of $-6$ on the second cofactor; $21.00$ adds $12 + 4$ in the first $2 \\times 2$ minor.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Linear algebra: 3x3 determinant",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-104",
+    "question": "A surveyor measures a baseline as $124.6\\text{ m}$ when the true length is $125.0\\text{ m}$. What is the magnitude of the percent relative error?",
+    "options": [
+      "$0.160\\%$",
+      "$0.320\\%$",
+      "$0.400\\%$",
+      "$0.640\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: measured $124.6\\text{ m}$, true $125.0\\text{ m}$\nFormula: $\\epsilon_r = \\frac{|x_{\\text{true}} - x_{\\text{approx}}|}{|x_{\\text{true}}|} \\times 100\\%$\nSubstitution: $\\epsilon_r = \\frac{|125.0 - 124.6|}{125.0} \\times 100\\% = \\frac{0.4}{125.0} \\times 100\\%$\nAnswer: $0.320\\%$\n$0.160\\%$ divides the $0.4\\text{ m}$ difference by $250\\text{ m}$; $0.400\\%$ reports the absolute error in metres as a percentage; $0.640\\%$ doubles the relative error.",
+    "difficulty": "easy",
+    "topic": "Numerical methods",
+    "reference": "Error analysis: relative error",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-105",
+    "question": "Use the midpoint (second-order Runge-Kutta) method with step size $h = 0.4$ to approximate $y(0.4)$ for $\\frac{dy}{dx} = 2x + y$, $y(0) = 1.0$.",
+    "options": [
+      "$1.400$",
+      "$1.520$",
+      "$1.640$",
+      "$1.800$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $f(x, y) = 2x + y$, $x_0 = 0$, $y_0 = 1.0$, $h = 0.4$\nFormula: $k_1 = f(x_0, y_0)$, $k_2 = f\\left(x_0 + \\frac{h}{2}, y_0 + \\frac{h}{2}k_1\\right)$, $y_1 = y_0 + h k_2$\nSubstitution: $k_1 = 2(0) + 1.0 = 1.0$; $x_m = 0.2$, $y_m = 1.0 + 0.2(1.0) = 1.2$; $k_2 = 2(0.2) + 1.2 = 1.6$; $y_1 = 1.0 + 0.4(1.6)$\nAnswer: $y(0.4) \\approx 1.640$\n$1.400$ uses Euler's method $y_0 + h k_1$; $1.520$ averages $k_1$ and $k_2$ instead of using $k_2$ at the midpoint; $1.800$ evaluates $2x$ at $x = 0.4$ instead of $x_m = 0.2$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical ODEs: midpoint Runge-Kutta method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-106",
+    "question": "What condition must the number of subintervals $n$ satisfy to apply the composite Simpson's $1/3$ rule?",
+    "options": [
+      "$n$ must be an even positive integer",
+      "$n$ must be a multiple of $3$",
+      "$n$ must be an odd positive integer",
+      "$n$ can be any positive integer"
+    ],
+    "answer": 0,
+    "explanation": "Simpson's $1/3$ rule fits a quadratic polynomial across each pair of adjacent subintervals ($2$ intervals per panel), so the total number of equal subintervals $n$ must be an even positive integer.\nA multiple of $3$ is required for Simpson's $3/8$ rule; any positive integer $n$ works for the composite trapezoidal rule.",
+    "difficulty": "easy",
+    "topic": "Numerical methods",
+    "reference": "Numerical integration: Simpson's 1/3 rule requirements",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-107",
+    "question": "Under what condition does a single step of the Newton-Raphson method $x_{k+1} = x_k - \\frac{f(x_k)}{f'(x_k)}$ fail?",
+    "options": [
+      "When $f'(x_k) = 0$ at the current iterate",
+      "When $f(x_k) > 0$ at the current iterate",
+      "When the initial guess is near a simple root",
+      "When $f''(x_k) \\ne 0$ at the root"
+    ],
+    "answer": 0,
+    "explanation": "Because the Newton-Raphson update divides by $f'(x_k)$, a horizontal tangent ($f'(x_k) = 0$) causes division by zero and the step fails.\nHaving $f(x_k) > 0$, starting near a simple root, or having $f''(x_k) \\ne 0$ does not prevent the step from working.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Root finding: Newton-Raphson limitations",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-108",
+    "question": "A dump truck travels at $72.0\\text{ km/h}$ ($20.0\\text{ m/s}$) on a level haul road and brakes with a uniform deceleration of $4.0\\text{ m/s}^2$ until it stops. What distance does it travel while braking?",
+    "options": [
+      "$25.0\\text{ m}$",
+      "$50.0\\text{ m}$",
+      "$100.0\\text{ m}$",
+      "$648.0\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $v_0 = 20.0\\text{ m/s}$, $v = 0$, $a = -4.0\\text{ m/s}^2$\nFormula: $v^2 = v_0^2 + 2as \\implies s = \\frac{v_0^2}{2|a|}$\nSubstitution: $s = \\frac{20.0^2}{2(4.0)} = \\frac{400}{8.0}$\nAnswer: $s = 50.0\\text{ m}$\n$25.0\\text{ m}$ divides by $4a$ instead of $2a$; $100.0\\text{ m}$ omits the factor of $2$ in the denominator; $648.0\\text{ m}$ uses $72.0\\text{ km/h}$ directly without converting to $\\text{m/s}$.",
+    "difficulty": "easy",
+    "topic": "Physics for engineers",
+    "reference": "Kinematics: uniformly decelerated rectilinear motion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-109",
+    "question": "A water jet from a nozzle at ground level is aimed at $35^\\circ$ above the horizontal with an initial speed of $22.0\\text{ m/s}$. Neglect air resistance and use $g = 9.81\\text{ m/s}^2$. What is the horizontal range on level ground?",
+    "options": [
+      "$16.87\\text{ m}$",
+      "$23.18\\text{ m}$",
+      "$28.30\\text{ m}$",
+      "$46.36\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $v_0 = 22.0\\text{ m/s}$, $\\theta = 35^\\circ$, $g = 9.81\\text{ m/s}^2$\nFormula: $R = \\frac{v_0^2 \\sin(2\\theta)}{g}$\nSubstitution: $R = \\frac{22.0^2 \\sin 70^\\circ}{9.81} = \\frac{484(0.93969)}{9.81}$\nAnswer: $R = 46.36\\text{ m}$\n$16.87\\text{ m}$ uses $\\cos(2\\theta)$ instead of $\\sin(2\\theta)$; $23.18\\text{ m}$ divides by $2g$ instead of $g$; $28.30\\text{ m}$ uses $\\sin\\theta$ instead of $\\sin(2\\theta)$.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Kinematics: projectile range on level ground",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-110",
+    "question": "A $200\\text{ kg}$ timber crate slides down a $25^\\circ$ loading ramp with a coefficient of kinetic friction $\\mu_k = 0.30$ and $g = 9.81\\text{ m/s}^2$. What is its acceleration down the ramp?",
+    "options": [
+      "$1.479\\text{ m/s}^2$",
+      "$4.146\\text{ m/s}^2$",
+      "$6.813\\text{ m/s}^2$",
+      "$7.647\\text{ m/s}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\theta = 25^\\circ$, $\\mu_k = 0.30$, $g = 9.81\\text{ m/s}^2$\nFormula: $a = g(\\sin\\theta - \\mu_k \\cos\\theta)$\nSubstitution: $a = 9.81(\\sin 25^\\circ - 0.30\\cos 25^\\circ) = 9.81(0.42262 - 0.27189)$\nAnswer: $a = 1.479\\text{ m/s}^2$\n$4.146\\text{ m/s}^2$ omits friction ($g\\sin 25^\\circ$); $6.813\\text{ m/s}^2$ adds friction instead of subtracting it; $7.647\\text{ m/s}^2$ swaps $\\sin\\theta$ and $\\cos\\theta$.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Dynamics: sliding down an inclined plane with friction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-111",
+    "question": "A heavy buffer spring with stiffness $k = 12{,}000\\text{ N/m}$ is already compressed by $50\\text{ mm}$ ($0.050\\text{ m}$). How much additional work is required to compress it to $150\\text{ mm}$ ($0.150\\text{ m}$)?",
+    "options": [
+      "$60.0\\text{ J}$",
+      "$120.0\\text{ J}$",
+      "$135.0\\text{ J}$",
+      "$240.0\\text{ J}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $k = 12{,}000\\text{ N/m}$, $x_1 = 0.050\\text{ m}$, $x_2 = 0.150\\text{ m}$\nFormula: $W = \\frac{1}{2}k(x_2^2 - x_1^2)$\nSubstitution: $W = \\frac{1}{2}(12{,}000)(0.150^2 - 0.050^2) = 6000(0.0225 - 0.0025)$\nAnswer: $W = 120.0\\text{ J}$\n$60.0\\text{ J}$ computes $\\frac{1}{2}k(x_2 - x_1)^2$ instead of $\\frac{1}{2}k(x_2^2 - x_1^2)$; $135.0\\text{ J}$ is the total work from $x = 0$ to $0.150\\text{ m}$; $240.0\\text{ J}$ omits the $\\frac{1}{2}$ factor.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Work and energy: elastic spring work",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-112",
+    "question": "A $4.0\\text{ kg}$ drop hammer moving downward at $6.0\\text{ m/s}$ strikes a stationary $12.0\\text{ kg}$ pile cap. If the coefficient of restitution is $e = 0.50$, what is the velocity of the pile cap immediately after impact?",
+    "options": [
+      "$1.50\\text{ m/s}$",
+      "$2.25\\text{ m/s}$",
+      "$3.00\\text{ m/s}$",
+      "$4.50\\text{ m/s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $m_1 = 4.0\\text{ kg}$, $v_1 = 6.0\\text{ m/s}$, $m_2 = 12.0\\text{ kg}$, $v_2 = 0$, $e = 0.50$\nFormula: $m_1 v_1 = m_1 v_1' + m_2 v_2'$ and $e = \\frac{v_2' - v_1'}{v_1} \\implies v_2' = \\frac{m_1 v_1 (1 + e)}{m_1 + m_2}$\nSubstitution: $v_2' = \\frac{4.0(6.0)(1 + 0.50)}{4.0 + 12.0} = \\frac{36.0}{16.0}$\nAnswer: $v_2' = 2.25\\text{ m/s}$\n$1.50\\text{ m/s}$ assumes a perfectly inelastic impact ($e = 0$); $3.00\\text{ m/s}$ assumes a perfectly elastic impact ($e = 1$); $4.50\\text{ m/s}$ uses $v_2' = \\frac{24}{16}(3)$ or misapplies the mass ratio.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Impulse and momentum: direct central impact",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-113",
+    "question": "A tower crane lifts a $1{,}500\\text{ kg}$ precast concrete panel vertically at a steady speed of $0.80\\text{ m/s}$. Using $g = 9.81\\text{ m/s}^2$ and a hoist mechanical efficiency of $80\\%$, what input power is required?",
+    "options": [
+      "$9.42\\text{ kW}$",
+      "$11.77\\text{ kW}$",
+      "$14.72\\text{ kW}$",
+      "$18.39\\text{ kW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $m = 1{,}500\\text{ kg}$, $v = 0.80\\text{ m/s}$, $g = 9.81\\text{ m/s}^2$, $\\eta = 0.80$\nFormula: $P_{\\text{out}} = m g v$; $P_{\\text{in}} = \\frac{P_{\\text{out}}}{\\eta}$\nSubstitution: $P_{\\text{out}} = 1{,}500(9.81)(0.80) = 11{,}772\\text{ W} = 11.772\\text{ kW}$; $P_{\\text{in}} = \\frac{11.772}{0.80}$\nAnswer: $P_{\\text{in}} = 14.72\\text{ kW}$\n$9.42\\text{ kW}$ multiplies by $\\eta = 0.80$ instead of dividing; $11.77\\text{ kW}$ is the output power ignoring efficiency; $18.39\\text{ kW}$ divides by $0.80^2$ (using $v = 1.0\\text{ m/s}$).",
+    "difficulty": "easy",
+    "topic": "Physics for engineers",
+    "reference": "Work, power and mechanical efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-114",
+    "question": "A $20.0\\text{ kg}$ instrument package is mounted on an isolation spring of stiffness $k = 5{,}000\\text{ N/m}$. What is its natural period of vertical oscillation?",
+    "options": [
+      "$0.0632\\text{ s}$",
+      "$0.1987\\text{ s}$",
+      "$0.3974\\text{ s}$",
+      "$2.5165\\text{ s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $m = 20.0\\text{ kg}$, $k = 5{,}000\\text{ N/m}$\nFormula: $T = 2\\pi \\sqrt{\\frac{m}{k}}$\nSubstitution: $T = 2\\pi \\sqrt{\\frac{20.0}{5{,}000}} = 2\\pi \\sqrt{0.004}$\nAnswer: $T = 0.3974\\text{ s}$\n$0.0632\\text{ s}$ omits $2\\pi$; $0.1987\\text{ s}$ uses $\\pi$ instead of $2\\pi$; $2.5165\\text{ s}$ is the natural frequency $f = 1/T$ in hertz rather than the period.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Simple harmonic motion: spring-mass period",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-115",
+    "question": "A highway exit ramp of radius $R = 120\\text{ m}$ is designed for a speed of $72.0\\text{ km/h}$ ($20.0\\text{ m/s}$) with zero lateral friction required. Using $g = 9.81\\text{ m/s}^2$, what banking angle $\\theta$ is needed?",
+    "options": [
+      "$0.97^\\circ$",
+      "$18.77^\\circ$",
+      "$34.20^\\circ$",
+      "$77.18^\\circ$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $v = 20.0\\text{ m/s}$, $R = 120\\text{ m}$, $g = 9.81\\text{ m/s}^2$\nFormula: $\\tan\\theta = \\frac{v^2}{gR}$\nSubstitution: $\\tan\\theta = \\frac{20.0^2}{9.81(120)} = \\frac{400}{1177.2} = 0.33979 \\implies \\theta = \\arctan(0.33979)$\nAnswer: $\\theta = 18.77^\\circ$\n$0.97^\\circ$ forgets to square $v$; $34.20^\\circ$ includes a factor of $2$ in the numerator ($2v^2/gR$); $77.18^\\circ$ uses $72.0\\text{ km/h}$ without converting to $\\text{m/s}$.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Circular motion: banked curve without friction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-116",
+    "question": "A rectangular concrete caisson weighs $420.0\\text{ kN}$ in air and has a total exterior volume of $55.0\\text{ m}^3$. When it is held completely submerged in seawater of unit weight $\\gamma = 10.05\\text{ kN/m}^3$ by a vertical mooring cable anchored to the seabed, what is the tension in the cable?",
+    "options": [
+      "$119.6\\text{ kN}$",
+      "$132.8\\text{ kN}$",
+      "$552.8\\text{ kN}$",
+      "$972.8\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $W = 420.0\\text{ kN}$, $V = 55.0\\text{ m}^3$, $\\gamma = 10.05\\text{ kN/m}^3$\nFormula: $F_B = \\gamma V$; equilibrium $T = F_B - W$\nSubstitution: $F_B = 10.05(55.0) = 552.75\\text{ kN}$; $T = 552.75 - 420.0$\nAnswer: $T = 132.8\\text{ kN}$\n$119.6\\text{ kN}$ uses freshwater $\\gamma = 9.81\\text{ kN/m}^3$ instead of seawater; $552.8\\text{ kN}$ is the buoyant force alone without subtracting $W$; $972.8\\text{ kN}$ adds $W$ and $F_B$.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Fluid statics: Archimedes' principle and buoyancy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-117",
+    "question": "How much heat energy is required to raise the temperature of $250\\text{ kg}$ of water in a concrete curing tank from $18.0^\\circ\\text{C}$ to $42.0^\\circ\\text{C}$? Use specific heat $c = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$.",
+    "options": [
+      "$6.00\\text{ MJ}$",
+      "$18.84\\text{ MJ}$",
+      "$25.12\\text{ MJ}$",
+      "$43.95\\text{ MJ}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $m = 250\\text{ kg}$, $T_1 = 18.0^\\circ\\text{C}$, $T_2 = 42.0^\\circ\\text{C}$, $c = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$\nFormula: $Q = m c \\Delta T$\nSubstitution: $Q = 250(4.186)(42.0 - 18.0) = 250(4.186)(24.0) = 25{,}116\\text{ kJ}$\nAnswer: $Q = 25.12\\text{ MJ}$\n$6.00\\text{ MJ}$ omits the specific heat $c = 4.186$; $18.84\\text{ MJ}$ uses $T_1 = 18.0^\\circ\\text{C}$ instead of $\\Delta T$; $43.95\\text{ MJ}$ uses $T_2 = 42.0^\\circ\\text{C}$ instead of $\\Delta T$.",
+    "difficulty": "easy",
+    "topic": "Physics for engineers",
+    "reference": "Thermodynamics: sensible heat calorimetry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-118",
+    "question": "The figure shows the jacking force $F(x)$ (in kN) applied to a prestressing tendon as a function of elongation $x$ (in mm) from $0$ to $40\\text{ mm}$. What total work is done by the jack over this $40\\text{ mm}$ elongation?",
+    "options": [
+      "$4.20\\text{ kJ}$",
+      "$4.80\\text{ kJ}$",
+      "$6.00\\text{ kJ}$",
+      "$9.60\\text{ kJ}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: piecewise linear $F(x)$ from $(0, 0)$ to $(20\\text{ mm}, 180\\text{ kN})$ to $(40\\text{ mm}, 240\\text{ kN})$\nFormula: $W = \\int F\\,dx$ (area under the force-displacement curve)\nSubstitution: $W = \\frac{1}{2}(0.020)(180) + \\frac{1}{2}(0.020)(180 + 240) = 1.80 + 4.20$\nAnswer: $W = 6.00\\text{ kJ}$\n$4.20\\text{ kJ}$ includes only the second segment $[20, 40]\\text{ mm}$; $4.80\\text{ kJ}$ treats the entire curve as a single triangle $\\frac{1}{2}(0.040)(240)$; $9.60\\text{ kJ}$ treats it as a rectangle $(0.040)(240)$.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Work and energy: work from force-displacement graph",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Elongation x (mm)",
+      "yLabel": "Force F (kN)",
+      "series": [
+        {
+          "label": "F(x)",
+          "fill": true,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              180
+            ],
+            [
+              40,
+              240
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 20,
+          "y": 180,
+          "label": "(20, 180)"
+        },
+        {
+          "x": 40,
+          "y": 240,
+          "label": "(40, 240)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-119",
+    "question": "A solid cylindrical hoist drum of mass $120\\text{ kg}$ and radius $0.40\\text{ m}$ ($I = \\frac{1}{2}mr^2$) is accelerated from rest by a constant net torque of $48.0\\text{ N}\\cdot\\text{m}$. What is its angular speed after $5.0\\text{ s}$?",
+    "options": [
+      "$5.00\\text{ rad/s}$",
+      "$10.00\\text{ rad/s}$",
+      "$12.50\\text{ rad/s}$",
+      "$25.00\\text{ rad/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 120\\text{ kg}$, $r = 0.40\\text{ m}$, $\\tau = 48.0\\text{ N}\\cdot\\text{m}$, $t = 5.0\\text{ s}$\nFormula: $I = \\frac{1}{2}mr^2$; $\\alpha = \\frac{\\tau}{I}$; $\\omega = \\alpha t$\nSubstitution: $I = 0.5(120)(0.40)^2 = 9.60\\text{ kg}\\cdot\\text{m}^2$; $\\alpha = \\frac{48.0}{9.60} = 5.00\\text{ rad/s}^2$; $\\omega = 5.00(5.0)$\nAnswer: $\\omega = 25.00\\text{ rad/s}$\n$5.00\\text{ rad/s}$ is the angular acceleration $\\alpha$ without multiplying by $t = 5.0\\text{ s}$; $10.00\\text{ rad/s}$ forgets to square $r$ in $I$; $12.50\\text{ rad/s}$ uses $I = mr^2$ instead of $\\frac{1}{2}mr^2$.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Rotational dynamics: torque and angular acceleration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-120",
+    "question": "A continuous welded steel rail section of length $60.0\\text{ m}$ experiences a temperature rise from $15^\\circ\\text{C}$ to $45^\\circ\\text{C}$. With a linear thermal expansion coefficient $\\alpha = 11.7 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$, what is the unrestrained thermal expansion?",
+    "options": [
+      "$10.53\\text{ mm}$",
+      "$21.06\\text{ mm}$",
+      "$31.59\\text{ mm}$",
+      "$42.12\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 60.0\\text{ m}$, $T_1 = 15^\\circ\\text{C}$, $T_2 = 45^\\circ\\text{C}$, $\\alpha = 11.7 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$\nFormula: $\\Delta L = \\alpha L \\Delta T$\nSubstitution: $\\Delta L = (11.7 \\times 10^{-6})(60.0)(45 - 15) = 0.02106\\text{ m}$\nAnswer: $\\Delta L = 21.06\\text{ mm}$\n$10.53\\text{ mm}$ uses $T_1 = 15^\\circ\\text{C}$ instead of $\\Delta T$; $31.59\\text{ mm}$ uses $T_2 = 45^\\circ\\text{C}$ instead of $\\Delta T$; $42.12\\text{ mm}$ uses $T_1 + T_2 = 60^\\circ\\text{C}$.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Thermal physics: linear thermal expansion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-121",
+    "question": "A steel ball is dropped from rest from height $h$ above the ground, with air resistance neglected. When it reaches height $h/2$, how does its kinetic energy compare to its initial potential energy $mgh$?",
+    "options": [
+      "It equals one-half of $mgh$",
+      "It equals one-fourth of $mgh$",
+      "It equals $mgh$",
+      "It equals zero"
+    ],
+    "answer": 0,
+    "explanation": "By conservation of mechanical energy, $K + U = mgh$. At height $h/2$, the remaining potential energy is $U = mg(h/2) = \\frac{1}{2}mgh$, so the kinetic energy is $K = mgh - \\frac{1}{2}mgh = \\frac{1}{2}mgh$.\nOne-fourth of $mgh$ confuses height with speed squared; $mgh$ is the kinetic energy just before hitting the ground ($h = 0$); zero is the initial kinetic energy at release.",
+    "difficulty": "easy",
+    "topic": "Physics for engineers",
+    "reference": "Work and energy: conservation of mechanical energy",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-122",
+    "question": "Two masses $m_1 = 18.0\\text{ kg}$ and $m_2 = 12.0\\text{ kg}$ hang from a light inextensible rope over a frictionless, massless pulley. Using $g = 9.81\\text{ m/s}^2$, what is the tension in the rope?",
+    "options": [
+      "$117.7\\text{ N}$",
+      "$141.3\\text{ N}$",
+      "$147.2\\text{ N}$",
+      "$176.6\\text{ N}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $m_1 = 18.0\\text{ kg}$, $m_2 = 12.0\\text{ kg}$, $g = 9.81\\text{ m/s}^2$\nFormula: $a = \\frac{m_1 - m_2}{m_1 + m_2}g$; $T = m_2(g + a) = \\frac{2 m_1 m_2}{m_1 + m_2}g$\nSubstitution: $T = \\frac{2(18.0)(12.0)}{18.0 + 12.0}(9.81) = 14.4(9.81)$\nAnswer: $T = 141.3\\text{ N}$\n$117.7\\text{ N}$ is the static weight $m_2 g$; $147.2\\text{ N}$ is the arithmetic mean weight $\\frac{m_1 + m_2}{2}g$; $176.6\\text{ N}$ is the static weight $m_1 g$.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Newton's laws: Atwood machine",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-123",
+    "question": "A $0.45\\text{ kg}$ test hammer strikes a concrete surface at $8.0\\text{ m/s}$ and rebounds straight back at $4.0\\text{ m/s}$ over a contact duration of $0.0060\\text{ s}$. What is the magnitude of the average force exerted on the hammer?",
+    "options": [
+      "$300\\text{ N}$",
+      "$450\\text{ N}$",
+      "$600\\text{ N}$",
+      "$900\\text{ N}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 0.45\\text{ kg}$, $v_i = -8.0\\text{ m/s}$, $v_f = +4.0\\text{ m/s}$, $\\Delta t = 0.0060\\text{ s}$\nFormula: $F_{\\text{avg}} = \\frac{m(v_f - v_i)}{\\Delta t}$\nSubstitution: $F_{\\text{avg}} = \\frac{0.45(4.0 - (-8.0))}{0.0060} = \\frac{5.40}{0.0060}$\nAnswer: $F_{\\text{avg}} = 900\\text{ N}$\n$300\\text{ N}$ subtracts the rebound speed ($8.0 - 4.0$) instead of adding the velocity change; $450\\text{ N}$ uses an average speed of $6.0\\text{ m/s}$; $600\\text{ N}$ assumes the hammer stops without rebounding.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Impulse and momentum: rebound impact force",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-124",
+    "question": "A plumb bob suspended on a $2.50\\text{ m}$ surveying cord swings with small amplitude at a location where $g = 9.81\\text{ m/s}^2$. What is its period of oscillation?",
+    "options": [
+      "$0.505\\text{ s}$",
+      "$1.586\\text{ s}$",
+      "$12.43\\text{ s}$",
+      "$3.172\\text{ s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 2.50\\text{ m}$, $g = 9.81\\text{ m/s}^2$\nFormula: $T = 2\\pi \\sqrt{\\frac{L}{g}}$\nSubstitution: $T = 2\\pi \\sqrt{\\frac{2.50}{9.81}} = 2\\pi(0.5048)$\nAnswer: $T = 3.172\\text{ s}$\n$0.505\\text{ s}$ omits the $2\\pi$ factor; $1.586\\text{ s}$ uses $\\pi$ instead of $2\\pi$; $12.43\\text{ s}$ inverts the ratio to $2\\pi\\sqrt{g/L}$.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Simple harmonic motion: simple pendulum",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-125",
+    "question": "A $1{,}200\\text{ kg}$ site van moving at $15.0\\text{ m/s}$ hits an energy-absorbing crash cushion and comes to rest over a crush distance of $1.80\\text{ m}$. What is the average retarding force?",
+    "options": [
+      "$5.00\\text{ kN}$",
+      "$10.0\\text{ kN}$",
+      "$150.0\\text{ kN}$",
+      "$75.0\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 1{,}200\\text{ kg}$, $v = 15.0\\text{ m/s}$, $d = 1.80\\text{ m}$\nFormula: $F_{\\text{avg}} d = \\frac{1}{2}m v^2 \\implies F_{\\text{avg}} = \\frac{m v^2}{2d}$\nSubstitution: $F_{\\text{avg}} = \\frac{1{,}200(15.0)^2}{2(1.80)} = \\frac{270{,}000}{3.60} = 75{,}000\\text{ N}$\nAnswer: $F_{\\text{avg}} = 75.0\\text{ kN}$\n$5.00\\text{ kN}$ uses $\\frac{1}{2}mv/d$ without squaring $v$; $10.0\\text{ kN}$ uses $mv/d$; $150.0\\text{ kN}$ omits the $\\frac{1}{2}$ factor in kinetic energy.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Work-energy theorem: crash cushion stopping force",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-126",
+    "question": "A $2.0\\text{ kg}$ test projectile moving horizontally at $12.0\\text{ m/s}$ embeds itself into a stationary $10.0\\text{ kg}$ suspended timber block. Using $g = 9.81\\text{ m/s}^2$, to what vertical height does the combined block-projectile system swing?",
+    "options": [
+      "$293.6\\text{ mm}$",
+      "$407.7\\text{ mm}$",
+      "$1{,}223\\text{ mm}$",
+      "$203.9\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m_1 = 2.0\\text{ kg}$, $v_1 = 12.0\\text{ m/s}$, $m_2 = 10.0\\text{ kg}$, $g = 9.81\\text{ m/s}^2$\nFormula: $v' = \\frac{m_1 v_1}{m_1 + m_2}$; $h = \\frac{(v')^2}{2g}$\nSubstitution: $v' = \\frac{2.0(12.0)}{2.0 + 10.0} = 2.00\\text{ m/s}$; $h = \\frac{2.00^2}{2(9.81)} = 0.2039\\text{ m}$\nAnswer: $h = 203.9\\text{ mm}$\n$293.6\\text{ mm}$ divides momentum by $m_2 = 10.0\\text{ kg}$ instead of $m_1 + m_2$; $407.7\\text{ mm}$ omits the factor of $2$ in $2g$; $1{,}223\\text{ mm}$ assumes mechanical energy is conserved during the inelastic impact.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Momentum and energy: ballistic pendulum",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-127",
+    "question": "A seismic P-wave travels through bedrock at $4{,}800\\text{ m/s}$ with a frequency of $24.0\\text{ Hz}$. What is its wavelength?",
+    "options": [
+      "$50.0\\text{ m}$",
+      "$100.0\\text{ m}$",
+      "$400.0\\text{ m}$",
+      "$200.0\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $v = 4{,}800\\text{ m/s}$, $f = 24.0\\text{ Hz}$\nFormula: $\\lambda = \\frac{v}{f}$\nSubstitution: $\\lambda = \\frac{4{,}800}{24.0}$\nAnswer: $\\lambda = 200.0\\text{ m}$\n$50.0\\text{ m}$, $100.0\\text{ m}$, and $400.0\\text{ m}$ arise from miscomputing the ratio $4{,}800 / 24.0$.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Waves: speed, frequency and wavelength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-128",
+    "question": "A portable site floodlight bank draws $12.5\\text{ A}$ from a $220\\text{ V}$ single-phase resistive circuit (power factor $= 1.0$). How much electrical energy does it consume in $8.0\\text{ hours}$?",
+    "options": [
+      "$2.75\\text{ kWh}$",
+      "$11.00\\text{ kWh}$",
+      "$44.00\\text{ kWh}$",
+      "$22.00\\text{ kWh}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $I = 12.5\\text{ A}$, $V = 220\\text{ V}$, $t = 8.0\\text{ h}$\nFormula: $P = V I$; $E = \\frac{P t}{1000}$\nSubstitution: $P = 220(12.5) = 2{,}750\\text{ W} = 2.75\\text{ kW}$; $E = 2.75(8.0)$\nAnswer: $E = 22.00\\text{ kWh}$\n$2.75\\text{ kWh}$ is the power in kilowatts without multiplying by $8.0\\text{ hours}$; $11.00\\text{ kWh}$ uses $4.0\\text{ hours}$; $44.00\\text{ kWh}$ doubles the energy.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Electricity: resistive power and energy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-129",
+    "question": "A solid concrete pipe roller of mass $80.0\\text{ kg}$ and radius $0.25\\text{ m}$ ($I = \\frac{1}{2}mr^2$) rolls without slipping down a ramp and reaches a translational speed of $4.0\\text{ m/s}$. What is its total kinetic energy (translational plus rotational)?",
+    "options": [
+      "$320\\text{ J}$",
+      "$640\\text{ J}$",
+      "$1{,}280\\text{ J}$",
+      "$960\\text{ J}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 80.0\\text{ kg}$, $r = 0.25\\text{ m}$, $v = 4.0\\text{ m/s}$, $I = \\frac{1}{2}mr^2$\nFormula: $K = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2 = \\frac{1}{2}mv^2 + \\frac{1}{4}mv^2 = \\frac{3}{4}mv^2$\nSubstitution: $K = 0.75(80.0)(4.0)^2 = 60.0(16.0)$\nAnswer: $K = 960\\text{ J}$\n$320\\text{ J}$ is the rotational kinetic energy alone; $640\\text{ J}$ is the translational kinetic energy alone; $1{,}280\\text{ J}$ uses $I = mr^2$ instead of $\\frac{1}{2}mr^2$.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Rotational dynamics: rolling kinetic energy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-130",
+    "question": "A $25.0\\text{ kg}$ bucket of concrete is swung in a vertical circle of radius $1.80\\text{ m}$ at a constant speed of $6.0\\text{ m/s}$. Using $g = 9.81\\text{ m/s}^2$, what is the cable tension at the bottom of the circle?",
+    "options": [
+      "$245.3\\text{ N}$",
+      "$254.8\\text{ N}$",
+      "$500.0\\text{ N}$",
+      "$745.3\\text{ N}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 25.0\\text{ kg}$, $r = 1.80\\text{ m}$, $v = 6.0\\text{ m/s}$, $g = 9.81\\text{ m/s}^2$\nFormula: $T = mg + \\frac{m v^2}{r}$\nSubstitution: $T = 25.0(9.81) + \\frac{25.0(6.0)^2}{1.80} = 245.25 + 500.0$\nAnswer: $T = 745.3\\text{ N}$\n$245.3\\text{ N}$ is the static weight $mg$ alone; $254.8\\text{ N}$ computes $\\frac{mv^2}{r} - mg$ (tension at the top of the circle); $500.0\\text{ N}$ is the centripetal force $\\frac{mv^2}{r}$ without the weight.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Circular motion: vertical circle tension",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-131",
+    "question": "A concrete wall is $0.20\\text{ m}$ thick with thermal conductivity $k = 1.40\\text{ W/(m}\\cdot\\text{K)}$ and surface area $12.0\\text{ m}^2$. If the interior surface is at $22^\\circ\\text{C}$ and the exterior surface is at $37^\\circ\\text{C}$, what is the steady-state rate of heat transfer through the wall?",
+    "options": [
+      "$105\\text{ W}$",
+      "$252\\text{ W}$",
+      "$3{,}108\\text{ W}$",
+      "$1{,}260\\text{ W}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $d = 0.20\\text{ m}$, $k = 1.40\\text{ W/(m}\\cdot\\text{K)}$, $A = 12.0\\text{ m}^2$, $\\Delta T = 37 - 22 = 15\\text{ K}$\nFormula: $\\dot{Q} = \\frac{k A \\Delta T}{d}$\nSubstitution: $\\dot{Q} = \\frac{1.40(12.0)(15)}{0.20} = \\frac{252}{0.20}$\nAnswer: $\\dot{Q} = 1{,}260\\text{ W}$\n$105\\text{ W}$ omits the wall area $A = 12.0\\text{ m}^2$; $252\\text{ W}$ omits dividing by thickness $d = 0.20\\text{ m}$; $3{,}108\\text{ W}$ uses $T_{\\text{ext}} = 37^\\circ\\text{C}$ instead of $\\Delta T = 15\\text{ K}$.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Heat transfer: steady-state conduction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-132",
+    "question": "A survey boat with a still-water speed of $5.0\\text{ m/s}$ crosses a $240\\text{ m}$ wide river whose current flows at $3.0\\text{ m/s}$. The helmsman aims the boat upstream so that it travels straight across perpendicular to the riverbanks. How many seconds does the crossing take?",
+    "options": [
+      "$41.2\\text{ s}$",
+      "$48.0\\text{ s}$",
+      "$80.0\\text{ s}$",
+      "$60.0\\text{ s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $v_b = 5.0\\text{ m/s}$, $v_r = 3.0\\text{ m/s}$, river width $w = 240\\text{ m}$\nFormula: $v_{\\perp} = \\sqrt{v_b^2 - v_r^2}$; $t = \\frac{w}{v_{\\perp}}$\nSubstitution: $v_{\\perp} = \\sqrt{5.0^2 - 3.0^2} = 4.0\\text{ m/s}$; $t = \\frac{240}{4.0}$\nAnswer: $t = 60.0\\text{ s}$\n$41.2\\text{ s}$ adds the squared speeds ($\\sqrt{5^2 + 3^2}$); $48.0\\text{ s}$ divides $240\\text{ m}$ directly by $5.0\\text{ m/s}$; $80.0\\text{ s}$ divides by the current speed $3.0\\text{ m/s}$.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Relative velocity: river crossing",
+    "category": "problem",
+    "math": true
+  }
+]
