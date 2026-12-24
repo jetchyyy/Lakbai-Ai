@@ -122,7 +122,16 @@ export interface PlotFigure extends FigureBase {
   marks?: { x: number; y: number; label: string }[];
 }
 
+/** A picture (equipment, instrument, material, test) for "what is shown?" items. Never for anything with dimensions. */
+export interface PictureFigure extends FigureBase {
+  type: 'picture';
+  /** `/civil/<name>.webp` in public/. The name must not give away the answer. */
+  src: string;
+  /** What can be seen, without naming the answer. */
+  alt: string;
+}
+
 export type Figure =
   | BeamFigure | TrussFigure | FrameFigure | SectionFigure | ConnectionFigure
-  | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure;
+  | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure;
 export type FigureType = Figure['type'];

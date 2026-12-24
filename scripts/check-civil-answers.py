@@ -2,7 +2,7 @@
 """Recompute every Civil 'problem' item and compare it with the answer key.
 
 Usage: python3 scripts/check-civil-answers.py CSTR [--items path.json] [--checks path.py]
-Defaults: src/data/quizzes/cstr.json and scripts/checks/civil/cstr.py (under CONTENT_ROOT when set).
+Defaults: src/data/quizzes/cstr.json and every scripts/checks/civil/{pilot_cstr,cstr,cstr_*}.py (under CONTENT_ROOT when set).
 
 Every item with category "problem" needs a function named after its id with dashes as underscores
 (cstr-001 -> cstr_001) that computes the answer from the givens, in the unit of the options.
@@ -158,13 +158,25 @@ def main():
     low = args.code.lower()
     items = json.loads((args.items or ROOT / f'src/data/quizzes/{low}.json').read_text())
     problems = [q for q in items if q.get('category') == 'problem']
-    path = args.checks or ROOT / f'scripts/checks/civil/{low}.py'
+    folder = ROOT / 'scripts/checks/civil'
+    paths = [args.checks] if args.checks else [
+        p for p in [folder / f'pilot_{low}.py', folder / f'{low}.py', *sorted(folder.glob(f'{low}_*.py'))] if p.is_file()]
     errors, module, literal = [], None, set()
-    if problems:
+    if problems and not paths:
+        errors.append(f'no checks file for {args.code} in {folder}')
+    for path in paths if problems else []:
         try:
-            module, literal = load_checks(path)
+            loaded, bad = load_checks(path)
         except Exception as e:
             errors.append(f'cannot load {path}: {type(e).__name__}: {e}')
+            continue
+        module = module or argparse.Namespace()
+        for name, fn in vars(loaded).items():
+            if re.fullmatch(rf'{low}_[a-z0-9_]+', name) and callable(fn):
+                if hasattr(module, name):
+                    errors.append(f'{name} is defined in two checks files')
+                setattr(module, name, fn)
+        literal |= bad
     if module:
         for q in problems:
             errors += check_item(q, module, literal)

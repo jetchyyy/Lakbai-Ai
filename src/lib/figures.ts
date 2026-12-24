@@ -100,6 +100,8 @@ function describe(f: Figure): string {
       if (l.kind === 'horizontal-curve') return list([`Horizontal curve with intersection angle ${n(l.angle)} degrees`, ...Object.values(l.labels ?? {})]);
       return list([`Vertical curve joining a ${n(l.g1)}% grade to a ${n(l.g2)}% grade`, l.labels?.L]);
     }
+    case 'picture':
+      return f.alt;
     case 'plot':
       return list([
         `Graph of ${f.yLabel} against ${f.xLabel}`,
@@ -279,6 +281,10 @@ function check(f: Figure): string[] {
       for (const m of f.marks ?? []) need(finite(m.x, m.y), 'mark has no position');
       break;
     }
+    case 'picture':
+      need(/^\/civil\/[a-z0-9-]+\.webp$/.test(f.src), 'picture path is wrong');
+      need(typeof f.alt === 'string' && f.alt.length > 10, 'picture needs an alt text');
+      break;
     default:
       errors.push('unknown figure type');
   }

@@ -9,10 +9,10 @@ python3 scripts/check-civil-answers.py CSTR --items part.json --checks part.py  
 
 | Items file | Checks file here |
 |---|---|
-| `src/data/quizzes/<code>.json` | `<code>.py` |
+| `src/data/quizzes/<code>.json` | `pilot_<code>.py`, `<code>.py` and every `<code>_*.py`, loaded together |
 | `src/data/mockBoards/civil/parts/bNN-<code>[-a|-b].json` | same stem, e.g. `b01-cstr-a.py` (run by `validate-civil-board-slice.py`) |
 | `scripts/civil-pilot/<code>.json` | `pilot_<code>.py` |
-| any other writer's part | same stem as the items file; merge into `<code>.py` with the items |
+| `scripts/civil-bank/<stem>/quizzes.json` | `<stem with _>.py`, e.g. `cstr_a.py` |
 
 ## Writing a check
 

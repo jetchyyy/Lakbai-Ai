@@ -14,6 +14,27 @@ Every answer is computed and checked. A wrong key is the worst mistake you can m
 - `scripts/checks/civil/README.md` (how to write answer checks).
 - `scripts/civil-pilot/__LOW__.json` and `scripts/checks/civil/pilot___LOW__.py` (copy this quality).
 
+## Writing one part of the practice bank
+
+Your part is a key of `scripts/civil-bank/plan.json` (its stem, e.g. `cstr-a`): topics with the exact number of
+questions each, and the exact id range per file. Files, all yours alone:
+
+- `scripts/civil-bank/<stem>/quizzes.json`, `flashcards.json`, `glossary.json`, `lightning.json` (JSON lists)
+- `scripts/checks/civil/<stem with _>.py` (e.g. `cstr_a.py`), one function per `problem` item. It is loaded together
+  with the other parts, so name only item functions `__LOW___NNN`; start helper names with `_`.
+
+Write in batches of about 15 items: items, then their checks, run the checks, fix, commit, next batch. Never write
+the whole part with a script that fills numbers into a template: every item is its own problem. Vary what is asked
+(find the load, the size, the depth, the factor of safety, the governing case), not only the numbers.
+
+Read the pilot items first and do not repeat their setups. Overall shares: CSTR and CHGE parts at least 65% `problem`
+and 25% with a figure; `cmst-a` 85% `problem`, `cmst-b` 65%, `cmst-c` 35% (computation in quantity surveying, CPM,
+PERT, equipment production; the rest concept items). Values tagged "[W] memory" in the notes are unverified: put the
+value in the stem as a given, or leave the item out.
+
+Check command (must print `PART OK`): `python3 scripts/build-civil-bank.py --check <stem>`
+Drawings and formulas: `npx vitest run src/lib/figures.test.ts src/components/common/RichText.test.ts`
+
 ## Targets per subject (practice bank)
 
 | | CSTR | CMST | CHGE |
@@ -230,6 +251,11 @@ Then one or two sentences: which mistake gives EACH of the three wrong options.
 - It shows givens only. Never draw or label the answer, a reaction, the governing path or a computed value.
 - The stem must still read correctly without seeing the drawing's styling (no "the red member").
 - Labels are plain text (`12 kN/m`, `γ = 17 kN/m³`), not LaTeX.
+
+## Picture items
+`{"type": "picture", "src": "/civil/<name>.webp", "alt": "..."}` shows a generated picture, for `theory` items only
+("Which equipment is shown?"). Never use a picture for anything with a dimension, value, label or text. The file name
+and `alt` must not name the answer (`/civil/cmst-376.webp`; alt: "A tracked machine with a long boom and a bucket").
 
 ## Answer checks
 Every `problem` item gets `def __LOW___NNN():` in `scripts/checks/civil/__FILE__.py`, computed from the

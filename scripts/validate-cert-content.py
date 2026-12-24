@@ -36,7 +36,7 @@ low = code.lower()
 rn = re.fullmatch(r'RN[1-4]', code) is not None
 let = re.fullmatch(r'L(GE|PE|ENG|FIL|MAT|SCI|SOC|VAL|PED|CAR|AFA|HE|IA|ICT|TVT)', code) is not None
 civil = code in ('CSTR', 'CMST', 'CHGE')
-FIGURES = {'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot'}
+FIGURES = {'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot', 'picture'}
 # Full-file minimums: questions, flashcards, glossary, true/false.
 CIVIL_MIN = {'CSTR': (375, 80, 40, 40), 'CMST': (375, 80, 40, 40), 'CHGE': (250, 60, 30, 30)}
 if civil:
@@ -115,6 +115,12 @@ def check_math(x, i, fields, figure_ok):
     if 'figure' in x:
         f = x['figure']
         need(figure_ok, f'{i}: this kind of content takes no figure')
+        if isinstance(f, dict) and f.get('type') == 'picture':
+            src = str(f.get('src', ''))
+            need(re.fullmatch(r'/civil/[a-z0-9-]+\.webp', src), f'{i}: picture src must be /civil/<name>.webp')
+            need((ROOT / f'public{src}').is_file(), f'{i}: picture file public{src} is missing')
+            need(len(str(f.get('alt', ''))) > 10, f'{i}: picture needs an alt text')
+            need(x.get('category') == 'theory', f'{i}: picture items are theory items')
         need(isinstance(f, dict) and f.get('type') in FIGURES, f'{i}: figure type must be one of {", ".join(sorted(FIGURES))}')
     for name in fields:
         value = x.get(name, '')

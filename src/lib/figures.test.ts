@@ -6,15 +6,15 @@ import { SAMPLE_FIGURES } from '../components/figures/samples';
 import type { Figure } from '../types/figure';
 import { figureAlt, validateFigure } from './figures';
 
-const files = import.meta.glob<{ figure?: Figure }[]>('../../scripts/civil-pilot/*.json', { eager: true, import: 'default' });
+const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/civil-bank/*/quizzes.json'], { eager: true, import: 'default' });
 const pilot: Figure[] = Object.values(files).flatMap((items) => items.flatMap((q) => (q.figure ? [q.figure] : [])));
 
 const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView, { figure }));
 
 function expectDrawn(figure: Figure) {
-  expect(validateFigure(figure)).toEqual([]);
+  expect(validateFigure(figure), JSON.stringify(figure)).toEqual([]);
   const html = render(figure);
-  expect(html).toContain('<svg');
+  expect(html).toContain(figure.type === 'picture' ? '<img' : '<svg');
   expect(html).not.toMatch(/NaN|undefined|Infinity/);
   expect(figureAlt(figure)).not.toMatch(/NaN|undefined/);
 }
@@ -29,7 +29,7 @@ describe('figures', () => {
 
   it('draws every sample', () => SAMPLE_FIGURES.forEach(expectDrawn));
 
-  it('draws every pilot figure', () => {
+  it('draws every pilot and bank figure', () => {
     expect(pilot.length).toBeGreaterThan(0);
     pilot.forEach(expectDrawn);
   });
@@ -59,6 +59,7 @@ describe('figures', () => {
       { type: 'soil', layers: [] },
       { type: 'plot', xLabel: 'x', yLabel: 'y', series: [] },
       { type: 'hydraulic', layout: { kind: 'gate', topDepth: 1, height: 0, angle: 60 } },
+      { type: 'picture', src: 'https://example.com/a.png', alt: 'A machine on a site' },
       { type: 'nothing' },
       { type: 'frame' },
     ] as unknown as Figure[];

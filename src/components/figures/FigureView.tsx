@@ -10,6 +10,7 @@ import { Sheet } from './primitives';
 function render(figure: Figure, uid: string): React.ReactElement | null {
   try {
     if (validateFigure(figure).length) return null;
+    if (figure.type === 'picture') return <img src={figure.src} alt={figureAlt(figure)} width={960} height={720} className="h-auto w-full rounded-lg" />;
     const sheet = new Sheet(uid);
     draw(sheet, figure);
     return sheet.svg(figureAlt(figure));
@@ -51,7 +52,7 @@ const Enlarged: React.FC<{ figure: Figure; onClose: () => void }> = ({ figure, o
         </button>
         {/* On a phone the drawing is wider than the screen, so it can be panned. */}
         <div className="overflow-auto">
-          <div className="min-w-[30rem]">{render(figure, uid)}</div>
+          <div className={figure.type === 'picture' ? undefined : 'min-w-[30rem]'}>{render(figure, uid)}</div>
         </div>
         {figure.caption && <p className="pt-2 text-center text-sm text-slate-600 dark:text-slate-300">{figure.caption}</p>}
       </div>

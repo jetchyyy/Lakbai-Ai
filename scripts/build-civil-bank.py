@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Merge the Civil writers' parts into the practice bank, or check one part.
+
+  python3 scripts/build-civil-bank.py --check cstr-a    # one writer's part
+  python3 scripts/build-civil-bank.py CSTR              # pilot + every part -> src/data/*/cstr.json
+
+A part is scripts/civil-bank/<stem>/{quizzes,flashcards,glossary,lightning}.json. Its topics, id ranges and
+counts are in scripts/civil-bank/plan.json. Answer checks: scripts/checks/civil/<stem with _>.py.
+"""
+import json, re, subprocess, sys
+from collections import Counter
+from difflib import SequenceMatcher
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BANK = ROOT / 'scripts/civil-bank'
+PLAN = json.loads((BANK / 'plan.json').read_text())
+KINDS = {'quizzes': '', 'flashcards': 'fc-', 'glossary': 'gl-', 'lightning': 'lt-'}
+FIELDS = {
+    'flashcards': {'id', 'subjectCode', 'question', 'answer', 'topic'},
+    'glossary': {'id', 'subjectCode', 'answer', 'clue', 'meaning', 'reference', 'topic'},
+    'lightning': {'id', 'subjectCode', 'statement', 'isTrue', 'correction', 'reference', 'topic'},
+}
+
+
+def load(stem, kind):
+    path = BANK / stem / f'{kind}.json'
+    return json.loads(path.read_text()) if path.is_file() else []
+
+
+def run(*args):
+    return subprocess.run([sys.executable, *map(str, args)], cwd=ROOT).returncode == 0
+
+
+def check(stem):
+    part, errors = PLAN[stem], []
+    low = stem.split('-')[0]
+    for kind, prefix in KINDS.items():
+        items = load(stem, kind)
+        first, last = part['ids'][kind] if part['ids'].get(kind) else (1, 0)
+        want = [f'{prefix}{low}-{n:03d}' for n in range(first, last + 1)]
+        if [i.get('id') for i in items] != want:
+            errors.append(f'{kind}: ids must be exactly {want[0] if want else "none"} to {want[-1] if want else "none"} in order (found {len(items)} items, need {len(want)})')
+        count = Counter(i.get('topic') for i in items)
+        for topic in set(count) - set(part['topics']):
+            errors.append(f'{kind}: topic is not in your part: {topic}')
+        for topic, n in part['topics'].items():
+            least = n if kind == 'quizzes' else {'flashcards': 3, 'glossary': 2, 'lightning': 2}[kind]
+            if want and count[topic] < least:
+                errors.append(f'{kind}: {topic} has {count[topic]}, needs {least}')
+        if kind == 'quizzes':
+            continue
+        for i in items:
+            if set(i) - {'math'} != FIELDS[kind]:
+                errors.append(f'{i.get("id")}: fields must be {sorted(FIELDS[kind])} (plus math)')
+            text = ' '.join(str(v) for v in i.values())
+            if ('$' in text or '\\' in text) and not i.get('math'):
+                errors.append(f'{i.get("id")}: formulas need math true')
+        if kind == 'glossary':
+            for g in items:
+                a = str(g.get('answer', ''))
+                if not re.fullmatch('[A-Z]{3,10}', a):
+                    errors.append(f'{g["id"]}: answer must be one word of 3-10 capitals')
+                if len(g['clue']) > 80 or len(g['meaning']) > 90:
+                    errors.append(f'{g["id"]}: clue max 80, meaning max 90 characters')
+                if a in g['clue'].upper() or re.search(rf'\b{a}\b', g['meaning'], re.I):
+                    errors.append(f'{g["id"]}: clue or meaning contains the answer')
+        if kind == 'lightning' and items and not 0.35 <= sum(i['isTrue'] for i in items) / len(items) <= 0.65:
+            errors.append('lightning: 35-65% must be true')
+    for e in errors:
+        print(' -', e)
+    code = low.upper()
+    quiz = BANK / stem / 'quizzes.json'
+    ok = run('scripts/validate-cert-content.py', code, 'quizzes', quiz)
+    problems = [q for q in load(stem, 'quizzes') if q.get('category') == 'problem']
+    if problems:
+        ok &= run('scripts/check-civil-answers.py', code, '--items', quiz, '--checks', f'scripts/checks/civil/{stem.replace("-", "_")}.py')
+    ok &= run('scripts/check-choice-bias.py', code, '--file', quiz)
+    print('PART OK' if ok and not errors else f'{len(errors)} part problem(s)')
+    return ok and not errors
+
+
+def build(code):
+    low = code.lower()
+    stems = [s for s in PLAN if s.split('-')[0] == low]
+    for kind in KINDS:
+        items = json.loads((ROOT / f'scripts/civil-pilot/{low}.json').read_text()) if kind == 'quizzes' else []
+        for s in stems:
+            items += load(s, kind)
+        ids = Counter(i['id'] for i in items)
+        assert max(ids.values()) == 1, [i for i, n in ids.items() if n > 1]
+        if kind == 'glossary':
+            for a, n in Counter(i['answer'] for i in items).items():
+                if n > 1:
+                    print(f' - glossary answer used {n} times: {a}', [i['id'] for i in items if i['answer'] == a])
+        if kind == 'quizzes':
+            for x, a in enumerate(items):
+                for b in items[x + 1:]:
+                    if a['topic'] == b['topic'] and SequenceMatcher(None, a['question'], b['question'], autojunk=False).ratio() > 0.8:
+                        print(f' - near repeat: {a["id"]} {b["id"]}')
+        out = ROOT / f'src/data/{kind}/{low}.json'
+        out.write_text(json.dumps(items, indent=2, ensure_ascii=False) + '\n')
+        print(f'{kind}: {len(items)}')
+    return run('scripts/validate-cert-content.py', code, 'all') & run('scripts/check-civil-answers.py', code)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == '--check':
+        sys.exit(not check(sys.argv[2]))
+    sys.exit(not build(sys.argv[1].upper()))

@@ -23,5 +23,6 @@ export function draw(s: Sheet, f: Figure) {
     case 'hydraulic': return drawHydraulic(s, f);
     case 'survey': return drawSurvey(s, f);
     case 'plot': return drawPlot(s, f);
+    case 'picture': return; // an <img>, see FigureView
   }
 }
