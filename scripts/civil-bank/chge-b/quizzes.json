@@ -39,11 +39,11 @@
     "options": [
       "$40.8\\%$",
       "$25.3\\%$",
-      "$34.1\\%$",
+      "$20.2\\%$",
       "$68.9\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\gamma_{\\text{sat}} = 19.8\\text{ kN/m}^3$, $G_s = 2.72$, $S = 1.0$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\gamma_{\\text{sat}} = \\frac{(G_s + e)\\gamma_w}{1+e}$ gives $e = \\frac{G_s\\gamma_w - \\gamma_{\\text{sat}}}{\\gamma_{\\text{sat}} - \\gamma_w}$, and $w = \\frac{Se}{G_s}$.\nSubstitution: $e = \\frac{2.72(9.81) - 19.8}{19.8 - 9.81} = 0.6890$; $w = \\frac{0.6890}{2.72}$.\nAnswer: $w = 25.3\\%$.\n$40.8\\%$ is the porosity $n$; $34.1\\%$ divides the weight of water by the total saturated weight instead of the solids weight; $68.9\\%$ is the void ratio $e$, forgetting to divide by $G_s$.",
+    "explanation": "Given: $\\gamma_{\\text{sat}} = 19.8\\text{ kN/m}^3$, $G_s = 2.72$, $S = 1.0$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\gamma_{\\text{sat}} = \\frac{(G_s + e)\\gamma_w}{1+e}$ gives $e = \\frac{G_s\\gamma_w - \\gamma_{\\text{sat}}}{\\gamma_{\\text{sat}} - \\gamma_w}$, and $w = \\frac{Se}{G_s}$.\nSubstitution: $e = \\frac{2.72(9.81) - 19.8}{19.8 - 9.81} = 0.6890$; $w = \\frac{0.6890}{2.72}$.\nAnswer: $w = 25.3\\%$.\n$40.8\\%$ is the porosity $n$; $20.2\\%$ divides the weight of water by the total saturated weight instead of the solids weight; $68.9\\%$ is the void ratio $e$, forgetting to divide by $G_s$.",
     "difficulty": "medium",
     "topic": "Soil properties and phase relations",
     "reference": "Soil mechanics: phase relations",
@@ -55,12 +55,12 @@
     "question": "A cohesionless sand deposit has maximum and minimum void ratios of $e_{\\max} = 0.85$ and $e_{\\min} = 0.45$, with $G_s = 2.65$. In the field, its dry unit weight is $16.2\\text{ kN/m}^3$. Taking $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the relative density $D_r$ of the sand?",
     "options": [
       "$38.7\\%$",
-      "$18.8\\%$",
-      "$28.8\\%$",
+      "$18.9\\%$",
+      "$28.9\\%$",
       "$61.3\\%$"
     ],
     "answer": 3,
-    "explanation": "Given: $e_{\\max} = 0.85$, $e_{\\min} = 0.45$, $G_s = 2.65$, $\\gamma_d = 16.2\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $e = \\frac{G_s\\gamma_w}{\\gamma_d} - 1$, $D_r = \\frac{e_{\\max} - e}{e_{\\max} - e_{\\min}}$.\nSubstitution: $e = \\frac{2.65(9.81)}{16.2} - 1 = 0.6047$; $D_r = \\frac{0.85 - 0.6047}{0.85 - 0.45}$.\nAnswer: $D_r = 61.3\\%$.\n$38.7\\%$ uses $e - e_{\\min}$ in the numerator; $18.8\\%$ adds $e_{\\max} + e_{\\min}$ in the denominator; $28.8\\%$ divides by $e_{\\max}$ instead of $e_{\\max} - e_{\\min}$.",
+    "explanation": "Given: $e_{\\max} = 0.85$, $e_{\\min} = 0.45$, $G_s = 2.65$, $\\gamma_d = 16.2\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $e = \\frac{G_s\\gamma_w}{\\gamma_d} - 1$, $D_r = \\frac{e_{\\max} - e}{e_{\\max} - e_{\\min}}$.\nSubstitution: $e = \\frac{2.65(9.81)}{16.2} - 1 = 0.6047$; $D_r = \\frac{0.85 - 0.6047}{0.85 - 0.45}$.\nAnswer: $D_r = 61.3\\%$.\n$38.7\\%$ uses $e - e_{\\min}$ in the numerator; $18.9\\%$ adds $e_{\\max} + e_{\\min}$ in the denominator; $28.9\\%$ divides by $e_{\\max}$ instead of $e_{\\max} - e_{\\min}$.",
     "difficulty": "medium",
     "topic": "Soil properties and phase relations",
     "reference": "Soil mechanics: relative density of granular soils",
@@ -321,11 +321,11 @@
     "options": [
       "Cohesive clays have no measurable void ratio in the laboratory",
       "Standard $e_{\\max}$ and $e_{\\min}$ index tests are only meaningful for granular soils",
-      "The specific gravity of clay minerals cannot be measured with a pycnometer",
-      "Clays always have a relative density of $100\\%$ regardless of overburden"
+      "The void ratio of a clay cannot be computed from its unit weight and water content",
+      "Clays are deposited at one void ratio, so their relative density never changes"
     ],
     "answer": 1,
-    "explanation": "Relative density compares the in-situ void ratio to standardized loosest ($e_{\\max}$) and densest ($e_{\\min}$) packing states of cohesionless soils; cohesive clays undergo physico-chemical flocculation and consolidation, so $e_{\\max}$ and $e_{\\min}$ are not defined.\nClays do have measurable void ratios and specific gravities, and their void ratio varies widely with stress history.",
+    "explanation": "Relative density compares the in-situ void ratio to standardized loosest ($e_{\\max}$) and densest ($e_{\\min}$) packing states of cohesionless soils; cohesive clays undergo physico-chemical flocculation and consolidation, so $e_{\\max}$ and $e_{\\min}$ are not defined.\nA clay's void ratio is routinely computed from unit weight and water content, it changes with stress history and depth, and it can be measured in the laboratory.",
     "difficulty": "medium",
     "topic": "Soil properties and phase relations",
     "reference": "ASTM D4253 / D4254 (relative density)",
@@ -502,7 +502,7 @@
   },
   {
     "id": "chge-156",
-    "question": "A clayey sand has $30\\%$ passing the No. $200$ sieve, $LL = 46$, and $PI = 25$, placing it in AASHTO group A-2-7. Under AASHTO M145, negative partial terms in the group index formula $GI = (F - 35)[0.2 + 0.005(LL - 40)] + 0.01(F - 15)(PI - 10)$ are set to zero (and only the second term applies to A-2-6 and A-2-7). What is the group index?",
+    "question": "A clayey sand has $30\\%$ passing the No. $200$ sieve, $LL = 46$, and $PI = 25$, placing it in AASHTO group A-2-7. Under AASHTO M145, negative partial terms in the group index formula $GI = (F - 35)[0.2 + 0.005(LL - 40)] + 0.01(F - 15)(PI - 10)$ are set to zero (and only the second term applies to A-2-6 and A-2-7). What is the unrounded group index?",
     "options": [
       "$1.10$",
       "$5.40$",
@@ -572,13 +572,6 @@
             ]
           ],
           "label": "A-line"
-        }
-      ],
-      "marks": [
-        {
-          "x": 42,
-          "y": 13,
-          "label": "Sample (42, 13)"
         }
       ]
     }
@@ -1051,11 +1044,11 @@
     "options": [
       "It seals the downstream toe completely so zero seepage water can exit the foundation",
       "It allows free drainage to relieve pore pressure while retaining soil grains against migration",
-      "It reduces the upstream reservoir head by increasing the length of the dam crest",
+      "It steepens the hydraulic gradient at the toe so seepage water leaves more quickly",
       "It chemically cements the clay foundation into an impermeable rock stratum"
     ],
     "answer": 1,
-    "explanation": "A graded filter has pores small enough to block the migration of base soil particles yet large enough to permit free seepage discharge without building up excess uplift pressure, while its weight resists heave.\nSealing the toe would trap seepage and raise exit pore pressures; crest length does not control foundation seepage head; graded filters act mechanically, not chemically.",
+    "explanation": "A graded filter has pores small enough to block the migration of base soil particles yet large enough to permit free seepage discharge without building up excess uplift pressure, while its weight resists heave.\nSealing the toe would trap seepage and raise exit pore pressures; a steeper exit gradient would bring piping closer; graded filters act mechanically, not chemically.",
     "difficulty": "medium",
     "topic": "Permeability and seepage",
     "reference": "Seepage control: graded protective filters",
@@ -1067,12 +1060,12 @@
     "question": "Why is the maximum capillary rise above the water table much greater in fine silts and clays than in coarse sands?",
     "options": [
       "Fine-grained soils have much smaller effective pore radii, which inversely increases capillary suction",
-      "Coarse sands have negative surface tension at the air-water-mineral interface",
-      "Clay particles have lower specific gravity, allowing water to float higher in the voids",
+      "Coarse sand grains repel water, which gives menisci a contact angle above $90^\\circ$",
+      "Fine-grained soils have larger porosity, so the rise grows in proportion to void volume",
       "Fine-grained soils have higher hydraulic conductivity, which accelerates upward flow"
     ],
     "answer": 0,
-    "explanation": "Capillary rise is governed by $h_c = \\frac{4\\sigma\\cos\\theta}{\\gamma_w d}$ (inversely proportional to pore diameter $d$). Silts and clays have tiny pore spaces, producing much higher capillary rise than coarse sands, even though low permeability makes the rise take longer.\nSurface tension of water is positive in all mineral soils; specific gravity does not govern capillary rise; clays have much lower hydraulic conductivity than sands.",
+    "explanation": "Capillary rise is governed by $h_c = \\frac{4\\sigma\\cos\\theta}{\\gamma_w d}$ (inversely proportional to pore diameter $d$). Silts and clays have tiny pore spaces, producing much higher capillary rise than coarse sands, even though low permeability makes the rise take longer.\nClean quartz sand is wetted by water; rise depends on pore diameter, not on the total porosity; clays have much lower hydraulic conductivity than sands.",
     "difficulty": "hard",
     "topic": "Permeability and seepage",
     "reference": "Capillary rise in soils",
@@ -1146,7 +1139,6 @@
           ]
         }
       ],
-      "waterTable": 0,
       "points": [
         {
           "depth": 4.0,
@@ -1334,7 +1326,7 @@
       "$162.8\\text{ kN/m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $H = 5.0\\text{ m}$, $\\gamma = 18.0\\text{ kN/m}^3$, $c = 15\\text{ kPa}$, $\\phi = 20^\\circ$.\nFormula: $K_a = \\frac{1 - \\sin\\phi}{1 + \\sin\\phi}$, $z_c = \\frac{2c}{\\gamma\\sqrt{K_a}}$, $\\sigma_{a,\\text{bot}} = K_a\\gamma H - 2c\\sqrt{K_a}$, $P_a = \\frac{1}{2}\\sigma_{a,\\text{bot}}(H - z_c)$.\nSubstitution: $K_a = 0.4903$, $\\sqrt{K_a} = 0.7002$, $z_c = \\frac{30}{18(0.7002)} = 2.380\\text{ m}$; $\\sigma_{a,\\text{bot}} = 0.4903(18)(5) - 30(0.7002) = 23.12\\text{ kPa}$; $P_a = 0.5(23.12)(5.0 - 2.380)$.\nAnswer: $P_a = 30.3\\text{ kN/m}$.\n$5.3\\text{ kN/m}$ integrates the negative tension zone above $z_c$; $110.3\\text{ kN/m}$ ignores cohesion ($c = 0$); $162.8\\text{ kN/m}$ adds $+2c\\sqrt{K_a}$ instead of subtracting it.",
+    "explanation": "Given: $H = 5.0\\text{ m}$, $\\gamma = 18.0\\text{ kN/m}^3$, $c = 15\\text{ kPa}$, $\\phi = 20^\\circ$.\nFormula: $K_a = \\frac{1 - \\sin\\phi}{1 + \\sin\\phi}$, $z_c = \\frac{2c}{\\gamma\\sqrt{K_a}}$, $\\sigma_{a,\\text{bot}} = K_a\\gamma H - 2c\\sqrt{K_a}$, $P_a = \\frac{1}{2}\\sigma_{a,\\text{bot}}(H - z_c)$.\nSubstitution: $K_a = 0.4903$, $\\sqrt{K_a} = 0.7002$, $z_c = \\frac{30}{18(0.7002)} = 2.380\\text{ m}$; $\\sigma_{a,\\text{bot}} = 0.4903(18)(5) - 30(0.7002) = 23.12\\text{ kPa}$; $P_a = 0.5(23.12)(5.0 - 2.380)$.\nAnswer: $P_a = 30.3\\text{ kN/m}$.\n$5.3\\text{ kN/m}$ integrates the negative tension zone above $z_c$; $110.3\\text{ kN/m}$ ignores cohesion ($c = 0$); $162.8\\text{ kN/m}$ adds $2c\\sqrt{K_a}$ to the base pressure and takes a triangle over the full $5.0\\text{ m}$.",
     "difficulty": "hard",
     "topic": "Stresses in soil and lateral earth pressure",
     "reference": "Rankine active pressure in cohesive backfill",
@@ -1578,35 +1570,35 @@
       "caption": "Cantilever retaining wall (not to scale)",
       "profile": [
         {
-          "x": 0,
-          "y": 0
-        },
-        {
           "x": 3.2,
           "y": 0
         },
         {
+          "x": 0.0,
+          "y": 0
+        },
+        {
+          "x": 0.0,
+          "y": 0.5
+        },
+        {
+          "x": 2.0,
+          "y": 0.5
+        },
+        {
+          "x": 2.0,
+          "y": 5.0
+        },
+        {
+          "x": 2.4,
+          "y": 5.0
+        },
+        {
+          "x": 2.4,
+          "y": 0.5
+        },
+        {
           "x": 3.2,
-          "y": 0.5
-        },
-        {
-          "x": 1.2,
-          "y": 0.5
-        },
-        {
-          "x": 1.2,
-          "y": 5.0
-        },
-        {
-          "x": 0.8,
-          "y": 5.0
-        },
-        {
-          "x": 0.8,
-          "y": 0.5
-        },
-        {
-          "x": 0,
           "y": 0.5
         }
       ],
@@ -1922,13 +1914,13 @@
     "id": "chge-205",
     "question": "Why are weep holes and free-draining granular backfill zones installed behind concrete retaining walls?",
     "options": [
-      "To increase the unit weight of the backfill and raise the overturning moment",
+      "To let the backfill stay saturated so that it keeps a uniform unit weight",
       "To prevent hydrostatic water pressure buildup behind the wall, which can double the lateral thrust",
-      "To promote capillary rise so that negative pore pressures pull the wall inward",
+      "To lower the friction angle of the backfill so that it settles more evenly",
       "To reduce the base friction coefficient beneath the footing slab"
     ],
     "answer": 1,
-    "explanation": "Saturated undrained backfill adds full hydrostatic water thrust ($K_w = 1$ vs $K_a \\approx 0.3$) while reducing soil effective stress, roughly doubling the total lateral force on the wall; weep holes and granular drains relieve this water pressure.\nIncreased unit weight is undesirable; capillary rise is unreliable and not the purpose of weep holes; base friction is not reduced by backfill drains.",
+    "explanation": "Saturated undrained backfill adds full hydrostatic water thrust ($K_w = 1$ vs $K_a \\approx 0.3$) while reducing soil effective stress, roughly doubling the total lateral force on the wall; weep holes and granular drains relieve this water pressure.\nA saturated backfill is what drains are meant to prevent; drainage does not lower the friction angle; base friction is not changed to any useful end by backfill drains.",
     "difficulty": "medium",
     "topic": "Stresses in soil and lateral earth pressure",
     "reference": "Retaining wall drainage design",
@@ -2030,11 +2022,6 @@
           "x": 120,
           "y": 0,
           "label": "σ'3 = 120"
-        },
-        {
-          "x": 384,
-          "y": 0,
-          "label": "σ'1 = 384"
         }
       ]
     }
@@ -2163,10 +2150,10 @@
       "$2.35$",
       "$1.10$",
       "$1.25$",
-      "$1.07$"
+      "$1.13$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\beta = 16^\\circ$, $\\phi' = 34^\\circ$, $\\gamma_{\\text{sat}} = 21.0\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $FS = \\frac{\\gamma'}{\\gamma_{\\text{sat}}}\\frac{\\tan\\phi'}{\\tan\\beta}$, where $\\gamma' = \\gamma_{\\text{sat}} - \\gamma_w$.\nSubstitution: $\\gamma' = 21.0 - 9.81 = 11.19\\text{ kN/m}^3$; $FS = \\left(\\frac{11.19}{21.0}\\right)\\frac{\\tan 34^\\circ}{\\tan 16^\\circ} = 0.5329(2.352)$.\nAnswer: $FS = 1.25$.\n$2.35$ is the dry-slope factor of safety ignoring seepage; $1.10$ uses $\\gamma_w/\\gamma_{\\text{sat}}$ instead of $\\gamma'/\\gamma_{\\text{sat}}$; $1.07$ uses $\\sin\\phi'/\\sin\\beta$ instead of $\\tan\\phi'/\\tan\\beta$.",
+    "explanation": "Given: $\\beta = 16^\\circ$, $\\phi' = 34^\\circ$, $\\gamma_{\\text{sat}} = 21.0\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $FS = \\frac{\\gamma'}{\\gamma_{\\text{sat}}}\\frac{\\tan\\phi'}{\\tan\\beta}$, where $\\gamma' = \\gamma_{\\text{sat}} - \\gamma_w$.\nSubstitution: $\\gamma' = 21.0 - 9.81 = 11.19\\text{ kN/m}^3$; $FS = \\left(\\frac{11.19}{21.0}\\right)\\frac{\\tan 34^\\circ}{\\tan 16^\\circ} = 0.5329(2.352)$.\nAnswer: $FS = 1.25$.\n$2.35$ is the dry-slope factor of safety ignoring seepage; $1.10$ uses $\\gamma_w/\\gamma_{\\text{sat}}$ instead of $\\gamma'/\\gamma_{\\text{sat}}$; $1.13$ uses the ratio of the angles $\\phi'/\\beta$ instead of $\\tan\\phi'/\\tan\\beta$.",
     "difficulty": "medium",
     "topic": "Soil strength and slope stability",
     "reference": "Infinite slope stability with seepage",
@@ -2248,10 +2235,10 @@
       "$B \\le 0.10$",
       "$B \\approx 0.50$",
       "$B \\ge 0.95$",
-      "$B > 2.00$"
+      "$B \\approx 0.75$"
     ],
     "answer": 2,
-    "explanation": "In a fully saturated soil, water is far stiffer than the soil skeleton, so nearly the entire isotropic confining increment is carried by pore water ($B = \\Delta u / \\Delta\\sigma_3 \\to 1.0$, with $B \\ge 0.95$ accepted in practice).\nValues near $0.10$ or $0.50$ indicate significant air in the voids; $B$ cannot exceed $1.0$ for isotropic loading.",
+    "explanation": "In a fully saturated soil, water is far stiffer than the soil skeleton, so nearly the entire isotropic confining increment is carried by pore water ($B = \\Delta u / \\Delta\\sigma_3 \\to 1.0$, with $B \\ge 0.95$ accepted in practice).\nValues of about $0.10$, $0.50$ or $0.75$ indicate that air remains in the voids.",
     "difficulty": "medium",
     "topic": "Soil strength and slope stability",
     "reference": "Skempton's pore pressure parameter B",
@@ -2263,7 +2250,7 @@
     "question": "Why does an excavated cut slope in stiff, saturated clay often remain stable immediately after excavation ($t = 0$) yet fail months or years later?",
     "options": [
       "Unloading induces negative excess pore pressures that temporarily raise effective stress and dissipate over time",
-      "The clay's effective friction angle $\\phi'$ gradually drops to zero once exposed to atmospheric air",
+      "Drying of the exposed face steadily lowers the clay's effective friction angle $\\phi'$ to zero",
       "Total unit weight decreases over time as groundwater drains out of the cut face",
       "Rapid excavation causes positive excess pore pressures that increase shear strength at $t = 0$"
     ],
@@ -2497,10 +2484,10 @@
       "$12.15\\text{ years}$",
       "$3.04\\text{ years}$",
       "$10.09\\text{ years}$",
-      "$51.11\\text{ years}$"
+      "$51.17\\text{ years}$"
     ],
     "answer": 0,
-    "explanation": "Given: $H = 4.0\\text{ m}$ (single drainage $\\implies H_{dr} = 4.0\\text{ m}$), $c_v = 0.90\\text{ m}^2/\\text{year}$, $U = 85\\%$.\nFormula: $T_v = 1.781 - 0.933\\log_{10}(100 - 85)$, $t = \\frac{T_v H_{dr}^2}{c_v}$.\nSubstitution: $T_v = 1.781 - 0.933\\log_{10}(15) = 0.6837$; $t = \\frac{0.6837(4.0)^2}{0.90}$.\nAnswer: $t = 12.15\\text{ years}$.\n$3.04\\text{ years}$ uses $H_{dr} = H/2$ (double drainage); $10.09\\text{ years}$ applies the $U \\le 60\\%$ formula $\\frac{\\pi}{4}U^2$; $51.11\\text{ years}$ adds the $\\log_{10}$ term instead of subtracting it.",
+    "explanation": "Given: $H = 4.0\\text{ m}$ (single drainage $\\implies H_{dr} = 4.0\\text{ m}$), $c_v = 0.90\\text{ m}^2/\\text{year}$, $U = 85\\%$.\nFormula: $T_v = 1.781 - 0.933\\log_{10}(100 - 85)$, $t = \\frac{T_v H_{dr}^2}{c_v}$.\nSubstitution: $T_v = 1.781 - 0.933\\log_{10}(15) = 0.6837$; $t = \\frac{0.6837(4.0)^2}{0.90}$.\nAnswer: $t = 12.15\\text{ years}$.\n$3.04\\text{ years}$ uses $H_{dr} = H/2$ (double drainage); $10.09\\text{ years}$ applies the $U \\le 60\\%$ formula $\\frac{\\pi}{4}U^2$; $51.17\\text{ years}$ adds the $\\log_{10}$ term instead of subtracting it.",
     "difficulty": "hard",
     "topic": "Compaction, consolidation and settlement",
     "reference": "Terzaghi 1D consolidation (high degree of consolidation)",
@@ -2512,12 +2499,12 @@
     "question": "On a standard Proctor compaction curve, why does dry unit weight decrease as water content increases beyond the optimum moisture content?",
     "options": [
       "Excess water fills pore space and pushes soil particles apart, reducing dry mass per unit volume",
-      "Water dissolves the clay minerals and lowers the specific gravity of the soil solids",
-      "The zero-air-voids curve drops below zero once saturation exceeds $50\\%$",
-      "Rammer impact energy evaporates the added water before it can lubricate the grains"
+      "Added water raises the effective stress between grains, so they resist closer packing",
+      "Added water hydrates the clay minerals and lowers the specific gravity of the solids",
+      "Added water breaks down the soil grains, so more of the rammer energy goes to crushing"
     ],
     "answer": 0,
-    "explanation": "Beyond optimum moisture content, most air has been expelled and additional water occupies void volume that cannot be compressed during dynamic compaction, forcing solids farther apart and lowering $\\gamma_d$ along a path roughly parallel to the zero-air-voids curve.\nSpecific gravity of solids does not change; the ZAV curve remains positive; rammer energy does not evaporate pore water.",
+    "explanation": "Beyond optimum moisture content, most air has been expelled and additional water occupies void volume that cannot be compressed during dynamic compaction, forcing solids farther apart and lowering $\\gamma_d$ along a path roughly parallel to the zero-air-voids curve.\nAdded water does not raise effective stress, does not change the specific gravity of the solids, and does not break down the grains.",
     "difficulty": "easy",
     "topic": "Compaction, consolidation and settlement",
     "reference": "Compaction mechanics and Proctor curve",
@@ -2685,6 +2672,7 @@
           "kind": "clay",
           "props": [
             "γsat = 18.8 kN/m³",
+            "e0 = 0.95, Cc = 0.36",
             "Δσ1 = 80 kPa at 1.5 m"
           ]
         },
@@ -2693,6 +2681,7 @@
           "name": "Clay Sublayer 2",
           "kind": "clay",
           "props": [
+            "γsat = 18.8 kN/m³",
             "e0 = 0.95, Cc = 0.36",
             "Δσ2 = 40 kPa at 4.5 m"
           ]
@@ -2774,12 +2763,12 @@
     "question": "Why is a sheepsfoot (padfoot) roller preferred over a smooth-drum vibratory roller for compacting cohesive plastic clays in earthwork lifts?",
     "options": [
       "High contact pressure and kneading action from the protruding feet break down clay clods and bond lifts from the bottom up",
-      "Smooth-drum vibratory rollers cannot operate on slopes flatter than $10\\%$",
-      "Sheepsfoot rollers induce liquefaction in clay so grains settle into a dense state",
-      "Smooth-drum rollers over-compact cohesive clays above the zero-air-voids curve"
+      "Its wider contact area gives a lower, more uniform stress that reaches deeper into the clay",
+      "Its high-frequency vibration rearranges clay particles better than static pressure can",
+      "It seals each lift with a smooth surface so that the next lift can slide into place"
     ],
     "answer": 0,
-    "explanation": "Protruding feet penetrate the lift, apply high localized contact stress, and knead cohesive clods together from the bottom upward while leaving a roughened surface that bonds with the next lift. Smooth-drum vibratory rollers work best on cohesionless sands and gravels.\nNo roller can compact soil above the zero-air-voids curve, and clays do not liquefy into a dense state under vibration.",
+    "explanation": "Protruding feet penetrate the lift, apply high localized contact stress, and knead cohesive clods together from the bottom upward while leaving a roughened surface that bonds with the next lift. Smooth-drum vibratory rollers work best on cohesionless sands and gravels.\nA padfoot has a small contact area and high stress; vibration does little for cohesive clay; it leaves a roughened surface for bond, not a smooth one.",
     "difficulty": "hard",
     "topic": "Compaction, consolidation and settlement",
     "reference": "Field compaction equipment for cohesive soils",
@@ -3131,11 +3120,11 @@
     "options": [
       "Allowable total and differential settlement (typically $25\\text{ mm}$) rather than shear bearing capacity",
       "Ultimate shear bearing capacity divided by a factor of safety of $1.5$",
-      "Minimum concrete cover against sulfate attack in dry sand",
-      "Overturning stability under dead load alone without eccentricity"
+      "Sliding resistance along the footing base under the vertical column load",
+      "Punching shear of the concrete footing slab around the column face"
     ],
     "answer": 0,
-    "explanation": "In sands, shear bearing capacity increases linearly with footing width $B$, whereas settlement under a given pressure $q$ also increases with $B$; therefore, for footings wider than about $1.5$ to $2.0\\text{ m}$, limiting settlement (often $25\\text{ mm}$) governs the allowable bearing pressure well below the shear limit.\nShear capacity rarely governs wide footings on dense sand.",
+    "explanation": "In sands, shear bearing capacity increases linearly with footing width $B$, whereas settlement under a given pressure $q$ also increases with $B$; therefore, for footings wider than about $1.5$ to $2.0\\text{ m}$, limiting settlement (often $25\\text{ mm}$) governs the allowable bearing pressure well below the shear limit.\nShear capacity rarely governs wide footings on dense sand; sliding needs a horizontal load; punching shear sizes the footing thickness, not the allowable soil pressure.",
     "difficulty": "hard",
     "topic": "Bearing capacity and foundations",
     "reference": "Settlement vs bearing capacity on sand",
