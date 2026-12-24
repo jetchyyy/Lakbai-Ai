@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { FigureView } from '../components/figures/FigureView';
+import { fraction } from '../components/figures/Block';
 import { smooth } from '../components/figures/Plot';
 import { SAMPLE_FIGURES } from '../components/figures/samples';
 import type { Figure } from '../types/figure';
@@ -86,5 +87,13 @@ describe('figures', () => {
       expect(validateFigure(figure).length, JSON.stringify(figure)).toBeGreaterThan(0);
       expect(render(figure)).toBe('');
     }
+  });
+
+  it('draws transfer functions as fractions', () => {
+    expect(fraction('20/(s + 4)')).toEqual(['20', 's + 4']);
+    expect(fraction('K/(s(s + 4))')).toEqual(['K', 's(s + 4)']);
+    expect(fraction('K/(s + 1)(s + 2)')).toEqual(['K', '(s + 1)(s + 2)']);
+    expect(fraction('(s + 1)/(s + 2)')).toEqual(['s + 1', 's + 2']);
+    for (const plain of ['1/s', 'G(s)', '1/(s + 1) + 2']) expect(fraction(plain)).toBeNull();
   });
 });
