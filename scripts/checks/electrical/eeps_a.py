@@ -362,3 +362,57 @@ def eeps_064():
     v, _ = solve([('V', 's', 0, 2), ('R', 's', 'b', 20e3), ('V', 'b', 0, 0), ('F', 0, 'c', 50, 1), ('R', 'c', 0, 2e3),
                   ('R', 'c', 0, 3e3)])
     return v['c']
+
+
+def eeps_065():
+    return 2.0 * (1 + (75 - 20) / (234.5 + 20))
+
+
+def eeps_066():
+    return _root(lambda t: 0.80 * (234.5 + t) / (234.5 + 25) - 0.96, 0.0, 300.0)
+
+
+def eeps_068():
+    r = 1.0
+    i1, i2 = sqrt(9 / r), sqrt(4 / r)
+    return (i1 + i2) ** 2 * r
+
+
+def eeps_069():
+    r = _root(lambda r: (11.5 + 5 * r) - (10.5 + 15 * r), 0.0, 5.0)
+    return (11.5 + 5 * r) / r
+
+
+def eeps_072():
+    def volts(r):
+        return _rk4(lambda t, y: [(12 - y[0]) / (r * 470e-6)], 0.0, [0.0], 5.0, 500)[0]
+    return _root(lambda r: volts(r) - 8, 2000.0, 100000.0) / 1000
+
+
+def eeps_073():
+    def volts(r):
+        return _rk4(lambda t, y: [-y[0] / (r * 2000e-6)], 0.0, [400.0], 60.0, 500)[0]
+    return _root(lambda r: volts(r) - 50, 5000.0, 100000.0) / 1000
+
+
+def eeps_074():
+    r, c, vs = 1000.0, 100e-6, 200.0
+    tau = r * c
+    return _integral(lambda t: (vs / r * exp(-t / tau)) ** 2 * r, 0.0, 30 * tau, 6000)
+
+
+def eeps_075():
+    i = lambda t: _rk4(lambda s, y: [-40 * y[0] / 0.8], 0.0, [1.0], t, 500)[0]
+    return _root(lambda t: i(t) - 0.10, 0.001, 0.2) * 1000
+
+
+def eeps_077():
+    l, c = 8e-3, 20e-6
+    # parallel RLC: s^2 + s/(RC) + 1/(LC) has a repeated root
+    return _root(lambda r: (1 / (r * c)) ** 2 - 4 / (l * c), 0.5, 1000.0)
+
+
+def eeps_079():
+    r40, r100 = 230 ** 2 / 40, 230 ** 2 / 100
+    _, i = solve([('V', 'a', 0, 230), ('R', 'a', 'b', r40), ('R', 'b', 0, r100)])
+    return i[1] ** 2 * r40

@@ -3274,7 +3274,7 @@
  },
  {
   "id": "eeps-064",
-  "question": "In the circuit shown, the current source delivers $50I_b$, where $I_b$ is the current in the $20\\text{ k}\\Omega$ resistor. What is the output voltage $V_o$?",
+  "question": "In the circuit shown, the current source delivers $50I_b$, where $I_b$ is the current in the $20\\text{ k}\\Omega$ resistor. What is the output voltage $V_o$, measured to the ground of the output side?",
   "options": [
    "$6.00\\text{ V}$",
    "$10.0\\text{ V}$",
@@ -3357,18 +3357,18 @@
       3
      ],
      "to": [
-      7,
+      9,
       3
      ]
     },
     {
      "kind": "resistor",
      "from": [
-      7,
+      9,
       3
      ],
      "to": [
-      7,
+      9,
       0
      ],
      "label": "2 kΩ"
@@ -3376,22 +3376,22 @@
     {
      "kind": "wire",
      "from": [
-      7,
+      9,
       3
      ],
      "to": [
-      10,
+      13,
       3
      ]
     },
     {
      "kind": "resistor",
      "from": [
-      10,
+      13,
       3
      ],
      "to": [
-      10,
+      13,
       0
      ],
      "label": "3 kΩ"
@@ -3403,20 +3403,297 @@
       0
      ],
      "to": [
-      10,
+      13,
       0
      ]
     }
    ],
+   "grounds": [
+    [
+     9,
+     0
+    ]
+   ],
    "notes": [
     {
      "at": [
-      10,
+      13,
       3
      ],
      "text": "Vo"
     }
    ]
   }
+ },
+ {
+  "id": "eeps-065",
+  "question": "A copper control conductor measures $2.00\\,\\Omega$ at $20^\\circ\\text{C}$. Taking the inferred zero-resistance temperature of copper as $-234.5^\\circ\\text{C}$, what will it measure at $75^\\circ\\text{C}$?",
+  "options": [
+   "$7.50\\text{ Ω}$",
+   "$1.64\\text{ Ω}$",
+   "$2.43\\text{ Ω}$",
+   "$2.64\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $R_1 = 2.00\\,\\Omega$ at $20^\\circ$C\nFormula: $R_2/R_1 = (234.5 + t_2)/(234.5 + t_1)$\nSubstitution: $2.00(309.5/254.5)$\nAnswer: $R_2 = 2.43\\,\\Omega$\n$2.64\\text{ Ω}$ leaves $20^\\circ$C out of the lower term. $7.50\\text{ Ω}$ takes resistance as proportional to Celsius temperature. $1.64\\text{ Ω}$ inverts the ratio, lowering the resistance on heating.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: resistance and temperature",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-066",
+  "question": "A copper winding measures $0.80\\,\\Omega$ cold at $25^\\circ\\text{C}$ and $0.96\\,\\Omega$ right after a heat run. Using $234.5^\\circ\\text{C}$ for copper, what is the winding temperature?",
+  "options": [
+   "$76.9\\text{ °C}$",
+   "$46.9\\text{ °C}$",
+   "$30.0\\text{ °C}$",
+   "$51.9\\text{ °C}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: ratio $0.96/0.80 = 1.20$\nFormula: $t_2 = \\dfrac{R_2}{R_1}(234.5 + t_1) - 234.5$\nSubstitution: $1.2(259.5) - 234.5$\nAnswer: $76.9^\\circ$C\n$51.9\\text{ °C}$ is the temperature rise, not the temperature. $30.0\\text{ °C}$ makes resistance proportional to Celsius temperature. $46.9\\text{ °C}$ leaves $t_1 = 25^\\circ$C out of the constant.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: temperature rise by resistance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-067",
+  "question": "To find the Thevenin resistance of a network that has both independent and dependent sources, which procedure is valid?",
+  "options": [
+   "Kill dependent sources, keep independent ones, apply a test source",
+   "Kill independent sources, keep dependent ones, apply a test source",
+   "Keep every source, short the terminals, and take that current alone",
+   "Kill every source, dependent ones too, then combine the resistors"
+  ],
+  "answer": 1,
+  "explanation": "Dependent sources are part of how the network responds to a terminal voltage, so they stay while independent sources are zeroed; $R_{th}$ is the test voltage over the test current.\nRemoving dependent sources changes the network. Keeping the independent sources mixes their output into the test current. The short-circuit current gives $R_{th}$ only when divided into the open-circuit voltage.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: Thevenin with dependent sources",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-068",
+  "question": "Acting alone, one source delivers $9\\text{ W}$ to a resistor and a second source delivers $4\\text{ W}$ to it. With both acting, their currents in the resistor flow the same way. What power does it take?",
+  "options": [
+   "$1.0\\text{ W}$",
+   "$5.0\\text{ W}$",
+   "$13\\text{ W}$",
+   "$25\\text{ W}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P_1 = 9$ W, $P_2 = 4$ W, currents aiding\nFormula: superpose currents, not powers: $P = (\\sqrt{P_1} + \\sqrt{P_2})^2$\nSubstitution: $(3 + 2)^2$\nAnswer: $P = 25$ W\n$13\\text{ W}$ adds the powers directly. $5.0\\text{ W}$ adds the square roots and forgets to square. $1.0\\text{ W}$ squares the difference, which fits opposing currents.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: superposition",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-069",
+  "question": "A DC source reads $11.5\\text{ V}$ when delivering $5\\text{ A}$ and $10.5\\text{ V}$ when delivering $15\\text{ A}$. Assuming a linear source, what is its short-circuit current?",
+  "options": [
+   "$105\\text{ A}$",
+   "$120\\text{ A}$",
+   "$115\\text{ A}$",
+   "$15.0\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: two points on the load line\nFormula: $r = \\Delta V/\\Delta I$, $E = V + Ir$, $I_{sc} = E/r$\nSubstitution: $r = 0.1\\,\\Omega$, $E = 12$ V\nAnswer: $I_{sc} = 120$ A\n$105\\text{ A}$ divides the lower reading by $r$. $115\\text{ A}$ divides the higher reading by $r$. $15.0\\text{ A}$ takes $r = 10.5/15$, a load resistance rather than the slope.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: source model",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-070",
+  "question": "An uncharged capacitor and an inductor with no current are switched into a resistive DC circuit. How do they behave at the first instant?",
+  "options": [
+   "Capacitor as an open circuit, inductor as a short circuit",
+   "Capacitor as an open circuit, inductor as an open circuit",
+   "Capacitor as a short circuit, inductor as a short circuit",
+   "Capacitor as a short circuit, inductor as an open circuit"
+  ],
+  "answer": 3,
+  "explanation": "Capacitor voltage cannot jump, so it starts at $0$ V like a short. Inductor current cannot jump, so it starts at $0$ A like an open.\nOpen capacitor with shorted inductor is the final DC state. The other two pairs treat one element by the wrong continuity rule.",
+  "difficulty": "easy",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: initial conditions",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-071",
+  "question": "A network is replaced by its Thevenin equivalent at a pair of terminals. Which quantity is not necessarily the same in the equivalent as in the original?",
+  "options": [
+   "The power absorbed by any connected load",
+   "The voltage appearing across the terminals",
+   "The power dissipated inside the network",
+   "The current delivered to any connected load"
+  ],
+  "answer": 2,
+  "explanation": "Equivalence is defined only at the terminals. The internal elements differ, so internal losses can differ; for example, an original network may dissipate power with the terminals open while the equivalent does not.\nLoad current, terminal voltage and therefore load power are terminal quantities, which the equivalent reproduces for every load.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: Thevenin theorem",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-072",
+  "question": "A $470\\,\\mu\\text{F}$ capacitor, initially uncharged, charges from $12\\text{ V}$ through $R$. A relay circuit that draws no current trips at $8\\text{ V}$. What $R$ gives a $5\\text{ s}$ delay?",
+  "options": [
+   "$9.68\\text{ kΩ}$",
+   "$26.2\\text{ kΩ}$",
+   "$16.0\\text{ kΩ}$",
+   "$10.6\\text{ kΩ}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $v(5) = 8$ V, $V_s = 12$ V\nFormula: $t = RC\\ln\\dfrac{V_s}{V_s - v}$\nSubstitution: $R = 5/(470 \\times 10^{-6}\\ln 3)$\nAnswer: $R = 9.68$ k$\\Omega$\n$26.2\\text{ kΩ}$ uses $\\ln(12/8)$. $10.6\\text{ kΩ}$ sets the delay equal to one time constant. $16.0\\text{ kΩ}$ assumes the voltage rises in a straight line at its initial rate.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: RC timing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-073",
+  "question": "A $2\\,000\\,\\mu\\text{F}$ DC link capacitor at $400\\text{ V}$ must fall to $50\\text{ V}$ within $60\\text{ s}$ of isolation through a bleeder resistor. What is the largest resistance that achieves this?",
+  "options": [
+   "$30.0\\text{ kΩ}$",
+   "$14.4\\text{ kΩ}$",
+   "$33.2\\text{ kΩ}$",
+   "$6.00\\text{ kΩ}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $C = 2$ mF, ratio $400/50 = 8$, $t = 60$ s\nFormula: $v = V_0e^{-t/RC}$, so $R = t/(C\\ln 8)$\nSubstitution: $60/(0.002 \\times 2.079)$\nAnswer: $R = 14.4$ k$\\Omega$\n$30.0\\text{ kΩ}$ sets the time constant to $60$ s. $6.00\\text{ kΩ}$ sets five time constants to $60$ s. $33.2\\text{ kΩ}$ uses the common logarithm.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: discharge of a capacitor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-074",
+  "question": "A $100\\,\\mu\\text{F}$ capacitor, initially uncharged, is charged fully from a $200\\text{ V}$ DC source through a resistor. How much energy is dissipated in the resistor?",
+  "options": [
+   "$1.00\\text{ J}$",
+   "$4.00\\text{ J}$",
+   "$2.00\\text{ J}$",
+   "$0.500\\text{ J}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C = 100\\,\\mu$F, $V = 200$ V\nFormula: the source gives $CV^2$, the capacitor keeps $\\tfrac12 CV^2$, the resistor takes the rest, whatever its value\nSubstitution: $\\tfrac12(10^{-4})(4 \\times 10^4)$\nAnswer: $2.00$ J\n$4.00\\text{ J}$ is the whole energy supplied by the source. $1.00\\text{ J}$ halves the stored energy. $0.500\\text{ J}$ halves it twice.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: energy in transients",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-075",
+  "question": "A $0.8\\text{ H}$ coil of $40\\,\\Omega$ carrying current has its source replaced by a short circuit. How long does the current take to fall to $10\\%$ of its starting value?",
+  "options": [
+   "$100\\text{ ms}$",
+   "$18.0\\text{ ms}$",
+   "$2.11\\text{ ms}$",
+   "$46.1\\text{ ms}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\tau = L/R = 20$ ms\nFormula: $i = I_0e^{-t/\\tau}$\nSubstitution: $t = 20\\ln 10$\nAnswer: $t = 46.1$ ms\n$2.11\\text{ ms}$ solves for a fall of $10\\%$ instead of to $10\\%$. $100\\text{ ms}$ applies the rule of five time constants. $18.0\\text{ ms}$ treats the decay as linear over one time constant.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: RL transients",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-076",
+  "question": "A series RLC circuit is critically damped. The resistance is then raised. What happens to its natural response?",
+  "options": [
+   "It becomes overdamped and settles more slowly, without ringing",
+   "It becomes overdamped and settles faster, with a small ringing",
+   "It becomes underdamped and rings before settling to the end value",
+   "It stays critically damped but settles to a lower final value"
+  ],
+  "answer": 0,
+  "explanation": "In a series circuit $\\alpha = R/2L$, so more resistance gives $\\alpha > \\omega_0$: two real roots, one slower than the critical root, and no oscillation.\nUnderdamping needs less resistance. An overdamped response cannot ring or be faster than the critical one. The damping class depends on $R$, and the final value is set by the sources.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: second order response",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-077",
+  "question": "A parallel RLC circuit has $L = 8\\text{ mH}$ and $C = 20\\,\\mu\\text{F}$. What resistance makes its natural response critically damped?",
+  "options": [
+   "$40.0\\text{ Ω}$",
+   "$20.0\\text{ Ω}$",
+   "$10.0\\text{ Ω}$",
+   "$2500\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $L = 8$ mH, $C = 20\\,\\mu$F\nFormula: parallel: $\\alpha = 1/2RC$, $\\omega_0 = 1/\\sqrt{LC}$; set equal, $R = \\tfrac12\\sqrt{L/C}$\nSubstitution: $\\tfrac12\\sqrt{400}$\nAnswer: $R = 10.0\\,\\Omega$\n$40.0\\text{ Ω}$ is the series circuit value $2\\sqrt{L/C}$. $20.0\\text{ Ω}$ takes $\\sqrt{L/C}$. $2500\\text{ Ω}$ reports $\\omega_0$ in rad/s.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: second order response",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-078",
+  "question": "A power distribution system is deliberately not operated with load resistance equal to the source resistance. What is the main reason?",
+  "options": [
+   "Half the generated power would be lost in the source",
+   "The load would then receive the least possible power",
+   "The terminal voltage would rise above the source emf",
+   "The source current would be zero under that condition"
+  ],
+  "answer": 0,
+  "explanation": "At matched resistance the load power is a maximum but efficiency is only $50\\%$ and the terminal voltage sags to half the emf, which is unacceptable for a utility.\nMatching gives the largest load power, not the least. Current is half the short-circuit current, not zero. A resistive drop can only lower the terminal voltage.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: maximum power transfer",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-079",
+  "question": "Two incandescent lamps rated $40\\text{ W}$ and $100\\text{ W}$ at $230\\text{ V}$ are connected in series across $230\\text{ V}$. Treating their resistances as constant, what power does the $40\\text{ W}$ lamp take?",
+  "options": [
+   "$40.0\\text{ W}$",
+   "$20.4\\text{ W}$",
+   "$28.6\\text{ W}$",
+   "$8.16\\text{ W}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $R_{40} = 1322.5\\,\\Omega$, $R_{100} = 529\\,\\Omega$\nFormula: common current $I = V/(R_1 + R_2)$, $P = I^2R$\nSubstitution: $I = 0.1242$ A; $P = 0.1242^2(1322.5)$\nAnswer: $P = 20.4$ W\n$8.16\\text{ W}$ is the power in the $100$ W lamp. $28.6\\text{ W}$ is the total drawn by the two lamps together. $40.0\\text{ W}$ assumes the lamp still takes its rating.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: series circuits and ratings",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-080",
+  "question": "A connected planar network has $8$ branches and $5$ nodes. How many independent mesh equations and node-voltage equations does it need, with no sources that reduce the count?",
+  "options": [
+   "3 mesh and 5 node equations",
+   "4 mesh and 5 node equations",
+   "8 mesh and 4 node equations",
+   "4 mesh and 4 node equations"
+  ],
+  "answer": 3,
+  "explanation": "Meshes number $b - n + 1 = 8 - 5 + 1 = 4$, and node equations $n - 1 = 4$.\nThree and five come from $b - n$ with every node counted. Five node equations would include the reference node. Eight counts one equation per branch.",
+  "difficulty": "easy",
+  "topic": "Electric circuits 1: DC and transients",
+  "reference": "DC circuit analysis: network topology",
+  "category": "theory",
+  "math": true
  }
 ]
