@@ -45,3 +45,85 @@ def mtec_118():
     h,a,b,rate=6000,11.0,11.8,10.50
     ans=(b-a)*h*rate
     return ans
+
+def mtec_124():
+    Im,Rm,I=0.001,100,0.005
+    ans=Im*Rm/(I-Im)
+    return ans
+
+def mtec_125():
+    Vm,Rm,V=50,10000,300
+    ans=Rm*(V/Vm-1)
+    return ans
+
+def mtec_126():
+    a,b,I=200,5,3.4
+    ans=I*a/b
+    return ans
+
+def mtec_129():
+    P0,V,I=1472,230,8.0
+    ans=P0/(V*I)
+    return ans
+
+def mtec_131():
+    I,V=2.0,36
+    ans=V/I
+    return ans
+
+def mtec_132():
+    f,P0=57,4
+    ans=120*f/P0
+    return ans
+
+def mtec_135():
+    n,P0,f=1152,6,60
+    Ns=120*f/P0
+    ans=(Ns-n)/Ns*100
+    return ans
+
+def mtec_136():
+    reading,N=6.5,10
+    ans=reading/N
+    return ans
+
+def mtec_124():
+    Im,Rm,I=0.001,100,0.005
+    ans=Im*Rm/(I-Im)
+    return ans
+
+def mtec_125():
+    Vm,Rm,V=50,10000,300
+    ans=Rm*(V/Vm-1)
+    return ans
+
+def mtec_126():
+    a,b,I=200,5,3.4
+    ans=I*a/b
+    return ans
+
+def mtec_129():
+    P0,V,I=1472,230,8.0
+    ans=P0/(V*I)
+    return ans
+
+def mtec_131():
+    I,V=2.0,36
+    ans=V/I
+    return ans
+
+def mtec_132():
+    f,P0=57,4
+    ans=120*f/P0
+    return ans
+
+def mtec_135():
+    n,P0,f=1152,6,60
+    Ns=120*f/P0
+    ans=(Ns-n)/Ns*100
+    return ans
+
+def mtec_136():
+    reading,N=6.5,10
+    ans=reading/N
+    return ans

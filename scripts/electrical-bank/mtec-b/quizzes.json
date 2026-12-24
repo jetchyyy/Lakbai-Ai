@@ -326,5 +326,280 @@
   "topic": "Maintenance and repair of machinery",
   "reference": "Maintenance: repair records",
   "category": "theory"
+ },
+ {
+  "id": "mtec-121",
+  "question": "The instrument shown is closed around both wires of a two-wire cord feeding a running heater. What will it read, and why?",
+  "options": [
+   "About twice the load current, since it adds the currents in both wires",
+   "About the line voltage, since both wires pass through the same jaw",
+   "About zero, since the equal and opposite currents cancel their fields",
+   "About the load current, since it senses only the live wire of the pair"
+  ],
+  "answer": 2,
+  "explanation": "The pictured clamp meter senses the net magnetic field through its jaw. Go and return currents are equal and opposite, so they cancel; only one conductor should be clamped. It cannot add magnitudes or pick out one wire, and a current clamp does not read voltage.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: clamp meter",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t01.svg",
+   "alt": "A handheld meter whose hinged jaws are closed around one insulated wire"
+  }
+ },
+ {
+  "id": "mtec-122",
+  "question": "Before using the instrument shown on a feeder cable to ground, what must be done?",
+  "options": [
+   "Leave the feeder energized so that the test is made at working voltage",
+   "Short the two instrument leads together while turning the crank",
+   "Connect the neutral solidly to the line so that both are tested as one",
+   "Isolate the cable, prove it dead and disconnect sensitive loads from it"
+  ],
+  "answer": 3,
+  "explanation": "The picture shows a hand-cranked insulation tester. It applies its own high DC voltage and must be used only on dead circuits, with electronics disconnected so they are not damaged. It is destroyed or dangerous on a live circuit, joining neutral to line proves nothing, and shorted leads read only zero. The cable is discharged after the test.",
+  "difficulty": "hard",
+  "topic": "Test equipment",
+  "reference": "Test equipment: insulation tester",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t02.svg",
+   "alt": "A box instrument with a folding hand crank, a dial and two test leads"
+  }
+ },
+ {
+  "id": "mtec-123",
+  "question": "How is an ammeter connected to measure the current of a load, and why?",
+  "options": [
+   "In series with the load, having very low resistance",
+   "In parallel with the load, having very low resistance",
+   "In series with the load, having very high resistance",
+   "In parallel with the load, having very high resistance"
+  ],
+  "answer": 0,
+  "explanation": "The load current must pass through the ammeter, so it is in series, and its low resistance barely changes the current. In parallel a low-resistance ammeter short-circuits the supply, and a high-resistance series meter would cut the current.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: ammeter connection",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-124",
+  "question": "A $0$ to $1\\text{ mA}$ meter movement with $100\\,\\Omega$ resistance is to be made into a $0$ to $5\\text{ mA}$ milliammeter. What shunt resistance is needed?",
+  "options": [
+   "$20.0\\text{ Ω}$",
+   "$16.7\\text{ Ω}$",
+   "$400.0\\text{ Ω}$",
+   "$25.0\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $I_m = 1$ mA, $R_m = 100\\,\\Omega$, $I = 5$ mA\nFormula: $R_{sh} = \\dfrac{I_m R_m}{I - I_m}$\nSubstitution: $0.1/0.004$\nAnswer: $25.0\\text{ Ω}$\n$20.0\\text{ Ω}$ forgets that the movement itself carries part of the $5$ mA. $400.0\\text{ Ω}$ uses the multiplier formula, which is for a voltmeter. $16.7\\text{ Ω}$ divides by $n + 1$ instead of $n - 1$.",
+  "difficulty": "hard",
+  "topic": "Test equipment",
+  "reference": "Test equipment: ammeter shunt",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-125",
+  "question": "A voltmeter movement reads full scale at $50\\text{ V}$ and has $10\\,000\\,\\Omega$ resistance. What series multiplier extends it to $300\\text{ V}$?",
+  "options": [
+   "$70{,}000\\text{ Ω}$",
+   "$60{,}000\\text{ Ω}$",
+   "$50{,}000\\text{ Ω}$",
+   "$2{,}000\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V_m = 50$ V, $R_m = 10\\,000\\,\\Omega$, new range $300$ V\nFormula: $R_s = R_m(n - 1)$, $n = V/V_m$\nSubstitution: $10\\,000(6 - 1)$\nAnswer: $50{,}000\\text{ Ω}$\n$60{,}000\\text{ Ω}$ is the total resistance of meter and multiplier together. $70{,}000\\text{ Ω}$ adds one to the range factor instead of subtracting it. $2{,}000\\text{ Ω}$ uses the shunt formula, which is for an ammeter.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: voltmeter multiplier",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-126",
+  "question": "An ammeter on a $200/5$ current transformer reads $3.4\\text{ A}$. What is the current in the primary conductor?",
+  "options": [
+   "$136\\text{ A}$",
+   "$680\\text{ A}$",
+   "$17\\text{ A}$",
+   "$79\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: CT ratio $200/5$, reading $3.4$ A\nFormula: $I_1 = I_2 \\times 200/5$\nSubstitution: $3.4 \\times 40$\nAnswer: $136\\text{ A}$\n$79\\text{ A}$ divides by a three-phase factor that a current ratio does not have. $680\\text{ A}$ multiplies by the primary rating only. $17\\text{ A}$ multiplies by the secondary rating.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: current transformer",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-127",
+  "question": "An ammeter on a current transformer must be removed while the primary conductor stays energized. What must be done first?",
+  "options": [
+   "Ground one primary terminal, then disconnect the ammeter",
+   "Open the CT secondary leads, then disconnect the ammeter",
+   "Put a fuse in one secondary lead, then disconnect the ammeter",
+   "Short the CT secondary terminals, then disconnect the ammeter"
+  ],
+  "answer": 3,
+  "explanation": "An open CT secondary with primary current develops a dangerous high voltage and overheats the core, so it is shorted first. Opening it creates that hazard, the primary is live and must not be grounded, and a fuse in the secondary could open the circuit.",
+  "difficulty": "hard",
+  "topic": "Test equipment",
+  "reference": "Test equipment: current transformer safety",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-128",
+  "question": "An electrician wants to check which of two points in a dead circuit are still connected. Which use of the multimeter is correct?",
+  "options": [
+   "Continuity or ohms range, with the supply off and capacitors discharged",
+   "Current range, with the probes placed across the supply terminals",
+   "Voltage range, with the supply on and both probes on the same wire",
+   "Ohms range, with the supply on so that the reading includes the load"
+  ],
+  "answer": 0,
+  "explanation": "Ohmmeter functions use the meter's own battery and need a dead circuit. Voltage on a single wire shows nothing about continuity, ohms on a live circuit damages the meter, and the current range across the supply is a short circuit.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: continuity test",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-129",
+  "question": "A wattmeter on a single-phase motor reads $1\\,472\\text{ W}$ while a voltmeter shows $230\\text{ V}$ and an ammeter $8.0\\text{ A}$. What is the power factor?",
+  "options": [
+   "$0.57$",
+   "$0.46$",
+   "$0.80$",
+   "$0.60$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $1\\,472$ W, $230$ V, $8.0$ A\nFormula: pf $= P/(VI)$\nSubstitution: $1472/1840$\nAnswer: $0.80$\n$0.46$ applies the three-phase factor. $0.60$ is the reactive factor. $0.57$ treats the meter readings as peak values.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: wattmeter and power factor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-130",
+  "question": "A wattmeter is to read the power of a single-phase load. How are its two coils connected?",
+  "options": [
+   "Current coil in series with the line, potential coil across the supply",
+   "Current coil across the supply, potential coil in series with the line",
+   "Both coils across the supply so that they see the line voltage",
+   "Both coils in series with the line so that they carry the load current"
+  ],
+  "answer": 0,
+  "explanation": "Power needs current and voltage: the low-resistance current coil goes in series and the high-resistance potential coil in parallel. Swapping them short-circuits the supply through the current coil, two series coils sense no voltage, and two parallel coils sense no load current.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: wattmeter connection",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-131",
+  "question": "A fall-of-potential earth tester drives $2.0\\text{ A}$ between the ground rod and the far probe. The voltage between the rod and the potential probe is $36\\text{ V}$. What is the ground resistance?",
+  "options": [
+   "$9.0\\text{ Ω}$",
+   "$0.1\\text{ Ω}$",
+   "$72.0\\text{ Ω}$",
+   "$18.0\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $I = 2.0$ A, $V = 36$ V\nFormula: $R = V/I$\nSubstitution: $36/2$\nAnswer: $18.0\\text{ Ω}$\n$72.0\\text{ Ω}$ multiplies the two readings, which gives power. $0.1\\text{ Ω}$ inverts Ohm's law. $9.0\\text{ Ω}$ halves the result for the two probes.",
+  "difficulty": "hard",
+  "topic": "Test equipment",
+  "reference": "Test equipment: earth resistance tester",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-132",
+  "question": "A frequency meter on a generator panel reads $57\\text{ Hz}$ with a $4$-pole alternator. At what speed is the engine, directly coupled, running?",
+  "options": [
+   "$3{,}420\\text{ rpm}$",
+   "$855\\text{ rpm}$",
+   "$1{,}800\\text{ rpm}$",
+   "$1{,}710\\text{ rpm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $f = 57$ Hz, $P = 4$\nFormula: $N = 120f/P$\nSubstitution: $6840/4$\nAnswer: $1{,}710\\text{ rpm}$\n$855\\text{ rpm}$ halves the speed by leaving out the factor of two in $120f/P$. $1{,}800\\text{ rpm}$ is the speed it should run at for $60$ Hz. $3{,}420\\text{ rpm}$ puts pole pairs in place of poles. The engine speed must be raised to restore $60$ Hz.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: frequency meter",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-133",
+  "question": "Why is a phase sequence indicator used before a new three-phase pump is connected to a replacement supply?",
+  "options": [
+   "To prove the grounding conductor can carry a fault current",
+   "To measure the power factor of the pump before it is run",
+   "To confirm the line voltage is high enough to start the pump",
+   "To confirm the phase order so that the motor turns the right way"
+  ],
+  "answer": 3,
+  "explanation": "Rotation follows phase sequence, and a pump run backwards can be damaged. A sequence indicator does not measure voltage level, power factor or ground continuity.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: phase sequence indicator",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-134",
+  "question": "A digital voltmeter shows about $40\\text{ V}$ on a switched-off conductor that runs beside live ones. A low-impedance tester on the same point shows nothing. What is the likely explanation?",
+  "options": [
+   "A faulty low-impedance tester that always reads zero volts",
+   "A normal condition that shows the circuit is safe to handle",
+   "Induced or stray voltage that cannot supply any real current",
+   "A full backfeed from the line that can deliver heavy current"
+  ],
+  "answer": 2,
+  "explanation": "A high-impedance meter can pick up coupled voltage that collapses when a low-impedance tester loads it. A true backfeed would hold up under load. The tester should be proven on a known source, and a reading alone never shows a conductor safe without proper isolation and grounding.",
+  "difficulty": "hard",
+  "topic": "Test equipment",
+  "reference": "Test equipment: ghost voltage",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mtec-135",
+  "question": "A tachometer reads $1\\,152\\text{ rpm}$ on a $6$-pole, $60\\text{ Hz}$ induction motor. What is its slip?",
+  "options": [
+   "$36.0\\%$",
+   "$4.0\\%$",
+   "$96.0\\%$",
+   "$4.2\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $1\\,152$ rpm, $6$ poles, $60$ Hz\nFormula: $s = (N_s - n)/N_s$\nSubstitution: $N_s = 1\\,200$; $48/1200$\nAnswer: $4.0\\%$\n$4.2\\%$ divides by the shaft speed. $36.0\\%$ takes the synchronous speed of a $4$-pole motor. $96.0\\%$ is the speed ratio, not the slip.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: tachometer and slip",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-136",
+  "question": "A clamp meter with a $10$-turn test loop of wire passed through its jaws reads $6.5\\text{ A}$. What current flows in the wire?",
+  "options": [
+   "$0.65\\text{ A}$",
+   "$65.00\\text{ A}$",
+   "$0.72\\text{ A}$",
+   "$6.50\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $10$ turns, reading $6.5$ A\nFormula: $I = \\text{reading}/N$\nSubstitution: $6.5/10$\nAnswer: $0.65\\text{ A}$\n$65.00\\text{ A}$ multiplies by the turns, although the jaw already sees ten times the current. $6.50\\text{ A}$ takes the display as the wire current. $0.72\\text{ A}$ counts one turn fewer than the loop has.",
+  "difficulty": "medium",
+  "topic": "Test equipment",
+  "reference": "Test equipment: clamp meter multiplier loop",
+  "category": "problem",
+  "math": true
  }
 ]
