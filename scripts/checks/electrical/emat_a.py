@@ -268,4 +268,71 @@ def emat_054():
     return vals[len(vals) // 2]
 
 
+def emat_057():
+    vol = 32.0
+    return (2.0 * vol) ** (1.0 / 3.0)
+
+
+def emat_058():
+    r, q_in, q_out = 2.5, 0.40, 0.15
+    dh_m_per_min = (q_in - q_out) / (pi * r**2)
+    return dh_m_per_min * 1000.0
+
+
+def emat_059():
+    k, x = 0.005, 60.0
+    yp = 2.0 * k * x
+    ypp = 2.0 * k
+    return (1.0 + yp**2) ** 1.5 / abs(ypp)
+
+
+def emat_060():
+    dia = 300.0
+    return dia * sqrt(2.0 / 3.0)
+
+
+def emat_061():
+    h = 1e-4
+    return (1.0 - cos(3.0 * h)) / (h**2)
+
+
+def emat_063():
+    dv_dt, ratio, h = 0.60, 1.5, 2.0
+    dh_dt_m = dv_dt / (pi * (ratio**2) * (h**2))
+    return dh_dt_m * 1000.0
+
+
+def emat_065():
+    vs, rs = 24.0, 6.0
+    return (vs**2) / (4.0 * rs)
+
+
+def emat_066():
+    l_ind, i0, omega = 0.25, 4.0, 10.0
+    return l_ind * i0 * omega
+
+
+def emat_067():
+    x, y = 3.0, 3.0
+    return (6.0 * y - 3.0 * x**2) / (3.0 * y**2 - 6.0 * x)
+
+
+def emat_068():
+    from math import log
+    v0, tau, target_dv = 120.0, 0.04, -1500.0
+    t_sec = -tau * log((target_dv * (-tau)) / v0)
+    return t_sec * 1000.0
+
+
+def emat_069():
+    i, r, di = 5.0, 12.0, 0.10
+    return 2.0 * i * r * di
+
+
+def emat_070():
+    from math import exp
+    return exp(3.0 * 2.0)
+
+
+
 

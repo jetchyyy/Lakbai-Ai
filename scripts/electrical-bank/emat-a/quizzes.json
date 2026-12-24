@@ -1010,5 +1010,260 @@
     "reference": "Probability: statistical independence",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-057",
+    "question": "An open-top rectangular transformer oil containment basin with a square base must hold $32\\text{ m}^3$ of oil. Neglect wall thickness. What base side length minimizes the total interior surface area (base plus four walls)?",
+    "options": [
+      "$4.00\\text{ m}$",
+      "$3.17\\text{ m}$",
+      "$2.00\\text{ m}$",
+      "$5.04\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = x^2 h = 32\\text{ m}^3$, open top\nFormula: $A(x) = x^2 + 4xh = x^2 + \\frac{128}{x}$; set $A'(x) = 2x - \\frac{128}{x^2} = 0$\nSubstitution: $2x^3 = 128 \\implies x^3 = 64$\nAnswer: $x = 4.00\\text{ m}$\n$2.00\\text{ m}$ is the corresponding depth $h$; $3.17\\text{ m}$ is $\\sqrt[3]{32}$, which applies to a closed cube; $5.04\\text{ m}$ comes from doubling the wall area coefficient to $256$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: optimization of surface area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-058",
+    "question": "Insulating oil is pumped into a vertical cylindrical transformer tank of radius $2.5\\text{ m}$ at $0.40\\text{ m}^3\\text{/min}$ while draining out at the bottom at $0.15\\text{ m}^3\\text{/min}$. How fast is the oil level rising?",
+    "options": [
+      "$20.4\\text{ mm/min}$",
+      "$3.18\\text{ mm/min}$",
+      "$15.9\\text{ mm/min}$",
+      "$12.7\\text{ mm/min}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r = 2.5\\text{ m}$, inflow $0.40\\text{ m}^3\\text{/min}$, outflow $0.15\\text{ m}^3\\text{/min}$\nFormula: $\\frac{dV}{dt} = \\pi r^2 \\frac{dh}{dt}$\nSubstitution: $\\frac{dV}{dt} = 0.40 - 0.15 = 0.25\\text{ m}^3\\text{/min}$; $\\frac{dh}{dt} = \\frac{0.25}{\\pi (2.5)^2} = 0.01273\\text{ m/min}$\nAnswer: $\\frac{dh}{dt} = 12.7\\text{ mm/min}$\n$3.18\\text{ mm/min}$ uses $5\\text{ m}$ as the radius; $15.9\\text{ mm/min}$ divides by $2\\pi r$ instead of $\\pi r^2$; $20.4\\text{ mm/min}$ ignores the drain outflow.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: related rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-059",
+    "question": "An overhead transmission conductor sag profile in a vertical plane follows the parabola $y = 0.005x^2$, with $x$ and $y$ in metres. What is the radius of curvature of the conductor at $x = 60\\text{ m}$?",
+    "options": [
+      "$202.4\\text{ m}$",
+      "$158.6\\text{ m}$",
+      "$116.6\\text{ m}$",
+      "$100.0\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y = 0.005x^2$, $x = 60\\text{ m}$\nFormula: $\\rho = \\frac{(1 + (y')^2)^{3/2}}{|y''|}$\nSubstitution: $y' = 0.01x = 0.60$, $y'' = 0.01$; $\\rho = \\frac{(1 + 0.60^2)^{3/2}}{0.01} = \\frac{1.36^{1.5}}{0.01}$\nAnswer: $\\rho = 158.6\\text{ m}$\n$100.0\\text{ m}$ uses $1/|y''|$ and omits $y'$; $116.6\\text{ m}$ uses the $1/2$ power instead of $3/2$; $202.4\\text{ m}$ forgets to square $y'$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: radius of curvature",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-060",
+    "question": "A rectangular timber crossarm beam of width $b$ and depth $d$ is cut from a circular utility pole log of diameter $300\\text{ mm}$. Its bending strength is proportional to $bd^2$. What depth $d$ maximizes the bending strength?",
+    "options": [
+      "$244.9\\text{ mm}$",
+      "$200.0\\text{ mm}$",
+      "$173.2\\text{ mm}$",
+      "$212.1\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b^2 + d^2 = D^2 = 300^2\\text{ mm}^2$, maximize $S = bd^2$\nFormula: $S^2 = d^4(D^2 - d^2) = D^2 d^4 - d^6$; $\\frac{d(S^2)}{dd} = 4D^2 d^3 - 6d^5 = 0$\nSubstitution: $d = D\\sqrt{\\frac{2}{3}} = 300\\sqrt{\\frac{2}{3}}$\nAnswer: $d = 244.9\\text{ mm}$\n$173.2\\text{ mm}$ is the corresponding width $b$; $200.0\\text{ mm}$ omits the square root from $\\frac{2}{3}D$; $212.1\\text{ mm}$ maximizes the cross-sectional area $bd$ (a square) instead of $bd^2$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: strength optimization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-061",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{1 - \\cos(3x)}{x^2}$.",
+    "options": [
+      "$4.50$",
+      "$0.00$",
+      "$3.00$",
+      "$1.50$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\lim_{x \\to 0} \\frac{1 - \\cos(3x)}{x^2}$ (indeterminate form $0/0$)\nFormula: Apply L'Hôpital's rule twice: $\\lim_{x \\to 0} \\frac{f'(x)}{g'(x)} = \\lim_{x \\to 0} \\frac{f''(x)}{g''(x)}$\nSubstitution: $\\lim_{x \\to 0} \\frac{3\\sin(3x)}{2x} = \\lim_{x \\to 0} \\frac{9\\cos(3x)}{2} = \\frac{9}{2}$\nAnswer: $4.50$\n$0.00$ substitutes $x = 0$ into $3\\sin(3x)$ without dividing by $2x$; $1.50$ forgets the chain rule factor $3$ on the second derivative; $3.00$ takes $\\lim \\sin(3x)/x = 3$ after the first differentiation and drops the remaining factor $3/2$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: L'Hôpital's rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-062",
+    "question": "At a point $x = c$ on a twice-differentiable curve $y = f(x)$, we have $f'(c) = 0$ and $f''(c) < 0$. What does this indicate about $f$ at $x = c$?",
+    "options": [
+      "$f$ has a local maximum at $x = c$",
+      "$f$ has an inflection point at $x = c$",
+      "$f$ is strictly increasing at $x = c$",
+      "$f$ has a local minimum at $x = c$"
+    ],
+    "answer": 0,
+    "explanation": "Because $f'(c) = 0$, $x = c$ is a stationary point, and $f''(c) < 0$ means the curve is concave downward there, so $f$ attains a local maximum at $x = c$.\nA local minimum requires $f''(c) > 0$; an inflection point requires $f''$ to change sign across $c$ (so $f''(c) = 0$ if continuous); a strictly increasing point has $f'(c) > 0$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: second derivative test",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-063",
+    "question": "Coal is conveyed onto a conical power-plant stockpile at $0.60\\text{ m}^3\\text{/min}$ so that the base radius always equals $1.5$ times the height ($r = 1.5h$). How fast is the height of the stockpile rising when $h = 2.0\\text{ m}$?",
+    "options": [
+      "$42.4\\text{ mm/min}$",
+      "$7.07\\text{ mm/min}$",
+      "$21.2\\text{ mm/min}$",
+      "$107.4\\text{ mm/min}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\frac{dV}{dt} = 0.60\\text{ m}^3\\text{/min}$, $r = 1.5h$, $h = 2.0\\text{ m}$\nFormula: $V = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi (1.5h)^2 h = 0.75\\pi h^3$; $\\frac{dV}{dt} = 2.25\\pi h^2 \\frac{dh}{dt}$\nSubstitution: $\\frac{dh}{dt} = \\frac{0.60}{2.25\\pi (2.0)^2} = \\frac{0.60}{9\\pi} = 0.02122\\text{ m/min}$\nAnswer: $\\frac{dh}{dt} = 21.2\\text{ mm/min}$\n$7.07\\text{ mm/min}$ divides by an extra factor of $3$ from keeping $\\pi r^2 h$ without the $1/3$ cone factor; $42.4\\text{ mm/min}$ forgets to square $h = 2.0\\text{ m}$ in the derivative; $107.4\\text{ mm/min}$ substitutes $r = h/1.5$ instead of $r = 1.5h$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: related rates for a cone",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-064",
+    "question": "Which statement is always true for a real-valued function $f(x)$ that is differentiable at $x = a$?",
+    "options": [
+      "$f''(a)$ exists at $x = a$",
+      "$f$ is continuous at $x = a$",
+      "$f'(a)$ is equal to zero",
+      "$f$ has a local extremum at $x = a$"
+    ],
+    "answer": 1,
+    "explanation": "Differentiability at $x = a$ implies that $\\lim_{x \\to a} [f(x) - f(a)] = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}(x - a) = f'(a)\\cdot 0 = 0$, so $f$ must be continuous at $x = a$.\nA differentiable function need not have $f'(a) = 0$ or a local extremum at $a$, and its first derivative need not be differentiable again at $a$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: differentiability and continuity",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-065",
+    "question": "A DC source with $V_s = 24.0\\text{ V}$ and internal resistance $R_s = 6.0\\ \\Omega$ feeds a variable load resistor $R_L$, delivering power $P(R_L) = \\dfrac{V_s^2 R_L}{(R_s + R_L)^2}$. Using $\\dfrac{dP}{dR_L} = 0$, what is the maximum power delivered to $R_L$?",
+    "options": [
+      "$24.0\\text{ W}$",
+      "$96.0\\text{ W}$",
+      "$48.0\\text{ W}$",
+      "$12.0\\text{ W}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V_s = 24.0\\text{ V}$, $R_s = 6.0\\ \\Omega$\nFormula: $\\dfrac{dP}{dR_L} = V_s^2 \\dfrac{(R_s + R_L)^2 - 2R_L(R_s + R_L)}{(R_s + R_L)^4} = 0 \\implies R_L = R_s$; $P_{\\max} = \\dfrac{V_s^2}{4R_s}$\nSubstitution: $R_L = 6.0\\ \\Omega$; $P_{\\max} = \\dfrac{24.0^2}{4(6.0)} = \\dfrac{576}{24}$\nAnswer: $24.0\\text{ W}$\n$96.0\\text{ W}$ computes $V_s^2 / R_s$ (the short-circuit power dissipated internally if $R_L = 0$); $48.0\\text{ W}$ uses $V_s^2 / (2R_s)$ (forgetting a factor of $2$ in the denominator); $12.0\\text{ W}$ divides by $8R_s$ instead of $4R_s$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: maximum power transfer optimization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-066",
+    "question": "The current through a $0.25\\text{ H}$ inductor is $i(t) = 4.0e^{-2t}\\sin(10t)\\text{ A}$. Using $v(t) = L\\dfrac{di}{dt}$, what is the inductor voltage at $t = 0\\text{ s}$?",
+    "options": [
+      "$-2.00\\text{ V}$",
+      "$10.0\\text{ V}$",
+      "$1.00\\text{ V}$",
+      "$40.0\\text{ V}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 0.25\\text{ H}$, $i(t) = 4.0e^{-2t}\\sin(10t)\\text{ A}$, $t = 0$\nFormula: $\\dfrac{di}{dt} = 4.0\\left[-2e^{-2t}\\sin(10t) + 10e^{-2t}\\cos(10t)\\right]$, $v(t) = L\\dfrac{di}{dt}$\nSubstitution: At $t = 0$, $\\sin(0) = 0$ and $\\cos(0) = 1$, so $i'(0) = 4.0(10) = 40.0\\text{ A/s}$; $v(0) = 0.25(40.0)$\nAnswer: $10.0\\text{ V}$\n$-2.00\\text{ V}$ differentiates only the exponential factor $e^{-2t}$ and drops the $\\sin(10t)$ derivative; $1.00\\text{ V}$ omits the chain-rule factor $10$ from $\\sin(10t)$; $40.0\\text{ V}$ gives $di/dt$ without multiplying by $L = 0.25\\text{ H}$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: product rule and inductor voltage",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-067",
+    "question": "For the implicit curve $x^3 + y^3 - 6xy = 0$, what is the slope $\\dfrac{dy}{dx}$ at the point $(3, 3)$?",
+    "options": [
+      "$1.00$",
+      "$-3.00$",
+      "$-1.00$",
+      "$0.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $x^3 + y^3 - 6xy = 0$, point $(3, 3)$\nFormula: Differentiate implicitly: $3x^2 + 3y^2 y' - 6y - 6xy' = 0 \\implies y' = \\dfrac{6y - 3x^2}{3y^2 - 6x}$\nSubstitution: At $(3, 3)$, $y' = \\dfrac{6(3) - 3(3)^2}{3(3)^2 - 6(3)} = \\dfrac{18 - 27}{27 - 18} = \\dfrac{-9}{9}$\nAnswer: $-1.00$\n$1.00$ drops the negative sign in the numerator; $-3.00$ omits the product rule term $-6xy'$ when solving for $y'$; $0.00$ differentiates $6xy$ as a constant.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: implicit differentiation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-068",
+    "question": "The voltage across a discharging capacitor is $v(t) = 120e^{-t/0.04}\\text{ V}$, where $t$ is in seconds. At what time $t$ (in milliseconds) is the rate of change $\\dfrac{dv}{dt}$ equal to $-1{,}500\\text{ V/s}$?",
+    "options": [
+      "$40.0\\text{ ms}$",
+      "$17.3\\text{ ms}$",
+      "$55.5\\text{ ms}$",
+      "$27.7\\text{ ms}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $v(t) = 120e^{-25t}\\text{ V}$, $\\dfrac{dv}{dt} = -1{,}500\\text{ V/s}$\nFormula: $\\dfrac{dv}{dt} = -120(25)e^{-25t} = -3{,}000e^{-25t}$\nSubstitution: $-3{,}000e^{-25t} = -1{,}500 \\implies e^{-25t} = 0.5 \\implies t = \\dfrac{\\ln 2}{25} = 0.02773\\text{ s}$\nAnswer: $27.7\\text{ ms}$\n$40.0\\text{ ms}$ is the RC time constant $\\tau = 0.04\\text{ s}$; $17.3\\text{ ms}$ divides $\\ln 2$ by $40$ instead of $25$; $55.5\\text{ ms}$ uses $\\ln 4 / 25$ (double the time).",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: exponential derivatives",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-069",
+    "question": "The power dissipated in a $12.0\\ \\Omega$ heating element is $P(I) = I^2 R$. If the current $I = 5.0\\text{ A}$ increases by $\\Delta I = 0.10\\text{ A}$, what is the approximate increase in power $\\Delta P \\approx \\dfrac{dP}{dI}\\Delta I$ using differentials?",
+    "options": [
+      "$12.0\\text{ W}$",
+      "$6.00\\text{ W}$",
+      "$0.120\\text{ W}$",
+      "$24.0\\text{ W}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $R = 12.0\\ \\Omega$, $I = 5.0\\text{ A}$, $\\Delta I = 0.10\\text{ A}$\nFormula: $\\dfrac{dP}{dI} = 2IR$; $\\Delta P \\approx 2IR\\,\\Delta I$\nSubstitution: $\\Delta P \\approx 2(5.0)(12.0)(0.10)$\nAnswer: $12.0\\text{ W}$\n$6.00\\text{ W}$ omits the factor of $2$ from differentiating $I^2$; $0.120\\text{ W}$ computes $(\\Delta I)^2 R$ instead of $2IR\\,\\Delta I$; $24.0\\text{ W}$ doubles the differential erroneously.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: differentials and linear approximation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-070",
+    "question": "Evaluate $\\lim_{x \\to 0^+} (1 + 3x)^{2/x}$.",
+    "options": [
+      "$20.1$",
+      "$403.4$",
+      "$7.39$",
+      "$4.48$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = \\lim_{x \\to 0^+} (1 + 3x)^{2/x}$ (indeterminate form $1^\\infty$)\nFormula: $\\ln L = \\lim_{x \\to 0^+} \\dfrac{2\\ln(1 + 3x)}{x}$; apply L'Hôpital's rule\nSubstitution: $\\ln L = \\lim_{x \\to 0^+} \\dfrac{2 \\cdot \\frac{3}{1 + 3x}}{1} = 6 \\implies L = e^6$\nAnswer: $403.4$\n$20.1$ is $e^3$ (omits the exponent factor $2$); $7.39$ is $e^2$ (omits the inner factor $3$); $4.48$ is $e^{3/2}$ (divides $3$ by $2$ instead of multiplying).",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: indeterminate forms and L'Hôpital's rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-071",
+    "question": "A function $f(x)$ is continuous on the closed interval $[a, b]$ and differentiable on the open interval $(a, b)$. According to the Mean Value Theorem, there exists at least one point $c \\in (a, b)$ such that $f'(c)$ equals which quantity?",
+    "options": [
+      "Zero, provided $f(a)$ and $f(b)$ have opposite signs",
+      "The average value $\\dfrac{f(a) + f(b)}{2}$ on $[a, b]$",
+      "The average rate of change $\\dfrac{f(b) - f(a)}{b - a}$",
+      "The second derivative $f''(c)$ evaluated at the midpoint"
+    ],
+    "answer": 2,
+    "explanation": "The Mean Value Theorem guarantees at least one $c \\in (a, b)$ where the instantaneous rate of change $f'(c)$ equals the average rate of change $\\frac{f(b) - f(a)}{b - a}$ over the interval.\nRolle's theorem guarantees $f'(c) = 0$ only when $f(a) = f(b)$, not when they have opposite signs; $(f(a) + f(b))/2$ is the midpoint of the endpoint values, not the slope; $f''(c)$ need not even exist.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: Mean Value Theorem",
+    "category": "theory",
+    "math": true
   }
 ]
