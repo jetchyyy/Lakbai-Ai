@@ -19,8 +19,11 @@ export function drawLogic(s: Sheet, f: LogicFigure) {
     out.set(name, p);
     s.label(p.x - 8, p.y, name, { size: SMALL, bold: true, anchor: 'end', push: pt(-1, 0) });
   });
-  const taps = new Map<string, number>();
-  let lane = 0;
+  // how far each signal runs along its own line, and where it turns off to a gate
+  const runs = new Map<string, { reach: number; turn: boolean }[]>();
+  const run = (name: string, reach: number, turn: boolean) => runs.set(name, [...(runs.get(name) ?? []), { reach, turn }]);
+  // wires turning in front of the same column each get their own vertical lane
+  const lanes = new Map<number, number>();
   for (const g of f.gates) {
     const x = left + 10 + g.column * pitch + (pitch - gw) * 0.62;
     const y = g.row * rowH;
@@ -35,22 +38,33 @@ export function drawLogic(s: Sheet, f: LogicFigure) {
       const ty = n === 1 ? y : y - gh / 2 + 6 + ((gh - 12) * i) / (n - 1);
       const curved = g.kind === 'or' || g.kind === 'nor' || g.kind === 'xor' || g.kind === 'xnor';
       const tx = x + (curved ? 5 : 0);
-      if (Math.abs(from.y - ty) < 0.5) s.line(from, pt(tx, ty), { w: 1.5 });
-      else {
-        const bend = Math.max(from.x + 6, x - 8 - (lane++ % 4) * 6);
+      if (Math.abs(from.y - ty) < 0.5) {
+        s.line(from, pt(tx, ty), { w: 1.5 });
+        run(name, tx, false);
+      } else {
+        const lane = lanes.get(g.column) ?? 0;
+        lanes.set(g.column, lane + 1);
+        const bend = Math.max(from.x + 6, x - 8 - (lane % 5) * 6);
         s.line(from, pt(bend, from.y), { w: 1.5 });
         s.line(pt(bend, from.y), pt(bend, ty), { w: 1.5 });
         s.line(pt(bend, ty), pt(tx, ty), { w: 1.5 });
-        if ((taps.get(name) ?? 0) > 0) s.circle(pt(bend, from.y), 2.6, { fill: 'currentColor' });
+        run(name, bend, true);
       }
-      taps.set(name, (taps.get(name) ?? 0) + 1);
     });
   }
-  // a signal used more than once is one node: mark where it branches
   for (const o of f.outputs) {
     const p = out.get(o.from)!;
     s.line(p, pt(right + 8, p.y), { w: 1.5 });
+    run(o.from, right + 8, false);
     s.label(right + 14, p.y, o.label, { size: SMALL, bold: true, anchor: 'start', push: pt(0, -1) });
+  }
+  // a signal used more than once is one node: mark every point where a branch leaves its line
+  for (const [name, list] of runs) {
+    const end = Math.max(...list.map((r) => r.reach));
+    const atEnd = list.filter((r) => r.reach > end - 0.5).length;
+    for (const r of list) {
+      if (r.turn && (r.reach < end - 0.5 || atEnd > 1)) s.circle(pt(r.reach, out.get(name)!.y), 2.6, { fill: 'currentColor' });
+    }
   }
 }
 

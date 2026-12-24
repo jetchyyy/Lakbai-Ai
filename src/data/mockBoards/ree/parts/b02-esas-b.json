@@ -50,8 +50,8 @@
     "figure": {
       "type": "logic",
       "inputs": [
-        "A",
         "B",
+        "A",
         "C"
       ],
       "gates": [
@@ -59,9 +59,18 @@
           "id": "P",
           "kind": "and",
           "column": 1,
-          "row": 0,
+          "row": 0.2,
           "in": [
-            "A",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "id": "NB",
+          "kind": "not",
+          "column": 0,
+          "row": 0.7,
+          "in": [
             "B"
           ]
         },
@@ -69,29 +78,20 @@
           "id": "X",
           "kind": "xor",
           "column": 0,
-          "row": 1.6,
+          "row": 2.25,
           "in": [
             "A",
             "C"
           ]
         },
         {
-          "id": "NB",
-          "kind": "not",
-          "column": 0,
-          "row": 3,
-          "in": [
-            "B"
-          ]
-        },
-        {
           "id": "R",
           "kind": "and",
           "column": 1,
-          "row": 2.2,
+          "row": 1.9,
           "in": [
-            "X",
-            "NB"
+            "NB",
+            "X"
           ]
         },
         {
