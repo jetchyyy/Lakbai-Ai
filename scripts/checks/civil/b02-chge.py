@@ -27,8 +27,9 @@ def chge_b02_007():
     return (pa-pv)/g-hl-n
 
 def chge_b02_008():
-    D_,v,u,th,r=0.06,30,12,radians(150),1000
-    return r*pi*D_**2/4*(v-u)**2*(1-cos(th))*u/1000
+    D_,u,vr,r=0.15,9,22,1000
+    Q=pi*D_**2/4*vr
+    return r*Q*(vr-u)*u/1000
 
 def chge_b02_009():
     D,th,h,g=1.5,radians(50),4.0,9.81
@@ -75,9 +76,9 @@ def chge_b02_021():
     return b*sqrt(2*g*(y1-y2)/(1/y2**2-1/y1**2))
 
 def chge_b02_022():
-    g,w,Gs,gw=19.0,0.15,2.70,9.81
-    gd=g/(1+w)
-    return (1-gd/(Gs*gw)-w*gd/gw)*100
+    g1,g2,Gs,gw,V=13.0,16.5,2.70,9.81,1000
+    e=lambda g:(Gs*gw-g)/(g-gw)
+    return V*(1+e(g2))/(1+e(g1))
 
 def chge_b02_023():
     P,q_,md,ph,fire=40000,150,1.8,2.7,70
@@ -96,8 +97,12 @@ def chge_b02_025():
     return d/2+(L*b**3/12)/(L*b*d)-(W1*z1+W2*z2)/W
 
 def chge_b02_026():
-    s0,p,tot=80,60,110
-    return log10((s0+p)/s0)/log10((s0+tot)/s0)*100
+    Sf,cv,t=300,1.2,1
+    def U(Hd):
+        T=cv*t/Hd**2
+        u=sqrt(4*T/pi)
+        return u if u<=0.6 else 1-10**((1.781-T)/0.933)/100
+    return Sf*(3*U(1.5)+5*U(2.5))/8
 
 def chge_b02_027():
     D_,h,gs,gw,gf,FS=4.0,2.4,19.5,9.81,17,2.5
@@ -147,17 +152,17 @@ def chge_b02_036():
     return g*(pi*r2*r2*(d-z)-up)*1000
 
 def chge_b02_037():
-    g,w,Gs,gw,S2=18.2,0.12,2.68,9.81,0.8
-    e=Gs*gw/(g/(1+w))-1
-    return (S2-w*Gs/e)*e/(1+e)*1000
+    m,mc,ms,Gw,w,g=196,209,92,0.90,0.14,9.81
+    V=(mc-ms)-(mc-m)/Gw
+    return m/V*g/(1+w)
 
 def chge_b02_038():
     B,r=2.5,0.20
     return B/sqrt(r)-B
 
 def chge_b02_039():
-    H,e0,Cc,s0,S=3,0.9,0.36,100,0.1
-    return s0*10**(S*(1+e0)/(Cc*H))-s0
+    H,e0,Cs,s0,ds=4,0.85,0.06,140,70
+    return Cs*H/(1+e0)*log10(s0/(s0-ds))*1000
 
 def chge_b02_040():
     s,t=150,90
@@ -189,9 +194,10 @@ def chge_b02_047():
     return H*(e1-e2)/(1+e1)*1000
 
 def chge_b02_048():
-    H,g,ph,b=5,18,radians(32),radians(15)
-    r=sqrt(cos(b)**2-cos(ph)**2)
-    return 0.5*g*H*H*cos(b)*(cos(b)-r)/(cos(b)+r)*cos(b)
+    H,g,ph,q_=5,18,radians(30),20
+    Ka=(1-sin(ph))/(1+sin(ph))
+    Pq,Ps=Ka*q_*H,0.5*Ka*g*H*H
+    return (Pq*H/2+Ps*H/3)/(Pq+Ps)
 
 def chge_b02_049():
     t60,hl,hf=12,0.0125,6.0

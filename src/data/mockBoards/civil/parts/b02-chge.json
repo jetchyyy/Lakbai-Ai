@@ -217,18 +217,18 @@
  },
  {
   "id": "chge-b02-008",
-  "question": "A $60\\text{ mm}$ water jet at $30\\text{ m/s}$ strikes a single curved vane that is moving away in the jet's direction at $12\\text{ m/s}$. The vane turns the relative velocity through $150^\\circ$. Neglecting friction and using $\\rho = 1000\\text{ kg/m}^3$, what power does the jet deliver to the vane?",
+  "question": "A jet boat moves at a steady $9\\text{ m/s}$ through still water. It draws water in at the bow and discharges it straight astern through a $150\\text{ mm}$ nozzle at $22\\text{ m/s}$ relative to the boat. Using $\\rho = 1000\\text{ kg/m}^3$, what useful propulsive power does the jet system deliver to the boat?",
   "options": [
-   "$34.2\\text{ kW}$",
-   "$11.0\\text{ kW}$",
-   "$20.5\\text{ kW}$",
-   "$51.3\\text{ kW}$"
+   "$77.0\\text{ kW}$",
+   "$26.9\\text{ kW}$",
+   "$45.5\\text{ kW}$",
+   "$94.1\\text{ kW}$"
   ],
   "answer": 2,
-  "explanation": "Given: $D = 0.060\\text{ m}$; $v = 30$, $u = 12\\text{ m/s}$; $\\theta = 150^\\circ$\nFormula: $F_x = \\rho A (v-u)^2 (1 - \\cos\\theta)$; $P = F_x u$\nSubstitution: $F_x = 1000(0.002827)(18^2)(1.866) = 1710\\text{ N}$\nAnswer: $P = 1710(12) = 20.5\\text{ kW}$\n$34.2\\text{ kW}$ uses the nozzle flow $Av$, which applies to a series of vanes. $51.3\\text{ kW}$ multiplies the force by the jet speed. $11.0\\text{ kW}$ drops the factor $(1 - \\cos\\theta)$.",
+  "explanation": "Given: $D = 0.150\\text{ m}$; boat speed $u = 9\\text{ m/s}$; jet speed relative to the boat $V_r = 22\\text{ m/s}$\nFormula: $Q = A V_r$; thrust $T = \\rho Q (V_r - u)$; $P = T u$\nSubstitution: $Q = 0.01767(22) = 0.3888\\text{ m}^3\\text{/s}$; $T = 1000(0.3888)(13) = 5054\\text{ N}$\nAnswer: $P = 5054(9) = 45.5\\text{ kW}$\n$26.9\\text{ kW}$ computes the flow with $V_r - u$ instead of $V_r$. $77.0\\text{ kW}$ takes the whole $22\\text{ m/s}$ as the velocity change. $94.1\\text{ kW}$ is $\\frac{1}{2}\\rho Q V_r^2$, the kinetic power of the jet seen from the boat.",
   "difficulty": "medium",
   "topic": "Hydrodynamics",
-  "reference": "Momentum: single moving vane",
+  "reference": "Momentum: jet propulsion",
   "category": "problem",
   "math": true
  },
@@ -519,18 +519,18 @@
  },
  {
   "id": "chge-b02-022",
-  "question": "A compacted soil has a unit weight of $19.0\\text{ kN/m}^3$, a water content of $15\\%$ and $G_s = 2.70$. Using $\\gamma_w = 9.81\\text{ kN/m}^3$, what percentage of its total volume is air?",
+  "question": "A dredged clay is pumped into a disposal pond as a saturated slurry with a unit weight of $13.0\\text{ kN/m}^3$. It settles and consolidates, staying saturated, until its unit weight is $16.5\\text{ kN/m}^3$. With $G_s = 2.70$ and $\\gamma_w = 9.81\\text{ kN/m}^3$, what volume of deposit results from $1000\\text{ m}^3$ of slurry, if no solids are lost?",
   "options": [
-   "$37.6\\%$",
-   "$32.9\\%$",
-   "$12.4\\%$",
-   "$25.3\\%$"
+   "$741\\text{ m}^3$",
+   "$788\\text{ m}^3$",
+   "$477\\text{ m}^3$",
+   "$353\\text{ m}^3$"
   ],
   "answer": 2,
-  "explanation": "Given: $\\gamma = 19.0\\text{ kN/m}^3$; $w = 0.15$; $G_s = 2.70$; take $V = 1\\text{ m}^3$\nFormula: $V_s = \\gamma_d/(G_s\\gamma_w)$; $V_w = w\\gamma_d/\\gamma_w$; $V_a = 1 - V_s - V_w$\nSubstitution: $\\gamma_d = 16.52$; $V_s = 0.624$; $V_w = 0.253$\nAnswer: $V_a = 0.124$, or $12.4\\%$\n$32.9\\%$ is air as a share of the voids. $37.6\\%$ is the porosity. $25.3\\%$ is the volume of water.",
+  "explanation": "Given: $\\gamma_1 = 13.0$, $\\gamma_2 = 16.5\\text{ kN/m}^3$; $G_s = 2.70$; $V_1 = 1000\\text{ m}^3$\nFormula: $\\gamma_{sat} = \\dfrac{(G_s + e)\\gamma_w}{1+e}$, so $e = \\dfrac{G_s\\gamma_w - \\gamma_{sat}}{\\gamma_{sat} - \\gamma_w}$; same solids: $V_2 = V_1\\dfrac{1+e_2}{1+e_1}$\nSubstitution: $e_1 = 4.229$; $e_2 = 1.493$; $V_2 = 1000(2.493/5.229)$\nAnswer: $V_2 = 477\\text{ m}^3$\n$788\\text{ m}^3$ takes the ratio of the unit weights, $13.0/16.5$. $353\\text{ m}^3$ takes the ratio of the void ratios. $741\\text{ m}^3$ takes the ratio of the porosities.",
   "difficulty": "medium",
   "topic": "Soil properties and phase relations",
-  "reference": "Air content of compacted soil",
+  "reference": "Phase relationships: volume of solids",
   "category": "problem",
   "math": true
  },
@@ -616,18 +616,18 @@
  },
  {
   "id": "chge-b02-026",
-  "question": "A permanent fill will add $60\\text{ kPa}$ to the normally consolidated clay shown, where the mid-depth effective stress is $80\\text{ kPa}$. To speed settlement, a temporary load raises the total added stress to $110\\text{ kPa}$. At what average degree of consolidation under this total load can the temporary part be removed, having reached the permanent fill's full primary settlement?",
+  "question": "The $8\\text{ m}$ clay stratum shown has free drainage at top and bottom. A thin, continuous, free-draining sand seam (neglect its thickness) lies $3\\text{ m}$ below the top of the clay. A wide fill will cause $300\\text{ mm}$ of final primary settlement, with the stress increase and soil properties uniform and $c_v = 1.2\\text{ m}^2\\text{/year}$. Using $T_v = (\\pi/4)U^2$ up to $60\\%$ and $T_v = 1.781 - 0.933\\log(100 - U\\%)$ above, what is the settlement after $1$ year?",
   "options": [
-   "$73.7\\%$",
-   "$64.7\\%$",
-   "$42.9\\%$",
-   "$54.5\\%$"
+   "$92.7\\text{ mm}$",
+   "$181\\text{ mm}$",
+   "$192\\text{ mm}$",
+   "$148\\text{ mm}$"
   ],
   "answer": 1,
-  "explanation": "Given: $\\sigma'_0 = 80$; permanent $\\Delta\\sigma = 60$; total $110\\text{ kPa}$\nFormula: $U = \\dfrac{\\log[(80 + 60)/80]}{\\log[(80 + 110)/80]}$\nSubstitution: $U = 0.2430/0.3757$\nAnswer: $U = 64.7\\%$\n$54.5\\%$ takes the ratio of the added loads, $60/110$. $73.7\\%$ takes the ratio of final stresses, $140/190$. $42.9\\%$ divides the permanent load by its final stress.",
+  "explanation": "Given: sublayers of $3\\text{ m}$ and $5\\text{ m}$, each drained on both faces; $S_f = 300\\text{ mm}$; $c_v = 1.2$; $t = 1$\nFormula: $T_v = c_v t/H_{dr}^2$; $S = S_f\\,\\dfrac{3U_1 + 5U_2}{8}$\nSubstitution: $T_{v1} = 1.2/1.5^2 = 0.533$, $U_1 = 78.3\\%$; $T_{v2} = 1.2/2.5^2 = 0.192$, $U_2 = 49.4\\%$\nAnswer: $S = 300[3(0.783) + 5(0.494)]/8 = 181\\text{ mm}$\n$92.7\\text{ mm}$ ignores the seam and uses $H_{dr} = 4\\text{ m}$. $192\\text{ mm}$ averages $U_1$ and $U_2$ without weighting by thickness. $148\\text{ mm}$ applies the $5\\text{ m}$ sublayer's $U$ to the whole stratum.",
   "difficulty": "hard",
   "topic": "Compaction, consolidation and settlement",
-  "reference": "Preloading with surcharge",
+  "reference": "Consolidation with an internal drainage layer",
   "category": "problem",
   "math": true,
   "figure": {
@@ -640,8 +640,14 @@
      "props": []
     },
     {
+     "thickness": 3,
+     "name": "Clay",
+     "kind": "clay",
+     "props": []
+    },
+    {
      "thickness": 5,
-     "name": "NC clay",
+     "name": "Clay, under the thin sand seam",
      "kind": "clay",
      "props": []
     },
@@ -652,7 +658,7 @@
      "props": []
     }
    ],
-   "surcharge": "permanent 60 kPa + temporary"
+   "surcharge": "wide fill"
   }
  },
  {
@@ -883,18 +889,18 @@
  },
  {
   "id": "chge-b02-037",
-  "question": "A compacted fill has a moist unit weight of $18.2\\text{ kN/m}^3$, a water content of $12\\%$ and $G_s = 2.68$ ($\\gamma_w = 9.81\\text{ kN/m}^3$). Rain raises its degree of saturation to $80\\%$ with no change in volume. How much water does each cubic metre of fill take in?",
+  "question": "A clay lump with a water content of $14\\%$ has a mass of $196\\text{ g}$. It is coated with wax, after which it has a mass of $209\\text{ g}$ in air and an apparent mass of $92\\text{ g}$ when hung submerged in water. The wax has a specific gravity of $0.90$, and the water density is $1.00\\text{ g/cm}^3$. Using $g = 9.81\\text{ m/s}^2$, what is the dry unit weight of the clay?",
   "options": [
-   "$173\\text{ L}$",
-   "$107\\text{ L}$",
-   "$306\\text{ L}$",
-   "$280\\text{ L}$"
+   "$14.4\\text{ kN/m}^3$",
+   "$16.4\\text{ kN/m}^3$",
+   "$18.8\\text{ kN/m}^3$",
+   "$17.5\\text{ kN/m}^3$"
   ],
   "answer": 1,
-  "explanation": "Given: $\\gamma = 18.2\\text{ kN/m}^3$; $w = 0.12$; $G_s = 2.68$\nFormula: $\\gamma_d = \\gamma/(1+w)$; $e = G_s\\gamma_w/\\gamma_d - 1$; $S = wG_s/e$; $\\Delta V_w = (0.80 - S)\\,\\dfrac{e}{1+e}V$\nSubstitution: $e = 0.618$; $S = 52.0\\%$; $n = 0.382$; $\\Delta V_w = 0.280(0.382)\\text{ m}^3$\nAnswer: $107\\text{ L}$\n$173\\text{ L}$ multiplies the change in saturation by $e$ instead of $n$. $306\\text{ L}$ counts all the water present at $80\\%$. $280\\text{ L}$ takes the change in saturation as a share of the total volume.",
+  "explanation": "Given: soil $196\\text{ g}$; coated $209\\text{ g}$; submerged $92\\text{ g}$; $G_{wax} = 0.90$; $w = 0.14$\nFormula: $V = (M_{coated} - M_{sub})/\\rho_w - M_{wax}/(G_{wax}\\rho_w)$; $\\gamma_d = \\dfrac{M g/V}{1+w}$\nSubstitution: $V = 117 - 13/0.90 = 102.6\\text{ cm}^3$; $\\rho = 196/102.6 = 1.911\\text{ g/cm}^3$\nAnswer: $\\gamma_d = 1.911(9.81)/1.14 = 16.4\\text{ kN/m}^3$\n$14.4\\text{ kN/m}^3$ does not subtract the volume of the wax. $18.8\\text{ kN/m}^3$ is the moist unit weight. $17.5\\text{ kN/m}^3$ divides the coated mass, wax included, by the soil volume.",
   "difficulty": "medium",
   "topic": "Soil properties and phase relations",
-  "reference": "Phase relationships",
+  "reference": "Unit weight by the wax method",
   "category": "problem",
   "math": true
  },
@@ -933,18 +939,18 @@
  },
  {
   "id": "chge-b02-039",
-  "question": "The normally consolidated clay layer shown is $3\\text{ m}$ thick with $e_0 = 0.90$, $C_c = 0.36$ and a mid-depth effective stress of $100\\text{ kPa}$. What is the largest wide-fill stress that keeps its primary settlement within $100\\text{ mm}$?",
+  "question": "A wide excavation permanently removes $70\\text{ kPa}$ of vertical stress from the $4\\text{ m}$ overconsolidated clay layer shown. Before digging, the mid-depth effective stress is $140\\text{ kPa}$. The clay has $e_0 = 0.85$, $C_s = 0.06$ and $C_c = 0.30$. Treating it as one layer, how much long-term heave is expected at the top of the clay?",
   "options": [
-   "$23.8\\text{ kPa}$",
-   "$19.2\\text{ kPa}$",
-   "$49.9\\text{ kPa}$",
-   "$149.9\\text{ kPa}$"
+   "$22.9\\text{ mm}$",
+   "$72.2\\text{ mm}$",
+   "$39.1\\text{ mm}$",
+   "$89.9\\text{ mm}$"
   ],
   "answer": 2,
-  "explanation": "Given: $H = 3\\text{ m}$; $e_0 = 0.90$; $C_c = 0.36$; $\\sigma'_0 = 100\\text{ kPa}$; $S = 0.10\\text{ m}$\nFormula: $S = \\dfrac{C_c H}{1+e_0}\\log\\dfrac{\\sigma'_0 + \\Delta\\sigma}{\\sigma'_0}$\nSubstitution: $\\log(\\sigma'_f/100) = 0.10(1.90)/[0.36(3)] = 0.1759$; $\\sigma'_f = 149.9\\text{ kPa}$\nAnswer: $\\Delta\\sigma = 49.9\\text{ kPa}$\n$149.9\\text{ kPa}$ is the final stress, not the increase. $19.2\\text{ kPa}$ uses the natural logarithm. $23.8\\text{ kPa}$ omits $1 + e_0$.",
+  "explanation": "Given: $H = 4\\text{ m}$; $e_0 = 0.85$; $C_s = 0.06$; $\\sigma'_0 = 140$, removal $70\\text{ kPa}$\nFormula: unloading follows the swelling index: $\\delta = \\dfrac{C_s H}{1+e_0}\\log\\dfrac{\\sigma'_0}{\\sigma'_0 - \\Delta\\sigma}$\nSubstitution: $\\delta = \\dfrac{0.06(4)}{1.85}\\log(140/70)$\nAnswer: $\\delta = 39.1\\text{ mm}$\n$22.9\\text{ mm}$ uses $\\log[(140 + 70)/140]$, as for loading. $72.2\\text{ mm}$ omits $1 + e_0$. $89.9\\text{ mm}$ uses the natural logarithm.",
   "difficulty": "medium",
   "topic": "Compaction, consolidation and settlement",
-  "reference": "Primary consolidation of normally consolidated clay",
+  "reference": "Swelling on unloading",
   "category": "problem",
   "math": true,
   "figure": {
@@ -952,27 +958,27 @@
    "layers": [
     {
      "thickness": 3,
-     "name": "Sand",
+     "name": "Fill",
      "kind": "sand",
      "props": []
     },
     {
-     "thickness": 3,
-     "name": "NC clay",
+     "thickness": 4,
+     "name": "OC clay",
      "kind": "clay",
      "props": [
-      "e0 = 0.90",
-      "Cc = 0.36"
+      "e0 = 0.85",
+      "Cs = 0.06",
+      "Cc = 0.30"
      ]
     },
     {
      "thickness": 2,
-     "name": "Gravel",
-     "kind": "gravel",
+     "name": "Sand",
+     "kind": "sand",
      "props": []
     }
-   ],
-   "surcharge": "wide fill"
+   ]
   }
  },
  {
@@ -1159,20 +1165,35 @@
  },
  {
   "id": "chge-b02-048",
-  "question": "A smooth vertical wall $5\\text{ m}$ high retains dry sand ($\\gamma = 18\\text{ kN/m}^3$, $\\phi = 32^\\circ$) whose surface rises at $15^\\circ$ from the top of the wall. Using Rankine theory, with the thrust parallel to the backfill surface, what is the horizontal component of the active thrust per metre of wall?",
+  "question": "A smooth vertical wall $5\\text{ m}$ high retains level dry sand ($\\gamma = 18\\text{ kN/m}^3$, $\\phi = 30^\\circ$) that carries a uniform surcharge of $20\\text{ kPa}$. Using Rankine active pressure, how high above the base of the wall does the resultant thrust act?",
   "options": [
-   "$19.8\\text{ kN}$",
-   "$76.6\\text{ kN}$",
-   "$74.0\\text{ kN}$",
-   "$69.1\\text{ kN}$"
+   "$1.67\\text{ m}$",
+   "$2.08\\text{ m}$",
+   "$1.92\\text{ m}$",
+   "$2.24\\text{ m}$"
   ],
   "answer": 2,
-  "explanation": "Given: $H = 5$; $\\gamma = 18$; $\\phi = 32^\\circ$; $\\beta = 15^\\circ$\nFormula: $K_a = \\cos\\beta\\,\\dfrac{\\cos\\beta - \\sqrt{\\cos^2\\beta - \\cos^2\\phi}}{\\cos\\beta + \\sqrt{\\cos^2\\beta - \\cos^2\\phi}}$; $P_h = \\frac{1}{2}K_a\\gamma H^2\\cos\\beta$\nSubstitution: $K_a = 0.3405$; $P_a = 76.6\\text{ kN}$\nAnswer: $P_h = 76.6\\cos 15^\\circ = 74.0\\text{ kN}$\n$76.6\\text{ kN}$ is the full inclined thrust. $69.1\\text{ kN}$ uses the level-backfill coefficient. $19.8\\text{ kN}$ is the vertical component.",
+  "explanation": "Given: $H = 5\\text{ m}$; $\\gamma = 18$; $\\phi = 30^\\circ$; $q = 20\\text{ kPa}$\nFormula: $K_a = 1/3$; $P_q = K_a q H$ at $H/2$; $P_s = \\frac{1}{2}K_a\\gamma H^2$ at $H/3$; $\\bar y = \\dfrac{\\Sigma P y}{\\Sigma P}$\nSubstitution: $P_q = 33.33$, $P_s = 75.0\\text{ kN}$; $\\bar y = [33.33(2.5) + 75(1.667)]/108.33$\nAnswer: $\\bar y = 1.92\\text{ m}$\n$1.67\\text{ m}$ ignores the surcharge. $2.08\\text{ m}$ averages the two arms without weighting by force. $2.24\\text{ m}$ swaps the two arms.",
   "difficulty": "medium",
   "topic": "Stresses in soil and lateral earth pressure",
-  "reference": "Rankine active pressure with sloping backfill",
+  "reference": "Rankine active pressure with surcharge",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "soil",
+   "layers": [
+    {
+     "thickness": 5,
+     "name": "Dry sand",
+     "kind": "sand",
+     "props": [
+      "γ = 18 kN/m³",
+      "φ = 30°"
+     ]
+    }
+   ],
+   "surcharge": "20 kPa"
+  }
  },
  {
   "id": "chge-b02-049",
