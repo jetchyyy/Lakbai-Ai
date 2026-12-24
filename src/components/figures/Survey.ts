@@ -32,7 +32,7 @@ function traverse(s: Sheet, l: Extract<Layout, { kind: 'traverse' }>) {
 function horizontal(s: Sheet, l: Extract<Layout, { kind: 'horizontal-curve' }>) {
   const t = l.labels ?? {};
   // Not to scale: very flat or very sharp angles are drawn at a readable one.
-  const half = (clamp(l.angle, 45, 110) * Math.PI) / 360;
+  const half = (clamp(l.angle, 80, 110) * Math.PI) / 360;
   const O = pt(0, 0);
   const PC = pt(-Math.sin(half), Math.cos(half));
   const PT = pt(Math.sin(half), Math.cos(half));
