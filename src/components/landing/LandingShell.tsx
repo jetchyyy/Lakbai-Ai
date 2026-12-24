@@ -79,7 +79,7 @@ export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null
               {/* In-page sections */}
               {nav.map(({ href, label }) => {
                 const cls =
-                  "relative hidden lg:inline whitespace-nowrap px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-0.5 after:bg-blue-500 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200";
+                  "relative hidden xl:inline whitespace-nowrap px-2 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 after:absolute after:left-2 after:right-2 after:bottom-1 after:h-0.5 after:bg-blue-500 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200";
                 return href.startsWith('#') ? (
                   <a key={href} href={href} className={cls}>{label}</a>
                 ) : (
@@ -97,7 +97,7 @@ export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null
               </button>
               <Link
                 to="/login"
-                className="inline-flex items-center h-10 px-4 rounded-xl bg-slate-900 text-slate-50 dark:bg-blue-500 dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-blue-400 active:scale-[0.97] transition"
+                className="inline-flex shrink-0 items-center whitespace-nowrap h-10 px-4 rounded-xl bg-slate-900 text-slate-50 dark:bg-blue-500 dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-blue-400 active:scale-[0.97] transition"
               >
                 Log in
               </Link>

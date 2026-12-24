@@ -11,7 +11,7 @@ import {
   type WaitlistField,
   type WaitlistFormValues,
 } from './waitlistValidation';
-import type { WaitlistLicense } from '../../../shared/waitlist';
+import { CIVIL_EXAM_MONTHS, type WaitlistLicense } from '../../../shared/waitlist';
 
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
@@ -24,7 +24,13 @@ const INITIAL_VALUES: WaitlistFormValues = {
 
 const LICENSE_COPY: Record<
   WaitlistLicense,
-  { name: string; short: string; schoolPlaceholder: string }
+  {
+    name: string;
+    short: string;
+    schoolPlaceholder: string;
+    /** Fixed sittings to pick from; a free month input otherwise. */
+    examMonths?: readonly { value: string; label: string }[];
+  }
 > = {
   nursing: {
     name: 'Nursing',
@@ -36,9 +42,15 @@ const LICENSE_COPY: Record<
     short: 'LET',
     schoolPlaceholder: 'e.g. PNU, UP Diliman',
   },
+  civil: {
+    name: 'Civil Engineering',
+    short: 'CELE',
+    schoolPlaceholder: 'e.g. Mapúa, UP Diliman',
+    examMonths: CIVIL_EXAM_MONTHS,
+  },
 };
 
-/** Waitlist sign-up form for upcoming reviewers (Nursing, LET). */
+/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil). */
 export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license = 'nursing' }) => {
   const copy = LICENSE_COPY[license];
   const baseId = useId();
@@ -53,7 +65,7 @@ export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license 
   const schoolId = `${baseId}-school`;
   const monthId = `${baseId}-exam-month`;
 
-  const updateField = (field: WaitlistField) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const updateField = (field: WaitlistField) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const next = e.target.value;
     setValues((prev) => ({ ...prev, [field]: next }));
     if (error) {
@@ -199,17 +211,36 @@ export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license 
             When do you plan to take the {copy.short}?{' '}
             <span className="font-normal text-slate-400 dark:text-slate-500">(optional)</span>
           </label>
-          <input
-            id={monthId}
-            name="examMonth"
-            type="month"
-            value={values.examMonth}
-            onChange={updateField('examMonth')}
-            disabled={sending}
-            aria-invalid={errorField === 'examMonth' || undefined}
-            placeholder="YYYY-MM"
-            className={fieldClass('examMonth', '[color-scheme:light] dark:[color-scheme:dark]')}
-          />
+          {copy.examMonths ? (
+            <select
+              id={monthId}
+              name="examMonth"
+              value={values.examMonth}
+              onChange={updateField('examMonth')}
+              disabled={sending}
+              aria-invalid={errorField === 'examMonth' || undefined}
+              className={fieldClass('examMonth', '[color-scheme:light] dark:[color-scheme:dark]')}
+            >
+              <option value="">Not sure yet</option>
+              {copy.examMonths.map((m) => (
+                <option key={m.value} value={m.value}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input
+              id={monthId}
+              name="examMonth"
+              type="month"
+              value={values.examMonth}
+              onChange={updateField('examMonth')}
+              disabled={sending}
+              aria-invalid={errorField === 'examMonth' || undefined}
+              placeholder="YYYY-MM"
+              className={fieldClass('examMonth', '[color-scheme:light] dark:[color-scheme:dark]')}
+            />
+          )}
         </div>
       </div>
 
