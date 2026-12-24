@@ -1,0 +1,967 @@
+[
+  {
+    "id": "esas-b02-001",
+    "question": "A venturi meter in a horizontal cooling-water pipe has inlet and throat diameters of $150\\text{ mm}$ and $75\\text{ mm}$. The pressure difference between them is $30\\text{ kPa}$. With water at $1\\,000\\text{ kg/m}^3$ and a discharge coefficient of $0.97$, what is the flow rate?",
+    "options": [
+      "$34.3\\text{ L/s}$",
+      "$137\\text{ L/s}$",
+      "$35.3\\text{ L/s}$",
+      "$33.2\\text{ L/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D_1 = 0.150$, $D_2 = 0.075\\text{ m}$; $\\Delta p = 30\\,000\\text{ Pa}$; $C_d = 0.97$\nFormula: $Q = C_d A_2\\sqrt{\\dfrac{2\\Delta p}{\\rho(1 - (D_2/D_1)^4)}}$\nSubstitution: $A_2 = 0.004418\\text{ m}^2$; $1 - 1/16 = 0.9375$; $\\sqrt{60/0.9375} = 8.00\\text{ m/s}$; $Q = 0.97(0.004418)(8.00)$\nAnswer: $34.3\\text{ L/s}$\n$35.3\\text{ L/s}$ leaves out the discharge coefficient. $33.2\\text{ L/s}$ neglects the velocity of approach, using $\\sqrt{2\\Delta p/\\rho}$. $137\\text{ L/s}$ uses the inlet area instead of the throat area.",
+    "difficulty": "hard",
+    "topic": "Fluid mechanics",
+    "reference": "Venturi meter",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-002",
+    "question": "A supervisor believes that technicians dislike work, avoid responsibility and will only perform if closely watched and threatened with penalties. In McGregor's terms, which set of assumptions is this?",
+    "options": [
+      "Theory Z assumptions about long-term loyalty",
+      "Maslow's esteem level of human needs",
+      "Theory X assumptions about people at work",
+      "Theory Y assumptions about people at work"
+    ],
+    "answer": 2,
+    "explanation": "McGregor's Theory X assumes people avoid work and need control and coercion. Theory Y assumes people can find work natural and seek responsibility. Theory Z is Ouchi's approach on long-term employment, and Maslow describes a hierarchy of needs rather than supervisory assumptions.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "McGregor's Theory X and Theory Y",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-003",
+    "question": "A firm borrows ₱1,000,000 and pays it in 5 equal end-of-year payments at $10\\%$. Right after the second payment, the rate on the remaining balance rises to $14\\%$, with the same final date. What is the new annual payment?",
+    "options": [
+      "₱430,731",
+      "₱282,571",
+      "₱203,480",
+      "₱263,797"
+    ],
+    "answer": 1,
+    "explanation": "Given: loan 1,000,000; $n = 5$ at 10%; rate 14% for the last 3 years\nFormula: $A_1 = P(A/P, 10\\%, 5)$; balance $= A_1(P/A, 10\\%, 3)$; $A_2 = $ balance $(A/P, 14\\%, 3)$\nSubstitution: $A_1 = 263\\,797$; balance $= 656\\,025$; $(A/P, 14\\%, 3) = 0.430731$\nAnswer: ₱282,571\n₱263,797 keeps the original payment. ₱203,480 finds the balance by subtracting the two payments from the loan without interest. ₱430,731 applies 14% over three years to the whole original loan.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Loan with a change of interest rate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-004",
+    "question": "In the circuit shown, two batteries feed a $3.0\\,\\Omega$ load in parallel. Battery 1 has an emf of $12.6\\text{ V}$ and internal resistance $0.10\\,\\Omega$; battery 2 has an emf of $12.0\\text{ V}$ and internal resistance $0.20\\,\\Omega$. What current does battery 2 supply to the circuit (negative means it is being charged)?",
+    "options": [
+      "$-0.652\\text{ A}$",
+      "$2.02\\text{ A}$",
+      "$4.06\\text{ A}$",
+      "$-2.00\\text{ A}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $E_1 = 12.6$, $r_1 = 0.10$; $E_2 = 12.0$, $r_2 = 0.20$; $R = 3.0\\,\\Omega$\nFormula: node voltage $V = \\dfrac{E_1/r_1 + E_2/r_2}{1/r_1 + 1/r_2 + 1/R}$, then $I_2 = (E_2 - V)/r_2$\nSubstitution: $V = (126 + 60)/(10 + 5 + 0.3333) = 12.130\\text{ V}$, so $I_2 = (12.0 - V)/0.20$\nAnswer: $-0.652\\text{ A}$\n$2.02\\text{ A}$ splits the load current equally between the two batteries, ignoring their unequal emfs and resistances. $4.06\\text{ A}$ is the current battery 1 alone would supply to the load. $-2.00\\text{ A}$ is the circulating current with the load disconnected, taken as flowing into battery 2.",
+    "difficulty": "hard",
+    "topic": "Chemistry and energy sources",
+    "reference": "Parallel sources",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "battery",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            2
+          ],
+          "label": "12.6 V"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            4
+          ],
+          "label": "0.10 Ω"
+        },
+        {
+          "kind": "battery",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            3,
+            2
+          ],
+          "label": "12.0 V"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            4
+          ],
+          "label": "0.20 Ω"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            6,
+            4
+          ],
+          "to": [
+            6,
+            0
+          ],
+          "label": "3.0 Ω"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            4
+          ],
+          "to": [
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            4
+          ],
+          "to": [
+            6,
+            4
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            6,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "esas-b02-005",
+    "question": "Magnesium blocks are wired to a buried steel fuel tank that supplies a standby generator, and they slowly waste away. What are the blocks doing?",
+    "options": [
+      "Insulating the tank from the earth so that stray current cannot reach it",
+      "Acting as sacrificial anodes, corroding in place of the steel they protect",
+      "Raising the pH of the soil so that no current can pass to the steel tank",
+      "Acting as cathodes, collecting metal that dissolves from the steel tank wall"
+    ],
+    "answer": 1,
+    "explanation": "Magnesium is far more active than iron, so in the galvanic pair it becomes the anode and oxidizes, which forces the steel to be the cathode where no metal dissolves. The blocks are consumed and replaced periodically. They are not cathodes, they do not work by changing soil pH, and they conduct current rather than insulating.",
+    "difficulty": "medium",
+    "topic": "Chemistry and energy sources",
+    "reference": "Cathodic protection",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-006",
+    "question": "For $F(A,B,C,D) = \\Sigma m(0, 1, 2, 5, 8, 9, 10, 14)$, with A the most significant bit, how many essential prime implicants does the function have?",
+    "options": [
+      "2",
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Given: minterms 0, 1, 2, 5, 8, 9, 10, 14\nFormula: prime implicants are the largest groups; an essential one covers a minterm no other prime implicant covers\nSubstitution: the groups are $\\overline{B}\\,\\overline{C}$ (0,1,8,9), $\\overline{B}\\,\\overline{D}$ (0,2,8,10), $\\overline{A}\\,\\overline{C}D$ (1,5) and $AC\\overline{D}$ (10,14). Minterm 5 makes $\\overline{A}\\,\\overline{C}D$ essential, 14 makes $AC\\overline{D}$, 9 makes $\\overline{B}\\,\\overline{C}$, and 2 makes $\\overline{B}\\,\\overline{D}$\nAnswer: 4\n3 misses one of the two pairs, leaving minterm 5 or 14 uncovered. 2 counts only the two groups of four. 5 counts minterms 8 and 10 as a further group, although they lie inside a group of four.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Karnaugh map: essential prime implicants",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-007",
+    "question": "A switchboard cabinet is mounted on a narrow plinth. Which change makes it harder to tip over under a sideways push at its top?",
+    "options": [
+      "Lowering its centre of gravity and widening the base on which it stands",
+      "Making its top panels heavier while its base stays as narrow as before",
+      "Raising its centre of gravity and keeping the same narrow base",
+      "Fitting a taller cabinet of the same mass on the same narrow base"
+    ],
+    "answer": 0,
+    "explanation": "A body tips when its weight line passes outside the base, and the resisting moment is the weight times the half-width of the base. A lower centre of gravity and a wider base both raise the tilt and the force needed. The other changes raise the centre of gravity or raise the point of push.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Stability and centre of gravity",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-008",
+    "question": "A $165\\text{ F}$ supercapacitor module supports a control system during dips. It starts at $48\\text{ V}$ and the load stops working below $36\\text{ V}$. How much energy can the load draw from it over that voltage range? Neglect losses.",
+    "options": [
+      "$83.2\\text{ kJ}$",
+      "$11.9\\text{ kJ}$",
+      "$166\\text{ kJ}$",
+      "$190\\text{ kJ}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $C = 165\\text{ F}$; $V_1 = 48$, $V_2 = 36\\text{ V}$\nFormula: $E = \\dfrac12 C(V_1^2 - V_2^2)$\nSubstitution: $E = 0.5(165)(2304 - 1296)$\nAnswer: $83.2\\text{ kJ}$\n$11.9\\text{ kJ}$ squares the voltage difference, $\\tfrac12 C(12)^2$. $190\\text{ kJ}$ is the whole stored energy at 48 V, including what stays below 36 V. $166\\text{ kJ}$ leaves out the one half.",
+    "difficulty": "medium",
+    "topic": "Chemistry and energy sources",
+    "reference": "Capacitive energy storage",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-009",
+    "question": "A plant saves ₱60,000 at the end of each year in years 1 to 4 and ₱90,000 at the end of each year in years 5 to 10 from a heat recovery unit. At $10\\%$ interest, what is the present worth of the savings?",
+    "options": [
+      "₱433,577",
+      "₱457,915",
+      "₱780,000",
+      "₱582,165"
+    ],
+    "answer": 1,
+    "explanation": "Given: ₱60,000 for years 1-4; ₱90,000 for years 5-10; $i = 10\\%$\nFormula: $P = A_1(P/A,4) + A_2(P/A,6)(P/F,4)$\nSubstitution: $(P/A,4) = 3.1699$, $(P/A,6) = 4.3553$, $(P/F,4) = 0.6830$; $P = 190\\,192 + 267\\,723$\nAnswer: ₱457,915\n₱582,165 forgets to discount the second annuity back four years. ₱433,577 discounts the second annuity five years instead of four. ₱780,000 adds the ten receipts without discounting.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Deferred and unequal annuities",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-010",
+    "question": "A memory system for a data recorder is $256\\text{K} \\times 8$, built from $32\\text{K} \\times 8$ chips. How many address lines must the decoder that selects one chip take as its inputs?",
+    "options": [
+      "15",
+      "3",
+      "8",
+      "18"
+    ],
+    "answer": 1,
+    "explanation": "Given: total $256\\text3$; chip $32\\text3$\nFormula: number of chips $= 256/32 = 8$, selected by $\\log_2 8$ lines\nSubstitution: $\\log_2 8 = 3$\nAnswer: 3\n8 is the number of chips, which is the decoder's outputs, not its inputs. 15 is the number of address lines inside each chip, $\\log_2 32\\text3$. 18 is the total number of address lines for the whole 256K space.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Memory expansion and address decoding",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-011",
+    "question": "A firm's asset is depreciated faster in the early years for tax purposes than by straight line. Ignoring changes in the tax rate, what is the main effect on the firm?",
+    "options": [
+      "Book value at the end of life rises, so the salvage sale earns more money",
+      "Total depreciation over the life rises, so total taxes paid fall permanently",
+      "Tax is deferred to later years, which raises the present worth of the cash flows",
+      "Cash is spent sooner on the asset, so the present worth of the project falls"
+    ],
+    "answer": 2,
+    "explanation": "Both methods write off the same total amount; faster depreciation only moves the deductions earlier, so tax payments come later and are worth less today. The purchase cash flow does not change, total deductions are not increased, and the sale price of the asset is set by the market.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Depreciation and taxes",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-012",
+    "question": "A $0.50\\text{ kg}$ block of ice at $-10^\\circ\\text{C}$ is placed in $2.0\\text{ kg}$ of water at $40^\\circ\\text{C}$ in an insulated tank. Take specific heats $2.10$ (ice) and $4.19$ (water) $\\text{kJ/(kg}\\cdot\\text{K)}$ and latent heat of fusion $334\\text{ kJ/kg}$. What is the final temperature?",
+    "options": [
+      "$16.1^\\circ\\text{C}$",
+      "$15.1^\\circ\\text{C}$",
+      "$31.0^\\circ\\text{C}$",
+      "$30.0^\\circ\\text{C}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: ice 0.50 kg at $-10$; water 2.0 kg at $40$\nFormula: heat lost by water equals heat to warm ice, melt it and warm the melt water\nSubstitution: $2.0(4.19)(40 - T) = 0.50(2.10)(10) + 0.50(334) + 0.50(4.19)T$\nAnswer: $15.1^\\circ\\text{C}$\n$16.1^\\circ\\text{C}$ leaves out warming the ice from $-10^\\circ\\text{C}$ to zero. $31.0^\\circ\\text{C}$ leaves out the latent heat of melting. $30.0^\\circ\\text{C}$ simply averages the temperatures weighted by mass, with no phase change.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Calorimetry with phase change",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-013",
+    "question": "A crossarm $1.2\\text{ m}$ long is fixed rigidly at the pole and free at the other end. It carries its own uniform load of $0.40\\text{ kN/m}$ along the whole length and a $1.5\\text{ kN}$ insulator load at the free end, as shown. Its rectangular section is $75\\text{ mm}$ wide and $100\\text{ mm}$ deep. What is the largest bending stress?",
+    "options": [
+      "$2.78\\text{ MPa}$",
+      "$16.7\\text{ MPa}$",
+      "$22.3\\text{ MPa}$",
+      "$14.4\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 1.2\\text{ m}$; $w = 0.40\\text{ kN/m}$; $P = 1.5\\text{ kN}$ at the free end; $b = 75$, $h = 100\\text{ mm}$\nFormula: $M = PL + wL^2/2$ at the fixed end; $\\sigma = 6M/(bh^2)$\nSubstitution: $M = 1.8 + 0.288 = 2.088\\text{ kN}\\cdot\\text{m}$; $\\sigma = 6(2.088\\times10^6)/(75\\times100^2)$\nAnswer: $16.7\\text{ MPa}$\n$14.4\\text{ MPa}$ leaves out the crossarm's own load. $22.3\\text{ MPa}$ swaps width and depth, bending it the weak way. $2.78\\text{ MPa}$ uses $M/(bh^2)$ and drops the factor 6.",
+    "difficulty": "hard",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Bending stress in a cantilever",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 1.2,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 1.2,
+          "w1": 0.4,
+          "label": "0.40 kN/m"
+        },
+        {
+          "kind": "point",
+          "at": 1.2,
+          "value": 1.5,
+          "label": "1.5 kN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "esas-b02-014",
+    "question": "A converging lens of focal length $120\\text{ mm}$ projects a sharp image of a $15\\text{ mm}$ tall lamp filament onto a screen. The image is $45\\text{ mm}$ tall. How far is the screen from the lens?",
+    "options": [
+      "$160\\text{ mm}$",
+      "$240\\text{ mm}$",
+      "$360\\text{ mm}$",
+      "$480\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $f = 120\\text{ mm}$; magnification $m = 45/15 = 3$\nFormula: real image: $m = d_i/d_o$ and $\\dfrac1f = \\dfrac1{d_o} + \\dfrac1{d_i}$, so $d_i = f(1+m)$\nSubstitution: $d_i = 120(4)$\nAnswer: $480\\text{ mm}$\n$160\\text{ mm}$ is the object distance, $f(1 + 1/m)$. $360\\text{ mm}$ multiplies the focal length by the magnification alone. $240\\text{ mm}$ takes twice the focal length, which holds only for unit magnification.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Thin lens",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-015",
+    "question": "An 8-bit processor computes $2\\text{F}_{16} - 6\\text{A}_{16}$ by adding the two's complement of the second number to the first. What 8-bit result, in decimal as an unsigned byte value, is left in the register?",
+    "options": [
+      "233",
+      "153",
+      "59",
+      "197"
+    ],
+    "answer": 3,
+    "explanation": "Given: $2\\text{F}_{16} = 47$, $6\\text{A}_{16} = 106$\nFormula: result $= (47 - 106) \\bmod 256$\nSubstitution: two's complement of 6A is 96 (hex); $2\\text{F} + 96 = \\text{C}5_{16}$\nAnswer: 197\n59 is the magnitude of the true difference, with the sign ignored. 153 adds 6A to 2F instead of subtracting it. 233 reads the hex number 6A as 70, using ten as the place value of the 6.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Two's complement subtraction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-016",
+    "question": "A tool bag is tossed horizontally at $4.0\\text{ m/s}$ from a platform $11\\text{ m}$ above level ground. With $g = 9.81\\text{ m/s}^2$ and air resistance neglected, at what speed does it hit the ground?",
+    "options": [
+      "$15.2\\text{ m/s}$",
+      "$11.1\\text{ m/s}$",
+      "$14.7\\text{ m/s}$",
+      "$18.7\\text{ m/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $v_x = 4.0\\text{ m/s}$; $h = 11\\text{ m}$\nFormula: $v_y = \\sqrt{2gh}$, $v = \\sqrt{v_x^2 + v_y^2}$\nSubstitution: $v_y = \\sqrt{215.8} = 14.69$; $v = \\sqrt{16 + 215.8}$\nAnswer: $15.2\\text{ m/s}$\n$14.7\\text{ m/s}$ gives only the vertical component. $18.7\\text{ m/s}$ adds the components arithmetically. $11.1\\text{ m/s}$ takes $\\sqrt{gh + 16}$, losing the factor 2 in the fall.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Projectile motion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-017",
+    "question": "A $900\\text{ kg}$ cable trailer is pulled up a $6.0^\\circ$ ramp and accelerated uniformly from rest to $3.0\\text{ m/s}$ in $5.0\\text{ s}$. Rolling resistance is $250\\text{ N}$ and $g = 9.81\\text{ m/s}^2$. What pulling force parallel to the ramp is needed?",
+    "options": [
+      "$9.57\\text{ kN}$",
+      "$1.46\\text{ kN}$",
+      "$1.17\\text{ kN}$",
+      "$1.71\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 900$; $\\theta = 6^\\circ$; $a = 3.0/5.0 = 0.60\\text{ m/s}^2$; $R = 250\\text{ N}$\nFormula: $F = mg\\sin\\theta + R + ma$\nSubstitution: $F = 900(9.81)(0.10453) + 250 + 900(0.60)$\nAnswer: $1.71\\text{ kN}$\n$1.17\\text{ kN}$ leaves out the force needed to accelerate. $1.46\\text{ kN}$ leaves out the rolling resistance. $9.57\\text{ kN}$ uses $\\cos 6^\\circ$ for the component of weight along the ramp.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Newton's second law on an incline",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-018",
+    "question": "An installer pulls wire through a metal conduit run of EMT between two pull points and finds it has five separate quarter bends. Under the Philippine Electrical Code, what is the problem and the fix?",
+    "options": [
+      "Bends total 450 degrees, over the 360 limit, so add a pull point in the run",
+      "Bends total 450 degrees, over the 270 limit, so use larger conduit instead",
+      "Bends total 270 degrees, over the 180 limit, so remove three of the bends",
+      "Bends total 360 degrees, which is allowed, so no change is needed at all"
+    ],
+    "answer": 0,
+    "explanation": "Five quarter bends total $5 \\times 90 = 450$ degrees. The code limits the total between pull points to 360 degrees (four quarter bends), so another box or fitting is needed. Larger conduit does not remove the limit, and the totals of 360 or 270 degrees miscount the bends.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-097 (PEC Part 1)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b02-019",
+    "question": "A student says that a heat engine could convert all of the heat from a hot source into work if every friction and leak were removed. Which principle shows this is impossible?",
+    "options": [
+      "The second law: a cycle must reject some heat to a colder reservoir",
+      "The first law: a cycle cannot produce any work from the heat it takes",
+      "The zeroth law: two bodies at equal temperature cannot exchange heat",
+      "The gas law: a working fluid cannot expand unless heat is rejected"
+    ],
+    "answer": 0,
+    "explanation": "The second law (Kelvin-Planck statement) says no cyclic device can turn heat from a single reservoir wholly into work, even without friction. The first law permits full conversion by energy balance, the zeroth law defines temperature equality, and the gas law does not limit cycle efficiency.",
+    "difficulty": "medium",
+    "topic": "Basic thermodynamics",
+    "reference": "Second law of thermodynamics",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-020",
+    "question": "A project manager is told to finish two weeks earlier with no change to the budget and no extra staff. Under the triple constraint, what is the likely consequence unless something else is changed?",
+    "options": [
+      "Scope or quality must be reduced, since time, cost and scope are linked",
+      "Nothing changes, since a fixed budget guarantees that the work stays the same",
+      "Quality will rise, since a shorter schedule leaves less time for errors",
+      "The budget will shrink automatically because the project is shorter"
+    ],
+    "answer": 0,
+    "explanation": "Time, cost and scope (with quality) constrain one another. With cost and resources fixed, shortening time usually means cutting scope or accepting lower quality. A fixed budget does not guarantee the same output, and haste generally raises errors rather than lowering them.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project constraints",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-021",
+    "question": "A siphon draws water from an open sump through a pipe of uniform bore. Its crest is $1.5\\text{ m}$ above the water surface and its open outlet is $3.0\\text{ m}$ below that surface. Friction is neglected. With water at $1\\,000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$, what is the gauge pressure at the crest?",
+    "options": [
+      "$-14.7\\text{ kPa}$",
+      "$-58.9\\text{ kPa}$",
+      "$-29.4\\text{ kPa}$",
+      "$-44.1\\text{ kPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: crest $+1.5\\text{ m}$, outlet $-3.0\\text{ m}$ relative to the surface\nFormula: $v^2 = 2g(3.0)$; between surface and crest $p = -\\rho g z - \\tfrac12\\rho v^2$\nSubstitution: $\\tfrac12\\rho v^2 = 29.4\\text{ kPa}$; $p = -14.7 - 29.4$\nAnswer: $-44.1\\text{ kPa}$\n$-14.7\\text{ kPa}$ ignores the velocity head at the crest. $-29.4\\text{ kPa}$ ignores the elevation of the crest. $-58.9\\text{ kPa}$ uses $v^2 = 2g(4.5)$, the drop from the crest to the outlet, as the flow velocity.",
+    "difficulty": "hard",
+    "topic": "Fluid mechanics",
+    "reference": "Siphon and Bernoulli equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-022",
+    "question": "A viscous insulating oil moves slowly through a small cooling duct, and its Reynolds number is found to be about 400. How does the flow behave?",
+    "options": [
+      "It is turbulent, so the pressure drop varies about as the velocity squared",
+      "It is laminar, so the pressure drop varies about in proportion to velocity",
+      "It is transitional, so the pressure drop cannot be related to velocity",
+      "It is frictionless, so there is no pressure drop along the duct at all"
+    ],
+    "answer": 1,
+    "explanation": "A Reynolds number well below about 2000 means laminar pipe flow, where the friction factor is $64/Re$ and the head loss rises in proportion to velocity. Turbulent loss goes roughly as velocity squared, transition starts near 2000 to 4000, and a viscous fluid cannot be frictionless.",
+    "difficulty": "medium",
+    "topic": "Fluid mechanics",
+    "reference": "Laminar and turbulent flow",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b02-023",
+    "question": "A successful REE examinee asks what must still be done, besides paying the fees, before being registered as a professional. Which step does RA 7920 require?",
+    "options": [
+      "Passing an interview by the Board",
+      "Serving a year under a PEE",
+      "Submitting a technical paper",
+      "Taking the oath of the profession"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 22 of RA 7920 requires successful examinees to take an oath before being registered. A technical paper and an interview belong to the professional electrical engineer route, and there is no required year of service after the REE examination.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 22",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-024",
+    "question": "A service drop will cross a public street to reach a shop. The linemen measure a vertical clearance of $4.8\\text{ m}$ above the roadway. Under the Philippine Electrical Code, is this acceptable?",
+    "options": [
+      "Yes, the minimum over a public street is 4.5 m, so there is some margin",
+      "Yes, any clearance above the height of the tallest passing truck is enough",
+      "No, a service drop over a public street needs at least 7.5 m of clearance",
+      "No, a service drop over a public street needs at least 5.5 m of clearance"
+    ],
+    "answer": 3,
+    "explanation": "The PEC requires at least 5,500 mm of vertical clearance for service-drop conductors over public streets, roads, truck parking areas and non-residential driveways, so 4.8 m is too low. The other figures are not that minimum, and a truck's height alone is not the code's test.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-065 (PEC Part 1: 2017)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b02-025",
+    "question": "A refrigerating plant must hold a battery room at $22^\\circ\\text{C}$ while outdoor air is at $37^\\circ\\text{C}$. Heat leaks in at $6.0\\text{ kW}$. What is the least power that any refrigerator could need to remove this heat?",
+    "options": [
+      "$290\\text{ W}$",
+      "$305\\text{ W}$",
+      "$4\\,091\\text{ W}$",
+      "$2\\,432\\text{ W}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T_L = 295\\text{ K}$; $T_H = 310\\text{ K}$; $Q_L = 6.0\\text{ kW}$\nFormula: $W_{min} = Q_L\\dfrac{T_H - T_L}{T_L}$\nSubstitution: $W = 6000(15)/295.15$\nAnswer: $305\\text{ W}$\n$4\\,091\\text{ W}$ uses the celsius temperature of the room in the denominator. $2\\,432\\text{ W}$ uses celsius temperatures in $(T_H - T_L)/T_H$ with $T_H = 37$. $290\\text{ W}$ divides by the hot temperature in kelvin, which gives the heat-pump ratio instead.",
+    "difficulty": "hard",
+    "topic": "Basic thermodynamics",
+    "reference": "Reversed Carnot cycle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-026",
+    "question": "A developer of generating plants asks which government body created by RA 9136 sets and enforces the Grid Code and the Distribution Code. Which is it?",
+    "options": [
+      "The National Renewable Energy Board",
+      "The Power Sector Assets and Liabilities Management Corporation",
+      "The Energy Regulatory Commission",
+      "The Wholesale Electricity Spot Market"
+    ],
+    "answer": 2,
+    "explanation": "Sec. 38 of RA 9136 creates the Energy Regulatory Commission, and Sec. 43 gives it functions including the Grid and Distribution Codes. The National Renewable Energy Board comes from RA 9513, the spot market is a trading mechanism, and PSALM handles the government's power assets.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 9136, Secs. 38 and 43",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-027",
+    "question": "In the excess-3 code, each decimal digit is coded as the binary value of the digit plus three. What property makes this code convenient for decimal subtraction?",
+    "options": [
+      "The bits carry the weights eight, four, two and one as in binary",
+      "Every code word contains an even number of ones for error checking",
+      "Inverting the bits of a digit's code gives the code of its nine's complement",
+      "Adjacent decimal digits always differ from each other in only one bit"
+    ],
+    "answer": 2,
+    "explanation": "Excess-3 is self-complementing: inverting all four bits of the code for d gives the code for 9 - d, which simplifies subtraction by complements. Single-bit change describes Gray code, even parity is an error check, and it is not a weighted 8-4-2-1 code.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Binary codes: excess-3",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-028",
+    "question": "A manufacturer plans to have electricians open a pull-box that may have collected gas from a nearby process before cleaning cable inside it, a tight space entered through a manhole. Which precaution applies first?",
+    "options": [
+      "Test the air for explosive gas, oxygen and carbon monoxide, with a watcher in contact",
+      "Ventilate with compressed oxygen until the smell of gas is no longer noticed",
+      "Wear rubber gloves only, since the main hazard in such a space is electric shock",
+      "Send one worker in quickly with a flashlight and check the air after coming out"
+    ],
+    "answer": 0,
+    "explanation": "Under the OSH Standards the air of a confined space is checked for explosive gases, oxygen content and carbon monoxide before anyone enters, and a watcher stays in contact. Testing afterwards is too late, adding oxygen raises the fire risk, and gloves do nothing for a toxic or oxygen-deficient atmosphere.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-259 (DOLE OSHS)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-029",
+    "question": "A foreign engineer wants to practise in the Philippines on the same terms as a Filipino and asks what RA 7920 requires for this. Which answer is correct?",
+    "options": [
+      "The engineer need only show a licence from a country with higher standards",
+      "The engineer's country must give Filipino electrical engineers a like privilege",
+      "The engineer must first become a registered master electrician for one year",
+      "The engineer need only work beside a registered Filipino engineer for five full years"
+    ],
+    "answer": 1,
+    "explanation": "Sec. 38 of RA 7920 is a reciprocity rule: a foreigner may be allowed to practise only if the foreigner's own country grants Filipinos the same privilege. A foreign licence, years of work beside a Filipino or a detour through the RME grade does not replace reciprocity. Special permits under Sec. 14 are separate and temporary.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 38",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-030",
+    "question": "A firm deposits ₱200,000 today in a fund paying $8\\%$ a year. Three years later it adds ₱100,000, and from that date the fund pays $10\\%$ a year. How much is in the fund six years after the first deposit?",
+    "options": [
+      "₱457,525",
+      "₱461,307",
+      "₱468,435",
+      "₱438,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: ₱200,000 at $t = 0$; ₱100,000 at $t = 3$; 8% to year 3, 10% after\nFormula: $F = [200\\,000(1.08)^3 + 100\\,000](1.10)^3$\nSubstitution: balance at year 3 is $251\\,942 + 100\\,000 = 351\\,942$; $F = 351\\,942(1.331)$\nAnswer: ₱468,435\n₱461,307 keeps 8% on the new ₱100,000 as well as using 10% only on the first sum. ₱457,525 applies 8% for the first three years to the first sum and then simple 10% interest for the last three years on the balance. ₱438,000 uses simple interest on both deposits.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Compound interest with changing rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-031",
+    "question": "A project at its midpoint reports a budget at completion of ₱4,000,000, planned value ₱2,000,000, earned value ₱1,600,000 and actual cost ₱1,840,000. Assuming the cost performance to date continues, what is the estimate to complete the remaining work?",
+    "options": [
+      "₱2,760,000",
+      "₱2,160,000",
+      "₱4,600,000",
+      "₱2,400,000"
+    ],
+    "answer": 0,
+    "explanation": "Given: $BAC = 4\\,000\\,000$; $EV = 1\\,600\\,000$; $AC = 1\\,840\\,000$\nFormula: $CPI = EV/AC$; $ETC = (BAC - EV)/CPI$\nSubstitution: $CPI = 0.8696$; $ETC = 2\\,400\\,000/0.8696$\nAnswer: ₱2,760,000\n₱2,160,000 subtracts the actual cost from the budget. ₱4,600,000 is the estimate at completion, not the remaining cost. ₱2,400,000 assumes the remaining work will be done exactly on budget.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Earned value management: estimate to complete",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-032",
+    "question": "A heating element must run at red heat for years in open air. Which property of nickel-chromium alloy makes it suited to this duty?",
+    "options": [
+      "It forms a stable oxide skin that protects the metal from further oxidation",
+      "It has a very low resistivity, so long coils of thick wire are needed",
+      "It becomes superconducting when hot, which removes any heating losses",
+      "It melts just above red heat, which protects the circuit like a fuse"
+    ],
+    "answer": 0,
+    "explanation": "Nickel-chromium has a high resistivity and a high melting point, and a tight chromium oxide layer that stops further oxidation at red heat. A low resistivity would make a poor heater, superconductivity occurs only at very low temperatures, and a low melting point would destroy the element.",
+    "difficulty": "medium",
+    "topic": "Materials and environmental science",
+    "reference": "Resistance alloys",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-033",
+    "question": "A test van is bought for ₱1,500,000 with an expected salvage value of ₱300,000 after driving $200\\,000\\text{ km}$. Depreciation is by units of output. After $72\\,000\\text{ km}$, what is its book value?",
+    "options": [
+      "₱1,260,000",
+      "₱960,000",
+      "₱432,000",
+      "₱1,068,000"
+    ],
+    "answer": 3,
+    "explanation": "Given: $C = 1\\,500\\,000$; $S = 300\\,000$; total 200,000 km; used 72,000 km\nFormula: $BV = C - (C - S)\\dfrac{\\text{km used}}{\\text{total km}}$\nSubstitution: $BV = 1\\,500\\,000 - 1\\,200\\,000(0.36)$\nAnswer: ₱1,068,000\n₱960,000 depreciates the whole cost, ignoring salvage. ₱432,000 is the accumulated depreciation, not the book value. ₱1,260,000 adds the salvage value back to 64% of the whole first cost.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Units-of-output depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-034",
+    "question": "A loose metal cover on a transformer buzzes loudly although the force that excites it is very small. What best explains the loud vibration?",
+    "options": [
+      "The excitation frequency is close to the natural frequency of the cover",
+      "The excitation frequency is far above the natural frequency of the cover",
+      "The damping of the cover has become very large at this frequency",
+      "The mass of the cover has dropped as the transformer warms up"
+    ],
+    "answer": 0,
+    "explanation": "Forced vibration builds up greatly when the driving frequency approaches a natural frequency (resonance), especially with little damping. Far above resonance the response is small, more damping reduces the amplitude, and warming does not change the mass.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Forced vibration and resonance",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-035",
+    "question": "Under RA 11285, a designated establishment must have personnel certified to manage its energy use. Which pair of certified titles does the Act name?",
+    "options": [
+      "Certified Power Quality Officer and Certified Load Manager",
+      "Certified Energy Conservation Officer and Certified Energy Manager",
+      "Certified Net Metering Officer and Certified Grid Manager",
+      "Certified Safety Officer and Certified Demand Side Manager"
+    ],
+    "answer": 1,
+    "explanation": "Sec. 12 of RA 11285 provides for the Certified Energy Conservation Officer and the Certified Energy Manager, and Sec. 21 sets their duties. The other titles are not created by the Act, and the safety officer comes from the occupational safety law.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 11285, Secs. 12 and 21",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-036",
+    "question": "The copper winding of a motor measured $0.820\\,\\Omega$ at $22^\\circ\\text{C}$ before a run, and $1.015\\,\\Omega$ right after it. Using resistance proportional to $(234.5 + T)$ for copper, what was the average winding temperature after the run?",
+    "options": [
+      "$61.0^\\circ\\text{C}$",
+      "$77.7^\\circ\\text{C}$",
+      "$27.2^\\circ\\text{C}$",
+      "$83.0^\\circ\\text{C}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $R_1 = 0.820$ at $22^\\circ\\text{C}$; $R_2 = 1.015\\,\\Omega$\nFormula: $\\dfrac{R_2}{R_1} = \\dfrac{234.5 + T_2}{234.5 + T_1}$\nSubstitution: $T_2 = (1.015/0.820)(256.5) - 234.5$\nAnswer: $83.0^\\circ\\text{C}$\n$77.7^\\circ\\text{C}$ applies the $0^\\circ\\text{C}$ temperature coefficient, 0.00427, to the rise above 22 degrees. $61.0^\\circ\\text{C}$ reports the temperature rise instead of the temperature. $27.2^\\circ\\text{C}$ takes resistance as proportional to the celsius temperature.",
+    "difficulty": "hard",
+    "topic": "Materials and environmental science",
+    "reference": "Resistance-temperature of conductors",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-037",
+    "question": "A $4.0\\text{ kg}$ block is pushed against a horizontal spring of stiffness $1\\,800\\text{ N/m}$, compressing it $0.15\\text{ m}$, then released. It slides on a level floor with a coefficient of kinetic friction of $0.30$ from the moment of release. How far does it travel in total from the release point before stopping, with $g = 9.81\\text{ m/s}^2$?",
+    "options": [
+      "$0.516\\text{ m}$",
+      "$1.72\\text{ m}$",
+      "$3.44\\text{ m}$",
+      "$1.57\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $k = 1800$, $x = 0.15$, $m = 4.0$, $\\mu = 0.30$\nFormula: $\\tfrac12 kx^2 = \\mu mg d$, with $d$ measured from the release point\nSubstitution: $0.5(1800)(0.15)^2 = 20.25\\text{ J}$; $d = 20.25/(0.30 \\times 39.24)$\nAnswer: $1.72\\text{ m}$\n$1.57\\text{ m}$ subtracts the compression from the distance, although friction acts over the whole path. $3.44\\text{ m}$ leaves out the one half in the spring energy. $0.516\\text{ m}$ divides the spring energy by the weight alone, without the friction coefficient.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Work-energy with friction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-038",
+    "question": "A $2.0\\text{ kg}$ test weight on a light cord is swung in a vertical circle of radius $0.80\\text{ m}$. Its speed at the lowest point is $7.0\\text{ m/s}$. With $g = 9.81\\text{ m/s}^2$ and no air drag, what is the cord tension at the highest point?",
+    "options": [
+      "$24.4\\text{ N}$",
+      "$142\\text{ N}$",
+      "$63.6\\text{ N}$",
+      "$103\\text{ N}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $m = 2.0$, $r = 0.80$, $v_b = 7.0$\nFormula: $v_t^2 = v_b^2 - 4gr$; at the top $T = mv_t^2/r - mg$\nSubstitution: $v_t^2 = 49 - 31.39 = 17.61$; $T = 2(17.61)/0.80 - 19.62$\nAnswer: $24.4\\text{ N}$\n$103\\text{ N}$ keeps the bottom speed at the top. $142\\text{ N}$ is the tension at the bottom, $mv_b^2/r + mg$. $63.6\\text{ N}$ adds the weight at the top instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Vertical circular motion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-039",
+    "question": "An engineer sizes the day tank of an on-site generator that feeds the emergency system of a hotel, and proposes fuel for 45 minutes because outages in the area are short. Under the Philippine Electrical Code, is this enough?",
+    "options": [
+      "Yes, since any fuel supply longer than the usual local outage is acceptable",
+      "Yes, since fuel is not regulated once the transfer takes place in time",
+      "No, the on-site engine generator keeps fuel for at least 2 hours of running",
+      "No, the on-site engine generator keeps fuel for at least 24 hours of running"
+    ],
+    "answer": 2,
+    "explanation": "For an on-site engine generator serving an emergency system, the PEC calls for fuel for at least 2 hours of operation. Local outage history does not replace the requirement, 24 hours is not the code figure given, and a fast transfer is useless if the engine runs out of fuel.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-153 (PEC Part 1)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-040",
+    "question": "A J-K flip-flop built as a simple level-clocked circuit is held with J = K = 1 while the clock stays high for a long time. What goes wrong, and what is the usual cure?",
+    "options": [
+      "The inputs short together; place a resistor between the J and K terminals",
+      "The output freezes at its old value; remove the feedback from the outputs",
+      "The output is forced to zero permanently; add a second clock pulse in series",
+      "The output races back and forth; use an edge-triggered or master-slave design"
+    ],
+    "answer": 3,
+    "explanation": "While the clock stays high the toggling output is fed back and toggles again, many times, so the final state is unpredictable: the race-around condition. Making the flip-flop respond to an edge only, or using a master-slave pair, lets it toggle once per clock. It is not stuck at zero or frozen, and no input short occurs.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Race-around condition",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-041",
+    "question": "A maintenance worker wants to know, before starting work with a new degreasing solvent near switchgear, what hazards it carries. Which right under RA 11058 supports this request?",
+    "options": [
+      "The right to choose which safety officer is assigned to the shift",
+      "The right to refuse any duty that involves a chemical of any kind",
+      "The right to know, including being informed of hazards at the workplace",
+      "The right to strike whenever a new or unfamiliar chemical is brought into the plant"
+    ],
+    "answer": 2,
+    "explanation": "Sec. 5 of RA 11058 gives workers the right to be informed of the hazards of their work. The right to refuse (Sec. 6) applies to imminent danger, not to every chemical, and the Act gives no right to strike over a new product or to pick the safety officer.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 11058, Sec. 5",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-042",
+    "question": "A function is defined as: fib(n) returns n if n is 0 or 1, and otherwise returns fib(n-1) + fib(n-2). Counting the first call, how many calls are made in total to evaluate fib(5)?",
+    "options": [
+      "8",
+      "15",
+      "9",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Given: base cases at $n = 0$ and $n = 1$\nFormula: calls $C(n) = 1 + C(n-1) + C(n-2)$, with $C(0) = C(1) = 1$\nSubstitution: $C(2) = 3$, $C(3) = 5$, $C(4) = 9$, $C(5) = 15$\nAnswer: 15\n9 is $C(4)$, stopping one level short. 8 counts only the calls that reach a base case. 5 is the value returned, fib(5), not the number of calls.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Recursion and call count",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-043",
+    "question": "A designer needs an inverter but has only spare 2-input NOR gates. How can one gate be connected to act as a NOT gate?",
+    "options": [
+      "Drive one input with the signal and hold the other input at logic 1",
+      "Feed the gate output back to one input and drive the other input",
+      "Tie both inputs together and drive them with the signal to be inverted",
+      "Drive one input with the signal and leave the other input floating"
+    ],
+    "answer": 2,
+    "explanation": "With both inputs tied, $F = \\overline{A + A} = \\overline{A}$. Holding the second input at 1 forces the output to 0 for every A, a floating input is undefined and noise-prone, and feeding the output back creates a latch or oscillating behaviour instead of a plain inverter.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Universal gates",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b02-044",
+    "question": "A student in the fourth year of BSEE wires panels as an apprentice under the direct supervision of a registered master electrician. How does RA 7920 treat this work?",
+    "options": [
+      "Allowed only if the student has already registered as a master electrician",
+      "Allowed only with a special temporary permit issued for six months at a time",
+      "Unlawful practice, since no one may touch any wiring without a licence of their own",
+      "Exempt from registration, as an apprentice working under a licensee"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 14 of RA 7920 exempts students and apprentices working under a licensee from the registration requirement. The special permit of six months applies to foreign experts, and an apprentice does not have to hold the registration that the apprenticeship leads toward.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 14",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-045",
+    "question": "A steel tie rod of $300\\text{ mm}^2$ cross-section and $2.0\\text{ m}$ length is loaded gradually to $45\\text{ kN}$, within its elastic range. With $E = 200\\text{ GPa}$, how much strain energy does it store?",
+    "options": [
+      "$67.5\\text{ J}$",
+      "$150\\text{ J}$",
+      "$33.8\\text{ J}$",
+      "$16.9\\text{ J}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A = 300\\text{ mm}^2$; $L = 2.0\\text{ m}$; $P = 45\\text{ kN}$; $E = 200\\text{ GPa}$\nFormula: $U = \\dfrac{P^2 L}{2AE}$\nSubstitution: $U = (45\\,000)^2(2.0)/(2 \\times 300\\times10^{-6} \\times 200\\times10^9)$\nAnswer: $33.8\\text{ J}$\n$67.5\\text{ J}$ leaves out the one half, as if the full load acted over the whole stretch. $16.9\\text{ J}$ halves the energy a second time. $150\\text{ J}$ is the stress in megapascals, not the energy.",
+    "difficulty": "hard",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Strain energy under axial load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-046",
+    "question": "A testing contract pays ₱200,000 at the end of years 2, 4, 6 and 8 only. At $10\\%$ interest, what is the present worth of these payments?",
+    "options": [
+      "₱800,000",
+      "₱508,088",
+      "₱633,973",
+      "₱1,066,985"
+    ],
+    "answer": 1,
+    "explanation": "Given: ₱200,000 every second year to year 8; $i = 10\\%$\nFormula: effective two-year rate $i_2 = 1.1^2 - 1 = 0.21$; $P = A(P/A, 21\\%, 4)$\nSubstitution: $(P/A) = 2.5406$; $P = 200\\,000(2.5406)$\nAnswer: ₱508,088\n₱1,066,985 treats it as eight yearly payments. ₱633,973 uses four periods at 10%, as if the payments were yearly for four years. ₱800,000 adds the four payments without discounting.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Payments at two-year intervals",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-047",
+    "question": "A loan of ₱600,000 at $12\\%$ a year is repaid with equal end-of-year payments over 5 years plus a lump (balloon) of ₱150,000 with the fifth payment. What is each equal annual payment?",
+    "options": [
+      "₱124,834",
+      "₱136,446",
+      "₱142,834",
+      "₱166,446"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P = 600\\,000$; $i = 12\\%$; $n = 5$; balloon $150\\,000$ at year 5\nFormula: $A = [P - B(1+i)^{-n}](A/P, i, n)$\nSubstitution: $B(1.12)^{-5} = 85\\,114$; $(A/P) = 0.277410$; $A = (600\\,000 - 85\\,114)(0.277410)$\nAnswer: ₱142,834\n₱124,834 takes the balloon off at face value without discounting it. ₱166,446 ignores the balloon entirely. ₱136,446 subtracts the balloon payment spread as $150\\,000/5$ from the full annuity.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Loan with balloon payment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-048",
+    "question": "A firm must choose whether to bid. A bid costs ₱80,000 to prepare. If it wins, with probability 0.35, the job yields a profit of ₱600,000 before the bid cost; if it loses, there is no other income. What is the expected monetary value of bidding?",
+    "options": [
+      "₱520,000",
+      "₱210,000",
+      "₱130,000",
+      "₱182,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: bid cost 80,000; win probability 0.35; profit 600,000 before bid cost\nFormula: $EMV = p \\times \\text{profit} - \\text{bid cost}$\nSubstitution: $EMV = 0.35(600\\,000) - 80\\,000$\nAnswer: ₱130,000\n₱210,000 forgets the bid cost. ₱182,000 subtracts the bid cost only when winning, $0.35(520\\,000)$. ₱520,000 is the profit of a win alone, ignoring the chance of losing.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Expected monetary value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-049",
+    "question": "Saturated steam with latent heat $2\\,257\\text{ kJ/kg}$ is condensed at $100^\\circ\\text{C}$ to heat $500\\text{ kg}$ of water from $20^\\circ\\text{C}$ to $60^\\circ\\text{C}$ in an insulated tank, the condensate staying in the tank and cooling with it. With $c = 4.19\\text{ kJ/(kg}\\cdot\\text{K)}$, how much steam is needed?",
+    "options": [
+      "$37.1\\text{ kg}$",
+      "$500\\text{ kg}$",
+      "$34.6\\text{ kg}$",
+      "$40.1\\text{ kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: water 500 kg from 20 to 60; steam at 100 condenses and cools to 60\nFormula: $m_s[h_{fg} + c(100 - 60)] = m_w c (60 - 20)$\nSubstitution: $m_s = 500(4.19)(40)/(2257 + 4.19(40))$\nAnswer: $34.6\\text{ kg}$\n$37.1\\text{ kg}$ leaves out the sensible heat given up by the condensate cooling from 100 to 60. $500\\text{ kg}$ leaves out the latent heat and uses only sensible cooling over 40 degrees. $40.1\\text{ kg}$ subtracts the condensate's cooling heat from the latent heat instead of adding it.",
+    "difficulty": "hard",
+    "topic": "Basic thermodynamics",
+    "reference": "Heat balance with condensation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-050",
+    "question": "A company grants another firm the right to make and sell its patented surge arrester in exchange for a percentage of sales. What is this arrangement?",
+    "options": [
+      "An assignment that transfers full ownership of the patent outright",
+      "A joint venture that forms a new company owned by both firms",
+      "A franchise that lends the owner's whole business system",
+      "A license agreement with royalty payments to the patent owner"
+    ],
+    "answer": 3,
+    "explanation": "A license lets another party use the patented invention while ownership stays with the patent holder, commonly in return for royalties on sales. An assignment transfers ownership, a joint venture creates a shared undertaking, and a franchise covers a whole business format and brand.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Intellectual property licensing",
+    "category": "theory"
+  }
+]

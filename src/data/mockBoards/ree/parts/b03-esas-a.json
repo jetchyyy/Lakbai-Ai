@@ -1,0 +1,906 @@
+[
+  {
+    "id": "esas-b03-001",
+    "question": "A water pump costs ₱250,000 and needs maintenance of ₱20,000 at the end of year 1, rising by ₱6,000 each year, over a 5-year life with no salvage. At $10\\%$, what is the equivalent uniform annual cost?",
+    "options": [
+      "₱96,810",
+      "₱80,861",
+      "₱109,949",
+      "₱85,949"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 250\\,000$; $A_1 = 20\\,000$; $G = 6\\,000$; $n = 5$; $i = 10\\%$\nFormula: $\\text{EUAC} = P(A/P) + A_1 + G(A/G)$\nSubstitution: $(A/P) = 0.263797$; $(A/G) = 1.8101$; $65\\,949 + 20\\,000 + 10\\,861$\nAnswer: ₱96,810\n₱85,949 leaves out the gradient. ₱109,949 charges the year-5 maintenance of ₱44,000 in every year. ₱80,861 spreads the first cost by straight line, without interest, before adding the maintenance.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Uniform annual cost with gradient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-002",
+    "question": "A firm expects ₱100,000 at the end of year 1, rising $8\\%$ each year for 6 years. The interest rate is also $8\\%$ a year. What is the present worth of these receipts?",
+    "options": [
+      "₱462,288",
+      "₱600,000",
+      "₱555,556",
+      "₱733,593"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A_1 = 100\\,000$; $g = i = 8\\%$; $n = 6$\nFormula: when $g = i$, $P = \\dfrac{nA_1}{1+i}$\nSubstitution: $P = 6(100\\,000)/1.08$\nAnswer: ₱555,556\n₱600,000 forgets the division by $1 + i$. ₱462,288 treats the receipts as a level ₱100,000 annuity at 8%. ₱733,593 finds the future worth of the level annuity at 8% instead.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Geometric gradient with g equal to i",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-003",
+    "question": "Air is compressed in a cylinder following $pV^{1.3} = \\text{constant}$ from $100\\text{ kPa}$ and $0.050\\text{ m}^3$ to $600\\text{ kPa}$. How much work is done on the air in the compression?",
+    "options": [
+      "$8.96\\text{ kJ}$",
+      "$13.1\\text{ kJ}$",
+      "$8.53\\text{ kJ}$",
+      "$2.56\\text{ kJ}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $p_1 = 100$, $V_1 = 0.050$, $p_2 = 600\\text{ kPa}$; $n = 1.3$\nFormula: $V_2 = V_1(p_1/p_2)^{1/n}$; $W_{on} = (p_2V_2 - p_1V_1)/(n - 1)$\nSubstitution: $V_2 = 0.01260\\text{ m}^3$; $p_2V_2 = 7.566$, $p_1V_1 = 5.0\\text{ kJ}$\nAnswer: $8.53\\text{ kJ}$\n$2.56\\text{ kJ}$ leaves out the division by $n - 1$. $8.96\\text{ kJ}$ uses the isothermal formula $p_1V_1\\ln 6$. $13.1\\text{ kJ}$ multiplies the average of the end pressures by the volume change.",
+    "difficulty": "hard",
+    "topic": "Basic thermodynamics",
+    "reference": "Polytropic process",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-004",
+    "question": "A borrower takes ₱200,000 and repays it with end-of-year payments of ₱50,000 and a smaller final payment. At $10\\%$ interest, how many full payments of ₱50,000 are made before the final smaller one?",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 200\\,000$; $A = 50\\,000$; $i = 10\\%$\nFormula: $n = -\\dfrac{\\ln(1 - Pi/A)}{\\ln(1+i)}$\nSubstitution: $n = -\\ln(0.6)/\\ln 1.1 = 5.36$\nAnswer: 5\n4 is $200\\,000/50\\,000$, ignoring interest. 6 rounds 5.36 up, counting the partial payment as a full one. 7 charges ₱20,000 interest on the original principal every year and rounds up.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Number of payments on a loan",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-005",
+    "question": "A stepped solid steel shaft has a $1.0\\text{ m}$ length of $60\\text{ mm}$ diameter joined to a $0.80\\text{ m}$ length of $40\\text{ mm}$ diameter. A torque of $800\\text{ N}\\cdot\\text{m}$ passes through both. With $G = 80\\text{ GPa}$, what is the total angle of twist in degrees?",
+    "options": [
+      "$4.55^\\circ$",
+      "$1.82^\\circ$",
+      "$0.450^\\circ$",
+      "$2.27^\\circ$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T = 800\\text{ N}\\cdot\\text{m}$; segments $(1.0\\text{ m}, 60\\text{ mm})$, $(0.80\\text{ m}, 40\\text{ mm})$; $G = 80\\text{ GPa}$\nFormula: $\\theta = \\sum TL/(GJ)$, $J = \\pi d^4/32$\nSubstitution: $\\theta_1 = 0.00786$, $\\theta_2 = 0.0318\\text{ rad}$; sum in degrees\nAnswer: $2.27^\\circ$\n$0.450^\\circ$ counts the larger segment alone. $1.82^\\circ$ counts the smaller segment alone. $4.55^\\circ$ uses $J = \\pi d^4/64$, the second moment about a diameter.",
+    "difficulty": "hard",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Torsion of stepped shafts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-006",
+    "question": "A food company keeps its recipe for years without filing for protection, relying on secrecy and confidentiality agreements. What is this protected as?",
+    "options": [
+      "A certification mark",
+      "A utility model",
+      "A registered design",
+      "A trade secret"
+    ],
+    "answer": 3,
+    "explanation": "Information that has commercial value because it is kept secret, with reasonable steps to keep it so, is protected as a trade secret without registration. A utility model and a design require registration and disclosure, and a certification mark signals that goods meet a standard.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Trade secrets",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-007",
+    "question": "A copper wire of resistance $2.0\\,\\Omega$ is drawn through dies until it is three times as long, with the same volume of metal and resistivity. What is its new resistance?",
+    "options": [
+      "$2.0\\,\\Omega$",
+      "$18\\,\\Omega$",
+      "$0.22\\,\\Omega$",
+      "$6.0\\,\\Omega$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $R_1 = 2.0\\,\\Omega$; $L_2 = 3L_1$; constant volume\nFormula: $R = \\rho L/A$ and $A_2 = A_1/3$\nSubstitution: $R_2 = R_1(L_2/L_1)(A_1/A_2) = 2.0(3)(3)$\nAnswer: $18\\,\\Omega$\n$6.0\\,\\Omega$ changes the length only. $2.0\\,\\Omega$ assumes the resistance does not change. $0.22\\,\\Omega$ shrinks the resistance by the factor of nine, inverting the effect.",
+    "difficulty": "hard",
+    "topic": "Materials and environmental science",
+    "reference": "Resistance and geometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-008",
+    "question": "A microcontroller timer counts a $12\\text{ MHz}$ clock divided by a prescaler of 8. It is a 16-bit up-counter that interrupts when it overflows. What value must be loaded into it to get an interrupt every $20\\text{ ms}$?",
+    "options": [
+      "62,536",
+      "30,000",
+      "35,536",
+      "22,144"
+    ],
+    "answer": 2,
+    "explanation": "Given: clock 12 MHz; prescaler 8; period 20 ms; 16-bit\nFormula: ticks $= (12\\,000\\,000/8)(0.020)$; load $= 65\\,536 - $ ticks\nSubstitution: ticks $= 30\\,000$; load $= 35\\,536$\nAnswer: 35,536\n30,000 is the number of ticks to be counted, not the preload. 22,144 ignores the prescaler and keeps only what remains of $240\\,000$ ticks after whole 65,536-count cycles. 62,536 computes for $2\\text{ ms}$ instead of $20\\text{ ms}$.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Timer preload values",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-009",
+    "question": "A cell has a standard emf of $1.10\\text{ V}$ and transfers 2 electrons. Its reaction quotient has risen to $Q = 500$ during discharge. Using $E = E^\\circ - \\dfrac{0.0592}{n}\\log_{10}Q$ at $25^\\circ\\text{C}$, what is the cell emf now?",
+    "options": [
+      "$1.02\\text{ V}$",
+      "$1.18\\text{ V}$",
+      "$0.916\\text{ V}$",
+      "$0.940\\text{ V}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $E^\\circ = 1.10\\text{ V}$; $n = 2$; $Q = 500$\nFormula: $E = E^\\circ - (0.0592/n)\\log_{10}Q$\nSubstitution: $\\log_{10}500 = 2.699$; $E = 1.10 - 0.0296(2.699)$\nAnswer: $1.02\\text{ V}$\n$1.18\\text{ V}$ adds the correction instead of subtracting it. $0.940\\text{ V}$ uses $n = 1$. $0.916\\text{ V}$ uses the natural logarithm with the base-10 coefficient.",
+    "difficulty": "hard",
+    "topic": "Chemistry and energy sources",
+    "reference": "Nernst equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-010",
+    "question": "A round bar of $20\\text{ mm}$ diameter is pulled by an axial force of $40\\text{ kN}$. What is the largest shear stress on any plane through the bar?",
+    "options": [
+      "$63.7\\text{ MPa}$",
+      "$127\\text{ MPa}$",
+      "$90.0\\text{ MPa}$",
+      "$31.8\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $d = 20\\text{ mm}$; $P = 40\\text{ kN}$\nFormula: axial stress $\\sigma = P/A$; the maximum shear is $\\sigma/2$, on planes at $45^\\circ$\nSubstitution: $\\sigma = 40\\,000/314.16 = 127.3\\text{ MPa}$\nAnswer: $63.7\\text{ MPa}$\n$127\\text{ MPa}$ takes the normal stress on the cross-section as the shear. $31.8\\text{ MPa}$ halves twice. $90.0\\text{ MPa}$ divides the normal stress by $\\sqrt2$.",
+    "difficulty": "hard",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Stress on inclined planes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-011",
+    "question": "One module in a long series string of solar panels is partly shaded by a tree. Why do modules carry bypass diodes?",
+    "options": [
+      "To let string current go around shaded cells, limiting loss and hot spots",
+      "To convert the direct current of the string into alternating current",
+      "To raise the voltage of the shaded cells to that of the sunlit ones",
+      "To stop the sunlit modules from discharging into the panel at night"
+    ],
+    "answer": 0,
+    "explanation": "A shaded cell produces little current and would be forced into reverse bias by the rest of the series string, heating up and throttling the whole string. A bypass diode gives the current another path around that group of cells. It does not boost voltage; blocking diodes (not bypass diodes) stop night-time backflow, and inversion is done by an inverter.",
+    "difficulty": "medium",
+    "topic": "Chemistry and energy sources",
+    "reference": "Photovoltaic arrays",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-012",
+    "question": "A firm studies two machines that have lives of 3 years and 7 years, but it needs the service for only 3 years and will sell either machine at the end. How should the comparison be made?",
+    "options": [
+      "By comparing only the first costs and ignoring both machines' operating costs",
+      "Over a 3-year study period, using the estimated salvage of the longer-lived machine",
+      "Over the least common multiple of 21 years, repeating each machine exactly",
+      "Over 7 years, assuming that the shorter machine lasts that long as well"
+    ],
+    "answer": 1,
+    "explanation": "When the service is needed for a fixed period, compare over that period, with the market (salvage) value of the longer-lived asset at the end. Repeating cycles for 21 years assumes a need that does not exist, stretching the short machine is unrealistic, and first cost alone ignores operating costs and salvage.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Study period",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-013",
+    "question": "In a pipelined processor an instruction needs the result of the instruction just before it, which is not yet written back. What is this situation called?",
+    "options": [
+      "A structural hazard",
+      "A cache miss",
+      "A control hazard",
+      "A data hazard"
+    ],
+    "answer": 3,
+    "explanation": "A dependence on a result not yet available is a data hazard, handled by forwarding or stalling. A control hazard comes from branches, a structural hazard from two instructions needing the same hardware, and a cache miss is a memory event.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Pipeline hazards",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-014",
+    "question": "A radar gun sends a $24.15\\text{ GHz}$ signal straight at an approaching vehicle and receives the echo shifted by $4.00\\text{ kHz}$. With $c = 3.00\\times10^8\\text{ m/s}$, how fast is the vehicle moving?",
+    "options": [
+      "$24.8\\text{ m/s}$",
+      "$89.4\\text{ m/s}$",
+      "$49.7\\text{ m/s}$",
+      "$12.4\\text{ m/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $f = 24.15\\text{ GHz}$; $\\Delta f = 4.00\\text{ kHz}$\nFormula: reflected shift $\\Delta f = 2vf/c$, so $v = c\\Delta f/(2f)$\nSubstitution: $v = 3.00\\times10^8(4000)/(2 \\times 24.15\\times10^9)$\nAnswer: $24.8\\text{ m/s}$\n$49.7\\text{ m/s}$ uses $v = c\\Delta f/f$, ignoring the double shift of a reflection. $12.4\\text{ m/s}$ divides by $4f$. $89.4\\text{ m/s}$ reports the speed in kilometres per hour while keeping the unit of metres per second.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Doppler effect for reflected waves",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-015",
+    "question": "To raise the efficiency of an ideal Carnot engine working between two reservoirs, which change helps most for the same size of temperature step?",
+    "options": [
+      "Lowering the cold reservoir temperature by the step",
+      "Raising both reservoir temperatures by the step",
+      "Lowering both reservoir temperatures by nothing",
+      "Raising the hot reservoir temperature by the step"
+    ],
+    "answer": 0,
+    "explanation": "With $\\eta = 1 - T_L/T_H$, the derivative with respect to $T_L$ is $-1/T_H$, larger in size than that with respect to $T_H$, which is $T_L/T_H^2$. So lowering the cold side gains more for the same step. Raising both reduces the gain, and changing nothing gains nothing.",
+    "difficulty": "medium",
+    "topic": "Basic thermodynamics",
+    "reference": "Carnot efficiency",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b03-016",
+    "question": "A designer sends out a set of electrical plans in which only the first sheet bears the PEE's seal. Under RA 7920, what is required?",
+    "options": [
+      "A seal on the index sheet and the last sheet",
+      "A seal on the first sheet is enough for a set",
+      "No seal, if the PEE's signature is on each sheet",
+      "The PEE's seal on every sheet of the plans"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 26 of RA 7920 requires the seal of the professional electrical engineer on every sheet of plans. Sealing only the first, or the first and last, does not comply, and a signature does not replace the seal.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 26",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-017",
+    "question": "A bank lends ₱600,000 for one year at $12\\%$ interest on the whole amount, but requires $20\\%$ of the loan to stay on deposit, earning nothing, until it is repaid. What effective annual rate does the borrower pay on the money actually usable?",
+    "options": [
+      "$32.0\\%$",
+      "$12.0\\%$",
+      "$14.4\\%$",
+      "$15.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: loan 600,000; interest 12%; 20% compensating balance\nFormula: $i = $ interest$/$usable amount\nSubstitution: $72\\,000/(600\\,000 - 120\\,000)$\nAnswer: $15.0\\%$\n$12.0\\%$ ignores the frozen deposit. $14.4\\%$ raises the nominal rate by 20% of itself, $12(1.2)$. $32.0\\%$ adds the 20% balance to the 12% rate.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Compensating balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-018",
+    "question": "In the circuit shown, three data bits feed two XOR gates to form the output P. When does P equal 1?",
+    "options": [
+      "When an odd number of the three inputs A, B and C are 1",
+      "Whenever at least two of the inputs A, B and C are 1",
+      "When an even number of the three inputs A, B and C are 1",
+      "Only when all three of the inputs A, B and C are 1"
+    ],
+    "answer": 0,
+    "explanation": "Cascaded XOR gates give $P = A \\oplus B \\oplus C$, which is 1 exactly when the number of 1 inputs is odd. An even count would need a final inversion, all-ones is only one odd case, and the at-least-two rule is the majority function of an AND-OR circuit.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Parity generation",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "logic",
+      "inputs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "gates": [
+        {
+          "id": "X",
+          "kind": "xor",
+          "column": 0,
+          "row": 0.5,
+          "in": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "Y",
+          "kind": "xor",
+          "column": 1,
+          "row": 1.2,
+          "in": [
+            "X",
+            "C"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "from": "Y",
+          "label": "P"
+        }
+      ]
+    }
+  },
+  {
+    "id": "esas-b03-019",
+    "question": "A long water pipe is closed suddenly by a fast valve, and a loud knock is heard with a spike in pressure. What is this, and how is it reduced?",
+    "options": [
+      "Cavitation; raise the pipe's elevation above the supply reservoir",
+      "Siphoning; open a second valve upstream while the first is closed",
+      "Water hammer; close valves slowly or fit a surge tank or air chamber",
+      "Vortex shedding; reduce the pipe's diameter to speed up the flow"
+    ],
+    "answer": 2,
+    "explanation": "Stopping a moving column of water abruptly turns its momentum into a pressure surge, the water hammer. Slow closure, surge tanks or air chambers absorb the energy. Cavitation arises from low pressure, narrowing the pipe raises velocity and surge, and siphoning is a different effect.",
+    "difficulty": "medium",
+    "topic": "Fluid mechanics",
+    "reference": "Water hammer",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-020",
+    "question": "Two independent paths of a project must both finish before commissioning. The first finishes by day 30 with probability 0.80 and the second with probability 0.70. What is the probability that commissioning can start by day 30?",
+    "options": [
+      "$0.560$",
+      "$0.750$",
+      "$0.940$",
+      "$0.700$"
+    ],
+    "answer": 0,
+    "explanation": "Given: independent paths; $P_1 = 0.80$; $P_2 = 0.70$\nFormula: both must finish: $P = P_1 P_2$\nSubstitution: $0.80(0.70)$\nAnswer: $0.560$\n$0.700$ looks only at the less reliable path. $0.750$ averages the two probabilities. $0.940$ is the chance that at least one path finishes, $1 - 0.2(0.3)$.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Merge-point probability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-021",
+    "question": "A planet has twice the mass of the earth and 1.5 times its radius. A $60\\text{ kg}$ load is weighed there. With $g = 9.81\\text{ m/s}^2$ on earth, what is its weight on that planet?",
+    "options": [
+      "$785\\text{ N}$",
+      "$1\\,177\\text{ N}$",
+      "$523\\text{ N}$",
+      "$589\\text{ N}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $M = 2M_E$; $R = 1.5R_E$; $m = 60\\text{ kg}$\nFormula: $g \\propto M/R^2$\nSubstitution: $g = 9.81(2/1.5^2) = 8.72\\text{ m/s}^2$; $W = 60(8.72)$\nAnswer: $523\\text{ N}$\n$785\\text{ N}$ takes gravity proportional to $M/R$. $589\\text{ N}$ is the weight on earth. $1\\,177\\text{ N}$ scales with the mass only and ignores the larger radius.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Gravitation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-022",
+    "question": "A utility and an industrial customer must test equipment at their connection point. The customer's crew arrives alone and proposes to proceed, promising to phone the utility afterwards. What do the Distribution and Grid Code safety rules require?",
+    "options": [
+      "Only the party that owns the equipment needs to be present for testing",
+      "A written notice posted at the gate takes the place of attendance",
+      "Representatives of both parties must be present for the work or testing",
+      "A telephone report after the work is enough when the test is routine"
+    ],
+    "answer": 2,
+    "explanation": "The safety coordination rules say that work or testing on equipment at a connection point is done only with representatives of both parties present. Ownership of the equipment, a later call or a posted notice does not satisfy this.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-216 (Distribution and Grid Codes)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-023",
+    "question": "A battery is rated $100\\text{ Ah}$ at the 20-hour rate. Its discharge time follows $t = H\\left(\\dfrac{C}{IH}\\right)^{k}$, with $H = 20\\text{ h}$, $C = 100\\text{ Ah}$ and $k = 1.25$. How long will it supply a steady $25\\text{ A}$ load?",
+    "options": [
+      "$4.00\\text{ h}$",
+      "$3.20\\text{ h}$",
+      "$0.134\\text{ h}$",
+      "$2.67\\text{ h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $C = 100$, $H = 20$, $k = 1.25$, $I = 25\\text{ A}$\nFormula: $t = H\\left(\\dfrac{C}{IH}\\right)^k$\nSubstitution: $t = 20\\left(\\dfrac{100}{25 \\times 20}\\right)^{1.25} = 20(0.2)^{1.25}$\nAnswer: $2.67\\text{ h}$\n$4.00\\text{ h}$ is $C/I$, which ignores the loss of capacity at high current. $3.20\\text{ h}$ is $C/I$ multiplied by 0.8, a guessed derating in place of the exponent. $0.134\\text{ h}$ raises $C/(IH)$ to the exponent and forgets to multiply by $H$.",
+    "difficulty": "hard",
+    "topic": "Chemistry and energy sources",
+    "reference": "Peukert's relation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-024",
+    "question": "A repair shop has fixed costs of ₱240,000 a month and keeps a contribution margin of $40\\%$ of each peso of sales. What monthly sales are needed to break even?",
+    "options": [
+      "₱400,000",
+      "₱96,000",
+      "₱600,000",
+      "₱336,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: fixed cost 240,000; contribution margin ratio 0.40\nFormula: break-even sales $=$ fixed cost$/$ratio\nSubstitution: $240\\,000/0.40$\nAnswer: ₱600,000\n₱400,000 divides by the variable-cost share 0.60. ₱336,000 adds 40% to the fixed cost. ₱96,000 multiplies the fixed cost by the ratio.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Contribution margin and break-even",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-025",
+    "question": "A nominee for the Board of Electrical Engineering is a 40-year-old natural-born Filipino PEE with a BSEE and eight years of practice. Why would this nominee not qualify under RA 7920?",
+    "options": [
+      "A member must be at least forty-five years old, and the nominee is forty",
+      "A member needs at least ten years of practice, and the nominee has eight",
+      "A member must hold a master's degree, which the nominee does not have",
+      "A member must be a registered master electrician, not a PEE"
+    ],
+    "answer": 1,
+    "explanation": "Sec. 5 of RA 7920 requires a member to be a natural-born Filipino at least 35 years old with a BSEE, a PEE and 10 years of practice. The nominee meets the age, citizenship and degree requirements but lacks two years of practice. The Act sets no master's requirement, and the member must be a PEE.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 5",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-026",
+    "question": "Two ways to build a small pumping plant exist. Plan A costs ₱3,000,000 and ₱150,000 a year forever. Plan B costs ₱4,200,000 and ₱60,000 a year forever. At $12\\%$, by how much is the capitalized cost of plan A lower than that of plan B?",
+    "options": [
+      "₱750,000",
+      "₱450,000",
+      "₱1,200,000",
+      "₱1,110,000"
+    ],
+    "answer": 1,
+    "explanation": "Given: A: 3,000,000 and 150,000; B: 4,200,000 and 60,000; $i = 12\\%$\nFormula: capitalized cost $= P + A/i$\nSubstitution: A: $3\\,000\\,000 + 1\\,250\\,000 = 4\\,250\\,000$; B: $4\\,200\\,000 + 500\\,000 = 4\\,700\\,000$\nAnswer: ₱450,000\n₱1,200,000 is the difference in first cost only. ₱750,000 is the difference in capitalized annual cost only, $90\\,000/0.12$. ₱1,110,000 adds one year's cost to each first cost instead of capitalizing it.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Capitalized cost comparison",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-027",
+    "question": "A founder grows a start-up using only personal savings and revenue from early customers, without outside investors. What is this approach called?",
+    "options": [
+      "Initial public offering",
+      "Bootstrapping",
+      "Crowdfunding",
+      "Venture capital funding"
+    ],
+    "answer": 1,
+    "explanation": "Bootstrapping is building a business on the founder's own resources and revenue. Venture capital and public offerings raise money from investors by giving up equity, and crowdfunding collects from many backers.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Start-up financing",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-028",
+    "question": "A small mass on a $1.2\\text{ m}$ string swings in a horizontal circle as a conical pendulum, the string at $35^\\circ$ to the vertical. With $g = 9.81\\text{ m/s}^2$, what is the time for one revolution?",
+    "options": [
+      "$1.99\\text{ s}$",
+      "$1.66\\text{ s}$",
+      "$2.43\\text{ s}$",
+      "$2.20\\text{ s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 1.2\\text{ m}$; $\\theta = 35^\\circ$\nFormula: $T = 2\\pi\\sqrt{L\\cos\\theta/g}$\nSubstitution: $T = 2\\pi\\sqrt{1.2(0.8192)/9.81}$\nAnswer: $1.99\\text{ s}$\n$2.20\\text{ s}$ is the simple pendulum period, leaving out $\\cos\\theta$. $1.66\\text{ s}$ uses $L\\sin\\theta$ for the height. $2.43\\text{ s}$ divides by $\\cos\\theta$ in place of multiplying.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Conical pendulum",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-029",
+    "question": "A worker in a substation crew sees a damaged ground connection and worries about it. Under RA 11058, which right covers telling the employer and the authorities about such a hazard without reprisal?",
+    "options": [
+      "The right to elect the safety officer",
+      "The right to refuse to report for work",
+      "The right to personal protective equipment",
+      "The right to report accidents and hazards"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 7 of RA 11058 gives workers the right to report accidents and hazards to the employer, DOLE and concerned agencies. Protective equipment is a separate right (Sec. 8), and there is no right to refuse work at all or to elect the safety officer.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 11058, Sec. 7",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-030",
+    "question": "A person with no licence prints business cards styled 'Registered Electrical Engineer' and accepts maintenance jobs. Under RA 7920, what has the person done?",
+    "options": [
+      "Done nothing wrong, since printing a title is not practice",
+      "Only broken a company policy, which carries no legal penalty",
+      "Committed a prohibited act by using a false professional title",
+      "Committed an offense only if a job ends in an accident"
+    ],
+    "answer": 2,
+    "explanation": "Sec. 32 of RA 7920 prohibits practising without registration and licence and using a false title, punishable under Sec. 40. Whether an accident follows does not matter, and it is a legal offence, not only a company matter.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Secs. 32 and 40",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-031",
+    "question": "Light passes from air into glass. Which of its properties stays the same?",
+    "options": [
+      "Its wavelength, while speed and frequency both become smaller",
+      "Its frequency, while speed and wavelength both become smaller",
+      "Its speed, while frequency and wavelength both become larger",
+      "Its direction, whatever the angle at which it meets the surface"
+    ],
+    "answer": 1,
+    "explanation": "The frequency is set by the source and is the same on both sides of the boundary. The wave travels more slowly in glass, so its wavelength $v/f$ shortens. It keeps its direction only for normal incidence.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Refraction of light",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b03-032",
+    "question": "A flywheel of moment of inertia $3.0\\text{ kg}\\cdot\\text{m}^2$ turning at $900\\text{ rpm}$ is coupled by a clutch to a stationary rotor of $1.5\\text{ kg}\\cdot\\text{m}^2$. No external torque acts. How much kinetic energy is lost while they reach a common speed?",
+    "options": [
+      "$13.3\\text{ kJ}$",
+      "$4.44\\text{ kJ}$",
+      "$2.96\\text{ kJ}$",
+      "$8.88\\text{ kJ}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $I_1 = 3.0$, $I_2 = 1.5$, $\\omega_1 = 900\\text{ rpm} = 94.25\\text{ rad/s}$\nFormula: $\\omega = I_1\\omega_1/(I_1 + I_2)$; loss $= \\tfrac12 I_1\\omega_1^2 - \\tfrac12 (I_1 + I_2)\\omega^2$\nSubstitution: initial $13.32\\text{ kJ}$; final $8.88\\text{ kJ}$\nAnswer: $4.44\\text{ kJ}$\n$8.88\\text{ kJ}$ is the energy that remains, not the loss. $13.3\\text{ kJ}$ is the initial energy, as if it were all lost. $2.96\\text{ kJ}$ computes the energy of the second rotor at the common speed.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Angular momentum and energy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-033",
+    "question": "A uniform flat L-shaped plate is made of a $300\\text{ mm}$ wide by $100\\text{ mm}$ tall base with a $100\\text{ mm}$ wide by $200\\text{ mm}$ tall leg standing on the left end of the base. How far is its centroid from the left edge?",
+    "options": [
+      "$100\\text{ mm}$",
+      "$90.0\\text{ mm}$",
+      "$150\\text{ mm}$",
+      "$110\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: base $300 \\times 100$, centroid at $x = 150$; leg $100 \\times 200$, centroid at $x = 50$\nFormula: $\\bar x = \\sum A x / \\sum A$\nSubstitution: $(30\\,000 \\times 150 + 20\\,000 \\times 50)/50\\,000$\nAnswer: $110\\text{ mm}$\n$100\\text{ mm}$ takes the simple average of the two centroid positions. $150\\text{ mm}$ uses the centroid of the base alone. $90.0\\text{ mm}$ swaps the two areas as weights.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Centroid of a composite area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-034",
+    "question": "A memory hierarchy has a cache with a $5\\text{ ns}$ access time and main memory taking $80\\text{ ns}$. A read is served by the cache $92\\%$ of the time; a miss takes the cache time plus the memory time. What is the average access time?",
+    "options": [
+      "$78.6\\text{ ns}$",
+      "$11.4\\text{ ns}$",
+      "$11.0\\text{ ns}$",
+      "$42.5\\text{ ns}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: cache 5 ns; memory 80 ns; hit ratio 0.92\nFormula: $t = t_c + (1 - h)t_m$\nSubstitution: $t = 5 + 0.08(80)$\nAnswer: $11.4\\text{ ns}$\n$11.0\\text{ ns}$ weights only the memory time on a miss, $0.92(5) + 0.08(80)$, leaving out the cache check on misses. $42.5\\text{ ns}$ averages the two times equally. $78.6\\text{ ns}$ swaps the hit and miss ratios.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Cache performance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-035",
+    "question": "Two open water tanks differ in surface level by $12\\text{ m}$ and are joined by $200\\text{ m}$ of $100\\text{ mm}$ pipe. The Darcy friction factor is $0.020$; neglect other losses. With $g = 9.81\\text{ m/s}^2$, what is the flow rate?",
+    "options": [
+      "$9.53\\text{ L/s}$",
+      "$24.3\\text{ L/s}$",
+      "$19.1\\text{ L/s}$",
+      "$13.5\\text{ L/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H = 12\\text{ m}$; $L = 200$, $D = 0.10\\text{ m}$; $f = 0.020$\nFormula: $H = f\\dfrac{L}{D}\\dfrac{v^2}{2g}$, $Q = vA$\nSubstitution: $v = \\sqrt{2(9.81)(12)/40} = 2.426\\text{ m/s}$; $Q = 2.426(0.007854)$\nAnswer: $19.1\\text{ L/s}$\n$9.53\\text{ L/s}$ puts in four times the friction factor, as if 0.020 were the Fanning value. $13.5\\text{ L/s}$ drops the 2 in $v^2/2g$. $24.3\\text{ L/s}$ uses $d^2$ for the pipe area without $\\pi/4$.",
+    "difficulty": "hard",
+    "topic": "Fluid mechanics",
+    "reference": "Pipe friction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-036",
+    "question": "Under RA 9136 (EPIRA), which charge is collected from end users to cover items such as stranded debts and missionary electrification?",
+    "options": [
+      "The supply contract premium",
+      "The feed-in tariff allowance",
+      "The universal charge",
+      "The wheeling rate of the market"
+    ],
+    "answer": 2,
+    "explanation": "Sec. 34 of RA 9136 creates the universal charge. The feed-in tariff allowance belongs to renewable energy, wheeling is a transmission or distribution service charge, and a supply premium is a market price.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 9136, Sec. 34",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-037",
+    "question": "An engineer is asked to design protection for a 230 kV substation, a field in which the engineer has no training or experience, and the fee is attractive. What is the ethical course?",
+    "options": [
+      "Accept and learn on the job, since licensed engineers can do any design",
+      "Decline or engage a competent specialist, since public safety comes first",
+      "Accept and copy an earlier design from another substation's drawings",
+      "Accept and add a disclaimer that shifts any failure to the client"
+    ],
+    "answer": 1,
+    "explanation": "The code puts public safety and welfare first, so an engineer should take only work within competence or bring in someone who has it. A licence does not give expertise in every field, copying another design may be unsafe, and a disclaimer does not protect the public.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "Code of ethics for electrical engineering practitioners: competence",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-038",
+    "question": "A technician wants to use a cable type labelled THHN in an underground conduit where it will stand in water. Under the Philippine Electrical Code guidance, what is the better choice and why?",
+    "options": [
+      "Any type, since conduit keeps every conductor permanently dry",
+      "THHN, since its 90 C rating alone means it can sit in water",
+      "UF cable used as the service entrance, since it resists moisture",
+      "A type such as THW or THWN, which is suitable for wet locations"
+    ],
+    "answer": 3,
+    "explanation": "An underground run is a wet location, and THW and THWN are insulations suitable for wet locations, while a 90 C temperature rating does not by itself make a conductor suitable for water. Conduit underground cannot be assumed dry, and UF is not used as service-entrance cable.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-025 and PEC-095 (PEC Part 1)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-039",
+    "question": "The beam shown rests on a pin at A and a roller at B, $5.0\\text{ m}$ apart, and overhangs $1.0\\text{ m}$ beyond B. It carries a $12\\text{ kN}$ load $2.0\\text{ m}$ from A and a $6.0\\text{ kN}$ load at the free end C. Neglect its weight. What is the reaction at A?",
+    "options": [
+      "$6.00\\text{ kN}$",
+      "$7.20\\text{ kN}$",
+      "$8.40\\text{ kN}$",
+      "$12.0\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: 12 kN at 2.0 m; 6.0 kN at 6.0 m; supports at 0 and 5.0 m\nFormula: $\\Sigma M_B = 0$: $R_A(5) = 12(3) - 6(1)$\nSubstitution: $R_A = (36 - 6)/5$\nAnswer: $6.00\\text{ kN}$\n$8.40\\text{ kN}$ adds the overhang moment instead of subtracting it. $12.0\\text{ kN}$ is the reaction at B. $7.20\\text{ kN}$ ignores the overhanging load.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Equilibrium of a beam with overhang",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 5,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 2,
+          "value": 12,
+          "label": "12 kN"
+        },
+        {
+          "kind": "point",
+          "at": 6,
+          "value": 6,
+          "label": "6.0 kN"
+        }
+      ],
+      "dims": [
+        0,
+        2,
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "id": "esas-b03-040",
+    "question": "A new condominium has 60 parking slots. Under RA 11697, how many slots at least must be dedicated to electric vehicles?",
+    "options": [
+      "6 slots",
+      "1 slot",
+      "3 slots",
+      "12 slots"
+    ],
+    "answer": 2,
+    "explanation": "New buildings with 20 or more parking slots dedicate at least 5% of them to electric vehicles: $0.05 \\times 60 = 3$. The other numbers correspond to 2%, 20% and 10%, which are not the figure in the law.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-192 (RA 11697)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b03-041",
+    "question": "A program computes $\\text{sum} = 0$; then for $i$ from 1 to 4 and for $j$ from $i$ to 4, it adds $j$ to sum. What is the final value of sum?",
+    "options": [
+      "10",
+      "30",
+      "20",
+      "40"
+    ],
+    "answer": 1,
+    "explanation": "Given: outer $i = 1..4$; inner $j = i..4$\nFormula: add $j$ for every pair\nSubstitution: $i=1$: $10$; $i=2$: $9$; $i=3$: $7$; $i=4$: $4$\nAnswer: 30\n40 starts every inner loop at 1. 20 adds $i$ instead of $j$. 10 stops after the first outer pass.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Nested loop trace",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-042",
+    "question": "Polarizing sunglasses can cut the glare from a wet road. Which fact about light does this rely on?",
+    "options": [
+      "Light reflected from water turns entirely into heat on the surface",
+      "Light is a transverse wave, and reflected glare is partly polarized",
+      "Light is a longitudinal wave that the lenses can squeeze to a stop",
+      "Light slows down in the lenses enough to never come out of them"
+    ],
+    "answer": 1,
+    "explanation": "Only transverse waves can be polarized. Reflection from a horizontal surface leaves light partly polarized horizontally, which a lens with a vertical transmission axis blocks. Light is not longitudinal, passes through the lenses at reduced intensity, and reflected light is not turned into heat.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Polarization",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-043",
+    "question": "A new project team is arguing over roles and testing the leader's authority. In Tuckman's model of team development, which stage is this?",
+    "options": [
+      "Performing, the stage of effective work",
+      "Forming, the stage of polite first contact",
+      "Norming, the stage of agreeing on rules",
+      "Storming, the stage of conflict over roles"
+    ],
+    "answer": 3,
+    "explanation": "Tuckman's stages are forming, storming, norming and performing. Conflict over roles and authority marks storming. Forming is polite and uncertain, norming settles the rules, and performing works effectively.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Team development",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-044",
+    "question": "A plant's boiler has an efficiency of $88\\%$, its steam turbine converts $40\\%$ of the heat in the steam to shaft work, and its generator is $98\\%$ efficient. If coal of heating value $25\\,000\\text{ kJ/kg}$ is burned at $40\\text{ kg/s}$, what electric power is produced?",
+    "options": [
+      "$400\\text{ MW}$",
+      "$352\\text{ MW}$",
+      "$345\\text{ MW}$",
+      "$392\\text{ MW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\eta_b = 0.88$; $\\eta_t = 0.40$; $\\eta_g = 0.98$; fuel $40(25\\,000) = 1000\\text{ MW}$\nFormula: $P = \\eta_b\\eta_t\\eta_g \\dot m H$\nSubstitution: $P = 0.88(0.40)(0.98)(1000)$\nAnswer: $345\\text{ MW}$\n$392\\text{ MW}$ leaves out the boiler efficiency. $352\\text{ MW}$ leaves out the generator efficiency. $400\\text{ MW}$ applies only the turbine efficiency.",
+    "difficulty": "hard",
+    "topic": "Basic thermodynamics",
+    "reference": "Plant overall efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-045",
+    "question": "A horizontal jet of water $40\\text{ mm}$ in diameter at $20\\text{ m/s}$ strikes a flat plate normal to it, and the water flows off sideways. With water at $1\\,000\\text{ kg/m}^3$, what force does the jet exert on the plate?",
+    "options": [
+      "$1\\,005\\text{ N}$",
+      "$251\\text{ N}$",
+      "$25.1\\text{ N}$",
+      "$503\\text{ N}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $d = 0.040\\text{ m}$; $v = 20\\text{ m/s}$\nFormula: $F = \\rho A v^2$\nSubstitution: $F = 1000(\\pi(0.040)^2/4)(20)^2$\nAnswer: $503\\text{ N}$\n$251\\text{ N}$ uses $\\tfrac12\\rho A v^2$, the dynamic pressure force, not the momentum change. $1\\,005\\text{ N}$ doubles the force as if the water were thrown straight back. $25.1\\text{ N}$ uses $v$ in place of $v^2$, giving the mass flow rate.",
+    "difficulty": "hard",
+    "topic": "Fluid mechanics",
+    "reference": "Jet impact and momentum",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-046",
+    "question": "A lump of superconductor cooled below its critical temperature is placed near a magnet and repels it, with no flux inside the lump. What is this effect called?",
+    "options": [
+      "Hall effect",
+      "Meissner effect",
+      "Piezoelectric effect",
+      "Seebeck effect"
+    ],
+    "answer": 1,
+    "explanation": "A superconductor expels magnetic flux from its interior below the critical temperature, the Meissner effect, which causes the repulsion. The Hall effect is a transverse voltage in a current-carrying conductor, piezoelectricity is charge from mechanical stress, and the Seebeck effect is a voltage from a temperature difference.",
+    "difficulty": "medium",
+    "topic": "Materials and environmental science",
+    "reference": "Superconductivity",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-047",
+    "question": "A sequence detector's output is taken from the flip-flop states alone, and another design uses both the states and the present input. What are these two machine types, in order?",
+    "options": [
+      "Moore machine, then Mealy machine",
+      "Mealy machine, then Moore machine",
+      "Ring machine, then ripple machine",
+      "Ripple machine, then Johnson machine"
+    ],
+    "answer": 0,
+    "explanation": "A Moore machine's outputs depend only on the present state. A Mealy machine's outputs depend on the state and the current input, so they can change between clock edges. Ripple, Johnson and ring names describe counter structures, not these output types.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Finite state machine types",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b03-048",
+    "question": "A machine costing ₱1,200,000 has a salvage value of ₱200,000 after 5 years. By the straight-line method, at the end of how many years does the book value first fall to ₱600,000 or below?",
+    "options": [
+      "3 years",
+      "5 years",
+      "2 years",
+      "4 years"
+    ],
+    "answer": 0,
+    "explanation": "Given: $C = 1\\,200\\,000$; $S = 200\\,000$; $n = 5$\nFormula: $D = (C - S)/n$; $BV_t = C - tD$\nSubstitution: $D = 200\\,000$; $BV_2 = 800\\,000$, $BV_3 = 600\\,000$\nAnswer: 3 years\n2 years stops a year early, when the book value is still ₱800,000. 4 years is one year late, at ₱400,000. 5 years is the end of the asset's life, at the salvage value.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Straight-line book value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-049",
+    "question": "A single-error-correcting Hamming code is to protect a data word of 11 bits. What is the smallest number of check bits needed?",
+    "options": [
+      "11",
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 11$ data bits\nFormula: smallest $r$ with $2^r \\ge m + r + 1$\nSubstitution: $r = 3$: $8 < 15$; $r = 4$: $16 \\ge 16$\nAnswer: 4\n3 stops at 3, where the 8 check patterns cannot point to all 14 bit positions and also signal no error. 5 adds an extra overall parity bit, which is for double-error detection. 11 repeats every data bit.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Hamming code",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b03-050",
+    "question": "A dwelling's general lighting load is computed as $14\\,000\\text{ VA}$. Under the Philippine Electrical Code demand factors, the first $3\\,000\\text{ VA}$ counts at $100\\%$, from $3\\,001$ to $120\\,000\\text{ VA}$ at $35\\%$ and the rest at $25\\%$. What demand load results?",
+    "options": [
+      "$6\\,850\\text{ VA}$",
+      "$4\\,900\\text{ VA}$",
+      "$5\\,750\\text{ VA}$",
+      "$14\\,000\\text{ VA}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $14\\,000\\text{ VA}$; first 3,000 at 100%; next at 35%\nFormula: $D = 3000 + 0.35(S - 3000)$\nSubstitution: $D = 3000 + 0.35(11\\,000)$\nAnswer: $6\\,850\\text{ VA}$\n$4\\,900\\text{ VA}$ applies 35% to the whole load. $14\\,000\\text{ VA}$ takes no demand factor. $5\\,750\\text{ VA}$ applies 25% to the part above the first 3,000 VA.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-048 (PEC Part 1)",
+    "category": "problem",
+    "math": true
+  }
+]

@@ -1,0 +1,917 @@
+[
+  {
+    "id": "esas-b02-051",
+    "question": "Why is noise from a plant measured on the A-weighted scale (dBA) when judging its effect on people?",
+    "options": [
+      "The weighting reports the sound power of the source instead of the pressure",
+      "The weighting reduces low frequencies, as the human ear is less sensitive to them",
+      "The weighting adds a fixed 10 dB to every reading taken during the daytime",
+      "The weighting removes all high frequencies, which the ear cannot detect at all"
+    ],
+    "answer": 1,
+    "explanation": "The A-weighting network cuts the low frequencies (and slightly the highest) to match the ear's response at moderate levels, so dBA readings relate better to loudness and hearing risk. It does not remove all high frequencies, it is still a pressure level, and it adds no daytime penalty.",
+    "difficulty": "medium",
+    "topic": "Materials and environmental science",
+    "reference": "Noise pollution measurement",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-052",
+    "question": "A founder protects a new shape and ornamental appearance of a switch plate, with no new technical function. Which protection fits?",
+    "options": [
+      "Utility model",
+      "Industrial design",
+      "Invention patent",
+      "Trademark"
+    ],
+    "answer": 1,
+    "explanation": "Industrial design protects the ornamental appearance of an article. A utility model and an invention patent protect technical solutions, and a trademark protects signs that identify goods and services.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Intellectual property: industrial design",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-053",
+    "question": "In the circuit shown, the input A goes into a chain of logic gates. For how many of the four combinations of B and C does the output F follow A (F = A)?",
+    "options": [
+      "2",
+      "3",
+      "0",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F = (A \\cdot B) + (A \\oplus C)\\overline{B}$ read from the drawing\nFormula: check each pair of B and C with A = 0 and A = 1\nSubstitution: $B=1$: $F = A$ for $C = 0$ and $1$; $B = 0$: $F = A \\oplus C$, equal to A only when $C = 0$\nAnswer: 3\n2 counts only the two cases with B = 1. 1 counts only the case B = 0 with C = 0. 0 assumes the OR and XOR together never let F match A.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Logic network analysis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "logic",
+      "inputs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "gates": [
+        {
+          "id": "P",
+          "kind": "and",
+          "column": 1,
+          "row": 0,
+          "in": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "X",
+          "kind": "xor",
+          "column": 0,
+          "row": 1.6,
+          "in": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "id": "NB",
+          "kind": "not",
+          "column": 0,
+          "row": 3,
+          "in": [
+            "B"
+          ]
+        },
+        {
+          "id": "R",
+          "kind": "and",
+          "column": 1,
+          "row": 2.2,
+          "in": [
+            "X",
+            "NB"
+          ]
+        },
+        {
+          "id": "S",
+          "kind": "or",
+          "column": 2,
+          "row": 1,
+          "in": [
+            "P",
+            "R"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "from": "S",
+          "label": "F"
+        }
+      ]
+    }
+  },
+  {
+    "id": "esas-b02-054",
+    "question": "A food company uses $800\\,000\\text{ kWh}$ a year and has been told to have an energy management system. Under RA 11285, which of its duties also comes with being a designated establishment?",
+    "options": [
+      "Setting energy targets and keeping records of energy use",
+      "Installing a solar array of at least 100 kW on its roof",
+      "Selling its surplus energy to the distribution utility",
+      "Reducing its yearly energy use by at least half at once"
+    ],
+    "answer": 0,
+    "explanation": "Sec. 20 of RA 11285 requires designated establishments to have an energy management system, with targets and records. The Act does not oblige them to sell power, install solar capacity or halve consumption.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 11285, Sec. 20",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b02-055",
+    "question": "An ideal Rankine plant has a steam enthalpy of $3\\,230\\text{ kJ/kg}$ at the turbine inlet and $2\\,240\\text{ kJ/kg}$ at its exhaust. The condensate leaves at $192\\text{ kJ/kg}$ and the pump adds $8\\text{ kJ/kg}$. What is the cycle thermal efficiency?",
+    "options": [
+      "$48.3\\%$",
+      "$32.4\\%$",
+      "$32.9\\%$",
+      "$30.7\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $h_1 = 3230$, $h_2 = 2240$, $h_3 = 192$, $w_p = 8\\text{ kJ/kg}$\nFormula: $\\eta = \\dfrac{(h_1 - h_2) - w_p}{h_1 - h_3 - w_p}$\nSubstitution: $\\eta = (990 - 8)/(3230 - 200)$\nAnswer: $32.4\\%$\n$32.9\\%$ adds the pump work to the turbine work instead of subtracting it. $30.7\\%$ divides the turbine work by the turbine inlet enthalpy. $48.3\\%$ divides the turbine work by the exhaust heat.",
+    "difficulty": "hard",
+    "topic": "Basic thermodynamics",
+    "reference": "Rankine cycle efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-056",
+    "question": "A $500\\text{ kVA}$ unit of a certain design costs ₱900,000. The cost of such units varies as capacity raised to the power $0.6$. What is the estimated cost of a $1\\,000\\text{ kVA}$ unit of the same design?",
+    "options": [
+      "₱1,272,792",
+      "₱1,800,000",
+      "₱1,364,145",
+      "₱1,440,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: $C_1 = 900\\,000$ at 500 kVA; exponent 0.6; new size 1000 kVA\nFormula: $C_2 = C_1(S_2/S_1)^{0.6}$\nSubstitution: $C_2 = 900\\,000(2)^{0.6}$\nAnswer: ₱1,364,145\n₱1,800,000 scales cost in direct proportion to capacity. ₱1,272,792 uses the square root of the size ratio. ₱1,440,000 adds 0.6 of the original cost for the doubling of size.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Cost-capacity estimating",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-057",
+    "question": "Two identical steel balls are dropped from the same height, one onto a hard steel plate and one onto a thick rubber pad. Both are brought to rest momentarily and rebound to the same height. Why is the peak force larger on the steel plate?",
+    "options": [
+      "The ball gains extra mass from the plate during the short contact",
+      "Gravity acts more strongly on the ball while it touches the steel",
+      "The same momentum change happens in a shorter time on the steel plate",
+      "A larger momentum change happens on the steel plate than on the pad"
+    ],
+    "answer": 2,
+    "explanation": "Impulse equals the change in momentum, and both balls go from the same speed down to the same speed up, so the impulse is the same. The steel deforms little and contact is brief, so the average and peak forces must be larger. The momentum change is not bigger, mass does not change, and gravity is the same.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Impulse and momentum",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-058",
+    "question": "A skydiver falling in still air reaches a constant speed. What is true of the forces at that stage?",
+    "options": [
+      "The weight is zero, since the body is falling freely through the air",
+      "Air drag exceeds the weight, which keeps the speed from rising further",
+      "Air drag equals the weight, so the net force and acceleration are zero",
+      "Air drag is zero, since the body no longer speeds up or slows down"
+    ],
+    "answer": 2,
+    "explanation": "At terminal speed the upward drag, which grows with speed, has become equal to the weight, so the net force and acceleration vanish. Drag is large, not zero; if it exceeded the weight the body would slow down; and the weight still acts.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Terminal velocity",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-059",
+    "question": "An REE whose licence has not expired was convicted of a crime involving moral turpitude before applying for registration. What may the Board of Electrical Engineering do under RA 7920?",
+    "options": [
+      "Register the applicant, since licensing ignores court convictions",
+      "Register the applicant only as a master electrician",
+      "Refer the matter to the DOLE, which alone may refuse registration",
+      "Refuse to register the applicant on that ground"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 28 allows the Board to refuse registration to a person convicted of an offense involving moral turpitude, or found guilty of immoral or dishonorable conduct, or of unsound mind. It is not ignored, it does not downgrade the applicant, and DOLE has no power over registration.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 28",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-060",
+    "question": "A start-up spends ₱4,800 in marketing to win each subscriber. A subscriber pays ₱900 a month and costs ₱500 a month to serve. Assuming subscribers stay, how many months does it take to recover the acquisition cost?",
+    "options": [
+      "24 months",
+      "6 months",
+      "10 months",
+      "12 months"
+    ],
+    "answer": 3,
+    "explanation": "Given: acquisition cost 4,800; revenue 900 and cost to serve 500 a month\nFormula: payback $=$ cost$/$monthly gross margin\nSubstitution: $4\\,800/(900 - 500)$\nAnswer: 12 months\n6 months divides by the revenue, leaving out the cost to serve, and rounds up. 10 months divides by the cost to serve alone and rounds up. 24 months halves the monthly margin.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Customer acquisition payback",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-061",
+    "question": "A counter must be read by a display at any instant without showing false intermediate values during a count change. Why is a synchronous counter preferred over a ripple counter?",
+    "options": [
+      "Its flip-flops use no clock at all, so their outputs never change together",
+      "It divides the clock frequency by a larger number with the same stages",
+      "It needs fewer flip-flops than a ripple counter for the same modulus",
+      "All its flip-flops change on the same clock edge, avoiding ripple glitches"
+    ],
+    "answer": 3,
+    "explanation": "In a synchronous counter every flip-flop is clocked together, so the outputs change at nearly the same time, avoiding the staggered transitions that make a ripple counter show wrong codes briefly. It has a clock, needs the same number of flip-flops, and divides by the same factors.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Synchronous versus ripple counters",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-062",
+    "question": "A project manager prepares a chart that shows, for each task, who does the work, who approves it, who is consulted and who is told. What is this chart?",
+    "options": [
+      "A cause-and-effect diagram of problems",
+      "A responsibility assignment (RACI) matrix",
+      "A critical path network of the activities",
+      "A work breakdown structure of deliverables"
+    ],
+    "answer": 1,
+    "explanation": "A RACI matrix maps each task to the people Responsible, Accountable, Consulted and Informed. A work breakdown structure lists deliverables, a network shows sequence and durations, and a cause-and-effect diagram analyses the causes of a problem.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project roles and responsibility",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-063",
+    "question": "A company starts hiring outdoor line crews and asks which person RA 11058 requires to be designated to carry out the safety and health program at the workplace.",
+    "options": [
+      "A utility clerk",
+      "A security guard",
+      "A safety officer",
+      "A site cook"
+    ],
+    "answer": 2,
+    "explanation": "Sec. 14 of RA 11058 requires a safety officer to oversee the occupational safety and health program. The other personnel have no such statutory role.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 11058, Sec. 14",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-064",
+    "question": "A $5.0\\text{ kg}$ block on a level table, coefficient of kinetic friction $0.25$, is joined by a light cord over a frictionless pulley to a hanging $3.0\\text{ kg}$ block. With $g = 9.81\\text{ m/s}^2$, what is the cord tension once the system is moving?",
+    "options": [
+      "$12.3\\text{ N}$",
+      "$23.0\\text{ N}$",
+      "$18.4\\text{ N}$",
+      "$29.4\\text{ N}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $m_1 = 5.0$, $m_2 = 3.0$, $\\mu = 0.25$\nFormula: $a = (m_2 - \\mu m_1)g/(m_1 + m_2)$; $T = m_2(g - a)$\nSubstitution: $a = (3.0 - 1.25)(9.81)/8 = 2.146$; $T = 3(9.81 - 2.146)$\nAnswer: $23.0\\text{ N}$\n$29.4\\text{ N}$ takes the tension as the hanging weight, as if nothing accelerated. $18.4\\text{ N}$ leaves out friction when finding the acceleration, $T = m_1 m_2 g/(m_1+m_2)$. $12.3\\text{ N}$ takes tension equal to the friction force alone.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Connected bodies with friction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-065",
+    "question": "A spherical pressure vessel of $1\\,000\\text{ mm}$ inside diameter holds gas at $2.0\\text{ MPa}$ gauge. The allowable tensile stress of its steel is $100\\text{ MPa}$. Using thin-wall theory, what is the minimum wall thickness?",
+    "options": [
+      "$20.0\\text{ mm}$",
+      "$10.0\\text{ mm}$",
+      "$2.50\\text{ mm}$",
+      "$5.00\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $d = 1000\\text{ mm}$, $p = 2.0\\text{ MPa}$, $\\sigma = 100\\text{ MPa}$\nFormula: sphere: $\\sigma = pd/(4t)$\nSubstitution: $t = 2.0(1000)/(4 \\times 100)$\nAnswer: $5.00\\text{ mm}$\n$10.0\\text{ mm}$ uses the cylinder hoop formula $pd/(2t)$. $2.50\\text{ mm}$ uses $pd/(8t)$ with the radius and the sphere factor combined wrongly. $20.0\\text{ mm}$ uses $pd/t$.",
+    "difficulty": "medium",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Thin-walled spheres",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-066",
+    "question": "An engineer deposits ₱10,000 at the start of each year for 8 years into a fund paying $9\\%$ a year. What is the value at the end of year 8?",
+    "options": [
+      "₱130,210",
+      "₱80,000",
+      "₱120,210",
+      "₱110,285"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A = 10\\,000$ at the start of each year; $i = 9\\%$; $n = 8$\nFormula: annuity due: $F = A\\dfrac{(1+i)^n - 1}{i}(1+i)$\nSubstitution: $F = 10\\,000(11.0285)(1.09)$\nAnswer: ₱120,210\n₱110,285 treats the deposits as made at year end. ₱80,000 is the total deposited with no interest. ₱130,210 adds one more year's deposit of ₱10,000 to the year-end value and then compounds, $(F + A)$ carried one more time.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Annuity due future value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-067",
+    "question": "A three-state (tri-state) buffer drives a shared data bus. What is the purpose of its third, high-impedance state?",
+    "options": [
+      "It holds the output halfway between logic 0 and logic 1 for comparison",
+      "It doubles the fan-out so that one device can drive twice the loads",
+      "It stores the last bit so the bus keeps its value after the clock stops",
+      "It disconnects the output so another device can drive the same bus line"
+    ],
+    "answer": 3,
+    "explanation": "In the high-impedance state the output neither sources nor sinks current, so it effectively leaves the bus free for another device. It is not an intermediate logic level, does not store data, and does not increase fan-out.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Bus interfacing",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-068",
+    "question": "A hollow shaft has an outer diameter of $80\\text{ mm}$ and an inner diameter of $60\\text{ mm}$. Its allowable shear stress is $50\\text{ MPa}$. What power can it transmit at $600\\text{ rpm}$?",
+    "options": [
+      "$316\\text{ kW}$",
+      "$183\\text{ kW}$",
+      "$216\\text{ kW}$",
+      "$34.4\\text{ kW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D = 80$, $d = 60\\text{ mm}$; $\\tau = 50\\text{ MPa}$; $N = 600\\text{ rpm}$\nFormula: $T = \\tau J/(D/2)$, $J = \\pi(D^4 - d^4)/32$; $P = 2\\pi N T/60$\nSubstitution: $J = 2.749\\times10^6\\text{ mm}^4$; $T = 3436\\text{ N}\\cdot\\text{m}$\nAnswer: $216\\text{ kW}$\n$316\\text{ kW}$ ignores the bore, using a solid shaft. $34.4\\text{ kW}$ leaves out $2\\pi$ and uses $NT/60$. $183\\text{ kW}$ uses $\\pi(D^3 - d^3)/16$ for the section modulus of the tube.",
+    "difficulty": "hard",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Power transmission by shafts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-069",
+    "question": "A crane hook designer must allow for repeated loading and unforeseen overloads, so the working stress is kept well below the strength. What does the factor of safety express?",
+    "options": [
+      "The ratio of the working stress to the failure strength of the material",
+      "The ratio of the failure or yield strength to the allowable working stress",
+      "The ratio of the strain at failure to the strain at the working load",
+      "The difference between the failure strength and the working stress"
+    ],
+    "answer": 1,
+    "explanation": "Factor of safety is the material's strength (yield or ultimate, as chosen) divided by the allowable or working stress, and it is greater than 1. The inverse ratio is less than 1, a difference of stresses is a margin, not the factor, and strain ratios are not how it is defined.",
+    "difficulty": "medium",
+    "topic": "Mechanics of deformable bodies",
+    "reference": "Factor of safety",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-070",
+    "question": "A cylindrical insulating bushing has a conductor of $20\\text{ mm}$ diameter inside an earthed tube of $80\\text{ mm}$ inner diameter, filled with one dielectric. The maximum field is $E = V/(r\\ln(R/r))$ at the conductor. If the dielectric may carry at most $4.0\\text{ kV/mm}$ rms, what is the highest rms voltage it can take?",
+    "options": [
+      "$120\\text{ kV}$",
+      "$55.5\\text{ kV}$",
+      "$13.9\\text{ kV}$",
+      "$111\\text{ kV}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r = 10\\text{ mm}$, $R = 40\\text{ mm}$, $E_{max} = 4.0\\text{ kV/mm}$\nFormula: $V = E r \\ln(R/r)$\nSubstitution: $V = 4.0(10)\\ln 4$\nAnswer: $55.5\\text{ kV}$\n$120\\text{ kV}$ treats the field as uniform across the 30 mm gap. $13.9\\text{ kV}$ uses $r = 2.5\\text{ mm}$ by halving the radius again. $111\\text{ kV}$ uses the conductor diameter in place of the radius.",
+    "difficulty": "hard",
+    "topic": "Materials and environmental science",
+    "reference": "Electric stress in insulation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-071",
+    "question": "A machine shop has a new $7.5\\text{ kW}$ motor installation and wants to connect to the utility right after wiring. Under the DOLE electrical safety rule (Rule 1210), what is needed before power is connected?",
+    "options": [
+      "A six-month trial run observed by the shop's safety officer",
+      "A verbal go-ahead from the shop's electrician and owner",
+      "A receipt for the motor and a signed delivery statement",
+      "Final inspection and a certificate of electrical inspection"
+    ],
+    "answer": 3,
+    "explanation": "Rule 1212.02 bars connection to power until a final inspection has been made and a safety certificate issued. Purchase papers, a verbal go-ahead or a trial run do not replace the inspection.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "DOLE OSHS Rule 1210 (1212.02)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-b02-072",
+    "question": "A building's emergency system must take over when normal power fails. Under the Philippine Electrical Code, how quickly must emergency power be available?",
+    "options": [
+      "Within 60 seconds",
+      "Within 10 seconds",
+      "Within 90 seconds",
+      "Within 5 minutes"
+    ],
+    "answer": 1,
+    "explanation": "The PEC requires emergency power to be available within 10 seconds after the normal supply fails. The 60-second figure is the limit for legally required standby systems, a different class; 90 seconds and 5 minutes are too slow.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-152 (PEC Part 1)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-073",
+    "question": "A start-up lists the chance that a key supplier stops delivering, rates how likely it is and how much it would cost, and plans a second source. Which activity is this?",
+    "options": [
+      "Risk identification, assessment and response planning",
+      "Quality control testing of the supplier's first shipment",
+      "Cost accounting of the materials used in production",
+      "Market segmentation of the firm's possible customers"
+    ],
+    "answer": 0,
+    "explanation": "Listing a possible event, rating its likelihood and impact and planning a response is risk management. Quality testing checks products, cost accounting records spending, and segmentation groups customers.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Risk management",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-074",
+    "question": "A team estimates an activity optimistic 4 days, most likely 6 days and pessimistic 14 days. Using the PERT beta estimate, what is the variance of its duration?",
+    "options": [
+      "$7.00$",
+      "$1.67$",
+      "$100$",
+      "$2.78$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $a = 4$, $m = 6$, $b = 14$\nFormula: $\\sigma^2 = ((b - a)/6)^2$\nSubstitution: $\\sigma^2 = (10/6)^2$\nAnswer: $2.78$\n$1.67$ is the standard deviation, not the variance. $7.00$ is the expected time $(a + 4m + b)/6$. $100$ squares the range without dividing by 6.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "PERT variance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-075",
+    "question": "A utility uses $1\\,800$ meter seals kits a year. Each order costs ₱600 to place, and holding one kit for a year costs ₱24. Using the economic order quantity, how many kits should each order contain?",
+    "options": [
+      "212 kits",
+      "300 kits",
+      "150 kits",
+      "61 kits"
+    ],
+    "answer": 1,
+    "explanation": "Given: demand $D = 1800$; order cost $S = 600$; holding cost $H = 24$\nFormula: $Q = \\sqrt{2DS/H}$\nSubstitution: $Q = \\sqrt{2(1800)(600)/24}$\nAnswer: 300 kits\n212 kits leaves out the factor 2. 150 kits takes a month's demand. 61 kits takes the square root of $2DS$ only and then divides by $H$.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Economic order quantity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-076",
+    "question": "Two mutually exclusive designs have the same life and equal outlays, but design M has a higher present worth of costs than design N, and both give identical benefits. Which should be chosen?",
+    "options": [
+      "Neither one, since a present worth of costs is never compared",
+      "Design N, since it has the lower present worth of costs",
+      "Either one, since identical benefits make costs irrelevant",
+      "Design M, since a larger present worth is always preferred"
+    ],
+    "answer": 1,
+    "explanation": "When the alternatives give equal benefits and lives, choose the one with the least present worth of costs. A larger present worth is preferred only for net benefit or profit, equal benefits make cost differences decisive, and costs are commonly compared this way.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Cost-only alternatives",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-077",
+    "question": "The cost of a certain motor was ₱48,000 when the cost index stood at 120. The index now stands at 165. What is the estimated present cost of the same motor?",
+    "options": [
+      "₱66,000",
+      "₱93,000",
+      "₱69,600",
+      "₱34,909"
+    ],
+    "answer": 0,
+    "explanation": "Given: old cost 48,000; index 120 then, 165 now\nFormula: $C_{now} = C_{old}\\dfrac{I_{now}}{I_{old}}$\nSubstitution: $48\\,000 \\times 165/120$\nAnswer: ₱66,000\n₱34,909 inverts the index ratio. ₱93,000 adds the 45-point rise in the index times ₱1,000. ₱69,600 raises the cost by 45%, reading the point rise as a percentage.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Cost index estimating",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-078",
+    "question": "A small hydropower plant, a geothermal plant, a biomass boiler and a coal plant are being compared. Which of them uses a fuel or resource that is renewed by recently living matter?",
+    "options": [
+      "The biomass boiler, which burns recently grown plant material or waste",
+      "The coal plant, which burns plant remains laid down millions of years ago",
+      "The geothermal plant, which draws heat stored in rock below the surface",
+      "The hydropower plant, which uses water moved by the sun-driven water cycle"
+    ],
+    "answer": 0,
+    "explanation": "Biomass is organic matter from recently living plants and animals, renewable as long as it is regrown. Coal also began as plants but formed over millions of years and is not renewed. Geothermal and hydro are renewable but do not come from living matter.",
+    "difficulty": "medium",
+    "topic": "Chemistry and energy sources",
+    "reference": "Energy sources",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-079",
+    "question": "A programmer passes a large array of readings to a routine that must change its values. Which parameter method lets the routine change the original data without copying it?",
+    "options": [
+      "Passing the address of the array, so that the routine works on the original",
+      "Passing a copy of the array, so that changes stay local to the routine",
+      "Returning nothing and passing the values one at a time by their value",
+      "Declaring the array again inside the routine with the same variable name"
+    ],
+    "answer": 0,
+    "explanation": "Passing by reference (the address) lets the routine read and write the caller's data directly with no copy. Passing copies, or values one at a time, leaves the original unchanged, and declaring a new local array creates separate storage.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Parameter passing",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-080",
+    "question": "A matrix keypad with 4 rows and 4 columns is scanned by a microcontroller. How many I/O pins are needed, compared with one pin per key?",
+    "options": [
+      "8",
+      "12",
+      "4",
+      "16"
+    ],
+    "answer": 0,
+    "explanation": "Given: 4 by 4 matrix\nFormula: pins $=$ rows $+$ columns\nSubstitution: $4 + 4$\nAnswer: 8\n16 wires one pin per key. 4 counts only the rows, leaving no columns to sense. 12 counts the rows twice and the columns once.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Keypad matrix scanning",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-081",
+    "question": "A processor with a $50\\text{ MHz}$ clock runs this delay loop: it loads a register with 200, then repeats a decrement (1 cycle) and a branch-if-not-zero (2 cycles when taken, 1 when not taken) until the register is zero. The load takes 1 cycle. How long does the whole sequence take?",
+    "options": [
+      "$8.02\\text{ µs}$",
+      "$48.0\\text{ µs}$",
+      "$16.0\\text{ µs}$",
+      "$12.0\\text{ µs}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: clock 50 MHz (20 ns); 200 passes; decrement 1, branch 2 taken, 1 not taken\nFormula: cycles $= 1 + 200(1) + 199(2) + 1(1)$\nSubstitution: total $600$ cycles $\\times 20\\text{ ns}$\nAnswer: $12.0\\text{ µs}$\n$48.0\\text{ µs}$ assumes four clock periods for every cycle listed. $8.02\\text{ µs}$ charges only 1 cycle per branch. $16.0\\text{ µs}$ charges an extra cycle for the decrement on every pass.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Instruction timing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-082",
+    "question": "A $200\\text{ Ah}$ battery is at $40\\%$ state of charge. It is charged at a constant $25\\text{ A}$, and only $85\\%$ of the ampere-hours put in are stored. How long does it take to reach $90\\%$ state of charge?",
+    "options": [
+      "$3.40\\text{ h}$",
+      "$8.47\\text{ h}$",
+      "$4.71\\text{ h}$",
+      "$4.00\\text{ h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: 200 Ah; 40% to 90%; 25 A; charge efficiency 0.85\nFormula: $t = \\Delta Q/(\\eta I)$\nSubstitution: $\\Delta Q = 0.50(200) = 100\\text{ Ah}$; $t = 100/(0.85 \\times 25)$\nAnswer: $4.71\\text{ h}$\n$4.00\\text{ h}$ ignores the charge efficiency. $3.40\\text{ h}$ multiplies by the efficiency instead of dividing. $8.47\\text{ h}$ charges from 0 to 90% of capacity.",
+    "difficulty": "hard",
+    "topic": "Chemistry and energy sources",
+    "reference": "Charging time and coulombic efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-083",
+    "question": "A transformer's insulating paper is found to have lost most of its mechanical strength after many years of hot service. Which change in the paper is mainly responsible?",
+    "options": [
+      "Nitrogen from the air hardens the paper into a brittle ceramic",
+      "Oil slowly dissolves the fibres and then replaces them with resin",
+      "The paper turns into an electrical conductor from absorbing copper",
+      "Heat and moisture break down the cellulose chains into shorter ones"
+    ],
+    "answer": 3,
+    "explanation": "Cellulose paper ages by thermal, hydrolytic and oxidative breaking of its polymer chains, so its degree of polymerization falls and it becomes brittle. It does not become a conductor, the oil does not turn it into resin, and nitrogen is inert and forms no ceramic.",
+    "difficulty": "medium",
+    "topic": "Materials and environmental science",
+    "reference": "Insulation ageing",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-084",
+    "question": "A heavy steel door of a transformer vault weighs $1\\,500\\text{ N}$ and is $1.8\\text{ m}$ wide. It is carried on two hinges $2.0\\text{ m}$ apart, with all the weight taken by the lower hinge, and its centre of mass is midway across the width. What horizontal force does the upper hinge exert?",
+    "options": [
+      "$1\\,500\\text{ N}$",
+      "$750\\text{ N}$",
+      "$675\\text{ N}$",
+      "$1\\,350\\text{ N}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $W = 1500\\text{ N}$ at $0.9\\text{ m}$ from the hinge line; hinges 2.0 m apart\nFormula: moments about the lower hinge: $H(2.0) = W(0.9)$\nSubstitution: $H = 1500(0.9)/2.0$\nAnswer: $675\\text{ N}$\n$1\\,350\\text{ N}$ uses the full door width as the moment arm of the weight. $750\\text{ N}$ splits the weight between two hinges as the horizontal force. $1\\,500\\text{ N}$ takes the hinge force to be the whole weight.",
+    "difficulty": "medium",
+    "topic": "Physics for engineers",
+    "reference": "Equilibrium of rigid bodies",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-085",
+    "question": "An array holds 8, 3, 9, 1, 6. One full left-to-right pass of bubble sort, swapping neighbours when the left is larger, is made, then a second full pass. How many swaps are made in the two passes together?",
+    "options": [
+      "5",
+      "3",
+      "8",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Given: 8, 3, 9, 1, 6\nFormula: compare neighbours from left to right\nSubstitution: pass 1: swap 8/3, swap 9/1, swap 9/6 giving 3, 8, 1, 6, 9 (3 swaps); pass 2: swap 8/1, swap 8/6 giving 3, 1, 6, 8, 9 (2 swaps)\nAnswer: 5\n3 counts only the first pass. 6 counts every out-of-order pair in the original array, which needs a third pass to remove. 8 counts the comparisons made in the two passes, not the swaps.",
+    "difficulty": "hard",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Sorting algorithm trace",
+    "category": "problem"
+  },
+  {
+    "id": "esas-b02-086",
+    "question": "A compressed-air tank of $2.0\\text{ m}^3$ holds air at $900\\text{ kPa}$ absolute and $25^\\circ\\text{C}$. Air is drawn off slowly and the temperature stays constant until the pressure is $400\\text{ kPa}$ absolute. With $R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, what mass of air was removed?",
+    "options": [
+      "$9.35\\text{ kg}$",
+      "$139\\text{ kg}$",
+      "$11.7\\text{ kg}$",
+      "$21.0\\text{ kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $V = 2.0$; $p$: $900 \\to 400\\text{ kPa}$; $T = 298\\text{ K}$\nFormula: $\\Delta m = V \\Delta p/(RT)$\nSubstitution: $\\Delta m = 2.0(500)/(0.287 \\times 298.15)$\nAnswer: $11.7\\text{ kg}$\n$9.35\\text{ kg}$ is the mass left in the tank. $139\\text{ kg}$ uses $25^\\circ\\text{C}$ instead of 298 K. $21.0\\text{ kg}$ is the initial mass in the tank.",
+    "difficulty": "hard",
+    "topic": "Basic thermodynamics",
+    "reference": "Ideal gas law",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-087",
+    "question": "Oil of density $850\\text{ kg/m}^3$ and viscosity $0.090\\text{ Pa}\\cdot\\text{s}$ flows at $0.60\\text{ m/s}$ in a $25\\text{ mm}$ pipe $12\\text{ m}$ long. The flow is laminar. What is the pressure drop along the pipe?",
+    "options": [
+      "$33.2\\text{ kPa}$",
+      "$66.4\\text{ kPa}$",
+      "$2.35\\text{ kPa}$",
+      "$4.15\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\mu = 0.090$; $v = 0.60$; $D = 0.025\\text{ m}$; $L = 12\\text{ m}$\nFormula: Hagen-Poiseuille $\\Delta p = 32\\mu v L/D^2$\nSubstitution: $\\Delta p = 32(0.090)(0.60)(12)/(0.025)^2$\nAnswer: $33.2\\text{ kPa}$\n$4.15\\text{ kPa}$ uses 4 in place of 32. $66.4\\text{ kPa}$ uses 64 in place of 32. $2.35\\text{ kPa}$ assumes a turbulent-flow friction factor of 0.032 in the Darcy equation instead of $64/Re$.",
+    "difficulty": "hard",
+    "topic": "Fluid mechanics",
+    "reference": "Laminar pipe flow",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-088",
+    "question": "A grinding wheel of moment of inertia $0.45\\text{ kg}\\cdot\\text{m}^2$ must reach $1\\,500\\text{ rpm}$ from rest in $6.0\\text{ s}$ with uniform acceleration, against a constant friction torque of $2.5\\text{ N}\\cdot\\text{m}$. What motor torque is needed?",
+    "options": [
+      "$14.3\\text{ N}\\cdot\\text{m}$",
+      "$11.8\\text{ N}\\cdot\\text{m}$",
+      "$115\\text{ N}\\cdot\\text{m}$",
+      "$9.28\\text{ N}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $I = 0.45$; $N = 1500\\text{ rpm}$; $t = 6.0\\text{ s}$; friction $2.5\\text{ N}\\cdot\\text{m}$\nFormula: $\\alpha = \\omega/t$; $T = I\\alpha + T_f$\nSubstitution: $\\omega = 157.1\\text{ rad/s}$; $\\alpha = 26.18$; $T = 0.45(26.18) + 2.5$\nAnswer: $14.3\\text{ N}\\cdot\\text{m}$\n$11.8\\text{ N}\\cdot\\text{m}$ leaves out the friction torque. $9.28\\text{ N}\\cdot\\text{m}$ subtracts the friction torque instead of adding it. $115\\text{ N}\\cdot\\text{m}$ uses 1500 as radians per second without converting from rpm.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Rotational dynamics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-089",
+    "question": "What is the role of the program counter in a microprocessor?",
+    "options": [
+      "It holds the address of the top of the stack in memory",
+      "It holds the address of the next instruction to be fetched",
+      "It counts how many instructions have been executed so far",
+      "It holds the result of the latest arithmetic operation"
+    ],
+    "answer": 1,
+    "explanation": "The program counter holds the address of the next instruction and advances as instructions are fetched, changing on jumps and calls. The result of arithmetic goes to the accumulator or registers, the top of the stack is tracked by the stack pointer, and the program counter does not count executed instructions.",
+    "difficulty": "medium",
+    "topic": "Programming, microprocessors and logic circuits",
+    "reference": "Microprocessor registers",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-090",
+    "question": "A $0.40\\text{ kg}$ part moving at $5.0\\text{ m/s}$ is struck by a force opposite to its motion. The force varies with time as the graph shows. What is the speed of the part just after the blow, in its new direction?",
+    "options": [
+      "$20.0\\text{ m/s}$",
+      "$15.0\\text{ m/s}$",
+      "$10.0\\text{ m/s}$",
+      "$25.0\\text{ m/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: triangular pulse of peak 600 N lasting 0.020 s; $m = 0.40$; $u = 5.0\\text{ m/s}$\nFormula: impulse $J = \\text{area} = \\tfrac12 F_{max}\\Delta t = m(v + u)$\nSubstitution: $J = 0.5(600)(0.020) = 6.0\\text{ N}\\cdot\\text{s}$; $v = 6.0/0.40 - 5.0$\nAnswer: $10.0\\text{ m/s}$\n$15.0\\text{ m/s}$ leaves out the initial momentum, giving $J/m$. $25.0\\text{ m/s}$ treats the pulse as a full rectangle and then subtracts the initial speed. $20.0\\text{ m/s}$ adds the initial speed to $J/m$ instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Impulse from a force-time graph",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Time (ms)",
+      "yLabel": "Force (N)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              600
+            ],
+            [
+              20,
+              0
+            ]
+          ],
+          "fill": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "esas-b02-091",
+    "question": "A factory buys a unit for ₱400,000 that saves ₱100,000 a year before tax for 8 years. It is depreciated straight-line to zero over 8 years and the income tax rate is $25\\%$. What is the annual after-tax cash flow?",
+    "options": [
+      "₱75,000",
+      "₱62,500",
+      "₱50,000",
+      "₱87,500"
+    ],
+    "answer": 3,
+    "explanation": "Given: saving 100,000; depreciation $400\\,000/8 = 50\\,000$; tax 25%\nFormula: cash flow $= $ saving $-\\,t($saving $-$ depreciation$)$\nSubstitution: tax $= 0.25(50\\,000) = 12\\,500$; cash flow $= 100\\,000 - 12\\,500$\nAnswer: ₱87,500\n₱75,000 taxes the whole saving, ignoring depreciation. ₱62,500 taxes the saving and then adds no depreciation shield, taking $0.75(50\\,000) + 25\\,000$. ₱50,000 is the taxable income itself.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "After-tax cash flow",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-092",
+    "question": "A plant owner asks where the registration certificates of the electrical engineers in charge of the plant should be kept. What does RA 7920 require?",
+    "options": [
+      "Filed only with the city engineer, with no display in the plant",
+      "Kept by the plant owner in a locked file until an inspector asks",
+      "Carried by the engineers and shown only when a fault occurs",
+      "Posted conspicuously in the plant where the licensees are employed"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 36 of RA 7920 requires the certificates to be posted in the plant. A locked file, filing with a city office or carrying them does not meet the posting requirement.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 36",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-093",
+    "question": "A landowner padlocks a gate and turns away a utility crew, with proper identification and due notice, who have come to clear vegetation in the power line corridor. Under RA 11361, what is the landowner's act?",
+    "options": [
+      "A lawful exercise of ownership, since the crew needs the owner's consent to enter",
+      "A matter only for the courts, since the Act does not mention entry at all",
+      "A prohibited act, since authorized agents may not be refused entry for that work",
+      "Lawful until the Board of Electrical Engineering issues an order for that lot"
+    ],
+    "answer": 2,
+    "explanation": "RA 11361 makes it unlawful to prevent or refuse entry to the line owner's authorized agents doing clearing, inspection or maintenance in the corridor. Ownership does not override this, no Board order for each lot is needed, and the Act deals with entry expressly.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-232 (RA 11361)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-094",
+    "question": "A hydraulic jack has a ram of $100\\text{ mm}$ diameter and a pump plunger of $20\\text{ mm}$ diameter with a $30\\text{ mm}$ stroke. Neglecting leakage, how many pump strokes raise the ram by $50\\text{ mm}$?",
+    "options": [
+      "2 strokes",
+      "42 strokes",
+      "30 strokes",
+      "9 strokes"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 100$, $d = 20\\text{ mm}$; stroke 30 mm; lift 50 mm\nFormula: displaced volumes equal: $n = D^2 h/(d^2 s)$\nSubstitution: $n = (100^2)(50)/(20^2 \\times 30) = 41.7$, so a whole stroke more\nAnswer: 42 strokes\n9 strokes uses the diameter ratio instead of the area ratio. 2 strokes divides only the lift by the stroke, ignoring the areas. 30 strokes divides the lift by the plunger diameter and uses the stroke length as the count.",
+    "difficulty": "hard",
+    "topic": "Fluid mechanics",
+    "reference": "Pascal's principle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-095",
+    "question": "An analyst writes off the cost of a mineral deposit that supplies a geothermal brine-chemicals plant as the resource is used up. What is this kind of write-off called?",
+    "options": [
+      "Depletion, the allowance for using up a natural resource",
+      "Depreciation, the allowance for wear of a building asset",
+      "Amortization, the repayment of a loan in equal payments",
+      "Appreciation, the rise in value of an asset over time"
+    ],
+    "answer": 0,
+    "explanation": "Depletion allocates the cost of a natural resource such as a mine, well or deposit as it is extracted. Depreciation applies to physical assets such as equipment and buildings, amortization of a loan is repayment, and appreciation is a gain in value, not a write-off.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Depletion",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-096",
+    "question": "A $0.20\\text{ kg}$ hockey puck sliding at $10\\text{ m/s}$ strikes an identical puck at rest on ice. After the collision the first puck moves at $6.0\\text{ m/s}$ at $40^\\circ$ to its original direction. With momentum conserved, what is the speed of the second puck?",
+    "options": [
+      "$6.64\\text{ m/s}$",
+      "$4.00\\text{ m/s}$",
+      "$5.40\\text{ m/s}$",
+      "$8.00\\text{ m/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $u = 10$; puck 1 after: 6.0 m/s at $40^\\circ$; equal masses\nFormula: momentum in x and y: $v_x = u - 6\\cos40^\\circ$, $v_y = -6\\sin40^\\circ$\nSubstitution: $v_x = 5.404$, $v_y = 3.857$; $v = \\sqrt{5.404^2 + 3.857^2}$\nAnswer: $6.64\\text{ m/s}$\n$4.00\\text{ m/s}$ subtracts the speeds as if both moved along one line. $8.00\\text{ m/s}$ treats the collision as elastic and takes $\\sqrt{10^2 - 6^2}$, which the problem does not say. $5.40\\text{ m/s}$ uses only the forward component.",
+    "difficulty": "hard",
+    "topic": "Physics for engineers",
+    "reference": "Two-dimensional momentum",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-b02-097",
+    "question": "An examinee passed neither conditionally nor fully and asks when the Board of Electrical Engineering holds its licensure examinations. What does RA 7920 provide?",
+    "options": [
+      "Examinations are given twice a year",
+      "Examinations are given once a year",
+      "Examinations are given every quarter",
+      "Examinations are given once in two years"
+    ],
+    "answer": 0,
+    "explanation": "Sec. 15 of RA 7920 provides for examinations twice a year. Annual, quarterly or biennial schedules are not what the Act says.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "RA 7920, Sec. 15",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-098",
+    "question": "A landowner has a growing bamboo grove under a distribution line. Under RA 11361, who has the primary duty to prevent obstructions on private property and to tell the line owner about them?",
+    "options": [
+      "The private property owner",
+      "The Board of Electrical Engineering",
+      "The Energy Regulatory Commission",
+      "The line owner or operator alone"
+    ],
+    "answer": 0,
+    "explanation": "Under the Act the private property owner has the primary duty to prevent obstructions on the property and to inform the line owner of them, while the line owner or operator has the primary duty to remove them. Neither the Board nor the ERC is assigned that duty.",
+    "difficulty": "hard",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-235 (RA 11361)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-099",
+    "question": "A firm stops using rubber gloves that no longer meet their dielectric test and issues new ones. Under the DOLE Occupational Safety and Health Standards, what must the gloves of electrical workers be?",
+    "options": [
+      "Leather of any grade, since it gives the best grip on live conductors",
+      "Cotton, since it keeps the worker's hands dry inside the protection",
+      "Any material, provided the supervisor visually approves each pair",
+      "Rubber or other material that meets dielectric strength test requirements"
+    ],
+    "answer": 3,
+    "explanation": "The OSH Standards require electrical workers' gloves and sleeves to be of rubber or other material meeting dielectric strength tests. Leather and cotton alone give no dielectric protection, and visual approval is not a dielectric test.",
+    "difficulty": "medium",
+    "topic": "EE laws, ethics, safety and standards",
+    "reference": "PEC-256 (DOLE OSHS)",
+    "category": "theory"
+  },
+  {
+    "id": "esas-b02-100",
+    "question": "A conduit fabrication line costs ₱2,000,000, has no salvage value and lasts 10 years. Annual operating cost is ₱150,000 and each unit costs ₱45 to make. Units can be bought outside for ₱95. At $10\\%$ interest, above how many units a year is making cheaper than buying?",
+    "options": [
+      "6,510",
+      "5,010",
+      "9,510",
+      "7,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: first cost 2,000,000; $i = 10\\%$; $n = 10$; fixed 150,000; make 45; buy 95\nFormula: annual cost of owning $= P(A/P) + 150\\,000 = N(95 - 45)$\nSubstitution: $(A/P) = 0.162745$; $N = (325\\,490 + 150\\,000)/50$\nAnswer: 9,510\n7,000 uses straight-line capital cost of ₱200,000 with no interest. 5,010 divides the annual cost by the full purchase price, ₱95. 6,510 leaves out the ₱150,000 operating cost.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Make-or-buy break-even",
+    "category": "problem",
+    "math": true
+  }
+]

@@ -1,0 +1,141 @@
+"""Answer checks for b03-esas-b."""
+from math import *
+
+
+def esas_b03_051():
+    k = 200000*1.1**6
+    return k
+
+
+def esas_b03_052():
+    k = 12*0.5
+    return k
+
+
+def esas_b03_058():
+    k = sqrt(2*4.9e12/1.737e6)/1000
+    return k
+
+
+def esas_b03_060():
+    PA = (1-1.12**-6)/0.12; PF = 1.12**-6
+    k = -6e6+1.5e6*PA-1.2e6*PF
+    return k
+
+
+def esas_b03_064():
+    k = 100*(490+270)/1400
+    return k
+
+
+def esas_b03_067():
+    A = pi*0.3**2
+    k = 9.81*2.5*A
+    return k
+
+
+def esas_b03_068():
+    k = 100000*1.01**-30
+    return k
+
+
+def esas_b03_072():
+    k = 100*0.08/0.1
+    return k
+
+
+def esas_b03_073():
+    k = 300000-0.25*100000
+    return k
+
+
+def esas_b03_074():
+    k = 30000/160
+    A = pi*8**2
+    return k
+
+
+def esas_b03_075():
+    th = radians(25)
+    N = 6*9.81*cos(th)+60*sin(th)
+    k = (60*cos(th)-6*9.81*sin(th)-0.2*N)/6
+    return k
+
+
+def esas_b03_078():
+    Q = 2000*4.19*40
+    k = Q/3600
+    return k
+
+
+def esas_b03_079():
+    k = 2**5*4
+    return k
+
+
+def esas_b03_080():
+    k = 10*(2/2)/(2/2+3/6)
+    return k
+
+
+def esas_b03_081():
+    A = 60*120
+    k = 1.5*8000/A
+    return k
+
+
+def esas_b03_082():
+    s = 4; seen = []
+    while s not in seen:
+        seen.append(s); s = 4 if s == 13 else s+1
+    k = len(seen)
+    return k
+
+
+def esas_b03_083():
+    k = 3*1e6/600000
+    return k
+
+
+def esas_b03_084():
+    M = 1000*3*1.2
+    k = M-2000
+    return k
+
+
+def esas_b03_085():
+    k = abs(3-12)/6
+    return k
+
+
+def esas_b03_087():
+    k = 2*pi*sqrt(2*1.2/(3*9.81))
+    return k
+
+
+def esas_b03_088():
+    T = lambda s: 2*pi*sqrt(0.6/s)
+    k = T(150)
+    return k
+
+
+def esas_b03_091():
+    k = 100-2-6-2
+    return k
+
+
+def esas_b03_093():
+    k = (0xB7 & 0x0F) ^ (0xB7 >> 4)
+    return k
+
+
+def esas_b03_094():
+    F = 5000*(1.005**24-1)/0.005
+    k = F*1.005**36
+    return k
+
+
+def esas_b03_095():
+    Qb = 450000/300
+    k = 100*(2200-Qb)/2200
+    return k
