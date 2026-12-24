@@ -2,11 +2,6 @@
 from math import *
 
 
-def esas_b03_051():
-    k = 200000*1.1**6
-    return k
-
-
 def esas_b03_052():
     k = 12*0.5
     return k
@@ -17,25 +12,8 @@ def esas_b03_058():
     return k
 
 
-def esas_b03_060():
-    PA = (1-1.12**-6)/0.12; PF = 1.12**-6
-    k = -6e6+1.5e6*PA-1.2e6*PF
-    return k
-
-
 def esas_b03_064():
     k = 100*(490+270)/1400
-    return k
-
-
-def esas_b03_067():
-    A = pi*0.3**2
-    k = 9.81*2.5*A
-    return k
-
-
-def esas_b03_068():
-    k = 100000*1.01**-30
     return k
 
 
@@ -62,19 +40,8 @@ def esas_b03_075():
     return k
 
 
-def esas_b03_078():
-    Q = 2000*4.19*40
-    k = Q/3600
-    return k
-
-
 def esas_b03_079():
     k = 2**5*4
-    return k
-
-
-def esas_b03_080():
-    k = 10*(2/2)/(2/2+3/6)
     return k
 
 
@@ -139,3 +106,32 @@ def esas_b03_095():
     Qb = 450000/300
     k = 100*(2200-Qb)/2200
     return k
+
+
+def esas_b03_051():
+    s = 500
+    for _ in range(6):
+        s = 0.96*s + 40
+    return s
+
+
+def esas_b03_060():
+    return ((1000 - 880)/((1000 + 880)/2))/((55 - 50)/((55 + 50)/2))
+
+
+def esas_b03_067():
+    A = pi*0.20**2/4
+    F = 150000*A + 1000*0.10*(0.10/A)
+    return sqrt(2)*F/1000
+
+
+def esas_b03_068():
+    return 100*((1.08*1.12*0.95)**(1/3) - 1)
+
+
+def esas_b03_078():
+    return 100*(763 - 417)/2258
+
+
+def esas_b03_080():
+    return 1000*0.020*0.50/(1.2e22*1.6e-19*0.40e-3)

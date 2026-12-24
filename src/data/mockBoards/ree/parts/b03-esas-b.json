@@ -1,18 +1,18 @@
 [
   {
     "id": "esas-b03-051",
-    "question": "A start-up's monthly revenue is ₱200,000 and grows $10\\%$ each month. What will monthly revenue be after 6 months of growth?",
+    "question": "A monitoring-software start-up has 500 subscribers. Each month it loses $4\\%$ of those it had at the start of the month and then adds 40 new ones. About how many subscribers does it have after 6 months?",
     "options": [
-      "₱354,312",
-      "₱320,000",
-      "₱322,102",
-      "₱389,743"
+      "609",
+      "620",
+      "740",
+      "391"
     ],
     "answer": 0,
-    "explanation": "Given: ₱200,000 now; 10% monthly growth; 6 months\nFormula: $R = R_0(1.1)^6$\nSubstitution: $200\\,000 \\times 1.771561$\nAnswer: ₱354,312\n₱320,000 adds 10% of the starting figure for six months. ₱322,102 compounds for only five months. ₱389,743 compounds for seven months.",
+    "explanation": "Given: 500 subscribers; 4% churn and 40 additions a month; 6 months\nFormula: $S_{n+1} = 0.96S_n + 40$\nSubstitution: $S_1$ to $S_6$: 520, 539.2, 557.6, 575.3, 592.3, 608.6\nAnswer: 609\n620 takes a fixed net gain of 20 a month. 740 ignores the churn. 391 applies the churn for six months and adds no new subscribers.",
     "difficulty": "hard",
     "topic": "Technopreneurship and project management",
-    "reference": "Growth projection",
+    "reference": "Customer churn and growth",
     "category": "problem",
     "math": true
   },
@@ -148,18 +148,18 @@
   },
   {
     "id": "esas-b03-060",
-    "question": "A plant expansion costs ₱6,000,000 now and returns ₱1,500,000 at the end of each year for 6 years, but needs a ₱1,200,000 site restoration at the end of year 6. At $12\\%$, what is its net present worth?",
+    "question": "When a supplier raised the price of a lighting fitting from ₱50 to ₱55, monthly sales fell from 1,000 to 880 units. Using the midpoint (arc) formula, what is the magnitude of the price elasticity of demand?",
     "options": [
-      "₱167,111",
-      "-₱440,846",
-      "-₱1,032,889",
-      "₱775,068"
+      "1.20",
+      "1.34",
+      "0.746",
+      "24.0"
     ],
     "answer": 1,
-    "explanation": "Given: cost 6,000,000; $A = 1\\,500\\,000$; restoration 1,200,000 at year 6; $i = 12\\%$\nFormula: $NPW = -C + A(P/A) - R(P/F)$\nSubstitution: $(P/A) = 4.11141$, $(P/F) = 0.506631$; $-6\\,000\\,000 + 6\\,167\\,111 - 607\\,957$\nAnswer: -₱440,846\n₱167,111 leaves out the restoration. ₱775,068 treats the restoration as income. -₱1,032,889 subtracts the restoration at face value without discounting.",
+    "explanation": "Given: price ₱50 to ₱55; quantity 1,000 to 880\nFormula: $E = \\dfrac{\\Delta Q/\\bar Q}{\\Delta P/\\bar P}$\nSubstitution: $\\dfrac{120/940}{5/52.5} = 0.12766/0.09524$\nAnswer: 1.34\n1.20 divides the changes by the starting values, 12% over 10%. 0.746 inverts the ratio. 24.0 divides the change in units by the change in pesos.",
     "difficulty": "hard",
     "topic": "Engineering economics",
-    "reference": "Net present worth with terminal cost",
+    "reference": "Price elasticity of demand",
     "category": "problem",
     "math": true
   },
@@ -262,35 +262,35 @@
   },
   {
     "id": "esas-b03-067",
-    "question": "A circular viewing window of $0.60\\text{ m}$ diameter is set in the vertical wall of a water tank with its centre $2.5\\text{ m}$ below the free surface. With $g = 9.81\\text{ m/s}^2$ and water at $1\\,000\\text{ kg/m}^3$, what is the total hydrostatic force on it?",
+    "question": "Water flows at $0.10\\text{ m}^3\\text{/s}$ through a horizontal $90^\\circ$ elbow of $200\\text{ mm}$ diameter. The gauge pressure is $150\\text{ kPa}$ at both ends and the density is $1\\,000\\text{ kg/m}^3$. What is the resultant force needed to hold the elbow?",
     "options": [
-      "$3.47\\text{ kN}$",
-      "$6.10\\text{ kN}$",
-      "$27.7\\text{ kN}$",
-      "$6.93\\text{ kN}$"
+      "$0.450\\text{ kN}$",
+      "$6.66\\text{ kN}$",
+      "$5.03\\text{ kN}$",
+      "$7.11\\text{ kN}$"
     ],
     "answer": 3,
-    "explanation": "Given: $d = 0.60\\text{ m}$; centroid depth $2.5\\text{ m}$\nFormula: $F = \\rho g h_c A$\nSubstitution: $F = 1000(9.81)(2.5)(\\pi(0.60)^2/4)$\nAnswer: $6.93\\text{ kN}$\n$6.10\\text{ kN}$ uses the depth of the top edge of the window, 2.2 m. $3.47\\text{ kN}$ halves the force as if the pressure varied from zero. $27.7\\text{ kN}$ uses the diameter as the radius in the area.",
+    "explanation": "Given: $Q = 0.10$; $D = 0.20\\text{ m}$; $p = 150\\text{ kPa}$; $90^\\circ$ turn\nFormula: each direction: $F = pA + \\rho Qv$; resultant $= \\sqrt2 F$\nSubstitution: $A = 0.031416$; $v = 3.183$; $F = 4\\,712 + 318 = 5\\,031\\text{ N}$\nAnswer: $7.11\\text{ kN}$\n$0.450\\text{ kN}$ keeps only the momentum change. $6.66\\text{ kN}$ keeps only the pressure forces. $5.03\\text{ kN}$ is one component, not the resultant.",
     "difficulty": "hard",
     "topic": "Fluid mechanics",
-    "reference": "Hydrostatic force on a submerged area",
+    "reference": "Momentum equation at a pipe bend",
     "category": "problem",
     "math": true
   },
   {
     "id": "esas-b03-068",
-    "question": "A firm borrows at a nominal $12\\%$ compounded monthly and pays back ₱100,000 in one sum after 30 months. How much could have been borrowed today?",
+    "question": "A fund earned $8\\%$ in its first year and $12\\%$ in its second, then lost $5\\%$ in its third. What constant annual rate would have given the same three-year growth?",
     "options": [
-      "₱74,192",
-      "₱76,923",
-      "₱70,000",
-      "₱75,328"
+      "$4.74\\%$",
+      "$5.00\\%$",
+      "$14.9\\%$",
+      "$8.33\\%$"
     ],
     "answer": 0,
-    "explanation": "Given: $F = 100\\,000$; $i = 1\\%$ per month; $n = 30$\nFormula: $P = F(1+i)^{-n}$\nSubstitution: $P = 100\\,000(1.01)^{-30}$\nAnswer: ₱74,192\n₱76,923 discounts with simple interest for 2.5 years, $F/1.30$. ₱75,328 compounds annually for 2.5 years at 12%. ₱70,000 subtracts 30 months of 1% from the face value.",
+    "explanation": "Given: returns of +8%, +12% and -5%\nFormula: $(1 + i)^3 = (1.08)(1.12)(0.95)$\nSubstitution: $1 + i = (1.14912)^{1/3}$\nAnswer: $4.74\\%$\n$5.00\\%$ is the arithmetic mean of the three returns. $14.9\\%$ is the growth over all three years. $8.33\\%$ averages the returns with the loss counted as a gain.",
     "difficulty": "hard",
     "topic": "Engineering economics",
-    "reference": "Single-payment present worth",
+    "reference": "Geometric mean rate of return",
     "category": "problem",
     "math": true
   },
@@ -492,18 +492,18 @@
   },
   {
     "id": "esas-b03-078",
-    "question": "A tank holds $2\\,000\\text{ kg}$ of water as thermal storage at $85^\\circ\\text{C}$. It supplies heat to a building until the water cools to $45^\\circ\\text{C}$. With $c = 4.19\\text{ kJ/(kg}\\cdot\\text{K)}$, how many kilowatt-hours of heat does it deliver?",
+    "question": "Saturated water at $1\\,000\\text{ kPa}$, $h_f = 763\\text{ kJ/kg}$, is blown down into a flash tank at $100\\text{ kPa}$, where $h_f = 417$ and $h_{fg} = 2\\,258\\text{ kJ/kg}$. With no heat loss, what fraction of the water flashes into steam?",
     "options": [
-      "$22.2\\text{ kWh}$",
-      "$335\\text{ kWh}$",
-      "$93.1\\text{ kWh}$",
-      "$198\\text{ kWh}$"
+      "$84.7\\%$",
+      "$45.3\\%$",
+      "$15.3\\%$",
+      "$33.8\\%$"
     ],
     "answer": 2,
-    "explanation": "Given: $m = 2000$; $\\Delta T = 40\\text{ K}$; $c = 4.19$\nFormula: $Q = mc\\Delta T$; $1\\text{ kWh} = 3600\\text{ kJ}$\nSubstitution: $Q = 2000(4.19)(40)/3600$\nAnswer: $93.1\\text{ kWh}$\n$198\\text{ kWh}$ uses the initial temperature, 85 degrees, as the temperature drop. $22.2\\text{ kWh}$ leaves out the specific heat of water. $335\\text{ kWh}$ reports the heat in megajoules.",
+    "explanation": "Given: $h_1 = 763$; at 100 kPa, $h_f = 417$, $h_{fg} = 2\\,258\\text{ kJ/kg}$\nFormula: throttling keeps enthalpy: $x = (h_1 - h_f)/h_{fg}$\nSubstitution: $x = (763 - 417)/2\\,258$\nAnswer: $15.3\\%$\n$84.7\\%$ is the fraction left as liquid. $45.3\\%$ divides the enthalpy drop by the initial enthalpy. $33.8\\%$ divides the whole initial enthalpy by the latent heat.",
     "difficulty": "hard",
     "topic": "Basic thermodynamics",
-    "reference": "Sensible heat storage",
+    "reference": "Flash steam from throttling",
     "category": "problem",
     "math": true
   },
@@ -526,18 +526,18 @@
   },
   {
     "id": "esas-b03-080",
-    "question": "A cable has two insulation layers in series across which a voltage is applied: $2.0\\text{ mm}$ of material of relative permittivity 2.0 and $3.0\\text{ mm}$ of relative permittivity 6.0, treated as flat parallel layers. With $10\\text{ kV}$ applied, what voltage appears across the thinner layer?",
+    "question": "A thin semiconductor slab $0.40\\text{ mm}$ thick carries $20\\text{ mA}$ with a $0.50\\text{ T}$ magnetic field normal to its face. It has $1.2\\times10^{22}$ free electrons per cubic metre, each of charge $1.6\\times10^{-19}\\text{ C}$. What Hall voltage appears across it?",
     "options": [
-      "$6.67\\text{ kV}$",
-      "$2.50\\text{ kV}$",
-      "$4.00\\text{ kV}$",
-      "$3.33\\text{ kV}$"
+      "$13.0\\text{ mV}$",
+      "$26.0\\text{ mV}$",
+      "$0.0130\\text{ mV}$",
+      "$0.00521\\text{ mV}$"
     ],
     "answer": 0,
-    "explanation": "Given: $d_1 = 2.0$, $\\epsilon_1 = 2$; $d_2 = 3.0$, $\\epsilon_2 = 6$; $V = 10\\text{ kV}$\nFormula: series layers carry the same flux density, so $V_i \\propto d_i/\\epsilon_i$\nSubstitution: $d/\\epsilon = 1.0$ and $0.5$; $V_1 = 10(1.0/1.5)$\nAnswer: $6.67\\text{ kV}$\n$4.00\\text{ kV}$ splits by thickness only. $3.33\\text{ kV}$ gives the voltage on the thicker layer. $2.50\\text{ kV}$ splits in proportion to the permittivities and ignores thickness, $10(2/8)$.",
+    "explanation": "Given: $I = 20\\text{ mA}$; $B = 0.50\\text{ T}$; $t = 0.40\\text{ mm}$; $n = 1.2\\times10^{22}\\text{ m}^{-3}$\nFormula: $V_H = \\dfrac{IB}{nqt}$\nSubstitution: $V_H = \\dfrac{(0.020)(0.50)}{(1.2\\times10^{22})(1.6\\times10^{-19})(0.40\\times10^{-3})}$\nAnswer: $13.0\\text{ mV}$\n$26.0\\text{ mV}$ uses half the thickness. $0.0130\\text{ mV}$ puts in the thickness as $0.40\\text{ m}$. $0.00521\\text{ mV}$ leaves the thickness out.",
     "difficulty": "hard",
     "topic": "Materials and environmental science",
-    "reference": "Layered dielectrics",
+    "reference": "Hall effect",
     "category": "problem",
     "math": true
   },
@@ -648,12 +648,12 @@
     "question": "The graph shows the position of a test carriage on a straight rail. What is its speed during the interval from $4\\text{ s}$ to $10\\text{ s}$?",
     "options": [
       "$3.00\\text{ m/s}$",
-      "$2.40\\text{ m/s}$",
+      "$0.300\\text{ m/s}$",
       "$1.50\\text{ m/s}$",
       "$0.750\\text{ m/s}$"
     ],
     "answer": 2,
-    "explanation": "Given: the graph is straight from $(4, 12)$ to $(10, 3)$\nFormula: speed $=$ magnitude of the slope$= |\\Delta x/\\Delta t|$\nSubstitution: $|3 - 12|/(10 - 4) = 9/6$\nAnswer: $1.50\\text{ m/s}$\n$2.40\\text{ m/s}$ divides the starting position by the elapsed time of 5 s, $12/5$. $3.00\\text{ m/s}$ is the speed in the first stage, $12/4$. $0.750\\text{ m/s}$ divides the change in position by the whole 12 s of the graph.",
+    "explanation": "Given: the graph is straight from $(4, 12)$ to $(10, 3)$\nFormula: speed $=$ magnitude of the slope$= |\\Delta x/\\Delta t|$\nSubstitution: $|3 - 12|/(10 - 4) = 9/6$\nAnswer: $1.50\\text{ m/s}$\n$0.300\\text{ m/s}$ divides the position at 10 s by the time, $3/10$, instead of taking the slope. $3.00\\text{ m/s}$ is the speed in the first stage, $12/4$. $0.750\\text{ m/s}$ divides the change in position by the whole 12 s of the graph.",
     "difficulty": "medium",
     "topic": "Physics for engineers",
     "reference": "Motion graphs",
@@ -919,18 +919,18 @@
   },
   {
     "id": "esas-b03-100",
-    "question": "A metal bar is stretched within its elastic range and grows longer. What happens to its width, and which property relates the two strains?",
+    "question": "A copper busbar in tension has a small round hole drilled at mid-width for a bolt that carries none of the load. Where is the tensile stress highest, and why?",
     "options": [
-      "It stays the same, related by the bulk modulus of the material",
-      "It grows wider, related by Poisson's ratio of the material",
-      "It grows narrower, related by the shear modulus of the material",
-      "It grows narrower, related by Poisson's ratio of the material"
+      "At the hole's edge in line with the pull, as the load strikes the hole head on",
+      "Midway from the hole to each outer edge, as the two halves of the bar bend there",
+      "Uniformly over the net section, as a ductile metal never concentrates stress",
+      "At the hole's edge on the cross-wise diameter, as the stress flow crowds around it"
     ],
     "answer": 3,
-    "explanation": "Stretching along the axis shrinks the cross-section, and Poisson's ratio is the negative ratio of lateral to axial strain. The bar does not widen, the shear modulus relates shear stress to shear strain, and the bulk modulus relates pressure to volume change.",
+    "explanation": "A hole forces the lines of stress to crowd past its sides, so within the elastic range the peak is at the ends of the diameter across the load, about three times the nominal value for a small hole in a wide plate. The points in line with the pull are relieved, and ductility lets the peak level off only after local yielding.",
     "difficulty": "medium",
     "topic": "Mechanics of deformable bodies",
-    "reference": "Poisson's ratio",
+    "reference": "Stress concentration at a hole",
     "category": "theory"
   }
 ]
