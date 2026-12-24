@@ -1,0 +1,2317 @@
+[
+  {
+    "id": "cstr-277",
+    "question": "A concentrically prestressed rectangular concrete beam ($b = 250\\text{ mm}$, $h = 450\\text{ mm}$) carries an initial prestressing force $P_i = 600\\text{ kN}$ at the centroid. On a simple span of $L = 6\\text{ m}$, it supports a total service uniform load of $w = 18\\text{ kN/m}$ (self-weight included). Taking prestress losses as $15\\%$ and using the sign convention compression positive, tension negative, what is the bottom-fiber stress at midspan at service?",
+    "options": [
+      "$-4.27\\text{ MPa}$",
+      "$-5.07\\text{ MPa}$",
+      "$-14.13\\text{ MPa}$",
+      "$-14.67\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 250\\text{ mm}$, $h = 450\\text{ mm}$, $P_i = 600\\text{ kN}$, $L = 6\\text{ m}$, $w = 18\\text{ kN/m}$, loss $= 15\\%$\nFormula: $P_e = 0.85 P_i$, $A = bh$, $S = bh^2/6$, $M = wL^2/8$, $f_{bot} = P_e/A - M/S$\nSubstitution: $P_e = 510\\,000\\text{ N}$, $A = 112\\,500\\text{ mm}^2$, $S = 8.4375 \\times 10^6\\text{ mm}^3$, $M = 81 \\times 10^6\\text{ N}\\cdot\\text{mm}$; $f_{bot} = 4.533 - 9.600$\nAnswer: $f_{bot} = -5.07\\text{ MPa}$ (tension)\n$-4.27\\text{ MPa}$ omits the $15\\%$ prestress loss and uses $P_i$. $-14.13\\text{ MPa}$ reverses the sign of the axial compression term to $-P_e/A$. $-14.67\\text{ MPa}$ uses $wL^2/4$ instead of $wL^2/8$ for the midspan moment.",
+    "difficulty": "easy",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: combined axial and flexural stresses",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 250,
+        "h": 450
+      },
+      "bars": [
+        {
+          "count": 1,
+          "dia": 20,
+          "y": 225,
+          "label": "Tendon at centroid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-278",
+    "question": "The simply supported prestressed concrete beam shown ($b = 300\\text{ mm}$, $h = 600\\text{ mm}$, $L = 10\\text{ m}$) has a straight tendon placed $e = 180\\text{ mm}$ below the centroid with an initial prestressing force $P_i = 1200\\text{ kN}$. At transfer, only the beam's self-weight of $w_D = 4.32\\text{ kN/m}$ acts. Using compression negative and tension positive, what is the top-fiber stress at midspan at transfer?",
+    "options": [
+      "$2.33\\text{ MPa}$",
+      "$5.33\\text{ MPa}$",
+      "$3.33\\text{ MPa}$",
+      "$9.00\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 300\\text{ mm}$, $h = 600\\text{ mm}$, $L = 10\\text{ m}$, $e = 180\\text{ mm}$, $P_i = 1200\\text{ kN}$, $w_D = 4.32\\text{ kN/m}$\nFormula: $A = bh$, $S = bh^2/6$, $M_D = w_D L^2/8$, $f_{top} = -P_i/A + P_i e/S - M_D/S$\nSubstitution: $A = 180\\,000\\text{ mm}^2$, $S = 18 \\times 10^6\\text{ mm}^3$, $M_D = 54 \\times 10^6\\text{ N}\\cdot\\text{mm}$; $f_{top} = -6.667 + 12.000 - 3.000$\nAnswer: $f_{top} = +2.33\\text{ MPa}$ (tension)\n$5.33\\text{ MPa}$ neglects the self-weight moment $M_D$ at transfer. $3.33\\text{ MPa}$ uses $w_D L^2/12$ for the self-weight moment. $9.00\\text{ MPa}$ omits the uniform axial compression term $-P_i/A$.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: stresses at transfer",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 10,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 10,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 10,
+          "w1": 4.32,
+          "label": "4.32 kN/m (self-weight)"
+        }
+      ],
+      "dims": [
+        0,
+        10
+      ]
+    }
+  },
+  {
+    "id": "cstr-279",
+    "question": "A simply supported prestressed concrete beam has cross-sectional area $A = 200\\,000\\text{ mm}^2$, moment of inertia $I = 6.0 \\times 10^9\\text{ mm}^4$, and centroid-to-bottom-fiber distance $y_b = 280\\text{ mm}$. The tendon is placed $e = 160\\text{ mm}$ below the centroid. Using compression negative and tension positive, what initial prestressing force $P_i$ is required so that the bottom-fiber stress at midspan under a total service moment $M_T = 240\\text{ kN}\\cdot\\text{m}$ is zero, assuming $18\\%$ total prestress losses?",
+    "options": [
+      "$898\\text{ kN}$",
+      "$1096\\text{ kN}$",
+      "$2732\\text{ kN}$",
+      "$1336\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A = 200\\,000\\text{ mm}^2$, $I = 6.0 \\times 10^9\\text{ mm}^4$, $y_b = 280\\text{ mm}$, $e = 160\\text{ mm}$, $M_T = 240\\text{ kN}\\cdot\\text{m}$, loss $= 18\\%$\nFormula: $f_{bot} = -P_e/A - P_e e y_b / I + M_T y_b / I = 0$; $P_i = P_e / 0.82$\nSubstitution: $M_T y_b / I = 11.20\\text{ MPa}$; $1/A + e y_b / I = 5.0 \\times 10^{-6} + 7.467 \\times 10^{-6} = 1.2467 \\times 10^{-5}\\text{ mm}^{-2}$; $P_e = 898.4\\text{ kN}$; $P_i = 898.4 / 0.82$\nAnswer: $P_i = 1096\\text{ kN}$\n$898\\text{ kN}$ is the effective force $P_e$ without dividing by $(1 - 0.18)$. $2732\\text{ kN}$ omits the eccentricity term $P_e e y_b / I$. $1336\\text{ kN}$ divides $P_e$ by $0.82^2$ (applying the loss factor twice).",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: zero-tension service design",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-280",
+    "question": "A simply supported post-tensioned concrete beam spans $L = 12\\text{ m}$ and has a parabolic tendon profile with zero eccentricity at both supports and $e = 220\\text{ mm}$ below the centroid at midspan. Neglecting friction along the span, what effective prestressing force $P_e$ is needed to exactly balance a uniform downward load of $w = 22\\text{ kN/m}$ (self-weight included)?",
+    "options": [
+      "$150\\text{ kN}$",
+      "$3600\\text{ kN}$",
+      "$1800\\text{ kN}$",
+      "$2200\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 12\\text{ m}$, $e = 0.220\\text{ m}$, $w = 22\\text{ kN/m}$\nFormula: $w = \\dfrac{8 P_e e}{L^2} \\implies P_e = \\dfrac{w L^2}{8 e}$\nSubstitution: $P_e = \\dfrac{22(12)^2}{8(0.220)} = \\dfrac{3168}{1.76}$\nAnswer: $P_e = 1800\\text{ kN}$\n$150\\text{ kN}$ forgets to square the span $L$. $3600\\text{ kN}$ uses $4$ instead of $8$ in the denominator. $2200\\text{ kN}$ uses $e = 0.18\\text{ m}$ (or misapplies the $8$ factor as $22 \\times 100$).",
+    "difficulty": "easy",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: load-balancing method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 12,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 12,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 12,
+          "w1": 22,
+          "label": "22 kN/m"
+        }
+      ],
+      "dims": [
+        0,
+        12
+      ]
+    }
+  },
+  {
+    "id": "cstr-281",
+    "question": "A simply supported prestressed beam ($b = 350\\text{ mm}$, $h = 700\\text{ mm}$, $L = 14\\text{ m}$) has a parabolic tendon with zero eccentricity at the supports and $e = 240\\text{ mm}$ below the centroid at midspan. After all losses, the effective prestressing force is $P_e = 1500\\text{ kN}$, and the total service uniform load is $w = 30\\text{ kN/m}$ (self-weight included). Using compression negative, tension positive, and the load-balancing method, what is the net bottom-fiber stress at midspan at service?",
+    "options": [
+      "$7.00\\text{ MPa}$",
+      "$19.59\\text{ MPa}$",
+      "$13.12\\text{ MPa}$",
+      "$32.19\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 350\\text{ mm}$, $h = 700\\text{ mm}$, $L = 14\\text{ m}$, $e = 240\\text{ mm}$, $P_e = 1500\\text{ kN}$, $w = 30\\text{ kN/m}$\nFormula: $w_{bal} = \\dfrac{8 P_e e}{L^2}$, $w_{net} = w - w_{bal}$, $M_{net} = \\dfrac{w_{net} L^2}{8}$, $f_{bot} = -\\dfrac{P_e}{A} + \\dfrac{M_{net}}{S}$\nSubstitution: $w_{bal} = 14.694\\text{ kN/m}$, $w_{net} = 15.306\\text{ kN/m}$, $M_{net} = 375\\text{ kN}\\cdot\\text{m}$; $A = 245\\,000\\text{ mm}^2$, $S = 28.583 \\times 10^6\\text{ mm}^3$; $f_{bot} = -6.122 + 13.120$\nAnswer: $f_{bot} = +7.00\\text{ MPa}$ (tension)\n$19.59\\text{ MPa}$ omits the upward balanced load $w_{bal}$ and uses the full $30\\text{ kN/m}$ load. $13.12\\text{ MPa}$ omits the uniform axial compression $-P_e/A$. $32.19\\text{ MPa}$ adds the prestress eccentricity moment $P_e e$ to the service moment instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: load-balancing stress analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-282",
+    "question": "A pretensioned rectangular concrete beam ($b = 300\\text{ mm}$, $h = 500\\text{ mm}$) has tendons of total area $A_{ps} = 1100\\text{ mm}^2$ located $e = 120\\text{ mm}$ below the centroid, stressed to $f_{pi} = 1300\\text{ MPa}$ just before transfer. At transfer, the midspan self-weight moment is $M_D = 45\\text{ kN}\\cdot\\text{m}$. Take $E_{ci} = 25\\,000\\text{ MPa}$ and $E_s = 195\\,000\\text{ MPa}$, and use $P_i = A_{ps} f_{pi}$ without iterative reduction. What is the prestress loss due to elastic shortening at midspan?",
+    "options": [
+      "$74.4\\text{ MPa}$",
+      "$125.8\\text{ MPa}$",
+      "$139.2\\text{ MPa}$",
+      "$112.3\\text{ MPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b = 300\\text{ mm}$, $h = 500\\text{ mm}$, $e = 120\\text{ mm}$, $A_{ps} = 1100\\text{ mm}^2$, $f_{pi} = 1300\\text{ MPa}$, $M_D = 45\\text{ kN}\\cdot\\text{m}$, $E_{ci} = 25\\,000\\text{ MPa}$, $E_s = 195\\,000\\text{ MPa}$\nFormula: $n = E_s / E_{ci}$, $P_i = A_{ps} f_{pi}$, $f_{cgp} = \\dfrac{P_i}{A} + \\dfrac{P_i e^2}{I} - \\dfrac{M_D e}{I}$, $\\Delta f_{pES} = n f_{cgp}$\nSubstitution: $n = 7.8$, $P_i = 1.43 \\times 10^6\\text{ N}$, $A = 150\\,000\\text{ mm}^2$, $I = 3.125 \\times 10^9\\text{ mm}^4$; $f_{cgp} = 9.533 + 6.590 - 1.728 = 14.395\\text{ MPa}$; $\\Delta f_{pES} = 7.8(14.395)$\nAnswer: $\\Delta f_{pES} = 112.3\\text{ MPa}$\n$74.4\\text{ MPa}$ includes only the axial stress $P_i/A$ in $f_{cgp}$. $125.8\\text{ MPa}$ omits the relieving self-weight moment $M_D$. $139.2\\text{ MPa}$ adds the self-weight term $+M_D e/I$ instead of subtracting it.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: elastic shortening loss",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-283",
+    "question": "A post-tensioned tendon of length $L = 28\\text{ m}$ with $E_p = 195\\,000\\text{ MPa}$ is stressed to $1350\\text{ MPa}$ at the jacking end. When the anchorage wedges seat, an anchorage slip of $\\Delta_s = 6\\text{ mm}$ occurs. Neglecting friction along the duct, what is the uniform prestress loss in the tendon due to anchorage seating?",
+    "options": [
+      "$41.8\\text{ MPa}$",
+      "$20.9\\text{ MPa}$",
+      "$83.6\\text{ MPa}$",
+      "$48.2\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 28\\,000\\text{ mm}$, $E_p = 195\\,000\\text{ MPa}$, $\\Delta_s = 6\\text{ mm}$\nFormula: $\\Delta f_{pA} = \\dfrac{E_p \\Delta_s}{L}$\nSubstitution: $\\Delta f_{pA} = \\dfrac{195\\,000(6)}{28\\,000}$\nAnswer: $\\Delta f_{pA} = 41.8\\text{ MPa}$\n$20.9\\text{ MPa}$ uses half the slip ($3\\text{ mm}$). $83.6\\text{ MPa}$ doubles the slip to $12\\text{ mm}$. $48.2\\text{ MPa}$ divides the jacking stress $1350\\text{ MPa}$ by the numerical span $28$.",
+    "difficulty": "easy",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: anchorage seating loss",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-284",
+    "question": "A post-tensioned tendon has length $L = 36\\text{ m}$ from the jacking end to the dead end and undergoes a total angular change of $\\alpha = 0.24\\text{ rad}$. Take the wobble coefficient $K = 0.0020\\text{ m}^{-1}$ and curvature friction coefficient $\\mu = 0.20$. If the jacking force at the live end is $P_j = 1800\\text{ kN}$, what is the tendon force at the dead end immediately after jacking (before anchorage seating)?",
+    "options": [
+      "$1716\\text{ kN}$",
+      "$1675\\text{ kN}$",
+      "$1596\\text{ kN}$",
+      "$1371\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 36\\text{ m}$, $\\alpha = 0.24\\text{ rad}$, $K = 0.0020\\text{ m}^{-1}$, $\\mu = 0.20$, $P_j = 1800\\text{ kN}$\nFormula: $P_x = P_j e^{-(\\mu\\alpha + K x)}$\nSubstitution: $\\mu\\alpha + K x = 0.20(0.24) + 0.0020(36) = 0.048 + 0.072 = 0.120$; $P_x = 1800 e^{-0.120}$\nAnswer: $P_x = 1596\\text{ kN}$\n$1716\\text{ kN}$ omits the wobble term $Kx$. $1675\\text{ kN}$ omits the curvature term $\\mu\\alpha$. $1371\\text{ kN}$ omits the angular change $\\alpha$ and uses $e^{-(\\mu + Kx)}$.",
+    "difficulty": "hard",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: friction and wobble loss",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-285",
+    "question": "A simply supported Class U (uncracked) prestressed concrete beam ($b = 300\\text{ mm}$, $h = 550\\text{ mm}$, $L = 9\\text{ m}$) has an effective prestress $P_e = 960\\text{ kN}$ at eccentricity $e = 150\\text{ mm}$ below the centroid. Under NSCP 2015 serviceability limits with $f'_c = 40\\text{ MPa}$, extreme fiber tension is limited to $0.62\\sqrt{f'_c}$ and total service compression to $0.60 f'_c$. Using compression positive and tension negative, what is the maximum total service uniform load $w$ (self-weight included) the beam can carry without exceeding the bottom-fiber tension limit?",
+    "options": [
+      "$22.9\\text{ kN/m}$",
+      "$14.5\\text{ kN/m}$",
+      "$28.8\\text{ kN/m}$",
+      "$41.4\\text{ kN/m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b = 300\\text{ mm}$, $h = 550\\text{ mm}$, $L = 9\\text{ m}$, $P_e = 960\\text{ kN}$, $e = 150\\text{ mm}$, $f'_c = 40\\text{ MPa}$\nFormula: $f_{t,\\text{allow}} = -0.62\\sqrt{f'_c}$; $f_{bot} = \\dfrac{P_e}{A} + \\dfrac{P_e e}{S} - \\dfrac{M}{S} \\ge f_{t,\\text{allow}}$; $w = \\dfrac{8 M_{\\max}}{L^2}$\nSubstitution: $A = 165\\,000\\text{ mm}^2$, $S = 15.125 \\times 10^6\\text{ mm}^3$, $f_{t,\\text{allow}} = -3.921\\text{ MPa}$; $P_e/A + P_e e/S = 5.818 + 9.521 = 15.339\\text{ MPa}$; $M_{\\max} = (15.339 + 3.921)(15.125 \\times 10^6) = 291.3\\text{ kN}\\cdot\\text{m}$; $w = 8(291.3)/9^2$\nAnswer: $w = 28.8\\text{ kN/m}$\n$22.9\\text{ kN/m}$ allows zero tension at the bottom fiber instead of $0.62\\sqrt{f'_c}$. $14.5\\text{ kN/m}$ omits the prestress eccentricity term $P_e e/S$. $41.4\\text{ kN/m}$ is the load corresponding to the $0.60 f'_c$ top-fiber compression limit.",
+    "difficulty": "hard",
+    "topic": "Prestressed concrete",
+    "reference": "NSCP 2015 (ACI 318-14 based), service stress limits",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 300,
+        "h": 550
+      },
+      "bars": [
+        {
+          "count": 4,
+          "dia": 15,
+          "y": 125,
+          "label": "Tendon (e = 150 mm)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-286",
+    "question": "The prestressed rectangular concrete beam shown ($b = 250\\text{ mm}$, $h = 500\\text{ mm}$) has an effective prestressing force $P_e = 750\\text{ kN}$ acting at $e = 140\\text{ mm}$ below the centroid. Using $f'_c = 35\\text{ MPa}$ and a modulus of rupture $f_r = 0.62\\sqrt{f'_c}$, what is the flexural cracking moment $M_{cr}$ of the section?",
+    "options": [
+      "$167.5\\text{ kN}\\cdot\\text{m}$",
+      "$205.7\\text{ kN}\\cdot\\text{m}$",
+      "$100.7\\text{ kN}\\cdot\\text{m}$",
+      "$38.2\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 250\\text{ mm}$, $h = 500\\text{ mm}$, $P_e = 750\\text{ kN}$, $e = 140\\text{ mm}$, $f'_c = 35\\text{ MPa}$\nFormula: $f_r = 0.62\\sqrt{f'_c}$; $M_{cr} = \\left(\\dfrac{P_e}{A} + \\dfrac{P_e e}{S} + f_r\\right) S$\nSubstitution: $A = 125\\,000\\text{ mm}^2$, $S = 10.417 \\times 10^6\\text{ mm}^3$, $f_r = 3.668\\text{ MPa}$; $P_e/A + P_e e/S = 6.000 + 10.080 = 16.080\\text{ MPa}$; $M_{cr} = (16.080 + 3.668)(10.417 \\times 10^6)$\nAnswer: $M_{cr} = 205.7\\text{ kN}\\cdot\\text{m}$\n$167.5\\text{ kN}\\cdot\\text{m}$ is the decompression moment (omits $f_r$). $100.7\\text{ kN}\\cdot\\text{m}$ omits the eccentricity term $P_e e/S$. $38.2\\text{ kN}\\cdot\\text{m}$ is the cracking moment of the nonprestressed section ($f_r S$).",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "NSCP 2015, cracking moment of prestressed sections",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 250,
+        "h": 500
+      },
+      "bars": [
+        {
+          "count": 3,
+          "dia": 15,
+          "y": 110,
+          "label": "Tendon (e = 140 mm)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-287",
+    "question": "A bonded prestressed rectangular beam has $b = 350\\text{ mm}$, $d_p = 580\\text{ mm}$, and $A_{ps} = 1120\\text{ mm}^2$ of Grade 270 low-relaxation strand ($f_{pu} = 1860\\text{ MPa}$, $\\gamma_p = 0.28$). Concrete strength is $f'_c = 42\\text{ MPa}$ ($\\beta_1 = 0.75$). Using the NSCP 2015 approximate equation $f_{ps} = f_{pu}\\left[1 - \\frac{\\gamma_p}{\\beta_1}\\rho_p\\frac{f_{pu}}{f'_c}\\right]$ and $\\phi = 0.90$ (tension-controlled), what is the design flexural strength $\\phi M_n$?",
+    "options": [
+      "$859\\text{ kN}\\cdot\\text{m}$",
+      "$955\\text{ kN}\\cdot\\text{m}$",
+      "$931\\text{ kN}\\cdot\\text{m}$",
+      "$730\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 350\\text{ mm}$, $d_p = 580\\text{ mm}$, $A_{ps} = 1120\\text{ mm}^2$, $f_{pu} = 1860\\text{ MPa}$, $\\gamma_p = 0.28$, $f'_c = 42\\text{ MPa}$, $\\beta_1 = 0.75$, $\\phi = 0.90$\nFormula: $\\rho_p = \\dfrac{A_{ps}}{b d_p}$, $f_{ps} = f_{pu}\\left(1 - \\dfrac{\\gamma_p}{\\beta_1}\\rho_p\\dfrac{f_{pu}}{f'_c}\\right)$, $a = \\dfrac{A_{ps} f_{ps}}{0.85 f'_c b}$, $\\phi M_n = \\phi A_{ps} f_{ps}\\left(d_p - \\dfrac{a}{2}\\right)$\nSubstitution: $\\rho_p = 0.005517$, $f_{ps} = 1690.3\\text{ MPa}$, $a = 151.5\\text{ mm}$; $\\phi M_n = 0.90(1120)(1690.3)(580 - 75.76)$\nAnswer: $\\phi M_n = 859\\text{ kN}\\cdot\\text{m}$\n$955\\text{ kN}\\cdot\\text{m}$ is the nominal strength $M_n$ without $\\phi = 0.90$. $931\\text{ kN}\\cdot\\text{m}$ uses $f_{pu}$ instead of $f_{ps}$. $730\\text{ kN}\\cdot\\text{m}$ uses $d_p - a$ instead of $d_p - a/2$ for the internal lever arm.",
+    "difficulty": "hard",
+    "topic": "Prestressed concrete",
+    "reference": "NSCP 2015 (ACI 318-14 based), nominal flexural strength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-288",
+    "question": "Why is high-strength prestressing steel (such as Grade 270 strand with $f_{pu} = 1860\\text{ MPa}$) essential in prestressed concrete instead of ordinary reinforcing bars ($f_y = 415\\text{ MPa}$)?",
+    "options": [
+      "Ordinary reinforcing bars cannot bond to high-strength concrete mixes used in precast plants",
+      "Time-dependent and elastic losses consume most of the stress available in ordinary reinforcing steel",
+      "High-strength steel has a much higher modulus of elasticity that prevents beam deflection",
+      "Ordinary reinforcing bars become brittle when tensioned inside post-tensioning ducts"
+    ],
+    "answer": 1,
+    "explanation": "Combined elastic shortening, creep, shrinkage, and relaxation losses typically total $200$ to $350\\text{ MPa}$. If ordinary Grade 415 steel were tensioned below yield, almost all of its prestress would vanish after losses, whereas high-strength strand retains most of its initial stress.\nOrdinary deformed bars bond well to high-strength concrete; prestressing strand has a slightly lower modulus ($\\approx 195\\text{ GPa}$) than deformed bars ($200\\text{ GPa}$); and ordinary steel is ductile rather than brittle under tension.",
+    "difficulty": "easy",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: material requirements",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-289",
+    "question": "How is the prestressing force transferred to the concrete in a bonded post-tensioned member compared with a pretensioned member?",
+    "options": [
+      "Pretensioned members transfer force solely through end bearing plates, while post-tensioned members rely only on friction",
+      "Pretensioned members transfer force by bond along the ends, while post-tensioned members use end anchorages before grouting",
+      "Both systems transfer prestress exclusively through mechanical wedges cast inside the formwork before pouring",
+      "Post-tensioned members cannot use draped tendon profiles, whereas pretensioned members use parabolic ducts"
+    ],
+    "answer": 1,
+    "explanation": "In pretensioning, strands are tensioned before casting and released after the concrete gains strength, transferring force by bond over a transfer length. In post-tensioning, tendons are tensioned against hardened concrete and locked off at end anchorages before the ducts are grouted.\nEnd bearing plates belong to post-tensioning, not pretensioning; wedges are not cast inside pretensioned concrete; and post-tensioned ducts are commonly draped parabolically.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: pretensioning vs. post-tensioning",
+    "category": "theory"
+  },
+  {
+    "id": "cstr-290",
+    "question": "For a rectangular concrete cross-section of depth $h$, the kern points lie at $h/6$ above and below the centroid. What is the mechanical significance of keeping the resultant compressive force within the kern?",
+    "options": [
+      "Shear stresses across the web become zero at every section",
+      "The entire cross-section remains in compression with no tensile stress",
+      "The neutral axis shifts to the centroid regardless of applied bending moment",
+      "Elastic shortening and creep losses are completely eliminated"
+    ],
+    "answer": 1,
+    "explanation": "By $f = -P/A \\pm P e_{res} y / I$, when the resultant eccentricity $e_{res} \\le I/(A y) = h/6$, the flexural term never exceeds the axial compression term, so no tension develops anywhere on the cross-section.\nShear depends on $V$, not the kern; the neutral axis moves toward the extreme fiber as $e_{res}$ approaches $h/6$; and sustained compression still causes elastic shortening and creep.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: kern points and stress distribution",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-291",
+    "question": "During the jacking of a post-tensioned tendon, which two geometric effects cause friction loss along the length of the duct?",
+    "options": [
+      "Creep of the concrete under sustained load and shrinkage of the grout",
+      "Intentional curvature of the tendon profile and unintended wobble of the duct",
+      "Elastic shortening of the concrete and relaxation of the prestressing steel",
+      "Seating slip of the anchorage wedges and Poisson expansion of the strand"
+    ],
+    "answer": 1,
+    "explanation": "Friction loss in post-tensioning arises from two sources: intentional angular change $\\alpha$ along the draped profile ($\\mu\\alpha$) and unintended misalignment or wobble along the duct length $x$ ($Kx$).\nCreep, shrinkage, and relaxation are time-dependent losses; elastic shortening occurs as concrete compresses; and wedge seating is a localized anchorage slip loss.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: friction and wobble mechanisms",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-292",
+    "question": "The prestressed concrete T-beam shown ($b_f = 600\\text{ mm}$, $t_f = 120\\text{ mm}$, $b_w = 200\\text{ mm}$, $h = 520\\text{ mm}$) has an initial prestressing force $P_i = 1100\\text{ kN}$ acting $e = 160\\text{ mm}$ below the centroid. At transfer, the midspan self-weight moment is $M_D = 32\\text{ kN}\\cdot\\text{m}$. Using compression positive and tension negative, what is the bottom-fiber stress at midspan at transfer?",
+    "options": [
+      "$19.76\\text{ MPa}$",
+      "$22.55\\text{ MPa}$",
+      "$25.33\\text{ MPa}$",
+      "$14.87\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b_f = 600$, $t_f = 120$, $b_w = 200$, $h = 520\\text{ mm}$; $P_i = 1100\\text{ kN}$, $e = 160\\text{ mm}$, $M_D = 32\\text{ kN}\\cdot\\text{m}$\nFormula: $A = b_f t_f + b_w(h - t_f)$, $y_b = \\dfrac{\\sum A_i y_i}{A}$, $I = \\sum(I_i + A_i d_i^2)$, $f_{bot} = \\dfrac{P_i}{A} + \\dfrac{P_i e y_b}{I} - \\dfrac{M_D y_b}{I}$\nSubstitution: $A = 152\\,000\\text{ mm}^2$, $y_b = 323.16\\text{ mm}$, $I = 3.715 \\times 10^9\\text{ mm}^4$; $f_{bot} = 7.237 + 15.311 - 2.784$\nAnswer: $f_{bot} = 19.76\\text{ MPa}$ (compression)\n$22.55\\text{ MPa}$ omits the self-weight moment $M_D$. $25.33\\text{ MPa}$ adds $M_D y_b/I$ instead of subtracting it. $14.87\\text{ MPa}$ uses the top-fiber distance $y_t = 196.84\\text{ mm}$ in place of $y_b$.",
+    "difficulty": "hard",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: T-section stress at transfer",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "tee",
+        "bf": 600,
+        "tf": 120,
+        "bw": 200,
+        "h": 520
+      },
+      "bars": [
+        {
+          "count": 4,
+          "dia": 15,
+          "y": 163,
+          "label": "Tendon (e = 160 mm)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-293",
+    "question": "A pretensioned rectangular concrete beam ($b = 250\\text{ mm}$, $h = 500\\text{ mm}$) has $f'_{ci} = 28\\text{ MPa}$ at transfer. Under NSCP 2015, the allowable extreme-fiber compression at transfer is $0.60 f'_{ci}$. If the tendon is placed $e = 120\\text{ mm}$ below the centroid and the midspan self-weight moment at transfer is $M_D = 25\\text{ kN}\\cdot\\text{m}$, using compression positive and tension negative, what is the maximum initial prestressing force $P_i$ allowed by the bottom-fiber compression limit?",
+    "options": [
+      "$861\\text{ kN}$",
+      "$984\\text{ kN}$",
+      "$738\\text{ kN}$",
+      "$2400\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 250\\text{ mm}$, $h = 500\\text{ mm}$, $f'_{ci} = 28\\text{ MPa}$, $e = 120\\text{ mm}$, $M_D = 25\\text{ kN}\\cdot\\text{m}$\nFormula: $f_{ci,\\text{allow}} = 0.60 f'_{ci}$, $P_i\\left(\\dfrac{1}{A} + \\dfrac{e}{S}\\right) - \\dfrac{M_D}{S} \\le f_{ci,\\text{allow}}$\nSubstitution: $A = 125\\,000\\text{ mm}^2$, $S = 10.417 \\times 10^6\\text{ mm}^3$, $f_{ci,\\text{allow}} = 16.8\\text{ MPa}$, $M_D/S = 2.40\\text{ MPa}$; $P_i = \\dfrac{16.8 + 2.40}{8.0 \\times 10^{-6} + 11.52 \\times 10^{-6}}$\nAnswer: $P_i = 984\\text{ kN}$\n$861\\text{ kN}$ omits the relieving self-weight moment $M_D$. $738\\text{ kN}$ subtracts $M_D/S$ from $16.8\\text{ MPa}$ instead of adding it. $2400\\text{ kN}$ omits the eccentricity term $e/S$.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "NSCP 2015, transfer compression limit",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-294",
+    "question": "A pretensioned concrete beam is stressed to an initial tendon stress of $f_{pi} = 1380\\text{ MPa}$. The estimated prestress losses are $95\\text{ MPa}$ from elastic shortening, $110\\text{ MPa}$ from concrete creep, $65\\text{ MPa}$ from concrete shrinkage, and $42\\text{ MPa}$ from steel relaxation. What is the total percentage loss of prestress?",
+    "options": [
+      "$15.7\\%$",
+      "$19.6\\%$",
+      "$22.6\\%$",
+      "$77.4\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $f_{pi} = 1380\\text{ MPa}$, $\\Delta f_{ES} = 95$, $\\Delta f_{CR} = 110$, $\\Delta f_{SH} = 65$, $\\Delta f_{RE} = 42\\text{ MPa}$\nFormula: $\\text{Loss (\\%)} = \\dfrac{\\Delta f_{ES} + \\Delta f_{CR} + \\Delta f_{SH} + \\Delta f_{RE}}{f_{pi}} \\times 100\\%$\nSubstitution: $\\Delta f_{total} = 95 + 110 + 65 + 42 = 312\\text{ MPa}$; $\\text{Loss} = \\dfrac{312}{1380} \\times 100\\%$\nAnswer: $22.6\\%$\n$15.7\\%$ omits the elastic shortening loss. $19.6\\%$ omits the steel relaxation loss. $77.4\\%$ is the remaining effective prestress percentage rather than the loss.",
+    "difficulty": "easy",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: total prestress loss",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-295",
+    "question": "The simply supported prestressed concrete beam shown spans $L = 10\\text{ m}$ and carries a single concentrated downward load of $P = 160\\text{ kN}$ at midspan (neglect self-weight). A harped tendon is placed with zero eccentricity at both supports and $e = 250\\text{ mm}$ below the centroid at midspan. What effective prestressing force $P_e$ is required to balance the midspan load?",
+    "options": [
+      "$800\\text{ kN}$",
+      "$3200\\text{ kN}$",
+      "$6400\\text{ kN}$",
+      "$1600\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 10\\text{ m}$, $P = 160\\text{ kN}$, $e = 0.250\\text{ m}$\nFormula: Upward kink force at midspan $= \\dfrac{4 P_e e}{L} = P \\implies P_e = \\dfrac{P L}{4 e}$\nSubstitution: $P_e = \\dfrac{160(10)}{4(0.250)}$\nAnswer: $P_e = 1600\\text{ kN}$\n$800\\text{ kN}$ uses $8$ in the denominator as for a parabolic tendon. $3200\\text{ kN}$ uses $2$ instead of $4$ in the denominator. $6400\\text{ kN}$ omits the factor of $4$ altogether.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: load balancing for harped tendons",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 10,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 10,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 5,
+          "value": 160,
+          "label": "160 kN"
+        }
+      ],
+      "dims": [
+        0,
+        5,
+        10
+      ]
+    }
+  },
+  {
+    "id": "cstr-296",
+    "question": "The simply supported prestressed beam shown ($L = 12\\text{ m}$) carries two equal downward concentrated loads of $90\\text{ kN}$ each at the third points ($4\\text{ m}$ from each support; neglect self-weight). The tendon is harped at the third points with zero eccentricity at both supports and $e = 200\\text{ mm}$ below the centroid across the middle third. What effective prestressing force $P_e$ is required to balance both loads?",
+    "options": [
+      "$1800\\text{ kN}$",
+      "$900\\text{ kN}$",
+      "$3600\\text{ kN}$",
+      "$1350\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 12\\text{ m}$, $a = 4\\text{ m}$, $P = 90\\text{ kN}$ at each third point, $e = 0.200\\text{ m}$\nFormula: Upward force at each harp point $= P_e \\dfrac{e}{a} = P \\implies P_e = \\dfrac{P a}{e}$\nSubstitution: $P_e = \\dfrac{90(4)}{0.200}$\nAnswer: $P_e = 1800\\text{ kN}$\n$900\\text{ kN}$ doubles the eccentricity to $0.400\\text{ m}$. $3600\\text{ kN}$ uses the total load $180\\text{ kN}$ at a single harp point. $1350\\text{ kN}$ uses the single-point midspan formula $PL/(4e)$ with $P = 90\\text{ kN}$ and $L = 12\\text{ m}$.",
+    "difficulty": "hard",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: two-point harped tendon load balancing",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 12,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 12,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 4,
+          "value": 90,
+          "label": "90 kN"
+        },
+        {
+          "kind": "point",
+          "at": 8,
+          "value": 90,
+          "label": "90 kN"
+        }
+      ],
+      "dims": [
+        0,
+        4,
+        8,
+        12
+      ]
+    }
+  },
+  {
+    "id": "cstr-297",
+    "question": "A prestressed concrete beam has cross-sectional area $A = 160\\,000\\text{ mm}^2$ and top section modulus $S_t = 14.0 \\times 10^6\\text{ mm}^3$. Its effective prestressing force is $P_e = 1050\\text{ kN}$ at $e = 130\\text{ mm}$ below the centroid. At midspan, the dead-load moment is $M_D = 110\\text{ kN}\\cdot\\text{m}$ and the live-load moment is $M_L = 140\\text{ kN}\\cdot\\text{m}$. Using compression positive and tension negative, what is the top-fiber stress under total service load?",
+    "options": [
+      "$4.67\\text{ MPa}$",
+      "$14.67\\text{ MPa}$",
+      "$8.11\\text{ MPa}$",
+      "$34.17\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A = 160\\,000\\text{ mm}^2$, $S_t = 14.0 \\times 10^6\\text{ mm}^3$, $P_e = 1050\\text{ kN}$, $e = 130\\text{ mm}$, $M_D = 110\\text{ kN}\\cdot\\text{m}$, $M_L = 140\\text{ kN}\\cdot\\text{m}$\nFormula: $f_{top} = \\dfrac{P_e}{A} - \\dfrac{P_e e}{S_t} + \\dfrac{M_D + M_L}{S_t}$\nSubstitution: $f_{top} = \\dfrac{1\\,050\\,000}{160\\,000} - \\dfrac{1\\,050\\,000(130)}{14.0 \\times 10^6} + \\dfrac{250 \\times 10^6}{14.0 \\times 10^6} = 6.563 - 9.750 + 17.857$\nAnswer: $f_{top} = 14.67\\text{ MPa}$ (compression)\n$4.67\\text{ MPa}$ includes only the dead-load moment $M_D$ (sustained load). $8.11\\text{ MPa}$ omits the uniform axial compression $P_e/A$. $34.17\\text{ MPa}$ reverses the sign of the eccentricity term to $+P_e e/S_t$.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "NSCP 2015, service-load compressive stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-298",
+    "question": "A simply supported pretensioned beam ($L = 10\\text{ m}$, $E_{ci} = 26\\,000\\text{ MPa}$, $I = 3.2 \\times 10^9\\text{ mm}^4$) has a straight tendon with constant eccentricity $e = 140\\text{ mm}$ below the centroid and initial prestressing force $P_i = 900\\text{ kN}$. The uniform self-weight is $w_D = 4.5\\text{ kN/m}$. Using elastic deflection formulas ($\\Delta_p = \\frac{P_i e L^2}{8 E_{ci} I}$ upward and $\\Delta_D = \\frac{5 w_D L^4}{384 E_{ci} I}$ downward), what is the net upward camber at midspan at transfer?",
+    "options": [
+      "$18.93\\text{ mm}$",
+      "$25.97\\text{ mm}$",
+      "$11.89\\text{ mm}$",
+      "$5.58\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 10\\,000\\text{ mm}$, $E_{ci} = 26\\,000\\text{ MPa}$, $I = 3.2 \\times 10^9\\text{ mm}^4$, $e = 140\\text{ mm}$, $P_i = 900\\,000\\text{ N}$, $w_D = 4.5\\text{ N/mm}$\nFormula: $\\Delta_{net} = \\dfrac{P_i e L^2}{8 E_{ci} I} - \\dfrac{5 w_D L^4}{384 E_{ci} I}$\nSubstitution: $\\Delta_p = \\dfrac{900\\,000(140)(10\\,000)^2}{8(26\\,000)(3.2 \\times 10^9)} = 18.930\\text{ mm}$; $\\Delta_D = \\dfrac{5(4.5)(10\\,000)^4}{384(26\\,000)(3.2 \\times 10^9)} = 7.043\\text{ mm}$\nAnswer: $\\Delta_{net} = 11.89\\text{ mm}$ (upward)\n$18.93\\text{ mm}$ omits the downward self-weight deflection. $25.97\\text{ mm}$ adds the self-weight deflection instead of subtracting it. $5.58\\text{ mm}$ uses $12$ instead of $8$ in the prestress camber denominator.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: camber at transfer",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-299",
+    "question": "A simply supported prestressed concrete beam must resist a dead-load moment $M_D = 90\\text{ kN}\\cdot\\text{m}$ (acting at transfer) and a live-load moment $M_L = 180\\text{ kN}\\cdot\\text{m}$. Prestress losses are $R = 15\\%$ ($P_e = 0.85 P_i$). Using compression positive and tension negative, the bottom-fiber stress must not exceed $f_{ci,\\text{allow}} = 16.8\\text{ MPa}$ at transfer and must remain $\\ge 0$ (no tension) at full service load. What is the minimum required bottom section modulus $S_b$?",
+    "options": [
+      "$11.52 \\times 10^6\\text{ mm}^3$",
+      "$18.91 \\times 10^6\\text{ mm}^3$",
+      "$12.61 \\times 10^6\\text{ mm}^3$",
+      "$13.55 \\times 10^6\\text{ mm}^3$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $M_D = 90\\text{ kN}\\cdot\\text{m}$, $M_L = 180\\text{ kN}\\cdot\\text{m}$, $R = 0.15$, $f_{ci,\\text{allow}} = 16.8\\text{ MPa}$\nFormula: From $f_{bot,\\text{service}} \\ge 0$ and $f_{bot,\\text{transfer}} \\le f_{ci,\\text{allow}}$: $S_b \\ge \\dfrac{R M_D + M_L}{(1 - R) f_{ci,\\text{allow}}}$\nSubstitution: $S_b \\ge \\dfrac{0.15(90 \\times 10^6) + 180 \\times 10^6}{0.85(16.8)} = \\dfrac{193.5 \\times 10^6}{14.28}$\nAnswer: $S_b = 13.55 \\times 10^6\\text{ mm}^3$\n$11.52 \\times 10^6\\text{ mm}^3$ omits the $(1 - R)$ factor in the denominator. $18.91 \\times 10^6\\text{ mm}^3$ uses the full $M_D + M_L$ in the numerator instead of $R M_D + M_L$. $12.61 \\times 10^6\\text{ mm}^3$ omits the $R M_D$ term in the numerator.",
+    "difficulty": "hard",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: minimum section modulus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-300",
+    "question": "A post-tensioned tendon with total steel area $A_{ps} = 987\\text{ mm}^2$ is anchored at an initial stress of $f_{pi} = 1320\\text{ MPa}$. If total time-dependent losses from creep, shrinkage, and relaxation equal $210\\text{ MPa}$, what is the effective prestressing force $P_e$?",
+    "options": [
+      "$1096\\text{ kN}$",
+      "$1303\\text{ kN}$",
+      "$1510\\text{ kN}$",
+      "$207\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A_{ps} = 987\\text{ mm}^2$, $f_{pi} = 1320\\text{ MPa}$, $\\Delta f_{loss} = 210\\text{ MPa}$\nFormula: $f_{pe} = f_{pi} - \\Delta f_{loss}$, $P_e = A_{ps} f_{pe}$\nSubstitution: $f_{pe} = 1320 - 210 = 1110\\text{ MPa}$; $P_e = 987(1110) / 1000$\nAnswer: $P_e = 1096\\text{ kN}$\n$1303\\text{ kN}$ is the initial force $P_i$ without subtracting losses. $1510\\text{ kN}$ adds the loss instead of subtracting it. $207\\text{ kN}$ is the force lost rather than the remaining effective force.",
+    "difficulty": "easy",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: effective prestress force",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-301",
+    "question": "In a pretensioned concrete member, which prestress loss occurs immediately when the strands are cut and transferred to the concrete?",
+    "options": [
+      "Long-term relaxation of the prestressing steel",
+      "Elastic shortening of the concrete member",
+      "Drying shrinkage of the hardened concrete",
+      "Creep of the concrete under sustained load"
+    ],
+    "answer": 1,
+    "explanation": "When pretensioned strands are released, the concrete immediately compresses elastically, shortening the bonded strands and reducing their stress at transfer.\nRelaxation, drying shrinkage, and creep are all time-dependent losses that develop over months and years.",
+    "difficulty": "easy",
+    "topic": "Prestressed concrete",
+    "reference": "NSCP 2015, immediate prestress losses",
+    "category": "theory"
+  },
+  {
+    "id": "cstr-302",
+    "question": "Why is a parabolic tendon profile preferred over a straight tendon in a simply supported prestressed concrete beam carrying a uniform gravity load?",
+    "options": [
+      "It eliminates all elastic shortening and anchorage seating losses at the ends",
+      "It produces a uniform upward equivalent load that counteracts the applied gravity load",
+      "It keeps the concrete section modulus constant along variable-depth haunches",
+      "It allows ordinary deformed reinforcing bars to replace high-strength strands"
+    ],
+    "answer": 1,
+    "explanation": "A parabolic tendon exerts an upward distributed load $w_{bal} = 8Pe/L^2$ along the span, directly counteracting a uniform downward load, and reduces eccentricity near the supports where gravity moments are zero.\nCurved tendons do not eliminate elastic shortening or seating losses, do not alter geometric section modulus, and still require high-strength steel.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: tendon profile selection",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-303",
+    "question": "In a bonded post-tensioned concrete beam, what is the primary structural and durability purpose of injecting cementitious grout into the tendon ducts after stressing?",
+    "options": [
+      "To lubricate the strands so they can slip freely under live loads",
+      "To bond the tendon to the concrete and protect the steel from corrosion",
+      "To increase the anchorage seating slip and reduce jacking force",
+      "To replace the concrete cover required against fire exposure"
+    ],
+    "answer": 1,
+    "explanation": "Grouting fills the void around the post-tensioned strands, protecting the high-strength steel against corrosion and establishing strain compatibility (bond) with the concrete at ultimate flexural strength.\nBond prevents free slip rather than promoting it; grouting occurs after anchoring; and it does not replace required concrete cover.",
+    "difficulty": "medium",
+    "topic": "Prestressed concrete",
+    "reference": "Prestressed concrete: post-tensioning grouting",
+    "category": "theory"
+  },
+  {
+    "id": "cstr-304",
+    "question": "When a prestressed concrete flexural member is classified as Class U (uncracked) under NSCP 2015, how are extreme-fiber stresses at service load calculated?",
+    "options": [
+      "Using a cracked transformed section neglecting concrete in tension",
+      "Using gross uncracked section properties with linear-elastic superposition",
+      "Using the Whitney rectangular stress block with reduced concrete strength",
+      "Using plastic hinge redistribution at the midspan critical section"
+    ],
+    "answer": 1,
+    "explanation": "For Class U members (service tension $\\le 0.62\\sqrt{f'_c}$), the concrete is assumed uncracked, so service-load stresses are computed using gross (uncracked) section properties and linear-elastic superposition.\nCracked transformed sections apply to Class C (cracked) members, while the Whitney stress block and plastic hinges apply to ultimate strength rather than serviceability.",
+    "difficulty": "hard",
+    "topic": "Prestressed concrete",
+    "reference": "NSCP 2015 (ACI 318-14 based), Class U serviceability",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-305",
+    "question": "An A992 steel wide-flange column ($F_y = 345\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$) has $A = 9100\\text{ mm}^2$, $r_x = 112\\text{ mm}$, and $r_y = 63.5\\text{ mm}$. It has an unbraced length of $L = 4.5\\text{ m}$ about both axes with pinned ends ($K_x = K_y = 1.0$). By NSCP 2015 LRFD ($\\phi_c = 0.90$, $F_e = \\pi^2 E / (KL/r)^2$, $F_{cr} = 0.658^{F_y/F_e} F_y$ for $KL/r \\le 4.71\\sqrt{E/F_y}$), what is the design compressive strength $\\phi_c P_n$?",
+    "options": [
+      "$2174\\text{ kN}$",
+      "$2511\\text{ kN}$",
+      "$1957\\text{ kN}$",
+      "$2823\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A = 9100\\text{ mm}^2$, $r_y = 63.5\\text{ mm}$, $L = 4500\\text{ mm}$, $K = 1.0$, $F_y = 345\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$, $\\phi_c = 0.90$\nFormula: $KL/r_y$, $F_e = \\dfrac{\\pi^2 E}{(KL/r)^2}$, $F_{cr} = 0.658^{F_y/F_e} F_y$, $\\phi_c P_n = \\phi_c F_{cr} A$\nSubstitution: $KL/r_y = 70.87 \\le 4.71\\sqrt{200\\,000/345} = 113.4$ (inelastic); $F_e = 393.1\\text{ MPa}$, $F_{cr} = 238.9\\text{ MPa}$; $\\phi_c P_n = 0.90(238.9)(9100)/1000$\nAnswer: $\\phi_c P_n = 1957\\text{ kN}$\n$2174\\text{ kN}$ is the nominal strength $P_n$ without $\\phi_c = 0.90$. $2511\\text{ kN}$ uses the strong-axis radius $r_x = 112\\text{ mm}$ instead of $r_y$. $2823\\text{ kN}$ applies the elastic buckling formula $0.877 F_e$ in the inelastic range.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), flexural buckling of columns",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "wide-flange",
+        "bf": 254,
+        "tf": 16,
+        "tw": 10,
+        "d": 260
+      }
+    }
+  },
+  {
+    "id": "cstr-306",
+    "question": "The hollow structural steel box column shown ($200\\text{ mm} \\times 200\\text{ mm} \\times 10\\text{ mm}$, $A = 7600\\text{ mm}^2$, $r = 77.7\\text{ mm}$, $F_y = 345\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$) has an unbraced height of $L = 5.0\\text{ m}$, fixed at the base and free at the top (design $K = 2.1$). By NSCP 2015 ASD ($\\Omega_c = 1.67$, $F_e = \\pi^2 E / (KL/r)^2$, $F_{cr} = 0.877 F_e$ for $KL/r > 4.71\\sqrt{E/F_y}$), what is the allowable compressive strength $P_n / \\Omega_c$?",
+    "options": [
+      "$413\\text{ kN}$",
+      "$492\\text{ kN}$",
+      "$1160\\text{ kN}$",
+      "$431\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A = 7600\\text{ mm}^2$, $r = 77.7\\text{ mm}$, $K = 2.1$, $L = 5000\\text{ mm}$, $F_y = 345\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$, $\\Omega_c = 1.67$\nFormula: $KL/r$, $F_e = \\dfrac{\\pi^2 E}{(KL/r)^2}$, $F_{cr} = 0.877 F_e$, $P_a = \\dfrac{F_{cr} A}{\\Omega_c}$\nSubstitution: $KL/r = 135.14 > 4.71\\sqrt{200\\,000/345} = 113.4$ (elastic); $F_e = 108.1\\text{ MPa}$, $F_{cr} = 94.80\\text{ MPa}$; $P_a = 94.80(7600)/(1.67 \\times 1000)$\nAnswer: $P_a = 431\\text{ kN}$\n$413\\text{ kN}$ uses the inelastic formula $0.658^{F_y/F_e} F_y$ beyond the slenderness limit. $492\\text{ kN}$ omits the $0.877$ factor in $F_{cr}$. $1160\\text{ kN}$ uses $K = 1.0$ instead of $2.1$.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), elastic column buckling",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "box",
+        "b": 200,
+        "h": 200,
+        "t": 10
+      }
+    }
+  },
+  {
+    "id": "cstr-307",
+    "question": "A pinned-base, laterally braced-at-midheight A36 steel column ($F_y = 248\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$, $A = 10\\,300\\text{ mm}^2$, $r_x = 132\\text{ mm}$, $r_y = 52.0\\text{ mm}$) has $K_x L_x = 9.0\\text{ m}$ ($K_x = 1.0$, $L_x = 9.0\\text{ m}$) and $K_y L_y = 3.2\\text{ m}$ ($K_y = 0.80$, $L_y = 4.0\\text{ m}$). Using NSCP 2015 LRFD ($\\phi_c = 0.90$, $F_e = \\pi^2 E/(KL/r)^2$, $F_{cr} = 0.658^{F_y/F_e} F_y$ when $KL/r \\le 4.71\\sqrt{E/F_y}$), determine the design axial capacity $\\phi_c P_n$.",
+    "options": [
+      "$1800\\text{ kN}$",
+      "$1884\\text{ kN}$",
+      "$2000\\text{ kN}$",
+      "$2299\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A = 10\\,300\\text{ mm}^2$, $r_x = 132\\text{ mm}$, $r_y = 52.0\\text{ mm}$, $K_x L_x = 9000\\text{ mm}$, $K_y L_y = 3200\\text{ mm}$, $F_y = 248\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$, $\\phi_c = 0.90$\nFormula: $(KL/r)_{\\max} = \\max(K_x L_x/r_x, K_y L_y/r_y)$, $F_e = \\dfrac{\\pi^2 E}{(KL/r)^2}$, $F_{cr} = 0.658^{F_y/F_e} F_y$, $\\phi_c P_n = \\phi_c F_{cr} A$\nSubstitution: $(KL/r)_x = 68.18 > (KL/r)_y = 61.54$, so strong-axis buckling governs ($\\le 4.71\\sqrt{200\\,000/248} = 133.8$); $F_e = 424.6\\text{ MPa}$, $F_{cr} = 194.2\\text{ MPa}$; $\\phi_c P_n = 0.90(194.2)(10\\,300)/1000$\nAnswer: $\\phi_c P_n = 1800\\text{ kN}$\n$1884\\text{ kN}$ uses the weak-axis slenderness $(KL/r)_y$ without checking $(KL/r)_x$. $2000\\text{ kN}$ is the nominal strength $P_n$ without $\\phi_c = 0.90$. $2299\\text{ kN}$ uses the full yield strength $\\phi_c F_y A$ without buckling reduction.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), governing slenderness ratio",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "wide-flange",
+        "bf": 203,
+        "tf": 16,
+        "tw": 10,
+        "d": 310
+      }
+    }
+  },
+  {
+    "id": "cstr-308",
+    "question": "An A992 steel wide-flange beam ($F_y = 345\\text{ MPa}$) is compact and continuously laterally braced. Its section moduli are $S_x = 1.25 \\times 10^6\\text{ mm}^3$ and $Z_x = 1.42 \\times 10^6\\text{ mm}^3$. By NSCP 2015 LRFD ($M_n = F_y Z_x$, $\\phi_b = 0.90$), what is the design flexural strength $\\phi_b M_n$?",
+    "options": [
+      "$388.1\\text{ kN}\\cdot\\text{m}$",
+      "$440.9\\text{ kN}\\cdot\\text{m}$",
+      "$489.9\\text{ kN}\\cdot\\text{m}$",
+      "$431.3\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F_y = 345\\text{ MPa}$, $Z_x = 1.42 \\times 10^6\\text{ mm}^3$, $\\phi_b = 0.90$\nFormula: $\\phi_b M_n = \\phi_b F_y Z_x$\nSubstitution: $\\phi_b M_n = 0.90(345)(1.42 \\times 10^6) / 10^6$\nAnswer: $\\phi_b M_n = 440.9\\text{ kN}\\cdot\\text{m}$\n$388.1\\text{ kN}\\cdot\\text{m}$ uses the elastic section modulus $S_x$ instead of $Z_x$. $489.9\\text{ kN}\\cdot\\text{m}$ is the nominal plastic moment $M_n$ without $\\phi_b$. $431.3\\text{ kN}\\cdot\\text{m}$ omits $\\phi_b$ and uses $S_x$.",
+    "difficulty": "easy",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), plastic moment capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-309",
+    "question": "The simply supported compact steel beam shown spans $L = 8.0\\text{ m}$ and is continuously braced against lateral-torsional buckling. It has $Z_x = 1.80 \\times 10^6\\text{ mm}^3$ and $F_y = 248\\text{ MPa}$. By NSCP 2015 LRFD ($M_n = F_y Z_x$, $\\phi_b = 0.90$), what is the maximum factored uniform load $w_u$ (self-weight included) the beam can support in flexure?",
+    "options": [
+      "$25.1\\text{ kN/m}$",
+      "$55.8\\text{ kN/m}$",
+      "$50.2\\text{ kN/m}$",
+      "$75.3\\text{ kN/m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 8.0\\text{ m}$, $Z_x = 1.80 \\times 10^6\\text{ mm}^3$, $F_y = 248\\text{ MPa}$, $\\phi_b = 0.90$\nFormula: $\\phi_b M_n = \\phi_b F_y Z_x$; $M_u = \\dfrac{w_u L^2}{8} \\le \\phi_b M_n \\implies w_u = \\dfrac{8 \\phi_b M_n}{L^2}$\nSubstitution: $\\phi_b M_n = 0.90(248)(1.80) = 401.76\\text{ kN}\\cdot\\text{m}$; $w_u = \\dfrac{8(401.76)}{8.0^2}$\nAnswer: $w_u = 50.2\\text{ kN/m}$\n$25.1\\text{ kN/m}$ uses $4$ instead of $8$ in the numerator. $55.8\\text{ kN/m}$ omits the resistance factor $\\phi_b = 0.90$. $75.3\\text{ kN/m}$ uses $12$ instead of $8$ in the numerator.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), flexural design of braced beams",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 8,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 8,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 8,
+          "w1": 50.2,
+          "label": "wu"
+        }
+      ],
+      "dims": [
+        0,
+        8
+      ]
+    }
+  },
+  {
+    "id": "cstr-310",
+    "question": "A compact A992 steel wide-flange beam ($F_y = 345\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$) has weak-axis radius of gyration $r_y = 48.0\\text{ mm}$. By NSCP 2015 LRFD ($L_p = 1.76 r_y \\sqrt{E / F_y}$), what is the limiting laterally unbraced length $L_p$ for achieving full plastic moment capacity?",
+    "options": [
+      "$1.16\\text{ m}$",
+      "$5.44\\text{ m}$",
+      "$3.51\\text{ m}$",
+      "$2.03\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r_y = 48.0\\text{ mm}$, $E = 200\\,000\\text{ MPa}$, $F_y = 345\\text{ MPa}$\nFormula: $L_p = 1.76 r_y \\sqrt{\\dfrac{E}{F_y}}$\nSubstitution: $L_p = 1.76(48.0)\\sqrt{\\dfrac{200\\,000}{345}} = 2034\\text{ mm}$\nAnswer: $L_p = 2.03\\text{ m}$\n$1.16\\text{ m}$ omits the $1.76$ coefficient. $5.44\\text{ m}$ uses the column slenderness coefficient $4.71$ instead of $1.76$. $3.51\\text{ m}$ doubles the $1.76$ coefficient (using $3.03$ instead of $1.76$).",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), lateral-torsional buckling limit Lp",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-311",
+    "question": "A rolled A992 steel wide-flange beam ($d = 460\\text{ mm}$, $t_w = 9.0\\text{ mm}$, $F_y = 345\\text{ MPa}$) has web shear coefficient $C_v = 1.0$. By NSCP 2015 LRFD ($V_n = 0.6 F_y A_w C_v$ with $A_w = d t_w$ and $\\phi_v = 1.00$), what is the design shear strength $\\phi_v V_n$?",
+    "options": [
+      "$857\\text{ kN}$",
+      "$771\\text{ kN}$",
+      "$1428\\text{ kN}$",
+      "$571\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $d = 460\\text{ mm}$, $t_w = 9.0\\text{ mm}$, $F_y = 345\\text{ MPa}$, $C_v = 1.0$, $\\phi_v = 1.00$\nFormula: $A_w = d t_w$, $\\phi_v V_n = \\phi_v (0.6 F_y A_w C_v)$\nSubstitution: $A_w = 460(9.0) = 4140\\text{ mm}^2$; $\\phi_v V_n = 1.00(0.6)(345)(4140)(1.0)/1000$\nAnswer: $\\phi_v V_n = 857\\text{ kN}$\n$771\\text{ kN}$ applies $\\phi = 0.90$ instead of $\\phi_v = 1.00$. $1428\\text{ kN}$ omits the $0.6$ shear yield factor. $571\\text{ kN}$ uses the older ASD factor $0.40 F_y$ instead of $0.60 F_y$.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), shear strength of rolled I-shapes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-312",
+    "question": "A braced steel beam-column is subjected to factored axial compression $P_u = 640\\text{ kN}$ and factored strong-axis moment $M_{ux} = 180\\text{ kN}\\cdot\\text{m}$ ($M_{uy} = 0$). By NSCP 2015 LRFD, its design capacities are $\\phi_c P_n = 1600\\text{ kN}$ and $\\phi_b M_{nx} = 360\\text{ kN}\\cdot\\text{m}$. Using the NSCP 2015 interaction equation ($\\frac{P_r}{P_c} + \\frac{8}{9}\\left(\\frac{M_{rx}}{M_{cx}} + \\frac{M_{ry}}{M_{cy}}\\right) \\le 1.0$ for $P_r/P_c \\ge 0.20$), what is the interaction ratio?",
+    "options": [
+      "$0.900$",
+      "$0.844$",
+      "$0.700$",
+      "$0.800$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P_r = 640\\text{ kN}$, $P_c = 1600\\text{ kN}$, $M_{rx} = 180\\text{ kN}\\cdot\\text{m}$, $M_{cx} = 360\\text{ kN}\\cdot\\text{m}$, $M_{ry} = 0$\nFormula: Since $P_r/P_c = 0.40 \\ge 0.20$, $\\text{Ratio} = \\dfrac{P_r}{P_c} + \\dfrac{8}{9}\\dfrac{M_{rx}}{M_{cx}}$\nSubstitution: $\\text{Ratio} = \\dfrac{640}{1600} + \\dfrac{8}{9}\\left(\\dfrac{180}{360}\\right) = 0.400 + 0.444$\nAnswer: $0.844$\n$0.900$ omits the $8/9$ factor on the moment ratio. $0.700$ divides $P_r/P_c$ by $2$ and omits $8/9$ as in the low-axial branch. $0.800$ multiplies the entire sum by $8/9$ instead of only the moment term.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), beam-column interaction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-313",
+    "question": "Under biaxial bending and low axial compression ($P_u = 150\\text{ kN}$, $M_{ux} = 180\\text{ kN}\\cdot\\text{m}$, $M_{uy} = 48\\text{ kN}\\cdot\\text{m}$), a steel member has NSCP 2015 LRFD capacities $\\phi_c P_n = 1500\\text{ kN}$, $\\phi_b M_{nx} = 300\\text{ kN}\\cdot\\text{m}$, and $\\phi_b M_{ny} = 120\\text{ kN}\\cdot\\text{m}$. Applying $\\frac{P_r}{2 P_c} + \\frac{M_{rx}}{M_{cx}} + \\frac{M_{ry}}{M_{cy}} \\le 1.0$ (since $P_r/P_c < 0.20$), compute the combined interaction value.",
+    "options": [
+      "$1.100$",
+      "$0.989$",
+      "$1.050$",
+      "$0.650$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P_r = 150\\text{ kN}$, $P_c = 1500\\text{ kN}$, $M_{rx} = 180\\text{ kN}\\cdot\\text{m}$, $M_{cx} = 300\\text{ kN}\\cdot\\text{m}$, $M_{ry} = 48\\text{ kN}\\cdot\\text{m}$, $M_{cy} = 120\\text{ kN}\\cdot\\text{m}$\nFormula: Since $P_r/P_c = 0.10 < 0.20$, $\\text{Ratio} = \\dfrac{P_r}{2 P_c} + \\dfrac{M_{rx}}{M_{cx}} + \\dfrac{M_{ry}}{M_{cy}}$\nSubstitution: $\\text{Ratio} = \\dfrac{150}{2(1500)} + \\dfrac{180}{300} + \\dfrac{48}{120} = 0.050 + 0.600 + 0.400$\nAnswer: $1.050$ (inadequate)\n$1.100$ omits the factor of $2$ in the axial denominator. $0.989$ applies the $P_r/P_c \\ge 0.20$ branch with $8/9$ on the moments. $0.650$ omits the weak-axis bending term $M_{ry}/M_{cy}$.",
+    "difficulty": "hard",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), biaxial beam-column interaction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-314",
+    "question": "The rectangular timber beam shown ($b = 150\\text{ mm}$, $d = 300\\text{ mm}$) is simply supported over a span of $L = 4.5\\text{ m}$ and carries a uniform service load (self-weight included). Under NSCP 2015 Chapter 6 ASD, the allowable bending stress is $F_b = 12.4\\text{ MPa}$. Based on bending strength only ($f_b = 6M / (b d^2) \\le F_b$), what is the maximum uniform service load $w$ the beam can support?",
+    "options": [
+      "$5.51\\text{ kN/m}$",
+      "$16.53\\text{ kN/m}$",
+      "$13.78\\text{ kN/m}$",
+      "$11.02\\text{ kN/m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b = 150\\text{ mm}$, $d = 300\\text{ mm}$, $L = 4.5\\text{ m}$, $F_b = 12.4\\text{ MPa}$\nFormula: $M_{\\max} = \\dfrac{F_b b d^2}{6}$, $w = \\dfrac{8 M_{\\max}}{L^2}$\nSubstitution: $M_{\\max} = \\dfrac{12.4(150)(300)^2}{6} = 27.90 \\times 10^6\\text{ N}\\cdot\\text{mm} = 27.90\\text{ kN}\\cdot\\text{m}$; $w = \\dfrac{8(27.90)}{4.5^2}$\nAnswer: $w = 11.02\\text{ kN/m}$\n$5.51\\text{ kN/m}$ uses $4$ instead of $8$ in the load formula. $16.53\\text{ kN/m}$ uses $12$ instead of $8$ in the load formula. $13.78\\text{ kN/m}$ uses $10$ instead of $8$ in the load formula.",
+    "difficulty": "easy",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6 (ASD), timber flexural design",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 150,
+        "h": 300
+      }
+    }
+  },
+  {
+    "id": "cstr-315",
+    "question": "The simply supported rectangular timber beam shown ($b = 100\\text{ mm}$, $d = 250\\text{ mm}$, span $L = 4.0\\text{ m}$) carries a uniform service load of $w = 10.5\\text{ kN/m}$ (self-weight included). By NSCP 2015 Chapter 6 ASD, the critical horizontal shear is evaluated at a distance $d$ from the support ($V = w(L/2 - d)$). What is the horizontal shear stress $f_v = 1.5 V / (bd)$ at the critical section?",
+    "options": [
+      "$1.10\\text{ MPa}$",
+      "$1.26\\text{ MPa}$",
+      "$0.74\\text{ MPa}$",
+      "$0.95\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 100\\text{ mm}$, $d = 250\\text{ mm} = 0.25\\text{ m}$, $L = 4.0\\text{ m}$, $w = 10.5\\text{ kN/m}$\nFormula: $V = w\\left(\\dfrac{L}{2} - d\\right)$, $f_v = \\dfrac{1.5 V}{b d}$\nSubstitution: $V = 10.5(2.0 - 0.25) = 18.375\\text{ kN} = 18\\,375\\text{ N}$; $f_v = \\dfrac{1.5(18\\,375)}{100(250)}$\nAnswer: $f_v = 1.10\\text{ MPa}$\n$1.26\\text{ MPa}$ evaluates shear at the support ($V = wL/2$) without the $d$-distance reduction. $0.74\\text{ MPa}$ omits the $1.5$ parabolic shear factor for a rectangle. $0.95\\text{ MPa}$ deducts $2d$ instead of $d$ from $L/2$.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6 (ASD), timber horizontal shear",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 4,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 4,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 4,
+          "w1": 10.5,
+          "label": "10.5 kN/m"
+        }
+      ],
+      "dims": [
+        0,
+        4
+      ]
+    }
+  },
+  {
+    "id": "cstr-316",
+    "question": "A simply supported timber floor joist ($b = 50\\text{ mm}$, $h = 200\\text{ mm}$, span $L = 3.6\\text{ m}$) has $E = 10\\,500\\text{ MPa}$ and carries a uniform service live load of $w_L = 2.4\\text{ kN/m}$. Using NSCP 2015 elastic deflection ($\\Delta = \\frac{5 w_L L^4}{384 E I}$), what is the span-to-deflection ratio $L/\\Delta$?",
+    "options": [
+      "$480$",
+      "$240$",
+      "$1200$",
+      "$30$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 50\\text{ mm}$, $h = 200\\text{ mm}$, $L = 3600\\text{ mm}$, $E = 10\\,500\\text{ MPa}$, $w_L = 2.4\\text{ N/mm}$\nFormula: $I = \\dfrac{b h^3}{12}$, $\\Delta = \\dfrac{5 w_L L^4}{384 E I}$, ratio $= \\dfrac{L}{\\Delta}$\nSubstitution: $I = 33.33 \\times 10^6\\text{ mm}^4$; $\\Delta = \\dfrac{5(2.4)(3600)^4}{384(10\\,500)(33.33 \\times 10^6)} = 15.00\\text{ mm}$; $L/\\Delta = \\dfrac{3600}{15.00}$\nAnswer: $240$\n$480$ uses $b h^3 / 6$ instead of $b h^3 / 12$ for $I$. $1200$ drops the factor $5$ in the numerator of $\\Delta$. $30$ uses $48$ instead of $384$ in the denominator of $\\Delta$.",
+    "difficulty": "hard",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6, timber beam deflection",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-317",
+    "question": "A square timber column ($150\\text{ mm} \\times 150\\text{ mm}$, $L = 3.0\\text{ m}$, pinned at both ends) is designed by NSCP 2015 Chapter 6 ASD. Given an adjusted allowable compressive stress parallel to grain $F'_c = 6.80\\text{ MPa}$ (which already includes the column stability factor $C_P$), what is the allowable axial compressive load $P_a$?",
+    "options": [
+      "$122.4\\text{ kN}$",
+      "$91.6\\text{ kN}$",
+      "$153.0\\text{ kN}$",
+      "$272.0\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b = 150\\text{ mm}$, $d = 150\\text{ mm}$, $F'_c = 6.80\\text{ MPa}$\nFormula: $A = b d$, $P_a = F'_c A$\nSubstitution: $A = 150(150) = 22\\,500\\text{ mm}^2$; $P_a = 6.80(22\\,500)/1000$\nAnswer: $P_a = 153.0\\text{ kN}$\n$122.4\\text{ kN}$ applies an extra $0.80$ factor as for a concrete tied column. $91.6\\text{ kN}$ divides by $\\Omega_c = 1.67$ even though $F'_c$ is already an ASD allowable stress. $272.0\\text{ kN}$ uses a $200\\text{ mm} \\times 200\\text{ mm}$ cross-section.",
+    "difficulty": "easy",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6 (ASD), timber column capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-318",
+    "question": "Why does a wide-flange steel column with identical unbraced lengths and end conditions about both principal axes normally buckle about its weak ($y$-$y$) axis?",
+    "options": [
+      "The flange steel has a lower yield strength than the web steel",
+      "The weak axis has the smaller radius of gyration $r_y$, giving a larger slenderness ratio $KL/r$",
+      "Residual rolling stresses are tensile in the web and compressive only at the mid-depth",
+      "The strong axis resists bending through plastic hinge formation before elastic buckling"
+    ],
+    "answer": 1,
+    "explanation": "For a wide-flange shape, $I_y < I_x$ so $r_y < r_x$. With equal $KL$, $(KL/r)_y > (KL/r)_x$, which lowers the Euler buckling stress $F_e = \\pi^2 E / (KL/r)^2$ and governs compression capacity.\nFlange and web share the same steel grade; residual stresses do not reverse the axis stiffness order; and buckling occurs about the axis of least flexural stiffness.",
+    "difficulty": "easy",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), principal-axis buckling",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-319",
+    "question": "In NSCP 2015 (AISC 360-10 based) steel beam design, what does the plastic section modulus $Z_x$ represent compared with the elastic section modulus $S_x$?",
+    "options": [
+      "The first moment of area about the elastic neutral axis when extreme fibers reach yield",
+      "The sum of the first moments of the compression and tension areas about the plastic neutral axis",
+      "The ratio of web shear area to total flange area for compact I-sections",
+      "The reduced section modulus after deducting bolt holes from the tension flange"
+    ],
+    "answer": 1,
+    "explanation": "When a compact section reaches its full plastic moment $M_p$, the entire cross-section yields in compression or tension ($C = T$), and $Z_x$ equals the sum of the first moments of the two equal-area halves about the plastic neutral axis.\n$S_x$ governs first yield rather than full plastification; web-to-flange ratio relates to shear; and net flange area is a separate fracture check.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), plastic section modulus",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-320",
+    "question": "Under NSCP 2015 Chapter 6 timber beam design, why is the critical section for horizontal shear permitted to be taken at a distance $d$ from the face of the support when loads act on the top edge?",
+    "options": [
+      "Loads applied within $d$ of the support transfer directly into the support by diagonal compression",
+      "Timber has a higher allowable shear stress perpendicular to grain near the beam ends",
+      "Bending moment is maximum at $d$ from the support, which eliminates shear deformation",
+      "Drying checks in lumber never occur within $d$ of the support bearing plate"
+    ],
+    "answer": 0,
+    "explanation": "Loads located within a distance $d$ of the support face are transmitted directly to the support via inclined compression struts, so they do not contribute to horizontal shear along the neutral axis.\nTimber shear strength is not higher near the ends; maximum moment occurs where shear is zero, not at $d$; and end splits/checks are actually common near supports.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6, critical section for timber shear",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-321",
+    "question": "In the NSCP 2015 (AISC 360-10 based) steel column strength curve, what physical behavior distinguishes the inelastic buckling range ($KL/r \\le 4.71\\sqrt{E/F_y}$) from the elastic buckling range?",
+    "options": [
+      "The column reaches full plastic moment at mid-height before any lateral deflection",
+      "Partial yielding from residual stresses and initial out-of-straightness reduces stiffness before buckling",
+      "Local flange buckling always precedes overall flexural buckling in the elastic range",
+      "Shear deformation dominates the critical load in slender columns"
+    ],
+    "answer": 1,
+    "explanation": "In intermediate-length columns ($KL/r \\le 4.71\\sqrt{E/F_y}$), compressive residual stresses plus applied stress cause parts of the cross-section to yield prior to buckling, reducing the effective tangent modulus and giving $F_{cr} = 0.658^{F_y/F_e} F_y$.\nSlender columns buckle elastically without yielding; local buckling is checked separately by width-thickness limits; and shear deformation is negligible in standard rolled columns.",
+    "difficulty": "hard",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), inelastic vs. elastic buckling",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-322",
+    "question": "The welded steel box column shown ($b = 240\\text{ mm}$, $h = 300\\text{ mm}$, wall thickness $t = 12\\text{ mm}$) has an unbraced length of $L = 6.0\\text{ m}$ about both axes, with effective length factors $K_x = 1.0$ (strong axis, depth $h$) and $K_y = 0.75$ (weak axis, width $b$). What is the governing slenderness ratio $KL/r$?",
+    "options": [
+      "$52.5$",
+      "$46.9$",
+      "$62.6$",
+      "$39.4$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 240\\text{ mm}$, $h = 300\\text{ mm}$, $t = 12\\text{ mm}$, $L = 6000\\text{ mm}$, $K_x = 1.0$, $K_y = 0.75$\nFormula: $A = bh - b_i h_i$, $I_x = \\dfrac{bh^3 - b_i h_i^3}{12}$, $I_y = \\dfrac{hb^3 - h_i b_i^3}{12}$, $r = \\sqrt{\\dfrac{I}{A}}$, $(KL/r)_{\\max} = \\max(K_x L/r_x, K_y L/r_y)$\nSubstitution: $b_i = 216\\text{ mm}$, $h_i = 276\\text{ mm}$, $A = 12\\,384\\text{ mm}^2$; $r_x = 114.2\\text{ mm}$, $r_y = 95.9\\text{ mm}$; $(KL/r)_x = 6000/114.2 = 52.53$, $(KL/r)_y = 0.75(6000)/95.9 = 46.94$\nAnswer: $52.5$ (strong axis governs)\n$46.9$ is the weak-axis slenderness ratio $(KL/r)_y$. $62.6$ uses $K_y = 1.0$ instead of $0.75$. $39.4$ applies $K = 0.75$ to the strong axis.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015, slenderness ratio of hollow box columns",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "box",
+        "b": 240,
+        "h": 300,
+        "t": 12
+      }
+    }
+  },
+  {
+    "id": "cstr-323",
+    "question": "An A36 steel column ($F_y = 248\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$) has minimum radius of gyration $r_y = 55\\text{ mm}$ and pinned ends ($K = 1.0$). By NSCP 2015 LRFD, inelastic buckling governs when $KL/r \\le 4.71\\sqrt{E/F_y}$. What is the maximum unbraced length $L$ for which inelastic buckling governs?",
+    "options": [
+      "$6.24\\text{ m}$",
+      "$7.36\\text{ m}$",
+      "$1.56\\text{ m}$",
+      "$2.75\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r_y = 55\\text{ mm}$, $F_y = 248\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$, $K = 1.0$\nFormula: $\\dfrac{K L_{\\max}}{r_y} = 4.71\\sqrt{\\dfrac{E}{F_y}} \\implies L_{\\max} = \\dfrac{4.71 r_y}{K}\\sqrt{\\dfrac{E}{F_y}}$\nSubstitution: $L_{\\max} = 4.71(55)\\sqrt{\\dfrac{200\\,000}{248}} = 7357\\text{ mm}$\nAnswer: $L_{\\max} = 7.36\\text{ m}$\n$6.24\\text{ m}$ uses $F_y = 345\\text{ MPa}$ instead of $248\\text{ MPa}$. $1.56\\text{ m}$ omits the $4.71$ coefficient. $2.75\\text{ m}$ uses the beam coefficient $1.76$ instead of $4.71$.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), inelastic-elastic column transition",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-324",
+    "question": "A compact, laterally braced A36 steel beam ($F_y = 248\\text{ MPa}$, $S_x = 920 \\times 10^3\\text{ mm}^3$) is evaluated under the older NSCP 2001 ASD provisions, where the allowable bending stress is $F_b = 0.66 F_y$. What is the allowable bending moment $M_a$?",
+    "options": [
+      "$136.9\\text{ kN}\\cdot\\text{m}$",
+      "$205.3\\text{ kN}\\cdot\\text{m}$",
+      "$150.6\\text{ kN}\\cdot\\text{m}$",
+      "$228.2\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F_y = 248\\text{ MPa}$, $S_x = 920 \\times 10^3\\text{ mm}^3$, $F_b = 0.66 F_y$\nFormula: $M_a = F_b S_x = 0.66 F_y S_x$\nSubstitution: $M_a = 0.66(248)(920 \\times 10^3)/10^6$\nAnswer: $M_a = 150.6\\text{ kN}\\cdot\\text{m}$\n$136.9\\text{ kN}\\cdot\\text{m}$ uses $0.60 F_y$ (noncompact ASD limit) instead of $0.66 F_y$. $205.3\\text{ kN}\\cdot\\text{m}$ uses $0.90 F_y S_x$. $228.2\\text{ kN}\\cdot\\text{m}$ is the nominal yield moment $F_y S_x$ without reduction.",
+    "difficulty": "easy",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2001 ASD, allowable flexural stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-325",
+    "question": "A braced steel beam-column carries a factored axial compression $P_u = 720\\text{ kN}$ with no weak-axis moment ($M_{uy} = 0$). By NSCP 2015 LRFD, its design capacities are $\\phi_c P_n = 1800\\text{ kN}$ and $\\phi_b M_{nx} = 450\\text{ kN}\\cdot\\text{m}$. Using the NSCP 2015 interaction equation ($\\frac{P_r}{P_c} + \\frac{8}{9}\\frac{M_{rx}}{M_{cx}} \\le 1.0$ for $P_r/P_c \\ge 0.20$), what is the maximum factored strong-axis moment $M_{ux}$ the member can resist simultaneously?",
+    "options": [
+      "$270.0\\text{ kN}\\cdot\\text{m}$",
+      "$405.0\\text{ kN}\\cdot\\text{m}$",
+      "$240.0\\text{ kN}\\cdot\\text{m}$",
+      "$303.8\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P_r = 720\\text{ kN}$, $P_c = 1800\\text{ kN}$, $M_{cx} = 450\\text{ kN}\\cdot\\text{m}$\nFormula: $P_r/P_c = 0.40 \\ge 0.20 \\implies M_{ux} = \\dfrac{9}{8}\\left(1 - \\dfrac{P_r}{P_c}\\right) M_{cx}$\nSubstitution: $M_{ux} = \\dfrac{9}{8}(1 - 0.40)(450) = \\dfrac{9}{8}(0.60)(450)$\nAnswer: $M_{ux} = 303.8\\text{ kN}\\cdot\\text{m}$\n$270.0\\text{ kN}\\cdot\\text{m}$ omits the $8/9$ factor in the interaction equation. $405.0\\text{ kN}\\cdot\\text{m}$ uses $P_r / (2 P_c)$ from the low-axial branch. $240.0\\text{ kN}\\cdot\\text{m}$ multiplies by $8/9$ instead of dividing by $8/9$.",
+    "difficulty": "hard",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), maximum moment in beam-columns",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-326",
+    "question": "The round hollow steel pipe column shown ($d = 219\\text{ mm}$ outside diameter, $t = 8.2\\text{ mm}$ wall thickness, $A = 5430\\text{ mm}^2$, $r = 74.6\\text{ mm}$) is made of $F_y = 248\\text{ MPa}$ steel with $E = 200\\,000\\text{ MPa}$. It has an unbraced length $L = 4.8\\text{ m}$ and pinned ends ($K = 1.0$). By NSCP 2015 LRFD ($\\phi_c = 0.90$, $F_e = \\pi^2 E/(KL/r)^2$, $F_{cr} = 0.658^{F_y/F_e} F_y$ for $KL/r \\le 4.71\\sqrt{E/F_y}$), what is the design compressive strength $\\phi_c P_n$?",
+    "options": [
+      "$975\\text{ kN}$",
+      "$1083\\text{ kN}$",
+      "$1212\\text{ kN}$",
+      "$2043\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A = 5430\\text{ mm}^2$, $r = 74.6\\text{ mm}$, $L = 4800\\text{ mm}$, $K = 1.0$, $F_y = 248\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$, $\\phi_c = 0.90$\nFormula: $KL/r$, $F_e = \\dfrac{\\pi^2 E}{(KL/r)^2}$, $F_{cr} = 0.658^{F_y/F_e} F_y$, $\\phi_c P_n = \\phi_c F_{cr} A$\nSubstitution: $KL/r = 64.34 \\le 133.8$ (inelastic); $F_e = 476.8\\text{ MPa}$, $F_{cr} = 199.5\\text{ MPa}$; $\\phi_c P_n = 0.90(199.5)(5430)/1000$\nAnswer: $\\phi_c P_n = 975\\text{ kN}$\n$1083\\text{ kN}$ is the nominal strength $P_n$ without $\\phi_c = 0.90$. $1212\\text{ kN}$ uses the yield strength $\\phi_c F_y A$ without buckling reduction. $2043\\text{ kN}$ applies the elastic formula $0.877 F_e$ in the inelastic range.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), circular hollow section column",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 219,
+        "di": 203
+      }
+    }
+  },
+  {
+    "id": "cstr-327",
+    "question": "A simply supported rectangular timber beam of width $b = 120\\text{ mm}$ spans $L = 5.0\\text{ m}$ and carries a uniform service load of $w = 8.0\\text{ kN/m}$ (self-weight included). By NSCP 2015 Chapter 6 ASD with an allowable bending stress $F_b = 11.5\\text{ MPa}$, what is the minimum required beam depth $d$ based on bending?",
+    "options": [
+      "$466\\text{ mm}$",
+      "$330\\text{ mm}$",
+      "$269\\text{ mm}$",
+      "$135\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 120\\text{ mm}$, $L = 5.0\\text{ m}$, $w = 8.0\\text{ kN/m}$, $F_b = 11.5\\text{ MPa}$\nFormula: $M = \\dfrac{w L^2}{8}$, $f_b = \\dfrac{6 M}{b d^2} \\le F_b \\implies d \\ge \\sqrt{\\dfrac{6 M}{b F_b}}$\nSubstitution: $M = \\dfrac{8.0(5.0)^2}{8} = 25.0\\text{ kN}\\cdot\\text{m} = 25.0 \\times 10^6\\text{ N}\\cdot\\text{mm}$; $d \\ge \\sqrt{\\dfrac{6(25.0 \\times 10^6)}{120(11.5)}}$\nAnswer: $d = 330\\text{ mm}$\n$466\\text{ mm}$ uses $wL^2/4$ for the bending moment. $269\\text{ mm}$ uses $wL^2/12$ for the bending moment. $135\\text{ mm}$ omits the factor $6$ in $6M / (b F_b)$.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6 (ASD), sizing timber beams for bending",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-328",
+    "question": "A solid square timber column ($b = 200\\text{ mm}$, $d = 200\\text{ mm}$) has effective length $L_e = 4.2\\text{ m}$, adjusted modulus of elasticity $E'_{min} = 4500\\text{ MPa}$, reference compression capacity $F_c^* = 9.0\\text{ MPa}$, and $c = 0.80$. By NSCP 2015 Chapter 6 ASD, using $F_{cE} = \\frac{0.822 E'_{min}}{(L_e/d)^2}$ and $C_P = \\frac{1 + r}{2c} - \\sqrt{\\left(\\frac{1 + r}{2c}\\right)^2 - \\frac{r}{c}}$ where $r = F_{cE}/F_c^*$, what is the allowable axial load $P_a = F_c^* C_P A$?",
+    "options": [
+      "$360\\text{ kN}$",
+      "$336\\text{ kN}$",
+      "$240\\text{ kN}$",
+      "$262\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b = d = 200\\text{ mm}$, $L_e = 4200\\text{ mm}$, $E'_{min} = 4500\\text{ MPa}$, $F_c^* = 9.0\\text{ MPa}$, $c = 0.80$\nFormula: $F_{cE} = \\dfrac{0.822 E'_{min}}{(L_e/d)^2}$, $r = \\dfrac{F_{cE}}{F_c^*}$, $C_P = \\dfrac{1+r}{2c} - \\sqrt{\\left(\\dfrac{1+r}{2c}\\right)^2 - \\dfrac{r}{c}}$, $P_a = F_c^* C_P A$\nSubstitution: $L_e/d = 21.0$, $F_{cE} = 8.388\\text{ MPa}$, $r = 0.9320$, $C_P = 0.6661$; $P_a = 9.0(0.6661)(40\\,000)/1000$\nAnswer: $P_a = 240\\text{ kN}$\n$360\\text{ kN}$ omits the column stability factor $C_P$ and uses $F_c^* A$. $336\\text{ kN}$ uses the Euler buckling stress $F_{cE} A$ directly without the Ylinen interaction. $262\\text{ kN}$ omits the $0.822$ factor in $F_{cE}$.",
+    "difficulty": "hard",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6 (ASD), timber column stability factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-329",
+    "question": "A simply supported rectangular timber beam ($b = 100\\text{ mm}$, $d = 200\\text{ mm}$, span $L = 3.2\\text{ m}$) has an allowable bending stress $F_b = 13.0\\text{ MPa}$ under NSCP 2015 Chapter 6 ASD. Neglecting self-weight, what is the maximum concentrated service load $P$ the beam can carry at midspan?",
+    "options": [
+      "$21.67\\text{ kN}$",
+      "$5.42\\text{ kN}$",
+      "$16.25\\text{ kN}$",
+      "$10.83\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b = 100\\text{ mm}$, $d = 200\\text{ mm}$, $L = 3.2\\text{ m}$, $F_b = 13.0\\text{ MPa}$\nFormula: $M_{\\max} = \\dfrac{F_b b d^2}{6}$, $M_{\\max} = \\dfrac{P L}{4} \\implies P = \\dfrac{4 M_{\\max}}{L}$\nSubstitution: $M_{\\max} = \\dfrac{13.0(100)(200)^2}{6} = 8.667\\text{ kN}\\cdot\\text{m}$; $P = \\dfrac{4(8.667)}{3.2}$\nAnswer: $P = 10.83\\text{ kN}$\n$21.67\\text{ kN}$ uses $PL/8$ instead of $PL/4$ for the midspan moment. $5.42\\text{ kN}$ uses $PL/2$ for the midspan moment. $16.25\\text{ kN}$ uses $b d^2/4$ instead of $b d^2/6$ for the elastic section modulus.",
+    "difficulty": "easy",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6 (ASD), concentrated load on timber beam",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-330",
+    "question": "In structural stability theory (NSCP 2015 / AISC 360-10), what is the theoretical effective length factor $K$ for a prismatic column with both ends completely fixed against rotation and lateral translation?",
+    "options": [
+      "$0.50$",
+      "$0.70$",
+      "$1.00$",
+      "$2.00$"
+    ],
+    "answer": 0,
+    "explanation": "Inflection points form at the quarter-points ($L/4$ from each fixed end) of a fixed-fixed column, leaving an equivalent pin-ended segment of length $0.50 L$, so the theoretical $K = 0.50$.\n$0.70$ is the theoretical factor for fixed-pinned ends; $1.00$ is for pinned-pinned ends; and $2.00$ is for a fixed-free cantilever column.",
+    "difficulty": "easy",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015, effective length factor K",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-331",
+    "question": "What occurs during lateral-torsional buckling (LTB) of an unbraced steel I-beam subjected to strong-axis bending?",
+    "options": [
+      "The web crushes vertically directly under a concentrated bearing load",
+      "The compression flange deflects laterally out of the plane of bending while the cross-section twists",
+      "The tension flange yields uniformly across the entire span before any deflection occurs",
+      "The beam shears horizontally along the web-to-flange weld at the support"
+    ],
+    "answer": 1,
+    "explanation": "Under bending, the compression flange behaves like a slender column that tries to buckle sideways; because the tension flange remains stable and resists lateral movement, the cross-section simultaneously translates laterally and twists.\nWeb bearing crushing is web crippling; full tension-flange yielding is plastic bending; and horizontal weld failure is shear rupture.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 (AISC 360-10 based), lateral-torsional buckling",
+    "category": "theory"
+  },
+  {
+    "id": "cstr-332",
+    "question": "In NSCP 2015 Chapter 6 timber design, why is the allowable bending stress $F_b$ typically much larger than the allowable horizontal shear stress $F_v$?",
+    "options": [
+      "Wood fibers are much stronger parallel to grain than in shear along the grain",
+      "Timber beams are always reinforced with steel plates along the neutral axis",
+      "Moisture content increases shear strength while decreasing bending stiffness",
+      "Horizontal shear is multiplied by a resistance factor of $0.50$ while bending uses $0.90$"
+    ],
+    "answer": 0,
+    "explanation": "Wood is an anisotropic material whose long longitudinal fibers resist axial tension and compression well, whereas shearing parallel to the grain separates fibers along weaker lignin-bonded planes.\nStandard sawn timber has no steel reinforcement; higher moisture reduces both strengths; and Chapter 6 uses ASD allowable stresses rather than LRFD $\\phi$ factors.",
+    "difficulty": "medium",
+    "topic": "Steel and timber beams and columns",
+    "reference": "NSCP 2015 Chapter 6, anisotropic timber properties",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-333",
+    "question": "The $160\\text{ mm} \\times 10\\text{ mm}$ A36 steel tension plate shown ($F_y = 248\\text{ MPa}$, $F_u = 400\\text{ MPa}$) is connected by two parallel lines of $20\\text{ mm}$ bolts with no stagger. Under NSCP 2015 LRFD, take the hole width for net area as bolt diameter $+ 4\\text{ mm} = 24\\text{ mm}$, $U = 1.0$, $\\phi_t = 0.90$ for yielding, and $\\phi_t = 0.75$ for rupture. Considering only gross yielding and net rupture, what is the design tensile strength $\\phi_t P_n$?",
+    "options": [
+      "$357\\text{ kN}$",
+      "$408\\text{ kN}$",
+      "$336\\text{ kN}$",
+      "$448\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $w = 160\\text{ mm}$, $t = 10\\text{ mm}$, $F_y = 248\\text{ MPa}$, $F_u = 400\\text{ MPa}$, $d_h = 24\\text{ mm}$, $2$ holes across width, $U = 1.0$\nFormula: $\\phi_t P_n = \\min(0.90 F_y A_g,\\ 0.75 F_u U A_n)$\nSubstitution: $A_g = 160(10) = 1600\\text{ mm}^2$; yielding $= 0.90(248)(1600)/1000 = 357.1\\text{ kN}$. $A_n = (160 - 2(24))(10) = 1120\\text{ mm}^2$; rupture $= 0.75(400)(1.0)(1120)/1000 = 336.0\\text{ kN}$ (governs)\nAnswer: $\\phi_t P_n = 336\\text{ kN}$\n$357\\text{ kN}$ is the gross yielding strength, which does not govern. $408\\text{ kN}$ deducts only one bolt hole instead of two. $448\\text{ kN}$ is the nominal rupture strength $F_u A_n$ without $\\phi_t = 0.75$.",
+    "difficulty": "easy",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), tension yielding and rupture",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 220,
+        "height": 160
+      },
+      "bolts": [
+        {
+          "x": 60,
+          "y": 40
+        },
+        {
+          "x": 60,
+          "y": 120
+        },
+        {
+          "x": 130,
+          "y": 40
+        },
+        {
+          "x": 130,
+          "y": 120
+        }
+      ],
+      "boltDia": 20,
+      "load": {
+        "x": 200,
+        "y": 80,
+        "dir": "right",
+        "label": "P"
+      }
+    }
+  },
+  {
+    "id": "cstr-334",
+    "question": "An A572 Grade 50 steel plate ($160\\text{ mm} \\times 12\\text{ mm}$, $F_y = 345\\text{ MPa}$, $F_u = 450\\text{ MPa}$) carries tension through a single centerline row of $22\\text{ mm}$ bolts. Using NSCP 2015 ASD ($\\Omega_t = 1.67$ for yielding, $\\Omega_t = 2.00$ for rupture), hole width $= 22 + 4 = 26\\text{ mm}$ for net area, and $U = 1.0$, what is the allowable tensile strength $P_n / \\Omega_t$?",
+    "options": [
+      "$397\\text{ kN}$",
+      "$433\\text{ kN}$",
+      "$432\\text{ kN}$",
+      "$362\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $w = 160\\text{ mm}$, $t = 12\\text{ mm}$, $F_y = 345\\text{ MPa}$, $F_u = 450\\text{ MPa}$, $d_h = 26\\text{ mm}$, $U = 1.0$\nFormula: $P_a = \\min\\left(\\dfrac{F_y A_g}{1.67},\\ \\dfrac{F_u U A_n}{2.00}\\right)$\nSubstitution: $A_g = 160(12) = 1920\\text{ mm}^2$; yielding $= 345(1920)/(1.67 \\times 1000) = 396.6\\text{ kN}$. $A_n = (160 - 26)(12) = 1608\\text{ mm}^2$; rupture $= 450(1608)/(2.00 \\times 1000) = 361.8\\text{ kN}$ (governs)\nAnswer: $P_a = 362\\text{ kN}$\n$397\\text{ kN}$ is the gross yielding strength, which does not govern. $433\\text{ kN}$ divides the rupture strength by $\\Omega_t = 1.67$ instead of $2.00$. $432\\text{ kN}$ uses the gross area $A_g$ in the rupture check.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), ASD tension capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-335",
+    "question": "An equal-leg steel angle ($A_g = 1920\\text{ mm}^2$, $t = 10\\text{ mm}$, $F_u = 400\\text{ MPa}$, centroid eccentricity $\\bar{x} = 28.2\\text{ mm}$ from the back of the connected leg) is bolted through one leg with a single line of four $20\\text{ mm}$ bolts spaced at $75\\text{ mm}$ on centers ($L = 3 \\times 75 = 225\\text{ mm}$). Using NSCP 2015 LRFD ($\\phi_t = 0.75$, hole width $= 24\\text{ mm}$, $U = 1 - \\bar{x}/L$), what is the design tensile rupture strength $\\phi_t F_u A_e$?",
+    "options": [
+      "$441\\text{ kN}$",
+      "$504\\text{ kN}$",
+      "$588\\text{ kN}$",
+      "$503\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A_g = 1920\\text{ mm}^2$, $t = 10\\text{ mm}$, $d_h = 24\\text{ mm}$, $\\bar{x} = 28.2\\text{ mm}$, $L = 225\\text{ mm}$, $F_u = 400\\text{ MPa}$, $\\phi_t = 0.75$\nFormula: $A_n = A_g - d_h t$, $U = 1 - \\dfrac{\\bar{x}}{L}$, $A_e = U A_n$, $\\phi_t P_n = \\phi_t F_u A_e$\nSubstitution: $A_n = 1920 - 24(10) = 1680\\text{ mm}^2$; $U = 1 - 28.2/225 = 0.8747$; $A_e = 1469.4\\text{ mm}^2$; $\\phi_t P_n = 0.75(400)(1469.4)/1000$\nAnswer: $\\phi_t P_n = 441\\text{ kN}$\n$504\\text{ kN}$ omits the shear lag factor ($U = 1.0$). $588\\text{ kN}$ is the nominal effective rupture strength without $\\phi_t = 0.75$. $503.8\\text{ kN}$ applies $U$ to the gross area $A_g$ without deducting the bolt hole.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), shear lag in bolted angles",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-336",
+    "question": "The $240\\text{ mm} \\times 10\\text{ mm}$ A36 steel tension plate shown ($F_y = 248\\text{ MPa}$, $F_u = 400\\text{ MPa}$) is fastened along three lines with gages $g = 60\\text{ mm}$ between adjacent lines. The middle-line bolt is staggered $s = 30\\text{ mm}$ from the outer-line bolts. Using a hole width of $26\\text{ mm}$ (damage allowance included), $U = 1.0$, and NSCP 2015 LRFD ($\\phi_t = 0.90$ yielding, $\\phi_t = 0.75$ rupture), what is the design tensile strength $\\phi_t P_n$?",
+    "options": [
+      "$536\\text{ kN}$",
+      "$509\\text{ kN}$",
+      "$486\\text{ kN}$",
+      "$678\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $w = 240\\text{ mm}$, $t = 10\\text{ mm}$, $g = 60\\text{ mm}$, $s = 30\\text{ mm}$, $d_h = 26\\text{ mm}$, $F_y = 248\\text{ MPa}$, $F_u = 400\\text{ MPa}$\nFormula: $w_n = w - \\sum d_h + \\sum \\dfrac{s^2}{4g}$; $\\phi_t P_n = \\min(0.90 F_y A_g,\\ 0.75 F_u U A_n)$\nSubstitution: Straight (2 holes): $w_n = 240 - 52 = 188\\text{ mm}$. Zigzag (3 holes, 2 diagonals): $w_n = 240 - 78 + 2(30^2/(4 \\times 60)) = 169.5\\text{ mm}$ (governs), $A_n = 1695\\text{ mm}^2$. Yielding $= 0.90(248)(2400)/1000 = 535.7\\text{ kN}$; rupture $= 0.75(400)(1695)/1000 = 508.5\\text{ kN}$ (governs)\nAnswer: $\\phi_t P_n = 509\\text{ kN}$\n$536\\text{ kN}$ is gross yielding, obtained if only the straight two-hole path is checked. $486\\text{ kN}$ omits the $s^2/(4g)$ stagger terms. $678\\text{ kN}$ is the nominal rupture strength without $\\phi_t = 0.75$.",
+    "difficulty": "hard",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), staggered bolt net area",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 200,
+        "height": 240
+      },
+      "bolts": [
+        {
+          "x": 60,
+          "y": 60
+        },
+        {
+          "x": 90,
+          "y": 120
+        },
+        {
+          "x": 60,
+          "y": 180
+        }
+      ],
+      "boltDia": 22,
+      "load": {
+        "x": 180,
+        "y": 120,
+        "dir": "right",
+        "label": "P"
+      }
+    }
+  },
+  {
+    "id": "cstr-337",
+    "question": "A $200\\text{ mm} \\times 10\\text{ mm}$ A572 Grade 50 steel splice plate ($F_y = 345\\text{ MPa}$, $F_u = 450\\text{ MPa}$) has a single $20\\text{ mm}$ bolt hole (damage allowance included) and shear lag factor $U = 1.0$. Under NSCP 2015 LRFD, splice plates are limited to $A_n \\le 0.85 A_g$, with $\\phi_t = 0.90$ for yielding and $\\phi_t = 0.75$ for rupture. What is the design tensile strength $\\phi_t P_n$ of this splice plate?",
+    "options": [
+      "$621.0\\text{ kN}$",
+      "$607.5\\text{ kN}$",
+      "$573.8\\text{ kN}$",
+      "$765.0\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $w = 200\\text{ mm}$, $t = 10\\text{ mm}$, $d_h = 20\\text{ mm}$, $F_y = 345\\text{ MPa}$, $F_u = 450\\text{ MPa}$, $U = 1.0$\nFormula: $A_n \\le 0.85 A_g$; $\\phi_t P_n = \\min(0.90 F_y A_g,\\ 0.75 F_u U A_n)$\nSubstitution: $A_g = 2000\\text{ mm}^2$; $A_{n,\\text{calc}} = (200 - 20)(10) = 1800\\text{ mm}^2 > 0.85 A_g = 1700\\text{ mm}^2$, so $A_n = 1700\\text{ mm}^2$. Yielding $= 0.90(345)(2000)/1000 = 621.0\\text{ kN}$; rupture $= 0.75(450)(1700)/1000 = 573.8\\text{ kN}$ (governs)\nAnswer: $\\phi_t P_n = 573.8\\text{ kN}$\n$621.0\\text{ kN}$ is gross yielding, which does not govern. $607.5\\text{ kN}$ uses $A_n = 1800\\text{ mm}^2$ without the $0.85 A_g$ splice-plate limit. $765.0\\text{ kN}$ is the nominal rupture strength without $\\phi_t = 0.75$.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (NSCP 510.4), splice plate net area limit",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-338",
+    "question": "The $12\\text{ mm}$ thick A36 steel gusset plate shown ($F_y = 248\\text{ MPa}$, $F_u = 400\\text{ MPa}$) is connected to a tension member by two rows of two $20\\text{ mm}$ bolts (four bolts total) with $60\\text{ mm}$ end distance, $75\\text{ mm}$ pitch, and $80\\text{ mm}$ gage between rows. Using a hole width of $24\\text{ mm}$, $U_{bs} = 1.0$, and NSCP 2015 LRFD ($R_n = 0.6 F_u A_{nv} + U_{bs} F_u A_{nt} \\le 0.6 F_y A_{gv} + U_{bs} F_u A_{nt}$, $\\phi = 0.75$), what is the design block shear strength $\\phi R_n$?",
+    "options": [
+      "$750.9\\text{ kN}$",
+      "$629.3\\text{ kN}$",
+      "$577.4\\text{ kN}$",
+      "$563.2\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $t = 12\\text{ mm}$, $F_y = 248\\text{ MPa}$, $F_u = 400\\text{ MPa}$, end $= 60\\text{ mm}$, pitch $= 75\\text{ mm}$, gage $= 80\\text{ mm}$, $d_h = 24\\text{ mm}$, $U_{bs} = 1.0$, $\\phi = 0.75$\nFormula: $A_{gv} = 2(60+75)t$, $A_{nv} = 2(135 - 1.5 d_h)t$, $A_{nt} = (80 - d_h)t$; $R_n = \\min(0.6 F_u A_{nv}, 0.6 F_y A_{gv}) + U_{bs} F_u A_{nt}$\nSubstitution: $A_{gv} = 3240\\text{ mm}^2$, $A_{nv} = 2376\\text{ mm}^2$, $A_{nt} = 672\\text{ mm}^2$; $0.6 F_u A_{nv} = 570.2\\text{ kN} > 0.6 F_y A_{gv} = 482.1\\text{ kN}$ (shear yielding governs); $R_n = 482.1 + 268.8 = 750.9\\text{ kN}$; $\\phi R_n = 0.75(750.9)$\nAnswer: $\\phi R_n = 563.2\\text{ kN}$\n$750.9\\text{ kN}$ is the nominal block shear strength $R_n$ without $\\phi = 0.75$. $629.3\\text{ kN}$ uses the shear rupture term $0.6 F_u A_{nv}$ without checking the $0.6 F_y A_{gv}$ upper bound. $577.4\\text{ kN}$ deducts $2.0$ holes per shear plane instead of $1.5$ holes.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), block shear rupture",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 200,
+        "height": 180
+      },
+      "bolts": [
+        {
+          "x": 60,
+          "y": 50
+        },
+        {
+          "x": 135,
+          "y": 50
+        },
+        {
+          "x": 60,
+          "y": 130
+        },
+        {
+          "x": 135,
+          "y": 130
+        }
+      ],
+      "boltDia": 20,
+      "load": {
+        "x": 185,
+        "y": 90,
+        "dir": "right",
+        "label": "P"
+      }
+    }
+  },
+  {
+    "id": "cstr-339",
+    "question": "Four $20\\text{ mm}$ diameter A325-N bolts (threads included in the shear plane, $F_{nv} = 372\\text{ MPa}$) fasten the steel lap splice shown in single shear. Assuming bearing does not govern, by NSCP 2015 LRFD ($R_n = F_{nv} A_b$, $\\phi = 0.75$), what is the design shear strength of the four-bolt group?",
+    "options": [
+      "$351\\text{ kN}$",
+      "$701\\text{ kN}$",
+      "$467\\text{ kN}$",
+      "$442\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n = 4$ bolts, $d = 20\\text{ mm}$, $F_{nv} = 372\\text{ MPa}$, $\\phi = 0.75$, single shear\nFormula: $A_b = \\dfrac{\\pi d^2}{4}$, $\\phi R_n = n \\phi F_{nv} A_b$\nSubstitution: $A_b = 314.16\\text{ mm}^2$; $\\phi R_n = 4(0.75)(372)(314.16)/1000$\nAnswer: $\\phi R_n = 351\\text{ kN}$\n$701\\text{ kN}$ assumes double shear instead of single shear. $467\\text{ kN}$ is the nominal shear strength without $\\phi = 0.75$. $442\\text{ kN}$ uses the threads-excluded stress $F_{nv} = 469\\text{ MPa}$.",
+    "difficulty": "easy",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), bolt shear strength",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 200,
+        "height": 150
+      },
+      "bolts": [
+        {
+          "x": 55,
+          "y": 45
+        },
+        {
+          "x": 125,
+          "y": 45
+        },
+        {
+          "x": 55,
+          "y": 105
+        },
+        {
+          "x": 125,
+          "y": 105
+        }
+      ],
+      "boltDia": 20,
+      "load": {
+        "x": 185,
+        "y": 75,
+        "dir": "right",
+        "label": "P"
+      }
+    }
+  },
+  {
+    "id": "cstr-340",
+    "question": "The steel butt splice shown joins a $14\\text{ mm}$ main plate between two $10\\text{ mm}$ cover plates using six $22\\text{ mm}$ A325-X bolts (threads excluded from shear planes, $F_{nv} = 469\\text{ MPa}$) in double shear. Assuming bolt bearing does not govern, by NSCP 2015 LRFD ($\\phi = 0.75$), what is the design shear strength of the six-bolt group?",
+    "options": [
+      "$802\\text{ kN}$",
+      "$1605\\text{ kN}$",
+      "$2139\\text{ kN}$",
+      "$1273\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 6$ bolts, $2$ shear planes per bolt, $d = 22\\text{ mm}$, $F_{nv} = 469\\text{ MPa}$, $\\phi = 0.75$\nFormula: $A_b = \\dfrac{\\pi d^2}{4}$, $\\phi R_n = 2 n \\phi F_{nv} A_b$\nSubstitution: $A_b = 380.13\\text{ mm}^2$; $\\phi R_n = 2(6)(0.75)(469)(380.13)/1000$\nAnswer: $\\phi R_n = 1605\\text{ kN}$\n$802\\text{ kN}$ counts only one shear plane per bolt (single shear). $2139\\text{ kN}$ omits the resistance factor $\\phi = 0.75$. $1273\\text{ kN}$ uses the threads-included stress $F_{nv} = 372\\text{ MPa}$.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), double-shear bolted splice",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 260,
+        "height": 160
+      },
+      "bolts": [
+        {
+          "x": 55,
+          "y": 50
+        },
+        {
+          "x": 125,
+          "y": 50
+        },
+        {
+          "x": 195,
+          "y": 50
+        },
+        {
+          "x": 55,
+          "y": 110
+        },
+        {
+          "x": 125,
+          "y": 110
+        },
+        {
+          "x": 195,
+          "y": 110
+        }
+      ],
+      "boltDia": 22,
+      "load": {
+        "x": 245,
+        "y": 80,
+        "dir": "right",
+        "label": "P"
+      }
+    }
+  },
+  {
+    "id": "cstr-341",
+    "question": "A $20\\text{ mm}$ diameter bolt passes through a $12\\text{ mm}$ thick steel plate ($F_u = 400\\text{ MPa}$) with a clear tearout distance $l_c = 28\\text{ mm}$ from the edge of the hole to the plate edge in the direction of load. By NSCP 2015 LRFD ($R_n = 1.2 l_c t F_u \\le 2.4 d t F_u$, $\\phi = 0.75$), what is the design bearing/tearout strength of this bolt?",
+    "options": [
+      "$172.8\\text{ kN}$",
+      "$161.3\\text{ kN}$",
+      "$121.0\\text{ kN}$",
+      "$151.2\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $d = 20\\text{ mm}$, $t = 12\\text{ mm}$, $F_u = 400\\text{ MPa}$, $l_c = 28\\text{ mm}$, $\\phi = 0.75$\nFormula: $\\phi R_n = \\phi \\min(1.2 l_c t F_u,\\ 2.4 d t F_u)$\nSubstitution: Tearout $= 0.75(1.2)(28)(12)(400)/1000 = 121.0\\text{ kN}$; bearing cap $= 0.75(2.4)(20)(12)(400)/1000 = 172.8\\text{ kN}$ (tearout governs)\nAnswer: $\\phi R_n = 121.0\\text{ kN}$\n$172.8\\text{ kN}$ uses the bearing upper bound $2.4 d t F_u$ without checking tearout. $161.3\\text{ kN}$ is the nominal tearout strength without $\\phi = 0.75$. $151.2\\text{ kN}$ uses $1.5 l_c t F_u$ (the deformation-not-considered coefficient) instead of $1.2$.",
+    "difficulty": "hard",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), bolt bearing and tearout",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-342",
+    "question": "A steel tension member must resist a factored load of $P_u = 680\\text{ kN}$ through a double-shear bolted connection using $20\\text{ mm}$ diameter A325-N bolts ($F_{nv} = 372\\text{ MPa}$). Assuming bearing does not govern, by NSCP 2015 LRFD ($\\phi = 0.75$), what is the minimum number of bolts required?",
+    "options": [
+      "$3\\text{ bolts}$",
+      "$6\\text{ bolts}$",
+      "$8\\text{ bolts}$",
+      "$4\\text{ bolts}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P_u = 680\\text{ kN}$, $d = 20\\text{ mm}$, $F_{nv} = 372\\text{ MPa}$, $\\phi = 0.75$, double shear ($2$ planes)\nFormula: $\\phi R_{n,1} = 2 \\phi F_{nv} A_b$, $n \\ge \\dfrac{P_u}{\\phi R_{n,1}}$\nSubstitution: $A_b = 314.16\\text{ mm}^2$; $\\phi R_{n,1} = 2(0.75)(372)(314.16)/1000 = 175.3\\text{ kN/bolt}$; $n = 680 / 175.3 = 3.88$\nAnswer: $4\\text{ bolts}$\n$3\\text{ bolts}$ rounds down and provides only $526\\text{ kN} < 680\\text{ kN}$. $6\\text{ bolts}$ corresponds to a $50\\%$ over-design or lower $F_{nv}$. $8\\text{ bolts}$ assumes single shear instead of double shear ($680 / 87.65 = 7.76$).",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), bolt count design",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-343",
+    "question": "The steel plate connection shown uses two $8\\text{ mm}$ longitudinal fillet welds, each $180\\text{ mm}$ long, made with E70XX electrodes ($F_{EXX} = 480\\text{ MPa}$). Assuming the connected plates have adequate strength, by NSCP 2015 LRFD ($\\phi R_n = 0.75(0.60 F_{EXX})(0.707 w) L$), what is the design strength of the weld group?",
+    "options": [
+      "$440\\text{ kN}$",
+      "$220\\text{ kN}$",
+      "$622\\text{ kN}$",
+      "$586\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $w = 8\\text{ mm}$, $L = 2(180) = 360\\text{ mm}$, $F_{EXX} = 480\\text{ MPa}$, $\\phi = 0.75$\nFormula: $\\phi R_n = 0.75(0.60 F_{EXX})(0.707 w) L$\nSubstitution: $\\phi R_n = 0.75(0.60)(480)(0.707)(8)(360)/1000$\nAnswer: $\\phi R_n = 440\\text{ kN}$\n$220\\text{ kN}$ counts only one $180\\text{ mm}$ weld instead of both. $622\\text{ kN}$ uses the leg size $w = 8\\text{ mm}$ instead of the effective throat $0.707 w$. $586\\text{ kN}$ is the nominal weld strength without $\\phi = 0.75$.",
+    "difficulty": "easy",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), longitudinal fillet weld strength",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 240,
+        "height": 140
+      },
+      "welds": [
+        {
+          "x1": 20,
+          "y1": 20,
+          "x2": 200,
+          "y2": 20,
+          "label": "8 mm, L = 180 mm"
+        },
+        {
+          "x1": 20,
+          "y1": 120,
+          "x2": 200,
+          "y2": 120,
+          "label": "8 mm, L = 180 mm"
+        }
+      ],
+      "load": {
+        "x": 225,
+        "y": 70,
+        "dir": "right",
+        "label": "P"
+      }
+    }
+  },
+  {
+    "id": "cstr-344",
+    "question": "A $10\\text{ mm}$ transverse fillet weld ($\\theta = 90^\\circ$ to the line of action of the load) has a length of $L = 200\\text{ mm}$ and uses E70XX electrodes ($F_{EXX} = 480\\text{ MPa}$). By NSCP 2015 LRFD ($\\phi R_n = 0.75(0.60 F_{EXX})(0.707 w) L (1 + 0.5 \\sin^{1.5}\\theta)$), what is the design strength of the weld?",
+    "options": [
+      "$305\\text{ kN}$",
+      "$458\\text{ kN}$",
+      "$648\\text{ kN}$",
+      "$611\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $w = 10\\text{ mm}$, $L = 200\\text{ mm}$, $\\theta = 90^\\circ$, $F_{EXX} = 480\\text{ MPa}$, $\\phi = 0.75$\nFormula: $\\phi R_n = 0.75(0.60 F_{EXX})(0.707 w) L (1 + 0.5 \\sin^{1.5} 90^\\circ)$\nSubstitution: $1 + 0.5(1)^{1.5} = 1.50$; $\\phi R_n = 0.75(0.60)(480)(0.707)(10)(200)(1.50)/1000$\nAnswer: $\\phi R_n = 458\\text{ kN}$\n$305\\text{ kN}$ omits the $1.50$ directional strength increase factor for a transverse weld. $648\\text{ kN}$ uses the leg size $w = 10\\text{ mm}$ instead of the effective throat $0.707 w$. $611\\text{ kN}$ omits $\\phi = 0.75$.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), transverse fillet weld strength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-345",
+    "question": "The steel plate connection shown carries a factored tension load of $P_u = 420\\text{ kN}$ resisted equally by two parallel $10\\text{ mm}$ longitudinal fillet welds ($\\theta = 0^\\circ$) made with E70XX electrodes ($F_{EXX} = 480\\text{ MPa}$). By NSCP 2015 LRFD ($\\phi R_n = 0.75(0.60 F_{EXX})(0.707 w) L$), what is the minimum required length $L$ of each longitudinal weld?",
+    "options": [
+      "$275\\text{ mm}$",
+      "$97\\text{ mm}$",
+      "$138\\text{ mm}$",
+      "$103\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P_u = 420\\text{ kN}$, $w = 10\\text{ mm}$, $F_{EXX} = 480\\text{ MPa}$, $\\phi = 0.75$, $2$ equal welds\nFormula: $q_w = 0.75(0.60 F_{EXX})(0.707 w)$, $L_{\\text{each}} = \\dfrac{P_u}{2 q_w}$\nSubstitution: $q_w = 0.75(0.60)(480)(0.707)(10)/1000 = 1.527\\text{ kN/mm}$; $L_{\\text{each}} = \\dfrac{420}{2(1.527)}$\nAnswer: $L = 138\\text{ mm}$\n$275\\text{ mm}$ is the total weld length required instead of the length of each of the two welds. $97\\text{ mm}$ uses the leg size $w$ instead of the effective throat $0.707 w$. $103\\text{ mm}$ omits $\\phi = 0.75$.",
+    "difficulty": "hard",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), fillet weld length design",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 240,
+        "height": 140
+      },
+      "welds": [
+        {
+          "x1": 20,
+          "y1": 20,
+          "x2": 160,
+          "y2": 20,
+          "label": "10 mm, L"
+        },
+        {
+          "x1": 20,
+          "y1": 120,
+          "x2": 160,
+          "y2": 120,
+          "label": "10 mm, L"
+        }
+      ],
+      "load": {
+        "x": 225,
+        "y": 70,
+        "dir": "right",
+        "label": "420 kN"
+      }
+    }
+  },
+  {
+    "id": "cstr-346",
+    "question": "The bracket plate shown is fastened by six identical bolts arranged in two vertical columns $120\\text{ mm}$ apart ($x = \\pm 60\\text{ mm}$) and three horizontal rows $100\\text{ mm}$ apart ($y = -100, 0, +100\\text{ mm}$). A vertical downward load $P = 120\\text{ kN}$ acts $e = 250\\text{ mm}$ to the right of the bolt group's centroid. Using the elastic (vector) method, what is the largest resultant force on a bolt?",
+    "options": [
+      "$56.8\\text{ kN}$",
+      "$76.8\\text{ kN}$",
+      "$49.6\\text{ kN}$",
+      "$69.2\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P = 120\\text{ kN}$, $e = 250\\text{ mm}$, $6$ bolts at $x = \\pm 60\\text{ mm}$, $y = \\pm 100, 0\\text{ mm}$\nFormula: $F_v = P/n$, $F_{tx} = \\dfrac{P e y}{\\sum(x^2 + y^2)}$, $F_{ty} = \\dfrac{P e x}{\\sum(x^2 + y^2)}$, $R = \\sqrt{F_{tx}^2 + (F_v + F_{ty})^2}$\nSubstitution: $\\sum(x^2 + y^2) = 6(60^2) + 4(100^2) = 61\\,600\\text{ mm}^2$; $M = 120(250) = 30\\,000\\text{ kN}\\cdot\\text{mm}$; $F_v = 20.0\\text{ kN}$, $F_{tx} = 48.70\\text{ kN}$, $F_{ty} = 29.22\\text{ kN}$; $R = \\sqrt{48.70^2 + (20.0 + 29.22)^2}$\nAnswer: $R = 69.2\\text{ kN}$ (on the top-right and bottom-right bolts)\n$56.8\\text{ kN}$ is the torsional force alone without direct shear. $76.8\\text{ kN}$ adds direct shear and torsional magnitude arithmetically. $49.6\\text{ kN}$ is for a far-side bolt where $F_v$ and $F_{ty}$ oppose.",
+    "difficulty": "hard",
+    "topic": "Tension members and connections",
+    "reference": "Mechanics of materials: six-bolt eccentric bracket",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 380,
+        "height": 280
+      },
+      "bolts": [
+        {
+          "x": 50,
+          "y": 40
+        },
+        {
+          "x": 170,
+          "y": 40
+        },
+        {
+          "x": 50,
+          "y": 140
+        },
+        {
+          "x": 170,
+          "y": 140
+        },
+        {
+          "x": 50,
+          "y": 240
+        },
+        {
+          "x": 170,
+          "y": 240
+        }
+      ],
+      "boltDia": 20,
+      "load": {
+        "x": 360,
+        "y": 140,
+        "dir": "down",
+        "label": "120 kN"
+      }
+    }
+  },
+  {
+    "id": "cstr-347",
+    "question": "Four identical bolts are arranged at the corners of a $120\\text{ mm}$ wide by $160\\text{ mm}$ high rectangle ($x = \\pm 60\\text{ mm}$, $y = \\pm 80\\text{ mm}$). A horizontal load $P = 90\\text{ kN}$ acts to the right along a line $e = 180\\text{ mm}$ above the bolt group's centroid. Using the elastic (vector) method, what is the largest resultant force on a bolt?",
+    "options": [
+      "$60.0\\text{ kN}$",
+      "$40.5\\text{ kN}$",
+      "$63.0\\text{ kN}$",
+      "$26.2\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 90\\text{ kN}$ (right), $e = 180\\text{ mm}$ above centroid, bolts at $x = \\pm 60\\text{ mm}$, $y = \\pm 80\\text{ mm}$\nFormula: $F_{dx} = P/4$, $F_{tx} = \\dfrac{P e y}{\\sum(x^2 + y^2)}$, $F_{ty} = \\dfrac{P e x}{\\sum(x^2 + y^2)}$, $R = \\sqrt{(F_{dx} + F_{tx})^2 + F_{ty}^2}$\nSubstitution: $\\sum(x^2 + y^2) = 4(60^2 + 80^2) = 40\\,000\\text{ mm}^2$; $M = 16\\,200\\text{ kN}\\cdot\\text{mm}$; $F_{dx} = 22.5\\text{ kN}$, $F_{tx} = 32.4\\text{ kN}$, $F_{ty} = 24.3\\text{ kN}$; $R = \\sqrt{(22.5 + 32.4)^2 + 24.3^2}$\nAnswer: $R = 60.0\\text{ kN}$ (on the two top bolts)\n$40.5\\text{ kN}$ is the torsional force alone without direct shear. $63.0\\text{ kN}$ adds direct shear and torsional force as scalars. $26.2\\text{ kN}$ is for the two bottom bolts where direct shear and horizontal torsion oppose.",
+    "difficulty": "hard",
+    "topic": "Tension members and connections",
+    "reference": "Mechanics of materials: eccentric horizontal load on bolt group",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-348",
+    "question": "In NSCP 2015 (AISC 360-10 based) tension member design, why is gross section yielding assigned $\\phi_t = 0.90$ whereas net section rupture is assigned $\\phi_t = 0.75$?",
+    "options": [
+      "Bolt holes always reduce the steel yield strength $F_y$ by $15\\%$ across the entire member",
+      "Net section rupture only occurs in compression members subjected to local buckling",
+      "Gross yielding is ductile and gives large visible elongation, while net rupture is sudden fracture",
+      "Gross yielding is checked using service loads while net rupture uses factored loads"
+    ],
+    "answer": 2,
+    "explanation": "Yielding of the gross section produces substantial, ductile elongation before failure, whereas fracture across the net section at a connection occurs suddenly with little warning, warranting a lower resistance factor ($0.75$ vs. $0.90$).\nBolt holes reduce area rather than material $F_y$; net rupture is a tension limit state; and LRFD checks both limit states under factored loads.",
+    "difficulty": "easy",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), resistance factors for tension",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-349",
+    "question": "What physical effect does the shear lag factor $U$ account for in bolted or welded steel tension members?",
+    "options": [
+      "Loss of plate thickness caused by punching or drilling oversized bolt holes",
+      "Additional bending moment induced by initial out-of-straightness under compression",
+      "Reduction in weld throat thickness when electrodes are deposited overhead",
+      "Nonuniform stress distribution near a connection when not all cross-sectional elements are fastened"
+    ],
+    "answer": 3,
+    "explanation": "When tension force is transferred through only part of a cross-section (such as one leg of an angle or the flanges of a W-shape), stresses concentrate near the connected element and lag in the unconnected parts, reducing effective net area.\nHole deduction is handled by $A_n$; out-of-straightness applies to columns; and weld throat depends on weld geometry.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), shear lag in tension members",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-350",
+    "question": "In a bolted shear connection, what distinguishes an A325-N bolt from an A325-X bolt?",
+    "options": [
+      "A325-N bolts have threads included in the shear plane, whereas A325-X bolts have threads excluded",
+      "A325-N bolts are used only in slip-critical joints, whereas A325-X bolts are used only in bearing",
+      "A325-N bolts are made of stainless steel, whereas A325-X bolts are made of A36 carbon steel",
+      "A325-N bolts require oversized slotted holes, whereas A325-X bolts require standard holes"
+    ],
+    "answer": 0,
+    "explanation": "The suffix 'N' denotes threads included in the shear plane (lower nominal shear stress $F_{nv} = 372\\text{ MPa}$), while 'X' denotes threads excluded from the shear plane (higher $F_{nv} = 469\\text{ MPa}$ because the full unthreaded shank resists shear).\nBoth are high-strength structural bolts used in bearing-type shear checks, and neither designation specifies stainless steel or slotted holes.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), A325-N vs. A325-X bolts",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-351",
+    "question": "Why is the effective throat thickness of an equal-leg $45^\\circ$ fillet weld taken as $0.707 w$ rather than the leg size $w$?",
+    "options": [
+      "The minimum cross-sectional plane through the weld root is at $45^\\circ$, with thickness $w \\sin 45^\\circ \\approx 0.707 w$",
+      "Welding codes deduct $29.3\\%$ of the leg size to account for slag inclusions in every pass",
+      "Fillet welds always fail in tension along the fusion face rather than shear through the throat",
+      "The $0.707$ factor converts LRFD weld strength directly into ASD allowable stress"
+    ],
+    "answer": 0,
+    "explanation": "For an equal-leg right-triangle fillet weld of leg $w$, the shortest distance from the root to the face is the altitude to the hypotenuse, $w / \\sqrt{2} = 0.707 w$, which is the critical shear plane.\nThe factor is purely geometric rather than a slag deduction, failure occurs in shear on the throat, and LRFD/ASD use $\\phi = 0.75$ or $\\Omega = 2.00$ separately.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), fillet weld effective throat",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-352",
+    "question": "A $180\\text{ mm}$ wide, $10\\text{ mm}$ thick A572 Grade 50 steel strap ($F_y = 345\\text{ MPa}$, $F_u = 450\\text{ MPa}$) is fastened by two staggered bolts at gage $g = 80\\text{ mm}$ and pitch $s = 40\\text{ mm}$, as illustrated. Take effective hole width $d_h = 24\\text{ mm}$, $U = 1.0$, $\\phi_t = 0.90$ (yielding), and $\\phi_t = 0.75$ (rupture) per NSCP 2015 LRFD. Find the design tensile capacity $\\phi_t P_n$.",
+    "options": [
+      "$445.5\\text{ kN}$",
+      "$526.5\\text{ kN}$",
+      "$462.4\\text{ kN}$",
+      "$616.5\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $w = 180\\text{ mm}$, $t = 10\\text{ mm}$, $g = 80\\text{ mm}$, $s = 40\\text{ mm}$, $d_h = 24\\text{ mm}$, $F_y = 345\\text{ MPa}$, $F_u = 450\\text{ MPa}$\nFormula: $w_n = \\min\\left(w - d_h,\\ w - 2 d_h + \\dfrac{s^2}{4g}\\right)$; $\\phi_t P_n = \\min(0.90 F_y A_g,\\ 0.75 F_u U A_n)$\nSubstitution: Straight: $w_n = 156\\text{ mm}$. Zigzag: $w_n = 180 - 48 + 40^2/(4 \\times 80) = 137\\text{ mm}$ (governs), $A_n = 1370\\text{ mm}^2$. Yielding $= 558.9\\text{ kN}$; rupture $= 0.75(450)(1370)/1000 = 462.4\\text{ kN}$ (governs)\nAnswer: $\\phi_t P_n = 462.4\\text{ kN}$\n$445.5\\text{ kN}$ omits the $s^2/(4g)$ stagger term. $526.5\\text{ kN}$ checks only the straight one-hole path. $616.5\\text{ kN}$ is the nominal rupture strength without $\\phi_t = 0.75$.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), two-line staggered bolts",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 200,
+        "height": 180
+      },
+      "bolts": [
+        {
+          "x": 60,
+          "y": 50
+        },
+        {
+          "x": 100,
+          "y": 130
+        }
+      ],
+      "boltDia": 20,
+      "load": {
+        "x": 185,
+        "y": 90,
+        "dir": "right",
+        "label": "P"
+      }
+    }
+  },
+  {
+    "id": "cstr-353",
+    "question": "An $8\\text{ mm}$ thick A36 steel plate ($F_u = 400\\text{ MPa}$) is connected in a single-shear lap splice by three $20\\text{ mm}$ A325-N bolts ($F_{nv} = 372\\text{ MPa}$) arranged in one line parallel to the load. The end bolt has a clear tearout distance $l_c = 20\\text{ mm}$ to the plate edge, and the two interior bolts have clear spacing $l_c = 46\\text{ mm}$. By NSCP 2015 LRFD ($\\phi = 0.75$, bolt shear $R_n = F_{nv} A_b$, bearing/tearout $R_n = 1.2 l_c t F_u \\le 2.4 d t F_u$ per bolt), what is the governing design strength of the three-bolt connection?",
+    "options": [
+      "$263.0\\text{ kN}$",
+      "$232.9\\text{ kN}$",
+      "$288.0\\text{ kN}$",
+      "$345.6\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 3$ bolts, $d = 20\\text{ mm}$, $t = 8\\text{ mm}$, $F_u = 400\\text{ MPa}$, $F_{nv} = 372\\text{ MPa}$, $l_{c,\\text{end}} = 20\\text{ mm}$, $l_{c,\\text{int}} = 46\\text{ mm}$, $\\phi = 0.75$\nFormula: $\\phi R_{n,\\text{shear}} = \\phi F_{nv} A_b$, $\\phi R_{n,\\text{brg}} = \\phi \\min(1.2 l_c t F_u, 2.4 d t F_u)$; sum governing $\\phi R_n$ per bolt\nSubstitution: $\\phi R_{n,\\text{shear}} = 0.75(372)(314.16)/1000 = 87.65\\text{ kN}$; end bolt tearout $= 0.75(1.2)(20)(8)(400)/1000 = 57.60\\text{ kN}$ (governs end bolt); interior bolt bearing cap $= 0.75(2.4)(20)(8)(400)/1000 = 115.2\\text{ kN} > 87.65\\text{ kN}$ (shear governs interior bolts); Total $= 57.60 + 2(87.65)$\nAnswer: $\\phi R_n = 232.9\\text{ kN}$\n$263.0\\text{ kN}$ assumes bolt shear governs all three bolts without checking end tearout. $288.0\\text{ kN}$ sums bearing/tearout for all three bolts without checking bolt shear. $345.6\\text{ kN}$ uses the $2.4 d t F_u$ bearing cap for all three bolts.",
+    "difficulty": "hard",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), combined bolt shear and tearout",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-354",
+    "question": "The bracket plate shown is welded to a column flange by two horizontal fillet welds, each $L = 150\\text{ mm}$ long and spaced $h = 200\\text{ mm}$ apart vertically ($y = \\pm 100\\text{ mm}$). A vertical downward factored load $P_u = 160\\text{ kN}$ acts $e = 220\\text{ mm}$ to the right of the weld group's centroid. Treating the welds as unit-thickness lines ($J = \\sum(I_{xx} + I_{yy} + A d^2)$), what is the maximum resultant factored force per unit weld length?",
+    "options": [
+      "$1235\\text{ N/mm}$",
+      "$1768\\text{ N/mm}$",
+      "$1613\\text{ N/mm}$",
+      "$1010\\text{ N/mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 150\\text{ mm}$ (each weld), $h = 200\\text{ mm}$, $P_u = 160\\,000\\text{ N}$, $e = 220\\text{ mm}$\nFormula: $f_v = \\dfrac{P_u}{2L}$, $J = 2\\left(\\dfrac{L^3}{12} + L\\left(\\dfrac{h}{2}\\right)^2\\right)$, $f_{tx} = \\dfrac{M y}{J}$, $f_{ty} = \\dfrac{M x}{J}$, $f_{res} = \\sqrt{f_{tx}^2 + (f_v + f_{ty})^2}$\nSubstitution: $f_v = 533.3\\text{ N/mm}$, $M = 35.2 \\times 10^6\\text{ N}\\cdot\\text{mm}$, $J = 3.5625 \\times 10^6\\text{ mm}^3$; at $(x=75, y=\\pm 100)$, $f_{tx} = 988.1\\text{ N/mm}$, $f_{ty} = 741.1\\text{ N/mm}$; $f_{res} = \\sqrt{988.1^2 + (533.3 + 741.1)^2}$\nAnswer: $f_{res} = 1613\\text{ N/mm}$\n$1235\\text{ N/mm}$ is the torsional force alone without direct shear. $1768\\text{ N/mm}$ adds direct shear and torsional magnitude as scalars. $1010\\text{ N/mm}$ is at the far left end ($x = -75\\text{ mm}$), where $f_v$ and $f_{ty}$ oppose.",
+    "difficulty": "hard",
+    "topic": "Tension members and connections",
+    "reference": "Mechanics of materials: eccentric welded connections",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 350,
+        "height": 280
+      },
+      "welds": [
+        {
+          "x1": 40,
+          "y1": 40,
+          "x2": 190,
+          "y2": 40,
+          "label": "150 mm"
+        },
+        {
+          "x1": 40,
+          "y1": 240,
+          "x2": 190,
+          "y2": 240,
+          "label": "150 mm"
+        }
+      ],
+      "load": {
+        "x": 335,
+        "y": 140,
+        "dir": "down",
+        "label": "160 kN"
+      }
+    }
+  },
+  {
+    "id": "cstr-355",
+    "question": "A $100\\text{ mm} \\times 100\\text{ mm} \\times 10\\text{ mm}$ steel angle has its centroidal axis $28.2\\text{ mm}$ from the heel and $71.8\\text{ mm}$ from the toe of the connected leg. It carries a factored axial tension $P_u = 360\\text{ kN}$ along its centroidal axis, balanced by longitudinal fillet welds along the heel and toe. To eliminate in-plane eccentricity, what force must the heel weld carry?",
+    "options": [
+      "$101.5\\text{ kN}$",
+      "$180.0\\text{ kN}$",
+      "$141.4\\text{ kN}$",
+      "$258.5\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P_u = 360\\text{ kN}$, $y_{\\text{heel}} = 28.2\\text{ mm}$, $y_{\\text{toe}} = 71.8\\text{ mm}$, leg $= 100\\text{ mm}$\nFormula: $\\sum M_{\\text{toe}} = 0 \\implies F_{\\text{heel}} (100) = P_u (71.8)$\nSubstitution: $F_{\\text{heel}} = 360 \\times \\dfrac{71.8}{100}$\nAnswer: $F_{\\text{heel}} = 258.5\\text{ kN}$\n$101.5\\text{ kN}$ is the force carried by the toe weld ($360 \\times 28.2/100$). $180.0\\text{ kN}$ splits the load equally between heel and toe. $141.4\\text{ kN}$ multiplies by $28.2 / 71.8$.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015, balanced fillet welds on angles",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-356",
+    "question": "A $10\\text{ mm}$ longitudinal fillet weld ($\\theta = 0^\\circ$) of total length $L = 250\\text{ mm}$ is made with E70XX electrodes ($F_{EXX} = 480\\text{ MPa}$). By NSCP 2015 ASD ($R_n = 0.60 F_{EXX} (0.707 w) L$, $\\Omega = 2.00$), what is the allowable strength $R_n / \\Omega$ of the weld?",
+    "options": [
+      "$254.5\\text{ kN}$",
+      "$360.0\\text{ kN}$",
+      "$381.8\\text{ kN}$",
+      "$509.0\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $w = 10\\text{ mm}$, $L = 250\\text{ mm}$, $F_{EXX} = 480\\text{ MPa}$, $\\Omega = 2.00$\nFormula: $\\dfrac{R_n}{\\Omega} = \\dfrac{0.60 F_{EXX} (0.707 w) L}{\\Omega}$\nSubstitution: $\\dfrac{R_n}{\\Omega} = \\dfrac{0.60(480)(0.707)(10)(250)}{2.00 \\times 1000}$\nAnswer: $254.5\\text{ kN}$\n$360.0\\text{ kN}$ uses the leg size $w = 10\\text{ mm}$ instead of the effective throat $0.707 w$. $381.8\\text{ kN}$ computes the LRFD design strength ($\\phi = 0.75$) instead of ASD. $509.0\\text{ kN}$ is the nominal strength $R_n$ without $\\Omega = 2.00$.",
+    "difficulty": "easy",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), ASD fillet weld strength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-357",
+    "question": "A flat steel tension bar of width $w = 140\\text{ mm}$ ($F_y = 248\\text{ MPa}$) must carry a factored tensile load of $P_u = 450\\text{ kN}$. Considering gross section yielding by NSCP 2015 LRFD ($\\phi_t = 0.90$), what is the minimum required plate thickness $t$?",
+    "options": [
+      "$12.96\\text{ mm}$",
+      "$14.40\\text{ mm}$",
+      "$17.28\\text{ mm}$",
+      "$21.60\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $w = 140\\text{ mm}$, $F_y = 248\\text{ MPa}$, $P_u = 450\\text{ kN}$, $\\phi_t = 0.90$\nFormula: $\\phi_t F_y w t \\ge P_u \\implies t \\ge \\dfrac{P_u}{\\phi_t F_y w}$\nSubstitution: $t \\ge \\dfrac{450\\,000}{0.90(248)(140)}$\nAnswer: $t = 14.40\\text{ mm}$\n$12.96\\text{ mm}$ omits the resistance factor $\\phi_t = 0.90$. $17.28\\text{ mm}$ uses $\\phi_t = 0.75$ instead of $0.90$. $21.60\\text{ mm}$ uses $0.60 F_y$ instead of $0.90 F_y$.",
+    "difficulty": "easy",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), tension member sizing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-358",
+    "question": "Under NSCP 2015 (AISC 360-10 based) rules for net area $A_n$ of tension members, how much is added to the nominal bolt hole diameter to account for punching/drilling damage?",
+    "options": [
+      "$1.6\\text{ mm}$ added to the nominal hole diameter",
+      "$2.0\\text{ mm}$ added to the nominal hole diameter",
+      "$4.0\\text{ mm}$ added to the nominal hole diameter",
+      "$0\\text{ mm}$ when holes are drilled rather than punched"
+    ],
+    "answer": 1,
+    "explanation": "NSCP 2015 specifies taking the width of a bolt hole as $2\\text{ mm}$ greater than the nominal hole dimension (so for a standard hole $d + 2\\text{ mm}$, the total deduction is $d + 4\\text{ mm}$).\n$1.6\\text{ mm}$ ($1/16\\text{ in.}$) belongs to older codes; $4.0\\text{ mm}$ is the total addition to the bolt diameter, not the nominal hole diameter; and the $2\\text{ mm}$ allowance still applies.",
+    "difficulty": "easy",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), net area hole width",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-359",
+    "question": "Which failure mechanism describes block shear rupture in a bolted gusset plate or coped beam web?",
+    "options": [
+      "Local crushing of the plate directly behind each bolt shank without tearing",
+      "Shear yielding or rupture along planes parallel to the load combined with tension rupture on a perpendicular plane",
+      "Out-of-plane buckling of the entire gusset plate under compressive load reversal",
+      "Fatigue cracking across the gross section far from the bolt group"
+    ],
+    "answer": 1,
+    "explanation": "Block shear tears out a block of material bounded by shear planes parallel to the applied force and a tension plane perpendicular to it, combining shear resistance ($0.6 F_u A_{nv} \\le 0.6 F_y A_{gv}$) with tensile rupture ($U_{bs} F_u A_{nt}$).\nLocal crushing is bolt bearing; out-of-plane buckling is compression instability; and gross-section cracking is not block shear.",
+    "difficulty": "medium",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (AISC 360-10 based), block shear mechanism",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-360",
+    "question": "Why does NSCP 2015 cap the net area $A_n$ of tension splice plates at $0.85 A_g$ even when the calculated net area is larger?",
+    "options": [
+      "Short, wide splice plates cannot redistribute stress uniformly across the net section before fracture",
+      "Splice plates are always fabricated from lower-grade steel than the connected main members",
+      "Bolt threads always cut $15\\%$ of the splice plate thickness during tightening",
+      "The $0.85$ cap converts the plate's ultimate tensile strength $F_u$ into yield strength $F_y$"
+    ],
+    "answer": 0,
+    "explanation": "Because splice plates and connecting fittings are short and relatively wide, high stress concentrations around bolt holes cannot redistribute uniformly across the entire net section, so $A_n$ is capped at $0.85 A_g$.\nSplice plates can match or exceed the main member grade; bolt threads do not cut $15\\%$ of plate thickness; and $0.85$ is a geometric area cap, not a material conversion.",
+    "difficulty": "hard",
+    "topic": "Tension members and connections",
+    "reference": "NSCP 2015 (NSCP 510.4), splice plate net area cap",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-361",
+    "question": "A standard $150\\text{ mm}$ diameter by $300\\text{ mm}$ tall concrete test cylinder fails in axial compression at a load of $P = 540\\text{ kN}$. What is its compressive strength $f'_c$?",
+    "options": [
+      "$7.64\\text{ MPa}$",
+      "$24.00\\text{ MPa}$",
+      "$30.56\\text{ MPa}$",
+      "$122.23\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D = 150\\text{ mm}$, $P = 540\\,000\\text{ N}$\nFormula: $A = \\dfrac{\\pi D^2}{4}$, $f'_c = \\dfrac{P}{A}$\nSubstitution: $A = \\dfrac{\\pi (150)^2}{4} = 17\\,671.5\\text{ mm}^2$; $f'_c = \\dfrac{540\\,000}{17\\,671.5}$\nAnswer: $f'_c = 30.56\\text{ MPa}$\n$7.64\\text{ MPa}$ uses the diameter $150\\text{ mm}$ as the radius in $\\pi r^2$. $24.00\\text{ MPa}$ uses a square $150\\text{ mm} \\times 150\\text{ mm}$ area. $122.23\\text{ MPa}$ uses half the radius ($75/2 = 37.5\\text{ mm}$) in $\\pi r^2$.",
+    "difficulty": "easy",
+    "topic": "Construction materials testing and mix design",
+    "reference": "ASTM C39, concrete cylinder compressive strength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-362",
+    "question": "A $150\\text{ mm}$ diameter by $300\\text{ mm}$ long concrete cylinder fails in a splitting tensile test (ASTM C496) at a diametral load of $P = 215\\text{ kN}$. Using $T = \\frac{2 P}{\\pi L D}$, what is the splitting tensile strength $T$?",
+    "options": [
+      "$1.52\\text{ MPa}$",
+      "$6.08\\text{ MPa}$",
+      "$12.17\\text{ MPa}$",
+      "$3.04\\text{ MPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 150\\text{ mm}$, $L = 300\\text{ mm}$, $P = 215\\,000\\text{ N}$\nFormula: $T = \\dfrac{2 P}{\\pi L D}$\nSubstitution: $T = \\dfrac{2(215\\,000)}{\\pi (300)(150)}$\nAnswer: $T = 3.04\\text{ MPa}$\n$1.52\\text{ MPa}$ omits the factor of $2$ in the numerator. $6.08\\text{ MPa}$ uses $4$ instead of $2$ in the numerator. $12.17\\text{ MPa}$ divides $P$ by the circular cross-sectional area $\\pi D^2/4$.",
+    "difficulty": "medium",
+    "topic": "Construction materials testing and mix design",
+    "reference": "ASTM C496, splitting tensile strength of concrete",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-363",
+    "question": "A plain concrete beam ($b = 150\\text{ mm}$, $d = 150\\text{ mm}$, span $L = 450\\text{ mm}$) tested under third-point loading fails at a total applied load of $P = 32.0\\text{ kN}$, with fracture occurring within the middle third. What is the modulus of rupture $f_r = \\frac{P L}{b d^2}$?",
+    "options": [
+      "$4.27\\text{ MPa}$",
+      "$6.40\\text{ MPa}$",
+      "$2.13\\text{ MPa}$",
+      "$5.33\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 150\\text{ mm}$, $d = 150\\text{ mm}$, $L = 450\\text{ mm}$, $P = 32\\,000\\text{ N}$\nFormula: $f_r = \\dfrac{P L}{b d^2}$\nSubstitution: $f_r = \\dfrac{32\\,000(450)}{150(150)^2}$\nAnswer: $f_r = 4.27\\text{ MPa}$\n$6.40\\text{ MPa}$ uses the center-point loading formula $3PL/(2bd^2)$. $2.13\\text{ MPa}$ divides by $2$ (using one load point $P/2$ with $PL/bd^2$). $5.33\\text{ MPa}$ uses $1.25 P L / (b d^2)$.",
+    "difficulty": "medium",
+    "topic": "Construction materials testing and mix design",
+    "reference": "ASTM C78, flexural strength (modulus of rupture)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-364",
+    "question": "Using the absolute volume method for a $1\\text{ m}^3$ concrete batch, the mix requires $190\\text{ kg}$ of water ($\\text{SG} = 1.00$), $380\\text{ kg}$ of cement ($\\text{SG} = 3.15$), $1050\\text{ kg}$ of SSD coarse aggregate ($\\text{SG} = 2.68$), and $2.0\\%$ entrapped air by volume. If the SSD fine aggregate has $\\text{SG} = 2.62$, what mass of fine aggregate is required per cubic meter?",
+    "options": [
+      "$780\\text{ kg}$",
+      "$727\\text{ kg}$",
+      "$692\\text{ kg}$",
+      "$815\\text{ kg}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $V_{\\text{total}} = 1.000\\text{ m}^3$, $m_w = 190\\text{ kg}$, $m_c = 380\\text{ kg}$ ($\\text{SG}=3.15$), $m_{CA} = 1050\\text{ kg}$ ($\\text{SG}=2.68$), $V_{\\text{air}} = 0.020\\text{ m}^3$, $\\text{SG}_{FA} = 2.62$\nFormula: $V_i = \\dfrac{m_i}{1000\\,\\text{SG}_i}$; $V_{FA} = 1.000 - (V_w + V_c + V_{CA} + V_{\\text{air}})$; $m_{FA} = 1000\\,\\text{SG}_{FA}\\,V_{FA}$\nSubstitution: $V_w = 0.1900$, $V_c = 0.1206$, $V_{CA} = 0.3918$, $V_{\\text{air}} = 0.0200\\text{ m}^3$; $V_{FA} = 0.2776\\text{ m}^3$; $m_{FA} = 1000(2.62)(0.2776)$\nAnswer: $m_{FA} = 727\\text{ kg}$\n$780\\text{ kg}$ omits the $2.0\\%$ entrapped air volume. $692\\text{ kg}$ uses $\\text{SG}_{FA} = 2.49$ (or deducts an extra $1.3\\%$ air). $815\\text{ kg}$ uses $\\text{SG}_c = 3.50$ and omits air.",
+    "difficulty": "hard",
+    "topic": "Construction materials testing and mix design",
+    "reference": "Concrete mix design: absolute volume method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-365",
+    "question": "A $1\\text{ m}^3$ concrete mix design specifies $185\\text{ kg}$ of mixing water, $720\\text{ kg}$ of SSD fine aggregate, and $1080\\text{ kg}$ of SSD coarse aggregate. On site, the fine aggregate has $5.5\\%$ total moisture and $1.5\\%$ absorption, while the coarse aggregate has $0.8\\%$ total moisture and $1.8\\%$ absorption (percentages based on SSD mass). What adjusted mass of mixing water should be added to the batch?",
+    "options": [
+      "$203.0\\text{ kg}$",
+      "$136.8\\text{ kg}$",
+      "$167.0\\text{ kg}$",
+      "$156.2\\text{ kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $W_{\\text{mix}} = 185\\text{ kg}$, $m_{FA} = 720\\text{ kg}$ ($\\text{MC}=5.5\\%,\\ \\text{Abs}=1.5\\%$), $m_{CA} = 1080\\text{ kg}$ ($\\text{MC}=0.8\\%,\\ \\text{Abs}=1.8\\%$)\nFormula: Free water $= m_{FA}(\\text{MC}_{FA} - \\text{Abs}_{FA}) + m_{CA}(\\text{MC}_{CA} - \\text{Abs}_{CA})$; $W_{\\text{adj}} = W_{\\text{mix}} - \\text{Free water}$\nSubstitution: Free water $= 720(0.055 - 0.015) + 1080(0.008 - 0.018) = +28.8 - 10.8 = +18.0\\text{ kg}$; $W_{\\text{adj}} = 185 - 18.0$\nAnswer: $W_{\\text{adj}} = 167.0\\text{ kg}$\n$203.0\\text{ kg}$ adds the net free moisture ($18.0\\text{ kg}$) instead of subtracting it. $136.8\\text{ kg}$ ignores aggregate absorption and deducts total moisture. $156.2\\text{ kg}$ adjusts only for the wet fine aggregate and ignores the dry coarse aggregate.",
+    "difficulty": "hard",
+    "topic": "Construction materials testing and mix design",
+    "reference": "Concrete mix design: aggregate moisture adjustment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-366",
+    "question": "A sieve analysis of concrete sand yields cumulative percentages retained on the standard sieves from $4.75\\text{ mm}$ down to $150\\text{ }\\mu\\text{m}$ as follows: $4.75\\text{ mm} = 2\\%$, $2.36\\text{ mm} = 14\\%$, $1.18\\text{ mm} = 32\\%$, $600\\text{ }\\mu\\text{m} = 56\\%$, $300\\text{ }\\mu\\text{m} = 82\\%$, and $150\\text{ }\\mu\\text{m} = 96\\%$ (with $4\\%$ passing $150\\text{ }\\mu\\text{m}$ collected in the pan). What is the fineness modulus of the sand?",
+    "options": [
+      "$3.82$",
+      "$1.86$",
+      "$0.47$",
+      "$2.82$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Cumulative % retained ($4.75\\text{ mm}$ to $150\\text{ }\\mu\\text{m}$): $2, 14, 32, 56, 82, 96\\%$\nFormula: $\\text{FM} = \\dfrac{\\sum (\\text{cumulative \\% retained from } 150\\text{ }\\mu\\text{m up})}{100}$\nSubstitution: $\\text{FM} = \\dfrac{2 + 14 + 32 + 56 + 82 + 96}{100} = \\dfrac{282}{100}$\nAnswer: $\\text{FM} = 2.82$\n$3.82$ improperly includes the pan ($100\\%$ cumulative) in the sum. $1.86$ omits the $150\\text{ }\\mu\\text{m}$ sieve from the sum. $0.47$ divides $2.82$ by the $6$ sieves.",
+    "difficulty": "medium",
+    "topic": "Construction materials testing and mix design",
+    "reference": "ASTM C136 / C33, fineness modulus of fine aggregate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-367",
+    "question": "Three concrete cores drilled from a structural member with specified strength $f'_c = 28\\text{ MPa}$ test at $24.2\\text{ MPa}$, $23.5\\text{ MPa}$, and $25.8\\text{ MPa}$. What is the average core strength expressed as a percentage of $f'_c$?",
+    "options": [
+      "$87.5\\%$",
+      "$83.9\\%$",
+      "$92.1\\%$",
+      "$114.3\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $f'_c = 28\\text{ MPa}$, core strengths $= 24.2, 23.5, 25.8\\text{ MPa}$\nFormula: $f_{\\text{avg}} = \\dfrac{\\sum f_i}{3}$, $\\text{Percentage} = \\dfrac{f_{\\text{avg}}}{f'_c} \\times 100\\%$\nSubstitution: $f_{\\text{avg}} = \\dfrac{24.2 + 23.5 + 25.8}{3} = 24.5\\text{ MPa}$; $\\text{Percentage} = \\dfrac{24.5}{28} \\times 100\\%$\nAnswer: $87.5\\%$ (adequate, since $\\ge 85\\%$ and no core $< 75\\%$)\n$83.9\\%$ uses only the lowest core ($23.5\\text{ MPa}$). $92.1\\%$ uses only the highest core ($25.8\\text{ MPa}$). $114.3\\%$ inverts the ratio ($f'_c / f_{\\text{avg}}$).",
+    "difficulty": "easy",
+    "topic": "Construction materials testing and mix design",
+    "reference": "NSCP 2015 / ACI 318-14, drilled core evaluation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-368",
+    "question": "A concrete mix specifies $360\\text{ kg/m}^3$ of cement with a proportion by mass of $1 : 2.1 : 3.2$ (cement : SSD fine aggregate : SSD coarse aggregate). What mass of SSD coarse aggregate is required for a $0.35\\text{ m}^3$ laboratory trial batch?",
+    "options": [
+      "$1152.0\\text{ kg}$",
+      "$403.2\\text{ kg}$",
+      "$264.6\\text{ kg}$",
+      "$667.8\\text{ kg}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: Cement $= 360\\text{ kg/m}^3$, mix ratio $= 1 : 2.1 : 3.2$, batch volume $= 0.35\\text{ m}^3$\nFormula: $m_{CA} = (\\text{cement per m}^3) \\times (\\text{CA ratio}) \\times V_{\\text{batch}}$\nSubstitution: $m_{CA} = 360(3.2)(0.35)$\nAnswer: $m_{CA} = 403.2\\text{ kg}$\n$1152.0\\text{ kg}$ is the coarse aggregate mass for a full $1.0\\text{ m}^3$ batch. $264.6\\text{ kg}$ is the required SSD fine aggregate mass ($2.1$ ratio). $667.8\\text{ kg}$ is the combined total aggregate mass ($2.1 + 3.2 = 5.3$ ratio).",
+    "difficulty": "easy",
+    "topic": "Construction materials testing and mix design",
+    "reference": "Concrete mix design: batch proportioning",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-369",
+    "question": "A $1\\text{ m}^3$ concrete batch requires $1120\\text{ kg}$ of SSD coarse aggregate. On site, the coarse aggregate stockpile has a total moisture content of $6.0\\%$ and an absorption of $2.5\\%$, both expressed as percentages of SSD mass. What stockpile mass of damp coarse aggregate should be weighed out for the batch?",
+    "options": [
+      "$1187.2\\text{ kg}$",
+      "$1080.8\\text{ kg}$",
+      "$1159.2\\text{ kg}$",
+      "$1215.2\\text{ kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $m_{SSD} = 1120\\text{ kg}$, $\\text{MC} = 6.0\\%$, $\\text{Abs} = 2.5\\%$ (of SSD mass)\nFormula: $m_{\\text{stockpile}} = m_{SSD}(1 + \\text{MC} - \\text{Abs})$\nSubstitution: $m_{\\text{stockpile}} = 1120(1 + 0.060 - 0.025) = 1120(1.035)$\nAnswer: $m_{\\text{stockpile}} = 1159.2\\text{ kg}$\n$1187.2\\text{ kg}$ ignores aggregate absorption and multiplies by $1 + 0.060$. $1080.8\\text{ kg}$ subtracts the free moisture instead of adding it. $1215.2\\text{ kg}$ adds both moisture content and absorption ($1 + 0.060 + 0.025$).",
+    "difficulty": "medium",
+    "topic": "Construction materials testing and mix design",
+    "reference": "Concrete mix design: aggregate batch weight correction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-370",
+    "question": "A $20\\text{ mm}$ nominal diameter deformed reinforcing steel bar is tested in tension with an initial gage length of $L_0 = 200\\text{ mm}$. It yields at $131.0\\text{ kN}$, reaches an ultimate load of $195.0\\text{ kN}$, and fractures with a final gage length of $L_f = 236\\text{ mm}$. What is the percent elongation at fracture?",
+    "options": [
+      "$15.3\\%$",
+      "$118.0\\%$",
+      "$9.0\\%$",
+      "$18.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L_0 = 200\\text{ mm}$, $L_f = 236\\text{ mm}$\nFormula: $\\text{Elongation (\\%)} = \\dfrac{L_f - L_0}{L_0} \\times 100\\%$\nSubstitution: $\\text{Elongation} = \\dfrac{236 - 200}{200} \\times 100\\% = \\dfrac{36}{200} \\times 100\\%$\nAnswer: $18.0\\%$\n$15.3\\%$ divides the elongation by the final length $L_f = 236\\text{ mm}$ instead of $L_0$. $118.0\\%$ computes $L_f / L_0$ without subtracting $L_0$. $9.0\\%$ divides by $400\\text{ mm}$ instead of $200\\text{ mm}$.",
+    "difficulty": "easy",
+    "topic": "Construction materials testing and mix design",
+    "reference": "ASTM A370 / A615, reinforcing bar tensile elongation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-371",
+    "question": "For a concrete mix with specified strength $f'_c = 28\\text{ MPa}$, three consecutive strength tests (each the average of two standard cylinders) yield $27.5\\text{ MPa}$, $29.0\\text{ MPa}$, and $28.1\\text{ MPa}$. What is the three-test moving average?",
+    "options": [
+      "$28.20\\text{ MPa}$",
+      "$27.50\\text{ MPa}$",
+      "$29.00\\text{ MPa}$",
+      "$42.30\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: Test 1 $= 27.5\\text{ MPa}$, Test 2 $= 29.0\\text{ MPa}$, Test 3 $= 28.1\\text{ MPa}$\nFormula: $f_{\\text{avg},3} = \\dfrac{f_1 + f_2 + f_3}{3}$\nSubstitution: $f_{\\text{avg},3} = \\dfrac{27.5 + 29.0 + 28.1}{3} = \\dfrac{84.6}{3}$\nAnswer: $28.20\\text{ MPa}$ (satisfies $\\ge f'_c = 28\\text{ MPa}$)\n$27.50\\text{ MPa}$ is the lowest individual test result. $29.00\\text{ MPa}$ is the highest individual test result. $42.30\\text{ MPa}$ divides the sum by $2$ instead of $3$.",
+    "difficulty": "easy",
+    "topic": "Construction materials testing and mix design",
+    "reference": "NSCP 2015 / ACI 318-14, concrete strength acceptance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-372",
+    "question": "In the standard concrete slump test (ASTM C143), what are the dimensions of the slump cone and how is the fresh concrete consolidated?",
+    "options": [
+      "$300\\text{ mm}$ high, $150\\text{ mm}$ base, $100\\text{ mm}$ top; $2$ layers, $25$ strokes per layer",
+      "$250\\text{ mm}$ high, $200\\text{ mm}$ base, $100\\text{ mm}$ top; $3$ layers, $15$ strokes per layer",
+      "$300\\text{ mm}$ high, $200\\text{ mm}$ base, $100\\text{ mm}$ top; $3$ layers, $25$ strokes per layer",
+      "$300\\text{ mm}$ high, $200\\text{ mm}$ base, $150\\text{ mm}$ top; $4$ layers, $20$ strokes per layer"
+    ],
+    "answer": 2,
+    "explanation": "ASTM C143 specifies a frustum cone $300\\text{ mm}$ tall with a $200\\text{ mm}$ bottom diameter and $100\\text{ mm}$ top diameter, filled in $3$ layers of equal volume with each layer rodded $25$ times.\nThe other options alter the cone height, base/top diameters, number of layers, or tamping strokes.",
+    "difficulty": "easy",
+    "topic": "Construction materials testing and mix design",
+    "reference": "ASTM C143, concrete slump test",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-373",
+    "question": "Under NSCP 2015 (ACI 318-14 based) evaluation of drilled concrete cores, what two strength criteria must a set of three cores from a questionable region satisfy for the concrete to be considered structurally adequate?",
+    "options": [
+      "Average of the three cores $\\ge 1.00 f'_c$ and no single core $< 0.85 f'_c$",
+      "Average of the three cores $\\ge 0.75 f'_c$ and no single core $< 0.65 f'_c$",
+      "Average of the three cores $\\ge 0.90 f'_c$ and no single core $< 0.80 f'_c$",
+      "Average of the three cores $\\ge 0.85 f'_c$ and no single core $< 0.75 f'_c$"
+    ],
+    "answer": 3,
+    "explanation": "NSCP 2015 / ACI 318-14 considers concrete in an area represented by core tests adequate if the average of three cores is at least $0.85 f'_c$ and no single core is less than $0.75 f'_c$.\nRequiring $1.00 f'_c$ ignores core extraction disturbance and curing differences, while $0.75/0.65$ and $0.90/0.80$ are not the code thresholds.",
+    "difficulty": "medium",
+    "topic": "Construction materials testing and mix design",
+    "reference": "NSCP 2015 / ACI 318-14, core test acceptance criteria",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-374",
+    "question": "Why does lowering the water-cement ($w/c$) ratio increase the compressive strength and durability of properly consolidated normal-weight concrete?",
+    "options": [
+      "It increases the air-void content, allowing excess hydration heat to escape faster",
+      "It eliminates the need for moist curing after the first six hours of placement",
+      "It reduces capillary porosity in the hardened cement paste, yielding a denser matrix",
+      "It converts coarse aggregate into reactive pozzolanic gel during mixing"
+    ],
+    "answer": 2,
+    "explanation": "Water beyond what is needed for cement hydration leaves behind interconnected capillary pores after evaporation; lowering $w/c$ minimizes this porosity, increasing strength and reducing permeability.\nLowering $w/c$ does not increase air voids, does not eliminate curing requirements, and does not convert coarse aggregate into pozzolan.",
+    "difficulty": "medium",
+    "topic": "Construction materials testing and mix design",
+    "reference": "Concrete technology: Abrams' water-cement ratio law",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-375",
+    "question": "In concrete mix design, what does the Saturated Surface-Dry (SSD) condition of an aggregate represent?",
+    "options": [
+      "Both the internal pores and the outer particle surface are completely free of moisture",
+      "A continuous film of free surface water coats every aggregate particle",
+      "All absorbed water has been driven off in an oven at $110^\\circ\\text{C}$ for $24\\text{ h}$",
+      "Internal permeable pores are filled with water, while the outer surface is dry"
+    ],
+    "answer": 3,
+    "explanation": "At the SSD reference state, an aggregate's internal pores are saturated with water while its exterior surface is dry, so it neither absorbs water from nor adds free water to the cement paste.\nCompletely dry pores describe oven-dry (OD) aggregate; a free surface film describes wet aggregate; and $110^\\circ\\text{C}$ drying produces the OD state.",
+    "difficulty": "hard",
+    "topic": "Construction materials testing and mix design",
+    "reference": "Concrete mix design: aggregate moisture states",
+    "category": "theory",
+    "math": true
+  }
+]
