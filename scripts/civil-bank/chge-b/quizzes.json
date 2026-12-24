@@ -1,0 +1,3147 @@
+[
+  {
+    "id": "chge-135",
+    "question": "A moist soil specimen has a unit weight of $18.6\\text{ kN/m}^3$, a water content of $16\\%$, and a specific gravity of solids $G_s = 2.68$. Taking $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the void ratio $e$ of the soil?",
+    "options": [
+      "$0.413$",
+      "$0.390$",
+      "$0.640$",
+      "$0.683$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\gamma = 18.6\\text{ kN/m}^3$, $w = 0.16$, $G_s = 2.68$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\gamma_d = \\frac{\\gamma}{1+w}$, $e = \\frac{G_s \\gamma_w}{\\gamma_d} - 1$.\nSubstitution: $\\gamma_d = \\frac{18.6}{1.16} = 16.034\\text{ kN/m}^3$; $e = \\frac{2.68(9.81)}{16.034} - 1 = 1.6397 - 1$.\nAnswer: $e = 0.640$.\n$0.413$ uses the moist unit weight directly in place of $\\gamma_d$; $0.390$ is the porosity $n = e/(1+e)$; $0.683$ computes $\\gamma_d$ as $\\gamma(1-w)$ instead of $\\gamma/(1+w)$.",
+    "difficulty": "easy",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: phase relations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-136",
+    "question": "A partially saturated soil has a porosity of $0.38$, a specific gravity of solids $G_s = 2.70$, and a degree of saturation of $75\\%$. Using $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the moist unit weight of the soil?",
+    "options": [
+      "$16.42\\text{ kN/m}^3$",
+      "$20.15\\text{ kN/m}^3$",
+      "$19.22\\text{ kN/m}^3$",
+      "$21.22\\text{ kN/m}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 0.38$, $G_s = 2.70$, $S = 0.75$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $e = \\frac{n}{1-n}$, $\\gamma = \\frac{(G_s + Se)\\gamma_w}{1+e}$.\nSubstitution: $e = \\frac{0.38}{0.62} = 0.6129$; $\\gamma = \\frac{(2.70 + 0.75 \\times 0.6129)(9.81)}{1.6129}$.\nAnswer: $\\gamma = 19.22\\text{ kN/m}^3$.\n$20.15\\text{ kN/m}^3$ assumes $100\\%$ saturation; $16.42\\text{ kN/m}^3$ is the dry unit weight; $21.22\\text{ kN/m}^3$ substitutes $n$ directly for $e$ in the unit weight formula.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: phase relations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-137",
+    "question": "A saturated clay sample has a saturated unit weight of $19.8\\text{ kN/m}^3$ and a specific gravity of solids $G_s = 2.72$. Taking $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the water content of the clay?",
+    "options": [
+      "$40.8\\%$",
+      "$25.3\\%$",
+      "$34.1\\%$",
+      "$68.9\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\gamma_{\\text{sat}} = 19.8\\text{ kN/m}^3$, $G_s = 2.72$, $S = 1.0$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\gamma_{\\text{sat}} = \\frac{(G_s + e)\\gamma_w}{1+e}$ gives $e = \\frac{G_s\\gamma_w - \\gamma_{\\text{sat}}}{\\gamma_{\\text{sat}} - \\gamma_w}$, and $w = \\frac{Se}{G_s}$.\nSubstitution: $e = \\frac{2.72(9.81) - 19.8}{19.8 - 9.81} = 0.6890$; $w = \\frac{0.6890}{2.72}$.\nAnswer: $w = 25.3\\%$.\n$40.8\\%$ is the porosity $n$; $34.1\\%$ divides the weight of water by the total saturated weight instead of the solids weight; $68.9\\%$ is the void ratio $e$, forgetting to divide by $G_s$.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: phase relations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-138",
+    "question": "A cohesionless sand deposit has maximum and minimum void ratios of $e_{\\max} = 0.85$ and $e_{\\min} = 0.45$, with $G_s = 2.65$. In the field, its dry unit weight is $16.2\\text{ kN/m}^3$. Taking $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the relative density $D_r$ of the sand?",
+    "options": [
+      "$38.7\\%$",
+      "$18.8\\%$",
+      "$28.8\\%$",
+      "$61.3\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $e_{\\max} = 0.85$, $e_{\\min} = 0.45$, $G_s = 2.65$, $\\gamma_d = 16.2\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $e = \\frac{G_s\\gamma_w}{\\gamma_d} - 1$, $D_r = \\frac{e_{\\max} - e}{e_{\\max} - e_{\\min}}$.\nSubstitution: $e = \\frac{2.65(9.81)}{16.2} - 1 = 0.6047$; $D_r = \\frac{0.85 - 0.6047}{0.85 - 0.45}$.\nAnswer: $D_r = 61.3\\%$.\n$38.7\\%$ uses $e - e_{\\min}$ in the numerator; $18.8\\%$ adds $e_{\\max} + e_{\\min}$ in the denominator; $28.8\\%$ divides by $e_{\\max}$ instead of $e_{\\max} - e_{\\min}$.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: relative density of granular soils",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 5.0,
+          "name": "Sand",
+          "kind": "sand",
+          "props": [
+            "γd = 16.2 kN/m³, Gs = 2.65",
+            "emax = 0.85, emin = 0.45"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-139",
+    "question": "A highway embankment requires $12{,}000\\text{ m}^3$ of compacted fill at a dry unit weight of $17.5\\text{ kN/m}^3$. The borrow pit soil has a moist unit weight of $18.2\\text{ kN/m}^3$ and a water content of $14\\%$. What volume of borrow soil must be excavated?",
+    "options": [
+      "$10{,}947\\text{ m}^3$",
+      "$11{,}538\\text{ m}^3$",
+      "$13{,}417\\text{ m}^3$",
+      "$13{,}154\\text{ m}^3$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V_{\\text{fill}} = 12{,}000\\text{ m}^3$, $\\gamma_{d,\\text{fill}} = 17.5\\text{ kN/m}^3$, $\\gamma_{\\text{borrow}} = 18.2\\text{ kN/m}^3$, $w_{\\text{borrow}} = 0.14$.\nFormula: Conservation of solid weight: $V_{\\text{borrow}}\\gamma_{d,\\text{borrow}} = V_{\\text{fill}}\\gamma_{d,\\text{fill}}$, with $\\gamma_{d,\\text{borrow}} = \\frac{\\gamma_{\\text{borrow}}}{1+w_{\\text{borrow}}}$.\nSubstitution: $\\gamma_{d,\\text{borrow}} = \\frac{18.2}{1.14} = 15.965\\text{ kN/m}^3$; $V_{\\text{borrow}} = \\frac{12{,}000(17.5)}{15.965}$.\nAnswer: $V_{\\text{borrow}} = 13{,}154\\text{ m}^3$.\n$11{,}538\\text{ m}^3$ uses the moist unit weight of the borrow soil directly; $13{,}417\\text{ m}^3$ computes $\\gamma_{d,\\text{borrow}}$ as $\\gamma(1-w)$; $10{,}947\\text{ m}^3$ inverts the dry unit weight ratio.",
+    "difficulty": "hard",
+    "topic": "Soil properties and phase relations",
+    "reference": "Earthwork volume and solids conservation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-140",
+    "question": "The $4\\text{ m}$ sand layer shown has a void ratio $e = 0.72$ and $G_s = 2.68$, with the water table at a depth of $1.6\\text{ m}$ below the ground surface. Above the water table the degree of saturation is $25\\%$, and below it the sand is fully saturated. Using $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the thickness-weighted average unit weight of the $4\\text{ m}$ sand profile?",
+    "options": [
+      "$18.57\\text{ kN/m}^3$",
+      "$17.54\\text{ kN/m}^3$",
+      "$18.16\\text{ kN/m}^3$",
+      "$17.75\\text{ kN/m}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H = 4\\text{ m}$, water table at $1.6\\text{ m}$, $e = 0.72$, $G_s = 2.68$, $S_{\\text{top}} = 0.25$, $S_{\\text{bot}} = 1.0$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\gamma = \\frac{(G_s + Se)\\gamma_w}{1+e}$, $\\gamma_{\\text{avg}} = \\frac{1.6\\gamma_{\\text{top}} + 2.4\\gamma_{\\text{bot}}}{4}$.\nSubstitution: $\\gamma_{\\text{top}} = \\frac{(2.68 + 0.25 \\times 0.72)(9.81)}{1.72} = 16.312\\text{ kN/m}^3$; $\\gamma_{\\text{bot}} = \\frac{(2.68 + 0.72)(9.81)}{1.72} = 19.392\\text{ kN/m}^3$; $\\gamma_{\\text{avg}} = \\frac{1.6(16.312) + 2.4(19.392)}{4}$.\nAnswer: $\\gamma_{\\text{avg}} = 18.16\\text{ kN/m}^3$.\n$18.57\\text{ kN/m}^3$ uses $S = 50\\%$ above the water table; $17.54\\text{ kN/m}^3$ swaps the $1.6\\text{ m}$ and $2.4\\text{ m}$ layer thicknesses; $17.75\\text{ kN/m}^3$ treats the sand above the water table as completely dry.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: phase relations in layered profiles",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 4,
+          "name": "Sand",
+          "kind": "sand",
+          "props": [
+            "e = 0.72, Gs = 2.68",
+            "S = 25% above water table"
+          ]
+        }
+      ],
+      "waterTable": 1.6
+    }
+  },
+  {
+    "id": "chge-141",
+    "question": "A natural clay deposit has a liquid limit of $52\\%$, a plastic limit of $24\\%$, and an in-situ water content of $45\\%$. What is the liquidity index $LI$ of the clay?",
+    "options": [
+      "$0.250$",
+      "$0.750$",
+      "$0.404$",
+      "$2.464$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $LL = 52\\%$, $PL = 24\\%$, $w = 45\\%$.\nFormula: $LI = \\frac{w - PL}{LL - PL}$.\nSubstitution: $LI = \\frac{45 - 24}{52 - 24} = \\frac{21}{28}$.\nAnswer: $LI = 0.750$.\n$0.250$ is the consistency index $(LL - w)/PI$; $0.404$ divides $(w - PL)$ by $LL$ instead of $PI$; $2.464$ adds $PL$ instead of subtracting it in the numerator.",
+    "difficulty": "easy",
+    "topic": "Soil properties and phase relations",
+    "reference": "Atterberg limits: liquidity index",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-142",
+    "question": "A clay soil has a liquid limit of $64\\%$, a plastic limit of $26\\%$, and $20\\%$ of its dry mass consists of particles finer than $0.002\\text{ mm}$. What is the activity $A$ of the clay?",
+    "options": [
+      "$3.20$",
+      "$0.48$",
+      "$0.53$",
+      "$1.90$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $LL = 64\\%$, $PL = 26\\%$, clay fraction $= 20\\%$.\nFormula: $PI = LL - PL$, $A = \\frac{PI}{\\%\\text{ clay finer than }0.002\\text{ mm}}$.\nSubstitution: $PI = 64 - 26 = 38$; $A = \\frac{38}{20}$.\nAnswer: $A = 1.90$.\n$3.20$ divides $LL$ by the clay fraction instead of $PI$; $0.48$ divides $PI$ by the non-clay fraction ($80\\%$); $0.53$ inverts the ratio.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "Skempton's clay activity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-143",
+    "question": "A saturated clay pat has a volume of $24.5\\text{ cm}^3$ and a mass of $46.2\\text{ g}$. After oven drying, its mass is $33.0\\text{ g}$ and its volume is $17.8\\text{ cm}^3$. Taking $\\rho_w = 1.00\\text{ g/cm}^3$, what is the shrinkage limit $SL$ of the clay?",
+    "options": [
+      "$25.5\\%$",
+      "$40.0\\%$",
+      "$19.7\\%$",
+      "$20.3\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $V = 24.5\\text{ cm}^3$, $M = 46.2\\text{ g}$, $M_s = 33.0\\text{ g}$, $V_d = 17.8\\text{ cm}^3$, $\\rho_w = 1.00\\text{ g/cm}^3$.\nFormula: $w = \\frac{M - M_s}{M_s}$, $SL = w - \\frac{(V - V_d)\\rho_w}{M_s}$.\nSubstitution: $w = \\frac{46.2 - 33.0}{33.0} = 40.0\\%$; $SL = 40.0\\% - \\frac{24.5 - 17.8}{33.0}(100\\%) = 40.0\\% - 20.3\\%$.\nAnswer: $SL = 19.7\\%$.\n$40.0\\%$ is the initial water content without the volume-change correction; $25.5\\%$ divides the volume-change term by the wet mass $46.2\\text{ g}$; $20.3\\%$ is only the subtracted volume-change term.",
+    "difficulty": "hard",
+    "topic": "Soil properties and phase relations",
+    "reference": "Atterberg limits: shrinkage limit (ASTM D4943)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-144",
+    "question": "In a pycnometer test (ASTM D854), a moist soil sample of mass $96.0\\text{ g}$ at a water content of $20\\%$ is placed in a volumetric flask. The mass of the flask filled with water alone is $680.0\\text{ g}$, and the mass of the flask with the soil and water filled to the same mark is $730.0\\text{ g}$. What is the specific gravity $G_s$ of the soil solids?",
+    "options": [
+      "$2.09$",
+      "$2.87$",
+      "$2.67$",
+      "$1.60$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $M = 96.0\\text{ g}$, $w = 0.20$, $M_{pw} = 680.0\\text{ g}$, $M_{psw} = 730.0\\text{ g}$.\nFormula: $M_s = \\frac{M}{1+w}$, $G_s = \\frac{M_s}{M_s + M_{pw} - M_{psw}}$.\nSubstitution: $M_s = \\frac{96.0}{1.20} = 80.0\\text{ g}$; $G_s = \\frac{80.0}{80.0 + 680.0 - 730.0} = \\frac{80.0}{30.0}$.\nAnswer: $G_s = 2.67$.\n$2.09$ uses the moist mass $96.0\\text{ g}$ directly in place of $M_s$; $2.87$ computes $M_s$ as $M(1-w)$; $1.60$ divides $M_s$ by $(M_{psw} - M_{pw})$.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "ASTM D854 (specific gravity of soil solids)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-145",
+    "question": "A compacted soil layer has a moist unit weight of $20.1\\text{ kN/m}^3$, a water content of $12.5\\%$, and $G_s = 2.70$. Taking $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the percentage of air voids $n_a = V_a / V$?",
+    "options": [
+      "$32.55\\%$",
+      "$30.05\\%$",
+      "$6.94\\%$",
+      "$9.78\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\gamma = 20.1\\text{ kN/m}^3$, $w = 0.125$, $G_s = 2.70$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\gamma_d = \\frac{\\gamma}{1+w}$, $n_a = 1 - \\frac{\\gamma_d}{G_s\\gamma_w} - \\frac{w\\gamma_d}{\\gamma_w}$.\nSubstitution: $\\gamma_d = \\frac{20.1}{1.125} = 17.867\\text{ kN/m}^3$; $\\frac{V_s}{V} = \\frac{17.867}{2.70(9.81)} = 0.6745$; $\\frac{V_w}{V} = \\frac{0.125(17.867)}{9.81} = 0.2277$; $n_a = 1 - 0.6745 - 0.2277$.\nAnswer: $n_a = 9.78\\%$.\n$32.55\\%$ is the total porosity $n$; $30.05\\%$ is $(1 - S)$, the fraction of voids filled with air rather than of total volume; $6.94\\%$ uses the moist unit weight $\\gamma$ in place of $\\gamma_d$ in the water-volume term.",
+    "difficulty": "hard",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: air void ratio",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-146",
+    "question": "The $6\\text{ m}$ clay stratum shown is fully saturated ($S = 100\\%$) with a water content of $42\\%$ and $G_s = 2.72$. Taking $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the dry unit weight $\\gamma_d$ of the clay?",
+    "options": [
+      "$10.26\\text{ kN/m}^3$",
+      "$17.69\\text{ kN/m}^3$",
+      "$18.79\\text{ kN/m}^3$",
+      "$12.45\\text{ kN/m}^3$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $S = 1.0$, $w = 0.42$, $G_s = 2.72$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $e = \\frac{wG_s}{S}$, $\\gamma_d = \\frac{G_s\\gamma_w}{1+e}$.\nSubstitution: $e = 0.42(2.72) = 1.1424$; $\\gamma_d = \\frac{2.72(9.81)}{1 + 1.1424}$.\nAnswer: $\\gamma_d = 12.45\\text{ kN/m}^3$.\n$17.69\\text{ kN/m}^3$ is the saturated unit weight $\\gamma_{\\text{sat}}$; $18.79\\text{ kN/m}^3$ substitutes $w$ directly for $e$; $10.26\\text{ kN/m}^3$ multiplies $\\gamma_{\\text{sat}}$ by $(1-w)$ instead of dividing by $(1+w)$.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: phase relations",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 6,
+          "name": "Saturated Clay",
+          "kind": "clay",
+          "props": [
+            "w = 42%, Gs = 2.72",
+            "S = 100%"
+          ]
+        }
+      ],
+      "waterTable": 0
+    }
+  },
+  {
+    "id": "chge-147",
+    "question": "A $0.50\\text{ m}^3$ soil specimen has a dry unit weight of $15.8\\text{ kN/m}^3$, a water content of $8.0\\%$, and $G_s = 2.65$. Taking $\\gamma_w = 9.81\\text{ kN/m}^3$ ($1\\text{ m}^3 = 1000\\text{ L}$), how many litres of water must be added at constant total volume to raise the degree of saturation to $80\\%$?",
+    "options": [
+      "$156.9\\text{ L}$",
+      "$92.5\\text{ L}$",
+      "$184.9\\text{ L}$",
+      "$131.7\\text{ L}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $V = 0.50\\text{ m}^3$, $\\gamma_d = 15.8\\text{ kN/m}^3$, $w = 0.08$, $G_s = 2.65$, $S_{\\text{target}} = 0.80$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $V_s = \\frac{\\gamma_d V}{G_s\\gamma_w}$, $V_v = V - V_s$, $V_{w0} = \\frac{w\\gamma_d V}{\\gamma_w}$, $\\Delta V_w = S_{\\text{target}}V_v - V_{w0}$.\nSubstitution: $V_s = \\frac{15.8(0.50)}{2.65(9.81)} = 0.3039\\text{ m}^3$; $V_v = 0.1961\\text{ m}^3$; $V_{w0} = \\frac{0.08(15.8)(0.50)}{9.81} = 0.06442\\text{ m}^3$; $\\Delta V_w = 0.80(0.1961) - 0.06442 = 0.09246\\text{ m}^3$.\nAnswer: $\\Delta V_w = 92.5\\text{ L}$.\n$156.9\\text{ L}$ is the total water volume at $80\\%$ saturation without subtracting the initial water; $184.9\\text{ L}$ is the volume needed for $1.00\\text{ m}^3$ instead of $0.50\\text{ m}^3$; $131.7\\text{ L}$ raises the saturation to $100\\%$ instead of $80\\%$.",
+    "difficulty": "hard",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: phase relations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-148",
+    "question": "A moist soil sample has a total mass of $1.85\\text{ kg}$ at a water content of $15.6\\%$. What is the oven-dry mass of the soil?",
+    "options": [
+      "$1.561\\text{ kg}$",
+      "$0.289\\text{ kg}$",
+      "$2.139\\text{ kg}$",
+      "$1.600\\text{ kg}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $M = 1.85\\text{ kg}$, $w = 0.156$.\nFormula: $M_s = \\frac{M}{1+w}$.\nSubstitution: $M_s = \\frac{1.85}{1 + 0.156}$.\nAnswer: $M_s = 1.600\\text{ kg}$.\n$1.561\\text{ kg}$ computes $M(1-w)$ instead of $M/(1+w)$; $0.289\\text{ kg}$ is $wM$; $2.139\\text{ kg}$ multiplies by $(1+w)$ instead of dividing.",
+    "difficulty": "easy",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: water content and dry mass",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-149",
+    "question": "Which statement correctly compares void ratio $e$ and porosity $n$ for a natural soil?",
+    "options": [
+      "Porosity $n$ and void ratio $e$ are equal whenever the degree of saturation reaches $100\\%$",
+      "Void ratio $e$ is defined as void volume over total volume, whereas porosity $n$ uses solid volume",
+      "Porosity $n$ is always less than $1$, whereas void ratio $e$ can exceed $1$ in loose or organic clays",
+      "Void ratio $e$ is always smaller than porosity $n$ because solid volume exceeds total volume"
+    ],
+    "answer": 2,
+    "explanation": "By definition, $n = V_v / V < 1$ because $V_v < V$, while $e = V_v / V_s$ can exceed $1$ whenever $V_v > V_s$ (common in soft or organic clays).\nThe second option swaps the denominators of $e$ and $n$; the third is false because $n = e/(1+e) < e$ regardless of saturation; the fourth is false because $V_s < V$, so $e > n$ whenever $V_v > 0$.",
+    "difficulty": "easy",
+    "topic": "Soil properties and phase relations",
+    "reference": "Soil mechanics: void ratio and porosity",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-150",
+    "question": "An undisturbed saturated clay has a natural water content above its liquid limit, giving a liquidity index $LI > 1$. What does this state indicate about the clay?",
+    "options": [
+      "It is heavily overconsolidated and behaves as a brittle solid upon shearing",
+      "It is a sensitive clay that can turn into a viscous liquid if remolded",
+      "It is below the shrinkage limit and cannot decrease in volume when dried",
+      "It has zero plasticity index and behaves like a clean cohesionless sand"
+    ],
+    "answer": 1,
+    "explanation": "When $w > LL$ ($LI > 1$), the natural structure holds more water than the remolded liquid limit; remolding breaks that structure and causes the clay to flow as a viscous liquid, characteristic of sensitive clays.\nA brittle, heavily overconsolidated clay typically has $w$ near or below $PL$ ($LI \\le 0$); below the shrinkage limit means $w < SL$, not $w > LL$; zero $PI$ is non-plastic soil, where $LI$ is undefined.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "Atterberg limits: liquidity index and sensitivity",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-151",
+    "question": "Why is relative density $D_r$ used to characterize compactness in sands and gravels rather than in cohesive clays?",
+    "options": [
+      "Cohesive clays have no measurable void ratio in the laboratory",
+      "Standard $e_{\\max}$ and $e_{\\min}$ index tests are only meaningful for granular soils",
+      "The specific gravity of clay minerals cannot be measured with a pycnometer",
+      "Clays always have a relative density of $100\\%$ regardless of overburden"
+    ],
+    "answer": 1,
+    "explanation": "Relative density compares the in-situ void ratio to standardized loosest ($e_{\\max}$) and densest ($e_{\\min}$) packing states of cohesionless soils; cohesive clays undergo physico-chemical flocculation and consolidation, so $e_{\\max}$ and $e_{\\min}$ are not defined.\nClays do have measurable void ratios and specific gravities, and their void ratio varies widely with stress history.",
+    "difficulty": "medium",
+    "topic": "Soil properties and phase relations",
+    "reference": "ASTM D4253 / D4254 (relative density)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-152",
+    "question": "In a combined grain-size analysis, why is a hydrometer test based on Stokes' law used for soil passing the No. $200$ sieve ($0.075\\text{ mm}$) instead of mechanical sieving?",
+    "options": [
+      "Mechanical sieves only separate particles larger than the No. $4$ sieve ($4.75\\text{ mm}$)",
+      "Stokes' law directly measures the mineralogical composition of each clay flake",
+      "Particles finer than $0.075\\text{ mm}$ do not have a defined specific gravity",
+      "Fine silt and clay particles cling together and clog wire-mesh openings finer than $0.075\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Below $0.075\\text{ mm}$, interparticle attraction and electrostatic forces cause silt and clay grains to agglomerate and clog fine wire meshes, so sedimentation rate in water (Stokes' law) is used to infer equivalent particle diameters.\nStokes' law estimates equivalent spherical settling diameter, not mineralogy; fine particles do have specific gravity; mechanical sieving routinely covers sizes down to $0.075\\text{ mm}$ (No. 200).",
+    "difficulty": "hard",
+    "topic": "Soil properties and phase relations",
+    "reference": "ASTM D7928 / D6913 (grain-size analysis)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-153",
+    "question": "A sieve analysis of a sandy gravel gives $D_{60} = 4.20\\text{ mm}$, $D_{30} = 1.15\\text{ mm}$, and $D_{10} = 0.28\\text{ mm}$. What is the uniformity coefficient $C_u$?",
+    "options": [
+      "$1.12$",
+      "$15.00$",
+      "$3.65$",
+      "$4.11$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D_{60} = 4.20\\text{ mm}$, $D_{30} = 1.15\\text{ mm}$, $D_{10} = 0.28\\text{ mm}$.\nFormula: $C_u = \\frac{D_{60}}{D_{10}}$.\nSubstitution: $C_u = \\frac{4.20}{0.28}$.\nAnswer: $C_u = 15.00$.\n$1.12$ is the coefficient of gradation $C_c = D_{30}^2/(D_{10}D_{60})$; $3.65$ computes $D_{60}/D_{30}$; $4.11$ computes $D_{30}/D_{10}$.",
+    "difficulty": "easy",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (gradation coefficients)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Grain-size distribution curve",
+      "xLabel": "Particle size D (mm)",
+      "yLabel": "Percent finer (%)",
+      "series": [
+        {
+          "points": [
+            [
+              0.075,
+              2
+            ],
+            [
+              0.28,
+              10
+            ],
+            [
+              1.15,
+              30
+            ],
+            [
+              4.2,
+              60
+            ],
+            [
+              9.5,
+              90
+            ]
+          ],
+          "label": "Sandy gravel"
+        }
+      ],
+      "marks": [
+        {
+          "x": 0.28,
+          "y": 10,
+          "label": "D10 = 0.28"
+        },
+        {
+          "x": 1.15,
+          "y": 30,
+          "label": "D30 = 1.15"
+        },
+        {
+          "x": 4.2,
+          "y": 60,
+          "label": "D60 = 4.20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-154",
+    "question": "The grain-size distribution curve shown for a coarse-grained soil has $D_{10} = 0.15\\text{ mm}$, $D_{30} = 0.75\\text{ mm}$, and $D_{60} = 2.50\\text{ mm}$. What is the coefficient of curvature (gradation) $C_c$?",
+    "options": [
+      "$2.00$",
+      "$55.56$",
+      "$1.50$",
+      "$0.67$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D_{10} = 0.15\\text{ mm}$, $D_{30} = 0.75\\text{ mm}$, $D_{60} = 2.50\\text{ mm}$.\nFormula: $C_c = \\frac{D_{30}^2}{D_{10}D_{60}}$.\nSubstitution: $C_c = \\frac{0.75^2}{0.15 \\times 2.50} = \\frac{0.5625}{0.375}$.\nAnswer: $C_c = 1.50$.\n$2.00$ forgets to square $D_{30}$; $55.56$ squares $D_{60}$ in the numerator and puts $D_{30}$ in the denominator; $0.67$ inverts the ratio.",
+    "difficulty": "medium",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (gradation coefficients)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Grain-size distribution curve",
+      "xLabel": "Particle size D (mm)",
+      "yLabel": "Percent finer (%)",
+      "series": [
+        {
+          "points": [
+            [
+              0.075,
+              4
+            ],
+            [
+              0.15,
+              10
+            ],
+            [
+              0.75,
+              30
+            ],
+            [
+              2.5,
+              60
+            ],
+            [
+              4.75,
+              92
+            ]
+          ],
+          "label": "Soil sample"
+        }
+      ],
+      "marks": [
+        {
+          "x": 0.15,
+          "y": 10,
+          "label": "D10 = 0.15"
+        },
+        {
+          "x": 0.75,
+          "y": 30,
+          "label": "D30 = 0.75"
+        },
+        {
+          "x": 2.5,
+          "y": 60,
+          "label": "D60 = 2.50"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-155",
+    "question": "A fine-grained highway subgrade soil has $62\\%$ passing the No. $200$ sieve, a liquid limit $LL = 48$, and a plasticity index $PI = 22$. Using the AASHTO M145 group index equation $GI = (F - 35)[0.2 + 0.005(LL - 40)] + 0.01(F - 15)(PI - 10)$, what is the unrounded group index?",
+    "options": [
+      "$5.64$",
+      "$6.48$",
+      "$12.12$",
+      "$9.72$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F = 62$, $LL = 48$, $PI = 22$.\nFormula: $GI = (F - 35)[0.2 + 0.005(LL - 40)] + 0.01(F - 15)(PI - 10)$.\nSubstitution: $GI = (62 - 35)[0.2 + 0.005(48 - 40)] + 0.01(62 - 15)(22 - 10) = 27(0.24) + 0.01(47)(12) = 6.48 + 5.64$.\nAnswer: $GI = 12.12$.\n$6.48$ includes only the first term; $5.64$ includes only the second term; $9.72$ uses $(F - 35)$ instead of $(F - 15)$ in the second term.",
+    "difficulty": "medium",
+    "topic": "Soil classification",
+    "reference": "AASHTO M145 (group index)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-156",
+    "question": "A clayey sand has $30\\%$ passing the No. $200$ sieve, $LL = 46$, and $PI = 25$, placing it in AASHTO group A-2-7. Under AASHTO M145, negative partial terms in the group index formula $GI = (F - 35)[0.2 + 0.005(LL - 40)] + 0.01(F - 15)(PI - 10)$ are set to zero (and only the second term applies to A-2-6 and A-2-7). What is the group index?",
+    "options": [
+      "$1.10$",
+      "$5.40$",
+      "$4.50$",
+      "$2.25$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $F = 30$, $LL = 46$, $PI = 25$.\nFormula: Since $F < 35$, the first term is $0$, leaving $GI = 0.01(F - 15)(PI - 10)$.\nSubstitution: $GI = 0.01(30 - 15)(25 - 10) = 0.01(15)(15)$.\nAnswer: $GI = 2.25$.\n$1.10$ keeps the negative first term $-1.15$; $5.40$ substitutes $LL$ for $PI$ in the second term; $4.50$ forgets to subtract $15$ from $F$.",
+    "difficulty": "hard",
+    "topic": "Soil classification",
+    "reference": "AASHTO M145 (group index for A-2-7)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-157",
+    "question": "A coarse-grained soil has $8\\%$ passing the No. $200$ sieve ($0.075\\text{ mm}$) and $58\\%$ passing the No. $4$ sieve ($4.75\\text{ mm}$). In the Unified Soil Classification System, what percentage of the coarse fraction is gravel?",
+    "options": [
+      "$42.0\\%$",
+      "$45.7\\%$",
+      "$54.3\\%$",
+      "$63.0\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F_{200} = 8\\%$, $F_4 = 58\\%$.\nFormula: Coarse fraction $= 100\\% - F_{200}$; gravel fraction $= 100\\% - F_4$; $\\%\\text{ gravel of coarse} = \\frac{100 - F_4}{100 - F_{200}} \\times 100\\%$.\nSubstitution: Coarse $= 92\\%$, gravel $= 42\\%$; $\\frac{42}{92} \\times 100\\%$.\nAnswer: $45.7\\%$.\n$42.0\\%$ is the gravel percentage of the total sample rather than of the coarse fraction; $54.3\\%$ is the sand percentage of the coarse fraction; $63.0\\%$ divides $F_4$ by the coarse fraction.",
+    "difficulty": "medium",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (coarse fraction split)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-158",
+    "question": "On the Casagrande plasticity chart shown, the A-line is $PI = 0.73(LL - 20)$. An inorganic fine-grained soil has $LL = 42\\%$ and $PL = 29\\%$. How far below the A-line does the soil's plasticity index plot?",
+    "options": [
+      "$16.06\\%$",
+      "$13.00\\%$",
+      "$3.06\\%$",
+      "$17.66\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $LL = 42\\%$, $PL = 29\\%$, A-line $PI_A = 0.73(LL - 20)$.\nFormula: $PI = LL - PL$, vertical distance below A-line $= PI_A - PI$.\nSubstitution: $PI = 42 - 29 = 13.00\\%$; $PI_A = 0.73(42 - 20) = 16.06\\%$; difference $= 16.06 - 13.00$.\nAnswer: $3.06\\%$.\n$16.06\\%$ is the A-line $PI$ itself; $13.00\\%$ is the soil's $PI$; $17.66\\%$ omits the $-20$ offset in the A-line formula before subtracting $PI$.",
+    "difficulty": "medium",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (Casagrande plasticity chart)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Casagrande plasticity chart",
+      "xLabel": "Liquid limit LL (%)",
+      "yLabel": "Plasticity index PI (%)",
+      "series": [
+        {
+          "points": [
+            [
+              20,
+              0
+            ],
+            [
+              50,
+              21.9
+            ],
+            [
+              80,
+              43.8
+            ]
+          ],
+          "label": "A-line"
+        }
+      ],
+      "marks": [
+        {
+          "x": 42,
+          "y": 13,
+          "label": "Sample (42, 13)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-159",
+    "question": "A dry soil sample of mass $500\\text{ g}$ is sieved: $140\\text{ g}$ is retained on the No. $4$ sieve, $295\\text{ g}$ passes the No. $4$ sieve and is retained on the No. $200$ sieve, and $65\\text{ g}$ passes the No. $200$ sieve. What is the percentage of sand in the total sample?",
+    "options": [
+      "$87.0\\%$",
+      "$28.0\\%$",
+      "$13.0\\%$",
+      "$59.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $M_{\\text{total}} = 500\\text{ g}$, $M_{\\text{sand}} = 295\\text{ g}$ (passing No. 4, retained on No. 200).\nFormula: $\\%\\text{ sand} = \\frac{M_{\\text{sand}}}{M_{\\text{total}}} \\times 100\\%$.\nSubstitution: $\\%\\text{ sand} = \\frac{295}{500} \\times 100\\%$.\nAnswer: $59.0\\%$.\n$28.0\\%$ is the gravel percentage; $13.0\\%$ is the fines percentage; $87.0\\%$ is the total coarse fraction (gravel plus sand).",
+    "difficulty": "easy",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (sieve size fractions)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-160",
+    "question": "A clean sand has $3\\%$ passing the No. $200$ sieve, $90\\%$ of its coarse fraction passing the No. $4$ sieve, $C_u = 8.5$, and $C_c = 1.6$. Under the Unified Soil Classification System (well-graded sand requires $C_u \\ge 6$ and $1 \\le C_c \\le 3$), what is its group symbol?",
+    "options": [
+      "SP (poorly graded sand)",
+      "SW-SM (well-graded sand with silt)",
+      "SW (well-graded sand)",
+      "GW (well-graded gravel)"
+    ],
+    "answer": 2,
+    "explanation": "More than $50\\%$ of the coarse fraction passes the No. $4$ sieve, so the soil is a sand. With less than $5\\%$ fines, no dual symbol is used, and $C_u = 8.5 \\ge 6$ with $1 \\le C_c = 1.6 \\le 3$ satisfies well-graded sand (SW).\nSP fails the $C_u$ or $C_c$ criteria; SW-SM requires $5\\%$ to $12\\%$ fines; GW requires more than half the coarse fraction retained on the No. $4$ sieve.",
+    "difficulty": "easy",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (Unified Soil Classification System)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-161",
+    "question": "A coarse-grained soil has $8\\%$ passing the No. $200$ sieve, $75\\%$ of its coarse fraction retained on the No. $4$ sieve, $C_u = 6.2$, and $C_c = 1.4$. Its fines have $LL = 38$ and $PI = 16$, plotting above the A-line with $PI > 7$. Under USCS (well-graded gravel requires $C_u \\ge 4$ and $1 \\le C_c \\le 3$), what is its group symbol?",
+    "options": [
+      "GC (clayey gravel)",
+      "GW-GC (well-graded gravel with clay)",
+      "GW-GM (well-graded gravel with silt)",
+      "GP-GC (poorly graded gravel with clay)"
+    ],
+    "answer": 1,
+    "explanation": "Because $75\\%$ of the coarse fraction is retained on the No. $4$ sieve, it is a gravel; $C_u = 6.2 \\ge 4$ and $1 \\le C_c = 1.4 \\le 3$ make it well-graded (GW). With $8\\%$ fines (between $5\\%$ and $12\\%$), a dual symbol is required, and fines above the A-line with $PI > 7$ are clay (GC), giving GW-GC.\nGC applies when fines exceed $12\\%$; GW-GM applies to silty fines below the A-line; GP-GC applies when gradation criteria are not met.",
+    "difficulty": "medium",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (dual symbols)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-162",
+    "question": "A soil has $24\\%$ passing the No. $200$ sieve, $LL = 46$, and $PI = 14$. Under AASHTO M145, granular subgroups with $\\le 35\\%$ passing No. $200$ are A-2-4 ($LL \\le 40, PI \\le 10$), A-2-5 ($LL \\ge 41, PI \\le 10$), A-2-6 ($LL \\le 40, PI \\ge 11$), and A-2-7 ($LL \\ge 41, PI \\ge 11$). What is its AASHTO group?",
+    "options": [
+      "A-2-4",
+      "A-2-5",
+      "A-2-6",
+      "A-2-7"
+    ],
+    "answer": 3,
+    "explanation": "With $24\\% \\le 35\\%$ passing No. $200$, the soil is granular (A-2). Since $LL = 46 \\ge 41$ and $PI = 14 \\ge 11$, it falls in subgroup A-2-7.\nA-2-4 requires $LL \\le 40$ and $PI \\le 10$; A-2-5 requires $PI \\le 10$; A-2-6 requires $LL \\le 40$.",
+    "difficulty": "medium",
+    "topic": "Soil classification",
+    "reference": "AASHTO M145 (A-2 subgroups)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-163",
+    "question": "An inorganic fine-grained soil has $72\\%$ passing the No. $200$ sieve, $LL = 26$, and $PI = 5.5$. On the Casagrande plasticity chart, it plots in the hatched zone where $4 \\le PI \\le 7$ and on or above the A-line. What is its USCS group symbol?",
+    "options": [
+      "CL (lean clay)",
+      "ML (silt)",
+      "CL-ML (silty clay)",
+      "SC-SM (silty, clayey sand)"
+    ],
+    "answer": 2,
+    "explanation": "Inorganic fine-grained soils plotting in the hatched zone ($4 \\le PI \\le 7$ and on or above the A-line, with $LL < 50$) receive the dual symbol CL-ML (silty clay).\nML applies below the A-line or with $PI < 4$; CL requires $PI > 7$ above the A-line; SC-SM is for sand with less than $50\\%$ passing No. $200$.",
+    "difficulty": "hard",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (CL-ML hatched zone)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-164",
+    "question": "According to ASTM D2487, how is a dark, odorous fine-grained soil confirmed as organic (OL or OH) rather than inorganic using the liquid limit test?",
+    "options": [
+      "Its liquid limit increases above $100\\%$ after oven drying at $110^\\circ\\text{C}$",
+      "Its liquid limit after oven drying at $110^\\circ\\text{C}$ drops below $75\\%$ of the undried value",
+      "Its plastic limit becomes negative after air drying at room temperature",
+      "Its plasticity index plots above the U-line on the Casagrande chart"
+    ],
+    "answer": 1,
+    "explanation": "ASTM D2487 classifies a fine-grained soil as organic (OL or OH) when the oven-dried liquid limit (at $110^\\circ\\text{C}$) is less than $75\\%$ of the liquid limit measured before oven drying, because heating irreversibly alters organic matter.\nOven drying lowers rather than raises the liquid limit of organic soils; plastic limit cannot be negative; plotting above the U-line indicates erroneous test data rather than organic classification.",
+    "difficulty": "medium",
+    "topic": "Soil classification",
+    "reference": "ASTM D2487 (organic soil criterion)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-165",
+    "question": "In a constant-head permeability test, a cylindrical sand specimen $100\\text{ mm}$ in diameter and $150\\text{ mm}$ long maintains a constant head difference of $400\\text{ mm}$. In $120\\text{ s}$, $320\\text{ cm}^3$ of water is collected ($1\\text{ cm}^3 = 1000\\text{ mm}^3$). What is the hydraulic conductivity $k$ of the sand?",
+    "options": [
+      "$0.5093\\text{ mm/s}$",
+      "$0.9054\\text{ mm/s}$",
+      "$0.0318\\text{ mm/s}$",
+      "$0.1273\\text{ mm/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 100\\text{ mm}$, $L = 150\\text{ mm}$, $h = 400\\text{ mm}$, $V = 320\\text{ cm}^3 = 320{,}000\\text{ mm}^3$, $t = 120\\text{ s}$.\nFormula: $k = \\frac{VL}{Aht}$, $A = \\frac{\\pi D^2}{4}$.\nSubstitution: $A = \\frac{\\pi(100)^2}{4} = 7854.0\\text{ mm}^2$; $k = \\frac{320{,}000(150)}{7854.0(400)(120)}$.\nAnswer: $k = 0.1273\\text{ mm/s}$.\n$0.9054\\text{ mm/s}$ swaps the sample length $L$ and head $h$; $0.0318\\text{ mm/s}$ uses $\\pi D^2$ as the cross-sectional area; $0.5093\\text{ mm/s}$ substitutes the radius $50\\text{ mm}$ into $\\pi D^2/4$.",
+    "difficulty": "easy",
+    "topic": "Permeability and seepage",
+    "reference": "ASTM D2434 (constant-head permeability test)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-166",
+    "question": "In a falling-head permeability test, a clay specimen has a cross-sectional area of $45\\text{ cm}^2$ and a length of $120\\text{ mm}$. The standpipe has a cross-sectional area of $1.2\\text{ cm}^2$, and the head drops from $800\\text{ mm}$ to $300\\text{ mm}$ in $180\\text{ s}$. What is the hydraulic conductivity $k$?",
+    "options": [
+      "$7.57 \\times 10^{-3}\\text{ mm/s}$",
+      "$11.11 \\times 10^{-3}\\text{ mm/s}$",
+      "$17.44 \\times 10^{-3}\\text{ mm/s}$",
+      "$40.15 \\times 10^{-3}\\text{ mm/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A = 45\\text{ cm}^2 = 4500\\text{ mm}^2$, $L = 120\\text{ mm}$, $a = 1.2\\text{ cm}^2 = 120\\text{ mm}^2$, $h_1 = 800\\text{ mm}$, $h_2 = 300\\text{ mm}$, $t = 180\\text{ s}$.\nFormula: $k = \\frac{aL}{At}\\ln\\left(\\frac{h_1}{h_2}\\right)$.\nSubstitution: $k = \\frac{120(120)}{4500(180)}\\ln\\left(\\frac{800}{300}\\right) = 0.01778(0.9808)\\text{ mm/s}$.\nAnswer: $k = 17.44 \\times 10^{-3}\\text{ mm/s}$.\n$7.57 \\times 10^{-3}\\text{ mm/s}$ uses $\\log_{10}$ without the $2.303$ factor; $11.11 \\times 10^{-3}\\text{ mm/s}$ uses $(h_1 - h_2)/h_1$ instead of $\\ln(h_1/h_2)$; $40.15 \\times 10^{-3}\\text{ mm/s}$ multiplies $\\ln(h_1/h_2)$ by $2.303$.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Falling-head permeability test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-167",
+    "question": "Water flows through a sand stratum having a hydraulic conductivity $k = 0.045\\text{ cm/s}$ and a void ratio $e = 0.60$ under a hydraulic gradient $i = 0.25$. What is the seepage (actual pore) velocity $v_s$?",
+    "options": [
+      "$0.0112\\text{ cm/s}$",
+      "$0.0300\\text{ cm/s}$",
+      "$0.0188\\text{ cm/s}$",
+      "$0.0042\\text{ cm/s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $k = 0.045\\text{ cm/s}$, $e = 0.60$, $i = 0.25$.\nFormula: $v = ki$, $n = \\frac{e}{1+e}$, $v_s = \\frac{v}{n}$.\nSubstitution: $v = 0.045(0.25) = 0.01125\\text{ cm/s}$; $n = \\frac{0.60}{1.60} = 0.375$; $v_s = \\frac{0.01125}{0.375}$.\nAnswer: $v_s = 0.0300\\text{ cm/s}$.\n$0.0112\\text{ cm/s}$ is the Darcy discharge velocity $v$; $0.0188\\text{ cm/s}$ divides by the void ratio $e$ instead of the porosity $n$; $0.0042\\text{ cm/s}$ multiplies $v$ by $n$ instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Darcy's law: discharge vs seepage velocity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-168",
+    "question": "The three horizontal soil layers shown have thicknesses and hydraulic conductivities of $H_1 = 2.0\\text{ m}$ ($k_1 = 4.0 \\times 10^{-3}\\text{ cm/s}$), $H_2 = 3.0\\text{ m}$ ($k_2 = 1.5 \\times 10^{-4}\\text{ cm/s}$), and $H_3 = 1.5\\text{ m}$ ($k_3 = 2.0 \\times 10^{-3}\\text{ cm/s}$). What is the equivalent horizontal hydraulic conductivity $k_h$ for flow parallel to the bedding?",
+    "options": [
+      "$2.050 \\times 10^{-3}\\text{ cm/s}$",
+      "$0.306 \\times 10^{-3}\\text{ cm/s}$",
+      "$2.385 \\times 10^{-3}\\text{ cm/s}$",
+      "$1.762 \\times 10^{-3}\\text{ cm/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H_1 = 2.0\\text{ m}$, $k_1 = 4.0 \\times 10^{-3}\\text{ cm/s}$; $H_2 = 3.0\\text{ m}$, $k_2 = 0.15 \\times 10^{-3}\\text{ cm/s}$; $H_3 = 1.5\\text{ m}$, $k_3 = 2.0 \\times 10^{-3}\\text{ cm/s}$.\nFormula: $k_h = \\frac{\\sum k_i H_i}{\\sum H_i}$.\nSubstitution: $k_h = \\frac{4.0(2.0) + 0.15(3.0) + 2.0(1.5)}{2.0 + 3.0 + 1.5} \\times 10^{-3} = \\frac{11.45}{6.5} \\times 10^{-3}$.\nAnswer: $k_h = 1.762 \\times 10^{-3}\\text{ cm/s}$.\n$2.050 \\times 10^{-3}\\text{ cm/s}$ is the unweighted arithmetic mean; $0.306 \\times 10^{-3}\\text{ cm/s}$ is the equivalent vertical conductivity $k_v$; $2.385 \\times 10^{-3}\\text{ cm/s}$ misreads $k_2$ as $1.5 \\times 10^{-3}\\text{ cm/s}$.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Equivalent permeability of layered soils",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 2.0,
+          "name": "Sand 1",
+          "kind": "sand",
+          "props": [
+            "k1 = 4.0e-3 cm/s"
+          ]
+        },
+        {
+          "thickness": 3.0,
+          "name": "Silty Clay",
+          "kind": "clay",
+          "props": [
+            "k2 = 1.5e-4 cm/s"
+          ]
+        },
+        {
+          "thickness": 1.5,
+          "name": "Sand 2",
+          "kind": "sand",
+          "props": [
+            "k3 = 2.0e-3 cm/s"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-169",
+    "question": "In the two-layer soil profile shown, water seeps vertically downward through $1.8\\text{ m}$ of silty sand ($k_1 = 6.0 \\times 10^{-4}\\text{ cm/s}$) underlain by $2.4\\text{ m}$ of silt ($k_2 = 1.2 \\times 10^{-4}\\text{ cm/s}$) under a total head loss of $1.5\\text{ m}$ across the $4.2\\text{ m}$ profile. What is the vertical flow rate per square metre of plan area?",
+    "options": [
+      "$236.7\\text{ L/day/m}^2$",
+      "$100.5\\text{ L/day/m}^2$",
+      "$56.3\\text{ L/day/m}^2$",
+      "$131.5\\text{ L/day/m}^2$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H_1 = 1.8\\text{ m}$, $k_1 = 6.0 \\times 10^{-6}\\text{ m/s}$; $H_2 = 2.4\\text{ m}$, $k_2 = 1.2 \\times 10^{-6}\\text{ m/s}$; $\\Delta H = 1.5\\text{ m}$, $H = 4.2\\text{ m}$.\nFormula: $k_v = \\frac{H}{H_1/k_1 + H_2/k_2}$, $q = k_v \\frac{\\Delta H}{H}$.\nSubstitution: $k_v = \\frac{4.2}{1.8/(6.0\\times 10^{-6}) + 2.4/(1.2\\times 10^{-6})} = 1.826 \\times 10^{-6}\\text{ m/s}$; $q = 1.826\\times 10^{-6} \\left(\\frac{1.5}{4.2}\\right)(86{,}400)(1000)$.\nAnswer: $q = 56.3\\text{ L/day/m}^2$.\n$100.5\\text{ L/day/m}^2$ uses $k_h$ instead of $k_v$; $236.7\\text{ L/day/m}^2$ omits dividing $\\Delta H$ by the total thickness $4.2\\text{ m}$; $131.5\\text{ L/day/m}^2$ divides $\\Delta H$ by $H_1 = 1.8\\text{ m}$ instead of $4.2\\text{ m}$.",
+    "difficulty": "hard",
+    "topic": "Permeability and seepage",
+    "reference": "Vertical seepage through layered soil",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 1.8,
+          "name": "Silty Sand",
+          "kind": "sand",
+          "props": [
+            "k1 = 6.0e-4 cm/s"
+          ]
+        },
+        {
+          "thickness": 2.4,
+          "name": "Silt",
+          "kind": "clay",
+          "props": [
+            "k2 = 1.2e-4 cm/s"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-170",
+    "question": "The concrete dam shown retains $6.0\\text{ m}$ of water upstream and $1.0\\text{ m}$ of tailwater downstream on a permeable sand stratum with $k = 2.5 \\times 10^{-5}\\text{ m/s}$. A flow net drawn beneath the dam has $N_f = 4$ flow channels and $N_d = 12$ equipotential drops. What is the seepage loss beneath the dam per metre of dam length?",
+    "options": [
+      "$4.32\\text{ m}^3\\text{/day/m}$",
+      "$32.40\\text{ m}^3\\text{/day/m}$",
+      "$3.60\\text{ m}^3\\text{/day/m}$",
+      "$0.15\\text{ m}^3\\text{/day/m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H_1 = 6.0\\text{ m}$, $H_2 = 1.0\\text{ m}$, $k = 2.5 \\times 10^{-5}\\text{ m/s}$, $N_f = 4$, $N_d = 12$.\nFormula: $H = H_1 - H_2$, $q = k H \\frac{N_f}{N_d}$.\nSubstitution: $H = 5.0\\text{ m}$; $q = (2.5 \\times 10^{-5})(5.0)\\left(\\frac{4}{12}\\right)(86{,}400)$.\nAnswer: $q = 3.60\\text{ m}^3\\text{/day/m}$.\n$4.32\\text{ m}^3\\text{/day/m}$ uses the upstream depth $6.0\\text{ m}$ without subtracting tailwater; $32.40\\text{ m}^3\\text{/day/m}$ inverts $N_f/N_d$; $0.15\\text{ m}^3\\text{/day/m}$ computes seepage per hour instead of per day.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Flow nets: seepage beneath hydraulic structures",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Concrete dam with flow net parameters Nf = 4, Nd = 12",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 7
+        }
+      ],
+      "left": [
+        {
+          "kind": "water",
+          "top": 6,
+          "label": "Upstream 6.0 m"
+        }
+      ],
+      "right": [
+        {
+          "kind": "water",
+          "top": 1,
+          "label": "Tailwater 1.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-171",
+    "question": "A sheet-pile wall separates $5.0\\text{ m}$ of water on the upstream side from $1.0\\text{ m}$ of tailwater on the downstream side, with the downstream ground surface taken as datum ($z = 0$). The flow net has $N_d = 10$ equipotential drops. At a point $2.0\\text{ m}$ below the downstream ground surface ($z = -2.0\\text{ m}$) located at the $6\\text{th}$ equipotential drop from the upstream side, what is the pore water pressure $u$ ($\\gamma_w = 9.81\\text{ kN/m}^3$)?",
+    "options": [
+      "$25.5\\text{ kPa}$",
+      "$45.1\\text{ kPa}$",
+      "$53.0\\text{ kPa}$",
+      "$5.9\\text{ kPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $h_{\\text{up}} = 5.0\\text{ m}$, $h_{\\text{down}} = 1.0\\text{ m}$, $N_d = 10$, drop $n = 6$, $z = -2.0\\text{ m}$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $h = h_{\\text{up}} - \\frac{n}{N_d}(h_{\\text{up}} - h_{\\text{down}})$, $h_p = h - z$, $u = \\gamma_w h_p$.\nSubstitution: $h = 5.0 - \\frac{6}{10}(4.0) = 2.60\\text{ m}$; $h_p = 2.60 - (-2.0) = 4.60\\text{ m}$; $u = 9.81(4.60)$.\nAnswer: $u = 45.1\\text{ kPa}$.\n$25.5\\text{ kPa}$ omits the elevation head term ($-z = +2.0\\text{ m}$); $53.0\\text{ kPa}$ counts $4$ drops instead of $6$ from the upstream side; $5.9\\text{ kPa}$ subtracts $2.0\\text{ m}$ instead of adding it to the total head.",
+    "difficulty": "hard",
+    "topic": "Permeability and seepage",
+    "reference": "Flow nets: pore water pressure and uplift",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Sheet-pile wall with 5.0 m upstream and 1.0 m tailwater",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.4,
+          "y": 0
+        },
+        {
+          "x": 0.4,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 6
+        }
+      ],
+      "left": [
+        {
+          "kind": "water",
+          "top": 5,
+          "label": "5.0 m"
+        }
+      ],
+      "right": [
+        {
+          "kind": "water",
+          "top": 1,
+          "label": "1.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-172",
+    "question": "A sand deposit has a specific gravity of solids $G_s = 2.67$ and a void ratio $e = 0.65$. If the exit hydraulic gradient at the downstream toe of a cofferdam is $0.32$, what is the factor of safety against piping (boiling)?",
+    "options": [
+      "$5.06$",
+      "$8.03$",
+      "$1.01$",
+      "$3.16$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $G_s = 2.67$, $e = 0.65$, $i_{\\text{exit}} = 0.32$.\nFormula: $i_c = \\frac{G_s - 1}{1 + e}$, $FS = \\frac{i_c}{i_{\\text{exit}}}$.\nSubstitution: $i_c = \\frac{2.67 - 1}{1 + 0.65} = 1.012$; $FS = \\frac{1.012}{0.32}$.\nAnswer: $FS = 3.16$.\n$5.06$ omits the $-1$ in $(G_s - 1)$; $8.03$ divides by $e$ instead of $(1+e)$; $1.01$ is the critical hydraulic gradient $i_c$ itself.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Critical hydraulic gradient and piping",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-173",
+    "question": "A $300\\text{ mm}$ diameter well fully penetrates an unconfined aquifer with $k = 1.8 \\times 10^{-4}\\text{ m/s}$. Under steady-state pumping, two observation wells at radial distances $r_1 = 15\\text{ m}$ and $r_2 = 60\\text{ m}$ record saturated water heights above the impervious base of $h_1 = 11.2\\text{ m}$ and $h_2 = 12.6\\text{ m}$. What is the steady pumping rate $Q$?",
+    "options": [
+      "$27.18\\text{ L/s}$",
+      "$0.80\\text{ L/s}$",
+      "$31.30\\text{ L/s}$",
+      "$13.59\\text{ L/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $k = 1.8 \\times 10^{-4}\\text{ m/s}$, $r_1 = 15\\text{ m}$, $r_2 = 60\\text{ m}$, $h_1 = 11.2\\text{ m}$, $h_2 = 12.6\\text{ m}$.\nFormula: $Q = \\frac{\\pi k (h_2^2 - h_1^2)}{\\ln(r_2/r_1)}$.\nSubstitution: $Q = \\frac{\\pi(1.8\\times 10^{-4})(12.6^2 - 11.2^2)}{\\ln(60/15)} = 0.01359\\text{ m}^3/\\text{s}$.\nAnswer: $Q = 13.59\\text{ L/s}$.\n$0.80\\text{ L/s}$ uses $(h_2 - h_1)^2$ instead of $(h_2^2 - h_1^2)$; $31.30\\text{ L/s}$ uses $\\log_{10}$ instead of $\\ln$; $27.18\\text{ L/s}$ includes an extra factor of $2$ as in the confined-aquifer formula.",
+    "difficulty": "hard",
+    "topic": "Permeability and seepage",
+    "reference": "Dupuit-Thiem unconfined well equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-174",
+    "question": "A well pumps $18\\text{ L/s}$ at steady state from a $12\\text{ m}$ thick confined aquifer. Observation wells at $r_1 = 20\\text{ m}$ and $r_2 = 80\\text{ m}$ measure drawdowns of $s_1 = 2.4\\text{ m}$ and $s_2 = 0.9\\text{ m}$, respectively. What is the hydraulic conductivity $k$ of the aquifer?",
+    "options": [
+      "$8.28\\text{ m/day}$",
+      "$38.13\\text{ m/day}$",
+      "$19.06\\text{ m/day}$",
+      "$11.91\\text{ m/day}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $Q = 0.018\\text{ m}^3/\\text{s} = 1555.2\\text{ m}^3/\\text{day}$, $b = 12\\text{ m}$, $r_1 = 20\\text{ m}$, $r_2 = 80\\text{ m}$, $s_1 - s_2 = 2.4 - 0.9 = 1.5\\text{ m}$.\nFormula: $Q = \\frac{2\\pi k b (s_1 - s_2)}{\\ln(r_2/r_1)} \\implies k = \\frac{Q\\ln(r_2/r_1)}{2\\pi b(s_1 - s_2)}$.\nSubstitution: $k = \\frac{1555.2\\ln(4)}{2\\pi(12)(1.5)}$.\nAnswer: $k = 19.06\\text{ m/day}$.\n$8.28\\text{ m/day}$ uses $\\log_{10}$ instead of $\\ln$; $38.13\\text{ m/day}$ omits the factor of $2$ in $2\\pi$; $11.91\\text{ m/day}$ uses $s_1 = 2.4\\text{ m}$ instead of $s_1 - s_2 = 1.5\\text{ m}$.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Thiem confined aquifer well equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-175",
+    "question": "An anisotropic soil deposit has horizontal permeability $k_h = 3.6 \\times 10^{-4}\\text{ m/s}$ and vertical permeability $k_v = 0.9 \\times 10^{-4}\\text{ m/s}$. Using the transformed-section equivalent permeability $k_{\\text{eq}} = \\sqrt{k_h k_v}$, what is the seepage per metre of wall for $H = 4.0\\text{ m}$, $N_f = 3$, and $N_d = 9$?",
+    "options": [
+      "$25.9\\text{ m}^3\\text{/day/m}$",
+      "$20.7\\text{ m}^3\\text{/day/m}$",
+      "$41.5\\text{ m}^3\\text{/day/m}$",
+      "$10.4\\text{ m}^3\\text{/day/m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $k_h = 3.6 \\times 10^{-4}\\text{ m/s}$, $k_v = 0.9 \\times 10^{-4}\\text{ m/s}$, $H = 4.0\\text{ m}$, $N_f = 3$, $N_d = 9$.\nFormula: $k_{\\text{eq}} = \\sqrt{k_h k_v}$, $q = k_{\\text{eq}} H \\frac{N_f}{N_d}$.\nSubstitution: $k_{\\text{eq}} = \\sqrt{(3.6)(0.9)} \\times 10^{-4} = 1.8 \\times 10^{-4}\\text{ m/s}$; $q = (1.8 \\times 10^{-4})(4.0)\\left(\\frac{3}{9}\\right)(86{,}400)$.\nAnswer: $q = 20.7\\text{ m}^3\\text{/day/m}$.\n$25.9\\text{ m}^3\\text{/day/m}$ uses the arithmetic mean of $k_h$ and $k_v$; $41.5\\text{ m}^3\\text{/day/m}$ uses $k_h$ alone; $10.4\\text{ m}^3\\text{/day/m}$ uses $k_v$ alone.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Flow nets in anisotropic soils",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-176",
+    "question": "A flow net under a sheet-pile cofferdam has a total head loss $H = 4.5\\text{ m}$ and $N_d = 15$ equipotential drops. If the last flow-net square at the downstream ground surface has a flow-path length $\\Delta l = 0.60\\text{ m}$, what is the exit hydraulic gradient $i_{\\text{exit}}$?",
+    "options": [
+      "$7.50$",
+      "$0.30$",
+      "$2.00$",
+      "$0.50$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H = 4.5\\text{ m}$, $N_d = 15$, $\\Delta l = 0.60\\text{ m}$.\nFormula: $\\Delta h = \\frac{H}{N_d}$, $i_{\\text{exit}} = \\frac{\\Delta h}{\\Delta l}$.\nSubstitution: $\\Delta h = \\frac{4.5}{15} = 0.30\\text{ m}$; $i_{\\text{exit}} = \\frac{0.30}{0.60}$.\nAnswer: $i_{\\text{exit}} = 0.50$.\n$7.50$ divides the total head $H$ by $\\Delta l$; $0.30$ is the head drop per equipotential $\\Delta h$; $2.00$ inverts $\\Delta l / \\Delta h$.",
+    "difficulty": "easy",
+    "topic": "Permeability and seepage",
+    "reference": "Flow nets: exit hydraulic gradient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-177",
+    "question": "Darcy's law ($v = ki$) assumes laminar flow through soil pores. In which natural soil type is flow most likely to become non-laminar at typical engineering hydraulic gradients, causing Darcy's law to overpredict velocity?",
+    "options": [
+      "Well-graded fine silty sand at medium relative density",
+      "Normally consolidated marine clay of high plasticity",
+      "Clean coarse gravel with large interconnected pores",
+      "Low-plasticity inorganic silt below the water table"
+    ],
+    "answer": 2,
+    "explanation": "In clean coarse gravels, large pore sizes and high flow velocities push the pore Reynolds number above the laminar threshold ($Re \\approx 1$ to $10$), introducing inertial losses and turbulent eddies so velocity increases less than linearly with gradient.\nClays, silts, and fine silty sands have small pore channels and very low Reynolds numbers, remaining strictly laminar under normal gradients.",
+    "difficulty": "easy",
+    "topic": "Permeability and seepage",
+    "reference": "Darcy's law: range of validity",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-178",
+    "question": "Which geometric property must hold everywhere in a properly constructed flow net for steady, two-dimensional seepage in a homogeneous, isotropic soil?",
+    "options": [
+      "Flow lines cross one another wherever the soil stratum narrows beneath a cutoff wall",
+      "Equipotential lines run parallel to impervious boundaries and meet phreatic lines tangentially",
+      "The total head drop across each flow channel increases linearly toward the downstream exit",
+      "Flow lines and equipotential lines intersect at $90^\\circ$ to form curvilinear squares"
+    ],
+    "answer": 3,
+    "explanation": "In an isotropic homogeneous medium, Laplace's equation requires flow lines and equipotential lines to intersect orthogonally ($90^\\circ$) and form curvilinear squares with equal head drop $\\Delta h = H/N_d$ across every drop and equal flow $\\Delta q = kH/N_d$ in every channel.\nEquipotential lines meet impervious boundaries at $90^\\circ$ (not parallel); head drops are uniform per equipotential interval; flow lines never cross in steady potential flow.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Flow nets: Laplace equation properties",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-179",
+    "question": "How does a weighted, graded sand-and-gravel filter placed on the downstream exit surface of an earth dam prevent piping failure?",
+    "options": [
+      "It seals the downstream toe completely so zero seepage water can exit the foundation",
+      "It allows free drainage to relieve pore pressure while retaining soil grains against migration",
+      "It reduces the upstream reservoir head by increasing the length of the dam crest",
+      "It chemically cements the clay foundation into an impermeable rock stratum"
+    ],
+    "answer": 1,
+    "explanation": "A graded filter has pores small enough to block the migration of base soil particles yet large enough to permit free seepage discharge without building up excess uplift pressure, while its weight resists heave.\nSealing the toe would trap seepage and raise exit pore pressures; crest length does not control foundation seepage head; graded filters act mechanically, not chemically.",
+    "difficulty": "medium",
+    "topic": "Permeability and seepage",
+    "reference": "Seepage control: graded protective filters",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "chge-180",
+    "question": "Why is the maximum capillary rise above the water table much greater in fine silts and clays than in coarse sands?",
+    "options": [
+      "Fine-grained soils have much smaller effective pore radii, which inversely increases capillary suction",
+      "Coarse sands have negative surface tension at the air-water-mineral interface",
+      "Clay particles have lower specific gravity, allowing water to float higher in the voids",
+      "Fine-grained soils have higher hydraulic conductivity, which accelerates upward flow"
+    ],
+    "answer": 0,
+    "explanation": "Capillary rise is governed by $h_c = \\frac{4\\sigma\\cos\\theta}{\\gamma_w d}$ (inversely proportional to pore diameter $d$). Silts and clays have tiny pore spaces, producing much higher capillary rise than coarse sands, even though low permeability makes the rise take longer.\nSurface tension of water is positive in all mineral soils; specific gravity does not govern capillary rise; clays have much lower hydraulic conductivity than sands.",
+    "difficulty": "hard",
+    "topic": "Permeability and seepage",
+    "reference": "Capillary rise in soils",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-181",
+    "question": "In the $6.0\\text{ m}$ fine sand stratum shown, the water table is at $2.5\\text{ m}$ depth. Capillary rise fully saturates ($S = 100\\%$) the sand from $2.5\\text{ m}$ up to $1.5\\text{ m}$ depth, while the top $1.5\\text{ m}$ is dry with $\\gamma_d = 16.0\\text{ kN/m}^3$. Below $1.5\\text{ m}$ depth, the saturated unit weight is $\\gamma_{\\text{sat}} = 19.8\\text{ kN/m}^3$ ($\\gamma_w = 9.81\\text{ kN/m}^3$). What is the vertical effective stress $\\sigma'_v$ at a depth of $2.0\\text{ m}$?",
+    "options": [
+      "$33.90\\text{ kPa}$",
+      "$38.80\\text{ kPa}$",
+      "$29.00\\text{ kPa}$",
+      "$32.00\\text{ kPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: dry sand $0$ to $1.5\\text{ m}$ ($\\gamma_d = 16.0\\text{ kN/m}^3$); saturated capillary zone $1.5$ to $2.5\\text{ m}$ ($\\gamma_{\\text{sat}} = 19.8\\text{ kN/m}^3$); point at $z = 2.0\\text{ m}$ ($0.5\\text{ m}$ above water table).\nFormula: $\\sigma_v = \\sum \\gamma h$, $u = -\\gamma_w h_c$, $\\sigma'_v = \\sigma_v - u$.\nSubstitution: $\\sigma_v = 16.0(1.5) + 19.8(0.5) = 33.90\\text{ kPa}$; $u = -9.81(0.5) = -4.905\\text{ kPa}$; $\\sigma'_v = 33.90 - (-4.905)$.\nAnswer: $\\sigma'_v = 38.80\\text{ kPa}$.\n$33.90\\text{ kPa}$ is the total vertical stress, neglecting negative capillary pore pressure; $29.00\\text{ kPa}$ treats the capillary pore pressure as positive; $32.00\\text{ kPa}$ treats the top $2.0\\text{ m}$ as dry with zero pore pressure.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Effective stress in the capillary zone",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 6.0,
+          "name": "Fine Sand",
+          "kind": "sand",
+          "props": [
+            "γd = 16.0 kN/m³ (0–1.5 m)",
+            "γsat = 19.8 kN/m³ (below 1.5 m)"
+          ]
+        }
+      ],
+      "waterTable": 2.5,
+      "points": [
+        {
+          "depth": 2.0,
+          "label": "Point at 2.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-182",
+    "question": "A $4.0\\text{ m}$ thick sand layer ($\\gamma_{\\text{sat}} = 20.0\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$) is subjected to steady upward seepage under a hydraulic head difference of $1.6\\text{ m}$ across the $4.0\\text{ m}$ thickness, with water standing $1.0\\text{ m}$ above the sand surface. What is the vertical effective stress $\\sigma'_v$ at the bottom of the $4.0\\text{ m}$ sand layer?",
+    "options": [
+      "$40.76\\text{ kPa}$",
+      "$56.46\\text{ kPa}$",
+      "$25.06\\text{ kPa}$",
+      "$64.30\\text{ kPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $z = 4.0\\text{ m}$, $\\gamma_{\\text{sat}} = 20.0\\text{ kN/m}^3$, $\\Delta H = 1.6\\text{ m}$ upward, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $i = \\frac{\\Delta H}{z}$, $\\sigma'_v = (\\gamma' - i\\gamma_w)z$ where $\\gamma' = \\gamma_{\\text{sat}} - \\gamma_w$.\nSubstitution: $i = \\frac{1.6}{4.0} = 0.40$; $\\gamma' = 20.0 - 9.81 = 10.19\\text{ kN/m}^3$; $\\sigma'_v = (10.19 - 0.40 \\times 9.81)(4.0) = (6.266)(4.0)$.\nAnswer: $\\sigma'_v = 25.06\\text{ kPa}$.\n$40.76\\text{ kPa}$ is the hydrostatic effective stress without seepage; $56.46\\text{ kPa}$ adds the seepage force as if flow were downward; $64.30\\text{ kPa}$ uses $\\gamma_{\\text{sat}}$ instead of $\\gamma'$ in the seepage formula.",
+    "difficulty": "hard",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Effective stress under upward seepage",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 4.0,
+          "name": "Sand (upward seepage ΔH = 1.6 m)",
+          "kind": "sand",
+          "props": [
+            "γsat = 20.0 kN/m³"
+          ]
+        }
+      ],
+      "waterTable": 0,
+      "points": [
+        {
+          "depth": 4.0,
+          "label": "Base at 4.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-183",
+    "question": "A concentrated vertical column load $Q = 450\\text{ kN}$ acts at the ground surface. Using Boussinesq's elastic point-load equation, what is the vertical stress increase $\\Delta\\sigma_z$ at a depth $z = 3.0\\text{ m}$ and radial distance $r = 1.5\\text{ m}$?",
+    "options": [
+      "$13.67\\text{ kPa}$",
+      "$23.87\\text{ kPa}$",
+      "$17.08\\text{ kPa}$",
+      "$4.56\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $Q = 450\\text{ kN}$, $z = 3.0\\text{ m}$, $r = 1.5\\text{ m}$.\nFormula: $\\Delta\\sigma_z = \\frac{3Q}{2\\pi z^2}\\left[1 + \\left(\\frac{r}{z}\\right)^2\\right]^{-5/2}$.\nSubstitution: $\\Delta\\sigma_z = \\frac{3(450)}{2\\pi(3.0)^2}\\left[1 + (0.5)^2\\right]^{-2.5} = 23.873(1.25)^{-2.5}$.\nAnswer: $\\Delta\\sigma_z = 13.67\\text{ kPa}$.\n$23.87\\text{ kPa}$ evaluates the stress directly under the load ($r = 0$); $17.08\\text{ kPa}$ uses an exponent of $-3/2$ instead of $-5/2$; $4.56\\text{ kPa}$ omits the factor of $3$ in the numerator.",
+    "difficulty": "easy",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Boussinesq point-load stress distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-184",
+    "question": "A rectangular footing $2.5\\text{ m} \\times 4.0\\text{ m}$ transmits a net vertical column load of $1{,}800\\text{ kN}$ to the soil. Using the approximate $2\\text{V}:1\\text{H}$ stress distribution method, what is the vertical stress increase $\\Delta\\sigma_z$ at a depth of $3.5\\text{ m}$ below the footing base?",
+    "options": [
+      "$17.22\\text{ kPa}$",
+      "$73.66\\text{ kPa}$",
+      "$180.00\\text{ kPa}$",
+      "$40.00\\text{ kPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $B = 2.5\\text{ m}$, $L = 4.0\\text{ m}$, $P = 1{,}800\\text{ kN}$, $z = 3.5\\text{ m}$.\nFormula: $\\Delta\\sigma_z = \\frac{P}{(B + z)(L + z)}$.\nSubstitution: $\\Delta\\sigma_z = \\frac{1800}{(2.5 + 3.5)(4.0 + 3.5)} = \\frac{1800}{6.0 \\times 7.5}$.\nAnswer: $\\Delta\\sigma_z = 40.00\\text{ kPa}$.\n$17.22\\text{ kPa}$ spreads the load at $1\\text{V}:1\\text{H}$ using $(B + 2z)(L + 2z)$; $73.66\\text{ kPa}$ adds $0.5z$ to each side; $180.00\\text{ kPa}$ is the contact pressure at $z = 0$.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Approximate 2:1 stress distribution method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-185",
+    "question": "A flexible circular storage tank of radius $R = 4.0\\text{ m}$ applies a uniform contact pressure $q = 120\\text{ kPa}$ at the ground surface. Using Boussinesq's solution beneath the center of a uniformly loaded circle, what is the vertical stress increase $\\Delta\\sigma_z$ at a depth $z = 3.0\\text{ m}$?",
+    "options": [
+      "$110.67\\text{ kPa}$",
+      "$94.08\\text{ kPa}$",
+      "$58.56\\text{ kPa}$",
+      "$25.92\\text{ kPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $R = 4.0\\text{ m}$, $q = 120\\text{ kPa}$, $z = 3.0\\text{ m}$.\nFormula: $\\Delta\\sigma_z = q\\left[1 - \\left(1 + \\left(\\frac{R}{z}\\right)^2\\right)^{-3/2}\\right]$.\nSubstitution: $\\Delta\\sigma_z = 120\\left[1 - \\left(1 + \\left(\\frac{4}{3}\\right)^2\\right)^{-1.5}\\right] = 120(1 - 0.2160)$.\nAnswer: $\\Delta\\sigma_z = 94.08\\text{ kPa}$.\n$110.67\\text{ kPa}$ uses an exponent of $-5/2$ instead of $-3/2$; $58.56\\text{ kPa}$ inverts $R/z$ to $z/R$; $25.92\\text{ kPa}$ omits subtracting the bracketed term from $1$.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Boussinesq stress beneath a circular area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-186",
+    "question": "A $6.0\\text{ m} \\times 8.0\\text{ m}$ rectangular mat foundation carries a uniform net bearing pressure $q = 150\\text{ kPa}$. Using Boussinesq's solution, the influence factor beneath the corner of a $3.0\\text{ m} \\times 4.0\\text{ m}$ rectangle at depth $z = 5.0\\text{ m}$ is $I_z = 0.125$. By superposition, what is the vertical stress increase $\\Delta\\sigma_z$ at $5.0\\text{ m}$ depth directly beneath the center of the $6.0\\text{ m} \\times 8.0\\text{ m}$ mat?",
+    "options": [
+      "$18.75\\text{ kPa}$",
+      "$37.50\\text{ kPa}$",
+      "$75.00\\text{ kPa}$",
+      "$525.00\\text{ kPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: mat $6.0\\text{ m} \\times 8.0\\text{ m}$ divided into $4$ quadrants of $3.0\\text{ m} \\times 4.0\\text{ m}$ meeting at the center; $q = 150\\text{ kPa}$; $I_z = 0.125$.\nFormula: $\\Delta\\sigma_z = 4 q I_z$.\nSubstitution: $\\Delta\\sigma_z = 4(150)(0.125)$.\nAnswer: $\\Delta\\sigma_z = 75.00\\text{ kPa}$.\n$18.75\\text{ kPa}$ includes only one quadrant; $37.50\\text{ kPa}$ includes only two quadrants; $525.00\\text{ kPa}$ uses $(1 - I_z)$ instead of $I_z$.",
+    "difficulty": "hard",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Newmark / Boussinesq corner superposition",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-187",
+    "question": "A normally consolidated sand deposit has an effective friction angle $\\phi' = 32^\\circ$ and a saturated unit weight $\\gamma_{\\text{sat}} = 19.6\\text{ kN/m}^3$, with the water table at the ground surface ($\\gamma_w = 9.81\\text{ kN/m}^3$). Using Jaky's at-rest earth pressure coefficient $K_0 = 1 - \\sin\\phi'$, what is the total horizontal stress $\\sigma_h$ at a depth of $6.0\\text{ m}$?",
+    "options": [
+      "$86.47\\text{ kPa}$",
+      "$55.28\\text{ kPa}$",
+      "$27.61\\text{ kPa}$",
+      "$114.14\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\phi' = 32^\\circ$, $\\gamma_{\\text{sat}} = 19.6\\text{ kN/m}^3$, $z = 6.0\\text{ m}$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $K_0 = 1 - \\sin\\phi'$, $\\sigma'_v = (\\gamma_{\\text{sat}} - \\gamma_w)z$, $\\sigma_h = K_0\\sigma'_v + \\gamma_w z$.\nSubstitution: $K_0 = 1 - \\sin 32^\\circ = 0.4701$; $\\sigma'_v = (19.6 - 9.81)(6.0) = 58.74\\text{ kPa}$; $u = 9.81(6.0) = 58.86\\text{ kPa}$; $\\sigma_h = 0.4701(58.74) + 58.86$.\nAnswer: $\\sigma_h = 86.47\\text{ kPa}$.\n$55.28\\text{ kPa}$ applies $K_0$ to the total vertical stress without adding pore pressure; $27.61\\text{ kPa}$ is the effective horizontal stress $\\sigma'_h$ alone; $114.14\\text{ kPa}$ multiplies $K_0$ by total stress and then adds $u$ again.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Jaky at-rest earth pressure",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 8.0,
+          "name": "NC Sand",
+          "kind": "sand",
+          "props": [
+            "γsat = 19.6 kN/m³, φ' = 32°"
+          ]
+        }
+      ],
+      "waterTable": 0,
+      "points": [
+        {
+          "depth": 6.0,
+          "label": "Point at 6.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-188",
+    "question": "The smooth vertical retaining wall shown is $6.0\\text{ m}$ high and retains a level cohesionless sand backfill ($\\phi' = 30^\\circ$, $c' = 0$) with no surcharge. The water table is $2.5\\text{ m}$ below the top of the wall. The sand weighs $17.0\\text{ kN/m}^3$ above the water table and $20.0\\text{ kN/m}^3$ saturated ($\\gamma_w = 9.81\\text{ kN/m}^3$). Using Rankine active theory, what is the total horizontal thrust per metre of wall?",
+    "options": [
+      "$108.1\\text{ kN/m}$",
+      "$88.1\\text{ kN/m}$",
+      "$180.1\\text{ kN/m}$",
+      "$148.2\\text{ kN/m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H = 6.0\\text{ m}$, $h_1 = 2.5\\text{ m}$, $h_2 = 3.5\\text{ m}$, $\\phi' = 30^\\circ$, $\\gamma = 17.0\\text{ kN/m}^3$, $\\gamma_{\\text{sat}} = 20.0\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $K_a = \\frac{1 - \\sin\\phi'}{1 + \\sin\\phi'}$; $P_a = \\frac{1}{2}K_a\\gamma h_1^2 + K_a\\gamma h_1 h_2 + \\frac{1}{2}K_a\\gamma' h_2^2 + \\frac{1}{2}\\gamma_w h_2^2$.\nSubstitution: $K_a = 1/3$, $\\gamma' = 10.19\\text{ kN/m}^3$; soil thrust $= 17.71 + 49.58 + 20.80 = 88.09\\text{ kN/m}$; water thrust $= 0.5(9.81)(3.5)^2 = 60.09\\text{ kN/m}$.\nAnswer: $P_a = 148.2\\text{ kN/m}$.\n$108.1\\text{ kN/m}$ multiplies the water thrust by $K_a$; $88.1\\text{ kN/m}$ omits the hydrostatic water thrust; $180.1\\text{ kN/m}$ uses $\\gamma_{\\text{sat}}$ over the full $6.0\\text{ m}$ height and adds the water thrust.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Rankine active earth pressure with groundwater",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Vertical retaining wall, 6.0 m high, water table 2.5 m below top",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.6,
+          "y": 0
+        },
+        {
+          "x": 0.6,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 6
+        }
+      ],
+      "left": [
+        {
+          "kind": "soil",
+          "top": 6.0,
+          "label": "Sand, γ = 17.0 kN/m³"
+        },
+        {
+          "kind": "water",
+          "top": 3.5,
+          "label": "WT at 2.5 m depth"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": 0.6,
+            "y": 0
+          },
+          "to": {
+            "x": 0.6,
+            "y": 6
+          },
+          "label": "6.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-189",
+    "question": "A smooth vertical retaining wall $5.0\\text{ m}$ high supports a dry cohesive backfill with $\\gamma = 18.0\\text{ kN/m}^3$, $c = 15\\text{ kPa}$, and $\\phi = 20^\\circ$. Using Rankine active theory and assuming a dry tension crack forms to the theoretical depth $z_c = \\frac{2c}{\\gamma\\sqrt{K_a}}$, what is the net active thrust per metre of wall?",
+    "options": [
+      "$30.3\\text{ kN/m}$",
+      "$5.3\\text{ kN/m}$",
+      "$110.3\\text{ kN/m}$",
+      "$162.8\\text{ kN/m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $H = 5.0\\text{ m}$, $\\gamma = 18.0\\text{ kN/m}^3$, $c = 15\\text{ kPa}$, $\\phi = 20^\\circ$.\nFormula: $K_a = \\frac{1 - \\sin\\phi}{1 + \\sin\\phi}$, $z_c = \\frac{2c}{\\gamma\\sqrt{K_a}}$, $\\sigma_{a,\\text{bot}} = K_a\\gamma H - 2c\\sqrt{K_a}$, $P_a = \\frac{1}{2}\\sigma_{a,\\text{bot}}(H - z_c)$.\nSubstitution: $K_a = 0.4903$, $\\sqrt{K_a} = 0.7002$, $z_c = \\frac{30}{18(0.7002)} = 2.380\\text{ m}$; $\\sigma_{a,\\text{bot}} = 0.4903(18)(5) - 30(0.7002) = 23.12\\text{ kPa}$; $P_a = 0.5(23.12)(5.0 - 2.380)$.\nAnswer: $P_a = 30.3\\text{ kN/m}$.\n$5.3\\text{ kN/m}$ integrates the negative tension zone above $z_c$; $110.3\\text{ kN/m}$ ignores cohesion ($c = 0$); $162.8\\text{ kN/m}$ adds $+2c\\sqrt{K_a}$ instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Rankine active pressure in cohesive backfill",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Vertical retaining wall, 5.0 m high",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.5,
+          "y": 0
+        },
+        {
+          "x": 0.5,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 5
+        }
+      ],
+      "left": [
+        {
+          "kind": "soil",
+          "top": 5.0,
+          "label": "Clayey fill: γ=18.0, c=15 kPa, φ=20°"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": 0.5,
+            "y": 0
+          },
+          "to": {
+            "x": 0.5,
+            "y": 5
+          },
+          "label": "5.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-190",
+    "question": "A smooth vertical retaining wall $3.0\\text{ m}$ high is pushed horizontally into a dry, level sand backfill with $\\gamma = 17.5\\text{ kN/m}^3$, $\\phi = 34^\\circ$, and $c = 0$. Using Rankine passive earth pressure theory, what is the passive earth force per metre of wall?",
+    "options": [
+      "$22.3\\text{ kN/m}$",
+      "$122.8\\text{ kN/m}$",
+      "$278.5\\text{ kN/m}$",
+      "$557.1\\text{ kN/m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H = 3.0\\text{ m}$, $\\gamma = 17.5\\text{ kN/m}^3$, $\\phi = 34^\\circ$.\nFormula: $K_p = \\frac{1 + \\sin\\phi}{1 - \\sin\\phi}$, $P_p = \\frac{1}{2}K_p\\gamma H^2$.\nSubstitution: $K_p = \\frac{1 + \\sin 34^\\circ}{1 - \\sin 34^\\circ} = 3.537$; $P_p = 0.5(3.537)(17.5)(3.0)^2$.\nAnswer: $P_p = 278.5\\text{ kN/m}$.\n$22.3\\text{ kN/m}$ uses the active coefficient $K_a$ instead of $K_p$; $122.8\\text{ kN/m}$ uses $1 + \\sin\\phi$ in place of $K_p$; $557.1\\text{ kN/m}$ omits the $\\frac{1}{2}$ factor for the triangular pressure diagram.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Rankine passive earth pressure",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Smooth vertical wall pushed into sand",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.5,
+          "y": 0
+        },
+        {
+          "x": 0.5,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 3
+        }
+      ],
+      "left": [
+        {
+          "kind": "soil",
+          "top": 3.0,
+          "label": "Dry sand: γ=17.5 kN/m³, φ=34°"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": 0.5,
+            "y": 0
+          },
+          "to": {
+            "x": 0.5,
+            "y": 3
+          },
+          "label": "3.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-191",
+    "question": "For a level cohesionless sand deposit with an effective friction angle $\\phi' > 0$, which ordering of the Rankine active ($K_a$), at-rest ($K_0$), and Rankine passive ($K_p$) lateral earth pressure coefficients is always true?",
+    "options": [
+      "$K_a < K_0 < K_p$",
+      "$K_0 < K_a < K_p$",
+      "$K_p < K_0 < K_a$",
+      "$K_a < K_p < K_0$"
+    ],
+    "answer": 0,
+    "explanation": "Since $\\sin\\phi' > 0$, $K_a = \\frac{1-\\sin\\phi'}{1+\\sin\\phi'} < 1 - \\sin\\phi' = K_0 < 1 < \\frac{1+\\sin\\phi'}{1-\\sin\\phi'} = K_p$.\nAll other orderings violate the definitions of active, at-rest, and passive lateral earth pressure states.",
+    "difficulty": "easy",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Lateral earth pressure coefficients",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-192",
+    "question": "How does the wall displacement required to mobilize full passive resistance in dense sand compare with that required to reach the active state?",
+    "options": [
+      "Full active and passive states develop at the exact same wall rotation of $0.001H$",
+      "Full passive resistance requires roughly $10$ to $20$ times more wall movement than the active state",
+      "Full active pressure requires much larger movement because soil must expand plastically",
+      "Passive resistance requires zero wall movement because $K_p$ is already mobilized at rest"
+    ],
+    "answer": 1,
+    "explanation": "Mobilizing passive resistance compresses the soil mass and requires much larger wall displacement (typically $0.02H$ to $0.05H$ in sand) than active unloading ($0.001H$ to $0.002H$), roughly $10$ to $20$ times greater.\nActive and passive displacements are not equal; active requires less movement; at rest has $K_0$, not $K_p$.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Mobilization of active and passive earth pressures",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-193",
+    "question": "Which fundamental idealization underlies Boussinesq's equation for vertical stress increase beneath a surface point load?",
+    "options": [
+      "The soil is a rigid-plastic Mohr-Coulomb block bounded by planar slip surfaces",
+      "The soil is a homogeneous, isotropic, linearly elastic, weightless semi-infinite half-space",
+      "Vertical stress spreads uniformly at a $45^\\circ$ angle with zero stress outside the cone",
+      "The soil consists of incompressible horizontal layers with infinite lateral stiffness"
+    ],
+    "answer": 1,
+    "explanation": "Boussinesq derived his closed-form stress solution for a point load on the boundary of a homogeneous, isotropic, linearly elastic, weightless semi-infinite half-space.\nRigid-plastic slip planes belong to limit equilibrium (Rankine/Terzaghi); $45^\\circ$ cone is an approximate spread rule; infinite lateral stiffness describes a 1D oedometer, not Boussinesq's 3D half-space.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Boussinesq elastic theory assumptions",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-194",
+    "question": "The smooth vertical retaining wall shown is $6.0\\text{ m}$ high and retains $2.5\\text{ m}$ of dry sand ($\\gamma_1 = 17.5\\text{ kN/m}^3$, $\\phi_1 = 30^\\circ$) over $3.5\\text{ m}$ of dry sand ($\\gamma_2 = 19.0\\text{ kN/m}^3$, $\\phi_2 = 36^\\circ$), with a uniform surface surcharge $q = 15\\text{ kPa}$ and no water table. Using Rankine active theory, what is the active lateral earth pressure $\\sigma_a$ at the base of the wall ($z = 6.0\\text{ m}$)?",
+    "options": [
+      "$32.52\\text{ kPa}$",
+      "$41.75\\text{ kPa}$",
+      "$28.62\\text{ kPa}$",
+      "$33.49\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $q = 15\\text{ kPa}$, $h_1 = 2.5\\text{ m}$ ($\\gamma_1 = 17.5\\text{ kN/m}^3$), $h_2 = 3.5\\text{ m}$ ($\\gamma_2 = 19.0\\text{ kN/m}^3$, $\\phi_2 = 36^\\circ$).\nFormula: $\\sigma_v = q + \\gamma_1 h_1 + \\gamma_2 h_2$, $K_{a2} = \\frac{1 - \\sin\\phi_2}{1 + \\sin\\phi_2}$, $\\sigma_a = K_{a2}\\sigma_v$.\nSubstitution: $\\sigma_v = 15 + 17.5(2.5) + 19.0(3.5) = 125.25\\text{ kPa}$; $K_{a2} = \\frac{1 - \\sin 36^\\circ}{1 + \\sin 36^\\circ} = 0.2596$; $\\sigma_a = 0.2596(125.25)$.\nAnswer: $\\sigma_a = 32.52\\text{ kPa}$.\n$41.75\\text{ kPa}$ uses the upper layer's $K_{a1} = 1/3$ at the base; $28.62\\text{ kPa}$ omits the surface surcharge $q$; $33.49\\text{ kPa}$ applies $\\gamma_2$ over the entire $6.0\\text{ m}$ height.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Rankine active pressure in layered backfill",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Vertical wall retaining two dry sand layers with 15 kPa surcharge",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.6,
+          "y": 0
+        },
+        {
+          "x": 0.6,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 6
+        }
+      ],
+      "left": [
+        {
+          "kind": "soil",
+          "top": 6.0,
+          "label": "Sand 1: 2.5 m, γ1 = 17.5"
+        },
+        {
+          "kind": "soil",
+          "top": 3.5,
+          "label": "Sand 2: 3.5 m, γ2 = 19.0"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": 0.6,
+            "y": 0
+          },
+          "to": {
+            "x": 0.6,
+            "y": 6
+          },
+          "label": "6.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-195",
+    "question": "The concrete cantilever retaining wall shown is $5.0\\text{ m}$ high with a $3.2\\text{ m}$ base width, a $0.50\\text{ m}$ thick base slab, and a $0.40\\text{ m}$ thick vertical stem whose front face is $0.80\\text{ m}$ from the toe (leaving a $2.0\\text{ m}$ wide heel). Concrete weighs $24.0\\text{ kN/m}^3$. It retains level dry sand ($\\gamma_s = 18.0\\text{ kN/m}^3$, $\\phi = 32^\\circ$) above the heel. Using Rankine active theory on the vertical plane through the heel and neglecting soil over the toe, what is the factor of safety against overturning about the toe?",
+    "options": [
+      "$0.91$",
+      "$2.67$",
+      "$2.76$",
+      "$4.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H = 5.0\\text{ m}$, $B = 3.2\\text{ m}$, base $0.50\\text{ m}$, stem $0.40\\text{ m} \\times 4.50\\text{ m}$ at $0.80\\text{ m}$ from toe, heel $2.0\\text{ m} \\times 4.50\\text{ m}$, $\\gamma_c = 24.0\\text{ kN/m}^3$, $\\gamma_s = 18.0\\text{ kN/m}^3$, $\\phi = 32^\\circ$.\nFormula: $K_a = \\frac{1 - \\sin\\phi}{1 + \\sin\\phi}$, $P_a = \\frac{1}{2}K_a\\gamma_s H^2$, $M_O = P_a(H/3)$, $FS = \\frac{\\sum W x_{\\text{toe}}}{M_O}$.\nSubstitution: $W_{\\text{base}} = 38.4\\text{ kN}$ at $1.60\\text{ m}$; $W_{\\text{stem}} = 43.2\\text{ kN}$ at $1.00\\text{ m}$; $W_{\\text{soil}} = 162.0\\text{ kN}$ at $2.20\\text{ m}$; $M_R = 61.44 + 43.20 + 356.40 = 461.04\\text{ kN}\\cdot\\text{m}$. $K_a = 0.3073$, $P_a = 69.13\\text{ kN}$, $M_O = 69.13(5/3) = 115.22\\text{ kN}\\cdot\\text{m}$.\nAnswer: $FS = 4.00$.\n$0.91$ omits the stabilizing weight of the soil on the heel; $2.67$ places $P_a$ at mid-height $H/2$ instead of $H/3$; $2.76$ measures the moment arms from the heel instead of the toe.",
+    "difficulty": "hard",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Cantilever retaining wall overturning stability",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Cantilever retaining wall (not to scale)",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 3.2,
+          "y": 0
+        },
+        {
+          "x": 3.2,
+          "y": 0.5
+        },
+        {
+          "x": 1.2,
+          "y": 0.5
+        },
+        {
+          "x": 1.2,
+          "y": 5.0
+        },
+        {
+          "x": 0.8,
+          "y": 5.0
+        },
+        {
+          "x": 0.8,
+          "y": 0.5
+        },
+        {
+          "x": 0,
+          "y": 0.5
+        }
+      ],
+      "left": [
+        {
+          "kind": "soil",
+          "top": 5.0,
+          "label": "Dry sand, φ = 32°"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 3.2,
+            "y": 0
+          },
+          "label": "3.2 m"
+        },
+        {
+          "from": {
+            "x": 3.2,
+            "y": 0
+          },
+          "to": {
+            "x": 3.2,
+            "y": 5.0
+          },
+          "label": "5.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-196",
+    "question": "The concrete gravity retaining wall shown is $4.0\\text{ m}$ high, with a $0.80\\text{ m}$ top width, a $2.40\\text{ m}$ base width, and a vertical back. Concrete weighs $23.5\\text{ kN/m}^3$. It retains level dry sand ($\\gamma_s = 18.0\\text{ kN/m}^3$, $\\phi = 30^\\circ$). With a base-soil friction coefficient $\\mu = 0.45$, zero base adhesion, and neglecting passive toe resistance, what is the Rankine factor of safety against sliding?",
+    "options": [
+      "$1.41$",
+      "$0.71$",
+      "$3.13$",
+      "$0.94$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $H = 4.0\\text{ m}$, top $0.80\\text{ m}$, base $2.40\\text{ m}$, $\\gamma_c = 23.5\\text{ kN/m}^3$, $\\gamma_s = 18.0\\text{ kN/m}^3$, $\\phi = 30^\\circ$, $\\mu = 0.45$.\nFormula: $W = \\frac{b_{\\text{top}} + b_{\\text{base}}}{2} H \\gamma_c$, $K_a = \\frac{1 - \\sin\\phi}{1 + \\sin\\phi}$, $P_a = \\frac{1}{2}K_a\\gamma_s H^2$, $FS = \\frac{\\mu W}{P_a}$.\nSubstitution: $W = \\frac{0.80 + 2.40}{2}(4.0)(23.5) = 150.4\\text{ kN/m}$; $K_a = 1/3$; $P_a = 0.5(1/3)(18.0)(4.0)^2 = 48.0\\text{ kN/m}$; $FS = \\frac{0.45(150.4)}{48.0}$.\nAnswer: $FS = 1.41$.\n$0.71$ omits the triangular front half of the wall; $3.13$ omits the friction coefficient $\\mu$; $0.94$ uses $K_0 = 0.5$ instead of $K_a$.",
+    "difficulty": "hard",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Gravity retaining wall sliding stability",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Gravity retaining wall, 4.0 m high",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2.4,
+          "y": 0
+        },
+        {
+          "x": 0.8,
+          "y": 4.0
+        },
+        {
+          "x": 0,
+          "y": 4.0
+        }
+      ],
+      "left": [
+        {
+          "kind": "soil",
+          "top": 4.0,
+          "label": "Dry sand, φ = 30°"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 2.4,
+            "y": 0
+          },
+          "label": "2.4 m"
+        },
+        {
+          "from": {
+            "x": 0,
+            "y": 4.0
+          },
+          "to": {
+            "x": 0.8,
+            "y": 4.0
+          },
+          "label": "0.8 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-197",
+    "question": "A retaining wall $5.0\\text{ m}$ high has a vertical back ($\\theta = 0^\\circ$) and retains dry sand ($\\gamma = 18.0\\text{ kN/m}^3$, $\\phi = 32^\\circ$) sloping upward at $\\beta = 15^\\circ$, with wall friction $\\delta = 20^\\circ$. Using Coulomb's active earth pressure coefficient $K_a = \\frac{\\cos^2\\phi}{\\cos\\delta\\left[1 + \\sqrt{\\frac{\\sin(\\phi + \\delta)\\sin(\\phi - \\beta)}{\\cos\\delta\\cos\\beta}}\\right]^2}$, what is the total active thrust $P_a$ per metre of wall?",
+    "options": [
+      "$69.1\\text{ kN/m}$",
+      "$76.1\\text{ kN/m}$",
+      "$152.3\\text{ kN/m}$",
+      "$71.6\\text{ kN/m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $H = 5.0\\text{ m}$, $\\gamma = 18.0\\text{ kN/m}^3$, $\\phi = 32^\\circ$, $\\beta = 15^\\circ$, $\\delta = 20^\\circ$.\nFormula: $P_a = \\frac{1}{2}K_a\\gamma H^2$ with Coulomb's $K_a$.\nSubstitution: $\\frac{\\sin 52^\\circ \\sin 17^\\circ}{\\cos 20^\\circ \\cos 15^\\circ} = 0.2540$, $\\sqrt{0.2540} = 0.5040$; $K_a = \\frac{\\cos^2 32^\\circ}{\\cos 20^\\circ (1.5040)^2} = 0.3384$; $P_a = 0.5(0.3384)(18.0)(5.0)^2$.\nAnswer: $P_a = 76.1\\text{ kN/m}$.\n$69.1\\text{ kN/m}$ uses level Rankine $K_a$ without slope or wall friction; $152.3\\text{ kN/m}$ omits the $\\frac{1}{2}$ factor; $71.6\\text{ kN/m}$ is the horizontal component $P_a\\cos\\delta$ rather than the total thrust.",
+    "difficulty": "hard",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Coulomb active earth pressure theory",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "wall",
+      "caption": "Retaining wall, 5.0 m high, sloping backfill (β = 15°)",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.6,
+          "y": 0
+        },
+        {
+          "x": 0.6,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 5
+        }
+      ],
+      "left": [
+        {
+          "kind": "soil",
+          "top": 5.0,
+          "label": "Dry sand: γ=18.0, φ=32°, β=15°, δ=20°"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": 0.6,
+            "y": 0
+          },
+          "to": {
+            "x": 0.6,
+            "y": 5
+          },
+          "label": "5.0 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-198",
+    "question": "A smooth vertical retaining wall $4.5\\text{ m}$ high supports a dry cohesionless sand ($\\gamma = 17.8\\text{ kN/m}^3$, $\\phi = 32^\\circ$) whose surface slopes upward at $\\beta = 15^\\circ$. Using Rankine's sloping-backfill equation $K_a = \\cos\\beta\\frac{\\cos\\beta - \\sqrt{\\cos^2\\beta - \\cos^2\\phi}}{\\cos\\beta + \\sqrt{\\cos^2\\beta - \\cos^2\\phi}}$, what is the active force $P_a$ (parallel to the backfill slope) per metre of wall?",
+    "options": [
+      "$55.4\\text{ kN/m}$",
+      "$59.3\\text{ kN/m}$",
+      "$61.4\\text{ kN/m}$",
+      "$122.7\\text{ kN/m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H = 4.5\\text{ m}$, $\\gamma = 17.8\\text{ kN/m}^3$, $\\phi = 32^\\circ$, $\\beta = 15^\\circ$.\nFormula: $P_a = \\frac{1}{2}K_a\\gamma H^2$.\nSubstitution: $\\sqrt{\\cos^2 15^\\circ - \\cos^2 32^\\circ} = 0.4624$; $K_a = \\cos 15^\\circ \\frac{0.9659 - 0.4624}{0.9659 + 0.4624} = 0.3405$; $P_a = 0.5(0.3405)(17.8)(4.5)^2$.\nAnswer: $P_a = 61.4\\text{ kN/m}$.\n$55.4\\text{ kN/m}$ uses the level-backfill Rankine $K_a$; $59.3\\text{ kN/m}$ multiplies $P_a$ by $\\cos\\beta$ to take only the horizontal component; $122.7\\text{ kN/m}$ omits the $\\frac{1}{2}$ factor.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Rankine active pressure with sloping backfill",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-199",
+    "question": "A long surface line load of intensity $q_L = 80\\text{ kN/m}$ acts along a highway alignment. Using Boussinesq's line-load equation $\\Delta\\sigma_z = \\frac{2q_L z^3}{\\pi (x^2 + z^2)^2}$, what is the vertical stress increase $\\Delta\\sigma_z$ at a depth $z = 2.5\\text{ m}$ and horizontal offset $x = 1.5\\text{ m}$?",
+    "options": [
+      "$20.37\\text{ kPa}$",
+      "$14.98\\text{ kPa}$",
+      "$5.51\\text{ kPa}$",
+      "$11.01\\text{ kPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $q_L = 80\\text{ kN/m}$, $z = 2.5\\text{ m}$, $x = 1.5\\text{ m}$.\nFormula: $\\Delta\\sigma_z = \\frac{2q_L z^3}{\\pi (x^2 + z^2)^2}$.\nSubstitution: $\\Delta\\sigma_z = \\frac{2(80)(2.5)^3}{\\pi(1.5^2 + 2.5^2)^2} = \\frac{2500}{\\pi(8.5)^2}$.\nAnswer: $\\Delta\\sigma_z = 11.01\\text{ kPa}$.\n$20.37\\text{ kPa}$ evaluates the stress directly under the line load ($x = 0$); $14.98\\text{ kPa}$ omits squaring $(x^2 + z^2)$ in the denominator (and uses $z$ in the numerator); $5.51\\text{ kPa}$ omits the factor of $2$ in the numerator.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Boussinesq line-load stress distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-200",
+    "question": "A $3.0\\text{ m}$ thick saturated clay layer ($\\gamma_{\\text{sat}} = 18.8\\text{ kN/m}^3$) overlies a confined sand aquifer whose piezometric head stands $2.0\\text{ m}$ above the ground surface ($\\gamma_w = 9.81\\text{ kN/m}^3$). What is the vertical effective stress $\\sigma'_v$ at the bottom of the clay layer ($z = 3.0\\text{ m}$)?",
+    "options": [
+      "$7.35\\text{ kPa}$",
+      "$26.97\\text{ kPa}$",
+      "$36.78\\text{ kPa}$",
+      "$56.40\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $z = 3.0\\text{ m}$, $\\gamma_{\\text{sat}} = 18.8\\text{ kN/m}^3$, artesian head $2.0\\text{ m}$ above ground, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\sigma_v = \\gamma_{\\text{sat}} z$, $u = \\gamma_w (z + h_{\\text{artesian}})$, $\\sigma'_v = \\sigma_v - u$.\nSubstitution: $\\sigma_v = 18.8(3.0) = 56.40\\text{ kPa}$; $u = 9.81(3.0 + 2.0) = 49.05\\text{ kPa}$; $\\sigma'_v = 56.40 - 49.05$.\nAnswer: $\\sigma'_v = 7.35\\text{ kPa}$.\n$26.97\\text{ kPa}$ assumes hydrostatic pore pressure from the ground surface ($h_w = 3.0\\text{ m}$); $36.78\\text{ kPa}$ uses only the $2.0\\text{ m}$ artesian head; $56.40\\text{ kPa}$ is the total stress.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Effective stress with artesian pore pressure",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 3.0,
+          "name": "Saturated Clay",
+          "kind": "clay",
+          "props": [
+            "γsat = 18.8 kN/m³"
+          ]
+        },
+        {
+          "thickness": 2.0,
+          "name": "Confined Sand (artesian +2.0 m)",
+          "kind": "sand",
+          "props": [
+            "Piezometric head +2.0 m above ground"
+          ]
+        }
+      ],
+      "points": [
+        {
+          "depth": 3.0,
+          "label": "Base of clay (3.0 m)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-201",
+    "question": "An overconsolidated clay has an effective friction angle $\\phi' = 28^\\circ$ and an overconsolidation ratio $\\text{OCR} = 4.0$. Using Mayne and Kulhawy's empirical equation $K_{0,\\text{OC}} = (1 - \\sin\\phi')\\,\\text{OCR}^{\\sin\\phi'}$, what is the at-rest lateral earth pressure coefficient $K_{0,\\text{OC}}$?",
+    "options": [
+      "$0.531$",
+      "$1.017$",
+      "$1.061$",
+      "$2.122$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\phi' = 28^\\circ$, $\\text{OCR} = 4.0$.\nFormula: $K_{0,\\text{OC}} = (1 - \\sin\\phi')\\,\\text{OCR}^{\\sin\\phi'}$.\nSubstitution: $\\sin 28^\\circ = 0.4695$; $K_{0,\\text{OC}} = (1 - 0.4695)(4.0)^{0.4695} = 0.5305(1.9171)$.\nAnswer: $K_{0,\\text{OC}} = 1.017$.\n$0.531$ is the normally consolidated value $1 - \\sin\\phi'$; $1.061$ uses an exponent of $0.5$ on OCR; $2.122$ multiplies linearly by OCR.",
+    "difficulty": "easy",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "At-rest earth pressure in overconsolidated clay",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-202",
+    "question": "A $6.0\\text{ m}$ deep braced excavation in dry sand ($\\gamma = 18.0\\text{ kN/m}^3$, $\\phi = 32^\\circ$) is designed using the Terzaghi-Peck uniform apparent earth pressure $p_a = 0.65 K_a \\gamma H$ with Rankine $K_a$. Struts are spaced $3.0\\text{ m}$ horizontally along the trench and carry a $2.0\\text{ m}$ vertical tributary height. What is the design compressive force in one strut?",
+    "options": [
+      "$43.1\\text{ kN}$",
+      "$199.1\\text{ kN}$",
+      "$99.6\\text{ kN}$",
+      "$129.4\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H = 6.0\\text{ m}$, $\\gamma = 18.0\\text{ kN/m}^3$, $\\phi = 32^\\circ$, $s_h = 3.0\\text{ m}$, $s_v = 2.0\\text{ m}$.\nFormula: $K_a = \\frac{1 - \\sin\\phi}{1 + \\sin\\phi}$, $p_a = 0.65 K_a \\gamma H$, $F_{\\text{strut}} = p_a s_h s_v$.\nSubstitution: $K_a = 0.3073$; $p_a = 0.65(0.3073)(18.0)(6.0) = 21.57\\text{ kPa}$; $F_{\\text{strut}} = 21.57(3.0)(2.0)$.\nAnswer: $F_{\\text{strut}} = 129.4\\text{ kN}$.\n$43.1\\text{ kN}$ is the load per metre of wall, forgetting the $3.0\\text{ m}$ horizontal spacing; $199.1\\text{ kN}$ omits the $0.65$ empirical factor; $99.6\\text{ kN}$ uses $0.50$ instead of $0.65$.",
+    "difficulty": "hard",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Terzaghi-Peck apparent earth pressure for braced cuts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-203",
+    "question": "What is the primary physical difference between Rankine's and Coulomb's lateral earth pressure theories?",
+    "options": [
+      "Rankine assumes a frictionless vertical wall back, whereas Coulomb includes wall-soil friction and inclined wall backs",
+      "Rankine applies only to cohesive clays, whereas Coulomb applies exclusively to dry gravels",
+      "Rankine assumes curved log-spiral failure surfaces, whereas Coulomb assumes circular slip arcs",
+      "Rankine predicts higher active pressures when wall friction increases, whereas Coulomb ignores wall height"
+    ],
+    "answer": 0,
+    "explanation": "Rankine's stress-field solution assumes a smooth (frictionless) vertical wall and no wall-soil shear, whereas Coulomb's limit-equilibrium wedge analysis accounts for wall-soil friction $\\delta$, battered wall backs, and sloping backfills.\nBoth theories apply to sands and can be extended to cohesive soils; both use planar failure wedges in their classical forms; Coulomb's $K_a$ decreases slightly as wall friction increases.",
+    "difficulty": "easy",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Rankine vs Coulomb earth pressure theories",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-204",
+    "question": "In Coulomb's lateral earth pressure theory, how does including wall-soil friction ($\\delta > 0$) affect the active ($K_a$) and passive ($K_p$) coefficients compared to a smooth wall ($\\delta = 0$)?",
+    "options": [
+      "It increases both $K_a$ and $K_p$ by the same proportion",
+      "It decreases $K_a$ slightly and significantly increases $K_p$",
+      "It leaves $K_a$ unchanged and decreases $K_p$ because of downward shear",
+      "It increases $K_a$ significantly and decreases $K_p$ slightly"
+    ],
+    "answer": 1,
+    "explanation": "Wall-soil friction resists the downward movement of the active wedge (slightly reducing $K_a$) and resists the upward movement of the passive wedge (substantially increasing $K_p$, though planar Coulomb wedges overestimate $K_p$ at large $\\delta$).\nThe other options misstate the direction or relative magnitude of wall friction on active and passive wedges.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Effect of wall friction on Coulomb earth pressure",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-205",
+    "question": "Why are weep holes and free-draining granular backfill zones installed behind concrete retaining walls?",
+    "options": [
+      "To increase the unit weight of the backfill and raise the overturning moment",
+      "To prevent hydrostatic water pressure buildup behind the wall, which can double the lateral thrust",
+      "To promote capillary rise so that negative pore pressures pull the wall inward",
+      "To reduce the base friction coefficient beneath the footing slab"
+    ],
+    "answer": 1,
+    "explanation": "Saturated undrained backfill adds full hydrostatic water thrust ($K_w = 1$ vs $K_a \\approx 0.3$) while reducing soil effective stress, roughly doubling the total lateral force on the wall; weep holes and granular drains relieve this water pressure.\nIncreased unit weight is undesirable; capillary rise is unreliable and not the purpose of weep holes; base friction is not reduced by backfill drains.",
+    "difficulty": "medium",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Retaining wall drainage design",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-206",
+    "question": "Beneath the center of a uniformly loaded square footing of width $B$ with contact pressure $q$, at approximately what depth $z$ does Boussinesq's vertical stress increase $\\Delta\\sigma_z$ diminish to $10\\%$ of $q$?",
+    "options": [
+      "$z \\approx 0.5B$",
+      "$z \\approx 1.0B$",
+      "$z \\approx 2.0B$",
+      "$z \\approx 5.0B$"
+    ],
+    "answer": 2,
+    "explanation": "For a square footing of width $B$, the $0.1q$ stress bulb extends to approximately $z \\approx 2B$ below the footing base (compared to about $4B$ to $6B$ for a long strip footing of width $B$).\nAt $0.5B$ and $1.0B$, $\\Delta\\sigma_z$ is still roughly $70\\%$ and $34\\%$ of $q$; at $5.0B$, $\\Delta\\sigma_z$ is well below $2\\%$ of $q$.",
+    "difficulty": "hard",
+    "topic": "Stresses in soil and lateral earth pressure",
+    "reference": "Boussinesq stress bulb (depth of influence)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-207",
+    "question": "A dry sand specimen in a $60\\text{ mm} \\times 60\\text{ mm}$ direct shear box (ASTM D3080) fails at a horizontal shear force of $210\\text{ N}$ under a vertical normal force of $360\\text{ N}$. Assuming zero cohesion ($c' = 0$), what is the effective friction angle $\\phi'$ of the sand?",
+    "options": [
+      "$35.69^\\circ$",
+      "$59.74^\\circ$",
+      "$20.22^\\circ$",
+      "$30.26^\\circ$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T = 210\\text{ N}$, $N = 360\\text{ N}$, $c' = 0$.\nFormula: $\\tan\\phi' = \\frac{\\tau_f}{\\sigma'_n} = \\frac{T}{N}$.\nSubstitution: $\\phi' = \\arctan\\left(\\frac{210}{360}\\right) = \\arctan(0.5833)$.\nAnswer: $\\phi' = 30.26^\\circ$.\n$35.69^\\circ$ uses $\\arcsin(T/N)$ instead of $\\arctan(T/N)$; $59.74^\\circ$ inverts the ratio to $N/T$; $20.22^\\circ$ uses $T/(N + T)$.",
+    "difficulty": "easy",
+    "topic": "Soil strength and slope stability",
+    "reference": "ASTM D3080 (direct shear test)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-208",
+    "question": "The Mohr circle shown represents a consolidated-drained (CD) triaxial compression test on dry sand ($c' = 0$) at a confining pressure $\\sigma'_3 = 120\\text{ kPa}$, where failure occurs at a deviator stress $\\Delta\\sigma_d = 264\\text{ kPa}$. What is the effective friction angle $\\phi'$?",
+    "options": [
+      "$31.59^\\circ$",
+      "$22.02^\\circ$",
+      "$65.56^\\circ$",
+      "$15.79^\\circ$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\sigma'_3 = 120\\text{ kPa}$, $\\Delta\\sigma_d = 264\\text{ kPa}$, $c' = 0$.\nFormula: $\\sigma'_1 = \\sigma'_3 + \\Delta\\sigma_d$, $\\sin\\phi' = \\frac{\\sigma'_1 - \\sigma'_3}{\\sigma'_1 + \\sigma'_3}$.\nSubstitution: $\\sigma'_1 = 120 + 264 = 384\\text{ kPa}$; $\\sin\\phi' = \\frac{384 - 120}{384 + 120} = \\frac{264}{504} = 0.5238$.\nAnswer: $\\phi' = 31.59^\\circ$.\n$22.02^\\circ$ uses $\\Delta\\sigma_d$ directly as $\\sigma'_1$; $65.56^\\circ$ computes $\\arctan(\\Delta\\sigma_d / \\sigma'_3)$; $15.79^\\circ$ omits the factor of $2$ in $\\phi' = 2(\\theta_f - 45^\\circ)$.",
+    "difficulty": "medium",
+    "topic": "Soil strength and slope stability",
+    "reference": "Mohr-Coulomb failure criterion in triaxial CD test",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Mohr circle at failure for CD triaxial test",
+      "xLabel": "Effective normal stress σ' (kPa)",
+      "yLabel": "Shear stress τ (kPa)",
+      "series": [
+        {
+          "points": [
+            [
+              120,
+              0
+            ],
+            [
+              139,
+              66
+            ],
+            [
+              186,
+              114
+            ],
+            [
+              252,
+              132
+            ],
+            [
+              318,
+              114
+            ],
+            [
+              365,
+              66
+            ],
+            [
+              384,
+              0
+            ]
+          ],
+          "label": "Mohr circle"
+        }
+      ],
+      "marks": [
+        {
+          "x": 120,
+          "y": 0,
+          "label": "σ'3 = 120"
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "label": "σ'1 = 384"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-209",
+    "question": "A soil has effective shear strength parameters $c' = 18\\text{ kPa}$ and $\\phi' = 28^\\circ$. In a consolidated-drained (CD) triaxial compression test at an effective confining pressure $\\sigma'_3 = 100\\text{ kPa}$, what is the deviator stress $\\Delta\\sigma_d = \\sigma'_1 - \\sigma'_3$ at failure?",
+    "options": [
+      "$336.9\\text{ kPa}$",
+      "$236.9\\text{ kPa}$",
+      "$177.0\\text{ kPa}$",
+      "$57.7\\text{ kPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $c' = 18\\text{ kPa}$, $\\phi' = 28^\\circ$, $\\sigma'_3 = 100\\text{ kPa}$.\nFormula: $\\sigma'_1 = \\sigma'_3\\tan^2(45^\\circ + \\phi'/2) + 2c'\\tan(45^\\circ + \\phi'/2)$, $\\Delta\\sigma_d = \\sigma'_1 - \\sigma'_3$.\nSubstitution: $\\tan(45^\\circ + 14^\\circ) = \\tan 59^\\circ = 1.6643$; $\\sigma'_1 = 100(1.6643)^2 + 2(18)(1.6643) = 276.98 + 59.91 = 336.9\\text{ kPa}$; $\\Delta\\sigma_d = 336.9 - 100$.\nAnswer: $\\Delta\\sigma_d = 236.9\\text{ kPa}$.\n$336.9\\text{ kPa}$ is the major principal stress $\\sigma'_1$ rather than the deviator stress; $177.0\\text{ kPa}$ omits the cohesion term; $57.7\\text{ kPa}$ uses $45^\\circ - \\phi'/2$ instead of $45^\\circ + \\phi'/2$.",
+    "difficulty": "hard",
+    "topic": "Soil strength and slope stability",
+    "reference": "Mohr-Coulomb principal stress relation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-210",
+    "question": "A saturated normally consolidated clay ($c' = 0$) is consolidated under an isotropic cell pressure $\\sigma_3 = 150\\text{ kPa}$ and then sheared undrained (CU test). At failure, the deviator stress is $\\Delta\\sigma_d = 140\\text{ kPa}$ and the excess pore water pressure is $\\Delta u_f = 65\\text{ kPa}$. What is the effective friction angle $\\phi'$ of the clay?",
+    "options": [
+      "$18.55^\\circ$",
+      "$9.81^\\circ$",
+      "$26.85^\\circ$",
+      "$16.09^\\circ$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\sigma_3 = 150\\text{ kPa}$, $\\Delta\\sigma_d = 140\\text{ kPa}$, $\\Delta u_f = 65\\text{ kPa}$, $c' = 0$.\nFormula: $\\sigma'_3 = \\sigma_3 - \\Delta u_f$, $\\sigma'_1 = \\sigma'_3 + \\Delta\\sigma_d$, $\\sin\\phi' = \\frac{\\sigma'_1 - \\sigma'_3}{\\sigma'_1 + \\sigma'_3}$.\nSubstitution: $\\sigma'_3 = 150 - 65 = 85\\text{ kPa}$; $\\sigma'_1 = 85 + 140 = 225\\text{ kPa}$; $\\sin\\phi' = \\frac{140}{225 + 85} = \\frac{140}{310} = 0.4516$.\nAnswer: $\\phi' = 26.85^\\circ$.\n$18.55^\\circ$ is the total-stress friction angle ignoring $\\Delta u_f$; $9.81^\\circ$ subtracts $\\Delta u_f$ from $\\Delta\\sigma_d$; $16.09^\\circ$ adds $\\Delta u_f$ to $\\sigma_3$ instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Soil strength and slope stability",
+    "reference": "Consolidated-undrained (CU) triaxial test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-211",
+    "question": "A cylindrical saturated clay specimen $50\\text{ mm}$ in diameter and $100\\text{ mm}$ high fails in an unconfined compression test (ASTM D2166) at an axial load of $185\\text{ N}$. Neglecting cross-sectional area correction, what is the undrained shear strength $s_u$ of the clay?",
+    "options": [
+      "$47.1\\text{ kPa}$",
+      "$94.2\\text{ kPa}$",
+      "$11.8\\text{ kPa}$",
+      "$188.4\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 50\\text{ mm} = 0.050\\text{ m}$, $P = 185\\text{ N} = 0.185\\text{ kN}$.\nFormula: $A = \\frac{\\pi D^2}{4}$, $q_u = \\frac{P}{A}$, $s_u = \\frac{q_u}{2}$.\nSubstitution: $A = \\frac{\\pi(0.050)^2}{4} = 1.9635 \\times 10^{-3}\\text{ m}^2$; $q_u = \\frac{0.185}{1.9635\\times 10^{-3}} = 94.22\\text{ kPa}$; $s_u = \\frac{94.22}{2}$.\nAnswer: $s_u = 47.1\\text{ kPa}$.\n$94.2\\text{ kPa}$ is the unconfined compressive strength $q_u$; $11.8\\text{ kPa}$ uses $\\pi D^2$ for the area; $188.4\\text{ kPa}$ multiplies $q_u$ by $2$ instead of dividing.",
+    "difficulty": "easy",
+    "topic": "Soil strength and slope stability",
+    "reference": "ASTM D2166 (unconfined compression test)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-212",
+    "question": "A field vane with diameter $D = 65\\text{ mm}$ and height $H = 130\\text{ mm}$ is pushed into soft saturated clay and rotated to failure at a maximum torque $T = 42.0\\text{ N}\\cdot\\text{m}$. Using $T = \\pi s_u \\left(\\frac{D^2 H}{2} + \\frac{D^3}{6}\\right)$, what is the undrained shear strength $s_u$?",
+    "options": [
+      "$48.7\\text{ kPa}$",
+      "$38.9\\text{ kPa}$",
+      "$20.9\\text{ kPa}$",
+      "$41.7\\text{ kPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 0.065\\text{ m}$, $H = 0.130\\text{ m}$, $T = 42.0\\text{ N}\\cdot\\text{m}$.\nFormula: $s_u = \\frac{T}{\\pi(D^2 H/2 + D^3/6)}$.\nSubstitution: $\\frac{D^2 H}{2} = \\frac{0.065^2(0.130)}{2} = 2.746\\times 10^{-4}\\text{ m}^3$; $\\frac{D^3}{6} = 4.577\\times 10^{-5}\\text{ m}^3$; $s_u = \\frac{42.0}{\\pi(3.204\\times 10^{-4})} = 41{,}727\\text{ Pa}$.\nAnswer: $s_u = 41.7\\text{ kPa}$.\n$48.7\\text{ kPa}$ omits shear resistance on the top and bottom ends ($D^3/6$); $38.9\\text{ kPa}$ uses $D^3/4$ for the end term; $20.9\\text{ kPa}$ omits the $1/2$ factor on the side-shear term and $1/6$ becomes $1/3$.",
+    "difficulty": "medium",
+    "topic": "Soil strength and slope stability",
+    "reference": "ASTM D2573 (field vane shear test)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-213",
+    "question": "Using the Mohr-Coulomb failure envelope shown ($c' = 0$, $\\phi' = 34^\\circ$), a sand specimen fails in triaxial compression at an effective confining pressure $\\sigma'_3 = 100\\text{ kPa}$. What is the effective normal stress $\\sigma'_n$ acting on the failure plane?",
+    "options": [
+      "$226.9\\text{ kPa}$",
+      "$155.9\\text{ kPa}$",
+      "$297.8\\text{ kPa}$",
+      "$105.2\\text{ kPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $c' = 0$, $\\phi' = 34^\\circ$, $\\sigma'_3 = 100\\text{ kPa}$.\nFormula: $\\sigma'_1 = \\sigma'_3\\tan^2(45^\\circ + \\phi'/2)$, $\\theta_f = 45^\\circ + \\phi'/2$, $\\sigma'_n = \\frac{\\sigma'_1 + \\sigma'_3}{2} + \\frac{\\sigma'_1 - \\sigma'_3}{2}\\cos(2\\theta_f)$.\nSubstitution: $\\sigma'_1 = 100\\tan^2(62^\\circ) = 353.7\\text{ kPa}$; $2\\theta_f = 124^\\circ$; $\\sigma'_n = 226.86 + 126.86\\cos 124^\\circ = 226.86 - 70.94$.\nAnswer: $\\sigma'_n = 155.9\\text{ kPa}$.\n$226.9\\text{ kPa}$ is the mean stress at the circle center ($45^\\circ$ plane); $297.8\\text{ kPa}$ uses $\\theta_f = 45^\\circ - \\phi'/2$; $105.2\\text{ kPa}$ is the shear stress $\\tau_f$ on the failure plane.",
+    "difficulty": "medium",
+    "topic": "Soil strength and slope stability",
+    "reference": "Mohr-Coulomb failure plane stresses",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Mohr-Coulomb failure envelope (c' = 0, φ' = 34°)",
+      "xLabel": "Effective normal stress σ' (kPa)",
+      "yLabel": "Shear stress τ (kPa)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              150,
+              101.2
+            ],
+            [
+              300,
+              202.4
+            ]
+          ],
+          "label": "Failure envelope"
+        }
+      ],
+      "marks": [
+        {
+          "x": 100,
+          "y": 0,
+          "label": "σ'3 = 100"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-214",
+    "question": "A long natural sand slope inclined at $\\beta = 16^\\circ$ has $\\phi' = 34^\\circ$, $c' = 0$, and $\\gamma_{\\text{sat}} = 21.0\\text{ kN/m}^3$. With steady seepage parallel to the slope surface and the water table at the ground surface ($\\gamma_w = 9.81\\text{ kN/m}^3$), what is the infinite-slope factor of safety $FS$?",
+    "options": [
+      "$2.35$",
+      "$1.10$",
+      "$1.25$",
+      "$1.07$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\beta = 16^\\circ$, $\\phi' = 34^\\circ$, $\\gamma_{\\text{sat}} = 21.0\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $FS = \\frac{\\gamma'}{\\gamma_{\\text{sat}}}\\frac{\\tan\\phi'}{\\tan\\beta}$, where $\\gamma' = \\gamma_{\\text{sat}} - \\gamma_w$.\nSubstitution: $\\gamma' = 21.0 - 9.81 = 11.19\\text{ kN/m}^3$; $FS = \\left(\\frac{11.19}{21.0}\\right)\\frac{\\tan 34^\\circ}{\\tan 16^\\circ} = 0.5329(2.352)$.\nAnswer: $FS = 1.25$.\n$2.35$ is the dry-slope factor of safety ignoring seepage; $1.10$ uses $\\gamma_w/\\gamma_{\\text{sat}}$ instead of $\\gamma'/\\gamma_{\\text{sat}}$; $1.07$ uses $\\sin\\phi'/\\sin\\beta$ instead of $\\tan\\phi'/\\tan\\beta$.",
+    "difficulty": "medium",
+    "topic": "Soil strength and slope stability",
+    "reference": "Infinite slope stability with seepage",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-215",
+    "question": "A cut slope in cohesive-frictional soil ($\\gamma = 18.5\\text{ kN/m}^3$, $c = 22\\text{ kPa}$, $\\phi = 18^\\circ$) is excavated at a slope angle $\\beta = 65^\\circ$ to the horizontal. Using Culmann's planar-wedge formula $H_{cr} = \\frac{4c}{\\gamma}\\frac{\\sin\\beta\\cos\\phi}{1 - \\cos(\\beta - \\phi)}$, what is the critical vertical height $H_{cr}$?",
+    "options": [
+      "$12.89\\text{ m}$",
+      "$4.76\\text{ m}$",
+      "$6.45\\text{ m}$",
+      "$4.67\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\gamma = 18.5\\text{ kN/m}^3$, $c = 22\\text{ kPa}$, $\\phi = 18^\\circ$, $\\beta = 65^\\circ$.\nFormula: $H_{cr} = \\frac{4c}{\\gamma}\\frac{\\sin\\beta\\cos\\phi}{1 - \\cos(\\beta - \\phi)}$.\nSubstitution: $\\frac{4(22)}{18.5} = 4.757\\text{ m}$; $\\frac{\\sin 65^\\circ \\cos 18^\\circ}{1 - \\cos 47^\\circ} = \\frac{0.9063(0.9511)}{1 - 0.6820} = 2.7105$; $H_{cr} = 4.757(2.7105)$.\nAnswer: $H_{cr} = 12.89\\text{ m}$.\n$4.76\\text{ m}$ is $4c/\\gamma$ (vertical cut with $\\phi = 0$); $6.45\\text{ m}$ uses $2c$ instead of $4c$; $4.67\\text{ m}$ uses $\\cos(\\beta + \\phi)$ instead of $\\cos(\\beta - \\phi)$.",
+    "difficulty": "hard",
+    "topic": "Soil strength and slope stability",
+    "reference": "Culmann planar wedge slope stability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-216",
+    "question": "A $7.5\\text{ m}$ high cut slope in saturated clay ($\\gamma_{\\text{sat}} = 18.2\\text{ kN/m}^3$, $c_u = 38\\text{ kPa}$, $\\phi_u = 0$) has a Taylor stability number $N_s = \\frac{c_u}{\\gamma H_{cr}} = 0.168$ for its slope geometry. What is the factor of safety $FS$ against undrained failure?",
+    "options": [
+      "$0.28$",
+      "$0.60$",
+      "$3.59$",
+      "$1.66$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H = 7.5\\text{ m}$, $\\gamma_{\\text{sat}} = 18.2\\text{ kN/m}^3$, $c_u = 38\\text{ kPa}$, $N_s = 0.168$.\nFormula: $FS = \\frac{c_u}{\\gamma H N_s}$.\nSubstitution: $FS = \\frac{38}{18.2(7.5)(0.168)} = \\frac{38}{22.932}$.\nAnswer: $FS = 1.66$.\n$0.28$ omits the stability number $N_s$; $0.60$ inverts the factor of safety; $3.59$ uses the submerged unit weight $\\gamma'$ instead of $\\gamma_{\\text{sat}}$ in a total-stress undrained analysis.",
+    "difficulty": "medium",
+    "topic": "Soil strength and slope stability",
+    "reference": "Taylor's stability number for undrained clay",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-217",
+    "question": "Which laboratory triaxial test condition is most appropriate for evaluating the short-term (end-of-construction) stability of a saturated clay foundation beneath a rapidly constructed embankment?",
+    "options": [
+      "Unconsolidated-undrained (UU) test (ASTM D2850) using total-stress undrained strength $s_u$",
+      "Consolidated-drained (CD) test at very slow strain rates with full pore-pressure dissipation",
+      "Direct shear test on oven-dried, pulverized clay passed through a No. $40$ sieve",
+      "Consolidated-undrained (CU) test analyzed only with zero-cohesion effective parameters"
+    ],
+    "answer": 0,
+    "explanation": "Rapid embankment loading on low-permeability saturated clay occurs without drainage, so total-stress undrained shear strength $s_u$ from a UU test (ASTM D2850) models the critical end-of-construction condition.\nCD tests model long-term drained stability; oven-dried pulverized clay destroys natural structure and undrained strength; CU effective parameters require knowing field excess pore pressures.",
+    "difficulty": "easy",
+    "topic": "Soil strength and slope stability",
+    "reference": "ASTM D2850 (UU triaxial test application)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-218",
+    "question": "During a drained triaxial compression test at the same confining pressure, how does the stress-strain and volume-change behavior of dense sand differ from that of loose sand?",
+    "options": [
+      "Dense sand contracts continuously and reaches a lower ultimate strength than loose sand",
+      "Dense sand exhibits a pronounced peak strength followed by strain softening and volume dilation",
+      "Loose sand dilates strongly after an initial peak and fails along a single brittle shear band",
+      "Both dense and loose sand reach their peak strengths at identical axial strains without volume change"
+    ],
+    "answer": 1,
+    "explanation": "Interlocking grains in dense sand require expansion (dilation) to shear past one another, producing a distinct peak deviator stress followed by strain softening toward the critical-state void ratio; loose sand contracts throughout shear.\nUltimate (critical-state) strength is similar for both; loose sand contracts rather than dilating; volume change is central to sand shearing.",
+    "difficulty": "medium",
+    "topic": "Soil strength and slope stability",
+    "reference": "Drained shear behavior of dense vs loose sand",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "chge-219",
+    "question": "During back-pressure saturation in a triaxial test, an isotropic cell-pressure increment $\\Delta\\sigma_3$ is applied with the drainage valve closed. What value of Skempton's pore pressure parameter $B = \\Delta u / \\Delta\\sigma_3$ indicates that the specimen is essentially $100\\%$ saturated?",
+    "options": [
+      "$B \\le 0.10$",
+      "$B \\approx 0.50$",
+      "$B \\ge 0.95$",
+      "$B > 2.00$"
+    ],
+    "answer": 2,
+    "explanation": "In a fully saturated soil, water is far stiffer than the soil skeleton, so nearly the entire isotropic confining increment is carried by pore water ($B = \\Delta u / \\Delta\\sigma_3 \\to 1.0$, with $B \\ge 0.95$ accepted in practice).\nValues near $0.10$ or $0.50$ indicate significant air in the voids; $B$ cannot exceed $1.0$ for isotropic loading.",
+    "difficulty": "medium",
+    "topic": "Soil strength and slope stability",
+    "reference": "Skempton's pore pressure parameter B",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-220",
+    "question": "Why does an excavated cut slope in stiff, saturated clay often remain stable immediately after excavation ($t = 0$) yet fail months or years later?",
+    "options": [
+      "Unloading induces negative excess pore pressures that temporarily raise effective stress and dissipate over time",
+      "The clay's effective friction angle $\\phi'$ gradually drops to zero once exposed to atmospheric air",
+      "Total unit weight decreases over time as groundwater drains out of the cut face",
+      "Rapid excavation causes positive excess pore pressures that increase shear strength at $t = 0$"
+    ],
+    "answer": 0,
+    "explanation": "Excavation removes overburden weight, creating negative excess pore pressures ($\\Delta u < 0$) that temporarily increase effective stress ($\\sigma' = \\sigma - u$). As water slowly migrates in and pore pressure equilibrates upward, $\\sigma'$ and shear strength decrease, triggering delayed failure.\nEffective friction angle does not drop to zero; unloading causes negative (not positive) excess pore pressures; lower unit weight would increase rather than decrease stability.",
+    "difficulty": "hard",
+    "topic": "Soil strength and slope stability",
+    "reference": "Short-term vs long-term stability of clay cuts",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-221",
+    "question": "In a standard Proctor compaction test (ASTM D698) using a $944\\text{ cm}^3$ mold, a compacted soil specimen has a moist mass of $1{,}910\\text{ g}$ at a water content of $14.5\\%$. Taking $g = 9.81\\text{ m/s}^2$, what is the dry unit weight $\\gamma_d$?",
+    "options": [
+      "$19.85\\text{ kN/m}^3$",
+      "$17.34\\text{ kN/m}^3$",
+      "$16.97\\text{ kN/m}^3$",
+      "$16.36\\text{ kN/m}^3$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $V = 944\\text{ cm}^3$, $M = 1{,}910\\text{ g}$, $w = 0.145$, $g = 9.81\\text{ m/s}^2$.\nFormula: $\\rho = \\frac{M}{V}$, $\\rho_d = \\frac{\\rho}{1+w}$, $\\gamma_d = \\rho_d g$.\nSubstitution: $\\rho = \\frac{1910}{944} = 2.0233\\text{ g/cm}^3$; $\\rho_d = \\frac{2.0233}{1.145} = 1.7671\\text{ t/m}^3$; $\\gamma_d = 1.7671(9.81)$.\nAnswer: $\\gamma_d = 17.34\\text{ kN/m}^3$.\n$19.85\\text{ kN/m}^3$ is the moist unit weight without dividing by $(1+w)$; $16.97\\text{ kN/m}^3$ multiplies $\\gamma$ by $(1-w)$; $16.36\\text{ kN/m}^3$ assumes a $1{,}000\\text{ cm}^3$ mold instead of $944\\text{ cm}^3$.",
+    "difficulty": "easy",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "ASTM D698 (standard Proctor compaction)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-222",
+    "question": "On the Proctor compaction curve shown, the maximum dry unit weight is $18.6\\text{ kN/m}^3$ at an optimum water content of $13.5\\%$. Taking $G_s = 2.68$ and $\\gamma_w = 9.81\\text{ kN/m}^3$, what is the theoretical zero-air-voids dry unit weight $\\gamma_{\\text{zav}}$ at $w = 13.5\\%$?",
+    "options": [
+      "$23.16\\text{ kN/m}^3$",
+      "$20.28\\text{ kN/m}^3$",
+      "$19.31\\text{ kN/m}^3$",
+      "$25.03\\text{ kN/m}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $w = 0.135$, $G_s = 2.68$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\gamma_{\\text{zav}} = \\frac{G_s\\gamma_w}{1 + wG_s}$.\nSubstitution: $\\gamma_{\\text{zav}} = \\frac{2.68(9.81)}{1 + 0.135(2.68)} = \\frac{26.291}{1.3618}$.\nAnswer: $\\gamma_{\\text{zav}} = 19.31\\text{ kN/m}^3$.\n$23.16\\text{ kN/m}^3$ omits $G_s$ in the denominator ($1+w$); $20.28\\text{ kN/m}^3$ adds $w$ in the numerator as $(G_s + w)\\gamma_w$; $25.03\\text{ kN/m}^3$ divides $w$ by $G_s$ in the denominator.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Zero-air-voids compaction curve",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Standard Proctor compaction curve",
+      "xLabel": "Water content w (%)",
+      "yLabel": "Dry unit weight γd (kN/m³)",
+      "series": [
+        {
+          "points": [
+            [
+              8,
+              16.9
+            ],
+            [
+              11,
+              18.1
+            ],
+            [
+              13.5,
+              18.6
+            ],
+            [
+              16,
+              18.0
+            ],
+            [
+              18.5,
+              17.0
+            ]
+          ],
+          "label": "Compaction curve"
+        }
+      ],
+      "marks": [
+        {
+          "x": 13.5,
+          "y": 18.6,
+          "label": "OMC = 13.5%, γdmax = 18.6"
+        }
+      ]
+    }
+  },
+  {
+    "id": "chge-223",
+    "question": "In a sand-cone field density test (ASTM D1556), $2{,}250\\text{ g}$ of moist soil at a water content of $18.0\\%$ is excavated from the test hole. Filling the hole requires $1{,}770\\text{ g}$ of dry Ottawa sand having a calibrated bulk density of $1.58\\text{ g/cm}^3$. If the laboratory maximum dry density is $1.82\\text{ g/cm}^3$, what is the relative compaction?",
+    "options": [
+      "$93.5\\%$",
+      "$110.4\\%$",
+      "$90.5\\%$",
+      "$106.9\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $M = 2{,}250\\text{ g}$, $w = 0.180$, $M_{\\text{sand}} = 1{,}770\\text{ g}$, $\\rho_{\\text{sand}} = 1.58\\text{ g/cm}^3$, $\\rho_{d,\\max} = 1.82\\text{ g/cm}^3$.\nFormula: $V = \\frac{M_{\\text{sand}}}{\\rho_{\\text{sand}}}$, $\\rho_d = \\frac{M}{V(1+w)}$, $RC = \\frac{\\rho_d}{\\rho_{d,\\max}} \\times 100\\%$.\nSubstitution: $V = \\frac{1770}{1.58} = 1{,}120.3\\text{ cm}^3$; $\\rho = \\frac{2250}{1120.3} = 2.0085\\text{ g/cm}^3$; $\\rho_d = \\frac{2.0085}{1.180} = 1.7021\\text{ g/cm}^3$; $RC = \\frac{1.7021}{1.82} \\times 100\\%$.\nAnswer: $RC = 93.5\\%$.\n$110.4\\%$ uses the moist field density without dividing by $(1+w)$; $90.5\\%$ multiplies $\\rho$ by $(1-w)$; $106.9\\%$ inverts the relative compaction ratio.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "ASTM D1556 (sand-cone field density test)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-224",
+    "question": "In a modified Proctor compaction test (ASTM D1557), a $4.54\\text{ kg}$ rammer falls $0.457\\text{ m}$ onto $5$ soil layers, applying $25$ blows per layer inside a $944\\text{ cm}^3$ mold ($g = 9.81\\text{ m/s}^2$). What is the compactive energy per unit volume?",
+    "options": [
+      "$1{,}617\\text{ kJ/m}^3$",
+      "$275\\text{ kJ/m}^3$",
+      "$1{,}799\\text{ kJ/m}^3$",
+      "$2{,}695\\text{ kJ/m}^3$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 4.54\\text{ kg}$, $h = 0.457\\text{ m}$, $N_{\\text{layers}} = 5$, $N_{\\text{blows}} = 25$, $V = 944 \\times 10^{-6}\\text{ m}^3$, $g = 9.81\\text{ m/s}^2$.\nFormula: $E = \\frac{N_{\\text{layers}} \\cdot N_{\\text{blows}} \\cdot m g h}{V}$.\nSubstitution: $E = \\frac{5(25)(4.54)(9.81)(0.457)}{944 \\times 10^{-6}} = 2{,}695{,}000\\text{ J/m}^3$.\nAnswer: $E = 2{,}695\\text{ kJ/m}^3$.\n$1{,}617\\text{ kJ/m}^3$ uses $3$ layers instead of $5$; $275\\text{ kJ/m}^3$ omits $g = 9.81\\text{ m/s}^2$; $1{,}799\\text{ kJ/m}^3$ uses the standard Proctor drop height of $0.305\\text{ m}$.",
+    "difficulty": "hard",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "ASTM D1557 (modified Proctor compactive effort)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-225",
+    "question": "In the profile shown, a $5.0\\text{ m}$ thick normally consolidated clay layer lies beneath $2.5\\text{ m}$ of sand, with the water table at the top of the clay. The sand weighs $17.2\\text{ kN/m}^3$ and the clay weighs $18.6\\text{ kN/m}^3$ saturated ($\\gamma_w = 9.81\\text{ kN/m}^3$). The clay has $e_0 = 1.05$ and $C_c = 0.38$. A wide fill adds $65\\text{ kPa}$ throughout the clay. Using mid-depth stresses, what is the primary consolidation settlement?",
+    "options": [
+      "$279.1\\text{ mm}$",
+      "$219.8\\text{ mm}$",
+      "$642.6\\text{ mm}$",
+      "$544.9\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $H_s = 2.5\\text{ m}$ ($\\gamma_s = 17.2\\text{ kN/m}^3$), $H_c = 5.0\\text{ m}$ ($\\gamma_{\\text{sat}} = 18.6\\text{ kN/m}^3$, $e_0 = 1.05$, $C_c = 0.38$), $\\Delta\\sigma = 65\\text{ kPa}$.\nFormula: $\\sigma'_0 = \\gamma_s H_s + (\\gamma_{\\text{sat}} - \\gamma_w)\\frac{H_c}{2}$, $S = \\frac{C_c H_c}{1+e_0}\\log_{10}\\left(\\frac{\\sigma'_0 + \\Delta\\sigma}{\\sigma'_0}\\right)$.\nSubstitution: $\\sigma'_0 = 17.2(2.5) + (18.6 - 9.81)(2.5) = 64.975\\text{ kPa}$; $S = \\frac{0.38(5.0)}{2.05}\\log_{10}\\left(\\frac{129.975}{64.975}\\right) = 0.2791\\text{ m}$.\nAnswer: $S = 279.1\\text{ mm}$.\n$219.8\\text{ mm}$ uses total vertical stress instead of effective stress for $\\sigma'_0$; $642.6\\text{ mm}$ uses natural logarithm $\\ln$ instead of $\\log_{10}$; $544.9\\text{ mm}$ divides by $e_0$ instead of $(1+e_0)$.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Terzaghi 1D consolidation of normally consolidated clay",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 2.5,
+          "name": "Sand",
+          "kind": "sand",
+          "props": [
+            "γ = 17.2 kN/m³"
+          ]
+        },
+        {
+          "thickness": 5.0,
+          "name": "NC Clay",
+          "kind": "clay",
+          "props": [
+            "γsat = 18.6 kN/m³",
+            "e0 = 1.05, Cc = 0.38"
+          ]
+        }
+      ],
+      "waterTable": 2.5,
+      "surcharge": "Wide fill: Δσ = 65 kPa"
+    }
+  },
+  {
+    "id": "chge-226",
+    "question": "A $3.5\\text{ m}$ thick overconsolidated clay layer has $e_0 = 0.78$, $C_s = 0.05$, $C_c = 0.30$, an initial effective overburden stress at mid-depth $\\sigma'_0 = 85\\text{ kPa}$, and a preconsolidation pressure $\\sigma'_c = 210\\text{ kPa}$. A footing adds $\\Delta\\sigma = 75\\text{ kPa}$ at mid-depth. Treating it as one layer, what is the primary consolidation settlement?",
+    "options": [
+      "$162.0\\text{ mm}$",
+      "$27.0\\text{ mm}$",
+      "$62.2\\text{ mm}$",
+      "$38.6\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $H = 3.5\\text{ m}$, $e_0 = 0.78$, $C_s = 0.05$, $C_c = 0.30$, $\\sigma'_0 = 85\\text{ kPa}$, $\\sigma'_c = 210\\text{ kPa}$, $\\Delta\\sigma = 75\\text{ kPa}$.\nFormula: Since $\\sigma'_0 + \\Delta\\sigma = 160\\text{ kPa} < \\sigma'_c = 210\\text{ kPa}$, $S = \\frac{C_s H}{1+e_0}\\log_{10}\\left(\\frac{\\sigma'_0 + \\Delta\\sigma}{\\sigma'_0}\\right)$.\nSubstitution: $S = \\frac{0.05(3.5)}{1.78}\\log_{10}\\left(\\frac{160}{85}\\right) = 0.09831(0.2747) = 0.0270\\text{ m}$.\nAnswer: $S = 27.0\\text{ mm}$.\n$162.0\\text{ mm}$ uses $C_c$ instead of $C_s$; $62.2\\text{ mm}$ uses $\\ln$ instead of $\\log_{10}$; $38.6\\text{ mm}$ uses $\\sigma'_c = 210\\text{ kPa}$ as the final stress.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Consolidation of overconsolidated clay below pc",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 3.5,
+          "name": "OC Clay",
+          "kind": "clay",
+          "props": [
+            "e0 = 0.78, Cs = 0.05, Cc = 0.30",
+            "σ'0 = 85 kPa, σ'c = 210 kPa"
+          ]
+        }
+      ],
+      "surcharge": "Δσ = 75 kPa"
+    }
+  },
+  {
+    "id": "chge-227",
+    "question": "An undisturbed normally consolidated clay has a liquid limit $LL = 55\\%$. Using Terzaghi and Peck's empirical correlation $C_c = 0.009(LL - 10)$, what is the decrease in void ratio $\\Delta e$ when the effective vertical stress increases from $60\\text{ kPa}$ to $180\\text{ kPa}$?",
+    "options": [
+      "$0.236$",
+      "$0.445$",
+      "$0.193$",
+      "$0.122$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $LL = 55$, $\\sigma'_0 = 60\\text{ kPa}$, $\\sigma'_1 = 180\\text{ kPa}$.\nFormula: $C_c = 0.009(LL - 10)$, $\\Delta e = C_c\\log_{10}\\left(\\frac{\\sigma'_1}{\\sigma'_0}\\right)$.\nSubstitution: $C_c = 0.009(55 - 10) = 0.405$; $\\Delta e = 0.405\\log_{10}\\left(\\frac{180}{60}\\right) = 0.405(0.4771)$.\nAnswer: $\\Delta e = 0.193$.\n$0.236$ omits the $-10$ in the $C_c$ correlation; $0.445$ uses natural logarithm $\\ln$ instead of $\\log_{10}$; $0.122$ uses $\\Delta\\sigma/\\sigma'_0 = 2$ inside the logarithm instead of $\\sigma'_1/\\sigma'_0 = 3$.",
+    "difficulty": "easy",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Terzaghi-Peck compression index correlation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-228",
+    "question": "A $6.0\\text{ m}$ thick saturated clay layer is sandwiched between two free-draining sand layers (double drainage) and has a coefficient of consolidation $c_v = 1.8 \\times 10^{-3}\\text{ cm}^2/\\text{s}$. Using $T_v = \\frac{\\pi}{4}U^2$ for $U \\le 60\\%$, how many days are required to reach $50\\%$ primary consolidation?",
+    "options": [
+      "$454.5\\text{ days}$",
+      "$144.7\\text{ days}$",
+      "$28.4\\text{ days}$",
+      "$113.6\\text{ days}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H = 6.0\\text{ m}$ (double drainage $\\implies H_{dr} = 3.0\\text{ m} = 300\\text{ cm}$), $c_v = 1.8 \\times 10^{-3}\\text{ cm}^2/\\text{s}$, $U = 0.50$.\nFormula: $T_v = \\frac{\\pi}{4}U^2$, $t = \\frac{T_v H_{dr}^2}{c_v}$.\nSubstitution: $T_v = \\frac{\\pi}{4}(0.50)^2 = 0.19635$; $t = \\frac{0.19635(300)^2}{1.8\\times 10^{-3}} = 9{,}817{,}477\\text{ s} = \\frac{9{,}817{,}477}{86{,}400}\\text{ days}$.\nAnswer: $t = 113.6\\text{ days}$.\n$454.5\\text{ days}$ uses the full $6.0\\text{ m}$ thickness as $H_{dr}$ (single drainage); $144.7\\text{ days}$ omits $\\pi/4$ from $T_v$; $28.4\\text{ days}$ uses $H_{dr} = H/4$.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Terzaghi 1D consolidation time rate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-229",
+    "question": "A $4.0\\text{ m}$ thick saturated clay layer rests on impermeable bedrock and is overlain by permeable sand (single drainage), with $c_v = 0.90\\text{ m}^2/\\text{year}$. Using $T_v = 1.781 - 0.933\\log_{10}(100 - U\\%)$ for $U > 60\\%$, how many years are required to reach $85\\%$ consolidation?",
+    "options": [
+      "$12.15\\text{ years}$",
+      "$3.04\\text{ years}$",
+      "$10.09\\text{ years}$",
+      "$51.11\\text{ years}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $H = 4.0\\text{ m}$ (single drainage $\\implies H_{dr} = 4.0\\text{ m}$), $c_v = 0.90\\text{ m}^2/\\text{year}$, $U = 85\\%$.\nFormula: $T_v = 1.781 - 0.933\\log_{10}(100 - 85)$, $t = \\frac{T_v H_{dr}^2}{c_v}$.\nSubstitution: $T_v = 1.781 - 0.933\\log_{10}(15) = 0.6837$; $t = \\frac{0.6837(4.0)^2}{0.90}$.\nAnswer: $t = 12.15\\text{ years}$.\n$3.04\\text{ years}$ uses $H_{dr} = H/2$ (double drainage); $10.09\\text{ years}$ applies the $U \\le 60\\%$ formula $\\frac{\\pi}{4}U^2$; $51.11\\text{ years}$ adds the $\\log_{10}$ term instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Terzaghi 1D consolidation (high degree of consolidation)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-230",
+    "question": "On a standard Proctor compaction curve, why does dry unit weight decrease as water content increases beyond the optimum moisture content?",
+    "options": [
+      "Excess water fills pore space and pushes soil particles apart, reducing dry mass per unit volume",
+      "Water dissolves the clay minerals and lowers the specific gravity of the soil solids",
+      "The zero-air-voids curve drops below zero once saturation exceeds $50\\%$",
+      "Rammer impact energy evaporates the added water before it can lubricate the grains"
+    ],
+    "answer": 0,
+    "explanation": "Beyond optimum moisture content, most air has been expelled and additional water occupies void volume that cannot be compressed during dynamic compaction, forcing solids farther apart and lowering $\\gamma_d$ along a path roughly parallel to the zero-air-voids curve.\nSpecific gravity of solids does not change; the ZAV curve remains positive; rammer energy does not evaporate pore water.",
+    "difficulty": "easy",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Compaction mechanics and Proctor curve",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-231",
+    "question": "When compacting a clay liner at the same dry unit weight, how does compacting on the wet side of optimum compare with compacting on the dry side of optimum?",
+    "options": [
+      "Wet-of-optimum compaction produces a more flocculated structure with much higher permeability",
+      "Wet-of-optimum compaction produces a more dispersed particle orientation with lower permeability",
+      "Dry-of-optimum compaction produces lower permeability and greater post-compaction shrinkage",
+      "Both sides of optimum yield identical hydraulic conductivity and fabric at the same dry density"
+    ],
+    "answer": 1,
+    "explanation": "Compacting clay wet of optimum increases double-layer repulsion and shear deformation under the rammer, aligning platelets into a dispersed structure with smaller, more tortuous pores and significantly lower permeability (desirable for landfill liners) than dry-of-optimum flocculated clay.\nDry of optimum has higher permeability and lower shrinkage.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Compacted clay fabric and permeability",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "chge-232",
+    "question": "How do the compaction results from the Modified Proctor test (ASTM D1557) compare with those from the Standard Proctor test (ASTM D698) on the same soil?",
+    "options": [
+      "Modified Proctor yields a higher maximum dry unit weight and a lower optimum water content",
+      "Modified Proctor yields a lower maximum dry unit weight and a higher optimum water content",
+      "Modified Proctor yields the same maximum dry unit weight at a higher optimum water content",
+      "Modified Proctor shifts the zero-air-voids curve upward and to the right"
+    ],
+    "answer": 0,
+    "explanation": "Modified Proctor applies roughly $4.5$ times the compactive energy of Standard Proctor, packing grains closer together to achieve a higher $\\gamma_{d,\\max}$ with less water needed for lubrication (lower OMC).\nThe zero-air-voids curve depends only on $G_s$ and $w$, not on compactive effort.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Standard vs Modified Proctor compaction",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-233",
+    "question": "In a one-dimensional consolidation test on a $25\\text{ mm}$ thick clay specimen drained at both top and bottom, $50\\%$ primary consolidation ($T_{50} = 0.197$) is reached in $14.0\\text{ minutes}$. What is the coefficient of consolidation $c_v$?",
+    "options": [
+      "$0.1466\\text{ mm}^2\\text{/s}$",
+      "$0.0366\\text{ mm}^2\\text{/s}$",
+      "$2.1987\\text{ mm}^2\\text{/s}$",
+      "$0.1577\\text{ mm}^2\\text{/s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $H = 25\\text{ mm}$ (double drainage $\\implies H_{dr} = 12.5\\text{ mm}$), $T_{50} = 0.197$, $t_{50} = 14.0\\text{ min} = 840\\text{ s}$.\nFormula: $c_v = \\frac{T_{50} H_{dr}^2}{t_{50}}$.\nSubstitution: $c_v = \\frac{0.197(12.5)^2}{840}$.\nAnswer: $c_v = 0.0366\\text{ mm}^2\\text{/s}$.\n$0.1466\\text{ mm}^2\\text{/s}$ uses the full specimen thickness $25\\text{ mm}$ as $H_{dr}$ (single drainage); $2.1987\\text{ mm}^2\\text{/s}$ forgets to convert minutes to seconds; $0.1577\\text{ mm}^2\\text{/s}$ uses $T_{90} = 0.848$ instead of $T_{50} = 0.197$.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "ASTM D2435 (oedometer coefficient of consolidation)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-234",
+    "question": "A clay layer with an ultimate primary consolidation settlement of $180\\text{ mm}$ has settled $108\\text{ mm}$ at $2.0\\text{ years}$ after loading. Assuming constant $c_v$ and drainage path, and using $T_v = \\frac{\\pi}{4}U^2$ for $U \\le 60\\%$, how many total years from the start of loading are required to reach $90\\%$ consolidation ($T_{90} = 0.848$)?",
+    "options": [
+      "$3.00\\text{ years}$",
+      "$4.50\\text{ years}$",
+      "$6.00\\text{ years}$",
+      "$0.67\\text{ years}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $S_{\\text{ult}} = 180\\text{ mm}$, $S_1 = 108\\text{ mm}$ at $t_1 = 2.0\\text{ years}$, $T_{90} = 0.848$.\nFormula: $U_1 = \\frac{S_1}{S_{\\text{ult}}}$, $T_{v1} = \\frac{\\pi}{4}U_1^2$, $t_{90} = t_1\\frac{T_{90}}{T_{v1}}$.\nSubstitution: $U_1 = \\frac{108}{180} = 0.60$; $T_{v1} = \\frac{\\pi}{4}(0.60)^2 = 0.2827$; $t_{90} = 2.0\\left(\\frac{0.848}{0.2827}\\right)$.\nAnswer: $t_{90} = 6.00\\text{ years}$.\n$3.00\\text{ years}$ scales time linearly with $U$; $4.50\\text{ years}$ scales time with $U^2$ using the $U \\le 60\\%$ formula at $U = 90\\%$; $0.67\\text{ years}$ inverts the time-factor ratio.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Consolidation time scaling",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-235",
+    "question": "In an oedometer test, increasing the effective vertical stress on a clay specimen from $100\\text{ kPa}$ to $200\\text{ kPa}$ reduces its void ratio from $0.920$ to $0.845$. What is the coefficient of volume compressibility $m_v$?",
+    "options": [
+      "$3.91 \\times 10^{-4}\\text{ kPa}^{-1}$",
+      "$7.50 \\times 10^{-4}\\text{ kPa}^{-1}$",
+      "$8.15 \\times 10^{-4}\\text{ kPa}^{-1}$",
+      "$1.95 \\times 10^{-4}\\text{ kPa}^{-1}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\sigma'_1 = 100\\text{ kPa}$, $\\sigma'_2 = 200\\text{ kPa}$, $e_0 = 0.920$, $e_2 = 0.845$.\nFormula: $a_v = \\frac{e_0 - e_2}{\\sigma'_2 - \\sigma'_1}$, $m_v = \\frac{a_v}{1 + e_0}$.\nSubstitution: $a_v = \\frac{0.920 - 0.845}{200 - 100} = 7.50 \\times 10^{-4}\\text{ kPa}^{-1}$; $m_v = \\frac{7.50 \\times 10^{-4}}{1 + 0.920}$.\nAnswer: $m_v = 3.91 \\times 10^{-4}\\text{ kPa}^{-1}$.\n$7.50 \\times 10^{-4}\\text{ kPa}^{-1}$ is the coefficient of compressibility $a_v$, omitting $(1 + e_0)$; $8.15 \\times 10^{-4}\\text{ kPa}^{-1}$ divides by $e_0$ instead of $(1 + e_0)$; $1.95 \\times 10^{-4}\\text{ kPa}^{-1}$ divides by $\\sigma'_2 = 200\\text{ kPa}$ instead of $\\Delta\\sigma' = 100\\text{ kPa}$.",
+    "difficulty": "easy",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Coefficient of volume compressibility mv",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-236",
+    "question": "A $4.0\\text{ m}$ thick organic clay layer has a void ratio at the end of primary consolidation $e_p = 1.35$ and a secondary compression index $C_\\alpha = 0.024$. If primary consolidation finishes at $t_p = 1.5\\text{ years}$, what is the secondary compression settlement between $1.5\\text{ years}$ and $15\\text{ years}$?",
+    "options": [
+      "$71.1\\text{ mm}$",
+      "$94.1\\text{ mm}$",
+      "$48.0\\text{ mm}$",
+      "$40.9\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H = 4.0\\text{ m}$, $e_p = 1.35$, $C_\\alpha = 0.024$, $t_p = 1.5\\text{ years}$, $t = 15\\text{ years}$.\nFormula: $S_s = \\frac{C_\\alpha H}{1 + e_p}\\log_{10}\\left(\\frac{t}{t_p}\\right)$.\nSubstitution: $S_s = \\frac{0.024(4.0)}{1 + 1.35}\\log_{10}\\left(\\frac{15}{1.5}\\right) = 0.04085(1.0)\\text{ m}$.\nAnswer: $S_s = 40.9\\text{ mm}$.\n$71.1\\text{ mm}$ divides by $e_p$ instead of $(1 + e_p)$; $94.1\\text{ mm}$ uses natural logarithm $\\ln$ instead of $\\log_{10}$; $48.0\\text{ mm}$ uses $\\log_{10}(15)$ instead of $\\log_{10}(15/1.5)$.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Secondary compression settlement",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-237",
+    "question": "A rigid square footing $3.0\\text{ m} \\times 3.0\\text{ m}$ applies a net uniform pressure $q = 140\\text{ kPa}$ on a deep saturated clay having an undrained elastic modulus $E_s = 12{,}000\\text{ kPa}$, Poisson's ratio $\\mu = 0.50$, and influence factor $I_s = 0.82$. Using $S_e = q B \\frac{1 - \\mu^2}{E_s} I_s$, what is the immediate elastic settlement?",
+    "options": [
+      "$21.52\\text{ mm}$",
+      "$14.35\\text{ mm}$",
+      "$28.70\\text{ mm}$",
+      "$26.25\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $q = 140\\text{ kPa}$, $B = 3.0\\text{ m}$, $E_s = 12{,}000\\text{ kPa}$, $\\mu = 0.50$, $I_s = 0.82$.\nFormula: $S_e = q B \\frac{1 - \\mu^2}{E_s} I_s$.\nSubstitution: $S_e = 140(3.0)\\frac{1 - 0.50^2}{12{,}000}(0.82) = 0.02152\\text{ m}$.\nAnswer: $S_e = 21.52\\text{ mm}$.\n$14.35\\text{ mm}$ uses $(1 - \\mu)$ instead of $(1 - \\mu^2)$; $28.70\\text{ mm}$ omits the $(1 - \\mu^2)$ factor; $26.25\\text{ mm}$ omits the influence factor $I_s$.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Immediate elastic settlement",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-238",
+    "question": "A normally consolidated clay layer with initial mid-depth effective stress $\\sigma'_0 = 50\\text{ kPa}$ will carry a permanent embankment stress increment $\\Delta\\sigma_p = 50\\text{ kPa}$. To accelerate settlement, a temporary surcharge of $\\Delta\\sigma_s = 30\\text{ kPa}$ is added (total increment $80\\text{ kPa}$). What average degree of consolidation $U$ under the total load corresponds to reaching $100\\%$ of the permanent settlement?",
+    "options": [
+      "$62.5\\%$",
+      "$72.5\\%$",
+      "$49.2\\%$",
+      "$27.5\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\sigma'_0 = 50\\text{ kPa}$, $\\Delta\\sigma_p = 50\\text{ kPa}$, $\\Delta\\sigma_{\\text{tot}} = 80\\text{ kPa}$.\nFormula: $U = \\frac{S_{\\text{perm}}}{S_{\\text{tot}}} = \\frac{\\log_{10}[(\\sigma'_0 + \\Delta\\sigma_p)/\\sigma'_0]}{\\log_{10}[(\\sigma'_0 + \\Delta\\sigma_{\\text{tot}})/\\sigma'_0]}$.\nSubstitution: $U = \\frac{\\log_{10}(100/50)}{\\log_{10}(130/50)} = \\frac{0.30103}{0.41497}$.\nAnswer: $U = 72.5\\%$.\n$62.5\\%$ uses the linear stress ratio $50/80$; $49.2\\%$ uses $\\sigma'_0 + \\Delta\\sigma_s = 80\\text{ kPa}$ in the numerator; $27.5\\%$ is $(1 - U)$.",
+    "difficulty": "hard",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Preloading and surcharge design",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-239",
+    "question": "The $6.0\\text{ m}$ thick normally consolidated clay stratum shown has the water table at the ground surface, $\\gamma_{\\text{sat}} = 18.8\\text{ kN/m}^3$, $e_0 = 0.95$, and $C_c = 0.36$ ($\\gamma_w = 9.81\\text{ kN/m}^3$). Dividing it into two $3.0\\text{ m}$ sublayers, a footing adds $\\Delta\\sigma_1 = 80\\text{ kPa}$ at mid-depth of the upper sublayer ($1.5\\text{ m}$) and $\\Delta\\sigma_2 = 40\\text{ kPa}$ at mid-depth of the lower sublayer ($4.5\\text{ m}$). What is the total primary consolidation settlement?",
+    "options": [
+      "$563.2\\text{ mm}$",
+      "$416.6\\text{ mm}$",
+      "$631.1\\text{ mm}$",
+      "$465.7\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: two $3.0\\text{ m}$ sublayers, $\\gamma' = 18.8 - 9.81 = 8.99\\text{ kN/m}^3$, $e_0 = 0.95$, $C_c = 0.36$, $\\Delta\\sigma_1 = 80\\text{ kPa}$ at $1.5\\text{ m}$, $\\Delta\\sigma_2 = 40\\text{ kPa}$ at $4.5\\text{ m}$.\nFormula: $S = \\sum \\frac{C_c H_i}{1+e_0}\\log_{10}\\left(\\frac{\\sigma'_{0i} + \\Delta\\sigma_i}{\\sigma'_{0i}}\\right)$.\nSubstitution: $\\sigma'_{01} = 8.99(1.5) = 13.485\\text{ kPa}$, $S_1 = \\frac{0.36(3.0)}{1.95}\\log_{10}\\left(\\frac{93.485}{13.485}\\right) = 0.4657\\text{ m}$; $\\sigma'_{02} = 8.99(4.5) = 40.455\\text{ kPa}$, $S_2 = \\frac{0.36(3.0)}{1.95}\\log_{10}\\left(\\frac{80.455}{40.455}\\right) = 0.1654\\text{ m}$; $S = 0.4657 + 0.1654$.\nAnswer: $S = 631.1\\text{ mm}$.\n$563.2\\text{ mm}$ lumps the clay into one $6.0\\text{ m}$ layer with average $\\Delta\\sigma = 60\\text{ kPa}$ at $3.0\\text{ m}$; $416.6\\text{ mm}$ uses total stress instead of effective stress for $\\sigma'_{0i}$; $465.7\\text{ mm}$ includes only the upper sublayer.",
+    "difficulty": "hard",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Sublayer consolidation settlement",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 3.0,
+          "name": "Clay Sublayer 1",
+          "kind": "clay",
+          "props": [
+            "γsat = 18.8 kN/m³",
+            "Δσ1 = 80 kPa at 1.5 m"
+          ]
+        },
+        {
+          "thickness": 3.0,
+          "name": "Clay Sublayer 2",
+          "kind": "clay",
+          "props": [
+            "e0 = 0.95, Cc = 0.36",
+            "Δσ2 = 40 kPa at 4.5 m"
+          ]
+        }
+      ],
+      "waterTable": 0
+    }
+  },
+  {
+    "id": "chge-240",
+    "question": "A project specification requires a compacted fill dry unit weight of at least $17.6\\text{ kN/m}^3$ for a soil with $G_s = 2.70$ ($\\gamma_w = 9.81\\text{ kN/m}^3$). What is the maximum possible water content $w$ at which $\\gamma_d = 17.6\\text{ kN/m}^3$ can theoretically be achieved (at zero air voids)?",
+    "options": [
+      "$18.7\\%$",
+      "$50.5\\%$",
+      "$55.7\\%$",
+      "$29.7\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\gamma_d = 17.6\\text{ kN/m}^3$, $G_s = 2.70$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $\\gamma_{\\text{zav}} = \\frac{G_s\\gamma_w}{1 + w G_s} \\implies w_{\\max} = \\frac{1}{G_s}\\left(\\frac{G_s\\gamma_w}{\\gamma_d} - 1\\right)$.\nSubstitution: $w_{\\max} = \\frac{1}{2.70}\\left(\\frac{2.70(9.81)}{17.6} - 1\\right) = \\frac{0.5049}{2.70}$.\nAnswer: $w_{\\max} = 18.7\\%$.\n$50.5\\%$ is the void ratio $e$, forgetting to divide by $G_s$; $55.7\\%$ omits the $-1$ inside the parentheses; $29.7\\%$ divides by $(G_s - 1)$ instead of $G_s$.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Zero-air-voids moisture limit",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-241",
+    "question": "How is the overconsolidation ratio (OCR) defined, and what does $\\text{OCR} > 1$ indicate about a clay's stress history?",
+    "options": [
+      "$\\text{OCR} = \\sigma'_c / \\sigma'_0$; it means the clay once carried a higher effective stress than its present overburden",
+      "$\\text{OCR} = \\sigma'_0 / \\sigma'_c$; it means the clay is still consolidating under its own self-weight",
+      "$\\text{OCR} = C_c / C_s$; it means the clay has zero elastic rebound upon unloading",
+      "$\\text{OCR} = e_0 / e_{\\min}$; it means the clay has reached its shrinkage limit in situ"
+    ],
+    "answer": 0,
+    "explanation": "By definition, $\\text{OCR} = \\sigma'_c / \\sigma'_0$, where $\\sigma'_c$ is the maximum past effective stress (preconsolidation pressure) and $\\sigma'_0$ is the current effective overburden stress. When $\\text{OCR} > 1$, prior overburden (such as eroded soil or melted ice) has been removed.\nThe second option inverts the ratio; the third and fourth confuse OCR with compression-index or void-ratio ratios.",
+    "difficulty": "easy",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Overconsolidation ratio (OCR)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-242",
+    "question": "Immediately after a wide surface fill applies a vertical stress increment $\\Delta\\sigma$ to a saturated clay layer ($t = 0^+$), how is $\\Delta\\sigma$ carried inside the clay?",
+    "options": [
+      "Entirely by the soil skeleton as effective stress ($\\Delta\\sigma' = \\Delta\\sigma$), with zero excess pore pressure",
+      "Entirely by the pore water as excess pore pressure ($\\Delta u = \\Delta\\sigma$), with $\\Delta\\sigma' = 0$",
+      "Split equally between effective stress and pore water pressure regardless of soil stiffness",
+      "Carried by air bubbles in the pores until the clay reaches $100\\%$ degree of consolidation"
+    ],
+    "answer": 1,
+    "explanation": "Because pore water is nearly incompressible compared to the clay skeleton and cannot drain instantaneously in low-permeability clay, the initial stress increment at $t = 0^+$ goes entirely into excess pore water pressure ($\\Delta u = \\Delta\\sigma$, $\\Delta\\sigma' = 0$); as drainage proceeds, $\\Delta u$ dissipates and transfers to $\\Delta\\sigma'$.\nEffective stress cannot increase before water drains in a saturated clay.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Terzaghi 1D consolidation spring analogy",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-243",
+    "question": "How do prefabricated vertical drains (PVDs) or vertical sand drains accelerate the consolidation of a thick, soft clay deposit?",
+    "options": [
+      "They shorten the drainage path to half the drain spacing via radial flow instead of vertical layer thickness",
+      "They increase the compressibility index $C_c$ so the clay settles to a smaller total magnitude",
+      "They replace the clay skeleton with rigid concrete columns that carry all embankment loads",
+      "They raise the preconsolidation pressure $\\sigma'_c$ chemically before any fill is placed"
+    ],
+    "answer": 0,
+    "explanation": "Since consolidation time scales with $H_{dr}^2$, closely spaced vertical drains redirect pore water radially over a short horizontal distance ($r_e \\approx 1\\text{ to }2\\text{ m}$) rather than vertically through the full clay thickness, dramatically speeding up consolidation.\nPVDs do not change $C_c$, act as rigid piles, or chemically alter $\\sigma'_c$.",
+    "difficulty": "medium",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Radial consolidation with vertical drains",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-244",
+    "question": "Why is a sheepsfoot (padfoot) roller preferred over a smooth-drum vibratory roller for compacting cohesive plastic clays in earthwork lifts?",
+    "options": [
+      "High contact pressure and kneading action from the protruding feet break down clay clods and bond lifts from the bottom up",
+      "Smooth-drum vibratory rollers cannot operate on slopes flatter than $10\\%$",
+      "Sheepsfoot rollers induce liquefaction in clay so grains settle into a dense state",
+      "Smooth-drum rollers over-compact cohesive clays above the zero-air-voids curve"
+    ],
+    "answer": 0,
+    "explanation": "Protruding feet penetrate the lift, apply high localized contact stress, and knead cohesive clods together from the bottom upward while leaving a roughened surface that bonds with the next lift. Smooth-drum vibratory rollers work best on cohesionless sands and gravels.\nNo roller can compact soil above the zero-air-voids curve, and clays do not liquefy into a dense state under vibration.",
+    "difficulty": "hard",
+    "topic": "Compaction, consolidation and settlement",
+    "reference": "Field compaction equipment for cohesive soils",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-245",
+    "question": "The $1.8\\text{ m}$ wide strip footing shown is founded at a depth $D_f = 1.8\\text{ m}$ in dry cohesionless sand ($\\gamma = 17.5\\text{ kN/m}^3$, $c = 0$, $\\phi = 32^\\circ$) with a deep water table. Using Terzaghi's general shear bearing capacity equation ($N_c = 44.0$, $N_q = 28.5$, $N_\\gamma = 26.9$) and a factor of safety $FS = 3.0$, what is the gross allowable bearing capacity $q_{\\text{all}}$?",
+    "options": [
+      "$430.0\\text{ kPa}$",
+      "$440.5\\text{ kPa}$",
+      "$412.2\\text{ kPa}$",
+      "$581.7\\text{ kPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: strip footing $B = 1.8\\text{ m}$, $D_f = 1.8\\text{ m}$, $\\gamma = 17.5\\text{ kN/m}^3$, $c = 0$, $N_q = 28.5$, $N_\\gamma = 26.9$, $FS = 3.0$.\nFormula: $q = \\gamma D_f$, $q_u = q N_q + 0.5\\gamma B N_\\gamma$, $q_{\\text{all}} = \\frac{q_u}{FS}$.\nSubstitution: $q = 17.5(1.8) = 31.5\\text{ kPa}$; $q_u = 31.5(28.5) + 0.5(17.5)(1.8)(26.9) = 897.75 + 423.68 = 1{,}321.4\\text{ kPa}$; $q_{\\text{all}} = \\frac{1321.4}{3.0}$.\nAnswer: $q_{\\text{all}} = 440.5\\text{ kPa}$.\n$430.0\\text{ kPa}$ is the net allowable bearing capacity $(q_u - q)/FS$; $412.2\\text{ kPa}$ uses the square-footing factor $0.4$ instead of $0.5$; $581.7\\text{ kPa}$ omits the $0.5$ factor in the third term.",
+    "difficulty": "easy",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Terzaghi bearing capacity of strip footing",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 6.0,
+          "name": "Dry Sand",
+          "kind": "sand",
+          "props": [
+            "γ = 17.5 kN/m³, φ = 32°"
+          ]
+        }
+      ],
+      "footing": {
+        "width": 1.8,
+        "depth": 1.8,
+        "label": "B = 1.8 m, Df = 1.8 m"
+      }
+    }
+  },
+  {
+    "id": "chge-246",
+    "question": "The $2.4\\text{ m} \\times 2.4\\text{ m}$ square footing shown is founded at $D_f = 1.5\\text{ m}$ in silty sand ($c = 15\\text{ kPa}$, $\\gamma = 18.0\\text{ kN/m}^3$ above the water table, $\\gamma_{\\text{sat}} = 20.2\\text{ kN/m}^3$ below it, $\\gamma_w = 9.81\\text{ kN/m}^3$). The water table sits right at the footing base ($1.5\\text{ m}$ depth). Using Terzaghi's square footing equation $q_u = 1.3 c N_c + q N_q + 0.4 \\gamma' B N_\\gamma$ with $N_c = 25.1$, $N_q = 12.7$, $N_\\gamma = 9.7$, and $FS = 3.0$, what is the net allowable bearing capacity $q_{\\text{all,net}} = (q_u - q)/FS$?",
+    "options": [
+      "$309.7\\text{ kPa}$",
+      "$331.2\\text{ kPa}$",
+      "$300.7\\text{ kPa}$",
+      "$271.1\\text{ kPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: square footing $B = 2.4\\text{ m}$, $D_f = 1.5\\text{ m}$, $c = 15\\text{ kPa}$, $\\gamma = 18.0\\text{ kN/m}^3$, $\\gamma_{\\text{sat}} = 20.2\\text{ kN/m}^3$, WT at $1.5\\text{ m}$, $N_c = 25.1$, $N_q = 12.7$, $N_\\gamma = 9.7$, $FS = 3.0$.\nFormula: $q = \\gamma D_f$, $\\gamma' = \\gamma_{\\text{sat}} - \\gamma_w$, $q_u = 1.3 c N_c + q N_q + 0.4\\gamma' B N_\\gamma$, $q_{\\text{all,net}} = \\frac{q_u - q}{FS}$.\nSubstitution: $q = 18.0(1.5) = 27.0\\text{ kPa}$; $\\gamma' = 20.2 - 9.81 = 10.39\\text{ kN/m}^3$; $q_u = 1.3(15)(25.1) + 27.0(12.7) + 0.4(10.39)(2.4)(9.7) = 489.45 + 342.90 + 96.75 = 929.10\\text{ kPa}$; $q_{\\text{all,net}} = \\frac{929.10 - 27.0}{3.0}$.\nAnswer: $q_{\\text{all,net}} = 300.7\\text{ kPa}$.\n$309.7\\text{ kPa}$ is the gross allowable bearing capacity $q_u/FS$; $331.2\\text{ kPa}$ uses $\\gamma_{\\text{sat}}$ instead of $\\gamma'$ in the third term; $271.1\\text{ kPa}$ uses the strip-footing factors instead of the square-footing factors.",
+    "difficulty": "medium",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Terzaghi bearing capacity with water table at base",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 6.0,
+          "name": "Silty Sand",
+          "kind": "sand",
+          "props": [
+            "γ = 18.0, γsat = 20.2 kN/m³",
+            "c = 15 kPa"
+          ]
+        }
+      ],
+      "waterTable": 1.5,
+      "footing": {
+        "width": 2.4,
+        "depth": 1.5,
+        "label": "2.4 m × 2.4 m, Df = 1.5 m"
+      }
+    }
+  },
+  {
+    "id": "chge-247",
+    "question": "A circular footing of diameter $B = 3.0\\text{ m}$ is founded at $D_f = 1.8\\text{ m}$ in cohesionless sand ($c = 0$, $\\gamma = 17.0\\text{ kN/m}^3$ above the water table, $\\gamma_{\\text{sat}} = 19.8\\text{ kN/m}^3$ below it, $\\gamma_w = 9.81\\text{ kN/m}^3$). The water table is $0.6\\text{ m}$ below the ground surface ($1.2\\text{ m}$ above the footing base). Using Terzaghi's circular footing equation $q_u = q' N_q + 0.3\\gamma' B N_\\gamma$ with $N_q = 33.3$ and $N_\\gamma = 34.4$, what is the gross ultimate bearing capacity $q_u$?",
+    "options": [
+      "$1{,}048.2\\text{ kPa}$",
+      "$1{,}328.3\\text{ kPa}$",
+      "$1{,}351.9\\text{ kPa}$",
+      "$1{,}254.3\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: circular footing $B = 3.0\\text{ m}$, $D_f = 1.8\\text{ m}$, WT at $0.6\\text{ m}$ depth, $\\gamma = 17.0\\text{ kN/m}^3$, $\\gamma_{\\text{sat}} = 19.8\\text{ kN/m}^3$, $N_q = 33.3$, $N_\\gamma = 34.4$.\nFormula: $q' = \\gamma(0.6) + (\\gamma_{\\text{sat}} - \\gamma_w)(1.2)$, $\\gamma' = \\gamma_{\\text{sat}} - \\gamma_w$, $q_u = q' N_q + 0.3\\gamma' B N_\\gamma$.\nSubstitution: $\\gamma' = 19.8 - 9.81 = 9.99\\text{ kN/m}^3$; $q' = 17.0(0.6) + 9.99(1.2) = 22.19\\text{ kPa}$; $q_u = 22.19(33.3) + 0.3(9.99)(3.0)(34.4) = 738.86 + 309.29$.\nAnswer: $q_u = 1{,}048.2\\text{ kPa}$.\n$1{,}328.3\\text{ kPa}$ ignores the water table above the base when computing $q'$; $1{,}351.9\\text{ kPa}$ uses $\\gamma_{\\text{sat}}$ instead of $\\gamma'$ in the third term; $1{,}254.3\\text{ kPa}$ uses the strip factor $0.5$ instead of $0.3$.",
+    "difficulty": "hard",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Terzaghi circular footing with high water table",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 6.0,
+          "name": "Sand",
+          "kind": "sand",
+          "props": [
+            "γ = 17.0, γsat = 19.8 kN/m³",
+            "Nq = 33.3, Nγ = 34.4"
+          ]
+        }
+      ],
+      "waterTable": 0.6,
+      "footing": {
+        "width": 3.0,
+        "depth": 1.8,
+        "label": "Circular B = 3.0 m, Df = 1.8 m"
+      }
+    }
+  },
+  {
+    "id": "chge-248",
+    "question": "A rectangular footing $B = 2.0\\text{ m}$ wide by $L = 3.0\\text{ m}$ long is founded at $D_f = 1.0\\text{ m}$ in dry sand ($\\gamma = 18.0\\text{ kN/m}^3$, $c = 0$) and carries a vertical column load with one-way eccentricity $e_B = 0.25\\text{ m}$ along the $2.0\\text{ m}$ width (effective width $B' = B - 2e_B$). Using Meyerhof's bearing capacity equation $q_u = q N_q F_{qs} F_{qd} + \\frac{1}{2}\\gamma B' N_\\gamma F_{\\gamma s} F_{\\gamma d}$ with $N_q = 23.2$, $N_\\gamma = 30.2$, $F_{qs} = 1.39$, $F_{\\gamma s} = 0.80$, $F_{qd} = 1.17$, $F_{\\gamma d} = 1.00$, and $FS = 3.0$, what is the allowable vertical column load $Q_{\\text{all}} = q_u B' L / FS$?",
+    "options": [
+      "$2{,}228.0\\text{ kN}$",
+      "$1{,}854.4\\text{ kN}$",
+      "$2{,}010.6\\text{ kN}$",
+      "$1{,}508.0\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $B = 2.0\\text{ m}$, $L = 3.0\\text{ m}$, $e_B = 0.25\\text{ m}$, $D_f = 1.0\\text{ m}$, $\\gamma = 18.0\\text{ kN/m}^3$, $N_q = 23.2$, $N_\\gamma = 30.2$, $F_{qs} = 1.39$, $F_{\\gamma s} = 0.80$, $F_{qd} = 1.17$, $F_{\\gamma d} = 1.00$, $FS = 3.0$.\nFormula: $B' = B - 2e_B$, $q = \\gamma D_f$, $q_u = q N_q F_{qs} F_{qd} + 0.5\\gamma B' N_\\gamma F_{\\gamma s} F_{\\gamma d}$, $Q_{\\text{all}} = \\frac{q_u B' L}{FS}$.\nSubstitution: $B' = 2.0 - 2(0.25) = 1.50\\text{ m}$; $q = 18.0\\text{ kPa}$; $q_u = 18.0(23.2)(1.39)(1.17) + 0.5(18.0)(1.50)(30.2)(0.80)(1.00) = 679.13 + 326.16 = 1{,}005.3\\text{ kPa}$; $Q_{\\text{all}} = \\frac{1005.3(1.50)(3.0)}{3.0}$.\nAnswer: $Q_{\\text{all}} = 1{,}508.0\\text{ kN}$.\n$2{,}228.0\\text{ kN}$ ignores eccentricity and uses the full $2.0\\text{ m}$ width; $1{,}854.4\\text{ kN}$ uses $(B - e_B)$ instead of $(B - 2e_B)$; $2{,}010.6\\text{ kN}$ uses $B'$ in $q_u$ but multiplies by the full area $B \\times L$.",
+    "difficulty": "hard",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Meyerhof effective area method for eccentric footings",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-249",
+    "question": "A $2.5\\text{ m} \\times 2.5\\text{ m}$ square footing is founded at $D_f = 1.5\\text{ m}$ in saturated clay ($\\gamma_{\\text{sat}} = 19.0\\text{ kN/m}^3$, undrained shear strength $s_u = 60\\text{ kPa}$, $\\phi_u = 0$). Using Terzaghi's undrained square footing equation ($N_c = 5.7$, $N_q = 1.0$, $N_\\gamma = 0$), what is the net ultimate bearing capacity $q_{u,\\text{net}} = q_u - \\gamma_{\\text{sat}} D_f$?",
+    "options": [
+      "$444.6\\text{ kPa}$",
+      "$473.1\\text{ kPa}$",
+      "$342.0\\text{ kPa}$",
+      "$416.1\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: square footing, $D_f = 1.5\\text{ m}$, $\\gamma_{\\text{sat}} = 19.0\\text{ kN/m}^3$, $s_u = 60\\text{ kPa}$, $N_c = 5.7$, $N_q = 1.0$, $N_\\gamma = 0$.\nFormula: $q_u = 1.3 s_u N_c + \\gamma_{\\text{sat}} D_f N_q$, so $q_{u,\\text{net}} = q_u - \\gamma_{\\text{sat}} D_f = 1.3 s_u N_c$.\nSubstitution: $q_{u,\\text{net}} = 1.3(60)(5.7)$.\nAnswer: $q_{u,\\text{net}} = 444.6\\text{ kPa}$.\n$473.1\\text{ kPa}$ is the gross ultimate bearing capacity $q_u$; $342.0\\text{ kPa}$ omits the $1.3$ square shape factor; $416.1\\text{ kPa}$ subtracts $\\gamma_{\\text{sat}} D_f$ from $1.3 s_u N_c$.",
+    "difficulty": "medium",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Terzaghi undrained bearing capacity in clay",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 6.0,
+          "name": "Saturated Clay",
+          "kind": "clay",
+          "props": [
+            "γsat = 19.0 kN/m³, su = 60 kPa"
+          ]
+        }
+      ],
+      "waterTable": 0,
+      "footing": {
+        "width": 2.5,
+        "depth": 1.5,
+        "label": "2.5 m × 2.5 m, Df = 1.5 m"
+      }
+    }
+  },
+  {
+    "id": "chge-250",
+    "question": "The $400\\text{ mm} \\times 400\\text{ mm}$ square precast concrete pile shown is driven $14.0\\text{ m}$ into homogeneous saturated stiff clay ($s_u = 75\\text{ kPa}$, adhesion factor $\\alpha = 0.55$, tip bearing factor $N_c^* = 9$). Using the total-stress $\\alpha$-method ($q_p = 9 s_u$, $f_s = \\alpha s_u$) with $FS = 2.5$ and neglecting pile self-weight, what is the allowable axial capacity $Q_{\\text{all}}$?",
+    "options": [
+      "$369.6\\text{ kN}$",
+      "$412.8\\text{ kN}$",
+      "$715.2\\text{ kN}$",
+      "$1{,}032.0\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $B = 0.40\\text{ m}$, $L = 14.0\\text{ m}$, $s_u = 75\\text{ kPa}$, $\\alpha = 0.55$, $N_c^* = 9$, $FS = 2.5$.\nFormula: $Q_p = 9 s_u A_p$, $Q_s = \\alpha s_u p L$, $Q_{\\text{all}} = \\frac{Q_p + Q_s}{FS}$.\nSubstitution: $A_p = 0.40^2 = 0.16\\text{ m}^2$, $p = 4(0.40) = 1.60\\text{ m}$; $Q_p = 9(75)(0.16) = 108.0\\text{ kN}$; $Q_s = 0.55(75)(1.60)(14.0) = 924.0\\text{ kN}$; $Q_{\\text{all}} = \\frac{108.0 + 924.0}{2.5}$.\nAnswer: $Q_{\\text{all}} = 412.8\\text{ kN}$.\n$369.6\\text{ kN}$ includes only the shaft resistance $Q_s/FS$; $715.2\\text{ kN}$ uses $\\alpha = 1.0$ instead of $0.55$; $1{,}032.0\\text{ kN}$ is the ultimate capacity without dividing by $FS$.",
+    "difficulty": "medium",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Driven pile capacity in clay (alpha method)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 18.0,
+          "name": "Stiff Clay",
+          "kind": "clay",
+          "props": [
+            "su = 75 kPa, α = 0.55"
+          ]
+        }
+      ],
+      "pile": {
+        "width": 0.4,
+        "length": 14,
+        "label": "400 mm square, L = 14 m"
+      }
+    }
+  },
+  {
+    "id": "chge-251",
+    "question": "The $500\\text{ mm}$ diameter circular concrete pile shown is driven $12.0\\text{ m}$ through $5.0\\text{ m}$ of loose sand (average unit skin friction $f_{s1} = 28\\text{ kPa}$) into $7.0\\text{ m}$ of stiff clay ($s_u = 90\\text{ kPa}$, $\\alpha = 0.50$, $q_p = 9 s_u$). Neglecting pile weight and using $FS = 2.5$, what is the allowable axial capacity $Q_{\\text{all}}$?",
+    "options": [
+      "$285.9\\text{ kN}$",
+      "$547.4\\text{ kN}$",
+      "$349.5\\text{ kN}$",
+      "$873.8\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D = 0.50\\text{ m}$, $L_1 = 5.0\\text{ m}$ ($f_{s1} = 28\\text{ kPa}$), $L_2 = 7.0\\text{ m}$ ($s_u = 90\\text{ kPa}$, $\\alpha = 0.50$), $FS = 2.5$.\nFormula: $p = \\pi D$, $A_p = \\frac{\\pi D^2}{4}$, $Q_u = f_{s1} p L_1 + \\alpha s_u p L_2 + 9 s_u A_p$, $Q_{\\text{all}} = \\frac{Q_u}{FS}$.\nSubstitution: $p = 1.5708\\text{ m}$, $A_p = 0.19635\\text{ m}^2$; $Q_{s1} = 28(1.5708)(5.0) = 219.9\\text{ kN}$; $Q_{s2} = 0.50(90)(1.5708)(7.0) = 494.8\\text{ kN}$; $Q_p = 9(90)(0.19635) = 159.0\\text{ kN}$; $Q_{\\text{all}} = \\frac{873.8}{2.5}$.\nAnswer: $Q_{\\text{all}} = 349.5\\text{ kN}$.\n$285.9\\text{ kN}$ omits the end-bearing capacity $Q_p$; $547.4\\text{ kN}$ omits the adhesion factor $\\alpha = 0.50$ in the clay shaft friction; $873.8\\text{ kN}$ is the ultimate capacity without $FS$.",
+    "difficulty": "hard",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Driven pile capacity in layered soil",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 5.0,
+          "name": "Loose Sand",
+          "kind": "sand",
+          "props": [
+            "fs1 = 28 kPa"
+          ]
+        },
+        {
+          "thickness": 10.0,
+          "name": "Stiff Clay",
+          "kind": "clay",
+          "props": [
+            "su = 90 kPa, α = 0.50"
+          ]
+        }
+      ],
+      "pile": {
+        "width": 0.5,
+        "length": 12,
+        "label": "D = 500 mm, L = 12 m"
+      }
+    }
+  },
+  {
+    "id": "chge-252",
+    "question": "A $3 \\times 4$ group of $350\\text{ mm}$ diameter circular piles ($m = 3$ rows, $n = 4$ piles per row) is spaced at $s = 1.05\\text{ m}$ center-to-center in clay. Each single pile has an ultimate capacity $Q_u = 620\\text{ kN}$. Using the Converse-Labarre group efficiency formula $E_g = 1 - \\frac{\\theta[(n-1)m + (m-1)n]}{90mn}$ with $\\theta = \\arctan(d/s)$ in degrees, what is the group ultimate capacity $E_g (mn) Q_u$?",
+    "options": [
+      "$7{,}440\\text{ kN}$",
+      "$7{,}402\\text{ kN}$",
+      "$6{,}551\\text{ kN}$",
+      "$5{,}281\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 3$, $n = 4$, $d = 0.35\\text{ m}$, $s = 1.05\\text{ m}$, $Q_u = 620\\text{ kN}$.\nFormula: $\\theta = \\arctan(d/s)$ (deg), $E_g = 1 - \\frac{\\theta[(n-1)m + (m-1)n]}{90mn}$, $Q_g = E_g (mn) Q_u$.\nSubstitution: $\\theta = \\arctan(0.35/1.05) = 18.435^\\circ$; $E_g = 1 - \\frac{18.435[3(3) + 2(4)]}{90(12)} = 1 - \\frac{313.39}{1080} = 0.7098$; $Q_g = 0.7098(12)(620)$.\nAnswer: $Q_g = 5{,}281\\text{ kN}$.\n$7{,}440\\text{ kN}$ assumes $100\\%$ group efficiency ($E_g = 1$); $7{,}402\\text{ kN}$ evaluates $\\theta$ in radians instead of degrees; $6{,}551\\text{ kN}$ uses $(m + n)$ instead of $(n-1)m + (m-1)n$ in the numerator.",
+    "difficulty": "hard",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Converse-Labarre pile group efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-253",
+    "question": "A $3 \\times 3$ group of $400\\text{ mm} \\times 400\\text{ mm}$ square piles spaced at $s = 1.20\\text{ m}$ center-to-center (outer block plan width $B_g = L_g = 2s + d = 2.80\\text{ m}$) extends $L = 15.0\\text{ m}$ into homogeneous saturated clay ($s_u = 45\\text{ kPa}$, $N_c^* = 9$). What is the ultimate block capacity $Q_{g,\\text{block}} = B_g L_g (9 s_u) + 2(B_g + L_g) L s_u$?",
+    "options": [
+      "$10{,}735\\text{ kN}$",
+      "$7{,}560\\text{ kN}$",
+      "$3{,}175\\text{ kN}$",
+      "$8{,}813\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $B_g = L_g = 2.80\\text{ m}$, $L = 15.0\\text{ m}$, $s_u = 45\\text{ kPa}$, $N_c^* = 9$.\nFormula: $Q_{g,\\text{block}} = B_g L_g (9 s_u) + 2(B_g + L_g) L s_u$.\nSubstitution: $Q_{g,\\text{tip}} = (2.80)^2(9)(45) = 3{,}175.2\\text{ kN}$; $Q_{g,\\text{side}} = 4(2.80)(15.0)(45) = 7{,}560.0\\text{ kN}$; $Q_{g,\\text{block}} = 3{,}175.2 + 7{,}560.0$.\nAnswer: $Q_{g,\\text{block}} = 10{,}735\\text{ kN}$.\n$7{,}560\\text{ kN}$ includes only the block perimeter shear; $3{,}175\\text{ kN}$ includes only the block base bearing; $8{,}813\\text{ kN}$ uses $2s = 2.40\\text{ m}$ instead of $2s + d = 2.80\\text{ m}$ for the block width.",
+    "difficulty": "medium",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Pile group block capacity in clay",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-254",
+    "question": "A $2.0\\text{ m} \\times 3.0\\text{ m}$ rectangular footing carries a vertical column load $P = 960\\text{ kN}$ with a uniaxial eccentricity $e = 0.25\\text{ m}$ along the $3.0\\text{ m}$ length ($L = 3.0\\text{ m}$, $B = 2.0\\text{ m}$). Neglecting footing weight and assuming linear soil pressure ($e \\le L/6$), what is the maximum soil bearing pressure $q_{\\max}$?",
+    "options": [
+      "$160.0\\text{ kPa}$",
+      "$240.0\\text{ kPa}$",
+      "$80.0\\text{ kPa}$",
+      "$280.0\\text{ kPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $B = 2.0\\text{ m}$, $L = 3.0\\text{ m}$, $P = 960\\text{ kN}$, $e = 0.25\\text{ m} < L/6 = 0.50\\text{ m}$.\nFormula: $q_{\\max} = \\frac{P}{BL}\\left(1 + \\frac{6e}{L}\\right)$.\nSubstitution: $q_{\\max} = \\frac{960}{2.0(3.0)}\\left(1 + \\frac{6(0.25)}{3.0}\\right) = 160.0(1 + 0.50)$.\nAnswer: $q_{\\max} = 240.0\\text{ kPa}$.\n$160.0\\text{ kPa}$ is the uniform average pressure ignoring eccentricity; $80.0\\text{ kPa}$ is the minimum pressure $q_{\\min}$; $280.0\\text{ kPa}$ divides $6e$ by $B = 2.0\\text{ m}$ instead of $L = 3.0\\text{ m}$.",
+    "difficulty": "medium",
+    "topic": "Bearing capacity and foundations",
+    "reference": "NSCP 2015 ch. 3 / eccentric footing bearing pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "chge-255",
+    "question": "In which soil condition is punching shear bearing capacity failure most likely to occur beneath a shallow spread footing?",
+    "options": [
+      "Loose sand or very soft clay, where large vertical settlement occurs without surface heave",
+      "Very dense sand or stiff fissured clay, where a well-defined slip surface reaches the ground",
+      "Hard intact bedrock, where crushing occurs only at sharp corners of the footing",
+      "Overconsolidated gravel compacted to $100\\%$ relative density above the water table"
+    ],
+    "answer": 0,
+    "explanation": "Punching shear failure occurs in loose, compressible soils (loose sand or very soft clay) where the footing punches downward by compressing the soil directly beneath it without forming continuous failure surfaces or lateral ground heave.\nDense sands and stiff clays exhibit general shear failure with a sudden peak and surface heave.",
+    "difficulty": "easy",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Vesic modes of bearing capacity failure",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-256",
+    "question": "When the groundwater table rises from deep below a shallow footing up to the ground surface in cohesionless sand, by approximately how much does the third bearing-capacity term ($\\frac{1}{2}\\gamma B N_\\gamma$ for a strip) decrease?",
+    "options": [
+      "It drops to zero because pore water carries the entire footing load",
+      "It decreases by roughly $50\\%$ because the buoyant unit weight $\\gamma'$ is about half of $\\gamma_{\\text{sat}}$",
+      "It remains unchanged because $N_\\gamma$ depends only on the effective friction angle $\\phi'$",
+      "It doubles because saturated sand has a higher total unit weight than dry sand"
+    ],
+    "answer": 1,
+    "explanation": "Submerging the failure zone below the footing base replaces the moist or saturated unit weight $\\gamma$ ($\\approx 18\\text{ to }20\\text{ kN/m}^3$) with the buoyant unit weight $\\gamma' = \\gamma_{\\text{sat}} - \\gamma_w \\approx 9\\text{ to }10\\text{ kN/m}^3$, cutting the $\\gamma B N_\\gamma$ term roughly in half.\nThe term does not drop to zero, nor does it stay unchanged or double.",
+    "difficulty": "medium",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Groundwater effect on bearing capacity",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "chge-257",
+    "question": "When does negative skin friction (downdrag) develop on a driven pile, and how does it affect the pile design?",
+    "options": [
+      "When surrounding compressible clay settles more than the pile, adding downward axial drag load",
+      "When the pile settles faster than dense sand, increasing upward shaft resistance",
+      "When groundwater rises above the pile cap, lifting the pile out of the bearing stratum",
+      "When lateral earthquake loads reverse the bending moment at the pile tip"
+    ],
+    "answer": 0,
+    "explanation": "If a compressible clay layer around a pile consolidates (due to surface fill or dewatering) and settles downward relative to the pile, shaft friction reverses direction and pulls the pile downward, adding structural axial load (downdrag) that must be carried by the lower bearing stratum.\nUpward shaft resistance is positive skin friction; groundwater uplift and seismic bending are unrelated to negative skin friction.",
+    "difficulty": "medium",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Negative skin friction (downdrag) on piles",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "chge-258",
+    "question": "For wide shallow footings ($B \\ge 2\\text{ m}$) founded on medium-dense to dense sand, which design criterion usually governs the allowable bearing pressure?",
+    "options": [
+      "Allowable total and differential settlement (typically $25\\text{ mm}$) rather than shear bearing capacity",
+      "Ultimate shear bearing capacity divided by a factor of safety of $1.5$",
+      "Minimum concrete cover against sulfate attack in dry sand",
+      "Overturning stability under dead load alone without eccentricity"
+    ],
+    "answer": 0,
+    "explanation": "In sands, shear bearing capacity increases linearly with footing width $B$, whereas settlement under a given pressure $q$ also increases with $B$; therefore, for footings wider than about $1.5$ to $2.0\\text{ m}$, limiting settlement (often $25\\text{ mm}$) governs the allowable bearing pressure well below the shear limit.\nShear capacity rarely governs wide footings on dense sand.",
+    "difficulty": "hard",
+    "topic": "Bearing capacity and foundations",
+    "reference": "Settlement vs bearing capacity on sand",
+    "category": "theory",
+    "math": true
+  }
+]
