@@ -77,7 +77,7 @@
       "bars": [
         {
           "count": 4,
-          "dia": 20,
+          "dia": 28,
           "y": 40,
           "label": "As = 2400 mm² total"
         }
@@ -121,7 +121,7 @@
   },
   {
     "id": "cstr-107",
-    "question": "Which statement accurately describes the physical limits of Poisson's ratio $\\nu$ for an isotropic, linear elastic engineering material?",
+    "question": "Which statement accurately describes the usual range of Poisson's ratio $\\nu$ for an isotropic, linear elastic (non-auxetic) engineering material?",
     "options": [
       "It equals $1.0$ when the shear modulus equals the modulus of elasticity",
       "It lies between $0.25$ and $0.35$, where $0.35$ corresponds to a ductile steel",
@@ -257,7 +257,7 @@
       "$9.33\\text{ kW}$"
     ],
     "answer": 0,
-    "explanation": "Given: $d = 60\\text{ mm}$ ($c = 30\\text{ mm}$); $N = 240\\text{ rpm}$ ($f = 4\\text{ rev/s}$); $\\tau_{\\text{allow}} = 55\\text{ MPa}$\nFormula: $T = \\dfrac{\\tau_{\\text{allow}} J}{c}$ with $J = \\dfrac{\\pi d^4}{32}$; $P = 2\\pi f T$\nSubstitution: $J = 1.2723 \\times 10^6\\text{ mm}^4$; $T = \\dfrac{55(1.2723 \\times 10^6)}{30(1000)} = 2332.6\\text{ N}\\cdot\\text{m}$; $P = 2\\pi(4)(2332.6)/1000$\nAnswer: $P = 58.6\\text{ kW}$\n29.3 kW uses the diameter $60\\text{ mm}$ instead of radius $30\\text{ mm}$ in $T = \\tau J/c$. 559.8 kW uses $N = 240\\text{ rpm}$ as revolutions per second instead of dividing by $60$. 9.33 kW omits the factor $2\\pi$ in $P = 2\\pi f T$.",
+    "explanation": "Given: $d = 60\\text{ mm}$ ($c = 30\\text{ mm}$); $N = 240\\text{ rpm}$ ($f = 4\\text{ rev/s}$); $\\tau_{\\text{allow}} = 55\\text{ MPa}$\nFormula: $T = \\dfrac{\\tau_{\\text{allow}} J}{c}$ with $J = \\dfrac{\\pi d^4}{32}$; $P = 2\\pi f T$\nSubstitution: $J = 1.2723 \\times 10^6\\text{ mm}^4$; $T = \\dfrac{55(1.2723 \\times 10^6)}{30(1000)} = 2332.6\\text{ N}\\cdot\\text{m}$; $P = 2\\pi(4)(2332.6)/1000$\nAnswer: $P = 58.6\\text{ kW}$\n29.3 kW uses the diameter $60\\text{ mm}$ instead of radius $30\\text{ mm}$ in $T = \\tau J/c$. 559.8 kW multiplies $T$ directly by $N = 240\\text{ rpm}$, dropping both $2\\pi$ and the division by $60$. 9.33 kW omits the factor $2\\pi$ in $P = 2\\pi f T$.",
     "difficulty": "medium",
     "topic": "Stress, strain and mechanics of materials",
     "reference": "Mechanics of materials: shaft power transmission",
@@ -274,7 +274,7 @@
       "$294.4^\\circ$"
     ],
     "answer": 1,
-    "explanation": "Given: $L_1 = 1500\\text{ mm}$, $d_1 = 50\\text{ mm}$; $L_2 = 1200\\text{ mm}$, $d_2 = 40\\text{ mm}$; $G = 80\\,000\\text{ MPa}$\nFormula: $\\theta_C = \\dfrac{T_1 L_1}{J_1 G} + \\dfrac{T_2 L_2}{J_2 G}$ (rad), converted by $\\times \\dfrac{180}{\\pi}$\nSubstitution: $T_1 = 1.8\\text{ kN}\\cdot\\text{m}$, $J_1 = 6.1359 \\times 10^5\\text{ mm}^4$; $T_2 = 1.0\\text{ kN}\\cdot\\text{m}$, $J_2 = 2.5133 \\times 10^5\\text{ mm}^4$; $\\theta_C = 0.05500 + 0.05968 = 0.11469\\text{ rad}$\nAnswer: $\\theta_C = 6.57^\\circ$ (clockwise)\n0.115° leaves the result in radians instead of converting to degrees. 0.268° subtracts the twist of BC from AB (ignoring magnitude sign). 294.4° uses $d^3$ instead of $d^4$ in the polar moment of inertia $J$.",
+    "explanation": "Given: $L_1 = 1500\\text{ mm}$, $d_1 = 50\\text{ mm}$; $L_2 = 1200\\text{ mm}$, $d_2 = 40\\text{ mm}$; $G = 80\\,000\\text{ MPa}$\nFormula: $\\theta_C = \\dfrac{T_1 L_1}{J_1 G} + \\dfrac{T_2 L_2}{J_2 G}$ (rad), converted by $\\times \\dfrac{180}{\\pi}$\nSubstitution: $T_1 = 1.8\\text{ kN}\\cdot\\text{m}$, $J_1 = 6.1359 \\times 10^5\\text{ mm}^4$; $T_2 = 1.0\\text{ kN}\\cdot\\text{m}$, $J_2 = 2.5133 \\times 10^5\\text{ mm}^4$; $\\theta_C = 0.05500 + 0.05968 = 0.11469\\text{ rad}$\nAnswer: $\\theta_C = 6.57^\\circ$ (clockwise)\n0.115° leaves the result in radians instead of converting to degrees. 0.268° takes the difference of the two segment twists, as if they were opposite in sense. 294.4° uses $d^3$ instead of $d^4$ in the polar moment of inertia $J$.",
     "difficulty": "medium",
     "topic": "Stress, strain and mechanics of materials",
     "reference": "Mechanics of materials: angle of twist of stepped shafts",
@@ -308,7 +308,7 @@
       "$262.0\\text{ MPa}$"
     ],
     "answer": 1,
-    "explanation": "Given: $b = 120\\text{ mm}$, $h = 80\\text{ mm}$, $t = 6\\text{ mm}$; $T = 15 \\times 10^6\\text{ N}\\cdot\\text{mm}$\nFormula: $A_m = (b - t)(h - t)$; $\\tau = \\dfrac{T}{2 t A_m}$\nSubstitution: $A_m = (114)(74) = 8436\\text{ mm}^2$; $\\tau = \\dfrac{15 \\times 10^6}{2(6)(8436)}$\nAnswer: $\\tau = 148.2\\text{ MPa}$\n130.2 MPa uses the outer area $bh$ instead of the median-line area $A_m$. 296.3 MPa omits the factor of $2$ in $2 t A_m$. 262.0 MPa mistakenly applies the circular formula $Tc/J$ using $I_z + I_y$ for $J$.",
+    "explanation": "Given: $b = 120\\text{ mm}$, $h = 80\\text{ mm}$, $t = 6\\text{ mm}$; $T = 15 \\times 10^6\\text{ N}\\cdot\\text{mm}$\nFormula: $A_m = (b - t)(h - t)$; $\\tau = \\dfrac{T}{2 t A_m}$\nSubstitution: $A_m = (114)(74) = 8436\\text{ mm}^2$; $\\tau = \\dfrac{15 \\times 10^6}{2(6)(8436)}$\nAnswer: $\\tau = 148.2\\text{ MPa}$\n130.2 MPa uses the outer area $bh$ instead of the median-line area $A_m$. 296.3 MPa omits the factor of $2$ in $2 t A_m$. 262.0 MPa treats the torque as a bending moment and computes $Tc/I$ with $c = 40\\text{ mm}$ and the $I$ about the axis parallel to the $120\\text{ mm}$ side.",
     "difficulty": "medium",
     "topic": "Stress, strain and mechanics of materials",
     "reference": "Mechanics of materials: torsion of thin-walled closed tubes",
@@ -595,7 +595,7 @@
       "Shear stress varies linearly across the web depth and parabolically across the flanges",
       "The flanges carry most of the vertical shear because their area is farthest from the centroid",
       "Shear stress is zero at the neutral axis in an I-beam and maximum at the outer flange fibers",
-      "The web carries nearly all the vertical shear, with a small jump at the flange-web junction"
+      "The web carries nearly all the vertical shear, with a sharp jump at the flange-web junction"
     ],
     "answer": 3,
     "explanation": "In a wide-flange section, the width $b$ drops abruptly from $b_f$ to $t_w$ at the flange-web junction, causing a large jump in $\\tau = VQ/(Ib)$ so that the web resists almost all of the vertical shear force while the flanges carry very little.\nThe outer flange fibers have $Q = 0$ and zero shear stress, while the neutral axis has the maximum shear stress. Shear stress in the web varies parabolically, not linearly.",
@@ -683,7 +683,7 @@
       "$105.0\\text{ MPa}$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\sigma_x = 80\\text{ MPa}$; $\\sigma_y = -40\\text{ MPa}$; $\\tau_{xy} = 45\\text{ MPa}$\nFormula: $\\sigma_1 = \\dfrac{\\sigma_x + \\sigma_y}{2} + \\sqrt{\\left(\\dfrac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$\nSubstitution: $\\sigma_{\\text{avg}} = \\dfrac{80 - 40}{2} = 20\\text{ MPa}$; $R = \\sqrt{60^2 + 45^2} = 75\\text{ MPa}$; $\\sigma_1 = 20 + 75$\nAnswer: $\\sigma_1 = 95.0\\text{ MPa}$\n20.0 MPa is the average normal stress (center of Mohr's circle). 75.0 MPa is the radius of Mohr's circle without adding the center. 105.0 MPa adds $(\\sigma_x - \\sigma_y)/2$ and $\\tau_{xy}$ arithmetically instead of using the Pythagorean theorem.",
+    "explanation": "Given: $\\sigma_x = 80\\text{ MPa}$; $\\sigma_y = -40\\text{ MPa}$; $\\tau_{xy} = 45\\text{ MPa}$\nFormula: $\\sigma_1 = \\dfrac{\\sigma_x + \\sigma_y}{2} + \\sqrt{\\left(\\dfrac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$\nSubstitution: $\\sigma_{\\text{avg}} = \\dfrac{80 - 40}{2} = 20\\text{ MPa}$; $R = \\sqrt{60^2 + 45^2} = 75\\text{ MPa}$; $\\sigma_1 = 20 + 75$\nAnswer: $\\sigma_1 = 95.0\\text{ MPa}$\n20.0 MPa is the average normal stress (center of Mohr's circle). 75.0 MPa is the radius of Mohr's circle without adding the center. 105.0 MPa adds $(\\sigma_x - \\sigma_y)/2$ and $\\tau_{xy}$ arithmetically and leaves out the center of the circle.",
     "difficulty": "easy",
     "topic": "Stress, strain and mechanics of materials",
     "reference": "Mechanics of materials: Mohr's circle for plane stress",
@@ -782,7 +782,7 @@
         "bf": 200,
         "tf": 15,
         "tw": 10,
-        "d": 250
+        "d": 235
       }
     }
   },
@@ -877,7 +877,7 @@
       "$32.00\\text{ mm}$"
     ],
     "answer": 0,
-    "explanation": "Given: $L = 6000\\text{ mm}$, $a = 2000\\text{ mm}$, $b = 4000\\text{ mm}$; $P = 36\\,000\\text{ N}$; $EI = 1.2 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$\nFormula: $\\Delta_P = \\dfrac{P a^2 b^2}{3 E I L}$\nSubstitution: $\\Delta_P = \\dfrac{36\\,000(2000)^2(4000)^2}{3(1.2 \\times 10^{13})(6000)}$\nAnswer: $\\Delta_P = 10.67\\text{ mm}$\n13.50 mm uses the midspan formula $PL^3/(48EI)$. 16.00 mm uses $PabL/(6EI)$. 32.00 mm omits the factor of $3$ in the denominator.",
+    "explanation": "Given: $L = 6000\\text{ mm}$, $a = 2000\\text{ mm}$, $b = 4000\\text{ mm}$; $P = 36\\,000\\text{ N}$; $EI = 1.2 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$\nFormula: $\\Delta_P = \\dfrac{P a^2 b^2}{3 E I L}$\nSubstitution: $\\Delta_P = \\dfrac{36\\,000(2000)^2(4000)^2}{3(1.2 \\times 10^{13})(6000)}$\nAnswer: $\\Delta_P = 10.67\\text{ mm}$\n13.50 mm uses the midspan formula $PL^3/(48EI)$. 16.00 mm puts $2$ instead of $3$ in the denominator. 32.00 mm omits the factor of $3$ in the denominator.",
     "difficulty": "medium",
     "topic": "Deflection and indeterminate structures",
     "reference": "Structural analysis: deflection by double integration",
@@ -1257,10 +1257,10 @@
       "$21.6\\text{ kN}\\cdot\\text{m}$",
       "$25.7\\text{ kN}\\cdot\\text{m}$",
       "$31.8\\text{ kN}\\cdot\\text{m}$",
-      "$77.1\\text{ kN}\\cdot\\text{m}$"
+      "$38.6\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $L_1 = 6.0\\text{ m}$ ($2I$), $w = 20\\text{ kN/m}$; $L_2 = 4.0\\text{ m}$ ($I$); fixed A, pin/roller C\nFormula: $k_{BA} = \\dfrac{2I}{6}$, $k_{BC,\\text{mod}} = \\dfrac{3}{4}\\dfrac{I}{4}$; $DF_{BA} = \\dfrac{k_{BA}}{k_{BA} + k_{BC,\\text{mod}}}$; $M_B = \\text{FEM}_{BA}(1 - DF_{BA})$\nSubstitution: $k_{BA} = \\dfrac{I}{3}$, $k_{BC,\\text{mod}} = \\dfrac{3I}{16}$; $DF_{BA} = 0.64$; $\\text{FEM}_{BA} = \\dfrac{20(6)^2}{12} = 60.0\\text{ kN}\\cdot\\text{m}$; $M_B = 60.0(1 - 0.64)$\nAnswer: $|M_B| = 21.6\\text{ kN}\\cdot\\text{m}$\n25.7 kN·m omits the $3/4$ stiffness reduction factor for the pinned far end C. 31.8 kN·m assumes equal $I$ in both spans. 77.1 kN·m treats support A as a pin instead of a fixed support.",
+    "explanation": "Given: $L_1 = 6.0\\text{ m}$ ($2I$), $w = 20\\text{ kN/m}$; $L_2 = 4.0\\text{ m}$ ($I$); fixed A, pin/roller C\nFormula: $k_{BA} = \\dfrac{2I}{6}$, $k_{BC,\\text{mod}} = \\dfrac{3}{4}\\dfrac{I}{4}$; $DF_{BA} = \\dfrac{k_{BA}}{k_{BA} + k_{BC,\\text{mod}}}$; $M_B = \\text{FEM}_{BA}(1 - DF_{BA})$\nSubstitution: $k_{BA} = \\dfrac{I}{3}$, $k_{BC,\\text{mod}} = \\dfrac{3I}{16}$; $DF_{BA} = 0.64$; $\\text{FEM}_{BA} = \\dfrac{20(6)^2}{12} = 60.0\\text{ kN}\\cdot\\text{m}$; $M_B = 60.0(1 - 0.64)$\nAnswer: $|M_B| = 21.6\\text{ kN}\\cdot\\text{m}$\n25.7 kN·m omits the $3/4$ stiffness reduction factor for the pinned far end C. 31.8 kN·m assumes equal $I$ in both spans. 38.6 kN·m treats support A as a pin instead of a fixed support.",
     "difficulty": "hard",
     "topic": "Deflection and indeterminate structures",
     "reference": "Structural analysis: moment distribution for continuous beams",
@@ -1288,13 +1288,13 @@
     "id": "cstr-155",
     "question": "An unloaded two-span continuous beam ABC of uniform flexural rigidity $EI = 40\\,000\\text{ kN}\\cdot\\text{m}^2$ is fixed at A and supported on rollers at B and C, with $L_{AB} = L_{BC} = 5.0\\text{ m}$. If support B settles downward by $15\\text{ mm}$, what is the magnitude of the bending moment induced at support B?",
     "options": [
-      "$36.0\\text{ kN}\\cdot\\text{m}$",
+      "$20.6\\text{ kN}\\cdot\\text{m}$",
       "$72.0\\text{ kN}\\cdot\\text{m}$",
       "$102.9\\text{ kN}\\cdot\\text{m}$",
       "$144.0\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 2,
-    "explanation": "Given: $L = 5.0\\text{ m}$; $EI = 40\\,000\\text{ kN}\\cdot\\text{m}^2$; $\\Delta = 0.015\\text{ m}$; $\\theta_A = 0$, $M_{CB} = 0$\nFormula: $M_{BA} = \\dfrac{2EI}{L}\\left(2\\theta_B - \\dfrac{3\\Delta}{L}\\right)$; $M_{BC} = \\dfrac{3EI}{L}\\left(\\theta_B + \\dfrac{\\Delta}{L}\\right)$ (far end C pinned); $M_{BA} + M_{BC} = 0$\nSubstitution: $\\dfrac{EI}{L}(4\\theta_B - 6\\Delta/L + 3\\theta_B + 3\\Delta/L) = 0 \\Rightarrow \\theta_B = \\dfrac{3\\Delta}{7L}$; $|M_B| = \\dfrac{30 EI \\Delta}{7 L^2} = \\dfrac{30(40\\,000)(0.015)}{7(25)}$\nAnswer: $|M_B| = 102.9\\text{ kN}\\cdot\\text{m}$\n36.0 kN·m assumes $\\theta_C = 0$ (far end C fixed) in $M_{BC}$ without enforcing $M_{CB} = 0$. 72.0 kN·m uses the pinned-pinned formula $3EI\\Delta/L^2$. 144.0 kN·m uses the fixed-fixed formula $6EI\\Delta/L^2$.",
+    "explanation": "Given: $L = 5.0\\text{ m}$; $EI = 40\\,000\\text{ kN}\\cdot\\text{m}^2$; $\\Delta = 0.015\\text{ m}$; $\\theta_A = 0$, $M_{CB} = 0$\nFormula: $M_{BA} = \\dfrac{2EI}{L}\\left(2\\theta_B - \\dfrac{3\\Delta}{L}\\right)$; $M_{BC} = \\dfrac{3EI}{L}\\left(\\theta_B + \\dfrac{\\Delta}{L}\\right)$ (far end C pinned); $M_{BA} + M_{BC} = 0$\nSubstitution: $\\dfrac{EI}{L}(4\\theta_B - 6\\Delta/L + 3\\theta_B + 3\\Delta/L) = 0 \\Rightarrow \\theta_B = \\dfrac{3\\Delta}{7L}$; $|M_B| = \\dfrac{30 EI \\Delta}{7 L^2} = \\dfrac{30(40\\,000)(0.015)}{7(25)}$\nAnswer: $|M_B| = 102.9\\text{ kN}\\cdot\\text{m}$\n20.6 kN·m gives both spans the same chord-rotation sign. 72.0 kN·m uses $3EI\\Delta/L^2$, the settlement moment of a single fixed-pinned span. 144.0 kN·m uses the fixed-fixed value $6EI\\Delta/L^2$.",
     "difficulty": "hard",
     "topic": "Deflection and indeterminate structures",
     "reference": "Structural analysis: support settlement by slope-deflection",
@@ -1514,7 +1514,7 @@
       "$4$"
     ],
     "answer": 1,
-    "explanation": "Given: $b = 10$ members; $j = 6$ joints; $r = 2 + 1 + 1 = 4$ external reaction components\nFormula: $D_s = b + r - 2j$\nSubstitution: $D_s = 10 + 4 - 2(6) = 14 - 12$\nAnswer: $D_s = 2$\n1 counts only the $1$ redundant external roller reaction ($r - 3 = 1$). 3 omits one roller reaction from $r$. 4 omits subtracting $2j$ properly or counts $r = 6$ for three pins.",
+    "explanation": "Given: $b = 10$ members; $j = 6$ joints; $r = 2 + 1 + 1 = 4$ external reaction components\nFormula: $D_s = b + r - 2j$\nSubstitution: $D_s = 10 + 4 - 2(6) = 14 - 12$\nAnswer: $D_s = 2$\n1 counts only the external redundancy $r - 3$. 3 counts two reaction components at one of the rollers. 4 treats all three supports as pins ($r = 6$).",
     "difficulty": "easy",
     "topic": "Deflection and indeterminate structures",
     "reference": "Structural analysis: static indeterminacy of trusses",
@@ -1595,11 +1595,11 @@
     "options": [
       "$9.00\\text{ kN}$",
       "$63.00\\text{ kN}$",
-      "$73.13\\text{ kN}$",
+      "$69.75\\text{ kN}$",
       "$81.00\\text{ kN}$"
     ],
     "answer": 3,
-    "explanation": "Given: $L_1 = L_2 = 6.0\\text{ m}$; $P = 36\\text{ kN}$ at midspan of AB; $w = 15\\text{ kN/m}$ on BC; $M_A = M_C = 0$\nFormula: $2 M_B (L_1 + L_2) = -\\dfrac{3 P L_1^2}{8} - \\dfrac{w L_2^3}{4}$; $R_B = \\dfrac{P}{2} + \\dfrac{w L_2}{2} + \\dfrac{|M_B|}{L_1} + \\dfrac{|M_B|}{L_2}$\nSubstitution: $24 M_B = -486 - 810 = -1296 \\Rightarrow M_B = -54.0\\text{ kN}\\cdot\\text{m}$; $R_B = 18 + 45 + 9 + 9$\nAnswer: $R_B = 81.00\\text{ kN}$\n9.00 kN is the reaction at outer support A. 63.00 kN sums only the simple-span reactions and omits continuity at B. 73.13 kN omits the continuity moment contribution from the uniform load on BC.",
+    "explanation": "Given: $L_1 = L_2 = 6.0\\text{ m}$; $P = 36\\text{ kN}$ at midspan of AB; $w = 15\\text{ kN/m}$ on BC; $M_A = M_C = 0$\nFormula: $2 M_B (L_1 + L_2) = -\\dfrac{3 P L_1^2}{8} - \\dfrac{w L_2^3}{4}$; $R_B = \\dfrac{P}{2} + \\dfrac{w L_2}{2} + \\dfrac{|M_B|}{L_1} + \\dfrac{|M_B|}{L_2}$\nSubstitution: $24 M_B = -486 - 810 = -1296 \\Rightarrow M_B = -54.0\\text{ kN}\\cdot\\text{m}$; $R_B = 18 + 45 + 9 + 9$\nAnswer: $R_B = 81.00\\text{ kN}$\n9.00 kN is the reaction at outer support A. 63.00 kN sums only the simple-span reactions and omits continuity at B. 69.75 kN leaves the uniform load on BC out of the three-moment equation.",
     "difficulty": "medium",
     "topic": "Deflection and indeterminate structures",
     "reference": "Structural analysis: continuous beam reactions",
@@ -1658,7 +1658,7 @@
       "$72.00\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 2,
-    "explanation": "Given: $L = 6.0\\text{ m}$; $w = 16\\text{ kN/m}$ on $0$ to $3.0\\text{ m}$\nFormula: Cantilever tip deflection $\\Delta_{B0} = \\dfrac{7 w L^4}{384 EI} = \\dfrac{R_B L^3}{3 EI} \\Rightarrow R_B = \\dfrac{7 w L}{128}$; $|M_A| = w(3)(1.5) - R_B L$\nSubstitution: $R_B = \\dfrac{7(16)(6)}{128} = 5.25\\text{ kN}$; $|M_A| = 72.0 - 5.25(6.0)$\nAnswer: $|M_A| = 40.50\\text{ kN}\\cdot\\text{m}$\n18.00 kN·m uses $R_B = 9.00\\text{ kN}$ (applying $3w(L/2)/8$ to the loaded half). 36.00 kN·m takes half of the cantilever fixed-end moment. 72.00 kN·m ignores the prop reaction at B.",
+    "explanation": "Given: $L = 6.0\\text{ m}$; $w = 16\\text{ kN/m}$ on $0$ to $3.0\\text{ m}$\nFormula: Cantilever tip deflection $\\Delta_{B0} = \\dfrac{7 w L^4}{384 EI} = \\dfrac{R_B L^3}{3 EI} \\Rightarrow R_B = \\dfrac{7 w L}{128}$; $|M_A| = w(3)(1.5) - R_B L$\nSubstitution: $R_B = \\dfrac{7(16)(6)}{128} = 5.25\\text{ kN}$; $|M_A| = 72.0 - 5.25(6.0)$\nAnswer: $|M_A| = 40.50\\text{ kN}\\cdot\\text{m}$\n18.00 kN·m treats the loaded half as a $3.0\\text{ m}$ propped cantilever ($w a^2/8$). 36.00 kN·m takes half of the full-span propped-cantilever moment $wL^2/8$. 72.00 kN·m ignores the prop reaction at B.",
     "difficulty": "hard",
     "topic": "Deflection and indeterminate structures",
     "reference": "Structural analysis: consistent deformation with partial load",
@@ -1994,13 +1994,13 @@
     "id": "cstr-179",
     "question": "A Pratt truss has four $4.0\\text{ m}$ panels ($L = 16.0\\text{ m}$) and a height of $3.0\\text{ m}$, supported by a pin at L0 and a roller at L4, with diagonals sloping downward toward the center (U1L2, L2U3). A uniform live load of $12\\text{ kN/m}$ (variable length) moves along the bottom chord. What is the maximum tensile force in diagonal member U1L2?",
     "options": [
-      "$26.7\\text{ kN}$",
+      "$19.2\\text{ kN}$",
       "$32.0\\text{ kN}$",
       "$40.0\\text{ kN}$",
       "$53.3\\text{ kN}$"
     ],
     "answer": 3,
-    "explanation": "Given: Panel $4.0\\text{ m}$, height $3.0\\text{ m}$ ($L_{\\text{diag}} = 5.0\\text{ m}$, $\\sin\\theta = 0.6$); $w = 12\\text{ kN/m}$\nFormula: Influence line for $F_{U1L2}$ (tension $+$) has ordinates $-\\dfrac{0.25}{0.6} = -0.4167$ at L1 and $+\\dfrac{0.50}{0.6} = +0.8333$ at L2; zero at $x_0 = 5.333\\text{ m}$\nSubstitution: Positive length $= 10.667\\text{ m}$; $F_{\\max} = 12\\left(\\dfrac{1}{2}(10.667)(0.8333)\\right)$\nAnswer: $F_{\\max} = 53.3\\text{ kN}$ (tension)\n26.7 kN loads the entire $16.0\\text{ m}$ span instead of only the positive region. 32.0 kN computes the vertical shear force rather than dividing by $\\sin\\theta = 0.6$. 40.0 kN loads only from L2 to L4 ($8.0\\text{ m}$).",
+    "explanation": "Given: Panel $4.0\\text{ m}$, height $3.0\\text{ m}$ ($L_{\\text{diag}} = 5.0\\text{ m}$, $\\sin\\theta = 0.6$); $w = 12\\text{ kN/m}$\nFormula: Influence line for $F_{U1L2}$ (tension $+$) has ordinates $-\\dfrac{0.25}{0.6} = -0.4167$ at L1 and $+\\dfrac{0.50}{0.6} = +0.8333$ at L2; zero at $x_0 = 5.333\\text{ m}$\nSubstitution: Positive length $= 10.667\\text{ m}$; $F_{\\max} = 12\\left(\\dfrac{1}{2}(10.667)(0.8333)\\right)$\nAnswer: $F_{\\max} = 53.3\\text{ kN}$ (tension)\n19.2 kN multiplies the panel shear by $\\sin\\theta$ instead of dividing by it. 32.0 kN is the panel shear itself. 40.0 kN loads the whole $16.0\\text{ m}$ span instead of only the positive region.",
     "difficulty": "hard",
     "topic": "Influence lines, moving loads and pattern loading",
     "reference": "Structural analysis: influence lines for truss diagonals",
@@ -2034,7 +2034,7 @@
       "$180.0\\text{ kN}$"
     ],
     "answer": 2,
-    "explanation": "Given: $L = 16.0\\text{ m}$; wheel train $60\\text{ kN}$ ($x=0$), $80\\text{ kN}$ ($x=4\\text{ m}$), $40\\text{ kN}$ ($x=7\\text{ m}$) from A\nFormula: $V_A = \\sum P_i\\,\\dfrac{L - x_i}{L}$\nSubstitution: With $60\\text{ kN}$ at A ($x=0$): $V_A = 60(1) + 80\\left(\\dfrac{12}{16}\\right) + 40\\left(\\dfrac{9}{16}\\right) = 60 + 60 + 22.5$\nAnswer: $V_{A,\\max} = 142.5\\text{ kN}$\n112.5 kN places the $80\\text{ kN}$ wheel at A (dropping the $60\\text{ kN}$ wheel off the span) in the wrong direction. 138.8 kN reverses the train order and places the $40\\text{ kN}$ wheel at A. 180.0 kN simply sums all three wheel loads without influence ordinates.",
+    "explanation": "Given: $L = 16.0\\text{ m}$; wheel train $60\\text{ kN}$ ($x=0$), $80\\text{ kN}$ ($x=4\\text{ m}$), $40\\text{ kN}$ ($x=7\\text{ m}$) from A\nFormula: $V_A = \\sum P_i\\,\\dfrac{L - x_i}{L}$\nSubstitution: With $60\\text{ kN}$ at A ($x=0$): $V_A = 60(1) + 80\\left(\\dfrac{12}{16}\\right) + 40\\left(\\dfrac{9}{16}\\right) = 60 + 60 + 22.5$\nAnswer: $V_{A,\\max} = 142.5\\text{ kN}$\n112.5 kN places the $80\\text{ kN}$ wheel at A (with the $60\\text{ kN}$ wheel already off the span). 138.8 kN reverses the train order and places the $40\\text{ kN}$ wheel at A. 180.0 kN simply sums all three wheel loads without influence ordinates.",
     "difficulty": "medium",
     "topic": "Influence lines, moving loads and pattern loading",
     "reference": "Structural analysis: moving wheel loads for shear",
