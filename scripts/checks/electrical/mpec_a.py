@@ -31,10 +31,6 @@ def mpec_044():
     return 3000 + 0.35 * (9000 - 3000)
 
 
-def mpec_045():
-    return 250 * 28
-
-
 def mpec_046():
     connected = 90 * 180
     return 10000 + 0.5 * (connected - 10000)
@@ -91,3 +87,23 @@ def mpec_085():
 
 def mpec_086():
     return 0.75 * 15000
+
+
+def mpec_089():
+    return 1.25 * 28
+
+
+def mpec_090():
+    return 1.25 * 28 + 15 + 10
+
+
+def mpec_091():
+    return 1.15 * 40
+
+
+def mpec_095():
+    return 2.50 * 24
+
+
+def mpec_098():
+    return 0.80 * 60

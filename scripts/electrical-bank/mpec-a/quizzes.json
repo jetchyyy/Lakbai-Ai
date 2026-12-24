@@ -705,19 +705,19 @@
  },
  {
   "id": "mpec-045",
-  "question": "An office floor of 250 m² is computed for general lighting at 28 VA per square metre, the code figure for office buildings. What is the load?",
+  "question": "You are computing the general lighting load of an office building from its floor area. Which unit load does the code figure give for office buildings?",
   "options": [
-   "3,500 VA",
-   "7,000 VA",
-   "6,000 VA",
-   "8,750 VA"
+   "24 VA per square metre",
+   "28 VA per square metre",
+   "180 VA per square metre",
+   "12 VA per square metre"
   ],
   "answer": 1,
-  "explanation": "Given: area = 250 m²; unit load = 28 VA/m²\nFormula: load = area x unit load\nSubstitution: 250 x 28\nAnswer: 7,000 VA\n3,500 VA halves the result as if a demand factor applied. 6,000 VA uses the dwelling figure of 24 VA/m². 8,750 VA adds a further 25% that the question does not ask for.",
+  "explanation": "The general lighting load for office buildings is computed at 28 VA per square metre.\n24 VA per square metre is the dwelling-unit figure, 180 VA is the count for one receptacle yoke rather than an area load, and 12 VA is half the dwelling figure and would badly undersize the load.",
   "difficulty": "easy",
   "topic": "Wiring and protection",
   "reference": "PEC-044 (PEC)",
-  "category": "problem"
+  "category": "theory"
  },
  {
   "id": "mpec-046",
@@ -1405,6 +1405,262 @@
   "difficulty": "easy",
   "topic": "Wiring methods and materials",
   "reference": "PEC-108 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-089",
+  "question": "A single motor runs continuously and its full-load current is 28 A. What is the minimum ampacity of its branch-circuit conductors?",
+  "options": [
+   "28 A",
+   "32.2 A",
+   "70 A",
+   "35 A"
+  ],
+  "answer": 3,
+  "explanation": "Given: motor full-load current 28 A; continuous duty\nFormula: conductor ampacity not less than 1.25 x full-load current\nSubstitution: 1.25 x 28\nAnswer: 35 A\n28 A uses the full-load current with no allowance. 32.2 A uses 115%, the figure for the disconnect. 70 A uses 250%, the breaker limit, for the wire.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-116 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-090",
+  "question": "One feeder supplies three motors with full-load currents of 28 A, 15 A and 10 A, all continuous duty. What minimum ampacity must the feeder conductors have?",
+  "options": [
+   "53 A",
+   "66.25 A",
+   "60 A",
+   "88 A"
+  ],
+  "answer": 2,
+  "explanation": "Given: full-load currents 28, 15 and 10 A\nFormula: feeder ampacity = 1.25 x largest + sum of the others\nSubstitution: 1.25 x 28 + 15 + 10\nAnswer: 60 A\n53 A adds the three currents with no 125%. 66.25 A applies 125% to all three motors. 88 A adds 125% of the largest motor to the total of all three, so the 28 A motor is counted twice.",
+  "difficulty": "hard",
+  "topic": "Equipment for general use",
+  "reference": "PEC-117 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-091",
+  "question": "A motor on a 400 V system has a full-load current of 40 A. What is the minimum ampere rating of its motor-circuit disconnecting means?",
+  "options": [
+   "40 A",
+   "50 A",
+   "100 A",
+   "46 A"
+  ],
+  "answer": 3,
+  "explanation": "Given: full-load current 40 A; system 600 V or less\nFormula: disconnect rating not less than 1.15 x full-load current\nSubstitution: 1.15 x 40\nAnswer: 46 A\n40 A adds no margin. 50 A uses 125%, the conductor figure. 100 A uses 250%, the breaker limit for a squirrel-cage motor.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-118 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-092",
+  "question": "You are setting the overload relay for a motor-compressor from its nameplate rated-load current. Above what percentage of that current must the relay not be set to trip?",
+  "options": [
+   "115%",
+   "140%",
+   "125%",
+   "250%"
+  ],
+  "answer": 1,
+  "explanation": "The overload relay of a motor-compressor is set to trip at not more than 140% of its rated-load current.\n115% is the minimum rating of a motor disconnect, 125% is the conductor ampacity figure for a motor circuit, and 250% is the largest inverse-time breaker for short-circuit protection of a squirrel-cage motor.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-121 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-093",
+  "question": "A motor disconnect is mounted on a wall 22 m from the motor, plainly visible from it. The rule requires it to be in sight from the motor. Does it comply?",
+  "options": [
+   "Yes, being visible from the motor is the whole meaning of in sight",
+   "Yes, in sight allows up to 30 m if the path between is unblocked",
+   "No, in sight means the disconnect must be mounted on the motor",
+   "No, in sight means visible and also not more than 15 m away"
+  ],
+  "answer": 3,
+  "explanation": "\"In sight from\" means visible and not more than 15 m away. The disconnect is visible but 22 m off, so it fails the distance part.\nVisibility alone is not enough, the distance is 15 m rather than 30 m, and mounting on the motor itself is not required.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-119 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-094",
+  "question": "A motor controller is 8 m from its motor, but a concrete wall stands between them. A worker repairing the motor cannot see the controller. How does the in-sight rule apply?",
+  "options": [
+   "It is in sight, since the distance is well within the 15 m allowance",
+   "It is in sight if a warning sign at the motor points to the controller",
+   "It is not in sight, since it must be visible as well as within 15 m",
+   "It is not in sight, since the limit for this distance is only 5 m"
+  ],
+  "answer": 2,
+  "explanation": "\"In sight from\" needs both visibility and a distance of not more than 15 m. The wall defeats visibility, although 8 m is short enough.\nDistance alone does not satisfy the rule, a sign does not make a hidden device visible, and there is no 5 m limit.",
+  "difficulty": "hard",
+  "topic": "Equipment for general use",
+  "reference": "PEC-119 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-095",
+  "question": "A squirrel-cage motor with a full-load current of 24 A is protected by an inverse-time breaker. What is the largest breaker rating, under the code's maximum, for short-circuit protection?",
+  "options": [
+   "60 A",
+   "30 A",
+   "40 A",
+   "100 A"
+  ],
+  "answer": 0,
+  "explanation": "Given: full-load current 24 A; inverse-time breaker\nFormula: maximum rating = 250% of full-load current\nSubstitution: 2.50 x 24\nAnswer: 60 A\n30 A uses the 125% conductor figure. 40 A uses about 170%, which is below the permitted maximum. 100 A is above the limit, at more than 400%.",
+  "difficulty": "hard",
+  "topic": "Equipment for general use",
+  "reference": "PEC-120 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-096",
+  "question": "A standby generator is being connected to its first overcurrent device. The conductors from the generator terminals must have an ampacity of at least what share of the nameplate current?",
+  "options": [
+   "115%",
+   "100%",
+   "135%",
+   "150%"
+  ],
+  "answer": 0,
+  "explanation": "Conductors from generator terminals to the first overcurrent device have an ampacity of at least 115% of the nameplate current.\n100% leaves no margin, 135% is the figure for capacitor circuit conductors, and 150% is larger than the rule asks.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-122 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-097",
+  "question": "A power-factor correction capacitor bank is added at a workshop. Its circuit conductors are sized from the capacitor rated current at what minimum percentage?",
+  "options": [
+   "135%",
+   "115%",
+   "125%",
+   "200%"
+  ],
+  "answer": 0,
+  "explanation": "Capacitor circuit conductors have an ampacity of at least 135% of the capacitor rated current.\n115% is the disconnect and generator figure, 125% is the motor conductor figure, and 200% is the welder overcurrent limit, not a capacitor conductor size.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-124 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-098",
+  "question": "A panelboard breaker rated 60 A will carry a load that runs five hours every day. What is the largest total load current the rule allows on it?",
+  "options": [
+   "60 A",
+   "75 A",
+   "42 A",
+   "48 A"
+  ],
+  "answer": 3,
+  "explanation": "Given: breaker 60 A; load runs 3 hours or more\nFormula: load not more than 80% of the rating\nSubstitution: 0.80 x 60\nAnswer: 48 A\n60 A treats the load as noncontinuous. 75 A divides by 0.80 instead of multiplying. 42 A uses 70%, a grouping factor that does not apply here.",
+  "difficulty": "hard",
+  "topic": "Equipment for general use",
+  "reference": "PEC-115 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-099",
+  "question": "A technician is about to touch the terminals of a 440 V capacitor bank one minute after switching it off. Which condition does the rule require to have been met?",
+  "options": [
+   "Residual voltage reduced to 120 V or less within 5 minutes",
+   "Residual voltage reduced to 230 V or less within 1 minute",
+   "Residual voltage reduced to zero volts within 10 minutes",
+   "Residual voltage reduced to 50 V or less within 1 minute"
+  ],
+  "answer": 3,
+  "explanation": "A capacitor of 600 V or less must have its residual voltage reduced to 50 V or less within 1 minute of disconnection. Testing before touching is still the safe habit.\nThe other limits are looser in voltage or time, or describe a condition the rule does not state.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-129 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-100",
+  "question": "A portable cord-and-plug metal-cased pump is used in a wet sump area, and its frame could become energized if insulation fails. What should be done with the frame?",
+  "options": [
+   "Leave the frame floating so that fault current cannot flow",
+   "Bond the frame to the neutral blade inside the attachment plug",
+   "Ground the exposed metal that does not normally carry current",
+   "Wrap the frame in insulating tape instead of grounding it"
+  ],
+  "answer": 2,
+  "explanation": "Exposed non-current-carrying metal of cord-and-plug equipment is grounded where it may become energized.\nA floating frame can stay live and shock a person, tying it to the neutral in the plug makes it carry load current, and tape is not a substitute for grounding.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-128 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-101",
+  "question": "A supplier offers you a luminaire marked suitable for damp locations to mount on an exposed gate post in the rain. What is correct?",
+  "options": [
+   "Accept it, since damp and wet ratings mean the same thing",
+   "Reject it, since a damp-rated luminaire is not for wet locations",
+   "Accept it if the breaker protecting it has ground-fault action",
+   "Accept it if it is mounted higher than 2,000 mm above the ground"
+  ],
+  "answer": 1,
+  "explanation": "Luminaires marked suitable for damp locations are used only in damp locations, not wet ones. An exposed post in the rain is wet.\nThe ratings are different, ground-fault protection does not make the fixture weatherproof, and mounting height does not keep out rain.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-126 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-102",
+  "question": "A dry-type transformer rated 75 kVA is placed indoors. How much clearance from combustible material is needed if no barrier separates them?",
+  "options": [
+   "At least 100 mm",
+   "At least 600 mm",
+   "At least 900 mm",
+   "At least 300 mm"
+  ],
+  "answer": 3,
+  "explanation": "A dry-type transformer indoors rated 112.5 kVA or less keeps at least 300 mm from combustible material unless a barrier separates them.\n100 mm is too close, and 600 mm and 900 mm are larger than this rule asks.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-123 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-103",
+  "question": "A contractor mounts a wall disconnect so that its handle sits 2,300 mm above the floor to keep children away. What is wrong?",
+  "options": [
+   "The handle should be no higher than about 1,200 mm above the floor",
+   "The handle should be at least 2,500 mm high for proper safety",
+   "The handle should be no higher than about 2,000 mm above the floor",
+   "The handle height is free if the disconnect is in a locked room"
+  ],
+  "answer": 2,
+  "explanation": "A switch or breaker operating handle is no higher than about 2,000 mm above the floor or platform (one set of reviewers gives 1,980 mm), so it stays within reach.\n1,200 mm is far lower than the limit, 2,500 mm is higher still, and a locked room does not make the height free.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-113 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-104",
+  "question": "Why should you not run fixture (luminaire) wires from the panel to feed a room's lighting circuit?",
+  "options": [
+   "Fixture wires are permitted only on circuits of 400 V or more",
+   "Fixture wires are permitted only when pulled inside metal conduit",
+   "Fixture wires are not to be used as branch-circuit conductors",
+   "Fixture wires may be used only as neutrals and never as live wires"
+  ],
+  "answer": 2,
+  "explanation": "Fixture wires are not used as branch-circuit conductors; they are for wiring within or to a luminaire.\nThe other limits, a minimum voltage, metal conduit or neutral-only use, are not the rule.",
+  "difficulty": "easy",
+  "topic": "Equipment for general use",
+  "reference": "PEC-112 (PEC)",
   "category": "theory"
  }
 ]
