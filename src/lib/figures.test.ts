@@ -1,0 +1,70 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { FigureView } from '../components/figures/FigureView';
+import { SAMPLE_FIGURES } from '../components/figures/samples';
+import type { Figure } from '../types/figure';
+import { figureAlt, validateFigure } from './figures';
+
+const files = import.meta.glob<{ figure?: Figure }[]>('../../scripts/civil-pilot/*.json', { eager: true, import: 'default' });
+const pilot: Figure[] = Object.values(files).flatMap((items) => items.flatMap((q) => (q.figure ? [q.figure] : [])));
+
+const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView, { figure }));
+
+function expectDrawn(figure: Figure) {
+  expect(validateFigure(figure)).toEqual([]);
+  const html = render(figure);
+  expect(html).toContain('<svg');
+  expect(html).not.toMatch(/NaN|undefined|Infinity/);
+  expect(figureAlt(figure)).not.toMatch(/NaN|undefined/);
+}
+
+describe('figures', () => {
+  it('has two samples of every type', () => {
+    const counts = new Map<string, number>();
+    for (const f of SAMPLE_FIGURES) counts.set(f.type, (counts.get(f.type) ?? 0) + 1);
+    expect(counts.size).toBe(10);
+    expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(2);
+  });
+
+  it('draws every sample', () => SAMPLE_FIGURES.forEach(expectDrawn));
+
+  it('draws every pilot figure', () => {
+    expect(pilot.length).toBeGreaterThan(0);
+    pilot.forEach(expectDrawn);
+  });
+
+  it('draws tiny and huge sizes, and missing optional fields', () => {
+    const extremes: Figure[] = [
+      { type: 'beam', length: 1e6, supports: [{ at: 0, kind: 'fixed' }], loads: [{ kind: 'point', at: 1 }] },
+      { type: 'section', shape: { kind: 'rect', b: 1, h: 100000 } },
+      { type: 'section', shape: { kind: 'wide-flange', bf: 100000, tf: 0.001, tw: 0.001, d: 1 } },
+      { type: 'soil', layers: [{ thickness: 0.001, name: 'Clay' }, { thickness: 5000, name: 'Sand' }] },
+      { type: 'wall', profile: [{ x: 0, y: 0 }, { x: 0.01, y: 0 }, { x: 0.01, y: 500 }] },
+      { type: 'hydraulic', layout: { kind: 'gate', topDepth: 5000, height: 0.01, angle: 1 } },
+      { type: 'truss', joints: [{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 1, y: 0 }], members: [['a', 'b']], supports: [{ at: 'a', kind: 'pin' }], loads: [] },
+      { type: 'plot', xLabel: 'x', yLabel: 'y', series: [{ points: [[2, 0], [2, 0]] }] },
+    ];
+    extremes.forEach(expectDrawn);
+  });
+
+  it('rejects bad data and renders nothing for it', () => {
+    const bad = [
+      { type: 'truss', joints: [{ id: 'a', x: 0, y: 0 }], members: [['a', 'z']], supports: [{ at: 'a', kind: 'pin' }], loads: [] },
+      { type: 'beam', length: 4, supports: [{ at: 5, kind: 'pin' }], loads: [{ kind: 'point', at: 1 }] },
+      { type: 'beam', length: 4, supports: [{ at: 0, kind: 'pin' }], loads: [{ kind: 'point', at: -1 }] },
+      { type: 'beam', length: 0, supports: [], loads: [] },
+      { type: 'section', shape: { kind: 'rect', b: 300, h: 500 }, bars: [{ count: 3, dia: 25, y: 600 }] },
+      { type: 'section', shape: { kind: 'rect', b: -300, h: 500 } },
+      { type: 'soil', layers: [] },
+      { type: 'plot', xLabel: 'x', yLabel: 'y', series: [] },
+      { type: 'hydraulic', layout: { kind: 'gate', topDepth: 1, height: 0, angle: 60 } },
+      { type: 'nothing' },
+      { type: 'frame' },
+    ] as unknown as Figure[];
+    for (const figure of bad) {
+      expect(validateFigure(figure).length, JSON.stringify(figure)).toBeGreaterThan(0);
+      expect(render(figure)).toBe('');
+    }
+  });
+});

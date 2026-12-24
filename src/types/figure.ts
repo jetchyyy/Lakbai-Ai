@@ -6,7 +6,7 @@
 interface FigureBase {
   /** Short caption under the drawing. */
   caption?: string;
-  /** Length unit shown on dimensions. Default "m". */
+  /** Length unit shown on dimensions. Default "m" ("mm" for sections and connections). */
   unit?: string;
 }
 
@@ -102,7 +102,7 @@ export interface HydraulicFigure extends FigureBase {
   layout:
     | { kind: 'channel'; shape: 'rect' | 'trapezoid' | 'triangle' | 'circle'; /** Bottom width (or diameter). */ b: number; y: number; /** Horizontal per 1 vertical. */ z?: number; labels?: { b?: string; y?: string; z?: string } }
     | { kind: 'pipes'; reservoirs: { id: string; x: number; elev: number; label?: string }[]; nodes: { id: string; x: number; elev: number; label?: string }[]; pipes: { from: string; to: string; label?: string }[] }
-    | { kind: 'gate'; /** Depth of the gate's top edge below the water surface. */ topDepth: number; height: number; /** Angle from horizontal, degrees. */ angle: number; hinge?: 'top' | 'bottom'; label?: string };
+    | { kind: 'gate'; /** Depth of the gate's top edge below the water surface. */ topDepth: number; /** Length of the gate measured along its slope (not its vertical rise). */ height: number; /** Angle from horizontal, degrees. */ angle: number; hinge?: 'top' | 'bottom'; label?: string };
 }
 
 /** Plan view of a survey: traverse, triangle or horizontal curve; or a vertical curve in elevation. */
