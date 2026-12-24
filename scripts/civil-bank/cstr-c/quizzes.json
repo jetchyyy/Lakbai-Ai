@@ -53,15 +53,15 @@
   },
   {
     "id": "cstr-191",
-    "question": "The singly reinforced beam section shown has $b = 300\\text{ mm}$, $h = 550\\text{ mm}$, $d = 485\\text{ mm}$, and six $28\\text{ mm}$ diameter tension bars. Use $f'_c = 35\\text{ MPa}$ ($\\beta_1 = 0.80$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$. Under NSCP 2015, for a tied section in the transition zone ($\\epsilon_{ty} < \\epsilon_t < 0.005$), $\\phi = 0.65 + 0.25(\\epsilon_t - \\epsilon_{ty})/(0.005 - \\epsilon_{ty})$ with $\\epsilon_{ty} = f_y/E_s$. What is the design moment strength $\\phi M_n$?",
+    "question": "The singly reinforced beam section shown has $b = 300\\text{ mm}$, $h = 575\\text{ mm}$, $d = 485\\text{ mm}$, and six $28\\text{ mm}$ diameter tension bars in two layers of three. The depth $d$ is to the centroid of the tension steel; the extreme layer is at $d_t = 512\\text{ mm}$. Use $f'_c = 35\\text{ MPa}$ ($\\beta_1 = 0.80$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$. Under NSCP 2015, for a tied section in the transition zone ($\\epsilon_{ty} < \\epsilon_t < 0.005$), $\\phi = 0.65 + 0.25(\\epsilon_t - \\epsilon_{ty})/(0.005 - \\epsilon_{ty})$ with $\\epsilon_{ty} = f_y/E_s$. What is the design moment strength $\\phi M_n$?",
     "options": [
       "$550.7\\text{ kN}\\cdot\\text{m}$",
-      "$397.7\\text{ kN}\\cdot\\text{m}$",
       "$486.7\\text{ kN}\\cdot\\text{m}$",
+      "$506.4\\text{ kN}\\cdot\\text{m}$",
       "$611.9\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 2,
-    "explanation": "Given: $A_s = 6(\\pi)(28)^2/4 = 3694.5\\text{ mm}^2$; $b = 300$, $d = 485\\text{ mm}$; $f'_c = 35$, $\\beta_1 = 0.80$, $f_y = 415\\text{ MPa}$\nFormula: $a = \\dfrac{A_s f_y}{0.85 f'_c b}$; $c = \\dfrac{a}{\\beta_1}$; $\\epsilon_t = 0.003\\left(\\dfrac{d-c}{c}\\right)$; $\\phi = 0.65 + 0.25\\dfrac{\\epsilon_t - \\epsilon_{ty}}{0.005 - \\epsilon_{ty}}$\nSubstitution: $a = 171.8\\text{ mm}$, $c = 214.7\\text{ mm}$, $\\epsilon_t = 0.00378$, $\\epsilon_{ty} = 0.002075$, $\\phi = 0.7954$; $M_n = 611.9\\text{ kN}\\cdot\\text{m}$\nAnswer: $\\phi M_n = 486.7\\text{ kN}\\cdot\\text{m}$\n550.7 kN·m assumes $\\phi = 0.90$ without checking $\\epsilon_t$. 397.7 kN·m uses $\\phi = 0.65$. 611.9 kN·m is $M_n$ without $\\phi$.",
+    "explanation": "Given: $A_s = 6(\\pi)(28)^2/4 = 3694.5\\text{ mm}^2$; $b = 300$, $d = 485$, $d_t = 512\\text{ mm}$; $f'_c = 35$, $\\beta_1 = 0.80$, $f_y = 415\\text{ MPa}$\nFormula: $a = \\dfrac{A_s f_y}{0.85 f'_c b}$; $c = \\dfrac{a}{\\beta_1}$; $\\epsilon_t = 0.003\\left(\\dfrac{d_t-c}{c}\\right)$; $\\phi = 0.65 + 0.25\\dfrac{\\epsilon_t - \\epsilon_{ty}}{0.005 - \\epsilon_{ty}}$\nSubstitution: $a = 171.8\\text{ mm}$, $c = 214.7\\text{ mm}$, $\\epsilon_t = 0.00415$, $\\epsilon_{ty} = 0.002075$, $\\phi = 0.8276$; $M_n = 611.9\\text{ kN}\\cdot\\text{m}$ (lever arm from $d$; both layers yield)\nAnswer: $\\phi M_n = 506.4\\text{ kN}\\cdot\\text{m}$\n550.7 kN·m assumes $\\phi = 0.90$ without checking $\\epsilon_t$. 486.7 kN·m takes $\\epsilon_t$ at the steel centroid $d$ instead of the extreme layer $d_t$. 611.9 kN·m is $M_n$ without $\\phi$.",
     "difficulty": "hard",
     "topic": "Reinforced concrete: flexure",
     "reference": "NSCP 2015 (ACI 318-14 based), transition-zone strength reduction factor",
@@ -73,14 +73,20 @@
       "shape": {
         "kind": "rect",
         "b": 300,
-        "h": 550
+        "h": 575
       },
       "bars": [
         {
-          "count": 6,
+          "count": 3,
           "dia": 28,
-          "y": 65,
-          "label": "6-28 mm"
+          "y": 63,
+          "label": "3-28 mm"
+        },
+        {
+          "count": 3,
+          "dia": 28,
+          "y": 117,
+          "label": "3-28 mm"
         }
       ],
       "d": 485
@@ -91,12 +97,12 @@
     "question": "A singly reinforced rectangular beam with $b = 320\\text{ mm}$ and $d = 460\\text{ mm}$ must resist a factored moment $M_u = 240\\text{ kN}\\cdot\\text{m}$. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ for a tension-controlled section). What is the required tension steel area $A_s$?",
     "options": [
       "$1{,}368\\text{ mm}^2$",
-      "$1{,}391\\text{ mm}^2$",
-      "$1{,}876\\text{ mm}^2$",
+      "$1{,}328\\text{ mm}^2$",
+      "$1{,}887\\text{ mm}^2$",
       "$1{,}537\\text{ mm}^2$"
     ],
     "answer": 3,
-    "explanation": "Given: $M_u = 240\\text{ kN}\\cdot\\text{m}$; $b = 320$, $d = 460\\text{ mm}$; $f'_c = 28$, $f_y = 415\\text{ MPa}$, $\\phi = 0.90$\nFormula: $R_n = \\dfrac{M_u}{\\phi b d^2}$; $\\rho = \\dfrac{0.85 f'_c}{f_y}\\left(1 - \\sqrt{1 - \\dfrac{2 R_n}{0.85 f'_c}}\\right)$; $A_s = \\rho b d$\nSubstitution: $R_n = 3.940\\text{ MPa}$; $\\rho = 0.01044$; $a = 83.7\\text{ mm}$, $\\epsilon_t = 0.0110 > 0.005$ ($\\phi = 0.90$ valid)\nAnswer: $A_s = 1{,}537\\text{ mm}^2$\n1,368 mm² omits $\\phi$ in $R_n$. 1,391 mm² uses $d = 500\\text{ mm}$ instead of $460\\text{ mm}$. 1,876 mm² uses $\\phi = 0.75$ instead of $0.90$.",
+    "explanation": "Given: $M_u = 240\\text{ kN}\\cdot\\text{m}$; $b = 320$, $d = 460\\text{ mm}$; $f'_c = 28$, $f_y = 415\\text{ MPa}$, $\\phi = 0.90$\nFormula: $R_n = \\dfrac{M_u}{\\phi b d^2}$; $\\rho = \\dfrac{0.85 f'_c}{f_y}\\left(1 - \\sqrt{1 - \\dfrac{2 R_n}{0.85 f'_c}}\\right)$; $A_s = \\rho b d$\nSubstitution: $R_n = 3.940\\text{ MPa}$; $\\rho = 0.01044$; $a = 83.7\\text{ mm}$, $\\epsilon_t = 0.0110 > 0.005$ ($\\phi = 0.90$ valid)\nAnswer: $A_s = 1{,}537\\text{ mm}^2$\n1,368 mm² omits $\\phi$ in $R_n$. 1,328 mm² uses $h = 520\\text{ mm}$ instead of $d = 460\\text{ mm}$. 1,887 mm² uses $\\phi = 0.75$ instead of $0.90$.",
     "difficulty": "medium",
     "topic": "Reinforced concrete: flexure",
     "reference": "NSCP 2015 (ACI 318-14 based), flexural design",
@@ -203,7 +209,7 @@
   },
   {
     "id": "cstr-197",
-    "question": "The reinforced concrete T-beam section shown has $b_f = 600\\text{ mm}$, $h_f = 80\\text{ mm}$, $b_w = 250\\text{ mm}$, $h = 780\\text{ mm}$, $d = 720\\text{ mm}$, and six $28\\text{ mm}$ diameter tension bars. Use $f'_c = 24\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ for a tension-controlled section). What is the design moment strength $\\phi M_n$?",
+    "question": "The reinforced concrete T-beam section shown has $b_f = 600\\text{ mm}$, $h_f = 80\\text{ mm}$, $b_w = 250\\text{ mm}$, $h = 810\\text{ mm}$, $d = 720\\text{ mm}$, and six $28\\text{ mm}$ diameter tension bars in two layers of three, with $d$ measured to the centroid of the tension steel. Use $f'_c = 24\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ for a tension-controlled section). What is the design moment strength $\\phi M_n$?",
     "options": [
       "$891.3\\text{ kN}\\cdot\\text{m}$",
       "$990.3\\text{ kN}\\cdot\\text{m}$",
@@ -225,14 +231,20 @@
         "bf": 600,
         "tf": 80,
         "bw": 250,
-        "h": 780
+        "h": 810
       },
       "bars": [
         {
-          "count": 6,
+          "count": 3,
           "dia": 28,
-          "y": 60,
-          "label": "6-28 mm"
+          "y": 63,
+          "label": "3-28 mm"
+        },
+        {
+          "count": 3,
+          "dia": 28,
+          "y": 117,
+          "label": "3-28 mm"
         }
       ],
       "d": 720
@@ -240,7 +252,7 @@
   },
   {
     "id": "cstr-198",
-    "question": "The doubly reinforced rectangular beam shown has $b = 300\\text{ mm}$, $h = 650\\text{ mm}$, $d = 580\\text{ mm}$, and $d' = 45\\text{ mm}$, with six $25\\text{ mm}$ tension bars and two $20\\text{ mm}$ compression bars. Use $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, $E_s = 200\\text{ GPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ when $\\epsilon_t \\ge 0.005$). Neglect concrete displaced by the compression steel. What is the design moment strength $\\phi M_n$?",
+    "question": "The doubly reinforced rectangular beam shown has $b = 300\\text{ mm}$, $h = 670\\text{ mm}$, $d = 580\\text{ mm}$, and $d' = 45\\text{ mm}$, with six $25\\text{ mm}$ tension bars in two layers of three ($d$ is to their centroid) and two $20\\text{ mm}$ compression bars. Use $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, $E_s = 200\\text{ GPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ when $\\epsilon_t \\ge 0.005$). Neglect concrete displaced by the compression steel. What is the design moment strength $\\phi M_n$?",
     "options": [
       "$610.9\\text{ kN}\\cdot\\text{m}$",
       "$549.8\\text{ kN}\\cdot\\text{m}$",
@@ -248,7 +260,7 @@
       "$397.1\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 1,
-    "explanation": "Given: $A_s = 2945.2\\text{ mm}^2$; $A'_s = 628.3\\text{ mm}^2$; $b = 300$, $d = 580$, $d' = 45\\text{ mm}$\nFormula: $a = \\dfrac{(A_s - A'_s)f_y}{0.85 f'_c b}$; $f'_s = 600\\dfrac{c - d'}{c} \\le f_y$; $\\phi M_n = \\phi[(A_s - A'_s)f_y(d - a/2) + A'_s f_y(d - d')]$\nSubstitution: $a = 179.6\\text{ mm}$, $c = 211.2\\text{ mm}$, $f'_s = 472.2\\text{ MPa} > f_y$ (yields), $\\epsilon_t = 0.0052 > 0.005$\nAnswer: $\\phi M_n = 549.8\\text{ kN}\\cdot\\text{m}$\n610.9 kN·m is $M_n$ without $\\phi$. 512.5 kN·m ignores the compression steel. 397.1 kN·m uses $\\phi = 0.65$.",
+    "explanation": "Given: $A_s = 2945.2\\text{ mm}^2$; $A'_s = 628.3\\text{ mm}^2$; $b = 300$, $d = 580$, $d' = 45\\text{ mm}$\nFormula: $a = \\dfrac{(A_s - A'_s)f_y}{0.85 f'_c b}$; $f'_s = 600\\dfrac{c - d'}{c} \\le f_y$; $\\phi M_n = \\phi[(A_s - A'_s)f_y(d - a/2) + A'_s f_y(d - d')]$\nSubstitution: $a = 179.6\\text{ mm}$, $c = 211.2\\text{ mm}$, $f'_s = 472.2\\text{ MPa} > f_y$ (yields), $\\epsilon_t = 0.0052 > 0.005$ even at $d$ (the extreme layer strains more)\nAnswer: $\\phi M_n = 549.8\\text{ kN}\\cdot\\text{m}$\n610.9 kN·m is $M_n$ without $\\phi$. 512.5 kN·m ignores the compression steel. 397.1 kN·m uses $\\phi = 0.65$.",
     "difficulty": "hard",
     "topic": "Reinforced concrete: flexure",
     "reference": "NSCP 2015 (ACI 318-14 based), doubly reinforced beams",
@@ -260,19 +272,25 @@
       "shape": {
         "kind": "rect",
         "b": 300,
-        "h": 650
+        "h": 670
       },
       "bars": [
         {
-          "count": 6,
+          "count": 3,
           "dia": 25,
-          "y": 70,
-          "label": "6-25 mm"
+          "y": 63,
+          "label": "3-25 mm"
+        },
+        {
+          "count": 3,
+          "dia": 25,
+          "y": 117,
+          "label": "3-25 mm"
         },
         {
           "count": 2,
           "dia": 20,
-          "y": 605,
+          "y": 625,
           "label": "2-20 mm"
         }
       ],
@@ -281,7 +299,7 @@
   },
   {
     "id": "cstr-199",
-    "question": "A doubly reinforced rectangular beam has $b = 300\\text{ mm}$, $d = 485\\text{ mm}$, and $d' = 75\\text{ mm}$, with five $25\\text{ mm}$ tension bars and four $25\\text{ mm}$ compression bars. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$, neglecting concrete displaced by compression steel. Under NSCP 2015 ($\\epsilon_{cu} = 0.003$), what is the stress $f'_s$ in the compression reinforcement at nominal strength?",
+    "question": "A doubly reinforced rectangular beam has $b = 300\\text{ mm}$, $d = 485\\text{ mm}$, and $d' = 75\\text{ mm}$, with five $25\\text{ mm}$ tension bars in two layers ($d$ is to their centroid) and four $25\\text{ mm}$ compression bars. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$, neglecting concrete displaced by compression steel. Under NSCP 2015 ($\\epsilon_{cu} = 0.003$), what is the stress $f'_s$ in the compression reinforcement at nominal strength?",
     "options": [
       "$415.0\\text{ MPa}$",
       "$110.8\\text{ MPa}$",
@@ -665,7 +683,7 @@
   },
   {
     "id": "cstr-219",
-    "question": "The simply supported reinforced concrete beam shown has a clear span of $6.0\\text{ m}$ between $400\\text{ mm}$ wide supports (A at $0\\text{ m}$, B at $6.0\\text{ m}$) and carries a uniform factored load of $w_u = 65\\text{ kN/m}$ (self-weight included). The beam has $b_w = 300\\text{ mm}$ and effective depth $d = 450\\text{ mm}$, and the support reactions compress the ends of the beam. Under NSCP 2015, what is the factored shear force $V_u$ at the critical section located $d$ from the face of the support?",
+    "question": "The simply supported reinforced concrete beam shown has a clear span of $6.0\\text{ m}$ between the faces of its supports A and B and carries a uniform factored load of $w_u = 65\\text{ kN/m}$ (self-weight included). The beam has $b_w = 300\\text{ mm}$ and effective depth $d = 450\\text{ mm}$, and the support reactions compress the ends of the beam. Under NSCP 2015, what is the factored shear force $V_u$ at the critical section located $d$ from the face of the support?",
     "options": [
       "$195.0\\text{ kN}$",
       "$165.8\\text{ kN}$",
@@ -873,12 +891,12 @@
     "question": "A solid rectangular normal-weight concrete beam has $b = 350\\text{ mm}$ and $h = 600\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ and $\\lambda = 1.0$. Under NSCP 2015 ($\\phi = 0.75$), torsion effects may be neglected if $T_u < \\phi T_{th}$, where $T_{th} = 0.083\\lambda\\sqrt{f'_c}\\left(\\dfrac{A_{cp}^2}{p_{cp}}\\right)$. What is the factored threshold torsion $\\phi T_{th}$?",
     "options": [
       "$30.40\\text{ kN}\\cdot\\text{m}$",
-      "$36.41\\text{ kN}\\cdot\\text{m}$",
+      "$10.19\\text{ kN}\\cdot\\text{m}$",
       "$15.29\\text{ kN}\\cdot\\text{m}$",
       "$7.65\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 3,
-    "explanation": "Given: $b = 350$, $h = 600\\text{ mm}$; $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$, $\\phi = 0.75$\nFormula: $A_{cp} = b h$; $p_{cp} = 2(b + h)$; $T_{th} = 0.083\\lambda\\sqrt{f'_c}\\left(\\dfrac{A_{cp}^2}{p_{cp}}\\right)$\nSubstitution: $A_{cp} = 210\\,000\\text{ mm}^2$; $p_{cp} = 1900\\text{ mm}$; $T_{th} = 10.19\\text{ kN}\\cdot\\text{m}$; $\\phi T_{th} = 0.75(10.19)$\nAnswer: $\\phi T_{th} = 7.65\\text{ kN}\\cdot\\text{m}$\n30.40 kN·m uses the cracking torsion coefficient $0.33$ instead of the threshold $0.083$. 36.41 kN·m omits the square on $A_{cp}$. 15.29 kN·m uses $b + h$ instead of $2(b + h)$ for $p_{cp}$.",
+    "explanation": "Given: $b = 350$, $h = 600\\text{ mm}$; $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$, $\\phi = 0.75$\nFormula: $A_{cp} = b h$; $p_{cp} = 2(b + h)$; $T_{th} = 0.083\\lambda\\sqrt{f'_c}\\left(\\dfrac{A_{cp}^2}{p_{cp}}\\right)$\nSubstitution: $A_{cp} = 210\\,000\\text{ mm}^2$; $p_{cp} = 1900\\text{ mm}$; $T_{th} = 10.19\\text{ kN}\\cdot\\text{m}$; $\\phi T_{th} = 0.75(10.19)$\nAnswer: $\\phi T_{th} = 7.65\\text{ kN}\\cdot\\text{m}$\n30.40 kN·m uses the cracking torsion coefficient $0.33$ instead of the threshold $0.083$. 10.19 kN·m is $T_{th}$ without $\\phi$. 15.29 kN·m uses $b + h$ instead of $2(b + h)$ for $p_{cp}$.",
     "difficulty": "medium",
     "topic": "Reinforced concrete: shear, torsion and development",
     "reference": "NSCP 2015 (ACI 318-14 based), threshold torsion",
@@ -921,7 +939,7 @@
   },
   {
     "id": "cstr-229",
-    "question": "A $16\\text{ mm}$ diameter epoxy-coated bottom deformed bar ($f_y = 415\\text{ MPa}$, $\\psi_t = 1.0$, $\\psi_e = 1.2$) is anchored in normal-weight concrete ($f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$) with clear spacing $\\ge 3 d_b$ and cover $\\ge d_b$. Using the simplified NSCP 2015 equation $l_d = \\dfrac{f_y \\psi_t \\psi_e}{2.1\\lambda\\sqrt{f'_c}} d_b \\ge 300\\text{ mm}$ for bars $20\\text{ mm}$ and smaller, what is the required tension development length $l_d$?",
+    "question": "A $16\\text{ mm}$ diameter epoxy-coated bottom deformed bar ($f_y = 415\\text{ MPa}$, $\\psi_t = 1.0$, $\\psi_e = 1.2$) is anchored in normal-weight concrete ($f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$) with clear spacing $\\ge 6 d_b$ and clear cover $\\ge 3 d_b$. Using the simplified NSCP 2015 equation $l_d = \\dfrac{f_y \\psi_t \\psi_e}{2.1\\lambda\\sqrt{f'_c}} d_b \\ge 300\\text{ mm}$ for bars $20\\text{ mm}$ and smaller, what is the required tension development length $l_d$?",
     "options": [
       "$598\\text{ mm}$",
       "$886\\text{ mm}$",
@@ -997,7 +1015,7 @@
       "Compatibility torsion is resisted solely by longitudinal bars without closed stirrups, whereas equilibrium torsion requires closed stirrups"
     ],
     "answer": 1,
-    "explanation": "In compatibility torsion (e.g., a spandrel beam twisted by slab rotation), torsional cracking softens the member and redistributes moments to adjacent elements, so $T_u$ may be capped at the cracking torsion; in equilibrium torsion, static equilibrium depends on the torque, so the full $T_u$ must be resisted.\nBoth types require closed stirrups and longitudinal torsion steel when $T_u \\ge \\phi T_{th}$.",
+    "explanation": "In compatibility torsion (e.g., a spandrel beam twisted by slab rotation), torsional cracking softens the member and redistributes moments to adjacent elements, so $T_u$ may be reduced to $\\phi T_{cr}$; in equilibrium torsion, static equilibrium depends on the torque, so the full $T_u$ must be resisted.\nBoth types require closed stirrups and longitudinal torsion steel when $T_u \\ge \\phi T_{th}$.",
     "difficulty": "hard",
     "topic": "Reinforced concrete: shear, torsion and development",
     "reference": "NSCP 2015 (ACI 318-14 based), equilibrium vs compatibility torsion",
@@ -1124,10 +1142,10 @@
       "$358.2\\text{ mm}$",
       "$322.8\\text{ mm}$",
       "$400.4\\text{ mm}$",
-      "$375.9\\text{ mm}$"
+      "$372.8\\text{ mm}$"
     ],
     "answer": 2,
-    "explanation": "Given: $P_u = 2800\\text{ kN}$; $\\rho_g = 0.025$; $f'_c = 28$, $f_y = 415\\text{ MPa}$, $\\phi = 0.65$\nFormula: $P_u = 0.80\\phi A_g\\left[0.85 f'_c (1 - \\rho_g) + f_y \\rho_g\\right]$; $b = \\sqrt{A_g}$\nSubstitution: $A_g = \\dfrac{2\\,800\\,000}{0.80(0.65)[0.85(28)(0.975) + 415(0.025)]} = 160\\,352\\text{ mm}^2$; $b = \\sqrt{160\\,352}$\nAnswer: $b = 400.4\\text{ mm}$\n358.2 mm omits the $0.80$ factor. 322.8 mm omits $\\phi = 0.65$. 375.9 mm uses spiral column factors ($0.85$ and $\\phi = 0.75$) or ignores steel area deduction inconsistently.",
+    "explanation": "Given: $P_u = 2800\\text{ kN}$; $\\rho_g = 0.025$; $f'_c = 28$, $f_y = 415\\text{ MPa}$, $\\phi = 0.65$\nFormula: $P_u = 0.80\\phi A_g\\left[0.85 f'_c (1 - \\rho_g) + f_y \\rho_g\\right]$; $b = \\sqrt{A_g}$\nSubstitution: $A_g = \\dfrac{2\\,800\\,000}{0.80(0.65)[0.85(28)(0.975) + 415(0.025)]} = 160\\,352\\text{ mm}^2$; $b = \\sqrt{160\\,352}$\nAnswer: $b = 400.4\\text{ mm}$\n358.2 mm omits the $0.80$ factor. 322.8 mm omits $\\phi = 0.65$. 372.8 mm uses the spiral value $\\phi = 0.75$ instead of $0.65$.",
     "difficulty": "medium",
     "topic": "Reinforced concrete: columns and footings",
     "reference": "NSCP 2015 (ACI 318-14 based), tied column sizing",
@@ -1522,10 +1540,10 @@
       "$2.581\\text{ m}$",
       "$2.390\\text{ m}$",
       "$3.024\\text{ m}$",
-      "$2.463\\text{ m}$"
+      "$2.461\\text{ m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $P = P_D + P_L = 1200\\text{ kN}$; $h = 0.5\\text{ m}$; soil above $= 1.0\\text{ m}$; $q_a = 210\\text{ kPa}$\nFormula: $q_{\\text{net}} = q_a - h\\gamma_c - (D_f - h)\\gamma_s$; $B = \\sqrt{\\dfrac{P}{q_{\\text{net}}}}$\nSubstitution: $q_{\\text{net}} = 210 - 0.5(23.6) - 1.0(18.0) = 180.2\\text{ kPa}$; $B = \\sqrt{1200/180.2}$\nAnswer: $B = 2.581\\text{ m}$\n2.390 m uses the gross allowable pressure $210\\text{ kPa}$ without deducting overburden. 3.024 m uses factored loads $1.2D + 1.6L$ to size the footing area. 2.463 m uses load combination $0.9D + 1.0L$.",
+    "explanation": "Given: $P = P_D + P_L = 1200\\text{ kN}$; $h = 0.5\\text{ m}$; soil above $= 1.0\\text{ m}$; $q_a = 210\\text{ kPa}$\nFormula: $q_{\\text{net}} = q_a - h\\gamma_c - (D_f - h)\\gamma_s$; $B = \\sqrt{\\dfrac{P}{q_{\\text{net}}}}$\nSubstitution: $q_{\\text{net}} = 210 - 0.5(23.6) - 1.0(18.0) = 180.2\\text{ kPa}$; $B = \\sqrt{1200/180.2}$\nAnswer: $B = 2.581\\text{ m}$\n2.390 m uses the gross allowable pressure $210\\text{ kPa}$ without deducting overburden. 3.024 m uses factored loads $1.2D + 1.6L$ to size the footing area. 2.461 m deducts the footing weight but not the soil above it.",
     "difficulty": "medium",
     "topic": "Reinforced concrete: columns and footings",
     "reference": "NSCP 2015 (ACI 318-14 based), spread footing sizing",
@@ -1746,7 +1764,7 @@
       "$5{,}712\\text{ kN}$"
     ],
     "answer": 1,
-    "explanation": "Given: $A_1 = 400(400) = 160\\,000\\text{ mm}^2$; $\\min(\\sqrt{A_2/A_1},\\ 2.0) = 2.0$; $f'_c = 28\\text{ MPa}$, $\\phi = 0.65$\nFormula: $\\phi B_n = \\phi (0.85 f'_c A_1) \\min\\left(\\sqrt{\\dfrac{A_2}{A_1}},\\ 2.0\\right)$\nSubstitution: $\\phi B_n = 0.65(0.85)(28)(160\\,000)(2.0)$\nAnswer: $\\phi B_n = 4{,}950\\text{ kN}$\n2,475 kN omits the confinement factor $2.0$ (which applies to the column base, not the footing). 7,616 kN is $B_n$ without $\\phi$. 5,712 kN uses $\\phi = 0.75$ instead of $0.65$.",
+    "explanation": "Given: $A_1 = 400(400) = 160\\,000\\text{ mm}^2$; $\\min(\\sqrt{A_2/A_1},\\ 2.0) = 2.0$; $f'_c = 28\\text{ MPa}$, $\\phi = 0.65$\nFormula: $\\phi B_n = \\phi (0.85 f'_c A_1) \\min\\left(\\sqrt{\\dfrac{A_2}{A_1}},\\ 2.0\\right)$\nSubstitution: $\\phi B_n = 0.65(0.85)(28)(160\\,000)(2.0)$\nAnswer: $\\phi B_n = 4{,}950\\text{ kN}$\n2,475 kN omits the factor $2.0$ allowed because the footing surface is much larger than the column. 7,616 kN is $B_n$ without $\\phi$. 5,712 kN uses $\\phi = 0.75$ instead of $0.65$.",
     "difficulty": "medium",
     "topic": "Reinforced concrete: columns and footings",
     "reference": "NSCP 2015 (ACI 318-14 based), concrete bearing strength",

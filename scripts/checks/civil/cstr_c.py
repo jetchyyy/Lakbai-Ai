@@ -16,11 +16,11 @@ def cstr_190():  # balanced steel ratio rho_b, %
 
 
 def cstr_191():  # transition-zone phi*Mn, kN-m
-    b, d, n, dia, fc, beta1, fy, es = 300, 485, 6, 28, 35, 0.80, 415, 200_000
+    b, d, dt, n, dia, fc, beta1, fy, es = 300, 485, 512, 6, 28, 35, 0.80, 415, 200_000
     area = n * pi * dia**2 / 4
     a = area * fy / (0.85 * fc * b)
     c = a / beta1
-    et = 0.003 * (d - c) / c
+    et = 0.003 * (dt - c) / c
     ety = fy / es
     phi = 0.65 + 0.25 * (et - ety) / (0.005 - ety)
     return phi * area * fy * (d - a / 2) / 1e6
