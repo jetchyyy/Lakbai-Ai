@@ -1,4 +1,4 @@
-"""Tests for scripts/validate-civil-board-slice.py and scripts/build-civil-board.py.
+"""Tests for scripts/validate-eng-board-slice.py and scripts/build-eng-board.py.
 
 Run: python3 -m unittest discover -s scripts/tests -v
 Each test builds a throwaway content root and points the scripts at it with CONTENT_ROOT.
@@ -77,7 +77,7 @@ class ValidateSlice(unittest.TestCase):
         self.addCleanup(self.root.tmp.cleanup)
 
     def check(self, items, needle=None, code='cstr', board=1, part=None):
-        rc, out = self.root.run('validate-civil-board-slice.py', code.upper(), self.root.part(code, board, items, part))
+        rc, out = self.root.run('validate-eng-board-slice.py', code.upper(), self.root.part(code, board, items, part))
         if needle is None:
             self.assertEqual(rc, 0, out)
         else:
@@ -99,7 +99,7 @@ class ValidateSlice(unittest.TestCase):
         path = self.root.part('cstr', 1, items)
         items[4]['answer'] = (items[4]['answer'] + 1) % 4  # key no longer matches the check file
         self.root.write('src/data/mockBoards/civil/parts/b01-cstr.json', items)
-        rc, out = self.root.run('validate-civil-board-slice.py', 'CSTR', path)
+        rc, out = self.root.run('validate-eng-board-slice.py', 'CSTR', path)
         self.assertNotEqual(rc, 0, out)
         self.assertIn('keyed option', out)
 
@@ -174,7 +174,7 @@ class BuildBoard(unittest.TestCase):
             self.root.part('cstr', 1, paper('cstr', part=part), part)
         self.root.part('cmst', 1, paper('cmst'))
         self.root.part('chge', 1, paper('chge'))
-        rc, out = self.root.run('build-civil-board.py', '1')
+        rc, out = self.root.run('build-eng-board.py', '1')
         self.assertEqual(rc, 0, out)
         for code in CODES:
             items = json.loads((self.root.r / f'src/data/mockBoards/civil/board-01/{code}.json').read_text())
@@ -183,7 +183,7 @@ class BuildBoard(unittest.TestCase):
     def test_writes_nothing_when_a_paper_is_missing_or_failing(self):
         self.root.part('cstr', 1, paper('cstr'))
         self.root.part('cmst', 1, paper('cmst', hard=0))
-        rc, out = self.root.run('build-civil-board.py', '1')
+        rc, out = self.root.run('build-eng-board.py', '1')
         self.assertNotEqual(rc, 0, out)
         self.assertIn('b01-cmst.json fails its checks', out)
         self.assertIn('missing b01-chge', out)

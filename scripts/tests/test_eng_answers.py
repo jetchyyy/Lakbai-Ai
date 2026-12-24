@@ -1,4 +1,4 @@
-"""Tests for scripts/check-civil-answers.py and the Civil rules in validate-cert-content.py.
+"""Tests for scripts/check-eng-answers.py and the Civil rules in validate-cert-content.py.
 
 Run: python3 -m unittest discover -s scripts/tests -v
 """
@@ -51,7 +51,7 @@ class CheckAnswers(Base):
     def check(self, items, checks, needle=None):
         self.root.write('src/data/quizzes/cstr.json', items)
         self.root.write('scripts/checks/civil/cstr.py', checks)
-        rc, out = self.root.run('check-civil-answers.py', 'CSTR')
+        rc, out = self.root.run('check-eng-answers.py', 'CSTR')
         if needle is None:
             self.assertEqual(rc, 0, out)
         else:
@@ -103,7 +103,7 @@ class CheckAnswers(Base):
                 # Same text four times: only the parse of the keyed option matters (the rest report "also matches").
                 self.root.write('src/data/quizzes/cstr.json', [item(options=(text,) * 4)])
                 self.root.write('scripts/checks/civil/cstr.py', f'def cstr_001():\n    return {value} * 1.0\n')
-                rc, out = self.root.run('check-civil-answers.py', 'CSTR')
+                rc, out = self.root.run('check-eng-answers.py', 'CSTR')
                 self.assertEqual(out.count('also matches'), 3, out)
                 self.assertNotIn('keyed option', out)
                 self.assertNotIn('no number', out)
@@ -111,12 +111,12 @@ class CheckAnswers(Base):
     def test_items_and_checks_arguments(self):
         items = self.root.write('x/items.json', [item()])
         checks = self.root.write('x/my-checks.py', 'def cstr_001():\n    return 5 * 4\n')
-        rc, out = self.root.run('check-civil-answers.py', 'cstr', '--items', items, '--checks', checks)
+        rc, out = self.root.run('check-eng-answers.py', 'cstr', '--items', items, '--checks', checks)
         self.assertEqual(rc, 0, out)
 
     def test_pilots_pass(self):
         for code in ('cstr', 'cmst', 'chge'):
-            p = subprocess.run([sys.executable, str(SCRIPTS / 'check-civil-answers.py'), code,
+            p = subprocess.run([sys.executable, str(SCRIPTS / 'check-eng-answers.py'), code,
                                 '--items', str(SCRIPTS / f'civil-pilot/{code}.json'),
                                 '--checks', str(SCRIPTS / f'checks/civil/pilot_{code}.py')], capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)

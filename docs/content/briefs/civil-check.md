@@ -7,14 +7,14 @@ Read first: `docs/content/briefs/civil.md`, `docs/content/choice-writing.md`, `d
 ## 1. Solve it blind
 Do not open `quizzes.json` or the checks file of your part before this step is finished.
 ```
-python3 scripts/build-civil-bank.py --blind <stem> > <scratch>/<stem>.json
+python3 scripts/build-eng-bank.py --blind <stem> > <scratch>/<stem>.json
 ```
 Work through every item from the question and figure alone. Set up each problem yourself and compute it in Python
 (batches of about 15 are fine); never guess from the options. Write `picks.json` in your scratch folder:
 `{"<id>": "<exact text of the option you chose>"}`. Keep a list of items where the stem lacks data, is ambiguous,
 allows two answers, matches no option, or disagrees with its figure. Then:
 ```
-python3 scripts/build-civil-bank.py --compare <stem> <scratch>/picks.json
+python3 scripts/build-eng-bank.py --compare <stem> <scratch>/picks.json
 ```
 
 ## 2. Settle every difference
@@ -36,14 +36,14 @@ option, key, explanation, figure and check together), or fix your own mistake. N
 ## Mock board slices
 Same steps, with the slice file in place of the stem in `--blind` and `--compare`. Checks are in
 `scripts/checks/civil/<slice stem>.py`; the final command is
-`python3 scripts/validate-civil-board-slice.py <CODE> <slice>`, which must print `OK`. Only touch the slice and its checks.
+`python3 scripts/validate-eng-board-slice.py <CODE> <slice>`, which must print `OK`. Only touch the slice and its checks.
 An item that is close to one in any practice bank file (`src/data/quizzes/{cstr,cmst,chge}.json`) or elsewhere on the
 board is replaced by a new one on the same topic, category and difficulty. Mind your exam-taker: is each item solvable
 in about 4 to 5 minutes, and is its difficulty label fair?
 
 ## 4. Finish
 Only touch `scripts/civil-bank/<stem>/` and `scripts/checks/civil/<stem with _>.py`. Keep ids, topics and counts.
-`python3 scripts/build-civil-bank.py --check <stem>` must print `PART OK`, and
+`python3 scripts/build-eng-bank.py --check <stem>` must print `PART OK`, and
 `npx vitest run src/lib/figures.test.ts src/components/common/RichText.test.ts` must pass. Commit (don't push):
 `fix(civil): <stem> independent check`, ending with `Co-Authored-By: Claude Code <noreply@anthropic.com>`.
 Final reply under 15 lines: SHA; items that differed and who was right; ids changed and why; ids that still need a

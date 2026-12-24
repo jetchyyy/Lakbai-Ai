@@ -43,7 +43,7 @@ Problems: about 85% (`cmst-a` 90%, `cmst-b` 50%). Figures: at least 25% of cstr 
 - A formula without `"math": true`.
 
 ## Finish
-`python3 scripts/validate-civil-board-slice.py <CODE> <slice>` prints OK and
+`python3 scripts/validate-eng-board-slice.py <CODE> <slice>` prints OK and
 `npx vitest run src/lib/figures.test.ts src/components/common/RichText.test.ts` passes. Commit, don't push:
 `content(civil): board N <slice>`, ending with `Co-Authored-By: Claude Code <noreply@anthropic.com>`.
 Final reply under 10 lines: SHA, counts, ids you are unsure about.

@@ -1,31 +1,32 @@
 #!/usr/bin/env python3
-"""Check one Civil mock-board slice (a paper, or half of one) before it is merged into a board.
+"""Check one engineering mock-board slice (a paper, or half of one) before it is merged into a board.
 
-Usage: python3 scripts/validate-civil-board-slice.py CSTR src/data/mockBoards/civil/parts/b01-cstr-a.json [--hard 0.30]
+Usage: python3 scripts/validate-eng-board-slice.py CSTR src/data/mockBoards/civil/parts/b01-cstr-a.json [--hard 0.30]
 
-The file name must be bNN-<code>.json (whole paper: CSTR 75, CMST 75, CHGE 50 items) or bNN-<code>-<a|b>.json
+The file name must be bNN-<code>.json (whole paper, sizes in scripts/engineering.py) or bNN-<code>-<a|b>.json
 (half: a is the first half of the ids, b the rest). Checks:
   - item fields and formats (formulas need math true); ids <code>-bNN-NNN inside the slice's range; optional `math` (boolean) and `figure`
-  - topics from docs/research/civil/topics.json
+  - topics from docs/research/<field>/topics.json
   - answer-length bias (scripts/check-choice-bias.py CODE --file FILE)
   - hard share within 5 points of 30% / 40% / 50% for boards 1 / 2 / 3 (--hard sets another target)
   - each answer letter A-D is the key for 16% to 34% of items
   - no item near-copies another item of this slice, the practice bank (src/data/quizzes/<code>.json), the other
     half of this board, or an EARLIER board (word and number overlap of stem, figure values and keyed option)
-  - every problem item's key matches its recomputed answer (scripts/check-civil-answers.py), with the checks
-    in scripts/checks/civil/<slice file stem>.py, e.g. b01-cstr-a.py
+  - every problem item's key matches its recomputed answer (scripts/check-eng-answers.py), with the checks
+    in scripts/checks/<field>/<slice file stem>.py, e.g. b01-cstr-a.py
 CONTENT_ROOT overrides the repo root (used by the tests).
 """
 import json, os, re, subprocess, sys
 from collections import Counter
 from pathlib import Path
 
+from engineering import FIGURES as ALL_FIGURES, SUBJECTS
+
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('CONTENT_ROOT') or SCRIPTS.parent)
-SIZES = {'CSTR': 75, 'CMST': 75, 'CHGE': 50}
 FIELDS = {'id', 'question', 'options', 'answer', 'explanation', 'difficulty', 'topic', 'reference', 'category'}
 OPTIONAL = {'math', 'figure'}
-FIGURES = {'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot'}
+FIGURES = ALL_FIGURES - {'picture'}
 # Overlap above which two items count as the same. Computation items share much more engineering wording.
 LIMIT_PROBLEM, LIMIT_OTHER = 0.70, 0.45
 STOP = set('the a an of to and is in for which what on be that at by or as this from are does how when will '
@@ -34,15 +35,16 @@ STOP = set('the a an of to and is in for which what on be that at by or as this 
 args = sys.argv[1:]
 code, path = args[0].upper(), Path(args[1])
 low = code.lower()
-if code not in SIZES:
-    sys.exit('CODE must be CSTR, CMST or CHGE')
+if code not in SUBJECTS:
+    sys.exit(f'CODE must be one of {", ".join(SUBJECTS)}')
+field, track = SUBJECTS[code]['field'], SUBJECTS[code]['track']
 m = re.fullmatch(rf'b(\d{{2}})-{low}(?:-([ab]))?\.json', path.name)
 if not m:
     sys.exit(f'file name must look like b01-{low}.json or b01-{low}-a.json (got {path.name})')
 board, part = int(m.group(1)), m.group(2)
 if board not in (1, 2, 3):
     sys.exit('board must be 01, 02 or 03')
-size = SIZES[code]
+size = SUBJECTS[code]['size']
 half = (size + 1) // 2
 lo, hi = {None: (1, size), 'a': (1, half), 'b': (half + 1, size)}[part]
 target = float(args[args.index('--hard') + 1]) if '--hard' in args else {1: 0.30, 2: 0.40, 3: 0.50}[board]
@@ -55,7 +57,7 @@ def need(cond, msg):
 qs = json.loads(path.read_text())
 n = max(len(qs), 1)
 need(len(qs) == hi - lo + 1, f'slice needs exactly {hi - lo + 1} items (got {len(qs)})')
-topics = json.loads((ROOT / 'docs/research/civil/topics.json').read_text())[code]
+topics = json.loads((ROOT / f'docs/research/{field}/topics.json').read_text())[code]
 
 ids = [q.get('id') for q in qs]
 need(len(set(ids)) == len(ids), 'duplicate ids')
@@ -93,11 +95,11 @@ r = subprocess.run([sys.executable, str(SCRIPTS / 'check-choice-bias.py'), code,
                    env={**os.environ, 'CONTENT_ROOT': str(ROOT)}, capture_output=True, text=True)
 print(r.stdout.strip() + r.stderr.strip())
 need(r.returncode == 0, 'check-choice-bias.py failed')
-r = subprocess.run([sys.executable, str(SCRIPTS / 'check-civil-answers.py'), code, '--items', str(path),
-                    '--checks', str(ROOT / f'scripts/checks/civil/{path.stem}.py')],
+r = subprocess.run([sys.executable, str(SCRIPTS / 'check-eng-answers.py'), code, '--items', str(path),
+                    '--checks', str(ROOT / f'scripts/checks/{field}/{path.stem}.py')],
                    capture_output=True, text=True)
 print(r.stdout.strip() + r.stderr.strip())
-need(r.returncode == 0, 'check-civil-answers.py failed')
+need(r.returncode == 0, 'check-eng-answers.py failed')
 
 hard = sum(q['difficulty'] == 'hard' for q in qs) / n
 need(abs(hard - target) <= 0.05 + 1e-9, f'{hard:.0%} hard items (board {board} needs {target:.0%}, within 5 points)')
@@ -118,9 +120,9 @@ def sig(q):
     text = f"{q['question']} {q['options'][q['answer']]} {values(q.get('figure', {}))}".lower()
     return {w for w in re.findall(r'\d+(?:\.\d+)?|[^\W\d_]+', text) if w not in STOP and (len(w) > 1 or w.isdigit())}
 
-civil = ROOT / 'src/data/mockBoards/civil'
+boards = ROOT / f'src/data/mockBoards/{track}'
 others = [ROOT / f'src/data/quizzes/{low}.json']
-for f in sorted((civil / 'parts').glob(f'b*-{low}*.json')):
+for f in sorted((boards / 'parts').glob(f'b*-{low}*.json')):
     fm = re.fullmatch(rf'b(\d{{2}})-{low}(?:-([ab]))?\.json', f.name)
     if not fm:
         continue
@@ -128,7 +130,7 @@ for f in sorted((civil / 'parts').glob(f'b*-{low}*.json')):
     # Same board: only the other half (a whole file and its halves hold the same items).
     if ob < board or (ob == board and part and op and op != part):
         others.append(f)
-others += [f for f in sorted(civil.glob(f'board-*/{low}.json')) if int(f.parent.name.split('-')[1]) < board]
+others += [f for f in sorted(boards.glob(f'board-*/{low}.json')) if int(f.parent.name.split('-')[1]) < board]
 
 mine = [(q, sig(q)) for q in qs]
 pool = [(o, sig(o), f.name) for f in others if f.exists() for o in json.loads(f.read_text())]

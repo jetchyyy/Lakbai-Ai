@@ -1,23 +1,32 @@
 #!/usr/bin/env python3
-"""Join a Civil mock board's checked slices into the files the app loads.
+"""Join an engineering mock board's checked slices into the files the app loads.
 
-Usage: python3 scripts/build-civil-board.py 1
+Usage: python3 scripts/build-eng-board.py 1          # Civil
+       python3 scripts/build-eng-board.py 1 ree      # or rme
 
-For each of CSTR, CMST and CHGE, reads src/data/mockBoards/civil/parts/b01-<code>.json, or the halves
-b01-<code>-a.json + b01-<code>-b.json, checks each with scripts/validate-civil-board-slice.py, then writes
-src/data/mockBoards/civil/board-01/<code>.json sorted by id. Ids are kept as written (answer checks are keyed
-by them). Nothing is written unless all three papers pass.
+For each paper of the track, reads src/data/mockBoards/<track>/parts/b01-<code>.json, or the halves
+b01-<code>-a.json + b01-<code>-b.json, checks each with scripts/validate-eng-board-slice.py, then writes
+src/data/mockBoards/<track>/board-01/<code>.json sorted by id. Ids are kept as written (answer checks are keyed
+by them). Nothing is written unless every paper passes. Electrical papers must also hold exactly
+the official number of items per topic (`weights` in docs/research/electrical/topics.json).
 """
 import json, os, subprocess, sys
+from collections import Counter
 from pathlib import Path
+
+from engineering import SUBJECTS, track_papers
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('CONTENT_ROOT') or SCRIPTS.parent)
 board = int(sys.argv[1])
+track = sys.argv[2] if len(sys.argv) > 2 else 'civil'
+if not track_papers(track):
+    sys.exit('track must be civil, ree or rme')
 tag = f'b{board:02d}'
-parts = ROOT / 'src/data/mockBoards/civil/parts'
+parts = ROOT / f'src/data/mockBoards/{track}/parts'
 papers, failed = {}, False
-for code, size in (('CSTR', 75), ('CMST', 75), ('CHGE', 50)):
+for code in track_papers(track):
+    size = SUBJECTS[code]['size']
     low = code.lower()
     whole = parts / f'{tag}-{low}.json'
     halves = [parts / f'{tag}-{low}-{s}.json' for s in ('a', 'b')]
@@ -33,7 +42,7 @@ for code, size in (('CSTR', 75), ('CMST', 75), ('CHGE', 50)):
         continue
     items = []
     for f in files:
-        r = subprocess.run([sys.executable, str(SCRIPTS / 'validate-civil-board-slice.py'), code, str(f)],
+        r = subprocess.run([sys.executable, str(SCRIPTS / 'validate-eng-board-slice.py'), code, str(f)],
                            env={**os.environ, 'CONTENT_ROOT': str(ROOT)}, capture_output=True, text=True)
         if r.returncode != 0:
             print(f'{f.name} fails its checks:\n{r.stdout}{r.stderr}'); failed = True
@@ -45,7 +54,13 @@ if failed:
 for low, (items, size) in papers.items():
     if len(items) != size or len({q['id'] for q in items}) != size:
         sys.exit(f'{low}: needs {size} items with distinct ids (got {len(items)})')
-out = ROOT / f'src/data/mockBoards/civil/board-{board:02d}'
+    if SUBJECTS[low.upper()]['field'] == 'electrical':
+        official = json.loads((ROOT / 'docs/research/electrical/topics.json').read_text())['weights'][low.upper()]
+        got = Counter(q['topic'] for q in items)
+        off = [f'{t}: {got[t]} (needs {n})' for t, n in official.items() if got[t] != n]
+        if off:
+            sys.exit(f'{low}: topic counts differ from the official table: ' + '; '.join(off))
+out = ROOT / f'src/data/mockBoards/{track}/board-{board:02d}'
 out.mkdir(parents=True, exist_ok=True)
 for low, (items, _) in papers.items():
     items.sort(key=lambda q: q['id'])

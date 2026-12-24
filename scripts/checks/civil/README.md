@@ -3,14 +3,14 @@
 Every `problem` item has a small Python function that recomputes its answer. They are not part of the app.
 
 ```
-python3 scripts/check-civil-answers.py CSTR                                        # practice bank
-python3 scripts/check-civil-answers.py CSTR --items part.json --checks part.py     # any file
+python3 scripts/check-eng-answers.py CSTR                                        # practice bank
+python3 scripts/check-eng-answers.py CSTR --items part.json --checks part.py     # any file
 ```
 
 | Items file | Checks file here |
 |---|---|
 | `src/data/quizzes/<code>.json` | `pilot_<code>.py`, `<code>.py` and every `<code>_*.py`, loaded together |
-| `src/data/mockBoards/civil/parts/bNN-<code>[-a|-b].json` | same stem, e.g. `b01-cstr-a.py` (run by `validate-civil-board-slice.py`) |
+| `src/data/mockBoards/civil/parts/bNN-<code>[-a|-b].json` | same stem, e.g. `b01-cstr-a.py` (run by `validate-eng-board-slice.py`) |
 | `scripts/civil-pilot/<code>.json` | `pilot_<code>.py` |
 | `scripts/civil-bank/<stem>/quizzes.json` | `<stem with _>.py`, e.g. `cstr_a.py` |
 

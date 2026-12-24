@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Recompute every Civil 'problem' item and compare it with the answer key.
+"""Recompute every engineering 'problem' item and compare it with the answer key.
 
-Usage: python3 scripts/check-civil-answers.py CSTR [--items path.json] [--checks path.py]
-Defaults: src/data/quizzes/cstr.json and every scripts/checks/civil/{pilot_cstr,cstr,cstr_*}.py (under CONTENT_ROOT when set).
+Usage: python3 scripts/check-eng-answers.py CSTR [--items path.json] [--checks path.py]
+Defaults: src/data/quizzes/cstr.json and every scripts/checks/<field>/{pilot_cstr,cstr,cstr_*}.py (under CONTENT_ROOT when set).
 
 Every item with category "problem" needs a function named after its id with dashes as underscores
 (cstr-001 -> cstr_001) that computes the answer from the givens, in the unit of the options.
 Fails when the function is missing, raises, or only returns a literal; when the keyed option is not within
 1% of the result (0.005 when the result is zero); when any other option is; or when the options do not all
-carry the same unit (the text around the number). See scripts/checks/civil/README.md.
+carry the same unit (the text around the number). A function may return a complex number: the options are then
+read as phasors, `3 - j4`, `j12` or `5\\angle -30^\\circ`. See scripts/checks/civil/README.md.
 """
-import argparse, ast, importlib.util, json, math, os, re, sys
+import argparse, ast, cmath, importlib.util, json, math, os, re, sys
 from pathlib import Path
+
+from engineering import SUBJECTS
 
 ROOT = Path(os.environ.get('CONTENT_ROOT') or Path(__file__).resolve().parent.parent)
 
@@ -55,6 +58,21 @@ def read_option(text):
     unit = unit.replace('\\cdot', '·').replace('⋅', '·').replace('²', '^2').replace('³', '^3')
     unit = re.sub(r'\\(?:text|mathrm|textrm)(?![A-Za-z])', '', unit)
     return value, re.sub(r'[\s{}]', '', unit)
+
+
+def read_phasor(text):
+    """(complex value, unit) from an option written in rectangular or polar form, or None."""
+    s = text.replace('$', '').replace('−', '-').replace('\\angle', '∠')
+    s = re.sub(r'(?<=\d)(?:\{,\}|\\,|,)(?=\d{3}(?!\d))', '', s)
+    s = re.sub(r'\\(?:left|right|text|mathrm|textrm)(?![A-Za-z])|\\[,;:! ]|~|[\s{}]', '', s)
+    s = re.sub(r'\^?\\circ|\\degree', '°', s)
+    if m := re.match(rf'([+-]?{NUM})∠([+-]?{NUM})°', s):
+        return cmath.rect(float(m[1]), math.radians(float(m[2]))), s[m.end():]
+    if m := re.match(rf'\(?([+-]?{NUM})([+-])j({NUM})\)?', s):
+        return complex(float(m[1]), float(m[2] + m[3])), s[m.end():]
+    if m := re.match(rf'([+-]?)j({NUM})', s):
+        return complex(0, float(m[1] + m[2])), s[m.end():]
+    return None
 
 
 def is_literal(node, env, seen=()):
@@ -107,6 +125,7 @@ def load_checks(path):
     spec = importlib.util.spec_from_file_location('civil_checks', path)
     module = importlib.util.module_from_spec(spec)
     sys.dont_write_bytecode = True
+    sys.path.insert(0, str(path.parent))  # checks may import a helper beside them, e.g. netlist
     spec.loader.exec_module(module)
     return module, literal_functions(source)
 
@@ -124,7 +143,8 @@ def check_item(q, module, literal):
         result = fn()
     except Exception as e:
         return [f'{i}: {name} raised {type(e).__name__}: {e}']
-    if isinstance(result, bool) or not isinstance(result, (int, float)) or not math.isfinite(result):
+    phasor = isinstance(result, complex)
+    if isinstance(result, bool) or not isinstance(result, (int, float, complex)) or not cmath.isfinite(result):
         return [f'{i}: {name} did not return a number (got {result!r})']
     tol = 0.005 if abs(result) < 1e-6 else 0.01 * abs(result)
     options, key = q.get('options') or [], q.get('answer')
@@ -133,9 +153,9 @@ def check_item(q, module, literal):
     errors, units = [], set()
     for k, text in enumerate(options):
         letter = 'ABCDEF'[k]
-        read = read_option(str(text))
+        read = (read_phasor if phasor else read_option)(str(text))
         if read is None:
-            errors.append(f'{i}: no number at the start of option {letter}: {text}')
+            errors.append(f'{i}: no {"phasor" if phasor else "number"} at the start of option {letter}: {text}')
             continue
         value, unit = read
         units.add(unit)
@@ -151,14 +171,14 @@ def check_item(q, module, literal):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('code', type=str.upper, choices=('CSTR', 'CMST', 'CHGE'))
+    ap.add_argument('code', type=str.upper, choices=tuple(SUBJECTS))
     ap.add_argument('--items', type=Path)
     ap.add_argument('--checks', type=Path)
     args = ap.parse_args()
     low = args.code.lower()
     items = json.loads((args.items or ROOT / f'src/data/quizzes/{low}.json').read_text())
     problems = [q for q in items if q.get('category') == 'problem']
-    folder = ROOT / 'scripts/checks/civil'
+    folder = ROOT / f'scripts/checks/{SUBJECTS[args.code]["field"]}'
     paths = [args.checks] if args.checks else [
         p for p in [folder / f'pilot_{low}.py', folder / f'{low}.py', *sorted(folder.glob(f'{low}_*.py'))] if p.is_file()]
     errors, module, literal = [], None, set()

@@ -32,7 +32,7 @@ and 25% with a figure; `cmst-a` 85% `problem`, `cmst-b` 65%, `cmst-c` 35% (compu
 PERT, equipment production; the rest concept items). Values tagged "[W] memory" in the notes are unverified: put the
 value in the stem as a given, or leave the item out.
 
-Check command (must print `PART OK`): `python3 scripts/build-civil-bank.py --check <stem>`
+Check command (must print `PART OK`): `python3 scripts/build-eng-bank.py --check <stem>`
 Drawings and formulas: `npx vitest run src/lib/figures.test.ts src/components/common/RichText.test.ts`
 
 ## Targets per subject (practice bank)
@@ -275,11 +275,11 @@ for boards 1 / 2 / 3.
 
 ## CHECKS (fix until clean)
 ```
-python3 scripts/check-civil-answers.py __CODE__ --items <your items> --checks scripts/checks/civil/__FILE__.py
+python3 scripts/check-eng-answers.py __CODE__ --items <your items> --checks scripts/checks/civil/__FILE__.py
 python3 scripts/validate-cert-content.py __CODE__ quizzes <your part>      # one part: per-item rules
 python3 scripts/validate-cert-content.py __CODE__ all                      # the full merged files
 python3 scripts/check-choice-bias.py __CODE__ --file <your items> --list
-python3 scripts/validate-civil-board-slice.py __CODE__ <your slice>        # board slices only
+python3 scripts/validate-eng-board-slice.py __CODE__ <your slice>        # board slices only
 ```
 Then re-read every item as an examiner: one best answer, all data given, figure matches, nothing guessable.
 

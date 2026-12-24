@@ -1,23 +1,38 @@
 #!/usr/bin/env python3
-"""Merge the Civil writers' parts into the practice bank, or check one part.
+"""Merge the engineering writers' parts into the practice bank, or check one part.
 
-  python3 scripts/build-civil-bank.py --check cstr-a    # one writer's part
-  python3 scripts/build-civil-bank.py CSTR              # pilot + every part -> src/data/*/cstr.json
-  python3 scripts/build-civil-bank.py --blind cstr-a    # print the part's questions without answers
+  python3 scripts/build-eng-bank.py --check cstr-a    # one writer's part
+  python3 scripts/build-eng-bank.py CSTR              # pilot + every part -> src/data/*/cstr.json
+  python3 scripts/build-eng-bank.py --blind cstr-a    # print the part's questions without answers
   (--blind and --compare also take a questions file, e.g. src/data/mockBoards/civil/parts/b01-cstr-a.json)
-  python3 scripts/build-civil-bank.py --compare cstr-a picks.json   # {"cstr-011": "<the exact text of the option>", ...}
+  python3 scripts/build-eng-bank.py --compare cstr-a picks.json   # {"cstr-011": "<the exact text of the option>", ...}
 
-A part is scripts/civil-bank/<stem>/{quizzes,flashcards,glossary,lightning}.json. Its topics, id ranges and
-counts are in scripts/civil-bank/plan.json. Answer checks: scripts/checks/civil/<stem with _>.py.
+A part is scripts/<field>-bank/<stem>/{quizzes,flashcards,glossary,lightning}.json, where <field> is civil or
+electrical (scripts/engineering.py). Its topics, id ranges and counts are in scripts/<field>-bank/plan.json.
+Answer checks: scripts/checks/<field>/<stem with _>.py.
 """
 import json, random, re, subprocess, sys
 from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from engineering import SUBJECTS
+
 ROOT = Path(__file__).resolve().parent.parent
-BANK = ROOT / 'scripts/civil-bank'
-PLAN = json.loads((BANK / 'plan.json').read_text())
+
+
+def field_of(stem):
+    return SUBJECTS[stem.split('-')[0].upper()]['field']
+
+
+def bank(stem):
+    return ROOT / f'scripts/{field_of(stem)}-bank'
+
+
+def plan(stem):
+    return json.loads((bank(stem) / 'plan.json').read_text())
+
+
 KINDS = {'quizzes': '', 'flashcards': 'fc-', 'glossary': 'gl-', 'lightning': 'lt-'}
 FIELDS = {
     'flashcards': {'id', 'subjectCode', 'question', 'answer', 'topic'},
@@ -40,7 +55,7 @@ def shuffled(q):
 
 def load(stem, kind):
     """A bank part by stem, or (for --blind and --compare) any questions file, such as a mock board slice."""
-    path = Path(stem) if stem.endswith('.json') else BANK / stem / f'{kind}.json'
+    path = Path(stem) if stem.endswith('.json') else bank(stem) / stem / f'{kind}.json'
     return json.loads(path.read_text()) if path.is_file() else []
 
 
@@ -49,7 +64,7 @@ def run(*args):
 
 
 def check(stem):
-    part, errors = PLAN[stem], []
+    part, errors = plan(stem)[stem], []
     low = stem.split('-')[0]
     for kind, prefix in KINDS.items():
         items = load(stem, kind)
@@ -94,11 +109,11 @@ def check(stem):
     for e in errors:
         print(' -', e)
     code = low.upper()
-    quiz = BANK / stem / 'quizzes.json'
+    quiz = bank(stem) / stem / 'quizzes.json'
     ok = run('scripts/validate-cert-content.py', code, 'quizzes', quiz)
     problems = [q for q in load(stem, 'quizzes') if q.get('category') == 'problem']
     if problems:
-        ok &= run('scripts/check-civil-answers.py', code, '--items', quiz, '--checks', f'scripts/checks/civil/{stem.replace("-", "_")}.py')
+        ok &= run('scripts/check-eng-answers.py', code, '--items', quiz, '--checks', f'scripts/checks/{field_of(stem)}/{stem.replace("-", "_")}.py')
     ok &= run('scripts/check-choice-bias.py', code, '--file', quiz)
     print('PART OK' if ok and not errors else f'{len(errors)} part problem(s)')
     return ok and not errors
@@ -106,9 +121,10 @@ def check(stem):
 
 def build(code):
     low = code.lower()
-    stems = [s for s in PLAN if s.split('-')[0] == low]
+    stems = [s for s in plan(low) if s.split('-')[0] == low]
+    pilot = ROOT / f'scripts/civil-pilot/{low}.json'
     for kind in KINDS:
-        items = json.loads((ROOT / f'scripts/civil-pilot/{low}.json').read_text()) if kind == 'quizzes' else []
+        items = json.loads(pilot.read_text()) if kind == 'quizzes' and pilot.is_file() else []
         for s in stems:
             items += [shuffled(q) for q in load(s, kind)] if kind == 'quizzes' else load(s, kind)
         ids = Counter(i['id'] for i in items)
@@ -125,7 +141,7 @@ def build(code):
         out = ROOT / f'src/data/{kind}/{low}.json'
         out.write_text(json.dumps(items, indent=2, ensure_ascii=False) + '\n')
         print(f'{kind}: {len(items)}')
-    return run('scripts/validate-cert-content.py', code, 'all') & run('scripts/check-civil-answers.py', code)
+    return run('scripts/validate-cert-content.py', code, 'all') & run('scripts/check-eng-answers.py', code)
 
 
 def blind(stem):
