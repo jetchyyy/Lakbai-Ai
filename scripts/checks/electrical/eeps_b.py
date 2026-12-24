@@ -130,3 +130,92 @@ def eeps_095():
     f0 = _peak(cur, 100.0, 2000.0)
     half = cur(f0) / sqrt(2)
     return _root(lambda f: cur(f) - half, f0, f0 + 200) - _root(lambda f: cur(f) - half, f0 - 200, f0)
+
+
+def eeps_096():
+    r, l, c = 8, 10e-3, 20e-6
+    y = lambda w: (1 / (r + 1j * w * l) + 1j * w * c).imag
+    return _root(y, 500.0, 5000.0) / (2 * pi)
+
+
+def _wye(vphase, za, zb, zc, neutral=True):
+    """Line currents of a wye load on a balanced abc source of phase voltage vphase."""
+    parts = [('V', 'a', 0, polar(vphase, 0)), ('V', 'b', 0, polar(vphase, -120)), ('V', 'c', 0, polar(vphase, 120)),
+             ('R', 'a', 'n', za), ('R', 'b', 'n', zb), ('R', 'c', 'n', zc)]
+    if neutral:
+        parts.append(('V', 'n', 0, 0))
+    return solve(parts)
+
+
+def eeps_098():
+    _, i = _wye(400 / sqrt(3), 8 + 6j, 8 + 6j, 8 + 6j)
+    return abs(i[3])
+
+
+def eeps_099():
+    a, b, c = polar(230, 0), polar(230, -120), polar(230, 120)
+    _, i = solve([('V', 'a', 0, a / (1 - polar(1, -120))), ('V', 'b', 0, b / (1 - polar(1, -120))),
+                  ('V', 'c', 0, c / (1 - polar(1, -120))), ('R', 'a', 'b', 12 + 9j), ('R', 'b', 'c', 12 + 9j),
+                  ('R', 'c', 'a', 12 + 9j)])
+    return abs(i[0])
+
+
+def eeps_100():
+    r = (400 / sqrt(3)) ** 2 / (6000 / 3)
+    return 3 * 400 ** 2 / r / 1000
+
+
+def eeps_101():
+    _, i = solve([('V', 'a', 0, 230), ('R', 'a', 'b', 0.5 + 1j), ('R', 'b', 0, 11.5 + 8j)])
+    return abs(i[2] * (11.5 + 8j)) * sqrt(3)
+
+
+def eeps_102():
+    def diff(phi):
+        w1 = cos(radians(30) - phi)
+        w2 = cos(radians(30) + phi)
+        return w1 / w2 - 8 / 3
+    return cos(_root(diff, 0.0, radians(59)))
+
+
+def eeps_103():
+    s = 10e3 / 0.4
+    phi = acos(0.4)
+    il = s / (sqrt(3) * 400)
+    return 400 * il * cos(phi + radians(30)) / 1000
+
+
+def eeps_104():
+    r = 400 ** 2 / 9000                                    # each wye element: 3 kW at 230.9 V
+    r = (400 / sqrt(3)) ** 2 / 3000
+    return 400 ** 2 / (2 * r) / 1000
+
+
+def eeps_105():
+    _, i = _wye(230, 23, 230 / 6, 57.5)
+    return abs(i[6])
+
+
+def eeps_106():
+    v, _ = _wye(230, 10, 20, 20, neutral=False)
+    return abs(v['n'])
+
+
+def eeps_107():
+    iab, ica = polar(10, -30), polar(8, 120)
+    return complex(iab - ica)
+
+
+def eeps_109():
+    return _rms(lambda t: 100 + 80 * sin(t) + 60 * sin(3 * t), 2 * pi)
+
+
+def eeps_110():
+    v = lambda t: 200 * sin(t) + 40 * sin(5 * t)
+    i = lambda t: 10 * sin(t - radians(30)) + 2 * sin(5 * t - radians(60))
+    return _integral(lambda t: v(t) * i(t), 0.0, 2 * pi) / (2 * pi)
+
+
+def eeps_111():
+    z = lambda h: abs(10 + 1j * h * 5)
+    return sqrt((100 / z(1)) ** 2 + (30 / z(3)) ** 2)
