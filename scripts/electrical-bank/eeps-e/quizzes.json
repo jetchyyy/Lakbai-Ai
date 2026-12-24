@@ -9,7 +9,7 @@
    "$44.1\\text{ Ω}$"
   ],
   "answer": 1,
-  "explanation": "Given: $S_b = 100$ MVA, $V_b = 115$ kV\nFormula: $Z_b = V_{LL}^2/S_{3\\phi}$\nSubstitution: $115^2/100$\nAnswer: $132\\text{ Ω}$\n$397\\text{ Ω}$ pairs the line voltage with the single-phase MVA. $44.1\\text{ Ω}$ pairs the phase voltage with the three-phase MVA. $1150\\text{ Ω}$ divides kilovolts by MVA without squaring.",
+  "explanation": "Given: $S_b = 100$ MVA, $V_b = 115$ kV\nFormula: $Z_b = V_{LL}^2/S_{3\\phi}$\nSubstitution: $115^2/100$\nAnswer: $132\\text{ Ω}$\n$397\\text{ Ω}$ pairs the line voltage with the single-phase MVA. $44.1\\text{ Ω}$ pairs the phase voltage with the three-phase MVA. $1150\\text{ Ω}$ divides the voltage in volts by the MVA figure without squaring.",
   "difficulty": "easy",
   "topic": "Power system analysis",
   "reference": "Per unit: base quantities",
@@ -180,13 +180,13 @@
   "id": "eeps-328",
   "question": "A load draws $1.0$ pu current at $0.80$ lagging from a bus held at $1.0$ pu, through the reactance shown. What is the exact sending-end voltage magnitude?",
   "options": [
-   "$1.090\\text{ pu}$",
-   "$1.150\\text{ pu}$",
+   "$1.240\\text{ pu}$",
+   "$1.400\\text{ pu}$",
    "$1.281\\text{ pu}$",
    "$0.8246\\text{ pu}$"
   ],
   "answer": 2,
-  "explanation": "Given: $I = 1\\angle -36.87^\\circ$, $X = 0.40$ pu\nFormula: $V_s = V_r + jXI$\nSubstitution: $1 + 0.40\\angle 53.13^\\circ = 1.24 + j0.32$\nAnswer: $1.281\\text{ pu}$\n$1.150\\text{ pu}$ adds the reactive drop arithmetically. $1.090\\text{ pu}$ keeps only the in-phase part of the drop. $0.8246\\text{ pu}$ uses a leading power factor.",
+  "explanation": "Given: $I = 1\\angle -36.87^\\circ$, $X = 0.40$ pu\nFormula: $V_s = V_r + jXI$\nSubstitution: $1 + 0.40\\angle 53.13^\\circ = 1.24 + j0.32$\nAnswer: $1.281\\text{ pu}$\n$1.400\\text{ pu}$ adds the reactive drop arithmetically. $1.240\\text{ pu}$ keeps only the in-phase part of the drop. $0.8246\\text{ pu}$ uses a leading power factor.",
   "difficulty": "medium",
   "topic": "Power system analysis",
   "reference": "Per unit: voltage drop",
@@ -782,7 +782,7 @@
    "$AB - CD = 1$"
   ],
   "answer": 2,
-  "explanation": "Reciprocity gives $AD - BC = 1$; a symmetrical line also has $A = D$.\nThe other expressions mix constants of different dimensions or change the sign, and fail even for a simple series impedance with $A = D = 1$, $C = 0$.",
+  "explanation": "Reciprocity gives $AD - BC = 1$; a symmetrical line also has $A = D$.\nA series impedance ($A = D = 1$, $C = 0$) disproves $AB - CD = 1$ and $AC - BD = 0$. $AD + BC = 1$ has the sign wrong and fails once both $B$ and $C$ are nonzero.",
   "difficulty": "easy",
   "topic": "Power system analysis",
   "reference": "Transmission lines: ABCD constants",
@@ -1172,7 +1172,7 @@
  },
  {
   "id": "eeps-363",
-  "question": "For the system shown, with all emfs at $1.0$ pu and no load current, what is the three-phase fault current at bus 2?",
+  "question": "For the system shown, with all emfs at $1.0$ pu, no load current and an infinite bus at bus 3, what is the three-phase fault current at bus 2?",
   "options": [
    "$3.33\\text{ pu}$",
    "$1.67\\text{ pu}$",
@@ -1260,7 +1260,7 @@
  },
  {
   "id": "eeps-365",
-  "question": "A solidly grounded $20\\text{ MVA}$, $13.8\\text{ kV}$ generator has $X_1 = 0.25$, $X_2 = 0.20$ and $X_0 = 0.10$ pu. What is the current in amperes of the faulted phase for a line-to-ground fault at its terminals, given in kA?",
+  "question": "A solidly grounded $20\\text{ MVA}$, $13.8\\text{ kV}$ generator has $X_1 = 0.25$, $X_2 = 0.20$ and $X_0 = 0.10$ pu. What current, in kA, flows in the faulted phase for a line-to-ground fault at its terminals?",
   "options": [
    "$3.35\\text{ kA}$",
    "$4.56\\text{ kA}$",
@@ -1436,95 +1436,56 @@
  },
  {
   "id": "eeps-369",
-  "question": "In the circuit shown, a bolted three-phase fault occurs at the common bus. Both emfs are $1.0$ pu. What total current flows into the fault?",
+  "question": "The three-phase fault level at the primary terminals of a $20\\text{ MVA}$ transformer of $10\\%$ reactance is $500\\text{ MVA}$. What is the fault level at its secondary terminals?",
   "options": [
-   "$5.00\\text{ pu}$",
-   "$8.33\\text{ pu}$",
-   "$2.00\\text{ pu}$",
-   "$3.33\\text{ pu}$"
+   "$200\\text{ MVA}$",
+   "$143\\text{ MVA}$",
+   "$700\\text{ MVA}$",
+   "$333\\text{ MVA}$"
   ],
   "answer": 1,
-  "explanation": "Given: two sources behind $j0.2$ and $j0.3$\nFormula: each source contributes $E/X$\nSubstitution: $5.000 + 3.333$\nAnswer: $8.33\\text{ pu}$\n$5.00\\text{ pu}$ counts only the first source. $2.00\\text{ pu}$ adds the reactances in series. $3.33\\text{ pu}$ counts only the second source.",
+  "explanation": "Given: source level $500$ MVA; transformer $20$ MVA, $X = 0.10$ pu\nFormula: per unit on $100$ MVA, $SC_{MVA} = S_b/(X_s + X_t)$\nSubstitution: $X_s = 100/500 = 0.20$, $X_t = 0.10(100/20) = 0.50$; $100/0.70$\nAnswer: $143\\text{ MVA}$\n$200\\text{ MVA}$ ignores the source reactance. $700\\text{ MVA}$ adds the source level to the transformer value of $200$ MVA. $333\\text{ MVA}$ subtracts the source reactance from the transformer reactance.",
   "difficulty": "medium",
   "topic": "Power system analysis",
-  "reference": "Fault analysis: multiple sources",
+  "reference": "Fault analysis: fault level",
   "category": "problem",
   "math": true,
   "figure": {
-   "type": "circuit",
-   "elements": [
+   "type": "oneline",
+   "buses": [
     {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "1.0 pu"
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Primary"
     },
     {
-     "kind": "inductor",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      4,
-      3
-     ],
-     "label": "j0.2"
-    },
-    {
-     "kind": "inductor",
-     "from": [
-      4,
-      3
-     ],
-     "to": [
-      8,
-      3
-     ],
-     "label": "j0.3"
-    },
-    {
-     "kind": "ac-source",
-     "from": [
-      8,
-      0
-     ],
-     "to": [
-      8,
-      3
-     ],
-     "label": "1.0 pu"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      4,
-      3
-     ],
-     "to": [
-      4,
-      0
-     ],
-     "current": "If"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      8,
-      0
-     ]
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Sec."
     }
-   ]
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "20 MVA, 10%"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left",
+     "label": "500 MVA"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "3-phase"
+   }
   }
  },
  {
@@ -1950,7 +1911,7 @@
  },
  {
   "id": "eeps-382",
-  "question": "In the system shown, bus 1 is the slack bus at $1.0\\angle 0^\\circ$ pu and bus 2 carries the load. From a flat start, what is $V_2$ after one Gauss-Seidel iteration?",
+  "question": "In the system shown, bus 1 is the slack bus at $1.0\\angle 0^\\circ$ pu and bus 2 carries the load shown in per unit. From a flat start, what is $V_2$ after one Gauss-Seidel iteration?",
   "options": [
    "$1.09\\angle -8.4^\\circ\\text{ pu}$",
    "$1.09\\angle 8.4^\\circ\\text{ pu}$",
@@ -2160,7 +2121,7 @@
    "$864\\text{ deg/s²}$"
   ],
   "answer": 3,
-  "explanation": "Given: $H = 5$, $P_a = 0.4$ pu, $f = 60$\nFormula: $\\dfrac{2H}{\\omega_s}\\dfrac{d^2\\delta}{dt^2} = P_a$, so $\\alpha = \\dfrac{180 f P_a}{H}$ deg/s$^2$\nSubstitution: $180(60)(0.4)/5$\nAnswer: $864\\text{ deg/s²}$\n$432\\text{ deg/s²}$ uses $90f$ in place of $180f$, doubling $H$. $1730\\text{ deg/s²}$ omits the $2$ in $2H$ twice over, using $360f$. $275\\text{ deg/s²}$ divides the degree result by $\\pi$ again.",
+  "explanation": "Given: $H = 5$, $P_a = 0.4$ pu, $f = 60$\nFormula: $\\dfrac{2H}{\\omega_s}\\dfrac{d^2\\delta}{dt^2} = P_a$, so $\\alpha = \\dfrac{180 f P_a}{H}$ deg/s$^2$\nSubstitution: $180(60)(0.4)/5$\nAnswer: $864\\text{ deg/s²}$\n$432\\text{ deg/s²}$ uses $90f$ in place of $180f$, doubling $H$. $1730\\text{ deg/s²}$ puts the $2$ on the wrong side, using $360f$. $275\\text{ deg/s²}$ divides the degree result by $\\pi$ again.",
   "difficulty": "medium",
   "topic": "Power system analysis",
   "reference": "Stability: swing equation",
