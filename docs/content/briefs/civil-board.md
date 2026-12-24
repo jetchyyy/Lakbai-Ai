@@ -36,6 +36,10 @@ Problems: about 85% (`cmst-a` 90%, `cmst-b` 50%). Figures: at least 25% of cstr 
   `pile.label`, an unknown footing width needs `footing.widthLabel` ("B = ?"),
   a wall figure is always drawn as concrete, and a rect or tee
   section of steel, iron or timber needs `"material": "plain"`.
+- A figure that leaves out what the question is about (a retaining wall drawn as a plain soil profile).
+- Block shear, edge distance and bar cover: check that the drawn layout is allowed and which case really governs.
+- By board 3 most first ideas are taken. Across boards 1 and 2 about one item in twelve was replaced as a repeat, so list
+  the ideas already used on each topic before writing.
 - A formula without `"math": true`.
 
 ## Finish
