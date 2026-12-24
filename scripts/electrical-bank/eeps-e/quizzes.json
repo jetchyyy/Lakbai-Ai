@@ -1,0 +1,563 @@
+[
+ {
+  "id": "eeps-321",
+  "question": "A system uses a three-phase base of $100\\text{ MVA}$ and a line-to-line base of $115\\text{ kV}$. What is the base impedance?",
+  "options": [
+   "$397\\text{ Ω}$",
+   "$132\\text{ Ω}$",
+   "$1150\\text{ Ω}$",
+   "$44.1\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $S_b = 100$ MVA, $V_b = 115$ kV\nFormula: $Z_b = V_{LL}^2/S_{3\\phi}$\nSubstitution: $115^2/100$\nAnswer: $132\\text{ Ω}$\n$397\\text{ Ω}$ pairs the line voltage with the single-phase MVA. $44.1\\text{ Ω}$ pairs the phase voltage with the three-phase MVA. $1150\\text{ Ω}$ divides kilovolts by MVA without squaring.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Per unit: base quantities",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-322",
+  "question": "A generator rated $50\\text{ MVA}$, $13.8\\text{ kV}$ has $X = 0.20$ pu on its own rating. What is its reactance on a $100\\text{ MVA}$, $13.2\\text{ kV}$ base?",
+  "options": [
+   "$0.400\\text{ pu}$",
+   "$0.366\\text{ pu}$",
+   "$0.437\\text{ pu}$",
+   "$0.109\\text{ pu}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $X_{old} = 0.20$\nFormula: $X_{new} = X_{old}\\dfrac{S_{new}}{S_{old}}\\left(\\dfrac{V_{old}}{V_{new}}\\right)^2$\nSubstitution: $0.20(2)(13.8/13.2)^2$\nAnswer: $0.437\\text{ pu}$\n$0.366\\text{ pu}$ inverts the voltage ratio. $0.109\\text{ pu}$ inverts the MVA ratio. $0.400\\text{ pu}$ ignores the change of voltage base.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Per unit: change of base",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-323",
+  "question": "A $40\\text{ MVA}$, $115\\text{ kV}/13.8\\text{ kV}$ transformer has $8\\%$ reactance. The study base at its high side is $100\\text{ MVA}$, $110\\text{ kV}$. What reactance goes in the diagram?",
+  "options": [
+   "$0.183\\text{ pu}$",
+   "$0.200\\text{ pu}$",
+   "$0.0350\\text{ pu}$",
+   "$0.219\\text{ pu}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $X = 0.08$ on $40$ MVA, $115$ kV\nFormula: change of base\nSubstitution: $0.08(100/40)(115/110)^2$\nAnswer: $0.219\\text{ pu}$\n$0.200\\text{ pu}$ ignores the voltage base difference. $0.0350\\text{ pu}$ inverts the MVA ratio. $0.183\\text{ pu}$ inverts the voltage ratio.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Per unit: change of base",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-324",
+  "question": "A $60\\text{ km}$ line has $0.10 + j0.40\\,\\Omega/\\text{km}$ per phase. What is its series impedance in per unit on $100\\text{ MVA}$, $138\\text{ kV}$?",
+  "options": [
+   "$0.0315 + j0.126\\text{ pu}$",
+   "$0.0945 + j0.378\\text{ pu}$",
+   "$0.000525 + j0.00210\\text{ pu}$",
+   "$0.0105 + j0.0420\\text{ pu}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $Z = 6 + j24\\,\\Omega$\nFormula: $Z_{pu} = Z/Z_b$, $Z_b = 138^2/100 = 190.4\\,\\Omega$\nSubstitution: $(6 + j24)/190.4$\nAnswer: $0.0315 + j0.126\\text{ pu}$\n$0.0105 + j0.0420\\text{ pu}$ uses a base three times too large. $0.0945 + j0.378\\text{ pu}$ uses the phase voltage with three-phase MVA, a base three times too small. $0.000525 + j0.00210\\text{ pu}$ forgets the line length.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Per unit: line impedance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-325",
+  "question": "What is the base current for a $50\\text{ MVA}$ three-phase base at $13.8\\text{ kV}$ line to line?",
+  "options": [
+   "$6276\\text{ A}$",
+   "$2092\\text{ A}$",
+   "$1208\\text{ A}$",
+   "$3623\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $S_b = 50$ MVA, $V_b = 13.8$ kV\nFormula: $I_b = S_b/(\\sqrt3 V_b)$\nSubstitution: $50\\,000/(1.732 \\times 13.8)$\nAnswer: $2092\\text{ A}$\n$3623\\text{ A}$ omits $\\sqrt3$. $1208\\text{ A}$ divides by $3$ while keeping the line voltage. $6276\\text{ A}$ multiplies by $\\sqrt3$.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Per unit: base quantities",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-326",
+  "question": "In the system shown, the voltage base at the generator bus is $12.5\\text{ kV}$. What is the voltage base at the motor bus?",
+  "options": [
+   "$15.0\\text{ kV}$",
+   "$11.0\\text{ kV}$",
+   "$12.5\\text{ kV}$",
+   "$10.4\\text{ kV}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: transformers $13.8/115$ kV and $110/11$ kV\nFormula: bases follow the transformer voltage ratios\nSubstitution: line base $12.5(115/13.8) = 104.2$ kV; motor base $104.2(11/110)$\nAnswer: $10.4\\text{ kV}$\n$11.0\\text{ kV}$ takes the second transformer's nameplate value. $15.0\\text{ kV}$ applies both ratios upside down. $12.5\\text{ kV}$ keeps the generator base throughout.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Per unit: base voltages",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Gen"
+    },
+    {
+     "id": "2",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "3",
+     "x": 6,
+     "y": 0
+    },
+    {
+     "id": "4",
+     "x": 9,
+     "y": 0,
+     "label": "Motor"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "13.8/115 kV"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "kind": "line"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "kind": "transformer",
+     "label": "110/11 kV"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left"
+    },
+    {
+     "bus": "4",
+     "kind": "motor",
+     "side": "right"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-327",
+  "question": "A load takes $80\\text{ MVA}$ at $0.60$ power factor lagging at $1.0$ pu voltage. On a $100\\text{ MVA}$ base, what series $R + jX$ represents it?",
+  "options": [
+   "$0.750 + j1.00\\text{ pu}$",
+   "$0.480 + j0.640\\text{ pu}$",
+   "$2.08 + j1.56\\text{ pu}$",
+   "$0.750 - j1.00\\text{ pu}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $S = 0.8\\angle 53.13^\\circ$ pu, $V = 1.0$\nFormula: $Z = |V|^2/S^*$\nSubstitution: $1/(0.8\\angle -53.13^\\circ)$\nAnswer: $0.750 + j1.00\\text{ pu}$\n$0.750 - j1.00\\text{ pu}$ loses the conjugate and gives a capacitive load. $0.480 + j0.640\\text{ pu}$ writes the complex power itself in place of the impedance. $2.08 + j1.56\\text{ pu}$ gives the reciprocals of $P$ and $Q$, which are the elements of a parallel model.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Per unit: load representation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-328",
+  "question": "A load draws $1.0$ pu current at $0.80$ lagging from a bus held at $1.0$ pu, through the reactance shown. What is the exact sending-end voltage magnitude?",
+  "options": [
+   "$1.090\\text{ pu}$",
+   "$1.150\\text{ pu}$",
+   "$1.281\\text{ pu}$",
+   "$0.8246\\text{ pu}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I = 1\\angle -36.87^\\circ$, $X = 0.40$ pu\nFormula: $V_s = V_r + jXI$\nSubstitution: $1 + 0.40\\angle 53.13^\\circ = 1.24 + j0.32$\nAnswer: $1.281\\text{ pu}$\n$1.150\\text{ pu}$ adds the reactive drop arithmetically. $1.090\\text{ pu}$ keeps only the in-phase part of the drop. $0.8246\\text{ pu}$ uses a leading power factor.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Per unit: voltage drop",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "s",
+     "x": 0,
+     "y": 0,
+     "label": "Send"
+    },
+    {
+     "id": "r",
+     "x": 4,
+     "y": 0,
+     "label": "1.0 pu"
+    }
+   ],
+   "branches": [
+    {
+     "from": "s",
+     "to": "r",
+     "kind": "line",
+     "label": "j0.40 pu"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "r",
+     "kind": "load",
+     "side": "right",
+     "label": "1.0 pu, 0.8"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-329",
+  "question": "Why does a properly based per-unit system let a transformer be drawn without its turns ratio?",
+  "options": [
+   "Its ohmic impedance is the same seen from either side",
+   "Its per-unit impedance is the same seen from either side",
+   "Its windings carry equal ampere values on both sides",
+   "Its leakage reactance becomes zero on the common base"
+  ],
+  "answer": 1,
+  "explanation": "When the voltage bases follow the turns ratio, referred impedances scale exactly as the base impedances do, so the per-unit value is one number and the ideal ratio disappears.\nOhmic values differ by the ratio squared and ampere values by the ratio. The leakage reactance is still present in the diagram.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Per unit: transformer representation",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-330",
+  "question": "In the system shown, ratings are $50\\text{ MVA}$ for generator and transformer and the study base is $100\\text{ MVA}$ with $132\\text{ kV}$ on the line. What total reactance lies between the generator emf and bus 3?",
+  "options": [
+   "$1.00\\text{ pu}$",
+   "$1.29\\text{ pu}$",
+   "$0.830\\text{ pu}$",
+   "$0.530\\text{ pu}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $X_g = 0.2$, $X_t = 0.1$ on $50$ MVA; line $40\\,\\Omega$\nFormula: convert each to the $100$ MVA base and add\nSubstitution: $0.40 + 0.20 + 40/174.24$\nAnswer: $0.830\\text{ pu}$\n$0.530\\text{ pu}$ adds the machine values without changing base. $1.29\\text{ pu}$ uses a line base impedance three times too small. $1.00\\text{ pu}$ divides the line ohms by the MVA base instead of $Z_b$.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Per unit: reactance diagram",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "2"
+    },
+    {
+     "id": "3",
+     "x": 8,
+     "y": 0,
+     "label": "3"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "50 MVA 10%"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "kind": "line",
+     "label": "j40 Ω"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left",
+     "label": "50 MVA 20%"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-331",
+  "question": "Each phase of a transposed line has a geometric mean radius of $12\\text{ mm}$ and an equivalent spacing of $4\\text{ m}$. What is its inductance per kilometre?",
+  "options": [
+   "$0.277\\text{ mH}$",
+   "$0.505\\text{ mH}$",
+   "$2.32\\text{ mH}$",
+   "$1.16\\text{ mH}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $GMD = 4$ m, $GMR = 0.012$ m\nFormula: $L = 2 \\times 10^{-7}\\ln(GMD/GMR)$ H/m\nSubstitution: $2 \\times 10^{-7}\\ln 333.3$, times $1000$ m\nAnswer: $1.16\\text{ mH}$\n$2.32\\text{ mH}$ gives the loop inductance of both conductors, twice the per-phase value. $0.505\\text{ mH}$ uses the common logarithm. $0.277\\text{ mH}$ takes $\\ln 4$ and leaves out the GMR.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: inductance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-332",
+  "question": "A three-phase line has its conductors in a flat row with $6\\text{ m}$ between adjacent phases. What equivalent spacing is used for a transposed line?",
+  "options": [
+   "$7.56\\text{ m}$",
+   "$8.49\\text{ m}$",
+   "$8.00\\text{ m}$",
+   "$6.00\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: distances $6$, $6$ and $12$ m\nFormula: $GMD = \\sqrt[3]{D_{ab}D_{bc}D_{ca}}$\nSubstitution: $\\sqrt[3]{432}$\nAnswer: $7.56\\text{ m}$\n$6.00\\text{ m}$ uses the adjacent spacing only. $8.00\\text{ m}$ takes the arithmetic mean. $8.49\\text{ m}$ takes the geometric mean of two distances.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: geometric mean distance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-333",
+  "question": "A bundle has two subconductors, each with a geometric mean radius of $1.2\\text{ cm}$, spaced $40\\text{ cm}$ apart. What is the bundle's geometric mean radius?",
+  "options": [
+   "$4.90\\text{ cm}$",
+   "$2.40\\text{ cm}$",
+   "$20.6\\text{ cm}$",
+   "$6.93\\text{ cm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $r' = 1.2$ cm, $d = 40$ cm\nFormula: $GMR_b = \\sqrt{r'd}$\nSubstitution: $\\sqrt{48}$\nAnswer: $6.93\\text{ cm}$\n$2.40\\text{ cm}$ doubles the single radius. $20.6\\text{ cm}$ averages radius and spacing. $4.90\\text{ cm}$ uses half the spacing.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: bundled conductors",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-334",
+  "question": "A single-phase line has two conductors of $12\\text{ mm}$ radius $3\\text{ m}$ apart. What is the capacitance from one conductor to neutral per kilometre? Use $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}$ and neglect earth.",
+  "options": [
+   "$9.64\\text{ nF}$",
+   "$5.04\\text{ nF}$",
+   "$10.1\\text{ nF}$",
+   "$23.2\\text{ nF}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $D = 3$ m, $r = 0.012$ m\nFormula: $C_n = 2\\pi\\varepsilon_0/\\ln(D/r)$ per metre\nSubstitution: $55.63 \\times 10^{-12}/\\ln 250$\nAnswer: $10.1\\text{ nF}$\n$5.04\\text{ nF}$ is the line-to-line capacitance. $9.64\\text{ nF}$ uses the reduced radius $0.7788r$, which applies to inductance only. $23.2\\text{ nF}$ uses the common logarithm.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: capacitance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-335",
+  "question": "The phase spacing of an overhead line is increased while the conductors stay the same. What happens to its inductance and capacitance per kilometre?",
+  "options": [
+   "Inductance rises and capacitance falls",
+   "Both inductance and capacitance rise",
+   "Both inductance and capacitance fall",
+   "Inductance falls and capacitance rises"
+  ],
+  "answer": 0,
+  "explanation": "$L$ grows with $\\ln(D/r')$ and $C$ with $1/\\ln(D/r)$, so wider spacing raises inductance and lowers capacitance.\nThe reverse happens when phases are brought closer, as in compact lines. The two cannot move together because one is proportional to the logarithm and the other to its reciprocal.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: line parameters",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-336",
+  "question": "Why are the phase conductors of a long, unequally spaced line transposed?",
+  "options": [
+   "To reduce the direct current resistance of each of the phases",
+   "To give each phase the same average inductance and capacitance",
+   "To raise the voltage at which corona begins on the conductors",
+   "To cancel the inductance of the phases at the supply frequency"
+  ],
+  "answer": 1,
+  "explanation": "With unequal spacing each position has different mutual effects; rotating the positions balances the phases and limits unbalance and interference.\nTransposition does not remove inductance, and corona and resistance depend on the conductor itself.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: transposition",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-337",
+  "question": "Why are extra-high-voltage lines built with two or more subconductors per phase?",
+  "options": [
+   "To lower the capacitance and so limit the charging current",
+   "To raise the surface gradient and clear ice from the line",
+   "To lower the surface gradient, reducing corona and reactance",
+   "To raise the series reactance and so limit fault currents"
+  ],
+  "answer": 2,
+  "explanation": "A bundle behaves like a much larger conductor: the field at the surface falls, corona loss and radio noise drop, and the GMR rises so reactance falls.\nReactance is reduced, not raised, and capacitance increases. A higher gradient would worsen corona.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: corona and bundling",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-338",
+  "question": "Why is the AC resistance of a large conductor higher than its DC resistance?",
+  "options": [
+   "Current crowds toward the centre, leaving the surface little used",
+   "Current crowds toward the surface, leaving the centre little used",
+   "The capacitance of the line adds in series with the resistance",
+   "The conductor temperature is always lower when carrying AC"
+  ],
+  "answer": 1,
+  "explanation": "This is skin effect: the inner filaments link more flux, have more reactance and carry less current, so the effective area shrinks.\nThe crowding is toward the surface, not the centre. Temperature and line capacitance are not the cause.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: skin effect",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-341",
+  "question": "The short line shown delivers $5\\text{ MVA}$ at $33\\text{ kV}$, $0.80$ lagging. Using the exact phasor method, what is the sending-end line voltage?",
+  "options": [
+   "$33.5\\text{ kV}$",
+   "$19.8\\text{ kV}$",
+   "$32.8\\text{ kV}$",
+   "$34.2\\text{ kV}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_r = 19.05$ kV per phase, $I = 87.48\\angle -36.87^\\circ$ A, $Z = 4 + j8\\,\\Omega$\nFormula: $V_s = V_r + IZ$, then $\\times\\sqrt3$\nSubstitution: $V_s = 19.76$ kV per phase\nAnswer: $34.2\\text{ kV}$\n$33.5\\text{ kV}$ ignores the line reactance. $32.8\\text{ kV}$ uses a leading power factor. $19.8\\text{ kV}$ stops at the phase voltage.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: short line",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "s",
+     "x": 0,
+     "y": 0,
+     "label": "Send"
+    },
+    {
+     "id": "r",
+     "x": 4,
+     "y": 0,
+     "label": "33 kV"
+    }
+   ],
+   "branches": [
+    {
+     "from": "s",
+     "to": "r",
+     "kind": "line",
+     "label": "4 + j8 Ω"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "s",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "r",
+     "kind": "load",
+     "side": "right",
+     "label": "5 MVA, 0.8"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-342",
+  "question": "An $11\\text{ kV}$ short line of $1.5 + j3\\,\\Omega$ per phase supplies $2\\text{ MW}$ at $0.80$ lagging. Using the approximate formula $\\Delta V = I(R\\cos\\theta + X\\sin\\theta)$, what is the voltage regulation?",
+  "options": [
+   "$6.82\\%$",
+   "$6.20\\%$",
+   "$10.7\\%$",
+   "$-1.24\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I = 131.2$ A, $V_r = 6351$ V per phase\nFormula: regulation $= \\Delta V/V_r$\nSubstitution: $131.2(1.2 + 1.8)/6351$\nAnswer: $6.20\\%$\n$6.82\\%$ swaps sine and cosine. $10.7\\%$ applies $\\sqrt3$ to the drop while dividing by the phase voltage. $-1.24\\%$ uses the sign for a leading power factor.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: regulation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-343",
+  "question": "A line has total series impedance $40 + j200\\,\\Omega$ and total shunt admittance $j1.2 \\times 10^{-3}\\text{ S}$. In the nominal $\\pi$ model, what is the constant $A$?",
+  "options": [
+   "$0.8800 + j0.02400\\text{ pu}$",
+   "$0.7600 + j0.04800\\text{ pu}$",
+   "$1.120 - j0.02400\\text{ pu}$",
+   "$0.9400 + j0.01200\\text{ pu}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $Z = 40 + j200$, $Y = j0.0012$\nFormula: $A = 1 + ZY/2$\nSubstitution: $ZY = -0.24 + j0.048$\nAnswer: $0.8800 + j0.02400\\text{ pu}$\n$0.7600 + j0.04800\\text{ pu}$ omits the division by $2$. $1.120 - j0.02400\\text{ pu}$ subtracts $ZY/2$. $0.9400 + j0.01200\\text{ pu}$ uses $ZY/4$.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: medium line",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-344",
+  "question": "A lossless medium line has $Z = j200\\,\\Omega$ and $Y = j1.2 \\times 10^{-3}\\text{ S}$. In the nominal $\\pi$ model, what is the magnitude of the constant $C$?",
+  "options": [
+   "$1.272\\text{ mS}$",
+   "$1.056\\text{ mS}$",
+   "$1.128\\text{ mS}$",
+   "$1.200\\text{ mS}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $ZY = -0.24$\nFormula: $C = Y(1 + ZY/4)$\nSubstitution: $0.0012(1 - 0.06)$ S\nAnswer: $1.128\\text{ mS}$\n$1.200\\text{ mS}$ takes $C$ as $Y$ alone. $1.056\\text{ mS}$ uses $1 + ZY/2$. $1.272\\text{ mS}$ changes the sign of the correction.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: medium line",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-345",
+  "question": "A $115\\text{ kV}$, $60\\text{ Hz}$ line $150\\text{ km}$ long has a capacitance to neutral of $9\\text{ nF/km}$. What charging current does each phase draw?",
+  "options": [
+   "$33.8\\text{ A}$",
+   "$28.2\\text{ A}$",
+   "$16.9\\text{ A}$",
+   "$58.5\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $C = 9(150) = 1350$ nF, $V_{ph} = 66.4$ kV\nFormula: $I_c = \\omega C V_{ph}$\nSubstitution: $377(1.35 \\times 10^{-6})(66\\,395)$\nAnswer: $33.8\\text{ A}$\n$58.5\\text{ A}$ applies the line voltage. $28.2\\text{ A}$ uses $50$ Hz. $16.9\\text{ A}$ halves the capacitance, as for one end of a $\\pi$ model.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Transmission lines: charging current",
+  "category": "problem",
+  "math": true
+ }
+]
