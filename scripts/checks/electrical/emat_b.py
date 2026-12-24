@@ -208,3 +208,73 @@ def emat_137():
 def emat_138():
     # Average value of 3x^2 - 4x + 5 on [1, 4]
     return _simpson(lambda x: 3.0 * x**2 - 4.0 * x + 5.0, 1.0, 4.0) / (4.0 - 1.0)
+
+
+def emat_141():
+    xs = [0.40, 0.45, 0.50, 0.55, 0.60]
+    ys = [42.0, 38.0, 35.0, 31.0, 27.0]
+    mx = sum(xs) / len(xs)
+    my = sum(ys) / len(ys)
+    return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+
+
+def emat_142():
+    # P(Xbar > 431) with mu=425, sigma=18, n=36 -> z = 2.000, Phi(2.000) = 0.9772
+    phi_2 = 0.9772
+    return (1.0 - phi_2) * 100.0
+
+
+def emat_143():
+    vals = [75.0, 85.0, 70.0, 95.0, 80.0, 90.0, 65.0]
+    m = sum(vals) / len(vals)
+    return sum((x - m) ** 2 for x in vals) / (len(vals) - 1)
+
+
+def emat_144():
+    n, sigma, z = 25.0, 40.0, 1.96
+    return z * sigma / sqrt(n)
+
+
+def emat_147():
+    lots = [(15, 26.0), (15, 32.0), (10, 44.0)]
+    return sum(n * m for n, m in lots) / sum(n for n, _ in lots)
+
+
+def emat_148():
+    xbar, ybar, b, x_pred = 8.0, 2.60, 0.15, 12.0
+    return ybar + b * (x_pred - xbar)
+
+
+def emat_149():
+    n, xbar, mu0, sigma = 64.0, 4.65, 4.50, 0.80
+    return (xbar - mu0) / (sigma / sqrt(n))
+
+
+def emat_151():
+    vals = [12.0, 14.0, 10.0, 16.0, 13.0]
+    m = sum(vals) / len(vals)
+    s = sqrt(sum((x - m) ** 2 for x in vals) / (len(vals) - 1))
+    return (s / m) * 100.0
+
+
+def emat_152():
+    n1, s1, n2, s2 = 5.0, 3.0, 11.0, 7.0
+    return sqrt(((n1 - 1.0) * s1**2 + (n2 - 1.0) * s2**2) / (n1 + n2 - 2.0))
+
+
+def emat_153():
+    vals = sorted([12, 15, 16, 18, 19, 21, 22, 24, 26, 29, 45])
+    q1 = vals[2]  # median of lower 5
+    q3 = vals[8]  # median of upper 5
+    return q3 + 1.5 * (q3 - q1)
+
+
+def emat_154():
+    mu, sigma, p = 230.0, 6.0, 0.84
+    k = 1.0 / sqrt(1.0 - p)
+    return mu + k * sigma
+
+
+def emat_155():
+    classes = [(5.0, 15.0, 2), (15.0, 25.0, 6), (25.0, 35.0, 14), (35.0, 45.0, 8)]
+    return sum(0.5 * (lo + hi) * f for lo, hi, f in classes) / sum(f for _, _, f in classes)

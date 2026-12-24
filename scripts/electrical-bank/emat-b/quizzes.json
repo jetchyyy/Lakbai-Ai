@@ -1090,5 +1090,260 @@
     "reference": "Fubini's theorem",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-141",
+    "question": "Five transformer oil tests relate moisture-to-inhibitor ratio $x$ to dielectric breakdown voltage $y$ (in $\\text{kV}$): $(0.40, 42)$, $(0.45, 38)$, $(0.50, 35)$, $(0.55, 31)$, and $(0.60, 27)$. Using least-squares linear regression $y = a + bx$, what is the slope $b$?",
+    "options": [
+      "$-80.0\\text{ kV}$",
+      "$+71.6\\text{ kV}$",
+      "$+74.0\\text{ kV}$",
+      "$-74.0\\text{ kV}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $(0.40, 42), (0.45, 38), (0.50, 35), (0.55, 31), (0.60, 27)$ ($n = 5$)\nFormula: $b = \\dfrac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2}$\nSubstitution: $\\bar{x} = 0.50$, $\\bar{y} = 34.6$; $\\sum (x_i - \\bar{x})(y_i - \\bar{y}) = -0.10(7.4) - 0.05(3.4) + 0 + 0.05(-3.6) + 0.10(-7.6) = -1.85$; $\\sum (x_i - \\bar{x})^2 = 0.025$; $b = \\dfrac{-1.85}{0.025}$\nAnswer: $b = -74.0\\text{ kV}$\n$-80.0\\text{ kV}$ uses only the first two points $(0.40, 42)$ and $(0.45, 38)$; $+74.0\\text{ kV}$ drops the negative sign; $+71.6\\text{ kV}$ uses $\\sum x_i y_i / \\sum x_i^2$ without subtracting the means.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Least-squares linear regression",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-142",
+    "question": "Precision power resistors from a production line have resistances with mean $\\mu = 425\\text{ }\\Omega$ and standard deviation $\\sigma = 18\\text{ }\\Omega$. A random sample of $n = 36$ resistors is tested. Using $\\Phi(0.333) = 0.6306$, $\\Phi(1.500) = 0.9332$, and $\\Phi(2.000) = 0.9772$, what is the probability that the sample mean exceeds $431\\text{ }\\Omega$?",
+    "options": [
+      "$2.28\\%$",
+      "$36.94\\%$",
+      "$97.72\\%$",
+      "$6.68\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\mu = 425\\text{ }\\Omega$, $\\sigma = 18\\text{ }\\Omega$, $n = 36$, $\\bar{x}_0 = 431\\text{ }\\Omega$\nFormula: $z = \\dfrac{\\bar{x}_0 - \\mu}{\\sigma / \\sqrt{n}}$, $P(\\bar{X} > \\bar{x}_0) = 1 - \\Phi(z)$\nSubstitution: $\\sigma_{\\bar{X}} = \\dfrac{18}{\\sqrt{36}} = 3.0\\text{ }\\Omega$; $z = \\dfrac{431 - 425}{3.0} = 2.000$; $P = 1 - \\Phi(2.000) = 1 - 0.9772$\nAnswer: $2.28\\%$\n$36.94\\%$ omits $\\sqrt{n}$ and uses $z = 6/18 = 0.333$; $97.72\\%$ gives $P(\\bar{X} < 431\\text{ }\\Omega)$ instead of the upper tail; $6.68\\%$ uses $z = 1.500$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Sampling distribution of the sample mean",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-143",
+    "question": "Seven daily substation insulation resistance measurements (in $\\text{M}\\Omega$) are recorded as $75, 85, 70, 95, 80, 90,\\text{ and } 65$. What is the sample variance $s^2$ of these measurements?",
+    "options": [
+      "$10.8\\text{ M}\\Omega^2$",
+      "$116.7\\text{ M}\\Omega^2$",
+      "$140.0\\text{ M}\\Omega^2$",
+      "$100.0\\text{ M}\\Omega^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $75, 85, 70, 95, 80, 90, 65$ ($n = 7$)\nFormula: $\\bar{x} = \\dfrac{\\sum x_i}{n}$, $s^2 = \\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}$\nSubstitution: $\\bar{x} = \\dfrac{560}{7} = 80\\text{ M}\\Omega$; $\\sum (x_i - 80)^2 = (-5)^2 + 5^2 + (-10)^2 + 15^2 + 0 + 10^2 + (-15)^2 = 700\\text{ M}\\Omega^2$; $s^2 = \\dfrac{700}{6}$\nAnswer: $s^2 = 116.7\\text{ M}\\Omega^2$\n$10.8\\text{ M}\\Omega^2$ takes the square root (the sample standard deviation $s$); $100.0\\text{ M}\\Omega^2$ divides by $n = 7$ instead of $n - 1 = 6$; $140.0\\text{ M}\\Omega^2$ divides by $n - 2 = 5$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Sample variance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-144",
+    "question": "A random sample of $n = 25$ smart-meter power readings gives a mean load of $1{,}840\\text{ W}$. The population standard deviation is known to be $\\sigma = 40\\text{ W}$. Using $z_{0.025} = 1.96$ (and $z_{0.05} = 1.645$), what is the margin of error of the $95\\%$ confidence interval for the true mean load?",
+    "options": [
+      "$78.40\\text{ W}$",
+      "$13.16\\text{ W}$",
+      "$15.68\\text{ W}$",
+      "$3.14\\text{ W}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 25$, $\\sigma = 40\\text{ W}$, $z_{0.025} = 1.96$\nFormula: $E = z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}}$\nSubstitution: $E = 1.96\\left(\\dfrac{40}{\\sqrt{25}}\\right) = 1.96(8)$\nAnswer: $E = 15.68\\text{ W}$\n$78.40\\text{ W}$ omits $\\sqrt{n}$ in the denominator; $13.16\\text{ W}$ uses $z_{0.05} = 1.645$ (the $90\\%$ critical value); $3.14\\text{ W}$ divides by $n = 25$ instead of $\\sqrt{n} = 5$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Confidence interval margin of error",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-145",
+    "question": "In statistical hypothesis testing for equipment acceptance, what defines a Type I error?",
+    "options": [
+      "Failing to reject a true null hypothesis",
+      "Failing to reject a false null hypothesis",
+      "Rejecting a false null hypothesis",
+      "Rejecting a true null hypothesis"
+    ],
+    "answer": 3,
+    "explanation": "A Type I error occurs when the test rejects a null hypothesis $H_0$ that is actually true (false positive, with probability $\\alpha$). Failing to reject a true $H_0$ and rejecting a false $H_0$ are correct decisions; failing to reject a false $H_0$ is a Type II error.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Hypothesis testing errors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-146",
+    "question": "According to the Central Limit Theorem, as the sample size $n$ becomes large, how does the sampling distribution of the sample mean $\\bar{X}$ behave for any population with finite mean $\\mu$ and finite variance $\\sigma^2$?",
+    "options": [
+      "It approaches a normal distribution with mean $\\mu$ and variance $\\sigma^2 / n$",
+      "It retains the exact shape of the population distribution with variance $\\sigma^2 / n$",
+      "It approaches a uniform distribution with mean $\\mu$ and variance $\\sigma^2 / n$",
+      "It approaches a normal distribution with mean $\\mu$ and variance $\\sigma^2$"
+    ],
+    "answer": 0,
+    "explanation": "The Central Limit Theorem states that for large $n$, $\\bar{X}$ is approximately normal with mean $\\mu$ and variance $\\sigma^2 / n$, regardless of the population's shape. The other options either keep a non-normal shape or omit the $1/n$ scaling of variance.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Central Limit Theorem",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-147",
+    "question": "Three cable production lots tested at a factory have mean insulation breakdown voltages of $26.0\\text{ kV}$ ($15$ reels), $32.0\\text{ kV}$ ($15$ reels), and $44.0\\text{ kV}$ ($10$ reels). What is the overall reel-weighted mean breakdown voltage?",
+    "options": [
+      "$34.00\\text{ kV}$",
+      "$32.75\\text{ kV}$",
+      "$35.00\\text{ kV}$",
+      "$29.00\\text{ kV}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\bar{x}_1 = 26.0\\text{ kV}$ ($n_1 = 15$), $\\bar{x}_2 = 32.0\\text{ kV}$ ($n_2 = 15$), $\\bar{x}_3 = 44.0\\text{ kV}$ ($n_3 = 10$)\nFormula: $\\bar{x} = \\dfrac{\\sum n_i \\bar{x}_i}{\\sum n_i}$\nSubstitution: $\\bar{x} = \\dfrac{15(26.0) + 15(32.0) + 10(44.0)}{15 + 15 + 10} = \\dfrac{1{,}310}{40}$\nAnswer: $\\bar{x} = 32.75\\text{ kV}$\n$34.00\\text{ kV}$ takes the unweighted average of $26.0, 32.0,\\text{ and } 44.0$; $35.00\\text{ kV}$ averages only the two extreme lot means; $29.00\\text{ kV}$ averages only the first two lots.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Weighted arithmetic mean",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-148",
+    "question": "For $n = 10$ distribution transformers, a least-squares linear regression of dissolved hydrogen concentration $y$ (in $\\text{ppm}$) on service age $x$ (in years) yields $\\bar{x} = 8.0\\text{ yr}$, $\\bar{y} = 2.60\\text{ ppm}$, and slope $b = 0.15\\text{ ppm/yr}$. What is the predicted concentration at an age of $12.0\\text{ years}$?",
+    "options": [
+      "$4.40\\text{ ppm}$",
+      "$1.80\\text{ ppm}$",
+      "$3.20\\text{ ppm}$",
+      "$2.00\\text{ ppm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\bar{x} = 8.0\\text{ yr}$, $\\bar{y} = 2.60\\text{ ppm}$, $b = 0.15\\text{ ppm/yr}$, $x = 12.0\\text{ yr}$\nFormula: $a = \\bar{y} - b\\bar{x}$, $\\hat{y} = a + bx = \\bar{y} + b(x - \\bar{x})$\nSubstitution: $\\hat{y} = 2.60 + 0.15(12.0 - 8.0) = 2.60 + 0.60$\nAnswer: $\\hat{y} = 3.20\\text{ ppm}$\n$4.40\\text{ ppm}$ computes $\\bar{y} + bx$ without subtracting $b\\bar{x}$; $1.80\\text{ ppm}$ computes $bx$ without adding the intercept $a = 1.40$; $2.00\\text{ ppm}$ subtracts $0.60$ from $\\bar{y}$ instead of adding it.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Linear regression prediction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-149",
+    "question": "A quality engineer tests $n = 64$ capacitor bank units for dielectric dissipation factor, finding a sample mean $\\bar{x} = 4.65\\%$ with known population standard deviation $\\sigma = 0.80\\%$. Testing $H_0: \\mu = 4.50\\%$ against $H_a: \\mu \\neq 4.50\\%$, what is the $z$-test statistic?",
+    "options": [
+      "$1.20$",
+      "$12.00$",
+      "$0.19$",
+      "$1.50$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n = 64$, $\\bar{x} = 4.65\\%$, $\\mu_0 = 4.50\\%$, $\\sigma = 0.80\\%$\nFormula: $z = \\dfrac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}}$\nSubstitution: $z = \\dfrac{4.65 - 4.50}{0.80 / \\sqrt{64}} = \\dfrac{0.15}{0.10}$\nAnswer: $z = 1.50$\n$1.20$ multiplies by $\\sqrt{64}$ in the numerator instead of dividing $\\sigma$ by $\\sqrt{64}$ (or uses $n$ wrong: $0.15 \\times 8$); $12.00$ divides by $\\sigma/n = 0.0125$; $0.19$ omits $\\sqrt{n}$ and computes $(4.65 - 4.50)/0.80$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "One-sample z-test statistic",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-150",
+    "question": "For a positively (right) skewed distribution of distribution feeder outage restoration times, which relationship generally holds between the mean and the median?",
+    "options": [
+      "The mean is greater than the median",
+      "The mean is equal to the median",
+      "The mean and median both equal the mode",
+      "The mean is less than the median"
+    ],
+    "answer": 0,
+    "explanation": "In a right-skewed distribution, a long upper tail of unusually long restoration times pulls the mean above the median, so mean $>$ median. Equality holds for symmetric distributions, and mean $<$ median holds for negatively (left) skewed distributions.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Skewness: mean vs median",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-151",
+    "question": "Five watt-hour meter calibration error readings (in $\\text{W}$) are $12.0, 14.0, 10.0, 16.0,\\text{ and } 13.0$. What is the sample coefficient of variation ($\\text{CV}$) of these readings?",
+    "options": [
+      "$15.38\\%$",
+      "$17.20\\%$",
+      "$38.46\\%$",
+      "$12.31\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $12.0, 14.0, 10.0, 16.0, 13.0$ ($n = 5$)\nFormula: $\\bar{x} = \\dfrac{\\sum x_i}{n}$, $s = \\sqrt{\\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}}$, $\\text{CV} = \\dfrac{s}{\\bar{x}}\\times 100\\%$\nSubstitution: $\\bar{x} = 13.0\\text{ W}$; $s = \\sqrt{\\dfrac{1 + 1 + 9 + 9 + 0}{4}} = \\sqrt{5} \\approx 2.236\\text{ W}$; $\\text{CV} = \\dfrac{2.236}{13.0}\\times 100\\%$\nAnswer: $\\text{CV} = 17.20\\%$\n$15.38\\%$ uses the population standard deviation ($\\div n$) instead of $s$ ($\\div (n - 1)$); $38.46\\%$ divides the variance $s^2 = 5$ by $\\bar{x}$; $12.31\\%$ uses the mean absolute deviation ($1.6\\text{ W}$) instead of $s$.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Coefficient of variation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-152",
+    "question": "Two independent samples of circuit-breaker tripping times are measured: Sample 1 has $n_1 = 5$ with $s_1 = 3.0\\text{ ms}$, and Sample 2 has $n_2 = 11$ with $s_2 = 7.0\\text{ ms}$. Assuming equal population variances, what is the pooled sample standard deviation $s_p$?",
+    "options": [
+      "$5.00\\text{ ms}$",
+      "$5.39\\text{ ms}$",
+      "$6.13\\text{ ms}$",
+      "$5.86\\text{ ms}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n_1 = 5, s_1 = 3.0\\text{ ms}$; $n_2 = 11, s_2 = 7.0\\text{ ms}$\nFormula: $s_p = \\sqrt{\\dfrac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}$\nSubstitution: $s_p = \\sqrt{\\dfrac{4(3.0)^2 + 10(7.0)^2}{5 + 11 - 2}} = \\sqrt{\\dfrac{36 + 490}{14}} = \\sqrt{37.571}$\nAnswer: $s_p = 6.13\\text{ ms}$\n$5.00\\text{ ms}$ takes the unweighted average $(s_1 + s_2)/2$; $5.39\\text{ ms}$ takes the unweighted RMS $\\sqrt{(s_1^2 + s_2^2)/2}$; $5.86\\text{ ms}$ weights $s_1$ and $s_2$ directly by degrees of freedom without squaring them first.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Pooled standard deviation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-153",
+    "question": "Eleven harmonic current measurements (in $\\text{A}$) are sorted as $12, 15, 16, 18, 19, 21, 22, 24, 26, 29, 45$. Using Tukey's fences with standard quartiles ($Q_1$ and $Q_3$ as the medians of the lower and upper halves excluding the median), what is the upper outlier fence?",
+    "options": [
+      "$36.0\\text{ A}$",
+      "$33.5\\text{ A}$",
+      "$15.0\\text{ A}$",
+      "$41.0\\text{ A}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $11$ sorted values; median $Q_2 = 21\\text{ A}$\nFormula: $\\text{IQR} = Q_3 - Q_1$, upper fence $= Q_3 + 1.5\\,\\text{IQR}$\nSubstitution: lower half $\\{12, 15, 16, 18, 19\\}$ gives $Q_1 = 16\\text{ A}$; upper half $\\{22, 24, 26, 29, 45\\}$ gives $Q_3 = 26\\text{ A}$; $\\text{IQR} = 10\\text{ A}$; upper fence $= 26 + 1.5(10)$\nAnswer: $41.0\\text{ A}$\n$36.0\\text{ A}$ computes $Q_3 + \\text{IQR}$ without the $1.5$ multiplier; $33.5\\text{ A}$ uses $Q_3 - Q_2 = 5\\text{ A}$ in place of $\\text{IQR}$; $15.0\\text{ A}$ computes $1.5\\,\\text{IQR}$ without adding $Q_3$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Interquartile range and Tukey outlier fence",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-154",
+    "question": "Feeder bus voltage readings have mean $\\mu = 230.0\\text{ V}$ and standard deviation $\\sigma = 6.0\\text{ V}$, with unknown distribution shape. Using Chebyshev's theorem, what is the upper bound of the symmetric interval centered at $\\mu$ that is guaranteed to contain at least $84\\%$ of all readings?",
+    "options": [
+      "$245.0\\text{ V}$",
+      "$236.5\\text{ V}$",
+      "$238.4\\text{ V}$",
+      "$267.5\\text{ V}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\mu = 230.0\\text{ V}$, $\\sigma = 6.0\\text{ V}$, minimum proportion $1 - 1/k^2 = 0.84$\nFormula: $1 - \\dfrac{1}{k^2} = 0.84 \\implies k = \\dfrac{1}{\\sqrt{0.16}} = 2.5$; upper bound $= \\mu + k\\sigma$\nSubstitution: upper bound $= 230.0 + 2.5(6.0)$\nAnswer: $245.0\\text{ V}$\n$236.5\\text{ V}$ sets $1/k^2 = 0.84$ instead of $1 - 1/k^2 = 0.84$; $238.4\\text{ V}$ uses a normal critical value $z = 1.405$ instead of Chebyshev's bound; $267.5\\text{ V}$ solves $1 - 1/k = 0.84$ without squaring $k$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Chebyshev's theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-155",
+    "question": "Thirty substation feeder load-factor percentages are grouped into four equal-width classes: $5$ to $15\\%$ ($f = 2$), $15$ to $25\\%$ ($f = 6$), $25$ to $35\\%$ ($f = 14$), and $35$ to $45\\%$ ($f = 8$). What is the grouped sample mean?",
+    "options": [
+      "$25.00\\%$",
+      "$29.33\\%$",
+      "$24.33\\%$",
+      "$34.33\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: class midpoints $m_i = 10, 20, 30, 40\\%$ with frequencies $f_i = 2, 6, 14, 8$ ($n = 30$)\nFormula: $\\bar{x} = \\dfrac{\\sum f_i m_i}{\\sum f_i}$\nSubstitution: $\\bar{x} = \\dfrac{2(10) + 6(20) + 14(30) + 8(40)}{30} = \\dfrac{880}{30}$\nAnswer: $\\bar{x} = 29.33\\%$\n$25.00\\%$ takes the unweighted mean of the four midpoints; $24.33\\%$ uses the lower class boundaries instead of midpoints; $34.33\\%$ uses the upper class boundaries instead of midpoints.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Grouped data mean",
+    "category": "problem",
+    "math": true
   }
 ]
