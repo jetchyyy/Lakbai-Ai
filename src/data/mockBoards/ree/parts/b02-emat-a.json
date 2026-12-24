@@ -69,15 +69,15 @@
   },
   {
     "id": "emat-b02-005",
-    "question": "Backward (implicit) Euler is used on $y' = -20y$ with $y(0) = 1$ and $h = 0.2$. What value does it give for $y(0.4)$?",
+    "question": "Newton-Raphson applied to $f(x) = 1/x - 7$ gives the division-free rule $x_{n+1} = x_n(2 - 7x_n)$ for $1/7$. Starting from a positive $x_0$, below what value must $x_0$ lie for the iterates to converge to $1/7$?",
     "options": [
-      "$0.0400$",
-      "$9.00$",
-      "$0.200$",
-      "$0.111$"
+      "$0.286$",
+      "$0.143$",
+      "$0.214$",
+      "$2.00$"
     ],
     "answer": 0,
-    "explanation": "Given: $hk = 4$\nFormula: $y_{n+1} = y_n/(1 + hk)$\nSubstitution: $y_2 = 1/5^2$\nAnswer: $0.0400$\n$9.00$ applies the explicit Euler formula. $0.200$ takes one step only. $0.111$ uses $hk = 2$, a step of $0.1$.",
+    "explanation": "Given: $e_n = 1 - 7x_n$\nFormula: $e_{n+1} = 1 - 7x_n(2 - 7x_n) = e_n^2$, so convergence needs $|1 - 7x_0| < 1$\nSubstitution: $0 < x_0 < 2/7$\nAnswer: $0.286$\n$0.143$ assumes the start must lie below the root itself. $0.214$ applies the local test $|g'(x_0)| < 1$, which is sufficient near the root but is not the limit. $2.00$ applies the condition to $x_0$ and leaves out the factor $7$.",
     "difficulty": "hard",
     "topic": "Numerical methods",
     "reference": "Numerical methods",
@@ -111,7 +111,7 @@
       "$1.56$"
     ],
     "answer": 0,
-    "explanation": "Given: $du/dx = 1 + u^2$, $u(0) = 0$\nFormula: $u = \\tan x$\nSubstitution: $y = \\tan 1 - 1$\nAnswer: $0.557$\n$1.56$ forgets to return from $u$ to $y = u - x$. $-0.238$ integrates $du/(1 - u^2)$, taking $du/dx = u^2$ minus one. $0.333$ treats $y$ as zero on the right side and integrates $x^2$.",
+    "explanation": "Given: $du/dx = 1 + u^2$, $u(0) = 0$\nFormula: $u = \\tan x$\nSubstitution: $y = \\tan 1 - 1$\nAnswer: $0.557$\n$1.56$ forgets to return from $u$ to $y = u - x$. $-0.238$ takes $du/dx = 1 - u^2$, a sign error in forming the equation for $u$. $0.333$ treats $y$ as zero on the right side and integrates $x^2$.",
     "difficulty": "hard",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -180,7 +180,7 @@
     ],
     "answer": 0,
     "explanation": "Given: differences $-1, 1, -1, -1, 2$\nFormula: $r_s = 1 - \\dfrac{6\\Sigma d^2}{n(n^2 - 1)}$\nSubstitution: $1 - 6(8)/120$\nAnswer: $0.600$\n$0.616$ uses $n^3$ in place of $n(n^2-1)$. $0.400$ stops before subtracting from $1$. $0.700$ adds the absolute differences without squaring them.",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
     "category": "problem",
@@ -205,15 +205,15 @@
   },
   {
     "id": "emat-b02-013",
-    "question": "What is the second approximation $x_2$ of $\\sqrt{30}$ from the Babylonian rule $x_{n+1} = \\tfrac12\\left(x_n + 30/x_n\\right)$ with $x_0 = 4$?",
+    "question": "The relative condition number of evaluating $f$ at $x$ measures how much a small relative error in $x$ is magnified in $f(x)$. What is it for $f(x) = \\tan x$ at $x = 1.5$ radians?",
     "options": [
-      "$5.4837$",
-      "$10.967$",
-      "$4.6087$",
-      "$5.7500$"
+      "$21.3$",
+      "$200$",
+      "$14.2$",
+      "$0.0470$"
     ],
     "answer": 0,
-    "explanation": "Given: $x_0 = 4$\nFormula: $x_1 = (4 + 7.5)/2 = 5.75$\nSubstitution: apply the rule again\nAnswer: $5.4837$\n$5.7500$ is only $x_1$. $4.6087$ keeps $x_0$ in the first term of the second step. $10.967$ does not halve in the second step.",
+    "explanation": "Given: $f = \\tan x$, $x = 1.5$\nFormula: $\\kappa = \\left|\\dfrac{x f'(x)}{f(x)}\\right| = \\dfrac{x}{\\sin x\\cos x}$\nSubstitution: $1.5/(0.9975 \\times 0.07074)$\nAnswer: $21.3$\n$200$ gives the derivative $\\sec^2 x$, the magnification of the absolute error. $14.2$ divides the derivative by the value but leaves out the factor $x$. $0.0470$ inverts the ratio.",
     "difficulty": "medium",
     "topic": "Numerical methods",
     "reference": "Numerical methods",
@@ -222,15 +222,15 @@
   },
   {
     "id": "emat-b02-014",
-    "question": "Three resistors chosen at random from one production run are wired in series. Each has mean $100\\,\\Omega$ and standard deviation $4\\,\\Omega$, independently. What is the standard deviation of the series resistance?",
+    "question": "A rectifier and an inverter work in series, so both must be up. The rectifier has a mean time between failures of $400\\text{ h}$ and a mean repair time of $8\\text{ h}$; the inverter has $900\\text{ h}$ and $36\\text{ h}$. They fail and are repaired independently. What is the steady-state availability of the pair?",
     "options": [
-      "$48.0\\,\\Omega$",
-      "$2.31\\,\\Omega$",
-      "$12.0\\,\\Omega$",
-      "$6.93\\,\\Omega$"
+      "$0.999$",
+      "$0.971$",
+      "$0.962$",
+      "$0.943$"
     ],
     "answer": 3,
-    "explanation": "Given: $\\sigma = 4$, $n = 3$\nFormula: variances of independent terms add\nSubstitution: $\\sqrt{3(16)}$\nAnswer: $6.93\\,\\Omega$\n$12.0\\,\\Omega$ adds the standard deviations. $2.31\\,\\Omega$ gives the standard error of the mean of the three. $48.0\\,\\Omega$ gives the variance of the sum.",
+    "explanation": "Given: two repairable units in series\nFormula: $A = \\dfrac{\\text{MTBF}}{\\text{MTBF} + \\text{MTTR}}$, and $A = A_1 A_2$\nSubstitution: $(400/408)(900/936)$\nAnswer: $0.943$\n$0.999$ combines the units as if either one could carry the load. $0.971$ averages the two availabilities. $0.962$ keeps only the weaker unit.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
@@ -248,7 +248,7 @@
     ],
     "answer": 1,
     "explanation": "Given: $w = 30$, $L = 2$, $EI = 500$\nFormula: integrate twice with zero slope and deflection at $x=0$: $y(L) = wL^4/(8EI)$\nSubstitution: $30(16)/4\\,000$\nAnswer: $120\\text{ mm}$\n$40.0\\text{ mm}$ omits the constants of integration and evaluates only the fourth-power term. $160\\text{ mm}$ uses $wL^4/6EI$, the constant of integration term alone. $480\\text{ mm}$ multiplies $y''$ at $x=0$ by $L^2$, as if the curvature were constant and the factor $1/2$ were not needed.",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "topic": "Differential equations",
     "reference": "Differential equations",
     "category": "problem",
@@ -307,15 +307,15 @@
   },
   {
     "id": "emat-b02-019",
-    "question": "A conic is given in polar form by $r = \\dfrac{12}{3 + 2\\cos\\theta}$ with the origin at one focus. What is the length of its major axis?",
+    "question": "A conic is given in polar form by $r = \\dfrac{12}{3 + 2\\cos\\theta}$ with the origin at one focus. What is the area it encloses, in square units?",
     "options": [
-      "$14.4\\text{ units}$",
-      "$2.40\\text{ units}$",
-      "$7.20\\text{ units}$",
-      "$10.7\\text{ units}$"
+      "$121\\text{ units}^2$",
+      "$163\\text{ units}^2$",
+      "$90.5\\text{ units}^2$",
+      "$486\\text{ units}^2$"
     ],
     "answer": 0,
-    "explanation": "Given: $r = 4/(1 + \\tfrac23\\cos\\theta)$\nFormula: $2a = r(0) + r(\\pi)$\nSubstitution: $2.4 + 12$\nAnswer: $14.4\\text{ units}$\n$2.40\\text{ units}$ gives only the distance to the nearer vertex. $7.20\\text{ units}$ gives the semi-major axis. $10.7\\text{ units}$ gives the minor axis.",
+    "explanation": "Given: $r = 4/(1 + \\tfrac23\\cos\\theta)$\nFormula: $2a = r(0) + r(\\pi)$, $b = a\\sqrt{1 - e^2}$, $A = \\pi ab$\nSubstitution: $a = 7.2$, $b = 7.2\\sqrt{5}/3 = 5.367$\nAnswer: $121\\text{ units}^2$\n$163\\text{ units}^2$ treats the curve as a circle of radius $a$. $90.5\\text{ units}^2$ takes the semi-latus rectum $4$ as the semi-minor axis. $486\\text{ units}^2$ puts the full axis lengths into $\\pi ab$.",
     "difficulty": "hard",
     "topic": "Analytic geometry",
     "reference": "Analytic geometry",
@@ -324,15 +324,15 @@
   },
   {
     "id": "emat-b02-020",
-    "question": "Data collected over $25$ inspection lots of $200$ fuses each show a total of $150$ defective fuses. What is the upper $3\\sigma$ control limit of the $p$ chart?",
+    "question": "A count of surface flaws is made on each of $20$ equal lengths of enamelled wire, and $180$ flaws are found in all. What is the upper $3\\sigma$ control limit of the $c$ chart for flaws per length?",
     "options": [
-      "$0.0372$",
-      "$0.132$",
-      "$0.0662$",
-      "$0.0421$"
+      "$12.0$",
+      "$15.0$",
+      "$18.0$",
+      "$36.0$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\bar{p} = 150/5\\,000 = 0.03$, $n = 200$\nFormula: $\\text{UCL} = \\bar{p} + 3\\sqrt{\\bar{p}(1-\\bar{p})/n}$\nSubstitution: $0.03 + 3(0.01206)$\nAnswer: $0.0662$\n$0.0372$ uses the total number inspected in place of the lot size. $0.0421$ gives a $1\\sigma$ limit. $0.132$ uses the number of lots as the sample size.",
+    "explanation": "Given: $\\bar{c} = 180/20 = 9$\nFormula: $\\text{UCL} = \\bar{c} + 3\\sqrt{\\bar{c}}$\nSubstitution: $9 + 3(3)$\nAnswer: $18.0$\n$12.0$ goes only one standard deviation above the centre line. $15.0$ uses two standard deviations. $36.0$ takes the standard deviation as equal to the mean.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
@@ -409,15 +409,15 @@
   },
   {
     "id": "emat-b02-025",
-    "question": "A $2.0\\text{ kg}$ plunger falling through oil obeys $m\\,\\dfrac{dv}{dt} = mg - cv$ with $c = 8\\text{ N}\\cdot\\text{s/m}$ and $v(0) = 0$. How long does it take to reach $90\\%$ of its terminal velocity?",
+    "question": "A curve in the first quadrant has a constant subtangent of $3$ units: at every point, the distance along the $x$-axis between the foot of the ordinate and the tangent's $x$-intercept is $3$. The curve rises and passes through $(0, 2)$. What is $y$ at $x = 6$?",
     "options": [
-      "$9.21\\text{ s}$",
-      "$0.225\\text{ s}$",
-      "$0.576\\text{ s}$",
-      "$0.0263\\text{ s}$"
+      "$6.32$",
+      "$4.00$",
+      "$14.8$",
+      "$0.271$"
     ],
     "answer": 2,
-    "explanation": "Given: $c/m = 4\\text{ s}^{-1}$\nFormula: $v = v_t(1 - e^{-ct/m})$\nSubstitution: $e^{-4t} = 0.10$\nAnswer: $0.576\\text{ s}$\n$0.225\\text{ s}$ assumes the initial acceleration continues until the target speed. $0.0263\\text{ s}$ sets $e^{-4t} = 0.9$, the time to reach $10\\%$. $9.21\\text{ s}$ inverts the time constant, using $c/m$ as the time constant.",
+    "explanation": "Given: subtangent $= y/y' = 3$\nFormula: $dy/y = dx/3$, so $y = 2e^{x/3}$\nSubstitution: $2e^{2}$\nAnswer: $14.8$\n$6.32$ uses the subnormal $y y' = 3$ instead of the subtangent. $4.00$ takes the slope as the constant $1/3$, a straight line. $0.271$ takes the curve as falling.",
     "difficulty": "medium",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -477,15 +477,15 @@
   },
   {
     "id": "emat-b02-029",
-    "question": "In the Cholesky factorization $A = LL^{T}$ of the matrix with rows $(9, 6, 3)$, $(6, 8, 6)$ and $(3, 6, 14)$, what is $l_{33}$?",
+    "question": "The rule $\\int_0^1 f(x)\\,dx \\approx w_1 f(0) + w_2 f\\left(\\tfrac23\\right)$ is to be exact for every polynomial of as high a degree as possible. What is $w_2$?",
     "options": [
-      "$3.00$",
-      "$3.61$",
-      "$3.74$",
-      "$9.00$"
+      "$0.750$",
+      "$0.250$",
+      "$0.500$",
+      "$0.667$"
     ],
     "answer": 0,
-    "explanation": "Given: $l_{11} = 3$, $l_{21} = 2$, $l_{31} = 1$, $l_{22} = 2$\nFormula: $l_{32} = (a_{32} - l_{31}l_{21})/l_{22}$, $l_{33} = \\sqrt{a_{33} - l_{31}^2 - l_{32}^2}$\nSubstitution: $l_{32} = 2$, $l_{33} = \\sqrt{14 - 1 - 4}$\nAnswer: $3.00$\n$9.00$ gives $l_{33}^2$. $3.61$ does not subtract $l_{32}^2$. $3.74$ takes the square root of $a_{33}$ alone.",
+    "explanation": "Given: two unknown weights\nFormula: exact for $1$ and $x$: $w_1 + w_2 = 1$, $\\tfrac23 w_2 = \\tfrac12$\nSubstitution: $w_2 = 3/4$\nAnswer: $0.750$\n$0.250$ is $w_1$, the weight at $x = 0$. $0.500$ splits the weight equally, as the trapezoidal rule does. $0.667$ takes the node position as the weight.",
     "difficulty": "medium",
     "topic": "Numerical methods",
     "reference": "Numerical methods",
@@ -494,15 +494,15 @@
   },
   {
     "id": "emat-b02-030",
-    "question": "For $x^2y'' - 3xy' + 4y = 0$ with $x > 0$, the solution has $y(1) = 2$ and $y'(1) = 1$. What is $y(e)$?",
+    "question": "A quantity obeys $y\\,y'' = 2(y')^2$ with $y(0) = 1$ and $y'(0) = 1$. What is $y(0.5)$?",
     "options": [
-      "$-45.5$",
-      "$22.2$",
-      "$14.8$",
-      "$-7.39$"
+      "$1.65$",
+      "$1.50$",
+      "$1.41$",
+      "$2.00$"
     ],
     "answer": 3,
-    "explanation": "Given: repeated root $m = 2$\nFormula: $y = x^2(C_1 + C_2\\ln x)$, $y'(1) = 2C_1 + C_2$\nSubstitution: $C_1 = 2$, $C_2 = -3$, $y(e) = -e^2$\nAnswer: $-7.39$\n$22.2$ takes $y'(1)$ as the coefficient of $x^2\\ln x$ without subtracting $2C_1$. $14.8$ keeps only the $x^2$ solution. $-45.5$ uses $x$ in place of $\\ln x$ in the second solution.",
+    "explanation": "Given: $x$ does not appear, so let $p = y'$ and $y'' = p\\,dp/dy$\nFormula: $y\\,p\\,\\dfrac{dp}{dy} = 2p^2$ gives $p = y^2$\nSubstitution: $-1/y = x - 1$, so $y = 1/(1 - x)$\nAnswer: $2.00$\n$1.65$ solves $y y'' = (y')^2$, losing the factor $2$. $1.50$ assumes the slope stays at its initial value. $1.41$ takes the right side with the opposite sign and a single $(y')^2$.",
     "difficulty": "hard",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -511,15 +511,15 @@
   },
   {
     "id": "emat-b02-031",
-    "question": "A triangular equipment lot has sides of $13\\text{ m}$, $14\\text{ m}$ and $15\\text{ m}$. What is the radius of the largest circle that fits inside it?",
+    "question": "A triangular equipment lot has sides of $13\\text{ m}$, $14\\text{ m}$ and $15\\text{ m}$. A circular pad is inscribed in it. A second, smaller circular pad fits in the corner between the $14\\text{ m}$ and $15\\text{ m}$ sides, touching both sides and the first pad. What is its radius?",
     "options": [
-      "$11.2\\text{ m}$",
-      "$4.00\\text{ m}$",
+      "$2.47\\text{ m}$",
+      "$1.53\\text{ m}$",
       "$2.00\\text{ m}$",
-      "$8.13\\text{ m}$"
+      "$0.444\\text{ m}$"
     ],
     "answer": 1,
-    "explanation": "Given: $s = 21$, $K = \\sqrt{21(8)(7)(6)} = 84$\nFormula: $r = K/s$\nSubstitution: $84/21$\nAnswer: $4.00\\text{ m}$\n$8.13\\text{ m}$ gives the circumradius, $abc/4K$. $2.00\\text{ m}$ divides the area by the perimeter instead of the semi-perimeter. $11.2\\text{ m}$ is the altitude to the longest side.",
+    "explanation": "Given: $r = K/s = 84/21 = 4$; at that corner $\\cos A = 0.6$, so $\\sin(A/2) = 0.4472$\nFormula: both centres lie on the bisector: $r_2 = r\\,\\dfrac{1 - \\sin(A/2)}{1 + \\sin(A/2)}$\nSubstitution: $4(0.5528)/1.4472$\nAnswer: $1.53\\text{ m}$\n$2.47\\text{ m}$ takes the diameter of the small pad as the whole gap between the corner and the first pad. $2.00\\text{ m}$ takes half the inscribed radius. $0.444\\text{ m}$ uses $\\sin A$ in place of $\\sin(A/2)$.",
     "difficulty": "hard",
     "topic": "Trigonometry",
     "reference": "Trigonometry",
@@ -579,15 +579,15 @@
   },
   {
     "id": "emat-b02-035",
-    "question": "What is the $\\bar{y}$ coordinate of the centroid of the wire bent into the upper half of the circle $x^2 + y^2 = 36$, in $\\text{cm}$?",
+    "question": "A wire is bent into a closed D shape: the upper half of the circle $x^2 + y^2 = 36$ and the straight diameter along the $x$-axis, in $\\text{cm}$. What is the $\\bar{y}$ coordinate of the centroid of the wire?",
     "options": [
-      "$2.55\\text{ cm}$",
-      "$1.91\\text{ cm}$",
       "$3.82\\text{ cm}$",
-      "$3.00\\text{ cm}$"
+      "$2.90\\text{ cm}$",
+      "$2.33\\text{ cm}$",
+      "$1.91\\text{ cm}$"
     ],
     "answer": 2,
-    "explanation": "Given: $r = 6$, length $\\pi r$\nFormula: $\\bar{y} = \\int y\\,ds / L = 2r^2/(\\pi r)$\nSubstitution: $2(6)/\\pi$\nAnswer: $3.82\\text{ cm}$\n$2.55\\text{ cm}$ uses the centroid of a semicircular area, $4r/3\\pi$. $3.00\\text{ cm}$ takes half the radius. $1.91\\text{ cm}$ divides the first moment by twice the length.",
+    "explanation": "Given: arc length $6\\pi$ with centroid $12/\\pi$; diameter length $12$ at $y = 0$\nFormula: $\\bar{y} = \\dfrac{\\Sigma L\\bar{y}}{\\Sigma L}$\nSubstitution: $6\\pi(12/\\pi)/(6\\pi + 12) = 72/30.85$\nAnswer: $2.33\\text{ cm}$\n$3.82\\text{ cm}$ leaves out the straight part. $2.90\\text{ cm}$ takes the length of the diameter as one radius. $1.91\\text{ cm}$ averages the two centroids without weighting them by length.",
     "difficulty": "hard",
     "topic": "Integral calculus",
     "reference": "Integral calculus",
@@ -672,7 +672,7 @@
       "$x$ and $x^2$ for $x \\neq 0$"
     ],
     "answer": 2,
-    "explanation": "One function is a constant multiple of the other, so they are linearly dependent. Their Wronskian is $e^{4x}$, which is never zero. Their Wronskian is the constant $-2$. Their Wronskian is $x^2$.",
+    "explanation": "Since $5e^{2x}$ is a constant multiple of $e^{2x}$, the two are linearly dependent and $W = 0$. For $e^{2x}$ and $xe^{2x}$, $W = e^{4x}$. For $\\sin 2x$ and $\\cos 2x$, $W = -2$. For $x$ and $x^2$, $W = x^2$.",
     "difficulty": "medium",
     "topic": "Differential equations",
     "reference": "Linear independence and the Wronskian",
@@ -758,7 +758,7 @@
     ],
     "answer": 3,
     "explanation": "Given: last three values $61$, $58$, $64$\nFormula: forecast $=$ mean of the latest $3$ observations\nSubstitution: $(61 + 58 + 64)/3$\nAnswer: $61.00\\text{ MW}$\n$58.00\\text{ MW}$ averages all five months. $64.00\\text{ MW}$ uses the latest month alone. $56.00\\text{ MW}$ averages the first three months, the oldest data.",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
     "category": "problem",
@@ -825,7 +825,7 @@
       "$3{,}710\\text{ cm}^3$"
     ],
     "answer": 1,
-    "explanation": "Given: $V = x(30 - 2x)(48 - 2x)$\nFormula: $dV/dx = 12x^2 - 312x + 1\\,440 = 0$\nSubstitution: $x = 6\\text{ cm}$, so $V = 6(18)(36)$\nAnswer: $3{,}890\\text{ cm}^3$\n$3{,}800\\text{ cm}^3$ cuts squares of one sixth of the shorter side. $6{,}050\\text{ cm}^3$ removes only one square side from each dimension. $3{,}710\\text{ cm}^3$ cuts squares of one quarter of the shorter side.",
+    "explanation": "Given: $V = x(30 - 2x)(48 - 2x)$\nFormula: $dV/dx = 12x^2 - 312x + 1\\,440 = 0$\nSubstitution: $x = 6\\text{ cm}$, so $V = 6(18)(36)$\nAnswer: $3{,}890\\text{ cm}^3$\n$3{,}800\\text{ cm}^3$ cuts squares of one sixth of the shorter side. $6{,}050\\text{ cm}^3$ subtracts the cut only once from each side of the sheet, $6 \\times 24 \\times 42$. $3{,}710\\text{ cm}^3$ cuts squares of one quarter of the shorter side.",
     "difficulty": "medium",
     "topic": "Differential calculus",
     "reference": "Differential calculus",

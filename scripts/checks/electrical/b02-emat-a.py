@@ -64,10 +64,12 @@ def emat_b02_002():
 
 
 def emat_b02_005():
-    y = 1.0
-    for _ in range(2):
-        y = _root(lambda z: z - y + 4 * z, -10, 10)
-    return y
+    def size(x0):
+        x = x0
+        for _ in range(60):
+            x = x * (2 - 7 * x) if abs(x) < 1e6 else x
+        return 1 if abs(x - 1 / 7) < 1e-9 else -1
+    return _root(size, 0.2, 0.5)
 
 
 def emat_b02_006():
@@ -105,14 +107,11 @@ def emat_b02_012():
 
 
 def emat_b02_013():
-    x = 4.0
-    for _ in range(2):
-        x = x - (x * x - 30) / (2 * x)
-    return x
+    return abs(1.5 * _d(tan, 1.5, 1e-6) / tan(1.5))
 
 
 def emat_b02_014():
-    return sqrt(sum(4**2 for _ in range(3)))
+    return 400 / 408 * 900 / 936
 
 
 def emat_b02_015():
@@ -137,11 +136,12 @@ def emat_b02_018():
 
 
 def emat_b02_019():
-    return 12 / (3 + 2 * cos(0)) + 12 / (3 + 2 * cos(pi))
+    return _quad(lambda t: 0.5 * (12 / (3 + 2 * cos(t)))**2, 0, 2 * pi)
 
 
 def emat_b02_020():
-    return 150 / 5000 + 3 * sqrt(150 / 5000 * (1 - 150 / 5000) / 200)
+    c = 180 / 20
+    return c + 3 * sqrt(c)
 
 
 def emat_b02_022():
@@ -161,7 +161,7 @@ def emat_b02_024():
 
 
 def emat_b02_025():
-    return _root(lambda t: _ode(lambda s, v: [9.81 - 4 * v[0]], [0.0], 0, t, 400)[0] - 0.9 * 9.81 / 4, 0.01, 5)
+    return _ode(lambda x, y: [y[0] / 3], [2.0], 0, 6)[0]
 
 
 def emat_b02_026():
@@ -178,22 +178,22 @@ def emat_b02_028():
 
 
 def emat_b02_029():
-    def det(m):
-        if len(m) == 1:
-            return m[0][0]
-        return sum((-1)**j * m[0][j] * det([r[:j] + r[j + 1:] for r in m[1:]]) for j in range(len(m)))
-    A = [[9, 6, 3], [6, 8, 6], [3, 6, 14]]
-    return sqrt(det(A) / det([r[:2] for r in A[:2]]))
+    # weights exact for f = 1 and f = x
+    m0, m1 = _quad(lambda x: 1.0, 0, 1), _quad(lambda x: x, 0, 1)
+    w2 = m1 / (2 / 3)
+    return w2
 
 
 def emat_b02_030():
-    return _ode(lambda x, y: [y[1], (3 * x * y[1] - 4 * y[0]) / x**2], [2.0, 1.0], 1, e)[0]
+    return _ode(lambda x, y: [y[1], 2 * y[1]**2 / y[0]], [1.0, 1.0], 0, 0.5)[0]
 
 
 def emat_b02_031():
-    a, b, c = 13, 14, 15
-    C = acos((a * a + b * b - c * c) / (2 * a * b))
-    return 0.5 * a * b * sin(C) / ((a + b + c) / 2)
+    A = acos((14**2 + 15**2 - 13**2) / (2 * 14 * 15))
+    r = 0.5 * 14 * 15 * sin(A) / 21
+    h = sin(A / 2)
+    # centre of a corner circle of radius x is x/h from the corner; the circles touch
+    return _root(lambda x: (r / h - x / h) - (r + x), 0.01, r)
 
 
 def emat_b02_032():
@@ -209,7 +209,8 @@ def emat_b02_034():
 
 
 def emat_b02_035():
-    return _quad(lambda t: 6 * sin(t) * 6, 0, pi) / (6 * pi)
+    m = _quad(lambda t: 6 * sin(t) * 6, 0, pi)
+    return m / (6 * pi + 12)
 
 
 def emat_b02_036():
