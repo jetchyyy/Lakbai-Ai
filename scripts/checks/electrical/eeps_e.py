@@ -194,3 +194,131 @@ def eeps_357():
 def eeps_362():
     _, v1, v2 = _seq(polar(231, 0), polar(220, -120), polar(220, 120))
     return abs(v2) / abs(v1) * 100
+
+
+def _fault(z1, z2, z0, kind, zf=0, e=1.0):
+    """Fault current in per unit from the phase boundary conditions, by solving the interconnected sequence circuits."""
+    if kind == '3ph':
+        _, i = solve([('V', 'e', 0, e), ('R', 'e', 'f', z1), ('R', 'f', 0, zf if zf else 1e-12)])
+        return abs(i[2])
+    if kind == 'lg':
+        _, i = solve([('V', 'e', 0, e), ('R', 'e', 'a', z1), ('R', 'a', 'b', z2), ('R', 'b', 'c', z0),
+                      ('R', 'c', 0, 3 * zf if zf else 1e-12)])
+        return 3 * abs(i[1])
+    a = polar(1, 120)
+    if kind == 'll':
+        _, i = solve([('V', 'e', 0, e), ('R', 'e', 'f', z1), ('R', 'f', 0, z2)])
+        i1 = i[1]
+        return abs(a * a * i1 - a * i1)
+    v, i = solve([('V', 'e', 0, e), ('R', 'e', 'f', z1), ('R', 'f', 0, z2), ('R', 'f', 0, z0 + 3 * zf)])
+    return i                                    # [source, z1, z2, z0]
+
+
+def eeps_363():
+    zth = par(0.2j + 0.1j, 0.6j)
+    return _fault(zth, zth, zth, '3ph')
+
+
+def eeps_364():
+    return 100 / 0.25
+
+
+def eeps_365():
+    ib = 20e3 / (sqrt(3) * 13.8)
+    return _fault(0.25j, 0.2j, 0.1j, 'lg') * ib / 1000
+
+
+def eeps_366():
+    zn = 0.4 / (13.8 ** 2 / 20)
+    return _fault(0.2j, 0.2j, 0.08j + 3 * 1j * zn, 'lg')
+
+
+def eeps_367():
+    ib = 50e3 / (sqrt(3) * 11)
+    return _fault(0.2j, 0.25j, 1j, 'll') * ib / 1000
+
+
+def eeps_368():
+    return abs(_fault(0.2j, 0.2j, 0.1j, 'dlg')[1])
+
+
+def eeps_369():
+    _, i = solve([('V', 'g', 0, 1), ('R', 'g', 'f', 0.2j), ('V', 'm', 0, 1), ('R', 'm', 'f', 0.3j), ('R', 'f', 0, 1e-12)])
+    return abs(i[4])
+
+
+def eeps_370():
+    x = 0.15 + 0.10 + 40 / (115 ** 2 / 100)
+    return 100e3 / (sqrt(3) * 115) / x
+
+
+def eeps_371():
+    zf = 5 / (13.8 ** 2 / 10)
+    return _fault(0.15j, 0.15j, 0.05j, 'lg', zf)
+
+
+def eeps_372():
+    # two-bus network whose bus impedance matrix has the stated entries: solve with a voltage source and a short at bus 2
+    z = [[0.20j, 0.12j], [0.12j, 0.25j]]
+    i_fault = 1.0 / z[1][1]
+    return abs(1.0 - z[0][1] * i_fault)
+
+
+def eeps_373():
+    target = 100 / 250
+    return _root(lambda x: x + 0.15 - target, 0.0, 2.0) * (11 ** 2 / 100)
+
+
+def eeps_375():
+    i_ac, i_dc = 8.0, 6.0
+    wave = lambda t: i_dc + i_ac * sqrt(2) * sin(t)
+    return sqrt(_integral(lambda t: wave(t) ** 2, 0.0, 2 * pi) / (2 * pi))
+
+
+def eeps_378():
+    a = polar(1, 120)
+    va, vb, vc = 0, polar(1, -120), polar(1, 120)
+    shift = -polar(1, 0)                        # ungrounded neutral moves so that phase a sits at ground
+    return abs(vb + shift) * 13.8 / sqrt(3)
+
+
+def eeps_379():
+    return complex(1 / 0.1j + 1 / 0.2j + 1 / 0.25j)
+
+
+def eeps_380():
+    return complex(-(1 / complex(0.02, 0.1)))
+
+
+def eeps_382():
+    y = 1 / 0.2j
+    s = complex(-0.8, -0.4)
+    v1, v2 = 1.0 + 0j, 1.0 + 0j
+    v2 = (s.conjugate() / v2.conjugate() + y * v1) / y
+    return complex(v2)
+
+
+def eeps_383():
+    # DC power flow: susceptances as conductances, injections as current sources, angles as node voltages
+    v, i = solve([('R', 'a', 'b', 0.2), ('R', 'b', 'c', 0.25), ('R', 'a', 'c', 0.5),
+                  ('I', 'b', 0, 0.5), ('I', 'c', 0, 0.9), ('V', 'a', 0, 0)])
+    return i[0] * 100
+
+
+def eeps_385():
+    cost = lambda p1: 8 * p1 + 0.01 * p1 ** 2 + 10 * (600 - p1) + 0.008 * (600 - p1) ** 2
+    lo, hi = 0.0, 600.0
+    for _ in range(200):
+        u, v = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        lo, hi = (lo, v) if cost(u) < cost(v) else (u, hi)
+    return (lo + hi) / 2
+
+
+def eeps_386():
+    cost = lambda p1: 6 * p1 + 0.005 * p1 ** 2 + 8 * (600 - p1) + 0.01 * (600 - p1) ** 2
+    best = min((cost(p), p) for p in range(100, 401))[1]
+    return 600 - best
+
+
+def eeps_387():
+    return 20 / (1 - 0.15)

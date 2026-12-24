@@ -1169,5 +1169,852 @@
   "reference": "Symmetrical components: unbalance factor",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "eeps-363",
+  "question": "For the system shown, with all emfs at $1.0$ pu and no load current, what is the three-phase fault current at bus 2?",
+  "options": [
+   "$3.33\\text{ pu}$",
+   "$1.67\\text{ pu}$",
+   "$5.00\\text{ pu}$",
+   "$1.11\\text{ pu}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: left path $j0.2 + j0.1 = j0.3$, right path $j0.6$\nFormula: $I_f = 1/X_{th}$, paths in parallel\nSubstitution: $X_{th} = 0.3 \\parallel 0.6 = 0.2$\nAnswer: $5.00\\text{ pu}$\n$3.33\\text{ pu}$ takes only the generator side. $1.11\\text{ pu}$ adds the two paths in series. $1.67\\text{ pu}$ takes only the far side.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: three-phase fault",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "2"
+    },
+    {
+     "id": "3",
+     "x": 8,
+     "y": 0,
+     "label": "3"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "j0.1"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "kind": "line",
+     "label": "j0.6 total"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left",
+     "label": "j0.2"
+    },
+    {
+     "bus": "3",
+     "kind": "grid",
+     "side": "right"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "3-phase"
+   }
+  }
+ },
+ {
+  "id": "eeps-364",
+  "question": "The Thevenin reactance at a bus is $0.25$ pu on a $100\\text{ MVA}$ base. What is the three-phase fault level there?",
+  "options": [
+   "$400\\text{ MVA}$",
+   "$133\\text{ MVA}$",
+   "$25.0\\text{ MVA}$",
+   "$693\\text{ MVA}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $X_{th} = 0.25$ pu, $S_b = 100$ MVA\nFormula: $SC_{MVA} = S_b/X_{th}$\nSubstitution: $100/0.25$\nAnswer: $400\\text{ MVA}$\n$25.0\\text{ MVA}$ multiplies by the reactance. $693\\text{ MVA}$ adds a $\\sqrt3$ that the three-phase base already contains. $133\\text{ MVA}$ gives the share of one phase.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: fault level",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-365",
+  "question": "A solidly grounded $20\\text{ MVA}$, $13.8\\text{ kV}$ generator has $X_1 = 0.25$, $X_2 = 0.20$ and $X_0 = 0.10$ pu. What is the current in amperes of the faulted phase for a line-to-ground fault at its terminals, given in kA?",
+  "options": [
+   "$3.35\\text{ kA}$",
+   "$4.56\\text{ kA}$",
+   "$1.52\\text{ kA}$",
+   "$7.91\\text{ kA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I_b = 20\\,000/(\\sqrt3 \\times 13.8) = 836.7$ A\nFormula: $I_f = \\dfrac{3E}{X_1 + X_2 + X_0}$\nSubstitution: $3/0.55 = 5.455$ pu, times $I_b$\nAnswer: $4.56\\text{ kA}$\n$1.52\\text{ kA}$ is the sequence current, without the factor $3$. $3.35\\text{ kA}$ is the three-phase fault current. $7.91\\text{ kA}$ multiplies by a further $\\sqrt3$.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: line-to-ground fault",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Terminals"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "open"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left",
+     "label": "20 MVA"
+    }
+   ],
+   "fault": {
+    "bus": "1",
+    "label": "a-g"
+   }
+  }
+ },
+ {
+  "id": "eeps-366",
+  "question": "A $20\\text{ MVA}$, $13.8\\text{ kV}$ generator with $X_1 = X_2 = 0.20$ and $X_0 = 0.08$ pu is grounded through a $0.4\\,\\Omega$ reactor. What is the line-to-ground fault current at its terminals?",
+  "options": [
+   "$5.75\\text{ pu}$",
+   "$1.79\\text{ pu}$",
+   "$4.95\\text{ pu}$",
+   "$6.25\\text{ pu}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $Z_b = 13.8^2/20 = 9.522\\,\\Omega$, $X_n = 0.04201$ pu\nFormula: $I_f = \\dfrac{3}{X_1 + X_2 + X_0 + 3X_n}$\nSubstitution: $3/(0.48 + 0.1260)$\nAnswer: $4.95\\text{ pu}$\n$5.75\\text{ pu}$ adds $X_n$ once instead of $3X_n$. $6.25\\text{ pu}$ ignores the reactor. $1.79\\text{ pu}$ puts ohms into the per-unit sum.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: grounded neutral",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-367",
+  "question": "An $11\\text{ kV}$, $50\\text{ MVA}$ generator has $X_1 = 0.20$ and $X_2 = 0.25$ pu. What current flows for a line-to-line fault at its terminals?",
+  "options": [
+   "$10.1\\text{ kA}$",
+   "$11.4\\text{ kA}$",
+   "$5.83\\text{ kA}$",
+   "$17.5\\text{ kA}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I_b = 2624$ A\nFormula: $I_f = \\dfrac{\\sqrt3 E}{X_1 + X_2}$\nSubstitution: $1.732/0.45 = 3.849$ pu, times $I_b$\nAnswer: $10.1\\text{ kA}$\n$5.83\\text{ kA}$ is the positive-sequence current only. $17.5\\text{ kA}$ uses the factor $3$ of a ground fault. $11.4\\text{ kA}$ takes $X_2$ equal to $X_1$.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: line-to-line fault",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-368",
+  "question": "For a double line-to-ground fault with $X_1 = X_2 = 0.20$ and $X_0 = 0.10$ pu and $1.0$ pu prefault voltage, what is the positive-sequence current?",
+  "options": [
+   "$2.50\\text{ pu}$",
+   "$3.33\\text{ pu}$",
+   "$2.00\\text{ pu}$",
+   "$3.75\\text{ pu}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: negative and zero networks in parallel\nFormula: $I_1 = \\dfrac{E}{X_1 + X_2 X_0/(X_2 + X_0)}$\nSubstitution: $1/(0.20 + 0.06667)$\nAnswer: $3.75\\text{ pu}$\n$2.00\\text{ pu}$ puts all three networks in series. $2.50\\text{ pu}$ ignores the zero-sequence network. $3.33\\text{ pu}$ ignores the negative-sequence network and puts $X_0$ in series with $X_1$.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: double line-to-ground fault",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-369",
+  "question": "In the circuit shown, a bolted three-phase fault occurs at the common bus. Both emfs are $1.0$ pu. What total current flows into the fault?",
+  "options": [
+   "$5.00\\text{ pu}$",
+   "$8.33\\text{ pu}$",
+   "$2.00\\text{ pu}$",
+   "$3.33\\text{ pu}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: two sources behind $j0.2$ and $j0.3$\nFormula: each source contributes $E/X$\nSubstitution: $5.000 + 3.333$\nAnswer: $8.33\\text{ pu}$\n$5.00\\text{ pu}$ counts only the first source. $2.00\\text{ pu}$ adds the reactances in series. $3.33\\text{ pu}$ counts only the second source.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: multiple sources",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "1.0 pu"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "j0.2"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "j0.3"
+    },
+    {
+     "kind": "ac-source",
+     "from": [
+      8,
+      0
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "1.0 pu"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "current": "If"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-370",
+  "question": "For the system shown on a $100\\text{ MVA}$ base, what three-phase fault current flows at bus 3, in amperes? The base voltage of the line is $115\\text{ kV}$.",
+  "options": [
+   "$909\\text{ A}$",
+   "$2010\\text{ A}$",
+   "$1570\\text{ A}$",
+   "$772\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $X = 0.15 + 0.10 + 40/132.25$\nFormula: $I_f = I_b/X_{th}$, $I_b = 502.0$ A\nSubstitution: $X_{th} = 0.5525$ pu\nAnswer: $909\\text{ A}$\n$2010\\text{ A}$ ignores the line. $1570\\text{ A}$ multiplies by an extra $\\sqrt3$. $772\\text{ A}$ converts the line ohms by dividing by the MVA base instead of $Z_b$.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: fault through a line",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "2"
+    },
+    {
+     "id": "3",
+     "x": 8,
+     "y": 0,
+     "label": "3"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "0.10 pu"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "kind": "line",
+     "label": "j40 Ω"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left",
+     "label": "0.15 pu"
+    }
+   ],
+   "fault": {
+    "bus": "3",
+    "label": "3-phase"
+   }
+  }
+ },
+ {
+  "id": "eeps-371",
+  "question": "On a $10\\text{ MVA}$, $13.8\\text{ kV}$ base a bus has $X_1 = X_2 = 0.15$ and $X_0 = 0.05$ pu. A line-to-ground fault there has $5\\,\\Omega$ of arc resistance. What is the fault current magnitude?",
+  "options": [
+   "$2.64\\text{ pu}$",
+   "$8.57\\text{ pu}$",
+   "$3.48\\text{ pu}$",
+   "$6.86\\text{ pu}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $Z_b = 19.04\\,\\Omega$, $R_f = 0.2625$ pu\nFormula: $I_f = \\dfrac{3}{j(X_1 + X_2 + X_0) + 3R_f}$\nSubstitution: $3/|0.7876 + j0.35|$\nAnswer: $3.48\\text{ pu}$\n$6.86\\text{ pu}$ adds $R_f$ once instead of $3R_f$. $8.57\\text{ pu}$ ignores the fault resistance. $2.64\\text{ pu}$ adds resistance to reactance arithmetically.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: fault impedance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-372",
+  "question": "A two-bus network has $Z_{11} = j0.20$, $Z_{22} = j0.25$ and $Z_{12} = j0.12$ pu, with $1.0$ pu prefault voltage. What is the voltage at bus 1 during a bolted three-phase fault at bus 2?",
+  "options": [
+   "$0.400\\text{ pu}$",
+   "$0.200\\text{ pu}$",
+   "$0.480\\text{ pu}$",
+   "$0.520\\text{ pu}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: fault at bus 2\nFormula: $V_1 = 1 - Z_{12}I_f$, $I_f = 1/Z_{22}$\nSubstitution: $1 - 0.12/0.25$\nAnswer: $0.520\\text{ pu}$\n$0.400\\text{ pu}$ divides by $Z_{11}$, the diagonal of the wrong bus. $0.480\\text{ pu}$ reports the drop instead of the remaining voltage. $0.200\\text{ pu}$ uses $Z_{11}$ in place of the transfer impedance.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: bus impedance matrix",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-373",
+  "question": "The fault level at an $11\\text{ kV}$ bus must be held to $250\\text{ MVA}$. The source reactance is $0.15$ pu on $100\\text{ MVA}$. What series reactor per phase is needed?",
+  "options": [
+   "$0.666\\text{ Ω}$",
+   "$0.484\\text{ Ω}$",
+   "$0.303\\text{ Ω}$",
+   "$0.182\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: required $X_{total} = 100/250 = 0.40$ pu\nFormula: $X_r = X_{total} - X_s$, in ohms $\\times Z_b = 11^2/100 = 1.21\\,\\Omega$\nSubstitution: $0.25(1.21)$\nAnswer: $0.303\\text{ Ω}$\n$0.484\\text{ Ω}$ ignores the source reactance. $0.182\\text{ Ω}$ converts the source reactance, not the reactor. $0.666\\text{ Ω}$ adds the source reactance instead of subtracting it.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: current limiting reactor",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Source"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "11 kV bus"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "X = ?"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left",
+     "label": "0.15 pu"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "250 MVA max"
+   }
+  }
+ },
+ {
+  "id": "eeps-374",
+  "question": "Why is a breaker's momentary (close-and-latch) duty larger than its interrupting duty?",
+  "options": [
+   "The DC offset is greatest in the first cycle and then decays",
+   "The fault impedance falls steadily while the arc persists",
+   "The breaker contacts have less resistance when they close",
+   "The system voltage is higher in the first cycle of a fault"
+  ],
+  "answer": 0,
+  "explanation": "The first peak carries the full DC offset and subtransient current; by the time the contacts part a few cycles later both have decayed.\nSystem voltage does not rise on a fault, contact resistance does not set the current, and arc resistance if anything limits it.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: breaker duty",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-375",
+  "question": "At the instant of contact parting, a fault current has a symmetrical AC component of $8\\text{ kA}$ rms and a DC component of $6\\text{ kA}$. What is the total rms current?",
+  "options": [
+   "$12.8\\text{ kA}$",
+   "$10.0\\text{ kA}$",
+   "$8.00\\text{ kA}$",
+   "$14.0\\text{ kA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I_{ac} = 8$, $I_{dc} = 6$ kA\nFormula: $I = \\sqrt{I_{ac}^2 + I_{dc}^2}$\nSubstitution: $\\sqrt{64 + 36}$\nAnswer: $10.0\\text{ kA}$\n$14.0\\text{ kA}$ adds the two directly. $8.00\\text{ kA}$ ignores the DC component. $12.8\\text{ kA}$ uses the AC peak value in the sum of squares.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: asymmetrical current",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-376",
+  "question": "Which generator reactance is used to find the current in the first cycle after a fault?",
+  "options": [
+   "Zero-sequence reactance $X_0$",
+   "Transient reactance $X'_d$",
+   "Synchronous reactance $X_d$",
+   "Subtransient reactance $X''_d$"
+  ],
+  "answer": 3,
+  "explanation": "Damper circuits hold the flux in the first few cycles, giving the smallest reactance and the largest current: $X''_d$.\n$X'_d$ applies after the damper currents die out, $X_d$ to the sustained current, and $X_0$ only to ground faults.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: generator reactances",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-377",
+  "question": "At which condition can a bolted line-to-ground fault current exceed the three-phase fault current at the same bus, with $Z_1 = Z_2$?",
+  "options": [
+   "When $Z_0$ is larger than $Z_1$",
+   "When the neutral is ungrounded",
+   "When $Z_0$ is smaller than $Z_1$",
+   "When $Z_0$ equals twice $Z_1$"
+  ],
+  "answer": 2,
+  "explanation": "$I_{LG} = 3E/(2Z_1 + Z_0)$ against $I_{3\\phi} = E/Z_1$: the ground fault is larger when $3Z_1 > 2Z_1 + Z_0$, that is $Z_0 < Z_1$.\nA larger $Z_0$ makes the ground fault smaller, and an ungrounded neutral makes $Z_0$ effectively infinite.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: fault comparison",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-378",
+  "question": "An ungrounded $13.8\\text{ kV}$ system has a bolted ground on phase a. What is the voltage to ground of phase b?",
+  "options": [
+   "$6.90\\text{ kV}$",
+   "$23.9\\text{ kV}$",
+   "$7.97\\text{ kV}$",
+   "$13.8\\text{ kV}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: the neutral is free to shift\nFormula: with phase a at ground, the other phases see the line voltage\nSubstitution: $V_{bg} = V_{ba}$\nAnswer: $13.8\\text{ kV}$\n$7.97\\text{ kV}$ is the normal phase voltage, as on a solidly grounded system. $23.9\\text{ kV}$ multiplies the line voltage by $\\sqrt3$. $6.90\\text{ kV}$ assumes the voltage splits equally between the healthy phases.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Fault analysis: ungrounded systems",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-379",
+  "question": "For the three-bus system shown, with branch reactances in per unit, what is $Y_{22}$ of the bus admittance matrix?",
+  "options": [
+   "$-j19.0\\text{ pu}$",
+   "$-j15.0\\text{ pu}$",
+   "$j19.0\\text{ pu}$",
+   "$-j1.82\\text{ pu}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: bus 2 connects to bus 1 ($j0.1$), bus 3 ($j0.2$) and ground ($j0.25$)\nFormula: $Y_{22} = \\sum y$ of all elements at bus 2\nSubstitution: $-j10 - j5 - j4$\nAnswer: $-j19.0\\text{ pu}$\n$j19.0\\text{ pu}$ puts a negative sign on the diagonal, the rule for off-diagonal terms. $-j1.82\\text{ pu}$ inverts the sum of the reactances. $-j15.0\\text{ pu}$ leaves out the shunt element to ground.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Load flow: bus admittance matrix",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "inductor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "j0.1"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "j0.2"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "j0.25"
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "label": "1"
+    },
+    {
+     "at": [
+      8,
+      3
+     ],
+     "label": "3"
+    }
+   ],
+   "grounds": [
+    [
+     4,
+     0
+    ]
+   ],
+   "notes": [
+    {
+     "at": [
+      4,
+      3
+     ],
+     "text": "2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-380",
+  "question": "Buses 1 and 2 are joined by a single line of series impedance $0.02 + j0.10$ pu. What is $Y_{12}$?",
+  "options": [
+   "$-0.0200 - j0.100\\text{ pu}$",
+   "$-1.92 + j9.62\\text{ pu}$",
+   "$1.92 - j9.62\\text{ pu}$",
+   "$-50.0 + j10.0\\text{ pu}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $z = 0.02 + j0.10$\nFormula: $Y_{12} = -1/z$\nSubstitution: $-(0.02 - j0.10)/0.0104$\nAnswer: $-1.92 + j9.62\\text{ pu}$\n$1.92 - j9.62\\text{ pu}$ omits the negative sign of an off-diagonal term. $-50.0 + j10.0\\text{ pu}$ inverts $R$ and $X$ separately. $-0.0200 - j0.100\\text{ pu}$ negates the impedance without inverting it.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Load flow: bus admittance matrix",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-381",
+  "question": "In a load flow study, which quantities are specified at a voltage-controlled (PV) bus?",
+  "options": [
+   "Real power injected and voltage magnitude",
+   "Real power and reactive power injected",
+   "Reactive power and voltage phase angle",
+   "Voltage magnitude and its phase angle"
+  ],
+  "answer": 0,
+  "explanation": "A generator bus holds its megawatt output and voltage magnitude; its reactive power and angle are solved.\nP and Q are given at a load bus, magnitude and angle at the slack bus, and the last pair defines no standard bus type.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Load flow: bus types",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-382",
+  "question": "In the system shown, bus 1 is the slack bus at $1.0\\angle 0^\\circ$ pu and bus 2 carries the load. From a flat start, what is $V_2$ after one Gauss-Seidel iteration?",
+  "options": [
+   "$1.09\\angle -8.4^\\circ\\text{ pu}$",
+   "$1.09\\angle 8.4^\\circ\\text{ pu}$",
+   "$0.934\\angle 170.1^\\circ\\text{ pu}$",
+   "$0.934\\angle -9.9^\\circ\\text{ pu}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $y = 1/j0.2 = -j5$, scheduled $S_2 = -0.8 - j0.4$\nFormula: $V_2 = \\dfrac{1}{Y_{22}}\\left[\\dfrac{S_2^*}{V_2^*} - Y_{21}V_1\\right]$\nSubstitution: $V_2 = 1 + (-0.8 + j0.4)(j0.2)$\nAnswer: $0.934\\angle -9.9^\\circ\\text{ pu}$\n$1.09\\angle -8.4^\\circ\\text{ pu}$ uses $S_2$ instead of its conjugate. $1.09\\angle 8.4^\\circ\\text{ pu}$ takes the load as a positive injection. $0.934\\angle 170.1^\\circ\\text{ pu}$ divides by $Y_{22}$ with its sign reversed.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Load flow: Gauss-Seidel",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1.0∠0°"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "2"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "j0.2 pu"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "0.8 + j0.4"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-383",
+  "question": "In the system shown (reactances in pu on $100\\text{ MVA}$, bus 1 slack), use the DC load flow. What power flows from bus 1 to bus 2?",
+  "options": [
+   "$50.0\\text{ MW}$",
+   "$86.8\\text{ MW}$",
+   "$53.2\\text{ MW}$",
+   "$70.0\\text{ MW}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: loads $50$ MW at bus 2 and $90$ MW at bus 3\nFormula: $P = B'\\theta$, $P_{12} = (\\theta_1 - \\theta_2)/x_{12}$\nSubstitution: $\\theta_2 = -0.1737$ rad, $P_{12} = -\\theta_2/0.2$\nAnswer: $86.8\\text{ MW}$\n$53.2\\text{ MW}$ is the flow on line 1-3. $50.0\\text{ MW}$ assumes each load is fed only by its direct line. $70.0\\text{ MW}$ splits the total load equally.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Load flow: DC load flow",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 1,
+     "label": "1 slack"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 2,
+     "label": "2"
+    },
+    {
+     "id": "3",
+     "x": 4,
+     "y": 0,
+     "label": "3"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "0.2"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "kind": "line",
+     "label": "0.25"
+    },
+    {
+     "from": "1",
+     "to": "3",
+     "kind": "line",
+     "label": "0.5"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "50 MW"
+    },
+    {
+     "bus": "3",
+     "kind": "load",
+     "side": "right",
+     "label": "90 MW"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-384",
+  "question": "Why can the fast decoupled load flow hold its two coefficient matrices constant between iterations?",
+  "options": [
+   "The voltage angles across each line are assumed close to 90 degrees",
+   "The bus admittance matrix is purely resistive on transmission lines",
+   "P depends mainly on angles and Q on magnitudes near flat voltage",
+   "P depends mainly on magnitudes and Q on angles near flat voltage"
+  ],
+  "answer": 2,
+  "explanation": "With $X \\gg R$, small angle differences and voltages near 1 pu, the cross terms are small and the remaining sensitivities are nearly the network susceptances.\nThe dependence is not the other way round, transmission is mainly reactive, and angles are assumed small.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Load flow: fast decoupled method",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-385",
+  "question": "Two units have incremental costs $dC_1/dP_1 = 8 + 0.02P_1$ and $dC_2/dP_2 = 10 + 0.016P_2$ (₱/MWh, MW). For a $600\\text{ MW}$ load without losses, what is the economic output of unit 1?",
+  "options": [
+   "$322\\text{ MW}$",
+   "$300\\text{ MW}$",
+   "$278\\text{ MW}$",
+   "$267\\text{ MW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $P_1 + P_2 = 600$\nFormula: equal incremental cost: $8 + 0.02P_1 = 10 + 0.016P_2$\nSubstitution: $0.036P_1 = 10 - 8 + 0.016(600) = 11.6$\nAnswer: $322\\text{ MW}$\n$278\\text{ MW}$ is the output of unit 2. $300\\text{ MW}$ splits the load equally. $267\\text{ MW}$ ignores the constant terms and shares by slopes alone.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Economic dispatch: equal incremental cost",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-386",
+  "question": "Units 1 and 2 have incremental costs $6 + 0.01P_1$ and $8 + 0.02P_2$, and unit 1 is limited to $400\\text{ MW}$. For a $600\\text{ MW}$ load, what does unit 2 supply?",
+  "options": [
+   "$400\\text{ MW}$",
+   "$200\\text{ MW}$",
+   "$300\\text{ MW}$",
+   "$133\\text{ MW}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: unconstrained equal-$\\lambda$ output of unit 1 is $466.7$ MW\nFormula: a unit beyond its limit is fixed there; the other takes the rest\nSubstitution: $P_2 = 600 - 400$\nAnswer: $200\\text{ MW}$\n$133\\text{ MW}$ applies equal incremental cost and ignores the limit. $300\\text{ MW}$ splits the load equally. $400\\text{ MW}$ is the output of unit 1.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Economic dispatch: generator limits",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-387",
+  "question": "A plant's incremental fuel cost is $20$ (₱/MWh) and its incremental transmission loss is $0.15$. What penalized incremental cost is compared with the system $\\lambda$?",
+  "options": [
+   "$17.0$",
+   "$23.0$",
+   "$23.5$",
+   "$17.4$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\partial P_L/\\partial P = 0.15$\nFormula: penalty factor $= 1/(1 - 0.15)$\nSubstitution: $20/0.85$\nAnswer: $23.5$\n$17.0$ multiplies by $0.85$, which rewards losses. $23.0$ multiplies by $1.15$ instead of dividing by $0.85$. $17.4$ divides by $1.15$.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Economic dispatch: penalty factor",
+  "category": "problem",
+  "math": true
  }
 ]
