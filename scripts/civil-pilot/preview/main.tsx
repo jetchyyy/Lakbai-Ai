@@ -8,7 +8,7 @@ import { QuestionCard } from '../../../src/components/quiz/QuestionCard'
 import { FigureView } from '../../../src/components/figures/LazyFigure'
 import { SAMPLE_FIGURES } from '../../../src/components/figures/samples'
 import SciPanel from '../../../src/components/calculator/SciPanel'
-import { setCalcOpen, useCalcStore } from '../../../src/components/calculator/calcStore'
+import { setCalcMode, setCalcOpen, useCalcStore } from '../../../src/components/calculator/calcStore'
 import cstr from '../cstr.json'
 import cmst from '../cmst.json'
 import chge from '../chge.json'
@@ -20,6 +20,7 @@ const files = import.meta.glob<Question[]>(['../../{civil,electrical}-bank/*/qui
 const part = Object.entries(files).find(([path]) => path.endsWith(`-bank/${bank}/quizzes.json`) || path.endsWith(`/parts/${bank}.json`))?.[1]
 const samples = SAMPLE_FIGURES.map((figure, i) => ({ id: `${i}-${figure.type}`, question: '', options: [], answer: 0, explanation: '', figure }))
 const ITEMS = bank === 'samples' ? (samples as unknown as Question[]) : (part ?? ([...cstr, ...cmst, ...chge] as unknown as Question[]))
+if (params.has('complex')) setCalcMode('scientific', true)
 const button = 'rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200'
 
 function Preview() {
