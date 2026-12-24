@@ -21,13 +21,14 @@ def esas_225():
 
 
 def esas_228():
-    need_amps = 6.0 + 1.25 * 28
-    return min(s for s in (30, 35, 40, 45, 50) if s >= need_amps)
+    need_amps = 75_000 / (3 ** 0.5 * 400) * 1.15
+    table = {30: 115, 38: 130, 50: 150, 100: 230}
+    return min(size for size, amps in table.items() if amps >= need_amps)
 
 
 def esas_229():
-    load = 24 * 210
-    return min(load, 3000) + 0.35 * max(load - 3000, 0)
+    amps = 87_400 / 230
+    return 200 + 0.70 * (amps - 200)
 
 
 def esas_230():
@@ -36,13 +37,12 @@ def esas_230():
 
 
 def esas_231():
-    return 55 * 0.80
+    return int(150 * 100 * 20 / 100 // 70)
 
 
 def esas_239():
-    currents = sorted((40, 28, 16), reverse=True)
-    return sum(currents) + 0.25 * currents[0]
+    return 20 * 230 * 80 / 100
 
 
 def esas_240():
-    return 52 * 135 / 100
+    return 8 * max(103, 53)
