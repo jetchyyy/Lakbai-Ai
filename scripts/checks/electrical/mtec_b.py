@@ -127,3 +127,33 @@ def mtec_136():
     reading,N=6.5,10
     ans=reading/N
     return ans
+
+def mtec_151():
+    d,rate=12,100000
+    ans=d*rate
+    return ans
+
+def mtec_152():
+    n,cap,hrs=50,20,8
+    ans=ceil(n/cap)*hrs
+    return ans
+
+def mtec_153():
+    n,hrs=2,400000
+    ans=n*1e6/hrs
+    return ans
+
+def mtec_154():
+    days,hrs=90,250000
+    ans=days*1e6/hrs
+    return ans
+
+def mtec_161():
+    n,t,m=18,12,30
+    ans=(n*t+m)/60
+    return ans
+
+def mtec_165():
+    need,period=300,120
+    ans=ceil(need/period)
+    return ans
