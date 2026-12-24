@@ -1265,5 +1265,243 @@
     "reference": "Differential calculus: Mean Value Theorem",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-072",
+    "question": "The electric charge passing through a conductor is $q(t) = 3t^2 - 12t + 5\\text{ C}$, where $t$ is in seconds. At what time $t > 0$ does the instantaneous current $i(t) = \\dfrac{dq}{dt}$ equal $6.0\\text{ A}$?",
+    "options": [
+      "$3.00\\text{ s}$",
+      "$2.00\\text{ s}$",
+      "$1.00\\text{ s}$",
+      "$4.50\\text{ s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $q(t) = 3t^2 - 12t + 5\\text{ C}$, $i(t) = 6.0\\text{ A}$\nFormula: $i(t) = \\dfrac{dq}{dt} = 6t - 12$\nSubstitution: $6t - 12 = 6.0 \\implies 6t = 18.0$\nAnswer: $t = 3.00\\text{ s}$\n$2.00\\text{ s}$ sets $i(t) = 0$ instead of $6.0\\text{ A}$; $1.00\\text{ s}$ solves $6t + 12 = 18$ or $6t = 6$; $4.50\\text{ s}$ omits the factor of $2$ when differentiating $t^2$ ($3t - 12 = 6$ gives $6$, or uses $3t - 12$ with sign error).",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: rate of change of charge",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-073",
+    "question": "A $50.0\\ \\mu\\text{F}$ capacitor has a sinusoidal terminal voltage $v(t) = 120\\sin(120\\pi t)\\text{ V}$. Using $i(t) = C\\dfrac{dv}{dt}$, what is the peak capacitor current?",
+    "options": [
+      "$0.360\\text{ A}$",
+      "$2.26\\text{ A}$",
+      "$0.720\\text{ A}$",
+      "$1.60\\text{ A}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $C = 50.0\\times 10^{-6}\\text{ F}$, $V_m = 120\\text{ V}$, $\\omega = 120\\pi\\text{ rad/s}$\nFormula: $i(t) = C\\dfrac{dv}{dt} = C\\omega V_m \\cos(\\omega t)$, so $I_m = C\\omega V_m$\nSubstitution: $I_m = (50.0\\times 10^{-6})(120\\pi)(120)$\nAnswer: $2.26\\text{ A}$\n$0.360\\text{ A}$ uses $f = 60\\text{ Hz}$ instead of $\\omega = 2\\pi f$; $0.720\\text{ A}$ drops $\\pi$ from $120\\pi$; $1.60\\text{ A}$ divides the peak current by $\\sqrt{2}$ (giving RMS instead of peak).",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: capacitor current derivative",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-074",
+    "question": "What is the $x$-intercept of the line tangent to the curve $y = x^3 - 3x + 4$ at the point $(2, 6)$?",
+    "options": [
+      "$2.67$",
+      "$1.50$",
+      "$1.33$",
+      "$0.67$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = x^3 - 3x + 4$, point $(2, 6)$\nFormula: $m = y'(2)$, tangent line $y - y_0 = m(x - x_0)$; set $y = 0$ for $x$-intercept\nSubstitution: $y'(x) = 3x^2 - 3 \\implies m = 3(2)^2 - 3 = 9$; $0 - 6 = 9(x - 2) \\implies x = 2 - \\dfrac{6}{9}$\nAnswer: $1.33$\n$2.67$ adds $6/9$ to $2$ instead of subtracting; $1.50$ uses $m = 3(2)^2 = 12$ without the $-3$ term; $0.67$ gives $6/9$ directly instead of $2 - 6/9$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: tangent lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-075",
+    "question": "Two resistors $R_1$ and $R_2$ are connected in parallel with equivalent resistance $\\dfrac{1}{R} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}$. At the instant when $R_1 = 60.0\\ \\Omega$ is increasing at $2.00\\ \\Omega/\\text{s}$ and $R_2 = 40.0\\ \\Omega$ is increasing at $1.00\\ \\Omega/\\text{s}$, at what rate is $R$ increasing?",
+    "options": [
+      "$1.40\\ \\Omega/\\text{s}$",
+      "$3.00\\ \\Omega/\\text{s}$",
+      "$0.340\\ \\Omega/\\text{s}$",
+      "$0.680\\ \\Omega/\\text{s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $R_1 = 60.0\\ \\Omega$, $dR_1/dt = 2.00\\ \\Omega/\\text{s}$, $R_2 = 40.0\\ \\Omega$, $dR_2/dt = 1.00\\ \\Omega/\\text{s}$\nFormula: $R = \\dfrac{R_1 R_2}{R_1 + R_2}$; differentiating $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$ gives $\\dfrac{dR}{dt} = R^2\\left(\\dfrac{1}{R_1^2}\\dfrac{dR_1}{dt} + \\dfrac{1}{R_2^2}\\dfrac{dR_2}{dt}\\right)$\nSubstitution: $R = 24.0\\ \\Omega$; $\\dfrac{dR}{dt} = 24.0^2\\left(\\dfrac{2.00}{3600} + \\dfrac{1.00}{1600}\\right) = 576(0.0011806)$\nAnswer: $0.680\\ \\Omega/\\text{s}$\n$1.40\\ \\Omega/\\text{s}$ omits the squares on $R_1$ and $R_2$ inside the parentheses; $3.00\\ \\Omega/\\text{s}$ adds the rates as if the resistors were in series; $0.340\\ \\Omega/\\text{s}$ halves the correct rate erroneously.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: related rates with parallel resistance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-076",
+    "question": "A power feeder must connect substation A on one bank of a straight river $120\\text{ m}$ wide to plant B located $400\\text{ m}$ downstream on the opposite bank. Submarine cable costs ₱3,000/m and overhead line along the bank costs ₱1,800/m. If the submarine cable crosses straight to a landing point $x$ metres downstream on the opposite bank and then runs overhead to B, what value of $x$ minimizes the total cable cost?",
+    "options": [
+      "$90.0\\text{ m}$",
+      "$160\\text{ m}$",
+      "$72.0\\text{ m}$",
+      "$0.00\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: river width $w = 120\\text{ m}$, total downstream distance $400\\text{ m}$, costs $c_1 = 3{,}000$, $c_2 = 1{,}800$\nFormula: $C(x) = 3000\\sqrt{120^2 + x^2} + 1800(400 - x)$; set $C'(x) = \\dfrac{3000x}{\\sqrt{120^2 + x^2}} - 1800 = 0$\nSubstitution: $\\dfrac{x}{\\sqrt{120^2 + x^2}} = \\dfrac{1800}{3000} = 0.60 \\implies x^2 = 0.36(120^2 + x^2) \\implies 0.64x^2 = 0.36(120^2)$\nAnswer: $x = 90.0\\text{ m}$\n$160\\text{ m}$ inverts the $3$-$4$-$5$ ratio to $120(4/3)$; $72.0\\text{ m}$ uses $0.60 \\times 120$ directly without the Pythagorean denominator; $0.00\\text{ m}$ assumes crossing straight across is always cheapest.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: minimum-cost cable routing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-077",
+    "question": "At what value of $x$ does the cubic curve $y = 2x^3 - 15x^2 + 36x - 10$ have an inflection point?",
+    "options": [
+      "$2.00$",
+      "$2.50$",
+      "$3.00$",
+      "$5.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y = 2x^3 - 15x^2 + 36x - 10$\nFormula: Inflection point occurs where $y''(x) = 0$ and changes sign\nSubstitution: $y'(x) = 6x^2 - 30x + 36$; $y''(x) = 12x - 30 = 0 \\implies x = \\dfrac{30}{12}$\nAnswer: $2.50$\n$2.00$ and $3.00$ are the stationary points where $y'(x) = 0$; $5.00$ forgets the factor of $2$ on $6x^2$ when taking the second derivative ($6x - 30 = 0$).",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: inflection points",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-078",
+    "question": "The power dissipated in a resistive load is $P(V, R) = \\dfrac{V^2}{R}$. At $V = 120\\text{ V}$ and $R = 24.0\\ \\Omega$, what is the partial derivative $\\dfrac{\\partial P}{\\partial R}$?",
+    "options": [
+      "$25.0\\text{ W}/\\Omega$",
+      "$10.0\\text{ W}/\\Omega$",
+      "$-25.0\\text{ W}/\\Omega$",
+      "$-0.208\\text{ W}/\\Omega$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P(V, R) = V^2 R^{-1}$, $V = 120\\text{ V}$, $R = 24.0\\ \\Omega$\nFormula: $\\dfrac{\\partial P}{\\partial R} = -\\dfrac{V^2}{R^2}$\nSubstitution: $\\dfrac{\\partial P}{\\partial R} = -\\dfrac{120^2}{24.0^2} = -\\dfrac{14{,}400}{576}$\nAnswer: $-25.0\\text{ W}/\\Omega$\n$25.0\\text{ W}/\\Omega$ drops the negative sign; $10.0\\text{ W}/\\Omega$ computes $\\partial P/\\partial V = 2V/R$; $-0.208\\text{ W}/\\Omega$ forgets to square $V$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: partial derivatives",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-079",
+    "question": "In a region of space, the electrostatic potential is $V(x, y) = x^2 y - 3y^2$ (in volts, with $x$ and $y$ in metres). Using $E_x = -\\dfrac{\\partial V}{\\partial x}$, what is the $x$-component of the electric field at $(2, 3)$?",
+    "options": [
+      "$12.0\\text{ V/m}$",
+      "$-14.0\\text{ V/m}$",
+      "$14.0\\text{ V/m}$",
+      "$-12.0\\text{ V/m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V(x, y) = x^2 y - 3y^2$, point $(2, 3)$\nFormula: $E_x = -\\dfrac{\\partial V}{\\partial x} = -2xy$\nSubstitution: $E_x(2, 3) = -2(2)(3)$\nAnswer: $-12.0\\text{ V/m}$\n$12.0\\text{ V/m}$ omits the negative sign in $E_x = -\\partial V/\\partial x$; $-14.0\\text{ V/m}$ computes $\\partial V/\\partial y = x^2 - 6y$ instead; $14.0\\text{ V/m}$ computes $E_y = -\\partial V/\\partial y$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: partial derivatives and electric field",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-080",
+    "question": "A rectangular solar panel mounting frame with one interior divider parallel to its width is built from $120\\text{ m}$ of aluminum extrusion in total. What is the maximum total area it can enclose?",
+    "options": [
+      "$600\\text{ m}^2$",
+      "$900\\text{ m}^2$",
+      "$450\\text{ m}^2$",
+      "$720\\text{ m}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: total extrusion $2L + 3W = 120\\text{ m}$\nFormula: $L = 60 - 1.5W$; $A(W) = LW = 60W - 1.5W^2$; set $A'(W) = 60 - 3W = 0$\nSubstitution: $W = 20.0\\text{ m}$, $L = 60 - 1.5(20.0) = 30.0\\text{ m}$; $A_{\\max} = 30.0(20.0)$\nAnswer: $600\\text{ m}^2$\n$900\\text{ m}^2$ omits the center divider ($30 \\times 30$ square); $450\\text{ m}^2$ sets $L = W = 24\\text{ m}$ and miscalculates or uses $15 \\times 30$; $720\\text{ m}^2$ uses $2L + 2W = 120$ with $L = 2W$ erroneously.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: constrained area optimization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-081",
+    "question": "Evaluate $\\dfrac{d}{dx}\\left[\\arctan\\left(\\dfrac{x}{4}\\right)\\right]$ at $x = 3$.",
+    "options": [
+      "$0.640$",
+      "$0.160$",
+      "$0.143$",
+      "$0.100$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $f(x) = \\arctan(x/4)$, $x = 3$\nFormula: $\\dfrac{d}{dx}[\\arctan(u)] = \\dfrac{u'}{1 + u^2}$\nSubstitution: $f'(3) = \\dfrac{1/4}{1 + (3/4)^2} = \\dfrac{1/4}{25/16} = \\dfrac{4}{25}$\nAnswer: $0.160$\n$0.640$ omits the chain-rule factor $1/4$; $0.143$ forgets to square $(3/4)$ in the denominator; $0.100$ evaluates $1/(1 + 3^2)$ without the $1/4$ scaling.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: inverse trigonometric derivatives",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-082",
+    "question": "For $f(x) = \\dfrac{x^2 + 3}{x - 1}$, what is the derivative $f'(2)$?",
+    "options": [
+      "$4.00$",
+      "$11.0$",
+      "$-3.00$",
+      "$7.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $f(x) = \\dfrac{x^2 + 3}{x - 1}$, $x = 2$\nFormula: Quotient rule $f'(x) = \\dfrac{2x(x - 1) - (x^2 + 3)(1)}{(x - 1)^2}$\nSubstitution: $f'(2) = \\dfrac{4(1) - (4 + 3)}{1^2} = \\dfrac{4 - 7}{1}$\nAnswer: $-3.00$\n$4.00$ divides the derivatives of numerator and denominator ($2x/1$); $11.0$ adds the two numerator terms in the quotient rule instead of subtracting; $7.00$ evaluates $f(2)$ instead of $f'(2)$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: quotient rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-083",
+    "question": "What is the coefficient of $x^3$ in the Maclaurin series expansion of $f(x) = e^{2x}$?",
+    "options": [
+      "$8.00$",
+      "$4.00$",
+      "$0.333$",
+      "$1.33$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $f(x) = e^{2x}$, $n = 3$\nFormula: Maclaurin coefficient of $x^n$ is $\\dfrac{f^{(n)}(0)}{n!}$\nSubstitution: $f'''(x) = 8e^{2x} \\implies f'''(0) = 8$; coefficient $= \\dfrac{8}{3!} = \\dfrac{8}{6}$\nAnswer: $1.33$\n$8.00$ is $f'''(0)$ without dividing by $3!$; $4.00$ divides by $2!$ instead of $3!$; $0.333$ uses $2/3!$ by forgetting to cube the chain-rule factor $2$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: Maclaurin series",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-084",
+    "question": "If a function $f(x)$ has a local extremum at an interior point $x = c$ of its domain and is differentiable at $x = c$, what must be true?",
+    "options": [
+      "$f'(c) = 0$",
+      "$f''(c) = 0$",
+      "$f(c) = 0$",
+      "$f'(c) > 0$"
+    ],
+    "answer": 0,
+    "explanation": "By Fermat's theorem on stationary points, if $f$ has a local maximum or minimum at an interior point $c$ and $f'(c)$ exists, then $f'(c) = 0$.\n$f''(c)$ need not be zero (and typically is nonzero at a strict extremum); $f(c)$ can be any value; $f'(c) > 0$ implies $f$ is strictly increasing at $c$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: Fermat's theorem",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-085",
+    "question": "What characterizes an inflection point on a twice-differentiable curve $y = f(x)$?",
+    "options": [
+      "The first derivative $f'(x)$ changes sign across the point",
+      "The second derivative $f''(x)$ changes sign across the point",
+      "The function value $f(x)$ equals zero at the point",
+      "The tangent line is always horizontal at the point"
+    ],
+    "answer": 1,
+    "explanation": "An inflection point is a point on the curve where the concavity changes from concave up to concave down (or vice versa), which means $f''(x)$ changes sign across that point.\nA sign change in $f'(x)$ indicates a local extremum; $f(x) = 0$ is a root; a tangent line at an inflection point need not be horizontal.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: concavity and inflection points",
+    "category": "theory",
+    "math": true
   }
 ]

@@ -334,5 +334,71 @@ def emat_070():
     return exp(3.0 * 2.0)
 
 
+def emat_072():
+    # q(t) = 3t^2 - 12t + 5 => dq/dt = 6t - 12 = 6
+    return (6.0 + 12.0) / 6.0
+
+
+def emat_073():
+    c, vm, omega = 50.0e-6, 120.0, 120.0 * pi
+    return c * omega * vm
+
+
+def emat_074():
+    x0, y0 = 2.0, 6.0
+    m = 3.0 * x0**2 - 3.0
+    return x0 - y0 / m
+
+
+def emat_075():
+    r1, dr1, r2, dr2 = 60.0, 2.00, 40.0, 1.00
+    r = (r1 * r2) / (r1 + r2)
+    return (r**2) * (dr1 / (r1**2) + dr2 / (r2**2))
+
+
+def emat_076():
+    w, c1, c2 = 120.0, 3000.0, 1800.0
+    return w * c2 / sqrt(c1**2 - c2**2)
+
+
+def emat_077():
+    # y = 2x^3 - 15x^2 + 36x - 10 => y'' = 12x - 30 = 0
+    return 30.0 / 12.0
+
+
+def emat_078():
+    v, r = 120.0, 24.0
+    return -(v**2) / (r**2)
+
+
+def emat_079():
+    x, y = 2.0, 3.0
+    return -2.0 * x * y
+
+
+def emat_080():
+    total = 120.0
+    # 2L + 3W = 120 => max A at 3W = 60 => W = 20, L = 30
+    w = total / 6.0
+    l = (total - 3.0 * w) / 2.0
+    return l * w
+
+
+def emat_081():
+    x, a = 3.0, 4.0
+    return (1.0 / a) / (1.0 + (x / a) ** 2)
+
+
+def emat_082():
+    x = 2.0
+    return (2.0 * x * (x - 1.0) - (x**2 + 3.0)) / ((x - 1.0) ** 2)
+
+
+def emat_083():
+    from math import factorial
+    return (2.0**3) / factorial(3)
+
+
+
 
 
