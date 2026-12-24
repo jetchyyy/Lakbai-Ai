@@ -23,7 +23,7 @@ def mpec_b02_028():
 
 
 def mpec_b02_030():
-    return max(400, 230)
+    return (30 + 10) / (50 + 10)
 
 
 def mpec_b02_041():
@@ -36,4 +36,4 @@ def mpec_b02_042():
 
 
 def mpec_b02_048():
-    return 45 * 1000000 / 900000
+    return 0.80 * (60 / 40) ** 2 / 2
