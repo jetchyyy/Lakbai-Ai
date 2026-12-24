@@ -157,3 +157,53 @@ def mtec_165():
     need,period=300,120
     ans=ceil(need/period)
     return ans
+
+def mtec_179():
+    rod,out,mn=3000,450,2400
+    ans=rod-out-mn
+    return ans
+
+def mtec_180():
+    V,R=230,1000
+    ans=V/R*1000
+    return ans
+
+def mtec_181():
+    L,h=5.0,4.8
+    ans=L/4
+    return ans
+
+def mtec_182():
+    s,b,f=4,3,3
+    ans=(s+b)/(s+b+f)*100
+    return ans
+
+def mtec_183():
+    V,a,b,br=230,2500,1500,15
+    ans=(a+b)/V-br
+    return ans
+
+def mtec_179():
+    rod,out,mn=3000,450,2400
+    ans=rod-out-mn
+    return ans
+
+def mtec_180():
+    V,R=230,1000
+    ans=V/R*1000
+    return ans
+
+def mtec_181():
+    L,h=5.0,4.8
+    ans=L/4
+    return ans
+
+def mtec_182():
+    s,b,f=5,3,2
+    ans=(s+b)/(s+b+f)*100
+    return ans
+
+def mtec_183():
+    V,a,b,br=230,2500,1500,15
+    ans=(a+b)/V-br
+    return ans
