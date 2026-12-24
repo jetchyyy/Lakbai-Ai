@@ -13,7 +13,7 @@ SUBJECTS = {
     'EMAT': dict(field='electrical', track='ree', size=100, least=(280, 60, 25, 25), problems=0.7, figures=0.0),
     'ESAS': dict(field='electrical', track='ree', size=100, least=(320, 70, 35, 35), problems=0.4, figures=0.03),
     'EEPS': dict(field='electrical', track='ree', size=100, least=(400, 90, 45, 45), problems=0.6, figures=0.2),
-    'MTEC': dict(field='electrical', track='rme', size=50, least=(200, 50, 25, 25), problems=0.35, figures=0.2),
+    'MTEC': dict(field='electrical', track='rme', size=50, least=(200, 50, 25, 25), problems=0.35, figures=0.18),
     'MPEC': dict(field='electrical', track='rme', size=50, least=(200, 50, 25, 25), problems=0.1, figures=0.0),
 }
 FIGURES = {
