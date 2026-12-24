@@ -156,9 +156,11 @@ def chge_b03_021():
 
 
 def chge_b03_022():
-    R, rpm, rho = 0.6, 150, 1000
-    w = rpm * pi / 30
-    return _simpson(lambda r: rho * w * w * r * r / 2 * 2 * pi * r, 0, R) / 1000
+    R, H, d, g = 0.5, 1.5, 1.1, 9.81
+    def air(w):  # air volume when the surface has its vertex on the bottom, capped by the lid
+        z = lambda r: min(w * w * r * r / (2 * g), H)
+        return _simpson(lambda r: (H - z(r)) * 2 * pi * r, 0, R)
+    return _root(lambda w: air(w) - pi * R * R * (H - d), 8, 30) * 30 / pi
 
 
 def chge_b03_023():
@@ -278,10 +280,9 @@ def chge_b03_042():
 
 
 def chge_b03_043():
-    b, y1, y2, g, rho = 3.0, 2.5, 0.5, 9.81, 1000
-    Q = b * sqrt(2 * g * (y1 - y2) / (y2 ** -2 - y1 ** -2))
-    F = rho * g * b * (y1 ** 2 - y2 ** 2) / 2 - rho * Q * (Q / (b * y2) - Q / (b * y1))
-    return F / 1000
+    L, H, K, g = 600, 20, 25.5, 9.81
+    V0 = sqrt(2 * g * H / K)
+    return _simpson(lambda V: L / (g * H * (1 - V * V / V0 ** 2)), 0, 0.9 * V0)
 
 
 def chge_b03_044():
@@ -298,25 +299,18 @@ def chge_b03_045():
 
 
 def chge_b03_046():
-    H, n, S1, S2 = 1.5, 0.42, 0.35, 0.80
-    return (n * H * S2 - n * H * S1) * 1000
+    Ms, gd, gw = 1.0, 19.0, 9.81
+    Vs = 0.70 * Ms / 2.65 + 0.30 * Ms / 4.20
+    V = Ms * gw / gd
+    return 100 * (V - Vs) / V
 
 
 def chge_b03_048():
-    r, g = 1.2, 9.81
-    n = 20000
-    Fx = Fy = 0.0
-    # integrate pressure round the surface; angle t measured from the crown, positive upstream
-    for side, a, b, surface in ((-1, 0, pi, r), (1, pi / 2, pi, 0.0)):
-        h = (b - a) / n
-        for i in range(n):
-            t = a + (i + 0.5) * h
-            y = r * cos(t)  # height above the axis
-            p = g * (surface - y)
-            x_out = side * sin(t)  # outward normal
-            Fx += -p * x_out * r * h
-            Fy += -p * cos(t) * r * h
-    return hypot(Fx, Fy)
+    h, D, dt, sg, gw = 0.250, 40, 16, 13.6, 9.81
+    s = h * (dt / D) ** 2
+    before = 0.0  # pipe pressure head at the initial balance, levels taken from the initial mercury surface
+    after = sg * gw * (h + s) - gw * s
+    return after - before
 
 
 def chge_b03_049():
