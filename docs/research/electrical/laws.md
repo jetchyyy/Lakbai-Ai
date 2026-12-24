@@ -107,6 +107,7 @@ https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html
 
 - Sec. 4 duties of employers, workers and others: a workplace free from hazardous conditions, instructions, approved devices.
 - Sec. 5 right to know; **Sec. 6 right to refuse unsafe work** in imminent danger; Sec. 7 right to report; **Sec. 8 free personal protective equipment**.
+- Sec. 7: reports go to the employer, DOLE and other agencies concerned, and cover hazards too. Sec. 9: signage warns workers **and the public**, in prominent positions, in a language understandable to all.
 - Sec. 9 signage; Sec. 10 safe equipment; Sec. 12 OSH program; Sec. 13 OSH committee; **Sec. 14 safety officer**; Sec. 15 health personnel; **Sec. 16** training (at least the 8-hour safety seminar for all workers); Sec. 17 reports.
 - Sec. 20 cost borne by the employer. Sec. 21 employer liability. Sec. 22 DOLE visitorial power.
 - **Sec. 28** willful failure to comply: administrative fine up to **P100,000 per day** until corrected.

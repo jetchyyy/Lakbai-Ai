@@ -35,6 +35,11 @@ const sections: LegalSection[] = [
           the detailed Table of Specifications, so how the items are spread over the topics is our best estimate.
         </p>
         <p>
+          The Electrical Engineering (REELE) and Master Electrician (RMELE) topics, item counts, times and weights follow the tables of
+          specifications in Board Resolution No. 40, Series of 2024 of the <strong>Board of Electrical Engineering</strong>, and
+          PRC&rsquo;s 2026 exam programs.
+        </p>
+        <p>
           The NCLEX-RN topics follow the four Client Needs categories of the <strong>NCSBN NCLEX-RN Test Plan</strong>.
         </p>
         <p>
@@ -61,6 +66,7 @@ const sections: LegalSection[] = [
           <li><strong>NCLEX-RN:</strong> the {site('https://www.ncsbn.org', 'NCSBN')} NCLEX-RN Test Plan and US nursing practice standards, such as CDC isolation guidance, The Joint Commission safety goals and RN, LPN and UAP scope of practice.</li>
           <li><strong>Teachers (LET):</strong> RA 7836 (the Philippine Teachers Professionalization Act) and its amendment RA 9293; the Code of Ethics for Professional Teachers; education laws such as RA 9155, RA 10533 (K to 12), RA 10157, RA 10912 and RA 11476; DepEd orders and the K to 12 and MATATAG curricula from the {site('https://www.deped.gov.ph', 'Department of Education')}; CHED policies for teacher education programs from the {site('https://ched.gov.ph', 'Commission on Higher Education')}; TESDA training regulations for TLE and TVTEd; standard references on learning theories and teaching methods; and, for Filipino, the {site('https://kwf.gov.ph', 'Komisyon sa Wikang Filipino')} rules on spelling and grammar. Filipino items are written in Filipino.</li>
           <li><strong>Civil Engineering (CELE):</strong> standard engineering methods taught in civil engineering programs; the concrete and steel design rules of the National Structural Code of the Philippines (NSCP 2015), checked against the American ACI 318-14 and AISC 360 codes it is based on; ASTM test methods; and Philippine laws such as RA 11058 on construction safety. The drawings are our own, and a few pictures were made with AI.</li>
+          <li><strong>Electrical Engineering and Master Electrician (REELE, RMELE):</strong> standard methods taught in electrical engineering programs; RA 7920 (the New Electrical Engineering Law), RA 11058, RA 11361 and the DOLE Occupational Safety and Health Standards; the Fire Code rules; and the Philippine Distribution and Grid Codes. <strong>We don&rsquo;t have a copy of the Philippine Electrical Code</strong>: questions on it use only rules that at least two public study or government sources agree on, in our own words. Check the current edition before you rely on a rule at work. The drawings are our own.</li>
         </ul>
         <p>
           When we couldn&rsquo;t open an official document, we used summaries from accounting firms, law firms and news reports. This
