@@ -438,12 +438,13 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'GET /api/features': {
       // Signed-out pages (landing, sign-up) ask whether gated tracks are open to everyone.
-      const [nursing, nclex, letOpen] = await Promise.all([
+      const [nursing, nclex, letOpen, civil] = await Promise.all([
         flagOn(env, 'nursing_enabled'),
         flagOn(env, 'nclex_enabled'),
         flagOn(env, 'let_enabled'),
+        flagOn(env, 'civil_enabled'),
       ]);
-      return json({ nursing, nclex, let: letOpen } satisfies Features, 200, 'public, max-age=60');
+      return json({ nursing, nclex, let: letOpen, civil } satisfies Features, 200, 'public, max-age=60');
     }
 
     case 'GET /api/plans/public': {
@@ -847,7 +848,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
   const user = data.user;
   if (!user) return json({ user: null } satisfies MeResponse);
 
-  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, letOpen, aiOn, odyChatOn] = await Promise.all([
+  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, letOpen, civilOpen, aiOn, odyChatOn] = await Promise.all([
     // select('*') keeps working if the admin migration hasn't been run yet (no role/suspended columns).
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('user_state').select('key, data').eq('user_id', user.id),
@@ -856,6 +857,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     flagOn(env, 'nursing_enabled'),
     flagOn(env, 'nclex_enabled'),
     flagOn(env, 'let_enabled'),
+    flagOn(env, 'civil_enabled'),
     flagOn(env, 'ai_tutor'),
     flagOn(env, 'ody_chat'),
   ]);
@@ -894,6 +896,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
       nursing: nursingOpen || (r?.early_access ?? []).includes('nursing') || r?.role === 'admin' || r?.role === 'viewer',
       nclex: nclexOpen || (r?.early_access ?? []).includes('nclex') || r?.role === 'admin' || r?.role === 'viewer',
       let: letOpen || (r?.early_access ?? []).includes('let') || r?.role === 'admin' || r?.role === 'viewer',
+      civil: civilOpen || (r?.early_access ?? []).includes('civil') || r?.role === 'admin' || r?.role === 'viewer',
       aiTutor: aiOn && Boolean(env.ANTHROPIC_API_KEY),
       odyChat: odyChatOn && Boolean(env.ANTHROPIC_API_KEY),
     } satisfies Features,
@@ -1008,6 +1011,22 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
       if (error) throw new HttpError(400, error.message);
       await audit(s, allowLet ? 'user.let_access_on' : 'user.let_access_off', id, { track: patch.track ?? cur.track });
+      return json({ ok: true });
+    }
+    if (action === 'civil-access' && method === 'POST') {
+      // Testers: give or take early access to Civil Engineering; optionally move them onto the track.
+      const { civil: allowCivil, switchToCivil } = await body<{ civil: boolean; switchToCivil?: boolean }>(request);
+      if (typeof allowCivil !== 'boolean') throw new HttpError(400, 'Invalid value.');
+      const { data: cur, error: readErr } = await s.svc.from('profiles').select('early_access, track').eq('id', id).maybeSingle();
+      if (readErr || !cur) throw new HttpError(404, 'User not found.');
+      const others = ((cur.early_access ?? []) as string[]).filter((f) => f !== 'civil');
+      const patch: Record<string, unknown> = { early_access: allowCivil ? [...others, 'civil'] : others };
+      if (allowCivil && switchToCivil) patch.track = 'civil';
+      // Taking access away also moves them off Civil Engineering, back to CPA.
+      if (!allowCivil && cur.track === 'civil') patch.track = 'cpa';
+      const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
+      if (error) throw new HttpError(400, error.message);
+      await audit(s, allowCivil ? 'user.civil_access_on' : 'user.civil_access_off', id, { track: patch.track ?? cur.track });
       return json({ ok: true });
     }
     if (action === 'export' && method === 'GET') {
