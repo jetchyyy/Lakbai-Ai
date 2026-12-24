@@ -12,10 +12,11 @@ import cstr from '../cstr.json'
 import cmst from '../cmst.json'
 import chge from '../chge.json'
 
-// ?bank=cstr-a shows a writer's part instead of the pilot; &figures lists only its drawings
+// ?bank=cstr-a (or a board slice, ?bank=b01-cstr-a) shows a writer's part instead of the pilot; &figures lists only its drawings
 const params = new URLSearchParams(location.search)
 const parts = import.meta.glob<Question[]>('../../civil-bank/*/quizzes.json', { eager: true, import: 'default' })
-const part = parts[`../../civil-bank/${params.get('bank')}/quizzes.json`]
+const slices = import.meta.glob<Question[]>('../../../src/data/mockBoards/civil/parts/*.json', { eager: true, import: 'default' })
+const part = parts[`../../civil-bank/${params.get('bank')}/quizzes.json`] ?? slices[`../../../src/data/mockBoards/civil/parts/${params.get('bank')}.json`]
 const ITEMS = part ?? ([...cstr, ...cmst, ...chge] as unknown as Question[])
 const button = 'rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200'
 
