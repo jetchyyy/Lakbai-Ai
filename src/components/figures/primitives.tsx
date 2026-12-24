@@ -301,15 +301,16 @@ export class Sheet {
 function pattern(kind: Pattern, id: string) {
   const s = { stroke: 'currentColor', strokeWidth: 0.9, fill: 'none', opacity: 0.45 };
   const dot = (x: number, y: number, radius = 0.9) => <circle cx={x} cy={y} r={radius} fill="currentColor" opacity={0.5} />;
-  const [size, body] = {
-    sand: [12, <>{dot(2, 3)}{dot(8, 8)}{dot(10, 2, 0.6)}{dot(4, 10, 0.6)}</>],
-    clay: [14, <path d="M1 4h7M8 11h5M1 11h1" {...s} />],
-    gravel: [16, <><ellipse cx={5} cy={5} rx={3.2} ry={2.4} {...s} /><ellipse cx={12} cy={12} rx={2.6} ry={2} {...s} />{dot(13, 4)}</>],
-    rock: [14, <path d="M0 14L14 0M0 0l14 14" {...s} />],
-    fill: [10, <path d="M0 10L10 0" {...s} />],
-    concrete: [18, <><path d="M3 6l3-3 2 4zM11 14l4-2-1 4z" {...s} />{dot(13, 4)}{dot(5, 13)}</>],
-    water: [26, <path d="M3 8h8M15 20h8" {...s} />],
-  }[kind] as [number, React.ReactNode];
+  const tiles: Record<Pattern, { size: number; body: React.ReactNode }> = {
+    sand: { size: 12, body: <>{dot(2, 3)}{dot(8, 8)}{dot(10, 2, 0.6)}{dot(4, 10, 0.6)}</> },
+    clay: { size: 14, body: <path d="M1 4h7M8 11h5M1 11h1" {...s} /> },
+    gravel: { size: 16, body: <><ellipse cx={5} cy={5} rx={3.2} ry={2.4} {...s} /><ellipse cx={12} cy={12} rx={2.6} ry={2} {...s} />{dot(13, 4)}</> },
+    rock: { size: 14, body: <path d="M0 14L14 0M0 0l14 14" {...s} /> },
+    fill: { size: 10, body: <path d="M0 10L10 0" {...s} /> },
+    concrete: { size: 18, body: <><path d="M3 6l3-3 2 4zM11 14l4-2-1 4z" {...s} />{dot(13, 4)}{dot(5, 13)}</> },
+    water: { size: 26, body: <path d="M3 8h8M15 20h8" {...s} /> },
+  };
+  const { size, body } = tiles[kind];
   return <pattern key={id} id={id} width={size} height={size} patternUnits="userSpaceOnUse">{body}</pattern>;
 }
 

@@ -51,7 +51,7 @@ const Enlarged: React.FC<{ figure: Figure; onClose: () => void }> = ({ figure, o
         </button>
         {/* On a phone the drawing is wider than the screen, so it can be panned. */}
         <div className="overflow-auto">
-          <div className="min-w-[36rem]">{render(figure, uid)}</div>
+          <div className="min-w-[30rem]">{render(figure, uid)}</div>
         </div>
         {figure.caption && <p className="pt-2 text-center text-sm text-slate-600 dark:text-slate-300">{figure.caption}</p>}
       </div>
