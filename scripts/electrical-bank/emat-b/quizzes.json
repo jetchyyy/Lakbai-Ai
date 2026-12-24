@@ -869,5 +869,226 @@
     "reference": "p-integral convergence test",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-128",
+    "question": "Evaluate the double integral $\\displaystyle \\int_0^2 \\int_1^3 (3x^2 + 2xy)\\,dy\\,dx$.",
+    "options": [
+      "$42.0$",
+      "$24.0$",
+      "$32.0$",
+      "$40.0$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\int_0^2 \\int_1^3 (3x^2 + 2xy)\\,dy\\,dx$\nFormula: integrate with respect to $y$ first, then with respect to $x$\nSubstitution: inner integral $= \\left[3x^2 y + x y^2\\right]_1^3 = (9x^2 + 9x) - (3x^2 + x) = 6x^2 + 8x$; outer integral $= \\int_0^2 (6x^2 + 8x)\\,dx = \\left[2x^3 + 4x^2\\right]_0^2 = 16 + 16$\nAnswer: $32.0$\n$42.0$ uses lower limit $y = 0$ instead of $y = 1$ in the inner integral; $24.0$ drops the factor $2$ in $2xy$ when integrating $y$; $40.0$ evaluates $6x^2 + 8x$ at $x = 2$ without integrating with respect to $x$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Iterated double integrals over a rectangle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-129",
+    "question": "Evaluate the iterated integral $\\displaystyle \\int_0^1 \\int_{\\sqrt{y}}^{1} e^{x^3}\\,dx\\,dy$ by reversing the order of integration.",
+    "options": [
+      "$1.718$",
+      "$0.906$",
+      "$0.769$",
+      "$0.573$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\int_0^1 \\int_{\\sqrt{y}}^1 e^{x^3}\\,dx\\,dy$, region $0 \\le y \\le 1$, $\\sqrt{y} \\le x \\le 1$\nFormula: reversing the order gives $0 \\le x \\le 1$, $0 \\le y \\le x^2$, so $I = \\int_0^1 \\int_0^{x^2} e^{x^3}\\,dy\\,dx = \\int_0^1 x^2 e^{x^3}\\,dx$\nSubstitution: let $u = x^3$, $du = 3x^2\\,dx$; $I = \\left[\\dfrac{1}{3}e^{x^3}\\right]_0^1 = \\dfrac{e - 1}{3}$\nAnswer: $0.573$\n$1.718$ omits the $1/3$ factor from $du = 3x^2\\,dx$; $0.906$ drops the lower-limit term $e^0 = 1$; $0.769$ integrates $y$ from $x^2$ to $1$ instead of $0$ to $x^2$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Reversing order of integration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-130",
+    "question": "A circular dielectric disk of radius $3.0\\text{ cm}$ carries a radial surface charge density $\\sigma(r) = 2r\\text{ nC/cm}^2$. What is the total charge on the disk?",
+    "options": [
+      "$113.1\\text{ nC}$",
+      "$56.5\\text{ nC}$",
+      "$18.0\\text{ nC}$",
+      "$169.6\\text{ nC}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: disk $0 \\le r \\le 3.0\\text{ cm}$, $\\sigma(r) = 2r\\text{ nC/cm}^2$\nFormula: $Q = \\iint_R \\sigma(r)\\,dA = \\int_0^{2\\pi}\\int_0^3 (2r)\\,r\\,dr\\,d\\theta$\nSubstitution: $Q = 2\\pi\\int_0^3 2r^2\\,dr = 2\\pi\\left[\\dfrac{2r^3}{3}\\right]_0^3 = 2\\pi(18) = 36\\pi$\nAnswer: $Q = 113.1\\text{ nC}$\n$56.5\\text{ nC}$ omits the polar Jacobian $r$ in $dA = r\\,dr\\,d\\theta$; $18.0\\text{ nC}$ omits the angular factor $2\\pi$; $169.6\\text{ nC}$ multiplies the disk area $\\pi(3)^2$ by the edge density $\\sigma(3) = 6\\text{ nC/cm}^2$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Double integrals in polar coordinates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-131",
+    "question": "What is the volume of the solid below the paraboloid $z = 16 - x^2 - y^2$, above the $xy$-plane, and inside the cylinder $x^2 + y^2 = 4$ (with $x, y, z$ in $\\text{m}$)?",
+    "options": [
+      "$184.3\\text{ m}^3$",
+      "$175.9\\text{ m}^3$",
+      "$402.1\\text{ m}^3$",
+      "$28.0\\text{ m}^3$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $z = 16 - r^2$ inside $r \\le 2\\text{ m}$\nFormula: $V = \\int_0^{2\\pi}\\int_0^2 (16 - r^2)\\,r\\,dr\\,d\\theta$\nSubstitution: $V = 2\\pi\\int_0^2 (16r - r^3)\\,dr = 2\\pi\\left[8r^2 - \\dfrac{r^4}{4}\\right]_0^2 = 2\\pi(32 - 4) = 56\\pi$\nAnswer: $V = 175.9\\text{ m}^3$\n$184.3\\text{ m}^3$ omits the Jacobian factor $r$ in $dA = r\\,dr\\,d\\theta$; $402.1\\text{ m}^3$ integrates out to $r = 4\\text{ m}$ instead of $r = 2\\text{ m}$; $28.0\\text{ m}^3$ omits the factor $2\\pi$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Volume by polar double integration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-132",
+    "question": "Evaluate the triple integral $\\displaystyle \\int_0^1 \\int_0^{1-x} \\int_0^{1-x-y} 12\\,dz\\,dy\\,dx$.",
+    "options": [
+      "$12.0$",
+      "$6.0$",
+      "$2.0$",
+      "$4.0$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\int_0^1 \\int_0^{1-x} \\int_0^{1-x-y} 12\\,dz\\,dy\\,dx$\nFormula: integrate $z$ from $0$ to $1-x-y$, then $y$ from $0$ to $1-x$, then $x$ from $0$ to $1$\nSubstitution: $\\int_0^1 \\int_0^{1-x} 12(1 - x - y)\\,dy\\,dx = \\int_0^1 6(1 - x)^2\\,dx = \\left[-2(1 - x)^3\\right]_0^1 = 2$\nAnswer: $2.0$\n$12.0$ integrates over the unit cube $[0,1]^3$ instead of the tetrahedron; $6.0$ uses $1/2$ instead of $1/6$ for the tetrahedron volume; $4.0$ uses $1/3$ instead of $1/6$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Triple integrals over a tetrahedron",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-133",
+    "question": "A force field $\\mathbf{F}(x, y) = (2x + y)\\mathbf{i} + (x + 3y^2)\\mathbf{j}\\text{ N}$ acts along the straight line segment from $(0, 0)$ to $(2, 1)\\text{ m}$. What is the work done?",
+    "options": [
+      "$5.00\\text{ J}$",
+      "$15.00\\text{ J}$",
+      "$4.50\\text{ J}$",
+      "$7.00\\text{ J}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\mathbf{F} = (2x + y)\\mathbf{i} + (x + 3y^2)\\mathbf{j}\\text{ N}$, path $x = 2t, y = t$ for $0 \\le t \\le 1$\nFormula: $W = \\int_C \\mathbf{F}\\cdot d\\mathbf{r} = \\int_0^1 \\left[(2x + y)\\frac{dx}{dt} + (x + 3y^2)\\frac{dy}{dt}\\right]dt$\nSubstitution: $W = \\int_0^1 \\left[(5t)(2) + (2t + 3t^2)(1)\\right]dt = \\int_0^1 (12t + 3t^2)\\,dt = \\left[6t^2 + t^3\\right]_0^1$\nAnswer: $W = 7.00\\text{ J}$\n$5.00\\text{ J}$ integrates only the $x$-component $(2x + y)\\,dx$; $15.00\\text{ J}$ multiplies the endpoint force $\\mathbf{F}(2, 1)$ by the displacement $(2, 1)$ directly; $4.50\\text{ J}$ omits $dx/dt = 2$ and uses $dt$ for $dx$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Line integrals and work",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-134",
+    "question": "Evaluate $\\displaystyle \\int_0^{\\pi/4} (4\\sec^2 x + 2\\sin x)\\,dx$.",
+    "options": [
+      "$4.586$",
+      "$2.586$",
+      "$3.414$",
+      "$2.243$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\int_0^{\\pi/4} (4\\sec^2 x + 2\\sin x)\\,dx$\nFormula: $\\int \\sec^2 x\\,dx = \\tan x$ and $\\int \\sin x\\,dx = -\\cos x$\nSubstitution: $\\left[4\\tan x - 2\\cos x\\right]_0^{\\pi/4} = (4 - \\sqrt{2}) - (0 - 2) = 6 - \\sqrt{2}$\nAnswer: $4.586$\n$2.586$ drops the lower limit term $-2\\cos(0) = -2$; $3.414$ uses $+2\\cos x$ as the antiderivative of $2\\sin x$; $2.243$ integrates $\\sec^2 x$ as $\\sec x$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Definite trigonometric integrals",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-135",
+    "question": "Evaluate $\\displaystyle \\int_0^{\\pi} e^x \\sin x\\,dx$.",
+    "options": [
+      "$24.14$",
+      "$12.07$",
+      "$11.07$",
+      "$22.14$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $I = \\int_0^{\\pi} e^x \\sin x\\,dx$\nFormula: integrating by parts twice gives $I = \\left[\\dfrac{e^x(\\sin x - \\cos x)}{2}\\right]_0^{\\pi}$\nSubstitution: $I = \\dfrac{e^{\\pi}(0 - (-1)) - e^0(0 - 1)}{2} = \\dfrac{e^{\\pi} + 1}{2}$\nAnswer: $12.07$\n$24.14$ forgets to divide by $2$ after moving $-I$ to the left-hand side; $11.07$ subtracts $1$ instead of adding $1$ at the lower limit; $22.14$ evaluates $\\int_0^{\\pi} e^x\\,dx = e^{\\pi} - 1$ without the $\\sin x$ factor.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integration by parts: exponential-trigonometric",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-136",
+    "question": "What is the $y$-coordinate $\\bar{y}$ of the centroid of the plane region bounded by $y = 4\\sin x$ and the $x$-axis on $[0, \\pi]$ (with $x$ and $y$ in $\\text{cm}$)?",
+    "options": [
+      "$3.142\\text{ cm}$",
+      "$2.000\\text{ cm}$",
+      "$1.571\\text{ cm}$",
+      "$1.273\\text{ cm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = 4\\sin x$ above $y = 0$ on $[0, \\pi]$\nFormula: $A = \\int_0^{\\pi} y\\,dx$, $M_x = \\dfrac{1}{2}\\int_0^{\\pi} y^2\\,dx$, $\\bar{y} = \\dfrac{M_x}{A}$\nSubstitution: $A = \\left[-4\\cos x\\right]_0^{\\pi} = 8\\text{ cm}^2$; $M_x = \\frac{1}{2}\\int_0^{\\pi} 16\\sin^2 x\\,dx = 8\\left(\\frac{\\pi}{2}\\right) = 4\\pi\\text{ cm}^3$; $\\bar{y} = \\dfrac{4\\pi}{8} = \\dfrac{\\pi}{2}$\nAnswer: $\\bar{y} = 1.571\\text{ cm}$\n$3.142\\text{ cm}$ omits the $1/2$ factor in $M_x$; $2.000\\text{ cm}$ takes half of the $4\\text{ cm}$ peak height; $1.273\\text{ cm}$ computes $4/\\pi$, dividing the peak by $\\pi$ instead of integrating $y^2$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Centroid of a sinusoidal arch",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-137",
+    "question": "Evaluate the improper integral $\\displaystyle \\int_0^{\\infty} 6x^3 e^{-x^2}\\,dx$.",
+    "options": [
+      "$1.50$",
+      "$6.00$",
+      "$12.00$",
+      "$3.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\int_0^{\\infty} 6x^3 e^{-x^2}\\,dx$\nFormula: substitute $u = x^2$, $du = 2x\\,dx$, so $6x^3\\,dx = 3u\\,du$\nSubstitution: $\\int_0^{\\infty} 3u e^{-u}\\,du = 3\\left[-u e^{-u} - e^{-u}\\right]_0^{\\infty} = 3(0 - (-1))$\nAnswer: $3.00$\n$1.50$ divides by $2$ twice when substituting $du = 2x\\,dx$; $6.00$ omits the $1/2$ factor from $x\\,dx = du/2$; $12.00$ evaluates $\\int_0^{\\infty} u^2 e^{-u}\\,du = 2!$ instead of $\\int_0^{\\infty} u e^{-u}\\,du = 1!$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Improper integrals by substitution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-138",
+    "question": "What is the average value of $f(x) = 3x^2 - 4x + 5$ on the closed interval $[1, 4]$?",
+    "options": [
+      "$16.0$",
+      "$48.0$",
+      "$12.0$",
+      "$20.5$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $f(x) = 3x^2 - 4x + 5$ on $[1, 4]$\nFormula: $f_{\\text{avg}} = \\dfrac{1}{b - a}\\int_a^b f(x)\\,dx$\nSubstitution: $\\int_1^4 (3x^2 - 4x + 5)\\,dx = \\left[x^3 - 2x^2 + 5x\\right]_1^4 = (64 - 32 + 20) - (1 - 2 + 5) = 48$; $f_{\\text{avg}} = \\dfrac{48}{4 - 1}$\nAnswer: $16.0$\n$48.0$ computes the definite integral without dividing by the interval width $b - a = 3$; $12.0$ divides by $b = 4$ instead of $b - a = 3$; $20.5$ averages the endpoint values $(f(1) + f(4))/2$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Mean Value Theorem for Integrals",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-139",
+    "question": "When transforming a double integral $\\displaystyle \\iint_R f(x, y)\\,dx\\,dy$ into polar coordinates $(r, \\theta)$ using $x = r\\cos\\theta$ and $y = r\\sin\\theta$, what is the area element $dA$?",
+    "options": [
+      "$dr\\,d\\theta$",
+      "$r\\,dr\\,d\\theta$",
+      "$r^2\\,dr\\,d\\theta$",
+      "$\\dfrac{1}{r}\\,dr\\,d\\theta$"
+    ],
+    "answer": 1,
+    "explanation": "The Jacobian determinant of $(x, y) = (r\\cos\\theta, r\\sin\\theta)$ with respect to $(r, \\theta)$ is $\\cos\\theta(r\\cos\\theta) - (-r\\sin\\theta)\\sin\\theta = r$, so $dA = r\\,dr\\,d\\theta$. $dr\\,d\\theta$ omits the Jacobian; $r^2\\,dr\\,d\\theta$ over-counts $r$ (as in a spherical volume element without $\\sin\\phi$); $\\frac{1}{r}\\,dr\\,d\\theta$ inverts the Jacobian.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Polar coordinate Jacobian",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-140",
+    "question": "Under Fubini's theorem, when can the order of integration in $\\displaystyle \\int_a^b \\int_c^d f(x, y)\\,dy\\,dx$ be swapped directly to $\\displaystyle \\int_c^d \\int_a^b f(x, y)\\,dx\\,dy$ without changing the limits?",
+    "options": [
+      "Only when $f(x, y)$ factors cleanly as $g(x)h(y)$ on the domain",
+      "Only when the domain is symmetric about the line $y = x$",
+      "Whenever $f(x, y)$ is continuous on the rectangle $[a, b] \\times [c, d]$",
+      "Only when the bounds are equal ($a = c$ and $b = d$)"
+    ],
+    "answer": 2,
+    "explanation": "Because the limits $a, b, c, d$ are constants, the domain is a rectangle $[a, b] \\times [c, d]$, and Fubini's theorem guarantees equal iterated integrals whenever $f$ is continuous on that rectangle. Separability, symmetry about $y = x$, and equal bounds $a = c, b = d$ are unnecessary restrictions.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Fubini's theorem",
+    "category": "theory",
+    "math": true
   }
 ]

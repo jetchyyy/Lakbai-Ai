@@ -151,3 +151,60 @@ def emat_126():
         else:
             hi = mid
     return 0.5 * (lo + hi)
+
+
+def emat_128():
+    # Double integral over [0, 2] x [1, 3] of (3x^2 + 2xy)
+    return _simpson(lambda x: _simpson(lambda y: 3.0 * x**2 + 2.0 * x * y, 1.0, 3.0, n=200), 0.0, 2.0, n=200)
+
+
+def emat_129():
+    # int_0^1 int_{sqrt(y)}^1 exp(x^3) dx dy = int_0^1 x^2 * exp(x^3) dx
+    return _simpson(lambda x: (x**2) * exp(x**3), 0.0, 1.0)
+
+
+def emat_130():
+    # Total charge on circular disk r <= 3 cm with sigma(r) = 2r nC/cm^2
+    return 2.0 * pi * _simpson(lambda r: (2.0 * r) * r, 0.0, 3.0)
+
+
+def emat_131():
+    # Volume below z = 16 - r^2 inside r <= 2 m
+    return 2.0 * pi * _simpson(lambda r: (16.0 - r**2) * r, 0.0, 2.0)
+
+
+def emat_132():
+    # Triple integral of 12 over tetrahedron x, y, z >= 0, x + y + z <= 1
+    return _simpson(lambda x: _simpson(lambda y: 12.0 * (1.0 - x - y), 0.0, 1.0 - x, n=200), 0.0, 1.0, n=200)
+
+
+def emat_133():
+    # Line integral of F = (2x + y)i + (x + 3y^2)j from (0, 0) to (2, 1)
+    return _simpson(lambda t: (4.0 * t + t) * 2.0 + (2.0 * t + 3.0 * t**2) * 1.0, 0.0, 1.0)
+
+
+def emat_134():
+    # int_0^(pi/4) (4*sec^2(x) + 2*sin(x)) dx
+    return _simpson(lambda x: 4.0 / (cos(x) ** 2) + 2.0 * sin(x), 0.0, pi / 4.0)
+
+
+def emat_135():
+    # int_0^pi exp(x)*sin(x) dx
+    return _simpson(lambda x: exp(x) * sin(x), 0.0, pi)
+
+
+def emat_136():
+    # y-bar of centroid of region under y = 4*sin(x) on [0, pi]
+    area = _simpson(lambda x: 4.0 * sin(x), 0.0, pi)
+    mx = 0.5 * _simpson(lambda x: (4.0 * sin(x)) ** 2, 0.0, pi)
+    return mx / area
+
+
+def emat_137():
+    # int_0^inf 6*x^3*exp(-x^2) dx
+    return _simpson(lambda x: 6.0 * (x**3) * exp(-(x**2)), 0.0, 10.0, n=4000)
+
+
+def emat_138():
+    # Average value of 3x^2 - 4x + 5 on [1, 4]
+    return _simpson(lambda x: 3.0 * x**2 - 4.0 * x + 5.0, 1.0, 4.0) / (4.0 - 1.0)
