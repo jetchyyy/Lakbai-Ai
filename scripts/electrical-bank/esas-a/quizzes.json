@@ -1193,5 +1193,539 @@
   "reference": "Power and efficiency",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "esas-065",
+  "question": "An aluminum conductor must have the same resistance as a copper conductor of the same length. Resistivities are $2.82\\times10^{-8}$ (Al) and $1.72\\times10^{-8}\\,\\Omega\\cdot\\text{m}$ (Cu); densities are $2\\,700$ and $8\\,900\\text{ kg/m}^3$. What is the mass of the aluminum conductor as a percentage of the copper one?",
+  "options": [
+   "$30.3\\%$",
+   "$18.5\\%$",
+   "$49.7\\%$",
+   "$164\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\rho_{Al}/\\rho_{Cu} = 2.82/1.72$, densities $2\\,700$ and $8\\,900$\nFormula: equal $R$ and $L$: $A \\propto \\rho$; mass $\\propto AD$\nSubstitution: $\\dfrac{m_{Al}}{m_{Cu}} = \\dfrac{2.82}{1.72}\\cdot\\dfrac{2\\,700}{8\\,900}$\nAnswer: $49.7\\%$\n$30.3\\%$ compares equal volumes and ignores the larger area aluminum needs. $18.5\\%$ gives aluminum a smaller area, inverting the resistivity ratio. $164\\%$ gives the area ratio and leaves out the densities.",
+  "difficulty": "hard",
+  "topic": "Materials and environmental science",
+  "reference": "Conductor materials",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-066",
+  "question": "A winding of copper measures $0.860\\,\\Omega$ at $25^\\circ\\text{C}$. After a heat run it measures $1.042\\,\\Omega$. For copper, resistance is proportional to $(234.5 + T)$ with $T$ in $^\\circ\\text{C}$. What is the average winding temperature after the run?",
+  "options": [
+   "$30.3\\text{ °C}$",
+   "$88.1\\text{ °C}$",
+   "$314\\text{ °C}$",
+   "$79.9\\text{ °C}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $R_1 = 0.860\\,\\Omega$ at $25^\\circ$C, $R_2 = 1.042\\,\\Omega$\nFormula: $\\dfrac{R_2}{R_1} = \\dfrac{234.5 + T_2}{234.5 + T_1}$\nSubstitution: $T_2 = (1.042/0.860)(259.5) - 234.5$\nAnswer: $79.9\\text{ °C}$\n$30.3\\text{ °C}$ makes resistance proportional to the Celsius temperature. $88.1\\text{ °C}$ uses 273 as if resistance were proportional to absolute temperature. $314\\text{ °C}$ does not subtract the constant again.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Temperature effect on resistance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-067",
+  "question": "An insulating sheet has a dielectric strength of $16\\text{ kV/mm}$. It must withstand a peak voltage with a safety factor of $2.5$, and the applied voltage is $11\\text{ kV}$ RMS sinusoidal. What minimum thickness is needed, taking the field as uniform?",
+  "options": [
+   "$1.72\\text{ mm}$",
+   "$2.43\\text{ mm}$",
+   "$0.972\\text{ mm}$",
+   "$4.86\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_{rms} = 11$ kV, safety factor $2.5$, $E_{max} = 16$ kV/mm\nFormula: $t = \\dfrac{\\sqrt2 V \\cdot SF}{E_{max}}$\nSubstitution: $t = \\dfrac{15.56(2.5)}{16}$\nAnswer: $2.43\\text{ mm}$\n$1.72\\text{ mm}$ uses the RMS value instead of the peak. $0.972\\text{ mm}$ leaves out the safety factor. $4.86\\text{ mm}$ uses the peak-to-peak value.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Dielectric strength",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-068",
+  "question": "A capacitor with parallel plates $1.0\\text{ mm}$ apart in air has $200\\text{ pF}$. A $0.60\\text{ mm}$ sheet of material with relative permittivity $3.0$, covering the whole plate area, is slid between the plates, which stay $1.0\\text{ mm}$ apart. What is the new capacitance?",
+  "options": [
+   "$333\\text{ pF}$",
+   "$600\\text{ pF}$",
+   "$440\\text{ pF}$",
+   "$500\\text{ pF}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $d = 1.0$ mm, $t = 0.60$ mm, $\\varepsilon_r = 3.0$, $C_0 = 200$ pF\nFormula: $C = \\dfrac{C_0 d}{(d - t) + t/\\varepsilon_r}$\nSubstitution: $C = \\dfrac{200(1.0)}{0.40 + 0.20}$\nAnswer: $333\\text{ pF}$\n$600\\text{ pF}$ treats the sheet as filling the whole gap. $440\\text{ pF}$ adds the thicknesses weighted by permittivity as if the layers were in parallel. $500\\text{ pF}$ treats the sheet as a conductor that shortens the gap.",
+  "difficulty": "hard",
+  "topic": "Materials and environmental science",
+  "reference": "Dielectric materials",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-069",
+  "question": "A transformer core of volume $0.012\\text{ m}^3$ operates at $60\\text{ Hz}$. The area of its B-H hysteresis loop at the working flux density is $150\\text{ J/m}^3$ per cycle. What is the hysteresis power loss?",
+  "options": [
+   "$1.80\\text{ W}$",
+   "$216\\text{ W}$",
+   "$679\\text{ W}$",
+   "$108\\text{ W}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V = 0.012$ m$^3$, $f = 60$ Hz, loop area $150$ J/m$^3$\nFormula: $P_h = w_h V f$\nSubstitution: $P_h = 150(0.012)(60)$\nAnswer: $108\\text{ W}$\n$1.80\\text{ W}$ gives the energy of one cycle as if it were power. $216\\text{ W}$ counts two loops per cycle. $679\\text{ W}$ multiplies by angular frequency instead of frequency.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Magnetic materials",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-070",
+  "question": "A designer must choose the core material for a 60 Hz transformer and the material for a permanent-magnet rotor. Which pairing of hysteresis loops is right?",
+  "options": [
+   "Narrow loop for the core; wide loop with high coercivity for the magnet",
+   "Wide loop for the core; narrow loop with low coercivity for the magnet",
+   "Narrow loop for both, since a small loop area always lowers the losses",
+   "Wide loop for both, since high coercivity always gives a stronger flux"
+  ],
+  "answer": 0,
+  "explanation": "Soft magnetic materials reverse easily with little loss; hard materials keep their magnetization. A wide loop in a transformer wastes energy every cycle, and a low-coercivity magnet demagnetizes easily. A permanent magnet must resist demagnetization, which needs high coercivity. The core flux reverses 120 times a second and would dissipate much heat in a wide loop.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Soft and hard magnetic materials",
+  "category": "theory"
+ },
+ {
+  "id": "esas-071",
+  "question": "Three samples are tested in a field: X is weakly repelled, Y is weakly attracted, and Z is strongly attracted and keeps some magnetism after the field is removed. Which classification is correct?",
+  "options": [
+   "X paramagnetic, Y diamagnetic, Z ferromagnetic",
+   "X diamagnetic, Y paramagnetic, Z ferromagnetic",
+   "X diamagnetic, Y ferromagnetic, Z paramagnetic",
+   "X ferromagnetic, Y paramagnetic, Z diamagnetic"
+  ],
+  "answer": 1,
+  "explanation": "Diamagnets have small negative susceptibility, paramagnets small positive, and ferromagnets large with remanence. Repulsion is the mark of diamagnetism, not paramagnetism. Strong attraction with remanence identifies the ferromagnet. A ferromagnet is strongly attracted, and a diamagnet keeps no magnetism.",
+  "difficulty": "easy",
+  "topic": "Materials and environmental science",
+  "reference": "Magnetic materials",
+  "category": "theory"
+ },
+ {
+  "id": "esas-072",
+  "question": "A magnetic temperature switch releases its armature when the sensing alloy gets hotter than a certain point. Which property does it rely on?",
+  "options": [
+   "Loss of resistance below the critical temperature",
+   "Voltage produced at a junction of unlike metals",
+   "Loss of ferromagnetism above the Curie temperature",
+   "Voltage produced by a crystal under mechanical load"
+  ],
+  "answer": 2,
+  "explanation": "Above the Curie point thermal agitation destroys domain alignment and the alloy becomes only weakly magnetic. That is superconductivity, which occurs on cooling, far below room temperature. That is the thermoelectric effect used by thermocouples. That is piezoelectricity, unrelated to temperature release of a magnet.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Curie temperature",
+  "category": "theory"
+ },
+ {
+  "id": "esas-073",
+  "question": "The resistance of a heated pure silicon sample and of a heated copper wire are both measured as temperature rises moderately above room temperature. For an intrinsic semiconductor, what is observed?",
+  "options": [
+   "Silicon resistance rises while copper resistance falls",
+   "Both resistances rise because lattice vibration grows",
+   "Silicon resistance falls while copper resistance rises",
+   "Both resistances fall because more electrons are freed"
+  ],
+  "answer": 2,
+  "explanation": "Heating creates many more electron-hole pairs in silicon, whereas in copper it only increases scattering. The trends are reversed. In intrinsic silicon the growth in carriers outweighs the added scattering. Copper already has a fixed, large number of free electrons; scattering dominates.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Semiconductors and conductors",
+  "category": "theory"
+ },
+ {
+  "id": "esas-074",
+  "question": "A superconducting cable is kept below its critical temperature. Which additional condition can still make it revert to the normal resistive state?",
+  "options": [
+   "A supply frequency of zero, as in a steady direct current",
+   "A voltage across the ends that is too small to drive current",
+   "A coolant temperature held well below the critical value",
+   "A magnetic field or current density above its critical value"
+  ],
+  "answer": 3,
+  "explanation": "Superconductivity exists only below the critical temperature, critical field and critical current density together. DC is exactly where a superconductor shows zero resistance. No voltage is needed to sustain a supercurrent. Colder operation keeps it superconducting.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Superconductivity",
+  "category": "theory"
+ },
+ {
+  "id": "esas-075",
+  "question": "A gas-insulated switchgear bay leaks $2.4\\text{ kg}$ of $\\text{SF}_6$ in a year. Taking its global warming potential as $23\\,500$, what mass of $\\text{CO}_2$ equivalent is this?",
+  "options": [
+   "$564\\text{ t}$",
+   "$56.4\\text{ t}$",
+   "$17.0\\text{ t}$",
+   "$9.79\\text{ t}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $m = 2.4$ kg, GWP $= 23\\,500$\nFormula: $m_{CO_2e} = m \\times GWP$\nSubstitution: $2.4(23\\,500) = 56\\,400$ kg\nAnswer: $56.4\\text{ t}$\n$564\\text{ t}$ converts kilograms to tonnes with a factor of 100. $17.0\\text{ t}$ converts with the molar mass ratio of $\\text{CO}_2$ to $\\text{SF}_6$, which the potential already covers. $9.79\\text{ t}$ divides the potential by the leaked mass.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Greenhouse gases",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-076",
+  "question": "A plant replaces $400$ lamps of $72\\text{ W}$ with $36\\text{ W}$ LED units that run $12$ hours a day, $300$ days a year. The grid emits $0.70\\text{ kg CO}_2$ per kWh. How much $\\text{CO}_2$ is avoided each year?",
+  "options": [
+   "$36.3\\text{ t}$",
+   "$72.6\\text{ t}$",
+   "$44.2\\text{ t}$",
+   "$74.1\\text{ t}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $400$ lamps, saving $36$ W each, $3\\,600$ h/y, $0.70$ kg/kWh\nFormula: $\\Delta m = N\\Delta P t \\times EF$\nSubstitution: $E = 51\\,840$ kWh; $51\\,840(0.70) = 36\\,288$ kg\nAnswer: $36.3\\text{ t}$\n$72.6\\text{ t}$ counts the whole old load instead of the reduction. $44.2\\text{ t}$ runs the lamps 365 days a year. $74.1\\text{ t}$ divides by the emission factor.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Emissions from energy use",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-077",
+  "question": "Before a very old oil-filled transformer of unknown history is scrapped, its oil is sampled. Which hazard is this test mainly meant to find?",
+  "options": [
+   "Polychlorinated biphenyls, which persist and accumulate",
+   "Chlorofluorocarbons, which deplete the stratospheric ozone",
+   "Asbestos fibers, which scar the lungs after inhalation",
+   "Sulfur dioxide, which forms acid rain when it is vented"
+  ],
+  "answer": 0,
+  "explanation": "Some older askarel and contaminated mineral oils contain PCBs, which require controlled handling and disposal. CFCs are refrigerants and propellants, not transformer oil constituents. Asbestos is a solid insulation and is not found by testing the oil. Sulfur dioxide is a combustion gas.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "PCBs in transformer oil",
+  "category": "theory"
+ },
+ {
+  "id": "esas-078",
+  "question": "A plant discharges warm, organic-rich wastewater, and its laboratory reports a high biochemical oxygen demand. What does this high value mean for the receiving stream?",
+  "options": [
+   "Algae will add large amounts of oxygen to the water",
+   "The water has a large content of dissolved metals",
+   "The water is strongly acidic and will corrode pipes",
+   "Microbes will consume much of its dissolved oxygen"
+  ],
+  "answer": 3,
+  "explanation": "BOD is the oxygen microorganisms need to break down the biodegradable matter. BOD measures oxygen demand, not oxygen production. BOD does not measure metals. Acidity is reported by pH, not BOD.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Water pollution indicators",
+  "category": "theory"
+ },
+ {
+  "id": "esas-079",
+  "question": "A maintenance crew removes spent fluorescent tubes from a building. Why are they handled as hazardous waste and not thrown in ordinary trash?",
+  "options": [
+   "They contain lead acid that leaks from the end caps",
+   "They remain radioactive for years after switching off",
+   "They contain mercury that is released when they break",
+   "They hold PCB oil that seeps through the glass wall"
+  ],
+  "answer": 2,
+  "explanation": "Mercury vapor inside the tube produces the UV that excites the phosphor; breakage releases it. Fluorescent tubes hold no acid electrolyte. Ordinary tubes are not radioactive sources of concern. Tubes hold a gas and phosphor coating, not oil.",
+  "difficulty": "easy",
+  "topic": "Materials and environmental science",
+  "reference": "Hazardous waste",
+  "category": "theory"
+ },
+ {
+  "id": "esas-080",
+  "question": "A conductor material for overhead distribution is being chosen. Why is aluminum conductor steel-reinforced (ACSR) often used instead of pure aluminum for long spans?",
+  "options": [
+   "The steel core carries most of the current at 60 Hz",
+   "The steel core adds the tensile strength the span needs",
+   "The steel core removes the skin effect from the strands",
+   "The steel core lowers the dielectric stress of the air"
+  ],
+  "answer": 1,
+  "explanation": "Aluminum is light and conductive but weak; steel strands bear the mechanical load, permitting longer spans and less sag. Current flows mainly in the aluminum strands, which have far lower resistance. A core does not remove skin effect; it only sits where little current flows anyway. Field at the surface depends on the outer diameter, not on the core material.",
+  "difficulty": "medium",
+  "topic": "Materials and environmental science",
+  "reference": "Overhead conductor materials",
+  "category": "theory"
+ },
+ {
+  "id": "esas-081",
+  "question": "A transformer has oil of density $880\\text{ kg/m}^3$ filling a conservator so that the oil surface is $3.2\\text{ m}$ above a drain valve. Take $g = 9.81\\text{ m/s}^2$. The conservator breathes to atmosphere. What is the gage pressure at the valve?",
+  "options": [
+   "$31.4\\text{ kPa}$",
+   "$27.6\\text{ kPa}$",
+   "$129\\text{ kPa}$",
+   "$2.82\\text{ kPa}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\rho = 880$ kg/m$^3$, $h = 3.2$ m\nFormula: $p = \\rho g h$\nSubstitution: $p = 880(9.81)(3.2)$ Pa\nAnswer: $27.6\\text{ kPa}$\n$31.4\\text{ kPa}$ uses the density of water. $129\\text{ kPa}$ gives the absolute pressure. $2.82\\text{ kPa}$ leaves out $g$.",
+  "difficulty": "easy",
+  "topic": "Fluid mechanics",
+  "reference": "Hydrostatics",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-082",
+  "question": "A water-filled U-tube manometer has one leg connected to an air duct and the other open to atmosphere. The water in the duct leg stands $65\\text{ mm}$ lower than in the open leg. With $g = 9.81\\text{ m/s}^2$ and water at $1\\,000\\text{ kg/m}^3$, what is the duct static pressure (gage)?",
+  "options": [
+   "$638\\text{ Pa}$",
+   "$319\\text{ Pa}$",
+   "$8670\\text{ Pa}$",
+   "$102{,}000\\text{ Pa}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $\\Delta h = 65$ mm\nFormula: $p = \\rho g\\Delta h$\nSubstitution: $p = 1\\,000(9.81)(0.065)$\nAnswer: $638\\text{ Pa}$\n$319\\text{ Pa}$ uses only one leg movement from the zero mark, half the difference. $8670\\text{ Pa}$ uses the density of mercury. $102{,}000\\text{ Pa}$ gives the absolute pressure.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Manometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-083",
+  "question": "A pump lifts water at $40\\text{ L/s}$ through a total head of $28\\text{ m}$. The pump is $72\\%$ efficient and its driving motor $90\\%$ efficient. Take $g = 9.81\\text{ m/s}^2$. What electric power does the motor draw?",
+  "options": [
+   "$15.3\\text{ kW}$",
+   "$11.0\\text{ kW}$",
+   "$7.12\\text{ kW}$",
+   "$17.0\\text{ kW}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $Q = 0.040$ m$^3$/s, $H = 28$ m, $\\eta_p = 0.72$, $\\eta_m = 0.90$\nFormula: $P = \\dfrac{\\rho gQH}{\\eta_p\\eta_m}$\nSubstitution: $P = \\dfrac{1\\,000(9.81)(0.040)(28)}{0.72(0.90)}$ W\nAnswer: $17.0\\text{ kW}$\n$15.3\\text{ kW}$ gives the shaft power and ignores the motor efficiency. $11.0\\text{ kW}$ gives the water power only. $7.12\\text{ kW}$ multiplies by the efficiencies instead of dividing.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Pump power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-084",
+  "question": "A run-of-river plant has a gross head of $45\\text{ m}$. Penstock friction loses $3.5\\text{ m}$, the flow is $6.0\\text{ m}^3\\text{/s}$, and turbine and generator efficiencies are $88\\%$ and $96\\%$. Take $g = 9.81\\text{ m/s}^2$. What electric power is delivered?",
+  "options": [
+   "$2.24\\text{ MW}$",
+   "$2.89\\text{ MW}$",
+   "$2.06\\text{ MW}$",
+   "$2.41\\text{ MW}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $H_g = 45$ m, $h_f = 3.5$ m, $Q = 6.0$ m$^3$/s\nFormula: $P = \\rho gQ(H_g - h_f)\\eta_t\\eta_g$\nSubstitution: $P = 1\\,000(9.81)(6.0)(41.5)(0.88)(0.96)$ W\nAnswer: $2.06\\text{ MW}$\n$2.24\\text{ MW}$ ignores the penstock friction loss. $2.89\\text{ MW}$ divides by the efficiencies as if it were a pump. $2.41\\text{ MW}$ adds the friction loss to the head.",
+  "difficulty": "hard",
+  "topic": "Fluid mechanics",
+  "reference": "Hydroelectric power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-085",
+  "question": "Cooling water flows through a $100\\text{ mm}$ pipe that reduces to $50\\text{ mm}$. The velocity in the larger pipe is $1.8\\text{ m/s}$. Neglecting losses and with the pipe level, by how much does the pressure drop from the larger to the smaller section? Water is $1\\,000\\text{ kg/m}^3$.",
+  "options": [
+   "$4.86\\text{ kPa}$",
+   "$14.6\\text{ kPa}$",
+   "$25.9\\text{ kPa}$",
+   "$24.3\\text{ kPa}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $D_1 = 100$, $D_2 = 50$ mm, $v_1 = 1.8$ m/s\nFormula: $A_1v_1 = A_2v_2$; $p_1 - p_2 = \\tfrac12\\rho(v_2^2 - v_1^2)$\nSubstitution: $v_2 = 7.2$ m/s; $\\Delta p = 500(51.84 - 3.24)$ Pa\nAnswer: $24.3\\text{ kPa}$\n$4.86\\text{ kPa}$ scales velocity by the diameter ratio instead of the area ratio. $14.6\\text{ kPa}$ squares the difference in velocities. $25.9\\text{ kPa}$ leaves out the inlet velocity head.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Bernoulli and continuity",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-086",
+  "question": "A dielectric oil flows at $1.2\\text{ m/s}$ in a $25\\text{ mm}$ pipe. Its density is $870\\text{ kg/m}^3$ and dynamic viscosity $0.012\\text{ Pa}\\cdot\\text{s}$. What is the Reynolds number?",
+  "options": [
+   "$2180$",
+   "$1090$",
+   "$2.50$",
+   "$2{,}180{,}000$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $\\rho = 870$, $v = 1.2$, $D = 0.025$, $\\mu = 0.012$\nFormula: $Re = \\rho vD/\\mu$\nSubstitution: $Re = 870(1.2)(0.025)/0.012$\nAnswer: $2180$\n$1090$ uses the radius instead of the diameter. $2.50$ uses the dynamic viscosity as kinematic and omits the density. $2{,}180{,}000$ leaves the diameter in millimetres.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Reynolds number",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-087",
+  "question": "Water flows at $2.5\\text{ m/s}$ through $300\\text{ m}$ of $150\\text{ mm}$ pipe with a Darcy friction factor of $0.022$. Take $g = 9.81\\text{ m/s}^2$ and flow of $44.2\\text{ L/s}$. How much pumping power is spent overcoming this friction, before pump efficiency?",
+  "options": [
+   "$12.2\\text{ kW}$",
+   "$6.08\\text{ kW}$",
+   "$2.43\\text{ kW}$",
+   "$1.52\\text{ kW}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $L = 300$ m, $D = 0.150$ m, $f = 0.022$, $v = 2.5$ m/s, $Q = 0.0442$ m$^3$/s\nFormula: $h_f = f\\dfrac{L}{D}\\dfrac{v^2}{2g}$; $P = \\rho gQh_f$\nSubstitution: $h_f = 14.02$ m; $P = 1\\,000(9.81)(0.0442)(14.02)$ W\nAnswer: $6.08\\text{ kW}$\n$12.2\\text{ kW}$ leaves out the factor $2$ in the velocity head. $2.43\\text{ kW}$ does not square the velocity. $1.52\\text{ kW}$ divides the Darcy factor by four as if it were the Fanning factor.",
+  "difficulty": "hard",
+  "topic": "Fluid mechanics",
+  "reference": "Darcy-Weisbach",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-088",
+  "question": "A closed hollow float of a sump level switch has a volume of $1.8\\text{ L}$ and a mass of $0.45\\text{ kg}$. With water of $1\\,000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$, what force does it exert on the switch lever when fully submerged?",
+  "options": [
+   "$17.7\\text{ N}$",
+   "$22.1\\text{ N}$",
+   "$13.2\\text{ N}$",
+   "$4.41\\text{ N}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V = 1.8$ L, $m = 0.45$ kg\nFormula: $F = \\rho gV - mg$\nSubstitution: $F = 9.81(1.8 - 0.45)$\nAnswer: $13.2\\text{ N}$\n$17.7\\text{ N}$ gives the buoyant force without subtracting the float weight. $22.1\\text{ N}$ adds the weight to the buoyant force. $4.41\\text{ N}$ gives the weight of the float.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Buoyancy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-089",
+  "question": "A hydraulic cable-crimping tool has a pump plunger of $8.0\\text{ mm}$ diameter and a ram of $40\\text{ mm}$ diameter. A force of $300\\text{ N}$ acts on the plunger. Neglecting friction, what force does the ram exert?",
+  "options": [
+   "$1.50\\text{ kN}$",
+   "$0.0120\\text{ kN}$",
+   "$7.50\\text{ kN}$",
+   "$15.0\\text{ kN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $d_1 = 8.0$ mm, $d_2 = 40$ mm, $F_1 = 300$ N\nFormula: $F_2 = F_1(d_2/d_1)^2$\nSubstitution: $F_2 = 300(25)$ N\nAnswer: $7.50\\text{ kN}$\n$1.50\\text{ kN}$ scales by the diameter ratio instead of the area ratio. $0.0120\\text{ kN}$ inverts the area ratio. $15.0\\text{ kN}$ doubles the area ratio as though two rams shared the oil.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Pascal law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-090",
+  "question": "A leak develops in a tank at a small sharp-edged hole $2.5\\text{ m}$ below the free water surface. The coefficient of discharge is $0.62$ and the hole diameter is $20\\text{ mm}$. Take $g = 9.81\\text{ m/s}^2$. What is the leak rate?",
+  "options": [
+   "$2.20\\text{ L/s}$",
+   "$1.36\\text{ L/s}$",
+   "$5.46\\text{ L/s}$",
+   "$0.965\\text{ L/s}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $h = 2.5$ m, $d = 20$ mm, $C_d = 0.62$\nFormula: $Q = C_dA\\sqrt{2gh}$\nSubstitution: $Q = 0.62(3.142\\times10^{-4})(7.004)$ m$^3$/s\nAnswer: $1.36\\text{ L/s}$\n$2.20\\text{ L/s}$ ignores the discharge coefficient. $5.46\\text{ L/s}$ uses the diameter as the radius. $0.965\\text{ L/s}$ leaves out the factor $2$ under the root.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Orifice flow",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-091",
+  "question": "A wind turbine has a rotor diameter of $52\\text{ m}$. In a wind of $9.0\\text{ m/s}$ with air density $1.20\\text{ kg/m}^3$, its power coefficient is $0.42$. What mechanical power does the rotor capture?",
+  "options": [
+   "$929\\text{ kW}$",
+   "$1560\\text{ kW}$",
+   "$43.3\\text{ kW}$",
+   "$390\\text{ kW}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $D = 52$ m, $v = 9.0$ m/s, $\\rho = 1.20$, $C_p = 0.42$\nFormula: $P = \\tfrac12\\rho Av^3C_p$\nSubstitution: $A = 2\\,124$ m$^2$; $P = 0.5(1.20)(2\\,124)(729)(0.42)$ W\nAnswer: $390\\text{ kW}$\n$929\\text{ kW}$ ignores the power coefficient. $1560\\text{ kW}$ uses the diameter as the radius. $43.3\\text{ kW}$ squares the wind speed instead of cubing it.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Wind power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-092",
+  "question": "An exhaust fan for a generator room moves $3.5\\text{ m}^3\\text{/s}$ of air against a total pressure rise of $420\\text{ Pa}$. The fan is $65\\%$ efficient and the motor $85\\%$ efficient. What is the electric input?",
+  "options": [
+   "$2.66\\text{ kW}$",
+   "$1.47\\text{ kW}$",
+   "$2.26\\text{ kW}$",
+   "$0.812\\text{ kW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $Q = 3.5$ m$^3$/s, $\\Delta p = 420$ Pa\nFormula: $P = \\dfrac{Q\\Delta p}{\\eta_f\\eta_m}$\nSubstitution: $P = \\dfrac{3.5(420)}{0.65(0.85)}$ W\nAnswer: $2.66\\text{ kW}$\n$1.47\\text{ kW}$ gives the air power only. $2.26\\text{ kW}$ gives the fan shaft power and omits the motor efficiency. $0.812\\text{ kW}$ multiplies by the efficiencies.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fan power",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-093",
+  "question": "A pump on a cooling system begins to rattle and lose output, and pitting is later found on the impeller. The suction tank is nearly empty and the water is warm. What is the most likely cause?",
+  "options": [
+   "Cavitation: suction pressure falls to the vapor pressure",
+   "Water hammer: a valve closes too fast on the discharge",
+   "Laminar flow: the fluid moves too slowly in the casing",
+   "Excess head: the suction tank level is too high above"
+  ],
+  "answer": 0,
+  "explanation": "Low level and warm water lower the available suction head; vapor bubbles form and collapse on the blades. Water hammer is a pressure surge from sudden valve closure, not tied to low suction level. Slow smooth flow does not pit an impeller. A high tank raises suction pressure and prevents this.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Pump cavitation",
+  "category": "theory"
+ },
+ {
+  "id": "esas-094",
+  "question": "Two pipes of equal length and friction factor carry water side by side from the same header to the same tank. One has twice the diameter of the other. Taking the head loss as Darcy friction only, how does the flow in the larger one compare with the smaller?",
+  "options": [
+   "About 4 times as large, since Q varies with the flow area",
+   "About 5.7 times as large, since Q varies with D to the 5/2",
+   "About 2 times as large, since Q varies with the diameter",
+   "About 16 times as large, since Q varies with D to the fourth"
+  ],
+  "answer": 1,
+  "explanation": "With $h_f$, $f$ and $L$ equal, $v \\propto \\sqrt{D}$ and $Q = Av \\propto D^{5/2}$, so the ratio is $2^{2.5} = 5.66$. Area alone ignores that velocity also rises with diameter for the same head loss. Flow grows much faster than the diameter. The fourth power belongs to laminar flow at fixed pressure drop, not to a fixed Darcy factor.",
+  "difficulty": "hard",
+  "topic": "Fluid mechanics",
+  "reference": "Parallel pipes",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-095",
+  "question": "A tank drains through a horizontal pipe that discharges to atmosphere. The water surface is held $6.0\\text{ m}$ above the pipe exit and the losses are $8$ times the exit velocity head. Take $g = 9.81\\text{ m/s}^2$. What is the exit velocity?",
+  "options": [
+   "$10.8\\text{ m/s}$",
+   "$3.84\\text{ m/s}$",
+   "$2.56\\text{ m/s}$",
+   "$3.62\\text{ m/s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $H = 6.0$ m, $h_L = 8v^2/2g$\nFormula: $H = (1 + 8)\\dfrac{v^2}{2g}$\nSubstitution: $v = \\sqrt{2(9.81)(6.0)/9}$\nAnswer: $3.62\\text{ m/s}$\n$10.8\\text{ m/s}$ ignores the losses. $3.84\\text{ m/s}$ leaves out the velocity head at the exit. $2.56\\text{ m/s}$ leaves out the factor $2$.",
+  "difficulty": "hard",
+  "topic": "Fluid mechanics",
+  "reference": "Energy equation with losses",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-096",
+  "question": "A radiator loop carries $0.90\\text{ L/s}$ of water through a $20\\text{ mm}$ inside-diameter tube. What is the average velocity?",
+  "options": [
+   "$0.716\\text{ m/s}$",
+   "$0.0143\\text{ m/s}$",
+   "$2.86\\text{ m/s}$",
+   "$1.43\\text{ m/s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $Q = 0.90$ L/s, $D = 20$ mm\nFormula: $v = Q/A$\nSubstitution: $v = 0.0009/(\\pi(0.010)^2)$\nAnswer: $2.86\\text{ m/s}$\n$0.716\\text{ m/s}$ uses the diameter as the radius. $0.0143\\text{ m/s}$ divides by the circumference. $1.43\\text{ m/s}$ halves the result as though the flow split two ways.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Continuity",
+  "category": "problem",
+  "math": true
  }
 ]

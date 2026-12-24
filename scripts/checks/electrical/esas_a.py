@@ -276,3 +276,111 @@ def esas_062():
 def esas_064():
     output = 150*9.81*(8.0/20)
     return 100*output/900
+
+
+def esas_065():
+    area_ratio = 2.82e-8/1.72e-8
+    return 100*area_ratio*2700/8900
+
+
+def esas_066():
+    k = 234.5
+    return (k+25)*(1.042/0.860) - k
+
+
+def esas_067():
+    peak = 11*2**0.5
+    allowed = 16/2.5
+    return peak/allowed
+
+
+def esas_068():
+    air = 200*1.0/0.40
+    solid = 200*3.0*1.0/0.60
+    return 1/(1/air + 1/solid)
+
+
+def esas_069():
+    per_cycle = 150*0.012
+    return per_cycle/(1/60)
+
+
+def esas_075():
+    kg = 2.4*23500
+    return kg/1000
+
+
+def esas_076():
+    kwh = 400*(72-36)/1000*12*300
+    return kwh*0.70/1000
+
+
+def esas_081():
+    sg = 0.88
+    return sg*9.81*3.2
+
+
+def esas_082():
+    return 9810*65/1000
+
+
+def esas_083():
+    water = 9.81*40*28/1000
+    shaft = water/0.72
+    return shaft/0.90
+
+
+def esas_084():
+    net = 45 - 3.5
+    return 9.81*6.0*net*0.88*0.96/1000
+
+
+def esas_085():
+    v2 = 1.8*(100/50)**2
+    return 500*(v2*v2 - 1.8*1.8)/1000
+
+
+def esas_086():
+    nu = 0.012/870
+    return 1.2*0.025/nu
+
+
+def esas_087():
+    hf = 0.022*(300/0.15)*(2.5**2)/(2*9.81)
+    return 9.81*44.2*hf/1000
+
+
+def esas_088():
+    buoy = 1000*9.81*0.0018
+    return buoy - 0.45*9.81
+
+
+def esas_089():
+    p = 300/(pi*0.004**2)
+    return p*pi*0.020**2/1000
+
+
+def esas_090():
+    A = pi*(0.020/2)**2
+    return 1000*0.62*A*sqrt(2*9.81*2.5)
+
+
+def esas_091():
+    A = pi*52**2/4
+    flow = 1.2*A*9.0
+    return 0.5*flow*9.0**2*0.42/1000
+
+
+def esas_092():
+    shaft = 3.5*420/0.65
+    return shaft/0.85/1000
+
+
+def esas_095():
+    head_per_v2 = (1+8)/(2*9.81)
+    return sqrt(6.0/head_per_v2)
+
+
+def esas_096():
+    A = pi*0.020**2/4
+    return 0.90/1000/A
