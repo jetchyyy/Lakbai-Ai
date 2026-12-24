@@ -1,0 +1,1683 @@
+[
+ {
+  "id": "cmst-b01-001",
+  "question": "A winch on a wharf is $5.0\\text{ m}$ above the bow cleat of a barge and hauls in the mooring line at $0.60\\text{ m/s}$. Assume the line stays straight and the cleat stays at the same level. How fast is the barge approaching the wharf face, directly below the winch, when $13.0\\text{ m}$ of line is out?",
+  "options": [
+   "$1.56\\text{ m/s}$",
+   "$0.600\\text{ m/s}$",
+   "$0.650\\text{ m/s}$",
+   "$0.554\\text{ m/s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $h = 5.0\\text{ m}$; $s = 13.0\\text{ m}$; $ds/dt = -0.60\\text{ m/s}$\nFormula: $x^2 + h^2 = s^2$, so $x\\,\\dfrac{dx}{dt} = s\\,\\dfrac{ds}{dt}$\nSubstitution: $x = \\sqrt{13^2 - 5^2} = 12.0\\text{ m}$; $dx/dt = (13/12)(-0.60)$\nAnswer: the barge closes at $0.650\\text{ m/s}$.\n$0.554\\text{ m/s}$ inverts the ratio to $x/s$. $1.56\\text{ m/s}$ divides $s$ by the winch height instead of the horizontal distance. $0.600\\text{ m/s}$ assumes the barge moves as fast as the line.",
+  "difficulty": "medium",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: related rates",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-002",
+  "question": "A precast mould system costs ₱$900{,}000$ and saves ₱$180{,}000$ at the end of each year. At $10\\%$ compounded annually, how many years of savings are needed to recover the cost with interest (the discounted payback period, as a decimal)?",
+  "options": [
+   "$5.00\\text{ years}$",
+   "$6.93\\text{ years}$",
+   "$7.27\\text{ years}$",
+   "$4.25\\text{ years}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P =$ ₱900,000; $A =$ ₱180,000; $i = 10\\%$\nFormula: $P = A\\,\\dfrac{1 - (1+i)^{-n}}{i}$, so $n = -\\dfrac{\\ln(1 - Pi/A)}{\\ln(1+i)}$\nSubstitution: $n = -\\ln(1 - 0.50)/\\ln 1.10$\nAnswer: $n = 7.27$ years\n5.00 years is the simple payback that ignores interest. 4.25 years uses $\\ln(1 + Pi/A)$. 6.93 years divides $\\ln 2$ by $i$ instead of $\\ln(1+i)$.",
+  "difficulty": "medium",
+  "topic": "Engineering economy",
+  "reference": "Discounted payback period",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-003",
+  "question": "Reciprocal levelling across a river gives these rod readings. With the level near A: $1.625\\text{ m}$ on A and $2.410\\text{ m}$ on B. With the level near B: $0.905\\text{ m}$ on A and $1.730\\text{ m}$ on B. By how much is point A higher than point B?",
+  "options": [
+   "$0.825\\text{ m}$",
+   "$0.805\\text{ m}$",
+   "$0.785\\text{ m}$",
+   "$0.0200\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: near A: $1.625$, $2.410$; near B: $0.905$, $1.730$ (metres)\nFormula: True difference $=$ mean of the two observed differences (B reading less A reading).\nSubstitution: $[(2.410 - 1.625) + (1.730 - 0.905)]/2 = (0.785 + 0.825)/2$\nAnswer: A is higher by $0.805\\text{ m}$.\n$0.785\\text{ m}$ uses only the setup near A and $0.825\\text{ m}$ only the setup near B. $0.0200\\text{ m}$ is half the difference of the two, the instrument error.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Reciprocal levelling",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-004",
+  "question": "A cofferdam will be in service for $20$ years. The design flood has a $50$-year return period, and years are independent. What is the probability that this flood is equalled or exceeded at least once during the service period?",
+  "options": [
+   "$33.2\\%$",
+   "$40.0\\%$",
+   "$66.8\\%$",
+   "$27.2\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $T = 50$ years, so $p = 0.02$ per year; $n = 20$\nFormula: $R = 1 - (1 - p)^n$\nSubstitution: $R = 1 - 0.98^{20}$\nAnswer: $R = 33.2\\%$\n$27.2\\%$ is the chance of exactly one occurrence. $40.0\\%$ adds $20$ annual probabilities. $66.8\\%$ is the chance of no occurrence.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Binomial probability: return period and risk",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-005",
+  "question": "A $15\\,000\\text{ kg}$ loaded truck climbs a $6\\%$ grade at a steady $30\\text{ km/h}$. Rolling resistance is $0.02$ times the normal force, air drag is neglected and $g = 9.81\\text{ m/s}^2$. What power must reach the wheels?",
+  "options": [
+   "$73.5\\text{ kW}$",
+   "$353\\text{ kW}$",
+   "$98.0\\text{ kW}$",
+   "$24.5\\text{ kW}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $m = 15\\,000\\text{ kg}$; grade $0.06$; $\\mu_r = 0.02$; $v = 30/3.6 = 8.333\\text{ m/s}$\nFormula: $P = mg(\\sin\\theta + \\mu_r\\cos\\theta)v$, $\\theta = \\tan^{-1}0.06$\nSubstitution: $P = 15\\,000(9.81)(0.0599 + 0.01996)(8.333)$\nAnswer: $P = 98.0\\text{ kW}$\n$73.5\\text{ kW}$ leaves out rolling resistance. $353\\text{ kW}$ uses $30$ as if it were m/s. $24.5\\text{ kW}$ counts rolling resistance only.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Work and power on a grade",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-006",
+  "question": "A $2.0\\text{ kg}$ probe is released from rest in deep water. Its weight less buoyancy is a constant $14\\text{ N}$ downward, and the water resists with a force of $8v$ newtons, where $v$ is in $\\text{m/s}$. How long after release does the probe reach $90\\%$ of its terminal speed?",
+  "options": [
+   "$0.576\\text{ s}$",
+   "$0.0263\\text{ s}$",
+   "$2.30\\text{ s}$",
+   "$0.288\\text{ s}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m = 2.0\\text{ kg}$; net downward force $14\\text{ N}$; drag $8v$; $v(0) = 0$\nFormula: $m\\,dv/dt = 14 - 8v$, so $v = v_t(1 - e^{-8t/m})$\nSubstitution: $0.90 = 1 - e^{-4t}$, so $t = \\ln 10/4$\nAnswer: $t = 0.576\\text{ s}$\n$0.288\\text{ s}$ drops the mass and uses $e^{-8t}$. $0.0263\\text{ s}$ is the time to reach $10\\%$ of terminal speed. $2.30\\text{ s}$ is $\\ln 10$ with the constant $b/m = 4$ left out.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "First-order linear ODE: motion with linear drag",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-007",
+  "question": "The composite trapezoidal rule applied to one integral gives $45.20$ with step size $h$ and $42.60$ with step size $h/2$. Using one step of Richardson extrapolation for an error of order $h^2$, what is the improved estimate?",
+  "options": [
+   "$43.9$",
+   "$43.5$",
+   "$41.7$",
+   "$40.0$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I(h) = 45.20$; $I(h/2) = 42.60$\nFormula: $I \\approx I(h/2) + \\dfrac{I(h/2) - I(h)}{2^2 - 1}$\nSubstitution: $I \\approx 42.60 + (42.60 - 45.20)/3$\nAnswer: $I \\approx 41.7$\n$43.5$ adds the correction with the wrong sign. $43.9$ only averages the two estimates. $40.0$ divides the difference by $1$ instead of $3$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Richardson extrapolation of the trapezoidal rule",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-008",
+  "question": "Two cars approach each other in the same lane on a level road, one at $60\\text{ km/h}$ and the other at $50\\text{ km/h}$. Each driver needs $2.5\\text{ s}$ to react and then brakes with a friction factor of $0.35$. Use $g = 9.81\\text{ m/s}^2$. What minimum sight distance lets both stop just short of a collision?",
+  "options": [
+   "$145\\text{ m}$",
+   "$164\\text{ m}$",
+   "$68.5\\text{ m}$",
+   "$212\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $v_1 = 16.67$, $v_2 = 13.89\\text{ m/s}$; $t = 2.5\\text{ s}$; $f = 0.35$\nFormula: $S = \\sum \\left(vt + \\dfrac{v^2}{2gf}\\right)$\nSubstitution: $S = (41.67 + 40.45) + (34.72 + 28.09)$\nAnswer: $S = 145\\text{ m}$\n$68.5\\text{ m}$ adds the braking distances only. $164\\text{ m}$ doubles the faster car's distance. $212\\text{ m}$ treats the closing speed of $110\\text{ km/h}$ as one car.",
+  "difficulty": "medium",
+  "topic": "Highway engineering",
+  "reference": "Stopping sight distance for opposing vehicles",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-009",
+  "question": "Three manholes on a site grid are at $P(0, 0)$, $Q(8, 0)$ and $S(2, 6)$, with coordinates in metres. A circular access road centreline must pass through all three. What is the radius of the circle?",
+  "options": [
+   "$4.00\\text{ m}$",
+   "$4.24\\text{ m}$",
+   "$4.47\\text{ m}$",
+   "$3.89\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P(0,0)$, $Q(8,0)$, $S(2,6)$\nFormula: The centre $(h, k)$ is equidistant from the three points.\nSubstitution: From $P$ and $Q$: $h = 4$. From $P$ and $S$: $16 + k^2 = 4 + (k - 6)^2$, so $k = 2$; $r = \\sqrt{4^2 + 2^2}$\nAnswer: $r = 4.47\\text{ m}$\n$3.89\\text{ m}$ takes the centroid of the triangle as the centre. $4.00\\text{ m}$ is half of $PQ$, as if $PQ$ were a diameter. $4.24\\text{ m}$ is half of $QS$, the longest side.",
+  "difficulty": "medium",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Analytic geometry: equation of a circle",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-010",
+  "question": "A $900\\text{ kg}$ material hoist cage starts from rest and rises with uniform acceleration, reaching $2.0\\text{ m/s}$ after $2.5\\text{ m}$. Guide friction is a constant $300\\text{ N}$ and $g = 9.81\\text{ m/s}^2$. What is the tension in the hoisting cable while the cage is accelerating?",
+  "options": [
+   "$9.85\\text{ kN}$",
+   "$9.55\\text{ kN}$",
+   "$9.25\\text{ kN}$",
+   "$10.6\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m = 900\\text{ kg}$; $v = 2.0\\text{ m/s}$ after $s = 2.5\\text{ m}$ from rest; friction $F = 300\\text{ N}$\nFormula: $a = v^2/(2s)$; $T - mg - F = ma$\nSubstitution: $a = 4.0/5.0 = 0.80\\text{ m/s}^2$; $T = 900(9.81 + 0.80) + 300 = 9\\,849\\text{ N}$\nAnswer: $T = 9.85\\text{ kN}$\n$9.55\\text{ kN}$ leaves out the friction. $9.25\\text{ kN}$ lets friction help the cable. $10.6\\text{ kN}$ takes $a = v^2/s$.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Dynamics: Newton's second law with uniform acceleration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-011",
+  "question": "A paver costs ₱$1{,}200{,}000$ and has a salvage value of ₱$150{,}000$ after $6$ years. Using the constant-percentage declining balance (Matheson) method, with the rate set so that the book value reaches the salvage value at year $6$, what is the book value at the end of year $3$?",
+  "options": [
+   "₱450,000",
+   "₱675,000",
+   "₱355,600",
+   "₱424,300"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C =$ ₱1,200,000; $S =$ ₱150,000; $n = 6$\nFormula: $1 - k = (S/C)^{1/n}$; $BV_3 = C(1-k)^3 = C(S/C)^{3/6}$\nSubstitution: $BV_3 = 1\\,200\\,000\\sqrt{0.125}$\nAnswer: $BV_3 =$ ₱424,300\n₱675,000 is straight-line depreciation. ₱355,600 is double declining balance at a rate of $2/6$. ₱450,000 is the sum-of-the-years-digits method.",
+  "difficulty": "medium",
+  "topic": "Engineering economy",
+  "reference": "Depreciation: declining balance (constant percentage)",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-012",
+  "question": "The number $X$ of lane closures a highway contractor needs in a night has probabilities $P(0) = 0.50$, $P(1) = 0.20$, $P(2) = 0.20$ and $P(3) = 0.10$. What is the standard deviation of $X$?",
+  "options": [
+   "$1.09$",
+   "$1.12$",
+   "$1.38$",
+   "$1.04$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $X = 0, 1, 2, 3$ with probabilities $0.50, 0.20, 0.20, 0.10$\nFormula: $\\sigma = \\sqrt{E[X^2] - (E[X])^2}$\nSubstitution: $E[X] = 0.90$; $E[X^2] = 1.90$; variance $= 1.90 - 0.81 = 1.09$\nAnswer: $\\sigma = 1.04$\n$1.09$ is the variance. $1.38$ is $\\sqrt{E[X^2]}$ without subtracting the squared mean. $1.12$ treats the four values as equally likely.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Discrete random variable: standard deviation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-013",
+  "question": "To locate a pier C across a river, a baseline AB $= 120.00\\text{ m}$ is laid on one bank. The interior angle at A is $62^\\circ$ and the interior angle at B is $71^\\circ$. What is the perpendicular distance from C to line AB?",
+  "options": [
+   "$145\\text{ m}$",
+   "$226\\text{ m}$",
+   "$137\\text{ m}$",
+   "$155\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $AB = 120.00\\text{ m}$, $A = 62^\\circ$, $B = 71^\\circ$\nFormula: $AC = AB\\sin B/\\sin C$; $d = AC\\sin A$\nSubstitution: $C = 47^\\circ$; $AC = 155.1\\text{ m}$; $d = 155.1\\sin 62^\\circ$\nAnswer: $d = 137\\text{ m}$\n$155\\text{ m}$ is side AC and $145\\text{ m}$ is side BC, both slant distances. $226\\text{ m}$ is $AB\\tan 62^\\circ$, which assumes a right angle at A.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Intersection by angles from a baseline",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "survey",
+   "layout": {
+    "kind": "traverse",
+    "points": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 120,
+      "y": 0
+     },
+     {
+      "id": "C",
+      "x": 72.8,
+      "y": 136.9
+     }
+    ],
+    "lines": [
+     {
+      "from": "A",
+      "to": "B",
+      "label": "120.00 m"
+     },
+     {
+      "from": "B",
+      "to": "C"
+     },
+     {
+      "from": "C",
+      "to": "A"
+     }
+    ]
+   },
+   "caption": "Angle at A = 62°, angle at B = 71°"
+  }
+ },
+ {
+  "id": "cmst-b01-014",
+  "question": "In Gaussian elimination carried out with limited precision, what does partial pivoting do, and why?",
+  "options": [
+   "Divides each row by its diagonal entry before elimination, making an ill-conditioned matrix well-conditioned",
+   "Swaps rows so the smallest nonzero magnitude in the column is the pivot, limiting the multiplier size",
+   "Swaps rows so the largest available magnitude in the column is the pivot, limiting round-off growth",
+   "Swaps columns so the largest magnitude in the whole matrix is the pivot, removing all round-off error"
+  ],
+  "answer": 2,
+  "explanation": "Partial pivoting looks down the current column, at and below the diagonal, and brings the entry of largest magnitude to the pivot position. The multipliers then have magnitude of at most 1, so round-off errors are not amplified.\nA smallest pivot gives large multipliers, the opposite of what is wanted. Searching the whole remaining matrix is complete pivoting, and no pivoting removes round-off completely. Scaling rows by the diagonal is not pivoting and does not change how sensitive the system is.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Gaussian elimination with partial pivoting",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-015",
+  "question": "A concrete block at $35^\\circ\\text{C}$ sits in air whose temperature is $T_a = 20 + 2t$ in $^\\circ\\text{C}$, with $t$ in hours. The block temperature obeys $dT/dt = 0.50(T_a - T)$. What is the block temperature at $t = 4.0$ hours?",
+  "options": [
+   "$30.0^\\circ\\text{C}$",
+   "$28.9^\\circ\\text{C}$",
+   "$22.0^\\circ\\text{C}$",
+   "$26.6^\\circ\\text{C}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $T(0) = 35^\\circ\\text{C}$; $T_a = 20 + 2t$; $k = 0.50$ per hour\nFormula: $dT/dt + kT = kT_a$; solution $T = 20 + 2t - 2/k + Ce^{-kt}$\nSubstitution: $35 = 16 + C$ gives $C = 19$; $T(4) = 24 + 19e^{-2}$\nAnswer: $T = 26.6^\\circ\\text{C}$\n$30.0^\\circ\\text{C}$ omits the lag term $-2/k$. $22.0^\\circ\\text{C}$ holds the air at its starting $20^\\circ\\text{C}$. $28.9^\\circ\\text{C}$ holds the air at its final $28^\\circ\\text{C}$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "First-order linear ODE: Newton's law of cooling with changing surroundings",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-016",
+  "question": "A closed cylindrical steel tank must hold $50\\text{ m}^3$. Fabricated plate costs ₱$5{,}000$ per $\\text{m}^2$ for the bottom, ₱$3{,}000$ per $\\text{m}^2$ for the curved shell and ₱$2{,}000$ per $\\text{m}^2$ for the roof. What radius gives the least total plate cost?",
+  "options": [
+   "$2.12\\text{ m}$",
+   "$1.51\\text{ m}$",
+   "$2.00\\text{ m}$",
+   "$1.90\\text{ m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V = 50\\text{ m}^3$; rates ₱5,000 (bottom), ₱3,000 (shell), ₱2,000 (roof) per $\\text{m}^2$; $h = V/(\\pi r^2)$\nFormula: $C = (5000 + 2000)\\pi r^2 + 3000(2\\pi r h) = 7000\\pi r^2 + \\dfrac{6000V}{r}$; set $dC/dr = 0$\nSubstitution: $14\\,000\\pi r = 6000(50)/r^2$, so $r^3 = 3(50)/(7\\pi) = 6.821$\nAnswer: $r = 1.90\\text{ m}$\n$2.00\\text{ m}$ minimizes surface area and ignores the different rates. $2.12\\text{ m}$ leaves the roof out of the cost. $1.51\\text{ m}$ takes the shell area as $\\pi r h$ instead of $2\\pi r h$.",
+  "difficulty": "medium",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: maxima and minima",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-017",
+  "question": "A $40\\text{ kg}$ steel fitting at $600^\\circ\\text{C}$ is quenched in $120\\text{ kg}$ of water at $25^\\circ\\text{C}$. Use specific heats of $0.50\\text{ kJ/(kg}\\cdot\\text{K)}$ for steel and $4.186\\text{ kJ/(kg}\\cdot\\text{K)}$ for water. Neglect the container, heat loss and boiling. What is the final temperature?",
+  "options": [
+   "$48.9^\\circ\\text{C}$",
+   "$448^\\circ\\text{C}$",
+   "$169^\\circ\\text{C}$",
+   "$47.0^\\circ\\text{C}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: steel $40\\text{ kg}$, $c = 0.50$, $600^\\circ\\text{C}$; water $120\\text{ kg}$, $c = 4.186$, $25^\\circ\\text{C}$\nFormula: $m_s c_s (600 - T) = m_w c_w (T - 25)$\nSubstitution: $20(600 - T) = 502.32(T - 25)$\nAnswer: $T = 47.0^\\circ\\text{C}$\n$48.9^\\circ\\text{C}$ takes the steel's temperature drop as the full $600^\\circ\\text{C}$ instead of $600 - T$. $169^\\circ\\text{C}$ averages temperatures by mass without specific heats. $448^\\circ\\text{C}$ swaps the two specific heats.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Heat balance (calorimetry)",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-018",
+  "question": "Estimate $\\int_1^4 \\dfrac{dx}{x}$ using two-point Gauss-Legendre quadrature, with nodes $t = \\pm 0.57735$ and unit weights on $[-1, 1]$.",
+  "options": [
+   "$0.909$",
+   "$1.43$",
+   "$1.88$",
+   "$1.36$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $a = 1$, $b = 4$; $t = \\pm 0.57735$\nFormula: $x = 2.5 + 1.5t$; $I \\approx 1.5[f(x_1) + f(x_2)]$\nSubstitution: $x = 1.634$ and $3.366$; $I \\approx 1.5(0.6120 + 0.2971)$\nAnswer: $I \\approx 1.36$\n$1.88$ is the one-interval trapezoidal rule. $1.43$ is Simpson's 1/3 rule with two intervals. $0.909$ leaves out the half-width factor $1.5$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Two-point Gauss-Legendre quadrature",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-019",
+  "question": "In differential levelling, the backsight and foresight distances are kept equal at every setup. Which error does this practice NOT eliminate?",
+  "options": [
+   "Refraction that is the same along both of the sights",
+   "Line of sight not parallel to the axis of the level tube",
+   "Settlement of the turning point between the two sights",
+   "Curvature of the earth acting on the two rod readings"
+  ],
+  "answer": 2,
+  "explanation": "Elevation difference is backsight minus foresight. Any effect that depends on sight distance and is the same for both sights cancels in that subtraction. A turning point that settles between the foresight and the next backsight changes the point itself, so equal distances cannot cancel it.\nCollimation error, earth curvature and equal refraction each add the same amount to both readings at equal distances, so they cancel.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Differential levelling: balancing sight distances",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-020",
+  "question": "Of $20$ driven piles, $4$ have a hidden defect. An inspector chooses $5$ different piles at random for integrity testing. What is the probability that exactly one of the chosen piles is defective?",
+  "options": [
+   "$71.8\\%$",
+   "$47.0\\%$",
+   "$28.2\\%$",
+   "$41.0\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N = 20$, $4$ defective, sample of $5$ without replacement\nFormula: $P(1) = \\dfrac{C(4,1)\\,C(16,4)}{C(20,5)}$\nSubstitution: $P(1) = 4(1820)/15\\,504$\nAnswer: $P(1) = 47.0\\%$\n$41.0\\%$ uses the binomial formula with $p = 0.20$, as if each pile were replaced. $71.8\\%$ is the chance of at least one defective. $28.2\\%$ is the chance of none.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Hypergeometric probability",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-021",
+  "question": "Two pumps that give the same service have lives of $4$ and $6$ years and can each be replaced repeatedly with identical costs. To compare them by present worth, which analysis is correct?",
+  "options": [
+   "Compare the present worth of each over 12 years, including every repeat purchase and salvage value",
+   "Compare the present worth of each over 4 years, dropping the last two years of the 6-year pump",
+   "Compare the present worth of each over 5 years, the average life, ignoring any unused service value",
+   "Compare the present worth of each over its own single life, using the same interest rate for both"
+  ],
+  "answer": 0,
+  "explanation": "Present worth comparisons need equal service periods. The least common multiple of 4 and 6 is 12, so each pump is repeated over 12 years with all its costs and salvage values.\nComparing single lives favours the pump that buys less service. An average life of 5 years cuts one pump short and leaves the other needing replacement, with no value assigned. Truncating at 4 years ignores the remaining value of the 6-year pump.",
+  "difficulty": "medium",
+  "topic": "Engineering economy",
+  "reference": "Present worth comparison of alternatives with unequal lives",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-022",
+  "question": "A new highway carries $150{,}000$ equivalent single-axle loads (ESALs) in its first year. The yearly ESAL count then grows by $4\\%$ each year, compounded. What is the total for a $20$-year design period?",
+  "options": [
+   "$4.47\\text{ million}$",
+   "$3.00\\text{ million}$",
+   "$5.40\\text{ million}$",
+   "$0.329\\text{ million}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: first year $150{,}000$; $g = 4\\%$; $n = 20$\nFormula: Total $= E_1\\dfrac{(1+g)^n - 1}{g}$\nSubstitution: $150\\,000(1.04^{20} - 1)/0.04 = 150\\,000(29.778)$\nAnswer: $4.47$ million ESALs\n3.00 million ignores growth. 0.329 million is the single-year value $150\\,000(1.04)^{20}$. 5.40 million applies simple growth of $80\\%$ to all 20 years.",
+  "difficulty": "medium",
+  "topic": "Highway engineering",
+  "reference": "Traffic growth and design ESALs",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-023",
+  "question": "A conical tank with its vertex at the bottom is $5.0\\text{ m}$ deep and has a $2.0\\text{ m}$ radius at the top rim. It holds water ($\\gamma = 9.81\\text{ kN/m}^3$) to a depth of $4.0\\text{ m}$. How much work is needed to pump all of the water out over the top rim? Neglect losses.",
+  "options": [
+   "$210\\text{ kJ}$",
+   "$316\\text{ kJ}$",
+   "$257\\text{ kJ}$",
+   "$105\\text{ kJ}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $H = 5.0\\text{ m}$, $R = 2.0\\text{ m}$, water depth $4.0\\text{ m}$; radius at height $y$ is $r = 0.4y$\nFormula: $W = \\gamma \\int_0^4 \\pi r^2 (5 - y)\\,dy$\nSubstitution: $W = 9.81\\pi(0.16)\\int_0^4 (5y^2 - y^3)\\,dy = 9.81\\pi(0.16)(106.67 - 64)$\nAnswer: $W = 210\\text{ kJ}$\n$316\\text{ kJ}$ uses $y$ as the lift instead of $5 - y$. $105\\text{ kJ}$ lifts the water only to its original surface. $257\\text{ kJ}$ integrates over a full $5\\text{ m}$ of water.",
+  "difficulty": "hard",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: work by integration",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Distance from tank axis (m)",
+   "yLabel": "Height above vertex (m)",
+   "series": [
+    {
+     "points": [
+      [
+       -2,
+       5
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "label": "Tank wall"
+    },
+    {
+     "points": [
+      [
+       -1.6,
+       4
+      ],
+      [
+       1.6,
+       4
+      ]
+     ],
+     "label": "Water surface",
+     "dashed": true
+    }
+   ],
+   "caption": "Vertical section through the tank axis"
+  }
+ },
+ {
+  "id": "cmst-b01-024",
+  "question": "A town's population $P$ follows the logistic equation $dP/dt = kP(1 - P/M)$ with saturation value $M = 200$ thousand. It was $40$ thousand in 2010 and $70$ thousand in 2020. What population does the model give for 2035?",
+  "options": [
+   "$105\\text{ thousand}$",
+   "$126\\text{ thousand}$",
+   "$115\\text{ thousand}$",
+   "$162\\text{ thousand}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $M = 200$; $P(0) = 40$; $P(10) = 70$ (thousand); find $P(25)$\nFormula: $P = \\dfrac{M}{1 + Ae^{-kt}}$, $A = M/P_0 - 1$\nSubstitution: $A = 4$; $4e^{-10k} = 200/70 - 1$ gives $k = 0.07673$ per year; $4e^{-25k} = 0.587$\nAnswer: $P(25) = 200/1.587 = 126$ thousand\n162 thousand assumes unlimited exponential growth. 115 thousand extends the 2010 to 2020 increase in a straight line. 105 thousand uses $dP/dt = k(M - P)$ instead of the logistic equation.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Logistic differential equation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-025",
+  "question": "A road cut has a $10.0\\text{ m}$ base width and side slopes of $1.5$ horizontal to $1$ vertical, on ground that is level across each section. The cut depth changes uniformly from $1.0\\text{ m}$ to $4.0\\text{ m}$ over a $40\\text{ m}$ length. Using the prismoidal formula, what is the excavation volume?",
+  "options": [
+   "$1{,}420\\text{ m}^3$",
+   "$1{,}375\\text{ m}^3$",
+   "$1{,}000\\text{ m}^3$",
+   "$1{,}510\\text{ m}^3$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $b = 10.0\\text{ m}$, $s = 1.5$, depths $1.0$ and $4.0\\text{ m}$, $L = 40\\text{ m}$\nFormula: $A = d(b + sd)$; $V = L(A_1 + 4A_m + A_2)/6$ with $A_m$ at the mean depth\nSubstitution: $A_1 = 11.5$, $A_m = 34.375$, $A_2 = 64.0\\text{ m}^2$; $V = 40(11.5 + 137.5 + 64.0)/6$\nAnswer: $V = 1{,}420\\text{ m}^3$\n$1{,}510\\text{ m}^3$ is the average end area method. $1{,}375\\text{ m}^3$ multiplies the middle area alone by the length. $1{,}000\\text{ m}^3$ ignores the side slopes.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Earthwork volume by the prismoidal formula",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Offset from centreline (m)",
+   "yLabel": "Height above subgrade (m)",
+   "series": [
+    {
+     "points": [
+      [
+       -6.5,
+       1
+      ],
+      [
+       -5,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6.5,
+       1
+      ],
+      [
+       -6.5,
+       1
+      ]
+     ],
+     "label": "Start section"
+    },
+    {
+     "points": [
+      [
+       -11,
+       4
+      ],
+      [
+       -5,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       11,
+       4
+      ],
+      [
+       -11,
+       4
+      ]
+     ],
+     "label": "End section",
+     "dashed": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "cmst-b01-026",
+  "question": "Solve $x^2 + y^2 = 16$ and $xy = 5$ by the Newton-Raphson method for two unknowns, starting at $(x_0, y_0) = (1.5, 3.5)$. What is $y_1$ after one iteration?",
+  "options": [
+   "$3.71$",
+   "$3.30$",
+   "$3.80$",
+   "$3.20$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $f_1 = x^2 + y^2 - 16 = -1.50$, $f_2 = xy - 5 = 0.25$ at $(1.5, 3.5)$\nFormula: $J\\,\\Delta = -f$ with $J = [[2x, 2y], [y, x]]$\nSubstitution: $3\\Delta x + 7\\Delta y = 1.50$ and $3.5\\Delta x + 1.5\\Delta y = -0.25$; $\\Delta x = -0.20$, $\\Delta y = 0.30$\nAnswer: $y_1 = 3.80$\n$3.20$ solves $J\\Delta = +f$, reversing the correction. $3.30$ applies $\\Delta x$ to $y$. $3.71$ corrects $y$ from the first equation alone, $\\Delta y = 1.50/7$.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Newton-Raphson method for a system of equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-027",
+  "question": "A loaded truck with a $1.80\\text{ m}$ track width and its centre of gravity $1.60\\text{ m}$ above the road rounds a flat, unbanked curve of $60\\text{ m}$ radius. Assume it overturns before it skids, ignore suspension movement and use $g = 9.81\\text{ m/s}^2$. At what speed does overturning begin?",
+  "options": [
+   "$92.6\\text{ km/h}$",
+   "$65.5\\text{ km/h}$",
+   "$116\\text{ km/h}$",
+   "$18.2\\text{ km/h}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $b = 1.80\\text{ m}$, $h = 1.60\\text{ m}$, $R = 60\\text{ m}$\nFormula: About the outer wheels: $\\dfrac{mv^2}{R}h = mg\\dfrac{b}{2}$\nSubstitution: $v = \\sqrt{9.81(60)(0.90)/1.60} = 18.19\\text{ m/s}$\nAnswer: $v = 65.5\\text{ km/h}$\n$92.6\\text{ km/h}$ uses the full track width as the lever arm. $116\\text{ km/h}$ inverts the ratio of $b/2$ to $h$. $18.2\\text{ km/h}$ is the speed in m/s left unconverted.",
+  "difficulty": "medium",
+  "topic": "Physics for engineers",
+  "reference": "Dynamics: overturning on a flat curve",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-028",
+  "question": "A barge can safely carry $368$ tonnes. It is loaded with $16$ filled trucks whose masses are independent and normally distributed with mean $22.0$ tonnes and standard deviation $2.0$ tonnes each. Use $\\Phi(0.50) = 0.6915$ and $\\Phi(2.00) = 0.9772$. What is the probability that the total mass exceeds the safe load?",
+  "options": [
+   "$4.56\\%$",
+   "$2.28\\%$",
+   "$30.85\\%$",
+   "$97.72\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $n = 16$; $\\mu = 22.0$ t; $\\sigma = 2.0$ t; limit $368$ t\nFormula: Total: mean $n\\mu$, standard deviation $\\sigma\\sqrt{n}$; $z = (x - n\\mu)/(\\sigma\\sqrt{n})$\nSubstitution: mean $= 352$ t, standard deviation $= 8.0$ t, $z = (368 - 352)/8 = 2.00$\nAnswer: $P = 1 - 0.9772 = 2.28\\%$\n$30.85\\%$ takes the standard deviation of the total as $n\\sigma = 32$ t. $4.56\\%$ counts both tails. $97.72\\%$ is the chance of staying within the load.",
+  "difficulty": "hard",
+  "topic": "Probability and statistics",
+  "reference": "Sum of independent normal variables",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-029",
+  "question": "A contractor borrows ₱$2{,}500{,}000$ for equipment at $12\\%$ per year compounded monthly, repayable in $60$ equal end-of-month payments. What is the outstanding balance just after the 24th payment?",
+  "options": [
+   "₱2,002,000",
+   "₱1,674,000",
+   "₱1,500,000",
+   "₱1,181,000"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P =$ ₱2,500,000; $i = 1\\%$ per month; $n = 60$; balance after $24$\nFormula: $A = P\\,\\dfrac{i}{1 - (1+i)^{-60}}$; balance $= A\\,\\dfrac{1 - (1+i)^{-36}}{i}$\nSubstitution: $A =$ ₱55,611; balance $= 55\\,611(30.108)$\nAnswer: balance $=$ ₱1,674,000\n₱1,500,000 repays principal in equal parts. ₱2,002,000 is the plain sum of the 36 remaining payments without discounting. ₱1,181,000 is the balance with only 24 payments left.",
+  "difficulty": "hard",
+  "topic": "Engineering economy",
+  "reference": "Loan amortization: outstanding balance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-030",
+  "question": "The figure shows the region bounded by the line $y = x$ and the curve $y = x^2/4$, with $x$ and $y$ in metres. This region is revolved about the horizontal line $y = -1$ to form a ring-shaped solid. What is its volume?",
+  "options": [
+   "$43.6\\text{ m}^3$",
+   "$10.1\\text{ m}^3$",
+   "$26.8\\text{ m}^3$",
+   "$6.70\\text{ m}^3$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $y_{top} = x$, $y_{bot} = x^2/4$, intersections at $x = 0$ and $4$; axis $y = -1$\nFormula: $V = \\pi\\int_0^4 [(x + 1)^2 - (x^2/4 + 1)^2]\\,dx$\nSubstitution: $V = \\pi\\int_0^4 (x^2/2 + 2x - x^4/16)\\,dx = \\pi(10.667 + 16 - 12.8)$\nAnswer: $V = 43.6\\text{ m}^3$\n$26.8\\text{ m}^3$ revolves the region about the $x$-axis. $6.70\\text{ m}^3$ squares the difference of the two curves. $10.1\\text{ m}^3$ shifts the radii the wrong way, using $y - 1$.",
+  "difficulty": "hard",
+  "topic": "Calculus and analytic geometry",
+  "reference": "Calculus: volume of revolution by washers",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "x (m)",
+   "yLabel": "y (m)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "label": "y = x"
+    },
+    {
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.25,
+       0.015625
+      ],
+      [
+       0.5,
+       0.0625
+      ],
+      [
+       0.75,
+       0.140625
+      ],
+      [
+       1.0,
+       0.25
+      ],
+      [
+       1.25,
+       0.390625
+      ],
+      [
+       1.5,
+       0.5625
+      ],
+      [
+       1.75,
+       0.765625
+      ],
+      [
+       2.0,
+       1.0
+      ],
+      [
+       2.25,
+       1.265625
+      ],
+      [
+       2.5,
+       1.5625
+      ],
+      [
+       2.75,
+       1.890625
+      ],
+      [
+       3.0,
+       2.25
+      ],
+      [
+       3.25,
+       2.640625
+      ],
+      [
+       3.5,
+       3.0625
+      ],
+      [
+       3.75,
+       3.515625
+      ],
+      [
+       4.0,
+       4.0
+      ]
+     ],
+     "label": "y = x²/4"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cmst-b01-031",
+  "question": "Two parallel road tangents are $24.0\\text{ m}$ apart. They are joined by a reverse curve of two simple curves with equal radius. The distance from the PC to the PT, measured parallel to the tangents, is $120.0\\text{ m}$. What is the radius of each curve?",
+  "options": [
+   "$312\\text{ m}$",
+   "$156\\text{ m}$",
+   "$122\\text{ m}$",
+   "$150\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: offset $p = 24.0\\text{ m}$; distance along tangents $d = 120.0\\text{ m}$; equal radii\nFormula: $d = 2R\\sin\\theta$, $p = 2R(1 - \\cos\\theta)$, so $R = \\dfrac{d^2 + p^2}{4p}$\nSubstitution: $R = (120^2 + 24^2)/(4 \\times 24)$\nAnswer: $R = 156\\text{ m}$\n$150\\text{ m}$ drops $p^2$ from the numerator. $312\\text{ m}$ divides by $2p$, as for a single curve. $122\\text{ m}$ is the straight distance from PC to PT.",
+  "difficulty": "medium",
+  "topic": "Surveying and layout",
+  "reference": "Reverse curve between parallel tangents",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Distance along tangents (m)",
+   "yLabel": "Offset (m)",
+   "series": [
+    {
+     "points": [
+      [
+       -30,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "label": "Tangents",
+     "dashed": true
+    },
+    {
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       7.7,
+       0.19
+      ],
+      [
+       15.37,
+       0.76
+      ],
+      [
+       23.01,
+       1.71
+      ],
+      [
+       30.59,
+       3.03
+      ],
+      [
+       38.1,
+       4.72
+      ],
+      [
+       45.52,
+       6.79
+      ],
+      [
+       52.82,
+       9.22
+      ],
+      [
+       60.0,
+       12.0
+      ],
+      [
+       67.18,
+       14.78
+      ],
+      [
+       74.48,
+       17.21
+      ],
+      [
+       81.9,
+       19.28
+      ],
+      [
+       89.41,
+       20.97
+      ],
+      [
+       96.99,
+       22.29
+      ],
+      [
+       104.63,
+       23.24
+      ],
+      [
+       112.3,
+       23.81
+      ],
+      [
+       120.0,
+       24.0
+      ]
+     ],
+     "label": "Reverse curve"
+    },
+    {
+     "points": [
+      [
+       120,
+       24
+      ],
+      [
+       150,
+       24
+      ]
+     ],
+     "dashed": true
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "PC"
+    },
+    {
+     "x": 60,
+     "y": 12,
+     "label": "PRC"
+    },
+    {
+     "x": 120,
+     "y": 24,
+     "label": "PT"
+    }
+   ],
+   "caption": "Plan; offset scale exaggerated"
+  }
+ },
+ {
+  "id": "cmst-b01-032",
+  "question": "An undamped oscillator obeys $y'' + 9y = 12\\cos 3t$ with $y(0) = 0$ and $y'(0) = 0$, where $t$ is in seconds and $3t$ is in radians. What is $y$ at $t = 0.50\\text{ s}$?",
+  "options": [
+   "$0.0707$",
+   "$0.499$",
+   "$0.997$",
+   "$1.99$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $y'' + 9y = 12\\cos 3t$; $y(0) = y'(0) = 0$\nFormula: The forcing frequency equals the natural frequency, so try $y_p = Ct\\sin 3t$.\nSubstitution: $y_p'' + 9y_p = 6C\\cos 3t$, so $C = 2$; both initial conditions give zero homogeneous constants; $y = 2t\\sin 3t = 1.00\\sin(1.5\\text{ rad})$\nAnswer: $y = 0.997$\n$1.99$ takes $C = 12/3 = 4$. $0.499$ takes $C = 1$. $0.0707$ uses $\\cos 3t$ in place of $\\sin 3t$ in the particular solution.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Second-order nonhomogeneous ODE with resonance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-033",
+  "question": "On a level curve, the centre of the inside lane has a radius of $200\\text{ m}$, and a building face allows a middle ordinate of only $7.0\\text{ m}$ from that lane centre. The sight distance $S$ is measured along the arc, with $S$ shorter than the curve. Use a reaction time of $2.5\\text{ s}$, a friction factor of $0.35$ and $g = 9.81\\text{ m/s}^2$. What is the highest speed for which stopping sight distance is satisfied?",
+  "options": [
+   "$44.5\\text{ km/h}$",
+   "$19.8\\text{ km/h}$",
+   "$97.2\\text{ km/h}$",
+   "$71.1\\text{ km/h}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $R = 200\\text{ m}$; $M = 7.0\\text{ m}$; $t = 2.5\\text{ s}$; $f = 0.35$\nFormula: $M = R[1 - \\cos(S/2R)]$; $S = vt + v^2/(2gf)$\nSubstitution: $\\cos(S/400) = 0.965$, so $S = 106.2\\text{ m}$; $v^2 + 17.17v - 729.4 = 0$, $v = 19.75\\text{ m/s}$\nAnswer: $v = 71.1\\text{ km/h}$\n$97.2\\text{ km/h}$ drops the reaction distance. $44.5\\text{ km/h}$ takes $S$ as half the arc, $R$ times the half angle. $19.8\\text{ km/h}$ is the m/s value left unconverted.",
+  "difficulty": "hard",
+  "topic": "Highway engineering",
+  "reference": "Horizontal sightline offset and stopping sight distance",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "survey",
+   "layout": {
+    "kind": "horizontal-curve",
+    "angle": 70,
+    "labels": {
+     "R": "R = 200 m",
+     "M": "M = 7.0 m",
+     "I": "I"
+    }
+   },
+   "caption": "Lane centreline; building on the inside of the curve"
+  }
+ },
+ {
+  "id": "cmst-b01-034",
+  "question": "Crack width readings $y$ (in units of $0.1\\text{ mm}$) were taken on a wall at ages $x$ in months: $(2, 6)$, $(4, 7)$, $(6, 13)$, $(8, 11)$ and $(10, 18)$. What is the coefficient of determination $r^2$ of the least-squares line of $y$ on $x$?",
+  "options": [
+   "$0.166$",
+   "$0.834$",
+   "$0.913$",
+   "$0.596$"
+  ],
+  "answer": 1,
+  "explanation": "Given: five points; $\\bar{x} = 6$, $\\bar{y} = 11$\nFormula: $r^2 = \\dfrac{S_{xy}^2}{S_{xx}S_{yy}}$\nSubstitution: $S_{xy} = 56$, $S_{xx} = 40$, $S_{yy} = 94$; $r^2 = 3136/3760$\nAnswer: $r^2 = 0.834$\n$0.913$ is $r$, not $r^2$. $0.596$ is $S_{xy}/S_{yy}$, the slope of $x$ on $y$. $0.166$ is the unexplained share $1 - r^2$.",
+  "difficulty": "medium",
+  "topic": "Probability and statistics",
+  "reference": "Linear regression: coefficient of determination",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-035",
+  "question": "Take one step of the classical fourth-order Runge-Kutta method with $h = 0.5$ for $dy/dx = x - y^2$, $y(0) = 1$. What is the estimate of $y(0.5)$?",
+  "options": [
+   "$0.500$",
+   "$0.813$",
+   "$0.844$",
+   "$0.765$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $f = x - y^2$; $x_0 = 0$, $y_0 = 1$, $h = 0.5$\nFormula: $y_1 = y_0 + \\dfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$\nSubstitution: $k_1 = -1$, $k_2 = -0.3125$, $k_3 = -0.5999$, $k_4 = 0.0099$\nAnswer: $y(0.5) \\approx 0.765$\n$0.500$ is Euler's method. $0.813$ is Heun's method. $0.844$ is the midpoint method, which stops after $k_2$.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Fourth-order Runge-Kutta method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-036",
+  "question": "A hoisting drum has a mass of $150\\text{ kg}$, a radius of gyration of $0.30\\text{ m}$ and a radius of $0.40\\text{ m}$. An $80\\text{ kg}$ load hangs from a light cable wound on the drum and is released from rest. Bearing friction exerts a constant torque of $25\\text{ N}\\cdot\\text{m}$. Use $g = 9.81\\text{ m/s}^2$. What is the speed of the load after it has dropped $3.0\\text{ m}$?",
+  "options": [
+   "$5.35\\text{ m/s}$",
+   "$7.36\\text{ m/s}$",
+   "$4.34\\text{ m/s}$",
+   "$5.13\\text{ m/s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: drum $150\\text{ kg}$, $k = 0.30\\text{ m}$, $r = 0.40\\text{ m}$; load $80\\text{ kg}$; friction torque $25\\text{ N}\\cdot\\text{m}$; drop $h = 3.0\\text{ m}$\nFormula: $mgh - M_f\\,(h/r) = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}I\\omega^2$, with $I = m_d k^2$ and $\\omega = v/r$\nSubstitution: $I = 13.5\\text{ kg}\\cdot\\text{m}^2$; $2\\,354 - 187.5 = (40 + 42.19)v^2$\nAnswer: $v = 5.13\\text{ m/s}$\n$5.35\\text{ m/s}$ ignores the friction torque. $7.36\\text{ m/s}$ ignores the drum's inertia. $4.34\\text{ m/s}$ puts the whole drum mass at the rim.",
+  "difficulty": "hard",
+  "topic": "Physics for engineers",
+  "reference": "Dynamics: work and energy with a rotating drum",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-037",
+  "question": "The equation $(3xy + y^2)\\,dx + (x^2 + xy)\\,dy = 0$ is not exact. A solution curve passes through $(1, 2)$. Using a suitable integrating factor, what is the positive value of $y$ on this curve at $x = 2$?",
+  "options": [
+   "$0.449$",
+   "$1.46$",
+   "$0.250$",
+   "$0.898$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $M = 3xy + y^2$, $N = x^2 + xy$; $y(1) = 2$\nFormula: $(M_y - N_x)/N = 1/x$, so $\\mu = x$\nSubstitution: $x^3 y + x^2 y^2/2 = C$; $C = 2 + 2 = 4$; at $x = 2$: $8y + 2y^2 = 4$, so $y = -2 + \\sqrt{6}$\nAnswer: $y = 0.449$\n$0.898$ integrates the original $M$ and $N$ as if exact, giving $1.5x^2y + xy^2 = 7$. $1.46$ uses $\\mu = 1/x$ and integrates only the $dy$ term, giving $xy + y^2/2 = 4$. $0.250$ drops the $y^2$ and $xy$ terms and solves $x\\,dy = -3y\\,dx$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Integrating factor for a non-exact equation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-038",
+  "question": "An engineer deposits ₱$50{,}000$ at the end of each of years $1$ to $5$ and then stops. The fund earns $8\\%$ compounded annually. What equal amount can be withdrawn at the end of each of years $9$, $10$, $11$ and $12$ so that the fund is then exactly used up?",
+  "options": [
+   "₱88,600",
+   "₱111,600",
+   "₱92,400",
+   "₱120,500"
+  ],
+  "answer": 1,
+  "explanation": "Given: deposits ₱50,000 in years 1 to 5; withdrawals in years 9 to 12; $i = 8\\%$\nFormula: Value at end of year 8: $50\\,000(F/A,8\\%,5)(1.08)^3 = W(P/A,8\\%,4)$\nSubstitution: $293\\,330(1.2597) = 369\\,511 = 3.3121W$\nAnswer: $W =$ ₱111,600\n₱120,500 carries the fund to year 9, one period too far. ₱88,600 leaves out the interest earned from year 5 to year 8. ₱92,400 divides the year-8 balance by 4 and ignores interest during the withdrawals.",
+  "difficulty": "hard",
+  "topic": "Engineering economy",
+  "reference": "Deferred annuity and equivalence",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-039",
+  "question": "An isolated intersection runs a three-phase signal. The critical flow ratios of the phases are $0.30$, $0.25$ and $0.15$, and the total lost time is $12\\text{ s}$ per cycle. Using Webster's optimum cycle $C_o = \\dfrac{1.5L + 5}{1 - Y}$, what cycle length should be used?",
+  "options": [
+   "$32.9\\text{ s}$",
+   "$76.7\\text{ s}$",
+   "$40.0\\text{ s}$",
+   "$60.0\\text{ s}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $y_i = 0.30, 0.25, 0.15$; $L = 12\\text{ s}$\nFormula: $Y = \\Sigma y_i$; $C_o = \\dfrac{1.5L + 5}{1 - Y}$\nSubstitution: $Y = 0.70$; $C_o = \\dfrac{1.5(12) + 5}{0.30} = \\dfrac{23}{0.30}$\nAnswer: $C_o = 76.7\\text{ s}$\n40.0 s is $L/(1 - Y)$, the bare minimum cycle. 32.9 s divides by $Y$ instead of $1 - Y$. 60.0 s leaves out the added 5 s.",
+  "difficulty": "medium",
+  "topic": "Transportation engineering",
+  "reference": "Webster method of signal cycle length",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-040",
+  "question": "A few minutes after mixing, a cement paste turns stiff with very little heat given off. Continued mixing, with no added water, makes it plastic again and it then sets normally. What is the most likely explanation?",
+  "options": [
+   "Delayed setting caused by sugar contamination of the mixing water",
+   "False set caused by gypsum dehydrated during hot grinding of the clinker",
+   "Early initial set caused by a high proportion of tricalcium silicate",
+   "Flash set caused by too little gypsum to control the aluminate reaction"
+  ],
+  "answer": 1,
+  "explanation": "This is false set: part of the gypsum loses water in a hot mill, then recrystallizes on mixing into a weak framework that further mixing breaks. Flash set releases much heat and cannot be remixed to a plastic state. A high tricalcium silicate content speeds normal hydration, which remixing does not reverse. Sugar retards set, the opposite of the stiffening seen.",
+  "difficulty": "medium",
+  "topic": "Construction materials",
+  "reference": "Cement setting behaviour: false set and flash set",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-041",
+  "question": "A $6.0\\text{ m} \\times 4.0\\text{ m}$ slab has one layer of bars at $200\\text{ mm}$ on center both ways, with a bar along every edge (neglect concrete cover). Every intersection is tied with a $300\\text{ mm}$ length of No. 16 GI tie wire, and $1\\text{ kg}$ of the wire is $53\\text{ m}$ long. How much tie wire is needed, without waste?",
+  "options": [
+   "$3.68\\text{ kg}$",
+   "$1.84\\text{ kg}$",
+   "$7.37\\text{ kg}$",
+   "$3.40\\text{ kg}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: slab $6.0 \\times 4.0\\text{ m}$; spacing $0.20\\text{ m}$; $0.30\\text{ m}$ per tie; $53\\text{ m/kg}$\nFormula: bars each way $= \\text{length}/s + 1$; weight $= \\text{intersections} \\times 0.30 / 53$\nSubstitution: $(6/0.2 + 1)(4/0.2 + 1) = 31 \\times 21 = 651$ ties; $651(0.30) = 195.3\\text{ m}$\nAnswer: $3.68\\text{ kg}$\n3.40 kg drops the extra bar at each end ($30 \\times 20$). 1.84 kg ties only alternate intersections. 7.37 kg assumes two layers of bars.",
+  "difficulty": "medium",
+  "topic": "Quantity surveying",
+  "reference": "Quantity take-off: reinforcement tie wire",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-042",
+  "question": "A contractor had $4$ lost-time injuries in $6$ months with $250$ workers, each working $8\\text{ h}$ a day for $25$ days a month. Taking the frequency rate as lost-time injuries per $1\\,000\\,000$ employee-hours worked, what is the rate?",
+  "options": [
+   "$2.67$",
+   "$13.3$",
+   "$80.0$",
+   "$6.67$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $4$ injuries; $250$ workers; $8\\text{ h}$; $25$ days/month; $6$ months\nFormula: $FR = \\dfrac{\\text{injuries} \\times 1\\,000\\,000}{\\text{employee-hours}}$\nSubstitution: hours $= 250(8)(25)(6) = 300\\,000$; $FR = 4(1\\,000\\,000)/300\\,000$\nAnswer: $FR = 13.3$\n2.67 uses a base of $200\\,000$ hours. 80.0 counts the hours of only one month. 6.67 counts 12 months of hours.",
+  "difficulty": "medium",
+  "topic": "Construction safety and health",
+  "reference": "Occupational injury statistics: frequency rate",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-043",
+  "question": "In a construction firm, a site engineer takes technical direction and career appraisal from the head of the structural department, while a project manager assigns and schedules the engineer's daily work on one project. Which organization structure is this?",
+  "options": [
+   "A projectized organization, with all staff reporting to project managers",
+   "A functional organization, with each specialty under its own department",
+   "A line organization, with a single chain of command from top to bottom",
+   "A matrix organization, with functional and project lines of authority"
+  ],
+  "answer": 3,
+  "explanation": "Two bosses, one for the discipline and one for the project, is the mark of a matrix. A functional organization has only the department line. A projectized organization moves staff wholly under the project manager. A line organization gives each person exactly one superior.",
+  "difficulty": "easy",
+  "topic": "Construction management and principles",
+  "reference": "Project organization structures",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-044",
+  "question": "A motor grader must finish $4\\text{ km}$ of road in $6$ passes: two at $4\\text{ km/h}$, two at $6\\text{ km/h}$ and two at $8\\text{ km/h}$. With a job efficiency of $0.75$, how long will the work take?",
+  "options": [
+   "$4.33\\text{ h}$",
+   "$3.25\\text{ h}$",
+   "$5.78\\text{ h}$",
+   "$5.33\\text{ h}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $D = 4\\text{ km}$; two passes each at $4, 6, 8\\text{ km/h}$; $E = 0.75$\nFormula: $T = \\dfrac{1}{E} \\Sigma \\dfrac{D}{v_i}$\nSubstitution: $\\Sigma = 2(4/4) + 2(4/6) + 2(4/8) = 4.333\\text{ h}$; $T = 4.333/0.75$\nAnswer: $T = 5.78\\text{ h}$\n4.33 h ignores efficiency. 3.25 h multiplies by the efficiency instead of dividing. 5.33 h uses one average speed of 6 km/h for all passes.",
+  "difficulty": "medium",
+  "topic": "Construction equipment and methods",
+  "reference": "Motor grader production time",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-045",
+  "question": "A new copper hot-water line must be joined to an existing galvanized iron pipe. What detail best prevents early failure at the joint?",
+  "options": [
+   "Join them with a brass nipple wrapped in extra turns of thread seal tape",
+   "Join them with a dielectric union that electrically separates the two metals",
+   "Join them directly and coat the outside of the joint with bituminous paint",
+   "Join them with a soldered copper adapter sweated onto the galvanized end"
+  ],
+  "answer": 1,
+  "explanation": "Copper and zinc-coated iron in water form a galvanic cell and the iron corrodes at the joint; a dielectric union breaks the electrical path. Brass with thread tape still leaves metal contact through the threads. Outside paint does nothing to the contact inside the wet joint. Soldering onto galvanized pipe damages the zinc and keeps the two metals in contact.",
+  "difficulty": "medium",
+  "topic": "Construction trades and specialties",
+  "reference": "Plumbing practice: galvanic corrosion",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-046",
+  "question": "A two-lane road has a horizontal curve of radius $150\\text{ m}$ designed for $60\\text{ km/h}$. The design vehicle has a wheelbase $l = 6.1\\text{ m}$. Take extra widening as the mechanical widening $n\\left(R - \\sqrt{R^2 - l^2}\\right)$ plus the psychological widening $\\dfrac{V}{9.5\\sqrt{R}}$ ($V$ in km/h, lengths in m). What total extra widening is needed?",
+  "options": [
+   "$0.640\\text{ m}$",
+   "$0.516\\text{ m}$",
+   "$0.764\\text{ m}$",
+   "$0.248\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $n = 2$; $R = 150\\text{ m}$; $l = 6.1\\text{ m}$; $V = 60\\text{ km/h}$\nFormula: $W = n\\left(R - \\sqrt{R^2 - l^2}\\right) + \\dfrac{V}{9.5\\sqrt{R}}$\nSubstitution: mechanical $= 2(150 - 149.876) = 0.248$; psychological $= 60/(9.5 \\times 12.247) = 0.516$\nAnswer: $W = 0.764\\text{ m}$\n0.248 m is the mechanical part only. 0.516 m is the psychological part only. 0.640 m applies the mechanical widening to one lane.",
+  "difficulty": "medium",
+  "topic": "Highway engineering",
+  "reference": "Extra widening on horizontal curves",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-047",
+  "question": "A $500\\text{ g}$ sand sample leaves these masses on the No. 4, 8, 16, 30, 50 and 100 sieves, in order: $15$, $60$, $100$, $100$, $125$ and $85\\text{ g}$. The pan holds $15\\text{ g}$. What is the fineness modulus?",
+  "options": [
+   "$2.85$",
+   "$1.88$",
+   "$3.15$",
+   "$3.85$"
+  ],
+  "answer": 0,
+  "explanation": "Given: retained $15, 60, 100, 100, 125, 85\\text{ g}$; pan $15\\text{ g}$; total $500\\text{ g}$\nFormula: $FM = \\dfrac{\\Sigma \\text{ cumulative percent retained on the standard sieves}}{100}$\nSubstitution: cumulative $= 3, 15, 35, 55, 80, 97\\%$; sum $= 285$\nAnswer: $FM = 2.85$\n3.85 also adds the pan's 100%. 3.15 adds the percent passing instead. 1.88 leaves out the No. 100 sieve.",
+  "difficulty": "medium",
+  "topic": "Construction materials",
+  "reference": "Sieve analysis: fineness modulus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-048",
+  "question": "Activity A takes $8$ days and starts the project. B ($10$ days) can start $3$ days after A starts (start-to-start lag). C ($4$ days) follows A finish-to-start. D ($5$ days) follows both B and C finish-to-start. What is the project duration?",
+  "options": [
+   "$17\\text{ days}$",
+   "$18\\text{ days}$",
+   "$23\\text{ days}$",
+   "$21\\text{ days}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: A $8$; B $10$ (SS $+3$ from A); C $4$ (FS after A); D $5$ (FS after B, C)\nFormula: $ES_B = ES_A + \\text{lag}$; $ES_D = \\max(EF_B, EF_C)$\nSubstitution: B runs day $3$ to $13$; C runs $8$ to $12$; D runs $13$ to $18$\nAnswer: $18\\text{ days}$\n23 days treats B as finish-to-start after A. 17 days drops the 3-day lag, so D waits only for C. 21 days counts the 3-day lag twice, starting B on day 6.",
+  "difficulty": "medium",
+  "topic": "Construction management and principles",
+  "reference": "Precedence diagramming with a start-to-start lag",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-049",
+  "question": "Beyond the end of a runway, an airport provides an area that is prepared to support an airplane that stops during a rejected takeoff, without damaging it. It is not used for normal takeoff or landing. What is this area called?",
+  "options": [
+   "A displaced threshold, which shortens the landing distance",
+   "A clearway, which adds to the takeoff distance available",
+   "A blast pad, which protects the soil from jet engine erosion",
+   "A stopway, which adds to the accelerate-stop distance available"
+  ],
+  "answer": 3,
+  "explanation": "A stopway is a load-bearing surface for decelerating after an aborted takeoff, so it counts in accelerate-stop distance. A clearway is an obstacle-free area over which the initial climb is made and need not bear the airplane. A displaced threshold is a landing point moved along the runway. A blast pad only resists jet blast and is not designed to carry a stopping airplane.",
+  "difficulty": "hard",
+  "topic": "Transportation engineering",
+  "reference": "Airport declared distances: stopway and clearway",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-050",
+  "question": "Masons dry-cutting concrete blocks are exposed to silica dust. Which measure is an engineering control rather than an administrative control or protective equipment?",
+  "options": [
+   "Posting warning signs and training the crew on silica hazards",
+   "Issuing fitted half-mask respirators with particulate filters",
+   "Fitting the saw with a water spray that wets the dust at the blade",
+   "Rotating the masons so each one cuts for only part of the shift"
+  ],
+  "answer": 2,
+  "explanation": "Wet cutting changes the equipment so the dust is captured at its source, which is an engineering control. Rotation and training or signs are administrative controls that change how people work. A respirator is personal protective equipment that leaves the dust in the air.",
+  "difficulty": "medium",
+  "topic": "Construction safety and health",
+  "reference": "Hierarchy of controls: silica dust",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-051",
+  "question": "Sixteen columns, each $400\\text{ mm}$ square and $3.0\\text{ m}$ high, are cast in four equal batches, and the same forms are reused for every batch. Plywood sheets are $1.22\\text{ m} \\times 2.44\\text{ m}$. Estimating by contact area with $10\\%$ allowance for cutting waste, how many sheets must be bought?",
+  "options": [
+   "$7\\text{ sheets}$",
+   "$29\\text{ sheets}$",
+   "$2\\text{ sheets}$",
+   "$8\\text{ sheets}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $16$ columns in $4$ batches; $0.40 \\times 0.40 \\times 3.0\\text{ m}$; sheet $1.22 \\times 2.44\\text{ m}$; waste $10\\%$\nFormula: sheets $= \\dfrac{1.10 \\times \\text{contact area per batch}}{\\text{sheet area}}$, rounded up\nSubstitution: area $= 4 \\times 4(0.40)(3.0) = 19.2\\text{ m}^2$; $1.10(19.2)/2.977 = 7.09$\nAnswer: $8\\text{ sheets}$\n29 sheets forms all sixteen columns at once, with no reuse. 7 sheets omits the waste allowance. 2 sheets forms only one face of each column.",
+  "difficulty": "hard",
+  "topic": "Quantity surveying",
+  "reference": "Quantity take-off: reusable plywood forms",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-052",
+  "question": "An embankment is built of plastic clay placed in thin lifts. Which compactor is the best choice for the main compaction?",
+  "options": [
+   "A pneumatic-tired grid of light trucks routed over the fill",
+   "A padfoot roller, which kneads the lift from the bottom up",
+   "A vibratory plate compactor that shakes the grains together",
+   "A smooth-drum roller run in static mode to seal the surface"
+  ],
+  "answer": 1,
+  "explanation": "Cohesive soil needs kneading and high contact pressure, which padfoot (tamping foot) rollers give. A static smooth drum crusts the top and leaves the lower part loose. Vibratory plates suit granular soil in small areas. Haul-truck traffic gives uneven, uncontrolled coverage.",
+  "difficulty": "easy",
+  "topic": "Construction equipment and methods",
+  "reference": "Compaction equipment selection",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-053",
+  "question": "An office $9\\text{ m} \\times 12\\text{ m}$ needs an average of $300\\text{ lux}$. Each luminaire emits $3\\,600\\text{ lm}$, the coefficient of utilization is $0.60$ and the maintenance factor is $0.80$. What is the minimum number of luminaires?",
+  "options": [
+   "$19$",
+   "$9$",
+   "$15$",
+   "$12$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $A = 108\\text{ m}^2$; $E = 300\\text{ lux}$; $F = 3\\,600\\text{ lm}$; $CU = 0.60$; $MF = 0.80$\nFormula: $N = \\dfrac{EA}{F \\cdot CU \\cdot MF}$, rounded up\nSubstitution: $N = 300(108)/(3\\,600 \\times 0.60 \\times 0.80) = 18.75$\nAnswer: $19$ luminaires\n15 omits the maintenance factor. 12 omits the coefficient of utilization. 9 omits both factors.",
+  "difficulty": "medium",
+  "topic": "Construction trades and specialties",
+  "reference": "Lumen method of lighting design",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-054",
+  "question": "A bus route is $14\\text{ km}$ one way, operated at an average $20\\text{ km/h}$, with a $6\\text{ min}$ layover at each end. The peak demand in the heavier direction is $900$ passengers per hour, each bus holds $60$, and the design load factor is $0.85$. What is the minimum fleet needed?",
+  "options": [
+   "$28\\text{ buses}$",
+   "$25\\text{ buses}$",
+   "$29\\text{ buses}$",
+   "$24\\text{ buses}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $14\\text{ km}$ one way; $20\\text{ km/h}$; layover $6\\text{ min}$ per end; $900$ pass/h; capacity $60$; load factor $0.85$\nFormula: headway $h = \\dfrac{60 \\times 60(0.85)}{900}$ min; fleet $N = t_{cycle}/h$, rounded up\nSubstitution: $h = 3.4\\text{ min}$; $t_{cycle} = 2(14/20)(60) + 2(6) = 96\\text{ min}$; $N = 28.2$\nAnswer: $29\\text{ buses}$\n24 buses ignores the load factor. 25 buses leaves out the layovers. 28 buses rounds down, which leaves the headway too long.",
+  "difficulty": "hard",
+  "topic": "Transportation engineering",
+  "reference": "Transit operations: headway and fleet size",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-055",
+  "question": "Specifications for reinforcement in earthquake-resisting frames limit how far the actual yield strength may exceed the specified value. What is the main reason?",
+  "options": [
+   "Stronger bars raise the hinge moment and can force a brittle shear failure",
+   "Stronger bars lower the steel modulus and can enlarge the story drift",
+   "Stronger bars corrode faster and can lose section before an earthquake",
+   "Stronger bars bond poorly to concrete and can slip at service loads"
+  ],
+  "answer": 0,
+  "explanation": "Members are detailed assuming a certain yield strength. If the bars are much stronger, plastic hinges develop larger moments, which bring larger shears and joint forces than designed for. The elastic modulus of steel is practically unchanged by strength, bond depends on deformations and concrete, and corrosion rate is not the concern of this limit.",
+  "difficulty": "hard",
+  "topic": "Construction materials",
+  "reference": "Reinforcing steel for seismic members",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-056",
+  "question": "A contractor's progress billing shows work accomplished worth ₱4,000,000 for the period. The contract deducts $15\\%$ to recoup the advance payment and $10\\%$ as retention, each computed on the gross billing. Ignoring taxes, what is the net amount payable?",
+  "options": [
+   "₱3,400,000",
+   "₱3,600,000",
+   "₱3,060,000",
+   "₱3,000,000"
+  ],
+  "answer": 3,
+  "explanation": "Given: gross ₱4,000,000; recoupment $15\\%$; retention $10\\%$, both on the gross\nFormula: net $=$ gross $\\times (1 - 0.15 - 0.10)$\nSubstitution: $4\\,000\\,000(0.75)$\nAnswer: ₱3,000,000\n₱3,060,000 applies the two deductions one after the other. ₱3,600,000 deducts only retention. ₱3,400,000 deducts only the recoupment.",
+  "difficulty": "medium",
+  "topic": "Construction management and principles",
+  "reference": "Progress billing: retention and advance payment recoupment",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-057",
+  "question": "A $40\\text{ kN}$ precast panel is lifted by a two-leg sling. Both legs make $30^\\circ$ with the horizontal, as shown, and share the load equally. What is the tension in each leg?",
+  "options": [
+   "$20.0\\text{ kN}$",
+   "$34.6\\text{ kN}$",
+   "$40.0\\text{ kN}$",
+   "$23.1\\text{ kN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $W = 40\\text{ kN}$; two legs at $30^\\circ$ to the horizontal\nFormula: $\\Sigma F_y = 0$: $2T\\sin 30^\\circ = W$\nSubstitution: $T = 40/(2 \\times 0.5)$\nAnswer: $T = 40.0\\text{ kN}$\n20.0 kN halves the load as if the legs were vertical. 23.1 kN uses the cosine of 30 degrees in place of the sine. 34.6 kN is $W\\cos 30^\\circ$.",
+  "difficulty": "medium",
+  "topic": "Construction safety and health",
+  "reference": "Rigging: sling leg tension",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "truss",
+   "joints": [
+    {
+     "id": "H",
+     "x": 1.732,
+     "y": 1
+    },
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "M",
+     "x": 1.732,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "x": 3.464,
+     "y": 0
+    }
+   ],
+   "members": [
+    [
+     "A",
+     "H"
+    ],
+    [
+     "H",
+     "B"
+    ],
+    [
+     "A",
+     "M"
+    ],
+    [
+     "M",
+     "B"
+    ]
+   ],
+   "supports": [
+    {
+     "at": "H",
+     "kind": "pin"
+    }
+   ],
+   "loads": [
+    {
+     "at": "M",
+     "dir": "down",
+     "value": 40,
+     "label": "40 kN"
+    }
+   ],
+   "caption": "Hook at H; each sling leg at 30° to panel AB"
+  }
+ },
+ {
+  "id": "cmst-b01-058",
+  "question": "One loader (₱3,000 per hour) fills a $10\\text{ m}^3$ truck in $4\\text{ min}$. Each truck (₱1,500 per hour) has a total cycle of $22\\text{ min}$, including loading. Comparing a fleet of $5$ trucks with one of $6$ trucks, what is the lower cost per cubic metre? Neglect efficiency losses.",
+  "options": [
+   "₱77.00",
+   "₱55.00",
+   "₱80.00",
+   "₱70.00"
+  ],
+  "answer": 0,
+  "explanation": "Given: loader ₱3,000/h; truck ₱1,500/h; $10\\text{ m}^3$; load $4\\text{ min}$; cycle $22\\text{ min}$\nFormula: unit cost $=$ hourly fleet cost / hourly output; output is limited by the slower of trucks and loader\nSubstitution: $5$ trucks: $5(10)(60/22) = 136.4\\text{ m}^3/\\text{h}$, cost $10\\,500/136.4$; $6$ trucks: loader limit $150\\text{ m}^3/\\text{h}$, cost $12\\,000/150 = 80$\nAnswer: ₱77.00 per $\\text{m}^3$ with 5 trucks\n₱80.00 is the 6-truck cost. ₱70.00 gives 5 trucks the loader's full 150 m³/h. ₱55.00 leaves out the loader's hourly cost.",
+  "difficulty": "hard",
+  "topic": "Construction equipment and methods",
+  "reference": "Equipment fleet balancing and unit cost",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-059",
+  "question": "An alkyd enamel applied straight onto new galvanized iron roofing gutters begins to peel within months. Which surface preparation should have been specified?",
+  "options": [
+   "Wash with water, then apply an alkyd red lead primer before the finish",
+   "Apply a concrete neutralizer, then a latex sealer before the finish",
+   "Degrease, then apply an etching primer made for zinc surfaces before the finish",
+   "Sand to bare steel, then apply the alkyd enamel in two thicker coats"
+  ],
+  "answer": 2,
+  "explanation": "Oil-based alkyds react with the zinc and form a soapy layer that loses adhesion, so the zinc needs cleaning and a compatible etching (wash) primer. Grinding off the zinc removes the corrosion protection. An alkyd-based primer has the same reaction with zinc. Neutralizer and masonry sealer are for new plaster and concrete.",
+  "difficulty": "hard",
+  "topic": "Construction trades and specialties",
+  "reference": "Painting of galvanized surfaces",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-060",
+  "question": "A straight stair flight $1.20\\text{ m}$ wide has $12$ steps, each with a $280\\text{ mm}$ tread and $175\\text{ mm}$ riser, on a waist slab $150\\text{ mm}$ thick measured perpendicular to the slope. Taking each step as a triangle on the waist and neglecting landings, what volume of concrete is needed?",
+  "options": [
+   "$0.713\\text{ m}^3$",
+   "$1.42\\text{ m}^3$",
+   "$1.07\\text{ m}^3$",
+   "$0.958\\text{ m}^3$"
+  ],
+  "answer": 2,
+  "explanation": "Given: width $1.20\\text{ m}$; $12$ steps; $T = 0.28$, $R = 0.175$, waist $0.15\\text{ m}$\nFormula: $V = b\\left[t\\sqrt{(12T)^2 + (12R)^2} + 12(TR/2)\\right]$\nSubstitution: slope length $= \\sqrt{3.36^2 + 2.10^2} = 3.962\\text{ m}$; waist $= 0.713$; steps $= 0.353\\text{ m}^3$\nAnswer: $V = 1.07\\text{ m}^3$\n0.958 m³ uses the horizontal length for the waist slab. 1.42 m³ counts each step as a full rectangle. 0.713 m³ leaves out the steps.",
+  "difficulty": "medium",
+  "topic": "Quantity surveying",
+  "reference": "Quantity take-off: concrete stair flight",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-061",
+  "question": "What is the main purpose of a reinforced concrete approach slab at the end of a highway bridge?",
+  "options": [
+   "To keep river flow from scouring the soil around the abutment footing",
+   "To anchor the deck against uplift and sliding during a large earthquake",
+   "To carry the end reactions of the girders down to the abutment footing",
+   "To bridge over settling abutment backfill and soften the bump at the deck end"
+  ],
+  "answer": 3,
+  "explanation": "The backfill behind an abutment tends to settle more than the bridge; the slab spans that zone so vehicles get a gradual transition. Girder reactions pass through bearings to the abutment seat. Seismic movement is restrained by anchor bolts, shear keys or restrainers. Scour is handled by riprap, aprons and deeper foundations.",
+  "difficulty": "easy",
+  "topic": "Transportation engineering",
+  "reference": "Bridge approach slabs",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-062",
+  "question": "An unusually severe typhoon, which neither party could have prevented, stops work on the critical path for ten days. The contract has the usual force majeure clause and gives no special payment for it. How is this delay normally treated?",
+  "options": [
+   "Concurrent: time is extended and idle costs are split equally by the parties",
+   "Excusable but not compensable: time is extended and each side bears its costs",
+   "Not excusable: time is unchanged and the contractor pays liquidated damages",
+   "Excusable and compensable: time is extended and the owner pays idle costs"
+  ],
+  "answer": 1,
+  "explanation": "A delay beyond both parties' control excuses the contractor from damages and earns a time extension, but without a clause saying so it earns no money. Compensation usually needs an owner-caused delay. A non-excusable delay is the contractor's own fault. Concurrent delay means two independent delays, such as one by each party, happening at the same time.",
+  "difficulty": "hard",
+  "topic": "Construction management and principles",
+  "reference": "Construction claims: classification of delays",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-063",
+  "question": "An old asphalt road has small interconnected cracks like reptile skin, only in the wheel paths, with slight depressions and water pumping up after rain. Which repair is most appropriate?",
+  "options": [
+   "Spray a diluted emulsion fog seal over the lane to close the surface cracks",
+   "Seal the individual cracks with hot rubberized asphalt and reopen to traffic",
+   "Remove the failed section to sound material, fix drainage and patch full depth",
+   "Lay a thin dense-graded asphalt overlay to restore the surface and smoothness"
+  ],
+  "answer": 2,
+  "explanation": "Alligator cracking with depressions and pumping is structural fatigue over a weakened, wet base, so the failed layers must come out and the water must be drained. Crack sealing and fog seals only treat the surface. A thin overlay adds little strength and the cracks soon reflect through it.",
+  "difficulty": "hard",
+  "topic": "Highway engineering",
+  "reference": "Flexible pavement distress and repair",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-064",
+  "question": "Green lumber is drying in a yard. At what stage does it start to shrink noticeably and gain strength?",
+  "options": [
+   "As soon as any free water starts leaving the hollow cells of the wood",
+   "When its moisture content first equals the humidity of the outside air",
+   "Only after the moisture content has fallen to that of oven-dry wood",
+   "When free water is gone and the cell walls begin to lose bound water"
+  ],
+  "answer": 3,
+  "explanation": "Below the fiber saturation point, water leaves the cell walls, which then shrink and stiffen. Removing free water from the cavities changes weight but hardly changes size or strength. Waiting for the oven-dry state is wrong because changes are under way long before. Equilibrium moisture content is where drying stops, not where shrinking starts.",
+  "difficulty": "medium",
+  "topic": "Construction materials",
+  "reference": "Wood moisture: fiber saturation point",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-065",
+  "question": "A $30\\text{ kN}$ drop hammer falls $1.5\\text{ m}$ on a pile, and the last $10$ blows drive it $50\\text{ mm}$. Use the Engineering News formula $Q_a = \\dfrac{WH}{6(S + 25.4)}$, with $H$ and the set per blow $S$ in mm. What is the safe pile load?",
+  "options": [
+   "$1480\\text{ kN}$",
+   "$99.5\\text{ kN}$",
+   "$995\\text{ kN}$",
+   "$247\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $W = 30\\text{ kN}$, $H = 1500\\text{ mm}$, $50\\text{ mm}$ in $10$ blows\nFormula: $Q_a = \\dfrac{WH}{6(S + 25.4)}$ for a drop hammer\nSubstitution: $S = 50/10 = 5\\text{ mm}$; $Q_a = \\dfrac{30(1500)}{6(30.4)}$\nAnswer: $Q_a = 247\\text{ kN}$\n99.5 kN uses the whole 50 mm as the set per blow. 995 kN uses 2.54 mm, the constant for steam hammers. 1480 kN leaves out the 6 in the denominator.",
+  "difficulty": "medium",
+  "topic": "Construction equipment and methods",
+  "reference": "Engineering News pile driving formula",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-066",
+  "question": "On a hot afternoon a worker placing rebar becomes confused and collapses, with very hot skin. What should the crew do first?",
+  "options": [
+   "Give the worker salted water to drink and have them rest on the bench",
+   "Move the worker to the shade and let them sleep until they feel better",
+   "Call emergency help and cool the body at once with water and fanning",
+   "Take the worker home in a site vehicle after they change dry clothes"
+  ],
+  "answer": 2,
+  "explanation": "Confusion and collapse with hot skin point to heat stroke, a medical emergency where rapid cooling and emergency care come first. Letting the worker sleep or rest unobserved wastes time. Forcing drink on a confused person risks choking. Sending them home removes them from care.",
+  "difficulty": "medium",
+  "topic": "Construction safety and health",
+  "reference": "Heat illness first aid on site",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-067",
+  "question": "A straight stair rises a floor height of $3.15\\text{ m}$. All risers are equal and not more than $180\\text{ mm}$, using as few risers as possible, and each tread is $280\\text{ mm}$. The top riser lands on the upper floor. What is the total horizontal run?",
+  "options": [
+   "$4.90\\text{ m}$",
+   "$4.76\\text{ m}$",
+   "$5.04\\text{ m}$",
+   "$4.48\\text{ m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: rise $3\\,150\\text{ mm}$; riser $\\le 180\\text{ mm}$; tread $280\\text{ mm}$\nFormula: risers $n = 3150/180$, rounded up; treads $= n - 1$\nSubstitution: $n = 17.5 \\to 18$ (each $175\\text{ mm}$); run $= 17(0.28)$\nAnswer: $4.76\\text{ m}$\n5.04 m uses as many treads as risers. 4.48 m rounds down to 17 risers, which exceed 180 mm. 4.90 m multiplies the unrounded 17.5 by the tread.",
+  "difficulty": "medium",
+  "topic": "Construction trades and specialties",
+  "reference": "Stair proportioning",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-068",
+  "question": "From $12\\text{ m}$ stock bars, a job needs $90$ pieces $2.6\\text{ m}$ long and $60$ pieces $1.5\\text{ m}$ long of the same size. Offcuts are used wherever possible, no splices are allowed and saw cuts take no length. What is the least number of stock bars?",
+  "options": [
+   "$23\\text{ bars}$",
+   "$28\\text{ bars}$",
+   "$27\\text{ bars}$",
+   "$31\\text{ bars}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: stock $12\\text{ m}$; $90$ pieces of $2.6\\text{ m}$; $60$ pieces of $1.5\\text{ m}$\nFormula: cut $4 @ 2.6 + 1 @ 1.5 = 11.9\\text{ m}$ per bar first, then fill the rest\nSubstitution: $22$ bars give $88$ long and $22$ short; $1$ bar gives $2$ long and $4$ short; the other $34$ short need $34/8 \\to 5$ bars\nAnswer: $22 + 1 + 5 = 28\\text{ bars}$\n27 bars divides the total length of 324 m by 12 m, ignoring unavoidable waste. 31 bars cuts the two sizes from separate bars. 23 bars covers only the long pieces.",
+  "difficulty": "hard",
+  "topic": "Quantity surveying",
+  "reference": "Rebar cutting list and offcut use",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-069",
+  "question": "An intersection recorded $18$ crashes in $3$ years. The average daily number of vehicles entering from all approaches is $22\\,000$. What is the crash rate per million entering vehicles?",
+  "options": [
+   "$0.747$",
+   "$2.24$",
+   "$1.49$",
+   "$0.249$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $18$ crashes; $3$ years; $22\\,000$ entering vehicles per day\nFormula: $R = \\dfrac{C \\times 10^6}{365\\,T\\,V}$\nSubstitution: $R = 18 \\times 10^6/(365 \\times 3 \\times 22\\,000)$\nAnswer: $R = 0.747$\n2.24 treats the 3-year total as one year. 0.249 divides by the number of years twice. 1.49 halves the volume as if it were a two-way count.",
+  "difficulty": "medium",
+  "topic": "Transportation engineering",
+  "reference": "Intersection crash rate per million entering vehicles",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-070",
+  "question": "A project's critical path has three independent activities with expected durations totaling $52$ days and standard deviations of $2$, $3$ and $\\sqrt{3}$ days. Using the normal approximation with $z = 1.645$, what completion time has a $95\\%$ chance of being met?",
+  "options": [
+   "$78.3\\text{ days}$",
+   "$59.8\\text{ days}$",
+   "$63.1\\text{ days}$",
+   "$58.6\\text{ days}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $T_E = 52$; $\\sigma_i = 2, 3, \\sqrt{3}$; $z = 1.645$\nFormula: $\\sigma = \\sqrt{\\Sigma \\sigma_i^2}$; $T = T_E + z\\sigma$\nSubstitution: $\\sigma = \\sqrt{4 + 9 + 3} = 4$; $T = 52 + 1.645(4)$\nAnswer: $T = 58.6\\text{ days}$\n63.1 days adds the standard deviations instead of the variances. 59.8 days uses the two-sided value 1.96. 78.3 days multiplies z by the variance.",
+  "difficulty": "medium",
+  "topic": "Construction management and principles",
+  "reference": "PERT: duration for a required probability",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-071",
+  "question": "A roofer works on a flat deck near an unguarded edge. The lanyard is set so short that the roofer cannot get to the edge at all. What kind of system is this?",
+  "options": [
+   "A fall arrest system, which stops a fall that has begun",
+   "A travel restraint system, which keeps a fall from happening",
+   "A safety net system, which catches a worker below the deck",
+   "A work positioning system, which holds a worker in place"
+  ],
+  "answer": 1,
+  "explanation": "Restraint limits movement so the worker never reaches the fall hazard. Fall arrest lets a fall start and then stops it, needing clearance below. Positioning supports a worker against a face so both hands are free. A net is a passive system placed below, not a lanyard.",
+  "difficulty": "medium",
+  "topic": "Construction safety and health",
+  "reference": "Fall protection: restraint and arrest",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-072",
+  "question": "A compacted asphalt mix has bulk specific gravity $G_{mb} = 2.360$, aggregate bulk specific gravity $G_{sb} = 2.650$, asphalt content $5.0\\%$ by mass of total mix and air voids of $4.0\\%$. What percent of the voids in the mineral aggregate is filled with asphalt?",
+  "options": [
+   "$74.0\\%$",
+   "$26.0\\%$",
+   "$63.4\\%$",
+   "$11.4\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $G_{mb} = 2.360$; $G_{sb} = 2.650$; $P_b = 5.0\\%$, so $P_s = 95\\%$; $V_a = 4.0\\%$\nFormula: $VMA = 100 - \\dfrac{G_{mb} P_s}{G_{sb}}$; $VFA = \\dfrac{VMA - V_a}{VMA}$\nSubstitution: $VMA = 100 - 2.360(95)/2.650 = 15.40\\%$; $VFA = 11.40/15.40$\nAnswer: $VFA = 74.0\\%$\n63.4% takes the aggregate as 100% of the mix. 26.0% is the share of VMA filled with air. 11.4% is the effective asphalt volume in the mix, not the share of VMA.",
+  "difficulty": "hard",
+  "topic": "Construction materials",
+  "reference": "Asphalt mix volumetrics: VMA and VFA",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cmst-b01-073",
+  "question": "In diaphragm wall construction, a deep narrow trench is dug while kept full of bentonite slurry. What mainly keeps the trench walls from collapsing?",
+  "options": [
+   "Slurry pressure acting on a filter cake that forms on the trench faces",
+   "Suction in the slurry that pulls loose grains back against the faces",
+   "Bentonite seeping far into the soil and hardening it into a rigid mass",
+   "Buoyancy of the slurry that removes the weight of the soil beside it"
+  ],
+  "answer": 0,
+  "explanation": "The slurry stands higher than groundwater and is denser, so it pushes outward, and the thin cake of bentonite on the faces lets that pressure act on the soil. The slurry does not cement the ground into a rigid mass. It is under positive pressure, not suction. It does not buoy up the soil outside the trench.",
+  "difficulty": "hard",
+  "topic": "Construction equipment and methods",
+  "reference": "Diaphragm wall slurry trench method",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-074",
+  "question": "White powdery deposits keep appearing on a newly painted concrete hollow block wall that is backed by damp soil. What is the underlying cause?",
+  "options": [
+   "Sunlight breaks down the binder and leaves loose pigment on the surface",
+   "Carbon dioxide turns the whole wall acidic and dissolves the paint film",
+   "Mildew spores feed on the paint binder and spread across the damp face",
+   "Moisture carries soluble salts to the surface, where they crystallize"
+  ],
+  "answer": 3,
+  "explanation": "This is efflorescence: water moving through the masonry dissolves salts and leaves them behind as it evaporates, so the water source must be stopped. Mildew is a biological growth, usually dark. Chalking from sunlight affects exposed paint but does not depend on damp backfill. Carbonation lowers alkalinity and does not dissolve paint.",
+  "difficulty": "medium",
+  "topic": "Construction trades and specialties",
+  "reference": "Masonry finishes: efflorescence",
+  "category": "theory"
+ },
+ {
+  "id": "cmst-b01-075",
+  "question": "A bill of quantities carries a fixed amount for landscaping whose design is not yet ready at bidding. The amount is spent only as the engineer instructs. What is this item called?",
+  "options": [
+   "A provisional sum, adjusted to the cost of the work actually ordered",
+   "A contingency allowance, reserved for unforeseen risks in any item",
+   "A daywork item, priced by recorded hours of labor and equipment used",
+   "A lump sum item, paid in full once the described work is completed"
+  ],
+  "answer": 0,
+  "explanation": "A provisional sum holds money for identified work that cannot yet be defined, and payment follows what is instructed and done. A lump sum is a fixed price for defined work. A contingency covers unknown events, not a named scope. Daywork is a method of valuing small extra work by time and materials.",
+  "difficulty": "medium",
+  "topic": "Quantity surveying",
+  "reference": "Bills of quantities: provisional sums",
+  "category": "theory"
+ }
+]

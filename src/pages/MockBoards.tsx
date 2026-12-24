@@ -146,6 +146,7 @@ const NleMockBoards: React.FC<{ board?: string; paper?: string }> = ({ board, pa
     <BoardGate
       board={n}
       boardCount={BOARD_COUNT}
+      nextAvailable={AVAILABLE_BOARDS.includes(n + 1)}
       paper={code}
       lock={boardLock(progress, n, { isPro, available: AVAILABLE_BOARDS })}
       progress={progress}
@@ -220,6 +221,7 @@ const LetMockBoards: React.FC<{ track: Track; board?: string; paper?: string }> 
     <BoardGate
       board={n}
       boardCount={LET_BOARD_COUNT}
+      nextAvailable={AVAILABLE_LET_BOARDS.includes(n + 1)}
       paper={code}
       lock={letBoardLock(progress, n, { isPro, available: AVAILABLE_LET_BOARDS, letMajor: major })}
       progress={progress}
@@ -291,6 +293,7 @@ const CivilMockBoards: React.FC<{ board?: string; paper?: string }> = ({ board, 
     <BoardGate
       board={n}
       boardCount={CIVIL_BOARD_COUNT}
+      nextAvailable={AVAILABLE_CIVIL_BOARDS.includes(n + 1)}
       paper={code}
       lock={lockOf(n)}
       progress={progress}
@@ -427,6 +430,8 @@ interface OverviewSection {
 interface BoardGateProps {
   board: number;
   boardCount: number;
+  /** The next board has been published. */
+  nextAvailable: boolean;
   paper?: string;
   lock: 'soon' | 'pro' | 'previous' | null;
   progress: AnyProgress;
@@ -451,6 +456,7 @@ interface BoardGateProps {
 const BoardGate: React.FC<BoardGateProps> = ({
   board,
   boardCount,
+  nextAvailable,
   paper,
   lock,
   progress,
@@ -510,7 +516,7 @@ const BoardGate: React.FC<BoardGateProps> = ({
     return (
       <BoardOverview
         board={board}
-        boardCount={boardCount}
+        nextAvailable={nextAvailable}
         progress={progress}
         next={next}
         done={done}
@@ -558,7 +564,8 @@ const BoardGate: React.FC<BoardGateProps> = ({
 
 interface BoardOverviewProps {
   board: number;
-  boardCount: number;
+  /** The next board has been published. */
+  nextAvailable: boolean;
   progress: AnyProgress;
   next: string | null;
   done: boolean;
@@ -573,7 +580,7 @@ interface BoardOverviewProps {
 
 const BoardOverview: React.FC<BoardOverviewProps> = ({
   board,
-  boardCount,
+  nextAvailable,
   progress,
   next,
   done,
@@ -683,7 +690,7 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
         </section>
       ))}
 
-      {done && board < boardCount && (
+      {done && nextAvailable && (
         <Button className="mt-6" onClick={() => navigate('/mock-boards')}>
           <LockOpen className="w-4 h-4 mr-1.5" /> Board {board + 1} is open
         </Button>

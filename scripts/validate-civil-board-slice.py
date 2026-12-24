@@ -5,7 +5,7 @@ Usage: python3 scripts/validate-civil-board-slice.py CSTR src/data/mockBoards/ci
 
 The file name must be bNN-<code>.json (whole paper: CSTR 75, CMST 75, CHGE 50 items) or bNN-<code>-<a|b>.json
 (half: a is the first half of the ids, b the rest). Checks:
-  - item fields and formats; ids <code>-bNN-NNN inside the slice's range; optional `math` (boolean) and `figure`
+  - item fields and formats (formulas need math true); ids <code>-bNN-NNN inside the slice's range; optional `math` (boolean) and `figure`
   - topics from docs/research/civil/topics.json
   - answer-length bias (scripts/check-choice-bias.py CODE --file FILE)
   - hard share within 5 points of 30% / 40% / 50% for boards 1 / 2 / 3 (--hard sets another target)
@@ -77,6 +77,10 @@ for q in qs:
     need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
     need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
     need(isinstance(q.get('math', False), bool), f'{i}: math must be true or false')
+    text = ' '.join([str(q.get('question')), str(q.get('explanation')), *map(str, opts or [])])
+    need(q.get('math') or not re.search(r'[$\\]', text), f'{i}: has a formula, so math must be true')
+    need(text.count('$') % 2 == 0, f'{i}: unbalanced $')
+    need(not re.search(r'[\t\f\b\r]', text), f'{i}: control character (bad JSON escaping of a LaTeX command)')
     if 'figure' in q:
         f = q['figure']
         need(isinstance(f, dict) and f.get('type') in FIGURES, f'{i}: figure type must be one of {", ".join(sorted(FIGURES))}')

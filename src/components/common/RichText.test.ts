@@ -76,7 +76,7 @@ describe('plainMath', () => {
 
 describe('civil pilot and bank items', () => {
   type Item = { math?: boolean; question: string; options: string[]; explanation: string };
-  const files = import.meta.glob<Item[]>(['../../../scripts/civil-pilot/*.json', '../../../scripts/civil-bank/*/quizzes.json'], { eager: true, import: 'default' });
+  const files = import.meta.glob<Item[]>(['../../../scripts/civil-pilot/*.json', '../../../scripts/civil-bank/*/quizzes.json', '../../../src/data/mockBoards/civil/parts/*.json'], { eager: true, import: 'default' });
   const strings = Object.values(files)
     .flat()
     .filter((q) => q.math)
