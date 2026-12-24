@@ -1,7 +1,7 @@
 [
  {
   "id": "mtec-001",
-  "question": "A pump motor on a $230\\text{ V}$ circuit draws $14\\text{ A}$. It is fed by two copper wires, each $150\\text{ m}$ long, with a resistance of $3.3\\,\\Omega$ per kilometre. Taking the drop as resistance drop only, what voltage reaches the motor?",
+  "question": "A pump motor on a $230\\text{ V}$ circuit draws $14\\text{ A}$. It is fed as shown by two copper wires, each $150\\text{ m}$ long, with a resistance of $3.3\\,\\Omega$ per kilometre. Taking the drop as resistance drop only, what voltage reaches the motor?",
   "options": [
    "$216.1\\text{ V}$",
    "$223.1\\text{ V}$",
@@ -14,7 +14,60 @@
   "topic": "Ohm's law and circuit calculations",
   "reference": "Circuit calculations: voltage drop",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "150 m"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "14 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "label": "150 m"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-002",
@@ -35,15 +88,15 @@
  },
  {
   "id": "mtec-003",
-  "question": "A $230\\text{ V}$, $25\\text{ A}$ load is $60\\text{ m}$ from the panel. The copper wire has a resistivity of $0.0172\\,\\Omega\\cdot\\text{mm}^2/\\text{m}$ and the voltage drop must be no more than $2\\%$. What is the smallest of these sizes that will do: $3.5$, $5.5$, $8.0$, $14$, $22$ or $30\\text{ mm}^2$? Neglect reactance.",
+  "question": "A shop limits the total voltage drop of feeder plus branch to $4\\%$ of $230\\text{ V}$, and the feeder already loses $4.4\\text{ V}$. A new branch carries $20\\text{ A}$ over a $60\\text{ m}$ one-way run of copper, $\\rho = 0.0172\\,\\Omega\\cdot\\text{mm}^2/\\text{m}$. What is the smallest of these sizes that will do: $3.5$, $5.5$, $8.0$ or $14\\text{ mm}^2$? Neglect reactance.",
   "options": [
    "$14.0\\text{ mm}^2$",
-   "$8.0\\text{ mm}^2$",
    "$5.5\\text{ mm}^2$",
-   "$30.0\\text{ mm}^2$"
+   "$3.5\\text{ mm}^2$",
+   "$8.0\\text{ mm}^2$"
   ],
   "answer": 0,
-  "explanation": "Given: $I = 25$ A, $\\ell = 60$ m one way, allowed drop $0.02(230) = 4.6$ V\nFormula: $A = \\dfrac{2\\rho \\ell I}{V_d}$\nSubstitution: $A = 2(0.0172)(60)(25)/4.6 = 11.22$ mm², next size up\nAnswer: $14.0\\text{ mm}^2$\n$8.0\\text{ mm}^2$ comes from leaving the return conductor out of the length. $30.0\\text{ mm}^2$ designs for a $1\\%$ drop, tighter than asked. $5.5\\text{ mm}^2$ allows a $5\\%$ drop instead of the $2\\%$ required.",
+  "explanation": "Given: limit $0.04(230) = 9.2$ V, feeder drop $4.4$ V, $I = 20$ A, $\\ell = 60$ m\nFormula: $A = \\dfrac{2\\rho \\ell I}{V_d}$, with $V_d$ the drop left for the branch\nSubstitution: $V_d = 9.2 - 4.4 = 4.8$ V; $A = 2(0.0172)(60)(20)/4.8 = 8.6$ mm², next size up\nAnswer: $14.0\\text{ mm}^2$\n$5.5\\text{ mm}^2$ gives the branch the whole $9.2$ V and forgets the feeder. $3.5\\text{ mm}^2$ adds the feeder drop to the limit instead of subtracting it. $8.0\\text{ mm}^2$ uses the three-phase factor $\\sqrt{3}$ in place of $2$.",
   "difficulty": "hard",
   "topic": "Ohm's law and circuit calculations",
   "reference": "Circuit calculations: conductor sizing for voltage drop",
@@ -86,7 +139,7 @@
  },
  {
   "id": "mtec-006",
-  "question": "In the circuit shown, two heating elements are wired in series across the supply by mistake. What total power do they take together?",
+  "question": "In the circuit shown, two heating elements, each rated for $230\\text{ V}$, are wired in series across the supply by mistake. What total power do they take together?",
   "options": [
    "$1{,}500\\text{ W}$",
    "$375\\text{ W}$",
@@ -155,72 +208,20 @@
  },
  {
   "id": "mtec-007",
-  "question": "A $100\\text{ W}$ and a $25\\text{ W}$ incandescent lamp, both rated $230\\text{ V}$, are wired in series across $230\\text{ V}$ as shown. What will the electrician see?",
+  "question": "A string of ten identical small lamps in series on $230\\text{ V}$ is dark because one filament is broken. With the power on, what will a voltmeter show across the lamps?",
   "options": [
-   "Both lamps glow at their normal rated brightness",
-   "The $25\\text{ W}$ lamp glows brighter than the $100\\text{ W}$ one",
-   "Both lamps glow equally because they carry equal current",
-   "The $100\\text{ W}$ lamp glows brighter than the $25\\text{ W}$ one"
+   "About $23\\text{ V}$ on the broken lamp and $23\\text{ V}$ on a good one",
+   "About $230\\text{ V}$ on the broken lamp and zero on a good one",
+   "Zero on the broken lamp and about $26\\text{ V}$ on a good one",
+   "About $230\\text{ V}$ on the broken lamp and $230\\text{ V}$ on a good one"
   ],
   "answer": 1,
-  "explanation": "The smaller lamp has the higher resistance. In series both carry the same current, so $I^2R$ is larger in the $25\\text{ W}$ lamp. The $100\\text{ W}$ lamp would be brighter only in parallel. Equal current does not mean equal power when resistances differ. Neither lamp gets its full $230\\text{ V}$, so neither can be at rated brightness.",
+  "explanation": "An open filament stops the current, so the good lamps drop no voltage and the whole supply appears across the break. Ten equal shares of $23$ V exist only while current flows. Sharing $230$ V among the nine good lamps would need current through them. A good lamp cannot have the full supply across it while the break already takes it all.",
   "difficulty": "medium",
   "topic": "Ohm's law and circuit calculations",
   "reference": "Circuit calculations: series loads",
   "category": "theory",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "230 V"
-    },
-    {
-     "kind": "lamp",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "100 W"
-    },
-    {
-     "kind": "lamp",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "25 W"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-008",
@@ -738,32 +739,32 @@
  },
  {
   "id": "mtec-018",
-  "question": "A wye-connected heater with three equal elements and no neutral is rated $9\\text{ kW}$ at $400\\text{ V}$. One line fuse blows. What power does the heater draw on the two remaining lines?",
+  "question": "A balanced delta-connected heater is rated $15\\text{ kW}$ on a $400\\text{ V}$, three-phase supply. One line fuse blows and all three elements are still sound. What power does the heater now give?",
   "options": [
-   "$4.5\\text{ kW}$",
-   "$3.0\\text{ kW}$",
-   "$6.0\\text{ kW}$",
-   "$9.0\\text{ kW}$"
+   "$7.5\\text{ kW}$",
+   "$10.0\\text{ kW}$",
+   "$5.0\\text{ kW}$",
+   "$8.7\\text{ kW}$"
   ],
   "answer": 0,
-  "explanation": "Given: $9$ kW, $400$ V, no neutral\nFormula: with one line open, two elements are in series across $400$ V\nSubstitution: $R = 17.78\\,\\Omega$; $P = 400^2/35.56 = 4\\,500$ W\nAnswer: $4.5\\text{ kW}$\n$6.0\\text{ kW}$ assumes the two working elements still get their normal phase voltage. $3.0\\text{ kW}$ counts only one element as working. $9.0\\text{ kW}$ assumes a wye heater is not affected by losing a line.",
+  "explanation": "Given: $15$ kW total, $5$ kW per element, one line dead\nFormula: one element stays across $400$ V; the other two are in series across the same $400$ V\nSubstitution: $5 + 5/2 = 7.5$ kW\nAnswer: $7.5\\text{ kW}$\n$10.0\\text{ kW}$ treats the blown fuse as one open element. $5.0\\text{ kW}$ counts only the element still across the two live lines. $8.7\\text{ kW}$ divides the rating by $\\sqrt{3}$, which does not describe this circuit.",
   "difficulty": "hard",
   "topic": "Ohm's law and circuit calculations",
-  "reference": "Three-phase circuits: single phasing of a wye load",
+  "reference": "Three-phase circuits: single phasing of a delta load",
   "category": "problem",
   "math": true
  },
  {
   "id": "mtec-019",
-  "question": "Three heating elements draw $6\\text{ kW}$ total when connected in wye on a $400\\text{ V}$, three-phase supply. A helper reconnects the same elements in delta on the same supply. What total power will they now draw, taking resistance as unchanged?",
+  "question": "A heater bank has three elements, each stamped $230\\text{ V}$, $2\\,500\\text{ W}$. The supply is $400\\text{ V}$, three phase. When the elements are connected so that each gets its rated voltage, what is the line current?",
   "options": [
-   "$10.4\\text{ kW}$",
-   "$2.0\\text{ kW}$",
-   "$18.0\\text{ kW}$",
-   "$12.0\\text{ kW}$"
+   "$32.6\\text{ A}$",
+   "$18.8\\text{ A}$",
+   "$10.9\\text{ A}$",
+   "$6.3\\text{ A}$"
   ],
   "answer": 2,
-  "explanation": "Given: wye $6$ kW; delta puts $\\sqrt{3}$ times the voltage on each element\nFormula: $P \\propto V^2$\nSubstitution: $6(\\sqrt{3})^2 = 18$\nAnswer: $18.0\\text{ kW}$\n$10.4\\text{ kW}$ uses $\\sqrt{3}$, the voltage ratio, although power varies as voltage squared. $2.0\\text{ kW}$ applies the change from delta to wye. $12.0\\text{ kW}$ guesses a doubling without computing element voltage. The wiring and breaker sized for wye would be badly overloaded.",
+  "explanation": "Given: three elements of $230$ V, $2\\,500$ W on $400$ V\nFormula: $400/\\sqrt{3} = 230$ V, so connect in wye; $I_L = P_{el}/V_{ph}$\nSubstitution: $2500/230$\nAnswer: $10.9\\text{ A}$\n$32.6\\text{ A}$ connects them in delta, putting $400$ V on each $230$ V element. $18.8\\text{ A}$ divides the total watts by $400$ V and leaves out $\\sqrt{3}$. $6.3\\text{ A}$ divides one element's watts by the line voltage.",
   "difficulty": "medium",
   "topic": "Ohm's law and circuit calculations",
   "reference": "Three-phase circuits: wye and delta power",
@@ -808,13 +809,13 @@
   "id": "mtec-022",
   "question": "A clamp meter shows $52\\text{ A}$ in each line of a balanced $400\\text{ V}$, three-phase load, and a kilowatt meter on the same feeder shows $30\\text{ kW}$. What is the power factor?",
   "options": [
-   "$0.58$",
+   "$0.72$",
    "$0.83$",
    "$0.55$",
    "$0.48$"
   ],
   "answer": 1,
-  "explanation": "Given: $400$ V, $52$ A, $30$ kW\nFormula: pf $= \\dfrac{P}{\\sqrt{3}\\,V_L I_L}$\nSubstitution: $30\\,000/36\\,027$\nAnswer: $0.83$\n$0.48$ treats the line voltage as the phase voltage. $0.58$ only compares the two formulas and ignores the measured kilowatts. $0.55$ gives the reactive factor, the sine of the angle.",
+  "explanation": "Given: $400$ V, $52$ A, $30$ kW\nFormula: pf $= \\dfrac{P}{\\sqrt{3}\\,V_L I_L}$\nSubstitution: $30\\,000/36\\,027$\nAnswer: $0.83$\n$0.48$ treats the line voltage as the phase voltage. $0.72$ uses $2VI$, counting only two line wires. $0.55$ gives the reactive factor, the sine of the angle.",
   "difficulty": "medium",
   "topic": "Ohm's law and circuit calculations",
   "reference": "AC circuits: power factor",
@@ -926,7 +927,7 @@
  },
  {
   "id": "mtec-026",
-  "question": "A $24\\text{ V}$ relay coil of $480\\,\\Omega$ must be operated from a $48\\text{ V}$ DC supply. What power must the series dropping resistor dissipate?",
+  "question": "A $24\\text{ V}$ relay coil of $480\\,\\Omega$ must be operated from a $48\\text{ V}$ DC supply. What power must the series dropping resistor dissipate? The circuit is shown.",
   "options": [
    "$4.80\\text{ W}$",
    "$0.60\\text{ W}$",
@@ -939,7 +940,59 @@
   "topic": "Ohm's law and circuit calculations",
   "reference": "Circuit calculations: series dropping resistor",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "48 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "R = ?"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "Coil 480 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-027",
@@ -1029,7 +1082,7 @@
  },
  {
   "id": "mtec-029",
-  "question": "A standby battery reads $25.2\\text{ V}$ with no load. When it supplies $60\\text{ A}$ to a fire pump controller, its terminals drop to $23.4\\text{ V}$. What is its internal resistance?",
+  "question": "A standby battery reads $25.2\\text{ V}$ with no load. When it supplies $60\\text{ A}$ to a fire pump controller, its terminals drop to $23.4\\text{ V}$. What is its internal resistance? The circuit is shown.",
   "options": [
    "$0.077\\text{ Ω}$",
    "$0.390\\text{ Ω}$",
@@ -1042,7 +1095,59 @@
   "topic": "Ohm's law and circuit calculations",
   "reference": "Circuit calculations: internal resistance",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "battery",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "25.2 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "r = ?"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "Load, 60 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-030",
@@ -1067,11 +1172,11 @@
   "options": [
    "$185\\text{ m}$",
    "$200\\text{ m}$",
-   "$250\\text{ m}$",
+   "$2{,}500\\text{ m}$",
    "$400\\text{ m}$"
   ],
   "answer": 3,
-  "explanation": "Given: $8.6\\,\\Omega$, $21.5\\,\\Omega$/km\nFormula: $\\ell = R/r$\nSubstitution: $8.6/21.5 = 0.4$ km\nAnswer: $400\\text{ m}$\n$200\\text{ m}$ halves the length as though the coil had a go and a return conductor. $250\\text{ m}$ inverts the ratio of the two resistances. $185\\text{ m}$ multiplies the two resistances together.",
+  "explanation": "Given: $8.6\\,\\Omega$, $21.5\\,\\Omega$/km\nFormula: $\\ell = R/r$\nSubstitution: $8.6/21.5 = 0.4$ km\nAnswer: $400\\text{ m}$\n$200\\text{ m}$ halves the length as though the coil had a go and a return conductor. $2{,}500\\text{ m}$ inverts the ratio of the two resistances. $185\\text{ m}$ multiplies the two resistances together.",
   "difficulty": "medium",
   "topic": "Ohm's law and circuit calculations",
   "reference": "Circuit calculations: resistance and length",
@@ -1286,7 +1391,7 @@
  },
  {
   "id": "mtec-036",
-  "question": "Around a single loop, a $48\\text{ V}$ DC source feeds three parts in series. A voltmeter shows $13\\text{ V}$ across the first and $29\\text{ V}$ across the second. The loop current is $2\\text{ A}$. What is the resistance of the third part?",
+  "question": "Around a single loop, a $48\\text{ V}$ DC source feeds three parts in series. A voltmeter shows $13\\text{ V}$ across the first and $29\\text{ V}$ across the second. The loop current is $2\\text{ A}$. What is the resistance of the third part? The loop is shown.",
   "options": [
    "$3.0\\text{ Ω}$",
    "$9.5\\text{ Ω}$",
@@ -1299,7 +1404,60 @@
   "topic": "Ohm's law and circuit calculations",
   "reference": "Circuit calculations: Kirchhoff's voltage law",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "48 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "13 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "29 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "label": "R3 = ?"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-037",
@@ -1407,18 +1565,18 @@
  },
  {
   "id": "mtec-040",
-  "question": "The disc of a watt-hour meter is marked $600$ revolutions per kWh. With only one appliance on, the disc makes $15$ turns in $50\\text{ s}$. What current does the appliance draw from $230\\text{ V}$ if its power factor is $1.0$?",
+  "question": "A $3\\text{ kW}$ electric water heater warms $80$ litres of water from $25^\\circ\\text{C}$ to $60^\\circ\\text{C}$. It is $90\\%$ efficient and water needs $4.19\\text{ kJ}$ per litre for each degree. About how long does it take?",
   "options": [
-   "$4.7\\text{ A}$",
-   "$4.5\\text{ A}$",
-   "$7.8\\text{ A}$",
-   "$6.5\\text{ A}$"
+   "$65\\text{ minutes}$",
+   "$59\\text{ minutes}$",
+   "$72\\text{ minutes}$",
+   "$124\\text{ minutes}$"
   ],
   "answer": 2,
-  "explanation": "Given: $K = 600$ rev/kWh, $15$ rev in $50$ s\nFormula: $P = \\dfrac{n/K}{t\\ (\\text{h})}$; $I = P/V$\nSubstitution: $P = 0.025/0.013889 = 1.8$ kW; $1800/230$\nAnswer: $7.8\\text{ A}$\n$6.5\\text{ A}$ treats the 50 s count as if it covered a full minute. $4.7\\text{ A}$ leaves out the meter constant of $600$ revolutions per kWh and counts each turn as a watt-hour. $4.5\\text{ A}$ applies the three-phase factor to a single-phase appliance.",
+  "explanation": "Given: $80$ L, rise $35$ degrees, $3$ kW, $\\eta = 0.90$\nFormula: $t = \\dfrac{m c\\,\\Delta T}{P \\eta}$\nSubstitution: $80(4.19)(35) = 11\\,732$ kJ; $11\\,732/(3 \\times 0.90) = 4\\,345$ s\nAnswer: $72\\text{ minutes}$\n$65\\text{ minutes}$ leaves out the efficiency. $59\\text{ minutes}$ multiplies by the efficiency instead of dividing. $124\\text{ minutes}$ uses the final temperature of $60$ degrees as the rise.",
   "difficulty": "hard",
   "topic": "Ohm's law and circuit calculations",
-  "reference": "Circuit calculations: power from a meter disc",
+  "reference": "Circuit calculations: heating time and energy",
   "category": "problem",
   "math": true
  },
@@ -1449,7 +1607,7 @@
    "$1{,}000\\text{ rpm}$"
   ],
   "answer": 1,
-  "explanation": "Given: $P = 6$, $f = 60$ Hz\nFormula: $N = 120f/P$\nSubstitution: $7200/6$\nAnswer: $1{,}200\\text{ rpm}$\n$600\\text{ rpm}$ treats $P$ as pole pairs but still counts single poles. $1{,}000\\text{ rpm}$ uses $50$ Hz instead of $60$ Hz. $2{,}400\\text{ rpm}$ puts the number of pole pairs into a formula that wants poles.",
+  "explanation": "Given: $P = 6$, $f = 60$ Hz\nFormula: $N = 120f/P$\nSubstitution: $7200/6$\nAnswer: $1{,}200\\text{ rpm}$\n$600\\text{ rpm}$ uses $60f/P$, which is right only if $P$ counts pole pairs. $1{,}000\\text{ rpm}$ uses $50$ Hz instead of $60$ Hz. $2{,}400\\text{ rpm}$ puts the number of pole pairs into a formula that wants poles.",
   "difficulty": "medium",
   "topic": "Electrical machines",
   "reference": "Electrical machines: alternator frequency",
@@ -1656,18 +1814,18 @@
  },
  {
   "id": "mtec-049",
-  "question": "A split-phase motor on a small grinder runs, but turns opposite to what the job needs. How is it reversed?",
+  "question": "The centrifugal switch of a capacitor-start motor has stuck in the closed position. What will happen when the motor is started?",
   "options": [
-   "Interchange the two supply leads going to the motor terminal box",
-   "Interchange both the main winding leads and the starting winding leads",
-   "Interchange the two leads of the starting winding with respect to the main",
-   "Connect a larger capacitor in parallel with the main running winding"
+   "It only hums, since the start winding cannot receive any current",
+   "It runs up, then turns the other way once it reaches full speed",
+   "It runs up, but the start circuit stays energized and overheats",
+   "It runs normally and cooler, since both windings share the load"
   ],
   "answer": 2,
-  "explanation": "Rotation depends on the current direction in the starting winding relative to the main winding, so reversing one of them alone reverses the motor. Swapping the supply leads, or both windings, keeps their relation. A capacitor across the main winding does not reverse the field.",
+  "explanation": "The switch should disconnect the capacitor and start winding at about three quarters of full speed. Stuck closed, that short-time circuit stays on and overheats. It hums without starting when the start circuit is open, not closed. Rotation does not reverse at speed, and the start winding is not built to share the running load.",
   "difficulty": "medium",
   "topic": "Electrical machines",
-  "reference": "Electrical machines: single-phase motors",
+  "reference": "Electrical machines: single-phase motor faults",
   "category": "theory"
  },
  {
@@ -1800,18 +1958,18 @@
  },
  {
   "id": "mtec-057",
-  "question": "A transformer that works well on $230\\text{ V}$ AC is connected to a $230\\text{ V}$ battery bank. What happens?",
+  "question": "A control transformer has two separate $12\\text{ V}$ secondary windings. They are wired in series to get $24\\text{ V}$, but the meter across the pair reads about zero. Each winding alone reads $12\\text{ V}$. What is wrong?",
   "options": [
-   "The secondary gives the same voltage as on AC while the battery stays charged",
-   "A large current flows in the primary and there is no steady secondary voltage",
-   "No current flows in the primary, so the transformer simply stays idle",
-   "The secondary voltage doubles, since DC has no zero crossings to lose"
+   "The windings are in series, so each one takes half of its voltage",
+   "One winding is connected in reverse, so the two voltages cancel",
+   "The primary is underfed, so it cannot drive two windings in series",
+   "Both windings are reversed, so the whole secondary is turned around"
   ],
   "answer": 1,
-  "explanation": "Steady DC makes no changing flux, so nothing is induced in the secondary and only the low winding resistance limits the primary current, which overheats the coil. It cannot give AC-like output, cannot double, and certainly draws current.",
+  "explanation": "Series windings add only when the end of one joins the start of the other. Joined the wrong way they oppose and give nearly zero; swap the two leads of one winding. Series connection does not halve the voltages, each winding reading $12$ V shows the primary is fine, and reversing both would still add to $24$ V.",
   "difficulty": "medium",
   "topic": "Electrical machines",
-  "reference": "Electrical machines: transformer principle",
+  "reference": "Electrical machines: transformer windings",
   "category": "theory",
   "math": true
  },
@@ -1868,15 +2026,15 @@
  },
  {
   "id": "mtec-061",
-  "question": "In the starter circuit shown, the motor runs only while the Start button is held and stops as soon as it is released. What is the most likely fault?",
+  "question": "In the starter circuit shown, the auxiliary contact M around Start has welded closed. With the motor running, the operator presses Stop and then lets go. What happens?",
   "options": [
-   "The Stop button contact is stuck open and cuts off the control supply",
-   "The overload contact OL has opened and is waiting to be reset by hand",
-   "The auxiliary contact M around Start does not close when the coil picks up",
-   "The coil M is open and draws no current from the control circuit"
+   "The motor stops, then stays stopped until Start is pressed again",
+   "The motor keeps running, even while Stop is being held pressed",
+   "The motor stops, then starts again by itself when Stop is released",
+   "The motor stops, and the coil cannot pick up even with Start pressed"
   ],
   "answer": 2,
-  "explanation": "Releasing Start removes its path, so the motor keeps running only if the auxiliary contact seals in. A tripped overload, an open Stop button or an open coil would each prevent the motor from starting even while Start is held.",
+  "explanation": "Stop is in series, so pressing it still drops the coil. The welded contact stays closed, so releasing Stop completes the circuit again and the motor restarts without Start, a serious hazard. A healthy contact opens with the coil and would keep it off. The weld does not bypass Stop, and it does not block the coil.",
   "difficulty": "medium",
   "topic": "Control equipment",
   "reference": "Motor control: holding (seal-in) circuit",
@@ -2158,18 +2316,18 @@
  },
  {
   "id": "mtec-069",
-  "question": "A delta-running motor would draw $210\\text{ A}$ from the line if started direct on line. It is started through a star-delta starter. What line current does it take at the moment of starting in star?",
+  "question": "A motor with a full-load current of $96\\text{ A}$ has its overload relay fed through a $150/5\\text{ A}$ current transformer. To what relay current does the motor's full load correspond?",
   "options": [
-   "$140\\text{ A}$",
-   "$121\\text{ A}$",
-   "$70\\text{ A}$",
-   "$105\\text{ A}$"
+   "$5.0\\text{ A}$",
+   "$7.8\\text{ A}$",
+   "$3.2\\text{ A}$",
+   "$1.85\\text{ A}$"
   ],
   "answer": 2,
-  "explanation": "Given: direct-on-line starting current $210$ A in delta\nFormula: star line current is one third of the delta starting current\nSubstitution: $210/3$\nAnswer: $70\\text{ A}$\n$121\\text{ A}$ uses the voltage ratio only, but the line current falls with both voltage and connection. $105\\text{ A}$ assumes star halves the current. $140\\text{ A}$ subtracts one third instead of keeping one third.",
+  "explanation": "Given: $I = 96$ A, CT ratio $150/5$\nFormula: $I_{relay} = I \\times 5/150$\nSubstitution: $96/30$\nAnswer: $3.2\\text{ A}$\n$5.0\\text{ A}$ sets the relay at the CT's secondary rating. $7.8\\text{ A}$ applies the ratio upside down, $5(150/96)$. $1.85\\text{ A}$ divides by $\\sqrt{3}$, which a relay in the line CT does not need.",
   "difficulty": "medium",
   "topic": "Control equipment",
-  "reference": "Motor control: star-delta starting",
+  "reference": "Motor control: overload relays through a current transformer",
   "category": "problem",
   "math": true
  },
@@ -2192,15 +2350,15 @@
  },
  {
   "id": "mtec-071",
-  "question": "A $220\\text{ V}$ DC shunt motor has an armature resistance of $0.4\\,\\Omega$. A starter must hold the starting armature current to $50\\text{ A}$. What resistance is needed in series with the armature?",
+  "question": "The shunt motor armature shown still has $4.0\\,\\Omega$ of starting resistance in series. It has speeded up and its back emf is now $160\\text{ V}$. What armature current flows?",
   "options": [
-   "$4.8\\text{ Ω}$",
-   "$4.4\\text{ Ω}$",
-   "$4.0\\text{ Ω}$",
-   "$1.4\\text{ Ω}$"
+   "$50.0\\text{ A}$",
+   "$15.0\\text{ A}$",
+   "$13.6\\text{ A}$",
+   "$150.0\\text{ A}$"
   ],
   "answer": 2,
-  "explanation": "Given: $V = 220$ V, $R_a = 0.4\\,\\Omega$, $I = 50$ A, no back emf at standstill\nFormula: $I = V/(R_a + R_s)$\nSubstitution: $R_s = 4.4 - 0.4$\nAnswer: $4.0\\text{ Ω}$\n$4.4\\text{ Ω}$ forgets that the armature already has some resistance. $4.8\\text{ Ω}$ adds the armature resistance instead of subtracting it. $1.4\\text{ Ω}$ mixes volts and amperes before multiplying by the armature resistance.",
+  "explanation": "Given: $V = 220$ V, $E = 160$ V, $R_s = 4.0\\,\\Omega$, $R_a = 0.4\\,\\Omega$\nFormula: $I_a = (V - E)/(R_a + R_s)$\nSubstitution: $60/4.4$\nAnswer: $13.6\\text{ A}$\n$50.0\\text{ A}$ ignores the back emf, as at standstill. $15.0\\text{ A}$ leaves out the armature resistance. $150.0\\text{ A}$ leaves out the starting resistance.",
   "difficulty": "medium",
   "topic": "Control equipment",
   "reference": "Motor control: DC starters",
@@ -2231,7 +2389,7 @@
       3,
       3
      ],
-     "label": "Rs = ?"
+     "label": "4.0 Ω"
     },
     {
      "kind": "resistor",
@@ -2255,7 +2413,7 @@
       0,
       0
      ],
-     "label": "M"
+     "label": "E = 160 V"
     }
    ]
   }
@@ -2300,7 +2458,7 @@
  },
  {
   "id": "mtec-074",
-  "question": "A fuse of the kind shown has blown twice in a motor feeder. What is the correct way to replace it?",
+  "question": "The part shown has blown twice in a motor feeder. What is the correct action?",
   "options": [
    "Fit a fuse of higher ampere rating so that motor starting cannot blow it",
    "Wrap the blown element with copper wire and put it back in the clips",
@@ -2410,7 +2568,7 @@
  },
  {
   "id": "mtec-077",
-  "question": "A press has the control rung shown. An operator wants to hold one button with a knee and use the other hand freely. Why does the rung prevent that only partly?",
+  "question": "A press uses the control rung shown so that the operator needs both hands to run it. What is its weakness?",
   "options": [
    "Either button alone can run the press, so one hand is enough to start it",
    "The buttons are normally closed, so pressing either one stops the press",
@@ -2418,7 +2576,7 @@
    "The coil seals itself in, so the buttons can be released after starting"
   ],
   "answer": 2,
-  "explanation": "The two NO buttons are in series, so both must be closed at once. A plain series rung cannot tell whether one was tied or held down by a knee, which is why anti-tie-down logic is added on real presses. Either button alone cannot energize the coil, they are normally open, and there is no seal-in contact.",
+  "explanation": "The two NO buttons are in series, so both must be closed at once. A plain series rung cannot tell whether one was tied down or held by a knee, which is why anti-tie-down logic is added on real presses. Either button alone cannot energize the coil, they are normally open, and there is no seal-in contact.",
   "difficulty": "medium",
   "topic": "Control equipment",
   "reference": "Motor control: two-hand control",
@@ -2511,7 +2669,7 @@
  },
  {
   "id": "mtec-082",
-  "question": "Two $60\\,\\mu\\text{F}$ and $30\\,\\mu\\text{F}$ motor capacitors are joined in series for a test. What is the equivalent capacitance?",
+  "question": "A $60\\,\\mu\\text{F}$ and a $30\\,\\mu\\text{F}$ motor capacitor are joined in series for a test. What is the equivalent capacitance?",
   "options": [
    "$30.0\\text{ µF}$",
    "$90.0\\text{ µF}$",
@@ -2699,106 +2857,20 @@
  },
  {
   "id": "mtec-085",
-  "question": "In the circuit shown, the $12\\text{ V}$ zener holds its voltage across a $400\\,\\Omega$ load. What current flows through the zener?",
+  "question": "A small ceramic capacitor on a control board is marked 473K. What is its capacitance?",
   "options": [
-   "$30\\text{ mA}$",
-   "$40\\text{ mA}$",
-   "$10\\text{ mA}$",
-   "$70\\text{ mA}$"
+   "$0.47\\text{ µF}$",
+   "$0.0047\\text{ µF}$",
+   "$0.047\\text{ µF}$",
+   "$0.000473\\text{ µF}$"
   ],
   "answer": 2,
-  "explanation": "Given: $20$ V input, $R_s = 200\\,\\Omega$, $V_z = 12$ V, $R_L = 400\\,\\Omega$\nFormula: $I_z = \\dfrac{V - V_z}{R_s} - \\dfrac{V_z}{R_L}$\nSubstitution: $40 - 30 = 10$ mA\nAnswer: $10\\text{ mA}$\n$40\\text{ mA}$ is the current in the series resistor, which also feeds the load. $30\\text{ mA}$ is the load current. $70\\text{ mA}$ adds the load current instead of subtracting it.",
+  "explanation": "Given: code 473K\nFormula: two digits, then the number of zeros, in pF\nSubstitution: $47$ followed by three zeros $= 47\\,000$ pF\nAnswer: $0.047\\text{ µF}$\n$0.47\\text{ µF}$ adds four zeros and $0.0047\\text{ µF}$ adds two. $0.000473\\text{ µF}$ reads the code as $473$ pF. The letter K is the tolerance, not a multiplier.",
   "difficulty": "hard",
   "topic": "Electrical components",
-  "reference": "Components: zener regulator",
+  "reference": "Components: capacitor markings",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "voltage-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "20 V"
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "200 Ω"
-    },
-    {
-     "kind": "zener",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "12 V"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      6,
-      3
-     ]
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      6,
-      3
-     ],
-     "to": [
-      6,
-      0
-     ],
-     "label": "400 Ω"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      3,
-      0
-     ]
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      6,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-086",
@@ -2836,106 +2908,20 @@
  },
  {
   "id": "mtec-088",
-  "question": "In the circuit shown, a diode is placed across a $24\\text{ V}$ DC relay coil with its cathode toward the positive side. What is its job?",
+  "question": "An outdoor lamp switched by a photocell goes on and off again and again all night. What is the most likely cause?",
   "options": [
-   "It limits the coil current so that the relay winding does not overheat",
-   "It gives the coil current a path when the switch opens, limiting the spike",
-   "It rectifies the supply so that the coil receives only smooth direct current",
-   "It keeps the relay energized if the control voltage falls below rating"
+   "The photocell is fed from the line side of the lamp circuit",
+   "Light from the lamp itself is falling on the photocell",
+   "The lamp load is well below the rating of the photocell",
+   "The photocell faces away from all of the nearby lamps"
   ],
   "answer": 1,
-  "explanation": "When the switch opens, the collapsing field drives a high voltage that the diode shorts around the coil, protecting the contacts and electronics. The diode is reverse biased in normal operation, so it neither rectifies nor limits current, and it cannot supply energy to hold the relay through a sag.",
+  "explanation": "A photocell switches off when it sees light. If it sees its own lamp, it switches off, goes dark, switches on again and repeats; move or shield the sensor. Feeding it from the line is the normal wiring, a light load does no harm, and facing away from lamps is the correct mounting.",
   "difficulty": "hard",
   "topic": "Electrical components",
-  "reference": "Components: freewheeling diode",
+  "reference": "Components: photocells",
   "category": "theory",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "voltage-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "24 V"
-    },
-    {
-     "kind": "switch",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "S"
-    },
-    {
-     "kind": "inductor",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "Coil"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      6,
-      3
-     ]
-    },
-    {
-     "kind": "diode",
-     "from": [
-      6,
-      0
-     ],
-     "to": [
-      6,
-      3
-     ],
-     "label": "D"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      3,
-      0
-     ]
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      6,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-089",
@@ -2987,18 +2973,18 @@
  },
  {
   "id": "mtec-092",
-  "question": "A DC lamp is switched by an SCR. After a short gate pulse the lamp stays on even with the pulse removed. How can it be turned off?",
+  "question": "A lamp dimmer's TRIAC has failed shorted between its main terminals. What will the user notice?",
   "options": [
-   "Interrupt the anode current, for example by opening the supply",
-   "Apply a second positive pulse of the same size to the gate",
-   "Remove the gate lead while the anode current keeps flowing",
-   "Increase the load current well above the holding current"
+   "The lamp stays at full brightness whatever the knob setting",
+   "The lamp stays completely dark whatever the knob setting",
+   "The lamp glows at half brightness whatever the knob setting",
+   "The lamp dims normally but cannot reach full brightness"
   ],
   "answer": 0,
-  "explanation": "Once triggered, an SCR latches until the anode current falls below the holding current, which on DC means breaking the circuit. The gate loses control after turn-on, another positive pulse does nothing, and more current keeps it on.",
+  "explanation": "A shorted TRIAC conducts the whole of both half cycles without any gate pulse, so the knob has no effect. An open TRIAC would leave the lamp dark. Half brightness would need conduction in one direction only, and normal dimming needs a TRIAC that can still block.",
   "difficulty": "medium",
   "topic": "Electrical components",
-  "reference": "Components: SCR latching",
+  "reference": "Components: thyristor faults",
   "category": "theory"
  },
  {
@@ -3035,18 +3021,18 @@
  },
  {
   "id": "mtec-095",
-  "question": "A $100\\,\\mu\\text{F}$ capacitor in a drive is charged to $325\\text{ V}$. It is left with a $47\\text{ k}\\Omega$ bleeder resistor after power is off. How long, using $t = RC \\ln(V_0/V)$, until it falls to $50\\text{ V}$?",
+  "question": "To check a motor run capacitor, it is connected by itself to $230\\text{ V}$, $60\\text{ Hz}$ through a fuse, and a meter reads $0.90\\text{ A}$. What is its capacitance?",
   "options": [
-   "$23.5\\text{ s}$",
-   "$8.8\\text{ s}$",
-   "$4.0\\text{ s}$",
-   "$4.7\\text{ s}$"
+   "$65.2\\text{ µF}$",
+   "$10.4\\text{ µF}$",
+   "$12.5\\text{ µF}$",
+   "$14.7\\text{ µF}$"
   ],
   "answer": 1,
-  "explanation": "Given: $C = 100\\,\\mu$F, $R = 47$ k$\\Omega$, $325$ V to $50$ V\nFormula: $t = RC \\ln(V_0/V)$\nSubstitution: $RC = 4.7$ s; $4.7 \\ln 6.5 = 4.7(1.872)$\nAnswer: $8.8\\text{ s}$\n$4.7\\text{ s}$ is only one time constant, when the voltage is still about $120$ V. $23.5\\text{ s}$ applies the five-time-constant rule, which goes far below $50$ V. $4.0\\text{ s}$ treats the discharge as a straight line.",
+  "explanation": "Given: $V = 230$ V, $I = 0.90$ A, $f = 60$ Hz\nFormula: $C = \\dfrac{I}{2\\pi f V}$\nSubstitution: $0.90/(377 \\times 230)$\nAnswer: $10.4\\text{ µF}$\n$65.2\\text{ µF}$ leaves out $2\\pi$. $12.5\\text{ µF}$ uses $50$ Hz instead of $60$ Hz. $14.7\\text{ µF}$ multiplies by $\\sqrt{2}$, mixing peak with rms.",
   "difficulty": "hard",
   "topic": "Electrical components",
-  "reference": "Components: capacitor discharge",
+  "reference": "Components: capacitor testing by current",
   "category": "problem",
   "math": true
  },

@@ -15,11 +15,9 @@ def mtec_002():
     return ans
 
 def mtec_003():
-    V,I,L,rho,p=230,25,60,0.0172,0.02
-    A=2*rho*L*I/(p*V)
-    sizes=[3.5,5.5,8.0,14,22,30]
-    ans=min(s for s in sizes if s>=A)
-    return ans
+    V,p,fd,I,L,rho=230,0.04,4.4,20,60,0.0172
+    A=2*rho*L*I/(p*V-fd)
+    return min(s for s in [3.5,5.5,8.0,14] if s>=A)
 
 def mtec_004():
     P0,V0,V=3000,240,220
@@ -91,15 +89,14 @@ def mtec_017():
     return ans
 
 def mtec_018():
-    P0,V=9,400
-    R=V**2/(P0*1000)
-    ans=V**2/(2*R)/1000
-    return ans
+    P0,V=15000,400
+    R=3*V**2/P0
+    return (V**2/R+V**2/(2*R))/1000
 
 def mtec_019():
-    P0=6
-    ans=3*P0
-    return ans
+    Pe,Ve,VL=2500,230,400
+    R=Ve**2/Pe
+    return (VL/sqrt(3))/R
 
 def mtec_020():
     V,hp,eff,pf=230,3,0.80,0.82
@@ -205,10 +202,8 @@ def mtec_039():
     return ans
 
 def mtec_040():
-    K,n,t,V=600,15,50,230
-    P0=n/K/(t/3600)*1000
-    ans=P0/V
-    return ans
+    L,T1,T2,P0,eff,c=80,25,60,3,0.90,4.19
+    return L*c*(T2-T1)/(P0*eff)/60
 
 def mtec_033():
     VL,R1,R2=400,20,60
@@ -249,12 +244,6 @@ def mtec_039():
     ans=(a/b)**2*100
     return ans
 
-def mtec_040():
-    K,n,t,V=600,15,50,230
-    P0=n/K/(t/3600)*1000
-    ans=P0/V
-    return ans
-
 def mtec_033():
     VL,R1,R2=400,20,60
     v,i=solve([('V','a',0,VL),('R','a','b',R1),('R','b',0,R2)])
@@ -292,12 +281,6 @@ def mtec_038():
 def mtec_039():
     a,b=230,400
     ans=(a/b)**2*100
-    return ans
-
-def mtec_040():
-    K,n,t,V=600,15,50,230
-    P0=n/K/(t/3600)*1000
-    ans=P0/V
     return ans
 
 def mtec_041():
@@ -395,9 +378,8 @@ def mtec_059():
     return ans
 
 def mtec_069():
-    I=210
-    ans=I/3
-    return ans
+    I,p,s=96,150,5
+    return I*s/p
 
 def mtec_070():
     IL=52
@@ -405,9 +387,8 @@ def mtec_070():
     return ans
 
 def mtec_071():
-    V,Ra,I=220,0.4,50
-    ans=V/I-Ra
-    return ans
+    v,i=solve([('V','a',0,220),('R','a','b',4.0),('R','b','c',0.4),('V','c',0,160)])
+    return i[1]
 
 def mtec_078():
     n,h,p,m,l=3,12,90,4,3
@@ -435,9 +416,7 @@ def mtec_084():
     return ans
 
 def mtec_085():
-    V,Vz,Rs,RL=20,12,200,400
-    ans=((V-Vz)/Rs-Vz/RL)*1000
-    return ans
+    return 47*10**3*1e-6
 
 def mtec_086():
     V=24
@@ -450,10 +429,8 @@ def mtec_087():
     return ans
 
 def mtec_095():
-    C,V0,V,R=100e-6,325,50,47000
-    from math import log
-    ans=R*C*log(V0/V)
-    return ans
+    V,I,f=230,0.90,60
+    return I/(2*pi*f*V)*1e6
 
 def mtec_096():
     C,V=470e-6,36
