@@ -393,3 +393,23 @@ def mtec_059():
     V=400
     ans=V/sqrt(3)
     return ans
+
+def mtec_069():
+    I=210
+    ans=I/3
+    return ans
+
+def mtec_070():
+    IL=52
+    ans=IL/sqrt(3)
+    return ans
+
+def mtec_071():
+    V,Ra,I=220,0.4,50
+    ans=V/I-Ra
+    return ans
+
+def mtec_078():
+    n,h,p,m,l=3,12,90,4,3
+    ans=(n-1)*h+p+m*l
+    return ans

@@ -1865,5 +1865,631 @@
   "reference": "Electrical machines: dual-voltage motors",
   "category": "theory",
   "math": true
+ },
+ {
+  "id": "mtec-061",
+  "question": "In the starter circuit shown, the motor runs only while the Start button is held and stops as soon as it is released. What is the most likely fault?",
+  "options": [
+   "The Stop button contact is stuck open and cuts off the control supply",
+   "The overload contact OL has opened and is waiting to be reset by hand",
+   "The auxiliary contact M around Start does not close when the coil picks up",
+   "The coil M is open and draws no current from the control circuit"
+  ],
+  "answer": 2,
+  "explanation": "Releasing Start removes its path, so the motor keeps running only if the auxiliary contact seals in. A tripped overload, an open Stop button or an open coil would each prevent the motor from starting even while Start is held.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: holding (seal-in) circuit",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop"
+     },
+     {
+      "parallel": [
+       [
+        {
+         "kind": "pb-no",
+         "label": "Start"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "M"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "overload",
+      "label": "OL"
+     },
+     {
+      "kind": "coil",
+      "label": "M"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mtec-062",
+  "question": "The customer wants a second Start-Stop station beside the conveyor, for the circuit shown. How should the new buttons be wired?",
+  "options": [
+   "New Stop in series with the old Stop; new Start in series with the old Start",
+   "New Stop in parallel with the old Stop; new Start in parallel with the old Start",
+   "New Stop in series with the old Stop; new Start in parallel with the old Start",
+   "New Stop in parallel with the old Stop; new Start in series with the old Start"
+  ],
+  "answer": 2,
+  "explanation": "Either stop button must be able to break the circuit, so stops go in series. Either start button must be able to make it, so starts go in parallel. Parallel stops would need both pressed to stop, and series starts would need both pressed to start.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: multiple stations",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop"
+     },
+     {
+      "parallel": [
+       [
+        {
+         "kind": "pb-no",
+         "label": "Start"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "M"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "overload",
+      "label": "OL"
+     },
+     {
+      "kind": "coil",
+      "label": "M"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mtec-063",
+  "question": "An apprentice wired the starter as shown. What happens when Start is pressed?",
+  "options": [
+   "The motor starts but stops as soon as the button is released",
+   "The coil chatters rapidly for as long as the button is held",
+   "Nothing happens, because the open contact M can never close first",
+   "The motor starts and keeps running after the button is released"
+  ],
+  "answer": 2,
+  "explanation": "Contact M is in series with Start, so current cannot reach coil M until M closes, and M cannot close until the coil is energized. The seal-in contact belongs in parallel with Start. No other behaviour is possible because the coil is never energized.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: holding (seal-in) circuit",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop"
+     },
+     {
+      "kind": "pb-no",
+      "label": "Start"
+     },
+     {
+      "kind": "no",
+      "label": "M"
+     },
+     {
+      "kind": "overload",
+      "label": "OL"
+     },
+     {
+      "kind": "coil",
+      "label": "M"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mtec-064",
+  "question": "In the forward-reverse control shown, what is the purpose of the normally closed contact R in the F rung and contact F in the R rung?",
+  "options": [
+   "They delay the change of direction until the rotor has stopped turning",
+   "They stop both contactors from pulling in together and shorting two lines",
+   "They open the circuit when the motor draws more than its rated current",
+   "They hold each contactor in after its push button has been released"
+  ],
+  "answer": 1,
+  "explanation": "Each contact opens the other coil's path, so F and R cannot be closed at once, which would short two supply lines through the reversing connections. Holding is done by the parallel NO contacts, overload by the overload relay, and these contacts give no timed delay.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: forward-reverse interlock",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop"
+     },
+     {
+      "parallel": [
+       [
+        {
+         "kind": "pb-no",
+         "label": "Fwd"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "F"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "nc",
+      "label": "R"
+     },
+     {
+      "kind": "coil",
+      "label": "F"
+     }
+    ],
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop"
+     },
+     {
+      "parallel": [
+       [
+        {
+         "kind": "pb-no",
+         "label": "Rev"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "R"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "nc",
+      "label": "F"
+     },
+     {
+      "kind": "coil",
+      "label": "R"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mtec-065",
+  "question": "A machine operator needs to inch a hoist drum: the motor must run only while a Jog button is pressed. What must the Jog circuit do?",
+  "options": [
+   "Energize the coil and also close the holding contact to keep it running",
+   "Energize the coil without letting the holding contact keep it energized",
+   "Bypass the Stop button so that the drum can still be moved when stopped",
+   "Bypass the overload contact so that short pulses do not trip the relay"
+  ],
+  "answer": 1,
+  "explanation": "Jogging means running only while the button is held, so the seal-in path must be broken or not formed. Sealing in makes it an ordinary start. The overload and Stop contacts are protections and must never be bypassed.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: jogging",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-066",
+  "question": "A magnetic contactor buzzes loudly and chatters when energized. The control voltage measures correct at the coil. What is the most likely cause?",
+  "options": [
+   "Dirt on the magnet faces or a broken shading ring on the core",
+   "A holding contact that is wired in parallel with the Start button",
+   "An overload heater element rated too high for the motor load",
+   "A main breaker whose rating is larger than the motor requires"
+  ],
+  "answer": 0,
+  "explanation": "With correct voltage, noise comes from the magnet itself: dirt keeping the faces apart or a broken shading ring that lets the pull drop to zero each half cycle. Heater and breaker ratings affect tripping, not noise, and a parallel holding contact is the normal arrangement.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: contactor faults",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-067",
+  "question": "A pump's overload relay trips after a few minutes of running, although it worked for years. What should the electrician do first?",
+  "options": [
+   "Replace the branch breaker with one of the next higher ampere rating",
+   "Measure the running current and compare it with the nameplate and the setting",
+   "Raise the dial setting step by step until the relay stays in while pumping",
+   "Tie down the overload contact so that the pump can finish its cycle"
+  ],
+  "answer": 1,
+  "explanation": "A trip means the relay saw high current or heat, so measure it and find the cause, such as a tight bearing, low voltage or a lost phase. Raising the setting or defeating the contact removes the motor's protection, and the breaker is not what is tripping.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: overload relays",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-068",
+  "question": "A motor branch has a magnetic starter with a thermal overload relay only. Why is a fuse or breaker still needed ahead of it?",
+  "options": [
+   "The overload relay works only while the motor is starting from rest",
+   "The overload relay is not built to interrupt a short-circuit current",
+   "The overload relay protects only the control circuit and not the motor",
+   "The overload relay cannot detect a motor that is mechanically overloaded"
+  ],
+  "answer": 1,
+  "explanation": "An overload relay responds slowly to heating and its contact only drops the coil; the contactor is not rated to clear fault current. A fuse or breaker handles short circuits. Detecting mechanical overload and protecting the motor while running are exactly what the relay does.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: overload and short-circuit protection",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-069",
+  "question": "A delta-running motor would draw $210\\text{ A}$ from the line if started direct on line. It is started through a star-delta starter. What line current does it take at the moment of starting in star?",
+  "options": [
+   "$140\\text{ A}$",
+   "$121\\text{ A}$",
+   "$70\\text{ A}$",
+   "$105\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: direct-on-line starting current $210$ A in delta\nFormula: star line current is one third of the delta starting current\nSubstitution: $210/3$\nAnswer: $70\\text{ A}$\n$121\\text{ A}$ uses the voltage ratio only, but the line current falls with both voltage and connection. $105\\text{ A}$ assumes star halves the current. $140\\text{ A}$ subtracts one third instead of keeping one third.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: star-delta starting",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-070",
+  "question": "A star-delta starter has its overload relay in the leads to the motor windings, inside the delta, not in the supply lines. The motor's line full-load current is $52\\text{ A}$. At what current should the relay be set?",
+  "options": [
+   "$30.0\\text{ A}$",
+   "$52.0\\text{ A}$",
+   "$17.3\\text{ A}$",
+   "$45.0\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: line current $52$ A, relay in the delta phase leads\nFormula: $I_{ph} = I_L/\\sqrt{3}$\nSubstitution: $52/1.732$\nAnswer: $30.0\\text{ A}$\n$52.0\\text{ A}$ applies the line current to a relay that sees only the winding current. $17.3\\text{ A}$ uses the starting ratio of star to delta, not the winding current in delta. $45.0\\text{ A}$ multiplies by $0.866$, which is not the line-to-phase relation.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: star-delta overload setting",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-071",
+  "question": "A $220\\text{ V}$ DC shunt motor has an armature resistance of $0.4\\,\\Omega$. A starter must hold the starting armature current to $50\\text{ A}$. What resistance is needed in series with the armature?",
+  "options": [
+   "$4.8\\text{ Ω}$",
+   "$4.4\\text{ Ω}$",
+   "$4.0\\text{ Ω}$",
+   "$1.4\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V = 220$ V, $R_a = 0.4\\,\\Omega$, $I = 50$ A, no back emf at standstill\nFormula: $I = V/(R_a + R_s)$\nSubstitution: $R_s = 4.4 - 0.4$\nAnswer: $4.0\\text{ Ω}$\n$4.4\\text{ Ω}$ forgets that the armature already has some resistance. $4.8\\text{ Ω}$ adds the armature resistance instead of subtracting it. $1.4\\text{ Ω}$ mixes volts and amperes before multiplying by the armature resistance.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: DC starters",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "220 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "Rs = ?"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "0.4 Ω"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "label": "M"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-072",
+  "question": "On a DC shunt motor starter with a no-volt release, why is the holding coil connected in the field circuit on the three-point type?",
+  "options": [
+   "It lets the arm stay on when the supply voltage fails for a moment",
+   "It limits the armature current while the motor is running at speed",
+   "It raises the field current so that starting torque is doubled",
+   "It lets the arm return to off if the shunt field circuit opens"
+  ],
+  "answer": 3,
+  "explanation": "If the field opens, the coil in series with it loses current and releases the arm, protecting the motor from running away. On supply failure the arm also returns to off rather than staying on. The starting resistance, not the coil, limits current, and the coil does not boost the field.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: DC starters",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-073",
+  "question": "The device shown controls a $20\\text{ hp}$ compressor motor from a small pressure switch. Why is it used instead of letting the pressure switch carry the motor current?",
+  "options": [
+   "Its coil raises the supply voltage so that the motor starts easily",
+   "Its coil takes little current while its contacts carry the motor load",
+   "Its contacts clear short-circuit faults faster than a circuit breaker",
+   "Its contacts reverse the phases to give the motor a soft start"
+  ],
+  "answer": 1,
+  "explanation": "The pictured device is a magnetic contactor: a small control current in the coil closes heavy contacts, so a light-duty switch can control a large motor, also from a distance. It is not a short-circuit protector, does not boost voltage and does not reverse phases by itself.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: magnetic contactor",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t06.svg",
+   "alt": "A grey block with terminal screws at the top and bottom and a raised centre section"
+  }
+ },
+ {
+  "id": "mtec-074",
+  "question": "A fuse of the kind shown has blown twice in a motor feeder. What is the correct way to replace it?",
+  "options": [
+   "Fit a fuse of higher ampere rating so that motor starting cannot blow it",
+   "Wrap the blown element with copper wire and put it back in the clips",
+   "Find the fault, then fit a fuse of the same type, voltage and ampere rating",
+   "Fit any fuse that fits the clips, since clip size sets the rating"
+  ],
+  "answer": 2,
+  "explanation": "The picture shows a knife-blade cartridge fuse. A repeated blow points to a fault or overload that must be found; the replacement must match type, voltage and current rating. Upsizing or bridging leaves the conductors unprotected, and fuses of one physical size come in different ratings.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: fuses",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t05.svg",
+   "alt": "A cylinder with a flat blade sticking out of each end"
+  }
+ },
+ {
+  "id": "mtec-075",
+  "question": "In the device shown, which part trips it on a heavy short circuit, without waiting for anything to heat up?",
+  "options": [
+   "The bimetal strip, which bends as it warms and releases the latch",
+   "The coil, whose magnetic pull releases the latch at once",
+   "The operating handle, which is forced back by the current in the line",
+   "The arc chute, which senses the arc and pushes the contacts apart"
+  ],
+  "answer": 1,
+  "explanation": "The picture shows a cut-away molded-case breaker. High fault current makes the magnetic coil trip almost instantly. The bimetal gives the time-delayed overload trip. The arc chute only helps put out the arc, and the handle is for manual operation.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: circuit breakers",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t13.svg",
+   "alt": "A cut-away case showing a pair of contacts, a coil of thick wire and a two-metal strip"
+  }
+ },
+ {
+  "id": "mtec-076",
+  "question": "In the circuit shown, TR is an on-delay timer set at $10\\text{ s}$. What happens after Start is pressed and released?",
+  "options": [
+   "Motor M runs for ten seconds only and lamp H then lights",
+   "Lamp H lights at once and motor M runs about ten seconds later",
+   "Motor M runs at once and lamp H lights about ten seconds later",
+   "Motor M and lamp H both come on together after ten seconds"
+  ],
+  "answer": 2,
+  "explanation": "Start energizes coil M, which seals in, and timer TR is energized with it. The timed NO contact TR closes only after the delay, so the lamp comes on ten seconds after the motor. M is not opened by the timer, so it keeps running.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: timers",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-nc",
+      "label": "Stop"
+     },
+     {
+      "parallel": [
+       [
+        {
+         "kind": "pb-no",
+         "label": "Start"
+        }
+       ],
+       [
+        {
+         "kind": "no",
+         "label": "M"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "coil",
+      "label": "M"
+     }
+    ],
+    [
+     {
+      "kind": "no",
+      "label": "M"
+     },
+     {
+      "kind": "coil",
+      "label": "TR"
+     }
+    ],
+    [
+     {
+      "kind": "timer-no",
+      "label": "TR"
+     },
+     {
+      "kind": "lamp",
+      "label": "H"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mtec-077",
+  "question": "A press has the control rung shown. An operator wants to hold one button with a knee and use the other hand freely. Why does the rung prevent that only partly?",
+  "options": [
+   "Either button alone can run the press, so one hand is enough to start it",
+   "The buttons are normally closed, so pressing either one stops the press",
+   "Both buttons must be closed together, but one of them can still be tied down",
+   "The coil seals itself in, so the buttons can be released after starting"
+  ],
+  "answer": 2,
+  "explanation": "The two NO buttons are in series, so both must be closed at once. A plain series rung cannot tell whether one was tied or held down by a knee, which is why anti-tie-down logic is added on real presses. Either button alone cannot energize the coil, they are normally open, and there is no seal-in contact.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: two-hand control",
+  "category": "theory",
+  "figure": {
+   "type": "ladder",
+   "rungs": [
+    [
+     {
+      "kind": "pb-no",
+      "label": "PB1"
+     },
+     {
+      "kind": "pb-no",
+      "label": "PB2"
+     },
+     {
+      "kind": "coil",
+      "label": "M"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mtec-078",
+  "question": "A control transformer must feed three contactor coils that each take $12\\text{ VA}$ when held in and $90\\text{ VA}$ when pulling in, plus four pilot lamps of $3\\text{ VA}$ each. Only one contactor pulls in at a time, with the others already held. What VA must the transformer supply at that moment?",
+  "options": [
+   "$138\\text{ VA}$",
+   "$126\\text{ VA}$",
+   "$48\\text{ VA}$",
+   "$282\\text{ VA}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: two coils held at $12$ VA, one pulling in at $90$ VA, four lamps at $3$ VA\nFormula: $S = 2S_{hold} + S_{pull} + S_{lamps}$\nSubstitution: $24 + 90 + 12$\nAnswer: $126\\text{ VA}$\n$48\\text{ VA}$ ignores the pull-in demand altogether. $282\\text{ VA}$ assumes all three contactors pull in at the same instant. $138\\text{ VA}$ counts the pulling-in contactor a second time as held.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: control transformer load",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-079",
+  "question": "A float switch must run a sump pump automatically, with a selector for manual running. Which arrangement does this?",
+  "options": [
+   "A HAND-OFF-AUTO selector with the float switch in the AUTO path only",
+   "A float switch in series with the Stop button and the HAND position",
+   "A float switch wired across the overload contact of the pump starter",
+   "A HAND-OFF-AUTO selector that joins the float switch to the motor leads"
+  ],
+  "answer": 0,
+  "explanation": "In HAND the selector feeds the coil directly; in AUTO it feeds it through the float switch; OFF opens both. Bridging the overload contact defeats protection, putting the float in the HAND path removes manual operation, and control devices do not switch the motor leads here.",
+  "difficulty": "medium",
+  "topic": "Control equipment",
+  "reference": "Motor control: pilot devices",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-080",
+  "question": "A starter has low voltage protection through a three-wire Start-Stop circuit. Power fails while the motor runs, then returns. What happens?",
+  "options": [
+   "The motor stays stopped until someone presses Start again",
+   "The motor runs on while the holding contact stays closed",
+   "The motor restarts only after the overload relay is reset",
+   "The motor restarts by itself as soon as the voltage returns"
+  ],
+  "answer": 0,
+  "explanation": "Loss of voltage drops the coil, which opens the seal-in contact. When power returns there is no path until Start is pressed, so machinery cannot restart unexpectedly. Automatic restart is typical of two-wire control; the overload was not tripped, and contacts cannot stay closed without the coil.",
+  "difficulty": "hard",
+  "topic": "Control equipment",
+  "reference": "Motor control: low-voltage protection",
+  "category": "theory"
  }
 ]
