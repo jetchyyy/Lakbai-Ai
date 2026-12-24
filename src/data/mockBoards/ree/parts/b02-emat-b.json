@@ -120,15 +120,15 @@
   },
   {
     "id": "emat-b02-058",
-    "question": "Which equation describes the orthogonal trajectories of the family $y^2 = cx$, where $c$ is a parameter?",
+    "question": "$y_1$ and $y_2$ are two different solutions of $y'' + p(x)\\,y' + q(x)\\,y = g(x)$, where $g$ is not zero. Which combination is certain to be another solution of the same equation?",
     "options": [
-      "$x^2 + 2y^2 = k$",
-      "$2x^2 + y^2 = k$",
-      "$x^2 - y^2 = k$",
-      "$y = kx^2$"
+      "$y_1 + y_2$",
+      "$2y_1 - y_2$",
+      "$y_1 - y_2$",
+      "$y_1 + 2y_2$"
     ],
     "answer": 1,
-    "explanation": "The family has $y' = y/(2x)$, so the trajectories satisfy $y' = -2x/y$, giving $y^2 + 2x^2 = k$. Those ellipses have slope $-x/(2y)$, not $-2x/y$. Those hyperbolas have slope $x/y$. Those parabolas have positive slope $2y/x$ in the first quadrant.",
+    "explanation": "Let $L$ be the linear left side, so $L[y_1] = L[y_2] = g$. Then $L[a y_1 + b y_2] = (a + b)g$, which equals $g$ only when $a + b = 1$, as in $2y_1 - y_2$. The sum $y_1 + y_2$ gives $2g$. The difference $y_1 - y_2$ gives zero, so it solves the homogeneous equation. The combination $y_1 + 2y_2$ gives $3g$.",
     "difficulty": "hard",
     "topic": "Differential equations",
     "reference": "Orthogonal trajectories",
@@ -137,15 +137,15 @@
   },
   {
     "id": "emat-b02-059",
-    "question": "On average $2\\%$ of a type of fuse fails a proof test. A batch of $150$ is tested. Using the Poisson approximation, what is the probability that exactly $2$ fail?",
+    "question": "Ten oil samples are pooled and tested once for a contaminant. If the pool tests positive, each of the ten is then tested separately. Each sample is contaminated with probability $0.02$, independently, and the test is exact. What is the expected number of tests?",
     "options": [
-      "$0.224$",
-      "$0.448$",
-      "$0.271$",
-      "$0.149$"
+      "$2.83$",
+      "$1.20$",
+      "$1.83$",
+      "$9.17$"
     ],
     "answer": 0,
-    "explanation": "Given: $\\lambda = np = 3$\nFormula: $P(2) = e^{-\\lambda}\\lambda^2/2!$\nSubstitution: $e^{-3}(9)/2$\nAnswer: $0.224$\n$0.448$ omits the $2!$ in the denominator. $0.271$ uses $2$ as the mean. $0.149$ gives the probability of exactly one failure.",
+    "explanation": "Given: pool of $10$, $p = 0.02$\nFormula: $E = 1 + 10\\,[1 - (1 - p)^{10}]$\nSubstitution: $1 + 10(1 - 0.98^{10}) = 1 + 10(0.1829)$\nAnswer: $2.83$\n$1.20$ retests with probability $0.02$ instead of the chance that the pool is positive. $1.83$ leaves out the pooled test itself. $9.17$ retests when the pool is negative.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
@@ -171,15 +171,15 @@
   },
   {
     "id": "emat-b02-061",
-    "question": "A metal plate is bounded by $y = \\sin x$ and the $x$-axis for $0 \\le x \\le \\pi$. What is the $y$-coordinate of its centroid?",
+    "question": "What is the total length of the cardioid $r = 4(1 + \\cos\\theta)$, in units?",
     "options": [
-      "$0.500$",
-      "$0.637$",
-      "$0.393$",
-      "$0.785$"
+      "$16.0\\text{ units}$",
+      "$25.1\\text{ units}$",
+      "$32.0\\text{ units}$",
+      "$75.4\\text{ units}$"
     ],
     "answer": 2,
-    "explanation": "Given: area $\\int_0^\\pi \\sin x\\,dx = 2$\nFormula: $\\bar{y} = \\dfrac{1}{A}\\int_0^\\pi \\tfrac12\\sin^2 x\\,dx$\nSubstitution: $\\bar{y} = (\\pi/4)/2$\nAnswer: $0.393$\n$0.785$ leaves out the factor $1/2$ in $\\int\\tfrac12 y^2\\,dx$. $0.637$ gives the average height of the curve. $0.500$ takes half the maximum height.",
+    "explanation": "Given: $r' = -4\\sin\\theta$\nFormula: $s = \\int_0^{2\\pi}\\sqrt{r^2 + r'^2}\\,d\\theta = \\int_0^{2\\pi} 8\\left|\\cos\\tfrac{\\theta}{2}\\right| d\\theta$\nSubstitution: $2\\int_0^{\\pi} 8\\cos\\tfrac{\\theta}{2}\\,d\\theta = 2(16)$\nAnswer: $32.0\\text{ units}$\n$16.0\\text{ units}$ gives only the upper half of the curve. $25.1\\text{ units}$ is the circumference of a circle of radius $4$. $75.4\\text{ units}$ is the value of the enclosed area.",
     "difficulty": "medium",
     "topic": "Integral calculus",
     "reference": "Integral calculus",
@@ -205,15 +205,15 @@
   },
   {
     "id": "emat-b02-063",
-    "question": "What is the value of $\\displaystyle\\int_4^5 \\dfrac{5x - 3}{x^2 - 2x - 3}\\,dx$?",
+    "question": "What is the value of $\\displaystyle\\int_0^{\\pi/3} \\sec^3 x\\,dx$?",
     "options": [
-      "$3.47$",
-      "$1.93$",
-      "$2.44$",
-      "$2.08$"
+      "$1.32$",
+      "$1.73$",
+      "$2.39$",
+      "$4.78$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\dfrac{5x-3}{(x-3)(x+1)} = \\dfrac{3}{x-3} + \\dfrac{2}{x+1}$\nFormula: $3\\ln|x-3| + 2\\ln|x+1|$\nSubstitution: $3\\ln 2 + 2\\ln(6/5)$\nAnswer: $2.44$\n$1.93$ interchanges the two partial fraction numerators. $2.08$ keeps only the term with the factor $x - 3$. $3.47$ adds the numerators and uses the logarithm of the first factor only.",
+    "explanation": "Given: limits $0$ to $\\pi/3$\nFormula: $\\int\\sec^3 x\\,dx = \\tfrac12\\left[\\sec x\\tan x + \\ln|\\sec x + \\tan x|\\right]$\nSubstitution: $\\tfrac12\\left[2\\sqrt{3} + \\ln(2 + \\sqrt{3})\\right]$\nAnswer: $2.39$\n$1.32$ is the integral of $\\sec x$ alone. $1.73$ keeps only the term $\\tfrac12\\sec x\\tan x$. $4.78$ omits the factor $\\tfrac12$.",
     "difficulty": "medium",
     "topic": "Integral calculus",
     "reference": "Integral calculus",
@@ -222,15 +222,15 @@
   },
   {
     "id": "emat-b02-064",
-    "question": "Which expression is the central-difference approximation of $f''(x)$ with step size $h$ and second-order accuracy?",
+    "question": "A smooth function such as $1/(1 + 25x^2)$ on $[-1, 1]$ is interpolated by a single polynomial through more and more equally spaced points. What can happen to the interpolating polynomials?",
     "options": [
-      "$[f(x+h) + 2f(x) + f(x-h)]/h^2$",
-      "$[f(x+h) - f(x-h)]/(2h)$",
-      "$[f(x+h) - 2f(x) + f(x-h)]/h^2$",
-      "$[f(x+2h) - 2f(x+h) + f(x)]/h^2$"
+      "They always converge evenly to the curve",
+      "They swing more widely near the middle",
+      "They swing more widely near the ends",
+      "They reduce to the same low-degree curve"
     ],
     "answer": 2,
-    "explanation": "Adding the Taylor series for $f(x+h)$ and $f(x-h)$ cancels the odd terms and isolates $f''(x)$. That expression approximates the first derivative. That forward form is only first-order accurate for the second derivative at $x$. With all positive weights the result does not vanish for a constant function.",
+    "explanation": "With equally spaced nodes and a rising degree, the error for this function grows near the ends of the interval (Runge's phenomenon). Adding points therefore does not guarantee convergence. The middle of the interval is where the fit stays best. The degree rises with the number of points, so the curve keeps changing.",
     "difficulty": "medium",
     "topic": "Numerical methods",
     "reference": "Finite difference formulas",
@@ -272,15 +272,15 @@
   },
   {
     "id": "emat-b02-067",
-    "question": "What is the shortest distance from the point $(3, 0)$ to the curve $y^2 = 2x$?",
+    "question": "A chord of the parabola $y = x^2$ is normal to the curve at one of its ends. What is the shortest length such a chord can have?",
     "options": [
-      "$2.00\\text{ units}$",
-      "$2.45\\text{ units}$",
-      "$3.00\\text{ units}$",
-      "$2.24\\text{ units}$"
+      "$2.00$",
+      "$2.12$",
+      "$2.83$",
+      "$2.60$"
     ],
     "answer": 3,
-    "explanation": "Given: distance squared $D = (x - 3)^2 + 2x$\nFormula: $dD/dx = 2x - 4 = 0$\nSubstitution: $x = 2$, $D = 1 + 4 = 5$\nAnswer: $2.24\\text{ units}$\n$3.00\\text{ units}$ measures to the vertex of the parabola. $2.45\\text{ units}$ takes the point directly above $(3, 0)$ on the curve. $2.00\\text{ units}$ gives the $x$-coordinate of the closest point as the distance.",
+    "explanation": "Given: normal at $(t, t^2)$ meets the curve again at $x = -t - \\tfrac{1}{2t}$\nFormula: with $u = 4t^2$, $L^2 = \\dfrac{(u + 1)^3}{u^2}$\nSubstitution: $dL^2/du = 0$ gives $u = 2$, so $L^2 = 27/4$\nAnswer: $2.60$\n$2.00$ minimizes only the horizontal span of the chord. $2.12$ gives the horizontal span of the shortest chord, not its length. $2.83$ takes the normal where the slope of the curve has magnitude $1$.",
     "difficulty": "hard",
     "topic": "Differential calculus",
     "reference": "Differential calculus",
@@ -306,15 +306,15 @@
   },
   {
     "id": "emat-b02-069",
-    "question": "A floating-point value $x$ has a relative error of $2 \\times 10^{-4}$. To first order, what is the relative error of $x^5$?",
+    "question": "Gaussian elimination on a large dense system takes time roughly proportional to the cube of the number of unknowns. A solver needs $0.5\\text{ s}$ for $200$ unknowns. About how long will it need for $600$ unknowns?",
     "options": [
-      "$0.00100$",
-      "$0.0000400$",
-      "$0.000200$",
-      "$0.000800$"
+      "$13.5\\text{ s}$",
+      "$1.50\\text{ s}$",
+      "$4.50\\text{ s}$",
+      "$40.5\\text{ s}$"
     ],
     "answer": 0,
-    "explanation": "Given: $\\delta x/x = 2 \\times 10^{-4}$\nFormula: $\\delta(x^n)/x^n \\approx n\\,\\delta x/x$\nSubstitution: $5(2 \\times 10^{-4})$\nAnswer: $0.00100$\n$0.000200$ assumes raising to a power leaves relative error unchanged. $0.0000400$ divides the error by the power. $0.000800$ multiplies by one less than the power.",
+    "explanation": "Given: $t \\propto n^3$\nFormula: $t_2 = t_1 (n_2/n_1)^3$\nSubstitution: $0.5(3)^3$\nAnswer: $13.5\\text{ s}$\n$1.50\\text{ s}$ scales the time linearly. $4.50\\text{ s}$ scales it with the square of the size. $40.5\\text{ s}$ uses the fourth power.",
     "difficulty": "medium",
     "topic": "Numerical methods",
     "reference": "Numerical methods",
@@ -340,15 +340,15 @@
   },
   {
     "id": "emat-b02-071",
-    "question": "A tide-driven intake has a water level $h(t) = 4 + 2.5\\sin\\left(\\dfrac{\\pi t}{6}\\right)\\text{ m}$, with $t$ in hours. For how many hours in each $12\\text{-hour}$ cycle is the level above $5.25\\text{ m}$?",
+    "question": "The acute angles $A$ and $B$ are such that $\\tan A$ and $\\tan B$ are the two roots of $x^2 - 5x + 6 = 0$. What is $A + B$?",
     "options": [
-      "$1.00\\text{ h}$",
-      "$4.00\\text{ h}$",
-      "$2.00\\text{ h}$",
-      "$6.00\\text{ h}$"
+      "$45.0^\\circ$",
+      "$135^\\circ$",
+      "$35.5^\\circ$",
+      "$78.7^\\circ$"
     ],
     "answer": 1,
-    "explanation": "Given: threshold $\\sin(\\pi t/6) > 0.5$\nFormula: $\\pi/6 < \\pi t/6 < 5\\pi/6$\nSubstitution: $1 < t < 5$\nAnswer: $4.00\\text{ h}$\n$2.00\\text{ h}$ counts from the start of the high period only to the crest. $6.00\\text{ h}$ counts the whole half cycle above the mean level. $1.00\\text{ h}$ gives the time at which the level first reaches $5.25\\text{ m}$.",
+    "explanation": "Given: $\\tan A + \\tan B = 5$, $\\tan A\\tan B = 6$\nFormula: $\\tan(A + B) = \\dfrac{\\tan A + \\tan B}{1 - \\tan A\\tan B}$\nSubstitution: $5/(1 - 6) = -1$, with $0 < A + B < 180^\\circ$\nAnswer: $135^\\circ$\n$45.0^\\circ$ loses the negative sign of the tangent. $35.5^\\circ$ uses $1 + \\tan A\\tan B$ in the denominator. $78.7^\\circ$ takes the arctangent of the sum of the tangents.",
     "difficulty": "medium",
     "topic": "Trigonometry",
     "reference": "Trigonometry",
@@ -408,15 +408,15 @@
   },
   {
     "id": "emat-b02-075",
-    "question": "For four points, $\\Sigma x = 10$, $\\Sigma y = 24$, $\\Sigma xy = 70$ and $\\Sigma x^2 = 30$. What is the least-squares intercept $a$ of $y = a + bx$?",
+    "question": "Two random readings $X$ and $Y$ are such that $X + Y$ has variance $40$ and $X - Y$ has variance $16$. What is the covariance of $X$ and $Y$?",
     "options": [
-      "$6.00$",
-      "$2.00$",
-      "$0.167$",
-      "$1.00$"
+      "$12.0$",
+      "$24.0$",
+      "$28.0$",
+      "$6.00$"
     ],
     "answer": 3,
-    "explanation": "Given: $n = 4$\nFormula: $b = \\dfrac{n\\Sigma xy - \\Sigma x\\Sigma y}{n\\Sigma x^2 - (\\Sigma x)^2}$, $a = \\bar{y} - b\\bar{x}$\nSubstitution: $b = 40/20 = 2$, $a = 6 - 2(2.5)$\nAnswer: $1.00$\n$2.00$ gives the slope $b$. $6.00$ takes the mean of $y$, ignoring the slope. $0.167$ uses the slope through the origin, $\\Sigma xy/\\Sigma x^2$.",
+    "explanation": "Given: $\\text{Var}(X+Y) = 40$, $\\text{Var}(X-Y) = 16$\nFormula: $\\text{Var}(X \\pm Y) = \\text{Var}X + \\text{Var}Y \\pm 2\\,\\text{Cov}$\nSubstitution: $40 - 16 = 4\\,\\text{Cov}$\nAnswer: $6.00$\n$12.0$ divides the difference by $2$. $24.0$ stops at the difference of the variances. $28.0$ averages the two variances.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
@@ -442,15 +442,15 @@
   },
   {
     "id": "emat-b02-077",
-    "question": "In a $2^2$ experiment with one run each, the yields are $(1) = 60$, $a = 72$, $b = 54$ and $ab = 80$. What is the main effect of factor A?",
+    "question": "A lot is judged by double sampling. A first sample of $10$ is tested: the lot is accepted with no defectives and rejected with two or more. With exactly one, a second sample of $10$ is tested and the lot is accepted only if it has none. If $5\\%$ of a very large lot is defective, what is the probability of acceptance?",
     "options": [
-      "$12.0$",
-      "$19.0$",
-      "$9.50$",
-      "$38.0$"
+      "$0.599$",
+      "$0.787$",
+      "$0.736$",
+      "$0.914$"
     ],
     "answer": 1,
-    "explanation": "Given: the four treatment totals\nFormula: effect A $= [(a + ab) - ((1) + b)]/2$\nSubstitution: $(152 - 114)/2$\nAnswer: $19.0$\n$12.0$ uses only the runs with B at its low level. $38.0$ does not divide the contrast by $2$. $9.50$ divides the contrast by $4$, the number of runs.",
+    "explanation": "Given: $n_1 = n_2 = 10$, $p = 0.05$\nFormula: $P_a = P_1(0) + P_1(1)\\,P_2(0)$\nSubstitution: $0.5987 + 0.3151(0.5987)$\nAnswer: $0.787$\n$0.599$ counts acceptance on the first sample only. $0.736$ treats the plan as one sample of $20$ that accepts one defective. $0.914$ accepts every lot with one defective in the first sample without the second test.",
     "difficulty": "hard",
     "topic": "Engineering data analysis",
     "reference": "Engineering data analysis",
@@ -536,7 +536,7 @@
     ],
     "answer": 2,
     "explanation": "Given: nodes $1$, $2$, $4$\nFormula: $L(x) = \\dfrac{(x - 1)(x - 4)}{(2 - 1)(2 - 4)}$\nSubstitution: $(1.5)(-1.5)/(-2)$\nAnswer: $1.125$\n$-0.2500$ is the basis polynomial of the node $x = 1$. $0.1250$ is the basis polynomial of the node $x = 4$. $-2.250$ gives the numerator without dividing by the denominator.",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "topic": "Numerical methods",
     "reference": "Numerical methods",
     "category": "problem",
@@ -561,15 +561,15 @@
   },
   {
     "id": "emat-b02-084",
-    "question": "What is the area in the first quadrant bounded by $y = e^{x}$, the line $y = 4$ and the $y$-axis?",
+    "question": "A function with a continuous second derivative has $f(0) = 1$, $f(2) = 3$ and $f'(2) = 5$. What is $\\displaystyle\\int_0^2 x\\,f''(x)\\,dx$?",
     "options": [
-      "$3.00\\text{ units}^2$",
-      "$2.55\\text{ units}^2$",
-      "$8.55\\text{ units}^2$",
-      "$5.55\\text{ units}^2$"
+      "$7.00$",
+      "$8.00$",
+      "$10.0$",
+      "$12.0$"
     ],
     "answer": 1,
-    "explanation": "Given: intersection at $x = \\ln 4$\nFormula: $A = \\int_0^{\\ln 4}(4 - e^x)\\,dx$\nSubstitution: $4\\ln 4 - 3$\nAnswer: $2.55\\text{ units}^2$\n$3.00\\text{ units}^2$ gives the area under $y = e^x$, not above it. $5.55\\text{ units}^2$ gives the whole rectangle. $8.55\\text{ units}^2$ adds the area under the curve to the rectangle.",
+    "explanation": "Given: $u = x$, $dv = f''(x)\\,dx$\nFormula: $\\int_0^2 x f''\\,dx = \\left[x f'\\right]_0^2 - \\int_0^2 f'\\,dx$\nSubstitution: $2(5) - (3 - 1)$\nAnswer: $8.00$\n$7.00$ drops the value $f(0)$ from the second term. $10.0$ keeps only the first term of integration by parts. $12.0$ adds the second term instead of subtracting it.",
     "difficulty": "medium",
     "topic": "Integral calculus",
     "reference": "Integral calculus",
@@ -595,15 +595,15 @@
   },
   {
     "id": "emat-b02-086",
-    "question": "A beam-like quantity satisfies $y'' = 6x + 2$ with the boundary values $y(0) = 1$ and $y(2) = 17$. What is $y(1)$?",
+    "question": "The equation $y = x y' + (y')^2$ has a family of straight-line solutions and one singular solution that is not a member of the family. What is the value of the singular solution at $x = 4$?",
     "options": [
-      "$5.00$",
-      "$6.00$",
-      "$9.00$",
-      "$3.00$"
+      "$-4.00$",
+      "$4.00$",
+      "$-2.00$",
+      "$-16.0$"
     ],
     "answer": 0,
-    "explanation": "Given: $y = x^3 + x^2 + C_1x + C_2$\nFormula: $C_2 = 1$ and $8 + 4 + 2C_1 + 1 = 17$\nSubstitution: $C_1 = 2$, $y(1) = 1 + 1 + 2 + 1$\nAnswer: $5.00$\n$3.00$ drops the term $C_1 x$, as if $y'(0) = 0$. $9.00$ interpolates linearly between the end values. $6.00$ leaves the $x^2$ term out when solving for $C_1$.",
+    "explanation": "Given: $p = y'$, $y = xp + p^2$\nFormula: differentiating: $p'(x + 2p) = 0$; the singular branch is $p = -x/2$\nSubstitution: $y = -x^2/4 = -16/4$\nAnswer: $-4.00$\n$4.00$ loses the negative sign. $-2.00$ gives the slope $p$ at $x = 4$ instead of $y$. $-16.0$ omits the divisor $4$.",
     "difficulty": "medium",
     "topic": "Differential equations",
     "reference": "Differential equations",
@@ -646,15 +646,15 @@
   },
   {
     "id": "emat-b02-089",
-    "question": "A function $f$ has $f'(x) > 0$ on $(0, 3)$, $f'(3) = 0$ and $f'(x) > 0$ on $(3, 6)$. What is true at $x = 3$?",
+    "question": "A function $f$ is differentiable for all real $x$ and is even, $f(-x) = f(x)$. What must be true of its derivative?",
     "options": [
-      "It is a point where $f$ is discontinuous",
-      "It is a local maximum of the function",
-      "It is a local minimum of the function",
-      "It is a stationary point but not an extremum"
+      "It is even, so $f'(0) = f(0)$",
+      "It is zero for every real $x$",
+      "It is positive for every $x > 0$",
+      "It is odd, so $f'(0) = 0$"
     ],
     "answer": 3,
-    "explanation": "The slope is zero but does not change sign, so the function keeps rising through the point. A maximum needs the slope to change from positive to negative. A minimum needs the slope to change from negative to positive. A function with a derivative at a point is continuous there.",
+    "explanation": "Differentiating $f(-x) = f(x)$ gives $-f'(-x) = f'(x)$, so $f'$ is odd and must vanish at $0$. For $f = x^2$ the derivative $2x$ is not even. It is zero everywhere only for a constant. The function $\\cos x$ is even yet its derivative is negative just to the right of $0$.",
     "difficulty": "medium",
     "topic": "Differential calculus",
     "reference": "First derivative test",
@@ -697,15 +697,15 @@
   },
   {
     "id": "emat-b02-092",
-    "question": "A cylindrical transformer tank with a lid must hold $2.0\\text{ m}^3$. Steel for the two ends costs twice as much per unit area as steel for the side. What radius minimizes the material cost?",
+    "question": "Two small lamps are $9\\text{ m}$ apart, one eight times as strong as the other. The illumination from each falls off as the inverse square of the distance. How far from the stronger lamp is the point on the line between them with the least total illumination?",
     "options": [
-      "$0.683\\text{ m}$",
-      "$0.399\\text{ m}$",
-      "$0.542\\text{ m}$",
-      "$0.860\\text{ m}$"
+      "$4.50\\text{ m}$",
+      "$6.65\\text{ m}$",
+      "$6.00\\text{ m}$",
+      "$8.00\\text{ m}$"
     ],
     "answer": 2,
-    "explanation": "Given: cost $\\propto 2(2\\pi r^2) + 2\\pi r h$ with $h = 2/(\\pi r^2)$\nFormula: $C = 4\\pi r^2 + 4/r$, $C' = 8\\pi r - 4/r^2 = 0$\nSubstitution: $r^3 = 1/(2\\pi)$\nAnswer: $0.542\\text{ m}$\n$0.683\\text{ m}$ ignores the higher price of the ends. $0.860\\text{ m}$ prices the side at twice the ends. $0.399\\text{ m}$ takes a square root in place of the cube root.",
+    "explanation": "Given: $I(x) = \\dfrac{8}{x^2} + \\dfrac{1}{(9 - x)^2}$\nFormula: $I'(x) = 0$ gives $\\dfrac{8}{x^3} = \\dfrac{1}{(9 - x)^3}$\nSubstitution: $x = 2(9 - x)$\nAnswer: $6.00\\text{ m}$\n$4.50\\text{ m}$ takes the midpoint. $6.65\\text{ m}$ makes the two illuminations equal, using the square root of $8$. $8.00\\text{ m}$ divides the distance in the ratio of the strengths.",
     "difficulty": "hard",
     "topic": "Differential calculus",
     "reference": "Differential calculus",
@@ -714,15 +714,15 @@
   },
   {
     "id": "emat-b02-093",
-    "question": "What is the value of $\\displaystyle\\int_0^{\\pi/2} \\dfrac{\\cos x}{1 + \\sin^2 x}\\,dx$?",
+    "question": "What is the value of $\\displaystyle\\int_0^1 \\dfrac{dx}{x^2 + x + 1}$?",
     "options": [
-      "$0.693$",
-      "$1.00$",
-      "$0.347$",
-      "$0.785$"
+      "$0.524$",
+      "$1.10$",
+      "$1.21$",
+      "$0.605$"
     ],
     "answer": 3,
-    "explanation": "Given: let $u = \\sin x$, limits $0$ to $1$\nFormula: $\\int du/(1 + u^2) = \\arctan u$\nSubstitution: $\\arctan 1$\nAnswer: $0.785$\n$0.693$ treats the integrand as $du/(1 + u)$. $0.347$ treats the numerator as half the derivative of the denominator. $1.00$ does not change the upper limit to $u = 1$.",
+    "explanation": "Given: $x^2 + x + 1 = (x + \\tfrac12)^2 + \\tfrac34$\nFormula: $\\dfrac{2}{\\sqrt3}\\arctan\\dfrac{2x + 1}{\\sqrt3}$\nSubstitution: $\\dfrac{2}{\\sqrt3}\\left(\\dfrac{\\pi}{3} - \\dfrac{\\pi}{6}\\right)$\nAnswer: $0.605$\n$0.524$ leaves out the factor $2/\\sqrt3$. $1.10$ treats the integral as $\\ln$ of the denominator. $1.21$ doubles the factor to $4/\\sqrt3$.",
     "difficulty": "medium",
     "topic": "Integral calculus",
     "reference": "Integral calculus",
@@ -833,15 +833,15 @@
   },
   {
     "id": "emat-b02-100",
-    "question": "A current obeys $\\dfrac{d^2i}{dt^2} + 4\\dfrac{di}{dt} + 3i = 6$ with $i(0) = 0$ and $i'(0) = 0$. At $t = 1\\text{ s}$, what is $i$?",
+    "question": "Tank A holds $100\\text{ L}$ of brine with $10\\text{ kg}$ of salt, and tank B holds $100\\text{ L}$ of pure water. Water enters A at $5\\text{ L/min}$, A drains into B at the same rate, and B drains away at that rate. Both stay well stirred. What is the greatest mass of salt that B ever holds?",
     "options": [
-      "$1.26\\text{ A}$",
-      "$2.84\\text{ A}$",
-      "$0.946\\text{ A}$",
-      "$1.58\\text{ A}$"
+      "$5.00\\text{ kg}$",
+      "$6.32\\text{ kg}$",
+      "$3.68\\text{ kg}$",
+      "$7.36\\text{ kg}$"
     ],
     "answer": 2,
-    "explanation": "Given: roots $-1$ and $-3$, particular solution $2$\nFormula: $i = 2 - 3e^{-t} + e^{-3t}$\nSubstitution: $t = 1$\nAnswer: $0.946\\text{ A}$\n$2.84\\text{ A}$ does not divide the constant forcing by $3$ in the particular solution. $1.26\\text{ A}$ keeps only one exponential. $1.58\\text{ A}$ sets both constants to $-1$ by splitting $-2$ equally.",
+    "explanation": "Given: $x_A = 10e^{-t/20}$\nFormula: $x_B' + x_B/20 = x_A/20$, so $x_B = \\tfrac{t}{2}e^{-t/20}$\nSubstitution: the peak is at $t = 20\\text{ min}$: $10/e$\nAnswer: $3.68\\text{ kg}$\n$5.00\\text{ kg}$ assumes the salt ends up split equally. $6.32\\text{ kg}$ is the salt that has left A by the time of the peak. $7.36\\text{ kg}$ is the total salt in both tanks at that time.",
     "difficulty": "hard",
     "topic": "Differential equations",
     "reference": "Differential equations",
