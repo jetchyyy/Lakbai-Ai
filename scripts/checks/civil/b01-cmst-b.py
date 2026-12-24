@@ -76,7 +76,7 @@ def cmst_b01_060():  # stair concrete (m3)
 
 
 def cmst_b01_065():  # Engineering News safe load (kN)
-    return 30 * 1500 / (6 * (50 / 10 + 2.54))
+    return 30 * 1500 / (6 * (50 / 10 + 25.4))
 
 
 def cmst_b01_067():  # stair run (m)
