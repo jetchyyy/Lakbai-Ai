@@ -80,44 +80,7 @@
   "topic": "Maintenance and repair of machinery",
   "reference": "Maintenance: voltage unbalance",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "oneline",
-   "buses": [
-    {
-     "id": "1",
-     "x": 0,
-     "y": 0,
-     "label": "400 V"
-    },
-    {
-     "id": "2",
-     "x": 4,
-     "y": 0,
-     "label": "Motor"
-    }
-   ],
-   "branches": [
-    {
-     "from": "1",
-     "to": "2",
-     "kind": "line"
-    }
-   ],
-   "devices": [
-    {
-     "bus": "1",
-     "kind": "grid",
-     "side": "left"
-    },
-    {
-     "bus": "2",
-     "kind": "motor",
-     "side": "right",
-     "label": "396/404/388 V"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-106",
@@ -218,140 +181,51 @@
  },
  {
   "id": "mtec-112",
-  "question": "A $10\\text{ hp}$ motor draws $13\\text{ A}$, $14\\text{ A}$ and $18\\text{ A}$ on its three lines at steady load. By how much does the highest current exceed the average of the three?",
+  "question": "A shop rule says a winding's insulation resistance halves for every $10^\\circ\\text{C}$ rise. A hot motor at $60^\\circ\\text{C}$ reads $80\\,\\text{M}\\Omega$. What should it read at $40^\\circ\\text{C}$, the temperature of last year's record?",
   "options": [
-   "$20.0\\%$",
-   "$16.7\\%$",
-   "$33.3\\%$",
-   "$38.5\\%$"
+   "$320\\text{ MΩ}$",
+   "$20\\text{ MΩ}$",
+   "$160\\text{ MΩ}$",
+   "$240\\text{ MΩ}$"
   ],
   "answer": 0,
-  "explanation": "Given: currents $13$, $14$, $18$ A\nFormula: excess $= \\dfrac{I_{max} - I_{avg}}{I_{avg}}$\nSubstitution: $I_{avg} = 15$ A; $3/15$\nAnswer: $20.0\\%$\n$38.5\\%$ compares the highest with the lowest current. $16.7\\%$ divides by the highest current instead of the average. $33.3\\%$ uses the spread between highest and lowest. An excess this large calls for a check of supply voltages, connections and windings.",
+  "explanation": "Given: $80\\,\\text{M}\\Omega$ at $60^\\circ$C, halves per $10^\\circ$C rise\nFormula: $R_{40} = R_{60} \\times 2^{(60-40)/10}$\nSubstitution: $80 \\times 4$\nAnswer: $320\\text{ MΩ}$\n$20\\text{ MΩ}$ corrects in the wrong direction, although a cooler winding reads higher. $160\\text{ MΩ}$ applies only one doubling for a $20^\\circ$C change. $240\\text{ MΩ}$ counts two doublings as three times the reading.",
   "difficulty": "hard",
   "topic": "Maintenance and repair of machinery",
-  "reference": "Maintenance: current unbalance",
+  "reference": "Maintenance: temperature correction of insulation readings",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "oneline",
-   "buses": [
-    {
-     "id": "1",
-     "x": 0,
-     "y": 0,
-     "label": "Panel"
-    },
-    {
-     "id": "2",
-     "x": 4,
-     "y": 0,
-     "label": "Motor"
-    }
-   ],
-   "branches": [
-    {
-     "from": "1",
-     "to": "2",
-     "kind": "line"
-    }
-   ],
-   "devices": [
-    {
-     "bus": "1",
-     "kind": "grid",
-     "side": "left"
-    },
-    {
-     "bus": "2",
-     "kind": "motor",
-     "side": "right",
-     "label": "10 hp"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-113",
-  "question": "Before opening the terminal box of a motor on a machine to change its bearings, what is the right first action?",
+  "question": "An overhauled motor turns freely before the end shields are fitted, but the rotor binds after the bolts are tightened. What should the electrician do?",
   "options": [
-   "Press the Stop button, then tell the operator not to press Start again",
-   "Switch off, lock and tag the disconnect, then prove the motor is dead",
-   "Pull the control fuse only, then begin removing the motor terminal cover",
-   "Switch off at the breaker and start work while the label is being made"
+   "Run the motor on no load so that the rubbing surfaces wear in to fit each other",
+   "Loosen the bolts, reseat the shields and tighten them evenly in a cross pattern",
+   "File down the rotor where it rubs until it clears the stator at every point",
+   "Tighten one end shield fully before starting any bolt on the other shield"
   ],
   "answer": 1,
-  "explanation": "Isolation must be at the power disconnect, secured by lock and tag, and checked with a tester. A stop button or control fuse leaves line voltage at the starter, and an unlocked breaker can be closed by someone else.",
+  "explanation": "A shield drawn up unevenly sits cocked and puts the shaft out of line. Loosening, seating each shield squarely and tightening opposite bolts in turn, while turning the shaft by hand, corrects it. Running it to wear in or filing the rotor damages the machine, and tightening one side at a time is what cocks a shield.",
   "difficulty": "medium",
   "topic": "Maintenance and repair of machinery",
-  "reference": "Maintenance: lockout before repair",
-  "category": "theory",
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "400 V"
-    },
-    {
-     "kind": "switch",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "Disconnect"
-    },
-    {
-     "kind": "motor",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "M"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ]
-    }
-   ]
-  }
+  "reference": "Maintenance: reassembling a motor",
+  "category": "theory"
  },
  {
   "id": "mtec-114",
-  "question": "A motor's full-load nameplate speed is $1\\,740\\text{ rpm}$. Belted to a fan through a $150\\text{ mm}$ motor pulley and a $450\\text{ mm}$ fan pulley, about what speed will the fan turn, neglecting slip of the belt?",
+  "question": "A motor's bearings are to be greased every $2\\,000$ running hours. The motor runs $16$ hours a day, $25$ days a month. How many months apart should the greasing be scheduled?",
   "options": [
-   "$1{,}160\\text{ rpm}$",
-   "$435\\text{ rpm}$",
-   "$5{,}220\\text{ rpm}$",
-   "$580\\text{ rpm}$"
+   "$4.2\\text{ months}$",
+   "$3.3\\text{ months}$",
+   "$2.4\\text{ months}$",
+   "$5.0\\text{ months}$"
   ],
   "answer": 3,
-  "explanation": "Given: $1\\,740$ rpm, pulleys $150$ and $450$ mm\nFormula: $N_2 = N_1 D_1/D_2$\nSubstitution: $1740(150/450)$\nAnswer: $580\\text{ rpm}$\n$5{,}220\\text{ rpm}$ inverts the pulley ratio, making the big pulley spin faster. $435\\text{ rpm}$ divides by the sum of the two diameters. $1{,}160\\text{ rpm}$ uses the difference of the diameters.",
+  "explanation": "Given: interval $2\\,000$ h, $16$ h per day, $25$ days per month\nFormula: months $= \\dfrac{\\text{interval}}{\\text{hours per month}}$\nSubstitution: $2000/400$\nAnswer: $5.0\\text{ months}$\n$4.2\\text{ months}$ counts $30$ running days a month. $3.3\\text{ months}$ assumes it runs $24$ hours a day. $2.4\\text{ months}$ comes from the number of greasings in a year, which is not the months between them.",
   "difficulty": "medium",
   "topic": "Maintenance and repair of machinery",
-  "reference": "Maintenance: belt drives",
+  "reference": "Maintenance: lubrication schedule",
   "category": "problem",
   "math": true
  },
@@ -435,60 +309,7 @@
   "difficulty": "hard",
   "topic": "Maintenance and repair of machinery",
   "reference": "Maintenance: fault finding",
-  "category": "theory",
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "400 V"
-    },
-    {
-     "kind": "breaker",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "Breaker"
-    },
-    {
-     "kind": "switch",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "Starter"
-    },
-    {
-     "kind": "motor",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ],
-     "label": "M"
-    }
-   ]
-  }
+  "category": "theory"
  },
  {
   "id": "mtec-120",
@@ -508,7 +329,7 @@
  },
  {
   "id": "mtec-121",
-  "question": "The instrument shown is closed around both wires of a two-wire cord feeding a running heater. What will it read, and why?",
+  "question": "The picture shows the usual way to use this instrument, around one conductor. If it is instead closed around both wires of a two-wire cord feeding a running heater, what will it read, and why?",
   "options": [
    "About twice the load current, since it adds the currents in both wires",
    "About the line voltage, since both wires pass through the same jaw",
@@ -566,174 +387,37 @@
  },
  {
   "id": "mtec-124",
-  "question": "A $0$ to $1\\text{ mA}$ meter movement with $100\\,\\Omega$ resistance is to be made into a $0$ to $5\\text{ mA}$ milliammeter. What shunt resistance is needed?",
+  "question": "Two conductors of a buried pair are shorted together by a fault. From the panel end, the pair reads $0.84\\,\\Omega$. Each conductor has $5.3\\,\\Omega$ per kilometre. About how far from the panel is the fault?",
   "options": [
-   "$20.0\\text{ Ω}$",
-   "$16.7\\text{ Ω}$",
-   "$400.0\\text{ Ω}$",
-   "$25.0\\text{ Ω}$"
+   "$158\\text{ m}$",
+   "$40\\text{ m}$",
+   "$317\\text{ m}$",
+   "$79\\text{ m}$"
   ],
   "answer": 3,
-  "explanation": "Given: $I_m = 1$ mA, $R_m = 100\\,\\Omega$, $I = 5$ mA\nFormula: $R_{sh} = \\dfrac{I_m R_m}{I - I_m}$\nSubstitution: $0.1/0.004$\nAnswer: $25.0\\text{ Ω}$\n$20.0\\text{ Ω}$ forgets that the movement itself carries part of the $5$ mA. $400.0\\text{ Ω}$ uses the multiplier formula, which is for a voltmeter. $16.7\\text{ Ω}$ divides by $n + 1$ instead of $n - 1$.",
+  "explanation": "Given: loop $0.84\\,\\Omega$, $5.3\\,\\Omega$/km per conductor\nFormula: $d = \\dfrac{R}{2r}$, since current goes out and back\nSubstitution: $0.84/(2 \\times 0.0053)$\nAnswer: $79\\text{ m}$\n$158\\text{ m}$ forgets the return conductor. $40\\text{ m}$ halves the distance twice. $317\\text{ m}$ multiplies by two for the return instead of dividing. The reading assumes the fault itself has negligible resistance.",
   "difficulty": "hard",
   "topic": "Test equipment",
-  "reference": "Test equipment: ammeter shunt",
+  "reference": "Test equipment: locating a short by resistance",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "current-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "5 mA"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ]
-    },
-    {
-     "kind": "ammeter",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "1 mA, 100 Ω"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      7,
-      3
-     ]
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      7,
-      3
-     ],
-     "to": [
-      7,
-      0
-     ],
-     "label": "Rsh = ?"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      3,
-      0
-     ]
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      7,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-125",
-  "question": "A voltmeter movement reads full scale at $50\\text{ V}$ and has $10\\,000\\,\\Omega$ resistance. What series multiplier extends it to $300\\text{ V}$?",
+  "question": "An analog voltmeter is set on its $250\\text{ V}$ range. The pointer stands at $46$ on the scale marked $0$ to $50$. What is the voltage?",
   "options": [
-   "$70{,}000\\text{ Ω}$",
-   "$60{,}000\\text{ Ω}$",
-   "$50{,}000\\text{ Ω}$",
-   "$2{,}000\\text{ Ω}$"
+   "$46\\text{ V}$",
+   "$92\\text{ V}$",
+   "$230\\text{ V}$",
+   "$1{,}150\\text{ V}$"
   ],
   "answer": 2,
-  "explanation": "Given: $V_m = 50$ V, $R_m = 10\\,000\\,\\Omega$, new range $300$ V\nFormula: $R_s = R_m(n - 1)$, $n = V/V_m$\nSubstitution: $10\\,000(6 - 1)$\nAnswer: $50{,}000\\text{ Ω}$\n$60{,}000\\text{ Ω}$ is the total resistance of meter and multiplier together. $70{,}000\\text{ Ω}$ adds one to the range factor instead of subtracting it. $2{,}000\\text{ Ω}$ uses the shunt formula, which is for an ammeter.",
+  "explanation": "Given: range $250$ V, scale $0$ to $50$, pointer at $46$\nFormula: $V = \\text{reading} \\times \\dfrac{\\text{range}}{\\text{full scale}}$\nSubstitution: $46 \\times 5$\nAnswer: $230\\text{ V}$\n$46\\text{ V}$ takes the scale number as the voltage. $92\\text{ V}$ multiplies by $2$, as for a $100$ V range on this scale. $1{,}150\\text{ V}$ multiplies by $25$, which is far above the range selected.",
   "difficulty": "medium",
   "topic": "Test equipment",
-  "reference": "Test equipment: voltmeter multiplier",
+  "reference": "Test equipment: reading a multirange scale",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "voltage-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "300 V"
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "Rs = ?"
-    },
-    {
-     "kind": "voltmeter",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "50 V, 10 kΩ"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-126",
@@ -754,18 +438,18 @@
  },
  {
   "id": "mtec-127",
-  "question": "An ammeter on a current transformer must be removed while the primary conductor stays energized. What must be done first?",
+  "question": "An ohmmeter across a heater element that is still wired into its dead circuit reads a low resistance, yet the heater never gets warm when energized. What should be done before judging the element good?",
   "options": [
-   "Ground one primary terminal, then disconnect the ammeter",
-   "Open the CT secondary leads, then disconnect the ammeter",
-   "Put a fuse in one secondary lead, then disconnect the ammeter",
-   "Short the CT secondary terminals, then disconnect the ammeter"
+   "Switch the supply on and repeat the ohms reading across the element",
+   "Change to the current range and place the probes across the element",
+   "Accept the low reading, since an open element can never show one",
+   "Disconnect one lead of the element and measure it by itself again"
   ],
   "answer": 3,
-  "explanation": "An open CT secondary with primary current develops a dangerous high voltage and overheats the core, so it is shorted first. Opening it creates that hazard, the primary is live and must not be grounded, and a fuse in the secondary could open the circuit.",
+  "explanation": "Another path wired in parallel, such as a lamp or a second load, can give the low reading while the element itself is open. Lifting one lead leaves only the element between the probes. Ohms and current ranges must not be used this way on a live circuit.",
   "difficulty": "hard",
   "topic": "Test equipment",
-  "reference": "Test equipment: current transformer safety",
+  "reference": "Test equipment: parallel paths in resistance tests",
   "category": "theory"
  },
  {
@@ -786,72 +470,20 @@
  },
  {
   "id": "mtec-129",
-  "question": "A wattmeter on a single-phase motor reads $1\\,472\\text{ W}$ while a voltmeter shows $230\\text{ V}$ and an ammeter $8.0\\text{ A}$. What is the power factor?",
+  "question": "A digital ammeter's accuracy is $\\pm(1\\%$ of reading $+ 3$ counts$)$. On the range used, one count is $0.1\\text{ A}$. It displays $200.0\\text{ A}$. By at most how much, plus or minus, can the display be off?",
   "options": [
-   "$0.57$",
-   "$0.46$",
-   "$0.80$",
-   "$0.60$"
+   "$2.0\\text{ A}$",
+   "$5.0\\text{ A}$",
+   "$2.3\\text{ A}$",
+   "$0.3\\text{ A}$"
   ],
   "answer": 2,
-  "explanation": "Given: $1\\,472$ W, $230$ V, $8.0$ A\nFormula: pf $= P/(VI)$\nSubstitution: $1472/1840$\nAnswer: $0.80$\n$0.46$ applies the three-phase factor. $0.60$ is the reactive factor. $0.57$ treats the meter readings as peak values.",
+  "explanation": "Given: $1\\%$ of reading, $3$ counts of $0.1$ A, reading $200.0$ A\nFormula: error $=$ percent part $+$ counts $\\times$ count size\nSubstitution: $2.0 + 0.3$\nAnswer: $2.3\\text{ A}$\n$\\pm 2.0\\text{ A}$ ignores the counts. $\\pm 5.0\\text{ A}$ treats each count as a whole ampere. $\\pm 0.3\\text{ A}$ keeps only the counts and drops the percentage.",
   "difficulty": "medium",
   "topic": "Test equipment",
-  "reference": "Test equipment: wattmeter and power factor",
+  "reference": "Test equipment: meter accuracy",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "230 V"
-    },
-    {
-     "kind": "wattmeter",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "1472 W"
-    },
-    {
-     "kind": "motor",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "8.0 A"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-130",
@@ -884,108 +516,22 @@
   "topic": "Test equipment",
   "reference": "Test equipment: earth resistance tester",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "Tester"
-    },
-    {
-     "kind": "ammeter",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "2.0 A"
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "Rg = ?"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      6,
-      3
-     ]
-    },
-    {
-     "kind": "voltmeter",
-     "from": [
-      6,
-      3
-     ],
-     "to": [
-      6,
-      0
-     ],
-     "label": "36 V"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      3,
-      0
-     ]
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      6,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-132",
-  "question": "A frequency meter on a generator panel reads $57\\text{ Hz}$ with a $4$-pole alternator. At what speed is the engine, directly coupled, running?",
+  "question": "An insulation tester applies $500\\text{ V}$ DC to a cable and reads $2\\,\\text{M}\\Omega$. About what leakage current is flowing through the insulation?",
   "options": [
-   "$3{,}420\\text{ rpm}$",
-   "$855\\text{ rpm}$",
-   "$1{,}800\\text{ rpm}$",
-   "$1{,}710\\text{ rpm}$"
+   "$0.115\\text{ mA}$",
+   "$4.0\\text{ mA}$",
+   "$250\\text{ mA}$",
+   "$0.25\\text{ mA}$"
   ],
   "answer": 3,
-  "explanation": "Given: $f = 57$ Hz, $P = 4$\nFormula: $N = 120f/P$\nSubstitution: $6840/4$\nAnswer: $1{,}710\\text{ rpm}$\n$855\\text{ rpm}$ halves the speed by leaving out the factor of two in $120f/P$. $1{,}800\\text{ rpm}$ is the speed it should run at for $60$ Hz. $3{,}420\\text{ rpm}$ puts pole pairs in place of poles. The engine speed must be raised to restore $60$ Hz.",
+  "explanation": "Given: test voltage $500$ V, reading $2\\,\\text{M}\\Omega$\nFormula: $I = V/R$\nSubstitution: $500/2\\,000\\,000$\nAnswer: $0.25\\text{ mA}$\n$0.115\\text{ mA}$ uses the $230$ V line voltage instead of the test voltage. $4.0\\text{ mA}$ divides the megohms by the voltage. $250\\text{ mA}$ mistakes microamperes for milliamperes.",
   "difficulty": "medium",
   "topic": "Test equipment",
-  "reference": "Test equipment: frequency meter",
+  "reference": "Test equipment: insulation leakage current",
   "category": "problem",
   "math": true
  },
@@ -1024,18 +570,18 @@
  },
  {
   "id": "mtec-135",
-  "question": "A tachometer reads $1\\,152\\text{ rpm}$ on a $6$-pole, $60\\text{ Hz}$ induction motor. What is its slip?",
+  "question": "An analog wattmeter is connected on its $5\\text{ A}$ and $300\\text{ V}$ terminals. Its scale has $150$ divisions, and full scale equals current range times voltage range. The pointer is at $87$ divisions. What is the power?",
   "options": [
-   "$36.0\\%$",
-   "$4.0\\%$",
-   "$96.0\\%$",
-   "$4.2\\%$"
+   "$87\\text{ W}$",
+   "$870\\text{ W}$",
+   "$435\\text{ W}$",
+   "$1{,}740\\text{ W}$"
   ],
   "answer": 1,
-  "explanation": "Given: $1\\,152$ rpm, $6$ poles, $60$ Hz\nFormula: $s = (N_s - n)/N_s$\nSubstitution: $N_s = 1\\,200$; $48/1200$\nAnswer: $4.0\\%$\n$4.2\\%$ divides by the shaft speed. $36.0\\%$ takes the synchronous speed of a $4$-pole motor. $96.0\\%$ is the speed ratio, not the slip.",
+  "explanation": "Given: $5$ A, $300$ V, $150$ divisions, pointer at $87$\nFormula: $P = \\text{divisions} \\times \\dfrac{VI}{\\text{full divisions}}$\nSubstitution: $87 \\times 1500/150$\nAnswer: $870\\text{ W}$\n$87\\text{ W}$ takes divisions as watts. $435\\text{ W}$ uses a $150$ V range. $1{,}740\\text{ W}$ uses a $10$ A range.",
   "difficulty": "medium",
   "topic": "Test equipment",
-  "reference": "Test equipment: tachometer and slip",
+  "reference": "Test equipment: wattmeter scale constant",
   "category": "problem",
   "math": true
  },
@@ -1058,126 +604,52 @@
  },
  {
   "id": "mtec-137",
-  "question": "An industrial building has a $400\\text{ V}$ installation with a connected load of $750\\text{ kVA}$. Under RA 7920, may a Registered Master Electrician alone be in charge of its operation and maintenance?",
+  "question": "A newly registered master electrician is put in charge of a plant's electrical system. Under RA 7920, what should be done with the certificate of registration?",
   "options": [
-   "No, since a Registered Master Electrician may not do maintenance",
-   "No, since the load is above $500\\text{ kVA}$ and needs a PEE or REE",
-   "Yes, since operation and maintenance are never limited by size",
-   "Yes, since the voltage is below $600\\text{ V}$ whatever the load"
+   "Leave it with the employer's records office until the holder resigns",
+   "Post it in the plant where the work is under the holder's charge",
+   "File a copy with the barangay hall that covers the plant's address",
+   "Keep it at home and show it only when a court orders the holder to"
   ],
   "answer": 1,
-  "explanation": "The master electrician's limit is both $500$ kVA and $600$ V. Exceeding either puts the work under a PEE or REE. Low voltage alone is not enough, maintenance is limited by size, and it is part of the master electrician's field within the limit.",
+  "explanation": "Sec. 36 requires certificates to be posted in the plant. Keeping it in a file, at a barangay hall or at home does not meet that rule.",
   "difficulty": "medium",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Sec. 31(c) and Sec. 33",
+  "reference": "RA 7920, Sec. 36",
   "category": "theory",
-  "math": true,
-  "figure": {
-   "type": "oneline",
-   "buses": [
-    {
-     "id": "1",
-     "x": 0,
-     "y": 0,
-     "label": "Service"
-    },
-    {
-     "id": "2",
-     "x": 4,
-     "y": 0,
-     "label": "400 V"
-    }
-   ],
-   "branches": [
-    {
-     "from": "1",
-     "to": "2",
-     "kind": "line"
-    }
-   ],
-   "devices": [
-    {
-     "bus": "1",
-     "kind": "grid",
-     "side": "left"
-    },
-    {
-     "bus": "2",
-     "kind": "load",
-     "side": "right",
-     "label": "750 kVA"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-138",
-  "question": "A plant takes $300\\text{ kVA}$ at $4.16\\text{ kV}$. Who may be in charge of its electrical operation under RA 7920?",
+  "question": "The Professional Electrical Engineer of a contractor is abroad. The boss asks the company's master electrician to sign a design drawing in the engineer's place. What does RA 7920 say?",
   "options": [
-   "A PEE or REE, because the voltage is above $600\\text{ V}$",
-   "A Registered Master Electrician with a certificate from the owner",
-   "Any trained technician, because the plant is below $500\\text{ kVA}$",
-   "A Registered Master Electrician, because the load is small"
+   "It is prohibited to sign a design document on the engineer's behalf",
+   "It is allowed if the engineer approves the drawing by phone or email",
+   "It is allowed for buildings within the master electrician's own limit",
+   "It is allowed if the engineer adds a seal after returning to the country"
   ],
   "answer": 0,
-  "explanation": "Above $600$ V the work needs a PEE or REE even when the kVA is low. An owner's certificate does not widen a licence, and unregistered technicians may not take charge.",
+  "explanation": "Sec. 32 prohibits signing a design document on behalf of a Professional Electrical Engineer. A phone approval, a small building or a later seal does not change this.",
   "difficulty": "hard",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Sec. 33",
+  "reference": "RA 7920, Sec. 32",
   "category": "theory",
-  "math": true,
-  "figure": {
-   "type": "oneline",
-   "buses": [
-    {
-     "id": "1",
-     "x": 0,
-     "y": 0,
-     "label": "Service"
-    },
-    {
-     "id": "2",
-     "x": 4,
-     "y": 0,
-     "label": "4.16 kV"
-    }
-   ],
-   "branches": [
-    {
-     "from": "1",
-     "to": "2",
-     "kind": "line"
-    }
-   ],
-   "devices": [
-    {
-     "bus": "1",
-     "kind": "grid",
-     "side": "left"
-    },
-    {
-     "bus": "2",
-     "kind": "load",
-     "side": "right",
-     "label": "300 kVA"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-139",
-  "question": "A young worker finished high school and has worked in electrical installation under a licensed practitioner for five years. Which RA 7920 statement applies to taking the Registered Master Electrician examination?",
+  "question": "An apprentice who holds no registration does wiring work under a registered master electrician. How does RA 7920 treat this apprentice?",
   "options": [
-   "Only a BSEE graduate may take the master electrician examination",
-   "Practice does not count, so a two-year vocational course is required",
-   "High school plus five years of practice is one qualifying route",
-   "The worker must first pass the Registered Electrical Engineer examination"
+   "Liable for illegal practice until the apprentice passes the exam",
+   "Allowed only after getting a six-month special work permit",
+   "Exempt from registration while working under a licensee",
+   "Allowed only if registered as an electrical engineer first"
   ],
   "answer": 2,
-  "explanation": "Sec. 18 allows several routes, one being high school graduation plus five years of practice, with the applicant at least 18. A BSEE degree is for the REE examination, no higher licence comes first, and the vocational route is only one of the options.",
+  "explanation": "Sec. 14 exempts students and apprentices working under a licensee. The six-month special permit is for foreign experts, and no prior registration is needed.",
   "difficulty": "medium",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Sec. 18",
+  "reference": "RA 7920, Sec. 14",
   "category": "theory"
  },
  {
@@ -1198,18 +670,18 @@
  },
  {
   "id": "mtec-141",
-  "question": "An unregistered person is caught doing work reserved for a registered electrician and is convicted under RA 7920. What penalty may the court impose under Sec. 40?",
+  "question": "An examinee has passed and received the certificate of registration as a master electrician, but has no professional licence yet. Under RA 7920, may this person already practise?",
   "options": [
-   "Fine of ₱1,000 to ₱5,000, or 1 month to 6 months, or both",
-   "Fine of ₱100,000 to ₱500,000, or 6 to 12 years, or both",
-   "A written warning only for a first offense, with no fine",
-   "Fine of ₱10,000 to ₱50,000, or 6 months to 5 years, or both"
+   "Yes, the certificate of registration alone gives the right to practise",
+   "Yes, the posted list of passers is enough for the first full year",
+   "Yes, but only for buildings owned by the person's own employer",
+   "No, both the certificate and the professional licence are required"
   ],
   "answer": 3,
-  "explanation": "Sec. 40 sets a fine of ₱10,000 to ₱50,000, or imprisonment of 6 months to 5 years, or both. The lower and higher ranges are not in the law, and no warning-only rule exists.",
+  "explanation": "Sec. 11 requires both a certificate of registration and a professional licence. A certificate, a list of passers or the employer's ownership is not a substitute.",
   "difficulty": "medium",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Sec. 40",
+  "reference": "RA 7920, Sec. 11",
   "category": "theory"
  },
  {
@@ -1230,224 +702,150 @@
  },
  {
   "id": "mtec-143",
-  "question": "Who may sign and seal the electrical plans of a new commercial building under RA 7920?",
+  "question": "An applicant passes the master electrician examination but has been convicted of a crime involving moral turpitude. What does RA 7920 allow the Board to do?",
   "options": [
-   "Any of the three registrants",
-   "A Registered Electrical Engineer",
-   "A Registered Master Electrician",
-   "Only a Professional Electrical Engineer"
+   "Register the applicant but limit the work to houses only",
+   "Cancel the grade and ban the applicant from every later exam",
+   "Register at once, since only the exam grade may be considered",
+   "Refuse to register the applicant despite the passing grade"
   ],
   "answer": 3,
-  "explanation": "Sec. 31(a) gives the Professional Electrical Engineer sole authority to seal electrical plans. The REE has no sealing authority and the master electrician's field is installation and maintenance work.",
+  "explanation": "Sec. 28 allows refusal of registration for moral turpitude, immoral or dishonorable conduct, or unsound mind. The law provides no house-only registration and no permanent exam ban here.",
   "difficulty": "medium",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Sec. 31",
+  "reference": "RA 7920, Sec. 28",
   "category": "theory"
  },
  {
   "id": "mtec-144",
-  "question": "A family keeps a private generating set of $230\\text{ V}$, $30\\text{ kVA}$ at a farm house. A relative who is not registered tends it. What does RA 7920 allow?",
+  "question": "A master electrician's careless work causes a fire, and an owner wants the electrician's certificate suspended. Under RA 7920, which body investigates and decides this first?",
   "options": [
-   "The relative may tend it for six months with a special permit",
-   "The relative may tend it, with a yearly inspection of the set",
-   "No one except a Professional Electrical Engineer may tend it",
-   "The relative may tend it only after passing the master electrician exam"
+   "The Court of Appeals",
+   "The Board of Electrical Engineering",
+   "The city's building official",
+   "The Department of Labor and Employment"
   ],
   "answer": 1,
-  "explanation": "Sec. 14 exempts persons tending a private generating set of not more than $250$ V and $50$ kVA, subject to yearly inspection. The six-month special permit is for foreign experts, and no licence or PEE is required for this case.",
+  "explanation": "Sec. 4 gives the Board the power to investigate, suspend and revoke, and Sec. 29 lists gross negligence as a ground. The Court of Appeals comes only after appeal to the Commission. The building official and the labor department do not hold the certificate.",
   "difficulty": "hard",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Sec. 14",
+  "reference": "RA 7920, Secs. 4 and 29",
   "category": "theory",
-  "math": true,
-  "figure": {
-   "type": "oneline",
-   "buses": [
-    {
-     "id": "1",
-     "x": 0,
-     "y": 0,
-     "label": "230 V"
-    },
-    {
-     "id": "2",
-     "x": 4,
-     "y": 0,
-     "label": "House"
-    }
-   ],
-   "branches": [
-    {
-     "from": "1",
-     "to": "2",
-     "kind": "line"
-    }
-   ],
-   "devices": [
-    {
-     "bus": "1",
-     "kind": "generator",
-     "side": "left"
-    },
-    {
-     "bus": "2",
-     "kind": "load",
-     "side": "right",
-     "label": "30 kVA"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-145",
-  "question": "An examinee gets an overall average of $74\\%$ but scores below $50\\%$ in one subject group. Under RA 7920, what follows?",
+  "question": "An applicant submits a made-up certificate of work experience to qualify for the master electrician examination. How does RA 7920 treat this?",
   "options": [
-   "Fail and retake every subject of the examination",
-   "Pass outright, since the average is above $70\\%$",
-   "Receive a licence limited to the subjects passed",
-   "Retake only the subjects scored below $50\\%$"
+   "As a minor error that is cured by passing the examination",
+   "As a matter for the former employer alone to settle privately",
+   "As allowed when the applicant truly has the needed skill",
+   "As a prohibited act, giving false evidence to the Board"
   ],
   "answer": 3,
-  "explanation": "Passing needs a $70\\%$ average with no group below $50\\%$. Sec. 21 lets the examinee retake only the low subjects and pass with a $70\\%$ average in them. There is no limited licence.",
+  "explanation": "Sec. 32 prohibits giving false evidence to get registered. Passing the examination, real skill or a private settlement does not make a false certificate lawful.",
   "difficulty": "medium",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Secs. 19 and 21",
+  "reference": "RA 7920, Sec. 32",
   "category": "theory",
   "math": true
  },
  {
   "id": "mtec-146",
-  "question": "A factory asks its master electrician to certify the yearly safety inspection of a $40\\text{ kVA}$, $230\\text{ V}$ installation that needs no resident personnel. Who may certify it under RA 7920?",
+  "question": "A man with no registration has been running electrical jobs as a master electrician. Under RA 7920, who prosecutes violators of the law?",
   "options": [
-   "Only a PEE may certify it each year",
-   "A PEE, REE or RME may certify it",
-   "Nobody needs to certify it at all",
-   "The factory manager may certify it"
+   "The electric cooperative",
+   "The officers of the law",
+   "The barangay electricians' club",
+   "The owner of the building wired"
   ],
   "answer": 1,
-  "explanation": "Sec. 33 does not require resident personnel for installations of $50$ kVA or less at $250$ V or less, but maintenance stays with registered persons and a yearly safety inspection is certified by a PEE, REE or RME.",
+  "explanation": "Sec. 39 places prosecution of violators with the officers of the law. A utility, a club or an owner may report the case but is not the prosecutor.",
   "difficulty": "medium",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Sec. 33",
+  "reference": "RA 7920, Sec. 39",
   "category": "theory",
-  "math": true,
-  "figure": {
-   "type": "oneline",
-   "buses": [
-    {
-     "id": "1",
-     "x": 0,
-     "y": 0,
-     "label": "Service"
-    },
-    {
-     "id": "2",
-     "x": 4,
-     "y": 0,
-     "label": "230 V"
-    }
-   ],
-   "branches": [
-    {
-     "from": "1",
-     "to": "2",
-     "kind": "line"
-    }
-   ],
-   "devices": [
-    {
-     "bus": "1",
-     "kind": "grid",
-     "side": "left"
-    },
-    {
-     "bus": "2",
-     "kind": "load",
-     "side": "right",
-     "label": "40 kVA"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-147",
-  "question": "A master electrician is revoked for gross negligence and wants to practise again. Under RA 7920, what is the earliest point a new certificate may be considered?",
+  "question": "Some electricians want their new group recognized as a second national organization for the licensed electrical profession. What does RA 7920 provide?",
   "options": [
-   "After three years, at the next renewal",
-   "After fifteen days from the revocation",
-   "Never, as a revocation is permanent",
-   "After one year from the revocation"
+   "Every province is to have its own separate association",
+   "Each licence grade is to have its own national association",
+   "Any number of groups may be accredited as they register",
+   "There is to be one integrated national association"
   ],
   "answer": 3,
-  "explanation": "Sec. 30 allows a new certificate to be considered after one year. Fifteen days is the period to appeal, the three-year period is licence renewal, and revocation is not necessarily permanent.",
+  "explanation": "Sec. 25 provides for one integrated association of the profession. The law does not divide it by province or licence grade, or accredit several.",
   "difficulty": "hard",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Secs. 29 and 30",
+  "reference": "RA 7920, Sec. 25",
   "category": "theory"
  },
  {
   "id": "mtec-148",
-  "question": "A disciplinary decision of the electrical engineering board suspends a master electrician. Where and when does the first appeal go?",
+  "question": "A master electrician is offered four jobs. Which one falls within the field of practice that RA 7920 gives this licence?",
   "options": [
-   "To the Court of Appeals directly within one full year",
-   "To the integrated association within thirty days",
-   "To the Professional Regulation Commission within $15$ days",
-   "To the Department of Energy within ninety days"
+   "Sealing the plans of a $400\\text{ V}$, $100\\text{ kVA}$ installation",
+   "Teaching the professional electrical engineering subjects",
+   "Wiring and maintaining a $400\\text{ V}$, $100\\text{ kVA}$ substation",
+   "Taking sole charge of a $13.8\\text{ kV}$, $300\\text{ kVA}$ substation"
   ],
   "answer": 2,
-  "explanation": "Sec. 29 gives an appeal to the Commission within $15$ days, and only then to the Court of Appeals. The association and the Energy Department have no part in it.",
+  "explanation": "Sec. 31(c) covers installation, wiring, operation, maintenance and repair, including substations, up to $500$ kVA and $600$ V. Sealing belongs to the PEE, teaching professional subjects is outside this licence, and $13.8$ kV exceeds the voltage limit.",
   "difficulty": "medium",
   "topic": "Electrical engineering law",
-  "reference": "RA 7920, Sec. 29",
+  "reference": "RA 7920, Sec. 31",
   "category": "theory",
   "math": true
  },
  {
   "id": "mtec-149",
-  "question": "A crew member refuses to climb a pole with a badly rotted base that the foreman wants worked on. Under RA 11058, when is this refusal protected from reprisal?",
+  "question": "Under the DOLE safety standards, under whose responsible charge must electrical installation work be done?",
   "options": [
-   "When the labor department determines an imminent danger that is not corrected",
-   "Only when the worker has bought all of the protective equipment",
-   "Only after the worker has resigned and filed a case in court",
-   "Whenever the worker thinks the job is tiring or unfamiliar to do"
+   "An authorized electrical engineer or master electrician, within that grade's scope",
+   "The company's safety officer or purchasing officer, whoever happens to be on duty",
+   "The most experienced helper on the crew, whether or not registered for the work",
+   "The building owner or the owner's representative, after paying the permit fees"
   ],
   "answer": 0,
-  "explanation": "Sec. 6 protects refusal when imminent danger exists as determined by the labor department and is not corrected. Discomfort is not enough, no resignation is needed, and protective equipment is the employer's cost.",
+  "explanation": "OSHS Rule 1212.05 requires work under the responsible charge of a duly authorized electrical engineer or master electrician, within the scope of that grade. Experience, ownership or another post does not give that authority.",
   "difficulty": "medium",
   "topic": "Occupational safety and health",
-  "reference": "RA 11058 s.6 (PEC-262)",
+  "reference": "OSHS Rule 1212.05 (PEC-182)",
   "category": "theory"
  },
  {
   "id": "mtec-150",
-  "question": "A contractor deducts the price of rubber gloves and a hard hat from a lineman's wages. How does this stand under RA 11058?",
+  "question": "A company plans to install a freight elevator in its workplace. What does the DOLE standard require before the work and the use of it?",
   "options": [
-   "It is allowed if the lineman signs a written consent form",
-   "It is not allowed, since the employer provides them free",
-   "It is allowed when the items are kept by the worker",
-   "It is allowed for gloves only, not for head protection"
+   "A verbal go-ahead from the foreman, with a sketch signed by the installing crew",
+   "A written permit, with electrical plans sealed by a professional electrical engineer",
+   "A supplier's warranty card, with the wiring diagram kept inside the control panel",
+   "A permit applied for after one month of trial running with no passengers aboard"
   ],
   "answer": 1,
-  "explanation": "Sec. 8 requires protective equipment at the employer's cost, free to the worker. Consent, type of item or who keeps it does not move the cost to the worker.",
+  "explanation": "OSHS 1222 requires a written permit before an elevator is installed or operated, and electrical plans signed and sealed by a professional electrical engineer. A verbal approval, warranty or trial run does not replace them.",
   "difficulty": "medium",
   "topic": "Occupational safety and health",
-  "reference": "RA 11058 s.8 (PEC-263)",
+  "reference": "OSHS 1222, elevators (PEC-196)",
   "category": "theory"
  },
  {
   "id": "mtec-151",
-  "question": "A contractor was found to have willfully failed to comply with an OSH compliance order. The hazard stayed uncorrected for $12$ days. At the maximum of P100,000 per day set by RA 11058, what is the largest administrative fine for that period?",
+  "question": "A large multi-storey workplace has $12$ emergency lamps of $18\\text{ W}$ each on a $24\\text{ V}$ battery. Only $60\\%$ of the battery's ampere-hour rating may be used. What minimum rating covers the DOLE standard's minimum lighting time? Neglect other losses.",
   "options": [
-   "₱1,200,000",
-   "₱1,100,000",
-   "₱600,000",
-   "₱100,000"
+   "$15.0\\text{ Ah}$",
+   "$9.0\\text{ Ah}$",
+   "$5.4\\text{ Ah}$",
+   "$22.5\\text{ Ah}$"
   ],
   "answer": 0,
-  "explanation": "Given: $12$ days at ₱$100{,}000$ per day\nFormula: fine $=$ days $\\times$ daily maximum\nSubstitution: $12 \\times 100{,}000$\nAnswer: ₱1,200,000\n₱100,000 charges a single day only. ₱1,100,000 leaves out one of the days. ₱600,000 halves the daily maximum.",
+  "explanation": "Given: $12 \\times 18$ W, $24$ V, $60\\%$ usable, DOLE minimum $1$ hour\nFormula: $\\text{Ah} = \\dfrac{P t}{V \\times \\text{usable fraction}}$\nSubstitution: $216 \\times 1/(24 \\times 0.6)$\nAnswer: $15.0\\text{ Ah}$\n$9.0\\text{ Ah}$ forgets the usable fraction. $5.4\\text{ Ah}$ multiplies by $0.6$ instead of dividing. $22.5\\text{ Ah}$ uses the Fire Code's $1\\frac{1}{2}$ hours, which is not the DOLE figure asked for.",
   "difficulty": "hard",
   "topic": "Occupational safety and health",
-  "reference": "RA 11058 s.28 (PEC-265)",
+  "reference": "OSHS 1075.06, emergency lighting (PEC-205)",
   "category": "problem",
   "math": true
  },
@@ -1470,18 +868,18 @@
  },
  {
   "id": "mtec-153",
-  "question": "A utility contractor records $2$ disabling injuries in $400\\,000$ employee-hours worked. Using the OSH Standards frequency rate per million employee-hours, what is the rate?",
+  "question": "A contractor's yearly report shows a disabling injury frequency rate of $8.0$ and a severity rate of $480$, both per million employee-hours. On average, how many days were lost or charged per disabling injury?",
   "options": [
-   "$5.0$",
-   "$1.0$",
-   "$0.5$",
-   "$0.8$"
+   "$60$",
+   "$3{,}840$",
+   "$472$",
+   "$488$"
   ],
   "answer": 0,
-  "explanation": "Given: $2$ disabling injuries, $400\\,000$ h\nFormula: rate $= \\dfrac{N \\times 1\\,000\\,000}{\\text{employee-hours}}$\nSubstitution: $2\\,000\\,000/400\\,000$\nAnswer: $5.0$\n$1.0$ uses the $200{,}000$-hour base of other systems. $0.8$ multiplies by the hours instead of dividing. $0.5$ uses a base of $100{,}000$ hours.",
+  "explanation": "Given: frequency rate $8.0$, severity rate $480$\nFormula: days per injury $= \\dfrac{\\text{severity rate}}{\\text{frequency rate}}$, the hours cancel\nSubstitution: $480/8.0$\nAnswer: $60$\n$3{,}840$ multiplies the two rates. $472$ subtracts the frequency rate from the severity rate. $488$ adds them.",
   "difficulty": "hard",
   "topic": "Occupational safety and health",
-  "reference": "OSHS 1056, injury frequency rate (PEC-211)",
+  "reference": "OSHS 1056, injury rates (PEC-211, PEC-212)",
   "category": "problem",
   "math": true
  },
@@ -1504,66 +902,66 @@
  },
  {
   "id": "mtec-155",
-  "question": "An energized panel in a shop catches fire. Which extinguisher agent is correct to use?",
+  "question": "A technician will work in the pit of a workplace elevator. What does the DOLE standard require there for the person's protection?",
   "options": [
-   "Plain water from a hose, which cools the burning parts",
-   "Wet rags thrown over the panel to smother the flame",
-   "Water-based foam, which blankets the burning surface",
-   "Carbon dioxide or dry chemical, which do not conduct"
+   "An open knife switch mounted on the pit floor under the elevator car",
+   "A stop button located only inside the car, used by a second worker",
+   "A switch in the lobby behind a locked panel held by the building guard",
+   "An enclosed stop switch that can be reached from the pit access door"
   ],
   "answer": 3,
-  "explanation": "A fire in energized equipment is Class C and needs a non-conducting agent. Water, foam and wet cloth conduct and can shock the person fighting the fire.",
+  "explanation": "OSHS 1223 requires an enclosed stop switch in each elevator pit, reachable from the access door. A switch that is exposed, far away or behind a lock cannot be used quickly and safely by the person entering.",
   "difficulty": "medium",
   "topic": "Occupational safety and health",
-  "reference": "OSHS fire protection, Class C fires (PEC-166)",
+  "reference": "OSHS 1223, elevator pits (PEC-197)",
   "category": "theory"
  },
  {
   "id": "mtec-156",
-  "question": "Two electricians must enter a manhole to repair a cable. What does the OSH Standards rule on confined spaces require first?",
+  "question": "At a utility connection point, a grounding cluster is clamped on a line so a crew can work. Under the Distribution Code safety rule, what must go with it?",
   "options": [
-   "Test the air for gases, oxygen and carbon monoxide and post a watcher",
-   "Send the older worker in alone and check after about one hour",
-   "Lower a lighted match to see whether there is enough air to breathe",
-   "Switch off the cable and enter at once since no voltage is present"
+   "A tag at the point where it is connected",
+   "A warning lamp fed from the grounded line",
+   "A fuse in series with the cluster cable",
+   "A note filed after the cluster is removed"
   ],
   "answer": 0,
-  "explanation": "Before entry the air is tested for explosive gases, oxygen content and carbon monoxide, and a watcher stays in contact. De-energizing does not make the air safe, an open flame can ignite gas, and a lone worker cannot be rescued.",
+  "explanation": "The Distribution and Grid Code rule calls for grounding by a locked and tagged grounding switch, or a physical connection such as a cluster with a tag at the point of connection. A lamp on a dead line gives nothing, a fuse could open the ground, and a later note warns nobody.",
   "difficulty": "hard",
   "topic": "Occupational safety and health",
-  "reference": "OSHS 1121, confined spaces (PEC-259)",
+  "reference": "Distribution Code 7.8.5 (PEC-221)",
   "category": "theory"
  },
  {
   "id": "mtec-157",
-  "question": "A welder is about to join a cable tray bracket near stored paint thinner. What must happen first?",
+  "question": "A clinic's autoclave room holds flammable substances. What does the DOLE standard require of the electrical equipment there?",
   "options": [
-   "Weld from below so that the sparks fall away from the welder's face",
-   "Open the thinner containers so that the vapour spreads out thinner",
-   "Remove the flammable hazard and keep a portable extinguisher at hand",
-   "Weld quickly so that the thinner has no time to reach its flash point"
+   "Ungrounded and enclosed in a ventilated wooden cabinet",
+   "Ordinary indoor type, switched off at the end of each shift",
+   "Effectively grounded and of approved explosion-proof type",
+   "Double insulated, with open switches placed near the floor"
   ],
   "answer": 2,
-  "explanation": "Welding is not done near combustibles or flammable vapour until the hazard is removed, with an extinguisher at the work place. Speed, open containers and welding position do not remove the ignition risk.",
+  "explanation": "The DOLE standard requires such equipment to be effectively grounded and of approved explosion-proof type. Wood cabinets, ordinary equipment and open switches can still ignite vapour.",
   "difficulty": "medium",
   "topic": "Occupational safety and health",
-  "reference": "OSHS 1100.01, welding and cutting (PEC-258)",
+  "reference": "OSHS, autoclaves with flammable substances (PEC-167)",
   "category": "theory"
  },
  {
   "id": "mtec-158",
-  "question": "Which hard hat belongs on a worker doing overhead electrical work?",
+  "question": "A contractor is preparing electrical plans for a workplace. Which of these does the DOLE standard list among the required contents?",
   "options": [
-   "One that is a non-conductor of electricity",
-   "One with metal vents all around the crown",
-   "A polished metal one for better reflection",
-   "Any hat so long as it stays on in the wind"
+   "A riser or single-line diagram and a load schedule",
+   "A bill of materials with unit prices and labor cost",
+   "A work schedule showing the date of each milestone",
+   "The warranty papers of the breakers to be installed"
   ],
   "answer": 0,
-  "explanation": "Where there is an electrical hazard, hard hats are non-conductors. Metal shells or metal parts can carry current to the head, and staying on is not the protection needed.",
+  "explanation": "OSHS 1214 lists a location plan, electrical layout, riser or single-line diagram, load schedule and legend. Prices, schedules and warranties may be useful but are not listed plan contents.",
   "difficulty": "medium",
   "topic": "Occupational safety and health",
-  "reference": "OSHS 1084, head protection (PEC-257)",
+  "reference": "OSHS 1214, plan contents",
   "category": "theory"
  },
  {
@@ -1649,202 +1047,150 @@
  },
  {
   "id": "mtec-164",
-  "question": "A DOLE rule sets the term of the certificate of final electrical inspection for a workplace installation. How long is it valid before renewal?",
+  "question": "Which installation is excluded from the DOLE rule that requires plans to be approved before electrical work starts?",
   "options": [
-   "Three years, with renewal tied to the licence cycle",
-   "Six months, with renewal only after a major repair",
-   "One year, with renewal applied for before it expires",
-   "Indefinitely, unless the owner changes the wiring"
+   "A furniture factory's new wiring",
+   "A shopping mall's lighting system",
+   "A franchised electric generating plant",
+   "A private school's feeder upgrade"
   ],
   "answer": 2,
-  "explanation": "Under OSHS Rule 1212 the certificate is valid one year from final inspection and is renewed annually. It is not tied to repairs, licence cycles or wiring changes alone.",
+  "explanation": "OSHS 1212.02 excludes franchised generating plants, radio and television station plants and installations, and water-transport conveyances. Factories, malls and schools are covered.",
   "difficulty": "medium",
   "topic": "Occupational safety and health",
-  "reference": "OSHS Rule 1212 (PEC-179)",
+  "reference": "OSHS 1212.02, exclusions",
   "category": "theory"
  },
  {
   "id": "mtec-165",
-  "question": "A temporary electrical certificate for construction runs $120$ days and may be renewed. A project needs temporary power for $300$ days. How many certificate periods, the first included, are needed?",
+  "question": "A machine is fed by a power supply, a separate control supply and a compressed air line, and it also has a capacitor that must be discharged. The crew rule: everyone who works on the machine puts a personal lock on every energy isolation point. Four workers will work on it, and a supervisor will only watch from outside. How many personal locks are applied?",
   "options": [
-   "$5$",
-   "$2$",
-   "$3$",
-   "$1$"
+   "$7$",
+   "$15$",
+   "$12$",
+   "$16$"
   ],
   "answer": 2,
-  "explanation": "Given: $300$ days, $120$ days per certificate\nFormula: periods $= \\lceil 300/120 \\rceil$\nSubstitution: $\\lceil 2.5 \\rceil$\nAnswer: $3$\n$2$ leaves the last $60$ days uncovered. $5$ uses the $60$-day period of amusement installations. $1$ applies the one-year life of a final certificate.",
+  "explanation": "Given: $3$ isolation points (power, control, air), $4$ workers on the machine\nFormula: locks $=$ isolation points $\\times$ workers\nSubstitution: $3 \\times 4$\nAnswer: $12$\n$7$ adds points and workers. $15$ also counts the supervisor, who does not work on the machine. $16$ counts the capacitor as a point to lock, but it is stored energy that is discharged, not a switch or valve.",
   "difficulty": "hard",
   "topic": "Occupational safety and health",
-  "reference": "OSHS Rule 1212.05, temporary certificates (PEC-180)",
+  "reference": "Occupational safety: multiple-point lockout",
   "category": "problem",
   "math": true
  },
  {
   "id": "mtec-166",
-  "question": "A fiesta organizer wants temporary wiring for rides. Under the DOLE safety standard, how long does the temporary certificate for amusement installations last?",
+  "question": "Under the Distribution and Grid Codes, what is a safety tag on a disconnect switch for?",
   "options": [
-   "One hundred twenty days, renewable without limit",
-   "Sixty days, renewable for at most sixty more",
-   "Ninety days with no renewal of any kind",
-   "One full year, the same as a permanent one"
+   "To record the rating and serial number of the equipment",
+   "To warn against interfering with the tagged equipment",
+   "To show the date the equipment was bought and installed",
+   "To certify that the equipment is proven dead and grounded"
   ],
   "answer": 1,
-  "explanation": "OSHS Rule 1212.05 gives $60$ days, renewable for up to $60$ more, to amusement installations. The $120$-day figure is for construction, $90$ days is a holiday lighting figure from another source, and one year is the final inspection certificate.",
+  "explanation": "A safety tag is a label warning against interference with the tagged equipment. It is not a nameplate or purchase record, and it is never proof that conductors are dead: testing and grounding are still needed.",
   "difficulty": "medium",
   "topic": "Occupational safety and health",
-  "reference": "OSHS Rule 1212.05 (PEC-183)",
+  "reference": "Distribution and Grid Code definitions (PEC-226)",
   "category": "theory",
   "math": true
  },
  {
   "id": "mtec-167",
-  "question": "Under the DOLE safety standards, which electrical work may proceed on a layout sketch, materials list and signed statement instead of sealed plans?",
+  "question": "At a utility connection point, a safety coordinator locks a disconnect switch open before a crew works. Under the Distribution Code safety rule, what is done with the key?",
   "options": [
-   "An elevator installation in a small workplace",
-   "Household lighting of $20$ outlets or less",
-   "An industrial plant running at $600\\text{ V}$",
-   "Any commercial building below $500\\text{ kVA}$"
+   "It is left hanging in the lock",
+   "It is secured in a key cabinet",
+   "It is given to the newest helper",
+   "It is taken home until the next shift"
   ],
   "answer": 1,
-  "explanation": "OSHS 1212 and 1214 allow a sketch for household lighting of $20$ outlets or less, or power or heat of $4$ kW or less. Commercial buildings, elevators and industrial plants need sealed plans.",
+  "explanation": "The Distribution and Grid Code rule says that where a disconnect or grounding switch is locked, the key is secured in a key cabinet. A key left in the lock or passed around lets the switch be closed while people are working.",
   "difficulty": "hard",
   "topic": "Occupational safety and health",
-  "reference": "OSHS 1214 (PEC-181)",
+  "reference": "Distribution Code 7.8.5 (PEC-223)",
   "category": "theory",
   "math": true
  },
  {
   "id": "mtec-168",
-  "question": "A company wants power connected to a newly wired workshop before the inspector has visited. What does the OSH Standards rule say?",
+  "question": "A factory's crew and a distribution utility's crew will both work at the connection point. Under the Distribution Code, how are their safety rules handled?",
   "options": [
-   "No connection until final inspection and a safety certificate",
-   "Connection is allowed for thirty days to test the machines",
-   "Connection is allowed if a master electrician signs a note",
-   "Connection is allowed if the breakers are all turned off"
+   "Each follows its own written rules and gives the other a copy",
+   "The factory's crew drops its rules and follows spoken orders",
+   "The larger crew's rules apply to both, with nothing written down",
+   "Neither side needs rules if both coordinators are on the site"
   ],
   "answer": 0,
-  "explanation": "OSHS 1212.02 bars connection of power before final inspection and safety certification. A signed note, a trial period or open breakers do not replace it.",
+  "explanation": "Each party works under its own written safety rules and local safety instructions and gives the other party a copy. Spoken or unwritten arrangements leave no common understanding, and coordinators do not replace the rules.",
   "difficulty": "medium",
   "topic": "Occupational safety and health",
-  "reference": "OSHS 1212.02 (PEC-164)",
+  "reference": "Distribution Code 7.8.1 (PEC-215)",
   "category": "theory"
  },
  {
   "id": "mtec-169",
-  "question": "A co-worker is holding an energized tool and cannot let go. What should be done first?",
+  "question": "A live overhead line has fallen onto wet ground near a crew. How should a person standing nearby get away from it?",
   "options": [
-   "Grab the person firmly by the arm and quickly pull them away from the tool",
-   "Switch off the supply, or unplug it, before touching the person",
-   "Start chest compressions while the person still holds the tool",
-   "Pour water on the floor so that the current drains to ground"
+   "Run away with long strides so as to leave the area in the shortest possible time",
+   "Keep both feet close together and shuffle or hop away without touching anything",
+   "Lie flat on the ground and roll away so that the body is kept low and spread out",
+   "Walk up to the line and drag it aside with a dry stick before leaving the area"
   ],
   "answer": 1,
-  "explanation": "The first aim is to stop the current without becoming a second victim: cut the supply. Touching the victim puts the rescuer in the circuit, water lowers resistance, and CPR comes after the victim is free. This is safe work practice.",
+  "explanation": "Current spreading through the ground makes a voltage difference between points. Keeping the feet together limits the voltage across the body; long strides or lying flat span a larger difference, and nobody should move a fallen line.",
   "difficulty": "medium",
   "topic": "Electrical safety",
-  "reference": "Electric shock first aid (PEC-253), engineering practice",
+  "reference": "Electrical safety: step potential",
   "category": "theory"
  },
  {
   "id": "mtec-170",
-  "question": "A worker is in contact with a live conductor and the switch cannot be found. How may a rescuer separate them?",
+  "question": "A boom truck touches a live line. The operator inside is unhurt, and there is no fire. What should the operator do?",
   "options": [
-   "With bare hands, while standing on one foot to reduce contact",
-   "With a wet broom so that the rescuer's hands stay cool",
-   "With something dry and non-conducting, such as a wooden handle",
-   "With a metal pipe long enough to keep the rescuer at a safe distance"
+   "Step down slowly while holding the door frame until both feet are down",
+   "Climb down the boom to the ground on the side farthest from the line",
+   "Stay in the cab and keep others away until the line is confirmed dead",
+   "Ask a helper on the ground to open the door and pull the operator out"
   ],
   "answer": 2,
-  "explanation": "A dry insulating object keeps current from reaching the rescuer. Metal and wet materials conduct, and bare-hand contact makes the rescuer part of the circuit whatever the footing.",
+  "explanation": "Inside the cab everything is at about the same voltage. Touching the truck and the ground together, or having a helper touch the truck, puts a person between the truck and earth.",
   "difficulty": "medium",
   "topic": "Electrical safety",
-  "reference": "Electric shock first aid (PEC-254), engineering practice",
+  "reference": "Electrical safety: vehicle contact with a live line",
   "category": "theory"
  },
  {
   "id": "mtec-171",
-  "question": "A shock victim has been freed from the source and is not breathing. What comes next?",
+  "question": "A power-factor capacitor bank has just been switched off. What must be done before anyone touches its terminals?",
   "options": [
-   "Give a drink of water and let them rest",
-   "Rub the burned skin with ointment first",
-   "Move them to a warm room and leave them",
-   "Call for medical help and begin CPR"
+   "Touch each terminal with the back of the hand to feel for any charge",
+   "Start at once, since a capacitor holds no voltage once it is switched off",
+   "Short the terminals with a bare screwdriver held in one hand only",
+   "Allow or apply a proper discharge, then test and ground the terminals"
   ],
   "answer": 3,
-  "explanation": "Once the source is removed, call for help and start CPR if the person is not breathing. Drinks, waiting and ointments delay care and may harm.",
+  "explanation": "Capacitors keep a charge after the supply is off. They are discharged through the proper resistor or discharge device, then tested and grounded. A bare tool gives a violent arc, and the hand is never a tester.",
   "difficulty": "medium",
   "topic": "Electrical safety",
-  "reference": "Electric shock first aid (PEC-255), engineering practice",
+  "reference": "Electrical safety: stored charge in capacitors",
   "category": "theory"
  },
  {
   "id": "mtec-172",
-  "question": "You have opened and locked the feeder to a motor control panel. Which step makes the circuit proven safe to touch?",
+  "question": "During a brownout, a house runs a portable generator plugged into a wall outlet, with the main breaker left on. What is the gravest danger of this?",
   "options": [
-   "Test for voltage with a tester proven before and after on a live source",
-   "Look at the breaker handle and confirm that it sits in the OFF position",
-   "Read the single-line diagram again and confirm the breaker number",
-   "Ask the operator whether the machine has stopped turning normally"
+   "The transformer can step it up and electrocute a lineman on a dead line",
+   "The generator will run faster because the utility line gives it no load",
+   "The house meter will run backward and lower the next month's bill",
+   "The lamps will glow dimly because the outlet wiring is too small"
   ],
   "answer": 0,
-  "explanation": "Isolation is verified by testing each conductor with a tester that is proven working before and after, so a dead tester cannot give a false all-clear. Drawings, handle position and a stopped machine can all mislead.",
+  "explanation": "With the main closed, the generator feeds back through the service to the transformer, which steps the voltage up onto the line that linemen believe is dead. A transfer switch isolates the house from the utility. The other effects are minor or do not happen.",
   "difficulty": "hard",
   "topic": "Electrical safety",
-  "reference": "Electrical safety: test before touch",
-  "category": "theory",
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "400 V"
-    },
-    {
-     "kind": "breaker",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "CB (locked off)"
-    },
-    {
-     "kind": "motor",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "M"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ]
-    }
-   ]
-  }
+  "reference": "Electrical safety: generator backfeed",
+  "category": "theory"
  },
  {
   "id": "mtec-173",
@@ -1860,59 +1206,7 @@
   "difficulty": "hard",
   "topic": "Electrical safety",
   "reference": "Electrical safety: lockout",
-  "category": "theory",
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "400 V"
-    },
-    {
-     "kind": "switch",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "Disconnect"
-    },
-    {
-     "kind": "motor",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "M"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ]
-    }
-   ]
-  }
+  "category": "theory"
  },
  {
   "id": "mtec-174",
@@ -1928,106 +1222,38 @@
   "difficulty": "medium",
   "topic": "Electrical safety",
   "reference": "Electrical safety: temporary grounding (PEC-248), engineering practice",
-  "category": "theory",
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "Supply"
-    },
-    {
-     "kind": "switch",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "Open"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      6,
-      3
-     ]
-    },
-    {
-     "kind": "wire",
-     "from": [
-      6,
-      3
-     ],
-     "to": [
-      6,
-      0
-     ]
-    },
-    {
-     "kind": "wire",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      6,
-      0
-     ]
-    }
-   ],
-   "grounds": [
-    [
-     6,
-     0
-    ]
-   ]
-  }
+  "category": "theory"
  },
  {
   "id": "mtec-175",
-  "question": "Temporary grounds are fitted on a line where a lineman will work. Where should they be placed for the best protection?",
+  "question": "Two branch circuits on different lines share one neutral. One breaker is switched off to replace an outlet on that circuit. Why can the neutral at that box still be dangerous?",
   "options": [
-   "Bonded so the worker stays within an equipotential zone",
-   "Just on one phase, because the others share the same pole",
-   "Far down the line so that the worker is away from the clamps",
-   "At the source end only, since the grounding switch is there"
+   "It still carries the other circuit's current, and opening it can put voltage on it",
+   "It stores a charge from the open breaker that only drains away after a whole day",
+   "It is always at full line voltage whenever either of the two breakers is turned off",
+   "It becomes a second ground wire that draws lightning into the box during the work"
   ],
   "answer": 0,
-  "explanation": "Placing and bonding grounds around the work keeps everything the worker touches at about the same potential. Distant grounds leave a voltage difference at the job, one end or one phase leaves the worker exposed.",
+  "explanation": "The neutral is the return path for the circuit left on. Separating it puts the user or the downstream side in series with that load. All conductors that share the neutral should be switched off and tested.",
   "difficulty": "hard",
   "topic": "Electrical safety",
-  "reference": "Electrical safety: equipotential zone (PEC-249), engineering practice",
+  "reference": "Electrical safety: shared neutral",
   "category": "theory"
  },
  {
   "id": "mtec-176",
-  "question": "A grounding cluster has a cut strand and a loose clamp jaw. What should be done before it is used?",
+  "question": "A worker is about to close a large enclosed disconnect switch by its side handle. Where should the worker stand?",
   "options": [
-   "Tag it out of service and use a sound, inspected set",
-   "Use it on the phase that is farthest from the worker",
-   "Wrap the cut strand in tape and place it as usual",
-   "Tighten the jaw by hand and ignore the cut strand"
+   "To the side of the enclosure, with the face turned away, not in front of the door",
+   "Squarely in front of the door, to watch the blades through the gap as they close",
+   "Close against the door, using the body to hold it shut while the handle moves",
+   "Directly below the enclosure, so that any hot parts fall behind the shoulders"
   ],
   "answer": 0,
-  "explanation": "Protective grounding equipment is inspected before use because it must carry fault current. A damaged cable or clamp may fail, whichever phase it goes on.",
+  "explanation": "If a fault is present, closing can blow the door open with an arc flash. Standing to the side and facing away keeps the body out of the blast path, together with suitable protective equipment.",
   "difficulty": "medium",
   "topic": "Electrical safety",
-  "reference": "Electrical safety: grounding equipment inspection (PEC-250), engineering practice",
+  "reference": "Electrical safety: operating switchgear",
   "category": "theory"
  },
  {
@@ -2053,18 +1279,18 @@
  },
  {
   "id": "mtec-178",
-  "question": "The ground rod arrangement shown measures well above the $25\\,\\Omega$ limit after installation. What does the Philippine Electrical Code call for with a single rod?",
+  "question": "The resistance to earth of the item shown is to be measured by itself with a fall-of-potential tester. The system is safely de-energized. What must be done at the clamp first?",
   "options": [
-   "Replace the rod with a shorter one of the same size",
-   "Supplement it with at least one more electrode",
-   "Disconnect the grounding conductor from the panel",
-   "Accept it, since any single rod is good enough"
+   "Add a second wire from the clamp to the neutral so the reading is more stable",
+   "Disconnect the grounding conductor so that other earth paths are not included",
+   "Paint the clamp and rod top so that stray current cannot enter the test leads",
+   "Leave everything bonded, since parallel paths raise the reading of this one item"
   ],
   "answer": 1,
-  "explanation": "A single rod, pipe or plate that does not reach $25\\,\\Omega$ or less must be supplemented by one more electrode. A shorter rod raises resistance, disconnecting removes the ground, and a single rod is not accepted above the limit.",
+  "explanation": "With the conductor attached, water pipes, the neutral and other electrodes are in parallel and make the reading falsely low. It is disconnected only when safe, and restored right after the test.",
   "difficulty": "hard",
   "topic": "Electrical safety",
-  "reference": "PEC-069 (PEC Part 1, Art. 2.50.3.7)",
+  "reference": "Test practice: isolating a ground rod",
   "category": "theory",
   "math": true,
   "figure": {
@@ -2075,100 +1301,49 @@
  },
  {
   "id": "mtec-179",
-  "question": "Under the PEC, rod electrodes must have at least $2\\,400\\text{ mm}$ in contact with soil. A rod of $3\\,000\\text{ mm}$ is driven with $450\\text{ mm}$ left above ground. By how much does the buried length exceed the minimum?",
+  "question": "A crew rule keeps every part of a boom at least $3\\text{ m}$ from a live line. The boom tip is $1.2\\text{ m}$ to the side of the line and $1.6\\text{ m}$ below it. By how much is the rule violated?",
   "options": [
-   "$1{,}950\\text{ mm}$",
-   "$2{,}550\\text{ mm}$",
-   "$150\\text{ mm}$",
-   "$600\\text{ mm}$"
+   "$0.2\\text{ m}$",
+   "$1.4\\text{ m}$",
+   "$1.0\\text{ m}$",
+   "$1.8\\text{ m}$"
   ],
   "answer": 2,
-  "explanation": "Given: rod $3\\,000$ mm, $450$ mm exposed, minimum $2\\,400$ mm\nFormula: excess $= (L - L_{exposed}) - 2400$\nSubstitution: $2550 - 2400$\nAnswer: $150\\text{ mm}$\n$600\\text{ mm}$ forgets the part left above ground. $2{,}550\\text{ mm}$ is the buried length itself, not the excess over the minimum. $1{,}950\\text{ mm}$ subtracts the exposed part from the minimum instead of from the rod.",
+  "explanation": "Given: $1.2$ m sideways, $1.6$ m below, limit $3$ m\nFormula: distance $= \\sqrt{x^2 + y^2}$; shortfall $=$ limit $-$ distance\nSubstitution: $3 - \\sqrt{1.44 + 2.56} = 3 - 2.0$\nAnswer: $1.0\\text{ m}$\n$0.2\\text{ m}$ adds the two offsets as if in one straight line. $1.4\\text{ m}$ uses only the vertical offset. $1.8\\text{ m}$ uses only the sideways offset.",
   "difficulty": "medium",
   "topic": "Electrical safety",
-  "reference": "PEC-070 (PEC Part 1, Art. 2.50)",
+  "reference": "Electrical safety: distance from live lines",
   "category": "problem",
   "math": true
  },
  {
   "id": "mtec-180",
-  "question": "A worker's body resistance is about $1\\,000\\,\\Omega$ with wet skin. If the person touches a $230\\text{ V}$ conductor and ground, about what current flows through the body?",
+  "question": "A $230\\text{ V}$ line faults to a motor frame. The line conductor to the fault has $0.30\\,\\Omega$, and the frame's ground path has $0.20\\,\\Omega$ plus a loose lug of $0.50\\,\\Omega$. Before protection opens, what voltage is on the frame to the source ground? Neglect other resistance.",
   "options": [
-   "$2\\text{ mA}$",
-   "$4{,}348\\text{ mA}$",
-   "$230\\text{ mA}$",
-   "$115\\text{ mA}$"
+   "$92\\text{ V}$",
+   "$69\\text{ V}$",
+   "$161\\text{ V}$",
+   "$230\\text{ V}$"
   ],
   "answer": 2,
-  "explanation": "Given: $230$ V, $1\\,000\\,\\Omega$\nFormula: $I = V/R$\nSubstitution: $0.23$ A $= 230$ mA\nAnswer: $230\\text{ mA}$\n$115\\text{ mA}$ counts the body resistance twice, as if entry and exit were added again. $2\\text{ mA}$ uses a dry-skin resistance of $100$ k$\\Omega$. $4{,}348\\text{ mA}$ inverts Ohm's law. This is far above the level that can stop the heart.",
+  "explanation": "Given: $230$ V, line $0.30\\,\\Omega$, ground path $0.20 + 0.50\\,\\Omega$\nFormula: $V_{frame} = V\\dfrac{R_g}{R_{line} + R_g}$\nSubstitution: $230 \\times 0.70/1.00$\nAnswer: $161\\text{ V}$\n$92\\text{ V}$ leaves out the loose lug. $69\\text{ V}$ is the drop along the line conductor, not the frame voltage. $230\\text{ V}$ assumes the whole supply stays on the frame.",
   "difficulty": "hard",
   "topic": "Electrical safety",
-  "reference": "Electrical safety: shock current",
+  "reference": "Electrical safety: touch voltage on a faulted frame",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "230 V"
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "Body 1000 Ω"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ]
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-181",
-  "question": "A shop's ladder rule keeps the base out one quarter of the working length. The ladder reaches a height of $4.8\\text{ m}$ up to where it rests. About how far from the wall should the base be if the ladder length used is $5.0\\text{ m}$?",
+  "question": "A shop rule keeps a ladder's base out one quarter of its working length, measured from the foot to the point where it rests. A $6.0\\text{ m}$ ladder extends $1.0\\text{ m}$ above that point. How far from the wall should the base be?",
   "options": [
-   "$0.20\\text{ m}$",
+   "$1.00\\text{ m}$",
    "$1.25\\text{ m}$",
-   "$1.73\\text{ m}$",
-   "$2.40\\text{ m}$"
+   "$1.50\\text{ m}$",
+   "$1.75\\text{ m}$"
   ],
   "answer": 1,
-  "explanation": "Given: working length $5.0$ m, rule one quarter\nFormula: base $= L/4$\nSubstitution: $5.0/4$\nAnswer: $1.25\\text{ m}$\n$2.40\\text{ m}$ takes half of the height. $0.20\\text{ m}$ subtracts the height from the length. $1.73\\text{ m}$ applies the one-quarter rule to a length found by adding the squares.",
+  "explanation": "Given: ladder $6.0$ m, $1.0$ m above the support, rule one quarter\nFormula: base $= (L - \\text{projection})/4$\nSubstitution: $(6.0 - 1.0)/4$\nAnswer: $1.25\\text{ m}$\n$1.50\\text{ m}$ uses the whole ladder length. $1.75\\text{ m}$ adds the projection instead of subtracting it. $1.00\\text{ m}$ subtracts the projection twice.",
   "difficulty": "hard",
   "topic": "Electrical safety",
   "reference": "Electrical safety: ladder safety",
@@ -2194,7 +1369,7 @@
  },
  {
   "id": "mtec-183",
-  "question": "A $15\\text{ A}$ breaker protects a circuit that carries a heater of $2\\,000\\text{ W}$ and a $1\\,200\\text{ W}$ kettle, both at $230\\text{ V}$. By how many amperes is the breaker rating exceeded?",
+  "question": "A $2\\,500\\text{ W}$ heater and a $1\\,500\\text{ W}$ kettle are both plugged into one $230\\text{ V}$ circuit protected by a $15\\text{ A}$ breaker. By how many amperes is the breaker rating exceeded?",
   "options": [
    "$2.4\\text{ A}$",
    "$8.5\\text{ A}$",
@@ -2207,93 +1382,7 @@
   "topic": "Electrical safety",
   "reference": "Electrical safety: circuit loading",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "230 V"
-    },
-    {
-     "kind": "breaker",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "15 A"
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "2500 W"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      6,
-      3
-     ]
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      6,
-      3
-     ],
-     "to": [
-      6,
-      0
-     ],
-     "label": "1500 W"
-    },
-    {
-     "kind": "wire",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      3,
-      0
-     ]
-    },
-    {
-     "kind": "wire",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      6,
-      0
-     ]
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-184",
@@ -2313,34 +1402,34 @@
  },
  {
   "id": "mtec-185",
-  "question": "Under the PEC, which receptacles in a house need ground-fault circuit-interrupter protection?",
+  "question": "The third pin of a power drill's plug has been cut off so it fits a two-slot outlet. The drill has a metal body. What is the hazard?",
   "options": [
-   "Only those feeding a water heater",
-   "Bathroom and outdoor receptacles",
-   "Only those on the lighting circuit",
-   "Bedroom and hallway receptacles"
+   "The drill draws double current because it has lost one of its conductors",
+   "A fault to the body has no ground path, so the user can receive the shock",
+   "The motor turns in the reverse direction because the plug is now two-pin",
+   "The breaker trips at once because the metal body is no longer connected"
   ],
   "answer": 1,
-  "explanation": "The code requires it for receptacles in dwelling-unit bathrooms and outdoors. Bedrooms are tied to arc-fault protection instead, and neither water heaters nor lighting circuits are what these rules name.",
+  "explanation": "The third pin grounds the metal body so that a fault operates the protection. Without it the body can stay live until someone touches it and earth. Current, rotation and normal breaker operation are unchanged.",
   "difficulty": "medium",
   "topic": "Electrical safety",
-  "reference": "PEC-033 and PEC-034 (PEC Part 1, Art. 2.10)",
+  "reference": "Electrical safety: cord-connected tools",
   "category": "theory"
  },
  {
   "id": "mtec-186",
-  "question": "Why is the metal frame of a motor bonded to the equipment grounding conductor?",
+  "question": "Work must be done inside a panel next to bare live parts that cannot be switched off. Which measure best keeps a tool or hand from reaching them?",
   "options": [
-   "So the motor starts with a lower current from the supply",
-   "So a live-to-frame fault trips protection instead of leaving it live",
-   "So the frame can be used as a return path for normal load current",
-   "So the neutral can be disconnected while the motor is running"
+   "Hang a ribbon near the panel to remind the worker that parts are live",
+   "Fix rated insulating blankets or barriers over the exposed live parts",
+   "Lay sheets of dry newspaper over the live parts and tape the edges",
+   "Ask a helper to hold the worker's arm whenever it gets too close"
   ],
   "answer": 1,
-  "explanation": "Grounding the frame gives fault current a low-resistance path that operates the breaker and keeps touch voltage low. It does not affect starting current, replace the neutral or carry normal current.",
+  "explanation": "Rated insulating covers put a tested barrier between the worker and the live parts. A ribbon gives no physical protection, paper has no insulation rating, and a helper who holds the arm can be shocked too.",
   "difficulty": "medium",
   "topic": "Electrical safety",
-  "reference": "Electrical safety: equipment grounding",
+  "reference": "Electrical safety: insulating barriers",
   "category": "theory"
  },
  {
@@ -2462,72 +1551,35 @@
  },
  {
   "id": "mtec-193",
-  "question": "A utility delivers the same power to a village over the same line. Raising the line voltage from $13.8\\text{ kV}$ to $34.5\\text{ kV}$ at the same power factor changes the line copper loss to what percentage of before?",
+  "question": "A conduit must be offset $150\\text{ mm}$ to pass a beam, using two $30^\\circ$ bends. How far apart should the two bend marks be, ignoring shrink?",
   "options": [
-   "$16.0\\%$",
-   "$60.0\\%$",
-   "$40.0\\%$",
-   "$84.0\\%$"
+   "$300\\text{ mm}$",
+   "$75\\text{ mm}$",
+   "$173\\text{ mm}$",
+   "$260\\text{ mm}$"
   ],
   "answer": 0,
-  "explanation": "Given: $13.8$ kV raised to $34.5$ kV\nFormula: loss $\\propto 1/V^2$\nSubstitution: $(13.8/34.5)^2 = 0.16$\nAnswer: $16.0\\%$\n$40.0\\%$ follows the current ratio without squaring. $84.0\\%$ is the percentage saved, not the remainder. $60.0\\%$ is the reduction in current only.",
+  "explanation": "Given: offset $150$ mm, bends of $30^\\circ$\nFormula: spacing $= \\dfrac{\\text{offset}}{\\sin\\theta}$\nSubstitution: $150/0.5$\nAnswer: $300\\text{ mm}$\n$75\\text{ mm}$ multiplies by the sine. $173\\text{ mm}$ divides by the cosine. $260\\text{ mm}$ divides by the tangent, which gives the run along the wall, not the length of conduit between bends.",
   "difficulty": "hard",
   "topic": "Other technical subjects",
-  "reference": "Trade knowledge: transmission voltage and losses",
+  "reference": "Trade knowledge: conduit offsets",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "oneline",
-   "buses": [
-    {
-     "id": "1",
-     "x": 0,
-     "y": 0,
-     "label": "Substation"
-    },
-    {
-     "id": "2",
-     "x": 4,
-     "y": 0,
-     "label": "Village"
-    }
-   ],
-   "branches": [
-    {
-     "from": "1",
-     "to": "2",
-     "kind": "line"
-    }
-   ],
-   "devices": [
-    {
-     "bus": "1",
-     "kind": "grid",
-     "side": "left"
-    },
-    {
-     "bus": "2",
-     "kind": "load",
-     "side": "right",
-     "label": "Load"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-194",
-  "question": "A room is to have an average of $300\\text{ lux}$ over $48\\text{ m}^2$. With a combined utilization and maintenance factor of $0.6$, and lamps of $3\\,000\\text{ lm}$ each, how many lamps are needed?",
+  "question": "A guy wire runs from a point $8\\text{ m}$ up a pole to an anchor $6\\text{ m}$ from its base on level ground. Allowing $0.75\\text{ m}$ extra at each end for fastening, how much wire should be cut?",
   "options": [
-   "$3\\text{ lamps}$",
-   "$8\\text{ lamps}$",
-   "$14\\text{ lamps}$",
-   "$5\\text{ lamps}$"
+   "$10.0\\text{ m}$",
+   "$11.5\\text{ m}$",
+   "$15.5\\text{ m}$",
+   "$9.5\\text{ m}$"
   ],
   "answer": 1,
-  "explanation": "Given: $300$ lux, $48$ m², factor $0.6$, $3\\,000$ lm\nFormula: $N = \\dfrac{EA}{f \\times \\text{lm}}$\nSubstitution: $14\\,400/1800$\nAnswer: $8\\text{ lamps}$\n$5\\text{ lamps}$ leaves out the utilization and maintenance factor. $3\\text{ lamps}$ multiplies by the factor instead of dividing. $14\\text{ lamps}$ applies the factor twice.",
+  "explanation": "Given: height $8$ m, lead $6$ m, $0.75$ m at each of two ends\nFormula: $L = \\sqrt{h^2 + d^2} + 2a$\nSubstitution: $10 + 1.5$\nAnswer: $11.5\\text{ m}$\n$10.0\\text{ m}$ leaves out the fastening allowance. $15.5\\text{ m}$ adds height and lead instead of using the slant length. $9.5\\text{ m}$ adds the allowance to the height alone.",
   "difficulty": "medium",
   "topic": "Other technical subjects",
-  "reference": "Trade knowledge: lumen method",
+  "reference": "Trade knowledge: guy wire length",
   "category": "problem",
   "math": true
  },
@@ -2566,89 +1618,36 @@
  },
  {
   "id": "mtec-197",
-  "question": "A surge arrester is installed at a distribution transformer. Where should it be connected and why?",
+  "question": "After cutting rigid metal conduit, why is the inside of the cut end reamed before wires are pulled?",
   "options": [
-   "Between line and ground near the transformer, to divert surges",
-   "In series with the neutral conductor, to limit the load current",
-   "In series with the line feeding the transformer, to stop surges",
-   "Between the two secondary lines only, to hold the voltage steady"
+   "To remove sharp burrs that would cut the wire insulation",
+   "To widen the conduit so that it may carry more circuits",
+   "To polish the metal so that it conducts heat away faster",
+   "To thin the end so that the coupling threads on by hand"
   ],
   "answer": 0,
-  "explanation": "An arrester stays nonconducting at normal voltage and passes high surge voltages to ground, so it is placed close to the protected equipment between line and ground. It is not a series device, voltage regulator or current limiter.",
+  "explanation": "Cutting leaves a sharp inner edge that can skin insulation and cause a ground fault. Reaming removes it. It does not change conduit capacity, cooling or the threading of the coupling.",
   "difficulty": "medium",
   "topic": "Other technical subjects",
-  "reference": "Trade knowledge: lightning arresters",
+  "reference": "Trade knowledge: conduit preparation",
   "category": "theory"
  },
  {
   "id": "mtec-198",
-  "question": "A $2\\,400\\text{ W}$ load at $230\\text{ V}$ is supplied through a circuit whose two wires have a total resistance of $0.60\\,\\Omega$. Taking the load current as $2400/230$, what is the voltage drop in the wires as a percentage of $230\\text{ V}$?",
+  "question": "A reel holds $16.8\\text{ kg}$ of wire that weighs $42\\text{ g}$ per metre. Each circuit run needs two wires, each $16\\text{ m}$ long. How many complete runs can be pulled from the reel?",
   "options": [
-   "$1.36\\%$",
-   "$2.72\\%$",
-   "$5.44\\%$",
-   "$6.26\\%$"
+   "$25$",
+   "$12$",
+   "$13$",
+   "$6$"
   ],
   "answer": 1,
-  "explanation": "Given: $2\\,400$ W, $230$ V, $0.60\\,\\Omega$ total\nFormula: drop $\\% = \\dfrac{IR}{V} \\times 100$\nSubstitution: $I = 10.43$ A; drop $6.26$ V\nAnswer: $2.72\\%$\n$5.44\\%$ doubles the total resistance again. $1.36\\%$ uses only half of the total resistance, that of one wire. $6.26\\%$ is the drop in volts, not a percentage.",
+  "explanation": "Given: $16.8$ kg, $42$ g/m, two wires of $16$ m per run\nFormula: runs $= \\dfrac{\\text{mass}/\\text{mass per metre}}{2 \\times 16}$, rounded down\nSubstitution: $400/32 = 12.5$\nAnswer: $12$\n$25$ counts only one wire per run. $13$ rounds up, but the last run would be incomplete. $6$ doubles the two-wire length again.",
   "difficulty": "hard",
   "topic": "Other technical subjects",
-  "reference": "Trade knowledge: percent voltage drop",
+  "reference": "Trade knowledge: wire estimate",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "circuit",
-   "elements": [
-    {
-     "kind": "ac-source",
-     "from": [
-      0,
-      0
-     ],
-     "to": [
-      0,
-      3
-     ],
-     "label": "230 V"
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      0,
-      3
-     ],
-     "to": [
-      3,
-      3
-     ],
-     "label": "0.30 Ω"
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      3,
-      3
-     ],
-     "to": [
-      3,
-      0
-     ],
-     "label": "2400 W"
-    },
-    {
-     "kind": "resistor",
-     "from": [
-      3,
-      0
-     ],
-     "to": [
-      0,
-      0
-     ],
-     "label": "0.30 Ω"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mtec-199",

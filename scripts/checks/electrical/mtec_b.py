@@ -3,7 +3,6 @@ from math import acos, atan, ceil, cos, floor, pi, sin, sqrt, tan
 
 from netlist import par, solve
 
-
 def mtec_102():
     r1,r10=150,390
     ans=r10/r1
@@ -26,14 +25,13 @@ def mtec_111():
     return ans
 
 def mtec_112():
-    a,b,c=13,14,18
-    m=(a+b+c)/3
-    ans=(c-m)/m*100
+    R, t1, t2 = 80, 60, 40
+    ans = R * 2 ** ((t1 - t2) / 10)
     return ans
 
 def mtec_114():
-    n,d,D=1740,150,450
-    ans=n*d/D
+    interval, h, d = 2000, 16, 25
+    ans = interval / (h * d)
     return ans
 
 def mtec_117():
@@ -47,13 +45,13 @@ def mtec_118():
     return ans
 
 def mtec_124():
-    Im,Rm,I=0.001,100,0.005
-    ans=Im*Rm/(I-Im)
+    R, r = 0.84, 5.3
+    ans = R / (2 * r / 1000)
     return ans
 
 def mtec_125():
-    Vm,Rm,V=50,10000,300
-    ans=Rm*(V/Vm-1)
+    rng, fs, p = 250, 50, 46
+    ans = p * rng / fs
     return ans
 
 def mtec_126():
@@ -62,8 +60,8 @@ def mtec_126():
     return ans
 
 def mtec_129():
-    P0,V,I=1472,230,8.0
-    ans=P0/(V*I)
+    I, pct, n, step = 200.0, 1, 3, 0.1
+    ans = I * pct / 100 + n * step
     return ans
 
 def mtec_131():
@@ -72,14 +70,13 @@ def mtec_131():
     return ans
 
 def mtec_132():
-    f,P0=57,4
-    ans=120*f/P0
+    V, R = 500, 2e6
+    ans = V / R * 1000
     return ans
 
 def mtec_135():
-    n,P0,f=1152,6,60
-    Ns=120*f/P0
-    ans=(Ns-n)/Ns*100
+    A, V, n, p = 5, 300, 150, 87
+    ans = p * A * V / n
     return ans
 
 def mtec_136():
@@ -88,8 +85,8 @@ def mtec_136():
     return ans
 
 def mtec_151():
-    d,rate=12,100000
-    ans=d*rate
+    n, w, V, use, hours = 12, 18, 24, 0.6, 1
+    ans = n * w * hours / (V * use)
     return ans
 
 def mtec_152():
@@ -98,8 +95,8 @@ def mtec_152():
     return ans
 
 def mtec_153():
-    n,hrs=2,400000
-    ans=n*1e6/hrs
+    f, s = 8.0, 480
+    ans = s / f
     return ans
 
 def mtec_154():
@@ -113,23 +110,23 @@ def mtec_161():
     return ans
 
 def mtec_165():
-    need,period=300,120
-    ans=ceil(need/period)
+    points, workers = 3, 4
+    ans = points * workers
     return ans
 
 def mtec_179():
-    rod,out,mn=3000,450,2400
-    ans=rod-out-mn
+    x, y, lim = 1.2, 1.6, 3
+    ans = lim - sqrt(x * x + y * y)
     return ans
 
 def mtec_180():
-    V,R=230,1000
-    ans=V/R*1000
+    V, Rl, Rg = 230, 0.30, 0.20 + 0.50
+    ans = V * Rg / (Rl + Rg)
     return ans
 
 def mtec_181():
-    L,h=5.0,4.8
-    ans=L/4
+    L, over = 6.0, 1.0
+    ans = (L - over) / 4
     return ans
 
 def mtec_182():
@@ -143,13 +140,13 @@ def mtec_183():
     return ans
 
 def mtec_193():
-    a,b=13.8,34.5
-    ans=(a/b)**2*100
+    off, ang = 150, 30
+    ans = off / sin(ang * pi / 180)
     return ans
 
 def mtec_194():
-    E,A,f,lm=300,48,0.6,3000
-    ans=ceil(E*A/(f*lm))
+    h, d, a = 8, 6, 0.75
+    ans = sqrt(h * h + d * d) + 2 * a
     return ans
 
 def mtec_195():
@@ -158,8 +155,8 @@ def mtec_195():
     return ans
 
 def mtec_198():
-    P0,V,R=2400,230,0.60
-    ans=P0/V*R/V*100
+    kg, g, L = 16.8, 42, 16
+    ans = floor(kg * 1000 / g / (2 * L))
     return ans
 
 def mtec_199():
