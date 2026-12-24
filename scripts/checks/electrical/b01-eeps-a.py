@@ -132,3 +132,174 @@ def eeps_b01_025():
     z2=-1j/(w*100e-12); z3=300.0; z4=1/(1/318.0+1j*w*0.5e-6)
     zx=z2*z3/z4   # balance: zx/z2 = z3/z4
     return zx.real/abs(zx.imag)
+
+
+def eeps_b01_027():
+    # solve Xp+Xs=.08, Xp+Xt=.10, Xs+Xt=.14
+    total=(0.08+0.10+0.14)/2
+    return total-0.08
+
+
+def eeps_b01_028():
+    def v(t): return sum(230*sqrt(2)*sin(t-k*2*pi/3)+12*sqrt(2)*sin(3*(t-k*2*pi/3)) for k in range(3))
+    n=3600
+    return sqrt(sum(v(2*pi*i/n)**2 for i in range(n))/n)
+
+
+def eeps_b01_029():
+    v,i=solve([('V','a',0,240+0j),('V','b',0,230+0j),('R','a','x',0.05+0.5j),('R','x','b',0.05+0.5j)])
+    return abs(i[2])
+
+
+def eeps_b01_030():
+    flux_start = 0.40*30e-4*cos(0)
+    flux_end = 0.40*30e-4*cos(pi)
+    return 200*(flux_start-flux_end)/(15+5)*1000
+
+
+def eeps_b01_031():
+    c=[1,2,3,8,2]
+    x=[0.4+0.9j,-0.7+0.3j,0.2-1.1j,-1.3-0.2j]
+    for _ in range(500):
+        for i in range(4):
+            p=sum(a*x[i]**(4-k) for k,a in enumerate(c)); q=1
+            for j in range(4):
+                if j!=i: q*=x[i]-x[j]
+            x[i]-=p/q
+    return sum(1 for r in x if r.real>1e-9)
+
+
+def eeps_b01_032():
+    # mesh equations
+    a11,a12,a21,a22 = 10+20j, -30j, -30j, 80+80j
+    det=a11*a22-a12*a21
+    return abs((-a21*100)/det)
+
+
+def eeps_b01_033():
+    rcr = 5*2.5*20/(12*8)
+    cu = 0.56 + (3-rcr)/(3-2)*0.18
+    return ceil(750*12*8/(5000*cu*0.75))
+
+
+def eeps_b01_034():
+    ifl = 15e6/(sqrt(3)*69e3)
+    return 1.30*ifl/(200/5)
+
+
+def eeps_b01_035():
+    parts=[]
+    node=lambda i: 0 if i==0 else 'n%d'%i
+    for i in range(8):
+        for b in (1,2,4):
+            if not i&b: parts.append(('R',node(i),node(i|b),6))
+    parts.append(('I',0,node(1),1))
+    v,_=solve(parts)
+    return v[node(1)]
+
+
+def eeps_b01_036():
+    n=100000; s=0
+    for k in range(n):
+        t=2*pi*k/n
+        ph=[400*sqrt(2/3)*sin(t-j*2*pi/3) for j in range(3)]
+        s+=max(ph)-min(ph)
+    return s/n
+
+
+def eeps_b01_037():
+    pin=0.010**2/50e3
+    pout=4.0**2/8
+    return 10*log10(pout/pin)
+
+
+def eeps_b01_038():
+    q = 300*tan(acos(0.70)) - 300*tan(acos(0.90))
+    return q*900/18000
+
+
+def eeps_b01_039():
+    Y = 2.0/230
+    G = 120/230**2
+    return 1/sqrt(Y*Y-G*G)
+
+
+def eeps_b01_040():
+    day = 80*5.0*0.20*0.78
+    return day*30
+
+
+def eeps_b01_041():
+    Xs = 13.8**2/400
+    Xc = 13.8**2/20
+    return sqrt(Xc/Xs)
+
+
+def eeps_b01_042():
+    w,T,L,h=10,15000,300,8
+    y=lambda x,x0: w*(x-x0)**2/(2*T)
+    lo,hi=0.0,300.0
+    for _ in range(100):
+        m=(lo+hi)/2
+        if y(L,m)-y(0,m)>h: lo=m
+        else: hi=m
+    return lo
+
+
+def eeps_b01_043():
+    # Biot-Savart around the four sides, numerically
+    a,I=0.20,10; h=a/2; n=20000; s=0
+    for k in range(n):
+        x=-h+(k+0.5)*a/n
+        s+=h*(a/n)/(x*x+h*h)**1.5
+    return 4*4e-7*pi*I/(4*pi)*s*1e6
+
+
+def eeps_b01_044():
+    E=1.50
+    while E*1.0/0.9 >= 1.0: E-=1e-5
+    return (1.50-E)/1.50*100
+
+
+def eeps_b01_045():
+    i,t,h=100/25,0.0,1e-6
+    while i<8.0:
+        i+=h*(100-10*i)/0.5; t+=h
+    return t*1000
+
+
+def eeps_b01_046():
+    k = 480/(60*1.0)
+    return k*50*1.10
+
+
+def eeps_b01_047():
+    return 52*115/100
+
+
+def eeps_b01_048():
+    P,Pm=0.9,1.8
+    d0=asin(P/Pm); dmax=pi-d0
+    def area(dc):
+        n=2000
+        A1=sum(P-0.4*Pm*sin(d0+(k+0.5)*(dc-d0)/n) for k in range(n))*(dc-d0)/n
+        A2=sum(Pm*sin(dc+(k+0.5)*(dmax-dc)/n)-P for k in range(n))*(dmax-dc)/n
+        return A2-A1
+    lo,hi=d0,dmax
+    for _ in range(60):
+        m=(lo+hi)/2
+        if area(m)>0: lo=m
+        else: hi=m
+    return degrees(lo)
+
+
+def eeps_b01_049():
+    side=1000*0.8**2/4
+    total=1000+2*side
+    return (total-side)/total*100
+
+
+def eeps_b01_050():
+    T=30.0; h=30/100000
+    for _ in range(100000): T+=h*(100-T)/20
+    return T
