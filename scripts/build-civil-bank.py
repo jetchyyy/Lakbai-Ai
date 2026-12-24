@@ -85,6 +85,8 @@ def check(stem):
                     errors.append(f'{g["id"]}: clue max 80, meaning max 90 characters')
                 if a in g['clue'].upper() or re.search(rf'\b{a}\b', g['meaning'], re.I):
                     errors.append(f'{g["id"]}: clue or meaning contains the answer')
+        if kind == 'lightning':
+            errors += [f'{i["id"]}: correction is too short' for i in items if len(i.get('correction', '')) <= 10]
         if kind == 'lightning' and items and not 0.35 <= sum(i['isTrue'] for i in items) / len(items) <= 0.65:
             errors.append('lightning: 35-65% must be true')
     for e in errors:
