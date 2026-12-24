@@ -100,3 +100,74 @@ def esas_256():
     for left in (8, 7, 6):
         book -= 450_000 * left / sum(range(1, 9))
     return book
+
+
+def esas_257():
+    deposit = (1_500_000 - 150_000) / sum(1.07 ** k for k in range(10))
+    fund = 0
+    for _ in range(6):
+        fund = fund * 1.07 + deposit
+    return 1_500_000 - fund
+
+
+def esas_258():
+    return (900_000 - 60_000) / 12_000 * 2_100
+
+
+def esas_259():
+    return _pv(0.09, [-650_000] + [120_000] * 7 + [200_000])
+
+
+def esas_260():
+    def yearly(price, eff):
+        return price * _crf(0.10, 10) + 22 * 0.746 / eff * 4_000 * 10.00
+    return yearly(45_000, 0.88) - yearly(62_000, 0.93)
+
+
+def esas_261():
+    def yearly(h, price, eff):
+        return price * _crf(0.12, 8) + 15 * 0.746 / eff * h * 11.00
+    return _bisect(lambda h: yearly(h, 38_000, 0.915) - yearly(h, 26_000, 0.855), 1, 8760)
+
+
+def esas_262():
+    left = 480_000
+    for year, saving in enumerate([90_000, 120_000, 150_000, 180_000, 180_000]):
+        if saving >= left:
+            return year + left / saving
+        left -= saving
+
+
+def esas_263():
+    left = 650_000
+    for year in range(1, 20):
+        now = 200_000 / 1.10 ** year
+        if now >= left:
+            return year - 1 + left / now
+        left -= now
+
+
+def esas_264():
+    benefits = _pv(0.10, [0] + [1_100_000] * 15)
+    costs = 5_200_000 + _pv(0.10, [0] + [240_000] * 15)
+    return benefits / costs
+
+
+def esas_265():
+    return _bisect(lambda r: _pv(r, [-500_000] + [130_000] * 6), 0.01, 0.6) * 100
+
+
+def esas_266():
+    return _pv(0.04, [0] + [2_500] * 11 + [52_500])
+
+
+def esas_267():
+    return 2_400_000 + 90_000 / 0.08 + sum(600_000 / 1.08 ** (10 * k) for k in range(1, 100))
+
+
+def esas_268():
+    return (1.08 * 1.05 - 1) * 100
+
+
+def esas_269():
+    return 2_000_000 / 1.06 ** 8

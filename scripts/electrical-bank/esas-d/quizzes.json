@@ -270,5 +270,274 @@
     "reference": "Engineering economy: sum-of-years-digits",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "esas-257",
+    "question": "A 1,500 kVA pad-mounted transformer costs ₱1,500,000 and has a salvage value of ₱150,000 after 10 years. Using the sinking fund method at 7% interest, what is its book value at the end of year 6?",
+    "options": [
+      "₱913,742",
+      "₱801,055",
+      "₱698,945",
+      "₱690,000"
+    ],
+    "answer": 1,
+    "explanation": "Given: $C = 1\\,500\\,000$, $S = 150\\,000$, $n = 10$, $i = 0.07$, $t = 6$\nFormula: $d = (C - S)\\dfrac{i}{(1+i)^n - 1}$; $D_t = d\\dfrac{(1+i)^t - 1}{i}$; $BV = C - D_t$\nSubstitution: $d = 97{,}710$; $D_6 = 698{,}945$; $BV = 1\\,500\\,000 - 698{,}945$\nAnswer: ₱801,055\n₱698,945 is the accumulated depreciation. ₱690,000 is the straight-line book value. ₱913,742 subtracts six deposits without the interest they earn.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: sinking fund depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-258",
+    "question": "A testing laboratory's high-voltage test set costs ₱900,000, has a salvage value of ₱60,000 and is expected to run 12,000 test cycles in its life. Using the units-of-production method, what is the depreciation for a year with 2,100 cycles?",
+    "options": [
+      "₱157,500",
+      "₱147,000",
+      "₱693,000",
+      "₱97,500"
+    ],
+    "answer": 1,
+    "explanation": "Given: $C = 900\\,000$, $S = 60\\,000$, total output 12,000, year's output 2,100\nFormula: $d = (C - S)\\dfrac{\\text{output}}{\\text{total output}}$\nSubstitution: $d = 840\\,000(2100/12\\,000)$\nAnswer: ₱147,000\n₱157,500 ignores the salvage value. ₱97,500 subtracts the whole salvage value from one year's share. ₱693,000 is the value of the remaining cycles, not this year's charge.",
+    "difficulty": "easy",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: units of production",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-259",
+    "question": "A rooftop PV system costs ₱650,000, saves ₱120,000 in energy at the end of each year for 8 years, and is worth ₱80,000 at the end of year 8. At a MARR of 9%, what is its net present worth?",
+    "options": [
+      "₱54,328",
+      "₱390,000",
+      "₱94,178",
+      "₱14,178"
+    ],
+    "answer": 0,
+    "explanation": "Given: cost 650,000, saving 120,000 for 8 years, salvage 80,000, $i = 0.09$\nFormula: NPW $= -C + A(P/A) + S(1+i)^{-8}$\nSubstitution: $-650\\,000 + 120\\,000(5.5348) + 80\\,000/1.09^8$\nAnswer: ₱54,328\n₱14,178 omits the salvage value. ₱390,000 ignores the time value of money. ₱94,178 adds the salvage without discounting it.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: net present worth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-260",
+    "question": "A 22 hp motor runs at full load 4,000 hours a year with energy at ₱10.00/kWh. A standard motor costs ₱45,000 at 88% efficiency; a premium motor costs ₱62,000 at 93% efficiency. Both last 10 years with no salvage, MARR is 10%, and 1 hp = 746 W. How much does the premium motor save in equivalent annual cost?",
+    "options": [
+      "₱37,341",
+      "₱38,408",
+      "₱40,108",
+      "₱30,057"
+    ],
+    "answer": 0,
+    "explanation": "Given: output $22(746) = 16.41$ kW, 4,000 h, ₱10/kWh, $n = 10$, $i = 0.10$\nFormula: annual cost $= P(A/P) + \\dfrac{P_{out}}{\\eta}(\\text{hours})(\\text{rate})$\nSubstitution: standard ₱753,324; premium ₱715,983\nAnswer: the saving is ₱37,341 a year\n₱40,108 counts the energy saved and ignores the higher first cost. ₱30,057 applies the 5-point efficiency difference directly to the output power. ₱38,408 spreads the extra ₱17,000 evenly without interest.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: annual worth comparison",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-261",
+    "question": "A 15 hp motor is being bought. The efficient model costs ₱38,000 at 91.5% and the standard one ₱26,000 at 85.5%. Energy is ₱11.00/kWh, both serve 8 years, money is worth 12%, and 1 hp = 746 W. How many full-load hours a year make the two equal in annual cost?",
+    "options": [
+      "$153\\text{ hr}$",
+      "$159\\text{ hr}$",
+      "$256\\text{ hr}$",
+      "$327\\text{ hr}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P_{out} = 11.19$ kW, extra first cost ₱12,000, $n = 8$, $i = 0.12$\nFormula: $\\Delta C\\,(A/P) = P_{out}(1/\\eta_1 - 1/\\eta_2)(h)(\\text{rate})$\nSubstitution: $12\\,000(0.2013) = 11.19(1/0.855 - 1/0.915)(h)(11)$\nAnswer: $h = 256$ hr\n$159$ hr ignores interest on the extra cost. $327$ hr uses the difference of the efficiencies instead of the difference of input powers. $153$ hr charges only the interest on the extra cost and no capital recovery.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: break-even analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-262",
+    "question": "A lighting retrofit costs ₱480,000 and is expected to save ₱90,000 in year 1, ₱120,000 in year 2, ₱150,000 in year 3, and ₱180,000 in each later year. Counting savings as spread evenly through each year, what is the simple payback period?",
+    "options": [
+      "$3.56\\text{ years}$",
+      "$3.67\\text{ years}$",
+      "$2.67\\text{ years}$",
+      "$4.67\\text{ years}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: cost 480,000; savings 90,000, 120,000, 150,000, then 180,000\nFormula: add savings year by year until the cost is recovered\nSubstitution: after 3 years 360,000 recovered; remaining 120,000 / 180,000 = 0.667 year\nAnswer: 3.67 years\n3.56 years divides by the average of the four listed savings. 2.67 years divides the cost by the largest saving. 4.67 years counts one full year too many.",
+    "difficulty": "easy",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: payback period",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-263",
+    "question": "A protection upgrade costs ₱650,000 and yields ₱200,000 at the end of every year. At 10% interest, and interpolating within the year of recovery, what is the discounted payback period?",
+    "options": [
+      "$3.58\\text{ years}$",
+      "$4.13\\text{ years}$",
+      "$4.26\\text{ years}$",
+      "$3.25\\text{ years}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: cost 650,000, $A = 200\\,000$, $i = 0.10$\nFormula: accumulate $A(1+i)^{-t}$ until it equals the cost\nSubstitution: after 4 years the present worth recovered is ₱633,973; the rest, ₱16,027, is covered by year 5's ₱124,184\nAnswer: $4.13$ years\n$3.25$ years is the simple payback. $3.58$ years only adds one year of interest to the cost. $4.26$ years uses $(1 - i)^t$ as the discount factor.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: discounted payback",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-264",
+    "question": "A rural electrification line costs ₱5,200,000 and ₱240,000 a year to maintain, and gives benefits of ₱1,100,000 a year for 15 years with no salvage. At 10%, what is the conventional benefit-cost ratio with maintenance counted as a cost?",
+    "options": [
+      "$1.61$",
+      "$1.26$",
+      "$1.19$",
+      "$1.88$"
+    ],
+    "answer": 2,
+    "explanation": "Given: first cost 5,200,000, O&M 240,000, benefits 1,100,000, $n = 15$, $i = 0.10$\nFormula: conventional B/C $= \\dfrac{PW(B)}{PW(C + O\\&M)}$\nSubstitution: $PW(B) = 8{,}366{,}687$; $PW(C) = 5\\,200\\,000 + 1{,}825{,}459$\nAnswer: B/C $= 1.19$\n$1.26$ is the modified ratio, with O&M subtracted from the benefits. $1.88$ ignores the time value of money. $1.61$ leaves the maintenance out entirely.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: benefit-cost ratio",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-265",
+    "question": "An automated capacitor bank controller costs ₱500,000 and saves ₱130,000 at the end of each year for 6 years, with no salvage. What is the rate of return on the investment?",
+    "options": [
+      "$14.4\\%$",
+      "$7.7\\%$",
+      "$9.3\\%$",
+      "$26.0\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 500\\,000$, $A = 130\\,000$, $n = 6$\nFormula: $500\\,000 = 130\\,000(P/A, i, 6)$, solve for $i$\nSubstitution: $(P/A) = 3.846$; by trial or interpolation between 14% and 15%\nAnswer: $i = 14.4\\%$\n$26.0\\%$ is the savings-to-cost ratio, which ignores recovery of the capital. $9.3\\%$ is the average net gain per year without discounting. $7.7\\%$ treats the total savings as a single sum received at year 6.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: rate of return",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-266",
+    "question": "A utility bond with a face value of ₱50,000 pays a 10% annual coupon in two equal semi-annual payments and is redeemed at face value in 6 years. What price gives a buyer 8% compounded semi-annually?",
+    "options": [
+      "₱61,230",
+      "₱50,000",
+      "₱54,623",
+      "₱54,693"
+    ],
+    "answer": 3,
+    "explanation": "Given: coupon ₱2,500 per half year, $n = 12$, $i = 0.04$\nFormula: price $= R(P/A, i, n) + F(1+i)^{-n}$\nSubstitution: $2500(9.3851) + 50\\,000/1.04^{12}$\nAnswer: ₱54,693\n₱50,000 discounts at the coupon rate and so returns the face value. ₱54,623 treats the bond as paying once a year. ₱61,230 adds the coupons without discounting them.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: bonds",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-267",
+    "question": "A substation control building costs ₱2,400,000, needs ₱90,000 a year forever for upkeep, and a ₱600,000 roof and equipment overhaul every 10 years forever. At 8%, what is its capitalized cost?",
+    "options": [
+      "₱3,802,916",
+      "₱4,042,721",
+      "₱11,025,000",
+      "₱4,275,000"
+    ],
+    "answer": 1,
+    "explanation": "Given: first cost 2,400,000; annual 90,000; 600,000 every 10 years; $i = 0.08$\nFormula: $CC = C + \\dfrac{A}{i} + \\dfrac{X}{(1+i)^k - 1}$\nSubstitution: $2\\,400\\,000 + 1\\,125\\,000 + 600\\,000/(1.08^{10} - 1)$\nAnswer: ₱4,042,721\n₱11,025,000 treats the overhaul as an annual cost. ₱3,802,916 counts only the first overhaul. ₱4,275,000 spreads each overhaul evenly over 10 years without interest.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: capitalized cost",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-268",
+    "question": "A lender wants a real return of 8% a year while general inflation runs at 5% a year. What market (combined) interest rate should be charged?",
+    "options": [
+      "$13.00\\%$",
+      "$13.40\\%$",
+      "$2.86\\%$",
+      "$3.00\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $i = 0.08$, $f = 0.05$\nFormula: $i_c = i + f + if$\nSubstitution: $0.08 + 0.05 + (0.08)(0.05)$\nAnswer: $13.40\\%$\n$13.00\\%$ omits the product term. $2.86\\%$ divides the rates to find a real rate. $3.00\\%$ subtracts inflation from the real rate.",
+    "difficulty": "easy",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: inflation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-269",
+    "question": "A retirement fund will pay ₱2,000,000 eight years from now. If prices rise 6% a year, what will that sum be worth in today's purchasing power?",
+    "options": [
+      "₱3,187,696",
+      "₱1,254,825",
+      "₱1,351,351",
+      "₱1,219,138"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F = 2\\,000\\,000$, $f = 0.06$, $n = 8$\nFormula: today's value $= F/(1+f)^n$\nSubstitution: $2\\,000\\,000/1.06^8$\nAnswer: ₱1,254,825\n₱1,219,138 takes away 6% of the remaining value each year. ₱1,351,351 uses simple inflation. ₱3,187,696 moves the money forward instead of back.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: inflation and purchasing power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-270",
+    "question": "A firm spent ₱150,000 last year on a study of a new transformer. The study cannot be recovered whatever it decides now. How should this amount enter today's choice between buying and repairing?",
+    "options": [
+      "It is left out, because it is the same under every alternative now open",
+      "It is split equally between the two options to be fair to each of them",
+      "It is added to the cost of buying, since that option caused the study",
+      "It is added to the cost of repairing, to recover the money already spent"
+    ],
+    "answer": 0,
+    "explanation": "A sunk cost has already been incurred and does not change with the decision, so it is irrelevant to the comparison. Charging it to either option, or splitting it, would not change any future cash flow and could distort the ranking.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: sunk cost",
+    "category": "theory"
+  },
+  {
+    "id": "esas-271",
+    "question": "Two uninterruptible power supplies have lives of 4 and 6 years and will be replaced by identical units for as long as needed. Which comparison is valid and least laborious?",
+    "options": [
+      "Compare their present worths over one life cycle each, as they stand",
+      "Compare their equivalent uniform annual costs over one life cycle each",
+      "Compare their first costs, then add annual costs without discounting",
+      "Compare their present worths over the longer life only, ignoring the shorter"
+    ],
+    "answer": 1,
+    "explanation": "With identical replacement, each unit's annual cost repeats unchanged, so annual worth over one cycle compares them directly. Present worths over one cycle each cover different periods and are not comparable (a 12-year common period would be needed). Ignoring interest or truncating one life distorts the result.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: unequal lives",
+    "category": "theory"
+  },
+  {
+    "id": "esas-272",
+    "question": "A plant can fund any number of three independent projects within its budget, each with a rate of return to be compared with a MARR of 12%. Their returns are 18%, 14% and 11%. What is the rule for this case?",
+    "options": [
+      "Accept only the single project with the highest rate of return",
+      "Accept the project with 18% and reject the others as a pair",
+      "Accept the two projects whose returns exceed the MARR, if funds allow",
+      "Accept all three, because each one still earns a positive return"
+    ],
+    "answer": 2,
+    "explanation": "For independent projects each is judged against the MARR, so those at 18% and 14% qualify while 11% earns less than money is worth. Choosing only one applies the rule for mutually exclusive alternatives, and a positive return below MARR is not enough.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: independent projects",
+    "category": "theory"
   }
 ]
