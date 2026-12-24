@@ -807,5 +807,273 @@
     "reference": "Engineering economy: perpetuity",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "esas-289",
+    "question": "A substation retrofit has these activities: A (4 days), B (6 days, after A), C (5 days, after A), D (3 days, after C), E (7 days, after B) and F (2 days, after D and E). What is the minimum project duration?",
+    "options": [
+      "$17\\text{ days}$",
+      "$16\\text{ days}$",
+      "$19\\text{ days}$",
+      "$27\\text{ days}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: paths A-B-E-F and A-C-D-F\nFormula: duration = longest path\nSubstitution: $4 + 6 + 7 + 2 = 19$ and $4 + 5 + 3 + 2 = 14$\nAnswer: 19 days\n16 days takes the largest activity in each parallel branch only, $4 + 5 + 7$, and drops the closing activity. 27 days adds every activity as if in series. 17 days stops at the end of E and leaves out F.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: CPM",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-290",
+    "question": "A transformer replacement network has: K (3 days), L (8 days, after K), M (4 days, after K), N (6 days, after M) and P (5 days, after L and N). What is the total float of activity M?",
+    "options": [
+      "$3\\text{ days}$",
+      "$4\\text{ days}$",
+      "$0\\text{ days}$",
+      "$2\\text{ days}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: paths K-L-P and K-M-N-P\nFormula: total float = longest path length minus longest path through the activity\nSubstitution: K-L-P $= 16$, K-M-N-P $= 18$; M lies on the longer path\nAnswer: 0 days, since M is critical\n2 days is the float of L, on the shorter path. 3 days is the early start of M, not its float. 4 days is M's own duration.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: CPM",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-291",
+    "question": "A panel-board job has: A (5 days), B (9 days), C (4 days, after A), D (3 days, after A), E (6 days, after B and C) and F (2 days, after D and E). What is the free float of activity D?",
+    "options": [
+      "$10\\text{ days}$",
+      "$2\\text{ days}$",
+      "$3\\text{ days}$",
+      "$7\\text{ days}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: early finishes A = 5, B = 9, C = 9, D = 8, E = 15\nFormula: free float = early start of the successor minus early finish of the activity\nSubstitution: F starts at $\\max(8, 15) = 15$; D finishes at 8\nAnswer: $15 - 8 = 7$ days\n2 days is the lag between finishes of E and F. 3 days is D's own duration. 10 days measures from D's early start instead of its early finish.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: CPM",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-292",
+    "question": "An activity to commission a protective relay has an optimistic time of 6 days, a most likely time of 9 days and a pessimistic time of 18 days. What is its PERT expected time?",
+    "options": [
+      "$10\\text{ days}$",
+      "$12\\text{ days}$",
+      "$11\\text{ days}$",
+      "$9\\text{ days}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $a = 6$, $m = 9$, $b = 18$\nFormula: $t_e = (a + 4m + b)/6$\nSubstitution: $(6 + 36 + 18)/6$\nAnswer: 10 days\n11 days takes the simple average of the three times. 9 days uses only the most likely time. 12 days averages the two extremes.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: PERT",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-293",
+    "question": "The critical path of a solar farm interconnection has three independent activities with (a, m, b) times in days of (8, 11, 14), (8, 11, 20) and (5, 8, 11). What is the standard deviation of the path duration?",
+    "options": [
+      "$0.82\\text{ days}$",
+      "$6.00\\text{ days}$",
+      "$4.00\\text{ days}$",
+      "$2.45\\text{ days}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: activity ranges $b - a = 6, 12, 6$\nFormula: $\\sigma_{path} = \\sqrt{\\sum ((b-a)/6)^2}$\nSubstitution: $\\sqrt{1 + 4 + 1}$\nAnswer: $2.45$ days\n$4.00$ days adds the standard deviations. $6.00$ days reports the variance without the square root. $0.82$ days divides the path deviation by the number of activities.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: PERT",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-294",
+    "question": "A project has a critical path with an expected duration of 52 days and a standard deviation of 4 days. Using the normal table values $P(Z \\le 1.25) = 0.8944$, $P(Z \\le 0.80) = 0.7881$ and $P(Z \\le 2.00) = 0.9772$, what is the probability of finishing within 57 days?",
+    "options": [
+      "$78.81\\%$",
+      "$89.44\\%$",
+      "$10.56\\%$",
+      "$97.72\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: mean 52 days, $\\sigma = 4$ days, deadline 57 days\nFormula: $Z = (T - T_e)/\\sigma$\nSubstitution: $Z = (57 - 52)/4 = 1.25$\nAnswer: $89.44\\%$\n$78.81\\%$ takes $Z = 0.80$ by dividing the deviation by the difference. $10.56\\%$ is the chance of exceeding the deadline. $97.72\\%$ uses $Z = 2.00$.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: PERT probability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-295",
+    "question": "A cable-laying project runs A then B then C in series, plus activity D (10 days) parallel to all three. A takes 4 days, B 6 days and C 5 days. A can be shortened by 1 day at ₱9,000, B by up to 2 days at ₱5,000 per day, C by up to 2 days at ₱7,000 per day. What is the minimum added cost to finish in 12 days?",
+    "options": [
+      "₱17,000",
+      "₱19,000",
+      "₱15,000",
+      "₱23,000"
+    ],
+    "answer": 0,
+    "explanation": "Given: critical chain A-B-C $= 15$ days, D $= 10$ days; need a 3-day reduction\nFormula: crash the cheapest critical days first\nSubstitution: B for 2 days $= 10\\,000$; then one more day from C at 7,000 (A costs 9,000)\nAnswer: ₱17,000\n₱23,000 takes all three days from C and A, the two dearer activities. ₱15,000 assumes a third B day at ₱5,000, beyond B's limit. ₱19,000 takes the third day from A instead of C.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: crashing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-296",
+    "question": "A project has two critical paths of 14 days each. Path 1 is X (cost to crash ₱6,000 per day) then Y (₱4,000 per day); path 2 is W (₱5,000 per day) then Z (₱8,000 per day). Each activity can be shortened by 2 days. What is the minimum added cost to finish in 12 days?",
+    "options": [
+      "₱28,000",
+      "₱9,000",
+      "₱18,000",
+      "₱8,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: both paths must lose 2 days\nFormula: crash the cheapest activity on each critical path\nSubstitution: path 1: Y, $2(4000) = 8\\,000$; path 2: W, $2(5000) = 10\\,000$\nAnswer: ₱18,000\n₱8,000 shortens only path 1, leaving path 2 at 14 days. ₱9,000 buys one day on each path. ₱28,000 crashes the dearer activity on each path, X and Z.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: crashing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-297",
+    "question": "At the end of month 4 of a building electrification job, the planned value is ₱2,400,000, the earned value is ₱2,100,000 and the actual cost is ₱2,600,000. What is the cost performance index?",
+    "options": [
+      "$0.81$",
+      "$0.88$",
+      "$0.92$",
+      "$1.24$"
+    ],
+    "answer": 0,
+    "explanation": "Given: PV = 2,400,000; EV = 2,100,000; AC = 2,600,000\nFormula: CPI = EV/AC\nSubstitution: $2\\,100\\,000/2\\,600\\,000$\nAnswer: 0.81, over budget\n0.88 is the schedule performance index EV/PV. 1.24 inverts the ratio. 0.92 compares planned value with actual cost.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: earned value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-298",
+    "question": "A project has a budget at completion of ₱8,000,000. To date the earned value is ₱3,000,000 and the actual cost is ₱3,600,000. If the present cost efficiency continues, what is the estimate at completion?",
+    "options": [
+      "₱9,600,000",
+      "₱6,666,667",
+      "₱11,600,000",
+      "₱8,600,000"
+    ],
+    "answer": 0,
+    "explanation": "Given: BAC = 8,000,000; EV = 3,000,000; AC = 3,600,000\nFormula: CPI = EV/AC; EAC = BAC/CPI\nSubstitution: CPI $= 0.8333$; EAC $= 8\\,000\\,000/0.8333$\nAnswer: ₱9,600,000\n₱8,600,000 adds only the overrun to date, assuming the rest goes to budget. ₱6,666,667 multiplies the budget by CPI instead of dividing. ₱11,600,000 adds the whole budget to the money already spent.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: earned value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-299",
+    "question": "An engineer reports: planned value ₱900,000, earned value ₱1,050,000 and actual cost ₱1,120,000. What does this show about the project?",
+    "options": [
+      "Ahead of schedule by ₱220,000 and over budget by ₱150,000",
+      "Ahead of schedule by ₱150,000 and under budget by ₱70,000",
+      "Ahead of schedule by ₱150,000 and over budget by ₱70,000",
+      "Behind schedule by ₱150,000 and over budget by ₱70,000"
+    ],
+    "answer": 2,
+    "explanation": "SV = EV - PV = 1,050,000 - 900,000 = +150,000, ahead of schedule. CV = EV - AC = 1,050,000 - 1,120,000 = -70,000, over budget. Reading the sign of SV backwards gives behind schedule; reading CV backwards gives under budget; the pair 220,000 and 150,000 compares AC with PV and confuses the two variances.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: earned value",
+    "category": "theory"
+  },
+  {
+    "id": "esas-300",
+    "question": "In a network, an activity has an early start of day 8, a duration of 5 days, a late finish of day 19 and the earliest start of its only successor is day 16. What are its total float and free float, in that order?",
+    "options": [
+      "6 days total and 3 days free",
+      "3 days total and 6 days free",
+      "8 days total and 3 days free",
+      "6 days total and 8 days free"
+    ],
+    "answer": 0,
+    "explanation": "Early finish is $8 + 5 = 13$. Total float is LF minus EF, $19 - 13 = 6$ days, and free float is the successor's early start minus EF, $16 - 13 = 3$ days. Swapping them gives 3 total and 6 free; subtracting the early start from the successor's start or from LF mixes up which dates belong to the activity.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: CPM",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "esas-301",
+    "question": "A crew of 4 electricians can install 60 m of cable tray in one 8-hour day. A job needs 540 m in 6 days, with the same productivity per person. How many electricians are needed?",
+    "options": [
+      "$4\\text{ men}$",
+      "$9\\text{ men}$",
+      "$6\\text{ men}$",
+      "$36\\text{ men}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: 4 electricians: 60 m/day; job 540 m in 6 days\nFormula: men = (required rate / rate per man)\nSubstitution: rate per man $= 15$ m/day; required $= 90$ m/day\nAnswer: 6 electricians\n9 men takes the 9 days the 4-man crew would need. 4 men keeps the present crew, which needs 9 days. 36 men takes the whole job in one day and divides by 15.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: resource planning",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-302",
+    "question": "A contractor must choose what the first action should be after finding that a critical activity is slipping and the project is on a tight deadline. Which is it?",
+    "options": [
+      "Shorten the non-critical activity with the largest amount of float",
+      "Delay the non-critical activities until the critical one catches up",
+      "Find the cause and shorten the cheapest remaining critical activity",
+      "Add workers to every activity so the whole project moves faster"
+    ],
+    "answer": 2,
+    "explanation": "The end date follows the critical path, so the recovery should target the cheapest remaining critical activity after understanding the slip. Adding workers everywhere wastes money on activities with float, delaying non-critical work consumes float without recovering time, and shortening a non-critical activity does not change the end date.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: CPM",
+    "category": "theory"
+  },
+  {
+    "id": "esas-303",
+    "question": "A supervisor wants a chart that shows each task as a bar against calendar time so that the crew can see what is running this week. Which tool is it?",
+    "options": [
+      "Fishbone diagram",
+      "Organization chart",
+      "Pareto chart",
+      "Gantt chart"
+    ],
+    "answer": 3,
+    "explanation": "A Gantt chart draws tasks as horizontal bars over calendar time. A fishbone diagram sorts causes of a problem, a Pareto chart ranks causes by frequency, and an organization chart shows reporting lines.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: scheduling tools",
+    "category": "theory"
+  },
+  {
+    "id": "esas-304",
+    "question": "A linesman crew is well paid and safe, yet motivation stays low until their work is recognized and they are given responsibility. In Herzberg's theory, what kind of factor are recognition and responsibility?",
+    "options": [
+      "Physiological needs",
+      "Hygiene factors",
+      "Safety needs",
+      "Motivator factors"
+    ],
+    "answer": 3,
+    "explanation": "Herzberg separates motivators, such as recognition and responsibility, from hygiene factors like pay and working conditions that mainly prevent dissatisfaction. Safety and physiological needs belong to Maslow's hierarchy.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Motivation theory",
+    "category": "theory"
   }
 ]

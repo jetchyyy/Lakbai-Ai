@@ -230,3 +230,80 @@ def esas_282():
 def esas_288():
     earned = 3_000_000 * 0.07
     return earned - earned / 5
+
+
+def _cpm(net):
+    """Early finish of each activity; net maps name to (duration, predecessors), listed in order."""
+    finish = {}
+    for name, (dur, before) in net.items():
+        finish[name] = dur + max((finish[b] for b in before), default=0)
+    return finish
+
+
+def esas_289():
+    net = {'A': (4, ''), 'B': (6, 'A'), 'C': (5, 'A'), 'D': (3, 'C'), 'E': (7, 'B'), 'F': (2, 'DE')}
+    return max(_cpm(net).values())
+
+
+def esas_290():
+    base = {'K': (3, ''), 'L': (8, 'K'), 'M': (4, 'K'), 'N': (6, 'M'), 'P': (5, 'LN')}
+    end = max(_cpm(base).values())
+    slack = 0
+    while max(_cpm({**base, 'M': (4 + slack + 1, 'K')}).values()) <= end:
+        slack += 1
+    return slack
+
+
+def esas_291():
+    ef = _cpm({'A': (5, ''), 'B': (9, ''), 'C': (4, 'A'), 'D': (3, 'A'), 'E': (6, 'BC'), 'F': (2, 'DE')})
+    return max(ef['D'], ef['E']) - ef['D']
+
+
+def esas_292():
+    return sum(w * t for w, t in zip((1, 4, 1), (6, 9, 18))) / 6
+
+
+def esas_293():
+    return sqrt(sum(((b - a) / 6) ** 2 for a, b in ((8, 14), (8, 20), (5, 11))))
+
+
+def esas_294():
+    z = (57 - 52) / 4
+    return (1 + erf(z / sqrt(2))) / 2 * 100
+
+
+def esas_295():
+    best = None
+    for a in range(2):
+        for b in range(3):
+            for c in range(3):
+                if max(15 - a - b - c, 10) <= 12:
+                    cost = 9000 * a + 5000 * b + 7000 * c
+                    best = cost if best is None else min(best, cost)
+    return best
+
+
+def esas_296():
+    best = None
+    for x in range(3):
+        for y in range(3):
+            for w in range(3):
+                for z in range(3):
+                    if max(14 - x - y, 14 - w - z) <= 12:
+                        cost = 6000 * x + 4000 * y + 5000 * w + 8000 * z
+                        best = cost if best is None else min(best, cost)
+    return best
+
+
+def esas_297():
+    return 2_100_000 / 2_600_000
+
+
+def esas_298():
+    spent_per_peso = 3_600_000 / 3_000_000
+    return 8_000_000 * spent_per_peso
+
+
+def esas_301():
+    per_man_day = 60 / 4
+    return 540 / (per_man_day * 6)
