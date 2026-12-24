@@ -30,6 +30,17 @@ option, key, explanation, figure and check together), or fix your own mistake. N
   can't, rewrite the item so it does not depend on the unconfirmed detail.
 - Flashcards, glossary and true/false: same standard of truth.
 
+- Constants and formulas given in the stem: right for the case described? (A drop hammer had the steam hammer constant;
+  a curved gate had the formula of another shape. The answer checker cannot see this kind of mistake.)
+
+## Mock board slices
+Same steps, with the slice file in place of the stem in `--blind` and `--compare`. Checks are in
+`scripts/checks/civil/<slice stem>.py`; the final command is
+`python3 scripts/validate-civil-board-slice.py <CODE> <slice>`, which must print `OK`. Only touch the slice and its checks.
+An item that is close to one in any practice bank file (`src/data/quizzes/{cstr,cmst,chge}.json`) or elsewhere on the
+board is replaced by a new one on the same topic, category and difficulty. Mind your exam-taker: is each item solvable
+in about 4 to 5 minutes, and is its difficulty label fair?
+
 ## 4. Finish
 Only touch `scripts/civil-bank/<stem>/` and `scripts/checks/civil/<stem with _>.py`. Keep ids, topics and counts.
 `python3 scripts/build-civil-bank.py --check <stem>` must print `PART OK`, and

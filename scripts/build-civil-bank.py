@@ -4,6 +4,7 @@
   python3 scripts/build-civil-bank.py --check cstr-a    # one writer's part
   python3 scripts/build-civil-bank.py CSTR              # pilot + every part -> src/data/*/cstr.json
   python3 scripts/build-civil-bank.py --blind cstr-a    # print the part's questions without answers
+  (--blind and --compare also take a questions file, e.g. src/data/mockBoards/civil/parts/b01-cstr-a.json)
   python3 scripts/build-civil-bank.py --compare cstr-a picks.json   # {"cstr-011": "<the exact text of the option>", ...}
 
 A part is scripts/civil-bank/<stem>/{quizzes,flashcards,glossary,lightning}.json. Its topics, id ranges and
@@ -38,7 +39,8 @@ def shuffled(q):
 
 
 def load(stem, kind):
-    path = BANK / stem / f'{kind}.json'
+    """A bank part by stem, or (for --blind and --compare) any questions file, such as a mock board slice."""
+    path = Path(stem) if stem.endswith('.json') else BANK / stem / f'{kind}.json'
     return json.loads(path.read_text()) if path.is_file() else []
 
 
