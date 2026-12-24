@@ -8,11 +8,9 @@ def esas_b01_051():
 
 
 def esas_b01_054():
-    EF_A = 5; EF_B = 7
-    EF_C = 5+4+6; EF_D = max(EF_A,EF_B)+6
-    EF0 = max(5+4, EF_D)+3
-    k = max(EF_C, EF_D)+3-EF0
-    return k
+    work_left=5000000-2000000
+    money_left=5000000-2500000
+    return work_left/money_left
 
 
 def esas_b01_056():
@@ -38,8 +36,9 @@ def esas_b01_060():
 
 
 def esas_b01_062():
-    k = 80/2+4*80/2
-    return k
+    import cmath
+    k=cmath.sqrt(1j*2*pi*60*4*pi*1e-7/1.72e-8)
+    return 1000/k.real
 
 
 def esas_b01_064():
@@ -54,9 +53,9 @@ def esas_b01_066():
 
 
 def esas_b01_067():
-    d = 750000*0.08/(1.08**10-1)
-    k = 800000-d*(1.08**4-1)/0.08
-    return k
+    price,book,rate=450000,300000,0.25
+    gain=price-book
+    return price-rate*gain
 
 
 def esas_b01_070():
@@ -81,18 +80,23 @@ def esas_b01_073():
 
 
 def esas_b01_077():
-    k = 1200/12
-    return k
+    for load in range(256):
+        count,ticks=load,0
+        while True:
+            count=(count+1)%256; ticks+=1
+            if count==0: break
+        if ticks==200: return load
 
 
 def esas_b01_080():
-    k = 500*(256-16)/1000
-    return k
+    flow=pi*0.0125**2*20
+    momentum_in,momentum_out=1000*flow*20,0.0
+    return momentum_in-momentum_out
 
 
 def esas_b01_081():
-    k = ceil(log2(10/0.005))
-    return k
+    frame=sum(2.5e-3 for digit in range(4))
+    return 1/frame
 
 
 def esas_b01_083():
@@ -137,5 +141,7 @@ def esas_b01_095():
 
 
 def esas_b01_096():
-    k = (540000+360000)/900
-    return k
+    price=600.0
+    for _ in range(200):
+        price=600+0.40*price
+    return price
