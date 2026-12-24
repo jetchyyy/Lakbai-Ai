@@ -322,3 +322,68 @@ def eeps_386():
 
 def eeps_387():
     return 20 / (1 - 0.15)
+
+
+def eeps_388():
+    h, f, pa = 5.0, 60, 0.4
+    return pa * pi * f / h * 180 / pi
+
+
+def eeps_389():
+    energy = 4.0 * 250                  # MJ stored
+    return energy / 100
+
+
+def _dcr(d0):
+    """Critical clearing angle by equating accelerating and decelerating areas."""
+    pm = sin(d0)
+    dmax = pi - d0
+
+    def net(dc):
+        accel = pm * (dc - d0)
+        decel = _integral(lambda d: sin(d) - pm, dc, dmax, 400)
+        return accel - decel
+    return _root(net, d0, dmax)
+
+
+def eeps_390():
+    return degrees(_dcr(radians(30)))
+
+
+def eeps_391():
+    d0, dc, h, f, pm = 0.5, 1.4, 4.0, 60, 1.0
+    accel = pi * f * pm / h
+    return _root(lambda t: d0 + 0.5 * accel * t * t - dc, 0.0, 5.0)
+
+
+def eeps_392():
+    kinetic = lambda freq: 5.0 * 500 * (freq / 60) ** 2
+    h = 1e-4
+    dE = (kinetic(60 + h) - kinetic(60 - h)) / (2 * h)
+    return 50 / dE
+
+
+def eeps_394():
+    secondary = 3000 / (400 / 5)
+    return secondary / (5 * 1.25)
+
+
+def eeps_395():
+    m, tms = 5.0, 0.3
+    return tms * 0.14 / (exp(0.02 * log(m)) - 1)
+
+
+def eeps_396():
+    i1, i2 = 4.8, 4.0
+    return 0.2 * (i1 + i2) / 2
+
+
+def eeps_397():
+    v_secondary = (0.8 * 20) * 100 / (132e3 / 110)
+    i_secondary = 100 / (600 / 1)
+    return v_secondary / i_secondary
+
+
+def eeps_398():
+    downstream, breaker, margin = 0.4, 0.08, 0.22
+    return downstream + breaker + margin

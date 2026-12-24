@@ -1326,7 +1326,43 @@
   "topic": "Power system analysis",
   "reference": "Fault analysis: grounded neutral",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "13.8 kV"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "open"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left",
+     "label": "0.4 Ω grounded"
+    }
+   ],
+   "fault": {
+    "bus": "1",
+    "label": "a-g"
+   }
+  }
  },
  {
   "id": "eeps-367",
@@ -1343,7 +1379,43 @@
   "topic": "Power system analysis",
   "reference": "Fault analysis: line-to-line fault",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "11 kV"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "open"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left",
+     "label": "50 MVA"
+    }
+   ],
+   "fault": {
+    "bus": "1",
+    "label": "b-c"
+   }
+  }
  },
  {
   "id": "eeps-368",
@@ -1553,7 +1625,42 @@
   "topic": "Power system analysis",
   "reference": "Fault analysis: bus impedance matrix",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "2"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "3-phase"
+   }
+  }
  },
  {
   "id": "eeps-373",
@@ -1797,7 +1904,33 @@
   "topic": "Power system analysis",
   "reference": "Load flow: bus admittance matrix",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "2"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "0.02 + j0.10"
+    }
+   ],
+   "devices": []
+  }
  },
  {
   "id": "eeps-381",
@@ -2016,5 +2149,474 @@
   "reference": "Economic dispatch: penalty factor",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "eeps-388",
+  "question": "A $60\\text{ Hz}$ machine has $H = 5\\text{ MJ/MVA}$. Its accelerating power is suddenly $0.40$ pu on its rating. What is the initial rotor angular acceleration in electrical degrees per second squared?",
+  "options": [
+   "$1730\\text{ deg/s²}$",
+   "$275\\text{ deg/s²}$",
+   "$432\\text{ deg/s²}$",
+   "$864\\text{ deg/s²}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $H = 5$, $P_a = 0.4$ pu, $f = 60$\nFormula: $\\dfrac{2H}{\\omega_s}\\dfrac{d^2\\delta}{dt^2} = P_a$, so $\\alpha = \\dfrac{180 f P_a}{H}$ deg/s$^2$\nSubstitution: $180(60)(0.4)/5$\nAnswer: $864\\text{ deg/s²}$\n$432\\text{ deg/s²}$ uses $90f$ in place of $180f$, doubling $H$. $1730\\text{ deg/s²}$ omits the $2$ in $2H$ twice over, using $360f$. $275\\text{ deg/s²}$ divides the degree result by $\\pi$ again.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Stability: swing equation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-389",
+  "question": "A $250\\text{ MVA}$ generator has $H = 4\\text{ MJ/MVA}$. What is its $H$ on a $100\\text{ MVA}$ system base?",
+  "options": [
+   "$1.60\\text{ MJ/MVA}$",
+   "$4.00\\text{ MJ/MVA}$",
+   "$10.0\\text{ MJ/MVA}$",
+   "$25.0\\text{ MJ/MVA}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: stored energy $4(250) = 1000$ MJ\nFormula: $H_{sys} = W_k/S_{base}$\nSubstitution: $1000/100$\nAnswer: $10.0\\text{ MJ/MVA}$\n$1.60\\text{ MJ/MVA}$ applies the ratio upside down, as for impedance. $4.00\\text{ MJ/MVA}$ leaves $H$ unchanged. $25.0\\text{ MJ/MVA}$ squares the ratio, as for a voltage change.",
+  "difficulty": "easy",
+  "topic": "Power system analysis",
+  "reference": "Stability: inertia constant",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-390",
+  "question": "A generator at $\\delta_0 = 30^\\circ$ suffers a fault that drops its electrical output to zero; clearing restores the original $P$-$\\delta$ curve shown. What is the critical clearing angle?",
+  "options": [
+   "$150^\\circ$",
+   "$79.6^\\circ$",
+   "$90.0^\\circ$",
+   "$58.4^\\circ$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P_m = P_{max}\\sin 30^\\circ$, $\\delta_{max} = 150^\\circ$\nFormula: equal areas: $\\cos\\delta_{cr} = (\\pi - 2\\delta_0)\\sin\\delta_0 - \\cos\\delta_0$\nSubstitution: $(2.0944)(0.5) - 0.8660 = 0.1812$\nAnswer: $79.6^\\circ$\n$150^\\circ$ is the maximum swing angle. $90.0^\\circ$ takes the midpoint between $\\delta_0$ and $\\delta_{max}$. $58.4^\\circ$ takes $\\delta_{max}$ as $90^\\circ$, the peak of the curve, instead of $150^\\circ$.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Stability: equal area criterion",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Power angle (degrees)",
+   "yLabel": "Power (pu of maximum)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       0.0
+      ],
+      [
+       15,
+       0.259
+      ],
+      [
+       30,
+       0.5
+      ],
+      [
+       45,
+       0.707
+      ],
+      [
+       60,
+       0.866
+      ],
+      [
+       75,
+       0.966
+      ],
+      [
+       90,
+       1.0
+      ],
+      [
+       105,
+       0.966
+      ],
+      [
+       120,
+       0.866
+      ],
+      [
+       135,
+       0.707
+      ],
+      [
+       150,
+       0.5
+      ],
+      [
+       165,
+       0.259
+      ],
+      [
+       180,
+       0.0
+      ]
+     ],
+     "label": "output after clearing"
+    },
+    {
+     "points": [
+      [
+       0,
+       0.5
+      ],
+      [
+       180,
+       0.5
+      ]
+     ],
+     "label": "mechanical input"
+    }
+   ],
+   "marks": [
+    {
+     "x": 30,
+     "y": 0.5,
+     "label": "δ0"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-391",
+  "question": "A generator with $H = 4\\text{ MJ/MVA}$ on a $60\\text{ Hz}$ system carries $P_m = 1.0$ pu at $\\delta_0 = 0.50\\text{ rad}$. A fault reduces $P_e$ to zero and the critical clearing angle is $1.40\\text{ rad}$. What is the critical clearing time?",
+  "options": [
+   "$0.195\\text{ s}$",
+   "$0.138\\text{ s}$",
+   "$0.0382\\text{ s}$",
+   "$0.244\\text{ s}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $\\Delta\\delta = 0.90$ rad, constant acceleration while $P_e = 0$\nFormula: $t_{cr} = \\sqrt{\\dfrac{4H(\\delta_{cr} - \\delta_0)}{\\omega_s P_m}}$\nSubstitution: $\\sqrt{4(4)(0.9)/377}$\nAnswer: $0.195\\text{ s}$\n$0.138\\text{ s}$ drops the factor $2$ of $\\delta = \\tfrac12\\alpha t^2$. $0.244\\text{ s}$ uses the whole angle $\\delta_{cr}$, not the change. $0.0382\\text{ s}$ omits the square root.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Stability: critical clearing time",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-392",
+  "question": "A $60\\text{ Hz}$ system of $500\\text{ MVA}$ with $H = 5\\text{ s}$ suddenly loses $50\\text{ MW}$ of generation. Before governors act, at what rate does frequency fall?",
+  "options": [
+   "$1.20\\text{ Hz/s}$",
+   "$3.00\\text{ Hz/s}$",
+   "$0.0100\\text{ Hz/s}$",
+   "$0.600\\text{ Hz/s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\Delta P = 50$ MW, $H = 5$, $S = 500$\nFormula: $\\dfrac{df}{dt} = -\\dfrac{\\Delta P\\, f_0}{2HS}$\nSubstitution: $50(60)/5000$\nAnswer: $0.600\\text{ Hz/s}$\n$1.20\\text{ Hz/s}$ omits the $2$. $3.00\\text{ Hz/s}$ leaves out $H$. $0.0100\\text{ Hz/s}$ omits the frequency, leaving a per-unit rate.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Stability: frequency response",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-393",
+  "question": "Which measure improves the transient stability of a generator feeding a line?",
+  "options": [
+   "Clearing faults faster and using single-pole reclosing",
+   "Raising the reactance of the line with series reactors",
+   "Reducing the inertia constant of the turbine generator",
+   "Lowering the excitation so the generator absorbs vars"
+  ],
+  "answer": 0,
+  "explanation": "A shorter fault means less accelerating energy, and single-pole switching keeps two phases transferring power.\nMore reactance and lower excitation both cut the maximum power and the decelerating area, and less inertia lets the rotor swing faster.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Stability: improving stability",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-394",
+  "question": "An overcurrent relay on the $400/5$ CT shown has its plug set at $125\\%$ of $5\\text{ A}$. For a $3\\,000\\text{ A}$ fault, what is the plug setting multiplier?",
+  "options": [
+   "$480$",
+   "$30.0$",
+   "$6.00$",
+   "$7.50$"
+  ],
+  "answer": 2,
+  "explanation": "Given: CT ratio $80$, pickup $1.25(5) = 6.25$ A\nFormula: $PSM = \\dfrac{I_f/CTR}{I_{pickup}}$\nSubstitution: $37.5/6.25$\nAnswer: $6.00$\n$7.50$ ignores the $125\\%$ setting. $480$ compares the primary current directly with the secondary pickup. $30.0$ divides the secondary current by $1.25$ instead of by $6.25$ A.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Protection: overcurrent relay",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Source"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Feeder"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "CT 400/5",
+     "breakers": true
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right"
+    }
+   ],
+   "fault": {
+    "bus": "2",
+    "label": "3000 A"
+   }
+  }
+ },
+ {
+  "id": "eeps-395",
+  "question": "A standard inverse relay follows $t = TMS \\times \\dfrac{0.14}{M^{0.02} - 1}$. With $TMS = 0.30$ and a current of $5$ times pickup, what is its operating time?",
+  "options": [
+   "$4.28\\text{ s}$",
+   "$1.28\\text{ s}$",
+   "$1.01\\text{ s}$",
+   "$1.00\\text{ s}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $TMS = 0.3$, $M = 5$\nFormula: as stated\nSubstitution: $5^{0.02} - 1 = 0.03271$; $0.3(0.14)/0.03271$\nAnswer: $1.28\\text{ s}$\n$4.28\\text{ s}$ omits the time multiplier. $1.01\\text{ s}$ uses the very inverse characteristic. $1.00\\text{ s}$ uses the extremely inverse characteristic.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Protection: inverse time relay",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-396",
+  "question": "A percentage differential relay with a $20\\%$ slope sees CT secondary currents of $4.8\\text{ A}$ and $4.0\\text{ A}$ flowing through. Restraint is the average of the two. What operating current is needed to trip on the slope?",
+  "options": [
+   "$0.960\\text{ A}$",
+   "$1.76\\text{ A}$",
+   "$0.800\\text{ A}$",
+   "$0.880\\text{ A}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $I_1 = 4.8$, $I_2 = 4.0$ A\nFormula: $I_{op} > K\\,(I_1 + I_2)/2$\nSubstitution: $0.2(4.4)$\nAnswer: $0.880\\text{ A}$\n$0.960\\text{ A}$ uses the larger current as restraint. $1.76\\text{ A}$ uses the sum without halving. $0.800\\text{ A}$ is the actual differential current, not the threshold.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Protection: differential relay",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "4.8 A"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "4.0 A"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "transformer",
+     "label": "87T",
+     "breakers": true
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-397",
+  "question": "Zone 1 of a distance relay must reach $80\\%$ of the line shown, of $20\\,\\Omega$. The CT is $600/1\\text{ A}$ and the VT $132\\text{ kV}/110\\text{ V}$. What secondary ohms are set?",
+  "options": [
+   "$16.0\\text{ Ω}$",
+   "$10.0\\text{ Ω}$",
+   "$32.0\\text{ Ω}$",
+   "$8.00\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: primary reach $16\\,\\Omega$, CT ratio $600$, VT ratio $1200$\nFormula: $Z_{sec} = Z_{pri}\\,\\dfrac{CTR}{VTR}$\nSubstitution: $16(600/1200)$\nAnswer: $8.00\\text{ Ω}$\n$10.0\\text{ Ω}$ reaches the full line. $32.0\\text{ Ω}$ inverts the ratio. $16.0\\text{ Ω}$ sets the primary ohms directly.",
+  "difficulty": "hard",
+  "topic": "Power system analysis",
+  "reference": "Protection: distance relay",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Relay"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Remote"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line",
+     "label": "20 Ω",
+     "breakers": true
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-398",
+  "question": "For the feeder shown, the downstream relay takes $0.40\\text{ s}$ for the maximum fault at its location. The downstream breaker takes $0.08\\text{ s}$ and a further margin of $0.22\\text{ s}$ covers relay error and overshoot. What time should the upstream relay have at that current?",
+  "options": [
+   "$0.620\\text{ s}$",
+   "$0.100\\text{ s}$",
+   "$0.700\\text{ s}$",
+   "$0.480\\text{ s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $t_1 = 0.40$, breaker $0.08$, margin $0.22$ s\nFormula: $t_2 = t_1 + t_{CB} + t_{margin}$\nSubstitution: $0.40 + 0.08 + 0.22$\nAnswer: $0.700\\text{ s}$\n$0.620\\text{ s}$ forgets the breaker time. $0.480\\text{ s}$ forgets the margin. $0.100\\text{ s}$ subtracts the grading interval, so the upstream relay would trip first.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Protection: coordination",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "label": "Upstream"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "label": "Downstream"
+    },
+    {
+     "id": "C",
+     "x": 8,
+     "y": 0
+    }
+   ],
+   "branches": [
+    {
+     "from": "A",
+     "to": "B",
+     "kind": "line",
+     "breakers": true
+    },
+    {
+     "from": "B",
+     "to": "C",
+     "kind": "line",
+     "label": "t = 0.40 s",
+     "breakers": true
+    }
+   ],
+   "devices": [
+    {
+     "bus": "A",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "C",
+     "kind": "load",
+     "side": "right"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-399",
+  "question": "An oil-filled transformer with a conservator develops a slow internal fault that gives off gas. Which device detects it first?",
+  "options": [
+   "Lightning arrester on the transformer bushing",
+   "Buchholz relay in the pipe to the conservator",
+   "Overcurrent relay on the high-voltage side",
+   "Distance relay at the sending-end substation"
+  ],
+  "answer": 1,
+  "explanation": "Gas rising from a hot spot collects in the Buchholz relay and lowers its float, giving an early alarm.\nA small incipient fault draws too little current for overcurrent or distance relays, and an arrester only responds to overvoltage.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Protection: transformer protection",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-400",
+  "question": "Why is the first zone of a distance relay usually set to less than the full length of the protected line?",
+  "options": [
+   "To avoid tripping instantly for faults beyond the far bus",
+   "To let the far-end breaker always open before this one",
+   "To cover the whole of the next line section as a backup",
+   "To give the relay time to measure the load power factor"
+  ],
+  "answer": 0,
+  "explanation": "CT, VT and impedance errors could make an external fault just past the far bus look internal, so instantaneous reach stops short, typically near 80 to 90 per cent.\nZone 1 has no intentional delay, backup of the next section belongs to later zones, and the two ends act independently.",
+  "difficulty": "medium",
+  "topic": "Power system analysis",
+  "reference": "Protection: distance protection",
+  "category": "theory"
  }
 ]
