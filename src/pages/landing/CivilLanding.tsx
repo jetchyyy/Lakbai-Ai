@@ -272,7 +272,7 @@ export const CivilLanding: React.FC = () => {
         <SectionHead eyebrow="What's inside" title="Built for computation, not just recall" tight />
         <Reveal delay={0.08}>
           <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
-            Items marked Soon are still being written or built.
+            Items marked Soon are in testing and will open with the Civil Engineering track.
           </p>
         </Reveal>
 
