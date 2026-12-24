@@ -55,6 +55,15 @@ Drawings of circuits must be electrically the same as the check and the text: sa
 - Look at your drawings: `npm run pilot:civil`, then http://localhost:5271/scripts/civil-pilot/preview/index.html?bank=<stem>&figures
   (skip if you have no browser; the orchestrator looks too).
 
+### Pictures (practice bank `theory` items only, one item per picture, mostly MTEC)
+`{"type": "picture", "src": "/electrical/t01.svg", "alt": "..."}`. The stem must not name the thing shown, the alt text says
+what is visible without naming it, and the item asks about its use, a limit or a mistake, not only its name.
+t01 clamp meter around one conductor · t02 hand-cranked insulation tester · t03 conduit bender with conduit · t04 fish tape ·
+t05 knife-blade cartridge fuse · t06 magnetic contactor · t07 squirrel-cage rotor · t08 wound rotor with slip rings and
+brushes · t09 DC armature with commutator and brushes · t10 string of suspension insulators · t11 ground rod, clamp and
+conductor · t12 live-line (hot) stick · t13 cut-away molded-case breaker (contacts, magnetic coil, bimetal) · t14 twist-on
+wire connector.
+
 ## Philippine Electrical Code (MPEC, and the code items in ESAS and MTEC)
 The code is copyrighted and nobody here has a copy. Use **only** rules in `docs/research/electrical/pec-rules.md`:
 - Write in your own words. Put the rule id in `reference`, e.g. `PEC-042 (PEC Part 1: 2017)`.
