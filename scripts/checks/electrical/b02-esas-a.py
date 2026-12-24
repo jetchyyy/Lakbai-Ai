@@ -2,13 +2,6 @@
 from math import *
 
 
-def esas_b02_001():
-    A2 = pi*0.075**2/4
-    v = sqrt(2*30000/(1000*(1-0.5**4)))
-    k = 0.97*A2*v*1000
-    return k
-
-
 def esas_b02_003():
     A1 = 1e6*0.1/(1-1.1**-5)
     B = A1*(1-1.1**-3)/0.1
@@ -46,20 +39,9 @@ def esas_b02_009():
     return k
 
 
-def esas_b02_010():
-    k = log2(256/32)
-    return k
-
-
 def esas_b02_012():
     Q_w = 2*4.19*40
     k = (Q_w-0.5*2.1*10-0.5*334)/(2.5*4.19)
-    return k
-
-
-def esas_b02_013():
-    M = (1.5*1.2+0.4*1.2**2/2)*1e6
-    k = 6*M/(75*100**2)
     return k
 
 
@@ -80,42 +62,15 @@ def esas_b02_016():
     return k
 
 
-def esas_b02_017():
-    g = 900*9.81*sin(radians(6))
-    k = (g+250+540)/1000
-    return k
-
-
 def esas_b02_021():
     dyn = 1000*9.81*3/1000
     k = -(9.81*1.5+dyn)
     return k
 
 
-def esas_b02_025():
-    TL, TH = 295.15, 310.15
-    k = 6000*(TH-TL)/TL
-    return k
-
-
 def esas_b02_030():
     A = 200000*1.08**3
     k = (A+100000)*1.1**3
-    return k
-
-
-def esas_b02_031():
-    k = (4e6-1.6e6)/(1.6/1.84)
-    return k
-
-
-def esas_b02_033():
-    k = 1.5e6-1.2e6*0.36
-    return k
-
-
-def esas_b02_036():
-    k = 1.015/0.820*256.5-234.5
     return k
 
 
@@ -153,12 +108,48 @@ def esas_b02_047():
     return k
 
 
+def esas_b02_001():
+    return 15.6*(24/30)**3
+
+
+def esas_b02_010():
+    mem = (0x3A7F19C4).to_bytes(4, 'little')
+    v = int.from_bytes(mem[1:3], 'little')
+    return v
+
+
+def esas_b02_013():
+    return 75000/(2*0.707*6.0*90)
+
+
+def esas_b02_017():
+    return degrees(asin(2*546e-9*600e3))
+
+
+def esas_b02_025():
+    r, rc, k = 18, 2.0, 1.4
+    return 100*(1 - (rc**k - 1)/(k*(rc - 1))/r**(k - 1))
+
+
+def esas_b02_031():
+    angel = 2/(8 + 2)
+    fund = 10/40
+    return 100*(1 - angel)*(1 - fund)
+
+
+def esas_b02_033():
+    return 250000*0.80*0.90*0.95
+
+
+def esas_b02_036():
+    return 13200**2*(2*pi*60)*0.50e-6*0.0040
+
+
 def esas_b02_048():
-    k = 0.35*600000-80000
-    return k
+    return 12*9 + 30
 
 
 def esas_b02_049():
-    Qw = 500*4.19*40
-    k = Qw/(2257+4.19*40)
-    return k
+    T1, T2 = 300, 400
+    m1, m2 = 800*0.5/T1, 200*1.5/T2
+    return (m1*T1 + m2*T2)/(m1 + m2) - 273

@@ -1,18 +1,18 @@
 [
   {
     "id": "esas-b02-001",
-    "question": "A venturi meter in a horizontal cooling-water pipe has inlet and throat diameters of $150\\text{ mm}$ and $75\\text{ mm}$. The pressure difference between them is $30\\text{ kPa}$. With water at $1\\,000\\text{ kg/m}^3$ and a discharge coefficient of $0.97$, what is the flow rate?",
+    "question": "A centrifugal cooling-water pump runs at $1\\,750\\text{ rpm}$, delivering $30\\text{ L/s}$ and drawing $15.6\\text{ kW}$ at its shaft. A variable-speed drive slows it until the flow is $24\\text{ L/s}$. Assuming the pump affinity laws hold, what shaft power does it draw then?",
     "options": [
-      "$34.3\\text{ L/s}$",
-      "$137\\text{ L/s}$",
-      "$35.3\\text{ L/s}$",
-      "$33.2\\text{ L/s}$"
+      "$7.99\\text{ kW}$",
+      "$12.5\\text{ kW}$",
+      "$9.98\\text{ kW}$",
+      "$6.39\\text{ kW}$"
     ],
     "answer": 0,
-    "explanation": "Given: $D_1 = 0.150$, $D_2 = 0.075\\text{ m}$; $\\Delta p = 30\\,000\\text{ Pa}$; $C_d = 0.97$\nFormula: $Q = C_d A_2\\sqrt{\\dfrac{2\\Delta p}{\\rho(1 - (D_2/D_1)^4)}}$\nSubstitution: $A_2 = 0.004418\\text{ m}^2$; $1 - 1/16 = 0.9375$; $\\sqrt{60/0.9375} = 8.00\\text{ m/s}$; $Q = 0.97(0.004418)(8.00)$\nAnswer: $34.3\\text{ L/s}$\n$35.3\\text{ L/s}$ leaves out the discharge coefficient. $33.2\\text{ L/s}$ neglects the velocity of approach, using $\\sqrt{2\\Delta p/\\rho}$. $137\\text{ L/s}$ uses the inlet area instead of the throat area.",
+    "explanation": "Given: $Q_1 = 30$, $Q_2 = 24\\text{ L/s}$; $P_1 = 15.6\\text{ kW}$\nFormula: $Q \\propto N$ and $P \\propto N^3$, so $P_2 = P_1(Q_2/Q_1)^3$\nSubstitution: $P_2 = 15.6(0.8)^3$\nAnswer: $7.99\\text{ kW}$\n$12.5\\text{ kW}$ takes power proportional to speed. $9.98\\text{ kW}$ uses the square of the speed ratio, which is the law for head. $6.39\\text{ kW}$ uses the fourth power.",
     "difficulty": "hard",
     "topic": "Fluid mechanics",
-    "reference": "Venturi meter",
+    "reference": "Pump affinity laws",
     "category": "problem",
     "math": true
   },
@@ -260,18 +260,18 @@
   },
   {
     "id": "esas-b02-010",
-    "question": "A memory system for a data recorder is $256\\text{K} \\times 8$, built from $32\\text{K} \\times 8$ chips. How many address lines must the decoder that selects one chip take as its inputs?",
+    "question": "A processor stores multi-byte numbers in little-endian order and allows a 16-bit read at any address. It writes the 32-bit word $\\text{3A7F19C4}_{16}$ starting at address 2000. What value, in decimal, does a 16-bit read at address 2001 return?",
     "options": [
-      "15",
-      "3",
-      "8",
-      "18"
+      "6,527",
+      "32,537",
+      "6,596",
+      "14,975"
     ],
     "answer": 1,
-    "explanation": "Given: total $256\\text3$; chip $32\\text3$\nFormula: number of chips $= 256/32 = 8$, selected by $\\log_2 8$ lines\nSubstitution: $\\log_2 8 = 3$\nAnswer: 3\n8 is the number of chips, which is the decoder's outputs, not its inputs. 15 is the number of address lines inside each chip, $\\log_2 32\\text3$. 18 is the total number of address lines for the whole 256K space.",
+    "explanation": "Given: word $\\text{3A7F19C4}_{16}$ at address 2000, little-endian\nFormula: the lowest address holds the least significant byte\nSubstitution: bytes at 2000 to 2003 are C4, 19, 7F, 3A; address 2001 gives low byte 19 and high byte 7F, the value 7F19 in hex\nAnswer: 32,537\n6,527 is 197F in hex, which takes the byte at the lower address as the high one. 6,596 is 19C4, the half-word at address 2000. 14,975 is 3A7F, the half-word at address 2002.",
     "difficulty": "medium",
     "topic": "Programming, microprocessors and logic circuits",
-    "reference": "Memory expansion and address decoding",
+    "reference": "Byte order in memory",
     "category": "problem",
     "math": true
   },
@@ -310,45 +310,20 @@
   },
   {
     "id": "esas-b02-013",
-    "question": "A crossarm $1.2\\text{ m}$ long is fixed rigidly at the pole and free at the other end. It carries its own uniform load of $0.40\\text{ kN/m}$ along the whole length and a $1.5\\text{ kN}$ insulator load at the free end, as shown. Its rectangular section is $75\\text{ mm}$ wide and $100\\text{ mm}$ deep. What is the largest bending stress?",
+    "question": "A lug plate is joined to a bracket by two equal side fillet welds of $6.0\\text{ mm}$ leg, both parallel to a $75\\text{ kN}$ pull. The allowable shear stress on the weld throat is $90\\text{ MPa}$, and the throat is $0.707$ times the leg. What is the least length of each weld, ignoring end allowances?",
     "options": [
-      "$2.78\\text{ MPa}$",
-      "$16.7\\text{ MPa}$",
-      "$22.3\\text{ MPa}$",
-      "$14.4\\text{ MPa}$"
+      "$196\\text{ mm}$",
+      "$98.2\\text{ mm}$",
+      "$69.4\\text{ mm}$",
+      "$139\\text{ mm}$"
     ],
     "answer": 1,
-    "explanation": "Given: $L = 1.2\\text{ m}$; $w = 0.40\\text{ kN/m}$; $P = 1.5\\text{ kN}$ at the free end; $b = 75$, $h = 100\\text{ mm}$\nFormula: $M = PL + wL^2/2$ at the fixed end; $\\sigma = 6M/(bh^2)$\nSubstitution: $M = 1.8 + 0.288 = 2.088\\text{ kN}\\cdot\\text{m}$; $\\sigma = 6(2.088\\times10^6)/(75\\times100^2)$\nAnswer: $16.7\\text{ MPa}$\n$14.4\\text{ MPa}$ leaves out the crossarm's own load. $22.3\\text{ MPa}$ swaps width and depth, bending it the weak way. $2.78\\text{ MPa}$ uses $M/(bh^2)$ and drops the factor 6.",
+    "explanation": "Given: $P = 75\\text{ kN}$; leg $h = 6.0\\text{ mm}$; $\\tau = 90\\text{ MPa}$; two welds\nFormula: $P = 2(0.707h)L\\tau$\nSubstitution: $L = 75\\,000/(2 \\times 0.707 \\times 6.0 \\times 90)$\nAnswer: $98.2\\text{ mm}$\n$196\\text{ mm}$ lets one weld carry the whole load. $69.4\\text{ mm}$ takes the leg as the throat. $139\\text{ mm}$ takes the throat as half the leg.",
     "difficulty": "hard",
     "topic": "Mechanics of deformable bodies",
-    "reference": "Bending stress in a cantilever",
+    "reference": "Strength of fillet welds",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "beam",
-      "length": 1.2,
-      "supports": [
-        {
-          "at": 0,
-          "kind": "fixed"
-        }
-      ],
-      "loads": [
-        {
-          "kind": "distributed",
-          "from": 0,
-          "to": 1.2,
-          "w1": 0.4,
-          "label": "0.40 kN/m"
-        },
-        {
-          "kind": "point",
-          "at": 1.2,
-          "value": 1.5,
-          "label": "1.5 kN"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "esas-b02-014",
@@ -403,18 +378,18 @@
   },
   {
     "id": "esas-b02-017",
-    "question": "A $900\\text{ kg}$ cable trailer is pulled up a $6.0^\\circ$ ramp and accelerated uniformly from rest to $3.0\\text{ m/s}$ in $5.0\\text{ s}$. Rolling resistance is $250\\text{ N}$ and $g = 9.81\\text{ m/s}^2$. What pulling force parallel to the ramp is needed?",
+    "question": "Green light of wavelength $546\\text{ nm}$ falls at normal incidence on a diffraction grating ruled with $600\\text{ lines per mm}$. At what angle from the normal does the second-order maximum appear?",
     "options": [
-      "$9.57\\text{ kN}$",
-      "$1.46\\text{ kN}$",
-      "$1.17\\text{ kN}$",
-      "$1.71\\text{ kN}$"
+      "$19.1^\\circ$",
+      "$33.2^\\circ$",
+      "$79.4^\\circ$",
+      "$40.9^\\circ$"
     ],
     "answer": 3,
-    "explanation": "Given: $m = 900$; $\\theta = 6^\\circ$; $a = 3.0/5.0 = 0.60\\text{ m/s}^2$; $R = 250\\text{ N}$\nFormula: $F = mg\\sin\\theta + R + ma$\nSubstitution: $F = 900(9.81)(0.10453) + 250 + 900(0.60)$\nAnswer: $1.71\\text{ kN}$\n$1.17\\text{ kN}$ leaves out the force needed to accelerate. $1.46\\text{ kN}$ leaves out the rolling resistance. $9.57\\text{ kN}$ uses $\\cos 6^\\circ$ for the component of weight along the ramp.",
+    "explanation": "Given: $\\lambda = 546\\text{ nm}$; 600 lines per mm; order $m = 2$\nFormula: $d\\sin\\theta = m\\lambda$, with $d = 1/600\\text{ mm}$\nSubstitution: $\\sin\\theta = 2(546\\times10^{-9})(6.00\\times10^5) = 0.6552$\nAnswer: $40.9^\\circ$\n$19.1^\\circ$ is the first-order angle. $33.2^\\circ$ takes the arctangent of $0.6552$ instead of the arcsine. $79.4^\\circ$ is the third-order angle.",
     "difficulty": "medium",
     "topic": "Physics for engineers",
-    "reference": "Newton's second law on an incline",
+    "reference": "Diffraction grating",
     "category": "problem",
     "math": true
   },
@@ -536,18 +511,18 @@
   },
   {
     "id": "esas-b02-025",
-    "question": "A refrigerating plant must hold a battery room at $22^\\circ\\text{C}$ while outdoor air is at $37^\\circ\\text{C}$. Heat leaks in at $6.0\\text{ kW}$. What is the least power that any refrigerator could need to remove this heat?",
+    "question": "An ideal air-standard Diesel cycle has a compression ratio of $18$ and a cutoff ratio of $2.0$. With $k = 1.4$, what is its thermal efficiency?",
     "options": [
-      "$290\\text{ W}$",
-      "$305\\text{ W}$",
-      "$4\\,091\\text{ W}$",
-      "$2\\,432\\text{ W}$"
+      "$68.5\\%$",
+      "$63.2\\%$",
+      "$48.4\\%$",
+      "$36.8\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: $T_L = 295\\text{ K}$; $T_H = 310\\text{ K}$; $Q_L = 6.0\\text{ kW}$\nFormula: $W_{min} = Q_L\\dfrac{T_H - T_L}{T_L}$\nSubstitution: $W = 6000(15)/295.15$\nAnswer: $305\\text{ W}$\n$4\\,091\\text{ W}$ uses the celsius temperature of the room in the denominator. $2\\,432\\text{ W}$ uses celsius temperatures in $(T_H - T_L)/T_H$ with $T_H = 37$. $290\\text{ W}$ divides by the hot temperature in kelvin, which gives the heat-pump ratio instead.",
+    "explanation": "Given: $r = 18$; $r_c = 2.0$; $k = 1.4$\nFormula: $\\eta = 1 - \\dfrac{1}{r^{k-1}}\\left[\\dfrac{r_c^k - 1}{k(r_c - 1)}\\right]$\nSubstitution: $r^{0.4} = 3.178$; bracket $= 1.639/1.4 = 1.171$; $\\eta = 1 - 1.171/3.178$\nAnswer: $63.2\\%$\n$68.5\\%$ is the Otto cycle efficiency, without the cutoff term. $48.4\\%$ leaves $k$ out of the denominator of the bracket. $36.8\\%$ is the fraction of heat rejected, not the efficiency.",
     "difficulty": "hard",
     "topic": "Basic thermodynamics",
-    "reference": "Reversed Carnot cycle",
+    "reference": "Air-standard Diesel cycle",
     "category": "problem",
     "math": true
   },
@@ -585,7 +560,7 @@
   },
   {
     "id": "esas-b02-028",
-    "question": "A manufacturer plans to have electricians open a pull-box that may have collected gas from a nearby process before cleaning cable inside it, a tight space entered through a manhole. Which precaution applies first?",
+    "question": "Electricians must enter a cable manhole, where gas from a nearby process may have collected, to clean the cables inside. Under the DOLE safety standards, which precaution applies first?",
     "options": [
       "Test the air for explosive gas, oxygen and carbon monoxide, with a watcher in contact",
       "Ventilate with compressed oxygen until the smell of gas is no longer noticed",
@@ -634,18 +609,18 @@
   },
   {
     "id": "esas-b02-031",
-    "question": "A project at its midpoint reports a budget at completion of ₱4,000,000, planned value ₱2,000,000, earned value ₱1,600,000 and actual cost ₱1,840,000. Assuming the cost performance to date continues, what is the estimate to complete the remaining work?",
+    "question": "Two founders own all of a start-up. An angel investor puts in ₱2,000,000 at a pre-money valuation of ₱8,000,000. Later a venture fund puts in ₱10,000,000 at a post-money valuation of ₱40,000,000. With no other share issues, what fraction do the founders then own?",
     "options": [
-      "₱2,760,000",
-      "₱2,160,000",
-      "₱4,600,000",
-      "₱2,400,000"
+      "$60\\%$",
+      "$55\\%$",
+      "$75\\%$",
+      "$64\\%$"
     ],
     "answer": 0,
-    "explanation": "Given: $BAC = 4\\,000\\,000$; $EV = 1\\,600\\,000$; $AC = 1\\,840\\,000$\nFormula: $CPI = EV/AC$; $ETC = (BAC - EV)/CPI$\nSubstitution: $CPI = 0.8696$; $ETC = 2\\,400\\,000/0.8696$\nAnswer: ₱2,760,000\n₱2,160,000 subtracts the actual cost from the budget. ₱4,600,000 is the estimate at completion, not the remaining cost. ₱2,400,000 assumes the remaining work will be done exactly on budget.",
+    "explanation": "Given: angel ₱2M at pre-money ₱8M; fund ₱10M at post-money ₱40M\nFormula: each round multiplies earlier holdings by $1 - \\text{investment}/\\text{post-money}$\nSubstitution: $(1 - 2/10)(1 - 10/40) = 0.80 \\times 0.75$\nAnswer: $60\\%$\n$55\\%$ subtracts the two new stakes, 20 and 25 points, from 100. $75\\%$ counts only the second round. $64\\%$ treats ₱40,000,000 as the pre-money value, so the fund gets only 20%.",
     "difficulty": "hard",
     "topic": "Technopreneurship and project management",
-    "reference": "Earned value management: estimate to complete",
+    "reference": "Equity dilution in funding rounds",
     "category": "problem",
     "math": true
   },
@@ -667,18 +642,18 @@
   },
   {
     "id": "esas-b02-033",
-    "question": "A test van is bought for ₱1,500,000 with an expected salvage value of ₱300,000 after driving $200\\,000\\text{ km}$. Depreciation is by units of output. After $72\\,000\\text{ km}$, what is its book value?",
+    "question": "A supplier lists a protective relay at ₱250,000 and offers successive trade discounts of $20\\%$, $10\\%$ and $5\\%$. What is the net price?",
     "options": [
-      "₱1,260,000",
-      "₱960,000",
-      "₱432,000",
-      "₱1,068,000"
+      "₱162,500",
+      "₱180,000",
+      "₱79,000",
+      "₱171,000"
     ],
     "answer": 3,
-    "explanation": "Given: $C = 1\\,500\\,000$; $S = 300\\,000$; total 200,000 km; used 72,000 km\nFormula: $BV = C - (C - S)\\dfrac{\\text{km used}}{\\text{total km}}$\nSubstitution: $BV = 1\\,500\\,000 - 1\\,200\\,000(0.36)$\nAnswer: ₱1,068,000\n₱960,000 depreciates the whole cost, ignoring salvage. ₱432,000 is the accumulated depreciation, not the book value. ₱1,260,000 adds the salvage value back to 64% of the whole first cost.",
+    "explanation": "Given: list ₱250,000; discounts 20%, 10%, 5% in succession\nFormula: net $=$ list $\\times (1 - d_1)(1 - d_2)(1 - d_3)$\nSubstitution: $250\\,000(0.80)(0.90)(0.95)$\nAnswer: ₱171,000\n₱162,500 adds the discounts to 35%. ₱180,000 leaves out the last discount. ₱79,000 is the amount of the discount, not the price paid.",
     "difficulty": "medium",
     "topic": "Engineering economics",
-    "reference": "Units-of-output depreciation",
+    "reference": "Series trade discounts",
     "category": "problem",
     "math": true
   },
@@ -716,18 +691,18 @@
   },
   {
     "id": "esas-b02-036",
-    "question": "The copper winding of a motor measured $0.820\\,\\Omega$ at $22^\\circ\\text{C}$ before a run, and $1.015\\,\\Omega$ right after it. Using resistance proportional to $(234.5 + T)$ for copper, what was the average winding temperature after the run?",
+    "question": "The insulation of a cable has a total capacitance of $0.50\\text{ µF}$ and a loss tangent of $0.0040$. It operates at $13.2\\text{ kV}$ rms, $60\\text{ Hz}$, to its earthed screen. What power is lost as heat in the insulation?",
     "options": [
-      "$61.0^\\circ\\text{C}$",
-      "$77.7^\\circ\\text{C}$",
-      "$27.2^\\circ\\text{C}$",
-      "$83.0^\\circ\\text{C}$"
+      "$20.9\\text{ W}$",
+      "$263\\text{ W}$",
+      "$32\\,800\\text{ W}$",
+      "$131\\text{ W}$"
     ],
     "answer": 3,
-    "explanation": "Given: $R_1 = 0.820$ at $22^\\circ\\text{C}$; $R_2 = 1.015\\,\\Omega$\nFormula: $\\dfrac{R_2}{R_1} = \\dfrac{234.5 + T_2}{234.5 + T_1}$\nSubstitution: $T_2 = (1.015/0.820)(256.5) - 234.5$\nAnswer: $83.0^\\circ\\text{C}$\n$77.7^\\circ\\text{C}$ applies the $0^\\circ\\text{C}$ temperature coefficient, 0.00427, to the rise above 22 degrees. $61.0^\\circ\\text{C}$ reports the temperature rise instead of the temperature. $27.2^\\circ\\text{C}$ takes resistance as proportional to the celsius temperature.",
+    "explanation": "Given: $C = 0.50\\text{ µF}$; $\\tan\\delta = 0.0040$; $V = 13.2\\text{ kV}$; $f = 60\\text{ Hz}$\nFormula: $P = V^2\\omega C\\tan\\delta$\nSubstitution: $P = (13\\,200)^2(377)(0.50\\times10^{-6})(0.0040)$\nAnswer: $131\\text{ W}$\n$20.9\\text{ W}$ uses $f$ in place of $\\omega$. $263\\text{ W}$ uses the peak voltage squared. $32\\,800\\text{ W}$ is the reactive power, without the loss tangent.",
     "difficulty": "hard",
     "topic": "Materials and environmental science",
-    "reference": "Resistance-temperature of conductors",
+    "reference": "Dielectric loss and loss tangent",
     "category": "problem",
     "math": true
   },
@@ -916,35 +891,35 @@
   },
   {
     "id": "esas-b02-048",
-    "question": "A firm must choose whether to bid. A bid costs ₱80,000 to prepare. If it wins, with probability 0.35, the job yields a profit of ₱600,000 before the bid cost; if it loses, there is no other income. What is the expected monetary value of bidding?",
+    "question": "A contractor uses $12$ cable lugs per working day. A new order takes $9$ working days to arrive, and a safety stock of $30$ lugs is kept. At what stock level should a new order be placed?",
     "options": [
-      "₱520,000",
-      "₱210,000",
-      "₱130,000",
-      "₱182,000"
+      "108 lugs",
+      "78 lugs",
+      "138 lugs",
+      "282 lugs"
     ],
     "answer": 2,
-    "explanation": "Given: bid cost 80,000; win probability 0.35; profit 600,000 before bid cost\nFormula: $EMV = p \\times \\text{profit} - \\text{bid cost}$\nSubstitution: $EMV = 0.35(600\\,000) - 80\\,000$\nAnswer: ₱130,000\n₱210,000 forgets the bid cost. ₱182,000 subtracts the bid cost only when winning, $0.35(520\\,000)$. ₱520,000 is the profit of a win alone, ignoring the chance of losing.",
+    "explanation": "Given: use 12 a day; lead time 9 days; safety stock 30\nFormula: reorder point $=$ daily use $\\times$ lead time $+$ safety stock\nSubstitution: $12(9) + 30$\nAnswer: 138 lugs\n108 lugs leaves out the safety stock. 78 lugs subtracts the safety stock. 282 lugs multiplies the safety stock by the lead time and adds one day's use.",
     "difficulty": "medium",
     "topic": "Technopreneurship and project management",
-    "reference": "Expected monetary value",
+    "reference": "Inventory reorder point",
     "category": "problem",
     "math": true
   },
   {
     "id": "esas-b02-049",
-    "question": "Saturated steam with latent heat $2\\,257\\text{ kJ/kg}$ is condensed at $100^\\circ\\text{C}$ to heat $500\\text{ kg}$ of water from $20^\\circ\\text{C}$ to $60^\\circ\\text{C}$ in an insulated tank, the condensate staying in the tank and cooling with it. With $c = 4.19\\text{ kJ/(kg}\\cdot\\text{K)}$, how much steam is needed?",
+    "question": "Two insulated rigid tanks of the same ideal gas are joined by a closed valve. One holds $0.50\\text{ m}^3$ at $800\\text{ kPa}$ and $27^\\circ\\text{C}$, the other $1.5\\text{ m}^3$ at $200\\text{ kPa}$ and $127^\\circ\\text{C}$. The valve is opened with no heat loss and constant specific heats. What is the final temperature?",
     "options": [
-      "$37.1\\text{ kg}$",
-      "$500\\text{ kg}$",
-      "$34.6\\text{ kg}$",
-      "$40.1\\text{ kg}$"
+      "$102^\\circ\\text{C}$",
+      "$77.0^\\circ\\text{C}$",
+      "$63.0^\\circ\\text{C}$",
+      "$47.0^\\circ\\text{C}$"
     ],
     "answer": 2,
-    "explanation": "Given: water 500 kg from 20 to 60; steam at 100 condenses and cools to 60\nFormula: $m_s[h_{fg} + c(100 - 60)] = m_w c (60 - 20)$\nSubstitution: $m_s = 500(4.19)(40)/(2257 + 4.19(40))$\nAnswer: $34.6\\text{ kg}$\n$37.1\\text{ kg}$ leaves out the sensible heat given up by the condensate cooling from 100 to 60. $500\\text{ kg}$ leaves out the latent heat and uses only sensible cooling over 40 degrees. $40.1\\text{ kg}$ subtracts the condensate's cooling heat from the latent heat instead of adding it.",
+    "explanation": "Given: $p_1V_1 = 400$, $T_1 = 300\\text{ K}$; $p_2V_2 = 300$, $T_2 = 400\\text{ K}$\nFormula: $m \\propto pV/T$ and, with internal energy conserved, $T = \\dfrac{m_1T_1 + m_2T_2}{m_1 + m_2}$\nSubstitution: $T = \\dfrac{400 + 300}{400/300 + 300/400} = 336\\text{ K}$\nAnswer: $63.0^\\circ\\text{C}$\n$102^\\circ\\text{C}$ weights the temperatures by volume. $77.0^\\circ\\text{C}$ takes their simple average. $47.0^\\circ\\text{C}$ weights them by pressure.",
     "difficulty": "hard",
     "topic": "Basic thermodynamics",
-    "reference": "Heat balance with condensation",
+    "reference": "Mixing of ideal gases",
     "category": "problem",
     "math": true
   },
@@ -961,7 +936,7 @@
     "explanation": "A license lets another party use the patented invention while ownership stays with the patent holder, commonly in return for royalties on sales. An assignment transfers ownership, a joint venture creates a shared undertaking, and a franchise covers a whole business format and brand.",
     "difficulty": "medium",
     "topic": "Technopreneurship and project management",
-    "reference": "Intellectual property licensing",
+    "reference": "RA 8293, Secs. 85 and 103 (licensing of patents)",
     "category": "theory"
   }
 ]
