@@ -1,6 +1,7 @@
 import { onRun, partTerminals } from '../../lib/figures';
 import type { CircuitFigure, GridPoint } from '../../types/figure';
 import { add, fit, mid, mul, pt, Sheet, SMALL, sub, textWidth, unit, W, type Pt } from './primitives';
+import { spread, type Span } from './spread';
 
 export const arc = (c: Pt, radius: number, from: number, to: number, steps = 14): Pt[] =>
   Array.from({ length: steps + 1 }, (_, i) => {
@@ -136,6 +137,41 @@ export function drawElement(s: Sheet, kind: CircuitFigure['elements'][number]['k
   }
 }
 
+const RINGED = /source|meter|lamp|motor|generator|dependent/;
+
+/** New px for the grid columns when a label of an inner leg would run into the next leg. */
+function spreadColumns(f: CircuitFigure, all: number[], even: (p: GridPoint) => Pt, margin: number[]) {
+  if (f.parts?.length) return null; // their inner geometry follows the even grid
+  const x = [...new Set(all)].sort((a, b) => a - b);
+  if (x.length < 3) return null;
+  const legs = f.elements.filter((e) => e.from[0] === e.to[0] && e.kind !== 'wire');
+  const spans: Span[] = [];
+  for (const e of legs) {
+    if (!e.label || e.from[0] === x[0]) continue;
+    const y = (e.from[1] + e.to[1]) / 2;
+    const next = legs
+      .filter((o) => o.from[0] > e.from[0] && Math.abs(even([0, (o.from[1] + o.to[1]) / 2]).y - even([0, y]).y) < 24)
+      .sort((a, b) => a.from[0] - b.from[0])[0];
+    if (next) spans.push({
+      from: x.indexOf(e.from[0]),
+      to: x.indexOf(next.from[0]),
+      min: (RINGED.test(e.kind) ? 19 : 13) + Math.min(84, textWidth(e.label, SMALL)) + 10 + (RINGED.test(next.kind) ? 14 : 12),
+    });
+  }
+  for (const e of f.elements) {
+    if (e.from[1] !== e.to[1] || e.kind === 'wire' || e.from[0] === e.to[0]) continue;
+    const ends = [x.indexOf(e.from[0]), x.indexOf(e.to[0])].sort((a, b) => a - b);
+    spans.push({ from: ends[0], to: ends[1], min: Math.min(even([x[ends[1]], 0]).x - even([x[ends[0]], 0]).x, Math.max(44, textWidth(e.label ?? '', SMALL) + 6)) });
+  }
+  const now = x.map((v) => even([v, 0]).x);
+  const px = spread(now, spans, W - margin[0] - margin[1]);
+  if (!px) return null;
+  const width = px[px.length - 1];
+  const centred = now[0] - (width - (now[now.length - 1] - now[0])) / 2;
+  const left = Math.max(margin[0], Math.min(centred, W - margin[1] - width));
+  return { x, px: px.map((v) => v + left) };
+}
+
 export function drawCircuit(s: Sheet, f: CircuitFigure) {
   const parts = f.parts ?? [];
   const all: GridPoint[] = [
@@ -156,7 +192,15 @@ export function drawCircuit(s: Sheet, f: CircuitFigure) {
   const room = [beside(Math.min(...xs)), beside(Math.max(...xs))];
   const view = fit(all.map(([x, y]) => pt(x, y)), W - room[0] - room[1], 250, { minW: 90, minH: 60 });
   const slide = Math.max(room[0] - view.left, 0) - Math.max(view.right - (W - room[1]), 0);
-  const map = (p: GridPoint) => add(view.map(pt(p[0], p[1])), pt(slide, 0));
+  const even = (p: GridPoint) => add(view.map(pt(p[0], p[1])), pt(slide, 0));
+  const columns = spreadColumns(f, xs, even, room);
+  const map = (p: GridPoint): Pt => {
+    if (!columns) return even(p);
+    const after = columns.x.findIndex((x) => x > p[0]);
+    const i = after < 1 ? columns.x.length - 2 : after - 1;
+    const t = (p[0] - columns.x[i]) / (columns.x[i + 1] - columns.x[i]);
+    return pt(columns.px[i] + t * (columns.px[i + 1] - columns.px[i]), even(p).y);
+  };
   const middle = (map([Math.min(...xs), 0]).x + map([Math.max(...xs), 0]).x) / 2;
   const leftEdge = Math.min(...all.map((p) => map(p).x));
 
@@ -166,7 +210,7 @@ export function drawCircuit(s: Sheet, f: CircuitFigure) {
     drawElement(s, e.kind, a, b);
     const c = mid(a, b);
     const horizontal = Math.abs(a.y - b.y) < 1;
-    const ringed = /source|meter|lamp|motor|generator|dependent/.test(e.kind);
+    const ringed = RINGED.test(e.kind);
     const gap = ringed ? 16 : 10;
     // the symbol already carries its letter
     if (e.label && !(e.kind === 'motor' && e.label.trim() === 'M')) {
