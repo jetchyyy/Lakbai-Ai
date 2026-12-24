@@ -168,7 +168,8 @@ export function drawCircuit(s: Sheet, f: CircuitFigure) {
     const horizontal = Math.abs(a.y - b.y) < 1;
     const ringed = /source|meter|lamp|motor|generator|dependent/.test(e.kind);
     const gap = ringed ? 16 : 10;
-    if (e.label) {
+    // the symbol already carries its letter
+    if (e.label && !(e.kind === 'motor' && e.label.trim() === 'M')) {
       // outer legs carry their label outside the loop, inner legs to the right
       const left = !horizontal && c.x < middle - 1 && c.x <= leftEdge + 1;
       if (horizontal) s.label(c.x, c.y - gap - 8, e.label, { size: SMALL, push: pt(0, -1), maxWidth: 110 });
