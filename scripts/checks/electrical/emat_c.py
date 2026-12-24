@@ -269,3 +269,112 @@ def emat_244():
         else:
             b = x
     return x
+
+
+def _newton(f, x, n, h=1e-6):
+    for _ in range(n):
+        x -= f(x) * 2 * h / (f(x + h) - f(x - h))
+    return x
+
+
+def _det(m):
+    if len(m) == 1:
+        return m[0][0]
+    return sum((-1) ** j * m[0][j] * _det([r[:j] + r[j + 1:] for r in m[1:]]) for j in range(len(m)))
+
+
+def _sweep(a, b, x, k, in_place):
+    for _ in range(k):
+        old = x if in_place else x[:]
+        if not in_place:
+            x = x[:]
+        for i in range(len(b)):
+            x[i] = (b[i] - sum(a[i][j] * old[j] for j in range(len(b)) if j != i)) / a[i][i]
+    return x
+
+
+def _lagrange(pts, x):
+    total = 0.0
+    for i, (xi, yi) in enumerate(pts):
+        for j, (xj, _) in enumerate(pts):
+            if i != j:
+                yi *= (x - xj) / (xi - xj)
+        total += yi
+    return total
+
+
+def emat_245():
+    return _newton(lambda x: x - cos(x), 1.0, 2)
+
+
+def emat_246():
+    f = lambda x: exp(-x) - x
+    a, b = 0.0, 1.0
+    for _ in range(2):
+        a, b = b, b - f(b) * (b - a) / (f(b) - f(a))
+    return b
+
+
+def emat_249():
+    a = [[4, 2, 1], [2, 5, 2], [1, 2, 6]]
+    return _det(a) / _det([r[:2] for r in a[:2]])     # last pivot = ratio of leading minors
+
+
+def emat_251():
+    r = lambda v: float(f'{v:.3g}')
+    m = r(1 / 0.0001)
+    y = r(r(2 - r(m * 1)) / r(1 - r(m * 1)))
+    return r(r(1 - y) / 0.0001)
+
+
+def emat_252():
+    return _sweep([[5, -1, 1], [2, 8, -1], [-1, 1, 4]], [10, 11, 3], [0.0] * 3, 1, True)[2]
+
+
+def emat_253():
+    return _sweep([[10, 1, 1], [1, 10, 1], [1, 1, 10]], [12, 12, 12], [0.0] * 3, 2, True)[0]
+
+
+def emat_255():
+    return _det([[2, 1, 3], [1, 4, 0], [5, 2, 1]])
+
+
+def emat_256():
+    a = [[4, 7], [2, 6]]
+    # second column of the inverse solves A v = (0, 1)
+    return _det([[0, a[0][1]], [1, a[1][1]]]) / _det(a)
+
+
+def emat_257():
+    a, v, lam = [[4, 1], [2, 3]], [1.0, 0.0], 0.0
+    for _ in range(3):
+        w = [sum(a[i][j] * v[j] for j in range(2)) for i in range(2)]
+        lam = max(w, key=abs)
+        v = [c / lam for c in w]
+    return lam
+
+
+def emat_258():
+    a, b = [[1, 1], [1, 1.001]], [2, 2.003]
+    return _det([[b[0], a[0][1]], [b[1], a[1][1]]]) / _det(a)
+
+
+def emat_259():
+    return _lagrange([(100, 0.60), (200, 0.95), (400, 1.25)], 300)
+
+
+def emat_260():
+    # leading coefficient of the parabola through the three points
+    pts = [(1, 4), (3, 14), (6, 59)]
+    p = lambda x: _lagrange(pts, x)
+    return (p(2) - 2 * p(1) + p(0)) / 2
+
+
+def emat_261():
+    return _lagrange([(0, 1), (1, 2), (2, 9), (3, 28)], 1.5)
+
+
+def emat_262():
+    pts = [(0.1, 1.2), (0.2, 2.0), (0.3, 3.1)]
+    h = 1e-5
+    return 0.5 * (_lagrange(pts, 0.2 + h) - _lagrange(pts, 0.2 - h)) / (2 * h)

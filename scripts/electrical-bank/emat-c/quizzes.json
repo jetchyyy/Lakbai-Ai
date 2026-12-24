@@ -814,5 +814,311 @@
   "reference": "Numerical methods: false position",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "emat-245",
+  "question": "Newton-Raphson is applied to $x = \\cos x$ (radians) starting at $x_0 = 1$. What is $x_2$?",
+  "options": [
+   "$0.8576$",
+   "$0.7504$",
+   "$0.7391$",
+   "$0.5403$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $f(x) = x - \\cos x$, $f'(x) = 1 + \\sin x$\nFormula: $x_{n+1} = x_n - f(x_n)/f'(x_n)$\nSubstitution: $x_1 = 1 - 0.4597/1.8415 = 0.7504$; $x_2 = 0.7504 - 0.01892/1.6819$\nAnswer: $x_2 = 0.7391$\n$0.7504$ stops at $x_1$. $0.8576$ uses two steps of fixed-point iteration $x = \\cos x$. $0.5403$ uses only one fixed-point step.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Newton-Raphson",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-246",
+  "question": "The secant method is applied to $f(x) = e^{-x} - x$ with $x_0 = 0$ and $x_1 = 1$. What is $x_3$?",
+  "options": [
+   "$0.5638$",
+   "$0.6127$",
+   "$0.3064$",
+   "$0.5379$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f(0) = 1$, $f(1) = -0.6321$\nFormula: $x_{n+1} = x_n - f(x_n)\\dfrac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}$\nSubstitution: $x_2 = 0.6127$, $f(x_2) = -0.0708$; $x_3 = 0.6127 - 0.0568$\nAnswer: $x_3 = 0.5638$\n$0.6127$ stops at $x_2$. $0.5379$ takes one Newton step from $x = 1$. $0.3064$ bisects between $x_0$ and $x_2$.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: secant method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-247",
+  "question": "Newton-Raphson is used to find a root at which $f$ has a double zero. Starting close to it, how do the errors behave?",
+  "options": [
+   "They stay constant because the slope is zero there",
+   "They shrink linearly, roughly halving at each step",
+   "They grow without bound as the slope goes to zero",
+   "They shrink quadratically, as for any simple root"
+  ],
+  "answer": 1,
+  "explanation": "At a double root $f'$ also vanishes, and the iteration loses quadratic convergence: each error is about $(m - 1)/m = 1/2$ of the last.\nQuadratic convergence needs a simple root. The ratio $f/f'$ still tends to zero, so the steps neither stall nor blow up.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: convergence of Newton-Raphson",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-248",
+  "question": "The root of $x^3 - x - 2 = 0$ lies near $1.52$. Which fixed-point iteration $x_{n+1} = g(x_n)$ converges to it from a nearby start?",
+  "options": [
+   "$g(x) = x^3 - 2$",
+   "$g(x) = 2 + 2x - x^3$",
+   "$g(x) = 2/(x^2 - 1)$",
+   "$g(x) = \\sqrt[3]{x + 2}$"
+  ],
+  "answer": 3,
+  "explanation": "Convergence needs $|g'(x)| < 1$ near the root. For $\\sqrt[3]{x + 2}$, $g' = \\tfrac13(x+2)^{-2/3} \\approx 0.14$.\n$x^3 - 2$ has $g' \\approx 6.9$. $2/(x^2 - 1)$ has $|g'| \\approx 3.5$. $2 + 2x - x^3$ has $|g'| \\approx 4.9$. All three rearrange the equation correctly but drift away from the root.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: fixed-point iteration",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-249",
+  "question": "In the LU factorization (Doolittle, no row interchange) of the matrix with rows $(4, 2, 1)$, $(2, 5, 2)$ and $(1, 2, 6)$, what is $u_{33}$?",
+  "options": [
+   "$5.750$",
+   "$6.000$",
+   "$5.188$",
+   "$6.312$"
+  ],
+  "answer": 2,
+  "explanation": "Given: multipliers $l_{21} = 0.5$, $l_{31} = 0.25$\nFormula: eliminate column by column\nSubstitution: row 2 becomes $(0, 4, 1.5)$, row 3 $(0, 1.5, 5.75)$; $l_{32} = 0.375$; $u_{33} = 5.75 - 0.375(1.5)$\nAnswer: $u_{33} = 5.188$\n$5.750$ stops after eliminating the first column. $6.312$ adds the last correction instead of subtracting it. $6.000$ copies $a_{33}$ without any elimination.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: LU decomposition",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-250",
+  "question": "Gaussian elimination with partial pivoting starts on a system whose first column is $(1, -6, 3)$ from top to bottom. What is done before eliminating?",
+  "options": [
+   "Keep the first row as the pivot row",
+   "Interchange the first and second rows",
+   "Interchange the second and third rows",
+   "Interchange the first and third rows"
+  ],
+  "answer": 1,
+  "explanation": "Partial pivoting brings the entry of largest absolute value, $-6$ in row 2, to the pivot position.\nRow 3 holds $3$, the largest positive value apart from sign, but its magnitude is smaller. Keeping $1$ gives multipliers larger than 1. Swapping rows 2 and 3 leaves the pivot unchanged.",
+  "difficulty": "easy",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Gaussian elimination",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-251",
+  "question": "Solve $0.0001x + y = 1$ and $x + y = 2$ by Gaussian elimination without row interchange, rounding every arithmetic result to three significant figures. What value of $x$ is computed?",
+  "options": [
+   "$0.00$",
+   "$2.00$",
+   "$1.00$",
+   "$100$"
+  ],
+  "answer": 0,
+  "explanation": "Given: multiplier $m = 1/0.0001 = 1.00 \\times 10^4$\nFormula: $y = (2 - m)/(1 - m)$, then $x = (1 - y)/0.0001$\nSubstitution: both $2 - m$ and $1 - m$ round to $-1.00 \\times 10^4$, so $y = 1.00$\nAnswer: $x = 0.00$\n$1.00$ is what pivoting (or exact arithmetic, to three figures) gives. $2.00$ reads the right side of the second equation. $100$ rounds $y$ to $0.99$ before back substitution.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: round-off in elimination",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-252",
+  "question": "For $5x - y + z = 10$, $2x + 8y - z = 11$ and $-x + y + 4z = 3$, one Gauss-Seidel iteration is done from $x = y = z = 0$. What is the new $z$?",
+  "options": [
+   "$0.9062$",
+   "$1.250$",
+   "$0.7500$",
+   "$1.031$"
+  ],
+  "answer": 3,
+  "explanation": "Given: start at zero\nFormula: each new value is used at once\nSubstitution: $x = 2$; $y = (11 - 4)/8 = 0.875$; $z = (3 + 2 - 0.875)/4$\nAnswer: $z = 1.031$\n$0.7500$ is the Jacobi value, using old values only. $0.9062$ computes $y$ with the old $x$. $1.250$ uses the new $x$ but the old $y$ in the third equation.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Gauss-Seidel iteration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-253",
+  "question": "Gauss-Seidel iteration starts from zero on $10x + y + z = 12$, $x + 10y + z = 12$, $x + y + 10z = 12$. What is $x$ after the second iteration?",
+  "options": [
+   "$1.200$",
+   "$0.9948$",
+   "$1.092$",
+   "$0.9600$"
+  ],
+  "answer": 1,
+  "explanation": "Given: first sweep $x = 1.2$, $y = 1.08$, $z = 0.972$\nFormula: $x = (12 - y - z)/10$ with the latest values\nSubstitution: $x = (12 - 1.08 - 0.972)/10$\nAnswer: $x = 0.9948$\n$0.9600$ is the Jacobi second iterate. $1.200$ stops after the first iteration. $1.092$ uses the new $y$ but leaves $z$ at zero.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: Gauss-Seidel iteration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-254",
+  "question": "Which system, iterated in the order written, has a coefficient matrix that is strictly diagonally dominant, so that Jacobi iteration is sure to converge?",
+  "options": [
+   "$6x + 2y - z = 4$, $x + 5y + 2z = 3$, $2x + y + 4z = 27$",
+   "$4x + 3y + 2z = 4$, $x + 5y + 2z = 3$, $2x + y + 4z = 27$",
+   "$6x + 2y - z = 4$, $x + 3y + 2z = 3$, $2x + y + 4z = 27$",
+   "$2x + 5y + z = 4$, $6x + 2y - z = 3$, $x + y + 4z = 27$"
+  ],
+  "answer": 0,
+  "explanation": "Strict dominance needs each diagonal magnitude to exceed the sum of the other magnitudes in its row: $6 > 3$, $5 > 3$, $4 > 3$.\nThe system starting with $2x$ has small diagonals until its first two equations are swapped. In the system starting with $4x$, $4 < 5$. In the last, the second row has $3 = 1 + 2$, which is not strict.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: convergence of iterative methods",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-255",
+  "question": "What is the determinant of the matrix with rows $(2, 1, 3)$, $(1, 4, 0)$ and $(5, 2, 1)$?",
+  "options": [
+   "$75$",
+   "$14$",
+   "$-47$",
+   "$-52$"
+  ],
+  "answer": 2,
+  "explanation": "Given: a $3 \\times 3$ matrix\nFormula: expand along the first row\nSubstitution: $2(4 - 0) - 1(1 - 0) + 3(2 - 20) = 8 - 1 - 54$\nAnswer: $-47$\n$75$ adds the backward diagonal products instead of subtracting them. $14$ keeps only the forward diagonals. $-52$ uses just the first forward and first backward diagonals, $8 - 60$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: determinants",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-256",
+  "question": "For $A$ with rows $(4, 7)$ and $(2, 6)$, what is the element in row 1, column 2 of $A^{-1}$?",
+  "options": [
+   "$0.700$",
+   "$-0.200$",
+   "$-7.00$",
+   "$-0.700$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\det A = 24 - 14 = 10$\nFormula: $A^{-1} = \\dfrac{1}{\\det A}$ times the matrix with rows $(d, -b)$ and $(-c, a)$\nSubstitution: $-7/10$\nAnswer: $-0.700$\n$0.700$ forgets the sign change of the off-diagonal terms. $-0.200$ picks the row 2, column 1 element. $-7.00$ omits the division by the determinant.",
+  "difficulty": "easy",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: matrix inverse",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-257",
+  "question": "The power method is applied to the matrix with rows $(4, 1)$ and $(2, 3)$, starting with $(1, 0)$ and scaling by the largest component. What eigenvalue estimate comes from the third multiplication?",
+  "options": [
+   "$4.500$",
+   "$5.000$",
+   "$4.000$",
+   "$4.778$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $v_0 = (1, 0)$\nFormula: $w = Av$, estimate = largest component of $w$, $v = w$/estimate\nSubstitution: $(4, 2) \\to (4.5, 3.5) \\to (43/9, 39/9)$\nAnswer: $4.778$\n$4.500$ is the second estimate. $4.000$ is the first estimate. $5.000$ is the exact dominant eigenvalue, which the iteration has not yet reached.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: power method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-258",
+  "question": "The system $x + y = 2$, $x + 1.001y = 2.001$ has solution $(1, 1)$. The second right side is changed to $2.003$. What is the new value of $x$?",
+  "options": [
+   "$0.970$",
+   "$-1.00$",
+   "$1.03$",
+   "$3.00$"
+  ],
+  "answer": 1,
+  "explanation": "Given: nearly parallel lines\nFormula: subtract the first equation from the second\nSubstitution: $0.001y = 0.003$, so $y = 3$ and $x = 2 - 3$\nAnswer: $x = -1.00$\nThis large swing from a change of $0.002$ marks an ill-conditioned system. $1.03$ assumes $x$ rises by a similarly small amount. $0.970$ assumes it falls by a similarly small amount. $3.00$ reports $y$ in place of $x$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: ill-conditioned systems",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-259",
+  "question": "A magnetization curve gives $B = 0.60\\text{ T}$, $0.95\\text{ T}$ and $1.25\\text{ T}$ at $H = 100$, $200$ and $400\\text{ A/m}$. Using a second-degree Lagrange polynomial, what is $B$ at $300\\text{ A/m}$?",
+  "options": [
+   "$1.167\\text{ T}$",
+   "$1.567\\text{ T}$",
+   "$1.300\\text{ T}$",
+   "$1.100\\text{ T}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: three points, $H = 300$\nFormula: $B = \\sum B_i L_i(H)$\nSubstitution: $L_0 = -1/3$, $L_1 = 1$, $L_2 = 1/3$; $B = -0.200 + 0.950 + 0.417$\nAnswer: $B = 1.167$ T\n$1.100\\text{ T}$ interpolates linearly between $200$ and $400$ A/m. $1.300\\text{ T}$ extends the line through the first two points. $1.567\\text{ T}$ loses the minus sign of $L_0$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: interpolation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-260",
+  "question": "For the data points $(1, 4)$, $(3, 14)$ and $(6, 59)$, what is the second divided difference $f[1, 3, 6]$?",
+  "options": [
+   "$10.0$",
+   "$5.00$",
+   "$2.00$",
+   "$3.33$"
+  ],
+  "answer": 2,
+  "explanation": "Given: three unequally spaced points\nFormula: $f[x_0,x_1,x_2] = \\dfrac{f[x_1,x_2] - f[x_0,x_1]}{x_2 - x_0}$\nSubstitution: $f[1,3] = 5$, $f[3,6] = 15$; $(15 - 5)/5$\nAnswer: $2.00$\n$10.0$ does not divide the difference of slopes. $5.00$ divides by $x_1 - x_0 = 2$. $3.33$ divides by $x_2 - x_1 = 3$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: divided differences",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-261",
+  "question": "The values of $y$ at $x = 0, 1, 2, 3$ are $1, 2, 9, 28$. Using the Newton forward-difference polynomial through all four points, what is $y(1.5)$?",
+  "options": [
+   "$4.750$",
+   "$5.500$",
+   "$4.375$",
+   "$5.125$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\Delta y_0 = 1$, $\\Delta^2 y_0 = 6$, $\\Delta^3 y_0 = 6$, $p = 1.5$\nFormula: $y = y_0 + p\\Delta + \\dfrac{p(p-1)}{2}\\Delta^2 + \\dfrac{p(p-1)(p-2)}{6}\\Delta^3$\nSubstitution: $1 + 1.5 + 2.25 - 0.375$\nAnswer: $4.375$\n$5.500$ interpolates linearly between $x = 1$ and $x = 2$. $4.750$ stops after the second difference. $5.125$ adds the third-difference term with the wrong sign.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: finite differences",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-262",
+  "question": "The current in a $0.5\\text{ H}$ inductor reads $1.2$, $2.0$ and $3.1\\text{ A}$ at $t = 0.1$, $0.2$ and $0.3\\text{ s}$. Using a central difference, what is the inductor voltage at $0.2\\text{ s}$?",
+  "options": [
+   "$4.00\\text{ V}$",
+   "$4.75\\text{ V}$",
+   "$5.50\\text{ V}$",
+   "$9.50\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $h = 0.1$ s\nFormula: $v = L\\,di/dt$ with $di/dt \\approx (i_{+1} - i_{-1})/2h$\nSubstitution: $v = 0.5(3.1 - 1.2)/0.2$\nAnswer: $v = 4.75$ V\n$5.50\\text{ V}$ uses the forward difference. $4.00\\text{ V}$ uses the backward difference. $9.50\\text{ V}$ divides the two-interval change by only one interval.",
+  "difficulty": "easy",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: numerical differentiation",
+  "category": "problem",
+  "math": true
  }
 ]
