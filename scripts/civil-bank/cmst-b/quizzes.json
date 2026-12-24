@@ -1,0 +1,2333 @@
+[
+  {
+    "id": "cmst-133",
+    "question": "A credit facility quotes a nominal annual interest rate of $16\\%$ compounded monthly. What is the effective annual interest rate?",
+    "options": [
+      "$16.00\\%$",
+      "$16.64\\%$",
+      "$17.23\\%$",
+      "$18.14\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: nominal rate $r = 16\\%$ per year, compounding frequency $m = 12$ periods per year\nFormula: $i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$\nSubstitution: $i_{\\text{eff}} = \\left(1 + \\frac{0.16}{12}\\right)^{12} - 1 = (1.013333)^{12} - 1$\nAnswer: $17.23\\%$\n$16.00\\%$ uses the nominal rate without compounding; $16.64\\%$ compounds semi-annually ($m = 2$) instead of monthly; $18.14\\%$ uses an exponent of $13$ periods instead of $12$.",
+    "difficulty": "easy",
+    "topic": "Engineering economy",
+    "reference": "Effective and nominal interest rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-134",
+    "question": "An engineering firm invests ₱250,000 in a time deposit earning a nominal annual rate of $12\\%$ compounded quarterly. Assuming no withdrawals, what is the future worth after 6 years?",
+    "options": [
+      "₱430,000",
+      "₱493,456",
+      "₱508,199",
+      "₱298,513"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P = \\text{₱}250{,}000$, nominal rate $r = 12\\%$, $m = 4$ quarters per year, $t = 6$ years\nFormula: $F = P\\left(1 + \\frac{r}{m}\\right)^{mt}$\nSubstitution: $F = 250{,}000(1 + 0.03)^{24}$\nAnswer: ₱508,199\n₱430,000 uses simple interest; ₱493,456 compounds annually instead of quarterly; ₱298,513 uses $6$ periods instead of $24$ quarters.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Single-payment compound amount",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-135",
+    "question": "A scholarship fund must pay ₱85,000 at the end of each year for 10 years, starting one year from now. If the fund earns $7\\%$ interest compounded annually, how much principal must be deposited today?",
+    "options": [
+      "₱597,004",
+      "₱638,795",
+      "₱850,000",
+      "₱1,174,398"
+    ],
+    "answer": 0,
+    "explanation": "Given: end-of-year payment $A = \\text{₱}85{,}000$, $i = 7\\%$ compounded annually, $n = 10$ years\nFormula: $P = A\\frac{1 - (1+i)^{-n}}{i}$\nSubstitution: $P = 85{,}000\\frac{1 - 1.07^{-10}}{0.07} = 85{,}000(7.02358)$\nAnswer: ₱597,004\n₱638,795 treats the payments as an annuity due starting today; ₱850,000 sums the payments without discounting; ₱1,174,398 computes the future worth instead of the present worth.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Uniform series present worth (ordinary annuity)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-136",
+    "question": "A toll road concession yields net end-of-year cash flows of ₱120,000 starting at the end of year 4 through the end of year 10 (7 payments). At an interest rate of $9\\%$ compounded annually, what is the present worth of these cash flows at $t = 0$?",
+    "options": [
+      "₱466,364",
+      "₱427,856",
+      "₱603,954",
+      "₱770,119"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A = \\text{₱}120{,}000$ at ends of years $4$ to $10$ ($n = 7$ payments), deferral $d = 3$ years, $i = 9\\%$ compounded annually\nFormula: $P_0 = A\\frac{1 - (1+i)^{-n}}{i}(1+i)^{-d}$\nSubstitution: $P_3 = 120{,}000\\frac{1 - 1.09^{-7}}{0.09} = 603{,}954$; $P_0 = 603{,}954(1.09)^{-3}$\nAnswer: ₱466,364\n₱427,856 discounts the $t = 3$ value by $4$ years instead of $3$; ₱603,954 omits the 3-year deferral discount; ₱770,119 assumes 10 payments starting at year 1.",
+    "difficulty": "hard",
+    "topic": "Engineering economy",
+    "reference": "Deferred uniform series present worth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-137",
+    "question": "A contractor leases a crane for ₱150,000 payable at the beginning of each quarter for 3 years. Using a nominal annual interest rate of $16\\%$ compounded quarterly, what is the equivalent present worth of the lease?",
+    "options": [
+      "₱432,914",
+      "₱1,407,761",
+      "₱1,464,072",
+      "₱1,800,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: beginning-of-quarter payment $A = \\text{₱}150{,}000$, $r = 16\\%$ nominal compounded quarterly ($i_q = 4\\%$), $n = 12$ quarters\nFormula: $P = A(1 + i_q)\\frac{1 - (1+i_q)^{-n}}{i_q}$\nSubstitution: $P = 150{,}000(1.04)\\frac{1 - 1.04^{-12}}{0.04}$\nAnswer: ₱1,464,072\n₱1,407,761 treats the lease as an ordinary end-of-quarter annuity; ₱432,914 uses $n = 3$ years instead of $12$ quarters; ₱1,800,000 sums all payments without discounting.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Annuity due present worth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-138",
+    "question": "A municipality plans to accumulate ₱3,500,000 at the end of 12 years by making equal end-of-year deposits into a sinking fund earning $6\\%$ compounded annually. What annual deposit is required?",
+    "options": [
+      "₱207,470",
+      "₱233,775",
+      "₱291,667",
+      "₱417,470"
+    ],
+    "answer": 0,
+    "explanation": "Given: future target $F = \\text{₱}3{,}500{,}000$, $n = 12$ years, $i = 6\\%$ compounded annually, end-of-year deposits\nFormula: $A = F\\frac{i}{(1+i)^n - 1}$\nSubstitution: $A = 3{,}500{,}000\\frac{0.06}{1.06^{12} - 1} = 3{,}500{,}000(0.059277)$\nAnswer: ₱207,470\n₱233,775 uses $n = 11$ periods instead of $12$; ₱291,667 divides $F$ by $12$ without interest; ₱417,470 uses the capital recovery factor $(A/P)$ instead of $(A/F)$.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Sinking fund deposit factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-139",
+    "question": "Annual maintenance for a pump station is ₱40,000 at the end of year 1 and increases by ₱8,000 each year through the end of year 8. At $10\\%$ interest compounded annually, what is the present worth of these maintenance costs?",
+    "options": [
+      "₱213,397",
+      "₱341,626",
+      "₱384,306",
+      "₱418,912"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A_1 = \\text{₱}40{,}000$, arithmetic gradient $G = \\text{₱}8{,}000$, $n = 8$ years, $i = 10\\%$ compounded annually, end-of-year cash flows\nFormula: $P = A_1(P/A, i, n) + G(P/G, i, n)$, where $(P/G, i, n) = \\frac{1}{i}\\left[\\frac{1-(1+i)^{-n}}{i} - n(1+i)^{-n}\\right]$\nSubstitution: $(P/A, 10\\%, 8) = 5.33493$, $(P/G, 10\\%, 8) = 16.0287$; $P = 40{,}000(5.33493) + 8{,}000(16.0287)$\nAnswer: ₱341,626\n₱213,397 omits the gradient term; ₱384,306 uses $A_1 + G$ as the uniform base instead of $A_1$; ₱418,912 applies $(P/A)$ to $A_1 + nG/2$ without discounting the gradient properly.",
+    "difficulty": "hard",
+    "topic": "Engineering economy",
+    "reference": "Arithmetic gradient series present worth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-140",
+    "question": "A water utility projects end-of-year net revenue of ₱500,000 in year 1, growing by $5\\%$ per year through year 6. At a discount rate of $10\\%$ compounded annually, what is the present worth of the 6-year revenue stream?",
+    "options": [
+      "₱811,836",
+      "₱2,177,630",
+      "₱2,435,509",
+      "₱2,727,273"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A_1 = \\text{₱}500{,}000$, growth rate $g = 5\\%$, $i = 10\\%$ compounded annually, $n = 6$ years, end-of-year cash flows\nFormula: $P = A_1\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g}$\nSubstitution: $P = 500{,}000\\frac{1 - (1.05/1.10)^6}{0.10 - 0.05}$\nAnswer: ₱2,435,509\n₱811,836 uses $i + g$ in the denominator instead of $i - g$; ₱2,177,630 ignores the $5\\%$ annual growth; ₱2,727,273 uses the approximation $A_1 n / (1+i)$.",
+    "difficulty": "hard",
+    "topic": "Engineering economy",
+    "reference": "Geometric gradient series present worth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-141",
+    "question": "A steel bridge has an initial cost of ₱18,000,000, perpetual end-of-year maintenance of ₱450,000, and requires a major deck rehabilitation costing ₱4,000,000 at the end of every 15 years forever. At $8\\%$ interest compounded annually, what is the capitalized cost?",
+    "options": [
+      "₱23,625,000",
+      "₱23,772,318",
+      "₱24,885,967",
+      "₱25,466,477"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P = \\text{₱}18{,}000{,}000$, annual $A = \\text{₱}450{,}000$, periodic $R = \\text{₱}4{,}000{,}000$ every $k = 15$ years, $i = 8\\%$ compounded annually\nFormula: $CC = P + \\frac{A}{i} + \\frac{R}{(1+i)^k - 1}$\nSubstitution: $CC = 18{,}000{,}000 + \\frac{450{,}000}{0.08} + \\frac{4{,}000{,}000}{1.08^{15} - 1} = 18{,}000{,}000 + 5{,}625{,}000 + 1{,}841{,}477$\nAnswer: ₱25,466,477\n₱23,625,000 omits the periodic rehabilitation; ₱23,772,318 computes $R(A/F, 8\\%, 15)$ without dividing by $i$; ₱24,885,967 discounts only a single rehabilitation at year 15 instead of a perpetual cycle.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Capitalized cost with periodic replacement",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-142",
+    "question": "A grader costs ₱950,000, has a salvage value of ₱100,000 after 10 years, and incurs ₱65,000 in end-of-year O&M costs plus a one-time ₱150,000 overhaul at the end of year 5. At $10\\%$ interest compounded annually, what is its equivalent uniform annual cost (EUAC)?",
+    "options": [
+      "₱213,334",
+      "₱218,491",
+      "₱228,491",
+      "₱241,040"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P = \\text{₱}950{,}000$, $S = \\text{₱}100{,}000$, $n = 10$ years, $O = \\text{₱}65{,}000$, overhaul $R = \\text{₱}150{,}000$ at year 5, $i = 10\\%$ compounded annually\nFormula: $\\text{EUAC} = P(A/P, i, n) - S(A/F, i, n) + O + R(P/F, i, 5)(A/P, i, n)$\nSubstitution: $(A/P, 10\\%, 10) = 0.162745$, $(A/F, 10\\%, 10) = 0.062745$, $(P/F, 10\\%, 5) = 0.620921$; $\\text{EUAC} = 950{,}000(0.162745) - 100{,}000(0.062745) + 65{,}000 + 150{,}000(0.620921)(0.162745)$\nAnswer: ₱228,491\n₱213,334 omits the year-5 overhaul; ₱218,491 applies $(A/P)$ instead of $(A/F)$ to the salvage value; ₱241,040 adds the salvage value instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Engineering economy",
+    "reference": "Equivalent uniform annual cost with mid-life overhaul",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-143",
+    "question": "A reserve fund of ₱400,000 is invested for 5 years at a nominal annual interest rate of $12\\%$ compounded continuously. What is the future worth at the end of 5 years?",
+    "options": [
+      "₱640,000",
+      "₱704,937",
+      "₱728,848",
+      "₱821,773"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P = \\text{₱}400{,}000$, $r = 12\\%$ compounded continuously, $t = 5$ years\nFormula: $F = Pe^{rt}$\nSubstitution: $F = 400{,}000\\,e^{0.12 \\times 5} = 400{,}000\\,e^{0.60}$\nAnswer: ₱728,848\n₱640,000 uses simple interest; ₱704,937 uses annual compounding; ₱821,773 uses $t = 6$ years instead of $5$.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Continuous compounding future worth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-144",
+    "question": "Two mutually exclusive flood-control designs have 20-year lives and zero salvage value at $8\\%$ interest compounded annually, with end-of-year cash flows. Design A has an initial cost of ₱12,000,000, annual benefits of ₱2,200,000, and annual O&M of ₱350,000. Design B has an initial cost of ₱16,000,000, annual benefits of ₱2,900,000, and annual O&M of ₱400,000. Using the conventional B/C ratio (O&M in the denominator), what is the incremental B/C ratio of Design B over Design A?",
+    "options": [
+      "$1.53$",
+      "$1.43$",
+      "$1.60$",
+      "$1.72$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\Delta P = \\text{₱}4{,}000{,}000$, $\\Delta B = \\text{₱}700{,}000/\\text{yr}$, $\\Delta \\text{OM} = \\text{₱}50{,}000/\\text{yr}$, $n = 20$ years, $i = 8\\%$ compounded annually\nFormula: $\\Delta(B/C) = \\frac{\\Delta B}{\\Delta P(A/P, i, n) + \\Delta \\text{OM}}$\nSubstitution: $(A/P, 8\\%, 20) = 0.101852$; $\\Delta P(A/P) = 407{,}409$; $\\Delta(B/C) = \\frac{700{,}000}{407{,}409 + 50{,}000}$\nAnswer: $1.53$\n$1.43$ is the standalone B/C ratio of Design B; $1.60$ uses the modified B/C ratio with O&M subtracted from benefits; $1.72$ omits $\\Delta \\text{OM}$ from the denominator.",
+    "difficulty": "hard",
+    "topic": "Engineering economy",
+    "reference": "Incremental benefit-cost ratio analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-145",
+    "question": "A concrete batching plant has annual fixed costs of ₱1,800,000 and a variable production cost of ₱420 per $\\text{m}^3$. If ready-mix concrete sells for ₱650 per $\\text{m}^3$, how many cubic metres must be sold per year to break even?",
+    "options": [
+      "$1{,}682\\text{ m}^3$",
+      "$2{,}769\\text{ m}^3$",
+      "$4{,}286\\text{ m}^3$",
+      "$7{,}826\\text{ m}^3$"
+    ],
+    "answer": 3,
+    "explanation": "Given: fixed cost $FC = \\text{₱}1{,}800{,}000/\\text{yr}$, variable cost $v = \\text{₱}420/\\text{m}^3$, unit price $p = \\text{₱}650/\\text{m}^3$\nFormula: $Q_{\\text{BE}} = \\frac{FC}{p - v}$\nSubstitution: $Q_{\\text{BE}} = \\frac{1{,}800{,}000}{650 - 420} = \\frac{1{,}800{,}000}{230}$\nAnswer: $7{,}826\\text{ m}^3$\n$1{,}682\\text{ m}^3$ adds $p$ and $v$ in the denominator; $2{,}769\\text{ m}^3$ divides $FC$ by the selling price alone; $4{,}286\\text{ m}^3$ divides $FC$ by the variable cost alone.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Linear break-even volume",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-146",
+    "question": "Pump X costs ₱480,000 and has an operating cost of ₱90 per hour; Pump Y costs ₱760,000 and has an operating cost of ₱55 per hour. Both have a 6-year life with zero salvage value. At a MARR of $10\\%$ compounded annually with end-of-year operating costs, how many operating hours per year make the two pumps equal in equivalent annual cost?",
+    "options": [
+      "$443\\text{ hr/yr}$",
+      "$1{,}333\\text{ hr/yr}$",
+      "$1{,}837\\text{ hr/yr}$",
+      "$3{,}173\\text{ hr/yr}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P_X = \\text{₱}480{,}000$, $P_Y = \\text{₱}760{,}000$, $c_X = \\text{₱}90/\\text{hr}$, $c_Y = \\text{₱}55/\\text{hr}$, $n = 6$ years, $i = 10\\%$ compounded annually\nFormula: $H = \\frac{(P_Y - P_X)(A/P, i, n)}{c_X - c_Y}$\nSubstitution: $(A/P, 10\\%, 6) = 0.229607$; $H = \\frac{280{,}000(0.229607)}{90 - 55}$\nAnswer: $1{,}837\\text{ hr/yr}$\n$443\\text{ hr/yr}$ adds the two hourly costs instead of subtracting; $1{,}333\\text{ hr/yr}$ divides the first-cost difference by $6$ without interest; $3{,}173\\text{ hr/yr}$ uses $P_Y$ alone over $c_Y$.",
+    "difficulty": "hard",
+    "topic": "Engineering economy",
+    "reference": "Annual cost break-even comparison",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-147",
+    "question": "A surveying total station costs ₱1,500,000 and has an estimated salvage value of ₱180,000 at the end of its 8-year useful life. Using straight-line depreciation, what is its book value at the end of year 5?",
+    "options": [
+      "₱495,000",
+      "₱562,500",
+      "₱675,000",
+      "₱825,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: $C = \\text{₱}1{,}500{,}000$, $S = \\text{₱}180{,}000$, $n = 8$ years, $k = 5$ years\nFormula: $D = \\frac{C - S}{n}$; $BV_k = C - kD$\nSubstitution: $D = \\frac{1{,}500{,}000 - 180{,}000}{8} = \\text{₱}165{,}000/\\text{yr}$; $BV_5 = 1{,}500{,}000 - 5(165{,}000)$\nAnswer: ₱675,000\n₱495,000 subtracts $S$ from $C$ before deducting $5D$; ₱562,500 ignores the salvage value when computing $D$; ₱825,000 is the accumulated depreciation after 5 years.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Straight-line depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-148",
+    "question": "A concrete mixer costs ₱840,000, has a salvage value of ₱90,000, and has a useful life of 5 years. Using the sum-of-the-years-digits (SYD) method, what is the depreciation charge in year 2?",
+    "options": [
+      "₱100,000",
+      "₱150,000",
+      "₱200,000",
+      "₱224,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: $C = \\text{₱}840{,}000$, $S = \\text{₱}90{,}000$, $n = 5$ years, $k = 2$\nFormula: $\\text{SYD} = \\frac{n(n+1)}{2}$; $D_k = \\frac{n - k + 1}{\\text{SYD}}(C - S)$\nSubstitution: $\\text{SYD} = 15$; $D_2 = \\frac{5 - 2 + 1}{15}(840{,}000 - 90{,}000) = \\frac{4}{15}(750{,}000)$\nAnswer: ₱200,000\n₱100,000 uses $k/15$ (year 4's charge); ₱150,000 uses $(n-k)/15$ instead of $(n-k+1)/15$; ₱224,000 applies $4/15$ to the full cost $C$ without subtracting salvage.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Sum-of-the-years-digits depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-149",
+    "question": "A backhoe loader has an initial cost of ₱1,000,000, a salvage value of ₱120,000, and a useful life of 5 years. Using the double-declining balance ($200\\%$) method, what is its book value at the end of year 3?",
+    "options": [
+      "₱190,080",
+      "₱216,000",
+      "₱472,000",
+      "₱512,000"
+    ],
+    "answer": 1,
+    "explanation": "Given: $C = \\text{₱}1{,}000{,}000$, $S = \\text{₱}120{,}000$, $n = 5$ years, $k = 3$ years\nFormula: $d = \\frac{2}{n}$; $BV_k = C(1 - d)^k$ (provided $BV_k \\ge S$)\nSubstitution: $d = \\frac{2}{5} = 0.40$; $BV_3 = 1{,}000{,}000(1 - 0.40)^3 = 216{,}000 > 120{,}000$\nAnswer: ₱216,000\n₱190,080 applies $(1 - d)^3$ to $(C - S)$ instead of $C$; ₱472,000 uses straight-line depreciation; ₱512,000 uses $100\\%$ declining balance ($d = 1/n$).",
+    "difficulty": "hard",
+    "topic": "Engineering economy",
+    "reference": "Double-declining balance depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-150",
+    "question": "A crane costs ₱2,400,000 with a salvage value of ₱300,000 after 10 years. Using the sinking fund depreciation method with end-of-year deposits earning $6\\%$ compounded annually, what is the accumulated depreciation at the end of year 4?",
+    "options": [
+      "₱696,976",
+      "₱637,291",
+      "₱840,000",
+      "₱1,703,024"
+    ],
+    "answer": 0,
+    "explanation": "Given: $C = \\text{₱}2{,}400{,}000$, $S = \\text{₱}300{,}000$, $n = 10$ years, $i = 6\\%$ compounded annually, $k = 4$ years\nFormula: $d = (C - S)\\frac{i}{(1+i)^n - 1}$; $AD_k = d\\frac{(1+i)^k - 1}{i}$\nSubstitution: $d = 2{,}100{,}000(0.075868) = \\text{₱}159{,}323/\\text{yr}$; $AD_4 = 159{,}323(4.37462)$\nAnswer: ₱696,976\n₱637,291 multiplies $4d$ without compounding the fund; ₱840,000 uses straight-line depreciation; ₱1,703,024 is the book value instead of the accumulated depreciation.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Sinking fund depreciation method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-151",
+    "question": "A precast yard requires an initial investment of ₱2,800,000 and generates net end-of-year cash inflows of ₱700,000 in year 1, ₱900,000 in year 2, ₱1,000,000 in year 3, and ₱800,000 in year 4. Assuming uniform cash flow within a year for fractional interpolation, what is the simple (undiscounted) payback period?",
+    "options": [
+      "$2.80\\text{ years}$",
+      "$3.25\\text{ years}$",
+      "$3.50\\text{ years}$",
+      "$4.00\\text{ years}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = \\text{₱}2{,}800{,}000$; inflows: ₱700,000 (yr 1), ₱900,000 (yr 2), ₱1,000,000 (yr 3), ₱800,000 (yr 4)\nFormula: $\\text{Payback} = k + \\frac{P - \\sum_{t=1}^{k} CF_t}{CF_{k+1}}$\nSubstitution: cumulative at year 3 $= 700{,}000 + 900{,}000 + 1{,}000{,}000 = \\text{₱}2{,}600{,}000$; remaining $= 200{,}000$; $\\text{Payback} = 3 + \\frac{200{,}000}{800{,}000}$\nAnswer: $3.25\\text{ years}$\n$2.80\\text{ years}$ divides $P$ by the year-3 inflow; $3.50\\text{ years}$ takes the midpoint between year 3 and year 4; $4.00\\text{ years}$ rounds up to the full year.",
+    "difficulty": "easy",
+    "topic": "Engineering economy",
+    "reference": "Simple payback period",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-152",
+    "question": "A project requires an initial outlay of ₱1,000,000 today and returns end-of-year cash inflows of ₱220,000 at year 1 and ₱1,050,000 at year 2. What is the project's annual internal rate of return (IRR)?",
+    "options": [
+      "$2.47\\%$",
+      "$7.03\\%$",
+      "$14.06\\%$",
+      "$27.00\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $CF_0 = -\\text{₱}1{,}000{,}000$, $CF_1 = \\text{₱}220{,}000$, $CF_2 = \\text{₱}1{,}050{,}000$\nFormula: $1{,}000{,}000 = 220{,}000 x + 1{,}050{,}000 x^2$, where $x = \\frac{1}{1+i}$\nSubstitution: $1.05 x^2 + 0.22 x - 1 = 0 \\implies x = \\frac{-0.22 + \\sqrt{0.22^2 + 4.20}}{2.10} = 0.87670$; $i = \\frac{1}{x} - 1$\nAnswer: $14.06\\%$\n$2.47\\%$ ignores the year-1 inflow; $7.03\\%$ divides the IRR by 2; $27.00\\%$ is the undiscounted total return over the initial cost.",
+    "difficulty": "hard",
+    "topic": "Engineering economy",
+    "reference": "Internal rate of return (quadratic cash flow)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-153",
+    "question": "A ₱100,000 face-value bond pays an $8\\%$ nominal annual coupon semi-annually (₱4,000 at the end of every 6 months) and matures in 10 years. If an investor requires a $10\\%$ nominal annual yield compounded semi-annually, what is the maximum price to pay for the bond?",
+    "options": [
+      "₱87,538",
+      "₱37,689",
+      "₱117,689",
+      "₱149,849"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = \\text{₱}100{,}000$, coupon $C = \\text{₱}4{,}000$ per 6 months, $n = 20$ half-year periods, yield $i = 5\\%$ per 6 months\nFormula: $P = C\\frac{1 - (1+i)^{-n}}{i} + F(1+i)^{-n}$\nSubstitution: $P = 4{,}000\\frac{1 - 1.05^{-20}}{0.05} + 100{,}000(1.05)^{-20} = 49{,}849 + 37{,}689$\nAnswer: ₱87,538\n₱37,689 omits the coupon payments; ₱117,689 fails to discount the coupon payments; ₱149,849 fails to discount the face value.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Bond valuation with semi-annual coupons",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-154",
+    "question": "An engineering loan carries a market (combined) interest rate of $11.2\\%$ per year while annual inflation is $4.0\\%$ per year. What is the real annual interest rate?",
+    "options": [
+      "$2.80\\%$",
+      "$6.92\\%$",
+      "$7.20\\%$",
+      "$15.20\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: market rate $i_f = 11.2\\%$ per year, inflation rate $f = 4.0\\%$ per year\nFormula: $i_{\\text{real}} = \\frac{1 + i_f}{1 + f} - 1$\nSubstitution: $i_{\\text{real}} = \\frac{1.112}{1.04} - 1 = 0.06923$\nAnswer: $6.92\\%$\n$2.80\\%$ divides $i_f$ by $f$; $7.20\\%$ simply subtracts $f$ from $i_f$ without dividing by $(1+f)$; $15.20\\%$ adds the two rates together.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Fisher relation (real vs market interest rate)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-155",
+    "question": "For a fixed positive nominal annual interest rate $r$, how does the effective annual interest rate behave as the number of compounding periods per year $m$ increases without bound?",
+    "options": [
+      "It increases and approaches $e^r - 1$ from below",
+      "It decreases and approaches $r$ from above",
+      "It increases without bound toward infinity",
+      "It stays constant and equals $r$ for all $m$"
+    ],
+    "answer": 0,
+    "explanation": "As compounding frequency $m$ increases, $(1 + r/m)^m - 1$ rises monotonically and converges to the continuous compounding limit $e^r - 1$.\nWrong options: it increases rather than decreases toward $r$, it is bounded above by $e^r - 1$ rather than growing to infinity, and it equals $r$ only when $m = 1$.",
+    "difficulty": "easy",
+    "topic": "Engineering economy",
+    "reference": "Continuous compounding limit of effective rate",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-156",
+    "question": "When comparing mutually exclusive capital projects that require different initial investments, why can choosing the project with the highest standalone internal rate of return (IRR) lead to the wrong decision?",
+    "options": [
+      "A smaller project can have a higher IRR while the larger project's extra capital still beats MARR",
+      "IRR ignores the salvage value received at the end of the project's useful life",
+      "IRR discounts all future net cash flows at zero percent instead of the MARR",
+      "A project with a higher IRR always yields a negative net present worth at MARR"
+    ],
+    "answer": 0,
+    "explanation": "For mutually exclusive projects, maximizing total wealth at the MARR requires incremental rate-of-return (or NPW) analysis: a smaller project may have a higher IRR while the extra capital required for the larger project still earns more than the MARR.\nWrong options: IRR includes salvage values, discounts all cash flows at the IRR rather than 0%, and a higher IRR above MARR corresponds to positive (not negative) NPW.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Mutually exclusive alternatives and incremental IRR",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-157",
+    "question": "In an equipment replacement study, an existing excavator bought 4 years ago for ₱4,000,000 has a current book value of ₱1,800,000 and a current net trade-in market value of ₱1,350,000. What value should be used as the defender's effective first cost?",
+    "options": [
+      "₱450,000, the loss on book value",
+      "₱1,350,000, the current net market value",
+      "₱1,800,000, the remaining book value",
+      "₱4,000,000, the original purchase price"
+    ],
+    "answer": 1,
+    "explanation": "From an outsider (opportunity-cost) viewpoint, keeping the existing machine forgoes its current net market value of ₱1,350,000; past purchase cost and accounting book value are sunk costs.\nWrong options: ₱450,000 is only an accounting loss, ₱1,800,000 is an accounting book value, and ₱4,000,000 is a sunk historical cost.",
+    "difficulty": "medium",
+    "topic": "Engineering economy",
+    "reference": "Replacement analysis: sunk cost and defender first cost",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-158",
+    "question": "A $50\\text{ m}$ steel tape is $0.018\\text{ m}$ too long at the standard temperature of $20^\\circ\\text{C}$. It is used to lay out a required horizontal distance of $150.000\\text{ m}$ at a field temperature of $35^\\circ\\text{C}$, with $\\alpha = 11.6 \\times 10^{-6}\\text{ /}^\\circ\\text{C}$. What is the magnitude of the total correction to apply to the nominal tape reading?",
+    "options": [
+      "$26.7\\text{ mm}$",
+      "$27.9\\text{ mm}$",
+      "$54.0\\text{ mm}$",
+      "$80.1\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: nominal tape $L_0 = 50\\text{ m}$, calibration error $+0.018\\text{ m}$, $T_s = 20^\\circ\\text{C}$, $T = 35^\\circ\\text{C}$, $\\alpha = 11.6 \\times 10^{-6}\\text{ /}^\\circ\\text{C}$, distance $150\\text{ m}$ ($3$ tape lengths)\nFormula: $C_L = (e + L_0 \\alpha (T - T_s)) \\frac{D}{L_0}$\nSubstitution: $C_{\\text{per tape}} = 0.018 + 50(11.6 \\times 10^{-6})(15) = 0.0267\\text{ m}$; $C_L = 0.0267 \\times 3 = 0.0801\\text{ m}$\nAnswer: $80.1\\text{ mm}$ (subtracted when laying out)\n$26.7\\text{ mm}$ is the correction for only one $50\\text{ m}$ tape length; $27.9\\text{ mm}$ subtracts the temperature expansion from the calibration error; $54.0\\text{ mm}$ omits the temperature correction.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Taping corrections: length and temperature",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-159",
+    "question": "A $50\\text{ m}$ steel tape of cross-sectional area $3.2\\text{ mm}^2$, $E = 200\\text{ GPa}$, and unit weight $w = 0.40\\text{ N/m}$ is standardized at a pull of $P_s = 50\\text{ N}$ while supported throughout. In the field, it is supported only at the ends under a pull of $P = 80\\text{ N}$. What is the net combined pull-and-sag correction for a full $50\\text{ m}$ tape length?",
+    "options": [
+      "$-127.9\\text{ mm}$",
+      "$-130.2\\text{ mm}$",
+      "$+2.34\\text{ mm}$",
+      "$+132.6\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 50\\text{ m}$, $A = 3.2\\text{ mm}^2$, $E = 200{,}000\\text{ MPa}$, $w = 0.40\\text{ N/m}$, $P_s = 50\\text{ N}$, $P = 80\\text{ N}$\nFormula: $C_p = \\frac{(P - P_s)L}{AE}$; $C_s = -\\frac{w^2 L^3}{24 P^2}$\nSubstitution: $C_p = \\frac{(80 - 50)(50{,}000)}{3.2(200{,}000)} = +2.34\\text{ mm}$; $C_s = -\\frac{0.40^2 (50)^3}{24(80)^2} = -0.13021\\text{ m} = -130.21\\text{ mm}$\nAnswer: $-127.9\\text{ mm}$\n$-130.2\\text{ mm}$ omits the pull correction; $+2.34\\text{ mm}$ omits the sag correction; $+132.6\\text{ mm}$ adds the sag magnitude instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Taping corrections: pull and sag",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-160",
+    "question": "An inclined distance of $84.50\\text{ m}$ is taped along a uniform slope between two stations whose difference in elevation is $16.50\\text{ m}$. What is the horizontal distance between the two stations?",
+    "options": [
+      "$68.00\\text{ m}$",
+      "$82.87\\text{ m}$",
+      "$84.50\\text{ m}$",
+      "$86.10\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: slope distance $s = 84.50\\text{ m}$, elevation difference $h = 16.50\\text{ m}$\nFormula: $d = \\sqrt{s^2 - h^2}$\nSubstitution: $d = \\sqrt{84.50^2 - 16.50^2} = \\sqrt{7140.25 - 272.25}$\nAnswer: $82.87\\text{ m}$\n$68.00\\text{ m}$ subtracts $h$ directly from $s$; $84.50\\text{ m}$ applies no slope correction; $86.10\\text{ m}$ adds $h^2$ instead of subtracting it.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Taping: slope to horizontal reduction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-161",
+    "question": "In a differential levelling run starting at BM A (elevation $105.420\\text{ m}$), the backsight on BM A is $1.845\\text{ m}$ and the foresight on turning point TP1 is $0.612\\text{ m}$. From the new setup, the backsight on TP1 is $2.104\\text{ m}$ and the foresight on point B is $1.357\\text{ m}$. What is the elevation of point B?",
+    "options": [
+      "$103.440\\text{ m}$",
+      "$104.416\\text{ m}$",
+      "$105.906\\text{ m}$",
+      "$107.400\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\text{Elev}_A = 105.420\\text{ m}$, $\\text{BS}_1 = 1.845\\text{ m}$, $\\text{FS}_1 = 0.612\\text{ m}$, $\\text{BS}_2 = 2.104\\text{ m}$, $\\text{FS}_2 = 1.357\\text{ m}$\nFormula: $\\text{Elev}_B = \\text{Elev}_A + \\sum \\text{BS} - \\sum \\text{FS}$\nSubstitution: $\\text{Elev}_B = 105.420 + (1.845 + 2.104) - (0.612 + 1.357)$\nAnswer: $107.400\\text{ m}$\n$103.440\\text{ m}$ reverses the signs of BS and FS; $104.416\\text{ m}$ swaps $\\text{FS}_1$ and $\\text{BS}_2$; $105.906\\text{ m}$ swaps the signs of the second setup.",
+    "difficulty": "easy",
+    "topic": "Surveying and layout",
+    "reference": "Differential levelling: height of instrument method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-162",
+    "question": "Using the combined curvature and refraction formula $h = 0.0675 K^2$ (with $h$ in metres and $K$ in kilometres), what is the maximum distance over calm water at which an observer whose eye is $1.60\\text{ m}$ above the water can just see the top of a $2.40\\text{ m}$ beacon?",
+    "options": [
+      "$4.87\\text{ km}$",
+      "$5.96\\text{ km}$",
+      "$7.70\\text{ km}$",
+      "$10.83\\text{ km}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $h_1 = 1.60\\text{ m}$, $h_2 = 2.40\\text{ m}$, $h = 0.0675 K^2$\nFormula: $K = K_1 + K_2 = \\sqrt{\\frac{h_1}{0.0675}} + \\sqrt{\\frac{h_2}{0.0675}}$\nSubstitution: $K_1 = \\sqrt{1.60/0.0675} = 4.869\\text{ km}$; $K_2 = \\sqrt{2.40/0.0675} = 5.963\\text{ km}$\nAnswer: $10.83\\text{ km}$\n$4.87\\text{ km}$ is only the distance from the eye to the tangent horizon; $5.96\\text{ km}$ is only the distance from the horizon to the beacon; $7.70\\text{ km}$ adds the two heights before taking the square root.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Curvature and refraction: distance to horizon",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-163",
+    "question": "Three independent differential level lines are run from BM 1 to BM 2 with measured elevation differences of $+12.00\\text{ m}$ (length $1.0\\text{ km}$), $+14.10\\text{ m}$ (length $2.0\\text{ km}$), and $+10.50\\text{ m}$ (length $4.0\\text{ km}$). Weighting each line inversely proportional to its length ($w \\propto 1/L$), what is the most probable elevation difference?",
+    "options": [
+      "$11.74\\text{ m}$",
+      "$12.20\\text{ m}$",
+      "$12.39\\text{ m}$",
+      "$13.05\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\Delta h = [12.00, 14.10, 10.50]\\text{ m}$, lengths $L = [1.0, 2.0, 4.0]\\text{ km}$, weights $w_i = 1/L_i = [1.0, 0.5, 0.25]$\nFormula: $\\Delta h_w = \\frac{\\sum w_i \\Delta h_i}{\\sum w_i}$\nSubstitution: $\\Delta h_w = \\frac{1.0(12.00) + 0.5(14.10) + 0.25(10.50)}{1.0 + 0.5 + 0.25} = \\frac{21.675}{1.75}$\nAnswer: $+12.39\\text{ m}$\n$11.74\\text{ m}$ weights each line directly by $L$ instead of $1/L$; $12.20\\text{ m}$ takes the unweighted arithmetic mean; $13.05\\text{ m}$ averages only the first two lines.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Weighted mean of level lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-164",
+    "question": "A closed traverse ABCDA has the following latitudes and departures (north and east positive): AB has latitude $+85\\text{ m}$, departure $+30\\text{ m}$; BC has latitude $+25\\text{ m}$, departure $+75\\text{ m}$; CD has latitude $-70\\text{ m}$, departure $-15\\text{ m}$. If line DA closes the traverse exactly, what is the length of line DA?",
+    "options": [
+      "$98.49\\text{ m}$",
+      "$50.00\\text{ m}$",
+      "$130.00\\text{ m}$",
+      "$134.54\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\text{lat}_{AB}=+85, \\text{dep}_{AB}=+30$; $\\text{lat}_{BC}=+25, \\text{dep}_{BC}=+75$; $\\text{lat}_{CD}=-70, \\text{dep}_{CD}=-15$\nFormula: $\\text{lat}_{DA} = -\\sum \\text{lat}$, $\\text{dep}_{DA} = -\\sum \\text{dep}$, $L_{DA} = \\sqrt{\\text{lat}_{DA}^2 + \\text{dep}_{DA}^2}$\nSubstitution: $\\text{lat}_{DA} = -(85 + 25 - 70) = -40\\text{ m}$; $\\text{dep}_{DA} = -(30 + 75 - 15) = -90\\text{ m}$; $L_{DA} = \\sqrt{(-40)^2 + (-90)^2}$\nAnswer: $98.49\\text{ m}$\n$50.00\\text{ m}$ takes $|\\text{dep}_{DA}| - |\\text{lat}_{DA}|$; $130.00\\text{ m}$ adds the two magnitudes instead of using the Pythagorean theorem; $134.54\\text{ m}$ reverses the sign of $\\text{lat}_{CD}$.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Closed traverse: missing closing course",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "traverse",
+        "north": true,
+        "points": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 30,
+            "y": 85
+          },
+          {
+            "id": "C",
+            "x": 105,
+            "y": 110
+          },
+          {
+            "id": "D",
+            "x": 90,
+            "y": 40
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "lat +85, dep +30"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "lat +25, dep +75"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "lat −70, dep −15"
+          },
+          {
+            "from": "D",
+            "to": "A",
+            "label": "DA"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cmst-165",
+    "question": "A 4-sided closed traverse has a total perimeter of $400.0\\text{ m}$ and a closing error in latitude of $\\sum \\text{lat} = -0.160\\text{ m}$. Line AB has a length of $120.0\\text{ m}$ and an unadjusted latitude of $+74.500\\text{ m}$. Using the Compass (Bowditch) rule, what is the latitude correction for line AB?",
+    "options": [
+      "$-48.0\\text{ mm}$",
+      "$+40.0\\text{ mm}$",
+      "$+48.0\\text{ mm}$",
+      "$+160.0\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: perimeter $P = 400.0\\text{ m}$, closing error $e_{\\text{lat}} = -0.160\\text{ m}$, $L_{AB} = 120.0\\text{ m}$\nFormula: $c_{\\text{lat}} = -e_{\\text{lat}}\\frac{L_{AB}}{P}$\nSubstitution: $c_{\\text{lat}} = -(-0.160)\\frac{120.0}{400.0} = +0.0480\\text{ m}$\nAnswer: $+48.0\\text{ mm}$\n$-48.0\\text{ mm}$ applies the wrong sign to the correction; $+40.0\\text{ mm}$ splits the error equally among the 4 sides; $+160.0\\text{ mm}$ applies the entire traverse closing error to AB.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Compass (Bowditch) rule traverse adjustment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-166",
+    "question": "A 5-sided closed traverse has a sum of absolute latitudes $\\sum |\\text{lat}| = 250.0\\text{ m}$ and a closing error in latitude of $\\sum \\text{lat} = +0.250\\text{ m}$. Line BC has an unadjusted latitude of $-62.500\\text{ m}$. Using the Transit rule, what is the latitude correction for line BC?",
+    "options": [
+      "$-62.5\\text{ mm}$",
+      "$-50.0\\text{ mm}$",
+      "$-39.1\\text{ mm}$",
+      "$+62.5\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\sum |\\text{lat}| = 250.0\\text{ m}$, $e_{\\text{lat}} = +0.250\\text{ m}$, $\\text{lat}_{BC} = -62.500\\text{ m}$\nFormula: $c_{\\text{lat}} = -e_{\\text{lat}}\\frac{|\\text{lat}_{BC}|}{\\sum |\\text{lat}|}$\nSubstitution: $c_{\\text{lat}} = -(+0.250)\\frac{62.500}{250.0} = -0.0625\\text{ m}$\nAnswer: $-62.5\\text{ mm}$\n$-50.0\\text{ mm}$ divides the closing error equally among the 5 sides; $-39.1\\text{ mm}$ divides by a $400\\text{ m}$ perimeter instead of $\\sum |\\text{lat}|$; $+62.5\\text{ mm}$ uses the wrong sign.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Transit rule traverse adjustment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-167",
+    "question": "A four-sided parcel ABCD has corner coordinates in metres (east, north): $A(100, 100)$, $B(180, 140)$, $C(210, 60)$, and $D(120, 40)$. What is the area of parcel ABCD?",
+    "options": [
+      "$3{,}800\\text{ m}^2$",
+      "$6{,}700\\text{ m}^2$",
+      "$11{,}000\\text{ m}^2$",
+      "$13{,}400\\text{ m}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A(100,100)$, $B(180,140)$, $C(210,60)$, $D(120,40)$\nFormula: $\\text{Area} = \\frac{1}{2}\\left|\\sum (x_i y_{i+1} - x_{i+1} y_i)\\right|$\nSubstitution: $\\sum x_i y_{i+1} = 100(140) + 180(60) + 210(40) + 120(100) = 45{,}200$; $\\sum x_{i+1} y_i = 180(100) + 210(140) + 120(60) + 100(40) = 58{,}600$; $\\text{Area} = \\frac{1}{2}|45{,}200 - 58{,}600|$\nAnswer: $6{,}700\\text{ m}^2$\n$3{,}800\\text{ m}^2$ is only triangle ABC; $11{,}000\\text{ m}^2$ multiplies the bounding-box width by height; $13{,}400\\text{ m}^2$ is the double area without dividing by $2$.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Coordinate method for lot area",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "traverse",
+        "north": true,
+        "points": [
+          {
+            "id": "A",
+            "x": 100,
+            "y": 100
+          },
+          {
+            "id": "B",
+            "x": 180,
+            "y": 140
+          },
+          {
+            "id": "C",
+            "x": 210,
+            "y": 60
+          },
+          {
+            "id": "D",
+            "x": 120,
+            "y": 40
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cmst-168",
+    "question": "A transit with stadia constants $K = 100$ and $C = 0.30\\text{ m}$ is set up at station A (elevation $42.50\\text{ m}$) with height of instrument $\\text{HI} = 1.48\\text{ m}$. Sighting a rod at station B at a vertical angle of $+18^\\circ 00'$, the stadia intercept is $s = 1.85\\text{ m}$ and the middle crosshair reading is $1.60\\text{ m}$. What is the elevation of station B?",
+    "options": [
+      "$96.83\\text{ m}$",
+      "$-12.08\\text{ m}$",
+      "$99.64\\text{ m}$",
+      "$209.91\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\text{Elev}_A = 42.50\\text{ m}$, $\\text{HI} = 1.48\\text{ m}$, $K = 100$, $C = 0.30\\text{ m}$, $s = 1.85\\text{ m}$, $\\theta = +18^\\circ$, rod reading $RR = 1.60\\text{ m}$\nFormula: $V = \\frac{1}{2}Ks\\sin 2\\theta + C\\sin\\theta$; $\\text{Elev}_B = \\text{Elev}_A + \\text{HI} + V - RR$\nSubstitution: $V = 0.5(100)(1.85)\\sin 36^\\circ + 0.30\\sin 18^\\circ = 54.46\\text{ m}$; $\\text{Elev}_B = 42.50 + 1.48 + 54.46 - 1.60$\nAnswer: $96.83\\text{ m}$\n$-12.08\\text{ m}$ subtracts $V$ as if the vertical angle were negative; $99.64\\text{ m}$ uses $\\sin\\theta$ instead of $\\frac{1}{2}\\sin 2\\theta$; $209.91\\text{ m}$ uses the horizontal distance $H$ in place of $V$.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Inclined stadia surveying",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-169",
+    "question": "A simple circular curve has a central angle $I = 36^\\circ$ and a degree of curve $D = 4^\\circ$ on the $20\\text{ m}$ arc-basis definition ($D = \\frac{20 \\times 180}{\\pi R}$). What is the tangent distance $T$ of the curve?",
+    "options": [
+      "$90.00\\text{ m}$",
+      "$93.08\\text{ m}$",
+      "$177.05\\text{ m}$",
+      "$208.14\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $I = 36^\\circ$, $D = 4^\\circ$ ($20\\text{ m}$ arc basis)\nFormula: $R = \\frac{20 \\times 180}{\\pi D}$; $T = R\\tan(I/2)$\nSubstitution: $R = \\frac{3600}{4\\pi} = 286.48\\text{ m}$; $T = 286.48\\tan 18^\\circ$\nAnswer: $93.08\\text{ m}$\n$90.00\\text{ m}$ takes half the arc length $L/2$ as $T$; $177.05\\text{ m}$ computes the long chord instead of $T$; $208.14\\text{ m}$ uses $\\tan I$ instead of $\\tan(I/2)$.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Simple circular curve: 20 m arc basis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "horizontal-curve",
+        "angle": 36,
+        "labels": {
+          "I": "I = 36°",
+          "T": "T = ?"
+        }
+      }
+    }
+  },
+  {
+    "id": "cmst-170",
+    "question": "A simple circular curve has a tangent distance $T = 85.00\\text{ m}$ and a central angle $I = 48^\\circ$. What is the external distance $E$ from the PI to the midpoint of the curve?",
+    "options": [
+      "$18.07\\text{ m}$",
+      "$16.51\\text{ m}$",
+      "$37.84\\text{ m}$",
+      "$94.40\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $T = 85.00\\text{ m}$, $I = 48^\\circ$\nFormula: $R = \\frac{T}{\\tan(I/2)}$; $E = R\\left(\\sec(I/2) - 1\\right)$\nSubstitution: $R = \\frac{85.00}{\\tan 24^\\circ} = 190.91\\text{ m}$; $E = 190.91(\\sec 24^\\circ - 1)$\nAnswer: $18.07\\text{ m}$\n$16.51\\text{ m}$ computes the middle ordinate $M$ instead of $E$; $37.84\\text{ m}$ multiplies $T$ by $\\tan(I/2)$ instead of $\\tan(I/4)$; $94.40\\text{ m}$ uses $\\sec I$ instead of $\\sec(I/2)$.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Simple circular curve: external distance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "horizontal-curve",
+        "angle": 48,
+        "labels": {
+          "I": "I = 48°",
+          "T": "T = 85.00 m",
+          "E": "E = ?"
+        }
+      }
+    }
+  },
+  {
+    "id": "cmst-171",
+    "question": "A simple circular curve has a central angle $I = 40^\\circ$ and a degree of curve $D = 5^\\circ$ on the $20\\text{ m}$ chord-basis definition ($R = \\frac{10}{\\sin(D/2)}$). What is the length of the long chord $C$?",
+    "options": [
+      "$78.41\\text{ m}$",
+      "$156.82\\text{ m}$",
+      "$160.05\\text{ m}$",
+      "$166.88\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $I = 40^\\circ$, $D = 5^\\circ$ ($20\\text{ m}$ chord basis)\nFormula: $R = \\frac{10}{\\sin(D/2)}$; $C = 2R\\sin(I/2)$\nSubstitution: $R = \\frac{10}{\\sin 2.5^\\circ} = 229.26\\text{ m}$; $C = 2(229.26)\\sin 20^\\circ$\nAnswer: $156.82\\text{ m}$\n$78.41\\text{ m}$ omits the factor of $2$ in $2R\\sin(I/2)$; $160.05\\text{ m}$ computes the arc length $R I$ instead of the chord; $166.88\\text{ m}$ computes $2T$ instead of $C$.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Simple circular curve: 20 m chord basis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "horizontal-curve",
+        "angle": 40,
+        "labels": {
+          "I": "I = 40°",
+          "C": "C = ?"
+        }
+      }
+    }
+  },
+  {
+    "id": "cmst-172",
+    "question": "A compound curve connects two tangents through a point of compound curvature (PCC). The first simple curve has $R_1 = 150\\text{ m}$ and $I_1 = 24^\\circ$, and the second simple curve has $R_2 = 300\\text{ m}$ and $I_2 = 40^\\circ$. What is the length of the common tangent between the two tangent intersections?",
+    "options": [
+      "$93.66\\text{ m}$",
+      "$129.04\\text{ m}$",
+      "$141.09\\text{ m}$",
+      "$187.31\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $R_1 = 150\\text{ m}$, $I_1 = 24^\\circ$, $R_2 = 300\\text{ m}$, $I_2 = 40^\\circ$\nFormula: $t_1 = R_1\\tan(I_1/2)$, $t_2 = R_2\\tan(I_2/2)$, common tangent $T_c = t_1 + t_2$\nSubstitution: $t_1 = 150\\tan 12^\\circ = 31.88\\text{ m}$; $t_2 = 300\\tan 20^\\circ = 109.19\\text{ m}$; $T_c = 31.88 + 109.19$\nAnswer: $141.09\\text{ m}$\n$93.66\\text{ m}$ uses a single curve of radius $R_1$ for the total $64^\\circ$; $129.04\\text{ m}$ uses $(R_1 + R_2)\\tan((I_1+I_2)/4)$; $187.31\\text{ m}$ uses a single curve of radius $R_2$ for the total $64^\\circ$.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Compound horizontal curve: common tangent",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-173",
+    "question": "A symmetrical parabolic crest curve of length $L = 240\\text{ m}$ joins an entering grade $g_1 = +4.5\\%$ to a departing grade $g_2 = -1.5\\%$. How many metres above the PC is the highest point on the curve?",
+    "options": [
+      "$4.05\\text{ m}$",
+      "$2.70\\text{ m}$",
+      "$5.40\\text{ m}$",
+      "$8.10\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $g_1 = +0.045$, $g_2 = -0.015$, $L = 240\\text{ m}$\nFormula: $x_{\\max} = \\frac{g_1 L}{g_1 - g_2}$; $\\Delta y = g_1 x_{\\max} + \\frac{g_2 - g_1}{2L} x_{\\max}^2$\nSubstitution: $x_{\\max} = \\frac{0.045(240)}{0.060} = 180\\text{ m}$; $\\Delta y = 0.045(180) - \\frac{0.060(180)^2}{480} = 8.10 - 4.05$\nAnswer: $4.05\\text{ m}$\n$2.70\\text{ m}$ evaluates the curve at the PI ($x = 120\\text{ m}$) instead of $x_{\\max}$; $5.40\\text{ m}$ is the tangent rise at the PI; $8.10\\text{ m}$ follows the initial tangent to $x = 180\\text{ m}$ without subtracting the parabolic offset.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Symmetrical parabolic crest curve: highest point",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "vertical-curve",
+        "g1": 4.5,
+        "g2": -1.5,
+        "labels": {
+          "g1": "+4.5%",
+          "g2": "−1.5%",
+          "L": "L = 240 m",
+          "PC": "PC",
+          "PI": "PI",
+          "PT": "PT"
+        }
+      },
+      "caption": "Not to scale"
+    }
+  },
+  {
+    "id": "cmst-174",
+    "question": "A symmetrical parabolic sag curve of length $L = 180\\text{ m}$ joins $g_1 = -2.8\\%$ to $g_2 = +3.2\\%$. The PC is at station $1+100.00$ with elevation $48.20\\text{ m}$. What is the curve elevation at station $1+220.00$?",
+    "options": [
+      "$42.44\\text{ m}$",
+      "$44.84\\text{ m}$",
+      "$47.24\\text{ m}$",
+      "$54.44\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $g_1 = -0.028$, $g_2 = +0.032$, $L = 180\\text{ m}$, $\\text{Elev}_{PC} = 48.20\\text{ m}$, $x = 1+220 - (1+100) = 120\\text{ m}$\nFormula: $y = \\text{Elev}_{PC} + g_1 x + \\frac{g_2 - g_1}{2L} x^2$\nSubstitution: $y = 48.20 - 0.028(120) + \\frac{0.060}{360}(120)^2 = 48.20 - 3.36 + 2.40$\nAnswer: $47.24\\text{ m}$\n$42.44\\text{ m}$ subtracts the parabolic offset instead of adding it; $44.84\\text{ m}$ gives only the tangent elevation without the curve offset; $54.44\\text{ m}$ uses $g_2$ in place of $g_1$.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Symmetrical parabolic sag curve: station elevation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "vertical-curve",
+        "g1": -2.8,
+        "g2": 3.2,
+        "labels": {
+          "g1": "−2.8%",
+          "g2": "+3.2%",
+          "L": "L = 180 m",
+          "PC": "PC 1+100",
+          "PI": "PI",
+          "PT": "PT"
+        }
+      },
+      "caption": "Not to scale"
+    }
+  },
+  {
+    "id": "cmst-175",
+    "question": "A clothoid spiral transition curve of length $L_s = 60\\text{ m}$ joins a straight tangent to a circular curve of radius $R = 250\\text{ m}$. Using the standard cubic-parabola approximation, what is the throw (shift) $p$ of the circular curve?",
+    "options": [
+      "$300\\text{ mm}$",
+      "$600\\text{ mm}$",
+      "$1{,}200\\text{ mm}$",
+      "$2{,}400\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L_s = 60\\text{ m}$, $R = 250\\text{ m}$\nFormula: $p = \\frac{L_s^2}{24R}$\nSubstitution: $p = \\frac{60^2}{24(250)} = \\frac{3600}{6000} = 0.600\\text{ m}$\nAnswer: $600\\text{ mm}$\n$300\\text{ mm}$ divides by $48R$ instead of $24R$; $1{,}200\\text{ mm}$ divides by $12R$; $2{,}400\\text{ mm}$ computes the spiral offset at the SC ($L_s^2/(6R)$) instead of the shift $p$.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Spiral easement curve: shift (throw)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-176",
+    "question": "Three consecutive highway cut cross-sections spaced $20\\text{ m}$ apart (total length $L = 40\\text{ m}$ between end sections) have areas $A_1 = 24.0\\text{ m}^2$, $A_m = 32.0\\text{ m}^2$, and $A_2 = 52.0\\text{ m}^2$. Using the prismoidal formula, what is the excavation volume?",
+    "options": [
+      "$1{,}360\\text{ m}^3$",
+      "$1{,}280\\text{ m}^3$",
+      "$1{,}440\\text{ m}^3$",
+      "$1{,}520\\text{ m}^3$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 40\\text{ m}$, $A_1 = 24.0\\text{ m}^2$, $A_m = 32.0\\text{ m}^2$, $A_2 = 52.0\\text{ m}^2$\nFormula: $V = \\frac{L}{6}(A_1 + 4A_m + A_2)$\nSubstitution: $V = \\frac{40}{6}(24.0 + 4(32.0) + 52.0) = \\frac{40}{6}(204.0)$\nAnswer: $1{,}360\\text{ m}^3$\n$1{,}280\\text{ m}^3$ multiplies $L$ by $A_m$ alone; $1{,}440\\text{ m}^3$ takes the simple average of the three areas; $1{,}520\\text{ m}^3$ uses the average-end-area formula ignoring $A_m$.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Earthwork volume: prismoidal formula",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-177",
+    "question": "A rectangular borrow pit is divided into a $2 \\times 2$ grid of $20\\text{ m} \\times 20\\text{ m}$ square cells. The corner cut depths are $1.2\\text{ m}, 1.8\\text{ m}, 2.0\\text{ m}, 1.4\\text{ m}$ (used once), $1.6\\text{ m}, 2.2\\text{ m}, 1.9\\text{ m}, 1.5\\text{ m}$ (shared by 2 cells), and $2.4\\text{ m}$ at the center (shared by 4 cells). What is the total volume of excavation?",
+    "options": [
+      "$1{,}600\\text{ m}^3$",
+      "$2{,}800\\text{ m}^3$",
+      "$2{,}844\\text{ m}^3$",
+      "$3{,}040\\text{ m}^3$"
+    ],
+    "answer": 3,
+    "explanation": "Given: cell area $A = 20 \\times 20 = 400\\text{ m}^2$, $\\sum h_1 = 6.4\\text{ m}$, $\\sum h_2 = 7.2\\text{ m}$, $\\sum h_4 = 2.4\\text{ m}$\nFormula: $V = \\frac{A}{4}(\\sum h_1 + 2\\sum h_2 + 4\\sum h_4)$\nSubstitution: $V = \\frac{400}{4}(6.4 + 2(7.2) + 4(2.4)) = 100(30.4)$\nAnswer: $3{,}040\\text{ m}^3$\n$1{,}600\\text{ m}^3$ omits the corner multiplicity weights; $2{,}800\\text{ m}^3$ weights the center depth by $3$ instead of $4$; $2{,}844\\text{ m}^3$ averages all 9 depths equally over the total $1{,}600\\text{ m}^2$ area.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Borrow pit grid earthwork volume",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-178",
+    "question": "In a clockwise-labelled polygon traverse, line AB has a forward azimuth from north of $48^\\circ 30'$ and line BC has a forward azimuth from north of $112^\\circ 15'$. What is the interior angle at station B?",
+    "options": [
+      "$63.75^\\circ$",
+      "$116.25^\\circ$",
+      "$160.75^\\circ$",
+      "$243.75^\\circ$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\text{Az}_{AB} = 48.50^\\circ$, $\\text{Az}_{BC} = 112.25^\\circ$\nFormula: $\\text{Az}_{BA} = \\text{Az}_{AB} + 180^\\circ$; $\\angle ABC = \\text{Az}_{BA} - \\text{Az}_{BC}$\nSubstitution: $\\text{Az}_{BA} = 48.50^\\circ + 180^\\circ = 228.50^\\circ$; $\\angle ABC = 228.50^\\circ - 112.25^\\circ = 116.25^\\circ$\nAnswer: $116.25^\\circ$ ($116^\\circ 15'$)\n$63.75^\\circ$ is the deflection angle to the right; $160.75^\\circ$ adds the two forward azimuths; $243.75^\\circ$ is the exterior (reflex) angle at B.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Traverse azimuths and interior angles",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-179",
+    "question": "Which surveying error is classified as a systematic error rather than a random (accidental) error?",
+    "options": [
+      "Estimating the last millimetre on a levelling rod",
+      "Centering the tubular level bubble by eye before each reading",
+      "Measuring distances with a steel tape that is $15\\text{ mm}$ shorter than nominal",
+      "Slight wind vibration causing the plumb bob to swing during a setup"
+    ],
+    "answer": 2,
+    "explanation": "A tape whose actual length differs from its nominal length introduces a consistent, predictable bias of the same sign and magnitude per tape length, which is a systematic error.\nWrong options: rod estimation, bubble centering, and wind vibration fluctuate randomly in both sign and magnitude across repeated observations.",
+    "difficulty": "easy",
+    "topic": "Surveying and layout",
+    "reference": "Theory of errors: systematic vs random errors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-180",
+    "question": "On a mass-haul diagram (cumulative earthwork volume plotted against stationing, with cut positive and fill negative), what does a descending segment of the curve indicate?",
+    "options": [
+      "Excavation (cut) is occurring along that stretch",
+      "Haul direction is strictly from right to left across the balance line",
+      "Cumulative cut exactly equals cumulative fill at every point",
+      "Embankment (fill) is occurring along that stretch"
+    ],
+    "answer": 3,
+    "explanation": "Because cut is plotted positively and fill negatively, a downward-sloping segment means cumulative net volume is decreasing, so fill (embankment) exceeds cut along that stretch.\nWrong options: cut produces an ascending curve, zero net volume occurs at balance-line crossings rather than along a slope, and haul direction depends on whether the loop lies above or below the balance line.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Mass-haul diagram interpretation",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-181",
+    "question": "What is the primary purpose of performing a two-peg test on an automatic or dumpy level?",
+    "options": [
+      "To determine the stadia interval factor $K$ of the telescope",
+      "To measure the combined curvature and refraction coefficient",
+      "To calibrate the magnetic declination of the horizontal circle",
+      "To detect and adjust collimation error in the horizontal line of sight"
+    ],
+    "answer": 3,
+    "explanation": "The two-peg test compares elevation differences from a midpoint setup (where collimation error cancels) and an eccentric setup near one rod, isolating any tilt of the line of sight relative to the horizontal.\nWrong options: stadia constant $K$ is checked on a taped baseline, magnetic declination applies to a compass, and curvature/refraction is a standard atmospheric/geometric correction.",
+    "difficulty": "medium",
+    "topic": "Surveying and layout",
+    "reference": "Instrument adjustment: two-peg test",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-182",
+    "question": "Under which survey condition is the Transit rule preferred over the Compass (Bowditch) rule for adjusting a closed traverse?",
+    "options": [
+      "When angles and distances were measured with equal precision",
+      "When the traverse has only three sides and large angular misclosure",
+      "When distances were measured with much higher precision than angles",
+      "When angles were measured with much higher precision than distances"
+    ],
+    "answer": 3,
+    "explanation": "The Transit rule adjusts latitudes and departures in proportion to their own magnitudes rather than course lengths, which alters the bearings less and suits traverses whose angles are much more precise than their taped distances.\nWrong options: equal precision calls for the Compass rule, higher distance precision is not the Transit rule assumption, and side count does not govern the choice.",
+    "difficulty": "hard",
+    "topic": "Surveying and layout",
+    "reference": "Traverse adjustment: Compass vs Transit rule",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-183",
+    "question": "A car travels at $90\\text{ km/h}$ up a $+3.5\\%$ grade. Use a perception-reaction time of $2.5\\text{ s}$, a level friction factor $f = 0.32$, and $g = 9.81\\text{ m/s}^2$. What is the required stopping sight distance?",
+    "options": [
+      "$89.7\\text{ m}$",
+      "$174.3\\text{ m}$",
+      "$162.0\\text{ m}$",
+      "$152.2\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 90\\text{ km/h} = 25.0\\text{ m/s}$, $t = 2.5\\text{ s}$, $f = 0.32$, $G = +0.035$, $g = 9.81\\text{ m/s}^2$\nFormula: $\\text{SSD} = vt + \\frac{v^2}{2g(f + G)}$\nSubstitution: $\\text{SSD} = 25.0(2.5) + \\frac{25.0^2}{2(9.81)(0.32 + 0.035)} = 62.5 + 89.7$\nAnswer: $152.2\\text{ m}$\n$89.7\\text{ m}$ omits the perception-reaction distance; $162.0\\text{ m}$ ignores the grade; $174.3\\text{ m}$ treats the $+3.5\\%$ upgrade as a downgrade.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Stopping sight distance on an upgrade",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-184",
+    "question": "A vehicle locks its brakes and skids $54.0\\text{ m}$ up a $+3.0\\%$ grade before coming to a complete stop. Using a sliding friction factor $f = 0.42$ and $g = 9.81\\text{ m/s}^2$, what was the vehicle's initial speed?",
+    "options": [
+      "$21.8\\text{ km/h}$",
+      "$73.2\\text{ km/h}$",
+      "$75.9\\text{ km/h}$",
+      "$78.6\\text{ km/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: skid distance $d = 54.0\\text{ m}$, $G = +0.030$, $f = 0.42$, $g = 9.81\\text{ m/s}^2$\nFormula: $v = \\sqrt{2gd(f + G)}$; $V = 3.6 v$\nSubstitution: $v = \\sqrt{2(9.81)(54.0)(0.42 + 0.030)} = 21.83\\text{ m/s}$; $V = 3.6(21.83)$\nAnswer: $78.6\\text{ km/h}$\n$21.8\\text{ km/h}$ reports the speed in $\\text{m/s}$ without converting to $\\text{km/h}$; $73.2\\text{ km/h}$ treats the upgrade as a downgrade; $75.9\\text{ km/h}$ ignores the grade.",
+    "difficulty": "hard",
+    "topic": "Highway engineering",
+    "reference": "Skid-mark speed reconstruction on a grade",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-185",
+    "question": "A rural highway has a design speed of $100\\text{ km/h}$, a maximum superelevation rate $e_{\\max} = 8\\%$, and a maximum side friction factor $f_{\\max} = 0.12$. What is the minimum horizontal curve radius?",
+    "options": [
+      "$357.5\\text{ m}$",
+      "$984.3\\text{ m}$",
+      "$656.2\\text{ m}$",
+      "$393.7\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 100\\text{ km/h}$, $e_{\\max} = 0.08$, $f_{\\max} = 0.12$\nFormula: $R_{\\min} = \\frac{V^2}{127(e_{\\max} + f_{\\max})}$\nSubstitution: $R_{\\min} = \\frac{100^2}{127(0.08 + 0.12)} = \\frac{10{,}000}{25.4}$\nAnswer: $393.7\\text{ m}$\n$357.5\\text{ m}$ adds an extra $10\\%$ safety factor in the denominator; $656.2\\text{ m}$ omits superelevation $e_{\\max}$; $984.3\\text{ m}$ omits side friction $f_{\\max}$.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Minimum horizontal curve radius",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-186",
+    "question": "A horizontal curve of radius $R = 320\\text{ m}$ is designed for a speed of $80\\text{ km/h}$ with a side friction factor $f = 0.10$. What superelevation rate $e$ is required?",
+    "options": [
+      "$5.75\\%$",
+      "$15.75\\%$",
+      "$25.75\\%$",
+      "$193.87\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = 80\\text{ km/h}$, $R = 320\\text{ m}$, $f = 0.10$\nFormula: $e + f = \\frac{V^2}{127 R}$\nSubstitution: $e = \\frac{80^2}{127(320)} - 0.10 = 0.15748 - 0.10 = 0.05748$\nAnswer: $5.75\\%$\n$15.75\\%$ omits the side friction factor $f$; $25.75\\%$ adds $f$ instead of subtracting it; $193.87\\%$ uses $g = 9.81$ directly with $V$ in $\\text{km/h}$ without the $127$ conversion.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Superelevation rate on a horizontal curve",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-187",
+    "question": "An existing horizontal curve of radius $R = 240\\text{ m}$ has a superelevation $e = 6\\%$. If the limiting side friction factor is $f_{\\max} = 0.14$, what is the maximum safe speed on the curve?",
+    "options": [
+      "$42.8\\text{ km/h}$",
+      "$49.4\\text{ km/h}$",
+      "$65.3\\text{ km/h}$",
+      "$78.1\\text{ km/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $R = 240\\text{ m}$, $e = 0.06$, $f_{\\max} = 0.14$\nFormula: $V = \\sqrt{127 R (e + f_{\\max})}$\nSubstitution: $V = \\sqrt{127(240)(0.06 + 0.14)} = \\sqrt{6096}$\nAnswer: $78.1\\text{ km/h}$\n$42.8\\text{ km/h}$ ignores side friction $f_{\\max}$; $49.4\\text{ km/h}$ subtracts $e$ from $f_{\\max}$; $65.3\\text{ km/h}$ ignores superelevation $e$.",
+    "difficulty": "hard",
+    "topic": "Highway engineering",
+    "reference": "Maximum safe speed on a superelevated curve",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-188",
+    "question": "A symmetrical parabolic crest curve joins $g_1 = +3.0\\%$ to $g_2 = -2.5\\%$. Using a stopping sight distance $S = 160\\text{ m}$, driver eye height $h_1 = 1.08\\text{ m}$, and object height $h_2 = 0.60\\text{ m}$, what is the minimum curve length $L$?",
+    "options": [
+      "$200.4\\text{ m}$",
+      "$207.1\\text{ m}$",
+      "$214.0\\text{ m}$",
+      "$428.0\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A = |3.0 - (-2.5)| = 5.5\\%$, $S = 160\\text{ m}$, $h_1 = 1.08\\text{ m}$, $h_2 = 0.60\\text{ m}$\nFormula: assuming $S < L$, $L = \\frac{A S^2}{100(\\sqrt{2h_1} + \\sqrt{2h_2})^2}$\nSubstitution: $100(\\sqrt{2.16} + \\sqrt{1.20})^2 = 658.0$; $L = \\frac{5.5(160)^2}{658.0} = 214.0\\text{ m} > 160\\text{ m}$ (assumption $S < L$ holds)\nAnswer: $214.0\\text{ m}$\n$200.4\\text{ m}$ uses the $S > L$ formula; $207.1\\text{ m}$ uses the sag headlight formula; $428.0\\text{ m}$ omits the factor of $2$ inside the square roots.",
+    "difficulty": "hard",
+    "topic": "Highway engineering",
+    "reference": "Crest vertical curve minimum length (S < L)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "vertical-curve",
+        "g1": 3.0,
+        "g2": -2.5,
+        "labels": {
+          "g1": "+3.0%",
+          "g2": "−2.5%",
+          "L": "L = ?",
+          "PC": "PC",
+          "PI": "PI",
+          "PT": "PT"
+        }
+      },
+      "caption": "Not to scale"
+    }
+  },
+  {
+    "id": "cmst-189",
+    "question": "A symmetrical parabolic crest curve joins $g_1 = +1.5\\%$ to $g_2 = -1.0\\%$. For a stopping sight distance $S = 180\\text{ m}$, driver eye height $h_1 = 1.08\\text{ m}$, and object height $h_2 = 0.60\\text{ m}$ (with $S > L$), what is the minimum curve length $L$?",
+    "options": [
+      "$96.8\\text{ m}$",
+      "$123.1\\text{ m}$",
+      "$228.4\\text{ m}$",
+      "$405.0\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A = |1.5 - (-1.0)| = 2.5\\%$, $S = 180\\text{ m}$, $h_1 = 1.08\\text{ m}$, $h_2 = 0.60\\text{ m}$\nFormula: for $S > L$, $L = 2S - \\frac{200(\\sqrt{h_1} + \\sqrt{h_2})^2}{A}$\nSubstitution: $200(\\sqrt{1.08} + \\sqrt{0.60})^2 = 658.0$; $L = 2(180) - \\frac{658.0}{2.5} = 360 - 263.2 = 96.8\\text{ m} < 180\\text{ m}$\nAnswer: $96.8\\text{ m}$\n$123.1\\text{ m}$ incorrectly applies the $S < L$ formula; $228.4\\text{ m}$ uses $100$ instead of $200$ in the numerator; $405.0\\text{ m}$ divides $A S^2$ by $200$.",
+    "difficulty": "hard",
+    "topic": "Highway engineering",
+    "reference": "Crest vertical curve minimum length (S > L)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "vertical-curve",
+        "g1": 1.5,
+        "g2": -1.0,
+        "labels": {
+          "g1": "+1.5%",
+          "g2": "−1.0%",
+          "L": "L = ?",
+          "PC": "PC",
+          "PI": "PI",
+          "PT": "PT"
+        }
+      },
+      "caption": "Not to scale"
+    }
+  },
+  {
+    "id": "cmst-190",
+    "question": "A symmetrical parabolic sag vertical curve joins $g_1 = -3.2\\%$ to $g_2 = +2.8\\%$. For a headlight stopping sight distance $S = 180\\text{ m}$ (with $S < L$, headlight height $0.60\\text{ m}$ and $1^\\circ$ upward beam angle giving $L = \\frac{A S^2}{120 + 3.5 S}$), what is the minimum curve length $L$?",
+    "options": [
+      "$235.0\\text{ m}$",
+      "$308.6\\text{ m}$",
+      "$295.3\\text{ m}$",
+      "$259.2\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A = |{-3.2} - 2.8| = 6.0\\%$, $S = 180\\text{ m}$\nFormula: $L = \\frac{A S^2}{120 + 3.5 S}$\nSubstitution: $L = \\frac{6.0(180)^2}{120 + 3.5(180)} = \\frac{194{,}400}{750} = 259.2\\text{ m} > 180\\text{ m}$\nAnswer: $259.2\\text{ m}$\n$235.0\\text{ m}$ uses the $S > L$ sag formula; $295.3\\text{ m}$ applies the crest curve constant $658.0$ instead of $120 + 3.5S$; $308.6\\text{ m}$ omits the $120$ term in the denominator.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Sag vertical curve headlight sight distance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "vertical-curve",
+        "g1": -3.2,
+        "g2": 2.8,
+        "labels": {
+          "g1": "−3.2%",
+          "g2": "+2.8%",
+          "L": "L = ?",
+          "PC": "PC",
+          "PI": "PI",
+          "PT": "PT"
+        }
+      },
+      "caption": "Not to scale"
+    }
+  },
+  {
+    "id": "cmst-191",
+    "question": "A horizontal curve of radius $R = 350\\text{ m}$ (with curve length $L > S$) has a required stopping sight distance $S = 140\\text{ m}$. Using $M = R\\left(1 - \\cos\\left(\\frac{28.65 S}{R}\\right)\\right)$ with the angle in degrees, what minimum horizontal sightline offset $M$ must be kept clear of obstructions inside the curve?",
+    "options": [
+      "$1.75\\text{ m}$",
+      "$27.63\\text{ m}$",
+      "$14.00\\text{ m}$",
+      "$6.98\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $R = 350\\text{ m}$, $S = 140\\text{ m}$\nFormula: $M = R\\left(1 - \\cos\\left(\\frac{28.65 S}{R}\\right)\\right)$\nSubstitution: $\\frac{28.65(140)}{350} = 11.46^\\circ$; $M = 350(1 - \\cos 11.46^\\circ)$\nAnswer: $6.98\\text{ m}$\n$1.75\\text{ m}$ halves the central angle inside the cosine; $14.00\\text{ m}$ uses $S^2/(4R)$ instead of $S^2/(8R)$; $27.63\\text{ m}$ uses $57.3 S / R$ instead of $28.65 S / R$.",
+    "difficulty": "hard",
+    "topic": "Highway engineering",
+    "reference": "Horizontal sightline offset (HSO)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "horizontal-curve",
+        "angle": 32,
+        "labels": {
+          "R": "R = 350 m",
+          "M": "M = ?"
+        }
+      }
+    }
+  },
+  {
+    "id": "cmst-192",
+    "question": "A flexible highway pavement has an asphalt surface ($a_1 = 0.44$, $D_1 = 4.0\\text{ in}$), a crushed-stone base ($a_2 = 0.14$, $D_2 = 8.0\\text{ in}$, drainage coefficient $m_2 = 1.25$), and a granular subbase ($a_3 = 0.11$, $D_3 = 10.0\\text{ in}$, $m_3 = 1.00$). What is the Structural Number (SN)?",
+    "options": [
+      "$2.99$",
+      "$3.98$",
+      "$4.26$",
+      "$5.10$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $a_1=0.44, D_1=4.0\\text{ in}$; $a_2=0.14, D_2=8.0\\text{ in}, m_2=1.25$; $a_3=0.11, D_3=10.0\\text{ in}, m_3=1.00$\nFormula: $\\text{SN} = a_1 D_1 + a_2 D_2 m_2 + a_3 D_3 m_3$\nSubstitution: $\\text{SN} = 0.44(4.0) + 0.14(8.0)(1.25) + 0.11(10.0)(1.00) = 1.76 + 1.40 + 1.10$\nAnswer: $4.26$\n$2.99$ omits the subbase layer; $3.98$ omits the base drainage coefficient $m_2$; $5.10$ applies $m_2 = 1.25$ to the asphalt surface layer as well.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "AASHTO flexible pavement Structural Number",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-193",
+    "question": "Using the fourth-power load equivalence relation $\\text{LEF} = (P / 80)^4$ relative to a standard $80\\text{ kN}$ single axle, how many equivalent $80\\text{ kN}$ single-axle loads (ESALs) correspond to $100$ passes of an overloaded $110\\text{ kN}$ single axle?",
+    "options": [
+      "$137.5\\text{ ESALs}$",
+      "$189.1\\text{ ESALs}$",
+      "$260.0\\text{ ESALs}$",
+      "$357.4\\text{ ESALs}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P = 110\\text{ kN}$, standard axle $P_0 = 80\\text{ kN}$, passes $N = 100$\nFormula: $\\text{ESAL} = N\\left(\\frac{P}{P_0}\\right)^4$\nSubstitution: $\\text{ESAL} = 100\\left(\\frac{110}{80}\\right)^4 = 100(1.375)^4$\nAnswer: $357.4\\text{ ESALs}$\n$137.5\\text{ ESALs}$ uses a linear ratio $(P/80)$; $189.1\\text{ ESALs}$ uses a squared ratio; $260.0\\text{ ESALs}$ uses a cubed ratio.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Equivalent single-axle load (fourth-power law)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-194",
+    "question": "A rigid concrete pavement slab has thickness $h = 250\\text{ mm}$, elastic modulus $E = 28\\text{ GPa}$, and Poisson's ratio $\\mu = 0.15$, resting on a subgrade with modulus of subgrade reaction $k = 50\\text{ MPa/m}$. What is Westergaard's radius of relative stiffness $l$?",
+    "options": [
+      "$165.3\\text{ mm}$",
+      "$233.7\\text{ mm}$",
+      "$929.3\\text{ mm}$",
+      "$1{,}729.7\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $h = 250\\text{ mm}$, $E = 28{,}000\\text{ MPa}$, $\\mu = 0.15$, $k = 50\\text{ MPa/m} = 0.050\\text{ MPa/mm}$\nFormula: $l = \\left[\\frac{E h^3}{12(1 - \\mu^2)k}\\right]^{1/4}$\nSubstitution: $l = \\left[\\frac{28{,}000(250)^3}{12(1 - 0.15^2)(0.050)}\\right]^{1/4} = (7.458 \\times 10^{11})^{1/4}$\nAnswer: $929.3\\text{ mm}$\n$165.3\\text{ mm}$ forgets to convert $k$ from $\\text{MPa/m}$ to $\\text{MPa/mm}$; $233.7\\text{ mm}$ uses $h^2$ instead of $h^3$; $1{,}729.7\\text{ mm}$ omits the factor of $12$ in the denominator.",
+    "difficulty": "hard",
+    "topic": "Highway engineering",
+    "reference": "Westergaard radius of relative stiffness",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-195",
+    "question": "A highway drainage catchment has an area $A = 4.5\\text{ ha}$, a runoff coefficient $C = 0.65$, and a design rainfall intensity $i = 120\\text{ mm/h}$. Using the rational formula $Q = \\frac{C i A}{360}$, what is the peak runoff rate $Q$?",
+    "options": [
+      "$0.351\\text{ m}^3/\\text{s}$",
+      "$97.500\\text{ m}^3/\\text{s}$",
+      "$1.500\\text{ m}^3/\\text{s}$",
+      "$0.975\\text{ m}^3/\\text{s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $C = 0.65$, $i = 120\\text{ mm/h}$, $A = 4.5\\text{ ha}$\nFormula: $Q = \\frac{C i A}{360}$\nSubstitution: $Q = \\frac{0.65(120)(4.5)}{360}$\nAnswer: $0.975\\text{ m}^3/\\text{s}$\n$0.351\\text{ m}^3/\\text{s}$ divides by $1000$ instead of $360$; $1.500\\text{ m}^3/\\text{s}$ omits the runoff coefficient $C$; $97.500\\text{ m}^3/\\text{s}$ divides by $3.6$ instead of $360$.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Highway drainage: rational method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-196",
+    "question": "A two-lane highway with $3.6\\text{ m}$ lanes rotates about the centerline ($n = 1$ lane rotated) to reach a full superelevation of $e = 6.0\\%$. Using a maximum relative edge gradient $\\Delta = 0.50\\%$, what is the required superelevation runoff length $L_r = \\frac{w n e}{\\Delta}$?",
+    "options": [
+      "$0.43\\text{ m}$",
+      "$86.4\\text{ m}$",
+      "$61.7\\text{ m}$",
+      "$43.2\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: lane width $w = 3.6\\text{ m}$, $n = 1$, $e = 6.0\\%$, $\\Delta = 0.50\\%$\nFormula: $L_r = \\frac{w n e}{\\Delta}$\nSubstitution: $L_r = \\frac{3.6(1)(6.0)}{0.50}$\nAnswer: $43.2\\text{ m}$\n$0.43\\text{ m}$ enters $e = 0.06$ as a decimal while leaving $\\Delta = 0.50$ in percent; $61.7\\text{ m}$ uses $\\Delta = 0.35\\%$; $86.4\\text{ m}$ uses $n = 2$ lanes instead of $1$.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Superelevation runoff length",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-197",
+    "question": "A spiral transition curve is designed for a speed $V = 90\\text{ km/h}$ ($25\\text{ m/s}$) entering a circular curve of radius $R = 250\\text{ m}$. Using a rate of change of centripetal acceleration $C = 0.60\\text{ m/s}^3$ in $L_s = \\frac{v^3}{C R}$, what is the required spiral length $L_s$?",
+    "options": [
+      "$4.2\\text{ m}$",
+      "$62.5\\text{ m}$",
+      "$104.2\\text{ m}$",
+      "$4{,}860.0\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $v = 90/3.6 = 25.0\\text{ m/s}$, $C = 0.60\\text{ m/s}^3$, $R = 250\\text{ m}$\nFormula: $L_s = \\frac{v^3}{C R}$\nSubstitution: $L_s = \\frac{25.0^3}{0.60(250)} = \\frac{15{,}625}{150}$\nAnswer: $104.2\\text{ m}$\n$4.2\\text{ m}$ uses $v^2$ instead of $v^3$; $62.5\\text{ m}$ omits $C$ from the denominator; $4{,}860.0\\text{ m}$ substitutes $V = 90\\text{ km/h}$ without converting to $\\text{m/s}$.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Spiral transition length from lateral jerk",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-198",
+    "question": "A $10.0\\text{ ha}$ highway corridor catchment consists of $2.0\\text{ ha}$ of paved roadway ($C = 0.90$), $3.0\\text{ ha}$ of gravel shoulder ($C = 0.50$), and $5.0\\text{ ha}$ of grassed verge ($C = 0.25$). For a design rainfall intensity $i = 100\\text{ mm/h}$, what is the peak runoff rate $Q = \\frac{C_w i A}{360}$?",
+    "options": [
+      "$1.264\\text{ m}^3/\\text{s}$",
+      "$1.528\\text{ m}^3/\\text{s}$",
+      "$2.500\\text{ m}^3/\\text{s}$",
+      "$126.4\\text{ m}^3/\\text{s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A_1=2.0\\text{ ha} (C_1=0.90)$, $A_2=3.0\\text{ ha} (C_2=0.50)$, $A_3=5.0\\text{ ha} (C_3=0.25)$, $i = 100\\text{ mm/h}$\nFormula: $C_w = \\frac{\\sum A_j C_j}{\\sum A_j}$; $Q = \\frac{C_w i A}{360}$\nSubstitution: $C_w = \\frac{2.0(0.90) + 3.0(0.50) + 5.0(0.25)}{10.0} = 0.455$; $Q = \\frac{0.455(100)(10.0)}{360}$\nAnswer: $1.264\\text{ m}^3/\\text{s}$\n$1.528\\text{ m}^3/\\text{s}$ uses the unweighted average of the three $C$ values; $2.500\\text{ m}^3/\\text{s}$ applies the pavement $C = 0.90$ to the entire area; $126.4\\text{ m}^3/\\text{s}$ divides by $3.6$ instead of $360$.",
+    "difficulty": "easy",
+    "topic": "Highway engineering",
+    "reference": "Composite runoff coefficient in highway drainage",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-199",
+    "question": "What is the primary mechanical purpose of superelevating a highway on a horizontal curve?",
+    "options": [
+      "To eliminate the need for longitudinal pavement drainage",
+      "To reduce the required thickness of the asphalt wearing course",
+      "To increase stopping sight distance across the inside shoulder",
+      "To use a component of vehicle weight to help balance centrifugal force"
+    ],
+    "answer": 3,
+    "explanation": "Banking (superelevating) the roadway tilts the normal force inward so that a component of vehicle weight resists outward centrifugal acceleration alongside tire-pavement side friction.\nWrong options: drainage is handled by cross-slope and ditches rather than eliminated, inside sight distance is governed by curve radius and obstruction offset, and pavement thickness is governed by traffic loading and subgrade support.",
+    "difficulty": "easy",
+    "topic": "Highway engineering",
+    "reference": "Superelevation mechanics",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-200",
+    "question": "For a highway sag vertical curve, which criterion normally governs the minimum required curve length for stopping sight distance?",
+    "options": [
+      "Driver eye height over the pavement crest",
+      "Lateral tire friction on the outer lane",
+      "Passing sight distance of opposing vehicles",
+      "Nighttime headlight beam illumination distance"
+    ],
+    "answer": 3,
+    "explanation": "On a sag curve, daytime sightlines are unobstructed from above, so nighttime visibility—governed by how far ahead the vehicle's headlights illuminate the upward-curving pavement—controls minimum stopping sight distance.\nWrong options: driver eye height over a crest governs crest curves, passing sight distance is a daytime crest/alignment check, and lateral friction governs horizontal curves.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Sag vertical curve sight distance criteria",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-201",
+    "question": "How does a rigid Portland cement concrete (PCC) pavement distribute wheel loads to the subgrade compared with a flexible asphalt pavement?",
+    "options": [
+      "Rigid pavement transfers load grain-to-grain in a narrow cone directly under the tire",
+      "Flexible pavement produces lower vertical stress at the base than rigid pavement",
+      "Flexible pavement relies on tensile bending stiffness of the subgrade soil",
+      "Rigid pavement spreads load over a wide subgrade area through flexural slab action"
+    ],
+    "answer": 3,
+    "explanation": "Because of its high elastic modulus and flexural rigidity, a PCC slab acts like a beam/plate on an elastic foundation, spreading wheel loads over a broad area so subgrade stresses are low.\nWrong options: grain-to-grain narrow load distribution describes flexible pavement, subgrades are not relied on for tensile bending stiffness, and flexible pavements produce higher concentrated stresses near the surface and base.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Flexible vs rigid pavement load distribution",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-202",
+    "question": "In a jointed plain concrete pavement (JPCP), what is the distinct role of smooth dowel bars at transverse joints compared with deformed tie bars at longitudinal joints?",
+    "options": [
+      "Dowel bars prevent lateral slab separation, while tie bars transfer wheel loads across transverse joints",
+      "Tie bars are installed at transverse expansion joints to absorb seasonal concrete slab expansion",
+      "Both dowel bars and tie bars are fully bonded on both sides to prevent all thermal joint movement",
+      "Dowel bars transfer wheel loads across transverse joints, while tie bars hold longitudinal joints closed"
+    ],
+    "answer": 3,
+    "explanation": "Smooth, greased dowel bars span transverse contraction/expansion joints to transfer shear loads between slabs without restricting thermal opening and closing, whereas deformed tie bars bond to both slabs to keep longitudinal joints tight.\nWrong options: their roles are not reversed, dowels must remain unbonded on at least one side to allow movement, and tie bars are not used as expansion-joint load-transfer devices.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Concrete pavement joints: dowels vs tie bars",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-203",
+    "question": "Which combination of conditions most strongly increases the risk of dynamic hydroplaning on a wet highway?",
+    "options": [
+      "Deep pavement macrotexture, low speed, and deep tire tread",
+      "Steep cross-slope, porous friction course, and low vehicle speed",
+      "High tire inflation pressure, rough concrete surface, and light drizzle",
+      "Thick standing water film, high vehicle speed, and worn tire tread"
+    ],
+    "answer": 3,
+    "explanation": "Dynamic hydroplaning occurs when water cannot escape from the tire-pavement contact patch fast enough, building hydrodynamic lift—worsened by thick water films, high speed, and shallow/worn tire tread.\nWrong options: deep macrotexture, deep tread, porous friction courses, steep cross-slopes, and low speeds all improve drainage and reduce hydroplaning risk.",
+    "difficulty": "hard",
+    "topic": "Highway engineering",
+    "reference": "Pavement surface friction and hydroplaning",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-204",
+    "question": "In Marshall hot-mix asphalt design, what pavement distress is most likely if the compacted air voids ($V_a$) are too low (e.g., below $2\\%$)?",
+    "options": [
+      "Asphalt bleeding and plastic rutting under traffic",
+      "Rapid binder oxidation and surface raveling",
+      "Excessive permeability and moisture stripping",
+      "Low-temperature thermal cracking from brittle binder"
+    ],
+    "answer": 0,
+    "explanation": "If air voids are too low, there is insufficient room for asphalt expansion under hot weather and traffic compaction, squeezing binder to the surface (bleeding/flushing) and causing loss of shear stability (rutting).\nWrong options: oxidation, raveling, and moisture permeability occur when air voids are too high, not too low.",
+    "difficulty": "medium",
+    "topic": "Highway engineering",
+    "reference": "Hot-mix asphalt volumetrics: air voids",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-205",
+    "question": "In asphalt pavement construction, what is the difference between a prime coat and a tack coat?",
+    "options": [
+      "A prime coat seals an unbound granular base, whereas a tack coat bonds a new asphalt lift to an existing paved surface",
+      "A prime coat is applied between two asphalt lifts, whereas a tack coat is sprayed on top of the finished wearing course",
+      "A prime coat uses Portland cement slurry, whereas a tack coat uses crushed aggregate",
+      "A prime coat is only for concrete bridges, whereas a tack coat is only for gravel roads"
+    ],
+    "answer": 0,
+    "explanation": "A prime coat is a low-viscosity bituminous material applied to penetrate, bind, and waterproof a prepared unbound granular base before paving, while a tack coat is a light asphalt emulsion applied to bond a new HMA overlay to an existing asphalt or concrete surface.\nWrong options: their roles are not reversed, neither uses Portland cement slurry or aggregate, and prime coats are for unbound bases rather than concrete bridges.",
+    "difficulty": "easy",
+    "topic": "Highway engineering",
+    "reference": "Bituminous prime coat vs tack coat",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-206",
+    "question": "Why is an open-graded permeable drainage layer with edge subdrains sometimes placed beneath a highway pavement structure?",
+    "options": [
+      "To increase the capillary rise of groundwater into the subbase",
+      "To reduce the elastic modulus of the asphalt wearing course",
+      "To eliminate the need for transverse contraction joints in concrete slabs",
+      "To rapidly drain infiltrated water and prevent pumping and loss of support"
+    ],
+    "answer": 3,
+    "explanation": "Water trapped beneath a pavement weakens the base and subgrade and causes pumping of fines under heavy axle loads; a permeable drainage layer intercepts and removes infiltrated water quickly.\nWrong options: capillary rise is harmful and prevented rather than increased, contraction joints are still required in JPCP, and drainage layers do not lower asphalt modulus.",
+    "difficulty": "hard",
+    "topic": "Highway engineering",
+    "reference": "Subsurface pavement drainage",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-207",
+    "question": "A freeway segment follows Greenshields' linear speed-density model with a free-flow speed $u_f = 84\\text{ km/h}$ and a jam density $k_j = 120\\text{ veh/km}$. The flow-density curve is shown. What is the maximum traffic flow (capacity) $q_{\\max}$?",
+    "options": [
+      "$1{,}260\\text{ veh/h}$",
+      "$2{,}520\\text{ veh/h}$",
+      "$5{,}040\\text{ veh/h}$",
+      "$10{,}080\\text{ veh/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $u_f = 84\\text{ km/h}$, $k_j = 120\\text{ veh/km}$\nFormula: $q_{\\max} = \\frac{u_f k_j}{4}$\nSubstitution: $q_{\\max} = \\frac{84 \\times 120}{4}$\nAnswer: $2{,}520\\text{ veh/h}$\n$1{,}260\\text{ veh/h}$ divides by $8$ instead of $4$; $5{,}040\\text{ veh/h}$ divides by $2$ instead of $4$; $10{,}080\\text{ veh/h}$ multiplies $u_f$ by $k_j$ without dividing by $4$.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Greenshields macroscopic traffic flow model",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Density k (veh/km)",
+      "yLabel": "Flow q (veh/h)",
+      "series": [
+        {
+          "label": "q = u_f k (1 − k/k_j)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              15,
+              1102.5
+            ],
+            [
+              30,
+              1890
+            ],
+            [
+              45,
+              2362.5
+            ],
+            [
+              60,
+              2520
+            ],
+            [
+              75,
+              2362.5
+            ],
+            [
+              90,
+              1890
+            ],
+            [
+              105,
+              1102.5
+            ],
+            [
+              120,
+              0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 60,
+          "y": 2520,
+          "label": "q_max"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cmst-208",
+    "question": "Traffic on a highway lane follows Greenshields' model with free-flow speed $u_f = 90\\text{ km/h}$ and jam density $k_j = 100\\text{ veh/km}$. What is the traffic flow $q$ when the density is $k = 30\\text{ veh/km}$?",
+    "options": [
+      "$810\\text{ veh/h}$",
+      "$1{,}890\\text{ veh/h}$",
+      "$2{,}250\\text{ veh/h}$",
+      "$2{,}700\\text{ veh/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $u_f = 90\\text{ km/h}$, $k_j = 100\\text{ veh/km}$, $k = 30\\text{ veh/km}$\nFormula: $u = u_f\\left(1 - \\frac{k}{k_j}\\right)$; $q = u k$\nSubstitution: $u = 90(1 - 30/100) = 63\\text{ km/h}$; $q = 63 \\times 30$\nAnswer: $1{,}890\\text{ veh/h}$\n$810\\text{ veh/h}$ uses $k/k_j$ instead of $(1 - k/k_j)$; $2{,}250\\text{ veh/h}$ is the lane capacity at $k_j/2$; $2{,}700\\text{ veh/h}$ multiplies $u_f$ by $k$ without speed reduction.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Greenshields speed-density-flow relation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-209",
+    "question": "Four vehicles are timed over a $500\\text{ m}$ highway segment with travel times of $25\\text{ s}$, $30\\text{ s}$, $40\\text{ s}$, and $50\\text{ s}$. What is the space-mean speed of these four vehicles?",
+    "options": [
+      "$36.00\\text{ km/h}$",
+      "$49.66\\text{ km/h}$",
+      "$53.25\\text{ km/h}$",
+      "$72.00\\text{ km/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 500\\text{ m}$, $t = [25, 30, 40, 50]\\text{ s}$\nFormula: $u_s = \\frac{n L}{\\sum t_i} \\times 3.6$\nSubstitution: $\\sum t_i = 145\\text{ s}$; $u_s = \\frac{4(500)}{145} \\times 3.6 = 13.793 \\times 3.6$\nAnswer: $49.66\\text{ km/h}$\n$36.00\\text{ km/h}$ is the slowest vehicle's speed; $53.25\\text{ km/h}$ is the arithmetic time-mean speed; $72.00\\text{ km/h}$ is the fastest vehicle's speed.",
+    "difficulty": "hard",
+    "topic": "Transportation engineering",
+    "reference": "Space-mean speed vs time-mean speed",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-210",
+    "question": "During the morning peak hour at an urban intersection approach, the total hourly volume is $V = 1{,}440\\text{ veh/h}$ and the highest 15-minute count is $V_{15} = 420\\text{ veh}$. What is the peak hour factor (PHF)?",
+    "options": [
+      "$0.292$",
+      "$0.708$",
+      "$0.857$",
+      "$1.167$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $V = 1{,}440\\text{ veh/h}$, $V_{15} = 420\\text{ veh}$\nFormula: $\\text{PHF} = \\frac{V}{4 V_{15}}$\nSubstitution: $\\text{PHF} = \\frac{1{,}440}{4(420)} = \\frac{1{,}440}{1{,}680}$\nAnswer: $0.857$\n$0.292$ omits the factor of $4$ in the denominator; $0.708$ is $(V - V_{15})/V$; $1.167$ inverts the PHF ratio.",
+    "difficulty": "easy",
+    "topic": "Transportation engineering",
+    "reference": "Peak hour factor (PHF)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-211",
+    "question": "An arterial lane carries an hourly volume $V = 1{,}360\\text{ veh/h}$ with a peak hour factor $\\text{PHF} = 0.85$. What is the design peak 15-minute flow rate?",
+    "options": [
+      "$400\\text{ veh/h}$",
+      "$1{,}156\\text{ veh/h}$",
+      "$1{,}360\\text{ veh/h}$",
+      "$1{,}600\\text{ veh/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 1{,}360\\text{ veh/h}$, $\\text{PHF} = 0.85$\nFormula: $v_{15} = \\frac{V}{\\text{PHF}}$\nSubstitution: $v_{15} = \\frac{1{,}360}{0.85}$\nAnswer: $1{,}600\\text{ veh/h}$\n$400\\text{ veh/h}$ divides by $4$ to give the 15-minute vehicle count instead of the hourly flow rate; $1{,}156\\text{ veh/h}$ multiplies $V$ by $\\text{PHF}$; $1{,}360\\text{ veh/h}$ uses the unadjusted hourly volume.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Design flow rate from peak hour factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-212",
+    "question": "Vehicles on a single freeway lane move at a steady speed of $72\\text{ km/h}$ with a traffic flow of $1{,}800\\text{ veh/h}$. What is the average center-to-center spacing (distance headway) between vehicles?",
+    "options": [
+      "$20.0\\text{ m}$",
+      "$25.0\\text{ m}$",
+      "$40.0\\text{ m}$",
+      "$80.0\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $u = 72\\text{ km/h}$, $q = 1{,}800\\text{ veh/h}$\nFormula: $k = \\frac{q}{u}$, $s = \\frac{1{,}000}{k} = \\frac{1{,}000 u}{q}$\nSubstitution: $s = \\frac{1{,}000(72)}{1{,}800}$\nAnswer: $40.0\\text{ m}$\n$20.0\\text{ m}$ is the speed in $\\text{m/s}$; $25.0\\text{ m}$ is the density $k$ in $\\text{veh/km}$; $80.0\\text{ m}$ doubles the spacing by halving $q$.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Traffic stream spacing and headway",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-213",
+    "question": "In a gravity trip-distribution model with $K_{ij} = 1$ and friction factor $F_{ij} = t_{ij}^{-2}$, zone $i$ produces $P_i = 1{,}200$ trips distributed to two zones: Zone 1 ($A_1 = 3{,}000$, $t_{i1} = 10\\text{ min}$) and Zone 2 ($A_2 = 5{,}000$, $t_{i2} = 20\\text{ min}$). How many trips $T_{i1}$ are distributed to Zone 1?",
+    "options": [
+      "$352.9\\text{ trips}$",
+      "$450.0\\text{ trips}$",
+      "$654.5\\text{ trips}$",
+      "$847.1\\text{ trips}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P_i = 1{,}200$, $A_1 = 3{,}000, t_{i1} = 10\\text{ min}$, $A_2 = 5{,}000, t_{i2} = 20\\text{ min}$, $F_{ij} = t_{ij}^{-2}$\nFormula: $T_{i1} = P_i \\frac{A_1 t_{i1}^{-2}}{A_1 t_{i1}^{-2} + A_2 t_{i2}^{-2}}$\nSubstitution: $A_1 t_{i1}^{-2} = 3{,}000/100 = 30.0$; $A_2 t_{i2}^{-2} = 5{,}000/400 = 12.5$; $T_{i1} = 1{,}200\\frac{30.0}{42.5}$\nAnswer: $847.1\\text{ trips}$\n$352.9\\text{ trips}$ is the trips distributed to Zone 2; $450.0\\text{ trips}$ ignores travel time impedance; $654.5\\text{ trips}$ uses $t_{ij}^{-1}$ instead of $t_{ij}^{-2}$.",
+    "difficulty": "hard",
+    "topic": "Transportation engineering",
+    "reference": "Gravity model trip distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-214",
+    "question": "A multinomial logit mode-choice model gives systematic utilities $U_{\\text{car}} = -1.2$, $U_{\\text{bus}} = -1.8$, and $U_{\\text{rail}} = -0.9$. What is the predicted mode share of rail?",
+    "options": [
+      "$18.9\\%$",
+      "$33.3\\%$",
+      "$34.5\\%$",
+      "$46.6\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $U_{\\text{car}} = -1.2$, $U_{\\text{bus}} = -1.8$, $U_{\\text{rail}} = -0.9$\nFormula: $P_{\\text{rail}} = \\frac{e^{U_{\\text{rail}}}}{e^{U_{\\text{car}}} + e^{U_{\\text{bus}}} + e^{U_{\\text{rail}}}}$\nSubstitution: $e^{-1.2} = 0.3012$, $e^{-1.8} = 0.1653$, $e^{-0.9} = 0.4066$; $P_{\\text{rail}} = \\frac{0.4066}{0.8731}$\nAnswer: $46.6\\%$\n$18.9\\%$ is the bus share; $33.3\\%$ assumes an equal three-way split; $34.5\\%$ is the car share.",
+    "difficulty": "hard",
+    "topic": "Transportation engineering",
+    "reference": "Multinomial logit mode choice",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-215",
+    "question": "A total demand of $Q = 3{,}000\\text{ veh/h}$ splits between two parallel routes with travel time functions $t_1 = 10 + 0.005 q_1$ and $t_2 = 14 + 0.003 q_2$ (in minutes, with $q_1, q_2$ in $\\text{veh/h}$). Under Wardrop user equilibrium ($t_1 = t_2$), what is the flow $q_1$ on Route 1?",
+    "options": [
+      "$1{,}375\\text{ veh/h}$",
+      "$1{,}500\\text{ veh/h}$",
+      "$1{,}625\\text{ veh/h}$",
+      "$1{,}875\\text{ veh/h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $q_1 + q_2 = 3{,}000\\text{ veh/h}$, $t_1 = 10 + 0.005 q_1$, $t_2 = 14 + 0.003 q_2$\nFormula: $10 + 0.005 q_1 = 14 + 0.003(3{,}000 - q_1)$\nSubstitution: $0.008 q_1 = 14 + 9 - 10 = 13$\nAnswer: $1{,}625\\text{ veh/h}$\n$1{,}375\\text{ veh/h}$ is the flow $q_2$ on Route 2; $1{,}500\\text{ veh/h}$ splits demand equally; $1{,}875\\text{ veh/h}$ ignores the free-flow travel times $10$ and $14$.",
+    "difficulty": "hard",
+    "topic": "Transportation engineering",
+    "reference": "Wardrop user equilibrium traffic assignment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-216",
+    "question": "Vehicles arrive at a single expressway tollbooth according to a Poisson process at $\\lambda = 24\\text{ veh/h}$ and are served exponentially at $\\mu = 32\\text{ veh/h}$. Under steady-state M/M/1 queueing, what is the average number of vehicles waiting in the queue $L_q$ (excluding the vehicle being served)?",
+    "options": [
+      "$0.56\\text{ veh}$",
+      "$0.75\\text{ veh}$",
+      "$2.25\\text{ veh}$",
+      "$3.00\\text{ veh}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\lambda = 24\\text{ veh/h}$, $\\mu = 32\\text{ veh/h}$\nFormula: $\\rho = \\frac{\\lambda}{\\mu}$; $L_q = \\frac{\\rho^2}{1 - \\rho}$\nSubstitution: $\\rho = \\frac{24}{32} = 0.75$; $L_q = \\frac{0.75^2}{1 - 0.75} = \\frac{0.5625}{0.25}$\nAnswer: $2.25\\text{ veh}$\n$0.56\\text{ veh}$ omits the $(1 - \\rho)$ denominator; $0.75\\text{ veh}$ is the utilization factor $\\rho$; $3.00\\text{ veh}$ is $L_s$, which includes the vehicle in service.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "M/M/1 queueing model at a tollbooth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-217",
+    "question": "An aircraft requires a sea-level standard-day runway length of $L_0 = 2{,}000\\text{ m}$. A proposed airport is at elevation $600\\text{ m}$ (standard temperature $11.1^\\circ\\text{C}$), with an airport reference temperature of $27.0^\\circ\\text{C}$ and an effective runway gradient of $1.0\\%$. Using ICAO multiplicative correction factors ($+7\\%$ per $300\\text{ m}$ elevation, $+1\\%$ per $1^\\circ\\text{C}$ above standard temperature, and $+10\\%$ per $1\\%$ effective gradient), what is the required corrected runway length?",
+    "options": [
+      "$2{,}508\\text{ m}$",
+      "$2{,}643\\text{ m}$",
+      "$2{,}798\\text{ m}$",
+      "$2{,}907\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L_0 = 2{,}000\\text{ m}$, $f_{\\text{elev}} = 1 + 0.07(600/300) = 1.14$, $f_{\\text{temp}} = 1 + 0.01(27.0 - 11.1) = 1.159$, $f_{\\text{grad}} = 1 + 0.10(1.0) = 1.10$\nFormula: $L = L_0 f_{\\text{elev}} f_{\\text{temp}} f_{\\text{grad}}$\nSubstitution: $L = 2{,}000(1.14)(1.159)(1.10)$\nAnswer: $2{,}907\\text{ m}$\n$2{,}508\\text{ m}$ omits the temperature correction; $2{,}643\\text{ m}$ omits the gradient correction; $2{,}798\\text{ m}$ adds the three percentage increments instead of compounding them multiplicatively.",
+    "difficulty": "hard",
+    "topic": "Transportation engineering",
+    "reference": "ICAO airport runway length corrections",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-218",
+    "question": "A signalized intersection lane has a saturation flow rate $s = 1{,}800\\text{ veh/h}$ of green, an effective green time $g = 36\\text{ s}$, and a cycle length $C = 90\\text{ s}$. What is the lane capacity?",
+    "options": [
+      "$648\\text{ veh/h}$",
+      "$720\\text{ veh/h}$",
+      "$1{,}080\\text{ veh/h}$",
+      "$1{,}800\\text{ veh/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $s = 1{,}800\\text{ veh/h}$, $g = 36\\text{ s}$, $C = 90\\text{ s}$\nFormula: $c = s\\frac{g}{C}$\nSubstitution: $c = 1{,}800\\left(\\frac{36}{90}\\right)$\nAnswer: $720\\text{ veh/h}$\n$648\\text{ veh/h}$ divides $s \\cdot g$ by $100\\text{ s}$ instead of $90\\text{ s}$; $1{,}080\\text{ veh/h}$ uses the red time $(C - g)$ instead of $g$; $1{,}800\\text{ veh/h}$ reports the full saturation flow without the $g/C$ ratio.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Signalized intersection lane capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-219",
+    "question": "Vehicles arrive at a rural highway checkpoint at an average rate of $6\\text{ veh/min}$ following a Poisson distribution. What is the probability that exactly $2$ vehicles arrive during a $30\\text{-second}$ interval?",
+    "options": [
+      "$4.46\\%$",
+      "$19.91\\%$",
+      "$22.40\\%$",
+      "$57.68\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: arrival rate $6\\text{ veh/min}$, interval $0.5\\text{ min} \\implies \\lambda = 6(0.5) = 3.0\\text{ veh}$, $k = 2$\nFormula: $P(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}$\nSubstitution: $P(X = 2) = \\frac{e^{-3.0}(3.0)^2}{2!} = 4.5 e^{-3.0}$\nAnswer: $22.40\\%$\n$4.46\\%$ uses $\\lambda = 6$ for a 1-minute interval instead of $0.5\\text{ min}$; $19.91\\%$ is $P(X \\le 1)$; $57.68\\%$ is $P(X > 2)$.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Poisson distribution of vehicle arrivals",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-220",
+    "question": "A traffic analysis zone contains $H = 450$ households and $W = 620$ workers. Using the trip-generation regression equation $T = 1.4 H + 0.6 W$, how many daily trips $T$ are generated by the zone?",
+    "options": [
+      "$630\\text{ trips}$",
+      "$1{,}002\\text{ trips}$",
+      "$1{,}070\\text{ trips}$",
+      "$1{,}138\\text{ trips}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $H = 450$, $W = 620$, $T = 1.4 H + 0.6 W$\nFormula: $T = 1.4 H + 0.6 W$\nSubstitution: $T = 1.4(450) + 0.6(620) = 630 + 372$\nAnswer: $1{,}002\\text{ trips}$\n$630\\text{ trips}$ omits the worker term $0.6 W$; $1{,}070\\text{ trips}$ averages the two coefficients as $1.0(H + W)$; $1{,}138\\text{ trips}$ swaps the coefficients $1.4$ and $0.6$.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Trip generation regression model",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-221",
+    "question": "What is the standard order of the four steps in the classical urban travel-demand forecasting model?",
+    "options": [
+      "Trip generation, trip distribution, mode choice, traffic assignment",
+      "Trip distribution, trip generation, traffic assignment, mode choice",
+      "Mode choice, trip generation, trip distribution, traffic assignment",
+      "Traffic assignment, mode choice, trip distribution, trip generation"
+    ],
+    "answer": 0,
+    "explanation": "The classical four-step model first estimates how many trips start or end in each zone (generation), links origins to destinations (distribution), splits trips among travel modes (mode choice), and loads them onto network links (assignment).\nWrong options: each reorders the sequence so that later steps (such as assignment or mode choice) would lack the origin-destination or volume inputs from earlier steps.",
+    "difficulty": "easy",
+    "topic": "Transportation engineering",
+    "reference": "Four-step travel demand model",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-222",
+    "question": "For a stream of vehicles with varying speeds over a highway section, how does the space-mean speed $u_s$ compare with the time-mean speed $u_t$?",
+    "options": [
+      "$u_s$ is always greater than $u_t$",
+      "$u_s$ is always less than or equal to $u_t$",
+      "$u_s$ equals $u_t$ regardless of speed variance",
+      "$u_s$ is the arithmetic mean while $u_t$ is the harmonic mean"
+    ],
+    "answer": 1,
+    "explanation": "Space-mean speed is the harmonic mean of spot speeds (or total distance over total travel time), and by the harmonic-arithmetic mean inequality it is always less than or equal to the arithmetic time-mean speed, with equality only when all vehicles have the same speed.\nWrong options: $u_s$ cannot exceed $u_t$, equality requires zero speed variance, and the mean types are not reversed.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Space-mean vs time-mean speed inequality",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-223",
+    "question": "In highway capacity analysis using Levels of Service (LOS A through F), which level represents traffic operating at or near capacity with unstable flow and minimal freedom to maneuver?",
+    "options": [
+      "LOS B",
+      "LOS C",
+      "LOS E",
+      "LOS F"
+    ],
+    "answer": 2,
+    "explanation": "LOS E corresponds to operations at or near capacity, where speeds drop, spacing is tight, and any minor disturbance causes breakdown into LOS F.\nWrong options: LOS B and C represent stable flow with good to fair maneuverability, while LOS F represents forced or breakdown flow with queues and stop-and-go conditions.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Highway Level of Service (LOS A–F)",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-224",
+    "question": "Which statement correctly describes Wardrop's first principle (user equilibrium) in traffic assignment?",
+    "options": [
+      "Total travel time across all users in the network is minimized at equilibrium",
+      "Every used route between an O-D pair has equal travel time and no user can gain by switching",
+      "All travelers are assigned exclusively to the shortest geometric distance path between zones",
+      "Unused routes between an O-D pair always have shorter travel times than the used routes"
+    ],
+    "answer": 1,
+    "explanation": "Under Wardrop's first principle (user equilibrium), drivers choose routes selfishly until all used routes between an O-D pair have equal travel time and any unused route has a travel time at least as large.\nWrong options: minimizing total system travel time is Wardrop's second principle (system optimum), assignment depends on congested travel time rather than geometric distance alone, and unused routes cannot be faster than used ones at equilibrium.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Wardrop user equilibrium vs system optimum",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-225",
+    "question": "Why are airport primary runways oriented as closely as possible to the prevailing wind direction?",
+    "options": [
+      "To minimize crosswind components during takeoff and landing",
+      "To maximize tailwind assistance during takeoff",
+      "To align aircraft approaches with magnetic north",
+      "To reduce pavement thickness requirements near the threshold"
+    ],
+    "answer": 0,
+    "explanation": "Aligning the runway with prevailing winds (verified with a wind rose) keeps crosswind components within aircraft limits and allows headwind takeoffs and landings, which shorten ground roll.\nWrong options: tailwinds increase required runway length and are avoided, magnetic north alignment is not the goal, and wind direction does not govern pavement thickness.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Airport runway orientation and wind rose",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-226",
+    "question": "Under Philippine highway classification (PD 17 and DPWH classifications), which road category connects major cities, ports, and national highways across provinces under national jurisdiction?",
+    "options": [
+      "Barangay roads",
+      "Municipal roads",
+      "Provincial roads",
+      "National roads"
+    ],
+    "answer": 3,
+    "explanation": "National roads form the main arterial trunk network connecting major cities, ports, and provincial capitals under DPWH jurisdiction, whereas provincial, municipal/city, and barangay roads serve local and regional access under local government units.\nWrong options: barangay, municipal, and provincial roads are local government roads of lower hierarchy.",
+    "difficulty": "easy",
+    "topic": "Transportation engineering",
+    "reference": "Philippine road classification (PD 17)",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-227",
+    "question": "Under Republic Act No. 10752 (as amended by RA 12289 in 2025) governing right-of-way acquisition for Philippine national infrastructure projects, what are the three primary modes of acquiring real property?",
+    "options": [
+      "Bidding, leasing, and adverse possession",
+      "Donation, negotiated sale, and expropriation",
+      "Tax forfeiture, easement, and zoning",
+      "Public auction, barter, and condemnation without pay"
+    ],
+    "answer": 1,
+    "explanation": "RA 10752 (amended by RA 12289) authorizes implementing agencies to acquire right-of-way through donation, negotiated sale (at current market value), or expropriation when negotiation fails.\nWrong options: adverse possession, tax forfeiture, barter, and uncompensated condemnation are not the statutory ROW acquisition modes.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Philippine Right-of-Way Act (RA 10752 / RA 12289)",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-228",
+    "question": "At a signalized intersection, what is the dilemma zone when the signal changes from green to yellow?",
+    "options": [
+      "The clear distance between the stop line and the far-side pedestrian crosswalk",
+      "A zone where a driver can neither stop safely before the line nor clear the intersection before red",
+      "The brief all-red clearance interval when every approach displays a red indication",
+      "The minimum queue storage length required for an exclusive left-turn deceleration bay"
+    ],
+    "answer": 1,
+    "explanation": "A dilemma zone occurs if the yellow interval is too short (or approach speed is high), leaving a band of distances where the minimum stopping distance exceeds the distance to the stop line while the clearing distance exceeds what can be covered before red.\nWrong options: the intersection width, all-red clearance interval, and turn-bay storage length are distinct geometric or timing parameters.",
+    "difficulty": "hard",
+    "topic": "Transportation engineering",
+    "reference": "Traffic signal timing: dilemma zone",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-229",
+    "question": "What is the primary coastal engineering function of a harbor breakwater?",
+    "options": [
+      "To accelerate tidal currents inside the berthing basin",
+      "To dissipate or reflect wave energy and maintain a calm harbor basin",
+      "To increase littoral sediment drift directly into the navigation channel",
+      "To raise the design storm surge elevation at the quay wall"
+    ],
+    "answer": 1,
+    "explanation": "Breakwaters shelter harbors by absorbing (rubble-mound) or reflecting (vertical caisson) incoming wave energy so vessels can berth and transfer cargo safely.\nWrong options: breakwaters are designed to calm the basin rather than accelerate currents, trap rather than increase channel siltation, and protect against rather than amplify storm surge.",
+    "difficulty": "medium",
+    "topic": "Transportation engineering",
+    "reference": "Port and harbor engineering: breakwaters",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-230",
+    "question": "In bridge hydraulics, how does contraction scour differ from local pier scour?",
+    "options": [
+      "Contraction scour is caused by flow acceleration through a narrowed bridge opening, whereas local scour is caused by vortices around piers",
+      "Contraction scour occurs only in cohesive clay beds, whereas local scour occurs only in bedrock",
+      "Local scour lowers the entire riverbed uniformly across the span, whereas contraction scour occurs only downstream of abutments",
+      "Contraction scour is driven by wind waves, whereas local scour is driven by thermal expansion"
+    ],
+    "answer": 0,
+    "explanation": "Contraction scour removes bed material across the narrowed bridge waterway due to increased average velocity, whereas local scour forms deep localized holes around piers or abutments due to horseshoe and wake vortices.\nWrong options: both occur in erodible alluvial beds, contraction scour is the span-wide lowering rather than local scour, and neither is driven by wind waves or thermal expansion.",
+    "difficulty": "hard",
+    "topic": "Transportation engineering",
+    "reference": "Bridge scour mechanisms",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-231",
+    "question": "A beam reinforcement schedule requires $80$ pieces of $16\\text{ mm}$ diameter deformed steel bars, each $6.0\\text{ m}$ long. Using the standard unit mass formula $w = \\frac{d^2}{162}$ (in $\\text{kg/m}$ with $d$ in $\\text{mm}$), what is the total mass of the bars?",
+    "options": [
+      "$47.4\\text{ kg}$",
+      "$126.4\\text{ kg}$",
+      "$758.5\\text{ kg}$",
+      "$1{,}185.2\\text{ kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 80$ bars, $d = 16\\text{ mm}$, $L = 6.0\\text{ m}$, $w = d^2/162\\text{ kg/m}$\nFormula: $M = n L \\frac{d^2}{162}$\nSubstitution: $M = 80(6.0)\\frac{16^2}{162} = 480(1.5802)$\nAnswer: $758.5\\text{ kg}$\n$47.4\\text{ kg}$ uses $d$ instead of $d^2$; $126.4\\text{ kg}$ omits the $6.0\\text{ m}$ bar length; $1{,}185.2\\text{ kg}$ uses $d = 20\\text{ mm}$ instead of $16\\text{ mm}$.",
+    "difficulty": "easy",
+    "topic": "Construction materials",
+    "reference": "Deformed steel bar unit mass",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-232",
+    "question": "A delivery of $20\\text{ mm}$ diameter deformed steel bars in $9.0\\text{ m}$ commercial lengths weighs $2{,}000\\text{ kg}$ in total. Using $w = \\frac{d^2}{162}\\text{ kg/m}$ ($d$ in $\\text{mm}$), how many $9.0\\text{ m}$ bars are in the delivery?",
+    "options": [
+      "$90\\text{ bars}$",
+      "$141\\text{ bars}$",
+      "$810\\text{ bars}$",
+      "$1{,}800\\text{ bars}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: total mass $M = 2{,}000\\text{ kg}$, $d = 20\\text{ mm}$, $L = 9.0\\text{ m}$\nFormula: $m_{\\text{bar}} = L\\frac{d^2}{162}$; $N = \\frac{M}{m_{\\text{bar}}}$\nSubstitution: $m_{\\text{bar}} = 9.0\\frac{20^2}{162} = 22.222\\text{ kg/bar}$; $N = \\frac{2{,}000}{22.222}$\nAnswer: $90\\text{ bars}$\n$141\\text{ bars}$ uses $d = 16\\text{ mm}$ instead of $20\\text{ mm}$; $810\\text{ bars}$ omits the $9.0\\text{ m}$ bar length; $1{,}800\\text{ bars}$ uses $d$ instead of $d^2$.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Reinforcing bar count from total mass",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-233",
+    "question": "A masonry perimeter wall is $18.0\\text{ m}$ long and $3.2\\text{ m}$ high. Using $12.5$ concrete hollow blocks ($400 \\times 200\\text{ mm}$ nominal) per $\\text{m}^2$ and adding a $5\\%$ allowance for breakage and waste, how many blocks should be ordered?",
+    "options": [
+      "$605\\text{ blocks}$",
+      "$720\\text{ blocks}$",
+      "$756\\text{ blocks}$",
+      "$968\\text{ blocks}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: wall $18.0\\text{ m} \\times 3.2\\text{ m}$, rate $12.5\\text{ blocks/m}^2$, $5\\%$ waste\nFormula: $N = A \\times 12.5 \\times (1 + 0.05)$\nSubstitution: $A = 18.0 \\times 3.2 = 57.6\\text{ m}^2$; $N = 57.6(12.5)(1.05)$\nAnswer: $756\\text{ blocks}$\n$605\\text{ blocks}$ uses $10\\text{ blocks/m}^2$ instead of $12.5$; $720\\text{ blocks}$ omits the $5\\%$ waste allowance; $968\\text{ blocks}$ uses $16\\text{ blocks/m}^2$.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Concrete hollow block (CHB) take-off",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-234",
+    "question": "A timber roof framing order consists of $60$ pieces of nominal $2\\text{ in} \\times 6\\text{ in}$ lumber, each $12\\text{ ft}$ long. What is the total lumber volume in board feet ($1\\text{ bd ft} = \\frac{t(\\text{in}) \\cdot w(\\text{in}) \\cdot L(\\text{ft})}{12}$)?",
+    "options": [
+      "$12\\text{ bd ft}$",
+      "$60\\text{ bd ft}$",
+      "$720\\text{ bd ft}$",
+      "$8{,}640\\text{ bd ft}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 60$, $t = 2\\text{ in}$, $w = 6\\text{ in}$, $L = 12\\text{ ft}$\nFormula: $\\text{bd ft} = n \\frac{t \\cdot w \\cdot L}{12}$\nSubstitution: $\\text{bd ft} = 60 \\frac{2 \\times 6 \\times 12}{12}$\nAnswer: $720\\text{ bd ft}$\n$12\\text{ bd ft}$ is the board feet of a single piece; $60\\text{ bd ft}$ omits the $12\\text{ ft}$ length; $8{,}640\\text{ bd ft}$ omits the division by $12$.",
+    "difficulty": "easy",
+    "topic": "Construction materials",
+    "reference": "Lumber measurement in board feet",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-235",
+    "question": "A timber specimen weighs $468\\text{ g}$ as received and $360\\text{ g}$ after oven drying to constant mass. What is its moisture content on an oven-dry basis?",
+    "options": [
+      "$23.1\\%$",
+      "$30.0\\%$",
+      "$108.0\\%$",
+      "$130.0\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: wet mass $W_w = 468\\text{ g}$, oven-dry mass $W_d = 360\\text{ g}$\nFormula: $\\text{MC} = \\frac{W_w - W_d}{W_d} \\times 100\\%$\nSubstitution: $\\text{MC} = \\frac{468 - 360}{360} \\times 100\\% = \\frac{108}{360} \\times 100\\%$\nAnswer: $30.0\\%$\n$23.1\\%$ divides by the wet mass instead of the oven-dry mass; $108.0\\%$ is the water mass in grams without dividing by $W_d$; $130.0\\%$ computes $W_w / W_d$ without subtracting $1$.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Timber moisture content (oven-dry basis)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-236",
+    "question": "A concrete batch design specifies $1{,}200\\text{ kg}$ of fine aggregate in the saturated surface-dry (SSD) condition. The stockpile sand has a total moisture content of $8.0\\%$ and an absorption of $2.0\\%$ (both on an oven-dry basis). What mass of wet stockpile sand must be batched?",
+    "options": [
+      "$1{,}128.0\\text{ kg}$",
+      "$1{,}224.0\\text{ kg}$",
+      "$1{,}270.6\\text{ kg}$",
+      "$1{,}320.0\\text{ kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $W_{\\text{SSD}} = 1{,}200\\text{ kg}$, total moisture $m = 0.080$, absorption $a = 0.020$\nFormula: $W_{\\text{wet}} = W_{\\text{SSD}} \\frac{1 + m}{1 + a}$\nSubstitution: $W_{\\text{wet}} = 1{,}200\\frac{1.080}{1.020}$\nAnswer: $1{,}270.6\\text{ kg}$\n$1{,}128.0\\text{ kg}$ subtracts the $6\\%$ free moisture instead of adding it; $1{,}224.0\\text{ kg}$ multiplies by $(1 + a)$ only; $1{,}320.0\\text{ kg}$ adds $m$ and $a$ together.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Aggregate moisture and SSD batch adjustment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-237",
+    "question": "A coarse aggregate has a dry-rodded bulk density of $1{,}600\\text{ kg/m}^3$ and an oven-dry bulk specific gravity $G_{sb} = 2.65$ (with $\\rho_w = 1{,}000\\text{ kg/m}^3$). What is the percentage of voids between the aggregate particles?",
+    "options": [
+      "$36.00\\%$",
+      "$39.62\\%$",
+      "$60.38\\%$",
+      "$65.62\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: bulk density $M = 1{,}600\\text{ kg/m}^3$, $G_{sb} = 2.65$, $\\rho_w = 1{,}000\\text{ kg/m}^3$\nFormula: $\\%\\text{Voids} = \\left(1 - \\frac{M}{G_{sb} \\rho_w}\\right) \\times 100\\%$\nSubstitution: $\\%\\text{Voids} = \\left(1 - \\frac{1{,}600}{2{,}650}\\right) \\times 100\\% = (1 - 0.6038) \\times 100\\%$\nAnswer: $39.62\\%$\n$36.00\\%$ uses $G_{sb} = 2.50$; $60.38\\%$ is the solid volume percentage; $65.62\\%$ divides $(G_{sb}\\rho_w - M)$ by $M$ (void ratio) instead of $G_{sb}\\rho_w$.",
+    "difficulty": "hard",
+    "topic": "Construction materials",
+    "reference": "Aggregate bulk density and void content",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-238",
+    "question": "A $1\\text{ m}^3$ concrete batch contains $375\\text{ kg}$ of Portland cement and targets an effective water-cement ratio $w/c = 0.48$. If the aggregates contribute $18\\text{ kg}$ of free surface moisture, how much net mixing water must be added at the mixer?",
+    "options": [
+      "$162\\text{ kg}$",
+      "$180\\text{ kg}$",
+      "$198\\text{ kg}$",
+      "$763\\text{ kg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: cement $C = 375\\text{ kg}$, target $w/c = 0.48$, free aggregate moisture $W_f = 18\\text{ kg}$\nFormula: $W_{\\text{net}} = C(w/c) - W_f$\nSubstitution: $W_{\\text{total}} = 375(0.48) = 180\\text{ kg}$; $W_{\\text{net}} = 180 - 18$\nAnswer: $162\\text{ kg}$\n$180\\text{ kg}$ ignores the free surface moisture in the aggregates; $198\\text{ kg}$ adds the free moisture instead of subtracting it; $763\\text{ kg}$ divides $C$ by $w/c$ instead of multiplying.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Water-cement ratio and batch water adjustment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-239",
+    "question": "A $25\\text{ mm}$ diameter steel tie rod of length $2.40\\text{ m}$ and elastic modulus $E = 200\\text{ GPa}$ carries an axial tensile load of $90\\text{ kN}$ within its elastic limit. What is the axial elongation of the rod?",
+    "options": [
+      "$0.0022\\text{ mm}$",
+      "$1.728\\text{ mm}$",
+      "$2.200\\text{ mm}$",
+      "$2{,}200\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $d = 25\\text{ mm}$, $L = 2{,}400\\text{ mm}$, $E = 200{,}000\\text{ MPa}$, $P = 90{,}000\\text{ N}$\nFormula: $A = \\frac{\\pi d^2}{4}$; $\\delta = \\frac{PL}{AE}$\nSubstitution: $A = \\frac{\\pi(25)^2}{4} = 490.87\\text{ mm}^2$; $\\delta = \\frac{90{,}000(2{,}400)}{490.87(200{,}000)}$\nAnswer: $2.200\\text{ mm}$\n$0.0022\\text{ mm}$ uses $L = 2.40\\text{ m}$ without converting to $\\text{mm}$; $1.728\\text{ mm}$ uses $A = d^2$ instead of $\\pi d^2/4$; $2{,}200\\text{ mm}$ enters $E = 200\\text{ GPa}$ without converting to $\\text{MPa}$.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Elastic axial deformation of structural steel",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-240",
+    "question": "A compacted hot-mix asphalt specimen has a bulk specific gravity $G_{mb} = 2.356$ and a theoretical maximum specific gravity $G_{mm} = 2.480$. What is the percentage of air voids $V_a$ in the compacted mix?",
+    "options": [
+      "$5.00\\%$",
+      "$5.26\\%$",
+      "$12.40\\%$",
+      "$95.00\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $G_{mb} = 2.356$, $G_{mm} = 2.480$\nFormula: $V_a = \\left(1 - \\frac{G_{mb}}{G_{mm}}\\right) \\times 100\\%$\nSubstitution: $V_a = \\left(1 - \\frac{2.356}{2.480}\\right) \\times 100\\% = (1 - 0.9500) \\times 100\\%$\nAnswer: $5.00\\%$\n$5.26\\%$ divides $(G_{mm} - G_{mb})$ by $G_{mb}$ instead of $G_{mm}$; $12.40\\%$ omits the division by $G_{mm}$; $95.00\\%$ is the percent of theoretical maximum density ($G_{mb}/G_{mm}$).",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Asphalt mix air voids",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-241",
+    "question": "A $50.0\\text{ m}^2$ concrete hollow block wall requires $0.015\\text{ m}^3$ of mortar per $\\text{m}^2$ of wall area. Allowing $10\\%$ for mortar waste and using $12\\text{ bags}$ of cement per $\\text{m}^3$ of mortar, how many bags of cement are needed for the mortar?",
+    "options": [
+      "$7.4\\text{ bags}$",
+      "$9.0\\text{ bags}$",
+      "$9.9\\text{ bags}$",
+      "$16.5\\text{ bags}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: wall area $A = 50.0\\text{ m}^2$, mortar factor $0.015\\text{ m}^3/\\text{m}^2$, $10\\%$ waste, $12\\text{ bags/m}^3$\nFormula: $\\text{Bags} = A \\times 0.015 \\times (1 + 0.10) \\times 12$\nSubstitution: $V_{\\text{mortar}} = 50.0(0.015)(1.10) = 0.825\\text{ m}^3$; $\\text{Bags} = 0.825 \\times 12$\nAnswer: $9.9\\text{ bags}$\n$7.4\\text{ bags}$ uses $9\\text{ bags/m}^3$ instead of $12$; $9.0\\text{ bags}$ omits the $10\\%$ waste allowance; $16.5\\text{ bags}$ uses a mortar factor of $0.025\\text{ m}^3/\\text{m}^2$.",
+    "difficulty": "hard",
+    "topic": "Construction materials",
+    "reference": "Masonry mortar cement quantity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cmst-242",
+    "question": "Under ASTM C150, which type of Portland cement is specifically formulated for concrete exposed to severe sulfate soils or groundwater?",
+    "options": [
+      "Type I",
+      "Type II",
+      "Type III",
+      "Type V"
+    ],
+    "answer": 3,
+    "explanation": "ASTM C150 Type V Portland cement limits tricalcium aluminate ($\\text{C}_3\\text{A}$) content to provide high sulfate resistance for severe sulfate exposure.\nWrong options: Type I is general-purpose cement, Type II provides only moderate sulfate resistance and moderate heat, and Type III is high-early-strength cement.",
+    "difficulty": "easy",
+    "topic": "Construction materials",
+    "reference": "ASTM C150 Portland cement types",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-243",
+    "question": "Under ASTM C494, which chemical admixture type is used in hot-weather concreting specifically to delay setting time without acting as a water reducer?",
+    "options": [
+      "Type A (water-reducing)",
+      "Type B (retarding)",
+      "Type C (accelerating)",
+      "Type F (high-range water-reducing)"
+    ],
+    "answer": 1,
+    "explanation": "ASTM C494 Type B admixtures are retarding admixtures that slow cement hydration to extend working time during hot-weather placement or long hauls.\nWrong options: Type A reduces water demand, Type C accelerates setting and early strength, and Type F is a superplasticizer for high water reduction.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "ASTM C494 chemical admixtures",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-244",
+    "question": "According to Abrams' water-cement ratio law, how does increasing the water-cement ratio ($w/c$) affect properly compacted concrete?",
+    "options": [
+      "Compressive strength increases and permeability decreases",
+      "Compressive strength decreases and permeability increases",
+      "Both compressive strength and permeability increase",
+      "Compressive strength stays constant while only slump changes"
+    ],
+    "answer": 1,
+    "explanation": "Adding water beyond what is needed for hydration leaves capillary pores in the hardened cement paste, lowering compressive strength and increasing permeability.\nWrong options: higher $w/c$ weakens rather than strengthens concrete, cannot increase strength alongside permeability, and directly governs hardened strength rather than only fresh slump.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Abrams' water-cement ratio law",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-245",
+    "question": "What is the primary purpose of moist-curing freshly placed concrete during the days immediately following finishing?",
+    "options": [
+      "To accelerate surface evaporation so formwork can be stripped earlier",
+      "To maintain moisture and favorable temperature so cement hydration continues",
+      "To increase the air-void content near the top surface",
+      "To neutralize alkali-silica reactions in the coarse aggregate"
+    ],
+    "answer": 1,
+    "explanation": "Curing keeps water inside the concrete and maintains suitable temperatures so Portland cement hydration proceeds, developing strength, reducing permeability, and limiting drying shrinkage cracking.\nWrong options: premature evaporation halts hydration and causes plastic shrinkage cracking, curing does not add air voids, and it does not neutralize reactive silica.",
+    "difficulty": "easy",
+    "topic": "Construction materials",
+    "reference": "Concrete curing fundamentals",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-246",
+    "question": "Why does standard ASTM A615 carbon-steel reinforcing bar generally require special preheat or restriction against field welding compared with low-alloy weldable rebar (ASTM A706 / PNS 49 Weldable Grade)?",
+    "options": [
+      "ASTM A615 has a higher carbon equivalent, risking brittle heat-affected zones when welded",
+      "ASTM A615 has a lower yield strength that melts under normal arc voltage",
+      "ASTM A615 is galvanized with zinc that prevents arc initiation",
+      "ASTM A615 contains no manganese and cannot conduct welding current"
+    ],
+    "answer": 0,
+    "explanation": "Standard ASTM A615 bars have no strict cap on carbon equivalent, so rapid cooling after welding can form brittle martensite and cracks in the heat-affected zone; weldable grades control chemistry and carbon equivalent.\nWrong options: A615 does not melt more easily, is black steel rather than galvanized, and conducts welding current normally.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Reinforcing steel weldability (ASTM A615 vs A706 / PNS 49)",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-247",
+    "question": "Why are the actual cross-sectional dimensions of dressed (surfaced) structural lumber smaller than its nominal designation (e.g., a nominal $2 \\times 4$)?",
+    "options": [
+      "Grading rules require subtracting $10\\%$ from the rough dimension for knot and wane defects",
+      "Drying shrinkage and planing smooth faces remove material from the rough-sawn size",
+      "Nominal sizes are measured in centimetres while dressed sizes are always specified in inches",
+      "Preservative pressure treatment permanently compresses the outer wood cells after milling"
+    ],
+    "answer": 1,
+    "explanation": "Lumber is rough-sawn near its nominal size and then shrinks during seasoning/drying and loses material when planed smooth (S4S), resulting in smaller standard dressed dimensions.\nWrong options: knot deductions affect allowable stress rather than cut size, both are in inches/mm consistently, and pressure treatment does not shrink the section to dressed size.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Nominal vs dressed lumber dimensions",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-248",
+    "question": "What three conditions must all be present simultaneously for damaging alkali-silica reaction (ASR) expansion to occur in hardened concrete?",
+    "options": [
+      "Reactive silica in aggregates, high-alkali cementitious pore solution, and moisture",
+      "Pure limestone coarse aggregate, low-alkali blended cement, and dry indoor air",
+      "De-icing chloride salts, epoxy-coated rebar, and a very low water-cement ratio",
+      "Sulfate-bearing groundwater, Class F fly ash replacement, and air entrainment"
+    ],
+    "answer": 0,
+    "explanation": "ASR requires reactive siliceous aggregates, high-alkali pore solution ($\\text{Na}^+$/$\\text{K}^+$), and available moisture so the alkali-silica gel can absorb water and swell.\nWrong options: dry air stops gel swelling, chlorides cause rebar corrosion rather than ASR, and fly ash / low-alkali cement actually mitigate ASR.",
+    "difficulty": "hard",
+    "topic": "Construction materials",
+    "reference": "Alkali-silica reaction (ASR) in concrete",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-249",
+    "question": "What is the primary engineering purpose of intentionally introducing microscopic air bubbles into concrete with an air-entraining admixture?",
+    "options": [
+      "To increase the hardened unit weight of mass concrete used in gravity dams",
+      "To provide microscopic relief chambers against internal freeze-thaw hydraulic pressure",
+      "To double the early-age compressive strength of concrete within the first 24 hours",
+      "To eliminate the need for deformed reinforcing steel in flexural beams and slabs"
+    ],
+    "answer": 1,
+    "explanation": "Entrained microscopic air bubbles act as pressure-relief reservoirs when water in capillary pores freezes and expands, preventing scaling and spalling.\nWrong options: air entrainment slightly lowers unit weight and compressive strength rather than increasing them, and it never replaces structural reinforcement.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Air-entrained concrete durability",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-250",
+    "question": "What property of concrete does the standard slump cone test directly measure?",
+    "options": [
+      "The 28-day compressive strength of hardened cylinders",
+      "The consistency and workability of freshly mixed concrete",
+      "The flexural modulus of rupture of pavement slabs",
+      "The chloride-ion permeability of cured mortar"
+    ],
+    "answer": 1,
+    "explanation": "The slump test measures the vertical subsidence of fresh concrete after lifting a standard conical mold, indicating mix consistency and workability.\nWrong options: compressive strength, flexural modulus, and permeability are hardened-concrete properties tested separately.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Fresh concrete workability: slump test",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-251",
+    "question": "How do pozzolanic supplementary cementitious materials (such as Class F fly ash or silica fume) contribute to strength and durability in concrete?",
+    "options": [
+      "They react with hydration calcium hydroxide ($\\text{Ca(OH)}_2$) and water to form extra $\\text{C-S-H}$ gel",
+      "They act solely as an inert fine mineral filler without undergoing any chemical reaction",
+      "They chemically dissolve coarse aggregate surfaces to increase fresh concrete slump",
+      "They release free oxygen bubbles into the paste to accelerate reinforcing bar passivation"
+    ],
+    "answer": 0,
+    "explanation": "Pozzolans are siliceous or siliceous-aluminous materials that react with calcium hydroxide liberated during Portland cement hydration to form extra calcium silicate hydrate (C-S-H), densifying the pore structure.\nWrong options: pozzolans are chemically active rather than inert, do not dissolve aggregates, and do not release free oxygen.",
+    "difficulty": "hard",
+    "topic": "Construction materials",
+    "reference": "Pozzolanic reaction in blended concrete",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-252",
+    "question": "When comparing two penetration-graded asphalt binders at $25^\\circ\\text{C}$, what does a higher penetration number (e.g., $85/100$ compared with $60/70$) indicate?",
+    "options": [
+      "A harder, stiffer binder with higher viscosity",
+      "A softer binder that allows deeper needle penetration",
+      "A binder with a higher flash point and zero ductility",
+      "An asphalt emulsion mixed with Portland cement"
+    ],
+    "answer": 1,
+    "explanation": "In the penetration test, a standard needle under a $100\\text{ g}$ load penetrates further (higher tenths of a millimetre) into a softer asphalt binder at $25^\\circ\\text{C}$.\nWrong options: stiffer binders have lower penetration numbers, penetration does not imply zero ductility, and penetration-graded asphalt is neat asphalt cement rather than a cement emulsion.",
+    "difficulty": "medium",
+    "topic": "Construction materials",
+    "reference": "Asphalt binder penetration grading",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cmst-253",
+    "question": "What aggregate property is evaluated by the Los Angeles (LA) abrasion test?",
+    "options": [
+      "Specific gravity and 24-hour water absorption",
+      "Resistance to degradation by abrasion and impact",
+      "Organic impurities in fine masonry sand",
+      "Soundness against sulfate crystallization"
+    ],
+    "answer": 1,
+    "explanation": "The LA abrasion machine tumbles coarse aggregate with steel spheres in a rotating drum and measures the percentage of fine material worn away, quantifying toughness and abrasion resistance.\nWrong options: specific gravity/absorption, organic impurities, and sulfate soundness are separate ASTM/AASHTO tests.",
+    "difficulty": "easy",
+    "topic": "Construction materials",
+    "reference": "Aggregate toughness: Los Angeles abrasion test",
+    "category": "theory"
+  },
+  {
+    "id": "cmst-254",
+    "question": "Why does hot-dip galvanized steel reinforcing bar continue to protect steel against corrosion at small coating scratches or cut ends, whereas epoxy-coated bar relies strictly on an intact barrier?",
+    "options": [
+      "Zinc is anodic to steel and provides sacrificial cathodic protection",
+      "Zinc raises the concrete $w/c$ ratio around the bar",
+      "Epoxy coating conducts stray electrical currents into the concrete",
+      "Galvanizing converts the entire steel core into stainless alloy"
+    ],
+    "answer": 0,
+    "explanation": "In the galvanic series, zinc has a more negative electrode potential than steel, so at small holidays or cut ends the zinc corrodes preferentially (sacrificially) to protect the exposed steel.\nWrong options: zinc does not alter $w/c$, epoxy is an electrical insulator rather than conductor, and hot-dip galvanizing is a surface coating rather than full-section alloying.",
+    "difficulty": "hard",
+    "topic": "Construction materials",
+    "reference": "Corrosion protection: galvanized vs epoxy-coated rebar",
+    "category": "theory",
+    "math": true
+  }
+]
