@@ -51,7 +51,7 @@ def _ode(f, y, t0, t1, n=2000):
 
 
 def emat_b01_001():
-    return _quad(lambda t: 9 - (t - 3)**2, 0, 6) / 6
+    return _root(lambda c: _quad(lambda x: x**2, 0, c) - _quad(lambda x: x**2, 0, 4) / 2, 0, 4)
 
 
 def emat_b01_002():
@@ -68,18 +68,24 @@ def emat_b01_003():
 
 
 def emat_b01_005():
-    return _ode(lambda x, y: [6 * x**2 / (2 * y[0] + 3)], [1.0], 0, 2)[0]
+    x, y = 2, 10
+    C = (y - x) / x**2
+    return _d(lambda t: C * t**2 + t, x)
 
 
 def emat_b01_006():
-    return 0.5 * erfc((28 - 27) / (2 / sqrt(16)) / sqrt(2))
+    p, n = 0.040, 150
+    return p + 3 * sqrt(p * (1 - p) / n)
 
 
 def emat_b01_007():
-    x = 4.0
-    for _ in range(2):
-        x = x - (x**3 - 20) / _d(lambda t: t**3 - 20, x)
-    return x
+    A = [[4, 2, 2], [2, 10, 7], [2, 7, 21]]
+    L = [[0.0] * 3 for _ in range(3)]
+    for i in range(3):
+        for j in range(i + 1):
+            s = A[i][j] - sum(L[i][k] * L[j][k] for k in range(j))
+            L[i][j] = sqrt(s) if i == j else s / L[j][j]
+    return L[2][2]
 
 
 def emat_b01_008():
@@ -104,8 +110,8 @@ def emat_b01_013():
 
 
 def emat_b01_015():
-    x = 1e-4
-    return (expm1(3 * x) - 3 * x) / (x * sin(2 * x))
+    g = lambda y: _root(lambda x: x**3 + 2 * x + 1 - y, -5, 5)
+    return _d(g, 4)
 
 
 def emat_b01_016():
@@ -114,11 +120,8 @@ def emat_b01_016():
 
 
 def emat_b01_017():
-    n, a, b = 0, 0.0, 8.0
-    while (b - a) / 2 > 0.01:
-        b = (a + b) / 2
-        n += 1
-    return 2 + n
+    e1, e2, e3 = 4.0e-2, 8.0e-3, 5.9e-4
+    return log(e3 / e2) / log(e2 / e1)
 
 
 def emat_b01_018():
@@ -156,8 +159,7 @@ def emat_b01_024():
 
 
 def emat_b01_025():
-    f = lambda t: _ode(lambda s, y: [(1500 - 25 * (y[0] - 30)) / 200000], [30.0], 0, t, 400)[0] - 70
-    return _root(f, 100, 30000) / 3600
+    return _quad(lambda v: v / (2 + 0.02 * v**2), 0, 20)
 
 
 def emat_b01_026():
@@ -171,8 +173,8 @@ def emat_b01_027():
 
 
 def emat_b01_029():
-    x = [1 + 0.5 * k for k in range(5)]
-    return sum(0.5 * (a * log(a) + b * log(b)) / 2 for a, b in zip(x, x[1:]))
+    A = [[6, 1, 1], [2, 9, 1], [1, 1, 3]]
+    return max(A[i][i] + sum(abs(a) for j, a in enumerate(A[i]) if j != i) for i in range(3))
 
 
 def emat_b01_030():
@@ -203,7 +205,10 @@ def emat_b01_035():
 
 
 def emat_b01_037():
-    return _ode(lambda t, y: [-5 * y[0] / (100 - 2 * t)], [5.0], 0, 20)[0]
+    a = [1.0, 0.0, 0.0]
+    for n in range(1, 5):
+        a.append(a[n - 1] / ((n + 2) * (n + 1)))
+    return a[6]
 
 
 def emat_b01_038():
@@ -225,7 +230,7 @@ def emat_b01_041():
 
 
 def emat_b01_042():
-    return sum(exp(-3) * 3**k / factorial(k) for k in (0, 1))
+    return sum(math.prod(0.9 if s else 0.1 for s in st) for st in itertools.product((0, 1), repeat=3) if sum(st) >= 2)
 
 
 def emat_b01_043():
@@ -250,7 +255,8 @@ def emat_b01_047():
 
 
 def emat_b01_048():
-    return 0.015 / _d(lambda h: pi * h * h * (1.8 - h) / 3, 0.2) * 1000
+    d = lambda x: hypot(x - 4, sqrt(x))
+    return d(_max(lambda x: -d(x), 0, 8))
 
 
 def emat_b01_049():
@@ -258,7 +264,5 @@ def emat_b01_049():
 
 
 def emat_b01_050():
-    y = lambda t: 1 - exp(-4 * t) * (cos(3 * t) + 4 / 3 * sin(3 * t))
-    r = [(_d(y, t), y(t) - 1, -_d2(y, t)) for t in (0.2, 0.5)]
-    det = r[0][0] * r[1][1] - r[0][1] * r[1][0]
-    return (r[0][0] * r[1][2] - r[0][2] * r[1][0]) / det
+    ratio = 8.0 / 2.0
+    return _root(lambda z: exp(2 * pi * z / sqrt(1 - z * z)) - ratio, 1e-6, 0.99)
