@@ -9,6 +9,7 @@ import { Card } from '../../../components/common/Card';
 import { GameHeader } from '../../../components/play/GameHeader';
 import { GameQuestion } from '../../../components/play/GameQuestion';
 import { GameReview } from '../../../components/play/GameReview';
+import { RichText } from '../../../components/common/RichText';
 import { RoomLobby } from '../../../components/play/live/RoomLobby';
 import { useSubjectsLoaded } from '../../../data/content';
 import { findQuestion, subjectOf } from '../../../data/questionBank';
@@ -332,6 +333,8 @@ export const QuizRoom: React.FC<QuizRoomProps> = ({ conn, view, you, onExit }) =
         yourAnswer: choice !== null && q?.options[choice] !== undefined ? q.options[choice] : 'No answer',
         correctAnswer: q?.options[round.answer] ?? q?.options[q.answer],
         explanation: q?.explanation,
+        math: q?.math,
+        figure: q?.figure,
         tag: q ? `${subjectOf(q.id)} · ${q.topic}` : undefined,
       };
     });
@@ -430,11 +433,11 @@ export const QuizRoom: React.FC<QuizRoomProps> = ({ conn, view, you, onExit }) =
               <Card className="p-5" borderType={myResult?.correct ? 'success' : 'danger'}>
                 <p role="status" className={`flex items-center gap-2 font-semibold ${myResult?.correct ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
                   {myResult?.correct ? <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden /> : <XCircle className="w-5 h-5 shrink-0" aria-hidden />}
-                  <span>
-                    {myResult?.correct ? 'Correct!' : `${myResult?.choice == null ? "Time's up." : 'Not quite.'} Correct answer: ${question.options[revealCorrectIdx]}`}
+                  <span className={question.math ? 'min-w-0' : undefined}>
+                    {myResult?.correct ? 'Correct!' : <>{myResult?.choice == null ? "Time's up." : 'Not quite.'} Correct answer: <RichText text={question.options[revealCorrectIdx]} math={question.math} /></>}
                   </span>
                 </p>
-                <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-slate-700 dark:text-slate-300">{question.explanation}</p>
+                <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-slate-700 dark:text-slate-300"><RichText text={question.explanation} math={question.math} /></p>
               </Card>
             )}
 

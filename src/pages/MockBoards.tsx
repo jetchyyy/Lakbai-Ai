@@ -6,6 +6,7 @@ import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
 import { Timer } from '../components/quiz/Timer';
 import { QuestionStem } from '../components/quiz/QuestionStem';
+import { RichText } from '../components/common/RichText';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useIsPro } from '../lib/plan';
@@ -849,7 +850,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
                 {paper} · Situation {q.situationNo} · Items {situationItems[0]}&ndash;{situationItems[situationItems.length - 1]}
               </p>
               <p className="text-sm md:text-[15px] italic leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
-                {q.situation}
+                <RichText text={q.situation} math={q.math} />
               </p>
             </Card>
           )}
@@ -859,6 +860,8 @@ const PaperSession: React.FC<PaperSessionProps> = ({
             </span>
             <QuestionStem
               text={q.question}
+              math={q.math}
+              figure={q.figure}
               className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed mb-6"
             />
             {sata && (
@@ -886,7 +889,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
                     >
                       {OPTION_LETTERS[o]}
                     </span>
-                    <span className="pt-0.5 leading-relaxed">{option}</span>
+                    <span className="pt-0.5 leading-relaxed min-w-0"><RichText text={option} math={q.math} /></span>
                   </button>
                 );
               })}
@@ -990,13 +993,13 @@ const PaperReview: React.FC<PaperReviewProps> = ({ board, paper, items, progress
             <Card key={q.id} className={`p-5 border-l-4 ${correct ? 'border-l-emerald-500' : 'border-l-red-500'}`}>
               {q.situation && (i === 0 || items[i - 1].situationNo !== q.situationNo || wrongOnly) && (
                 <p className="text-xs italic text-slate-500 dark:text-slate-400 mb-3 whitespace-pre-line">
-                  <span className="not-italic font-bold">Situation {q.situationNo}:</span> {q.situation}
+                  <span className="not-italic font-bold">Situation {q.situationNo}:</span> <RichText text={q.situation} math={q.math} />
                 </p>
               )}
               <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
                 Item {i + 1} · {q.topic}
               </p>
-              <QuestionStem text={q.question} className="font-bold text-sm text-slate-800 dark:text-slate-100 leading-relaxed mb-3" />
+              <QuestionStem text={q.question} math={q.math} figure={q.figure} className="font-bold text-sm text-slate-800 dark:text-slate-100 leading-relaxed mb-3" />
               <ul className="space-y-1.5 text-sm">
                 {q.options.map((o, k) => {
                   const isKey = correctSet.includes(k);
@@ -1013,7 +1016,7 @@ const PaperReview: React.FC<PaperReviewProps> = ({ board, paper, items, progress
                       }`}
                     >
                       <span className="font-bold">{OPTION_LETTERS[k]}.</span>
-                      <span className="flex-1">{o}</span>
+                      <span className="flex-1 min-w-0"><RichText text={o} math={q.math} /></span>
                       {isKey && <span className="text-[10px] font-extrabold uppercase">Answer</span>}
                       {isMine && !isKey && <span className="text-[10px] font-extrabold uppercase">Yours</span>}
                     </li>
@@ -1021,7 +1024,7 @@ const PaperReview: React.FC<PaperReviewProps> = ({ board, paper, items, progress
                 })}
               </ul>
               {p.answers[i] === undefined && <p className="mt-2 text-xs font-bold text-red-600">Left blank</p>}
-              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{q.explanation}</p>
+              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><RichText text={q.explanation} math={q.math} /></p>
               <p className="mt-2 text-[11px] text-slate-400">Reference: {q.reference}</p>
             </Card>
           );

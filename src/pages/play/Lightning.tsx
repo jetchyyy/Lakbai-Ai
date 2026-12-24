@@ -8,6 +8,7 @@ import { GameHeader } from '../../components/play/GameHeader';
 import { NotEnoughItems } from '../../components/play/NotEnoughItems';
 import { byTopic } from '../../lib/topics';
 import { GameReview } from '../../components/play/GameReview';
+import { RichText } from '../../components/common/RichText';
 import { UpgradePrompt } from '../../components/plan/UpgradePrompt';
 import { FreeQuestionsHint } from '../../components/plan/FreeQuestionsHint';
 import type { ReviewItem } from '../../game/review';
@@ -125,7 +126,7 @@ export const Lightning: React.FC = () => {
     setScore(nextScore);
     setAnswered(nextAnswered);
     setFeedback({ correct, item });
-    setReview((r) => [...r, { id: item.id, prompt: item.statement, correct, yourAnswer: saidTrue ? 'True' : 'False', correctAnswer: item.isTrue ? 'True' : 'False', explanation: item.correction, tag: item.subjectCode }]);
+    setReview((r) => [...r, { id: item.id, prompt: item.statement, correct, yourAnswer: saidTrue ? 'True' : 'False', correctAnswer: item.isTrue ? 'True' : 'False', explanation: item.correction, tag: item.subjectCode, math: item.math }]);
     feedbackTimerRef.current = window.setTimeout(() => {
       feedbackTimerRef.current = null;
       setFeedback(null);
@@ -229,13 +230,13 @@ export const Lightning: React.FC = () => {
         </div>
         <Card className="p-6 min-h-[180px] flex flex-col justify-center">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">{item.subjectCode}</span>
-          <p className="text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-50">{item.statement}</p>
+          <p className="text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-50"><RichText text={item.statement} math={item.math} /></p>
         </Card>
         <div className="min-h-[64px] mt-3" aria-live="polite">
           {feedback && (
             <p className={`flex items-start gap-2 text-sm font-semibold ${feedback.correct ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
               {feedback.correct ? <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden /> : <XCircle className="w-5 h-5 shrink-0" aria-hidden />}
-              <span>{feedback.correct ? 'Correct!' : `${feedback.item.isTrue ? 'True' : 'False'}: ${feedback.item.correction}`}</span>
+              <span className={feedback.item.math ? 'min-w-0' : undefined}>{feedback.correct ? 'Correct!' : <>{feedback.item.isTrue ? 'True' : 'False'}: <RichText text={feedback.item.correction} math={feedback.item.math} /></>}</span>
             </p>
           )}
         </div>

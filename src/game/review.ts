@@ -1,3 +1,5 @@
+import type { Figure } from '../types/figure';
+
 /** One line in the optional post-game review. */
 export interface ReviewItem {
   id: string;
@@ -8,6 +10,9 @@ export interface ReviewItem {
   explanation?: string;
   /** Short label such as the subject or "Hint used". */
   tag?: string;
+  /** Text fields contain $...$ formulas (see Question.math). */
+  math?: boolean;
+  figure?: Figure;
 }
 
 export type ReviewFilter = 'all' | 'wrong' | 'right';

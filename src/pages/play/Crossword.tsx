@@ -9,6 +9,7 @@ import { CoinBalance } from '../../components/play/HintBar';
 import { NotEnoughItems } from '../../components/play/NotEnoughItems';
 import { byTopic } from '../../lib/topics';
 import { GameReview } from '../../components/play/GameReview';
+import { RichText } from '../../components/common/RichText';
 import { UpgradePrompt } from '../../components/plan/UpgradePrompt';
 import { useCoins } from '../../hooks/useCoins';
 import { CoinIcon } from '../../components/play/CoinIcon';
@@ -56,6 +57,9 @@ export const Crossword: React.FC = () => {
     const entries = byTopic(glossaryOf(subject === 'ALL' ? scope : [subject]), topic).map((g) => ({ id: g.id, answer: g.answer, clue: g.clue }));
     return generateCrossword(entries, seed);
   }, [subject, topic, seed, scope, contentVersion]);
+
+  /** Glossary ids whose clue and meaning hold formulas (the grid keeps only id, answer and clue). */
+  const mathIds = useMemo(() => new Set(glossaryOf(scope).filter((g) => g.math).map((g) => g.id)), [scope, contentVersion]);
 
   const cellWords = useMemo(() => {
     const m = new Map<string, number[]>();
@@ -262,7 +266,7 @@ export const Crossword: React.FC = () => {
               className={`w-full text-left text-sm rounded-lg px-2 py-1.5 flex gap-2 ${i === selected ? 'bg-blue-50 dark:bg-slate-800 text-slate-900 dark:text-slate-50' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'}`}
             >
               <span className="font-semibold tabular-nums w-5 shrink-0">{w.number}.</span>
-              <span className={wordSolved(w) ? 'line-through text-slate-500' : ''}>{w.clue} ({w.answer.length})</span>
+              <span className={wordSolved(w) ? 'line-through text-slate-500' : ''}><RichText text={w.clue} math={mathIds.has(w.id)} /> ({w.answer.length})</span>
               {wordSolved(w) && <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 ml-auto" aria-label="Solved" />}
             </button>
           </li>
@@ -314,6 +318,7 @@ export const Crossword: React.FC = () => {
                 items={puzzle.words.map((w) => ({
                   id: `${w.id}-${w.dir}`,
                   prompt: `${w.number} ${w.dir}: ${w.clue}`,
+                  math: mathIds.has(w.id),
                   correct: !hintedWords.has(w.id),
                   yourAnswer: hintedWords.has(w.id) ? `${w.answer} (solved with a hint)` : `${w.answer} (solved on your own)`,
                   correctAnswer: w.answer,
@@ -327,7 +332,7 @@ export const Crossword: React.FC = () => {
 
         {word && !done && (
           <p className="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-100" aria-live="polite">
-            {word.number} {word.dir}: {word.clue} <span className="text-slate-500 dark:text-slate-400 font-normal">({word.answer.length}) · hint reveals 1 letter ({hintPrice} coins)</span>
+            {word.number} {word.dir}: <RichText text={word.clue} math={mathIds.has(word.id)} /> <span className="text-slate-500 dark:text-slate-400 font-normal">({word.answer.length}) · hint reveals 1 letter ({hintPrice} coins)</span>
           </p>
         )}
 

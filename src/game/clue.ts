@@ -1,4 +1,5 @@
 import type { Question } from '../types';
+import { plainMath } from '../lib/plainMath';
 
 const MAX_CLUE_CHARS = 190;
 
@@ -76,11 +77,12 @@ function splitCandidates(explanation: string): string[] {
  * Builds a concise, non-spoiler reasoning clue for a multiple-choice question
  * from its explanation, topic, and reference.
  */
-export function buildQuestionClue(q: Pick<Question, 'options' | 'answer' | 'explanation' | 'topic' | 'reference'>): string | undefined {
-  const answerText = q.options[q.answer] ?? '';
+export function buildQuestionClue(q: Pick<Question, 'options' | 'answer' | 'explanation' | 'topic' | 'reference' | 'math'>): string | undefined {
+  const read = (s: string) => (q.math ? plainMath(s) : s);
+  const answerText = read(q.options[q.answer] ?? '');
   const ref = q.reference?.trim();
   const topic = q.topic?.trim();
-  const exp = q.explanation?.trim() ?? '';
+  const exp = read(q.explanation?.trim() ?? '');
 
   if (!exp && !ref && !topic) return undefined;
 

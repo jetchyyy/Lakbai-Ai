@@ -8,6 +8,7 @@ import { Card } from '../common/Card';
 import { CATEGORY_LABELS } from '../../lib/questionCategory';
 import { shuffleArray } from '../../lib/utils';
 import { QuestionStem } from '../quiz/QuestionStem';
+import { RichText } from '../common/RichText';
 
 interface GameQuestionProps {
   question: Question;
@@ -81,6 +82,8 @@ export const GameQuestion: React.FC<GameQuestionProps> = ({
         </div>
         <QuestionStem
           text={question.question}
+          math={question.math}
+          figure={question.figure}
           className="font-semibold text-base md:text-lg leading-relaxed text-slate-900 dark:text-slate-50 mb-5"
         />
         {hintSlot && <div className="-mt-1 mb-4">{hintSlot}</div>}
@@ -90,6 +93,7 @@ export const GameQuestion: React.FC<GameQuestionProps> = ({
               key={idx}
               letter={LETTERS[idx]}
               text={opt}
+              math={question.math}
               isSelected={chosen === idx}
               isCorrect={answered && idx === shuffled.answer}
               isIncorrect={answered && chosen === idx && !correct}
@@ -106,7 +110,9 @@ export const GameQuestion: React.FC<GameQuestionProps> = ({
         <Card className="p-5" borderType={correct ? 'success' : 'danger'}>
           <p role="status" className={`flex items-center gap-2 font-semibold ${correct ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
             {correct ? <CheckCircle2 className="w-5 h-5" aria-hidden /> : <XCircle className="w-5 h-5" aria-hidden />}
-            {correct ? 'Correct!' : `Not quite. The answer is ${LETTERS[shuffled.answer]}: ${shuffled.options[shuffled.answer]}`}
+            <span className={question.math ? 'min-w-0' : undefined}>
+              {correct ? 'Correct!' : <>Not quite. The answer is {LETTERS[shuffled.answer]}: <RichText text={shuffled.options[shuffled.answer]} math={question.math} /></>}
+            </span>
           </p>
           {compact && (
             <button
@@ -119,7 +125,7 @@ export const GameQuestion: React.FC<GameQuestionProps> = ({
             </button>
           )}
           {showWhy && (
-            <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-slate-700 dark:text-slate-300">{question.explanation}</p>
+            <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-slate-700 dark:text-slate-300"><RichText text={question.explanation} math={question.math} /></p>
           )}
           <ReportQuestion questionId={question.id} className="mt-4" />
         </Card>

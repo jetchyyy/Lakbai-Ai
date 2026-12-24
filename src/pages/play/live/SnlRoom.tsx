@@ -9,6 +9,8 @@ import { Card } from '../../../components/common/Card';
 import { GameHeader } from '../../../components/play/GameHeader';
 import { GameQuestion } from '../../../components/play/GameQuestion';
 import { GameReview } from '../../../components/play/GameReview';
+import { RichText } from '../../../components/common/RichText';
+import { FigureView } from '../../../components/figures/FigureView';
 import { SnlBoard } from '../../../components/play/SnlBoard';
 import { RoomLobby } from '../../../components/play/live/RoomLobby';
 import { useSubjectsLoaded } from '../../../data/content';
@@ -91,22 +93,23 @@ const AnswerResultCard: React.FC<{
           </button>
         )}
       </div>
-      <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">{question.question}</p>
+      <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2"><RichText text={question.question} math={question.math} /></p>
+      {question.figure && <FigureView figure={question.figure} />}
       <dl className="grid gap-1 text-xs">
         {!right && picked && (
           <div className="flex gap-1.5">
             <dt className="text-slate-500 dark:text-slate-400 shrink-0">Answered:</dt>
-            <dd className="min-w-0 break-words text-red-700 dark:text-red-300">{picked}</dd>
+            <dd className="min-w-0 break-words text-red-700 dark:text-red-300"><RichText text={picked} math={question.math} /></dd>
           </div>
         )}
         <div className="flex gap-1.5">
           <dt className="text-slate-500 dark:text-slate-400 shrink-0">Correct:</dt>
-          <dd className="min-w-0 break-words font-medium text-green-800 dark:text-green-300">{question.options[question.answer]}</dd>
+          <dd className="min-w-0 break-words font-medium text-green-800 dark:text-green-300"><RichText text={question.options[question.answer]} math={question.math} /></dd>
         </div>
       </dl>
       {question.explanation && (
         <p className="text-xs leading-relaxed whitespace-pre-line text-slate-700 dark:text-slate-300 pt-1 border-t border-slate-100 dark:border-slate-800">
-          {question.explanation}
+          <RichText text={question.explanation} math={question.math} />
         </p>
       )}
     </Card>
@@ -266,6 +269,8 @@ export const SnlRoom: React.FC<SnlRoomProps> = ({ conn, view, you, onExit }) => 
         yourAnswer: e.choice !== null && e.choice !== undefined ? q.options[e.choice] : 'No answer (timed out)',
         correctAnswer: q.options[q.answer],
         explanation: q.explanation,
+        math: q.math,
+        figure: q.figure,
         tag: e.kind ? `${who} · ${e.kind}` : who,
       }];
     });

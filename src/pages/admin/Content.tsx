@@ -6,6 +6,9 @@ import { findQuestion } from '../../data/questionBank';
 import { SUBJECT_CODES } from '../../types';
 import { useAdminAction, useAdminData } from './useAdmin';
 import { correctIndexes } from '../../lib/sata';
+import { RichText } from '../../components/common/RichText';
+import { FigureView } from '../../components/figures/FigureView';
+import { plainMath } from '../../lib/plainMath';
 import { Badge, Bars, Btn, ErrorNote, Loading, PageTitle, Panel, Tabs, dateTime, fmt, pct, useCanEdit } from './ui';
 
 const REASON: Record<string, string> = {
@@ -30,17 +33,25 @@ interface QuestionStats {
   subjects: Record<string, { answered: number; correct: number }>;
 }
 
+/** One-line summary of a question, formulas written out. */
+const previewText = (id: string) => {
+  const q = findQuestion(id);
+  if (!q) return '';
+  return q.math ? plainMath(q.question) : q.question;
+};
+
 /** The question as stored in the bank, so admins can check the report against it. */
 const QuestionPreview: React.FC<{ id: string }> = ({ id }) => {
   const q = findQuestion(id);
   if (!q) return <p className="text-sm text-slate-400">Question {id} is no longer in the bank.</p>;
   return (
     <div className="text-sm">
-      <p className="font-medium text-slate-900 dark:text-slate-50">{q.question}</p>
+      <p className="font-medium text-slate-900 dark:text-slate-50"><RichText text={q.question} math={q.math} /></p>
+      {q.figure && <FigureView figure={q.figure} className="mt-2" />}
       <ol className="mt-2 space-y-1">
         {q.options.map((o, i) => (
           <li key={i} className={correctIndexes(q).includes(i) ? 'font-semibold text-green-700 dark:text-green-400' : 'text-slate-600 dark:text-slate-300'}>
-            {LETTERS[i]}. {o} {correctIndexes(q).includes(i) && '✓'}
+            {LETTERS[i]}. <RichText text={o} math={q.math} /> {correctIndexes(q).includes(i) && '✓'}
           </li>
         ))}
       </ol>
@@ -148,7 +159,7 @@ const Content: React.FC = () => {
                       <button type="button" onClick={() => setOpen(open === m.questionId ? null : m.questionId)} className="w-full flex items-start justify-between gap-3 text-left">
                         <span className="text-sm text-slate-700 dark:text-slate-200 line-clamp-2">
                           <span className="font-semibold text-slate-900 dark:text-slate-50">{m.questionId.toUpperCase()}</span>{' '}
-                          {findQuestion(m.questionId)?.question ?? ''}
+                          {previewText(m.questionId)}
                         </span>
                         <span className="shrink-0 text-sm font-semibold tabular-nums">{fmt(m.users)}</span>
                       </button>

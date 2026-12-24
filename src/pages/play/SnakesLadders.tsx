@@ -215,6 +215,8 @@ export const SnakesLadders: React.FC = () => {
         yourAnswer: asked.options[chosenIdx],
         correctAnswer: asked.options[asked.answer],
         explanation: asked.explanation,
+        math: asked.math,
+        figure: asked.figure,
         tag: state.mode === 'room' ? `${who} · ${where}` : where,
       }]);
     }

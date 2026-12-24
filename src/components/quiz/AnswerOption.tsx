@@ -2,10 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
 import { celebrate, originOf } from '../../lib/celebrate';
 import { cn } from '../../lib/utils';
+import { RichText } from '../common/RichText';
 
 interface AnswerOptionProps {
   letter: string;
   text: string;
+  math?: boolean;
   isSelected: boolean;
   isCorrect?: boolean; // defined after answer verification
   isIncorrect?: boolean; // defined after answer verification
@@ -23,6 +25,7 @@ interface AnswerOptionProps {
 export const AnswerOption: React.FC<AnswerOptionProps> = ({
   letter,
   text,
+  math,
   isSelected,
   isCorrect,
   isIncorrect,
@@ -132,7 +135,7 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
       </span>
 
       {/* Option Text */}
-      <span className="pt-0.5 leading-relaxed">{text}</span>
+      <span className={cn("pt-0.5 leading-relaxed", math && "min-w-0")}><RichText text={text} math={math} /></span>
       {showFeedback && multi && (
         <span className="ml-auto shrink-0 pt-0.5 text-[10px] font-bold uppercase tracking-wider">
           {isCorrect && isSelected ? 'Correct pick' : isCorrect ? 'Missed' : isIncorrect ? 'Not correct' : ''}

@@ -8,6 +8,7 @@ import { GameHeader } from '../../components/play/GameHeader';
 import { CoinBalance } from '../../components/play/HintBar';
 import { NotEnoughItems } from '../../components/play/NotEnoughItems';
 import { GameReview } from '../../components/play/GameReview';
+import { RichText } from '../../components/common/RichText';
 import { UpgradePrompt } from '../../components/plan/UpgradePrompt';
 import { useCoins } from '../../hooks/useCoins';
 import { CoinIcon } from '../../components/play/CoinIcon';
@@ -284,6 +285,7 @@ export const TermGuess: React.FC = () => {
       return {
         id: state.entry.id,
         prompt: maskDefinition(fullDef, state.entry.answer),
+        math: state.entry.math,
         correct: won,
         yourAnswer: won
           ? `${state.normalized} (${missText}${hintText})`
@@ -419,7 +421,7 @@ export const TermGuess: React.FC = () => {
                 Definition clue
               </p>
               <p className="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-100">
-                {clueText}
+                <RichText text={clueText} math={termState.entry.math} />
               </p>
             </div>
 
@@ -491,7 +493,7 @@ export const TermGuess: React.FC = () => {
                     {termState.normalized}
                   </p>
                   <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {fullDefinition}
+                    <RichText text={fullDefinition} math={termState.entry.math} />
                   </p>
                   {termState.entry.reference && (
                     <p className="text-xs text-slate-500 dark:text-slate-400">

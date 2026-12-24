@@ -15,6 +15,7 @@ import { findQuestion, subjectOf } from '../data/questionBank';
 import { OPTION_LETTERS, correctIndexes, isCorrectAnswer, isPicked, isSata, toggleOption } from '../lib/sata';
 import { useTrack } from '../lib/tracks';
 import { QuestionStem } from '../components/quiz/QuestionStem';
+import { RichText } from '../components/common/RichText';
 
 
 export const Mistakes: React.FC = () => {
@@ -167,6 +168,8 @@ export const Mistakes: React.FC = () => {
                 {/* Question */}
                 <QuestionStem
                   text={q.question}
+                  math={q.math}
+                  figure={q.figure}
                   className="font-sans font-bold text-sm text-slate-800 dark:text-slate-100 leading-relaxed mb-4"
                 />
 
@@ -181,6 +184,7 @@ export const Mistakes: React.FC = () => {
                       key={idx}
                       letter={OPTION_LETTERS[idx]}
                       text={option}
+                      math={q.math}
                       isSelected={isPicked(q, chosen, idx)}
                       isCorrect={correct.includes(idx)}
                       isIncorrect={isPicked(q, chosen, idx) && !correct.includes(idx)}
@@ -241,7 +245,7 @@ export const Mistakes: React.FC = () => {
                       </h4>
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-                      {q.explanation}
+                      <RichText text={q.explanation} math={q.math} />
                     </p>
                   </Card>
                 )}

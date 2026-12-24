@@ -8,6 +8,7 @@ import { Card } from '../../components/common/Card';
 import { GameHeader } from '../../components/play/GameHeader';
 import { byTopic } from '../../lib/topics';
 import { GameReview } from '../../components/play/GameReview';
+import { RichText } from '../../components/common/RichText';
 import { UpgradePrompt } from '../../components/plan/UpgradePrompt';
 import type { ReviewItem } from '../../game/review';
 import { useGameProgress } from '../../hooks/useGameProgress';
@@ -26,6 +27,7 @@ interface SwipeCard {
   answer: string;
   detail?: string;
   topic?: string;
+  math?: boolean;
 }
 
 const SESSION_SIZE = 20;
@@ -47,8 +49,8 @@ export const SwipeCards: React.FC = () => {
   const cards = useMemo(() => {
     const subjects = subject === 'ALL' ? scope : [subject];
     const all: SwipeCard[] = [
-      ...glossaryOf(subjects).map((g) => ({ id: g.id, subject: g.subjectCode, prompt: g.clue, answer: g.answer, detail: g.meaning, topic: g.topic })),
-      ...flashcardsOf(subjects).map((f) => ({ id: f.id, subject: f.subjectCode, prompt: f.question, answer: f.answer, topic: f.topic })),
+      ...glossaryOf(subjects).map((g) => ({ id: g.id, subject: g.subjectCode, prompt: g.clue, answer: g.answer, detail: g.meaning, topic: g.topic, math: g.math })),
+      ...flashcardsOf(subjects).map((f) => ({ id: f.id, subject: f.subjectCode, prompt: f.question, answer: f.answer, topic: f.topic, math: f.math })),
     ];
     return byTopic(all, topic);
   }, [subject, topic, scope, contentVersion]);
@@ -89,7 +91,7 @@ export const SwipeCards: React.FC = () => {
     const nextPos = pos + 1;
     const nextGot = gotCount + (gotIt ? 1 : 0);
     if (gotIt) setGotCount(nextGot);
-    setSessionLog((l) => [...l, { id: card.id, prompt: card.prompt, correct: gotIt, yourAnswer: gotIt ? 'Got it' : 'Not yet', correctAnswer: card.answer, explanation: card.detail, tag: card.subject }]);
+    setSessionLog((l) => [...l, { id: card.id, prompt: card.prompt, correct: gotIt, yourAnswer: gotIt ? 'Got it' : 'Not yet', correctAnswer: card.answer, explanation: card.detail, tag: card.subject, math: card.math }]);
     setRevealed(false);
     setPos(nextPos);
     if (nextPos < deck.length && !isPro && nextPos >= initialRemainingRef.current) {
@@ -174,12 +176,12 @@ export const SwipeCards: React.FC = () => {
             aria-label={revealed ? 'Answer shown' : 'Show answer'}
           >
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{card!.subject}</span>
-            <p className="mt-3 text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-50">{card!.prompt}</p>
+            <p className="mt-3 text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-50"><RichText text={card!.prompt} math={card!.math} /></p>
             <div className="mt-auto pt-6">
               {revealed ? (
                 <div>
-                  <p className="font-display font-bold text-2xl text-blue-600 dark:text-blue-400 break-words">{card!.answer}</p>
-                  {card!.detail && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{card!.detail}</p>}
+                  <p className="font-display font-bold text-2xl text-blue-600 dark:text-blue-400 break-words"><RichText text={card!.answer} math={card!.math} /></p>
+                  {card!.detail && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300"><RichText text={card!.detail} math={card!.math} /></p>}
                 </div>
               ) : (
                 <p className="text-sm text-slate-500 dark:text-slate-400">Tap or press Space to reveal the answer</p>

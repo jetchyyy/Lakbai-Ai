@@ -90,7 +90,7 @@ export const QuickRun: React.FC = () => {
 
   const onAnswered = (correct: boolean, chosenIdx: number) => {
     const q = questions[idx];
-    setReview((r) => [...r, { id: q.id, prompt: q.question, correct, yourAnswer: q.options[chosenIdx], correctAnswer: q.options[q.answer], explanation: q.explanation, tag: q.topic }]);
+    setReview((r) => [...r, { id: q.id, prompt: q.question, correct, yourAnswer: q.options[chosenIdx], correctAnswer: q.options[q.answer], explanation: q.explanation, tag: q.topic, math: q.math, figure: q.figure }]);
     const nextCombo = correct ? combo + 1 : 0;
     setCombo(nextCombo);
     setBestCombo((b) => Math.max(b, nextCombo));

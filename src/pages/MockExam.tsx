@@ -21,6 +21,7 @@ import { getPool } from '../data/questionBank';
 import { situationsOf } from '../data/content';
 import { useTrack } from '../lib/tracks';
 import { QuestionStem } from '../components/quiz/QuestionStem';
+import { RichText } from '../components/common/RichText';
 
 export const MockExam: React.FC = () => {
   const { isPro, canTakeMock, mockLimit } = useFreeLimits();
@@ -306,6 +307,8 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
               {/* Question stem */}
               <QuestionStem
                 text={currentQuestion.question}
+                math={currentQuestion.math}
+                figure={currentQuestion.figure}
                 className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed mb-6"
               />
 
@@ -337,7 +340,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
                     }`}>
                       {multi && picked ? <Check className="w-4 h-4" /> : OPTION_LETTERS[idx]}
                     </span>
-                    <span className="pt-0.5 leading-relaxed">{option}</span>
+                    <span className="pt-0.5 leading-relaxed min-w-0"><RichText text={option} math={currentQuestion.math} /></span>
                   </button>
                   );
                 })}

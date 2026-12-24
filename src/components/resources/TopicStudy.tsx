@@ -8,6 +8,8 @@ import type { SubjectCode } from '../../types';
 import { parseTopic, topicsFor } from '../../lib/topics';
 import { useTrack } from '../../lib/tracks';
 import { correctIndexes } from '../../lib/sata';
+import { RichText } from '../common/RichText';
+import { FigureView } from '../figures/FigureView';
 
 /** A subject of the user's track from the URL, else the track's first subject. */
 function parseSubject(raw: string | null, scope: SubjectCode[]): SubjectCode {
@@ -58,7 +60,7 @@ export const TopicStudy: React.FC = () => {
     const inTopic = <T extends { topic?: string }>(items: T[]) => items.filter((i) => i.topic === topic);
     return {
       // a false statement is studied through its correction, so every fact reads as true
-      facts: inTopic(lightningOf([subject])).map((l) => ({ id: l.id, text: l.isTrue ? l.statement : l.correction, note: l.isTrue ? l.correction : '' })),
+      facts: inTopic(lightningOf([subject])).map((l) => ({ id: l.id, text: l.isTrue ? l.statement : l.correction, note: l.isTrue ? l.correction : '', math: l.math })),
       terms: inTopic(glossaryOf([subject])).sort((a, b) => a.answer.localeCompare(b.answer)),
       cards: inTopic(flashcardsOf([subject])),
       // theory first, then problems, so reading builds from concepts to computations
@@ -155,8 +157,8 @@ export const TopicStudy: React.FC = () => {
             <div key={f.id} className="flex gap-3 p-4">
               <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400" aria-hidden />
               <div>
-                <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-100">{f.text}</p>
-                {f.note && f.note !== f.text && <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{f.note}</p>}
+                <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-100"><RichText text={f.text} math={f.math} /></p>
+                {f.note && f.note !== f.text && <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400"><RichText text={f.note} math={f.math} /></p>}
               </div>
             </div>
           ))}
@@ -172,8 +174,8 @@ export const TopicStudy: React.FC = () => {
             <dl key={t.id} className="p-4 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-4">
               <dt className="text-sm font-bold tracking-wide text-slate-900 dark:text-slate-50">{t.answer}</dt>
               <dd className="mt-0.5 sm:mt-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {t.meaning}
-                <span className="block text-xs text-slate-400 dark:text-slate-500 mt-0.5">{t.clue}</span>
+                <RichText text={t.meaning} math={t.math} />
+                <span className="block text-xs text-slate-400 dark:text-slate-500 mt-0.5"><RichText text={t.clue} math={t.math} /></span>
               </dd>
             </dl>
           ))}
@@ -197,10 +199,10 @@ export const TopicStudy: React.FC = () => {
           {data.cards.map((c) => (
             <details key={`${c.id}-${showAll}`} open={showAll} className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-3 p-4 text-sm font-medium text-slate-900 dark:text-slate-50 [&::-webkit-details-marker]:hidden">
-                {c.question}
+                <span className="min-w-0"><RichText text={c.question} math={c.math} /></span>
                 <ChevronDown className="w-4 h-4 mt-0.5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden />
               </summary>
-              <p className="px-4 pb-4 -mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-line">{c.answer}</p>
+              <p className="px-4 pb-4 -mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-line"><RichText text={c.answer} math={c.math} /></p>
             </details>
           ))}
         </div>
@@ -220,7 +222,8 @@ export const TopicStudy: React.FC = () => {
                   <span className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                     {q.category === 'problem' ? 'Problem' : 'Theory'}
                   </span>
-                  <span className="block text-sm font-medium leading-relaxed text-slate-900 dark:text-slate-50 whitespace-pre-line">{q.question}</span>
+                  <span className="block text-sm font-medium leading-relaxed text-slate-900 dark:text-slate-50 whitespace-pre-line"><RichText text={q.question} math={q.math} /></span>
+                  {q.figure && <FigureView figure={q.figure} className="mt-2" />}
                 </span>
                 <ChevronDown className="w-4 h-4 mt-0.5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden />
               </summary>
@@ -231,11 +234,11 @@ export const TopicStudy: React.FC = () => {
                       key={j}
                       className={`rounded-lg px-3 py-2 ${correctIndexes(q).includes(j) ? 'bg-green-50 dark:bg-green-950/30 text-green-800 dark:text-green-300 font-semibold' : 'text-slate-600 dark:text-slate-300'}`}
                     >
-                      {String.fromCharCode(65 + j)}. {o}
+                      {String.fromCharCode(65 + j)}. <RichText text={o} math={q.math} />
                     </li>
                   ))}
                 </ol>
-                <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">{q.explanation}</p>
+                <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line"><RichText text={q.explanation} math={q.math} /></p>
                 {q.reference && <p className="text-xs text-slate-400 dark:text-slate-500">Reference: {q.reference}</p>}
               </div>
             </details>

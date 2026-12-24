@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, ChevronDown, ListChecks, XCircle } from 'lucide-react';
 import { filterReview, reviewCounts, type ReviewFilter, type ReviewItem } from '../../game/review';
 import { QuestionStem } from '../quiz/QuestionStem';
+import { RichText } from '../common/RichText';
 
 interface GameReviewProps {
   items: ReviewItem[];
@@ -89,19 +90,19 @@ export const GameReview: React.FC<GameReviewProps> = ({ items, title = 'Review y
                     {item.correct ? 'Right' : 'Wrong'}
                     {item.tag && <span className="font-medium normal-case tracking-normal text-slate-500 dark:text-slate-400">· {item.tag}</span>}
                   </p>
-                  <QuestionStem text={item.prompt} className="mt-1.5 text-sm font-medium text-slate-900 dark:text-slate-50" />
+                  <QuestionStem text={item.prompt} math={item.math} figure={item.figure} className="mt-1.5 text-sm font-medium text-slate-900 dark:text-slate-50" />
                   {(item.yourAnswer || item.correctAnswer) && (
                     <dl className="mt-2 grid gap-1 text-sm">
                       {item.yourAnswer && (
                         <div className="flex gap-2">
                           <dt className="text-slate-500 dark:text-slate-400 shrink-0">Your answer:</dt>
-                          <dd className={item.correct ? 'text-slate-800 dark:text-slate-100' : 'text-red-700 dark:text-red-300'}>{item.yourAnswer}</dd>
+                          <dd className={`min-w-0 ${item.correct ? 'text-slate-800 dark:text-slate-100' : 'text-red-700 dark:text-red-300'}`}><RichText text={item.yourAnswer} math={item.math} /></dd>
                         </div>
                       )}
                       {!item.correct && item.correctAnswer && (
                         <div className="flex gap-2">
                           <dt className="text-slate-500 dark:text-slate-400 shrink-0">Correct:</dt>
-                          <dd className="text-green-800 dark:text-green-300 font-medium">{item.correctAnswer}</dd>
+                          <dd className="min-w-0 text-green-800 dark:text-green-300 font-medium"><RichText text={item.correctAnswer} math={item.math} /></dd>
                         </div>
                       )}
                     </dl>
@@ -109,7 +110,7 @@ export const GameReview: React.FC<GameReviewProps> = ({ items, title = 'Review y
                   {item.explanation && (
                     <details className="mt-2 group">
                       <summary className="cursor-pointer text-xs font-semibold text-blue-600 dark:text-blue-400">Why?</summary>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">{item.explanation}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line"><RichText text={item.explanation} math={item.math} /></p>
                     </details>
                   )}
                 </li>

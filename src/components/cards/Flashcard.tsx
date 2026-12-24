@@ -3,6 +3,7 @@ import { Bookmark, RotateCw, Check, X } from 'lucide-react';
 import { Flashcard as FlashcardType } from '../../types';
 import { Card } from '../common/Card';
 import { QuestionStem } from '../quiz/QuestionStem';
+import { RichText } from '../common/RichText';
 
 interface FlashcardProps {
   card: FlashcardType;
@@ -64,7 +65,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
           {/* Question Text */}
           <div className="flex-1 flex flex-col justify-center items-center text-center px-2">
-            <QuestionStem text={card.question} className="text-base md:text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug" />
+            <QuestionStem text={card.question} math={card.math} className="max-w-full text-base md:text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug" />
           </div>
 
           {/* Footer Instruction */}
@@ -98,8 +99,8 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
           {/* Answer Text */}
           <div className="flex-1 flex flex-col justify-center items-center text-center overflow-y-auto px-2">
-            <p className="text-sm md:text-base font-semibold text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
-              {card.answer}
+            <p className="max-w-full text-sm md:text-base font-semibold text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
+              <RichText text={card.answer} math={card.math} />
             </p>
           </div>
 

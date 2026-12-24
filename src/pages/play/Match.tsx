@@ -10,6 +10,7 @@ import { CoinBalance } from '../../components/play/HintBar';
 import { NotEnoughItems } from '../../components/play/NotEnoughItems';
 import { byTopic } from '../../lib/topics';
 import { GameReview } from '../../components/play/GameReview';
+import { RichText } from '../../components/common/RichText';
 import { UpgradePrompt } from '../../components/plan/UpgradePrompt';
 import { HINTS } from '../../game/coins';
 import type { ReviewItem } from '../../game/review';
@@ -242,6 +243,7 @@ export const Match: React.FC = () => {
                 return {
                   id: e.id,
                   prompt: `${e.answer}: ${e.clue}`,
+                  math: e.math,
                   correct: !hadMiss && !usedHint,
                   yourAnswer: usedHint
                     ? 'Revealed with a hint'
@@ -309,7 +311,7 @@ export const Match: React.FC = () => {
                     >
                       {matched.has(e.id) && <Check className="inline w-4 h-4 mr-1 -mt-0.5" aria-label="Matched" />}
                       {wrong && meaning === e.id && <X className="inline w-4 h-4 mr-1 -mt-0.5" aria-label="Not a match" />}
-                      {e.meaning}
+                      <RichText text={e.meaning} math={e.math} />
                     </motion.button>
                   </li>
                 ))}

@@ -212,6 +212,8 @@ export const BossBattle: React.FC = () => {
         yourAnswer: q.options[chosenIdx],
         correctAnswer: q.options[q.answer],
         explanation: q.explanation,
+        math: q.math,
+        figure: q.figure,
         tag: q.topic,
       },
     ]);

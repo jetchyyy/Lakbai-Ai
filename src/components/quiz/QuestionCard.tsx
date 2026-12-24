@@ -9,6 +9,7 @@ import { CATEGORY_LABELS } from '../../lib/questionCategory';
 import { AskOdy } from './AskOdy';
 import { OPTION_LETTERS, isPicked, isSata, correctIndexes } from '../../lib/sata';
 import { QuestionStem } from './QuestionStem';
+import { RichText } from '../common/RichText';
 
 interface QuestionCardProps {
   question: Question;
@@ -76,6 +77,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         {/* Question Text */}
         <QuestionStem
           text={question.question}
+          math={question.math}
+          figure={question.figure}
           className="font-sans font-bold text-base md:text-lg text-slate-800 dark:text-slate-100 leading-relaxed mb-6"
         />
 
@@ -99,6 +102,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 key={idx}
                 letter={OPTION_LETTERS[idx]}
                 text={option}
+                math={question.math}
                 isSelected={isSelected}
                 isCorrect={isCorrect}
                 isIncorrect={isIncorrect}
@@ -124,7 +128,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </h4>
           </div>
           <div className="font-sans text-xs md:text-sm leading-relaxed text-slate-600 dark:text-slate-300 space-y-2 whitespace-pre-line">
-            {question.explanation}
+            <RichText text={question.explanation} math={question.math} />
           </div>
           <ReportQuestion questionId={question.id} className="mt-4" />
         </Card>
