@@ -155,3 +155,95 @@ def emat_b01_075():
         return (cos(a) * cos(b), cos(a) * sin(b), sin(a))
     u, v = p(60, 20), p(60, 140)
     return 6371 * 2 * asin(math.dist(u, v) / 2)
+
+
+def emat_b01_076():
+    return _quad(lambda x: x / sqrt(2 * x + 1), 0, 4)
+
+
+def emat_b01_077():
+    return (-3)**2 * (40 - 6**2)
+
+
+def emat_b01_078():
+    return (412 - 396) / hypot(12 / sqrt(36), 9 / sqrt(27))
+
+
+def emat_b01_079():
+    return _quad(lambda x: x * (3 + 0.5 * x), 0, 4) / _quad(lambda x: 3 + 0.5 * x, 0, 4)
+
+
+def emat_b01_081():
+    return 10 * _quad(lambda t: exp(-t / 2000) / 2000, 1000, 60000, 6000)
+
+
+def emat_b01_082():
+    return _ode(lambda x, y: [y[0] * (1 - y[0] / 10)], [2.0], 0, 3)[0]
+
+
+def emat_b01_083():
+    a = (1, _d(lambda x: x**2, 1)); b = (1, _d(lambda x: x**3, 1))
+    return degrees(acos((a[0] * b[0] + a[1] * b[1]) / (hypot(*a) * hypot(*b))))
+
+
+def emat_b01_084():
+    return sum(abs(p.index(0) - p.index(1)) != 1 for p in itertools.permutations(range(7)))
+
+
+def emat_b01_085():
+    y = [2.0, 3.0, 3.1, 3.4, 2.2]
+    return sum((y[i] + 4 * y[i + 1] + y[i + 2]) * 1.5 / 3 for i in (0, 2))
+
+
+def emat_b01_086():
+    return -sqrt(0.81)
+
+
+def emat_b01_088():
+    return _ode(lambda x, y: [y[1], 2 * exp(-x) - 2 * y[1] - y[0]], [0.0, 0.0], 0, 2)[0]
+
+
+def emat_b01_089():
+    return _root(lambda X: _quad(lambda x: 200 / (1 + x)**2, 0, X) - 150, 0.01, 20)
+
+
+def emat_b01_090():
+    return (lambda f: f(_max(f, 0, pi)))(lambda t: 9 * cos(t) + 40 * sin(t) + 7)
+
+
+def emat_b01_091():
+    return _root(lambda y: 2 * hypot(3, y) - 10, 0, 10)
+
+
+def emat_b01_092():
+    return _root(lambda x: 0.3 * (40 - x) + 0.5 * x - 0.36 * 40, 0, 40)
+
+
+def emat_b01_093():
+    x = y = 0.0
+    for _ in range(3):
+        x, y = (9 - y) / 4, (16 - 2 * x) / 5
+    return x
+
+
+def emat_b01_094():
+    return 2 * pi * _quad(lambda x: (3 - x) * (4 - x * x), 0, 2)
+
+
+def emat_b01_095():
+    return _root(lambda t: _ode(lambda s, v: [(100 - v[0]) / 4], [20.0], 0, t, 500)[0] - 80, 0.1, 30)
+
+
+def emat_b01_096():
+    return _d(lambda t: hypot(3 - 60 * t, 4 + 40 * t), 0, 1e-6)
+
+
+def emat_b01_097():
+    return next(n for n in range(1, 500) if 1 - 0.98**n > 0.5)
+
+
+def emat_b01_099():
+    x = 0.2
+    for _ in range(2):
+        x = 2 * x - 7 * x * x
+    return x

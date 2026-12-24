@@ -9,7 +9,7 @@
       "$6.00$"
     ],
     "answer": 2,
-    "explanation": "Given: bases $2$, $4$, $8$\nFormula: $\\log_4 x = \\tfrac{1}{2}\\log_2 x$, $\\log_8 x = \\tfrac{1}{3}\\log_2 x$\nSubstitution: $\\tfrac{11}{6}\\log_2 x = 11$, so $\\log_2 x = 6$\nAnswer: $64.0$\n$12.7$ replaces every logarithm by $\\log_2 x$ and writes $3\\log_2 x = 11$. $3.56$ stops at the value of $\\log_2 x = 6$ by dividing 11 by $6$ without multiplying by the common denominator. $6.00$ is $\\log_2 x$, not $x$.",
+    "explanation": "Given: bases $2$, $4$, $8$\nFormula: $\\log_4 x = \\tfrac{1}{2}\\log_2 x$, $\\log_8 x = \\tfrac{1}{3}\\log_2 x$\nSubstitution: $\\tfrac{11}{6}\\log_2 x = 11$, so $\\log_2 x = 6$\nAnswer: $64.0$\n$12.7$ replaces every logarithm by $\\log_2 x$ and writes $3\\log_2 x = 11$. $3.56$ takes the sum of the coefficients, $11/6$, as $\\log_2 x$. $6.00$ is $\\log_2 x$, not $x$.",
     "difficulty": "medium",
     "topic": "Algebra and complex numbers",
     "reference": "Algebra and complex numbers",
@@ -213,7 +213,7 @@
       "$1.58$"
     ],
     "answer": 0,
-    "explanation": "Given: iron loss $0.6$, copper loss $1.5x^2$\nFormula: maximize $\\eta$; equivalent to minimizing $0.6/x + 1.5x$\nSubstitution: $-0.6/x^2 + 1.5 = 0$, so $x = \\sqrt{0.4}$\nAnswer: $0.632$\n$0.400$ sets $x$ equal to the loss ratio $0.6/1.5$ without the square root. $1.58$ inverts the ratio of the two losses. $0.447$ uses $3x^2 = 0.6$, the derivative of the copper loss without subtracting the loss term itself.",
+    "explanation": "Given: iron loss $0.6$, copper loss $1.5x^2$\nFormula: maximize $\\eta$; equivalent to minimizing $0.6/x + 1.5x$\nSubstitution: $-0.6/x^2 + 1.5 = 0$, so $x = \\sqrt{0.4}$\nAnswer: $0.632$\n$0.400$ sets $x$ equal to the loss ratio $0.6/1.5$ without the square root. $1.58$ inverts the ratio of the two losses. $0.447$ keeps a factor $2$ from $1.5x^2$ after dividing by $x$, solving $3x^2 = 0.6$.",
     "difficulty": "hard",
     "topic": "Differential calculus",
     "reference": "Differential calculus",
@@ -422,6 +422,430 @@
     "topic": "Trigonometry",
     "reference": "Trigonometry",
     "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-076",
+    "question": "Evaluate $\\displaystyle\\int_0^4 \\dfrac{x}{\\sqrt{2x + 1}}\\,dx$.",
+    "options": [
+      "$6.67$",
+      "$5.33$",
+      "$3.33$",
+      "$4.33$"
+    ],
+    "answer": 2,
+    "explanation": "Given: let $u = \\sqrt{2x+1}$, limits $1$ to $3$\nFormula: $\\int \\tfrac{u^2 - 1}{2}\\,du$\nSubstitution: $\\tfrac{1}{2}\\left[\\tfrac{26}{3} - 2\\right]$\nAnswer: $3.33$\n$6.67$ omits the factor $1/2$ from $dx = u\\,du$ and $x = (u^2-1)/2$. $5.33$ adds the constant term instead of subtracting it. $4.33$ keeps only the $u^2$ term and drops the $-1$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-077",
+    "question": "A discrete variable $X$ has $E[X] = 6$ and $E[X^2] = 40$. What is the variance of $Y = 5 - 3X$?",
+    "options": [
+      "$12.0$",
+      "$41.0$",
+      "$36.0$",
+      "$-12.0$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\text{Var}(X) = 40 - 36 = 4$\nFormula: $\\text{Var}(a + bX) = b^2\\text{Var}(X)$\nSubstitution: $9(4)$\nAnswer: $36.0$\n$-12.0$ multiplies the variance by $-3$ without squaring. $12.0$ multiplies the variance by $3$, the rule for the standard deviation of a variance. $41.0$ adds the constant $5$ to the variance.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-078",
+    "question": "Two brands of crimp lugs give pull strengths with sample means of $412$ and $396\\text{ N}$, standard deviations of $12$ and $9\\text{ N}$, and sizes of $36$ and $27$. What is the two-sample $z$ statistic for the difference?",
+    "options": [
+      "$1.07$",
+      "$4.29$",
+      "$2.29$",
+      "$6.05$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\bar{x}_1 - \\bar{x}_2 = 16$\nFormula: $z = \\Delta\\bar{x}\\big/\\sqrt{s_1^2/n_1 + s_2^2/n_2}$\nSubstitution: $16/\\sqrt{4 + 3}$\nAnswer: $6.05$\n$1.07$ does not divide the variances by the sample sizes. $4.29$ adds the two standard errors instead of their squares. $2.29$ does not take the square root of the variance of the difference.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-079",
+    "question": "The line density of a $4.0\\text{ m}$ tapered bar is $\\lambda(x) = 3 + 0.5x\\text{ kg/m}$ from the left end. How far from the left end is its centre of mass?",
+    "options": [
+      "$2.67\\text{ m}$",
+      "$2.00\\text{ m}$",
+      "$2.17\\text{ m}$",
+      "$0.667\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\lambda = 3 + 0.5x$, $L = 4$\nFormula: $\\bar{x} = \\int x\\lambda\\,dx \\big/ \\int\\lambda\\,dx$\nSubstitution: $(24 + 10.667)/(12 + 4)$\nAnswer: $2.17\\text{ m}$\n$2.00\\text{ m}$ takes the midpoint, as if the bar were uniform. $2.67\\text{ m}$ finds the centroid of the added triangle alone without the uniform part. $0.667\\text{ m}$ divides the moment of the added triangle alone by the total mass.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-080",
+    "question": "For $z = f(x, y)$ with a stationary point where $f_{xx}f_{yy} - f_{xy}^2 < 0$, what kind of point is it?",
+    "options": [
+      "A local maximum",
+      "An undecided point",
+      "A local minimum",
+      "A saddle point"
+    ],
+    "answer": 3,
+    "explanation": "A negative discriminant means the surface curves upward in one direction and downward in another. A local maximum needs a positive discriminant with $f_{xx} < 0$. A local minimum needs a positive discriminant with $f_{xx} > 0$. The test is inconclusive only when the discriminant equals zero.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Second partial derivative test",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b01-081",
+    "question": "Lamp lives are exponential with a mean of $2\\,000\\text{ h}$. Ten lamps are burned independently. What is the expected number still burning after $1\\,000\\text{ h}$?",
+    "options": [
+      "$1.35$",
+      "$6.07$",
+      "$3.93$",
+      "$5.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 10$, $\\theta = 2\\,000$, $t = 1\\,000$\nFormula: expected survivors $= n e^{-t/\\theta}$\nSubstitution: $10e^{-0.5}$\nAnswer: $6.07$\n$3.93$ gives the expected number that have failed. $1.35$ inverts the ratio, using $2\\,000/1\\,000$. $5.00$ assumes that half the mean life means half the lamps fail.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-082",
+    "question": "The solution of $\\dfrac{dy}{dx} = y(1 - \\tfrac{y}{10})$ starts at $y(0) = 2$. What is $y(3)$?",
+    "options": [
+      "$40.2$",
+      "$8.34$",
+      "$9.60$",
+      "$8.01$"
+    ],
+    "answer": 1,
+    "explanation": "Given: carrying value $10$, $y_0 = 2$\nFormula: logistic solution $y = 10/(1 + Ae^{-x})$ with $A = 10/y_0 - 1$\nSubstitution: $A = 4$, $y = 10/(1 + 4e^{-3})$\nAnswer: $8.34$\n$40.2$ drops the limiting factor, giving unlimited exponential growth. $8.01$ uses $10/2$ for the constant instead of $10/2 - 1$. $9.60$ treats the growth as a first-order approach to $10$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-083",
+    "question": "At what positive acute angle, in degrees, do the curves $y = x^2$ and $y = x^3$ intersect at the point $(1, 1)$?",
+    "options": [
+      "$11.3^\\circ$",
+      "$45.0^\\circ$",
+      "$26.6^\\circ$",
+      "$8.13^\\circ$"
+    ],
+    "answer": 3,
+    "explanation": "Given: slopes $m_1 = 2$, $m_2 = 3$\nFormula: $\\tan\\theta = \\dfrac{m_2 - m_1}{1 + m_1 m_2}$\nSubstitution: $\\tan\\theta = 1/7$\nAnswer: $8.13^\\circ$\n$11.3^\\circ$ uses $(m_2 - m_1)/(1 + m_1)$ and leaves $m_2$ out of the product. $45.0^\\circ$ uses $\\tan\\theta = m_2 - m_1$ without the denominator. $26.6^\\circ$ measures the steeper tangent from the line $y = x$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-084",
+    "question": "In how many ways can $7$ different cables be laid side by side in a tray if two particular power cables must not be next to each other?",
+    "options": [
+      "$1{,}440$",
+      "$1{,}800$",
+      "$4{,}320$",
+      "$3{,}600$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $7$ cables, $2$ kept apart\nFormula: all orders minus adjacent orders, $7! - 2(6!)$\nSubstitution: $5\\,040 - 1\\,440$\nAnswer: $3{,}600$\n$4{,}320$ subtracts only one of the two orders of the adjacent pair. $1{,}440$ counts the arrangements with the two cables adjacent. $1{,}800$ places the two cables in the gaps without regard to which goes where.",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "Probability and statistics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-085",
+    "question": "Using Simpson's 1/3 rule, the area of a transformer tank base is found from widths of $2.0$, $3.0$, $3.1$, $3.4$ and $2.2\\text{ m}$ measured every $1.5\\text{ m}$ along its length. What is the area?",
+    "options": [
+      "$18.00\\text{ m}^2$",
+      "$21.10\\text{ m}^2$",
+      "$14.70\\text{ m}^2$",
+      "$17.40\\text{ m}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h = 1.5\\text{ m}$, $5$ ordinates\nFormula: $A = \\tfrac{h}{3}(y_0 + 4y_1 + 2y_2 + 4y_3 + y_4)$\nSubstitution: $0.5(2.0 + 12.0 + 6.2 + 13.6 + 2.2)$\nAnswer: $18.00\\text{ m}^2$\n$17.40\\text{ m}^2$ uses the trapezoidal rule. $14.70\\text{ m}^2$ interchanges the weights $4$ and $2$. $21.10\\text{ m}^2$ gives every interior width the weight $4$.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-086",
+    "question": "An $R^2$ of $0.81$ is reported for a regression of winding temperature on load current, and the slope is negative. What is the sample correlation coefficient?",
+    "options": [
+      "$-0.900$",
+      "$0.656$",
+      "$0.900$",
+      "$-0.810$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $R^2 = 0.81$, slope negative\nFormula: $r = \\pm\\sqrt{R^2}$ with the sign of the slope\nSubstitution: $-\\sqrt{0.81}$\nAnswer: $-0.900$\n$0.900$ takes the positive square root although the slope is negative. $-0.810$ uses $R^2$ itself with the sign of the slope. $0.656$ squares $R^2$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-087",
+    "question": "Which change most directly reduces the round-off error that builds up when a very small step size is used in numerical integration?",
+    "options": [
+      "Round each ordinate to fewer digits",
+      "Add the terms from largest to smallest",
+      "Halve the step size again with the same rule",
+      "Use a higher-order rule with fewer steps"
+    ],
+    "answer": 3,
+    "explanation": "A higher-order rule reaches the same truncation error with far fewer evaluations, so fewer rounded operations accumulate. More steps mean more arithmetic operations and more round-off. Fewer digits increase the rounding in every term. Adding small terms to a large sum first loses their digits.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Truncation and round-off error trade-off",
+    "category": "theory"
+  },
+  {
+    "id": "emat-b01-088",
+    "question": "For $y'' + 2y' + y = 2e^{-x}$ with $y(0) = 0$ and $y'(0) = 0$, what is $y(2)$?",
+    "options": [
+      "$1.08$",
+      "$0.271$",
+      "$0.541$",
+      "$0.135$"
+    ],
+    "answer": 2,
+    "explanation": "Given: double root $-1$, forcing $2e^{-x}$\nFormula: try $y_p = Cx^2e^{-x}$, giving $2C = 2$\nSubstitution: $y = x^2e^{-x}$, so $y(2) = 4e^{-2}$\nAnswer: $0.541$\n$1.08$ leaves out the factor $1/2$ and uses $y_p = 2x^2e^{-x}$. $0.271$ takes $y_p = xe^{-x}$, ignoring that $-1$ is a double root. $0.135$ takes $y_p = x^2e^{-x}/4$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-089",
+    "question": "A force $F(x) = \\dfrac{200}{(1 + x)^2}\\text{ N}$ acts on an armature as it travels from $x = 0$ toward larger $x$, with $x$ in metres. How far must it travel for the force to do $150\\text{ J}$ of work?",
+    "options": [
+      "$4.00\\text{ m}$",
+      "$3.00\\text{ m}$",
+      "$1.12\\text{ m}$",
+      "$0.750\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $W = 150\\text{ J}$\nFormula: $W = \\int_0^X 200(1+x)^{-2}dx = 200\\left(1 - \\dfrac{1}{1+X}\\right)$\nSubstitution: $1 - 1/(1+X) = 0.75$\nAnswer: $3.00\\text{ m}$\n$0.750\\text{ m}$ takes the force as constant at $200\\text{ N}$. $4.00\\text{ m}$ omits the shift of $1$ in the antiderivative and reports $1 + x$. $1.12\\text{ m}$ integrates $200/(1+x)$, giving a logarithm.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-090",
+    "question": "What is the largest value of $f(\\theta) = 9\\cos\\theta + 40\\sin\\theta + 7$?",
+    "options": [
+      "$48.0$",
+      "$56.0$",
+      "$47.0$",
+      "$41.0$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $a = 9$, $b = 40$\nFormula: $a\\cos\\theta + b\\sin\\theta = \\sqrt{a^2+b^2}\\cos(\\theta - \\delta)$\nSubstitution: $\\sqrt{81 + 1\\,600} + 7 = 41 + 7$\nAnswer: $48.0$\n$56.0$ adds the two amplitudes as if both peaked together. $41.0$ leaves out the constant $7$. $47.0$ takes only the larger amplitude.",
+    "difficulty": "medium",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-091",
+    "question": "A point moves so that the sum of its distances from $(-3, 0)$ and $(3, 0)$ is always $10$. What is the $y$-coordinate of the highest point of its path?",
+    "options": [
+      "$4.00$",
+      "$5.83$",
+      "$5.00$",
+      "$9.54$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $2a = 10$, $c = 3$\nFormula: $b^2 = a^2 - c^2$\nSubstitution: $b^2 = 25 - 9 = 16$\nAnswer: $4.00$\n$5.00$ is the semi-major axis. $5.83$ adds the squares, $a^2 + c^2$, as for a hyperbola. $9.54$ takes $10$ as the semi-major axis.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-092",
+    "question": "A battery room has $40\\text{ L}$ of electrolyte that is $30\\%$ acid by volume. How many litres must be drained and replaced with $50\\%$ acid to give $40\\text{ L}$ of $36\\%$ acid?",
+    "options": [
+      "$8.00\\text{ L}$",
+      "$4.80\\text{ L}$",
+      "$17.1\\text{ L}$",
+      "$12.0\\text{ L}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: replace $x$ litres\nFormula: $0.30(40 - x) + 0.50x = 0.36(40)$\nSubstitution: $12 + 0.20x = 14.4$\nAnswer: $12.0\\text{ L}$\n$8.00\\text{ L}$ adds $50\\%$ acid without draining, $40(0.06)/0.30$. $4.80\\text{ L}$ treats the liquid added as pure acid replacing water only. $17.1\\text{ L}$ adds the stronger acid to the full 40 L and solves $(12 + 0.5x)/(40 + x) = 0.36$.",
+    "difficulty": "hard",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra and complex numbers",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-093",
+    "question": "The Jacobi method is applied to $4x + y = 9$ and $2x + 5y = 16$ from $x = y = 0$. What is the value of $x$ after three iterations?",
+    "options": [
+      "$1.675$",
+      "$1.450$",
+      "$2.250$",
+      "$1.618$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $x = (9 - y)/4$, $y = (16 - 2x)/5$\nFormula: both unknowns are updated from the previous iteration\nSubstitution: $(x, y) = (2.25, 3.2)$, then $(1.45, 2.3)$, then $x = (9 - 2.3)/4$\nAnswer: $1.675$\n$1.450$ is the value after two iterations. $1.618$ uses each new value at once, which is the Gauss-Seidel method. $2.250$ is the value after one iteration.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-094",
+    "question": "The region bounded by $y = 4 - x^2$, the $x$-axis and the $y$-axis in the first quadrant is revolved about the line $x = 3$. What is the volume of the solid?",
+    "options": [
+      "$25.1\\text{ units}^3$",
+      "$126\\text{ units}^3$",
+      "$75.4\\text{ units}^3$",
+      "$101\\text{ units}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: shell radius $3 - x$, height $4 - x^2$, $0 \\le x \\le 2$\nFormula: $V = 2\\pi\\int_0^2 (3 - x)(4 - x^2)\\,dx$\nSubstitution: $2\\pi[3(16/3) - 4] = 24\\pi$\nAnswer: $75.4\\text{ units}^3$\n$25.1\\text{ units}^3$ revolves about the $y$-axis. $101\\text{ units}^3$ uses a shell radius of $3$ for every strip. $126\\text{ units}^3$ takes the radius as $3 + x$, which is for the line $x = -3$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-095",
+    "question": "A capacitor charges through a resistor from a $100\\text{ V}$ source so that $RC\\,\\dfrac{dv}{dt} + v = 100$, with $v(0) = 20\\text{ V}$ and $RC = 4.0\\text{ ms}$. At what time does $v = 80\\text{ V}$?",
+    "options": [
+      "$6.44\\text{ ms}$",
+      "$5.55\\text{ ms}$",
+      "$2.04\\text{ ms}$",
+      "$3.00\\text{ ms}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: final $100$, initial $20$\nFormula: $v = 100 - 80e^{-t/4}$ with $t$ in ms\nSubstitution: $80e^{-t/4} = 20$, so $t = 4\\ln 4$\nAnswer: $5.55\\text{ ms}$\n$6.44\\text{ ms}$ ignores the initial $20\\text{ V}$, writing the remaining gap as $100e^{-t/RC} = 20$. $3.00\\text{ ms}$ assumes the voltage rises at its initial rate throughout. $2.04\\text{ ms}$ takes the voltage gained, $60\\text{ V}$, as the gap still remaining.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-096",
+    "question": "Two roads cross at right angles. Car A is $3.0\\text{ km}$ from the crossing and approaching at $60\\text{ km/h}$; car B is $4.0\\text{ km}$ from it and moving away at $40\\text{ km/h}$. At what rate is the distance between them changing?",
+    "options": [
+      "$72.1\\text{ km/h}$",
+      "$68.0\\text{ km/h}$",
+      "$-4.00\\text{ km/h}$",
+      "$-20.0\\text{ km/h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $x = 3$, $dx/dt = -60$; $y = 4$, $dy/dt = 40$\nFormula: $s\\,ds/dt = x\\,dx/dt + y\\,dy/dt$\nSubstitution: $5\\,ds/dt = -180 + 160$\nAnswer: $-4.00\\text{ km/h}$\n$68.0\\text{ km/h}$ takes both distances as increasing. $72.1\\text{ km/h}$ combines the two speeds as if they were the rate of the separation. $-20.0\\text{ km/h}$ does not divide by the separation $5\\text{ km}$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-097",
+    "question": "A substation alarm is true with probability $0.02$ on any night, independently of other nights. What is the smallest number of nights for which the probability of at least one true alarm exceeds $0.50$?",
+    "options": [
+      "$25$",
+      "$50$",
+      "$35$",
+      "$34$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $p = 0.02$\nFormula: $1 - 0.98^n > 0.50$\nSubstitution: $n > \\ln 0.5/\\ln 0.98 = 34.31$\nAnswer: $35$\n$25$ multiplies the nightly probability by the number of nights until it reaches $0.50$. $34$ rounds the solution of $0.98^n = 0.5$ down. $50$ takes the mean waiting time $1/p$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Probability and statistics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-098",
+    "question": "A one-way layout compares $5$ insulating oils with $6$ samples of each. What are the degrees of freedom of the $F$ statistic, between oils and within oils?",
+    "options": [
+      "$4$ and $25$",
+      "$5$ and $30$",
+      "$5$ and $24$",
+      "$4$ and $29$"
+    ],
+    "answer": 0,
+    "explanation": "Between groups has $k - 1 = 4$ and within groups has $N - k = 30 - 5 = 25$. One degree of freedom is lost among the five group means, not among the within values. $29$ is the total degrees of freedom, not the within-group one. Those are the counts of groups and samples before subtracting.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "One-way analysis of variance",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b01-099",
+    "question": "A processor without a divide instruction finds $1/7$ by the iteration $x_{n+1} = x_n(2 - 7x_n)$. Starting from $x_0 = 0.2$, what is $x_2$?",
+    "options": [
+      "$0.1200$",
+      "$0.1392$",
+      "$0.07200$",
+      "$0.1428$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $x_0 = 0.2$\nFormula: $x_{n+1} = x_n(2 - 7x_n)$\nSubstitution: $x_1 = 0.2(0.6) = 0.12$, $x_2 = 0.12(1.16)$\nAnswer: $0.1392$\n$0.1200$ is $x_1$, one iteration short. $0.1428$ is $x_3$, one iteration too many. $0.07200$ keeps $x_0$ inside the bracket for the second step.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-100",
+    "question": "A first-order system obeys $\\tau\\,\\dfrac{dy}{dt} + y = K$ with $y(0) = 0$. What fraction of $K$ has $y$ reached at $t = 3\\tau$?",
+    "options": [
+      "About $86\\%$",
+      "About $95\\%$",
+      "About $99\\%$",
+      "About $63\\%$"
+    ],
+    "answer": 1,
+    "explanation": "The response is $K(1 - e^{-t/\\tau})$, and $1 - e^{-3} = 0.950$. That is the fraction reached after one time constant. That is the fraction reached after two time constants. That level needs about five time constants.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "First-order step response",
+    "category": "theory",
     "math": true
   }
 ]
