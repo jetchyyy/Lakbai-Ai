@@ -1,0 +1,330 @@
+[
+ {
+  "id": "mtec-101",
+  "question": "A motor that was flooded has been cleaned. Its insulation reads very low to the frame. What should be done before it is put back in service?",
+  "options": [
+   "Raise the overload setting so that the leakage does not cause a trip",
+   "Run it at full load so that its own heat drives the moisture out",
+   "Dry it with controlled heat and retest until the reading rises and holds",
+   "Apply fresh varnish over the wet winding to seal it and then start it"
+  ],
+  "answer": 2,
+  "explanation": "Moisture lowers insulation resistance, so the winding is dried with gentle, controlled heat and tested until it recovers. Energizing a wet winding can break it down, varnish would trap the water, and the overload setting has nothing to do with insulation.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: drying a winding",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-102",
+  "question": "A motor's insulation resistance is $150\\,\\text{M}\\Omega$ at $1$ minute and $390\\,\\text{M}\\Omega$ at $10$ minutes with the same test voltage. What is the polarization index?",
+  "options": [
+   "$2.60$",
+   "$1.80$",
+   "$1.60$",
+   "$0.38$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R_1 = 150\\,\\text{M}\\Omega$, $R_{10} = 390\\,\\text{M}\\Omega$\nFormula: $PI = R_{10}/R_1$\nSubstitution: $390/150$\nAnswer: $2.60$\n$0.38$ inverts the ratio. $1.60$ is the fractional rise, not the ratio of the two readings. $1.80$ divides the average reading by the one-minute value.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: polarization index",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-103",
+  "question": "A shop's acceptance rule for a $400\\text{ V}$ motor is at least $1\\,\\text{M}\\Omega$ plus $1\\,\\text{M}\\Omega$ per kV of rating. What is the lowest reading that passes?",
+  "options": [
+   "$0.4\\text{ MΩ}$",
+   "$5.0\\text{ MΩ}$",
+   "$1.4\\text{ MΩ}$",
+   "$1.8\\text{ MΩ}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: rating $0.4$ kV; rule $1 + kV$ in megohms\nFormula: $R_{min} = 1 + kV$\nSubstitution: $1 + 0.4$\nAnswer: $1.4\\text{ MΩ}$\n$0.4\\text{ MΩ}$ leaves out the fixed $1$ megohm. $5.0\\text{ MΩ}$ converts volts to kilovolts wrongly. $1.8\\text{ MΩ}$ uses twice the rated voltage, as some proof tests do, instead of the rating.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: insulation acceptance value",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-104",
+  "question": "A three-phase pump motor hums loudly, will not start and gets hot quickly. After locking out, what is the most likely finding?",
+  "options": [
+   "The overload relay has been set far below the motor full-load current",
+   "One supply phase is missing because of a blown fuse or a bad contact",
+   "The supply frequency has risen well above the nameplate value",
+   "The phase sequence is reversed at the motor terminal connections"
+  ],
+  "answer": 1,
+  "explanation": "With one phase lost the motor has no rotating field to start it and draws heavy current in the other lines. Reversed sequence only changes direction, a frequency rise is unlikely on a utility supply, and a low overload setting would trip rather than cause humming.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: single phasing",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-105",
+  "question": "On a $400\\text{ V}$ supply, the three line voltages at a motor read $396\\text{ V}$, $404\\text{ V}$ and $388\\text{ V}$. What is the voltage unbalance, as the largest departure from the average divided by the average?",
+  "options": [
+   "$1.00\\%$",
+   "$4.04\\%$",
+   "$1.35\\%$",
+   "$2.02\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: readings $396$, $404$, $388$ V\nFormula: unbalance $= \\dfrac{\\text{max departure}}{\\text{average}}$\nSubstitution: average $396$ V; departure $8$ V\nAnswer: $2.02\\%$\n$4.04\\%$ uses the spread between the highest and lowest readings. $1.00\\%$ halves the departure and divides by the nominal voltage. $1.35\\%$ averages the three departures instead of taking the largest.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: voltage unbalance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-106",
+  "question": "A growler is placed on the armature of a portable tool motor and a thin steel strip is held over one slot. The strip buzzes and clings to that slot. What does this indicate?",
+  "options": [
+   "A sound coil with good insulation",
+   "A coil grounded to the shaft",
+   "An open coil lying in that slot",
+   "A shorted coil lying in that slot"
+  ],
+  "answer": 3,
+  "explanation": "The growler induces voltage in each coil. A shorted turn carries circulating current whose field pulls and vibrates the strip. An open coil carries no circulating current, a ground is found with a continuity or insulation test to the shaft, and a sound coil gives no buzz.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: growler test",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-107",
+  "question": "A motor bearing runs hot and noisy shortly after it was greased. The grease nipple had been pumped until grease oozed from the seals. What is the likely problem?",
+  "options": [
+   "The wrong rotation, which pushes the lubricant out of the race",
+   "Too little grease, which leaves the balls running metal to metal",
+   "A loose terminal, which raises the temperature of the end shield",
+   "Too much grease, which churns and traps heat in the bearing"
+  ],
+  "answer": 3,
+  "explanation": "Over-greasing makes the rolling elements churn the lubricant and heat up, and can push grease into the winding. The job history rules out too little. Bearings work in either direction, and a loose terminal would heat the terminal box, not make a bearing noisy.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: lubrication",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-108",
+  "question": "A coupled motor and pump vibrate, and the coupling inserts wear out every few weeks. What should be checked first?",
+  "options": [
+   "Capacity of the control transformer and rating of the pilot lamp",
+   "Color of the conductors and size of the grounding conductor",
+   "Phase sequence of the supply and rating of the branch breaker",
+   "Alignment of the two shafts and tightness of the base bolts"
+  ],
+  "answer": 3,
+  "explanation": "Repeated coupling wear with vibration points to misalignment or a soft or loose base. Supply sequence, conductor colour and control transformer rating have no mechanical effect on the coupling.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: alignment",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-109",
+  "question": "New carbon brushes are fitted to a DC motor. What should be done so that they carry current well from the start?",
+  "options": [
+   "File their faces flat so that only the two edges touch the commutator",
+   "Coat their faces with light oil so that they slide freely over the segments",
+   "Set the spring pressure as high as possible so that they cannot bounce",
+   "Seat them to the curve of the commutator with fine abrasive paper and blow off the dust"
+  ],
+  "answer": 3,
+  "explanation": "A new brush must match the commutator curve to have full contact; sandpaper, never emery, is used and the dust removed. Oil causes fire and poor contact, too much pressure wears the surfaces, and a flat face touches only at points.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: brush replacement",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-110",
+  "question": "A contactor's silver-alloy contacts are blackened and slightly pitted but still thick. What is the proper care?",
+  "options": [
+   "Coat them with grease so that the arc cannot reach the metal surfaces",
+   "File them down to bright flat metal at every scheduled inspection visit",
+   "Leave the dark oxide, clean off dirt and replace the set only when badly worn",
+   "Sand them with emery cloth and leave the dust to act as a lubricant"
+  ],
+  "answer": 2,
+  "explanation": "The dark film on silver contacts conducts well, and filing removes contact material and changes the fit. Grease carbonizes under the arc, and emery dust is conductive and abrasive. Worn or burnt sets are replaced.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: contactor contacts",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-111",
+  "question": "A rewound $230\\text{ V}$ fan motor's running winding should measure $4.0\\,\\Omega$ per the maker. A repairer's coil has $5\\%$ too few turns, with the same wire and mean turn length. About what resistance will it read?",
+  "options": [
+   "$3.61\\text{ Ω}$",
+   "$0.20\\text{ Ω}$",
+   "$4.20\\text{ Ω}$",
+   "$3.80\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $4.0\\,\\Omega$ design, $95\\%$ of the turns\nFormula: $R \\propto$ wire length $\\propto$ turns\nSubstitution: $4.0 \\times 0.95$\nAnswer: $3.80\\text{ Ω}$\n$4.20\\text{ Ω}$ raises the resistance although there is less wire. $3.61\\text{ Ω}$ squares the turns ratio, which applies to inductance, not resistance. $0.20\\text{ Ω}$ is only the resistance of the missing turns. The low reading shows the winding is not to specification.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: winding resistance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-112",
+  "question": "A $10\\text{ hp}$ motor draws $13\\text{ A}$, $14\\text{ A}$ and $18\\text{ A}$ on its three lines at steady load. By how much does the highest current exceed the average of the three?",
+  "options": [
+   "$20.0\\%$",
+   "$16.7\\%$",
+   "$33.3\\%$",
+   "$38.5\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: currents $13$, $14$, $18$ A\nFormula: excess $= \\dfrac{I_{max} - I_{avg}}{I_{avg}}$\nSubstitution: $I_{avg} = 15$ A; $3/15$\nAnswer: $20.0\\%$\n$38.5\\%$ compares the highest with the lowest current. $16.7\\%$ divides by the highest current instead of the average. $33.3\\%$ uses the spread between highest and lowest. An excess this large calls for a check of supply voltages, connections and windings.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: current unbalance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-113",
+  "question": "Before opening the terminal box of a motor on a machine to change its bearings, what is the right first action?",
+  "options": [
+   "Press the Stop button, then tell the operator not to press Start again",
+   "Switch off, lock and tag the disconnect, then prove the motor is dead",
+   "Pull the control fuse only, then begin removing the motor terminal cover",
+   "Switch off at the breaker and start work while the label is being made"
+  ],
+  "answer": 1,
+  "explanation": "Isolation must be at the power disconnect, secured by lock and tag, and checked with a tester. A stop button or control fuse leaves line voltage at the starter, and an unlocked breaker can be closed by someone else.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: lockout before repair",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-114",
+  "question": "A motor's full-load nameplate speed is $1\\,740\\text{ rpm}$. Belted to a fan through a $150\\text{ mm}$ motor pulley and a $450\\text{ mm}$ fan pulley, about what speed will the fan turn, neglecting slip of the belt?",
+  "options": [
+   "$1{,}160\\text{ rpm}$",
+   "$435\\text{ rpm}$",
+   "$5{,}220\\text{ rpm}$",
+   "$580\\text{ rpm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $1\\,740$ rpm, pulleys $150$ and $450$ mm\nFormula: $N_2 = N_1 D_1/D_2$\nSubstitution: $1740(150/450)$\nAnswer: $580\\text{ rpm}$\n$5{,}220\\text{ rpm}$ inverts the pulley ratio, making the big pulley spin faster. $435\\text{ rpm}$ divides by the sum of the two diameters. $1{,}160\\text{ rpm}$ uses the difference of the diameters.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: belt drives",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-115",
+  "question": "A repairer is about to varnish and bake a rewound stator. Why is the winding dried first?",
+  "options": [
+   "Trapped moisture would be sealed in and would weaken the insulation",
+   "Drying removes the need to test the winding after the job is finished",
+   "A dry winding has lower resistance, so the motor runs at higher speed",
+   "Varnish will not flow unless the copper is hot enough to oxidize it"
+  ],
+  "answer": 0,
+  "explanation": "Pre-drying drives out moisture so that varnish penetrates and no water is locked inside. Oxidation is not wanted, dryness does not change copper resistance in any way that affects speed, and the finished winding must still be tested.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: varnishing and baking",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-116",
+  "question": "A shaded-pole exhaust fan hums and barely turns. With the power off, the shaft is stiff to rotate by hand. What is the most likely repair?",
+  "options": [
+   "Interchange the two supply leads at the terminals",
+   "Replace the starting capacitor with a larger one",
+   "Replace the centrifugal switch and its contacts",
+   "Clean and lubricate or replace the gummed bearings"
+  ],
+  "answer": 3,
+  "explanation": "A stiff shaft shows mechanical drag, common where grease and dust collect in an exhaust fan. A shaded-pole motor has no capacitor or centrifugal switch, and swapping leads does not free a bearing.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: mechanical faults",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-117",
+  "question": "A plant cleans and tests $24$ motors on a preventive maintenance round. Each takes $45$ minutes, and two electricians work together on each motor. How many man-hours does the round use?",
+  "options": [
+   "$18\\text{ man-hours}$",
+   "$48\\text{ man-hours}$",
+   "$36\\text{ man-hours}$",
+   "$9\\text{ man-hours}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $24$ motors, $45$ min each, $2$ electricians\nFormula: man-hours $= n t \\times$ workers\nSubstitution: $24 \\times 0.75 \\times 2$\nAnswer: $36\\text{ man-hours}$\n$18\\text{ man-hours}$ counts only one electrician. $9\\text{ man-hours}$ divides by the two electricians, which gives elapsed time if they split the motors. $48\\text{ man-hours}$ takes each motor as a full hour instead of $45$ minutes.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: planning maintenance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-118",
+  "question": "A motor runs $6\\,000$ hours a year drawing $11.0\\text{ kW}$. A fault in the drive raises its input to $11.8\\text{ kW}$ for the same output. At ₱$10.50$ per kWh, what does the fault cost per year if left alone?",
+  "options": [
+   "₱4,800",
+   "₱73,584",
+   "₱743,400",
+   "₱50,400"
+  ],
+  "answer": 3,
+  "explanation": "Given: $0.8$ kW extra, $6\\,000$ h, ₱$10.50$/kWh\nFormula: cost $= \\Delta P \\times t \\times$ rate\nSubstitution: $4\\,800$ kWh $\\times 10.50$\nAnswer: ₱50,400\n₱743,400 is the whole yearly energy cost of the faulty motor. ₱73,584 assumes the motor runs all year. ₱4,800 gives the extra energy in kWh, not its cost.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: cost of a fault",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-119",
+  "question": "The circuit breaker of a motor trips the instant the starter closes. The overload relay has not tripped. Which fault fits best?",
+  "options": [
+   "A holding contact that fails to close after starting",
+   "A pilot lamp that has burned out on the starter door",
+   "A mechanical load that is slightly heavier than normal",
+   "A short circuit or ground fault in the motor or its leads"
+  ],
+  "answer": 3,
+  "explanation": "An instant breaker trip means very high fault current. A slightly heavy load raises current slowly and trips the overload relay, a bad holding contact only stops the motor when Start is released, and a lamp has no effect on the power circuit.",
+  "difficulty": "hard",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: fault finding",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-120",
+  "question": "Why should the connection of each lead be marked and recorded before a motor is disconnected for repair?",
+  "options": [
+   "So that it goes back with the same voltage connection and rotation",
+   "So that the motor can be started without restoring the ground wire",
+   "So that the overload relay can be left out when it is reconnected",
+   "So that the insulation resistance can be computed from the marks"
+  ],
+  "answer": 0,
+  "explanation": "Marks let the electrician restore the correct wye or delta link and phase order. They have nothing to do with insulation values and never justify removing protection or the ground.",
+  "difficulty": "medium",
+  "topic": "Maintenance and repair of machinery",
+  "reference": "Maintenance: repair records",
+  "category": "theory"
+ }
+]
