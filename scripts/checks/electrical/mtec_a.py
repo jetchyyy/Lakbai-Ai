@@ -299,3 +299,97 @@ def mtec_040():
     P0=n/K/(t/3600)*1000
     ans=P0/V
     return ans
+
+def mtec_041():
+    P0,f,n=4,60,1728
+    Ns=120*f/P0
+    ans=(Ns-n)/Ns*100
+    return ans
+
+def mtec_042():
+    P0,f=6,60
+    ans=120*f/P0
+    return ans
+
+def mtec_043():
+    V,IL,Rf,Ra=230,42,115,0.25
+    ans=V-(IL-V/Rf)*Ra
+    return ans
+
+def mtec_044():
+    N1,N2,V=920,104,230
+    ans=V*N2/N1
+    return ans
+
+def mtec_045():
+    S,Vp,Vs=3000,400,230
+    ans=S/Vs
+    return ans
+
+def mtec_046():
+    S,Pc,Pcu,x=10000,250,600,0.5
+    Po=x*S
+    ans=Po/(Po+Pc+x**2*Pcu)*100
+    return ans
+
+def mtec_053():
+    f,n=60,1160
+    ans=2*round(120*f/n/2)
+    return ans
+
+def mtec_058():
+    V1,I1,V2,I2=400,9.0,230,14.6
+    ans=V2*I2/(V1*I1)*100
+    return ans
+
+def mtec_059():
+    V=400
+    ans=V/sqrt(3)
+    return ans
+
+def mtec_041():
+    P0,f,n=4,60,1728
+    Ns=120*f/P0
+    ans=(Ns-n)/Ns*100
+    return ans
+
+def mtec_042():
+    P0,f=6,60
+    ans=120*f/P0
+    return ans
+
+def mtec_043():
+    V,IL,Rf,Ra=230,42,115,0.25
+    ans=V-(IL-V/Rf)*Ra
+    return ans
+
+def mtec_044():
+    N1,N2,V=920,104,230
+    ans=V*N2/N1
+    return ans
+
+def mtec_045():
+    S,Vp,Vs=3000,400,230
+    ans=S/Vs
+    return ans
+
+def mtec_046():
+    S,Pc,Pcu,x=10000,250,600,0.5
+    Po=x*S
+    ans=Po/(Po+Pc+x**2*Pcu)*100
+    return ans
+
+def mtec_053():
+    f,n=60,1160
+    ans=2*round(120*f/n/2)
+    return ans
+
+def mtec_058():
+    V1,I1,V2,I2=400,9.0,230,14.6
+    ans=V2*I2/(V1*I1)*100
+    return ans
+
+def mtec_059():
+    V=400
+    ans=V/sqrt(3)
+    return ans

@@ -1421,5 +1421,449 @@
   "reference": "Circuit calculations: power from a meter disc",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "mtec-041",
+  "question": "A $4$-pole, $60\\text{ Hz}$ induction motor driving a conveyor turns at $1\\,728\\text{ rpm}$ at full load. What is its slip?",
+  "options": [
+   "$96.0\\%$",
+   "$4.0\\%$",
+   "$4.2\\%$",
+   "$52.0\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P = 4$, $f = 60$ Hz, $n = 1\\,728$ rpm\nFormula: $N_s = 120f/P$; $s = (N_s - n)/N_s$\nSubstitution: $N_s = 1\\,800$; $72/1800$\nAnswer: $4.0\\%$\n$4.2\\%$ divides the speed difference by the rotor speed instead of the synchronous speed. $96.0\\%$ is the speed as a share of synchronous speed, not the slip. $52.0\\%$ takes the synchronous speed of a $2$-pole machine.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: slip",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-042",
+  "question": "A generating set has a $6$-pole alternator. At what engine speed, directly coupled, will it produce $60\\text{ Hz}$?",
+  "options": [
+   "$2{,}400\\text{ rpm}$",
+   "$1{,}200\\text{ rpm}$",
+   "$600\\text{ rpm}$",
+   "$1{,}000\\text{ rpm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P = 6$, $f = 60$ Hz\nFormula: $N = 120f/P$\nSubstitution: $7200/6$\nAnswer: $1{,}200\\text{ rpm}$\n$600\\text{ rpm}$ treats $P$ as pole pairs but still counts single poles. $1{,}000\\text{ rpm}$ uses $50$ Hz instead of $60$ Hz. $2{,}400\\text{ rpm}$ puts the number of pole pairs into a formula that wants poles.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: alternator frequency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-043",
+  "question": "A $230\\text{ V}$ DC shunt motor, connected as shown, takes $42\\text{ A}$ from the line. The field resistance is $115\\,\\Omega$ and the armature resistance is $0.25\\,\\Omega$. Neglecting brush drop, what is the back emf?",
+  "options": [
+   "$229.5\\text{ V}$",
+   "$220.0\\text{ V}$",
+   "$240.0\\text{ V}$",
+   "$10.0\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V = 230$ V, $I_L = 42$ A, $R_f = 115\\,\\Omega$, $R_a = 0.25\\,\\Omega$\nFormula: $I_a = I_L - V/R_f$; $E = V - I_a R_a$\nSubstitution: $I_a = 42 - 2 = 40$ A; $230 - 10$\nAnswer: $220.0\\text{ V}$\n$229.5\\text{ V}$ uses only the field current in the armature drop. $240.0\\text{ V}$ adds the armature drop, which is what a generator does. $10.0\\text{ V}$ is the armature drop itself, not the back emf.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: DC shunt motor",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      5
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      5
+     ],
+     "to": [
+      3,
+      5
+     ],
+     "current": "42 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "115 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      5
+     ],
+     "to": [
+      6,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      5
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "0.25 Ω"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "E"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-044",
+  "question": "A single-phase control transformer has $920$ primary turns and $104$ secondary turns. Fed from $230\\text{ V}$, and neglecting losses, what secondary voltage will you measure at no load?",
+  "options": [
+   "$29.3\\text{ V}$",
+   "$26.0\\text{ V}$",
+   "$2{,}034.6\\text{ V}$",
+   "$23.4\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N_1 = 920$, $N_2 = 104$, $V_1 = 230$ V\nFormula: $V_2 = V_1 N_2/N_1$\nSubstitution: $230(104/920)$\nAnswer: $26.0\\text{ V}$\n$2{,}034.6\\text{ V}$ inverts the turns ratio, turning a step-down into a step-up. $23.4\\text{ V}$ treats the two windings as a voltage divider. $29.3\\text{ V}$ uses the difference of turns, as for one section of a tapped winding.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: transformer turns ratio",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-045",
+  "question": "A $3\\text{ kVA}$, $400/230\\text{ V}$ single-phase transformer supplies a lighting panel on its $230\\text{ V}$ side. What is its full-load secondary current?",
+  "options": [
+   "$13.0\\text{ A}$",
+   "$22.7\\text{ A}$",
+   "$7.5\\text{ A}$",
+   "$17.6\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $3\\,000$ VA, $230$ V secondary\nFormula: $I_2 = S/V_2$\nSubstitution: $3000/230$\nAnswer: $13.0\\text{ A}$\n$7.5\\text{ A}$ is the full-load current of the primary winding. $17.6\\text{ A}$ divides by the difference of the two voltages, which has no meaning here. $22.7\\text{ A}$ applies the turns ratio a second time to the secondary current.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: transformer rating",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-046",
+  "question": "An old $10\\text{ kVA}$ transformer has a core loss of $250\\text{ W}$ and a full-load copper loss of $600\\text{ W}$. What is its efficiency when it delivers $50\\%$ of rated kVA at unity power factor?",
+  "options": [
+   "$92.59\\%$",
+   "$90.09\\%$",
+   "$85.47\\%$",
+   "$95.92\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $S = 10$ kVA, $P_{core} = 250$ W, $P_{cu,FL} = 600$ W, half load\nFormula: $\\eta = \\dfrac{P_o}{P_o + P_{core} + x^2 P_{cu}}$\nSubstitution: $5000/(5000 + 250 + 150)$\nAnswer: $92.59\\%$\n$90.09\\%$ halves the copper loss with the load, although it falls with the square of current. $95.92\\%$ reduces the core loss along with the load. $85.47\\%$ keeps the full-load copper loss at half load.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: transformer losses",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-047",
+  "question": "A three-phase squirrel-cage motor on a newly installed exhaust fan turns the wrong way. What should the electrician do, with the supply locked off first?",
+  "options": [
+   "Reverse the two leads of the holding contact at the magnetic starter",
+   "Interchange any two of the three line leads at the motor or starter",
+   "Rotate all three line leads one terminal position in the same direction",
+   "Interchange the neutral and the grounding conductor at the motor frame"
+  ],
+  "answer": 1,
+  "explanation": "Swapping any two lines reverses the phase sequence and so the rotating field. Moving all three leads round by one position keeps the same sequence, so the direction is unchanged. The holding contact is in the control circuit and does not set rotation. The neutral and ground do not carry the rotating field and must never be exchanged.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: reversing three-phase motors",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-048",
+  "question": "A customer wants a DC shunt motor to run in the opposite direction. Which change does it correctly?",
+  "options": [
+   "Reverse both supply leads so that armature and field are reversed together",
+   "Reverse both the armature connections and the shunt field connections",
+   "Reverse the armature connections and leave the field connections as they are",
+   "Move the field rheostat from one end of its range to the other end"
+  ],
+  "answer": 2,
+  "explanation": "Torque follows the product of flux and armature current, so reversing only one of them reverses rotation. Swapping the supply leads, or reversing both windings, changes both and leaves torque in the same direction. The rheostat changes field strength and therefore speed, not direction.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: reversing DC motors",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-049",
+  "question": "A split-phase motor on a small grinder runs, but turns opposite to what the job needs. How is it reversed?",
+  "options": [
+   "Interchange the two supply leads going to the motor terminal box",
+   "Interchange both the main winding leads and the starting winding leads",
+   "Interchange the two leads of the starting winding with respect to the main",
+   "Connect a larger capacitor in parallel with the main running winding"
+  ],
+  "answer": 2,
+  "explanation": "Rotation depends on the current direction in the starting winding relative to the main winding, so reversing one of them alone reverses the motor. Swapping the supply leads, or both windings, keeps their relation. A capacitor across the main winding does not reverse the field.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: single-phase motors",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-050",
+  "question": "A capacitor-start motor on an air compressor only hums at start. With the power off, the pulley turns freely by hand. When spun by hand and energized, it runs up to speed. Where should you look first?",
+  "options": [
+   "The starting circuit: capacitor, centrifugal switch and start winding",
+   "The main winding: an open circuit in the running coils of the stator",
+   "The rotor: a cracked end ring that stops the motor developing torque",
+   "The bearings: a seized shaft that holds the rotor until it is pushed"
+  ],
+  "answer": 0,
+  "explanation": "Running once spun shows the main winding and rotor work, but there is no starting torque, so the fault is in the starting circuit. An open main winding would not let it run at all. A broken rotor would make it weak while running too. A pulley that turns freely rules out a seized bearing.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: single-phase motor faults",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-051",
+  "question": "An apprentice asks why the belt of a DC series motor should be replaced by a direct coupling on a hoist. What is the main reason?",
+  "options": [
+   "A broken belt unloads the motor, and its speed can rise dangerously",
+   "A belt drive lowers the back emf, and the armature current rises",
+   "A belt drive reverses the field current, and the motor turns back",
+   "A slipping belt weakens the field, and the motor loses its torque"
+  ],
+  "answer": 0,
+  "explanation": "In a series motor the field current is the load current. With no load the current and flux become very small, so speed climbs to destructive values; a belt can break or slip off and remove the load. Belts do not reverse field current or change back emf directly, and loss of torque is not the hazard.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: DC series motor",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-052",
+  "question": "A DC shunt generator driven at rated speed builds up almost no voltage, only a few volts. The field circuit is continuous. Which cause fits best?",
+  "options": [
+   "The armature has more conductors than the field poles were designed for",
+   "The field rheostat is set to its lowest resistance in the field circuit",
+   "The field is connected so that its current opposes the residual magnetism",
+   "The load switch is open so that no current flows to the external circuit"
+  ],
+  "answer": 2,
+  "explanation": "A self-excited generator starts from residual flux. If the field connection opposes it, the small voltage cannot build up; reversing the field leads cures it. An open load switch actually helps build-up. Low rheostat resistance gives more field current. The winding count was fixed by design and does not stop build-up.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: generator self-excitation",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-053",
+  "question": "An induction motor's nameplate reads $1\\,160\\text{ rpm}$ at $60\\text{ Hz}$. How many poles does its stator have?",
+  "options": [
+   "$6$",
+   "$8$",
+   "$12$",
+   "$3$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $n = 1\\,160$ rpm, $f = 60$ Hz\nFormula: full-load speed is just below $N_s = 120f/P$\nSubstitution: nearest $N_s$ above $1\\,160$ is $1\\,200$ rpm, so $P = 7200/1200$\nAnswer: $6$\n$3$ counts pole pairs rather than poles. $8$ takes the next lower synchronous speed, $900$ rpm, which is below the running speed. $12$ doubles the number of poles.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: synchronous speed and poles",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-054",
+  "question": "What is shown in the picture, and what is the electrician most likely to find wrong with it if the motor is weak, runs below speed under load and the stator tests good?",
+  "options": [
+   "A squirrel-cage rotor; broken or cracked bars or end rings",
+   "A wound rotor; open resistors in the external starter bank",
+   "An alternator field; shorted turns on its salient pole coils",
+   "A DC armature; burnt segments on its copper commutator"
+  ],
+  "answer": 0,
+  "explanation": "The picture shows a cage rotor: a laminated core with bars joined by end rings and no terminals. Cracked bars or rings cut the rotor current, giving low torque and excess slip. There are no slip rings for external resistors, no commutator, and no field coils.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: squirrel-cage rotor",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t07.svg",
+   "alt": "A cylindrical laminated core on a shaft with slanted bars joined by a ring at each end"
+  }
+ },
+ {
+  "id": "mtec-055",
+  "question": "A crane uses a motor with the rotor shown, and it must start a heavy load with low line current. How is this normally done?",
+  "options": [
+   "Insert resistance through the slip rings, then cut it out as speed rises",
+   "Short the slip rings at standstill, then insert resistance when running",
+   "Feed direct current to the slip rings so that the rotor locks into step",
+   "Reverse two of the slip ring leads so that starting torque is doubled"
+  ],
+  "answer": 0,
+  "explanation": "This is a wound rotor. External resistance in the rotor circuit lowers starting current and raises starting torque, and is cut out as the motor speeds up. Doing it the other way gives high starting current. DC on the rings would make it behave like a synchronous machine, not an induction motor start. Swapping rotor leads does not double torque.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: wound-rotor motor",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t08.svg",
+   "alt": "A wound core on a shaft with three rings at one end touched by blocks"
+  }
+ },
+ {
+  "id": "mtec-056",
+  "question": "The part shown sparks heavily at the brushes while running. After locking out, which check is the most sensible first step?",
+  "options": [
+   "Look at brush length and spring pressure and at the surface of the segments",
+   "Grease the copper segments so that the brushes can slide with less friction",
+   "Fit brushes of a much harder grade than the maker specified for the motor",
+   "Lift half of the brushes so that the current is carried by the remaining ones"
+  ],
+  "answer": 0,
+  "explanation": "Sparking at a commutator most often comes from worn or wrongly seated brushes, weak springs, or a rough or dirty surface with high mica. Grease causes arcing and flashover. An unspecified grade can damage the segments. Removing brushes overloads the others.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: DC armature care",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t09.svg",
+   "alt": "A wound core on a shaft with a cylinder of copper segments at one end and blocks resting on it"
+  }
+ },
+ {
+  "id": "mtec-057",
+  "question": "A transformer that works well on $230\\text{ V}$ AC is connected to a $230\\text{ V}$ battery bank. What happens?",
+  "options": [
+   "The secondary gives the same voltage as on AC while the battery stays charged",
+   "A large current flows in the primary and there is no steady secondary voltage",
+   "No current flows in the primary, so the transformer simply stays idle",
+   "The secondary voltage doubles, since DC has no zero crossings to lose"
+  ],
+  "answer": 1,
+  "explanation": "Steady DC makes no changing flux, so nothing is induced in the secondary and only the low winding resistance limits the primary current, which overheats the coil. It cannot give AC-like output, cannot double, and certainly draws current.",
+  "difficulty": "medium",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: transformer principle",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mtec-058",
+  "question": "A $400/230\\text{ V}$ single-phase transformer draws $9.0\\text{ A}$ at its primary while its secondary supplies $14.6\\text{ A}$ to resistive heaters at $230\\text{ V}$. What is the efficiency, taking the primary power factor as unity?",
+  "options": [
+   "$61.6\\%$",
+   "$6.7\\%$",
+   "$57.5\\%$",
+   "$93.3\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: input $400$ V, $9.0$ A; output $230$ V, $14.6$ A\nFormula: $\\eta = \\dfrac{V_2 I_2}{V_1 I_1}$\nSubstitution: $3358/3600$\nAnswer: $93.3\\%$\n$57.5\\%$ compares only the two voltages. $61.6\\%$ compares only the two currents. $6.7\\%$ is the share of input lost, not the efficiency.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: transformer efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-059",
+  "question": "A wye-connected motor is rated $400\\text{ V}$ line to line. What voltage does each stator winding get while it runs?",
+  "options": [
+   "$231\\text{ V}$",
+   "$133\\text{ V}$",
+   "$693\\text{ V}$",
+   "$400\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_L = 400$ V, wye\nFormula: $V_{ph} = V_L/\\sqrt{3}$\nSubstitution: $400/1.732$\nAnswer: $231\\text{ V}$\n$400\\text{ V}$ assumes each winding spans two lines, which is the delta case. $693\\text{ V}$ multiplies by $\\sqrt{3}$ instead of dividing. $133\\text{ V}$ shares the line voltage among three windings.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: motor winding connection",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-060",
+  "question": "A six-lead motor nameplate shows $230\\text{ V}$ delta and $400\\text{ V}$ wye. The site supply is $400\\text{ V}$, three phase. What happens if the electrician links it in delta?",
+  "options": [
+   "Each winding gets about $1.7$ times its rating and the motor overheats",
+   "The windings get their rated voltage but the motor turns the other way",
+   "Each winding gets about $0.58$ times its rating and torque is very low",
+   "The motor runs normally, only drawing less current than on wye"
+  ],
+  "answer": 0,
+  "explanation": "The windings are rated $230$ V each. Delta on a $400$ V line puts $400$ V across each, about $1.7$ times, causing saturation, high current and burnout. The $0.58$ case is wye on a $230$ V line. The connection does not decide direction, and it will not run normally.",
+  "difficulty": "hard",
+  "topic": "Electrical machines",
+  "reference": "Electrical machines: dual-voltage motors",
+  "category": "theory",
+  "math": true
  }
 ]
