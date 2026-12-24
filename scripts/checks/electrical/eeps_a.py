@@ -116,3 +116,114 @@ def eeps_014():
     q = 100e-6 * 200
     v = q / 400e-6
     return 0.5 * 100e-6 * 200 ** 2 - 0.5 * 400e-6 * v ** 2
+
+
+def _wire(i, r):
+    """Flux density of a long straight conductor, by summing Biot-Savart pieces."""
+    return _integral(lambda a: _MU * i * cos(a) / (4 * pi * r), -pi / 2, pi / 2)
+
+
+def eeps_016():
+    return _wire(10e3, 0.2) * 10e3
+
+
+def eeps_017():
+    return abs(_wire(60, 0.1) - _wire(40, 0.1)) * 1e6
+
+
+def eeps_018():
+    one = _integral(lambda a: _MU * 2 * 0.08 * 0.08 / (4 * pi * 0.08 ** 3), 0.0, 2 * pi)
+    return 50 * one * 1e6
+
+
+def eeps_019():
+    h = 500 * 1.2 / (2 * pi * 0.10)
+    return _MU * 800 * h
+
+
+def eeps_020():
+    phi = 1.0 * 1e-3                       # per 1e-3 m2
+    r_core = 0.40 / (_MU * 2000 * 1e-3)
+    r_gap = 0.001 / (_MU * 1e-3)
+    return phi * (r_core + r_gap) / 500
+
+
+def eeps_021():
+    v, i = solve([('V', 'a', 0, 600), ('R', 'a', 'b', 1e5), ('R', 'b', 0, 4e5), ('R', 'b', 0, 4e5)])
+    return i[2] * 1000
+
+
+def eeps_022():
+    r = 0.30 / (_MU * 1000 * 4e-4)
+    return 200 * (200 / r) * 1000
+
+
+def eeps_024():
+    b = (0.8 * cos(pi / 6), 0.8 * sin(pi / 6))
+    current = (25 * 0.6, 0.0)
+    return abs(current[0] * b[1] - current[1] * b[0])
+
+
+def eeps_025():
+    q, m = 1.602e-19, 9.109e-31
+    v = sqrt(2 * q * 2000 / m)
+    return m * v / (q * 5e-3) * 100
+
+
+def eeps_026():
+    plane = pi / 3                          # plane of coil to field
+    energy = lambda a: -100 * 3 * 0.02 * 0.5 * cos(a)
+    a, h = pi / 2 - plane, 1e-6
+    return abs(energy(a + h) - energy(a - h)) / (2 * h)
+
+
+def eeps_027():
+    kh, ke = 80 / 50, 40 / 50 ** 2
+    return kh * 60 + ke * 60 ** 2
+
+
+def eeps_030():
+    flux = lambda t: 4e-3 * sin(377 * t)
+    h = 1e-7
+    return max(abs(150 * (flux(t + h) - flux(t - h)) / (2 * h)) for t in [k * 1e-5 for k in range(2000)])
+
+
+def eeps_031():
+    vx, vy = 12 * cos(pi / 3), 12 * sin(pi / 3)     # field along x, rod along z
+    return abs(0.4 * vy - 0.0 * vx) * 0.5
+
+
+def eeps_032():
+    w = 300 * 2 * pi / 60
+    return _integral(lambda r: 0.5 * w * r, 0.0, 0.4)
+
+
+def eeps_034():
+    return _root(lambda m: (30 - 2 * m) - (14 + 2 * m), 0.0, 20.0)
+
+
+def eeps_035():
+    m = (202 - 40 - 90) / 2
+    return m / sqrt(40 * 90)
+
+
+def eeps_036():
+    return 400 * 0.70 * 0.6e-3 / 5 * 1000
+
+
+def eeps_037():
+    energy = lambda g: 2 * (1.2 ** 2 / (2 * _MU)) * 0.01 * g
+    return (energy(0.002) - energy(0.001)) / 0.001 / 1000
+
+
+def eeps_038():
+    # LC circuit: peak capacitor voltage after the switch opens
+    w = 1 / sqrt(0.5 * 2e-6)
+    s = [20.0, 0.0]
+    f = lambda t, y: [-y[1] / 0.5, y[0] / 2e-6]
+    s = _rk4(f, 0.0, s, pi / (2 * w), 4000)
+    return s[1] / 1000
+
+
+def eeps_039():
+    return 3e8 / sqrt(2.25) / 1e6

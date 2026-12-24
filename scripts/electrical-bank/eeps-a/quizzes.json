@@ -390,5 +390,428 @@
   "topic": "Electromagnetism",
   "reference": "Electromagnetism: electrostatic shielding",
   "category": "theory"
+ },
+ {
+  "id": "eeps-016",
+  "question": "During a fault, two long parallel busbars $20\\text{ cm}$ apart in air carry $10\\text{ kA}$ each in opposite directions. What force per metre acts on each bar? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$500\\text{ N/m}$",
+   "$314\\text{ N/m}$",
+   "$50.0\\text{ N/m}$",
+   "$100\\text{ N/m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $I_1 = I_2 = 10^4$ A, $d = 0.2$ m\nFormula: $F/l = \\dfrac{\\mu_0 I_1I_2}{2\\pi d}$ (repulsion for opposite currents)\nSubstitution: $2 \\times 10^{-7} \\times 10^8/0.2$\nAnswer: $100$ N/m\n$50.0\\text{ N/m}$ uses $4\\pi d$ in the denominator. $500\\text{ N/m}$ divides by $d^2$. $314\\text{ N/m}$ leaves out $\\pi$, using $\\mu_0 I^2/2d$.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: force between conductors",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-017",
+  "question": "Two long parallel conductors $20\\text{ cm}$ apart carry $40\\text{ A}$ and $60\\text{ A}$ in the same direction. What is the flux density midway between them? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$40.0\\text{ µT}$",
+   "$20.0\\text{ µT}$",
+   "$200\\text{ µT}$",
+   "$120\\text{ µT}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: midpoint is $0.1$ m from each\nFormula: $B = \\mu_0 I/2\\pi r$; for like currents the two fields oppose between the wires\nSubstitution: $B = 2 \\times 10^{-7}(60 - 40)/0.1$\nAnswer: $B = 40.0\\,\\mu$T\n$200\\text{ µT}$ adds the fields, which applies to opposite currents. $20.0\\text{ µT}$ uses $r = 0.2$ m, the full spacing. $120\\text{ µT}$ counts only the larger current.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: field of parallel conductors",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-018",
+  "question": "A flat circular coil of $50$ turns and $8\\text{ cm}$ radius carries $2\\text{ A}$. What is the flux density at its centre? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$250\\text{ µT}$",
+   "$785\\text{ µT}$",
+   "$15.7\\text{ µT}$",
+   "$393\\text{ µT}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N = 50$, $R = 0.08$ m, $I = 2$ A\nFormula: $B = \\mu_0 NI/2R$\nSubstitution: $B = 4\\pi \\times 10^{-7}(100)/0.16$\nAnswer: $B = 785\\,\\mu$T\n$250\\text{ µT}$ uses the straight conductor formula $\\mu_0 NI/2\\pi R$. $393\\text{ µT}$ puts the diameter in place of the radius. $15.7\\text{ µT}$ ignores the number of turns.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: field of a coil",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-019",
+  "question": "A toroid of mean radius $10\\text{ cm}$ has $500$ turns carrying $1.2\\text{ A}$ on a core of constant relative permeability $800$. What is the flux density in the core? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$0.00120\\text{ T}$",
+   "$0.480\\text{ T}$",
+   "$6.03\\text{ T}$",
+   "$0.960\\text{ T}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $NI = 600$ At, $l = 2\\pi(0.10) = 0.628$ m\nFormula: $B = \\mu_0\\mu_r NI/l$\nSubstitution: $B = 4\\pi \\times 10^{-7}(800)(955)$\nAnswer: $B = 0.960$ T\n$6.03\\text{ T}$ uses the radius as the path length. $0.480\\text{ T}$ uses twice the path length. $0.00120\\text{ T}$ omits the relative permeability.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: toroidal magnetic circuit",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-020",
+  "question": "A core with an iron path of $40\\text{ cm}$ ($\\mu_r = 2\\,000$) and a $1\\text{ mm}$ air gap has a $500$-turn coil. What current gives $1.0\\text{ T}$ in the gap? Neglect fringing and leakage; $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$638\\text{ A}$",
+   "$0.318\\text{ A}$",
+   "$1.91\\text{ A}$",
+   "$1.59\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $B = 1.0$ T, same area in iron and gap\nFormula: $NI = \\dfrac{B}{\\mu_0\\mu_r}l_i + \\dfrac{B}{\\mu_0}g$\nSubstitution: $NI = 159 + 796 = 955$ At\nAnswer: $I = 1.91$ A\n$1.59\\text{ A}$ counts only the gap. $0.318\\text{ A}$ counts only the iron. $638\\text{ A}$ treats the whole $401$ mm path as air.",
+  "difficulty": "hard",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: magnetic circuit with air gap",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-021",
+  "question": "A symmetrical three-limb core carries its $600\\text{ At}$ coil on the centre limb. The centre limb reluctance is $1 \\times 10^5\\text{ At/Wb}$ and each outer path is $4 \\times 10^5\\text{ At/Wb}$. What flux passes through one outer limb?",
+  "options": [
+   "$1.00\\text{ mWb}$",
+   "$0.667\\text{ mWb}$",
+   "$2.00\\text{ mWb}$",
+   "$1.20\\text{ mWb}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: two equal outer paths in parallel\nFormula: $\\mathcal{R} = \\mathcal{R}_c + \\mathcal{R}_o/2$; each outer limb takes half the flux\nSubstitution: $\\Phi = 600/(3 \\times 10^5) = 2$ mWb, halved\nAnswer: $1.00$ mWb\n$2.00\\text{ mWb}$ is the centre limb flux. $0.667\\text{ mWb}$ adds all three reluctances in series. $1.20\\text{ mWb}$ ignores the second outer path.",
+  "difficulty": "hard",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: parallel magnetic circuits",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-022",
+  "question": "A closed core has a mean path of $30\\text{ cm}$, a cross section of $4\\text{ cm}^2$ and $\\mu_r = 1\\,000$. A $200$-turn winding is placed on it. What is its inductance? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$0.335\\text{ mH}$",
+   "$0.0670\\text{ mH}$",
+   "$10.7\\text{ mH}$",
+   "$67.0\\text{ mH}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $l = 0.30$ m, $A = 4 \\times 10^{-4}$ m$^2$, $N = 200$\nFormula: $L = \\mu_0\\mu_r N^2A/l$\nSubstitution: $\\mathcal{R} = 5.97 \\times 10^5$ At/Wb; $L = 40\\,000/\\mathcal{R}$\nAnswer: $L = 67.0$ mH\n$10.7\\text{ mH}$ takes $30$ cm as the mean radius, making the path $2\\pi$ times longer. $0.335\\text{ mH}$ uses $N$ instead of $N^2$. $0.0670\\text{ mH}$ omits the relative permeability.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: self inductance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-023",
+  "question": "A small air gap is cut in the iron core of a coil that is being driven toward saturation. What is the effect?",
+  "options": [
+   "Inductance falls, and saturation needs a smaller current",
+   "Inductance falls, and saturation needs a larger current",
+   "Inductance rises, and saturation needs a smaller current",
+   "Inductance rises, and saturation needs a larger current"
+  ],
+  "answer": 1,
+  "explanation": "The gap adds a large linear reluctance, so for the same ampere-turns there is less flux: $L = N^2/\\mathcal{R}$ drops and the current needed to reach the saturation flux density rises.\nInductance cannot rise when reluctance increases. A lower saturation current would mean more flux per ampere, which contradicts the higher reluctance.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: air gaps",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-024",
+  "question": "A straight conductor $0.60\\text{ m}$ long carries $25\\text{ A}$ and makes $30^\\circ$ with a uniform field of $0.80\\text{ T}$. What force acts on it?",
+  "options": [
+   "$12.0\\text{ N}$",
+   "$6.93\\text{ N}$",
+   "$6.00\\text{ N}$",
+   "$10.4\\text{ N}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\theta = 30^\\circ$ between conductor and field\nFormula: $F = BIl\\sin\\theta$\nSubstitution: $F = 0.8(25)(0.6)(0.5)$\nAnswer: $F = 6.00$ N\n$10.4\\text{ N}$ uses $\\cos\\theta$. $12.0\\text{ N}$ takes the conductor as perpendicular to the field. $6.93\\text{ N}$ uses $\\tan\\theta$.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: force on a conductor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-025",
+  "question": "An electron accelerated from rest through $2\\text{ kV}$ enters a $5\\text{ mT}$ field at right angles. What is the radius of its path? Take $e = 1.602 \\times 10^{-19}\\text{ C}$ and $m = 9.109 \\times 10^{-31}\\text{ kg}$.",
+  "options": [
+   "$2.13\\text{ cm}$",
+   "$6.03\\text{ cm}$",
+   "$3.02\\text{ cm}$",
+   "$4.27\\text{ cm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V = 2000$ V, $B = 0.005$ T\nFormula: $\\tfrac12 mv^2 = eV$, $r = mv/eB$\nSubstitution: $v = 2.65 \\times 10^7$ m/s\nAnswer: $r = 3.02$ cm\n$2.13\\text{ cm}$ uses $mv^2 = eV$. $4.27\\text{ cm}$ uses $v^2 = 4eV/m$. $6.03\\text{ cm}$ gives the diameter.",
+  "difficulty": "hard",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: motion of charge in a field",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-026",
+  "question": "A $100$-turn coil of area $0.020\\text{ m}^2$ carries $3\\text{ A}$ in a $0.50\\text{ T}$ field. The plane of the coil makes $60^\\circ$ with the field. What torque acts on it?",
+  "options": [
+   "$0.0150\\text{ N·m}$",
+   "$3.00\\text{ N·m}$",
+   "$2.60\\text{ N·m}$",
+   "$1.50\\text{ N·m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: the coil normal is $90^\\circ - 60^\\circ = 30^\\circ$ from the field\nFormula: $T = NIAB\\sin\\theta$, $\\theta$ between normal and field\nSubstitution: $T = 100(3)(0.02)(0.5)\\sin 30^\\circ$\nAnswer: $T = 1.50$ N·m\n$2.60\\text{ N·m}$ uses the plane angle of $60^\\circ$ as $\\theta$. $3.00\\text{ N·m}$ is the maximum torque, with no angle factor. $0.0150\\text{ N·m}$ omits the number of turns.",
+  "difficulty": "hard",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: torque on a coil",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-027",
+  "question": "At $50\\text{ Hz}$ a core has $80\\text{ W}$ of hysteresis loss and $40\\text{ W}$ of eddy current loss. What is the total core loss at $60\\text{ Hz}$ with the same peak flux density?",
+  "options": [
+   "$154\\text{ W}$",
+   "$173\\text{ W}$",
+   "$120\\text{ W}$",
+   "$144\\text{ W}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f$ ratio $1.2$, $B_m$ unchanged\nFormula: $P_h \\propto f$, $P_e \\propto f^2$\nSubstitution: $80(1.2) + 40(1.44) = 96 + 57.6$\nAnswer: $154$ W\n$144\\text{ W}$ scales both losses with $f$. $173\\text{ W}$ scales both with $f^2$. $120\\text{ W}$ assumes core loss does not depend on frequency.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: core losses",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-028",
+  "question": "A core is rebuilt with laminations of half the thickness, at the same frequency and peak flux density. What happens to its losses?",
+  "options": [
+   "Eddy loss rises about twofold; hysteresis loss is unchanged",
+   "Eddy loss drops to about a quarter; hysteresis is unchanged",
+   "Eddy loss drops to about a half; hysteresis drops to a half",
+   "Hysteresis drops to about a quarter; eddy loss is unchanged"
+  ],
+  "answer": 1,
+  "explanation": "Eddy current loss varies as the square of lamination thickness, while hysteresis depends on the material, frequency and flux density.\nThinner sheets do not reduce the loop area, so hysteresis does not change. Eddy loss falls with the square, not in proportion, and it certainly does not rise.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: core losses",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-029",
+  "question": "Which hysteresis behaviour suits a material intended for a permanent magnet?",
+  "options": [
+   "High remanence together with high coercivity",
+   "High resistivity together with very low remanence",
+   "High permeability together with low coercivity",
+   "Low remanence together with a narrow loop"
+  ],
+  "answer": 0,
+  "explanation": "A permanent magnet must keep a large flux density after magnetizing and resist demagnetizing fields, so it needs both high $B_r$ and high $H_c$.\nHigh permeability with low coercivity and a narrow loop describe soft materials for transformer cores. Low remanence leaves little magnetism; resistivity matters for eddy loss, not for retention.",
+  "difficulty": "easy",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: magnetic materials",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-030",
+  "question": "The flux linking a $150$-turn coil is $\\phi = 4\\sin(377t)\\text{ mWb}$. What is the peak value of the induced voltage?",
+  "options": [
+   "$1.51\\text{ V}$",
+   "$160\\text{ V}$",
+   "$36.0\\text{ V}$",
+   "$226\\text{ V}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $N = 150$, $\\Phi_m = 4$ mWb, $\\omega = 377$ rad/s\nFormula: $e = -N\\,d\\phi/dt$, so $E_m = N\\omega\\Phi_m$\nSubstitution: $E_m = 150(377)(0.004)$\nAnswer: $226$ V\n$160\\text{ V}$ is the rms value. $36.0\\text{ V}$ uses $f = 60$ in place of $\\omega$. $1.51\\text{ V}$ leaves out the number of turns.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: Faraday's law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-031",
+  "question": "A $0.50\\text{ m}$ rod moves at $12\\text{ m/s}$ in a $0.40\\text{ T}$ field. The rod is perpendicular to both the field and its velocity, and the velocity makes $60^\\circ$ with the field. What emf is induced?",
+  "options": [
+   "$1.04\\text{ V}$",
+   "$2.08\\text{ V}$",
+   "$2.40\\text{ V}$",
+   "$1.20\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\theta = 60^\\circ$ between velocity and field\nFormula: $e = Blv\\sin\\theta$\nSubstitution: $0.4(0.5)(12)(0.866)$\nAnswer: $e = 2.08$ V\n$1.20\\text{ V}$ uses $\\cos 60^\\circ$. $2.40\\text{ V}$ ignores the angle. $1.04\\text{ V}$ also halves the result, as if averaging over a rotating rod.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: motional emf",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-032",
+  "question": "A $0.40\\text{ m}$ metal rod rotates at $300\\text{ rpm}$ about one end, in a plane normal to a $0.50\\text{ T}$ field. What emf appears between its ends?",
+  "options": [
+   "$12.0\\text{ V}$",
+   "$0.200\\text{ V}$",
+   "$1.26\\text{ V}$",
+   "$2.51\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\omega = 300(2\\pi/60) = 31.42$ rad/s\nFormula: $e = \\int_0^l B\\omega r\\,dr = \\tfrac12 B\\omega l^2$\nSubstitution: $0.5(0.5)(31.42)(0.16)$\nAnswer: $e = 1.26$ V\n$2.51\\text{ V}$ applies the tip speed to the whole rod. $12.0\\text{ V}$ uses rpm as if it were rad/s. $0.200\\text{ V}$ uses revolutions per second in place of $\\omega$.",
+  "difficulty": "hard",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: motional emf",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-033",
+  "question": "The north pole of a magnet is moved toward a closed copper ring along the ring's axis. Seen from the magnet, which way does the induced current flow, and what force does the ring feel?",
+  "options": [
+   "Counterclockwise, and the ring is pulled toward the magnet",
+   "Clockwise, and the ring is pushed away from the magnet",
+   "Clockwise, and the ring is pulled toward the magnet",
+   "Counterclockwise, and the ring is pushed away from the magnet"
+  ],
+  "answer": 3,
+  "explanation": "By Lenz's law the ring opposes the growing flux, so its face toward the magnet becomes a north pole. A north face corresponds to counterclockwise current seen from that side, and like poles repel.\nClockwise current would make a south face, which aids the flux change and attracts, contrary to Lenz's law. A counterclockwise north face cannot attract a north pole.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: Lenz's law",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-034",
+  "question": "Two coupled coils in series measure $30\\text{ mH}$ when their fluxes aid and $14\\text{ mH}$ when they oppose. What is their mutual inductance?",
+  "options": [
+   "$4.00\\text{ mH}$",
+   "$16.0\\text{ mH}$",
+   "$8.00\\text{ mH}$",
+   "$11.0\\text{ mH}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $L_a = 30$, $L_o = 14$ mH\nFormula: $L = L_1 + L_2 \\pm 2M$, so $M = (L_a - L_o)/4$\nSubstitution: $M = 16/4$\nAnswer: $M = 4.00$ mH\n$8.00\\text{ mH}$ divides by $2$. $16.0\\text{ mH}$ stops at the difference. $11.0\\text{ mH}$ divides the sum of the readings by $4$.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: mutual inductance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-035",
+  "question": "Coils of $40\\text{ mH}$ and $90\\text{ mH}$ connected in series aiding measure $202\\text{ mH}$. What is the coefficient of coupling?",
+  "options": [
+   "$1.20$",
+   "$0.360$",
+   "$0.600$",
+   "$0.277$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $L_1 = 40$, $L_2 = 90$, $L_a = 202$ mH\nFormula: $L_a = L_1 + L_2 + 2M$, $k = M/\\sqrt{L_1L_2}$\nSubstitution: $M = 36$ mH; $k = 36/60$\nAnswer: $k = 0.600$\n$1.20$ forgets the factor $2$ on $M$. $0.277$ divides $M$ by $L_1 + L_2$. $0.360$ gives $k^2$.",
+  "difficulty": "hard",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: coupling coefficient",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-036",
+  "question": "A current of $5\\text{ A}$ in coil 1 produces $0.60\\text{ mWb}$, of which $70\\%$ links coil 2 of $400$ turns. What is the mutual inductance?",
+  "options": [
+   "$48.0\\text{ mH}$",
+   "$33.6\\text{ mH}$",
+   "$16.8\\text{ mH}$",
+   "$14.4\\text{ mH}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\Phi_{21} = 0.7(0.60) = 0.42$ mWb, $N_2 = 400$, $I_1 = 5$ A\nFormula: $M = N_2\\Phi_{21}/I_1$\nSubstitution: $400(0.42 \\times 10^{-3})/5$\nAnswer: $M = 33.6$ mH\n$48.0\\text{ mH}$ counts all of the flux as linking coil 2. $14.4\\text{ mH}$ uses the $30\\%$ leakage flux. $16.8\\text{ mH}$ halves the result, borrowing the factor from the energy formula.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: mutual inductance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-037",
+  "question": "A U-shaped lifting magnet holds a steel bar across both pole faces. Each face is $0.010\\text{ m}^2$ with $1.2\\text{ T}$ crossing it. What total holding force is produced? Use $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$.",
+  "options": [
+   "$9.55\\text{ kN}$",
+   "$22.9\\text{ kN}$",
+   "$5.73\\text{ kN}$",
+   "$11.5\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: two faces, $B = 1.2$ T\nFormula: $F = 2 \\times \\dfrac{B^2A}{2\\mu_0}$\nSubstitution: $2(1.44)(0.01)/(8\\pi \\times 10^{-7})$\nAnswer: $11.5$ kN\n$5.73\\text{ kN}$ counts one pole face only. $22.9\\text{ kN}$ omits the $2$ in $2\\mu_0$. $9.55\\text{ kN}$ uses $B$ instead of $B^2$.",
+  "difficulty": "hard",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: force of an electromagnet",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-038",
+  "question": "A $0.5\\text{ H}$ coil carrying $20\\text{ A}$ is suddenly disconnected from its source, leaving it in a closed loop with only a $2\\,\\mu\\text{F}$ capacitance. Neglecting resistance, what peak voltage appears across the capacitance?",
+  "options": [
+   "$10.0\\text{ kV}$",
+   "$7.07\\text{ kV}$",
+   "$14.1\\text{ kV}$",
+   "$5.00\\text{ kV}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $L = 0.5$ H, $I = 20$ A, $C = 2\\,\\mu$F\nFormula: all magnetic energy becomes electric: $\\tfrac12 LI^2 = \\tfrac12 CV^2$\nSubstitution: $V = 20\\sqrt{0.5/(2 \\times 10^{-6})}$\nAnswer: $V = 10.0$ kV\n$7.07\\text{ kV}$ omits the $\\tfrac12$ on the capacitor side. $14.1\\text{ kV}$ omits the $\\tfrac12$ on the inductor side. $5.00\\text{ kV}$ assumes half the energy is lost, although there is no resistance, and also drops the $\\tfrac12$.",
+  "difficulty": "hard",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: stored magnetic energy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-039",
+  "question": "A lossless cable has insulation of relative permittivity $2.25$ and relative permeability $1$. What is the wavelength of a $1\\text{ MHz}$ signal in it? Use $c = 3 \\times 10^8\\text{ m/s}$.",
+  "options": [
+   "$450\\text{ m}$",
+   "$133\\text{ m}$",
+   "$200\\text{ m}$",
+   "$300\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\varepsilon_r = 2.25$, $f = 1$ MHz\nFormula: $v = c/\\sqrt{\\varepsilon_r\\mu_r}$, $\\lambda = v/f$\nSubstitution: $v = 2 \\times 10^8$ m/s\nAnswer: $\\lambda = 200$ m\n$300\\text{ m}$ is the free space wavelength. $133\\text{ m}$ divides by $\\varepsilon_r$ instead of its square root. $450\\text{ m}$ multiplies by $1.5$ instead of dividing.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: wave propagation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-040",
+  "question": "While a capacitor charges, a magnetic field is found around the gap between its plates, where no charge crosses. Which term in Maxwell's equations accounts for it?",
+  "options": [
+   "The divergence condition $\\nabla \\cdot B = 0$",
+   "The displacement current term $\\varepsilon\\,\\partial E/\\partial t$",
+   "The induced field term $-\\partial B/\\partial t$",
+   "The conduction current term $\\sigma E$"
+  ],
+  "answer": 1,
+  "explanation": "Maxwell added $\\partial D/\\partial t$ to Ampere's law: the changing electric field in the gap produces a magnetic field just as a current does.\n$-\\partial B/\\partial t$ is Faraday's law, which gives an electric field. No conduction current exists in an ideal dielectric gap. $\\nabla \\cdot B = 0$ states there are no magnetic charges and gives no source for the field.",
+  "difficulty": "medium",
+  "topic": "Electromagnetism",
+  "reference": "Electromagnetism: Maxwell's equations",
+  "category": "theory",
+  "math": true
  }
 ]
