@@ -146,10 +146,45 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
       weights: { CSTR: 35, CMST: 35, CHGE: 30 },
     },
   },
+  // Items, hours and weights: docs/research/electrical/overview.md (Board Res. No. 40 s. 2024, Sept 2026 program).
+  ree: {
+    id: 'ree',
+    name: 'Registered Electrical Engineers Licensure Exam',
+    short: 'REELE',
+    issuer: 'PRC Board of Electrical Engineering',
+    subjects: ['EMAT', 'ESAS', 'EEPS'],
+    calculator: 'scientific',
+    mock: {
+      items: 100,
+      minutes: 300,
+      paperMinutes: { EMAT: 300, ESAS: 240, EEPS: 360 },
+      passing: 70,
+      minPaper: 50,
+      papers: { EMAT: 100, ESAS: 100, EEPS: 100 },
+      weights: { EMAT: 25, ESAS: 30, EEPS: 45 },
+    },
+  },
+  rme: {
+    id: 'rme',
+    name: 'Registered Master Electricians Licensure Exam',
+    short: 'RMELE',
+    issuer: 'PRC Board of Electrical Engineering',
+    subjects: ['MTEC', 'MPEC'],
+    calculator: 'scientific',
+    mock: {
+      items: 50,
+      minutes: 240,
+      paperMinutes: { MTEC: 240, MPEC: 240 },
+      passing: 70,
+      minPaper: 50,
+      papers: { MTEC: 50, MPEC: 50 },
+      weights: { MTEC: 50, MPEC: 50 },
+    },
+  },
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));

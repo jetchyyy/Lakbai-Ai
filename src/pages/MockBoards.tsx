@@ -17,7 +17,7 @@ import { recordStudyActivity } from '../lib/activity';
 import { recordEvents } from '../game/store';
 import { AVAILABLE_BOARDS, loadPaper } from '../data/mockBoards';
 import { AVAILABLE_LET_BOARDS, loadLetPaper } from '../data/mockBoards/let';
-import { AVAILABLE_CIVIL_BOARDS, loadCivilPaper } from '../data/mockBoards/civil';
+import { availableEngineeringBoards, loadEngineeringPaper } from '../data/mockBoards/engineering';
 import { loadSubjects } from '../data/content';
 import { QUESTIONS_BY_SUBJECT } from '../data/questionBank';
 import {
@@ -60,23 +60,12 @@ import {
   type LetPaper,
 } from '../lib/letBoards';
 import {
-  CIVIL_BOARDS_KEY,
-  CIVIL_BOARD_COUNT,
-  CIVIL_DAYS,
-  CIVIL_PAPERS,
-  CIVIL_PASS_AVERAGE,
-  CIVIL_PASS_MINIMUM,
-  CIVIL_WEIGHTS,
-  civilBoardDone,
-  civilBoardLock,
-  civilBoardTier,
-  civilNextPaper,
-  civilPaperItems,
-  civilPaperSeconds,
-  civilResult,
-  type CivilBoardsProgress,
-  type CivilPaper,
-} from '../lib/civilBoards';
+  ENGINEERING_BOARD_COUNT,
+  engineeringBoards,
+  isEngineeringBoardId,
+  type EngineeringBoardId,
+  type EngineeringProgress,
+} from '../lib/engineeringBoards';
 import type { Question, Situation, SubjectCode } from '../types';
 
 type BoardItem = Question & { situation?: string; situationNo?: number };
@@ -106,11 +95,12 @@ function itemsOf(data: Situation[]): BoardItem[] {
   return data.flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
 }
 
-/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET and Civil mock boards. */
+/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET and engineering mock boards. */
 export const MockBoards: React.FC = () => {
   const track = useTrack();
   const { board, paper } = useParams();
-  if (track.id === 'civil') return <CivilMockBoards board={board} paper={paper} />;
+  // key: switching between engineering licenses must not carry one license's saved boards into another
+  if (isEngineeringBoardId(track.id)) return <EngineeringMockBoards key={track.id} id={track.id} board={board} paper={paper} />;
   if (track.id === 'let') return <LetMockBoards track={track} board={board} paper={paper} />;
   if (track.id !== 'nle') return <Navigate to="/mock-exam" replace />;
   return <NleMockBoards board={board} paper={paper} />;
@@ -248,75 +238,64 @@ const LetMockBoards: React.FC<{ track: Track; board?: string; paper?: string }> 
   );
 };
 
-const CIVIL_PAPER_NAMES: Record<CivilPaper, string> = {
-  CSTR: 'Structural Analysis and Design',
-  CMST: 'Math, Surveying, Transportation and Construction',
-  CHGE: 'Hydraulics and Geotechnical',
-};
-
-const CivilMockBoards: React.FC<{ board?: string; paper?: string }> = ({ board, paper }) => {
+const EngineeringMockBoards: React.FC<{ id: EngineeringBoardId; board?: string; paper?: string }> = ({ id, board, paper }) => {
   const isPro = useIsPro();
-  const [progress, setProgress] = useLocalStorage<CivilBoardsProgress>(CIVIL_BOARDS_KEY, {});
+  const boards = useMemo(() => engineeringBoards(id), [id]);
+  const available = useMemo(() => availableEngineeringBoards(id), [id]);
+  const [progress, setProgress] = useLocalStorage<EngineeringProgress>(boards.storageKey, {});
   const n = Number(board);
-  const totalItems = CIVIL_PAPERS.reduce((sum, p) => sum + civilPaperItems(p), 0);
-  const lockOf = (b: number) => civilBoardLock(progress, b, { isPro, available: AVAILABLE_CIVIL_BOARDS });
+  const paperCount = boards.papers.length;
+  const lockOf = (b: number) => boards.lock(progress, b, { isPro, available });
 
   if (!board) {
     return (
       <BoardList
-        boardCount={CIVIL_BOARD_COUNT}
+        boardCount={ENGINEERING_BOARD_COUNT}
         notice={
-          AVAILABLE_CIVIL_BOARDS.length === 0
+          available.length === 0
             ? 'The mock boards are coming soon. We are still writing and checking them. Practice questions are a good place to start while you wait.'
             : undefined
         }
-        description={`${CIVIL_BOARD_COUNT} full civil engineering mock boards. Day 1 is Structural (CSTR). Day 2 is CMST, then CHGE. Finish a board to open the next one. Each board is harder than the last.`}
-        ruleText={`You pass when your weighted average (CSTR ${CIVIL_WEIGHTS.CSTR}%, CMST ${CIVIL_WEIGHTS.CMST}%, CHGE ${CIVIL_WEIGHTS.CHGE}%) is ${CIVIL_PASS_AVERAGE}% or higher and no paper is below ${CIVIL_PASS_MINIMUM}%.`}
+        description={`${ENGINEERING_BOARD_COUNT} full ${boards.kind} mock boards. ${boards.schedule} Finish a board to open the next one. Each board is harder than the last.`}
+        ruleText={`You pass when your weighted average (${boards.papers.map((p) => `${p} ${boards.weights[p]}%`).join(', ')}) is ${boards.passAverage}% or higher and no paper is below ${boards.passMinimum}%.`}
         progress={progress}
-        papers={CIVIL_PAPERS}
+        papers={boards.papers}
         getLock={lockOf}
-        getResult={(b) => civilResult(progress[b])}
-        isDone={(b) => civilBoardDone(progress, b)}
-        getNext={(b) => civilNextPaper(progress, b)}
-        cardMeta={(b) =>
-          `${TIER_LABEL[civilBoardTier(b)]} · ${totalItems} items · ${CIVIL_PAPERS.length} papers${b === 1 ? ' · Free' : ''}`
-        }
+        getResult={(b) => boards.result(progress[b])}
+        isDone={(b) => boards.done(progress, b)}
+        getNext={(b) => boards.nextPaper(progress, b)}
+        cardMeta={(b) => `${TIER_LABEL[boards.tier(b)]} · ${boards.totalItems} items · ${paperCount} papers${b === 1 ? ' · Free' : ''}`}
       />
     );
   }
 
-  if (!Number.isInteger(n) || n < 1 || n > CIVIL_BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
-  const code = paper?.toUpperCase() as CivilPaper | undefined;
-  if (paper && !CIVIL_PAPERS.includes(code!)) return <Navigate to={`/mock-boards/${n}`} replace />;
+  if (!Number.isInteger(n) || n < 1 || n > ENGINEERING_BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
+  const code = boards.papers.find((p) => p === paper?.toUpperCase());
+  if (paper && !code) return <Navigate to={`/mock-boards/${n}`} replace />;
 
   return (
     <BoardGate
       board={n}
-      boardCount={CIVIL_BOARD_COUNT}
-      nextAvailable={AVAILABLE_CIVIL_BOARDS.includes(n + 1)}
+      boardCount={ENGINEERING_BOARD_COUNT}
+      nextAvailable={available.includes(n + 1)}
       paper={code}
       lock={lockOf(n)}
       progress={progress}
       setProgress={setProgress as React.Dispatch<React.SetStateAction<AnyProgress>>}
-      loadItems={(b, p) => loadCivilPaper(b, p as CivilPaper)}
-      nextPaper={civilNextPaper(progress, n)}
-      boardDone={civilBoardDone(progress, n)}
-      result={civilResult(progress[n])}
-      passAverage={CIVIL_PASS_AVERAGE}
-      passMinimum={CIVIL_PASS_MINIMUM}
-      weights={CIVIL_WEIGHTS}
-      overviewSubtitle={`${TIER_LABEL[civilBoardTier(n)]} difficulty · ${CIVIL_PAPERS.length} papers. Answers are shown only after you submit a paper.`}
-      sections={CIVIL_DAYS.map((papersOfDay, d) => ({
-        title: d === 0 ? 'Day 1: Structural' : 'Day 2: CMST and CHGE',
-        papers: papersOfDay.map((c) => ({
-          code: c,
-          label: `${c} · ${CIVIL_PAPER_NAMES[c]}`,
-          items: civilPaperItems(c),
-          seconds: civilPaperSeconds(c),
-        })),
+      loadItems={(b, p) => loadEngineeringPaper(id, b, p)}
+      nextPaper={boards.nextPaper(progress, n)}
+      boardDone={boards.done(progress, n)}
+      result={boards.result(progress[n])}
+      passAverage={boards.passAverage}
+      passMinimum={boards.passMinimum}
+      weights={boards.weights}
+      overviewSubtitle={`${TIER_LABEL[boards.tier(n)]} difficulty · ${paperCount} papers. Answers are shown only after you submit a paper.`}
+      sections={boards.days.map((d) => ({
+        title: d.title,
+        papers: d.papers.map((c) => ({ code: c, label: `${c} · ${boards.paperNames[c]}`, items: boards.items(c), seconds: boards.seconds(c) })),
       }))}
-      paperSeconds={(p) => civilPaperSeconds(p as CivilPaper)}
-      dayLabel={(p) => (p === 'CSTR' ? 'Day 1' : 'Day 2')}
+      paperSeconds={(p) => boards.seconds(p as SubjectCode)}
+      dayLabel={boards.days.length > 1 ? (p) => `Day ${boards.days.findIndex((d) => d.papers.includes(p as SubjectCode)) + 1}` : undefined}
     />
   );
 };

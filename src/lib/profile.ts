@@ -58,10 +58,16 @@ export function nextSittings(now = new Date()): { value: string; label: string }
 }
 
 /** The next two LET sittings (March and September) after `now`. */
-export function nextLetSittings(now = new Date()): { value: string; label: string }[] {
+export const nextLetSittings = (now = new Date()) => nextTwoSittings([2, 8], now);
+
+/** The next two electrical sittings (April and September in 2026) after `now`. */
+export const nextElectricalSittings = (now = new Date()) => nextTwoSittings([3, 8], now);
+
+/** The next two sittings after `now` for an exam held in these (0-based) months every year. */
+function nextTwoSittings(months: readonly number[], now: Date): { value: string; label: string }[] {
   const out: { value: string; label: string }[] = [];
   for (let y = now.getFullYear(); out.length < 2; y++) {
-    for (const m of [2, 8]) {
+    for (const m of months) {
       if (new Date(y, m, 1) > now && out.length < 2) {
         out.push({
           value: `${y}-${String(m + 1).padStart(2, '0')}`,

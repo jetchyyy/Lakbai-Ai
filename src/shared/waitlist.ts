@@ -1,6 +1,6 @@
 /** Waitlists for licenses that aren't live yet. Shared by the app and the Worker. */
 
-export const WAITLIST_LICENSES = ['nursing', 'let', 'civil'] as const;
+export const WAITLIST_LICENSES = ['nursing', 'let', 'civil', 'ree', 'rme'] as const;
 export type WaitlistLicense = (typeof WAITLIST_LICENSES)[number];
 
 export const isWaitlistLicense = (v: unknown): v is WaitlistLicense =>
@@ -14,6 +14,19 @@ export const CIVIL_EXAM_MONTHS = [
   { value: '2027-09', label: 'September 2027' },
   { value: '2027-03', label: 'March 2027' },
 ] as const;
+
+/** Electrical sittings offered on the waitlist form, target sitting first. */
+export const ELECTRICAL_EXAM_MONTHS = [
+  { value: '2027-09', label: 'September 2027' },
+  { value: '2027-04', label: 'April 2027' },
+] as const;
+
+/** Licenses whose form offers fixed sittings instead of any month. */
+export const WAITLIST_EXAM_MONTHS: Partial<Record<WaitlistLicense, readonly { value: string; label: string }[]>> = {
+  civil: CIVIL_EXAM_MONTHS,
+  ree: ELECTRICAL_EXAM_MONTHS,
+  rme: ELECTRICAL_EXAM_MONTHS,
+};
 
 /** POST /api/waitlist */
 export interface WaitlistBody {

@@ -45,6 +45,8 @@ export const TRACK_SUBJECTS: Record<TrackId, readonly SubjectCode[]> = {
   nclex: ['RN1', 'RN2', 'RN3', 'RN4'],
   let: ['LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'],
   civil: ['CSTR', 'CMST', 'CHGE'],
+  ree: ['EMAT', 'ESAS', 'EEPS'],
+  rme: ['MTEC', 'MPEC'],
 };
 
 const OFFICIAL_TOPICS = new Map<SubjectCode, readonly string[]>();

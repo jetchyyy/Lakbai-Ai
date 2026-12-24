@@ -9,6 +9,8 @@ const LABELS: Record<WaitlistLicense, { tab: string; title: string }> = {
   nursing: { tab: 'Nursing (NLE)', title: 'Nursing (NLE)' },
   let: { tab: 'LET', title: 'LET' },
   civil: { tab: 'Civil (CELE)', title: 'Civil Engineering' },
+  ree: { tab: 'Electrical (REELE)', title: 'Electrical Engineer' },
+  rme: { tab: 'Master Electrician (RMELE)', title: 'Master Electrician' },
 };
 
 const monthLabel = (ym: string | null) =>
@@ -29,7 +31,7 @@ function downloadCsv(items: WaitlistEntry[], license: WaitlistLicense) {
   URL.revokeObjectURL(a.href);
 }
 
-/** People waiting for upcoming reviewers (Nursing, LET, Civil). */
+/** People waiting for upcoming reviewers (Nursing, LET, Civil, Electrical). */
 const Waitlist: React.FC = () => {
   const [license, setLicense] = useState<WaitlistLicense>('nursing');
   const { data, error, loading } = useAdminData<{ items: WaitlistEntry[]; total: number }>(

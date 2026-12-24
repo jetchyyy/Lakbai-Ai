@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { isEngineeringBoardId } from '../../lib/engineeringBoards';
 import { motion } from 'framer-motion';
 import { requestLeave, useDailyGoal } from '../../lib/dailyGoal';
 import { NavLink } from 'react-router-dom';
@@ -117,7 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose, streak = 0
     { to: '/leaderboard', label: 'Leaderboard', icon: Trophy, preset: 'bounce' },
     { to: '/profile', label: 'Profile', icon: UserRound, preset: 'pop' },
     { to: '/subjects', label: 'Subjects', icon: BookOpen, preset: 'tilt' },
-    ...(track.id === 'nle' || track.id === 'let' || track.id === 'civil' ? [{ to: '/mock-boards', label: 'Mock boards', icon: ClipboardList, preset: 'pop' as const }] : []),
+    ...(track.id === 'nle' || track.id === 'let' || isEngineeringBoardId(track.id) ? [{ to: '/mock-boards', label: 'Mock boards', icon: ClipboardList, preset: 'pop' as const }] : []),
     { to: '/flashcards', label: 'Flashcards', icon: Award, preset: 'pop' },
     { to: '/mistakes', label: 'Mistakes', icon: AlertCircle, preset: 'pulse' },
     { to: '/analytics', label: 'Analytics', icon: BarChart2, preset: 'draw' },

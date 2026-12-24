@@ -4,7 +4,7 @@ import { Button } from '../common/Button';
 import { inputClass } from '../auth/styles';
 import { api, ApiError } from '../../lib/api';
 import { useSession } from '../../lib/auth';
-import { DEFAULT_DAILY_QUESTIONS, nextCivilSittings, nextLetSittings, nextMonths, nextSittings, useProfile, type Profile, type ReviewerStatus } from '../../lib/profile';
+import { DEFAULT_DAILY_QUESTIONS, nextCivilSittings, nextElectricalSittings, nextLetSittings, nextMonths, nextSittings, useProfile, type Profile, type ReviewerStatus } from '../../lib/profile';
 import { toApiProfile } from '../../lib/sync';
 import { useTrack } from '../../lib/tracks';
 import { isEngineeringTrack, isNursingTrack, isTeachingTrack } from '../../shared/sync-keys';
@@ -34,7 +34,7 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
         : teaching
           ? nextLetSittings()
           : engineering
-            ? nextCivilSittings()
+            ? track.id === 'civil' ? nextCivilSittings() : nextElectricalSittings()
             : nursing
               ? nextMonths(new Date(), 12)
               : nextMonths();

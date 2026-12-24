@@ -36,7 +36,20 @@ export const CIVIL_RANKS: Rank[] = [
   { id: 'cpa', name: 'Board-Ready CE', minXp: 12000 },
 ];
 
+export const ELECTRICAL_RANKS: Rank[] = [
+  { id: 'reviewee', name: 'Reviewee', minXp: 0 },
+  { id: 'staff', name: 'Apprentice', minXp: 500 },
+  { id: 'senior', name: 'Wireman', minXp: 1500 },
+  { id: 'manager', name: 'Lead Electrician', minXp: 3500 },
+  { id: 'partner', name: 'Supervisor', minXp: 7000 },
+  { id: 'cpa', name: 'Board-Ready REE', minXp: 12000 },
+];
+
+const RME_RANKS: Rank[] = ELECTRICAL_RANKS.map((r) => (r.id === 'cpa' ? { ...r, name: 'Board-Ready RME' } : r));
+
 export function ranksFor(trackId?: TrackId): Rank[] {
+  if (trackId === 'ree') return ELECTRICAL_RANKS;
+  if (trackId === 'rme') return RME_RANKS;
   if (isEngineeringTrack(trackId)) return CIVIL_RANKS;
   return isNursingTrack(trackId) ? NLE_RANKS : RANKS;
 }

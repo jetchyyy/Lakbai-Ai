@@ -1,12 +1,13 @@
 import type { Figure } from './figure';
-/** CPA board subjects, one subject per technician certification, then the five NLE papers, four NCLEX-RN subjects, the LET subjects, and three Civil Engineering papers (see lib/tracks.ts). */
+/** CPA board subjects, one subject per technician certification, then the five NLE papers, four NCLEX-RN subjects, the LET subjects, three Civil Engineering papers, and the Electrical Engineer and Master Electrician papers (see lib/tracks.ts). */
 export type SubjectCode =
   | 'FAR' | 'AFAR' | 'AUD' | 'TAX' | 'RFBT' | 'MAS'
   | 'CTT' | 'CTB' | 'CB' | 'CAT'
   | 'NP1' | 'NP2' | 'NP3' | 'NP4' | 'NP5'
   | 'RN1' | 'RN2' | 'RN3' | 'RN4'
   | 'LGE' | 'LPE' | 'LENG' | 'LFIL' | 'LMAT' | 'LSCI' | 'LSOC' | 'LVAL' | 'LPED' | 'LCAR' | 'LAFA' | 'LHE' | 'LIA' | 'LICT' | 'LTVT'
-  | 'CSTR' | 'CMST' | 'CHGE';
+  | 'CSTR' | 'CMST' | 'CHGE'
+  | 'EMAT' | 'ESAS' | 'EEPS' | 'MTEC' | 'MPEC';
 export const SUBJECT_CODES: SubjectCode[] = [
   'FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS',
   'CTT', 'CTB', 'CB', 'CAT',
@@ -14,6 +15,7 @@ export const SUBJECT_CODES: SubjectCode[] = [
   'RN1', 'RN2', 'RN3', 'RN4',
   'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT',
   'CSTR', 'CMST', 'CHGE',
+  'EMAT', 'ESAS', 'EEPS', 'MTEC', 'MPEC',
 ];
 
 /** Theory = concepts and rules; problem = computations, entries and adjustments. */

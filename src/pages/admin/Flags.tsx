@@ -44,6 +44,11 @@ const FLAG_COPY: Record<string, FlagCopy> = {
     description:
       'When on, every user can pick Civil Engineering in sign-up and Settings, and the public /civil page can switch from waitlist to sign-up. Leave off while testing with early-access users.',
   },
+  electrical_enabled: {
+    label: 'Electrical Engineer and Master Electrician for everyone',
+    description:
+      'When on, every user can pick either electrical license in sign-up and Settings, and the public /electrical page can switch from waitlist to sign-up. Leave off while testing with early-access users.',
+  },
 };
 
 function describeFlag(key: string): FlagCopy {
@@ -165,6 +170,8 @@ const Flags: React.FC = () => {
                 ? 'This opens the LET (Licensure Examination for Teachers) track to every user in sign-up and Settings, and allows the public /let page to switch from waitlist to sign-up.'
                 : confirmOn?.key === 'civil_enabled'
                   ? 'This opens the Civil Engineering track to every user in sign-up and Settings, and allows the public /civil page to switch from waitlist to sign-up.'
+                  : confirmOn?.key === 'electrical_enabled'
+                    ? 'This opens the Electrical Engineer and Master Electrician tracks to every user in sign-up and Settings, and allows the public /electrical page to switch from waitlist to sign-up.'
                 : confirmCopy?.description}
         </p>
         <div className="flex justify-end gap-2 mt-5">

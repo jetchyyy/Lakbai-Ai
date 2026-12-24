@@ -1,6 +1,6 @@
 import { EMAIL_RE } from '../../auth/styles';
 import { ApiError } from '../../../lib/api';
-import { CIVIL_EXAM_MONTHS, EXAM_MONTH_RE, type WaitlistBody, type WaitlistLicense } from '../../../shared/waitlist';
+import { EXAM_MONTH_RE, WAITLIST_EXAM_MONTHS, type WaitlistBody, type WaitlistLicense } from '../../../shared/waitlist';
 
 export interface WaitlistFormValues {
   name: string;
@@ -57,8 +57,9 @@ export function validateWaitlistForm(
     return { ok: false, field: 'examMonth', error: 'Pick a valid exam month (YYYY-MM, for example 2027-05).' };
   }
 
-  if (license === 'civil' && examMonth && !CIVIL_EXAM_MONTHS.some((m) => m.value === examMonth)) {
-    return { ok: false, field: 'examMonth', error: 'Pick September 2027 or March 2027.' };
+  const sittings = WAITLIST_EXAM_MONTHS[license];
+  if (sittings && examMonth && !sittings.some((m) => m.value === examMonth)) {
+    return { ok: false, field: 'examMonth', error: `Pick ${sittings.map((m) => m.label).join(' or ')}.` };
   }
 
   const body: WaitlistBody = {

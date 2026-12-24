@@ -11,7 +11,7 @@ import {
   type WaitlistField,
   type WaitlistFormValues,
 } from './waitlistValidation';
-import { CIVIL_EXAM_MONTHS, type WaitlistLicense } from '../../../shared/waitlist';
+import { WAITLIST_EXAM_MONTHS, type WaitlistLicense } from '../../../shared/waitlist';
 
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
@@ -28,8 +28,6 @@ const LICENSE_COPY: Record<
     name: string;
     short: string;
     schoolPlaceholder: string;
-    /** Fixed sittings to pick from; a free month input otherwise. */
-    examMonths?: readonly { value: string; label: string }[];
   }
 > = {
   nursing: {
@@ -46,13 +44,24 @@ const LICENSE_COPY: Record<
     name: 'Civil Engineering',
     short: 'CELE',
     schoolPlaceholder: 'e.g. Mapúa, UP Diliman',
-    examMonths: CIVIL_EXAM_MONTHS,
+  },
+  ree: {
+    name: 'Electrical Engineer',
+    short: 'REE exam',
+    schoolPlaceholder: 'e.g. BatStateU, TUP Manila',
+  },
+  rme: {
+    name: 'Master Electrician',
+    short: 'RME exam',
+    schoolPlaceholder: 'e.g. TUP Manila, your company',
   },
 };
 
-/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil). */
+/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil, Electrical). */
 export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license = 'nursing' }) => {
   const copy = LICENSE_COPY[license];
+  // Fixed sittings to pick from; a free month input otherwise.
+  const examMonths = WAITLIST_EXAM_MONTHS[license];
   const baseId = useId();
   const [values, setValues] = useState<WaitlistFormValues>(INITIAL_VALUES);
   const [status, setStatus] = useState<SubmitState>('idle');
@@ -211,7 +220,7 @@ export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license 
             When do you plan to take the {copy.short}?{' '}
             <span className="font-normal text-slate-400 dark:text-slate-500">(optional)</span>
           </label>
-          {copy.examMonths ? (
+          {examMonths ? (
             <select
               id={monthId}
               name="examMonth"
@@ -222,7 +231,7 @@ export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license 
               className={fieldClass('examMonth', '[color-scheme:light] dark:[color-scheme:dark]')}
             >
               <option value="">Not sure yet</option>
-              {copy.examMonths.map((m) => (
+              {examMonths.map((m) => (
                 <option key={m.value} value={m.value}>
                   {m.label}
                 </option>
