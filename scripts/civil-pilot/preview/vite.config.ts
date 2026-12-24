@@ -8,5 +8,7 @@ export default defineConfig({
   plugins: [react()],
   // reports and Ask Ody need the server and a login, which this page doesn't have
   resolve: { alias: [{ find: /^\.\/(ReportQuestion|AskOdy)$/, replacement: fileURLToPath(new URL('./Nothing.tsx', import.meta.url)) }] },
-  server: { port: 5271, strictPort: true, open: '/scripts/civil-pilot/preview/index.html' },
+  // scan only this page, not the whole app (which needs the app's own plugins)
+  optimizeDeps: { entries: ['scripts/civil-pilot/preview/index.html'] },
+  server: { port: 5271, strictPort: true, hmr: { overlay: false }, open: '/scripts/civil-pilot/preview/index.html' },
 })

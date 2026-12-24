@@ -854,16 +854,64 @@
     "category": "problem",
     "math": true,
     "figure": {
-      "type": "hydraulic",
-      "caption": "Vertical gate, 2.0 m wide, top 1.5 m below left water surface",
-      "layout": {
-        "kind": "gate",
-        "topDepth": 1.5,
-        "height": 3.0,
-        "angle": 90,
-        "hinge": "top",
-        "label": "3.0 m gate, 2.0 m wide"
-      }
+      "type": "wall",
+      "caption": "Gate 3.0 m high and 2.0 m wide, water on both sides",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.2,
+          "y": 0
+        },
+        {
+          "x": 0.2,
+          "y": 4.9
+        },
+        {
+          "x": 0,
+          "y": 4.9
+        }
+      ],
+      "left": [
+        {
+          "kind": "water",
+          "top": 4.5,
+          "label": "Water"
+        }
+      ],
+      "right": [
+        {
+          "kind": "water",
+          "top": 1.5,
+          "label": "Water, 1.5 m"
+        }
+      ],
+      "dims": [
+        {
+          "from": {
+            "x": -1.6,
+            "y": 3
+          },
+          "to": {
+            "x": -1.6,
+            "y": 4.5
+          },
+          "label": "1.5 m"
+        },
+        {
+          "from": {
+            "x": -1.6,
+            "y": 0
+          },
+          "to": {
+            "x": -1.6,
+            "y": 3
+          },
+          "label": "3.0 m gate"
+        }
+      ]
     }
   },
   {
@@ -900,15 +948,41 @@
     "category": "problem",
     "math": true,
     "figure": {
-      "type": "hydraulic",
-      "caption": "Vertical rectangular gate, 1.6 m wide",
-      "layout": {
-        "kind": "gate",
-        "topDepth": 0,
-        "height": 2.4,
-        "angle": 90,
-        "label": "2.4 m water | 1.8 m oil"
-      }
+      "type": "wall",
+      "caption": "Vertical gate, 1.6 m wide, between water and oil",
+      "profile": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.2,
+          "y": 0
+        },
+        {
+          "x": 0.2,
+          "y": 2.7
+        },
+        {
+          "x": 0,
+          "y": 2.7
+        }
+      ],
+      "left": [
+        {
+          "kind": "water",
+          "top": 2.4,
+          "label": "Water, 2.4 m"
+        }
+      ],
+      "right": [
+        {
+          "kind": "water",
+          "top": 1.8,
+          "label": "Oil, 1.8 m"
+        }
+      ],
+      "dims": []
     }
   },
   {
@@ -1452,36 +1526,7 @@
     "topic": "Flow in pipes and open channels",
     "reference": "Pipes in parallel: Darcy-Weisbach",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "hydraulic",
-      "caption": "Parallel pipes between junctions A and B",
-      "layout": {
-        "kind": "pipes",
-        "reservoirs": [],
-        "nodes": [
-          {
-            "id": "A",
-            "x": 0,
-            "elev": 30,
-            "label": "A (120 L/s)"
-          },
-          {
-            "id": "B",
-            "x": 100,
-            "elev": 22,
-            "label": "B"
-          }
-        ],
-        "pipes": [
-          {
-            "from": "A",
-            "to": "B",
-            "label": "1: 300 m, 200 mm | 2: 450 m, 250 mm"
-          }
-        ]
-      }
-    }
+    "math": true
   },
   {
     "id": "chge-063",
@@ -1553,8 +1598,8 @@
           },
           {
             "id": "C",
-            "x": 120,
-            "elev": 70,
+            "x": 0,
+            "elev": 68,
             "label": "Res C"
           }
         ],
@@ -1579,8 +1624,7 @@
           },
           {
             "from": "J",
-            "to": "C",
-            "label": "to Res C"
+            "to": "C"
           }
         ]
       }
@@ -2118,73 +2162,18 @@
     "category": "problem",
     "math": true,
     "figure": {
-      "type": "wall",
-      "caption": "Open rectangular tank, 4.0 m long, 1.8 m deep, water depth 1.2 m",
-      "profile": [
-        {
-          "x": 0,
-          "y": 0
-        },
-        {
-          "x": 4.0,
-          "y": 0
-        },
-        {
-          "x": 4.0,
-          "y": 1.8
-        },
-        {
-          "x": 3.8,
-          "y": 1.8
-        },
-        {
-          "x": 3.8,
-          "y": 0.2
-        },
-        {
-          "x": 0.2,
-          "y": 0.2
-        },
-        {
-          "x": 0.2,
-          "y": 1.8
-        },
-        {
-          "x": 0,
-          "y": 1.8
+      "type": "hydraulic",
+      "caption": "Tank 4.0 m long, 1.8 m deep, before it moves",
+      "layout": {
+        "kind": "channel",
+        "shape": "rect",
+        "b": 4,
+        "y": 1.2,
+        "labels": {
+          "b": "4.0 m",
+          "y": "1.2 m"
         }
-      ],
-      "left": [
-        {
-          "kind": "water",
-          "top": 1.2,
-          "label": "Water, 1.2 m"
-        }
-      ],
-      "dims": [
-        {
-          "from": {
-            "x": 0,
-            "y": 0
-          },
-          "to": {
-            "x": 4.0,
-            "y": 0
-          },
-          "label": "4.0 m"
-        },
-        {
-          "from": {
-            "x": 4.0,
-            "y": 0
-          },
-          "to": {
-            "x": 4.0,
-            "y": 1.8
-          },
-          "label": "1.8 m"
-        }
-      ]
+      }
     }
   },
   {
@@ -2204,73 +2193,18 @@
     "category": "problem",
     "math": true,
     "figure": {
-      "type": "wall",
-      "caption": "Open rectangular tank, 5.0 m long, 2.0 m deep, water depth 1.5 m",
-      "profile": [
-        {
-          "x": 0,
-          "y": 0
-        },
-        {
-          "x": 5.0,
-          "y": 0
-        },
-        {
-          "x": 5.0,
-          "y": 2.0
-        },
-        {
-          "x": 4.8,
-          "y": 2.0
-        },
-        {
-          "x": 4.8,
-          "y": 0.2
-        },
-        {
-          "x": 0.2,
-          "y": 0.2
-        },
-        {
-          "x": 0.2,
-          "y": 2.0
-        },
-        {
-          "x": 0,
-          "y": 2.0
+      "type": "hydraulic",
+      "caption": "Tank 5.0 m long, 2.0 m deep, before it moves",
+      "layout": {
+        "kind": "channel",
+        "shape": "rect",
+        "b": 5,
+        "y": 1.5,
+        "labels": {
+          "b": "5.0 m",
+          "y": "1.5 m"
         }
-      ],
-      "left": [
-        {
-          "kind": "water",
-          "top": 1.5,
-          "label": "Water, 1.5 m"
-        }
-      ],
-      "dims": [
-        {
-          "from": {
-            "x": 0,
-            "y": 0
-          },
-          "to": {
-            "x": 5.0,
-            "y": 0
-          },
-          "label": "5.0 m"
-        },
-        {
-          "from": {
-            "x": 5.0,
-            "y": 0
-          },
-          "to": {
-            "x": 5.0,
-            "y": 2.0
-          },
-          "label": "2.0 m"
-        }
-      ]
+      }
     }
   },
   {
@@ -2288,65 +2222,7 @@
     "topic": "Buoyancy, flotation and relative equilibrium",
     "reference": "Relative equilibrium: vertical acceleration",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "wall",
-      "caption": "Open tank accelerating vertically upward with 1.80 m of water",
-      "profile": [
-        {
-          "x": 0,
-          "y": 0
-        },
-        {
-          "x": 3.0,
-          "y": 0
-        },
-        {
-          "x": 3.0,
-          "y": 2.2
-        },
-        {
-          "x": 2.8,
-          "y": 2.2
-        },
-        {
-          "x": 2.8,
-          "y": 0.2
-        },
-        {
-          "x": 0.2,
-          "y": 0.2
-        },
-        {
-          "x": 0.2,
-          "y": 2.2
-        },
-        {
-          "x": 0,
-          "y": 2.2
-        }
-      ],
-      "left": [
-        {
-          "kind": "water",
-          "top": 1.8,
-          "label": "Water, 1.80 m"
-        }
-      ],
-      "dims": [
-        {
-          "from": {
-            "x": 3.0,
-            "y": 0
-          },
-          "to": {
-            "x": 3.0,
-            "y": 2.2
-          },
-          "label": "2.2 m"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "chge-095",
@@ -2450,73 +2326,18 @@
     "category": "problem",
     "math": true,
     "figure": {
-      "type": "wall",
-      "caption": "Open rectangular tank, 3.0 m long, 1.6 m deep, water depth 1.2 m",
-      "profile": [
-        {
-          "x": 0,
-          "y": 0
-        },
-        {
-          "x": 3.0,
-          "y": 0
-        },
-        {
-          "x": 3.0,
-          "y": 1.6
-        },
-        {
-          "x": 2.8,
-          "y": 1.6
-        },
-        {
-          "x": 2.8,
-          "y": 0.2
-        },
-        {
-          "x": 0.2,
-          "y": 0.2
-        },
-        {
-          "x": 0.2,
-          "y": 1.6
-        },
-        {
-          "x": 0,
-          "y": 1.6
+      "type": "hydraulic",
+      "caption": "Tank 3.0 m long, 1.6 m deep, before it moves",
+      "layout": {
+        "kind": "channel",
+        "shape": "rect",
+        "b": 3,
+        "y": 1.2,
+        "labels": {
+          "b": "3.0 m",
+          "y": "1.2 m"
         }
-      ],
-      "left": [
-        {
-          "kind": "water",
-          "top": 1.2,
-          "label": "Water, 1.2 m"
-        }
-      ],
-      "dims": [
-        {
-          "from": {
-            "x": 0,
-            "y": 0
-          },
-          "to": {
-            "x": 3.0,
-            "y": 0
-          },
-          "label": "3.0 m"
-        },
-        {
-          "from": {
-            "x": 3.0,
-            "y": 0
-          },
-          "to": {
-            "x": 3.0,
-            "y": 1.6
-          },
-          "label": "1.6 m"
-        }
-      ]
+      }
     }
   },
   {

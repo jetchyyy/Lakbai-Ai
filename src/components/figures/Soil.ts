@@ -76,7 +76,8 @@ export function drawSoil(s: Sheet, f: SoilFigure) {
     const end = Y(f.pile.length);
     concrete(cx - 8, -14, cx + 8, end);
     s.dim(pt(cx - 22, 0), pt(cx - 22, end), `L = ${num(f.pile.length)} ${u}`);
-    s.label(cx + 14, Math.min(24, end / 2), `⌀ ${num(f.pile.width)} ${u}`, { anchor: 'start', size: SMALL, push: pt(0, 1), maxWidth: textLeft - cx - 16 });
+    // a label names the pile's own size and shape
+    if (f.pile.label === undefined) s.label(cx + 14, Math.min(24, end / 2), `⌀ ${num(f.pile.width)} ${u}`, { anchor: 'start', size: SMALL, push: pt(0, 1), maxWidth: textLeft - cx - 16 });
     s.label(cx, -26, f.pile.label, { size: SMALL, push: pt(1, 0) });
   }
 

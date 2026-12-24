@@ -3,6 +3,8 @@
 
   python3 scripts/build-civil-bank.py --check cstr-a    # one writer's part
   python3 scripts/build-civil-bank.py CSTR              # pilot + every part -> src/data/*/cstr.json
+  python3 scripts/build-civil-bank.py --blind cstr-a    # print the part's questions without answers
+  python3 scripts/build-civil-bank.py --compare cstr-a picks.json   # {"cstr-011": "<the exact text of the option>", ...}
 
 A part is scripts/civil-bank/<stem>/{quizzes,flashcards,glossary,lightning}.json. Its topics, id ranges and
 counts are in scripts/civil-bank/plan.json. Answer checks: scripts/checks/civil/<stem with _>.py.
@@ -122,7 +124,29 @@ def build(code):
     return run('scripts/validate-cert-content.py', code, 'all') & run('scripts/check-civil-answers.py', code)
 
 
+def blind(stem):
+    """The questions as a student sees them, options shuffled, for a checker to solve."""
+    items = [shuffled(q) for q in load(stem, 'quizzes')]
+    print(json.dumps([{k: q[k] for k in ('id', 'question', 'options', 'figure') if k in q} for q in items], indent=1, ensure_ascii=False))
+    return True
+
+
+def compare(stem, path):
+    picks = json.loads(Path(path).read_text())
+    items = load(stem, 'quizzes')
+    missing = [q['id'] for q in items if q['id'] not in picks]
+    wrong = [q for q in items if q['id'] in picks and picks[q['id']] != q['options'][q['answer']]]
+    for q in wrong:
+        print(f'{q["id"]}: you picked {picks[q["id"]]!r}, the key is {q["options"][q["answer"]]!r}')
+    print(f'{len(items) - len(missing) - len(wrong)} agree, {len(wrong)} differ, {len(missing)} not solved {missing[:10]}')
+    return not wrong and not missing
+
+
 if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == '--blind':
+        sys.exit(not blind(sys.argv[2]))
+    if len(sys.argv) == 4 and sys.argv[1] == '--compare':
+        sys.exit(not compare(sys.argv[2], sys.argv[3]))
     if len(sys.argv) == 3 and sys.argv[1] == '--check':
         sys.exit(not check(sys.argv[2]))
     sys.exit(not build(sys.argv[1].upper()))
