@@ -33,7 +33,8 @@ Problems: about 85% (`cmst-a` 90%, `cmst-b` 50%). Figures: at least 25% of cstr 
 - Wrong options that don't come from the mistake they name, or that nobody would pick.
 - Figures that show a computed value or let the answer be read off, label something twice, or use the wrong type: water
   on both sides uses `wall` with `left` and `right`, an open tank uses the `hydraulic` rect channel, a square pile needs
-  `pile.label`, a wall figure is always drawn as concrete.
+  `pile.label`, a wall figure is always drawn as concrete, and a rect or tee
+  section of steel, iron or timber needs `"material": "plain"`.
 - A formula without `"math": true`.
 
 ## Finish

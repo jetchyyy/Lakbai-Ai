@@ -59,6 +59,8 @@ export interface SectionFigure extends FigureBase {
   /** Reinforcing bars: `y` is the distance from the bottom face to the row's centroid. */
   bars?: { count: number; dia: number; y: number; label?: string }[];
   stirrups?: boolean;
+  /** `plain` for steel, cast iron, timber or any other material. Default: concrete for rect and tee, plain for the rest. */
+  material?: 'concrete' | 'plain';
   /** Effective depth, drawn from the top face. */
   d?: number;
 }

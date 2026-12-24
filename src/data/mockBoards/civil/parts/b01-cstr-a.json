@@ -1,1251 +1,1252 @@
 [
-  {
-    "id": "cstr-b01-001",
-    "question": "A uniform $80\\text{ kg}$ boom AB, $4\\text{ m}$ long and horizontal, is pinned to a wall at A. A cable runs from the free end B to a wall point C that is $3\\text{ m}$ directly above A. A $300\\text{ kg}$ crate hangs from the boom $3\\text{ m}$ from A. Take $g = 9.81\\text{ m/s}^2$ and neglect the cable weight. What is the magnitude of the total reaction at pin A?",
-    "options": [
-      "$3.65\\text{ kN}$",
-      "$4.33\\text{ kN}$",
-      "$3.47\\text{ kN}$",
-      "$5.09\\text{ kN}$"
-    ],
-    "answer": 0,
-    "explanation": "Given: boom $0.785\\text{ kN}$ at $2\\text{ m}$; crate $2.943\\text{ kN}$ at $3\\text{ m}$; cable 3-4-5 triangle\nFormula: $\\Sigma M_A = 0$, then $\\Sigma F_x = 0$, $\\Sigma F_y = 0$, $R_A = \\sqrt{A_x^2 + A_y^2}$\nSubstitution: $T(0.6)(4) = 0.785(2) + 2.943(3)$, $T = 4.33\\text{ kN}$; $A_x = 0.8T = 3.47\\text{ kN}$; $A_y = 3.728 - 0.6T = 1.13\\text{ kN}$\nAnswer: $R_A = 3.65\\text{ kN}$\n4.33 kN is the cable tension, 3.47 kN is only the horizontal component, and 5.09 kN forgets that the cable carries part of the weight vertically.",
-    "difficulty": "medium",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Statics: equilibrium of a rigid body",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "frame",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "D",
-          "x": 3,
-          "y": 0
-        },
-        {
-          "id": "B",
-          "x": 4,
-          "y": 0
-        },
-        {
-          "id": "C",
-          "x": 0,
-          "y": 3
-        }
-      ],
-      "members": [
-        {
-          "from": "A",
-          "to": "D",
-          "label": "80 kg boom"
-        },
-        {
-          "from": "D",
-          "to": "B"
-        },
-        {
-          "from": "C",
-          "to": "B",
-          "label": "cable"
-        }
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "pin"
-        },
-        {
-          "at": "C",
-          "kind": "pin"
-        }
-      ],
-      "loads": [
-        {
-          "at": "D",
-          "dir": "down",
-          "label": "300 kg"
-        }
-      ]
+ {
+  "id": "cstr-b01-001",
+  "question": "A uniform $80\\text{ kg}$ boom AB, $4\\text{ m}$ long and horizontal, is pinned to a wall at A. A cable runs from the free end B to a wall point C that is $3\\text{ m}$ directly above A. A $300\\text{ kg}$ crate hangs from the boom $3\\text{ m}$ from A. Take $g = 9.81\\text{ m/s}^2$ and neglect the cable weight. What is the magnitude of the total reaction at pin A?",
+  "options": [
+   "$3.65\\text{ kN}$",
+   "$4.33\\text{ kN}$",
+   "$3.47\\text{ kN}$",
+   "$5.09\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: boom $0.785\\text{ kN}$ at $2\\text{ m}$; crate $2.943\\text{ kN}$ at $3\\text{ m}$; cable 3-4-5 triangle\nFormula: $\\Sigma M_A = 0$, then $\\Sigma F_x = 0$, $\\Sigma F_y = 0$, $R_A = \\sqrt{A_x^2 + A_y^2}$\nSubstitution: $T(0.6)(4) = 0.785(2) + 2.943(3)$, $T = 4.33\\text{ kN}$; $A_x = 0.8T = 3.47\\text{ kN}$; $A_y = 3.728 - 0.6T = 1.13\\text{ kN}$\nAnswer: $R_A = 3.65\\text{ kN}$\n4.33 kN is the cable tension, 3.47 kN is only the horizontal component, and 5.09 kN forgets that the cable carries part of the weight vertically.",
+  "difficulty": "medium",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Statics: equilibrium of a rigid body",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "frame",
+   "joints": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "D",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 3
     }
-  },
-  {
-    "id": "cstr-b01-002",
-    "question": "A $20\\text{ mm}$ diameter hole is to be punched through a steel plate whose ultimate shear strength is $350\\text{ MPa}$. The compressive stress in the solid cylindrical punch must not exceed $900\\text{ MPa}$. What is the greatest plate thickness that can be punched?",
-    "options": [
-      "$6.43\\text{ mm}$",
-      "$51.4\\text{ mm}$",
-      "$12.9\\text{ mm}$",
-      "$25.7\\text{ mm}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: $d = 20\\text{ mm}$; $\\tau_u = 350$; $\\sigma_c = 900\\text{ MPa}$\nFormula: $\\sigma_c \\dfrac{\\pi d^2}{4} = \\tau_u \\pi d t$\nSubstitution: $t = 900(20)/(4 \\times 350)$\nAnswer: $t = 12.9\\text{ mm}$\n51.4 mm drops the 4, 25.7 mm uses 2 in its place, and 6.43 mm uses 8.",
-    "difficulty": "medium",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: direct shear",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-003",
-    "question": "The shear diagram of an $8\\text{ m}$ beam is shown. The bending moment is zero at the left end and no external couples act on the beam. What is the bending moment at $x = 6\\text{ m}$?",
-    "options": [
-      "$81.0\\text{ kN}\\cdot\\text{m}$",
-      "$180\\text{ kN}\\cdot\\text{m}$",
-      "$-99.0\\text{ kN}\\cdot\\text{m}$",
-      "$-18.0\\text{ kN}\\cdot\\text{m}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: $V$: 42 to 12 kN on $0$ to $3\\text{ m}$, $-18$ to $-48$ kN on $3$ to $6\\text{ m}$, 9 kN on $6$ to $8\\text{ m}$\nFormula: $M(x) = \\int V\\,dx$\nSubstitution: $M = \\tfrac12(42 + 12)(3) - \\tfrac12(18 + 48)(3) = 81 - 99$\nAnswer: $M = -18.0\\text{ kN}\\cdot\\text{m}$\n-99.0 counts only the second segment, 81.0 is the moment at $x = 3\\text{ m}$, and 180 adds the two areas without their signs.",
-    "difficulty": "medium",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "Beams: relations among load, shear and moment",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "plot",
-      "xLabel": "x (m)",
-      "yLabel": "V (kN)",
-      "series": [
-        {
-          "points": [
-            [
-              0,
-              42
-            ],
-            [
-              3,
-              12
-            ],
-            [
-              3,
-              -18
-            ],
-            [
-              6,
-              -48
-            ],
-            [
-              6,
-              9
-            ],
-            [
-              8,
-              9
-            ]
-          ],
-          "fill": true
-        }
-      ],
-      "marks": [
-        {
-          "x": 0,
-          "y": 42,
-          "label": "42"
-        },
-        {
-          "x": 3,
-          "y": 12,
-          "label": "12"
-        },
-        {
-          "x": 3,
-          "y": -18,
-          "label": "-18"
-        },
-        {
-          "x": 6,
-          "y": -48,
-          "label": "-48"
-        },
-        {
-          "x": 8,
-          "y": 9,
-          "label": "9"
-        }
-      ]
+   ],
+   "members": [
+    {
+     "from": "A",
+     "to": "D",
+     "label": "80 kg boom"
+    },
+    {
+     "from": "D",
+     "to": "B"
+    },
+    {
+     "from": "C",
+     "to": "B",
+     "label": "cable"
     }
-  },
-  {
-    "id": "cstr-b01-004",
-    "question": "A simply supported beam of $6\\text{ m}$ span carries only end couples that bend it concave upward: $40\\text{ kN}\\cdot\\text{m}$ at A and $70\\text{ kN}\\cdot\\text{m}$ at B. Take $EI = 25\\,000\\text{ kN}\\cdot\\text{m}^2$. What is the deflection at midspan?",
-    "options": [
-      "$9.90\\text{ mm}$",
-      "$12.6\\text{ mm}$",
-      "$2.70\\text{ mm}$",
-      "$19.8\\text{ mm}$"
-    ],
-    "answer": 0,
-    "explanation": "Given: $M_A = 40$, $M_B = 70\\text{ kN}\\cdot\\text{m}$; $L = 6\\text{ m}$\nFormula: by superposition, $\\delta = (M_A + M_B)L^2/(16EI)$\nSubstitution: $\\delta = 110(36)/(16 \\times 25\\,000) = 0.0099\\text{ m}$\nAnswer: $\\delta = 9.90\\text{ mm}$ (downward)\n19.8 divides by 8 instead of 16, 12.6 applies the larger couple at both ends, and 2.70 subtracts the couples.",
-    "difficulty": "medium",
-    "topic": "Deflection and indeterminate structures",
-    "reference": "Beam deflection: superposition",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "beam",
-      "length": 6,
-      "supports": [
-        {
-          "at": 0,
-          "kind": "pin",
-          "label": "A"
-        },
-        {
-          "at": 6,
-          "kind": "roller",
-          "label": "B"
-        }
-      ],
-      "loads": [
-        {
-          "kind": "moment",
-          "at": 0,
-          "label": "40 kN·m",
-          "clockwise": true
-        },
-        {
-          "kind": "moment",
-          "at": 6,
-          "label": "70 kN·m",
-          "clockwise": false
-        }
-      ]
+   ],
+   "supports": [
+    {
+     "at": "A",
+     "kind": "pin"
+    },
+    {
+     "at": "C",
+     "kind": "pin"
     }
-  },
-  {
-    "id": "cstr-b01-005",
-    "question": "Block A weighing $200\\text{ N}$ rests on block B weighing $500\\text{ N}$, which rests on a level floor. Block A is held by a horizontal cord tied to a wall. The coefficient of friction is $0.30$ between A and B and $0.20$ between B and the floor. What horizontal force on B, directed away from the wall, will start it moving?",
-    "options": [
-      "$200\\text{ N}$",
-      "$350\\text{ N}$",
-      "$160\\text{ N}$",
-      "$140\\text{ N}$"
-    ],
-    "answer": 0,
-    "explanation": "Given: $N_{AB} = 200\\text{ N}$; $N_{floor} = 700\\text{ N}$\nFormula: $P = \\mu_1 N_{AB} + \\mu_2 N_{floor}$\nSubstitution: $P = 0.30(200) + 0.20(700)$\nAnswer: $P = 200\\text{ N}$\n160 N uses only the weight of B on the floor, 140 N omits friction on top of B, and 350 N applies both coefficients to the total weight.",
-    "difficulty": "medium",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Statics: dry friction",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-006",
-    "question": "A flanged coupling joins two shafts with six $16\\text{ mm}$ diameter bolts equally spaced on a $160\\text{ mm}$ diameter bolt circle. The allowable shear stress of the bolts is $60\\text{ MPa}$ and each bolt is in single shear. Ignoring friction between the flanges, what torque can the bolts transmit?",
-    "options": [
-      "$0.965\\text{ kN}\\cdot\\text{m}$",
-      "$11.6\\text{ kN}\\cdot\\text{m}$",
-      "$5.79\\text{ kN}\\cdot\\text{m}$",
-      "$7.37\\text{ kN}\\cdot\\text{m}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: $n = 6$; $d = 16\\text{ mm}$; $R = 80\\text{ mm}$; $\\tau = 60\\text{ MPa}$\nFormula: $T = n\\,\\tau \\dfrac{\\pi d^2}{4} R$\nSubstitution: $T = 6(60)(201.1)(80)$\nAnswer: $T = 5.79\\text{ kN}\\cdot\\text{m}$\n11.6 uses the bolt circle diameter as the arm, 0.965 counts one bolt, and 7.37 uses $d^2$ as the bolt area.",
-    "difficulty": "medium",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: bolted shaft couplings",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-007",
-    "question": "A temporary water barrier is faced with boards supported by vertical posts spaced $1.5\\text{ m}$ apart. Each post is a cantilever fixed at its base, and water stands $2.4\\text{ m}$ above the base on one side. Take water at $9.81\\text{ kN/m}^3$. What is the maximum bending moment in an interior post?",
-    "options": [
-      "$33.9\\text{ kN}\\cdot\\text{m}$",
-      "$102\\text{ kN}\\cdot\\text{m}$",
-      "$22.6\\text{ kN}\\cdot\\text{m}$",
-      "$50.9\\text{ kN}\\cdot\\text{m}$"
-    ],
-    "answer": 0,
-    "explanation": "Given: $H = 2.4\\text{ m}$; spacing $b = 1.5\\text{ m}$\nFormula: $F = \\tfrac12\\gamma H^2 b$, acting at $H/3$ above the base\nSubstitution: $M = \\tfrac12(9.81)(2.4)^2(1.5)(0.8)$\nAnswer: $M = 33.9\\text{ kN}\\cdot\\text{m}$\n102 places the force at the top, 22.6 is for a $1\\text{ m}$ strip, and 50.9 places the force at mid-depth.",
-    "difficulty": "easy",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "Loads: hydrostatic pressure on members",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-008",
-    "question": "A simply supported beam AB spans $12\\text{ m}$. A moving uniform load of $15\\text{ kN/m}$ covers a continuous $4\\text{ m}$ length and may be placed anywhere on the span. What is the maximum positive shear at section C, $4\\text{ m}$ from A?",
-    "options": [
-      "$30.0\\text{ kN}$",
-      "$40.0\\text{ kN}$",
-      "$60.0\\text{ kN}$",
-      "$10.0\\text{ kN}$"
-    ],
-    "answer": 0,
-    "explanation": "Given: influence line for $V_C$: $-1/3$ just left of C, $+2/3$ just right, zero at supports\nFormula: $V = w \\times$ area of the influence line under the load\nSubstitution: place the load from $4$ to $8\\text{ m}$: ordinates $2/3$ to $1/3$, area $= 2.0\\text{ m}$; $V = 15(2.0)$\nAnswer: $V = 30.0\\text{ kN}$\n40.0 uses the peak ordinate for the whole load length, 10.0 is the largest negative shear, and 60.0 is the total moving load.",
-    "difficulty": "medium",
-    "topic": "Influence lines, moving loads and pattern loading",
-    "reference": "Influence lines: shear",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-009",
-    "question": "A square-threaded screw jack has a mean thread diameter of $50\\text{ mm}$ and a single-start pitch of $10\\text{ mm}$. The coefficient of friction between the threads is $0.15$. Neglecting collar friction, what torque is needed to raise a $30\\text{ kN}$ load?",
-    "options": [
-      "$324\\text{ N}\\cdot\\text{m}$",
-      "$64.1\\text{ N}\\cdot\\text{m}$",
-      "$113\\text{ N}\\cdot\\text{m}$",
-      "$162\\text{ N}\\cdot\\text{m}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: $W = 30\\text{ kN}$; $r = 25\\text{ mm}$; $p = 10\\text{ mm}$; $\\mu = 0.15$\nFormula: $T = W r\\tan(\\alpha + \\phi)$, $\\tan\\alpha = p/(2\\pi r)$, $\\tan\\phi = \\mu$\nSubstitution: $\\alpha = 3.64^\\circ$, $\\phi = 8.53^\\circ$; $T = 30\\,000(0.025)\\tan 12.17^\\circ$\nAnswer: $T = 162\\text{ N}\\cdot\\text{m}$\n64.1 is the torque to lower the load, 324 uses the mean diameter as the radius, and 113 counts friction only and ignores the thread slope.",
-    "difficulty": "medium",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Statics: friction on screws",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-010",
-    "question": "A trial concrete batch contains $22\\text{ kg}$ of cement, $11\\text{ kg}$ of water, $42\\text{ kg}$ of sand and $65\\text{ kg}$ of gravel. The fresh concrete has a measured density of $2\\,375\\text{ kg/m}^3$. What is the actual cement content of this mix?",
-    "options": [
-      "$187\\text{ kg/m}^3\\text{}$",
-      "$157\\text{ kg/m}^3\\text{}$",
-      "$373\\text{ kg/m}^3\\text{}$",
-      "$405\\text{ kg/m}^3\\text{}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: batch mass $= 140\\text{ kg}$; density $= 2\\,375\\text{ kg/m}^3$\nFormula: yield $= M/\\rho$; cement content $= m_c/$yield\nSubstitution: yield $= 140/2375 = 0.05895\\text{ m}^3$; $22/0.05895$\nAnswer: $373\\text{ kg/m}^3$\n405 leaves the water out of the batch mass, 157 is the cement mass fraction times $1\\,000$, and 187 is the water content.",
-    "difficulty": "medium",
-    "topic": "Construction materials testing and mix design",
-    "reference": "Fresh concrete: unit weight and yield",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-011",
-    "question": "The rigid bar in the figure is pinned at A and hangs level from two vertical rods before the load is applied. The steel rod is $1.2\\text{ m}$ from A ($E = 200\\text{ GPa}$, $A = 300\\text{ mm}^2$, length $2.0\\text{ m}$). The aluminum rod is $3.0\\text{ m}$ from A ($E = 70\\text{ GPa}$, $A = 600\\text{ mm}^2$, length $1.5\\text{ m}$). A $60\\text{ kN}$ downward load acts $3.6\\text{ m}$ from A. Neglecting self-weight, what is the force in the aluminum rod?",
-    "options": [
-      "$51.4\\text{ kN}$",
-      "$61.5\\text{ kN}$",
-      "$72.0\\text{ kN}$",
-      "$26.3\\text{ kN}$"
-    ],
-    "answer": 1,
-    "explanation": "Given: $k = EA/L$: $k_s = 30\\,000$, $k_a = 28\\,000\\text{ N/mm}$\nFormula: $\\delta_i = x_i\\theta$, $F_i = k_i\\delta_i$; $\\Sigma M_A = 0$: $F_s(1.2) + F_a(3.0) = 60(3.6)$\nSubstitution: $F_a/F_s = 28(3.0)/(30 \\times 1.2) = 2.333$; $F_s(1.2 + 7.0) = 216$\nAnswer: $F_a = 61.5\\text{ kN}$\n26.3 kN is the steel rod force, 72.0 kN ignores the steel rod, and 51.4 kN assumes the two rods carry equal forces.",
-    "difficulty": "hard",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: statically indeterminate axial members",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "frame",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "B",
-          "x": 1.2,
-          "y": 0
-        },
-        {
-          "id": "C",
-          "x": 3.0,
-          "y": 0
-        },
-        {
-          "id": "D",
-          "x": 3.6,
-          "y": 0
-        },
-        {
-          "id": "E",
-          "x": 1.2,
-          "y": 2.0
-        },
-        {
-          "id": "F",
-          "x": 3.0,
-          "y": 1.5
-        }
-      ],
-      "members": [
-        {
-          "from": "A",
-          "to": "B",
-          "label": "rigid bar"
-        },
-        {
-          "from": "B",
-          "to": "C"
-        },
-        {
-          "from": "C",
-          "to": "D"
-        },
-        {
-          "from": "B",
-          "to": "E",
-          "label": "steel"
-        },
-        {
-          "from": "C",
-          "to": "F",
-          "label": "aluminum"
-        }
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "pin"
-        },
-        {
-          "at": "E",
-          "kind": "pin"
-        },
-        {
-          "at": "F",
-          "kind": "pin"
-        }
-      ],
-      "loads": [
-        {
-          "at": "D",
-          "dir": "down",
-          "label": "60 kN"
-        }
-      ]
+   ],
+   "loads": [
+    {
+     "at": "D",
+     "dir": "down",
+     "label": "300 kg"
     }
-  },
-  {
-    "id": "cstr-b01-012",
-    "question": "The truss shown has four $4\\text{ m}$ panels, with heights of $3\\text{ m}$ at U1 and U3 and $4\\text{ m}$ at U2. It has a pin at L0 and a roller at L4. Downward loads are $60\\text{ kN}$ at L1 and $30\\text{ kN}$ each at L2 and L3. Neglecting member weights, what is the force in diagonal U1L2? Take tension as positive.",
-    "options": [
-      "$18.8\\text{ kN}$",
-      "$12.5\\text{ kN}$",
-      "$-18.8\\text{ kN}$",
-      "$-37.5\\text{ kN}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: $R_{L0} = [60(12) + 30(8) + 30(4)]/16 = 67.5\\text{ kN}$; chord U1U2 meets the bottom chord $8\\text{ m}$ left of L0\nFormula: cut U1U2, U1L2, L1L2 and take $\\Sigma M = 0$ about that point\nSubstitution: $67.5(8) - 60(12) - 0.6F(16) = 0$\nAnswer: $F = -18.8\\text{ kN}$ (compression)\n12.5 treats the top chord as horizontal so the diagonal takes all the panel shear, 18.8 reverses the sense, and -37.5 uses the distance from L0 to L2 as the arm instead of the distance from the moment center.",
-    "difficulty": "hard",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "Truss analysis: method of sections",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "truss",
-      "joints": [
-        {
-          "id": "L0",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "L1",
-          "x": 4,
-          "y": 0
-        },
-        {
-          "id": "L2",
-          "x": 8,
-          "y": 0
-        },
-        {
-          "id": "L3",
-          "x": 12,
-          "y": 0
-        },
-        {
-          "id": "L4",
-          "x": 16,
-          "y": 0
-        },
-        {
-          "id": "U1",
-          "x": 4,
-          "y": 3
-        },
-        {
-          "id": "U2",
-          "x": 8,
-          "y": 4
-        },
-        {
-          "id": "U3",
-          "x": 12,
-          "y": 3
-        }
-      ],
-      "members": [
-        [
-          "L0",
-          "L1"
-        ],
-        [
-          "L1",
-          "L2"
-        ],
-        [
-          "L2",
-          "L3"
-        ],
-        [
-          "L3",
-          "L4"
-        ],
-        [
-          "L0",
-          "U1"
-        ],
-        [
-          "U1",
-          "U2"
-        ],
-        [
-          "U2",
-          "U3"
-        ],
-        [
-          "U3",
-          "L4"
-        ],
-        [
-          "U1",
-          "L1"
-        ],
-        [
-          "U2",
-          "L2"
-        ],
-        [
-          "U3",
-          "L3"
-        ],
-        [
-          "U1",
-          "L2"
-        ],
-        [
-          "L2",
-          "U3"
-        ]
-      ],
-      "supports": [
-        {
-          "at": "L0",
-          "kind": "pin"
-        },
-        {
-          "at": "L4",
-          "kind": "roller"
-        }
-      ],
-      "loads": [
-        {
-          "at": "L1",
-          "dir": "down",
-          "label": "60 kN"
-        },
-        {
-          "at": "L2",
-          "dir": "down",
-          "label": "30 kN"
-        },
-        {
-          "at": "L3",
-          "dir": "down",
-          "label": "30 kN"
-        }
-      ]
-    }
-  },
-  {
-    "id": "cstr-b01-013",
-    "question": "For a plane area, the x-axis passes through the centroid and the y-axis is an axis of symmetry through the same point. What follows for these two axes?",
-    "options": [
-      "The product of inertia is zero, so they are principal axes",
-      "The two moments of inertia are equal, so any axis is principal",
-      "The product of inertia is maximum, so they are shear axes",
-      "The polar moment of inertia is zero, so torsion cannot occur"
-    ],
-    "answer": 0,
-    "explanation": "With a symmetry axis, every element at (x, y) has a mirror element at (-x, y), so the sum of xy dA cancels to zero; axes with zero product of inertia are principal axes. Equal moments of inertia need extra symmetry, the polar moment of a real area is always positive, and the product of inertia is largest near 45 degrees from the principal axes, not on them.",
-    "difficulty": "medium",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Statics: product of inertia and principal axes",
-    "category": "theory"
-  },
-  {
-    "id": "cstr-b01-014",
-    "question": "In the frame shown, joint B is rigid and does not translate. Member BA is $4\\text{ m}$ long with A fixed, BC is $6\\text{ m}$ long with C on a roller, and BD is $3\\text{ m}$ long with D fixed. All have the same $EI$. A $90\\text{ kN}\\cdot\\text{m}$ clockwise couple is applied at B. What is the magnitude of the moment developed at A?",
-    "options": [
-      "$15.0\\text{ kN}\\cdot\\text{m}$",
-      "$15.9\\text{ kN}\\cdot\\text{m}$",
-      "$21.2\\text{ kN}\\cdot\\text{m}$",
-      "$31.8\\text{ kN}\\cdot\\text{m}$"
-    ],
-    "answer": 1,
-    "explanation": "Given: stiffnesses $4EI/4$, $3EI/6$, $4EI/3$\nFormula: $M_{BA} = DF_{BA}M$; carry-over to A is half\nSubstitution: $DF_{BA} = 1/(1 + 0.5 + 1.333) = 0.353$; $M_{BA} = 31.8$; $M_{AB} = 31.8/2$\nAnswer: $M_{AB} = 15.9\\text{ kN}\\cdot\\text{m}$\n31.8 is the near-end moment at B, 15.0 uses $4EI/L$ for the roller-ended member, and 21.2 is the moment at D.",
-    "difficulty": "medium",
-    "topic": "Deflection and indeterminate structures",
-    "reference": "Moment distribution method",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "frame",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "B",
-          "x": 4,
-          "y": 0
-        },
-        {
-          "id": "C",
-          "x": 10,
-          "y": 0
-        },
-        {
-          "id": "D",
-          "x": 4,
-          "y": -3
-        }
-      ],
-      "members": [
-        {
-          "from": "A",
-          "to": "B"
-        },
-        {
-          "from": "B",
-          "to": "C"
-        },
-        {
-          "from": "B",
-          "to": "D"
-        }
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "fixed"
-        },
-        {
-          "at": "C",
-          "kind": "roller"
-        },
-        {
-          "at": "D",
-          "kind": "fixed"
-        }
-      ],
-      "loads": [],
-      "caption": "90 kN·m clockwise couple applied at B"
-    }
-  },
-  {
-    "id": "cstr-b01-015",
-    "question": "A close-coiled helical spring is made of $8\\text{ mm}$ wire with a mean coil diameter of $60\\text{ mm}$ and $12$ active coils. Take $G = 80\\text{ GPa}$. How much does the spring stretch under a $600\\text{ N}$ axial load?",
-    "options": [
-      "$4.75\\text{ mm}$",
-      "$24.7\\text{ mm}$",
-      "$19.0\\text{ mm}$",
-      "$38.0\\text{ mm}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: $P = 600\\text{ N}$; $D = 60$, $d = 8\\text{ mm}$; $n = 12$\nFormula: $\\delta = \\dfrac{8PD^3 n}{Gd^4}$\nSubstitution: $\\delta = 8(600)(60)^3(12)/(80\\,000 \\times 8^4)$\nAnswer: $\\delta = 38.0\\text{ mm}$\n4.75 mm drops the factor 8, 19.0 mm uses 4 instead, and 24.7 mm takes the inner diameter $D - d$ as the coil diameter.",
-    "difficulty": "medium",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: helical springs",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-016",
-    "question": "A three-story building has floor weights and heights above the base of $3\\,000\\text{ kN}$ at $4.0\\text{ m}$, $3\\,000\\text{ kN}$ at $7.5\\text{ m}$, and a roof of $2\\,200\\text{ kN}$ at $11.0\\text{ m}$. The base shear is $900\\text{ kN}$ and the period is below $0.7\\text{ s}$, so no extra top force applies. Using $F_x = V w_x h_x / \\Sigma w_i h_i$, what is the lateral force at the roof?",
-    "options": [
-      "$496\\text{ kN}$",
-      "$440\\text{ kN}$",
-      "$241\\text{ kN}$",
-      "$371\\text{ kN}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: $V = 900\\text{ kN}$; $\\Sigma w h = 12\\,000 + 22\\,500 + 24\\,200 = 58\\,700\\text{ kN}\\cdot\\text{m}$\nFormula: $F_x = V w_x h_x/\\Sigma w_i h_i$\nSubstitution: $F = 900(24\\,200)/58\\,700$\nAnswer: $F = 371\\text{ kN}$\n241 distributes by weight only, 440 distributes by height only, and 496 weights by $h^2$.",
-    "difficulty": "easy",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "NSCP 2015 static lateral force procedure: vertical distribution",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-017",
-    "question": "A $12\\text{ kN}$ load hangs at point O from three cables tied to a level ceiling $3\\text{ m}$ above O. Measured in plan from the point directly above O, anchor A is at $(2, 0)\\text{ m}$, anchor B at $(-1, 1.5)\\text{ m}$ and anchor C at $(-1, -2)\\text{ m}$. What is the tension in cable OB?",
-    "options": [
-      "$4.67\\text{ kN}$",
-      "$4.28\\text{ kN}$",
-      "$5.33\\text{ kN}$",
-      "$4.57\\text{ kN}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: position vectors $OA = (2,0,3)$, $OB = (-1,1.5,3)$, $OC = (-1,-2,3)$; $W = 12\\text{ kN}$\nFormula: $T_i = k_i L_i$ so that $\\Sigma k_i x_i = 0$, $\\Sigma k_i y_i = 0$, $\\Sigma k_i z_i = W$\nSubstitution: $2k_A = k_B + k_C$; $1.5k_B = 2k_C$; $3(k_A + k_B + k_C) = 12$, giving $k_B = 1.524$; $T_B = 1.524(3.5)$\nAnswer: $T_B = 5.33\\text{ kN}$\n4.67 kN gives every cable an equal 4 kN vertical share, 4.57 kN is only the vertical component of OB, and 4.28 kN is the tension in cable OC.",
-    "difficulty": "hard",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Statics: concurrent forces in space",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-018",
-    "question": "In a uniaxial tension test, what does the modulus of resilience of a metal measure?",
-    "options": [
-      "Energy per unit volume absorbed up to the point of fracture",
-      "Ratio of lateral strain to axial strain up to the elastic limit",
-      "Energy per unit volume absorbed up to the elastic limit",
-      "Ratio of normal stress to strain up to the elastic limit"
-    ],
-    "answer": 2,
-    "explanation": "Resilience is the recoverable strain energy per unit volume, the area under the stress-strain curve up to the elastic limit. The area up to fracture is toughness, stress divided by strain is the modulus of elasticity, and lateral over axial strain is Poisson ratio.",
-    "difficulty": "medium",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: strain energy",
-    "category": "theory"
-  },
-  {
-    "id": "cstr-b01-019",
-    "question": "A straight stair stringer AB rises $3\\text{ m}$ over a horizontal run of $4\\text{ m}$, with a pin at A and a roller at B giving vertical support. Its own weight is $2.0\\text{ kN/m}$ measured along the slope, and the live load is $4.8\\text{ kN/m}$ of horizontal projection. What is the maximum bending moment in the stringer?",
-    "options": [
-      "$13.6\\text{ kN}\\cdot\\text{m}$",
-      "$21.3\\text{ kN}\\cdot\\text{m}$",
-      "$22.8\\text{ kN}\\cdot\\text{m}$",
-      "$14.6\\text{ kN}\\cdot\\text{m}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: run $4\\text{ m}$, slope length $5\\text{ m}$\nFormula: $w_h = w_s (5/4) + w_L$; $M_{max} = w_h L_h^2/8$\nSubstitution: $w_h = 2.5 + 4.8 = 7.3\\text{ kN/m}$; $M = 7.3(4)^2/8$\nAnswer: $M = 14.6\\text{ kN}\\cdot\\text{m}$\n13.6 does not convert the self-weight to horizontal projection, 22.8 uses the slope length as the span, and 21.3 does both.",
-    "difficulty": "medium",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "Beams: inclined members",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "frame",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "B",
-          "x": 4,
-          "y": 3
-        }
-      ],
-      "members": [
-        {
-          "from": "A",
-          "to": "B",
-          "label": "stringer"
-        }
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "pin"
-        },
-        {
-          "at": "B",
-          "kind": "roller"
-        }
-      ],
-      "loads": []
-    }
-  },
-  {
-    "id": "cstr-b01-020",
-    "question": "The compound beam shown has a pin at A ($x = 0$), a roller at B ($x = 8\\text{ m}$), an internal hinge at $x = 10\\text{ m}$ and a roller at C ($x = 16\\text{ m}$). Dead load is $6\\text{ kN/m}$ over the whole length. Live load is a $10\\text{ kN/m}$ uniform load of any length plus one $50\\text{ kN}$ concentrated load. What is the maximum upward reaction at B?",
-    "options": [
-      "$210.0\\text{ kN}$",
-      "$222.5\\text{ kN}$",
-      "$162.5\\text{ kN}$",
-      "$150.0\\text{ kN}$"
-    ],
-    "answer": 1,
-    "explanation": "Given: influence line for $R_B$: $0$ at A, $1.0$ at B, $1.25$ at the hinge, $0$ at C; area $= 10\\text{ m}$\nFormula: $R_B = (w_D + w_L)A + P\\,y_{max}$\nSubstitution: $R_B = (6 + 10)(10) + 50(1.25)$\nAnswer: $R_B = 222.5\\text{ kN}$\n210.0 puts the concentrated load at B, 162.5 omits the dead load, and 150.0 loads only span AB with live load, with the concentrated load at B.",
-    "difficulty": "hard",
-    "topic": "Influence lines, moving loads and pattern loading",
-    "reference": "Influence lines: compound beams",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "beam",
-      "length": 16,
-      "supports": [
-        {
-          "at": 0,
-          "kind": "pin",
-          "label": "A"
-        },
-        {
-          "at": 8,
-          "kind": "roller",
-          "label": "B"
-        },
-        {
-          "at": 10,
-          "kind": "hinge"
-        },
-        {
-          "at": 16,
-          "kind": "roller",
-          "label": "C"
-        }
-      ],
-      "loads": [
-        {
-          "kind": "distributed",
-          "from": 0,
-          "to": 16,
-          "w1": 6,
-          "label": "D = 6 kN/m"
-        }
-      ],
-      "dims": [
-        0,
-        8,
-        10,
-        16
-      ]
-    }
-  },
-  {
-    "id": "cstr-b01-021",
-    "question": "A solid uniform cylinder is released from rest and rolls without slipping $4\\text{ m}$ down a plane inclined at $20^\\circ$ to the horizontal. Take $g = 9.81\\text{ m/s}^2$. What is the speed of its center at that point?",
-    "options": [
-      "$3.66\\text{ m/s}$",
-      "$4.38\\text{ m/s}$",
-      "$4.23\\text{ m/s}$",
-      "$5.18\\text{ m/s}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: $s = 4\\text{ m}$; $h = 4\\sin 20^\\circ = 1.368\\text{ m}$; $I = \\tfrac12 mr^2$\nFormula: $mgh = \\tfrac12 mv^2 + \\tfrac12 I\\omega^2 = \\tfrac34 mv^2$\nSubstitution: $v = \\sqrt{4(9.81)(1.368)/3}$\nAnswer: $v = 4.23\\text{ m/s}$\n5.18 ignores rotation, 3.66 uses $\\sqrt{gh}$ (a thin hoop), and 4.38 uses the inertia of a solid sphere.",
-    "difficulty": "medium",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Dynamics: work and energy of rolling bodies",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-022",
-    "question": "A cast-iron cantilever $2\\text{ m}$ long has the T cross section shown, flange at the top: flange $150 \\times 30\\text{ mm}$, web $30\\text{ mm}$ thick, total depth $180\\text{ mm}$. The allowable bending stresses are $35\\text{ MPa}$ in tension and $100\\text{ MPa}$ in compression. What is the greatest uniform load, including self-weight, that the cantilever can carry over its whole length?",
-    "options": [
-      "$11.3\\text{ kN/m}$",
-      "$3.94\\text{ kN/m}$",
-      "$7.88\\text{ kN/m}$",
-      "$31.5\\text{ kN/m}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: $\\bar{y} = 120\\text{ mm}$ from the bottom; $I = 27.0 \\times 10^6\\text{ mm}^4$; top fiber $c_t = 60\\text{ mm}$ (tension), bottom $c_c = 120\\text{ mm}$\nFormula: $M = \\sigma I/c = wL^2/2$\nSubstitution: tension $M = 35(27 \\times 10^6)/60 = 15.75\\text{ kN}\\cdot\\text{m}$; compression $M = 100(27 \\times 10^6)/120 = 22.5\\text{ kN}\\cdot\\text{m}$\nAnswer: $w = 7.88\\text{ kN/m}$ (tension governs)\n11.3 checks compression only, 3.94 puts the tension fiber at the bottom, and 31.5 uses $wL^2/8$.",
-    "difficulty": "hard",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: flexure formula, unsymmetrical sections",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "section",
-      "unit": "mm",
-      "shape": {
-        "kind": "tee",
-        "bf": 150,
-        "tf": 30,
-        "bw": 30,
-        "h": 180
-      }
-    }
-  },
-  {
-    "id": "cstr-b01-023",
-    "question": "Two simply supported beams of equal $EI$ cross at right angles at their midspans and touch there without a gap before loading. One spans $4\\text{ m}$ and the other $6\\text{ m}$. A $70\\text{ kN}$ load is applied at the crossing. Neglecting self-weight, how much of the load is carried by the $4\\text{ m}$ beam?",
-    "options": [
-      "$35.0\\text{ kN}$",
-      "$16.0\\text{ kN}$",
-      "$54.0\\text{ kN}$",
-      "$48.5\\text{ kN}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: $L_1 = 4$, $L_2 = 6\\text{ m}$; $P = 70\\text{ kN}$\nFormula: equal deflection: $\\dfrac{P_1 L_1^3}{48EI} = \\dfrac{P_2 L_2^3}{48EI}$, $P_1 + P_2 = P$\nSubstitution: $P_1 = 70(216)/(64 + 216)$\nAnswer: $P_1 = 54.0\\text{ kN}$\n16.0 is the share of the $6\\text{ m}$ beam, 35.0 splits the load equally, and 48.5 divides by the squares of the spans.",
-    "difficulty": "hard",
-    "topic": "Deflection and indeterminate structures",
-    "reference": "Indeterminate structures: compatibility of deflections",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-024",
-    "question": "A rigid horizontal beam is supported on three rollers only, all resting on level surfaces. Which description of this support arrangement is correct?",
-    "options": [
-      "It is determinate, since three reactions match three equations",
-      "It is unstable, since no support can resist a horizontal force",
-      "It is indeterminate to the first degree for any loading on it",
-      "It is stable, since three supports always prevent rigid motion"
-    ],
-    "answer": 1,
-    "explanation": "All three reactions are vertical and parallel, so nothing balances a horizontal force and the beam can slide. Matching the count of reactions to equations is necessary but not sufficient, parallel reactions make the arrangement improperly constrained rather than a stable indeterminate one, and the number of supports alone does not ensure stability.",
-    "difficulty": "medium",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "Structural stability and determinacy",
-    "category": "theory"
-  },
-  {
-    "id": "cstr-b01-025",
-    "question": "A wheel of radius $400\\text{ mm}$ weighing $1.5\\text{ kN}$ rests against a rigid step $100\\text{ mm}$ high. A force is applied at the center of the wheel, aimed in whatever direction makes it smallest. What minimum force will start the wheel rolling over the step?",
-    "options": [
-      "$0.567\\text{ kN}$",
-      "$0.375\\text{ kN}$",
-      "$0.992\\text{ kN}$",
-      "$1.32\\text{ kN}$"
-    ],
-    "answer": 2,
-    "explanation": "Given: $r = 400$, step $= 100\\text{ mm}$; horizontal distance from center to corner $= \\sqrt{400^2 - 300^2} = 264.6\\text{ mm}$\nFormula: $\\Sigma M$ about the corner; the smallest $P$ is perpendicular to the radius to the corner, so its arm is $r$\nSubstitution: $P(400) = 1.5(264.6)$\nAnswer: $P = 0.992\\text{ kN}$\n1.32 kN is a horizontal force at the center, 0.567 kN is a horizontal force at the top of the wheel, and 0.375 kN uses $Wh/r$.",
-    "difficulty": "medium",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Statics: moment equilibrium",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-026",
-    "question": "A steel block $200 \\times 100 \\times 50\\text{ mm}$ is under uniform normal stresses on its faces: $90\\text{ MPa}$ tension along x, $40\\text{ MPa}$ compression along y and $60\\text{ MPa}$ tension along z. Take $E = 200\\text{ GPa}$ and $\\nu = 0.30$. What is the change in volume of the block?",
-    "options": [
-      "$220\\text{ mm}^3\\text{}$",
-      "$550\\text{ mm}^3\\text{}$",
-      "$715\\text{ mm}^3\\text{}$",
-      "$380\\text{ mm}^3\\text{}$"
-    ],
-    "answer": 0,
-    "explanation": "Given: $\\sigma_x = 90$, $\\sigma_y = -40$, $\\sigma_z = 60\\text{ MPa}$; $V = 1.0 \\times 10^6\\text{ mm}^3$\nFormula: $\\dfrac{\\Delta V}{V} = \\dfrac{1 - 2\\nu}{E}(\\sigma_x + \\sigma_y + \\sigma_z)$\nSubstitution: $\\Delta V = (0.4/200\\,000)(110)(1.0 \\times 10^6)$\nAnswer: $\\Delta V = 220\\text{ mm}^3$\n550 omits $(1 - 2\\nu)$, 380 treats the compression as tension, and 715 uses $(1 + \\nu)$.",
-    "difficulty": "medium",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: volumetric strain",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-027",
-    "question": "A three-hinged parabolic arch spans $20\\text{ m}$ with a rise of $4\\text{ m}$. Its supports are at the same level and the third hinge is at the crown. A uniform load of $12\\text{ kN/m}$ of horizontal length covers the left half only. What is the bending moment at the point $5\\text{ m}$ horizontally from the left support?",
-    "options": [
-      "$150\\text{ kN}\\cdot\\text{m}$",
-      "$75.0\\text{ kN}\\cdot\\text{m}$",
-      "$-75.0\\text{ kN}\\cdot\\text{m}$",
-      "$300\\text{ kN}\\cdot\\text{m}$"
-    ],
-    "answer": 1,
-    "explanation": "Given: $V_A = 90$, $V_B = 30\\text{ kN}$; crown hinge: $30(10) - H(4) = 0$, $H = 75\\text{ kN}$\nFormula: $y = 4hx(L - x)/L^2$; $M = V_A x - wx^2/2 - Hy$\nSubstitution: $y = 3\\text{ m}$; $M = 90(5) - 12(5)^2/2 - 75(3)$\nAnswer: $M = 75.0\\text{ kN}\\cdot\\text{m}$\n300 is the simple-beam moment with no thrust, 150 takes the arch height as linear ($2\\text{ m}$), and -75.0 is the moment at the right quarter point.",
-    "difficulty": "hard",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "Arches: three-hinged parabolic arch",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-028",
-    "question": "A linearly elastic structure on unyielding supports has its total strain energy $U$ written in terms of the applied loads. According to the second theorem of Castigliano, what does $\\partial U / \\partial P_i$ give?",
-    "options": [
-      "The displacement at the point of the load, along its direction",
-      "The stiffness at the point of the load, along its direction",
-      "The internal moment at the point of the load, about its axis",
-      "The reaction at the point of the load, opposite its direction"
-    ],
-    "answer": 0,
-    "explanation": "The partial derivative of strain energy with respect to a force is the displacement of its point of application in the direction of that force. A reaction comes from equilibrium or from setting such a derivative to zero, an internal moment is not obtained by differentiating with respect to a load, and stiffness relates force to displacement rather than energy to force.",
-    "difficulty": "medium",
-    "topic": "Deflection and indeterminate structures",
-    "reference": "Energy methods: Castigliano",
-    "category": "theory",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-029",
-    "question": "A smooth cylinder weighing $6\\text{ kN}$ rests in a trough formed by two smooth planes. The left plane is inclined at $30^\\circ$ to the horizontal and the right plane at $45^\\circ$. What force does the left ($30^\\circ$) plane exert on the cylinder?",
-    "options": [
-      "$3.46\\text{ kN}$",
-      "$3.11\\text{ kN}$",
-      "$5.20\\text{ kN}$",
-      "$4.39\\text{ kN}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: $W = 6\\text{ kN}$; each contact force is normal to its plane, so it makes $30^\\circ$ and $45^\\circ$ with the vertical\nFormula: Lami theorem: $\\dfrac{N_1}{\\sin 45^\\circ} = \\dfrac{W}{\\sin 75^\\circ}$\nSubstitution: $N_1 = 6\\sin 45^\\circ/\\sin 75^\\circ$\nAnswer: $N_1 = 4.39\\text{ kN}$\n3.11 kN is the force from the $45^\\circ$ plane, 3.46 kN assumes both planes are at $30^\\circ$ and share equally, and 5.20 kN is $W\\cos 30^\\circ$ as if there were only one incline.",
-    "difficulty": "medium",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Statics: concurrent forces",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-030",
-    "question": "Concrete in a slab averaged $30^\\circ\\text{C}$ for the first $24\\text{ h}$, $22^\\circ\\text{C}$ for the next $48\\text{ h}$ and $18^\\circ\\text{C}$ for the following $96\\text{ h}$. Using the Nurse-Saul method with a datum temperature of $-10^\\circ\\text{C}$, what is the maturity index at the end of this period?",
-    "options": [
-      "$1824^\\circ\\text{C}\\cdot\\text{h}$",
-      "$5184^\\circ\\text{C}\\cdot\\text{h}$",
-      "$5600^\\circ\\text{C}\\cdot\\text{h}$",
-      "$3504^\\circ\\text{C}\\cdot\\text{h}$"
-    ],
-    "answer": 1,
-    "explanation": "Given: $T_0 = -10^\\circ\\text{C}$; three periods of 24, 48 and 96 h\nFormula: $M = \\Sigma (T - T_0)\\Delta t$\nSubstitution: $M = 40(24) + 32(48) + 28(96)$\nAnswer: $M = 5184^\\circ\\text{C}\\cdot\\text{h}$\n3504 uses a datum of $0^\\circ\\text{C}$, 1824 subtracts 10 instead of adding it, and 5600 averages the three temperatures without weighting by time.",
-    "difficulty": "medium",
-    "topic": "Construction materials testing and mix design",
-    "reference": "Concrete maturity method",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-031",
-    "question": "A thin steel tire with an inner diameter of $599.4\\text{ mm}$ is heated, slipped over a $600\\text{ mm}$ diameter wheel and allowed to cool. The wheel may be taken as rigid, $E = 200\\text{ GPa}$, and axial effects are neglected. What hoop stress remains in the tire?",
-    "options": [
-      "$100\\text{ MPa}$",
-      "$286\\text{ MPa}$",
-      "$400\\text{ MPa}$",
-      "$200\\text{ MPa}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: $D_1 = 599.4$, $D_2 = 600\\text{ mm}$\nFormula: $\\sigma = E\\epsilon$, $\\epsilon = \\dfrac{\\pi D_2 - \\pi D_1}{\\pi D_1}$\nSubstitution: $\\sigma = 200\\,000(0.6/599.4)$\nAnswer: $\\sigma = 200\\text{ MPa}$\n100 takes half the diametral change, 286 divides by $(1 - \\nu)$ with $\\nu = 0.3$, and 400 takes the strain as the change over the radius.",
-    "difficulty": "medium",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: shrink-fit hoop stress",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-032",
-    "question": "A uniform precast concrete pile $14\\text{ m}$ long lies flat and is to be lifted at two points placed the same distance from each end. Neglecting impact, what distance from each end makes the largest bending moment in the pile as small as possible?",
-    "options": [
-      "$2.90\\text{ m}$",
-      "$3.50\\text{ m}$",
-      "$2.80\\text{ m}$",
-      "$3.14\\text{ m}$"
-    ],
-    "answer": 0,
-    "explanation": "Given: $L = 14\\text{ m}$, uniform self-weight $w$\nFormula: set the negative moment $wa^2/2$ equal to the midspan moment $w(L - 2a)^2/8 - wa^2/2$\nSubstitution: $4a^2 + 4aL - L^2 = 0$, $a = (\\sqrt2 - 1)L/2 = 0.2071(14)$\nAnswer: $a = 2.90\\text{ m}$\n3.50 is the quarter point, 2.80 is the fifth point, and 3.14 is $0.224L$, the vibration node position.",
-    "difficulty": "medium",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "Beams: optimum pick-up points",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-033",
-    "question": "On the influence line for shear at an interior section of a simply supported beam, how do the two segments on either side of the section compare?",
-    "options": [
-      "Mirror-image lines, with a zero ordinate at the section itself",
-      "Parallel lines, with a unit jump between them at the section",
-      "Parallel lines, with a jump equal to the span at the section",
-      "Lines meeting in a peak at the section, with no jump in value"
-    ],
-    "answer": 1,
-    "explanation": "Releasing shear at the section and giving a unit relative displacement, with no relative rotation, leaves two parallel segments separated by a jump of one. A peak with no jump is the moment influence line, the jump is unit and unrelated to the span, and the segments mirror each other only in appearance at midspan while the ordinate still jumps there.",
-    "difficulty": "medium",
-    "topic": "Influence lines, moving loads and pattern loading",
-    "reference": "Influence lines: Müller-Breslau principle",
-    "category": "theory"
-  },
-  {
-    "id": "cstr-b01-034",
-    "question": "The portal frame shown has pinned bases, columns $4\\text{ m}$ high and a beam $8\\text{ m}$ long, all with the same $EI$. An $80\\text{ kN}$ load acts downward at the middle of the beam. Considering bending deformation only, what is the horizontal reaction at each base?",
-    "options": [
-      "$40.0\\text{ kN}$",
-      "$15.0\\text{ kN}$",
-      "$20.0\\text{ kN}$",
-      "$17.1\\text{ kN}$"
-    ],
-    "answer": 1,
-    "explanation": "Given: $h = 4$, $L = 8\\text{ m}$, $P = 80\\text{ kN}$\nFormula: release one horizontal restraint: $H\\left(\\dfrac{2h^3}{3} + h^2 L\\right) = \\dfrac{PL^2 h}{8}$\nSubstitution: $H(42.67 + 128) = 2\\,560$\nAnswer: $H = 15.0\\text{ kN}$\n20.0 neglects bending of the columns, 40.0 is the thrust if a hinge were at midspan of the beam, and 17.1 includes the flexibility of only one column.",
-    "difficulty": "hard",
-    "topic": "Deflection and indeterminate structures",
-    "reference": "Force method: two-hinged frames",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "frame",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "B",
-          "x": 0,
-          "y": 4
-        },
-        {
-          "id": "E",
-          "x": 4,
-          "y": 4
-        },
-        {
-          "id": "C",
-          "x": 8,
-          "y": 4
-        },
-        {
-          "id": "D",
-          "x": 8,
-          "y": 0
-        }
-      ],
-      "members": [
-        {
-          "from": "A",
-          "to": "B"
-        },
-        {
-          "from": "B",
-          "to": "E"
-        },
-        {
-          "from": "E",
-          "to": "C"
-        },
-        {
-          "from": "C",
-          "to": "D"
-        }
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "pin"
-        },
-        {
-          "at": "D",
-          "kind": "pin"
-        }
-      ],
-      "loads": [
-        {
-          "at": "E",
-          "dir": "down",
-          "label": "80 kN"
-        }
-      ]
-    }
-  },
-  {
-    "id": "cstr-b01-035",
-    "question": "Two blocks of mass $12\\text{ kg}$ and $6\\text{ kg}$ hang from a light cord that passes over a pulley. The pulley is a uniform solid disk of mass $8\\text{ kg}$ on a frictionless axle, and the cord does not slip. Take $g = 9.81\\text{ m/s}^2$. When released, what is the tension in the cord on the $12\\text{ kg}$ side?",
-    "options": [
-      "$118\\text{ N}$",
-      "$85.6\\text{ N}$",
-      "$74.9\\text{ N}$",
-      "$78.5\\text{ N}$"
-    ],
-    "answer": 1,
-    "explanation": "Given: $m_1 = 12$, $m_2 = 6$, disk $M = 8\\text{ kg}$\nFormula: $a = \\dfrac{(m_1 - m_2)g}{m_1 + m_2 + M/2}$, $T_1 = m_1(g - a)$\nSubstitution: $a = 6(9.81)/22 = 2.676\\text{ m/s}^2$; $T_1 = 12(9.81 - 2.676)$\nAnswer: $T_1 = 85.6\\text{ N}$\n74.9 N is the tension on the $6\\text{ kg}$ side, 78.5 N treats the pulley as massless, and 118 N is just the weight of the $12\\text{ kg}$ block.",
-    "difficulty": "hard",
-    "topic": "Statics and dynamics of rigid bodies",
-    "reference": "Dynamics: connected bodies with rotating pulley",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-036",
-    "question": "At its most stressed section a solid circular drive shaft carries a bending moment of $1.8\\text{ kN}\\cdot\\text{m}$ together with a torque of $2.4\\text{ kN}\\cdot\\text{m}$. Using the maximum shear stress theory with an allowable shear stress of $60\\text{ MPa}$, what minimum diameter is required?",
-    "options": [
-      "$58.8\\text{ mm}$",
-      "$79.9\\text{ mm}$",
-      "$70.9\\text{ mm}$",
-      "$63.4\\text{ mm}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: $M = 1.8$, $T = 2.4\\text{ kN}\\cdot\\text{m}$; $\\tau_{allow} = 60\\text{ MPa}$\nFormula: $\\tau_{max} = \\dfrac{16}{\\pi d^3}\\sqrt{M^2 + T^2}$\nSubstitution: $d^3 = 16(3.0 \\times 10^6)/(\\pi \\times 60)$\nAnswer: $d = 63.4\\text{ mm}$\n58.8 designs for torque only, 70.9 adds $M$ and $T$ directly, and 79.9 uses 32 in place of 16.",
-    "difficulty": "hard",
-    "topic": "Stress, strain and mechanics of materials",
-    "reference": "Mechanics of materials: combined bending and torsion",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-037",
-    "question": "A $4\\text{ m} \\times 6\\text{ m}$ two-way slab panel carries $8\\text{ kPa}$ total load and is supported on beams along all four edges. Loads are divided by $45^\\circ$ lines from the corners. A $6\\text{ m}$ simply supported edge beam receives load from this panel only. Neglecting its self-weight, what is its maximum bending moment?",
-    "options": [
-      "$72.0\\text{ kN}\\cdot\\text{m}$",
-      "$61.3\\text{ kN}\\cdot\\text{m}$",
-      "$21.3\\text{ kN}\\cdot\\text{m}$",
-      "$48.0\\text{ kN}\\cdot\\text{m}$"
-    ],
-    "answer": 1,
-    "explanation": "Given: $L_x = 4$, $L_y = 6\\text{ m}$; trapezoidal load with peak $w = 8(2) = 16\\text{ kN/m}$ and end ramps $a = 2\\text{ m}$\nFormula: $M_{max} = \\dfrac{wL^2}{8} - \\dfrac{wa^2}{6}$\nSubstitution: $M = 16(36)/8 - 16(4)/6 = 72 - 10.7$\nAnswer: $M = 61.3\\text{ kN}\\cdot\\text{m}$\n72.0 treats the load as uniform at its peak, 48.0 uses $wL^2/12$, and 21.3 is the moment in a $4\\text{ m}$ edge beam with its triangular load.",
-    "difficulty": "hard",
-    "topic": "Loads, beams, frames and trusses",
-    "reference": "Loads: tributary areas of two-way slabs",
-    "category": "problem",
-    "math": true
-  },
-  {
-    "id": "cstr-b01-038",
-    "question": "The three-member truss shown spans $8\\text{ m}$ and rises $3\\text{ m}$, with a pin at A and a roller at B. Because of fabrication errors, the bottom chord AB is $6\\text{ mm}$ too long and each inclined member is $3\\text{ mm}$ too long. With no load applied, what is the magnitude of the vertical displacement of joint C from its intended position?",
-    "options": [
-      "$9.00\\text{ mm}$",
-      "$4.00\\text{ mm}$",
-      "$5.00\\text{ mm}$",
-      "$1.00\\text{ mm}$"
-    ],
-    "answer": 3,
-    "explanation": "Given: $e_{AB} = +6$, $e_{AC} = e_{BC} = +3\\text{ mm}$\nFormula: virtual work with a unit downward load at C: $\\delta = \\Sigma n e$; $n_{AB} = +2/3$, $n_{AC} = n_{BC} = -5/6$\nSubstitution: $\\delta = (2/3)(6) - 2(5/6)(3) = 4 - 5$\nAnswer: $1.00\\text{ mm}$ (upward)\n9.00 adds all terms as positive, 4.00 counts only the bottom chord, and 5.00 counts only the inclined members.",
-    "difficulty": "medium",
-    "topic": "Deflection and indeterminate structures",
-    "reference": "Virtual work: truss fabrication errors",
-    "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "truss",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "B",
-          "x": 8,
-          "y": 0
-        },
-        {
-          "id": "C",
-          "x": 4,
-          "y": 3
-        }
-      ],
-      "members": [
-        [
-          "A",
-          "B"
-        ],
-        [
-          "A",
-          "C"
-        ],
-        [
-          "B",
-          "C"
-        ]
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "pin"
-        },
-        {
-          "at": "B",
-          "kind": "roller"
-        }
-      ],
-      "loads": []
-    }
+   ]
   }
+ },
+ {
+  "id": "cstr-b01-002",
+  "question": "A $20\\text{ mm}$ diameter hole is to be punched through a steel plate whose ultimate shear strength is $350\\text{ MPa}$. The compressive stress in the solid cylindrical punch must not exceed $900\\text{ MPa}$. What is the greatest plate thickness that can be punched?",
+  "options": [
+   "$6.43\\text{ mm}$",
+   "$51.4\\text{ mm}$",
+   "$12.9\\text{ mm}$",
+   "$25.7\\text{ mm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $d = 20\\text{ mm}$; $\\tau_u = 350$; $\\sigma_c = 900\\text{ MPa}$\nFormula: $\\sigma_c \\dfrac{\\pi d^2}{4} = \\tau_u \\pi d t$\nSubstitution: $t = 900(20)/(4 \\times 350)$\nAnswer: $t = 12.9\\text{ mm}$\n51.4 mm drops the 4, 25.7 mm uses 2 in its place, and 6.43 mm uses 8.",
+  "difficulty": "medium",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: direct shear",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-003",
+  "question": "The shear diagram of an $8\\text{ m}$ beam is shown. The bending moment is zero at the left end and no external couples act on the beam. What is the bending moment at $x = 6\\text{ m}$?",
+  "options": [
+   "$81.0\\text{ kN}\\cdot\\text{m}$",
+   "$180\\text{ kN}\\cdot\\text{m}$",
+   "$-99.0\\text{ kN}\\cdot\\text{m}$",
+   "$-18.0\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V$: 42 to 12 kN on $0$ to $3\\text{ m}$, $-18$ to $-48$ kN on $3$ to $6\\text{ m}$, 9 kN on $6$ to $8\\text{ m}$\nFormula: $M(x) = \\int V\\,dx$\nSubstitution: $M = \\tfrac12(42 + 12)(3) - \\tfrac12(18 + 48)(3) = 81 - 99$\nAnswer: $M = -18.0\\text{ kN}\\cdot\\text{m}$\n-99.0 counts only the second segment, 81.0 is the moment at $x = 3\\text{ m}$, and 180 adds the two areas without their signs.",
+  "difficulty": "medium",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "Beams: relations among load, shear and moment",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "x (m)",
+   "yLabel": "V (kN)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       42
+      ],
+      [
+       3,
+       12
+      ],
+      [
+       3,
+       -18
+      ],
+      [
+       6,
+       -48
+      ],
+      [
+       6,
+       9
+      ],
+      [
+       8,
+       9
+      ]
+     ],
+     "fill": true
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 42,
+     "label": "42"
+    },
+    {
+     "x": 3,
+     "y": 12,
+     "label": "12"
+    },
+    {
+     "x": 3,
+     "y": -18,
+     "label": "-18"
+    },
+    {
+     "x": 6,
+     "y": -48,
+     "label": "-48"
+    },
+    {
+     "x": 8,
+     "y": 9,
+     "label": "9"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cstr-b01-004",
+  "question": "A simply supported beam of $6\\text{ m}$ span carries only end couples that bend it concave upward: $40\\text{ kN}\\cdot\\text{m}$ at A and $70\\text{ kN}\\cdot\\text{m}$ at B. Take $EI = 25\\,000\\text{ kN}\\cdot\\text{m}^2$. What is the deflection at midspan?",
+  "options": [
+   "$9.90\\text{ mm}$",
+   "$12.6\\text{ mm}$",
+   "$2.70\\text{ mm}$",
+   "$19.8\\text{ mm}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $M_A = 40$, $M_B = 70\\text{ kN}\\cdot\\text{m}$; $L = 6\\text{ m}$\nFormula: by superposition, $\\delta = (M_A + M_B)L^2/(16EI)$\nSubstitution: $\\delta = 110(36)/(16 \\times 25\\,000) = 0.0099\\text{ m}$\nAnswer: $\\delta = 9.90\\text{ mm}$ (downward)\n19.8 divides by 8 instead of 16, 12.6 applies the larger couple at both ends, and 2.70 subtracts the couples.",
+  "difficulty": "medium",
+  "topic": "Deflection and indeterminate structures",
+  "reference": "Beam deflection: superposition",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "beam",
+   "length": 6,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "pin",
+     "label": "A"
+    },
+    {
+     "at": 6,
+     "kind": "roller",
+     "label": "B"
+    }
+   ],
+   "loads": [
+    {
+     "kind": "moment",
+     "at": 0,
+     "label": "40 kN·m",
+     "clockwise": true
+    },
+    {
+     "kind": "moment",
+     "at": 6,
+     "label": "70 kN·m",
+     "clockwise": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "cstr-b01-005",
+  "question": "Block A weighing $200\\text{ N}$ rests on block B weighing $500\\text{ N}$, which rests on a level floor. Block A is held by a horizontal cord tied to a wall. The coefficient of friction is $0.30$ between A and B and $0.20$ between B and the floor. What horizontal force on B, directed away from the wall, will start it moving?",
+  "options": [
+   "$200\\text{ N}$",
+   "$350\\text{ N}$",
+   "$160\\text{ N}$",
+   "$140\\text{ N}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $N_{AB} = 200\\text{ N}$; $N_{floor} = 700\\text{ N}$\nFormula: $P = \\mu_1 N_{AB} + \\mu_2 N_{floor}$\nSubstitution: $P = 0.30(200) + 0.20(700)$\nAnswer: $P = 200\\text{ N}$\n160 N uses only the weight of B on the floor, 140 N omits friction on top of B, and 350 N applies both coefficients to the total weight.",
+  "difficulty": "medium",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Statics: dry friction",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-006",
+  "question": "A flanged coupling joins two shafts with six $16\\text{ mm}$ diameter bolts equally spaced on a $160\\text{ mm}$ diameter bolt circle. The allowable shear stress of the bolts is $60\\text{ MPa}$ and each bolt is in single shear. Ignoring friction between the flanges, what torque can the bolts transmit?",
+  "options": [
+   "$0.965\\text{ kN}\\cdot\\text{m}$",
+   "$11.6\\text{ kN}\\cdot\\text{m}$",
+   "$5.79\\text{ kN}\\cdot\\text{m}$",
+   "$7.37\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $n = 6$; $d = 16\\text{ mm}$; $R = 80\\text{ mm}$; $\\tau = 60\\text{ MPa}$\nFormula: $T = n\\,\\tau \\dfrac{\\pi d^2}{4} R$\nSubstitution: $T = 6(60)(201.1)(80)$\nAnswer: $T = 5.79\\text{ kN}\\cdot\\text{m}$\n11.6 uses the bolt circle diameter as the arm, 0.965 counts one bolt, and 7.37 uses $d^2$ as the bolt area.",
+  "difficulty": "medium",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: bolted shaft couplings",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-007",
+  "question": "A temporary water barrier is faced with boards supported by vertical posts spaced $1.5\\text{ m}$ apart. Each post is a cantilever fixed at its base, and water stands $2.4\\text{ m}$ above the base on one side. Take water at $9.81\\text{ kN/m}^3$. What is the maximum bending moment in an interior post?",
+  "options": [
+   "$33.9\\text{ kN}\\cdot\\text{m}$",
+   "$102\\text{ kN}\\cdot\\text{m}$",
+   "$22.6\\text{ kN}\\cdot\\text{m}$",
+   "$50.9\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $H = 2.4\\text{ m}$; spacing $b = 1.5\\text{ m}$\nFormula: $F = \\tfrac12\\gamma H^2 b$, acting at $H/3$ above the base\nSubstitution: $M = \\tfrac12(9.81)(2.4)^2(1.5)(0.8)$\nAnswer: $M = 33.9\\text{ kN}\\cdot\\text{m}$\n102 places the force at the top, 22.6 is for a $1\\text{ m}$ strip, and 50.9 places the force at mid-depth.",
+  "difficulty": "easy",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "Loads: hydrostatic pressure on members",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-008",
+  "question": "A simply supported beam AB spans $12\\text{ m}$. A moving uniform load of $15\\text{ kN/m}$ covers a continuous $4\\text{ m}$ length and may be placed anywhere on the span. What is the maximum positive shear at section C, $4\\text{ m}$ from A?",
+  "options": [
+   "$30.0\\text{ kN}$",
+   "$40.0\\text{ kN}$",
+   "$60.0\\text{ kN}$",
+   "$10.0\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: influence line for $V_C$: $-1/3$ just left of C, $+2/3$ just right, zero at supports\nFormula: $V = w \\times$ area of the influence line under the load\nSubstitution: place the load from $4$ to $8\\text{ m}$: ordinates $2/3$ to $1/3$, area $= 2.0\\text{ m}$; $V = 15(2.0)$\nAnswer: $V = 30.0\\text{ kN}$\n40.0 uses the peak ordinate for the whole load length, 10.0 is the largest negative shear, and 60.0 is the total moving load.",
+  "difficulty": "medium",
+  "topic": "Influence lines, moving loads and pattern loading",
+  "reference": "Influence lines: shear",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-009",
+  "question": "A square-threaded screw jack has a mean thread diameter of $50\\text{ mm}$ and a single-start pitch of $10\\text{ mm}$. The coefficient of friction between the threads is $0.15$. Neglecting collar friction, what torque is needed to raise a $30\\text{ kN}$ load?",
+  "options": [
+   "$324\\text{ N}\\cdot\\text{m}$",
+   "$64.1\\text{ N}\\cdot\\text{m}$",
+   "$113\\text{ N}\\cdot\\text{m}$",
+   "$162\\text{ N}\\cdot\\text{m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $W = 30\\text{ kN}$; $r = 25\\text{ mm}$; $p = 10\\text{ mm}$; $\\mu = 0.15$\nFormula: $T = W r\\tan(\\alpha + \\phi)$, $\\tan\\alpha = p/(2\\pi r)$, $\\tan\\phi = \\mu$\nSubstitution: $\\alpha = 3.64^\\circ$, $\\phi = 8.53^\\circ$; $T = 30\\,000(0.025)\\tan 12.17^\\circ$\nAnswer: $T = 162\\text{ N}\\cdot\\text{m}$\n64.1 is the torque to lower the load, 324 uses the mean diameter as the radius, and 113 counts friction only and ignores the thread slope.",
+  "difficulty": "medium",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Statics: friction on screws",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-010",
+  "question": "A trial concrete batch contains $22\\text{ kg}$ of cement, $11\\text{ kg}$ of water, $42\\text{ kg}$ of sand and $65\\text{ kg}$ of gravel. The fresh concrete has a measured density of $2\\,375\\text{ kg/m}^3$. What is the actual cement content of this mix?",
+  "options": [
+   "$187\\text{ kg/m}^3\\text{}$",
+   "$157\\text{ kg/m}^3\\text{}$",
+   "$373\\text{ kg/m}^3\\text{}$",
+   "$405\\text{ kg/m}^3\\text{}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: batch mass $= 140\\text{ kg}$; density $= 2\\,375\\text{ kg/m}^3$\nFormula: yield $= M/\\rho$; cement content $= m_c/$yield\nSubstitution: yield $= 140/2375 = 0.05895\\text{ m}^3$; $22/0.05895$\nAnswer: $373\\text{ kg/m}^3$\n405 leaves the water out of the batch mass, 157 is the cement mass fraction times $1\\,000$, and 187 is the water content.",
+  "difficulty": "medium",
+  "topic": "Construction materials testing and mix design",
+  "reference": "Fresh concrete: unit weight and yield",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-011",
+  "question": "The rigid bar in the figure is pinned at A and hangs level from two vertical rods before the load is applied. The steel rod is $1.2\\text{ m}$ from A ($E = 200\\text{ GPa}$, $A = 300\\text{ mm}^2$, length $2.0\\text{ m}$). The aluminum rod is $3.0\\text{ m}$ from A ($E = 70\\text{ GPa}$, $A = 600\\text{ mm}^2$, length $1.5\\text{ m}$). A $60\\text{ kN}$ downward load acts $3.6\\text{ m}$ from A. Neglecting self-weight, what is the force in the aluminum rod?",
+  "options": [
+   "$51.4\\text{ kN}$",
+   "$61.5\\text{ kN}$",
+   "$72.0\\text{ kN}$",
+   "$26.3\\text{ kN}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $k = EA/L$: $k_s = 30\\,000$, $k_a = 28\\,000\\text{ N/mm}$\nFormula: $\\delta_i = x_i\\theta$, $F_i = k_i\\delta_i$; $\\Sigma M_A = 0$: $F_s(1.2) + F_a(3.0) = 60(3.6)$\nSubstitution: $F_a/F_s = 28(3.0)/(30 \\times 1.2) = 2.333$; $F_s(1.2 + 7.0) = 216$\nAnswer: $F_a = 61.5\\text{ kN}$\n26.3 kN is the steel rod force, 72.0 kN ignores the steel rod, and 51.4 kN assumes the two rods carry equal forces.",
+  "difficulty": "hard",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: statically indeterminate axial members",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "frame",
+   "joints": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "x": 1.2,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "x": 3.0,
+     "y": 0
+    },
+    {
+     "id": "D",
+     "x": 3.6,
+     "y": 0
+    },
+    {
+     "id": "E",
+     "x": 1.2,
+     "y": 2.0
+    },
+    {
+     "id": "F",
+     "x": 3.0,
+     "y": 1.5
+    }
+   ],
+   "members": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "rigid bar"
+    },
+    {
+     "from": "B",
+     "to": "C"
+    },
+    {
+     "from": "C",
+     "to": "D"
+    },
+    {
+     "from": "B",
+     "to": "E",
+     "label": "steel"
+    },
+    {
+     "from": "C",
+     "to": "F",
+     "label": "aluminum"
+    }
+   ],
+   "supports": [
+    {
+     "at": "A",
+     "kind": "pin"
+    },
+    {
+     "at": "E",
+     "kind": "pin"
+    },
+    {
+     "at": "F",
+     "kind": "pin"
+    }
+   ],
+   "loads": [
+    {
+     "at": "D",
+     "dir": "down",
+     "label": "60 kN"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cstr-b01-012",
+  "question": "The truss shown has four $4\\text{ m}$ panels, with heights of $3\\text{ m}$ at U1 and U3 and $4\\text{ m}$ at U2. It has a pin at L0 and a roller at L4. Downward loads are $60\\text{ kN}$ at L1 and $30\\text{ kN}$ each at L2 and L3. Neglecting member weights, what is the force in diagonal U1L2? Take tension as positive.",
+  "options": [
+   "$18.8\\text{ kN}$",
+   "$12.5\\text{ kN}$",
+   "$-18.8\\text{ kN}$",
+   "$-37.5\\text{ kN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $R_{L0} = [60(12) + 30(8) + 30(4)]/16 = 67.5\\text{ kN}$; chord U1U2 meets the bottom chord $8\\text{ m}$ left of L0\nFormula: cut U1U2, U1L2, L1L2 and take $\\Sigma M = 0$ about that point\nSubstitution: $67.5(8) - 60(12) - 0.6F(16) = 0$\nAnswer: $F = -18.8\\text{ kN}$ (compression)\n12.5 treats the top chord as horizontal so the diagonal takes all the panel shear, 18.8 reverses the sense, and -37.5 uses the distance from L0 to L2 as the arm instead of the distance from the moment center.",
+  "difficulty": "hard",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "Truss analysis: method of sections",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "truss",
+   "joints": [
+    {
+     "id": "L0",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "L1",
+     "x": 4,
+     "y": 0
+    },
+    {
+     "id": "L2",
+     "x": 8,
+     "y": 0
+    },
+    {
+     "id": "L3",
+     "x": 12,
+     "y": 0
+    },
+    {
+     "id": "L4",
+     "x": 16,
+     "y": 0
+    },
+    {
+     "id": "U1",
+     "x": 4,
+     "y": 3
+    },
+    {
+     "id": "U2",
+     "x": 8,
+     "y": 4
+    },
+    {
+     "id": "U3",
+     "x": 12,
+     "y": 3
+    }
+   ],
+   "members": [
+    [
+     "L0",
+     "L1"
+    ],
+    [
+     "L1",
+     "L2"
+    ],
+    [
+     "L2",
+     "L3"
+    ],
+    [
+     "L3",
+     "L4"
+    ],
+    [
+     "L0",
+     "U1"
+    ],
+    [
+     "U1",
+     "U2"
+    ],
+    [
+     "U2",
+     "U3"
+    ],
+    [
+     "U3",
+     "L4"
+    ],
+    [
+     "U1",
+     "L1"
+    ],
+    [
+     "U2",
+     "L2"
+    ],
+    [
+     "U3",
+     "L3"
+    ],
+    [
+     "U1",
+     "L2"
+    ],
+    [
+     "L2",
+     "U3"
+    ]
+   ],
+   "supports": [
+    {
+     "at": "L0",
+     "kind": "pin"
+    },
+    {
+     "at": "L4",
+     "kind": "roller"
+    }
+   ],
+   "loads": [
+    {
+     "at": "L1",
+     "dir": "down",
+     "label": "60 kN"
+    },
+    {
+     "at": "L2",
+     "dir": "down",
+     "label": "30 kN"
+    },
+    {
+     "at": "L3",
+     "dir": "down",
+     "label": "30 kN"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cstr-b01-013",
+  "question": "For a plane area, the x-axis passes through the centroid and the y-axis is an axis of symmetry through the same point. What follows for these two axes?",
+  "options": [
+   "The product of inertia is zero, so they are principal axes",
+   "The two moments of inertia are equal, so any axis is principal",
+   "The product of inertia is maximum, so they are shear axes",
+   "The polar moment of inertia is zero, so torsion cannot occur"
+  ],
+  "answer": 0,
+  "explanation": "With a symmetry axis, every element at (x, y) has a mirror element at (-x, y), so the sum of xy dA cancels to zero; axes with zero product of inertia are principal axes. Equal moments of inertia need extra symmetry, the polar moment of a real area is always positive, and the product of inertia is largest near 45 degrees from the principal axes, not on them.",
+  "difficulty": "medium",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Statics: product of inertia and principal axes",
+  "category": "theory"
+ },
+ {
+  "id": "cstr-b01-014",
+  "question": "In the frame shown, joint B is rigid and does not translate. Member BA is $4\\text{ m}$ long with A fixed, BC is $6\\text{ m}$ long with C on a roller, and BD is $3\\text{ m}$ long with D fixed. All have the same $EI$. A $90\\text{ kN}\\cdot\\text{m}$ clockwise couple is applied at B. What is the magnitude of the moment developed at A?",
+  "options": [
+   "$15.0\\text{ kN}\\cdot\\text{m}$",
+   "$15.9\\text{ kN}\\cdot\\text{m}$",
+   "$21.2\\text{ kN}\\cdot\\text{m}$",
+   "$31.8\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: stiffnesses $4EI/4$, $3EI/6$, $4EI/3$\nFormula: $M_{BA} = DF_{BA}M$; carry-over to A is half\nSubstitution: $DF_{BA} = 1/(1 + 0.5 + 1.333) = 0.353$; $M_{BA} = 31.8$; $M_{AB} = 31.8/2$\nAnswer: $M_{AB} = 15.9\\text{ kN}\\cdot\\text{m}$\n31.8 is the near-end moment at B, 15.0 uses $4EI/L$ for the roller-ended member, and 21.2 is the moment at D.",
+  "difficulty": "medium",
+  "topic": "Deflection and indeterminate structures",
+  "reference": "Moment distribution method",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "frame",
+   "joints": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "x": 10,
+     "y": 0
+    },
+    {
+     "id": "D",
+     "x": 4,
+     "y": -3
+    }
+   ],
+   "members": [
+    {
+     "from": "A",
+     "to": "B"
+    },
+    {
+     "from": "B",
+     "to": "C"
+    },
+    {
+     "from": "B",
+     "to": "D"
+    }
+   ],
+   "supports": [
+    {
+     "at": "A",
+     "kind": "fixed"
+    },
+    {
+     "at": "C",
+     "kind": "roller"
+    },
+    {
+     "at": "D",
+     "kind": "fixed"
+    }
+   ],
+   "loads": [],
+   "caption": "90 kN·m clockwise couple applied at B"
+  }
+ },
+ {
+  "id": "cstr-b01-015",
+  "question": "A close-coiled helical spring is made of $8\\text{ mm}$ wire with a mean coil diameter of $60\\text{ mm}$ and $12$ active coils. Take $G = 80\\text{ GPa}$. How much does the spring stretch under a $600\\text{ N}$ axial load?",
+  "options": [
+   "$4.75\\text{ mm}$",
+   "$24.7\\text{ mm}$",
+   "$19.0\\text{ mm}$",
+   "$38.0\\text{ mm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P = 600\\text{ N}$; $D = 60$, $d = 8\\text{ mm}$; $n = 12$\nFormula: $\\delta = \\dfrac{8PD^3 n}{Gd^4}$\nSubstitution: $\\delta = 8(600)(60)^3(12)/(80\\,000 \\times 8^4)$\nAnswer: $\\delta = 38.0\\text{ mm}$\n4.75 mm drops the factor 8, 19.0 mm uses 4 instead, and 24.7 mm takes the inner diameter $D - d$ as the coil diameter.",
+  "difficulty": "medium",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: helical springs",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-016",
+  "question": "A three-story building has floor weights and heights above the base of $3\\,000\\text{ kN}$ at $4.0\\text{ m}$, $3\\,000\\text{ kN}$ at $7.5\\text{ m}$, and a roof of $2\\,200\\text{ kN}$ at $11.0\\text{ m}$. The base shear is $900\\text{ kN}$ and the period is below $0.7\\text{ s}$, so no extra top force applies. Using $F_x = V w_x h_x / \\Sigma w_i h_i$, what is the lateral force at the roof?",
+  "options": [
+   "$496\\text{ kN}$",
+   "$440\\text{ kN}$",
+   "$241\\text{ kN}$",
+   "$371\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V = 900\\text{ kN}$; $\\Sigma w h = 12\\,000 + 22\\,500 + 24\\,200 = 58\\,700\\text{ kN}\\cdot\\text{m}$\nFormula: $F_x = V w_x h_x/\\Sigma w_i h_i$\nSubstitution: $F = 900(24\\,200)/58\\,700$\nAnswer: $F = 371\\text{ kN}$\n241 distributes by weight only, 440 distributes by height only, and 496 weights by $h^2$.",
+  "difficulty": "easy",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "NSCP 2015 static lateral force procedure: vertical distribution",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-017",
+  "question": "A $12\\text{ kN}$ load hangs at point O from three cables tied to a level ceiling $3\\text{ m}$ above O. Measured in plan from the point directly above O, anchor A is at $(2, 0)\\text{ m}$, anchor B at $(-1, 1.5)\\text{ m}$ and anchor C at $(-1, -2)\\text{ m}$. What is the tension in cable OB?",
+  "options": [
+   "$4.67\\text{ kN}$",
+   "$4.28\\text{ kN}$",
+   "$5.33\\text{ kN}$",
+   "$4.57\\text{ kN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: position vectors $OA = (2,0,3)$, $OB = (-1,1.5,3)$, $OC = (-1,-2,3)$; $W = 12\\text{ kN}$\nFormula: $T_i = k_i L_i$ so that $\\Sigma k_i x_i = 0$, $\\Sigma k_i y_i = 0$, $\\Sigma k_i z_i = W$\nSubstitution: $2k_A = k_B + k_C$; $1.5k_B = 2k_C$; $3(k_A + k_B + k_C) = 12$, giving $k_B = 1.524$; $T_B = 1.524(3.5)$\nAnswer: $T_B = 5.33\\text{ kN}$\n4.67 kN gives every cable an equal 4 kN vertical share, 4.57 kN is only the vertical component of OB, and 4.28 kN is the tension in cable OC.",
+  "difficulty": "hard",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Statics: concurrent forces in space",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-018",
+  "question": "In a uniaxial tension test, what does the modulus of resilience of a metal measure?",
+  "options": [
+   "Energy per unit volume absorbed up to the point of fracture",
+   "Ratio of lateral strain to axial strain up to the elastic limit",
+   "Energy per unit volume absorbed up to the elastic limit",
+   "Ratio of normal stress to strain up to the elastic limit"
+  ],
+  "answer": 2,
+  "explanation": "Resilience is the recoverable strain energy per unit volume, the area under the stress-strain curve up to the elastic limit. The area up to fracture is toughness, stress divided by strain is the modulus of elasticity, and lateral over axial strain is Poisson ratio.",
+  "difficulty": "medium",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: strain energy",
+  "category": "theory"
+ },
+ {
+  "id": "cstr-b01-019",
+  "question": "A straight stair stringer AB rises $3\\text{ m}$ over a horizontal run of $4\\text{ m}$, with a pin at A and a roller at B giving vertical support. Its own weight is $2.0\\text{ kN/m}$ measured along the slope, and the live load is $4.8\\text{ kN/m}$ of horizontal projection. What is the maximum bending moment in the stringer?",
+  "options": [
+   "$13.6\\text{ kN}\\cdot\\text{m}$",
+   "$21.3\\text{ kN}\\cdot\\text{m}$",
+   "$22.8\\text{ kN}\\cdot\\text{m}$",
+   "$14.6\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: run $4\\text{ m}$, slope length $5\\text{ m}$\nFormula: $w_h = w_s (5/4) + w_L$; $M_{max} = w_h L_h^2/8$\nSubstitution: $w_h = 2.5 + 4.8 = 7.3\\text{ kN/m}$; $M = 7.3(4)^2/8$\nAnswer: $M = 14.6\\text{ kN}\\cdot\\text{m}$\n13.6 does not convert the self-weight to horizontal projection, 22.8 uses the slope length as the span, and 21.3 does both.",
+  "difficulty": "medium",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "Beams: inclined members",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "frame",
+   "joints": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3
+    }
+   ],
+   "members": [
+    {
+     "from": "A",
+     "to": "B",
+     "label": "stringer"
+    }
+   ],
+   "supports": [
+    {
+     "at": "A",
+     "kind": "pin"
+    },
+    {
+     "at": "B",
+     "kind": "roller"
+    }
+   ],
+   "loads": []
+  }
+ },
+ {
+  "id": "cstr-b01-020",
+  "question": "The compound beam shown has a pin at A ($x = 0$), a roller at B ($x = 8\\text{ m}$), an internal hinge at $x = 10\\text{ m}$ and a roller at C ($x = 16\\text{ m}$). Dead load is $6\\text{ kN/m}$ over the whole length. Live load is a $10\\text{ kN/m}$ uniform load of any length plus one $50\\text{ kN}$ concentrated load. What is the maximum upward reaction at B?",
+  "options": [
+   "$210.0\\text{ kN}$",
+   "$222.5\\text{ kN}$",
+   "$162.5\\text{ kN}$",
+   "$150.0\\text{ kN}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: influence line for $R_B$: $0$ at A, $1.0$ at B, $1.25$ at the hinge, $0$ at C; area $= 10\\text{ m}$\nFormula: $R_B = (w_D + w_L)A + P\\,y_{max}$\nSubstitution: $R_B = (6 + 10)(10) + 50(1.25)$\nAnswer: $R_B = 222.5\\text{ kN}$\n210.0 puts the concentrated load at B, 162.5 omits the dead load, and 150.0 loads only span AB with live load, with the concentrated load at B.",
+  "difficulty": "hard",
+  "topic": "Influence lines, moving loads and pattern loading",
+  "reference": "Influence lines: compound beams",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "beam",
+   "length": 16,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "pin",
+     "label": "A"
+    },
+    {
+     "at": 8,
+     "kind": "roller",
+     "label": "B"
+    },
+    {
+     "at": 10,
+     "kind": "hinge"
+    },
+    {
+     "at": 16,
+     "kind": "roller",
+     "label": "C"
+    }
+   ],
+   "loads": [
+    {
+     "kind": "distributed",
+     "from": 0,
+     "to": 16,
+     "w1": 6,
+     "label": "D = 6 kN/m"
+    }
+   ],
+   "dims": [
+    0,
+    8,
+    10,
+    16
+   ]
+  }
+ },
+ {
+  "id": "cstr-b01-021",
+  "question": "A solid uniform cylinder is released from rest and rolls without slipping $4\\text{ m}$ down a plane inclined at $20^\\circ$ to the horizontal. Take $g = 9.81\\text{ m/s}^2$. What is the speed of its center at that point?",
+  "options": [
+   "$3.66\\text{ m/s}$",
+   "$4.38\\text{ m/s}$",
+   "$4.23\\text{ m/s}$",
+   "$5.18\\text{ m/s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $s = 4\\text{ m}$; $h = 4\\sin 20^\\circ = 1.368\\text{ m}$; $I = \\tfrac12 mr^2$\nFormula: $mgh = \\tfrac12 mv^2 + \\tfrac12 I\\omega^2 = \\tfrac34 mv^2$\nSubstitution: $v = \\sqrt{4(9.81)(1.368)/3}$\nAnswer: $v = 4.23\\text{ m/s}$\n5.18 ignores rotation, 3.66 uses $\\sqrt{gh}$ (a thin hoop), and 4.38 uses the inertia of a solid sphere.",
+  "difficulty": "medium",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Dynamics: work and energy of rolling bodies",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-022",
+  "question": "A cast-iron cantilever $2\\text{ m}$ long has the T cross section shown, flange at the top: flange $150 \\times 30\\text{ mm}$, web $30\\text{ mm}$ thick, total depth $180\\text{ mm}$. The allowable bending stresses are $35\\text{ MPa}$ in tension and $100\\text{ MPa}$ in compression. What is the greatest uniform load, including self-weight, that the cantilever can carry over its whole length?",
+  "options": [
+   "$11.3\\text{ kN/m}$",
+   "$3.94\\text{ kN/m}$",
+   "$7.88\\text{ kN/m}$",
+   "$31.5\\text{ kN/m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\bar{y} = 120\\text{ mm}$ from the bottom; $I = 27.0 \\times 10^6\\text{ mm}^4$; top fiber $c_t = 60\\text{ mm}$ (tension), bottom $c_c = 120\\text{ mm}$\nFormula: $M = \\sigma I/c = wL^2/2$\nSubstitution: tension $M = 35(27 \\times 10^6)/60 = 15.75\\text{ kN}\\cdot\\text{m}$; compression $M = 100(27 \\times 10^6)/120 = 22.5\\text{ kN}\\cdot\\text{m}$\nAnswer: $w = 7.88\\text{ kN/m}$ (tension governs)\n11.3 checks compression only, 3.94 puts the tension fiber at the bottom, and 31.5 uses $wL^2/8$.",
+  "difficulty": "hard",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: flexure formula, unsymmetrical sections",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "tee",
+    "bf": 150,
+    "tf": 30,
+    "bw": 30,
+    "h": 180
+   },
+   "material": "plain"
+  }
+ },
+ {
+  "id": "cstr-b01-023",
+  "question": "Two simply supported beams of equal $EI$ cross at right angles at their midspans and touch there without a gap before loading. One spans $4\\text{ m}$ and the other $6\\text{ m}$. A $70\\text{ kN}$ load is applied at the crossing. Neglecting self-weight, how much of the load is carried by the $4\\text{ m}$ beam?",
+  "options": [
+   "$35.0\\text{ kN}$",
+   "$16.0\\text{ kN}$",
+   "$54.0\\text{ kN}$",
+   "$48.5\\text{ kN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $L_1 = 4$, $L_2 = 6\\text{ m}$; $P = 70\\text{ kN}$\nFormula: equal deflection: $\\dfrac{P_1 L_1^3}{48EI} = \\dfrac{P_2 L_2^3}{48EI}$, $P_1 + P_2 = P$\nSubstitution: $P_1 = 70(216)/(64 + 216)$\nAnswer: $P_1 = 54.0\\text{ kN}$\n16.0 is the share of the $6\\text{ m}$ beam, 35.0 splits the load equally, and 48.5 divides by the squares of the spans.",
+  "difficulty": "hard",
+  "topic": "Deflection and indeterminate structures",
+  "reference": "Indeterminate structures: compatibility of deflections",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-024",
+  "question": "A rigid horizontal beam is supported on three rollers only, all resting on level surfaces. Which description of this support arrangement is correct?",
+  "options": [
+   "It is determinate, since three reactions match three equations",
+   "It is unstable, since no support can resist a horizontal force",
+   "It is indeterminate to the first degree for any loading on it",
+   "It is stable, since three supports always prevent rigid motion"
+  ],
+  "answer": 1,
+  "explanation": "All three reactions are vertical and parallel, so nothing balances a horizontal force and the beam can slide. Matching the count of reactions to equations is necessary but not sufficient, parallel reactions make the arrangement improperly constrained rather than a stable indeterminate one, and the number of supports alone does not ensure stability.",
+  "difficulty": "medium",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "Structural stability and determinacy",
+  "category": "theory"
+ },
+ {
+  "id": "cstr-b01-025",
+  "question": "A wheel of radius $400\\text{ mm}$ weighing $1.5\\text{ kN}$ rests against a rigid step $100\\text{ mm}$ high. A force is applied at the center of the wheel, aimed in whatever direction makes it smallest. What minimum force will start the wheel rolling over the step?",
+  "options": [
+   "$0.567\\text{ kN}$",
+   "$0.375\\text{ kN}$",
+   "$0.992\\text{ kN}$",
+   "$1.32\\text{ kN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $r = 400$, step $= 100\\text{ mm}$; horizontal distance from center to corner $= \\sqrt{400^2 - 300^2} = 264.6\\text{ mm}$\nFormula: $\\Sigma M$ about the corner; the smallest $P$ is perpendicular to the radius to the corner, so its arm is $r$\nSubstitution: $P(400) = 1.5(264.6)$\nAnswer: $P = 0.992\\text{ kN}$\n1.32 kN is a horizontal force at the center, 0.567 kN is a horizontal force at the top of the wheel, and 0.375 kN uses $Wh/r$.",
+  "difficulty": "medium",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Statics: moment equilibrium",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-026",
+  "question": "A steel block $200 \\times 100 \\times 50\\text{ mm}$ is under uniform normal stresses on its faces: $90\\text{ MPa}$ tension along x, $40\\text{ MPa}$ compression along y and $60\\text{ MPa}$ tension along z. Take $E = 200\\text{ GPa}$ and $\\nu = 0.30$. What is the change in volume of the block?",
+  "options": [
+   "$220\\text{ mm}^3\\text{}$",
+   "$550\\text{ mm}^3\\text{}$",
+   "$715\\text{ mm}^3\\text{}$",
+   "$380\\text{ mm}^3\\text{}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $\\sigma_x = 90$, $\\sigma_y = -40$, $\\sigma_z = 60\\text{ MPa}$; $V = 1.0 \\times 10^6\\text{ mm}^3$\nFormula: $\\dfrac{\\Delta V}{V} = \\dfrac{1 - 2\\nu}{E}(\\sigma_x + \\sigma_y + \\sigma_z)$\nSubstitution: $\\Delta V = (0.4/200\\,000)(110)(1.0 \\times 10^6)$\nAnswer: $\\Delta V = 220\\text{ mm}^3$\n550 omits $(1 - 2\\nu)$, 380 treats the compression as tension, and 715 uses $(1 + \\nu)$.",
+  "difficulty": "medium",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: volumetric strain",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-027",
+  "question": "A three-hinged parabolic arch spans $20\\text{ m}$ with a rise of $4\\text{ m}$. Its supports are at the same level and the third hinge is at the crown. A uniform load of $12\\text{ kN/m}$ of horizontal length covers the left half only. What is the bending moment at the point $5\\text{ m}$ horizontally from the left support?",
+  "options": [
+   "$150\\text{ kN}\\cdot\\text{m}$",
+   "$75.0\\text{ kN}\\cdot\\text{m}$",
+   "$-75.0\\text{ kN}\\cdot\\text{m}$",
+   "$300\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V_A = 90$, $V_B = 30\\text{ kN}$; crown hinge: $30(10) - H(4) = 0$, $H = 75\\text{ kN}$\nFormula: $y = 4hx(L - x)/L^2$; $M = V_A x - wx^2/2 - Hy$\nSubstitution: $y = 3\\text{ m}$; $M = 90(5) - 12(5)^2/2 - 75(3)$\nAnswer: $M = 75.0\\text{ kN}\\cdot\\text{m}$\n300 is the simple-beam moment with no thrust, 150 takes the arch height as linear ($2\\text{ m}$), and -75.0 is the moment at the right quarter point.",
+  "difficulty": "hard",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "Arches: three-hinged parabolic arch",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-028",
+  "question": "A linearly elastic structure on unyielding supports has its total strain energy $U$ written in terms of the applied loads. According to the second theorem of Castigliano, what does $\\partial U / \\partial P_i$ give?",
+  "options": [
+   "The displacement at the point of the load, along its direction",
+   "The stiffness at the point of the load, along its direction",
+   "The internal moment at the point of the load, about its axis",
+   "The reaction at the point of the load, opposite its direction"
+  ],
+  "answer": 0,
+  "explanation": "The partial derivative of strain energy with respect to a force is the displacement of its point of application in the direction of that force. A reaction comes from equilibrium or from setting such a derivative to zero, an internal moment is not obtained by differentiating with respect to a load, and stiffness relates force to displacement rather than energy to force.",
+  "difficulty": "medium",
+  "topic": "Deflection and indeterminate structures",
+  "reference": "Energy methods: Castigliano",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-029",
+  "question": "A smooth cylinder weighing $6\\text{ kN}$ rests in a trough formed by two smooth planes. The left plane is inclined at $30^\\circ$ to the horizontal and the right plane at $45^\\circ$. What force does the left ($30^\\circ$) plane exert on the cylinder?",
+  "options": [
+   "$3.46\\text{ kN}$",
+   "$3.11\\text{ kN}$",
+   "$5.20\\text{ kN}$",
+   "$4.39\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $W = 6\\text{ kN}$; each contact force is normal to its plane, so it makes $30^\\circ$ and $45^\\circ$ with the vertical\nFormula: Lami theorem: $\\dfrac{N_1}{\\sin 45^\\circ} = \\dfrac{W}{\\sin 75^\\circ}$\nSubstitution: $N_1 = 6\\sin 45^\\circ/\\sin 75^\\circ$\nAnswer: $N_1 = 4.39\\text{ kN}$\n3.11 kN is the force from the $45^\\circ$ plane, 3.46 kN assumes both planes are at $30^\\circ$ and share equally, and 5.20 kN is $W\\cos 30^\\circ$ as if there were only one incline.",
+  "difficulty": "medium",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Statics: concurrent forces",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-030",
+  "question": "Concrete in a slab averaged $30^\\circ\\text{C}$ for the first $24\\text{ h}$, $22^\\circ\\text{C}$ for the next $48\\text{ h}$ and $18^\\circ\\text{C}$ for the following $96\\text{ h}$. Using the Nurse-Saul method with a datum temperature of $-10^\\circ\\text{C}$, what is the maturity index at the end of this period?",
+  "options": [
+   "$1824^\\circ\\text{C}\\cdot\\text{h}$",
+   "$5184^\\circ\\text{C}\\cdot\\text{h}$",
+   "$5600^\\circ\\text{C}\\cdot\\text{h}$",
+   "$3504^\\circ\\text{C}\\cdot\\text{h}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $T_0 = -10^\\circ\\text{C}$; three periods of 24, 48 and 96 h\nFormula: $M = \\Sigma (T - T_0)\\Delta t$\nSubstitution: $M = 40(24) + 32(48) + 28(96)$\nAnswer: $M = 5184^\\circ\\text{C}\\cdot\\text{h}$\n3504 uses a datum of $0^\\circ\\text{C}$, 1824 subtracts 10 instead of adding it, and 5600 averages the three temperatures without weighting by time.",
+  "difficulty": "medium",
+  "topic": "Construction materials testing and mix design",
+  "reference": "Concrete maturity method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-031",
+  "question": "A thin steel tire with an inner diameter of $599.4\\text{ mm}$ is heated, slipped over a $600\\text{ mm}$ diameter wheel and allowed to cool. The wheel may be taken as rigid, $E = 200\\text{ GPa}$, and axial effects are neglected. What hoop stress remains in the tire?",
+  "options": [
+   "$100\\text{ MPa}$",
+   "$286\\text{ MPa}$",
+   "$400\\text{ MPa}$",
+   "$200\\text{ MPa}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $D_1 = 599.4$, $D_2 = 600\\text{ mm}$\nFormula: $\\sigma = E\\epsilon$, $\\epsilon = \\dfrac{\\pi D_2 - \\pi D_1}{\\pi D_1}$\nSubstitution: $\\sigma = 200\\,000(0.6/599.4)$\nAnswer: $\\sigma = 200\\text{ MPa}$\n100 takes half the diametral change, 286 divides by $(1 - \\nu)$ with $\\nu = 0.3$, and 400 takes the strain as the change over the radius.",
+  "difficulty": "medium",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: shrink-fit hoop stress",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-032",
+  "question": "A uniform precast concrete pile $14\\text{ m}$ long lies flat and is to be lifted at two points placed the same distance from each end. Neglecting impact, what distance from each end makes the largest bending moment in the pile as small as possible?",
+  "options": [
+   "$2.90\\text{ m}$",
+   "$3.50\\text{ m}$",
+   "$2.80\\text{ m}$",
+   "$3.14\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $L = 14\\text{ m}$, uniform self-weight $w$\nFormula: set the negative moment $wa^2/2$ equal to the midspan moment $w(L - 2a)^2/8 - wa^2/2$\nSubstitution: $4a^2 + 4aL - L^2 = 0$, $a = (\\sqrt2 - 1)L/2 = 0.2071(14)$\nAnswer: $a = 2.90\\text{ m}$\n3.50 is the quarter point, 2.80 is the fifth point, and 3.14 is $0.224L$, the vibration node position.",
+  "difficulty": "medium",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "Beams: optimum pick-up points",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-033",
+  "question": "On the influence line for shear at an interior section of a simply supported beam, how do the two segments on either side of the section compare?",
+  "options": [
+   "Mirror-image lines, with a zero ordinate at the section itself",
+   "Parallel lines, with a unit jump between them at the section",
+   "Parallel lines, with a jump equal to the span at the section",
+   "Lines meeting in a peak at the section, with no jump in value"
+  ],
+  "answer": 1,
+  "explanation": "Releasing shear at the section and giving a unit relative displacement, with no relative rotation, leaves two parallel segments separated by a jump of one. A peak with no jump is the moment influence line, the jump is unit and unrelated to the span, and the segments mirror each other only in appearance at midspan while the ordinate still jumps there.",
+  "difficulty": "medium",
+  "topic": "Influence lines, moving loads and pattern loading",
+  "reference": "Influence lines: Müller-Breslau principle",
+  "category": "theory"
+ },
+ {
+  "id": "cstr-b01-034",
+  "question": "The portal frame shown has pinned bases, columns $4\\text{ m}$ high and a beam $8\\text{ m}$ long, all with the same $EI$. An $80\\text{ kN}$ load acts downward at the middle of the beam. Considering bending deformation only, what is the horizontal reaction at each base?",
+  "options": [
+   "$40.0\\text{ kN}$",
+   "$15.0\\text{ kN}$",
+   "$20.0\\text{ kN}$",
+   "$17.1\\text{ kN}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $h = 4$, $L = 8\\text{ m}$, $P = 80\\text{ kN}$\nFormula: release one horizontal restraint: $H\\left(\\dfrac{2h^3}{3} + h^2 L\\right) = \\dfrac{PL^2 h}{8}$\nSubstitution: $H(42.67 + 128) = 2\\,560$\nAnswer: $H = 15.0\\text{ kN}$\n20.0 neglects bending of the columns, 40.0 is the thrust if a hinge were at midspan of the beam, and 17.1 includes the flexibility of only one column.",
+  "difficulty": "hard",
+  "topic": "Deflection and indeterminate structures",
+  "reference": "Force method: two-hinged frames",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "frame",
+   "joints": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 4
+    },
+    {
+     "id": "E",
+     "x": 4,
+     "y": 4
+    },
+    {
+     "id": "C",
+     "x": 8,
+     "y": 4
+    },
+    {
+     "id": "D",
+     "x": 8,
+     "y": 0
+    }
+   ],
+   "members": [
+    {
+     "from": "A",
+     "to": "B"
+    },
+    {
+     "from": "B",
+     "to": "E"
+    },
+    {
+     "from": "E",
+     "to": "C"
+    },
+    {
+     "from": "C",
+     "to": "D"
+    }
+   ],
+   "supports": [
+    {
+     "at": "A",
+     "kind": "pin"
+    },
+    {
+     "at": "D",
+     "kind": "pin"
+    }
+   ],
+   "loads": [
+    {
+     "at": "E",
+     "dir": "down",
+     "label": "80 kN"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cstr-b01-035",
+  "question": "Two blocks of mass $12\\text{ kg}$ and $6\\text{ kg}$ hang from a light cord that passes over a pulley. The pulley is a uniform solid disk of mass $8\\text{ kg}$ on a frictionless axle, and the cord does not slip. Take $g = 9.81\\text{ m/s}^2$. When released, what is the tension in the cord on the $12\\text{ kg}$ side?",
+  "options": [
+   "$118\\text{ N}$",
+   "$85.6\\text{ N}$",
+   "$74.9\\text{ N}$",
+   "$78.5\\text{ N}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $m_1 = 12$, $m_2 = 6$, disk $M = 8\\text{ kg}$\nFormula: $a = \\dfrac{(m_1 - m_2)g}{m_1 + m_2 + M/2}$, $T_1 = m_1(g - a)$\nSubstitution: $a = 6(9.81)/22 = 2.676\\text{ m/s}^2$; $T_1 = 12(9.81 - 2.676)$\nAnswer: $T_1 = 85.6\\text{ N}$\n74.9 N is the tension on the $6\\text{ kg}$ side, 78.5 N treats the pulley as massless, and 118 N is just the weight of the $12\\text{ kg}$ block.",
+  "difficulty": "hard",
+  "topic": "Statics and dynamics of rigid bodies",
+  "reference": "Dynamics: connected bodies with rotating pulley",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-036",
+  "question": "At its most stressed section a solid circular drive shaft carries a bending moment of $1.8\\text{ kN}\\cdot\\text{m}$ together with a torque of $2.4\\text{ kN}\\cdot\\text{m}$. Using the maximum shear stress theory with an allowable shear stress of $60\\text{ MPa}$, what minimum diameter is required?",
+  "options": [
+   "$58.8\\text{ mm}$",
+   "$79.9\\text{ mm}$",
+   "$70.9\\text{ mm}$",
+   "$63.4\\text{ mm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $M = 1.8$, $T = 2.4\\text{ kN}\\cdot\\text{m}$; $\\tau_{allow} = 60\\text{ MPa}$\nFormula: $\\tau_{max} = \\dfrac{16}{\\pi d^3}\\sqrt{M^2 + T^2}$\nSubstitution: $d^3 = 16(3.0 \\times 10^6)/(\\pi \\times 60)$\nAnswer: $d = 63.4\\text{ mm}$\n58.8 designs for torque only, 70.9 adds $M$ and $T$ directly, and 79.9 uses 32 in place of 16.",
+  "difficulty": "hard",
+  "topic": "Stress, strain and mechanics of materials",
+  "reference": "Mechanics of materials: combined bending and torsion",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-037",
+  "question": "A $4\\text{ m} \\times 6\\text{ m}$ two-way slab panel carries $8\\text{ kPa}$ total load and is supported on beams along all four edges. Loads are divided by $45^\\circ$ lines from the corners. A $6\\text{ m}$ simply supported edge beam receives load from this panel only. Neglecting its self-weight, what is its maximum bending moment?",
+  "options": [
+   "$72.0\\text{ kN}\\cdot\\text{m}$",
+   "$61.3\\text{ kN}\\cdot\\text{m}$",
+   "$21.3\\text{ kN}\\cdot\\text{m}$",
+   "$48.0\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $L_x = 4$, $L_y = 6\\text{ m}$; trapezoidal load with peak $w = 8(2) = 16\\text{ kN/m}$ and end ramps $a = 2\\text{ m}$\nFormula: $M_{max} = \\dfrac{wL^2}{8} - \\dfrac{wa^2}{6}$\nSubstitution: $M = 16(36)/8 - 16(4)/6 = 72 - 10.7$\nAnswer: $M = 61.3\\text{ kN}\\cdot\\text{m}$\n72.0 treats the load as uniform at its peak, 48.0 uses $wL^2/12$, and 21.3 is the moment in a $4\\text{ m}$ edge beam with its triangular load.",
+  "difficulty": "hard",
+  "topic": "Loads, beams, frames and trusses",
+  "reference": "Loads: tributary areas of two-way slabs",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b01-038",
+  "question": "The three-member truss shown spans $8\\text{ m}$ and rises $3\\text{ m}$, with a pin at A and a roller at B. Because of fabrication errors, the bottom chord AB is $6\\text{ mm}$ too long and each inclined member is $3\\text{ mm}$ too long. With no load applied, what is the magnitude of the vertical displacement of joint C from its intended position?",
+  "options": [
+   "$9.00\\text{ mm}$",
+   "$4.00\\text{ mm}$",
+   "$5.00\\text{ mm}$",
+   "$1.00\\text{ mm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $e_{AB} = +6$, $e_{AC} = e_{BC} = +3\\text{ mm}$\nFormula: virtual work with a unit downward load at C: $\\delta = \\Sigma n e$; $n_{AB} = +2/3$, $n_{AC} = n_{BC} = -5/6$\nSubstitution: $\\delta = (2/3)(6) - 2(5/6)(3) = 4 - 5$\nAnswer: $1.00\\text{ mm}$ (upward)\n9.00 adds all terms as positive, 4.00 counts only the bottom chord, and 5.00 counts only the inclined members.",
+  "difficulty": "medium",
+  "topic": "Deflection and indeterminate structures",
+  "reference": "Virtual work: truss fabrication errors",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "truss",
+   "joints": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "x": 8,
+     "y": 0
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 3
+    }
+   ],
+   "members": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "supports": [
+    {
+     "at": "A",
+     "kind": "pin"
+    },
+    {
+     "at": "B",
+     "kind": "roller"
+    }
+   ],
+   "loads": []
+  }
+ }
 ]

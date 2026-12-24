@@ -19,7 +19,7 @@ export function drawSection(s: Sheet, f: SectionFigure) {
   const y1 = h;
   const box = (l: number, t: number, r: number, b: number): Pt[] => [pt(l, t), pt(r, t), pt(r, b), pt(l, b)];
   const tint = { fill: 'currentColor', w: 0, className: 'opacity-[0.07]', avoid: false };
-  const concrete = sh.kind === 'rect' || sh.kind === 'tee' || (sh.kind === 'circle' && !!f.bars?.length);
+  const concrete = f.material ? f.material === 'concrete' : sh.kind === 'rect' || sh.kind === 'tee' || (sh.kind === 'circle' && !!f.bars?.length);
   const hole = 'text-white dark:text-slate-900';
   /** Width of the web (or of the whole section) used to lay out bars. */
   let web = w;

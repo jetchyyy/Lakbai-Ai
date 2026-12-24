@@ -198,6 +198,7 @@ function check(f: Figure): string[] {
       if (s.kind === 'wide-flange') need(2 * s.tf < s.d && s.tw <= s.bf, 'flange or web does not fit');
       if (s.kind === 'circle' && s.di !== undefined) need(positive(s.di) && s.di < s.d, 'inner diameter does not fit');
       if (s.kind === 'box') need(2 * s.t < Math.min(s.b, s.h), 'box wall is too thick');
+      need(f.material === undefined || ['concrete', 'plain'].includes(f.material), 'unknown section material');
       if (errors.length) break;
       const depth = s.kind === 'circle' || s.kind === 'wide-flange' ? s.d : s.h;
       if (f.bars && some(f.bars, 'bars')) {
