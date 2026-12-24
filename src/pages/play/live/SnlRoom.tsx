@@ -10,7 +10,7 @@ import { GameHeader } from '../../../components/play/GameHeader';
 import { GameQuestion } from '../../../components/play/GameQuestion';
 import { GameReview } from '../../../components/play/GameReview';
 import { RichText } from '../../../components/common/RichText';
-import { FigureView } from '../../../components/figures/FigureView';
+import { FigureView } from '../../../components/figures/LazyFigure';
 import { SnlBoard } from '../../../components/play/SnlBoard';
 import { RoomLobby } from '../../../components/play/live/RoomLobby';
 import { useSubjectsLoaded } from '../../../data/content';

@@ -1,7 +1,7 @@
 import { splitNumberedStem } from '../../lib/stem';
 import type { Figure } from '../../types/figure';
 import { RichText } from '../common/RichText';
-import { FigureView } from '../figures/FigureView';
+import { FigureView } from '../figures/LazyFigure';
 
 /**
  * Shows a question stem and its figure, if any. Inline numbered statements ("1) ... 2) ...") become a

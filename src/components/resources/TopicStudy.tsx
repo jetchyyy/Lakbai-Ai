@@ -9,7 +9,7 @@ import { parseTopic, topicsFor } from '../../lib/topics';
 import { useTrack } from '../../lib/tracks';
 import { correctIndexes } from '../../lib/sata';
 import { RichText } from '../common/RichText';
-import { FigureView } from '../figures/FigureView';
+import { FigureView } from '../figures/LazyFigure';
 
 /** A subject of the user's track from the URL, else the track's first subject. */
 function parseSubject(raw: string | null, scope: SubjectCode[]): SubjectCode {

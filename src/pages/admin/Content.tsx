@@ -7,7 +7,7 @@ import { SUBJECT_CODES } from '../../types';
 import { useAdminAction, useAdminData } from './useAdmin';
 import { correctIndexes } from '../../lib/sata';
 import { RichText } from '../../components/common/RichText';
-import { FigureView } from '../../components/figures/FigureView';
+import { FigureView } from '../../components/figures/LazyFigure';
 import { plainMath } from '../../lib/plainMath';
 import { Badge, Bars, Btn, ErrorNote, Loading, PageTitle, Panel, Tabs, dateTime, fmt, pct, useCanEdit } from './ui';
 
