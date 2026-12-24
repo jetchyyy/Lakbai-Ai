@@ -34,10 +34,12 @@ const TONE = {
  */
 export const FloatingCalculator: React.FC = () => {
   const { active, open, calc } = useCalcStore();
-  const mode = calcModeFor(useTrack());
+  const track = useTrack();
+  const mode = calcModeFor(track);
+  const complex = Boolean(track.complexNumbers);
   const { panel, pos, handle } = useDragPanel(open, active, PANEL_W);
 
-  useEffect(() => setCalcMode(mode), [mode]);
+  useEffect(() => setCalcMode(mode, complex), [mode, complex]);
 
   if (!active) return null;
 

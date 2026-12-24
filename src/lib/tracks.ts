@@ -11,6 +11,8 @@ export type { TrackId };
 export interface Track {
   /** In-app calculator; default 'basic' (the desk type PRC allows for CPALE). */
   calculator?: 'basic' | 'scientific';
+  /** Adds complex numbers (j, ∠) to the scientific calculator. */
+  complexNumbers?: boolean;
   id: TrackId;
   /** Full name, e.g. "Certified Tax Technician". */
   name: string;
@@ -154,6 +156,7 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
     issuer: 'PRC Board of Electrical Engineering',
     subjects: ['EMAT', 'ESAS', 'EEPS'],
     calculator: 'scientific',
+    complexNumbers: true,
     mock: {
       items: 100,
       minutes: 300,
@@ -171,6 +174,7 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
     issuer: 'PRC Board of Electrical Engineering',
     subjects: ['MTEC', 'MPEC'],
     calculator: 'scientific',
+    complexNumbers: true,
     mock: {
       items: 50,
       minutes: 240,

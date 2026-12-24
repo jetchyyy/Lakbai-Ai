@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Delete, GripHorizontal, Minus } from 'lucide-react';
-import { formatResult } from '../../lib/sciCalculator';
+import { formatComplex } from '../../lib/sciCalculator';
 import { sciKeyFromKeyboard, sciPress } from '../../lib/sciKeys';
 import { getCalcStore, setCalcOpen, setSci, useCalcStore } from './calcStore';
 import { useDragPanel } from './useDragPanel';
@@ -56,6 +56,15 @@ const PAD: Key[] = [
   digit('0'), key('.', 'decimal point', 'num'), key('EXP', 'times ten to the power', 'num'), key('Ans', 'last answer', 'num'), key('=', 'equals', 'eq'),
 ];
 
+/** Shown only for licenses that work with phasors. */
+const COMPLEX: Key[] = [
+  key('j', 'imaginary unit j'),
+  key('∠', 'angle, for magnitude and angle'),
+  key('abs(', 'magnitude of a complex number', 'fn', '|z|'),
+  key('arg(', 'angle of a complex number', 'fn', 'arg'),
+  key('conj(', 'complex conjugate', 'fn', 'z*'),
+];
+
 const MEMORY: Key[] = [
   key('MC', 'memory clear', 'mem'),
   key('MR', 'memory recall', 'mem'),
@@ -102,7 +111,7 @@ const SciPanel: React.FC = () => {
     tap(k);
   };
 
-  const shown = sci.error ?? (sci.result === null ? '' : formatResult(sci.result));
+  const shown = sci.error ?? (sci.result === null ? '' : formatComplex({ re: sci.result, im: sci.im }, sci.cplx === 'polar', sci.deg));
   const button = ({ k, label, aria, tone }: Key) => (
     <button key={aria} type="button" onClick={() => tap(k)} aria-label={aria} className={`${BUTTON} ${TONE[tone]}`}>
       {label}
@@ -172,6 +181,19 @@ const SciPanel: React.FC = () => {
         </button>
         {MEMORY.map(button)}
       </div>
+      {sci.cplx !== 'off' && (
+        <div className="grid grid-cols-6 gap-1.5 px-2 pt-1.5">
+          <button
+            type="button"
+            onClick={() => tap('form')}
+            aria-label={`Complex results as ${sci.cplx === 'polar' ? 'magnitude and angle' : 'a + jb'}, switch to ${sci.cplx === 'polar' ? 'a + jb' : 'magnitude and angle'}`}
+            className={`${BUTTON} ${TONE.mem}`}
+          >
+            {sci.cplx === 'polar' ? 'r∠θ' : 'a+jb'}
+          </button>
+          {COMPLEX.map(button)}
+        </div>
+      )}
       <div className="grid grid-cols-7 gap-1 px-2 pt-1.5">{functionKeys(second).map(button)}</div>
       <div className="grid grid-cols-5 gap-1.5 p-2">{PAD.map(button)}</div>
     </div>

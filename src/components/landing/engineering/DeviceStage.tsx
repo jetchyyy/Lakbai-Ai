@@ -3,17 +3,16 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { IPhone } from '../IPhone';
 import { MacBook } from '../MacBook';
 import { EASE_EXPO } from '../tokens';
-import { CivilDesktopHome, CivilPhoneProblem, CivilPhoneResult } from './CivilScreens';
 
 /** Logical stage size; the whole set scales down to fit narrower screens. */
 const STAGE_W = 1000;
 const STAGE_H = 720;
 
 /**
- * Hero device set for /civil: a laptop with the Civil dashboard in the center,
- * a phone with a mock board result on the left and one with a solved beam problem on the right.
+ * Hero device set of the engineering landing pages: a laptop with the license's dashboard in the
+ * center, a phone with a mock board result on the left and one with a solved problem on the right.
  */
-export const CivilDeviceStage: React.FC = () => {
+export const DeviceStage: React.FC<{ label: string; laptop: React.ReactNode; left: React.ReactNode; right: React.ReactNode }> = ({ label, laptop, left, right }) => {
   const reduce = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -45,11 +44,11 @@ export const CivilDeviceStage: React.FC = () => {
       />
       <div
         role="img"
-        aria-label="Lakbai AI Civil Engineering reviewer: the three papers on a laptop, a sample mock board result on one phone and a solved beam problem on another"
+        aria-label={label}
         className="absolute left-1/2 top-0 origin-top"
         style={{ width: STAGE_W, height: STAGE_H, transform: `translateX(-50%) scale(${scale})` }}
       >
-        {/* Center: MacBook with the Civil dashboard */}
+        {/* Center: MacBook with the dashboard */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -58,7 +57,7 @@ export const CivilDeviceStage: React.FC = () => {
           style={{ left: 120, top: 0 }}
         >
           <MacBook width={760}>
-            <CivilDesktopHome />
+            {laptop}
           </MacBook>
         </motion.div>
 
@@ -72,12 +71,12 @@ export const CivilDeviceStage: React.FC = () => {
         >
           <motion.div {...float(0)}>
             <IPhone width={205} finish="silver">
-              <CivilPhoneResult />
+              {left}
             </IPhone>
           </motion.div>
         </motion.div>
 
-        {/* Right: iPhone with the beam problem */}
+        {/* Right: iPhone with a solved problem */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 70, rotate: 3 }}
           animate={{ opacity: 1, y: 0, rotate: 3 }}
@@ -87,7 +86,7 @@ export const CivilDeviceStage: React.FC = () => {
         >
           <motion.div {...float(1.5)}>
             <IPhone width={225}>
-              <CivilPhoneProblem />
+              {right}
             </IPhone>
           </motion.div>
         </motion.div>

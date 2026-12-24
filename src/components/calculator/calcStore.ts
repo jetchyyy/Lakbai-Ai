@@ -22,7 +22,7 @@ export type CalcMode = NonNullable<Track['calculator']>;
 export const calcModeFor = (track: Track): CalcMode => track.calculator ?? 'basic';
 
 // Written out here (not imported) so the parser stays in the scientific panel's own download.
-const emptySci: SciState = { tokens: [], result: null, error: null, ans: 0, memory: 0, deg: true };
+const emptySci: SciState = { tokens: [], result: null, im: 0, error: null, ans: 0, cplx: 'off', memory: 0, deg: true };
 
 let store: Store = { active: 0, open: false, calc: initialCalc(), mode: 'basic', sci: emptySci };
 const listeners = new Set<() => void>();
@@ -49,12 +49,12 @@ export const pressCalc = (key: CalcKey) => set({ calc: press(store.calc, key) })
 export const setSci = (sci: SciState) => set({ sci });
 
 /** The license changed to one with the other calculator: switch and clear what was typed (memory stays). */
-export function setCalcMode(mode: CalcMode) {
-  if (mode === store.mode) return;
+export function setCalcMode(mode: CalcMode, complex = false) {
+  if (mode === store.mode && complex === (store.sci.cplx !== 'off')) return;
   set({
     mode,
     calc: { ...initialCalc(), memory: store.calc.memory },
-    sci: { ...store.sci, tokens: [], result: null, error: null, ans: 0 },
+    sci: { ...store.sci, tokens: [], result: null, im: 0, error: null, ans: 0, cplx: complex ? 'rect' : 'off' },
   });
 }
 

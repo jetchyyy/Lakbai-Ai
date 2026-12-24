@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate, formatResult, SciError } from './sciCalculator';
+import { evaluate, evaluateComplex, formatComplex, formatResult, SciError } from './sciCalculator';
 
 const deg = (e: string, ans = 0) => evaluate(e, { deg: true, ans });
 const rad = (e: string) => evaluate(e, { deg: false, ans: 0 });
@@ -93,5 +93,46 @@ describe('scientific calculator', () => {
     [0.000001, '0.000001'],
   ])('formats %s as %s', (n, want) => {
     expect(formatResult(n)).toBe(want);
+  });
+});
+
+describe('complex numbers', () => {
+  const z = (expr: string, ans = { re: 0, im: 0 }) => evaluateComplex(expr, { deg: true, ans, complex: true });
+  it.each<[string, number, number]>([
+    ['3+j4', 3, 4],
+    ['3+4j', 3, 4],
+    ['5∠53.13010235', 3, 4],
+    ['10∠−30', 8.66025403784, -5],
+    ['100∠0÷(3+j4)', 12, -16],
+    ['(2+j3)(4−j1)', 11, 10],
+    ['j²', -1, 0],
+    ['j2²', -4, 0],
+    ['(1+j)^3', -2, 2],
+    ['(3+j4)⁻¹', 0.12, -0.16],
+    ['√(−4)', 0, 2],
+    ['√(3+j4)', 2, 1],
+    ['abs(3+j4)', 5, 0],
+    ['arg(j3)', 90, 0],
+    ['conj(3+j4)×2', 6, -8],
+    ['1÷(1÷6+1÷(j8))', 3.84, 2.88],
+    ['2+3', 5, 0],
+  ])('%s', (expr, re, im) => {
+    expect(z(expr).re).toBeCloseTo(re, 8);
+    expect(z(expr).im).toBeCloseTo(im, 8);
+  });
+  it('uses a complex Ans and rejects what has no meaning', () => {
+    expect(z('Ans×2', { re: 1, im: -2 })).toEqual({ re: 2, im: -4 });
+    for (const bad of ['sin(j2)', '(3+j4)!', 'j3∠30', '(1+j)^0.5', '2÷(j0)']) expect(() => z(bad), bad).toThrow(SciError);
+  });
+  it('stays off for other licenses', () => {
+    for (const expr of ['3+j4', '5∠30', 'abs(−2)']) expect(() => deg(expr), expr).toThrow(SciError);
+    expect(() => deg('√(−4)')).toThrow(SciError);
+  });
+  it('writes results both ways', () => {
+    expect(formatComplex({ re: 3, im: 4 }, false, true)).toBe('3+j4');
+    expect(formatComplex({ re: 3, im: 4 }, true, true)).toBe('5∠53.1301°');
+    expect(formatComplex({ re: 0, im: -2.5 }, false, true)).toBe('-j2.5');
+    expect(formatComplex({ re: -5, im: 0 }, true, true)).toBe('5∠180°');
+    expect(formatComplex({ re: 1 / 3, im: 0 }, true, true)).toBe('0.3333333333');
   });
 });

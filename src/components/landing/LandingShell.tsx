@@ -48,14 +48,14 @@ export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null
           transition={{ duration: 0.3, ease: EASE }}
           className="sticky top-0 z-40 pt-[env(safe-area-inset-top)] bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800"
         >
-          <div className="max-w-6xl mx-auto h-16 px-4 md:px-6 flex items-center justify-between gap-3">
-            <Link to="/welcome" className="flex items-center gap-3 min-w-0">
+          <div className="max-w-7xl mx-auto h-16 px-4 md:px-6 flex items-center justify-between gap-3">
+            <Link to="/welcome" className="flex items-center gap-3 shrink-0">
               <AppMark size={32} />
               <span className="font-display font-bold text-slate-900 dark:text-slate-50 truncate"><AppWordmark /></span>
             </Link>
             <nav className="flex items-center gap-1 sm:gap-2">
               {/* License pages */}
-              <div className="hidden md:flex items-center gap-1 mr-1 lg:mr-2 pr-1 lg:pr-2 border-r border-slate-200 dark:border-slate-800">
+              <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 mr-1 xl:mr-2 pr-1 xl:pr-2 border-r border-slate-200 dark:border-slate-800">
                 {visibleLicenses(features).map((l) => (
                   <NavLink
                     key={l.id}
