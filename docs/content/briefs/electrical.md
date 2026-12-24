@@ -92,6 +92,13 @@ Must pass: `npx vitest run src/lib/figures.test.ts src/components/common/RichTex
   letter or position.
 Must print `OK`: `python3 scripts/validate-eng-board-slice.py <CODE> <file>`
 
+## Mistakes the checker found before (don't repeat them)
+- Too easy: at most 20% easy, at least 25% hard in a bank part. One-line plug-ins are easy; a definition is easy.
+- Wrong options with no real cause ("doubles it erroneously", "divides by 8 by mistake"). Name the wrong step a student
+  takes (keeps the peak value, uses line for phase voltage, forgets the return conductor) and compute it.
+- Two candidate mistakes in one sentence, or your own working left in an explanation. One clear cause per wrong option.
+- All four numbers unrelated in size, so the answer can be guessed by magnitude.
+
 ## Deliver
 Commit only your own files: `content(electrical): <stem>` ending with `Co-Authored-By: Claude Code <noreply@anthropic.com>`.
 Don't push. Nothing about the project or its owner in web requests. Final reply under 12 lines: SHA, counts, ids whose
