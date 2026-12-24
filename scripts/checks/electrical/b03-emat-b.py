@@ -55,12 +55,12 @@ def emat_b03_051():
 
 
 def emat_b03_052():
-    A = [[2, 1, -1], [-3, -1, 2], [-2, 1, 2]]
-    for k in range(2):
-        for i in range(k + 1, 3):
-            m = A[i][k] / A[k][k]
-            A[i] = [a - m * b for a, b in zip(A[i], A[k])]
-    return A[2][2]
+    v = [1.0, 1.0]
+    n = 0
+    while v[1] / v[0] > 0.001:
+        v = [8 * v[0], 6 * v[1]]
+        n += 1
+    return n
 
 
 def emat_b03_053():
@@ -68,7 +68,8 @@ def emat_b03_053():
 
 
 def emat_b03_055():
-    return _quad(lambda t: exp(-t / 2000)**4, 0, 20000, 4000)
+    a, b = 1 / 2000, 1 / 8000
+    return _quad(lambda t: a * exp(-(a + b) * t), 0, 60000, 20000)
 
 
 def emat_b03_056():
@@ -85,7 +86,7 @@ def emat_b03_058():
 
 
 def emat_b03_059():
-    return (-3 - sqrt(3**2 - 8)) / 2
+    return _ode(lambda x, y: [y[1], y[2], y[1]], [3.0, 1.0, 5.0], 0, 1)[0]
 
 
 def emat_b03_061():
@@ -97,7 +98,7 @@ def emat_b03_062():
 
 
 def emat_b03_063():
-    return _quad(lambda t: (20 * exp(-t / 0.5))**2, 0, 10)
+    return _quad(lambda x: tan(x)**2, 0, pi / 4)
 
 
 def emat_b03_064():
@@ -122,7 +123,9 @@ def emat_b03_067():
 
 
 def emat_b03_068():
-    return 4.04 + (4.04 - 4.16) / 3
+    X, Y = [0, 1, 2], [log(v) for v in (2.0, 5.4, 14.8)]
+    mx, my = sum(X) / 3, sum(Y) / 3
+    return sum((x - mx) * (y - my) for x, y in zip(X, Y)) / sum((x - mx)**2 for x in X)
 
 
 def emat_b03_069():
@@ -146,7 +149,7 @@ def emat_b03_072():
 
 
 def emat_b03_074():
-    return _quad(lambda y: pi * 4 * y, 0, 1)
+    return _quad(lambda x: x * x / (1 + x**6), 0, 1)
 
 
 def emat_b03_076():
@@ -160,19 +163,17 @@ def emat_b03_077():
 
 
 def emat_b03_078():
-    return 2 * pi * _quad(lambda r: r**3, 0, 2)
+    return 2 * pi * _quad(lambda f: sin(f) * 8 / 3, 0, pi / 6)
 
 
 def emat_b03_079():
-    y = 1.0
-    for _ in range(2):
-        mid = y + 0.15 * (-10 * y)
-        y = y + 0.3 * (-10 * mid)
-    return y
+    return _root(lambda h: _d(lambda t: t**2 + 1e-9 / t, h, 1e-8), 1e-4, 1e-2)
 
 
 def emat_b03_080():
-    return _ode(lambda t, y: [y[1], 6 * t * exp(t) + 2 * y[1] - y[0]], [0.0, 0.0], 0, 1)[0]
+    env = lambda t: abs(2 * sin((10 - 9) * t / 2))
+    peaks = [i / 1000 for i in range(1, 15000) if env(i / 1000) >= env((i - 1) / 1000) and env(i / 1000) > env((i + 1) / 1000)]
+    return peaks[1] - peaks[0]
 
 
 def emat_b03_081():
@@ -194,8 +195,7 @@ def emat_b03_085():
 
 
 def emat_b03_086():
-    A = [[4, 1, 1], [1, 3, 0], [1, 0, 8]]
-    return max(sum(abs(v) for v in r) for r in A)
+    return max((1 / (l - 5) for l in (1, 4.2, 9)), key=abs)
 
 
 def emat_b03_088():
@@ -214,7 +214,10 @@ def emat_b03_089():
 
 
 def emat_b03_090():
-    return _ode(lambda t, y: [(2 * t - y[0]) / 5], [0.0], 0, 5)[0]
+    p = 0.0
+    for _ in range(100):
+        p = p * exp(-30 / 30) + 20
+    return p
 
 
 def emat_b03_092():
@@ -239,15 +242,22 @@ def emat_b03_096():
 
 
 def emat_b03_097():
-    return _quad(lambda t: sin(2 * t) / 2, 0, 1)
+    n = 2000
+    h = 1 / n
+    y = []
+    for i in range(n + 1):
+        y.append(i * h - h * sum((i - k) * h * y[k] for k in range(1, i)))
+    return y[-1]
 
 
 def emat_b03_098():
-    return 2 * pi * _quad(lambda y: (y + 1) * (4 - y * y), 0, 2)
+    r = sqrt(5**2 - 3**2)
+    return _quad(lambda x: pi * ((25 - x * x) - r * r), -3, 3)
 
 
 def emat_b03_099():
-    return _quad(lambda x: 2 * pi * 0.75 * x * hypot(1, 0.75), 0, 4)
+    # x = u^2 removes the singularity
+    return _quad(lambda u: 4 * log(u) if u > 1e-12 else 4 * log(1e-12), 0, 1, 200000)
 
 
 def emat_b03_100():
