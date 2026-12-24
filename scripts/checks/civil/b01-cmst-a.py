@@ -147,16 +147,18 @@ def cmst_b01_027():  # overturning speed, km/h
     return 3.6 * sqrt(radius * g * track / (2 * height))
 
 
-def cmst_b01_010():  # horizontal distance to landing, m
-    v, th, drop, g = 3.0, radians(18), 4.0, 9.81
-    t = _bisect(lambda t: v * sin(th) * t - g * t**2 / 2 + drop, 0.1, 5.0)
-    return v * cos(th) * t
+def cmst_b01_010():  # hoist cable tension, kN
+    m, v, s, friction, g = 900, 2.0, 2.5, 300, 9.81
+    t = 2 * s / v  # uniform acceleration from rest
+    return (m * (g + v / t) + friction) / 1000
 
 
-def cmst_b01_036():  # distance up the ladder at impending slip, m
-    length, th, wl, wp, mu = 5.0, radians(60), 150.0, 750.0, 0.30
-    wall = mu * (wl + wp)
-    return (wall * length * sin(th) - wl * length / 2 * cos(th)) / (wp * cos(th))
+def cmst_b01_036():  # load speed after the drop, m/s (kinematics from the equations of motion)
+    md, k, r, m, torque, h, g = 150, 0.30, 0.40, 80, 25, 3.0, 9.81
+    # load: m g - T = m a; drum: T r - torque = I a / r
+    inertia = md * k**2
+    a = (m * g - torque / r) / (m + inertia / r**2)
+    return sqrt(2 * a * h)
 
 
 def cmst_b01_005():  # wheel power, kW
