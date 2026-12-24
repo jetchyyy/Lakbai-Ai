@@ -301,8 +301,10 @@ def eeps_b02_046():
 
 
 def eeps_b02_047():
-    overall=0.88*0.42*0.97
-    return 3600/overall/24000
+    area,head,n=2.0e6,4.0,1000
+    slab=head/n
+    joules=sum(1025*area*slab*9.81*(k+0.5)*slab for k in range(n))
+    return joules/3.6e9
 
 
 def eeps_b02_048():
