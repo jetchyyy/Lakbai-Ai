@@ -416,3 +416,52 @@ def emat_180():
 def emat_181():
     beta = 0.1963
     return (1.0 - beta) * 100.0
+
+
+def emat_185():
+    sxx, syy, sxy = 100.0, 400.0, -160.0
+    return sxy / sqrt(sxx * syy)
+
+
+def emat_186():
+    n, sst, ssr = 12.0, 250.0, 210.0
+    sse = sst - ssr
+    return sqrt(sse / (n - 2.0))
+
+
+def emat_187():
+    b, se_b, t_crit = 1.45, 0.25, 2.120
+    return b - t_crit * se_b
+
+
+def emat_188():
+    k, cap_n, ssb, ssw = 3.0, 12.0, 90.0, 135.0
+    msb = ssb / (k - 1.0)
+    msw = ssw / (cap_n - k)
+    return msb / msw
+
+
+def emat_189():
+    t_treat, b_block, sst, ss_treat, ss_block = 4.0, 5.0, 200.0, 84.0, 56.0
+    sse = sst - ss_treat - ss_block
+    return sse / ((t_treat - 1.0) * (b_block - 1.0))
+
+
+def emat_190():
+    y_1, y_a, y_b, y_ab = 40.0, 52.0, 46.0, 66.0
+    return 0.5 * ((y_ab - y_b) - (y_a - y_1))
+
+
+def emat_191():
+    xbar_bar, rbar, a2 = 230.0, 8.0, 0.729
+    return xbar_bar + a2 * rbar
+
+
+def emat_192():
+    rbar, d4 = 6.0, 2.114
+    return d4 * rbar
+
+
+def emat_193():
+    n, k, r2 = 25.0, 4.0, 0.700
+    return 1.0 - (1.0 - r2) * (n - 1.0) / (n - k - 1.0)

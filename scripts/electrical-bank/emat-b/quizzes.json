@@ -1838,5 +1838,209 @@
     "reference": "Contingency table degrees of freedom",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-185",
+    "question": "A study of transformer load factor $x$ and efficiency $y$ yields $S_{xx} = 100$, $S_{yy} = 400$, and $S_{xy} = -160$. What is the Pearson correlation coefficient $r$?",
+    "options": [
+      "$+0.80$",
+      "$-0.64$",
+      "$-1.60$",
+      "$-0.80$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $S_{xx} = 100$, $S_{yy} = 400$, $S_{xy} = -160$\nFormula: $r = \\dfrac{S_{xy}}{\\sqrt{S_{xx} S_{yy}}}$\nSubstitution: $r = \\dfrac{-160}{\\sqrt{100 \\times 400}} = \\dfrac{-160}{200}$\nAnswer: $r = -0.80$\n$+0.80$ drops the negative sign of $S_{xy}$; $-0.64$ squares the magnitude (reporting $-r^2$); $-1.60$ computes the regression slope $S_{xy}/S_{xx}$ instead of $r$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Pearson correlation coefficient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-186",
+    "question": "For $n = 12$ motor efficiency tests, a simple linear regression yields total sum of squares $\\text{SST} = 250.0$ and regression sum of squares $\\text{SSR} = 210.0$. What is the residual standard error $s_e$?",
+    "options": [
+      "$2.00$",
+      "$1.83$",
+      "$1.91$",
+      "$4.00$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n = 12$, $\\text{SST} = 250.0$, $\\text{SSR} = 210.0$\nFormula: $\\text{SSE} = \\text{SST} - \\text{SSR}$, $s_e = \\sqrt{\\dfrac{\\text{SSE}}{n - 2}}$\nSubstitution: $\\text{SSE} = 250.0 - 210.0 = 40.0$; $s_e = \\sqrt{\\dfrac{40.0}{12 - 2}} = \\sqrt{4.0}$\nAnswer: $s_e = 2.00$\n$1.83$ divides by $n = 12$ instead of $n - 2 = 10$; $1.91$ divides by $n - 1 = 11$; $4.00$ reports the residual variance $s_e^2$ without taking the square root.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Regression residual standard error",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-187",
+    "question": "A simple linear regression of resistive power loss on $I^2$ across $n = 18$ load points gives estimated slope $b = 1.45\\text{ }\\Omega$ with standard error $\\text{SE}(b) = 0.25\\text{ }\\Omega$. Using $t_{0.025, 16} = 2.120$ (and $z_{0.025} = 1.960$), what is the lower bound of the $95\\%$ confidence interval for the true slope $\\beta_1$?",
+    "options": [
+      "$1.980\\text{ }\\Omega$",
+      "$0.920\\text{ }\\Omega$",
+      "$0.960\\text{ }\\Omega$",
+      "$1.200\\text{ }\\Omega$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 18$, $b = 1.45\\text{ }\\Omega$, $\\text{SE}(b) = 0.25\\text{ }\\Omega$, $t_{0.025, 16} = 2.120$\nFormula: $\\text{LCL} = b - t_{\\alpha/2, n-2}\\,\\text{SE}(b)$\nSubstitution: $\\text{LCL} = 1.45 - 2.120(0.25) = 1.45 - 0.530$\nAnswer: $0.920\\text{ }\\Omega$\n$1.980\\text{ }\\Omega$ computes the upper confidence bound instead of the lower bound; $0.960\\text{ }\\Omega$ uses the normal critical value $z_{0.025} = 1.960$ instead of $t_{0.025, 16}$; $1.200\\text{ }\\Omega$ omits the $t$-multiplier and subtracts $1\\,\\text{SE}(b)$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Confidence interval for regression slope",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-188",
+    "question": "Three stator winding varnish formulations ($k = 3$) are compared using $4$ specimens each ($N = 12$ total). A one-way ANOVA gives between-groups sum of squares $\\text{SSB} = 90.0$ and within-groups sum of squares $\\text{SSW} = 135.0$. What is the ANOVA $F$-statistic?",
+    "options": [
+      "$0.67$",
+      "$3.67$",
+      "$3.00$",
+      "$2.67$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $k = 3$, $N = 12$, $\\text{SSB} = 90.0$, $\\text{SSW} = 135.0$\nFormula: $\\text{MSB} = \\dfrac{\\text{SSB}}{k - 1}$, $\\text{MSW} = \\dfrac{\\text{SSW}}{N - k}$, $F = \\dfrac{\\text{MSB}}{\\text{MSW}}$\nSubstitution: $\\text{MSB} = \\dfrac{90.0}{3 - 1} = 45.0$; $\\text{MSW} = \\dfrac{135.0}{12 - 3} = 15.0$; $F = \\dfrac{45.0}{15.0}$\nAnswer: $F = 3.00$\n$0.67$ divides $\\text{SSB}$ by $\\text{SSW}$ without dividing by degrees of freedom; $3.67$ uses $N - 1 = 11$ for error degrees of freedom; $2.67$ uses $k = 3$ and $N = 12$ instead of $k - 1$ and $N - k$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "One-way ANOVA F-statistic",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-189",
+    "question": "Four cable-jointing methods ($t = 4$) are tested across $b = 5$ technicians in a randomized complete block design ($N = 20$). The ANOVA yields $\\text{SST} = 200.0$, $\\text{SS}_{\\text{Treat}} = 84.0$, and $\\text{SS}_{\\text{Block}} = 56.0$. What is the error mean square $\\text{MSE}$?",
+    "options": [
+      "$3.75$",
+      "$9.67$",
+      "$3.16$",
+      "$5.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $t = 4$, $b = 5$, $\\text{SST} = 200.0$, $\\text{SS}_{\\text{Treat}} = 84.0$, $\\text{SS}_{\\text{Block}} = 56.0$\nFormula: $\\text{SSE} = \\text{SST} - \\text{SS}_{\\text{Treat}} - \\text{SS}_{\\text{Block}}$, $\\text{MSE} = \\dfrac{\\text{SSE}}{(t - 1)(b - 1)}$\nSubstitution: $\\text{SSE} = 200.0 - 84.0 - 56.0 = 60.0$; $df_E = (4 - 1)(5 - 1) = 12$; $\\text{MSE} = \\dfrac{60.0}{12}$\nAnswer: $\\text{MSE} = 5.00$\n$3.75$ uses $N - t = 16$ (completely randomized design error $df$) instead of $(t - 1)(b - 1) = 12$; $9.67$ omits subtracting $\\text{SS}_{\\text{Block}}$ from $\\text{SSE}$; $3.16$ divides $\\text{SSE}$ by $N - 1 = 19$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Randomized complete block design (RCBD)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-190",
+    "question": "A single-replicate $2^2$ factorial experiment measures transformer core loss (in $\\text{W}$) at factor combinations $(A, B)$: $(-,-) = 40\\text{ W}$, $(+,-) = 52\\text{ W}$, $(-,+) = 46\\text{ W}$, and $(+,+) = 66\\text{ W}$. What is the $AB$ interaction effect?",
+    "options": [
+      "$4.0\\text{ W}$",
+      "$8.0\\text{ W}$",
+      "$16.0\\text{ W}$",
+      "$10.0\\text{ W}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $(1) = 40\\text{ W}$, $a = 52\\text{ W}$, $b = 46\\text{ W}$, $ab = 66\\text{ W}$\nFormula: $AB = \\dfrac{1}{2}\\left[(ab - b) - (a - (1))\\right] = \\dfrac{ab - a - b + (1)}{2}$\nSubstitution: $AB = \\dfrac{1}{2}\\left[(66 - 46) - (52 - 40)\\right] = \\dfrac{20 - 12}{2}$\nAnswer: $AB = 4.0\\text{ W}$\n$8.0\\text{ W}$ computes the contrast $ab - a - b + (1)$ without dividing by $2$; $16.0\\text{ W}$ is the main effect of factor $A$; $10.0\\text{ W}$ is the main effect of factor $B$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "2^k factorial design: interaction effect",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-191",
+    "question": "Subgroup samples of size $n = 4$ monitor substation feeder voltage. The grand average is $\\bar{\\bar{X}} = 230.0\\text{ V}$ and the average range is $\\bar{R} = 8.0\\text{ V}$. Using $A_2 = 0.729$ (and $D_4 = 2.282$), what is the upper control limit $\\text{UCL}_{\\bar{X}}$ of the $\\bar{X}$ chart?",
+    "options": [
+      "$248.26\\text{ V}$",
+      "$235.83\\text{ V}$",
+      "$254.00\\text{ V}$",
+      "$224.17\\text{ V}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\bar{\\bar{X}} = 230.0\\text{ V}$, $\\bar{R} = 8.0\\text{ V}$, $A_2 = 0.729$\nFormula: $\\text{UCL}_{\\bar{X}} = \\bar{\\bar{X}} + A_2\\bar{R}$\nSubstitution: $\\text{UCL}_{\\bar{X}} = 230.0 + 0.729(8.0) = 230.0 + 5.832$\nAnswer: $235.83\\text{ V}$\n$248.26\\text{ V}$ uses the $R$-chart constant $D_4 = 2.282$ in place of $A_2$; $254.00\\text{ V}$ uses $3\\bar{R}$ without the $A_2$ factor; $224.17\\text{ V}$ computes the lower control limit $\\text{LCL}_{\\bar{X}}$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Statistical process control: X-bar chart",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-192",
+    "question": "An $R$ control chart monitors contact resistance in $n = 5$ subgroups with average range $\\bar{R} = 6.0\\text{ m}\\Omega$. Using $D_3 = 0$ and $D_4 = 2.114$, what is the upper control limit $\\text{UCL}_R$?",
+    "options": [
+      "$18.00\\text{ m}\\Omega$",
+      "$8.11\\text{ m}\\Omega$",
+      "$12.68\\text{ m}\\Omega$",
+      "$6.68\\text{ m}\\Omega$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\bar{R} = 6.0\\text{ m}\\Omega$, $D_4 = 2.114$\nFormula: $\\text{UCL}_R = D_4 \\bar{R}$\nSubstitution: $\\text{UCL}_R = 2.114(6.0)$\nAnswer: $12.68\\text{ m}\\Omega$\n$18.00\\text{ m}\\Omega$ multiplies $\\bar{R}$ by $3$; $8.11\\text{ m}\\Omega$ adds $\\bar{R} + D_4$; $6.68\\text{ m}\\Omega$ uses $(D_4 - 1)\\bar{R}$.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Statistical process control: R chart",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-193",
+    "question": "A multiple linear regression model predicting hourly feeder load from $k = 4$ weather and calendar predictors using $n = 25$ observations yields $R^2 = 0.700$. What is the adjusted coefficient of determination $R_{\\text{adj}}^2$?",
+    "options": [
+      "$0.657$",
+      "$0.625$",
+      "$0.360$",
+      "$0.640$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n = 25$, $k = 4$, $R^2 = 0.700$\nFormula: $R_{\\text{adj}}^2 = 1 - (1 - R^2)\\dfrac{n - 1}{n - k - 1}$\nSubstitution: $R_{\\text{adj}}^2 = 1 - (1 - 0.700)\\dfrac{25 - 1}{25 - 4 - 1} = 1 - 0.300\\left(\\dfrac{24}{20}\\right) = 1 - 0.360$\nAnswer: $R_{\\text{adj}}^2 = 0.640$\n$0.657$ uses $n - k = 21$ instead of $n - k - 1 = 20$ in the denominator; $0.625$ uses $n = 25$ instead of $n - 1 = 24$ in the numerator; $0.360$ reports $1 - R_{\\text{adj}}^2$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Adjusted R-squared",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-194",
+    "question": "When comparing $4$ relay designs across $5$ different test benches, why does an engineer group the trials into blocks by test bench?",
+    "options": [
+      "To isolate known bench-to-bench variation from the experimental error",
+      "To eliminate the need for any replication or randomization within each bench",
+      "To increase the error degrees of freedom above those of a completely randomized design",
+      "To force all interaction effects between relay design and test bench to equal zero"
+    ],
+    "answer": 0,
+    "explanation": "Blocking partitions out systematic variability due to a known nuisance factor (test bench), reducing $\\text{MSE}$ and sharpening comparisons among treatments. It does not eliminate the need for randomization within blocks, reduces rather than increases error degrees of freedom, and does not force physical interactions to zero.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Blocking in design of experiments",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-195",
+    "question": "What is the primary statistical purpose of randomizing the run order of experimental trials in an electrical laboratory test?",
+    "options": [
+      "To guarantee that the sample mean of every treatment equals the population mean",
+      "To prevent lurking time-ordered variables from confounding treatment effects",
+      "To reduce the total number of runs required for a full factorial design",
+      "To ensure that the residuals follow an exact uniform distribution"
+    ],
+    "answer": 1,
+    "explanation": "Randomization averages out the effects of uncontrolled, time-ordered lurking variables (such as instrument drift or ambient temperature changes) so they do not systematically bias one treatment over another. It does not reduce run count, force sample means to equal population means, or make residuals uniform.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Randomization in design of experiments",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-196",
+    "question": "Why is it risky to use an empirical linear regression equation to predict equipment behavior far outside the observed range of the predictor variable $x$?",
+    "options": [
+      "The slope $b$ automatically becomes zero outside the sampled interval",
+      "The residual standard error $s_e$ decreases artificially at extreme values of $x$",
+      "The linear trend observed within the sampled range may become nonlinear outside it",
+      "The coefficient of determination $R^2$ must be recomputed for each new prediction"
+    ],
+    "answer": 2,
+    "explanation": "Extrapolation assumes the relationship remains linear beyond the observed data, which often fails in physical systems due to saturation, breakdown, or regime changes; additionally, prediction uncertainty grows rapidly away from $\\bar{x}$. The slope $b$ and $R^2$ are properties of the fitted dataset, not functions of the prediction point.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Extrapolation in regression",
+    "category": "theory",
+    "math": true
   }
 ]
