@@ -1,0 +1,2163 @@
+[
+  {
+    "id": "cstr-101",
+    "question": "A tension strap $16\\text{ mm}$ thick is connected to a gusset plate by two $22\\text{ mm}$ diameter bolts arranged in tandem along the load line. If the strap carries an axial tensile force of $135\\text{ kN}$, what is the average bearing stress between the bolts and the strap?",
+    "options": [
+      "$383.5\\text{ MPa}$",
+      "$191.8\\text{ MPa}$",
+      "$177.6\\text{ MPa}$",
+      "$175.8\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 135\\,000\\text{ N}$; $n = 2$ bolts; $d = 22\\text{ mm}$; $t = 16\\text{ mm}$\nFormula: $\\sigma_b = \\dfrac{P}{n d t}$\nSubstitution: $\\sigma_b = \\dfrac{135\\,000}{2(22)(16)} = \\dfrac{135\\,000}{704}$\nAnswer: $\\sigma_b = 191.8\\text{ MPa}$\n383.5 MPa divides by only one bolt instead of two. 177.6 MPa uses the circular bolt cross-sectional area $\\pi d^2/4$ for two bolts instead of projected bearing area $dt$. 175.8 MPa adds $2\\text{ mm}$ to the bolt diameter as if computing a net hole width.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: bearing stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-102",
+    "question": "A clevis joint transmits a tensile load of $160\\text{ kN}$ through a single pin loaded in double shear. If the allowable average shear stress in the pin is $95\\text{ MPa}$, what is the minimum required pin diameter?",
+    "options": [
+      "$46.3\\text{ mm}$",
+      "$32.7\\text{ mm}$",
+      "$23.2\\text{ mm}$",
+      "$29.0\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 160\\,000\\text{ N}$; $\\tau_{\\text{allow}} = 95\\text{ MPa}$; double shear ($2$ shear planes)\nFormula: $A = \\dfrac{P}{2\\tau_{\\text{allow}}}$; $d = \\sqrt{\\dfrac{4A}{\\pi}}$\nSubstitution: $A = \\dfrac{160\\,000}{2(95)} = 842.11\\text{ mm}^2$; $d = \\sqrt{\\dfrac{4(842.11)}{\\pi}}$\nAnswer: $d = 32.7\\text{ mm}$\n46.3 mm assumes single shear instead of double shear. 23.2 mm divides the required area by 2 a second time inside the diameter formula. 29.0 mm uses $A = d^2$ instead of $\\pi d^2/4$.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: average shear stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-103",
+    "question": "A stepped steel bar ($E = 200\\text{ GPa}$) consists of segment AB ($L_1 = 1.2\\text{ m}$, $A_1 = 600\\text{ mm}^2$) and segment BC ($L_2 = 1.5\\text{ m}$, $A_2 = 400\\text{ mm}^2$). End A is fixed, a $40\\text{ kN}$ tensile pull acts to the right at B, and a $50\\text{ kN}$ tensile pull acts to the right at C. What is the total elongation of the bar?",
+    "options": [
+      "$1.34\\text{ mm}$",
+      "$1.84\\text{ mm}$",
+      "$1.44\\text{ mm}$",
+      "$2.59\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L_1 = 1200\\text{ mm}$, $A_1 = 600\\text{ mm}^2$; $L_2 = 1500\\text{ mm}$, $A_2 = 400\\text{ mm}^2$; $E = 200\\,000\\text{ MPa}$\nFormula: $\\delta = \\dfrac{P_1 L_1}{A_1 E} + \\dfrac{P_2 L_2}{A_2 E}$\nSubstitution: $P_1 = 40 + 50 = 90\\text{ kN}$, $P_2 = 50\\text{ kN}$; $\\delta = \\dfrac{90\\,000(1200)}{600(200\\,000)} + \\dfrac{50\\,000(1500)}{400(200\\,000)} = 0.900 + 0.938$\nAnswer: $\\delta = 1.84\\text{ mm}$\n1.34 mm takes the axial force in AB as only $40\\text{ kN}$ instead of $90\\text{ kN}$. 1.44 mm applies only $50\\text{ kN}$ to segment AB. 2.59 mm applies the $90\\text{ kN}$ total force to segment BC as well.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: axially loaded stepped bars",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-104",
+    "question": "The short concrete column shown ($E_c = 25\\text{ GPa}$) has a gross square cross section of $300\\text{ mm} \\times 300\\text{ mm}$ reinforced with steel bars having a total area of $2400\\text{ mm}^2$ ($E_s = 200\\text{ GPa}$). If the column carries a concentric axial compressive load of $900\\text{ kN}$ with full bond between steel and concrete, how much load is carried by the steel?",
+    "options": [
+      "$158.2\\text{ kN}$",
+      "$738.2\\text{ kN}$",
+      "$161.8\\text{ kN}$",
+      "$24.0\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P = 900\\text{ kN}$; $A_s = 2400\\text{ mm}^2$, $E_s = 200\\text{ GPa}$; $A_c = 300^2 - 2400 = 87\\,600\\text{ mm}^2$, $E_c = 25\\text{ GPa}$\nFormula: $\\epsilon_s = \\epsilon_c \\Rightarrow P_s = P\\,\\dfrac{A_s E_s}{A_s E_s + A_c E_c}$\nSubstitution: $A_s E_s = 4.80 \\times 10^8\\text{ N}$; $A_c E_c = 2.19 \\times 10^9\\text{ N}$; $P_s = 900\\,\\dfrac{4.80}{4.80 + 21.90}$\nAnswer: $P_s = 161.8\\text{ kN}$\n158.2 kN uses the gross area $90\\,000\\text{ mm}^2$ for concrete without subtracting $A_s$. 738.2 kN is the load carried by the concrete. 24.0 kN distributes the load by area ratio alone, ignoring the modular ratio $E_s/E_c$.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: composite axial members",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 300,
+        "h": 300
+      },
+      "bars": [
+        {
+          "count": 4,
+          "dia": 20,
+          "y": 40,
+          "label": "As = 2400 mm² total"
+        }
+      ],
+      "stirrups": true
+    }
+  },
+  {
+    "id": "cstr-105",
+    "question": "A rectangular steel bar $50\\text{ mm}$ wide, $20\\text{ mm}$ thick, and $3.0\\text{ m}$ long is subjected to an axial tensile force of $240\\text{ kN}$. Take $E = 200\\text{ GPa}$ and Poisson's ratio $\\nu = 0.30$. What is the lateral contraction of the $50\\text{ mm}$ width?",
+    "options": [
+      "$0.0180\\text{ mm}$",
+      "$0.0072\\text{ mm}$",
+      "$0.0600\\text{ mm}$",
+      "$3.6000\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $w = 50\\text{ mm}$; $t = 20\\text{ mm}$; $P = 240\\,000\\text{ N}$; $E = 200\\,000\\text{ MPa}$; $\\nu = 0.30$\nFormula: $\\epsilon_{\\text{long}} = \\dfrac{P}{wtE}$; $\\Delta w = \\nu\\,\\epsilon_{\\text{long}}\\,w$\nSubstitution: $\\epsilon_{\\text{long}} = \\dfrac{240\\,000}{1000(200\\,000)} = 0.0012$; $\\Delta w = 0.30(0.0012)(50)$\nAnswer: $\\Delta w = 0.0180\\text{ mm}$\n0.0072 mm computes the contraction of the $20\\text{ mm}$ thickness instead of the $50\\text{ mm}$ width. 0.0600 mm omits Poisson's ratio $\\nu$. 3.6000 mm is the axial elongation of the $3.0\\text{ m}$ length.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: Poisson's ratio",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-106",
+    "question": "A prismatic-segment steel bar ABC is rigidly fixed at both walls A and C. Segment AB has length $1.2\\text{ m}$ and cross-sectional area $800\\text{ mm}^2$; segment BC has length $1.8\\text{ m}$ and area $500\\text{ mm}^2$. A concentrated axial load of $120\\text{ kN}$ is applied at B toward C. What is the magnitude of the axial reaction at wall A?",
+    "options": [
+      "$35.3\\text{ kN}$",
+      "$72.0\\text{ kN}$",
+      "$73.8\\text{ kN}$",
+      "$84.7\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L_1 = 1.2\\text{ m}$, $A_1 = 800\\text{ mm}^2$; $L_2 = 1.8\\text{ m}$, $A_2 = 500\\text{ mm}^2$; $P = 120\\text{ kN}$\nFormula: $\\delta_{AB} + \\delta_{BC} = 0 \\Rightarrow \\dfrac{R_A L_1}{A_1 E} = \\dfrac{R_C L_2}{A_2 E}$ with $R_A + R_C = P$\nSubstitution: $k_1 = \\dfrac{A_1}{L_1} = 666.7\\text{ mm}^2/\\text{m}$; $k_2 = \\dfrac{A_2}{L_2} = 277.8\\text{ mm}^2/\\text{m}$; $R_A = 120\\,\\dfrac{666.7}{666.7 + 277.8}$\nAnswer: $R_A = 84.7\\text{ kN}$\n35.3 kN is the reaction at wall C. 72.0 kN ignores the difference in cross-sectional areas and splits the load inversely by length only. 73.8 kN ignores the difference in segment lengths and splits the load by area only.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: statically indeterminate axial bars",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-107",
+    "question": "Which statement accurately describes the physical limits of Poisson's ratio $\\nu$ for an isotropic, linear elastic engineering material?",
+    "options": [
+      "It equals $1.0$ when the shear modulus equals the modulus of elasticity",
+      "It lies between $0.25$ and $0.35$, where $0.35$ corresponds to a ductile steel",
+      "It is strictly greater than $0.5$ for metals that undergo necking in tension",
+      "It lies between $0$ and $0.5$, where $0.5$ corresponds to an incompressible material"
+    ],
+    "answer": 3,
+    "explanation": "For an isotropic linear elastic solid, thermodynamic stability requires both the bulk modulus $K = E/[3(1-2\\nu)]$ and shear modulus $G = E/[2(1+\\nu)]$ to be positive, giving $-1 < \\nu < 0.5$; ordinary non-auxetic materials have $0 \\le \\nu \\le 0.5$, with $\\nu = 0.5$ representing zero volume change (incompressibility).\nValues of $0.25$ to $0.35$ are typical for common metals, not a universal physical bound. Metals do not exceed $0.5$ in the linear elastic range. Setting $G = E$ gives $\\nu = -0.5$, not $1.0$.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: elastic constants",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-108",
+    "question": "A continuous welded steel rail ($E = 200\\text{ GPa}$, $\\alpha = 11.7 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$) is laid stress-free at $15^\\circ\\text{C}$ and is completely restrained against longitudinal expansion. What compressive thermal stress develops in the rail when its temperature rises to $50^\\circ\\text{C}$?",
+    "options": [
+      "$81.9\\text{ MPa}$",
+      "$23.4\\text{ MPa}$",
+      "$8.19\\text{ MPa}$",
+      "$163.8\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\Delta T = 50 - 15 = 35^\\circ\\text{C}$; $\\alpha = 11.7 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$; $E = 200\\,000\\text{ MPa}$\nFormula: $\\sigma = E \\alpha \\Delta T$\nSubstitution: $\\sigma = (200\\,000)(11.7 \\times 10^{-6})(35)$\nAnswer: $\\sigma = 81.9\\text{ MPa}$ (compression)\n23.4 MPa uses $\\Delta T = 10^\\circ\\text{C}$ instead of $35^\\circ\\text{C}$. 8.19 MPa drops a factor of $10$ in converting $E = 200\\text{ GPa}$ to $\\text{MPa}$. 163.8 MPa doubles the stress by mistakenly applying a factor of $2$ for both ends being fixed.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: thermal stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-109",
+    "question": "A steel bar $2.4\\text{ m}$ long ($E = 200\\text{ GPa}$, $\\alpha = 12 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$) is fixed at one end and separated from a rigid wall at the other end by a $0.60\\text{ mm}$ gap at $20^\\circ\\text{C}$. What axial compressive stress develops in the bar if the temperature rises to $65^\\circ\\text{C}$?",
+    "options": [
+      "$108.0\\text{ MPa}$",
+      "$58.0\\text{ MPa}$",
+      "$158.0\\text{ MPa}$",
+      "$103.0\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 2400\\text{ mm}$; $\\text{gap} = 0.60\\text{ mm}$; $\\Delta T = 65 - 20 = 45^\\circ\\text{C}$; $E = 200\\,000\\text{ MPa}$\nFormula: $\\delta_T = \\alpha L \\Delta T$; $\\sigma = \\dfrac{\\delta_T - \\text{gap}}{L} E$\nSubstitution: $\\delta_T = (12 \\times 10^{-6})(2400)(45) = 1.296\\text{ mm}$; $\\sigma = \\dfrac{1.296 - 0.60}{2400}(200\\,000)$\nAnswer: $\\sigma = 58.0\\text{ MPa}$\n108.0 MPa ignores the $0.60\\text{ mm}$ initial gap. 158.0 MPa adds the gap to the thermal expansion instead of subtracting it. 103.0 MPa uses $0.06\\text{ mm}$ instead of $0.60\\text{ mm}$ for the gap.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: thermal stress with initial gap",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-110",
+    "question": "A steel rod ($A_s = 500\\text{ mm}^2$, $E_s = 200\\text{ GPa}$, $\\alpha_s = 12 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$) and a brass sleeve ($A_b = 1000\\text{ mm}^2$, $E_b = 100\\text{ GPa}$, $\\alpha_b = 19 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$) of equal length are rigidly joined at both ends without any external supports. If the assembly is heated uniformly by $40^\\circ\\text{C}$, what axial tensile stress develops in the steel rod?",
+    "options": [
+      "$14.0\\text{ MPa}$",
+      "$28.0\\text{ MPa}$",
+      "$124.0\\text{ MPa}$",
+      "$96.0\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\Delta T = 40^\\circ\\text{C}$; $A_s E_s = 10^8\\text{ N}$; $A_b E_b = 10^8\\text{ N}$; $\\Delta\\alpha = (19 - 12) \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$\nFormula: $(\\alpha_b - \\alpha_s)\\Delta T = \\dfrac{F}{A_s E_s} + \\dfrac{F}{A_b E_b}$; $\\sigma_s = \\dfrac{F}{A_s}$\nSubstitution: $(7 \\times 10^{-6})(40) = F(10^{-8} + 10^{-8}) \\Rightarrow F = 14\\,000\\text{ N}$; $\\sigma_s = \\dfrac{14\\,000}{500}$\nAnswer: $\\sigma_s = 28.0\\text{ MPa}$\n14.0 MPa is the compressive stress in the brass sleeve. 124.0 MPa adds $\\alpha_b$ and $\\alpha_s$ instead of subtracting them. 96.0 MPa assumes the steel rod is completely restrained against its own thermal expansion.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: composite thermal assembly",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-111",
+    "question": "A solid round steel rod $40\\text{ mm}$ in diameter and $1.6\\text{ m}$ long is pinned at both ends between immovable supports at $20^\\circ\\text{C}$. Take $E = 200\\text{ GPa}$ and $\\alpha = 11.5 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$. Neglect self-weight and assume elastic Euler buckling governs. What maximum temperature rise can the rod sustain before buckling?",
+    "options": [
+      "$33.5^\\circ\\text{C}$",
+      "$68.4^\\circ\\text{C}$",
+      "$134.1^\\circ\\text{C}$",
+      "$8.4^\\circ\\text{C}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $d = 40\\text{ mm}$; $L = 1600\\text{ mm}$; $K = 1.0$ (pinned-pinned); $E = 200\\,000\\text{ MPa}$; $\\alpha = 11.5 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$\nFormula: $\\sigma_{cr} = \\dfrac{\\pi^2 E I}{A (KL)^2} = \\dfrac{\\pi^2 E d^2}{16 (KL)^2}$; $\\Delta T = \\dfrac{\\sigma_{cr}}{\\alpha E}$\nSubstitution: $\\sigma_{cr} = \\dfrac{\\pi^2 (200\\,000)(40)^2}{16(1600)^2} = 77.11\\text{ MPa}$; $\\Delta T = \\dfrac{77.11}{(11.5 \\times 10^{-6})(200\\,000)}$\nAnswer: $\\Delta T = 33.5^\\circ\\text{C}$\n68.4 °C uses $K = 0.7$ for fixed-pinned ends. 134.1 °C uses $K = 0.5$ for fixed-fixed ends. 8.4 °C uses $K = 2.0$ for fixed-free ends.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: thermal buckling of columns",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-112",
+    "question": "A uniform steel truss is simply supported on a pin at one end and a frictionless roller at the other, and is subjected to a uniform temperature rise of $30^\\circ\\text{C}$ with no external loads. Which statement about the resulting internal forces and nodal displacements is correct?",
+    "options": [
+      "Self-equilibrating axial forces develop in the diagonal members to maintain joint compatibility",
+      "Uniform compression develops in every chord member, while nodal displacements remain zero",
+      "Tensile forces develop in the bottom chord only, while the roller reaction stays zero",
+      "All member axial forces remain zero, while the nodes undergo free thermal displacements"
+    ],
+    "answer": 3,
+    "explanation": "A statically determinate structure can expand or contract freely without inducing support reactions or internal member forces when subjected to a uniform temperature change, so member stresses remain zero while joints move freely.\nCompression or self-equilibrating forces only arise when redundant supports or composite materials with different expansion coefficients restrain thermal deformation. Bottom chord tension does not occur under uniform heating of a determinate truss.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Structural analysis: thermal effects in determinate structures",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-113",
+    "question": "The hollow circular steel shaft shown has an outer diameter of $80\\text{ mm}$ and an inner diameter of $50\\text{ mm}$. If it transmits a torque of $4.2\\text{ kN}\\cdot\\text{m}$, what is the maximum torsional shear stress in the shaft?",
+    "options": [
+      "$41.8\\text{ MPa}$",
+      "$49.3\\text{ MPa}$",
+      "$98.6\\text{ MPa}$",
+      "$2113\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T = 4.2 \\times 10^6\\text{ N}\\cdot\\text{mm}$; $D_o = 80\\text{ mm}$ ($c = 40\\text{ mm}$); $D_i = 50\\text{ mm}$\nFormula: $J = \\dfrac{\\pi}{32}(D_o^4 - D_i^4)$; $\\tau_{\\max} = \\dfrac{Tc}{J}$\nSubstitution: $J = \\dfrac{\\pi}{32}(80^4 - 50^4) = 3.4076 \\times 10^6\\text{ mm}^4$; $\\tau_{\\max} = \\dfrac{4.2 \\times 10^6(40)}{3.4076 \\times 10^6}$\nAnswer: $\\tau_{\\max} = 49.3\\text{ MPa}$\n41.8 MPa treats the shaft as solid with diameter $80\\text{ mm}$. 98.6 MPa uses the outer diameter $80\\text{ mm}$ instead of the outer radius $40\\text{ mm}$. 2113 MPa computes $J$ using $(D_o - D_i)^4$ instead of $D_o^4 - D_i^4$.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: torsion of hollow circular shafts",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 80,
+        "di": 50
+      }
+    }
+  },
+  {
+    "id": "cstr-114",
+    "question": "A solid circular steel shaft $60\\text{ mm}$ in diameter rotates at $240\\text{ rpm}$. If the allowable torsional shear stress is $55\\text{ MPa}$, what is the maximum power the shaft can transmit?",
+    "options": [
+      "$58.6\\text{ kW}$",
+      "$29.3\\text{ kW}$",
+      "$559.8\\text{ kW}$",
+      "$9.33\\text{ kW}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $d = 60\\text{ mm}$ ($c = 30\\text{ mm}$); $N = 240\\text{ rpm}$ ($f = 4\\text{ rev/s}$); $\\tau_{\\text{allow}} = 55\\text{ MPa}$\nFormula: $T = \\dfrac{\\tau_{\\text{allow}} J}{c}$ with $J = \\dfrac{\\pi d^4}{32}$; $P = 2\\pi f T$\nSubstitution: $J = 1.2723 \\times 10^6\\text{ mm}^4$; $T = \\dfrac{55(1.2723 \\times 10^6)}{30(1000)} = 2332.6\\text{ N}\\cdot\\text{m}$; $P = 2\\pi(4)(2332.6)/1000$\nAnswer: $P = 58.6\\text{ kW}$\n29.3 kW uses the diameter $60\\text{ mm}$ instead of radius $30\\text{ mm}$ in $T = \\tau J/c$. 559.8 kW uses $N = 240\\text{ rpm}$ as revolutions per second instead of dividing by $60$. 9.33 kW omits the factor $2\\pi$ in $P = 2\\pi f T$.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: shaft power transmission",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-115",
+    "question": "A stepped solid circular steel shaft ($G = 80\\text{ GPa}$) is fixed at A and consists of segment AB ($L_1 = 1.5\\text{ m}$, $d_1 = 50\\text{ mm}$) and segment BC ($L_2 = 1.2\\text{ m}$, $d_2 = 40\\text{ mm}$). Looking from C toward A, a torque of $0.8\\text{ kN}\\cdot\\text{m}$ clockwise is applied at B and a torque of $1.0\\text{ kN}\\cdot\\text{m}$ clockwise is applied at C. What is the angle of twist at free end C?",
+    "options": [
+      "$0.115^\\circ$",
+      "$6.57^\\circ$",
+      "$0.268^\\circ$",
+      "$294.4^\\circ$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L_1 = 1500\\text{ mm}$, $d_1 = 50\\text{ mm}$; $L_2 = 1200\\text{ mm}$, $d_2 = 40\\text{ mm}$; $G = 80\\,000\\text{ MPa}$\nFormula: $\\theta_C = \\dfrac{T_1 L_1}{J_1 G} + \\dfrac{T_2 L_2}{J_2 G}$ (rad), converted by $\\times \\dfrac{180}{\\pi}$\nSubstitution: $T_1 = 1.8\\text{ kN}\\cdot\\text{m}$, $J_1 = 6.1359 \\times 10^5\\text{ mm}^4$; $T_2 = 1.0\\text{ kN}\\cdot\\text{m}$, $J_2 = 2.5133 \\times 10^5\\text{ mm}^4$; $\\theta_C = 0.05500 + 0.05968 = 0.11469\\text{ rad}$\nAnswer: $\\theta_C = 6.57^\\circ$ (clockwise)\n0.115° leaves the result in radians instead of converting to degrees. 0.268° subtracts the twist of BC from AB (ignoring magnitude sign). 294.4° uses $d^3$ instead of $d^4$ in the polar moment of inertia $J$.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: angle of twist of stepped shafts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-116",
+    "question": "A circular shaft ABC of uniform shear modulus $G$ is fixed at both ends A and C. Segment AB has length $1.2\\text{ m}$ and diameter $60\\text{ mm}$; segment BC has length $1.8\\text{ m}$ and diameter $45\\text{ mm}$. A torque of $6.0\\text{ kN}\\cdot\\text{m}$ is applied at B. What is the magnitude of the resisting torque at end A?",
+    "options": [
+      "$1.05\\text{ kN}\\cdot\\text{m}$",
+      "$3.60\\text{ kN}\\cdot\\text{m}$",
+      "$4.36\\text{ kN}\\cdot\\text{m}$",
+      "$4.95\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T = 6.0\\text{ kN}\\cdot\\text{m}$; $L_1 = 1.2\\text{ m}$, $d_1 = 60\\text{ mm}$; $L_2 = 1.8\\text{ m}$, $d_2 = 45\\text{ mm}$\nFormula: $\\theta_{AB} = \\theta_{BC} \\Rightarrow \\dfrac{T_A L_1}{J_1 G} = \\dfrac{T_C L_2}{J_2 G}$ with $T_A + T_C = T$\nSubstitution: $k_1 = \\dfrac{J_1}{L_1} \\propto \\dfrac{60^4}{1.2} = 1.08 \\times 10^7$; $k_2 = \\dfrac{J_2}{L_2} \\propto \\dfrac{45^4}{1.8} = 2.278 \\times 10^6$; $T_A = 6.0\\,\\dfrac{1.08}{1.08 + 0.2278}$\nAnswer: $T_A = 4.95\\text{ kN}\\cdot\\text{m}$\n1.05 kN·m is the resisting torque at end C. 3.60 kN·m ignores the difference in shaft diameters and splits the torque inversely by length only. 4.36 kN·m scales stiffness by $d^2$ instead of $d^4$.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: statically indeterminate shafts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-117",
+    "question": "The thin-walled closed rectangular box tube shown has outer dimensions $120\\text{ mm} \\times 80\\text{ mm}$ and a uniform wall thickness of $6\\text{ mm}$. Using Bredt's thin-walled torsion theory, what is the average shear stress in the wall under a torque of $15\\text{ kN}\\cdot\\text{m}$?",
+    "options": [
+      "$130.2\\text{ MPa}$",
+      "$148.2\\text{ MPa}$",
+      "$296.3\\text{ MPa}$",
+      "$262.0\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 120\\text{ mm}$, $h = 80\\text{ mm}$, $t = 6\\text{ mm}$; $T = 15 \\times 10^6\\text{ N}\\cdot\\text{mm}$\nFormula: $A_m = (b - t)(h - t)$; $\\tau = \\dfrac{T}{2 t A_m}$\nSubstitution: $A_m = (114)(74) = 8436\\text{ mm}^2$; $\\tau = \\dfrac{15 \\times 10^6}{2(6)(8436)}$\nAnswer: $\\tau = 148.2\\text{ MPa}$\n130.2 MPa uses the outer area $bh$ instead of the median-line area $A_m$. 296.3 MPa omits the factor of $2$ in $2 t A_m$. 262.0 MPa mistakenly applies the circular formula $Tc/J$ using $I_z + I_y$ for $J$.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: torsion of thin-walled closed tubes",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "box",
+        "b": 120,
+        "h": 80,
+        "t": 6
+      }
+    }
+  },
+  {
+    "id": "cstr-118",
+    "question": "For a solid rectangular bar subjected to pure Saint-Venant torsion, where on the cross section does the maximum shear stress occur?",
+    "options": [
+      "At the four corners, where the distance from the centroid is greatest",
+      "At the midpoints of the two longer sides, nearest the centroid",
+      "Uniformly along the entire outer perimeter of the rectangle",
+      "At the midpoints of the two shorter sides, where the width is smaller"
+    ],
+    "answer": 1,
+    "explanation": "In a non-circular rectangular bar under torsion, cross sections warp and the corners carry zero shear stress because two perpendicular free faces meet there; the maximum shear stress occurs at the midpoints of the longer sides, which are closest to the centroid.\nThe corners have zero shear stress, not the maximum. Shear stress varies along the boundary rather than being uniform. The midpoints of the shorter sides experience lower shear stress than the midpoints of the longer sides.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: torsion of non-circular sections",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "cstr-119",
+    "question": "The T-beam cross section shown has a flange $160\\text{ mm}$ wide by $20\\text{ mm}$ thick and a web $20\\text{ mm}$ wide by $160\\text{ mm}$ deep (total height $180\\text{ mm}$). If the section carries a positive bending moment of $18\\text{ kN}\\cdot\\text{m}$ (compression at the top), what is the maximum flexural tensile stress?",
+    "options": [
+      "$49.8\\text{ MPa}$",
+      "$81.4\\text{ MPa}$",
+      "$113.1\\text{ MPa}$",
+      "$324.5\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Flange $160 \\times 20\\text{ mm}$; web $20 \\times 160\\text{ mm}$; $h = 180\\text{ mm}$; $M = 18 \\times 10^6\\text{ N}\\cdot\\text{mm}$\nFormula: $\\bar{y} = \\dfrac{\\Sigma A y}{\\Sigma A}$; $I = \\Sigma(\\bar{I} + A d^2)$; $\\sigma_t = \\dfrac{M \\bar{y}}{I}$\nSubstitution: $\\bar{y} = \\dfrac{3200(170) + 3200(80)}{6400} = 125.0\\text{ mm}$ from bottom; $I = 19.893 \\times 10^6\\text{ mm}^4$; $\\sigma_t = \\dfrac{18 \\times 10^6(125.0)}{19.893 \\times 10^6}$\nAnswer: $\\sigma_t = 113.1\\text{ MPa}$ (at the bottom fiber)\n49.8 MPa is the maximum compressive stress at the top fiber. 81.4 MPa uses $h/2 = 90\\text{ mm}$ instead of $\\bar{y} = 125\\text{ mm}$. 324.5 MPa omits the parallel-axis $Ad^2$ terms when computing $I$.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: flexural stress in unsymmetric sections",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "tee",
+        "bf": 160,
+        "tf": 20,
+        "bw": 20,
+        "h": 180
+      }
+    }
+  },
+  {
+    "id": "cstr-120",
+    "question": "The wide-flange steel beam shown has total depth $d = 250\\text{ mm}$, flange width $b_f = 150\\text{ mm}$, flange thickness $t_f = 12\\text{ mm}$, and web thickness $t_w = 8\\text{ mm}$. If the allowable bending stress is $165\\text{ MPa}$, what is the elastic moment capacity of the section?",
+    "options": [
+      "$77.5\\text{ kN}\\cdot\\text{m}$",
+      "$38.8\\text{ kN}\\cdot\\text{m}$",
+      "$67.4\\text{ kN}\\cdot\\text{m}$",
+      "$257.8\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b_f = 150\\text{ mm}$, $t_f = 12\\text{ mm}$, $t_w = 8\\text{ mm}$, $d = 250\\text{ mm}$; $\\sigma_{\\text{allow}} = 165\\text{ MPa}$\nFormula: $I = \\dfrac{b_f d^3 - (b_f - t_w)(d - 2 t_f)^3}{12}$; $M = \\dfrac{\\sigma_{\\text{allow}} I}{d/2}$\nSubstitution: $I = 58.718 \\times 10^6\\text{ mm}^4$; $c = 125\\text{ mm}$; $M = \\dfrac{165(58.718 \\times 10^6)}{125(10^6)}$\nAnswer: $M = 77.5\\text{ kN}\\cdot\\text{m}$\n38.8 kN·m divides by the full depth $250\\text{ mm}$ instead of $c = 125\\text{ mm}$. 67.4 kN·m neglects the contribution of the web to $I$. 257.8 kN·m treats the section as a solid $150 \\times 250\\text{ mm}$ rectangle.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: flexural capacity of I-beams",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "wide-flange",
+        "bf": 150,
+        "tf": 12,
+        "tw": 8,
+        "d": 250
+      }
+    }
+  },
+  {
+    "id": "cstr-121",
+    "question": "A timber beam $150\\text{ mm}$ wide by $250\\text{ mm}$ deep ($E_w = 10\\text{ GPa}$) is reinforced on its bottom face by a rigidly bonded steel plate $150\\text{ mm}$ wide by $10\\text{ mm}$ thick ($E_s = 200\\text{ GPa}$). Under a positive bending moment of $25\\text{ kN}\\cdot\\text{m}$, what is the maximum tensile stress in the steel plate?",
+    "options": [
+      "$4.05\\text{ MPa}$",
+      "$9.57\\text{ MPa}$",
+      "$75.7\\text{ MPa}$",
+      "$80.9\\text{ MPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Timber $150 \\times 250\\text{ mm}$ ($E_w = 10\\text{ GPa}$); steel plate $150 \\times 10\\text{ mm}$ ($E_s = 200\\text{ GPa}$, $n = 20$); $M = 25 \\times 10^6\\text{ N}\\cdot\\text{mm}$\nFormula: Transform steel to $n b_s = 3000\\text{ mm}$ wide; $\\sigma_s = n\\,\\dfrac{M y_{\\text{bot}}}{I_{\\text{tr}}}$\nSubstitution: $A_w = 37\\,500$, $A_{s,\\text{tr}} = 30\\,000\\text{ mm}^2$; $\\bar{y} = 77.22\\text{ mm}$ from bottom; $I_{\\text{tr}} = 4.772 \\times 10^8\\text{ mm}^4$; $\\sigma_s = 20\\,\\dfrac{25 \\times 10^6(77.22)}{4.772 \\times 10^8}$\nAnswer: $\\sigma_s = 80.9\\text{ MPa}$\n4.05 MPa omits the modular ratio $n = 20$ when computing the steel stress. 9.57 MPa is the maximum compressive stress at the top of the timber. 75.7 MPa evaluates the stress at the centroid of the steel plate instead of its bottom fiber.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: transformed-section method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-122",
+    "question": "A rectangular beam $100\\text{ mm}$ wide by $200\\text{ mm}$ deep is subjected to a bending moment of $12\\text{ kN}\\cdot\\text{m}$ whose vector is inclined at $30^\\circ$ to the strong (horizontal) centroidal axis ($M_z = M\\cos 30^\\circ$, $M_y = M\\sin 30^\\circ$). What is the maximum normal bending stress in the cross section?",
+    "options": [
+      "$15.6\\text{ MPa}$",
+      "$18.0\\text{ MPa}$",
+      "$33.6\\text{ MPa}$",
+      "$40.2\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b = 100\\text{ mm}$, $h = 200\\text{ mm}$; $M = 12 \\times 10^6\\text{ N}\\cdot\\text{mm}$; $\\theta = 30^\\circ$\nFormula: $\\sigma_{\\max} = \\dfrac{M_z (h/2)}{I_z} + \\dfrac{M_y (b/2)}{I_y}$\nSubstitution: $I_z = 6.667 \\times 10^7\\text{ mm}^4$, $I_y = 1.667 \\times 10^7\\text{ mm}^4$; $M_z = 10.392$, $M_y = 6.000\\text{ kN}\\cdot\\text{m}$; $\\sigma_{\\max} = 15.59 + 18.00$\nAnswer: $\\sigma_{\\max} = 33.6\\text{ MPa}$\n15.6 MPa includes only the strong-axis component $M_z$. 18.0 MPa computes $M / S_z$ without resolving into components. 40.2 MPa swaps $\\cos 30^\\circ$ and $\\sin 30^\\circ$.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: unsymmetric bending",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-123",
+    "question": "The short rectangular concrete pier shown is $400\\text{ mm}$ wide by $600\\text{ mm}$ deep and carries a vertical compressive load of $1200\\text{ kN}$ applied with an eccentricity of $150\\text{ mm}$ along the $600\\text{ mm}$ centerline axis. Neglect self-weight. What is the maximum compressive stress on the cross section?",
+    "options": [
+      "$5.00\\text{ MPa}$",
+      "$7.50\\text{ MPa}$",
+      "$12.50\\text{ MPa}$",
+      "$16.25\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b = 400\\text{ mm}$, $h = 600\\text{ mm}$; $P = 1\\,200\\,000\\text{ N}$; $e = 150\\text{ mm}$\nFormula: $\\sigma_{\\max} = \\dfrac{P}{A} + \\dfrac{P e}{S}$ with $A = bh$ and $S = \\dfrac{bh^2}{6}$\nSubstitution: $A = 240\\,000\\text{ mm}^2$; $S = 24 \\times 10^6\\text{ mm}^3$; $\\sigma_{\\max} = \\dfrac{1\\,200\\,000}{240\\,000} + \\dfrac{1\\,200\\,000(150)}{24 \\times 10^6} = 5.00 + 7.50$\nAnswer: $\\sigma_{\\max} = 12.50\\text{ MPa}$\n5.00 MPa includes only the uniform axial stress $P/A$. 7.50 MPa includes only the bending stress $Pe/S$. 16.25 MPa uses the weak-axis section modulus $hb^2/6$ instead of $bh^2/6$.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: combined axial and bending stress",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 400,
+        "h": 600
+      }
+    }
+  },
+  {
+    "id": "cstr-124",
+    "question": "A short rectangular pier measures $500\\text{ mm}$ along the $x$-axis by $800\\text{ mm}$ along the $y$-axis. It supports a vertical compressive load of $1600\\text{ kN}$ acting at eccentricities $e_x = 60\\text{ mm}$ and $e_y = 90\\text{ mm}$ from the centroid. What is the maximum compressive stress at the critical corner?",
+    "options": [
+      "$4.00\\text{ MPa}$",
+      "$6.70\\text{ MPa}$",
+      "$9.58\\text{ MPa}$",
+      "$10.12\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b_x = 500\\text{ mm}$, $h_y = 800\\text{ mm}$; $P = 1\\,600\\,000\\text{ N}$; $e_x = 60\\text{ mm}$, $e_y = 90\\text{ mm}$\nFormula: $\\sigma_{\\max} = \\dfrac{P}{A} + \\dfrac{P e_y}{S_x} + \\dfrac{P e_x}{S_y}$, where $S_x = \\dfrac{b_x h_y^2}{6}$ and $S_y = \\dfrac{h_y b_x^2}{6}$\nSubstitution: $A = 400\\,000\\text{ mm}^2$; $S_x = 5.333 \\times 10^7\\text{ mm}^3$, $S_y = 3.333 \\times 10^7\\text{ mm}^3$; $\\sigma_{\\max} = 4.00 + 2.70 + 2.88$\nAnswer: $\\sigma_{\\max} = 9.58\\text{ MPa}$\n4.00 MPa omits both bending moments. 6.70 MPa omits the bending stress caused by $e_x$. 10.12 MPa swaps $e_x$ and $e_y$ in the bending terms.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: biaxial bending with axial load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-125",
+    "question": "For a thin-walled C-channel beam bent about its strong centroidal axis (parallel to the flanges), where is the shear center located?",
+    "options": [
+      "At the centroid of the cross section inside the open region between the flanges",
+      "At the mid-height of the web centerline on the back face of the channel",
+      "Outside the channel on the symmetry axis, behind the web away from the flanges",
+      "Inside the channel on the symmetry axis, halfway between the web and flange tips"
+    ],
+    "answer": 2,
+    "explanation": "In a C-channel, the horizontal shear flows in the top and bottom flanges form a couple that must be balanced by an eccentric vertical shear resultant; to produce zero twist about the shear center, the transverse load must act on the axis of symmetry outside the back of the web.\nPlacing the load at the centroid or inside the channel leaves an unbalanced twisting couple. Placing it on the web centerline also leaves the flange-couple moment unbalanced.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: shear center of open sections",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "cstr-126",
+    "question": "According to the flexure formula for a straight, homogeneous, linear-elastic beam in pure bending, how does the normal bending stress vary across the cross section?",
+    "options": [
+      "Linearly with distance from the neutral axis, passing through the section centroid",
+      "Parabolically with distance from the neutral axis, peaking at the centroid",
+      "Linearly with distance from the bottom fiber, passing through the plastic neutral axis",
+      "Uniformly over the compression zone and linearly over the tension zone"
+    ],
+    "answer": 0,
+    "explanation": "Under the Bernoulli-Euler assumption that plane sections remain plane and Hooke's law applies, normal strain and stress vary linearly with distance $y$ from the neutral axis, and equilibrium of axial force $\\int \\sigma\\,dA = 0$ forces the neutral axis to pass through the centroid.\nParabolic variation describes transverse shear stress in a rectangle, not bending stress. The plastic neutral axis governs fully yielded plastic hinges, not linear-elastic bending. Uniform compression applies to Whitney's rectangular stress block in ultimate concrete design.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: flexure formula assumptions",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-127",
+    "question": "A rectangular timber beam $120\\text{ mm}$ wide by $240\\text{ mm}$ deep carries a vertical shear force of $48\\text{ kN}$. What is the transverse shear stress at a point $60\\text{ mm}$ above the neutral axis?",
+    "options": [
+      "$1.25\\text{ MPa}$",
+      "$1.67\\text{ MPa}$",
+      "$1.88\\text{ MPa}$",
+      "$2.50\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b = 120\\text{ mm}$, $h = 240\\text{ mm}$; $V = 48\\,000\\text{ N}$; $y = 60\\text{ mm}$\nFormula: $\\tau = \\dfrac{VQ}{Ib} = \\dfrac{3V}{2bh}\\left(1 - \\dfrac{4y^2}{h^2}\\right)$\nSubstitution: $\\tau_{\\max} = \\dfrac{3(48\\,000)}{2(120)(240)} = 2.50\\text{ MPa}$; $\\tau = 2.50\\left(1 - \\dfrac{4(60)^2}{240^2}\\right) = 2.50(0.75)$\nAnswer: $\\tau = 1.88\\text{ MPa}$\n1.25 MPa assumes a linear distribution $(1 - 2y/h)$ instead of parabolic. 1.67 MPa computes the average shear stress $V/(bh)$. 2.50 MPa is the maximum shear stress at the neutral axis.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: transverse shear stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-128",
+    "question": "The wide-flange beam shown has $d = 240\\text{ mm}$, $b_f = 140\\text{ mm}$, $t_f = 14\\text{ mm}$, and $t_w = 8\\text{ mm}$. If the section carries a vertical shear force of $120\\text{ kN}$, what is the exact maximum transverse shear stress at the neutral axis?",
+    "options": [
+      "$58.8\\text{ MPa}$",
+      "$62.5\\text{ MPa}$",
+      "$70.8\\text{ MPa}$",
+      "$93.8\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b_f = 140\\text{ mm}$, $t_f = 14\\text{ mm}$, $t_w = 8\\text{ mm}$, $d = 240\\text{ mm}$; $V = 120\\,000\\text{ N}$\nFormula: $\\tau_{\\max} = \\dfrac{V Q_{\\text{NA}}}{I t_w}$\nSubstitution: $I = 56.471 \\times 10^6\\text{ mm}^4$; $Q_{\\text{NA}} = 140(14)(113) + 8(106)(53) = 266\\,424\\text{ mm}^3$; $\\tau_{\\max} = \\dfrac{120\\,000(266\\,424)}{56.471 \\times 10^6(8)}$\nAnswer: $\\tau_{\\max} = 70.8\\text{ MPa}$\n58.8 MPa omits the web area above the neutral axis from $Q_{\\text{NA}}$. 62.5 MPa approximates the stress as $V / (t_w d)$. 93.8 MPa applies the rectangular $1.5 V / (t_w d)$ factor to the web area.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: shear stress in I-sections",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "wide-flange",
+        "bf": 140,
+        "tf": 14,
+        "tw": 8,
+        "d": 240
+      }
+    }
+  },
+  {
+    "id": "cstr-129",
+    "question": "A built-up timber I-beam consists of two $150\\text{ mm} \\times 30\\text{ mm}$ flanges nailed to a $30\\text{ mm} \\times 180\\text{ mm}$ web (total depth $240\\text{ mm}$). Each nail has an allowable shear capacity of $1.2\\text{ kN}$. If the beam carries a vertical shear force of $9.0\\text{ kN}$, what is the maximum permissible longitudinal spacing of the nails along each flange-to-web joint?",
+    "options": [
+      "$25.7\\text{ mm}$",
+      "$32.3\\text{ mm}$",
+      "$48.8\\text{ mm}$",
+      "$64.6\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: Flanges $150 \\times 30\\text{ mm}$; web $30 \\times 180\\text{ mm}$; $V = 9000\\text{ N}$; $F_{\\text{nail}} = 1200\\text{ N}$\nFormula: $q = \\dfrac{V Q_f}{I}$; $s = \\dfrac{F_{\\text{nail}}}{q}$\nSubstitution: $I = 1.1448 \\times 10^8\\text{ mm}^4$; $Q_f = 150(30)(105) = 472\\,500\\text{ mm}^3$; $q = \\dfrac{9000(472\\,500)}{1.1448 \\times 10^8} = 37.15\\text{ N/mm}$\nAnswer: $s = 32.3\\text{ mm}$\n25.7 mm includes half of the web area in $Q_f$. 48.8 mm treats the cross section as a solid $150 \\times 240\\text{ mm}$ rectangle for $I$. 64.6 mm assumes two nails share each joint at a given cross section.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: shear flow in built-up beams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-130",
+    "question": "A solid circular steel shaft $100\\text{ mm}$ in diameter carries a transverse shear force of $60\\text{ kN}$. What is the maximum transverse shear stress on the cross section?",
+    "options": [
+      "$2.55\\text{ MPa}$",
+      "$7.64\\text{ MPa}$",
+      "$10.19\\text{ MPa}$",
+      "$11.46\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $d = 100\\text{ mm}$; $V = 60\\,000\\text{ N}$\nFormula: $\\tau_{\\max} = \\dfrac{4V}{3A}$ with $A = \\dfrac{\\pi d^2}{4}$\nSubstitution: $A = 7854.0\\text{ mm}^2$; $\\tau_{\\max} = \\dfrac{4(60\\,000)}{3(7854.0)}$\nAnswer: $\\tau_{\\max} = 10.19\\text{ MPa}$\n2.55 MPa uses $\\pi d^2$ instead of $\\pi d^2/4$ for the cross-sectional area. 7.64 MPa is the average shear stress $V/A$. 11.46 MPa applies the rectangular factor $1.5 V/A$ instead of $4V/3A$.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: shear stress in circular beams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-131",
+    "question": "Which statement best contrasts the transverse shear stress distribution in a wide-flange I-beam with that in a solid rectangular beam under vertical bending?",
+    "options": [
+      "Shear stress varies linearly across the web depth and parabolically across the flanges",
+      "The flanges carry most of the vertical shear because their area is farthest from the centroid",
+      "Shear stress is zero at the neutral axis in an I-beam and maximum at the outer flange fibers",
+      "The web carries nearly all the vertical shear, with a small jump at the flange-web junction"
+    ],
+    "answer": 3,
+    "explanation": "In a wide-flange section, the width $b$ drops abruptly from $b_f$ to $t_w$ at the flange-web junction, causing a large jump in $\\tau = VQ/(Ib)$ so that the web resists almost all of the vertical shear force while the flanges carry very little.\nThe outer flange fibers have $Q = 0$ and zero shear stress, while the neutral axis has the maximum shear stress. Shear stress in the web varies parabolically, not linearly.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: shear stress distribution",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-132",
+    "question": "A thin-walled cylindrical pressure vessel has an inner diameter of $1.2\\text{ m}$ and a wall thickness of $10\\text{ mm}$. The allowable tensile stress of the plate is $140\\text{ MPa}$, and the welded longitudinal and circumferential seams have joint efficiencies of $0.75$ and $0.50$, respectively. What is the maximum allowable internal gauge pressure?",
+    "options": [
+      "$1.17\\text{ MPa}$",
+      "$1.75\\text{ MPa}$",
+      "$2.33\\text{ MPa}$",
+      "$3.50\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 1200\\text{ mm}$; $t = 10\\text{ mm}$; $\\sigma_{\\text{allow}} = 140\\text{ MPa}$; $\\eta_{\\text{long}} = 0.75$; $\\eta_{\\text{circ}} = 0.50$\nFormula: $p_{\\text{hoop}} = \\dfrac{2 t \\sigma_{\\text{allow}} \\eta_{\\text{long}}}{D}$; $p_{\\text{long}} = \\dfrac{4 t \\sigma_{\\text{allow}} \\eta_{\\text{circ}}}{D}$\nSubstitution: $p_{\\text{hoop}} = \\dfrac{2(10)(140)(0.75)}{1200} = 1.75\\text{ MPa}$; $p_{\\text{long}} = \\dfrac{4(10)(140)(0.50)}{1200} = 2.33\\text{ MPa}$\nAnswer: $p_{\\max} = 1.75\\text{ MPa}$ (governed by the longitudinal seam)\n1.17 MPa swaps the joint efficiencies and applies $0.50$ to the hoop stress formula. 2.33 MPa is the pressure governed by the circumferential seam alone. 3.50 MPa uses the longitudinal stress formula with the longitudinal seam efficiency.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: thin-walled pressure vessels",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-133",
+    "question": "A thin-walled spherical storage tank has an inner diameter of $1.8\\text{ m}$ and a wall thickness of $12\\text{ mm}$. If it holds gas at an internal gauge pressure of $1.6\\text{ MPa}$, what is the membrane tensile stress in the tank wall?",
+    "options": [
+      "$30.0\\text{ MPa}$",
+      "$60.0\\text{ MPa}$",
+      "$120.0\\text{ MPa}$",
+      "$240.0\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 1800\\text{ mm}$; $t = 12\\text{ mm}$; $p = 1.6\\text{ MPa}$\nFormula: $\\sigma = \\dfrac{pD}{4t}$\nSubstitution: $\\sigma = \\dfrac{1.6(1800)}{4(12)}$\nAnswer: $\\sigma = 60.0\\text{ MPa}$\n30.0 MPa uses the inner radius $900\\text{ mm}$ in place of the diameter $D$. 120.0 MPa uses the cylindrical hoop stress formula $pD/(2t)$. 240.0 MPa omits the factor of $4$ in the denominator.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: spherical pressure vessels",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-134",
+    "question": "A thin-walled cylindrical tank ($D = 800\\text{ mm}$, $t = 8\\text{ mm}$) is fabricated from steel plate with a helical weld seam inclined at $35^\\circ$ to the longitudinal axis of the cylinder. Under an internal gauge pressure of $2.0\\text{ MPa}$, what is the normal tensile stress acting perpendicular to the weld seam?",
+    "options": [
+      "$23.5\\text{ MPa}$",
+      "$66.4\\text{ MPa}$",
+      "$75.0\\text{ MPa}$",
+      "$83.6\\text{ MPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 800\\text{ mm}$, $t = 8\\text{ mm}$, $p = 2.0\\text{ MPa}$; seam at $35^\\circ$ to longitudinal axis\nFormula: $\\sigma_1 = \\dfrac{pD}{2t}$, $\\sigma_2 = \\dfrac{pD}{4t}$; $\\sigma_n = \\dfrac{\\sigma_1+\\sigma_2}{2} + \\dfrac{\\sigma_1-\\sigma_2}{2}\\cos(2\\theta)$ with $\\theta = 35^\\circ$ from hoop\nSubstitution: $\\sigma_1 = 100\\text{ MPa}$, $\\sigma_2 = 50\\text{ MPa}$; $\\sigma_n = 75 + 25\\cos 70^\\circ$\nAnswer: $\\sigma_n = 83.6\\text{ MPa}$\n23.5 MPa is the in-plane shear stress along the weld seam. 66.4 MPa uses $\\sigma_n$ parallel to the seam (with $-\\cos 70^\\circ$). 75.0 MPa takes the simple average of hoop and longitudinal stresses.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: stress on helical weld seams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-135",
+    "question": "Why are thin-walled pressure vessel formulas ($\\sigma_1 = pD/2t$, $\\sigma_2 = pD/4t$) restricted to vessels with $D/t \\ge 20$?",
+    "options": [
+      "Below $D/t = 20$, hoop stress varies significantly across the wall thickness and radial stress is no longer negligible",
+      "Below $D/t = 20$, the longitudinal stress becomes larger than the hoop stress due to end-cap bending",
+      "Above $D/t = 20$, the vessel wall behaves as a thick plate in pure shear rather than membrane tension",
+      "Below $D/t = 20$, Poisson's ratio causes the circumferential strain to vanish completely"
+    ],
+    "answer": 0,
+    "explanation": "Thin-walled theory assumes uniform hoop and longitudinal stresses through the wall thickness and neglects radial compressive stress; for $D/t < 20$ (thick-walled cylinders), Lamé's equations show large stress gradients across the thickness and appreciable radial stress.\nLongitudinal stress remains smaller than hoop stress in thick cylinders as well. Thin walls carry membrane tension, not pure shear, and circumferential strain does not vanish.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: thin-walled vs thick-walled vessels",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-136",
+    "question": "At a critical point in a stressed plate, the plane stress components are $\\sigma_x = +80\\text{ MPa}$ (tension), $\\sigma_y = -40\\text{ MPa}$ (compression), and $\\tau_{xy} = 45\\text{ MPa}$. What is the maximum principal stress $\\sigma_1$?",
+    "options": [
+      "$20.0\\text{ MPa}$",
+      "$75.0\\text{ MPa}$",
+      "$95.0\\text{ MPa}$",
+      "$105.0\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\sigma_x = 80\\text{ MPa}$; $\\sigma_y = -40\\text{ MPa}$; $\\tau_{xy} = 45\\text{ MPa}$\nFormula: $\\sigma_1 = \\dfrac{\\sigma_x + \\sigma_y}{2} + \\sqrt{\\left(\\dfrac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$\nSubstitution: $\\sigma_{\\text{avg}} = \\dfrac{80 - 40}{2} = 20\\text{ MPa}$; $R = \\sqrt{60^2 + 45^2} = 75\\text{ MPa}$; $\\sigma_1 = 20 + 75$\nAnswer: $\\sigma_1 = 95.0\\text{ MPa}$\n20.0 MPa is the average normal stress (center of Mohr's circle). 75.0 MPa is the radius of Mohr's circle without adding the center. 105.0 MPa adds $(\\sigma_x - \\sigma_y)/2$ and $\\tau_{xy}$ arithmetically instead of using the Pythagorean theorem.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: Mohr's circle for plane stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-137",
+    "question": "A plane stress element is subjected to $\\sigma_x = -30\\text{ MPa}$, $\\sigma_y = +50\\text{ MPa}$, and $\\tau_{xy} = 30\\text{ MPa}$. What is the maximum in-plane shear stress $\\tau_{\\max}$ at this point?",
+    "options": [
+      "$50.0\\text{ MPa}$",
+      "$60.0\\text{ MPa}$",
+      "$70.0\\text{ MPa}$",
+      "$85.4\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\sigma_x = -30\\text{ MPa}$; $\\sigma_y = 50\\text{ MPa}$; $\\tau_{xy} = 30\\text{ MPa}$\nFormula: $\\tau_{\\max} = \\sqrt{\\left(\\dfrac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$\nSubstitution: $\\tau_{\\max} = \\sqrt{(-40)^2 + 30^2} = \\sqrt{1600 + 900}$\nAnswer: $\\tau_{\\max} = 50.0\\text{ MPa}$\n60.0 MPa is the maximum principal stress $\\sigma_1$. 70.0 MPa adds $|\\sigma_x - \\sigma_y|/2$ and $\\tau_{xy}$ directly. 85.4 MPa omits dividing $(\\sigma_x - \\sigma_y)$ by $2$.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: maximum in-plane shear stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-138",
+    "question": "At a point in a structural member, $\\sigma_x = 60\\text{ MPa}$, $\\sigma_y = 20\\text{ MPa}$, and $\\tau_{xy} = -30\\text{ MPa}$. What is the normal stress $\\sigma_{x'}$ on an element rotated $30^\\circ$ counterclockwise from the $x$-axis?",
+    "options": [
+      "$24.0\\text{ MPa}$",
+      "$42.3\\text{ MPa}$",
+      "$56.0\\text{ MPa}$",
+      "$76.0\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\sigma_x = 60\\text{ MPa}$, $\\sigma_y = 20\\text{ MPa}$, $\\tau_{xy} = -30\\text{ MPa}$; $\\theta = +30^\\circ$\nFormula: $\\sigma_{x'} = \\dfrac{\\sigma_x + \\sigma_y}{2} + \\dfrac{\\sigma_x - \\sigma_y}{2}\\cos(2\\theta) + \\tau_{xy}\\sin(2\\theta)$\nSubstitution: $\\sigma_{x'} = 40 + 20\\cos 60^\\circ + (-30)\\sin 60^\\circ = 40 + 10 - 25.98$\nAnswer: $\\sigma_{x'} = 24.0\\text{ MPa}$\n42.3 MPa uses $\\theta = 30^\\circ$ instead of $2\\theta = 60^\\circ$ inside the trigonometric functions. 56.0 MPa is the normal stress $\\sigma_{y'}$ on the perpendicular face. 76.0 MPa reverses the sign of the $\\tau_{xy}\\sin(2\\theta)$ term.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: stress transformation equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-139",
+    "question": "A $45^\\circ$ rectangular strain rosette bonded to a steel surface records $\\varepsilon_a = 400 \\times 10^{-6}$ at $0^\\circ$, $\\varepsilon_b = 250 \\times 10^{-6}$ at $45^\\circ$, and $\\varepsilon_c = -100 \\times 10^{-6}$ at $90^\\circ$. What is the maximum principal strain $\\varepsilon_1$ (in microstrain, $10^{-6}$)?",
+    "options": [
+      "$150\\times 10^{-6}$",
+      "$419\\times 10^{-6}$",
+      "$470\\times 10^{-6}$",
+      "$504\\times 10^{-6}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\varepsilon_x = \\varepsilon_a = 400$, $\\varepsilon_b = 250$, $\\varepsilon_y = \\varepsilon_c = -100$ (in $10^{-6}$)\nFormula: $\\gamma_{xy} = 2\\varepsilon_b - (\\varepsilon_a + \\varepsilon_c)$; $\\varepsilon_1 = \\dfrac{\\varepsilon_x + \\varepsilon_y}{2} + \\sqrt{\\left(\\dfrac{\\varepsilon_x - \\varepsilon_y}{2}\\right)^2 + \\left(\\dfrac{\\gamma_{xy}}{2}\\right)^2}$\nSubstitution: $\\gamma_{xy} = 2(250) - (400 - 100) = 200$; $\\varepsilon_1 = 150 + \\sqrt{250^2 + 100^2} = 150 + 269.26$\nAnswer: $\\varepsilon_1 = 419 \\times 10^{-6}$\n150×10^-6 is the average normal strain without the circle radius. 470×10^-6 omits dividing $\\gamma_{xy}$ by $2$ in the radius formula. 504×10^-6 uses $\\varepsilon_b = 250$ directly as $\\gamma_{xy}/2$.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: 45-degree strain rosette",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-140",
+    "question": "At a free surface in plane stress ($\\sigma_z = 0$), both in-plane principal stresses are tensile with $\\sigma_1 = 120\\text{ MPa}$ and $\\sigma_2 = 40\\text{ MPa}$. What is the absolute maximum shear stress $\\tau_{\\text{abs,max}}$ at this point?",
+    "options": [
+      "$40\\text{ MPa}$, acting on a plane at $45^\\circ$ to the $1$- and $2$-axes",
+      "$60\\text{ MPa}$, acting on a plane out of the $x$-$y$ plane at $45^\\circ$ to the $1$- and $3$-axes",
+      "$80\\text{ MPa}$, equal to the average of the two nonzero principal stresses",
+      "$120\\text{ MPa}$, equal to the larger principal stress because $\\sigma_3 = 0$"
+    ],
+    "answer": 1,
+    "explanation": "In three dimensions with $\\sigma_1 = 120\\text{ MPa}$, $\\sigma_2 = 40\\text{ MPa}$, and $\\sigma_3 = 0$, the absolute maximum shear stress is $(\\sigma_{\\max} - \\sigma_{\\min})/2 = (120 - 0)/2 = 60\\text{ MPa}$, occurring on planes bisecting the $1$- and $3$-axes.\n40 MPa is only the in-plane maximum shear stress $(\\sigma_1 - \\sigma_2)/2$. 80 MPa is the average of $\\sigma_1$ and $\\sigma_2$, not a shear stress. 120 MPa forgets the factor of $1/2$.",
+    "difficulty": "hard",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: absolute maximum shear stress",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-141",
+    "question": "The wide-flange steel column shown ($E = 200\\text{ GPa}$) has $I_x = 80 \\times 10^6\\text{ mm}^4$ and $I_y = 20 \\times 10^6\\text{ mm}^4$. It is $4.5\\text{ m}$ tall, fixed at the base and pinned at the top ($K = 0.7$ in both axes). Assuming elastic buckling governs, what is the Euler critical buckling load?",
+    "options": [
+      "$1950\\text{ kN}$",
+      "$3979\\text{ kN}$",
+      "$7798\\text{ kN}$",
+      "$15\\,915\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $I_{\\min} = I_y = 20 \\times 10^6\\text{ mm}^4$; $L = 4500\\text{ mm}$; $K = 0.7$; $E = 200\\,000\\text{ MPa}$\nFormula: $P_{cr} = \\dfrac{\\pi^2 E I_{\\min}}{(K L)^2}$\nSubstitution: $KL = 0.7(4500) = 3150\\text{ mm}$; $P_{cr} = \\dfrac{\\pi^2(200\\,000)(20 \\times 10^6)}{3150^2(1000)}$\nAnswer: $P_{cr} = 3979\\text{ kN}$\n1950 kN uses $K = 1.0$ (pinned-pinned) instead of $K = 0.7$. 7798 kN uses $K = 0.5$ (fixed-fixed). 15,915 kN uses the strong-axis $I_x$ instead of the governing weak-axis $I_y$.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: Euler buckling of columns",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "wide-flange",
+        "bf": 200,
+        "tf": 15,
+        "tw": 10,
+        "d": 250
+      }
+    }
+  },
+  {
+    "id": "cstr-142",
+    "question": "A structural steel column has modulus of elasticity $E = 200\\text{ GPa}$ and proportional limit $\\sigma_{pl} = 250\\text{ MPa}$. What is the minimum effective slenderness ratio $KL/r$ for which Euler's elastic buckling formula is valid?",
+    "options": [
+      "$28.3$",
+      "$88.9$",
+      "$177.7$",
+      "$279.2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $E = 200\\,000\\text{ MPa}$; $\\sigma_{pl} = 250\\text{ MPa}$\nFormula: $\\sigma_{cr} = \\dfrac{\\pi^2 E}{(KL/r)^2} \\le \\sigma_{pl} \\Rightarrow \\left(\\dfrac{KL}{r}\\right)_c = \\pi\\sqrt{\\dfrac{E}{\\sigma_{pl}}}$\nSubstitution: $\\left(\\dfrac{KL}{r}\\right)_c = \\pi\\sqrt{\\dfrac{200\\,000}{250}} = \\pi\\sqrt{800}$\nAnswer: $(KL/r)_c = 88.9$\n28.3 omits $\\pi$ from the formula. 177.7 includes an extra factor of $2$. 279.2 uses $\\pi^2$ instead of $\\pi$.",
+    "difficulty": "medium",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: slenderness limit for Euler buckling",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-143",
+    "question": "For a long, slender, pin-ended column buckling elastically under a concentric axial load, what happens to the Euler critical load $P_{cr}$ if the column's length is doubled while its cross section and material remain unchanged?",
+    "options": [
+      "It remains unchanged because the slenderness stays elastic",
+      "It decreases to one-half of its original value",
+      "It decreases to one-eighth of its original value",
+      "It decreases to one-fourth of its original value"
+    ],
+    "answer": 3,
+    "explanation": "Since $P_{cr} = \\pi^2 E I / (KL)^2$ is inversely proportional to the square of the effective length $KL$, doubling $L$ multiplies $(KL)^2$ by $4$ and reduces $P_{cr}$ to one-fourth of its original value.\nHalving corresponds to linear dependence on $L$, and one-eighth corresponds to cubic dependence. Elastic buckling capacity still depends strongly on length even within the elastic range.",
+    "difficulty": "easy",
+    "topic": "Stress, strain and mechanics of materials",
+    "reference": "Mechanics of materials: Euler buckling sensitivity",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-144",
+    "question": "The cantilever beam AB shown has a span of $3.6\\text{ m}$, a fixed support at A, and a free end at B. It carries a uniform downward load of $12\\text{ kN/m}$ over the full span and a concentrated downward load of $18\\text{ kN}$ at B. Take $E = 200\\text{ GPa}$ and $I = 90 \\times 10^6\\text{ mm}^4$, and neglect shear deformation. What is the downward deflection at B?",
+    "options": [
+      "$2.43\\text{ mm}$",
+      "$14.00\\text{ mm}$",
+      "$15.55\\text{ mm}$",
+      "$29.55\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 3600\\text{ mm}$; $w = 12\\text{ N/mm}$; $P = 18\\,000\\text{ N}$; $EI = 200\\,000(90 \\times 10^6) = 1.8 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$\nFormula: $\\Delta_B = \\dfrac{w L^4}{8 E I} + \\dfrac{P L^3}{3 E I}$\nSubstitution: $\\Delta_w = \\dfrac{12(3600)^4}{8(1.8 \\times 10^{13})} = 14.00\\text{ mm}$; $\\Delta_P = \\dfrac{18\\,000(3600)^3}{3(1.8 \\times 10^{13})} = 15.55\\text{ mm}$; $\\Delta_B = 14.00 + 15.55$\nAnswer: $\\Delta_B = 29.55\\text{ mm}$\n2.43 mm uses simply supported midspan formulas instead of cantilever formulas. 14.00 mm includes only the uniform load. 15.55 mm includes only the end point load.",
+    "difficulty": "easy",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: cantilever deflection by superposition",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 3.6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed",
+          "label": "A"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 3.6,
+          "w1": 12,
+          "label": "12 kN/m"
+        },
+        {
+          "kind": "point",
+          "at": 3.6,
+          "value": 18,
+          "label": "18 kN"
+        }
+      ],
+      "dims": [
+        0,
+        3.6
+      ]
+    }
+  },
+  {
+    "id": "cstr-145",
+    "question": "The simply supported beam AB shown spans $6.0\\text{ m}$ and carries a concentrated downward load of $36\\text{ kN}$ at $2.0\\text{ m}$ from A. Take $E = 200\\text{ GPa}$ and $I = 60 \\times 10^6\\text{ mm}^4$, and neglect self-weight. What is the vertical deflection directly under the $36\\text{ kN}$ load?",
+    "options": [
+      "$10.67\\text{ mm}$",
+      "$13.50\\text{ mm}$",
+      "$16.00\\text{ mm}$",
+      "$32.00\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 6000\\text{ mm}$, $a = 2000\\text{ mm}$, $b = 4000\\text{ mm}$; $P = 36\\,000\\text{ N}$; $EI = 1.2 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$\nFormula: $\\Delta_P = \\dfrac{P a^2 b^2}{3 E I L}$\nSubstitution: $\\Delta_P = \\dfrac{36\\,000(2000)^2(4000)^2}{3(1.2 \\times 10^{13})(6000)}$\nAnswer: $\\Delta_P = 10.67\\text{ mm}$\n13.50 mm uses the midspan formula $PL^3/(48EI)$. 16.00 mm uses $PabL/(6EI)$. 32.00 mm omits the factor of $3$ in the denominator.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: deflection by double integration",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 2,
+          "value": 36,
+          "label": "36 kN"
+        }
+      ],
+      "dims": [
+        0,
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "id": "cstr-146",
+    "question": "Beam ABC shown has a pin at A, a roller at B ($L_{AB} = 6.0\\text{ m}$), and a $2.0\\text{ m}$ overhang BC. A concentrated downward load of $24\\text{ kN}$ acts at free tip C. Take $E = 200\\text{ GPa}$ and $I = 80 \\times 10^6\\text{ mm}^4$, and neglect self-weight. What is the downward deflection at C?",
+    "options": [
+      "$4.00\\text{ mm}$",
+      "$12.00\\text{ mm}$",
+      "$16.00\\text{ mm}$",
+      "$24.00\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 6000\\text{ mm}$; $c = 2000\\text{ mm}$; $P = 24\\,000\\text{ N}$; $EI = 1.6 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$\nFormula: $\\Delta_C = \\theta_B c + \\dfrac{P c^3}{3 E I} = \\dfrac{P c^2 (L + c)}{3 E I}$ (moment-area or virtual work)\nSubstitution: $\\Delta_C = \\dfrac{24\\,000(2000)^2(6000 + 2000)}{3(1.6 \\times 10^{13})}$\nAnswer: $\\Delta_C = 16.00\\text{ mm}$\n4.00 mm includes only the cantilever bending term $Pc^3/(3EI)$ and ignores the rotation $\\theta_B$ at support B. 12.00 mm includes only the rotation term $\\theta_B c = Pc^2 L/(3EI)$. 24.00 mm uses $2$ instead of $3$ in the denominator.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: moment-area method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 8,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 8,
+          "value": 24,
+          "label": "24 kN"
+        }
+      ],
+      "dims": [
+        0,
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "id": "cstr-147",
+    "question": "A simply supported beam of span $6.0\\text{ m}$ carries a $40\\text{ kN}$ downward load at midspan. The left half of the span ($0$ to $3.0\\text{ m}$) has flexural rigidity $2EI$, while the right half ($3.0\\text{ m}$ to $6.0\\text{ m}$) has flexural rigidity $EI$, with $E = 200\\text{ GPa}$ and $I = 50 \\times 10^6\\text{ mm}^4$. Using virtual work, what is the midspan deflection?",
+    "options": [
+      "$9.00\\text{ mm}$",
+      "$12.00\\text{ mm}$",
+      "$13.50\\text{ mm}$",
+      "$18.00\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 6000\\text{ mm}$; $P = 40\\,000\\text{ N}$; $EI = 1.0 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$\nFormula: $\\Delta = \\int_0^{L/2} \\dfrac{M m}{2 E I}\\,dx + \\int_0^{L/2} \\dfrac{M m}{E I}\\,du$ where $M = \\dfrac{Px}{2}$ and $m = \\dfrac{x}{2}$\nSubstitution: $\\Delta = \\dfrac{P(L/2)^3}{12}\\left(\\dfrac{1}{2EI} + \\dfrac{1}{EI}\\right) = \\dfrac{P L^3}{64 E I} = \\dfrac{40\\,000(6000)^3}{64(1.0 \\times 10^{13})}$\nAnswer: $\\Delta = 13.50\\text{ mm}$\n9.00 mm assumes uniform rigidity $2EI$ over the full span. 12.00 mm uses the average rigidity $1.5EI$ over the full span. 18.00 mm assumes uniform rigidity $EI$ over the full span.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: virtual work for non-prismatic beams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-148",
+    "question": "The three-bar triangular truss ABC shown has a $4.0\\text{ m}$ horizontal bottom chord AB and an apex C centered $3.0\\text{ m}$ above AB, with a pin at A and a roller at B. All members have $A = 1000\\text{ mm}^2$ and $E = 200\\text{ GPa}$. Under a $60\\text{ kN}$ downward load at C, what is the vertical deflection at C?",
+    "options": [
+      "$0.133\\text{ mm}$",
+      "$0.524\\text{ mm}$",
+      "$0.781\\text{ mm}$",
+      "$0.915\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L_{AB} = 4000\\text{ mm}$, $L_{AC} = L_{BC} = \\sqrt{2^2 + 3^2} = 3605.6\\text{ mm}$; $AE = 2.0 \\times 10^8\\text{ N}$; $P = 60\\,000\\text{ N}$\nFormula: $\\Delta_C = \\sum \\dfrac{N n L}{A E}$\nSubstitution: $N_{AC} = N_{BC} = -36.056\\text{ kN}$, $n_{AC} = n_{BC} = -0.6009$; $N_{AB} = +20.0\\text{ kN}$, $n_{AB} = +0.3333$; $\\Delta_C = \\dfrac{2(36\\,056)(0.6009)(3605.6) + 20\\,000(0.3333)(4000)}{2.0 \\times 10^8} = 0.781 + 0.133$\nAnswer: $\\Delta_C = 0.915\\text{ mm}$\n0.133 mm includes only the bottom chord AB. 0.524 mm includes only one inclined member and the bottom chord. 0.781 mm includes only the two inclined members.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: truss deflection by virtual work",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "truss",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "id": "C",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "members": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "pin"
+        },
+        {
+          "at": "B",
+          "kind": "roller"
+        }
+      ],
+      "loads": [
+        {
+          "at": "C",
+          "dir": "down",
+          "value": 60,
+          "label": "60 kN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-149",
+    "question": "The propped cantilever beam AB shown spans $6.0\\text{ m}$, with a fixed support at A and a roller at B. It carries a uniform downward load of $10\\text{ kN/m}$ over the full span and a concentrated downward load of $30\\text{ kN}$ at midspan. Neglect self-weight. Using consistent deformation (superposition), what is the vertical reaction at roller B?",
+    "options": [
+      "$22.50\\text{ kN}$",
+      "$31.88\\text{ kN}$",
+      "$37.50\\text{ kN}$",
+      "$45.00\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 6.0\\text{ m}$; $w = 10\\text{ kN/m}$; $P = 30\\text{ kN}$ at midspan\nFormula: $\\Delta_{B,\\text{load}} = \\dfrac{w L^4}{8EI} + \\dfrac{5 P L^3}{48 E I} = \\dfrac{R_B L^3}{3 E I} \\Rightarrow R_B = \\dfrac{3}{8}wL + \\dfrac{5}{16}P$\nSubstitution: $R_B = \\dfrac{3}{8}(10)(6) + \\dfrac{5}{16}(30) = 22.50 + 9.375$\nAnswer: $R_B = 31.88\\text{ kN}$\n22.50 kN omits the $30\\text{ kN}$ concentrated load. 37.50 kN uses a coefficient of $1/2$ instead of $5/16$ for the midspan point load. 45.00 kN treats the beam as simply supported and takes half the total load.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: consistent deformation of propped cantilevers",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 6,
+          "w1": 10,
+          "label": "10 kN/m"
+        },
+        {
+          "kind": "point",
+          "at": 3,
+          "value": 30,
+          "label": "30 kN"
+        }
+      ],
+      "dims": [
+        0,
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "id": "cstr-150",
+    "question": "A propped cantilever beam AB of span $4.8\\text{ m}$ is fixed at A and supported by a roller at B. It carries a linearly varying downward load that increases from $0$ at B to $15\\text{ kN/m}$ at A. Neglect self-weight. What is the vertical reaction at roller B?",
+    "options": [
+      "$7.20\\text{ kN}$",
+      "$12.00\\text{ kN}$",
+      "$24.00\\text{ kN}$",
+      "$27.00\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 4.8\\text{ m}$; $w_0 = 15\\text{ kN/m}$ at A tapering to $0$ at B\nFormula: $\\Delta_{B,\\text{load}} = \\dfrac{w_0 L^4}{30 E I} = \\dfrac{R_B L^3}{3 E I} \\Rightarrow R_B = \\dfrac{w_0 L}{10}$\nSubstitution: $R_B = \\dfrac{15(4.8)}{10}$\nAnswer: $R_B = 7.20\\text{ kN}$\n12.00 kN is the simple-span reaction $w_0 L/6$ at the unloaded end. 24.00 kN is the simple-span reaction $w_0 L/3$ at the peak end. 27.00 kN uses the uniform-load coefficient $3/8$ instead of $1/10$.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: propped cantilever under triangular load",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 4.8,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed",
+          "label": "A"
+        },
+        {
+          "at": 4.8,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 4.8,
+          "w1": 15,
+          "w2": 0,
+          "label": "15 kN/m to 0"
+        }
+      ],
+      "dims": [
+        0,
+        4.8
+      ]
+    }
+  },
+  {
+    "id": "cstr-151",
+    "question": "The prismatic beam AB shown is fixed at both ends A and B over a $6.0\\text{ m}$ span. A concentrated downward load of $45\\text{ kN}$ acts at $2.0\\text{ m}$ from A. Neglect self-weight. What is the magnitude of the fixed-end bending moment at support A?",
+    "options": [
+      "$20.00\\text{ kN}\\cdot\\text{m}$",
+      "$33.75\\text{ kN}\\cdot\\text{m}$",
+      "$40.00\\text{ kN}\\cdot\\text{m}$",
+      "$60.00\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 6.0\\text{ m}$; $a = 2.0\\text{ m}$; $b = 4.0\\text{ m}$; $P = 45\\text{ kN}$\nFormula: $M_A = \\dfrac{P a b^2}{L^2}$\nSubstitution: $M_A = \\dfrac{45(2.0)(4.0)^2}{6.0^2} = \\dfrac{1440}{36}$\nAnswer: $M_A = 40.00\\text{ kN}\\cdot\\text{m}$\n20.00 kN·m is the fixed-end moment $P a^2 b / L^2$ at support B. 33.75 kN·m uses the midspan formula $PL/8$. 60.00 kN·m is the simple-span bending moment $Pab/L$ under the load.",
+    "difficulty": "easy",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: fixed-end moments",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "fixed",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 2,
+          "value": 45,
+          "label": "45 kN"
+        }
+      ],
+      "dims": [
+        0,
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "id": "cstr-152",
+    "question": "The two-span continuous beam ABC of uniform flexural rigidity $EI$ shown has a pin at A and rollers at B and C. Span AB ($6.0\\text{ m}$) carries a uniform downward load of $18\\text{ kN/m}$, and span BC ($4.0\\text{ m}$) carries a $40\\text{ kN}$ concentrated downward load at its midspan. Neglect self-weight. Using the three-moment equation, what is the magnitude of the bending moment at support B?",
+    "options": [
+      "$40.4\\text{ kN}\\cdot\\text{m}$",
+      "$55.5\\text{ kN}\\cdot\\text{m}$",
+      "$60.6\\text{ kN}\\cdot\\text{m}$",
+      "$81.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L_1 = 6.0\\text{ m}$, $w_1 = 18\\text{ kN/m}$; $L_2 = 4.0\\text{ m}$, $P_2 = 40\\text{ kN}$ at midspan; $M_A = M_C = 0$\nFormula: $M_A L_1 + 2 M_B (L_1 + L_2) + M_C L_2 = -\\dfrac{w_1 L_1^3}{4} - \\dfrac{3 P_2 L_2^2}{8}$\nSubstitution: $2 M_B (10) = -\\dfrac{18(6)^3}{4} - \\dfrac{3(40)(4)^2}{8} = -972 - 240 = -1212$\nAnswer: $|M_B| = 60.6\\text{ kN}\\cdot\\text{m}$ (negative / hogging)\n40.4 kN·m uses unmodified fixed-end moments ($wL^2/12$ and $PL/8$) in one-cycle moment distribution without releasing the outer pins. 55.5 kN·m splits the moment equally ($DF = 0.5$) instead of accounting for span lengths. 81.0 kN·m ignores the $40\\text{ kN}$ load on span BC and takes $w_1 L_1^2/8$ directly.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: three-moment equation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 10,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "roller",
+          "label": "B"
+        },
+        {
+          "at": 10,
+          "kind": "roller",
+          "label": "C"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 6,
+          "w1": 18,
+          "label": "18 kN/m"
+        },
+        {
+          "kind": "point",
+          "at": 8,
+          "value": 40,
+          "label": "40 kN"
+        }
+      ],
+      "dims": [
+        0,
+        6,
+        8,
+        10
+      ]
+    }
+  },
+  {
+    "id": "cstr-153",
+    "question": "A two-span continuous beam ABC is fixed at A, supported on rollers at B and C, and carries a uniform downward load of $20\\text{ kN/m}$ on span AB only. Span AB is $6.0\\text{ m}$ long with flexural rigidity $2EI$, while span BC is $4.0\\text{ m}$ long with flexural rigidity $EI$. Using moment distribution, what is the magnitude of the bending moment at support B?",
+    "options": [
+      "$21.6\\text{ kN}\\cdot\\text{m}$",
+      "$25.7\\text{ kN}\\cdot\\text{m}$",
+      "$31.8\\text{ kN}\\cdot\\text{m}$",
+      "$77.1\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L_1 = 6.0\\text{ m}$ ($2I$), $w = 20\\text{ kN/m}$; $L_2 = 4.0\\text{ m}$ ($I$); fixed A, pin/roller C\nFormula: $k_{BA} = \\dfrac{2I}{6}$, $k_{BC,\\text{mod}} = \\dfrac{3}{4}\\dfrac{I}{4}$; $DF_{BA} = \\dfrac{k_{BA}}{k_{BA} + k_{BC,\\text{mod}}}$; $M_B = \\text{FEM}_{BA}(1 - DF_{BA})$\nSubstitution: $k_{BA} = \\dfrac{I}{3}$, $k_{BC,\\text{mod}} = \\dfrac{3I}{16}$; $DF_{BA} = 0.64$; $\\text{FEM}_{BA} = \\dfrac{20(6)^2}{12} = 60.0\\text{ kN}\\cdot\\text{m}$; $M_B = 60.0(1 - 0.64)$\nAnswer: $|M_B| = 21.6\\text{ kN}\\cdot\\text{m}$\n25.7 kN·m omits the $3/4$ stiffness reduction factor for the pinned far end C. 31.8 kN·m assumes equal $I$ in both spans. 77.1 kN·m treats support A as a pin instead of a fixed support.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: moment distribution for continuous beams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-154",
+    "question": "A three-span symmetric continuous beam ABCD of uniform $EI$ has three equal spans of $5.0\\text{ m}$ each, with a pin at A and rollers at B, C, and D. All three spans carry a uniform downward load of $16\\text{ kN/m}$. Using moment distribution, what is the magnitude of the negative bending moment at interior support B?",
+    "options": [
+      "$33.3\\text{ kN}\\cdot\\text{m}$",
+      "$40.0\\text{ kN}\\cdot\\text{m}$",
+      "$41.7\\text{ kN}\\cdot\\text{m}$",
+      "$50.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: Three equal spans $L = 5.0\\text{ m}$; $w = 16\\text{ kN/m}$ on all spans; symmetric loading\nFormula: Modified stiffnesses: $k_{BA} = \\dfrac{3}{4}\\dfrac{EI}{L}$, $k_{BC} = \\dfrac{1}{2}\\dfrac{EI}{L}$ (symmetric center span); $\\text{FEM}_{BA,\\text{mod}} = \\dfrac{w L^2}{8}$, $\\text{FEM}_{BC} = -\\dfrac{w L^2}{12}$\nSubstitution: $DF_{BA} = \\dfrac{0.75}{0.75 + 0.50} = 0.60$; $\\text{FEM}_{BA,\\text{mod}} = 50.0$, $\\text{FEM}_{BC} = -33.33\\text{ kN}\\cdot\\text{m}$; $M_B = 50.0 - 0.60(50.0 - 33.33)$\nAnswer: $|M_B| = 40.0\\text{ kN}\\cdot\\text{m}$ ($= wL^2/10$)\n33.3 kN·m is the fixed-end moment $wL^2/12$. 41.7 kN·m uses equal distribution factors ($0.50$) at joint B. 50.0 kN·m is the propped-cantilever moment $wL^2/8$ for span AB alone.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: symmetric continuous beams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-155",
+    "question": "An unloaded two-span continuous beam ABC of uniform flexural rigidity $EI = 40\\,000\\text{ kN}\\cdot\\text{m}^2$ is fixed at A and supported on rollers at B and C, with $L_{AB} = L_{BC} = 5.0\\text{ m}$. If support B settles downward by $15\\text{ mm}$, what is the magnitude of the bending moment induced at support B?",
+    "options": [
+      "$36.0\\text{ kN}\\cdot\\text{m}$",
+      "$72.0\\text{ kN}\\cdot\\text{m}$",
+      "$102.9\\text{ kN}\\cdot\\text{m}$",
+      "$144.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 5.0\\text{ m}$; $EI = 40\\,000\\text{ kN}\\cdot\\text{m}^2$; $\\Delta = 0.015\\text{ m}$; $\\theta_A = 0$, $M_{CB} = 0$\nFormula: $M_{BA} = \\dfrac{2EI}{L}\\left(2\\theta_B - \\dfrac{3\\Delta}{L}\\right)$; $M_{BC} = \\dfrac{3EI}{L}\\left(\\theta_B + \\dfrac{\\Delta}{L}\\right)$ (far end C pinned); $M_{BA} + M_{BC} = 0$\nSubstitution: $\\dfrac{EI}{L}(4\\theta_B - 6\\Delta/L + 3\\theta_B + 3\\Delta/L) = 0 \\Rightarrow \\theta_B = \\dfrac{3\\Delta}{7L}$; $|M_B| = \\dfrac{30 EI \\Delta}{7 L^2} = \\dfrac{30(40\\,000)(0.015)}{7(25)}$\nAnswer: $|M_B| = 102.9\\text{ kN}\\cdot\\text{m}$\n36.0 kN·m assumes $\\theta_C = 0$ (far end C fixed) in $M_{BC}$ without enforcing $M_{CB} = 0$. 72.0 kN·m uses the pinned-pinned formula $3EI\\Delta/L^2$. 144.0 kN·m uses the fixed-fixed formula $6EI\\Delta/L^2$.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: support settlement by slope-deflection",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-156",
+    "question": "The symmetric portal frame ABCD shown has fixed bases at A and D, columns AB and DC of height $4.0\\text{ m}$ (moment of inertia $I$), and horizontal beam BC of span $6.0\\text{ m}$ (moment of inertia $2I$). Beam BC carries a uniform downward load of $24\\text{ kN/m}$. Using moment distribution, what is the magnitude of the bending moment at joint B?",
+    "options": [
+      "$38.1\\text{ kN}\\cdot\\text{m}$",
+      "$43.2\\text{ kN}\\cdot\\text{m}$",
+      "$54.0\\text{ kN}\\cdot\\text{m}$",
+      "$72.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $h = 4.0\\text{ m}$ ($I$); $L = 6.0\\text{ m}$ ($2I$); $w = 24\\text{ kN/m}$; symmetric (no sidesway)\nFormula: $k_{BA} = \\dfrac{I}{h}$, $k_{BC,\\text{sym}} = \\dfrac{1}{2}\\dfrac{2I}{L}$ (antisymmetric joint rotation); $M_B = \\text{FEM}_{BC}\\cdot DF_{BA}$\nSubstitution: $k_{BA} = 0.25I$, $k_{BC,\\text{sym}} = 0.1667I$; $DF_{BA} = \\dfrac{0.25}{0.25 + 0.1667} = 0.60$; $\\text{FEM}_{BC} = \\dfrac{24(6)^2}{12} = 72.0\\text{ kN}\\cdot\\text{m}$; $|M_B| = 0.60(72.0)$\nAnswer: $|M_B| = 43.2\\text{ kN}\\cdot\\text{m}$\n38.1 kN·m uses the pinned-base stiffness $0.75 I/h$ for column AB instead of fixed-base $I/h$. 54.0 kN·m forgets the $2I$ factor on beam BC. 72.0 kN·m is the fixed-end moment before joint rotation.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: symmetric portal frames",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "frame",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "id": "C",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "id": "D",
+          "x": 6,
+          "y": 0
+        }
+      ],
+      "members": [
+        {
+          "from": "A",
+          "to": "B",
+          "label": "I"
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "label": "2I",
+          "w": {
+            "value": 24,
+            "dir": "down",
+            "label": "24 kN/m"
+          }
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "label": "I"
+        }
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "fixed"
+        },
+        {
+          "at": "D",
+          "kind": "fixed"
+        }
+      ],
+      "loads": []
+    }
+  },
+  {
+    "id": "cstr-157",
+    "question": "The unbraced portal frame ABCD shown has fixed bases at A and D, columns AB and DC of height $4.0\\text{ m}$ (moment of inertia $I$), and beam BC of span $6.0\\text{ m}$ (moment of inertia $2I$). A lateral load of $40\\text{ kN}$ acts to the right at joint B. Using the slope-deflection method, what is the magnitude of the bending moment at column base A?",
+    "options": [
+      "$35.6\\text{ kN}\\cdot\\text{m}$",
+      "$40.0\\text{ kN}\\cdot\\text{m}$",
+      "$44.4\\text{ kN}\\cdot\\text{m}$",
+      "$80.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $h = 4.0\\text{ m}$ ($I$); $L = 6.0\\text{ m}$ ($2I$); $P = 40\\text{ kN}$; $\\theta_B = \\theta_C = \\theta$ by antisymmetry\nFormula: $M_{AB} = 0.5EI(\\theta - 3\\psi)$, $M_{BA} = 0.5EI(2\\theta - 3\\psi)$, $M_{BC} = 2EI\\theta$; $M_{BA}+M_{BC}=0$; $2(M_{AB}+M_{BA})/h = -P$\nSubstitution: $3\\theta = 1.5\\psi \\Rightarrow \\theta = 0.5\\psi$; $2(-2.25EI\\psi)/4 = -40 \\Rightarrow EI\\psi = 35.56\\text{ kN}\\cdot\\text{m}$; $|M_{AB}| = 1.25(35.56)$\nAnswer: $|M_{AB}| = 44.4\\text{ kN}\\cdot\\text{m}$\n35.6 kN·m is the bending moment $M_{BA}$ at the top of the column. 40.0 kN·m assumes an infinitely rigid beam ($\\theta = 0$), giving $Ph/4$. 80.0 kN·m omits dividing by two columns ($Ph/2$).",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: sidesway in portal frames",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "frame",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "id": "C",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "id": "D",
+          "x": 6,
+          "y": 0
+        }
+      ],
+      "members": [
+        {
+          "from": "A",
+          "to": "B",
+          "label": "I"
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "label": "2I"
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "label": "I"
+        }
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "fixed"
+        },
+        {
+          "at": "D",
+          "kind": "fixed"
+        }
+      ],
+      "loads": [
+        {
+          "at": "B",
+          "dir": "right",
+          "value": 40,
+          "label": "40 kN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-158",
+    "question": "A single-story, two-bay rigid frame has bay widths of $5.0\\text{ m}$ and $7.0\\text{ m}$, a column height of $4.0\\text{ m}$, and fixed column bases. A horizontal wind load of $90\\text{ kN}$ acts at the roof girder level. Using the approximate Portal Method, what is the shear force in the interior column?",
+    "options": [
+      "$22.5\\text{ kN}$",
+      "$30.0\\text{ kN}$",
+      "$45.0\\text{ kN}$",
+      "$52.5\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Two bays ($5.0\\text{ m}$ and $7.0\\text{ m}$); total story shear $H = 90\\text{ kN}$\nFormula: By the Portal Method, each exterior column carries $V$ and each interior column carries $2V$: $V + 2V + V = H$\nSubstitution: $4V = 90\\text{ kN} \\Rightarrow V = 22.5\\text{ kN}$; $V_{\\text{int}} = 2(22.5)$\nAnswer: $V_{\\text{int}} = 45.0\\text{ kN}$\n22.5 kN is the shear force in each exterior column. 30.0 kN divides the $90\\text{ kN}$ load equally among the three columns. 52.5 kN proportions the shear by the $7.0\\text{ m}$ bay width ($90 \\times 7/12$).",
+    "difficulty": "easy",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: Portal Method for lateral loads",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-159",
+    "question": "A two-story, single-bay rigid frame has a bay width of $6.0\\text{ m}$, a second-story height of $4.0\\text{ m}$, and a first-story height of $5.0\\text{ m}$. Lateral loads of $30\\text{ kN}$ at the roof and $50\\text{ kN}$ at the second-floor level act to the right. Using the Portal Method, what is the magnitude of the axial force in each first-story column?",
+    "options": [
+      "$10.0\\text{ kN}$",
+      "$32.5\\text{ kN}$",
+      "$53.3\\text{ kN}$",
+      "$86.7\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Bay $b = 6.0\\text{ m}$; $h_2 = 4.0\\text{ m}$, $h_1 = 5.0\\text{ m}$; $P_{\\text{roof}} = 30\\text{ kN}$, $P_2 = 50\\text{ kN}$\nFormula: Section through mid-height hinges of first-story columns ($2.5\\text{ m}$ above base); $P_{\\text{col}} = \\dfrac{\\Sigma M_{\\text{hinge}}}{b}$\nSubstitution: $\\Sigma M_{\\text{hinge}} = 30(4.0 + 2.5) + 50(2.5) = 195 + 125 = 320\\text{ kN}\\cdot\\text{m}$; $P_{\\text{col}} = \\dfrac{320}{6.0}$\nAnswer: $P_{\\text{col}} = 53.3\\text{ kN}$ (compression leeward, tension windward)\n10.0 kN is the axial force in the second-story columns. 32.5 kN omits the $50\\text{ kN}$ second-floor lateral load. 86.7 kN takes moments about the column base instead of the mid-height hinge.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: column axial forces by Portal Method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-160",
+    "question": "A two-bay, two-story plane rigid frame has $10$ members ($4$ beams and $6$ columns), $9$ joints, $3$ fixed supports at the base, and $2$ internal hinges introduced into one of the beams. What is its degree of static indeterminacy?",
+    "options": [
+      "$8$",
+      "$10$",
+      "$12$",
+      "$14$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $m = 10$; $j = 9$; $r = 3(3) = 9$; $c = 2$ internal hinge conditions\nFormula: $D_s = 3m + r - 3j - c$\nSubstitution: $D_s = 3(10) + 9 - 3(9) - 2 = 30 + 9 - 27 - 2$\nAnswer: $D_s = 10$\n8 subtracts $2c = 4$ instead of $c = 2$ for the internal hinges. 12 omits subtracting the $2$ internal hinge conditions. 14 adds the $2$ hinge conditions instead of subtracting them.",
+    "difficulty": "easy",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: static indeterminacy of frames",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-161",
+    "question": "A planar pin-jointed truss has $6$ joints, $10$ members, and is supported externally by $1$ pin and $2$ rollers. Assuming the truss is geometrically stable, what is its total degree of static indeterminacy?",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 10$ members; $j = 6$ joints; $r = 2 + 1 + 1 = 4$ external reaction components\nFormula: $D_s = b + r - 2j$\nSubstitution: $D_s = 10 + 4 - 2(6) = 14 - 12$\nAnswer: $D_s = 2$\n1 counts only the $1$ redundant external roller reaction ($r - 3 = 1$). 3 omits one roller reaction from $r$. 4 omits subtracting $2j$ properly or counts $r = 6$ for three pins.",
+    "difficulty": "easy",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: static indeterminacy of trusses",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-162",
+    "question": "A simply supported beam AB of span $6.0\\text{ m}$ ($E = 200\\text{ GPa}$, $I = 50 \\times 10^6\\text{ mm}^4$) carries a concentrated downward load of $30\\text{ kN}$ at $2.0\\text{ m}$ from A. Using the conjugate beam method, what is the magnitude of the slope at support A?",
+    "options": [
+      "$4.00\\text{ mrad}$",
+      "$5.33\\text{ mrad}$",
+      "$6.67\\text{ mrad}$",
+      "$13.50\\text{ mrad}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 6000\\text{ mm}$, $a = 2000\\text{ mm}$, $b = 4000\\text{ mm}$; $P = 30\\,000\\text{ N}$; $EI = 1.0 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$\nFormula: $\\theta_A = R_{A,\\text{conj}} = \\dfrac{P a b (L + b)}{6 E I L}$\nSubstitution: $\\theta_A = \\dfrac{30\\,000(2000)(4000)(10\\,000)}{6(1.0 \\times 10^{13})(6000)} = 0.00667\\text{ rad}$\nAnswer: $\\theta_A = 6.67\\text{ mrad}$\n4.00 mrad omits the $(L + b)$ factor and divides $Pab$ by $6EI$. 5.33 mrad is the slope $\\theta_B$ at the right support B. 13.50 mrad uses the cantilever tip-slope formula $PL^2/(8EI)$.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: conjugate beam method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-163",
+    "question": "When constructing the conjugate beam for a real cantilever beam that is fixed at its left end A and free at its right end B, how must the supports of the conjugate beam be modeled?",
+    "options": [
+      "Roller-supported at A and fixed at B",
+      "Fixed at A and free at B",
+      "Pinned at A and roller-supported at B",
+      "Free at A and fixed at B"
+    ],
+    "answer": 3,
+    "explanation": "In the conjugate beam method, real slope corresponds to conjugate shear and real deflection corresponds to conjugate bending moment; since a real fixed end has zero slope and zero deflection, the conjugate end A must have zero shear and zero moment (free), while the real free end B has nonzero slope and deflection so the conjugate end B must be fixed.\nKeeping A fixed and B free gives zero slope and deflection at the wrong end. Pinned/roller supports do not match the boundary conditions of a cantilever.",
+    "difficulty": "easy",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: conjugate beam boundary conditions",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "cstr-164",
+    "question": "According to Betti's and Maxwell's reciprocal deflection theorems for a linearly elastic structure with unyielding supports, which relationship holds?",
+    "options": [
+      "The strain energy stored under combined loads equals the arithmetic sum of the individual strain energies",
+      "The bending moment at point i due to a unit load at point j equals the shear at point j due to a unit load at point i",
+      "The rotation at a fixed support equals the reaction at a roller support under any symmetric load",
+      "The deflection at point i due to a unit load at point j equals the deflection at point j due to a unit load at point i"
+    ],
+    "answer": 3,
+    "explanation": "Maxwell's reciprocal theorem (a special case of Betti's law) states that for a linear-elastic structure, the flexibility coefficient $\\delta_{ij}$ (displacement at $i$ caused by a unit load at $j$) equals $\\delta_{ji}$ (displacement at $j$ caused by a unit load at $i$).\nBending moment and shear are not reciprocal in that manner. Fixed-support rotation is zero, and strain energy is quadratic in loads rather than linearly additive.",
+    "difficulty": "easy",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: Maxwell-Betti reciprocal theorem",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-165",
+    "question": "In the Hardy Cross moment distribution method for a prismatic member AB of flexural rigidity $EI$ and length $L$, when is the modified rotational stiffness $3EI/L$ (relative factor $3/4$) used instead of $4EI/L$?",
+    "options": [
+      "When both ends A and B are fixed against rotation and undergo equal sidesway",
+      "When near end A is fixed against rotation and carries an applied concentrated moment",
+      "When the member is subjected to a uniform distributed load over its entire span",
+      "When far end B is a pin or roller support that remains free to rotate with zero moment"
+    ],
+    "answer": 3,
+    "explanation": "When the far end B is hinged (a real pin or exterior roller with zero moment), balancing at A induces no moment at B, reducing the rotational stiffness at A from $4EI/L$ to $3EI/L$ (a $3/4$ factor) and eliminating carry-over to B.\nFixed ends retain the $4EI/L$ stiffness. Distributed loads affect fixed-end moments, not member stiffness. Equal sidesway of fixed ends relates to antisymmetric/translational stiffness, not the $3/4$ pin factor.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: moment distribution stiffness",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-166",
+    "question": "A two-span continuous beam ABC of uniform flexural rigidity $EI$ has a pin at A and rollers at B and C, with $L_{AB} = L_{BC} = 6.0\\text{ m}$. Span AB carries a $36\\text{ kN}$ concentrated downward load at its midspan, and span BC carries a uniform downward load of $15\\text{ kN/m}$ over its full length. Neglect self-weight. Using the three-moment equation, what is the vertical reaction at interior support B?",
+    "options": [
+      "$9.00\\text{ kN}$",
+      "$63.00\\text{ kN}$",
+      "$73.13\\text{ kN}$",
+      "$81.00\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L_1 = L_2 = 6.0\\text{ m}$; $P = 36\\text{ kN}$ at midspan of AB; $w = 15\\text{ kN/m}$ on BC; $M_A = M_C = 0$\nFormula: $2 M_B (L_1 + L_2) = -\\dfrac{3 P L_1^2}{8} - \\dfrac{w L_2^3}{4}$; $R_B = \\dfrac{P}{2} + \\dfrac{w L_2}{2} + \\dfrac{|M_B|}{L_1} + \\dfrac{|M_B|}{L_2}$\nSubstitution: $24 M_B = -486 - 810 = -1296 \\Rightarrow M_B = -54.0\\text{ kN}\\cdot\\text{m}$; $R_B = 18 + 45 + 9 + 9$\nAnswer: $R_B = 81.00\\text{ kN}$\n9.00 kN is the reaction at outer support A. 63.00 kN sums only the simple-span reactions and omits continuity at B. 73.13 kN omits the continuity moment contribution from the uniform load on BC.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: continuous beam reactions",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 12,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "roller",
+          "label": "B"
+        },
+        {
+          "at": 12,
+          "kind": "roller",
+          "label": "C"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 3,
+          "value": 36,
+          "label": "36 kN"
+        },
+        {
+          "kind": "distributed",
+          "from": 6,
+          "to": 12,
+          "w1": 15,
+          "label": "15 kN/m"
+        }
+      ],
+      "dims": [
+        0,
+        3,
+        6,
+        12
+      ]
+    }
+  },
+  {
+    "id": "cstr-167",
+    "question": "A propped cantilever beam AB of span $6.0\\text{ m}$ is fixed at A and supported on a roller at B. It carries a uniform downward load of $16\\text{ kN/m}$ over the left half of the span ($0$ to $3.0\\text{ m}$ from A) only. Neglect self-weight. Using consistent deformation, what is the magnitude of the bending moment at fixed support A?",
+    "options": [
+      "$18.00\\text{ kN}\\cdot\\text{m}$",
+      "$36.00\\text{ kN}\\cdot\\text{m}$",
+      "$40.50\\text{ kN}\\cdot\\text{m}$",
+      "$72.00\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 6.0\\text{ m}$; $w = 16\\text{ kN/m}$ on $0$ to $3.0\\text{ m}$\nFormula: Cantilever tip deflection $\\Delta_{B0} = \\dfrac{7 w L^4}{384 EI} = \\dfrac{R_B L^3}{3 EI} \\Rightarrow R_B = \\dfrac{7 w L}{128}$; $|M_A| = w(3)(1.5) - R_B L$\nSubstitution: $R_B = \\dfrac{7(16)(6)}{128} = 5.25\\text{ kN}$; $|M_A| = 72.0 - 5.25(6.0)$\nAnswer: $|M_A| = 40.50\\text{ kN}\\cdot\\text{m}$\n18.00 kN·m uses $R_B = 9.00\\text{ kN}$ (applying $3w(L/2)/8$ to the loaded half). 36.00 kN·m takes half of the cantilever fixed-end moment. 72.00 kN·m ignores the prop reaction at B.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: consistent deformation with partial load",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 3,
+          "w1": 16,
+          "label": "16 kN/m"
+        }
+      ],
+      "dims": [
+        0,
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "id": "cstr-168",
+    "question": "A cantilever beam AB of span $4.0\\text{ m}$ ($E = 200\\text{ GPa}$, $I = 80 \\times 10^6\\text{ mm}^4$) is fixed at A and rests on an elastic vertical spring of stiffness $k = 2500\\text{ kN/m}$ at free end B. The beam carries a uniform downward load of $15\\text{ kN/m}$ over the full span. Neglect self-weight. What is the compressive force in the spring at B?",
+    "options": [
+      "$15.00\\text{ kN}$",
+      "$17.31\\text{ kN}$",
+      "$22.50\\text{ kN}$",
+      "$30.00\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 4.0\\text{ m}$; $EI = 200\\times 10^6(80\\times 10^{-6}) = 16\\,000\\text{ kN}\\cdot\\text{m}^2$; $w = 15\\text{ kN/m}$; $k = 2500\\text{ kN/m}$\nFormula: $\\Delta_{B0} = R_B\\left(\\dfrac{L^3}{3EI} + \\dfrac{1}{k}\\right)$ where $\\Delta_{B0} = \\dfrac{w L^4}{8 EI}$\nSubstitution: $\\Delta_{B0} = \\dfrac{15(4)^4}{8(16\\,000)} = 0.0300\\text{ m}$; $\\dfrac{L^3}{3EI} + \\dfrac{1}{k} = \\dfrac{64}{48\\,000} + \\dfrac{1}{2500} = 0.001733\\text{ m/kN}$; $R_B = \\dfrac{0.0300}{0.001733}$\nAnswer: $R_B = 17.31\\text{ kN}$\n15.00 kN takes one-fourth of the total load. 22.50 kN assumes a rigid prop ($3wL/8$). 30.00 kN takes half of the total load.",
+    "difficulty": "hard",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: beams on elastic supports",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-169",
+    "question": "A prismatic beam AB of span $6.0\\text{ m}$ and flexural rigidity $EI = 30\\,000\\text{ kN}\\cdot\\text{m}^2$ is fixed at both ends A and B. It carries a uniform downward load of $20\\text{ kN/m}$ over the full span, and support B settles downward by $12\\text{ mm}$. Neglect self-weight. What is the magnitude of the bending moment at support A?",
+    "options": [
+      "$0.0\\text{ kN}\\cdot\\text{m}$",
+      "$60.0\\text{ kN}\\cdot\\text{m}$",
+      "$90.0\\text{ kN}\\cdot\\text{m}$",
+      "$120.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 6.0\\text{ m}$; $EI = 30\\,000\\text{ kN}\\cdot\\text{m}^2$; $w = 20\\text{ kN/m}$; $\\Delta = 0.012\\text{ m}$ downward at B\nFormula: $M_{AB} = -\\dfrac{w L^2}{12} - \\dfrac{6 EI \\Delta}{L^2}$ (both effects produce counterclockwise/hogging moment at A)\nSubstitution: $\\dfrac{w L^2}{12} = \\dfrac{20(36)}{12} = 60.0\\text{ kN}\\cdot\\text{m}$; $\\dfrac{6 EI \\Delta}{L^2} = \\dfrac{6(30\\,000)(0.012)}{36} = 60.0\\text{ kN}\\cdot\\text{m}$; $|M_A| = 60.0 + 60.0$\nAnswer: $|M_A| = 120.0\\text{ kN}\\cdot\\text{m}$\n0.0 kN·m subtracts the settlement moment from the load moment at A (which happens at B, not A). 60.0 kN·m ignores the support settlement. 90.0 kN·m uses $3EI\\Delta/L^2$ instead of $6EI\\Delta/L^2$ for the settlement term.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: fixed-end beam with settlement",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "fixed",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 6,
+          "w1": 20,
+          "label": "20 kN/m"
+        }
+      ],
+      "dims": [
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "id": "cstr-170",
+    "question": "The L-frame ABC shown has a fixed base at A, a $3.0\\text{ m}$ vertical column AB, and a $4.0\\text{ m}$ horizontal cantilever arm BC, with uniform $EI = 20\\,000\\text{ kN}\\cdot\\text{m}^2$. A vertical downward load of $25\\text{ kN}$ acts at free tip C. Neglect axial and shear deformations. Using virtual work, what is the horizontal deflection of tip C?",
+    "options": [
+      "$11.25\\text{ mm}$",
+      "$22.50\\text{ mm}$",
+      "$26.67\\text{ mm}$",
+      "$45.00\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $h = 3.0\\text{ m}$; $L = 4.0\\text{ m}$; $P = 25\\text{ kN}$; $EI = 20\\,000\\text{ kN}\\cdot\\text{m}^2$\nFormula: $\\Delta_{Cx} = \\int_0^h \\dfrac{M_{AB} m_{AB}}{EI}\\,dy$ with $M_{AB} = -P L$ and $m_{AB} = -y$ ($y$ downward from B)\nSubstitution: $\\Delta_{Cx} = \\dfrac{P L h^2}{2 EI} = \\dfrac{25(4.0)(3.0)^2}{2(20\\,000)} = 0.0225\\text{ m}$\nAnswer: $\\Delta_{Cx} = 22.50\\text{ mm}$ (to the right)\n11.25 mm uses $P h^3/(3EI)$ instead of $P L h^2/(2EI)$. 26.67 mm computes the vertical bending deflection $P L^3/(3EI)$ of arm BC alone. 45.00 mm omits the factor of $1/2$ when integrating $y\\,dy$.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: frame deflection by virtual work",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "frame",
+      "joints": [
+        {
+          "id": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "id": "C",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "members": [
+        {
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "C"
+        }
+      ],
+      "supports": [
+        {
+          "at": "A",
+          "kind": "fixed"
+        }
+      ],
+      "loads": [
+        {
+          "at": "C",
+          "dir": "down",
+          "value": 25,
+          "label": "25 kN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-171",
+    "question": "In the second moment-area theorem, how is the tangential deviation $t_{B/A}$ of point B on the elastic curve relative to the tangent drawn at point A computed?",
+    "options": [
+      "As the first moment of the M/EI diagram between A and B taken about point B",
+      "As the first moment of the M/EI diagram between A and B taken about point A",
+      "As the total area of the M/EI diagram between A and B divided by the span length",
+      "As the second moment of the M/EI diagram between A and B taken about the neutral axis"
+    ],
+    "answer": 0,
+    "explanation": "The second moment-area theorem states that the vertical distance $t_{B/A}$ of point B from the tangent at A equals the static (first) moment of the $M/EI$ area between A and B taken about the point B where the deviation is measured.\nTaking the moment about A gives $t_{A/B}$, not $t_{B/A}$. The area of the $M/EI$ diagram gives the change in slope $\\theta_{B/A}$ (first theorem), and second moments do not apply.",
+    "difficulty": "easy",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: moment-area theorems",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-172",
+    "question": "What key assumption distinguishes the approximate Cantilever Method from the Portal Method when analyzing tall multi-bay frames under lateral loads?",
+    "options": [
+      "Axial stress in each column at a story is proportional to its horizontal distance from the centroid of all column areas",
+      "Each interior column carries twice the horizontal shear force of an exterior column at the same story",
+      "Inflection points form only at the fixed bases of the first-story columns and nowhere else",
+      "Girder axial forces are assumed proportional to the tributary floor area of each bay"
+    ],
+    "answer": 0,
+    "explanation": "While both methods place inflection points at member midpoints, the Cantilever Method treats the building as a vertical cantilever beam so column axial stress varies linearly with distance from the centroidal axis of the column group, whereas the Portal Method proportions column shears ($2:1$ interior to exterior).\nThe $2:1$ shear rule belongs to the Portal Method. Both methods assume hinges at mid-height and midspan.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: Cantilever vs Portal Method",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-173",
+    "question": "Consider a two-span continuous beam ABC that is fixed at A and supported on rollers at B and C. If axial deformations are neglected, what is its degree of kinematic indeterminacy (number of independent joint displacement degrees of freedom)?",
+    "options": [
+      "$2$ (the joint rotations at supports B and C)",
+      "$1$ (the joint rotation at interior support B only)",
+      "$3$ (the joint rotations at supports A, B, and C)",
+      "$4$ (the vertical reactions at A, B, and C plus the moment at A)"
+    ],
+    "answer": 0,
+    "explanation": "Neglecting axial deformation, vertical translations at A, B, and C are prevented by supports and rotation at fixed end A is zero, leaving only two independent unknown joint rotations ($\\theta_B$ and $\\theta_C$) as the kinematic degrees of freedom.\nSupport C is a roller that rotates freely, so $\\theta_C \\ne 0$. Support A is fixed, so $\\theta_A = 0$. Four is the number of reaction components, not kinematic degrees of freedom.",
+    "difficulty": "medium",
+    "topic": "Deflection and indeterminate structures",
+    "reference": "Structural analysis: kinematic indeterminacy",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-174",
+    "question": "A simply supported beam AB spans $10.0\\text{ m}$ and is subjected to a moving uniform live load of $12\\text{ kN/m}$ (of variable length) together with a single moving concentrated live load of $50\\text{ kN}$. Using influence lines, what is the maximum positive shear force at section C, located $4.0\\text{ m}$ from A?",
+    "options": [
+      "$29.6\\text{ kN}$",
+      "$30.0\\text{ kN}$",
+      "$42.0\\text{ kN}$",
+      "$51.6\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 10.0\\text{ m}$, $x_C = 4.0\\text{ m}$; $w = 12\\text{ kN/m}$; $P = 50\\text{ kN}$\nFormula: Influence line for $V_C$ is positive on $x = 4.0\\text{ m}$ to $10.0\\text{ m}$, peaking at $+\\dfrac{L - x_C}{L} = +0.60$; $V_{C,\\max} = P(0.60) + w\\left(\\dfrac{1}{2}(6.0)(0.60)\\right)$\nSubstitution: $V_{C,\\max} = 50(0.60) + 12(1.80) = 30.0 + 21.6$\nAnswer: $V_{C,\\max} = 51.6\\text{ kN}$\n29.6 kN computes the maximum negative shear magnitude by loading the $0$ to $4.0\\text{ m}$ segment. 30.0 kN omits the uniform live load. 42.0 kN places the uniform live load over the entire $10.0\\text{ m}$ span instead of only the positive region.",
+    "difficulty": "easy",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: influence lines for beam shear",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-175",
+    "question": "A simply supported beam AB of span $12.0\\text{ m}$ carries a moving uniform live load of $15\\text{ kN/m}$ (of any length) and a single moving concentrated live load of $60\\text{ kN}$. What is the maximum positive bending moment at section C, located $4.0\\text{ m}$ from support A?",
+    "options": [
+      "$160.0\\text{ kN}\\cdot\\text{m}$",
+      "$240.0\\text{ kN}\\cdot\\text{m}$",
+      "$400.0\\text{ kN}\\cdot\\text{m}$",
+      "$450.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 12.0\\text{ m}$, $a = 4.0\\text{ m}$, $b = 8.0\\text{ m}$; $w = 15\\text{ kN/m}$; $P = 60\\text{ kN}$\nFormula: Peak ordinate of $M_C$ influence line is $\\dfrac{a b}{L}$; area $= \\dfrac{1}{2} L \\left(\\dfrac{a b}{L}\\right) = \\dfrac{a b}{2}$; $M_{C,\\max} = P\\,\\dfrac{ab}{L} + w\\,\\dfrac{ab}{2}$\nSubstitution: $\\dfrac{ab}{L} = \\dfrac{4(8)}{12} = 2.667\\text{ m}$; area $= 16.0\\text{ m}^2$; $M_{C,\\max} = 60(2.667) + 15(16.0) = 160.0 + 240.0$\nAnswer: $M_{C,\\max} = 400.0\\text{ kN}\\cdot\\text{m}$\n160.0 kN·m omits the uniform live load. 240.0 kN·m omits the concentrated live load. 450.0 kN·m computes the maximum moment at midspan ($x = 6.0\\text{ m}$) instead of at C.",
+    "difficulty": "easy",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: influence lines for beam moment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-176",
+    "question": "An overhanging beam ABCD has a $2.0\\text{ m}$ left overhang AB, an $8.0\\text{ m}$ main span BC, and a $3.0\\text{ m}$ right overhang CD, supported by a pin at B and a roller at C. A uniform live load of $10\\text{ kN/m}$ can be placed on any portion(s) of the beam. What is the maximum upward vertical reaction at support B?",
+    "options": [
+      "$40.0\\text{ kN}$",
+      "$56.9\\text{ kN}$",
+      "$60.0\\text{ kN}$",
+      "$62.5\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L_{AB} = 2.0\\text{ m}$, $L_{BC} = 8.0\\text{ m}$, $L_{CD} = 3.0\\text{ m}$; $w = 10\\text{ kN/m}$\nFormula: Influence line for $R_B$ is linear: $+1.25$ at A, $+1.00$ at B, $0$ at C, and $-0.375$ at D. Load only A to C (length $10.0\\text{ m}$): $R_{B,\\max} = w\\left(\\dfrac{1}{2}(10.0)(1.25)\\right)$\nSubstitution: $R_{B,\\max} = 10(6.25)$\nAnswer: $R_{B,\\max} = 62.5\\text{ kN}$\n40.0 kN loads only the main span BC. 56.9 kN loads the entire beam including overhang CD, which reduces $R_B$. 60.0 kN assumes a uniform ordinate of $1.0$ on AB plus $0.5$ on BC.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: influence lines for overhanging beams",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-177",
+    "question": "The plot shown gives the influence line for the bending moment $M_C$ (in $\\text{kN}\\cdot\\text{m}$ per $\\text{kN}$) at support C of a $12.0\\text{ m}$ compound beam ABCD with an internal hinge at $x = 3.0\\text{ m}$. If a uniform live load of $14\\text{ kN/m}$ can be placed on any portion of the beam, what is the maximum negative bending moment magnitude at C?",
+    "options": [
+      "$31.5\\text{ kN}\\cdot\\text{m}$",
+      "$63.0\\text{ kN}\\cdot\\text{m}$",
+      "$126.0\\text{ kN}\\cdot\\text{m}$",
+      "$252.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Influence line for $M_C$ is a triangle from $x = 0$ to $x = 6.0\\text{ m}$ with peak $-3.0\\text{ m}$ at $x = 3.0\\text{ m}$ (zero on $6$ to $12\\text{ m}$); $w = 14\\text{ kN/m}$\nFormula: $|M_{C,\\max}| = w \\times \\text{Area} = w\\left(\\dfrac{1}{2} \\times 6.0 \\times 3.0\\right)$\nSubstitution: $|M_{C,\\max}| = 14(9.0)$\nAnswer: $|M_{C,\\max}| = 126.0\\text{ kN}\\cdot\\text{m}$\n31.5 kN·m uses half the base and half the peak ordinate. 63.0 kN·m loads only the $3.0$ to $6.0\\text{ m}$ segment. 252.0 kN·m omits the $1/2$ factor for a triangular area.",
+    "difficulty": "easy",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: compound beam influence lines",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "x (m)",
+      "yLabel": "IL for Mc (m)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              -3
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              12,
+              0
+            ]
+          ],
+          "fill": true
+        }
+      ],
+      "marks": [
+        {
+          "x": 3,
+          "y": -3,
+          "label": "-3.0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cstr-178",
+    "question": "A $16.0\\text{ m}$ simply supported bridge girder is framed with floor beams and stringers at five panel points A ($0$), B ($4.0\\text{ m}$), C ($8.0\\text{ m}$), D ($12.0\\text{ m}$), and E ($16.0\\text{ m}$). A moving uniform live load of $10\\text{ kN/m}$ (variable length) and a single moving concentrated live load of $40\\text{ kN}$ travel along the stringers. What is the maximum positive shear in panel BC?",
+    "options": [
+      "$20.0\\text{ kN}$",
+      "$40.0\\text{ kN}$",
+      "$45.0\\text{ kN}$",
+      "$46.7\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $4$ panels of $4.0\\text{ m}$ ($L = 16.0\\text{ m}$); $w = 10\\text{ kN/m}$; $P = 40\\text{ kN}$\nFormula: Influence line for $V_{BC}$ is $0$ at A, $-0.25$ at B, $+0.50$ at C, and $0$ at E; zero crossing in BC at $x_0 = 4 + 4\\left(\\dfrac{0.25}{0.25 + 0.50}\\right) = 5.333\\text{ m}$\nSubstitution: Positive length $= 16.0 - 5.333 = 10.667\\text{ m}$; $V_{BC,\\max} = 40(0.50) + 10\\left(\\dfrac{1}{2}(10.667)(0.50)\\right) = 20.0 + 26.67$\nAnswer: $V_{BC,\\max} = 46.7\\text{ kN}$\n20.0 kN omits the uniform live load. 40.0 kN loads only panels CD and DE ($8.0\\text{ m}$). 45.0 kN assumes the influence line crosses zero at the midpoint of panel BC ($x = 6.0\\text{ m}$).",
+    "difficulty": "hard",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: floor-beam and stringer influence lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-179",
+    "question": "A Pratt truss has four $4.0\\text{ m}$ panels ($L = 16.0\\text{ m}$) and a height of $3.0\\text{ m}$, supported by a pin at L0 and a roller at L4, with diagonals sloping downward toward the center (U1L2, L2U3). A uniform live load of $12\\text{ kN/m}$ (variable length) moves along the bottom chord. What is the maximum tensile force in diagonal member U1L2?",
+    "options": [
+      "$26.7\\text{ kN}$",
+      "$32.0\\text{ kN}$",
+      "$40.0\\text{ kN}$",
+      "$53.3\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Panel $4.0\\text{ m}$, height $3.0\\text{ m}$ ($L_{\\text{diag}} = 5.0\\text{ m}$, $\\sin\\theta = 0.6$); $w = 12\\text{ kN/m}$\nFormula: Influence line for $F_{U1L2}$ (tension $+$) has ordinates $-\\dfrac{0.25}{0.6} = -0.4167$ at L1 and $+\\dfrac{0.50}{0.6} = +0.8333$ at L2; zero at $x_0 = 5.333\\text{ m}$\nSubstitution: Positive length $= 10.667\\text{ m}$; $F_{\\max} = 12\\left(\\dfrac{1}{2}(10.667)(0.8333)\\right)$\nAnswer: $F_{\\max} = 53.3\\text{ kN}$ (tension)\n26.7 kN loads the entire $16.0\\text{ m}$ span instead of only the positive region. 32.0 kN computes the vertical shear force rather than dividing by $\\sin\\theta = 0.6$. 40.0 kN loads only from L2 to L4 ($8.0\\text{ m}$).",
+    "difficulty": "hard",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: influence lines for truss diagonals",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-180",
+    "question": "A Pratt truss has four $5.0\\text{ m}$ panels ($L = 20.0\\text{ m}$) and a height of $4.0\\text{ m}$, with a pin at L0, a roller at L4, and diagonals sloping downward toward the center (U1L2, L2U3). A moving uniform live load of $10\\text{ kN/m}$ and a moving concentrated load of $40\\text{ kN}$ travel along the bottom chord. What is the maximum tensile force in bottom chord member L1L2?",
+    "options": [
+      "$93.8\\text{ kN}$",
+      "$105.0\\text{ kN}$",
+      "$131.3\\text{ kN}$",
+      "$175.0\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Panel $5.0\\text{ m}$, $L = 20.0\\text{ m}$, height $h = 4.0\\text{ m}$; $w = 10\\text{ kN/m}$, $P = 40\\text{ kN}$\nFormula: Cut U1U2, U1L2, L1L2 and take $\\Sigma M_{U1} = 0$; peak ordinate at L1 ($x = 5.0\\text{ m}$) is $\\dfrac{5(15)}{20(4)} = 0.9375$\nSubstitution: Area $= \\dfrac{1}{2}(20.0)(0.9375) = 9.375\\text{ m}$; $F_{\\max} = 40(0.9375) + 10(9.375) = 37.50 + 93.75$\nAnswer: $F_{\\max} = 131.3\\text{ kN}$ (tension)\n93.8 kN omits the $40\\text{ kN}$ concentrated load. 105.0 kN divides by the $5.0\\text{ m}$ panel length instead of the $4.0\\text{ m}$ truss height. 175.0 kN takes moments about U2 instead of U1.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: influence lines for truss chords",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-181",
+    "question": "Three moving wheel loads ($60\\text{ kN}$ leading at left, followed by $80\\text{ kN}$ at $4.0\\text{ m}$ behind, and $40\\text{ kN}$ at $3.0\\text{ m}$ behind the $80\\text{ kN}$ load) cross a $16.0\\text{ m}$ simply supported span AB from right to left (so the $60\\text{ kN}$ load reaches support A first). What is the maximum shear force at support A?",
+    "options": [
+      "$112.5\\text{ kN}$",
+      "$138.8\\text{ kN}$",
+      "$142.5\\text{ kN}$",
+      "$180.0\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 16.0\\text{ m}$; wheel train $60\\text{ kN}$ ($x=0$), $80\\text{ kN}$ ($x=4\\text{ m}$), $40\\text{ kN}$ ($x=7\\text{ m}$) from A\nFormula: $V_A = \\sum P_i\\,\\dfrac{L - x_i}{L}$\nSubstitution: With $60\\text{ kN}$ at A ($x=0$): $V_A = 60(1) + 80\\left(\\dfrac{12}{16}\\right) + 40\\left(\\dfrac{9}{16}\\right) = 60 + 60 + 22.5$\nAnswer: $V_{A,\\max} = 142.5\\text{ kN}$\n112.5 kN places the $80\\text{ kN}$ wheel at A (dropping the $60\\text{ kN}$ wheel off the span) in the wrong direction. 138.8 kN reverses the train order and places the $40\\text{ kN}$ wheel at A. 180.0 kN simply sums all three wheel loads without influence ordinates.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: moving wheel loads for shear",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-182",
+    "question": "A train of three wheel loads ($30\\text{ kN}$ on the left, $70\\text{ kN}$ at $3.0\\text{ m}$ to its right, and $50\\text{ kN}$ at $4.0\\text{ m}$ to the right of the $70\\text{ kN}$ load) moves across an $18.0\\text{ m}$ simply supported girder AB. What is the maximum bending moment at section C, located $6.0\\text{ m}$ from support A?",
+    "options": [
+      "$293.3\\text{ kN}\\cdot\\text{m}$",
+      "$413.3\\text{ kN}\\cdot\\text{m}$",
+      "$473.3\\text{ kN}\\cdot\\text{m}$",
+      "$530.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 18.0\\text{ m}$, $x_C = 6.0\\text{ m}$; peak ordinate $= \\dfrac{6(12)}{18} = 4.0\\text{ m}$; wheels $30, 70, 50\\text{ kN}$ at $3.0\\text{ m}, 4.0\\text{ m}$ spacings\nFormula: $M_C = \\sum P_i \\eta_i$, trying each wheel at C\nSubstitution: With $70\\text{ kN}$ at C ($x=6$): $30\\text{ kN}$ at $x=3$ ($\\eta = 2.0$), $50\\text{ kN}$ at $x=10$ ($\\eta = 4\\times 8/12 = 2.667$); $M_C = 30(2.0) + 70(4.0) + 50(2.667) = 60 + 280 + 133.33$\nAnswer: $M_{C,\\max} = 473.3\\text{ kN}\\cdot\\text{m}$\n293.3 kN·m places the $50\\text{ kN}$ wheel at C (pushing the $30\\text{ kN}$ wheel off the span). 413.3 kN·m places the $30\\text{ kN}$ wheel at C. 530.0 kN·m evaluates the moment at midspan ($x = 9.0\\text{ m}$) instead of section C.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: moving loads for moment at a section",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-183",
+    "question": "Two moving concentrated wheel loads of $100\\text{ kN}$ and $60\\text{ kN}$ spaced $3.0\\text{ m}$ apart cross a $16.0\\text{ m}$ simply supported girder. What is the absolute maximum bending moment in the girder?",
+    "options": [
+      "$472.7\\text{ kN}\\cdot\\text{m}$",
+      "$498.8\\text{ kN}\\cdot\\text{m}$",
+      "$553.2\\text{ kN}\\cdot\\text{m}$",
+      "$640.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 16.0\\text{ m}$; $P_1 = 100\\text{ kN}$, $P_2 = 60\\text{ kN}$, $s = 3.0\\text{ m}$\nFormula: $R = 160\\text{ kN}$ at $d = \\dfrac{60(3.0)}{160} = 1.125\\text{ m}$ from $P_1$; midspan bisects $d$: $M_{\\text{abs}} = \\dfrac{R}{L}\\left(\\dfrac{L}{2} - \\dfrac{d}{2}\\right)^2$\nSubstitution: $M_{\\text{abs}} = \\dfrac{160}{16.0}(8.0 - 0.5625)^2 = 10(7.4375)^2$\nAnswer: $M_{\\text{abs}} = 553.2\\text{ kN}\\cdot\\text{m}$ (under the $100\\text{ kN}$ load)\n472.7 kN·m uses $(L/2 - d)^2$ instead of $(L/2 - d/2)^2$. 498.8 kN·m checks the moment under the $60\\text{ kN}$ load instead of the heavier $100\\text{ kN}$ load. 640.0 kN·m lumps the total $160\\text{ kN}$ load at midspan ($RL/4$).",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: absolute maximum bending moment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-184",
+    "question": "Three moving wheel loads ($50\\text{ kN}$ on the left, $90\\text{ kN}$ at $3.0\\text{ m}$ to its right, and $60\\text{ kN}$ at $4.0\\text{ m}$ to the right of the $90\\text{ kN}$ load) cross a $20.0\\text{ m}$ simply supported girder. What is the absolute maximum bending moment in the girder?",
+    "options": [
+      "$805.5\\text{ kN}\\cdot\\text{m}$",
+      "$827.5\\text{ kN}\\cdot\\text{m}$",
+      "$955.5\\text{ kN}\\cdot\\text{m}$",
+      "$1000.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 20.0\\text{ m}$; $R = 200\\text{ kN}$ located $\\bar{x} = \\dfrac{90(3)+60(7)}{200} = 3.45\\text{ m}$ from the $50\\text{ kN}$ load ($0.45\\text{ m}$ right of $90\\text{ kN}$)\nFormula: Midspan bisects $0.45\\text{ m}$: $90\\text{ kN}$ at $9.775\\text{ m}$, $R$ at $10.225\\text{ m}$; $M_{\\text{abs}} = R_A(9.775) - 50(3.0)$\nSubstitution: $R_A = 200\\left(\\dfrac{20 - 10.225}{20}\\right) = 97.75\\text{ kN}$; $M_{\\text{abs}} = 97.75(9.775) - 150$\nAnswer: $M_{\\text{abs}} = 805.5\\text{ kN}\\cdot\\text{m}$\n827.5 kN·m multiplies $R_A$ by $L/2 = 10.0\\text{ m}$ instead of $9.775\\text{ m}$. 955.5 kN·m omits subtracting the $50\\text{ kN} \\times 3.0\\text{ m}$ moment to the left of the $90\\text{ kN}$ wheel. 1000.0 kN·m treats the $200\\text{ kN}$ resultant as a single point load at midspan ($RL/4$).",
+    "difficulty": "hard",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: absolute maximum moment under wheel train",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-185",
+    "question": "According to the Müller-Breslau principle, what is the shape of an influence line for a reaction, shear, or bending moment in any statically determinate beam versus a statically indeterminate beam?",
+    "options": [
+      "Parabolic curves for bending moment and straight lines for shear in both beam types",
+      "Curved lines for a determinate beam, and straight-line segments for an indeterminate beam",
+      "Straight-line segments for both, because unit virtual displacements are always linear",
+      "Straight-line segments for a determinate beam, and curved lines for an indeterminate beam"
+    ],
+    "answer": 3,
+    "explanation": "Releasing a single restraint in a statically determinate beam turns it into a mechanism whose rigid-body displacement profile consists of straight-line segments, whereas releasing a restraint in an indeterminate beam leaves a stable structure that must bend elastically, producing a curved influence line.\nDeterminate influence lines are never curved, and indeterminate influence lines are curved rather than straight.",
+    "difficulty": "easy",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: Müller-Breslau principle",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "cstr-186",
+    "question": "When a series of moving concentrated wheel loads crosses a simply supported girder, how must the loads be positioned to produce the absolute maximum bending moment under a given critical wheel?",
+    "options": [
+      "The heaviest wheel must be placed at one-quarter of the span from the nearest support",
+      "The critical wheel must be placed directly at midspan while the remaining wheels are as close to the supports as possible",
+      "The resultant of all loads on the span must be placed directly at midspan regardless of the wheel spacing",
+      "The centerline of the span must bisect the distance between the resultant of all loads on the span and the critical wheel"
+    ],
+    "answer": 3,
+    "explanation": "Setting the derivative of the bending moment under the critical wheel with respect to its position $x$ equal to zero shows that $M$ is maximized when the span's midspan bisects the horizontal distance between the resultant $R$ and the critical wheel.\nPlacing the critical wheel or the resultant directly at midspan does not generally maximize the moment under that wheel. The quarter-point does not correspond to maximum moment.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: absolute maximum moment criterion",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-187",
+    "question": "In a four-span continuous beam ABCDE with uniform live load applied by pattern loading, which spans should be loaded to produce the maximum negative bending moment at interior support B?",
+    "options": [
+      "Spans AB and BC (adjacent to support B) plus span DE (alternating beyond C)",
+      "Spans AB and CD only (alternate spans starting from the left end)",
+      "Spans BC and DE only (alternate spans starting from the second span)",
+      "All four spans AB, BC, CD, and DE simultaneously"
+    ],
+    "answer": 0,
+    "explanation": "By the Müller-Breslau principle, introducing a unit negative rotation at support B deflects adjacent spans AB and BC upward (negative moment ordinates), span CD downward (positive), and span DE upward (negative), so loading AB, BC, and DE maximizes the negative moment at B.\nAlternate-span (checkerboard) loading maximizes positive midspan moments, not negative support moments. Loading all four spans includes span CD, which reduces the negative moment at B.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: pattern loading of continuous beams",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "cstr-188",
+    "question": "In a bridge girder supported through floor beams and stringers, why is the influence line for shear in any panel linear between the two panel points bounding that panel?",
+    "options": [
+      "A unit load on the stringer is transferred to the main girder solely as concentrated reactions at the two adjacent floor beams",
+      "The stringer is rigidly fixed to the floor beams, creating a parabolic moment distribution across the panel",
+      "Floor beams carry zero vertical load whenever the moving wheel lies between two panel points",
+      "Shear in the main girder remains constant across all panels regardless of the load's position"
+    ],
+    "answer": 0,
+    "explanation": "Because each stringer acts as a simple beam spanning between two adjacent floor beams, a unit load at distance $x$ within the panel splits linearly between those two panel points, making the main-girder shear vary linearly between the panel-point ordinates.\nStringers are idealized as simply supported, not fixed. Floor beams do carry the split reactions, and girder shear varies from panel to panel.",
+    "difficulty": "medium",
+    "topic": "Influence lines, moving loads and pattern loading",
+    "reference": "Structural analysis: girder with floor beams",
+    "category": "theory",
+    "math": true
+  }
+]
