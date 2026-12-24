@@ -17,8 +17,8 @@ def emat_099():
 
 
 def emat_100():
-    # Area between y = 9 - x^2 and y = x + 3 (intersections -3 and 2)
-    return _simpson(lambda x: (9.0 - x**2) - (x + 3.0), -3.0, 2.0)
+    # Total (unsigned) charge of i = 12 - 4t on [0, 5]
+    return _simpson(lambda t: abs(12.0 - 4.0 * t), 0.0, 3.0) + _simpson(lambda t: abs(12.0 - 4.0 * t), 3.0, 5.0)
 
 
 def emat_101():
@@ -135,8 +135,8 @@ def emat_122():
 
 
 def emat_125():
-    # Area between y = exp(x) and y = exp(-x) on [0, 1]
-    return _simpson(lambda x: exp(x) - exp(-x), 0.0, 1.0)
+    # Tapered bar resistance in milliohm
+    return _simpson(lambda x: 0.0172 / (100.0 * (1.0 + x)), 0.0, 2.0) * 1000.0
 
 
 def emat_126():
@@ -194,10 +194,8 @@ def emat_135():
 
 
 def emat_136():
-    # y-bar of centroid of region under y = 4*sin(x) on [0, pi]
-    area = _simpson(lambda x: 4.0 * sin(x), 0.0, pi)
-    mx = 0.5 * _simpson(lambda x: (4.0 * sin(x)) ** 2, 0.0, pi)
-    return mx / area
+    # Work to pump oil (2 m deep) over a 3 m rim, in kJ
+    return _simpson(lambda y: 880.0 * 9.81 * pi * 1.5**2 * (3.0 - y), 0.0, 2.0) / 1000.0
 
 
 def emat_137():
@@ -225,9 +223,8 @@ def emat_142():
 
 
 def emat_143():
-    vals = [75.0, 85.0, 70.0, 95.0, 80.0, 90.0, 65.0]
-    m = sum(vals) / len(vals)
-    return sum((x - m) ** 2 for x in vals) / (len(vals) - 1)
+    # Variance under F = 1.8 C + 32
+    return 1.8**2 * 16.0
 
 
 def emat_144():
@@ -276,8 +273,9 @@ def emat_154():
 
 
 def emat_155():
-    classes = [(5.0, 15.0, 2), (15.0, 25.0, 6), (25.0, 35.0, 14), (35.0, 45.0, 8)]
-    return sum(0.5 * (lo + hi) * f for lo, hi, f in classes) / sum(f for _, _, f in classes)
+    # Grouped median
+    low, below, fm, w, n = 25.0, 2 + 8, 12, 10.0, 30
+    return low + (n / 2 - below) / fm * w
 
 
 def emat_156():
@@ -319,9 +317,9 @@ def emat_162():
 
 
 def emat_163():
-    from math import comb
-    cap_n, cap_k, n, k = 20, 4, 3, 1
-    return comb(cap_k, k) * comb(cap_n - cap_k, n - k) / comb(cap_n, n)
+    probs = {0: 0.50, 1: 0.30, 2: 0.15, 3: 0.05}
+    mean = sum(k * p for k, p in probs.items())
+    return sum((k - mean) ** 2 * p for k, p in probs.items())
 
 
 def emat_164():
@@ -336,9 +334,8 @@ def emat_165():
 
 
 def emat_166():
-    # V1 + V2 > 240 -> z = 2.00, Phi(2.00) = 0.9772
-    phi_2 = 0.9772
-    return (1.0 - phi_2) * 100.0
+    # 10th percentile of N(95, 4)
+    return 95.0 - 1.282 * 4.0
 
 
 def emat_169():
@@ -369,16 +366,13 @@ def emat_174():
 
 
 def emat_175():
-    mu0, xbar, s, n = 50000.0, 48200.0, 1500.0, 9.0
-    return abs(xbar - mu0) / (s / sqrt(n))
+    from math import ceil
+    return ceil(((1.645 + 1.282) * 12.0 / 4.0) ** 2)
 
 
 def emat_176():
-    diffs = [4.0, 6.0, 5.0, 7.0, 3.0]
-    n = len(diffs)
-    dbar = sum(diffs) / n
-    sd = sqrt(sum((d - dbar) ** 2 for d in diffs) / (n - 1))
-    return dbar / (sd / sqrt(n))
+    from math import comb
+    return sum(comb(12, k) for k in range(10, 13)) / 2**12
 
 
 def emat_177():

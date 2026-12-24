@@ -21,7 +21,7 @@
       "yLabel": "y (m)",
       "series": [
         {
-          "label": "y = 10x \u2212 x\u00b2",
+          "label": "y = 10x − x²",
           "points": [
             [
               0.0,
@@ -90,101 +90,25 @@
             ]
           ]
         }
-      ],
-      "marks": [
-        {
-          "x": 6,
-          "y": 24,
-          "label": "(6, 24)"
-        }
       ]
     }
   },
   {
     "id": "emat-100",
-    "question": "The figure shows the parabolic curve $y = 9 - x^2$ and the line $y = x + 3$, with $x$ and $y$ in metres. What is the area of the region enclosed between them?",
+    "question": "A branch current in a test circuit is $i(t) = 12 - 4t\\text{ A}$ for $0 \\le t \\le 5\\text{ s}$, reversing direction during the interval. What total amount of charge passes through a cross section of the conductor, counting both directions?",
     "options": [
-      "$20.83\\text{ m}^2$",
-      "$15.83\\text{ m}^2$",
-      "$33.33\\text{ m}^2$",
-      "$41.67\\text{ m}^2$"
+      "$8\\text{ C}$",
+      "$10\\text{ C}$",
+      "$18\\text{ C}$",
+      "$26\\text{ C}$"
     ],
-    "answer": 0,
-    "explanation": "Given: upper boundary $y = 9 - x^2$, lower boundary $y = x + 3$\nFormula: $A = \\int_{x_1}^{x_2} (y_{\\text{upper}} - y_{\\text{lower}})\\,dx$, where $9 - x^2 = x + 3$ gives $x = -3$ and $x = 2$\nSubstitution: $A = \\int_{-3}^{2} (6 - x - x^2)\\,dx = \\left[6x - \\frac{x^2}{2} - \\frac{x^3}{3}\\right]_{-3}^{2} = \\frac{22}{3} - \\left(-\\frac{27}{2}\\right) = \\frac{125}{6}$\nAnswer: $A = 20.83\\text{ m}^2$\n$15.83\\text{ m}^2$ uses $+x$ instead of $-x$ in the integrand; $33.33\\text{ m}^2$ integrates only the parabola above the x-axis from $-3$ to $2$; $41.67\\text{ m}^2$ doubles the enclosed area.",
-    "difficulty": "easy",
+    "answer": 3,
+    "explanation": "Given: $i(t) = 12 - 4t\\text{ A}$ on $[0, 5]\\text{ s}$\nFormula: $Q_{\\text{total}} = \\int_0^5 |i(t)|\\,dt$, splitting where $i = 0$ at $t = 3\\text{ s}$\nSubstitution: $Q_{\\text{total}} = \\int_0^3 (12 - 4t)\\,dt + \\int_3^5 (4t - 12)\\,dt = 18 + 8$\nAnswer: $Q_{\\text{total}} = 26\\text{ C}$\n$10\\text{ C}$ is the net charge $\\int_0^5 i\\,dt$, where the reverse flow cancels part of the forward flow; $18\\text{ C}$ counts only the forward flow; $8\\text{ C}$ counts only the reverse flow.",
+    "difficulty": "medium",
     "topic": "Integral calculus",
-    "reference": "Integral calculus: area between two curves",
+    "reference": "Integral calculus: integral of an absolute value",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "plot",
-      "xLabel": "x (m)",
-      "yLabel": "y (m)",
-      "series": [
-        {
-          "label": "y = 9 - x\u00b2",
-          "points": [
-            [
-              -3.0,
-              0.0
-            ],
-            [
-              -2.5,
-              2.75
-            ],
-            [
-              -2.0,
-              5.0
-            ],
-            [
-              -1.5,
-              6.75
-            ],
-            [
-              -1.0,
-              8.0
-            ],
-            [
-              -0.5,
-              8.75
-            ],
-            [
-              0.0,
-              9.0
-            ],
-            [
-              0.5,
-              8.75
-            ],
-            [
-              1.0,
-              8.0
-            ],
-            [
-              1.5,
-              6.75
-            ],
-            [
-              2.0,
-              5.0
-            ]
-          ]
-        },
-        {
-          "label": "y = x + 3",
-          "points": [
-            [
-              -3.0,
-              0.0
-            ],
-            [
-              2.0,
-              5.0
-            ]
-          ]
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "emat-101",
@@ -284,13 +208,13 @@
     "id": "emat-103",
     "question": "The figure shows the parabola $y = 4x - x^2$ above the $x$-axis from $x = 0$ to $x = 4$, with $x$ and $y$ in metres. If this enclosed region is revolved $360^\\circ$ about the $y$-axis, what is the volume of the solid formed?",
     "options": [
-      "$201.06\\text{ m}^3$",
+      "$268.08\\text{ m}^3$",
       "$107.23\\text{ m}^3$",
       "$134.04\\text{ m}^3$",
       "$67.02\\text{ m}^3$"
     ],
     "answer": 2,
-    "explanation": "Given: $y = 4x - x^2$ on $[0, 4]$, revolved about the $y$-axis\nFormula: Cylindrical shell method $V = 2\\pi \\int_{0}^{4} x y\\,dx$\nSubstitution: $V = 2\\pi \\int_{0}^{4} (4x^2 - x^3)\\,dx = 2\\pi \\left[\\frac{4}{3}x^3 - \\frac{1}{4}x^4\\right]_{0}^{4} = 2\\pi \\left(\\frac{256}{3} - 64\\right) = \\frac{128\\pi}{3}$\nAnswer: $V = 134.04\\text{ m}^3$\n$67.02\\text{ m}^3$ omits the factor of $2$ in $2\\pi$; $107.23\\text{ m}^3$ revolves the region about the $x$-axis instead of the $y$-axis; $201.06\\text{ m}^3$ is the volume of the enclosing cylinder of radius $4\\text{ m}$ and height $4\\text{ m}$.",
+    "explanation": "Given: $y = 4x - x^2$ on $[0, 4]$, revolved about the $y$-axis\nFormula: Cylindrical shell method $V = 2\\pi \\int_{0}^{4} x y\\,dx$\nSubstitution: $V = 2\\pi \\int_{0}^{4} (4x^2 - x^3)\\,dx = 2\\pi \\left[\\frac{4}{3}x^3 - \\frac{1}{4}x^4\\right]_{0}^{4} = 2\\pi \\left(\\frac{256}{3} - 64\\right) = \\frac{128\\pi}{3}$\nAnswer: $V = 134.04\\text{ m}^3$\n$67.02\\text{ m}^3$ omits the factor of $2$ in $2\\pi$; $107.23\\text{ m}^3$ revolves the region about the $x$-axis instead of the $y$-axis; $268.08\\text{ m}^3$ applies Pappus's theorem with the radius $4\\text{ m}$ of the far edge instead of the centroid distance $2\\text{ m}$.",
     "difficulty": "hard",
     "topic": "Integral calculus",
     "reference": "Integral calculus: cylindrical shell method",
@@ -302,7 +226,7 @@
       "yLabel": "y (m)",
       "series": [
         {
-          "label": "y = 4x - x\u00b2",
+          "label": "y = 4x - x²",
           "fill": true,
           "points": [
             [
@@ -342,13 +266,6 @@
               0.0
             ]
           ]
-        }
-      ],
-      "marks": [
-        {
-          "x": 2,
-          "y": 4,
-          "label": "(2, 4)"
         }
       ]
     }
@@ -710,7 +627,7 @@
       "$8.53\\text{ cm}^4$"
     ],
     "answer": 1,
-    "explanation": "Given: $y = 4 - x^2$ above $y = 0$, intersecting at $x = \\pm 2\\text{ cm}$\nFormula: $I_x = \\dfrac{1}{3}\\int_{-2}^{2} y^3\\,dx = \\dfrac{2}{3}\\int_0^2 (4 - x^2)^3\\,dx$\nSubstitution: $\\int_0^2 (64 - 48x^2 + 12x^4 - x^6)\\,dx = 128 - 128 + \\frac{384}{5} - \\frac{128}{7} = \\frac{2048}{35}$; $I_x = \\frac{2}{3}\\cdot\\frac{2048}{35}$\nAnswer: $I_x = 39.01\\text{ cm}^4$\n$117.03\\text{ cm}^4$ omits the factor $1/3$; $58.51\\text{ cm}^4$ uses $1/2$ instead of $1/3$ (computing the first moment $M_x$); $8.53\\text{ cm}^4$ computes $I_y$ instead of $I_x$.",
+    "explanation": "Given: $y = 4 - x^2$ above $y = 0$, intersecting at $x = \\pm 2\\text{ cm}$\nFormula: $I_x = \\dfrac{1}{3}\\int_{-2}^{2} y^3\\,dx = \\dfrac{2}{3}\\int_0^2 (4 - x^2)^3\\,dx$\nSubstitution: $\\int_0^2 (64 - 48x^2 + 12x^4 - x^6)\\,dx = 128 - 128 + \\frac{384}{5} - \\frac{128}{7} = \\frac{2048}{35}$; $I_x = \\frac{2}{3}\\cdot\\frac{2048}{35}$\nAnswer: $I_x = 39.01\\text{ cm}^4$\n$117.03\\text{ cm}^4$ omits the factor $1/3$; $58.51\\text{ cm}^4$ uses the factor $1/2$ from the first-moment formula instead of $1/3$; $8.53\\text{ cm}^4$ computes $I_y$ instead of $I_x$.",
     "difficulty": "medium",
     "topic": "Integral calculus",
     "reference": "Moment of inertia of a plane area",
@@ -774,11 +691,11 @@
     "options": [
       "$4.00$",
       "$2.00$",
-      "$2.67$",
+      "$8.00$",
       "$1.00$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\int_1^{\\infty} \\dfrac{8\\ln x}{x^3}\\,dx$\nFormula: integration by parts with $u = 8\\ln x$, $dv = x^{-3}\\,dx$, so $du = \\dfrac{8}{x}\\,dx$ and $v = -\\dfrac{1}{2x^2}$\nSubstitution: $\\left[-\\dfrac{4\\ln x}{x^2}\\right]_1^{\\infty} + \\int_1^{\\infty} \\dfrac{4}{x^3}\\,dx = 0 + \\left[-\\dfrac{2}{x^2}\\right]_1^{\\infty} = 0 - (-2)$\nAnswer: $2.00$\n$4.00$ omits the $1/2$ factor when integrating $x^{-3}$; $2.67$ uses $1/3$ instead of $1/4$ for the resulting coefficient; $1.00$ divides by an extra factor of $2$ in the second integration.",
+    "explanation": "Given: $\\int_1^{\\infty} \\dfrac{8\\ln x}{x^3}\\,dx$\nFormula: integration by parts with $u = 8\\ln x$, $dv = x^{-3}\\,dx$, so $du = \\dfrac{8}{x}\\,dx$ and $v = -\\dfrac{1}{2x^2}$\nSubstitution: $\\left[-\\dfrac{4\\ln x}{x^2}\\right]_1^{\\infty} + \\int_1^{\\infty} \\dfrac{4}{x^3}\\,dx = 0 + \\left[-\\dfrac{2}{x^2}\\right]_1^{\\infty} = 0 - (-2)$\nAnswer: $2.00$\n$4.00$ omits the $1/2$ factor when integrating $x^{-3}$; $8.00$ integrates $8\\ln x/x^2$, lowering the power of $x$ by one; $1.00$ divides by an extra factor of $2$ in the second integration.",
     "difficulty": "hard",
     "topic": "Integral calculus",
     "reference": "Improper integrals with integration by parts",
@@ -804,7 +721,7 @@
   },
   {
     "id": "emat-124",
-    "question": "For a periodic current waveform $i(t)$ with period $T$ whose shape is not a constant-magnitude square wave, how does its RMS value $I_{\\text{rms}}$ compare to its full-wave rectified average value $I_{\\text{avg,rect}} = \\frac{1}{T}\\int_0^T |i(t)|\\,dt$?",
+    "question": "For a periodic current waveform $i(t)$ with period $T$ whose magnitude $|i(t)|$ is not constant, how does its RMS value $I_{\\text{rms}}$ compare to its full-wave rectified average value $I_{\\text{avg,rect}} = \\frac{1}{T}\\int_0^T |i(t)|\\,dt$?",
     "options": [
       "$I_{\\text{rms}}$ is always less than $I_{\\text{avg,rect}}$",
       "$I_{\\text{rms}}$ equals $I_{\\text{avg,rect}}$ for all symmetric waveforms",
@@ -821,32 +738,32 @@
   },
   {
     "id": "emat-125",
-    "question": "What is the area of the region bounded by the curves $y = e^x$, $y = e^{-x}$, and the vertical line $x = 1$?",
+    "question": "A copper bar $2.0\\text{ m}$ long is tapered so that its cross-sectional area is $A(x) = 100(1 + x)\\text{ mm}^2$, where $x$ is the distance in metres from the narrow end. With resistivity $\\rho = 0.0172\\ \\Omega\\cdot\\text{mm}^2/\\text{m}$, what is the end-to-end resistance of the bar?",
     "options": [
-      "$1.086$",
-      "$2.350$",
-      "$3.086$",
-      "$1.718$"
+      "$0.115\\text{ m}\\Omega$",
+      "$0.172\\text{ m}\\Omega$",
+      "$0.189\\text{ m}\\Omega$",
+      "$0.344\\text{ m}\\Omega$"
     ],
-    "answer": 0,
-    "explanation": "Given: $y_{\\text{upper}} = e^x$, $y_{\\text{lower}} = e^{-x}$ on $[0, 1]$ (intersecting at $x = 0$)\nFormula: $A = \\int_0^1 (e^x - e^{-x})\\,dx$\nSubstitution: $A = \\left[e^x + e^{-x}\\right]_0^1 = (e + e^{-1}) - (1 + 1) = e + e^{-1} - 2$\nAnswer: $A = 1.086$\n$2.350$ writes the antiderivative of $-e^{-x}$ as $-e^{-x}$ instead of $+e^{-x}$; $3.086$ omits the lower limit value $e^0 + e^0 = 2$; $1.718$ integrates $e^x$ alone without subtracting $e^{-x}$.",
+    "answer": 2,
+    "explanation": "Given: $L = 2.0\\text{ m}$, $A(x) = 100(1 + x)\\text{ mm}^2$, $\\rho = 0.0172\\ \\Omega\\cdot\\text{mm}^2/\\text{m}$\nFormula: $R = \\int_0^L \\dfrac{\\rho\\,dx}{A(x)}$\nSubstitution: $R = \\dfrac{0.0172}{100}\\int_0^2 \\dfrac{dx}{1 + x} = 0.000172\\ln 3\\ \\Omega$\nAnswer: $R = 0.189\\text{ m}\\Omega$\n$0.172\\text{ m}\\Omega$ uses $\\rho L/A$ with the average area $200\\text{ mm}^2$; $0.344\\text{ m}\\Omega$ uses the narrow-end area $100\\text{ mm}^2$ for the whole bar; $0.115\\text{ m}\\Omega$ uses the wide-end area $300\\text{ mm}^2$.",
     "difficulty": "medium",
     "topic": "Integral calculus",
-    "reference": "Area between exponential curves",
+    "reference": "Integral calculus: integrating elemental resistances",
     "category": "problem",
     "math": true
   },
   {
     "id": "emat-126",
-    "question": "For what positive constant $a$ does the region enclosed between the line $y = ax$ and the parabola $y = x^2$ (with $x$ and $y$ in $\\text{m}$) have an area of $36\\text{ m}^2$?",
+    "question": "For what positive constant $a$ does the region enclosed between the line $y = ax$ ($a$ constant) and the parabola $y = x^2$ (with $x$ and $y$ in $\\text{m}$) have an area of $36\\text{ m}^2$?",
     "options": [
-      "$4.76\\text{ m}^{-1}$",
-      "$6.00\\text{ m}^{-1}$",
-      "$4.16\\text{ m}^{-1}$",
-      "$7.56\\text{ m}^{-1}$"
+      "$4.76$",
+      "$6.00$",
+      "$4.16$",
+      "$7.56$"
     ],
     "answer": 1,
-    "explanation": "Given: $y = ax$ and $y = x^2$ ($a > 0$), enclosed area $A = 36\\text{ m}^2$\nFormula: intersections at $x = 0$ and $x = a$; $A = \\int_0^a (ax - x^2)\\,dx = \\dfrac{a^3}{6}$\nSubstitution: $\\dfrac{a^3}{6} = 36 \\implies a^3 = 216$\nAnswer: $a = 6.00\\text{ m}^{-1}$\n$4.76\\text{ m}^{-1}$ uses $a^3/3 = 36$; $4.16\\text{ m}^{-1}$ uses $a^3/2 = 36$; $7.56\\text{ m}^{-1}$ uses $a^3/12 = 36$.",
+    "explanation": "Given: $y = ax$ and $y = x^2$ ($a > 0$), enclosed area $A = 36\\text{ m}^2$\nFormula: intersections at $x = 0$ and $x = a$; $A = \\int_0^a (ax - x^2)\\,dx = \\dfrac{a^3}{6}$\nSubstitution: $\\dfrac{a^3}{6} = 36 \\implies a^3 = 216$\nAnswer: $a = 6.00$\n$4.76$ uses $a^3/3 = 36$; $4.16$ uses $a^3/2 = 36$; $7.56$ uses $a^3/12 = 36$.",
     "difficulty": "hard",
     "topic": "Integral calculus",
     "reference": "Area between curves: parameter determination",
@@ -1008,18 +925,18 @@
   },
   {
     "id": "emat-136",
-    "question": "What is the $y$-coordinate $\\bar{y}$ of the centroid of the plane region bounded by $y = 4\\sin x$ and the $x$-axis on $[0, \\pi]$ (with $x$ and $y$ in $\\text{cm}$)?",
+    "question": "A vertical cylindrical tank of radius $1.5\\text{ m}$ and height $3.0\\text{ m}$ holds transformer oil to a depth of $2.0\\text{ m}$. The oil has density $880\\text{ kg/m}^3$. Using $g = 9.81\\text{ m/s}^2$, how much work is needed to pump all the oil out over the top rim? Neglect pump and friction losses.",
     "options": [
-      "$3.142\\text{ cm}$",
-      "$2.000\\text{ cm}$",
-      "$1.571\\text{ cm}$",
-      "$1.273\\text{ cm}$"
+      "$24.9\\text{ kJ}$",
+      "$122\\text{ kJ}$",
+      "$244\\text{ kJ}$",
+      "$366\\text{ kJ}$"
     ],
     "answer": 2,
-    "explanation": "Given: $y = 4\\sin x$ above $y = 0$ on $[0, \\pi]$\nFormula: $A = \\int_0^{\\pi} y\\,dx$, $M_x = \\dfrac{1}{2}\\int_0^{\\pi} y^2\\,dx$, $\\bar{y} = \\dfrac{M_x}{A}$\nSubstitution: $A = \\left[-4\\cos x\\right]_0^{\\pi} = 8\\text{ cm}^2$; $M_x = \\frac{1}{2}\\int_0^{\\pi} 16\\sin^2 x\\,dx = 8\\left(\\frac{\\pi}{2}\\right) = 4\\pi\\text{ cm}^3$; $\\bar{y} = \\dfrac{4\\pi}{8} = \\dfrac{\\pi}{2}$\nAnswer: $\\bar{y} = 1.571\\text{ cm}$\n$3.142\\text{ cm}$ omits the $1/2$ factor in $M_x$; $2.000\\text{ cm}$ takes half of the $4\\text{ cm}$ peak height; $1.273\\text{ cm}$ computes $4/\\pi$, dividing the peak by $\\pi$ instead of integrating $y^2$.",
+    "explanation": "Given: $r = 1.5\\text{ m}$, oil from $y = 0$ to $y = 2\\text{ m}$ above the bottom, rim at $y = 3\\text{ m}$, $\\rho = 880\\text{ kg/m}^3$\nFormula: $W = \\int_0^2 \\rho g\\,\\pi r^2 (3 - y)\\,dy$, since each slice is lifted $3 - y$\nSubstitution: $W = 880(9.81)\\pi(1.5)^2\\left[3y - \\dfrac{y^2}{2}\\right]_0^2 = 880(9.81)\\pi(2.25)(4)$\nAnswer: $W = 244\\text{ kJ}$\n$122\\text{ kJ}$ lifts each slice only to the original oil surface ($2 - y$) instead of to the rim; $366\\text{ kJ}$ lifts all the oil through the full tank height of $3\\text{ m}$; $24.9\\text{ kJ}$ omits $g$.",
     "difficulty": "hard",
     "topic": "Integral calculus",
-    "reference": "Centroid of a sinusoidal arch",
+    "reference": "Integral calculus: work done in pumping a liquid",
     "category": "problem",
     "math": true
   },
@@ -1033,7 +950,7 @@
       "$3.00$"
     ],
     "answer": 3,
-    "explanation": "Given: $\\int_0^{\\infty} 6x^3 e^{-x^2}\\,dx$\nFormula: substitute $u = x^2$, $du = 2x\\,dx$, so $6x^3\\,dx = 3u\\,du$\nSubstitution: $\\int_0^{\\infty} 3u e^{-u}\\,du = 3\\left[-u e^{-u} - e^{-u}\\right]_0^{\\infty} = 3(0 - (-1))$\nAnswer: $3.00$\n$1.50$ divides by $2$ twice when substituting $du = 2x\\,dx$; $6.00$ omits the $1/2$ factor from $x\\,dx = du/2$; $12.00$ evaluates $\\int_0^{\\infty} u^2 e^{-u}\\,du = 2!$ instead of $\\int_0^{\\infty} u e^{-u}\\,du = 1!$.",
+    "explanation": "Given: $\\int_0^{\\infty} 6x^3 e^{-x^2}\\,dx$\nFormula: substitute $u = x^2$, $du = 2x\\,dx$, so $6x^3\\,dx = 3u\\,du$\nSubstitution: $\\int_0^{\\infty} 3u e^{-u}\\,du = 3\\left[-u e^{-u} - e^{-u}\\right]_0^{\\infty} = 3(0 - (-1))$\nAnswer: $3.00$\n$1.50$ divides by $2$ twice when substituting $du = 2x\\,dx$; $6.00$ omits the $1/2$ factor from $x\\,dx = du/2$; $12.00$ replaces $x^3\\,dx$ by $u^2\\,du$, giving $6\\int_0^{\\infty} u^2 e^{-u}\\,du = 12$.",
     "difficulty": "medium",
     "topic": "Integral calculus",
     "reference": "Improper integrals by substitution",
@@ -1096,12 +1013,12 @@
     "question": "Five transformer oil tests relate moisture-to-inhibitor ratio $x$ to dielectric breakdown voltage $y$ (in $\\text{kV}$): $(0.40, 42)$, $(0.45, 38)$, $(0.50, 35)$, $(0.55, 31)$, and $(0.60, 27)$. Using least-squares linear regression $y = a + bx$, what is the slope $b$?",
     "options": [
       "$-80.0\\text{ kV}$",
-      "$+71.6\\text{ kV}$",
+      "$+66.4\\text{ kV}$",
       "$+74.0\\text{ kV}$",
       "$-74.0\\text{ kV}$"
     ],
     "answer": 3,
-    "explanation": "Given: $(0.40, 42), (0.45, 38), (0.50, 35), (0.55, 31), (0.60, 27)$ ($n = 5$)\nFormula: $b = \\dfrac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2}$\nSubstitution: $\\bar{x} = 0.50$, $\\bar{y} = 34.6$; $\\sum (x_i - \\bar{x})(y_i - \\bar{y}) = -0.10(7.4) - 0.05(3.4) + 0 + 0.05(-3.6) + 0.10(-7.6) = -1.85$; $\\sum (x_i - \\bar{x})^2 = 0.025$; $b = \\dfrac{-1.85}{0.025}$\nAnswer: $b = -74.0\\text{ kV}$\n$-80.0\\text{ kV}$ uses only the first two points $(0.40, 42)$ and $(0.45, 38)$; $+74.0\\text{ kV}$ drops the negative sign; $+71.6\\text{ kV}$ uses $\\sum x_i y_i / \\sum x_i^2$ without subtracting the means.",
+    "explanation": "Given: $(0.40, 42), (0.45, 38), (0.50, 35), (0.55, 31), (0.60, 27)$ ($n = 5$)\nFormula: $b = \\dfrac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2}$\nSubstitution: $\\bar{x} = 0.50$, $\\bar{y} = 34.6$; $\\sum (x_i - \\bar{x})(y_i - \\bar{y}) = -0.10(7.4) - 0.05(3.4) + 0 + 0.05(-3.6) + 0.10(-7.6) = -1.85$; $\\sum (x_i - \\bar{x})^2 = 0.025$; $b = \\dfrac{-1.85}{0.025}$\nAnswer: $b = -74.0\\text{ kV}$\n$-80.0\\text{ kV}$ uses only the first two points $(0.40, 42)$ and $(0.45, 38)$; $+74.0\\text{ kV}$ drops the negative sign; $+66.4\\text{ kV}$ uses $\\sum x_i y_i / \\sum x_i^2$ without subtracting the means.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Least-squares linear regression",
@@ -1127,18 +1044,18 @@
   },
   {
     "id": "emat-143",
-    "question": "Seven daily substation insulation resistance measurements (in $\\text{M}\\Omega$) are recorded as $75, 85, 70, 95, 80, 90,\\text{ and } 65$. What is the sample variance $s^2$ of these measurements?",
+    "question": "The top-oil temperatures of a transformer, logged in $^\\circ\\text{C}$, have a sample variance of $16.0\\ (^\\circ\\text{C})^2$. Every reading is converted to Fahrenheit using $F = 1.8C + 32$. What is the sample variance of the converted readings?",
     "options": [
-      "$10.8\\text{ M}\\Omega^2$",
-      "$116.7\\text{ M}\\Omega^2$",
-      "$140.0\\text{ M}\\Omega^2$",
-      "$100.0\\text{ M}\\Omega^2$"
+      "$16.0\\ (^\\circ\\text{F})^2$",
+      "$28.8\\ (^\\circ\\text{F})^2$",
+      "$51.8\\ (^\\circ\\text{F})^2$",
+      "$83.8\\ (^\\circ\\text{F})^2$"
     ],
-    "answer": 1,
-    "explanation": "Given: $75, 85, 70, 95, 80, 90, 65$ ($n = 7$)\nFormula: $\\bar{x} = \\dfrac{\\sum x_i}{n}$, $s^2 = \\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}$\nSubstitution: $\\bar{x} = \\dfrac{560}{7} = 80\\text{ M}\\Omega$; $\\sum (x_i - 80)^2 = (-5)^2 + 5^2 + (-10)^2 + 15^2 + 0 + 10^2 + (-15)^2 = 700\\text{ M}\\Omega^2$; $s^2 = \\dfrac{700}{6}$\nAnswer: $s^2 = 116.7\\text{ M}\\Omega^2$\n$10.8\\text{ M}\\Omega^2$ takes the square root (the sample standard deviation $s$); $100.0\\text{ M}\\Omega^2$ divides by $n = 7$ instead of $n - 1 = 6$; $140.0\\text{ M}\\Omega^2$ divides by $n - 2 = 5$.",
+    "answer": 2,
+    "explanation": "Given: $s_C^2 = 16.0$, $F = 1.8C + 32$\nFormula: $\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$\nSubstitution: $s_F^2 = (1.8)^2(16.0) = 3.24(16.0)$\nAnswer: $s_F^2 = 51.8\\ (^\\circ\\text{F})^2$\n$28.8$ multiplies the variance by $1.8$ instead of $1.8^2$; $83.8$ also adds the offset $32$, which shifts the readings without spreading them; $16.0$ assumes a change of units leaves the variance unchanged.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
-    "reference": "Sample variance",
+    "reference": "Descriptive statistics: effect of linear transformation",
     "category": "problem",
     "math": true
   },
@@ -1153,7 +1070,7 @@
     ],
     "answer": 2,
     "explanation": "Given: $n = 25$, $\\sigma = 40\\text{ W}$, $z_{0.025} = 1.96$\nFormula: $E = z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}}$\nSubstitution: $E = 1.96\\left(\\dfrac{40}{\\sqrt{25}}\\right) = 1.96(8)$\nAnswer: $E = 15.68\\text{ W}$\n$78.40\\text{ W}$ omits $\\sqrt{n}$ in the denominator; $13.16\\text{ W}$ uses $z_{0.05} = 1.645$ (the $90\\%$ critical value); $3.14\\text{ W}$ divides by $n = 25$ instead of $\\sqrt{n} = 5$.",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Confidence interval margin of error",
     "category": "problem",
@@ -1237,8 +1154,8 @@
       "$1.50$"
     ],
     "answer": 3,
-    "explanation": "Given: $n = 64$, $\\bar{x} = 4.65\\%$, $\\mu_0 = 4.50\\%$, $\\sigma = 0.80\\%$\nFormula: $z = \\dfrac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}}$\nSubstitution: $z = \\dfrac{4.65 - 4.50}{0.80 / \\sqrt{64}} = \\dfrac{0.15}{0.10}$\nAnswer: $z = 1.50$\n$1.20$ multiplies by $\\sqrt{64}$ in the numerator instead of dividing $\\sigma$ by $\\sqrt{64}$ (or uses $n$ wrong: $0.15 \\times 8$); $12.00$ divides by $\\sigma/n = 0.0125$; $0.19$ omits $\\sqrt{n}$ and computes $(4.65 - 4.50)/0.80$.",
-    "difficulty": "hard",
+    "explanation": "Given: $n = 64$, $\\bar{x} = 4.65\\%$, $\\mu_0 = 4.50\\%$, $\\sigma = 0.80\\%$\nFormula: $z = \\dfrac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}}$\nSubstitution: $z = \\dfrac{4.65 - 4.50}{0.80 / \\sqrt{64}} = \\dfrac{0.15}{0.10}$\nAnswer: $z = 1.50$\n$1.20$ computes $(\\bar{x} - \\mu_0)\\sqrt{n}$ and never divides by $\\sigma$; $12.00$ divides by $\\sigma/n = 0.0125$; $0.19$ omits $\\sqrt{n}$ and computes $(4.65 - 4.50)/0.80$.",
+    "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "One-sample z-test statistic",
     "category": "problem",
@@ -1331,18 +1248,18 @@
   },
   {
     "id": "emat-155",
-    "question": "Thirty substation feeder load-factor percentages are grouped into four equal-width classes: $5$ to $15\\%$ ($f = 2$), $15$ to $25\\%$ ($f = 6$), $25$ to $35\\%$ ($f = 14$), and $35$ to $45\\%$ ($f = 8$). What is the grouped sample mean?",
+    "question": "Thirty substation feeder load factors are grouped into four classes: $5$ to $15\\%$ ($f = 2$), $15$ to $25\\%$ ($f = 8$), $25$ to $35\\%$ ($f = 12$), and $35$ to $45\\%$ ($f = 8$). Using linear interpolation within the median class, what is the grouped median?",
     "options": [
-      "$25.00\\%$",
-      "$29.33\\%$",
-      "$24.33\\%$",
-      "$34.33\\%$"
+      "$28.67\\%$",
+      "$29.17\\%$",
+      "$30.00\\%$",
+      "$37.50\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: class midpoints $m_i = 10, 20, 30, 40\\%$ with frequencies $f_i = 2, 6, 14, 8$ ($n = 30$)\nFormula: $\\bar{x} = \\dfrac{\\sum f_i m_i}{\\sum f_i}$\nSubstitution: $\\bar{x} = \\dfrac{2(10) + 6(20) + 14(30) + 8(40)}{30} = \\dfrac{880}{30}$\nAnswer: $\\bar{x} = 29.33\\%$\n$25.00\\%$ takes the unweighted mean of the four midpoints; $24.33\\%$ uses the lower class boundaries instead of midpoints; $34.33\\%$ uses the upper class boundaries instead of midpoints.",
+    "explanation": "Given: $n = 30$, frequencies $2, 8, 12, 8$, class width $w = 10\\%$\nFormula: $\\tilde{x} = L + \\dfrac{n/2 - F}{f_m}\\,w$, with $L$ the lower limit of the median class and $F$ the cumulative frequency below it\nSubstitution: cumulative frequencies $2, 10, 22$ place $n/2 = 15$ in the $25$ to $35\\%$ class; $\\tilde{x} = 25 + \\dfrac{15 - 10}{12}(10)$\nAnswer: $\\tilde{x} = 29.17\\%$\n$30.00\\%$ takes the midpoint of the median class; $37.50\\%$ does not subtract the cumulative frequency $F = 10$; $28.67\\%$ is the grouped mean instead of the median.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
-    "reference": "Grouped data mean",
+    "reference": "Descriptive statistics: median of grouped data",
     "category": "problem",
     "math": true
   },
@@ -1450,7 +1367,7 @@
   },
   {
     "id": "emat-162",
-    "question": "Precision resistors from a normal population have known standard deviation $\\sigma = 5.0\\text{ }\\Omega$. A random sample of $n = 15$ resistors yields a sample standard deviation $s = 6.5\\text{ }\\Omega$. What is the chi-square statistic $\\chi^2$?",
+    "question": "Precision resistors from a normal population are specified to have a standard deviation $\\sigma = 5.0\\text{ }\\Omega$, which is to be tested. A random sample of $n = 15$ resistors yields a sample standard deviation $s = 6.5\\text{ }\\Omega$. What is the chi-square statistic $\\chi^2$?",
     "options": [
       "$23.66$",
       "$25.35$",
@@ -1467,18 +1384,18 @@
   },
   {
     "id": "emat-163",
-    "question": "A shipment of $N = 20$ surge arresters contains $K = 4$ defective units. If $n = 3$ arresters are drawn at random without replacement, what is the probability that exactly $1$ is defective?",
+    "question": "The number of trips $X$ of a feeder breaker in a day has the distribution $P(0) = 0.50$, $P(1) = 0.30$, $P(2) = 0.15$, $P(3) = 0.05$. What is the variance of $X$?",
     "options": [
-      "$0.3840$",
-      "$0.4211$",
-      "$0.1053$",
-      "$0.5088$"
+      "$0.6000$",
+      "$0.7875$",
+      "$0.8874$",
+      "$1.3500$"
     ],
     "answer": 1,
-    "explanation": "Given: $N = 20$, $K = 4$, $n = 3$, $k = 1$\nFormula: $P(X = k) = \\dfrac{\\binom{K}{k}\\binom{N - K}{n - k}}{\\binom{N}{n}}$\nSubstitution: $P(X = 1) = \\dfrac{\\binom{4}{1}\\binom{16}{2}}{\\binom{20}{3}} = \\dfrac{4(120)}{1{,}140} = \\dfrac{480}{1{,}140}$\nAnswer: $0.4211$\n$0.3840$ uses the binomial formula with replacement $3(0.2)(0.8)^2$; $0.1053$ omits the factor $\\binom{4}{1} = 4$; $0.5088$ computes the probability of at least $1$ defective unit.",
+    "explanation": "Given: values $0, 1, 2, 3$ with probabilities $0.50, 0.30, 0.15, 0.05$\nFormula: $\\text{Var}(X) = E[X^2] - (E[X])^2$\nSubstitution: $E[X] = 0.30 + 0.30 + 0.15 = 0.75$; $E[X^2] = 0.30 + 0.60 + 0.45 = 1.35$; $\\text{Var}(X) = 1.35 - 0.75^2$\nAnswer: $\\text{Var}(X) = 0.7875$\n$1.3500$ stops at $E[X^2]$; $0.6000$ subtracts $E[X]$ without squaring it; $0.8874$ is the standard deviation.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
-    "reference": "Hypergeometric distribution",
+    "reference": "Random variables: variance of a discrete distribution",
     "category": "problem",
     "math": true
   },
@@ -1518,18 +1435,18 @@
   },
   {
     "id": "emat-166",
-    "question": "Two independent series-connected voltage sources have random outputs $V_1 \\sim N(115\\text{ V}, 3^2\\text{ V}^2)$ and $V_2 \\sim N(115\\text{ V}, 4^2\\text{ V}^2)$. Using $\\Phi(0.40) = 0.6554$, $\\Phi(1.43) = 0.9236$, and $\\Phi(2.00) = 0.9772$, what is the probability that the total voltage $V_1 + V_2$ exceeds $240\\text{ V}$?",
+    "question": "The puncture voltage of a type of insulator is normally distributed with mean $95.0\\text{ kV}$ and standard deviation $4.0\\text{ kV}$. What voltage level is exceeded by the puncture voltage of $90\\%$ of the insulators? Use $z_{0.10} = 1.282$ and $z_{0.05} = 1.645$.",
     "options": [
-      "$2.28\\%$",
-      "$7.64\\%$",
-      "$34.46\\%$",
-      "$97.72\\%$"
+      "$74.49\\text{ kV}$",
+      "$88.42\\text{ kV}$",
+      "$89.87\\text{ kV}$",
+      "$100.13\\text{ kV}$"
     ],
-    "answer": 0,
-    "explanation": "Given: $V_1 \\sim N(115, 9)$, $V_2 \\sim N(115, 16)$ independent\nFormula: $\\mu_{\\text{tot}} = \\mu_1 + \\mu_2$, $\\sigma_{\\text{tot}} = \\sqrt{\\sigma_1^2 + \\sigma_2^2}$, $z = \\dfrac{240 - \\mu_{\\text{tot}}}{\\sigma_{\\text{tot}}}$\nSubstitution: $\\mu_{\\text{tot}} = 230\\text{ V}$, $\\sigma_{\\text{tot}} = \\sqrt{3^2 + 4^2} = 5\\text{ V}$; $z = \\dfrac{240 - 230}{5} = 2.00$; $P = 1 - \\Phi(2.00)$\nAnswer: $2.28\\%$\n$7.64\\%$ adds the standard deviations ($3 + 4 = 7\\text{ V}$) instead of the variances; $34.46\\%$ uses the total variance $25\\text{ V}$ without taking the square root; $97.72\\%$ returns $\\Phi(2.00)$ instead of $1 - \\Phi(2.00)$.",
+    "answer": 2,
+    "explanation": "Given: $\\mu = 95.0\\text{ kV}$, $\\sigma = 4.0\\text{ kV}$, $P(X > x) = 0.90$\nFormula: $x = \\mu - z_{0.10}\\,\\sigma$, since only $10\\%$ lie below $x$\nSubstitution: $x = 95.0 - 1.282(4.0)$\nAnswer: $x = 89.87\\text{ kV}$\n$100.13\\text{ kV}$ adds $z\\sigma$, giving the level exceeded by only $10\\%$; $88.42\\text{ kV}$ uses $z_{0.05} = 1.645$; $74.49\\text{ kV}$ multiplies $z$ by the variance $16$.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
-    "reference": "Sum of independent normal random variables",
+    "reference": "Normal distribution: percentile from a probability",
     "category": "problem",
     "math": true
   },
@@ -1537,12 +1454,12 @@
     "id": "emat-167",
     "question": "As the degrees of freedom $\\nu$ increase without bound ($\\nu \\to \\infty$), how does Student's $t$-distribution compare to the standard normal $Z$-distribution?",
     "options": [
-      "Its tails become progressively heavier than the normal tails",
-      "It converges to the standard normal $Z$-distribution",
-      "Its variance increases toward $\\nu / (\\nu - 2) \\to \\infty$",
-      "It becomes skewed toward positive values"
+      "It converges to the standard normal distribution",
+      "It converges to a normal distribution with variance $2$",
+      "It keeps heavier tails than the normal however large $\\nu$ becomes",
+      "It converges to a chi-square distribution with $\\nu$ degrees of freedom"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "As $\\nu \\to \\infty$, the sample standard deviation $S$ converges to $\\sigma$, and Student's $t$-distribution converges to the standard normal $Z$-distribution (variance $\\nu/(\\nu - 2) \\to 1$). The $t$-distribution is always symmetric around zero and has heavier tails than $Z$ only for finite $\\nu$.",
     "difficulty": "easy",
     "topic": "Engineering data analysis",
@@ -1577,8 +1494,8 @@
       "$2.25$"
     ],
     "answer": 3,
-    "explanation": "Given: $s_1 = 6.0\\text{ V}$, $s_2 = 4.0\\text{ V}$\nFormula: $F = \\dfrac{s_1^2}{s_2^2}$\nSubstitution: $F = \\dfrac{6.0^2}{4.0^2} = \\dfrac{36}{16}$\nAnswer: $F = 2.25$\n$1.50$ takes the ratio of standard deviations $s_1/s_2$ without squaring; $0.44$ inverts the ratio to $s_2^2 / s_1^2$; $1.69$ multiplies by the degrees-of-freedom ratio $9/12$.",
-    "difficulty": "medium",
+    "explanation": "Given: $s_1 = 6.0\\text{ V}$, $s_2 = 4.0\\text{ V}$\nFormula: $F = \\dfrac{s_1^2}{s_2^2}$\nSubstitution: $F = \\dfrac{6.0^2}{4.0^2} = \\dfrac{36}{16}$\nAnswer: $F = 2.25$\n$1.50$ takes the ratio of standard deviations $s_1/s_2$ without squaring; $0.44$ inverts the ratio to $s_2^2 / s_1^2$; $1.69$ divides the sums of squares $9(36)$ by $12(16)$ instead of the variances.",
+    "difficulty": "easy",
     "topic": "Engineering data analysis",
     "reference": "Two-sample F-test for variances",
     "category": "problem",
@@ -1671,35 +1588,35 @@
   },
   {
     "id": "emat-175",
-    "question": "A manufacturer claims LED streetlamps have mean lifetime $\\mu = 50{,}000\\text{ h}$. A random sample of $n = 9$ lamps gives $\\bar{x} = 48{,}200\\text{ h}$ and $s = 1{,}500\\text{ h}$. What is the magnitude $|t|$ of the one-sample $t$-test statistic?",
+    "question": "A one-sided $z$-test at $\\alpha = 0.05$ is planned to detect an upward shift of $4.0\\text{ V}$ in a mean voltage, where $\\sigma = 12.0\\text{ V}$. What minimum sample size gives a power of $0.90$? Use $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, and $z_{0.10} = 1.282$.",
     "options": [
-      "$1.20$",
-      "$3.60$",
-      "$10.80$",
-      "$3.39$"
+      "$25$",
+      "$40$",
+      "$78$",
+      "$95$"
     ],
-    "answer": 1,
-    "explanation": "Given: $\\mu_0 = 50{,}000\\text{ h}$, $\\bar{x} = 48{,}200\\text{ h}$, $s = 1{,}500\\text{ h}$, $n = 9$\nFormula: $|t| = \\dfrac{|\\bar{x} - \\mu_0|}{s / \\sqrt{n}}$\nSubstitution: $|t| = \\dfrac{|48{,}200 - 50{,}000|}{1{,}500 / \\sqrt{9}} = \\dfrac{1{,}800}{500}$\nAnswer: $|t| = 3.60$\n$1.20$ omits $\\sqrt{n}$ in the denominator; $10.80$ divides $s$ by $n = 9$ instead of $\\sqrt{n} = 3$; $3.39$ divides $s$ by $\\sqrt{n - 1} = \\sqrt{8}$.",
-    "difficulty": "medium",
+    "answer": 2,
+    "explanation": "Given: $\\delta = 4.0\\text{ V}$, $\\sigma = 12.0\\text{ V}$, $\\alpha = 0.05$ one-sided, $\\beta = 0.10$\nFormula: $n = \\left\\lceil \\left(\\dfrac{(z_\\alpha + z_\\beta)\\sigma}{\\delta}\\right)^2 \\right\\rceil$\nSubstitution: $n = \\left\\lceil \\left(\\dfrac{(1.645 + 1.282)(12.0)}{4.0}\\right)^2 \\right\\rceil = \\lceil 77.1 \\rceil$\nAnswer: $n = 78$\n$25$ leaves out $z_\\beta$, which ignores the power requirement; $95$ uses the two-sided value $1.960$; $40$ squares $z_\\alpha$ and $z_\\beta$ separately and adds them instead of squaring their sum.",
+    "difficulty": "hard",
     "topic": "Engineering data analysis",
-    "reference": "One-sample t-test",
+    "reference": "Hypothesis testing: sample size for a required power",
     "category": "problem",
     "math": true
   },
   {
     "id": "emat-176",
-    "question": "Power-factor correction capacitors are installed on $n = 5$ industrial feeders. The observed reductions in apparent power demand (before minus after, in $\\text{kVA}$) are $4.0, 6.0, 5.0, 7.0,\\text{ and } 3.0$. Testing $H_0: \\mu_d = 0$, what is the paired $t$-test statistic?",
+    "question": "Power factor was measured on $12$ feeders before and after a capacitor program: $10$ improved and $2$ got worse, with no ties. Using an exact sign test of $H_0$: improvement and worsening are equally likely, against $H_a$: improvement is more likely, what is the $p$-value?",
     "options": [
-      "$3.162$",
-      "$15.811$",
-      "$7.071$",
-      "$7.906$"
+      "$0.0032$",
+      "$0.0161$",
+      "$0.0193$",
+      "$0.0386$"
     ],
     "answer": 2,
-    "explanation": "Given: $d = \\{4.0, 6.0, 5.0, 7.0, 3.0\\}$ ($n = 5$)\nFormula: $\\bar{d} = \\dfrac{\\sum d_i}{n}$, $s_d = \\sqrt{\\dfrac{\\sum (d_i - \\bar{d})^2}{n - 1}}$, $t = \\dfrac{\\bar{d}}{s_d / \\sqrt{n}}$\nSubstitution: $\\bar{d} = 5.0\\text{ kVA}$; $s_d = \\sqrt{\\dfrac{1 + 1 + 0 + 4 + 4}{4}} = \\sqrt{2.5} \\approx 1.581\\text{ kVA}$; $t = \\dfrac{5.0}{\\sqrt{2.5}/\\sqrt{5}} = 5\\sqrt{2}$\nAnswer: $t = 7.071$\n$3.162$ omits $\\sqrt{n}$ in the standard error; $15.811$ divides $s_d$ by $n = 5$ instead of $\\sqrt{5}$; $7.906$ divides $\\sum(d_i - \\bar{d})^2$ by $n = 5$ instead of $n - 1 = 4$.",
+    "explanation": "Given: $n = 12$, $X = 10$ improvements, $p = 0.5$ under $H_0$\nFormula: $p\\text{-value} = P(X \\ge 10) = \\sum_{k=10}^{12}\\binom{12}{k}(0.5)^{12}$\nSubstitution: $p\\text{-value} = \\dfrac{66 + 12 + 1}{4096} = \\dfrac{79}{4096}$\nAnswer: $p\\text{-value} = 0.0193$\n$0.0161$ is only $P(X = 10)$; $0.0386$ doubles the tail as for a two-sided test; $0.0032$ is $P(X \\ge 11)$, leaving out the observed count.",
     "difficulty": "hard",
     "topic": "Engineering data analysis",
-    "reference": "Paired t-test",
+    "reference": "Hypothesis testing: sign test for paired data",
     "category": "problem",
     "math": true
   },
@@ -1810,12 +1727,12 @@
     "question": "In a hypothesis test conducted at a pre-specified significance level $\\alpha = 0.05$, what is the correct decision rule using the $p$-value?",
     "options": [
       "Reject $H_0$ if $p\\text{-value} > 0.05$",
-      "Reject $H_0$ if $p\\text{-value} \\le 0.05$",
-      "Accept $H_a$ only if $p\\text{-value} = 0.05$",
-      "Reject $H_0$ if $p\\text{-value} \\ge 0.95$"
+      "Reject $H_0$ if $p\\text{-value} \\le 0.025$",
+      "Reject $H_0$ if $p\\text{-value} \\le 0.10$",
+      "Reject $H_0$ if $p\\text{-value} \\le 0.05$"
     ],
-    "answer": 1,
-    "explanation": "The $p$-value is the probability of observing a test statistic at least as extreme as the sample result when $H_0$ is true; when $p\\text{-value} \\le \\alpha$, the data are sufficiently unlikely under $H_0$ to reject $H_0$. Requiring $p > 0.05$ or $p \\ge 0.95$ reverses the tail rule, and $p = 0.05$ is only the boundary.",
+    "answer": 3,
+    "explanation": "Reject $H_0$ when $p\\text{-value} \\le \\alpha = 0.05$. The rule $p > 0.05$ is reversed; $0.025$ halves $\\alpha$ again, although a two-tailed $p$-value already counts both tails; $0.10$ doubles the chosen significance level.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "p-value decision rule",
@@ -1960,15 +1877,15 @@
   },
   {
     "id": "emat-192",
-    "question": "An $R$ control chart monitors contact resistance in $n = 5$ subgroups with average range $\\bar{R} = 6.0\\text{ m}\\Omega$. Using $D_3 = 0$ and $D_4 = 2.114$, what is the upper control limit $\\text{UCL}_R$?",
+    "question": "An $R$ control chart monitors contact resistance in $n = 5$ subgroups with average range $\\bar{R} = 6.0\\text{ m}\\Omega$. Using $D_3 = 0$ and $D_4 = 2.114$ (and $A_2 = 0.577$), what is the upper control limit $\\text{UCL}_R$?",
     "options": [
-      "$18.00\\text{ m}\\Omega$",
-      "$8.11\\text{ m}\\Omega$",
+      "$3.46\\text{ m}\\Omega$",
+      "$9.46\\text{ m}\\Omega$",
       "$12.68\\text{ m}\\Omega$",
-      "$6.68\\text{ m}\\Omega$"
+      "$18.00\\text{ m}\\Omega$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\bar{R} = 6.0\\text{ m}\\Omega$, $D_4 = 2.114$\nFormula: $\\text{UCL}_R = D_4 \\bar{R}$\nSubstitution: $\\text{UCL}_R = 2.114(6.0)$\nAnswer: $12.68\\text{ m}\\Omega$\n$18.00\\text{ m}\\Omega$ multiplies $\\bar{R}$ by $3$; $8.11\\text{ m}\\Omega$ adds $\\bar{R} + D_4$; $6.68\\text{ m}\\Omega$ uses $(D_4 - 1)\\bar{R}$.",
+    "explanation": "Given: $\\bar{R} = 6.0\\text{ m}\\Omega$, $D_4 = 2.114$\nFormula: $\\text{UCL}_R = D_4 \\bar{R}$\nSubstitution: $\\text{UCL}_R = 2.114(6.0)$\nAnswer: $12.68\\text{ m}\\Omega$\n$18.00\\text{ m}\\Omega$ multiplies $\\bar{R}$ by $3$; $3.46\\text{ m}\\Omega$ uses the $\\bar{X}$-chart constant $A_2$ in place of $D_4$; $9.46\\text{ m}\\Omega$ computes $\\bar{R} + A_2\\bar{R}$, the form of an $\\bar{X}$-chart limit.",
     "difficulty": "easy",
     "topic": "Engineering data analysis",
     "reference": "Statistical process control: R chart",
@@ -2013,13 +1930,13 @@
     "id": "emat-195",
     "question": "What is the primary statistical purpose of randomizing the run order of experimental trials in an electrical laboratory test?",
     "options": [
-      "To guarantee that the sample mean of every treatment equals the population mean",
-      "To prevent lurking time-ordered variables from confounding treatment effects",
-      "To reduce the total number of runs required for a full factorial design",
-      "To ensure that the residuals follow an exact uniform distribution"
+      "To spread uncontrolled time effects, such as drift, so they are not confounded with treatments",
+      "To remove the need to replicate any treatment combination",
+      "To place a known nuisance factor, such as the operator, in its own sum of squares",
+      "To make the measurement error identical for every treatment"
     ],
-    "answer": 1,
-    "explanation": "Randomization averages out the effects of uncontrolled, time-ordered lurking variables (such as instrument drift or ambient temperature changes) so they do not systematically bias one treatment over another. It does not reduce run count, force sample means to equal population means, or make residuals uniform.",
+    "answer": 0,
+    "explanation": "Randomizing the run order spreads the effects of uncontrolled, time-ordered variables (instrument drift, ambient temperature) across treatments, so they do not bias one treatment over another. It does not replace replication, which estimates error. Putting a known factor in its own sum of squares is blocking, and randomization cannot force equal errors.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Randomization in design of experiments",
@@ -2030,13 +1947,13 @@
     "id": "emat-196",
     "question": "Why is it risky to use an empirical linear regression equation to predict equipment behavior far outside the observed range of the predictor variable $x$?",
     "options": [
-      "The slope $b$ automatically becomes zero outside the sampled interval",
+      "The least-squares slope is valid only at $\\bar{x}$ and at no other point",
       "The residual standard error $s_e$ decreases artificially at extreme values of $x$",
       "The linear trend observed within the sampled range may become nonlinear outside it",
       "The coefficient of determination $R^2$ must be recomputed for each new prediction"
     ],
     "answer": 2,
-    "explanation": "Extrapolation assumes the relationship remains linear beyond the observed data, which often fails in physical systems due to saturation, breakdown, or regime changes; additionally, prediction uncertainty grows rapidly away from $\\bar{x}$. The slope $b$ and $R^2$ are properties of the fitted dataset, not functions of the prediction point.",
+    "explanation": "Extrapolation assumes the relationship remains linear beyond the observed data, which often fails in physical systems due to saturation, breakdown, or regime changes; additionally, prediction uncertainty grows rapidly away from $\\bar{x}$. $R^2$ is a property of the fitted data and is not recomputed per prediction, and the fitted slope applies across the sampled range, not only at $\\bar{x}$.",
     "difficulty": "medium",
     "topic": "Engineering data analysis",
     "reference": "Extrapolation in regression",
