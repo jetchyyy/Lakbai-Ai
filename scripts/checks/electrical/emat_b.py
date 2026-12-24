@@ -344,3 +344,75 @@ def emat_166():
 def emat_169():
     s1, s2 = 6.0, 4.0
     return (s1**2) / (s2**2)
+
+
+def emat_171():
+    xbar, s, n, t_crit = 42.0, 9.0, 9.0, 2.306
+    return xbar + t_crit * s / sqrt(n)
+
+
+def emat_172():
+    from math import ceil
+    z, p_hat, e_margin = 1.96, 0.20, 0.04
+    return ceil((z**2) * p_hat * (1.0 - p_hat) / (e_margin**2))
+
+
+def emat_173():
+    from math import ceil
+    z, sigma, e_margin = 2.576, 6.0, 2.0
+    return ceil((z * sigma / e_margin) ** 2)
+
+
+def emat_174():
+    n, s, chi2_low = 20.0, 3.0, 8.91
+    return (n - 1.0) * (s**2) / chi2_low
+
+
+def emat_175():
+    mu0, xbar, s, n = 50000.0, 48200.0, 1500.0, 9.0
+    return abs(xbar - mu0) / (s / sqrt(n))
+
+
+def emat_176():
+    diffs = [4.0, 6.0, 5.0, 7.0, 3.0]
+    n = len(diffs)
+    dbar = sum(diffs) / n
+    sd = sqrt(sum((d - dbar) ** 2 for d in diffs) / (n - 1))
+    return dbar / (sd / sqrt(n))
+
+
+def emat_177():
+    n, x, p0 = 200.0, 36.0, 0.12
+    p_hat = x / n
+    return (p_hat - p0) / sqrt(p0 * (1.0 - p0) / n)
+
+
+def emat_178():
+    obs = [48.0, 52.0, 20.0]
+    ratios = [2.0, 3.0, 1.0]
+    total = sum(obs)
+    exp_counts = [total * r / sum(ratios) for r in ratios]
+    return sum(((o - e) ** 2) / e for o, e in zip(obs, exp_counts))
+
+
+def emat_179():
+    obs = [[12.0, 88.0], [28.0, 72.0]]
+    row_tot = [sum(r) for r in obs]
+    col_tot = [obs[0][j] + obs[1][j] for j in range(2)]
+    total = sum(row_tot)
+    chi2 = 0.0
+    for i in range(2):
+        for j in range(2):
+            e_ij = row_tot[i] * col_tot[j] / total
+            chi2 += ((obs[i][j] - e_ij) ** 2) / e_ij
+    return chi2
+
+
+def emat_180():
+    phi_z = 0.9842
+    return 2.0 * (1.0 - phi_z)
+
+
+def emat_181():
+    beta = 0.1963
+    return (1.0 - beta) * 100.0

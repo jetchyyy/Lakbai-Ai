@@ -1600,5 +1600,243 @@
     "reference": "Measurement bias vs random error",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-171",
+    "question": "Nine transformer oil dielectric breakdown tests give a sample mean of $42.0\\text{ kV}$ and sample standard deviation $s = 9.0\\text{ kV}$. Using $t_{0.025, 8} = 2.306$ (and $t_{0.05, 8} = 1.860$), what is the upper bound of the two-sided $95\\%$ confidence interval for the population mean breakdown voltage?",
+    "options": [
+      "$47.58\\text{ kV}$",
+      "$48.92\\text{ kV}$",
+      "$62.75\\text{ kV}$",
+      "$35.08\\text{ kV}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $n = 9$, $\\bar{x} = 42.0\\text{ kV}$, $s = 9.0\\text{ kV}$, $t_{0.025, 8} = 2.306$\nFormula: $\\text{UCL} = \\bar{x} + t_{\\alpha/2, n-1}\\dfrac{s}{\\sqrt{n}}$\nSubstitution: $\\text{UCL} = 42.0 + 2.306\\left(\\dfrac{9.0}{\\sqrt{9}}\\right) = 42.0 + 6.918$\nAnswer: $48.92\\text{ kV}$\n$47.58\\text{ kV}$ uses the one-sided $95\\%$ value $t_{0.05, 8} = 1.860$; $62.75\\text{ kV}$ omits $\\sqrt{n}$ in the denominator; $35.08\\text{ kV}$ computes the lower confidence bound instead of the upper bound.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "One-sample t confidence interval",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-172",
+    "question": "A utility wants to estimate the proportion of smart meters with firmware faults within a margin of error $E = 0.04$ at $95\\%$ confidence ($z_{0.025} = 1.96$). A pilot study suggests $\\hat{p} = 0.20$. What minimum sample size $n$ is required?",
+    "options": [
+      "$601$",
+      "$481$",
+      "$385$",
+      "$196$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $E = 0.04$, $z_{0.025} = 1.96$, $\\hat{p} = 0.20$\nFormula: $n = \\left\\lceil \\dfrac{z_{\\alpha/2}^2 \\hat{p}(1 - \\hat{p})}{E^2} \\right\\rceil$\nSubstitution: $n = \\left\\lceil \\dfrac{(1.96)^2 (0.20)(0.80)}{(0.04)^2} \\right\\rceil = \\lceil 384.16 \\rceil$\nAnswer: $385$\n$601$ uses the worst-case $\\hat{p} = 0.50$ instead of the pilot estimate $0.20$; $481$ omits the $(1 - \\hat{p})$ factor; $196$ forgets to square $z_{0.025} = 1.96$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Sample size for a proportion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-173",
+    "question": "An engineer wants to estimate the mean peak winding temperature of substation transformers within $E = 2.0^\\circ\\text{C}$ at $99\\%$ confidence ($z_{0.005} = 2.576$, $z_{0.025} = 1.960$). From historical records, $\\sigma = 6.0^\\circ\\text{C}$. What minimum sample size $n$ is needed?",
+    "options": [
+      "$35$",
+      "$20$",
+      "$15$",
+      "$60$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $E = 2.0^\\circ\\text{C}$, $\\sigma = 6.0^\\circ\\text{C}$, $z_{0.005} = 2.576$\nFormula: $n = \\left\\lceil \\left(\\dfrac{z_{\\alpha/2}\\sigma}{E}\\right)^2 \\right\\rceil$\nSubstitution: $n = \\left\\lceil \\left(\\dfrac{2.576 \\times 6.0}{2.0}\\right)^2 \\right\\rceil = \\lceil 59.72 \\rceil$\nAnswer: $60$\n$35$ uses the $95\\%$ critical value $z_{0.025} = 1.960$; $20$ forgets to square $\\sigma / E$; $15$ uses the total interval width $2E = 4.0^\\circ\\text{C}$ in place of $E$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Sample size for a population mean",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-174",
+    "question": "A random sample of $n = 20$ precision resistors yields a sample standard deviation $s = 3.0\\text{ }\\Omega$. Assuming normality and using $\\chi^2_{0.025, 19} = 32.85$ and $\\chi^2_{0.975, 19} = 8.91$, what is the upper limit of the $95\\%$ confidence interval for the population variance $\\sigma^2$?",
+    "options": [
+      "$19.19\\text{ }\\Omega^2$",
+      "$5.21\\text{ }\\Omega^2$",
+      "$20.20\\text{ }\\Omega^2$",
+      "$6.40\\text{ }\\Omega^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n = 20$, $s = 3.0\\text{ }\\Omega$, $\\chi^2_{0.975, 19} = 8.91$, $\\chi^2_{0.025, 19} = 32.85$\nFormula: $\\text{UCL} = \\dfrac{(n - 1)s^2}{\\chi^2_{1 - \\alpha/2, n-1}}$\nSubstitution: $\\text{UCL} = \\dfrac{19(3.0)^2}{8.91} = \\dfrac{171}{8.91}$\nAnswer: $19.19\\text{ }\\Omega^2$\n$5.21\\text{ }\\Omega^2$ divides by $\\chi^2_{0.025, 19} = 32.85$ (giving the lower limit); $20.20\\text{ }\\Omega^2$ uses $n = 20$ instead of $n - 1 = 19$; $6.40\\text{ }\\Omega^2$ uses $s = 3.0$ without squaring it.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Confidence interval for variance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-175",
+    "question": "A manufacturer claims LED streetlamps have mean lifetime $\\mu = 50{,}000\\text{ h}$. A random sample of $n = 9$ lamps gives $\\bar{x} = 48{,}200\\text{ h}$ and $s = 1{,}500\\text{ h}$. What is the magnitude $|t|$ of the one-sample $t$-test statistic?",
+    "options": [
+      "$1.20$",
+      "$3.60$",
+      "$10.80$",
+      "$3.39$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\mu_0 = 50{,}000\\text{ h}$, $\\bar{x} = 48{,}200\\text{ h}$, $s = 1{,}500\\text{ h}$, $n = 9$\nFormula: $|t| = \\dfrac{|\\bar{x} - \\mu_0|}{s / \\sqrt{n}}$\nSubstitution: $|t| = \\dfrac{|48{,}200 - 50{,}000|}{1{,}500 / \\sqrt{9}} = \\dfrac{1{,}800}{500}$\nAnswer: $|t| = 3.60$\n$1.20$ omits $\\sqrt{n}$ in the denominator; $10.80$ divides $s$ by $n = 9$ instead of $\\sqrt{n} = 3$; $3.39$ divides $s$ by $\\sqrt{n - 1} = \\sqrt{8}$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "One-sample t-test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-176",
+    "question": "Power-factor correction capacitors are installed on $n = 5$ industrial feeders. The observed reductions in apparent power demand (before minus after, in $\\text{kVA}$) are $4.0, 6.0, 5.0, 7.0,\\text{ and } 3.0$. Testing $H_0: \\mu_d = 0$, what is the paired $t$-test statistic?",
+    "options": [
+      "$3.162$",
+      "$15.811$",
+      "$7.071$",
+      "$7.906$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $d = \\{4.0, 6.0, 5.0, 7.0, 3.0\\}$ ($n = 5$)\nFormula: $\\bar{d} = \\dfrac{\\sum d_i}{n}$, $s_d = \\sqrt{\\dfrac{\\sum (d_i - \\bar{d})^2}{n - 1}}$, $t = \\dfrac{\\bar{d}}{s_d / \\sqrt{n}}$\nSubstitution: $\\bar{d} = 5.0\\text{ kVA}$; $s_d = \\sqrt{\\dfrac{1 + 1 + 0 + 4 + 4}{4}} = \\sqrt{2.5} \\approx 1.581\\text{ kVA}$; $t = \\dfrac{5.0}{\\sqrt{2.5}/\\sqrt{5}} = 5\\sqrt{2}$\nAnswer: $t = 7.071$\n$3.162$ omits $\\sqrt{n}$ in the standard error; $15.811$ divides $s_d$ by $n = 5$ instead of $\\sqrt{5}$; $7.906$ divides $\\sum(d_i - \\bar{d})^2$ by $n = 5$ instead of $n - 1 = 4$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Paired t-test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-177",
+    "question": "In a sample of $n = 200$ molded-case circuit breakers, $36$ fail a thermal-trip calibration check ($\\hat{p} = 0.18$). Testing $H_0: p = 0.12$ against $H_a: p > 0.12$ using the standard score $z$-test, what is the test statistic $z$?",
+    "options": [
+      "$2.21$",
+      "$7.07$",
+      "$1.70$",
+      "$2.61$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n = 200$, $\\hat{p} = 36/200 = 0.18$, $p_0 = 0.12$\nFormula: $z = \\dfrac{\\hat{p} - p_0}{\\sqrt{p_0(1 - p_0)/n}}$\nSubstitution: $z = \\dfrac{0.18 - 0.12}{\\sqrt{0.12(0.88)/200}} = \\dfrac{0.06}{0.02298}$\nAnswer: $z = 2.61$\n$2.21$ uses $\\hat{p}(1 - \\hat{p})$ instead of $p_0(1 - p_0)$ in the standard error; $7.07$ uses $p_0/\\sqrt{n}$ instead of $\\sqrt{p_0(1 - p_0)/n}$; $1.70$ uses the worst-case $\\sqrt{0.25/200}$.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "One-sample proportion z-test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-178",
+    "question": "Across $120$ distribution outage events, historical records predict causes in the ratio $2:3:1$ for Equipment, Weather, and Human error. A recent audit observes $(48, 52, 20)$ events respectively. What is the chi-square goodness-of-fit statistic $\\chi^2$?",
+    "options": [
+      "$2.67$",
+      "$2.56$",
+      "$15.20$",
+      "$1.07$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $N = 120$, ratio $2:3:1 \\implies E = (40, 60, 20)$, $O = (48, 52, 20)$\nFormula: $\\chi^2 = \\sum \\dfrac{(O_i - E_i)^2}{E_i}$\nSubstitution: $\\chi^2 = \\dfrac{(48 - 40)^2}{40} + \\dfrac{(52 - 60)^2}{60} + \\dfrac{(20 - 20)^2}{20} = 1.60 + 1.067 + 0$\nAnswer: $\\chi^2 = 2.67$\n$2.56$ divides $(O_i - E_i)^2$ by the observed counts $O_i$ instead of $E_i$; $15.20$ assumes equal expected counts $(40, 40, 40)$; $1.07$ divides $\\sum(O_i - E_i)^2$ by $N = 120$ instead of each $E_i$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Chi-square goodness-of-fit test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-179",
+    "question": "Two suppliers each provide $100$ porcelain insulators for a high-voltage line test: $12$ from Supplier A fail and $28$ from Supplier B fail (the rest pass). Testing independence between supplier and failure without Yates's correction, what is the $\\chi^2$ test statistic?",
+    "options": [
+      "$6.40$",
+      "$8.00$",
+      "$4.00$",
+      "$7.03$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $2\\times 2$ table $O = [[12, 88], [28, 72]]$, row totals $100, 100$, column totals $40, 160$\nFormula: $E_{ij} = \\dfrac{R_i C_j}{N}$, $\\chi^2 = \\sum \\dfrac{(O_{ij} - E_{ij})^2}{E_{ij}}$\nSubstitution: $E = [[20, 80], [20, 80]]$; $\\chi^2 = \\dfrac{(-8)^2}{20} + \\dfrac{8^2}{80} + \\dfrac{8^2}{20} + \\dfrac{(-8)^2}{80} = 3.2 + 0.8 + 3.2 + 0.8$\nAnswer: $\\chi^2 = 8.00$\n$6.40$ sums only the two failure cells; $4.00$ sums only Supplier A's row; $7.03$ applies Yates's continuity correction ($7.5^2$ instead of $8^2$).",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Chi-square test of independence",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-180",
+    "question": "A two-sided $z$-test for mean substation power factor yields a test statistic $z = 2.15$. Using $\\Phi(2.15) = 0.9842$, what is the two-tailed $p$-value?",
+    "options": [
+      "$0.0158$",
+      "$0.9842$",
+      "$0.0316$",
+      "$0.9684$"
+    ],
+    "answer": 2,
+    "explanation": "Given: two-sided $z$-test with $z = 2.15$, $\\Phi(2.15) = 0.9842$\nFormula: $p\\text{-value} = 2\\left[1 - \\Phi(|z|)\\right]$\nSubstitution: $p\\text{-value} = 2(1 - 0.9842) = 2(0.0158)$\nAnswer: $0.0316$\n$0.0158$ computes the one-tailed $p$-value without multiplying by $2$; $0.9842$ reports $\\Phi(2.15)$ directly; $0.9684$ computes $2\\Phi(2.15) - 1$ (the central probability between $-2.15$ and $+2.15$).",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Two-tailed p-value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-181",
+    "question": "To test $H_0: \\mu = 100\\text{ V}$ against $H_a: \\mu > 100\\text{ V}$ at $\\alpha = 0.05$ ($z_{0.05} = 1.645$) with $n = 25$ and $\\sigma = 10\\text{ V}$, the rejection region is $\\bar{X} > 103.29\\text{ V}$. If the true mean is $\\mu_1 = 105\\text{ V}$, using $\\Phi(-0.855) = 0.1963$ and $\\Phi(2.50) = 0.9938$, what is the statistical power of the test?",
+    "options": [
+      "$19.63\\%$",
+      "$95.00\\%$",
+      "$99.38\\%$",
+      "$80.37\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: rejection region $\\bar{X} > 103.29\\text{ V}$, $\\mu_1 = 105\\text{ V}$, $\\text{SE} = 10/\\sqrt{25} = 2.0\\text{ V}$\nFormula: $\\beta = P(\\bar{X} \\le 103.29 \\mid \\mu = 105) = \\Phi\\left(\\dfrac{103.29 - 105}{2.0}\\right)$, $\\text{power} = 1 - \\beta$\nSubstitution: $z = \\dfrac{-1.71}{2.0} = -0.855$; $\\beta = \\Phi(-0.855) = 0.1963$; $\\text{power} = 1 - 0.1963$\nAnswer: $80.37\\%$\n$19.63\\%$ is the Type II error probability $\\beta$ instead of $1 - \\beta$; $95.00\\%$ is $1 - \\alpha$; $99.38\\%$ uses $z = (105 - 100)/2 = 2.50$ instead of comparing $\\mu_1$ to the critical boundary $103.29\\text{ V}$.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Statistical power and Type II error",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-182",
+    "question": "Holding the confidence level and population standard deviation $\\sigma$ constant, how does the total width of a $z$-confidence interval for $\\mu$ change when the sample size $n$ is quadrupled ($4n$)?",
+    "options": [
+      "It is cut in half",
+      "It is reduced to one-fourth",
+      "It is doubled",
+      "It remains unchanged"
+    ],
+    "answer": 0,
+    "explanation": "The confidence interval width is $2 z_{\\alpha/2} \\sigma / \\sqrt{n}$. Replacing $n$ with $4n$ multiplies $\\sqrt{n}$ by $2$, which cuts the width in half. Dividing by $4$ forgets the square root on $n$; doubling or leaving it unchanged misstates the dependence on $n$.",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Confidence interval precision",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-183",
+    "question": "In a hypothesis test conducted at a pre-specified significance level $\\alpha = 0.05$, what is the correct decision rule using the $p$-value?",
+    "options": [
+      "Reject $H_0$ if $p\\text{-value} > 0.05$",
+      "Reject $H_0$ if $p\\text{-value} \\le 0.05$",
+      "Accept $H_a$ only if $p\\text{-value} = 0.05$",
+      "Reject $H_0$ if $p\\text{-value} \\ge 0.95$"
+    ],
+    "answer": 1,
+    "explanation": "The $p$-value is the probability of observing a test statistic at least as extreme as the sample result when $H_0$ is true; when $p\\text{-value} \\le \\alpha$, the data are sufficiently unlikely under $H_0$ to reject $H_0$. Requiring $p > 0.05$ or $p \\ge 0.95$ reverses the tail rule, and $p = 0.05$ is only the boundary.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "p-value decision rule",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-184",
+    "question": "A chi-square test of independence is performed on a contingency table classifying $4$ substations across $3$ fault types. How many degrees of freedom does the $\\chi^2$ test statistic have?",
+    "options": [
+      "$12$",
+      "$7$",
+      "$6$",
+      "$11$"
+    ],
+    "answer": 2,
+    "explanation": "For an $r \\times c$ contingency table, the degrees of freedom are $\\nu = (r - 1)(c - 1) = (4 - 1)(3 - 1) = 6$. $12$ is the total cell count $rc$; $7$ is $r + c$; $11$ is $rc - 1$ (which applies to a 1-D goodness-of-fit test with $12$ categories and no estimated parameters).",
+    "difficulty": "easy",
+    "topic": "Engineering data analysis",
+    "reference": "Contingency table degrees of freedom",
+    "category": "theory",
+    "math": true
   }
 ]
