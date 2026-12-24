@@ -190,9 +190,9 @@ def esas_165():
 
 
 def esas_166():
-    kwh_day = 300*1000*24
-    heat = kwh_day*10500
-    return heat/22000/1000
+    p1, v1, p2, n = 800, 0.05, 200, 1.3
+    v2 = v1*(p1/p2)**(1/n)
+    return (p1*v1 - p2*v2)/(n - 1)
 
 
 def esas_167():
