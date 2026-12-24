@@ -1,0 +1,240 @@
+[
+  {
+    "id": "emat-001",
+    "question": "An AC load with impedance $Z = 12 + j16\\ \\Omega$ is connected across a $230\\text{ V}$ RMS, $60\\text{ Hz}$ single-phase source. What is the magnitude of the current drawn by the load?",
+    "options": [
+      "$11.5\\text{ A}$",
+      "$19.2\\text{ A}$",
+      "$14.4\\text{ A}$",
+      "$8.21\\text{ A}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = 230\\text{ V}$, $Z = 12 + j16\\ \\Omega$\nFormula: $|Z| = \\sqrt{R^2 + X^2}$, $I = \\dfrac{V}{|Z|}$\nSubstitution: $|Z| = \\sqrt{12^2 + 16^2} = 20.0\\ \\Omega$; $I = \\dfrac{230}{20.0}$\nAnswer: $11.5\\text{ A}$\n$19.2\\text{ A}$ divides by the resistance $12\\ \\Omega$ alone; $14.4\\text{ A}$ divides by the reactance $16\\ \\Omega$ alone; $8.21\\text{ A}$ adds $12 + 16 = 28\\ \\Omega$ instead of taking the phasor magnitude.",
+    "difficulty": "easy",
+    "topic": "Algebra and complex numbers",
+    "reference": "Complex numbers: modulus and AC impedance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-002",
+    "question": "Two impedances $Z_1 = 6 + j8\\ \\Omega$ and $Z_2 = 10 - j5\\ \\Omega$ are connected in parallel. What is the equivalent resistance (the real part of $Z_{\\text{eq}} = \\frac{Z_1 Z_2}{Z_1 + Z_2}$)?",
+    "options": [
+      "$3.75\\ \\Omega$",
+      "$6.60\\ \\Omega$",
+      "$5.28\\ \\Omega$",
+      "$16.0\\ \\Omega$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $Z_1 = 6 + j8\\ \\Omega$, $Z_2 = 10 - j5\\ \\Omega$\nFormula: $Z_{\\text{eq}} = \\dfrac{Z_1 Z_2}{Z_1 + Z_2}$\nSubstitution: $Z_1 Z_2 = 100 + j50$; $Z_1 + Z_2 = 16 + j3$; $Z_{\\text{eq}} = \\dfrac{(100 + j50)(16 - j3)}{16^2 + 3^2} = \\dfrac{1750 + j500}{265} = 6.60 + j1.89\\ \\Omega$\nAnswer: $6.60\\ \\Omega$\n$3.75\\ \\Omega$ takes the parallel combination of the real parts $6 \\parallel 10$ only; $5.28\\ \\Omega$ takes the parallel combination of the magnitudes $|Z_1| \\parallel |Z_2|$; $16.0\\ \\Omega$ adds the real parts as if the impedances were in series.",
+    "difficulty": "medium",
+    "topic": "Algebra and complex numbers",
+    "reference": "Complex numbers: division and rationalization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-003",
+    "question": "What is the real part of the complex number $z = (-1 + j\\sqrt{3})^4$?",
+    "options": [
+      "$8.00$",
+      "$16.0$",
+      "$-8.00$",
+      "$-16.0$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $z_0 = -1 + j\\sqrt{3}$, exponent $n = 4$\nFormula: $z_0 = r(\\cos\\theta + j\\sin\\theta)$, $\\text{Re}(z_0^n) = r^n \\cos(n\\theta)$\nSubstitution: $r = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = 2$, $\\theta = 120^\\circ$; $z_0^4 = 2^4(\\cos 480^\\circ + j\\sin 480^\\circ) = 16\\cos 120^\\circ + j16\\sin 120^\\circ$\nAnswer: $-8.00$\n$8.00$ drops the negative sign on $\\cos 120^\\circ$; $16.0$ gives the modulus $|z| = 2^4$ instead of the real part; $-16.0$ uses $\\cos 180^\\circ$ by taking the angle as $45^\\circ$ or $135^\\circ$ incorrectly.",
+    "difficulty": "medium",
+    "topic": "Algebra and complex numbers",
+    "reference": "De Moivre's theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-004",
+    "question": "An audio amplifier stage delivers $32\\text{ W}$ to a speaker when driven by an input signal of $40\\text{ mW}$. Using $G_{\\text{dB}} = 10\\log_{10}(P_{\\text{out}}/P_{\\text{in}})$, what is the power gain in decibels?",
+    "options": [
+      "$58.06\\text{ dB}$",
+      "$19.03\\text{ dB}$",
+      "$66.85\\text{ dB}$",
+      "$29.03\\text{ dB}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P_{\\text{out}} = 32\\text{ W}$, $P_{\\text{in}} = 40\\text{ mW} = 0.040\\text{ W}$\nFormula: $G_{\\text{dB}} = 10\\log_{10}\\left(\\dfrac{P_{\\text{out}}}{P_{\\text{in}}}\\right)$\nSubstitution: $G_{\\text{dB}} = 10\\log_{10}\\left(\\dfrac{32}{0.040}\\right) = 10\\log_{10}(800)$\nAnswer: $29.03\\text{ dB}$\n$58.06\\text{ dB}$ uses the voltage gain factor $20$ instead of $10$; $19.03\\text{ dB}$ converts $40\\text{ mW}$ to $0.40\\text{ W}$ instead of $0.040\\text{ W}$; $66.85\\text{ dB}$ uses the natural logarithm $\\ln(800)$ instead of $\\log_{10}(800)$.",
+    "difficulty": "medium",
+    "topic": "Algebra and complex numbers",
+    "reference": "Logarithms: decibel power gain",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-005",
+    "question": "Crew A can pull and terminate a feeder cable run in $6\\text{ hours}$ working alone, and Crew B can complete the same run in $9\\text{ hours}$ working alone. Both crews work together for $2\\text{ hours}$, after which Crew A leaves and Crew B finishes alone. How many additional hours does Crew B need to finish?",
+    "options": [
+      "$4.00\\text{ hours}$",
+      "$2.67\\text{ hours}$",
+      "$6.00\\text{ hours}$",
+      "$3.60\\text{ hours}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: Crew A rate $1/6\\text{ job/h}$, Crew B rate $1/9\\text{ job/h}$, together for $2\\text{ h}$\nFormula: $\\text{Work remaining} = 1 - t\\left(\\frac{1}{6} + \\frac{1}{9}\\right)$; $t_B = \\frac{\\text{Work remaining}}{1/9}$\nSubstitution: $\\text{Work done} = 2\\left(\\frac{5}{18}\\right) = \\frac{5}{9}$; remaining $= \\frac{4}{9}$; $t_B = \\frac{4/9}{1/9}$\nAnswer: $t_B = 4.00\\text{ hours}$\n$2.67\\text{ hours}$ divides the remaining work by Crew A's rate; $3.60\\text{ hours}$ is the total time if both crews worked together for the whole job; $6.00\\text{ hours}$ includes the initial $2\\text{ hours}$ already worked.",
+    "difficulty": "easy",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra: combined work rate problems",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-006",
+    "question": "Mesh analysis of a two-loop DC circuit yields the equations $12I_1 - 4I_2 = 28$ and $-4I_1 + 10I_2 = 8$, where $I_1$ and $I_2$ are in amperes. What is the mesh current $I_2$?",
+    "options": [
+      "$3.00\\text{ A}$",
+      "$2.00\\text{ A}$",
+      "$0.31\\text{ A}$",
+      "$1.50\\text{ A}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $12I_1 - 4I_2 = 28$, $-4I_1 + 10I_2 = 8$\nFormula: By Cramer's rule, $I_2 = \\dfrac{\\det\\begin{pmatrix}12 & 28 \\\\ -4 & 8\\end{pmatrix}}{\\det\\begin{pmatrix}12 & -4 \\\\ -4 & 10\\end{pmatrix}}$\nSubstitution: $\\Delta = 12(10) - (-4)(-4) = 104$; $\\Delta_2 = 12(8) - 28(-4) = 96 + 112 = 208$; $I_2 = \\dfrac{208}{104}$\nAnswer: $2.00\\text{ A}$\n$3.00\\text{ A}$ is $I_1$; $0.31\\text{ A}$ subtracts $96 - 112 = -16$ (and drops the sign or takes $32/104$) by missing the negative sign in $-4$; $1.50\\text{ A}$ uses $\\Delta = 12(10) + 16 = 136$ (approx $208/136 = 1.53$).",
+    "difficulty": "medium",
+    "topic": "Algebra and complex numbers",
+    "reference": "Linear algebra: determinants and Cramer's rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-007",
+    "question": "In the partial fraction expansion $\\dfrac{2s^2 + 5s + 9}{(s + 1)(s + 2)^2} = \\dfrac{A}{s + 1} + \\dfrac{B}{s + 2} + \\dfrac{C}{(s + 2)^2}$, what is the value of $B$?",
+    "options": [
+      "$6.00$",
+      "$-7.00$",
+      "$-4.00$",
+      "$4.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\dfrac{2s^2 + 5s + 9}{(s + 1)(s + 2)^2} = \\dfrac{A}{s + 1} + \\dfrac{B}{s + 2} + \\dfrac{C}{(s + 2)^2}$\nFormula: Multiply through by $(s + 1)(s + 2)^2$: $2s^2 + 5s + 9 = A(s + 2)^2 + B(s + 1)(s + 2) + C(s + 1)$\nSubstitution: Setting $s = -1$ gives $2 - 5 + 9 = A(1)^2 \\implies A = 6$; comparing $s^2$ coefficients gives $A + B = 2$, so $B = 2 - 6$\nAnswer: $-4.00$\n$6.00$ is the coefficient $A$; $-7.00$ is the coefficient $C$ found at $s = -2$; $4.00$ reverses the sign when solving $A + B = 2$.",
+    "difficulty": "hard",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra: partial fraction decomposition",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-008",
+    "question": "A stepped resistive attenuator reduces a signal voltage by a constant ratio $r$ at each stage. The output voltage after the $2$nd stage is $18.0\\text{ V}$, and after the $5$th stage it is $5.333\\text{ V}$ (exact $16/3\\text{ V}$). What was the initial input voltage before the $1$st stage?",
+    "options": [
+      "$27.0\\text{ V}$",
+      "$60.8\\text{ V}$",
+      "$8.00\\text{ V}$",
+      "$40.5\\text{ V}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V_2 = 18.0\\text{ V}$, $V_5 = 16/3\\text{ V}$\nFormula: $V_n = V_0 r^n$, so $r^3 = \\dfrac{V_5}{V_2}$ and $V_0 = \\dfrac{V_2}{r^2}$\nSubstitution: $r^3 = \\dfrac{16/3}{18} = \\dfrac{8}{27} \\implies r = \\dfrac{2}{3}$; $V_0 = \\dfrac{18.0}{(2/3)^2} = \\dfrac{18.0}{4/9}$\nAnswer: $40.5\\text{ V}$\n$27.0\\text{ V}$ divides $V_2$ by $r$ once ($V_1$) instead of $r^2$; $60.8\\text{ V}$ divides $V_2$ by $r^3$ as if $18.0\\text{ V}$ were $V_3$; $8.00\\text{ V}$ multiplies $18.0$ by $(2/3)^2$ instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra: geometric progression",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-009",
+    "question": "For the quadratic equation $2x^2 - kx + 16 = 0$ with $k > 0$, one root is twice the other. What is the value of $k$?",
+    "options": [
+      "$12.0$",
+      "$6.00$",
+      "$8.00$",
+      "$24.0$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $2x^2 - kx + 16 = 0$, roots $r$ and $2r$, $k > 0$\nFormula: Sum of roots $r + 2r = \\dfrac{k}{2}$; product of roots $r(2r) = \\dfrac{16}{2} = 8$\nSubstitution: $2r^2 = 8 \\implies r = 2$ (taking $r > 0$ since $k > 0$); $3r = 6 = \\dfrac{k}{2}$\nAnswer: $12.0$\n$6.00$ forgets to multiply $3r$ by $2$ (treats the leading coefficient as $1$); $8.00$ takes the product $16/2$ as $k$; $24.0$ solves $r^2 = 16 \\implies r = 4$ without dividing the constant term by $2$.",
+    "difficulty": "hard",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra: Vieta's formulas",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-010",
+    "question": "What is the constant term (the term independent of $x$) in the binomial expansion of $\\left(2x - \\dfrac{1}{x^2}\\right)^9$?",
+    "options": [
+      "$5{,}376$",
+      "$-5{,}376$",
+      "$-672$",
+      "$672$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\left(2x - x^{-2}\\right)^9$\nFormula: General term $T_{r+1} = \\binom{9}{r}(2x)^{9-r}(-x^{-2})^r = \\binom{9}{r} 2^{9-r}(-1)^r x^{9-3r}$\nSubstitution: Setting $9 - 3r = 0$ gives $r = 3$; $T_4 = \\binom{9}{3}(2)^6(-1)^3 = 84(64)(-1)$\nAnswer: $-5{,}376$\n$5{,}376$ drops the negative sign from $(-1)^3$; $-672$ swaps the exponents and computes $\\binom{9}{3}(2)^3(-1)^3$; $672$ uses $r = 6$ instead of $r = 3$.",
+    "difficulty": "medium",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra: binomial theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-011",
+    "question": "A rectangular substation equipment yard has a perimeter of $140\\text{ m}$ and an area of $1{,}200\\text{ m}^2$. What is the length of its shorter side?",
+    "options": [
+      "$40.0\\text{ m}$",
+      "$20.0\\text{ m}$",
+      "$35.0\\text{ m}$",
+      "$30.0\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $2(w + l) = 140\\text{ m} \\implies w + l = 70\\text{ m}$, $wl = 1{,}200\\text{ m}^2$\nFormula: $w(70 - w) = 1200 \\implies w^2 - 70w + 1200 = 0$\nSubstitution: $(w - 30)(w - 40) = 0$, so $w = 30\\text{ m}$ and $l = 40\\text{ m}$\nAnswer: $30.0\\text{ m}$\n$20.0\\text{ m}$ pairs with $50\\text{ m}$ to give $1{,}000\\text{ m}^2$ instead of $1{,}200\\text{ m}^2$; $35.0\\text{ m}$ assumes a square yard ($140/4$); $40.0\\text{ m}$ is the longer side.",
+    "difficulty": "easy",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra: quadratic equations from perimeter and area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-012",
+    "question": "What is the result of multiplying a nonzero complex number $z = a + jb$ by its complex conjugate $z^* = a - jb$?",
+    "options": [
+      "A purely imaginary number $j(a^2 - b^2)$",
+      "A real number equal to $a^2 - b^2$",
+      "A real number equal to $a^2 + b^2$",
+      "A complex number with phase angle $2\\theta$"
+    ],
+    "answer": 2,
+    "explanation": "Multiplying $z = a + jb$ by $z^* = a - jb$ gives $z z^* = a^2 - j^2 b^2 = a^2 + b^2$ because $j^2 = -1$, which is a real number equal to $|z|^2$.\n$a^2 - b^2$ forgets that $j^2 = -1$; $j(a^2 - b^2)$ confuses the product with the difference $z^2 - (z^*)^2$; phase angle $2\\theta$ applies to $z^2$, whereas $zz^*$ has zero phase angle.",
+    "difficulty": "easy",
+    "topic": "Algebra and complex numbers",
+    "reference": "Complex numbers: conjugate product",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-013",
+    "question": "For a quadratic equation $ax^2 + bx + c = 0$ with real coefficients ($a \\neq 0$), under what condition are the two roots complex conjugates with nonzero imaginary parts?",
+    "options": [
+      "$b^2 - 4ac < 0$",
+      "$b^2 - 4ac = 0$",
+      "$b^2 - 4ac > 0$",
+      "$b^2 + 4ac < 0$"
+    ],
+    "answer": 0,
+    "explanation": "In the quadratic formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$, a negative discriminant $b^2 - 4ac < 0$ produces a nonzero imaginary square root, giving a complex conjugate pair.\n$b^2 - 4ac = 0$ gives one repeated real root; $b^2 - 4ac > 0$ gives two distinct real roots; $b^2 + 4ac < 0$ has the wrong sign in the discriminant.",
+    "difficulty": "easy",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra: discriminant of a quadratic equation",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-014",
+    "question": "In nodal analysis of a linear resistive network, the conductance matrix equation $G\\mathbf{v} = \\mathbf{i}$ fails to have a unique solution when which condition holds?",
+    "options": [
+      "The matrix $G$ is symmetric",
+      "The determinant $\\det(G)$ equals zero",
+      "All diagonal entries of $G$ are positive",
+      "The current vector $\\mathbf{i}$ has a zero entry"
+    ],
+    "answer": 1,
+    "explanation": "A square linear system $G\\mathbf{v} = \\mathbf{i}$ has a unique solution if and only if $G$ is invertible, which fails when $\\det(G) = 0$ (meaning $G$ is singular).\nSymmetry and positive diagonal entries are typical of nodal conductance matrices with a reference node and do not prevent a unique solution; a zero entry in $\\mathbf{i}$ simply means no external current source is connected at that node.",
+    "difficulty": "medium",
+    "topic": "Algebra and complex numbers",
+    "reference": "Linear algebra: invertibility and determinants",
+    "category": "theory",
+    "math": true
+  }
+]
