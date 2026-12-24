@@ -162,3 +162,63 @@ def esas_159():
     M = R*0.60*1000
     I = 90*110**3/12
     return M*55/I
+
+
+def esas_161():
+    return 15.0*(57+273)/(27+273)
+
+
+def esas_162():
+    density = 101/(0.287*(25+273))
+    return density*0.8
+
+
+def esas_163():
+    du1 = 50 - 32
+    du2 = 0 + 12
+    return du1 + du2
+
+
+def esas_164():
+    eta = (527-27)/(527+273)
+    return 1.0/eta
+
+
+def esas_165():
+    w = 14/3.2
+    return 14 + w
+
+
+def esas_166():
+    kwh_day = 300*1000*24
+    heat = kwh_day*10500
+    return heat/22000/1000
+
+
+def esas_167():
+    return 100*(1*3600)/9000
+
+
+def esas_168():
+    p2 = 100*8**1.4
+    return 300*p2*(1/8)/100
+
+
+def esas_169():
+    n = 20000
+    dv = (0.06-0.02)/n
+    return sum(600*0.02/(0.02+(i+0.5)*dv)*dv for i in range(n))
+
+
+def esas_170():
+    return 9.0/4.186/(36-28)
+
+
+def esas_171():
+    R = 0.025/(0.04*2)
+    return (45-25)/R
+
+
+def esas_176():
+    T2_over_T1 = 9**0.4
+    return 100*(1 - 1/T2_over_T1)
