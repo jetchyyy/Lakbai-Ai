@@ -1,0 +1,940 @@
+[
+ {
+  "id": "cstr-b03-039",
+  "question": "A brace is bolted to a $10\\text{ mm}$ A36 gusset ($F_y = 248\\text{ MPa}$) by two lines of four bolts, gage $80\\text{ mm}$ and pitch $70\\text{ mm}$, as shown. The gusset's effective (Whitmore) width is found by spreading lines at $30^\\circ$ from the outer bolts of the first row to the last row. What is the design yield strength on that width, with $\\phi = 0.90$?",
+  "options": [
+   "$720\\text{ kN}$",
+   "$800\\text{ kN}$",
+   "$900\\text{ kN}$",
+   "$449\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: connection length $= 3(70) = 210\\text{ mm}$\nFormula: $b_w = g + 2L\\tan 30^\\circ$; $\\phi R_n = \\phi F_y b_w t$\nSubstitution: $b_w = 80 + 2(210)(0.5774) = 322\\text{ mm}$; $\\phi R_n = 0.90(248)(322.5)(10)$\nAnswer: $720\\text{ kN}$\n449 spreads on one side only. 900 counts four pitches instead of three. 800 omits $\\phi$.",
+  "difficulty": "medium",
+  "topic": "Tension members and connections",
+  "reference": "Whitmore section of gusset plates",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "connection",
+   "plate": {
+    "width": 330,
+    "height": 420,
+    "label": "10 mm gusset"
+   },
+   "bolts": [
+    {
+     "x": 60,
+     "y": 170
+    },
+    {
+     "x": 60,
+     "y": 250
+    },
+    {
+     "x": 130,
+     "y": 170
+    },
+    {
+     "x": 130,
+     "y": 250
+    },
+    {
+     "x": 200,
+     "y": 170
+    },
+    {
+     "x": 200,
+     "y": 250
+    },
+    {
+     "x": 270,
+     "y": 170
+    },
+    {
+     "x": 270,
+     "y": 250
+    }
+   ],
+   "boltDia": 20,
+   "load": {
+    "x": 0,
+    "y": 210,
+    "dir": "left",
+    "label": "T"
+   }
+  }
+ },
+ {
+  "id": "cstr-b03-040",
+  "question": "A beam fixed at both ends spans $8\\text{ m}$ and carries a factored uniform load of $60\\text{ kN/m}$, so elastic analysis gives end moments of $wL^2/12$ and a midspan moment of $wL^2/24$. The end sections are designed with $\\epsilon_t = 0.024$. NSCP 2015 lets a support moment be reduced by up to $1000\\epsilon_t$ percent, but not more than $20\\%$, when $\\epsilon_t \\ge 0.0075$, keeping statics satisfied. Using the largest permitted reduction at both ends, what midspan design moment is required?",
+  "options": [
+   "$192\\text{ kN}\\cdot\\text{m}$",
+   "$237\\text{ kN}\\cdot\\text{m}$",
+   "$224\\text{ kN}\\cdot\\text{m}$",
+   "$160\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $w = 60\\text{ kN/m}$, $L = 8\\text{ m}$, $\\epsilon_t = 0.024$\nFormula: $M^- = wL^2/12$, $M^+ = wL^2/24$; reduction $= \\min(1000\\epsilon_t,\\ 20)\\%$ of $M^-$, added to $M^+$ because $M^- + M^+ = wL^2/8$\nSubstitution: $M^- = 320$, $M^+ = 160$; reduction $= 0.20(320) = 64$\nAnswer: $M^+ = 224\\text{ kN}\\cdot\\text{m}$\n237 kN·m takes 24% without the 20% cap. 192 kN·m raises the positive moment by 20% of itself. 160 kN·m is the elastic value with no redistribution.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: flexure",
+  "reference": "NSCP 2015 redistribution of moments in continuous flexural members",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "beam",
+   "length": 8,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "fixed"
+    },
+    {
+     "at": 8,
+     "kind": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "kind": "distributed",
+     "from": 0,
+     "to": 8,
+     "w1": 60,
+     "label": "wu = 60 kN/m"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cstr-b03-041",
+  "question": "A rigid footing is $2.4\\text{ m}$ along $x$ and $3.0\\text{ m}$ along $y$. The vertical load is $150\\text{ mm}$ off center along $x$ and also off center along $y$. What is the largest $y$ eccentricity for which the whole base stays in compression under linear soil pressure?",
+  "options": [
+   "$0.350\\text{ m}$",
+   "$0.280\\text{ m}$",
+   "$0.313\\text{ m}$",
+   "$0.500\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $B = 2.4$, $L = 3.0\\text{ m}$, $e_x = 0.15\\text{ m}$\nFormula: corner pressure $\\ge 0$: $\\dfrac{6e_x}{B} + \\dfrac{6e_y}{L} \\le 1$\nSubstitution: $6(0.15)/2.4 = 0.375$; $e_y = 0.625(3.0)/6$\nAnswer: $e_y = 0.313\\text{ m}$\n0.500 is $L/6$, ignoring $e_x$. 0.350 subtracts $e_x$ from $L/6$. 0.280 swaps the two footing dimensions.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "Footing with biaxial eccentricity, kern of a rectangle",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-042",
+  "question": "A $30\\text{ m}$ post-tensioned tendon is jacked from one end to $1400\\text{ MPa}$. Friction lowers the stress linearly by $5\\text{ MPa}$ per meter from the jack, and $6\\text{ mm}$ of anchorage set then occurs. Friction acting in reverse limits the set loss to a length $l_a = \\sqrt{\\Delta E_p/p}$, with a loss of $2p(l_a - x)$ at distance $x < l_a$. With $E_p = 195\\text{ GPa}$, what is the tendon stress $5\\text{ m}$ from the jacking end after seating?",
+  "options": [
+   "$1336\\text{ MPa}$",
+   "$1272\\text{ MPa}$",
+   "$1375\\text{ MPa}$",
+   "$1222\\text{ MPa}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $p = 5\\text{ MPa/m}$, $\\Delta = 6\\text{ mm}$, $x = 5\\text{ m}$\nFormula: $\\sigma = 1400 - px - 2p(l_a - x)$\nSubstitution: $l_a = \\sqrt{0.006(195\\,000)/5} = 15.30\\text{ m}$; $\\sigma = 1400 - 25 - 103$\nAnswer: $1272\\text{ MPa}$\n1336 spreads the set loss evenly over 30 m. 1375 deducts friction only. 1222 applies the full loss at the anchorage to the 5 m point.",
+  "difficulty": "hard",
+  "topic": "Prestressed concrete",
+  "reference": "Anchorage seating loss with friction reversal",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-043",
+  "question": "The fixed-ended steel beam shown is compact and fully braced, with $Z_x = 1.20 \\times 10^6\\text{ mm}^3$ and $F_y = 345\\text{ MPa}$. Using plastic analysis with $\\phi M_p$ at each hinge ($\\phi = 0.90$) and neglecting self-weight, what factored point load causes collapse?",
+  "options": [
+   "$373\\text{ kN}$",
+   "$318\\text{ kN}$",
+   "$199\\text{ kN}$",
+   "$397\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $L = 8\\text{ m}$, $a = 3$, $b = 5\\text{ m}$\nFormula: hinges at both ends and under the load: $P_u = 2\\phi M_p L/(ab)$\nSubstitution: $\\phi M_p = 372.6\\text{ kN}\\cdot\\text{m}$; $P_u = 2(372.6)(8)/15$\nAnswer: $P_u = 397\\text{ kN}$\n318 stops at first yield hinge from elastic moments, $Pab^2/L^2$. 199 treats the beam as simply supported. 373 uses the midspan-load result $8M_p/L$.",
+  "difficulty": "medium",
+  "topic": "Steel and timber beams and columns",
+  "reference": "Plastic design of steel beams",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "beam",
+   "length": 8,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "fixed"
+    },
+    {
+     "at": 8,
+     "kind": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "kind": "point",
+     "at": 3,
+     "value": 1,
+     "label": "Pu = ?"
+    }
+   ],
+   "dims": [
+    0,
+    3,
+    8
+   ]
+  }
+ },
+ {
+  "id": "cstr-b03-044",
+  "question": "At a simple support where the reaction compresses the bar ends, continuing bottom bars must satisfy $l_d \\le 1.3M_n/V_u + l_a$. Here $V_u = 240\\text{ kN}$ and the bars extend $l_a = 150\\text{ mm}$ past the support center. The designer wants $25\\text{ mm}$ bars, with $l_d = f_y d_b/(1.7\\sqrt{f'_c})$, $f_y = 415\\text{ MPa}$ and $f'_c = 21\\text{ MPa}$. What least nominal moment strength $M_n$ must the continuing bars provide?",
+  "options": [
+   "$246\\text{ kN}\\cdot\\text{m}$",
+   "$171\\text{ kN}\\cdot\\text{m}$",
+   "$284\\text{ kN}\\cdot\\text{m}$",
+   "$218\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_u = 240\\text{ kN}$, $l_a = 150\\text{ mm}$, $d_b = 25\\text{ mm}$\nFormula: $M_n \\ge (l_d - l_a) V_u / 1.3$\nSubstitution: $l_d = 415(25)/(1.7\\sqrt{21}) = 1332\\text{ mm}$; $M_n = (1332 - 150)(240)/1.3 \\div 1000$\nAnswer: $M_n = 218\\text{ kN}\\cdot\\text{m}$\n284 drops the 1.3 factor. 246 drops $l_a$. 171 uses the small-bar divisor 2.1.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: shear, torsion and development",
+  "reference": "NSCP 2015 development of positive reinforcement at simple supports",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-045",
+  "question": "For one-way shear in a pile cap, a $400\\text{ mm}$ diameter pile counts fully if its center is $200\\text{ mm}$ or more outside the critical section, not at all if $200\\text{ mm}$ or more inside, and linearly in between. A $500\\text{ mm}$ square column sits on a cap with $d = 600\\text{ mm}$. On one side of the column, a row of two piles is centered $750\\text{ mm}$ and an outer row of three piles $1950\\text{ mm}$ from the column center, measured normal to the section. Each pile has a factored reaction of $500\\text{ kN}$. With the section $d$ from the column face, what is $V_u$?",
+  "options": [
+   "$2500\\text{ kN}$",
+   "$2250\\text{ kN}$",
+   "$1750\\text{ kN}$",
+   "$1500\\text{ kN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: section at $250 + 600 = 850\\text{ mm}$ from the column center\nFormula: fraction $= (x + 200)/400$, where $x$ is the distance of the pile center outside the section\nSubstitution: outer row $x = +1100$ counts fully; inner row $x = -100$ gives $0.25$; $V_u = 3(500) + 2(500)(0.25)$\nAnswer: $V_u = 1750\\text{ kN}$\n1500 drops the inner row. 2500 counts all five fully. 2250 gives the inner row $0.75$, measuring the fraction from the wrong side.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "NSCP 2015 shear in pile caps",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-046",
+  "question": "An interior T-beam ($b_f = 800\\text{ mm}$, $h_f = 70\\text{ mm}$, $b_w = 300\\text{ mm}$, $d = 500\\text{ mm}$) must resist a positive factored moment of $580\\text{ kN}\\cdot\\text{m}$. Use $f'_c = 21\\text{ MPa}$, $f_y = 415\\text{ MPa}$ and $\\phi = 0.90$ (the design turns out tension-controlled). What tension steel area is required?",
+  "options": [
+   "$3100\\text{ mm}^2$",
+   "$3340\\text{ mm}^2$",
+   "$5200\\text{ mm}^2$",
+   "$3530\\text{ mm}^2$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $M_u = 580\\text{ kN}\\cdot\\text{m}$; flange overhangs $500 \\times 70$\nFormula: $M_n = M_{nf} + M_{nw}$, $M_{nf} = 0.85 f'_c (b_f - b_w) h_f (d - h_f/2)$, $M_{nw} = 0.85 f'_c b_w a (d - a/2)$\nSubstitution: $C_f = 624.8\\text{ kN}$, $M_{nf} = 290.5$; $M_{nw} = 644.4 - 290.5 = 353.9$, so $a = 156.7\\text{ mm} > h_f$; $A_s = (624\\,750 + 5355 \\times 156.7)/415$\nAnswer: $A_s = 3530\\text{ mm}^2$\n3340 mm² puts all the compression at mid-flange. 5200 mm² ignores the overhangs. 3100 mm² omits $\\phi$.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: flexure",
+  "reference": "NSCP 2015 strength design of flanged beams",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "tee",
+    "bf": 800,
+    "tf": 70,
+    "bw": 300,
+    "h": 565
+   },
+   "d": 500
+  }
+ },
+ {
+  "id": "cstr-b03-047",
+  "question": "The A36 tension plate shown, $300\\text{ mm}$ wide and $12\\text{ mm}$ thick, is pulled at its left end and lapped with a support by six equal bolts: two in the column nearer the pull and four in the next. Hole width for net area is $24\\text{ mm}$, $F_y = 248$ and $F_u = 400\\text{ MPa}$. With $U = 1$, bolts sharing load equally, and zigzag paths, block shear and bolt strength not governing, what is the design tensile strength of the plate?",
+  "options": [
+   "$907\\text{ kN}$",
+   "$734\\text{ kN}$",
+   "$1100\\text{ kN}$",
+   "$804\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $A_g = 3600\\text{ mm}^2$; net areas $3024$ (two holes) and $2448\\text{ mm}^2$ (four holes)\nFormula: yield $0.90F_yA_g$; rupture $0.75F_uA_n$ equals the load still in the plate at that section\nSubstitution: yield $= 804\\text{ kN}$; first column $907$ (full load); second column carries $4/6$ of $T$, so $T = 734(6/4) = 1100$\nAnswer: $804\\text{ kN}$ (gross yielding)\n734 applies the full load to the four-hole section. 907 is rupture at the first column. 1100 is the limit from the second column.",
+  "difficulty": "hard",
+  "topic": "Tension members and connections",
+  "reference": "NSCP 2015 net section with load transferred ahead of the section",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "connection",
+   "plate": {
+    "width": 260,
+    "height": 300,
+    "label": "12 mm plate"
+   },
+   "bolts": [
+    {
+     "x": 100,
+     "y": 100
+    },
+    {
+     "x": 100,
+     "y": 200
+    },
+    {
+     "x": 200,
+     "y": 40
+    },
+    {
+     "x": 200,
+     "y": 110
+    },
+    {
+     "x": 200,
+     "y": 190
+    },
+    {
+     "x": 200,
+     "y": 260
+    }
+   ],
+   "boltDia": 20,
+   "load": {
+    "x": 0,
+    "y": 150,
+    "dir": "left",
+    "label": "T"
+   }
+  }
+ },
+ {
+  "id": "cstr-b03-048",
+  "question": "A two-span continuous beam is post-tensioned with a tendon that would make it camber away from its middle support if that support were not there. Which statement correctly describes the secondary moments that prestressing then causes?",
+  "options": [
+   "They come from support reactions, so they vary linearly between supports",
+   "They come from friction losses, so they grow steadily away from the jack",
+   "They equal tendon force times eccentricity, so they follow its profile",
+   "They come from concrete creep, so they are zero at the time of stressing"
+  ],
+  "answer": 0,
+  "explanation": "Why: the supports hold the beam down or up against the camber the tendon wants to produce. The extra reactions act only at supports, so the moment they cause is a straight line between supports.\nFriction changes the tendon force but creates no support restraint. Force times eccentricity is the primary moment. The secondary moments appear as soon as the tendon is stressed and do not depend on creep.",
+  "difficulty": "medium",
+  "topic": "Prestressed concrete",
+  "reference": "Secondary (hyperstatic) moments in continuous prestressed beams",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-049",
+  "question": "A plain concrete footing carries a $200\\text{ mm}$ concrete wall, is $1.6\\text{ m}$ wide and has a factored net upward pressure of $150\\text{ kPa}$. Check bending at the wall face with $\\phi M_n = \\phi(0.42\\sqrt{f'_c})S_m$, $\\phi = 0.60$, $f'_c = 21\\text{ MPa}$. Because it is cast on soil, the thickness used for strength is $50\\text{ mm}$ less than the actual. What minimum actual thickness does bending require?",
+  "options": [
+   "$437\\text{ mm}$",
+   "$549\\text{ mm}$",
+   "$407\\text{ mm}$",
+   "$487\\text{ mm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: projection $= (1.6 - 0.2)/2 = 0.7\\text{ m}$; per 1 m of wall\nFormula: $M_u = q_u l^2/2$; $S_m = b h_e^2/6$\nSubstitution: $M_u = 36.75\\text{ kN}\\cdot\\text{m}$; $h_e = \\sqrt{6(36.75 \\times 10^6)/(0.60 \\times 1.925 \\times 1000)} = 437\\text{ mm}$; add 50\nAnswer: $h = 487\\text{ mm}$\n437 forgets the 50 mm. 407 uses $\\phi = 0.90$. 549 measures the cantilever to the wall centerline.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "NSCP 2015 structural plain concrete footings",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-050",
+  "question": "The unstiffened plate girder shown has a clear web depth of $1200\\text{ mm}$, $F_y = 248\\text{ MPa}$ and $k_v = 5$. When $h/t_w > 1.37\\sqrt{k_vE/F_y}$, $C_v = 1.51k_vE/[(h/t_w)^2F_y]$. With $V_n = 0.6F_y(dt_w)C_v$, $E = 200\\,000\\text{ MPa}$ and $\\phi_v = 0.90$, what is the design shear strength?",
+  "options": [
+   "$359\\text{ kN}$",
+   "$1330\\text{ kN}$",
+   "$619\\text{ kN}$",
+   "$399\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $h/t_w = 1200/8 = 150$, $d = 1240\\text{ mm}$\nFormula: compare with $1.37\\sqrt{k_vE/F_y} = 87$, so the elastic expression applies\nSubstitution: $C_v = 0.271$; $V_n = 0.6(248)(1240)(8)(0.271) = 399\\text{ kN}$\nAnswer: $\\phi V_n = 359\\text{ kN}$\n619 uses the inelastic form $1.10\\sqrt{k_vE/F_y}/(h/t_w)$. 1330 takes $C_v = 1$. 399 omits $\\phi$.",
+  "difficulty": "medium",
+  "topic": "Steel and timber beams and columns",
+  "reference": "NSCP 2015 shear strength of slender webs",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "wide-flange",
+    "bf": 350,
+    "tf": 20,
+    "tw": 8,
+    "d": 1240
+   }
+  }
+ },
+ {
+  "id": "cstr-b03-051",
+  "question": "A simply supported beam ($b = 300\\text{ mm}$, $d_p = 500\\text{ mm}$) has $990\\text{ mm}^2$ of unbonded tendons with $f_{se} = 1100\\text{ MPa}$ and no bonded bars counted. Use $f_{ps} = f_{se} + 70 + f'_c/(100\\rho_p)$, which is within its limits here, with $\\rho_p = A_{ps}/(bd_p)$, $f'_c = 35\\text{ MPa}$ and $\\phi = 0.90$. What is the design moment strength?",
+  "options": [
+   "$658\\text{ kN}\\cdot\\text{m}$",
+   "$471\\text{ kN}\\cdot\\text{m}$",
+   "$523\\text{ kN}\\cdot\\text{m}$",
+   "$430\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\rho_p = 990/(300 \\times 500) = 0.0066$\nFormula: $a = A_{ps} f_{ps}/(0.85 f'_c b)$; $\\phi M_n = \\phi A_{ps} f_{ps}(d_p - a/2)$\nSubstitution: $f_{ps} = 1100 + 70 + 53.0 = 1223\\text{ MPa}$; $a = 135.7\\text{ mm}$; $M_n = 523\\text{ kN}\\cdot\\text{m}$\nAnswer: $\\phi M_n = 471\\text{ kN}\\cdot\\text{m}$\n430 keeps the tendon at $f_{se}$. 523 omits $\\phi$. 658 assumes it reaches 1860 MPa.",
+  "difficulty": "medium",
+  "topic": "Prestressed concrete",
+  "reference": "NSCP 2015 stress in unbonded tendons",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "rect",
+    "b": 300,
+    "h": 600
+   },
+   "d": 500
+  }
+ },
+ {
+  "id": "cstr-b03-052",
+  "question": "A simply supported beam ($b = 300\\text{ mm}$, $d = 500\\text{ mm}$, $8\\text{ m}$ span) carries a factored uniform load of $40\\text{ kN/m}$. It has four $25\\text{ mm}$ bottom bars at midspan, and two of them are to be stopped short of the supports. Cut bars must extend past the point where they are no longer needed for moment by the larger of $d$ and $12d_b$. Use $f'_c = 28\\text{ MPa}$, $f_y = 415\\text{ MPa}$, $\\phi = 0.90$. Considering only these rules, what is the largest distance from a support center to the cut end?",
+  "options": [
+   "$0.99\\text{ m}$",
+   "$1.79\\text{ m}$",
+   "$0.79\\text{ m}$",
+   "$1.29\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: two bars remain, $A_s = 981.7\\text{ mm}^2$; $d = 500$, $12d_b = 300\\text{ mm}$\nFormula: $\\phi M_n = \\phi A_s f_y (d - a/2)$; theoretical cutoff where $M_u(x) = w x(L - x)/2 = \\phi M_n$\nSubstitution: $a = 57.0\\text{ mm}$, $\\phi M_n = 172.9\\text{ kN}\\cdot\\text{m}$; $20x(8 - x) = 172.9$ gives $x = 1.29\\text{ m}$; extend $0.50\\text{ m}$ toward the support\nAnswer: $1.29 - 0.50 = 0.79\\text{ m}$\n1.29 m stops at the theoretical point. 1.79 m adds the extension toward midspan. 0.99 m uses the smaller extension, $12d_b$.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: flexure",
+  "reference": "NSCP 2015 development of flexural reinforcement, bar cutoff",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "rect",
+    "b": 300,
+    "h": 565
+   },
+   "bars": [
+    {
+     "count": 4,
+     "dia": 25,
+     "y": 65,
+     "label": "4-25 mm at midspan"
+    }
+   ],
+   "d": 500
+  }
+ },
+ {
+  "id": "cstr-b03-053",
+  "question": "A steel column $300\\text{ mm}$ deep stands on a $500\\text{ mm}$ square base plate at the center of a $2.6\\text{ m}$ square footing with a factored net pressure of $220\\text{ kPa}$. For a column on a steel base plate, the critical section for footing moment lies halfway between the column face and the plate edge. What is the factored moment there, across the full footing width, taken in the direction of the column depth?",
+  "options": [
+   "$346\\text{ kN}\\cdot\\text{m}$",
+   "$315\\text{ kN}\\cdot\\text{m}$",
+   "$378\\text{ kN}\\cdot\\text{m}$",
+   "$483\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: column face at $150\\text{ mm}$ and plate edge at $250\\text{ mm}$ from center\nFormula: $M_u = q_u B l^2/2$, $l = B/2 - (150 + 250)/2$\nSubstitution: $l = 1.30 - 0.20 = 1.10\\text{ m}$; $M_u = 220(2.6)(1.10)^2/2$\nAnswer: $M_u = 346\\text{ kN}\\cdot\\text{m}$\n378 takes the section at the column face. 315 takes it at the plate edge. 483 takes it at the footing centerline.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "NSCP 2015 footing critical section with a base plate",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-054",
+  "question": "The pin-connected A36 plate shown is $20\\text{ mm}$ thick and $212\\text{ mm}$ wide with a $52\\text{ mm}$ hole for a $50\\text{ mm}$ pin; the edge beyond the hole is $80\\text{ mm}$. Take tension rupture $0.75F_u(2tb_e)$ with $b_e = 2t + 16\\text{ mm}$ but not more than the side distance, shear rupture $0.75(0.6F_u)[2t(a + d/2)]$ with $a = 80\\text{ mm}$ and pin diameter $d$, and gross yield $0.90F_yA_g$. With $F_y = 248$, $F_u = 400\\text{ MPa}$, what is the design strength?",
+  "options": [
+   "$672\\text{ kN}$",
+   "$756\\text{ kN}$",
+   "$896\\text{ kN}$",
+   "$946\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: side distance $80\\text{ mm}$, $t = 20$\nFormula: least of the three limit states\nSubstitution: $b_e = 56$, rupture $= 672$; shear $= 0.75(240)(40)(105) = 756$; yield $= 0.90(248)(4240) = 946\\text{ kN}$\nAnswer: $672\\text{ kN}$\n756 is shear rupture and 946 is gross yielding, neither governing. 896 omits $\\phi$ on tension rupture.",
+  "difficulty": "medium",
+  "topic": "Tension members and connections",
+  "reference": "NSCP 2015 pin-connected members",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "connection",
+   "plate": {
+    "width": 320,
+    "height": 212,
+    "label": "20 mm plate"
+   },
+   "bolts": [
+    {
+     "x": 214,
+     "y": 106
+    }
+   ],
+   "boltDia": 50,
+   "load": {
+    "x": 0,
+    "y": 106,
+    "dir": "left",
+    "label": "Pu"
+   }
+  }
+ },
+ {
+  "id": "cstr-b03-055",
+  "question": "The steel beam shown ($A_s = 9480\\text{ mm}^2$, $F_y = 345\\text{ MPa}$) acts with a $100\\text{ mm}$ slab on top of it, effective width $2.0\\text{ m}$, $f'_c = 28\\text{ MPa}$. The studs between the point of maximum moment and zero moment can transfer only $2000\\text{ kN}$. Using the plastic stress distribution with $\\phi = 0.90$, what is the positive design moment strength?",
+  "options": [
+   "$508\\text{ kN}\\cdot\\text{m}$",
+   "$888\\text{ kN}\\cdot\\text{m}$",
+   "$799\\text{ kN}\\cdot\\text{m}$",
+   "$856\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C = 2000\\text{ kN}$ (studs govern); $A_s F_y = 3270.6\\text{ kN}$\nFormula: $a = C/(0.85 f'_c b_e)$; steel in compression $C_s = (A_s F_y - C)/2$; moments about the top of steel\nSubstitution: $a = 42.0\\text{ mm}$; $C_s = 635\\text{ kN}$, neutral axis $9.7\\text{ mm}$ into the top flange; $M_n = 2000(0.079) + 3270.6(0.225) - 2(635)(0.00485) = 888$\nAnswer: $\\phi M_n = 799\\text{ kN}\\cdot\\text{m}$\n856 assumes full composite action. 508 is the bare steel $\\phi M_p$. 888 omits $\\phi$.",
+  "difficulty": "hard",
+  "topic": "Steel and timber beams and columns",
+  "reference": "NSCP 2015 composite beams with partial shear connection",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "wide-flange",
+    "bf": 190,
+    "tf": 15,
+    "tw": 9,
+    "d": 450
+   }
+  }
+ },
+ {
+  "id": "cstr-b03-056",
+  "question": "Near a support, a beam ($b_w = 300\\text{ mm}$, $d = 450\\text{ mm}$) relies on a single group of two $25\\text{ mm}$ bars bent up at $45^\\circ$, with no stirrups at that section. For one bent-up group, $V_s = A_v f_y \\sin\\alpha$ but not more than $0.25\\sqrt{f'_c}\\,b_w d$. Use $f'_c = 21\\text{ MPa}$, $f_y = 275\\text{ MPa}$, $V_c = 0.17\\sqrt{f'_c}\\,b_w d$ and $\\phi = 0.75$. What is $\\phi V_n$?",
+  "options": [
+   "$222\\text{ kN}$",
+   "$116\\text{ kN}$",
+   "$195\\text{ kN}$",
+   "$260\\text{ kN}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $A_v = 981.7\\text{ mm}^2$, $\\alpha = 45^\\circ$\nFormula: $\\phi V_n = \\phi(V_c + V_s)$ with the cap on $V_s$\nSubstitution: $V_c = 105.2$; $A_v f_y \\sin\\alpha = 190.9 > 154.7\\text{ kN}$, so $V_s = 154.7$; $\\phi V_n = 0.75(259.9)$\nAnswer: $\\phi V_n = 195\\text{ kN}$\n222 ignores the cap. 260 omits $\\phi$. 116 leaves out $V_c$.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: shear, torsion and development",
+  "reference": "NSCP 2015 shear strength of bent-up bars",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-057",
+  "question": "A braced $400\\text{ mm}$ square column carries $P_u = 1800\\text{ kN}$ with small end moments of $15$ and $25\\text{ kN}\\cdot\\text{m}$ in single curvature, and its critical load is $P_c = 6000\\text{ kN}$. NSCP 2015 requires $M_2$ of at least $P_u(15 + 0.03h)$, with $h$ and the bracket in mm; when this minimum governs, take $C_m = 1.0$. With $\\delta_{ns} = C_m/(1 - P_u/(0.75P_c))$, what is the design moment $M_c$?",
+  "options": [
+   "$69.4\\text{ kN}\\cdot\\text{m}$",
+   "$81.0\\text{ kN}\\cdot\\text{m}$",
+   "$48.6\\text{ kN}\\cdot\\text{m}$",
+   "$36.1\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P_u = 1800\\text{ kN}$, $h = 400\\text{ mm}$, $M_2 = 25$\nFormula: $M_{2,min} = P_u(15 + 0.03h)$; $M_c = \\delta_{ns} M_2$\nSubstitution: $M_{2,min} = 1800(27)/1000 = 48.6 > 25$; $\\delta_{ns} = 1/(1 - 1800/4500) = 1.667$\nAnswer: $M_c = 81.0\\text{ kN}\\cdot\\text{m}$\n36.1 magnifies the 25 kN·m with $C_m = 0.6 + 0.4(15/25)$. 48.6 skips magnification. 69.4 drops the 0.75.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "NSCP 2015 slender column minimum moment",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "rect",
+    "b": 400,
+    "h": 400
+   },
+   "material": "concrete"
+  }
+ },
+ {
+  "id": "cstr-b03-058",
+  "question": "A pretensioned precast beam (bottom section modulus $18 \\times 10^6\\text{ mm}^3$) is erected unshored and receives a cast-in-place topping. The composite section has a bottom modulus of $27 \\times 10^6\\text{ mm}^3$. At midspan, effective prestress gives $14\\text{ MPa}$ compression in the bottom fiber, and beam plus wet topping cause $150\\text{ kN}\\cdot\\text{m}$. If bottom tension may reach $3\\text{ MPa}$, what is the largest live-load moment?",
+  "options": [
+   "$234\\text{ kN}\\cdot\\text{m}$",
+   "$309\\text{ kN}\\cdot\\text{m}$",
+   "$459\\text{ kN}\\cdot\\text{m}$",
+   "$156\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f_{pe} = 14$, $M_D = 150$, allowable tension $3\\text{ MPa}$\nFormula: $f_{pe} - M_D/S_b - M_L/S_{bc} = -3$\nSubstitution: $14 - 8.33 = 5.67\\text{ MPa}$; $M_L = (5.67 + 3)(27 \\times 10^6)$\nAnswer: $M_L = 234\\text{ kN}\\cdot\\text{m}$\n309 puts the dead moment on the composite section. 156 puts the live load on the precast section. 459 leaves out the dead moment.",
+  "difficulty": "hard",
+  "topic": "Prestressed concrete",
+  "reference": "Composite prestressed beams, unshored construction",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-059",
+  "question": "A $1\\,400\\text{ mm}$ deep reinforced concrete girder passes its flexural strength and bottom-bar crack-spacing checks, yet wide vertical cracks appear partway up the web in the tension zone. Which detail most directly controls them in a new design?",
+  "options": [
+   "Larger bottom bars bundled at the extreme tension face of the member",
+   "Closed stirrups of larger diameter kept at the same spacing along the span",
+   "Small longitudinal bars spread along both side faces over the tension half",
+   "Extra longitudinal bars placed along both faces near the compression fiber"
+  ],
+  "answer": 2,
+  "explanation": "Why: in a deep web the main bars control cracking only close to themselves, so cracks can open wider above them than at the steel level. Skin reinforcement, closely spaced small bars on each side face over the tension half of the depth, holds those cracks narrow.\nBundled bottom bars stay far from mid-depth and add bond surface only there. Bars near the compression fiber lie where the concrete is not cracking. Vertical stirrups run parallel to vertical flexural cracks and do not cross them.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: flexure",
+  "reference": "NSCP 2015 skin reinforcement in deep flexural members",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-060",
+  "question": "A $150\\text{ mm} \\times 10\\text{ mm}$ plate ($F_y = 345$, $F_u = 450\\text{ MPa}$) is joined by two longitudinal fillet welds only, one along each edge. The shear lag factor is $U = 1.0$ for $l \\ge 2w$, $0.87$ for $2w > l \\ge 1.5w$ and $0.75$ for $1.5w > l \\ge w$. Each weld has a design strength of $920\\text{ N}$ per mm. With $\\phi = 0.90$ for yield and $0.75$ for rupture, what is the shortest weld length $l$, each side, that develops the plate's gross yield strength?",
+  "options": [
+   "$225\\text{ mm}$",
+   "$150\\text{ mm}$",
+   "$300\\text{ mm}$",
+   "$253\\text{ mm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $w = 150\\text{ mm}$, $A_g = 1500\\text{ mm}^2$\nFormula: need $2(920)l \\ge 0.90F_yA_g$ and $0.75F_uUA_g \\ge 0.90F_yA_g$\nSubstitution: yield $= 465.8\\text{ kN}$, weld needs $l \\ge 253$; rupture needs $U \\ge 465.8/506.3 = 0.92$, so $U = 1.0$ and $l \\ge 2w$\nAnswer: $l = 300\\text{ mm}$\n225 gives $U = 0.87$, where rupture governs. 253 (about) checks the weld only. 150 is just the minimum length in the table.",
+  "difficulty": "hard",
+  "topic": "Tension members and connections",
+  "reference": "AISC 360-10 based shear lag for plates with longitudinal welds",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-061",
+  "question": "A $4\\text{ m}$ pin-ended timber post, $150\\text{ mm} \\times 200\\text{ mm}$, carries $90\\text{ kN}$ in compression and a uniform lateral load that bends it about its stronger axis. Check $(f_c/F'_c)^2 + f_b/[F'_b(1 - f_c/F_{cE})] \\le 1$ with $F'_c = 7.5$, $F'_b = 10$ and, for the bending plane, $F_{cE} = 9.0\\text{ MPa}$. What is the largest lateral load?",
+  "options": [
+   "$2.80\\text{ kN/m}$",
+   "$4.20\\text{ kN/m}$",
+   "$2.00\\text{ kN/m}$",
+   "$2.10\\text{ kN/m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f_c = 90\\,000/30\\,000 = 3.0\\text{ MPa}$, $S = 150(200)^2/6 = 1.0 \\times 10^6\\text{ mm}^3$\nFormula: solve for $f_b$; $M = f_b S = wL^2/8$\nSubstitution: $f_b = (1 - 0.16)(10)(1 - 3/9) = 5.6\\text{ MPa}$; $M = 5.6\\text{ kN}\\cdot\\text{m}$; $w = 8(5.6)/16$\nAnswer: $w = 2.80\\text{ kN/m}$\n4.20 leaves out the amplification term. 2.00 does not square the axial ratio. 2.10 bends the post about its weaker axis.",
+  "difficulty": "hard",
+  "topic": "Steel and timber beams and columns",
+  "reference": "NSCP 2015 timber combined bending and axial compression",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-062",
+  "question": "A $300\\text{ mm} \\times 900\\text{ mm}$ column stands on a footing at a property line: one $900\\text{ mm}$ face is flush with the footing edge, and the footing extends well beyond the other three faces. Take $d = 450\\text{ mm}$, $f'_c = 28\\text{ MPa}$, $\\phi = 0.75$, and $v_c$ as the least of $0.33$, $0.17(1 + 2/\\beta)$ and $0.083(2 + \\alpha_s d/b_o)$, each times $\\sqrt{f'_c}$, with $\\alpha_s = 30$ for this edge case. With the critical section at $d/2$, what is $\\phi V_c$ for punching?",
+  "options": [
+   "$1210\\text{ kN}$",
+   "$2130\\text{ kN}$",
+   "$1620\\text{ kN}$",
+   "$1410\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $\\beta = 900/300 = 3$, $d = 450\\text{ mm}$\nFormula: three-sided perimeter $b_o = 2(300 + d/2) + (900 + d)$; $\\phi V_c = \\phi v_c b_o d$\nSubstitution: $b_o = 2400\\text{ mm}$; $v_c/\\sqrt{f'_c} = \\min(0.33,\\ 0.283,\\ 0.633) = 0.283$; $\\phi V_c = 0.75(0.283)(5.29)(2400)(450)$\nAnswer: $\\phi V_c = 1210\\text{ kN}$\n1410 takes 0.33 and ignores the aspect ratio. 2130 uses a four-sided perimeter. 1620 omits $\\phi$.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "NSCP 2015 two-way shear, edge column",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-063",
+  "question": "A $f'_c = 28\\text{ MPa}$ job accepts concrete only if every average of three consecutive strength tests is at least $f'_c$ and no test is below $f'_c - 3.5\\text{ MPa}$. The first three tests are $31.0$, $25.5$ and $29.0\\text{ MPa}$. The engineer wants the fourth result high enough that the job still complies even if the fifth is as low as the single-test rule allows. What is the least acceptable fourth result?",
+  "options": [
+   "$30.5\\text{ MPa}$",
+   "$29.5\\text{ MPa}$",
+   "$24.5\\text{ MPa}$",
+   "$26.5\\text{ MPa}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: tests $31.0$, $25.5$, $29.0$; single-test floor $28 - 3.5 = 24.5$\nFormula: $(25.5 + 29.0 + x_4)/3 \\ge 28$ and $(29.0 + x_4 + 24.5)/3 \\ge 28$\nSubstitution: $x_4 \\ge 29.5$ and $x_4 \\ge 30.5$\nAnswer: $30.5\\text{ MPa}$\n29.5 checks the fourth test's own average only. 24.5 applies only the single-test floor. 26.5 averages all four results.",
+  "difficulty": "hard",
+  "topic": "Construction materials testing and mix design",
+  "reference": "NSCP 2015 strength test acceptance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-064",
+  "question": "The beam shown ($b_w = 300\\text{ mm}$, $d = 500\\text{ mm}$, clear span $6\\text{ m}$) has two-leg $10\\text{ mm}$ stirrups at $100\\text{ mm}$ within $1.2\\text{ m}$ of each support face and at $200\\text{ mm}$ elsewhere. Use $f'_c = 28\\text{ MPa}$, $f_{yt} = 275\\text{ MPa}$, $V_c = 0.17\\sqrt{f'_c}\\,b_w d$ and $\\phi = 0.75$. The critical section for the end zone is $d$ from the face. What is the largest factored uniform load that shear allows?",
+  "options": [
+   "$87.7\\text{ kN/m}$",
+   "$101\\text{ kN/m}$",
+   "$105\\text{ kN/m}$",
+   "$72.9\\text{ kN/m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $A_v = 157\\text{ mm}^2$; $V_u(x) = w_u(3 - x)$\nFormula: $\\phi V_n = \\phi(V_c + A_v f_{yt} d/s)$, checked at $x = 0.5$ and where the spacing changes, $x = 1.2$\nSubstitution: $V_c = 134.9\\text{ kN}$; $\\phi V_n = 263.2$ and $182.2\\text{ kN}$; $w_u \\le 263.2/2.5 = 105$, $w_u \\le 182.2/1.8 = 101$\nAnswer: $w_u = 101\\text{ kN/m}$\n105 checks only the end zone. 87.7 takes the end-zone shear at the face. 72.9 applies the wider spacing at $d$ from the face.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: shear, torsion and development",
+  "reference": "NSCP 2015 shear strength with stirrups",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "beam",
+   "length": 6,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "pin"
+    },
+    {
+     "at": 6,
+     "kind": "roller"
+    }
+   ],
+   "loads": [
+    {
+     "kind": "distributed",
+     "from": 0,
+     "to": 6,
+     "w1": 20,
+     "label": "wu = ?"
+    }
+   ],
+   "dims": [
+    0,
+    1.2,
+    4.8,
+    6
+   ]
+  }
+ },
+ {
+  "id": "cstr-b03-065",
+  "question": "Near the support of a $300\\text{ mm} \\times 700\\text{ mm}$ post-tensioned beam, the tendon passes through the centroid, rising toward the support at a slope of $0.08$, with $1200\\text{ kN}$ of effective force. The shear from loads is $420\\text{ kN}$. Treating the tendon's vertical component as relieving shear and its horizontal part as $1200\\text{ kN}$, what is the principal tensile stress at the centroid?",
+  "options": [
+   "$0.820\\text{ MPa}$",
+   "$1.29\\text{ MPa}$",
+   "$0.390\\text{ MPa}$",
+   "$1.81\\text{ MPa}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $A = 210\\,000\\text{ mm}^2$; $V_p = 1200(0.08) = 96\\text{ kN}$\nFormula: $f = P/A$; $\\tau = 1.5(V - V_p)/A$; $\\sigma_1 = -f/2 + \\sqrt{(f/2)^2 + \\tau^2}$\nSubstitution: $f = 5.71$, $\\tau = 1.5(324\\,000)/210\\,000 = 2.31\\text{ MPa}$\nAnswer: $\\sigma_1 = 0.820\\text{ MPa}$\n1.29 ignores $V_p$. 0.390 uses the average shear stress. 1.81 adds $V_p$ to the load shear.",
+  "difficulty": "hard",
+  "topic": "Prestressed concrete",
+  "reference": "Principal stress in prestressed webs",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-066",
+  "question": "A rigid pile cap was designed for six piles at $x = -1,\\ 0,\\ +1\\text{ m}$ and $y = \\pm 0.6\\text{ m}$, with a $2000\\text{ kN}$ column load at the origin. The pile at $x = 0$, $y = +0.6\\text{ m}$ is found defective and is ignored, with no change to the cap. Using elastic distribution about the centroid of the five remaining piles, what is the largest pile load?",
+  "options": [
+   "$333\\text{ kN}$",
+   "$483\\text{ kN}$",
+   "$400\\text{ kN}$",
+   "$500\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P = 2000\\text{ kN}$, five piles\nFormula: $\\bar y = \\Sigma y/n$; $P_i = P/n + P e\\, y'_i/\\Sigma y'^2$\nSubstitution: $\\bar y = -0.12\\text{ m}$, $e = 0.12\\text{ m}$; $y' = +0.72$ (two piles), $-0.48$ (three), $\\Sigma y'^2 = 1.728$; $P = 400 + 240(0.72)/1.728$\nAnswer: $500\\text{ kN}$\n400 ignores the new eccentricity. 333 is the original six-pile share. 483 uses the old arm of 0.6 m.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "Elastic pile group analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-067",
+  "question": "The beam shown has a $6\\text{ m}$ span and a $2.5\\text{ m}$ overhang, with $b = 300\\text{ mm}$ and $d = 540\\text{ mm}$ at both critical sections. It has three $25\\text{ mm}$ bottom bars in the span and two $20\\text{ mm}$ top bars over support B. Using $f'_c = 28\\text{ MPa}$, $f_y = 415\\text{ MPa}$, $\\phi = 0.90$ and neglecting compression steel, what is the largest factored uniform load, placed over the whole length, that flexure allows?",
+  "options": [
+   "$89.0\\text{ kN/m}$",
+   "$39.2\\text{ kN/m}$",
+   "$43.5\\text{ kN/m}$",
+   "$60.8\\text{ kN/m}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $A_s^+ = 1473$, $A_s^- = 628\\text{ mm}^2$\nFormula: $\\phi M_n = \\phi A_s f_y (d - a/2)$; $M_B = w(2.5)^2/2$; $R_A = w(8.5)(1.75)/6$, $M^+ = R_A^2/(2w)$\nSubstitution: $\\phi M_n^+ = 273.5$, $\\phi M_n^- = 122.4\\text{ kN}\\cdot\\text{m}$; $M_B = 3.125w$ gives $w = 39.2$; $M^+ = 3.07w$ gives $w = 89.0$\nAnswer: $w_u = 39.2\\text{ kN/m}$ (support B governs)\n89.0 checks only the span. 60.8 uses $wL^2/8$ for the span alone. 43.5 omits $\\phi$ at support B.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: flexure",
+  "reference": "NSCP 2015 flexural strength; overhanging beam statics",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "beam",
+   "length": 8.5,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "pin",
+     "label": "A"
+    },
+    {
+     "at": 6,
+     "kind": "roller",
+     "label": "B"
+    }
+   ],
+   "loads": [
+    {
+     "kind": "distributed",
+     "from": 0,
+     "to": 8.5,
+     "w1": 20,
+     "label": "wu = ?"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cstr-b03-068",
+  "question": "An $80\\text{ mm}$ diameter solid round bar is welded end-on to a thick plate by a fillet weld all around. It carries a factored tension of $200\\text{ kN}$ together with a factored torque of $8\\text{ kN}\\cdot\\text{m}$. Treat the weld as a line circle of the bar diameter, with design strength per mm $0.75(0.60F_{EXX})(0.707w)$, $F_{EXX} = 482\\text{ MPa}$, and no directional increase. What leg size $w$ is required?",
+  "options": [
+   "$5.19\\text{ mm}$",
+   "$5.50\\text{ mm}$",
+   "$10.4\\text{ mm}$",
+   "$7.34\\text{ mm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: circle of radius $40\\text{ mm}$, length $251\\text{ mm}$\nFormula: $f_a = T/(\\pi D)$; $f_t = M_t/(2\\pi r^2)$; the two are at right angles: $f = \\sqrt{f_a^2 + f_t^2}$\nSubstitution: $f_a = 796$, $f_t = 796$, $f = 1125\\text{ N/mm}$; $w = 1125/153.4$\nAnswer: $w = 7.34\\text{ mm}$\n10.4 adds the two as scalars. 5.19 sizes for tension only. 5.50 omits $\\phi$.",
+  "difficulty": "hard",
+  "topic": "Tension members and connections",
+  "reference": "Elastic analysis of a circular fillet weld",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-069",
+  "question": "A fully braced wide-flange beam has flange slenderness $b_f/2t_f = 11.5$, $F_y = 345\\text{ MPa}$, $Z_x = 1.50 \\times 10^6$ and $S_x = 1.36 \\times 10^6\\text{ mm}^3$. The flange limits are $\\lambda_p = 0.38\\sqrt{E/F_y}$, $\\lambda_r = 1.0\\sqrt{E/F_y}$, and $M_n$ falls linearly from $M_p$ to $0.7F_yS_x$ between them. With $\\phi = 0.90$, what is $\\phi M_n$?",
+  "options": [
+   "$308\\text{ kN}\\cdot\\text{m}$",
+   "$422\\text{ kN}\\cdot\\text{m}$",
+   "$439\\text{ kN}\\cdot\\text{m}$",
+   "$466\\text{ kN}\\cdot\\text{m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\lambda = 11.5$, $E = 200\\,000\\text{ MPa}$\nFormula: $M_n = M_p - (M_p - 0.7F_yS_x)(\\lambda - \\lambda_p)/(\\lambda_r - \\lambda_p)$\nSubstitution: $\\lambda_p = 9.15$, $\\lambda_r = 24.08$; $M_p = 517.5$, $0.7F_yS_x = 328.4$; $M_n = 487.7\\text{ kN}\\cdot\\text{m}$\nAnswer: $\\phi M_n = 439\\text{ kN}\\cdot\\text{m}$\n466 treats the flange as compact. 422 uses first yield, $F_yS_x$. 308 takes $\\lambda$ as $b_f/t_f$.",
+  "difficulty": "medium",
+  "topic": "Steel and timber beams and columns",
+  "reference": "NSCP 2015 flange local buckling of noncompact flanges",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-070",
+  "question": "A $400\\text{ mm}$ square column has a $3.0\\text{ m}$ clear height, but masonry infill holds its lower $2.0\\text{ m}$, leaving the top $1.0\\text{ m}$ free to flex. Both ends of the free length can reach a probable moment of $250\\text{ kN}\\cdot\\text{m}$. Neglect $V_c$ for this seismic check. With four legs of $10\\text{ mm}$ ties, $f_{yt} = 415\\text{ MPa}$, $d = 340\\text{ mm}$ and $\\phi = 0.75$, what tie spacing does shear strength require?",
+  "options": [
+   "$133\\text{ mm}$",
+   "$66.5\\text{ mm}$",
+   "$199\\text{ mm}$",
+   "$88.7\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $M_{pr} = 250\\text{ kN}\\cdot\\text{m}$, free length $1.0\\text{ m}$, $A_v = 314\\text{ mm}^2$\nFormula: $V_u = 2M_{pr}/l_u$; $s = \\phi A_v f_{yt} d/V_u$\nSubstitution: $V_u = 500\\text{ kN}$; $s = 0.75(314.2)(415)(340)/500\\,000$\nAnswer: $s = 66.5\\text{ mm}$\n199 uses the full 3.0 m clear height. 133 counts only one end moment. 88.7 omits $\\phi$.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "NSCP 2015 seismic shear in columns (captive column)",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "rect",
+    "b": 400,
+    "h": 400
+   },
+   "stirrups": true,
+   "material": "concrete"
+  }
+ },
+ {
+  "id": "cstr-b03-071",
+  "question": "A $20\\text{ m}$ diameter concrete water tank with a $200\\text{ mm}$ wall is wrapped with $5\\text{ mm}$ wires at an effective stress of $1000\\text{ MPa}$. Near a level $6\\text{ m}$ below the water surface, the wall must keep $1.0\\text{ MPa}$ of hoop compression with the tank full. Taking the wall free to expand and all hoop action carried as ring force, what is the largest center-to-center wire spacing there?",
+  "options": [
+   "$14.3\\text{ mm}$",
+   "$24.9\\text{ mm}$",
+   "$99.6\\text{ mm}$",
+   "$33.4\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $p = 9.81(6) = 58.9\\text{ kPa}$, $R = 10\\text{ m}$, wire $19.63\\text{ mm}^2$\nFormula: ring force per meter needed $= pR + f_c t$; $s = 1000 A_w f/N$\nSubstitution: $N = 588.6 + 200 = 788.6\\text{ kN/m}$; one wire gives $19.63\\text{ kN}$\nAnswer: $s = 24.9\\text{ mm}$\n33.4 ignores the residual compression. 14.3 uses the diameter as the radius. 99.6 uses 5 mm as the wire radius.",
+  "difficulty": "hard",
+  "topic": "Prestressed concrete",
+  "reference": "Circular prestressing of tanks",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-072",
+  "question": "A beam ($b = 300\\text{ mm}$, $h = 600\\text{ mm}$, $d = 540\\text{ mm}$) supports partitions. Its immediate deflection is $9\\text{ mm}$ from sustained load plus another $6\\text{ mm}$ from transient live load. The deflection after the partitions are built, taken as all the long-term part plus the transient $6\\text{ mm}$, must not exceed $18\\text{ mm}$. With $\\lambda_\\Delta = \\xi/(1 + 50\\rho')$, $\\xi = 2.0$ and $\\rho' = A'_s/(bd)$, what compression steel area is needed?",
+  "options": [
+   "$2160\\text{ mm}^2$",
+   "$1620\\text{ mm}^2$",
+   "$1800\\text{ mm}^2$",
+   "$162\\text{ mm}^2$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\Delta_{sus} = 9$, $\\Delta_L = 6$, limit $18\\text{ mm}$\nFormula: $\\lambda_\\Delta \\Delta_{sus} + \\Delta_L \\le 18$; $\\rho' = (\\xi/\\lambda_\\Delta - 1)/50$\nSubstitution: $\\lambda_\\Delta \\le 12/9 = 1.333$; $\\rho' = (2.0/1.333 - 1)/50 = 0.010$; $A'_s = 0.010(300)(540)$\nAnswer: $A'_s = 1620\\text{ mm}^2$\n2160 mm² applies $\\lambda_\\Delta$ to all 15 mm. 1800 mm² uses $h$ in place of $d$. 162 mm² uses the 12-month value $\\xi = 1.4$.",
+  "difficulty": "hard",
+  "topic": "Reinforced concrete: flexure",
+  "reference": "NSCP 2015 long-term deflection multiplier",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-073",
+  "question": "A lap splice has fifteen identical bolts in a single line along the load, all in shear, between plates that stay elastic. Why is its strength per bolt taken lower than that of a splice with three bolts in line?",
+  "options": [
+   "Plate net area falls with each added hole, so the plates fail sooner",
+   "Load acts farther off center, so each bolt picks up extra direct tension",
+   "Friction between plies is lost, so bolts beyond the third carry no shear",
+   "Plate strains differ along the joint, so the end bolts take more load"
+  ],
+  "answer": 3,
+  "explanation": "Why: between the end bolts one plate is highly stressed and the other lightly, so they stretch by different amounts. The bolts near the ends must take up that difference and reach their limit first, before the middle bolts are fully used.\nHoles in one line do not add up across the width, so net area is unchanged. The eccentricity depends on plate thickness, not joint length. All bolts carry shear; friction does not switch off after three.",
+  "difficulty": "medium",
+  "topic": "Tension members and connections",
+  "reference": "Long bolted joints, unequal load sharing",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-074",
+  "question": "Between floors, a $28\\text{ mm}$ column bar at the middle of a face is offset bent inward at a slope of $1$ horizontal to $6$ vertical and is stressed to $f_y = 415\\text{ MPa}$. Ties at the bend must resist $1.5$ times the horizontal component of the force in the sloped part. What total area of crosstie legs, with $f_{yt} = 275\\text{ MPa}$, must act against that bar at the bend?",
+  "options": [
+   "$929\\text{ mm}^2$",
+   "$229\\text{ mm}^2$",
+   "$1390\\text{ mm}^2$",
+   "$153\\text{ mm}^2$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $A_b = 615.8\\text{ mm}^2$, slope $1:6$\nFormula: $H = A_b f_y \\sin\\theta$, $\\theta = \\tan^{-1}(1/6)$; $A = 1.5H/f_{yt}$\nSubstitution: $H = 255.5(0.1644) = 42.0\\text{ kN}$; $A = 1.5(42\\,000)/275$\nAnswer: $A = 229\\text{ mm}^2$\n153 omits the 1.5. 1390 applies 1.5 to the whole bar force. 929 uses the whole bar force without the 1.5.",
+  "difficulty": "medium",
+  "topic": "Reinforced concrete: columns and footings",
+  "reference": "NSCP 2015 offset bent longitudinal bars",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "cstr-b03-075",
+  "question": "A compact, braced rolled beam ($d = 400\\text{ mm}$, $Z_x = 1.40 \\times 10^6\\text{ mm}^3$, $F_y = 248\\text{ MPa}$) must be strengthened to $\\phi M_n = 450\\text{ kN}\\cdot\\text{m}$ by welding one $16\\text{ mm}$ plate of the same steel to each flange. Both plates are equal and develop fully, and $\\phi = 0.90$. What plate width is required?",
+  "options": [
+   "$62.3\\text{ mm}$",
+   "$185\\text{ mm}$",
+   "$96.3\\text{ mm}$",
+   "$92.6\\text{ mm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $t = 16\\text{ mm}$, $d = 400\\text{ mm}$\nFormula: $Z_{req} = M/(\\phi F_y)$; two plates add $b t (d + t)$ to $Z_x$\nSubstitution: $Z_{req} = 2.016 \\times 10^6$; $b = (2.016 - 1.40) \\times 10^6/[16(416)]$\nAnswer: $b = 92.6\\text{ mm}$\n185 counts the added modulus of one plate only. 62.3 omits $\\phi$. 96.3 puts the plate centroids at the flange faces, $d$ apart.",
+  "difficulty": "medium",
+  "topic": "Steel and timber beams and columns",
+  "reference": "Plastic section modulus of cover-plated beams",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "wide-flange",
+    "bf": 200,
+    "tf": 14,
+    "tw": 9,
+    "d": 400
+   }
+  }
+ }
+]
