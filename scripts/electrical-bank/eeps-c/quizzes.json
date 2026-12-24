@@ -2167,5 +2167,1347 @@
   "reference": "Induction machines: harmonic effects",
   "category": "theory",
   "math": true
+ },
+ {
+  "id": "eeps-221",
+  "question": "The $1\\text{ mA}$, $50\\,\\Omega$ meter movement shown is to read $10\\text{ mA}$ full scale. What shunt resistance is needed?",
+  "options": [
+   "$5.00\\text{ Ω}$",
+   "$450\\text{ Ω}$",
+   "$5.56\\text{ Ω}$",
+   "$4.55\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $I_m = 1$ mA, $R_m = 50\\,\\Omega$, $n = 10$\nFormula: $R_{sh} = R_m/(n - 1)$\nSubstitution: $50/9$\nAnswer: $R_{sh} = 5.56\\,\\Omega$\n$5.00\\text{ Ω}$ divides by $n$. $450\\text{ Ω}$ multiplies instead of dividing. $4.55\\text{ Ω}$ divides by $n + 1$.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: ammeter shunts",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "current": "10 mA"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "50 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      1
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      1
+     ],
+     "to": [
+      6,
+      1
+     ],
+     "label": "Rsh"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      1
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      9,
+      3
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "label": "+"
+    },
+    {
+     "at": [
+      9,
+      3
+     ],
+     "label": "−"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-222",
+  "question": "What series resistance $R_s$ turns the $1\\text{ mA}$, $100\\,\\Omega$ movement shown into a voltmeter with a $3\\text{ V}$ full scale?",
+  "options": [
+   "$30.00\\text{ Ω}$",
+   "$2900\\text{ Ω}$",
+   "$3000\\text{ Ω}$",
+   "$3100\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: full-scale current $1$ mA\nFormula: $R_s = V/I_m - R_m$\nSubstitution: $3000 - 100$\nAnswer: $2900\\,\\Omega$\n$3000\\text{ Ω}$ ignores the meter resistance. $3100\\text{ Ω}$ adds it. $30.00\\text{ Ω}$ divides the full-scale voltage by the meter resistance and scales it.",
+  "difficulty": "easy",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: voltmeter multipliers",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "Rs"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      8,
+      3
+     ],
+     "label": "100 Ω"
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "label": "+"
+    },
+    {
+     "at": [
+      8,
+      3
+     ],
+     "label": "−"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-223",
+  "question": "The current shown, with a $10\\text{ mA}$ peak, flows through a permanent-magnet moving-coil meter. What does the pointer indicate?",
+  "options": [
+   "$5.00\\text{ mA}$",
+   "$6.37\\text{ mA}$",
+   "$7.07\\text{ mA}$",
+   "$3.18\\text{ mA}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: half-wave rectified sine, peak $10$ mA\nFormula: a PMMC movement reads the average: $I_m/\\pi$\nSubstitution: $10/3.1416$\nAnswer: $3.18$ mA\n$6.37\\text{ mA}$ is the full-wave average. $5.00\\text{ mA}$ is the rms value of a half-wave rectified sine. $7.07\\text{ mA}$ is the rms of the full sine.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: meter response",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "Angle (degrees)",
+   "yLabel": "Current (mA)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       30,
+       5.0
+      ],
+      [
+       60,
+       8.66
+      ],
+      [
+       90,
+       10.0
+      ],
+      [
+       120,
+       8.66
+      ],
+      [
+       150,
+       5.0
+      ],
+      [
+       180,
+       0.0
+      ],
+      [
+       210,
+       0
+      ],
+      [
+       240,
+       0
+      ],
+      [
+       270,
+       0
+      ],
+      [
+       300,
+       0
+      ],
+      [
+       330,
+       0
+      ],
+      [
+       360,
+       0
+      ],
+      [
+       390,
+       5.0
+      ],
+      [
+       420,
+       8.66
+      ],
+      [
+       450,
+       10.0
+      ],
+      [
+       480,
+       8.66
+      ],
+      [
+       510,
+       5.0
+      ],
+      [
+       540,
+       0.0
+      ],
+      [
+       570,
+       0
+      ],
+      [
+       600,
+       0
+      ],
+      [
+       630,
+       0
+      ],
+      [
+       660,
+       0
+      ],
+      [
+       690,
+       0
+      ],
+      [
+       720,
+       0
+      ]
+     ],
+     "label": "i"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-224",
+  "question": "An average-responding AC voltmeter, calibrated to read rms for sine waves, is connected to a symmetrical $\\pm 100\\text{ V}$ square wave. What does it read?",
+  "options": [
+   "$111\\text{ V}$",
+   "$100\\text{ V}$",
+   "$90.0\\text{ V}$",
+   "$141\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: rectified average of the square wave is $100$ V\nFormula: reading $= 1.11 \\times$ rectified average\nSubstitution: $1.111(100)$\nAnswer: $111$ V\n$100\\text{ V}$ is the true rms value. $90.0\\text{ V}$ multiplies by the reciprocal of the form factor, $0.9$. $141\\text{ V}$ applies the sine peak factor $\\sqrt2$.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: form factor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-225",
+  "question": "A $150\\text{ V}$ voltmeter is guaranteed to $\\pm 1.5\\%$ of full scale. What is the limiting error, as a percentage of the reading, when it reads $60\\text{ V}$?",
+  "options": [
+   "$3.75\\%$",
+   "$1.50\\%$",
+   "$2.25\\%$",
+   "$0.600\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: error $\\pm 0.015(150) = \\pm 2.25$ V\nFormula: percent of reading $= $ error/reading\nSubstitution: $2.25/60$\nAnswer: $\\pm 3.75\\%$\n$1.50\\%$ takes the class figure as a percentage of reading. $0.600\\%$ scales it down by $60/150$. $2.25\\%$ reports the error in volts as a percentage.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: accuracy and error",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-226",
+  "question": "A wattmeter connected through a $200/5\\text{ A}$ CT and a $4\\,800/120\\text{ V}$ PT reads $300\\text{ W}$. What is the power in that circuit, neglecting ratio and phase errors?",
+  "options": [
+   "$24.0\\text{ kW}$",
+   "$480\\text{ kW}$",
+   "$831\\text{ kW}$",
+   "$12.0\\text{ kW}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: CT ratio $40$, PT ratio $40$\nFormula: $P = P_{meter} \\times CTR \\times PTR$\nSubstitution: $300(40)(40)$\nAnswer: $480$ kW\n$12.0\\text{ kW}$ applies only one ratio. $24.0\\text{ kW}$ adds the ratios. $831\\text{ kW}$ adds a $\\sqrt3$ factor to the product.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: instrument transformers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-227",
+  "question": "An ammeter on a current transformer secondary must be removed while the primary stays loaded. What should be done first?",
+  "options": [
+   "Open the secondary circuit at the transformer terminals",
+   "Insert a fuse in series with the secondary winding leads",
+   "Short-circuit the secondary terminals of the transformer",
+   "Disconnect the secondary earth from the metal enclosure"
+  ],
+  "answer": 2,
+  "explanation": "With the secondary open, all the primary current magnetizes the core, producing a dangerous voltage and heating; a short keeps the ampere-turns balanced.\nOpening the circuit is exactly the hazard, a fuse could blow and open it, and removing the earth takes away a safety connection.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: instrument transformers",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-228",
+  "question": "A Murray loop test is set up on a $2\\,000\\text{ m}$ cable with a sound core of equal size, joined at the far end. The bridge balances with $P = 300\\,\\Omega$ on the sound core side and $Q = 100\\,\\Omega$ on the faulty core side. How far from the test end is the ground fault?",
+  "options": [
+   "$500.0\\text{ m}$",
+   "$666.7\\text{ m}$",
+   "$1333\\text{ m}$",
+   "$1000\\text{ m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: loop length $4000$ m\nFormula: $\\dfrac{P}{Q} = \\dfrac{2L - x}{x}$, so $x = \\dfrac{2LQ}{P + Q}$\nSubstitution: $4000(100)/400$\nAnswer: $x = 1000$ m\n$500.0\\text{ m}$ uses one cable length instead of the loop. $1333\\text{ m}$ divides by $P$ alone. $666.7\\text{ m}$ does both.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: cable fault location",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      6
+     ],
+     "label": "E"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      6
+     ],
+     "to": [
+      6,
+      6
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      6
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "P 300 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      6
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "Q 100 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "loop to fault"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "x = ?"
+    },
+    {
+     "kind": "voltmeter",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    }
+   ],
+   "grounds": [
+    [
+     3,
+     0
+    ]
+   ]
+  }
+ },
+ {
+  "id": "eeps-229",
+  "question": "The Maxwell inductance-capacitance bridge shown is at balance. What is the unknown inductance?",
+  "options": [
+   "$120\\text{ mH}$",
+   "$200\\text{ mH}$",
+   "$300\\text{ mH}$",
+   "$480\\text{ mH}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R_1 = 1$ k$\\Omega$ with $C_1 = 0.5\\,\\mu$F in parallel, $R_2 = 600$, $R_3 = 400\\,\\Omega$\nFormula: balance gives $L_x = R_2R_3C_1$\nSubstitution: $600(400)(0.5 \\times 10^{-6})$\nAnswer: $L_x = 120$ mH\n$300\\text{ mH}$ uses $R_1$ and $R_2$. $200\\text{ mH}$ uses $R_1$ and $R_3$. $480\\text{ mH}$ multiplies by an extra factor of four.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: AC bridges",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      9
+     ],
+     "label": "1 kHz"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      9
+     ],
+     "to": [
+      9,
+      9
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      9
+     ],
+     "to": [
+      4,
+      8
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      8
+     ],
+     "to": [
+      4,
+      5
+     ],
+     "label": "1 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      5
+     ],
+     "to": [
+      4,
+      4
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      8
+     ],
+     "to": [
+      1,
+      8
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      1,
+      8
+     ],
+     "to": [
+      1,
+      5
+     ],
+     "label": "0.5 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      1,
+      5
+     ],
+     "to": [
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      9,
+      9
+     ],
+     "to": [
+      9,
+      4
+     ],
+     "label": "600 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      4,
+      4
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "400 Ω"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      9,
+      4
+     ],
+     "to": [
+      9,
+      0
+     ],
+     "label": "Rx, Lx"
+    },
+    {
+     "kind": "voltmeter",
+     "from": [
+      4,
+      4
+     ],
+     "to": [
+      9,
+      4
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      9,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-230",
+  "question": "What is the voltage resolution of a $12$-bit analog-to-digital converter with a $0$ to $10\\text{ V}$ input range?",
+  "options": [
+   "$4.88\\text{ mV}$",
+   "$9.77\\text{ mV}$",
+   "$2.44\\text{ mV}$",
+   "$833\\text{ mV}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $n = 12$ bits, $10$ V span\nFormula: resolution $= V_{FS}/2^n$\nSubstitution: $10/4096$\nAnswer: $2.44$ mV\n$4.88\\text{ mV}$ uses $11$ bits. $9.77\\text{ mV}$ uses $10$ bits. $833\\text{ mV}$ divides by the number of bits.",
+  "difficulty": "easy",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: data acquisition",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-231",
+  "question": "An induction energy meter rated $750$ revolutions per kWh makes $15$ revolutions in $40\\text{ s}$ with one load switched on. What is that load's power?",
+  "options": [
+   "$0.0200\\text{ kW}$",
+   "$1.12\\text{ kW}$",
+   "$22.5\\text{ kW}$",
+   "$1.80\\text{ kW}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $K = 750$ rev/kWh\nFormula: $P = \\dfrac{N/K}{t \\text{ (h)}}$\nSubstitution: $(15/750)/(40/3600)$\nAnswer: $1.80$ kW\n$0.0200\\text{ kW}$ is the energy in kWh, not power. $22.5\\text{ kW}$ is the speed in revolutions per minute. $1.12\\text{ kW}$ divides $750$ by $15$ and $40$ and scales the result.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: energy metering",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-232",
+  "question": "A $120\\,\\Omega$ strain gauge with a gauge factor of $2.1$ is strained $500$ microstrain. By how much does its resistance change?",
+  "options": [
+   "$126\\text{ Ω}$",
+   "$0.126\\text{ Ω}$",
+   "$0.252\\text{ Ω}$",
+   "$0.0600\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $GF = 2.1$, $\\epsilon = 500 \\times 10^{-6}$\nFormula: $\\Delta R = GF\\,\\epsilon R$\nSubstitution: $2.1(0.0005)(120)$\nAnswer: $0.126\\,\\Omega$\n$0.0600\\text{ Ω}$ leaves out the gauge factor, using $\\epsilon R$. $126\\text{ Ω}$ treats microstrain as millistrain. $0.252\\text{ Ω}$ doubles it, as for two active arms.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: transducers",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-233",
+  "question": "A platinum sensor has $100\\,\\Omega$ at $0^\\circ\\text{C}$ and a temperature coefficient of $0.00385$ per $^\\circ\\text{C}$, taken as linear. It reads $127\\,\\Omega$. What is the temperature?",
+  "options": [
+   "$70.1\\text{ °C}$",
+   "$27.0\\text{ °C}$",
+   "$55.2\\text{ °C}$",
+   "$330\\text{ °C}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R_0 = 100$, $\\alpha = 0.00385$\nFormula: $R = R_0(1 + \\alpha t)$\nSubstitution: $t = 0.27/0.00385$\nAnswer: $70.1^\\circ$C\n$330\\text{ °C}$ uses the whole resistance, not the rise. $55.2\\text{ °C}$ divides the rise by the hot resistance. $27.0\\text{ °C}$ takes one ohm per degree.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: temperature sensors",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-234",
+  "question": "Five readings of a $100.0\\text{ V}$ standard are $104.1$, $104.2$, $104.1$, $104.2$ and $104.1\\text{ V}$. How should the instrument be described?",
+  "options": [
+   "Neither accurate nor precise, needing repair",
+   "Both accurate and precise, needing no work",
+   "Accurate but not precise, needing averaging",
+   "Precise but not accurate, needing calibration"
+  ],
+  "answer": 3,
+  "explanation": "The readings agree closely with each other (precise) but all sit about $4\\%$ from the true value (not accurate): a systematic error that calibration can remove.\nAccuracy would put readings near $100$ V. The scatter is only $0.1$ V, so precision is good and averaging cannot remove the offset.",
+  "difficulty": "easy",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Instrumentation: accuracy and precision",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-235",
+  "question": "What is the steady-state value of $C/R$ for the block diagram shown?",
+  "options": [
+   "$0.476$",
+   "$0.952$",
+   "$0.909$",
+   "$10.0$"
+  ],
+  "answer": 2,
+  "explanation": "Given: inner loop $5$ with feedback $0.2$; outer unity feedback\nFormula: inner $G_i = 5/(1 + 5 \\times 0.2) = 2.5$; then $C/R = 4G_i/(1 + 4G_i)$\nSubstitution: $10/11$\nAnswer: $0.909$\n$0.952$ ignores the inner loop. $0.476$ uses $10$ forward but the unreduced $20$ in the loop. $10.0$ stops at the forward gain and omits the outer feedback.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: block diagram reduction",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      1
+     ],
+     "label": "R"
+    },
+    {
+     "id": "s1",
+     "kind": "sum",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "g1",
+     "kind": "block",
+     "at": [
+      2.2,
+      1
+     ],
+     "label": "4"
+    },
+    {
+     "id": "s2",
+     "kind": "sum",
+     "at": [
+      3.4,
+      1
+     ]
+    },
+    {
+     "id": "g2",
+     "kind": "block",
+     "at": [
+      4.6,
+      1
+     ],
+     "label": "5"
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      5.8,
+      1
+     ]
+    },
+    {
+     "id": "p2",
+     "kind": "pickoff",
+     "at": [
+      6.4,
+      1
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      7.4,
+      1
+     ],
+     "label": "C"
+    },
+    {
+     "id": "h",
+     "kind": "block",
+     "at": [
+      4.6,
+      0
+     ],
+     "label": "0.2"
+    },
+    {
+     "id": "f",
+     "kind": "pickoff",
+     "at": [
+      6.4,
+      -1
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s1",
+     "sign": "+"
+    },
+    {
+     "from": "s1",
+     "to": "g1"
+    },
+    {
+     "from": "g1",
+     "to": "s2",
+     "sign": "+"
+    },
+    {
+     "from": "s2",
+     "to": "g2"
+    },
+    {
+     "from": "g2",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "p2"
+    },
+    {
+     "from": "p2",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "h",
+     "route": "vh"
+    },
+    {
+     "from": "h",
+     "to": "s2",
+     "sign": "-",
+     "route": "hv"
+    },
+    {
+     "from": "p2",
+     "to": "f"
+    },
+    {
+     "from": "f",
+     "to": "s1",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-236",
+  "question": "A unit step is applied to $R$ in the system shown. What value does $C$ settle at?",
+  "options": [
+   "$5.00$",
+   "$1.43$",
+   "$0.714$",
+   "$0.833$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $G = 20/(s + 4)$, $H = 0.5$\nFormula: $C/R = G/(1 + GH)$, evaluated at $s = 0$\nSubstitution: $G(0) = 5$; $5/(1 + 2.5)$\nAnswer: $1.43$\n$0.833$ assumes unity feedback. $0.714$ computes $GH/(1 + GH)$, the feedback signal. $5.00$ is the open-loop value.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: closed loop response",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      1
+     ],
+     "label": "R(s)"
+    },
+    {
+     "id": "s",
+     "kind": "sum",
+     "at": [
+      1.2,
+      1
+     ]
+    },
+    {
+     "id": "g",
+     "kind": "block",
+     "at": [
+      2.8,
+      1
+     ],
+     "label": "20/(s + 4)"
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      4.4,
+      1
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      5.6,
+      1
+     ],
+     "label": "C(s)"
+    },
+    {
+     "id": "h",
+     "kind": "block",
+     "at": [
+      2.8,
+      0
+     ],
+     "label": "0.5"
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s",
+     "sign": "+"
+    },
+    {
+     "from": "s",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "h",
+     "route": "vh"
+    },
+    {
+     "from": "h",
+     "to": "s",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-237",
+  "question": "What is $C/R$ for the system shown?",
+  "options": [
+   "$4.14$",
+   "$10.0$",
+   "$3.33$",
+   "$-10.0$"
+  ],
+  "answer": 2,
+  "explanation": "Given: parallel paths $6$ and $4$, both inside the negative feedback loop with $H = 0.2$\nFormula: $C/R = (G_1 + G_2)/(1 + (G_1 + G_2)H)$\nSubstitution: $10/3$\nAnswer: $3.33$\n$4.14$ treats the blocks as a cascade of $24$. $10.0$ ignores the feedback. $-10.0$ takes the feedback as positive.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: block diagram reduction",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      1
+     ],
+     "label": "R"
+    },
+    {
+     "id": "s",
+     "kind": "sum",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "p1",
+     "kind": "pickoff",
+     "at": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": "g1",
+     "kind": "block",
+     "at": [
+      3.2,
+      2
+     ],
+     "label": "6"
+    },
+    {
+     "id": "g2",
+     "kind": "block",
+     "at": [
+      3.2,
+      1
+     ],
+     "label": "4"
+    },
+    {
+     "id": "s2",
+     "kind": "sum",
+     "at": [
+      4.6,
+      1
+     ]
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      5.6,
+      1
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      6.6,
+      1
+     ],
+     "label": "C"
+    },
+    {
+     "id": "h",
+     "kind": "block",
+     "at": [
+      3.2,
+      0
+     ],
+     "label": "0.2"
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s",
+     "sign": "+"
+    },
+    {
+     "from": "s",
+     "to": "p1"
+    },
+    {
+     "from": "p1",
+     "to": "g1",
+     "route": "vh"
+    },
+    {
+     "from": "p1",
+     "to": "g2"
+    },
+    {
+     "from": "g1",
+     "to": "s2",
+     "sign": "+",
+     "route": "hv"
+    },
+    {
+     "from": "g2",
+     "to": "s2",
+     "sign": "+"
+    },
+    {
+     "from": "s2",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "h",
+     "route": "vh"
+    },
+    {
+     "from": "h",
+     "to": "s",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-238",
+  "question": "In the system shown, a unit disturbance $D$ enters between the controller and the plant while $R = 0$. What is the resulting change in $C$?",
+  "options": [
+   "$0.122$",
+   "$0.976$",
+   "$5.00$",
+   "$0.0244$"
+  ],
+  "answer": 0,
+  "explanation": "Given: controller $8$, plant $5$, unity feedback\nFormula: $C/D = G_p/(1 + G_cG_p)$\nSubstitution: $5/(1 + 40)$\nAnswer: $0.122$\n$0.976$ is the response to the reference, $C/R$. $5.00$ ignores the feedback loop. $0.0244$ puts the disturbance at the plant output.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: disturbance rejection",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      0
+     ],
+     "label": "R = 0"
+    },
+    {
+     "id": "s1",
+     "kind": "sum",
+     "at": [
+      1.2,
+      0
+     ]
+    },
+    {
+     "id": "gc",
+     "kind": "block",
+     "at": [
+      2.4,
+      0
+     ],
+     "label": "8"
+    },
+    {
+     "id": "s2",
+     "kind": "sum",
+     "at": [
+      3.6,
+      0
+     ]
+    },
+    {
+     "id": "d",
+     "kind": "input",
+     "at": [
+      3.6,
+      1.2
+     ],
+     "label": "D"
+    },
+    {
+     "id": "gp",
+     "kind": "block",
+     "at": [
+      4.8,
+      0
+     ],
+     "label": "5"
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      6,
+      0
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      7,
+      0
+     ],
+     "label": "C"
+    },
+    {
+     "id": "f",
+     "kind": "pickoff",
+     "at": [
+      6,
+      -1
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s1",
+     "sign": "+"
+    },
+    {
+     "from": "s1",
+     "to": "gc"
+    },
+    {
+     "from": "gc",
+     "to": "s2",
+     "sign": "+"
+    },
+    {
+     "from": "d",
+     "to": "s2",
+     "sign": "+"
+    },
+    {
+     "from": "s2",
+     "to": "gp"
+    },
+    {
+     "from": "gp",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "f"
+    },
+    {
+     "from": "f",
+     "to": "s1",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-239",
+  "question": "A system has $T(s) = \\dfrac{25}{s^2 + 4s + 25}$. What percent overshoot does its unit step response show?",
+  "options": [
+   "$1.52\\%$",
+   "$25.4\\%$",
+   "$28.5\\%$",
+   "$60.1\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\omega_n = 5$, $2\\zeta\\omega_n = 4$, so $\\zeta = 0.4$\nFormula: $M_p = e^{-\\pi\\zeta/\\sqrt{1 - \\zeta^2}}$\nSubstitution: $e^{-1.371}$\nAnswer: $25.4\\%$\n$1.52\\%$ takes $\\zeta = 4/5 = 0.8$. $60.1\\%$ takes $\\zeta = 4/25 = 0.16$. $28.5\\%$ omits the square root term.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: transient response",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-240",
+  "question": "For $T(s) = \\dfrac{25}{s^2 + 4s + 25}$, what is the approximate $2\\%$ settling time?",
+  "options": [
+   "$0.800\\text{ s}$",
+   "$0.686\\text{ s}$",
+   "$1.50\\text{ s}$",
+   "$2.00\\text{ s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\zeta\\omega_n = 2$\nFormula: $t_s \\approx 4/(\\zeta\\omega_n)$\nSubstitution: $4/2$\nAnswer: $2.00$ s\n$1.50\\text{ s}$ is the $5\\%$ criterion, $3/\\zeta\\omega_n$. $0.800\\text{ s}$ divides by $\\omega_n$ only. $0.686\\text{ s}$ is the peak time.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: transient response",
+  "category": "problem",
+  "math": true
  }
 ]

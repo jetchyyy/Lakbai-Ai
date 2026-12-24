@@ -285,3 +285,102 @@ def eeps_217():
 def eeps_219():
     ns = 120 * 60 / 6
     return (-ns - 1140) / -ns
+
+
+def eeps_221():
+    def meter_current(rsh):
+        v, i = solve([('I', 0, 'a', 10e-3), ('R', 'a', 0, 50), ('R', 'a', 0, rsh)])
+        return i[1]
+    return _root(lambda r: meter_current(r) - 1e-3, 0.1, 49.0)
+
+
+def eeps_222():
+    return _root(lambda r: 3.0 / (r + 100) - 1e-3, 10.0, 1e6)
+
+
+def eeps_223():
+    return _integral(lambda t: 10 * sin(t), 0.0, pi) / (2 * pi)
+
+
+def eeps_224():
+    average_of_square = 100.0
+    form = (1 / sqrt(2)) / (2 / pi)               # scale factor built in for sine waves
+    return average_of_square * form
+
+
+def eeps_225():
+    return (0.015 * 150) / 60 * 100
+
+
+def eeps_226():
+    return 300 * (200 / 5) * (4800 / 120) / 1000
+
+
+def eeps_228():
+    length = 2000
+    return _root(lambda x: 300 / 100 - (2 * length - x) / x, 1.0, 3999.0)
+
+
+def eeps_229():
+    w = 1000.0
+    z1 = par(1000, 1 / (1j * w * 0.5e-6))
+    zx = 600 * 400 / z1                            # balance: Z1 Zx = R2 R3
+    return zx.imag / w * 1000
+
+
+def eeps_230():
+    steps = 1
+    for _ in range(12):
+        steps *= 2
+    return 10 / steps * 1000
+
+
+def eeps_231():
+    energy_kwh = 15 / 750
+    return energy_kwh / (40 / 3600)
+
+
+def eeps_232():
+    return 2.1 * 500e-6 * 120
+
+
+def eeps_233():
+    return _root(lambda t: 100 * (1 + 0.00385 * t) - 127, -100.0, 500.0)
+
+
+def eeps_235():
+    # solve the loop equations for R = 1: e = R - C, m = 4 e, C = 5 (m - 0.2 C)
+    c = _root(lambda c: 5 * (4 * (1 - c) - 0.2 * c) - c, 0.0, 2.0)
+    return c
+
+
+def eeps_236():
+    g = lambda s: 20 / (s + 4)
+    c = _root(lambda c: g(0) * (1 - 0.5 * c) - c, 0.0, 10.0)
+    return c
+
+
+def eeps_237():
+    return _root(lambda c: (6 + 4) * (1 - 0.2 * c) - c, 0.0, 20.0)
+
+
+def eeps_238():
+    return _root(lambda c: 5 * (8 * (0 - c) + 1) - c, -5.0, 5.0)
+
+
+def eeps_239():
+    y, dy, peak, t, h = 0.0, 0.0, 0.0, 0.0, 1e-3
+    for _ in range(5000):
+        k1 = (dy, 25 * (1 - y) - 4 * dy)
+        k2 = (dy + h / 2 * k1[1], 25 * (1 - y - h / 2 * k1[0]) - 4 * (dy + h / 2 * k1[1]))
+        k3 = (dy + h / 2 * k2[1], 25 * (1 - y - h / 2 * k2[0]) - 4 * (dy + h / 2 * k2[1]))
+        k4 = (dy + h * k3[1], 25 * (1 - y - h * k3[0]) - 4 * (dy + h * k3[1]))
+        y += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
+        dy += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+        peak = max(peak, y)
+    return (peak - 1) * 100
+
+
+def eeps_240():
+    a1 = 4                        # s^2 + a1 s + a0: the envelope decays as exp(-a1 t / 2)
+    return 4 / (a1 / 2)
