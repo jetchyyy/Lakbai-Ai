@@ -133,3 +133,84 @@ def esas_031():
     T = 1/5.0
     k_all = 4*pi*pi*12/T**2
     return k_all/4/1000
+
+
+def esas_033():
+    speed = sqrt(2.4e3/0.60)
+    return 40/speed
+
+
+def esas_034():
+    mu = 8.0/9.81
+    wavelength = 2*150
+    return sqrt(12000/mu)/wavelength
+
+
+def esas_035():
+    waves_passed = 800/343
+    return waves_passed*(343+25)
+
+
+def esas_036():
+    I1 = 1e-12*10**(62/10)
+    I2 = 1e-12*10**(66/10)
+    return 10*log10((I1+I2)/1e-12)
+
+
+def esas_037():
+    ratio = (2.0/16)**2
+    return 85 + 10*log10(ratio)
+
+
+def esas_038():
+    return degrees(asin(1.46/1.48))
+
+
+def esas_039():
+    return 50*400/(400-50)
+
+
+def esas_040():
+    final = 6.0*(1 + 17e-6*(90-20))
+    return (final-6.0)*1000
+
+
+def esas_041():
+    r = sqrt(9.0/4.0)
+    return 0.50/(1+r)
+
+
+def esas_042():
+    T = 0.002*9.81/cos(radians(18))
+    return T*sin(radians(18))/5e4*1e6
+
+
+def esas_043():
+    f = 3.00e8/254e-9
+    return 6.63e-34*f/1.60e-19
+
+
+def esas_044():
+    lam = log(2)/5.27
+    return 100*exp(-lam*12.0)
+
+
+def esas_045():
+    W = 400*9.81
+    return W*(12/2)/9.0/1000
+
+
+def esas_046():
+    elevation = atan2(9, 5)
+    return 6.0/cos(elevation)
+
+
+def esas_047():
+    a = (90-20)/35
+    t = sqrt(2*6.0/a)
+    return a*t
+
+
+def esas_048():
+    a = (8-5)*9.81/13
+    return 8*(9.81 - a)
