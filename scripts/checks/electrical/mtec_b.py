@@ -87,47 +87,6 @@ def mtec_136():
     ans=reading/N
     return ans
 
-def mtec_124():
-    Im,Rm,I=0.001,100,0.005
-    ans=Im*Rm/(I-Im)
-    return ans
-
-def mtec_125():
-    Vm,Rm,V=50,10000,300
-    ans=Rm*(V/Vm-1)
-    return ans
-
-def mtec_126():
-    a,b,I=200,5,3.4
-    ans=I*a/b
-    return ans
-
-def mtec_129():
-    P0,V,I=1472,230,8.0
-    ans=P0/(V*I)
-    return ans
-
-def mtec_131():
-    I,V=2.0,36
-    ans=V/I
-    return ans
-
-def mtec_132():
-    f,P0=57,4
-    ans=120*f/P0
-    return ans
-
-def mtec_135():
-    n,P0,f=1152,6,60
-    Ns=120*f/P0
-    ans=(Ns-n)/Ns*100
-    return ans
-
-def mtec_136():
-    reading,N=6.5,10
-    ans=reading/N
-    return ans
-
 def mtec_151():
     d,rate=12,100000
     ans=d*rate
@@ -174,31 +133,6 @@ def mtec_181():
     return ans
 
 def mtec_182():
-    s,b,f=4,3,3
-    ans=(s+b)/(s+b+f)*100
-    return ans
-
-def mtec_183():
-    V,a,b,br=230,2500,1500,15
-    ans=(a+b)/V-br
-    return ans
-
-def mtec_179():
-    rod,out,mn=3000,450,2400
-    ans=rod-out-mn
-    return ans
-
-def mtec_180():
-    V,R=230,1000
-    ans=V/R*1000
-    return ans
-
-def mtec_181():
-    L,h=5.0,4.8
-    ans=L/4
-    return ans
-
-def mtec_182():
     s,b,f=5,3,2
     ans=(s+b)/(s+b+f)*100
     return ans
@@ -206,4 +140,34 @@ def mtec_182():
 def mtec_183():
     V,a,b,br=230,2500,1500,15
     ans=(a+b)/V-br
+    return ans
+
+def mtec_193():
+    a,b=13.8,34.5
+    ans=(a/b)**2*100
+    return ans
+
+def mtec_194():
+    E,A,f,lm=300,48,0.6,3000
+    ans=ceil(E*A/(f*lm))
+    return ans
+
+def mtec_195():
+    lm,w,old=1200,12,75
+    ans=lm/w
+    return ans
+
+def mtec_198():
+    P0,V,R=2400,230,0.60
+    ans=P0/V*R/V*100
+    return ans
+
+def mtec_199():
+    V,n=69,5
+    ans=V/sqrt(3)/n
+    return ans
+
+def mtec_200():
+    n,s,w,x=14,40,3,0.03
+    ans=n*s*w*(1+x)
     return ans

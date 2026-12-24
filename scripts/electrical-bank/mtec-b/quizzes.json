@@ -4,7 +4,7 @@
   "question": "A motor that was flooded has been cleaned. Its insulation reads very low to the frame. What should be done before it is put back in service?",
   "options": [
    "Raise the overload setting so that the leakage does not cause a trip",
-   "Run it at full load so that its own heat drives the moisture out",
+   "Run it at full load at once so that its own heat drives all the moisture out",
    "Dry it with controlled heat and retest until the reading rises and holds",
    "Apply fresh varnish over the wet winding to seal it and then start it"
   ],
@@ -80,7 +80,44 @@
   "topic": "Maintenance and repair of machinery",
   "reference": "Maintenance: voltage unbalance",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "400 V"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Motor"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "motor",
+     "side": "right",
+     "label": "396/404/388 V"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-106",
@@ -151,7 +188,7 @@
   "question": "A contactor's silver-alloy contacts are blackened and slightly pitted but still thick. What is the proper care?",
   "options": [
    "Coat them with grease so that the arc cannot reach the metal surfaces",
-   "File them down to bright flat metal at every scheduled inspection visit",
+   "File them down to bright flat metal at each and every scheduled inspection visit",
    "Leave the dark oxide, clean off dirt and replace the set only when badly worn",
    "Sand them with emery cloth and leave the dust to act as a lubricant"
   ],
@@ -194,7 +231,44 @@
   "topic": "Maintenance and repair of machinery",
   "reference": "Maintenance: current unbalance",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Panel"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Motor"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "motor",
+     "side": "right",
+     "label": "10 hp"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-113",
@@ -210,7 +284,59 @@
   "difficulty": "medium",
   "topic": "Maintenance and repair of machinery",
   "reference": "Maintenance: lockout before repair",
-  "category": "theory"
+  "category": "theory",
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "400 V"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "Disconnect"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "M"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-114",
@@ -301,7 +427,7 @@
   "options": [
    "A holding contact that fails to close after starting",
    "A pilot lamp that has burned out on the starter door",
-   "A mechanical load that is slightly heavier than normal",
+   "A mechanical load that is only slightly heavier than the normal load",
    "A short circuit or ground fault in the motor or its leads"
   ],
   "answer": 3,
@@ -309,7 +435,60 @@
   "difficulty": "hard",
   "topic": "Maintenance and repair of machinery",
   "reference": "Maintenance: fault finding",
-  "category": "theory"
+  "category": "theory",
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "400 V"
+    },
+    {
+     "kind": "breaker",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "Breaker"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "Starter"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "label": "M"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-120",
@@ -400,7 +579,92 @@
   "topic": "Test equipment",
   "reference": "Test equipment: ammeter shunt",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "current-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "5 mA"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ]
+    },
+    {
+     "kind": "ammeter",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "1 mA, 100 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "Rsh = ?"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-125",
@@ -417,7 +681,59 @@
   "topic": "Test equipment",
   "reference": "Test equipment: voltmeter multiplier",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "300 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "Rs = ?"
+    },
+    {
+     "kind": "voltmeter",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "50 V, 10 kΩ"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-126",
@@ -483,7 +799,59 @@
   "topic": "Test equipment",
   "reference": "Test equipment: wattmeter and power factor",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "wattmeter",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "1472 W"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "8.0 A"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-130",
@@ -516,7 +884,93 @@
   "topic": "Test equipment",
   "reference": "Test equipment: earth resistance tester",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "Tester"
+    },
+    {
+     "kind": "ammeter",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "2.0 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "Rg = ?"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "voltmeter",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "36 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-132",
@@ -617,7 +1071,44 @@
   "topic": "Electrical engineering law",
   "reference": "RA 7920, Sec. 31(c) and Sec. 33",
   "category": "theory",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Service"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "400 V"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "750 kVA"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-138",
@@ -634,7 +1125,44 @@
   "topic": "Electrical engineering law",
   "reference": "RA 7920, Sec. 33",
   "category": "theory",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Service"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "4.16 kV"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "300 kVA"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-139",
@@ -731,7 +1259,44 @@
   "topic": "Electrical engineering law",
   "reference": "RA 7920, Sec. 14",
   "category": "theory",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "230 V"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "House"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "generator",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "30 kVA"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-145",
@@ -765,7 +1330,44 @@
   "topic": "Electrical engineering law",
   "reference": "RA 7920, Sec. 33",
   "category": "theory",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Service"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "230 V"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "40 kVA"
+    }
+   ]
+  }
  },
  {
   "id": "mtec-147",
@@ -1020,7 +1622,7 @@
    "Blame the worker's carelessness and close the matter without a review",
    "Keep it quiet if the worker was not sent to the hospital that day",
    "Report it, investigate the cause and correct the way cables are located",
-   "Wait for the annual inspection before looking into how it happened"
+   "Leave it until the annual inspection to look into how it happened"
   ],
   "answer": 2,
   "explanation": "RA 11058 gives workers the right to report hazards and employers the duty to run a safety program with records and reports. Hiding, blaming or delaying leaves the same hazard for the next job.",
@@ -1132,7 +1734,7 @@
   "id": "mtec-169",
   "question": "A co-worker is holding an energized tool and cannot let go. What should be done first?",
   "options": [
-   "Grab the person by the arm and pull them away from the tool",
+   "Grab the person firmly by the arm and quickly pull them away from the tool",
    "Switch off the supply, or unplug it, before touching the person",
    "Start chest compressions while the person still holds the tool",
    "Pour water on the floor so that the current drains to ground"
@@ -1151,7 +1753,7 @@
    "With bare hands, while standing on one foot to reduce contact",
    "With a wet broom so that the rescuer's hands stay cool",
    "With something dry and non-conducting, such as a wooden handle",
-   "With a metal pipe long enough to keep the rescuer at distance"
+   "With a metal pipe long enough to keep the rescuer at a safe distance"
   ],
   "answer": 2,
   "explanation": "A dry insulating object keeps current from reaching the rescuer. Metal and wet materials conduct, and bare-hand contact makes the rescuer part of the circuit whatever the footing.",
@@ -1166,7 +1768,7 @@
   "options": [
    "Give a drink of water and let them rest",
    "Rub the burned skin with ointment first",
-   "Move them to a warm room and wait",
+   "Move them to a warm room and leave them",
    "Call for medical help and begin CPR"
   ],
   "answer": 3,
@@ -1258,7 +1860,59 @@
   "difficulty": "hard",
   "topic": "Electrical safety",
   "reference": "Electrical safety: lockout",
-  "category": "theory"
+  "category": "theory",
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "400 V"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "Disconnect"
+    },
+    {
+     "kind": "motor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "M"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-174",
@@ -1274,7 +1928,75 @@
   "difficulty": "medium",
   "topic": "Electrical safety",
   "reference": "Electrical safety: temporary grounding (PEC-248), engineering practice",
-  "category": "theory"
+  "category": "theory",
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "Supply"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "Open"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "grounds": [
+    [
+     6,
+     0
+    ]
+   ]
+  }
  },
  {
   "id": "mtec-175",
@@ -1378,7 +2100,7 @@
    "$115\\text{ mA}$"
   ],
   "answer": 2,
-  "explanation": "Given: $230$ V, $1\\,000\\,\\Omega$\nFormula: $I = V/R$\nSubstitution: $0.23$ A $= 230$ mA\nAnswer: $230\\text{ mA}$\n$115\\text{ mA}$ counts the body resistance twice, as if entry and exit were added again. $2\\text{ mA}$ uses a dry-skin resistance of $ k$\\Omega$. $4{,}348\\text{ mA}$ inverts Ohm's law. This is far above the level that can stop the heart.",
+  "explanation": "Given: $230$ V, $1\\,000\\,\\Omega$\nFormula: $I = V/R$\nSubstitution: $0.23$ A $= 230$ mA\nAnswer: $230\\text{ mA}$\n$115\\text{ mA}$ counts the body resistance twice, as if entry and exit were added again. $2\\text{ mA}$ uses a dry-skin resistance of $100$ k$\\Omega$. $4{,}348\\text{ mA}$ inverts Ohm's law. This is far above the level that can stop the heart.",
   "difficulty": "hard",
   "topic": "Electrical safety",
   "reference": "Electrical safety: shock current",
@@ -1485,7 +2207,93 @@
   "topic": "Electrical safety",
   "reference": "Electrical safety: circuit loading",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "breaker",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "15 A"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "2500 W"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "1500 W"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mtec-184",
@@ -1534,5 +2342,346 @@
   "topic": "Electrical safety",
   "reference": "Electrical safety: equipment grounding",
   "category": "theory"
+ },
+ {
+  "id": "mtec-187",
+  "question": "Why should a portable aluminium ladder be kept away from overhead service wires?",
+  "options": [
+   "It conducts, so touching a wire puts the user in the circuit",
+   "It is light, so the field around the wires pushes it over",
+   "It magnetizes, so the wires hold it firmly against them",
+   "It reflects heat, so it soon melts the wire insulation"
+  ],
+  "answer": 0,
+  "explanation": "Aluminium is a good conductor and service drops may be bare or have damaged covering, so contact can be deadly; use non-conductive ladders near lines. The other effects do not happen.",
+  "difficulty": "medium",
+  "topic": "Electrical safety",
+  "reference": "Electrical safety: non-conductive ladders",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-188",
+  "question": "An insulated screwdriver used on live terminals has a crack in its handle sleeve. What should be done?",
+  "options": [
+   "Remove it from live work and replace it with a sound rated one",
+   "Wrap the crack with cloth tape and keep using it on live parts",
+   "Hold it at the far end so the crack stays away from the hand",
+   "Use it only in dry weather and only on the lower voltages"
+  ],
+  "answer": 0,
+  "explanation": "Insulated tools are inspected before use; damaged insulation no longer has its rating. Tape, grip position and weather do not restore it.",
+  "difficulty": "medium",
+  "topic": "Electrical safety",
+  "reference": "Electrical safety: insulated tools",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-189",
+  "question": "A lineman looks at the assembly shown on a transmission tower. Why are several of these units joined in one string instead of using one?",
+  "options": [
+   "Each added unit lowers the current that the line conductor must carry",
+   "Each added unit cools the conductor by drawing heat into the porcelain",
+   "Each added unit raises the capacity of the line to carry short-circuit current",
+   "Each added unit adds insulation and creepage distance for higher voltage"
+  ],
+  "answer": 3,
+  "explanation": "The picture shows a string of suspension insulators. The number of units is chosen for the voltage, since each adds insulation strength and surface path. Insulators do not change load or fault current and do not cool the conductor.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: suspension insulators",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t10.svg",
+   "alt": "A vertical chain of identical bell-shaped discs linked one below another"
+  }
+ },
+ {
+  "id": "mtec-190",
+  "question": "An apprentice uses the tool shown to make a $90^\\circ$ bend in conduit. What should be allowed for so that the stub comes out at the wanted height?",
+  "options": [
+   "The ampere rating, added to the height when marking the conduit",
+   "The full bend radius, added to the height when marking the conduit",
+   "The wire size, subtracted from the height when marking the conduit",
+   "The take-up of the bender, subtracted when marking the conduit"
+  ],
+  "answer": 3,
+  "explanation": "The picture shows a conduit bender. Each shoe has a take-up (deduction) that is subtracted from the stub height to place the mark. Adding the radius gives an over-long stub, and wire size and ampere rating do not affect the bending mark.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: conduit bending",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t03.svg",
+   "alt": "A curved shoe with a long handle holding a length of metal tube on a floor"
+  }
+ },
+ {
+  "id": "mtec-191",
+  "question": "Using the item shown, a crew cannot get it through a long conduit run with several bends. What is the best next step?",
+  "options": [
+   "Add or open a pull box to split the run and reduce friction",
+   "Heat the conduit with a torch until the steel tape slides",
+   "Push the circuit wires in first and use them to drag it",
+   "Force it through with a hammer so it breaks past the bends"
+  ],
+  "answer": 0,
+  "explanation": "The picture shows a fish tape. Too many bends and too long a run cause friction; an intermediate box or starting from the other end eases it. Forcing or heating damages conduit and insulation, and wires are far too limp to lead a tape.",
+  "difficulty": "hard",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: fish tape",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t04.svg",
+   "alt": "A round reel with a thin flat steel strip coming out of it"
+  }
+ },
+ {
+  "id": "mtec-192",
+  "question": "When joining solid copper wires with the connector shown, which practice is correct?",
+  "options": [
+   "Twist on the right size until tight, with no bare copper showing",
+   "Join one aluminium and one copper wire with any such connector",
+   "Twist on any size and then wrap the whole joint with thin tape",
+   "Leave some copper bare below the skirt so the joint can cool"
+  ],
+  "answer": 0,
+  "explanation": "The picture shows a twist-on wire connector. It must match the number and size of wires, be twisted tight and cover all bare copper, inside a box. A wrong size loosens, mixed metals need a connector listed for them, and exposed copper is a shock and fault hazard.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: wire connectors",
+  "category": "theory",
+  "figure": {
+   "type": "picture",
+   "src": "/electrical/t14.svg",
+   "alt": "A small cone-shaped cap pushed over the twisted ends of two insulated wires"
+  }
+ },
+ {
+  "id": "mtec-193",
+  "question": "A utility delivers the same power to a village over the same line. Raising the line voltage from $13.8\\text{ kV}$ to $34.5\\text{ kV}$ at the same power factor changes the line copper loss to what percentage of before?",
+  "options": [
+   "$16.0\\%$",
+   "$60.0\\%$",
+   "$40.0\\%$",
+   "$84.0\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $13.8$ kV raised to $34.5$ kV\nFormula: loss $\\propto 1/V^2$\nSubstitution: $(13.8/34.5)^2 = 0.16$\nAnswer: $16.0\\%$\n$40.0\\%$ follows the current ratio without squaring. $84.0\\%$ is the percentage saved, not the remainder. $60.0\\%$ is the reduction in current only.",
+  "difficulty": "hard",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: transmission voltage and losses",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "oneline",
+   "buses": [
+    {
+     "id": "1",
+     "x": 0,
+     "y": 0,
+     "label": "Substation"
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "y": 0,
+     "label": "Village"
+    }
+   ],
+   "branches": [
+    {
+     "from": "1",
+     "to": "2",
+     "kind": "line"
+    }
+   ],
+   "devices": [
+    {
+     "bus": "1",
+     "kind": "grid",
+     "side": "left"
+    },
+    {
+     "bus": "2",
+     "kind": "load",
+     "side": "right",
+     "label": "Load"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-194",
+  "question": "A room is to have an average of $300\\text{ lux}$ over $48\\text{ m}^2$. With a combined utilization and maintenance factor of $0.6$, and lamps of $3\\,000\\text{ lm}$ each, how many lamps are needed?",
+  "options": [
+   "$3\\text{ lamps}$",
+   "$8\\text{ lamps}$",
+   "$14\\text{ lamps}$",
+   "$5\\text{ lamps}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $300$ lux, $48$ m², factor $0.6$, $3\\,000$ lm\nFormula: $N = \\dfrac{EA}{f \\times \\text{lm}}$\nSubstitution: $14\\,400/1800$\nAnswer: $8\\text{ lamps}$\n$5\\text{ lamps}$ leaves out the utilization and maintenance factor. $3\\text{ lamps}$ multiplies by the factor instead of dividing. $14\\text{ lamps}$ applies the factor twice.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: lumen method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-195",
+  "question": "An LED lamp gives $1\\,200\\text{ lm}$ at $12\\text{ W}$. An old incandescent lamp gives the same light at $75\\text{ W}$. What is the LED efficacy?",
+  "options": [
+   "$100\\text{ lm/W}$",
+   "$19\\text{ lm/W}$",
+   "$14\\text{ lm/W}$",
+   "$16\\text{ lm/W}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $1\\,200$ lm, $12$ W\nFormula: efficacy $=$ lumens $/$ watts\nSubstitution: $1200/12$\nAnswer: $100\\text{ lm/W}$\n$16\\text{ lm/W}$ is the efficacy of the incandescent lamp. $19\\text{ lm/W}$ divides by the watts saved. $14\\text{ lm/W}$ divides by the two wattages together.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: lamp efficacy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-196",
+  "question": "A lamp on a long stairway must be switched from the bottom, the middle landing and the top. Which switches are needed?",
+  "options": [
+   "Two four-way switches at the ends and one three-way between",
+   "Three three-way switches, one at each of the three locations",
+   "Two three-way switches at the ends and one four-way in between",
+   "Three single-pole switches wired all in parallel on one leg"
+  ],
+  "answer": 2,
+  "explanation": "Control from three places uses a three-way switch at each end with a four-way switch in the travellers between. Three-way switches alone give only two control points, parallel single-pole switches cannot turn the lamp off from another place, and a four-way cannot start or end the circuit.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: switching circuits",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-197",
+  "question": "A surge arrester is installed at a distribution transformer. Where should it be connected and why?",
+  "options": [
+   "Between line and ground near the transformer, to divert surges",
+   "In series with the neutral conductor, to limit the load current",
+   "In series with the line feeding the transformer, to stop surges",
+   "Between the two secondary lines only, to hold the voltage steady"
+  ],
+  "answer": 0,
+  "explanation": "An arrester stays nonconducting at normal voltage and passes high surge voltages to ground, so it is placed close to the protected equipment between line and ground. It is not a series device, voltage regulator or current limiter.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: lightning arresters",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-198",
+  "question": "A $2\\,400\\text{ W}$ load at $230\\text{ V}$ is supplied through a circuit whose two wires have a total resistance of $0.60\\,\\Omega$. Taking the load current as $2400/230$, what is the voltage drop in the wires as a percentage of $230\\text{ V}$?",
+  "options": [
+   "$1.36\\%$",
+   "$2.72\\%$",
+   "$5.44\\%$",
+   "$6.26\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $2\\,400$ W, $230$ V, $0.60\\,\\Omega$ total\nFormula: drop $\\% = \\dfrac{IR}{V} \\times 100$\nSubstitution: $I = 10.43$ A; drop $6.26$ V\nAnswer: $2.72\\%$\n$5.44\\%$ doubles the total resistance again. $1.36\\%$ uses only half of the total resistance, that of one wire. $6.26\\%$ is the drop in volts, not a percentage.",
+  "difficulty": "hard",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: percent voltage drop",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "0.30 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "2400 W"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "label": "0.30 Ω"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-199",
+  "question": "A $5$-element string of insulators on a $69\\text{ kV}$ line is assumed to share the line-to-ground voltage equally. What voltage does each unit take?",
+  "options": [
+   "$23.9\\text{ kV}$",
+   "$13.8\\text{ kV}$",
+   "$39.8\\text{ kV}$",
+   "$8.0\\text{ kV}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $69$ kV, $5$ units, equal sharing\nFormula: $V_u = \\dfrac{V_L}{\\sqrt{3}\\,n}$\nSubstitution: $39.84/5$\nAnswer: $8.0\\text{ kV}$\n$13.8\\text{ kV}$ shares the line-to-line voltage, but the insulator sees line to ground. $39.8\\text{ kV}$ is the line-to-ground voltage of the whole string. $23.9\\text{ kV}$ multiplies by $\\sqrt{3}$ instead of dividing.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: insulator voltage sharing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-200",
+  "question": "A pole line has $14$ spans of $40\\text{ m}$ each. A three-wire circuit of insulated conductor is run, adding $3\\%$ of each wire's run for sag and terminations. How many metres of conductor are needed?",
+  "options": [
+   "$1{,}730\\text{ m}$",
+   "$577\\text{ m}$",
+   "$1{,}854\\text{ m}$",
+   "$1{,}680\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $14$ spans of $40$ m, $3$ wires, $3\\%$ allowance\nFormula: length $= n\\,s \\times 3 \\times 1.03$\nSubstitution: $560 \\times 3 \\times 1.03$\nAnswer: $1{,}730\\text{ m}$\n$1{,}680\\text{ m}$ leaves out the allowance for sag and terminations. $577\\text{ m}$ counts only one conductor. $1{,}854\\text{ m}$ counts $15$ spans, the number of poles.",
+  "difficulty": "medium",
+  "topic": "Other technical subjects",
+  "reference": "Trade knowledge: material estimate",
+  "category": "problem",
+  "math": true
  }
 ]
