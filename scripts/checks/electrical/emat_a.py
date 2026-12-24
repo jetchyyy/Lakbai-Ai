@@ -93,9 +93,9 @@ def emat_017():
 
 
 def emat_018():
-    from math import acos
-    s, pf = 24.0, 0.80
-    return s * sin(acos(pf))
+    from math import acos, tan
+    p = 24.0 * 0.80
+    return p * (tan(acos(0.80)) - tan(acos(0.95)))
 
 
 def emat_019():
@@ -116,8 +116,9 @@ def emat_021():
 
 
 def emat_022():
-    rpm, t = 1800.0, 0.025
-    return (2.0 * pi * rpm / 60.0) * t
+    from math import asin
+    alpha = asin(200.0 / 325.0)
+    return (pi - 2.0 * alpha) / pi * 1000.0 / 60.0
 
 
 def emat_023():
@@ -180,8 +181,9 @@ def emat_036():
 
 
 def emat_037():
-    # y^2 = 16x => 4p = 16
-    return 16.0 / 4.0
+    span, dh, k = 200.0, 2.0, 2000.0
+    diff = dh * k / span
+    return (span - diff) / 2.0
 
 
 def emat_038():
@@ -233,8 +235,8 @@ def emat_047():
 
 
 def emat_048():
-    p, n = 0.85, 4
-    return 100.0 * (p**n)
+    from math import comb
+    return 100.0 * comb(4, 1) * comb(16, 2) / comb(20, 3) * 3.0 / 17.0
 
 
 def emat_049():
@@ -249,7 +251,7 @@ def emat_050():
 
 
 def emat_051():
-    return 100.0 * (22.0 - 10.0) / (30.0 - 0.0)
+    return 100.0 * (1.0 - ((30.0 - 10.0) / 30.0) ** 2)
 
 
 def emat_052():
@@ -264,8 +266,10 @@ def emat_053():
 
 
 def emat_054():
-    vals = sorted([18.0, 24.0, 15.0, 29.0, 21.0, 33.0, 20.0, 26.0, 22.0])
-    return vals[len(vals) // 2]
+    groups = [(10, 30.0, 2.0), (15, 36.0, 3.0)]
+    n = sum(g[0] for g in groups)
+    mean = sum(k * m for k, m, _ in groups) / n
+    return sqrt(sum(k * (s**2 + (m - mean) ** 2) for k, m, s in groups) / n)
 
 
 def emat_057():
@@ -335,8 +339,10 @@ def emat_070():
 
 
 def emat_072():
-    # q(t) = 3t^2 - 12t + 5 => dq/dt = 6t - 12 = 6
-    return (6.0 + 12.0) / 6.0
+    from math import exp
+    q = lambda t: 10.0 * (1.0 - (1.0 + 2.0 * t) * exp(-2.0 * t))
+    h = 1e-5
+    return max((q(k / 1000.0 + h) - q(k / 1000.0 - h)) / (2 * h) for k in range(1, 5001))
 
 
 def emat_073():
@@ -390,8 +396,13 @@ def emat_081():
 
 
 def emat_082():
-    x = 2.0
-    return (2.0 * x * (x - 1.0) - (x**2 + 3.0)) / ((x - 1.0) ** 2)
+    from math import exp
+    lo, hi = 0.1, 2.0
+    for _ in range(60):
+        a = (lo + hi) / 2.0
+        # tangent at a passes below the origin once a is past the root
+        lo, hi = (a, hi) if exp(2 * a) - 2 * exp(2 * a) * a > 0 else (lo, a)
+    return 2.0 * exp(2.0 * a)
 
 
 def emat_083():
@@ -427,8 +438,9 @@ def emat_090():
 
 
 def emat_091():
-    # f(x) = sin(2x) => f'''(x) = -8 cos(2x)
-    return -8.0 * cos(0.0)
+    from math import factorial
+    # x e^(2x) = sum 2^k x^(k+1) / k!, so take the x^5 coefficient times 5!
+    return 2.0**4 / factorial(4) * factorial(5)
 
 
 def emat_092():
@@ -442,14 +454,13 @@ def emat_093():
 
 
 def emat_094():
-    l_ind, i, di_dt = 4.0, 5.0, 3.0
-    return l_ind * i * di_dt
+    l_ind, im, w = 0.20, 5.0, 100.0
+    return max(l_ind * im * sin(w * t) * im * w * cos(w * t) for t in (k * 1e-6 for k in range(32000)))
 
 
 def emat_095():
-    from math import exp
-    h = 1e-4
-    return (exp(2.0 * h) - 1.0 - 2.0 * h) / (h**2)
+    x = 2.0
+    return x - (x**3 - 2 * x - 5) / (3 * x**2 - 2)
 
 
 def emat_096():
