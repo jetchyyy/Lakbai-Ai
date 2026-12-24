@@ -1,0 +1,1869 @@
+[
+  {
+    "id": "mtec-b02-001",
+    "question": "A centrifuge takes a long time to reach speed, and its class 10 overload relay trips during every start, though running current is within the nameplate rating. What is the proper remedy?",
+    "options": [
+      "Bridge the overload contact and rely on the circuit breaker to protect it",
+      "Replace the relay with a fuse rated at exactly the motor full-load current",
+      "Fit a class 20 or 30 relay, set to the motor current, after checking the motor",
+      "Set the class 10 relay well above the motor current so that the start gets by"
+    ],
+    "answer": 2,
+    "explanation": "The trip class tells roughly how long a relay allows a heavy current before tripping. A high-inertia load needs a slower class, with the setting still matched to the motor and the motor confirmed able to stand the long start. Raising the setting leaves the motor unprotected while running. Bridging the contact removes overload protection, and a breaker does not replace it. A fuse at full-load current would blow on starting.",
+    "difficulty": "medium",
+    "topic": "Control equipment",
+    "reference": "Overload relays: trip classes",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-002",
+    "question": "The brushes of an old DC motor chatter and spark, and a fingernail run across the commutator catches on the insulation between bars, which stands proud of the copper. What is the repair?",
+    "options": [
+      "Coat the commutator with insulating varnish to smooth over the ridges",
+      "Grease the commutator so that the brushes can slide over the ridges",
+      "Fit harder brushes with heavier springs to wear the mica level in service",
+      "Undercut the mica slightly below the bar surface, then bevel and clean"
+    ],
+    "answer": 3,
+    "explanation": "As copper wears, hard mica can be left standing above the bars and lifts the brushes. It is cut back just below the surface and the bar edges are dressed. Heavier springs and harder brushes speed up wear and sparking. Varnish or grease on a commutator insulates or fouls the sliding contact.",
+    "difficulty": "medium",
+    "topic": "Maintenance and repair of machinery",
+    "reference": "Commutator care: high mica",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-003",
+    "question": "A Registered Master Electrician has not paid the annual registration fee for five years in a row. What do the implementing rules of RA 7920 provide?",
+    "options": [
+      "The name is delisted from the registry of licensees",
+      "The registrant must retake only the technical subjects",
+      "The registrant is moved down to a lower license grade",
+      "The registrant pays a fine in court of up to ₱50,000"
+    ],
+    "answer": 0,
+    "explanation": "Rule 24 provides for delisting after five consecutive years of unpaid annual registration fees. The ₱10,000 to ₱50,000 fine is the criminal penalty for violations of the Act. There is no lower grade to move to, and delisting is not handled by retaking a single subject under this rule.",
+    "difficulty": "medium",
+    "topic": "Electrical engineering law",
+    "reference": "RA 7920 IRR, Rule 24 (delisting)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-004",
+    "question": "A $4.7\\text{ k}\\Omega$ resistor is rated $2\\text{ W}$. What is the highest DC voltage that may be applied across it without exceeding its rating?",
+    "options": [
+      "$97.0\\text{ V}$",
+      "$194\\text{ V}$",
+      "$48.5\\text{ V}$",
+      "$68.6\\text{ V}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $R = 4700\\,\\Omega$; $P = 2$ W\nFormula: $V = \\sqrt{PR}$\nSubstitution: $\\sqrt{2 \\times 4700}$\nAnswer: $97.0\\text{ V}$\n$68.6\\text{ V}$ uses 1 W in place of 2 W. $48.5\\text{ V}$ halves the correct result for a safety margin not asked for. $194\\text{ V}$ takes twice the correct value, as if voltage rose in step with the wattage rating.",
+    "difficulty": "medium",
+    "topic": "Electrical components",
+    "reference": "Resistors: voltage limit from power rating",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-005",
+    "question": "A line specification says poles are set plumb in tangent runs. How is the pole at a dead end, where all the wire tension pulls one way, to be set?",
+    "options": [
+      "Raked against the strain, leaning away from the pull of the wires",
+      "Plumb, but set shallower so that the pole can give a little",
+      "Raked with the strain, leaning toward the pull of the wires",
+      "Plumb like the rest, so that the pull is shared along the line"
+    ],
+    "answer": 0,
+    "explanation": "At corners, dead ends and other points of unbalanced strain the pole is raked against the strain, so the pull draws it toward upright. Leaning it toward the wires would let it go further over. A dead end has no opposing span to share the pull, and a shallower setting weakens the foundation.",
+    "difficulty": "medium",
+    "topic": "Other technical subjects",
+    "reference": "PEC-239 (line construction practice in government specifications)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-006",
+    "question": "A delta-connected heater has three identical elements of 60 Ω each. With the supply isolated, an ohmmeter across the terminals shown reads: A to B, 60 Ω; B to C, 120 Ω; C to A, 60 Ω. What is the fault?",
+    "options": [
+      "The element between A and B is open",
+      "The element between B and C is shorted",
+      "The element between B and C is open",
+      "The lead to terminal A has come adrift"
+    ],
+    "answer": 2,
+    "explanation": "A healthy delta reads 40 Ω between any two terminals: one element in parallel with the other two in series. With B to C open, that reading has only the path through A, two elements in series, or 120 Ω, while the other pairs read one element, 60 Ω. An open A to B element would put the 120 Ω reading between A and B. A shorted element would give a zero reading across it. A loose lead at A would make both readings to A infinite.",
+    "difficulty": "hard",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Troubleshooting a delta load with an ohmmeter",
+    "category": "theory",
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "resistor",
+          "from": [
+            0,
+            3
+          ],
+          "to": [
+            6,
+            3
+          ],
+          "label": "AB"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            6,
+            3
+          ],
+          "to": [
+            6,
+            0
+          ]
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            6,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ],
+          "label": "BC"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ],
+          "label": "CA"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            3
+          ]
+        }
+      ],
+      "terminals": [
+        {
+          "at": [
+            0,
+            3
+          ],
+          "label": "A"
+        },
+        {
+          "at": [
+            6,
+            3
+          ],
+          "label": "B"
+        },
+        {
+          "at": [
+            3,
+            0
+          ],
+          "label": "C"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-007",
+    "question": "A solid state relay leaks $3\\text{ mA}$ when off, and the input it drives needs less than $10\\text{ V}$ to read as off. The input draws almost no current. What is the largest bleed resistor, across the input, that keeps it off?",
+    "options": [
+      "$0.300\\text{ k}\\Omega$",
+      "$3.33\\text{ k}\\Omega$",
+      "$30.0\\text{ k}\\Omega$",
+      "$76.7\\text{ k}\\Omega$"
+    ],
+    "answer": 1,
+    "explanation": "Given: leakage 3 mA; off threshold 10 V\nFormula: $R = V/I$\nSubstitution: $10/0.003 = 3\\,333\\,\\Omega$\nAnswer: $3.33\\text{ k}\\Omega$\n$30.0\\text{ k}\\Omega$ multiplies volts by milliamperes and reads the product as kilohms. $76.7\\text{ k}\\Omega$ uses the 230 V supply in place of the 10 V threshold. $0.300\\text{ k}\\Omega$ divides the 3 mA figure by the 10 V, turning the formula upside down.",
+    "difficulty": "medium",
+    "topic": "Electrical components",
+    "reference": "Solid state relays: bleed resistor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-008",
+    "question": "A motor frame is grounded only to its own rod of 25 Ω, with no grounding conductor back to the source. The source neutral is grounded through 5 Ω. A live conductor touches the frame, as shown. Neglecting wire resistance, what voltage appears between the frame and remote earth?",
+    "options": [
+      "$46.0\\text{ V}$",
+      "$38.3\\text{ V}$",
+      "$230\\text{ V}$",
+      "$192\\text{ V}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: 230 V; frame rod 25 Ω and source ground 5 Ω in series through the earth\nFormula: $I = V/(R_1 + R_2)$, $V_{frame} = I \\times R_{rod}$\nSubstitution: $I = 230/30 = 7.67$ A; $7.67 \\times 25$\nAnswer: $192\\text{ V}$\n$38.3\\text{ V}$ is the drop across the source ground instead of the frame rod. $230\\text{ V}$ assumes no current flows, so nothing is dropped at the source end. $46.0\\text{ V}$ takes the voltage in the ratio 5 to 25.",
+    "difficulty": "hard",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Circuit calculations: ground-fault path through earth",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "ac-source",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            3
+          ],
+          "label": "230 V"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            3
+          ],
+          "to": [
+            6,
+            3
+          ]
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            6,
+            3
+          ],
+          "to": [
+            6,
+            0
+          ],
+          "label": "Frame rod 25 Ω"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ],
+          "label": "Source ground 5 Ω"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            6,
+            0
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "at": [
+            6,
+            3
+          ],
+          "text": "Frame"
+        }
+      ],
+      "grounds": [
+        [
+          3,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-009",
+    "question": "The winding resistances of a wye-connected motor are measured between its terminals: A to B reads 1.70 Ω, B to C 2.00 Ω, and C to A 1.70 Ω. A sound phase is 1.00 Ω. What is the resistance of phase A?",
+    "options": [
+      "$0.700\\,\\Omega$",
+      "$1.40\\,\\Omega$",
+      "$1.00\\,\\Omega$",
+      "$0.850\\,\\Omega$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $R_{AB} = 1.70$, $R_{BC} = 2.00$, $R_{CA} = 1.70\\,\\Omega$\nFormula: each reading is two phases in series, so $R_A = (R_{AB} + R_{CA} - R_{BC})/2$\nSubstitution: $(1.70 + 1.70 - 2.00)/2$\nAnswer: $0.700\\,\\Omega$\n$0.850\\,\\Omega$ halves the A to B reading as if both phases were equal. $1.40\\,\\Omega$ leaves out the division by two. $1.00\\,\\Omega$ assumes phase A is sound, but then the A readings would be 2.00.",
+    "difficulty": "hard",
+    "topic": "Maintenance and repair of machinery",
+    "reference": "Winding resistance test on a wye motor",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "inductor",
+          "from": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            5
+          ],
+          "label": "A"
+        },
+        {
+          "kind": "inductor",
+          "from": [
+            3,
+            2
+          ],
+          "to": [
+            0,
+            2
+          ],
+          "label": "B"
+        },
+        {
+          "kind": "inductor",
+          "from": [
+            3,
+            2
+          ],
+          "to": [
+            6,
+            2
+          ],
+          "label": "C"
+        }
+      ],
+      "terminals": [
+        {
+          "at": [
+            3,
+            5
+          ],
+          "label": "A"
+        },
+        {
+          "at": [
+            0,
+            2
+          ],
+          "label": "B"
+        },
+        {
+          "at": [
+            6,
+            2
+          ],
+          "label": "C"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-010",
+    "question": "An electrician finds that a panel cover is missing in a busy hallway and tells the foreman, who says it is none of the crew's business. Which right under RA 11058 supports raising it?",
+    "options": [
+      "The right to refuse all work until the employer is inspected",
+      "The right to report accidents, hazards and dangers at work",
+      "The right to free protective equipment for the assigned task",
+      "The right to choose which of the safety officers to deal with"
+    ],
+    "answer": 1,
+    "explanation": "Sec. 7 gives workers the right to report accidents and hazards. Refusing unsafe work applies to imminent danger in the assigned task, not to all work until an inspection. Free protective equipment is a separate right that does not answer a missing cover, and the law gives no right to pick a safety officer.",
+    "difficulty": "easy",
+    "topic": "Occupational safety and health",
+    "reference": "RA 11058, Sec. 7 (right to report)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-011",
+    "question": "A sump pump uses the control circuit shown. Float contact FL closes while water is at or above the low level, and FH closes while it is at or above the high level. Water now stands between the two levels. What is the pump doing?",
+    "options": [
+      "Running in both cases, since float contact FL is closed between the levels",
+      "Idle in both cases, since float contact FH is open between the two levels",
+      "Running if the level is rising from low; idle if it is falling from high",
+      "Running if the level is falling from high; idle if it is rising from low"
+    ],
+    "answer": 3,
+    "explanation": "Between the levels FL is closed and FH is open, so the rung depends on holding contact M. If the water has just come down from the high level, FH picked up the coil and M still seals it, so the pump runs until FL opens. If the water is rising from below, the coil was never picked up, so the pump waits for FH. FL alone cannot start the pump, and an open FH cannot stop one that is sealed in.",
+    "difficulty": "hard",
+    "topic": "Control equipment",
+    "reference": "Motor control: two-float level control",
+    "category": "theory",
+    "figure": {
+      "type": "ladder",
+      "rungs": [
+        [
+          {
+            "kind": "no",
+            "label": "FL"
+          },
+          {
+            "parallel": [
+              [
+                {
+                  "kind": "no",
+                  "label": "FH"
+                }
+              ],
+              [
+                {
+                  "kind": "no",
+                  "label": "M"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "overload",
+            "label": "OL"
+          },
+          {
+            "kind": "coil",
+            "label": "M"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-012",
+    "question": "A kWh meter fed through $200/5$ current transformers, connected straight to the line voltage, moves from 1254 to 1310 in a month. Its face says to multiply by the CT ratio. At ₱$11$ per kWh, what does the energy cost?",
+    "options": [
+      "₱3,080",
+      "₱123,200",
+      "₱616",
+      "₱24,640"
+    ],
+    "answer": 3,
+    "explanation": "Given: register difference 56; CT ratio $200/5 = 40$; ₱11 per kWh\nFormula: energy $=$ difference $\\times$ multiplier\nSubstitution: $56 \\times 40 = 2240$ kWh; $2240 \\times 11$\nAnswer: ₱24,640\n₱616 leaves out the multiplier. ₱123,200 multiplies by the primary rating of 200 alone. ₱3,080 multiplies by the secondary rating of 5.",
+    "difficulty": "hard",
+    "topic": "Test equipment",
+    "reference": "Energy metering: CT multiplier",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-013",
+    "question": "A coil draws $3.00\\text{ A}$ from a $24\\text{ V}$ DC supply. On $230\\text{ V}$, $60\\text{ Hz}$ it draws $11.5\\text{ A}$. Neglecting core losses, what is its inductive reactance at 60 Hz?",
+    "options": [
+      "$12.0\\,\\Omega$",
+      "$18.3\\,\\Omega$",
+      "$21.5\\,\\Omega$",
+      "$20.0\\,\\Omega$"
+    ],
+    "answer": 1,
+    "explanation": "Given: DC test 24 V, 3.00 A; AC test 230 V, 11.5 A\nFormula: $R = V_{dc}/I_{dc}$, $Z = V_{ac}/I_{ac}$, $X_L = \\sqrt{Z^2 - R^2}$\nSubstitution: $R = 8\\,\\Omega$; $Z = 20\\,\\Omega$; $X_L = \\sqrt{400 - 64}$\nAnswer: $18.3\\,\\Omega$\n$12.0\\,\\Omega$ subtracts $R$ from $Z$ directly. $20.0\\,\\Omega$ is the whole impedance. $21.5\\,\\Omega$ adds the squares instead of subtracting them.",
+    "difficulty": "hard",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "AC circuits: impedance of a coil",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-014",
+    "question": "Five breakdown tests on a sample of transformer oil give 36, 27, 35, 34 and 28 kV. The shop judges the oil by the average. What value is reported?",
+    "options": [
+      "$31.5\\text{ kV}$",
+      "$34.0\\text{ kV}$",
+      "$32.0\\text{ kV}$",
+      "$27.0\\text{ kV}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: five readings\nFormula: average $=$ sum $/ 5$\nSubstitution: $(36 + 27 + 35 + 34 + 28)/5 = 160/5$\nAnswer: $32.0\\text{ kV}$\n$34.0\\text{ kV}$ is the middle reading when sorted. $27.0\\text{ kV}$ is the lowest reading. $31.5\\text{ kV}$ is halfway between the highest and lowest.",
+    "difficulty": "easy",
+    "topic": "Maintenance and repair of machinery",
+    "reference": "Transformer oil dielectric test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-015",
+    "question": "In the polarity test shown, 230 V is applied to the high-voltage winding of a 230/23 V transformer. The voltmeter between H2 and X2 reads 207 V. What does this show?",
+    "options": [
+      "A shorted secondary turn, since the reading should be exactly 230 V",
+      "Subtractive polarity: H1 and X1 have the same instantaneous polarity",
+      "A wrong ratio, since the meter should show only the secondary 23 V",
+      "Additive polarity: H1 and X2 have the same instantaneous polarity"
+    ],
+    "answer": 1,
+    "explanation": "With H1 linked to X1, the meter reads the difference of the winding voltages when they are in step, 230 minus 23, or 207 V. So H1 and X1 rise and fall together: subtractive polarity. If H1 matched X2 instead, the voltages would add and the meter would read 253 V. The test does not call for 230 V on the meter, and it does not read the secondary alone, because both windings are in the measured loop.",
+    "difficulty": "hard",
+    "topic": "Electrical machines",
+    "reference": "Transformer polarity test",
+    "category": "theory",
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "ac-source",
+          "from": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            4
+          ],
+          "label": "230 V"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            4
+          ],
+          "to": [
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            2,
+            4
+          ],
+          "to": [
+            2,
+            5
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            2,
+            5
+          ],
+          "to": [
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            4,
+            5
+          ],
+          "to": [
+            4,
+            4
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "kind": "voltmeter",
+          "from": [
+            2,
+            0
+          ],
+          "to": [
+            4,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            4,
+            0
+          ],
+          "to": [
+            4,
+            2
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "kind": "transformer",
+          "at": [
+            3,
+            3
+          ],
+          "label": "230/23 V"
+        }
+      ],
+      "notes": [
+        {
+          "at": [
+            2,
+            4
+          ],
+          "text": "H1"
+        },
+        {
+          "at": [
+            2,
+            2
+          ],
+          "text": "H2"
+        },
+        {
+          "at": [
+            4,
+            4
+          ],
+          "text": "X1"
+        },
+        {
+          "at": [
+            4,
+            2
+          ],
+          "text": "X2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-016",
+    "question": "A landowner's coconut trees under a distribution line have grown close to the conductors. The line owner wants to trim them this week, but no tree cutting permit has been obtained. What does RA 11361 provide?",
+    "options": [
+      "It may trim without a prior permit, giving due notice to the agencies and owner",
+      "It may not touch the trees until a court orders the landowner to remove them",
+      "It may trim without telling anyone, since the corridor belongs to the line owner",
+      "It must first secure a cutting permit from each agency that has a say on trees"
+    ],
+    "answer": 0,
+    "explanation": "The Act lets the line owner or operator trim or clear tall growing plants in the power line corridor without a prior permit, subject to due notice to the agencies concerned, and entry on private property also needs notice and coordination with the owner except to avert imminent danger. A prior permit or court order is not required. The corridor rule does not transfer ownership of the land or remove the duty to give notice.",
+    "difficulty": "hard",
+    "topic": "Electrical engineering law",
+    "reference": "RA 11361, Secs. 7 and 8",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-017",
+    "question": "A receptacle circuit with a $5\\text{ mA}$ ground-fault circuit interrupter already has $1.4\\text{ mA}$ of leakage from its wiring. Each computer added leaks $0.75\\text{ mA}$. What is the most computers it can serve while the total stays below $5\\text{ mA}$?",
+    "options": [
+      "5",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Given: trip 5 mA; wiring 1.4 mA; 0.75 mA per computer\nFormula: $1.4 + 0.75n < 5$\nSubstitution: $n < 3.6/0.75 = 4.8$\nAnswer: 4 computers\n5 rounds 4.8 up, giving 5.15 mA. 6 ignores the leakage already in the wiring. 2 counts the wiring leakage twice, once for each conductor.",
+    "difficulty": "hard",
+    "topic": "Electrical safety",
+    "reference": "Ground-fault protection: standing leakage",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-018",
+    "question": "A distribution transformer's primary taps are 14 490, 14 145, 13 800, 13 455 and 13 110 V, with 230 V secondary. It is on the 13 800 V tap, and the secondary reads only 220 V. Which tap brings the secondary closest to 230 V, with the line voltage unchanged?",
+    "options": [
+      "$14{,}490\\text{ V}$",
+      "$14{,}145\\text{ V}$",
+      "$13{,}110\\text{ V}$",
+      "$13{,}455\\text{ V}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: 220 V out on the 13 800 V tap\nFormula: $V_2 = V_1 \\times 230/V_{tap}$\nSubstitution: $V_1 = 13\\,800 \\times 220/230 = 13\\,200$ V; on 13 110 V, $V_2 = 231.6$ V\nAnswer: $13{,}110\\text{ V}$\n$13{,}455\\text{ V}$ gives only about 226 V, one step short. $14{,}145\\text{ V}$ and $14{,}490\\text{ V}$ move the tap the wrong way, adding primary turns and lowering the secondary to about 215 V and 210 V.",
+    "difficulty": "hard",
+    "topic": "Electrical machines",
+    "reference": "Transformers: tap changing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-019",
+    "question": "In the voltmeter-ammeter test shown, the voltmeter has 2 000 Ω resistance. It reads 100 V and the ammeter reads 0.250 A. What is the unknown resistance R?",
+    "options": [
+      "$333\\,\\Omega$",
+      "$400\\,\\Omega$",
+      "$1\\,600\\,\\Omega$",
+      "$500\\,\\Omega$"
+    ],
+    "answer": 3,
+    "explanation": "Given: ammeter 0.250 A includes the voltmeter current; 100 V; $R_v = 2000\\,\\Omega$\nFormula: $I_R = I - V/R_v$, $R = V/I_R$\nSubstitution: $I_R = 0.250 - 0.050 = 0.200$ A; $100/0.200$\nAnswer: $500\\,\\Omega$\n$400\\,\\Omega$ ignores the current drawn by the voltmeter. $333\\,\\Omega$ adds that current instead of subtracting it. $1\\,600\\,\\Omega$ subtracts the apparent 400 Ω from the voltmeter resistance.",
+    "difficulty": "medium",
+    "topic": "Test equipment",
+    "reference": "Resistance by voltmeter-ammeter method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "voltage-source",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            4
+          ],
+          "label": "DC"
+        },
+        {
+          "kind": "ammeter",
+          "from": [
+            0,
+            4
+          ],
+          "to": [
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            3,
+            4
+          ],
+          "to": [
+            3,
+            0
+          ],
+          "label": "R"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            4
+          ],
+          "to": [
+            6,
+            4
+          ]
+        },
+        {
+          "kind": "voltmeter",
+          "from": [
+            6,
+            4
+          ],
+          "to": [
+            6,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            6,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-020",
+    "question": "You have three identical elements, each rated 1 000 W at 230 V, and a 230 V single-phase supply. Which arrangement takes 1 500 W?",
+    "options": [
+      "Two in series, with that pair in parallel with the third",
+      "All three in series, connected across the two supply lines",
+      "All three in parallel, connected across the two supply lines",
+      "Two in parallel, with that pair in series with the third"
+    ],
+    "answer": 0,
+    "explanation": "A series pair has twice the resistance, so it takes 500 W; the third element across the full voltage takes 1 000 W, for 1 500 W in all. A parallel pair in series with one element has 1.5 times one element's resistance and takes about 667 W. Three in series take about 333 W, and three in parallel take 3 000 W.",
+    "difficulty": "hard",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Series and parallel connection of heating elements",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-021",
+    "question": "The bridge rectifier shown is fed by 24 V rms, and diode D2 has failed open. Neglecting diode drops and with no filter, what average voltage is now across the load?",
+    "options": [
+      "$21.6\\text{ V}$",
+      "$10.8\\text{ V}$",
+      "$16.2\\text{ V}$",
+      "$17.0\\text{ V}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: 24 V rms; one diode open leaves one half-cycle path\nFormula: half-wave average $= 0.45\\,V_{rms}$\nSubstitution: $0.45 \\times 24$\nAnswer: $10.8\\text{ V}$\n$21.6\\text{ V}$ is the healthy full-wave average. $16.2\\text{ V}$ takes three quarters of it, one share for each good diode. $17.0\\text{ V}$ takes half of the peak voltage.",
+    "difficulty": "hard",
+    "topic": "Electrical components",
+    "reference": "Rectifiers: open diode in a bridge",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "diode",
+          "from": [
+            2,
+            0
+          ],
+          "to": [
+            2,
+            2
+          ],
+          "label": "D1"
+        },
+        {
+          "kind": "diode",
+          "from": [
+            2,
+            2
+          ],
+          "to": [
+            2,
+            4
+          ],
+          "label": "D2 open"
+        },
+        {
+          "kind": "diode",
+          "from": [
+            5,
+            0
+          ],
+          "to": [
+            5,
+            2
+          ],
+          "label": "D3"
+        },
+        {
+          "kind": "diode",
+          "from": [
+            5,
+            2
+          ],
+          "to": [
+            5,
+            4
+          ],
+          "label": "D4"
+        },
+        {
+          "kind": "ac-source",
+          "from": [
+            2,
+            2
+          ],
+          "to": [
+            5,
+            2
+          ],
+          "label": "24 V"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            2,
+            4
+          ],
+          "to": [
+            5,
+            4
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            5,
+            4
+          ],
+          "to": [
+            8,
+            4
+          ]
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            8,
+            4
+          ],
+          "to": [
+            8,
+            0
+          ],
+          "label": "Load"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            8,
+            0
+          ],
+          "to": [
+            5,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            5,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-022",
+    "question": "A floor has a straight 150 m corridor with an exit at each end. Under the Fire Code IRR, a manual fire alarm box is needed near each exit and no point may be more than 30 m from a box. What is the fewest boxes along the corridor?",
+    "options": [
+      "3",
+      "2",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Given: 150 m corridor; boxes at both exits; no point more than 30 m from a box\nFormula: an end box covers 30 m; an inner box covers 30 m on each side, or 60 m\nSubstitution: end boxes cover 0 to 30 m and 120 to 150 m; the 90 m left needs $90/60 = 1.5$, so 2 inner boxes\nAnswer: 4 boxes\n3 divides 150 m by 60 m and overlooks that a box is needed at both exits. 2 counts only the boxes at the exits. 5 allows each box only 30 m of corridor in total.",
+    "difficulty": "hard",
+    "topic": "Occupational safety and health",
+    "reference": "PEC-203 (RA 9514 IRR 10.2.6.4)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-023",
+    "question": "In the circuit shown, green lamp G is lit after Start is pressed, yet the motor does not turn. Which is the most likely place to look?",
+    "options": [
+      "The control circuit: Stop button, Start button and the holding contact M",
+      "The power circuit: fuses, main contacts, overload heaters and motor leads",
+      "The coil M, which must be open-circuited and unable to pull in",
+      "The overload contact OL, which must have opened in the control rung"
+    ],
+    "answer": 1,
+    "explanation": "G is fed through an auxiliary contact of M, so it lights only when the contactor has pulled in. That proves the Stop and Start path, the overload contact and the coil are working. The fault is therefore on the motor side of the contactor. An open control contact or open coil would leave the contactor out and G dark.",
+    "difficulty": "medium",
+    "topic": "Control equipment",
+    "reference": "Motor control: reading pilot lamps",
+    "category": "theory",
+    "figure": {
+      "type": "ladder",
+      "rungs": [
+        [
+          {
+            "kind": "pb-nc",
+            "label": "Stop"
+          },
+          {
+            "parallel": [
+              [
+                {
+                  "kind": "pb-no",
+                  "label": "Start"
+                }
+              ],
+              [
+                {
+                  "kind": "no",
+                  "label": "M"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "overload",
+            "label": "OL"
+          },
+          {
+            "kind": "coil",
+            "label": "M"
+          }
+        ],
+        [
+          {
+            "kind": "no",
+            "label": "M"
+          },
+          {
+            "kind": "lamp",
+            "label": "G"
+          }
+        ],
+        [
+          {
+            "kind": "nc",
+            "label": "M"
+          },
+          {
+            "kind": "lamp",
+            "label": "R"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-024",
+    "question": "A second-year student helps pull wires at a building site, working under a Registered Master Electrician who is in charge. How does RA 7920 treat the student's work?",
+    "options": [
+      "Allowed only if a PEE files a yearly inspection for the student",
+      "Prohibited, since any electrical work needs a license of one's own",
+      "Allowed only after the student gets a six-month special permit",
+      "Exempt from registration, as work of a student under a licensee"
+    ],
+    "answer": 3,
+    "explanation": "Sec. 14 exempts students and apprentices working under a licensee. The law does not require them to be licensed first. The six-month special permit is for foreign experts on special projects, and the yearly inspection rule applies to certain small installations, not to students.",
+    "difficulty": "easy",
+    "topic": "Electrical engineering law",
+    "reference": "RA 7920, Sec. 14 (exemptions)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-025",
+    "question": "Transformer T1 in the system shown must be taken out for maintenance, and buses L1 and L2 must both stay in service on T2. The units are not to be paralleled. What is the proper switching order?",
+    "options": [
+      "Open the breakers of T2 first, then close the tie between L1 and L2",
+      "Open the tie breaker, then open the breakers on both T1 and on T2",
+      "Open the breakers of T1 first, then close the tie between L1 and L2",
+      "Close the tie between L1 and L2 first, then open the breakers of T1"
+    ],
+    "answer": 2,
+    "explanation": "Opening T1 first and then closing the tie never puts the two transformers in parallel; bus L1 is dead only for the moment between the steps, and then T2 carries both. Closing the tie first would parallel the units, which the stem rules out. Opening T2 removes the unit that must stay. Opening both transformers leaves both buses dead.",
+    "difficulty": "hard",
+    "topic": "Other technical subjects",
+    "reference": "Single-line diagrams: tie breaker switching",
+    "category": "theory",
+    "figure": {
+      "type": "oneline",
+      "buses": [
+        {
+          "id": "H",
+          "x": 4,
+          "y": 4,
+          "label": "13.8 kV bus"
+        },
+        {
+          "id": "L1",
+          "x": 1,
+          "y": 0,
+          "label": "L1"
+        },
+        {
+          "id": "L2",
+          "x": 7,
+          "y": 0,
+          "label": "L2"
+        }
+      ],
+      "branches": [
+        {
+          "from": "H",
+          "to": "L1",
+          "kind": "transformer",
+          "label": "T1",
+          "breakers": true
+        },
+        {
+          "from": "H",
+          "to": "L2",
+          "kind": "transformer",
+          "label": "T2",
+          "breakers": true
+        },
+        {
+          "from": "L1",
+          "to": "L2",
+          "kind": "line",
+          "label": "Tie (open)",
+          "breakers": true
+        }
+      ],
+      "devices": [
+        {
+          "bus": "H",
+          "kind": "grid",
+          "side": "up",
+          "label": "Utility"
+        },
+        {
+          "bus": "L1",
+          "kind": "load",
+          "side": "down",
+          "label": "Load 1"
+        },
+        {
+          "bus": "L2",
+          "kind": "load",
+          "side": "down",
+          "label": "Load 2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-026",
+    "question": "A crew is working on a line that is opened and locked at both ends, but it runs on the same poles beside an energized circuit for two kilometres. Why can it still give a shock?",
+    "options": [
+      "The opened switches leak full line voltage, so more locks must be added",
+      "The poles carry line voltage, so only the pole grounds need checking",
+      "The live circuit induces voltage on it, so it must be grounded at the work",
+      "The dead line keeps drawing load current, so its loads must be removed"
+    ],
+    "answer": 2,
+    "explanation": "A long parallel energized circuit couples voltage into the isolated conductors by its electric and magnetic fields. Temporary grounds at the work location hold the conductors near the potential of the workers. More locks do not stop coupling, an isolated line supplies no load current, and sound poles do not carry line voltage.",
+    "difficulty": "hard",
+    "topic": "Electrical safety",
+    "reference": "Induced voltage on parallel lines",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-027",
+    "question": "Four 12 V, 100 Ah batteries are to make a bank of 24 V and 200 Ah. How should they be connected?",
+    "options": [
+      "Two strings of two in series, with the two strings in parallel",
+      "All four batteries in parallel across one pair of busbars",
+      "All four batteries in series, forming one single long string",
+      "Three in series, with the fourth connected across the string"
+    ],
+    "answer": 0,
+    "explanation": "Two in series give 24 V at 100 Ah, and two such strings in parallel keep 24 V while adding capacity to 200 Ah. Four in series give 48 V at 100 Ah, and four in parallel give 12 V at 400 Ah. One battery across a three-battery string puts 12 V against 36 V, so a damaging current flows.",
+    "difficulty": "medium",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Battery banks: series-parallel connection",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-028",
+    "question": "A customer's rooftop solar inverter is connected to the grid under net metering. The utility opens the feeder for repairs on a sunny day. What should the inverter do, and why?",
+    "options": [
+      "Keep feeding at low power, so that the line stays dry and free of faults",
+      "Keep feeding the grid, so that nearby houses are not left without power",
+      "Raise its output voltage, so that the outage is noticed by the utility",
+      "Stop feeding the grid, so that line workers are not exposed to voltage"
+    ],
+    "answer": 3,
+    "explanation": "Anti-islanding protection makes a grid-tied inverter stop exporting when utility power is lost, so a line that crews believe dead is not energized from a roof. Supplying neighbours, raising voltage or trickling power all leave the line live.",
+    "difficulty": "medium",
+    "topic": "Electrical safety",
+    "reference": "PEC-194 (net metering rules)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-029",
+    "question": "A $3\\text{ kW}$ water heater is the only load on its own kWh meter. Over $24$ hours the meter advances $27\\text{ kWh}$. For what share of the day was the thermostat closed?",
+    "options": [
+      "$37.5\\%$",
+      "$9.00\\%$",
+      "$62.5\\%$",
+      "$56.3\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: heater 3 kW; 27 kWh in 24 h\nFormula: on time $=$ energy $/$ power; share $=$ on time $/$ 24 h\nSubstitution: $27/3 = 9$ h; $9/24$\nAnswer: $37.5\\%$\n$62.5\\%$ is the share of time the thermostat was open. $56.3\\%$ divides the 9 hours by a 16-hour waking day. $9.00\\%$ reads the on time in hours as a percentage.",
+    "difficulty": "medium",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Energy and power: duty of a thermostatic load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-030",
+    "question": "Insulation resistance of a cable is measured at a damp, dirty end, and the reading is lower than expected. A bare wire wrapped round the insulation surface near the conductor is connected to the megger's guard terminal. What does this do?",
+    "options": [
+      "It raises the test voltage so that the current can cross the dirty film",
+      "It adds the surface path to the reading so that the total is measured",
+      "It grounds the conductor so that the cable discharges during the test",
+      "It diverts surface leakage so that it is not counted in the reading"
+    ],
+    "answer": 3,
+    "explanation": "The guard terminal returns leakage current that creeps along the surface without passing it through the measuring element, so the meter shows the insulation itself. The guard is not a ground for the conductor, it does not change the test voltage, and it removes the surface path from the result rather than adding it.",
+    "difficulty": "hard",
+    "topic": "Test equipment",
+    "reference": "Insulation testing: guard terminal",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-031",
+    "question": "A boom truck touches an overhead power line while its operator is in the cab, and nothing is burning. What should the operator do?",
+    "options": [
+      "Step down and walk away with long strides at once",
+      "Stay in the cab and wait until the line is de-energized",
+      "Jump down and hold the truck body to steady the landing",
+      "Climb down slowly while keeping one hand on the cab"
+    ],
+    "answer": 1,
+    "explanation": "Inside the cab the operator is at the same potential as the truck, so no current passes through the body. Touching the truck and the ground together puts the full voltage across the person, whether climbing or jumping while holding on. Long strides near the truck create a step voltage.",
+    "difficulty": "medium",
+    "topic": "Electrical safety",
+    "reference": "Vehicle contact with overhead lines",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-032",
+    "question": "In the DC circuit shown, a 15 Ω resistor bridges the midpoints of the two branches. What current does the source supply?",
+    "options": [
+      "$1.07\\text{ A}$",
+      "$0.800\\text{ A}$",
+      "$0.267\\text{ A}$",
+      "$0.640\\text{ A}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: branches $10 + 20$ and $30 + 60\\,\\Omega$; bridge $15\\,\\Omega$; 24 V\nFormula: $10/20 = 30/60$, so the bridge is balanced and carries no current\nSubstitution: $R = 30 \\parallel 90 = 22.5\\,\\Omega$; $I = 24/22.5$\nAnswer: $1.07\\text{ A}$\n$0.640\\text{ A}$ adds the 15 Ω in series with the two branches. $0.800\\text{ A}$ counts only the 30 Ω branch. $0.267\\text{ A}$ counts only the 90 Ω branch.",
+    "difficulty": "hard",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Circuit calculations: balanced bridge",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "voltage-source",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            6
+          ],
+          "label": "24 V"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            6
+          ],
+          "to": [
+            4,
+            6
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            4,
+            6
+          ],
+          "to": [
+            8,
+            6
+          ]
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            4,
+            6
+          ],
+          "to": [
+            4,
+            3
+          ],
+          "label": "10 Ω"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            4,
+            3
+          ],
+          "to": [
+            4,
+            0
+          ],
+          "label": "20 Ω"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            8,
+            6
+          ],
+          "to": [
+            8,
+            3
+          ],
+          "label": "30 Ω"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            8,
+            3
+          ],
+          "to": [
+            8,
+            0
+          ],
+          "label": "60 Ω"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            4,
+            3
+          ],
+          "to": [
+            8,
+            3
+          ],
+          "label": "15 Ω"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            8,
+            0
+          ],
+          "to": [
+            4,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            4,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-033",
+    "question": "A clamp-on earth resistance tester is put on the conductor of a new ground rod that is not yet joined to any other grounding. It shows an open circuit. Why?",
+    "options": [
+      "It can read only rods whose resistance is already above 25 ohms",
+      "It needs a closed loop back through other grounds, which is missing",
+      "It reads only energized circuits, and this conductor carries no load",
+      "It needs two auxiliary spikes driven in line with the rod under test"
+    ],
+    "answer": 1,
+    "explanation": "The tester induces a voltage in the conductor it clamps and measures the current that circulates. With only one path to earth and no return, no current can flow, so the loop looks open. Spikes belong to the fall-of-potential method. The instrument is not limited to high resistances, and it supplies its own test signal.",
+    "difficulty": "hard",
+    "topic": "Test equipment",
+    "reference": "Earth testing: clamp-on method limits",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-034",
+    "question": "Three 230 V heaters rated 1 kW, 2 kW and 1.5 kW are in parallel as shown, all switched on. A clamp meter on the common line reads 10.9 A. Which heater is most likely not working?",
+    "options": [
+      "None, since all three are drawing",
+      "The 2 kW heater",
+      "The 1.5 kW heater",
+      "The 1 kW heater"
+    ],
+    "answer": 1,
+    "explanation": "All three together should draw $4500/230 = 19.6$ A. The reading is short by about 8.7 A, which is $2000/230$. A dead 1 kW heater would leave about 15.2 A, and a dead 1.5 kW heater about 13.0 A. A reading of 10.9 A is far below the healthy total, so they cannot all be drawing.",
+    "difficulty": "hard",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Parallel loads: locating a dead element",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "ac-source",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            4
+          ],
+          "label": "230 V"
+        },
+        {
+          "kind": "ammeter",
+          "from": [
+            0,
+            4
+          ],
+          "to": [
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            4
+          ],
+          "to": [
+            5,
+            4
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            5,
+            4
+          ],
+          "to": [
+            7,
+            4
+          ]
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            3,
+            4
+          ],
+          "to": [
+            3,
+            0
+          ],
+          "label": "1 kW"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            5,
+            4
+          ],
+          "to": [
+            5,
+            0
+          ],
+          "label": "2 kW"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            7,
+            4
+          ],
+          "to": [
+            7,
+            0
+          ],
+          "label": "1.5 kW"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            7,
+            0
+          ],
+          "to": [
+            5,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            5,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-035",
+    "question": "Under the DOLE safety standard, who makes the annual safety inspection of a workplace's electrical installation?",
+    "options": [
+      "The labor office or its authorized representative",
+      "The fire brigade of the city or municipality concerned",
+      "The electric utility that supplies the service drop",
+      "The contractor that first installed the wiring system"
+    ],
+    "answer": 0,
+    "explanation": "Rule 1212.04 provides for an annual safety inspection by the labor office or its authorized representative. The utility connects and meters supply, the fire service enforces the Fire Code, and the original contractor has no standing to certify under that rule.",
+    "difficulty": "easy",
+    "topic": "Occupational safety and health",
+    "reference": "PEC-165 (OSHS Rule 1212.04)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-036",
+    "question": "In the circuit shown, TR1 is an on-delay timer set to 10 s and TR2 an on-delay timer set to 6 s. Start is pressed and released. How long afterward does contactor M3 pull in?",
+    "options": [
+      "$60\\text{ s}$",
+      "$10\\text{ s}$",
+      "$16\\text{ s}$",
+      "$6\\text{ s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: TR1 = 10 s starts with M1; TR1 contact starts M2 and TR2; TR2 = 6 s\nFormula: delays in cascade add\nSubstitution: $10 + 6$\nAnswer: $16\\text{ s}$\n$10\\text{ s}$ is when M2 pulls in and TR2 only begins to time. $6\\text{ s}$ assumes TR2 starts timing at the press of Start. $60\\text{ s}$ multiplies the two settings.",
+    "difficulty": "medium",
+    "topic": "Control equipment",
+    "reference": "Motor control: timer cascade",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "ladder",
+      "rungs": [
+        [
+          {
+            "kind": "pb-nc",
+            "label": "Stop"
+          },
+          {
+            "parallel": [
+              [
+                {
+                  "kind": "pb-no",
+                  "label": "Start"
+                }
+              ],
+              [
+                {
+                  "kind": "no",
+                  "label": "M1"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "coil",
+            "label": "M1"
+          }
+        ],
+        [
+          {
+            "kind": "no",
+            "label": "M1"
+          },
+          {
+            "kind": "coil",
+            "label": "TR1"
+          }
+        ],
+        [
+          {
+            "kind": "timer-no",
+            "label": "TR1"
+          },
+          {
+            "parallel": [
+              [
+                {
+                  "kind": "coil",
+                  "label": "M2"
+                }
+              ],
+              [
+                {
+                  "kind": "coil",
+                  "label": "TR2"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "timer-no",
+            "label": "TR2"
+          },
+          {
+            "kind": "coil",
+            "label": "M3"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mtec-b02-037",
+    "question": "A generating set's governor lets the frequency fall from $61.5\\text{ Hz}$ at no load to $58.5\\text{ Hz}$ at rated load. Taking $60\\text{ Hz}$ as rated, what is the speed droop?",
+    "options": [
+      "$2.50\\%$",
+      "$4.88\\%$",
+      "$5.13\\%$",
+      "$5.00\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: 61.5 Hz no load, 58.5 Hz full load, 60 Hz rated\nFormula: droop $= (f_{NL} - f_{FL})/f_{rated}$\nSubstitution: $3.0/60$\nAnswer: $5.00\\%$\n$2.50\\%$ measures only from the rated value to one end. $4.88\\%$ divides by the no-load frequency. $5.13\\%$ divides by the full-load frequency.",
+    "difficulty": "medium",
+    "topic": "Electrical machines",
+    "reference": "Generating sets: governor droop",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-038",
+    "question": "A wall dimmer made for incandescent lamps is used with a single 5 W LED bulb, which then flickers and drops out at low settings. What is the most likely reason?",
+    "options": [
+      "The load is too large for the TRIAC, which overheats and then resets",
+      "The load is too small to keep the TRIAC conducting once triggered",
+      "The dimmer lowers the line frequency, which the LED bulb cannot follow",
+      "The LED bulb works only on DC, which the dimmer is unable to deliver"
+    ],
+    "answer": 1,
+    "explanation": "A TRIAC stays on only while its current exceeds the holding current. A very small LED load can fall below that, so the device switches off erratically. A 5 W load cannot overload a lamp dimmer. LED bulbs have their own rectifier and run from AC. A phase-control dimmer chops the waveform and does not change frequency.",
+    "difficulty": "medium",
+    "topic": "Electrical components",
+    "reference": "TRIACs: holding current",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-039",
+    "question": "The bearing at the drive end of a belt-driven motor keeps failing within months, while the bearing at the other end stays sound. Current and temperature are otherwise normal. What should be checked first?",
+    "options": [
+      "Whether the stator windings have absorbed moisture over time",
+      "Whether the supply voltage is balanced at the terminal box",
+      "Whether the cooling fan is blowing air in the wrong direction",
+      "Whether the belt is tensioned more tightly than the drive needs"
+    ],
+    "answer": 3,
+    "explanation": "Excess belt tension puts a heavy sideways load on the drive-end bearing and shaft, so that bearing wears out first. Voltage unbalance and damp windings affect the electrical side, not one bearing. A fan problem would raise the temperature of the motor, which is normal here.",
+    "difficulty": "medium",
+    "topic": "Maintenance and repair of machinery",
+    "reference": "Belt drives: bearing load",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-040",
+    "question": "A DC shunt motor is running with its belt off when a wire in the shunt field circuit breaks. What is the likely result?",
+    "options": [
+      "Its speed halves, since the armature must now supply the field flux",
+      "Its speed stays the same, since the armature still has full line voltage",
+      "Its speed falls to zero at once, since no torque can then be produced",
+      "Its speed climbs dangerously, since only the weak residual flux remains"
+    ],
+    "answer": 3,
+    "explanation": "Speed varies inversely with flux. With the field open only residual magnetism remains, so an unloaded motor must speed up greatly to build enough back emf. Torque does not vanish completely while residual flux and armature current exist. Full armature voltage with far less flux cannot give the same speed, and the armature does not produce the main field.",
+    "difficulty": "medium",
+    "topic": "Electrical machines",
+    "reference": "DC shunt motor: loss of field",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-041",
+    "question": "On a 400/230 V four-wire panel, the line currents are 40 A on phase A, 25 A on phase B and 32 A on phase C. A new 230 V, 10 A load is to be added. On which connection does it best balance the panel?",
+    "options": [
+      "Between phase C and neutral",
+      "Between phase B and neutral",
+      "Between phase A and neutral",
+      "Between phase B and phase A"
+    ],
+    "answer": 1,
+    "explanation": "Phase B carries the least, so adding the load there brings it to 35 A and narrows the spread. Phase A is already the heaviest, and phase C would rise to 42 A while B stays low. A line-to-line connection would put about 400 V on a 230 V load.",
+    "difficulty": "easy",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Load balancing on a three-phase panel",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-042",
+    "question": "A motor delivers $5.5\\text{ kW}$ at its shaft with an efficiency of $85\\%$. About how much heat do its losses release into the motor room?",
+    "options": [
+      "$0.971\\text{ kW}$",
+      "$0.825\\text{ kW}$",
+      "$4.68\\text{ kW}$",
+      "$6.47\\text{ kW}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: output 5.5 kW; $\\eta = 0.85$\nFormula: losses $= P_{out}/\\eta - P_{out}$\nSubstitution: $5.5/0.85 - 5.5 = 6.47 - 5.5$\nAnswer: $0.971\\text{ kW}$\n$0.825\\text{ kW}$ takes 15% of the output instead of the input. $4.68\\text{ kW}$ multiplies the output by the efficiency. $6.47\\text{ kW}$ is the whole electrical input, most of which leaves as shaft work.",
+    "difficulty": "medium",
+    "topic": "Electrical machines",
+    "reference": "Motors: losses and efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-043",
+    "question": "An old fluorescent fitting with a magnetic ballast keeps blinking at its ends but never lights fully, and the lamp ends are blackened. What is the first thing to try?",
+    "options": [
+      "Add a capacitor in series with the lamp to start it",
+      "Replace the ballast with a unit of twice the wattage",
+      "Replace the worn lamp, and check the starter with it",
+      "Reverse the line and neutral leads at the lamp holders"
+    ],
+    "answer": 2,
+    "explanation": "Blackened ends and flickering show that the lamp electrodes are near the end of life, and a tired starter often goes with it, so these cheap parts are changed first. An oversized ballast would overdrive the lamp. Swapping leads does not restore worn electrodes, and a series capacitor added at random is not a repair.",
+    "difficulty": "easy",
+    "topic": "Other technical subjects",
+    "reference": "Lighting: fluorescent lamp faults",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-044",
+    "question": "An elevator hoistway in a workplace is being rewired with ordinary non-metallic cable tied along the wall. Which wiring does the DOLE safety standard call for, apart from the trailing cables?",
+    "options": [
+      "Flexible cord throughout, so that it can follow the movement of the car",
+      "Conductors in any plastic duct, as long as the joints are taped tightly",
+      "Conductors in metal conduit or armoured cable, with live parts enclosed",
+      "Open conductors on insulators, spaced well away from the moving car"
+    ],
+    "answer": 2,
+    "explanation": "The standard asks that hoistway wiring be in metal conduit or armoured cable, trailing cables apart, with live parts enclosed against accidental contact. A plastic duct, open conductors on insulators and flexible cord do not give the mechanical protection required beside a moving car.",
+    "difficulty": "medium",
+    "topic": "Occupational safety and health",
+    "reference": "PEC-168 (DOLE OSH Standards)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-045",
+    "question": "A utility and a plant plan to test equipment at their connection point. The plant's electrician arrives, but no one from the utility has come. Under the Distribution Code, may the work proceed?",
+    "options": [
+      "Yes, if the plant locks its own side of the connection point",
+      "Yes, if the utility was told of the work a few days earlier",
+      "No, representatives of both parties must be present for it",
+      "Yes, if the plant's electrician writes it up in a safety log"
+    ],
+    "answer": 2,
+    "explanation": "Work or testing on equipment at a connection point is done only with representatives of both parties present. A log entry, a lock on one side or earlier notice does not stand in for the other party's presence, since that side may still be able to energize the equipment.",
+    "difficulty": "medium",
+    "topic": "Electrical safety",
+    "reference": "PEC-216 (Philippine Distribution Code 7.8.1)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-046",
+    "question": "An SCR is tested on an analog ohmmeter with the leads forward across anode and cathode. It reads open. The gate is touched to the anode and removed, after which the reading stays low. What does this show?",
+    "options": [
+      "The gate is open, since a sound SCR returns to open once it is removed",
+      "The SCR latched on the meter current, so it is behaving normally",
+      "The SCR is shorted, since a low reading stays after the gate is removed",
+      "The SCR is leaky, since only a transistor should conduct on a gate touch"
+    ],
+    "answer": 1,
+    "explanation": "An SCR is meant to stay on after the gate signal is gone, as long as the current stays above its holding value, and here the meter supplies enough. It read open before triggering, so it is not shorted. A sound SCR does not turn off merely because the gate is removed. A transistor, not an SCR, would stop conducting when its drive is removed.",
+    "difficulty": "hard",
+    "topic": "Electrical components",
+    "reference": "SCR testing with an ohmmeter",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-047",
+    "question": "A motor maker asks for regreasing every $4\\,000$ running hours. The motor runs $16$ hours a day, $6$ days a week. About how often, in weeks, is it due?",
+    "options": [
+      "41.7 weeks",
+      "27.8 weeks",
+      "35.7 weeks",
+      "250 weeks"
+    ],
+    "answer": 0,
+    "explanation": "Given: interval 4 000 h; 16 h a day, 6 days a week\nFormula: weeks $=$ interval $/$ weekly running hours\nSubstitution: $4000/(16 \\times 6) = 4000/96$\nAnswer: 41.7 weeks\n35.7 weeks counts all seven days. 27.8 weeks counts 24 hours a day on the six days. 250 weeks divides by the hours in one day only.",
+    "difficulty": "medium",
+    "topic": "Maintenance and repair of machinery",
+    "reference": "Lubrication: regreasing interval",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-048",
+    "question": "A supervisor proposes battery emergency lights powered by ordinary throwaway dry cells to meet the Fire Code IRR. What is the answer?",
+    "options": [
+      "Acceptable if each lamp has twice the number of dry cells it needs",
+      "Not acceptable: only an engine generator may feed emergency lighting",
+      "Not acceptable: a reliable storage battery with means of charging is required",
+      "Acceptable if the dry cells are replaced on a written monthly schedule"
+    ],
+    "answer": 2,
+    "explanation": "The rule requires reliable storage batteries with a means to keep them charged, and dry cells do not qualify, however often they are changed or however many are fitted. Battery units are themselves allowed, so a generator is not the only source.",
+    "difficulty": "medium",
+    "topic": "Occupational safety and health",
+    "reference": "PEC-201 (RA 9514 IRR 10.2.5.11)",
+    "category": "theory"
+  },
+  {
+    "id": "mtec-b02-049",
+    "question": "Somewhere along a two-core cable the two copper conductors are shorted together. Each conductor has $7.0\\,\\Omega$ per kilometre, and an ohmmeter across the pair at one end reads $1.68\\,\\Omega$. Taking the short itself as zero resistance, how far away is it?",
+    "options": [
+      "$480\\text{ m}$",
+      "$60\\text{ m}$",
+      "$240\\text{ m}$",
+      "$120\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: 7.0 Ω/km per conductor; reading 1.68 Ω\nFormula: the meter sees out and back, $R = 2 d r$\nSubstitution: $d = 1.68/(2 \\times 7.0) = 0.120$ km\nAnswer: $120\\text{ m}$\n$240\\text{ m}$ counts only one conductor. $60\\text{ m}$ halves the distance a second time. $480\\text{ m}$ multiplies the one-conductor distance by two instead of dividing by two.",
+    "difficulty": "medium",
+    "topic": "Ohm's law and circuit calculations",
+    "reference": "Cable fault location by resistance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mtec-b02-050",
+    "question": "A DC shunt motor is started by a manual face-plate starter. An operator sweeps the handle from the first stud to the last in one quick movement. What is the risk?",
+    "options": [
+      "An open field, since the holding coil cannot latch a fast-moving arm",
+      "A reversed rotation, since the armature current changes its direction",
+      "A heavy armature current, since back emf has not yet had time to build",
+      "A runaway speed, since the field is weakened as the handle advances"
+    ],
+    "answer": 2,
+    "explanation": "The starting resistance limits current while back emf is still small. Cutting it out before the motor gains speed lets nearly the whole line voltage drive current through the low armature resistance. Moving the handle does not weaken the field or reverse the armature. The holding coil keeps the arm at the run position and does not open the field because of speed of movement.",
+    "difficulty": "medium",
+    "topic": "Control equipment",
+    "reference": "DC motor starters: acceleration",
+    "category": "theory"
+  }
+]

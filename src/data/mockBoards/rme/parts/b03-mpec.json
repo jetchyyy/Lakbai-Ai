@@ -1,0 +1,802 @@
+[
+ {
+  "id": "mpec-b03-001",
+  "question": "A feeder has a 100 A breaker and carries 60 A of noncontinuous load. The rating must be at least the noncontinuous load plus 125% of the continuous load. What is the largest continuous load it may also carry?",
+  "options": [
+   "40 A",
+   "50 A",
+   "20 A",
+   "32 A"
+  ],
+  "answer": 3,
+  "explanation": "100 = 60 + 1.25 × C, so C = 40 ÷ 1.25 = 32 A.\n40 A forgets the 125%. 20 A puts the 125% on the whole load (100 ÷ 1.25 − 60). 50 A multiplies 40 by 1.25.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-032 (PEC; from reviewer sources)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-002",
+  "question": "A main panel has two 60 A breakers, each running to its own subpanel. Each subpanel has three 20 A breakers, each running to outlets. How many feeders and branch circuits are there, from the main panel onward?",
+  "options": [
+   "2 feeders and 8 branch circuits",
+   "2 feeders and 6 branch circuits",
+   "8 feeders and no branch circuit",
+   "6 feeders and 2 branch circuits"
+  ],
+  "answer": 1,
+  "explanation": "The two runs from the main panel to the subpanels are feeders, since another overcurrent device follows them. The six runs from the 20 A breakers to outlets are branch circuits.\nReversing the numbers swaps the terms, calling all eight feeders ignores the final devices, and eight branch circuits counts the two subpanel runs again.",
+  "difficulty": "hard",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-009, PEC-008 (PEC Part 1: 2017; feeder definition from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-003",
+  "question": "A dormitory has a studio with permanent cooking and sanitation, a guardroom with a toilet but no cooking provision, and an office washroom. Each has a basin receptacle. Where does the dwelling-bathroom ground-fault rule apply?",
+  "options": [
+   "All three of the places",
+   "The studio and guardroom",
+   "The guardroom and washroom",
+   "The studio only"
+  ],
+  "answer": 3,
+  "explanation": "A dwelling unit needs permanent cooking and sanitation provisions, so only the studio is one, and the dwelling-unit bathroom rule applies there.\nA toilet without cooking does not make a dwelling unit, and an office washroom is not one, although protection there may still be wise.",
+  "difficulty": "hard",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-026, PEC-033 (PEC; dwelling unit definition from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-004",
+  "question": "Two underground jobs: a full house service, and a tiny billboard that has its own service feeding one limited branch circuit. What are the smallest copper sizes: house service lateral, then billboard service-entrance conductors?",
+  "options": [
+   "5.5 mm² and 3.5 mm²",
+   "5.5 mm² and 2.0 mm²",
+   "8.0 mm² and 3.5 mm²",
+   "3.5 mm² and 5.5 mm²"
+  ],
+  "answer": 0,
+  "explanation": "Service-lateral copper conductors are not smaller than 5.5 mm², while a service for a single limited branch circuit may use service-entrance conductors down to 3.5 mm².\nReversing them swaps the two rules, 2.0 mm² is the branch-circuit minimum, and 8.0 mm² is the smallest grounding electrode conductor in the table.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-059, PEC-060 (PEC Part 1: 2017; Art. 2.30)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-005",
+  "question": "A straight 100 m corridor has manual fire alarm boxes only at its two end exits. Using the rule that no point on a floor is more than 30 m from one, what must be done?",
+  "options": [
+   "Keep it, since no point is over 60 m",
+   "Add one box only at one end exit",
+   "Keep it, since two exits each have one",
+   "Add a box near the corridor middle"
+  ],
+  "answer": 3,
+  "explanation": "The midpoint is 50 m from either end, far beyond 30 m, so a box near the middle is needed, leaving every point within 30 m.\nBoxes at exits alone do not satisfy the distance, 60 m is not the limit, and a second box at an end does not help the middle.",
+  "difficulty": "hard",
+  "topic": "Special conditions and communication systems",
+  "reference": "PEC-203 (Fire Code IRR 2008, RA 9514)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-006",
+  "question": "A feeder for three motors has conductors of 90 A ampacity. Two motors draw 24 A and 20 A full load. Using 125% of the largest plus the sum of the others, what is the largest full-load current the third motor may have if it is the largest?",
+  "options": [
+   "40 A",
+   "28 A",
+   "46 A",
+   "36.8 A"
+  ],
+  "answer": 3,
+  "explanation": "90 = 1.25 × I + 24 + 20, so I = 46 ÷ 1.25 = 36.8 A, which is indeed larger than 24 A.\n46 A forgets the 125%. 28 A applies 125% to all three motors (90 ÷ 1.25 − 44). 40 A keeps the 25% margin on the 24 A motor.",
+  "difficulty": "hard",
+  "topic": "Equipment for general use",
+  "reference": "PEC-117 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-007",
+  "question": "A crew wired a 60 A full-load motor with 70 A ampacity conductors and a 70 A disconnect. Against the 125% conductor rule and 115% disconnect rule, which finding is correct?",
+  "options": [
+   "Both the conductors and disconnect pass",
+   "Both the conductors and disconnect fail",
+   "Conductors are too small; the disconnect passes",
+   "The disconnect is too small; conductors pass"
+  ],
+  "answer": 2,
+  "explanation": "Conductors need 1.25 × 60 = 75 A, so 70 A fails. The disconnect needs 1.15 × 60 = 69 A, so 70 A passes.\nSwapping the findings mixes the percentages, and passing or failing both does not fit these figures.",
+  "difficulty": "hard",
+  "topic": "Equipment for general use",
+  "reference": "PEC-116, PEC-118 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-008",
+  "question": "A paint mixing room has thinner vapor in the air during normal work. A conduit goes from it to a panel in a clean corridor. Which pair of findings is correct?",
+  "options": [
+   "Class II Division 1, with a seal at the boundary",
+   "Class I Division 1, with a seal at the boundary",
+   "Class I Division 2, with no seal at the boundary",
+   "Class I Division 1, with a vent at the boundary"
+  ],
+  "answer": 1,
+  "explanation": "Vapor present in normal operation makes the room Class I Division 1, and a seal is needed where conduit passes from the Class I area into a non-hazardous area.\nClass II is for dust, Division 2 is for vapour that escapes only by accident, and a vent would pass gas along.",
+  "difficulty": "hard",
+  "topic": "Special occupancies",
+  "reference": "PEC-130, PEC-133, PEC-139 (PEC Part 1: 2017; Art. 5.00)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-009",
+  "question": "Six current-carrying conductors run in a conduit through a 45 °C ceiling. Table ampacity is 60 A, the factor for 4 to 6 conductors is 80%, and the ambient factor given is 0.82. Apply both by multiplying. What is the allowed current?",
+  "options": [
+   "49 A",
+   "48 A",
+   "39 A",
+   "60 A"
+  ],
+  "answer": 2,
+  "explanation": "Allowed = 60 × 0.80 × 0.82 = 39.4 A, about 39 A.\n48 A applies only the bunching factor. 49 A applies only the ambient factor. 60 A applies neither.",
+  "difficulty": "hard",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-089, PEC-092 (PEC; Art. 3.10)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-010",
+  "question": "At a connection point, a distributor's crew wants to work using only its own safety rules, never shown to the customer, with the customer's people absent. Which two faults are there?",
+  "options": [
+   "Rules not exchanged and no representatives of both present",
+   "Only one rule set is allowed, and it must be the customer's",
+   "Rules not filed with the labor office and no written permit",
+   "No safety log, since rules may stay private between parties"
+  ],
+  "answer": 0,
+  "explanation": "Each party works under its own written safety rules and local instructions and gives the other party a copy, and work at a connection point is done only with representatives of both parties present.\nFiling with the labor office is a different duty, no rule makes only the customer's rules apply, and private rules are not allowed by the exchange duty.",
+  "difficulty": "hard",
+  "topic": "Philippine Electrical Code Part 2",
+  "reference": "PEC-215, PEC-216 (Distribution and Grid Code 2001)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-011",
+  "question": "A wireway must carry 40 conductors, each 50 mm² in total area with insulation. Conductors may fill no more than 20% of the cross-section. What is the smallest inside cross-section needed?",
+  "options": [
+   "2,400 mm²",
+   "10,000 mm²",
+   "8,000 mm²",
+   "2,000 mm²"
+  ],
+  "answer": 1,
+  "explanation": "Conductor area = 40 × 50 = 2,000 mm², and 2,000 ÷ 0.20 = 10,000 mm².\n2,000 mm² is the conductor area with no fill limit. 2,400 mm² adds 20% to it. 8,000 mm² multiplies it by four, leaving the conductors' own space out.",
+  "difficulty": "hard",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-104 (PEC; from reviewer sources)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-012",
+  "question": "A warehouse service plan shows one main breaker feeding a panel with 14 breakers; another shows 7 grouped breakers with no main as the disconnecting means. Which plan meets the six-handle limit?",
+  "options": [
+   "Only the plan with seven grouped breakers",
+   "Both, since each plan can cut the whole supply",
+   "Only the plan with the single main breaker",
+   "Neither, since a panel may not exceed six"
+  ],
+  "answer": 2,
+  "explanation": "The service disconnecting means is at most six switches or breakers, grouped. A single main is one handle; the breakers behind it are not service disconnects.\nSeven grouped breakers exceed six, and the limit concerns the service disconnect, not the breakers in a panel beyond it.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-064, PEC-063 (PEC Part 1: 2017; Art. 2.30)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-013",
+  "question": "A two-storey garment shop has no fire alarm, and its exit lamps are on an ordinary lighting switch with no automatic backup. What do the DOLE standards require?",
+  "options": [
+   "An audible fire alarm and automatic exit lighting on power failure",
+   "A fire watch in place of an alarm, with exit lamps left switched",
+   "An alarm only for three storeys, with exit lighting optional",
+   "An alarm only if there are over 100 workers, with manual exit lamps"
+  ],
+  "answer": 0,
+  "explanation": "Buildings of two or more storeys have a fire alarm system with distinctive signals clearly audible inside, and emergency lighting lights the exits automatically when main power fails.\nNo 100-worker or three-storey threshold applies here, and a manual switch or fire watch does not meet either requirement.",
+  "difficulty": "medium",
+  "topic": "Special conditions and communication systems",
+  "reference": "PEC-206, PEC-207 (DOLE OSHS Rules 1948, 1947)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-014",
+  "question": "In a hospital sterilizing room with autoclaves holding flammable substances, a purchaser offers ungrounded ordinary switches and a water extinguisher. Which choice meets the DOLE standard?",
+  "options": [
+   "Grounded explosion-proof gear and a non-conductive extinguisher",
+   "Ungrounded explosion-proof gear and a foam extinguisher",
+   "Grounded explosion-proof gear and a fixed water hose reel inside the room",
+   "Grounded ordinary gear and a water extinguisher nearby"
+  ],
+  "answer": 0,
+  "explanation": "Electrical equipment in such rooms is effectively grounded and of approved explosion-proof type, and fires in energized equipment call for a non-conductive agent.\nOrdinary or ungrounded gear and water or foam do not meet those requirements.",
+  "difficulty": "hard",
+  "topic": "Electrical safety in the code",
+  "reference": "PEC-167, PEC-166 (DOLE OSHS)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-015",
+  "question": "A crew finishes work and wants to energize the line for testing. Which sequence follows the safety coordination rules?",
+  "options": [
+   "Ground the line again, then test with crews still on it",
+   "Test first, then cancel precautions, then count the crew",
+   "Cancel precautions, then test, and confirm crews later",
+   "Confirm no one is working, cancel precautions, then test"
+  ],
+  "answer": 3,
+  "explanation": "Testing is authorized only after confirmation that nobody is working inside the points of isolation and that other precautions are cancelled.\nTesting or cancelling before that confirmation risks a worker, and grounding the line again while testing contradicts it.",
+  "difficulty": "hard",
+  "topic": "Philippine Electrical Code Part 2",
+  "reference": "PEC-222, PEC-224, PEC-225 (Distribution and Grid Code 2001)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-016",
+  "question": "A service entrance raceway ends in an open bend below the point where the drop is attached to the wall. What two changes do the rules ask for?",
+  "options": [
+   "A raintight service head, set above the drop attachment",
+   "A junction box, set level with the drop attachment point",
+   "A raintight service head, set below the drop attachment",
+   "A taped open end, set above the drop attachment point"
+  ],
+  "answer": 0,
+  "explanation": "Service raceways carry a raintight service head where they meet the drop, and service heads are located above the point of attachment.\nA head below the attachment lets water run in, and tape or a junction box is not a raintight service head.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-067, PEC-068 (PEC; Art. 2.30)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-017",
+  "question": "A lineman locks a disconnect switch open at a connection point and hangs a label on it. What is that label, in the code's wording, meant to do?",
+  "options": [
+   "Prove that the equipment is grounded and safe to touch",
+   "Warn against interference with the tagged equipment",
+   "Show the date the equipment was last painted or cleaned",
+   "Record the fuse rating of the disconnected equipment"
+  ],
+  "answer": 1,
+  "explanation": "A safety tag is a label warning against interference with the tagged equipment, and isolation is by a switch secured open with a lock and safety tag.\nA tag is not a rating plate or maintenance record, and it does not prove grounding.",
+  "difficulty": "medium",
+  "topic": "Philippine Electrical Code Part 2",
+  "reference": "PEC-226, PEC-220 (Distribution and Grid Code 2001)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-018",
+  "question": "A clinic panel has 14 branch circuits reserved for patient beds, with none shared between beds. Each bed location needs at least two. What is the most beds it can serve?",
+  "options": [
+   "12",
+   "14",
+   "7",
+   "28"
+  ],
+  "answer": 2,
+  "explanation": "14 ÷ 2 = 7 bed locations.\n14 gives each bed only one circuit. 28 multiplies instead of dividing. 12 takes away two circuits once rather than two per bed.",
+  "difficulty": "medium",
+  "topic": "Special occupancies",
+  "reference": "PEC-140 (PEC; from reviewer sources)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-019",
+  "question": "A firm sends new linemen up poles with no safety seminar and charges them for belts. After a compliance order it willfully delays 4 days. At ₱100,000 per day maximum, what else is true?",
+  "options": [
+   "Fine up to ₱4,000,000; gear free and seminar required",
+   "Fine up to ₱400,000; gear may be charged to workers",
+   "Fine up to ₱100,000; gear free and seminar optional",
+   "Fine up to ₱400,000; gear free and seminar required"
+  ],
+  "answer": 3,
+  "explanation": "4 days × ₱100,000 = ₱400,000 at the maximum. RA 11058 also requires protective equipment free of charge and the eight-hour seminar for all workers.\nThe ₱100,000 cap applies per day not once, ₱4,000,000 is ten times too large, and the gear may not be charged or the seminar skipped.",
+  "difficulty": "hard",
+  "topic": "Electrical safety in the code",
+  "reference": "PEC-264, PEC-263, PEC-265 (RA 11058)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-020",
+  "question": "A crane's main contact conductors run 30 m in a straight line, with a support at each end. Supports may be no more than 6,000 mm apart. What is the fewest supports in all?",
+  "options": [
+   "5",
+   "4",
+   "7",
+   "6"
+  ],
+  "answer": 3,
+  "explanation": "30 m ÷ 6 m = 5 spaces, and 5 spaces need 6 supports including both ends.\n5 counts the spaces. 4 counts only the supports between the ends. 7 adds one support more than needed.",
+  "difficulty": "medium",
+  "topic": "Special equipment",
+  "reference": "PEC-187 (PEC; from reviewer sources)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-021",
+  "question": "A hospital plan feeds an operating room from an isolating transformer and leaves it ungrounded. A helper calls the missing ground a mistake and wants to bond the secondary to earth. What should you say?",
+  "options": [
+   "Keep it: all hospital circuits are to be ungrounded",
+   "Keep it: isolated ungrounded power is permitted there",
+   "Ground it: the operating room is a wet emergency area",
+   "Ground it: every transformer secondary must be grounded"
+  ],
+  "answer": 1,
+  "explanation": "Operating rooms may use isolated (ungrounded) power from an isolating transformer.\nThe permission is for such rooms, not a requirement to ground them or to leave all hospital circuits ungrounded.",
+  "difficulty": "medium",
+  "topic": "Special occupancies",
+  "reference": "PEC-142, PEC-141 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-022",
+  "question": "A 12 m straight run of rigid metal conduit starts and ends at supported boxes. Taking supports at not over 3,000 mm apart with no longer-span table, what is the fewest intermediate supports needed between the two end supports?",
+  "options": [
+   "2",
+   "5",
+   "4",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "12 m ÷ 3 m = 4 spaces, which needs 3 supports between the ends.\n2 leaves 4 m spaces. 4 counts the spaces themselves. 5 counts both end supports with the middle ones.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-102 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-023",
+  "question": "A shop owner's nephew, unlicensed but skilled, will add new circuits with no permit while the owner watches. What must change?",
+  "options": [
+   "Have a licensed electrician sign only after the work",
+   "Get a permit only; skill makes a licence unnecessary",
+   "Get a permit and put an authorized PEE, REE or RME in charge",
+   "Skip the permit if the owner is present on the job"
+  ],
+  "answer": 2,
+  "explanation": "A permit is needed before an installation is altered, and work is done under the responsible charge of a duly authorized electrical engineer or master electrician within the scope of that grade.\nSkill or the owner's presence replaces neither, and signing afterwards is not responsible charge.",
+  "difficulty": "hard",
+  "topic": "Other code topics",
+  "reference": "PEC-182, PEC-171 (DOLE OSHS Rule 1212)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-024",
+  "question": "A farmer plants acacia inside a power line corridor for the first time. Under the Anti-Obstruction of Power Lines Act, what penalty range applies to a first offense?",
+  "options": [
+   "Community service, with no fine at all",
+   "Arresto mayor, ₱50,000 fine, or both",
+   "Fine of ₱5,000 only, with no jail term",
+   "Prision mayor and a ₱500,000 fine"
+  ],
+  "answer": 1,
+  "explanation": "Planting tall growing plants in the corridor is unlawful, and a first offense carries arresto mayor or a fine of ₱50,000, or both.\nSmaller fines without jail, prision mayor, and community service are not what the Act gives for a first offense.",
+  "difficulty": "hard",
+  "topic": "Philippine Electrical Code Part 2",
+  "reference": "PEC-236, PEC-230 (RA 11361)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-025",
+  "question": "On a resort one cottage is fed by conductors from the last pole through the air to its eaves, and another by buried conductors from the utility transformer to its first connection with service-entrance conductors. Which naming is right?",
+  "options": [
+   "Both are feeders, since both supply a cottage",
+   "Both are service drops, since both come from the utility",
+   "First a service drop, second a service lateral",
+   "First a service lateral, second a service drop"
+  ],
+  "answer": 2,
+  "explanation": "Overhead service conductors from the last support are a service drop; underground ones from the transformer or street main are a service lateral.\nUtility origin does not make a buried run a drop, the reversed names swap overhead and underground, and feeders start at the service equipment or supply source.",
+  "difficulty": "medium",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-010, PEC-011 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-026",
+  "question": "The wire from the service to the ground rod is too short, so a helper joins a second piece with a twisted and taped splice. What is the right finding?",
+  "options": [
+   "Run it in two pieces if both are the same size of copper wire",
+   "Run it in one length, or join it by a permitted irreversible means",
+   "Keep the splice if it is soldered first and then well taped over",
+   "Keep the splice if it is placed inside a plastic junction box"
+  ],
+  "answer": 1,
+  "explanation": "The grounding electrode conductor is run in one continuous length, without splices or joints except by the permitted irreversible means.\nSoldered, taped or boxed twist joints and matching sizes are not those means.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-076 (PEC; Art. 2.50)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-027",
+  "question": "A rigid plastic conduit run has its first strap 1.5 m from the box it enters. What is the rule?",
+  "options": [
+   "Fasten it within 1,500 mm of the box",
+   "Fasten it within 900 mm of the box",
+   "No strap is needed beside a plastic box",
+   "Fasten it within 3,000 mm of the box"
+  ],
+  "answer": 1,
+  "explanation": "Rigid nonmetallic conduit is fastened within 900 mm of each box or termination, so 1.5 m is too far.\n3,000 mm is the support interval for rigid metal conduit, 1,500 mm is not given, and plastic boxes are not exempt.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-103 (PEC; from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-028",
+  "question": "A crew isolates a line, then clamps grounds on it without testing, and leaves the pole hardware unbonded. Which order and bonding is the safe one?",
+  "options": [
+   "Test dead, then ground, and bond the hardware in",
+   "Ground first, then test, and bond the hardware",
+   "Test dead, then ground, and leave hardware free",
+   "Ground first, then test, and leave hardware free"
+  ],
+  "answer": 0,
+  "explanation": "Lines are tested for absence of voltage after isolation and before temporary grounds, and grounds are bonded so the worker stays in an equipotential zone, which includes the hardware.\nGrounding before testing risks grounding a live line, and unbonded hardware can be at a different potential.",
+  "difficulty": "hard",
+  "topic": "Electrical safety in the code",
+  "reference": "PEC-249, PEC-248 (engineering practice)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-029",
+  "question": "A helper wires a room's lighting circuit from the panel using 0.75 mm² fixture wire because it is the smallest size allowed for luminaires. What is wrong?",
+  "options": [
+   "Fixture wires are allowed only if the breaker is 15 A",
+   "Fixture wires may serve as branches if they are 2.0 mm² long",
+   "Fixture wires are too large for luminaires at 0.75 mm²",
+   "Fixture wires may not be used as branch-circuit conductors"
+  ],
+  "answer": 3,
+  "explanation": "Fixture wires are not used as branch-circuit conductors; 0.75 mm² is only the smallest fixture wire size.\nBreaker rating does not change that, and 0.75 mm² is not too large for a luminaire.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-111, PEC-112 (PEC; from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-030",
+  "question": "A mill has: a blower that runs all day at steady load, a hoist that lifts 1 minute and rests 3 minutes all shift, and a grinder that runs a single 20 minute session a day. Which statement is right?",
+  "options": [
+   "Only the blower is continuous; the hoist duty is intermittent",
+   "Only the hoist is continuous, since it repeats through the day",
+   "Both the blower and hoist are continuous, as both run all shift",
+   "The grinder is continuous, because it runs without any pause"
+  ],
+  "answer": 0,
+  "explanation": "A continuous load has its maximum current expected for 3 hours or more, which the steady blower meets. The hoist alternates load and rest, so its duty is intermittent.\nRepeating cycles with rests do not make the hoist continuous, and a 20 minute session is far short of 3 hours.",
+  "difficulty": "hard",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-007, PEC-014, PEC-016 (PEC; definitions from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-031",
+  "question": "A tree on private land has a broken branch about to fall on an energized line. The utility has had no time to coordinate with the owner. What does RA 11361 allow?",
+  "options": [
+   "No entry until the owner signs",
+   "Entry only after a court order",
+   "Entry to avert imminent danger",
+   "No entry until the LGU permits"
+  ],
+  "answer": 2,
+  "explanation": "Entry into private property needs due notice and coordination with the owner, except to avert imminent danger.\nAn owner's signature, a court order or an LGU permit is not required for the emergency, and no prior permit is needed to clear tall plants.",
+  "difficulty": "hard",
+  "topic": "Philippine Electrical Code Part 2",
+  "reference": "PEC-234, PEC-233 (RA 11361)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-032",
+  "question": "A homeowner asks you to 'add one lighting outlet' but points at the spot on a kitchen wall where a mixer will be plugged in. What should the work order read?",
+  "options": [
+   "A lighting outlet, since it takes current",
+   "A lighting outlet, since it is on a circuit",
+   "A receptacle outlet, for a plug-in device",
+   "A switch outlet, since the mixer has a switch"
+  ],
+  "answer": 2,
+  "explanation": "A receptacle outlet is one where receptacles are installed; a lighting outlet is for direct connection of a lampholder or luminaire.\nTaking current or being on a circuit does not make a point a lighting outlet, and the mixer's own switch does not create a switch outlet.",
+  "difficulty": "medium",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-020, PEC-018, PEC-017 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-033",
+  "question": "A shop has two panels. Panel A: 30 kVA connected, 18 kVA maximum demand. Panel B: 50 kVA connected, 25 kVA maximum demand. If the two maxima occur together, what is the demand factor of the whole shop?",
+  "options": [
+   "0.54",
+   "1.10",
+   "0.57",
+   "0.55"
+  ],
+  "answer": 0,
+  "explanation": "Total demand factor = total maximum demand ÷ total connected load = (18 + 25) ÷ (30 + 50) = 43 ÷ 80 = 0.54.\n0.55 averages the two factors 0.60 and 0.50. 0.57 weights them by demand instead of connected load. 1.10 adds the two panel factors.",
+  "difficulty": "hard",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-013, PEC-007 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-034",
+  "question": "A hardware store offers four steel ground rods. Soil is deep enough for full driving. Which one meets both the size and length rules?",
+  "options": [
+   "12 mm diameter, 3,000 mm long",
+   "12 mm diameter, 2,400 mm long",
+   "16 mm diameter, 2,400 mm long",
+   "16 mm diameter, 1,800 mm long"
+  ],
+  "answer": 2,
+  "explanation": "Steel rod electrodes are at least 16 mm in diameter, and rods have at least 2,400 mm in contact with soil.\nExtra length does not excuse a 12 mm rod, 1,800 mm is too short, and 12 mm is too thin even at the right length.",
+  "difficulty": "medium",
+  "topic": "Wiring and protection",
+  "reference": "PEC-071, PEC-070 (PEC; Art. 2.50)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-035",
+  "question": "A supplier's invoice lists a 'receptacle' but the delivery is a plug with three pins for a water dispenser cord. What was supposed to be delivered?",
+  "options": [
+   "The outlet box that holds the branch wires",
+   "A contact device at the outlet that takes the plug",
+   "The attachment plug that goes into the wall outlet",
+   "The cord that carries current to the dispenser"
+  ],
+  "answer": 1,
+  "explanation": "A receptacle is a contact device at an outlet for the connection of an attachment plug.\nThe plug, the cord and the box are other parts; the plug goes into the receptacle.",
+  "difficulty": "medium",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-019, PEC-018 (PEC; definition from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-036",
+  "question": "A lineman's clamp meter reads 70 A on a feeder with an ampacity of 55 A. The cause turns out to be a phase touching the grounded metal conduit. Under the code meaning, is it overcurrent, and from what cause?",
+  "options": [
+   "Yes, overcurrent caused by a ground fault",
+   "No, a fault current is not an overcurrent",
+   "Yes, overcurrent caused by an overload",
+   "No, overcurrent means only an overload"
+  ],
+  "answer": 0,
+  "explanation": "Overcurrent is any current above the rated current of equipment or the ampacity of a conductor, and it may come from overload, short circuit or ground fault.\nAn overload is excess load, not contact with grounded metal, and fault current is not excluded from the term.",
+  "difficulty": "medium",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-021 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-037",
+  "question": "An inspector sees a freight elevator whose car moves with a landing door open, and whose pit has no stop switch. Which two features must be added?",
+  "options": [
+   "A door warning lamp and pit lighting",
+   "A second motor brake and a pit sump",
+   "A bell at each landing and a pit ladder",
+   "Door interlocks and a pit stop switch"
+  ],
+  "answer": 3,
+  "explanation": "Landing doors need interlocks that keep the car from moving while a door is open, and each pit needs an enclosed stop switch reachable from the access door.\nLamps, brakes, bells and ladders do not do the work of those two requirements.",
+  "difficulty": "medium",
+  "topic": "Special equipment",
+  "reference": "PEC-198, PEC-197 (DOLE OSHS Rule 1223)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-038",
+  "question": "A 4.16 kV motor feeder is megger tested and reads 3 MΩ. The rule gives a minimum of 1 MΩ per kV of rating. How does it judge?",
+  "options": [
+   "Passes: 1 MΩ is the least allowed",
+   "Fails: 4.16 MΩ is the least allowed",
+   "Fails: 41.6 MΩ is the least allowed",
+   "Passes: 0.416 MΩ is the least allowed"
+  ],
+  "answer": 1,
+  "explanation": "Minimum = 4.16 kV × 1 MΩ per kV = 4.16 MΩ, and 3 MΩ is below it.\n1 MΩ ignores the voltage rating, and 0.416 and 41.6 MΩ slip a decimal place.",
+  "difficulty": "medium",
+  "topic": "Electrical safety in the code",
+  "reference": "PEC-160 (PEC; from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-039",
+  "question": "An EMT run from a panel to a chiller turns through 4 quarter bends between two pull points, and its straps are 0.8 m from each box. Which verdict is right?",
+  "options": [
+   "Only the straps fail: they must be within 500 mm",
+   "Only the bends fail: the limit is 270° of bends",
+   "Both fail: add a pull box and move the straps",
+   "Both comply: 360° of bends, straps within 900 mm"
+  ],
+  "answer": 3,
+  "explanation": "Four 90° bends total 360°, which is not over the limit, and EMT must be fastened within 900 mm of each box, so 0.8 m complies.\nNo 270° bend limit or 500 mm strap distance is stated.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-097, PEC-101 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-040",
+  "question": "Four plan sets are ready for filing. Which one meets both the signing rule and the title block rule?",
+  "options": [
+   "PEE signed and sealed, 40 mm title strip at the bottom",
+   "PEE signed and sealed, 40 mm title strip at the right",
+   "RME signed and sealed, 40 mm title strip at the bottom",
+   "PEE signed and sealed, 60 mm title strip at the bottom"
+  ],
+  "answer": 0,
+  "explanation": "Electrical plans for filing are signed and sealed by a professional electrical engineer, and the title block is a 40 mm high strip at the bottom of each sheet.\nAn RME may not sign and seal them, and a side strip or a 60 mm strip does not match.",
+  "difficulty": "medium",
+  "topic": "Other code topics",
+  "reference": "PEC-175, PEC-176 (PEC Part 1: 2017; current)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-041",
+  "question": "In a theatre scene dock, a lamp will hang near a stack of painted flats. What air space does the rule require around a guarded lamp near combustible material?",
+  "options": [
+   "At least 26 mm",
+   "At least 50 mm",
+   "At least 12 mm",
+   "At least 150 mm"
+  ],
+  "answer": 1,
+  "explanation": "Lamps near combustible material in theatre scene docks are guarded with at least 50 mm air space.\n12 mm is the minimum box depth, 26 mm the gutter clearance and 150 mm the free conductor length.",
+  "difficulty": "medium",
+  "topic": "Equipment for general use",
+  "reference": "PEC-127 (PEC; from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-042",
+  "question": "A page has three statements: (1) a disconnect \"shall\" be provided; (2) a metal box \"shall be permitted\"; (3) an informational note suggests a lower voltage drop. A helper says all three are compulsory. Which are?",
+  "options": [
+   "Statements 1 and 2",
+   "All three of them",
+   "Statement 1 only",
+   "Statements 1 and 3"
+  ],
+  "answer": 2,
+  "explanation": "A rule written with \"shall\" is mandatory. \"Shall be permitted\" allows without requiring, and an informational note explains or refers but is not enforceable.\nAdding the permitted method or the note treats permission or advice as a command.",
+  "difficulty": "hard",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-003, PEC-004 (PEC; from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-043",
+  "question": "While pulling new line conductor, a crew drags it over rocks, nicks several strands, and then sags it by eye. What should have been done?",
+  "options": [
+   "Keep the nicked part; sag by eye with a long stick",
+   "Tape the nicks; pull it very tight so it hides them",
+   "Repair or cut out damage; sag by the maker's data",
+   "Cut out damage; sag it by eye at the warmest hour"
+  ],
+  "answer": 2,
+  "explanation": "Conductors are handled and pulled without damage, damaged sections are repaired or cut out, and sag follows the manufacturer's sag and tension recommendations.\nLeaving nicks, taping them or judging sag by eye departs from the specifications.",
+  "difficulty": "medium",
+  "topic": "Philippine Electrical Code Part 2",
+  "reference": "PEC-243, PEC-242 (government line construction specification)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-044",
+  "question": "Which of these shop machines has a varying duty?",
+  "options": [
+   "A shredder with loads and run times swinging widely",
+   "A vent fan at steady load with no set stopping time",
+   "A lamp bank held at full current all working day",
+   "A lift that runs and rests in a repeating cycle"
+  ],
+  "answer": 0,
+  "explanation": "Varying duty means loads and time intervals that may both vary widely, as with the shredder.\nSteady load for an indefinitely long time is continuous duty, alternate run and rest is intermittent duty, and a lamp bank at full current all day is a continuous load.",
+  "difficulty": "medium",
+  "topic": "Installation requirements and definitions",
+  "reference": "PEC-015 (PEC; definition from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-045",
+  "question": "A client says the PEC is just a private guidebook with no legal weight. Which answer is correct?",
+  "options": [
+   "Law and DOLE standards make it apply to installations",
+   "It binds only installations inside factories",
+   "It applies only to buildings built by the state",
+   "It is advice unless the client signs a contract"
+  ],
+  "answer": 0,
+  "explanation": "Government authorities with jurisdiction adopt the code, RA 7920 requires installations to follow it, and the DOLE safety standards adopt it.\nNo rule limits it to factories, contracts or state buildings.",
+  "difficulty": "medium",
+  "topic": "Other code topics",
+  "reference": "PEC-170, PEC-178 (PEC Part 1: 2017; DOLE OSHS Rule 1210)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-046",
+  "question": "A house's general lighting demand computed with 24 VA per m², then 100% of the first 3,000 VA and 35% of the rest, came to 4,050 VA. What floor area was used?",
+  "options": [
+   "482 m²",
+   "169 m²",
+   "250 m²",
+   "125 m²"
+  ],
+  "answer": 2,
+  "explanation": "4,050 − 3,000 = 1,050, and 1,050 ÷ 0.35 = 3,000 VA above the first block, so the connected load is 6,000 VA and the area is 6,000 ÷ 24 = 250 m².\n169 m² divides the demand by 24. 482 m² takes 35% of the whole load, with no first block. 125 m² counts only the 3,000 VA above the first block.",
+  "difficulty": "hard",
+  "topic": "Wiring and protection",
+  "reference": "PEC-043, PEC-048 (PEC; Table 2.20.2.3)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-b03-047",
+  "question": "A logging crew carries an electric saw rig to the next spot with its cable still plugged in and its ground pin removed. What do the DOLE rules require?",
+  "options": [
+   "Disconnect the cable for moving, and keep it grounded",
+   "Keep the ground off, but add a shut-off switch",
+   "Keep it plugged in, as long as two men carry it",
+   "Disconnect only at the end of the day's work"
+  ],
+  "answer": 0,
+  "explanation": "In logging and power-saw rules, cables of power equipment are disconnected while it is moved, and electric power saws are grounded and have a shut-off switch.\nCarrying it energized, delaying disconnection or omitting the ground breaks those rules.",
+  "difficulty": "medium",
+  "topic": "Electrical safety in the code",
+  "reference": "PEC-260, PEC-169 (DOLE OSHS)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-048",
+  "question": "A building has a hotel kitchen, a rooftop bar and a dwelling garage for the owner. Which of these receptacles need ground-fault protection?",
+  "options": [
+   "Only the dwelling garage",
+   "All three places need it",
+   "Only the roof and garage",
+   "Only the hotel kitchen"
+  ],
+  "answer": 1,
+  "explanation": "Commercial and institutional kitchens, rooftops, public outdoor areas and dwelling-unit garages all need ground-fault protection for their receptacles.\nLeaving out any of the three leaves a listed location unprotected.",
+  "difficulty": "medium",
+  "topic": "Electrical safety in the code",
+  "reference": "PEC-251, PEC-252 (PEC; from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-049",
+  "question": "A standby generator operating at 230 V to ground sits in an open yard where delivery helpers pass, with its terminals uncovered. What is needed?",
+  "options": [
+   "Only a warning sign on the fuel tank",
+   "Nothing, as the voltage is below 600 V",
+   "Guard the live parts from unqualified persons",
+   "Nothing, as long as it is not running"
+  ],
+  "answer": 2,
+  "explanation": "Live parts of generators operating above 50 V to ground are not left exposed to accidental contact by unqualified persons, so 230 V parts must be guarded.\nNo 600 V exemption applies, a fuel-tank sign guards nothing, and a standby set may start at any time.",
+  "difficulty": "medium",
+  "topic": "Special equipment",
+  "reference": "PEC-190 (PEC; from reviewer sources)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-b03-050",
+  "question": "A coworker is held by a live cable beside a switch you can reach and is not breathing. Which order of actions is right?",
+  "options": [
+   "Call for help, then start CPR, then switch off",
+   "Start CPR, then switch off, then call for help",
+   "Pull them free, then switch off, then give water",
+   "Switch off, then call for help and start CPR"
+  ],
+  "answer": 3,
+  "explanation": "The supply is switched off first without touching the victim; once free of the source, medical help is called and CPR started.\nStarting CPR or waiting on a call with the power on leaves both people exposed, and pulling by hand or giving water is unsafe.",
+  "difficulty": "hard",
+  "topic": "Electrical safety in the code",
+  "reference": "PEC-253, PEC-255 (engineering practice, first aid)",
+  "category": "theory"
+ }
+]
