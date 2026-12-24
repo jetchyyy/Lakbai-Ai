@@ -1,0 +1,346 @@
+[
+ {
+  "id": "esas-097",
+  "question": "What Boolean function does the output $F$ of the circuit shown realize?",
+  "options": [
+   "$F = (A + B)\\,\\overline{C}$",
+   "$F = \\overline{AB + \\overline{C}}$",
+   "$F = AB + \\overline{C}$",
+   "$F = AB + C$"
+  ],
+  "answer": 2,
+  "explanation": "The first gate gives $\\overline{AB}$; the second NAND gives $\\overline{\\overline{AB}\\cdot C} = AB + \\overline{C}$ by De Morgan. $(A + B)\\overline{C}$ reads each NAND as a NOR and then applies an AND. $\\overline{AB + \\overline{C}}$ adds an extra inversion at the output. $AB + C$ forgets that $C$ passes through the second NAND uninverted, so it appears complemented.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "De Morgan law and NAND logic",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "logic",
+   "inputs": [
+    "A",
+    "B",
+    "C"
+   ],
+   "gates": [
+    {
+     "id": "X",
+     "kind": "nand",
+     "column": 0,
+     "row": 0.5,
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "id": "Y",
+     "kind": "nand",
+     "column": 1,
+     "row": 1.25,
+     "in": [
+      "X",
+      "C"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "from": "Y",
+     "label": "F"
+    }
+   ]
+  }
+ },
+ {
+  "id": "esas-098",
+  "question": "Which is a minimal sum-of-products form of $F = AB + A\\overline{B}C + BC$?",
+  "options": [
+   "$AB + AC + BC$",
+   "$AB + C$",
+   "$AB + AC$",
+   "$AB + BC$"
+  ],
+  "answer": 0,
+  "explanation": "$AB + A\\overline{B}C = A(B + \\overline{B}C) = AB + AC$, so $F = AB + AC + BC$, the majority function. $AB + C$ drops $A$ and $B$ from the other terms, which makes $F = 1$ for $A = B = 0$, $C = 1$. $AB + AC$ misses the input $A = 0$, $B = C = 1$, where the term $BC$ is true. $AB + BC$ misses the input $A = C = 1$, $B = 0$, covered by $A\\overline{B}C$.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Boolean algebra",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-099",
+  "question": "A function of $A, B, C, D$ ($A$ most significant) is $F = \\Sigma m(0, 2, 5, 7, 8, 10, 13, 15)$. What is its minimal sum of products?",
+  "options": [
+   "$B\\overline{D} + \\overline{B}D$",
+   "$AC + \\overline{A}\\,\\overline{C}$",
+   "$BD + \\overline{A}\\,\\overline{B}$",
+   "$BD + \\overline{B}\\,\\overline{D}$"
+  ],
+  "answer": 3,
+  "explanation": "The K-map shows two quads: cells with $B = D = 1$ and cells with $B = D = 0$, so $F = B$ XNOR $D$. $B\\overline{D} + \\overline{B}D$ is the complement of the function. $AC + \\overline{A}\\,\\overline{C}$ groups on $A$ and $C$, but both values of $A$ and $C$ occur among the minterms. $BD + \\overline{A}\\,\\overline{B}$ includes minterms 1 and 3 and misses 8 and 10.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Karnaugh maps",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-100",
+  "question": "$F(A,B,C,D) = \\Sigma m(1, 3, 7, 11, 15)$ with don’t-cares $d(0, 2)$, $A$ most significant. Which is a minimal sum of products?",
+  "options": [
+   "$\\overline{A}\\,\\overline{B} + BD$",
+   "$\\overline{A}\\,\\overline{B} + CD$",
+   "$\\overline{A}D + BCD$",
+   "$\\overline{A}\\,\\overline{B} + BCD$"
+  ],
+  "answer": 1,
+  "explanation": "The quad $CD$ covers 3, 7, 11 and 15. Minterm 1 is left and pairs with 0, 2 and 3 to form $\\overline{A}\\,\\overline{B}$, using both don’t-cares. $\\overline{A}\\,\\overline{B} + BD$ sets minterm 13, which must be 0, and misses minterm 11. $\\overline{A}D + BCD$ sets minterm 5, which must be 0, and misses minterm 11. $\\overline{A}\\,\\overline{B} + BCD$ misses minterm 11, where $A = 1$ and $B = 0$.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Karnaugh maps with don’t-cares",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-101",
+  "question": "In the circuit shown, both outputs come from the same two inputs $A$ and $B$. Which arithmetic block is this?",
+  "options": [
+   "A half subtractor, with difference on X and borrow on Y",
+   "A full adder, with sum on X and carry out on Y",
+   "A half adder, with sum on X and carry on Y",
+   "A comparator, with A = B on X and A > B on Y"
+  ],
+  "answer": 2,
+  "explanation": "$X = A \\oplus B$ is the sum bit and $Y = AB$ is the carry. A half subtractor borrows on $\\overline{A}B$, which needs an inverter on $A$. A full adder needs a third input, the carry in. $X$ is 1 when the inputs differ, and $Y$ is 1 only when both are 1.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Combinational adders",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "logic",
+   "inputs": [
+    "A",
+    "B"
+   ],
+   "gates": [
+    {
+     "id": "S",
+     "kind": "xor",
+     "column": 0,
+     "row": 0,
+     "in": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "id": "K",
+     "kind": "and",
+     "column": 0,
+     "row": 1.5,
+     "in": [
+      "A",
+      "B"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "from": "S",
+     "label": "X"
+    },
+    {
+     "from": "K",
+     "label": "Y"
+    }
+   ]
+  }
+ },
+ {
+  "id": "esas-102",
+  "question": "An 8-bit register holds the two’s complement number $11100110$. What decimal value does it represent?",
+  "options": [
+   "$230$",
+   "$-102$",
+   "$-25$",
+   "$-26$"
+  ],
+  "answer": 3,
+  "explanation": "Given: 8-bit word 11100110\nFormula: value $= -128b_7 + \\sum_{i=0}^{6} b_i 2^i$\nSubstitution: $-128 + 64 + 32 + 4 + 2$\nAnswer: $-26$\n$230$ reads the word as unsigned. $-102$ treats the first bit as a sign and the other seven bits as magnitude. $-25$ inverts the bits and forgets to add 1.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Two's complement",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-103",
+  "question": "What is the 8-bit two’s complement representation of $-45$?",
+  "options": [
+   "$11010010$",
+   "$11010011$",
+   "$10101101$",
+   "$00101101$"
+  ],
+  "answer": 1,
+  "explanation": "$45 = 00101101$; inverting gives $11010010$, and adding 1 gives $11010011$. $11010010$ is the one's complement, missing the added 1. $10101101$ is sign-magnitude form: a sign bit followed by 45. $00101101$ is $+45$ itself.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Two's complement",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-104",
+  "question": "Two signed numbers, $+100$ and $+60$, are added in an 8-bit two’s complement ALU. What happens?",
+  "options": [
+   "Overflow: the 8-bit result reads as a negative number",
+   "No overflow: the sum fits and reads as positive 160",
+   "A carry out of bit 7 signals that the sum is too large",
+   "The ALU saturates and holds the value at positive 127"
+  ],
+  "answer": 0,
+  "explanation": "$160 = 10100000$, whose sign bit is 1 and reads as $-96$. The largest positive 8-bit two’s complement value is 127. Adding two positives gives no carry out of bit 7 here; overflow is a carry into bit 7 without a carry out. Ordinary binary addition wraps around; saturation is a special mode that was not stated.",
+  "difficulty": "hard",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Signed overflow",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-105",
+  "question": "A shaft position encoder uses Gray code instead of straight binary. What is the main reason?",
+  "options": [
+   "The code needs fewer bits than straight binary",
+   "Only one bit changes between adjacent positions",
+   "The code allows arithmetic without conversion",
+   "The code detects and corrects any single-bit error"
+  ],
+  "answer": 1,
+  "explanation": "With one bit changing per step, a reading taken during a transition is wrong by at most one position. Gray code needs the same number of bits. Gray code is unweighted and awkward for arithmetic. Gray code has no redundancy to detect errors.",
+  "difficulty": "easy",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Gray code",
+  "category": "theory"
+ },
+ {
+  "id": "esas-106",
+  "question": "A data logger reads an 8-bit BCD value $01111001$. What decimal number is this?",
+  "options": [
+   "$121$",
+   "$97$",
+   "$39$",
+   "$79$"
+  ],
+  "answer": 3,
+  "explanation": "Given: two BCD digits 0111 and 1001\nFormula: each 4-bit group is one decimal digit\nSubstitution: $0111 = 7$, $1001 = 9$\nAnswer: $79$\n$121$ reads the eight bits as pure binary. $97$ reverses the order of the digits. $39$ drops the leading bit of the upper group, reading it as 3.",
+  "difficulty": "easy",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "BCD code",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-107",
+  "question": "A serial link sends 7 data bits followed by one even-parity bit. The data are $1011001$. What is sent, and what error would the parity fail to catch?",
+  "options": [
+   "Parity $1$; two flipped bits go unnoticed",
+   "Parity $0$; one flipped bit goes unnoticed",
+   "Parity $0$; two flipped bits go unnoticed",
+   "Parity $1$; one flipped bit goes unnoticed"
+  ],
+  "answer": 2,
+  "explanation": "The data contain four 1s, already even. Any even number of errors leaves the count even. The data already hold four 1s, so even parity adds 0. A single flipped bit changes the count of 1s to odd and is detected. With four 1s the parity bit is 0, and single errors are detected.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Parity checking",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-108",
+  "question": "An 8-bit processor adds the hexadecimal bytes $3\\text{F}$ and $\\text{C}5$. What are the result byte and the carry flag?",
+  "options": [
+   "Result $04$, carry $1$",
+   "Result $04$, carry $0$",
+   "Result $\\text{F}4$, carry $0$",
+   "Result $14$, carry $1$"
+  ],
+  "answer": 0,
+  "explanation": "$3\\text{F} + \\text{C}5 = 63 + 197 = 260 = 104_{16}$: the byte keeps $04$ and the ninth bit sets the carry. The sum is 260, which exceeds 255, so a carry is produced. $\\text{F}4$ adds the digits without carrying from the low digit correctly. This carries 1 from the low digit twice into the high digit.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Hexadecimal arithmetic",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-109",
+  "question": "A microprocessor has $20$ address lines and each address holds one byte. A memory system is built from $64\\text{K} \\times 8$ chips to fill the whole address space. How many chips are needed?",
+  "options": [
+   "$8.0$",
+   "$16$",
+   "$20$",
+   "$64$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $20$ address lines, chips of $64$K$\\times 8$\nFormula: chips $= 2^{20}/2^{16}$\nSubstitution: $2^{4} = 16$\nAnswer: $16$\n$8.0$ divides a space of $512$ KB, one address line short. $20$ uses one chip for each address line. $64$ takes the chip size in kilobytes as the answer.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Memory addressing",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "esas-110",
+  "question": "A decoder selects a $4\\text{K} \\times 8$ RAM whose first address is $\\text{A}000_{16}$. What is its last address?",
+  "options": [
+   "$\\text{A}3\\text{FF}_{16}$",
+   "$\\text{B}000_{16}$",
+   "$\\text{A}7\\text{FF}_{16}$",
+   "$\\text{AFFF}_{16}$"
+  ],
+  "answer": 3,
+  "explanation": "4K is $1000_{16}$ locations, so the block runs from $\\text{A}000_{16}$ to $\\text{A}000_{16} + 1000_{16} - 1 = \\text{AFFF}_{16}$. $\\text{A}3\\text{FF}_{16}$ takes the block as 1K. $\\text{B}000_{16}$ adds the full size and forgets to subtract 1. $\\text{A}7\\text{FF}_{16}$ takes the block as 2K.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Memory mapping",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "esas-111",
+  "question": "A program calls a subroutine and, inside it, an interrupt occurs. In which order are the saved return addresses used to resume execution?",
+  "options": [
+   "The interrupt return first, then the subroutine return",
+   "The subroutine return first, then the interrupt return",
+   "Both at once, since each uses its own program counter",
+   "Whichever was stored at the lower memory address first"
+  ],
+  "answer": 0,
+  "explanation": "Each call pushes its return address; the interrupt is the latest push and is popped first. The stack is last-in, first-out, so the newest address comes off first. A processor has one program counter and one stack pointer for this. Order follows stack discipline, not the numeric value of addresses.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Stack and interrupts",
+  "category": "theory"
+ },
+ {
+  "id": "esas-112",
+  "question": "A block of sensor data must be moved from an I/O device to memory quickly without the processor handling each byte. Which method does this?",
+  "options": [
+   "Programmed I/O, with the processor polling each byte",
+   "Interrupt-driven I/O, with one interrupt for each byte",
+   "Direct memory access, with a controller taking the bus",
+   "Memory-mapped I/O, with devices given memory addresses"
+  ],
+  "answer": 2,
+  "explanation": "A DMA controller takes over the buses and transfers the block directly, interrupting only when done. Polling makes the processor move every byte. The processor still executes an interrupt routine per byte. This only describes addressing; the processor still moves the data.",
+  "difficulty": "medium",
+  "topic": "Programming, microprocessors and logic circuits",
+  "reference": "Direct memory access",
+  "category": "theory"
+ }
+]
