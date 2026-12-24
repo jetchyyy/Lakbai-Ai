@@ -120,8 +120,7 @@
         {
           "bus": "2",
           "kind": "load",
-          "side": "right",
-          "label": "1.0 + j0.60"
+          "side": "right"
         },
         {
           "bus": "2",
@@ -139,10 +138,10 @@
       "$16.4\\text{ V}$",
       "$14.3\\text{ V}$",
       "$6.67\\text{ V}$",
-      "$9.09\\text{ V}$"
+      "$33.3\\text{ V}$"
     ],
     "answer": 0,
-    "explanation": "Given: $20$ V, $4\\,\\Omega$, $10\\,\\Omega$, source $0.2V_1$ with $V_1 = 20 - V_x$\nFormula: KCL at the node: $\\dfrac{20 - V_x}{4} + 0.2(20 - V_x) = \\dfrac{V_x}{10}$\nSubstitution: $5 - 0.25V_x + 4 - 0.2V_x = 0.1V_x$, so $0.55V_x = 9$\nAnswer: $16.4\\text{ V}$.\n$14.3\\text{ V}$ leaves out the dependent source and takes a plain voltage divider. $6.67\\text{ V}$ reverses the dependent source so that it draws current out of the node. $9.09\\text{ V}$ writes the controlling voltage as $V_x$ instead of $20 - V_x$.",
+    "explanation": "Given: $20$ V, $4\\,\\Omega$, $10\\,\\Omega$, source $0.2V_1$ with $V_1 = 20 - V_x$\nFormula: KCL at the node: $\\dfrac{20 - V_x}{4} + 0.2(20 - V_x) = \\dfrac{V_x}{10}$\nSubstitution: $5 - 0.25V_x + 4 - 0.2V_x = 0.1V_x$, so $0.55V_x = 9$\nAnswer: $16.4\\text{ V}$.\n$14.3\\text{ V}$ leaves out the dependent source and takes a plain voltage divider. $6.67\\text{ V}$ reverses the dependent source so that it draws current out of the node. $33.3\\text{ V}$ writes the controlling voltage as $V_x$ instead of $20 - V_x$.",
     "difficulty": "medium",
     "topic": "Electric circuits 1: DC and transients",
     "reference": "Nodal analysis with a dependent source",
@@ -267,11 +266,11 @@
     "options": [
       "$12.2$",
       "$172$",
-      "$1.28$",
+      "$184$",
       "$11.4$"
     ],
     "answer": 3,
-    "explanation": "Given: $I_E = 1.3$ mA, $R_C = 3300\\,\\Omega$, $R_E = 270\\,\\Omega$\nFormula: $|A_v| = R_C/(r_e + R_E)$\nSubstitution: $r_e = 19.2\\,\\Omega$; $3300/(19.2 + 270)$\nAnswer: $11.4$.\n$172$ treats the emitter resistor as bypassed. $12.2$ neglects the internal resistance $r_e$. $1.28$ adds the base-referred resistance $\\beta r_e$ to the emitter resistor.",
+    "explanation": "Given: $I_E = 1.3$ mA, $R_C = 3300\\,\\Omega$, $R_E = 270\\,\\Omega$\nFormula: $|A_v| = R_C/(r_e + R_E)$\nSubstitution: $r_e = 19.2\\,\\Omega$; $3300/(19.2 + 270)$\nAnswer: $11.4$.\n$172$ treats the emitter resistor as bypassed. $12.2$ neglects the internal resistance $r_e$. $184$ combines $r_e$ and the emitter resistor in parallel instead of in series.",
     "difficulty": "medium",
     "topic": "Electronics and communications",
     "reference": "BJT small-signal gain with emitter degeneration",
@@ -430,108 +429,20 @@
   },
   {
     "id": "eeps-b01-010",
-    "question": "Ammeters in the circuit shown read the rms currents marked: $10\\text{ A}$ in the supply line, $4\\text{ A}$ in the noninductive resistor and $7\\text{ A}$ in the inductive load. What is the power factor of the load?",
+    "question": "A series circuit of $R = 100\\,\\Omega$, $L = 0.1\\text{ H}$ and $C = 10\\,\\mu\\text{F}$ is fed by a sine source of constant voltage and variable frequency. At what frequency is the voltage across the capacitor greatest?",
     "options": [
-      "$0.950$",
-      "$0.838$",
-      "$0.857$",
-      "$0.625$"
+      "$138\\text{ Hz}$",
+      "$159\\text{ Hz}$",
+      "$225\\text{ Hz}$",
+      "$113\\text{ Hz}$"
     ],
     "answer": 3,
-    "explanation": "Given: $I = 10$, $I_R = 4$, $I_L = 7$ A\nFormula: $I^2 = I_R^2 + I_L^2 + 2I_RI_L\\cos\\phi$, with $I_R$ in phase with the voltage\nSubstitution: $\\cos\\phi = (100 - 16 - 49)/56$\nAnswer: $0.625$.\n$0.838$ finds the cosine of the angle between the supply current and the voltage. $0.950$ finds the cosine of the angle between the supply current and the load current. $0.857$ subtracts the currents arithmetically, $(10 - 4)/7$.",
+    "explanation": "Given: $R = 100\\,\\Omega$, $L = 0.1$ H, $C = 10$ µF\nFormula: $|V_C|$ peaks at $\\omega = \\sqrt{\\dfrac{1}{LC} - \\dfrac{R^2}{2L^2}}$\nSubstitution: $\\omega = \\sqrt{10^6 - 5\\times 10^5} = 707$ rad/s\nAnswer: $113\\text{ Hz}$.\n$159\\text{ Hz}$ is the resonant frequency, where the current rather than the capacitor voltage is greatest. $138\\text{ Hz}$ is the damped natural frequency of the circuit. $225\\text{ Hz}$ is where the inductor voltage is greatest.",
     "difficulty": "hard",
     "topic": "Electric circuits 2: AC and three-phase",
-    "reference": "Three-ammeter method",
+    "reference": "Series resonance: frequency of maximum capacitor voltage",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "circuit",
-      "elements": [
-        {
-          "kind": "ac-source",
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            0,
-            3
-          ],
-          "label": "V"
-        },
-        {
-          "kind": "wire",
-          "from": [
-            0,
-            3
-          ],
-          "to": [
-            3,
-            3
-          ],
-          "current": "10 A"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            3,
-            3
-          ],
-          "to": [
-            3,
-            0
-          ],
-          "label": "R",
-          "current": "4 A"
-        },
-        {
-          "kind": "impedance",
-          "from": [
-            6,
-            3
-          ],
-          "to": [
-            6,
-            0
-          ],
-          "label": "Load",
-          "current": "7 A"
-        },
-        {
-          "kind": "wire",
-          "from": [
-            3,
-            3
-          ],
-          "to": [
-            6,
-            3
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            3,
-            0
-          ]
-        },
-        {
-          "kind": "wire",
-          "from": [
-            3,
-            0
-          ],
-          "to": [
-            6,
-            0
-          ]
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "eeps-b01-011",
@@ -701,18 +612,18 @@
   },
   {
     "id": "eeps-b01-017",
-    "question": "In the system shown, reactances are subtransient values on a common base and all internal emfs are $1.0$ pu with no prefault current. What is the total current into a bolted three-phase fault at bus 2?",
+    "question": "A $500\\text{ kV}$ surge travels on an overhead line of surge impedance $400\\,\\Omega$ and reaches the junction with a long cable of surge impedance $50\\,\\Omega$. What is the voltage of the wave that enters the cable?",
     "options": [
-      "$9.00\\text{ pu}$",
-      "$3.33\\text{ pu}$",
-      "$1.82\\text{ pu}$",
-      "$7.33\\text{ pu}$"
+      "$55.6\\text{ kV}$",
+      "$62.5\\text{ kV}$",
+      "$389\\text{ kV}$",
+      "$111\\text{ kV}$"
     ],
     "answer": 3,
-    "explanation": "Given: $X_g'' = 0.20$, $X_{line} = 0.10$, $X_m'' = 0.25$ pu\nFormula: $I_f = E/(X_g'' + X_{line}) + E/X_m''$\nSubstitution: $1/0.30 + 1/0.25$\nAnswer: $7.33\\text{ pu}$.\n$3.33\\text{ pu}$ counts the generator's contribution only and ignores the motor. $1.82\\text{ pu}$ adds all three reactances in series. $9.00\\text{ pu}$ leaves the line reactance out of the generator path.",
+    "explanation": "Given: $V_i = 500$ kV, $Z_1 = 400\\,\\Omega$, $Z_2 = 50\\,\\Omega$\nFormula: $V_t = \\dfrac{2Z_2}{Z_1 + Z_2}V_i$\nSubstitution: $500(100/450)$\nAnswer: $111\\text{ kV}$.\n$55.6\\text{ kV}$ leaves out the factor 2. $62.5\\text{ kV}$ scales the surge by the ratio $50/400$. $389\\text{ kV}$ is the size of the reflected wave, not the transmitted one.",
     "difficulty": "medium",
     "topic": "Power system analysis",
-    "reference": "Symmetrical faults with motor contribution",
+    "reference": "Traveling waves: transmission at a junction",
     "category": "problem",
     "math": true,
     "figure": {
@@ -722,13 +633,19 @@
           "id": "1",
           "x": 0,
           "y": 0,
-          "label": "1"
+          "label": "Line"
         },
         {
           "id": "2",
           "x": 4,
           "y": 0,
-          "label": "2"
+          "label": "J"
+        },
+        {
+          "id": "3",
+          "x": 8,
+          "y": 0,
+          "label": "Cable"
         }
       ],
       "branches": [
@@ -736,27 +653,16 @@
           "from": "1",
           "to": "2",
           "kind": "line",
-          "label": "0.10"
-        }
-      ],
-      "devices": [
-        {
-          "bus": "1",
-          "kind": "generator",
-          "side": "left",
-          "label": "0.20"
+          "label": "400 Ω"
         },
         {
-          "bus": "2",
-          "kind": "motor",
-          "side": "right",
-          "label": "0.25"
+          "from": "2",
+          "to": "3",
+          "kind": "line",
+          "label": "50 Ω"
         }
       ],
-      "fault": {
-        "bus": "2",
-        "label": "3-ph"
-      }
+      "devices": []
     }
   },
   {
@@ -769,7 +675,7 @@
       "Two lines carry 10.0 A and the line joining the two healthy resistors stays at 17.3 A"
     ],
     "answer": 3,
-    "explanation": "Each healthy resistor still has full line voltage, so it carries $17.3/\\sqrt3 = 10.0$ A. The two lines at the ends of the open resistor feed one resistor each, while the common corner carries the phasor sum of both, still $17.3$ A. The supply does not share the loss: each remaining resistor keeps its own voltage and current. The reverse happens: the lines that touched the open resistor lose one of their two phase currents. No line is isolated, because each corner of the delta still has at least one resistor.",
+    "explanation": "Each healthy resistor still has full line voltage, so it carries $17.3/\\sqrt3 = 10.0$ A. The two lines at the ends of the open resistor feed one resistor each, while the common corner carries the phasor sum of both, still $17.3$ A. The supply does not share the loss: each remaining resistor keeps its own voltage and current. It is the two lines touching the open resistor that each lose one of their two phase currents. No line is isolated, because each corner of the delta still has at least one resistor.",
     "difficulty": "hard",
     "topic": "Electric circuits 2: AC and three-phase",
     "reference": "Balanced delta load with one phase open",
@@ -914,18 +820,18 @@
   },
   {
     "id": "eeps-b01-020",
-    "question": "A floodlight hangs $3\\text{ m}$ above a horizontal floor, and a point on the floor is $5\\text{ m}$ from it in a straight line. What intensity toward that point gives it the same horizontal illuminance that a $1\\,500\\text{ cd}$ source gives directly below itself from the same height?",
+    "question": "A downlight has an average intensity of $1\\,000\\text{ cd}$ throughout the zone from $0^\\circ$ to $30^\\circ$ from the downward vertical. How much luminous flux does it emit into that zone?",
     "options": [
-      "$6\\,940\\text{ cd}$",
-      "$2\\,500\\text{ cd}$",
-      "$5\\,210\\text{ cd}$",
-      "$4\\,170\\text{ cd}$"
+      "$842\\text{ lm}$",
+      "$524\\text{ lm}$",
+      "$3\\,140\\text{ lm}$",
+      "$6\\,280\\text{ lm}$"
     ],
     "answer": 0,
-    "explanation": "Given: $h = 3$ m, slant distance $5$ m, reference $1500$ cd\nFormula: $E = I\\cos\\theta/d^2$\nSubstitution: $1500/9 = I(0.6)/25$\nAnswer: $6\\,940\\text{ cd}$.\n$4\\,170\\text{ cd}$ leaves out the cosine of the angle of incidence. $2\\,500\\text{ cd}$ corrects only for the angle and not for the longer distance. $5\\,210\\text{ cd}$ uses the sine of the angle from the vertical as the cosine.",
+    "explanation": "Given: $I = 1000$ cd, zone $0^\\circ$ to $30^\\circ$\nFormula: $\\Phi = 2\\pi I(\\cos\\theta_1 - \\cos\\theta_2)$\nSubstitution: $2\\pi(1000)(1 - 0.8660)$\nAnswer: $842\\text{ lm}$.\n$524\\text{ lm}$ multiplies the intensity by the half angle in radians. $3\\,140\\text{ lm}$ uses $\\sin 30^\\circ$ in place of $1 - \\cos 30^\\circ$. $6\\,280\\text{ lm}$ takes the whole lower hemisphere.",
     "difficulty": "medium",
     "topic": "Electrical systems and illumination design",
-    "reference": "Inverse square and cosine laws",
+    "reference": "Illumination: zonal flux",
     "category": "problem",
     "math": true
   },
@@ -950,13 +856,13 @@
     "id": "eeps-b01-022",
     "question": "Two units have hourly fuel costs $C_1 = 200P_1 + 0.50P_1^2$ and $C_2 = 300P_2 + 0.25P_2^2$ in pesos, with $P$ in MW. They now share $600\\text{ MW}$ equally. How much would economic dispatch save each hour, limits and losses ignored?",
     "options": [
-      "₱3,330",
+      "₱556",
       "₱278",
       "₱833",
       "₱1,670"
     ],
     "answer": 2,
-    "explanation": "Given: $C_1 = 200P_1 + 0.5P_1^2$, $C_2 = 300P_2 + 0.25P_2^2$, $P_D = 600$ MW\nFormula: $dC_1/dP_1 = dC_2/dP_2$; saving $=$ cost at $300/300$ minus cost at the optimum\nSubstitution: $200 + P_1 = 300 + 0.5(600 - P_1)$, so $P_1 = 266.7$ MW; cost falls from ₱217,500 to ₱216,667\nAnswer: ₱833.\n₱1,670 multiplies the initial difference in incremental cost by the whole shift, without the factor of one half. ₱3,330 shifts unit 1 down to 200 MW by equalizing only the quadratic terms. ₱278 uses the quadratic coefficient of unit 2 alone.",
+    "explanation": "Given: $C_1 = 200P_1 + 0.5P_1^2$, $C_2 = 300P_2 + 0.25P_2^2$, $P_D = 600$ MW\nFormula: $dC_1/dP_1 = dC_2/dP_2$; saving $=$ cost at $300/300$ minus cost at the optimum\nSubstitution: $200 + P_1 = 300 + 0.5(600 - P_1)$, so $P_1 = 266.7$ MW; cost falls from ₱217,500 to ₱216,667\nAnswer: ₱833.\n₱1,670 multiplies the initial difference in incremental cost by the whole shift, without the factor of one half. ₱556 uses the quadratic coefficient of unit 1 alone. ₱278 uses the quadratic coefficient of unit 2 alone.",
     "difficulty": "hard",
     "topic": "Power system analysis",
     "reference": "Economic dispatch",
@@ -982,52 +888,20 @@
   },
   {
     "id": "eeps-b01-024",
-    "question": "A plant has a motor load of $100\\text{ kVA}$ at $0.80$ power factor lagging and a resistance heating load of $50\\text{ kW}$, both at full demand together. What kVA must its transformer supply?",
+    "question": "A demand meter behind $400/5\\text{ A}$ current transformers gives one pulse per $1.8\\text{ Wh}$ measured at its own terminals. The busiest $15$ minute interval of the month has $1\\,500$ pulses. What is the maximum demand?",
     "options": [
-      "$143\\text{ kVA}$",
-      "$130\\text{ kVA}$",
-      "$112\\text{ kVA}$",
-      "$150\\text{ kVA}$"
+      "$864\\text{ kW}$",
+      "$10.8\\text{ kW}$",
+      "$54.0\\text{ kW}$",
+      "$216\\text{ kW}$"
     ],
     "answer": 0,
-    "explanation": "Given: $100$ kVA at $0.80$ lagging and $50$ kW at unity\nFormula: $S = \\sqrt{(\\Sigma P)^2 + (\\Sigma Q)^2}$\nSubstitution: $\\sqrt{130^2 + 60^2}$\nAnswer: $143\\text{ kVA}$.\n$150\\text{ kVA}$ adds the two ratings arithmetically although their power factors differ. $130\\text{ kVA}$ reports the total real power in kW as the kVA. $112\\text{ kVA}$ adds the two loads at right angles, as if the heater drew reactive power.",
+    "explanation": "Given: $1\\,500$ pulses, $1.8$ Wh each, CT ratio $80$, $15$ min\nFormula: demand $=$ pulses $\\times$ Wh per pulse $\\times$ CT ratio $/$ hours\nSubstitution: $1\\,500(1.8)(80) = 216$ kWh; $216/0.25$\nAnswer: $864\\text{ kW}$.\n$216\\text{ kW}$ reports the interval energy in kWh as the demand. $10.8\\text{ kW}$ leaves out the CT ratio. $54.0\\text{ kW}$ multiplies the energy by the quarter hour instead of dividing.",
     "difficulty": "medium",
     "topic": "Electrical systems and illumination design",
-    "reference": "Load computation with mixed power factors",
+    "reference": "Demand metering: maximum demand",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "oneline",
-      "buses": [
-        {
-          "id": "1",
-          "x": 0,
-          "y": 0,
-          "label": "Bus"
-        }
-      ],
-      "branches": [],
-      "devices": [
-        {
-          "bus": "1",
-          "kind": "grid",
-          "side": "left",
-          "label": "T = ?"
-        },
-        {
-          "bus": "1",
-          "kind": "motor",
-          "side": "down",
-          "label": "100 kVA, 0.80"
-        },
-        {
-          "bus": "1",
-          "kind": "load",
-          "side": "right",
-          "label": "50 kW"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "eeps-b01-025",
@@ -1067,14 +941,14 @@
             6
           ],
           "to": [
-            5,
+            4,
             6
           ]
         },
         {
           "kind": "wire",
           "from": [
-            5,
+            4,
             6
           ],
           "to": [
@@ -1085,14 +959,13 @@
         {
           "kind": "impedance",
           "from": [
-            5,
+            4,
             6
           ],
           "to": [
-            5,
+            4,
             3
-          ],
-          "label": "Cx, rx"
+          ]
         },
         {
           "kind": "capacitor",
@@ -1109,11 +982,11 @@
         {
           "kind": "resistor",
           "from": [
-            5,
+            4,
             3
           ],
           "to": [
-            5,
+            4,
             0
           ],
           "label": "300 Ω"
@@ -1137,18 +1010,18 @@
             3
           ],
           "to": [
-            11,
+            12,
             3
           ]
         },
         {
           "kind": "capacitor",
           "from": [
-            11,
+            12,
             3
           ],
           "to": [
-            11,
+            12,
             0
           ],
           "label": "0.5 µF"
@@ -1160,7 +1033,7 @@
             0
           ],
           "to": [
-            11,
+            12,
             0
           ]
         },
@@ -1171,14 +1044,14 @@
             0
           ],
           "to": [
-            5,
+            4,
             0
           ]
         },
         {
           "kind": "wire",
           "from": [
-            5,
+            4,
             0
           ],
           "to": [
@@ -1190,14 +1063,14 @@
       "notes": [
         {
           "at": [
-            5,
+            4,
             6
           ],
           "text": "a"
         },
         {
           "at": [
-            5,
+            4,
             3
           ],
           "text": "b"
@@ -1256,7 +1129,7 @@
       "$36.0\\text{ V}$"
     ],
     "answer": 3,
-    "explanation": "Given: $E_1 = 230$ V, $E_3 = 12$ V per phase\nFormula: around the delta the fundamentals cancel and the third harmonics are in phase\nSubstitution: $V = 3(12)$\nAnswer: $36.0\\text{ V}$.\n$12.0\\text{ V}$ reads the third harmonic of one phase only. $20.8\\text{ V}$ adds the three harmonic emfs as balanced phasors 120 degrees apart, then takes $\\sqrt3$. $233\\text{ V}$ leaves one fundamental phase emf in the sum.",
+    "explanation": "Given: $E_1 = 230$ V, $E_3 = 12$ V per phase\nFormula: around the delta the fundamentals cancel and the third harmonics are in phase\nSubstitution: $V = 3(12)$\nAnswer: $36.0\\text{ V}$.\n$12.0\\text{ V}$ reads the third harmonic of one phase only. $20.8\\text{ V}$ multiplies one third-harmonic emf by $\\sqrt3$, as for a line voltage in wye. $233\\text{ V}$ leaves one fundamental phase emf in the sum.",
     "difficulty": "medium",
     "topic": "Electric circuits 2: AC and three-phase",
     "reference": "Triplen harmonics in delta windings",
@@ -1388,7 +1261,7 @@
       "$1.02\\text{ A}$"
     ],
     "answer": 1,
-    "explanation": "Given: $Z_{11} = 10 + j20$, $Z_{22} = 80 + j80$, $Z_M = j30\\,\\Omega$\nFormula: $Z_{in} = Z_{11} + (\\omega M)^2/Z_{22}$; $I_2 = \\omega M I_1/|Z_{22}|$\nSubstitution: $Z_{in} = 15.625 + j14.375\\,\\Omega$, $I_1 = 4.71$ A\nAnswer: $1.25\\text{ A}$.\n$1.19\\text{ A}$ ignores the impedance reflected from the secondary into the primary. $1.02\\text{ A}$ subtracts the reflected impedance with the wrong sign. $1.77\\text{ A}$ leaves the load resistance out of the secondary loop impedance.",
+    "explanation": "Given: $Z_{11} = 10 + j20$, $Z_{22} = 80 + j80$, $Z_M = j30\\,\\Omega$\nFormula: $Z_{in} = Z_{11} + (\\omega M)^2/Z_{22}$; $I_2 = \\omega M I_1/|Z_{22}|$\nSubstitution: $Z_{in} = 15.625 + j14.375\\,\\Omega$, $I_1 = 4.71$ A\nAnswer: $1.25\\text{ A}$.\n$1.19\\text{ A}$ ignores the impedance reflected from the secondary into the primary. $1.02\\text{ A}$ subtracts the reflected impedance with the wrong sign. $1.77\\text{ A}$ divides $\\omega M I_1$ by the secondary reactance alone, leaving out the load resistance.",
     "difficulty": "hard",
     "topic": "Electric circuits 2: AC and three-phase",
     "reference": "Magnetically coupled circuits",
@@ -1504,18 +1377,18 @@
   },
   {
     "id": "eeps-b01-033",
-    "question": "A $12\\text{ m} \\times 8\\text{ m}$ workshop has a room cavity height of $2.5\\text{ m}$. The luminaire table gives $CU = 0.74$ at a room cavity ratio of $2$ and $0.56$ at $3$. With $5\\,000\\text{ lm}$ luminaires and $MF = 0.75$, how many are needed for $750\\text{ lux}$? Round up.",
+    "question": "An $80\\text{ m}$ single-phase feeder carries $100\\text{ A}$ for $2\\,000$ hours a year. Using a larger conductor lowers its resistance from $0.524$ to $0.268\\,\\Omega/\\text{km}$ at an extra cost of ₱36,000. With energy at ₱11.00 per kWh, what is the simple payback period?",
     "options": [
-      "$23\\text{ luminaires}$",
-      "$26\\text{ luminaires}$",
-      "$35\\text{ luminaires}$",
-      "$31\\text{ luminaires}$"
+      "$0.912\\text{ years}$",
+      "$1.95\\text{ years}$",
+      "$7.99\\text{ years}$",
+      "$4.00\\text{ years}$"
     ],
     "answer": 3,
-    "explanation": "Given: $E = 750$ lux, $A = 96$ m², $h = 2.5$ m, $5000$ lm, $MF = 0.75$\nFormula: $RCR = 5h(L + W)/(LW)$; $N = EA/(\\Phi\\,CU\\,MF)$\nSubstitution: $RCR = 2.60$, $CU = 0.631$, $N = 30.42$\nAnswer: $31\\text{ luminaires}$.\n$26\\text{ luminaires}$ reads the CU at a ratio of 2 without interpolating. $23\\text{ luminaires}$ leaves out the maintenance factor. $35\\text{ luminaires}$ reads the CU at a ratio of 3 without interpolating.",
+    "explanation": "Given: $80$ m run, $100$ A, $\\Delta r = 0.256\\,\\Omega$/km\nFormula: $\\Delta P = I^2\\,\\Delta r\\,(2l)$; payback $=$ extra cost$/$yearly saving\nSubstitution: $\\Delta P = 409.6$ W, $819$ kWh a year, saving ₱9,011\nAnswer: $4.00\\text{ years}$.\n$7.99\\text{ years}$ counts the loss in one conductor only. $1.95\\text{ years}$ counts the whole loss of the smaller conductor as the saving. $0.912\\text{ years}$ takes the load as running all year.",
     "difficulty": "hard",
     "topic": "Electrical systems and illumination design",
-    "reference": "Zonal cavity (lumen) method",
+    "reference": "Conductor sizing: cost of losses",
     "category": "problem",
     "math": true
   },
@@ -1563,7 +1436,7 @@
       "$540\\text{ V}$"
     ],
     "answer": 3,
-    "explanation": "Given: $V_{LL} = 400$ V\nFormula: $V_{dc} = \\dfrac{3\\sqrt2}{\\pi}V_{LL}$\nSubstitution: $V_{dc} = 1.3505(400)$\nAnswer: $540\\text{ V}$.\n$312\\text{ V}$ uses the phase voltage in the line-voltage formula. $566\\text{ V}$ gives the peak of the line voltage instead of the average. $270\\text{ V}$ applies the half-wave three-phase bridge factor to the line voltage.",
+    "explanation": "Given: $V_{LL} = 400$ V\nFormula: $V_{dc} = \\dfrac{3\\sqrt2}{\\pi}V_{LL}$\nSubstitution: $V_{dc} = 1.3505(400)$\nAnswer: $540\\text{ V}$.\n$312\\text{ V}$ uses the phase voltage in the line-voltage formula. $566\\text{ V}$ gives the peak of the line voltage instead of the average. $270\\text{ V}$ uses $0.675V_{LL}$, half of the bridge factor, as if only one diode group conducted.",
     "difficulty": "medium",
     "topic": "Electrical devices and industrial electronics",
     "reference": "Three-phase bridge rectifier",
@@ -1627,11 +1500,11 @@
     "options": [
       "$1\\,870\\text{ kWh}$",
       "$9\\,360\\text{ kWh}$",
-      "$8\\,990\\text{ kWh}$",
+      "$3\\,080\\text{ kWh}$",
       "$2\\,400\\text{ kWh}$"
     ],
     "answer": 0,
-    "explanation": "Given: $A = 80$ m², $\\eta = 0.20$, $PR = 0.78$, $5.0$ kWh/m²/day\nFormula: $E = G A \\eta\\,PR \\times$ days\nSubstitution: $5.0(80)(0.20)(0.78)(30)$\nAnswer: $1\\,870\\text{ kWh}$.\n$2\\,400\\text{ kWh}$ leaves out the performance ratio. $8\\,990\\text{ kWh}$ multiplies the daily irradiation by hours again. $9\\,360\\text{ kWh}$ leaves out the module efficiency.",
+    "explanation": "Given: $A = 80$ m², $\\eta = 0.20$, $PR = 0.78$, $5.0$ kWh/m²/day\nFormula: $E = G A \\eta\\,PR \\times$ days\nSubstitution: $5.0(80)(0.20)(0.78)(30)$\nAnswer: $1\\,870\\text{ kWh}$.\n$2\\,400\\text{ kWh}$ leaves out the performance ratio. $3\\,080\\text{ kWh}$ divides by the performance ratio instead of multiplying by it. $9\\,360\\text{ kWh}$ leaves out the module efficiency.",
     "difficulty": "medium",
     "topic": "Power plants, distribution and substations",
     "reference": "Solar PV energy yield",
@@ -1883,20 +1756,57 @@
   },
   {
     "id": "eeps-b01-048",
-    "question": "A generator delivers $0.90$ pu to a bus where $P_{max} = 1.80$ pu. A fault cuts $P_{max}$ to $40\\%$ of that value, and clearing restores all of it. By the equal-area criterion, what is the critical clearing angle?",
+    "question": "A lossless generator on an infinite bus is running at no load, and its maximum transferable power is $2.0\\text{ pu}$. What is the largest mechanical input that can be applied suddenly, and then held, without loss of synchronism?",
     "options": [
-      "$90.0^\\circ$",
-      "$106^\\circ$",
-      "$150^\\circ$",
-      "$79.6^\\circ$"
+      "$1.00\\text{ pu}$",
+      "$1.45\\text{ pu}$",
+      "$1.27\\text{ pu}$",
+      "$2.00\\text{ pu}$"
     ],
     "answer": 1,
-    "explanation": "Given: $P_m = 0.90$, $P_{max} = 1.80$, faulted $0.72$\nFormula: $\\cos\\delta_{cr} = \\dfrac{P_m(\\delta_{max} - \\delta_0) + P_{max}\\cos\\delta_{max} - rP_{max}\\cos\\delta_0}{P_{max}(1 - r)}$\nSubstitution: $\\delta_0 = 30^\\circ$, $\\delta_{max} = 150^\\circ$, $r = 0.4$\nAnswer: $106^\\circ$.\n$79.6^\\circ$ treats the faulted output as zero. $90.0^\\circ$ takes the angle midway between the initial and the maximum angle. $150^\\circ$ takes the maximum swing angle itself as the clearing angle.",
+    "explanation": "Given: $P_{max} = 2.0$ pu, $\\delta_0 = 0$\nFormula: equal areas up to $\\delta_u = \\pi - \\delta_1$: $P_m\\delta_u = P_{max}(1 - \\cos\\delta_u)$ with $P_m = P_{max}\\sin\\delta_u$\nSubstitution: $\\delta_u\\sin\\delta_u = 1 - \\cos\\delta_u$ gives $\\delta_u = 133.6^\\circ$\nAnswer: $1.45\\text{ pu}$.\n$2.00\\text{ pu}$ is the steady-state limit, reached only by a slow increase. $1.27\\text{ pu}$ does not let the rotor swing past $90^\\circ$. $1.00\\text{ pu}$ assumes the angle overshoots to twice its final value, as in a linear system.",
     "difficulty": "hard",
     "topic": "Power system analysis",
-    "reference": "Equal-area criterion",
+    "reference": "Equal-area criterion: sudden increase of input",
     "category": "problem",
-    "math": true
+    "math": true,
+    "figure": {
+      "type": "oneline",
+      "buses": [
+        {
+          "id": "1",
+          "x": 0,
+          "y": 0,
+          "label": "1"
+        },
+        {
+          "id": "2",
+          "x": 4,
+          "y": 0,
+          "label": "Infinite bus"
+        }
+      ],
+      "branches": [
+        {
+          "from": "1",
+          "to": "2",
+          "kind": "line",
+          "label": "Pmax = 2.0"
+        }
+      ],
+      "devices": [
+        {
+          "bus": "1",
+          "kind": "generator",
+          "side": "left"
+        },
+        {
+          "bus": "2",
+          "kind": "grid",
+          "side": "right"
+        }
+      ]
+    }
   },
   {
     "id": "eeps-b01-049",

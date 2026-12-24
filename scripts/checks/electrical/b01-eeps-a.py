@@ -56,14 +56,18 @@ def eeps_b01_009():
 
 
 def eeps_b01_010():
-    x=4
-    # place the load current at angle -phi and solve |4 + 7e^(-j phi)| = 10
-    lo,hi=0.0,pi
-    for _ in range(100):
-        m=(lo+hi)/2
-        if abs(4+7*cmath.exp(-1j*m))>10: lo=m
-        else: hi=m
-    return cos(lo)
+    R, L, C = 100, 0.1, 10e-6
+    def vc(f):
+        w = 2 * pi * f
+        return abs((1 / (1j * w * C)) / (R + 1j * w * L + 1 / (1j * w * C)))
+    lo, hi = 1.0, 300.0
+    for _ in range(200):
+        p, q = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        if vc(p) < vc(q):
+            lo = p
+        else:
+            hi = q
+    return lo
 
 
 def eeps_b01_011():
@@ -91,8 +95,9 @@ def eeps_b01_016():
 
 
 def eeps_b01_017():
-    v,i=solve([('V','g',0,1+0j),('R','g','f',0.20j),('R','f','l',0.10j),('V','l',0,0+0j),('V','m',0,1+0j),('R','m','f',0.25j)]) if False else solve([('V','g',0,1+0j),('R','g','l',0.30j),('V','l',0,0+0j),('V','m',0,1+0j),('R','m','l',0.25j)])
-    return abs(i[2]+0) if False else abs(i[1]+i[4])
+    Vi, Z1, Z2 = 500, 400, 50
+    v, i = solve([('V', 'a', 0, 2 * Vi), ('R', 'a', 'b', Z1), ('R', 'b', 0, Z2)])
+    return v['b'].real
 
 
 def eeps_b01_019():
@@ -102,8 +107,9 @@ def eeps_b01_019():
 
 
 def eeps_b01_020():
-    target = 1500/3**2
-    return target*5**2/(3/5)
+    I, n = 1000, 2000
+    h = radians(30) / n
+    return sum(I * 2 * pi * sin((k + 0.5) * h) * h for k in range(n))
 
 
 def eeps_b01_021():
@@ -123,8 +129,8 @@ def eeps_b01_023():
 
 
 def eeps_b01_024():
-    s = polar(100, degrees(acos(0.8))) + 50
-    return abs(s)
+    pulses, wh, ct, minutes = 1500, 1.8, 400 / 5, 15
+    return pulses * wh * ct / 1000 / (minutes / 60)
 
 
 def eeps_b01_025():
@@ -177,9 +183,9 @@ def eeps_b01_032():
 
 
 def eeps_b01_033():
-    rcr = 5*2.5*20/(12*8)
-    cu = 0.56 + (3-rcr)/(3-2)*0.18
-    return ceil(750*12*8/(5000*cu*0.75))
+    I, hours, length = 100, 2000, 80
+    saved_w = sum(sign * I**2 * r * 2 * length / 1000 for sign, r in ((1, 0.524), (-1, 0.268)))
+    return 36000 / (saved_w / 1000 * hours * 11.00)
 
 
 def eeps_b01_034():
@@ -278,19 +284,16 @@ def eeps_b01_047():
 
 
 def eeps_b01_048():
-    P,Pm=0.9,1.8
-    d0=asin(P/Pm); dmax=pi-d0
-    def area(dc):
-        n=2000
-        A1=sum(P-0.4*Pm*sin(d0+(k+0.5)*(dc-d0)/n) for k in range(n))*(dc-d0)/n
-        A2=sum(Pm*sin(dc+(k+0.5)*(dmax-dc)/n)-P for k in range(n))*(dmax-dc)/n
-        return A2-A1
-    lo,hi=d0,dmax
+    pmax = 2.0
+    lo, hi = 0.0, pmax
     for _ in range(60):
-        m=(lo+hi)/2
-        if area(m)>0: lo=m
-        else: hi=m
-    return degrees(lo)
+        pm = (lo + hi) / 2
+        d = pi - asin(pm / pmax)
+        if pmax * (1 - cos(d)) - pm * d > 0:
+            lo = pm
+        else:
+            hi = pm
+    return lo
 
 
 def eeps_b01_049():
