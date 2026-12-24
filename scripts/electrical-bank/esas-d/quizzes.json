@@ -813,17 +813,133 @@
     "question": "A substation retrofit has these activities: A (4 days), B (6 days, after A), C (5 days, after A), D (3 days, after C), E (7 days, after B) and F (2 days, after D and E). What is the minimum project duration?",
     "options": [
       "$17\\text{ days}$",
-      "$16\\text{ days}$",
+      "$14\\text{ days}$",
       "$19\\text{ days}$",
       "$27\\text{ days}$"
     ],
     "answer": 2,
-    "explanation": "Given: paths A-B-E-F and A-C-D-F\nFormula: duration = longest path\nSubstitution: $4 + 6 + 7 + 2 = 19$ and $4 + 5 + 3 + 2 = 14$\nAnswer: 19 days\n16 days takes the largest activity in each parallel branch only, $4 + 5 + 7$, and drops the closing activity. 27 days adds every activity as if in series. 17 days stops at the end of E and leaves out F.",
+    "explanation": "Given: paths A-B-E-F and A-C-D-F\nFormula: duration = longest path\nSubstitution: $4 + 6 + 7 + 2 = 19$ and $4 + 5 + 3 + 2 = 14$\nAnswer: 19 days\n14 days follows the shorter path, A-C-D-F. 27 days adds every activity as if in series. 17 days stops at the end of E and leaves out F.",
     "difficulty": "easy",
     "topic": "Technopreneurship and project management",
     "reference": "Project management: CPM",
     "category": "problem",
-    "math": true
+    "math": true,
+    "figure": {
+      "type": "block",
+      "caption": "Activity network",
+      "nodes": [
+        {
+          "id": "start",
+          "kind": "input",
+          "at": [
+            -0.6,
+            1
+          ],
+          "label": "Start"
+        },
+        {
+          "id": "A",
+          "kind": "block",
+          "at": [
+            0,
+            1
+          ],
+          "label": "A 4d"
+        },
+        {
+          "id": "B",
+          "kind": "block",
+          "at": [
+            1,
+            2
+          ],
+          "label": "B 6d"
+        },
+        {
+          "id": "C",
+          "kind": "block",
+          "at": [
+            1,
+            0
+          ],
+          "label": "C 5d"
+        },
+        {
+          "id": "E",
+          "kind": "block",
+          "at": [
+            2,
+            2
+          ],
+          "label": "E 7d"
+        },
+        {
+          "id": "D",
+          "kind": "block",
+          "at": [
+            2,
+            0
+          ],
+          "label": "D 3d"
+        },
+        {
+          "id": "F",
+          "kind": "block",
+          "at": [
+            3,
+            1
+          ],
+          "label": "F 2d"
+        },
+        {
+          "id": "end",
+          "kind": "output",
+          "at": [
+            3.6,
+            1
+          ],
+          "label": "End"
+        }
+      ],
+      "links": [
+        {
+          "from": "start",
+          "to": "A"
+        },
+        {
+          "from": "A",
+          "to": "B",
+          "route": "vh"
+        },
+        {
+          "from": "A",
+          "to": "C",
+          "route": "vh"
+        },
+        {
+          "from": "B",
+          "to": "E"
+        },
+        {
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "from": "E",
+          "to": "F",
+          "route": "hv"
+        },
+        {
+          "from": "D",
+          "to": "F",
+          "route": "hv"
+        },
+        {
+          "from": "F",
+          "to": "end"
+        }
+      ]
+    }
   },
   {
     "id": "esas-290",
@@ -840,7 +956,110 @@
     "topic": "Technopreneurship and project management",
     "reference": "Project management: CPM",
     "category": "problem",
-    "math": true
+    "math": true,
+    "figure": {
+      "type": "block",
+      "caption": "Activity network",
+      "nodes": [
+        {
+          "id": "start",
+          "kind": "input",
+          "at": [
+            -0.6,
+            1
+          ],
+          "label": "Start"
+        },
+        {
+          "id": "K",
+          "kind": "block",
+          "at": [
+            0,
+            1
+          ],
+          "label": "K 3d"
+        },
+        {
+          "id": "L",
+          "kind": "block",
+          "at": [
+            1,
+            2
+          ],
+          "label": "L 8d"
+        },
+        {
+          "id": "M",
+          "kind": "block",
+          "at": [
+            1,
+            0
+          ],
+          "label": "M 4d"
+        },
+        {
+          "id": "N",
+          "kind": "block",
+          "at": [
+            2,
+            0
+          ],
+          "label": "N 6d"
+        },
+        {
+          "id": "P",
+          "kind": "block",
+          "at": [
+            3,
+            1
+          ],
+          "label": "P 5d"
+        },
+        {
+          "id": "end",
+          "kind": "output",
+          "at": [
+            3.6,
+            1
+          ],
+          "label": "End"
+        }
+      ],
+      "links": [
+        {
+          "from": "start",
+          "to": "K"
+        },
+        {
+          "from": "K",
+          "to": "L",
+          "route": "vh"
+        },
+        {
+          "from": "K",
+          "to": "M",
+          "route": "vh"
+        },
+        {
+          "from": "L",
+          "to": "P",
+          "route": "hv"
+        },
+        {
+          "from": "M",
+          "to": "N"
+        },
+        {
+          "from": "N",
+          "to": "P",
+          "route": "hv"
+        },
+        {
+          "from": "P",
+          "to": "end"
+        }
+      ]
+    }
   },
   {
     "id": "esas-291",
@@ -1133,11 +1352,11 @@
     "options": [
       "$7.9$",
       "$7.4$",
-      "$8.3$",
+      "$8.1$",
       "$7.6$"
     ],
     "answer": 3,
-    "explanation": "Given: weights 0.5, 0.3, 0.2; A = 8, 6, 9; B = 7, 9, 6\nFormula: score = sum of weight x rating\nSubstitution: A $= 4.0 + 1.8 + 1.8 = 7.6$; B $= 3.5 + 2.7 + 1.2 = 7.4$\nAnswer: 7.6 (idea A)\n7.4 is the score of idea B. 7.9 swaps the weights of market and cost for idea A. 8.3 gives the biggest weight to the biggest rating instead of matching the weights to the criteria.",
+    "explanation": "Given: weights 0.5, 0.3, 0.2; A = 8, 6, 9; B = 7, 9, 6\nFormula: score = sum of weight x rating\nSubstitution: A $= 4.0 + 1.8 + 1.8 = 7.6$; B $= 3.5 + 2.7 + 1.2 = 7.4$\nAnswer: 7.6 (idea A)\n7.4 is the score of idea B. 7.9 swaps the weights of market and cost for idea A. 8.1 reorders idea A's ratings so the biggest gets the biggest weight, instead of matching weights to criteria.",
     "difficulty": "easy",
     "topic": "Technopreneurship and project management",
     "reference": "Technopreneurship: screening ideas",
