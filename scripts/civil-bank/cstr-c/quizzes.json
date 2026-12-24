@@ -1,0 +1,1953 @@
+[
+  {
+    "id": "cstr-189",
+    "question": "The singly reinforced rectangular beam section shown has $b = 350\\text{ mm}$, $h = 600\\text{ mm}$, $d = 535\\text{ mm}$, and four $28\\text{ mm}$ diameter tension bars. Use $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$, with NSCP 2015 ultimate concrete strain $\\epsilon_{cu} = 0.003$. Assuming the tension steel yields, what is the net tensile strain $\\epsilon_t$ at nominal flexural strength?",
+    "options": [
+      "$0.00681$",
+      "$0.00534$",
+      "$0.00635$",
+      "$0.00108$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A_s = 4(\\pi)(28)^2/4 = 2463.0\\text{ mm}^2$; $b = 350$, $d = 535\\text{ mm}$; $f'_c = 21$, $f_y = 415\\text{ MPa}$, $\\beta_1 = 0.85$\nFormula: $a = \\dfrac{A_s f_y}{0.85 f'_c b}$; $c = \\dfrac{a}{\\beta_1}$; $\\epsilon_t = 0.003\\left(\\dfrac{d - c}{c}\\right)$\nSubstitution: $a = 163.6\\text{ mm}$; $c = 192.5\\text{ mm}$; $\\epsilon_t = 0.003\\left(\\dfrac{535 - 192.5}{192.5}\\right)$\nAnswer: $\\epsilon_t = 0.00534$ (exceeds $0.005$, so tension-controlled)\n0.00681 uses $a$ instead of $c$ in the strain triangle. 0.00635 uses $h = 600\\text{ mm}$ instead of $d$. 0.00108 computes $0.003(c/d)$ instead of $0.003(d-c)/c$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), strain compatibility",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 350,
+        "h": 600
+      },
+      "bars": [
+        {
+          "count": 4,
+          "dia": 28,
+          "y": 65,
+          "label": "4-28 mm"
+        }
+      ],
+      "d": 535
+    }
+  },
+  {
+    "id": "cstr-190",
+    "question": "A rectangular reinforced concrete beam uses $f'_c = 35\\text{ MPa}$ ($\\beta_1 = 0.80$) and $f_y = 415\\text{ MPa}$ with $E_s = 200\\text{ GPa}$. Under NSCP 2015 ($\\epsilon_{cu} = 0.003$, equivalent to $E_s \\epsilon_{cu} = 600\\text{ MPa}$), what is the balanced reinforcement ratio $\\rho_b$?",
+    "options": [
+      "$3.39\\%$",
+      "$4.24\\%$",
+      "$3.60\\%$",
+      "$8.29\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $f'_c = 35\\text{ MPa}$, $\\beta_1 = 0.80$, $f_y = 415\\text{ MPa}$\nFormula: $\\rho_b = \\dfrac{0.85 f'_c \\beta_1}{f_y}\\left(\\dfrac{600}{600 + f_y}\\right)$\nSubstitution: $\\rho_b = \\dfrac{0.85(35)(0.80)}{415}\\left(\\dfrac{600}{600 + 415}\\right) = 0.03388$\nAnswer: $\\rho_b = 3.39\\%$\n4.24% omits $\\beta_1 = 0.80$. 3.60% uses $\\beta_1 = 0.85$ instead of reducing it for $f'_c = 35\\text{ MPa}$. 8.29% uses $600/f_y$ instead of $600/(600 + f_y)$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), balanced steel ratio",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-191",
+    "question": "The singly reinforced beam section shown has $b = 300\\text{ mm}$, $h = 550\\text{ mm}$, $d = 485\\text{ mm}$, and six $28\\text{ mm}$ diameter tension bars. Use $f'_c = 35\\text{ MPa}$ ($\\beta_1 = 0.80$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$. Under NSCP 2015, for a tied section in the transition zone ($\\epsilon_{ty} < \\epsilon_t < 0.005$), $\\phi = 0.65 + 0.25(\\epsilon_t - \\epsilon_{ty})/(0.005 - \\epsilon_{ty})$ with $\\epsilon_{ty} = f_y/E_s$. What is the design moment strength $\\phi M_n$?",
+    "options": [
+      "$550.7\\text{ kN}\\cdot\\text{m}$",
+      "$397.7\\text{ kN}\\cdot\\text{m}$",
+      "$486.7\\text{ kN}\\cdot\\text{m}$",
+      "$611.9\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A_s = 6(\\pi)(28)^2/4 = 3694.5\\text{ mm}^2$; $b = 300$, $d = 485\\text{ mm}$; $f'_c = 35$, $\\beta_1 = 0.80$, $f_y = 415\\text{ MPa}$\nFormula: $a = \\dfrac{A_s f_y}{0.85 f'_c b}$; $c = \\dfrac{a}{\\beta_1}$; $\\epsilon_t = 0.003\\left(\\dfrac{d-c}{c}\\right)$; $\\phi = 0.65 + 0.25\\dfrac{\\epsilon_t - \\epsilon_{ty}}{0.005 - \\epsilon_{ty}}$\nSubstitution: $a = 171.8\\text{ mm}$, $c = 214.7\\text{ mm}$, $\\epsilon_t = 0.00378$, $\\epsilon_{ty} = 0.002075$, $\\phi = 0.7954$; $M_n = 611.9\\text{ kN}\\cdot\\text{m}$\nAnswer: $\\phi M_n = 486.7\\text{ kN}\\cdot\\text{m}$\n550.7 kN·m assumes $\\phi = 0.90$ without checking $\\epsilon_t$. 397.7 kN·m uses $\\phi = 0.65$. 611.9 kN·m is $M_n$ without $\\phi$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), transition-zone strength reduction factor",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 300,
+        "h": 550
+      },
+      "bars": [
+        {
+          "count": 6,
+          "dia": 28,
+          "y": 65,
+          "label": "6-28 mm"
+        }
+      ],
+      "d": 485
+    }
+  },
+  {
+    "id": "cstr-192",
+    "question": "A singly reinforced rectangular beam with $b = 320\\text{ mm}$ and $d = 460\\text{ mm}$ must resist a factored moment $M_u = 240\\text{ kN}\\cdot\\text{m}$. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ for a tension-controlled section). What is the required tension steel area $A_s$?",
+    "options": [
+      "$1{,}368\\text{ mm}^2$",
+      "$1{,}391\\text{ mm}^2$",
+      "$1{,}876\\text{ mm}^2$",
+      "$1{,}537\\text{ mm}^2$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $M_u = 240\\text{ kN}\\cdot\\text{m}$; $b = 320$, $d = 460\\text{ mm}$; $f'_c = 28$, $f_y = 415\\text{ MPa}$, $\\phi = 0.90$\nFormula: $R_n = \\dfrac{M_u}{\\phi b d^2}$; $\\rho = \\dfrac{0.85 f'_c}{f_y}\\left(1 - \\sqrt{1 - \\dfrac{2 R_n}{0.85 f'_c}}\\right)$; $A_s = \\rho b d$\nSubstitution: $R_n = 3.940\\text{ MPa}$; $\\rho = 0.01044$; $a = 83.7\\text{ mm}$, $\\epsilon_t = 0.0110 > 0.005$ ($\\phi = 0.90$ valid)\nAnswer: $A_s = 1{,}537\\text{ mm}^2$\n1,368 mm² omits $\\phi$ in $R_n$. 1,391 mm² uses $d = 500\\text{ mm}$ instead of $460\\text{ mm}$. 1,876 mm² uses $\\phi = 0.75$ instead of $0.90$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), flexural design",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 320,
+        "h": 520
+      },
+      "d": 460
+    }
+  },
+  {
+    "id": "cstr-193",
+    "question": "A nonprestressed rectangular concrete beam has $b_w = 300\\text{ mm}$, $h = 580\\text{ mm}$, and $d = 520\\text{ mm}$, with $f'_c = 35\\text{ MPa}$ and $f_y = 415\\text{ MPa}$. Under NSCP 2015, $A_{s,\\min} = \\max\\left(\\dfrac{\\sqrt{f'_c}}{4 f_y},\\ \\dfrac{1.4}{f_y}\\right) b_w d$. What is the minimum required area of flexural tension reinforcement $A_{s,\\min}$?",
+    "options": [
+      "$556.0\\text{ mm}^2$",
+      "$526.3\\text{ mm}^2$",
+      "$620.1\\text{ mm}^2$",
+      "$313.2\\text{ mm}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b_w = 300$, $h = 580$, $d = 520\\text{ mm}$; $f'_c = 35\\text{ MPa}$, $f_y = 415\\text{ MPa}$\nFormula: $A_{s,\\min} = \\max\\left(\\dfrac{\\sqrt{f'_c}}{4 f_y},\\ \\dfrac{1.4}{f_y}\\right) b_w d$\nSubstitution: $\\dfrac{\\sqrt{35}}{4(415)} = 0.003564 > \\dfrac{1.4}{415} = 0.003373$; $A_{s,\\min} = 0.003564(300)(520)$\nAnswer: $A_{s,\\min} = 556.0\\text{ mm}^2$\n526.3 mm² uses only $1.4/f_y$ without checking $\\sqrt{f'_c}/(4f_y)$. 620.1 mm² uses $h = 580\\text{ mm}$ instead of $d$. 313.2 mm² uses the slab shrinkage ratio $0.0018 b_w h$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), minimum flexural reinforcement",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-194",
+    "question": "A simply supported reinforced concrete beam spans $7.0\\text{ m}$ and has $b = 300\\text{ mm}$, $h = 550\\text{ mm}$, $d = 485\\text{ mm}$, and four $25\\text{ mm}$ diameter tension bars. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, $\\phi = 0.90$ (tension-controlled), concrete unit weight $\\gamma_c = 23.6\\text{ kN/m}^3$, and superimposed service dead load $w_{Ds} = 10.0\\text{ kN/m}$. Using the NSCP 2015 load combination $1.2D + 1.6L$, what is the maximum uniform service live load $w_L$ the beam can carry in flexure?",
+    "options": [
+      "$24.52\\text{ kN/m}$",
+      "$21.60\\text{ kN/m}$",
+      "$24.17\\text{ kN/m}$",
+      "$37.34\\text{ kN/m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 7.0\\text{ m}$; $A_s = 1963.5\\text{ mm}^2$; $w_{sw} = 0.30(0.55)(23.6) = 3.894\\text{ kN/m}$; $w_D = 13.894\\text{ kN/m}$\nFormula: $\\phi M_n = \\phi A_s f_y (d - a/2)$; $w_{u,\\max} = \\dfrac{8\\phi M_n}{L^2}$; $w_L = \\dfrac{w_{u,\\max} - 1.2 w_D}{1.6}$\nSubstitution: $a = 114.1\\text{ mm}$, $\\epsilon_t = 0.0078 > 0.005$; $\\phi M_n = 313.83\\text{ kN}\\cdot\\text{m}$; $w_{u,\\max} = 51.24\\text{ kN/m}$; $w_L = (51.24 - 16.67)/1.6$\nAnswer: $w_L = 21.60\\text{ kN/m}$\n24.52 kN/m omits the beam's self-weight. 24.17 kN/m swaps the 1.2 and 1.6 load factors. 37.34 kN/m subtracts $w_D$ from $w_{u,\\max}$ without factoring.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), flexural capacity and load combinations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-195",
+    "question": "An interior reinforced concrete T-beam has a clear span $L_n = 8.4\\text{ m}$, slab thickness $h_f = 110\\text{ mm}$, web width $b_w = 300\\text{ mm}$, and clear distance between adjacent webs of $2.2\\text{ m}$. Under NSCP 2015, the effective flange overhang on each side of the web is the least of $8 h_f$, half the clear distance to the next web, and $L_n / 8$. What is the effective flange width $b_f$?",
+    "options": [
+      "$2{,}500\\text{ mm}$",
+      "$2{,}400\\text{ mm}$",
+      "$2{,}060\\text{ mm}$",
+      "$1{,}180\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L_n = 8400\\text{ mm}$; $h_f = 110\\text{ mm}$; $b_w = 300\\text{ mm}$; clear spacing $s_w = 2200\\text{ mm}$\nFormula: $b_f = b_w + 2\\min\\left(8 h_f,\\ \\dfrac{s_w}{2},\\ \\dfrac{L_n}{8}\\right)$\nSubstitution: $8 h_f = 880\\text{ mm}$ (governs); $s_w/2 = 1100\\text{ mm}$; $L_n/8 = 1050\\text{ mm}$; $b_f = 300 + 2(880)$\nAnswer: $b_f = 2{,}060\\text{ mm}$\n2,500 mm uses half the clear spacing as the overhang. 2,400 mm uses $L_n/8$ as the overhang. 1,180 mm adds the overhang on only one side of the web.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), T-beam effective flange width",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-196",
+    "question": "The reinforced concrete T-beam section shown has $b_f = 1{,}200\\text{ mm}$, $h_f = 120\\text{ mm}$, $b_w = 300\\text{ mm}$, $h = 550\\text{ mm}$, $d = 485\\text{ mm}$, and four $25\\text{ mm}$ diameter tension bars. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ for a tension-controlled section). What is the design moment strength $\\phi M_n$?",
+    "options": [
+      "$313.8\\text{ kN}\\cdot\\text{m}$",
+      "$383.6\\text{ kN}\\cdot\\text{m}$",
+      "$311.7\\text{ kN}\\cdot\\text{m}$",
+      "$345.2\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b_f = 1200$, $h_f = 120$, $b_w = 300$, $d = 485\\text{ mm}$; $A_s = 1963.5\\text{ mm}^2$\nFormula: $a = \\dfrac{A_s f_y}{0.85 f'_c b_f}$; if $a \\le h_f$, $\\phi M_n = \\phi A_s f_y (d - a/2)$\nSubstitution: $a = 28.53\\text{ mm} < 120\\text{ mm}$ (flange only); $\\epsilon_t = 0.0403 > 0.005$; $\\phi M_n = 0.90(1963.5)(415)(485 - 14.27)$\nAnswer: $\\phi M_n = 345.2\\text{ kN}\\cdot\\text{m}$\n313.8 kN·m uses $b_w = 300\\text{ mm}$ instead of $b_f$. 383.6 kN·m is $M_n$ without $\\phi$. 311.7 kN·m uses $d - h_f/2$ as the lever arm.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), T-beam flexural strength",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "tee",
+        "bf": 1200,
+        "tf": 120,
+        "bw": 300,
+        "h": 550
+      },
+      "bars": [
+        {
+          "count": 4,
+          "dia": 25,
+          "y": 65,
+          "label": "4-25 mm"
+        }
+      ],
+      "d": 485
+    }
+  },
+  {
+    "id": "cstr-197",
+    "question": "The reinforced concrete T-beam section shown has $b_f = 600\\text{ mm}$, $h_f = 80\\text{ mm}$, $b_w = 250\\text{ mm}$, $h = 780\\text{ mm}$, $d = 720\\text{ mm}$, and six $28\\text{ mm}$ diameter tension bars. Use $f'_c = 24\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ for a tension-controlled section). What is the design moment strength $\\phi M_n$?",
+    "options": [
+      "$891.3\\text{ kN}\\cdot\\text{m}$",
+      "$990.3\\text{ kN}\\cdot\\text{m}$",
+      "$863.4\\text{ kN}\\cdot\\text{m}$",
+      "$643.7\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b_f = 600$, $h_f = 80$, $b_w = 250$, $d = 720\\text{ mm}$; $A_s = 3694.5\\text{ mm}^2$; $f'_c = 24$, $f_y = 415\\text{ MPa}$\nFormula: $C_f = 0.85 f'_c (b_f - b_w) h_f$; $A_{sw} = A_s - C_f/f_y$; $a = \\dfrac{A_{sw} f_y}{0.85 f'_c b_w}$; $\\phi M_n = \\phi[C_f(d - h_f/2) + A_{sw} f_y (d - a/2)]$\nSubstitution: $C_f = 571.2\\text{ kN}$; $A_{sw} = 2318.1\\text{ mm}^2$; $a = 188.6\\text{ mm} > 80\\text{ mm}$, $\\epsilon_t = 0.0067 > 0.005$\nAnswer: $\\phi M_n = 891.3\\text{ kN}\\cdot\\text{m}$\n990.3 kN·m is $M_n$ without $\\phi$. 863.4 kN·m uses $d - a/2$ as the lever arm for the flange overhang force $C_f$. 643.7 kN·m uses $\\phi = 0.65$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), T-beam with neutral axis in web",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "tee",
+        "bf": 600,
+        "tf": 80,
+        "bw": 250,
+        "h": 780
+      },
+      "bars": [
+        {
+          "count": 6,
+          "dia": 28,
+          "y": 60,
+          "label": "6-28 mm"
+        }
+      ],
+      "d": 720
+    }
+  },
+  {
+    "id": "cstr-198",
+    "question": "The doubly reinforced rectangular beam shown has $b = 300\\text{ mm}$, $h = 650\\text{ mm}$, $d = 580\\text{ mm}$, and $d' = 45\\text{ mm}$, with six $25\\text{ mm}$ tension bars and two $20\\text{ mm}$ compression bars. Use $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, $E_s = 200\\text{ GPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ when $\\epsilon_t \\ge 0.005$). Neglect concrete displaced by the compression steel. What is the design moment strength $\\phi M_n$?",
+    "options": [
+      "$610.9\\text{ kN}\\cdot\\text{m}$",
+      "$549.8\\text{ kN}\\cdot\\text{m}$",
+      "$512.5\\text{ kN}\\cdot\\text{m}$",
+      "$397.1\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A_s = 2945.2\\text{ mm}^2$; $A'_s = 628.3\\text{ mm}^2$; $b = 300$, $d = 580$, $d' = 45\\text{ mm}$\nFormula: $a = \\dfrac{(A_s - A'_s)f_y}{0.85 f'_c b}$; $f'_s = 600\\dfrac{c - d'}{c} \\le f_y$; $\\phi M_n = \\phi[(A_s - A'_s)f_y(d - a/2) + A'_s f_y(d - d')]$\nSubstitution: $a = 179.6\\text{ mm}$, $c = 211.2\\text{ mm}$, $f'_s = 472.2\\text{ MPa} > f_y$ (yields), $\\epsilon_t = 0.0052 > 0.005$\nAnswer: $\\phi M_n = 549.8\\text{ kN}\\cdot\\text{m}$\n610.9 kN·m is $M_n$ without $\\phi$. 512.5 kN·m ignores the compression steel. 397.1 kN·m uses $\\phi = 0.65$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), doubly reinforced beams",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 300,
+        "h": 650
+      },
+      "bars": [
+        {
+          "count": 6,
+          "dia": 25,
+          "y": 70,
+          "label": "6-25 mm"
+        },
+        {
+          "count": 2,
+          "dia": 20,
+          "y": 605,
+          "label": "2-20 mm"
+        }
+      ],
+      "d": 580
+    }
+  },
+  {
+    "id": "cstr-199",
+    "question": "A doubly reinforced rectangular beam has $b = 300\\text{ mm}$, $d = 485\\text{ mm}$, and $d' = 75\\text{ mm}$, with five $25\\text{ mm}$ tension bars and four $25\\text{ mm}$ compression bars. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$, neglecting concrete displaced by compression steel. Under NSCP 2015 ($\\epsilon_{cu} = 0.003$), what is the stress $f'_s$ in the compression reinforcement at nominal strength?",
+    "options": [
+      "$415.0\\text{ MPa}$",
+      "$110.8\\text{ MPa}$",
+      "$184.2\\text{ MPa}$",
+      "$331.9\\text{ MPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A_s = 2454.4\\text{ mm}^2$; $A'_s = 1963.5\\text{ mm}^2$; $b = 300$, $d = 485$, $d' = 75\\text{ mm}$\nFormula: $0.85 f'_c \\beta_1 b c^2 + (600 A'_s - A_s f_y) c - 600 A'_s d' = 0$; $f'_s = 600\\dfrac{c - d'}{c}$\nSubstitution: $6069 c^2 + 159\\,512 c - 8.836 \\times 10^7 = 0$, giving $c = 108.23\\text{ mm}$ ($\\epsilon_t = 0.0104 > 0.005$); $f'_s = 600(108.23 - 75)/108.23$\nAnswer: $f'_s = 184.2\\text{ MPa}$ (compression steel does not yield)\n415.0 MPa assumes the compression steel yields. 110.8 MPa uses $a = 0.85c$ in place of $c$ in the strain equation. 331.9 MPa uses $c$ from a singly reinforced beam without $A'_s$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), compression steel strain compatibility",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-200",
+    "question": "A rectangular beam with $b = 300\\text{ mm}$, $d = 560\\text{ mm}$, and $d' = 60\\text{ mm}$ must carry a factored moment $M_u = 650\\text{ kN}\\cdot\\text{m}$. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design with $\\phi = 0.90$ by limiting the neutral axis depth to $c_{\\max} = \\frac{3}{8} d$ (corresponding to $\\epsilon_t = 0.005$). Neglecting concrete displaced by compression steel, what is the required area of compression reinforcement $A'_s$?",
+    "options": [
+      "$241.1\\text{ mm}^2$",
+      "$526.1\\text{ mm}^2$",
+      "$3{,}660\\text{ mm}^2$",
+      "$589.2\\text{ mm}^2$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $M_u = 650\\text{ kN}\\cdot\\text{m}$; $b = 300$, $d = 560$, $d' = 60\\text{ mm}$; $c_{\\max} = 0.375(560) = 210\\text{ mm}$\nFormula: $a_{\\max} = \\beta_1 c_{\\max}$; $M_{n1} = 0.85 f'_c a_{\\max} b (d - a_{\\max}/2)$; $A'_s = \\dfrac{M_u/\\phi - M_{n1}}{f_y(d - d')}$\nSubstitution: $a_{\\max} = 178.5\\text{ mm}$; $M_{n1} = 600.0\\text{ kN}\\cdot\\text{m}$; $M_{n2} = 722.2 - 600.0 = 122.2\\text{ kN}\\cdot\\text{m}$; $f'_s = 428.6\\text{ MPa} > f_y$\nAnswer: $A'_s = 589.2\\text{ mm}^2$\n241.1 mm² omits $\\phi = 0.90$ when computing $M_{n2}$. 526.1 mm² uses $d$ instead of $d - d'$ as the lever arm. 3,660 mm² is the total tension steel area $A_s$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), doubly reinforced design",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 300,
+        "h": 620
+      },
+      "d": 560
+    }
+  },
+  {
+    "id": "cstr-201",
+    "question": "A one-way solid reinforced concrete slab is $150\\text{ mm}$ thick with an effective depth $d = 120\\text{ mm}$ and $12\\text{ mm}$ diameter tension bars spaced at $160\\text{ mm}$ on centers. Use $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 275\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ for a tension-controlled section). What is the design moment strength $\\phi M_n$ per meter width of slab?",
+    "options": [
+      "$20.04\\text{ kN}\\cdot\\text{m/m}$",
+      "$22.27\\text{ kN}\\cdot\\text{m/m}$",
+      "$25.29\\text{ kN}\\cdot\\text{m/m}$",
+      "$19.09\\text{ kN}\\cdot\\text{m/m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 1000\\text{ mm}$, $d = 120\\text{ mm}$, $s = 160\\text{ mm}$, $d_b = 12\\text{ mm}$; $f'_c = 21$, $f_y = 275\\text{ MPa}$\nFormula: $A_s = \\dfrac{1000}{s}\\left(\\dfrac{\\pi d_b^2}{4}\\right)$; $a = \\dfrac{A_s f_y}{0.85 f'_c b}$; $\\phi M_n = \\phi A_s f_y (d - a/2)$\nSubstitution: $A_s = 706.9\\text{ mm}^2/\\text{m}$; $a = 10.89\\text{ mm}$, $\\epsilon_t = 0.0251 > 0.005$; $\\phi M_n = 0.90(706.9)(275)(120 - 5.45)$\nAnswer: $\\phi M_n = 20.04\\text{ kN}\\cdot\\text{m/m}$\n22.27 kN·m/m is $M_n$ without $\\phi$. 25.29 kN·m/m uses the total slab thickness $h = 150\\text{ mm}$ instead of $d$. 19.09 kN·m/m uses $d - a$ instead of $d - a/2$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), one-way slab flexure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-202",
+    "question": "A one-way reinforced concrete slab with effective depth $d = 130\\text{ mm}$ must resist a factored moment $M_u = 22.0\\text{ kN}\\cdot\\text{m}$ per meter width. Use $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$). What is the maximum center-to-center spacing of $12\\text{ mm}$ diameter bars required for strength?",
+    "options": [
+      "$267\\text{ mm}$",
+      "$239\\text{ mm}$",
+      "$425\\text{ mm}$",
+      "$225\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $M_u = 22.0\\text{ kN}\\cdot\\text{m/m}$; $b = 1000$, $d = 130\\text{ mm}$; $A_b = \\pi(12)^2/4 = 113.1\\text{ mm}^2$\nFormula: $R_n = \\dfrac{M_u}{\\phi b d^2}$; $\\rho = \\dfrac{0.85 f'_c}{f_y}\\left(1 - \\sqrt{1 - \\dfrac{2 R_n}{0.85 f'_c}}\\right)$; $s = \\dfrac{A_b (1000)}{\\rho b d}$\nSubstitution: $R_n = 1.446\\text{ MPa}$; $\\rho = 0.003639$; $A_s = 473.1\\text{ mm}^2/\\text{m}$; $s = 113.1(1000)/473.1$\nAnswer: $s = 239\\text{ mm}$\n267 mm omits $\\phi = 0.90$ when finding $R_n$. 425 mm uses the area of a $16\\text{ mm}$ bar instead of a $12\\text{ mm}$ bar. 225 mm approximates the lever arm as $0.90 d$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), one-way slab reinforcement spacing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-203",
+    "question": "A normal-weight rectangular concrete beam has $b = 300\\text{ mm}$ and $h = 550\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ and $\\lambda = 1.0$. Using the NSCP 2015 modulus of rupture $f_r = 0.62\\lambda\\sqrt{f'_c}$ (MPa) and neglecting the transformed area of reinforcement, what is the cracking moment $M_{cr}$?",
+    "options": [
+      "$56.02\\text{ kN}\\cdot\\text{m}$",
+      "$24.81\\text{ kN}\\cdot\\text{m}$",
+      "$49.62\\text{ kN}\\cdot\\text{m}$",
+      "$38.59\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b = 300$, $h = 550\\text{ mm}$; $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$\nFormula: $f_r = 0.62\\lambda\\sqrt{f'_c}$; $I_g = \\dfrac{b h^3}{12}$; $M_{cr} = \\dfrac{f_r I_g}{y_t}$ with $y_t = \\dfrac{h}{2}$\nSubstitution: $f_r = 3.281\\text{ MPa}$; $I_g = 4.159 \\times 10^9\\text{ mm}^4$; $y_t = 275\\text{ mm}$; $M_{cr} = 3.281(4.159 \\times 10^9)/275$\nAnswer: $M_{cr} = 49.62\\text{ kN}\\cdot\\text{m}$\n56.02 kN·m uses $0.70\\sqrt{f'_c}$ instead of $0.62\\sqrt{f'_c}$. 24.81 kN·m uses $b h^2/12$ instead of $b h^2/6$. 38.59 kN·m uses $d = 485\\text{ mm}$ instead of $h$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), cracking moment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-204",
+    "question": "The uncracked normal-weight concrete T-beam shown has $b_f = 800\\text{ mm}$, $h_f = 100\\text{ mm}$, $b_w = 250\\text{ mm}$, and total depth $h = 500\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ and $\\lambda = 1.0$. Using the NSCP 2015 modulus of rupture $f_r = 0.62\\lambda\\sqrt{f'_c}$ and gross concrete section properties, what is the cracking moment $M_{cr}$ for positive bending (tension at the bottom fiber)?",
+    "options": [
+      "$72.56\\text{ kN}\\cdot\\text{m}$",
+      "$54.82\\text{ kN}\\cdot\\text{m}$",
+      "$34.17\\text{ kN}\\cdot\\text{m}$",
+      "$44.06\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b_f = 800$, $h_f = 100$, $b_w = 250$, $h = 500\\text{ mm}$; $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$\nFormula: $\\bar{y}_b = \\dfrac{\\Sigma A y}{\\Sigma A}$; $I_g = \\Sigma(\\bar{I} + A d^2)$; $M_{cr} = \\dfrac{f_r I_g}{\\bar{y}_b}$\nSubstitution: $\\bar{y}_b = 311.11\\text{ mm}$; $I_g = 4.178 \\times 10^9\\text{ mm}^4$; $f_r = 3.281\\text{ MPa}$; $M_{cr} = 3.281(4.178 \\times 10^9)/311.11$\nAnswer: $M_{cr} = 44.06\\text{ kN}\\cdot\\text{m}$\n72.56 kN·m divides by the top-fiber distance $h - \\bar{y}_b$. 54.82 kN·m uses $h/2 = 250\\text{ mm}$ instead of $\\bar{y}_b$. 34.17 kN·m ignores the flange overhangs and uses only the $250 \\times 500\\text{ mm}$ web.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), T-beam cracking moment",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "tee",
+        "bf": 800,
+        "tf": 100,
+        "bw": 250,
+        "h": 500
+      }
+    }
+  },
+  {
+    "id": "cstr-205",
+    "question": "A singly reinforced rectangular concrete beam has $b = 300\\text{ mm}$, $d = 450\\text{ mm}$, and tension steel area $A_s = 1{,}500\\text{ mm}^2$ with modular ratio $n = E_s / E_c = 8$. Under a service bending moment $M = 85\\text{ kN}\\cdot\\text{m}$, assuming the concrete is cracked in tension and behaves linearly elastically in compression, what is the maximum compressive stress $f_c$ in the concrete?",
+    "options": [
+      "$9.23\\text{ MPa}$",
+      "$8.40\\text{ MPa}$",
+      "$17.77\\text{ MPa}$",
+      "$21.20\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 300$, $d = 450\\text{ mm}$; $A_s = 1500\\text{ mm}^2$; $n = 8$; $M = 85\\text{ kN}\\cdot\\text{m}$\nFormula: $\\dfrac{b (kd)^2}{2} = n A_s (d - kd)$; $I_{cr} = \\dfrac{b (kd)^3}{3} + n A_s (d - kd)^2$; $f_c = \\dfrac{M (kd)}{I_{cr}}$\nSubstitution: $150(kd)^2 + 12\\,000(kd) - 5.4\\times 10^6 = 0 \\Rightarrow kd = 153.91\\text{ mm}$; $I_{cr} = 1.417 \\times 10^9\\text{ mm}^4$\nAnswer: $f_c = 9.23\\text{ MPa}$\n8.40 MPa treats the section as uncracked with $I = b d^3/12$. 17.77 MPa is $f_s / n$, the transformed steel stress. 21.20 MPa omits the modular ratio $n = 8$ when locating the neutral axis.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "Reinforced concrete mechanics: transformed section method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-206",
+    "question": "A reinforced concrete beam with $f_y = 415\\text{ MPa}$ has clear concrete cover $c_c = 40\\text{ mm}$ to the flexural tension reinforcement. Under NSCP 2015 crack-control provisions, the maximum center-to-center spacing of tension bars closest to the tension face is $s = \\min\\left(380\\left(\\dfrac{280}{f_s}\\right) - 2.5 c_c,\\ 300\\left(\\dfrac{280}{f_s}\\right)\\right)$ in mm, where $f_s = \\frac{2}{3} f_y$. What is the maximum permitted bar spacing?",
+    "options": [
+      "$303.6\\text{ mm}$",
+      "$284.6\\text{ mm}$",
+      "$156.4\\text{ mm}$",
+      "$384.6\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $c_c = 40\\text{ mm}$; $f_y = 415\\text{ MPa}$; $f_s = \\frac{2}{3}(415) = 276.67\\text{ MPa}$\nFormula: $s = \\min\\left(380\\left(\\dfrac{280}{f_s}\\right) - 2.5 c_c,\\ 300\\left(\\dfrac{280}{f_s}\\right)\\right)$\nSubstitution: $380(280/276.67) - 2.5(40) = 284.6\\text{ mm}$ (governs); $300(280/276.67) = 303.6\\text{ mm}$\nAnswer: $s = 284.6\\text{ mm}$\n303.6 mm uses the upper-bound term without checking the $380(280/f_s) - 2.5c_c$ expression. 156.4 mm uses $f_s = f_y$ instead of $\\frac{2}{3}f_y$. 384.6 mm omits the $-2.5c_c$ cover term.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), flexural crack control spacing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-207",
+    "question": "A reinforced concrete beam has gross moment of inertia $I_g = 4{,}500 \\times 10^6\\text{ mm}^4$, cracked transformed moment of inertia $I_{cr} = 1{,}800 \\times 10^6\\text{ mm}^4$, and cracking moment $M_{cr} = 42\\text{ kN}\\cdot\\text{m}$. Under a service load moment $M_a = 68\\text{ kN}\\cdot\\text{m}$, using NSCP 2015 (Branson's) effective moment of inertia $I_e = \\left(\\dfrac{M_{cr}}{M_a}\\right)^3 I_g + \\left[1 - \\left(\\dfrac{M_{cr}}{M_a}\\right)^3\\right] I_{cr} \\le I_g$, what is $I_e$?",
+    "options": [
+      "$3{,}468 \\times 10^6\\text{ mm}^4$",
+      "$2{,}830 \\times 10^6\\text{ mm}^4$",
+      "$2{,}436 \\times 10^6\\text{ mm}^4$",
+      "$3{,}864 \\times 10^6\\text{ mm}^4$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $I_g = 4500 \\times 10^6\\text{ mm}^4$; $I_{cr} = 1800 \\times 10^6\\text{ mm}^4$; $M_{cr} = 42\\text{ kN}\\cdot\\text{m}$; $M_a = 68\\text{ kN}\\cdot\\text{m}$\nFormula: $I_e = \\left(\\dfrac{M_{cr}}{M_a}\\right)^3 I_g + \\left[1 - \\left(\\dfrac{M_{cr}}{M_a}\\right)^3\\right] I_{cr}$\nSubstitution: $(42/68)^3 = 0.2356$; $I_e = 0.2356(4500) + 0.7644(1800)$\nAnswer: $I_e = 2{,}436 \\times 10^6\\text{ mm}^4$\n3,468×10⁶ mm⁴ omits the cube on $M_{cr}/M_a$. 2,830×10⁶ mm⁴ squares the ratio instead of cubing it. 3,864×10⁶ mm⁴ swaps the weights of $I_g$ and $I_{cr}$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), effective moment of inertia",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-208",
+    "question": "The rectangular beam section shown has $b = 350\\text{ mm}$, $h = 600\\text{ mm}$, and five $25\\text{ mm}$ diameter tension bars placed in two rows: three bars centered $60\\text{ mm}$ from the bottom face and two bars centered $120\\text{ mm}$ from the bottom face. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ when $\\epsilon_t \\ge 0.005$ at the extreme tension layer). What is the design moment strength $\\phi M_n$?",
+    "options": [
+      "$439.0\\text{ kN}\\cdot\\text{m}$",
+      "$384.0\\text{ kN}\\cdot\\text{m}$",
+      "$463.3\\text{ kN}\\cdot\\text{m}$",
+      "$417.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A_{s1} = 3(490.9) = 1472.6\\text{ mm}^2$ at $d_1 = 540\\text{ mm}$; $A_{s2} = 2(490.9) = 981.7\\text{ mm}^2$ at $d_2 = 480\\text{ mm}$\nFormula: $d = \\dfrac{A_{s1} d_1 + A_{s2} d_2}{A_s}$; $a = \\dfrac{A_s f_y}{0.85 f'_c b}$; $\\phi M_n = \\phi A_s f_y (d - a/2)$\nSubstitution: $A_s = 2454.4\\text{ mm}^2$; $d = 516.0\\text{ mm}$; $a = 122.3\\text{ mm}$, $c = 143.9\\text{ mm}$, $\\epsilon_t = 0.003(540 - 143.9)/143.9 = 0.0083 > 0.005$\nAnswer: $\\phi M_n = 417.0\\text{ kN}\\cdot\\text{m}$\n439.0 kN·m uses the extreme tension depth $d_t = 540\\text{ mm}$ instead of the centroid $d = 516\\text{ mm}$. 384.0 kN·m uses $d_2 = 480\\text{ mm}$. 463.3 kN·m is $M_n$ without $\\phi$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), multi-layer tension steel",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 350,
+        "h": 600
+      },
+      "bars": [
+        {
+          "count": 3,
+          "dia": 25,
+          "y": 60,
+          "label": "3-25 mm"
+        },
+        {
+          "count": 2,
+          "dia": 25,
+          "y": 120,
+          "label": "2-25 mm"
+        }
+      ],
+      "d": 516
+    }
+  },
+  {
+    "id": "cstr-209",
+    "question": "A cantilever reinforced concrete beam of span $3.0\\text{ m}$ carries a uniform factored downward load of $w_u = 40\\text{ kN/m}$ (self-weight included). The section has $b = 300\\text{ mm}$ and $d = 440\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$) and $f_y = 415\\text{ MPa}$. Using NSCP 2015 strength design ($\\phi = 0.90$ for a tension-controlled section), what is the required area of top tension steel $A_s$ at the fixed support?",
+    "options": [
+      "$1{,}189\\text{ mm}^2$",
+      "$279\\text{ mm}^2$",
+      "$1{,}060\\text{ mm}^2$",
+      "$2{,}657\\text{ mm}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 3.0\\text{ m}$; $w_u = 40\\text{ kN/m}$; $b = 300$, $d = 440\\text{ mm}$; $f'_c = 28$, $f_y = 415\\text{ MPa}$\nFormula: $M_u = \\dfrac{w_u L^2}{2}$; $R_n = \\dfrac{M_u}{\\phi b d^2}$; $\\rho = \\dfrac{0.85 f'_c}{f_y}\\left(1 - \\sqrt{1 - \\dfrac{2 R_n}{0.85 f'_c}}\\right)$; $A_s = \\rho b d$\nSubstitution: $M_u = 180.0\\text{ kN}\\cdot\\text{m}$; $R_n = 3.444\\text{ MPa}$; $\\rho = 0.009005$; $\\epsilon_t = 0.0132 > 0.005$\nAnswer: $A_s = 1{,}189\\text{ mm}^2$\n279 mm² uses $w_u L^2 / 8$ instead of $w_u L^2 / 2$. 1,060 mm² omits $\\phi = 0.90$. 2,657 mm² uses $w_u L^2$ without dividing by 2.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), cantilever flexural design",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-210",
+    "question": "A singly reinforced rectangular beam has $b = 320\\text{ mm}$ and $d = 480\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $\\epsilon_{cu} = 0.003$. Under NSCP 2015, what is the maximum tension steel area $A_{s,\\max}$ that still qualifies as tension-controlled ($\\epsilon_t \\ge 0.005$)?",
+    "options": [
+      "$3{,}320\\text{ mm}^2$",
+      "$2{,}808\\text{ mm}^2$",
+      "$4{,}426\\text{ mm}^2$",
+      "$3{,}303\\text{ mm}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 320$, $d = 480\\text{ mm}$; $f'_c = 28\\text{ MPa}$, $\\beta_1 = 0.85$, $f_y = 415\\text{ MPa}$\nFormula: $c_{\\max} = \\dfrac{0.003}{0.003 + 0.005} d = \\dfrac{3}{8} d$; $a_{\\max} = \\beta_1 c_{\\max}$; $A_{s,\\max} = \\dfrac{0.85 f'_c a_{\\max} b}{f_y}$\nSubstitution: $c_{\\max} = 180\\text{ mm}$; $a_{\\max} = 153\\text{ mm}$; $A_{s,\\max} = 0.85(28)(153)(320)/415$\nAnswer: $A_{s,\\max} = 2{,}808\\text{ mm}^2$\n3,320 mm² uses the older $0.75\\rho_b$ limit. 4,426 mm² is the balanced steel area $A_{sb}$. 3,303 mm² omits $\\beta_1 = 0.85$ and uses $a_{\\max} = c_{\\max}$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), tension-controlled reinforcement limit",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-211",
+    "question": "Under NSCP 2015 strength design for reinforced concrete beams, when is a flexural section classified as tension-controlled so that $\\phi = 0.90$ applies?",
+    "options": [
+      "When the net tensile strain $\\epsilon_t$ in the extreme tension steel is at least $0.005$ as the concrete reaches $0.003$",
+      "When the net tensile strain $\\epsilon_t$ in the extreme tension steel equals the yield strain $f_y / E_s$ at crushing",
+      "When the provided tension steel ratio $\\rho$ is less than or equal to $0.75\\rho_b$ regardless of $f_y$",
+      "When the neutral axis depth $c$ exceeds $0.60 d$ at the onset of concrete crushing"
+    ],
+    "answer": 0,
+    "explanation": "NSCP 2015 defines a section as tension-controlled when the net tensile strain $\\epsilon_t$ in the extreme tension steel is $0.005$ or greater at nominal strength ($\\epsilon_{cu} = 0.003$), ensuring ductile yielding before crushing.\nThe yield strain $f_y/E_s$ marks the compression-controlled boundary, not the tension-controlled limit; $0.75\\rho_b$ is an older code rule; and $c > 0.60d$ corresponds to compression-controlled behavior.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), strength reduction factors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-212",
+    "question": "Why does NSCP 2015 require a minimum area of flexural tension reinforcement $A_{s,\\min}$ in reinforced concrete beams?",
+    "options": [
+      "To ensure the nominal moment strength exceeds the cracking moment and prevent sudden brittle fracture at first cracking",
+      "To guarantee that the compression zone remains in the elastic range under full factored gravity loads",
+      "To increase the shear capacity $V_c$ of the web so that minimum stirrups can be omitted in shallow beams",
+      "To force the neutral axis below the flange in T-beams subjected to positive bending moments"
+    ],
+    "answer": 0,
+    "explanation": "A lightly reinforced beam can have $M_n < M_{cr}$; once the concrete cracks in tension, the steel alone would snap suddenly without warning. Requiring $A_{s,\\min}$ ensures $M_n > M_{cr}$ for ductile behavior.\n$A_{s,\\min}$ does not keep concrete elastic under factored loads, does not eliminate stirrup rules, and does not force the neutral axis below a T-beam flange.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), minimum reinforcement",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-213",
+    "question": "In the Whitney equivalent rectangular stress block used by NSCP 2015 for reinforced concrete flexure, what does the factor $\\beta_1$ represent?",
+    "options": [
+      "The ratio of the average stress in the rectangular block to the cylinder compressive strength $f'_c$",
+      "The ratio of the depth $a$ of the equivalent rectangular stress block to the neutral axis depth $c$",
+      "The ratio of the maximum concrete strain at crushing to the yield strain of the tension reinforcement",
+      "The ratio of the effective depth $d$ to the overall member thickness $h$ in rectangular sections"
+    ],
+    "answer": 1,
+    "explanation": "In the Whitney stress block, $\\beta_1 = a / c$ relates the depth of the uniform $0.85 f'_c$ stress block to the actual neutral axis depth $c$.\nThe stress intensity ratio is $0.85$, not $\\beta_1$; the strain ratio defines ductility; and $d/h$ depends on cover and bar size.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), rectangular stress block",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-214",
+    "question": "According to NSCP 2015, how does the stress-block factor $\\beta_1$ change as $f'_c$ increases above $28\\text{ MPa}$?",
+    "options": [
+      "It increases by $0.05$ for each $7\\text{ MPa}$ above $28\\text{ MPa}$, capped at $0.95$",
+      "It stays constant at $0.85$ for all concrete strengths up to $70\\text{ MPa}$",
+      "It decreases by $0.05$ for each $7\\text{ MPa}$ above $28\\text{ MPa}$, but not below $0.65$",
+      "It decreases inversely with $\\sqrt{f'_c}$ and approaches $0.50$ at high strengths"
+    ],
+    "answer": 2,
+    "explanation": "Higher-strength concrete has a steeper, less curved ascending stress-strain curve, so the equivalent rectangular block is shallower relative to $c$: $\\beta_1$ drops from $0.85$ at $28\\text{ MPa}$ by $0.05$ per $7\\text{ MPa}$ to a floor of $0.65$ (at $56\\text{ MPa}$ and above).\nIt does not increase, stay at $0.85$, or drop to $0.50$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), stress block factor beta1",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-215",
+    "question": "In a reinforced concrete beam with fixed dimensions $b$ and $d$, what is a primary structural reason for adding compression reinforcement $A'_s$?",
+    "options": [
+      "To eliminate the need for flexural tension steel on the bottom face of the beam",
+      "To raise the moment capacity beyond the tension-controlled singly reinforced limit while keeping $\\epsilon_t \\ge 0.005$",
+      "To increase the modulus of rupture $f_r$ and delay the formation of initial flexural cracks",
+      "To replace transverse stirrups in regions of high factored shear demand"
+    ],
+    "answer": 1,
+    "explanation": "Adding $A'_s$ balances extra tension steel $A_{s2}$ without deepening the compression block $a$ or neutral axis $c$, allowing higher moment strength while keeping $\\epsilon_t \\ge 0.005$ (and also reducing long-term creep deflection).\nIt does not replace tension steel, raise concrete tensile strength $f_r$, or replace stirrups.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), doubly reinforced beams",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-216",
+    "question": "When analyzing a monolithic reinforced concrete T-beam under positive bending moment, when can it be designed as a rectangular beam of width $b_f$?",
+    "options": [
+      "When the factored moment $M_u$ is less than the cracking moment $M_{cr}$",
+      "When the web width $b_w$ is at least half of the effective flange width $b_f$",
+      "When the compression stress block depth $a$ does not exceed the slab thickness $h_f$",
+      "When the tension reinforcement ratio exceeds the balanced ratio $\\rho_b$"
+    ],
+    "answer": 2,
+    "explanation": "If $a \\le h_f$, the entire compression zone lies inside the slab flange of uniform width $b_f$; because concrete in tension below the neutral axis is neglected, the web shape below $a$ does not affect $M_n$.\n$M_u < M_{cr}$ refers to uncracked service behavior, $b_w/b_f$ is not the criterion, and $\\rho > \\rho_b$ produces brittle over-reinforced behavior.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), T-beam analysis",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-217",
+    "question": "In a one-way reinforced concrete slab, what is the primary purpose of placing shrinkage and temperature reinforcement perpendicular to the main flexural bars?",
+    "options": [
+      "To carry half of the positive bending moment along the long span of the slab",
+      "To increase the punching shear resistance around interior slab-column joints",
+      "To eliminate the need for concrete cover above the top mat of reinforcement",
+      "To control crack widths caused by drying shrinkage and thermal volume changes"
+    ],
+    "answer": 3,
+    "explanation": "One-way slabs bend primarily in the short direction, but restrained shrinkage and temperature changes induce tensile stresses in the perpendicular direction; distributed transverse bars keep those cracks fine and well-spaced.\nThey do not carry half the main bending, do not address column punching, and never replace concrete cover.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), shrinkage and temperature reinforcement",
+    "category": "theory",
+    "math": false
+  },
+  {
+    "id": "cstr-218",
+    "question": "Why does NSCP 2015 assign a larger strength reduction factor $\\phi = 0.90$ to tension-controlled beams than $\\phi = 0.65$ to compression-controlled tied sections?",
+    "options": [
+      "Tension-controlled sections yield ductilely with visible warning before concrete crushes",
+      "Compression-controlled sections always use lower-grade concrete with higher variability in $f'_c$",
+      "Tension-controlled beams always have smaller dead-to-live load ratios than building columns",
+      "The Whitney stress block overestimates the compressive force in tied columns by $25\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Ductile flexural failure begins with yielding of tension steel, producing visible cracking and deflection before concrete crushes, whereas compression-controlled failure is sudden and sensitive to concrete strength variability.\nThe difference in $\\phi$ is not caused by concrete grade, load ratios, or a $25\\%$ error in the stress block.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: flexure",
+    "reference": "NSCP 2015 (ACI 318-14 based), ductility and phi factors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-219",
+    "question": "The simply supported reinforced concrete beam shown has a clear span of $6.0\\text{ m}$ between $400\\text{ mm}$ wide supports (A at $0\\text{ m}$, B at $6.0\\text{ m}$) and carries a uniform factored load of $w_u = 65\\text{ kN/m}$ (self-weight included). The beam has $b_w = 300\\text{ mm}$ and effective depth $d = 450\\text{ mm}$, and the support reactions compress the ends of the beam. Under NSCP 2015, what is the factored shear force $V_u$ at the critical section located $d$ from the face of the support?",
+    "options": [
+      "$195.0\\text{ kN}$",
+      "$165.8\\text{ kN}$",
+      "$136.5\\text{ kN}$",
+      "$180.4\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L_n = 6.0\\text{ m}$; $w_u = 65\\text{ kN/m}$; $d = 0.45\\text{ m}$\nFormula: $V_{\\text{face}} = \\dfrac{w_u L_n}{2}$; $V_u = w_u\\left(\\dfrac{L_n}{2} - d\\right)$\nSubstitution: $V_u = 65(3.0 - 0.45)$\nAnswer: $V_u = 165.8\\text{ kN}$\n195.0 kN is the shear at the face of the support without subtracting $w_u d$. 136.5 kN takes the critical section at $2d$ from the support face. 180.4 kN takes the critical section at $d/2$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), critical section for shear",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "distributed",
+          "from": 0,
+          "to": 6,
+          "w1": 65,
+          "label": "65 kN/m"
+        }
+      ],
+      "dims": [
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "id": "cstr-220",
+    "question": "The normal-weight reinforced concrete beam shown has $b_w = 350\\text{ mm}$, $h = 580\\text{ mm}$, and $d = 520\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ and $\\lambda = 1.0$. Under NSCP 2015 ($\\phi = 0.75$, $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$), minimum shear reinforcement is required in a beam whenever $V_u > 0.5\\phi V_c$. What is the threshold factored shear $0.5\\phi V_c$?",
+    "options": [
+      "$61.4\\text{ kN}$",
+      "$122.8\\text{ kN}$",
+      "$163.7\\text{ kN}$",
+      "$81.9\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b_w = 350$, $d = 520\\text{ mm}$; $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$, $\\phi = 0.75$\nFormula: $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$; threshold $= 0.5\\phi V_c$\nSubstitution: $V_c = 0.17(1.0)\\sqrt{28}(350)(520) = 163.7\\text{ kN}$; $0.5(0.75)(163.7)$\nAnswer: $0.5\\phi V_c = 61.4\\text{ kN}$\n122.8 kN is $\\phi V_c$ without the $0.5$ factor. 163.7 kN is the nominal concrete shear strength $V_c$. 81.9 kN is $0.5 V_c$ without $\\phi$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), minimum shear reinforcement threshold",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 350,
+        "h": 580
+      },
+      "bars": [
+        {
+          "count": 4,
+          "dia": 25,
+          "y": 60,
+          "label": "4-25 mm"
+        }
+      ],
+      "stirrups": true,
+      "d": 520
+    }
+  },
+  {
+    "id": "cstr-221",
+    "question": "The normal-weight reinforced concrete beam shown has $b_w = 350\\text{ mm}$, $h = 560\\text{ mm}$, and $d = 500\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ and $\\lambda = 1.0$. It is reinforced with vertical two-leg $10\\text{ mm}$ stirrups ($f_{yt} = 275\\text{ MPa}$) spaced at $s = 150\\text{ mm}$ on centers. Using NSCP 2015 ($\\phi = 0.75$, $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$, $V_s = A_v f_{yt} d / s$), what is the design shear strength $\\phi V_n$?",
+    "options": [
+      "$301.4\\text{ kN}$",
+      "$172.1\\text{ kN}$",
+      "$226.1\\text{ kN}$",
+      "$108.0\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b_w = 350$, $d = 500\\text{ mm}$; $A_v = 2(\\pi)(10)^2/4 = 157.1\\text{ mm}^2$; $s = 150\\text{ mm}$; $f'_c = 28$, $f_{yt} = 275\\text{ MPa}$\nFormula: $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$; $V_s = \\dfrac{A_v f_{yt} d}{s}$; $\\phi V_n = \\phi(V_c + V_s)$\nSubstitution: $V_c = 157.4\\text{ kN}$; $V_s = 144.0\\text{ kN}$; $\\phi V_n = 0.75(157.4 + 144.0)$\nAnswer: $\\phi V_n = 226.1\\text{ kN}$\n301.4 kN is $V_n$ without $\\phi$. 172.1 kN counts only one stirrup leg in $A_v$. 108.0 kN omits the concrete contribution $V_c$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), design shear strength",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 350,
+        "h": 560
+      },
+      "bars": [
+        {
+          "count": 4,
+          "dia": 22,
+          "y": 60,
+          "label": "4-22 mm"
+        }
+      ],
+      "stirrups": true,
+      "d": 500
+    }
+  },
+  {
+    "id": "cstr-222",
+    "question": "A normal-weight reinforced concrete beam has $b_w = 300\\text{ mm}$ and $d = 560\\text{ mm}$, with $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$, and $\\phi = 0.75$. At the critical section, the factored shear is $V_u = 350\\text{ kN}$. Under NSCP 2015 ($V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$), the maximum stirrup spacing is $\\min(d/2,\\ 600\\text{ mm})$ when $V_s \\le 0.33\\sqrt{f'_c}\\,b_w d$, and $\\min(d/4,\\ 300\\text{ mm})$ when $V_s > 0.33\\sqrt{f'_c}\\,b_w d$. What is the maximum permitted vertical stirrup spacing?",
+    "options": [
+      "$280\\text{ mm}$",
+      "$300\\text{ mm}$",
+      "$600\\text{ mm}$",
+      "$140\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b_w = 300$, $d = 560\\text{ mm}$; $V_u = 350\\text{ kN}$; $f'_c = 28\\text{ MPa}$, $\\phi = 0.75$\nFormula: $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$; $V_s = \\dfrac{V_u}{\\phi} - V_c$; compare $V_s$ to $0.33\\sqrt{f'_c}\\,b_w d$\nSubstitution: $V_c = 151.1\\text{ kN}$; $V_s = 350/0.75 - 151.1 = 315.6\\text{ kN}$; $0.33\\sqrt{28}(300)(560) = 293.4\\text{ kN} < V_s$; $s_{\\max} = \\min(560/4,\\ 300)$\nAnswer: $s_{\\max} = 140\\text{ mm}$\n280 mm is $d/2$, which applies only when $V_s \\le 0.33\\sqrt{f'_c}\\,b_w d$ (or if $\\phi$ is omitted so $V_s$ appears smaller). 300 mm and 600 mm are the fixed upper limits rather than $d/4$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), maximum stirrup spacing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-223",
+    "question": "A normal-weight reinforced concrete beam has $b_w = 300\\text{ mm}$ and $d = 480\\text{ mm}$, with $f'_c = 21\\text{ MPa}$ and $\\lambda = 1.0$. Under NSCP 2015 ($\\phi = 0.75$, $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$), the nominal shear contribution of stirrups $V_s$ shall not exceed $0.66\\sqrt{f'_c}\\,b_w d$. What is the maximum factored shear $V_{u,\\max}$ that this concrete section can resist without increasing its dimensions?",
+    "options": [
+      "$410.8\\text{ kN}$",
+      "$547.7\\text{ kN}$",
+      "$247.5\\text{ kN}$",
+      "$326.6\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b_w = 300$, $d = 480\\text{ mm}$; $f'_c = 21\\text{ MPa}$, $\\lambda = 1.0$, $\\phi = 0.75$\nFormula: $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$; $V_{s,\\max} = 0.66\\sqrt{f'_c}\\,b_w d$; $V_{u,\\max} = \\phi(V_c + V_{s,\\max})$\nSubstitution: $V_c = 112.2\\text{ kN}$; $V_{s,\\max} = 435.5\\text{ kN}$; $V_{u,\\max} = 0.75(112.2 + 435.5)$\nAnswer: $V_{u,\\max} = 410.8\\text{ kN}$\n547.7 kN is $V_c + V_{s,\\max}$ without $\\phi$. 247.5 kN uses the $0.33\\sqrt{f'_c}\\,b_w d$ spacing-change threshold instead of $0.66\\sqrt{f'_c}\\,b_w d$. 326.6 kN is $\\phi V_{s,\\max}$ without $V_c$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), maximum shear strength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-224",
+    "question": "A reinforced concrete beam has $b_w = 400\\text{ mm}$, $f'_c = 35\\text{ MPa}$, and vertical stirrups with $f_{yt} = 275\\text{ MPa}$ spaced at $s = 200\\text{ mm}$. Under NSCP 2015, the minimum area of shear reinforcement is $A_{v,\\min} = \\max\\left(0.062\\sqrt{f'_c},\\ 0.35\\right)\\dfrac{b_w s}{f_{yt}}$. What is $A_{v,\\min}$?",
+    "options": [
+      "$101.8\\text{ mm}^2$",
+      "$106.7\\text{ mm}^2$",
+      "$70.7\\text{ mm}^2$",
+      "$53.4\\text{ mm}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b_w = 400\\text{ mm}$; $s = 200\\text{ mm}$; $f'_c = 35\\text{ MPa}$; $f_{yt} = 275\\text{ MPa}$\nFormula: $A_{v,\\min} = \\max\\left(0.062\\sqrt{f'_c},\\ 0.35\\right)\\dfrac{b_w s}{f_{yt}}$\nSubstitution: $0.062\\sqrt{35} = 0.3668 > 0.35$; $A_{v,\\min} = 0.3668(400)(200)/275$\nAnswer: $A_{v,\\min} = 106.7\\text{ mm}^2$\n101.8 mm² uses $0.35$ without checking $0.062\\sqrt{f'_c}$. 70.7 mm² uses $f_{yt} = 415\\text{ MPa}$. 53.4 mm² divides by 2 as if for one leg.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), minimum shear reinforcement area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-225",
+    "question": "The normal-weight reinforced concrete beam shown has $b_w = 450\\text{ mm}$, $h = 620\\text{ mm}$, and $d = 550\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ and $\\lambda = 1.0$. The factored shear at the critical section is $V_u = 390\\text{ kN}$. Using NSCP 2015 ($\\phi = 0.75$, $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$) and vertical three-leg $10\\text{ mm}$ stirrups ($f_{yt} = 275\\text{ MPa}$), what is the required stirrup spacing $s$ for shear strength?",
+    "options": [
+      "$79.9\\text{ mm}$",
+      "$212.9\\text{ mm}$",
+      "$119.8\\text{ mm}$",
+      "$68.5\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b_w = 450$, $d = 550\\text{ mm}$; $V_u = 390\\text{ kN}$; $A_v = 3(\\pi)(10)^2/4 = 235.6\\text{ mm}^2$; $f'_c = 28$, $f_{yt} = 275\\text{ MPa}$\nFormula: $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$; $V_s = \\dfrac{V_u}{\\phi} - V_c$; $s = \\dfrac{A_v f_{yt} d}{V_s}$\nSubstitution: $V_c = 222.6\\text{ kN}$; $V_s = 390/0.75 - 222.6 = 297.4\\text{ kN}$; $s = 235.6(275)(550)/297\\,400$\nAnswer: $s = 119.8\\text{ mm}$\n79.9 mm counts only two stirrup legs instead of three. 212.9 mm omits $\\phi = 0.75$ when finding $V_s$. 68.5 mm ignores $V_c$ and designs stirrups for $V_u/\\phi$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), multi-leg stirrup design",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 450,
+        "h": 620
+      },
+      "bars": [
+        {
+          "count": 5,
+          "dia": 25,
+          "y": 70,
+          "label": "5-25 mm"
+        }
+      ],
+      "stirrups": true,
+      "d": 550
+    }
+  },
+  {
+    "id": "cstr-226",
+    "question": "A solid rectangular normal-weight concrete beam has $b = 350\\text{ mm}$ and $h = 600\\text{ mm}$, with $f'_c = 28\\text{ MPa}$ and $\\lambda = 1.0$. Under NSCP 2015 ($\\phi = 0.75$), torsion effects may be neglected if $T_u < \\phi T_{th}$, where $T_{th} = 0.083\\lambda\\sqrt{f'_c}\\left(\\dfrac{A_{cp}^2}{p_{cp}}\\right)$. What is the factored threshold torsion $\\phi T_{th}$?",
+    "options": [
+      "$30.40\\text{ kN}\\cdot\\text{m}$",
+      "$36.41\\text{ kN}\\cdot\\text{m}$",
+      "$15.29\\text{ kN}\\cdot\\text{m}$",
+      "$7.65\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b = 350$, $h = 600\\text{ mm}$; $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$, $\\phi = 0.75$\nFormula: $A_{cp} = b h$; $p_{cp} = 2(b + h)$; $T_{th} = 0.083\\lambda\\sqrt{f'_c}\\left(\\dfrac{A_{cp}^2}{p_{cp}}\\right)$\nSubstitution: $A_{cp} = 210\\,000\\text{ mm}^2$; $p_{cp} = 1900\\text{ mm}$; $T_{th} = 10.19\\text{ kN}\\cdot\\text{m}$; $\\phi T_{th} = 0.75(10.19)$\nAnswer: $\\phi T_{th} = 7.65\\text{ kN}\\cdot\\text{m}$\n30.40 kN·m uses the cracking torsion coefficient $0.33$ instead of the threshold $0.083$. 36.41 kN·m omits the square on $A_{cp}$. 15.29 kN·m uses $b + h$ instead of $2(b + h)$ for $p_{cp}$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), threshold torsion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-227",
+    "question": "A rectangular concrete beam with $b = 350\\text{ mm}$ and $h = 550\\text{ mm}$ must resist a factored torsional moment $T_u = 24.0\\text{ kN}\\cdot\\text{m}$. The centerline dimensions of the outermost closed stirrup are $x_o = 260\\text{ mm}$ and $y_o = 460\\text{ mm}$, and the stirrup yield strength is $f_{yt} = 275\\text{ MPa}$. Under NSCP 2015 ($\\phi = 0.75$, $A_o = 0.85 A_{oh}$, $\\theta = 45^\\circ$ so $\\cot\\theta = 1.0$), what is the required closed-stirrup area per unit spacing $A_t / s$ for one leg?",
+    "options": [
+      "$0.572\\text{ mm}^2/\\text{mm}$",
+      "$0.486\\text{ mm}^2/\\text{mm}$",
+      "$1.145\\text{ mm}^2/\\text{mm}$",
+      "$0.429\\text{ mm}^2/\\text{mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $T_u = 24.0\\text{ kN}\\cdot\\text{m}$; $x_o = 260$, $y_o = 460\\text{ mm}$; $f_{yt} = 275\\text{ MPa}$, $\\phi = 0.75$\nFormula: $A_{oh} = x_o y_o$; $A_o = 0.85 A_{oh}$; $\\dfrac{A_t}{s} = \\dfrac{T_u}{\\phi (2 A_o f_{yt})}$\nSubstitution: $A_{oh} = 119\\,600\\text{ mm}^2$; $A_o = 101\\,660\\text{ mm}^2$; $A_t/s = \\dfrac{24.0 \\times 10^6}{0.75(2)(101\\,660)(275)}$\nAnswer: $A_t / s = 0.572\\text{ mm}^2/\\text{mm}$\n0.486 mm²/mm uses $A_{oh}$ directly instead of $A_o = 0.85 A_{oh}$. 1.145 mm²/mm omits the factor $2$ in the denominator. 0.429 mm²/mm omits $\\phi = 0.75$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), torsion stirrup design",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-228",
+    "question": "A $25\\text{ mm}$ diameter uncoated top deformed bar ($f_y = 415\\text{ MPa}$, $\\psi_t = 1.3$, $\\psi_e = 1.0$) is anchored in normal-weight concrete ($f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$) with clear spacing and cover meeting the simplified NSCP 2015 criteria. Using $l_d = \\dfrac{f_y \\psi_t \\psi_e}{1.7\\lambda\\sqrt{f'_c}} d_b \\ge 300\\text{ mm}$ for bars $22\\text{ mm}$ and larger, what is the required tension development length $l_d$?",
+    "options": [
+      "$1{,}153\\text{ mm}$",
+      "$1{,}499\\text{ mm}$",
+      "$1{,}214\\text{ mm}$",
+      "$1{,}999\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $d_b = 25\\text{ mm}$; $f_y = 415$, $f'_c = 28\\text{ MPa}$; $\\psi_t = 1.3$, $\\psi_e = 1.0$, $\\lambda = 1.0$\nFormula: $l_d = \\dfrac{f_y \\psi_t \\psi_e}{1.7\\lambda\\sqrt{f'_c}} d_b \\ge 300\\text{ mm}$\nSubstitution: $l_d = \\dfrac{415(1.3)(1.0)(25)}{1.7(1.0)\\sqrt{28}}$\nAnswer: $l_d = 1{,}499\\text{ mm}$\n1,153 mm omits the top-bar factor $\\psi_t = 1.3$. 1,214 mm uses the smaller-bar denominator $2.1$ instead of $1.7$. 1,999 mm divides by $\\phi = 0.75$ unnecessarily.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), tension development length",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-229",
+    "question": "A $16\\text{ mm}$ diameter epoxy-coated bottom deformed bar ($f_y = 415\\text{ MPa}$, $\\psi_t = 1.0$, $\\psi_e = 1.2$) is anchored in normal-weight concrete ($f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$) with clear spacing $\\ge 3 d_b$ and cover $\\ge d_b$. Using the simplified NSCP 2015 equation $l_d = \\dfrac{f_y \\psi_t \\psi_e}{2.1\\lambda\\sqrt{f'_c}} d_b \\ge 300\\text{ mm}$ for bars $20\\text{ mm}$ and smaller, what is the required tension development length $l_d$?",
+    "options": [
+      "$598\\text{ mm}$",
+      "$886\\text{ mm}$",
+      "$717\\text{ mm}$",
+      "$956\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $d_b = 16\\text{ mm}$; $f_y = 415$, $f'_c = 28\\text{ MPa}$; $\\psi_t = 1.0$, $\\psi_e = 1.2$, $\\lambda = 1.0$\nFormula: $l_d = \\dfrac{f_y \\psi_t \\psi_e}{2.1\\lambda\\sqrt{f'_c}} d_b \\ge 300\\text{ mm}$\nSubstitution: $l_d = \\dfrac{415(1.0)(1.2)(16)}{2.1(1.0)\\sqrt{28}}$\nAnswer: $l_d = 717\\text{ mm}$\n598 mm omits the epoxy-coating factor $\\psi_e = 1.2$. 886 mm uses the larger-bar denominator $1.7$ instead of $2.1$. 956 mm divides by $\\phi = 0.75$ unnecessarily.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), epoxy-coated bar development",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-230",
+    "question": "A $25\\text{ mm}$ diameter uncoated deformed bar ($f_y = 415\\text{ MPa}$, $\\psi_e = 1.0$) terminates in a standard $90^\\circ$ hook inside normal-weight concrete ($f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$). Under NSCP 2015, the basic hook development length is $l_{dh} = \\dfrac{0.24 f_y \\psi_e}{\\lambda\\sqrt{f'_c}} d_b \\ge \\max(8 d_b,\\ 150\\text{ mm})$. Neglecting side-cover and tie reduction factors, what is $l_{dh}$?",
+    "options": [
+      "$200\\text{ mm}$",
+      "$333\\text{ mm}$",
+      "$612\\text{ mm}$",
+      "$471\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $d_b = 25\\text{ mm}$; $f_y = 415$, $f'_c = 28\\text{ MPa}$; $\\psi_e = 1.0$, $\\lambda = 1.0$\nFormula: $l_{dh} = \\max\\left(\\dfrac{0.24 f_y \\psi_e}{\\lambda\\sqrt{f'_c}} d_b,\\ 8 d_b,\\ 150\\text{ mm}\\right)$\nSubstitution: $l_{dh} = \\dfrac{0.24(415)(1.0)(25)}{1.0\\sqrt{28}} = 470.6\\text{ mm} > 8(25) = 200\\text{ mm}$\nAnswer: $l_{dh} = 471\\text{ mm}$\n200 mm is the minimum floor $8 d_b$. 333 mm uses $0.17$ instead of $0.24$. 612 mm applies the straight-bar top-bar factor $\\psi_t = 1.3$ to a hook.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), standard hook development",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-231",
+    "question": "Under NSCP 2015, when may the critical section for one-way shear in a nonprestressed beam be taken at a distance $d$ from the face of the support rather than at the face itself?",
+    "options": [
+      "When the support compresses the end, loads act near the top, and none act within $d$",
+      "When the beam hangs from a tension support at its ends and carries uniform gravity loads",
+      "When the factored shear at the support face exceeds $0.5\\phi V_c$ with stirrups provided",
+      "When the longitudinal tension reinforcement is terminated at the inflection point instead of the support"
+    ],
+    "answer": 0,
+    "explanation": "Direct bearing compression from the support creates an inclined compression strut over a length $d$ from the support face, so any diagonal crack forming there crosses loads applied near the top only beyond $d$ (provided no concentrated load acts inside $d$).\nTension hangers, $0.5\\phi V_c$ thresholds, and bar cutoffs do not justify moving the critical section to $d$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), critical section for shear",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-232",
+    "question": "Why does NSCP 2015 impose an upper limit of $V_s \\le 0.66\\sqrt{f'_c}\\,b_w d$ on the nominal shear strength provided by stirrups?",
+    "options": [
+      "To prevent diagonal compression crushing of the concrete struts in the web before the stirrups can yield",
+      "To keep the longitudinal flexural reinforcement from yielding at the midspan under service loads",
+      "To ensure that the stirrup spacing never falls below the maximum aggregate size of the concrete mix",
+      "To guarantee that shear cracks remain invisible under factored ultimate load combinations"
+    ],
+    "answer": 0,
+    "explanation": "Even with heavy stirrup reinforcement, diagonal tension forces are balanced by inclined concrete compression struts in the web; capping $V_s$ at $0.66\\sqrt{f'_c}\\,b_w d$ prevents brittle web-crushing failure.\nIt does not govern midspan flexural yielding, aggregate size limits, or crack visibility at ultimate load.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), web crushing limit",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-233",
+    "question": "In NSCP 2015 torsion design, how does compatibility torsion differ from equilibrium torsion in a statically indeterminate concrete framing system?",
+    "options": [
+      "Compatibility torsion cannot be redistributed and must be designed for the full factored torque, whereas equilibrium torsion may be reduced",
+      "Compatibility torsion may be reduced to the cracking torsion after redistribution of internal moments, whereas equilibrium torsion requires full design for $T_u$",
+      "Compatibility torsion occurs only in cantilever beams, whereas equilibrium torsion occurs only in continuous interior beams",
+      "Compatibility torsion is resisted solely by longitudinal bars without closed stirrups, whereas equilibrium torsion requires closed stirrups"
+    ],
+    "answer": 1,
+    "explanation": "In compatibility torsion (e.g., a spandrel beam twisted by slab rotation), torsional cracking softens the member and redistributes moments to adjacent elements, so $T_u$ may be capped at the cracking torsion; in equilibrium torsion, static equilibrium depends on the torque, so the full $T_u$ must be resisted.\nBoth types require closed stirrups and longitudinal torsion steel when $T_u \\ge \\phi T_{th}$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), equilibrium vs compatibility torsion",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-234",
+    "question": "Why does NSCP 2015 apply a casting-position factor $\\psi_t = 1.3$ to increase the development length of horizontal top bars with more than $300\\text{ mm}$ of fresh concrete cast below them?",
+    "options": [
+      "Because top bars are always smaller in diameter than bottom bars and have lower bearing area per rib",
+      "Because bleed water and entrapped air rise during consolidation and collect beneath the upper bars, weakening bond",
+      "Because top bars experience compressive stresses at midspan that reduce the mechanical interlock of deformed ribs",
+      "Because concrete at the top of a deep pour cures faster and develops higher shrinkage than concrete at the bottom"
+    ],
+    "answer": 1,
+    "explanation": "As fresh concrete settles and bleeds in a deep pour, water and air pockets accumulate under horizontal bars near the top, creating voids that reduce concrete-to-steel bond and require a $30\\%$ longer development length.\nIt is not due to bar diameter, midspan compression, or faster top curing.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "reference": "NSCP 2015 (ACI 318-14 based), top bar factor",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-235",
+    "question": "The short tied reinforced concrete column shown is $400\\text{ mm} \\times 400\\text{ mm}$ and is reinforced with eight $25\\text{ mm}$ diameter longitudinal bars. Use $f'_c = 28\\text{ MPa}$ and $f_y = 415\\text{ MPa}$. Under NSCP 2015 ($\\phi = 0.65$ for tied compression-controlled sections, maximum axial strength factor $0.80$), what is the design axial load strength $\\phi P_{n,\\max}$?",
+    "options": [
+      "$2{,}779\\text{ kN}$",
+      "$3{,}474\\text{ kN}$",
+      "$3{,}407\\text{ kN}$",
+      "$4{,}275\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A_g = 400(400) = 160\\,000\\text{ mm}^2$; $A_{st} = 8(\\pi)(25)^2/4 = 3927.0\\text{ mm}^2$; $f'_c = 28$, $f_y = 415\\text{ MPa}$\nFormula: $\\phi P_{n,\\max} = 0.80\\phi\\left[0.85 f'_c (A_g - A_{st}) + f_y A_{st}\\right]$\nSubstitution: $\\phi P_{n,\\max} = 0.80(0.65)[0.85(28)(160\\,000 - 3927.0) + 415(3927.0)]$\nAnswer: $\\phi P_{n,\\max} = 2{,}779\\text{ kN}$\n3,474 kN omits the $0.80$ tied-column factor. 3,407 kN uses the spiral column factors ($0.85$ and $\\phi = 0.75$). 4,275 kN omits $\\phi = 0.65$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), tied column axial strength",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 400,
+        "h": 400
+      },
+      "bars": [
+        {
+          "count": 3,
+          "dia": 25,
+          "y": 60,
+          "label": "3-25 mm"
+        },
+        {
+          "count": 2,
+          "dia": 25,
+          "y": 200,
+          "label": "2-25 mm"
+        },
+        {
+          "count": 3,
+          "dia": 25,
+          "y": 340,
+          "label": "3-25 mm"
+        }
+      ],
+      "stirrups": true
+    }
+  },
+  {
+    "id": "cstr-236",
+    "question": "The short spiral reinforced concrete column shown has a circular diameter $D = 450\\text{ mm}$ and eight $28\\text{ mm}$ diameter longitudinal bars. Use $f'_c = 35\\text{ MPa}$ and $f_y = 415\\text{ MPa}$. Under NSCP 2015 ($\\phi = 0.75$ for spiral compression-controlled sections, maximum axial strength factor $0.85$), what is the design axial load strength $\\phi P_{n,\\max}$?",
+    "options": [
+      "$3{,}447\\text{ kN}$",
+      "$4{,}226\\text{ kN}$",
+      "$4{,}972\\text{ kN}$",
+      "$4{,}320\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A_g = \\pi(450)^2/4 = 159\\,043\\text{ mm}^2$; $A_{st} = 8(\\pi)(28)^2/4 = 4926.0\\text{ mm}^2$; $f'_c = 35$, $f_y = 415\\text{ MPa}$\nFormula: $\\phi P_{n,\\max} = 0.85\\phi\\left[0.85 f'_c (A_g - A_{st}) + f_y A_{st}\\right]$\nSubstitution: $\\phi P_{n,\\max} = 0.85(0.75)[0.85(35)(159\\,043 - 4926.0) + 415(4926.0)]$\nAnswer: $\\phi P_{n,\\max} = 4{,}226\\text{ kN}$\n3,447 kN uses tied column factors ($0.80$ and $\\phi = 0.65$). 4,972 kN omits the $0.85$ spiral factor. 4,320 kN does not deduct $A_{st}$ from $A_g$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), spiral column axial strength",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 450
+      },
+      "bars": [
+        {
+          "count": 8,
+          "dia": 28,
+          "y": 65,
+          "label": "8-28 mm"
+        }
+      ],
+      "stirrups": true
+    }
+  },
+  {
+    "id": "cstr-237",
+    "question": "A short square tied reinforced concrete column must support a factored axial load $P_u = 2{,}800\\text{ kN}$ with negligible eccentricity. Using longitudinal reinforcement ratio $\\rho_g = A_{st}/A_g = 0.025$, $f'_c = 28\\text{ MPa}$, $f_y = 415\\text{ MPa}$, and NSCP 2015 ($\\phi = 0.65$, $0.80$ factor), what is the minimum required side dimension $b$ of the square column?",
+    "options": [
+      "$358.2\\text{ mm}$",
+      "$322.8\\text{ mm}$",
+      "$400.4\\text{ mm}$",
+      "$375.9\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P_u = 2800\\text{ kN}$; $\\rho_g = 0.025$; $f'_c = 28$, $f_y = 415\\text{ MPa}$, $\\phi = 0.65$\nFormula: $P_u = 0.80\\phi A_g\\left[0.85 f'_c (1 - \\rho_g) + f_y \\rho_g\\right]$; $b = \\sqrt{A_g}$\nSubstitution: $A_g = \\dfrac{2\\,800\\,000}{0.80(0.65)[0.85(28)(0.975) + 415(0.025)]} = 160\\,352\\text{ mm}^2$; $b = \\sqrt{160\\,352}$\nAnswer: $b = 400.4\\text{ mm}$\n358.2 mm omits the $0.80$ factor. 322.8 mm omits $\\phi = 0.65$. 375.9 mm uses spiral column factors ($0.85$ and $\\phi = 0.75$) or ignores steel area deduction inconsistently.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), tied column sizing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-238",
+    "question": "A short tied square column ($450\\text{ mm} \\times 450\\text{ mm}$) has eight $25\\text{ mm}$ diameter longitudinal bars, $f'_c = 28\\text{ MPa}$, and $f_y = 415\\text{ MPa}$. It carries a service dead axial load $P_D = 900\\text{ kN}$ with negligible moment. Using NSCP 2015 ($\\phi = 0.65$, $0.80$ factor, and load combination $1.2D + 1.6L$), what is the maximum service live axial load $P_L$ the column can support?",
+    "options": [
+      "$1{,}554\\text{ kN}$",
+      "$1{,}907\\text{ kN}$",
+      "$2{,}405\\text{ kN}$",
+      "$1{,}391\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A_g = 202\\,500\\text{ mm}^2$; $A_{st} = 3927.0\\text{ mm}^2$; $P_D = 900\\text{ kN}$; $f'_c = 28$, $f_y = 415\\text{ MPa}$\nFormula: $\\phi P_{n,\\max} = 0.80\\phi[0.85 f'_c(A_g - A_{st}) + f_y A_{st}]$; $P_L = \\dfrac{\\phi P_{n,\\max} - 1.2 P_D}{1.6}$\nSubstitution: $\\phi P_{n,\\max} = 3305.0\\text{ kN}$; $P_L = (3305.0 - 1080)/1.6$\nAnswer: $P_L = 1{,}391\\text{ kN}$\n1,554 kN swaps the $1.2$ and $1.6$ load factors. 1,907 kN omits the $0.80$ factor. 2,405 kN subtracts $P_D$ from $\\phi P_{n,\\max}$ without factoring.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), column service load capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-239",
+    "question": "A nonprestressed rectangular tied reinforced concrete column has gross dimensions $400\\text{ mm} \\times 550\\text{ mm}$. Under NSCP 2015, longitudinal reinforcement for nonprestressed compression members must be at least $0.01 A_g$ and not more than $0.08 A_g$. What is the minimum required area of longitudinal steel $A_{st,\\min}$?",
+    "options": [
+      "$2{,}200\\text{ mm}^2$",
+      "$1{,}100\\text{ mm}^2$",
+      "$4{,}400\\text{ mm}^2$",
+      "$17{,}600\\text{ mm}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 400\\text{ mm}$, $h = 550\\text{ mm}$; $\\rho_{\\min} = 0.01$\nFormula: $A_{st,\\min} = 0.01 A_g = 0.01 b h$\nSubstitution: $A_{st,\\min} = 0.01(400)(550)$\nAnswer: $A_{st,\\min} = 2{,}200\\text{ mm}^2$\n1,100 mm² uses $0.5\\%$. 4,400 mm² uses $2\\%$. 17,600 mm² is the maximum permitted area $0.08 A_g$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), minimum column reinforcement",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-240",
+    "question": "A $400\\text{ mm} \\times 500\\text{ mm}$ rectangular tied column is reinforced with $28\\text{ mm}$ diameter longitudinal bars and $10\\text{ mm}$ diameter lateral ties. Under NSCP 2015, the center-to-center spacing of lateral ties shall not exceed the least of $16 d_b$, $48 d_{\\text{tie}}$, and the least dimension of the compression member. What is the maximum permitted tie spacing?",
+    "options": [
+      "$448\\text{ mm}$",
+      "$400\\text{ mm}$",
+      "$480\\text{ mm}$",
+      "$500\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 400$, $h = 500\\text{ mm}$; $d_b = 28\\text{ mm}$; $d_{\\text{tie}} = 10\\text{ mm}$\nFormula: $s_{\\max} = \\min(16 d_b,\\ 48 d_{\\text{tie}},\\ \\min(b, h))$\nSubstitution: $16(28) = 448\\text{ mm}$; $48(10) = 480\\text{ mm}$; least column dimension $= 400\\text{ mm}$ (governs)\nAnswer: $s_{\\max} = 400\\text{ mm}$\n448 mm uses $16 d_b$ without checking the column width. 480 mm uses $48 d_{\\text{tie}}$. 500 mm uses the larger column dimension.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), lateral tie spacing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-241",
+    "question": "A circular spiral column has an outer diameter $D = 500\\text{ mm}$ and $40\\text{ mm}$ clear concrete cover to the outside of the spiral, giving a core diameter $D_c = 420\\text{ mm}$. Use $f'_c = 28\\text{ MPa}$ and spiral yield strength $f_{yt} = 415\\text{ MPa}$. Under NSCP 2015, the minimum volumetric spiral reinforcement ratio is $\\rho_{s,\\min} = 0.45\\left(\\dfrac{A_g}{A_{ch}} - 1\\right)\\dfrac{f'_c}{f_{yt}}$. What is $\\rho_{s,\\min}$?",
+    "options": [
+      "$1.912\\%$",
+      "$0.551\\%$",
+      "$1.267\\%$",
+      "$4.303\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D = 500\\text{ mm}$; $D_c = 420\\text{ mm}$; $f'_c = 28$, $f_{yt} = 415\\text{ MPa}$\nFormula: $A_g = \\dfrac{\\pi D^2}{4}$; $A_{ch} = \\dfrac{\\pi D_c^2}{4}$; $\\rho_{s,\\min} = 0.45\\left(\\dfrac{A_g}{A_{ch}} - 1\\right)\\dfrac{f'_c}{f_{yt}}$\nSubstitution: $\\dfrac{A_g}{A_{ch}} = \\left(\\dfrac{500}{420}\\right)^2 = 1.4172$; $\\rho_{s,\\min} = 0.45(0.4172)\\left(\\dfrac{28}{415}\\right) = 0.01267$\nAnswer: $\\rho_{s,\\min} = 1.267\\%$\n1.912% uses $f_{yt} = 275\\text{ MPa}$. 0.551% subtracts the $40\\text{ mm}$ cover only once ($D_c = 460\\text{ mm}$). 4.303% omits the $-1$ inside the parentheses.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), minimum spiral ratio",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-242",
+    "question": "A circular spiral column has a core diameter $D_c = 420\\text{ mm}$ (out-to-out of spiral) and requires a minimum volumetric spiral ratio $\\rho_{s,\\min} = 0.014$. Using $10\\text{ mm}$ diameter spiral reinforcement ($A_{sp} = \\pi d_s^2 / 4$) and the standard relation $\\rho_s = \\dfrac{4 A_{sp}}{D_c s}$, what is the maximum center-to-center pitch $s$ of the spiral?",
+    "options": [
+      "$13.4\\text{ mm}$",
+      "$44.9\\text{ mm}$",
+      "$76.9\\text{ mm}$",
+      "$53.4\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D_c = 420\\text{ mm}$; $\\rho_{s,\\min} = 0.014$; $d_s = 10\\text{ mm}$; $A_{sp} = 78.54\\text{ mm}^2$\nFormula: $s = \\dfrac{4 A_{sp}}{D_c \\rho_{s,\\min}}$\nSubstitution: $s = \\dfrac{4(78.54)}{420(0.014)}$\nAnswer: $s = 53.4\\text{ mm}$\n13.4 mm omits the factor $4$. 44.9 mm uses the gross column diameter $500\\text{ mm}$ instead of $D_c$. 76.9 mm uses a $12\\text{ mm}$ spiral bar area.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), spiral pitch",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-243",
+    "question": "The symmetrically reinforced rectangular tied column shown has $b = 400\\text{ mm}$, $h = 500\\text{ mm}$, $d = 435\\text{ mm}$, and $d' = 65\\text{ mm}$, with three $25\\text{ mm}$ bars on the tension face and three $25\\text{ mm}$ bars on the compression face. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$ ($\\epsilon_{cu} = 0.003$, so $E_s\\epsilon_{cu} = 600\\text{ MPa}$). Neglect concrete displaced by compression steel. Under NSCP 2015, what is the nominal balanced axial load $P_b$?",
+    "options": [
+      "$2{,}081\\text{ kN}$",
+      "$2{,}448\\text{ kN}$",
+      "$1{,}353\\text{ kN}$",
+      "$2{,}692\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 400$, $d = 435$, $d' = 65\\text{ mm}$; $A_s = A'_s = 3(\\pi)(25)^2/4 = 1472.6\\text{ mm}^2$\nFormula: $c_b = \\dfrac{600}{600 + f_y} d$; $a_b = \\beta_1 c_b$; $f'_s = \\min\\left(f_y,\\ 600\\dfrac{c_b - d'}{c_b}\\right)$; $P_b = 0.85 f'_c a_b b + A'_s f'_s - A_s f_y$\nSubstitution: $c_b = 257.14\\text{ mm}$; $a_b = 218.57\\text{ mm}$; $f'_s = 448.3\\text{ MPa} > f_y$ (yields, so $A'_s f_y = A_s f_y$); $P_b = 0.85(28)(218.57)(400)$\nAnswer: $P_b = 2{,}081\\text{ kN}$\n2,448 kN omits $\\beta_1 = 0.85$ ($a_b = c_b$). 1,353 kN multiplies $P_b$ by $\\phi = 0.65$. 2,692 kN forgets to subtract the tension steel force $A_s f_y$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), balanced column failure",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 400,
+        "h": 500
+      },
+      "bars": [
+        {
+          "count": 3,
+          "dia": 25,
+          "y": 65,
+          "label": "3-25 mm"
+        },
+        {
+          "count": 3,
+          "dia": 25,
+          "y": 435,
+          "label": "3-25 mm"
+        }
+      ],
+      "stirrups": true,
+      "d": 435
+    }
+  },
+  {
+    "id": "cstr-244",
+    "question": "The symmetrically reinforced rectangular column shown has $b = 350\\text{ mm}$, $h = 500\\text{ mm}$, $d = 440\\text{ mm}$, and $d' = 60\\text{ mm}$, with three $28\\text{ mm}$ bars on each face. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$ ($\\epsilon_{cu} = 0.003$), neglecting concrete displaced by compression steel. What is the balanced eccentricity $e_b = M_b / P_b$ measured from the geometric centroid of the section?",
+    "options": [
+      "$487.6\\text{ mm}$",
+      "$297.6\\text{ mm}$",
+      "$139.5\\text{ mm}$",
+      "$193.5\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 350$, $h = 500$, $d = 440$, $d' = 60\\text{ mm}$; $A_s = A'_s = 1847.3\\text{ mm}^2$\nFormula: $c_b = \\dfrac{600}{600+f_y}d$; $a_b = \\beta_1 c_b$; $P_b = C_c$ (since $f'_s = f_y$); $M_b = C_c(h/2 - a_b/2) + A'_s f_y(h/2 - d') + A_s f_y(d - h/2)$; $e_b = M_b/P_b$\nSubstitution: $c_b = 260.1\\text{ mm}$; $a_b = 221.1\\text{ mm}$; $f'_s = 461.6\\text{ MPa} > f_y$; $P_b = 1841.6\\text{ kN}$; $M_b = 548.1\\text{ kN}\\cdot\\text{m}$\nAnswer: $e_b = 297.6\\text{ mm}$\n487.6 mm takes moments about the tension steel instead of the centroid. 139.5 mm omits the steel couples in $M_b$. 193.5 mm multiplies $e_b$ by $0.65$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), balanced eccentricity",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 350,
+        "h": 500
+      },
+      "bars": [
+        {
+          "count": 3,
+          "dia": 28,
+          "y": 60,
+          "label": "3-28 mm"
+        },
+        {
+          "count": 3,
+          "dia": 28,
+          "y": 440,
+          "label": "3-28 mm"
+        }
+      ],
+      "stirrups": true,
+      "d": 440
+    }
+  },
+  {
+    "id": "cstr-245",
+    "question": "The rectangular tied column shown has $b = 400\\text{ mm}$, $h = 500\\text{ mm}$, $d = 435\\text{ mm}$, and $d' = 65\\text{ mm}$, with four $25\\text{ mm}$ bars on each face. Under a particular axial load and moment, the neutral axis is located $c = 320\\text{ mm}$ from the extreme compression face. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$ ($\\epsilon_{cu} = 0.003$), neglecting concrete displaced by compression steel. Using NSCP 2015 ($\\phi = 0.65$ for compression-controlled tied sections), what is the design axial capacity $\\phi P_n$ at this neutral axis location?",
+    "options": [
+      "$1{,}683\\text{ kN}$",
+      "$2{,}981\\text{ kN}$",
+      "$1{,}938\\text{ kN}$",
+      "$1{,}550\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $b = 400$, $d = 435$, $d' = 65$, $c = 320\\text{ mm}$; $A_s = A'_s = 1963.5\\text{ mm}^2$\nFormula: $a = \\beta_1 c$; $f'_s = \\min\\left(f_y,\\ 600\\dfrac{c - d'}{c}\\right)$; $f_s = \\min\\left(f_y,\\ 600\\dfrac{d - c}{c}\\right)$; $\\phi P_n = \\phi(0.85 f'_c a b + A'_s f'_s - A_s f_s)$\nSubstitution: $a = 272\\text{ mm}$; $f'_s = 478.1\\text{ MPa} \\to 415\\text{ MPa}$; $\\epsilon_t = 0.00108 < 0.002075$ ($\\phi = 0.65$ valid), $f_s = 215.6\\text{ MPa}$; $P_n = 2980.9\\text{ kN}$\nAnswer: $\\phi P_n = 1{,}938\\text{ kN}$\n1,683 kN assumes the tension steel yields ($f_s = 415\\text{ MPa}$). 2,981 kN is $P_n$ without $\\phi$. 1,550 kN applies the concentric $0.80$ factor.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), strain compatibility in columns",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 400,
+        "h": 500
+      },
+      "bars": [
+        {
+          "count": 4,
+          "dia": 25,
+          "y": 65,
+          "label": "4-25 mm"
+        },
+        {
+          "count": 4,
+          "dia": 25,
+          "y": 435,
+          "label": "4-25 mm"
+        }
+      ],
+      "stirrups": true,
+      "d": 435
+    }
+  },
+  {
+    "id": "cstr-246",
+    "question": "A symmetrically reinforced rectangular column has $b = 350\\text{ mm}$, $h = 450\\text{ mm}$, $d = 390\\text{ mm}$, and $d' = 60\\text{ mm}$, with three $25\\text{ mm}$ bars on each face. At a large eccentricity, the neutral axis lies at $c = 140\\text{ mm}$ from the compression face. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and $E_s = 200\\text{ GPa}$ ($\\epsilon_{cu} = 0.003$), neglecting displaced concrete. Under NSCP 2015 ($\\phi = 0.90$ for tension-controlled sections), what is the design moment capacity $\\phi M_n$ about the geometric centroid?",
+    "options": [
+      "$329.2\\text{ kN}\\cdot\\text{m}$",
+      "$226.3\\text{ kN}\\cdot\\text{m}$",
+      "$348.2\\text{ kN}\\cdot\\text{m}$",
+      "$313.4\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b = 350$, $h = 450$, $d = 390$, $d' = 60$, $c = 140\\text{ mm}$; $A_s = A'_s = 1472.6\\text{ mm}^2$\nFormula: $a = \\beta_1 c$; $f'_s = \\min\\left(f_y,\\ 600\\dfrac{c - d'}{c}\\right)$; $\\phi M_n = \\phi[C_c(h/2 - a/2) + A'_s f'_s(h/2 - d') + A_s f_y(d - h/2)]$\nSubstitution: $a = 119\\text{ mm}$; $\\epsilon_t = 0.00536 > 0.005$ ($\\phi = 0.90$, $f_s = 415\\text{ MPa}$); $f'_s = 342.9\\text{ MPa} < f_y$; $M_n = 348.2\\text{ kN}\\cdot\\text{m}$\nAnswer: $\\phi M_n = 313.4\\text{ kN}\\cdot\\text{m}$\n329.2 kN·m assumes the compression steel yields ($f'_s = 415\\text{ MPa}$). 226.3 kN·m uses $\\phi = 0.65$ instead of $0.90$. 348.2 kN·m is $M_n$ without $\\phi$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), tension-controlled column section",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-247",
+    "question": "An unsymmetrically reinforced rectangular column has $b = 350\\text{ mm}$ and $h = 500\\text{ mm}$, with four $28\\text{ mm}$ bars centered $65\\text{ mm}$ from the bottom face and two $25\\text{ mm}$ bars centered $435\\text{ mm}$ from the bottom face. Use $f'_c = 28\\text{ MPa}$ and $f_y = 415\\text{ MPa}$, neglecting concrete displaced by the reinforcement. Under NSCP 2015, how far from the bottom face is the plastic centroid located?",
+    "options": [
+      "$229.7\\text{ mm}$",
+      "$170.4\\text{ mm}$",
+      "$250.0\\text{ mm}$",
+      "$270.3\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 350$, $h = 500\\text{ mm}$; $A_{s1} = 2463.0\\text{ mm}^2$ at $y_1 = 65\\text{ mm}$; $A_{s2} = 981.7\\text{ mm}^2$ at $y_2 = 435\\text{ mm}$\nFormula: $\\bar{y}_p = \\dfrac{0.85 f'_c b h (h/2) + A_{s1} f_y y_1 + A_{s2} f_y y_2}{0.85 f'_c b h + A_{s1} f_y + A_{s2} f_y}$\nSubstitution: $F_c = 4165\\text{ kN}$ at $250\\text{ mm}$; $F_1 = 1022.1\\text{ kN}$ at $65\\text{ mm}$; $F_2 = 407.4\\text{ kN}$ at $435\\text{ mm}$\nAnswer: $\\bar{y}_p = 229.7\\text{ mm}$ from the bottom face\n170.4 mm takes the centroid of the steel bars alone without the concrete. 250.0 mm is the geometric mid-depth $h/2$. 270.3 mm is the distance from the top face.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "Reinforced concrete columns: plastic centroid",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-248",
+    "question": "A braced (nonsway) rectangular reinforced concrete column has cross-sectional dimensions $300\\text{ mm} \\times 450\\text{ mm}$, unsupported height $l_u = 4.2\\text{ m}$, and effective length factor $k = 1.0$. Using the NSCP 2015 approximation for the radius of gyration of a rectangular section, $r = 0.30 h$ (in the direction of bending), what is the slenderness ratio $k l_u / r$ for bending about the weak axis?",
+    "options": [
+      "$31.11$",
+      "$46.67$",
+      "$56.00$",
+      "$14.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 300$, $h = 450\\text{ mm}$; $l_u = 4200\\text{ mm}$; $k = 1.0$\nFormula: For weak-axis bending, the thickness in the plane of bending is $300\\text{ mm}$, so $r = 0.30(300)$; slenderness ratio $= \\dfrac{k l_u}{r}$\nSubstitution: $r = 90\\text{ mm}$; $k l_u / r = 1.0(4200)/90$\nAnswer: $k l_u / r = 46.67$\n31.11 uses the strong-axis dimension $450\\text{ mm}$. 56.00 uses $r = 0.25(300)$. 14.00 divides $l_u$ by $300\\text{ mm}$ without the $0.30$ factor.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), column slenderness ratio",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-249",
+    "question": "A slender braced (nonsway) concrete column carries a factored axial load $P_u = 1{,}600\\text{ kN}$ and a larger factored end moment $M_2 = 110\\text{ kN}\\cdot\\text{m}$. Its critical buckling load is $P_c = 5{,}200\\text{ kN}$ and the equivalent uniform moment factor is $C_m = 0.85$. Under NSCP 2015, the moment magnifier is $\\delta_{ns} = \\dfrac{C_m}{1 - \\dfrac{P_u}{0.75 P_c}} \\ge 1.0$. What is the magnified factored design moment $M_c = \\delta_{ns} M_2$?",
+    "options": [
+      "$135.1\\text{ kN}\\cdot\\text{m}$",
+      "$186.5\\text{ kN}\\cdot\\text{m}$",
+      "$158.5\\text{ kN}\\cdot\\text{m}$",
+      "$110.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P_u = 1600\\text{ kN}$; $P_c = 5200\\text{ kN}$; $C_m = 0.85$; $M_2 = 110\\text{ kN}\\cdot\\text{m}$\nFormula: $\\delta_{ns} = \\max\\left(1.0,\\ \\dfrac{C_m}{1 - \\dfrac{P_u}{0.75 P_c}}\\right)$; $M_c = \\delta_{ns} M_2$\nSubstitution: $\\delta_{ns} = \\dfrac{0.85}{1 - 1600/(0.75 \\times 5200)} = 1.4413$; $M_c = 1.4413(110)$\nAnswer: $M_c = 158.5\\text{ kN}\\cdot\\text{m}$\n135.1 kN·m omits the $0.75$ stiffness reduction factor on $P_c$. 186.5 kN·m uses $C_m = 1.0$ instead of $0.85$. 110.0 kN·m is the unmagnified end moment $M_2$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), nonsway moment magnification",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-250",
+    "question": "A braced concrete column has effective length $k l_u = 4{,}500\\text{ mm}$, gross moment of inertia $I_g = 2.025 \\times 10^9\\text{ mm}^4$, concrete modulus $E_c = 24{,}870\\text{ MPa}$, and sustained axial load ratio $\\beta_{dns} = 0.50$. Using the NSCP 2015 effective flexural stiffness $(EI)_{\\text{eff}} = \\dfrac{0.4 E_c I_g}{1 + \\beta_{dns}}$, what is the Euler critical buckling load $P_c = \\dfrac{\\pi^2 (EI)_{\\text{eff}}}{(k l_u)^2}$?",
+    "options": [
+      "$9{,}818\\text{ kN}$",
+      "$16{,}364\\text{ kN}$",
+      "$3{,}273\\text{ kN}$",
+      "$6{,}546\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $E_c = 24\\,870\\text{ MPa}$; $I_g = 2.025 \\times 10^9\\text{ mm}^4$; $\\beta_{dns} = 0.50$; $k l_u = 4500\\text{ mm}$\nFormula: $(EI)_{\\text{eff}} = \\dfrac{0.4 E_c I_g}{1 + \\beta_{dns}}$; $P_c = \\dfrac{\\pi^2 (EI)_{\\text{eff}}}{(k l_u)^2}$\nSubstitution: $(EI)_{\\text{eff}} = 1.3430 \\times 10^{13}\\text{ N}\\cdot\\text{mm}^2$; $P_c = \\pi^2(1.3430 \\times 10^{13})/4500^2$\nAnswer: $P_c = 6{,}546\\text{ kN}$\n9,818 kN omits the sustained-load creep factor $1 + \\beta_{dns}$. 16,364 kN omits the $0.4$ cracking factor. 3,273 kN uses $0.2$ instead of $0.4$ in $(EI)_{\\text{eff}}$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), column effective stiffness and buckling load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-251",
+    "question": "Why does NSCP 2015 cap the design axial load strength of concentrically loaded tied and spiral columns at $0.80\\phi P_0$ and $0.85\\phi P_0$, respectively?",
+    "options": [
+      "To account for accidental minimum eccentricities that are always present even when analysis shows pure axial load",
+      "To compensate for the $15\\%$ to $20\\%$ loss of concrete strength caused by vertical casting",
+      "To prevent the longitudinal reinforcement from yielding before the concrete reaches $0.85 f'_c$",
+      "To allow lateral ties and spirals to be omitted in the middle third of the column height"
+    ],
+    "answer": 0,
+    "explanation": "Real columns never experience truly concentric loading due to construction tolerances, out-of-plumbness, and unbalanced slab moments; the $0.80$ and $0.85$ factors provide a built-in allowance for minimum eccentricity.\nThey are not for vertical casting loss, steel yielding prevention, or omitting transverse reinforcement.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), maximum axial strength factors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-252",
+    "question": "Why does NSCP 2015 assign a higher strength reduction factor ($\\phi = 0.75$) and axial cap ($0.85$) to spiral columns than to tied columns ($\\phi = 0.65$, $0.80$)?",
+    "options": [
+      "Because closely spaced continuous spirals confine the concrete core after shell spalling, producing ductile toughness before collapse",
+      "Because spiral columns are always cast with higher-strength concrete than tied columns in the same building",
+      "Because spiral reinforcement carries $25\\%$ of the vertical axial load directly in compression",
+      "Because circular columns have a larger gross area than square columns of the same perimeter"
+    ],
+    "answer": 0,
+    "explanation": "When the outer concrete shell spalls at high axial strain, a closely spaced spiral develops hoop tension that confines the core concrete, preserving axial capacity through large visible deformations instead of sudden brittle failure.\nIt is not due to concrete grade, vertical load carried by the spiral, or perimeter-to-area geometry.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), spiral vs tied column ductility",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-253",
+    "question": "What is the primary structural function of lateral ties in a rectangular reinforced concrete column?",
+    "options": [
+      "To carry the full factored bending moment at the beam-column joint",
+      "To restrain the longitudinal compression bars against outward buckling and provide shear resistance",
+      "To reduce the required development length of the main vertical bars into the footing",
+      "To eliminate secondary $P$-$\\Delta$ moments in slender unbraced frames"
+    ],
+    "answer": 1,
+    "explanation": "Without closely spaced lateral ties, slender longitudinal compression bars would buckle outward and push off the concrete cover; ties also hold the cage during casting and resist column shear.\nThey do not carry the joint bending moment, shorten footing dowels, or eliminate $P$-$\\Delta$ effects.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), lateral ties",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-254",
+    "question": "On a reinforced concrete column $P$-$M$ interaction diagram, what physical state does the balance point $(P_b, M_b)$ represent?",
+    "options": [
+      "The point where the plastic centroid coincides with the neutral axis under pure bending",
+      "Simultaneous concrete crushing at $\\epsilon_{cu} = 0.003$ and tension steel yielding at $f_y/E_s$",
+      "The point where the axial load equals $0.80\\phi P_0$ and the bending moment is zero",
+      "The point where the net tensile strain in the extreme tension steel reaches $0.005$"
+    ],
+    "answer": 1,
+    "explanation": "The balance point marks simultaneous concrete crushing ($0.003$) and tension steel first yielding ($\\epsilon_t = f_y/E_s$), separating the compression-controlled region ($P_n > P_b$) from the transition and tension-controlled regions ($P_n < P_b$).\nPure bending has $P_n = 0$, $0.80\\phi P_0$ is near pure axial load, and $\\epsilon_t = 0.005$ is the tension-controlled limit below $P_b$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), column interaction diagram",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-255",
+    "question": "How do second-order $P$-$\\Delta$ effects reduce the structural capacity of a slender reinforced concrete column?",
+    "options": [
+      "Lateral deflection $\\Delta$ creates an extra $P\\Delta$ moment that reduces flexural capacity",
+      "Axial shortening $\\Delta$ reduces the effective length $l_u$ and forces a higher buckling mode",
+      "Lateral deflection $\\Delta$ increases the concrete modulus $E_c$ and prevents moment redistribution",
+      "Axial load $P$ eliminates tensile cracking on the tension face and lowers the balanced load $P_b$"
+    ],
+    "answer": 0,
+    "explanation": "As a slender column deflects laterally by $\\Delta$ under load, the axial force $P$ acts at an eccentricity $\\Delta$ and induces secondary bending $P\\Delta$, which adds to the first-order moment and reduces the primary moment the section can carry.\nIt does not shorten $l_u$ into a higher mode, stiffen $E_c$, or lower $P_b$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), slenderness and P-Delta effects",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-256",
+    "question": "The square spread footing shown supports a $400\\text{ mm} \\times 400\\text{ mm}$ column carrying unfactored service loads $P_D = 680\\text{ kN}$ and $P_L = 520\\text{ kN}$. The base of the $500\\text{ mm}$ thick footing sits $1.5\\text{ m}$ below finished grade, with $1.0\\text{ m}$ of compacted soil above it. Use $\\gamma_c = 23.6\\text{ kN/m}^3$, $\\gamma_s = 18.0\\text{ kN/m}^3$, and gross allowable soil bearing pressure $q_a = 210\\text{ kPa}$. Based on net allowable soil pressure, what is the minimum required square footing width $B$?",
+    "options": [
+      "$2.581\\text{ m}$",
+      "$2.390\\text{ m}$",
+      "$3.024\\text{ m}$",
+      "$2.463\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = P_D + P_L = 1200\\text{ kN}$; $h = 0.5\\text{ m}$; soil above $= 1.0\\text{ m}$; $q_a = 210\\text{ kPa}$\nFormula: $q_{\\text{net}} = q_a - h\\gamma_c - (D_f - h)\\gamma_s$; $B = \\sqrt{\\dfrac{P}{q_{\\text{net}}}}$\nSubstitution: $q_{\\text{net}} = 210 - 0.5(23.6) - 1.0(18.0) = 180.2\\text{ kPa}$; $B = \\sqrt{1200/180.2}$\nAnswer: $B = 2.581\\text{ m}$\n2.390 m uses the gross allowable pressure $210\\text{ kPa}$ without deducting overburden. 3.024 m uses factored loads $1.2D + 1.6L$ to size the footing area. 2.463 m uses load combination $0.9D + 1.0L$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), spread footing sizing",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 2.5,
+          "name": "Compacted Sand",
+          "kind": "sand",
+          "props": [
+            "γs = 18.0 kN/m³",
+            "qa = 210 kPa (gross)"
+          ]
+        }
+      ],
+      "footing": {
+        "width": 2.6,
+        "depth": 1.5,
+        "label": "h = 0.5 m"
+      }
+    }
+  },
+  {
+    "id": "cstr-257",
+    "question": "The continuous wall footing shown carries unfactored service loads $w_D = 180\\text{ kN/m}$ and $w_L = 140\\text{ kN/m}$. The footing is $400\\text{ mm}$ thick with its base $1.2\\text{ m}$ below finished grade, leaving $0.8\\text{ m}$ of soil above the footing. Use $\\gamma_c = 23.6\\text{ kN/m}^3$, $\\gamma_s = 17.5\\text{ kN/m}^3$, and gross allowable bearing capacity $q_a = 165\\text{ kPa}$. Based on net allowable soil pressure, what is the minimum required footing width $B$?",
+    "options": [
+      "$1.939\\text{ m}$",
+      "$2.261\\text{ m}$",
+      "$3.108\\text{ m}$",
+      "$2.341\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $w = 180 + 140 = 320\\text{ kN/m}$; $h = 0.4\\text{ m}$; soil above $= 0.8\\text{ m}$; $q_a = 165\\text{ kPa}$\nFormula: $q_{\\text{net}} = q_a - h\\gamma_c - (D_f - h)\\gamma_s$; $B = \\dfrac{w}{q_{\\text{net}}}$\nSubstitution: $q_{\\text{net}} = 165 - 0.4(23.6) - 0.8(17.5) = 141.56\\text{ kPa}$; $B = 320 / 141.56$\nAnswer: $B = 2.261\\text{ m}$\n1.939 m uses the gross bearing capacity $165\\text{ kPa}$. 3.108 m uses factored loads $1.2D + 1.6L$. 2.341 m treats the entire $1.2\\text{ m}$ embedment as concrete.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), wall footing sizing",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 2.2,
+          "name": "Silty Sand",
+          "kind": "sand",
+          "props": [
+            "γs = 17.5 kN/m³",
+            "qa = 165 kPa (gross)"
+          ]
+        }
+      ],
+      "footing": {
+        "width": 2.3,
+        "depth": 1.2,
+        "label": "h = 0.4 m"
+      }
+    }
+  },
+  {
+    "id": "cstr-258",
+    "question": "A $2.6\\text{ m} \\times 2.6\\text{ m}$ square spread footing supports a concentric column carrying service dead load $P_D = 750\\text{ kN}$ and service live load $P_L = 550\\text{ kN}$. Using the NSCP 2015 load combination $1.2D + 1.6L$, what is the factored net upward soil pressure $q_u$ used for the structural design of the footing?",
+    "options": [
+      "$275.1\\text{ kPa}$",
+      "$192.3\\text{ kPa}$",
+      "$263.3\\text{ kPa}$",
+      "$269.2\\text{ kPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $B = 2.6\\text{ m}$; $P_D = 750\\text{ kN}$; $P_L = 550\\text{ kN}$\nFormula: $P_u = 1.2 P_D + 1.6 P_L$; $q_u = \\dfrac{P_u}{B^2}$\nSubstitution: $P_u = 1.2(750) + 1.6(550) = 1780\\text{ kN}$; $q_u = 1780 / 2.6^2$\nAnswer: $q_u = 263.3\\text{ kPa}$\n275.1 kPa swaps the $1.2$ and $1.6$ load factors. 192.3 kPa is the unfactored service pressure. 269.2 kPa applies a $1.4$ factor to the sum $P_D + P_L$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), factored soil pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-259",
+    "question": "A $2.8\\text{ m} \\times 2.8\\text{ m}$ square spread footing with effective depth $d = 420\\text{ mm}$ supports a concentric $450\\text{ mm} \\times 450\\text{ mm}$ column and experiences a uniform factored net soil pressure $q_u = 280\\text{ kPa}$. Under NSCP 2015, what is the factored one-way (beam) shear force $V_u$ at the critical section located $d$ from the face of the column?",
+    "options": [
+      "$921.2\\text{ kN}$",
+      "$756.6\\text{ kN}$",
+      "$211.4\\text{ kN}$",
+      "$591.9\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $B = 2.8\\text{ m}$; $c = 0.45\\text{ m}$; $d = 0.42\\text{ m}$; $q_u = 280\\text{ kPa}$\nFormula: $x = \\dfrac{B - c}{2} - d$; $V_u = q_u B x$\nSubstitution: $x = (2.8 - 0.45)/2 - 0.42 = 0.755\\text{ m}$; $V_u = 280(2.8)(0.755)$\nAnswer: $V_u = 591.9\\text{ kN}$\n921.2 kN computes shear at the face of the column instead of $d$ away. 756.6 kN places the critical section at $d/2$. 211.4 kN is the shear per meter width rather than across the full $2.8\\text{ m}$ width.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), footing one-way shear demand",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 2.2,
+          "name": "Dense Sand",
+          "kind": "sand",
+          "props": [
+            "qu = 280 kPa (factored net)"
+          ]
+        }
+      ],
+      "footing": {
+        "width": 2.8,
+        "depth": 1.3,
+        "label": "d = 420 mm"
+      }
+    }
+  },
+  {
+    "id": "cstr-260",
+    "question": "A $2.5\\text{ m}$ wide square normal-weight concrete footing has an effective depth $d = 400\\text{ mm}$ and $f'_c = 21\\text{ MPa}$ ($\\lambda = 1.0$). Under NSCP 2015 ($\\phi = 0.75$, $V_c = 0.17\\lambda\\sqrt{f'_c}\\,b_w d$), what is the design one-way shear strength $\\phi V_c$ across the full width of the footing?",
+    "options": [
+      "$584.3\\text{ kN}$",
+      "$779.0\\text{ kN}$",
+      "$1{,}134.2\\text{ kN}$",
+      "$233.7\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b_w = 2500\\text{ mm}$; $d = 400\\text{ mm}$; $f'_c = 21\\text{ MPa}$, $\\lambda = 1.0$, $\\phi = 0.75$\nFormula: $\\phi V_c = \\phi (0.17\\lambda\\sqrt{f'_c}\\,b_w d)$\nSubstitution: $\\phi V_c = 0.75(0.17)(1.0)\\sqrt{21}(2500)(400)$\nAnswer: $\\phi V_c = 584.3\\text{ kN}$\n779.0 kN is $V_c$ without $\\phi$. 1,134.2 kN uses the two-way coefficient $0.33$ instead of $0.17$. 233.7 kN is the capacity per meter width.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), footing one-way shear capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-261",
+    "question": "The $2.8\\text{ m} \\times 3.2\\text{ m}$ rectangular footing shown has an effective depth $d = 420\\text{ mm}$ and supports a concentric $400\\text{ mm} \\times 500\\text{ mm}$ rectangular column. The factored net upward soil pressure is $q_u = 260\\text{ kPa}$. Under NSCP 2015, what is the factored two-way (punching) shear force $V_u$ acting on the critical perimeter located $d/2$ from the column faces?",
+    "options": [
+      "$2{,}329.6\\text{ kN}$",
+      "$2{,}133.5\\text{ kN}$",
+      "$2{,}277.6\\text{ kN}$",
+      "$1{,}897.6\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $B = 2.8\\text{ m}$, $L = 3.2\\text{ m}$; $c_1 = 0.40\\text{ m}$, $c_2 = 0.50\\text{ m}$; $d = 0.42\\text{ m}$; $q_u = 260\\text{ kPa}$\nFormula: $V_u = q_u\\left[B L - (c_1 + d)(c_2 + d)\\right]$\nSubstitution: $B L = 8.96\\text{ m}^2$; $(0.40 + 0.42)(0.50 + 0.42) = 0.7544\\text{ m}^2$; $V_u = 260(8.96 - 0.7544)$\nAnswer: $V_u = 2{,}133.5\\text{ kN}$\n2,329.6 kN is the total upward load $q_u B L$ without deducting the punching area. 2,277.6 kN deducts only the column footprint $c_1 c_2$. 1,897.6 kN takes the critical perimeter at $d$ from the column faces instead of $d/2$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), punching shear demand",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 2.4,
+          "name": "Stiff Clay",
+          "kind": "clay",
+          "props": [
+            "qu = 260 kPa (factored net)"
+          ]
+        }
+      ],
+      "footing": {
+        "width": 2.8,
+        "depth": 1.4,
+        "label": "d = 420 mm"
+      }
+    }
+  },
+  {
+    "id": "cstr-262",
+    "question": "An interior rectangular column ($300\\text{ mm} \\times 850\\text{ mm}$) rests concentrically on a normal-weight concrete footing with effective depth $d = 450\\text{ mm}$, $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$, and $\\alpha_s = 40$ (interior column). Under NSCP 2015 ($\\phi = 0.75$), the nominal two-way shear stress $v_c$ is the least of $0.33\\lambda\\sqrt{f'_c}$, $0.17(1 + 2/\\beta)\\lambda\\sqrt{f'_c}$, and $0.083(2 + \\alpha_s d / b_o)\\lambda\\sqrt{f'_c}$, where $\\beta$ is the ratio of long to short column sides. What is the design punching shear strength $\\phi V_c$?",
+    "options": [
+      "$2{,}416\\text{ kN}$",
+      "$2{,}831\\text{ kN}$",
+      "$2{,}123\\text{ kN}$",
+      "$1{,}191\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $c_1 = 300$, $c_2 = 850$, $d = 450\\text{ mm}$; $\\beta = 850/300 = 2.833$; $f'_c = 28\\text{ MPa}$, $\\alpha_s = 40$, $\\phi = 0.75$\nFormula: $b_o = 2(c_1 + d) + 2(c_2 + d)$; $v_c = \\min(0.33,\\ 0.17(1+2/\\beta),\\ 0.083(2+\\alpha_s d/b_o))\\lambda\\sqrt{f'_c}$; $\\phi V_c = \\phi v_c b_o d$\nSubstitution: $b_o = 4100\\text{ mm}$; $0.17(1 + 2/2.833) = 0.2900 < 0.33 < 0.530$; $v_c = 1.535\\text{ MPa}$; $\\phi V_c = 0.75(1.535)(4100)(450)$\nAnswer: $\\phi V_c = 2{,}123\\text{ kN}$\n2,416 kN uses $0.33\\sqrt{f'_c}$ without checking the $\\beta$ aspect-ratio reduction. 2,831 kN is $V_c$ without $\\phi$. 1,191 kN uses the column perimeter $2(c_1+c_2)$ instead of $b_o$.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), punching shear with rectangular column",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-263",
+    "question": "An interior square column ($450\\text{ mm} \\times 450\\text{ mm}$) rests concentrically on a normal-weight concrete footing with effective depth $d = 500\\text{ mm}$, $f'_c = 28\\text{ MPa}$, $\\lambda = 1.0$, and $\\alpha_s = 40$. Under NSCP 2015 ($\\phi = 0.75$), using $v_c = \\min(0.33,\\ 0.17(1 + 2/\\beta),\\ 0.083(2 + \\alpha_s d / b_o))\\lambda\\sqrt{f'_c}$, what is the design punching shear strength $\\phi V_c$?",
+    "options": [
+      "$1{,}282\\text{ kN}$",
+      "$3{,}318\\text{ kN}$",
+      "$3{,}798\\text{ kN}$",
+      "$2{,}488\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $c = 450$, $d = 500\\text{ mm}$; $\\beta = 1.0$; $\\alpha_s = 40$; $f'_c = 28\\text{ MPa}$, $\\phi = 0.75$\nFormula: $b_o = 4(c + d)$; $v_c = 0.33\\lambda\\sqrt{f'_c}$ (governs); $\\phi V_c = \\phi v_c b_o d$\nSubstitution: $b_o = 3800\\text{ mm}$; $0.17(3) = 0.51$, $0.083(2 + 20\\,000/3800) = 0.603 > 0.33$; $v_c = 1.746\\text{ MPa}$; $\\phi V_c = 0.75(1.746)(3800)(500)$\nAnswer: $\\phi V_c = 2{,}488\\text{ kN}$\n1,282 kN uses the one-way shear coefficient $0.17$ instead of $0.33$. 3,318 kN is $V_c$ without $\\phi$. 3,798 kN uses $b_o = 4(c + 2d)$ at distance $d$ from the column.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), punching shear for square column",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-264",
+    "question": "A $2.6\\text{ m} \\times 2.6\\text{ m}$ square footing with effective depth $d = 420\\text{ mm}$ supports a concentric $400\\text{ mm} \\times 400\\text{ mm}$ concrete column under a factored net upward soil pressure $q_u = 250\\text{ kPa}$. Use $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, and NSCP 2015 strength design ($\\phi = 0.90$ for tension-controlled flexure). What is the required flexural steel area $A_s$ across the full $2.6\\text{ m}$ width of the footing?",
+    "options": [
+      "$2{,}578\\text{ mm}^2$",
+      "$991\\text{ mm}^2$",
+      "$2{,}313\\text{ mm}^2$",
+      "$3{,}643\\text{ mm}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $B = 2.6\\text{ m}$, $c = 0.40\\text{ m}$, $d = 420\\text{ mm}$; $q_u = 250\\text{ kPa}$; $f'_c = 21$, $f_y = 415\\text{ MPa}$\nFormula: $l_c = \\dfrac{B - c}{2}$; $M_u = \\dfrac{q_u B l_c^2}{2}$; $R_n = \\dfrac{M_u}{\\phi B d^2}$; $\\rho = \\dfrac{0.85 f'_c}{f_y}\\left(1 - \\sqrt{1 - \\dfrac{2 R_n}{0.85 f'_c}}\\right)$\nSubstitution: $l_c = 1.10\\text{ m}$; $M_u = 393.25\\text{ kN}\\cdot\\text{m}$; $R_n = 0.953\\text{ MPa}$; $\\rho = 0.002361$; $A_s = 0.002361(2600)(420)$\nAnswer: $A_s = 2{,}578\\text{ mm}^2$\n991 mm² is the required steel area per meter width instead of across the full $2.6\\text{ m}$ width. 2,313 mm² omits $\\phi = 0.90$. 3,643 mm² measures the cantilever projection from the column centerline ($1.30\\text{ m}$) instead of the column face.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), footing flexural reinforcement",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "soil",
+      "layers": [
+        {
+          "thickness": 2.3,
+          "name": "Compacted Fill",
+          "kind": "fill",
+          "props": [
+            "qu = 250 kPa (factored net)"
+          ]
+        }
+      ],
+      "footing": {
+        "width": 2.6,
+        "depth": 1.4,
+        "label": "d = 420 mm"
+      }
+    }
+  },
+  {
+    "id": "cstr-265",
+    "question": "A rectangular spread footing is $2.2\\text{ m}$ wide by $3.3\\text{ m}$ long ($\\beta = L/B = 1.50$) and requires a total short-direction flexural steel area $A_{s,\\text{short}} = 4{,}800\\text{ mm}^2$. Under NSCP 2015, the fraction of short-direction reinforcement that must be placed in a central band of width $B = 2.2\\text{ m}$ is $\\gamma_s = \\dfrac{2}{\\beta + 1}$. What steel area must be placed inside the central band?",
+    "options": [
+      "$3{,}200\\text{ mm}^2$",
+      "$3{,}840\\text{ mm}^2$",
+      "$960\\text{ mm}^2$",
+      "$4{,}800\\text{ mm}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $B = 2.2\\text{ m}$, $L = 3.3\\text{ m}$; $\\beta = 1.50$; $A_{s,\\text{short}} = 4800\\text{ mm}^2$\nFormula: $\\gamma_s = \\dfrac{2}{\\beta + 1}$; $A_{s,\\text{band}} = \\gamma_s A_{s,\\text{short}}$\nSubstitution: $\\gamma_s = \\dfrac{2}{1.50 + 1} = 0.80$; $A_{s,\\text{band}} = 0.80(4800)$\nAnswer: $A_{s,\\text{band}} = 3{,}840\\text{ mm}^2$\n3,200 mm² distributes the steel uniformly ($2.2/3.3 = 66.7\\%$). 960 mm² is the remaining $20\\%$ placed in the two outer strips. 4,800 mm² places all of the steel inside the central band.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), rectangular footing bar distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-266",
+    "question": "A rigid rectangular footing with width $B = 2.4\\text{ m}$ and length $L = 3.2\\text{ m}$ carries a total vertical service load $P = 1{,}400\\text{ kN}$ (footing and soil weight included) and a uniaxial service moment $M = 280\\text{ kN}\\cdot\\text{m}$ about the axis parallel to $B$ (causing eccentricity along $L$). Assuming linear soil pressure distribution, what is the maximum soil bearing pressure $q_{\\max}$?",
+    "options": [
+      "$113.9\\text{ kPa}$",
+      "$182.3\\text{ kPa}$",
+      "$250.7\\text{ kPa}$",
+      "$273.4\\text{ kPa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $B = 2.4\\text{ m}$, $L = 3.2\\text{ m}$; $P = 1400\\text{ kN}$; $M = 280\\text{ kN}\\cdot\\text{m}$\nFormula: $e = \\dfrac{M}{P} \\le \\dfrac{L}{6}$; $q_{\\max} = \\dfrac{P}{B L}\\left(1 + \\dfrac{6 e}{L}\\right)$\nSubstitution: $e = 280/1400 = 0.20\\text{ m} < L/6 = 0.533\\text{ m}$ (full contact); $q_{\\max} = \\dfrac{1400}{2.4(3.2)}\\left(1 + \\dfrac{6(0.20)}{3.2}\\right)$\nAnswer: $q_{\\max} = 250.7\\text{ kPa}$\n113.9 kPa is the minimum bearing pressure $q_{\\min}$. 182.3 kPa is the average pressure $P/(BL)$ ignoring the moment. 273.4 kPa divides $6e$ by $B = 2.4\\text{ m}$ instead of $L = 3.2\\text{ m}$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "Foundation engineering: eccentrically loaded footings",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-267",
+    "question": "A rigid rectangular footing ($B = 2.0\\text{ m}$, $L = 3.0\\text{ m}$) carries a vertical service load $P = 900\\text{ kN}$ (footing and soil weight included) at an eccentricity $e = 0.75\\text{ m}$ along the $3.0\\text{ m}$ dimension ($e > L/6$, so partial uplift occurs with zero tension between soil and footing). Using a triangular soil pressure distribution over the contact length, what is the maximum soil bearing pressure $q_{\\max}$?",
+    "options": [
+      "$375.0\\text{ kPa}$",
+      "$150.0\\text{ kPa}$",
+      "$200.0\\text{ kPa}$",
+      "$400.0\\text{ kPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $B = 2.0\\text{ m}$, $L = 3.0\\text{ m}$; $P = 900\\text{ kN}$; $e = 0.75\\text{ m} > L/6 = 0.50\\text{ m}$\nFormula: Contact length $L' = 3(L/2 - e)$; $q_{\\max} = \\dfrac{2 P}{3 B (L/2 - e)}$\nSubstitution: $L/2 - e = 1.50 - 0.75 = 0.75\\text{ m}$; $q_{\\max} = \\dfrac{2(900)}{3(2.0)(0.75)}$\nAnswer: $q_{\\max} = 400.0\\text{ kPa}$\n375.0 kPa applies the full-contact formula $(P/BL)(1 + 6e/L)$, which erroneously assumes soil tension. 150.0 kPa is the average pressure $P/(BL)$. 200.0 kPa omits the factor $2$ in the triangular-wedge equation.",
+    "difficulty": "hard",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "Foundation engineering: footing with uplift (e > L/6)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-268",
+    "question": "A rectangular combined footing of uniform width $B = 2.2\\text{ m}$ supports two columns spaced $4.5\\text{ m}$ center-to-center: exterior column A ($P_A = 600\\text{ kN}$) is centered $0.5\\text{ m}$ from the left edge of the footing, and interior column B ($P_B = 900\\text{ kN}$) lies $4.5\\text{ m}$ to the right of column A. For the soil bearing pressure to be uniform under service loads, what must be the total length $L$ of the combined footing?",
+    "options": [
+      "$6.40\\text{ m}$",
+      "$5.40\\text{ m}$",
+      "$4.50\\text{ m}$",
+      "$4.60\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P_A = 600\\text{ kN}$ at $x_A = 0.5\\text{ m}$ from left edge; $P_B = 900\\text{ kN}$ at $x_B = 5.0\\text{ m}$ from left edge\nFormula: $\\bar{x} = \\dfrac{P_A x_A + P_B x_B}{P_A + P_B}$; for uniform pressure, $L = 2\\bar{x}$\nSubstitution: $\\bar{x} = \\dfrac{600(0.5) + 900(5.0)}{600 + 900} = 3.20\\text{ m}$; $L = 2(3.20)$\nAnswer: $L = 6.40\\text{ m}$\n5.40 m takes moments about column A and forgets to include the $0.5\\text{ m}$ overhang on the left. 4.50 m is just the center-to-center column spacing. 4.60 m swaps $P_A$ and $P_B$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "Foundation design: combined footings",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-269",
+    "question": "A $400\\text{ mm} \\times 400\\text{ mm}$ column ($A_1 = 160{,}000\\text{ mm}^2$) rests on a $2.4\\text{ m} \\times 2.4\\text{ m}$ spread footing, so the supporting area $A_2$ satisfies $\\sqrt{A_2 / A_1} > 2.0$. Both column and footing have $f'_c = 28\\text{ MPa}$. Under NSCP 2015 ($\\phi = 0.65$ for bearing, $B_n = 0.85 f'_c A_1 \\min(\\sqrt{A_2/A_1},\\ 2.0)$), what is the design concrete bearing strength $\\phi B_n$ of the footing?",
+    "options": [
+      "$2{,}475\\text{ kN}$",
+      "$4{,}950\\text{ kN}$",
+      "$7{,}616\\text{ kN}$",
+      "$5{,}712\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A_1 = 400(400) = 160\\,000\\text{ mm}^2$; $\\min(\\sqrt{A_2/A_1},\\ 2.0) = 2.0$; $f'_c = 28\\text{ MPa}$, $\\phi = 0.65$\nFormula: $\\phi B_n = \\phi (0.85 f'_c A_1) \\min\\left(\\sqrt{\\dfrac{A_2}{A_1}},\\ 2.0\\right)$\nSubstitution: $\\phi B_n = 0.65(0.85)(28)(160\\,000)(2.0)$\nAnswer: $\\phi B_n = 4{,}950\\text{ kN}$\n2,475 kN omits the confinement factor $2.0$ (which applies to the column base, not the footing). 7,616 kN is $B_n$ without $\\phi$. 5,712 kN uses $\\phi = 0.75$ instead of $0.65$.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), concrete bearing strength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-270",
+    "question": "A $450\\text{ mm} \\times 450\\text{ mm}$ reinforced concrete column transfers its load to a spread footing by concrete bearing alone (concrete bearing strength exceeds $P_u$ and no tension exists at the interface). Under NSCP 2015, the minimum area of interface dowel reinforcement across the column-footing joint is $0.005 A_g$. What is the minimum required dowel area?",
+    "options": [
+      "$2{,}025\\text{ mm}^2$",
+      "$364.5\\text{ mm}^2$",
+      "$1{,}012.5\\text{ mm}^2$",
+      "$4{,}050\\text{ mm}^2$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A_g = 450(450) = 202\\,500\\text{ mm}^2$\nFormula: $A_{s,\\text{dowel},\\min} = 0.005 A_g$\nSubstitution: $A_{s,\\text{dowel},\\min} = 0.005(202\\,500)$\nAnswer: $A_{s,\\text{dowel},\\min} = 1{,}012.5\\text{ mm}^2$\n2,025 mm² uses the minimum column longitudinal ratio $0.01 A_g$. 364.5 mm² uses the slab shrinkage ratio $0.0018 A_g$. 4,050 mm² uses $0.02 A_g$.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), column-to-footing dowels",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-271",
+    "question": "A rigid pile cap is supported by six identical vertical piles arranged in two rows of three at $x = -1.2,\\ 0,\\ +1.2\\text{ m}$ and $y = -0.5,\\ +0.5\\text{ m}$ relative to the group centroid. The cap carries a vertical service load $P = 2{,}400\\text{ kN}$ together with biaxial moments $M_x = 180\\text{ kN}\\cdot\\text{m}$ (causing compression on $+y$ piles) and $M_y = 400\\text{ kN}\\cdot\\text{m}$ (causing compression on $+x$ piles). Using $P_i = \\dfrac{P}{n} + \\dfrac{M_x y_i}{\\Sigma y^2} + \\dfrac{M_y x_i}{\\Sigma x^2}$, what is the maximum axial load on a single pile?",
+    "options": [
+      "$570.8\\text{ kN}$",
+      "$460.0\\text{ kN}$",
+      "$256.7\\text{ kN}$",
+      "$543.3\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n = 6$; $P = 2400\\text{ kN}$; $M_x = 180\\text{ kN}\\cdot\\text{m}$; $M_y = 400\\text{ kN}\\cdot\\text{m}$; $x = \\pm 1.2, 0\\text{ m}$; $y = \\pm 0.5\\text{ m}$\nFormula: $\\Sigma x^2 = 4(1.2)^2 = 5.76\\text{ m}^2$; $\\Sigma y^2 = 6(0.5)^2 = 1.50\\text{ m}^2$; $P_{\\max} = \\dfrac{P}{6} + \\dfrac{M_x(0.5)}{\\Sigma y^2} + \\dfrac{M_y(1.2)}{\\Sigma x^2}$\nSubstitution: $P_{\\max} = 400 + \\dfrac{180(0.5)}{1.50} + \\dfrac{400(1.2)}{5.76} = 400 + 60.0 + 83.3$\nAnswer: $P_{\\max} = 543.3\\text{ kN}$\n570.8 kN swaps $M_x$ and $M_y$ in the bending terms. 460.0 kN omits the $M_y$ term. 256.7 kN is the minimum pile load on the $(-1.2, -0.5)$ corner pile.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "Foundation design: rigid pile cap load distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "cstr-272",
+    "question": "In NSCP 2015 spread footing design, why is the plan area proportioned with service loads and allowable soil pressure, whereas thickness and steel use factored loads?",
+    "options": [
+      "Because allowable bearing pressure already includes a soil safety factor, while concrete strength checks require LRFD factored loads",
+      "Because service loads are always larger than factored loads when dead load exceeds live load in buildings",
+      "Because soil bearing capacity increases linearly with the concrete strength reduction factor $\\phi = 0.90$",
+      "Because footing thickness depends solely on unfactored overburden weight and never on column load"
+    ],
+    "answer": 0,
+    "explanation": "Geotechnical allowable bearing capacity $q_a$ is already divided by a soil factor of safety (typically 2.5 to 3.0), so it pairs with unfactored service loads; once the plan area is set, structural concrete checks (shear and flexure) use factored loads $q_u$ and $\\phi$ factors.\nService loads are smaller than factored loads, $q_a$ does not scale with $\\phi$, and footing thickness depends directly on factored column load.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), footing design philosophy",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-273",
+    "question": "Under NSCP 2015, where is the critical section for flexural moment located in an isolated concrete footing supporting a cast-in-place concrete column?",
+    "options": [
+      "At the centerline of the column where the axial load is applied",
+      "At the face of the concrete column, pedestal, or wall",
+      "At a distance $d/2$ outward from the perimeter of the column",
+      "At a distance $d$ outward from the face of the column"
+    ],
+    "answer": 1,
+    "explanation": "For a concrete column or pedestal, the critical section for bending in the footing is taken directly at the face of the column (unlike steel base plates or masonry walls, which take it halfway to the center or edge).\nCenterline overestimates moment, while $d/2$ and $d$ are the critical sections for two-way and one-way shear, respectively.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), critical section for footing flexure",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-274",
+    "question": "Why does NSCP 2015 check two-way (punching) shear at $d/2$ from the column perimeter, whereas one-way shear is checked at $d$ from the column face?",
+    "options": [
+      "Because two-way punching forms a truncated pyramid crack inclined near $45^\\circ$ whose average perimeter sits at $d/2$",
+      "Because one-way shear reinforcement is always required in spread footings while punching shear is resisted by dowels",
+      "Because concrete compressive strength $f'_c$ is doubled along the two-way perimeter compared to the one-way section",
+      "Because soil bearing pressure drops to zero within $d/2$ of the column face under factored loads"
+    ],
+    "answer": 0,
+    "explanation": "Punching failure pushes a truncated cone or pyramid out of the slab at roughly $45^\\circ$ from the column face to the tension steel at depth $d$; the average perimeter of that failure surface lies at $d/2$ from the column.\nSpread footings rarely use shear stirrups, $f'_c$ is unchanged, and soil pressure acts across the full base.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), punching vs one-way shear",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-275",
+    "question": "Why does NSCP 2015 require a fraction $\\gamma_s = 2/(\\beta + 1)$ of short-direction bars in a rectangular footing to be concentrated in the central band?",
+    "options": [
+      "Because transverse bending moments are highest directly beneath the column and diminish toward the far ends of the footing",
+      "Because placing extra bars at the ends of a rectangular footing causes uplift along the short edges",
+      "Because one-way shear governs only in the central band and requires flexural bars to act as stirrups",
+      "Because shrinkage cracks form exclusively in the central strip directly under the column pedestal"
+    ],
+    "answer": 0,
+    "explanation": "In a long rectangular footing ($L > B$), soil pressure near the far ends bends the footing primarily in the long direction, while transverse (short-direction) curvature concentrates near the column; concentrating $\\gamma_s A_s$ in the central band of width $B$ matches this moment distribution.\nIt does not prevent end uplift, replace stirrups, or address shrinkage.",
+    "difficulty": "medium",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), rectangular footing bar concentration",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "cstr-276",
+    "question": "According to NSCP 2015, what is the minimum required concrete cover for reinforcement in a footing cast directly against and permanently exposed to earth?",
+    "options": [
+      "$40\\text{ mm}$",
+      "$50\\text{ mm}$",
+      "$75\\text{ mm}$",
+      "$100\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "NSCP 2015 specifies $75\\text{ mm}$ minimum cover for concrete cast against and permanently in contact with ground to protect bars from soil moisture, chlorides, and uneven excavation.\n$40\\text{ mm}$ is typical for interior beams and columns, $50\\text{ mm}$ is for formed concrete exposed to earth or weather, and $100\\text{ mm}$ exceeds the code minimum.",
+    "difficulty": "easy",
+    "topic": "Reinforced concrete: columns and footings",
+    "reference": "NSCP 2015 (ACI 318-14 based), concrete cover for footings",
+    "category": "theory",
+    "math": true
+  }
+]

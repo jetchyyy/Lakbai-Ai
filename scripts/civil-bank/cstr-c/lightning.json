@@ -1,0 +1,102 @@
+[
+  {
+    "id": "lt-cstr-021",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015, the stress-block factor $\\beta_1$ remains $0.85$ for all concrete strengths $f'_c$ up to $56\\text{ MPa}$.",
+    "isTrue": false,
+    "correction": "$\\beta_1 = 0.85$ only for $f'_c \\le 28\\text{ MPa}$; it decreases by $0.05$ per $7\\text{ MPa}$ above $28\\text{ MPa}$ down to $0.65$ at $56\\text{ MPa}$.",
+    "reference": "NSCP 2015 (ACI 318-14 based), rectangular stress block",
+    "topic": "Reinforced concrete: flexure",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-022",
+    "subjectCode": "CSTR",
+    "statement": "A T-beam under positive bending behaves as a rectangular beam of width $b_f$ whenever the compression block depth $a$ does not exceed the flange thickness $h_f$.",
+    "isTrue": true,
+    "correction": "When $a \\le h_f$, the entire compression zone lies within the flange of width $b_f$, and cracked concrete below the neutral axis is neglected.",
+    "reference": "NSCP 2015 (ACI 318-14 based), T-beam flexure",
+    "topic": "Reinforced concrete: flexure",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-023",
+    "subjectCode": "CSTR",
+    "statement": "In a doubly reinforced beam, compression steel $A'_s$ always yields at nominal flexural strength regardless of its depth $d'$ from the compression face.",
+    "isTrue": false,
+    "correction": "Compression steel yields only when $f'_s = 600(c - d')/c \\ge f_y$; for shallow neutral axes, $f'_s < f_y$ must be used.",
+    "reference": "NSCP 2015 (ACI 318-14 based), doubly reinforced beams",
+    "topic": "Reinforced concrete: flexure",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-024",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015, the strength reduction factor $\\phi$ for shear and torsion in reinforced concrete is $0.75$.",
+    "isTrue": true,
+    "correction": "NSCP 2015 specifies $\\phi = 0.75$ for both shear and torsion.",
+    "reference": "NSCP 2015 (ACI 318-14 based), strength reduction factors",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-025",
+    "subjectCode": "CSTR",
+    "statement": "For a standard $90^\\circ$ hook in tension, the straight-bar top-bar factor $\\psi_t = 1.3$ is applied to increase the basic hook development length $l_{dh}$.",
+    "isTrue": false,
+    "correction": "The basic hook development length $l_{dh} = 0.24 f_y \\psi_e d_b / (\\lambda\\sqrt{f'_c})$ uses the coating factor $\\psi_e$ and $\\lambda$, not the straight-bar factor $\\psi_t$.",
+    "reference": "NSCP 2015 (ACI 318-14 based), hook development length",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-026",
+    "subjectCode": "CSTR",
+    "statement": "When stirrup shear $V_s$ exceeds $0.33\\sqrt{f'_c}\\,b_w d$, NSCP 2015 halves the maximum vertical stirrup spacing limits to $\\min(d/4,\\ 300\\text{ mm})$.",
+    "isTrue": true,
+    "correction": "The standard spacing limit $\\min(d/2,\\ 600\\text{ mm})$ tightens to $\\min(d/4,\\ 300\\text{ mm})$ once $V_s > 0.33\\sqrt{f'_c}\\,b_w d$.",
+    "reference": "NSCP 2015 (ACI 318-14 based), maximum stirrup spacing",
+    "topic": "Reinforced concrete: shear, torsion and development",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-027",
+    "subjectCode": "CSTR",
+    "statement": "Under NSCP 2015, the longitudinal reinforcement ratio $\\rho_g$ of a nonprestressed concrete column may be as low as $0.005$ if axial capacity is adequate.",
+    "isTrue": false,
+    "correction": "NSCP 2015 requires $0.01 \\le \\rho_g \\le 0.08$ in columns; $0.005 A_g$ is the minimum for interface dowels, not column longitudinal steel.",
+    "reference": "NSCP 2015 (ACI 318-14 based), column reinforcement limits",
+    "topic": "Reinforced concrete: columns and footings",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-028",
+    "subjectCode": "CSTR",
+    "statement": "In spread footing design, the plan area is proportioned using unfactored service loads and net allowable soil bearing pressure, while footing thickness and steel use factored loads.",
+    "isTrue": true,
+    "correction": "Allowable soil bearing pressure already includes a geotechnical safety factor, whereas structural concrete strength checks require LRFD factored loads.",
+    "reference": "NSCP 2015 (ACI 318-14 based), footing design",
+    "topic": "Reinforced concrete: columns and footings",
+    "math": false
+  },
+  {
+    "id": "lt-cstr-029",
+    "subjectCode": "CSTR",
+    "statement": "For a spread footing supporting a concrete column, two-way punching shear is checked at a distance $d$ from the column faces, while one-way shear is checked at $d/2$.",
+    "isTrue": false,
+    "correction": "Two-way punching shear is checked at $d/2$ from the column faces, whereas one-way (beam) shear is checked at $d$ from the column face.",
+    "reference": "NSCP 2015 (ACI 318-14 based), footing shear critical sections",
+    "topic": "Reinforced concrete: columns and footings",
+    "math": true
+  },
+  {
+    "id": "lt-cstr-030",
+    "subjectCode": "CSTR",
+    "statement": "For concrete cast against and permanently exposed to earth, such as the bottom of a spread footing, NSCP 2015 requires at least $75\\text{ mm}$ of clear cover.",
+    "isTrue": true,
+    "correction": "NSCP 2015 specifies $75\\text{ mm}$ minimum cover for concrete cast directly against ground.",
+    "reference": "NSCP 2015 (ACI 318-14 based), concrete cover",
+    "topic": "Reinforced concrete: columns and footings",
+    "math": true
+  }
+]
