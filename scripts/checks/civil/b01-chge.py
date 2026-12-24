@@ -54,10 +54,9 @@ def chge_b01_006():
 
 
 def chge_b01_007():
-    def eff(wt):
-        total = 18.2 * wt + 19.8 * (8 - wt)
-        return total - GW * (8 - wt)
-    return eff(4.5) - eff(1.0)
+    # integrate the line-load solution 2 q z^3 / (pi (x^2 + z^2)^2) across the strip
+    z = 2.0
+    return _area(lambda x: 2 * 150 * z ** 3 / (pi * (x * x + z * z) ** 2), -1.5, 1.5)
 
 
 def chge_b01_008():

@@ -14,55 +14,7 @@
     "topic": "Permeability and seepage",
     "reference": "Dupuit unconfined seepage",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "wall",
-      "profile": [
-        {
-          "x": 0,
-          "y": 0
-        },
-        {
-          "x": 0,
-          "y": 6
-        },
-        {
-          "x": 14,
-          "y": 6
-        },
-        {
-          "x": 14,
-          "y": 0
-        }
-      ],
-      "left": [
-        {
-          "kind": "water",
-          "top": 5,
-          "label": "5.0 m"
-        }
-      ],
-      "right": [
-        {
-          "kind": "water",
-          "top": 1.5,
-          "label": "1.5 m"
-        }
-      ],
-      "dims": [
-        {
-          "from": {
-            "x": 0,
-            "y": 6
-          },
-          "to": {
-            "x": 14,
-            "y": 6
-          },
-          "label": "14 m"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "chge-b01-002",
@@ -191,41 +143,20 @@
   },
   {
     "id": "chge-b01-007",
-    "question": "In the deep sand deposit shown, dewatering lowers the water table from $1.0\\text{ m}$ to $4.5\\text{ m}$ below the ground surface. The sand weighs $19.8\\text{ kN/m}^3$ when saturated, and the drained sand weighs $18.2\\text{ kN/m}^3$ both above the original table and after dewatering. Neglect capillarity and take $\\gamma_w = 9.81\\text{ kN/m}^3$. By how much does the vertical effective stress at $8.0\\text{ m}$ depth increase?",
+    "question": "A long strip footing $3.0\\text{ m}$ wide applies a uniform net pressure of $150\\text{ kPa}$ to the surface of a deep elastic soil. Below the centre line, the added vertical stress is $\\Delta\\sigma_z = (q/\\pi)(\\alpha + \\sin\\alpha)$, where $\\alpha$ is the angle, in radians, that the full width of the strip subtends at the point. What is $\\Delta\\sigma_z$ at $2.0\\text{ m}$ below the centre line?",
     "options": [
-      "$34.3\\text{ kPa}$",
-      "$5.60\\text{ kPa}$",
-      "$63.7\\text{ kPa}$",
-      "$28.7\\text{ kPa}$"
+      "$59.4\\text{ kPa}$",
+      "$90.0\\text{ kPa}$",
+      "$86.7\\text{ kPa}$",
+      "$107\\text{ kPa}$"
     ],
     "answer": 3,
-    "explanation": "Given: water table $1.0 \\to 4.5\\text{ m}$; point at $8.0\\text{ m}$\nFormula: $\\sigma' = \\sigma - u$, before and after\nSubstitution: before: $\\sigma' = 88.13$; after: $\\sigma' = 116.86\\text{ kPa}$\nAnswer: $\\Delta\\sigma' = 28.7\\text{ kPa}$\n$34.3\\text{ kPa}$ counts only the drop in pore pressure and ignores the loss of total weight. $5.60\\text{ kPa}$ is the change in total stress alone. $63.7\\text{ kPa}$ takes the drained weight of the 3.5 m zone alone as the increase.",
+    "explanation": "Given: $B = 3.0\\text{ m}$; $q = 150\\text{ kPa}$; $z = 2.0\\text{ m}$\nFormula: $\\alpha = 2\\tan^{-1}(B/2z)$; $\\Delta\\sigma_z = (q/\\pi)(\\alpha + \\sin\\alpha)$\nSubstitution: $\\alpha = 2\\tan^{-1}(0.75) = 1.287\\text{ rad}$; $\\sin\\alpha = 0.960$\nAnswer: $\\Delta\\sigma_z = 107\\text{ kPa}$\n$59.4\\text{ kPa}$ uses only the half angle. $90.0\\text{ kPa}$ is the 2:1 approximation, $qB/(B + z)$. $86.7\\text{ kPa}$ takes $\\alpha$ as $\\tan^{-1}(B/z)$, as if the point were below one edge.",
     "difficulty": "medium",
     "topic": "Stresses in soil and lateral earth pressure",
-    "reference": "Effective stress and dewatering",
+    "reference": "Elastic stress beneath a uniform strip load",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "soil",
-      "layers": [
-        {
-          "thickness": 10,
-          "name": "Sand",
-          "kind": "sand",
-          "props": [
-            "γsat = 19.8 kN/m³",
-            "γ (drained) = 18.2 kN/m³"
-          ]
-        }
-      ],
-      "waterTable": 1,
-      "points": [
-        {
-          "depth": 8,
-          "label": "Point at 8.0 m"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "chge-b01-008",
@@ -803,11 +734,11 @@
     "options": [
       "$2.50\\text{ m}$",
       "$2.63\\text{ m}$",
-      "$1.19\\text{ m}$",
+      "$1.04\\text{ m}$",
       "$3.56\\text{ m}$"
     ],
     "answer": 1,
-    "explanation": "Given: $Q = 400\\text{ kN/m}$; $D_f = 1.2\\text{ m}$; $FS = 3$\nFormula: $Q/B = (cN_c + \\gamma D_f N_q + 0.5\\gamma B N_\\gamma)/3$\nSubstitution: $45B^2 + 336.8B - 1200 = 0$\nAnswer: $B = 2.63\\text{ m}$\n$2.50\\text{ m}$ uses the square-footing factors 1.3 and 0.4 for a strip. $3.56\\text{ m}$ drops the width term. $1.19\\text{ m}$ omits the factor of safety.",
+    "explanation": "Given: $Q = 400\\text{ kN/m}$; $D_f = 1.2\\text{ m}$; $FS = 3$\nFormula: $Q/B = (cN_c + \\gamma D_f N_q + 0.5\\gamma B N_\\gamma)/3$\nSubstitution: $45B^2 + 336.8B - 1200 = 0$\nAnswer: $B = 2.63\\text{ m}$\n$2.50\\text{ m}$ uses the square-footing factors 1.3 and 0.4 for a strip. $3.56\\text{ m}$ drops the width term. $1.04\\text{ m}$ omits the factor of safety.",
     "difficulty": "medium",
     "topic": "Bearing capacity and foundations",
     "reference": "Terzaghi bearing capacity",
@@ -978,7 +909,7 @@
       "They are equal in all three vessels"
     ],
     "answer": 3,
-    "explanation": "Pressure on the base depends only on depth (p = γh), so with equal area and depth the base forces are equal. The flared vessel holds more water, but its sloping sides carry the extra weight. The narrowing vessel holds less water, yet upward pressure on its walls is balanced by extra downward reaction on the base, not a larger base force than the others. The base force equals the water weight only in the vessel with vertical sides.",
+    "explanation": "Pressure on the base depends only on depth (p = γh), so with equal area and depth the base forces are equal. The flared vessel holds more water, but its sloping sides carry the extra weight. The narrowing vessel holds less water, but its walls push down on the water beneath them, which makes up the difference. The base force equals the water weight only in the vessel with vertical sides.",
     "difficulty": "easy",
     "topic": "Hydrostatic pressure, gates and dams",
     "reference": "Hydrostatic pressure",
@@ -1067,18 +998,18 @@
   },
   {
     "id": "chge-b01-039",
-    "question": "A stiff culvert headwall is braced so that it cannot move toward or away from its backfill. Which lateral earth pressure condition should its design use?",
+    "question": "A level sand bed lies under a lake. The lake level rises by $3\\text{ m}$ and stays there until the pore pressures are steady. What happens to the vertical effective stress at a point $2\\text{ m}$ below the lake bed?",
     "options": [
-      "Rankine passive pressure",
-      "Coulomb active pressure",
-      "Rankine active pressure",
-      "At-rest pressure"
+      "It increases by the weight of $3\\text{ m}$ of water",
+      "It decreases by the weight of $3\\text{ m}$ of water",
+      "It increases by the buoyant weight of $3\\text{ m}$ of sand",
+      "It stays the same as it was before the rise"
     ],
     "answer": 3,
-    "explanation": "With no lateral strain the soil stays in the at-rest state, described by K0. Active pressure, whether from Rankine or Coulomb, needs the wall to move away from the soil enough to mobilize shear strength. Passive pressure needs the wall to be pushed into the soil.",
+    "explanation": "The extra $3\\text{ m}$ of water raises the total vertical stress and the pore water pressure at the point by the same amount, $3\\gamma_w$, so $\\sigma' = \\sigma - u$ does not change. Counting only the total stress gives an apparent increase, and counting only the pore pressure gives an apparent decrease. No sand has been added, so there is no new buoyant weight of soil.",
     "difficulty": "easy",
     "topic": "Stresses in soil and lateral earth pressure",
-    "reference": "Lateral earth pressure states",
+    "reference": "Terzaghi effective stress principle",
     "category": "theory"
   },
   {
