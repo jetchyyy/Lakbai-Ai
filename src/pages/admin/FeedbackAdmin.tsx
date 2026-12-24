@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Check, EyeOff, Globe, Heart } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAdminAction, useAdminData } from './useAdmin';
-import { FEEDBACK_SHORT, isFeedbackTopic } from '../../shared/feedback';
+import { FEEDBACK_GROUPS, FEEDBACK_SHORT, isFeedbackTopic, type FeedbackGroup } from '../../shared/feedback';
 import { Badge, Btn, ErrorNote, Loading, PageTitle, Tabs, dateTime, useCanEdit } from './ui';
 
 interface FeedbackItem {
@@ -100,10 +100,7 @@ const FeedbackAdmin: React.FC = () => {
         onChange={setLicense}
         options={[
           { value: 'all', label: 'All licenses' },
-          { value: 'cpa', label: 'CEEPA (CPALE + certs)' },
-          { value: 'nle', label: 'NLE' },
-          { value: 'nclex', label: 'NCLEX-RN' },
-          { value: 'general', label: 'General' },
+          ...(Object.keys(FEEDBACK_GROUPS) as FeedbackGroup[]).map((g) => ({ value: g, label: g === 'cpa' ? 'CEEPA (CPALE + certs)' : FEEDBACK_SHORT[g] })),
         ]}
       />
       <Tabs
