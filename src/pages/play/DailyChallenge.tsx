@@ -374,7 +374,7 @@ export const DailyChallenge: React.FC = () => {
             {today}
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            Everyone on your track gets the same {todaysSet.length} questions today, including at least one problem item. One attempt per day.
+            Everyone on your track gets the same {todaysSet.length} questions today{todaysSet.some((q) => q.category === 'problem') ? ', including at least one problem item' : ''}. One attempt per day.
           </p>
           {streak > 0 && (
             <p className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-amber-600 dark:text-amber-400">
