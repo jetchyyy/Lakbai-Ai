@@ -176,8 +176,8 @@ def esas_040():
 
 
 def esas_041():
-    r = sqrt(9.0/4.0)
-    return 0.50/(1+r)
+    resistance = 0.150/1.4 + 0.050/0.040
+    return 12*(40 - 24)/resistance
 
 
 def esas_042():
@@ -284,8 +284,8 @@ def esas_065():
 
 
 def esas_066():
-    k = 234.5
-    return (k+25)*(1.042/0.860) - k
+    area = pi*0.010**2/4
+    return 8000*12/(area*200e9)*1000
 
 
 def esas_067():
@@ -295,9 +295,8 @@ def esas_067():
 
 
 def esas_068():
-    air = 200*1.0/0.40
-    solid = 200*3.0*1.0/0.60
-    return 1/(1/air + 1/solid)
+    used_per_hour = 0.60/20000 + 0.40/(20000/2**2)
+    return 1/used_per_hour
 
 
 def esas_069():
@@ -331,8 +330,10 @@ def esas_083():
 
 
 def esas_084():
-    net = 45 - 3.5
-    return 9.81*6.0*net*0.88*0.96/1000
+    centroid = 2.0 + 1.2/2
+    force = 1000*9.81*centroid*0.80*1.2
+    pressure_center = centroid + 1.2**2/(12*centroid)
+    return force*(pressure_center - 2.0)/1000
 
 
 def esas_085():
@@ -366,9 +367,8 @@ def esas_090():
 
 
 def esas_091():
-    A = pi*52**2/4
-    flow = 1.2*A*9.0
-    return 0.5*flow*9.0**2*0.42/1000
+    pressure = 1000*9.81*0.018
+    return sqrt(2*pressure/1.20)
 
 
 def esas_092():
