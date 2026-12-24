@@ -66,18 +66,18 @@
   },
   {
     "id": "mtec-b02-005",
-    "question": "A line specification says poles are set plumb in tangent runs. How is the pole at a dead end, where all the wire tension pulls one way, to be set?",
+    "question": "A pole line needs a change in how it holds the conductors at the last pole, where the wires end and pull with full tension. Which insulator is suited there?",
     "options": [
-      "Raked against the strain, leaning away from the pull of the wires",
-      "Plumb, but set shallower so that the pole can give a little",
-      "Raked with the strain, leaning toward the pull of the wires",
-      "Plumb like the rest, so that the pull is shared along the line"
+      "A strain insulator, built to carry the pull of the conductor",
+      "A pin insulator, mounted upright on the top of the crossarm",
+      "A pin insulator, mounted sideways with the wire tied loosely",
+      "A knob insulator of the kind used for indoor open wiring"
     ],
     "answer": 0,
-    "explanation": "At corners, dead ends and other points of unbalanced strain the pole is raked against the strain, so the pull draws it toward upright. Leaning it toward the wires would let it go further over. A dead end has no opposing span to share the pull, and a shallower setting weakens the foundation.",
+    "explanation": "At a dead end the whole conductor tension is carried by the insulator, so a strain type in the line of pull is used. A pin insulator is meant to support the weight of a passing conductor, whether upright or turned sideways, and an indoor knob has neither the strength nor the voltage rating.",
     "difficulty": "medium",
     "topic": "Other technical subjects",
-    "reference": "PEC-239 (line construction practice in government specifications)",
+    "reference": "Pole line hardware: dead-end insulators",
     "category": "theory"
   },
   {
@@ -201,18 +201,18 @@
   },
   {
     "id": "mtec-b02-008",
-    "question": "A motor frame is grounded only to its own rod of 25 Ω, with no grounding conductor back to the source. The source neutral is grounded through 5 Ω. A live conductor touches the frame, as shown. Neglecting wire resistance, what voltage appears between the frame and remote earth?",
+    "question": "A heating pad of 100 Ω is rated 115 V. It is run from 230 V, 60 Hz with a capacitor in series, as shown, so that the pad gets its rated voltage. What capacitance is needed?",
     "options": [
-      "$46.0\\text{ V}$",
-      "$38.3\\text{ V}$",
-      "$230\\text{ V}$",
-      "$192\\text{ V}$"
+      "$26.5\\,\\mu\\text{F}$",
+      "$11.9\\,\\mu\\text{F}$",
+      "$18.4\\,\\mu\\text{F}$",
+      "$15.3\\,\\mu\\text{F}$"
     ],
     "answer": 3,
-    "explanation": "Given: 230 V; frame rod 25 Ω and source ground 5 Ω in series through the earth\nFormula: $I = V/(R_1 + R_2)$, $V_{frame} = I \\times R_{rod}$\nSubstitution: $I = 230/30 = 7.67$ A; $7.67 \\times 25$\nAnswer: $192\\text{ V}$\n$38.3\\text{ V}$ is the drop across the source ground instead of the frame rod. $230\\text{ V}$ assumes no current flows, so nothing is dropped at the source end. $46.0\\text{ V}$ takes the voltage in the ratio 5 to 25.",
+    "explanation": "Given: pad 100 Ω at 115 V, so $I = 1.15$ A; supply 230 V, 60 Hz\nFormula: $V_C = \\sqrt{V^2 - V_R^2}$, $X_C = V_C/I$, $C = 1/(2\\pi f X_C)$\nSubstitution: $V_C = \\sqrt{230^2 - 115^2} = 199.2$ V; $X_C = 173.2\\,\\Omega$; $C = 1/(377 \\times 173.2)$\nAnswer: $15.3\\,\\mu\\text{F}$\n$26.5\\,\\mu\\text{F}$ subtracts the voltages directly and gives the capacitor 115 V. $11.9\\,\\mu\\text{F}$ adds the squares instead of subtracting them. $18.4\\,\\mu\\text{F}$ uses 50 Hz.",
     "difficulty": "hard",
     "topic": "Ohm's law and circuit calculations",
-    "reference": "Circuit calculations: ground-fault path through earth",
+    "reference": "AC circuits: series capacitor as a voltage dropper",
     "category": "problem",
     "math": true,
     "figure": {
@@ -228,69 +228,43 @@
             0,
             3
           ],
-          "label": "230 V"
+          "label": "230 V 60 Hz"
         },
         {
-          "kind": "wire",
+          "kind": "capacitor",
           "from": [
             0,
             3
           ],
           "to": [
-            6,
+            4,
             3
-          ]
+          ],
+          "label": "C = ?"
         },
         {
           "kind": "resistor",
           "from": [
-            6,
+            4,
             3
           ],
           "to": [
-            6,
+            4,
             0
           ],
-          "label": "Frame rod 25 Ω"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            0,
-            0
-          ],
-          "to": [
-            3,
-            0
-          ],
-          "label": "Source ground 5 Ω"
+          "label": "100 Ω pad"
         },
         {
           "kind": "wire",
           "from": [
-            3,
+            4,
             0
           ],
           "to": [
-            6,
+            0,
             0
           ]
         }
-      ],
-      "notes": [
-        {
-          "at": [
-            6,
-            3
-          ],
-          "text": "Frame"
-        }
-      ],
-      "grounds": [
-        [
-          3,
-          0
-        ]
       ]
     }
   },
@@ -377,18 +351,18 @@
   },
   {
     "id": "mtec-b02-010",
-    "question": "An electrician finds that a panel cover is missing in a busy hallway and tells the foreman, who says it is none of the crew's business. Which right under RA 11058 supports raising it?",
+    "question": "A new fabrication shop with welders and electricians has no written plan saying how safety and health will be managed there. What does RA 11058 require of a covered workplace?",
     "options": [
-      "The right to refuse all work until the employer is inspected",
-      "The right to report accidents, hazards and dangers at work",
-      "The right to free protective equipment for the assigned task",
-      "The right to choose which of the safety officers to deal with"
+      "A safety rulebook copied from the utility company",
+      "A safety and health program for that workplace",
+      "A written waiver signed by each of the workers",
+      "A program only after the first lost-time injury"
     ],
     "answer": 1,
-    "explanation": "Sec. 7 gives workers the right to report accidents and hazards. Refusing unsafe work applies to imminent danger in the assigned task, not to all work until an inspection. Free protective equipment is a separate right that does not answer a missing cover, and the law gives no right to pick a safety officer.",
+    "explanation": "Sec. 12 requires covered workplaces to have an occupational safety and health program. A borrowed utility rulebook does not address the shop's own hazards, a waiver cannot remove the employer's duty, and the law does not wait for an injury.",
     "difficulty": "easy",
     "topic": "Occupational safety and health",
-    "reference": "RA 11058, Sec. 7 (right to report)",
+    "reference": "RA 11058, Sec. 12 (OSH program)",
     "category": "theory"
   },
   {
@@ -656,18 +630,18 @@
   },
   {
     "id": "mtec-b02-016",
-    "question": "A landowner's coconut trees under a distribution line have grown close to the conductors. The line owner wants to trim them this week, but no tree cutting permit has been obtained. What does RA 11361 provide?",
+    "question": "A lot owner who had already been convicted twice under the Anti-Obstruction of Power Lines Act is convicted a third time for planting tall plants in a corridor. What fine does the Act set for a third offense?",
     "options": [
-      "It may trim without a prior permit, giving due notice to the agencies and owner",
-      "It may not touch the trees until a court orders the landowner to remove them",
-      "It may trim without telling anyone, since the corridor belongs to the line owner",
-      "It must first secure a cutting permit from each agency that has a say on trees"
+      "₱200,000",
+      "₱50,000",
+      "₱100,000",
+      "₱150,000"
     ],
     "answer": 0,
-    "explanation": "The Act lets the line owner or operator trim or clear tall growing plants in the power line corridor without a prior permit, subject to due notice to the agencies concerned, and entry on private property also needs notice and coordination with the owner except to avert imminent danger. A prior permit or court order is not required. The corridor rule does not transfer ownership of the land or remove the duty to give notice.",
+    "explanation": "Sec. 15 raises the penalty with each offense: ₱50,000 for the first, ₱100,000 for the second and ₱200,000 for the third, each with an imprisonment alternative or both at the court's discretion. ₱50,000 and ₱100,000 are the first and second offense figures, and ₱150,000 assumes equal steps of ₱50,000.",
     "difficulty": "hard",
     "topic": "Electrical engineering law",
-    "reference": "RA 11361, Secs. 7 and 8",
+    "reference": "RA 11361, Sec. 15 (penalties)",
     "category": "theory"
   },
   {
@@ -1049,23 +1023,23 @@
   },
   {
     "id": "mtec-b02-024",
-    "question": "A second-year student helps pull wires at a building site, working under a Registered Master Electrician who is in charge. How does RA 7920 treat the student's work?",
+    "question": "The Board revoked a Registered Master Electrician's certificate. Under RA 7920, how soon after revocation may the Board entertain an application for a new certificate?",
     "options": [
-      "Allowed only if a PEE files a yearly inspection for the student",
-      "Prohibited, since any electrical work needs a license of one's own",
-      "Allowed only after the student gets a six-month special permit",
-      "Exempt from registration, as work of a student under a licensee"
+      "After three years from revocation",
+      "After five years from revocation",
+      "Never, since revocation is final",
+      "After one year from revocation"
     ],
     "answer": 3,
-    "explanation": "Sec. 14 exempts students and apprentices working under a licensee. The law does not require them to be licensed first. The six-month special permit is for foreign experts on special projects, and the yearly inspection rule applies to certain small installations, not to students.",
+    "explanation": "Sec. 30 lets the Board, with the Commission's approval, entertain an application for a new certificate after one year from the date of revocation, for reasons it finds sufficient. Three years is the renewal period of the professional license and five years the period of unpaid fees that leads to delisting. Revocation is not necessarily permanent.",
     "difficulty": "easy",
     "topic": "Electrical engineering law",
-    "reference": "RA 7920, Sec. 14 (exemptions)",
+    "reference": "RA 7920, Sec. 30 (re-issuance of revoked certificates)",
     "category": "theory"
   },
   {
     "id": "mtec-b02-025",
-    "question": "Transformer T1 in the system shown must be taken out for maintenance, and buses L1 and L2 must both stay in service on T2. The units are not to be paralleled. What is the proper switching order?",
+    "question": "Transformer T1 in the system shown must be taken out for maintenance, and buses L1 and L2 must both end up fed from T2. The two units must never be in parallel, and a brief outage on L1 is acceptable. What is the proper switching order?",
     "options": [
       "Open the breakers of T2 first, then close the tie between L1 and L2",
       "Open the tie breaker, then open the breakers on both T1 and on T2",
@@ -1085,7 +1059,7 @@
           "id": "H",
           "x": 4,
           "y": 4,
-          "label": "13.8 kV bus"
+          "label": "13.8 kV"
         },
         {
           "id": "L1",
@@ -1179,18 +1153,18 @@
   },
   {
     "id": "mtec-b02-028",
-    "question": "A customer's rooftop solar inverter is connected to the grid under net metering. The utility opens the feeder for repairs on a sunny day. What should the inverter do, and why?",
+    "question": "A man says a 20 A breaker will protect him from electric shock because it trips on excess current. Which answer corrects him?",
     "options": [
-      "Keep feeding at low power, so that the line stays dry and free of faults",
-      "Keep feeding the grid, so that nearby houses are not left without power",
-      "Raise its output voltage, so that the outage is noticed by the utility",
-      "Stop feeding the grid, so that line workers are not exposed to voltage"
+      "A breaker trips as soon as any current flows through a person",
+      "A 20 A breaker protects a person only when the skin is dry",
+      "A breaker of 15 A instead of 20 A would make contact safe",
+      "A current far below 20 A through the body can already kill"
     ],
     "answer": 3,
-    "explanation": "Anti-islanding protection makes a grid-tied inverter stop exporting when utility power is lost, so a line that crews believe dead is not energized from a roof. Supplying neighbours, raising voltage or trickling power all leave the line live.",
+    "explanation": "A breaker protects wiring and equipment from overload and short circuit. Currents of well under one ampere through the chest can be fatal, far below what trips it. It cannot tell body current from load current, so neither dry skin nor a 15 A rating turns it into shock protection; a residual-current or ground-fault device serves that purpose.",
     "difficulty": "medium",
     "topic": "Electrical safety",
-    "reference": "PEC-194 (net metering rules)",
+    "reference": "Electric shock: breakers protect wiring",
     "category": "theory"
   },
   {
@@ -1228,18 +1202,18 @@
   },
   {
     "id": "mtec-b02-031",
-    "question": "A boom truck touches an overhead power line while its operator is in the cab, and nothing is burning. What should the operator do?",
+    "question": "A hand drill is marked with the double-square symbol and has a two-pin plug with no grounding pin. How should this be understood?",
     "options": [
-      "Step down and walk away with long strides at once",
-      "Stay in the cab and wait until the line is de-energized",
-      "Jump down and hold the truck body to steady the landing",
-      "Climb down slowly while keeping one hand on the cab"
+      "It is defective, since every metal or plastic tool needs one",
+      "It is double insulated, so it is made to be used without one",
+      "It is for DC supply only, so no grounding pin is fitted to it",
+      "It is waterproof, so it can be used safely in standing water"
     ],
     "answer": 1,
-    "explanation": "Inside the cab the operator is at the same potential as the truck, so no current passes through the body. Touching the truck and the ground together puts the full voltage across the person, whether climbing or jumping while holding on. Long strides near the truck create a step voltage.",
+    "explanation": "The double square marks double insulation: two independent barriers keep live parts from anything the user can touch, so no grounding conductor is provided. It does not indicate a DC tool or a waterproof one, and the absence of the third pin is by design, not damage.",
     "difficulty": "medium",
     "topic": "Electrical safety",
-    "reference": "Vehicle contact with overhead lines",
+    "reference": "Portable tools: double insulation",
     "category": "theory"
   },
   {
@@ -1534,18 +1508,18 @@
   },
   {
     "id": "mtec-b02-035",
-    "question": "Under the DOLE safety standard, who makes the annual safety inspection of a workplace's electrical installation?",
+    "question": "An employer buys cheap, unmarked extension reels of unknown make for the shop because they cost half as much. Which employer duty under RA 11058 does this run against?",
     "options": [
-      "The labor office or its authorized representative",
-      "The fire brigade of the city or municipality concerned",
-      "The electric utility that supplies the service drop",
-      "The contractor that first installed the wiring system"
+      "To use approved devices and equipment for the workplace",
+      "To report each new purchase to the labor department",
+      "To let every worker choose the brand of the equipment",
+      "To buy only the most costly equipment on the market"
     ],
     "answer": 0,
-    "explanation": "Rule 1212.04 provides for an annual safety inspection by the labor office or its authorized representative. The utility connects and meters supply, the fire service enforces the Fire Code, and the original contractor has no standing to certify under that rule.",
+    "explanation": "Sec. 4 lists among the employer's duties the use of approved devices and equipment. The Act does not require purchases to be reported, does not give workers the choice of brand, and does not tie approval to price.",
     "difficulty": "easy",
     "topic": "Occupational safety and health",
-    "reference": "PEC-165 (OSHS Rule 1212.04)",
+    "reference": "RA 11058, Sec. 4 (duties of employers)",
     "category": "theory"
   },
   {
@@ -1754,34 +1728,34 @@
   },
   {
     "id": "mtec-b02-044",
-    "question": "An elevator hoistway in a workplace is being rewired with ordinary non-metallic cable tied along the wall. Which wiring does the DOLE safety standard call for, apart from the trailing cables?",
+    "question": "A shop wants to reduce the risk from an exposed terminal board. Which of these measures is an engineering control rather than an administrative control or protective equipment?",
     "options": [
-      "Flexible cord throughout, so that it can follow the movement of the car",
-      "Conductors in any plastic duct, as long as the joints are taped tightly",
-      "Conductors in metal conduit or armoured cable, with live parts enclosed",
-      "Open conductors on insulators, spaced well away from the moving car"
+      "Post a danger sign and a written rule beside the terminals",
+      "Issue insulating gloves to everyone who passes the board",
+      "Fit a fixed cover so that the terminals cannot be touched",
+      "Allow only trained workers to stand near the terminal board"
     ],
     "answer": 2,
-    "explanation": "The standard asks that hoistway wiring be in metal conduit or armoured cable, trailing cables apart, with live parts enclosed against accidental contact. A plastic duct, open conductors on insulators and flexible cord do not give the mechanical protection required beside a moving car.",
+    "explanation": "An engineering control changes the equipment so that the hazard is kept away from people whatever they do, as a fixed cover does. Signs, rules and limiting who may approach are administrative controls, and gloves are protective equipment worn by the person.",
     "difficulty": "medium",
     "topic": "Occupational safety and health",
-    "reference": "PEC-168 (DOLE OSH Standards)",
+    "reference": "Hazard control: engineering controls",
     "category": "theory"
   },
   {
     "id": "mtec-b02-045",
-    "question": "A utility and a plant plan to test equipment at their connection point. The plant's electrician arrives, but no one from the utility has come. Under the Distribution Code, may the work proceed?",
+    "question": "A welding machine is fed through a long extension reel with most of the cord still wound on the drum. The reel becomes too hot to touch although the breaker never trips. What is the remedy?",
     "options": [
-      "Yes, if the plant locks its own side of the connection point",
-      "Yes, if the utility was told of the work a few days earlier",
-      "No, representatives of both parties must be present for it",
-      "Yes, if the plant's electrician writes it up in a safety log"
+      "Fit a larger breaker so that the cord can warm up",
+      "Wrap the drum in tape to hold the heat away from hands",
+      "Unwind the whole cord so that its heat can escape",
+      "Wind the cord tighter so that less of it meets the air"
     ],
     "answer": 2,
-    "explanation": "Work or testing on equipment at a connection point is done only with representatives of both parties present. A log entry, a lock on one side or earlier notice does not stand in for the other party's presence, since that side may still be able to energize the equipment.",
+    "explanation": "A coiled cord traps the heat of its turns, so it can overheat at a current it would carry safely when laid out. Unwinding it, and using a cord sized for the load, cures the cause. A larger breaker removes what protection there is, and tape or tighter winding holds in even more heat.",
     "difficulty": "medium",
     "topic": "Electrical safety",
-    "reference": "PEC-216 (Philippine Distribution Code 7.8.1)",
+    "reference": "Extension cords: heating on the reel",
     "category": "theory"
   },
   {
@@ -1802,18 +1776,18 @@
   },
   {
     "id": "mtec-b02-047",
-    "question": "A motor maker asks for regreasing every $4\\,000$ running hours. The motor runs $16$ hours a day, $6$ days a week. About how often, in weeks, is it due?",
+    "question": "A burnt winding used one round copper wire of 1.20 mm diameter. It is to be rewound with two equal strands in hand that together have the same copper area. What diameter should each strand be?",
     "options": [
-      "41.7 weeks",
-      "27.8 weeks",
-      "35.7 weeks",
-      "250 weeks"
+      "$0.849\\text{ mm}$",
+      "$0.600\\text{ mm}$",
+      "$1.70\\text{ mm}$",
+      "$0.300\\text{ mm}$"
     ],
     "answer": 0,
-    "explanation": "Given: interval 4 000 h; 16 h a day, 6 days a week\nFormula: weeks $=$ interval $/$ weekly running hours\nSubstitution: $4000/(16 \\times 6) = 4000/96$\nAnswer: 41.7 weeks\n35.7 weeks counts all seven days. 27.8 weeks counts 24 hours a day on the six days. 250 weeks divides by the hours in one day only.",
+    "explanation": "Given: one wire of 1.20 mm; two equal strands\nFormula: area goes with diameter squared, so $2d^2 = D^2$ and $d = D/\\sqrt{2}$\nSubstitution: $1.20/1.414$\nAnswer: $0.849\\text{ mm}$\n$0.600\\text{ mm}$ halves the diameter, which gives only half the area. $1.70\\text{ mm}$ multiplies by $\\sqrt{2}$ instead of dividing. $0.300\\text{ mm}$ divides the diameter by four.",
     "difficulty": "medium",
     "topic": "Maintenance and repair of machinery",
-    "reference": "Lubrication: regreasing interval",
+    "reference": "Motor rewinding: parallel strands",
     "category": "problem",
     "math": true
   },
@@ -1835,18 +1809,18 @@
   },
   {
     "id": "mtec-b02-049",
-    "question": "Somewhere along a two-core cable the two copper conductors are shorted together. Each conductor has $7.0\\,\\Omega$ per kilometre, and an ohmmeter across the pair at one end reads $1.68\\,\\Omega$. Taking the short itself as zero resistance, how far away is it?",
+    "question": "Each LED fitting takes 40 W at 0.55 power factor from 230 V. The load on the circuit is to be held to 16 A. What is the most fittings that can be connected?",
     "options": [
-      "$480\\text{ m}$",
-      "$60\\text{ m}$",
-      "$240\\text{ m}$",
-      "$120\\text{ m}$"
+      "92",
+      "51",
+      "27",
+      "50"
     ],
     "answer": 3,
-    "explanation": "Given: 7.0 Ω/km per conductor; reading 1.68 Ω\nFormula: the meter sees out and back, $R = 2 d r$\nSubstitution: $d = 1.68/(2 \\times 7.0) = 0.120$ km\nAnswer: $120\\text{ m}$\n$240\\text{ m}$ counts only one conductor. $60\\text{ m}$ halves the distance a second time. $480\\text{ m}$ multiplies the one-conductor distance by two instead of dividing by two.",
+    "explanation": "Given: 40 W, 230 V, pf 0.55; limit 16 A\nFormula: current per fitting $I = P/(V \\times pf)$; number $=$ limit $/I$, rounded down\nSubstitution: $I = 40/(230 \\times 0.55) = 0.316$ A; $16/0.316 = 50.6$\nAnswer: 50\n92 ignores the power factor. 51 rounds up, which passes 16 A. 27 applies the power factor twice.",
     "difficulty": "medium",
     "topic": "Ohm's law and circuit calculations",
-    "reference": "Cable fault location by resistance",
+    "reference": "Power factor: fittings on a circuit",
     "category": "problem",
     "math": true
   },

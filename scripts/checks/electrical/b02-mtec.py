@@ -10,12 +10,6 @@ def mtec_b02_007():
     return 10 / 0.003 / 1000
 
 
-def mtec_b02_008():
-    from netlist import solve
-    v, i = solve([('V', 'live', 's', 230), ('R', 's', 0, 5), ('R', 'live', 0, 25)])
-    return v['live']
-
-
 def mtec_b02_009():
     ab, bc, ca = 1.70, 2.00, 1.70
     return (ab + ca - bc) / 2
@@ -83,9 +77,15 @@ def mtec_b02_042():
     return 5.5 / 0.85 - 5.5
 
 
+def mtec_b02_008():
+    current = 115 / 100
+    xc = math.sqrt(230**2 - 115**2) / current
+    return 1e6 / (2 * math.pi * 60 * xc)
+
+
 def mtec_b02_047():
-    return 4000 / (16 * 6)
+    return math.sqrt(1.20**2 / 2)
 
 
 def mtec_b02_049():
-    return 1.68 / (2 * 7.0) * 1000
+    return math.floor(16 / (40 / (230 * 0.55)))
