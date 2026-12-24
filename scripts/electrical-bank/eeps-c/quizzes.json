@@ -817,5 +817,806 @@
   "reference": "Transformers: parallel operation",
   "category": "theory",
   "math": true
+ },
+ {
+  "id": "eeps-181",
+  "question": "A $6$-pole, $60\\text{ Hz}$ induction motor runs at $1\\,164\\text{ rpm}$. What is the frequency of its rotor currents?",
+  "options": [
+   "$58.2\\text{ Hz}$",
+   "$60.0\\text{ Hz}$",
+   "$1.80\\text{ Hz}$",
+   "$3.00\\text{ Hz}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $N_s = 120(60)/6 = 1200$ rpm\nFormula: $s = (N_s - N)/N_s$, $f_r = sf$\nSubstitution: $s = 0.03$\nAnswer: $f_r = 1.80$ Hz\n$60.0\\text{ Hz}$ is the stator frequency. $58.2\\text{ Hz}$ uses $(1 - s)f$. $3.00\\text{ Hz}$ takes the slip as $60/1200$.",
+  "difficulty": "easy",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: slip",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-182",
+  "question": "A $4$-pole, $60\\text{ Hz}$ induction motor turns at $1\\,710\\text{ rpm}$. At what speed does the rotor's magnetic field rotate relative to the rotor itself?",
+  "options": [
+   "$3510\\text{ rpm}$",
+   "$90.0\\text{ rpm}$",
+   "$1800\\text{ rpm}$",
+   "$1710\\text{ rpm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N_s = 1800$ rpm, $N = 1710$ rpm\nFormula: rotor currents at slip frequency make a field moving at $sN_s$ on the rotor\nSubstitution: $0.05(1800)$\nAnswer: $90.0$ rpm\n$1800\\text{ rpm}$ is the field speed relative to the stator. $1710\\text{ rpm}$ is the rotor speed. $3510\\text{ rpm}$ adds field and rotor speeds.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: rotating field",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-183",
+  "question": "An induction motor takes $40\\text{ kW}$. Its stator copper loss is $1.5\\text{ kW}$, stator core loss $0.5\\text{ kW}$ and slip $4\\%$. What is the rotor copper loss?",
+  "options": [
+   "$1.46\\text{ kW}$",
+   "$1.60\\text{ kW}$",
+   "$1.58\\text{ kW}$",
+   "$1.52\\text{ kW}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $P_{in} = 40$, stator losses $2$ kW, $s = 0.04$\nFormula: $P_{ag} = P_{in} - P_{stator}$, $P_{cu2} = sP_{ag}$\nSubstitution: $0.04(38)$\nAnswer: $1.52$ kW\n$1.60\\text{ kW}$ applies the slip to the input power. $1.46\\text{ kW}$ applies it to the developed power. $1.58\\text{ kW}$ uses $P_{ag}\\,s/(1 - s)$.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: power flow",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-184",
+  "question": "An induction motor takes $40\\text{ kW}$ with stator copper loss $1.5\\text{ kW}$, core loss $0.5\\text{ kW}$, slip $4\\%$ and friction and windage $0.9\\text{ kW}$. What is its efficiency?",
+  "options": [
+   "$88.9\\%$",
+   "$94.0\\%$",
+   "$91.2\\%$",
+   "$92.8\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $P_{ag} = 38$ kW\nFormula: $P_o = P_{ag}(1 - s) - P_{fw}$\nSubstitution: $36.48 - 0.9 = 35.58$ kW\nAnswer: $89.0\\%$\n$91.2\\%$ leaves out friction and windage. $92.8\\%$ leaves out rotor copper loss. $94.0\\%$ leaves out the stator losses.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-185",
+  "question": "A $6$-pole, $60\\text{ Hz}$ induction motor develops $30\\text{ kW}$ of mechanical power in its rotor at $5\\%$ slip. What electromagnetic torque is produced?",
+  "options": [
+   "$251\\text{ N·m}$",
+   "$83.8\\text{ N·m}$",
+   "$239\\text{ N·m}$",
+   "$26.3\\text{ N·m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $\\omega_s = 2\\pi(1200)/60 = 125.7$ rad/s\nFormula: $T = P_m/\\omega_m = P_m/[(1 - s)\\omega_s]$\nSubstitution: $30\\,000/119.4$\nAnswer: $251$ N·m\n$239\\text{ N·m}$ divides the mechanical power by synchronous speed. $26.3\\text{ N·m}$ divides by rpm. $83.8\\text{ N·m}$ uses the electrical frequency in rad/s.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: torque",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-186",
+  "question": "The per-phase equivalent circuit of an induction motor, magnetizing branch neglected, is shown. At what slip is the developed torque a maximum?",
+  "options": [
+   "$41.7\\%$",
+   "$83.3\\%$",
+   "$20.2\\%$",
+   "$20.8\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $R_1 = 0.3$, $X_1 = X_2 = 0.6$, $R_2 = 0.25\\,\\Omega$\nFormula: $s_m = \\dfrac{R_2}{\\sqrt{R_1^2 + (X_1 + X_2)^2}}$\nSubstitution: $0.25/1.237$\nAnswer: $20.2\\%$\n$20.8\\%$ neglects the stator resistance. $41.7\\%$ uses only the rotor reactance. $83.3\\%$ uses the stator resistance alone.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: maximum torque",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "V"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "0.3 + j0.6 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ],
+     "label": "j0.6 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "0.25/s Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-187",
+  "question": "A motor has a maximum torque of $250\\text{ N}\\cdot\\text{m}$, which occurs at a slip of $0.2$. Neglecting stator impedance, what is its starting torque?",
+  "options": [
+   "$100\\text{ N·m}$",
+   "$50.0\\text{ N·m}$",
+   "$48.1\\text{ N·m}$",
+   "$96.2\\text{ N·m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $s_m = 0.2$, $T_{max} = 250$\nFormula: $\\dfrac{T}{T_{max}} = \\dfrac{2}{s/s_m + s_m/s}$, with $s = 1$\nSubstitution: $2(0.2)/(1 + 0.04) = 0.3846$\nAnswer: $96.2$ N·m\n$50.0\\text{ N·m}$ multiplies $T_{max}$ by $s_m$. $100\\text{ N·m}$ drops the $s_m^2$ term. $48.1\\text{ N·m}$ omits the factor $2$.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: starting torque",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-188",
+  "question": "A $400\\text{ V}$ delta-running motor draws $240\\text{ A}$ line current when started direct on line. What line current does it draw when started in wye?",
+  "options": [
+   "$139\\text{ A}$",
+   "$80.0\\text{ A}$",
+   "$120\\text{ A}$",
+   "$46.2\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $I_{st,\\Delta} = 240$ A\nFormula: wye starting applies $1/\\sqrt3$ voltage to each winding and removes the delta's $\\sqrt3$: line current $= I_{st,\\Delta}/3$\nSubstitution: $240/3$\nAnswer: $80.0$ A\n$139\\text{ A}$ divides only by $\\sqrt3$. $120\\text{ A}$ halves the current. $46.2\\text{ A}$ divides by $\\sqrt3$ three times.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: starting methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-189",
+  "question": "A motor would draw $300\\text{ A}$ if started at full voltage. It is started through an autotransformer on its $65\\%$ tap. What current is drawn from the supply, neglecting magnetizing current?",
+  "options": [
+   "$100\\text{ A}$",
+   "$127\\text{ A}$",
+   "$195\\text{ A}$",
+   "$105\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: tap $k = 0.65$\nFormula: motor current $kI$, line current $k$ times that: $k^2I$\nSubstitution: $0.4225(300)$\nAnswer: $127$ A\n$195\\text{ A}$ is the motor current. $100\\text{ A}$ uses one third, the wye-delta figure. $105\\text{ A}$ uses the untapped fraction.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: starting methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-190",
+  "question": "A wound-rotor motor has a rotor resistance of $0.3\\,\\Omega$ per phase and standstill reactance of $1.2\\,\\Omega$. Neglecting stator impedance, what external resistance per phase gives maximum torque at starting?",
+  "options": [
+   "$0.900\\text{ Ω}$",
+   "$1.50\\text{ Ω}$",
+   "$1.20\\text{ Ω}$",
+   "$0.600\\text{ Ω}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $R_2 = 0.3$, $X_2 = 1.2\\,\\Omega$\nFormula: maximum torque at $s = 1$ when $R_2 + R_x = X_2$\nSubstitution: $1.2 - 0.3$\nAnswer: $0.900\\,\\Omega$\n$1.20\\text{ Ω}$ forgets the rotor's own resistance. $1.50\\text{ Ω}$ adds it instead. $0.600\\text{ Ω}$ is twice the rotor resistance, with no link to the reactance.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: wound rotor",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-191",
+  "question": "The supply voltage of an induction motor falls to $90\\%$ of rated. By what percentage does its starting torque fall?",
+  "options": [
+   "$27.0\\%$",
+   "$81.0\\%$",
+   "$19.0\\%$",
+   "$10.0\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V = 0.9V_r$\nFormula: $T \\propto V^2$\nSubstitution: $1 - 0.81$\nAnswer: $19.0\\%$\n$10.0\\%$ takes torque proportional to voltage. $81.0\\%$ is the torque remaining, not the fall. $27.0\\%$ uses the cube of voltage.",
+  "difficulty": "easy",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: voltage effects",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-192",
+  "question": "Which induction motor design class suits a punch press with a large flywheel and repeated peak loads?",
+  "options": [
+   "Synchronous design, with constant speed at every load",
+   "NEMA design B, with normal torque and low running slip",
+   "NEMA design A, with low slip and high starting current",
+   "NEMA design D, with high starting torque and high slip"
+  ],
+  "answer": 3,
+  "explanation": "A high-slip design D motor slows under each stroke, letting the flywheel give up energy, and has very high starting torque.\nDesigns A and B hold speed closely, so the motor itself would supply each peak. A synchronous motor cannot slow at all and could pull out.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: design classes",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-193",
+  "question": "Torque-speed curves of one wound-rotor motor with three rotor resistances are shown. Which curve has the largest rotor resistance?",
+  "options": [
+   "Curve A",
+   "All three have equal resistance",
+   "Curve B",
+   "Curve C"
+  ],
+  "answer": 3,
+  "explanation": "Added rotor resistance raises the slip at maximum torque without changing the maximum, so the curve peaking at the lowest speed, C, has the most resistance.\nCurve A peaks nearest synchronous speed and has the least resistance, B lies between, and curves with equal resistance would coincide.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: torque-speed characteristic",
+  "category": "theory",
+  "figure": {
+   "type": "plot",
+   "xLabel": "Speed (% of synchronous)",
+   "yLabel": "Torque (% of maximum)",
+   "series": [
+    {
+     "points": [
+      [
+       0,
+       19.8
+      ],
+      [
+       5,
+       20.8
+      ],
+      [
+       10,
+       22.0
+      ],
+      [
+       15,
+       23.2
+      ],
+      [
+       20,
+       24.6
+      ],
+      [
+       25,
+       26.2
+      ],
+      [
+       30,
+       28.0
+      ],
+      [
+       35,
+       30.1
+      ],
+      [
+       40,
+       32.4
+      ],
+      [
+       45,
+       35.2
+      ],
+      [
+       50,
+       38.5
+      ],
+      [
+       55,
+       42.4
+      ],
+      [
+       60,
+       47.1
+      ],
+      [
+       65,
+       52.8
+      ],
+      [
+       70,
+       60.0
+      ],
+      [
+       75,
+       69.0
+      ],
+      [
+       80,
+       80.0
+      ],
+      [
+       85,
+       92.3
+      ],
+      [
+       90,
+       100.0
+      ],
+      [
+       95,
+       80.0
+      ],
+      [
+       100,
+       0.0
+      ]
+     ],
+     "label": "A"
+    },
+    {
+     "points": [
+      [
+       0,
+       55.0
+      ],
+      [
+       5,
+       57.4
+      ],
+      [
+       10,
+       60.0
+      ],
+      [
+       15,
+       62.8
+      ],
+      [
+       20,
+       65.8
+      ],
+      [
+       25,
+       69.0
+      ],
+      [
+       30,
+       72.4
+      ],
+      [
+       35,
+       76.1
+      ],
+      [
+       40,
+       80.0
+      ],
+      [
+       45,
+       84.1
+      ],
+      [
+       50,
+       88.2
+      ],
+      [
+       55,
+       92.3
+      ],
+      [
+       60,
+       96.0
+      ],
+      [
+       65,
+       98.8
+      ],
+      [
+       70,
+       100.0
+      ],
+      [
+       75,
+       98.4
+      ],
+      [
+       80,
+       92.3
+      ],
+      [
+       85,
+       80.0
+      ],
+      [
+       90,
+       60.0
+      ],
+      [
+       95,
+       32.4
+      ],
+      [
+       100,
+       0.0
+      ]
+     ],
+     "label": "B"
+    },
+    {
+     "points": [
+      [
+       0,
+       97.6
+      ],
+      [
+       5,
+       98.5
+      ],
+      [
+       10,
+       99.3
+      ],
+      [
+       15,
+       99.8
+      ],
+      [
+       20,
+       100.0
+      ],
+      [
+       25,
+       99.8
+      ],
+      [
+       30,
+       99.1
+      ],
+      [
+       35,
+       97.9
+      ],
+      [
+       40,
+       96.0
+      ],
+      [
+       45,
+       93.4
+      ],
+      [
+       50,
+       89.9
+      ],
+      [
+       55,
+       85.5
+      ],
+      [
+       60,
+       80.0
+      ],
+      [
+       65,
+       73.4
+      ],
+      [
+       70,
+       65.8
+      ],
+      [
+       75,
+       56.9
+      ],
+      [
+       80,
+       47.1
+      ],
+      [
+       85,
+       36.2
+      ],
+      [
+       90,
+       24.6
+      ],
+      [
+       95,
+       12.5
+      ],
+      [
+       100,
+       0.0
+      ]
+     ],
+     "label": "C"
+    }
+   ],
+   "marks": [
+    {
+     "x": 90,
+     "y": 100,
+     "label": "A"
+    },
+    {
+     "x": 70,
+     "y": 100,
+     "label": "B"
+    },
+    {
+     "x": 20,
+     "y": 100,
+     "label": "C"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-194",
+  "question": "The per-phase equivalent circuit of an induction motor at $3\\%$ slip is shown, with $230\\text{ V}$ applied. What is the magnitude of the rotor current referred to the stator?",
+  "options": [
+   "$7.67\\text{ A}$",
+   "$21.7\\text{ A}$",
+   "$21.1\\text{ A}$",
+   "$22.9\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: rotor branch $10 + j1$, magnetizing $j30$, stator $0.4 + j1\\,\\Omega$\nFormula: find $I_1$, then divide current between $jX_m$ and the rotor branch\nSubstitution: $I_2' = I_1\\,\\dfrac{j30}{10 + j31}$\nAnswer: $19.5$ A\n$22.9\\text{ A}$ is the stator current. $21.7\\text{ A}$ neglects the magnetizing branch altogether. $7.67\\text{ A}$ is the current $230$ V would drive through $X_m$.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: equivalent circuit",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      4,
+      3
+     ],
+     "label": "0.4 + j1 Ω"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "label": "j30 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      4,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ]
+    },
+    {
+     "kind": "impedance",
+     "from": [
+      7,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "label": "10 + j1 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      7,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-195",
+  "question": "Which test of a three-phase induction motor is used mainly to find the combined resistance and leakage reactance?",
+  "options": [
+   "Locked-rotor test at reduced voltage and rated current",
+   "High-potential test from the winding to the motor frame",
+   "Direct current test between two of the stator terminals",
+   "No-load test at rated voltage with the shaft uncoupled"
+  ],
+  "answer": 0,
+  "explanation": "With the rotor blocked, slip is 1 and the low rotor branch dominates, so volts, amps and watts give $R_{eq}$ and $X_{eq}$.\nThe no-load test gives magnetizing and rotational losses. The DC test gives stator resistance only. A high-potential test checks insulation.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Induction machines: testing",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-196",
+  "question": "A hydro turbine runs at $300\\text{ rpm}$ and drives an alternator for a $60\\text{ Hz}$ grid. How many poles must the alternator have?",
+  "options": [
+   "$20$",
+   "$24$",
+   "$48$",
+   "$12$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N = 300$ rpm, $f = 60$ Hz\nFormula: $P = 120f/N$\nSubstitution: $7200/300$\nAnswer: $24$\n$12$ gives the number of pole pairs. $20$ uses $50$ Hz. $48$ uses $240f/N$.",
+  "difficulty": "easy",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: speed and frequency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-197",
+  "question": "A winding has $3$ slots per pole per phase with a slot angle of $20^\\circ$ electrical. What is its distribution factor?",
+  "options": [
+   "$0.844$",
+   "$0.487$",
+   "$0.985$",
+   "$0.960$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $m = 3$, $\\gamma = 20^\\circ$\nFormula: $k_d = \\dfrac{\\sin(m\\gamma/2)}{m\\sin(\\gamma/2)}$\nSubstitution: $0.5/(3 \\times 0.17365)$\nAnswer: $0.960$\n$0.985$ is a pitch factor for one slot of chording. $0.844$ uses the whole angles $m\\gamma$ and $\\gamma$ instead of halves. $0.487$ halves the top angle only.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: winding factors",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-198",
+  "question": "A wye-connected $60\\text{ Hz}$ alternator has $120$ series turns per phase, a winding factor of $0.96$ and a sinusoidal flux of $50\\text{ mWb}$ per pole. What is its no-load line voltage?",
+  "options": [
+   "$1530\\text{ V}$",
+   "$2660\\text{ V}$",
+   "$4600\\text{ V}$",
+   "$1880\\text{ V}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $N = 120$, $k_w = 0.96$, $\\Phi = 0.05$ Wb\nFormula: $E_{ph} = 4.44fNk_w\\Phi$, $E_L = \\sqrt3E_{ph}$\nSubstitution: $E_{ph} = 1534$ V\nAnswer: $2660$ V\n$1530\\text{ V}$ is the phase voltage. $4600\\text{ V}$ multiplies by $3$. $1880\\text{ V}$ treats $4.44fN\\Phi$ as a peak value.",
+  "difficulty": "medium",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: generated voltage",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-199",
+  "question": "The phasor diagram shows a cylindrical-rotor alternator at rated load, with $X_s = 0.80$ pu and armature resistance neglected. What is its voltage regulation?",
+  "options": [
+   "$80.0\\%$",
+   "$64.0\\%$",
+   "$61.2\\%$",
+   "$28.1\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V = 1.0$, $I = 1.0$ pu at $0.8$ power factor lagging\nFormula: $E_f = V + jIX_s$\nSubstitution: $E_f = 1 + 0.8\\angle 53.1^\\circ = 1.48 + j0.64 = 1.612$\nAnswer: $61.2\\%$\n$80.0\\%$ adds the reactive drop arithmetically to $V$. $64.0\\%$ takes the quadrature part $0.64$ as the rise. $28.1\\%$ puts $I$ in phase with $V$.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: voltage regulation",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "phasor",
+   "phasors": [
+    {
+     "mag": 10,
+     "angle": 0,
+     "label": "V"
+    },
+    {
+     "mag": 7,
+     "angle": -36.9,
+     "label": "I"
+    },
+    {
+     "mag": 8,
+     "angle": 53.1,
+     "label": "jIXs",
+     "from": "V"
+    },
+    {
+     "mag": 16.12,
+     "angle": 23.4,
+     "label": "Ef"
+    }
+   ],
+   "arcs": [
+    {
+     "from": 0,
+     "to": -36.9,
+     "label": "36.9°"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-200",
+  "question": "A cylindrical-rotor alternator with $X_s = 0.80$ pu and negligible resistance supplies rated current at $0.80$ power factor leading and rated voltage. What is its voltage regulation?",
+  "options": [
+   "$-17.5\\%$",
+   "$-48.0\\%$",
+   "$61.2\\%$",
+   "$17.5\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $I = 1\\angle 36.9^\\circ$ pu\nFormula: $E_f = V + jIX_s$\nSubstitution: $E_f = 0.52 + j0.64$, magnitude $0.825$ pu\nAnswer: $-17.5\\%$\n$61.2\\%$ is the value for a lagging power factor. $-48.0\\%$ takes only the in-phase part, $0.52$, as $E_f$. $17.5\\%$ loses the negative sign.",
+  "difficulty": "hard",
+  "topic": "Electrical machines 2: AC machines",
+  "reference": "Synchronous machines: voltage regulation",
+  "category": "problem",
+  "math": true
  }
 ]

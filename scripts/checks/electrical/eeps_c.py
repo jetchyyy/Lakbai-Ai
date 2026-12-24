@@ -123,3 +123,99 @@ def eeps_178():
 def eeps_179():
     z1, z2 = 0.04 / 200, 0.05 / 300
     return 400 * z2 / (z1 + z2)
+
+
+def eeps_181():
+    ns = 120 * 60 / 6
+    return (ns - 1164) / ns * 60
+
+
+def eeps_182():
+    ns = 120 * 60 / 4
+    n = 1710
+    rotor_field_wrt_rotor = ns - n
+    return rotor_field_wrt_rotor
+
+
+def eeps_183():
+    pag = 40 - 1.5 - 0.5
+    return pag * 0.04
+
+
+def eeps_184():
+    pag = 40 - 1.5 - 0.5
+    pout = pag * (1 - 0.04) - 0.9
+    return pout / 40 * 100
+
+
+def eeps_185():
+    ws = 2 * pi * 1200 / 60
+    pm, w = 30e3, ws * (1 - 0.05)
+    return pm / w
+
+
+def _rotor_power(s):
+    _, i = solve([('V', 'a', 0, 230), ('R', 'a', 'b', 0.3 + 0.6j), ('R', 'b', 0, 0.25 / s + 0.6j)])
+    return abs(i[2]) ** 2 * 0.25 / s
+
+
+def eeps_186():
+    return _peak(_rotor_power, 1e-3, 1.0) * 100
+
+
+def eeps_187():
+    torque = lambda s: (0.2 / s) / ((0.2 / s) ** 2 + 1.0)      # stator impedance neglected, X = 1, R = 0.2
+    sm = _peak(torque, 1e-3, 1.0)
+    return 250 * torque(1.0) / torque(sm)
+
+
+def eeps_188():
+    z = 400 / (240 / sqrt(3))                       # per-phase standstill impedance of the delta winding
+    return (400 / sqrt(3)) / z
+
+
+def eeps_189():
+    motor = 0.65 * 300
+    return motor * 0.65
+
+
+def eeps_190():
+    xr, r2 = 1.2, 0.3
+    torque = lambda rx: ((r2 + rx)) / ((r2 + rx) ** 2 + xr ** 2)
+    return _peak(torque, 0.0, 10.0)
+
+
+def eeps_191():
+    return (1 - 0.9 ** 2) * 100
+
+
+def eeps_194():
+    _, i = solve([('V', 'a', 0, 230), ('R', 'a', 'b', 0.4 + 1j), ('R', 'b', 0, 30j), ('R', 'b', 0, 0.3 / 0.03 + 1j)])
+    return abs(i[3])
+
+
+def eeps_196():
+    return 2 * 60 / (300 / 60)
+
+
+def eeps_197():
+    q, gamma = 3, radians(20)
+    total = sum(cmath.exp(1j * k * gamma) for k in range(q))
+    return abs(total) / q
+
+
+def eeps_198():
+    ph = 4.44 * 0.96 * 60 * 0.05 * 120
+    return abs(ph - ph * cmath.exp(-2j * pi / 3)) 
+
+
+def eeps_199():
+    i = polar(1.0, -degrees(acos(0.8)))
+    e = 1.0 + i * 1j * 0.8
+    return (abs(e) - 1.0) * 100
+
+
+def eeps_200():
+    i = polar(1.0, degrees(acos(0.8)))
+    e = 1.0 + i * 1j * 0.8
+    return (abs(e) - 1.0) * 100
