@@ -1,6 +1,6 @@
 # Electrical Engineer (REE) and Master Electrician (RME) tracks: design
 
-Date: 2026-12-24. Status: **draft, waiting for the owner's approval.**
+Date: 2026-12-24. Status: approved 2026-12-24 ("build everything"), being built. Team: 1 researcher, 1 writer, 1 fact-checker (Claude below Opus + Antigravity), Opus orchestrates and builds the app parts.
 
 ## Why
 
