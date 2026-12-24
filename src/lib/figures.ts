@@ -283,7 +283,7 @@ function check(f: Figure): string[] {
       break;
     }
     case 'picture':
-      need(/^\/civil\/[a-z0-9-]+\.webp$/.test(f.src), 'picture path is wrong');
+      need(/^\/civil\/[a-z0-9-]+\.(webp|svg)$/.test(f.src), 'picture path is wrong');
       need(typeof f.alt === 'string' && f.alt.length > 10, 'picture needs an alt text');
       break;
     default:

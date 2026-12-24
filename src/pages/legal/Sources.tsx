@@ -4,7 +4,7 @@ import { BookMarked, Bot, Flag } from 'lucide-react';
 import { LegalPage, Short, type LegalSection } from '../../components/legal/LegalPage';
 import { DPO_EMAIL } from '../../lib/auth';
 
-const SOURCES_UPDATED = 'December 23, 2026';
+const SOURCES_UPDATED = 'December 24, 2026';
 const site = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
 
 const sections: LegalSection[] = [
@@ -28,6 +28,11 @@ const sections: LegalSection[] = [
           Secondary majors, with the test lengths, times and the passing rule (a 75% average with no test below 50%) as reported from
           PRC announcements. The PRC website could not be opened while we built this, so these details come from published summaries
           and may be updated.
+        </p>
+        <p>
+          The Civil Engineering (CELE) topics follow the three subjects of the <strong>Board of Civil Engineering</strong>, with the
+          item counts, times and weights in PRC&rsquo;s 2026 exam programs and Board Resolution No. 1, Series of 2026. We could not open
+          the detailed Table of Specifications, so how the items are spread over the topics is our best estimate.
         </p>
         <p>
           The NCLEX-RN topics follow the four Client Needs categories of the <strong>NCSBN NCLEX-RN Test Plan</strong>.
@@ -55,6 +60,7 @@ const sections: LegalSection[] = [
           <li><strong>Nursing (NLE):</strong> RA 9173 (the Philippine Nursing Act); programs and issuances of the {site('https://doh.gov.ph', 'Department of Health')}, such as the immunization program, IMCI and essential newborn care; laws such as the Universal Health Care Act (RA 11223) and the Mental Health Act (RA 11036); {site('https://www.who.int', 'WHO')} guidelines; and standard nursing textbooks for medical-surgical, maternal and child, community health and psychiatric nursing. Where Philippine and foreign guidance differ, we follow the Philippine guidance.</li>
           <li><strong>NCLEX-RN:</strong> the {site('https://www.ncsbn.org', 'NCSBN')} NCLEX-RN Test Plan and US nursing practice standards, such as CDC isolation guidance, The Joint Commission safety goals and RN, LPN and UAP scope of practice.</li>
           <li><strong>Teachers (LET):</strong> RA 7836 (the Philippine Teachers Professionalization Act) and its amendment RA 9293; the Code of Ethics for Professional Teachers; education laws such as RA 9155, RA 10533 (K to 12), RA 10157, RA 10912 and RA 11476; DepEd orders and the K to 12 and MATATAG curricula from the {site('https://www.deped.gov.ph', 'Department of Education')}; CHED policies for teacher education programs from the {site('https://ched.gov.ph', 'Commission on Higher Education')}; TESDA training regulations for TLE and TVTEd; standard references on learning theories and teaching methods; and, for Filipino, the {site('https://kwf.gov.ph', 'Komisyon sa Wikang Filipino')} rules on spelling and grammar. Filipino items are written in Filipino.</li>
+          <li><strong>Civil Engineering (CELE):</strong> standard engineering methods taught in civil engineering programs; the concrete and steel design rules of the National Structural Code of the Philippines (NSCP 2015), checked against the American ACI 318-14 and AISC 360 codes it is based on; ASTM test methods; and Philippine laws such as RA 11058 on construction safety. The drawings are our own, and a few pictures were made with AI.</li>
         </ul>
         <p>
           When we couldn&rsquo;t open an official document, we used summaries from accounting firms, law firms and news reports. This
@@ -84,11 +90,11 @@ const sections: LegalSection[] = [
     title: 'What to keep in mind',
     body: (
       <ul>
-        <li><strong>Mistakes can still happen.</strong> AI can be wrong, and a licensed CPA, lawyer, nurse or teacher has not reviewed every item.</li>
+        <li><strong>Mistakes can still happen.</strong> AI can be wrong, and a licensed CPA, lawyer, nurse, teacher or engineer has not reviewed every item.</li>
         <li><strong>Laws and standards change.</strong> If Lakbai AI and the official text disagree, follow the official text.</li>
         <li><strong>These are practice questions.</strong> They are not official PRC questions, and we can&rsquo;t promise that similar ones will appear on your exam.</li>
         <li><strong>Lakbai AI is independent.</strong> We are not connected with or endorsed by the PRC, the Board of Accountancy, the Board of Nursing, the Board for Professional Teachers, NCSBN or the other exam bodies named here. NCLEX®, NCLEX-RN® and Next Generation NCLEX® are registered trademarks of the National Council of State Boards of Nursing, Inc. (NCSBN).</li>
-        <li><strong>Lakbai AI is for studying.</strong> Please don&rsquo;t use it as tax, legal, accounting or medical advice. In real patient care, follow your hospital&rsquo;s protocols and a doctor&rsquo;s orders.</li>
+        <li><strong>Lakbai AI is for studying.</strong> Please don&rsquo;t use it as tax, legal, accounting, medical or engineering design advice. In real patient care, follow your hospital&rsquo;s protocols and a doctor&rsquo;s orders.</li>
         <li><strong>Lab values vary.</strong> Normal ranges differ a little between laboratories and textbooks. We use commonly taught adult ranges.</li>
       </ul>
     ),

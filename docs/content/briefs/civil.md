@@ -253,7 +253,7 @@ Then one or two sentences: which mistake gives EACH of the three wrong options.
 - Labels are plain text (`12 kN/m`, `γ = 17 kN/m³`), not LaTeX.
 
 ## Picture items
-`{"type": "picture", "src": "/civil/<name>.webp", "alt": "..."}` shows a generated picture, for `theory` items only
+`{"type": "picture", "src": "/civil/<name>.webp", "alt": "..."}` (or `.svg`) shows a picture or drawing, for `theory` items only
 ("Which equipment is shown?"). Never use a picture for anything with a dimension, value, label or text. The file name
 and `alt` must not name the answer (`/civil/cmst-376.webp`; alt: "A tracked machine with a long boom and a bucket").
 

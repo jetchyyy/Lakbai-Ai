@@ -128,7 +128,7 @@ export interface PlotFigure extends FigureBase {
 /** A picture (equipment, instrument, material, test) for "what is shown?" items. Never for anything with dimensions. */
 export interface PictureFigure extends FigureBase {
   type: 'picture';
-  /** `/civil/<name>.webp` in public/. The name must not give away the answer. */
+  /** `/civil/<name>.webp` or `.svg` in public/. The name must not give away the answer. */
   src: string;
   /** What can be seen, without naming the answer. */
   alt: string;
