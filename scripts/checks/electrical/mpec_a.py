@@ -58,3 +58,36 @@ def mpec_067():
 
 def mpec_068():
     return 0.8 * 30
+
+
+def mpec_073():
+    return 40 * 0.80
+
+
+def mpec_074():
+    return 55 * 0.70
+
+
+def mpec_075():
+    conductors = 2 * 3  # neutrals carrying only unbalance are not counted
+    return 45 * (0.80 if 4 <= conductors <= 6 else 0.70)
+
+
+def mpec_079():
+    return 360 - (90 + 90 + 45 + 45 + 30)
+
+
+def mpec_081():
+    return 8 * 80
+
+
+def mpec_082():
+    return 6 * 65
+
+
+def mpec_085():
+    return int(0.20 * 100 * 100 // 33)
+
+
+def mpec_086():
+    return 0.75 * 15000

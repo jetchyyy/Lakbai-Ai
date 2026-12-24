@@ -1086,5 +1086,325 @@
   "topic": "Wiring and protection",
   "reference": "PEC-041 (PEC)",
   "category": "problem"
+ },
+ {
+  "id": "mpec-069",
+  "question": "At each outlet, junction and switch point, how much free conductor should you leave for making splices or connections?",
+  "options": [
+   "At least 75 mm",
+   "At least 100 mm",
+   "At least 150 mm",
+   "At least 300 mm"
+  ],
+  "answer": 2,
+  "explanation": "At least 150 mm of free conductor is left at each outlet, junction and switch point.\n75 mm and 100 mm leave too little to make a proper joint, and 300 mm is double the stated minimum.",
+  "difficulty": "easy",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-083 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-070",
+  "question": "A helper finds that two wires are too short to reach the next box, so they plan to splice them inside the conduit and tape the joint well. What is correct?",
+  "options": [
+   "Splice inside the conduit is fine if the joint is taped and then soldered",
+   "Splice inside the conduit is fine if it is near an end that can be opened",
+   "Splice inside the conduit is fine if the conduit is one size larger",
+   "Splice only in a box or other accessible enclosure, never inside the conduit"
+  ],
+  "answer": 3,
+  "explanation": "Conductors in raceways are continuous between outlets and boxes; splices are made only in boxes or other accessible enclosures.\nSoldering and taping do not make a buried joint accessible, being near an end does not make it an enclosure, and a larger conduit does not change the rule.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-084 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-071",
+  "question": "A rewinder wants to pull solid 14 mm² conductors into a conduit because solid is easier to terminate. What should you tell them?",
+  "options": [
+   "Solid is fine in raceways up to 30 mm² if the run is short",
+   "Solid is fine in raceways whenever the insulation is THHN",
+   "Conductors of 8.0 mm² and larger in raceways must be stranded",
+   "Only conductors above 50 mm² in raceways must be stranded"
+  ],
+  "answer": 2,
+  "explanation": "Conductors of 8.0 mm² and larger in raceways are stranded, so a solid 14 mm² wire is not acceptable.\nThere is no allowance up to 30 mm² for short runs, THHN insulation does not change the construction rule, and 50 mm² is the parallel-conductor figure, not this one.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-086 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-072",
+  "question": "A crew plans to run two 30 mm² conductors in parallel for each phase of a feeder to avoid buying one larger wire. Is this permitted?",
+  "options": [
+   "Yes, any size may be paralleled if the two wires are the same length",
+   "No, conductors in parallel are permitted only in 50 mm² and larger",
+   "Yes, sizes of 8.0 mm² and larger may be paralleled in a raceway",
+   "No, parallel conductors are never permitted for feeders at all"
+  ],
+  "answer": 1,
+  "explanation": "Conductors in parallel are permitted only in sizes of 50 mm² and larger, so 30 mm² is too small.\nEqual length alone does not allow small sizes, 8.0 mm² is the stranding figure, and parallel runs are allowed from 50 mm² up.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-087 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-073",
+  "question": "A raceway holds 6 current-carrying conductors. Each has a table ampacity of 40 A, and the adjustment factor for 4 to 6 current-carrying conductors is 80%. What is the adjusted ampacity of each?",
+  "options": [
+   "28 A",
+   "40 A",
+   "32 A",
+   "50 A"
+  ],
+  "answer": 2,
+  "explanation": "Given: table ampacity 40 A; 6 current-carrying conductors; factor 80%\nFormula: adjusted ampacity = table ampacity x factor\nSubstitution: 40 x 0.80\nAnswer: 32 A\n28 A uses the 70% factor meant for 7 to 9 conductors. 40 A ignores the adjustment. 50 A divides by 0.80 instead of multiplying.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-089 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-074",
+  "question": "Eight current-carrying conductors share one conduit. The factor is 80% for 4 to 6 and 70% for 7 to 9 current-carrying conductors. Each conductor has a table ampacity of 55 A. What is the adjusted ampacity?",
+  "options": [
+   "44.0 A",
+   "38.5 A",
+   "55.0 A",
+   "78.6 A"
+  ],
+  "answer": 1,
+  "explanation": "Given: table ampacity 55 A; 8 current-carrying conductors\nFormula: adjusted ampacity = table ampacity x factor for 7 to 9 conductors (70%)\nSubstitution: 55 x 0.70\nAnswer: 38.5 A\n44.0 A uses the 80% factor for 4 to 6. 55.0 A makes no adjustment. 78.6 A divides by 0.70 instead of multiplying.",
+  "difficulty": "hard",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-090 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-075",
+  "question": "One conduit holds two three-phase, 4-wire circuits. Each neutral carries only the unbalanced current. Table ampacity of each conductor is 45 A. The factor is 80% for 4 to 6 and 70% for 7 to 9 current-carrying conductors. Find the adjusted ampacity.",
+  "options": [
+   "31.5 A",
+   "45 A",
+   "56.3 A",
+   "36 A"
+  ],
+  "answer": 3,
+  "explanation": "Given: 2 circuits of 3 phases + 1 neutral; neutrals carry unbalanced current only; table 45 A\nFormula: count current-carrying conductors (neutrals not counted), then apply the factor\nSubstitution: 2 x 3 = 6 conductors; 45 x 0.80\nAnswer: 36 A\n31.5 A counts both neutrals, making 8 conductors at 70%. 45 A applies no factor although 6 is more than three. 56.3 A divides by 0.80 instead of multiplying.",
+  "difficulty": "hard",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-091 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-076",
+  "question": "The wiring of a boiler room runs where the air is often 45 °C. The ampacity table you are using assumes 30 °C. What must you do?",
+  "options": [
+   "Use the table value as is, since the insulation can stand any heat",
+   "Apply a factor that raises the current, since warm wire conducts better",
+   "Apply an ambient correction factor that lowers the allowable current",
+   "Use the table value as is, unless more than three wires share a pipe"
+  ],
+  "answer": 2,
+  "explanation": "Ampacity tables are based on 30 °C ambient, and hotter surroundings need a correction factor that reduces the allowable current.\nInsulation has a temperature limit, warm copper has higher resistance, and the ambient correction applies whether or not there is also a grouping adjustment.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-092 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-077",
+  "question": "What temperature rating does THHN insulation have?",
+  "options": [
+   "60 °C",
+   "75 °C",
+   "105 °C",
+   "90 °C"
+  ],
+  "answer": 3,
+  "explanation": "THHN is a 90 °C rated insulation.\n60 °C and 75 °C are ratings of other, lower-temperature insulation types, and 105 °C is higher than THHN's rating.",
+  "difficulty": "easy",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-094 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-078",
+  "question": "Which insulation pair is suitable for a wet location, such as a run to an outdoor pump buried in conduit?",
+  "options": [
+   "THW and THWN",
+   "THHN and TFN",
+   "THHN and TF",
+   "TF and TFN"
+  ],
+  "answer": 0,
+  "explanation": "THW and THWN are insulation types suitable for wet locations.\nThe other pairs include types not listed as suitable for wet use; THHN is named for its 90 °C rating, not as a wet-location type.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-095 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-079",
+  "question": "A run between two pull points has two 90° bends, two 45° bends and one 30° offset bend already made. How many more degrees of bend may be added before another pull point is needed?",
+  "options": [
+   "90°",
+   "60°",
+   "30°",
+   "150°"
+  ],
+  "answer": 1,
+  "explanation": "Given: bends 90 + 90 + 45 + 45 + 30; limit 360° between pull points\nFormula: remaining = 360 - sum of bends\nSubstitution: 360 - 300\nAnswer: 60°\n90° ignores the 30° bend. 30° counts the 30° bend twice. 150° ignores one 90° bend.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-097 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-080",
+  "question": "A conduit run from a panel to a motor needs five 90° bends. What must you do to stay within the code?",
+  "options": [
+   "Add a pull point, since 450° exceeds the 360° allowed between pull points",
+   "Pull it through as is, since five quarter bends are within four per run",
+   "Use larger conduit, since the limit of bends depends on the pipe size",
+   "Use bends of wider radius, since only sharp bends count toward the total"
+  ],
+  "answer": 0,
+  "explanation": "A run between pull points may not total more than 360° of bends; five 90° bends total 450°, so another pull point is needed.\nFive quarter bends are more than four, the limit does not change with pipe size, and wide-radius bends count the same.",
+  "difficulty": "hard",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-097 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-081",
+  "question": "A straight pull through a pull box uses a largest raceway of 80 mm trade size. What minimum box length is required for a straight pull?",
+  "options": [
+   "480 mm",
+   "320 mm",
+   "640 mm",
+   "800 mm"
+  ],
+  "answer": 2,
+  "explanation": "Given: largest trade size 80 mm; straight pull\nFormula: length not less than 8 x trade size\nSubstitution: 8 x 80\nAnswer: 640 mm\n480 mm uses the 6 times figure for angle or U pulls. 320 mm uses 4 times. 800 mm uses 10 times.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-098 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-082",
+  "question": "In a pull box where the conductors turn a corner, the largest raceway is 65 mm trade size. What is the minimum distance from that raceway entry to the opposite wall?",
+  "options": [
+   "390 mm",
+   "260 mm",
+   "520 mm",
+   "650 mm"
+  ],
+  "answer": 0,
+  "explanation": "Given: largest trade size 65 mm; angle pull\nFormula: distance not less than 6 x trade size\nSubstitution: 6 x 65\nAnswer: 390 mm\n260 mm uses 4 times. 520 mm uses 8 times, the straight-pull figure. 650 mm uses 10 times.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-099 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-083",
+  "question": "You are strapping an EMT run into a new ceiling. How close to each box, cabinet or fitting must it be securely fastened?",
+  "options": [
+   "Within 300 mm",
+   "Within 1,500 mm",
+   "Within 3,000 mm",
+   "Within 900 mm"
+  ],
+  "answer": 3,
+  "explanation": "EMT is securely fastened within 900 mm of each box, cabinet or fitting.\n300 mm is stricter than the rule, 1,500 mm is too far, and 3,000 mm is the support interval used for rigid metal conduit.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-101 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-084",
+  "question": "A straight run of rigid metal conduit is supported by clamps spaced 4.5 m apart, with no table allowance for longer spans. What is wrong?",
+  "options": [
+   "Supports must be no more than 900 mm apart",
+   "Supports must be no more than 1,500 mm apart",
+   "Supports must be no more than 3,000 mm apart",
+   "Supports must be no more than 6,000 mm apart"
+  ],
+  "answer": 2,
+  "explanation": "Rigid metal conduit is supported at intervals not over 3,000 mm unless a table allows longer, so 4,500 mm spacing is too wide.\n900 mm is the fastening distance near a box for EMT, 1,500 mm has no basis in this rule, and 6,000 mm would allow the very spacing that is wrong.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-102 (PEC)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-085",
+  "question": "A square wireway 100 mm by 100 mm inside will carry conductors of 33 mm² total area each, including insulation. Conductors may fill no more than 20% of the cross-section. What is the most conductors it can hold?",
+  "options": [
+   "75",
+   "227",
+   "60",
+   "303"
+  ],
+  "answer": 2,
+  "explanation": "Given: wireway 100 mm x 100 mm; 33 mm² per conductor; 20% fill\nFormula: number = 0.20 x area / conductor area, rounded down\nSubstitution: 0.20 x 10,000 = 2,000 mm²; 2,000 / 33 = 60.6\nAnswer: 60\n75 uses 25% fill. 227 uses the 75% figure that applies to splices and taps. 303 fills the whole cross-section.",
+  "difficulty": "hard",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-104 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-086",
+  "question": "Splices and taps will be made at one point in a gutter of 15,000 mm² cross-section. What is the largest area they, with the conductors there, may fill at that point?",
+  "options": [
+   "3,000 mm²",
+   "11,250 mm²",
+   "9,000 mm²",
+   "15,000 mm²"
+  ],
+  "answer": 1,
+  "explanation": "Given: gutter area 15,000 mm²; splices and taps may fill no more than 75%\nFormula: maximum area = 0.75 x gutter area\nSubstitution: 0.75 x 15,000\nAnswer: 11,250 mm²\n3,000 mm² uses the 20% limit for conductors in a wireway. 9,000 mm² uses 60%. 15,000 mm² fills the gutter completely.",
+  "difficulty": "hard",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-105 (PEC)",
+  "category": "problem"
+ },
+ {
+  "id": "mpec-087",
+  "question": "A crew wants to use Type UF cable as the service-entrance cable of a small store because a spool of it is left over. What is your answer?",
+  "options": [
+   "Yes, Type UF may serve if the run is enclosed in a conduit",
+   "Yes, Type UF may serve any service that is below 250 V",
+   "Yes, Type UF may serve as long as it is buried deeply",
+   "No, Type UF is not to be used as service-entrance cable"
+  ],
+  "answer": 3,
+  "explanation": "Type UF cable is not used as service-entrance cable.\nA conduit, a low voltage or deep burial does not turn it into service-entrance cable.",
+  "difficulty": "medium",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-107 (PEC Part 1: 2017)",
+  "category": "theory"
+ },
+ {
+  "id": "mpec-088",
+  "question": "Which cable type is made for underground service entrance?",
+  "options": [
+   "Type USE",
+   "Type UF",
+   "Type MC",
+   "Type TW"
+  ],
+  "answer": 0,
+  "explanation": "Type USE is the cable for underground service entrance.\nType UF is not used as service-entrance cable, Type MC is a metal-clad cable not named for this, and TW is a moisture-resistant thermoplastic wire insulation.",
+  "difficulty": "easy",
+  "topic": "Wiring methods and materials",
+  "reference": "PEC-108 (PEC Part 1: 2017)",
+  "category": "theory"
  }
 ]
