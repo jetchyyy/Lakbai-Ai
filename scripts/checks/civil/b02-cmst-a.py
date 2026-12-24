@@ -110,10 +110,10 @@ def cmst_b02_016():
 
 
 def cmst_b02_017():
-    clean = 1.0
-    for i in range(5):
-        clean *= (16 - i) / (20 - i)
-    return 100 * (1 - clean)
+    n = 1
+    while 1 - 0.20**n < 0.995:
+        n += 1
+    return n
 
 
 def cmst_b02_018():

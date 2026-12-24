@@ -333,18 +333,18 @@
  },
  {
   "id": "cmst-b02-017",
-  "question": "A delivery of $20$ precast drain covers contains $4$ cracked ones. An inspector picks $5$ covers at random, without replacement, and rejects the delivery if any of them is cracked. What is the probability that the delivery is rejected?",
+  "question": "A gas detector in a tunnel heading sounds during a leak with probability $0.80$. Several identical detectors, working independently, will be installed. What is the least number needed so that, during a leak, at least one sounds with a probability of $99.5\\%$ or more?",
   "options": [
-   "$67.2\\%$",
-   "$28.2\\%$",
-   "$47.0\\%$",
-   "$71.8\\%$"
+   "$3\\text{ detectors}$",
+   "$24\\text{ detectors}$",
+   "$2\\text{ detectors}$",
+   "$4\\text{ detectors}$"
   ],
   "answer": 3,
-  "explanation": "Given: $N = 20$, $4$ cracked; sample $n = 5$ without replacement\nFormula: $P(X \\ge 1) = 1 - \\dfrac{\\binom{16}{5}}{\\binom{20}{5}}$\nSubstitution: $1 - \\dfrac{4368}{15\\,504} = 1 - 0.282$\nAnswer: $71.8\\%$.\n$67.2\\%$ treats the picks as made with replacement, $1 - 0.8^5$. $28.2\\%$ is the chance the delivery is accepted. $47.0\\%$ is the chance of exactly one cracked cover.",
+  "explanation": "Given: each detector fails to sound with probability $0.20$; target $0.995$\nFormula: $1 - 0.20^n \\ge 0.995$, so $n \\ge \\dfrac{\\ln 0.005}{\\ln 0.20}$\nSubstitution: $n \\ge \\dfrac{-5.298}{-1.609} = 3.29$\nAnswer: $4\\text{ detectors}$.\n$3$ rounds down and reaches only $99.2\\%$. $24$ uses the chance of sounding, $0.80^n \\le 0.005$, instead of the chance of failing. $2$ aims for $95\\%$.",
   "difficulty": "medium",
   "topic": "Probability and statistics",
-  "reference": "Probability: sampling without replacement (hypergeometric)",
+  "reference": "Probability of at least one success in independent trials",
   "category": "problem",
   "math": true
  },
