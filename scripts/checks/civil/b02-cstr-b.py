@@ -29,7 +29,7 @@ def cstr_b02_041():
 def cstr_b02_042():
     Ab = pi*20**2/4
     tension = (60-24)*10*400
-    block = min(0.6*400*2*(80-1.5*24)*10 + tension, 0.6*248*2*80*10 + tension)
+    block = min(0.6*400*2*(90-1.5*24)*10 + tension, 0.6*248*2*90*10 + tension)
     return min(0.9*248*1700, 0.75*400*(170-48)*10, 0.75*372*Ab*4, 0.75*block)/1000
 
 
@@ -48,7 +48,8 @@ def cstr_b02_045():
 
 
 def cstr_b02_046():
-    return _solve(lambda x: 2.7-(2.2*x+3.4*(1-x)), 0, 1)*100
+    k = 0.93 + (0.96-0.93)*(140/100-1.25)/(1.50-1.25)
+    return k*215e3/(pi*100**2/4)
 
 
 def cstr_b02_047():
@@ -56,7 +57,7 @@ def cstr_b02_047():
     def C(a):  # outer block minus the hollow core
         return 0.85*28*(400*a - 240*max(0, a-80))
     a = _solve(lambda a: C(a)-T, 1, 500)
-    M = 0.85*28*400*a*(530-a/2) - 0.85*28*240*(a-80)*(530-80-(a-80)/2)
+    M = 0.85*28*400*a*(540-a/2) - 0.85*28*240*(a-80)*(540-80-(a-80)/2)
     return 0.9*M/1e6
 
 
@@ -71,10 +72,9 @@ def cstr_b02_049():
 
 
 def cstr_b02_050():
-    top, bot = 4*pi*16**2, 4*pi*10**2
-    q = 0.85*28
-    forces = [(q*350*600, 300), (top*(415-q), 70), (bot*(415-q), 530)]
-    return sum(f*y for f, y in forces)/sum(f for f, _ in forces)
+    qu, phivc = 2200/3.0**2, 0.75*0.33*sqrt(21)*1000  # kPa
+    d = _solve(lambda d: phivc*4*(0.4+d)*d - qu*(9-(0.4+d)**2), 0.05, 2)
+    return d*1000
 
 
 def cstr_b02_051():
@@ -89,10 +89,7 @@ def cstr_b02_052():
 
 
 def cstr_b02_053():
-    As = 8*pi*25**2/4
-    Ac = 160000-As
-    strain = 1600e3/(Ac + 9*As)  # stress in concrete
-    return 9*strain
+    return 240e3/(0.75*0.60*415)
 
 
 def cstr_b02_054():
@@ -195,5 +192,5 @@ def cstr_b02_071():
 
 def cstr_b02_072():
     As = 6*pi*32**2/4
-    c = _solve(lambda c: 0.85*21*0.85*c*250 - As*600*(400-c)/c, 1, 399)
+    c = _solve(lambda c: 0.85*21*0.85*c*300 - As*600*(400-c)/c, 1, 399)
     return As*600*(400-c)/c*(400-0.85*c/2)/1e6

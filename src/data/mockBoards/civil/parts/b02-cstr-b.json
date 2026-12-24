@@ -72,15 +72,15 @@
  },
  {
   "id": "cstr-b02-042",
-  "question": "The single-shear lap joint shown joins a $170 \\times 10\\text{ mm}$ A36 plate ($F_y = 248$, $F_u = 400\\text{ MPa}$) with four $20\\text{ mm}$ A325-N bolts ($F_{nv} = 372\\text{ MPa}$). Hole width for net area is $24\\text{ mm}$; end distance $30$, pitch $50$, gage $60\\text{ mm}$; block shear has $U_{bs} = 1$. Bearing is adequate. By LRFD, what is the design tensile strength of the joint?",
+  "question": "The single-shear lap joint shown joins a $170 \\times 10\\text{ mm}$ A36 plate ($F_y = 248$, $F_u = 400\\text{ MPa}$) with four $20\\text{ mm}$ A325-N bolts ($F_{nv} = 372\\text{ MPa}$). Hole width for net area is $24\\text{ mm}$; end distance $30$, pitch $60$, gage $60\\text{ mm}$; block shear has $U_{bs} = 1$. Bearing is adequate. By LRFD, what is the design tensile strength of the joint?",
   "options": [
-   "$266\\text{ kN}$",
+   "$302\\text{ kN}$",
    "$351\\text{ kN}$",
    "$379\\text{ kN}$",
    "$366\\text{ kN}$"
   ],
   "answer": 0,
-  "explanation": "Given: $A_g = 1700$, $A_n = 1220\\text{ mm}^2$; shear planes $80\\text{ mm}$ long\nFormula: yield $0.90 F_y A_g$; rupture $0.75 F_u A_n$; bolts $0.75 F_{nv} A_b n$; block $0.75 \\min(0.6 F_u A_{nv} + F_u A_{nt},\\ 0.6 F_y A_{gv} + F_u A_{nt})$\nSubstitution: yield $379$, rupture $366$, bolt shear $351\\text{ kN}$; $A_{gv} = 1600$, $A_{nv} = 880$, $A_{nt} = 360\\text{ mm}^2$, so block $= 0.75(355.2) = 266\\text{ kN}$\nAnswer: block shear governs at $266\\text{ kN}$\n366 kN is net rupture, 351 kN is bolt shear and 379 kN is gross yielding; each is larger than the block shear strength.",
+  "explanation": "Given: $A_g = 1700$, $A_n = 1220\\text{ mm}^2$; shear planes $90\\text{ mm}$ long\nFormula: yield $0.90 F_y A_g$; rupture $0.75 F_u A_n$; bolts $0.75 F_{nv} A_b n$; block $0.75 \\min(0.6 F_u A_{nv} + F_u A_{nt},\\ 0.6 F_y A_{gv} + F_u A_{nt})$\nSubstitution: yield $379$, rupture $366$, bolt shear $351\\text{ kN}$; $A_{gv} = 1800$, $A_{nv} = 1080$, $A_{nt} = 360\\text{ mm}^2$, so block $= 0.75(403.2) = 302\\text{ kN}$\nAnswer: block shear governs at $302\\text{ kN}$\n366 kN is net rupture, 351 kN is bolt shear and 379 kN is gross yielding; each is larger than the block shear strength.",
   "difficulty": "hard",
   "topic": "Tension members and connections",
   "reference": "NSCP 2015 tension member and connection limit states",
@@ -95,7 +95,7 @@
    },
    "bolts": [
     {
-     "x": 120,
+     "x": 110,
      "y": 55
     },
     {
@@ -103,7 +103,7 @@
      "y": 55
     },
     {
-     "x": 120,
+     "x": 110,
      "y": 115
     },
     {
@@ -209,32 +209,32 @@
  },
  {
   "id": "cstr-b02-046",
-  "question": "A fine sand with fineness modulus $2.20$ is blended by mass with a coarse sand of fineness modulus $3.40$ to give a blend of $2.70$. What percentage of the blend must be fine sand?",
+  "question": "A drilled core $100\\text{ mm}$ in diameter and $140\\text{ mm}$ long fails in compression at $215\\text{ kN}$. The strength correction factors for length-to-diameter ratio are $0.93$ at $1.25$ and $0.96$ at $1.50$; interpolate linearly. What corrected compressive strength should be reported?",
   "options": [
-   "$81.5\\%$",
-   "$58.3\\%$",
-   "$41.7\\%$",
-   "$79.4\\%$"
+   "$27.4\\text{ MPa}$",
+   "$26.0\\text{ MPa}$",
+   "$25.5\\text{ MPa}$",
+   "$28.9\\text{ MPa}$"
   ],
   "answer": 1,
-  "explanation": "Given: $FM_f = 2.20$, $FM_c = 3.40$, target $2.70$\nFormula: $x\\,FM_f + (1 - x) FM_c = FM_{blend}$\nSubstitution: $x = (3.40 - 2.70)/(3.40 - 2.20)$\nAnswer: $x = 58.3\\%$\n41.7% is the coarse sand share. 81.5% divides 2.20 by 2.70. 79.4% divides 2.70 by 3.40.",
+  "explanation": "Given: $D = 100$, $L = 140\\text{ mm}$, $P = 215\\text{ kN}$\nFormula: corrected strength $= k\\,P/A$, with $k$ interpolated at $L/D$\nSubstitution: $P/A = 215\\,000/7854 = 27.37\\text{ MPa}$; $L/D = 1.40$, $k = 0.93 + 0.03(0.15/0.25) = 0.948$\nAnswer: $0.948(27.37) = 26.0\\text{ MPa}$\n27.4 MPa applies no correction. 25.5 MPa takes the factor for 1.25 without interpolating. 28.9 MPa divides by the factor instead of multiplying.",
   "difficulty": "medium",
   "topic": "Construction materials testing and mix design",
-  "reference": "Fineness modulus blending",
+  "reference": "ASTM C42 drilled core length-to-diameter correction",
   "category": "problem",
   "math": true
  },
  {
   "id": "cstr-b02-047",
-  "question": "The precast box girder section shown ($400 \\times 600\\text{ mm}$ with $80\\text{ mm}$ walls all round) has four $28\\text{ mm}$ tension bars at $d = 530\\text{ mm}$ and bends with its top face in compression. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$) and $f_y = 415\\text{ MPa}$ with $\\phi = 0.90$ (tension-controlled). What is its design moment strength?",
+  "question": "The precast box girder section shown ($400 \\times 600\\text{ mm}$ with $80\\text{ mm}$ walls all round) has four $28\\text{ mm}$ tension bars at $d = 540\\text{ mm}$ and bends with its top face in compression. Use $f'_c = 28\\text{ MPa}$ ($\\beta_1 = 0.85$) and $f_y = 415\\text{ MPa}$ with $\\phi = 0.90$ (tension-controlled). What is its design moment strength?",
   "options": [
-   "$481\\text{ kN}\\cdot\\text{m}$",
-   "$451\\text{ kN}\\cdot\\text{m}$",
-   "$433\\text{ kN}\\cdot\\text{m}$",
-   "$419\\text{ kN}\\cdot\\text{m}$"
+   "$492\\text{ kN}\\cdot\\text{m}$",
+   "$460\\text{ kN}\\cdot\\text{m}$",
+   "$443\\text{ kN}\\cdot\\text{m}$",
+   "$428\\text{ kN}\\cdot\\text{m}$"
   ],
   "answer": 2,
-  "explanation": "Given: $A_s = 2463\\text{ mm}^2$, $T = A_s f_y = 1022\\text{ kN}$; top wall $400 \\times 80$; two webs of $80$ each\nFormula: top flange capacity $C_f = 0.85 f'_c (400)(80)$; if $T > C_f$, the rest acts on the two webs below the flange\nSubstitution: $C_f = 761.6\\text{ kN} < T$, so $a = 80 + \\dfrac{(1022.1 - 761.6)(1000)}{0.85(28)(160)} = 148.4\\text{ mm}$; $M_n = 761.6(0.490) + 260.5(0.5300 - 0.080 - 0.0342)$\nAnswer: $\\phi M_n = 0.90(481.5) = 433\\text{ kN}\\cdot\\text{m}$\n481 kN·m omits $\\phi$. 419 kN·m keeps $a = 148\\text{ mm}$ but puts the whole force at $a/2$ as if the section were rectangular with that depth. 451 kN·m puts the whole compression at the middle of the top wall.",
+  "explanation": "Given: $A_s = 2463\\text{ mm}^2$, $T = A_s f_y = 1022\\text{ kN}$; top wall $400 \\times 80$; two webs of $80$ each\nFormula: top flange capacity $C_f = 0.85 f'_c (400)(80)$; if $T > C_f$, the rest acts on the two webs below the flange\nSubstitution: $C_f = 761.6\\text{ kN} < T$, so $a = 80 + \\dfrac{(1022.1 - 761.6)(1000)}{0.85(28)(160)} = 148.4\\text{ mm}$; $M_n = 761.6(0.500) + 260.5(0.5400 - 0.080 - 0.0342)$\nAnswer: $\\phi M_n = 0.90(491.7) = 443\\text{ kN}\\cdot\\text{m}$\n492 kN·m omits $\\phi$. 428 kN·m keeps $a = 148\\text{ mm}$ but puts the whole force at $a/2$ as if the section were rectangular with that depth. 460 kN·m puts the whole compression at the middle of the top wall.",
   "difficulty": "hard",
   "topic": "Reinforced concrete: flexure",
   "reference": "NSCP 2015 strength design, hollow section with a stress block below the flange",
@@ -253,11 +253,11 @@
     {
      "count": 4,
      "dia": 28,
-     "y": 70,
+     "y": 60,
      "label": "4-28 mm"
     }
    ],
-   "d": 530,
+   "d": 540,
    "material": "concrete"
   }
  },
@@ -338,44 +338,20 @@
  },
  {
   "id": "cstr-b02-050",
-  "question": "The $350 \\times 600\\text{ mm}$ column section shown has four $32\\text{ mm}$ bars near the top face and four $20\\text{ mm}$ bars near the bottom face. Use $f'_c = 28\\text{ MPa}$, $f_y = 415\\text{ MPa}$, and deduct the concrete displaced by the bars. How far below the top face is the plastic centroid?",
+  "question": "A $3.0\\text{ m}$ square footing supports a concentric $400\\text{ mm}$ square interior column with a factored load of $2200\\text{ kN}$. Use $f'_c = 21\\text{ MPa}$, $\\phi = 0.75$, a critical section at $d/2$ from the column faces and a two-way shear strength $V_c = 0.33\\sqrt{f'_c}\\, b_o d$. Deducting the soil pressure inside the critical section, what minimum effective depth satisfies punching shear?",
   "options": [
-   "$199\\text{ mm}$",
-   "$300\\text{ mm}$",
-   "$326\\text{ mm}$",
-   "$274\\text{ mm}$"
+   "$414\\text{ mm}$",
+   "$525\\text{ mm}$",
+   "$722\\text{ mm}$",
+   "$494\\text{ mm}$"
   ],
   "answer": 3,
-  "explanation": "Given: $A_{top} = 3217$ at $70\\text{ mm}$, $A_{bot} = 1257\\text{ mm}^2$ at $530\\text{ mm}$\nFormula: $\\bar{y} = \\dfrac{0.85 f'_c (A_g \\cdot 300 - \\Sigma A_s y) + f_y \\Sigma A_s y}{0.85 f'_c (A_g - A_{st}) + f_y A_{st}}$\nSubstitution: forces $4998$ (concrete at $300$), $1258$ (top steel at $70$) and $492\\text{ kN}$ (bottom steel at $530\\text{ mm}$), each steel force net of displaced concrete\nAnswer: $\\bar{y} = 274\\text{ mm}$ from the top\n199 mm is the centroid of the steel alone. 326 mm is measured from the bottom face. 300 mm is the geometric centroid, which holds only for symmetrical steel.",
+  "explanation": "Given: $B = 3.0\\text{ m}$, $c = 0.40\\text{ m}$, $q_u = 2200/9 = 244.4\\text{ kPa}$\nFormula: $\\phi\\,0.33\\sqrt{f'_c}\\,[4(c + d)]\\,d = q_u\\,[B^2 - (c + d)^2]$\nSubstitution: $\\phi v_c = 1134\\text{ kPa}$; $4537d(0.40 + d) = 244.4\\,[9 - (0.40 + d)^2]$, so $4781d^2 + 2010d - 2161 = 0$\nAnswer: $d = 494\\text{ mm}$\n525 mm sets the whole column load against the critical section without deducting the soil pressure inside it. 722 mm uses the one-way coefficient 0.17. 414 mm leaves out $\\phi$.",
   "difficulty": "hard",
   "topic": "Reinforced concrete: columns and footings",
-  "reference": "Plastic centroid of an unsymmetrically reinforced column",
+  "reference": "NSCP 2015 two-way shear in isolated footings",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "section",
-   "unit": "mm",
-   "shape": {
-    "kind": "rect",
-    "b": 350,
-    "h": 600
-   },
-   "bars": [
-    {
-     "count": 4,
-     "dia": 32,
-     "y": 530,
-     "label": "4-32 mm"
-    },
-    {
-     "count": 4,
-     "dia": 20,
-     "y": 70,
-     "label": "4-20 mm"
-    }
-   ],
-   "caption": "Bar centroids are 70 mm from the near face"
-  }
+  "math": true
  },
  {
   "id": "cstr-b02-051",
@@ -398,13 +374,13 @@
   "id": "cstr-b02-052",
   "question": "A cantilever beam $2.5\\text{ m}$ long carries a factored uniform load of $48\\text{ kN/m}$ (self-weight included) and a factored $40\\text{ kN}$ load at its free end. It is to be proportioned with $\\rho = 0.012$ and $b = d/2$. Use $f'_c = 28\\text{ MPa}$, $f_y = 415\\text{ MPa}$ and $\\phi = 0.90$. What effective depth is required?",
   "options": [
-   "$409\\text{ mm}$",
+   "$421\\text{ mm}$",
    "$500\\text{ mm}$",
    "$482\\text{ mm}$",
    "$584\\text{ mm}$"
   ],
   "answer": 1,
-  "explanation": "Given: $w_u = 48\\text{ kN/m}$, $P_u = 40\\text{ kN}$, $L = 2.5\\text{ m}$, $\\rho = 0.012$, $b = 0.5d$\nFormula: $M_u = w_u L^2/2 + P_u L$; $R_n = \\rho f_y (1 - 0.59 \\rho f_y / f'_c)$; $\\phi R_n b d^2 = M_u$\nSubstitution: $M_u = 250\\text{ kN}\\cdot\\text{m}$; $R_n = 4.457\\text{ MPa}$; $d^3 = \\dfrac{250 \\times 10^6}{0.90(4.457)(0.5)}$\nAnswer: $d = 500\\text{ mm}$\n482 mm leaves out $\\phi$. 409 mm omits the tip load. 584 mm uses $w_u L^2$ instead of $w_u L^2/2$ for the distributed load.",
+  "explanation": "Given: $w_u = 48\\text{ kN/m}$, $P_u = 40\\text{ kN}$, $L = 2.5\\text{ m}$, $\\rho = 0.012$, $b = 0.5d$\nFormula: $M_u = w_u L^2/2 + P_u L$; $R_n = \\rho f_y (1 - 0.59 \\rho f_y / f'_c)$; $\\phi R_n b d^2 = M_u$\nSubstitution: $M_u = 250\\text{ kN}\\cdot\\text{m}$; $R_n = 4.457\\text{ MPa}$; $d^3 = \\dfrac{250 \\times 10^6}{0.90(4.457)(0.5)}$\nAnswer: $d = 500\\text{ mm}$\n482 mm leaves out $\\phi$. 421 mm omits the tip load. 584 mm uses $w_u L^2$ instead of $w_u L^2/2$ for the distributed load.",
   "difficulty": "medium",
   "topic": "Reinforced concrete: flexure",
   "reference": "Rectangular beam proportioning, strength design",
@@ -413,18 +389,18 @@
  },
  {
   "id": "cstr-b02-053",
-  "question": "A short $400\\text{ mm}$ square column with eight $25\\text{ mm}$ bars carries a service axial load of $1600\\text{ kN}$. Both materials are elastic and $n = E_s/E_c = 9$. Using the transformed section with the bar area deducted from the concrete, what is the stress in the steel?",
+  "question": "A column transfers a factored horizontal force of $240\\text{ kN}$ to its footing, whose top surface was cleaned but not intentionally roughened. Shear friction applies with $V_n = \\mu A_{vf} f_y$, $\\mu = 0.60$, $\\phi = 0.75$ and $f_y = 415\\text{ MPa}$. What area of properly anchored dowels must cross the interface to resist this force?",
   "options": [
-   "$407\\text{ MPa}$",
-   "$75.2\\text{ MPa}$",
-   "$90.0\\text{ MPa}$",
-   "$8.36\\text{ MPa}$"
+   "$964\\text{ mm}^2$",
+   "$1290\\text{ mm}^2$",
+   "$771\\text{ mm}^2$",
+   "$578\\text{ mm}^2$"
   ],
   "answer": 1,
-  "explanation": "Given: $A_g = 160\\,000$, $A_{st} = 3927\\text{ mm}^2$, $n = 9$\nFormula: $f_c = \\dfrac{P}{A_g + (n - 1) A_{st}}$, $f_s = n f_c$\nSubstitution: $f_c = 1\\,600\\,000/(160\\,000 + 8 \\times 3927) = 8.36\\text{ MPa}$; $f_s = 9(8.359)$\nAnswer: $f_s = 75.2\\text{ MPa}$\n8.36 MPa is the concrete stress. 90.0 MPa ignores the steel's contribution to the stiffness. 407 MPa puts the whole load on the bars.",
+  "explanation": "Given: $V_u = 240\\text{ kN}$, $\\mu = 0.60$, $\\phi = 0.75$, $f_y = 415\\text{ MPa}$\nFormula: $A_{vf} = \\dfrac{V_u}{\\phi \\mu f_y}$\nSubstitution: $A_{vf} = 240\\,000/(0.75 \\times 0.60 \\times 415)$\nAnswer: $A_{vf} = 1290\\text{ mm}^2$\n964 mm² leaves out $\\phi$. 771 mm² uses $\\mu = 1.0$, the value for a surface roughened to 6 mm. 578 mm² makes both errors.",
   "difficulty": "medium",
   "topic": "Reinforced concrete: columns and footings",
-  "reference": "Elastic transformed section",
+  "reference": "NSCP 2015 shear friction at the column-footing interface",
   "category": "problem",
   "math": true
  },
@@ -815,15 +791,15 @@
  },
  {
   "id": "cstr-b02-072",
-  "question": "A test beam was deliberately over-reinforced: $b = 250\\text{ mm}$, $d = 400\\text{ mm}$ and six $32\\text{ mm}$ bars (two layers, $d$ to their centroid, treat the steel as lumped there). $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, $E_s = 200\\text{ GPa}$, $\\epsilon_{cu} = 0.003$. What nominal moment strength does strain compatibility predict?",
+  "question": "A test beam was deliberately over-reinforced: $b = 300\\text{ mm}$, $d = 400\\text{ mm}$ and six $32\\text{ mm}$ bars (two layers, $d$ to their centroid, treat the steel as lumped there). $f'_c = 21\\text{ MPa}$ ($\\beta_1 = 0.85$), $f_y = 415\\text{ MPa}$, $E_s = 200\\text{ GPa}$, $\\epsilon_{cu} = 0.003$. What nominal moment strength does strain compatibility predict?",
   "options": [
-   "$304\\text{ kN}\\cdot\\text{m}$",
-   "$352\\text{ kN}\\cdot\\text{m}$",
-   "$198\\text{ kN}\\cdot\\text{m}$",
-   "$280\\text{ kN}\\cdot\\text{m}$"
+   "$357\\text{ kN}\\cdot\\text{m}$",
+   "$427\\text{ kN}\\cdot\\text{m}$",
+   "$232\\text{ kN}\\cdot\\text{m}$",
+   "$330\\text{ kN}\\cdot\\text{m}$"
   ],
   "answer": 0,
-  "explanation": "Given: $A_s = 4825\\text{ mm}^2$; the steel does not yield, so $f_s = 600(d - c)/c$\nFormula: $0.85 f'_c \\beta_1 c\\, b = A_s \\dfrac{600(d - c)}{c}$, $M_n = A_s f_s (d - a/2)$\nSubstitution: the quadratic gives $c = 289.9\\text{ mm}$, $a = 246.4\\text{ mm}$, $f_s = 228\\text{ MPa} < 415$\nAnswer: $M_n = 4825(227.9)(400 - 123.2) = 304\\text{ kN}\\cdot\\text{m}$\n352 kN·m assumes the steel yields. 198 kN·m multiplies by $\\phi = 0.65$, but nominal strength was asked. 280 kN·m uses $c/2$ instead of $a/2$ in the lever arm.",
+  "explanation": "Given: $A_s = 4825\\text{ mm}^2$; the steel does not yield, so $f_s = 600(d - c)/c$\nFormula: $0.85 f'_c \\beta_1 c\\, b = A_s \\dfrac{600(d - c)}{c}$, $M_n = A_s f_s (d - a/2)$\nSubstitution: the quadratic gives $c = 278.3\\text{ mm}$, $a = 236.5\\text{ mm}$, $f_s = 262\\text{ MPa} < 415$\nAnswer: $M_n = 4825(262.5)(400 - 118.3) = 357\\text{ kN}\\cdot\\text{m}$\n427 kN·m assumes the steel yields. 232 kN·m multiplies by $\\phi = 0.65$, but nominal strength was asked. 330 kN·m uses $c/2$ instead of $a/2$ in the lever arm.",
   "difficulty": "hard",
   "topic": "Reinforced concrete: flexure",
   "reference": "Strain compatibility, compression-controlled flexural section",
@@ -834,20 +810,20 @@
    "unit": "mm",
    "shape": {
     "kind": "rect",
-    "b": 250,
-    "h": 480
+    "b": 300,
+    "h": 500
    },
    "bars": [
     {
      "count": 3,
      "dia": 32,
-     "y": 50,
+     "y": 68,
      "label": "3-32 mm"
     },
     {
      "count": 3,
      "dia": 32,
-     "y": 110,
+     "y": 132,
      "label": "3-32 mm"
     }
    ],
