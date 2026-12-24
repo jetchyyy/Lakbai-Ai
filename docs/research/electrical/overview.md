@@ -70,9 +70,9 @@ https://www.prc.gov.ph/sites/default/files/program%20april%202026%20%20(electric
 
 ### Philippine Electrical Code editions
 
-- **Part 1: 2017 edition** (9th), adopted by Board of Electrical Engineering Resolution No. 18, s. 2017, effective 2 December 2017, based on NEC 2017. Edition [2]; resolution number and date [2] (review slides and pages, no official copy read). https://filipinoengineer.com/blog/2023/06/philippine-electrical-code-pec-a-primer.html , https://library.tip.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=54293 , https://electricianphilippines.com/philippine-electrical-code-part-1-2017-edition-new-provisions-and-impacts/
+- **Part 1: 2017 edition** (9th), adopted by Board of Electrical Engineering Resolution No. 18, s. 2017, effective 2 December 2017, based on NEC 2017. Edition [2]; resolution number and date [2] (review slides and pages, no official copy read). https://pdfcoffee.com/philippine-electrical-code-3-pdf-free.html , https://library.tip.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=54293 , https://electricianphilippines.com/philippine-electrical-code-part-1-2017-edition-new-provisions-and-impacts/
 - **Part 2: 2020 edition** (6th), "installations outside buildings": supply and communication lines. [W] (student reviewers and user uploads only). https://www.scribd.com/document/876517388/PEC-2-Overview , https://www.docsity.com/en/docs/philippine-electrical-code-reviewer/10885702/
-- **No newer Part 1 found.** A 2026 article expects a revision based on NEC 2023 but no adopting resolution exists that we could find. [W] https://filipinoengineer.com/blog/2026/05/expected-major-changes-in-the-upcoming-philippine-electrical-code-part-1-based-on-nec-2023.html . IIEE's own site did not state the current editions. **Check again before launch.**
+- **No newer Part 1 found** in searches on 2026-12-24, and no adopting resolution for one. [W] IIEE's own site did not state the current editions. **Check again before launch.**
 
 ### Calculators [PRC]
 

@@ -248,6 +248,7 @@ Reviewer sources share old board questions, so two of them agreeing is weaker ev
 | PEC-205 | Under the DOLE standard, emergency lighting in larger multi-storey workplaces gives at least 5 lux for at least 1 hour from a source independent of the general lighting. (The Fire Code figure is 1½ hours; name the rule being asked.) | OSHS 1075.06 | OSHS | OFF | [OSHS](https://chanrobles.com/occupationalsafetyandhealthstandards.pdf) [OSHS2](https://sbfcc.com/knowledgebase/occupational_safety_and_health_standards.pdf) |
 | PEC-206 | Buildings of two or more storeys have a fire alarm system with distinctive signals clearly audible to everyone inside. | OSHS 1948.01 | OSHS | OFF | [OSHS](https://chanrobles.com/occupationalsafetyandhealthstandards.pdf) [OSHS2](https://sbfcc.com/knowledgebase/occupational_safety_and_health_standards.pdf) |
 | PEC-207 | Emergency lighting lights the emergency exits automatically when the main power fails. | OSHS 1947.02 | OSHS | OFF | [OSHS](https://chanrobles.com/occupationalsafetyandhealthstandards.pdf) [OSHS2](https://sbfcc.com/knowledgebase/occupational_safety_and_health_standards.pdf) |
+| PEC-261 | Utility-owned communication conductors and their messenger may pass above a swimming pool only at 3,000 mm or higher. | - | n/s | 2B | [ML](https://pdfcoffee.com/master-list-pec-pdf-free.html) [BS](https://www.brainscape.com/flashcards/pec-chapter-6-special-equipment-7067169/packs/11355508) |
 
 ## 8. Philippine Electrical Code Part 2 (6 items, 24 practice)
 
@@ -324,6 +325,10 @@ Reviewer sources share old board questions, so two of them agreeing is weaker ev
 | PEC-258 | Welding and cutting are not done near combustibles or flammable vapours until the hazard is removed, and a portable extinguisher is at the work place. | OSHS 1100.01 | OSHS | OFF | [OSHS](https://chanrobles.com/occupationalsafetyandhealthstandards.pdf) [OSHS2](https://sbfcc.com/knowledgebase/occupational_safety_and_health_standards.pdf) |
 | PEC-259 | Before anyone enters a confined space, the air is checked for explosive gases, oxygen content and carbon monoxide, and a watcher stays in contact. | OSHS 1121 | OSHS | OFF | [OSHS](https://chanrobles.com/occupationalsafetyandhealthstandards.pdf) [OSHS2](https://sbfcc.com/knowledgebase/occupational_safety_and_health_standards.pdf) |
 | PEC-260 | In the logging and power-saw rules, electric cables of power equipment are disconnected while the equipment is moved from place to place. | OSHS 1424 | OSHS | OFF | [OSHS](https://chanrobles.com/occupationalsafetyandhealthstandards.pdf) [OSHS2](https://sbfcc.com/knowledgebase/occupational_safety_and_health_standards.pdf) |
+| PEC-262 | A worker may refuse unsafe work without reprisal when the labor department determines that an imminent danger exists and it has not been corrected. | RA 11058 s.6 | RA 11058 | OFF | [OSHL](https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html) [OSHL2](https://faolex.fao.org/docs/pdf/phi210219.pdf) |
+| PEC-263 | The employer provides protective equipment for eyes, face, hands and feet, and safety belts, respirators and similar items, free of charge to workers. | RA 11058 s.8 | RA 11058 | OFF | [OSHL](https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html) [OSHL2](https://faolex.fao.org/docs/pdf/phi210219.pdf) |
+| PEC-264 | All workers take the mandatory eight-hour safety and health seminar. | RA 11058 s.16 | RA 11058 | OFF | [OSHL](https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html) [OSHL2](https://faolex.fao.org/docs/pdf/phi210219.pdf) |
+| PEC-265 | Willful failure to comply with OSH standards or a compliance order carries an administrative fine of up to P100,000 per day until corrected. | RA 11058 s.28 | RA 11058 | OFF | [OSHL](https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html) [OSHL2](https://faolex.fao.org/docs/pdf/phi210219.pdf) |
 
 ## 10. Other code topics (3 items, 12 practice)
 
@@ -362,14 +367,17 @@ Reviewer sources share old board questions, so two of them agreeing is weaker ev
 
 ## Thin topics
 
-| Topic (rows) | Items / practice | State |
-|---|---|---|
-| Philippine Electrical Code Part 2 (2) | 6 / 24 | **Far too thin.** No usable public Part 2 (2020) material was found. Plan fewer items and say so on the Sources page. |
-| Special conditions and communication systems (5) | 2 / 8 | Thin: emergency systems and one pole rule; communications circuits barely covered. |
-| Special equipment (7) | 3 / 12 | Thin: pools, fountains, signs, data processing. Nothing confirmed on X-ray, welders, cranes, elevators or PV. |
-| Electrical safety in the code (11) | 7 / 28 | Thin for its share: add items on OSH rules and lightning from `laws.md`. |
+Practice and mock board items per topic are in the section headings (board items are per board; three boards).
 
-Topics 1 to 5 and 10 have enough rows for their share if a row may carry two or three differently angled items (topic 1: 27 rows for 40 practice items plus boards).
+| Topic (rows) | Items per board / practice | Can it carry its share? |
+|---|---|---|
+| Philippine Electrical Code Part 2 (43) | 6 / 24 | **Yes by count, with a caveat.** No row comes from the Part 2 text. They are Distribution and Grid Code safety coordination, RA 11361, government line specifications and engineering practice. Still missing: Part 2 clearances, grades of construction, loading, substation fencing and approach distances. Say this on the Sources page. |
+| Special equipment (22) | 3 / 12 | Yes. Welders, cranes, elevators, X-ray, EV charging, solar net metering, generators. Older study material for the PEC values. |
+| Special conditions and communication systems (15) | 2 / 8 | Yes for emergency lighting and fire alarm. **Communications cabling and Class 1, 2 and 3 circuits are still thin**: nothing beyond two clearance rows could be paired. |
+| Electrical safety in the code (27) | 7 / 28 | Yes. Lockout and tagout procedure and approach distances are still thin. |
+| Topics 1 to 5 and 10 | as headed | Yes, if a row may carry two or three differently angled items (topic 1: 27 rows for 40 practice plus 30 board items is the tightest). |
+
+The Fire Code rows use the 2008 rules; a 2019 revision exists and was not read, so check them before launch.
 
 ## Not used
 
