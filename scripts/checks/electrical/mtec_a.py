@@ -413,3 +413,59 @@ def mtec_078():
     n,h,p,m,l=3,12,90,4,3
     ans=(n-1)*h+p+m*l
     return ans
+
+def mtec_081():
+    d1,d2,mult,tol=4,7,100,0.05
+    ans=(10*d1+d2)*mult*(1+tol)
+    return ans
+
+def mtec_082():
+    a,b=60,30
+    ans=a*b/(a+b)
+    return ans
+
+def mtec_083():
+    V,f,a,b=230,60,30e-6,20e-6
+    ans=V*2*pi*f*(a+b)
+    return ans
+
+def mtec_084():
+    Vs,Vd,I=24,2.0,0.015
+    ans=(Vs-Vd)/I
+    return ans
+
+def mtec_085():
+    V,Vz,Rs,RL=20,12,200,400
+    ans=((V-Vz)/Rs-Vz/RL)*1000
+    return ans
+
+def mtec_086():
+    V=24
+    ans=2*sqrt(2)*V/pi
+    return ans
+
+def mtec_087():
+    V,vd=24,0.7
+    ans=sqrt(2)*V-2*vd
+    return ans
+
+def mtec_095():
+    C,V0,V,R=100e-6,325,50,47000
+    from math import log
+    ans=R*C*log(V0/V)
+    return ans
+
+def mtec_096():
+    C,V=470e-6,36
+    ans=0.5*C*V**2
+    return ans
+
+def mtec_097():
+    V,R=24,330
+    ans=2*V**2/R
+    return ans
+
+def mtec_098():
+    a,b,f=0.20,0.30,60
+    ans=2*pi*f*(a+b)
+    return ans

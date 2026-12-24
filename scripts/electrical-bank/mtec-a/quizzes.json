@@ -2491,5 +2491,646 @@
   "topic": "Control equipment",
   "reference": "Motor control: low-voltage protection",
   "category": "theory"
+ },
+ {
+  "id": "mtec-081",
+  "question": "A resistor on a control board has bands yellow, violet, red and gold. Using the standard colour code, what is the highest resistance it can have and still be within tolerance?",
+  "options": [
+   "$4{,}700\\text{ Ω}$",
+   "$4{,}935\\text{ Ω}$",
+   "$5{,}170\\text{ Ω}$",
+   "$4{,}465\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: yellow $4$, violet $7$, red $\\times 100$, gold $\\pm5\\%$\nFormula: $R_{max} = (10a + b)10^c (1 + t)$\nSubstitution: $4\\,700 \\times 1.05$\nAnswer: $4{,}935\\text{ Ω}$\n$4{,}700\\text{ Ω}$ is the marked value with no tolerance added. $5{,}170\\text{ Ω}$ reads the gold band as $\\pm10\\%$, the silver value. $4{,}465\\text{ Ω}$ is the lowest value in the tolerance range.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: resistor colour code",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-082",
+  "question": "Two $60\\,\\mu\\text{F}$ and $30\\,\\mu\\text{F}$ motor capacitors are joined in series for a test. What is the equivalent capacitance?",
+  "options": [
+   "$30.0\\text{ µF}$",
+   "$90.0\\text{ µF}$",
+   "$20.0\\text{ µF}$",
+   "$45.0\\text{ µF}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $60\\,\\mu$F and $30\\,\\mu$F in series\nFormula: $C = \\dfrac{C_1 C_2}{C_1 + C_2}$\nSubstitution: $1800/90$\nAnswer: $20.0\\text{ µF}$\n$90.0\\text{ µF}$ adds them, which is the rule for parallel capacitors. $45.0\\text{ µF}$ takes the average of the two values. $30.0\\text{ µF}$ subtracts one value from the other.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: capacitors in series",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-083",
+  "question": "An electrician needs about $50\\,\\mu\\text{F}$ for a test but has only $30\\,\\mu\\text{F}$ and $20\\,\\mu\\text{F}$ units of the right voltage. Connected in parallel on $230\\text{ V}$, $60\\text{ Hz}$, what current do they draw?",
+  "options": [
+   "$3.61\\text{ A}$",
+   "$0.69\\text{ A}$",
+   "$4.34\\text{ A}$",
+   "$1.04\\text{ A}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C = 30 + 20 = 50\\,\\mu$F, $230$ V, $60$ Hz\nFormula: $I = V(2\\pi f C)$\nSubstitution: $230 \\times 377 \\times 50 \\times 10^{-6}$\nAnswer: $4.34\\text{ A}$\n$1.04\\text{ A}$ combines them as if in series. $0.69\\text{ A}$ leaves out the factor $2\\pi$. $3.61\\text{ A}$ uses $50$ Hz instead of $60$ Hz.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: capacitors in parallel on AC",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "30 µF"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    },
+    {
+     "kind": "capacitor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "20 µF"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-084",
+  "question": "A red LED needs $15\\text{ mA}$ and drops $2.0\\text{ V}$. It is to indicate that a $24\\text{ V}$ DC control line is live, as shown. What series resistance is needed?",
+  "options": [
+   "$1{,}600\\text{ Ω}$",
+   "$133\\text{ Ω}$",
+   "$1{,}733\\text{ Ω}$",
+   "$1{,}467\\text{ Ω}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $24$ V supply, LED $2.0$ V at $15$ mA\nFormula: $R = (V_s - V_D)/I$\nSubstitution: $22/0.015$\nAnswer: $1{,}467\\text{ Ω}$\n$1{,}600\\text{ Ω}$ ignores the drop across the LED itself. $133\\text{ Ω}$ divides the LED drop, not the voltage left for the resistor. $1{,}733\\text{ Ω}$ adds the LED drop to the supply instead of subtracting it.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Components: LED series resistor",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "24 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "R = ?"
+    },
+    {
+     "kind": "led",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "2 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-085",
+  "question": "In the circuit shown, the $12\\text{ V}$ zener holds its voltage across a $400\\,\\Omega$ load. What current flows through the zener?",
+  "options": [
+   "$30\\text{ mA}$",
+   "$40\\text{ mA}$",
+   "$10\\text{ mA}$",
+   "$70\\text{ mA}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $20$ V input, $R_s = 200\\,\\Omega$, $V_z = 12$ V, $R_L = 400\\,\\Omega$\nFormula: $I_z = \\dfrac{V - V_z}{R_s} - \\dfrac{V_z}{R_L}$\nSubstitution: $40 - 30 = 10$ mA\nAnswer: $10\\text{ mA}$\n$40\\text{ mA}$ is the current in the series resistor, which also feeds the load. $30\\text{ mA}$ is the load current. $70\\text{ mA}$ adds the load current instead of subtracting it.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Components: zener regulator",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "20 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "200 Ω"
+    },
+    {
+     "kind": "zener",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "12 V"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "400 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-086",
+  "question": "A bridge rectifier is fed from a $24\\text{ V}$ rms transformer secondary. With no filter and neglecting diode drop, what DC (average) voltage appears on the load?",
+  "options": [
+   "$21.6\\text{ V}$",
+   "$33.9\\text{ V}$",
+   "$10.8\\text{ V}$",
+   "$24.0\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V_{rms} = 24$ V, full-wave, no filter\nFormula: $V_{dc} = 2\\sqrt{2}\\,V/\\pi$\nSubstitution: $0.9 \\times 24$\nAnswer: $21.6\\text{ V}$\n$10.8\\text{ V}$ is the average for a half-wave rectifier. $33.9\\text{ V}$ is the peak value, which a filter capacitor would hold at light load. $24.0\\text{ V}$ assumes the DC average equals the rms value.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: full-wave rectifier",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-087",
+  "question": "The same kind of $24\\text{ V}$ rms secondary now feeds a bridge rectifier with a large filter capacitor at almost no load. Allowing $0.7\\text{ V}$ for each diode in the current path, about what voltage will a DC voltmeter read?",
+  "options": [
+   "$33.2\\text{ V}$",
+   "$31.1\\text{ V}$",
+   "$32.5\\text{ V}$",
+   "$22.6\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $24$ V rms, two diodes of $0.7$ V\nFormula: $V_{dc} \\approx \\sqrt{2}\\,V - 2V_D$\nSubstitution: $33.94 - 1.4$\nAnswer: $32.5\\text{ V}$\n$33.2\\text{ V}$ allows for one diode, but a bridge has two in series with the load. $22.6\\text{ V}$ starts from the rms value instead of the peak. $31.1\\text{ V}$ subtracts all four diodes, although only two conduct at a time.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: filtered rectifier",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-088",
+  "question": "In the circuit shown, a diode is placed across a $24\\text{ V}$ DC relay coil with its cathode toward the positive side. What is its job?",
+  "options": [
+   "It limits the coil current so that the relay winding does not overheat",
+   "It gives the coil current a path when the switch opens, limiting the spike",
+   "It rectifies the supply so that the coil receives only smooth direct current",
+   "It keeps the relay energized if the control voltage falls below rating"
+  ],
+  "answer": 1,
+  "explanation": "When the switch opens, the collapsing field drives a high voltage that the diode shorts around the coil, protecting the contacts and electronics. The diode is reverse biased in normal operation, so it neither rectifies nor limits current, and it cannot supply energy to hold the relay through a sag.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Components: freewheeling diode",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "24 V"
+    },
+    {
+     "kind": "switch",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "S"
+    },
+    {
+     "kind": "inductor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "Coil"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "diode",
+     "from": [
+      6,
+      0
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "D"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mtec-089",
+  "question": "An ohmmeter's diode test shows a low reading in both directions across a diode removed from a charger. What does this mean?",
+  "options": [
+   "The diode is open and must be replaced",
+   "The diode is good and may be put back",
+   "The diode is shorted and must be replaced",
+   "The diode is a zener and must be turned"
+  ],
+  "answer": 2,
+  "explanation": "A good diode conducts one way and blocks the other. Conducting both ways means the junction is shorted. An open diode reads high both ways, and reversing its position, zener or not, would not cure a short.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: testing diodes",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-090",
+  "question": "An analog ohmmeter is put across a discharged motor capacitor. The pointer swings toward zero and stays there. What is the condition of the capacitor?",
+  "options": [
+   "Shorted, because it never charges up and keeps passing current",
+   "Good, because a sound capacitor conducts direct current steadily",
+   "Leaky but usable, because the pointer can still be moved by it",
+   "Open, because no charging current is able to flow into the plates"
+  ],
+  "answer": 0,
+  "explanation": "A good capacitor kicks toward zero and then drifts back to high resistance as it charges. Staying at zero means a short. An open one gives no kick at all. A sound capacitor does not pass steady DC, and a shorted one must not be reused.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: testing capacitors",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-091",
+  "question": "Which device is normally used in a ceiling fan or lamp dimmer to control alternating current in both directions from one gate?",
+  "options": [
+   "TRIAC",
+   "SCR",
+   "Zener diode",
+   "Power diode"
+  ],
+  "answer": 0,
+  "explanation": "A TRIAC conducts in both directions when triggered, so it can phase-control AC. An SCR conducts in one direction only, a zener regulates voltage, and a plain diode cannot be triggered.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: thyristors",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-092",
+  "question": "A DC lamp is switched by an SCR. After a short gate pulse the lamp stays on even with the pulse removed. How can it be turned off?",
+  "options": [
+   "Interrupt the anode current, for example by opening the supply",
+   "Apply a second positive pulse of the same size to the gate",
+   "Remove the gate lead while the anode current keeps flowing",
+   "Increase the load current well above the holding current"
+  ],
+  "answer": 0,
+  "explanation": "Once triggered, an SCR latches until the anode current falls below the holding current, which on DC means breaking the circuit. The gate loses control after turn-on, another positive pulse does nothing, and more current keeps it on.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: SCR latching",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-093",
+  "question": "A varistor (MOV) is connected across the supply terminals of an electronic controller. What does it do?",
+  "options": [
+   "It corrects the power factor of the controller input",
+   "It opens the circuit when the load current is too high",
+   "It stores energy to ride through short power outages",
+   "It conducts heavily on a voltage surge and clamps it"
+  ],
+  "answer": 3,
+  "explanation": "A varistor has very high resistance at normal voltage and very low resistance above its clamping voltage, diverting surges. It is not an overcurrent device, not a capacitor bank and holds no useful energy.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: surge suppression",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-094",
+  "question": "A PTC thermistor is buried in a motor winding and wired to a protection relay. How does it tell the relay that the motor is too hot?",
+  "options": [
+   "Its resistance falls toward zero as the winding temperature climbs",
+   "It produces its own voltage in proportion to the winding heat",
+   "It opens a mechanical contact as its two metals bend apart",
+   "Its resistance rises sharply as the winding temperature climbs"
+  ],
+  "answer": 3,
+  "explanation": "PTC means positive temperature coefficient: resistance jumps upward at the rated temperature, and the relay trips. A falling resistance describes an NTC type, a self-generated voltage is a thermocouple, and bending metals describe a bimetal thermostat.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Components: thermistors",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-095",
+  "question": "A $100\\,\\mu\\text{F}$ capacitor in a drive is charged to $325\\text{ V}$. It is left with a $47\\text{ k}\\Omega$ bleeder resistor after power is off. How long, using $t = RC \\ln(V_0/V)$, until it falls to $50\\text{ V}$?",
+  "options": [
+   "$23.5\\text{ s}$",
+   "$8.8\\text{ s}$",
+   "$4.0\\text{ s}$",
+   "$4.7\\text{ s}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $C = 100\\,\\mu$F, $R = 47$ k$\\Omega$, $325$ V to $50$ V\nFormula: $t = RC \\ln(V_0/V)$\nSubstitution: $RC = 4.7$ s; $4.7 \\ln 6.5 = 4.7(1.872)$\nAnswer: $8.8\\text{ s}$\n$4.7\\text{ s}$ is only one time constant, when the voltage is still about $120$ V. $23.5\\text{ s}$ applies the five-time-constant rule, which goes far below $50$ V. $4.0\\text{ s}$ treats the discharge as a straight line.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Components: capacitor discharge",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-096",
+  "question": "A $470\\,\\mu\\text{F}$ capacitor in a power supply is charged to $36\\text{ V}$. How much energy is stored in it?",
+  "options": [
+   "$0.017\\text{ J}$",
+   "$0.609\\text{ J}$",
+   "$0.305\\text{ J}$",
+   "$0.008\\text{ J}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C = 470\\,\\mu$F, $V = 36$ V\nFormula: $W = \\tfrac{1}{2}CV^2$\nSubstitution: $0.5(470 \\times 10^{-6})(1296)$\nAnswer: $0.305\\text{ J}$\n$0.609\\text{ J}$ leaves out the factor one half. $0.008\\text{ J}$ does not square the voltage. $0.017\\text{ J}$ is the stored charge in coulombs, not the energy.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: capacitor energy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-097",
+  "question": "A resistor of $330\\,\\Omega$ on a $24\\text{ V}$ DC circuit is to be replaced. To keep it running cool, its wattage rating should be at least twice the power it takes. What is that minimum rating?",
+  "options": [
+   "$1.75\\text{ W}$",
+   "$3.49\\text{ W}$",
+   "$0.87\\text{ W}$",
+   "$0.15\\text{ W}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $24$ V, $330\\,\\Omega$, factor of $2$\nFormula: $P_{rating} = 2V^2/R$\nSubstitution: $2(576/330)$\nAnswer: $3.49\\text{ W}$\n$1.75\\text{ W}$ is the actual power, with no margin. $0.15\\text{ W}$ doubles the current instead of the power. $0.87\\text{ W}$ halves the power instead of doubling it.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: resistor power rating",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-098",
+  "question": "A panel lamp coil has two inductors of $0.20\\text{ H}$ and $0.30\\text{ H}$ in series, with no mutual coupling. What is the inductive reactance of the pair at $60\\text{ Hz}$?",
+  "options": [
+   "$188.5\\text{ Ω}$",
+   "$30.0\\text{ Ω}$",
+   "$45.2\\text{ Ω}$",
+   "$157.1\\text{ Ω}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $L = 0.20 + 0.30$ H, $f = 60$ Hz\nFormula: $X_L = 2\\pi f L$\nSubstitution: $377 \\times 0.5$\nAnswer: $188.5\\text{ Ω}$\n$45.2\\text{ Ω}$ combines the inductors as if in parallel. $30.0\\text{ Ω}$ leaves out $2\\pi$. $157.1\\text{ Ω}$ uses $50$ Hz.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: inductors in series",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mtec-099",
+  "question": "A control relay has one set of contacts marked NO and another marked NC. With no voltage on the coil, what does an ohmmeter read across them (supply isolated)?",
+  "options": [
+   "NO reads open and NC reads continuity",
+   "NO reads continuity and NC reads open",
+   "Both read continuity until energized",
+   "Both read open until the coil is energized"
+  ],
+  "answer": 0,
+  "explanation": "Contact markings describe the de-energized state: normally open contacts are open and normally closed contacts are closed. Energizing the coil reverses both.",
+  "difficulty": "medium",
+  "topic": "Electrical components",
+  "reference": "Components: relay contacts",
+  "category": "theory"
+ },
+ {
+  "id": "mtec-100",
+  "question": "A single-phase fan motor runs slowly and its can-type run capacitor is swollen at the top. What is the correct action?",
+  "options": [
+   "Replace it with one of the same capacitance and at least the same voltage",
+   "Replace it with a DC electrolytic type of the same printed value",
+   "Remove it and join its two leads so that the fan can continue to run",
+   "Replace it with one of much larger capacitance to recover the fan speed"
+  ],
+  "answer": 0,
+  "explanation": "A bulged can has failed. The replacement must match the capacitance and meet the voltage rating. A much larger value raises winding current and heat, shorting the leads puts the auxiliary winding straight on the line, and a polarized DC electrolytic cannot take continuous AC.",
+  "difficulty": "hard",
+  "topic": "Electrical components",
+  "reference": "Components: motor run capacitors",
+  "category": "theory"
  }
 ]
