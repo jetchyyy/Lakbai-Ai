@@ -159,7 +159,7 @@
   },
   {
     "id": "cstr-b03-007",
-    "question": "A long roof girder has a central bay of $12\\text{ m}$ between columns B and C. It continues past B and C into heavy anchor bays, and a suspended span is hinged into the central bay with each hinge at the same distance $a$ from the nearer column. The central bay carries a uniform load, and the anchor bays keep the girder stable. What value of $a$ makes the moment at B equal in size to the largest moment in the suspended span?",
+    "question": "A long roof girder rests on columns and has a central bay of $12\\text{ m}$ between columns B and C. It continues past B and C into heavy anchor bays, and a suspended span is hinged into the central bay with each hinge at the same distance $a$ from the nearer column. The central bay carries a uniform load, and the anchor bays keep the girder stable. What value of $a$ makes the moment at B equal in size to the largest moment in the suspended span?",
     "options": [
       "$3.00\\text{ m}$",
       "$2.00\\text{ m}$",
@@ -267,84 +267,20 @@
   },
   {
     "id": "cstr-b03-010",
-    "question": "A rigid horizontal bar is pinned at its left end A and hung by two vertical rods: a steel rod $1.0\\text{ m}$ from A ($A = 400\\text{ mm}^2$, $E = 200\\text{ GPa}$, $1.5\\text{ m}$ long) and an aluminum rod $2.0\\text{ m}$ from A ($A = 600\\text{ mm}^2$, $E = 70\\text{ GPa}$, $\\alpha = 23 \\times 10^{-6}\\text{ per }^\\circ\\text{C}$, $2.0\\text{ m}$ long). The rods are unstressed at first. Only the aluminum rod is then heated by $60^\\circ\\text{C}$. Neglecting the bar weight, what force develops in the steel rod?",
+    "question": "A thin-walled channel is used as a beam with its web vertical. The web is $200\\text{ mm}$ deep between flange centerlines, each flange reaches $100\\text{ mm}$ from the web centerline, and all parts have the same thickness. How far from the web centerline must the line of a vertical load pass so that the beam bends without twisting?",
     "options": [
-      "$22.5\\text{ kN}$",
-      "$64.9\\text{ kN}$",
-      "$73.6\\text{ kN}$",
-      "$45.0\\text{ kN}$"
+      "$75.0\\text{ mm}$",
+      "$50.0\\text{ mm}$",
+      "$25.0\\text{ mm}$",
+      "$37.5\\text{ mm}$"
     ],
     "answer": 3,
-    "explanation": "Given: free expansion $\\alpha\\Delta T L = 2.76\\text{ mm}$\nFormula: $\\Sigma M_A$: $F_s(1) = F_a(2)$; compatibility $\\delta_a = 2\\delta_s$ with $\\delta_a = 2.76 - \\dfrac{F_a L_a}{A_a E_a}$\nSubstitution: $2.76 - 4.762\\times 10^{-5}F_a = 2(1.875\\times 10^{-5})(2F_a)$, so $F_a = 22.5\\text{ kN}$\nAnswer: $F_s = 2F_a = 45.0\\text{ kN}$ (tension)\n22.5 is the aluminum rod force, 64.9 gives both rods the same elongation, and 73.6 treats the aluminum rod as rigid.",
+    "explanation": "Given: $b = 100$, $h = 200\\text{ mm}$, uniform thickness $t$\nFormula: flange shear force $F = \\dfrac{Vhbt}{2I}\\cdot\\dfrac{b}{2}$; $Ve = Fh$; $I = \\dfrac{th^3}{12} + 2bt\\left(\\dfrac{h}{2}\\right)^2$\nSubstitution: $e = \\dfrac{h^2b^2t}{4I} = \\dfrac{3b^2}{h + 6b} = \\dfrac{3(100)^2}{800}$\nAnswer: $e = 37.5\\text{ mm}$, on the side of the web away from the flanges\n75.0 takes the flange shear flow as uniform at its largest value, 25.0 is the distance to the centroid of the section, and 50.0 is the middle of the flange width.",
     "difficulty": "hard",
     "topic": "Stress, strain and mechanics of materials",
     "reference": "Mechanics of materials: thermal stress in an indeterminate system",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "truss",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "B",
-          "x": 1,
-          "y": 0
-        },
-        {
-          "id": "C",
-          "x": 2,
-          "y": 0
-        },
-        {
-          "id": "S",
-          "x": 1,
-          "y": 1.5
-        },
-        {
-          "id": "T",
-          "x": 2,
-          "y": 2
-        }
-      ],
-      "members": [
-        [
-          "A",
-          "B"
-        ],
-        [
-          "B",
-          "C"
-        ],
-        [
-          "B",
-          "S"
-        ],
-        [
-          "C",
-          "T"
-        ]
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "pin"
-        },
-        {
-          "at": "S",
-          "kind": "pin"
-        },
-        {
-          "at": "T",
-          "kind": "pin"
-        }
-      ],
-      "loads": [],
-      "caption": "Steel rod BS and aluminum rod CT"
-    }
+    "math": true
   },
   {
     "id": "cstr-b03-011",
@@ -441,7 +377,7 @@
   },
   {
     "id": "cstr-b03-015",
-    "question": "A $150\\text{ mm}$ wide steel canopy arm cantilevers from a masonry wall and is built $250\\text{ mm}$ into it. It carries a $10\\text{ kN}$ load $1.0\\text{ m}$ from the wall face. Assuming the bearing pressure on the embedded length varies linearly (compression on the top or bottom surface as needed) and neglecting the arm's weight, what is the greatest bearing pressure?",
+    "question": "A $150\\text{ mm}$ wide steel canopy arm cantilevers from a masonry wall and is built $250\\text{ mm}$ into it. It carries a $10\\text{ kN}$ load $1.0\\text{ m}$ from the wall face. Assuming the net bearing pressure along the embedded length varies as one straight line (it may change from the underside to the top of the arm) and neglecting the arm's weight, what is the greatest bearing pressure?",
     "options": [
       "$2.67\\text{ MPa}$",
       "$7.47\\text{ MPa}$",
@@ -526,7 +462,7 @@
   },
   {
     "id": "cstr-b03-020",
-    "question": "A square floor opening is framed with four identical level beams, each $4\\text{ m}$ long, in a pinwheel pattern: each beam has its outer end on a wall and its inner end resting on the midspan of the next beam. Each beam carries a uniform load of $4\\text{ kN/m}$, self-weight included. Treating all bearings as simple supports, what is the maximum bending moment in each beam?",
+    "question": "A square floor opening is framed with four identical level beams, each $4\\text{ m}$ long, in a pinwheel pattern: going round the opening, each beam has one end on a wall and its other end resting on the midspan of the next beam. Each beam carries a uniform load of $4\\text{ kN/m}$, self-weight included. Treating all bearings as simple supports, what is the maximum bending moment in each beam?",
     "options": [
       "$24.0\\text{ kN}\\cdot\\text{m}$",
       "$32.0\\text{ kN}\\cdot\\text{m}$",
@@ -890,7 +826,7 @@
       "Both the load part and the settlement part double with the stiffer section"
     ],
     "answer": 2,
-    "explanation": "Moments from loads depend on the ratios of stiffness between spans, which do not change. Moments forced by a given displacement are proportional to EI itself, such as 6EIΔ/L², so they double.\nThe load part does not grow with a uniform change in EI, so the second and third statements are wrong. The last one is true for loads but overlooks that an imposed settlement produces moments proportional to EI.",
+    "explanation": "Moments from loads depend on the ratios of stiffness between spans, which do not change. Moments forced by a given displacement are proportional to EI itself, such as 6EIΔ/L², so they double.\nThe load part does not grow with a uniform change in EI, so doubling it, alone or along with the settlement part, is wrong. Equal stiffening of the spans leaves only the load moments unchanged, because an imposed settlement produces moments proportional to EI.",
     "difficulty": "medium",
     "topic": "Deflection and indeterminate structures",
     "reference": "Indeterminate structures: effect of stiffness",
@@ -946,48 +882,19 @@
     "topic": "Stress, strain and mechanics of materials",
     "reference": "Mechanics of materials: unbonded layered beams",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "beam",
-      "length": 2,
-      "supports": [
-        {
-          "at": 0,
-          "kind": "pin",
-          "label": "A"
-        },
-        {
-          "at": 2,
-          "kind": "roller",
-          "label": "B"
-        }
-      ],
-      "loads": [
-        {
-          "kind": "point",
-          "at": 1,
-          "value": 3,
-          "label": "3.0 kN"
-        }
-      ],
-      "dims": [
-        0,
-        1,
-        2
-      ]
-    }
+    "math": true
   },
   {
     "id": "cstr-b03-033",
-    "question": "A rigid plane truss satisfies $m + r = 2j$ as a whole and rests on three link supports. The truss itself is a stable, simple truss. In which arrangement of the three links is the structure still unstable?",
+    "question": "A linearly elastic frame and its supports are symmetric about a vertical centerline, but its loading is antisymmetric: the mirror image of each load acts on the other side with its direction reversed. Where a horizontal beam crosses the centerline, which internal actions must be zero?",
     "options": [
-      "The lines of action of all three links pass through one point",
-      "Two links are vertical and the third one is horizontal",
-      "Two links share one joint and the third passes clear of it",
-      "The three links meet the truss at three different joints"
+      "The bending moment and the axial force, leaving only shear",
+      "The shear force and the axial force, leaving only moment",
+      "The bending moment and the shear force, leaving only thrust",
+      "The shear force alone, leaving both moment and axial force"
     ],
     "answer": 0,
-    "explanation": "When the three reaction lines are concurrent, none of them has a moment about the common point, so any load with a moment about that point cannot be resisted: the count of unknowns is right but the support arrangement is not.\nTwo vertical links with one horizontal link is the usual stable layout. Separate joints are fine if the lines do not meet at one point or run parallel. A pin formed by two links plus a third link that misses it is a pin and roller, which is stable.",
+    "explanation": "Mirroring the frame reverses the loads, so every response must also reverse. Bending moment and axial force keep their sense in a mirror image, so at the centerline each must equal its own negative and is therefore zero. Shear reverses its sense in a mirror, so it can have a value there.\nShear alone vanishing, with moment and axial force remaining, is the rule for symmetric loading with no load applied at the centerline.",
     "difficulty": "medium",
     "topic": "Loads, beams, frames and trusses",
     "reference": "Structural stability: support arrangement",
@@ -1084,76 +991,19 @@
   },
   {
     "id": "cstr-b03-038",
-    "question": "A uniform $6\\text{ m}$ steel gangway of mass $240\\text{ kg}$ is hinged to a wharf at end A and held level by a vertical rope at the other end B. The rope suddenly breaks. Taking $g = 9.81\\text{ m/s}^2$ and a frictionless hinge, what force does the hinge exert on the gangway at the instant just after the break?",
+    "question": "A $200\\text{ kg}$ cable reel with a flange radius of $600\\text{ mm}$, a hub radius of $300\\text{ mm}$ and a radius of gyration of $400\\text{ mm}$ about its axle stands on level ground. A $300\\text{ N}$ horizontal pull is applied to the cable where it leaves the underside of the hub. If the reel rolls without slipping, what is the acceleration of its center?",
     "options": [
-      "$1\\,770\\text{ N}$",
-      "$1\\,180\\text{ N}$",
-      "$589\\text{ N}$",
-      "$2\\,350\\text{ N}$"
+      "$1.56\\text{ m/s}^2$",
+      "$1.69\\text{ m/s}^2$",
+      "$0.519\\text{ m/s}^2$",
+      "$1.50\\text{ m/s}^2$"
     ],
     "answer": 2,
-    "explanation": "Given: $m = 240\\text{ kg}$, $L = 6\\text{ m}$, released from rest, horizontal\nFormula: $\\alpha = \\dfrac{mgL/2}{mL^2/3} = \\dfrac{3g}{2L}$; $mg - R = m\\alpha L/2$\nSubstitution: the mass center accelerates at $0.75g$, so $R = mg/4 = 240(9.81)/4$\nAnswer: $R = 589\\text{ N}$ upward\n1 180 N is the static hinge force with the rope intact, 1 770 N reports $ma$ of the mass center as the hinge force, and 2 350 N is the whole weight.",
+    "explanation": "Given: $m = 200\\text{ kg}$, $R = 0.6$, $r = 0.3$, $k = 0.4\\text{ m}$, $P = 300\\text{ N}$\nFormula: moments about the ground contact: $P(R - r) = m(k^2 + R^2)\\dfrac{a}{R}$\nSubstitution: $a = \\dfrac{300(0.3)(0.6)}{200(0.16 + 0.36)}$\nAnswer: $a = 0.519\\text{ m/s}^2$, toward the pull\n1.56 takes the cable off the top of the hub, 1.69 uses the moment of inertia about the axle for the contact point, and 1.50 ignores friction.",
     "difficulty": "hard",
     "topic": "Statics and dynamics of rigid bodies",
     "reference": "Dynamics: rotation about a fixed axis",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "truss",
-      "joints": [
-        {
-          "id": "A",
-          "x": 0,
-          "y": 0
-        },
-        {
-          "id": "G",
-          "x": 3,
-          "y": 0
-        },
-        {
-          "id": "B",
-          "x": 6,
-          "y": 0
-        },
-        {
-          "id": "C",
-          "x": 6,
-          "y": 2.5
-        }
-      ],
-      "members": [
-        [
-          "A",
-          "G"
-        ],
-        [
-          "G",
-          "B"
-        ],
-        [
-          "B",
-          "C"
-        ]
-      ],
-      "supports": [
-        {
-          "at": "A",
-          "kind": "pin"
-        },
-        {
-          "at": "C",
-          "kind": "pin"
-        }
-      ],
-      "loads": [
-        {
-          "at": "G",
-          "dir": "down",
-          "label": "240 kg"
-        }
-      ],
-      "caption": "Before the rope BC breaks"
-    }
+    "math": true
   }
 ]

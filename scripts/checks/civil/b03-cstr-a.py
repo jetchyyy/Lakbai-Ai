@@ -73,12 +73,12 @@ def cstr_b03_009():
 
 
 def cstr_b03_010():
-    fs = 1500 / (400 * 200000)
-    fa = 2000 / (600 * 70000)
-    free = 23e-6 * 60 * 2000
-    # Fs = 2 Fa ; free - fa*Fa = 2 * fs*Fs
-    Fa = free / (fa + 4 * fs)
-    return 2 * Fa / 1000
+    b, h, t, V = 100.0, 200.0, 1.0, 1.0
+    I = t * h**3 / 12 + 2 * b * t * (h / 2)**2
+    n = 1000
+    # flange force from the shear flow q = V t x (h/2) / I, x measured from the tip
+    F = sum(V * t * ((i + 0.5) * b / n) * (h / 2) / I * b / n for i in range(n))
+    return F * h / V
 
 
 def cstr_b03_011():
@@ -284,6 +284,6 @@ def cstr_b03_037():
 
 
 def cstr_b03_038():
-    m, L, g = 240, 6, 9.81
-    alpha = m * g * L / 2 / (m * L**2 / 3)
-    return m * g - m * alpha * L / 2
+    m, R, r, k, P = 200, 0.6, 0.3, 0.4, 300
+    # m a = P - f ;  m k^2 (a / R) = f R - P r
+    return (P - P * r / R) / (m + m * k**2 / R**2)
