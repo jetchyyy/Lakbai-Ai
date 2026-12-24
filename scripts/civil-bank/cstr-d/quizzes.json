@@ -103,10 +103,10 @@
       "$150\\text{ kN}$",
       "$3600\\text{ kN}$",
       "$1800\\text{ kN}$",
-      "$2200\\text{ kN}$"
+      "$900\\text{ kN}$"
     ],
     "answer": 2,
-    "explanation": "Given: $L = 12\\text{ m}$, $e = 0.220\\text{ m}$, $w = 22\\text{ kN/m}$\nFormula: $w = \\dfrac{8 P_e e}{L^2} \\implies P_e = \\dfrac{w L^2}{8 e}$\nSubstitution: $P_e = \\dfrac{22(12)^2}{8(0.220)} = \\dfrac{3168}{1.76}$\nAnswer: $P_e = 1800\\text{ kN}$\n$150\\text{ kN}$ forgets to square the span $L$. $3600\\text{ kN}$ uses $4$ instead of $8$ in the denominator. $2200\\text{ kN}$ uses $e = 0.18\\text{ m}$ (or misapplies the $8$ factor as $22 \\times 100$).",
+    "explanation": "Given: $L = 12\\text{ m}$, $e = 0.220\\text{ m}$, $w = 22\\text{ kN/m}$\nFormula: $w = \\dfrac{8 P_e e}{L^2} \\implies P_e = \\dfrac{w L^2}{8 e}$\nSubstitution: $P_e = \\dfrac{22(12)^2}{8(0.220)} = \\dfrac{3168}{1.76}$\nAnswer: $P_e = 1800\\text{ kN}$\n$150\\text{ kN}$ forgets to square the span $L$. $3600\\text{ kN}$ uses $4$ instead of $8$ in the denominator. $900\\text{ kN}$ uses $16$ instead of $8$ in the denominator.",
     "difficulty": "easy",
     "topic": "Prestressed concrete",
     "reference": "Prestressed concrete: load-balancing method",
@@ -183,10 +183,10 @@
       "$41.8\\text{ MPa}$",
       "$20.9\\text{ MPa}$",
       "$83.6\\text{ MPa}$",
-      "$48.2\\text{ MPa}$"
+      "$42.9\\text{ MPa}$"
     ],
     "answer": 0,
-    "explanation": "Given: $L = 28\\,000\\text{ mm}$, $E_p = 195\\,000\\text{ MPa}$, $\\Delta_s = 6\\text{ mm}$\nFormula: $\\Delta f_{pA} = \\dfrac{E_p \\Delta_s}{L}$\nSubstitution: $\\Delta f_{pA} = \\dfrac{195\\,000(6)}{28\\,000}$\nAnswer: $\\Delta f_{pA} = 41.8\\text{ MPa}$\n$20.9\\text{ MPa}$ uses half the slip ($3\\text{ mm}$). $83.6\\text{ MPa}$ doubles the slip to $12\\text{ mm}$. $48.2\\text{ MPa}$ divides the jacking stress $1350\\text{ MPa}$ by the numerical span $28$.",
+    "explanation": "Given: $L = 28\\,000\\text{ mm}$, $E_p = 195\\,000\\text{ MPa}$, $\\Delta_s = 6\\text{ mm}$\nFormula: $\\Delta f_{pA} = \\dfrac{E_p \\Delta_s}{L}$\nSubstitution: $\\Delta f_{pA} = \\dfrac{195\\,000(6)}{28\\,000}$\nAnswer: $\\Delta f_{pA} = 41.8\\text{ MPa}$\n$20.9\\text{ MPa}$ uses half the slip ($3\\text{ mm}$). $83.6\\text{ MPa}$ doubles the slip to $12\\text{ mm}$. $42.9\\text{ MPa}$ uses $E = 200\\,000\\text{ MPa}$ for the tendon instead of the given $195\\,000\\text{ MPa}$.",
     "difficulty": "easy",
     "topic": "Prestressed concrete",
     "reference": "Prestressed concrete: anchorage seating loss",
@@ -687,9 +687,9 @@
       "shape": {
         "kind": "wide-flange",
         "bf": 254,
-        "tf": 16,
-        "tw": 10,
-        "d": 260
+        "tf": 14.2,
+        "tw": 8.6,
+        "d": 253
       }
     }
   },
@@ -722,7 +722,7 @@
   },
   {
     "id": "cstr-307",
-    "question": "A pinned-base, laterally braced-at-midheight A36 steel column ($F_y = 248\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$, $A = 10\\,300\\text{ mm}^2$, $r_x = 132\\text{ mm}$, $r_y = 52.0\\text{ mm}$) has $K_x L_x = 9.0\\text{ m}$ ($K_x = 1.0$, $L_x = 9.0\\text{ m}$) and $K_y L_y = 3.2\\text{ m}$ ($K_y = 0.80$, $L_y = 4.0\\text{ m}$). Using NSCP 2015 LRFD ($\\phi_c = 0.90$, $F_e = \\pi^2 E/(KL/r)^2$, $F_{cr} = 0.658^{F_y/F_e} F_y$ when $KL/r \\le 4.71\\sqrt{E/F_y}$), determine the design axial capacity $\\phi_c P_n$.",
+    "question": "An A36 steel column, braced about its weak axis at an intermediate point, ($F_y = 248\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$, $A = 10\\,300\\text{ mm}^2$, $r_x = 132\\text{ mm}$, $r_y = 52.0\\text{ mm}$) has $K_x L_x = 9.0\\text{ m}$ ($K_x = 1.0$, $L_x = 9.0\\text{ m}$) and $K_y L_y = 3.2\\text{ m}$ ($K_y = 0.80$, $L_y = 4.0\\text{ m}$). Using NSCP 2015 LRFD ($\\phi_c = 0.90$, $F_e = \\pi^2 E/(KL/r)^2$, $F_{cr} = 0.658^{F_y/F_e} F_y$ when $KL/r \\le 4.71\\sqrt{E/F_y}$), determine the design axial capacity $\\phi_c P_n$.",
     "options": [
       "$1800\\text{ kN}$",
       "$1884\\text{ kN}$",
@@ -741,9 +741,9 @@
       "unit": "mm",
       "shape": {
         "kind": "wide-flange",
-        "bf": 203,
-        "tf": 16,
-        "tw": 10,
+        "bf": 210,
+        "tf": 17.6,
+        "tw": 10.5,
         "d": 310
       }
     }
@@ -801,7 +801,7 @@
           "kind": "distributed",
           "from": 0,
           "to": 8,
-          "w1": 50.2,
+          "w1": 1,
           "label": "wu"
         }
       ],
@@ -817,11 +817,11 @@
     "options": [
       "$1.16\\text{ m}$",
       "$5.44\\text{ m}$",
-      "$3.51\\text{ m}$",
+      "$2.40\\text{ m}$",
       "$2.03\\text{ m}$"
     ],
     "answer": 3,
-    "explanation": "Given: $r_y = 48.0\\text{ mm}$, $E = 200\\,000\\text{ MPa}$, $F_y = 345\\text{ MPa}$\nFormula: $L_p = 1.76 r_y \\sqrt{\\dfrac{E}{F_y}}$\nSubstitution: $L_p = 1.76(48.0)\\sqrt{\\dfrac{200\\,000}{345}} = 2034\\text{ mm}$\nAnswer: $L_p = 2.03\\text{ m}$\n$1.16\\text{ m}$ omits the $1.76$ coefficient. $5.44\\text{ m}$ uses the column slenderness coefficient $4.71$ instead of $1.76$. $3.51\\text{ m}$ doubles the $1.76$ coefficient (using $3.03$ instead of $1.76$).",
+    "explanation": "Given: $r_y = 48.0\\text{ mm}$, $E = 200\\,000\\text{ MPa}$, $F_y = 345\\text{ MPa}$\nFormula: $L_p = 1.76 r_y \\sqrt{\\dfrac{E}{F_y}}$\nSubstitution: $L_p = 1.76(48.0)\\sqrt{\\dfrac{200\\,000}{345}} = 2034\\text{ mm}$\nAnswer: $L_p = 2.03\\text{ m}$\n$1.16\\text{ m}$ omits the $1.76$ coefficient. $5.44\\text{ m}$ uses the column slenderness coefficient $4.71$ instead of $1.76$. $2.40\\text{ m}$ uses $F_y = 248\\text{ MPa}$ instead of $345\\text{ MPa}$.",
     "difficulty": "medium",
     "topic": "Steel and timber beams and columns",
     "reference": "NSCP 2015 (AISC 360-10 based), lateral-torsional buckling limit Lp",
@@ -1115,7 +1115,7 @@
       "$303.8\\text{ kN}\\cdot\\text{m}$"
     ],
     "answer": 3,
-    "explanation": "Given: $P_r = 720\\text{ kN}$, $P_c = 1800\\text{ kN}$, $M_{cx} = 450\\text{ kN}\\cdot\\text{m}$\nFormula: $P_r/P_c = 0.40 \\ge 0.20 \\implies M_{ux} = \\dfrac{9}{8}\\left(1 - \\dfrac{P_r}{P_c}\\right) M_{cx}$\nSubstitution: $M_{ux} = \\dfrac{9}{8}(1 - 0.40)(450) = \\dfrac{9}{8}(0.60)(450)$\nAnswer: $M_{ux} = 303.8\\text{ kN}\\cdot\\text{m}$\n$270.0\\text{ kN}\\cdot\\text{m}$ omits the $8/9$ factor in the interaction equation. $405.0\\text{ kN}\\cdot\\text{m}$ uses $P_r / (2 P_c)$ from the low-axial branch. $240.0\\text{ kN}\\cdot\\text{m}$ multiplies by $8/9$ instead of dividing by $8/9$.",
+    "explanation": "Given: $P_r = 720\\text{ kN}$, $P_c = 1800\\text{ kN}$, $M_{cx} = 450\\text{ kN}\\cdot\\text{m}$\nFormula: $P_r/P_c = 0.40 \\ge 0.20 \\implies M_{ux} = \\dfrac{9}{8}\\left(1 - \\dfrac{P_r}{P_c}\\right) M_{cx}$\nSubstitution: $M_{ux} = \\dfrac{9}{8}(1 - 0.40)(450) = \\dfrac{9}{8}(0.60)(450)$\nAnswer: $M_{ux} = 303.8\\text{ kN}\\cdot\\text{m}$\n$270.0\\text{ kN}\\cdot\\text{m}$ omits the $8/9$ factor in the interaction equation. $405.0\\text{ kN}\\cdot\\text{m}$ uses $P_r / (2 P_c)$ from the low-axial branch while keeping the $8/9$ factor. $240.0\\text{ kN}\\cdot\\text{m}$ multiplies by $8/9$ instead of dividing by $8/9$.",
     "difficulty": "hard",
     "topic": "Steel and timber beams and columns",
     "reference": "NSCP 2015 (AISC 360-10 based), maximum moment in beam-columns",
@@ -1172,10 +1172,10 @@
       "$360\\text{ kN}$",
       "$336\\text{ kN}$",
       "$240\\text{ kN}$",
-      "$262\\text{ kN}$"
+      "$264\\text{ kN}$"
     ],
     "answer": 2,
-    "explanation": "Given: $b = d = 200\\text{ mm}$, $L_e = 4200\\text{ mm}$, $E'_{min} = 4500\\text{ MPa}$, $F_c^* = 9.0\\text{ MPa}$, $c = 0.80$\nFormula: $F_{cE} = \\dfrac{0.822 E'_{min}}{(L_e/d)^2}$, $r = \\dfrac{F_{cE}}{F_c^*}$, $C_P = \\dfrac{1+r}{2c} - \\sqrt{\\left(\\dfrac{1+r}{2c}\\right)^2 - \\dfrac{r}{c}}$, $P_a = F_c^* C_P A$\nSubstitution: $L_e/d = 21.0$, $F_{cE} = 8.388\\text{ MPa}$, $r = 0.9320$, $C_P = 0.6661$; $P_a = 9.0(0.6661)(40\\,000)/1000$\nAnswer: $P_a = 240\\text{ kN}$\n$360\\text{ kN}$ omits the column stability factor $C_P$ and uses $F_c^* A$. $336\\text{ kN}$ uses the Euler buckling stress $F_{cE} A$ directly without the Ylinen interaction. $262\\text{ kN}$ omits the $0.822$ factor in $F_{cE}$.",
+    "explanation": "Given: $b = d = 200\\text{ mm}$, $L_e = 4200\\text{ mm}$, $E'_{min} = 4500\\text{ MPa}$, $F_c^* = 9.0\\text{ MPa}$, $c = 0.80$\nFormula: $F_{cE} = \\dfrac{0.822 E'_{min}}{(L_e/d)^2}$, $r = \\dfrac{F_{cE}}{F_c^*}$, $C_P = \\dfrac{1+r}{2c} - \\sqrt{\\left(\\dfrac{1+r}{2c}\\right)^2 - \\dfrac{r}{c}}$, $P_a = F_c^* C_P A$\nSubstitution: $L_e/d = 21.0$, $F_{cE} = 8.388\\text{ MPa}$, $r = 0.9320$, $C_P = 0.6661$; $P_a = 9.0(0.6661)(40\\,000)/1000$\nAnswer: $P_a = 240\\text{ kN}$\n$360\\text{ kN}$ omits the column stability factor $C_P$ and uses $F_c^* A$. $336\\text{ kN}$ uses the Euler buckling stress $F_{cE} A$ directly without the Ylinen interaction. $264\\text{ kN}$ omits the $0.822$ factor in $F_{cE}$.",
     "difficulty": "hard",
     "topic": "Steel and timber beams and columns",
     "reference": "NSCP 2015 Chapter 6 (ASD), timber column stability factor",
@@ -1323,10 +1323,10 @@
       "$441\\text{ kN}$",
       "$504\\text{ kN}$",
       "$588\\text{ kN}$",
-      "$503\\text{ kN}$"
+      "$343\\text{ kN}$"
     ],
     "answer": 0,
-    "explanation": "Given: $A_g = 1920\\text{ mm}^2$, $t = 10\\text{ mm}$, $d_h = 24\\text{ mm}$, $\\bar{x} = 28.2\\text{ mm}$, $L = 225\\text{ mm}$, $F_u = 400\\text{ MPa}$, $\\phi_t = 0.75$\nFormula: $A_n = A_g - d_h t$, $U = 1 - \\dfrac{\\bar{x}}{L}$, $A_e = U A_n$, $\\phi_t P_n = \\phi_t F_u A_e$\nSubstitution: $A_n = 1920 - 24(10) = 1680\\text{ mm}^2$; $U = 1 - 28.2/225 = 0.8747$; $A_e = 1469.4\\text{ mm}^2$; $\\phi_t P_n = 0.75(400)(1469.4)/1000$\nAnswer: $\\phi_t P_n = 441\\text{ kN}$\n$504\\text{ kN}$ omits the shear lag factor ($U = 1.0$). $588\\text{ kN}$ is the nominal effective rupture strength without $\\phi_t = 0.75$. $503.8\\text{ kN}$ applies $U$ to the gross area $A_g$ without deducting the bolt hole.",
+    "explanation": "Given: $A_g = 1920\\text{ mm}^2$, $t = 10\\text{ mm}$, $d_h = 24\\text{ mm}$, $\\bar{x} = 28.2\\text{ mm}$, $L = 225\\text{ mm}$, $F_u = 400\\text{ MPa}$, $\\phi_t = 0.75$\nFormula: $A_n = A_g - d_h t$, $U = 1 - \\dfrac{\\bar{x}}{L}$, $A_e = U A_n$, $\\phi_t P_n = \\phi_t F_u A_e$\nSubstitution: $A_n = 1920 - 24(10) = 1680\\text{ mm}^2$; $U = 1 - 28.2/225 = 0.8747$; $A_e = 1469.4\\text{ mm}^2$; $\\phi_t P_n = 0.75(400)(1469.4)/1000$\nAnswer: $\\phi_t P_n = 441\\text{ kN}$\n$504\\text{ kN}$ omits the shear lag factor ($U = 1.0$). $588\\text{ kN}$ is the nominal effective rupture strength without $\\phi_t = 0.75$. $343\\text{ kN}$ takes $\\bar{x}$ as the $71.8\\text{ mm}$ distance to the toe instead of $28.2\\text{ mm}$.",
     "difficulty": "medium",
     "topic": "Tension members and connections",
     "reference": "NSCP 2015 (AISC 360-10 based), shear lag in bolted angles",
@@ -1406,7 +1406,7 @@
       "$563.2\\text{ kN}$"
     ],
     "answer": 3,
-    "explanation": "Given: $t = 12\\text{ mm}$, $F_y = 248\\text{ MPa}$, $F_u = 400\\text{ MPa}$, end $= 60\\text{ mm}$, pitch $= 75\\text{ mm}$, gage $= 80\\text{ mm}$, $d_h = 24\\text{ mm}$, $U_{bs} = 1.0$, $\\phi = 0.75$\nFormula: $A_{gv} = 2(60+75)t$, $A_{nv} = 2(135 - 1.5 d_h)t$, $A_{nt} = (80 - d_h)t$; $R_n = \\min(0.6 F_u A_{nv}, 0.6 F_y A_{gv}) + U_{bs} F_u A_{nt}$\nSubstitution: $A_{gv} = 3240\\text{ mm}^2$, $A_{nv} = 2376\\text{ mm}^2$, $A_{nt} = 672\\text{ mm}^2$; $0.6 F_u A_{nv} = 570.2\\text{ kN} > 0.6 F_y A_{gv} = 482.1\\text{ kN}$ (shear yielding governs); $R_n = 482.1 + 268.8 = 750.9\\text{ kN}$; $\\phi R_n = 0.75(750.9)$\nAnswer: $\\phi R_n = 563.2\\text{ kN}$\n$750.9\\text{ kN}$ is the nominal block shear strength $R_n$ without $\\phi = 0.75$. $629.3\\text{ kN}$ uses the shear rupture term $0.6 F_u A_{nv}$ without checking the $0.6 F_y A_{gv}$ upper bound. $577.4\\text{ kN}$ deducts $2.0$ holes per shear plane instead of $1.5$ holes.",
+    "explanation": "Given: $t = 12\\text{ mm}$, $F_y = 248\\text{ MPa}$, $F_u = 400\\text{ MPa}$, end $= 60\\text{ mm}$, pitch $= 75\\text{ mm}$, gage $= 80\\text{ mm}$, $d_h = 24\\text{ mm}$, $U_{bs} = 1.0$, $\\phi = 0.75$\nFormula: $A_{gv} = 2(60+75)t$, $A_{nv} = 2(135 - 1.5 d_h)t$, $A_{nt} = (80 - d_h)t$; $R_n = \\min(0.6 F_u A_{nv}, 0.6 F_y A_{gv}) + U_{bs} F_u A_{nt}$\nSubstitution: $A_{gv} = 3240\\text{ mm}^2$, $A_{nv} = 2376\\text{ mm}^2$, $A_{nt} = 672\\text{ mm}^2$; $0.6 F_u A_{nv} = 570.2\\text{ kN} > 0.6 F_y A_{gv} = 482.1\\text{ kN}$ (shear yielding governs); $R_n = 482.1 + 268.8 = 750.9\\text{ kN}$; $\\phi R_n = 0.75(750.9)$\nAnswer: $\\phi R_n = 563.2\\text{ kN}$\n$750.9\\text{ kN}$ is the nominal block shear strength $R_n$ without $\\phi = 0.75$. $629.3\\text{ kN}$ uses the shear rupture term $0.6 F_u A_{nv}$ without checking the $0.6 F_y A_{gv}$ upper bound. $577.4\\text{ kN}$ also uses the shear rupture term without that check and deducts $2.0$ holes per shear plane instead of $1.5$.",
     "difficulty": "medium",
     "topic": "Tension members and connections",
     "reference": "NSCP 2015 (AISC 360-10 based), block shear rupture",
@@ -1581,7 +1581,7 @@
       "$4\\text{ bolts}$"
     ],
     "answer": 3,
-    "explanation": "Given: $P_u = 680\\text{ kN}$, $d = 20\\text{ mm}$, $F_{nv} = 372\\text{ MPa}$, $\\phi = 0.75$, double shear ($2$ planes)\nFormula: $\\phi R_{n,1} = 2 \\phi F_{nv} A_b$, $n \\ge \\dfrac{P_u}{\\phi R_{n,1}}$\nSubstitution: $A_b = 314.16\\text{ mm}^2$; $\\phi R_{n,1} = 2(0.75)(372)(314.16)/1000 = 175.3\\text{ kN/bolt}$; $n = 680 / 175.3 = 3.88$\nAnswer: $4\\text{ bolts}$\n$3\\text{ bolts}$ rounds down and provides only $526\\text{ kN} < 680\\text{ kN}$. $6\\text{ bolts}$ corresponds to a $50\\%$ over-design or lower $F_{nv}$. $8\\text{ bolts}$ assumes single shear instead of double shear ($680 / 87.65 = 7.76$).",
+    "explanation": "Given: $P_u = 680\\text{ kN}$, $d = 20\\text{ mm}$, $F_{nv} = 372\\text{ MPa}$, $\\phi = 0.75$, double shear ($2$ planes)\nFormula: $\\phi R_{n,1} = 2 \\phi F_{nv} A_b$, $n \\ge \\dfrac{P_u}{\\phi R_{n,1}}$\nSubstitution: $A_b = 314.16\\text{ mm}^2$; $\\phi R_{n,1} = 2(0.75)(372)(314.16)/1000 = 175.3\\text{ kN/bolt}$; $n = 680 / 175.3 = 3.88$\nAnswer: $4\\text{ bolts}$\n$3\\text{ bolts}$ rounds down and provides only $526\\text{ kN} < 680\\text{ kN}$. $6\\text{ bolts}$ sets the ASD allowable strength ($\\Omega = 2.00$, $116.9\\text{ kN}$ per bolt) against the factored load. $8\\text{ bolts}$ assumes single shear instead of double shear ($680 / 87.65 = 7.76$).",
     "difficulty": "medium",
     "topic": "Tension members and connections",
     "reference": "NSCP 2015 (AISC 360-10 based), bolt count design",
@@ -1679,14 +1679,14 @@
         {
           "x1": 20,
           "y1": 20,
-          "x2": 160,
+          "x2": 200,
           "y2": 20,
           "label": "10 mm, L"
         },
         {
           "x1": 20,
           "y1": 120,
-          "x2": 160,
+          "x2": 200,
           "y2": 120,
           "label": "10 mm, L"
         }
@@ -2009,7 +2009,7 @@
       "$0\\text{ mm}$ when holes are drilled rather than punched"
     ],
     "answer": 1,
-    "explanation": "NSCP 2015 specifies taking the width of a bolt hole as $2\\text{ mm}$ greater than the nominal hole dimension (so for a standard hole $d + 2\\text{ mm}$, the total deduction is $d + 4\\text{ mm}$).\n$1.6\\text{ mm}$ ($1/16\\text{ in.}$) belongs to older codes; $4.0\\text{ mm}$ is the total addition to the bolt diameter, not the nominal hole diameter; and the $2\\text{ mm}$ allowance still applies.",
+    "explanation": "NSCP 2015 specifies taking the width of a bolt hole as $2\\text{ mm}$ greater than the nominal hole dimension (so for a standard hole $d + 2\\text{ mm}$, the total deduction is $d + 4\\text{ mm}$).\nthe SI text states $2\\text{ mm}$ (its counterpart of $1/16\\text{ in.}$), not $1.6\\text{ mm}$; $4.0\\text{ mm}$ is the total addition to the bolt diameter, not the nominal hole diameter; and the $2\\text{ mm}$ allowance still applies.",
     "difficulty": "easy",
     "topic": "Tension members and connections",
     "reference": "NSCP 2015 (AISC 360-10 based), net area hole width",
@@ -2091,10 +2091,10 @@
       "$4.27\\text{ MPa}$",
       "$6.40\\text{ MPa}$",
       "$2.13\\text{ MPa}$",
-      "$5.33\\text{ MPa}$"
+      "$8.53\\text{ MPa}$"
     ],
     "answer": 0,
-    "explanation": "Given: $b = 150\\text{ mm}$, $d = 150\\text{ mm}$, $L = 450\\text{ mm}$, $P = 32\\,000\\text{ N}$\nFormula: $f_r = \\dfrac{P L}{b d^2}$\nSubstitution: $f_r = \\dfrac{32\\,000(450)}{150(150)^2}$\nAnswer: $f_r = 4.27\\text{ MPa}$\n$6.40\\text{ MPa}$ uses the center-point loading formula $3PL/(2bd^2)$. $2.13\\text{ MPa}$ divides by $2$ (using one load point $P/2$ with $PL/bd^2$). $5.33\\text{ MPa}$ uses $1.25 P L / (b d^2)$.",
+    "explanation": "Given: $b = 150\\text{ mm}$, $d = 150\\text{ mm}$, $L = 450\\text{ mm}$, $P = 32\\,000\\text{ N}$\nFormula: $f_r = \\dfrac{P L}{b d^2}$\nSubstitution: $f_r = \\dfrac{32\\,000(450)}{150(150)^2}$\nAnswer: $f_r = 4.27\\text{ MPa}$\n$6.40\\text{ MPa}$ uses the center-point loading formula $3PL/(2bd^2)$. $2.13\\text{ MPa}$ divides by $2$ (using one load point $P/2$ with $PL/bd^2$). $8.53\\text{ MPa}$ takes the maximum moment as $PL/3$ instead of $PL/6$.",
     "difficulty": "medium",
     "topic": "Construction materials testing and mix design",
     "reference": "ASTM C78, flexural strength (modulus of rupture)",
@@ -2107,11 +2107,11 @@
     "options": [
       "$780\\text{ kg}$",
       "$727\\text{ kg}$",
-      "$692\\text{ kg}$",
-      "$815\\text{ kg}$"
+      "$675\\text{ kg}$",
+      "$744\\text{ kg}$"
     ],
     "answer": 1,
-    "explanation": "Given: $V_{\\text{total}} = 1.000\\text{ m}^3$, $m_w = 190\\text{ kg}$, $m_c = 380\\text{ kg}$ ($\\text{SG}=3.15$), $m_{CA} = 1050\\text{ kg}$ ($\\text{SG}=2.68$), $V_{\\text{air}} = 0.020\\text{ m}^3$, $\\text{SG}_{FA} = 2.62$\nFormula: $V_i = \\dfrac{m_i}{1000\\,\\text{SG}_i}$; $V_{FA} = 1.000 - (V_w + V_c + V_{CA} + V_{\\text{air}})$; $m_{FA} = 1000\\,\\text{SG}_{FA}\\,V_{FA}$\nSubstitution: $V_w = 0.1900$, $V_c = 0.1206$, $V_{CA} = 0.3918$, $V_{\\text{air}} = 0.0200\\text{ m}^3$; $V_{FA} = 0.2776\\text{ m}^3$; $m_{FA} = 1000(2.62)(0.2776)$\nAnswer: $m_{FA} = 727\\text{ kg}$\n$780\\text{ kg}$ omits the $2.0\\%$ entrapped air volume. $692\\text{ kg}$ uses $\\text{SG}_{FA} = 2.49$ (or deducts an extra $1.3\\%$ air). $815\\text{ kg}$ uses $\\text{SG}_c = 3.50$ and omits air.",
+    "explanation": "Given: $V_{\\text{total}} = 1.000\\text{ m}^3$, $m_w = 190\\text{ kg}$, $m_c = 380\\text{ kg}$ ($\\text{SG}=3.15$), $m_{CA} = 1050\\text{ kg}$ ($\\text{SG}=2.68$), $V_{\\text{air}} = 0.020\\text{ m}^3$, $\\text{SG}_{FA} = 2.62$\nFormula: $V_i = \\dfrac{m_i}{1000\\,\\text{SG}_i}$; $V_{FA} = 1.000 - (V_w + V_c + V_{CA} + V_{\\text{air}})$; $m_{FA} = 1000\\,\\text{SG}_{FA}\\,V_{FA}$\nSubstitution: $V_w = 0.1900$, $V_c = 0.1206$, $V_{CA} = 0.3918$, $V_{\\text{air}} = 0.0200\\text{ m}^3$; $V_{FA} = 0.2776\\text{ m}^3$; $m_{FA} = 1000(2.62)(0.2776)$\nAnswer: $m_{FA} = 727\\text{ kg}$\n$780\\text{ kg}$ omits the $2.0\\%$ entrapped air volume. $675\\text{ kg}$ deducts the entrapped air twice. $744\\text{ kg}$ converts the fine aggregate volume to mass with the coarse aggregate's $\\text{SG} = 2.68$.",
     "difficulty": "hard",
     "topic": "Construction materials testing and mix design",
     "reference": "Concrete mix design: absolute volume method",
@@ -2209,11 +2209,11 @@
     "options": [
       "$15.3\\%$",
       "$118.0\\%$",
-      "$9.0\\%$",
+      "$36.0\\%$",
       "$18.0\\%$"
     ],
     "answer": 3,
-    "explanation": "Given: $L_0 = 200\\text{ mm}$, $L_f = 236\\text{ mm}$\nFormula: $\\text{Elongation (\\%)} = \\dfrac{L_f - L_0}{L_0} \\times 100\\%$\nSubstitution: $\\text{Elongation} = \\dfrac{236 - 200}{200} \\times 100\\% = \\dfrac{36}{200} \\times 100\\%$\nAnswer: $18.0\\%$\n$15.3\\%$ divides the elongation by the final length $L_f = 236\\text{ mm}$ instead of $L_0$. $118.0\\%$ computes $L_f / L_0$ without subtracting $L_0$. $9.0\\%$ divides by $400\\text{ mm}$ instead of $200\\text{ mm}$.",
+    "explanation": "Given: $L_0 = 200\\text{ mm}$, $L_f = 236\\text{ mm}$\nFormula: $\\text{Elongation (\\%)} = \\dfrac{L_f - L_0}{L_0} \\times 100\\%$\nSubstitution: $\\text{Elongation} = \\dfrac{236 - 200}{200} \\times 100\\% = \\dfrac{36}{200} \\times 100\\%$\nAnswer: $18.0\\%$\n$15.3\\%$ divides the elongation by the final length $L_f = 236\\text{ mm}$ instead of $L_0$. $118.0\\%$ computes $L_f / L_0$ without subtracting $L_0$. $36.0\\%$ reports the $36\\text{ mm}$ extension itself as a percentage.",
     "difficulty": "easy",
     "topic": "Construction materials testing and mix design",
     "reference": "ASTM A370 / A615, reinforcing bar tensile elongation",
