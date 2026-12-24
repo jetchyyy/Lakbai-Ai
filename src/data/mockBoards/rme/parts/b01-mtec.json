@@ -416,46 +416,34 @@
   },
   {
     "id": "mtec-b01-007",
-    "question": "An apprentice wired a motor starter as shown. With power on and the motor stopped, the operator presses Start, lets go, and later presses Stop. What happens?",
+    "question": "A helper wiring a motor control put an NC auxiliary contact of M in series with coil M, as shown. What happens while the Start button is held in?",
     "options": [
-      "The motor starts, and pressing Stop stops it normally",
-      "The motor starts by itself as soon as power is applied",
-      "The motor starts, but pressing Stop does not stop it",
-      "The motor runs only while the Start button is held in"
+      "The contactor pulls in once and stays in after Start is released",
+      "The contactor never moves, since the NC contact blocks the coil",
+      "The contactor chatters, pulling in and dropping out over and over",
+      "The contactor pulls in once and stays quiet until Start is let go"
     ],
     "answer": 2,
-    "explanation": "Contact M bridges both the Stop and Start buttons. Once the coil pulls in, current flows through M around Stop, so Stop has no effect; only the overload or the disconnect can stop the motor. Stop would work if M were across Start only. The motor does not need Start held, because M seals the coil. It does not self-start, because M is open until the coil has been energized through Start.",
+    "explanation": "The NC contact is closed while the contactor is out, so Start energizes the coil. As soon as the armature moves in, that contact opens and drops the coil; the contact then closes again and the cycle repeats. It cannot seal, because there is no NO contact across Start. It is not blocked at first, since the contact starts closed, and it cannot stay quietly in, since pulling in opens its own circuit.",
     "difficulty": "medium",
     "topic": "Control equipment",
-    "reference": "Motor control: holding circuit wiring",
+    "reference": "Motor control: self-interrupting coil circuit",
     "category": "theory",
     "figure": {
       "type": "ladder",
       "rungs": [
         [
           {
-            "parallel": [
-              [
-                {
-                  "kind": "pb-nc",
-                  "label": "Stop"
-                },
-                {
-                  "kind": "pb-no",
-                  "label": "Start"
-                }
-              ],
-              [
-                {
-                  "kind": "no",
-                  "label": "M"
-                }
-              ]
-            ]
+            "kind": "pb-nc",
+            "label": "Stop"
           },
           {
-            "kind": "overload",
-            "label": "OL"
+            "kind": "pb-no",
+            "label": "Start"
+          },
+          {
+            "kind": "nc",
+            "label": "M"
           },
           {
             "kind": "coil",
@@ -875,7 +863,7 @@
             6,
             3
           ],
-          "label": "S (on)"
+          "label": "S"
         },
         {
           "kind": "lamp",
@@ -935,106 +923,126 @@
   },
   {
     "id": "mtec-b01-016",
-    "question": "A two-wire feeder from a 230 V panel serves load A, which draws 20 A, and then continues to load B, which draws 10 A. The resistance of EACH wire of each section is shown. Both loads have unity power factor and their currents are taken as fixed. What is the voltage at load B?",
+    "question": "Two 12 V batteries of unequal charge are paralleled to feed a load, as shown. Their open-circuit voltages and internal resistances are marked. What charging current flows into the weaker, 12.0 V battery?",
     "options": [
-      "$221\\text{ V}$",
-      "$212\\text{ V}$",
-      "$200\\text{ V}$",
-      "$216\\text{ V}$"
+      "$3.04\\text{ A}$",
+      "$2.96\\text{ A}$",
+      "$6.00\\text{ A}$",
+      "$6.07\\text{ A}$"
     ],
     "answer": 1,
-    "explanation": "Given: section 1 carries both loads, section 2 carries only load B\nFormula: drop of a section $= I \\times 2R_{wire}$\nSubstitution: $230 - 30(0.40) - 10(0.60) = 230 - 12 - 6$\nAnswer: $212\\text{ V}$\n$221\\text{ V}$ counts only one wire of each section. $216\\text{ V}$ puts only load A's 20 A in the first section. $200\\text{ V}$ sends the full 30 A through both sections.",
+    "explanation": "Given: 12.6 V and 12.0 V batteries, each 0.05 Ω inside; load 2 Ω\nFormula: the common terminal voltage is $V = (E_1/r + E_2/r)/(1/r + 1/r + 1/R)$\nSubstitution: $V = (252 + 240)/40.5 = 12.15$ V, which is above 12.0 V, so $I = (12.15 - 12.0)/0.05$\nAnswer: $2.96\\text{ A}$\n$3.04\\text{ A}$ assumes the two batteries share the 6.07 A load equally. $6.00\\text{ A}$ is the circulating current with the load removed, $0.6/0.1$. $6.07\\text{ A}$ is the load current itself.",
     "difficulty": "hard",
     "topic": "Ohm's law and circuit calculations",
-    "reference": "Voltage drop: tapped radial circuit",
+    "reference": "Circuit calculations: paralleled batteries",
     "category": "problem",
     "math": true,
     "figure": {
       "type": "circuit",
       "elements": [
         {
-          "kind": "ac-source",
+          "kind": "battery",
           "from": [
             0,
             0
           ],
           "to": [
             0,
-            4
+            2
           ],
-          "label": "230 V"
+          "label": "12.6 V"
         },
         {
           "kind": "resistor",
           "from": [
             0,
-            4
+            2
+          ],
+          "to": [
+            0,
+            5
+          ],
+          "label": "0.05 Ω"
+        },
+        {
+          "kind": "battery",
+          "from": [
+            3,
+            0
           ],
           "to": [
             3,
-            4
+            2
           ],
-          "label": "0.20 Ω"
+          "label": "12.0 V"
         },
         {
           "kind": "resistor",
+          "from": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            5
+          ],
+          "label": "0.05 Ω"
+        },
+        {
+          "kind": "wire",
           "from": [
             0,
-            0
+            5
           ],
           "to": [
             3,
-            0
-          ],
-          "label": "0.20 Ω"
+            5
+          ]
         },
         {
-          "kind": "lamp",
+          "kind": "wire",
           "from": [
             3,
-            4
-          ],
-          "to": [
-            3,
-            0
-          ],
-          "label": "A: 20 A"
-        },
-        {
-          "kind": "resistor",
-          "from": [
-            3,
-            4
+            5
           ],
           "to": [
             6,
-            4
-          ],
-          "label": "0.30 Ω"
+            5
+          ]
         },
         {
           "kind": "resistor",
           "from": [
+            6,
+            5
+          ],
+          "to": [
+            6,
+            0
+          ],
+          "label": "2 Ω"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            6,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
             3,
             0
           ],
           "to": [
-            6,
+            0,
             0
-          ],
-          "label": "0.30 Ω"
-        },
-        {
-          "kind": "lamp",
-          "from": [
-            6,
-            4
-          ],
-          "to": [
-            6,
-            0
-          ],
-          "label": "B: 10 A"
+          ]
         }
       ]
     }
@@ -1231,18 +1239,18 @@
   },
   {
     "id": "mtec-b01-024",
-    "question": "A broken distribution line is lying on wet ground a few metres from where a worker stands. How should the worker move away from it?",
+    "question": "A receptacle is protected by a 5 mA ground-fault circuit interrupter. A worker standing on a dry insulating mat touches the live wire with one hand and the neutral with the other. What will the device do?",
     "options": [
-      "Run away with long strides to cut the time spent near the line",
-      "Crawl away on hands and knees to keep the body close to earth",
-      "Shuffle away with the feet close together and touching the ground",
-      "Walk backward in wide steps while watching the fallen conductor"
+      "It trips at once, since any current through a person is a fault",
+      "It trips once the body current passes the breaker's ampere rating",
+      "It may not trip, since the same current goes out and returns",
+      "It cuts the live side only, so the worker is freed from the circuit"
     ],
     "answer": 2,
-    "explanation": "Current spreading through the earth creates a voltage between points at different distances from the conductor. Keeping the feet together keeps them at nearly the same potential. Long or wide steps put a larger voltage between the feet, and crawling spreads hands and knees over a distance, passing current through the trunk.",
+    "explanation": "A ground-fault device compares the current in the live and neutral wires and trips on a difference. A person between those two wires, insulated from ground, looks like any other load: the currents match. It does not sense current in a body as such, has no link to the breaker rating, and does not open one side just because a person is touching it.",
     "difficulty": "medium",
     "topic": "Electrical safety",
-    "reference": "Downed lines: step potential",
+    "reference": "Electric shock: limits of ground-fault protection",
     "category": "theory"
   },
   {
@@ -1263,51 +1271,51 @@
   },
   {
     "id": "mtec-b01-026",
-    "question": "A shop's rule is that insulation resistance halves for every $10^\\circ\\text{C}$ rise. A motor reads $80\\text{ M}\\Omega$ at $20^\\circ\\text{C}$. What is the value referred to $40^\\circ\\text{C}$, for comparison with earlier records?",
+    "question": "A motor and pump coupling is checked with a dial indicator fixed to one half and riding on the rim of the other. Turning the shafts one full turn, the needle moves a total of 0.50 mm. How far apart are the two shaft centre lines?",
     "options": [
-      "$40.0\\text{ M}\\Omega$",
-      "$160\\text{ M}\\Omega$",
-      "$20.0\\text{ M}\\Omega$",
-      "$320\\text{ M}\\Omega$"
+      "$0.500\\text{ mm}$",
+      "$1.00\\text{ mm}$",
+      "$0.250\\text{ mm}$",
+      "$0.125\\text{ mm}$"
     ],
     "answer": 2,
-    "explanation": "Given: 80 MΩ at 20 °C; halves per 10 °C rise\nFormula: $R_{40} = R_t \\times 0.5^{(40 - t)/10}$\nSubstitution: $80 \\times 0.5^2$\nAnswer: $20.0\\text{ M}\\Omega$\n$40.0\\text{ M}\\Omega$ halves only once for the whole 20 °C. $160\\text{ M}\\Omega$ doubles once instead of halving twice. $320\\text{ M}\\Omega$ doubles twice, correcting in the wrong direction.",
+    "explanation": "Given: total indicator reading 0.50 mm over one turn\nFormula: parallel offset $= TIR/2$, because the indicator sees the offset once on each side\nSubstitution: $0.50/2$\nAnswer: $0.250\\text{ mm}$\n$0.500\\text{ mm}$ takes the total reading as the offset. $1.00\\text{ mm}$ doubles the reading instead of halving it. $0.125\\text{ mm}$ halves it twice.",
     "difficulty": "medium",
     "topic": "Maintenance and repair of machinery",
-    "reference": "Insulation testing: temperature correction",
+    "reference": "Shaft alignment: rim indicator reading",
     "category": "problem",
     "math": true
   },
   {
     "id": "mtec-b01-027",
-    "question": "Under RA 7920, what must a registered electrical practitioner who is in charge of a plant do with the certificate of registration?",
+    "question": "A farm owner has a worker without any license look after the farm's own 230 V, 30 kVA generating set. Under RA 7920, must the worker be registered to do this?",
     "options": [
-      "Keep it at home and show it only when subpoenaed",
-      "Leave it in custody of the company's personnel office",
-      "Submit it to the city building official to keep on file",
-      "Post it in the plant where the practitioner works"
+      "Yes, any person who runs a generator must be an RME",
+      "Yes, unless an REE signs the set's log every day",
+      "No, but only for the first six months of operation",
+      "No, tending a private set of that size is exempt"
     ],
     "answer": 3,
-    "explanation": "Sec. 36 requires certificates to be posted in the plant, where inspectors and workers can see who is responsible. Keeping it at home, in a personnel file or with a city office hides it from the place where the work is done.",
+    "explanation": "Sec. 14 exempts persons in charge of the operation and tending of a private generating set of not more than 250 V and 50 kVA. The owner must still have the set inspected at least once a year. The law asks for no daily signature, and the exemption has no six-month limit.",
     "difficulty": "easy",
     "topic": "Electrical engineering law",
-    "reference": "RA 7920, Sec. 36 (posting of certificates)",
+    "reference": "RA 7920, Sec. 14 (private generating sets)",
     "category": "theory"
   },
   {
     "id": "mtec-b01-028",
-    "question": "A building's required fire alarm panel is shut down for rewiring from 9:00 to 11:30 and again from 2:00 to 4:00 the same afternoon. What does the Fire Code IRR call for?",
+    "question": "A three-storey workshop has a fire alarm with one small bell beside the ground floor door. Workers on the third floor cannot hear it over the machines. Judged by the DOLE safety standard, what is needed?",
     "options": [
-      "Post a fire watch only if a shutdown passes eight hours",
-      "Nothing extra, as neither shutdown passed four hours",
-      "Post notices on each floor and record the shutdowns",
-      "Notify the fire marshal and post a fire watch"
+      "Nothing more, since the building already has a working bell",
+      "A guard on each floor who passes the warning by shouting",
+      "A louder bell at the ground floor door, aimed to the street",
+      "Signals that everyone inside the building can clearly hear"
     ],
     "answer": 3,
-    "explanation": "The two shutdowns add up to 4.5 hours. The rule counts time out of service of more than four hours in twenty-four, not the length of any single interruption, so the fire marshal is notified and a fire watch posted. Notices and records do not replace those steps, and there is no eight-hour threshold.",
+    "explanation": "For buildings of two or more storeys, the standard calls for a fire alarm system with distinctive signals clearly audible to everyone inside. A bell that the top floor cannot hear fails that test, however well it works downstairs. Shouting guards are not an alarm system, and sounding toward the street warns the wrong people.",
     "difficulty": "hard",
     "topic": "Occupational safety and health",
-    "reference": "PEC-204 (RA 9514 IRR 10.2.6.4)",
+    "reference": "PEC-206 (OSHS Rule 1948.01)",
     "category": "theory"
   },
   {
@@ -1328,52 +1336,52 @@
   },
   {
     "id": "mtec-b01-030",
-    "question": "A line construction specification calls for a $1.8\\text{ m}$ setting depth for a pole on sloping ground. At the hole, the uphill edge is $0.3\\text{ m}$ higher than the downhill edge. How deep is the finished hole when measured from the uphill edge?",
+    "question": "A straight run of rigid conduit 47 m long is made from 3 m lengths joined end to end with couplings. The last length is cut to fit. How many couplings join the pieces together?",
     "options": [
-      "$2.10\\text{ m}$",
-      "$1.80\\text{ m}$",
-      "$1.95\\text{ m}$",
-      "$1.50\\text{ m}$"
+      "15",
+      "16",
+      "14",
+      "17"
     ],
     "answer": 0,
-    "explanation": "Given: 1.8 m setting depth; 0.3 m level difference across the hole\nFormula: on a slope the depth is measured from the low (downhill) side\nSubstitution: $1.8 + 0.3$\nAnswer: $2.10\\text{ m}$\n$1.80\\text{ m}$ measures the required depth from the uphill side. $1.50\\text{ m}$ subtracts the level difference. $1.95\\text{ m}$ measures from the average of the two sides.",
+    "explanation": "Given: 47 m run; 3 m lengths\nFormula: pieces $= 47/3$ rounded up; joints between pieces $=$ pieces $- 1$\nSubstitution: $47/3 = 15.7$, so 16 pieces and $16 - 1$ joints\nAnswer: 15\n16 counts one coupling for every piece. 14 rounds the pieces down to 15 before taking one off. 17 adds a coupling at each of the two ends.",
     "difficulty": "medium",
     "topic": "Other technical subjects",
-    "reference": "PEC-238 (line construction practice in government specifications)",
+    "reference": "Conduit work: material take-off",
     "category": "problem",
     "math": true
   },
   {
     "id": "mtec-b01-031",
-    "question": "An analog meter is on its $250\\text{ V}$ range, and the pointer rests on 34 of a scale marked from 0 to 50. What voltage is being measured?",
+    "question": "An oscilloscope is set to 2 ms per division. One full cycle of a generator's test signal covers 8 divisions across the screen. What is the frequency of the signal?",
     "options": [
-      "$34.0\\text{ V}$",
-      "$368\\text{ V}$",
-      "$170\\text{ V}$",
-      "$6.80\\text{ V}$"
+      "$125\\text{ Hz}$",
+      "$500\\text{ Hz}$",
+      "$62.5\\text{ Hz}$",
+      "$31.3\\text{ Hz}$"
     ],
     "answer": 2,
-    "explanation": "Given: range 250 V; scale 0 to 50; pointer at 34\nFormula: reading $=$ pointer $\\times$ range $/$ full-scale mark\nSubstitution: $34 \\times 250/50$\nAnswer: $170\\text{ V}$\n$34.0\\text{ V}$ reads the scale mark without the range multiplier. $6.80\\text{ V}$ divides by the multiplier of 5 instead of multiplying. $368\\text{ V}$ divides the range by the fraction 34/50 instead of multiplying by it.",
+    "explanation": "Given: 2 ms/div; one cycle spans 8 divisions\nFormula: $T =$ divisions $\\times$ time per division; $f = 1/T$\nSubstitution: $T = 8 \\times 2 = 16$ ms; $f = 1/0.016$\nAnswer: $62.5\\text{ Hz}$\n$125\\text{ Hz}$ takes the 8 divisions as half a cycle. $500\\text{ Hz}$ uses the time of one division as the period. $31.3\\text{ Hz}$ takes the 8 divisions as two cycles' worth of period, doubling it.",
     "difficulty": "medium",
     "topic": "Test equipment",
-    "reference": "Analog meters: scale and range",
+    "reference": "Oscilloscopes: period and frequency",
     "category": "problem",
     "math": true
   },
   {
     "id": "mtec-b01-032",
-    "question": "A worker is about to close a large disconnect switch after maintenance on a motor control center. Where should the body be while operating the handle?",
+    "question": "Before working on a circuit, an electrician tests it with a voltage tester and gets no reading. Which further step shows that the reading can be trusted?",
     "options": [
-      "Squarely in front of the door, to watch the contacts close",
-      "Close against the door, to hold it shut during the closing",
-      "Bent down in front of the handle, to push with full weight",
-      "To the side of the switch door, with the face turned away"
+      "Test a second time on the same dead circuit with the same leads",
+      "Check that the tester's case carries a high voltage rating",
+      "Switch the tester to a higher range and read the circuit again",
+      "Try the tester on a known live source before and after the test"
     ],
     "answer": 3,
-    "explanation": "If a fault is still present, closing onto it can blow the door open and throw hot metal and arc plasma straight ahead. Standing to the side with the face turned away keeps the body out of that path. Standing or bending in front of the door, or pressing against it, puts the person where the blast goes.",
+    "explanation": "A tester with a flat battery or broken lead also shows nothing. Proving it on a known live source before and after shows it worked at the time of the test. Repeating on the same circuit would repeat the same failure, a voltage rating on the case says nothing about its present condition, and a higher range does not reveal a broken lead.",
     "difficulty": "easy",
     "topic": "Electrical safety",
-    "reference": "Arc flash: switching position",
+    "reference": "Safe work: proving the voltage tester",
     "category": "theory"
   },
   {
@@ -1394,35 +1402,35 @@
   },
   {
     "id": "mtec-b01-034",
-    "question": "A conduit must step $100\\text{ mm}$ sideways to clear a beam, using two $30^\\circ$ bends. How far apart along the conduit should the centres of the two bends be marked?",
+    "question": "A coil of building wire has 42 turns with an average diameter of 0.40 m. Without unrolling it, about how much wire is in the coil?",
     "options": [
-      "$200\\text{ mm}$",
-      "$115\\text{ mm}$",
-      "$141\\text{ mm}$",
-      "$100\\text{ mm}$"
+      "$52.8\\text{ m}$",
+      "$16.8\\text{ m}$",
+      "$26.4\\text{ m}$",
+      "$106\\text{ m}$"
     ],
     "answer": 0,
-    "explanation": "Given: offset 100 mm; bend angle 30°\nFormula: distance between bends $=$ offset $/ \\sin\\theta$\nSubstitution: $100/\\sin 30^\\circ = 100 \\times 2$\nAnswer: $200\\text{ mm}$\n$100\\text{ mm}$ uses the offset itself as the spacing. $141\\text{ mm}$ uses the multiplier for $45^\\circ$ bends. $115\\text{ mm}$ divides by $\\cos 30^\\circ$ instead of $\\sin 30^\\circ$.",
+    "explanation": "Given: 42 turns; mean diameter 0.40 m\nFormula: length $= N\\pi D$\nSubstitution: $42 \\times 3.1416 \\times 0.40$\nAnswer: $52.8\\text{ m}$\n$16.8\\text{ m}$ leaves out $\\pi$. $26.4\\text{ m}$ puts the radius in place of the diameter. $106\\text{ m}$ uses $2\\pi D$, as if 0.40 m were the radius.",
     "difficulty": "medium",
     "topic": "Other technical subjects",
-    "reference": "Conduit bending: offsets",
+    "reference": "Wiring materials: estimating wire on a coil",
     "category": "problem",
     "math": true
   },
   {
     "id": "mtec-b01-035",
-    "question": "A 400 V capacitor bank has just been switched off for servicing. What should be done before anyone touches its terminals?",
+    "question": "A grid-tied rooftop solar system has its AC breaker and utility supply switched off. It is mid-morning and sunny. How should the DC cables from the panels be treated?",
     "options": [
-      "Touch it right away, since a switched-off capacitor holds no charge",
-      "Wait until the case feels cool, which shows that its charge has drained",
-      "Let it discharge, check that no voltage remains, then short and ground it",
-      "Short its terminals with a bare screwdriver the moment it is switched off"
+      "As dead, since the inverter stops when the grid is removed",
+      "As dead, since the panels need grid power to make voltage",
+      "As live, since the panels still produce voltage in sunlight",
+      "As safe, since DC voltage cannot drive current through skin"
     ],
     "answer": 2,
-    "explanation": "A capacitor can hold a dangerous voltage after it is disconnected. Allow its discharge resistors time to act, verify with a tester, then short and ground the terminals. Shorting a charged bank with a screwdriver causes a violent arc. It is not safe to touch at once, and the case temperature says nothing about stored charge.",
+    "explanation": "Panels make voltage whenever light falls on them, whether or not the inverter or grid is on. Turning off the AC side stops export, not the source on the roof. DC can certainly injure, and a string of panels adds to a high voltage.",
     "difficulty": "medium",
     "topic": "Electrical safety",
-    "reference": "Capacitor banks: discharge before work",
+    "reference": "Solar PV: DC side stays energized",
     "category": "theory"
   },
   {
@@ -1509,34 +1517,34 @@
   },
   {
     "id": "mtec-b01-041",
-    "question": "Work is planned at a connection point between a utility and a customer's substation. In what order does the Distribution Code's safety coordination apply isolation and grounding?",
+    "question": "A customer's electrician asks a utility to open and ground its line at the connection point so that work can be done. Under the Distribution Code, how are the points of isolation and grounding settled?",
     "options": [
-      "Both are applied at the same moment by each side, without any confirmation",
-      "Grounding is applied first, and isolation follows once the grounds are on",
-      "Isolation is done and confirmed first, then grounding is requested and applied",
-      "Grounding alone is applied, and isolation is added only if testing is planned"
+      "The requester decides them alone and informs the utility later",
+      "The crew doing the work chooses them after arriving on site",
+      "The requester proposes them and both coordinators agree on them",
+      "The regulator assigns them when the service is first connected"
     ],
     "answer": 2,
-    "explanation": "Under the Distribution Code, isolation is implemented and confirmed, and only then is grounding requested and applied. Grounding a line that has not been isolated would put a fault on a live system. Acting at the same moment without confirmation removes the check, and grounding never replaces isolation.",
+    "explanation": "The requesting safety coordinator states the proposed points of isolation and grounding, and the two coordinators agree on them. One side deciding alone, or a crew choosing on arrival, loses the check by the party that controls the other side. The regulator does not fix the points for each job.",
     "difficulty": "medium",
     "topic": "Electrical safety",
-    "reference": "PEC-222 (Philippine Distribution Code 7.8.5)",
+    "reference": "PEC-218 (Philippine Distribution Code 7.8.4)",
     "category": "theory"
   },
   {
     "id": "mtec-b01-042",
-    "question": "An electrician is to repair a light fitting inside an elevator pit. Which fitted device does the DOLE safety standard provide for keeping the car from being run while someone is down there?",
+    "question": "A small closed switch room has just been flooded with carbon dioxide to put out a panel fire. The flames are out. What is the right next move?",
     "options": [
-      "A main breaker in the machine room that trips on overload",
-      "An enclosed stop switch reachable from the pit access door",
-      "A warning lamp at the car roof that the operator can watch",
-      "A limit switch at the lowest floor that slows the car down"
+      "Go in at once, since carbon dioxide is harmless to breathe",
+      "Keep out and air the room well before anyone goes back in",
+      "Go in holding a wet cloth over the nose to filter the gas",
+      "Close the door and go back in as soon as the frost is gone"
     ],
     "answer": 1,
-    "explanation": "Each elevator pit has an enclosed stop switch that can be reached from the pit access door, so a person can stop the lift before stepping in. A limit switch only governs normal travel. A lamp warns but stops nothing. An overload breaker acts on excess current, not on a person entering the pit; lockout of the main switch is a separate step.",
+    "explanation": "Carbon dioxide puts out fire partly by displacing air, so a closed room can be left without enough oxygen. People stay out until it is ventilated and the fire is confirmed out. A wet cloth adds no oxygen, and keeping the door closed holds the gas in.",
     "difficulty": "medium",
     "topic": "Occupational safety and health",
-    "reference": "PEC-197 (OSHS Rule 1223)",
+    "reference": "Fire extinguishing: carbon dioxide in closed rooms",
     "category": "theory"
   },
   {
@@ -1557,18 +1565,18 @@
   },
   {
     "id": "mtec-b01-044",
-    "question": "A sawmill crew is about to drag a powered saw unit to a new spot. What does the DOLE safety standard's rule for this kind of work require of its electric cable?",
+    "question": "A labor inspector arrives at a plant during the night shift and asks to check the electrical safety records and look around the work area. What does RA 11058 provide?",
     "options": [
-      "Disconnect the cable from the equipment while it is moved",
-      "Switch the saw off but leave the cable energized and plugged",
-      "Keep the cable live but have a helper carry its slack",
-      "Wrap the cable around the frame so that it moves with it"
+      "The inspector may enter at any time that work is being done",
+      "The inspector may enter only during the regular day shift",
+      "The inspector may enter only after giving a week's notice",
+      "The inspector may enter only with a court's search warrant"
     ],
     "answer": 0,
-    "explanation": "The rule for logging and power saws calls for disconnecting the electric cables of power equipment while the equipment is moved, so a pulled or crushed cable cannot be live. A helper holding a live cable, wrapping it on the frame, or only switching off the saw all leave energized conductors exposed to damage.",
+    "explanation": "Sec. 22 gives the Secretary of Labor and Employment and authorized representatives visitorial power: they may enter workplaces at any time of the day or night where work is being done, to examine records and investigate. The Act does not limit this to day hours, to notice given ahead, or to a warrant.",
     "difficulty": "easy",
     "topic": "Occupational safety and health",
-    "reference": "PEC-260 (OSHS Rule 1424)",
+    "reference": "RA 11058, Sec. 22 (visitorial power)",
     "category": "theory"
   },
   {
@@ -1589,18 +1597,18 @@
   },
   {
     "id": "mtec-b01-046",
-    "question": "On a motor-pump set, the strongest vibration is at about 3,480 cycles per minute, with much of it along the shaft direction, while the motor runs at 1,740 rpm. What should be checked first?",
+    "question": "A bar-to-bar test is made around a DC armature commutator with a low DC current. All adjacent pairs read about the same except one pair, which reads far higher. What does this point to?",
     "options": [
-      "The supply frequency at the motor terminal box leads",
-      "The alignment of the motor shaft with the pump shaft",
-      "The balance of the rotor and of the motor cooling fan",
-      "The amount of grease in the bearing on the free end"
+      "A shorted coil connected between those two bars",
+      "An open or poorly joined coil connected between those two bars",
+      "A grounded coil touching the armature core at one slot",
+      "A worn brush that no longer covers those two bars"
     ],
     "answer": 1,
-    "explanation": "Vibration at twice running speed with a strong axial part is the usual sign of misalignment at the coupling. Unbalance shows mainly at running speed itself and mostly across the shaft. The supply frequency is fixed by the grid and does not produce a component tied to twice shaft speed. Too much grease shows as heat, not as this vibration pattern.",
+    "explanation": "With current fed through the winding, the voltage between neighbouring bars follows the resistance between them. A much higher reading means a high resistance there: a broken wire or bad riser joint. A shorted coil reads lower than the rest, a ground is found by testing bar to shaft, and brushes are not part of a bar-to-bar measurement.",
     "difficulty": "medium",
     "topic": "Maintenance and repair of machinery",
-    "reference": "Vibration diagnosis: misalignment",
+    "reference": "Armature testing: bar-to-bar test",
     "category": "theory"
   },
   {
@@ -1654,64 +1662,18 @@
   },
   {
     "id": "mtec-b01-050",
-    "question": "A house's standby generator is wired into the panel through an ordinary breaker, with no transfer switch, as shown. During a utility outage it is started with the main breaker left closed. What is the gravest danger?",
+    "question": "A crew has locked off a disconnect labelled for Pump 2 and tested for voltage at the point of work. Which step best shows that they locked the correct source?",
     "options": [
-      "It backfeeds the transformer and puts high voltage on the dead utility line",
-      "It feeds only the house, as a transformer cannot pass power in reverse",
-      "It puts 230 V on the line, which is too low to injure a utility lineman",
-      "It is blocked by the open line, so only the generator itself is at risk"
+      "Try to start Pump 2 from its controls, then return them to off",
+      "Compare the disconnect label with the panel schedule again",
+      "Ask the operator whether that disconnect has been used before",
+      "Check that the padlock cannot be pulled off the handle"
     ],
     "answer": 0,
-    "explanation": "A transformer works in both directions. The generator's 230 V on the secondary is stepped up to line voltage on the primary, so a line that workers believe is dead becomes live. The transformer does not block reverse power, and the line side does not stay at 230 V. An open upstream device does not protect workers between it and the house. A transfer switch prevents the connection.",
+    "explanation": "Labels and schedules can be wrong. Trying the normal start after locking shows whether the machine can still be energized; the controls are then put back to off so it cannot start later. Rereading the paperwork only repeats the same possible error, memory is not a test, and a sound padlock can be on the wrong switch.",
     "difficulty": "hard",
     "topic": "Electrical safety",
-    "reference": "Standby generators: backfeed prevention",
-    "category": "theory",
-    "figure": {
-      "type": "oneline",
-      "buses": [
-        {
-          "id": "U",
-          "x": 0,
-          "y": 0,
-          "label": "13.8 kV line"
-        },
-        {
-          "id": "H",
-          "x": 4,
-          "y": 0,
-          "label": "230 V panel"
-        }
-      ],
-      "branches": [
-        {
-          "from": "U",
-          "to": "H",
-          "kind": "transformer",
-          "breakers": false,
-          "label": "Utility transformer"
-        }
-      ],
-      "devices": [
-        {
-          "bus": "U",
-          "kind": "grid",
-          "side": "left",
-          "label": "Utility (out)"
-        },
-        {
-          "bus": "H",
-          "kind": "generator",
-          "side": "up",
-          "label": "Standby set"
-        },
-        {
-          "bus": "H",
-          "kind": "load",
-          "side": "right",
-          "label": "House"
-        }
-      ]
-    }
+    "reference": "Lockout: try-start verification",
+    "category": "theory"
   }
 ]

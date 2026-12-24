@@ -47,12 +47,6 @@ def mtec_b01_014():
     return 3 * 230 / cold
 
 
-def mtec_b01_016():
-    first = (20 + 10) * (0.20 + 0.20)
-    second = 10 * (0.30 + 0.30)
-    return 230 - first - second
-
-
 def mtec_b01_018():
     r = 230 / (8.70 / 2)
     return 230 / (r + r)
@@ -77,23 +71,6 @@ def mtec_b01_022():
     return (242 - 220) / 220 * 100
 
 
-def mtec_b01_026():
-    steps = (40 - 20) / 10
-    return 80 / 2**steps
-
-
-def mtec_b01_030():
-    return 1.8 + 0.3
-
-
-def mtec_b01_031():
-    return 34 / 50 * 250
-
-
-def mtec_b01_034():
-    return 100 / math.sin(math.radians(30))
-
-
 def mtec_b01_039():
     return 30 * 0.0282 / 0.0172
 
@@ -105,3 +82,25 @@ def mtec_b01_040():
 def mtec_b01_048():
     current = math.sqrt(50 / 200)
     return current**2 * 50
+
+
+def mtec_b01_016():
+    from netlist import solve
+    v, i = solve([('V', 'a', 0, 12.6), ('R', 'a', 'p', 0.05), ('V', 'b', 0, 12.0), ('R', 'b', 'p', 0.05), ('R', 'p', 0, 2)])
+    return (v['p'] - 12.0) / 0.05
+
+
+def mtec_b01_026():
+    return 0.50 / 2
+
+
+def mtec_b01_030():
+    return math.ceil(47 / 3) - 1
+
+
+def mtec_b01_031():
+    return 1 / (8 * 2e-3)
+
+
+def mtec_b01_034():
+    return 42 * math.pi * 0.40
