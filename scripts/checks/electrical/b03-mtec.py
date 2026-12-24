@@ -25,10 +25,6 @@ def mtec_b03_010():
     return 1 / (1 / 40 + 1 / 60)
 
 
-def mtec_b03_012():
-    return 46200 / ((1.8 - 1.1) * 3000 * 11)
-
-
 def mtec_b03_014():
     current = (230 - 222) / (2 * 0.12)
     return 222 * current / 1000
@@ -65,17 +61,21 @@ def mtec_b03_035():
     return math.sqrt(2) * 230 / 10
 
 
-def mtec_b03_036():
-    return 96 * (300 * 10 / 150)
-
-
 def mtec_b03_044():
     return 0.005 * 110 * 27
 
 
-def mtec_b03_045():
-    return 400**2 / 100000
-
-
 def mtec_b03_048():
     return 1200 / 40 + 1
+
+
+def mtec_b03_012():
+    return 8.00 * 1.10**2
+
+
+def mtec_b03_036():
+    return 6.6 * 100 / 2 / math.sqrt(2)
+
+
+def mtec_b03_045():
+    return math.floor((24 - 4) / 3.2)

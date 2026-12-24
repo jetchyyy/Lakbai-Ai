@@ -258,18 +258,18 @@
   },
   {
     "id": "mtec-b03-007",
-    "question": "A sliding gate motor is wired as shown, where LSO is the limit switch struck at the fully open position. The operator taps Open with the gate closed. What happens at the open end?",
+    "question": "A machine carriage is wired as shown: contactor F drives it right and R drives it left, with limit switch LSR at the right end and LSL at the left end. With the carriage midway, Start is tapped once. What does it do?",
     "options": [
-      "The motor reverses, since LSO picks up coil R when it is struck",
-      "The motor never starts, since LSO is open while the gate is closed",
-      "The motor stops, since LSO opens and breaks the supply going to coil F",
-      "The motor keeps driving, since contact F goes around the limit switch"
+      "Runs to the right end, stops there and waits for Start",
+      "Runs right, comes back to the left end and stops there",
+      "Runs right and stays against the right end limit switch",
+      "Shuttles from end to end until the Stop button is pressed"
     ],
     "answer": 3,
-    "explanation": "LSO sits only in the branch with the Open button. Once F pulls in, current reaches the coil through contact F, so the opening of LSO changes nothing and the gate drives into the end stop. LSO would stop the motor only if it were in series with the coil after the two branches join. No path picks up R, and LSO is closed while the gate is away from the open end.",
+    "explanation": "Start picks up F, which seals in. At the right end, LSR opens F and closes to pick up R. At the left end, LSL opens R and its other contact picks up F again, so the travel repeats. Stop is in both rungs. Nothing waits for another Start, because each limit switch starts the opposite direction, and LSR drops F so the carriage cannot stay driving at the end.",
     "difficulty": "hard",
     "topic": "Control equipment",
-    "reference": "Motor control: limit switch placement",
+    "reference": "Motor control: automatic reversing with limit switches",
     "category": "theory",
     "figure": {
       "type": "ladder",
@@ -284,11 +284,7 @@
               [
                 {
                   "kind": "pb-no",
-                  "label": "Open"
-                },
-                {
-                  "kind": "nc",
-                  "label": "LSO"
+                  "label": "Start"
                 }
               ],
               [
@@ -296,8 +292,18 @@
                   "kind": "no",
                   "label": "F"
                 }
+              ],
+              [
+                {
+                  "kind": "no",
+                  "label": "LSL"
+                }
               ]
             ]
+          },
+          {
+            "kind": "nc",
+            "label": "LSR"
           },
           {
             "kind": "nc",
@@ -306,6 +312,40 @@
           {
             "kind": "coil",
             "label": "F"
+          }
+        ],
+        [
+          {
+            "kind": "pb-nc",
+            "label": "Stop"
+          },
+          {
+            "parallel": [
+              [
+                {
+                  "kind": "no",
+                  "label": "LSR"
+                }
+              ],
+              [
+                {
+                  "kind": "no",
+                  "label": "R"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "nc",
+            "label": "LSL"
+          },
+          {
+            "kind": "nc",
+            "label": "F"
+          },
+          {
+            "kind": "coil",
+            "label": "R"
           }
         ]
       ]
@@ -379,18 +419,18 @@
   },
   {
     "id": "mtec-b03-012",
-    "question": "A feeder loses $1.8\\text{ kW}$ in its wires at full load. A larger size would lose $1.1\\text{ kW}$ and cost ₱$46\\,200$ more. It runs at full load $3\\,000$ hours a year, at ₱$11$ per kWh. How long to recover the extra cost?",
+    "question": "A coil's wire is pulled too tight while winding and stretches 10% in length, keeping the same volume of copper. Its resistance was to be 8.00 Ω. What will it be now?",
     "options": [
-      "2.00 years",
-      "0.685 years",
-      "1.27 years",
-      "0.778 years"
+      "$9.68\\,\\Omega$",
+      "$8.80\\,\\Omega$",
+      "$6.61\\,\\Omega$",
+      "$10.6\\,\\Omega$"
     ],
     "answer": 0,
-    "explanation": "Given: saving 0.7 kW; 3 000 h; ₱11 per kWh; extra cost ₱46 200\nFormula: years $=$ cost $/$ yearly saving\nSubstitution: $(1.8 - 1.1)(3000)(11) = 23\\,100$; $46\\,200/23\\,100$\nAnswer: 2.00 years\n0.778 years treats the whole 1.8 kW as saved. 1.27 years uses the 1.1 kW that is still lost. 0.685 years assumes full load for all 8 760 hours.",
+    "explanation": "Given: length up 10%; volume unchanged; 8.00 Ω\nFormula: $R = \\rho l/A$ and $A$ falls as $l$ rises, so $R$ goes as $l^2$\nSubstitution: $8.00 \\times 1.10^2$\nAnswer: $9.68\\,\\Omega$\n$8.80\\,\\Omega$ allows for the longer length but not the thinner wire. $6.61\\,\\Omega$ divides by $1.10^2$. $10.6\\,\\Omega$ raises 1.10 to the third power.",
     "difficulty": "hard",
     "topic": "Ohm's law and circuit calculations",
-    "reference": "Line losses: payback of a larger conductor",
+    "reference": "Resistance: stretched conductor",
     "category": "problem",
     "math": true
   },
@@ -662,18 +702,18 @@
   },
   {
     "id": "mtec-b03-021",
-    "question": "In a room where autoclaves handle flammable substances, a standard open-type motor is to be installed for a new pump. What does the DOLE safety standard call for?",
+    "question": "A distribution company keeps safety records and accident reports as the OSH standards require. Under the Distribution Code, who else must be given copies?",
     "options": [
-      "A splash-proof motor, with its frame left insulated from ground",
-      "Any motor, if it is grounded and fitted with an overload relay",
-      "Equipment of an approved explosion-proof type, effectively grounded",
-      "An open motor mounted high up, with a fire extinguisher placed close by"
+      "Each customer connected to the company's distribution lines",
+      "The city building official who issues the electrical permits",
+      "The energy regulator, which issued the Distribution Code",
+      "The transmission company that delivers power to the system"
     ],
     "answer": 2,
-    "explanation": "Where flammable substances are present, electrical equipment in autoclave rooms is to be of approved explosion-proof type and effectively grounded, so it cannot ignite vapour. An overload relay, height and an extinguisher do not prevent a spark from an open motor. A splash-proof enclosure is for water, and insulating the frame defeats grounding.",
+    "explanation": "The Distribution Code has distributors and suppliers submit to the regulator copies of the safety records and reports required by the OSH Standards. It does not send them to every customer, to the building official or to the transmission company.",
     "difficulty": "hard",
     "topic": "Occupational safety and health",
-    "reference": "PEC-167 (DOLE OSH Standards)",
+    "reference": "PEC-210 (Philippine Distribution Code 3.6.3)",
     "category": "theory"
   },
   {
@@ -970,18 +1010,18 @@
   },
   {
     "id": "mtec-b03-030",
-    "question": "An emergency lighting design relies on a generator that takes 18 seconds after a power failure to pick up the lamps. Judged by the Fire Code IRR, what is needed?",
+    "question": "A certificate of final electrical inspection for a workplace expires on 30 June. Under the DOLE safety standard, by about when should the renewal be applied for?",
     "options": [
-      "No change, as the limit applies only to battery-operated units",
-      "A faster source, as generator changeover may not exceed 10 seconds",
-      "No change, as any delay below one minute is allowed for lighting",
-      "A larger fuel tank, since the delay is made up by a longer running time"
+      "By 30 June, on the day that it expires",
+      "By 31 May, thirty days before it expires",
+      "By 30 July, within thirty days after it",
+      "By 31 March, ninety days before it expires"
     ],
     "answer": 1,
-    "explanation": "The IRR allows a changeover delay of not more than 10 seconds where emergency lighting is fed by an engine generator, so 18 seconds is too slow; a faster set or battery units are needed. The one-minute figure belongs to legally required standby power, not this lighting. The limit is specifically for generator changeover, and longer running time does not shorten the dark interval.",
+    "explanation": "Under the DOLE standard the certificate is good for one year and renewal is applied for thirty days before expiry, which here is about 31 May. Waiting until the expiry date or after it leaves a gap, and the standard does not ask for ninety days.",
     "difficulty": "hard",
     "topic": "Occupational safety and health",
-    "reference": "PEC-200 (RA 9514 IRR 10.2.5.11)",
+    "reference": "DOLE OSH Standards, Rule 1212.03",
     "category": "theory"
   },
   {
@@ -1172,51 +1212,51 @@
   },
   {
     "id": "mtec-b03-036",
-    "question": "A wattmeter is used on its 10 A and 300 V ranges. Its scale has 150 divisions, and full scale means unity power factor at both ranges. The pointer reads 96 divisions. What is the power?",
+    "question": "An oscilloscope is set to 100 V per division. A sine wave on it measures 6.6 divisions from its top peak to its bottom peak. What rms voltage is this?",
     "options": [
-      "$3{,}840\\text{ W}$",
-      "$96.0\\text{ W}$",
-      "$1{,}920\\text{ W}$",
-      "$960\\text{ W}$"
+      "$467\\text{ V}$",
+      "$330\\text{ V}$",
+      "$233\\text{ V}$",
+      "$660\\text{ V}$"
     ],
     "answer": 2,
-    "explanation": "Given: 10 A, 300 V, 150 divisions, reading 96\nFormula: constant $= V_{range} I_{range}/$ full-scale divisions\nSubstitution: $300 \\times 10/150 = 20$ W per division; $96 \\times 20$\nAnswer: $1{,}920\\text{ W}$\n$960\\text{ W}$ uses a constant of 10, as for a 5 A current range. $96.0\\text{ W}$ reads divisions as watts. $3{,}840\\text{ W}$ uses a constant of 40, doubling a range.",
+    "explanation": "Given: 100 V/div; 6.6 divisions peak to peak\nFormula: $V_{rms} = V_{pp}/(2\\sqrt{2})$\nSubstitution: $660/2.828$\nAnswer: $233\\text{ V}$\n$467\\text{ V}$ divides the peak-to-peak value by $\\sqrt{2}$ without halving it first. $330\\text{ V}$ is the peak value. $660\\text{ V}$ is the peak-to-peak value.",
     "difficulty": "medium",
     "topic": "Test equipment",
-    "reference": "Wattmeters: multiplying constant",
+    "reference": "Oscilloscopes: reading voltage",
     "category": "problem",
     "math": true
   },
   {
     "id": "mtec-b03-037",
-    "question": "A utility and a customer have both isolated and grounded a section at their connection point. An engineer now wants to apply a test voltage to it. Under the Distribution Code, when may testing be authorized?",
+    "question": "A worker received a shock from a 230 V circuit, was thrown off, and now says they feel fine and want to go back to work. What should be done?",
     "options": [
-      "After the customer's crew finishes, while other work within it goes on",
-      "After the safety log has been kept for one year since the first entry made",
-      "After one side's coordinator confirms that the grounds are all still in place",
-      "After confirming nobody works within it and other precautions are cancelled"
+      "Let the worker resume, since feeling fine rules out harm",
+      "Let the worker resume after drinking water and resting",
+      "Send the worker home to see a doctor only if a burn shows",
+      "Stop work and have a doctor check the worker soon"
     ],
     "answer": 3,
-    "explanation": "Testing is authorized only after confirmation that no one is working within the identified points of isolation and that other precautions are cancelled. Grounds left in place would be energized by the test, the one-year log rule concerns record keeping, and testing while others still work within the section puts them at risk.",
+    "explanation": "Current through the body can disturb the heart's rhythm or damage tissue inside with little to see, and trouble may show later. A medical check is needed even when the person feels well. Rest and water treat nothing here, and the lack of a visible burn does not rule out harm.",
     "difficulty": "hard",
     "topic": "Electrical safety",
-    "reference": "PEC-224 (Philippine Distribution Code 7.8.6)",
+    "reference": "Electric shock: medical check afterwards",
     "category": "theory"
   },
   {
     "id": "mtec-b03-038",
-    "question": "A busy Professional Electrical Engineer tells a Registered Master Electrician, \"Sign these plans for me in my name.\" What is the correct answer under RA 7920?",
+    "question": "A small shop has a connected load of 30 kVA at 230 V and is not staffed by an electrician. Under the personnel rule of RA 7920, what applies to it?",
     "options": [
-      "Sign, provided the RME's license number is added beside it",
-      "Sign, since the PEE has given consent and remains fully responsible",
-      "Refuse, since signing a design document for a PEE is prohibited",
-      "Sign, provided the load of the project is below 500 kVA"
+      "One Registered Master Electrician on duty for every work shift",
+      "No duty at all, so any handyman may maintain it unchecked",
+      "No resident electrician, but registered upkeep and a yearly check",
+      "One full-time Registered Electrical Engineer to be on the site"
     ],
     "answer": 2,
-    "explanation": "Sec. 32 prohibits signing a design document on behalf of a Professional Electrical Engineer. Consent does not lift the prohibition, adding another license number does not make it lawful, and the 500 kVA limit concerns who may be in charge of work, not who may sign plans.",
+    "explanation": "Sec. 33 does not apply its resident personnel complement to installations of 50 kVA or less at not more than 250 V. Maintenance and repair must still be under registered personnel, and a yearly inspection certifies it safe. A shift complement or a full-time engineer is therefore not required, but the installation is not free of all duties.",
     "difficulty": "medium",
     "topic": "Electrical engineering law",
-    "reference": "RA 7920, Sec. 32 (prohibited acts)",
+    "reference": "RA 7920, Sec. 33 (small installations)",
     "category": "theory"
   },
   {
@@ -1237,34 +1277,34 @@
   },
   {
     "id": "mtec-b03-040",
-    "question": "A portable electric saw is brought to a site with a two-wire cord and a taped-over switch. What does the DOLE safety standard require of electric power saws?",
+    "question": "A project site with many workers has no nurse, doctor or trained first aider and no medical supplies. What does RA 11058 require of a covered workplace?",
     "options": [
-      "That they be fed only from a portable generator",
-      "That they be painted yellow and carry a number",
-      "That they be run only by the site safety officer",
-      "That they be grounded and have a shut-off switch"
+      "A list of nearby hospitals posted at the site gate",
+      "Each worker to bring a first aid kit from home",
+      "A first aider only while an inspector is visiting",
+      "Qualified health personnel with supplies and facilities"
     ],
     "answer": 3,
-    "explanation": "The standard asks that electric power saws be grounded and fitted with a shut-off switch, so a case fault has a path and the operator can stop the blade. Paint colour, a sole operator and a particular source of supply are not the requirements.",
+    "explanation": "Sec. 15 requires covered workplaces to have qualified occupational health personnel, such as certified first aiders, nurses or physicians, with the needed supplies and facilities. A hospital list, personal kits or a first aider shown only to inspectors do not meet that duty.",
     "difficulty": "easy",
     "topic": "Occupational safety and health",
-    "reference": "PEC-169 (DOLE OSH Standards)",
+    "reference": "RA 11058, Sec. 15 (health personnel and facilities)",
     "category": "theory"
   },
   {
     "id": "mtec-b03-041",
-    "question": "A line crew notes that the conductor in a span hangs visibly lower on a hot, loaded afternoon than it did when strung on a cool morning. What explains it?",
+    "question": "A pole guy wire passes close to energized conductors. An insulator is cut into the guy, well above the ground. What is its purpose?",
     "options": [
-      "The warmed metal expands, so the longer conductor sags more",
-      "The current adds weight to the conductor as the load rises",
-      "The warmed metal shrinks, so the poles are pulled closer",
-      "The hot air is thinner and no longer holds the wire up"
+      "To keep the lower part of the guy from becoming energized",
+      "To let the guy stretch when the wind loads the pole heavily",
+      "To stop rain water from running down into the anchor rod",
+      "To reduce the pull that the guy has to carry to the anchor"
     ],
     "answer": 0,
-    "explanation": "Air temperature, sunlight and load current heat the conductor, which lengthens; over a fixed span that extra length appears as sag. Metal does not shrink on heating, current adds no weight, and air never supported the wire. Sag must be set to keep clearance at the hottest condition.",
+    "explanation": "If a live conductor touches the upper part of the guy, or the guy breaks and swings into the line, the insulator keeps the voltage away from the section people can reach. It is not a spring, it does not drain water, and the guy tension on each side of it is the same.",
     "difficulty": "medium",
     "topic": "Other technical subjects",
-    "reference": "Line construction: sag and temperature",
+    "reference": "Pole line hardware: guy strain insulator",
     "category": "theory"
   },
   {
@@ -1370,18 +1410,18 @@
   },
   {
     "id": "mtec-b03-045",
-    "question": "A $100\\text{ k}\\Omega$ bleeder resistor stays across a $400\\text{ V}$ DC capacitor bank to discharge it after switch-off. What power does it dissipate while the bank is energized?",
+    "question": "LEDs that each drop 3.2 V are to be wired in series on a 24 V DC supply, leaving at least 4 V for the current-limiting resistor. What is the most LEDs the string can have?",
     "options": [
-      "$4.00\\text{ W}$",
-      "$0.800\\text{ W}$",
-      "$1.60\\text{ W}$",
-      "$160\\text{ W}$"
+      "7",
+      "8",
+      "6",
+      "5"
     ],
     "answer": 2,
-    "explanation": "Given: 400 V; $R = 100$ kΩ\nFormula: $P = V^2/R$\nSubstitution: $400^2/100\\,000$\nAnswer: $1.60\\text{ W}$\n$4.00\\text{ W}$ is the current in milliamperes, 4 mA, read as watts. $0.800\\text{ W}$ halves the result as if the resistor conducted half the time. $160\\text{ W}$ reads the resistance as 1 kΩ.",
+    "explanation": "Given: 24 V supply; at least 4 V kept for the resistor; 3.2 V per LED\nFormula: number $= (V - V_R)/V_{LED}$, rounded down\nSubstitution: $(24 - 4)/3.2 = 6.25$\nAnswer: 6\n7 ignores the resistor voltage and rounds 7.5 down. 8 ignores it and rounds 7.5 up. 5 takes the 4 V off twice.",
     "difficulty": "easy",
     "topic": "Electrical components",
-    "reference": "Bleeder resistors",
+    "reference": "LEDs: series string on DC",
     "category": "problem",
     "math": true
   },
@@ -1403,18 +1443,18 @@
   },
   {
     "id": "mtec-b03-047",
-    "question": "An elevator technician finds that the car can travel while a landing door stands open, because the door contacts have been bridged. What does the DOLE safety standard require?",
+    "question": "A burning motor control panel has had its supply positively cut off, verified dead. How is the fire now classed, compared with when it was live?",
     "options": [
-      "A warning sign on each landing door, so that riders will not go too near",
-      "A guard stationed at each floor while the elevator is in service",
-      "A slower travel speed whenever any of the landing doors is open",
-      "Landing door interlocks that keep the car from moving with a door open"
+      "Still Class C, since the panel once carried electricity",
+      "Now Class D, since the panel is made mostly of metal",
+      "Still Class C until the metal enclosure has cooled down",
+      "No longer Class C; it is now classed by what is burning"
     ],
     "answer": 3,
-    "explanation": "Landing doors are to have interlocks that stop the car from moving while a landing door is open, so the bridged contacts must be removed and the interlock restored before use. Signs, guards and reduced speed leave the open shaft hazard in place.",
+    "explanation": "Class C means a fire involving energized electrical equipment, where a conducting agent would endanger the user. Once the supply is verified off, the fire is treated by its fuel, such as ordinary insulation or oil. Past use of electricity or a hot enclosure does not keep it Class C, and Class D is for burning combustible metals, not a steel enclosure.",
     "difficulty": "medium",
     "topic": "Occupational safety and health",
-    "reference": "PEC-198 (OSHS Rule 1223)",
+    "reference": "Fire classes: de-energized equipment",
     "category": "theory"
   },
   {
@@ -1436,18 +1476,18 @@
   },
   {
     "id": "mtec-b03-049",
-    "question": "A safety coordinator locks a disconnect switch open at a connection point. Under the Distribution Code, what is to be done with the key?",
+    "question": "An electrician wearing a metal ring and watch is about to work on the terminals of a large 48 V battery bank. Why should these be removed first?",
     "options": [
-      "It is left in the lock, so that either side can open it quickly",
-      "It is thrown away, so that the switch cannot be closed by mistake",
-      "It is handed to the crew member working farthest from the switch",
-      "It is secured in a key cabinet until the precaution is cancelled"
+      "The metal raises the battery voltage to a dangerous level",
+      "The metal is magnetized and upsets the battery's chemistry",
+      "The metal speeds up the corrosion of the terminals nearby",
+      "A short through the metal can heat it and burn the skin badly"
     ],
     "answer": 3,
-    "explanation": "Where a disconnect or grounding switch is locked, the key is secured in a key cabinet, so it cannot be used without control. Leaving it in the lock or with any crew member allows casual reclosing, and discarding it prevents the proper removal of the precaution.",
+    "explanation": "A large battery can push a very high current. A ring or watch band bridging two terminals, or a terminal and grounded metal, becomes red hot at once. It does not raise the voltage, is not a matter of magnetism, and any effect on corrosion is beside the hazard.",
     "difficulty": "medium",
     "topic": "Electrical safety",
-    "reference": "PEC-223 (Philippine Distribution Code 7.8.5)",
+    "reference": "Battery work: removing jewelry",
     "category": "theory"
   },
   {
