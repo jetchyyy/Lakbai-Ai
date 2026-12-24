@@ -712,5 +712,303 @@
     "reference": "Analytic geometry: polar equations of circles",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-043",
+    "question": "In a large shipment of miniature circuit breakers, $10\\%$ are defective. If $8$ breakers are picked at random, and each pick is treated as independent, what is the probability that at least $2$ are defective?",
+    "options": [
+      "$3.81\\%$",
+      "$14.9\\%$",
+      "$18.7\\%$",
+      "$57.0\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $n = 8$, $p = 0.10$, need $P(X \\geq 2)$\nFormula: $P(X \\geq 2) = 1 - P(0) - P(1)$, with $P(k) = \\binom{n}{k} p^k (1-p)^{n-k}$\nSubstitution: $1 - (0.9)^8 - 8(0.1)(0.9)^7 = 1 - 0.4305 - 0.3826$\nAnswer: $18.7\\%$\n$3.81\\%$ is $P(X > 2)$, which drops the case of exactly 2; $14.9\\%$ is exactly 2 defective; $57.0\\%$ is at least 1 defective.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Binomial probability distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-044",
+    "question": "Five transformer oil dielectric breakdown tests yield $28.0, 30.0, 31.0, 29.0,\\text{ and } 32.0\\text{ kV}$. What is the sample standard deviation of these breakdown voltages?",
+    "options": [
+      "$1.200\\text{ kV}$",
+      "$2.500\\text{ kV}$",
+      "$1.414\\text{ kV}$",
+      "$1.581\\text{ kV}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $n = 5$ values: $28.0, 30.0, 31.0, 29.0, 32.0\\text{ kV}$\nFormula: $\\bar{x} = \\frac{\\sum x_i}{n}$; $s = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n - 1}}$\nSubstitution: $\\bar{x} = 30.0\\text{ kV}$; $\\sum (x_i - 30)^2 = (-2)^2 + 0^2 + 1^2 + (-1)^2 + 2^2 = 10$; $s = \\sqrt{\\frac{10}{5 - 1}} = \\sqrt{2.5}$\nAnswer: $s = 1.581\\text{ kV}$\n$1.200\\text{ kV}$ is the mean absolute deviation; $1.414\\text{ kV}$ divides by $n = 5$ (population standard deviation) instead of $n - 1 = 4$; $2.500\\text{ kV}$ is the sample variance $s^2$ without taking the square root.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Descriptive statistics: sample standard deviation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-045",
+    "question": "A distribution feeder averages $\\lambda = 2.4$ momentary outages per week, modeled as a Poisson process. What is the probability of observing at most $1$ outage in a given week?",
+    "options": [
+      "$9.07\\%$",
+      "$69.16\\%$",
+      "$21.77\\%$",
+      "$30.84\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Poisson mean $\\lambda = 2.4$, need $P(X \\le 1)$\nFormula: $P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$; $P(X \\le 1) = P(0) + P(1)$\nSubstitution: $P(X \\le 1) = e^{-2.4}(1 + 2.4) = 3.4 e^{-2.4}$\nAnswer: $30.84\\%$\n$9.07\\%$ is $P(X = 0)$ only; $21.77\\%$ is $P(X = 1)$ only; $69.16\\%$ is the complement $P(X \\ge 2)$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Poisson probability distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-046",
+    "question": "The figure shows the normal distribution of motor winding insulation resistance in a production batch with mean $\\mu = 32.0\\text{ M}\\Omega$ and standard deviation $\\sigma = 3.2\\text{ M}\\Omega$. Using standard normal cumulative probabilities $\\Phi(1.00) = 0.8413$, $\\Phi(1.25) = 0.8944$, and $\\Phi(1.50) = 0.9332$, what percentage of motors test below $28.0\\text{ M}\\Omega$?",
+    "options": [
+      "$10.56\\%$",
+      "$6.68\\%$",
+      "$15.87\\%$",
+      "$89.44\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\mu = 32.0\\text{ M}\\Omega$, $\\sigma = 3.2\\text{ M}\\Omega$, $x = 28.0\\text{ M}\\Omega$\nFormula: $z = \\frac{x - \\mu}{\\sigma}$; $P(X < x) = \\Phi(z) = 1 - \\Phi(|z|)$ for $z < 0$\nSubstitution: $z = \\frac{28.0 - 32.0}{3.2} = -1.25$; $P(X < 28.0) = 1 - \\Phi(1.25) = 1 - 0.8944$\nAnswer: $10.56\\%$\n$6.68\\%$ uses $z = -1.50$; $15.87\\%$ uses $z = -1.00$; $89.44\\%$ is the upper tail $P(X > 28.0)$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Normal distribution: lower-tail probability",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Resistance (MΩ)",
+      "yLabel": "Density",
+      "series": [
+        {
+          "label": "Normal(32.0, 3.2²)",
+          "fill": true,
+          "points": [
+            [22.4, 0.0014],
+            [24.0, 0.0055],
+            [25.6, 0.0169],
+            [27.2, 0.0405],
+            [28.8, 0.0756],
+            [30.4, 0.11],
+            [32.0, 0.1247],
+            [33.6, 0.11],
+            [35.2, 0.0756],
+            [36.8, 0.0405],
+            [38.4, 0.0169],
+            [40.0, 0.0055],
+            [41.6, 0.0014]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 28.0,
+          "y": 0.0571,
+          "label": "x = 28.0 MΩ"
+        }
+      ]
+    }
+  },
+  {
+    "id": "emat-047",
+    "question": "Two suppliers provide surge arresters to a utility: Supplier A supplies $60\\%$ of the total volume with a $3\\%$ rejection rate, and Supplier B supplies $40\\%$ with a $7\\%$ rejection rate. If a randomly selected arrester is rejected during acceptance testing, what is the probability that it came from Supplier B?",
+    "options": [
+      "$39.13\\%$",
+      "$70.00\\%$",
+      "$60.87\\%$",
+      "$7.00\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P(A) = 0.60$, $P(R|A) = 0.03$, $P(B) = 0.40$, $P(R|B) = 0.07$\nFormula: $P(B|R) = \\frac{P(B)P(R|B)}{P(A)P(R|A) + P(B)P(R|B)}$\nSubstitution: $P(R) = 0.60(0.03) + 0.40(0.07) = 0.018 + 0.028 = 0.046$; $P(B|R) = \\frac{0.028}{0.046}$\nAnswer: $60.87\\%$\n$7.00\\%$ is the conditional rejection rate $P(R|B)$ rather than $P(B|R)$; $39.13\\%$ is $P(A|R)$; $70.00\\%$ omits the supplier weights $0.60$ and $0.40$ and computes $7/(3 + 7)$.",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "Bayes' theorem: conditional probability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-048",
+    "question": "A protection relay has an $85\\%$ probability of passing factory calibration on a single test. If $4$ independent relays are tested, what is the probability that all $4$ pass?",
+    "options": [
+      "$61.41\\%$",
+      "$36.85\\%$",
+      "$47.80\\%$",
+      "$52.20\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p = 0.85$, $n = 4$ independent tests\nFormula: $P(\\text{all } 4 \\text{ pass}) = p^4$\nSubstitution: $P = (0.85)^4$\nAnswer: $52.20\\%$\n$36.85\\%$ computes $4(0.85)(0.15)^3$ or $(0.85)^3(0.15)$ confused; more directly, $36.85\\%$ is the probability that exactly $3$ pass ($4 \\times 0.85^3 \\times 0.15$); $47.80\\%$ is the complement $1 - 0.85^4$ (at least one fails); $61.41\\%$ is $(0.85)^3$ (3 relays).",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Independent events and binomial probability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-049",
+    "question": "A project manager must select a $3$-person commissioning team from $5$ electrical engineers and $4$ mechanical engineers, with at least $2$ electrical engineers on the team. How many distinct teams are possible?",
+    "options": [
+      "$40$",
+      "$30$",
+      "$50$",
+      "$84$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $5$ electrical engineers, $4$ mechanical engineers, team size $3$, at least $2$ electrical engineers\nFormula: $N = \\binom{5}{2}\\binom{4}{1} + \\binom{5}{3}\\binom{4}{0}$\nSubstitution: $N = 10(4) + 10(1) = 40 + 10$\nAnswer: $50$\n$30$ counts $5 \\times 4$ plus $10$ erroneously or omits combinations; $40$ counts only the case with exactly $2$ electrical engineers; $84$ is $\\binom{9}{3}$ without any restriction.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Combinatorics: combinations with constraints",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-050",
+    "question": "The time between failures of a standby diesel generator follows an exponential distribution with a mean of $120\\text{ hours}$. What is the probability that the generator operates for at least $150\\text{ hours}$ without a failure?",
+    "options": [
+      "$44.93\\%$",
+      "$71.35\\%$",
+      "$28.65\\%$",
+      "$36.79\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: exponential mean $\\mu = 120\\text{ h}$ ($\\lambda = 1/120\\text{ h}^{-1}$), $t = 150\\text{ h}$\nFormula: $P(T \\ge t) = e^{-\\lambda t} = e^{-t/\\mu}$\nSubstitution: $P(T \\ge 150) = e^{-150/120} = e^{-1.25}$\nAnswer: $28.65\\%$\n$36.79\\%$ evaluates $e^{-1}$ (at $t = \\mu = 120\\text{ h}$); $44.93\\%$ inverts the ratio in the exponent to $e^{-120/150} = e^{-0.8}$; $71.35\\%$ is the failure probability $P(T < 150) = 1 - e^{-1.25}$.",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "Exponential distribution: survival probability",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-051",
+    "question": "The figure shows the uniform probability density of a maintenance crew's arrival time between $0$ and $30\\text{ min}$ past 8:00 AM. What is the probability that the crew arrives between $10\\text{ min}$ and $22\\text{ min}$ past 8:00 AM?",
+    "options": [
+      "$73.3\\%$",
+      "$26.7\\%$",
+      "$40.0\\%$",
+      "$33.3\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T \\sim \\text{Uniform}(0, 30)$, interval $[10, 22]$\nFormula: $P(a \\le T \\le b) = \\frac{b - a}{30 - 0}$\nSubstitution: $P(10 \\le T \\le 22) = \\frac{22 - 10}{30} = \\frac{12}{30}$\nAnswer: $40.0\\%$\n$26.7\\%$ uses $b = 30 - 22 = 8\\text{ min}$ ($8/30$); $33.3\\%$ uses $a = 10\\text{ min}$ ($10/30$); $73.3\\%$ computes $P(T \\le 22) = 22/30$.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Continuous uniform distribution",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Arrival time (min)",
+      "yLabel": "Density",
+      "series": [
+        {
+          "label": "f(t) = 1/30",
+          "fill": true,
+          "points": [
+            [0, 0.0333],
+            [30, 0.0333]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 10,
+          "y": 0.0333,
+          "label": "t = 10"
+        },
+        {
+          "x": 22,
+          "y": 0.0333,
+          "label": "t = 22"
+        }
+      ]
+    }
+  },
+  {
+    "id": "emat-052",
+    "question": "A test engineer performs high-potential insulation tests on cable reels until finding one that passes. Each reel has an independent $0.30$ probability of passing. What is the probability that the first reel to pass is the $4$th reel tested?",
+    "options": [
+      "$1.89\\%$",
+      "$10.29\\%$",
+      "$41.16\\%$",
+      "$7.20\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: geometric trial with $p = 0.30$, first success on $k = 4$\nFormula: $P(X = k) = (1 - p)^{k - 1} p$\nSubstitution: $P(X = 4) = (0.70)^3(0.30) = 0.343(0.30)$\nAnswer: $10.29\\%$\n$1.89\\%$ swaps $p$ and $1 - p$ ($(0.30)^3(0.70)$); $7.20\\%$ uses $(0.70)^4(0.30)$ ($k = 5$); $41.16\\%$ multiplies by $\\binom{4}{1} = 4$ (binomial for 1 pass in any of 4 reels).",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Geometric probability distribution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-053",
+    "question": "A backup power system has two independent diesel generators A and B connected in parallel (the system works if at least one generator works), followed in series by a single automatic transfer switch C. Generator A has reliability $0.90$, Generator B has reliability $0.85$, and switch C has reliability $0.95$. What is the overall system reliability?",
+    "options": [
+      "$72.68\\%$",
+      "$98.50\\%$",
+      "$93.58\\%$",
+      "$85.50\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $R_A = 0.90$, $R_B = 0.85$ (parallel); $R_C = 0.95$ (series)\nFormula: $R_{\\text{AB}} = 1 - (1 - R_A)(1 - R_B)$; $R_{\\text{sys}} = R_{\\text{AB}} R_C$\nSubstitution: $R_{\\text{AB}} = 1 - (0.10)(0.15) = 0.985$; $R_{\\text{sys}} = 0.985(0.95)$\nAnswer: $93.58\\%$\n$72.68\\%$ treats all three components as in series ($0.90 \\times 0.85 \\times 0.95$); $85.50\\%$ uses only Generator A in series with switch C; $98.50\\%$ is the reliability of the parallel generator pair without switch C.",
+    "difficulty": "hard",
+    "topic": "Probability and statistics",
+    "reference": "System reliability: series-parallel configuration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-054",
+    "question": "Nine daily peak feeder demands (in megawatts) at a substation are $18, 24, 15, 29, 21, 33, 20, 26,\\text{ and } 22$. What is the median daily peak demand?",
+    "options": [
+      "$22.0\\text{ MW}$",
+      "$21.0\\text{ MW}$",
+      "$24.0\\text{ MW}$",
+      "$23.1\\text{ MW}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n = 9$ values: $18, 24, 15, 29, 21, 33, 20, 26, 22$\nFormula: Sort in ascending order; median is the $(n + 1)/2 = 5$th value\nSubstitution: Sorted: $15, 18, 20, 21, 22, 24, 26, 29, 33$; 5th value is $22$\nAnswer: $22.0\\text{ MW}$\n$21.0\\text{ MW}$ takes the middle value of the unsorted list; $23.1\\text{ MW}$ is the arithmetic mean; $24.0\\text{ MW}$ takes the 6th sorted value.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Descriptive statistics: sample median",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-055",
+    "question": "In reliability engineering, what does the memoryless property of an exponentially distributed time to failure $T$ imply for an operating transformer?",
+    "options": [
+      "The failure rate increases linearly with operating age",
+      "The mean time to failure equals half the standard deviation",
+      "Survival for an extra duration $t$ is independent of current age",
+      "A unit surviving $100\\text{ hours}$ must fail before $200\\text{ hours}$"
+    ],
+    "answer": 2,
+    "explanation": "For an exponential random variable $T$, $P(T > s + t \\mid T > s) = P(T > t) = e^{-\\lambda t}$, meaning the remaining lifetime distribution does not depend on how long the unit has already operated.\nThe failure rate $\\lambda$ is constant (not increasing); the standard deviation equals the mean $1/\\lambda$; the exponential distribution has an unbounded positive support.",
+    "difficulty": "easy",
+    "topic": "Probability and statistics",
+    "reference": "Probability: memoryless property of exponential distribution",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-056",
+    "question": "Two feeder fault events $A$ and $B$ on separate buses are statistically independent with $P(A) > 0$ and $P(B) > 0$. Which relation must hold?",
+    "options": [
+      "$P(A \\cup B) = P(A) + P(B)$",
+      "$P(A \\cap B) = P(A)P(B)$",
+      "$P(A \\cap B) = 0$",
+      "$P(A \\mid B) = 1 - P(A)$"
+    ],
+    "answer": 1,
+    "explanation": "By definition, two events $A$ and $B$ are statistically independent if and only if $P(A \\cap B) = P(A)P(B)$, which is equivalent to $P(A \\mid B) = P(A)$.\n$P(A \\cap B) = 0$ and $P(A \\cup B) = P(A) + P(B)$ hold for mutually exclusive events, not independent events with positive probabilities; $P(A \\mid B) = 1 - P(A)$ is false for independent events unless $P(A) = 0.5$.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Probability: statistical independence",
+    "category": "theory",
+    "math": true
   }
 ]

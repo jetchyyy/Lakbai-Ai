@@ -202,3 +202,70 @@ def emat_040():
     return sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2)
 
 
+def emat_043():
+    from math import comb
+    n, p = 8, 0.10
+    p0 = comb(n, 0) * (1 - p) ** n
+    p1 = comb(n, 1) * p * (1 - p) ** (n - 1)
+    return 100.0 * (1.0 - p0 - p1)
+
+
+def emat_044():
+    vals = [28.0, 30.0, 31.0, 29.0, 32.0]
+    mean = sum(vals) / len(vals)
+    return sqrt(sum((v - mean) ** 2 for v in vals) / (len(vals) - 1))
+
+
+def emat_045():
+    from math import exp
+    lam = 2.4
+    return 100.0 * exp(-lam) * (1.0 + lam)
+
+
+def emat_046():
+    phi_125 = 0.8944
+    return 100.0 * (1.0 - phi_125)
+
+
+def emat_047():
+    pa, pra, pb, prb = 0.60, 0.03, 0.40, 0.07
+    return 100.0 * (pb * prb) / (pa * pra + pb * prb)
+
+
+def emat_048():
+    p, n = 0.85, 4
+    return 100.0 * (p**n)
+
+
+def emat_049():
+    from math import comb
+    return comb(5, 2) * comb(4, 1) + comb(5, 3) * comb(4, 0)
+
+
+def emat_050():
+    from math import exp
+    mean_t, t = 120.0, 150.0
+    return 100.0 * exp(-t / mean_t)
+
+
+def emat_051():
+    return 100.0 * (22.0 - 10.0) / (30.0 - 0.0)
+
+
+def emat_052():
+    p, k = 0.30, 4
+    return 100.0 * ((1.0 - p) ** (k - 1)) * p
+
+
+def emat_053():
+    ra, rb, rc = 0.90, 0.85, 0.95
+    r_par = 1.0 - (1.0 - ra) * (1.0 - rb)
+    return 100.0 * r_par * rc
+
+
+def emat_054():
+    vals = sorted([18.0, 24.0, 15.0, 29.0, 21.0, 33.0, 20.0, 26.0, 22.0])
+    return vals[len(vals) // 2]
+
+
+
