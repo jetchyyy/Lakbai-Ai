@@ -149,3 +149,121 @@ def eeps_b01_074():
 def eeps_b01_075():
     v,i=solve([('V','o',0,13),('R','o','p',47e3),('R','p',0,10e3)])
     return 2*v['p']
+
+
+def eeps_b01_076():
+    J=120/(pi*0.004**2)
+    return 4e-7*pi*J*pi*0.002**2/(2*pi*0.002)*1000
+
+
+def eeps_b01_077():
+    # linearised swing equation (2H/ws) d2x + Ps x = 0
+    ws=2*pi*60
+    Ps=(1.8*sin(asin(0.5)+1e-6)-0.9)/1e-6
+    return sqrt(Ps*ws/(2*5.0))/(2*pi)
+
+
+def eeps_b01_078():
+    v,i=solve([('V','s',0,230+0j),('R','s','a',6),('R','a',0,8j),('R','s','b',5),('R','b',0,-12j)])
+    return abs(v['a']-v['b'])
+
+
+def eeps_b01_079():
+    # equal frequency drop: dP = rating/(droop*60) * df
+    ka=200/2.4; kb=300/3.0
+    return 100*ka/(ka+kb)
+
+
+def eeps_b01_082():
+    lm=400*200/0.50
+    kw_old=lm/70/1000; kw_new=lm/140/1000
+    return (kw_old-kw_new)*3000*11
+
+
+def eeps_b01_084():
+    a=polar(1,120)
+    i=1/(0.5j)
+    v0=-i*0.1j; v1=1-i*0.2j; v2=-i*0.2j
+    return abs(v0+a*a*v1+a*v2)
+
+
+def eeps_b01_085():
+    a=polar(1,-120)
+    Van=400/sqrt(3); Vbc=Van*(a-a.conjugate())
+    Ia=polar(20,-degrees(acos(0.8)))
+    return abs((Vbc*Ia.conjugate()).real)
+
+
+def eeps_b01_086():
+    L=[-2,-3,-4]
+    delta=1-sum(L)+L[0]*L[1]
+    return 20/delta
+
+
+def eeps_b01_089():
+    ih=20e6/(sqrt(3)*69e3)/40
+    il=20e6/(sqrt(3)*13.8e3)/300
+    return abs(il*sqrt(3)-ih)
+
+
+def eeps_b01_090():
+    ratio_I=5.5
+    # T is proportional to I^2 R2 / s
+    return ratio_I**2*(1/1.0)/(1/0.04)
+
+
+def eeps_b01_091():
+    # nodal equations at b and c
+    vb,vc=None,None
+    vb=(30/5-2)/(1/5+1/10)
+    return vb/10
+
+
+def eeps_b01_092():
+    z=96/4.35; r=190/4.35**2; x=sqrt(z*z-r*r)
+    i=10000/2300
+    return i*(r*0.8+x*0.6)/2300*100
+
+
+def eeps_b01_093():
+    joules=5e6*1000*9.81*80*0.85
+    return joules/3.6e9
+
+
+def eeps_b01_094():
+    T=1/500
+    va=117+30*0.5
+    return va/220*T*1000
+
+
+def eeps_b01_095():
+    best=0
+    for r in range(1,100000):
+        R=r/100
+        if (14-9.1)/R - 9.1/910 >= 0.010-1e-12: best=R
+    return best
+
+
+def eeps_b01_096():
+    ifl=150e3/(sqrt(3)*230)
+    return (ifl/0.02+4*100)/1000
+
+
+def eeps_b01_097():
+    C=(0.95*0.95-1)/60j
+    M=[[0.95,60j],[C,0.95]]
+    return (M[0][0]*M[0][0]+M[0][1]*M[1][0]).real
+
+
+def eeps_b01_099():
+    energy=70*0.60*8760
+    return energy/(4*25*8760)
+
+
+def eeps_b01_100():
+    i,v,t,h=0.0,50.0,0.0,1e-7
+    while True:
+        di=(v-40*i)/0.1
+        if di<=0: break
+        i+=h*di; v-=h*i/100e-6; t+=h
+    return t*1000
