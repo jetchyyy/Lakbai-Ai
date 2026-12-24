@@ -420,7 +420,7 @@ export const Home: React.FC = () => {
             </h4>
 
             {/* Mock boards: fixed full boards (NLE, LET, Civil) */}
-            {(track.id === 'nle' || track.id === 'let' || (track.id as string) === 'civil') && (
+            {(track.id === 'nle' || track.id === 'let' || track.id === 'civil') && (
               <div
                 onClick={() => navigate('/mock-boards')}
                 className="group flex items-center justify-between p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-indigo-200 hover:bg-indigo-50/10 cursor-pointer transition-all"
@@ -431,7 +431,7 @@ export const Home: React.FC = () => {
                   </div>
                   <div className="text-left">
                     <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Mock Boards</p>
-                    <p className="text-[10px] text-slate-400 font-medium">{(track.id as string) === 'civil' ? '3 full civil engineering boards: CSTR, CMST and CHGE, harder as you go' : track.id === 'let' ? '15 full LET boards: GenEd, ProfEd and your major, harder as you go' : '15 full NLE boards, NP1 to NP5, harder as you go'}</p>
+                    <p className="text-[10px] text-slate-400 font-medium">{track.id === 'civil' ? '3 full civil engineering boards: CSTR, CMST and CHGE, harder as you go' : track.id === 'let' ? '15 full LET boards: GenEd, ProfEd and your major, harder as you go' : '15 full NLE boards, NP1 to NP5, harder as you go'}</p>
                   </div>
                 </div>
                 <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all" />

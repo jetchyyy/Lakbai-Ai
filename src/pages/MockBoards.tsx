@@ -110,7 +110,7 @@ function itemsOf(data: Situation[]): BoardItem[] {
 export const MockBoards: React.FC = () => {
   const track = useTrack();
   const { board, paper } = useParams();
-  if ((track.id as string) === 'civil') return <CivilMockBoards board={board} paper={paper} />;
+  if (track.id === 'civil') return <CivilMockBoards board={board} paper={paper} />;
   if (track.id === 'let') return <LetMockBoards track={track} board={board} paper={paper} />;
   if (track.id !== 'nle') return <Navigate to="/mock-exam" replace />;
   return <NleMockBoards board={board} paper={paper} />;

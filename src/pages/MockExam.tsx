@@ -89,7 +89,7 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
           Free plan: {freeLeft} mock paper included. Pro unlocks unlimited papers.
         </p>
       )}
-      {(track.id === 'nle' || track.id === 'let' || (track.id as string) === 'civil') && (
+      {(track.id === 'nle' || track.id === 'let' || track.id === 'civil') && (
         <button type="button" onClick={() => navigate('/mock-boards')} className="group mt-6 w-full text-left">
           <Card className="p-5 flex items-center justify-between gap-4 border-2 border-indigo-100 dark:border-indigo-900/40 group-hover:border-indigo-300 dark:group-hover:border-indigo-700 transition-colors">
             <div className="flex items-center gap-3">
@@ -97,7 +97,7 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
               <div>
                 <p className="font-display font-bold text-slate-900 dark:text-slate-50">Full mock boards</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {(track.id as string) === 'civil'
+                  {track.id === 'civil'
                     ? '3 fixed boards: CSTR, CMST and CHGE, weighted 35/35/30. Board 1 is free.'
                     : track.id === 'let'
                     ? '15 fixed boards: GenEd, ProfEd and your major, scored by the LET rule. Board 1 is free.'
@@ -109,7 +109,7 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
           </Card>
         </button>
       )}
-      {(track.id === 'nle' || track.id === 'let' || (track.id as string) === 'civil') && (
+      {(track.id === 'nle' || track.id === 'let' || track.id === 'civil') && (
         <h2 className="mt-8 text-xs font-extrabold uppercase tracking-wider text-slate-400">Quick mock: one paper, freshly shuffled</h2>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-3">

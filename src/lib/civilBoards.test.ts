@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { isSyncedKey } from '../shared/sync-keys';
 import type { PaperProgress } from './mockBoards';
+import { ALL_TRACKS } from './tracks';
 import {
   CIVIL_BOARDS_KEY,
   CIVIL_BOARD_COUNT,
   CIVIL_DAYS,
   CIVIL_PAPERS,
+  CIVIL_PASS_AVERAGE,
+  CIVIL_PASS_MINIMUM,
+  CIVIL_WEIGHTS,
   civilBoardDone,
   civilBoardLock,
   civilBoardTier,
@@ -39,6 +43,18 @@ describe('civil board constants', () => {
   it('keeps the clock running from startedAt while the app is closed', () => {
     expect(civilSecondsLeft({ startedAt: 1000 }, 'CHGE', 1000 + 3600_000)).toBe(3 * 3600);
     expect(civilSecondsLeft({ startedAt: 0 }, 'CSTR', 7 * 3600_000)).toBe(0);
+  });
+});
+
+describe('civil board numbers', () => {
+  it('come from ALL_TRACKS.civil.mock', () => {
+    const { mock } = ALL_TRACKS.civil;
+    for (const p of CIVIL_PAPERS) {
+      expect(civilPaperItems(p)).toBe(mock.papers![p]);
+      expect(civilPaperSeconds(p)).toBe(mock.paperMinutes![p]! * 60);
+      expect(CIVIL_WEIGHTS[p]).toBe(mock.weights![p]);
+    }
+    expect([CIVIL_PASS_AVERAGE, CIVIL_PASS_MINIMUM]).toEqual([mock.passing, mock.minPaper]);
   });
 });
 
@@ -85,6 +101,13 @@ describe('civil result', () => {
   it('passes at exactly 70 and fails just under it', () => {
     expect(civilResult(board(70, 70, 70))).toMatchObject({ average: 70, passed: true });
     expect(civilResult(board(70, 70, 69))).toMatchObject({ average: 69.7, passed: false });
+  });
+
+  it('never rounds a result under 70 up to a pass', () => {
+    // The closest score short of 70 with 75/75/50 items: 51/75, 50/75, 38/50 = 69.93%.
+    const r = civilResult({ CSTR: done(51, 75), CMST: done(50, 75), CHGE: done(38, 50) });
+    expect(r.average).toBeLessThan(70);
+    expect(r.passed).toBe(false);
   });
 
   it('has no average until all three papers are finished', () => {

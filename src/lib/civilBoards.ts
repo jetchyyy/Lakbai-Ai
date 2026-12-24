@@ -5,6 +5,7 @@ import {
   type BoardResult,
   type PaperProgress,
 } from './mockBoards';
+import { ALL_TRACKS } from './tracks';
 
 /**
  * Civil Engineering mock boards: 3 fixed boards of CSTR (Day 1), then CMST and CHGE (Day 2).
@@ -19,12 +20,16 @@ export const CIVIL_BOARD_COUNT = 3;
 export const CIVIL_FREE_BOARDS = 1;
 export const CIVIL_BOARDS_KEY = 'cpa-civil-mock-boards';
 
-export const CIVIL_PAPER_ITEMS: Record<CivilPaper, number> = { CSTR: 75, CMST: 75, CHGE: 50 };
-export const CIVIL_PAPER_MINUTES: Record<CivilPaper, number> = { CSTR: 360, CMST: 300, CHGE: 240 };
-export const CIVIL_WEIGHTS: Record<CivilPaper, number> = { CSTR: 35, CMST: 35, CHGE: 30 };
-/** Weighted average of 70%+ and no paper below 50%. */
-export const CIVIL_PASS_AVERAGE = 70;
-export const CIVIL_PASS_MINIMUM = 50;
+// Items, timers, weights and pass rule live in ALL_TRACKS.civil.mock.
+const MOCK = ALL_TRACKS.civil.mock;
+const perPaper = (of: (p: CivilPaper) => number) =>
+  Object.fromEntries(CIVIL_PAPERS.map((p) => [p, of(p)])) as Record<CivilPaper, number>;
+export const CIVIL_PAPER_ITEMS = perPaper((p) => MOCK.papers![p]!);
+export const CIVIL_PAPER_MINUTES = perPaper((p) => MOCK.paperMinutes![p]!);
+export const CIVIL_WEIGHTS = perPaper((p) => MOCK.weights![p]!);
+/** Weighted average needed to pass, and the floor for each paper. */
+export const CIVIL_PASS_AVERAGE = MOCK.passing;
+export const CIVIL_PASS_MINIMUM = MOCK.minPaper!;
 
 /** Saved progress: board number → paper code → progress. Synced to the account. */
 export type CivilBoardsProgress = Record<string, Partial<Record<CivilPaper, PaperProgress>>>;
