@@ -1,0 +1,580 @@
+[
+ {
+  "id": "emat-197",
+  "question": "A nonlinear circuit is modelled by $\\dfrac{d^2y}{dt^2} = \\sqrt{1 + \\left(\\dfrac{dy}{dt}\\right)^3}$. What are the order and the degree of this differential equation?",
+  "options": [
+   "Order 2, degree 3",
+   "Order 3, degree 2",
+   "Order 2, degree 1",
+   "Order 2, degree 2"
+  ],
+  "answer": 3,
+  "explanation": "Degree is read only after the equation is made rational in its derivatives. Squaring gives $(y'')^2 = 1 + (y')^3$: the highest derivative is $y''$ (order 2) and its power is 2 (degree 2).\nOrder 2, degree 1 reads the power of $y''$ before removing the radical. Order 2, degree 3 takes the largest exponent in the equation, which belongs to the lower derivative $y'$. Order 3, degree 2 swaps the exponent of $y'$ into the order.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: order and degree",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-198",
+  "question": "Solve $\\dfrac{dy}{dx} = 2xy^2$ with $y(0) = 0.25$. What is $y(1)$?",
+  "options": [
+   "$0.333$",
+   "$0.680$",
+   "$0.200$",
+   "$0.500$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $y' = 2xy^2$, $y(0) = 0.25$\nFormula: separate: $\\int y^{-2}\\,dy = \\int 2x\\,dx$, so $-1/y = x^2 + C$\nSubstitution: $C = -4$, so $y = 1/(4 - x^2)$\nAnswer: $y(1) = 0.333$\n$0.200$ drops the minus sign from $\\int y^{-2}dy$, giving $1/(4 + x^2)$. $0.680$ treats $y^2$ as $y$ and gets an exponential. $0.500$ integrates $2x$ as $2x^2$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: separable equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-199",
+  "question": "Given $(1 + x^2)\\,\\dfrac{dy}{dx} = 1 + y^2$ and $y(0) = 1$, what is $y(0.5)$? Angles are in radians.",
+  "options": [
+   "$0.500$",
+   "$3.00$",
+   "$9.30$",
+   "$0.333$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $y(0) = 1$\nFormula: separate: $\\arctan y = \\arctan x + C$\nSubstitution: $C = \\arctan 1 = \\pi/4$; $\\arctan y = 0.4636 + 0.7854 = 1.2490$\nAnswer: $y = \\tan 1.2490 = 3.00$\n$9.30$ takes $C = y(0) = 1$ instead of $\\arctan 1$. $0.500$ takes $C = 0$ and ignores the initial condition. $0.333$ uses the tangent of a difference, $\\tan(\\pi/4 - \\arctan 0.5)$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: separable equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-200",
+  "question": "For what value of $k$ is $(kxy^3 + \\cos x)\\,dx + (6x^2y^2 + 4y)\\,dy = 0$ an exact differential equation?",
+  "options": [
+   "$6$",
+   "$10$",
+   "$4$",
+   "$2$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $M = kxy^3 + \\cos x$, $N = 6x^2y^2 + 4y$\nFormula: exact when $\\partial M/\\partial y = \\partial N/\\partial x$\nSubstitution: $3kxy^2 = 12xy^2$\nAnswer: $k = 4$\n$6$ matches the printed coefficients without differentiating. $10$ differentiates $N$ but not $y^3$ in $M$. $2$ differentiates $y^3$ in $M$ but keeps $6x^2$ as $6x$ without the factor 2.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: exact equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-201",
+  "question": "The equation $(3x^2 + 4xy)\\,dx + (2x^2 + 2y)\\,dy = 0$ has the solution curve passing through $(1, 2)$. What is $y$ on that curve at $x = 2$? Take the branch that stays continuous from the given point.",
+  "options": [
+   "$0.123$",
+   "$0.307$",
+   "$-0.375$",
+   "$-1.17$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $M = 3x^2 + 4xy$, $N = 2x^2 + 2y$, with $M_y = N_x = 4x$ (exact)\nFormula: $F = \\int M\\,dx + g(y) = x^3 + 2x^2y + g(y)$, $g'(y) = 2y$\nSubstitution: $x^3 + 2x^2y + y^2 = 9$; at $x = 2$: $y^2 + 8y - 1 = 0$\nAnswer: $y = 0.123$\n$0.307$ adds the common term $2x^2y$ twice, once from each integral. $-0.375$ leaves out $g(y) = y^2$. $-1.17$ sets the constant to zero instead of using the point $(1, 2)$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: exact equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-202",
+  "question": "The equation $(x^2 + y^2 + x)\\,dx + xy\\,dy = 0$ is not exact. Which integrating factor makes it exact?",
+  "options": [
+   "$\\mu = 1/x$",
+   "$\\mu = x$",
+   "$\\mu = 1/y$",
+   "$\\mu = y$"
+  ],
+  "answer": 1,
+  "explanation": "$M_y = 2y$ and $N_x = y$, so $(M_y - N_x)/N = y/(xy) = 1/x$ depends on $x$ only and $\\mu = e^{\\int dx/x} = x$.\n$\\mu = 1/x$ comes from a sign reversal, using $(N_x - M_y)/N$. $\\mu = y$ and $\\mu = 1/y$ assume the ratio depends on $y$ alone, but $(N_x - M_y)/M = -y/(x^2 + y^2 + x)$ contains $x$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: integrating factors",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-203",
+  "question": "Solve the homogeneous equation $\\dfrac{dy}{dx} = \\dfrac{x^2 + y^2}{xy}$ with $y(1) = 2$. What is $y$ at $x = e$?",
+  "options": [
+   "$6.08$",
+   "$5.44$",
+   "$2.45$",
+   "$6.66$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $y(1) = 2$\nFormula: $y = vx$ gives $x\\,dv/dx = 1/v$, so $v^2 = 2\\ln x + C$\nSubstitution: $v(1) = 2$ so $C = 4$; $v^2 = 2(1) + 4 = 6$\nAnswer: $y = e\\sqrt{6} = 6.66$\n$6.08$ integrates $v\\,dv$ as $v^2$ instead of $v^2/2$, losing the factor 2. $2.45$ stops at $v$ and never multiplies back by $x$. $5.44$ drops the $\\ln x$ term, keeping $v$ at its starting value.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: homogeneous equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-204",
+  "question": "For $\\dfrac{dy}{dx} + \\dfrac{2y}{x} = 6x^3$ with $y(1) = 3$, what is $y(2)$?",
+  "options": [
+   "$18.0$",
+   "$16.0$",
+   "$16.5$",
+   "$6.38$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P = 2/x$, $Q = 6x^3$\nFormula: $\\mu = e^{\\int P\\,dx} = x^2$, so $x^2y = \\int 6x^5\\,dx = x^6 + C$\nSubstitution: $C = 2$; $y(2) = (64 + 2)/4$\nAnswer: $y(2) = 16.5$\n$6.38$ integrates $Q$ without multiplying it by $\\mu$. $16.0$ drops the constant and ignores $y(1) = 3$. $18.0$ does not divide the constant by $x^2$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: linear first order equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-205",
+  "question": "Solve $\\dfrac{dy}{dx} + y\\tan x = \\sec x$ with $y(0) = 2$. What is $y$ at $x = \\pi/3$?",
+  "options": [
+   "$1.00$",
+   "$1.87$",
+   "$2.87$",
+   "$6.09$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P = \\tan x$, $Q = \\sec x$\nFormula: $\\mu = e^{\\int \\tan x\\,dx} = \\sec x$, so $y\\sec x = \\int \\sec^2 x\\,dx = \\tan x + C$\nSubstitution: $y = \\sin x + C\\cos x$; $C = 2$; $y = 0.866 + 2(0.5)$\nAnswer: $y = 1.87$\n$6.09$ uses $\\mu = \\cos x$, the reciprocal of the correct factor. $2.87$ adds the constant without multiplying it by $\\cos x$. $1.00$ keeps only the complementary part $2\\cos x$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: linear first order equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-206",
+  "question": "The Bernoulli equation $\\dfrac{dy}{dx} + \\dfrac{y}{x} = x\\,y^2$ has $y(1) = 0.5$. What is $y(2.5)$?",
+  "options": [
+   "$0.800$",
+   "$0.364$",
+   "$1.25$",
+   "$0.114$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $n = 2$\nFormula: $v = 1/y$ turns the equation into $v' - v/x = -x$, with $\\mu = 1/x$\nSubstitution: $v/x = -x + C$; $v(1) = 2$ gives $C = 3$; $v(2.5) = 3(2.5) - 2.5^2 = 1.25$\nAnswer: $y = 1/1.25 = 0.800$\n$0.364$ keeps the signs of the original equation, solving $v' + v/x = x$. $1.25$ reports $v$ and forgets to invert it. $0.114$ changes the sign of $v/x$ but not of the right side, solving $v' - v/x = x$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: Bernoulli equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-207",
+  "question": "Field lines in a region are the orthogonal trajectories of the equipotential curves $y = cx^3$. For the field line through $(2, 2)$, what is the positive $y$ at $x = 1$?",
+  "options": [
+   "$0.250$",
+   "$1.73$",
+   "$2.24$",
+   "$2.65$"
+  ],
+  "answer": 2,
+  "explanation": "Given: family $y = cx^3$, so $y' = 3cx^2 = 3y/x$\nFormula: orthogonal slope $y' = -x/(3y)$, so $x^2 + 3y^2 = k$\nSubstitution: $k = 4 + 12 = 16$; at $x = 1$: $3y^2 = 15$\nAnswer: $y = 2.24$\n$1.73$ takes the reciprocal slope without the minus sign. $2.65$ does not eliminate $c$ properly and uses the slope $-x/y$, giving circles. $0.250$ follows the original cubic through $(2, 2)$ instead of its orthogonal family.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: orthogonal trajectories",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-208",
+  "question": "The activity of the radioactive source in a thickness gauge falls at a rate proportional to the activity present. After 6 years, $80\\%$ of the original activity remains. What is the half-life?",
+  "options": [
+   "$2.58\\text{ years}$",
+   "$20.8\\text{ years}$",
+   "$15.0\\text{ years}$",
+   "$18.6\\text{ years}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $A/A_0 = 0.80$ at $t = 6$\nFormula: $dA/dt = -kA$, so $A = A_0e^{-kt}$\nSubstitution: $k = -\\ln 0.80/6 = 0.03719$ per year; $T = \\ln 2/k$\nAnswer: $T = 18.6$ years\n$15.0\\text{ years}$ assumes a straight-line loss of $20\\%$ every 6 years. $2.58\\text{ years}$ puts the fraction lost, $0.20$, in the exponential. $20.8\\text{ years}$ takes $k = 0.20/6$, a linear rate, inside $\\ln 2/k$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: growth and decay",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-209",
+  "question": "A motor frame at $95^\\circ\\text{C}$ is switched off in a room held at $30^\\circ\\text{C}$. Twenty minutes later it reads $75^\\circ\\text{C}$. Assuming Newton's law of cooling, how long after switch-off does it reach $50^\\circ\\text{C}$?",
+  "options": [
+   "$34.9\\text{ min}$",
+   "$64.1\\text{ min}$",
+   "$54.3\\text{ min}$",
+   "$44.1\\text{ min}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: ambient $30^\\circ$C, excess temperature $65$ at $t = 0$ and $45$ at $t = 20$ min\nFormula: $\\theta - 30 = 65e^{-kt}$\nSubstitution: $k = \\ln(65/45)/20 = 0.01839$ per min; $t = \\ln(65/20)/k$\nAnswer: $t = 64.1$ min\n$54.3\\text{ min}$ uses the temperatures themselves instead of the excess over ambient. $44.1\\text{ min}$ counts the time from the $75^\\circ$C reading, not from switch-off. $34.9\\text{ min}$ takes the right $k$ but forms the last ratio from the unreduced temperatures, $95/50$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: Newton cooling",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-210",
+  "question": "A plating tank holds $500\\text{ L}$ of solution containing $20\\text{ kg}$ of salt. Solution with $0.10\\text{ kg/L}$ of salt flows in at $5\\text{ L/min}$, and the well-stirred mixture leaves at the same rate. How much salt is in the tank after $60$ minutes?",
+  "options": [
+   "$33.5\\text{ kg}$",
+   "$50.0\\text{ kg}$",
+   "$11.0\\text{ kg}$",
+   "$22.6\\text{ kg}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V = 500$ L, $q = 5$ L/min, $c_{in} = 0.10$ kg/L, $Q(0) = 20$ kg\nFormula: $dQ/dt = 0.5 - Q/100$, so $Q = 50 + (Q_0 - 50)e^{-t/100}$\nSubstitution: $Q = 50 - 30e^{-0.6}$\nAnswer: $Q = 33.5$ kg\n$22.6\\text{ kg}$ starts from pure water, ignoring the $20$ kg. $50.0\\text{ kg}$ adds the inflow to the initial salt and ignores the outflow. $11.0\\text{ kg}$ keeps only the washing out of the initial salt.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: mixing problems",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-211",
+  "question": "A tank starts with $200\\text{ L}$ of pure water. Brine at $0.30\\text{ kg/L}$ enters at $4\\text{ L/min}$ while the well-stirred mixture leaves at $2\\text{ L/min}$. The tank does not overflow. What mass of salt is in it after $50$ minutes?",
+  "options": [
+   "$90.0\\text{ kg}$",
+   "$60.0\\text{ kg}$",
+   "$47.2\\text{ kg}$",
+   "$50.0\\text{ kg}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V = 200 + 2t$, inflow of salt $1.2$ kg/min\nFormula: $\\dfrac{dQ}{dt} + \\dfrac{2Q}{200 + 2t} = 1.2$, with $\\mu = 200 + 2t$\nSubstitution: $Q(200 + 2t) = 1.2(200t + t^2)$; at $t = 50$: $300Q = 15\\,000$\nAnswer: $Q = 50.0$ kg\n$47.2\\text{ kg}$ holds the volume at $200$ L. $60.0\\text{ kg}$ counts the salt entering and ignores what leaves. $90.0\\text{ kg}$ multiplies the inlet concentration by the final volume of $300$ L.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: mixing problems",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-212",
+  "question": "A series circuit obeys $2\\,\\dfrac{di}{dt} + 8i = 40$, with $i$ in amperes, $t$ in seconds and $i(0) = 0$. At what time does the current reach $4\\text{ A}$?",
+  "options": [
+   "$6.44\\text{ s}$",
+   "$0.0558\\text{ s}$",
+   "$0.402\\text{ s}$",
+   "$0.200\\text{ s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $L = 2$ H, $R = 8\\ \\Omega$, $V = 40$ V\nFormula: $i = 5(1 - e^{-4t})$\nSubstitution: $4 = 5(1 - e^{-4t})$, so $e^{-4t} = 0.2$\nAnswer: $t = 0.402$ s\n$6.44\\text{ s}$ uses the time constant $R/L = 4$ s instead of $L/R$. $0.0558\\text{ s}$ sets $e^{-4t} = 0.8$, the fraction already reached. $0.200\\text{ s}$ assumes the current keeps its initial slope of $20$ A/s.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: first order applications",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-213",
+  "question": "An RC filter obeys $0.5\\,\\dfrac{dv}{dt} + v = 10t$ (volts, seconds), with the capacitor initially uncharged. What is $v$ at $t = 1\\text{ s}$?",
+  "options": [
+   "$5.68\\text{ V}$",
+   "$8.65\\text{ V}$",
+   "$4.32\\text{ V}$",
+   "$5.00\\text{ V}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $\\tau = 0.5$ s, ramp input $10t$, $v(0) = 0$\nFormula: $v = v_h + v_p$, $v_p = 10t - 5$, $v_h = Ce^{-2t}$\nSubstitution: $0 = -5 + C$, so $v = 10t - 5 + 5e^{-2t}$; $v(1) = 5 + 0.677$\nAnswer: $v = 5.68$ V\n$4.32\\text{ V}$ takes $C = -5$, a sign slip in the initial condition. $8.65\\text{ V}$ treats the ramp as a $10$ V step. $5.00\\text{ V}$ keeps only the particular solution.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: first order applications",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-214",
+  "question": "A quantity obeys $y'' + 5y' + 6y = 0$ with $y(0) = 2$ and $y'(0) = -1$. What is $y(1)$?",
+  "options": [
+   "$-0.157$",
+   "$0.677$",
+   "$0.527$",
+   "$0.698$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $y(0) = 2$, $y'(0) = -1$\nFormula: $r^2 + 5r + 6 = 0$ gives $r = -2, -3$, so $y = C_1e^{-2t} + C_2e^{-3t}$\nSubstitution: $C_1 + C_2 = 2$, $-2C_1 - 3C_2 = -1$; $C_1 = 5$, $C_2 = -3$\nAnswer: $y(1) = 0.527$\n$-0.157$ attaches the two constants to the wrong exponentials. $0.698$ takes $y'(0) = +1$. $0.677$ uses the repeated-root form $(2 + 3t)e^{-2t}$, although the roots are distinct.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: second order, constant coefficients",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-215",
+  "question": "Solve $y'' + 6y' + 9y = 0$ with $y(0) = 1$ and $y'(0) = 2$. What is $y(0.5)$?",
+  "options": [
+   "$0.223$",
+   "$0.446$",
+   "$0.112$",
+   "$0.781$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $y(0) = 1$, $y'(0) = 2$\nFormula: repeated root $r = -3$: $y = (C_1 + C_2t)e^{-3t}$\nSubstitution: $C_1 = 1$; $C_2 - 3C_1 = 2$ so $C_2 = 5$; $y = (1 + 2.5)e^{-1.5}$\nAnswer: $y = 0.781$\n$0.446$ takes $C_2 = y'(0) = 2$, ignoring the product rule. $0.112$ uses $C_2 = 2 - 3 = -1$, a sign slip when solving for $C_2$. $0.223$ omits the $te^{-3t}$ term altogether.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: repeated roots",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-216",
+  "question": "For $y'' + 4y' + 13y = 0$ with $y(0) = 0$ and $y'(0) = 6$, at what time $t > 0$ does $y$ first reach its maximum? The time is in seconds.",
+  "options": [
+   "$0.436\\text{ s}$",
+   "$0.328\\text{ s}$",
+   "$0.524\\text{ s}$",
+   "$0.196\\text{ s}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: roots $r = -2 \\pm j3$\nFormula: $y = 2e^{-2t}\\sin 3t$; set $y' = 0$\nSubstitution: $-4\\sin 3t + 6\\cos 3t = 0$, so $\\tan 3t = 1.5$\nAnswer: $t = 0.328$ s\n$0.524\\text{ s}$ maximizes $\\sin 3t$ alone and ignores the decaying factor. $0.196\\text{ s}$ inverts the ratio, $\\tan 3t = 2/3$. $0.436\\text{ s}$ uses the undamped frequency $\\sqrt{13}$ and also ignores the damping.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: complex roots",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-217",
+  "question": "An undamped system obeys $y'' + 9y = 5\\cos 3t$. Which trial form gives a particular solution by undetermined coefficients?",
+  "options": [
+   "$y_p = (At + B)\\cos 3t$",
+   "$y_p = t(A\\cos 3t + B\\sin 3t)$",
+   "$y_p = t^2(A\\cos 3t + B\\sin 3t)$",
+   "$y_p = A\\cos 3t + B\\sin 3t$"
+  ],
+  "answer": 1,
+  "explanation": "The forcing frequency equals the natural frequency ($r = \\pm j3$), so the usual trial already solves the homogeneous equation and must be multiplied by $t$ once.\n$A\\cos 3t + B\\sin 3t$ gives zero on the left and cannot produce the forcing. A factor $t^2$ is needed only when the matching root is repeated. $(At + B)\\cos 3t$ lacks the $t\\sin 3t$ term, which is the one that actually appears.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: undetermined coefficients",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-218",
+  "question": "For $y'' + 3y' + 2y = 10\\sin t$, what is the amplitude of the steady-state (sinusoidal) part of the response?",
+  "options": [
+   "$10.0$",
+   "$5.00$",
+   "$3.16$",
+   "$2.77$"
+  ],
+  "answer": 2,
+  "explanation": "Given: forcing $10\\sin t$\nFormula: $y_p = A\\sin t + B\\cos t$\nSubstitution: $A - 3B = 10$, $3A + B = 0$; $A = 1$, $B = -3$\nAnswer: amplitude $\\sqrt{1 + 9} = 3.16$\n$5.00$ divides $10$ by the constant coefficient $2$, ignoring both derivative terms. $10.0$ keeps $2 - 1 = 1$ but drops the damping term $3y'$. $2.77$ keeps the damping term but drops the $-1$ from $y''$, using $\\sqrt{2^2 + 3^2}$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: undetermined coefficients",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-219",
+  "question": "The particular solution of $y'' - y' - 2y = 4x^2$ is a polynomial $y_p$. What is $y_p(1)$?",
+  "options": [
+   "$-2.00$",
+   "$-5.00$",
+   "$-1.00$",
+   "$-3.00$"
+  ],
+  "answer": 3,
+  "explanation": "Given: try $y_p = Ax^2 + Bx + C$\nFormula: $2A - (2Ax + B) - 2(Ax^2 + Bx + C) = 4x^2$\nSubstitution: $A = -2$; $-2A - 2B = 0$ gives $B = 2$; $2A - B - 2C = 0$ gives $C = -3$\nAnswer: $y_p(1) = -2 + 2 - 3 = -3.00$\n$-2.00$ keeps only the $x^2$ term. $-1.00$ leaves $2A$ out of the constant equation, so $C = -1$. $-5.00$ takes $B$ with the wrong sign and carries it through.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: undetermined coefficients",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-220",
+  "question": "Solve $y'' - 4y = 8e^{2x}$ with $y(0) = 0$ and $y'(0) = 6$. What is $y(1)$?",
+  "options": [
+   "$22.0$",
+   "$33.2$",
+   "$25.7$",
+   "$14.8$"
+  ],
+  "answer": 0,
+  "explanation": "Given: the forcing matches the root $r = 2$\nFormula: $y = C_1e^{2x} + C_2e^{-2x} + 2xe^{2x}$\nSubstitution: $C_1 + C_2 = 0$, $2C_1 - 2C_2 + 2 = 6$; $C_1 = 1$, $C_2 = -1$\nAnswer: $y(1) = 3e^2 - e^{-2} = 22.0$\n$25.7$ omits the particular solution's slope at zero when fitting $y'(0)$. $14.8$ keeps only the particular solution. $33.2$ takes the particular coefficient as $4$ instead of $2$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: undetermined coefficients",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-221",
+  "question": "Solve the Cauchy-Euler equation $x^2y'' - 2y = 0$ with $y(1) = 3$ and $y'(1) = 0$. What is $y(2)$?",
+  "options": [
+   "$5.00$",
+   "$8.50$",
+   "$12.0$",
+   "$6.53$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $y(1) = 3$, $y'(1) = 0$\nFormula: $y = x^r$ gives $r(r - 1) - 2 = 0$, so $r = 2, -1$\nSubstitution: $C_1 + C_2 = 3$, $2C_1 - C_2 = 0$; $y = x^2 + 2/x$\nAnswer: $y(2) = 5.00$\n$8.50$ swaps the two constants. $6.53$ treats the equation as constant-coefficient $y'' - 2y = 0$. $12.0$ keeps only $3x^2$ and drops the $1/x$ solution.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: Cauchy-Euler equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-222",
+  "question": "Which is a particular solution of $y'' + y = \\sec x$ on $-\\pi/2 < x < \\pi/2$?",
+  "options": [
+   "$x\\cos x - \\sin x\\,\\ln(\\cos x)$",
+   "$x\\cos x + \\sin x\\,\\ln(\\cos x)$",
+   "$x\\sin x + \\cos x\\,\\ln(\\cos x)$",
+   "$x\\sin x - \\cos x\\,\\ln(\\cos x)$"
+  ],
+  "answer": 2,
+  "explanation": "Variation of parameters with $y_1 = \\cos x$, $y_2 = \\sin x$, $W = 1$: $u_1' = -y_2\\sec x = -\\tan x$, so $u_1 = \\ln(\\cos x)$, and $u_2' = y_1\\sec x = 1$, so $u_2 = x$.\nThe version with $-\\cos x\\ln(\\cos x)$ loses the sign of $u_1'$. The two forms with $x\\cos x$ attach $u_1$ and $u_2$ to the wrong basis functions.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: variation of parameters",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-223",
+  "question": "$F(s)$ is the Laplace transform of $f(t) = t\\sin 2t$. What is $F(1)$?",
+  "options": [
+   "$0.400$",
+   "$0.160$",
+   "$0.0800$",
+   "$-0.160$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\mathcal{L}\\{\\sin 2t\\} = \\dfrac{2}{s^2 + 4}$\nFormula: $\\mathcal{L}\\{tf(t)\\} = -\\dfrac{d}{ds}F(s)$\nSubstitution: $F(s) = \\dfrac{4s}{(s^2 + 4)^2}$; $F(1) = 4/25$\nAnswer: $F(1) = 0.160$\n$0.400$ multiplies the separate transforms of $t$ and $\\sin 2t$. $-0.160$ differentiates but omits the minus sign. $0.0800$ loses the factor $2s$ from the chain rule, keeping only $2/(s^2+4)^2$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Laplace transforms",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-224",
+  "question": "A pulse is $3\\text{ V}$ for $2 < t < 5\\text{ s}$ and zero elsewhere. $F(s)$ is its Laplace transform. What is the value of $F(0.5)$?",
+  "options": [
+   "$2.70$",
+   "$0.857$",
+   "$0.772$",
+   "$1.71$"
+  ],
+  "answer": 3,
+  "explanation": "Given: amplitude $3$, on at $2$, off at $5$\nFormula: $F(s) = \\dfrac{3}{s}\\left(e^{-2s} - e^{-5s}\\right)$\nSubstitution: $F = 6(e^{-1} - e^{-2.5})$\nAnswer: $F(0.5) = 1.71$\n$2.70$ adds the two step terms although the second one switches the pulse off. $0.857$ leaves out the division by $s$. $0.772$ puts the switching times in the exponents without multiplying by $s = 0.5$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Laplace transforms",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-225",
+  "question": "$F(s) = \\dfrac{5s + 1}{(s - 1)(s + 2)}$. What is $f(1)$, where $f(t)$ is the inverse Laplace transform?",
+  "options": [
+   "$5.03$",
+   "$8.43$",
+   "$15.1$",
+   "$5.84$"
+  ],
+  "answer": 3,
+  "explanation": "Given: poles at $s = 1$ and $s = -2$\nFormula: $F = \\dfrac{A}{s - 1} + \\dfrac{B}{s + 2}$\nSubstitution: $A = 6/3 = 2$, $B = (-9)/(-3) = 3$; $f = 2e^t + 3e^{-2t}$\nAnswer: $f(1) = 5.84$\n$8.43$ swaps the two residues. $5.03$ loses the sign of the denominator $-2 - 1$ when finding $B$. $15.1$ uses only the numerator values $6$ and $-9$ as residues.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Laplace transforms",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-226",
+  "question": "Find $f(0.5)$ if $F(s) = \\dfrac{s + 5}{s^2 + 4s + 13}$. Angles are in radians.",
+  "options": [
+   "$2.90$",
+   "$0.393$",
+   "$1.13$",
+   "$0.638$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $s^2 + 4s + 13 = (s + 2)^2 + 9$\nFormula: write the numerator as $(s + 2) + 3$\nSubstitution: $f = e^{-2t}(\\cos 3t + \\sin 3t)$\nAnswer: $f(0.5) = 0.393$\n$1.13$ keeps $3\\sin 3t$, forgetting that $3$ is absorbed by the sine pair. $0.638$ takes the sine coefficient as $5/3$ without shifting the numerator. $2.90$ shifts in the wrong direction and gets $e^{+2t}$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Laplace transforms",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-227",
+  "question": "Using Laplace transforms or otherwise, solve $y'' + 4y = 8$ with $y(0) = 1$ and $y'(0) = 4$. What is $y(\\pi/3)$?",
+  "options": [
+   "$4.23$",
+   "$2.23$",
+   "$3.23$",
+   "$5.96$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $y(0) = 1$, $y'(0) = 4$\nFormula: $Y = \\dfrac{s + 4}{s^2 + 4} + \\dfrac{8}{s(s^2 + 4)}$\nSubstitution: $y = 2 - \\cos 2t + 2\\sin 2t$\nAnswer: $y = 4.23$\n$3.23$ fits the initial values to the complementary part before adding the particular $2$. $5.96$ does not divide $y'(0)$ by $\\omega = 2$ in the sine term. $2.23$ applies the initial value correctly but then drops the constant $2$.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: Laplace solution of initial value problems",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-228",
+  "question": "A response has $Y(s) = \\dfrac{4s + 12}{s(s^2 + 2s + 6)}$. What value does $y(t)$ approach as $t \\to \\infty$?",
+  "options": [
+   "$12.0$",
+   "$6.00$",
+   "$2.00$",
+   "$4.00$"
+  ],
+  "answer": 2,
+  "explanation": "Given: the poles of $sY(s)$ are $-1 \\pm j\\sqrt{5}$, both in the left half plane\nFormula: $y(\\infty) = \\lim_{s \\to 0} sY(s)$\nSubstitution: $sY = (4s + 12)/(s^2 + 2s + 6) \\to 12/6$\nAnswer: $y(\\infty) = 2.00$\n$12.0$ reads only the numerator constant. $4.00$ takes the ratio of leading coefficients, which belongs to the initial-value side. $6.00$ reads only the denominator constant.",
+  "difficulty": "easy",
+  "topic": "Differential equations",
+  "reference": "Laplace transforms",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-229",
+  "question": "A student applies the final value theorem to $Y(s) = \\dfrac{10}{s(s - 2)}$ and reports $y(\\infty) = -5$. What is the correct assessment?",
+  "options": [
+   "Valid: $sY(s)$ is finite at $s = 0$, so $y$ settles at $-5$ after a long time",
+   "Invalid: the limit must be taken as $s \\to \\infty$, so $y$ settles at zero instead",
+   "Invalid: a pole of $sY(s)$ is in the right half plane, so $y$ grows without bound",
+   "Invalid: the theorem needs $Y(s)$ to have no pole at $s = 0$, so $y$ settles at zero"
+  ],
+  "answer": 2,
+  "explanation": "The theorem holds only when every pole of $sY(s)$ lies in the left half plane. Here $y = 5(e^{2t} - 1)$, which diverges.\nA finite value of $sY$ at $s = 0$ is not enough to guarantee a limit. A single pole of $Y(s)$ at the origin is allowed. The limit $s \\to \\infty$ gives the initial value, not the final one.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Laplace transforms",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-230",
+  "question": "What is the inverse Laplace transform of $\\dfrac{1}{s^2(s + 1)}$ evaluated at $t = 2$?",
+  "options": [
+   "$1.14$",
+   "$2.86$",
+   "$0.271$",
+   "$0.865$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $F = \\dfrac{1}{s^2} \\cdot \\dfrac{1}{s + 1}$\nFormula: partial fractions $\\dfrac{1}{s^2} - \\dfrac{1}{s} + \\dfrac{1}{s + 1}$\nSubstitution: $f = t - 1 + e^{-t}$\nAnswer: $f(2) = 1.14$\n$2.86$ reverses the signs of the last two terms. $0.271$ multiplies the two inverse functions instead of convolving them. $0.865$ inverts $1/(s(s+1))$, losing one integration.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Laplace transforms",
+  "category": "problem",
+  "math": true
+ }
+]

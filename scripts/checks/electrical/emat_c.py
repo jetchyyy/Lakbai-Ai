@@ -1,0 +1,193 @@
+"""Answer checks for EMAT part C (emat-197 to emat-280)."""
+from math import atan, cos, exp, log, pi, sin, sqrt, tan
+
+
+def _rk4(f, x0, y0, x1, n=4000):
+    """y(x1) for y' = f(x, y); y may be a number or a list."""
+    h = (x1 - x0) / n
+    x, y = x0, y0
+    vec = isinstance(y0, list)
+    add = (lambda a, k, c: [p + c * q for p, q in zip(a, k)]) if vec else (lambda a, k, c: a + c * k)
+    for _ in range(n):
+        k1 = f(x, y)
+        k2 = f(x + h / 2, add(y, k1, h / 2))
+        k3 = f(x + h / 2, add(y, k2, h / 2))
+        k4 = f(x + h, add(y, k3, h))
+        for k, w in ((k1, 1), (k2, 2), (k3, 2), (k4, 1)):
+            y = add(y, k, w * h / 6)
+        x += h
+    return y
+
+
+def _root(f, a, b):
+    """Root of f bracketed by a and b, by bisection."""
+    fa = f(a)
+    for _ in range(100):
+        m = (a + b) / 2
+        if (f(m) > 0) == (fa > 0):
+            a = m
+        else:
+            b = m
+    return (a + b) / 2
+
+
+def emat_198():
+    return _rk4(lambda x, y: 2 * x * y * y, 0.0, 0.25, 1.0)
+
+
+def emat_199():
+    return _rk4(lambda x, y: (1 + y * y) / (1 + x * x), 0.0, 1.0, 0.5)
+
+
+def emat_200():
+    # compare dM/dy and dN/dx numerically at a test point and solve for k
+    x, y, h = 1.3, 0.7, 1e-5
+    def gap(k):
+        dm = ((k * x * (y + h) ** 3 + cos(x)) - (k * x * (y - h) ** 3 + cos(x))) / (2 * h)
+        dn = (6 * (x + h) ** 2 * y * y - 6 * (x - h) ** 2 * y * y) / (2 * h)
+        return dm - dn
+    return _root(gap, 0.0, 20.0)
+
+
+def emat_201():
+    return _rk4(lambda x, y: -(3 * x * x + 4 * x * y) / (2 * x * x + 2 * y), 1.0, 2.0, 2.0)
+
+
+def emat_203():
+    return _rk4(lambda x, y: (x * x + y * y) / (x * y), 1.0, 2.0, exp(1))
+
+
+def emat_204():
+    return _rk4(lambda x, y: 6 * x ** 3 - 2 * y / x, 1.0, 3.0, 2.0)
+
+
+def emat_205():
+    return _rk4(lambda x, y: 1 / cos(x) - y * tan(x), 0.0, 2.0, pi / 3)
+
+
+def emat_206():
+    return _rk4(lambda x, y: x * y * y - y / x, 1.0, 0.5, 2.5)
+
+
+def emat_207():
+    # orthogonal slope is the negative reciprocal of 3y/x; integrate from (2, 2) back to x = 1
+    return _rk4(lambda x, y: -x / (3 * y), 2.0, 2.0, 1.0)
+
+
+def emat_208():
+    k = -log(0.80) / 6
+    return _root(lambda t: exp(-k * t) - 0.5, 0.0, 100.0)
+
+
+def emat_209():
+    k = _root(lambda k: 30 + 65 * exp(-k * 20) - 75, 1e-4, 1.0)
+    return _root(lambda t: 30 + 65 * exp(-k * t) - 50, 0.0, 500.0)
+
+
+def emat_210():
+    return _rk4(lambda t, q: 5 * 0.1 - 5 * q / 500, 0.0, 20.0, 60.0)
+
+
+def emat_211():
+    return _rk4(lambda t, q: 4 * 0.3 - 2 * q / (200 + 2 * t), 0.0, 0.0, 50.0)
+
+
+def emat_212():
+    return _root(lambda t: _rk4(lambda s, i: (40 - 8 * i) / 2, 0.0, 0.0, t, 800) - 4.0, 0.01, 2.0)
+
+
+def emat_213():
+    return _rk4(lambda t, v: (10 * t - v) / 0.5, 0.0, 0.0, 1.0)
+
+
+def _integral(f, a, b, n=4000):
+    h = (b - a) / n
+    return (f(a) + f(b) + sum((4 if k % 2 else 2) * f(a + k * h) for k in range(1, n))) * h / 3
+
+
+def _second(a1, a0, g, x0, y0, d0, x1):
+    """y'' + a1(x) y' + a0(x) y = g(x), integrated from x0; returns y(x1)."""
+    return _rk4(lambda x, s: [s[1], g(x) - a1(x) * s[1] - a0(x) * s[0]], x0, [y0, d0], x1)[0]
+
+
+def emat_214():
+    return _second(lambda t: 5, lambda t: 6, lambda t: 0, 0, 2, -1, 1.0)
+
+
+def emat_215():
+    return _second(lambda t: 6, lambda t: 9, lambda t: 0, 0, 1, 2, 0.5)
+
+
+def emat_216():
+    slope = lambda t: _rk4(lambda x, s: [s[1], -4 * s[1] - 13 * s[0]], 0.0, [0.0, 6.0], t, 800)[1]
+    return _root(slope, 0.05, 0.6)
+
+
+def emat_218():
+    # steady state: integrate past the transient and take the peak over one period
+    s, t, h, peak = [0.0, 0.0], 0.0, 2 * pi / 600, 0.0
+    for k in range(600 * 8):
+        s = _rk4(lambda x, v: [v[1], 10 * sin(x) - 3 * v[1] - 2 * v[0]], t, s, t + h, 1)
+        t += h
+        if k > 600 * 7:
+            peak = max(peak, abs(s[0]))
+    return peak
+
+
+def emat_219():
+    # quadratic y_p = A x^2 + B x + C from the residual at three points
+    def residual(c, x):
+        a, b, d = c
+        return 2 * a - (2 * a * x + b) - 2 * (a * x * x + b * x + d) - 4 * x * x
+    base = [residual([0, 0, 0], x) for x in (0, 1, 2)]
+    m = [[residual([int(i == j) for j in range(3)], x) - base[r] for i in range(3)] + [-base[r]]
+         for r, x in enumerate((0, 1, 2))]
+    for c in range(3):
+        for r in range(3):
+            if r != c:
+                k = m[r][c] / m[c][c]
+                m[r] = [p - k * q for p, q in zip(m[r], m[c])]
+    return sum(m[r][3] / m[r][r] for r in range(3))
+
+
+def emat_220():
+    return _second(lambda x: 0, lambda x: -4, lambda x: 8 * exp(2 * x), 0, 0, 6, 1.0)
+
+
+def emat_221():
+    return _second(lambda x: 0, lambda x: -2 / x ** 2, lambda x: 0, 1.0, 3.0, 0.0, 2.0)
+
+
+def emat_223():
+    return _integral(lambda t: t * sin(2 * t) * exp(-t), 0.0, 50.0, 20000)
+
+
+def emat_224():
+    return _integral(lambda t: 3 * exp(-0.5 * t), 2.0, 5.0)
+
+
+def emat_225():
+    # inverse of (5s+1)/((s-1)(s+2)): y'' + y' - 2y = 0 with y(0) = 5, y'(0) = 1 - 5
+    return _second(lambda t: 1, lambda t: -2, lambda t: 0, 0, 5, -4, 1.0)
+
+
+def emat_226():
+    # s^2 Y + 4 s Y + 13 Y = s + 5  ->  y(0) = 1, y'(0) = 5 - 4
+    return _second(lambda t: 4, lambda t: 13, lambda t: 0, 0, 1, 1, 0.5)
+
+
+def emat_227():
+    return _second(lambda t: 0, lambda t: 4, lambda t: 8, 0, 1, 4, pi / 3)
+
+
+def emat_228():
+    # y''' + 2y'' + 6y' = 0 after t = 0; initial values from the expansion of Y(s) = (4s+12)/(s^3+2s^2+6s)
+    y0 = 0.0
+    y1 = 4.0
+    y2 = 12.0 - 2 * y1
+    return _rk4(lambda t, s: [s[1], s[2], -2 * s[2] - 6 * s[1]], 0.0, [y0, y1, y2], 30.0)[0]
+
+
+def emat_230():
+    # y'' + y' = 1 with zero initial conditions has Y = 1/(s^2 (s+1))
+    return _second(lambda t: 1, lambda t: 0, lambda t: 1, 0, 0, 0, 2.0)
