@@ -69,8 +69,8 @@ export function drawLadder(s: Sheet, f: LadderFigure) {
     switch (p.kind) {
       case 'no': contact(); break;
       case 'nc': contact(); s.line(pt(c - 9, y + 9), pt(c + 9, y - 9), { w: 1.6 }); break;
-      case 'timer-no': contact(); s.label(c, y - 17, 'T', { size: SMALL - 2 }); break;
-      case 'timer-nc': contact(); s.line(pt(c - 9, y + 9), pt(c + 9, y - 9), { w: 1.6 }); s.label(c, y - 17, 'T', { size: SMALL - 2 }); break;
+      case 'timer-no': contact(); break;
+      case 'timer-nc': contact(); s.line(pt(c - 9, y + 9), pt(c + 9, y - 9), { w: 1.6 }); break;
       case 'pb-no': button(false); break;
       case 'pb-nc': button(true); break;
       case 'overload':
@@ -84,7 +84,8 @@ export function drawLadder(s: Sheet, f: LadderFigure) {
     }
     if (p.kind === 'coil' && textWidth(p.label, SMALL) < 20) { s.label(c, y, p.label, { size: SMALL, bare: true, pin: true, bold: true }); return; }
     if (p.kind === 'pb-nc') labelY = y + 18;
-    s.label(c, labelY, p.label, { size: SMALL, push: pt(0, 1), maxWidth: 72 });
+    const text = p.kind.startsWith('timer') ? `${p.label} (timed)` : p.label;
+    s.label(c, labelY, text, { size: SMALL, push: pt(0, 1), maxWidth: 72 });
   };
 
   /** Parts in series, spread over x0..x1. */
