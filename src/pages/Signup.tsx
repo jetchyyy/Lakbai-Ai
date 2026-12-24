@@ -33,7 +33,8 @@ import {
   Utensils,
   Wrench,
   Zap,
-  type LucideIcon, Stethoscope } from 'lucide-react';
+  type LucideIcon, Stethoscope, HardHat,
+} from 'lucide-react';
 import { AuthShell } from '../components/auth/AuthShell';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
 import { Button } from '../components/common/Button';
@@ -45,19 +46,19 @@ import { PENDING_PROFILE_KEY, toApiProfile } from '../lib/sync';
 import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EmailCodeForm } from '../components/auth/EmailCodeForm';
 import { TermsConsent } from '../components/auth/TermsConsent';
-import { nextLetSittings, nextMonths, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
+import { nextCivilSittings, nextLetSittings, nextMonths, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
 import { groupTracks } from '../lib/licenses';
 import { letMajors, subjectsOf, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
 import { cn } from '../lib/utils';
 import { REF_CODE_RE, clearRefCode, normalizeRefCode, readRefCode, saveRefCode } from '../lib/referral';
-import { isNursingTrack, isTeachingTrack, type Features } from '../shared/sync-keys';
+import { isEngineeringTrack, isNonAccountingTrack, isNursingTrack, isTeachingTrack, type Features } from '../shared/sync-keys';
 import type { SubjectCode } from '../types';
 
 const EXPO = [0.16, 1, 0.3, 1] as const;
 
 type Option<T> = { value: T; label: string; hint?: string; icon?: LucideIcon };
 
-const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope, let: GraduationCap };
+const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope, let: GraduationCap, civil: HardHat };
 const toTrackOption = (t: Track): Option<TrackId> => ({
   value: t.id,
   label: t.id === 'cpa' ? 'CPA Licensure Exam (CPALE)' : `${t.name} (${t.short})`,
@@ -68,7 +69,13 @@ const toTrackOption = (t: Track): Option<TrackId> => ({
 const statusOptionsFor = (trackId: TrackId): Option<ReviewerStatus>[] => [
   {
     value: 'student',
-    label: isNursingTrack(trackId) ? 'Nursing student' : isTeachingTrack(trackId) ? 'Education student' : 'BSA student',
+    label: isNursingTrack(trackId)
+      ? 'Nursing student'
+      : isTeachingTrack(trackId)
+        ? 'Education student'
+        : isEngineeringTrack(trackId)
+          ? 'Engineering student'
+          : 'BSA student',
     hint: 'Still in college',
     icon: GraduationCap,
   },
@@ -191,7 +198,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     [completing, publicFeatures, signedInTracks],
   );
   const licenseGroups = useMemo(() => groupTracks(availableTracks), [availableTracks]);
-  const hasExtraTracks = availableTracks.some((t) => isNursingTrack(t.id) || isTeachingTrack(t.id));
+  const hasExtraTracks = availableTracks.some((t) => isNonAccountingTrack(t.id));
 
   // /signup?license=nle (from the Nursing page) preselects that license once it's available.
   const wantedLicense = params.get('license');
@@ -233,9 +240,14 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
   const step = steps[stepIndex];
   const questionCount = steps.length - 1; // "done" is not a question
 
-  // CPALE: May/October sittings; LET: March/September sittings; NLE/NCLEX: next 12 months; certifications: next 3 months.
+  // CPALE: May/October sittings; LET and Civil: March/September sittings; NLE/NCLEX: next 12 months; certifications: next 3 months.
   const sittings = useMemo(
-    () => (track.id === 'cpa' ? nextSittings() : isLet ? nextLetSittings() : isNursingTrack(track.id) ? nextMonths(new Date(), 12) : nextMonths()),
+    () => {
+      if (track.id === 'cpa') return nextSittings();
+      if (isLet) return nextLetSittings();
+      if (isEngineeringTrack(track.id)) return nextCivilSittings();
+      return isNursingTrack(track.id) ? nextMonths(new Date(), 12) : nextMonths();
+    },
     [isLet, track],
   );
   const EXAMS: Option<string>[] = [
@@ -453,6 +465,8 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                       ? 'Where are you in your nursing journey?'
                       : isTeachingTrack(track.id)
                         ? 'Where are you in your teaching journey?'
+                        : isEngineeringTrack(track.id)
+                          ? 'Where are you in your engineering journey?'
                         : `Where are you in your ${track.short} review?`
                 }
               >
@@ -710,12 +724,14 @@ function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string |
     case 'status':
       if (isNursingTrack(a.track)) return `Hi, I'm Ody! Steady daily practice makes all the difference for the ${a.track === 'nclex' ? 'NCLEX-RN' : 'NLE'}.`;
       if (isTeachingTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the LET.";
+      if (isEngineeringTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the CELE.";
       return a.track && a.track !== 'cpa' ? 'Nice pick. Certifications reward steady practice.' : "Hi, I'm Ody! A few taps and your review is set up.";
     case 'year':
       return 'Starting early pays off. Even 10 questions a day adds up.';
     case 'exam':
       if (isNursingTrack(a.track)) return `${a.track === 'nclex' ? 'NCLEX' : 'NLE'} schedules vary by year. Your best guess is fine.`;
       if (isTeachingTrack(a.track)) return 'The LET runs every March and September.';
+      if (isEngineeringTrack(a.track)) return 'The CELE is usually held in March and September.';
       return a.track && a.track !== 'cpa' ? 'Exam batches vary by provider. Your best guess is fine.' : 'The CPALE runs every May and October.';
     case 'subjects':
       return 'Not sure? Skip it. Your mistakes pool will show your weak spots.';

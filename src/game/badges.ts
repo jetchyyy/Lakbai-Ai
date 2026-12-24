@@ -1,5 +1,5 @@
 import { SUBJECT_CODES } from '../types';
-import { isNursingTrack, isTeachingTrack, type TrackId } from '../shared/sync-keys';
+import { isNonAccountingTrack, type TrackId } from '../shared/sync-keys';
 import { trackOf } from '../lib/tracks';
 import type { GameEvent } from './missions';
 import { trackBadges, trackXp, type GameProgress } from './progress';
@@ -39,7 +39,7 @@ export function evaluateBadges(
   const earned: string[] = [];
   const c = p.counters;
   const ev = ctx.event;
-  const isolateCounters = Boolean(ctx.track && (isNursingTrack(ctx.track) || isTeachingTrack(ctx.track)));
+  const isolateCounters = Boolean(ctx.track && isNonAccountingTrack(ctx.track));
 
   if (isolateCounters ? ev?.type === 'run_complete' : c.runs >= 1) earned.push('first_run');
   if (isolateCounters ? ev?.type === 'run_complete' && ev.total >= 5 && ev.correct === ev.total : c.flawlessRuns >= 1) {

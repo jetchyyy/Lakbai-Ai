@@ -72,3 +72,11 @@ export function nextLetSittings(now = new Date()): { value: string; label: strin
   }
   return out;
 }
+
+/** Announced exam days; other sittings show the month only. */
+const CIVIL_EXAM_DAYS: Record<string, string> = { '2027-03': 'March 1-2, 2027', '2027-09': 'September 25-26, 2027' };
+
+/** The next two Civil Engineering sittings (March and September, like the LET) after `now`. */
+export function nextCivilSittings(now = new Date()): { value: string; label: string }[] {
+  return nextLetSittings(now).map((s) => ({ ...s, label: CIVIL_EXAM_DAYS[s.value] ?? s.label }));
+}

@@ -363,6 +363,33 @@ export const BOSSES: Record<BossSubject, BossProfile> = {
     taunt: 'Competencies and assessment—prove you can teach the trade.',
     enragedTaunt: 'Defenses raised! Strikes deal less damage.',
   },
+  CSTR: {
+    subject: 'CSTR',
+    name: 'The Buckling Colossus',
+    title: 'Warden of Structures',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'scales',
+    taunt: 'Find the weak member before the whole frame comes down.',
+    enragedTaunt: 'Extra stiffeners! Strikes deal less damage.',
+  },
+  CMST: {
+    subject: 'CMST',
+    name: 'The Endless Traverse',
+    title: 'Surveyor of Lost Closures',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'eye',
+    taunt: 'Your angles never close, and the schedule keeps slipping.',
+    enragedTaunt: 'Error of closure shields the Traverse!',
+  },
+  CHGE: {
+    subject: 'CHGE',
+    name: 'The Sinking Dam',
+    title: 'Keeper of Water and Soil',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'gear',
+    taunt: 'Pressure builds below. Can your footing hold?',
+    enragedTaunt: 'Seepage armor! Strikes deal less damage.',
+  },
 };
 
 export const FALLBACK_BOSS: BossProfile = {

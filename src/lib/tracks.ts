@@ -33,6 +33,8 @@ export interface Track {
     passing: number;
     minPaper?: number;
     papers?: Partial<Record<SubjectCode, number>>;
+    /** Each paper's share of the general average (mock boards); absent = plain average. */
+    weights?: Partial<Record<SubjectCode, number>>;
     situations?: number;
     /**
      * Next Gen case studies (6 items each, kept together) mixed into the `items` total with
@@ -126,10 +128,28 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
       papers: { LGE: 150, LPE: 150, LENG: 150, LFIL: 150, LMAT: 120, LSCI: 150, LSOC: 150, LVAL: 150, LPED: 150, LCAR: 150, LAFA: 150, LHE: 150, LIA: 150, LICT: 150, LTVT: 100 },
     },
   },
+  civil: {
+    id: 'civil',
+    name: 'Civil Engineers Licensure Exam',
+    short: 'CELE',
+    issuer: 'PRC Board of Civil Engineering',
+    subjects: ['CSTR', 'CMST', 'CHGE'],
+    calculator: 'scientific',
+    // docs/superpowers/specs/2026-12-23-civil-track-design.md: weighted 35/35/30 average of 70%, no paper below 50%.
+    mock: {
+      items: 75,
+      minutes: 360,
+      paperMinutes: { CSTR: 360, CMST: 300, CHGE: 240 },
+      passing: 70,
+      minPaper: 50,
+      papers: { CSTR: 75, CMST: 75, CHGE: 50 },
+      weights: { CSTR: 35, CMST: 35, CHGE: 30 },
+    },
+  },
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));
@@ -137,8 +157,9 @@ const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));
 // A subject's questions file; a track stays hidden until every subject has one (subjects.json
 // entries can land before the content does).
 const QUIZ_FILES = new Set(Object.keys(import.meta.glob('../data/quizzes/*.json')));
-const hasContent = (t: Track) =>
-  t.subjects.every((s) => LIVE_CODES.has(s) && QUIZ_FILES.has(`../data/quizzes/${s.toLowerCase()}.json`));
+export const contentReady = (subjects: readonly string[], live: ReadonlySet<string>, files: ReadonlySet<string>) =>
+  subjects.every((s) => live.has(s) && files.has(`../data/quizzes/${s.toLowerCase()}.json`));
+const hasContent = (t: Track) => contentReady(t.subjects, LIVE_CODES, QUIZ_FILES);
 
 /** Tracks whose content has shipped and that aren't behind a flag, in display order (signed-out pages). */
 export const TRACKS: Track[] = TRACK_IDS.map((id) => ALL_TRACKS[id]).filter((t) => hasContent(t) && !GATED[t.id]);

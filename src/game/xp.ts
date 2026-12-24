@@ -1,5 +1,5 @@
 import type { QuestionCategory } from '../types';
-import { isNursingTrack, type TrackId } from '../shared/sync-keys';
+import { isEngineeringTrack, isNursingTrack, type TrackId } from '../shared/sync-keys';
 
 export type RankId = 'reviewee' | 'staff' | 'senior' | 'manager' | 'partner' | 'cpa';
 
@@ -27,7 +27,17 @@ export const NLE_RANKS: Rank[] = [
   { id: 'cpa', name: 'Board-Ready RN', minXp: 12000 },
 ];
 
+export const CIVIL_RANKS: Rank[] = [
+  { id: 'reviewee', name: 'Reviewee', minXp: 0 },
+  { id: 'staff', name: 'Site Trainee', minXp: 500 },
+  { id: 'senior', name: 'Junior Engineer', minXp: 1500 },
+  { id: 'manager', name: 'Project Engineer', minXp: 3500 },
+  { id: 'partner', name: 'Senior Engineer', minXp: 7000 },
+  { id: 'cpa', name: 'Board-Ready CE', minXp: 12000 },
+];
+
 export function ranksFor(trackId?: TrackId): Rank[] {
+  if (isEngineeringTrack(trackId)) return CIVIL_RANKS;
   return isNursingTrack(trackId) ? NLE_RANKS : RANKS;
 }
 

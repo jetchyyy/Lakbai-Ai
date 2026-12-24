@@ -11,7 +11,7 @@ import { useTrack, useTracks, type TrackId } from '../../lib/tracks';
 import { cn } from '../../lib/utils';
 
 /**
- * Settings card for switching between licenses (Accounting / Nursing).
+ * Settings card for switching between licenses (grouped by field).
  * Progress is kept per license, and switching is limited to once every 30 days.
  * Staff (admin/viewer) can switch any time, for testing; the database exempts them too.
  */

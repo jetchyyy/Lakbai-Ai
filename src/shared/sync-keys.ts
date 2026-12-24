@@ -37,11 +37,12 @@ export const SUBJECTS = [
   'NP1', 'NP2', 'NP3', 'NP4', 'NP5',
   'RN1', 'RN2', 'RN3', 'RN4',
   'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT',
+  'CSTR', 'CMST', 'CHGE',
 ] as const;
 /** LET Secondary majors (8 specialization codes). Elementary takers have `letMajor: null`. */
 export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'] as const;
-/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, or the LET. */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'let'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the LET, or the Civil Engineering exam. */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'let', 'civil'] as const;
 export type TrackId = (typeof TRACKS)[number];
 /** Nursing licenses (NLE in the Philippines, NCLEX-RN in the US): no legacy CPA XP, nursing ranks and games. */
 export const NURSING_TRACKS: readonly TrackId[] = ['nle', 'nclex'];
@@ -49,6 +50,12 @@ export const isNursingTrack = (id: string | null | undefined): boolean => (NURSI
 /** Teaching licenses (LET): no legacy CPA XP. */
 export const TEACHING_TRACKS: readonly TrackId[] = ['let'];
 export const isTeachingTrack = (id: string | null | undefined): boolean => (TEACHING_TRACKS as readonly string[]).includes(id ?? '');
+/** Engineering licenses (Civil): no legacy CPA XP. */
+export const ENGINEERING_TRACKS: readonly TrackId[] = ['civil'];
+export const isEngineeringTrack = (id: string | null | undefined): boolean => (ENGINEERING_TRACKS as readonly string[]).includes(id ?? '');
+/** Licenses that came after per-license XP, so they start clean (no legacy CPA XP or badges). */
+export const isNonAccountingTrack = (id: string | null | undefined): boolean =>
+  isNursingTrack(id) || isTeachingTrack(id) || isEngineeringTrack(id);
 export const STATUSES = ['student', 'first-taker', 'retaker', 'working'] as const;
 
 /** Profile as the app sends and receives it over /api. */
@@ -74,6 +81,8 @@ export interface Features {
   nclex?: boolean;
   /** The LET (teachers) track: flag on, early access, or staff. */
   let?: boolean;
+  /** The Civil Engineering track: flag on, early access, or staff. */
+  civil?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */
@@ -162,4 +171,10 @@ export interface AdminNclexAccessBody {
 export interface AdminLetAccessBody {
   let: boolean;
   switchToLet?: boolean;
+}
+
+/** POST /api/admin/users/:id/civil-access */
+export interface AdminCivilAccessBody {
+  civil: boolean;
+  switchToCivil?: boolean;
 }

@@ -29,6 +29,14 @@ describe('groupTracks', () => {
     expect(groups[0].tracks.map((t) => t.id)).toEqual(['cpa', 'cb']);
   });
 
+  it('puts Civil in an Engineering group, not Accounting', () => {
+    const groups = groupTracks([makeTrack('cpa', 'CPA'), makeTrack('civil', 'CELE')]);
+    expect(groups.map((g) => [g.id, g.label, g.tracks.map((t) => t.id)])).toEqual([
+      ['accounting', 'Accounting', ['cpa']],
+      ['engineering', 'Engineering', ['civil']],
+    ]);
+  });
+
   it('returns an empty list for empty input', () => {
     expect(groupTracks([])).toEqual([]);
   });

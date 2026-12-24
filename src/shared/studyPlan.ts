@@ -11,6 +11,7 @@ const TRACK_SUBJECTS: Record<TrackId, readonly SubjectCode[]> = {
   nle: ['NP1', 'NP2', 'NP3', 'NP4', 'NP5'],
   nclex: ['RN1', 'RN2', 'RN3', 'RN4'],
   let: ['LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'],
+  civil: ['CSTR', 'CMST', 'CHGE'],
 };
 
 /** Adds `offset` calendar days to a YYYY-MM-DD string using UTC parts (no local-timezone drift). */

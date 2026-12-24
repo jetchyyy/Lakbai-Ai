@@ -1,5 +1,5 @@
 import type { SubjectCode } from '../types';
-import { TRACKS, isNursingTrack, isTeachingTrack, type TrackId } from '../shared/sync-keys';
+import { TRACKS, isNonAccountingTrack, type TrackId } from '../shared/sync-keys';
 import { SUBJECT_CODES } from '../types';
 import { coinsForEvent, COIN_WIN_BONUS } from './coins';
 import { advanceMissions, generateDailyMissions, type GameEvent, type Mission } from './missions';
@@ -114,12 +114,12 @@ export function loadProgress(storage: Pick<Storage, 'getItem'>): GameProgress {
 export function trackXp(p: Pick<GameProgress, 'xp' | 'xpByTrack'>, track: TrackId): number {
   const tracked = Object.values(p.xpByTrack).reduce((n: number, v) => n + (v ?? 0), 0);
   const legacy = Math.max(0, p.xp - tracked);
-  return (p.xpByTrack[track] ?? 0) + (isNursingTrack(track) || isTeachingTrack(track) ? 0 : legacy);
+  return (p.xpByTrack[track] ?? 0) + (isNonAccountingTrack(track) ? 0 : legacy);
 }
 
-/** Badges for one license. Nursing and Teaching tracks start clean instead of inheriting legacy accounting badges. */
+/** Badges for one license. Nursing, Teaching and Engineering tracks start clean instead of inheriting legacy accounting badges. */
 export function trackBadges(p: Pick<GameProgress, 'badges' | 'badgesByTrack'>, track: TrackId): string[] {
-  return p.badgesByTrack[track] ?? (isNursingTrack(track) || isTeachingTrack(track) ? [] : p.badges);
+  return p.badgesByTrack[track] ?? (isNonAccountingTrack(track) ? [] : p.badges);
 }
 
 export function saveProgress(storage: Pick<Storage, 'setItem'>, p: GameProgress): void {
@@ -234,7 +234,7 @@ export function applyEvent(p: GameProgress, event: GameEvent, ctx: { streak: num
   const newBadges = evaluateBadges(next, { ...ctx, event });
   if (ctx.track) {
     next.badgesByTrack[ctx.track] = [...new Set([...trackBadges(next, ctx.track), ...newBadges])];
-    if (!isNursingTrack(ctx.track) && !isTeachingTrack(ctx.track)) next.badges.push(...newBadges);
+    if (!isNonAccountingTrack(ctx.track)) next.badges.push(...newBadges);
   } else {
     next.badges.push(...newBadges);
   }

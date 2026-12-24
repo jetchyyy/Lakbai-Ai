@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { loadProgress, defaultProgress, ensureToday, applyEvent, trackXp } from './progress';
+import { loadProgress, defaultProgress, ensureToday, applyEvent, trackXp, trackBadges } from './progress';
+import { rankForXp } from './xp';
 import type { GameEvent } from './missions';
 
 const store = (value: string | null) => ({ getItem: () => value });
@@ -107,5 +108,14 @@ describe('XP per license', () => {
     expect(trackXp(r.progress, 'nle')).toBe(r.xpGained);
     expect(trackXp(r.progress, 'cpa')).toBe(1500);
     expect(r.progress.xp).toBe(1500 + r.xpGained);
+  });
+});
+
+describe('civil progress', () => {
+  it('never inherits legacy accounting XP or badges', () => {
+    const p = { ...defaultProgress(), xp: 1500, badges: ['first_run'] };
+    expect(trackXp(p, 'civil')).toBe(0);
+    expect(trackBadges(p, 'civil')).toEqual([]);
+    expect(rankForXp(12000, 'civil').rank.name).toBe('Board-Ready CE');
   });
 });
