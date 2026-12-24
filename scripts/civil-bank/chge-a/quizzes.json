@@ -43,7 +43,7 @@
       "$686\\text{ W}$"
     ],
     "answer": 2,
-    "explanation": "Given: $D = 0.080\\text{ m}$, $L = 0.120\\text{ m}$, $c = 0.00015\\text{ m}$, $N = 900\\text{ rpm}$, $\\mu = 0.12\\text{ Pa}\\cdot\\text{s}$.\nFormula: $\\omega = \\frac{2\\pi N}{60}$, $v = \\omega r$, $T = \\mu \\frac{v}{c}(\\pi D L) r$, $P = T\\omega$.\nSubstitution: $\\omega = 94.25\\text{ rad/s}$, $v = 3.770\\text{ m/s}$, $A = 0.03016\\text{ m}^2$, $T = 3.638\\text{ N}\\cdot\\text{m}$, $P = 3.638(94.25)$.\nAnswer: $P = 343\\text{ W}$.\n$54.6\\text{ W}$ multiplies torque by $N/60$ instead of $\\omega = 2\\pi N/60$; $171\\text{ W}$ omits the factor of $2$ or uses half the torque; $686\\text{ W}$ uses the diameter instead of the radius for the moment arm.",
+    "explanation": "Given: $D = 0.080\\text{ m}$, $L = 0.120\\text{ m}$, $c = 0.00015\\text{ m}$, $N = 900\\text{ rpm}$, $\\mu = 0.12\\text{ Pa}\\cdot\\text{s}$.\nFormula: $\\omega = \\frac{2\\pi N}{60}$, $v = \\omega r$, $T = \\mu \\frac{v}{c}(\\pi D L) r$, $P = T\\omega$.\nSubstitution: $\\omega = 94.25\\text{ rad/s}$, $v = 3.770\\text{ m/s}$, $A = 0.03016\\text{ m}^2$, $T = 3.638\\text{ N}\\cdot\\text{m}$, $P = 3.638(94.25)$.\nAnswer: $P = 343\\text{ W}$.\n$54.6\\text{ W}$ multiplies torque by $N/60$ instead of $\\omega = 2\\pi N/60$; $171\\text{ W}$ uses $\\omega = \\pi N/60$, dropping the factor of 2; $686\\text{ W}$ uses the diameter instead of the radius for the moment arm.",
     "difficulty": "hard",
     "topic": "Fluid properties",
     "reference": "Fluid mechanics: viscous torque in concentric cylinders",
@@ -94,7 +94,7 @@
       "$21.3\\text{ Pa}$"
     ],
     "answer": 2,
-    "explanation": "Given: $D = 0.030\\text{ m}$, $\\sigma = 0.040\\text{ N/m}$, two air-liquid surfaces.\nFormula: $\\Delta p = \\frac{4\\sigma}{r} = \\frac{8\\sigma}{D}$.\nSubstitution: $\\Delta p = \\frac{8(0.040)}{0.030}$.\nAnswer: $\\Delta p = 10.7\\text{ Pa}$.\n$2.67\\text{ Pa}$ uses $2\\sigma/D$; $5.33\\text{ Pa}$ treats the soap bubble like a solid liquid droplet with only one surface ($4\\sigma/D$); $21.3\\text{ Pa}$ substitutes the diameter in place of the radius in $4\\sigma/r$.",
+    "explanation": "Given: $D = 0.030\\text{ m}$, $\\sigma = 0.040\\text{ N/m}$, two air-liquid surfaces.\nFormula: $\\Delta p = \\frac{4\\sigma}{r} = \\frac{8\\sigma}{D}$.\nSubstitution: $\\Delta p = \\frac{8(0.040)}{0.030}$.\nAnswer: $\\Delta p = 10.7\\text{ Pa}$.\n$2.67\\text{ Pa}$ uses $2\\sigma/D$; $5.33\\text{ Pa}$ treats the soap bubble like a solid liquid droplet with only one surface ($4\\sigma/D$); $21.3\\text{ Pa}$ puts the radius where the diameter belongs in $8\\sigma/D$.",
     "difficulty": "medium",
     "topic": "Fluid properties",
     "reference": "Fluid mechanics: surface tension in bubbles and droplets",
@@ -384,8 +384,8 @@
       "$126\\text{ kN}$",
       "$147\\text{ kN}$"
     ],
-    "answer": 0,
-    "explanation": "Given: $R = 2.0\\text{ m}$, $w = 2.5\\text{ m}$, $h_0 = 1.0\\text{ m}$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $F_V = \\gamma_w w \\left[R h_0 + R^2\\left(1 - \\frac{\\pi}{4}\\right)\\right]$ (weight of the imaginary water column above the arc).\nSubstitution: $A_{\\text{imag}} = 2.0(1.0) + 4.0(1 - \\pi/4) = 2.8584\\text{ m}^2$; $F_V = 9.81(2.5)(2.8584)$.\nAnswer: $F_V = 70.1\\text{ kN}$.\n$77.1\\text{ kN}$ uses the quarter-circle area $\\pi R^2/4$ alone and omits the $1.0\\text{ m}$ surcharge; $126\\text{ kN}$ adds $\\pi R^2/4$ to $R h_0$ instead of $R^2 - \\pi R^2/4$; $147\\text{ kN}$ uses the full rectangle $R(h_0 + R)$.",
+    "answer": 2,
+    "explanation": "Given: $R = 2.0\\text{ m}$, $w = 2.5\\text{ m}$, center of curvature at $h_0 = 1.0\\text{ m}$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $F_V = \\gamma_w w \\left[R h_0 + \\frac{\\pi R^2}{4}\\right]$ (weight of the imaginary water column from the free surface down to the arc).\nSubstitution: $A_{\\text{imag}} = 2.0(1.0) + \\frac{\\pi (2.0)^2}{4} = 5.142\\text{ m}^2$; $F_V = 9.81(2.5)(5.142)$.\nAnswer: $F_V = 126\\text{ kN}$, upward.\n$70.1\\text{ kN}$ takes the area as $R(h_0 + R) - \\pi R^2/4$, which puts the center of curvature at the $3.0\\text{ m}$ level; $77.1\\text{ kN}$ uses the quarter-circle area alone and omits the $1.0\\text{ m}$ of water above it; $147\\text{ kN}$ uses the full rectangle $R(h_0 + R)$.",
     "difficulty": "hard",
     "topic": "Hydrostatic pressure, gates and dams",
     "reference": "Fluid mechanics: vertical force on submerged convex/underside curved surface",
@@ -500,7 +500,7 @@
       "$4.17$"
     ],
     "answer": 0,
-    "explanation": "Given: top $2.0\\text{ m}$, base $6.5\\text{ m}$, $H = 10.0\\text{ m}$, $h_1 = 8.5\\text{ m}$, $h_2 = 2.0\\text{ m}$, $\\gamma_c = 23.5\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $FS_o = \\frac{M_R}{M_O}$, where $M_R = W_1 x_1 + W_2 x_2 + P_2 (h_2/3)$ and $M_O = P_1(h_1/3) + U_{\\text{rect}}(B/2) + U_{\\text{tri}}(2B/3)$.\nSubstitution: $W_1 = 470\\text{ kN}$ at $5.5\\text{ m}$, $W_2 = 528.75\\text{ kN}$ at $3.0\\text{ m}$, $P_2 = 19.62\\text{ kN}$ at $0.667\\text{ m}$ give $M_R = 4184.3\\text{ kN}\\cdot\\text{m}$; $P_1 = 354.39\\text{ kN}$ at $2.833\\text{ m}$, $U_{\\text{rect}} = 127.53\\text{ kN}$ at $3.25\\text{ m}$, $U_{\\text{tri}} = 207.24\\text{ kN}$ at $4.333\\text{ m}$ give $M_O = 2316.5\\text{ kN}\\cdot\\text{m}$.\nAnswer: $FS_o = 1.81$.\n$2.00$ places the total uplift force at mid-base $B/2$; $2.86$ subtracts uplift moments from $M_R$ instead of adding them to $M_O$; $4.17$ neglects uplift completely.",
+    "explanation": "Given: top $2.0\\text{ m}$, base $6.5\\text{ m}$, $H = 10.0\\text{ m}$, $h_1 = 8.5\\text{ m}$, $h_2 = 2.0\\text{ m}$, $\\gamma_c = 23.5\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $FS_o = \\frac{M_R}{M_O}$, where $M_R = W_1 x_1 + W_2 x_2 + P_2 (h_2/3)$ and $M_O = P_1(h_1/3) + U_{\\text{rect}}(B/2) + U_{\\text{tri}}(2B/3)$.\nSubstitution: $W_1 = 470\\text{ kN}$ at $5.5\\text{ m}$, $W_2 = 528.75\\text{ kN}$ at $3.0\\text{ m}$, $P_2 = 19.62\\text{ kN}$ at $0.667\\text{ m}$, plus $8.83\\text{ kN}$ of tailwater on the sloping face at $0.30\\text{ m}$, give $M_R = 4186.9\\text{ kN}\\cdot\\text{m}$; $P_1 = 354.39\\text{ kN}$ at $2.833\\text{ m}$, $U_{\\text{rect}} = 127.53\\text{ kN}$ at $3.25\\text{ m}$, $U_{\\text{tri}} = 207.24\\text{ kN}$ at $4.333\\text{ m}$ give $M_O = 2316.5\\text{ kN}\\cdot\\text{m}$.\nAnswer: $FS_o = 1.81$.\n$2.00$ places the total uplift force at mid-base $B/2$; $2.86$ subtracts uplift moments from $M_R$ instead of adding them to $M_O$; $4.17$ neglects uplift completely.",
     "difficulty": "hard",
     "topic": "Hydrostatic pressure, gates and dams",
     "reference": "Statics of gravity dams: overturning with tailwater and uplift",
@@ -742,7 +742,7 @@
   },
   {
     "id": "chge-038",
-    "question": "For a plane surface submerged horizontally or at an incline below a free liquid surface, where does the center of pressure lie relative to the surface's centroid?",
+    "question": "For a plane surface submerged vertically or at an incline below a free liquid surface, where does the center of pressure lie relative to the surface's centroid?",
     "options": [
       "Always above the centroid along the plane, approaching it as depth decreases",
       "At the exact centroid whenever the liquid is incompressible and static",
@@ -1153,13 +1153,13 @@
     "id": "chge-049",
     "question": "A right-triangular concrete gravity dam $9.0\\text{ m}$ high has a vertical upstream face with water flush to its crest ($9.0\\text{ m}$ deep) and no tailwater. Include linear uplift varying from full head at the heel to zero at the toe. Using $\\gamma_c = 24.0\\text{ kN/m}^3$ and $\\gamma_w = 9.81\\text{ kN/m}^3$, what minimum base width $B$ provides a factor of safety of $1.50$ against overturning about the toe?",
     "options": [
-      "$5.75\\text{ m}$",
+      "$4.98\\text{ m}$",
       "$6.48\\text{ m}$",
       "$8.01\\text{ m}$",
       "$11.3\\text{ m}$"
     ],
     "answer": 2,
-    "explanation": "Given: $H = h_w = 9.0\\text{ m}$, $FS_o = 1.50$, $\\gamma_c = 24.0\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $M_R = \\frac{1}{3}\\gamma_c H B^2$, $M_O = \\frac{1}{6}\\gamma_w H^3 + \\frac{1}{3}\\gamma_w H B^2$, $M_R = FS_o \\cdot M_O \\Rightarrow B = H\\sqrt{\\frac{0.5\\,FS_o\\,\\gamma_w}{\\gamma_c - FS_o\\,\\gamma_w}}$.\nSubstitution: $B = 9.0\\sqrt{\\frac{0.5(1.50)(9.81)}{24.0 - 1.50(9.81)}} = 9.0\\sqrt{\\frac{7.3575}{9.285}}$.\nAnswer: $B = 8.01\\text{ m}$.\n$5.75\\text{ m}$ neglects uplift; $6.48\\text{ m}$ corresponds to $FS_o = 1.00$ with uplift; $11.3\\text{ m}$ omits the $0.5$ factor in the numerator.",
+    "explanation": "Given: $H = h_w = 9.0\\text{ m}$, $FS_o = 1.50$, $\\gamma_c = 24.0\\text{ kN/m}^3$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $M_R = \\frac{1}{3}\\gamma_c H B^2$, $M_O = \\frac{1}{6}\\gamma_w H^3 + \\frac{1}{3}\\gamma_w H B^2$, $M_R = FS_o \\cdot M_O \\Rightarrow B = H\\sqrt{\\frac{0.5\\,FS_o\\,\\gamma_w}{\\gamma_c - FS_o\\,\\gamma_w}}$.\nSubstitution: $B = 9.0\\sqrt{\\frac{0.5(1.50)(9.81)}{24.0 - 1.50(9.81)}} = 9.0\\sqrt{\\frac{7.3575}{9.285}}$.\nAnswer: $B = 8.01\\text{ m}$.\n$4.98\\text{ m}$ neglects uplift; $6.48\\text{ m}$ applies the factor of safety to the water-thrust moment but not to the uplift moment; $11.3\\text{ m}$ omits the $0.5$ factor in the numerator.",
     "difficulty": "hard",
     "topic": "Hydrostatic pressure, gates and dams",
     "reference": "Statics of gravity dams: sizing base width",
@@ -1170,13 +1170,13 @@
     "id": "chge-050",
     "question": "A cylindrical wood-stave pipe of inside diameter $1.20\\text{ m}$ carries water under a pressure head of $30.0\\text{ m}$ ($\\gamma_w = 9.81\\text{ kN/m}^3$). It is bound by steel hoops each having a cross-sectional area of $300\\text{ mm}^2$ and an allowable tensile stress of $140\\text{ MPa}$. Neglecting initial band tension, what is the maximum allowable spacing between hoops?",
     "options": [
+      "$75.7\\text{ mm}$",
       "$119\\text{ mm}$",
       "$238\\text{ mm}$",
-      "$357\\text{ mm}$",
       "$476\\text{ mm}$"
     ],
-    "answer": 1,
-    "explanation": "Given: $D = 1.20\\text{ m}$, $h = 30.0\\text{ m}$, $A_s = 300\\text{ mm}^2$, $\\sigma = 140\\text{ MPa}$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $p = \\gamma_w h$, $2 A_s \\sigma = p D s \\Rightarrow s = \\frac{2 A_s \\sigma}{p D}$.\nSubstitution: $p = 9.81(30.0) = 294.3\\text{ kPa} = 0.2943\\text{ MPa}$; $s = \\frac{2(300)(140)}{0.2943(1200)}$.\nAnswer: $s = 238\\text{ mm}$.\n$119\\text{ mm}$ omits the factor of $2$ (accounting for only one side of the hoop); $357\\text{ mm}$ uses $1.5$ times the spacing; $476\\text{ mm}$ uses the pipe radius instead of the diameter.",
+    "answer": 2,
+    "explanation": "Given: $D = 1.20\\text{ m}$, $h = 30.0\\text{ m}$, $A_s = 300\\text{ mm}^2$, $\\sigma = 140\\text{ MPa}$, $\\gamma_w = 9.81\\text{ kN/m}^3$.\nFormula: $p = \\gamma_w h$, $2 A_s \\sigma = p D s \\Rightarrow s = \\frac{2 A_s \\sigma}{p D}$.\nSubstitution: $p = 9.81(30.0) = 294.3\\text{ kPa} = 0.2943\\text{ MPa}$; $s = \\frac{2(300)(140)}{0.2943(1200)}$.\nAnswer: $s = 238\\text{ mm}$.\n$119\\text{ mm}$ omits the factor of $2$ (accounting for only one side of the hoop); $75.7\\text{ mm}$ uses the circumference $\\pi D$ in place of the diameter $D$; $476\\text{ mm}$ uses the pipe radius instead of the diameter.",
     "difficulty": "medium",
     "topic": "Hydrostatic pressure, gates and dams",
     "reference": "Fluid mechanics: hoop spacing in wood-stave pipes",
@@ -1282,7 +1282,7 @@
     "options": [
       "Capillary attraction reverses sign under vacuum, and water compressibility invalidates the hydrostatic reading",
       "Turbulent eddies inside the piezometer tap prevent a steady meniscus from forming at any nonzero pressure",
-      "Water vaporizes immediately at atmospheric pressure, making any open-ended tube unstable above $10\\text{ kPa}$",
+      "Water evaporates from the open end under either condition, so the column height no longer follows the pipe pressure",
       "Air would enter the pipe under vacuum, and high positive pressure would require an impractically tall tube"
     ],
     "answer": 3,
@@ -1298,12 +1298,12 @@
     "question": "In a concrete gravity dam, what is the primary hydraulic effect of installing foundation drain holes or a drainage gallery near the heel?",
     "options": [
       "It eliminates tailwater hydrostatic pressure on the downstream face, reducing the overturning moment",
-      "It increases the unit weight of saturated concrete in the lower third of the dam, raising the resisting moment",
-      "It diverts reservoir water over the spillway crest so that the upstream hydrostatic thrust is halved",
+      "It raises the friction coefficient along the dry base, so the same effective weight resists a larger sliding force",
+      "It lowers the horizontal water thrust on the upstream face by draining reservoir pressure from behind the heel",
       "It lowers the uplift pressure diagram downstream of the drains, increasing effective normal force and stability"
     ],
     "answer": 3,
-    "explanation": "Foundation drains relieve pore-water pressure along the dam-rock contact near the heel, creating a bilinear (reduced) uplift diagram downstream of the gallery. Reducing total uplift $U$ increases $\\sum V$ and reduces the overturning uplift moment.\nDrains do not eliminate tailwater, alter concrete unit weight, or halve upstream reservoir thrust.",
+    "explanation": "Foundation drains relieve pore-water pressure along the dam-rock contact near the heel, creating a bilinear (reduced) uplift diagram downstream of the gallery. Reducing total uplift $U$ increases $\\sum V$ and reduces the overturning uplift moment.\nDrains do not remove tailwater pressure, reduce the upstream water thrust or change the friction coefficient of the joint.",
     "difficulty": "medium",
     "topic": "Hydrostatic pressure, gates and dams",
     "reference": "Statics of gravity dams: uplift relief",
@@ -1333,7 +1333,7 @@
     "options": [
       "The linear stress diagram is retained with negative values at the heel equal to the tensile strength of rock",
       "The bearing pressure becomes uniform over the entire base width $B$ with magnitude $\\sum V / B$",
-      "The overturning moment is doubled to account for uplift entering the entire base at full reservoir head",
+      "The linear formula is kept for the toe stress and the negative stress computed at the heel is simply set to zero",
       "Compression is carried over a reduced effective length $3\\bar{x}$ from the toe with zero stress over the cracked heel zone"
     ],
     "answer": 3,
@@ -1365,13 +1365,13 @@
     "id": "chge-059",
     "question": "Water flows upward at $80\\text{ L/s}$ through a reducer from section 1 ($D_1 = 300\\text{ mm}$) to section 2 ($D_2 = 150\\text{ mm}$), which is $4.0\\text{ m}$ higher than section 1. The gage pressure at section 1 is $250\\text{ kPa}$, and the head loss between sections 1 and 2 is $1.8\\text{ m}$. Using $\\gamma_w = 9.81\\text{ kN/m}^3$ and $g = 9.81\\text{ m/s}^2$, what is the gage pressure at section 2?",
     "options": [
-      "$184\\text{ kPa}$",
+      "$183\\text{ kPa}$",
       "$193\\text{ kPa}$",
       "$219\\text{ kPa}$",
       "$262\\text{ kPa}$"
     ],
     "answer": 0,
-    "explanation": "Given: $Q = 0.080\\text{ m}^3\\text{/s}$, $D_1 = 0.30\\text{ m}$, $D_2 = 0.15\\text{ m}$, $z_2 - z_1 = 4.0\\text{ m}$, $P_1 = 250\\text{ kPa}$, $h_L = 1.8\\text{ m}$.\nFormula: $\\frac{P_1}{\\gamma_w} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma_w} + \\frac{v_2^2}{2g} + z_2 + h_L$.\nSubstitution: $v_1 = 1.132\\text{ m/s}$, $v_2 = 4.527\\text{ m/s}$; $\\frac{P_2}{9.81} = \\frac{250}{9.81} + \\frac{1.132^2 - 4.527^2}{2(9.81)} - 4.0 - 1.8 = 18.70\\text{ m}$.\nAnswer: $P_2 = 184\\text{ kPa}$.\n$193\\text{ kPa}$ neglects the change in velocity head; $219\\text{ kPa}$ adds $h_L$ instead of subtracting it; $262\\text{ kPa}$ reverses the sign of the elevation change $z_2 - z_1$.",
+    "explanation": "Given: $Q = 0.080\\text{ m}^3\\text{/s}$, $D_1 = 0.30\\text{ m}$, $D_2 = 0.15\\text{ m}$, $z_2 - z_1 = 4.0\\text{ m}$, $P_1 = 250\\text{ kPa}$, $h_L = 1.8\\text{ m}$.\nFormula: $\\frac{P_1}{\\gamma_w} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma_w} + \\frac{v_2^2}{2g} + z_2 + h_L$.\nSubstitution: $v_1 = 1.132\\text{ m/s}$, $v_2 = 4.527\\text{ m/s}$; $\\frac{P_2}{9.81} = \\frac{250}{9.81} + \\frac{1.132^2 - 4.527^2}{2(9.81)} - 4.0 - 1.8 = 18.70\\text{ m}$.\nAnswer: $P_2 = 183\\text{ kPa}$.\n$193\\text{ kPa}$ neglects the change in velocity head; $219\\text{ kPa}$ adds $h_L$ instead of subtracting it; $262\\text{ kPa}$ reverses the sign of the elevation change $z_2 - z_1$.",
     "difficulty": "medium",
     "topic": "Flow in pipes and open channels",
     "reference": "Bernoulli energy equation with head loss",
@@ -1532,13 +1532,13 @@
     "id": "chge-063",
     "question": "A pipeline $1200\\text{ m}$ long must deliver $150\\text{ L/s}$ of water with a maximum friction head loss of $12.0\\text{ m}$. Using the Hazen-Williams formula $h_f = \\frac{10.67 L Q^{1.852}}{C^{1.852} D^{4.87}}$ with $C = 120$, what is the minimum required inside diameter?",
     "options": [
-      "$263\\text{ mm}$",
+      "$203\\text{ mm}$",
       "$278\\text{ mm}$",
       "$329\\text{ mm}$",
       "$353\\text{ mm}$"
     ],
     "answer": 2,
-    "explanation": "Given: $L = 1200\\text{ m}$, $Q = 0.150\\text{ m}^3\\text{/s}$, $h_f = 12.0\\text{ m}$, $C = 120$.\nFormula: $D = \\left(\\frac{10.67 L Q^{1.852}}{C^{1.852} h_f}\\right)^{1/4.87}$.\nSubstitution: $D^{4.87} = \\frac{10.67(1200)(0.150)^{1.852}}{120^{1.852}(12.0)} = 0.004471$; $D = 0.3292\\text{ m}$.\nAnswer: $D = 329\\text{ mm}$.\n$263\\text{ mm}$ underestimates the diameter by $20\\%$; $278\\text{ mm}$ rounds the exponents to $2$ and $5$; $353\\text{ mm}$ uses $C = 100$ instead of $120$.",
+    "explanation": "Given: $L = 1200\\text{ m}$, $Q = 0.150\\text{ m}^3\\text{/s}$, $h_f = 12.0\\text{ m}$, $C = 120$.\nFormula: $D = \\left(\\frac{10.67 L Q^{1.852}}{C^{1.852} h_f}\\right)^{1/4.87}$.\nSubstitution: $D^{4.87} = \\frac{10.67(1200)(0.150)^{1.852}}{120^{1.852}(12.0)} = 0.004471$; $D = 0.3292\\text{ m}$.\nAnswer: $D = 329\\text{ mm}$.\n$203\\text{ mm}$ omits the constant $10.67$; $278\\text{ mm}$ rounds the exponents to $2$ and $5$; $353\\text{ mm}$ uses $C = 100$ instead of $120$.",
     "difficulty": "medium",
     "topic": "Flow in pipes and open channels",
     "reference": "Hazen-Williams equation for pipe sizing",
@@ -1833,10 +1833,10 @@
       "$1.38\\text{ m}$",
       "$2.32\\text{ m}$",
       "$2.76\\text{ m}$",
-      "$3.45\\text{ m}$"
+      "$3.05\\text{ m}$"
     ],
     "answer": 2,
-    "explanation": "Given: $Q = 6.0\\text{ m}^3\\text{/s}$, $S = 0.0008$, $n = 0.014$, $b = 2y$.\nFormula: for the most efficient rectangle, $A = 2y^2$ and $R = \\frac{y}{2}$; $Q = \\frac{1}{n}(2y^2)\\left(\\frac{y}{2}\\right)^{2/3}S^{1/2}$.\nSubstitution: $y^{8/3} = \\frac{6.0(0.014)}{2^{1/3}\\sqrt{0.0008}} = 2.357$; $y = 1.379\\text{ m}$, $b = 2(1.379)$.\nAnswer: $b = 2.76\\text{ m}$.\n$1.38\\text{ m}$ is the flow depth $y$ rather than the bottom width $b$; $2.32\\text{ m}$ sets $R = y$ instead of $y/2$; $3.45\\text{ m}$ overestimates the optimal width by $25\\%$.",
+    "explanation": "Given: $Q = 6.0\\text{ m}^3\\text{/s}$, $S = 0.0008$, $n = 0.014$, $b = 2y$.\nFormula: for the most efficient rectangle, $A = 2y^2$ and $R = \\frac{y}{2}$; $Q = \\frac{1}{n}(2y^2)\\left(\\frac{y}{2}\\right)^{2/3}S^{1/2}$.\nSubstitution: $y^{8/3} = \\frac{6.0(0.014)}{2^{1/3}\\sqrt{0.0008}} = 2.357$; $y = 1.379\\text{ m}$, $b = 2(1.379)$.\nAnswer: $b = 2.76\\text{ m}$.\n$1.38\\text{ m}$ is the flow depth $y$ rather than the bottom width $b$; $2.32\\text{ m}$ sets $R = y$ instead of $y/2$; $3.05\\text{ m}$ counts each side wall twice in the wetted perimeter, giving $R = y/3$.",
     "difficulty": "medium",
     "topic": "Flow in pipes and open channels",
     "reference": "Open-channel flow: most efficient rectangular section",
@@ -1864,10 +1864,10 @@
       "$1.49\\text{ m}$",
       "$1.77\\text{ m}$",
       "$2.04\\text{ m}$",
-      "$2.21\\text{ m}$"
+      "$2.67\\text{ m}$"
     ],
     "answer": 1,
-    "explanation": "Given: $Q = 10.0\\text{ m}^3\\text{/s}$, $S = 0.0009$, $n = 0.015$, $z = 1/\\sqrt{3}$.\nFormula: for a half-hexagon, $A = \\sqrt{3}\\, y^2$ and $R = \\frac{y}{2}$; $Q = \\frac{1}{n}(\\sqrt{3}\\,y^2)\\left(\\frac{y}{2}\\right)^{2/3}S^{1/2}$.\nSubstitution: $y^{8/3} = \\frac{10.0(0.015)}{\\sqrt{3}(0.5)^{2/3}\\sqrt{0.0009}} = 4.583$.\nAnswer: $y = 1.77\\text{ m}$.\n$1.49\\text{ m}$ sets $R = y$ instead of $y/2$; $2.04\\text{ m}$ is the bottom width $b = 2y/\\sqrt{3}$; $2.21\\text{ m}$ overestimates the depth by $25\\%$.",
+    "explanation": "Given: $Q = 10.0\\text{ m}^3\\text{/s}$, $S = 0.0009$, $n = 0.015$, $z = 1/\\sqrt{3}$.\nFormula: for a half-hexagon, $A = \\sqrt{3}\\, y^2$ and $R = \\frac{y}{2}$; $Q = \\frac{1}{n}(\\sqrt{3}\\,y^2)\\left(\\frac{y}{2}\\right)^{2/3}S^{1/2}$.\nSubstitution: $y^{8/3} = \\frac{10.0(0.015)}{\\sqrt{3}(0.5)^{2/3}\\sqrt{0.0009}} = 4.583$.\nAnswer: $y = 1.77\\text{ m}$.\n$1.49\\text{ m}$ sets $R = y$ instead of $y/2$; $2.04\\text{ m}$ is the bottom width $b = 2y/\\sqrt{3}$; $2.67\\text{ m}$ keeps only the two side triangles in the flow area.",
     "difficulty": "hard",
     "topic": "Flow in pipes and open channels",
     "reference": "Open-channel flow: most efficient trapezoidal section",
@@ -1998,11 +1998,11 @@
     "options": [
       "Air entrainment at the top of a full pipe doubles the effective Manning roughness coefficient $n$",
       "At full depth, the flow transitions from subcritical to supercritical and chokes the outlet",
-      "Surface tension along the crown creates a capillary drag force that opposes gravity flow",
+      "Near the crown the pipe begins to act under pressure, which flattens the energy slope below the pipe slope",
       "Near the crown, the wetted perimeter increases rapidly while the flow area grows slowly, reducing the hydraulic radius"
     ],
     "answer": 3,
-    "explanation": "As depth approaches $D$ from $0.938 D$, the top arc closes rapidly, adding substantial wetted perimeter $P$ (wall friction) while adding very little cross-sectional area $A$, so $R = A/P$ and $A R^{2/3}$ decrease slightly at full flow.\nManning's $n$ does not double, flow does not choke to supercritical at full depth, and capillary drag is negligible in sewer pipes.",
+    "explanation": "As depth approaches $D$ from $0.938 D$, the top arc closes rapidly, adding substantial wetted perimeter $P$ (wall friction) while adding very little cross-sectional area $A$, so $R = A/P$ and $A R^{2/3}$ decrease slightly at full flow.\nManning's $n$ does not double, flow does not choke to supercritical at full depth, and uniform flow keeps the energy slope equal to the pipe slope.",
     "difficulty": "medium",
     "topic": "Flow in pipes and open channels",
     "reference": "Partially full circular conduits: hydraulic elements",
@@ -2362,12 +2362,12 @@
     "question": "In the relative equilibrium of a liquid rotating at constant angular velocity in a vertical cylinder, why does the volume of the air paraboloid equal exactly half the volume of the enclosing cylinder of the same radius and height?",
     "options": [
       "The free surface is a straight cone whose apex touches the bottom center, giving half the cylinder volume",
-      "Centrifugal force compresses the liquid near the outer wall to twice its static density",
+      "The surface rises at the wall as much as it falls at the axis, which fixes the volume at half for any surface shape",
       "Half of the liquid's kinetic energy is converted into potential energy along the axis of rotation",
       "Integrating the parabolic profile $y = \\omega^2 r^2 / (2g)$ over circular rings $2\\pi r\\,dr$ yields $\\frac{1}{2}\\pi R^2 y_{\\max}$"
     ],
     "answer": 3,
-    "explanation": "The paraboloid of revolution has surface height $y(r) = y_{\\max}(r/R)^2$. Integrating $V = \\int_0^R (y_{\\max} - y(r)) 2\\pi r\\,dr$ gives $\\frac{1}{2}\\pi R^2 y_{\\max}$, which is half the circumscribing cylinder $\\pi R^2 y_{\\max}$.\nThe profile is parabolic (not conical), the liquid is incompressible, and the half-volume property is purely geometric.",
+    "explanation": "The paraboloid of revolution has surface height $y(r) = y_{\\max}(r/R)^2$. Integrating $V = \\int_0^R (y_{\\max} - y(r)) 2\\pi r\\,dr$ gives $\\frac{1}{2}\\pi R^2 y_{\\max}$, which is half the circumscribing cylinder $\\pi R^2 y_{\\max}$.\nThe profile is parabolic, not conical. Equal rise and fall is a result of that parabola, not true of any shape, and the liquid is treated as incompressible.",
     "difficulty": "medium",
     "topic": "Buoyancy, flotation and relative equilibrium",
     "reference": "Relative equilibrium: paraboloid volume",
@@ -2432,10 +2432,10 @@
       "$358\\text{ N}$",
       "$620\\text{ N}$",
       "$1074\\text{ N}$",
-      "$1241\\text{ N}$"
+      "$1240\\text{ N}$"
     ],
     "answer": 3,
-    "explanation": "Given: $D = 0.040\\text{ m}$, $Q = 0.030\\text{ m}^3\\text{/s}$, $\\theta = 120^\\circ$, $\\rho_w = 1000\\text{ kg/m}^3$.\nFormula: $v = \\frac{Q}{A}$, $F_x = \\rho_w Q v(1 - \\cos\\theta)$, $F_y = \\rho_w Q v\\sin\\theta$, $F_R = \\sqrt{F_x^2 + F_y^2}$.\nSubstitution: $A = 0.0012566\\text{ m}^2$, $v = 23.87\\text{ m/s}$, $\\rho_w Q v = 716.2\\text{ N}$; $F_x = 716.2(1 - \\cos 120^\\circ) = 1074.3\\text{ N}$, $F_y = 716.2\\sin 120^\\circ = 620.2\\text{ N}$, $F_R = \\sqrt{1074.3^2 + 620.2^2}$.\nAnswer: $F_R = 1241\\text{ N}$.\n$358\\text{ N}$ uses $1 + \\cos 120^\\circ$ instead of $1 - \\cos 120^\\circ$ for $F_x$; $620\\text{ N}$ is only the $y$-component; $1074\\text{ N}$ is only the $x$-component.",
+    "explanation": "Given: $D = 0.040\\text{ m}$, $Q = 0.030\\text{ m}^3\\text{/s}$, $\\theta = 120^\\circ$, $\\rho_w = 1000\\text{ kg/m}^3$.\nFormula: $v = \\frac{Q}{A}$, $F_x = \\rho_w Q v(1 - \\cos\\theta)$, $F_y = \\rho_w Q v\\sin\\theta$, $F_R = \\sqrt{F_x^2 + F_y^2}$.\nSubstitution: $A = 0.0012566\\text{ m}^2$, $v = 23.87\\text{ m/s}$, $\\rho_w Q v = 716.2\\text{ N}$; $F_x = 716.2(1 - \\cos 120^\\circ) = 1074.3\\text{ N}$, $F_y = 716.2\\sin 120^\\circ = 620.2\\text{ N}$, $F_R = \\sqrt{1074.3^2 + 620.2^2}$.\nAnswer: $F_R = 1240\\text{ N}$.\n$358\\text{ N}$ is only an $x$-component computed with $1 + \\cos 120^\\circ$ instead of $1 - \\cos 120^\\circ$; $620\\text{ N}$ is only the $y$-component; $1074\\text{ N}$ is only the $x$-component.",
     "difficulty": "medium",
     "topic": "Hydrodynamics",
     "reference": "Impulse-momentum: stationary curved vane",
@@ -2601,11 +2601,11 @@
     "options": [
       "As each bucket moves away, the next bucket intercepts the jet, so the entire nozzle discharge $Q$ is continually deflected",
       "A turbine wheel accelerates the jet in the nozzle, increasing the relative mass flux by a factor of $v/(v - u)$",
-      "Centrifugal force inside a series of buckets prevents any water from escaping at the exit lip",
+      "The buckets return to the same position each revolution, so their average speed relative to the jet is zero",
       "A single vane deflects only half of the jet cross-section, whereas a series of buckets captures the full diameter"
     ],
     "answer": 0,
-    "explanation": "For a single vane moving at speed $u$, the jet lengthens behind it so only $\\rho A(v - u)$ reaches the vane per second. For a wheel with a series of buckets, as one bucket advances, another enters the jet path, so the full nozzle discharge $\\rho Q = \\rho A v$ strikes the runner continuously while the velocity change per unit mass remains $(v - u)(1 - \\cos\\theta)$.\nThe other choices misstate nozzle acceleration, centrifugal trapping, or jet capture.",
+    "explanation": "For a single vane moving at speed $u$, the jet lengthens behind it so only $\\rho A(v - u)$ reaches the vane per second. For a wheel with a series of buckets, as one bucket advances, another enters the jet path, so the full nozzle discharge $\\rho Q = \\rho A v$ strikes the runner continuously while the velocity change per unit mass remains $(v - u)(1 - \\cos\\theta)$.\nThe other choices misstate nozzle acceleration, average bucket speed, or jet capture.",
     "difficulty": "medium",
     "topic": "Hydrodynamics",
     "reference": "Impulse turbines: single vs series of vanes",
@@ -2634,12 +2634,12 @@
     "question": "When applying the linear momentum equation to a control volume enclosing a pipe bend to find the force on the bend, why must the pressure forces $p_1 A_1$ and $p_2 A_2$ be included?",
     "options": [
       "The control-volume momentum equation equates the sum of all external surface and body forces to the net momentum flux",
-      "Static pressure is converted directly into kinetic energy at the bend, doubling the outlet velocity",
-      "Internal fluid shear along the bend wall cancels the momentum flux unless pressure is added",
-      "Pressure forces are required only to account for compressibility when water flows above $1\\text{ m/s}$"
+      "Gage pressure acts only on the outside of the bend wall, so it is added to represent the push of the atmosphere",
+      "Bernoulli terms already include the momentum flux, so pressure is added to balance the change in velocity head",
+      "Pressure at the cut sections is an internal force of the system, counted only when head loss is neglected"
     ],
     "answer": 0,
-    "explanation": "By Newton's second law for a control volume, $\\sum \\mathbf{F}_{\\text{ext}} = \\dot{m}(\\mathbf{v}_2 - \\mathbf{v}_1)$. The external forces acting on the fluid inside the bend include the upstream and downstream pressure forces ($p_1 A_1$ and $p_2 A_2$ acting inward on the cut fluid faces) as well as the reaction force of the pipe wall.\nThe other choices misstate energy conversion, wall shear, or compressibility.",
+    "explanation": "By Newton's second law for a control volume, $\\sum \\mathbf{F}_{\\text{ext}} = \\dot{m}(\\mathbf{v}_2 - \\mathbf{v}_1)$. The external forces acting on the fluid inside the bend include the upstream and downstream pressure forces ($p_1 A_1$ and $p_2 A_2$ acting inward on the cut fluid faces) as well as the reaction force of the pipe wall.\nAtmospheric pressure cancels when gage pressures are used; the momentum flux does not include pressure; and the cut-section pressures are external forces whether or not there is head loss.",
     "difficulty": "medium",
     "topic": "Hydrodynamics",
     "reference": "Control-volume momentum equation on pipe bends",
@@ -2668,12 +2668,12 @@
     "question": "A town of $60{,}000$ people has an average daily water consumption of $180\\text{ L/capita/day}$. If the peak-hour demand factor is $2.20$ times the average hourly demand, what is the peak-hour demand in $\\text{m}^3\\text{/h}$?",
     "options": [
       "$450\\text{ m}^3\\text{/h}$",
-      "$495\\text{ m}^3\\text{/h}$",
       "$675\\text{ m}^3\\text{/h}$",
-      "$990\\text{ m}^3\\text{/h}$"
+      "$990\\text{ m}^3\\text{/h}$",
+      "$1440\\text{ m}^3\\text{/h}$"
     ],
-    "answer": 3,
-    "explanation": "Given: $P = 60{,}000$, $q_{\\text{avg}} = 180\\text{ L/capita/day}$, $f_{ph} = 2.20$.\nFormula: $Q_{\\text{avg}} = \\frac{P q_{\\text{avg}}}{1000 \\times 24}$, $Q_{\\text{peak}} = f_{ph} Q_{\\text{avg}}$.\nSubstitution: $Q_{\\text{avg}} = \\frac{60{,}000(180)}{24{,}000} = 450\\text{ m}^3\\text{/h}$; $Q_{\\text{peak}} = 2.20(450)$.\nAnswer: $Q_{\\text{peak}} = 990\\text{ m}^3\\text{/h}$.\n$450\\text{ m}^3\\text{/h}$ is the average hourly demand without the peak factor; $495\\text{ m}^3\\text{/h}$ halves the peak-hour demand; $675\\text{ m}^3\\text{/h}$ uses a factor of $1.50$ instead of $2.20$.",
+    "answer": 2,
+    "explanation": "Given: $P = 60{,}000$, $q_{\\text{avg}} = 180\\text{ L/capita/day}$, $f_{ph} = 2.20$.\nFormula: $Q_{\\text{avg}} = \\frac{P q_{\\text{avg}}}{1000 \\times 24}$, $Q_{\\text{peak}} = f_{ph} Q_{\\text{avg}}$.\nSubstitution: $Q_{\\text{avg}} = \\frac{60{,}000(180)}{24{,}000} = 450\\text{ m}^3\\text{/h}$; $Q_{\\text{peak}} = 2.20(450)$.\nAnswer: $Q_{\\text{peak}} = 990\\text{ m}^3\\text{/h}$.\n$450\\text{ m}^3\\text{/h}$ is the average hourly demand without the peak factor; $1440\\text{ m}^3\\text{/h}$ adds $2.20$ times the average on top of the average; $675\\text{ m}^3\\text{/h}$ uses a factor of $1.50$ instead of $2.20$.",
     "difficulty": "easy",
     "topic": "Water supply",
     "reference": "Municipal water demand: peak-hour demand",
@@ -2703,11 +2703,11 @@
     "options": [
       "$51{,}200$",
       "$54{,}080$",
-      "$62{,}190$",
-      "$66{,}560$"
+      "$66{,}560$",
+      "$70{,}304$"
     ],
     "answer": 1,
-    "explanation": "Given: $P_{2010} = 32{,}000$, $P_{2020} = 41{,}600$, equal $10$-year intervals.\nFormula: $P_{2030} = P_{2020}\\left(\\frac{P_{2020}}{P_{2010}}\\right)$.\nSubstitution: $\\frac{41{,}600}{32{,}000} = 1.30$; $P_{2030} = 41{,}600(1.30)$.\nAnswer: $P_{2030} = 54{,}080$.\n$51{,}200$ uses the arithmetic growth method; $62{,}190$ overstates the 2030 projection by $15\\%$; $66{,}560$ doubles the $30\\%$ decade growth rate to $60\\%$.",
+    "explanation": "Given: $P_{2010} = 32{,}000$, $P_{2020} = 41{,}600$, equal $10$-year intervals.\nFormula: $P_{2030} = P_{2020}\\left(\\frac{P_{2020}}{P_{2010}}\\right)$.\nSubstitution: $\\frac{41{,}600}{32{,}000} = 1.30$; $P_{2030} = 41{,}600(1.30)$.\nAnswer: $P_{2030} = 54{,}080$.\n$51{,}200$ uses the arithmetic growth method; $70{,}304$ applies the decade growth ratio twice (projects to 2040); $66{,}560$ doubles the $30\\%$ decade growth rate to $60\\%$.",
     "difficulty": "medium",
     "topic": "Water supply",
     "reference": "Population projection: geometric growth",
@@ -3021,13 +3021,13 @@
     "id": "chge-129",
     "question": "A composite catchment consists of $6.0\\text{ ha}$ of paved roads ($C = 0.80$), $10.0\\text{ ha}$ of residential lots ($C = 0.50$) and $8.0\\text{ ha}$ of parks ($C = 0.35$). For a uniform design rainfall intensity of $80.0\\text{ mm/h}$, using the Rational formula $Q = \\frac{i\\sum C_j A_j}{360}$, what is the peak runoff?",
     "options": [
-      "$1.40\\text{ m}^3\\text{/s}$",
+      "$1.87\\text{ m}^3\\text{/s}$",
       "$2.80\\text{ m}^3\\text{/s}$",
       "$2.93\\text{ m}^3\\text{/s}$",
       "$5.33\\text{ m}^3\\text{/s}$"
     ],
     "answer": 1,
-    "explanation": "Given: $i = 80.0\\text{ mm/h}$, $(A_j, C_j) = (6.0, 0.80), (10.0, 0.50), (8.0, 0.35)$.\nFormula: $Q = \\frac{i\\sum C_j A_j}{360}$.\nSubstitution: $\\sum C_j A_j = 6.0(0.80) + 10.0(0.50) + 8.0(0.35) = 12.60\\text{ ha}$; $Q = \\frac{80.0(12.60)}{360}$.\nAnswer: $Q = 2.80\\text{ m}^3\\text{/s}$.\n$1.40\\text{ m}^3\\text{/s}$ halves the peak runoff; $2.93\\text{ m}^3\\text{/s}$ uses the unweighted arithmetic mean $C = 0.55$; $5.33\\text{ m}^3\\text{/s}$ omits the runoff coefficients ($C = 1$).",
+    "explanation": "Given: $i = 80.0\\text{ mm/h}$, $(A_j, C_j) = (6.0, 0.80), (10.0, 0.50), (8.0, 0.35)$.\nFormula: $Q = \\frac{i\\sum C_j A_j}{360}$.\nSubstitution: $\\sum C_j A_j = 6.0(0.80) + 10.0(0.50) + 8.0(0.35) = 12.60\\text{ ha}$; $Q = \\frac{80.0(12.60)}{360}$.\nAnswer: $Q = 2.80\\text{ m}^3\\text{/s}$.\n$1.87\\text{ m}^3\\text{/s}$ applies the park coefficient $0.35$ to the whole area; $2.93\\text{ m}^3\\text{/s}$ uses the unweighted arithmetic mean $C = 0.55$; $5.33\\text{ m}^3\\text{/s}$ omits the runoff coefficients ($C = 1$).",
     "difficulty": "medium",
     "topic": "Water supply",
     "reference": "Rational method: composite catchment",
@@ -3089,12 +3089,12 @@
     "question": "What are the three primary functions of an elevated distribution reservoir in a municipal water supply system?",
     "options": [
       "Equalizing hourly demand fluctuations, maintaining system pressure and providing emergency fire reserve",
-      "Coagulating suspended turbidity, disinfecting pathogens and aerating dissolved iron",
-      "Eliminating all friction head loss in transmission mains and preventing pipe corrosion",
-      "Increasing pump cavitation margin by lowering the hydraulic grade line below ground"
+      "Storing raw water for dry months, regulating river flow and providing time for natural purification",
+      "Absorbing all water hammer, keeping chlorine residual constant and removing the need for peak-hour pumping",
+      "Settling suspended solids, raising the pumping head at the source and storing treated water for backwashing"
     ],
     "answer": 0,
-    "explanation": "An elevated distribution tank stores water during low-demand hours and releases it during peak hours (equalizing storage), stabilizes hydraulic pressure across the service zone, and holds a dedicated fire-fighting and outage reserve.\nTreatment processes occur at the water treatment plant, reservoirs do not eliminate pipe friction or corrosion, and lowering the HGL would worsen suction conditions.",
+    "explanation": "An elevated distribution tank stores water during low-demand hours and releases it during peak hours (equalizing storage), stabilizes hydraulic pressure across the service zone, and holds a dedicated fire-fighting and outage reserve.\nSettling and backwash supply belong to the treatment plant, long-term raw water storage is the job of an impounding reservoir, and an elevated tank damps but does not remove water hammer or hold chlorine residual constant.",
     "difficulty": "easy",
     "topic": "Water supply",
     "reference": "Water distribution: elevated storage functions",
@@ -3106,12 +3106,12 @@
     "question": "In centrifugal pump selection, what relationship between Net Positive Suction Head Available ($NPSH_A$) and Required ($NPSH_R$) is needed to prevent cavitation at the impeller eye?",
     "options": [
       "$NPSH_A$ must exceed $NPSH_R$ with an adequate safety margin so local pressure stays above liquid vapor pressure",
-      "$NPSH_R$ must exceed $NPSH_A$ so that suction vapor bubbles collapse inside the volute",
-      "$NPSH_A$ must equal zero at the pump centerline, matching atmospheric pressure at sea level",
-      "$NPSH_A$ and $NPSH_R$ apply only to positive-displacement pumps, not centrifugal impellers"
+      "$NPSH_R$ must exceed $NPSH_A$, so that the impeller develops enough suction head to lift water from the wet well",
+      "$NPSH_A$ must equal the static suction lift, so that friction and vapor pressure have no effect at the impeller eye",
+      "$NPSH_A$ need only be greater than zero, since any positive suction head keeps the water at the impeller eye liquid"
     ],
     "answer": 0,
-    "explanation": "$NPSH_A$ is the total suction head above vapor pressure delivered by the piping system, whereas $NPSH_R$ is the minimum suction head the pump needs to avoid vapor formation at the impeller eye. Preventing cavitation requires $NPSH_A > NPSH_R$.\nThe other choices invert the inequality, misstate the datum, or restrict NPSH to positive-displacement pumps.",
+    "explanation": "$NPSH_A$ is the total suction head above vapor pressure delivered by the piping system, whereas $NPSH_R$ is the minimum suction head the pump needs to avoid vapor formation at the impeller eye. Preventing cavitation requires $NPSH_A > NPSH_R$.\nThe other choices invert the inequality, leave friction and vapor pressure out of the suction head, or overlook that the pump needs a minimum $NPSH_R$, so a merely positive $NPSH_A$ is not enough.",
     "difficulty": "medium",
     "topic": "Water supply",
     "reference": "Pump hydraulics: cavitation and NPSH",
@@ -3123,12 +3123,12 @@
     "question": "In the Hardy Cross method for looped pipe networks, which two physical conservation laws must be satisfied simultaneously at convergence?",
     "options": [
       "Mass continuity at every junction ($\\sum Q = 0$) and energy conservation around every closed loop ($\\sum h_f = 0$)",
-      "Equal velocity in every pipe ($v_i = \\text{const}$) and zero gage pressure at every junction",
-      "Constant Reynolds number in all branches and zero minor loss across all valves",
-      "Momentum conservation at every elbow and equal friction factor $f$ in every loop"
+      "Mass continuity at every junction ($\\sum Q = 0$) and equal head loss in every pipe that meets at a common junction",
+      "Equal discharge in every pipe of a closed loop and energy conservation around that loop ($\\sum h_f = 0$)",
+      "Mass continuity at every junction ($\\sum Q = 0$) and a zero algebraic sum of pipe discharges around every loop"
     ],
     "answer": 0,
-    "explanation": "The Hardy Cross method starts with flows satisfying junction continuity ($\\sum Q = 0$ at every node) and iteratively applies loop corrections $\\Delta Q$ until the algebraic sum of head losses around each closed loop vanishes ($\\sum h_f = 0$), satisfying conservation of energy.\nVelocities, pressures, Reynolds numbers, and friction factors need not be equal across branches.",
+    "explanation": "The Hardy Cross method starts with flows satisfying junction continuity ($\\sum Q = 0$ at every node) and iteratively applies loop corrections $\\Delta Q$ until the algebraic sum of head losses around each closed loop vanishes ($\\sum h_f = 0$), satisfying conservation of energy.\nPipes meeting at a junction need not have equal head loss, pipes in a loop need not carry equal discharge, and it is the head losses, not the discharges, that sum to zero around a loop.",
     "difficulty": "medium",
     "topic": "Water supply",
     "reference": "Hardy Cross pipe network principles",
@@ -3140,12 +3140,12 @@
     "question": "In the Rational method for storm sewer design, what does the time of concentration $t_c$ represent, and how is the design rainfall intensity $i$ chosen?",
     "options": [
       "$t_c$ is the travel time from the hydraulically most remote point to the outlet, and $i$ is taken for a storm duration equal to $t_c$",
-      "$t_c$ is the time for the storm sewer to drain completely after rain stops, and $i$ is the 24-hour average intensity",
-      "$t_c$ is the infiltration time through topsoil, and $i$ is the instantaneous peak 1-minute intensity regardless of basin size",
-      "$t_c$ is the time until peak storage in a detention pond, and $i$ is halved for storms longer than 10 minutes"
+      "$t_c$ is the total duration of the design storm, and $i$ is taken as the average intensity over that whole duration",
+      "$t_c$ is the travel time from the centroid of the catchment to the outlet, and $i$ is taken for a duration of $t_c$",
+      "$t_c$ is the time of flow through the longest sewer alone, and $i$ is taken for a storm duration equal to $t_c$"
     ],
     "answer": 0,
-    "explanation": "The time of concentration $t_c$ is the time required for runoff from the hydraulically farthest point of the catchment to reach the outlet. Peak runoff occurs when the entire catchment contributes simultaneously, so the design intensity $i$ is read from the IDF curve at duration $t = t_c$.\nThe other choices misdefine $t_c$ or the storm duration used on the IDF curve.",
+    "explanation": "The time of concentration $t_c$ is the time required for runoff from the hydraulically farthest point of the catchment to reach the outlet. Peak runoff occurs when the entire catchment contributes simultaneously, so the design intensity $i$ is read from the IDF curve at duration $t = t_c$.\nThe storm duration is not itself $t_c$; flow from the catchment centroid does not mean the whole area is contributing; and sewer flow time leaves out the inlet (overland) time.",
     "difficulty": "hard",
     "topic": "Water supply",
     "reference": "Rational method: time of concentration",

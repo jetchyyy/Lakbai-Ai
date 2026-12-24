@@ -121,7 +121,7 @@ def chge_030():
 
 def chge_031():
     r, w, h0 = 2.0, 2.5, 1.0
-    return GW * w * (r * h0 + r**2 * (1 - pi / 4))
+    return GW * w * (r * h0 + pi * r**2 / 4)
 
 
 def chge_032():
@@ -143,6 +143,8 @@ def chge_034():
     w2 = 0.5 * (base - top) * height * gc
     p2 = 0.5 * GW * h2**2
     rm = w1 * (base - top / 2) + w2 * (2 / 3 * (base - top)) + p2 * (h2 / 3)
+    slope = (base - top) / height  # tailwater also rests on the sloping face
+    rm += 0.5 * GW * slope * h2**2 * (slope * h2 / 3)
     p1 = 0.5 * GW * h1**2
     u_rect = GW * h2 * base
     u_tri = 0.5 * GW * (h1 - h2) * base
