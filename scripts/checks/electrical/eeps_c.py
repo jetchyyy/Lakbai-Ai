@@ -384,3 +384,75 @@ def eeps_239():
 def eeps_240():
     a1 = 4                        # s^2 + a1 s + a0: the envelope decays as exp(-a1 t / 2)
     return 4 / (a1 / 2)
+
+
+def eeps_241():
+    zeta = lambda k: 4 / (2 * sqrt(k))
+    return _root(lambda k: zeta(k) - 0.5, 1.0, 1000.0)
+
+
+def eeps_242():
+    # at the stability limit s = jw satisfies (jw)^3 + 6 (jw)^2 + 8 jw + K = 0
+    w = _root(lambda w: 8 * w - w ** 3, 1.0, 10.0)      # imaginary part
+    return 6 * w ** 2                                   # real part gives K
+
+
+def eeps_243():
+    s = 1e-7
+    g = 20 * (s + 2) / (s * (s + 4) * (s + 5))
+    return 3 / s ** 2 / (1 + g) * s
+
+
+def eeps_244():
+    g0 = 9 * 4 / (0 + 2)
+    c = _root(lambda c: g0 * (1 - c) - c, 0.0, 2.0)
+    return (1 - c) * 100
+
+
+def eeps_245():
+    t = lambda g: g / (1 + 0.09 * g)
+    d = 1e-4
+    return (t(100 * (1 + d)) - t(100)) / t(100) / d * 10
+
+
+def eeps_246():
+    # C/R = 10/(s + 12): time to reach 63.2 percent of the final value, integrated numerically
+    c, t, h = 0.0, 0.0, 1e-6
+    final = 10 / 12
+    while c < (1 - exp(-1)) * final:
+        c += h * (10 * (1 - c) - 2 * c)
+        t += h
+    return t
+
+
+def _loop(w, k, poles):
+    s = 1j * w
+    g = k / s
+    for p in poles:
+        g /= s + p
+    return g
+
+
+def eeps_249():
+    w = _root(lambda w: _loop(w, 2, (1, 2)).imag, 0.5, 3.0)
+    return 20 * log10(1 / abs(_loop(w, 2, (1, 2))))
+
+
+def eeps_250():
+    w = _root(lambda w: abs(_loop(w, sqrt(2), (1,))) - 1, 0.1, 10.0)
+    return 180 + degrees(cmath.phase(_loop(w, sqrt(2), (1,))))
+
+
+def eeps_251():
+    # low-frequency asymptote 20 log K - 20 log w passes through 20 dB at w = 1
+    return _root(lambda k: 20 * log10(k / 1.0) - 20, 0.1, 1000.0)
+
+
+def eeps_252():
+    gain = lambda s: -s * (s + 2) * (s + 4)
+    return _peak(gain, -2.0, 0.0)
+
+
+def eeps_256():
+    sizes = [240, 210, 150]
+    return 80 * sizes[2] / sum(sizes)

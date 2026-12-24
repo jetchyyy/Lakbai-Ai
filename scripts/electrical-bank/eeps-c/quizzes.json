@@ -3509,5 +3509,816 @@
   "reference": "Control systems: transient response",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "eeps-241",
+  "question": "For the unity feedback system shown, what value of $K$ gives a damping ratio of $0.5$?",
+  "options": [
+   "$8.00$",
+   "$16.0$",
+   "$4.00$",
+   "$64.0$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $G = K/[s(s + 4)]$\nFormula: characteristic equation $s^2 + 4s + K = 0$, so $\\omega_n = \\sqrt K$, $2\\zeta\\omega_n = 4$\nSubstitution: $2(0.5)\\sqrt K = 4$\nAnswer: $K = 16.0$\n$4.00$ stops at $\\omega_n$. $64.0$ takes $2\\zeta\\omega_n = 8$. $8.00$ uses $\\zeta = \\omega_n/(\\ldots)$ with $K = 2 \\times 4$.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: design for damping",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      1
+     ],
+     "label": "R"
+    },
+    {
+     "id": "s",
+     "kind": "sum",
+     "at": [
+      1.2,
+      1
+     ]
+    },
+    {
+     "id": "g",
+     "kind": "block",
+     "at": [
+      2.8,
+      1
+     ],
+     "label": "K/(s(s + 4))"
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      4.4,
+      1
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      5.6,
+      1
+     ],
+     "label": "C"
+    },
+    {
+     "id": "f",
+     "kind": "pickoff",
+     "at": [
+      4.4,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s",
+     "sign": "+"
+    },
+    {
+     "from": "s",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "f"
+    },
+    {
+     "from": "f",
+     "to": "s",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-242",
+  "question": "A closed loop has the characteristic equation $s^3 + 6s^2 + 8s + K = 0$. What is the value of $K$ at which it becomes unstable?",
+  "options": [
+   "$6.00$",
+   "$8.00$",
+   "$48.0$",
+   "$14.0$"
+  ],
+  "answer": 2,
+  "explanation": "Given: cubic with coefficients $1, 6, 8, K$\nFormula: Routh: stable for $0 < K < (6)(8)$\nSubstitution: the $s^1$ row $(48 - K)/6$ changes sign at $K = 48$\nAnswer: $K = 48.0$\n$14.0$ adds the two coefficients. $8.00$ takes the coefficient of $s$. $6.00$ takes the coefficient of $s^2$.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: Routh stability",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-243",
+  "question": "A unity feedback system has $G(s) = \\dfrac{20(s + 2)}{s(s + 4)(s + 5)}$. What is its steady-state error to the input $r(t) = 3t$?",
+  "options": [
+   "$0.500$",
+   "$0.750$",
+   "$6.00$",
+   "$1.50$"
+  ],
+  "answer": 3,
+  "explanation": "Given: type 1, ramp slope $3$\nFormula: $K_v = \\lim sG(s)$, $e_{ss} = A/K_v$\nSubstitution: $K_v = 20(2)/20 = 2$; $3/2$\nAnswer: $e_{ss} = 1.50$\n$0.500$ uses a unit ramp. $6.00$ multiplies the slope by $K_v$. $0.750$ omits the factor $4$ from the denominator product $4 \times 5$ and halves it, using $K_v = 4$.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: steady state error",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      1
+     ],
+     "label": "R"
+    },
+    {
+     "id": "s",
+     "kind": "sum",
+     "at": [
+      1.2,
+      1
+     ]
+    },
+    {
+     "id": "g",
+     "kind": "block",
+     "at": [
+      3.2,
+      1
+     ],
+     "label": "G(s)"
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      4.8,
+      1
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      6,
+      1
+     ],
+     "label": "C"
+    },
+    {
+     "id": "f",
+     "kind": "pickoff",
+     "at": [
+      4.8,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s",
+     "sign": "+"
+    },
+    {
+     "from": "s",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "f"
+    },
+    {
+     "from": "f",
+     "to": "s",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-244",
+  "question": "What is the steady-state error, in percent of the step, for a unit step input to the system shown?",
+  "options": [
+   "$5.26\\%$",
+   "$5.56\\%$",
+   "$10.0\\%$",
+   "$2.70\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: controller $9$, plant $4/(s + 2)$, unity feedback\nFormula: $K_p = G(0)$, $e_{ss} = 1/(1 + K_p)$\nSubstitution: $K_p = 18$; $1/19$\nAnswer: $5.26\\%$\n$5.56\\%$ omits the $1$ in the denominator. $10.0\\%$ leaves the plant out of $K_p$, giving $1/(1 + 9)$. $2.70\\%$ does not divide the plant gain by $2$, giving $1/(1 + 36)$.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: steady state error",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      1
+     ],
+     "label": "R"
+    },
+    {
+     "id": "s",
+     "kind": "sum",
+     "at": [
+      1.2,
+      1
+     ]
+    },
+    {
+     "id": "k",
+     "kind": "block",
+     "at": [
+      2.4,
+      1
+     ],
+     "label": "9"
+    },
+    {
+     "id": "g",
+     "kind": "block",
+     "at": [
+      4,
+      1
+     ],
+     "label": "4/(s + 2)"
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      5.4,
+      1
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      6.4,
+      1
+     ],
+     "label": "C"
+    },
+    {
+     "id": "f",
+     "kind": "pickoff",
+     "at": [
+      5.4,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s",
+     "sign": "+"
+    },
+    {
+     "from": "s",
+     "to": "k"
+    },
+    {
+     "from": "k",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "f"
+    },
+    {
+     "from": "f",
+     "to": "s",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-245",
+  "question": "A feedback amplifier has forward gain $G = 100$ and feedback factor $H = 0.09$. By about what percentage does the closed loop gain change if $G$ changes by $10\\%$? Use the first-order sensitivity.",
+  "options": [
+   "$1.00\\%$",
+   "$10.0\\%$",
+   "$9.17\\%$",
+   "$0.100\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $1 + GH = 10$\nFormula: sensitivity $S = 1/(1 + GH)$\nSubstitution: $10\\%/10$\nAnswer: $1.00\\%$\n$10.0\\%$ assumes feedback does not help. $9.17\\%$ divides by $1 + H$. $0.100\\%$ divides by the forward gain $100$.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: sensitivity",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      1
+     ],
+     "label": "R"
+    },
+    {
+     "id": "s",
+     "kind": "sum",
+     "at": [
+      1.2,
+      1
+     ]
+    },
+    {
+     "id": "g",
+     "kind": "block",
+     "at": [
+      2.8,
+      1
+     ],
+     "label": "G"
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      4.4,
+      1
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      5.6,
+      1
+     ],
+     "label": "C"
+    },
+    {
+     "id": "h",
+     "kind": "block",
+     "at": [
+      2.8,
+      0
+     ],
+     "label": "H"
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s",
+     "sign": "+"
+    },
+    {
+     "from": "s",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "h",
+     "route": "vh"
+    },
+    {
+     "from": "h",
+     "to": "s",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-246",
+  "question": "For the system shown, what is the time constant of the closed loop response?",
+  "options": [
+   "$0.500\\text{ s}$",
+   "$0.100\\text{ s}$",
+   "$0.0833\\text{ s}$",
+   "$0.125\\text{ s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $G = 10/(s + 2)$, unity feedback\nFormula: $C/R = 10/(s + 12)$, $\\tau = 1/12$\nSubstitution: $1/12$\nAnswer: $\\tau = 0.0833$ s\n$0.500\\text{ s}$ is the open loop time constant. $0.100\\text{ s}$ takes $1/K$. $0.125\\text{ s}$ uses $1/(K - 2)$.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: first order response",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "r",
+     "kind": "input",
+     "at": [
+      0,
+      1
+     ],
+     "label": "R"
+    },
+    {
+     "id": "s",
+     "kind": "sum",
+     "at": [
+      1.2,
+      1
+     ]
+    },
+    {
+     "id": "g",
+     "kind": "block",
+     "at": [
+      2.8,
+      1
+     ],
+     "label": "10/(s + 2)"
+    },
+    {
+     "id": "p",
+     "kind": "pickoff",
+     "at": [
+      4.4,
+      1
+     ]
+    },
+    {
+     "id": "c",
+     "kind": "output",
+     "at": [
+      5.6,
+      1
+     ],
+     "label": "C"
+    },
+    {
+     "id": "f",
+     "kind": "pickoff",
+     "at": [
+      4.4,
+      0
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "s",
+     "sign": "+"
+    },
+    {
+     "from": "s",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "c"
+    },
+    {
+     "from": "p",
+     "to": "f"
+    },
+    {
+     "from": "f",
+     "to": "s",
+     "sign": "-",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-247",
+  "question": "A temperature loop with proportional control settles below its setpoint. Which added action removes this offset, and why?",
+  "options": [
+   "Derivative, because it raises the loop type by one order",
+   "Integral, because it responds only to the rate of the error",
+   "Derivative, because its output grows while error is constant",
+   "Integral, because its output grows while any error remains"
+  ],
+  "answer": 3,
+  "explanation": "The integrator keeps changing the controller output until the error is zero, so no error is needed to hold the required output.\nDerivative action is zero for a constant error. Responding to the rate of error describes derivative, not integral, action, and derivative does not raise the system type.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: PID control",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-248",
+  "question": "What is the main drawback of adding derivative action to a loop whose measurement is noisy?",
+  "options": [
+   "It winds up its output when the actuator saturates hard",
+   "It amplifies high-frequency noise into the actuator signal",
+   "It leaves a permanent offset after every setpoint change",
+   "It slows the transient response and adds phase lag"
+  ],
+  "answer": 1,
+  "explanation": "Differentiation multiplies a signal by its frequency, so small fast noise becomes large swings at the controller output.\nOffset is a matter of integral action being absent. Derivative adds phase lead, which damps and speeds the response. Windup is an integral action problem.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: PID control",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-249",
+  "question": "A unity feedback system has $G(s) = \\dfrac{2}{s(s + 1)(s + 2)}$. What is its gain margin in decibels?",
+  "options": [
+   "$-9.54\\text{ dB}$",
+   "$3.00\\text{ dB}$",
+   "$9.54\\text{ dB}$",
+   "$4.77\\text{ dB}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: phase crossover where $\\angle G = -180^\\circ$\nFormula: $\\omega_{pc} = \\sqrt2$ rad/s, $GM = 20\\log_{10}(1/|G(j\\omega_{pc})|)$\nSubstitution: $|G| = 2/6$; $20\\log 3$\nAnswer: $9.54$ dB\n$3.00\\text{ dB}$ gives the ratio, not decibels. $4.77\\text{ dB}$ uses $10\\log$. $-9.54\\text{ dB}$ has the sign reversed.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: frequency response",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-250",
+  "question": "For unity feedback with $G(s) = \\dfrac{\\sqrt2}{s(s + 1)}$, what is the phase margin?",
+  "options": [
+   "$90.0^\\circ$",
+   "$45.0^\\circ$",
+   "$54.7^\\circ$",
+   "$135^\\circ$"
+  ],
+  "answer": 1,
+  "explanation": "Given: gain crossover where $|G| = 1$\nFormula: $\\omega\\sqrt{\\omega^2 + 1} = \\sqrt2$ gives $\\omega = 1$\nSubstitution: $\\angle G = -90^\\circ - 45^\\circ = -135^\\circ$; $PM = 180 - 135$\nAnswer: $45.0^\\circ$\n$135^\\circ$ is the magnitude of the phase at crossover. $90.0^\\circ$ ignores the pole at $-1$. $54.7^\\circ$ takes the crossover frequency as $\\sqrt2$.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: frequency response",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-251",
+  "question": "The asymptotic Bode magnitude plot of a minimum-phase system is shown. It has the form $G(s) = \\dfrac{K}{s(1 + s/5)}$. What is $K$?",
+  "options": [
+   "$10.0$",
+   "$50.0$",
+   "$20.0$",
+   "$2.00$"
+  ],
+  "answer": 0,
+  "explanation": "Given: low-frequency line at $-20$ dB/decade passes $20$ dB at $\\omega = 1$\nFormula: there $20\\log_{10}(K/\\omega) = 20$ dB\nSubstitution: $K = 10^{20/20}$\nAnswer: $K = 10.0$\n$20.0$ reads the decibel value as the gain. $50.0$ multiplies the gain by the corner frequency. $2.00$ divides the gain by the corner frequency.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: Bode plots",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "xLabel": "log10 of frequency (rad/s)",
+   "yLabel": "Magnitude (dB)",
+   "series": [
+    {
+     "points": [
+      [
+       -1,
+       40
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       0.7,
+       6
+      ],
+      [
+       1.7,
+       -34
+      ]
+     ],
+     "label": "asymptotes"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0,
+     "y": 20,
+     "label": "20 dB"
+    },
+    {
+     "x": 0.7,
+     "y": 6,
+     "label": "ω = 5"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-252",
+  "question": "The root locus of $G(s)H(s) = \\dfrac{K}{s(s + 2)(s + 4)}$ leaves the real axis at what point?",
+  "options": [
+   "$-3.15$",
+   "$-1.00$",
+   "$-2.00$",
+   "$-0.845$"
+  ],
+  "answer": 3,
+  "explanation": "Given: poles at $0$, $-2$, $-4$\nFormula: $K = -(s^3 + 6s^2 + 8s)$, set $dK/ds = 0$\nSubstitution: $3s^2 + 12s + 8 = 0$\nAnswer: $s = -0.845$\n$-3.15$ is the other root, which is not on the locus for positive $K$. $-2.00$ is the asymptote centroid. $-1.00$ takes the midpoint of the first two poles.",
+  "difficulty": "hard",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: root locus",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-253",
+  "question": "An open-loop zero is added in the left half plane to a system whose root locus bends toward the right half plane. What is the general effect?",
+  "options": [
+   "The locus is pushed right, reducing relative stability",
+   "The locus is unchanged but the gain values are doubled",
+   "The number of closed-loop poles goes up by one extra",
+   "The locus is pulled left, improving relative stability"
+  ],
+  "answer": 3,
+  "explanation": "A zero attracts branches and reduces the number going to infinity in a way that shifts asymptotes leftward, so damping improves.\nPushing the locus right is what an added pole does. The shape does change. The number of closed-loop poles equals the number of open-loop poles, which a zero does not change.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Control systems: root locus",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-254",
+  "question": "A student measures how the temperature rise of a cable changes as load current is varied, keeping the ambient and installation the same. What is the dependent variable?",
+  "options": [
+   "The load current through the cable",
+   "The temperature rise of the cable",
+   "The ambient temperature of the room",
+   "The method of installing the cable"
+  ],
+  "answer": 1,
+  "explanation": "The dependent variable is the measured outcome that responds to the manipulated one.\nLoad current is the independent variable. Ambient temperature and installation method are held constant as controlled variables.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Research methods: variables",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-255",
+  "question": "A thesis compares energy use before and after a lighting retrofit, but occupancy also fell in the second period. What is the main weakness?",
+  "options": [
+   "Occupancy is the dependent variable and should not be recorded",
+   "Energy use is an independent variable that was not randomized",
+   "Occupancy is a confounding variable that can explain the change",
+   "The study needs a larger number of lamps in the second period"
+  ],
+  "answer": 2,
+  "explanation": "A second factor changed along with the retrofit, so the saving cannot be attributed to the lamps alone; occupancy must be controlled or adjusted for.\nEnergy use is the outcome, not the manipulated variable. More lamps would not separate the two causes, and occupancy is exactly what should be recorded.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Research methods: validity",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-256",
+  "question": "A survey samples $80$ of $600$ engineering students, stratified by year with proportional allocation. The strata hold $240$, $210$ and $150$ students. How many come from the $150$-student stratum?",
+  "options": [
+   "$20.0$",
+   "$26.7$",
+   "$28.0$",
+   "$32.0$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $n = 80$, $N = 600$, stratum $150$\nFormula: $n_h = n\\,N_h/N$\nSubstitution: $80(150)/600$\nAnswer: $20$\n$26.7$ splits the sample equally. $32.0$ is the allocation of the largest stratum. $28.0$ is the allocation of the middle stratum.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Research methods: sampling",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-257",
+  "question": "A questionnaire on safety attitudes gives very similar scores when the same workers answer it two weeks apart. What has been shown?",
+  "options": [
+   "Both reliability and validity of the whole questionnaire",
+   "Reliability, but not yet that it measures safety attitude",
+   "Validity, but not yet that its scores can be repeated",
+   "External validity to workers in every other industry"
+  ],
+  "answer": 1,
+  "explanation": "Test-retest agreement shows consistency. Whether the items actually measure the intended attitude is a separate question of validity.\nRepeatability is exactly what was tested. Consistent scores can still measure the wrong thing, and nothing here tests other populations.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Research methods: reliability and validity",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-258",
+  "question": "A researcher tests whether a new varnish changes the mean breakdown voltage of windings. Which is the null hypothesis?",
+  "options": [
+   "The mean breakdown voltage is lower than with the old one",
+   "The mean breakdown voltage is higher than with the old one",
+   "The mean breakdown voltage differs from that of the old one",
+   "The mean breakdown voltage is the same as with the old one"
+  ],
+  "answer": 3,
+  "explanation": "The null hypothesis states no effect, and the data are tested for evidence against it.\nA difference in either direction is the alternative hypothesis of this two-sided question. Higher or lower alone would be one-sided alternatives.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Research methods: hypotheses",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-259",
+  "question": "In testing a fuel additive for diesel generator sets, why run a matched set without the additive under the same load schedule?",
+  "options": [
+   "To remove the need for any repeated readings during the test",
+   "To double the sample size of engines that received the additive",
+   "To separate the additive effect from other changing conditions",
+   "To make sure that the additive cannot harm the treated engine"
+  ],
+  "answer": 2,
+  "explanation": "A control group experiences the same ambient, load and fuel changes, so differences between groups can be attributed to the additive.\nUntreated engines add nothing to the treated sample. Repeated readings are still needed, and a control does not protect the treated engine.",
+  "difficulty": "medium",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Research methods: experimental design",
+  "category": "theory"
+ },
+ {
+  "id": "eeps-260",
+  "question": "A student drops two measurements that spoil a trend and does not mention it in the report. What is this?",
+  "options": [
+   "Data falsification, a breach of research ethics",
+   "Sampling error, which needs no further statement",
+   "Plagiarism, a breach of the authorship of others",
+   "Acceptable editing, since outliers carry no value"
+  ],
+  "answer": 0,
+  "explanation": "Selectively removing data to change the result misrepresents what was observed; outliers may be excluded only with a stated, justified rule.\nPlagiarism is taking another's words or ideas. Undisclosed removal is not acceptable editing, and it is a deliberate act rather than sampling error.",
+  "difficulty": "easy",
+  "topic": "Instrumentation, control and research methods",
+  "reference": "Research methods: ethics",
+  "category": "theory"
  }
 ]
