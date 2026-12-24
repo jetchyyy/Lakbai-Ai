@@ -576,5 +576,243 @@
   "reference": "Laplace transforms",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "emat-231",
+  "question": "A relay armature of mass $0.020\\text{ kg}$ rests on a spring of stiffness $800\\text{ N/m}$ with viscous damping of $4\\text{ N}\\cdot\\text{s/m}$. What is the frequency of its free oscillation?",
+  "options": [
+   "$15.9\\text{ Hz}$",
+   "$31.8\\text{ Hz}$",
+   "$35.6\\text{ Hz}$",
+   "$27.6\\text{ Hz}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $m = 0.020$ kg, $c = 4$, $k = 800$\nFormula: $\\alpha = c/2m$, $\\omega_0 = \\sqrt{k/m}$, $\\omega_d = \\sqrt{\\omega_0^2 - \\alpha^2}$, $f = \\omega_d/2\\pi$\nSubstitution: $\\alpha = 100$, $\\omega_0 = 200$, $\\omega_d = 173.2$ rad/s\nAnswer: $f = 27.6$ Hz\n$31.8\\text{ Hz}$ uses the undamped frequency. $35.6\\text{ Hz}$ adds $\\alpha^2$ instead of subtracting it. $15.9\\text{ Hz}$ converts the decay rate $\\alpha$ into a frequency.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: damped free oscillation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-232",
+  "question": "A $10\\text{ mF}$ capacitor charged to $50\\text{ V}$ is switched at $t = 0$ across $20\\,\\Omega$ in series with $1\\text{ H}$. What is the largest value the current reaches?",
+  "options": [
+   "$2.50\\text{ A}$",
+   "$1.84\\text{ A}$",
+   "$5.00\\text{ A}$",
+   "$0.920\\text{ A}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $R = 20$, $L = 1$ H, $C = 0.01$ F\nFormula: $\\alpha = R/2L = 10 = \\omega_0 = 1/\\sqrt{LC}$, critically damped: $i = (V/L)\\,t e^{-\\alpha t}$\nSubstitution: peak at $t = 0.1$ s: $50(0.1)e^{-1}$\nAnswer: $1.84$ A\n$2.50\\text{ A}$ takes $V/R$ as if the inductor had no effect. $0.920\\text{ A}$ uses $\\alpha = R/L = 20$, peaking at $0.05$ s. $5.00\\text{ A}$ evaluates $(V/L)t$ at the peak time and omits the exponential.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: RLC response",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-233",
+  "question": "A periodic waveform satisfies both $f(-t) = -f(t)$ and $f(t + T/2) = -f(t)$. Which terms can appear in its Fourier series?",
+  "options": [
+   "Sine terms of even harmonics only",
+   "Cosine terms of odd harmonics only",
+   "Sine terms of odd harmonics only",
+   "Sine and cosine terms of odd harmonics"
+  ],
+  "answer": 2,
+  "explanation": "Odd symmetry removes the constant and all cosine terms. Half-wave symmetry removes every even harmonic.\nCosine terms belong to even functions. Even harmonics are exactly what half-wave symmetry cancels. Keeping both sines and cosines uses the half-wave condition and ignores the odd symmetry.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: Fourier series symmetry",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-234",
+  "question": "In the Fourier series of $f(x) = |x|$ for $-\\pi < x < \\pi$, repeated with period $2\\pi$, what is the coefficient of $\\cos 3x$?",
+  "options": [
+   "$-0.0707$",
+   "$0.141$",
+   "$-0.424$",
+   "$-0.141$"
+  ],
+  "answer": 3,
+  "explanation": "Given: even function, period $2\\pi$\nFormula: $a_n = \\dfrac{2}{\\pi}\\int_0^\\pi x\\cos nx\\,dx = \\dfrac{2}{\\pi n^2}(\\cos n\\pi - 1)$\nSubstitution: $n = 3$: $a_3 = -4/(9\\pi)$\nAnswer: $a_3 = -0.141$\n$-0.424$ divides by $n$ instead of $n^2$. $-0.0707$ uses $1/\\pi$ on the half range, without doubling. $0.141$ takes $1 - \\cos n\\pi$, reversing the limits.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: Fourier coefficients",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-235",
+  "question": "Two coupled states obey $\\dot{x} = -3x + y$ and $\\dot{y} = x - 3y$, with $x(0) = 3$ and $y(0) = 1$. What is $x(0.5)$?",
+  "options": [
+   "$1.10$",
+   "$0.871$",
+   "$0.600$",
+   "$0.669$"
+  ],
+  "answer": 1,
+  "explanation": "Given: matrix eigenvalues $-2$ and $-4$ with vectors $(1, 1)$ and $(1, -1)$\nFormula: $x = c_1e^{-2t} + c_2e^{-4t}$, $y = c_1e^{-2t} - c_2e^{-4t}$\nSubstitution: $c_1 = 2$, $c_2 = 1$\nAnswer: $x(0.5) = 0.871$\n$1.10$ puts all of $x(0)$ on the slower mode. $0.669$ ignores the coupling and uses $3e^{-3t}$. $0.600$ gives $y(0.5)$ instead of $x(0.5)$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: systems of equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-236",
+  "question": "How is the partial differential equation $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ classified?",
+  "options": [
+   "Parabolic",
+   "Ordinary, not partial",
+   "Hyperbolic",
+   "Elliptic"
+  ],
+  "answer": 0,
+  "explanation": "With $A = 1$, $B = 4$, $C = 4$: $B^2 - 4AC = 0$, so the equation is parabolic.\nHyperbolic needs $B^2 - 4AC > 0$ and elliptic needs $B^2 - 4AC < 0$. The equation has derivatives in two independent variables, so it is not ordinary.",
+  "difficulty": "easy",
+  "topic": "Differential equations",
+  "reference": "Differential equations: classification of partial differential equations",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-237",
+  "question": "A current obeys $\\dfrac{di}{dt} + 2t\\,i = 4t$ with $i(0) = 0$ (amperes, seconds). What is $i$ at $t = 1\\text{ s}$?",
+  "options": [
+   "$1.26\\text{ A}$",
+   "$1.14\\text{ A}$",
+   "$1.73\\text{ A}$",
+   "$2.00\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: variable coefficient $P = 2t$\nFormula: $\\mu = e^{\\int 2t\\,dt} = e^{t^2}$, so $ie^{t^2} = \\int 4te^{t^2}dt = 2e^{t^2} + C$\nSubstitution: $C = -2$; $i = 2(1 - e^{-t^2})$\nAnswer: $i(1) = 1.26$ A\n$1.73\\text{ A}$ treats the coefficient as the constant $2$ in the exponent. $1.14\\text{ A}$ uses $\\mu = e^{2t}$ and integrates $4te^{2t}$. $2.00\\text{ A}$ ignores the $2ti$ term and integrates $4t$ alone.",
+  "difficulty": "hard",
+  "topic": "Differential equations",
+  "reference": "Differential equations: linear first order equations",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-238",
+  "question": "Two solutions of $y'' + \\dfrac{2}{x}y' + y = 0$ have a Wronskian equal to $8$ at $x = 1$. What is their Wronskian at $x = 2$?",
+  "options": [
+   "$32.0$",
+   "$1.08$",
+   "$2.00$",
+   "$4.00$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $p(x) = 2/x$, $W(1) = 8$\nFormula: Abel: $W(x) = W(1)\\,e^{-\\int_1^x p\\,dx}$\nSubstitution: $W = 8/x^2$\nAnswer: $W(2) = 2.00$\n$32.0$ drops the minus sign in Abel's formula. $1.08$ treats $p$ as the constant $2$. $4.00$ integrates $1/x$ and loses the factor $2$.",
+  "difficulty": "medium",
+  "topic": "Differential equations",
+  "reference": "Differential equations: linear independence",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-239",
+  "question": "A resistance is computed from $R = V/I$ with $V = 230 \\pm 1.5\\text{ V}$ and $I = 5.0 \\pm 0.1\\text{ A}$. Using first-order propagation, what is the maximum relative error in $R$?",
+  "options": [
+   "$2.10\\%$",
+   "$1.60\\%$",
+   "$1.35\\%$",
+   "$2.65\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\delta V/V = 0.652\\%$, $\\delta I/I = 2.00\\%$\nFormula: for a quotient the maximum relative errors add\nSubstitution: $0.652 + 2.00$\nAnswer: $2.65\\%$\n$1.35\\%$ subtracts the errors because $I$ is in the denominator. $2.10\\%$ combines them as a root sum of squares, a probable error and not the maximum. $1.60\\%$ adds the absolute errors $1.5 + 0.1$ as if they were percentages.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: error propagation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-240",
+  "question": "The smaller root of $x^2 - 10^8x + 1 = 0$ is to be computed in ordinary floating-point arithmetic. Which expression avoids subtracting two nearly equal numbers?",
+  "options": [
+   "$\\dfrac{2}{10^8 - \\sqrt{10^{16} - 4}}$",
+   "$\\dfrac{2}{10^8 + \\sqrt{10^{16} - 4}}$",
+   "$\\dfrac{-10^8 + \\sqrt{10^{16} - 4}}{2}$",
+   "$\\dfrac{10^8 - \\sqrt{10^{16} - 4}}{2}$"
+  ],
+  "answer": 1,
+  "explanation": "The product of the roots is $1$, so the small root is the reciprocal of the large one, $(10^8 + \\sqrt{10^{16} - 4})/2$, which involves only an addition.\nThe usual formula subtracts nearly equal numbers and loses almost all digits. $2$ divided by that difference has the same cancellation and yields the large root. The form starting with $-10^8$ has the wrong sign as well as the cancellation.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: round-off and cancellation",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "emat-241",
+  "question": "$e^{0.5}$ is approximated by its Maclaurin series through the term in $x^3$. What is the true truncation error?",
+  "options": [
+   "$0.00260$",
+   "$0.00289$",
+   "$0.0237$",
+   "$0.000284$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $x = 0.5$, terms $1 + x + x^2/2 + x^3/6$\nFormula: error = true value minus approximation\nSubstitution: $1.648721 - 1.645833$\nAnswer: $0.00289$\n$0.0237$ stops at the $x^2$ term. $0.000284$ carries the series one term further, through $x^4$. $0.00260$ quotes the first omitted term, an estimate and not the true error.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: truncation error",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-242",
+  "question": "Bisection is applied on $[1, 3]$. What is the minimum number of halvings that makes the bracketing interval narrower than $0.001$?",
+  "options": [
+   "$8.0$",
+   "$10$",
+   "$11$",
+   "$4.0$"
+  ],
+  "answer": 2,
+  "explanation": "Given: initial width $2$, tolerance $0.001$\nFormula: $2/2^n < 0.001$, so $n > \\log_2 2000$\nSubstitution: $n > 10.97$\nAnswer: $n = 11$\n$10$ takes the initial width as $1$. $8.0$ uses the natural logarithm, $\\ln 2000 = 7.6$. $4.0$ uses the common logarithm, $\\log 2000 = 3.3$.",
+  "difficulty": "medium",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: bisection",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-243",
+  "question": "For $f(x) = x^3 - x - 1$ on $[1, 2]$, what is the fourth midpoint produced by the bisection method?",
+  "options": [
+   "$1.2500$",
+   "$1.4375$",
+   "$1.3750$",
+   "$1.3125$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $f(1) < 0$, $f(2) > 0$\nFormula: keep the half whose ends differ in sign\nSubstitution: midpoints $1.5$ $(+)$, $1.25$ $(-)$, $1.375$ $(+)$, then $(1.25 + 1.375)/2$\nAnswer: $1.3125$\n$1.3750$ is the third midpoint. $1.4375$ keeps the wrong half after the third midpoint. $1.2500$ is the second midpoint.",
+  "difficulty": "easy",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: bisection",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "emat-244",
+  "question": "The method of false position is used on $f(x) = x^3 - 7$ with the starting bracket $[1, 3]$. What is the second estimate of the root?",
+  "options": [
+   "$1.711$",
+   "$2.305$",
+   "$1.500$",
+   "$1.462$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $f(1) = -6$, $f(3) = 20$\nFormula: $x = \\dfrac{a f(b) - b f(a)}{f(b) - f(a)}$, keeping the sign change\nSubstitution: $x_1 = 1.4615$, $f = -3.878$, so the new bracket is $[x_1, 3]$\nAnswer: $x_2 = 1.711$\n$1.462$ stops at the first estimate. $1.500$ applies bisection twice. $2.305$ keeps the bracket $[1, x_1]$, which has no sign change.",
+  "difficulty": "hard",
+  "topic": "Numerical methods",
+  "reference": "Numerical methods: false position",
+  "category": "problem",
+  "math": true
  }
 ]

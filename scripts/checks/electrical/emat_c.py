@@ -191,3 +191,81 @@ def emat_228():
 def emat_230():
     # y'' + y' = 1 with zero initial conditions has Y = 1/(s^2 (s+1))
     return _second(lambda t: 1, lambda t: 0, lambda t: 1, 0, 0, 0, 2.0)
+
+
+def emat_231():
+    w = _root(lambda w: 0.02 * ((4 / 0.04) ** 2 - w * w) + 4 * (-(4 / 0.04)) + 800, 1.0, 1000.0)
+    return w / (2 * pi)
+
+
+def emat_232():
+    # series RLC discharge: L i' + R i + q/C = 0 with q the capacitor charge
+    best, s, t = 0.0, [0.5, 0.0], 0.0          # [charge, current out of the capacitor]
+    f = lambda x, v: [-v[1], (v[0] / 0.01 - 20 * v[1]) / 1.0]
+    for _ in range(3000):
+        s = _rk4(f, t, s, t + 0.0001, 1)
+        t += 0.0001
+        best = max(best, s[1])
+    return best
+
+
+def emat_234():
+    return _integral(lambda x: abs(x) * cos(3 * x), -pi, pi, 20000) / pi
+
+
+def emat_235():
+    return _rk4(lambda t, v: [-3 * v[0] + v[1], v[0] - 3 * v[1]], 0.0, [3.0, 1.0], 0.5)[0]
+
+
+def emat_237():
+    return _rk4(lambda t, i: 4 * t - 2 * t * i, 0.0, 0.0, 1.0)
+
+
+def emat_238():
+    # two solutions of y'' + (2/x) y' + y = 0 with Wronskian 8 at x = 1
+    f = lambda x, s: [s[1], -2 / x * s[1] - s[0]]
+    a = _rk4(f, 1.0, [1.0, 0.0], 2.0)
+    b = _rk4(f, 1.0, [0.0, 8.0], 2.0)
+    return a[0] * b[1] - b[0] * a[1]
+
+
+def emat_239():
+    worst = max(abs(v / i - 230 / 5.0) for v in (228.5, 231.5) for i in (4.9, 5.1))
+    small = max(abs(v / i - 230 / 5.0) for v in (230 - 0.0015, 230 + 0.0015) for i in (5.0 - 0.0001, 5.0 + 0.0001))
+    assert 40 * small < worst * 1000
+    return small * 1000 / 46 * 100    # first-order maximum error
+
+
+def emat_241():
+    return exp(0.5) - (1 + 0.5 + 0.5 ** 2 / 2 + 0.5 ** 3 / 6)
+
+
+def emat_242():
+    width, n = 2.0, 0
+    while width >= 0.001:
+        width /= 2
+        n += 1
+    return n
+
+
+def emat_243():
+    a, b = 1.0, 2.0
+    for _ in range(4):
+        m = (a + b) / 2
+        if (m ** 3 - m - 1) * (a ** 3 - a - 1) > 0:
+            a = m
+        else:
+            b = m
+    return m
+
+
+def emat_244():
+    f = lambda x: x ** 3 - 7
+    a, b = 1.0, 3.0
+    for _ in range(2):
+        x = (a * f(b) - b * f(a)) / (f(b) - f(a))
+        if f(x) * f(a) > 0:
+            a = x
+        else:
+            b = x
+    return x
