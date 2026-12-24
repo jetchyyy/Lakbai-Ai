@@ -193,18 +193,18 @@
   },
   {
     "id": "cstr-b01-045",
-    "question": "A steel column on a base plate bears on a reinforced concrete spread footing. For the footing's flexural design under NSCP 2015, where is the critical section for moment?",
+    "question": "Why does NSCP 2015 require a nonprestressed concrete column to have longitudinal steel of at least 1% of its gross area, even when the concrete alone could carry the factored load?",
     "options": [
-      "At the centerline of the steel column, measured in the direction of bending",
-      "At the outer edge of the base plate, measured in the direction of bending",
-      "Halfway between the face of the steel column and the edge of the base plate",
-      "At a distance of one effective depth outside the edge of the steel base plate"
+      "To make the column tension-controlled, so that the bars yield well ahead of crushing and give warning",
+      "To confine the core concrete, so that the column keeps its strength after the outer cover spalls off",
+      "To resist unforeseen bending and to keep creep and shrinkage from driving the bars to yield",
+      "To let the bars carry the whole factored load alone if the concrete should crack in compression"
     ],
     "answer": 2,
-    "explanation": "A base plate is flexible compared with a concrete column, so the code places the moment section midway between the column face and the plate edge.\nThe plate edge treats the plate as fully rigid and underestimates the moment. The column centerline is far more severe than the plate support conditions justify. One effective depth out is where one-way shear is checked, not moment.",
+    "explanation": "Under sustained load, creep and shrinkage of the concrete shift compression onto the bars; with very little steel their stress could reach yield under service loads. The minimum steel also provides bending strength for moments that the analysis may not show.\nA column with large axial load is compression-controlled whatever this minimum is. Confinement comes from ties or spirals, not from the longitudinal ratio. One percent of steel cannot carry the whole factored load by itself.",
     "difficulty": "medium",
     "topic": "Reinforced concrete: columns and footings",
-    "reference": "NSCP 2015, critical section for footing moment",
+    "reference": "NSCP 2015 (ACI 318-14), minimum longitudinal reinforcement of compression members",
     "category": "theory"
   },
   {
@@ -332,14 +332,13 @@
       ],
       "footing": {
         "width": 2.4,
-        "depth": 1.2,
-        "label": "B = 2.4 m"
+        "depth": 1.2
       }
     }
   },
   {
     "id": "cstr-b01-050",
-    "question": "A braced-frame steel column carries $P_r = 2400\\text{ kN}$ (LRFD) and first-order end moments of $110$ and $140\\text{ kN}\\cdot\\text{m}$ in single curvature, with no transverse load. In the plane of bending $I = 120 \\times 10^6\\text{ mm}^4$, $K_1 L = 4.2\\text{ m}$ and $E = 200\\text{ GPa}$. Use $B_1 = C_m/(1 - P_r/P_{e1}) \\ge 1$ and $C_m = 0.6 - 0.4(M_1/M_2)$, with $M_1/M_2$ negative for single curvature. What is the required moment strength $B_1 M_{nt}$?",
+    "question": "A braced-frame steel column carries $P_r = 2400\\text{ kN}$ (LRFD) and first-order end moments of $110$ and $140\\text{ kN}\\cdot\\text{m}$ in single curvature, with no transverse load. The effective length method is used, so $P_{e1} = \\pi^2 EI/(K_1 L)^2$. In the plane of bending $I = 120 \\times 10^6\\text{ mm}^4$, $K_1 L = 4.2\\text{ m}$ and $E = 200\\text{ GPa}$. Use $B_1 = C_m/(1 - P_r/P_{e1}) \\ge 1$ and $C_m = 0.6 - 0.4(M_1/M_2)$, with $M_1/M_2$ negative for single curvature. What is the required moment strength $B_1 M_{nt}$?",
     "options": [
       "$140\\text{ kN}\\cdot\\text{m}$",
       "$128\\text{ kN}\\cdot\\text{m}$",
@@ -466,7 +465,7 @@
       "$0.917\\text{ m}$"
     ],
     "answer": 1,
-    "explanation": "Given: $R = 2100\\text{ kN}$, $L = 6\\text{ m}$, $q = 150\\text{ kPa}$\nFormula: $L(a + b)/2 = R/q$; centroid from the left end $\\bar{x} = \\dfrac{L(a + 2b)}{3(a + b)}$ equals the resultant position\nSubstitution: $a + b = 4.667\\text{ m}$; $\\bar{x} = [1200(0.25) + 900(5.25)]/2100 = 2.393\\text{ m}$; $b = 0.917\\text{ m}$\nAnswer: $a = 3.75\\text{ m}$\n0.917 m is the width at the right end. 2.33 m is the width of a rectangle of the same area. 4.33 m places the columns at the very ends of the footing.",
+    "explanation": "Given: $R = 2100\\text{ kN}$, $L = 6\\text{ m}$, $q = 150\\text{ kPa}$\nFormula: $L(a + b)/2 = R/q$; centroid from the left end $\\bar{x} = \\dfrac{L(a + 2b)}{3(a + b)}$ equals the resultant position\nSubstitution: $a + b = 4.667\\text{ m}$; $\\bar{x} = [1200(0.25) + 900(5.25)]/2100 = 2.393\\text{ m}$; $b = 0.917\\text{ m}$\nAnswer: $a = 3.75\\text{ m}$\n0.917 m is the width at the right end. 2.33 m is the width of a rectangle of the same area. 4.33 m measures the resultant from the first column but uses it as the distance from the left end.",
     "difficulty": "hard",
     "topic": "Reinforced concrete: columns and footings",
     "reference": "Trapezoidal combined footings",
@@ -607,24 +606,24 @@
   },
   {
     "id": "cstr-b01-063",
-    "question": "A batch meant to give $1\\text{ m}^3$ of concrete contains $350\\text{ kg}$ of cement, $175\\text{ kg}$ of water, $780\\text{ kg}$ of fine aggregate and $1050\\text{ kg}$ of coarse aggregate. The measured unit weight of the fresh concrete is $2300\\text{ kg/m}^3$. What is the actual cement content per cubic meter?",
+    "question": "A fresh concrete batch has a total mass of $2\\,299\\text{ kg}$. The absolute volumes of its cement, water and aggregates add up to $0.950\\text{ m}^3$. The measured density of the fresh concrete is $2\\,310\\text{ kg/m}^3$. What is its air content by the gravimetric method?",
     "options": [
-      "$342\\text{ kg/m}^3$",
-      "$358\\text{ kg/m}^3$",
-      "$369\\text{ kg/m}^3$",
-      "$350\\text{ kg/m}^3$"
+      "$4.55\\%$",
+      "$4.76\\%$",
+      "$5.00\\%$",
+      "$0.48\\%$"
     ],
     "answer": 0,
-    "explanation": "Given: total batch mass $2355\\text{ kg}$\nFormula: yield $=$ batch mass / unit weight; cement content $=$ cement mass / yield\nSubstitution: yield $= 2355/2300 = 1.0239\\text{ m}^3$; $350/1.0239$\nAnswer: $342\\text{ kg/m}^3$\n358 multiplies by the yield. 350 assumes the batch yields exactly one cubic meter. 369 leaves the water out of the batch mass.",
+    "explanation": "Given: total mass $2\\,299\\text{ kg}$; air-free volume $0.950\\text{ m}^3$; $D = 2\\,310\\text{ kg/m}^3$\nFormula: theoretical density $T =$ mass / absolute volume; air $= (T - D)/T$\nSubstitution: $T = 2299/0.950 = 2420\\text{ kg/m}^3$; air $= (2420 - 2310)/2420$\nAnswer: $4.55\\%$\n4.76 percent divides by the measured density instead of the theoretical one. 5.00 percent assumes the batch yields exactly one cubic meter. 0.48 percent is one minus the yield in cubic meters.",
     "difficulty": "easy",
     "topic": "Construction materials testing and mix design",
-    "reference": "Yield and actual cement content (ASTM C138 concept)",
+    "reference": "Air content, gravimetric method (ASTM C138)",
     "category": "problem",
     "math": true
   },
   {
     "id": "cstr-b01-064",
-    "question": "A singly reinforced beam has a net tensile strain of $0.0035$ at nominal strength. Compression bars are added near the top face with the tension steel and concrete unchanged. What happens?",
+    "question": "A singly reinforced beam has a net tensile strain of $0.0042$ at nominal strength. Compression bars are added near the top face with the tension steel and concrete unchanged. What happens?",
     "options": [
       "The neutral axis drops, the tensile strain increases and the strength reduction factor goes up",
       "The neutral axis rises, the tensile strain decreases and the strength reduction factor goes down",

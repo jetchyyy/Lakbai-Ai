@@ -150,8 +150,8 @@ def cstr_b01_062():
 
 
 def cstr_b01_063():
-    mass=350+175+780+1050
-    return 350/(mass/2300)
+    T=2299/0.950
+    return (T-2310)/T*100
 
 
 def cstr_b01_065():
