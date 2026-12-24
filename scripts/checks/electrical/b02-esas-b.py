@@ -23,37 +23,13 @@ def esas_b02_060():
     return k
 
 
-def esas_b02_064():
-    a = (3-0.25*5)*9.81/8
-    k = 3*(9.81-a)
-    return k
-
-
 def esas_b02_065():
     k = 2*1000/400
     return k
 
 
-def esas_b02_066():
-    F = 10000*(1.09**8-1)/0.09
-    k = F*1.09
-    return k
-
-
-def esas_b02_068():
-    J = pi*(80**4-60**4)/32
-    T = 50*J/40/1000
-    k = 2*pi*600*T/60/1000
-    return k
-
-
 def esas_b02_070():
     k = 4*10*log(4)
-    return k
-
-
-def esas_b02_074():
-    k = (10/6)**2
     return k
 
 
@@ -96,31 +72,14 @@ def esas_b02_085():
     return k
 
 
-def esas_b02_086():
-    RT = 0.287*298.15
-    k = 2*500/RT
-    return k
-
-
 def esas_b02_087():
     k = 32*0.09*0.6*12/0.025**2/1000
-    return k
-
-
-def esas_b02_088():
-    a = 1500*2*pi/60/6
-    k = 0.45*a+2.5
     return k
 
 
 def esas_b02_090():
     J = 0.5*600*0.02
     k = J/0.4-5
-    return k
-
-
-def esas_b02_091():
-    k = 100000-0.25*(100000-50000)
     return k
 
 
@@ -135,7 +94,41 @@ def esas_b02_096():
     return k
 
 
+def esas_b02_064():
+    m, h, k, g = 20, 0.50, 12000, 9.81
+    return 1000*(m*g + sqrt((m*g)**2 + 2*k*m*g*h))/k
+
+
+def esas_b02_066():
+    F = 150000*(1.1**5 - 1)/0.1
+    return 100*((F/500000)**(1/5) - 1)
+
+
+def esas_b02_068():
+    I = pi*50**4/64
+    return pi**2*200000*I/2500**2/1000
+
+
+def esas_b02_074():
+    return 600/(1 - 0.40)
+
+
+def esas_b02_086():
+    T2s = 300*6**(0.4/1.4)
+    return 300 + (T2s - 300)/0.82
+
+
+def esas_b02_088():
+    r, h, w, mu, g = 40, 1.2, 1.8, 0.70, 9.81
+    return 3.6*min(sqrt(mu*g*r), sqrt(g*r*(w/2)/h))
+
+
+def esas_b02_091():
+    A = 800000*0.01/(1 - 1.01**-36)
+    return 12*8000 + 36*A - 800000
+
+
 def esas_b02_100():
-    AP = 0.1/(1-1.1**-10)
-    k = (2e6*AP+150000)/50
-    return k
+    from itertools import combinations
+    p = [(500, 120), (400, 100), (350, 95), (250, 55)]
+    return 1000*max(sum(v for _, v in s) for n in range(5) for s in combinations(p, n) if sum(c for c, _ in s) <= 1000)
