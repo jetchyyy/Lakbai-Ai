@@ -90,3 +90,75 @@ def esas_141():
 def esas_142():
     T = 10 + 2*5 + 3
     return 1000/T
+
+
+def esas_145():
+    stress = 2500/50
+    strain = stress/117000
+    return strain*40000
+
+
+def esas_146():
+    free = 17e-6*50*2000
+    force = free*115000*200/2000
+    return force/1000
+
+
+def esas_147():
+    area = 2*pi*10**2/4
+    return 12000/area
+
+
+def esas_148():
+    T = 30e3*60/(2*pi*1150)
+    J = pi*0.040**4/32
+    return T*0.020/J/1e6
+
+
+def esas_149():
+    T = 45000/(2*pi*870/60)*1000
+    return (T*16/pi/40)**(1.0/3)
+
+
+def esas_150():
+    J = pi/32*(60**4 - 40**4)
+    rad = 800*1000*1200/(80000*J)
+    return rad*180/pi
+
+
+def esas_151():
+    M = 4000*9000
+    I = pi*280**4/64
+    return M*140/I
+
+
+def esas_152():
+    return 1.5*600/(2*6.0)
+
+
+def esas_153():
+    allowable = 320/3.2
+    return allowable*pi*20**2/4/1000
+
+
+def esas_154():
+    axial = 1.2/1500
+    lateral = 0.33*axial
+    return lateral*25
+
+
+def esas_155():
+    strain = 20e3/(240*70e3 + 40*200e3)
+    return strain*200e3*40/1000
+
+
+def esas_156():
+    area = pi/4*60**2 - pi/4*20**2
+    return 90000/area
+
+
+def esas_159():
+    R = 1800
+    M = R*0.60*1000
+    I = 90*110**3/12
+    return M*55/I
