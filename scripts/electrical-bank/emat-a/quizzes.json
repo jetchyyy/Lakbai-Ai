@@ -474,5 +474,243 @@
     "reference": "Trigonometry: extended law of sines",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "emat-029",
+    "question": "On a plant grid in metres, an underground feeder runs along the line $3x - 4y + 12 = 0$, and a pad-mounted transformer is located at $(6, -2)$. What is the perpendicular distance from the transformer to the feeder line?",
+    "options": [
+      "$7.60\\text{ m}$",
+      "$2.80\\text{ m}$",
+      "$4.40\\text{ m}$",
+      "$5.20\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: line $3x - 4y + 12 = 0$, point $(6, -2)$\nFormula: $d = \\frac{|Ax_1 + By_1 + C|}{\\sqrt{A^2 + B^2}}$\nSubstitution: $d = \\frac{|3(6) - 4(-2) + 12|}{\\sqrt{3^2 + (-4)^2}} = \\frac{|18 + 8 + 12|}{5} = \\frac{38}{5}$\nAnswer: $d = 7.60\\text{ m}$\n$2.80\\text{ m}$ subtracts $12$ instead of adding it; $4.40\\text{ m}$ misses the double negative in $-4(-2)$; $5.20\\text{ m}$ drops the constant $12$.",
+    "difficulty": "easy",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: distance from a point to a line",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-030",
+    "question": "A parabolic microwave reflector dish has an opening width of $24\\text{ cm}$ at its rim and a maximum depth of $6\\text{ cm}$ at its vertex. What is the depth of the dish (measured from the rim plane) at a radial distance of $4\\text{ cm}$ from the center?",
+    "options": [
+      "$5.83\\text{ cm}$",
+      "$4.00\\text{ cm}$",
+      "$5.33\\text{ cm}$",
+      "$3.33\\text{ cm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: rim width $24\\text{ cm}$ (half-width $12\\text{ cm}$), vertex depth $6\\text{ cm}$, radial offset $x = 4\\text{ cm}$ from center\nFormula: $y = H\\left(1 - \\frac{x^2}{a^2}\\right)$\nSubstitution: $y = 6\\left(1 - \\frac{4^2}{12^2}\\right) = 6\\left(1 - \\frac{16}{144}\\right) = 6\\left(\\frac{8}{9}\\right)$\nAnswer: $y = 5.33\\text{ cm}$\n$3.33\\text{ cm}$ uses $x = 8\\text{ cm}$ from center; $4.00\\text{ cm}$ assumes a linear (conical) profile; $5.83\\text{ cm}$ divides by $24^2$ instead of $12^2$.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: parabolic profile",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-031",
+    "question": "What type of conic section is represented by the equation $4x^2 - 9y^2 + 16x + 18y - 29 = 0$?",
+    "options": [
+      "Parabola",
+      "Circle",
+      "Ellipse",
+      "Hyperbola"
+    ],
+    "answer": 3,
+    "explanation": "For $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$, the discriminant is $B^2 - 4AC = 0^2 - 4(4)(-9) = +144 > 0$, which identifies a hyperbola (the $x^2$ and $y^2$ terms have opposite signs).\nA circle requires $A = C$ with the same sign; an ellipse requires $B^2 - 4AC < 0$; a parabola requires $B^2 - 4AC = 0$.",
+    "difficulty": "easy",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: classification of conic sections",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-032",
+    "question": "A circular cable-tunnel arch has a horizontal floor chord width of $12.0\\text{ m}$ at floor level, and the crown of the arch is $4.0\\text{ m}$ above the floor. What is the radius of the circular arch?",
+    "options": [
+      "$4.50\\text{ m}$",
+      "$7.21\\text{ m}$",
+      "$6.00\\text{ m}$",
+      "$6.50\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: chord width $c = 12.0\\text{ m}$ (half-chord $6.0\\text{ m}$), rise $h = 4.0\\text{ m}$\nFormula: $R^2 = \\left(\\frac{c}{2}\\right)^2 + (R - h)^2$\nSubstitution: $R^2 = 6.0^2 + (R - 4.0)^2 = 36 + R^2 - 8R + 16 \\implies 8R = 52$\nAnswer: $R = 6.50\\text{ m}$\n$4.50\\text{ m}$ omits the $h^2 = 16$ term when expanding $(R - h)^2$; $6.00\\text{ m}$ uses half the chord width as the radius; $7.21\\text{ m}$ computes $\\sqrt{6^2 + 4^2}$, the straight distance from the floor edge to the crown.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: circle chord and sagitta",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-033",
+    "question": "Line $L_1$ passes through $(2, -3)$ and $(6, 5)$. Line $L_2$ is perpendicular to $L_1$ and passes through $(4, 1)$. What is the $y$-intercept of $L_2$?",
+    "options": [
+      "$9.00$",
+      "$3.00$",
+      "$-7.00$",
+      "$-1.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L_1$ through $(2, -3)$ and $(6, 5)$; $L_2 \\perp L_1$ through $(4, 1)$\nFormula: $m_1 = \\frac{y_2 - y_1}{x_2 - x_1}$, $m_2 = -\\frac{1}{m_1}$, $b = y_0 - m_2 x_0$\nSubstitution: $m_1 = \\frac{5 - (-3)}{6 - 2} = 2$; $m_2 = -0.5$; $b = 1 - (-0.5)(4)$\nAnswer: $b = 3.00$\n$-7.00$ uses $m_2 = m_1 = 2$ (parallel line); $-1.00$ uses $m_2 = +0.5$ (forgetting the negative sign); $9.00$ uses $m_2 = -2$ (forgetting the reciprocal).",
+    "difficulty": "easy",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: perpendicular lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-034",
+    "question": "A substation A is $3.0\\text{ km}$ north of a straight east-west transmission corridor, and a switching station B is $7.0\\text{ km}$ north of the corridor and $12.0\\text{ km}$ east of A. A feeder must run from A to a tap point P on the corridor and then straight to B. What minimum total length $AP + PB$ is possible?",
+    "options": [
+      "$12.65\\text{ km}$",
+      "$16.89\\text{ km}$",
+      "$22.00\\text{ km}$",
+      "$15.62\\text{ km}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A(0, 3)$, $B(12, 7)$, corridor along $y = 0$\nFormula: Reflect B across $y = 0$ to $B'(12, -7)$; minimum $AP + PB = AB' = \\sqrt{\\Delta x^2 + (y_A + y_B)^2}$\nSubstitution: $AB' = \\sqrt{12^2 + (3 + 7)^2} = \\sqrt{144 + 100} = \\sqrt{244}$\nAnswer: $15.62\\text{ km}$\n$12.65\\text{ km}$ is the direct distance $AB$ without touching the corridor; $16.89\\text{ km}$ places the tap point P directly south of A at $(0, 0)$; $22.00\\text{ km}$ uses Manhattan distance $3 + 12 + 7$.",
+    "difficulty": "hard",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: shortest path via reflection",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-035",
+    "question": "What is the radius of the circle whose equation is $x^2 + y^2 - 8x + 6y - 11 = 0$?",
+    "options": [
+      "$6.00$",
+      "$3.74$",
+      "$3.32$",
+      "$36.0$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $x^2 + y^2 - 8x + 6y - 11 = 0$\nFormula: Complete the square: $(x - h)^2 + (y - k)^2 = R^2$\nSubstitution: $(x - 4)^2 + (y + 3)^2 = 11 + 16 + 9 = 36$, so $R = \\sqrt{36}$\nAnswer: $6.00$\n$3.74$ subtracts $11$ instead of adding it ($\\sqrt{16 + 9 - 11}$); $3.32$ takes $\\sqrt{11}$ without completing the square; $36.0$ gives $R^2$ instead of $R$.",
+    "difficulty": "easy",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: general equation of a circle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-036",
+    "question": "An elliptical waveguide cross section has a semi-major axis $a = 10.0\\text{ cm}$ and a semi-minor axis $b = 6.0\\text{ cm}$. What is its eccentricity $e$?",
+    "options": [
+      "$0.600$",
+      "$0.800$",
+      "$1.17$",
+      "$0.640$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $a = 10.0\\text{ cm}$, $b = 6.0\\text{ cm}$\nFormula: $c = \\sqrt{a^2 - b^2}$, $e = \\dfrac{c}{a}$\nSubstitution: $c = \\sqrt{10.0^2 - 6.0^2} = 8.0\\text{ cm}$; $e = \\dfrac{8.0}{10.0}$\nAnswer: $0.800$\n$0.600$ uses $b/a$ instead of $c/a$; $1.17$ adds $a^2 + b^2$ (the hyperbola formula) instead of subtracting; $0.640$ gives $e^2$ instead of $e$.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: eccentricity of an ellipse",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-037",
+    "question": "A parabolic solar concentrator has a cross-sectional profile given by $y^2 = 16x$, where $x$ and $y$ are in metres. What is the distance from the vertex to the focus?",
+    "options": [
+      "$16.0\\text{ m}$",
+      "$8.00\\text{ m}$",
+      "$4.00\\text{ m}$",
+      "$2.00\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y^2 = 16x$\nFormula: Standard form $y^2 = 4px$, where $p$ is the focal distance from the vertex\nSubstitution: $4p = 16 \\implies p = \\dfrac{16}{4}$\nAnswer: $4.00\\text{ m}$\n$16.0\\text{ m}$ is the length of the latus rectum $4p$; $8.00\\text{ m}$ uses $2p = 16$; $2.00\\text{ m}$ divides $16$ by $8$ erroneously.",
+    "difficulty": "easy",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: focus of a parabola",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-038",
+    "question": "Two straight busbar runs in a switchyard have slopes $m_1 = 2.0$ and $m_2 = 0.50$. What is the acute angle between them?",
+    "options": [
+      "$56.3^\\circ$",
+      "$68.2^\\circ$",
+      "$53.1^\\circ$",
+      "$36.9^\\circ$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m_1 = 2.0$, $m_2 = 0.50$\nFormula: $\\tan\\theta = \\left|\\dfrac{m_1 - m_2}{1 + m_1 m_2}\\right|$\nSubstitution: $\\tan\\theta = \\left|\\dfrac{2.0 - 0.50}{1 + 2.0(0.50)}\\right| = \\dfrac{1.50}{2.0} = 0.75$; $\\theta = \\arctan(0.75)$\nAnswer: $36.9^\\circ$\n$56.3^\\circ$ omits the denominator $1 + m_1 m_2$ and takes $\\arctan(1.50)$; $68.2^\\circ$ adds $m_1 + m_2$ in the numerator; $53.1^\\circ$ is the complement $90^\\circ - 36.9^\\circ$.",
+    "difficulty": "hard",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: angle between two lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-039",
+    "question": "A circle is centered at $(2, -1)$ with radius $5.0$. What is the length of the tangent segment drawn from the external point $(10, 5)$ to the point of tangency on the circle?",
+    "options": [
+      "$8.66$",
+      "$10.0$",
+      "$11.2$",
+      "$5.00$"
+    ],
+    "answer": 0,
+    "explanation": "Given: center $C(2, -1)$, radius $R = 5.0$, external point $P(10, 5)$\nFormula: $d = \\sqrt{(x_P - x_C)^2 + (y_P - y_C)^2}$; tangent length $L = \\sqrt{d^2 - R^2}$\nSubstitution: $d = \\sqrt{(10 - 2)^2 + (5 - (-1))^2} = \\sqrt{64 + 36} = 10.0$; $L = \\sqrt{10.0^2 - 5.0^2} = \\sqrt{75}$\nAnswer: $8.66$\n$10.0$ is the center-to-point distance $d$; $11.2$ adds $d^2 + R^2$ instead of subtracting; $5.00$ subtracts $d - R$ linearly instead of using the Pythagorean theorem.",
+    "difficulty": "hard",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: tangent segment to a circle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-040",
+    "question": "In a three-dimensional substation coordinate system (in metres), a rigid busbar runs from $A(1, -2, 3)$ to $B(5, 4, -1)$. What is the length of the busbar segment $AB$?",
+    "options": [
+      "$6.00\\text{ m}$",
+      "$8.25\\text{ m}$",
+      "$14.0\\text{ m}$",
+      "$7.48\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A(1, -2, 3)$, $B(5, 4, -1)$\nFormula: $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$\nSubstitution: $d = \\sqrt{(5 - 1)^2 + (4 - (-2))^2 + (-1 - 3)^2} = \\sqrt{16 + 36 + 16} = \\sqrt{68}$\nAnswer: $8.25\\text{ m}$\n$6.00\\text{ m}$ uses $4 - 2 = 2$ instead of $4 - (-2) = 6$ for $\\Delta y$; $14.0\\text{ m}$ sums $|\\Delta x| + |\\Delta y| + |\\Delta z|$; $7.48\\text{ m}$ uses $-1 - (-3) = 2$ for $\\Delta z$.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: 3D distance formula",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-041",
+    "question": "Which conic section has an eccentricity $e$ strictly between $0$ and $1$ ($0 < e < 1$)?",
+    "options": [
+      "Circle",
+      "Parabola",
+      "Ellipse",
+      "Hyperbola"
+    ],
+    "answer": 2,
+    "explanation": "An ellipse has eccentricity $0 < e < 1$ (with $e \\to 0$ approaching a circle).\nA circle has $e = 0$; a parabola has $e = 1$; a hyperbola has $e > 1$.",
+    "difficulty": "easy",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: eccentricity of conics",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-042",
+    "question": "In polar coordinates $(r, \\theta)$, what geometric curve is represented by the equation $r = 6\\cos\\theta$?",
+    "options": [
+      "A circle of radius $3$ centered at $(3, 0)$",
+      "A circle of radius $6$ centered at the origin",
+      "A circle of radius $3$ centered at $(0, 3)$",
+      "A straight vertical line $x = 6$"
+    ],
+    "answer": 0,
+    "explanation": "Multiplying $r = 6\\cos\\theta$ by $r$ gives $r^2 = 6r\\cos\\theta$, which in Cartesian coordinates is $x^2 + y^2 = 6x$, or $(x - 3)^2 + y^2 = 9$: a circle of radius $3$ centered at $(3, 0)$.\n$r = 6$ represents a circle of radius $6$ centered at the origin; $r = 6\\sin\\theta$ represents a circle of radius $3$ centered at $(0, 3)$; $r\\cos\\theta = 6$ represents the vertical line $x = 6$.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry: polar equations of circles",
+    "category": "theory",
+    "math": true
   }
 ]

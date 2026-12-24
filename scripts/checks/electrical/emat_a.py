@@ -137,3 +137,68 @@ def emat_025():
     t_sec = (0.5 + 1.0 / 6.0) / 120.0
     return t_sec * 1000.0
 
+
+def emat_029():
+    a, b, c, x1, y1 = 3.0, -4.0, 12.0, 6.0, -2.0
+    return abs(a * x1 + b * y1 + c) / sqrt(a**2 + b**2)
+
+
+def emat_030():
+    width, depth, x = 24.0, 6.0, 4.0
+    half_w = width / 2.0
+    return depth * (1.0 - (x / half_w) ** 2)
+
+
+def emat_032():
+    chord, rise = 12.0, 4.0
+    half_c = chord / 2.0
+    return (half_c**2 + rise**2) / (2.0 * rise)
+
+
+def emat_033():
+    x1, y1, x2, y2 = 2.0, -3.0, 6.0, 5.0
+    px, py = 4.0, 1.0
+    m1 = (y2 - y1) / (x2 - x1)
+    m2 = -1.0 / m1
+    return py - m2 * px
+
+
+def emat_034():
+    y_a, y_b, dx = 3.0, 7.0, 12.0
+    return sqrt(dx**2 + (y_a + y_b) ** 2)
+
+
+def emat_035():
+    # x^2 + y^2 - 8x + 6y - 11 = 0
+    d, e, f = -8.0, 6.0, -11.0
+    return sqrt((d / 2.0) ** 2 + (e / 2.0) ** 2 - f)
+
+
+def emat_036():
+    a, b = 10.0, 6.0
+    return sqrt(a**2 - b**2) / a
+
+
+def emat_037():
+    # y^2 = 16x => 4p = 16
+    return 16.0 / 4.0
+
+
+def emat_038():
+    from math import atan, degrees
+    m1, m2 = 2.0, 0.50
+    return degrees(atan(abs((m1 - m2) / (1.0 + m1 * m2))))
+
+
+def emat_039():
+    cx, cy, r, px, py = 2.0, -1.0, 5.0, 10.0, 5.0
+    d2 = (px - cx) ** 2 + (py - cy) ** 2
+    return sqrt(d2 - r**2)
+
+
+def emat_040():
+    x1, y1, z1 = 1.0, -2.0, 3.0
+    x2, y2, z2 = 5.0, 4.0, -1.0
+    return sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2)
+
+
