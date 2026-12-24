@@ -423,5 +423,430 @@
     "reference": "Differential equations",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "emat-b01-026",
+    "question": "Two independent protective devices detect a given fault with probabilities $0.92$ and $0.85$. What is the probability that exactly one of them detects it?",
+    "options": [
+      "$0.988$",
+      "$0.138$",
+      "$0.782$",
+      "$0.206$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p_1 = 0.92$, $p_2 = 0.85$\nFormula: $p_1(1-p_2) + (1-p_1)p_2$\nSubstitution: $0.92(0.15) + 0.08(0.85)$\nAnswer: $0.206$\n$0.988$ is the chance that at least one device detects the fault. $0.782$ is the chance that both detect it. $0.138$ counts only the case where the first device alone detects it.",
+    "difficulty": "medium",
+    "topic": "Probability and statistics",
+    "reference": "Probability and statistics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-027",
+    "question": "The line $x - y + 1 = 0$ cuts the circle $x^2 + y^2 - 6x - 4y - 12 = 0$. What is the length of the chord between the two points of intersection?",
+    "options": [
+      "$4.80\\text{ units}$",
+      "$9.59\\text{ units}$",
+      "$9.17\\text{ units}$",
+      "$10.0\\text{ units}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: centre $(3, 2)$, radius $5$\nFormula: $c = 2\\sqrt{r^2 - d^2}$ with $d$ the distance from the centre to the line\nSubstitution: $d = |3 - 2 + 1|/\\sqrt{2} = \\sqrt{2}$\nAnswer: $9.59\\text{ units}$\n$4.80\\text{ units}$ gives half the chord. $9.17\\text{ units}$ uses the value $2$ of the line expression at the centre as the distance, without dividing by $\\sqrt{2}$. $10.0\\text{ units}$ is the diameter, as if the line passed through the centre.",
+    "difficulty": "hard",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-028",
+    "question": "What is the Laplace transform of $e^{-at}f(t)$, if $F(s)$ is the transform of $f(t)$?",
+    "options": [
+      "$F(s + a)$",
+      "$F(s - a)$",
+      "$e^{-as}F(s)$",
+      "$F(s)/(s + a)$"
+    ],
+    "answer": 0,
+    "explanation": "The factor $e^{-at}$ combines with $e^{-st}$ inside the integral, replacing $s$ by $s + a$. A shift to $s - a$ belongs to multiplication by $e^{at}$. An exponential factor in $s$ comes from a delay in time. Dividing by $s + a$ corresponds to a convolution with $e^{-at}$, not a product in time.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Laplace transforms: first shifting theorem",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b01-029",
+    "question": "Using the trapezoidal rule with $n = 4$ equal intervals, what is the estimate of $\\int_1^3 x\\ln x\\,dx$?",
+    "options": [
+      "$2.143$",
+      "$3.791$",
+      "$1.895$",
+      "$2.967$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $h = 0.5$, $f(x) = x\\ln x$ at $1, 1.5, 2, 2.5, 3$\nFormula: $T = h\\left[\\frac{f_0 + f_4}{2} + f_1 + f_2 + f_3\\right]$\nSubstitution: $f = 0, 0.60820, 1.3863, 2.2907, 3.2958$\nAnswer: $2.967$\n$1.895$ halves every ordinate, the interior ones included. $3.791$ does not halve the two end ordinates. $2.143$ sums left-end rectangles only.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-030",
+    "question": "The mean value of $f(x) = kx^2 + 2$ over $0 \\le x \\le 3$ is $14$. What is the value of $k$?",
+    "options": [
+      "$4.00$",
+      "$2.67$",
+      "$4.67$",
+      "$1.33$"
+    ],
+    "answer": 0,
+    "explanation": "Given: average $14$ on $[0, 3]$\nFormula: $\\frac{1}{3}\\int_0^3 (kx^2 + 2)\\,dx = 3k + 2$\nSubstitution: $3k + 2 = 14$\nAnswer: $4.00$\n$1.33$ sets the value at $x = 3$ minus 2 equal to 12 instead of averaging. $4.67$ sets the average of $kx^2$ alone equal to 14. $2.67$ averages the two end values, $(2 + 9k + 2)/2 = 14$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-031",
+    "question": "Two instruments read the same $5$ voltages, and the differences (new minus reference) are $0.3$, $0.5$, $0.1$, $0.4$ and $0.2\\text{ V}$. For a paired $t$-test of zero mean difference, what is the test statistic?",
+    "options": [
+      "$1.90$",
+      "$26.8$",
+      "$4.24$",
+      "$4.74$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\bar{d} = 0.30$, $s_d = 0.1581$, $n = 5$\nFormula: $t = \\bar{d}/(s_d/\\sqrt{n})$\nSubstitution: $t = 0.30/(0.1581/\\sqrt{5})$\nAnswer: $4.24$\n$1.90$ does not divide the standard deviation by $\\sqrt{n}$. $4.74$ uses the population divisor $n$ for the standard deviation. $26.8$ uses the variance where the standard deviation belongs.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-032",
+    "question": "An approximation $\\pi \\approx 22/7$ is used. What is the percent relative error, taking $\\pi = 3.14159265$?",
+    "options": [
+      "$0.126\\%$",
+      "$0.00126\\%$",
+      "$0.0402\\%$",
+      "$0.000402\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: approximate $22/7$, true $3.14159265$\nFormula: $\\epsilon = |x - \\hat{x}|/|x| \\times 100$\nSubstitution: $0.001264/3.14159265 \\times 100$\nAnswer: $0.0402\\%$\n$0.00126\\%$ is the absolute error, not a percentage. $0.126\\%$ multiplies the absolute error by 100 without dividing by the true value. $0.000402\\%$ leaves the relative error as a fraction.",
+    "difficulty": "easy",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-033",
+    "question": "One of the three cube roots of a complex number $z$ is $2\\angle 100^\\circ$. What is the real part of the cube root of $z$ that lies in the fourth quadrant?",
+    "options": [
+      "$-0.347$",
+      "$1.88$",
+      "$-1.53$",
+      "$-0.684$"
+    ],
+    "answer": 1,
+    "explanation": "Given: one root $2\\angle 100^\\circ$\nFormula: the three cube roots share one magnitude and are spaced $120^\\circ$ apart\nSubstitution: roots at $100^\\circ$, $220^\\circ$ and $340^\\circ$; the fourth-quadrant one is $2\\angle 340^\\circ$\nAnswer: $1.88$\n$-0.684$ is the imaginary part of that root. $-1.53$ is the real part of the third-quadrant root. $-0.347$ is the real part of the given root.",
+    "difficulty": "hard",
+    "topic": "Algebra and complex numbers",
+    "reference": "Algebra and complex numbers",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-034",
+    "question": "Both $f(x)$ and $g(x)$ grow without bound as $x \\to \\infty$, and $\\lim f'(x)/g'(x) = 0$. What does L'Hôpital's rule then state about $f$ and $g$?",
+    "options": [
+      "$g(x)/f(x)$ tends to zero",
+      "$f(x) - g(x)$ tends to zero",
+      "$f(x)$ tends to a constant",
+      "$f(x)/g(x)$ tends to zero"
+    ],
+    "answer": 3,
+    "explanation": "For the form $\\infty/\\infty$, the limit of the quotient equals the limit of the quotient of derivatives when that limit exists. The rule concerns the quotient and says nothing about the difference. The stem gives that $f$ grows without bound. The reciprocal grows without bound in this case, since the quotient shrinks.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "L'Hôpital's rule",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b01-035",
+    "question": "The curve $y = ax^3 + bx^2 + 4$ has an inflection point at $x = 2$ and a slope of $-24$ there. What is the value of $a$?",
+    "options": [
+      "$-0.667$",
+      "$2.00$",
+      "$-12.0$",
+      "$-2.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y''(2) = 0$, $y'(2) = -24$\nFormula: $y' = 3ax^2 + 2bx$, $y'' = 6ax + 2b$\nSubstitution: $b = -6a$ and $12a + 4b = -24$\nAnswer: $2.00$\n$-12.0$ gives $b$, the other coefficient. $-0.667$ takes $b = +6a$, a sign slip in solving the inflection condition. $-2.00$ ignores the $bx^2$ term and solves $12a = -24$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-036",
+    "question": "A $95\\%$ confidence interval for the difference of two mean contact resistances, A minus B, is $-0.8$ to $-0.2\\text{ m}\\Omega$. What does it indicate at the $5\\%$ level?",
+    "options": [
+      "Every A reading is below every B reading",
+      "Contact A has a lower mean resistance than B",
+      "The two mean resistances cannot be told apart",
+      "Contact A has a higher mean resistance than B"
+    ],
+    "answer": 1,
+    "explanation": "Zero lies outside the interval and the difference is negative, so the mean for A is significantly lower. Both limits are negative, so A minus B is negative. That would need the interval to include zero. The interval concerns the means, not individual readings.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Confidence intervals and two-sided tests",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b01-037",
+    "question": "A tank holds $100\\text{ L}$ of water with $5.0\\text{ kg}$ of dissolved additive. Pure water enters at $3\\text{ L/min}$ and the well-stirred mixture leaves at $5\\text{ L/min}$. How much additive remains when the tank holds $60\\text{ L}$?",
+    "options": [
+      "$2.32\\text{ kg}$",
+      "$1.84\\text{ kg}$",
+      "$3.00\\text{ kg}$",
+      "$1.39\\text{ kg}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 100 - 2t$, $t = 20\\text{ min}$ at $60\\text{ L}$\nFormula: $dA/dt = -5A/(100 - 2t)$, so $A = 5(V/100)^{5/2}$\nSubstitution: $5(0.60)^{2.5}$\nAnswer: $1.39\\text{ kg}$\n$3.00\\text{ kg}$ keeps the concentration constant at its initial value. $1.84\\text{ kg}$ keeps the volume at $100\\text{ L}$ during the $20\\text{ min}$. $2.32\\text{ kg}$ uses the inflow rate in the exponent, $3/2$, instead of the outflow rate.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-038",
+    "question": "The response of a filter to a pulse is $v(t) = 10\\left(e^{-2t} - e^{-5t}\\right)\\text{ V}$ for $t \\ge 0$, with $t$ in seconds. What is the peak value of $v$?",
+    "options": [
+      "$3.26$",
+      "$2.86$",
+      "$6.00$",
+      "$3.02$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $v = 10(e^{-2t} - e^{-5t})$\nFormula: $v' = 0$ gives $5e^{-5t} = 2e^{-2t}$, so $t = \\ln 2.5/3$\nSubstitution: $t = 0.3054\\text{ s}$\nAnswer: $3.26$\n$3.02$ evaluates the response at the faster time constant, $t = 0.2\\text{ s}$. $2.86$ evaluates it at the slower time constant, $t = 0.5\\text{ s}$. $6.00$ subtracts the initial slopes in the ratio $2/5$ in place of finding the maximum.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-039",
+    "question": "A spring in a breaker mechanism needs $40\\text{ N}$ to hold it compressed $25\\text{ mm}$ from its free length. How much work is needed to compress it further, from $25\\text{ mm}$ to $60\\text{ mm}$?",
+    "options": [
+      "$1.40\\text{ J}$",
+      "$0.980\\text{ J}$",
+      "$2.88\\text{ J}$",
+      "$2.38\\text{ J}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $k = 40/0.025 = 1\\,600\\text{ N/m}$\nFormula: $W = \\int_{x_1}^{x_2} kx\\,dx$\nSubstitution: $W = 800(0.060^2 - 0.025^2)$\nAnswer: $2.38\\text{ J}$\n$0.980\\text{ J}$ squares the extra compression $35\\text{ mm}$ instead of subtracting the two squares. $1.40\\text{ J}$ keeps the force constant at $40\\text{ N}$. $2.88\\text{ J}$ measures the work from the free length.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-040",
+    "question": "A solid has a circular base of radius $3.0\\text{ cm}$. Every cross-section perpendicular to one fixed diameter is an equilateral triangle. What is the volume of the solid?",
+    "options": [
+      "$15.6\\text{ cm}^3$",
+      "$31.2\\text{ cm}^3$",
+      "$62.4\\text{ cm}^3$",
+      "$144\\text{ cm}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: side $s = 2\\sqrt{9 - x^2}$\nFormula: $V = \\int_{-3}^{3} \\frac{\\sqrt{3}}{4}s^2\\,dx$\nSubstitution: $V = \\sqrt{3}\\int_{-3}^{3}(9 - x^2)\\,dx = 36\\sqrt{3}$\nAnswer: $62.4\\text{ cm}^3$\n$144\\text{ cm}^3$ uses squares for the cross-sections. $15.6\\text{ cm}^3$ takes the triangle side as the half chord. $31.2\\text{ cm}^3$ integrates over only one half of the diameter with the full chord side.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-041",
+    "question": "A test for partial discharge is positive for $95\\%$ of defective bushings and for $6\\%$ of sound ones. If $2\\%$ of bushings are defective and a bushing tests positive on two independent runs of the test, what is the probability that it is defective?",
+    "options": [
+      "$0.837$",
+      "$0.244$",
+      "$0.903$",
+      "$0.996$"
+    ],
+    "answer": 0,
+    "explanation": "Given: prior $0.02$, $P(+|D) = 0.95$, $P(+|S) = 0.06$\nFormula: Bayes' theorem with $P(++) = P(+)^2$ for each condition\nSubstitution: $0.01805/(0.01805 + 0.003528)$\nAnswer: $0.837$\n$0.244$ uses only one positive result. $0.903$ is the chance that a defective bushing gives two positives. $0.996$ leaves out the $2\\%$ prior rate of defects.",
+    "difficulty": "hard",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-042",
+    "question": "The number of pinholes in enamelled wire follows a Poisson distribution with a mean of $0.6$ per $100\\text{ m}$. What is the probability of finding no more than $1$ pinhole in $500\\text{ m}$?",
+    "options": [
+      "$0.149$",
+      "$0.0498$",
+      "$0.199$",
+      "$0.878$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\lambda = 0.6 \\times 5 = 3$\nFormula: $P(X \\le 1) = e^{-\\lambda}(1 + \\lambda)$\nSubstitution: $4e^{-3}$\nAnswer: $0.199$\n$0.878$ keeps the mean for $100\\text{ m}$. $0.0498$ counts only the case of no pinholes. $0.149$ counts only the case of exactly one pinhole.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-043",
+    "question": "A hyperbolic reflector profile has asymptotes $y = \\pm\\dfrac{3}{4}x$ and passes through the point $(8, 3\\sqrt{3})$. What is the length of its transverse axis, along the $x$-axis?",
+    "options": [
+      "$4.00\\text{ units}$",
+      "$21.2\\text{ units}$",
+      "$6.00\\text{ units}$",
+      "$8.00\\text{ units}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $b/a = 3/4$, point $(8, 3\\sqrt{3})$\nFormula: $x^2/a^2 - y^2/b^2 = 1$ with $b^2 = 9a^2/16$\nSubstitution: $64 - 27(16/9) = a^2 = 16$\nAnswer: $8.00\\text{ units}$\n$4.00\\text{ units}$ gives the semi-transverse axis $a$ only. $6.00\\text{ units}$ gives the conjugate axis $2b$. $21.2\\text{ units}$ adds the two terms, which is the form of an ellipse.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry",
+    "reference": "Analytic geometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-044",
+    "question": "Fitting $y = a + bx$ to calibration data gives $b = 1.8$, with $\\bar{x} = 12$ and $\\bar{y} = 25$. What is the residual of the observation $(15, 28)$?",
+    "options": [
+      "$-2.40$",
+      "$3.00$",
+      "$1.00$",
+      "$2.40$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 1.8$, means $(12, 25)$\nFormula: $\\hat{y} = \\bar{y} + b(x - \\bar{x})$, residual $= y - \\hat{y}$\nSubstitution: $\\hat{y} = 25 + 1.8(3) = 30.4$\nAnswer: $-2.40$\n$1.00$ omits the intercept from the fitted value. $2.40$ takes predicted minus observed. $3.00$ subtracts the mean of $y$ instead of the fitted value.",
+    "difficulty": "medium",
+    "topic": "Engineering data analysis",
+    "reference": "Engineering data analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-045",
+    "question": "Fixed-point iteration $x_{n+1} = 2e^{-x_n}$ is started at $x_0 = 1$. What is $x_3$?",
+    "options": [
+      "$0.9583$",
+      "$0.9287$",
+      "$0.7671$",
+      "$0.7358$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $g(x) = 2e^{-x}$\nFormula: $x_{n+1} = g(x_n)$\nSubstitution: $x_1 = 0.73576$, $x_2 = 0.95828$\nAnswer: $0.7671$\n$0.9583$ is $x_2$, one iteration short. $0.9287$ is $x_4$, one iteration too many. $0.7358$ is only $x_1$.",
+    "difficulty": "hard",
+    "topic": "Numerical methods",
+    "reference": "Numerical methods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-046",
+    "question": "A matrix has a very large condition number. What does this mean for solving $Ax = b$?",
+    "options": [
+      "Small data errors can cause large solution errors",
+      "The determinant of the matrix must be very large",
+      "The matrix has no inverse and no unique solution",
+      "Iterative methods are sure to converge quickly"
+    ],
+    "answer": 0,
+    "explanation": "The condition number bounds how much relative errors in the data are magnified in the solution. A singular matrix has no finite condition number; a large finite one still has an inverse. Poor conditioning tends to slow convergence rather than speed it. The size of the determinant is not a measure of conditioning.",
+    "difficulty": "medium",
+    "topic": "Numerical methods",
+    "reference": "Condition number and error propagation",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-b01-047",
+    "question": "Two boats leave a pier at the same time. One sails on a bearing of N $25^\\circ$ E at $12\\text{ km/h}$ and the other on a bearing of S $70^\\circ$ E at $9\\text{ km/h}$. How far apart are they after $2.0\\text{ h}$?",
+    "options": [
+      "$28.7\\text{ km}$",
+      "$17.0\\text{ km}$",
+      "$30.0\\text{ km}$",
+      "$31.2\\text{ km}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: distances $24\\text{ km}$ and $18\\text{ km}$; angle between courses $180^\\circ - 25^\\circ - 70^\\circ = 85^\\circ$\nFormula: $d^2 = a^2 + b^2 - 2ab\\cos\\theta$\nSubstitution: $d^2 = 24^2 + 18^2 - 2(24)(18)\\cos 85^\\circ$\nAnswer: $28.7\\text{ km}$\n$17.0\\text{ km}$ takes the angle between the courses as $70^\\circ - 25^\\circ$. $31.2\\text{ km}$ measures the second bearing from north, taking the angle as $95^\\circ$. $30.0\\text{ km}$ treats the two courses as perpendicular.",
+    "difficulty": "hard",
+    "topic": "Trigonometry",
+    "reference": "Trigonometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-048",
+    "question": "Water drains from a hemispherical bowl of radius $R = 0.60\\text{ m}$. When the water depth $h$ is $0.20\\text{ m}$, the volume is falling at $0.015\\text{ m}^3\\text{/min}$. With $V = \\pi h^2(3R - h)/3$, how fast is the depth falling then?",
+    "options": [
+      "$13.3\\text{ mm/min}$",
+      "$19.9\\text{ mm/min}$",
+      "$23.9\\text{ mm/min}$",
+      "$14.9\\text{ mm/min}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $R = 0.60$, $h = 0.20$, $dV/dt = -0.015$\nFormula: $dV/dt = \\pi(2Rh - h^2)\\,dh/dt$\nSubstitution: $0.015 = \\pi(0.24 - 0.04)\\,|dh/dt|$\nAnswer: $23.9\\text{ mm/min}$\n$13.3\\text{ mm/min}$ uses the area of the bowl rim as the water surface. $14.9\\text{ mm/min}$ takes the radius of the water surface as $\\sqrt{R^2 - h^2}$. $19.9\\text{ mm/min}$ differentiates only the $3Rh^2$ term and drops the $h^3$ term.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-049",
+    "question": "A current obeys $\\dfrac{di}{dt} + 5i = 20e^{-3t}$ with $i(0) = 0$, in amperes and seconds. What is $i$ at $t = 0.40\\text{ s}$?",
+    "options": [
+      "$3.32\\text{ A}$",
+      "$1.66\\text{ A}$",
+      "$1.04\\text{ A}$",
+      "$3.01\\text{ A}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 5$, forcing $20e^{-3t}$\nFormula: $\\mu = e^{5t}$, so $i = 10(e^{-3t} - e^{-5t})$\nSubstitution: $10(e^{-1.2} - e^{-2})$\nAnswer: $1.66\\text{ A}$\n$3.32\\text{ A}$ does not divide by the difference $5 - 3$. $1.04\\text{ A}$ treats the forcing as a constant $20$ and multiplies by the decay afterwards. $3.01\\text{ A}$ keeps only the particular solution and ignores $i(0) = 0$.",
+    "difficulty": "medium",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-b01-050",
+    "question": "The unit step response of a system is $y(t) = 1 - e^{-4t}(\\cos 3t + \\tfrac{4}{3}\\sin 3t)$. The system obeys $y'' + ay' + by = b$ with zero initial conditions. What is the value of $b$?",
+    "options": [
+      "$9.00$",
+      "$25.0$",
+      "$7.00$",
+      "$8.00$"
+    ],
+    "answer": 1,
+    "explanation": "Given: poles $-4 \\pm j3$\nFormula: $s^2 + as + b = (s + 4)^2 + 3^2$\nSubstitution: $b = 16 + 9$\nAnswer: $25.0$\n$8.00$ is the damping coefficient $a$. $9.00$ takes only the square of the damped frequency. $7.00$ subtracts the squares, $16 - 9$.",
+    "difficulty": "hard",
+    "topic": "Differential equations",
+    "reference": "Differential equations",
+    "category": "problem",
+    "math": true
   }
 ]

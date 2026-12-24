@@ -158,3 +158,107 @@ def emat_b01_024():
 def emat_b01_025():
     f = lambda t: _ode(lambda s, y: [(1500 - 25 * (y[0] - 30)) / 200000], [30.0], 0, t, 400)[0] - 70
     return _root(f, 100, 30000) / 3600
+
+
+def emat_b01_026():
+    return sum((0.92 if a else 0.08) * (0.85 if b else 0.15) for a in (0, 1) for b in (0, 1) if a + b == 1)
+
+
+def emat_b01_027():
+    # x^2 + (x+1)^2 - 6x - 4(x+1) - 12 = 0
+    a, b, c = 2, 2 - 6 - 4, 1 - 4 - 12
+    return sqrt(b * b - 4 * a * c) / a * sqrt(2)
+
+
+def emat_b01_029():
+    x = [1 + 0.5 * k for k in range(5)]
+    return sum(0.5 * (a * log(a) + b * log(b)) / 2 for a, b in zip(x, x[1:]))
+
+
+def emat_b01_030():
+    return _root(lambda k: _quad(lambda x: k * x * x + 2, 0, 3) / 3 - 14, 0, 20)
+
+
+def emat_b01_031():
+    d = [.3, .5, .1, .4, .2]
+    m = sum(d) / len(d)
+    s = sqrt(sum((x - m)**2 for x in d) / (len(d) - 1))
+    return m * sqrt(len(d)) / s
+
+
+def emat_b01_032():
+    return 100 * abs(22 / 7 - 3.14159265) / 3.14159265
+
+
+def emat_b01_033():
+    z = cmath.rect(2, radians(100))**3
+    roots = [cmath.rect(abs(z)**(1/3), (cmath.phase(z) + 2 * pi * k) / 3) for k in range(3)]
+    return next(r for r in roots if r.real > 0 and r.imag < 0).real
+
+
+def emat_b01_035():
+    a11, a12 = 6 * 2, 2
+    a21, a22 = 3 * 2**2, 2 * 2
+    return (0 * a22 - a12 * (-24)) / (a11 * a22 - a12 * a21)
+
+
+def emat_b01_037():
+    return _ode(lambda t, y: [-5 * y[0] / (100 - 2 * t)], [5.0], 0, 20)[0]
+
+
+def emat_b01_038():
+    v = lambda t: 10 * (exp(-2 * t) - exp(-5 * t))
+    return v(_max(v, 0, 2))
+
+
+def emat_b01_039():
+    return _quad(lambda x: 40 / 0.025 * x, 0.025, 0.060)
+
+
+def emat_b01_040():
+    return _quad(lambda x: sqrt(3) / 4 * (2 * sqrt(max(0, 9 - x * x)))**2, -3, 3)
+
+
+def emat_b01_041():
+    d = .02; s = 1 - d
+    return d * .95 * .95 / (d * .95 * .95 + s * .06 * .06)
+
+
+def emat_b01_042():
+    return sum(exp(-3) * 3**k / factorial(k) for k in (0, 1))
+
+
+def emat_b01_043():
+    return 2 * _root(lambda a: 64 / a**2 - 27 / (0.75 * a)**2 - 1, 0.5, 7.9)
+
+
+def emat_b01_044():
+    return 28 - ((25 - 1.8 * 12) + 1.8 * 15)
+
+
+def emat_b01_045():
+    x = 1.0
+    for _ in range(3):
+        x = 2 * exp(-x)
+    return x
+
+
+def emat_b01_047():
+    a = cmath.rect(24, radians(90 - 25))
+    b = cmath.rect(18, radians(-(90 - 70)))
+    return abs(a - b)
+
+
+def emat_b01_048():
+    return 0.015 / _d(lambda h: pi * h * h * (1.8 - h) / 3, 0.2) * 1000
+
+
+def emat_b01_049():
+    return _ode(lambda t, y: [20 * exp(-3 * t) - 5 * y[0]], [0.0], 0, 0.4)[0]
+
+
+def emat_b01_050():
+    y = lambda t: 1 - exp(-4 * t) * (cos(3 * t) + 4 / 3 * sin(3 * t))
+    r = [(_d(y, t), y(t) - 1, -_d2(y, t)) for t in (0.2, 0.5)]
+    det = r[0][0] * r[1][1] - r[0][1] * r[1][0]
+    return (r[0][0] * r[1][2] - r[0][2] * r[1][0]) / det
