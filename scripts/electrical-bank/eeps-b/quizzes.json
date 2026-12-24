@@ -993,5 +993,262 @@
   "reference": "AC circuit analysis: harmonics",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "eeps-112",
+  "question": "A four-wire system feeds equal single-phase electronic loads on all three phases. The fundamental currents are balanced, but each line also carries a third harmonic. What is in the neutral?",
+  "options": [
+   "No current at all, because the phase loads are equal",
+   "Three times the third harmonic current of one line",
+   "The same third harmonic current as one of the lines",
+   "The three fundamental currents added arithmetically"
+  ],
+  "answer": 1,
+  "explanation": "Third harmonics of the three phases are shifted by $3 \\times 120^\\circ = 360^\\circ$, so they are in phase and add in the neutral, while balanced fundamentals cancel.\nEqual loads cancel only the fundamental and other non-triplen harmonics. The in-phase currents add to three times, not one. Balanced fundamentals sum to zero.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: harmonics",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "eeps-113",
+  "question": "An amplifier with an output resistance of $800\\,\\Omega$ drives an $8\\,\\Omega$ loudspeaker through an ideal transformer. What primary-to-secondary turns ratio gives maximum power transfer?",
+  "options": [
+   "$14.1$",
+   "$100$",
+   "$0.100$",
+   "$10.0$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $R_s = 800$, $R_L = 8\\,\\Omega$\nFormula: reflected load $a^2R_L = R_s$\nSubstitution: $a = \\sqrt{800/8}$\nAnswer: $a = 10.0$\n$100$ uses the resistance ratio without the square root. $14.1$ matches to $2R_s$, borrowing a factor of two from peak values. $0.100$ is the inverse ratio, secondary to primary.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: ideal transformer",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-114",
+  "question": "Two coils of $40\\text{ mH}$ and $90\\text{ mH}$ have a coupling coefficient of $0.6$. A current of $2\\text{ A}$ rms at $500\\text{ rad/s}$ flows in the first while the second is open. What rms voltage appears across the second?",
+  "options": [
+   "$90.0\\text{ V}$",
+   "$40.0\\text{ V}$",
+   "$36.0\\text{ V}$",
+   "$50.9\\text{ V}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\omega = 500$, $I_1 = 2$ A\nFormula: $M = k\\sqrt{L_1L_2}$, $V_2 = \\omega MI_1$\nSubstitution: $M = 36$ mH; $500(0.036)(2)$\nAnswer: $V_2 = 36.0$ V\n$90.0\\text{ V}$ uses the self inductance of the open coil. $40.0\\text{ V}$ uses the self inductance of the energized coil. $50.9\\text{ V}$ gives the peak value.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: magnetically coupled circuits",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-115",
+  "question": "For the two-port T network shown, port 1 is terminals a-n and port 2 is terminals b-n. What is $z_{21}$?",
+  "options": [
+   "$18.0\\text{ Ω}$",
+   "$12.0\\text{ Ω}$",
+   "$6.00\\text{ Ω}$",
+   "$16.0\\text{ Ω}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: series arms $4$ and $6\\,\\Omega$, shunt arm $12\\,\\Omega$\nFormula: $z_{21} = V_2/I_1$ with port 2 open\nSubstitution: no current in the $6\\,\\Omega$, so $V_2 = 12I_1$\nAnswer: $z_{21} = 12.0\\,\\Omega$\n$16.0\\text{ Ω}$ is $z_{11}$. $6.00\\text{ Ω}$ takes the port 2 series arm. $18.0\\text{ Ω}$ is $z_{22}$.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: two-port networks",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "4 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "12 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "label": "a"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "label": "n"
+    },
+    {
+     "at": [
+      6,
+      3
+     ],
+     "label": "b"
+    },
+    {
+     "at": [
+      6,
+      0
+     ],
+     "label": "n"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-116",
+  "question": "A two-port has a series impedance of $j2\\,\\Omega$ at its input followed by a shunt $-j5\\,\\Omega$ across its output. In the $ABCD$ form $I_1 = CV_2 + DI_R$, with $I_R$ leaving port 2, what is $C$?",
+  "options": [
+   "$0 + j0.200\\text{ S}$",
+   "$0 - j0.200\\text{ S}$",
+   "$0 + j0.500\\text{ S}$",
+   "$0 - j0.500\\text{ S}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: shunt admittance $1/(-j5)$\nFormula: $C = I_1/V_2$ with port 2 open\nSubstitution: all of $I_1$ flows in the shunt, so $C = 1/(-j5)$\nAnswer: $C = 0 + j0.200$ S\n$0 - j0.200\\text{ S}$ loses the sign when inverting $-j5$. $0 + j0.500\\text{ S}$ uses the series impedance with the sign lost. $0 - j0.500\\text{ S}$ takes $1/j2$, the series element.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: two-port networks",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-117",
+  "question": "The phasor diagram shows the voltage across a two-terminal series load and the current into it. What is the load impedance?",
+  "options": [
+   "$9.00 - j12.0\\text{ Ω}$",
+   "$12.0 + j9.00\\text{ Ω}$",
+   "$12.0 - j9.00\\text{ Ω}$",
+   "$9.00 + j12.0\\text{ Ω}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V = 120\\angle 0^\\circ$ V, $I = 8\\angle 36.9^\\circ$ A\nFormula: $Z = V/I$\nSubstitution: $15\\angle -36.9^\\circ$\nAnswer: $Z = 12 - j9.00\\,\\Omega$\n$12.0 + j9.00\\text{ Ω}$ keeps the current angle and gets an inductive load. $9.00 - j12.0\\text{ Ω}$ interchanges sine and cosine. $9.00 + j12.0\\text{ Ω}$ makes both errors.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: phasor diagrams",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "phasor",
+   "phasors": [
+    {
+     "mag": 10,
+     "angle": 0,
+     "label": "V = 120 V"
+    },
+    {
+     "mag": 7,
+     "angle": 36.9,
+     "label": "I = 8 A"
+    }
+   ],
+   "arcs": [
+    {
+     "from": 0,
+     "to": 36.9,
+     "label": "36.9°"
+    }
+   ]
+  }
+ },
+ {
+  "id": "eeps-118",
+  "question": "A coil and a resistor in series are fed from $200\\text{ V}$ AC. A voltmeter reads $100\\text{ V}$ across the resistor and $140\\text{ V}$ across the coil. What is the power factor of the coil?",
+  "options": [
+   "$0.928$",
+   "$0.371$",
+   "$0.714$",
+   "$0.760$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $V = 200$, $V_R = 100$, $V_c = 140$ V\nFormula: $V^2 = V_R^2 + V_c^2 + 2V_RV_c\\cos\\theta$\nSubstitution: $\\cos\\theta = 10\\,400/28\\,000$\nAnswer: $0.371$\n$0.760$ gives the power factor of the whole circuit. $0.928$ reports the sine of the coil angle. $0.714$ divides the two readings.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: three-voltmeter method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-119",
+  "question": "A series RL circuit with $R = 8\\,\\Omega$ and $L = 20\\text{ mH}$ has a constant-amplitude AC source. At what frequency is the current half its DC value?",
+  "options": [
+   "$127\\text{ Hz}$",
+   "$693\\text{ Hz}$",
+   "$63.7\\text{ Hz}$",
+   "$110\\text{ Hz}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $|Z| = 2R$ is needed\nFormula: $\\sqrt{R^2 + (\\omega L)^2} = 2R$, so $\\omega L = \\sqrt3 R$\nSubstitution: $\\omega = 13.86/0.02 = 693$ rad/s\nAnswer: $f = 110$ Hz\n$63.7\\text{ Hz}$ finds the half-power point, $X_L = R$. $127\\text{ Hz}$ sets $X_L = 2R$. $693\\text{ Hz}$ leaves the answer in rad/s.",
+  "difficulty": "medium",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: frequency response",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "eeps-120",
+  "question": "A source of $v = 24 + 100\\sqrt2\\sin\\omega t$ volts feeds a $12\\,\\Omega$ resistance in series with an inductance whose reactance at $\\omega$ is $16\\,\\Omega$. What rms current flows?",
+  "options": [
+   "$5.39\\text{ A}$",
+   "$5.14\\text{ A}$",
+   "$4.09\\text{ A}$",
+   "$7.00\\text{ A}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: DC part $24$ V, AC part $100$ V rms\nFormula: superpose by frequency, then $I = \\sqrt{I_{dc}^2 + I_{ac}^2}$\nSubstitution: $I_{dc} = 24/12 = 2$ A, $I_{ac} = 100/20 = 5$ A\nAnswer: $5.39$ A\n$7.00\\text{ A}$ adds the two currents directly. $5.14\\text{ A}$ applies the AC impedance to the DC part as well. $4.09\\text{ A}$ adds $R$ and $X$ arithmetically for the AC part.",
+  "difficulty": "hard",
+  "topic": "Electric circuits 2: AC and three-phase",
+  "reference": "AC circuit analysis: superposition of frequencies",
+  "category": "problem",
+  "math": true
  }
 ]

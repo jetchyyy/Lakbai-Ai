@@ -219,3 +219,44 @@ def eeps_110():
 def eeps_111():
     z = lambda h: abs(10 + 1j * h * 5)
     return sqrt((100 / z(1)) ** 2 + (30 / z(3)) ** 2)
+
+
+def eeps_113():
+    return _root(lambda a: a ** 2 * 8 - 800, 1.0, 100.0)
+
+
+def eeps_114():
+    m = 0.6 * sqrt(40e-3 * 90e-3)
+    i = lambda t: 2 * sqrt(2) * sin(500 * t)
+    h = 1e-8
+    return max(abs(m * (i(t + h) - i(t - h)) / (2 * h)) for t in [k * 1e-6 for k in range(13000)]) / sqrt(2)
+
+
+def eeps_115():
+    v, _ = solve([('I', 0, 'a', 1), ('R', 'a', 'm', 4), ('R', 'm', 0, 12), ('R', 'm', 'b', 6), ('R', 'b', 0, 1e12)])
+    return v['b']                  # z21 = V2 / I1 with port 2 open
+
+
+def eeps_116():
+    _, i = solve([('V', 'a', 0, 1), ('R', 'a', 'b', 2j), ('R', 'b', 0, -5j)])
+    v2 = 1 - 2j * i[1]
+    return complex(i[1] / v2)
+
+
+def eeps_117():
+    return complex(polar(120, 0) / polar(8, 36.87))
+
+
+def eeps_118():
+    return _root(lambda c: (100 + 140 * c) ** 2 + (140 * sqrt(1 - c * c)) ** 2 - 200 ** 2, 0.0, 1.0)
+
+
+def eeps_119():
+    w = _root(lambda w: abs(12 / (8 + 1j * w * 20e-3)) - 0.5 * 12 / 8, 1.0, 5000.0)
+    return w / (2 * pi)
+
+
+def eeps_120():
+    dc = 24 / 12
+    ac = abs(100 / (12 + 16j))
+    return sqrt(dc ** 2 + ac ** 2)
