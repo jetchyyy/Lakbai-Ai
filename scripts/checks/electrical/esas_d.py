@@ -307,3 +307,43 @@ def esas_298():
 def esas_301():
     per_man_day = 60 / 4
     return 540 / (per_man_day * 6)
+
+
+def esas_305():
+    reachable = 200_000 * 45 // 100
+    return reachable * 8 // 100 * 2_500
+
+
+def esas_306():
+    return (630_000 + 210_000) / (1_200 - 780)
+
+
+def esas_307():
+    months = 1 / 0.05
+    return 400 * months / 2_000
+
+
+def esas_308():
+    weights = (0.5, 0.3, 0.2)
+    return max(sum(w * s for w, s in zip(weights, idea)) for idea in ((8, 6, 9), (7, 9, 6)))
+
+
+def esas_317():
+    tasks = [(3, 4), (2, 6), (3, 2)]
+    for total in range(1, 20):
+        starts = [range(total - days + 1) for _, days in tasks]
+        for a in starts[0]:
+            for b in starts[1]:
+                for c in starts[2]:
+                    plan = (a, b, c)
+                    if all(sum(men for (men, days), s in zip(tasks, plan) if s <= t < s + days) <= 5
+                           for t in range(total)):
+                        return total
+
+
+def esas_318():
+    return (5_000_000 - 2_000_000) / (5_000_000 - 2_600_000)
+
+
+def esas_319():
+    return sum(p * cost for p, cost in ((0.30, 400_000), (0.50, 100_000), (0.20, 0)))

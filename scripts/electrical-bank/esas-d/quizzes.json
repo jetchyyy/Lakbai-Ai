@@ -74,10 +74,10 @@
       "$10.71\\%$",
       "$13.64\\%$",
       "$12.00\\%$",
-      "$13.44\\%$"
+      "$15.79\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: $F = 300\\,000$, $d = 0.12$\nFormula: proceeds $P = F(1 - d)$, $i = (F - P)/P = d/(1 - d)$\nSubstitution: $P = 264\\,000$, $i = 36\\,000/264\\,000$\nAnswer: $i = 13.64\\%$\n$12.00\\%$ is the discount rate itself, taken on the face value. $10.71\\%$ inverts the relation as $d/(1 + d)$. $13.44\\%$ multiplies the discount rate by $1 + d$.",
+    "explanation": "Given: $F = 300\\,000$, $d = 0.12$\nFormula: proceeds $P = F(1 - d)$, $i = (F - P)/P = d/(1 - d)$\nSubstitution: $P = 264\\,000$, $i = 36\\,000/264\\,000$\nAnswer: $i = 13.64\\%$\n$12.00\\%$ is the discount rate itself, taken on the face value. $10.71\\%$ inverts the relation as $d/(1 + d)$. $15.79\\%$ takes the discount off the face value twice before forming the ratio.",
     "difficulty": "medium",
     "topic": "Engineering economics",
     "reference": "Engineering economy: discount",
@@ -601,7 +601,7 @@
       "₱1,152"
     ],
     "answer": 1,
-    "explanation": "Given: annual energy 216 kWh and 120 kWh at ₱12; prices 350 (2 years) and 1,400 (5 years); $i = 0.10$\nFormula: EUAC $= P(A/P, i, n) + $ energy cost\nSubstitution: fluorescent ₱2,794; LED ₱1,809\nAnswer: ₱984 a year\n₱1,152 counts the energy saved and ignores first costs. ₱1,047 divides first costs by life without interest. ₱102 subtracts the whole price difference from one year's saving.",
+    "explanation": "Given: annual energy 216 kWh and 120 kWh at ₱12; prices 350 (2 years) and 1,400 (5 years); $i = 0.10$\nFormula: EUAC $= P(A/P, i, n)$ plus energy cost\nSubstitution: fluorescent ₱2,794; LED ₱1,809\nAnswer: ₱984 a year\n₱1,152 counts the energy saved and ignores first costs. ₱1,047 divides first costs by life without interest. ₱102 subtracts the whole price difference from one year's saving.",
     "difficulty": "hard",
     "topic": "Engineering economics",
     "reference": "Engineering economy: unequal lives",
@@ -695,7 +695,7 @@
   },
   {
     "id": "esas-282",
-    "question": "Two switchgear options have 8-year lives and no salvage. Option A costs ₱400,000 and saves ₱110,000 a year; Option B costs ₱550,000 and saves ₱144,000 a year. What is the rate of return on the extra investment of B over A?",
+    "question": "Two switchgear designs have 8-year lives and no salvage. Design X costs ₱400,000 and saves ₱110,000 a year; Design Y costs ₱550,000 and saves ₱144,000 a year. What is the rate of return on the extra investment of Design Y over Design X?",
     "options": [
       "$22.7\\%$",
       "$15.5\\%$",
@@ -703,7 +703,7 @@
       "$10.2\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: increment cost ₱150,000, increment saving ₱34,000, 8 years\nFormula: $150\\,000 = 34\\,000(P/A, i, 8)$\nSubstitution: $(P/A) = 4.412$; solve for $i$\nAnswer: $\\Delta i = 15.5\\%$\n$22.7\\%$ is the simple ratio of extra saving to extra cost. $26.2\\%$ is the savings ratio of B alone. $10.2\\%$ is the undiscounted average net gain.",
+    "explanation": "Given: increment cost ₱150,000, increment saving ₱34,000, 8 years\nFormula: $150\\,000 = 34\\,000(P/A, i, 8)$\nSubstitution: $(P/A) = 4.412$; solve for $i$\nAnswer: $\\Delta i = 15.5\\%$\n$22.7\\%$ is the simple ratio of extra saving to extra cost. $26.2\\%$ is the savings ratio of Design Y alone. $10.2\\%$ is the undiscounted average net gain.",
     "difficulty": "hard",
     "topic": "Engineering economics",
     "reference": "Engineering economy: incremental analysis",
@@ -1071,6 +1071,269 @@
     ],
     "answer": 3,
     "explanation": "Herzberg separates motivators, such as recognition and responsibility, from hygiene factors like pay and working conditions that mainly prevent dissatisfaction. Safety and physiological needs belong to Maslow's hierarchy.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Motivation theory",
+    "category": "theory"
+  },
+  {
+    "id": "esas-305",
+    "question": "A start-up sells smart energy monitors. A city has 200,000 households; 45% have the connection type the device supports, and the firm expects to reach 8% of those homes in its first years. At ₱2,500 per unit, what is the serviceable obtainable market in sales value?",
+    "options": [
+      "₱225,000,000",
+      "₱40,000,000",
+      "₱18,000,000",
+      "₱500,000,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: 200,000 households, 45% addressable, 8% obtainable, ₱2,500 each\nFormula: SOM = households x addressable share x obtainable share x price\nSubstitution: $200\\,000(0.45)(0.08)(2500)$\nAnswer: ₱18,000,000\n₱225,000,000 is the serviceable available market, which keeps all supported homes. ₱40,000,000 applies 8% to all households, skipping the 45% filter. ₱500,000,000 is the total market of every household.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: market sizing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-306",
+    "question": "A start-up sells a surge protector at ₱1,200 each with a variable cost of ₱780, and pays ₱630,000 a year in fixed costs. How many units must it sell to earn a profit of ₱210,000 in a year?",
+    "options": [
+      "$2000\\text{ units}$",
+      "$525\\text{ units}$",
+      "$700\\text{ units}$",
+      "$1500\\text{ units}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: price 1,200, variable 780, fixed 630,000, profit 210,000\nFormula: $Q = (F + \\text{profit})/(p - v)$\nSubstitution: $Q = 840\\,000/420$\nAnswer: 2,000 units\n1500 units is break-even with no profit. 525 units treats the whole price as contribution and leaves out the profit. 700 units divides the needed amount by the price instead of the margin.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: break-even",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-307",
+    "question": "A monitoring-software start-up earns ₱400 a month of gross margin from each client and loses 5% of clients a month. It spends ₱2,000 to acquire each one. Taking the client's expected life as 1 divided by the monthly loss rate, what is the ratio of lifetime gross margin to acquisition cost?",
+    "options": [
+      "$2.4$",
+      "$5.0$",
+      "$1.0$",
+      "$4.0$"
+    ],
+    "answer": 3,
+    "explanation": "Given: margin ₱400 a month, churn 5% a month, acquisition ₱2,000\nFormula: life $= 1/c = 20$ months; value $= 400(20)$\nSubstitution: $8\\,000/2\\,000$\nAnswer: 4.0\n2.4 uses a life of 12 months. 5.0 is the number of months to recover the acquisition cost. 1.0 takes the life as 5 months from the 5% figure.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: unit economics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-308",
+    "question": "A team scores two product ideas on market (weight 0.5), technical fit (0.3) and cost (0.2). Idea A scores 8, 6 and 9; idea B scores 7, 9 and 6, each out of 10. What is the weighted score of the better idea?",
+    "options": [
+      "$7.9$",
+      "$7.4$",
+      "$8.3$",
+      "$7.6$"
+    ],
+    "answer": 3,
+    "explanation": "Given: weights 0.5, 0.3, 0.2; A = 8, 6, 9; B = 7, 9, 6\nFormula: score = sum of weight x rating\nSubstitution: A $= 4.0 + 1.8 + 1.8 = 7.6$; B $= 3.5 + 2.7 + 1.2 = 7.4$\nAnswer: 7.6 (idea A)\n7.4 is the score of idea B. 7.9 swaps the weights of market and cost for idea A. 8.3 gives the biggest weight to the biggest rating instead of matching the weights to the criteria.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: screening ideas",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-309",
+    "question": "An inventor has a new circuit method for detecting arc faults that is novel, involves an inventive step and is industrially applicable. Which form of protection covers the technical solution itself?",
+    "options": [
+      "Copyright",
+      "Industrial design",
+      "Trademark",
+      "Patent"
+    ],
+    "answer": 3,
+    "explanation": "A patent protects a new, inventive and industrially applicable technical solution. A trademark protects signs that identify goods, an industrial design protects appearance, and copyright protects original literary and artistic works, not a technical method.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: intellectual property",
+    "category": "theory"
+  },
+  {
+    "id": "esas-310",
+    "question": "A firm wants to protect the distinctive name and logo it prints on its surge protectors so that others cannot use them on similar goods. Which right applies?",
+    "options": [
+      "Utility model",
+      "Patent",
+      "Trademark",
+      "Industrial design"
+    ],
+    "answer": 2,
+    "explanation": "A trademark protects the name and logo that identify the source of goods. A patent and a utility model protect technical solutions, and an industrial design protects the appearance of a product, not the name that sells it.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: intellectual property",
+    "category": "theory"
+  },
+  {
+    "id": "esas-311",
+    "question": "A small firm improves the latch of a meter box in a practical way that is new and useful but would not meet the inventive step needed for a patent. Which protection is meant for such improvements?",
+    "options": [
+      "Trademark",
+      "Utility model",
+      "Patent",
+      "Copyright"
+    ],
+    "answer": 1,
+    "explanation": "A utility model protects new and industrially applicable technical solutions without requiring an inventive step, which suits minor practical improvements. A patent requires an inventive step, while trademark and copyright protect signs and creative works.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: intellectual property",
+    "category": "theory"
+  },
+  {
+    "id": "esas-312",
+    "question": "Two founders want their business to be treated as a legal person separate from its owners, with each owner's loss limited to the money put in. Which form fits best?",
+    "options": [
+      "Corporation",
+      "Sole proprietorship",
+      "Joint sharing of profits by verbal agreement",
+      "General partnership"
+    ],
+    "answer": 0,
+    "explanation": "A corporation is a juridical person separate from its stockholders, whose liability is limited to their investment. A sole proprietor and general partners are personally liable for business debts, and an informal verbal arrangement creates no separate entity.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: forms of organization",
+    "category": "theory"
+  },
+  {
+    "id": "esas-313",
+    "question": "Before building a full product, a start-up releases a basic version with just enough features to learn whether customers will pay. What is this called?",
+    "options": [
+      "Final production release",
+      "Business continuity plan",
+      "Pilot plant at full capacity",
+      "Minimum viable product"
+    ],
+    "answer": 3,
+    "explanation": "A minimum viable product is the smallest version that lets a team test demand and learn from real users. A full-capacity pilot plant and a final release come after validation, and a continuity plan deals with disruption, not with learning demand.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: lean start-up",
+    "category": "theory"
+  },
+  {
+    "id": "esas-314",
+    "question": "On a business model canvas, a start-up lists 'installation through accredited electrical contractors' as the way its product reaches buyers. Which block holds this entry?",
+    "options": [
+      "Key activities",
+      "Value propositions",
+      "Cost structure",
+      "Channels"
+    ],
+    "answer": 3,
+    "explanation": "Channels describe how the value reaches customers, here through contractors. Key activities are what the firm itself must do, value propositions are what it offers to solve a problem, and cost structure lists what operating the model costs.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: business model canvas",
+    "category": "theory"
+  },
+  {
+    "id": "esas-315",
+    "question": "In a feasibility study, an analyst examines whether there is enough demand, at what price, and who the competitors are. Which part of the study is this?",
+    "options": [
+      "Financial study",
+      "Market study",
+      "Technical study",
+      "Management study"
+    ],
+    "answer": 1,
+    "explanation": "Demand, price and competition are the subject of the market study. The technical study covers process, equipment and location, the financial study covers capital, cash flow and returns, and the management study covers organization and staffing.",
+    "difficulty": "easy",
+    "topic": "Technopreneurship and project management",
+    "reference": "Technopreneurship: feasibility study",
+    "category": "theory"
+  },
+  {
+    "id": "esas-316",
+    "question": "A project manager checks progress against the plan, compares actual spending with the budget and orders corrections. Which management function is this mainly?",
+    "options": [
+      "Planning",
+      "Organizing",
+      "Staffing",
+      "Controlling"
+    ],
+    "answer": 3,
+    "explanation": "Controlling measures performance against plans and corrects deviations. Planning sets the goals and course, organizing arranges tasks and resources, and staffing fills the positions.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Management functions",
+    "category": "theory"
+  },
+  {
+    "id": "esas-317",
+    "question": "Three tasks have no precedence between them: P needs 3 technicians for 4 days, Q needs 2 technicians for 6 days, and R needs 3 technicians for 2 days. Only 5 technicians are available and a task cannot be split or slowed. What is the shortest total duration?",
+    "options": [
+      "$10\\text{ days}$",
+      "$6\\text{ days}$",
+      "$12\\text{ days}$",
+      "$8\\text{ days}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: P (3 men, 4 days), Q (2 men, 6 days), R (3 men, 2 days); 5 men\nFormula: tasks run together only if their men total 5 or less\nSubstitution: P and R need 6 men, so they cannot overlap; Q can run with either; P then R takes $4 + 2 = 6$ days, which covers Q's 6 days\nAnswer: 6 days\n12 days runs the three tasks one after another. 8 days holds R until Q has finished. 10 days runs P and then Q in sequence, with R alongside Q.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: resource constraints",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-318",
+    "question": "A project's budget at completion is ₱5,000,000. So far the earned value is ₱2,000,000 and the actual cost is ₱2,600,000. What cost performance index is needed on the remaining work to finish exactly on budget?",
+    "options": [
+      "$0.77$",
+      "$1.92$",
+      "$0.80$",
+      "$1.25$"
+    ],
+    "answer": 3,
+    "explanation": "Given: BAC = 5,000,000; EV = 2,000,000; AC = 2,600,000\nFormula: TCPI = (BAC - EV)/(BAC - AC)\nSubstitution: $3\\,000\\,000/2\\,400\\,000$\nAnswer: 1.25\n0.77 is the current CPI, EV/AC. 1.92 divides the whole budget by the money already spent. 0.80 inverts the required ratio.",
+    "difficulty": "hard",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: earned value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-319",
+    "question": "A risk analysis of a substation delivery gives a 30% chance of a late shipment costing ₱400,000, a 50% chance of a minor delay costing ₱100,000 and a 20% chance of no cost. What is the expected cost of this risk?",
+    "options": [
+      "₱120,000",
+      "₱170,000",
+      "₱400,000",
+      "₱250,000"
+    ],
+    "answer": 1,
+    "explanation": "Given: outcomes 400,000 (0.30), 100,000 (0.50), 0 (0.20)\nFormula: expected value = sum of probability x cost\nSubstitution: $0.30(400\\,000) + 0.50(100\\,000) + 0.20(0)$\nAnswer: ₱170,000\n₱250,000 averages the two nonzero costs without their probabilities. ₱400,000 plans for the worst case only. ₱120,000 counts only the largest risk's share.",
+    "difficulty": "medium",
+    "topic": "Technopreneurship and project management",
+    "reference": "Project management: risk",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "esas-320",
+    "question": "A new engineer is anxious about losing the job because the contract ends soon, and concentrates on getting a permanent appointment before anything else. Which level of Maslow's hierarchy is at work?",
+    "options": [
+      "Safety needs",
+      "Esteem needs",
+      "Self-actualization needs",
+      "Social needs"
+    ],
+    "answer": 0,
+    "explanation": "Job security is a safety need, the level just above physical survival, and it must be met before higher ones drive behaviour. Social needs concern belonging, esteem concerns recognition, and self-actualization concerns reaching one's potential.",
     "difficulty": "medium",
     "topic": "Technopreneurship and project management",
     "reference": "Motivation theory",
