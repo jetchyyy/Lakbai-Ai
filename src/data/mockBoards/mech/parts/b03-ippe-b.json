@@ -932,5 +932,562 @@
         }
       ]
     }
+  },
+  {
+    "id": "ippe-b03-088",
+    "question": "A utility's annual load duration curve is the straight line shown, from a 100 MW peak to a 40 MW base over 8 760 h. A hydro plant with ample turbine capacity has water for only 43 800 MWh in the year, and thermal plants must supply the rest. The hydro energy is placed where it cuts the required thermal capacity the most. What thermal capacity is then required?",
+    "options": [
+      "75.5 MW",
+      "95.0 MW",
+      "82.7 MW",
+      "65.4 MW"
+    ],
+    "answer": 0,
+    "explanation": "Energy-limited hydro should take the peak of the curve. Above load level L, the straight line gives a duration of 8 760(100 − L)/60 h, so the triangular area is 73(100 − L)² MWh. Setting it to 43 800 gives (100 − L)² = 600 and L = 75.5 MW, the thermal capacity. 95.0 MW runs the hydro as base load at 5 MW average. 82.7 MW treats the area above L as a rectangle instead of a triangle. 65.4 MW takes the area as one quarter of base times height.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Load duration curve and hydro placement",
+    "category": "problem",
+    "figure": {
+      "type": "plot",
+      "xLabel": "Duration (h per year)",
+      "yLabel": "Load (MW)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              100
+            ],
+            [
+              8760,
+              40
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 100,
+          "label": "100 MW"
+        },
+        {
+          "x": 8760,
+          "y": 40,
+          "label": "40 MW"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-089",
+    "question": "In a kraft pulp mill, why is the black liquor washed from the pulp concentrated and then burned in a recovery boiler?",
+    "options": [
+      "To recover the cooking chemicals as smelt while raising steam from the dissolved organic matter",
+      "To bleach the pulp with the flue gas while raising steam from the fibres carried over in the wash",
+      "To recover sizing agents as smelt while drying the pulp sheet with the hot gas from the furnace",
+      "To destroy the spent cooking chemicals while raising steam from the bark stripped off the logs"
+    ],
+    "answer": 0,
+    "explanation": "Black liquor holds the lignin and other organics dissolved in cooking plus the spent sodium compounds. After evaporation it burns: the organics supply heat for steam, and the inorganic chemicals leave as a molten smelt that is causticized back into white liquor. It does not bleach or size the pulp, and bark is burned in a separate power boiler.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Kraft recovery cycle",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-090",
+    "question": "A venturi flow loop has a differential pressure transmitter with a 4 to 20 mA output. The range is set so that 20 mA corresponds to a flow of 200 m³/h, and flow varies as the square root of differential pressure. The display scales the current linearly to 0 to 200 m³/h and has no square-root extraction. When the current is 9.76 mA, by how much does the display read below the true flow?",
+    "options": [
+      "42.1 m³/h",
+      "72.0 m³/h",
+      "48.0 m³/h",
+      "120 m³/h"
+    ],
+    "answer": 2,
+    "explanation": "The pressure fraction is (9.76 − 4)/16 = 0.36, so the true flow is 200√0.36 = 120 m³/h. The display shows 200(0.36) = 72 m³/h, which is 48.0 m³/h low. 42.1 m³/h forgets the 4 mA live zero. 72.0 m³/h is the display reading and 120 m³/h the true flow, not the error.",
+    "difficulty": "hard",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Square-root extraction in flow measurement",
+    "category": "problem"
+  },
+  {
+    "id": "ippe-b03-091",
+    "question": "A water-cooled chiller has a chilled water pump, a flow switch and a freeze protection thermostat interlocked with its compressor. What should the start sequence be?",
+    "options": [
+      "Start the compressor, let the freeze thermostat prove temperature, and then start the chilled water pump",
+      "Start the chilled water pump, let the flow switch prove flow, and then allow the compressor to start",
+      "Start the compressor and the pump together, and let the flow switch trip the unit if flow is missing",
+      "Start the freeze thermostat circuit, let it prove flow, and then start the compressor before the pump"
+    ],
+    "answer": 1,
+    "explanation": "The evaporator must have water moving before refrigerant boils in it, or the water can freeze and burst tubes. The pump starts first, and the flow switch contact must close before the compressor is permitted to run. The freeze thermostat stays in the circuit as a backup trip on low water temperature, and it cannot prove flow.",
+    "difficulty": "easy",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Chiller safety interlocks",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-092",
+    "question": "An island grid needs a renewable source that can be dispatched on demand, with no battery or reservoir storage. Which option best meets this?",
+    "options": [
+      "A wind farm sited on the windiest ridge of the island",
+      "A solar farm with panels on single-axis tracking mounts",
+      "A biomass steam plant supplied from a stockpile of fuel",
+      "A run-of-river hydro plant on the island's largest stream"
+    ],
+    "answer": 2,
+    "explanation": "A biomass plant burns stored solid fuel, so its output can be raised or held whenever the operator needs it, and the fuel pile is not electrical or water storage. Wind and solar depend on the weather at the moment, tracking only raises solar yield, and a run-of-river plant follows the stream flow, which drops in the dry season.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Firm and variable renewable resources",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-093",
+    "question": "In English units: a refrigeration machinery room serves a system holding 900 lb of refrigerant. The design basis sizes the emergency fan as Q = 100√G cfm, where G is in lb and equals the system charge plus the largest quantity of refrigerant that the National Building Code rules allow to be stored in that room in approved containers. Take 1 kg = 2.2046 lb. What fan capacity is required?",
+    "options": [
+      "3 000 cfm",
+      "3 230 cfm",
+      "1 760 cfm",
+      "3 480 cfm"
+    ],
+    "answer": 3,
+    "explanation": "The rules allow not more than 140 kg of refrigerant in approved containers in a machine room, which is 308.6 lb. G = 900 + 308.6 = 1 208.6 lb and Q = 100√1 208.6 = 3 480 cfm. 3 000 cfm uses the system charge alone. 3 230 cfm adds 140 as pounds without converting from kilograms. 1 760 cfm uses only the stored refrigerant.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "PME-076 (National Building Code, Sec. 1302)",
+    "category": "problem"
+  },
+  {
+    "id": "ippe-b03-094",
+    "question": "A finned air cooler has water inside a tube of 25 mm outer and 22 mm inner diameter; the section of the bare tube is shown. Per metre of tube there is 0.80 m² of fin surface with fin efficiency 0.85 and 0.070 m² of exposed tube surface between the fins. The air side coefficient is 45 W/m²·K and the water side 1 800 W/m²·K. Neglect wall and fouling resistances. What is the overall coefficient referred to the bare outer tube area of πdo per metre?",
+    "options": [
+      "338 W/m²·K",
+      "379 W/m²·K",
+      "430 W/m²·K",
+      "30.5 W/m²·K"
+    ],
+    "answer": 0,
+    "explanation": "Per metre: inner area = π(0.022) = 0.06912 m²; effective air area = 0.070 + 0.85(0.80) = 0.750 m². Resistances: 1/(1 800 × 0.06912) = 0.00804 and 1/(45 × 0.750) = 0.02963, total 0.03767 K·m/W. Bare area = π(0.025) = 0.07854 m², so U = 1/(0.07854 × 0.03767) = 338 W/m²·K. 379 ignores the fin efficiency. 430 leaves out the water side resistance. 30.5 refers U to the whole outer surface of 0.87 m² and not to the bare tube.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Finned tube overall coefficient",
+    "category": "problem",
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 25,
+        "di": 22
+      },
+      "caption": "Bare tube section"
+    }
+  },
+  {
+    "id": "ippe-b03-095",
+    "question": "The indicator P-v sketch shows a single-stage air compressor with a swept volume of 2.00 L and clearance of 6% of the swept volume. Air in the suction line is at 100 kPa absolute and 27 °C. In the cylinder during intake it is at 95 kPa absolute, and it warms to 47 °C by the end of intake. Discharge is at 600 kPa absolute and the clearance gas re-expands with pv^1.3 constant. Treating new charge and residual gas as one uniform charge, what mass of fresh air is delivered per cycle? (R = 0.287 kJ/kg·K)",
+    "options": [
+      "1.68 g",
+      "1.89 g",
+      "2.07 g",
+      "2.19 g"
+    ],
+    "answer": 0,
+    "explanation": "Clearance volume = 0.12 L. Re-expansion ends at 0.12(600/95)^(1/1.3) = 0.495 L, so new charge fills 2.12 − 0.495 = 1.625 L at 95 kPa and 320 K. m = pV/RT = 95(0.001625)/(0.287 × 320) = 0.00168 kg = 1.68 g. 1.89 g uses line pressure and temperature. 2.07 g uses the swept volume with no re-expansion. 2.19 g counts the whole cylinder volume, clearance included, as new air.",
+    "difficulty": "hard",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Compressor indicator diagram and volumetric efficiency",
+    "category": "problem",
+    "figure": {
+      "type": "cycle",
+      "axes": "Pv",
+      "caption": "Indicator diagram",
+      "states": [
+        {
+          "id": "1",
+          "x": 8.5,
+          "y": 1.6,
+          "label": "95 kPa"
+        },
+        {
+          "id": "2",
+          "x": 3.6,
+          "y": 7.8,
+          "label": "600 kPa"
+        },
+        {
+          "id": "3",
+          "x": 1.4,
+          "y": 7.8
+        },
+        {
+          "id": "4",
+          "x": 3,
+          "y": 1.6
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "bulge": "down"
+        },
+        {
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "bulge": "down"
+        },
+        {
+          "from": "4",
+          "to": "1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-096",
+    "question": "In a binary plant, 100 kg/s of brine (cp = 4.2 kJ/kg·K) enters the heat exchanger at 160 °C and heats an organic fluid in counterflow. The fluid enters as liquid with h = 250 kJ/kg, starts to boil at 110 °C with h = 420 kJ/kg, and leaves as saturated vapor with h = 720 kJ/kg. The smallest temperature difference, 8 K, occurs where the fluid starts to boil. The plot shows the fluid's heating curve. Neglect losses. At the largest fluid flow this pinch allows, at what temperature does the brine leave?",
+    "options": [
+      "81.7 °C",
+      "69.1 °C",
+      "118 °C",
+      "94.2 °C"
+    ],
+    "answer": 3,
+    "explanation": "At the pinch the brine is at 110 + 8 = 118 °C. Above it: fluid flow = 100(4.2)(160 − 118)/(720 − 420) = 58.8 kg/s. Below it the brine gives 58.8(420 − 250) = 9 996 kW, a drop of 23.8 K, so it leaves at 94.2 °C. 81.7 °C lets the brine reach 110 °C at the boiling point with no pinch. 69.1 °C takes the pinch temperature as 102 °C. 118 °C is the brine temperature at the pinch, not at the exit.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Binary cycle pinch point",
+    "category": "problem",
+    "figure": {
+      "type": "plot",
+      "xLabel": "Fluid enthalpy (kJ/kg)",
+      "yLabel": "Fluid temperature (°C)",
+      "series": [
+        {
+          "points": [
+            [
+              250,
+              60
+            ],
+            [
+              420,
+              110
+            ],
+            [
+              720,
+              110
+            ]
+          ],
+          "label": "Organic fluid"
+        }
+      ],
+      "marks": [
+        {
+          "x": 250,
+          "y": 60,
+          "label": "Liquid in"
+        },
+        {
+          "x": 420,
+          "y": 110,
+          "label": "Pinch 8 K"
+        },
+        {
+          "x": 720,
+          "y": 110,
+          "label": "Vapor out"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-097",
+    "question": "The plot gives Willans lines (steam flow against load) of one turbine under throttle governing and under nozzle governing. Both are straight between the end points marked. How much steam per hour does nozzle governing save at a load of 6 MW?",
+    "options": [
+      "1 800 kg/h",
+      "1 200 kg/h",
+      "3 000 kg/h",
+      "600 kg/h"
+    ],
+    "answer": 1,
+    "explanation": "Throttle line: m = 6 000 + 4 000L kg/h, giving 30 000 kg/h at 6 MW. Nozzle line: m = 3 000 + 4 300L, giving 28 800 kg/h. Saving = 1 200 kg/h. 1 800 kg/h multiplies only the slope difference by the load. 3 000 kg/h is the difference at no load. 600 kg/h takes the no-load difference in proportion to the unused load, 3 000(1 − 0.6)/2.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Turbine governing and Willans line",
+    "category": "problem",
+    "figure": {
+      "type": "plot",
+      "xLabel": "Load (MW)",
+      "yLabel": "Steam flow (kg/h)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              6000
+            ],
+            [
+              10,
+              46000
+            ]
+          ],
+          "label": "Throttle"
+        },
+        {
+          "points": [
+            [
+              0,
+              3000
+            ],
+            [
+              10,
+              46000
+            ]
+          ],
+          "label": "Nozzle",
+          "dashed": true
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 6000,
+          "label": "6 000"
+        },
+        {
+          "x": 0,
+          "y": 3000,
+          "label": "3 000"
+        },
+        {
+          "x": 10,
+          "y": 46000,
+          "label": "46 000 at 10 MW"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-098",
+    "question": "The exhaust of a diesel engine passes through a waste heat boiler. The engine develops 2 000 kW of brake power with a brake specific fuel consumption of 0.21 kg/kWh and an air-fuel ratio of 32. Exhaust gas (cp = 1.08 kJ/kg·K) enters at 400 °C and leaves at 180 °C, and 95% of the heat it gives up reaches the water. Feed water has h = 377 kJ/kg and the dry saturated steam at 800 kPa absolute has h = 2 768 kJ/kg. How much steam is produced per hour?",
+    "options": [
+      "1 377 kg/h",
+      "1 528 kg/h",
+      "1 308 kg/h",
+      "1 130 kg/h"
+    ],
+    "answer": 2,
+    "explanation": "Gas flow = fuel × (A/F + 1) = 2 000(0.21)(33)/3 600 = 3.850 kg/s. Heat to water = 3.850(1.08)(220)(0.95) = 869 kW. Steam = 869/(2 768 − 377) = 0.3634 kg/s = 1 308 kg/h. 1 377 kg/h omits the 95%. 1 528 kg/h uses only the latent heat at 800 kPa, about 2 047 kJ/kg, for the heat per kg. 1 130 kg/h takes the feed water enthalpy as zero.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Exhaust heat recovery boiler balance",
+    "category": "problem",
+    "figure": {
+      "type": "plant",
+      "caption": "Exhaust heat recovery",
+      "parts": [
+        {
+          "id": "E",
+          "kind": "engine",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Diesel engine"
+        },
+        {
+          "id": "B",
+          "kind": "boiler",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Waste heat boiler"
+        },
+        {
+          "id": "x",
+          "kind": "out",
+          "at": [
+            3,
+            1
+          ],
+          "label": "Exhaust 180 °C"
+        },
+        {
+          "id": "w",
+          "kind": "in",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Feed water"
+        },
+        {
+          "id": "s",
+          "kind": "out",
+          "at": [
+            2,
+            2
+          ],
+          "label": "Steam 800 kPa"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "E",
+          "to": "B",
+          "state": "400 °C"
+        },
+        {
+          "from": "B",
+          "to": "x"
+        },
+        {
+          "from": "w",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "s"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-099",
+    "question": "A line from a tank to a plant has section A, 300 mm in diameter and 600 m long, in series with section B, 200 mm in diameter and 400 m long, and carries 80 L/s. A second pipe 200 mm in diameter and 400 m long is added in parallel with section B. The available head stays the same, all pipes have the same friction factor, and minor losses are neglected. What is the new flow?",
+    "options": [
+      "105 L/s",
+      "131 L/s",
+      "160 L/s",
+      "214 L/s"
+    ],
+    "answer": 1,
+    "explanation": "Friction head is proportional to LQ²/D⁵. Resistance of A = 600/0.3⁵ = 246 900 and of B = 400/0.2⁵ = 1 250 000. Two equal pipes in parallel have one quarter of the single-pipe resistance, 312 500. Q = 80√((246 900 + 1 250 000)/(246 900 + 312 500)) = 131 L/s. 105 L/s takes the parallel pair as half of B's resistance. 160 L/s ignores section A, so that doubling B's pipe doubles the flow. 214 L/s takes flow inversely proportional to resistance without the square root.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Series and parallel pipes",
+    "category": "problem",
+    "figure": {
+      "type": "hydraulic",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [
+          {
+            "id": "T",
+            "x": 0,
+            "elev": 20,
+            "label": "Tank"
+          },
+          {
+            "id": "P",
+            "x": 10,
+            "elev": 5,
+            "label": "Plant"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "J",
+            "x": 6,
+            "elev": 12,
+            "label": "J"
+          }
+        ],
+        "pipes": [
+          {
+            "from": "T",
+            "to": "J",
+            "label": "A: 300 mm, 600 m"
+          },
+          {
+            "from": "J",
+            "to": "P",
+            "label": "B + new: 200 mm, 400 m each"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-b03-100",
+    "question": "A two-stage evaporative cooler takes outdoor air at 38 °C dry bulb and 22 °C wet bulb. The first, indirect stage has an effectiveness of 70% based on the outdoor wet bulb and adds no moisture. At its outlet the air has a wet bulb of 18.6 °C. The second, direct stage has an effectiveness of 90% based on the wet bulb of the air entering it. What is the final supply dry bulb temperature?",
+    "options": [
+      "22.5 °C",
+      "23.6 °C",
+      "19.4 °C",
+      "12.4 °C"
+    ],
+    "answer": 2,
+    "explanation": "Indirect stage: 38 − 0.70(38 − 22) = 26.8 °C. No moisture is added, so the wet bulb drops to 18.6 °C. Direct stage: 26.8 − 0.90(26.8 − 18.6) = 19.4 °C. 22.5 °C keeps the outdoor wet bulb of 22 °C for the second stage. 23.6 °C uses a single direct stage. 12.4 °C applies both effectiveness values to the original depression of 16 K and adds the drops.",
+    "difficulty": "hard",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Indirect-direct evaporative cooling",
+    "category": "problem",
+    "figure": {
+      "type": "block",
+      "caption": "Two-stage evaporative cooler",
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "input",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Outdoor air"
+        },
+        {
+          "id": "i",
+          "kind": "block",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Indirect 70%"
+        },
+        {
+          "id": "d",
+          "kind": "block",
+          "at": [
+            4,
+            1
+          ],
+          "label": "Direct 90%"
+        },
+        {
+          "id": "s",
+          "kind": "output",
+          "at": [
+            6,
+            1
+          ],
+          "label": "Supply"
+        }
+      ],
+      "links": [
+        {
+          "from": "a",
+          "to": "i",
+          "label": "38/22 °C"
+        },
+        {
+          "from": "i",
+          "to": "d"
+        },
+        {
+          "from": "d",
+          "to": "s"
+        }
+      ]
+    }
   }
 ]

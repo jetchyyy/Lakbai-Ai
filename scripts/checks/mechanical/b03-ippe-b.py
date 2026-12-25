@@ -190,3 +190,69 @@ def ippe_b03_087():
         assert abs(hs / air(T=t, rh=1).h - 1) < 0.005
         total += 1 / (hs - ha)
     return 4.186 * (40 - 30) / 4 * total
+
+
+def ippe_b03_088():
+    lo, hi = 40, 100
+    for _ in range(60):
+        L = (lo + hi) / 2
+        hours = 8760 * (100 - L) / 60
+        lo, hi = (L, hi) if 0.5 * (100 - L) * hours > 43800 else (lo, L)
+    return L
+
+
+def ippe_b03_090():
+    frac = (9.76 - 4) / 16
+    return 200 * sqrt(frac) - 200 * frac
+
+
+def ippe_b03_093():
+    G = 900 + 140 * 2.2046
+    return 100 * sqrt(G)
+
+
+def ippe_b03_094():
+    inner = pi * 0.022
+    outer_eff = 0.070 + 0.85 * 0.80
+    R = 1 / (1800 * inner) + 1 / (45 * outer_eff)
+    return 1 / (R * pi * 0.025)
+
+
+def ippe_b03_095():
+    Vs = 2.00e-3
+    Vc = 0.06 * Vs
+    V4 = Vc * (600 / 95) ** (1 / 1.3)
+    return 95 * (Vs + Vc - V4) / (0.287 * 320) * 1000
+
+
+def ippe_b03_096():
+    pinch = 110 + 8
+    mf = 100 * 4.2 * (160 - pinch) / (720 - 420)
+    return pinch - mf * (420 - 250) / (100 * 4.2)
+
+
+def ippe_b03_097():
+    def line(p0, p1, L):
+        return p0 + (p1 - p0) * L / 10
+    return line(6000, 46000, 6) - line(3000, 46000, 6)
+
+
+def ippe_b03_098():
+    gas = 2000 * 0.21 * (32 + 1) / 3600
+    q = gas * 1.08 * (400 - 180) * 0.95
+    assert abs(saturated(P=800)[1].h / 2768 - 1) < 0.005 and abs(saturated(T=90)[0].h / 377 - 1) < 0.005
+    return q / (2768 - 377) * 3600
+
+
+def ippe_b03_099():
+    A = 600 / 0.3 ** 5
+    B = 400 / 0.2 ** 5
+    par = 1 / (1 / sqrt(B) + 1 / sqrt(B)) ** 2
+    return 80 * sqrt((A + B) / (A + par))
+
+
+def ippe_b03_100():
+    t1 = 38 - 0.70 * (38 - 22)
+    out = air(T=38, wb=22)
+    assert abs(air(T=t1, w=out.w).wb / 18.6 - 1) < 0.005
+    return t1 - 0.90 * (t1 - 18.6)
