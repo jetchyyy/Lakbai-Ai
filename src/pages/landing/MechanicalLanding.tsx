@@ -1,0 +1,190 @@
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Bot, Calculator, CalendarCheck, Cog, Gamepad2, Gift, Layers, ListChecks, MailCheck, ShieldCheck, Sigma, Timer } from 'lucide-react';
+import { LandingShell, type ShellNavItem } from '../../components/landing/LandingShell';
+import { SectionHead } from '../../components/landing/SectionHead';
+import { PricingSection } from '../../components/landing/PricingSection';
+import { usePageTitle, usePublicFeatures, usePublicPlans } from '../../components/landing/publicData';
+import { Reveal, WordRise } from '../../components/landing/motion';
+import { EASE_EXPO } from '../../components/landing/tokens';
+import { MECHANICAL_FACTS, MECHANICAL_SAMPLE } from '../../components/landing/mechanical/mechanicalFacts';
+import { MechanicalDesktop, MechanicalProblem, MechanicalResult } from '../../components/landing/mechanical/MechanicalScreens';
+import { DeviceStage } from '../../components/landing/engineering/DeviceStage';
+import { FaqList, FeatureGrid, PaperCards, PromiseList, ScoreExample, type LandingFeature } from '../../components/landing/engineering/Sections';
+import { WaitlistForm } from '../../components/landing/nursing/WaitlistForm';
+import { ALL_TRACKS } from '../../lib/tracks';
+
+const { passing, minPaper } = ALL_TRACKS.mech.mock;
+
+const NAV: ShellNavItem[] = [
+  { href: '#papers', label: 'Papers' },
+  { href: '#features', label: 'Features' },
+  { href: '#mock-boards', label: 'Mock boards' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#waitlist', label: 'Waitlist' },
+];
+
+const FORMAT_NOTE =
+  "Hours and weights follow PRC's August 2026 program. Item counts follow the board's 2013 table of specifications; we could not confirm the Mathematics count, so 100 is our estimate. Always check PRC's latest program.";
+
+const FEATURES: LandingFeature[] = [
+  { icon: Cog, title: 'Drawings you can read', blurb: 'Steam and refrigeration cycles, plant layouts, gears, shafts and linkages drawn sharp on any screen, light or dark.' },
+  { icon: Sigma, title: 'Worked solutions', blurb: 'Formulas typeset properly, with steps that go from given to formula to answer.' },
+  { icon: ListChecks, title: 'Practice with explanations', blurb: 'Items for all three papers, with an explanation after every answer.', soon: true },
+  { icon: Calculator, title: 'Scientific calculator', blurb: 'Trig, logs and powers inside the app. Keep practising on your PRC-allowed model too.', soon: true },
+  { icon: Timer, title: 'Timed mock boards', blurb: 'Full three-paper sets, each paper with its own timer.', soon: true },
+  { icon: Layers, title: 'Flashcards and glossary', blurb: 'Quick recall for formulas, terms and shop practice.', soon: true },
+  { icon: CalendarCheck, title: 'Study plan', blurb: 'Turn your exam date and daily goal into a day-by-day plan.' },
+  { icon: Gamepad2, title: 'Study games', blurb: 'Short, phone-friendly rounds on concepts, without long computations.' },
+  { icon: Bot, title: 'Ody AI study partner', blurb: 'Ask Ody to explain a solution more simply and suggest what to review next.', soon: true },
+];
+
+const PROMISES = [
+  { icon: MailCheck, text: 'An email when the Mechanical Engineer reviewer opens' },
+  { icon: ShieldCheck, text: 'No account required, just your name and email' },
+  { icon: Gift, text: 'Free plan to start, and one Pro plan covers every license' },
+] as const;
+
+const papersText = MECHANICAL_FACTS.map((p) => `${p.name} (${p.items} items, ${p.hours} hours, ${p.weight}%)`).join('; ');
+
+const FAQ: { q: string; a: string }[] = [
+  { q: 'What is the format of the Mechanical Engineer exam?', a: `Three papers over three days: ${papersText}.` },
+  { q: 'When is the next exam?', a: 'PRC runs it twice a year, in February and August. Check the PRC website for the exact dates and filing deadlines.' },
+  { q: 'Can I start reviewing now?', a: 'Not yet. We are still building the reviewer. Join the waitlist and we will email you when it opens.' },
+  { q: 'Does it cover Certified Plant Mechanic?', a: 'No. This reviewer is for the Mechanical Engineer exam only.' },
+  { q: 'Do I still need my own calculator?', a: 'Yes. Bring and practise on a calculator model that PRC allows. The in-app one is for studying.' },
+];
+
+/** Faint drafting-paper grid behind the hero. */
+const GRID: React.CSSProperties = {
+  backgroundImage:
+    'linear-gradient(to right, rgba(100,116,139,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(100,116,139,0.13) 1px, transparent 1px)',
+  backgroundSize: '32px 32px',
+  maskImage: 'linear-gradient(to bottom, black 40%, transparent)',
+};
+
+const cta = 'group inline-flex items-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition';
+
+/** Public page for the Mechanical Engineer reviewer (/mechanical). */
+export const MechanicalLanding: React.FC = () => {
+  const { plans, offer } = usePublicPlans();
+  const open = Boolean(usePublicFeatures().mechanical);
+  const reduce = useReducedMotion();
+
+  usePageTitle(open ? 'Mechanical Engineer reviewer | Lakbai AI by ODC' : 'Mechanical Engineer reviewer: join the waitlist | Lakbai AI by ODC');
+
+  const enter = (delay: number) => ({
+    initial: reduce ? (false as const) : { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay, ease: EASE_EXPO },
+  });
+
+  return (
+    <LandingShell nav={open ? NAV.filter((n) => n.href !== '#waitlist') : NAV} offer={offer}>
+      <section className="relative max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-14 pb-10">
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={GRID} />
+        <div className="relative text-center max-w-3xl mx-auto">
+          <motion.p {...enter(0.08)} className="mb-3 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#b8470a] dark:text-[#ff8a3d]">
+            Mechanical Engineer exam · {open ? 'Now open' : 'Coming soon'}
+          </motion.p>
+          <h1 className="font-display font-bold text-[2.35rem] leading-[1.08] sm:text-5xl md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
+            <WordRise text="Mechanical review, one worked problem at a time" delay={0.14} />
+          </h1>
+          <motion.p {...enter(0.45)} className="mt-5 text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            Drawings, worked solutions and mock boards for the Mechanical Engineer license exam, with an AI study partner.
+            {open ? '' : ' We are still building it.'}
+          </motion.p>
+          <motion.div {...enter(0.58)} className="mt-5 flex flex-wrap justify-center gap-3">
+            {open ? (
+              <Link to="/signup?license=mech" className={cta}>
+                Start free
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+              </Link>
+            ) : (
+              <a href="#waitlist" className={cta}>
+                Join the waitlist
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+              </a>
+            )}
+          </motion.div>
+        </div>
+        <div className="relative mt-10 md:mt-14">
+          <DeviceStage
+            label="Lakbai AI Mechanical Engineer reviewer: the papers on a laptop, a sample mock board result on one phone and a solved problem with its diagram on another"
+            laptop={<MechanicalDesktop />}
+            left={<MechanicalResult />}
+            right={<MechanicalProblem />}
+          />
+        </div>
+      </section>
+
+      <section id="papers" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <SectionHead eyebrow="Mechanical Engineer exam" title={`Three papers, weighted ${MECHANICAL_FACTS.map((p) => p.weight).join(' / ')}`} tight />
+        <Reveal delay={0.08}>
+          <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">{FORMAT_NOTE}</p>
+        </Reveal>
+        <PaperCards facts={MECHANICAL_FACTS} />
+      </section>
+
+      <section id="features" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <SectionHead eyebrow="What's inside" title="Built for computation, not just recall" tight />
+        <Reveal delay={0.08}>
+          <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">Items marked Soon are still being written or tested.</p>
+        </Reveal>
+        <FeatureGrid features={FEATURES} />
+      </section>
+
+      <section id="mock-boards" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <Reveal from={{ y: 28 }}>
+          <div className="grid lg:grid-cols-2 gap-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 md:p-10">
+            <div>
+              <SectionHead eyebrow={open ? 'Mock boards' : 'Mock boards · Soon'} title="Scored the way the exam is" tight />
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                To pass you need a <strong>{passing}% weighted average</strong> and <strong>no paper below {minPaper}%</strong>. The mock boards
+                apply both rules, with a separate timer for each paper and no answers shown until the paper is done.
+              </p>
+            </div>
+            <ScoreExample sample={MECHANICAL_SAMPLE} />
+          </div>
+        </Reveal>
+      </section>
+
+      <section id="pricing" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+        <SectionHead eyebrow="Pricing" title="Start free. Go Pro when you're ready." />
+        <p className="-mt-4 mb-6 text-sm text-slate-500 dark:text-slate-400">One Pro plan covers every license.</p>
+        <PricingSection plans={plans} />
+      </section>
+
+      {!open && (
+        <section id="waitlist" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+          <Reveal from={{ y: 28 }}>
+            <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 md:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div className="lg:col-span-5 space-y-5">
+                  <div>
+                    <SectionHead eyebrow="Waitlist" title="Join the Mechanical Engineer waitlist" tight />
+                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Leave your details and we&apos;ll email you when the reviewer opens.
+                    </p>
+                  </div>
+                  <PromiseList promises={PROMISES} />
+                </div>
+                <div className="lg:col-span-7 space-y-5">
+                  <WaitlistForm license="mech" />
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
+      <section id="faq" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 pt-12 pb-16">
+        <SectionHead eyebrow="FAQ" title="Questions & answers" />
+        <FaqList items={FAQ} />
+      </section>
+    </LandingShell>
+  );
+};
+
+export default MechanicalLanding;
