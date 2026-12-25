@@ -557,6 +557,8 @@ function check(f: Figure): string[] {
       need(known.size === f.states.length, 'state ids repeat');
       for (const x of f.states) {
         need(statePoint(x, f.states) !== null, `state ${x.id} has no place inside 0 to 10`);
+        const at = statePoint(x, f.states);
+        need(f.axes !== 'psychro' || !at || at[0] > SATURATION_END || at[1] <= saturation(at[0]) + 0.05, `state ${x.id} is above the saturation curve`);
         need(!x.on || (x.on === 'saturation' ? f.axes === 'psychro' : Boolean(f.dome)), `state ${x.id} sits on a curve that is not drawn`);
       }
       for (const p of f.paths ?? []) {

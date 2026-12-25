@@ -43,7 +43,9 @@ export const textWidth = (text: string, size: number) =>
 export function wrap(text: string, size: number, maxWidth: number): string[] {
   const lines: string[] = [];
   let line = '';
-  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+  // a number stays with its unit and "D = ?" stays whole
+  const glued = String(text).trim().replace(/ = /g, '\u00a0=\u00a0').replace(/(\d) (?=[a-zA-ZΩµ°%][\w/²³·]{0,5}(?=[\s,)]|$))/g, '$1\u00a0');
+  for (const word of glued.split(/[ \n\t]+/).filter(Boolean)) {
     const next = line ? `${line} ${word}` : word;
     if (line && textWidth(next, size) > maxWidth) {
       lines.push(line);

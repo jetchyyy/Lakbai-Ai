@@ -15,7 +15,7 @@ export function drawPlant(s: Sheet, f: PlantFigure) {
   const box = (p: PlantFigure['parts'][number]) => {
     const max = Math.max(62, Math.min(104, roomy * 0.95));
     const lines = wrap(p.label ?? PLANT_NAMES[p.kind], SMALL, max - 12);
-    return { lines, max, w: Math.max(24, (Math.min(max, Math.max(...lines.map((l) => textWidth(l, SMALL))) + 14)) / 2), h: Math.max(17, lines.length * 8.5 + 6) };
+    return { lines, max, w: Math.max(24, (Math.max(...lines.map((l) => textWidth(l, SMALL))) + 12) / 2), h: Math.max(17, lines.length * 8.5 + 6) };
   };
   const halfWidth = (p: PlantFigure['parts'][number]) => (OPEN.has(p.kind) ? 4 : ROUND.has(p.kind) || VALVES.has(p.kind) ? 15 : box(p).w);
   const widest = (x: number) => Math.max(...f.parts.filter((p) => p.at[0] === x).map(halfWidth));
@@ -98,7 +98,7 @@ export function drawPlant(s: Sheet, f: PlantFigure) {
   // Several pipes on one side of a part are spaced along that side.
   const faces = new Map<string, number>();
   const uses = new Map<string, number>();
-  type End = { id: string; toward: Pt };
+  type End = { id: string; toward: Pt; shaft?: boolean; far: Pt };
   const side = ({ id, toward }: End) => {
     const d = sub(toward, at.get(id)!);
     const h = half.get(id)!;
@@ -109,19 +109,21 @@ export function drawPlant(s: Sheet, f: PlantFigure) {
     const b = at.get(p.to)!;
     const straight = Math.abs(a.x - b.x) < 1 || Math.abs(a.y - b.y) < 1;
     const bend = straight ? undefined : p.route === 'vh' ? pt(a.x, b.y) : pt(b.x, a.y);
-    return { p, bend, ends: [{ id: p.from, toward: bend ?? b }, { id: p.to, toward: bend ?? a }] as [End, End] };
+    return { p, bend, ends: [{ id: p.from, toward: bend ?? b, shaft: p.shaft, far: b }, { id: p.to, toward: bend ?? a, shaft: p.shaft, far: a }] as [End, End] };
   });
-  for (const r of routes) for (const e of r.ends) faces.set(`${e.id}|${side(e)}`, (faces.get(`${e.id}|${side(e)}`) ?? 0) + 1);
+  for (const r of routes) for (const e of r.ends) if (!e.shaft) faces.set(`${e.id}|${side(e)}`, (faces.get(`${e.id}|${side(e)}`) ?? 0) + 1);
+  const shafts = new Set(routes.flatMap((r) => r.ends.filter((e) => e.shaft).map((e) => `${e.id}|${side(e)}`)));
   const leave = (e: End): Pt => {
     const c = at.get(e.id)!;
     const h = half.get(e.id)!;
     const where = side(e);
     const key = `${e.id}|${where}`;
-    const n = faces.get(key)!;
-    const i = uses.get(key) ?? 0;
-    uses.set(key, i + 1);
+    const n = faces.get(key) ?? 1;
+    const i = e.shaft ? 0 : uses.get(key) ?? 0;
+    if (!e.shaft) uses.set(key, i + 1);
     const free = !OPEN.has(kind.get(e.id)!) && !ROUND.has(kind.get(e.id)!) && !VALVES.has(kind.get(e.id)!);
-    const slide = free ? (i - (n - 1) / 2) * Math.min(16, (2 * (where === 'l' || where === 'r' ? h.y : h.x)) / n) : 0;
+    // a shaft leaves from the middle; a pipe on the same side keeps clear of it
+    const slide = e.shaft ? 0 : free && shafts.has(key) ? (e.far.y < c.y ? -0.6 : 0.6) * h.y : free ? (i - (n - 1) / 2) * Math.min(16, (2 * (where === 'l' || where === 'r' ? h.y : h.x)) / n) : 0;
     if (where === 'r' || where === 'l') return pt(c.x + (where === 'r' ? h.x : -h.x), c.y + slide);
     return pt(c.x + slide, c.y + (where === 'd' ? h.y : -h.y));
   };
