@@ -150,7 +150,7 @@
    "8.57 hp"
   ],
   "answer": 3,
-  "explanation": "Given: P = 6; f = 60 Hz; fr = 3.0 Hz; T = 750 lb·ft\nFormula: ns = 120f/P; s = fr/f; rotor copper loss = s × air-gap power = s × 2πT ns / 33,000\nSubstitution: ns = 1,200 rpm; s = 0.05; rotor speed = 1,140 rpm; air-gap power = 2π(750)(1,200)/33,000 = 171.4 hp; loss = 0.05 × 171.4\nAnswer: 8.57 hp, which is 5% of the air-gap power\n17.1 hp uses 3 pole pairs as 3 poles, a synchronous speed of 2,400 rpm. 163 hp is the mechanical power at rotor speed. 171 hp is the whole air-gap power.",
+  "explanation": "Given: P = 6; f = 60 Hz; fr = 3.0 Hz; T = 750 lb·ft\nFormula: ns = 120f/P; s = fr/f; rotor copper loss = s × air-gap power = s × 2πT ns / 33,000\nSubstitution: ns = 1,200 rpm; s = 0.05; rotor speed = 1,140 rpm; air-gap power = 2π(750)(1,200)/33,000 = 171.4 hp; loss = 0.05 × 171.4\nAnswer: 8.57 hp, which is 5% of the air-gap power\n17.1 hp puts the 3 pole pairs into 120f/P in place of the 6 poles, a synchronous speed of 2,400 rpm. 163 hp is the mechanical power at rotor speed. 171 hp is the whole air-gap power.",
   "difficulty": "medium",
   "topic": "Safety, environment, controls and electrical machines",
   "reference": "Induction motor slip and power flow",
@@ -908,6 +908,344 @@
   "difficulty": "medium",
   "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
   "reference": "Thermal comfort: globe temperature and operative temperature",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-089",
+  "question": "Steam leaves a superheater at 11 MPa, 550°C (h = 3,491.9 kJ/kg) and reaches the turbine throttle at 9 MPa, 480°C (h = 3,336.3 kJ/kg). Actual turbine exhaust enthalpy is 2,275.0 kJ/kg, the condenser leaves saturated liquid at 10 kPa (h = 191.8 kJ/kg), and pump work is 11.1 kJ/kg to the boiler. Charge the boiler with the superheater outlet state and the turbine with the throttle state. What is the cycle thermal efficiency?",
+  "options": [
+   "33.5%",
+   "31.9%",
+   "36.7%",
+   "35.0%"
+  ],
+  "answer": 1,
+  "explanation": "Given: h_sh = 3,491.9; h_throttle = 3,336.3; h_exhaust = 2,275.0; h_f = 191.8; wp = 11.1 kJ/kg\nFormula: η = (w_turbine − wp) / (h_sh − h_boiler inlet), h_boiler inlet = h_f + wp\nSubstitution: net = 3,336.3 − 2,275.0 − 11.1 = 1,050.2; heat = 3,491.9 − 202.9 = 3,289.0\nAnswer: 31.9%\n33.5% charges the boiler with the throttle state. 36.7% charges the turbine with the superheater outlet state. 35.0% uses the superheater outlet for both, with the 2,328.6 kJ/kg exhaust the same turbine would give from that state.",
+  "difficulty": "hard",
+  "topic": "Steam, gas turbine and combined cycle plants",
+  "reference": "Rankine cycle with steam line losses",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ts",
+   "dome": true,
+   "states": [
+    {
+     "id": "a",
+     "x": 7.6,
+     "y": 8.8,
+     "label": "SH out 11 MPa, 550°C"
+    },
+    {
+     "id": "b",
+     "x": 7.3,
+     "y": 8,
+     "label": "throttle 9 MPa, 480°C"
+    },
+    {
+     "id": "2",
+     "x": 7.8,
+     "y": 2
+    },
+    {
+     "id": "3",
+     "y": 2,
+     "on": "liquid"
+    },
+    {
+     "id": "4",
+     "x": 1.3,
+     "y": 2.6
+    }
+   ],
+   "paths": [
+    {
+     "from": "a",
+     "to": "b",
+     "dashed": true
+    },
+    {
+     "from": "b",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "a",
+     "bulge": "down"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-b01-090",
+  "question": "A Bourdon gauge on a pump discharge line is mounted well below the pipe, on a water-filled tube. How does its reading relate to the line pressure at the pipe, and which correction applies?",
+  "options": [
+   "It reads lower than the line pressure; add the pressure of the water column",
+   "It reads the line pressure exactly; the tube length does not matter at all",
+   "It reads higher than the line pressure; add the atmospheric pressure to it",
+   "It reads higher than the line pressure; subtract the pressure of the water column"
+  ],
+  "answer": 3,
+  "explanation": "The water filling the tube adds its own hydrostatic pressure at the lower gauge, so the reading exceeds the pressure at the pipe by ρgh. Subtract that head to get the line pressure.\nA gauge below the line cannot read low. The height difference does matter. Atmospheric pressure converts gauge to absolute pressure and is unrelated to elevation.",
+  "difficulty": "easy",
+  "topic": "Safety, environment, controls and electrical machines",
+  "reference": "Pressure measurement: elevation correction",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-091",
+  "question": "A process plant picks a plate heat exchanger for pasteurizing milk but not for heating a high pressure gas. Which reasoning is sound?",
+  "options": [
+   "Plates open for cleaning and give a close approach, but their gaskets limit the pressure",
+   "Plates give a close approach and high pressure rating, but their surfaces cannot be cleaned",
+   "Plates are bulky for their area but easy to clean, and their gaskets cope with any pressure",
+   "Plates need a wide temperature approach, but their gaskets make high pressure safe to hold"
+  ],
+  "answer": 0,
+  "explanation": "Plate packs can be opened and cleaned, have large area in a small space and approach temperatures of a few degrees, ideal for milk. The elastomer gaskets and thin plates limit pressure and temperature, so high pressure gas goes to shell-and-tube or welded types.\nThe other statements deny cleanability, compactness or close approach, or claim gaskets cope with high pressure, all of which are wrong.",
+  "difficulty": "medium",
+  "topic": "Heat transfer and heat exchangers",
+  "reference": "Heat exchanger selection",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-092",
+  "question": "A food company compares ammonia with halocarbon refrigerants for a new plant. Which statement correctly weighs ammonia?",
+  "options": [
+   "Its toxicity argues against large plants; its low latent heat favours occupied rooms",
+   "Its toxicity argues against occupied rooms; its high latent heat favours large plants",
+   "Its odour hides leaks in occupied rooms; its low latent heat favours large plants",
+   "Its low cost argues against large plants; its high latent heat favours small rooms"
+  ],
+  "answer": 1,
+  "explanation": "Ammonia is toxic and irritating, so it is kept out of occupied spaces, often with a secondary coolant. It has a large latent heat and is cheap, so large industrial plants with trained operators get small mass flows and good efficiency.\nThe other statements reverse the property that suits each use or claim its sharp smell hides leaks, when it actually warns of them.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Refrigerants: ammonia against halocarbons",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-093",
+  "question": "A combined cycle plant burns fuel at 1,000 GJ/h in its gas turbine and 150 GJ/h in supplementary duct burners. The gas turbine delivers 100 MW and the steam turbine 55 MW, and plant auxiliaries take 4 MW. What is the net plant heat rate?",
+  "options": [
+   "6,620 kJ/kWh",
+   "7,420 kJ/kWh",
+   "11,500 kJ/kWh",
+   "7,620 kJ/kWh"
+  ],
+  "answer": 3,
+  "explanation": "Given: fuel 1,000 + 150 GJ/h; output 100 + 55 MW; auxiliaries 4 MW\nFormula: heat rate = total fuel heat per hour / net power in kW\nSubstitution: net = 151,000 kW; heat = 1,150×10⁶ kJ/h; 1,150×10⁶ / 151,000\nAnswer: 7,620 kJ/kWh\n6,620 omits the duct burner fuel. 7,420 uses gross output without deducting auxiliaries. 11,500 divides by the gas turbine output alone.",
+  "difficulty": "medium",
+  "topic": "Steam, gas turbine and combined cycle plants",
+  "reference": "Combined cycle heat rate with supplementary firing",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-094",
+  "question": "A solar farm's monthly statement lists 150,000 kWh exported, 8,000 m² of module area, horizontal irradiation of 128 kWh/m² and plane-of-array irradiation of 140 kWh/m². The module efficiency rating is 18%. The performance ratio is the array's overall efficiency on plane-of-array irradiation divided by the module rating. What is the performance ratio?",
+  "options": [
+   "0.814",
+   "0.744",
+   "0.134",
+   "0.256"
+  ],
+  "answer": 1,
+  "explanation": "Given: 150,000 kWh; 8,000 m²; 140 kWh/m² on the array plane; rating 0.18\nFormula: η_overall = E / (A × H_poa); PR = η_overall / η_module\nSubstitution: η_overall = 150,000/(8,000 × 140) = 0.1339; PR = 0.1339/0.18\nAnswer: 0.744\n0.814 uses the horizontal irradiation. 0.134 is the overall efficiency itself. 0.256 is the share lost, 1 − PR.",
+  "difficulty": "medium",
+  "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+  "reference": "Solar array performance ratio",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-095",
+  "question": "A large hot liquid storage vessel is built like a vacuum flask, with a silvered double wall and an evacuated gap. Which statement assigns the heat loss reduction correctly?",
+  "options": [
+   "The vacuum stops radiation through the gap, and silvering cuts conduction and convection",
+   "The vacuum stops convection only, so radiation crosses and silvering cuts conduction",
+   "The vacuum stops conduction only, so convection crosses and silvering cuts radiation",
+   "The vacuum stops conduction and convection through the gap, and silvering cuts radiation"
+  ],
+  "answer": 3,
+  "explanation": "An evacuated space has almost no gas to conduct or convect heat. Radiation needs no medium and still crosses the gap, so low emissivity silvered surfaces are needed to reduce it.\nThe vacuum cannot stop radiation, and silvering does not cut conduction or convection. A vacuum removes both conduction and convection, not only one.",
+  "difficulty": "easy",
+  "topic": "Heat transfer and heat exchangers",
+  "reference": "Heat transfer modes in a vacuum jacket",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-096",
+  "question": "A gasoline engine has a swept volume of 450 cm³ per cylinder and a clearance volume of 60 cm³. Its indicated thermal efficiency is 30%. What is its efficiency ratio relative to the cold-air Otto cycle (k = 1.4)?",
+  "options": [
+   "52.2%",
+   "54.2%",
+   "57.5%",
+   "17.3%"
+  ],
+  "answer": 0,
+  "explanation": "Given: Vs = 450 cm³; Vc = 60 cm³; ηi = 0.30; k = 1.4\nFormula: r = (Vs + Vc)/Vc; η_Otto = 1 − r^(1−k); ratio = ηi/η_Otto\nSubstitution: r = 8.5; η_Otto = 1 − 8.5^(−0.4) = 0.575; 0.30/0.575\nAnswer: 52.2%\n54.2% uses r = 450/60 = 7.5. 57.5% is the Otto efficiency itself. 17.3% multiplies the two efficiencies instead of dividing.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Otto cycle efficiency ratio",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Pv",
+   "states": [
+    {
+     "id": "1",
+     "x": 8.5,
+     "y": 1.2,
+     "label": "V1 = Vc + 450 cm³"
+    },
+    {
+     "id": "2",
+     "x": 2,
+     "y": 4.6,
+     "label": "Vc = 60 cm³"
+    },
+    {
+     "id": "3",
+     "x": 2,
+     "y": 9.2
+    },
+    {
+     "id": "4",
+     "x": 8.5,
+     "y": 2.8
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "bulge": "down"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-b01-097",
+  "question": "A cold water pipe sweats in the wet season but stays dry in the dry season, although the room is at the same temperature in both. What explains this?",
+  "options": [
+   "The room air's dry bulb temperature sits above the pipe temperature in the wet season",
+   "The room air's relative humidity rises past the pipe's water content in the wet season",
+   "The room air's dew point sits above the pipe surface temperature in the wet season",
+   "The pipe material absorbs more water from the air and releases it in the wet season"
+  ],
+  "answer": 2,
+  "explanation": "Condensation forms when the surface is colder than the dew point of the surrounding air. Moister air in the wet season raises the dew point above the pipe surface temperature; in the dry season it lies below.\nThe dry bulb is unchanged and is above the pipe in both seasons. Relative humidity alone is not compared with the pipe, which has no water content. A metal pipe does not soak up moisture.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Psychrometrics: dew point and condensation",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-098",
+  "question": "An open tank holds a liquid of specific gravity 0.90, and its level is measured from a bottom tap up to 4 m above that tap. A differential pressure transmitter sits 1.5 m below the tap, joined by an impulse line full of the same liquid; its low side is open to air. What is the pressure at the upper end of the calibrated range?",
+  "options": [
+   "48.6 kPa",
+   "35.3 kPa",
+   "22.1 kPa",
+   "54.0 kPa"
+  ],
+  "answer": 0,
+  "explanation": "Given: SG 0.90; level 0 to 4 m; offset 1.5 m\nFormula: p = ρg(h + offset); ρ = 900 kg/m³\nSubstitution: upper value = 900 × 9.81 × 5.5; lower value = 900 × 9.81 × 1.5 = 13.2 kPa\nAnswer: 48.6 kPa (range 13.2 to 48.6 kPa)\n35.3 kPa is the span over 4 m only, without the mounting offset. 22.1 kPa subtracts the offset from the level. 54.0 kPa uses water density.",
+  "difficulty": "hard",
+  "topic": "Safety, environment, controls and electrical machines",
+  "reference": "Level measurement by differential pressure",
+  "category": "problem",
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "pipes",
+    "reservoirs": [
+     {
+      "id": "S",
+      "x": 0,
+      "elev": 5.5,
+      "label": "Liquid SG 0.90, top level"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "B",
+      "x": 2,
+      "elev": 1.5,
+      "label": "Bottom tap"
+     },
+     {
+      "id": "T",
+      "x": 4,
+      "elev": 0,
+      "label": "DP transmitter"
+     }
+    ],
+    "pipes": [
+     {
+      "from": "S",
+      "to": "B",
+      "label": "4 m"
+     },
+     {
+      "from": "B",
+      "to": "T",
+      "label": "1.5 m lower"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "ippe-b01-099",
+  "question": "A gear oil pump displaces 40 cm³ per revolution and turns at 1,500 rpm. It delivers a measured 54 L/min against a pressure rise of 6 MPa, with an input torque of 45 N·m. Internal slip accounts for the lost flow. What is the pump's mechanical efficiency (the torque efficiency, separate from its volumetric efficiency)?",
+  "options": [
+   "76.4%",
+   "90.0%",
+   "68.8%",
+   "84.9%"
+  ],
+  "answer": 3,
+  "explanation": "Given: V = 40×10⁻⁶ m³/rev; N = 1,500 rpm; Q = 54 L/min; Δp = 6 MPa; T = 45 N·m\nFormula: ηv = Q/(VN); ηm = ideal torque/actual torque, ideal torque = Δp V/(2π)\nSubstitution: ηv = 54/60 = 90.0%; ideal torque = 6×10⁶ × 40×10⁻⁶/(2π) = 38.20 N·m; 38.20/45\nAnswer: 84.9%\n76.4% is the overall efficiency, from measured flow. 90.0% is the volumetric efficiency. 68.8% multiplies the overall by the volumetric efficiency.",
+  "difficulty": "hard",
+  "topic": "Pumps, fans, blowers and compressors",
+  "reference": "Positive displacement pump efficiencies",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-100",
+  "question": "A plant manager must either rewind a failed 75 kW motor for ₱90,000, after which its efficiency is 93.0%, or buy a new one for ₱320,000 with 95.4%. The motor drives a 55 kW shaft load for 6,000 h a year at ₱9 per kWh. What is the simple payback of the price difference?",
+  "options": [
+   "3.98 years",
+   "2.86 years",
+   "3.23 years",
+   "2.10 years"
+  ],
+  "answer": 1,
+  "explanation": "Given: 55 kW shaft; η 93.0% and 95.4%; 6,000 h; ₱9/kWh; prices ₱90,000 and ₱320,000\nFormula: saving = P (1/η_rewound − 1/η_new) × h × rate; payback = (320,000 − 90,000)/saving\nSubstitution: saving = 55 × (1.07527 − 1.04822) × 6,000 × 9 = ₱80,340; payback = 230,000/80,340\nAnswer: 2.86 years\n3.98 years uses the whole new price. 3.23 years multiplies shaft power by the efficiency difference of 0.024. 2.10 years uses the 75 kW nameplate instead of the 55 kW load.",
+  "difficulty": "hard",
+  "topic": "Variable load and project feasibility",
+  "reference": "Motor replacement economics",
   "category": "problem"
  }
 ]

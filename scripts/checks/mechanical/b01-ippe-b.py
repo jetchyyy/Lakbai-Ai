@@ -125,3 +125,32 @@ def ippe_b01_088():
     ta, tg, v, D, e = 30, 45, 0.8, 0.15, 0.95
     tr = ((tg + 273)**4 + 1.1e8 * v**0.6 * (tg - ta) / (e * D**0.4))**0.25 - 273
     return 0.7 * ta + 0.3 * tr
+
+def ippe_b01_089():
+    from props import steam
+    ha, hb, h2, hf, wp = 3491.9, 3336.3, 2275.0, 191.8, 11.1
+    a, b = steam(P=11000, T=550), steam(P=9000, T=480)
+    assert abs(ha / a.h - 1) < 0.005 and abs(hb / b.h - 1) < 0.005
+    assert abs(h2 / (b.h - 0.85 * (b.h - steam(P=10, s=b.s).h)) - 1) < 0.005
+    return 100 * (hb - h2 - wp) / (ha - hf - wp)
+
+def ippe_b01_093():
+    return (1000 + 150) * 1e6 / ((100 + 55 - 4) * 1000)
+
+def ippe_b01_094():
+    return 150000 / (8000 * 140) / 0.18
+
+def ippe_b01_096():
+    r = (450 + 60) / 60
+    return 0.30 / (1 - r ** -0.4) * 100
+
+def ippe_b01_098():
+    return 900 * 9.81 * (4 + 1.5) / 1000
+
+def ippe_b01_099():
+    ideal = 6e6 * 40e-6 / (2 * pi)
+    return ideal / 45 * 100
+
+def ippe_b01_100():
+    save = 55 * (1 / 0.93 - 1 / 0.954) * 6000 * 9
+    return (320000 - 90000) / save
