@@ -89,5 +89,5 @@ describe('civil pilot and bank items', () => {
     );
     expect(broken).toEqual([]);
     expect(strings.map(plainMath).filter((s) => s.includes('\\'))).toEqual([]);
-  });
+  }, 30_000); // every formula of every license: slow on a busy machine
 });

@@ -28,3 +28,13 @@ Refrigerant groups and safety classes, refrigerant piping and machine room dimen
 - RA 8495 Sec. 33 and 34 both cover exactly 300 kW.
 - Building Code: a Mechanical Engineer may sign plans for machinery up to 14.9 kW; RA 8495 Sec. 35 requires a PME. Which applies?
 - Clean Air particulate limits need checking against the current DENR rules.
+
+## Questions a licensed mechanical engineer should read first
+
+Every answer below was solved twice and agrees. They depend on a rule, a design factor or a practice we could not confirm in an official copy.
+
+| Paper | Practice question ids |
+|---|---|
+| Industrial and Power Plant | ippe-068, 112, 138, 181, 182, 183, 267, 322 |
+| Machine Design | mdsp-061, 110, 118, 163, 164, 192, 193, 202, 227, 241, 261, 275 |
+| Mathematics, Economics and Basic Sciences (laws, ethics, boiler rules) | mema-194, 199, 200, 201, 202, 203, 205 |
