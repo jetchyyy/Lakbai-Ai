@@ -253,3 +253,82 @@ def mema_200():
 
 def mema_207():
     return 8 + 8 / 4
+
+
+def mema_208():
+    z, a, charge = 26, 56, 3
+    return (a - z) + (z - charge)
+
+
+def mema_209():
+    return _bisect(lambda x: 62.93 * x + 64.93 * (1 - x) - 63.55, 0, 1) * 100
+
+
+def mema_212():
+    moles = 11.0 / (12.0 + 2 * 16.0)
+    return moles * 6.022e23 / 1e23
+
+
+def mema_213():
+    c, h, o = 40.0 / 12.0, 6.7 / 1.01, 53.3 / 16.0
+    emp = 12.0 + round(h / c) * 1.01 + round(o / c) * 16.0
+    return round(h / c) * round(180 / emp)
+
+
+def mema_214():
+    c = 8.80 / 44.0 * 1
+    h = 4.50 / 18.0 * 2
+    return h / c
+
+
+def mema_215():
+    oxide = 0.70 * 500
+    return oxide * (2 * 55.85) / (2 * 55.85 + 3 * 16.00)
+
+
+def mema_216():
+    p = 1200 + 101.325
+    R = 8.314 / 28.0
+    return p * 0.500 / (R * (27 + 273.15))
+
+
+def mema_217():
+    T = 27 + 273.15
+    vm = 8.314 * T / 101.325
+    return 1.96 * vm
+
+
+def mema_218():
+    n_over = 100 * 2.0 / 300.15
+    return n_over * 400.15 / 0.50
+
+
+def mema_219():
+    p_h2 = 101.3 - 3.6
+    n = p_h2 * 1000 * 0.000500 / (8.314 * 300.15)
+    return n * 2.016 * 1000
+
+
+def mema_220():
+    return _bisect(lambda m: sqrt(16 / m) - 0.5, 1, 500)
+
+
+def mema_221():
+    atoms = 8 * 2 + 18 / 2 * 1
+    return atoms / 2
+
+
+def mema_222():
+    kmol = 100 / 170.3
+    return kmol * 12 * 44.0
+
+
+def mema_223():
+    nh3, o2 = 68 / 17.0, 128 / 32.0
+    extent = min(nh3 / 4, o2 / 5)
+    return 4 * extent * 30.0
+
+
+def mema_224():
+    theory = 50 / 100.1 * 56.1
+    return 24 / theory * 100
