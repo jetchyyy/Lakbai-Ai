@@ -9,7 +9,7 @@
    "$-1$"
   ],
   "answer": 0,
-  "explanation": "Given: First student: $b$ is right. Second student: $c$ is right.\nFormula: $b=-(r_1+r_2)$, $c=r_1r_2$\nSubstitution: $b=-(2+8)=-10$; $c=(-9)(-1)=9$; $x^2-10x+9=(x-1)(x-9)$\nAnswer: The larger root = $9$.\n$8$ keeps the first student\\'s larger root, which carries the wrong constant. $-1$ takes $b=+10$, so both roots change sign. $-2$ combines the wrong constant $16$ with $b=+10$, the two miscopied sides.",
+  "explanation": "Given: First student: $b$ is right. Second student: $c$ is right.\nFormula: $b=-(r_1+r_2)$, $c=r_1r_2$\nSubstitution: $b=-(2+8)=-10$; $c=(-9)(-1)=9$; $x^2-10x+9=(x-1)(x-9)$\nAnswer: The larger root = $9$.\n$8$ keeps the first student's larger root, which carries the wrong constant. $-1$ takes $b=+10$, so both roots change sign. $-2$ combines the wrong constant $16$ with $b=+10$, the two miscopied sides.",
   "difficulty": "hard",
   "topic": "Quadratic and simultaneous equations",
   "reference": "Algebra: quadratic equations",
@@ -128,7 +128,7 @@
    "$6.67\\text{ L}$"
   ],
   "answer": 2,
-  "explanation": "Given: $20\\text{ L}$ at $40\\%$; target $55\\%$; same final volume\nFormula: $0.40(20-x)+x=0.55(20)$\nSubstitution: $8+0.6x=11$\nAnswer: $x$ is $5.00\\text{ L}$.\n$6.67\\text{ L}$ adds pure glycol without draining anything. $3.00\\text{ L}$ is just $15\\%$ of $20\\text{ L}$, ignoring the glycol lost in the drained liquid. $7.50\\text{ L}$ writes $8+0.4x=11$, counting only the glycol drained.",
+  "explanation": "Given: $20\\text{ L}$ at $40\\%$; target $55\\%$; same final volume\nFormula: $0.40(20-x)+x=0.55(20)$\nSubstitution: $8+0.6x=11$\nAnswer: $x$ is $5.00\\text{ L}$.\n$6.67\\text{ L}$ adds pure glycol without draining anything. $3.00\\text{ L}$ is just $15\\%$ of $20\\text{ L}$, ignoring the glycol lost in the drained liquid. $7.50\\text{ L}$ writes $8+0.4x=11$, taking each litre exchanged as a net gain of $0.40\\text{ L}$ of glycol instead of $0.60\\text{ L}$.",
   "difficulty": "medium",
   "topic": "Quadratic and simultaneous equations",
   "reference": "Algebra: simultaneous equations",
@@ -205,15 +205,15 @@
  },
  {
   "id": "mema-066",
-  "question": "A rectangular gasket plate has a perimeter of $70\\text{ cm}$ and a diagonal of $25\\text{ cm}$. What is the length of its shorter side?",
+  "question": "For what value of $k$ is one root of $x^2-12x+k=0$ three times the other?",
   "options": [
-   "$20.0\\text{ cm}$",
-   "$12.5\\text{ cm}$",
-   "$15.0\\text{ cm}$",
-   "$17.5\\text{ cm}$"
+   "$9$",
+   "$36$",
+   "$27$",
+   "$48$"
   ],
   "answer": 2,
-  "explanation": "Given: $x+y=35$, $x^2+y^2=625$\nFormula: $2xy=(x+y)^2-(x^2+y^2)$\nSubstitution: $xy=300$; $t^2-35t+300=0$, $t=15$ or $20$\nAnswer: Shorter side = $15.0\\text{ cm}$.\n$20.0\\text{ cm}$ is the longer side. $17.5\\text{ cm}$ assumes a square and takes one quarter of the perimeter. $12.5\\text{ cm}$ takes half of the diagonal.",
+  "explanation": "Given: Roots $r$ and $3r$\nFormula: Sum of roots $=-b/a$, product $=c/a$\nSubstitution: $4r=12$, $r=3$; $k=r(3r)=3(9)$\nAnswer: $k$ is $27$.\n$9$ takes $k$ as the smaller root times itself. $36$ makes the two roots equal at $6$. $48$ sets $3r=12$, so that the larger root alone equals the sum.",
   "difficulty": "medium",
   "topic": "Quadratic and simultaneous equations",
   "reference": "Algebra: simultaneous equations",
@@ -468,7 +468,7 @@
    "$2$"
   ],
   "answer": 1,
-  "explanation": "Given: $2\\cos^2\\theta+3\\sin\\theta=3$\nFormula: $\\cos^2\\theta=1-\\sin^2\\theta$\nSubstitution: $2\\sin^2\\theta-3\\sin\\theta+1=0$, $\\sin\\theta=1/2$ or $1$: $\\theta=30^\\circ,\\ 150^\\circ,\\ 90^\\circ$\nAnswer: Number of solutions = $3$.\n$2$ misses the second-quadrant angle $150^\\circ$ or drops the root $\\sin\\theta=1$. $4$ counts $90^\\circ$ twice as a repeated root. $1$ keeps only $\\sin\\theta=1$.",
+  "explanation": "Given: $2\\cos^2\\theta+3\\sin\\theta=3$\nFormula: $\\cos^2\\theta=1-\\sin^2\\theta$\nSubstitution: $2\\sin^2\\theta-3\\sin\\theta+1=0$, $\\sin\\theta=1/2$ or $1$: $\\theta=30^\\circ,\\ 150^\\circ,\\ 90^\\circ$\nAnswer: Number of solutions = $3$.\n$2$ misses the second-quadrant angle $150^\\circ$. $4$ counts $90^\\circ$ twice as a repeated root. $1$ keeps only $\\sin\\theta=1$.",
   "difficulty": "hard",
   "topic": "Plane trigonometry",
   "reference": "Plane trigonometry: trigonometric equations",
@@ -543,74 +543,61 @@
   "category": "problem",
   "math": true,
   "figure": {
-   "type": "plot",
-   "xLabel": "x (m)",
-   "yLabel": "y (m)",
-   "series": [
-    {
-     "points": [
-      [
-       -0.67,
-       1.67
-      ],
-      [
-       0,
-       0
-      ],
-      [
-       2.5,
-       0
-      ]
-     ]
-    },
-    {
-     "points": [
-      [
-       2.5,
-       0
-      ],
-      [
-       -0.67,
-       1.67
-      ]
-     ],
-     "dashed": true,
-     "label": "third member = ?"
-    }
-   ],
-   "marks": [
-    {
-     "x": 0,
-     "y": 0,
-     "label": "112°"
-    },
-    {
-     "x": 2.5,
-     "y": 0,
-     "label": "end of 2.5 m strut"
-    },
-    {
-     "x": -0.67,
-     "y": 1.67,
-     "label": "end of 1.8 m strut"
-    }
-   ]
+   "type": "survey",
+   "layout": {
+    "kind": "traverse",
+    "north": false,
+    "points": [
+     {
+      "id": "112°",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "P",
+      "x": 2.5,
+      "y": 0
+     },
+     {
+      "id": "Q",
+      "x": -0.67,
+      "y": 1.67
+     }
+    ],
+    "lines": [
+     {
+      "from": "112°",
+      "to": "P",
+      "label": "2.5 m"
+     },
+     {
+      "from": "112°",
+      "to": "Q",
+      "label": "1.8 m"
+     },
+     {
+      "from": "P",
+      "to": "Q",
+      "label": "?"
+     }
+    ]
+   }
   }
  },
  {
   "id": "mema-086",
-  "question": "A triangular gusset has sides of $50\\text{ mm}$, $70\\text{ mm}$ and $90\\text{ mm}$. What is its largest interior angle?",
+  "question": "If $\\sin x+\\cos x=1.2$, what is the value of $\\sin 2x$?",
   "options": [
-   "$95.7^\\circ$",
-   "$33.6^\\circ$",
-   "$84.3^\\circ$",
-   "$50.7^\\circ$"
+   "$0.44$",
+   "$0.22$",
+   "$0.20$",
+   "$1.44$"
   ],
   "answer": 0,
-  "explanation": "Given: $a=50$, $b=70$, $c=90\\text{ mm}$\nFormula: $\\cos C=\\dfrac{a^2+b^2-c^2}{2ab}$, $C$ opposite the longest side\nSubstitution: $\\cos C=(2500+4900-8100)/7000=-0.1$\nAnswer: $C$ is $95.7^\\circ$.\n$84.3^\\circ$ drops the minus sign of the cosine. $50.7^\\circ$ is the angle opposite the $70\\text{ mm}$ side. $33.6^\\circ$ is the angle opposite the $50\\text{ mm}$ side.",
+  "explanation": "Given: $\\sin x+\\cos x=1.2$\nFormula: $(\\sin x+\\cos x)^2=1+\\sin 2x$\nSubstitution: $1.44=1+\\sin 2x$\nAnswer: $\\sin 2x$ is $0.44$.\n$0.22$ is $\\sin x\\cos x$, half of $\\sin 2x$. $0.20$ subtracts $1$ without squaring the sum first. $1.44$ is the square of the sum, with the $1$ not removed.",
   "difficulty": "medium",
   "topic": "Plane trigonometry",
-  "reference": "Plane trigonometry: law of cosines",
+  "reference": "Trigonometry: double angle identities",
   "category": "problem",
   "math": true
  },
@@ -665,48 +652,44 @@
   "category": "problem",
   "math": true,
   "figure": {
-   "type": "plot",
-   "xLabel": "x (m)",
-   "yLabel": "y (m)",
-   "series": [
-    {
-     "points": [
-      [
-       0,
-       0
-      ],
-      [
-       6.2,
-       0
-      ],
-      [
-       1.8,
-       4.45
-      ],
-      [
-       0,
-       0
-      ]
-     ]
-    }
-   ],
-   "marks": [
-    {
-     "x": 0,
-     "y": 0,
-     "label": "68°"
-    },
-    {
-     "x": 6.2,
-     "y": 0,
-     "label": "6.2 m side"
-    },
-    {
-     "x": 1.8,
-     "y": 4.45,
-     "label": "4.8 m side"
-    }
-   ]
+   "type": "survey",
+   "layout": {
+    "kind": "traverse",
+    "north": false,
+    "points": [
+     {
+      "id": "68°",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "P",
+      "x": 6.2,
+      "y": 0
+     },
+     {
+      "id": "Q",
+      "x": 1.8,
+      "y": 4.45
+     }
+    ],
+    "lines": [
+     {
+      "from": "68°",
+      "to": "P",
+      "label": "6.2 m"
+     },
+     {
+      "from": "68°",
+      "to": "Q",
+      "label": "4.8 m"
+     },
+     {
+      "from": "P",
+      "to": "Q"
+     }
+    ]
+   }
   }
  },
  {
@@ -1186,18 +1169,18 @@
  },
  {
   "id": "mema-102",
-  "question": "A sine bar with $100\\text{ mm}$ between roller centres sits on a $38.6\\text{ mm}$ stack of gauge blocks. What angle does it set?",
+  "question": "A rectangular pump room is $8\\text{ m}$ long, $6\\text{ m}$ wide and $5\\text{ m}$ high. A straight cable runs from one floor corner to the diagonally opposite ceiling corner. What angle does it make with the floor?",
   "options": [
-   "$11.1^\\circ$",
-   "$22.7^\\circ$",
-   "$21.1^\\circ$",
-   "$67.3^\\circ$"
+   "$32.0^\\circ$",
+   "$26.6^\\circ$",
+   "$39.8^\\circ$",
+   "$30.0^\\circ$"
   ],
   "answer": 1,
-  "explanation": "Given: $h=38.6\\text{ mm}$, $L=100\\text{ mm}$\nFormula: $\\sin\\theta=h/L$\nSubstitution: $\\theta=\\sin^{-1}(0.386)$\nAnswer: $\\theta$ is $22.7^\\circ$.\n$21.1^\\circ$ takes the bar length as the horizontal side. $67.3^\\circ$ uses the inverse cosine. $11.1^\\circ$ uses $200\\text{ mm}$ for the roller spacing.",
+  "explanation": "Given: Floor $8\\times6\\text{ m}$, height $5\\text{ m}$\nFormula: $\\tan\\theta=\\dfrac{h}{\\sqrt{L^2+W^2}}$\nSubstitution: $\\tan\\theta=5/\\sqrt{64+36}=0.5$\nAnswer: $\\theta$ is $26.6^\\circ$.\n$32.0^\\circ$ uses the $8\\text{ m}$ length as the horizontal run. $39.8^\\circ$ uses the $6\\text{ m}$ width. $30.0^\\circ$ takes $5/10$ as the sine instead of the tangent.",
   "difficulty": "medium",
   "topic": "Plane trigonometry",
-  "reference": "Plane trigonometry: inverse functions",
+  "reference": "Trigonometry: angles in three dimensions",
   "category": "problem",
   "math": true
  },
@@ -1286,48 +1269,44 @@
   "category": "problem",
   "math": true,
   "figure": {
-   "type": "plot",
-   "xLabel": "x (m)",
-   "yLabel": "y (m)",
-   "series": [
-    {
-     "points": [
-      [
-       0,
-       0
-      ],
-      [
-       100,
-       0
-      ],
-      [
-       60.7,
-       114.1
-      ],
-      [
-       0,
-       0
-      ]
-     ]
-    }
-   ],
-   "marks": [
-    {
-     "x": 0,
-     "y": 0,
-     "label": "A 62°"
-    },
-    {
-     "x": 100,
-     "y": 0,
-     "label": "B 71° (AB = 100 m)"
-    },
-    {
-     "x": 60.7,
-     "y": 114.1,
-     "label": "C"
-    }
-   ]
+   "type": "survey",
+   "layout": {
+    "kind": "traverse",
+    "north": false,
+    "points": [
+     {
+      "id": "A 62°",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B 71°",
+      "x": 100,
+      "y": 0
+     },
+     {
+      "id": "C",
+      "x": 60.7,
+      "y": 114.1
+     }
+    ],
+    "lines": [
+     {
+      "from": "A 62°",
+      "to": "B 71°",
+      "label": "100 m"
+     },
+     {
+      "from": "A 62°",
+      "to": "C",
+      "label": "AC = ?"
+     },
+     {
+      "from": "B 71°",
+      "to": "C"
+     }
+    ]
+   }
   }
  },
  {
@@ -1430,39 +1409,7 @@
   "topic": "Analytic geometry and mensuration",
   "reference": "Analytic geometry: distance formula",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "plot",
-   "xLabel": "x (m)",
-   "yLabel": "y (m)",
-   "series": [
-    {
-     "points": [
-      [
-       2,
-       3
-      ],
-      [
-       14,
-       8
-      ]
-     ],
-     "dashed": true
-    }
-   ],
-   "marks": [
-    {
-     "x": 2,
-     "y": 3,
-     "label": "(2, 3)"
-    },
-    {
-     "x": 14,
-     "y": 8,
-     "label": "(14, 8)"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mema-114",
@@ -1592,34 +1539,7 @@
   "topic": "Analytic geometry and mensuration",
   "reference": "Analytic geometry: distance from a point to a line",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "plot",
-   "xLabel": "x (mm)",
-   "yLabel": "y (mm)",
-   "series": [
-    {
-     "points": [
-      [
-       0,
-       37.5
-      ],
-      [
-       50,
-       0
-      ]
-     ],
-     "label": "edge 3x + 4y = 150"
-    }
-   ],
-   "marks": [
-    {
-     "x": 90,
-     "y": 70,
-     "label": "hole (90, 70)"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mema-118",
@@ -1738,194 +1658,7 @@
   "topic": "Analytic geometry and mensuration",
   "reference": "Analytic geometry: parabola",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "plot",
-   "xLabel": "distance from mid-span (m)",
-   "yLabel": "height (m)",
-   "series": [
-    {
-     "points": [
-      [
-       -10.0,
-       0.0
-      ],
-      [
-       -9.5,
-       0.585
-      ],
-      [
-       -9.0,
-       1.14
-      ],
-      [
-       -8.5,
-       1.665
-      ],
-      [
-       -8.0,
-       2.16
-      ],
-      [
-       -7.5,
-       2.625
-      ],
-      [
-       -7.0,
-       3.06
-      ],
-      [
-       -6.5,
-       3.465
-      ],
-      [
-       -6.0,
-       3.84
-      ],
-      [
-       -5.5,
-       4.185
-      ],
-      [
-       -5.0,
-       4.5
-      ],
-      [
-       -4.5,
-       4.785
-      ],
-      [
-       -4.0,
-       5.04
-      ],
-      [
-       -3.5,
-       5.265
-      ],
-      [
-       -3.0,
-       5.46
-      ],
-      [
-       -2.5,
-       5.625
-      ],
-      [
-       -2.0,
-       5.76
-      ],
-      [
-       -1.5,
-       5.865
-      ],
-      [
-       -1.0,
-       5.94
-      ],
-      [
-       -0.5,
-       5.985
-      ],
-      [
-       0.0,
-       6.0
-      ],
-      [
-       0.5,
-       5.985
-      ],
-      [
-       1.0,
-       5.94
-      ],
-      [
-       1.5,
-       5.865
-      ],
-      [
-       2.0,
-       5.76
-      ],
-      [
-       2.5,
-       5.625
-      ],
-      [
-       3.0,
-       5.46
-      ],
-      [
-       3.5,
-       5.265
-      ],
-      [
-       4.0,
-       5.04
-      ],
-      [
-       4.5,
-       4.785
-      ],
-      [
-       5.0,
-       4.5
-      ],
-      [
-       5.5,
-       4.185
-      ],
-      [
-       6.0,
-       3.84
-      ],
-      [
-       6.5,
-       3.465
-      ],
-      [
-       7.0,
-       3.06
-      ],
-      [
-       7.5,
-       2.625
-      ],
-      [
-       8.0,
-       2.16
-      ],
-      [
-       8.5,
-       1.665
-      ],
-      [
-       9.0,
-       1.14
-      ],
-      [
-       9.5,
-       0.585
-      ],
-      [
-       10.0,
-       0.0
-      ]
-     ]
-    }
-   ],
-   "marks": [
-    {
-     "x": 0,
-     "y": 6,
-     "label": "rise 6 m"
-    },
-    {
-     "x": 10,
-     "y": 0,
-     "label": "half span 10 m"
-    }
-   ]
-  }
+  "math": true
  },
  {
   "id": "mema-125",
@@ -2424,13 +2157,13 @@
   "id": "mema-154",
   "question": "A cone, a sphere and a cylinder all have the same radius $r$, and the cone and cylinder have height $2r$. What is the ratio of their volumes, cone to sphere to cylinder?",
   "options": [
-   "1 : 4 : 6",
-   "2 : 3 : 4",
+   "3 : 2 : 3",
+   "1 : 6 : 3",
    "1 : 2 : 3",
-   "1 : 3 : 4"
+   "1 : 4 : 6"
   ],
   "answer": 2,
-  "explanation": "The volumes are $\\tfrac23\\pi r^3$, $\\tfrac43\\pi r^3$ and $2\\pi r^3$, which reduce to $1:2:3$. The other ratios come from a cone without its one third or a sphere with the wrong coefficient.",
+  "explanation": "The volumes are $\\tfrac23\\pi r^3$, $\\tfrac43\\pi r^3$ and $2\\pi r^3$, which reduce to $1:2:3$. $3:2:3$ drops the one third from the cone, $1:6:3$ takes the sphere as $4\\pi r^3$, and $1:4:6$ gives the cone a height of $r$.",
   "difficulty": "medium",
   "topic": "Analytic geometry and mensuration",
   "reference": "Mensuration: solids of revolution",

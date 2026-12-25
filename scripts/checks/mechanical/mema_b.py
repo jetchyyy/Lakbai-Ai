@@ -89,7 +89,9 @@ def mema_065():
 
 
 def mema_066():
-    return _bisect(lambda x: hypot(x, 70 / 2 - x) - 25, 0, 17.5)
+    # roots r and 3r: find r from the sum, then check the equation
+    r = _bisect(lambda t: t + 3 * t - 12, 0, 12)
+    return -(r ** 2 - 12 * r)
 
 
 def mema_067():
@@ -175,10 +177,8 @@ def mema_085():
 
 
 def mema_086():
-    # Place the 90 side on the x axis and take the angle between the two shorter sides.
-    x = (50 ** 2 - 70 ** 2 + 90 ** 2) / 180
-    y = sqrt(50 ** 2 - x * x)
-    return 180 - deg(atan2(y, x) + atan2(y, 90 - x))
+    x = _bisect(lambda t: sin(t) + cos(t) - 1.2, 0, pi / 4)
+    return sin(2 * x)
 
 
 def mema_087():
@@ -247,7 +247,8 @@ def mema_101():
 
 
 def mema_102():
-    return deg(asin(38.6 / 100))
+    end = (8, 6, 5)
+    return deg(asin(end[2] / sqrt(sum(v * v for v in end))))
 
 
 def mema_103():
