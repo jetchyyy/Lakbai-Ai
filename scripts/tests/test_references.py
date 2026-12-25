@@ -17,9 +17,13 @@ class PublicReference(unittest.TestCase):
         self.assertIn('public review materials', ref('PEC-151 (PEC)'))
         self.assertEqual(ref('PEC-262 (RA 11058, s.6)'), 'RA 11058, Sec. 6')
 
+    def test_reads_the_mechanical_sheet(self):
+        self.assertIn('DOLE', ref('PME-009 (OSHS Rule 1162.02)'))
+        self.assertIn('National Building Code', ref('PME-019'))
+
     def test_no_internal_id_is_left_for_any_rule(self):
         for rule in rows():
-            self.assertNotRegex(ref(rule), r'PEC-\d')
+            self.assertNotRegex(ref(rule), r'P(EC|ME)-\d')
             self.assertGreater(len(ref(rule)), 5)
 
 

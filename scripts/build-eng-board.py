@@ -2,13 +2,13 @@
 """Join an engineering mock board's checked slices into the files the app loads.
 
 Usage: python3 scripts/build-eng-board.py 1          # Civil
-       python3 scripts/build-eng-board.py 1 ree      # or rme
+       python3 scripts/build-eng-board.py 1 ree      # or rme, mech
 
 For each paper of the track, reads src/data/mockBoards/<track>/parts/b01-<code>.json, or the halves
 b01-<code>-a.json + b01-<code>-b.json, checks each with scripts/validate-eng-board-slice.py, then writes
 src/data/mockBoards/<track>/board-01/<code>.json sorted by id. Ids are kept as written (answer checks are keyed
-by them). Nothing is written unless every paper passes. Electrical papers must also hold exactly
-the official number of items per topic (`weights` in docs/research/electrical/topics.json).
+by them). Nothing is written unless every paper passes. Electrical and mechanical papers must also hold
+exactly the planned number of items per topic (`weights` in docs/research/<field>/topics.json).
 """
 import json, os, subprocess, sys
 from collections import Counter
@@ -22,7 +22,7 @@ ROOT = Path(os.environ.get('CONTENT_ROOT') or SCRIPTS.parent)
 board = int(sys.argv[1])
 track = sys.argv[2] if len(sys.argv) > 2 else 'civil'
 if not track_papers(track):
-    sys.exit('track must be civil, ree or rme')
+    sys.exit('track must be civil, ree, rme or mech')
 tag = f'b{board:02d}'
 parts = ROOT / f'src/data/mockBoards/{track}/parts'
 papers, failed = {}, False
@@ -55,12 +55,13 @@ if failed:
 for low, (items, size) in papers.items():
     if len(items) != size or len({q['id'] for q in items}) != size:
         sys.exit(f'{low}: needs {size} items with distinct ids (got {len(items)})')
-    if SUBJECTS[low.upper()]['field'] == 'electrical':
-        official = json.loads((ROOT / 'docs/research/electrical/topics.json').read_text())['weights'][low.upper()]
+    field = SUBJECTS[low.upper()]['field']
+    if field != 'civil':
+        official = json.loads((ROOT / f'docs/research/{field}/topics.json').read_text())['weights'][low.upper()]
         got = Counter(q['topic'] for q in items)
         off = [f'{t}: {got[t]} (needs {n})' for t, n in official.items() if got[t] != n]
         if off:
-            sys.exit(f'{low}: topic counts differ from the official table: ' + '; '.join(off))
+            sys.exit(f'{low}: topic counts differ from the plan: ' + '; '.join(off))
 out = ROOT / f'src/data/mockBoards/{track}/board-{board:02d}'
 out.mkdir(parents=True, exist_ok=True)
 for low, (items, _) in papers.items():

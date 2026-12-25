@@ -1,22 +1,24 @@
-"""Turns our internal rule ids (PEC-042) in `reference` into the origin a student may see.
+"""Turns our internal rule ids (PEC-042, PME-042) in `reference` into the origin a student may see.
 
-The ids are row numbers of docs/research/electrical/pec-rules.md and look like code sections, but are not. Part files
+The ids are row numbers of the rule sheets below and look like code sections, but are not. Part files
 keep them for checking; the built files in src/data get the real origin instead.
 """
 import re
 from pathlib import Path
 
-SHEET = Path(__file__).resolve().parent.parent / 'docs/research/electrical/pec-rules.md'
-ID = r'PEC-\d{3}'
+RESEARCH = Path(__file__).resolve().parent.parent / 'docs/research'
+SHEETS = [RESEARCH / 'electrical/pec-rules.md', RESEARCH / 'mechanical/code-rules.md']
+ID = r'(?:PEC|PME)-\d{3}'
 _rows = {}
 
 
 def rows():
     if not _rows:
-        for line in SHEET.read_text().splitlines():
-            if re.match(rf'\| {ID} \|', line):
-                c = [x.strip() for x in line.strip().strip('|').split(' | ')]
-                _rows[c[0]] = dict(section=c[2], edition=c[3], confidence=c[4])
+        for sheet in SHEETS:
+            for line in sheet.read_text().splitlines():
+                if re.match(rf'\| {ID} \|', line):
+                    c = [x.strip() for x in line.strip().strip('|').split(' | ')]
+                    _rows[c[0]] = dict(section=c[2], edition=c[3], confidence=c[4])
     return _rows
 
 
@@ -27,6 +29,12 @@ def origin(rule):
     if edition == 'OSHS':
         number = re.search(r'\d{4}(\.\d+)?', section)
         return 'DOLE Occupational Safety and Health Standards', f'Rule {number.group(0)}' if number else ''
+    if edition == 'NBC IRR 2004':
+        return 'National Building Code rules (2004 revised IRR of PD 1096)', section.replace('s.', 'Sec. ') if section != '-' else ''
+    if edition == 'Fire Code RIRR 2019':
+        return 'Fire Code rules (2019 revised IRR of RA 9514)', section.replace('s.', 'Sec. ') if section != '-' else ''
+    if rule.startswith('PME') and edition == '2008':
+        return 'Philippine Mechanical Engineering Code (2008), as given in public review materials', ''
     if edition == 'practice':
         return 'Engineering practice (not a Philippine rule)', ''
     if edition.startswith('RA '):

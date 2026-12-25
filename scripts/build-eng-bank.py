@@ -7,8 +7,8 @@
   (--blind and --compare also take a questions file, e.g. src/data/mockBoards/civil/parts/b01-cstr-a.json)
   python3 scripts/build-eng-bank.py --compare cstr-a picks.json   # {"cstr-011": "<the exact text of the option>", ...}
 
-A part is scripts/<field>-bank/<stem>/{quizzes,flashcards,glossary,lightning}.json, where <field> is civil or
-electrical (scripts/engineering.py). Its topics, id ranges and counts are in scripts/<field>-bank/plan.json.
+A part is scripts/<field>-bank/<stem>/{quizzes,flashcards,glossary,lightning}.json, where <field> is civil, electrical or
+mechanical (scripts/engineering.py). Its topics, id ranges and counts are in scripts/<field>-bank/plan.json.
 Answer checks: scripts/checks/<field>/<stem with _>.py.
 """
 import json, random, re, subprocess, sys
