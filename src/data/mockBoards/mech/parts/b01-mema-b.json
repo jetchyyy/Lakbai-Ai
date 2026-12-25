@@ -1,0 +1,290 @@
+[
+ {
+  "id": "mema-b01-051",
+  "question": "A linkage angle $x$ lies in the third quadrant and $\\tan x = 4$. What is the value of $\\cos 2x + \\sin 2x$?",
+  "options": [
+   "$-1.35$",
+   "$-0.412$",
+   "$1.35$",
+   "$0.412$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $t = \\tan x = 4$, $x$ in quadrant III\nFormula: $\\cos 2x = \\dfrac{1-t^2}{1+t^2}$, $\\sin 2x = \\dfrac{2t}{1+t^2}$\nSubstitution: $\\cos 2x = -15/17$, $\\sin 2x = 8/17$\nAnswer: $\\cos 2x + \\sin 2x = -7/17 = -0.412$\n$-1.35$ makes $\\sin 2x$ negative because $\\sin x$ and $\\cos x$ are negative, although their product is positive. $1.35$ reverses the numerator of $\\cos 2x$ to $t^2-1$. $0.412$ reverses the sign of the whole numerator.",
+  "difficulty": "medium",
+  "topic": "Plane trigonometry",
+  "reference": "Double-angle identities in terms of tan x",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-052",
+  "question": "A present worth comparison is to be made between a compressor with a 4-year life and another with a 6-year life. The service is needed indefinitely. Which study procedure is correct?",
+  "options": [
+   "Use a 6-year period and count only the single purchase of the 4-year unit within that time",
+   "Use a 4-year period and charge the whole first cost of the 6-year unit with no salvage value",
+   "Use each unit's own life and compare the two present worths directly without any adjustment",
+   "Use a 12-year period and assume each unit is repeatedly replaced with the same cash flows"
+  ],
+  "answer": 3,
+  "explanation": "A present worth comparison must cover equal service. With repeatability, the least common multiple of 4 and 6 years, 12 years, is used: the 4-year unit is bought three times and the 6-year unit twice, each cycle having the same cash flows.\nCounting one purchase of the 4-year unit over 6 years leaves two years with no service. Cutting the period to 4 years with no salvage penalizes the longer-lived unit for value it still has. Comparing over each unit's own life compares unequal amounts of service.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: comparison of alternatives with unequal lives",
+  "category": "theory"
+ },
+ {
+  "id": "mema-b01-053",
+  "question": "In the DC network shown, the 12 Ω resistor dissipates 48 W. What is the source voltage? Neglect the source's internal resistance.",
+  "options": [
+   "54 V",
+   "34 V",
+   "44 V",
+   "24 V"
+  ],
+  "answer": 0,
+  "explanation": "Given: $P_3 = 48\\text{ W}$ in $12\\ \\Omega$, in parallel with $6\\ \\Omega$; $5\\ \\Omega$ in series\nFormula: $V_p = \\sqrt{P R}$, $I = V_p/6 + V_p/12$, $V = 5I + V_p$\nSubstitution: $V_p = \\sqrt{48(12)} = 24\\text{ V}$; $I = 4 + 2 = 6\\text{ A}$\nAnswer: $V = 30 + 24 = 54\\text{ V}$\n34 V sends only the 2 A of the 12 Ω branch through the 5 Ω resistor. 44 V sends only the 4 A of the 6 Ω branch through it. 24 V is just the voltage across the parallel pair.",
+  "difficulty": "medium",
+  "topic": "Physics",
+  "reference": "Ohm's law and Joule's law, series-parallel circuits",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "voltage-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "label": "V = ?"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      3,
+      3
+     ],
+     "label": "5 Ω"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "6 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      3
+     ],
+     "to": [
+      6,
+      3
+     ]
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      6,
+      3
+     ],
+     "to": [
+      6,
+      0
+     ],
+     "label": "12 Ω"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ]
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      6,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mema-b01-054",
+  "question": "Liquid stands in an inverted conical tank (apex down). It is drained until the liquid depth is half the original depth. Draining then continues until half of the liquid volume left at that moment has also been removed. The final depth is what fraction of the original depth?",
+  "options": [
+   "0.397",
+   "0.250",
+   "0.0625",
+   "0.794"
+  ],
+  "answer": 0,
+  "explanation": "Given: depth first halved, then half of the remaining volume removed\nFormula: for similar cones $V \\propto h^3$, so $h_f/H = (V_f/V_0)^{1/3}$\nSubstitution: after the first stage $V = V_0/8$; after the second $V_f = V_0/16$\nAnswer: $h_f/H = (1/16)^{1/3} = 0.397$\n0.250 takes volume proportional to the square of depth (or halves the depth twice). 0.0625 reports the volume fraction as the depth fraction. 0.794 applies only the last halving of volume to the original depth.",
+  "difficulty": "medium",
+  "topic": "Analytic geometry and mensuration",
+  "reference": "Mensuration: similar cones",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-055",
+  "question": "A student finds $x$ in a hydrated salt $\\text{M}\\cdot x\\text{H}_2\\text{O}$ by heating a weighed sample, but stops heating too early. The residue is treated as fully anhydrous, and the hydrate's molar mass is then found as $M_{anhydrous} + 18.02x$. How are the results affected?",
+  "options": [
+   "Both the water count and the hydrate molar mass come out too high",
+   "The water count comes out too low but the molar mass comes out too high",
+   "The water count comes out too high but the molar mass comes out too low",
+   "Both the water count and the hydrate molar mass come out too low"
+  ],
+  "answer": 3,
+  "explanation": "Water left in the residue makes the measured water loss too small and the supposed anhydrous salt too heavy. Moles of water are too low and moles of salt too high, so $x$ is too low. The molar mass $M_{anhydrous} + 18.02x$ uses the known anhydrous value, so it is also too low.\nBoth too high would need extra mass loss, such as spattering. A molar mass that rises while $x$ falls contradicts $M_{anhydrous} + 18.02x$, and a higher water count needs more mass to be lost, not less.",
+  "difficulty": "easy",
+  "topic": "Chemistry",
+  "reference": "Water of crystallization by heating",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mema-b01-056",
+  "question": "On a plant layout (coordinates in m), a straight fence passes through the point (4, 3) and forms with the positive x and y axes a triangle of area 27 m². Its x-intercept is greater than its y-intercept. What is the x-intercept?",
+  "options": [
+   "6.00 m",
+   "4.50 m",
+   "12.0 m",
+   "9.00 m"
+  ],
+  "answer": 2,
+  "explanation": "Given: line $x/a + y/b = 1$ through $(4,3)$; $ab/2 = 27$; $a > b$\nFormula: $4/a + 3/b = 1$, $b = 54/a$\nSubstitution: $4/a + a/18 = 1$ gives $a^2 - 18a + 72 = 0$, so $a = 12$ or $6$\nAnswer: $a = 12.0\\text{ m}$ (with $b = 4.5\\text{ m}$)\n6.00 m is the other root, where the y-intercept of 9 m is the larger. 4.50 m is the y-intercept of the correct line. 9.00 m is the y-intercept of the rejected line.",
+  "difficulty": "medium",
+  "topic": "Analytic geometry and mensuration",
+  "reference": "Intercept form of a line",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-057",
+  "question": "In the expansion of $\\left(2\\sqrt{x} - \\dfrac{1}{x}\\right)^{9}$, what is the numerical coefficient of the term containing $x^{-3}$?",
+  "options": [
+   "$2016$",
+   "$-126$",
+   "$4032$",
+   "$-2016$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $n = 9$, first term $2x^{1/2}$, second term $-x^{-1}$\nFormula: $T_{r+1} = C(9,r)(2x^{1/2})^{9-r}(-x^{-1})^r$\nSubstitution: $(9-r)/2 - r = -3$ gives $r = 5$ (6th term); coefficient $= C(9,5)(2^4)(-1)^5$\nAnswer: $-2016$\n2016 drops the sign of $(-1)^5$. $-126$ omits the factor $2^4$. 4032 takes $r = 4$, one term off.",
+  "difficulty": "medium",
+  "topic": "Algebraic laws, polynomials, exponents and logarithms",
+  "reference": "Binomial theorem, general term",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-058",
+  "question": "A short steel pipe (outside diameter 250 mm, inside diameter 234 mm) is completely filled with concrete and loaded through a rigid cap. $E_s = 200$ GPa and $E_c = 20$ GPa. Allowable compressive stresses are 120 MPa for steel and 8 MPa for concrete. Neglecting buckling and confinement, what is the largest safe axial load?",
+  "options": [
+   "831 kN",
+   "1074 kN",
+   "1246 kN",
+   "730 kN"
+  ],
+  "answer": 0,
+  "explanation": "Given: $A_s = \\pi(250^2-234^2)/4 = 6082\\text{ mm}^2$; $A_c = \\pi(234)^2/4 = 43\\,005\\text{ mm}^2$\nFormula: equal strains give $\\sigma_s = (E_s/E_c)\\sigma_c = 10\\sigma_c$; $P = \\sigma_s A_s + \\sigma_c A_c$\nSubstitution: concrete governs: $\\sigma_c = 8$, $\\sigma_s = 80\\text{ MPa}$; $P = 80(6082) + 8(43\\,005)$\nAnswer: $P = 831\\text{ kN}$\n1074 kN puts both materials at their allowables at once. 1246 kN lets steel govern, which puts 12 MPa on the concrete. 730 kN counts only the steel at 120 MPa.",
+  "difficulty": "medium",
+  "topic": "Strength of materials",
+  "reference": "Composite members in axial compression",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-059",
+  "question": "A plant needs a pump delivering 15 kW of water power. A rented unit costs ₱30,000 per year and has an overall efficiency of 60%. A purchased unit costs ₱320,000, has an 8-year life and ₱20,000 salvage value, needs ₱4,000 per year of maintenance and has an overall efficiency of 75%. Electricity is ₱10 per kWh and money is worth 12% per year. At how many operating hours per year are the two equal in annual cost?",
+  "options": [
+   "656 h",
+   "688 h",
+   "736 h",
+   "230 h"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P = 320\\,000$, $S = 20\\,000$, $n = 8$, $i = 12\\%$; input power $15/\\eta$\nFormula: $(P-S)(A/P) + Si + M + 10(15/0.75)h = R + 10(15/0.60)h$\nSubstitution: $(A/P, 12\\%, 8) = 0.20130$; owned fixed cost $= 60\\,391 + 2400 + 4000 = 66\\,791$; $h = (66\\,791 - 30\\,000)/50$\nAnswer: $h = 736\\text{ h}$\n656 h leaves out the maintenance. 688 h omits the interest on the salvage value. 230 h uses straight-line depreciation with no interest.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Break-even (indifference) analysis with annual worth",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-060",
+  "question": "A maintenance supervisor with no authority to do so signs, in the company's name, a contract to buy a chiller. Under the Civil Code, what is the standing of this contract?",
+  "options": [
+   "Void from the beginning, so the company cannot cure it even by a later ratification",
+   "Unenforceable against the company, but it may be cured by the company's ratification",
+   "Voidable, so it binds the company until a court annuls it in an action it must file",
+   "Rescissible, so it binds the company unless it proves that it suffered economic damage"
+  ],
+  "answer": 1,
+  "explanation": "Under Art. 1403, a contract entered into in another's name without authority is unenforceable. It cannot be enforced against the company unless the company ratifies it, expressly or by accepting its benefits.\nVoid contracts are those with an unlawful or impossible object or cause, or simulated ones. Voidable contracts involve incapacity or vitiated consent. Rescission is a remedy for certain valid contracts that cause lesion or damage, not for lack of authority.",
+  "difficulty": "medium",
+  "topic": "ME law, code, ethics and contracts",
+  "reference": "Civil Code (RA 386), Art. 1403",
+  "category": "theory"
+ },
+ {
+  "id": "mema-b01-061",
+  "question": "A thickness gauge source decays to a stable daughter, and its counter responds only to the parent. The count rate is 4800 counts/s at installation and 3000 counts/s 90 days later; background is negligible. How long after installation will the rate fall to 300 counts/s?",
+  "options": [
+   "441 days",
+   "225 days",
+   "254 days",
+   "531 days"
+  ],
+  "answer": 3,
+  "explanation": "Given: $R_0 = 4800$, $R = 3000$ at $90$ days, target $300$ counts/s\nFormula: $R = R_0 (1/2)^{t/T}$\nSubstitution: $T = 90\\ln 2/\\ln(4800/3000) = 132.7$ days; $t = T\\log_2(4800/300) = 4T$\nAnswer: $t = 531$ days\n441 days counts from the second reading instead of from installation. 225 days assumes a constant drop of 20 counts/s per day. 254 days uses the fraction lost, 0.375, as the fraction remaining.",
+  "difficulty": "hard",
+  "topic": "Chemistry",
+  "reference": "Radioactive decay law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-062",
+  "question": "A mild steel tension test curve has these points in order: A proportional limit, B elastic limit, C yield point, D ultimate strength, E fracture. A specimen is loaded to a point between C and D and then unloaded. What happens?",
+  "options": [
+   "It unloads back down along the same curve to the origin and keeps no permanent set",
+   "It unloads along a straight line aimed at the origin and keeps no permanent set",
+   "It unloads along a line parallel to the strain axis and keeps the whole strain as set",
+   "It unloads along a line parallel to the initial straight part and keeps a permanent set"
+  ],
+  "answer": 3,
+  "explanation": "Beyond the elastic limit B the strain is partly plastic. On unloading, only the elastic part is recovered, along a line with slope $E$, parallel to the initial straight portion, leaving a permanent set.\nRetracing the curve happens only for loading within the elastic range. A line aimed at the origin would mean no plastic strain. Unloading at constant strain would mean that no elastic strain is recovered at all.",
+  "difficulty": "easy",
+  "topic": "Strength of materials",
+  "reference": "Stress-strain diagram of mild steel",
+  "category": "theory",
+  "math": true
+ }
+]
