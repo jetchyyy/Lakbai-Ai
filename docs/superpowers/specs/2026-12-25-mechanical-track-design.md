@@ -1,6 +1,6 @@
 # Mechanical Engineer track: design
 
-Date: 2026-12-25. Status: **draft, waiting for the owner's approval.** Exam facts and sources: `docs/research/mechanical/overview.md`.
+Date: 2026-12-25. Status: approved 2026-12-25 ("build it"), being built. Exam facts and sources: `docs/research/mechanical/overview.md`.
 
 ## Why
 
