@@ -1,0 +1,784 @@
+[
+ {
+  "id": "ippe-001",
+  "question": "A power plant receives fuel oil with a specific gravity of $0.910$ at $15.6^\\circ\\text{C}$. Using $^\\circ\\text{API} = 141.5/SG - 131.5$ and $HHV = 41\\,130 + 139.6\\,^\\circ\\text{API}$ (kJ/kg), what is the higher heating value of the oil?",
+  "options": [
+   "$41\\,257\\text{ kJ/kg}$",
+   "$37\\,780\\text{ kJ/kg}$",
+   "$44\\,480\\text{ kJ/kg}$",
+   "$62\\,837\\text{ kJ/kg}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $SG = 0.910$ at $15.6^\\circ\\text{C}$\nFormula: $^\\circ\\text{API} = 141.5/SG - 131.5$; $HHV = 41\\,130 + 139.6\\,^\\circ\\text{API}$\nSubstitution: $^\\circ\\text{API} = 141.5/0.910 - 131.5 = 23.99$; $HHV = 41\\,130 + 139.6(23.99)$\nAnswer: $HHV = 44\\,480\\text{ kJ/kg}$\n62\\,837 kJ/kg leaves out the 131.5 in the API formula. 41\\,257 kJ/kg puts the specific gravity itself in place of the API gravity. 37\\,780 kJ/kg subtracts the API term instead of adding it.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "ASME fuel oil heating value relation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-002",
+  "question": "A storage tank holds $45\\text{ m}^3$ of fuel oil measured at $55^\\circ\\text{C}$. The oil has a specific gravity of $0.920$ at $15.6^\\circ\\text{C}$, and at temperature $t$ use $SG_t = SG_{15.6}[1 - 0.0007(t - 15.6)]$. What mass of oil is in the tank? Take water as $1\\,000\\text{ kg/m}^3$.",
+  "options": [
+   "$40\\,258\\text{ kg}$",
+   "$42\\,542\\text{ kg}$",
+   "$29\\,982\\text{ kg}$",
+   "$41\\,400\\text{ kg}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $V = 45\\text{ m}^3$ at $55^\\circ\\text{C}$; $SG_{15.6} = 0.920$\nFormula: $SG_t = SG_{15.6}[1 - 0.0007(t - 15.6)]$; $m = 1\\,000\\,SG_t V$\nSubstitution: $SG_{55} = 0.920[1 - 0.0007(39.4)] = 0.8946$; $m = 1\\,000(0.8946)(45)$\nAnswer: $m = 40\\,258\\text{ kg}$\n41\\,400 kg applies no temperature correction. 42\\,542 kg raises the specific gravity with temperature although oil expands and gets lighter. 29\\,982 kg misplaces the decimal, using 0.007 per degree.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Temperature correction of fuel specific gravity",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-003",
+  "question": "The day tank in the diesel plant shown must hold enough fuel for $18\\text{ h}$ of running at a brake output of $800\\text{ kW}$. The brake specific fuel consumption is $0.240\\text{ kg/kWh}$ and the fuel has a specific gravity of $0.870$. Neglecting any reserve and unusable volume, what tank capacity is needed?",
+  "options": [
+   "$3\\,972\\text{ L}$",
+   "$3\\,007\\text{ L}$",
+   "$5\\,297\\text{ L}$",
+   "$3\\,456\\text{ L}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $P = 800\\text{ kW}$; $BSFC = 0.240\\text{ kg/kWh}$; $t = 18\\text{ h}$; $SG = 0.870$\nFormula: $V = \\dfrac{P \\times BSFC \\times t}{\\rho}$\nSubstitution: $m = 800(0.240)(18) = 3\\,456\\text{ kg}$; $V = 3\\,456/0.870$ litres\nAnswer: $V = 3\\,972\\text{ L}$\n3\\,456 L is the fuel mass in kilograms read as litres. 3\\,007 L multiplies the mass by the specific gravity instead of dividing. 5\\,297 L sizes the tank for 24 hours instead of 18.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Diesel plant fuel storage",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plant",
+   "parts": [
+    {
+     "id": "s",
+     "kind": "tank",
+     "at": [
+      0,
+      0
+     ],
+     "label": "Storage"
+    },
+    {
+     "id": "p",
+     "kind": "pump",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "d",
+     "kind": "tank",
+     "at": [
+      2,
+      0
+     ],
+     "label": "Day tank"
+    },
+    {
+     "id": "e",
+     "kind": "engine",
+     "at": [
+      3,
+      0
+     ]
+    },
+    {
+     "id": "g",
+     "kind": "generator",
+     "at": [
+      4,
+      0
+     ]
+    }
+   ],
+   "pipes": [
+    {
+     "from": "s",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "d"
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "state": "18 h supply"
+    },
+    {
+     "from": "e",
+     "to": "g",
+     "shaft": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-004",
+  "question": "A coal has this ultimate analysis by mass: C $72.0\\%$, H $4.8\\%$, O $9.6\\%$, N $1.4\\%$, S $1.2\\%$, ash $11.0\\%$. Using the Dulong formula $HHV = 33\\,820\\,C + 144\\,212\\,(H - O/8) + 9\\,304\\,S$ (kJ/kg, mass fractions), what is the higher heating value?",
+  "options": [
+   "$30\\,519\\text{ kJ/kg}$",
+   "$23\\,597\\text{ kJ/kg}$",
+   "$31\\,384\\text{ kJ/kg}$",
+   "$29\\,654\\text{ kJ/kg}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C = 0.720$; $H = 0.048$; $O = 0.096$; $S = 0.012$\nFormula: $HHV = 33\\,820\\,C + 144\\,212\\,(H - O/8) + 9\\,304\\,S$\nSubstitution: $H - O/8 = 0.048 - 0.012 = 0.036$; $HHV = 33\\,820(0.720) + 144\\,212(0.036) + 9\\,304(0.012)$\nAnswer: $HHV = 29\\,654\\text{ kJ/kg}$\n31\\,384 kJ/kg ignores the hydrogen already combined with the oxygen. 23\\,597 kJ/kg divides the whole bracket $(H - O)$ by 8. 30\\,519 kJ/kg takes O/16 as the combined hydrogen.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Dulong formula",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-005",
+  "question": "As fired, a lignite has a higher heating value of $21\\,000\\text{ kJ/kg}$, contains $5.0\\%$ hydrogen (not counting the hydrogen in its moisture) and $22.0\\%$ moisture. Taking the latent heat of water as $2\\,442\\text{ kJ/kg}$, what is the lower heating value as fired?",
+  "options": [
+   "$19\\,901\\text{ kJ/kg}$",
+   "$20\\,341\\text{ kJ/kg}$",
+   "$19\\,364\\text{ kJ/kg}$",
+   "$22\\,636\\text{ kJ/kg}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $HHV = 21\\,000\\text{ kJ/kg}$; $H = 0.050$; $M = 0.220$\nFormula: $LHV = HHV - (9H + M)(2\\,442)$\nSubstitution: water per kg coal $= 9(0.050) + 0.220 = 0.670\\text{ kg}$; $LHV = 21\\,000 - 0.670(2\\,442)$\nAnswer: $LHV = 19\\,364\\text{ kJ/kg}$\n19\\,901 kJ/kg forgets to evaporate the moisture already in the coal. 20\\,341 kJ/kg uses the hydrogen mass itself instead of the 9 kg of water each kilogram of hydrogen forms. 22\\,636 kJ/kg adds the latent heat to the higher value.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Higher and lower heating values",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-006",
+  "question": "A coal contains, by mass, $66\\%$ carbon, $4.5\\%$ hydrogen, $8.0\\%$ oxygen and $3.0\\%$ sulfur, the rest being nitrogen, moisture and ash. Using $A/F = 11.5\\,C + 34.5\\,(H - O/8) + 4.3\\,S$, what is the theoretical air required per kilogram of coal?",
+  "options": [
+   "$9.83\\text{ kg/kg}$",
+   "$9.27\\text{ kg/kg}$",
+   "$2.07\\text{ kg/kg}$",
+   "$8.93\\text{ kg/kg}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C = 0.66$; $H = 0.045$; $O = 0.080$; $S = 0.030$\nFormula: $A/F = 11.5\\,C + 34.5\\,(H - O/8) + 4.3\\,S$\nSubstitution: $11.5(0.66) + 34.5(0.045 - 0.010) + 4.3(0.030)$\nAnswer: $A/F = 8.93\\text{ kg/kg}$\n9.27 kg/kg does not remove the hydrogen tied to the fuel's oxygen. 9.83 kg/kg gives sulfur the hydrogen coefficient. 2.07 kg/kg is the theoretical oxygen, not air.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Theoretical air from ultimate analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-007",
+  "question": "An engine burns $180\\text{ kg/h}$ of a fuel taken as $C_{12}H_{26}$ with $60\\%$ excess air. For a hydrocarbon $C_nH_m$ use a theoretical air-fuel ratio of $137.3\\,(n + m/4)/(12n + m)$ by mass. What mass of air is supplied per hour?",
+  "options": [
+   "$6\\,724\\text{ kg/h}$",
+   "$2\\,689\\text{ kg/h}$",
+   "$1\\,614\\text{ kg/h}$",
+   "$4\\,303\\text{ kg/h}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\dot m_f = 180\\text{ kg/h}$; $n = 12$; $m = 26$; excess air $60\\%$\nFormula: $(A/F)_{th} = \\dfrac{137.3\\,(n + m/4)}{12n + m}$; $\\dot m_a = (1 + e)(A/F)_{th}\\,\\dot m_f$\nSubstitution: $(A/F)_{th} = 137.3(18.5)/170 = 14.941$; $\\dot m_a = 1.60(14.941)(180)$\nAnswer: $\\dot m_a = 4\\,303\\text{ kg/h}$\n2\\,689 kg/h is the theoretical air only. 1\\,614 kg/h is only the excess part. 6\\,724 kg/h divides by $1 - e$ instead of multiplying by $1 + e$.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Hydrocarbon combustion air",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-008",
+  "question": "A boiler burns $5\\,000\\text{ kg/h}$ of coal containing C $70\\%$, H $4.5\\%$, O $7.0\\%$, N $1.5\\%$, S $1.5\\%$, moisture $5.0\\%$ and ash $10.5\\%$, with $30\\%$ excess air. Take the theoretical air as $11.5\\,C + 34.5\\,(H - O/8) + 4.3\\,S$ kg per kg of coal. If all the carbon burns and none is lost with the refuse, what mass flow of flue gas leaves the furnace?",
+  "options": [
+   "$65\\,348\\text{ kg/h}$",
+   "$60\\,873\\text{ kg/h}$",
+   "$51\\,301\\text{ kg/h}$",
+   "$67\\,310\\text{ kg/h}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: coal $5\\,000\\text{ kg/h}$; ash $0.105$; excess air $30\\%$\nFormula: $(A/F)_a = 1.30\\,(A/F)_{th}$; $\\dot m_g = \\dot m_f\\,[(A/F)_a + 1 - \\text{ash}]$\nSubstitution: $(A/F)_{th} = 9.365$; $(A/F)_a = 12.175$; $\\dot m_g = 5\\,000(12.175 + 1 - 0.105)$\nAnswer: $\\dot m_g = 65\\,348\\text{ kg/h}$\n67\\,310 kg/h counts all the hydrogen as needing air, ignoring the fuel's own oxygen. 51\\,301 kg/h uses theoretical air and forgets the excess. 60\\,873 kg/h counts only the air and leaves out the fuel that becomes gas.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Flue gas mass balance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-009",
+  "question": "An Orsat analysis of dry flue gas reads $13.0\\%$ CO$_2$, $5.5\\%$ O$_2$, $0.4\\%$ CO and $81.1\\%$ N$_2$ by volume. Neglecting nitrogen in the fuel and using excess air $= \\dfrac{O_2 - CO/2}{0.264\\,N_2 - (O_2 - CO/2)}$, what is the percent excess air?",
+  "options": [
+   "$34.6\\%$",
+   "$35.5\\%$",
+   "$24.8\\%$",
+   "$32.9\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $O_2 = 5.5\\%$; $CO = 0.4\\%$; $N_2 = 81.1\\%$\nFormula: $e = \\dfrac{O_2 - CO/2}{0.264\\,N_2 - (O_2 - CO/2)}$\nSubstitution: $O_2 - CO/2 = 5.3$; $0.264(81.1) = 21.41$; $e = 5.3/(21.41 - 5.3)$\nAnswer: $e = 32.9\\%$\n34.6% does not allow for the oxygen still needed to burn the CO. 24.8% leaves the second term out of the denominator. 35.5% uses the shortcut $O_2/(21 - O_2)$, which ignores both the CO and the measured nitrogen.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Orsat analysis and excess air",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-010",
+  "question": "A coal sample has an as-received heating value of $24\\,600\\text{ kJ/kg}$ with $12\\%$ moisture and $14\\%$ ash. What is its heating value on a dry, ash-free basis?",
+  "options": [
+   "$28\\,605\\text{ kJ/kg}$",
+   "$33\\,243\\text{ kJ/kg}$",
+   "$27\\,955\\text{ kJ/kg}$",
+   "$18\\,204\\text{ kJ/kg}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $HV_{ar} = 24\\,600\\text{ kJ/kg}$; moisture $0.12$; ash $0.14$\nFormula: $HV_{daf} = \\dfrac{HV_{ar}}{1 - M - A}$\nSubstitution: $24\\,600/(1 - 0.12 - 0.14) = 24\\,600/0.74$\nAnswer: $HV_{daf} = 33\\,243\\text{ kJ/kg}$\n27\\,955 kJ/kg is the dry basis, which still carries the ash. 28\\,605 kJ/kg removes the ash but keeps the moisture. 18\\,204 kJ/kg multiplies by the combustible fraction instead of dividing.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Coal analysis bases",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-011",
+  "question": "A proximate analysis of coal as received gives $9.0\\%$ moisture, $31.0\\%$ volatile matter and $11.0\\%$ ash. What is the fixed carbon on a dry basis?",
+  "options": [
+   "$53.8\\%$",
+   "$49.0\\%$",
+   "$58.0\\%$",
+   "$61.2\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $M = 9.0\\%$; $VM = 31.0\\%$; $A = 11.0\\%$\nFormula: $FC = 100 - M - VM - A$; $FC_{dry} = FC/(1 - M)$\nSubstitution: $FC = 100 - 9 - 31 - 11 = 49.0\\%$; $FC_{dry} = 49.0/0.91$\nAnswer: $FC_{dry} = 53.8\\%$\n49.0% is the as-received value. 61.2% converts to a dry, ash-free basis. 58.0% leaves the moisture inside the fixed carbon.",
+  "difficulty": "easy",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Proximate analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-012",
+  "question": "A six-cylinder, four-stroke diesel engine with $170\\text{ mm}$ bore and $220\\text{ mm}$ stroke holds a torque of $4\\,800\\text{ N}\\cdot\\text{m}$ at $1\\,200\\text{ rpm}$ on a dynamometer. What is its brake mean effective pressure?",
+  "options": [
+   "$1\\,007\\text{ kPa}$",
+   "$2\\,013\\text{ kPa}$",
+   "$320\\text{ kPa}$",
+   "$12\\,079\\text{ kPa}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $T = 4\\,800\\text{ N}\\cdot\\text{m}$; $N = 1\\,200\\text{ rpm}$; $D = 0.170\\text{ m}$; $L = 0.220\\text{ m}$; 6 cylinders, 4-stroke\nFormula: $BP = 2\\pi TN$; $V_D = \\dfrac{\\pi}{4}D^2 L\\,n\\,\\dfrac{N}{2}$; $p_{mb} = BP/V_D$\nSubstitution: $BP = 603.2\\text{ kW}$; $V_D = 0.2996\\text{ m}^3/\\text{s}$ with $N/2 = 10$ rev/s\nAnswer: $p_{mb} = 2\\,013\\text{ kPa}$\n1\\,007 kPa uses every revolution as a power stroke, as for a two-stroke engine. 12\\,079 kPa leaves the number of cylinders out of the displacement. 320 kPa computes power as $TN$ without the factor $2\\pi$.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Engine performance: bmep",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-013",
+  "question": "An eight-cylinder, four-stroke diesel engine is to deliver $900\\text{ kW}$ brake at $720\\text{ rpm}$ with a brake mean effective pressure of $1\\,100\\text{ kPa}$. If the stroke is $1.3$ times the bore, what bore is required?",
+  "options": [
+   "$203\\text{ mm}$",
+   "$256\\text{ mm}$",
+   "$332\\text{ mm}$",
+   "$511\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $BP = 900\\text{ kW}$; $p_{mb} = 1\\,100\\text{ kPa}$; $N = 720\\text{ rpm}$; 8 cylinders; $L = 1.3D$\nFormula: $BP = p_{mb}\\,\\dfrac{\\pi}{4}D^2 (1.3D)\\,n\\,\\dfrac{N}{2(60)}$\nSubstitution: $900 = 1\\,100(\\pi/4)(1.3)(8)(6)\\,D^3$, so $D^3 = 0.01669\\text{ m}^3$\nAnswer: $D = 256\\text{ mm}$\n203 mm counts a power stroke every revolution. 511 mm sizes one cylinder to give the whole output. 332 mm is the stroke, not the bore.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Engine sizing from bmep",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-014",
+  "question": "A six-cylinder, four-stroke diesel engine has a $5.0\\text{ in}$ bore and a $6.0\\text{ in}$ stroke. At $1\\,800\\text{ rpm}$ a flow meter at the inlet reads $330\\text{ ft}^3/\\text{min}$ of air at intake conditions. What is the volumetric efficiency?",
+  "options": [
+   "$89.6\\%$",
+   "$70.4\\%$",
+   "$74.7\\%$",
+   "$44.8\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $D = 5\\text{ in}$; $L = 6\\text{ in}$; 6 cylinders; $N = 1\\,800\\text{ rpm}$; $\\dot V_a = 330\\text{ cfm}$\nFormula: $V_D = \\dfrac{\\pi}{4}D^2 L\\,n\\,\\dfrac{N}{2}$; $\\eta_v = \\dot V_a / V_D$\nSubstitution: $V_D = 0.7854(25)(6)(6)(900)/1\\,728 = 368.2\\text{ cfm}$; $\\eta_v = 330/368.2$\nAnswer: $\\eta_v = 89.6\\%$\n44.8% divides by the displacement of a two-stroke engine. 70.4% drops the $\\pi/4$, using $D^2 L$ as the cylinder volume. 74.7% swaps the bore and the stroke.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Volumetric efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-015",
+  "question": "The indicator card sketched is typical of a four-cylinder, four-stroke diesel engine ($250\\text{ mm}$ bore, $300\\text{ mm}$ stroke, $450\\text{ rpm}$). The cards average $1\\,850\\text{ mm}^2$ in net area and $75\\text{ mm}$ in length, taken with a spring scale of $45\\text{ kPa}$ per mm of height. The measured brake power is $215\\text{ kW}$. What is the friction power?",
+  "options": [
+   "$30.2\\text{ kW}$",
+   "$245.2\\text{ kW}$",
+   "$92.4\\text{ kW}$",
+   "$275.4\\text{ kW}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $A = 1\\,850\\text{ mm}^2$; $l = 75\\text{ mm}$; scale $45\\text{ kPa/mm}$; $BP = 215\\text{ kW}$\nFormula: $p_{mi} = (A/l)\\times$ scale; $IP = p_{mi}\\,\\dfrac{\\pi}{4}D^2L\\,n\\,\\dfrac{N}{2(60)}$; $FP = IP - BP$\nSubstitution: $p_{mi} = 1\\,110\\text{ kPa}$; $V_D = 0.22089\\text{ m}^3/\\text{s}$; $IP = 245.2\\text{ kW}$\nAnswer: $FP = 30.2\\text{ kW}$\n275.4 kW uses a power stroke every revolution before subtracting. 245.2 kW is the indicated power itself. 92.4 kW uses a power stroke in only one revolution of four, halving the indicated power, and reverses the subtraction.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Indicated power and friction power",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "cycle",
+   "axes": "Pv",
+   "states": [
+    {
+     "id": "1",
+     "x": 8.5,
+     "y": 1.2
+    },
+    {
+     "id": "2",
+     "x": 1.6,
+     "y": 8
+    },
+    {
+     "id": "3",
+     "x": 3.2,
+     "y": 8
+    },
+    {
+     "id": "4",
+     "x": 8.5,
+     "y": 2.8
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "bulge": "down"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-016",
+  "question": "During a test a diesel engine developing $320\\text{ kW}$ brake uses $12.5\\text{ kg}$ of fuel in $9.0\\text{ min}$. The fuel has a lower heating value of $42\\,700\\text{ kJ/kg}$ and a higher heating value of $45\\,600\\text{ kJ/kg}$, and the engine drives a generator of $90\\%$ efficiency. What is the brake thermal efficiency based on the lower heating value?",
+  "options": [
+   "$30.3\\%$",
+   "$36.0\\%$",
+   "$32.4\\%$",
+   "$29.1\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $BP = 320\\text{ kW}$; $12.5\\text{ kg}$ in $9.0\\text{ min}$; $LHV = 42\\,700\\text{ kJ/kg}$\nFormula: $\\eta_b = \\dfrac{BP}{\\dot m_f\\,LHV}$\nSubstitution: $\\dot m_f = 12.5/540 = 0.02315\\text{ kg/s}$; $\\eta_b = 320/(0.02315 \\times 42\\,700)$\nAnswer: $\\eta_b = 32.4\\%$\n30.3% uses the higher heating value although the lower one is asked. 29.1% is the overall efficiency to the generator terminals, not the brake efficiency. 36.0% divides by the generator efficiency, as if 320 kW were the electrical output.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Brake thermal efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-017",
+  "question": "In one day a diesel power station sends out $21\\,600\\text{ kWh}$ and burns $5\\,400\\text{ L}$ of fuel with a specific gravity of $0.860$ and a higher heating value of $45\\,000\\text{ kJ/kg}$. What is the station heat rate on a higher heating value basis?",
+  "options": [
+   "$11\\,250\\text{ kJ/kWh}$",
+   "$8\\,320\\text{ kJ/kWh}$",
+   "$8\\,708\\text{ kJ/kWh}$",
+   "$9\\,675\\text{ kJ/kWh}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $E = 21\\,600\\text{ kWh}$; $V = 5\\,400\\text{ L}$; $SG = 0.860$; $HHV = 45\\,000\\text{ kJ/kg}$\nFormula: heat rate $= \\dfrac{m_f\\,HHV}{E}$\nSubstitution: $m_f = 5\\,400(0.860) = 4\\,644\\text{ kg}$; heat rate $= 4\\,644(45\\,000)/21\\,600$\nAnswer: 9\\,675 kJ/kWh\n11\\,250 kJ/kWh treats the litres as kilograms. 8\\,320 kJ/kWh applies the specific gravity twice. 8\\,708 kJ/kWh multiplies by a 90% generator efficiency, although the kWh sent out already includes it.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Station heat rate",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-018",
+  "question": "A diesel engine produces $600\\text{ kW}$ brake with a brake thermal efficiency of $36\\%$. A heat balance shows that $28\\%$ of the fuel energy goes to the jacket water. How much heat must the jacket-water cooler reject?",
+  "options": [
+   "$299\\text{ kW}$",
+   "$1\\,067\\text{ kW}$",
+   "$467\\text{ kW}$",
+   "$168\\text{ kW}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $BP = 600\\text{ kW}$; $\\eta_b = 0.36$; jacket share $28\\%$ of fuel energy\nFormula: $Q_f = BP/\\eta_b$; $Q_j = 0.28\\,Q_f$\nSubstitution: $Q_f = 600/0.36 = 1\\,666.7\\text{ kW}$; $Q_j = 0.28(1\\,666.7)$\nAnswer: $Q_j = 467\\text{ kW}$\n168 kW takes 28% of the brake power. 299 kW takes 28% of only the heat that did not become work. 1\\,067 kW is all the losses together, including exhaust and radiation.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Diesel engine heat balance",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "plant",
+   "parts": [
+    {
+     "id": "e",
+     "kind": "engine",
+     "at": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "g",
+     "kind": "generator",
+     "at": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": "x",
+     "kind": "heat-exchanger",
+     "at": [
+      0,
+      0
+     ],
+     "label": "Jacket cooler"
+    },
+    {
+     "id": "p",
+     "kind": "pump",
+     "at": [
+      1,
+      0
+     ]
+    }
+   ],
+   "pipes": [
+    {
+     "from": "e",
+     "to": "g",
+     "shaft": true
+    },
+    {
+     "from": "e",
+     "to": "x",
+     "state": "hot water"
+    },
+    {
+     "from": "x",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "e",
+     "route": "vh"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-019",
+  "question": "An engine gives up $480\\text{ kW}$ to its jacket water. The water enters the engine at $68^\\circ\\text{C}$ and must leave at no more than $79^\\circ\\text{C}$. Taking $c_p = 4.187\\text{ kJ/kg}\\cdot\\text{K}$ and a density of $1\\,000\\text{ kg/m}^3$, what minimum water circulation is needed?",
+  "options": [
+   "$0.6\\text{ m}^3/\\text{h}$",
+   "$37.5\\text{ m}^3/\\text{h}$",
+   "$5.2\\text{ m}^3/\\text{h}$",
+   "$156.3\\text{ m}^3/\\text{h}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $Q = 480\\text{ kW}$; $68^\\circ\\text{C}$ to $79^\\circ\\text{C}$; $c_p = 4.187\\text{ kJ/kg}\\cdot\\text{K}$\nFormula: $\\dot m = Q/(c_p \\Delta T)$; $\\dot V = \\dot m/\\rho$\nSubstitution: $\\dot m = 480/(4.187 \\times 11) = 10.42\\text{ kg/s}$; $\\dot V = 10.42(3\\,600)/1\\,000$\nAnswer: $\\dot V = 37.5\\text{ m}^3/\\text{h}$\n5.2 m³/h uses the outlet temperature instead of the rise. 0.6 m³/h is the flow per minute reported as per hour. 156.3 m³/h uses the specific heat of air, 1.005, instead of water.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Jacket water circulation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-020",
+  "question": "A diesel engine is rated $1\\,000\\text{ kW}$ at $101.325\\text{ kPa}$ and $25^\\circ\\text{C}$. It is installed $2\\,000\\text{ m}$ above sea level where the air temperature is $42^\\circ\\text{C}$. Take the pressure to fall $83.312\\text{ mm Hg}$ per $1\\,000\\text{ m}$ ($1\\text{ mm Hg} = 0.133322\\text{ kPa}$) and the power to vary as $(p/p_0)\\sqrt{T_0/T}$. What power can be expected?",
+  "options": [
+   "$602\\text{ kW}$",
+   "$781\\text{ kW}$",
+   "$759\\text{ kW}$",
+   "$803\\text{ kW}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P_0 = 1\\,000\\text{ kW}$ at $101.325\\text{ kPa}$, $298.15\\text{ K}$; altitude $2\\,000\\text{ m}$; $T = 315.15\\text{ K}$\nFormula: $p = p_0 - \\Delta p$; $P = P_0 (p/p_0)\\sqrt{T_0/T}$\nSubstitution: $\\Delta p = 2(83.312)(0.133322) = 22.21\\text{ kPa}$, so $p = 79.11\\text{ kPa}$; $P = 1\\,000(79.11/101.325)\\sqrt{298.15/315.15}$\nAnswer: $P = 759\\text{ kW}$\n781 kW corrects for pressure only. 602 kW puts Celsius temperatures in the square root. 803 kW inverts the temperature ratio, raising the power on a hotter day.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Altitude derating of engines",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "ippe-021",
+  "question": "The ideal cycle shown is for a gasoline engine whose clearance volume is $7.5\\%$ of the piston displacement. Under the cold-air standard ($k = 1.4$), what is its thermal efficiency?",
+  "options": [
+   "$65.5\\%$",
+   "$53.3\\%$",
+   "$97.6\\%$",
+   "$55.3\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $c = 0.075$; $k = 1.4$\nFormula: $r = \\dfrac{1 + c}{c}$; $\\eta = 1 - \\dfrac{1}{r^{k-1}}$\nSubstitution: $r = 1.075/0.075 = 14.33$; $\\eta = 1 - 14.33^{-0.4}$\nAnswer: $\\eta = 65.5\\%$\n55.3% uses the clearance percentage, 7.5, as the compression ratio. 97.6% raises $r$ to $k$ instead of $k - 1$. 53.3% uses the pressure-ratio exponent $(k-1)/k$ with the volume ratio.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Otto cycle air standard",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "cycle",
+   "axes": "Pv",
+   "states": [
+    {
+     "id": "1",
+     "x": 8.5,
+     "y": 1.2
+    },
+    {
+     "id": "2",
+     "x": 2,
+     "y": 4.6
+    },
+    {
+     "id": "3",
+     "x": 2,
+     "y": 9.2
+    },
+    {
+     "id": "4",
+     "x": 8.5,
+     "y": 2.8
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "bulge": "down"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-022",
+  "question": "An air-standard Diesel cycle, shown, has a compression ratio of $18$. Fuel injection (heat addition at constant pressure) ends when the volume is $2.2$ times the clearance volume. With $k = 1.4$, what is the thermal efficiency?",
+  "options": [
+   "$47.1\\%$",
+   "$62.2\\%$",
+   "$72.5\\%$",
+   "$68.5\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $r = 18$; $r_c = 2.2$; $k = 1.4$\nFormula: $\\eta = 1 - \\dfrac{1}{r^{k-1}}\\left[\\dfrac{r_c^k - 1}{k(r_c - 1)}\\right]$\nSubstitution: $18^{0.4} = 3.178$; $2.2^{1.4} = 3.016$; bracket $= 1.200$\nAnswer: $\\eta = 62.2\\%$\n68.5% is the Otto cycle efficiency at the same compression ratio. 47.1% leaves $k$ out of the denominator of the bracket. 72.5% uses $(r\\,r_c)^{k-1}$ as if the cutoff added to the compression ratio.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Diesel cycle air standard",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "cycle",
+   "axes": "Pv",
+   "states": [
+    {
+     "id": "1",
+     "x": 8.8,
+     "y": 1.2
+    },
+    {
+     "id": "2",
+     "x": 1.6,
+     "y": 8.4
+    },
+    {
+     "id": "3",
+     "x": 3.6,
+     "y": 8.4
+    },
+    {
+     "id": "4",
+     "x": 8.8,
+     "y": 2.8
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "bulge": "down"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-023",
+  "question": "In the air-standard Diesel cycle shown, the compression ratio is $17$ and air enters compression at $310\\text{ K}$. Heat added at constant pressure is $1\\,100\\text{ kJ/kg}$. Using $k = 1.4$ and $c_p = 1.005\\text{ kJ/kg}\\cdot\\text{K}$, what is the cutoff ratio?",
+  "options": [
+   "$1.07$",
+   "$2.59$",
+   "$2.14$",
+   "$4.53$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $r = 17$; $T_1 = 310\\text{ K}$; $q = 1\\,100\\text{ kJ/kg}$; $c_p = 1.005$\nFormula: $T_2 = T_1 r^{k-1}$; $T_3 = T_2 + q/c_p$; $r_c = v_3/v_2 = T_3/T_2$\nSubstitution: $T_2 = 310(17)^{0.4} = 962.8\\text{ K}$; $T_3 = 962.8 + 1\\,100/1.005 = 2\\,057\\text{ K}$\nAnswer: $r_c = 2.14$\n2.59 adds the heat at constant volume, with $c_v = 0.718$. 4.53 adds the heat to the air before compression. 1.07 finds $T_2$ with the exponent $k$, which belongs to the pressure rise, not the temperature.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Diesel cycle states",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "cycle",
+   "axes": "Pv",
+   "states": [
+    {
+     "id": "1",
+     "x": 8.8,
+     "y": 1.2
+    },
+    {
+     "id": "2",
+     "x": 1.6,
+     "y": 8.4
+    },
+    {
+     "id": "3",
+     "x": 3.6,
+     "y": 8.4
+    },
+    {
+     "id": "4",
+     "x": 8.8,
+     "y": 2.8
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4",
+     "bulge": "down"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-024",
+  "question": "A turbocharged diesel engine is given an aftercooler between the compressor and the intake manifold. What is the main reason this allows more power from the same cylinders?",
+  "options": [
+   "Cooled charge air raises the turbine inlet energy, so the compressor spins faster",
+   "Cooled charge air is denser, so more oxygen is trapped to burn more fuel",
+   "Cooled charge air raises the compression ratio that is built into the cylinders",
+   "Cooled charge air shortens ignition delay, so combustion ends before top centre"
+  ],
+  "answer": 1,
+  "explanation": "Lower temperature at about the same manifold pressure means a higher density, so each cylinder traps a larger mass of air and can burn more fuel. It does not add energy to the exhaust turbine; if anything the whole cycle runs cooler. The compression ratio is fixed by the geometry. Cooler air lengthens rather than shortens ignition delay.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Supercharging and charge cooling",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-025",
+  "question": "A diesel engine runs with a sharp knock soon after injection begins. Which change in fuel property would most directly reduce it, and why?",
+  "options": [
+   "A higher flash point, which raises the fuel's ignition quality",
+   "A higher octane number, which lengthens the ignition delay",
+   "A higher cetane number, which shortens the ignition delay",
+   "A lower cetane number, which slows the flame after ignition"
+  ],
+  "answer": 2,
+  "explanation": "Diesel knock comes from fuel piling up during a long ignition delay and then burning at once; a higher cetane number shortens the delay. A higher octane number means the fuel resists self-ignition, which makes diesel knock worse. A lower cetane number also lengthens the delay. Flash point concerns storage and handling safety, not ignition quality in the cylinder.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Cetane and octane ratings",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-026",
+  "question": "Compared with a four-stroke engine of the same bore, stroke, number of cylinders, speed and mean effective pressure, what does a two-stroke engine ideally do?",
+  "options": [
+   "Develops twice the power, since each cylinder fires every revolution",
+   "Develops the same power, since displacement per cycle is unchanged",
+   "Develops half the power, since each stroke does only half the work",
+   "Develops four times the power, since it has no intake or exhaust stroke"
+  ],
+  "answer": 0,
+  "explanation": "Power is mean effective pressure times displacement times power strokes per second, and a two-stroke has one power stroke per revolution against one in two for a four-stroke, so ideally twice the power. Half is the reverse of this. The displacement per cycle is equal but the cycles per second are not. Four times would need a fourfold rate of power strokes.",
+  "difficulty": "easy",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Two-stroke and four-stroke engines",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-027",
+  "question": "An engineer reports the same diesel test twice: once on a lower heating value (LHV) basis and once on a higher heating value (HHV) basis. What follows for the reported thermal efficiency?",
+  "options": [
+   "The HHV figure is higher, because more of the fuel energy is credited as output",
+   "The LHV figure is higher, because the fuel energy in the denominator is smaller",
+   "Both figures agree, because the engine's brake power and fuel rate do not change",
+   "The LHV figure is lower, because the latent heat of the water is added to the input"
+  ],
+  "answer": 1,
+  "explanation": "Efficiency is output over fuel rate times heating value. The LHV leaves out the latent heat of the water formed, so the input is smaller and the efficiency larger. The HHV does not change the output. The same power and fuel rate still give different ratios when the heating value differs. Latent heat is removed from, not added to, the LHV.",
+  "difficulty": "medium",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Higher and lower heating values",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-028",
+  "question": "A diesel engine has a brake specific fuel consumption of $0.38\\text{ lb/hp}\\cdot\\text{h}$ with fuel of higher heating value $19\\,400\\text{ Btu/lb}$. Taking $1\\text{ hp}\\cdot\\text{h} = 2\\,545\\text{ Btu}$, what is its brake thermal efficiency on a higher heating value basis?",
+  "options": [
+   "$36.6\\%$",
+   "$34.5\\%$",
+   "$27.1\\%$",
+   "$46.3\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $BSFC = 0.38\\text{ lb/hp}\\cdot\\text{h}$; $HHV = 19\\,400\\text{ Btu/lb}$\nFormula: $\\eta_b = \\dfrac{2\\,545}{BSFC \\times HHV}$\nSubstitution: $2\\,545/(0.38 \\times 19\\,400)$\nAnswer: $\\eta_b = 34.5\\%$\n46.3% uses the 3 413 Btu of a kilowatt-hour although the consumption is per horsepower-hour. 36.6% divides by a lower heating value of 18 300 Btu/lb that was not given. 27.1% takes a horsepower-hour as 2 000 Btu.",
+  "difficulty": "easy",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Brake thermal efficiency",
+  "category": "problem",
+  "math": true
+ }
+]
