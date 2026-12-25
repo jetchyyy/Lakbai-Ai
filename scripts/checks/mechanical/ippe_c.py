@@ -86,8 +86,8 @@ def ippe_175():
 
 
 def ippe_176():
-    water = 1000 * _G * 0.180
-    return 38000 / 0.75 / 3600 * water / 0.65 / 1000
+    air_hp_ft_lbf = 80000 / 60 / 0.047 * (7 * 5.2)
+    return air_hp_ft_lbf / 33000 / 0.65
 
 
 def ippe_177():
@@ -105,7 +105,7 @@ def ippe_181():
 
 
 def ippe_182():
-    return 2.0 * 3.5 * 1.2 * 2400 * 0.5 / 100
+    return 6 * 12 * 4 * 150 * 0.5 / 100
 
 
 def ippe_183():
@@ -129,8 +129,8 @@ def ippe_186():
 
 
 def ippe_190():
-    dry = 2000 * (1 - 0.35)
-    return 2000 * 0.35 - dry * 8 / 92
+    dry = 4000 * (1 - 0.35)
+    return 4000 * 0.35 - dry * 8 / 92
 
 
 def ippe_191():
@@ -139,8 +139,8 @@ def ippe_191():
 
 
 def ippe_192():
-    dry = 250 / (1 + 0.12)
-    return 250 - dry * (1 + 0.04)
+    dry = 500 / (1 + 0.12)
+    return 500 - dry * (1 + 0.04)
 
 
 def ippe_193():
@@ -176,12 +176,12 @@ def ippe_197():
 
 
 def ippe_198():
-    water = 80 * 0.60 - 80 * 0.25
-    return water / (1.5 * 4)
+    water = 180 * 0.60 - 180 * 0.25
+    return water / (0.30 * 40)
 
 
 def ippe_199():
-    return (42 - 32) / (42 - 27) * 100
+    return (108 - 90) / (108 - 80) * 100
 
 
 def ippe_200():
@@ -211,8 +211,8 @@ def ippe_203():
 
 
 def ippe_204():
-    kg_per_m = 0.060 * 0.75 * 800
-    return 180 * 1000 / 3600 / kg_per_m
+    lb_per_ft = 0.65 * 0.75 * 50
+    return 200 * 2000 / 60 / lb_per_ft
 
 
 def ippe_205():
@@ -221,8 +221,8 @@ def ippe_205():
 
 
 def ippe_206():
-    energy_per_hour = 80000 * _G * 30  # J
-    return energy_per_hour / 3600 / 0.65 / 0.9 / 1000
+    hp = 80 * 2000 / 3600 * 100 / 550
+    return hp / 0.65 / 0.9
 
 
 def ippe_207():
@@ -247,5 +247,121 @@ def ippe_210():
 
 
 def ippe_211():
-    solids = 10000 * 0.10
-    return (10000 - solids / 0.50) / 3200
+    solids = 20000 * 0.10
+    return (20000 - solids / 0.50) / 6400
+
+
+def ippe_218():
+    sync = 60 / 3 * 60  # three pole pairs
+    return (sync - 1164) / sync * 100
+
+
+def ippe_219():
+    input_w = 30000 / 0.91
+    return input_w / 0.86 / (3 * 440 / sqrt(3))
+
+
+def ippe_220():
+    rev_per_s = 360 * 2.5 / 60
+    return 2 * 60 / rev_per_s
+
+
+def ippe_221():
+    q = lambda pf: 200 * sqrt(1 / pf ** 2 - 1)
+    return q(0.72) - q(0.95)
+
+
+def ippe_222():
+    phase_va = 500e3 / 3
+    return phase_va / (480 / sqrt(3))
+
+
+def ippe_223():
+    k = (240 - 10 * 0.5) / 1200
+    return (240 - 40 * 0.5) / k
+
+
+def ippe_224():
+    motor = 30 / 0.90
+    s = complex(motor, motor / 0.85 * sqrt(1 - 0.85 ** 2)) + 20
+    return abs(s)
+
+
+def ippe_225():
+    return 0 + (13.6 - 4) * (300 - 0) / (20 - 4)
+
+
+def ippe_226():
+    return -40 + (9.6 - 4) * (360 - (-40)) / (20 - 4)
+
+
+def ippe_227():
+    A1, A2 = pi * 0.15 ** 2 / 4, pi * 0.075 ** 2 / 4
+    Q = 0.98 * sqrt(2 * 35000 / 1000 / (1 / A2 ** 2 - 1 / A1 ** 2))
+    return Q * 1000
+
+
+def ippe_228():
+    air_head = 24 / 1000 * 1000 / 1.18
+    return sqrt(2 * _G * air_head)
+
+
+def ippe_229():
+    return (13.6 * 62.4 - 62.4) * (7 / 12) / 144
+
+
+def ippe_230():
+    band = 0.40 * 200  # degrees for full output travel
+    return 50 + (120 - 104) / band * 100
+
+
+def ippe_231():
+    y = 0.0
+    for _ in range(2000):  # settle the loop
+        y += 0.05 * (4 * 2.5 * (10 - y) - y)
+    return 10 - y
+
+
+def ippe_232():
+    return 10 * log10(sum(10 ** (x / 10) for x in (88, 85, 82)))
+
+
+def ippe_233():
+    intensity_ratio = (6 / 48) ** 2
+    return 92 + 10 * log10(intensity_ratio)
+
+
+def ippe_234():
+    return (8.6 - 4.1) * 300 / 9
+
+
+def ippe_235():
+    volume_ratio = (25 + 273.15) / (180 + 273.15)
+    return 220 / volume_ratio
+
+
+def ippe_236():
+    after_cyclone = 12 * 1000 - 0.75 * 12 * 1000
+    return after_cyclone - 0.98 * after_cyclone
+
+
+def ippe_237():
+    lbmol = 4000 * 2.5 / 100 / 32
+    return lbmol * (32 + 2 * 16)
+
+
+def ippe_238():
+    target = 30 + (1 - exp(-1)) * 100
+    pts = [(0, 30), (2, 52.1), (4, 69.3), (8, 93.2), (12, 107.7), (16, 116.5)]
+    for (t0, a), (t1, b) in zip(pts, pts[1:]):
+        if a <= target <= b:
+            return t0 + (t1 - t0) * (target - a) / (b - a)
+
+
+def ippe_239():
+    test = 1.40 * 1.2
+    return test + test * 6 / 100
+
+
+def ippe_240():
+    return 12 * 8 * 4 * 8
