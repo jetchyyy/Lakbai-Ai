@@ -524,5 +524,209 @@
   "reference": "Relations between roots and coefficients",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "mema-b01-075",
+  "question": "A round steel bar tapers uniformly from 90 mm to 40 mm in diameter and carries axial tension. Its elongation is $\\delta = 4PL/(\\pi E d_1 d_2)$. What diameter of uniform round bar of the same length and material stretches equally under the same load?",
+  "options": [
+   "60.0 mm",
+   "65.0 mm",
+   "69.6 mm",
+   "55.4 mm"
+  ],
+  "answer": 0,
+  "explanation": "Given: $d_1 = 90$, $d_2 = 40\\text{ mm}$\nFormula: uniform bar $\\delta = 4PL/(\\pi E d^2)$, so $d^2 = d_1 d_2$\nSubstitution: $d = \\sqrt{90(40)}$\nAnswer: $d = 60.0\\text{ mm}$\n65.0 mm is the arithmetic mean of the diameters. 69.6 mm is their root mean square, from averaging the two end areas. 55.4 mm is their harmonic mean.",
+  "difficulty": "medium",
+  "topic": "Strength of materials",
+  "reference": "Axial deformation of a tapered bar",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-076",
+  "question": "A simple compressible substance is inside its saturation dome. Which pair of properties is enough to fix its state?",
+  "options": [
+   "Pressure and the temperature of the mixture",
+   "Temperature and the saturation pressure at it",
+   "Pressure and the specific volume of saturated vapor",
+   "Pressure and the specific volume of the mixture"
+  ],
+  "answer": 3,
+  "explanation": "Inside the dome pressure and temperature depend on each other, so a second independent property is needed. Pressure fixes $v_f$ and $v_g$, and the mixture's specific volume then fixes the quality.\nPressure with temperature, and temperature with its saturation pressure, give only one independent piece of information. The saturated vapor specific volume follows from the pressure alone, so it says nothing about quality.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "State postulate for a wet mixture",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mema-b01-077",
+  "question": "Rigid insulated tank A (0.80 m³) holds air at 600 kPa absolute and 400 K. Rigid insulated tank B (1.50 m³) holds air at 150 kPa absolute and 300 K. A valve between them is opened until equilibrium. Assuming ideal gas with constant specific heats, what is the final absolute pressure?",
+  "options": [
+   "375 kPa",
+   "297 kPa",
+   "284 kPa",
+   "307 kPa"
+  ],
+  "answer": 3,
+  "explanation": "Given: $V_A = 0.80$, $p_A = 600$; $V_B = 1.50\\text{ m}^3$, $p_B = 150\\text{ kPa}$; no heat, no work\nFormula: $U$ is constant; $mc_vT = pVc_v/R$, so $p_f(V_A+V_B) = p_AV_A + p_BV_B$\nSubstitution: $p_f = [600(0.80) + 150(1.50)]/2.30 = 705/2.30$\nAnswer: $p_f = 307\\text{ kPa}$\n375 kPa averages the two pressures. 297 kPa uses the arithmetic mean temperature of 350 K with the total mass. 284 kPa uses a volume-weighted mean temperature.",
+  "difficulty": "hard",
+  "topic": "Thermodynamics",
+  "reference": "First law for two connected rigid tanks",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-078",
+  "question": "A student cancels terms in four fractions, with every denominator nonzero. Which simplification is valid for all allowed values?",
+  "options": [
+   "$\\dfrac{x + a}{y + a} = \\dfrac{x}{y}$",
+   "$\\dfrac{ax + ay}{az} = \\dfrac{x + y}{z}$",
+   "$\\dfrac{x^2 + a^2}{x + a} = x + a$",
+   "$\\dfrac{ax + y}{az} = \\dfrac{x + y}{z}$"
+  ],
+  "answer": 1,
+  "explanation": "Only a factor common to the whole numerator and the whole denominator can be cancelled. In $(ax+ay)/(az)$ the numerator is $a(x+y)$, so $a$ cancels.\nThe $a$ in $(x+a)/(y+a)$ is a term, not a factor. $x^2+a^2$ is not $(x+a)^2$. In $(ax+y)/(az)$, $a$ is not a factor of $y$.",
+  "difficulty": "easy",
+  "topic": "Algebraic laws, polynomials, exponents and logarithms",
+  "reference": "Simplification of algebraic fractions",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mema-b01-079",
+  "question": "An inclined 150 mm water pipe has a venturi meter with a 75 mm throat located 0.40 m higher than the inlet. A mercury (SG 13.6) differential manometer between inlet and throat, with water filling both leads, reads 250 mm. With a discharge coefficient of 0.98, what is the flow rate?",
+  "options": [
+   "32.8 L/s",
+   "35.2 L/s",
+   "36.5 L/s",
+   "9.90 L/s"
+  ],
+  "answer": 1,
+  "explanation": "Given: $D_1 = 150$, $D_2 = 75\\text{ mm}$, $h = 0.250\\text{ m}$, $C_d = 0.98$\nFormula: $\\Delta(p/\\gamma + z) = h(SG-1)$; $Q = C_dA_2\\sqrt{2g\\Delta/(1-\\beta^4)}$\nSubstitution: $\\Delta = 0.250(12.6) = 3.15\\text{ m}$; $A_2 = 0.004418\\text{ m}^2$; $\\beta = 0.5$. The elevation is already in the manometer reading.\nAnswer: $Q = 35.2\\text{ L/s}$\n32.8 L/s subtracts the 0.40 m rise again. 36.5 L/s uses 13.6 instead of 12.6. 9.90 L/s takes the 0.250 m reading as the head of water.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Venturi meter with differential manometer",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-080",
+  "question": "The graph of a cubic polynomial P(x) touches the x-axis without crossing at x = 2 and crosses it at x = −3. Also, P(1) = 8. What is the y-intercept of the graph?",
+  "options": [
+   "$9$",
+   "$12$",
+   "$24$",
+   "$5.33$"
+  ],
+  "answer": 2,
+  "explanation": "Given: double zero at $x = 2$, simple zero at $x = -3$, $P(1) = 8$\nFormula: $P(x) = a(x-2)^2(x+3)$\nSubstitution: $8 = a(1)(4)$, so $a = 2$; $P(0) = 2(4)(3)$\nAnswer: $P(0) = 24$\n$9$ puts the double zero at $-3$ instead of at 2. $12$ omits the multiplicity and uses $a(x-2)(x+3)$. $5.33$ reverses the signs of the zeros in the factors.",
+  "difficulty": "hard",
+  "topic": "Algebraic laws, polynomials, exponents and logarithms",
+  "reference": "Factor theorem and repeated roots",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-081",
+  "question": "Insulation A costs ₱180,000 installed, with heat loss costing ₱62,000 per year. Thicker insulation B costs ₱260,000, with heat loss costing ₱44,000 per year. Both last 10 years with no salvage value, and the minimum attractive rate of return is 15%. What is the rate of return on the extra investment in B?",
+  "options": [
+   "18.3%",
+   "22.5%",
+   "12.5%",
+   "6.92%"
+  ],
+  "answer": 0,
+  "explanation": "Given: extra cost $80\\,000$; yearly saving $18\\,000$; $n = 10$\nFormula: $80\\,000 = 18\\,000 (P/A, i, 10)$\nSubstitution: $(P/A, i, 10) = 4.444$\nAnswer: $i = 18.3\\%$, above 15%, so B is justified\n22.5% is the simple ratio 18/80, ignoring the finite life. 12.5% subtracts straight-line depreciation of the extra cost from the saving. 6.92% divides the saving by the full cost of B.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Incremental rate of return",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-082",
+  "question": "A rectangular base plate has a perimeter of 3.40 m and a diagonal of 1.30 m. What is the length of its longer side?",
+  "options": [
+   "0.500 m",
+   "0.919 m",
+   "0.850 m",
+   "1.20 m"
+  ],
+  "answer": 3,
+  "explanation": "Given: $L + W = 1.70$, $L^2 + W^2 = 1.69$\nFormula: $LW = [(L+W)^2 - (L^2+W^2)]/2$; sides are roots of $t^2 - (L+W)t + LW = 0$\nSubstitution: $LW = (2.89 - 1.69)/2 = 0.60$; $t^2 - 1.7t + 0.6 = 0$, $t = 1.2$ or $0.5$\nAnswer: $1.20\\text{ m}$\n0.500 m is the shorter side. 0.919 m assumes a square with that diagonal. 0.850 m assumes a square with that perimeter.",
+  "difficulty": "medium",
+  "topic": "Quadratic and simultaneous equations",
+  "reference": "Quadratic from sum and product",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-083",
+  "question": "A stone is dropped from rest into a deep shaft, and the splash is heard 4.50 s after release. Sound travels at 340 m/s, g = 9.81 m/s², and air drag is neglected. How deep is the water surface?",
+  "options": [
+   "99.3 m",
+   "88.2 m",
+   "113 m",
+   "199 m"
+  ],
+  "answer": 1,
+  "explanation": "Given: total time $4.50\\text{ s}$, $c = 340\\text{ m/s}$\nFormula: $\\sqrt{2d/g} + d/c = 4.50$\nSubstitution: with $s = \\sqrt{d}$: $s^2/340 + 0.45152 s - 4.50 = 0$, $s = 9.392$\nAnswer: $d = 88.2\\text{ m}$\n99.3 m ignores the time the sound takes to return. 113 m adds that time to 4.50 s instead of taking it out. 199 m uses $d = gt^2$ without the one half.",
+  "difficulty": "medium",
+  "topic": "Quadratic and simultaneous equations",
+  "reference": "Free fall with sound return time",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-084",
+  "question": "Two loudspeakers 3.00 m apart are driven in phase. A listener stands 4.00 m directly in front of one of them, along a line perpendicular to the line joining the speakers. Sound travels at 343 m/s. Ignoring reflections, what is the lowest frequency at which the listener hears a minimum?",
+  "options": [
+   "343 Hz",
+   "57.2 Hz",
+   "172 Hz",
+   "85.8 Hz"
+  ],
+  "answer": 2,
+  "explanation": "Given: paths $4.00\\text{ m}$ and $\\sqrt{3^2+4^2} = 5.00\\text{ m}$\nFormula: first minimum: $\\Delta = \\lambda/2$, $f = v/\\lambda$\nSubstitution: $\\Delta = 1.00\\text{ m}$, $\\lambda = 2.00\\text{ m}$\nAnswer: $f = 172\\text{ Hz}$\n343 Hz sets $\\Delta = \\lambda$, which gives a maximum. 57.2 Hz takes the 3.00 m speaker spacing as $\\lambda/2$ of path difference. 85.8 Hz sets $\\Delta = \\lambda/4$.",
+  "difficulty": "hard",
+  "topic": "Physics",
+  "reference": "Interference of sound from two sources",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-085",
+  "question": "A 0.300 kg copper calorimeter cup (c = 0.385 kJ/kg·K) holds 0.400 kg of water (c = 4.187 kJ/kg·K) at 22.0 °C. Its stirrer and thermometer have a water equivalent of 0.030 kg. A 0.250 kg metal sample at 100.0 °C is dropped in, and the final temperature is 26.8 °C. With no heat loss, what is the sample's specific heat in kJ/kg·K?",
+  "options": [
+   "0.503",
+   "0.802",
+   "0.472",
+   "0.439"
+  ],
+  "answer": 0,
+  "explanation": "Given: cup 0.300 kg, water 0.400 kg, equivalent 0.030 kg, $\\Delta T = 4.8$ K; sample drops 73.2 K\nFormula: $m_s c_s \\Delta T_s = [(m_w + m_e)c_w + m_{cu}c_{cu}]\\Delta T$\nSubstitution: $0.250 c_s (73.2) = [(0.430)(4.187) + 0.300(0.385)](4.8) = 9.196$\nAnswer: $c_s = 0.503$ kJ/kg·K\n0.802 treats the copper cup mass as water. 0.472 leaves out the cup. 0.439 leaves out both the cup and the water equivalent.",
+  "difficulty": "medium",
+  "topic": "Physics",
+  "reference": "Method of mixtures with calorimeter water equivalent",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-b01-086",
+  "question": "Which expression is identically equal to $\\sec^2 x + \\csc^2 x$ wherever it is defined?",
+  "options": [
+   "$\\tan^2 x + \\cot^2 x$",
+   "$(\\sec x + \\csc x)^2$",
+   "$\\sec^2 x\\,\\csc^2 x$",
+   "$\\tan^2 x\\,\\cot^2 x + 1$"
+  ],
+  "answer": 2,
+  "explanation": "$\\sec^2x + \\csc^2x = \\dfrac{\\sin^2x + \\cos^2x}{\\sin^2x\\cos^2x} = \\dfrac{1}{\\sin^2x\\cos^2x} = \\sec^2x\\,\\csc^2x$.\n$\\tan^2x + \\cot^2x$ is short by 2. $(\\sec x+\\csc x)^2$ has an extra cross term $2\\sec x\\csc x$. $\\tan^2x\\cot^2x + 1$ always equals 2.",
+  "difficulty": "medium",
+  "topic": "Plane trigonometry",
+  "reference": "Reciprocal and Pythagorean identities",
+  "category": "theory",
+  "math": true
  }
 ]

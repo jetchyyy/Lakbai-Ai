@@ -97,3 +97,47 @@ def mema_b01_073():
 def mema_b01_074():
     roots = [_bisect(lambda r: r * r + r - 6, 0, 10), _bisect(lambda r: r * r + r - 6, -10, -0.5)]
     return sum(r * r**2 for r in roots)
+
+
+def mema_b01_075():
+    target = 4 / (90 * 40)                     # delta per PL/(pi E)
+    return _bisect(lambda d: target - 4 / d**2, 1, 500)
+
+
+def mema_b01_077():
+    R, cv = 0.287, 0.718
+    ma, mb = 600 * 0.8 / (R * 400), 150 * 1.5 / (R * 300)
+    T = (ma * cv * 400 + mb * cv * 300) / ((ma + mb) * cv)
+    return (ma + mb) * R * T / 2.3
+
+
+def mema_b01_079():
+    a1, a2 = pi / 4 * 0.15**2, pi / 4 * 0.075**2
+    head = 0.25 * (13.6 - 1)
+    return 0.98 * a2 * sqrt(2 * 9.81 * head / (1 - (a2 / a1)**2)) * 1000
+
+
+def mema_b01_080():
+    shape = lambda x: (x - 2)**2 * (x + 3)
+    return 8 / shape(1) * shape(0)
+
+
+def mema_b01_081():
+    return 100 * _bisect(lambda i: sum(18000 / (1 + i)**k for k in range(1, 11)) - 80000, 0.001, 1)
+
+
+def mema_b01_082():
+    return _bisect(lambda L: L * L + (1.7 - L)**2 - 1.69, 0.85, 1.7)
+
+
+def mema_b01_083():
+    return _bisect(lambda d: sqrt(2 * d / 9.81) + d / 340 - 4.5, 1, 500)
+
+
+def mema_b01_084():
+    return 343 / (2 * (sqrt(3**2 + 4**2) - 4))
+
+
+def mema_b01_085():
+    gain = ((0.400 + 0.030) * 4.187 + 0.300 * 0.385) * (26.8 - 22.0)
+    return gain / (0.250 * (100.0 - 26.8))
