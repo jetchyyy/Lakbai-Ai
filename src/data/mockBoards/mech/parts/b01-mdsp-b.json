@@ -280,7 +280,7 @@
   },
   {
     "id": "mdsp-b01-064",
-    "question": "A press connecting strut is a wide-flange section, 20 ft long, pinned at both ends for buckling about its strong axis, with rx = 3.47 in, ry = 2.02 in, Ix = 110 in⁴ and Iy = 37.1 in⁴. It is also braced against weak-axis movement at equal intervals, each braced segment acting as pin-ended. What is the longest brace spacing for which weak-axis buckling still does not govern? Both axes are in the same (Euler) range and the material is the same.",
+    "question": "A press connecting strut is a wide-flange section, 20 ft long, pinned at both ends for buckling about its strong axis, with rx = 3.47 in, ry = 2.02 in, Ix = 110 in⁴ and Iy = 37.1 in⁴. Intermediate braces also hold it against weak-axis movement, each braced segment acting as pin-ended. What is the longest unbraced length about the weak axis for which weak-axis buckling still does not govern? Both axes are in the same (Euler) range and the material is the same.",
     "options": [
       "6.75 ft",
       "34.4 ft",
@@ -288,7 +288,7 @@
       "10.0 ft"
     ],
     "answer": 2,
-    "explanation": "Given: $L_x = 20\\text{ ft}$; $r_x = 3.47$, $r_y = 2.02\\text{ in}$\nFormula: equal slenderness at the limit: $\\dfrac{L_y}{r_y} = \\dfrac{L_x}{r_x}$\nSubstitution: $L_y = 20(2.02)/3.47$\nAnswer: $L_y = 11.6\\text{ ft}$\n6.75 ft uses the ratio of the moments of inertia instead of the radii of gyration. 34.4 ft inverts the radius ratio. 10.0 ft assumes one brace at mid-length is the limiting arrangement without comparing slenderness.",
+    "explanation": "Given: $L_x = 20\\text{ ft}$; $r_x = 3.47$, $r_y = 2.02\\text{ in}$\nFormula: equal slenderness at the limit: $\\dfrac{L_y}{r_y} = \\dfrac{L_x}{r_x}$\nSubstitution: $L_y = 20(2.02)/3.47$\nAnswer: $L_y = 11.6\\text{ ft}$\n6.75 ft uses the ratio of the moments of inertia instead of the radii of gyration. 34.4 ft inverts the radius ratio. 10.0 ft simply halves the strut length, as for one mid-length brace, without comparing slenderness.",
     "difficulty": "medium",
     "topic": "Stresses, columns and variable loads",
     "reference": "Columns: slenderness about two axes",
@@ -511,7 +511,7 @@
       "83.3 mm"
     ],
     "answer": 1,
-    "explanation": "Given: $D_o = 250\\text{ mm}$; uniform wear with $p_{max}$ at $r_i$\nFormula: $F = 2\\pi p_{max}r_i(r_o - r_i)$; $T = fnF\\dfrac{r_o + r_i}{2} = \\pi fnp_{max}r_i(r_o^2 - r_i^2)$; set $dT/dr_i = 0$\nSubstitution: $r_o^2 = 3r_i^2$, so $D_i = D_o/\\sqrt{3} = 250/1.732$\nAnswer: $D_i = 144\\text{ mm}$\n125 mm simply halves the outside diameter. 177 mm uses $D_o/\\sqrt{2}$, which maximizes something proportional to area times radius squared, not this torque. 83.3 mm uses $D_o/3$, leaving out the square root.",
+    "explanation": "Given: $D_o = 250\\text{ mm}$; uniform wear with $p_{max}$ at $r_i$\nFormula: $F = 2\\pi p_{max}r_i(r_o - r_i)$; $T = fnF\\dfrac{r_o + r_i}{2} = \\pi fnp_{max}r_i(r_o^2 - r_i^2)$; set $dT/dr_i = 0$\nSubstitution: $r_o^2 = 3r_i^2$, so $D_i = D_o/\\sqrt{3} = 250/1.732$\nAnswer: $D_i = 144\\text{ mm}$\n125 mm simply halves the outside diameter. 177 mm uses $D_o/\\sqrt{2}$, which maximizes $r_i^2(r_o^2 - r_i^2)$ instead of $r_i(r_o^2 - r_i^2)$. 83.3 mm uses $D_o/3$, leaving out the square root.",
     "difficulty": "medium",
     "topic": "Brakes, clutches, flywheels and punch presses",
     "reference": "Disc clutches: uniform wear theory",
@@ -638,7 +638,7 @@
       "$7.96\\text{ kg}\\cdot\\text{m}^2$"
     ],
     "answer": 1,
-    "explanation": "Given: $T = 400 + 250\\sin 2\\theta$; $N = 600\\text{ rpm}$; $C_s = 0.020$\nFormula: $\\Delta E = \\int_0^{\\pi/2} 250\\sin 2\\theta\\,d\\theta$; $I = \\dfrac{\\Delta E}{C_s\\omega^2}$\nSubstitution: $\\Delta E = 250\\text{ J}$; $\\omega = 62.83\\text{ rad/s}$; $I = 250/(0.020 \\times 3\\,948)$\nAnswer: $I = 3.17\\text{ kg}\\cdot\\text{m}^2$\n6.33 integrates the excess torque as if it were $\\sin\\theta$, doubling the energy. 1.58 halves the energy by using only the average height of the torque loop. 7.96 uses the mean torque over a quarter turn as the fluctuation.",
+    "explanation": "Given: $T = 400 + 250\\sin 2\\theta$; $N = 600\\text{ rpm}$; $C_s = 0.020$\nFormula: $\\Delta E = \\int_0^{\\pi/2} 250\\sin 2\\theta\\,d\\theta$; $I = \\dfrac{\\Delta E}{C_s\\omega^2}$\nSubstitution: $\\Delta E = 250\\text{ J}$; $\\omega = 62.83\\text{ rad/s}$; $I = 250/(0.020 \\times 3\\,948)$\nAnswer: $I = 3.17\\text{ kg}\\cdot\\text{m}^2$\n6.33 integrates the excess torque as if it were $\\sin\\theta$, doubling the energy. 1.58 uses $I = \\Delta E/(2C_s\\omega^2)$, carrying over the one-half from the kinetic energy expression. 7.96 uses the mean torque over a quarter turn as the fluctuation.",
     "difficulty": "hard",
     "topic": "Brakes, clutches, flywheels and punch presses",
     "reference": "Flywheels: energy fluctuation",
@@ -867,5 +867,271 @@
     "reference": "Pressure vessel heads",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "mdsp-b01-088",
+    "question": "A flexible pin-and-bush coupling transmits 1,500 N·m. The pins lie on a 200 mm diameter pitch circle. Each rubber bush is 40 mm in outside diameter and 50 mm long, and the allowable bearing pressure on its projected area is 1.0 MPa. Based on bush pressure with all pins sharing equally, how many pins are needed?",
+    "options": [
+      "4 pins",
+      "3 pins",
+      "8 pins",
+      "12 pins"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T = 1\\,500\\text{ N}\\cdot\\text{m}$; pitch radius $0.100\\text{ m}$; $d_b = 40$, $l = 50\\text{ mm}$; $p = 1.0\\text{ MPa}$\nFormula: $F_t = T/R$; force per pin $= p\\,d_b\\,l$; $n = F_t/(p d_b l)$, rounded up\nSubstitution: $F_t = 15\\,000\\text{ N}$; per pin $= 2\\,000\\text{ N}$; $n = 7.5$\nAnswer: 8 pins\n4 pins uses the pitch diameter as the radius. 3 pins takes the whole cylindrical surface $\\pi d_b l$ as the bearing area. 12 pins uses the circular cross-section of the bush as the bearing area.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Couplings: bush bearing pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-089",
+    "question": "An elevator winch is driven by a worm and wheel. The double-start worm has a pitch diameter of 3.00 in and an axial pitch of 1.00 in, the wheel has 40 teeth, the normal pressure angle is 14.5° and the coefficient of friction is 0.050. A 12 in diameter drum on the wheel shaft lifts 4,000 lb. With $\\eta = (\\cos\\phi_n - f\\tan\\lambda)/(\\cos\\phi_n + f\\cot\\lambda)$ and no other losses, what motor torque is needed at the worm?",
+    "options": [
+      "1,510 lb·in",
+      "1,200 lb·in",
+      "754 lb·in",
+      "955 lb·in"
+    ],
+    "answer": 0,
+    "explanation": "Given: starts 2; $D_w = 3.00$, $p_x = 1.00\\text{ in}$; $T_g = 40$; $\\phi_n = 14.5^\\circ$; $f = 0.050$; $W = 4\\,000\\text{ lb}$; drum radius 6 in\nFormula: $\\tan\\lambda = \\dfrac{N_w p_x}{\\pi D_w}$; ratio $= T_g/N_w$; $T_m = \\dfrac{W r_d}{\\text{ratio}\\times\\eta}$\nSubstitution: $\\tan\\lambda = 2/(3\\pi) = 0.2122$; $\\eta = (0.9681 - 0.0106)/(0.9681 + 0.2356) = 0.795$; $T_m = 24\\,000/(20 \\times 0.795)$\nAnswer: $T_m = 1\\,510\\text{ lb}\\cdot\\text{in}$\n1,200 lb·in ignores the worm efficiency. 754 lb·in takes the ratio as 40, ignoring the two starts. 955 lb·in multiplies by the efficiency instead of dividing.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Worm gearing: efficiency and drive torque",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-090",
+    "question": "An engine valve uses two concentric helical compression springs with the same free length and the same solid length, so they deflect together. Outer: mean diameter 40 mm, wire 5.0 mm, 6 active coils. Inner: mean diameter 26 mm, wire 3.2 mm, 10.5 active coils. Both are steel with G = 80 GPa. The pair carries 600 N. Using the Wahl factor $K = (4C-1)/(4C-4) + 0.615/C$, what is the maximum shear stress in the inner spring?",
+    "options": [
+      "716 MPa",
+      "314 MPa",
+      "371 MPa",
+      "1,060 MPa"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D = 40, 26\\text{ mm}$; $d = 5.0, 3.2\\text{ mm}$; $n = 6, 10.5$; $F = 600\\text{ N}$\nFormula: $k = \\dfrac{Gd^4}{8D^3n}$; parallel load share $F_i = F k_i/(k_o + k_i)$; $\\tau = K\\dfrac{8F_iD}{\\pi d^3}$\nSubstitution: $k_o = 16.28$, $k_i = 5.682\\text{ N/mm}$; $F_i = 155.3\\text{ N}$ (25.9% of the load); $C = 8.125$, $K = 1.181$\nAnswer: $\\tau_i = 371\\text{ MPa}$\n716 MPa splits the load equally. 314 MPa omits the Wahl factor. 1,060 MPa gives the inner spring the outer spring's share of the load.",
+    "difficulty": "hard",
+    "topic": "Belts, chains and springs",
+    "reference": "Helical springs in parallel",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "caption": "Two concentric valve springs",
+      "layout": {
+        "kind": "spring",
+        "coils": 8,
+        "labels": {
+          "load": "600 N total",
+          "D": "Mean D: 40 and 26 mm",
+          "d": "Wire: 5.0 and 3.2 mm"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-b01-091",
+    "question": "The cantilever leaf of a vibratory feeder, 80 mm long, 20 mm wide and 1.0 mm thick, is deflected at its free end by a cam between 3.0 mm and 8.0 mm, always in the same direction. E = 207 GPa, ultimate strength 1,300 MPa, yield strength 1,100 MPa and corrected endurance limit 400 MPa. Neglecting stress concentration, what is the factor of safety by the Goodman line at the fixed end?",
+    "options": [
+      "1.23",
+      "1.83",
+      "1.32",
+      "1.97"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 80$, $t = 1.0\\text{ mm}$; $\\delta = 3.0$ to $8.0\\text{ mm}$; $E = 207\\,000$, $S_u = 1\\,300$, $S_e = 400\\text{ MPa}$\nFormula: $\\sigma = \\dfrac{3Et\\delta}{2L^2}$; $\\dfrac{1}{N} = \\dfrac{\\sigma_m}{S_u} + \\dfrac{\\sigma_a}{S_e}$\nSubstitution: $\\sigma_{max} = 388.1$, $\\sigma_{min} = 145.5\\text{ MPa}$; $\\sigma_m = 266.8$, $\\sigma_a = 121.3$; $1/N = 0.205 + 0.303$\nAnswer: $N = 1.97$\n1.23 uses the whole stress range as the amplitude. 1.83 puts the yield strength in place of the ultimate strength (the Soderberg line). 1.32 swaps the ultimate strength and endurance limit under the two stresses.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Fatigue: Goodman criterion",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "unit": "mm",
+      "length": 80,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "fixed"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "point",
+          "at": 80,
+          "label": "cam: δ = 3.0 to 8.0 mm"
+        }
+      ],
+      "dims": [
+        0,
+        80
+      ]
+    }
+  },
+  {
+    "id": "mdsp-b01-092",
+    "question": "A press tool with a 75 mm thick section is to be made either of a plain high-carbon steel or of an oil-hardening alloy steel of similar carbon content. Why does the alloy steel harden through to the core while the plain carbon steel does not?",
+    "options": [
+      "Alloying speeds the austenite transformation, so the core turns to martensite before cooling",
+      "Alloying delays the austenite transformation, so slower core cooling still gives martensite",
+      "Alloying raises the thermal conductivity, so the core cools faster than in plain carbon steel",
+      "Alloying raises the carbon in the core, so the core reaches a higher hardness than the case"
+    ],
+    "answer": 1,
+    "explanation": "Elements such as manganese, chromium and molybdenum shift the transformation curves to longer times, lowering the critical cooling rate. This higher hardenability lets the slowly cooled core miss the pearlite nose and become martensite, even in oil.\nFaster transformation would give pearlite, not martensite, and martensite forms on cooling. Alloying generally lowers conductivity. Heat treatment does not move carbon into the core.",
+    "difficulty": "medium",
+    "topic": "Materials, tolerances and engineering drawing",
+    "reference": "Heat treatment: hardenability",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-093",
+    "question": "The head shaft of a bucket elevator must transmit 30 hp at 90 rpm. It is sized with the Philippine short formula for head shafts, $P = D^3N/38$ (P in hp, D in inches, N in rpm), then rounded up to a commercial size from: 1 15/16, 2 3/16, 2 7/16, 2 11/16 and 2 15/16 in. If the size one step below the correct one were installed by mistake, by how much would the 30 hp load exceed what the formula permits for it?",
+    "options": [
+      "5.21 hp",
+      "4.30 hp",
+      "24.8 hp",
+      "5.63 hp"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 30\\text{ hp}$; $N = 90\\text{ rpm}$; $P = D^3N/38$\nFormula: $D = \\sqrt[3]{38P/N}$; capacity of a size $= D^3N/38$\nSubstitution: $D = 2.331\\text{ in}$, so choose 2 7/16 in; next smaller 2 3/16 in carries $2.1875^3(90)/38 = 24.8\\text{ hp}$\nAnswer: overload $= 30 - 24.8 = 5.21\\text{ hp}$\n4.30 hp is the spare capacity of the correct 2 7/16 in shaft. 24.8 hp is the smaller shaft's capacity, not the excess. 5.63 hp follows the line shaft constant 53.5 instead of 38.",
+    "difficulty": "hard",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Shafts: Philippine short formulas",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-094",
+    "question": "A full journal bearing of a pump has a 100 mm journal, 120 mm length and 0.060 mm radial clearance, and runs at 1500 rpm with oil of 0.020 Pa·s. Friction torque follows Petroff's equation $T = 4\\pi^2\\mu n r^3L/c$ (n in rev/s, r journal radius). The housing has 0.70 m² of surface and dissipates heat with a coefficient of 22 W/m²·K. If all friction heat leaves through the housing, what temperature rise above the surroundings is needed?",
+    "options": [
+      "25.2 K",
+      "8.01 K",
+      "50.3 K",
+      "403 K"
+    ],
+    "answer": 2,
+    "explanation": "Given: $r = 0.050$, $L = 0.120$, $c = 6.0 \\times 10^{-5}\\text{ m}$; $n = 25\\text{ rev/s}$; $\\mu = 0.020$; $A = 0.70\\text{ m}^2$; $h = 22$\nFormula: $T = 4\\pi^2\\mu nr^3L/c$; $Q = 2\\pi nT = hA\\,\\Delta t$\nSubstitution: $T = 4.935\\text{ N}\\cdot\\text{m}$; $Q = 775\\text{ W}$; $\\Delta t = 775/(22 \\times 0.70)$\nAnswer: $\\Delta t = 50.3\\text{ K}$\n25.2 K uses the diametral clearance 0.12 mm. 8.01 K omits the $2\\pi$ in the power. 403 K puts the diameter in place of the radius.",
+    "difficulty": "medium",
+    "topic": "Bearings and lubrication",
+    "reference": "Journal bearings: Petroff friction and heat balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-095",
+    "question": "A cold-rolled thread and a cut thread of the same size and steel are compared under repeated tension. What is the main reason the rolled thread resists fatigue better?",
+    "options": [
+      "Rolling leaves tensile residual stress at the thread roots, which holds the grains together",
+      "Rolling leaves compressive residual stress at the thread roots, which opposes crack opening",
+      "Rolling cuts across the grain flow at the roots, which stops cracks at each grain boundary",
+      "Rolling roughens the surface at the roots, which spreads the load over many small notches"
+    ],
+    "answer": 1,
+    "explanation": "Cold rolling plastically deforms the root and leaves it in residual compression. An applied tensile load must first cancel this compression before the surface can see tension, so cracks start and grow with more difficulty. Unbroken grain flow and a smoother surface also help, but the compression is the main reason.\nTensile residual stress would harm fatigue life. Rolling preserves the grain flow along the thread form; cutting severs it. Rolled surfaces are smoother, and roughness is harmful.",
+    "difficulty": "easy",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Fatigue of threaded fasteners",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-096",
+    "question": "A square-thread screw jack that always held its load began to run down by itself after an overhaul. The lubricant and the plain thrust collar are the same as before. Which change, made at the overhaul, would explain it?",
+    "options": [
+      "The new screw has a larger mean diameter, with the same pitch and starts as before",
+      "The new screw has a finer pitch, with the same mean diameter and starts as before",
+      "The new collar seat is wider, so that the same collar acts at a larger mean radius",
+      "The new screw is double-start, with the same pitch and mean diameter as the old"
+    ],
+    "answer": 3,
+    "explanation": "A screw holds its load when friction exceeds the lead angle's tendency to back-drive: roughly $f \\ge \\tan\\lambda = l/(\\pi d_m)$, helped by collar friction. A double-start thread of the same pitch doubles the lead, so the lead angle nearly doubles and may exceed the friction angle.\nA larger mean diameter and a finer pitch both reduce the lead angle. A larger collar radius raises the collar friction torque. All three help the jack hold.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Power screws: self-locking",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-097",
+    "question": "Grinding a soft aluminium part, the wheel quickly loads with metal, glazes and starts to burn the work. Which change of wheel is most likely to cure this?",
+    "options": [
+      "Finer grain, softer grade and a more dense structure",
+      "Coarser grain, harder grade and a more dense structure",
+      "Coarser grain, softer grade and a more open structure",
+      "Finer grain, harder grade and a more open structure"
+    ],
+    "answer": 2,
+    "explanation": "Soft, ductile metal clogs the spaces between grains. Coarse grains and an open structure give room for chips, and a softer grade releases dulled or loaded grains so fresh edges appear. Silicon carbide is also commonly used for aluminium.\nFine grains and a dense structure leave little chip space and load faster. A harder grade holds dull grains longer, which increases glazing and heat.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Grinding wheel selection",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-098",
+    "question": "A deep groove ball bearing is pressed onto a shaft by hammering on its outer ring while the inner ring is the tight fit. What damage does this most likely cause, and how does it show up in service?",
+    "options": [
+      "Dents in the raceways at ball spacing, heard as noise and vibration and followed by early flaking",
+      "Fluting of the raceways from arcing, seen as evenly spaced grooves and followed by early flaking",
+      "Fretting of the bore on the shaft, seen as red-brown powder and followed by the inner ring turning",
+      "Etching of the balls from moisture, seen as dark stains and followed by rough running and pitting"
+    ],
+    "answer": 0,
+    "explanation": "The mounting force passes from the outer ring through the balls to the inner ring, so the balls indent both raceways (true brinelling). The dents at ball pitch cause noise and vibration, and fatigue flakes start there early. Force should be applied only to the ring being fitted.\nFluting comes from electric current through the bearing. Fretting of the bore follows a loose fit, not hammering. Etching comes from moisture or corrosive lubricant.",
+    "difficulty": "medium",
+    "topic": "Bearings and lubrication",
+    "reference": "Rolling bearings: mounting damage",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-099",
+    "question": "A turning tool gave a life of 60 min at 120 m/min and 12 min at 180 m/min, all other conditions equal, following Taylor's $VT^n = C$. On the production lathe the tool is cutting for one quarter of the clock time and should be changed once every 2 hours of clock time. What cutting speed should be used?",
+    "options": [
+      "101 m/min",
+      "143 m/min",
+      "158 m/min",
+      "240 m/min"
+    ],
+    "answer": 1,
+    "explanation": "Given: (120 m/min, 60 min), (180 m/min, 12 min); cutting 25% of 2 h\nFormula: $n = \\dfrac{\\ln(V_2/V_1)}{\\ln(T_1/T_2)}$; $V = V_1(T_1/T)^n$\nSubstitution: $n = \\ln 1.5/\\ln 5 = 0.252$; required life $T = 0.25(120) = 30\\text{ min}$; $V = 120(60/30)^{0.252}$\nAnswer: $V = 143\\text{ m/min}$\n101 m/min sets the tool life equal to the whole 120 min of clock time. 158 m/min interpolates linearly between the two test points. 240 m/min assumes $VT$ is constant.",
+    "difficulty": "hard",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Taylor tool life equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-100",
+    "question": "A thick cylinder under internal pressure only is made of one solid wall, with no autofrettage or shrink fit. As its outside diameter grows very large compared with its bore, adding thickness gains less and less. What limit does the hoop stress at the bore approach?",
+    "options": [
+      "Zero, so a thick enough wall can bring it as low as the design requires",
+      "Half the internal pressure, so no wall thickness can bring it any lower",
+      "Twice the internal pressure, so no wall thickness can bring it any lower",
+      "The internal pressure itself, so no wall thickness can bring it any lower"
+    ],
+    "answer": 3,
+    "explanation": "Lamé's result at the bore is $\\sigma_h = p(r_o^2 + r_i^2)/(r_o^2 - r_i^2)$. As $r_o$ grows without limit the fraction tends to 1, so $\\sigma_h \\to p$. A pressure near or above the allowable stress therefore needs compounding, autofrettage or a stronger material.\nThe stress cannot fall to zero or to half the pressure. Twice the pressure is the value of the difference between hoop and radial stress in the limit, not the hoop stress.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thick-walled cylinders (Lamé)",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "caption": "Thick cylinder under internal pressure",
+      "layout": {
+        "kind": "cylinder",
+        "di": 100,
+        "do": 220,
+        "labels": {
+          "p": "p",
+          "di": "d_i",
+          "do": "d_o"
+        }
+      }
+    }
   }
 ]

@@ -193,3 +193,58 @@ def mdsp_b01_086():
     def pos(th):
         return 60 * cos(th) + sqrt(200**2 - (60 * sin(th)) ** 2)
     return pos(0) - pos(pi / 2)
+
+
+def mdsp_b01_088():
+    force = 1500 / (200 / 2 / 1000)
+    return ceil(force / (1.0 * 40 * 50))
+
+
+def mdsp_b01_089():
+    lam = atan(2 * 1.00 / (pi * 3.00))
+    phi, f = rad(14.5), 0.050
+    eta = (cos(phi) - f * tan(lam)) / (cos(phi) + f / tan(lam))
+    out = 4000 * 6
+    return out / (40 / 2) / eta
+
+
+def mdsp_b01_090():
+    def k(D, d, n):
+        return 80000 * d**4 / (8 * D**3 * n)
+    ko, ki = k(40, 5.0, 6), k(26, 3.2, 10.5)
+    x = 600 / (ko + ki)                      # common deflection
+    fi = ki * x
+    c = 26 / 3.2
+    wahl = (4 * c - 1) / (4 * c - 4) + 0.615 / c
+    return wahl * fi * (26 / 2) / (pi * 3.2**3 / 16)
+
+
+def mdsp_b01_091():
+    E, b, t, L = 207000, 20, 1.0, 80
+    I = b * t**3 / 12
+
+    def stress(defl):
+        P = 3 * E * I * defl / L**3
+        return P * L * (t / 2) / I
+    lo, hi = stress(3.0), stress(8.0)
+    return 1 / ((lo + hi) / 2 / 1300 + (hi - lo) / 2 / 400)
+
+
+def mdsp_b01_093():
+    sizes = [1 + 15 / 16, 2 + 3 / 16, 2 + 7 / 16, 2 + 11 / 16, 2 + 15 / 16]
+    need = min(i for i, d in enumerate(sizes) if d**3 * 90 / 38 >= 30)
+    return 30 - sizes[need - 1] ** 3 * 90 / 38
+
+
+def mdsp_b01_094():
+    mu, r, L, c, n = 0.020, 0.050, 0.120, 0.060e-3, 1500 / 60
+    surface = 2 * pi * r * n
+    shear = mu * surface / c                 # concentric Newtonian film
+    heat = shear * (2 * pi * r * L) * surface
+    return heat / (22 * 0.70)
+
+
+def mdsp_b01_099():
+    n = log(180 / 120) / log(60 / 12)
+    C = 120 * 60**n
+    return C / (0.25 * 2 * 60) ** n
