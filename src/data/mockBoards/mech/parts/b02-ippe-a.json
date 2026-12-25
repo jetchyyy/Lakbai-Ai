@@ -75,7 +75,7 @@
   },
   {
     "id": "ippe-b02-003",
-    "question": "Under the DOLE Occupational Safety and Health Standards, a refrigeration tank of $100\\text{ L}$ can be valved off from the rest of its system. Which overpressure protection satisfies the rule for this tank?",
+    "question": "Under the DOLE Occupational Safety and Health Standards, a refrigeration tank of $100\\text{ L}$ can be valved off from the rest of its system. What is the least overpressure protection the rule asks for on this tank?",
     "options": [
       "Two relief valves in parallel on a three-way valve",
       "Two fusible plugs piped to separate discharge lines",
@@ -275,7 +275,7 @@
     "options": [
       "Operative temperature, from dry bulb and radiant temperature",
       "Heat index, from dry bulb temperature and relative humidity",
-      "Wet-bulb globe temperature, from wet bulb, globe and dry bulb",
+      "Wet-bulb globe temperature, from natural wet bulb and globe",
       "Original effective temperature, from dry bulb and wet bulb"
     ],
     "answer": 2,
@@ -328,7 +328,7 @@
       "$0.761$ lagging"
     ],
     "answer": 0,
-    "explanation": "Given: load $400\\text{ kW}$, pf $0.75$ lag; motor $110\\text{ kW}$ out, $\\eta = 0.92$, pf $0.80$ lead\nFormula: $P = \\Sigma P_i$, $Q = \\Sigma Q_i$ (leading negative), pf $= \\cos(\\tan^{-1}(Q/P))$\nSubstitution: $P_m = 110/0.92 = 119.6\\text{ kW}$; $Q = 400\\tan 41.41^\\circ - 119.6\\tan 36.87^\\circ = 352.8 - 89.7 = 263.1\\text{ kvar}$; $P = 519.6\\text{ kW}$\nAnswer: pf $= \\cos 26.86^\\circ = 0.892$ lagging\n0.761 treats the motor's reactive power as lagging. 0.835 adds the motor's kvar but leaves its kW out of the total. 0.931 takes the motor's whole kVA as leading reactive power.",
+    "explanation": "Given: load $400\\text{ kW}$, pf $0.75$ lag; motor $110\\text{ kW}$ out, $\\eta = 0.92$, pf $0.80$ lead\nFormula: $P = \\Sigma P_i$, $Q = \\Sigma Q_i$ (leading negative), pf $= \\cos(\\tan^{-1}(Q/P))$\nSubstitution: $P_m = 110/0.92 = 119.6\\text{ kW}$; $Q = 400\\tan 41.41^\\circ - 119.6\\tan 36.87^\\circ = 352.8 - 89.7 = 263.1\\text{ kvar}$; $P = 519.6\\text{ kW}$\nAnswer: pf $= \\cos 26.86^\\circ = 0.892$ lagging\n0.761 treats the motor's reactive power as lagging. 0.835 counts the motor's leading kvar but leaves its kW out of the total. 0.931 takes the motor's whole kVA as leading reactive power.",
     "difficulty": "medium",
     "topic": "Safety, environment, controls and electrical machines",
     "reference": "Power factor correction with a synchronous motor",
@@ -523,6 +523,10 @@
           "to": "6"
         },
         {
+          "from": "6",
+          "to": "7"
+        },
+        {
           "from": "7",
           "to": "8"
         },
@@ -597,54 +601,65 @@
     "category": "problem",
     "math": true,
     "figure": {
-      "type": "block",
-      "caption": "Dryer air circuit",
-      "nodes": [
+      "type": "plant",
+      "caption": "Dryer air circuit (humidity ratios)",
+      "parts": [
         {
           "id": "f",
-          "kind": "input",
+          "kind": "in",
           "at": [
             0,
-            1
+            0
           ],
           "label": "Fresh 0.015"
         },
         {
           "id": "m",
-          "kind": "sum",
+          "kind": "junction",
           "at": [
-            1.5,
-            1
-          ]
+            1,
+            0
+          ],
+          "label": ""
         },
         {
           "id": "d",
-          "kind": "block",
+          "kind": "box",
           "at": [
-            3.5,
-            1
+            2,
+            0
           ],
           "label": "Dryer"
         },
         {
-          "id": "p",
-          "kind": "pickoff",
+          "id": "s",
+          "kind": "junction",
           "at": [
-            5,
-            1
-          ]
+            3,
+            0
+          ],
+          "label": ""
         },
         {
           "id": "e",
-          "kind": "output",
+          "kind": "out",
           "at": [
-            6.5,
-            1
+            4,
+            0
           ],
           "label": "Exhaust 0.060"
+        },
+        {
+          "id": "r",
+          "kind": "fan",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Recycle"
         }
       ],
-      "links": [
+      "pipes": [
         {
           "from": "f",
           "to": "m"
@@ -652,21 +667,25 @@
         {
           "from": "m",
           "to": "d",
-          "label": "0.042"
+          "state": "0.042"
         },
         {
           "from": "d",
-          "to": "p"
+          "to": "s"
         },
         {
-          "from": "p",
+          "from": "s",
           "to": "e"
         },
         {
-          "from": "p",
+          "from": "s",
+          "to": "r",
+          "route": "vh"
+        },
+        {
+          "from": "r",
           "to": "m",
-          "route": "vh",
-          "label": "recycle"
+          "route": "hv"
         }
       ]
     }
@@ -748,7 +767,7 @@
       "₱152,500"
     ],
     "answer": 3,
-    "explanation": "Given: $D = 800(0.746)/0.90 = 663.1\\text{ kW}$; new load factor $50\\%$; $t = 730\\text{ h}$\nFormula: two-part $= 500D + 5E$; flat $= 7E$; equal when $500D = 2(LF)(730)D$, so $LF = 34.2\\%$\nSubstitution: $E = 0.50(663.1)(730) = 242\\,036\\text{ kWh}$; flat $= ₱1,694,250$; two-part $= ₱1,541,740$\nAnswer: the two-part tariff is cheaper by about ₱152,500\n₱137,300 leaves out the motor efficiency. ₱89,500 is the difference at the present 25% load factor, where the flat rate is cheaper. ₱184,000 treats 800 hp as 800 kW.",
+    "explanation": "Given: $D = 800(0.746)/0.90 = 663.1\\text{ kW}$; new load factor $50\\%$; $t = 730\\text{ h}$\nFormula: two-part $= 500D + 5E$; flat $= 7E$; equal when $500D = 2(LF)(730)D$, so $LF = 34.2\\%$\nSubstitution: $E = 0.50(663.1)(730) = 242\\,036\\text{ kWh}$; flat $= ₱1,694,250$; two-part $= ₱1,541,740$\nAnswer: the two-part tariff is cheaper by about ₱152,500\n₱137,300 leaves out the motor efficiency. ₱89,500 is the difference at the present 25% load factor, where the flat rate is cheaper. ₱184,000 takes 800 kW as the demand, with no unit conversion or efficiency.",
     "difficulty": "hard",
     "topic": "Variable load and project feasibility",
     "reference": "Tariff comparison and break-even load factor",
@@ -834,27 +853,27 @@
         {
           "x": 100,
           "y": 540,
-          "label": "Gas in 540°C"
+          "label": "540°C"
         },
         {
           "x": 100,
           "y": 440,
-          "label": "Steam 440°C"
+          "label": "440°C"
         },
         {
           "x": 0,
           "y": 105,
-          "label": "Feedwater 105°C"
+          "label": "105°C"
         },
         {
           "x": 35,
           "y": 260,
-          "label": "Pinch 10 K"
+          "label": "Pinch"
         },
         {
           "x": 32,
           "y": 242,
-          "label": "Approach 8 K"
+          "label": "Approach"
         }
       ]
     }
@@ -1085,7 +1104,7 @@
     "options": [
       "A fouled condenser, so the tower is now handed a much warmer water stream",
       "Fouled fill or less air flow, so the tower needs warmer water to shed the load",
-      "More circulating water at the same load, so each kilogram is cooled much further",
+      "More circulating water over the fill, while the tower takes the same heat load",
       "Less make-up water, so the tower now sheds much less heat by evaporation"
     ],
     "answer": 1,
@@ -1278,12 +1297,12 @@
     "question": "A hospital isolation room is supplied with $250\\text{ L/s}$. It must stay $8\\text{ Pa}$ below the corridor, and the only leakage is through the door gaps: a $1.0\\text{ m}$ undercut $12\\text{ mm}$ high, and two $2.1\\text{ m}$ sides and a $1.0\\text{ m}$ top each $3\\text{ mm}$ wide. Leakage follows $Q = 0.65A\\sqrt{2\\Delta p/\\rho}$ with $\\rho = 1.2\\text{ kg/m}^3$. What exhaust flow keeps the pressure difference?",
     "options": [
       "$351\\text{ L/s}$",
-      "$279\\text{ L/s}$",
+      "$278\\text{ L/s}$",
       "$316\\text{ L/s}$",
-      "$185\\text{ L/s}$"
+      "$184\\text{ L/s}$"
     ],
     "answer": 2,
-    "explanation": "Given: supply $250\\text{ L/s}$; $\\Delta p = 8\\text{ Pa}$; gaps as listed\nFormula: exhaust $=$ supply $+$ inward leakage, $Q = 0.65A\\sqrt{2\\Delta p/\\rho}$\nSubstitution: $A = 0.012(1.0) + 0.003(2\\times 2.1 + 1.0) = 0.0276\\text{ m}^2$; $Q = 0.65(0.0276)\\sqrt{13.33} = 0.0655\\text{ m}^3\\text{/s}$\nAnswer: exhaust $= 250 + 65.5 = 316\\text{ L/s}$\n185 L/s subtracts the leakage, which would pressurise the room. 351 L/s leaves out the 0.65 discharge coefficient. 279 L/s counts only the undercut.",
+    "explanation": "Given: supply $250\\text{ L/s}$; $\\Delta p = 8\\text{ Pa}$; gaps as listed\nFormula: exhaust $=$ supply $+$ inward leakage, $Q = 0.65A\\sqrt{2\\Delta p/\\rho}$\nSubstitution: $A = 0.012(1.0) + 0.003(2\\times 2.1 + 1.0) = 0.0276\\text{ m}^2$; $Q = 0.65(0.0276)\\sqrt{13.33} = 0.0655\\text{ m}^3\\text{/s}$\nAnswer: exhaust $= 250 + 65.5 = 316\\text{ L/s}$\n184 L/s subtracts the leakage, which would pressurise the room. 351 L/s leaves out the 0.65 discharge coefficient. 278 L/s counts only the undercut.",
     "difficulty": "hard",
     "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
     "reference": "Room pressurisation by orifice flow",
@@ -1320,7 +1339,7 @@
     "explanation": "Given: $L = 250\\text{ m}$, $Q = 0.40\\text{ m}^3\\text{/s}$, $p = 8$, $\\Delta p_{max} = 0.15\\text{ bar}$\nFormula: $d_{min} = \\left(\\dfrac{1.6\\times10^8 Q^{1.85}L}{\\Delta p\\,p}\\right)^{1/5}$\nSubstitution: $Q^{1.85} = 0.1836$; $d_{min} = (6.12\\times10^9)^{0.2} = 90.6\\text{ mm}$\nAnswer: the next size up, $100\\text{ mm}$\n80 mm rounds down to below the required bore, so the drop exceeds the limit. 50 mm comes from putting the compressed flow Q/8 in place of free air. 150 mm comes from leaving the line pressure p out of the denominator.",
     "difficulty": "hard",
     "topic": "Piping, draft systems, lubrication and foundations",
-    "reference": "Compressed air main sizing",
+    "reference": "Atlas Copco compressed air pipe formula (constant 450 with free air in L/s, here 1.6e8 with m3/s)",
     "category": "problem",
     "math": true
   },
@@ -1713,19 +1732,19 @@
         {
           "id": "C",
           "x": 4.4,
-          "y": 1.8,
+          "y": 2.8,
           "label": "coil, 11°C"
         },
         {
           "id": "S",
           "x": 5.6,
-          "y": 1.8,
+          "y": 2.8,
           "label": "supply"
         },
         {
           "id": "R",
           "x": 7.6,
-          "y": 3.2,
+          "y": 4.2,
           "label": "room, 24°C"
         }
       ],
