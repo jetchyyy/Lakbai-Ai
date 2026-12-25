@@ -27,6 +27,7 @@ export const SYNCED_KEYS = [
   'cpa-rme-mock-boards',
   'cpa-mech-mock-boards',
   'cpa-study-plan',
+  'cpa-study-plan-others',
   'cpa-study-plan-done',
 ] as const;
 

@@ -343,6 +343,63 @@ describe('studyPlanStore', () => {
     });
   });
 
+  describe('one plan per license', () => {
+    const reviewFor = (track?: string) => store.set('cpa-profile', JSON.stringify(track ? { track } : { status: 'student' }));
+    const letPlan = makePlan({ track: 'let', createdAt: 'let-1' });
+    const civilPlan = makePlan({ track: 'civil', createdAt: 'civil-1' });
+
+    it('hides a plan after switching license and shows it again with its ticks after switching back', () => {
+      reviewFor('let');
+      saveStudyPlan(letPlan);
+      toggleTaskDone(letPlan, '2026-12-15', 0);
+      reviewFor('civil');
+      expect(loadStudyPlan()).toBeNull();
+      saveStudyPlan(civilPlan);
+      toggleTaskDone(civilPlan, '2026-12-15', 1);
+      expect(loadStudyPlan()).toEqual(civilPlan);
+
+      reviewFor('let');
+      expect(loadStudyPlan()).toEqual(letPlan);
+      expect(isTaskDone(letPlan, '2026-12-15', 0)).toBe(true);
+      expect(planProgress(letPlan).done).toBe(1);
+      expect(isTaskDone(civilPlan, '2026-12-15', 1)).toBe(true);
+    });
+
+    it('replaces and clears only the plan of the current license', () => {
+      reviewFor('let');
+      saveStudyPlan(letPlan);
+      saveStudyPlan(civilPlan); // Ody's reply for another license lands late
+      const newer = makePlan({ track: 'let', createdAt: 'let-2' });
+      toggleTaskDone(letPlan, '2026-12-15', 0);
+      saveStudyPlan(newer);
+      expect(loadStudyPlan()).toEqual(newer);
+      expect(loadDoneKeys().size).toBe(0);
+      clearStudyPlan();
+      expect(loadStudyPlan()).toBeNull();
+      reviewFor('civil');
+      expect(loadStudyPlan()).toEqual(civilPlan);
+      clearStudyPlan();
+      expect([...store.keys()]).toEqual(['cpa-profile']);
+    });
+
+    it('does not tick a hidden plan, and reads profiles without a track as CPA', () => {
+      reviewFor('let');
+      saveStudyPlan(makePlan());
+      markTopicPracticed('FAR', 'Leases', 50);
+      expect(loadDoneKeys().size).toBe(0);
+      reviewFor();
+      expect(loadStudyPlan()?.track).toBe('cpa');
+    });
+
+    it('survives a damaged store of other plans', () => {
+      reviewFor('let');
+      store.set('cpa-study-plan-others', '{"let":{"track":"let"},"civil":5}');
+      expect(loadStudyPlan()).toBeNull();
+      saveStudyPlan(letPlan);
+      expect(loadStudyPlan()).toEqual(letPlan);
+    });
+  });
+
   describe('moveTaskToDay', () => {
     it('moves a task to another day and keeps its done tick via stable id', () => {
       const plan = makePlan({

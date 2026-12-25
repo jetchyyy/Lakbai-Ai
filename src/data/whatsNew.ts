@@ -26,6 +26,16 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    id: '2026-12-25-plan-per-license',
+    date: '2026-12-25',
+    kind: 'fixed',
+    title: 'A study plan for each license',
+    body: 'Your study plan now shows only for the license it was made for. Switch licenses and you start with a clean plan; switch back and the old one is still there with your progress.',
+    link: '/study-plan',
+    linkLabel: 'Open study plan',
+    feature: 'odyChat',
+  },
+  {
     id: '2026-12-23-let-open',
     date: '2026-12-23',
     kind: 'new',

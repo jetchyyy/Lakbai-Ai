@@ -6,8 +6,10 @@ import {
   type StudyTask,
   type StudyTaskKind,
 } from '../shared/odyChat';
-import { TRACKS } from '../shared/sync-keys';
+import { TRACKS, type TrackId } from '../shared/sync-keys';
 
+/** Plans of the other licenses, by track. The last saved plan stays under STUDY_PLAN_STORAGE_KEY. */
+export const STUDY_PLAN_OTHERS_KEY = 'cpa-study-plan-others';
 export const STUDY_PLAN_DONE_KEY = 'cpa-study-plan-done';
 export const STUDY_PLAN_PROGRESS_KEY = 'cpa-study-plan-progress';
 export const STUDY_PLAN_CHANGED_EVENT = 'lakbai-study-plan-changed';
@@ -117,90 +119,97 @@ export function migrateLegacyStudyPlan(): void {
   }
 }
 
-/** Loads and validates the study plan from localStorage, or returns null. */
-export function loadStudyPlan(): StudyPlan | null {
-  migrateLegacyStudyPlan();
-  const storage = getStorage();
-  if (!storage) return null;
+/** The license on this device's profile (profiles saved before tracks are CPA). */
+function currentTrack(storage: Storage): TrackId {
   try {
-    const raw = storage.getItem(STUDY_PLAN_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
+    const track = (JSON.parse(storage.getItem('cpa-profile') ?? 'null') as { track?: unknown } | null)?.track;
+    return typeof track === 'string' && VALID_TRACKS.has(track) ? (track as TrackId) : 'cpa';
+  } catch {
+    return 'cpa';
+  }
+}
+
+function readPlan(storage: Storage): StudyPlan | null {
+  try {
+    const parsed: unknown = JSON.parse(storage.getItem(STUDY_PLAN_STORAGE_KEY) ?? 'null');
     return isValidStudyPlan(parsed) ? parsed : null;
   } catch {
     return null;
   }
 }
 
+function readOthers(storage: Storage): Partial<Record<TrackId, StudyPlan>> {
+  try {
+    const parsed: unknown = JSON.parse(storage.getItem(STUDY_PLAN_OTHERS_KEY) ?? 'null');
+    if (!isRecord(parsed)) return {};
+    return Object.fromEntries(Object.entries(parsed).filter(([track, p]) => isValidStudyPlan(p) && p.track === track));
+  } catch {
+    return {};
+  }
+}
+
+/** Stores the plans, then drops ticks and progress that belong to none of them. */
+function writePlans(storage: Storage, plan: StudyPlan | null, others: Partial<Record<TrackId, StudyPlan>>): void {
+  // The other plans go first: if storage is full, the old plan is still in its place.
+  if (Object.keys(others).length) storage.setItem(STUDY_PLAN_OTHERS_KEY, JSON.stringify(others));
+  else storage.removeItem(STUDY_PLAN_OTHERS_KEY);
+  if (plan) storage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(plan));
+  else storage.removeItem(STUDY_PLAN_STORAGE_KEY);
+
+  const prefixes = [plan, ...Object.values(others)].flatMap((p) => (p ? [`${p.createdAt}|`] : []));
+  const belongs = (key: string) => prefixes.some((prefix) => key.startsWith(prefix));
+
+  const done = [...loadDoneKeys(storage)].filter(belongs);
+  if (done.length) storage.setItem(STUDY_PLAN_DONE_KEY, JSON.stringify(done));
+  else storage.removeItem(STUDY_PLAN_DONE_KEY);
+  const progress = Object.entries(loadProgressMap(storage)).filter(([key]) => belongs(key));
+  if (progress.length) storage.setItem(STUDY_PLAN_PROGRESS_KEY, JSON.stringify(Object.fromEntries(progress)));
+  else storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
+}
+
+/** The study plan of the license being reviewed now, or null. Plans of other licenses stay saved but hidden. */
+export function loadStudyPlan(): StudyPlan | null {
+  migrateLegacyStudyPlan();
+  const storage = getStorage();
+  if (!storage) return null;
+  try {
+    const track = currentTrack(storage);
+    const plan = readPlan(storage);
+    return plan?.track === track ? plan : (readOthers(storage)[track] ?? null);
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Validates and saves a study plan to localStorage, clears any done ticks that
- * belong to a different `createdAt`, and emits the change event.
+ * Validates and saves a study plan as the one plan of its license, keeping the plans of
+ * other licenses. Clears ticks of the plan it replaces and emits the change event.
  */
 export function saveStudyPlan(plan: StudyPlan, storage: Storage | null = getStorage()): void {
   if (!isValidStudyPlan(plan)) return;
   if (!storage) return;
   try {
-    storage.setItem(STUDY_PLAN_STORAGE_KEY, JSON.stringify(plan));
-    const rawDone = storage.getItem(STUDY_PLAN_DONE_KEY);
-    if (rawDone !== null) {
-      try {
-        const parsed: unknown = JSON.parse(rawDone);
-        if (Array.isArray(parsed)) {
-          const prefix = `${plan.createdAt}|`;
-          const kept = parsed.filter(
-            (item): item is string => typeof item === 'string' && item.startsWith(prefix),
-          );
-          if (kept.length !== parsed.length) {
-            if (kept.length === 0) storage.removeItem(STUDY_PLAN_DONE_KEY);
-            else storage.setItem(STUDY_PLAN_DONE_KEY, JSON.stringify(kept));
-          }
-        } else {
-          storage.removeItem(STUDY_PLAN_DONE_KEY);
-        }
-      } catch {
-        storage.removeItem(STUDY_PLAN_DONE_KEY);
-      }
-    }
-    const rawProgress = storage.getItem(STUDY_PLAN_PROGRESS_KEY);
-    if (rawProgress !== null) {
-      try {
-        const parsed: unknown = JSON.parse(rawProgress);
-        if (isRecord(parsed)) {
-          const prefix = `${plan.createdAt}|`;
-          const kept: Record<string, number> = {};
-          let changed = false;
-          for (const [k, v] of Object.entries(parsed)) {
-            if (k.startsWith(prefix) && typeof v === 'number' && Number.isFinite(v) && v > 0) {
-              kept[k] = v;
-            } else {
-              changed = true;
-            }
-          }
-          if (changed) {
-            if (Object.keys(kept).length === 0) storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
-            else storage.setItem(STUDY_PLAN_PROGRESS_KEY, JSON.stringify(kept));
-          }
-        } else {
-          storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
-        }
-      } catch {
-        storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
-      }
-    }
+    const others = readOthers(storage);
+    const previous = readPlan(storage);
+    if (previous) others[previous.track] = previous;
+    delete others[plan.track];
+    writePlans(storage, plan, others);
   } catch {
     return;
   }
   emitPlanChanged();
 }
 
-/** Removes the saved study plan and its task completion state from this device. */
+/** Removes the current license's study plan and its task completion state. */
 export function clearStudyPlan(): void {
   const storage = getStorage();
   if (storage) {
     try {
-      storage.removeItem(STUDY_PLAN_STORAGE_KEY);
-      storage.removeItem(STUDY_PLAN_DONE_KEY);
-      storage.removeItem(STUDY_PLAN_PROGRESS_KEY);
+      const track = currentTrack(storage);
+      const plan = readPlan(storage);
+      const others = readOthers(storage);
+      delete others[track];
+      writePlans(storage, plan?.track === track ? null : plan, others);
     } catch {
       // Ignore storage errors.
     }
@@ -218,9 +227,8 @@ export function taskKey(plan: StudyPlan, date: string, taskIndex: number): strin
 }
 
 /** Loads the set of completed task keys from localStorage. */
-export function loadDoneKeys(): Set<string> {
+export function loadDoneKeys(storage: Storage | null = getStorage()): Set<string> {
   migrateLegacyStudyPlan();
-  const storage = getStorage();
   if (!storage) return new Set();
   try {
     const raw = storage.getItem(STUDY_PLAN_DONE_KEY);
@@ -243,8 +251,7 @@ function saveDoneSet(done: Set<string>): void {
   }
 }
 
-function loadProgressMap(): Record<string, number> {
-  const storage = getStorage();
+function loadProgressMap(storage: Storage | null = getStorage()): Record<string, number> {
   if (!storage) return {};
   try {
     const raw = storage.getItem(STUDY_PLAN_PROGRESS_KEY);
@@ -431,6 +438,7 @@ export function useStudyPlan(): UseStudyPlanResult {
       if (
         e.key === null ||
         e.key === STUDY_PLAN_STORAGE_KEY ||
+        e.key === STUDY_PLAN_OTHERS_KEY ||
         e.key === STUDY_PLAN_DONE_KEY
       ) {
         refresh();
