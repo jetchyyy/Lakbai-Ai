@@ -229,3 +229,27 @@ def mema_193():
     d = 1500000 / 5
     bt = 500000 - 100000
     return bt - 0.25 * (bt - d)
+
+
+def mema_194():
+    movers = {"engine 1": 150, "standby engine": 150, "motors": 60}
+    return sum(movers.values())
+
+
+def mema_196():
+    shifts = 3
+    return 1 + (shifts - 1)
+
+
+def mema_199():
+    working = 12.5
+    return working * 6 / 5
+
+
+def mema_200():
+    test = 20 + 20 / 2
+    return test + test * 6 / 100
+
+
+def mema_207():
+    return 8 + 8 / 4
