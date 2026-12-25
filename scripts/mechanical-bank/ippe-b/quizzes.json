@@ -951,5 +951,408 @@
     "reference": "Geothermal power plant types",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "ippe-096",
+    "question": "The daily load curve of an industrial power plant is shown. Each block lasts $6$ hours: $18$, $42$, $56$ and $36\\text{ MW}$ in that order from midnight. What is the daily load factor?",
+    "options": [
+      "$67.9\\%$",
+      "$66.1\\%$",
+      "$79.8\\%$",
+      "$32.1\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: four $6$-hour blocks of $18$, $42$, $56$, $36\\text{ MW}$\nFormula: load factor = average load / peak load\nSubstitution: $E = 6(18+42+56+36) = 912\\text{ MWh}$; average $= 912/24 = 38.0\\text{ MW}$\nAnswer: $38.0/56 = 67.9\\%$\n$79.8$ leaves the low night block out of the average, $66.1$ averages only the highest and lowest blocks, and $32.1$ is the ratio of minimum to peak load.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: load factor",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Time of day (h)",
+      "yLabel": "Load (MW)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              18
+            ],
+            [
+              6,
+              18
+            ],
+            [
+              6,
+              42
+            ],
+            [
+              12,
+              42
+            ],
+            [
+              12,
+              56
+            ],
+            [
+              18,
+              56
+            ],
+            [
+              18,
+              36
+            ],
+            [
+              24,
+              36
+            ]
+          ],
+          "fill": true
+        }
+      ],
+      "marks": [
+        {
+          "x": 3,
+          "y": 18,
+          "label": "18"
+        },
+        {
+          "x": 9,
+          "y": 42,
+          "label": "42"
+        },
+        {
+          "x": 15,
+          "y": 56,
+          "label": "56"
+        },
+        {
+          "x": 21,
+          "y": 36,
+          "label": "36"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-097",
+    "question": "A station has an annual peak load of $45\\text{ MW}$ and an annual load factor of $62\\%$. How much energy does it generate in a year of $8760\\text{ h}$?",
+    "options": [
+      "$394.2\\text{ GWh}$",
+      "$244.4\\text{ GWh}$",
+      "$92.9\\text{ GWh}$",
+      "$635.8\\text{ GWh}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: peak $45\\text{ MW}$, load factor $0.62$\nFormula: $E = P_{peak}(LF)(8760)$\nSubstitution: $E = 45(0.62)(8760)$\nAnswer: $E = 244.4\\text{ GWh}$\n$394.2$ runs at peak all year, $635.8$ divides by the load factor, and $92.9$ also multiplies by the idle fraction.",
+    "difficulty": "easy",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: annual energy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-098",
+    "question": "A $30\\text{ MW}$ diesel station generates $131\\,400\\text{ MWh}$ in a year. Its engines were in service for $5840\\text{ h}$, and the peak load was $25\\text{ MW}$. What is the plant use factor?",
+    "options": [
+      "$90.0\\%$",
+      "$60.0\\%$",
+      "$75.0\\%$",
+      "$50.0\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: capacity $30\\text{ MW}$, $E = 131\\,400\\text{ MWh}$, $5840\\text{ h}$ in service\nFormula: use factor = energy / (capacity × hours operated)\nSubstitution: $131\\,400/[30(5840)]$\nAnswer: $75.0\\%$\n$50.0$ is the capacity factor, $60.0$ is the annual load factor, and $90.0$ puts the peak load in place of the capacity.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: capacity factor and use factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-099",
+    "question": "Four feeders of a substation have individual maximum demands of $2400$, $3100$, $1800$ and $1200\\text{ kW}$. The diversity factor between the feeders is $1.35$. What maximum demand does the substation see?",
+    "options": [
+      "$8{,}500\\text{ kW}$",
+      "$6{,}296\\text{ kW}$",
+      "$4{,}185\\text{ kW}$",
+      "$11{,}475\\text{ kW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: feeder demands summing to $8500\\text{ kW}$, diversity factor $1.35$\nFormula: diversity factor = sum of individual maximums / coincident maximum\nSubstitution: $8500/1.35$\nAnswer: $6{,}296\\text{ kW}$\n$11{,}475$ multiplies by the factor, $8{,}500$ assumes all peaks occur together, and $4{,}185$ scales only the largest feeder.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: diversity factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-100",
+    "question": "A factory has a connected load of $850\\text{ kW}$, a demand factor of $0.64$ and a monthly load factor of $0.48$. Energy costs ₱9.50 per $\\text{kWh}$ and the month has $720$ hours. What is the monthly energy charge?",
+    "options": [
+      "₱2,790,720",
+      "₱7,752,000",
+      "₱3,720,960",
+      "₱1,786,061"
+    ],
+    "answer": 3,
+    "explanation": "Given: connected $850\\text{ kW}$, demand factor $0.64$, load factor $0.48$, ₱9.50 per kWh, $720\\text{ h}$\nFormula: maximum demand = demand factor × connected load; energy = maximum demand × load factor × hours\nSubstitution: demand $= 0.64(850) = 544\\text{ kW}$; $E = 544(0.48)(720) = 188{,}006\\text{ kWh}$\nAnswer: ₱1,786,061\n₱2,790,720 leaves out the demand factor, ₱3,720,960 assumes the maximum demand all month, and ₱7,752,000 divides by the load factor.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: demand factor and load factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-101",
+    "question": "The annual load duration curve of a utility is shown, straight between the points: $80\\text{ MW}$ at $0\\text{ h}$, $60\\text{ MW}$ at $2000\\text{ h}$, $40\\text{ MW}$ at $6000\\text{ h}$ and $20\\text{ MW}$ at $8760\\text{ h}$. What is the annual load factor?",
+    "options": [
+      "$60.3\\%$",
+      "$62.5\\%$",
+      "$72.8\\%$",
+      "$47.8\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: the four points of the curve, peak $80\\text{ MW}$\nFormula: energy = area under the curve; load factor = energy / (peak × 8760)\nSubstitution: $E = 70(2000) + 50(4000) + 30(2760) = 422{,}800\\text{ MWh}$\nAnswer: $422{,}800/[80(8760)] = 60.3\\%$\n$62.5$ averages the four loads without weighting by time, $72.8$ takes the higher end of each segment, and $47.8$ takes the lower end.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: load duration curve",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Hours per year",
+      "yLabel": "Load (MW)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              80
+            ],
+            [
+              2000,
+              60
+            ],
+            [
+              6000,
+              40
+            ],
+            [
+              8760,
+              20
+            ]
+          ],
+          "fill": true
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 80,
+          "label": "80"
+        },
+        {
+          "x": 2000,
+          "y": 60,
+          "label": "2000 h, 60"
+        },
+        {
+          "x": 6000,
+          "y": 40,
+          "label": "6000 h, 40"
+        },
+        {
+          "x": 8760,
+          "y": 20,
+          "label": "8760 h, 20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-102",
+    "question": "Two power stations have the same installed capacity, fixed charges and fuel cost per kWh, and the same peak load. Station X has a much higher load factor than Station Y. What follows?",
+    "options": [
+      "Station Y has a lower cost per kWh since its smaller output burns less total fuel",
+      "Both stations have equal cost per kWh since capacity and fixed charges are equal",
+      "Station X has a lower cost per kWh since fixed charges spread over more energy",
+      "Station X has a higher cost per kWh since its equipment must run for longer hours"
+    ],
+    "answer": 2,
+    "explanation": "Cost per kWh is fixed charges divided by energy plus the variable cost per kWh. A higher load factor at the same peak means more energy to carry the same fixed charges. Longer running adds fuel in proportion but not per kWh, a smaller total fuel bill also comes with less energy to sell, and equal fixed charges do not give equal unit cost when the energy differs.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: effect of load factor on cost",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-103",
+    "question": "A utility must add a unit that will run only about $500$ hours a year to cover the daily peaks. Which choice usually gives the lowest total annual cost?",
+    "options": [
+      "A gas turbine with low capital cost, although its fuel cost per kWh is high",
+      "A coal steam unit with high capital cost and low fuel cost per unit of energy",
+      "A nuclear unit with very high capital cost and very low fuel cost per kWh",
+      "A geothermal unit with high drilling cost and almost no fuel cost at all"
+    ],
+    "answer": 0,
+    "explanation": "With few running hours, fixed charges dominate the cost of each kWh, so the unit with the lowest capital cost wins even if its fuel is expensive, and a gas turbine also starts quickly. Coal, nuclear and geothermal units are capital intensive and pay off only at high load factor as base-load plant.",
+    "difficulty": "easy",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: base and peaking units",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-104",
+    "question": "A $20\\,000\\text{ kW}$ plant costs ₱65,000 per $\\text{kW}$ installed. Annual fixed charges are $14\\%$ of the investment, and fuel, lubricant and maintenance cost ₱4.20 per $\\text{kWh}$ generated. The peak load is $18\\,000\\text{ kW}$ and the annual load factor is $55\\%$. What is the cost per $\\text{kWh}$?",
+    "options": [
+      "₱5.35",
+      "₱6.09",
+      "₱2.10",
+      "₱6.30"
+    ],
+    "answer": 3,
+    "explanation": "Given: $20\\,000\\text{ kW}$, ₱65,000 per kW, fixed charge rate $14\\%$, variable ₱4.20 per kWh, peak $18\\,000\\text{ kW}$, load factor $0.55$\nFormula: unit cost = fixed charges / energy + variable cost\nSubstitution: fixed = ₱182 million; $E = 18\\,000(0.55)(8760) = 86.72 \\times 10^{6}\\text{ kWh}$\nAnswer: ₱6.30 per kWh\n₱2.10 is the fixed part only, ₱6.09 applies the load factor to installed capacity instead of peak, and ₱5.35 leaves out the load factor.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Power plant economics: cost of generation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-105",
+    "question": "Two schemes can supply a load with a $5000\\text{ kW}$ peak. Scheme A has annual fixed costs of ₱18.0 million and variable cost ₱5.10 per $\\text{kWh}$. Scheme B has fixed costs of ₱27.0 million and variable cost ₱4.30 per $\\text{kWh}$. Above what annual load factor is Scheme B cheaper?",
+    "options": [
+      "$25.7\\%$",
+      "$6.3\\%$",
+      "$4.8\\%$",
+      "$4.0\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: A: ₱18.0 million + ₱5.10/kWh; B: ₱27.0 million + ₱4.30/kWh; peak $5000\\text{ kW}$\nFormula: equal total cost: $F_A + v_A E = F_B + v_B E$\nSubstitution: $E = (27.0 - 18.0)10^6/(5.10 - 4.30) = 11.25 \\times 10^6\\text{ kWh}$; $LF = E/(5000 \\times 8760)$\nAnswer: $25.7\\%$\n$4.8$ divides the fixed-cost difference by B's variable cost alone, $4.0$ divides by A's, and $6.3$ finds a separate energy for each scheme and subtracts them.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Power plant economics: break-even operating hours",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-106",
+    "question": "A heat recovery unit costing ₱36,000,000 will supply $620\\text{ kW}$ of heat that now comes from a boiler with $82\\%$ efficiency burning fuel of heating value $42\\,000\\text{ kJ/kg}$ at ₱38 per $\\text{kg}$. It runs $6000\\text{ h}$ a year and adds ₱1,800,000 a year of maintenance. What is the simple payback period?",
+    "options": [
+      "$2.44\\text{ years}$",
+      "$4.43\\text{ years}$",
+      "$2.17\\text{ years}$",
+      "$2.77\\text{ years}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: investment ₱36,000,000, $620\\text{ kW}$, boiler $82\\%$, $42\\,000\\text{ kJ/kg}$, ₱38/kg, $6000\\text{ h}$, extra cost ₱1,800,000\nFormula: fuel saved $= 3600q/(\\eta HV)$; payback = investment / net annual saving\nSubstitution: fuel $= 64.81\\text{ kg/h}$; saving = ₱14,776,307; net = ₱12,976,307\nAnswer: $2.77\\text{ years}$\n$2.44$ ignores the added maintenance, $4.43$ multiplies by the boiler efficiency instead of dividing by it, and $2.17$ adds the maintenance to the saving.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Project feasibility: simple payback",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-107",
+    "question": "A grid has $150\\text{ MW}$ of installed capacity and its largest unit is $40\\text{ MW}$. The present peak is $82\\text{ MW}$ and grows $5.5\\%$ a year, compounded. New capacity is needed once the peak can no longer be met with the largest unit out. In about how many years does that happen?",
+    "options": [
+      "$11.3\\text{ years}$",
+      "$6.2\\text{ years}$",
+      "$15.1\\text{ years}$",
+      "$5.5\\text{ years}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: capacity $150\\text{ MW}$, largest unit $40\\text{ MW}$, peak $82\\text{ MW}$, growth $5.5\\%$\nFormula: firm capacity = installed − largest unit; $82(1.055)^n$ equals the firm capacity\nSubstitution: $n = \\ln(110/82)/\\ln 1.055$\nAnswer: $n = 5.5\\text{ years}$\n$11.3$ ignores the reserve for the largest unit, $6.2$ uses simple instead of compound growth, and $15.1$ does both.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: reserve and load growth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-108",
+    "question": "Two units share an $80\\text{ MW}$ load. Their incremental fuel costs in ₱ per $\\text{MWh}$ are $dF_1/dP_1 = 200 + 4P_1$ and $dF_2/dP_2 = 260 + 5P_2$, with $P$ in $\\text{MW}$. Neglecting line losses, what load should Unit 1 carry for minimum fuel cost?",
+    "options": [
+      "$28.9\\text{ MW}$",
+      "$37.8\\text{ MW}$",
+      "$35.6\\text{ MW}$",
+      "$51.1\\text{ MW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\lambda_1 = 200 + 4P_1$, $\\lambda_2 = 260 + 5P_2$, $P_1 + P_2 = 80$\nFormula: minimum cost at $\\lambda_1 = \\lambda_2$\nSubstitution: $200 + 4P_1 = 260 + 5(80 - P_1)$, so $9P_1 = 460$\nAnswer: $P_1 = 51.1\\text{ MW}$\n$28.9$ is the load of Unit 2, $35.6$ splits in proportion to Unit 1's own slope instead of inversely, and $37.8$ gets the sign of the constant-term difference wrong.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Economic load sharing: equal incremental cost",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-109",
+    "question": "A power project costs ₱250 million, with a salvage value of ₱25 million after $20$ years. Depreciation is by the sinking fund method at $8\\%$, and interest on the full first cost is also $8\\%$ a year. What is the total annual charge for depreciation and interest?",
+    "options": [
+      "$25.46\\text{ million pesos}$",
+      "$4.92\\text{ million pesos}$",
+      "$31.25\\text{ million pesos}$",
+      "$24.92\\text{ million pesos}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: first cost ₱250 million, salvage ₱25 million, $n = 20$, $i = 0.08$\nFormula: $d = (C - S)\\,i/[(1+i)^n - 1]$; annual charge $= d + Ci$\nSubstitution: $d = 225(0.08)/(1.08^{20} - 1) = 4.917$ million; interest $= 20.000$ million\nAnswer: $24.92$ million pesos\n$31.25$ uses straight-line depreciation, $4.92$ is the sinking fund deposit without interest on the investment, and $25.46$ forgets to deduct the salvage value.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Project feasibility: sinking fund depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-110",
+    "question": "A system operator keeps generators synchronized and partly loaded so they can pick up load within seconds if the biggest unit trips. What is this reserve called?",
+    "options": [
+      "Spinning reserve, the unused output of units already running on the grid",
+      "Cold reserve, the output of units kept shut down but available for service",
+      "Installed reserve, the margin of nameplate capacity over the annual peak load",
+      "Hot reserve, the output of units kept warm but not yet synchronized or loaded"
+    ],
+    "answer": 0,
+    "explanation": "Only units already synchronized can respond within seconds, and their unused margin is the spinning reserve. Cold reserve needs hours to start, hot reserve still has to be synchronized before it can take load, and installed reserve is a planning margin over the peak that says nothing about what is running.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Power station reserves",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-111",
+    "question": "A power station has an annual load factor of $0.60$, a capacity factor of $0.45$ and a reserve of $15\\,000\\text{ kW}$ above its peak load. What is its installed capacity?",
+    "options": [
+      "$37{,}500\\text{ kW}$",
+      "$45{,}000\\text{ kW}$",
+      "$60{,}000\\text{ kW}$",
+      "$27{,}273\\text{ kW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $LF = 0.60$, $CF = 0.45$, reserve $= 15\\,000\\text{ kW}$\nFormula: average load $= LF \\cdot P_{peak} = CF \\cdot C$ and $C = P_{peak} + 15\\,000$\nSubstitution: $P_{peak}/C = 0.45/0.60 = 0.75$, so $C - 0.75C = 15\\,000$\nAnswer: $C = 60{,}000\\text{ kW}$\n$45{,}000$ is the peak load, $37{,}500$ treats the load factor as the ratio of peak to capacity, and $27{,}273$ does the same with the capacity factor.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Variable load: capacity factor from load factor and reserve",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-112",
+    "question": "A plant now spends ₱85 million a year on fuel at a thermal efficiency of $31.0\\%$. A ₱12 million upgrade raises the efficiency to $32.5\\%$ for the same output, adds ₱500,000 a year of maintenance and is depreciated straight-line over $10$ years with no salvage. What is the annual rate of return on the investment?",
+    "options": [
+      "$20.1\\%$",
+      "$28.5\\%$",
+      "$18.5\\%$",
+      "$-3.5\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: fuel ₱85 million, efficiency $31.0\\%$ to $32.5\\%$, investment ₱12 million, maintenance ₱0.5 million, life $10$ years\nFormula: saving = fuel cost $(1 - \\eta_1/\\eta_2)$; return = (saving − maintenance − depreciation) / investment\nSubstitution: saving = ₱3.923 million; depreciation = ₱1.2 million\nAnswer: $18.5\\%$\n$28.5$ omits depreciation, $20.1$ divides the efficiency gain by the old efficiency, and $-3.5$ takes the difference of the efficiencies as the fraction of fuel saved.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Project feasibility: rate of return of an upgrade",
+    "category": "problem",
+    "math": true
   }
 ]

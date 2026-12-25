@@ -111,3 +111,68 @@ def ippe_093():
 
 def ippe_094():
     return 100 * (1 - (5 + 273.15) / (28 + 273.15))
+
+
+def ippe_096():
+    return 100 * (6 * 18 + 6 * 42 + 6 * 56 + 6 * 36) / (24 * 56)
+
+def ippe_097():
+    return 0.62 * 45 * 8760 / 1000
+
+def ippe_098():
+    return 100 * 131400 / 5840 / 30
+
+def ippe_099():
+    return (2400 + 3100 + 1800 + 1200) / 1.35
+
+def ippe_100():
+    demand = 0.64 * 850
+    return 9.50 * demand * 0.48 * 720
+
+def ippe_101():
+    def load(t):
+        pts = [(0, 80), (2000, 60), (6000, 40), (8760, 20)]
+        for (a, pa), (b, pb) in zip(pts, pts[1:]):
+            if a <= t <= b:
+                return pa + (pb - pa) * (t - a) / (b - a)
+    return 100 * sum(load(h + 0.5) for h in range(8760)) / (80 * 8760)
+
+def ippe_104():
+    energy = 0.55 * 18000 * 8760
+    return (0.14 * 65000 * 20000 + 4.20 * energy) / energy
+
+def ippe_105():
+    energy = (27.0e6 - 18.0e6) / (5.10 - 4.30)
+    return 100 * energy / 8760 / 5000
+
+def ippe_106():
+    fuel_year = 620 * 6000 * 3600 / 0.82 / 42000
+    return 36e6 / (fuel_year * 38 - 1.8e6)
+
+def ippe_107():
+    peak, years = 82.0, 0.0
+    while peak < 150 - 40:
+        peak *= 1.055 ** 0.001
+        years += 0.001
+    return years
+
+def ippe_108():
+    lo, hi = 0.0, 80.0
+    for _ in range(60):
+        p = (lo + hi) / 2
+        if 200 + 4 * p < 260 + 5 * (80 - p):
+            lo = p
+        else:
+            hi = p
+    return p
+
+def ippe_109():
+    fund = sum(1.08 ** k for k in range(20))
+    return ((250e6 - 25e6) / fund + 0.08 * 250e6) / 1e6
+
+def ippe_111():
+    return 15000 / (1 - 0.45 / 0.60)
+
+def ippe_112():
+    saving = 85e6 - 85e6 * 31.0 / 32.5
+    return 100 * (saving - 5e5 - 12e6 / 10) / 12e6
