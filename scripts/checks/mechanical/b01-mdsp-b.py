@@ -69,3 +69,74 @@ def mdsp_b01_061():
 def mdsp_b01_062():
     c = (150.18 - 150.00) / 2 * 1000
     return 0.32 * c - 3 * (2.0 + 4.0)
+
+
+def mdsp_b01_064():
+    lx, rx, ry = 20, 3.47, 2.02
+    slender = lx * 12 / rx
+    return slender * ry / 12
+
+
+def mdsp_b01_065():
+    hole_min, shaft_max = 40.000, 40.011
+    return shaft_max - hole_min
+
+
+def mdsp_b01_066():
+    m, h, beta, f0, k = 2.0, 0.020, rad(60), 80, 5000
+
+    def min_contact(rpm):
+        w = rpm * 2 * pi / 60
+        forces = []
+        for i in range(1001):
+            th = beta * i / 1000
+            y = h / 2 * (1 - cos(pi * th / beta))
+            d = 1e-4
+            acc = w**2 * (h / 2) * ((1 - cos(pi * (th + d) / beta)) - 2 * (1 - cos(pi * th / beta))
+                                    + (1 - cos(pi * (th - d) / beta))) / d**2
+            forces.append(f0 + k * y + m * acc)
+        return min(forces)
+    lo, hi = 1.0, 2000.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if min_contact(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
+def mdsp_b01_067():
+    t, th = 0.25, rad(4)
+    base = t / tan(th)
+    return 50000 * _integral(lambda x: x * tan(th), 0, base)
+
+
+def mdsp_b01_068():
+    d, t = 15 / 16, 0.5
+    shear = 2 * (pi * d**2 / 4) * 8800
+    return d + shear / (t * 11000)
+
+
+def mdsp_b01_069():
+    p, a, t, E, v = 6.0, 60, 15, 200e3, 0.30
+    flexural = E * t**3 / (12 * (1 - v**2))
+    w = p * a**4 / (64 * flexural)
+    return 100 * w / 0.025
+
+
+def mdsp_b01_070():
+    fr, fa = 800, 1000
+    x, y = (0.41, 0.87) if fa / (1.0 * fr) > 0.68 else (1, 0)
+    p = x * fr + y * fa
+    return p * (900 * 60 * 20000 / 1e6) ** (1 / 3)
+
+
+def mdsp_b01_073():
+    F, D = 15000, 80
+    r = D / 2
+    n = 3600
+    ring = [2 * pi * i / n for i in range(n)]
+    ds = pi * D / n
+    Ix = sum((r * sin(a)) ** 2 * ds for a in ring)
+    Jp = sum(r**2 * ds for _ in ring)
+    fb = F * 150 * r / Ix
+    ft = F * 200 * r / Jp
+    return sqrt(fb**2 + ft**2) / 96 / 0.707

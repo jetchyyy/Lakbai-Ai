@@ -260,5 +260,229 @@
         }
       }
     }
+  },
+  {
+    "id": "mdsp-b01-063",
+    "question": "A single-start worm driving a 40-tooth wheel is replaced by a four-start worm of the same pitch diameter and axial pitch, meshing with a wheel that also has 40 teeth. What happens to the speed ratio, the efficiency and the tendency to self-lock?",
+    "options": [
+      "Ratio drops from 40 to 10, efficiency rises, and self-locking becomes less likely",
+      "Ratio drops from 40 to 10, efficiency falls, and self-locking becomes more likely",
+      "Ratio rises from 40 to 160, efficiency rises, and self-locking becomes more likely",
+      "Ratio stays at 40, efficiency rises, and the self-locking tendency does not change"
+    ],
+    "answer": 0,
+    "explanation": "The ratio is wheel teeth over worm starts, so it falls from $40/1$ to $40/4 = 10$. Four starts give four times the lead and a much larger lead angle, which improves efficiency and reduces the tendency to self-lock.\nA larger lead angle does not lower efficiency in the usual range or favor self-locking. Multiplying the teeth by the starts inverts the ratio rule. The ratio cannot stay the same when the starts change.",
+    "difficulty": "easy",
+    "topic": "Gears",
+    "reference": "Worm gearing: starts, lead angle and efficiency",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-064",
+    "question": "A press connecting strut is a wide-flange section, 20 ft long, pinned at both ends for buckling about its strong axis, with rx = 3.47 in, ry = 2.02 in, Ix = 110 in⁴ and Iy = 37.1 in⁴. It is also braced against weak-axis movement at equal intervals, each braced segment acting as pin-ended. What is the longest brace spacing for which weak-axis buckling still does not govern? Both axes are in the same (Euler) range and the material is the same.",
+    "options": [
+      "6.75 ft",
+      "34.4 ft",
+      "11.6 ft",
+      "10.0 ft"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L_x = 20\\text{ ft}$; $r_x = 3.47$, $r_y = 2.02\\text{ in}$\nFormula: equal slenderness at the limit: $\\dfrac{L_y}{r_y} = \\dfrac{L_x}{r_x}$\nSubstitution: $L_y = 20(2.02)/3.47$\nAnswer: $L_y = 11.6\\text{ ft}$\n6.75 ft uses the ratio of the moments of inertia instead of the radii of gyration. 34.4 ft inverts the radius ratio. 10.0 ft assumes one brace at mid-length is the limiting arrangement without comparing slenderness.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Columns: slenderness about two axes",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "in",
+      "material": "plain",
+      "shape": {
+        "kind": "wide-flange",
+        "bf": 8.0,
+        "tf": 0.435,
+        "tw": 0.285,
+        "d": 8.0
+      },
+      "caption": "Strut cross-section"
+    }
+  },
+  {
+    "id": "mdsp-b01-065",
+    "question": "A drawing gives a bronze bush bore as 40.000 to 40.025 mm and the shaft that mates with it as 39.995 to 40.011 mm. The parts are assembled at random. What is the greatest interference that can occur between them?",
+    "options": [
+      "0.025 mm",
+      "0.011 mm",
+      "0.016 mm",
+      "0.030 mm"
+    ],
+    "answer": 1,
+    "explanation": "Given: hole 40.000 to 40.025 mm; shaft 39.995 to 40.011 mm\nFormula: maximum interference = largest shaft $-$ smallest hole\nSubstitution: $40.011 - 40.000$. Hole tolerance $= 0.025$, shaft tolerance $= 0.016$, maximum clearance $= 40.025 - 39.995 = 0.030\\text{ mm}$\nAnswer: maximum interference $= 0.011\\text{ mm}$; since clearance is also possible, this is a transition fit\n0.025 mm is the hole tolerance. 0.016 mm is the shaft tolerance. 0.030 mm is the maximum clearance.",
+    "difficulty": "medium",
+    "topic": "Materials, tolerances and engineering drawing",
+    "reference": "Limits and fits",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-066",
+    "question": "A spring-loaded follower of 2.0 kg rides on a plate cam and rises 20 mm in simple harmonic motion through 60° of cam rotation, then dwells. The spring is preloaded to 80 N at the bottom of the rise and has a rate of 5 kN/m. Neglecting friction and the weight of the follower, what is the highest camshaft speed at which the roller does not leave the cam near the top of the rise?",
+    "options": [
+      "201 rpm",
+      "214 rpm",
+      "335 rpm",
+      "302 rpm"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m = 2.0\\text{ kg}$; $h = 0.020\\text{ m}$; $\\beta = 60^\\circ = \\pi/3$; $F_0 = 80\\text{ N}$; $k = 5000\\text{ N/m}$\nFormula: top deceleration $a = \\dfrac{h}{2}\\left(\\dfrac{\\pi\\omega}{\\beta}\\right)^2$; contact is kept while $ma \\le F_0 + kh$\nSubstitution: $a = 0.010(3\\omega)^2 = 0.09\\omega^2$; $0.18\\omega^2 = 80 + 100 = 180$, so $\\omega = 31.62\\text{ rad/s}$\nAnswer: $N = 30\\omega/\\pi = 302\\text{ rpm}$\n201 rpm counts only the preload, not the extra spring force at full lift. 214 rpm uses the full lift $h$ as the amplitude instead of $h/2$. 335 rpm uses the parabolic-motion acceleration $4h\\omega^2/\\beta^2$.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam dynamics: simple harmonic follower and contact force",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-067",
+    "question": "A shearing machine cuts a 0.25 in steel plate with a blade inclined at a rake angle of 4° to the lower blade. The plate is much wider than the length of blade in contact, and its ultimate shear strength is 50,000 psi. Taking the area being sheared at any instant as the triangle between the two blade edges within the plate thickness, what is the maximum cutting force?",
+    "options": [
+      "44,700 lb",
+      "600,000 lb",
+      "1,350 lb",
+      "22,300 lb"
+    ],
+    "answer": 3,
+    "explanation": "Given: $t = 0.25\\text{ in}$; $\\theta = 4^\\circ$; $S_{us} = 50\\,000\\text{ psi}$\nFormula: triangle of height $t$ and base $t/\\tan\\theta$: $A = \\dfrac{t^2}{2\\tan\\theta}$; $F = S_{us}A$\nSubstitution: $A = 0.0625/(2 \\times 0.06993) = 0.447\\text{ in}^2$\nAnswer: $F = 22\\,300\\text{ lb}$\n44,700 lb leaves out the one-half of the triangle. 600,000 lb shears a full 48 in width at once, as a square blade would. 1,350 lb takes $\\tan 4$ with the calculator in radians.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Shearing: force with an inclined blade",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-068",
+    "question": "A boiler-style lap joint has two rows of rivets in zigzag, with two rivets in single shear per pitch length. The plate is 0.50 in thick and the rivet holes are 15/16 in in diameter; the driven rivets fill the holes. The allowable stresses are 11,000 psi in plate tension and 8,800 psi in rivet shear. What pitch makes the tearing strength of the plate equal to the shearing strength of the rivets, per pitch length?",
+    "options": [
+      "3.15 in",
+      "2.04 in",
+      "2.21 in",
+      "5.36 in"
+    ],
+    "answer": 0,
+    "explanation": "Given: $t = 0.50\\text{ in}$; $d = 0.9375\\text{ in}$; $\\sigma_t = 11\\,000$, $\\tau = 8\\,800\\text{ psi}$; $n = 2$\nFormula: $(p - d)t\\sigma_t = n\\dfrac{\\pi d^2}{4}\\tau$\nSubstitution: shear strength $= 2(0.690)(8\\,800) = 12\\,150\\text{ lb}$; $p - d = 12\\,150/5\\,500 = 2.21\\text{ in}$\nAnswer: $p = 3.15\\text{ in}$\n2.04 in counts only one rivet per pitch. 2.21 in stops at the net width and forgets to add the hole. 5.36 in counts each rivet in double shear.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Riveted joints: tearing and shearing strength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-069",
+    "question": "The flat cylinder head of a small engine is treated as a circular plate of 60 mm radius and 15 mm thickness with a fixed edge, under a uniform gas pressure of 6.0 MPa. E = 200 GPa and ν = 0.30. Its central deflection is $\\delta = 3pa^4(1-\\nu^2)/(16Et^3)$, where a is the radius. The gasket design limits this deflection to 0.025 mm. What percentage of that limit is used?",
+    "options": [
+      "86.4%",
+      "321%",
+      "78.6%",
+      "1260%"
+    ],
+    "answer": 2,
+    "explanation": "Given: $p = 6\\text{ MPa}$; $a = 60$, $t = 15\\text{ mm}$; $E = 200\\,000\\text{ MPa}$; $\\nu = 0.30$\nFormula: $\\delta = \\dfrac{3pa^4(1-\\nu^2)}{16Et^3}$; percentage $= 100\\delta/0.025$\nSubstitution: $\\delta = 3(6)(60)^4(0.91)/(16 \\times 200\\,000 \\times 15^3) = 0.01966\\text{ mm}$\nAnswer: $78.6\\%$, within the limit\n86.4% drops the factor $(1-\\nu^2)$. 321% uses the simply supported plate, which is $(5+\\nu)/(1+\\nu)$ times more flexible. 1260% puts the diameter in place of the radius.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Flat plates: deflection of a clamped circular plate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-070",
+    "question": "Two angular-contact ball bearings are mounted as a pair, and the whole thrust is taken by one of them. That bearing carries a radial load of 800 lb and a thrust of 1,000 lb, with the inner ring rotating (V = 1.0). For this bearing e = 0.68; when $F_a/(VF_r) > e$, X = 0.41 and Y = 0.87, otherwise X = 1 and Y = 0. It must reach an L10 life of 20,000 h at 900 rpm. What basic dynamic load rating is required?",
+    "options": [
+      "8,210 lb",
+      "12,300 lb",
+      "18,500 lb",
+      "9,740 lb"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F_r = 800$, $F_a = 1\\,000\\text{ lb}$; $e = 0.68$; 20,000 h at 900 rpm\nFormula: $P = XVF_r + YF_a$; $C = PL^{1/3}$ with $L$ in millions of revolutions\nSubstitution: $F_a/(VF_r) = 1.25 > 0.68$, so $P = 0.41(800) + 0.87(1\\,000) = 1\\,198\\text{ lb}$; $L = 60(900)(20\\,000)/10^6 = 1\\,080$\nAnswer: $C = 1\\,198(10.26) = 12\\,300\\text{ lb}$\n8,210 lb ignores the thrust (X = 1, Y = 0). 18,500 lb adds the radial and thrust loads directly. 9,740 lb uses the roller bearing exponent 10/3.",
+    "difficulty": "hard",
+    "topic": "Bearings and lubrication",
+    "reference": "Rolling bearings: equivalent load and L10 life",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-071",
+    "question": "A machinist's drawing shows one dimension as (45) and another as 30 enclosed in a rectangular box, the latter locating a hole that carries a position tolerance. Which statement about the two is correct?",
+    "options": [
+      "The (45) is basic, checked through the position tolerance; the boxed 30 is reference only",
+      "The boxed 30 is basic, checked through the position tolerance; the (45) is reference only",
+      "The boxed 30 is basic, checked against the title block tolerance; the (45) is a minimum size",
+      "The boxed 30 is a critical size, checked on every part; the (45) is checked by sampling"
+    ],
+    "answer": 1,
+    "explanation": "A boxed dimension is basic: the theoretically exact value. It takes no tolerance of its own or from the title block; the allowed variation comes from the geometric (position) tolerance on the feature. A dimension in parentheses is a reference dimension, given for information and not used for manufacture or inspection.\nSwapping the two reverses the symbols. A basic dimension never takes the title block tolerance, and parentheses do not mean a minimum. A box does not mark a critical dimension, and a reference value is not sampled.",
+    "difficulty": "medium",
+    "topic": "Materials, tolerances and engineering drawing",
+    "reference": "Engineering drawing: basic and reference dimensions",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-072",
+    "question": "A roller chain drive with a very small driving sprocket runs rough and noisy at speed. Which change best reduces the chordal (polygon) action while keeping the speed ratio and chain speed about the same?",
+    "options": [
+      "Use a larger pitch chain with fewer teeth on both sprockets at about the same diameters",
+      "Add teeth to the small sprocket only and keep the same chain pitch and large sprocket",
+      "Lengthen the centre distance and keep the same chain pitch and the same two sprockets",
+      "Use a smaller pitch chain with more teeth on both sprockets at about the same diameters"
+    ],
+    "answer": 3,
+    "explanation": "The speed fluctuation of a chain depends on the number of teeth on the small sprocket. A smaller pitch with proportionally more teeth on both sprockets keeps the pitch diameters (so chain speed) and the ratio while the polygon approaches a circle. Extra strands can restore the capacity.\nA larger pitch with fewer teeth worsens the action. Adding teeth to one sprocket only changes the ratio and the chain speed. A longer centre distance does not change the polygon effect at the sprocket.",
+    "difficulty": "medium",
+    "topic": "Belts, chains and springs",
+    "reference": "Chain drives: chordal action",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-073",
+    "question": "A round steel boss of 80 mm diameter is fillet welded all around to a machine frame. A 15 kN force on a lever attached to the boss acts so that the weld carries a bending moment (force times 150 mm) and a torque (force times 200 mm) together. Treating the weld as a line, use $Z_w = \\pi D^2/4$ and $J_w = \\pi D^3/4$, neglect direct shear, and combine the two line stresses as perpendicular components. With an allowable throat shear stress of 96 MPa and throat = 0.707 × leg, what leg size is needed?",
+    "options": [
+      "7.92 mm",
+      "5.60 mm",
+      "11.0 mm",
+      "6.59 mm"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = 15\\text{ kN}$; $M = 2.25\\text{ kN}\\cdot\\text{m}$, $T = 3.00\\text{ kN}\\cdot\\text{m}$; $D = 80\\text{ mm}$; $\\tau = 96\\text{ MPa}$\nFormula: $f_b = M/Z_w$; $f_t = T(D/2)/J_w$; $f = \\sqrt{f_b^2 + f_t^2}$; $h = f/(0.707\\tau)$\nSubstitution: $f_b = 447.6$, $f_t = 298.4$, $f = 537.9\\text{ N/mm}$; throat $= 5.60\\text{ mm}$\nAnswer: $h = 7.92\\text{ mm}$\n5.60 mm is the throat reported as the leg. 11.0 mm adds the two line stresses directly. 6.59 mm includes bending only.",
+    "difficulty": "hard",
+    "topic": "Screws, rivets and welds",
+    "reference": "Welded joints: weld treated as a line",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "material": "plain",
+      "shape": {
+        "kind": "circle",
+        "d": 80
+      },
+      "caption": "Boss welded all around"
+    }
+  },
+  {
+    "id": "mdsp-b01-074",
+    "question": "An internal expanding drum brake has two shoes, each hinged at its lower end and pushed outward at its upper end by equal forces. In forward rotation one shoe's lining wears noticeably faster; after long running in reverse the other one does. What explains this?",
+    "options": [
+      "The trailing shoe's friction moment adds to the actuating moment, and reversal makes the other shoe trailing",
+      "The leading shoe receives a larger actuating force, and reversal transfers that larger force to the other shoe",
+      "The leading shoe's friction moment adds to the actuating moment, and reversal makes the other shoe leading",
+      "The leading shoe runs at a higher rubbing speed, and reversal transfers that higher speed to the other shoe"
+    ],
+    "answer": 2,
+    "explanation": "On the leading (self-energizing) shoe the friction force produces a moment about the hinge in the same sense as the actuating force, so the normal pressure and the wear are larger. Reversing the drum reverses the friction force, so the other shoe becomes the leading one.\nThe trailing shoe's friction moment opposes actuation. The actuating forces are stated to be equal. Both linings rub against the same drum at the same speed.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Internal shoe brakes: leading and trailing shoes",
+    "category": "theory"
   }
 ]
