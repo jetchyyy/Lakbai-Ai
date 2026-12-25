@@ -89,7 +89,7 @@ export const MechanicalLanding: React.FC = () => {
             Mechanical Engineer exam · {open ? 'Now open' : 'Coming soon'}
           </motion.p>
           <h1 className="font-display font-bold text-[2.35rem] leading-[1.08] sm:text-5xl md:text-6xl md:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
-            <WordRise text="Mechanical review, one worked problem at a time" delay={0.14} />
+            <WordRise text="Mechanical review, solved step by step" delay={0.14} />
           </h1>
           <motion.p {...enter(0.45)} className="mt-5 text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
             Drawings, worked solutions and mock boards for the Mechanical Engineer license exam, with an AI study partner.

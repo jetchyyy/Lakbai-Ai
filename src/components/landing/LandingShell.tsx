@@ -71,7 +71,7 @@ export const LandingShell: React.FC<{ nav?: ShellNavItem[]; offer?: Offer | null
                   >
                     {l.brand}
                     {!isLicenseOpen(l, features) && (
-                      <span className="text-[10px] uppercase tracking-wide font-bold text-blue-700 dark:text-blue-300">Soon</span>
+                      <span className="sr-only">(coming soon)</span>
                     )}
                   </NavLink>
                 ))}
