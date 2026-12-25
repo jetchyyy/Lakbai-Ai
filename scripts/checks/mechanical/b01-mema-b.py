@@ -141,3 +141,89 @@ def mema_b01_084():
 def mema_b01_085():
     gain = ((0.400 + 0.030) * 4.187 + 0.300 * 0.385) * (26.8 - 22.0)
     return gain / (0.250 * (100.0 - 26.8))
+
+
+def mema_b01_087():
+    profit = lambda Q: (600 - 0.05 * Q) * Q - 720000 - 180 * Q
+    return _bisect(profit, 4200, 20000)
+
+
+def mema_b01_088():
+    g = lambda r: (8 - r)**2 + (9 - r)**2 - r**2
+    r1, r2 = _bisect(g, 0, 17), _bisect(g, 17, 100)
+    return sqrt(2) * (r2 - r1)
+
+
+def mema_b01_089():
+    strain = 60 / 200000 - 11.7e-6 * (80 - 20)
+    return strain * 200000
+
+
+def mema_b01_090():
+    base = pi * 120**2
+    return (base * 240 - pi * 240**3 / 6) / base
+
+
+def mema_b01_091():
+    l2, l3, l7 = 0.30103, 0.47712, 0.84510
+    l5 = 1 - l2
+    return 0.4 * (l5 + l7 - l2 - l3) + (2 * l3 + l5) / 3
+
+
+def mema_b01_092():
+    a = 60
+    # determinant of three edge vectors from one vertex
+    u, v, w = (a, 0, 0), (a / 2, a * sqrt(3) / 2, 0), (a / 2, a * sqrt(3) / 6, a * sqrt(2 / 3))
+    return u[0] * v[1] * w[2] / 6 / 1000
+
+
+def mema_b01_093():
+    s = 1.5 * 1200 / (4 * 8)
+    return 1200 * (s - 0.3 * s) / 200000
+
+
+def mema_b01_094():
+    pts = [(0, 10), (20, 4), (100, 20)]
+
+    def y(x):                                   # Lagrange interpolation
+        total = 0
+        for i, (xi, yi) in enumerate(pts):
+            term = yi
+            for j, (xj, _) in enumerate(pts):
+                if i != j:
+                    term *= (x - xj) / (xi - xj)
+            total += term
+        return total
+    h = (y(1) - y(-1)) / 2                      # slope at 0
+    a = (y(1) + y(-1)) / 2 - y(0)
+    xv = -h / (2 * a)
+    return y(xv + 60) - y(xv)
+
+
+def mema_b01_095():
+    return _bisect(lambda p: (p - 10) * (6000 / p + 20) - 5600, 11, 500)
+
+
+def mema_b01_096():
+    return (14 * 360 + 525 * 360 / 400) % 360
+
+
+def mema_b01_097():
+    defender = 200000 * 1.12 - 150000 + 90000
+    return defender - 152000
+
+
+def mema_b01_098():
+    n = lambda pg, t: (pg * 1000 + 101.325) / (t + 273.15)
+    return 100 * (1 - n(0.60, 18) / n(1.40, 32))
+
+
+def mema_b01_099():
+    a, b, c = 4, 6, 12
+    return 1 / (1 / a + 1 / b + 1 / c)
+
+
+def mema_b01_100():
+    hits = [n for n in range(3, 200) if 2 * comb(n, 2) == comb(n, 1) + comb(n, 3)]
+    assert len(hits) == 1
+    return hits[0]
