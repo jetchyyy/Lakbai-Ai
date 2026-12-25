@@ -136,14 +136,10 @@ def ippe_b02_077():
 
 
 def ippe_b02_078():
-    n = 240 / 200
-    def gap(q):
-        return (42 * n**2 - 0.0075 * q**2) - (18 + 0.0075 * q**2)
-    lo, hi = 0.0, 100.0
-    for _ in range(60):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if gap(mid) > 0 else (lo, mid)
-    return lo
+    ratio, static, q_old = 240 / 200, 18, 40
+    h_old = 42 - 0.0075 * q_old**2
+    k_sys = (h_old - static) / q_old**2
+    return sqrt((42 * ratio**2 - static) / (0.0075 + k_sys))
 
 
 def ippe_b02_080():
