@@ -149,9 +149,9 @@
    "$43.4\\text{ m}^3\\text{/h}$",
    "$67.9\\text{ m}^3\\text{/h}$",
    "$54.3\\text{ m}^3\\text{/h}$",
-   "$54.6\\text{ m}^3\\text{/h}$"
+   "$25.6\\text{ m}^3\\text{/h}$"
   ],
-  "explanation": "Given: $Q_L = 35\\text{ kW}$; $h_1 = 401.2$, $h_4 = 249.7\\text{ kJ/kg}$; $v_1 = 0.0653\\text{ m}^3\\text{/kg}$; $\\eta_v = 0.80$\nFormula: $\\dot m = Q_L/(h_1 - h_4)$; $V_D = \\dot m v_1/\\eta_v$\nSubstitution: $\\dot m = 35/151.5 = 0.2310\\text{ kg/s}$; $V_D = 0.2310(0.0653)/0.80 = 0.01886\\text{ m}^3\\text{/s}$\nAnswer: $V_D =$ $67.9\\text{ m}^3\\text{/h}$\n$54.3\\text{ m}^3\\text{/h}$ is the actual suction volume with no volumetric efficiency. $43.4\\text{ m}^3\\text{/h}$ multiplies by the efficiency instead of dividing. $54.6\\text{ m}^3\\text{/h}$ takes the mass flow from the condenser enthalpy drop.",
+  "explanation": "Given: $Q_L = 35\\text{ kW}$; $h_1 = 401.2$, $h_4 = 249.7\\text{ kJ/kg}$; $v_1 = 0.0653\\text{ m}^3\\text{/kg}$; $\\eta_v = 0.80$\nFormula: $\\dot m = Q_L/(h_1 - h_4)$; $V_D = \\dot m v_1/\\eta_v$\nSubstitution: $\\dot m = 35/151.5 = 0.2310\\text{ kg/s}$; $V_D = 0.2310(0.0653)/0.80 = 0.01886\\text{ m}^3\\text{/s}$\nAnswer: $V_D =$ $67.9\\text{ m}^3\\text{/h}$\n$54.3\\text{ m}^3\\text{/h}$ is the actual suction volume with no volumetric efficiency. $43.4\\text{ m}^3\\text{/h}$ multiplies by the efficiency instead of dividing. $25.6\\text{ m}^3\\text{/h}$ takes the mass flow as the load divided by $h_1$ alone.",
   "difficulty": "hard",
   "topic": "Refrigeration",
   "reference": "Compressor displacement",
@@ -166,9 +166,9 @@
    "$5.38$",
    "$3.02$",
    "$4.03$",
-   "$4.02$"
+   "$3.23$"
   ],
-  "explanation": "Given: $h_1 = 392.7$, $h_{2s} = 426.5$, $h_4 = 256.4\\text{ kJ/kg}$; $\\eta_c = 0.75$\nFormula: $w = (h_{2s} - h_1)/\\eta_c$; $\\text{COP} = (h_1 - h_4)/w$\nSubstitution: $w = 33.8/0.75 = 45.07\\text{ kJ/kg}$; $\\text{COP} = 136.3/45.07$\nAnswer: COP = $3.02$\n$4.03$ is the ideal COP with no efficiency applied. $5.38$ multiplies the isentropic work by the efficiency. $4.02$ is the heating COP of the actual cycle.",
+  "explanation": "Given: $h_1 = 392.7$, $h_{2s} = 426.5$, $h_4 = 256.4\\text{ kJ/kg}$; $\\eta_c = 0.75$\nFormula: $w = (h_{2s} - h_1)/\\eta_c$; $\\text{COP} = (h_1 - h_4)/w$\nSubstitution: $w = 33.8/0.75 = 45.07\\text{ kJ/kg}$; $\\text{COP} = 136.3/45.07$\nAnswer: COP = $3.02$\n$4.03$ is the ideal COP with no efficiency applied. $5.38$ multiplies the isentropic work by the efficiency. $3.23$ adds $25\\%$ to the isentropic work instead of dividing by $0.75$.",
   "difficulty": "hard",
   "topic": "Refrigeration",
   "reference": "Vapor compression cycle, actual compression",
@@ -232,7 +232,7 @@
    "$82.1\\text{ kW}$"
   ],
   "explanation": "Given: $Q_L = 351.6\\text{ kW}$; $h_1 = 1450.3$, $h_2 = 1697.8$, $h_3 = h_4 = 390.5\\text{ kJ/kg}$\nFormula: $Q_H = \\dot m (h_2 - h_3)$, $\\dot m = Q_L/(h_1 - h_4)$\nSubstitution: $\\dot m = 351.6/1059.8 = 0.3318\\text{ kg/s}$; $Q_H = 0.3318(1307.3)$\nAnswer: $Q_H =$ $433.7\\text{ kW}$\n$351.6\\text{ kW}$ is only the evaporator load. $82.1\\text{ kW}$ is only the compressor power. $285.0\\text{ kW}$ applies the enthalpy ratio upside down.",
-  "difficulty": "medium",
+  "difficulty": "hard",
   "topic": "Refrigeration",
   "reference": "Condenser heat rejection",
   "category": "problem",
@@ -435,12 +435,12 @@
   "id": "ippe-262",
   "question": "A chiller carries $20\\text{ TR}$ with a coefficient of performance of $4.2$. Using $4.715\\text{ hp per TR}$ divided by COP, what compressor horsepower is needed?",
   "options": [
-   "$29.5\\text{ hp}$",
-   "$39.6\\text{ hp}$",
+   "$295.3\\text{ hp}$",
+   "$396.1\\text{ hp}$",
    "$16.7\\text{ hp}$",
    "$22.5\\text{ hp}$"
   ],
-  "explanation": "Given: $20\\text{ TR}$, COP $= 4.2$\nFormula: $\\text{hp} = 4.715(\\text{TR})/\\text{COP}$\nSubstitution: $4.715(20)/4.2$\nAnswer: $22.5\\text{ hp}$\n$16.7\\text{ hp}$ is the power in kilowatts, not horsepower. $39.6\\text{ hp}$ multiplies by the COP and scales by ten. $29.5\\text{ hp}$ multiplies the kilowatt constant by the COP.",
+  "explanation": "Given: $20\\text{ TR}$, COP $= 4.2$\nFormula: $\\text{hp} = 4.715(\\text{TR})/\\text{COP}$\nSubstitution: $4.715(20)/4.2$\nAnswer: $22.5\\text{ hp}$\n$16.7\\text{ hp}$ is the power in kilowatts, not horsepower. $396.1\\text{ hp}$ multiplies by the COP instead of dividing. $295.3\\text{ hp}$ multiplies the kilowatt constant by the COP.",
   "difficulty": "easy",
   "topic": "Refrigeration",
   "reference": "Power per ton of refrigeration",
@@ -801,12 +801,12 @@
   "id": "ippe-274",
   "question": "An ideal R-22 cycle has $h_1 = 406.9$ (saturated vapor at $5^\\circ\\text{C}$), $h_2 = 427.5$ and $h_3 = 243.1\\text{ kJ/kg}$. What compressor power is needed per ton of refrigeration ($3.516\\text{ kW}$)?",
   "options": [
-   "$2.796\\text{ kW/TR}$",
+   "$27.957\\text{ kW/TR}$",
    "$0.393\\text{ kW/TR}$",
    "$0.126\\text{ kW/TR}$",
    "$0.442\\text{ kW/TR}$"
   ],
-  "explanation": "Given: $h_1 = 406.9$, $h_2 = 427.5$, $h_4 = 243.1\\text{ kJ/kg}$\nFormula: $\\text{kW/TR} = 3.516/\\text{COP}$, $\\text{COP} = (h_1-h_4)/(h_2-h_1)$\nSubstitution: $\\text{COP} = 163.8/20.6 = 7.951$\nAnswer: $0.442\\text{ kW/TR}$\n$0.393\\text{ kW/TR}$ divides the work by the condenser heat. $2.796\\text{ kW/TR}$ multiplies by the COP instead of dividing. $0.126\\text{ kW/TR}$ leaves out the $3.516\\text{ kW}$ per ton.",
+  "explanation": "Given: $h_1 = 406.9$, $h_2 = 427.5$, $h_4 = 243.1\\text{ kJ/kg}$\nFormula: $\\text{kW/TR} = 3.516/\\text{COP}$, $\\text{COP} = (h_1-h_4)/(h_2-h_1)$\nSubstitution: $\\text{COP} = 163.8/20.6 = 7.951$\nAnswer: $0.442\\text{ kW/TR}$\n$0.393\\text{ kW/TR}$ divides the work by the condenser heat. $27.957\\text{ kW/TR}$ multiplies by the COP instead of dividing. $0.126\\text{ kW/TR}$ leaves out the $3.516\\text{ kW}$ per ton.",
   "difficulty": "easy",
   "topic": "Refrigeration",
   "reference": "Power per ton of refrigeration",
@@ -1213,7 +1213,7 @@
    "$12.0^\\circ\\text{C}$"
   ],
   "explanation": "Given: $p_s(30) = 4.247\\text{ kPa}$, $\\phi = 0.40$\nFormula: dew point is the temperature where $p_s = p_v = \\phi p_s(t)$\nSubstitution: $p_v = 1.699\\text{ kPa}$, between $14$ and $15^\\circ\\text{C}$\nAnswer: $14.9^\\circ\\text{C}$\n$12.0^\\circ\\text{C}$ multiplies the dry bulb by the relative humidity. $22.5^\\circ\\text{C}$ averages the dry bulb and the dew point, as if a wet bulb were wanted. $18.0^\\circ\\text{C}$ takes the unsaturated fraction of the dry bulb.",
-  "difficulty": "medium",
+  "difficulty": "hard",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Dew point temperature",
   "category": "problem",
@@ -1381,11 +1381,11 @@
   "question": "A coil cools $3.0\\text{ kg/s}$ of dry air from $h = 80.0\\text{ kJ/kg}$, $\\omega = 0.0185$ to $h = 36.0$, $\\omega = 0.0090$. Condensate leaves at $12^\\circ\\text{C}$ with $h_w = 50.4\\text{ kJ/kg}$. What is the coil capacity in tons of refrigeration ($3.516\\text{ kW}$)?",
   "options": [
    "$37.13\\text{ TR}$",
-   "$38.27\\text{ TR}$",
-   "$37.54\\text{ TR}$",
-   "$37.95\\text{ TR}$"
+   "$39.17\\text{ TR}$",
+   "$17.27\\text{ TR}$",
+   "$38.27\\text{ TR}$"
   ],
-  "explanation": "Given: $\\dot m_a = 3.0$; $h_1 = 80.0$, $h_2 = 36.0\\text{ kJ/kg}$; $\\Delta\\omega = 0.0095$; $h_w = 50.4$\nFormula: $Q = \\dot m_a [(h_1 - h_2) - (\\omega_1 - \\omega_2) h_w]$\nSubstitution: $3.0(44.0 - 0.479) = 130.56\\text{ kW}$\nAnswer: $37.13\\text{ TR}$\n$37.54\\text{ TR}$ neglects the condensate enthalpy although it is given. $37.95\\text{ TR}$ adds the condensate term. $38.27\\text{ TR}$ divides by $3.412$, the Btu per watt-hour factor.",
+  "explanation": "Given: $\\dot m_a = 3.0$; $h_1 = 80.0$, $h_2 = 36.0\\text{ kJ/kg}$; $\\Delta\\omega = 0.0095$; $h_w = 50.4$\nFormula: $Q = \\dot m_a [(h_1 - h_2) - (\\omega_1 - \\omega_2) h_w]$\nSubstitution: $3.0(44.0 - 0.479) = 130.56\\text{ kW}$\nAnswer: $37.13\\text{ TR}$\n$17.27\\text{ TR}$ subtracts the latent heat of the vapor instead of the condensate enthalpy. $38.27\\text{ TR}$ divides by $3.412$, the Btu per watt-hour factor. $39.17\\text{ TR}$ reads the $12\\,000\\text{ Btu/h}$ of a ton as kilojoules per hour.",
   "difficulty": "hard",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Cooling coil load",
@@ -1504,7 +1504,7 @@
    "$45.4\\text{ kg/h}$"
   ],
   "explanation": "Given: $\\dot m_a = 2.5$; $\\Delta t = 12\\text{ K}$; $c_p = 1.022$; $h_{fg} = 2\\,430$\nFormula: $\\dot m_w h_{fg} = \\dot m_a c_p \\Delta t$\nSubstitution: $2.5(1.022)(12)/2\\,430 = 0.012617\\text{ kg/s}$\nAnswer: $45.4\\text{ kg/h}$\n$186.1\\text{ kg/h}$ uses the specific heat of water for the air. $143.8\\text{ kg/h}$ uses the entering temperature instead of the drop. $329.5\\text{ kg/h}$ uses the latent heat of fusion.",
-  "difficulty": "medium",
+  "difficulty": "hard",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Evaporative cooling",
   "category": "problem",
@@ -1682,7 +1682,7 @@
    "$9082\\text{ Btu/h}$"
   ],
   "explanation": "Given: $A = 60\\text{ ft}^2$; SHGF $= 190$; SC $= 0.55$; CLF $= 0.72$; $U = 1.04$; $\\Delta T = 14^\\circ\\text{F}$\nFormula: $q = A(\\text{SHGF})(\\text{SC})(\\text{CLF}) + UA\\Delta T$\nSubstitution: $4514 + 874$\nAnswer: $q =$ $5388\\text{ Btu/h}$\n$4514\\text{ Btu/h}$ keeps only the solar part. $7144\\text{ Btu/h}$ omits the cooling load factor. $9082\\text{ Btu/h}$ omits the shading coefficient.",
-  "difficulty": "medium",
+  "difficulty": "hard",
   "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
   "reference": "Glass solar and conduction load",
   "category": "problem",
@@ -2053,6 +2053,106 @@
   "math": true
  },
  {
+  "id": "ippe-322",
+  "question": "Under the DOLE Occupational Safety and Health Standards, what is the highest air velocity on workers in an enclosed workplace during the rainy season?",
+  "options": [
+   "$60\\text{ m}$ per minute",
+   "$30\\text{ m}$ per minute",
+   "$45\\text{ m}$ per minute",
+   "$15\\text{ m}$ per minute"
+  ],
+  "explanation": "The rule limits the velocity on workers to 15 m per minute in the rainy season and 45 m per minute in summer. The 45 m figure is the summer limit, and 30 and 60 m per minute are not limits the rule sets for this.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "PME-088 (OSHS Rule 1076.04)",
+  "category": "theory",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-323",
+  "question": "Which set of comfort cooling conditions do the National Building Code rules give?",
+  "options": [
+   "Effective temperature $25$ to $29^\\circ\\text{C}$, relative humidity $60$ to $70\\%$",
+   "Wet-bulb temperature $20$ to $24^\\circ\\text{C}$, relative humidity $70$ to $80\\%$",
+   "Dry-bulb temperature $18$ to $20^\\circ\\text{C}$, relative humidity $30$ to $40\\%$",
+   "Effective temperature $20$ to $24^\\circ\\text{C}$, relative humidity $50$ to $60\\%$"
+  ],
+  "explanation": "The rules keep effective temperature at 20 to 24 C with relative humidity of 50 to 60 percent and gentle air movement. The other sets are colder and drier, warmer and damper, or stated on a wet-bulb basis that would leave the room humid.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "PME-082 (NBC IRR s.1302)",
+  "category": "theory",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-324",
+  "question": "A supply duct passes through a firewall. What do the National Building Code rules require at that opening?",
+  "options": [
+   "A flexible canvas connector fitted inside the wall sleeve",
+   "A manual volume damper on the supply side of the wall",
+   "A backdraft damper at the fan outlet ahead of the wall",
+   "Automatic fire dampers closing on both sides of the wall"
+  ],
+  "explanation": "Ducts or openings through a firewall need automatic fire dampers that close on both sides of the wall. A volume or backdraft damper controls flow but does not close against fire, and a canvas connector only isolates vibration and can burn.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "PME-084 (NBC IRR s.1302)",
+  "category": "theory",
+  "answer": 3
+ },
+ {
+  "id": "ippe-325",
+  "question": "Which component do the National Building Code rules require to be non-combustible and to have access doors at dampers and other serviced devices?",
+  "options": [
+   "Air conditioning ducts",
+   "Chilled water pipe insulation",
+   "Electrical control conduits",
+   "Cooling tower drift eliminators"
+  ],
+  "explanation": "The rule covers air conditioning ducts: non-combustible material, with access doors at automatic and fire dampers, thermostats and other devices needing service. Insulation, conduits and tower fill are outside that rule.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "PME-083 (NBC IRR s.1302)",
+  "category": "theory",
+  "answer": 0
+ },
+ {
+  "id": "ippe-326",
+  "question": "Under the National Building Code rules, a refrigerating plant holding more than $45\\text{ kg}$ of refrigerant keeps masks and helmets where?",
+  "options": [
+   "In a cabinet outside the machine room",
+   "In the control panel of the chiller",
+   "In a locker beside the compressor",
+   "In the office of the building owner"
+  ],
+  "explanation": "They are kept in a cabinet outside the machine room, so a worker can put them on before entering a room filled with leaked gas. Storage beside the compressor or on the panel is inside the hazard, and a distant office delays the response.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "PME-075 (NBC IRR s.1302)",
+  "category": "theory",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-327",
+  "question": "How far from a property line or building opening must the exhaust of a refrigeration machinery room discharge, at the least, under the Fire Code rules?",
+  "options": [
+   "$6.1\\text{ m}$",
+   "$1.5\\text{ m}$",
+   "$10.0\\text{ m}$",
+   "$3.0\\text{ m}$"
+  ],
+  "explanation": "The Fire Code requires the machinery room exhaust to discharge at least 6.1 m from a property line or building opening. The smaller distances would let released refrigerant re-enter or reach neighbors, and 10 m is more than the stated minimum.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "PME-081 (Fire Code RIRR s.10.4.12)",
+  "category": "theory",
+  "answer": 0,
+  "math": true
+ },
+ {
   "id": "ippe-328",
   "question": "A round supply duct must carry $2.4\\text{ m}^3\\text{/s}$ at a velocity of $6.0\\text{ m/s}$. What inside diameter is needed?",
   "options": [
@@ -2245,5 +2345,425 @@
   "category": "problem",
   "answer": 1,
   "math": true
+ },
+ {
+  "id": "ippe-336",
+  "question": "A pitot-static tube in a $500\\text{ mm}$ diameter round duct reads an average velocity pressure of $60\\text{ Pa}$. With air density $1.20\\text{ kg/m}^3$, what is the volume flow?",
+  "options": [
+   "$7.85\\text{ m}^3\\text{/s}$",
+   "$1.39\\text{ m}^3\\text{/s}$",
+   "$1.96\\text{ m}^3\\text{/s}$",
+   "$9.82\\text{ m}^3\\text{/s}$"
+  ],
+  "explanation": "Given: $p_v = 60\\text{ Pa}$; $\\rho = 1.20$; $D = 0.50\\text{ m}$\nFormula: $V = \\sqrt{2p_v/\\rho}$; $Q = VA$\nSubstitution: $V = 10.0\\text{ m/s}$; $A = 0.19635\\text{ m}^2$\nAnswer: $Q =$ $1.96\\text{ m}^3\\text{/s}$\n$1.39\\text{ m}^3\\text{/s}$ omits the 2 in the velocity formula. $7.85\\text{ m}^3\\text{/s}$ uses the diameter as the radius. $9.82\\text{ m}^3\\text{/s}$ omits the square root.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Velocity pressure",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-337",
+  "question": "A unit used for cooling has a COP of $3.4$. It is reversed to serve as a heat pump between the same states, drawing $2.5\\text{ kW}$. What heating rate does it deliver?",
+  "options": [
+   "$0.74\\text{ kW}$",
+   "$8.50\\text{ kW}$",
+   "$6.00\\text{ kW}$",
+   "$11.00\\text{ kW}$"
+  ],
+  "explanation": "Given: $\\text{COP}_R = 3.4$; $W = 2.5\\text{ kW}$\nFormula: $\\text{COP}_{HP} = \\text{COP}_R + 1$; $Q_H = \\text{COP}_{HP} W$\nSubstitution: $4.4(2.5)$\nAnswer: $Q_H =$ $11.00\\text{ kW}$\n$8.50\\text{ kW}$ is the cooling effect. $6.00\\text{ kW}$ subtracts one from the COP. $0.74\\text{ kW}$ divides the power by the COP.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Heat pump",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-338",
+  "question": "A hotel needs $40\\text{ kW}$ of water heating for $300\\text{ h}$ a month. A heat pump with a heating COP of $3.2$ would replace electric resistance heaters. At $₱12$ per kWh, what is the monthly saving?",
+  "options": [
+   "₱109,714",
+   "₱45,000",
+   "₱144,000",
+   "₱99,000"
+  ],
+  "explanation": "Given: $Q = 40\\text{ kW}$, $300\\text{ h}$; COP $= 3.2$; $₱12$ per kWh\nFormula: saving $= (Q - Q/\\text{COP})\\,t \\times \\text{rate}$\nSubstitution: $(12\\,000 - 3\\,750)(12)$\nAnswer: saving = ₱99,000\n₱45,000 is the heat pump's own bill. ₱144,000 is the whole resistance heater bill. ₱109,714 adds one to a COP that is already for heating.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Heat pump operating cost",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-339",
+  "question": "The water-cooled chiller shown gives $200\\text{ TR}$ and its compressor draws $130\\text{ kW}$. The condenser water rises $5.5\\text{ K}$ ($c_p = 4.187\\text{ kJ/kg}\\cdot\\text{K}$). Taking $1\\text{ TR} = 3.516\\text{ kW}$, what condenser water flow is needed?",
+  "options": [
+   "$24.9\\text{ kg/s}$",
+   "$36.2\\text{ kg/s}$",
+   "$30.5\\text{ kg/s}$",
+   "$6.2\\text{ kg/s}$"
+  ],
+  "explanation": "Given: $Q_e = 703.2\\text{ kW}$; $W = 130\\text{ kW}$; $\\Delta t = 5.5\\text{ K}$\nFormula: $Q_c = Q_e + W$; $\\dot m = Q_c/(c_p \\Delta t)$\nSubstitution: $833.2/[4.187(5.5)]$\nAnswer: $\\dot m =$ $36.2\\text{ kg/s}$\n$30.5\\text{ kg/s}$ leaves out the compressor work. $24.9\\text{ kg/s}$ subtracts the work instead of adding it. $6.2\\text{ kg/s}$ uses a water temperature as the rise.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Condenser water flow",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "caption": "Water-cooled chiller",
+   "parts": [
+    {
+     "id": "T",
+     "kind": "cooling-tower",
+     "at": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "K",
+     "kind": "condenser",
+     "at": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": "P",
+     "kind": "pump",
+     "at": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": "E",
+     "kind": "evaporator",
+     "at": [
+      3,
+      0
+     ]
+    },
+    {
+     "id": "C",
+     "kind": "compressor",
+     "at": [
+      3,
+      1
+     ]
+    }
+   ],
+   "pipes": [
+    {
+     "from": "K",
+     "to": "T"
+    },
+    {
+     "from": "T",
+     "to": "P",
+     "route": "vh"
+    },
+    {
+     "from": "P",
+     "to": "K",
+     "route": "hv"
+    },
+    {
+     "from": "E",
+     "to": "C"
+    },
+    {
+     "from": "C",
+     "to": "K"
+    }
+   ]
+  },
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-340",
+  "question": "A fan coil unit has a capacity of $60\\,000\\text{ Btu/h}$ with chilled water warming $12^\\circ\\text{F}$. Using $\\text{gpm} = \\text{Btu/h}/(500\\,\\Delta T)$, what water flow does it need?",
+  "options": [
+   "$2.7\\text{ gpm}$",
+   "$5.0\\text{ gpm}$",
+   "$10.0\\text{ gpm}$",
+   "$600.2\\text{ gpm}$"
+  ],
+  "explanation": "Given: $q = 60\\,000\\text{ Btu/h}$; $\\Delta T = 12^\\circ\\text{F}$\nFormula: $\\text{gpm} = q/(500\\,\\Delta T)$\nSubstitution: $60\\,000/6\\,000$\nAnswer: $10.0\\text{ gpm}$\n$2.7\\text{ gpm}$ uses a supply water temperature as the rise. $5.0\\text{ gpm}$ is the capacity in tons. $600.2\\text{ gpm}$ leaves out the 60 minutes in an hour.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Chilled water flow",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-341",
+  "question": "A $24\\,000\\text{ Btu/h}$ air conditioner with an EER of $9.0$ is replaced by one of equal capacity with an EER of $11.5$. It runs at full load $2\\,500\\text{ h}$ a year and power costs $₱11$ per kWh. What is the yearly saving?",
+  "options": [
+   "₱73,333",
+   "₱4,672",
+   "₱57,391",
+   "₱15,942"
+  ],
+  "explanation": "Given: $q = 24\\,000$; EER $9.0$ and $11.5$; $2\\,500\\text{ h}$; $₱11$\nFormula: $P = q/\\text{EER}$ in W; saving $= \\Delta P\\, t \\times \\text{rate}$\nSubstitution: $P = 2.667$ and $2.087\\text{ kW}$; $\\Delta P = 0.5797\\text{ kW}$\nAnswer: saving = ₱15,942\n₱57,391 is the new unit's bill. ₱73,333 is the old unit's bill. ₱4,672 applies an unneeded Btu conversion to the saving.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Energy saving from a higher EER",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-342",
+  "question": "A small office block has many rooms with different hours and loads. The owner wants each room controlled on its own, with little duct space. Which system fits best?",
+  "options": [
+   "A single-zone package unit with one duct thermostat",
+   "One constant-volume air handler with a common return",
+   "A central steam-jet plant serving one large coil",
+   "A variable refrigerant flow system with indoor units"
+  ],
+  "explanation": "A VRF system puts an indoor unit with its own control in each room and runs small refrigerant lines, so ducts are hardly needed. A single-zone unit or a constant-volume handler follows only one thermostat, and a steam-jet plant suits large industrial chilled water duty.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Selection of air conditioning equipment",
+  "category": "theory",
+  "answer": 3
+ },
+ {
+  "id": "ippe-343",
+  "question": "A room is at the set temperature but too humid. The coil leaving air must be colder to remove more moisture. What should the control system do next to hold the room temperature?",
+  "options": [
+   "Reheat the dehumidified air before it enters the room",
+   "Admit more warm, moist outdoor air through the economizer",
+   "Raise the chilled water temperature supplied to the coil",
+   "Speed up the fan so that the air spends less time at the coil"
+  ],
+  "explanation": "Colder coil air removes more water but overcools the room, so reheat adds sensible heat without adding moisture. Warmer chilled water or a faster fan raises the leaving humidity, and more humid outdoor air adds to the latent load.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Humidity control with reheat",
+  "category": "theory",
+  "figure": {
+   "type": "cycle",
+   "axes": "psychro",
+   "states": [
+    {
+     "id": "1",
+     "x": 7,
+     "y": 4
+    },
+    {
+     "id": "2",
+     "x": 4,
+     "on": "saturation"
+    },
+    {
+     "id": "3",
+     "x": 5.5,
+     "y": 2.4
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    }
+   ]
+  },
+  "answer": 0
+ },
+ {
+  "id": "ippe-344",
+  "question": "An office is held at $24^\\circ\\text{C}$ dry bulb and $50\\%$ relative humidity, yet workers seated near large sunlit glass feel hot. Which explanation is most likely?",
+  "options": [
+   "The dew point near the glass has dropped to zero",
+   "The metabolic rate of seated workers has doubled",
+   "The relative humidity reads low beside all windows",
+   "The mean radiant temperature near the glass is high"
+  ],
+  "explanation": "Comfort depends on radiation as well as air temperature. Warm glass and direct sun raise the mean radiant temperature, so the body loses less heat. Dew point is not changed by glass, sitting does not double metabolism, and humidity does not fall just because a window is nearby.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Thermal comfort factors",
+  "category": "theory",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-345",
+  "question": "The high-pressure cutout of a packaged unit keeps tripping on hot afternoons. Which fault is the most likely cause?",
+  "options": [
+   "A fouled condenser coil with poor airflow across it",
+   "A clogged filter drier that starves the valve",
+   "A low refrigerant charge in the whole circuit",
+   "An evaporator coil iced over by a low air flow"
+  ],
+  "explanation": "A dirty condenser cannot reject heat, so head pressure climbs, and hot ambient air makes it worse until the cutout opens. A low charge, a blocked drier or an iced evaporator lowers suction pressure and would trip a low-pressure cutout instead.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Safety controls",
+  "category": "theory",
+  "answer": 0
+ },
+ {
+  "id": "ippe-346",
+  "question": "What is the basic idea of the static regain method of duct design?",
+  "options": [
+   "Each branch is throttled by dampers to equal fan pressure",
+   "Every duct section is sized to carry one constant velocity",
+   "Every metre of every run is sized for one friction rate",
+   "Velocity reduction after each branch recovers static pressure"
+  ],
+  "explanation": "Each downstream section is enlarged so that the velocity drop regains enough static pressure to offset the friction of the next section, keeping branch pressures about equal. A constant friction rate is the equal friction method, a constant velocity is the velocity method, and throttling is balancing, not sizing.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Duct design methods",
+  "category": "theory",
+  "answer": 3
+ },
+ {
+  "id": "ippe-347",
+  "question": "Why is a round duct preferred over a flat rectangular duct when space permits?",
+  "options": [
+   "It has more perimeter for the area, so the air cools much faster",
+   "It gives a higher friction rate, so the system balances by itself",
+   "It runs at zero velocity pressure, so the fan needs no total head",
+   "It has less perimeter for the area, so friction and metal are lower"
+  ],
+  "explanation": "For a given flow area a circle has the smallest wetted perimeter, so it has less friction, less sheet metal and less heat gain. The other choices reverse the geometry or claim effects that do not exist: moving air always has velocity pressure.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Duct shape",
+  "category": "theory",
+  "answer": 3
+ },
+ {
+  "id": "ippe-348",
+  "question": "In a cooling load estimate, which gain is wholly sensible?",
+  "options": [
+   "Humid outdoor air leaking at a door",
+   "Steam escaping from a coffee urn",
+   "Moisture and heat from seated people",
+   "Heat conducted through a concrete roof"
+  ],
+  "explanation": "Conduction through a roof raises only the dry-bulb load: no water enters the air. People give both sensible and latent heat, a steaming urn adds moisture, and humid infiltration carries both kinds.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Sensible and latent loads",
+  "category": "theory",
+  "answer": 3
+ },
+ {
+  "id": "ippe-349",
+  "question": "In the chilled water system sketched, a chiller supplies water to the box marked X, which has a fan and coil and sends conditioned air through ducts to several rooms. What is X called?",
+  "options": [
+   "A split condensing unit",
+   "A shell and tube chiller",
+   "An air handling unit",
+   "A forced draft cooling tower"
+  ],
+  "explanation": "A unit with a fan, filters and a chilled water coil that supplies ducted air to several rooms is an air handling unit. The chiller makes the cold water, a condensing unit holds the compressor and condenser, and a cooling tower rejects heat to outdoor air.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Central station equipment",
+  "category": "theory",
+  "figure": {
+   "type": "plant",
+   "parts": [
+    {
+     "id": "C",
+     "kind": "box",
+     "at": [
+      0,
+      1
+     ],
+     "label": "Chiller"
+    },
+    {
+     "id": "P",
+     "kind": "pump",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "X",
+     "kind": "box",
+     "at": [
+      2,
+      1
+     ],
+     "label": "X: fan and coil"
+    },
+    {
+     "id": "j",
+     "kind": "junction",
+     "at": [
+      2,
+      0
+     ],
+     "label": "Return"
+    },
+    {
+     "id": "R",
+     "kind": "out",
+     "at": [
+      3,
+      1
+     ],
+     "label": "To rooms"
+    }
+   ],
+   "pipes": [
+    {
+     "from": "C",
+     "to": "P"
+    },
+    {
+     "from": "P",
+     "to": "X"
+    },
+    {
+     "from": "X",
+     "to": "R"
+    },
+    {
+     "from": "X",
+     "to": "j"
+    },
+    {
+     "from": "j",
+     "to": "C",
+     "route": "hv"
+    }
+   ]
+  },
+  "answer": 2
+ },
+ {
+  "id": "ippe-350",
+  "question": "A new air conditioner was sized with a generous margin and now short-cycles, leaving the room clammy at light loads. What explains the clamminess?",
+  "options": [
+   "The thermostat starts to control the humidity directly",
+   "The coil runs too briefly to condense and drain moisture",
+   "The larger unit delivers less sensible cooling per hour",
+   "The coil runs too long and re-evaporates the room air"
+  ],
+  "explanation": "An oversized unit meets the sensible load quickly and stops before the coil collects and drains much water, and moisture left on the coil can evaporate back in the off cycle. It delivers more sensible cooling, not less, and an ordinary thermostat still senses temperature only.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Effect of oversizing",
+  "category": "theory",
+  "answer": 1
  }
 ]

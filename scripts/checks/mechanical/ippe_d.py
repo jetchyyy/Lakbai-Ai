@@ -223,3 +223,39 @@ def ippe_334():
 def ippe_335():
     width, height = 30/12, 16/12
     return 4000/(width*height)
+
+def ippe_336():
+    v = sqrt(60*2/1.2)
+    return v*pi*500**2/4/1e6
+def ippe_337():
+    return 3.4*2.5 + 2.5
+def ippe_338():
+    heat = 40*300
+    return heat*12 - heat*12/3.2
+def ippe_339():
+    rejected = 200*TR + 130
+    return rejected/5.5/4.187
+def ippe_340():
+    lb_per_min = 60000/60/(1.0*12)
+    return lb_per_min/8.33
+def ippe_341():
+    old, new = 24000*2500/9.0/1000, 24000*2500/11.5/1000
+    return (old-new)*11
+
+def ippe_336():
+    v = sqrt(60*2/1.2)
+    return v*pi*500**2/4/1e6
+def ippe_337():
+    return 3.4*2.5 + 2.5
+def ippe_338():
+    heat = 40*300
+    return heat*12 - heat*12/3.2
+def ippe_339():
+    rejected = 200*TR + 130
+    return rejected/5.5/4.187
+def ippe_340():
+    lb_per_min = 60000/60/(1.0*12)
+    return lb_per_min/8.33
+def ippe_341():
+    old, new = 24000*2500/9.0/1000, 24000*2500/11.5/1000
+    return (old-new)*11
