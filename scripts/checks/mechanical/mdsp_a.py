@@ -224,3 +224,124 @@ def mdsp_035():
 def mdsp_036():
     z = lambda t: (0.25 + 1.5 * t) * cmath.exp(1j * 8 * t)
     return abs(_d2(z, 0.0))
+
+
+def _principal(sx, sy, t):
+    """Largest and smallest normal stress found by sweeping the plane angle."""
+    vals = [sx * cos(a) ** 2 + sy * sin(a) ** 2 + 2 * t * sin(a) * cos(a) for a in (pi * i / 200000 for i in range(200000))]
+    return max(vals), min(vals)
+
+
+def _solve(f, lo, hi):
+    flo = f(lo)
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if (f(mid) > 0) == (flo > 0):
+            lo, flo = mid, f(mid)
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def mdsp_037():
+    area, inertia = 80 * 16, 16 * 80 ** 3 / 12
+    return 60000 / area + 60000 * 25 * 40 / inertia
+
+
+def mdsp_038():
+    inertia = 12 * 40 ** 3 / 12
+    inner = 9000 / (12 * 40) + 9000 * 110 * 20 / inertia
+    outer = 9000 / (12 * 40) - 9000 * 110 * 20 / inertia
+    return -min(inner, outer)
+
+
+def mdsp_039():
+    d = 45
+    I, J = pi * d ** 4 / 64, pi * d ** 4 / 32
+    hi, lo = _principal(600e3 * d / 2 / I, 0, 900e3 * d / 2 / J)
+    return (hi - lo) / 2
+
+
+def mdsp_040():
+    d = 50
+    s1, s2 = _principal(1.1e6 * (d / 2) / (pi * d ** 4 / 64), 0, 1.4e6 * (d / 2) / (pi * d ** 4 / 32))
+    return 420 / sqrt(((s1 - s2) ** 2 + s2 ** 2 + s1 ** 2) / 2)
+
+
+def mdsp_041():
+    return _principal(90, 30, 40)[0]
+
+
+def mdsp_042():
+    twist = lambda T, L, d: T * L / (pi * d ** 4 / 32)
+    return _solve(lambda TA: twist(TA, 400, 60) - twist(3 - TA, 600, 40), 0, 3)
+
+
+def mdsp_043():
+    do = 1.0
+    di = 0.6
+    solid = sqrt(do * do - di * di)
+    T = lambda o, i: pi * (o ** 4 - i ** 4) / 32 / (o / 2)
+    return T(do, di) / T(solid, 0)
+
+
+def mdsp_044():
+    G = 80000
+    total = 0
+    for torque, L, d in [(500e3 + 300e3, 500, 50), (300e3, 700, 35)]:
+        total += torque * L / (G * pi * d ** 4 / 32)
+    return deg(total)
+
+
+def mdsp_045():
+    area = pi * 20 ** 2 / 4
+    return min(2 * area * 70, 20 * 20 * 130, 2 * 20 * 8 * 130) / 1000
+
+
+def mdsp_046():
+    free = 1500 * 12e-6 * 60
+    return _solve(lambda s: free - s * 1500 / 200e3 - 0.4, 0, 1000)
+
+
+def mdsp_047():
+    F = _solve(lambda F: F * 300 / (250 * 200e3) + F * 300 / (600 * 100e3) - 1.5 * 0.25, 0, 1e6)
+    return F / 250
+
+
+def mdsp_048():
+    stress = lambda N: 7200 * (N * 2 * pi / 60 * 0.9) ** 2
+    return _solve(lambda N: stress(N) - 14e6, 1, 5000)
+
+
+def mdsp_049():
+    k = 600 * 200e3 / 1200
+    x = _solve(lambda x: k * x * x / 2 - 400 * (50 + x), 0.01, 10)
+    return k * x / 600
+
+
+def mdsp_050():
+    return 2.45 * 30000 / (90 * 10 - 18 * 10)
+
+
+def mdsp_051():
+    d = 50
+    area, inertia = pi * d * d / 4, pi * d ** 4 / 64
+    r = sqrt(inertia / area)
+    sl = 900 / r
+    euler = pi ** 2 * 200e3 / sl ** 2
+    johnson = 350 - (350 * sl / (2 * pi)) ** 2 / 200e3
+    return (johnson if euler > 175 else euler) * area / 1000
+
+
+def mdsp_052():
+    cap = lambda d: pi ** 2 * 200e3 * (pi * d ** 4 / 64) / (2 * 800) ** 2
+    return _solve(lambda d: cap(d) - 3 * 15000, 1, 200)
+
+
+def mdsp_053():
+    loads = [pi ** 2 * 200e3 * (b * h ** 3 / 12) / (K * 1500) ** 2 for b, h, K in [(30, 70, 1.0), (70, 30, 0.5)]]
+    return min(loads) / 1000
+
+
+def mdsp_054():
+    return 80 * (1.0 * 1500) ** 2 / (0.5 * 1500) ** 2

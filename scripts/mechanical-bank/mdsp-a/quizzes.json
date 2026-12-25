@@ -1221,5 +1221,428 @@
     "reference": "Kinematics: Coriolis acceleration",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "mdsp-037",
+    "question": "A flat tension link $80\\text{ mm}$ wide and $16\\text{ mm}$ thick carries $60\\text{ kN}$. Because of a fitting error the line of pull is offset $25\\text{ mm}$ from the centroid, toward one edge, across the width. What is the maximum tensile stress?",
+    "options": [
+      "$134.8\\text{ MPa}$",
+      "$46.9\\text{ MPa}$",
+      "$87.9\\text{ MPa}$",
+      "$486.3\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 60\\,000\\text{ N}$, $b = 80$, $t = 16\\text{ mm}$, $e = 25\\text{ mm}$\nFormula: $\\sigma_{max} = \\dfrac{P}{bt} + \\dfrac{6Pe}{tb^2}$\nSubstitution: $\\sigma = 46.9 + 87.9$\nAnswer: $\\sigma_{max} = 134.8\\text{ MPa}$\n$46.9\\text{ MPa}$ ignores the eccentricity. $87.9\\text{ MPa}$ is the bending part only. $486.3\\text{ MPa}$ takes the section modulus about the wrong axis, with the thickness squared.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Combined axial and bending stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-038",
+    "question": "The straight back of a C-clamp has a rectangular section $12\\text{ mm}$ thick and $40\\text{ mm}$ deep in the plane of the clamp. The screw force is $9\\text{ kN}$ and its line of action is $110\\text{ mm}$ from the centroid of the back. What is the largest compressive stress in the section?",
+    "options": [
+      "$290.6\\text{ MPa}$",
+      "$328.1\\text{ MPa}$",
+      "$309.4\\text{ MPa}$",
+      "$234.4\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = 9000\\text{ N}$, $e = 110\\text{ mm}$, section $12 \\times 40\\text{ mm}$\nFormula: $\\sigma = \\dfrac{Mc}{I} \\pm \\dfrac{F}{A}$ with $M = Fe$; the direct stress is tensile\nSubstitution: $M c/I = 309.4$, $F/A = 18.8$; compression side $= 309.4 - 18.8$\nAnswer: $\\sigma_c = 290.6\\text{ MPa}$\n$328.1\\text{ MPa}$ is the tension side, where the two stresses add. $309.4\\text{ MPa}$ leaves out the direct stress. $234.4\\text{ MPa}$ measures the moment arm to the face of the section rather than to its centroid.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Curved frames treated as eccentrically loaded sections",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-039",
+    "question": "At the critical section the solid round shaft shown, $45\\text{ mm}$ in diameter, carries a bending moment of $600\\text{ N}\\cdot\\text{m}$ and a torque of $900\\text{ N}\\cdot\\text{m}$. What is the maximum shear stress there?",
+    "options": [
+      "$60.5\\text{ MPa}$",
+      "$50.3\\text{ MPa}$",
+      "$120.9\\text{ MPa}$",
+      "$83.8\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $M = 600\\,000$ and $T = 900\\,000\\text{ N}\\cdot\\text{mm}$, $d = 45\\text{ mm}$\nFormula: $\\tau_{max} = \\dfrac{16}{\\pi d^3}\\sqrt{M^2+T^2}$\nSubstitution: $T_e = 1082\\text{ N}\\cdot\\text{m}$; $\\tau = 16(1081665)/(\\pi \\cdot 45^3)$\nAnswer: $\\tau_{max} = 60.5\\text{ MPa}$\n$50.3\\text{ MPa}$ is the torsional stress alone. $120.9\\text{ MPa}$ uses the bending section modulus, with 32 in place of 16. $83.8\\text{ MPa}$ adds $M$ and $T$ directly instead of as perpendicular effects.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Combined bending and torsion",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "shaft",
+        "length": 600,
+        "bearings": [
+          {
+            "at": 0,
+            "label": "A"
+          },
+          {
+            "at": 600,
+            "label": "B"
+          }
+        ],
+        "wheels": [
+          {
+            "at": 300,
+            "size": 200,
+            "label": "Pulley"
+          }
+        ],
+        "torques": [
+          {
+            "at": 150,
+            "label": "900 N·m"
+          }
+        ]
+      },
+      "caption": "Solid shaft, 45 mm diameter"
+    }
+  },
+  {
+    "id": "mdsp-040",
+    "question": "A $50\\text{ mm}$ solid shaft of steel with a yield strength of $420\\text{ MPa}$ carries a steady bending moment of $1.1\\text{ kN}\\cdot\\text{m}$ and a steady torque of $1.4\\text{ kN}\\cdot\\text{m}$. Using the distortion-energy (von Mises) theory, what is the design factor based on yield?",
+    "options": [
+      "$3.15$",
+      "$2.89$",
+      "$3.95$",
+      "$2.86$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $M = 1.1\\times10^6$, $T = 1.4\\times10^6\\text{ N}\\cdot\\text{mm}$, $d = 50$, $S_y = 420\\text{ MPa}$\nFormula: $\\sigma = 32M/\\pi d^3$, $\\tau = 16T/\\pi d^3$, $\\sigma_{e} = \\sqrt{\\sigma^2+3\\tau^2}$, $N = S_y/\\sigma_e$\nSubstitution: $\\sigma = 89.6$, $\\tau = 57.0$; $\\sigma_e = 133.4\\text{ MPa}$\nAnswer: $N = 3.15$\n$2.89$ is the result of the maximum shear stress theory. $3.95$ leaves out the factor 3 on the shear term. $2.86$ adds the normal and shear stresses as if they were collinear.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Theories of failure: distortion energy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-041",
+    "question": "A point on a machine part has a tensile stress of $90\\text{ MPa}$ along x, a tensile stress of $30\\text{ MPa}$ along y and a shear stress of $40\\text{ MPa}$ on those faces. What is the maximum principal stress?",
+    "options": [
+      "$110\\text{ MPa}$",
+      "$50\\text{ MPa}$",
+      "$132\\text{ MPa}$",
+      "$130\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\sigma_x = 90$, $\\sigma_y = 30$, $\\tau_{xy} = 40\\text{ MPa}$\nFormula: $\\sigma_1 = \\dfrac{\\sigma_x+\\sigma_y}{2} + \\sqrt{\\left(\\dfrac{\\sigma_x-\\sigma_y}{2}\\right)^2+\\tau_{xy}^2}$\nSubstitution: $\\sigma_1 = 60 + \\sqrt{30^2+40^2}$\nAnswer: $\\sigma_1 = 110\\text{ MPa}$\n$50\\text{ MPa}$ is the maximum in-plane shear stress. $132\\text{ MPa}$ does not halve the difference of the normal stresses inside the root. $130\\text{ MPa}$ simply adds the x stress and the shear stress.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Principal stresses",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-042",
+    "question": "A stepped solid steel shaft is built in at both ends. The first segment is $60\\text{ mm}$ in diameter and $400\\text{ mm}$ long, and the second is $40\\text{ mm}$ in diameter and $600\\text{ mm}$ long. A torque of $3.0\\text{ kN}\\cdot\\text{m}$ is applied at the step. What torque is resisted by the wall at the end of the $60\\text{ mm}$ segment?",
+    "options": [
+      "$2.65\\text{ kN}\\cdot\\text{m}$",
+      "$1.80\\text{ kN}\\cdot\\text{m}$",
+      "$2.51\\text{ kN}\\cdot\\text{m}$",
+      "$0.35\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $T = 3.0$; segment 1: $d = 60$, $L = 400$; segment 2: $d = 40$, $L = 600$\nFormula: equal twist at the step: $T_1/T_2 = (d_1^4/L_1)/(d_2^4/L_2)$, $T_1 + T_2 = T$\nSubstitution: $d_1^4/L_1 = 32400$, $d_2^4/L_2 = 4267$; $T_1 = 3.0(32400)/36667$\nAnswer: $T_1 = 2.65\\text{ kN}\\cdot\\text{m}$\n$1.80\\text{ kN}\\cdot\\text{m}$ divides the torque by length only, ignoring the diameters. $2.51\\text{ kN}\\cdot\\text{m}$ divides it by the fourth powers only, ignoring the lengths. $0.35\\text{ kN}\\cdot\\text{m}$ is the torque taken by the wall at the other end.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Statically indeterminate torsion",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "shaft",
+        "length": 1000,
+        "bearings": [
+          {
+            "at": 0,
+            "label": "A"
+          },
+          {
+            "at": 1000,
+            "label": "C"
+          }
+        ],
+        "steps": [
+          {
+            "from": 0,
+            "to": 400,
+            "dia": 60,
+            "label": "60 mm"
+          },
+          {
+            "from": 400,
+            "to": 1000,
+            "dia": 40,
+            "label": "40 mm"
+          }
+        ],
+        "torques": [
+          {
+            "at": 400,
+            "label": "3 kN·m"
+          }
+        ],
+        "dims": [
+          0,
+          400,
+          1000
+        ]
+      },
+      "caption": "Both ends built in"
+    }
+  },
+  {
+    "id": "mdsp-043",
+    "question": "A hollow shaft whose inside diameter is 0.60 of its outside diameter has the same cross-sectional area, length and material as a solid shaft. What is the ratio of the torque the hollow shaft can carry to that of the solid shaft at the same maximum shear stress?",
+    "options": [
+      "$1.70$",
+      "$0.87$",
+      "$2.12$",
+      "$1.56$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $k = d_i/d_o = 0.6$; equal areas\nFormula: $d^2 = d_o^2(1-k^2)$; $\\dfrac{T_h}{T_s} = \\dfrac{d_o^3(1-k^4)}{d^3} = \\dfrac{1-k^4}{(1-k^2)^{3/2}}$\nSubstitution: $(1 - 0.1296)/(0.64)^{1.5}$\nAnswer: ratio $= 1.70$\n$0.87$ compares equal outside diameters instead of equal areas. $2.12$ is the ratio of the polar moments, without the division by the outer radius. $1.56$ is only the ratio of $d_o^2$ to $d^2$.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Torsion of hollow and solid shafts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-044",
+    "question": "The stepped steel shaft shown ($G = 80\\text{ GPa}$) is fixed at A. Segment AB is $50\\text{ mm}$ in diameter and $500\\text{ mm}$ long, and segment BC is $35\\text{ mm}$ in diameter and $700\\text{ mm}$ long. A torque of $500\\text{ N}\\cdot\\text{m}$ acts at B and a torque of $300\\text{ N}\\cdot\\text{m}$ acts at C, both in the same sense. What is the rotation of end C relative to A?",
+    "options": [
+      "$1.49^\\circ$",
+      "$1.31^\\circ$",
+      "$1.20^\\circ$",
+      "$3.19^\\circ$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $T_{AB} = 500+300 = 800$, $T_{BC} = 300\\text{ N}\\cdot\\text{m}$, $G = 80\\,000\\text{ MPa}$\nFormula: $\\theta = \\sum TL/(JG)$, $J = \\pi d^4/32$\nSubstitution: $\\theta_{AB} = 0.00815$, $\\theta_{BC} = 0.01782\\text{ rad}$\nAnswer: $\\theta_C = 1.49^\\circ$\n$1.31^\\circ$ uses $500\\text{ N}\\cdot\\text{m}$ in AB, leaving out the torque at C passing through it. $1.20^\\circ$ uses $300\\text{ N}\\cdot\\text{m}$ throughout. $3.19^\\circ$ uses $800\\text{ N}\\cdot\\text{m}$ throughout.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Angle of twist of stepped shafts",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "shaft",
+        "length": 1200,
+        "bearings": [
+          {
+            "at": 0,
+            "label": "A"
+          }
+        ],
+        "steps": [
+          {
+            "from": 0,
+            "to": 500,
+            "dia": 50,
+            "label": "50 mm"
+          },
+          {
+            "from": 500,
+            "to": 1200,
+            "dia": 35,
+            "label": "35 mm"
+          }
+        ],
+        "torques": [
+          {
+            "at": 500,
+            "label": "500 N·m"
+          },
+          {
+            "at": 1200,
+            "label": "300 N·m"
+          }
+        ],
+        "dims": [
+          0,
+          500,
+          1200
+        ]
+      },
+      "caption": "End A is fixed"
+    }
+  },
+  {
+    "id": "mdsp-045",
+    "question": "A clevis joint uses a $20\\text{ mm}$ pin. The center eye is $20\\text{ mm}$ thick and each of the two fork arms is $8\\text{ mm}$ thick. The allowable shear stress of the pin is $70\\text{ MPa}$ and the allowable bearing stress is $130\\text{ MPa}$. What is the safe load on the joint?",
+    "options": [
+      "$41.6\\text{ kN}$",
+      "$22.0\\text{ kN}$",
+      "$52.0\\text{ kN}$",
+      "$20.8\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $d = 20$, eye $20$, arms $2 \\times 8\\text{ mm}$, $\\tau = 70$, $\\sigma_b = 130\\text{ MPa}$\nFormula: safe load is the smallest of double shear $2(\\pi d^2/4)\\tau$ and bearing on the eye $d t_1\\sigma_b$ or on the arms $2 d t_2\\sigma_b$\nSubstitution: shear $44.0$; eye $52.0$; arms $41.6\\text{ kN}$\nAnswer: $P = 41.6\\text{ kN}$, set by shear of the pin\n$22.0\\text{ kN}$ counts only one shear plane. $52.0\\text{ kN}$ checks bearing on the center eye and takes it as governing. $20.8\\text{ kN}$ is bearing on a single fork arm.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Design of pinned joints",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-046",
+    "question": "A steel spacer bar $1.5\\text{ m}$ long is mounted with a $0.40\\text{ mm}$ gap between its free end and a rigid stop. Its temperature then rises by $60\\ ^\\circ\\text{C}$. With $E = 200\\text{ GPa}$, $\\alpha = 12\\times10^{-6}\\ /^\\circ\\text{C}$, and rigid supports, what compressive stress results?",
+    "options": [
+      "$90.7\\text{ MPa}$",
+      "$144.0\\text{ MPa}$",
+      "$53.3\\text{ MPa}$",
+      "$197.3\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 1500\\text{ mm}$, gap $= 0.40\\text{ mm}$, $\\Delta T = 60$\nFormula: $\\sigma = E(\\alpha\\Delta T L - \\text{gap})/L$\nSubstitution: free expansion $= 1.08\\text{ mm}$; $\\sigma = 200\\,000(1.08-0.40)/1500$\nAnswer: $\\sigma = 90.7\\text{ MPa}$\n$144.0\\text{ MPa}$ ignores the gap, as for a bar held from the start. $53.3\\text{ MPa}$ is the stress that would be needed to close the gap itself. $197.3\\text{ MPa}$ adds the gap to the expansion.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Thermal stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-047",
+    "question": "A steel bolt ($A = 250\\text{ mm}^2$, $E = 200\\text{ GPa}$) passes through a copper alloy sleeve ($A = 600\\text{ mm}^2$, $E = 100\\text{ GPa}$) between rigid washers. Both are $300\\text{ mm}$ long and just snug. The single-start nut, of $1.5\\text{ mm}$ pitch, is then tightened one quarter turn. What is the tensile stress in the bolt?",
+    "options": [
+      "$136\\text{ MPa}$",
+      "$250\\text{ MPa}$",
+      "$125\\text{ MPa}$",
+      "$57\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: nut advance $= 1.5/4 = 0.375\\text{ mm}$; $L = 300$\nFormula: compatibility: $\\dfrac{FL}{A_bE_b} + \\dfrac{FL}{A_sE_s} = \\delta$, $\\sigma_b = F/A_b$\nSubstitution: $F(300)\\left[\\dfrac{1}{250(200\\,000)} + \\dfrac{1}{600(100\\,000)}\\right] = 0.375$, $F = 34091\\text{ N}$\nAnswer: $\\sigma_b = 136\\text{ MPa}$\n$250\\text{ MPa}$ assumes the sleeve is rigid so the bolt takes the whole advance. $125\\text{ MPa}$ does the same using the sleeve modulus. $57\\text{ MPa}$ is the compressive stress in the sleeve.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Statically indeterminate axial members",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-048",
+    "question": "The thin rim of a cast-iron flywheel has a mean diameter of $1.8\\text{ m}$ and a density of $7200\\text{ kg/m}^3$. Neglecting the arms, what is the highest speed at which the rim hoop stress stays within $14\\text{ MPa}$?",
+    "options": [
+      "$468\\text{ rpm}$",
+      "$936\\text{ rpm}$",
+      "$662\\text{ rpm}$",
+      "$1{,}470\\text{ rpm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 1.8\\text{ m}$, $\\rho = 7200\\text{ kg/m}^3$, $\\sigma = 14\\text{ MPa}$\nFormula: $\\sigma = \\rho v^2$, $v = \\pi D N/60$\nSubstitution: $v = \\sqrt{14\\times10^6/7200} = 44.10\\text{ m/s}$\nAnswer: $N = 468\\text{ rpm}$\n$936\\text{ rpm}$ uses the radius where the diameter belongs. $662\\text{ rpm}$ takes the stress as $\\rho v^2/2$. $1{,}470\\text{ rpm}$ leaves out $\\pi$.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Centrifugal stress in a thin rim",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-049",
+    "question": "A $400\\text{ N}$ collar slides down a vertical steel rod and strikes a stop at its lower end after a free fall of $50\\text{ mm}$. The rod is $1.2\\text{ m}$ long, has an area of $600\\text{ mm}^2$ and $E = 200\\text{ GPa}$. Neglecting the mass of the rod and stop, what is the maximum stress in the rod?",
+    "options": [
+      "$106.1\\text{ MPa}$",
+      "$1.3\\text{ MPa}$",
+      "$52.7\\text{ MPa}$",
+      "$75.2\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $W = 400\\text{ N}$, $h = 50$, $L = 1200$, $A = 600$, $E = 200\\,000$\nFormula: $\\sigma = \\sigma_{st}\\left(1 + \\sqrt{1 + 2h/\\delta_{st}}\\right)$\nSubstitution: $\\sigma_{st} = 0.667$, $\\delta_{st} = 0.0040\\text{ mm}$\nAnswer: $\\sigma = 106.1\\text{ MPa}$\n$1.3\\text{ MPa}$ is the value for a suddenly applied load with no fall. $52.7\\text{ MPa}$ halves the energy term and drops the static parts. $75.2\\text{ MPa}$ leaves out the factor 2 on $h/\\delta_{st}$.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Impact stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-050",
+    "question": "A plate $90\\text{ mm}$ wide and $10\\text{ mm}$ thick has a central hole $18\\text{ mm}$ in diameter and carries an axial pull of $30\\text{ kN}$. The stress concentration factor based on the net section is 2.45. What is the peak stress at the edge of the hole?",
+    "options": [
+      "$102\\text{ MPa}$",
+      "$82\\text{ MPa}$",
+      "$42\\text{ MPa}$",
+      "$408\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = 30\\,000\\text{ N}$, $w = 90$, $t = 10$, $d = 18$, $K_t = 2.45$\nFormula: $\\sigma_{max} = K_t\\,F/[(w-d)t]$\nSubstitution: $\\sigma_{max} = 2.45(30\\,000)/(72 \\times 10)$\nAnswer: $\\sigma_{max} = 102\\text{ MPa}$\n$82\\text{ MPa}$ uses the gross width although the factor is for the net section. $42\\text{ MPa}$ is the nominal stress without the factor. $408\\text{ MPa}$ divides by the hole area instead of the remaining area.",
+    "difficulty": "easy",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Stress concentration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-051",
+    "question": "A solid round steel strut $50\\text{ mm}$ in diameter is $900\\text{ mm}$ long with both ends pinned. Use $S_y = 350\\text{ MPa}$, $E = 200\\text{ GPa}$, the Johnson formula below the transition slenderness $\\sqrt{2\\pi^2E/S_y}$ and Euler above it. What is its critical load?",
+    "options": [
+      "$529\\text{ kN}$",
+      "$748\\text{ kN}$",
+      "$687\\text{ kN}$",
+      "$648\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $d = 50$, $L_e = 900\\text{ mm}$, $S_y = 350$, $E = 200\\,000$\nFormula: $k = d/4$; Johnson $P = S_yA\\left[1 - \\dfrac{S_y(L_e/k)^2}{4\\pi^2E}\\right]$\nSubstitution: $L_e/k = 72$, transition $= 106.2$, so Johnson applies; $A = 1963.5\\text{ mm}^2$\nAnswer: $P = 529\\text{ kN}$\n$748\\text{ kN}$ applies Euler to a short column, which even exceeds the yield load. $687\\text{ kN}$ is simple crushing at yield. $648\\text{ kN}$ takes the radius of gyration as $d/2$.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Columns: Johnson and Euler",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-052",
+    "question": "A round steel post $800\\text{ mm}$ high is built in at its base and free at the top. It must carry an axial load of $15\\text{ kN}$ with a design factor of 3 on buckling. With $E = 200\\text{ GPa}$ and Euler behavior, what is the minimum diameter?",
+    "options": [
+      "$33.0\\text{ mm}$",
+      "$23.3\\text{ mm}$",
+      "$25.1\\text{ mm}$",
+      "$19.5\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 15\\text{ kN}$, $N = 3$, $L = 800\\text{ mm}$, $K = 2$\nFormula: $NP = \\pi^2 EI/(KL)^2$, $I = \\pi d^4/64$\nSubstitution: $d = \\left[64 NP (KL)^2/(\\pi^3 E)\\right]^{1/4}$\nAnswer: $d = 33.0\\text{ mm}$\n$23.3\\text{ mm}$ uses $K = 1$, as for pinned ends. $25.1\\text{ mm}$ leaves out the design factor. $19.5\\text{ mm}$ uses $K = 0.7$, the fixed-pinned case.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Columns: Euler formula and end conditions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-053",
+    "question": "A $30 \\times 70\\text{ mm}$ rectangular steel strut is $1.5\\text{ m}$ long. For buckling about the axis that lets it bend in the 70 mm direction, its ends act as pinned ($K = 1.0$); for bending in the 30 mm direction, its ends act as fixed ($K = 0.5$). With $E = 200\\text{ GPa}$ and Euler behavior, what is the critical load?",
+    "options": [
+      "$552.7\\text{ kN}$",
+      "$752.3\\text{ kN}$",
+      "$138.2\\text{ kN}$",
+      "$3{,}009.1\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $b = 30$, $h = 70$, $L = 1500\\text{ mm}$, $E = 200\\,000\\text{ MPa}$\nFormula: $P = \\pi^2 EI/(KL)^2$ for each axis; the lower one governs\nSubstitution: $I = 857500$, $K = 1$: $752.3\\text{ kN}$; $I = 157500$, $K = 0.5$: $552.7\\text{ kN}$\nAnswer: $P_{cr} = 552.7\\text{ kN}$\n$752.3\\text{ kN}$ is the higher of the two axis values. $138.2\\text{ kN}$ uses the smaller $I$ with pinned ends, mixing the two cases. $3{,}009.1\\text{ kN}$ uses the larger $I$ with the fixed-end length.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Columns: buckling about two axes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-054",
+    "question": "A long slender column with pinned ends has an Euler critical load of $80\\text{ kN}$. The same column is rebuilt with both ends fully fixed against rotation and translation. Using theoretical end factors, what is its critical load?",
+    "options": [
+      "$320\\text{ kN}$",
+      "$160\\text{ kN}$",
+      "$20\\text{ kN}$",
+      "$640\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P_{pinned} = 80\\text{ kN}$; $K$ changes from 1.0 to 0.5\nFormula: $P_{cr} \\propto 1/(KL)^2$\nSubstitution: $80(1.0/0.5)^2$\nAnswer: $P_{cr} = 320\\text{ kN}$\n$160\\text{ kN}$ applies the length ratio without squaring it. $20\\text{ kN}$ inverts the ratio, giving the value for a fixed-free column. $640\\text{ kN}$ raises the ratio to the third power.",
+    "difficulty": "easy",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Columns: end conditions",
+    "category": "problem",
+    "math": true
   }
 ]
