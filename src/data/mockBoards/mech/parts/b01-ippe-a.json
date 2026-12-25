@@ -1,0 +1,445 @@
+[
+  {
+    "id": "ippe-b01-001",
+    "question": "A low-velocity ceiling supply layout must deliver $2400\\text{ cfm}$ to a room through round-neck diffusers installed in two equal rows. Stock neck sizes are $8$, $10$ and $12\\text{ in.}$, and all diffusers are alike. Neck (face) velocity must not exceed $600\\text{ fpm}$, and the throw must not exceed $12\\text{ ft}$. For this series the throw in feet is $T = 0.0020\\,VD$, where $V$ is the neck velocity in fpm and $D$ the neck diameter in inches. Using the fewest diffusers that can satisfy both limits, and then the smallest stock neck that works for that number, what is the neck velocity?",
+    "options": [
+      "$382\\text{ fpm}$",
+      "$437\\text{ fpm}$",
+      "$859\\text{ fpm}$",
+      "$550\\text{ fpm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $Q = 2400\\text{ cfm}$; two equal rows; $V \\le 600\\text{ fpm}$; $T = 0.0020VD \\le 12\\text{ ft}$\nFormula: $V = \\dfrac{Q/N}{\\pi (D/12)^2/4}$\nSubstitution: the most one neck can take is $V_{max} = \\min(600, 6000/D)$: $12\\text{ in.}$ at $500\\text{ fpm}$ takes $393\\text{ cfm}$, so $N \\ge 6.1$, and two equal rows make $N = 8$; each takes $300\\text{ cfm}$. An $8\\text{ in.}$ neck gives $859\\text{ fpm}$ (too fast); a $10\\text{ in.}$ neck gives $550\\text{ fpm}$ and $T = 11.0\\text{ ft}$\nAnswer: $V = 550\\text{ fpm}$ with 8 diffusers of $10\\text{ in.}$ neck\n382 fpm takes the 12 in. neck although a smaller one already works. 437 fpm uses 7 diffusers of 12 in., which cannot form two equal rows. 859 fpm keeps the 8 in. neck and ignores the velocity limit.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Air distribution: diffuser selection by neck velocity and throw",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-002",
+    "question": "A crane has just been erected to lift new boiler drums, and the heaviest load it will lift, rigging included, is $16\\text{ t}$. It is proof tested as the DOLE Occupational Safety and Health Standards require after erection. The test load hangs from a two-leg sling with each leg $30^\\circ$ from the vertical and the load shared equally. Using $g = 9.81\\text{ m/s}^2$, what is the tension in each leg during the test?",
+    "options": [
+      "$90.6\\text{ kN}$",
+      "$98.1\\text{ kN}$",
+      "$113\\text{ kN}$",
+      "$196\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: maximum load $16\\text{ t}$; test load $25\\%$ above it; two legs at $30^\\circ$ from vertical\nFormula: $W_t = 1.25 W_{max}$; $T = \\dfrac{W_t g}{2\\cos 30^\\circ}$\nSubstitution: $W_t = 1.25(16) = 20\\text{ t}$; $T = \\dfrac{20(9.81)}{2(0.866)}$\nAnswer: $T = 113\\text{ kN}$\n90.6 kN uses the 16 t working load without the test margin. 98.1 kN halves the test load as if the legs were vertical. 196 kN uses the sine of 30 degrees, treating the angle as measured from the horizontal.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "PME-123 (OSHS Rule 1415.04)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-003",
+    "question": "A pump test sheet shows a water power of $14.1\\text{ kW}$, a brake power of $17.5\\text{ kW}$ at the pump shaft and a motor electrical input of $19.6\\text{ kW}$. What is the wire-to-water efficiency of the set?",
+    "options": [
+      "$80.6\\%$",
+      "$89.3\\%$",
+      "$64.2\\%$",
+      "$71.9\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P_w = 14.1$, $BP = 17.5$, $P_{in} = 19.6\\text{ kW}$\nFormula: $\\eta_{ww} = P_w/P_{in}$\nSubstitution: $\\eta_{ww} = 14.1/19.6$\nAnswer: $71.9\\%$\n80.6% is the pump efficiency alone (water power over brake power). 89.3% is the motor efficiency alone. 64.2% takes the correct 71.9% and applies the motor efficiency a second time.",
+    "difficulty": "easy",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Pump performance: overall (wire-to-water) efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-004",
+    "question": "A diesel plant's shell-and-tube jacket water cooler has a two-pass tube side that carries $265{,}000\\text{ kg/h}$ of raw water (density $1022\\text{ kg/m}^3$). The tubes are $19.05\\text{ mm}$ outside diameter with a $16.56\\text{ mm}$ bore, as shown. The design allows a uniform deposit $0.25\\text{ mm}$ thick inside each tube, and the velocity through the fouled bore must not exceed $1.8\\text{ m/s}$. What is the minimum number of tubes in each pass?",
+    "options": [
+      "$186$ tubes",
+      "$141$ tubes",
+      "$396$ tubes",
+      "$198$ tubes"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\dot m = 265{,}000\\text{ kg/h}$; $\\rho = 1022$; bore $16.56\\text{ mm}$; deposit $0.25\\text{ mm}$; $v \\le 1.8\\text{ m/s}$\nFormula: $Q = \\dot m/\\rho$; $N = \\dfrac{Q}{v\\,\\pi d^2/4}$, rounded up\nSubstitution: $Q = 265{,}000/(3600 \\times 1022) = 0.07203\\text{ m}^3\\text{/s}$; fouled bore $d = 16.56 - 2(0.25) = 16.06\\text{ mm}$; $N = 0.07203/(1.8 \\times 2.0257\\times10^{-4}) = 197.5$\nAnswer: $198$ tubes per pass\n186 tubes uses the clean bore. 141 tubes uses the outside diameter as the flow diameter. 396 tubes counts the tubes of both passes.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchanger tube-side velocity and continuity",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 19.05,
+        "di": 16.56
+      },
+      "caption": "One cooler tube (clean)"
+    }
+  },
+  {
+    "id": "ippe-b01-005",
+    "question": "An ammonia flooded evaporator is fed from a surge drum, and a float valve admits condenser liquid to the drum, as shown. The load is $180\\text{ kW}$. Liquid reaches the float valve with $h = 341.6\\text{ kJ/kg}$; at the $-10^\\circ\\text{C}$ evaporating temperature $h_f = 154.1$ and $h_g = 1450.3\\text{ kJ/kg}$. The drum sends saturated liquid to the coil and dry saturated vapor to the compressor. The mass of liquid entering the coil is $3$ times the mass evaporated in it. What is the liquid flow to the coil?",
+    "options": [
+      "$1750\\text{ kg/h}$",
+      "$1500\\text{ kg/h}$",
+      "$1000\\text{ kg/h}$",
+      "$500\\text{ kg/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $Q = 180\\text{ kW}$; $h_f = 154.1$, $h_g = 1450.3$; circulation ratio $3$\nFormula: $\\dot m_{evap} = \\dfrac{Q}{h_g - h_f}$; $\\dot m_{coil} = 3\\dot m_{evap}$\nSubstitution: liquid enters the coil saturated, so $\\dot m_{evap} = 180/1296.2 = 0.13887\\text{ kg/s}$; $\\dot m_{coil} = 3(0.13887)(3600)$\nAnswer: $1500\\text{ kg/h}$\n1750 kg/h triples the compressor flow, which uses $h_g - 341.6$ and includes flash gas that never enters the coil. 1000 kg/h is only the liquid that returns unevaporated to the drum. 500 kg/h is the mass evaporated, without the circulation ratio.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Flooded evaporator circulation and energy balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "c",
+          "kind": "condenser",
+          "at": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "k",
+          "kind": "compressor",
+          "at": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "v",
+          "kind": "expansion-valve",
+          "at": [
+            1,
+            1
+          ],
+          "label": "Float valve"
+        },
+        {
+          "id": "d",
+          "kind": "tank",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Surge drum"
+        },
+        {
+          "id": "e",
+          "kind": "evaporator",
+          "at": [
+            3,
+            0
+          ]
+        }
+      ],
+      "pipes": [
+        {
+          "from": "k",
+          "to": "c"
+        },
+        {
+          "from": "c",
+          "to": "v",
+          "route": "vh",
+          "state": "h = 341.6"
+        },
+        {
+          "from": "v",
+          "to": "d"
+        },
+        {
+          "from": "d",
+          "to": "e",
+          "route": "vh",
+          "state": "liquid, -10 °C"
+        },
+        {
+          "from": "e",
+          "to": "d",
+          "route": "vh"
+        },
+        {
+          "from": "d",
+          "to": "k",
+          "state": "sat. vapor"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b01-006",
+    "question": "In a mechanical draft cooling tower, one part chiefly reduces the water droplets carried out with the leaving air, and another spreads the water into films to give more contact area. Which are these, in that order?",
+    "options": [
+      "Drift eliminator, then fill",
+      "Inlet louvers, then fill",
+      "Fill, then drift eliminator",
+      "Drift eliminator, then cold water basin"
+    ],
+    "answer": 0,
+    "explanation": "The drift eliminator turns the leaving air sharply so that droplets strike its blades and drain back, and the fill (packing) spreads the water into thin films or drops with a large surface. Inlet louvers guide air in and keep splash from escaping at the sides, not at the air outlet. Fill then drift eliminator reverses the two duties. The cold water basin only collects the cooled water and spreads nothing.",
+    "difficulty": "easy",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower construction",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-007",
+    "question": "A $10\\text{ kVA}$ dry-type transformer feeds a small pumping station. Its core loss is $120\\text{ W}$ and its copper loss at full load is $450\\text{ W}$. It now supplies half of rated kVA at $0.60$ lagging power factor. What is its efficiency?",
+    "options": [
+      "$89.7\\%$",
+      "$95.6\\%$",
+      "$92.8\\%$",
+      "$84.0\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $S = 10\\text{ kVA}$; $P_c = 120\\text{ W}$; $P_{cu,FL} = 450\\text{ W}$; load fraction $0.5$; pf $0.60$\nFormula: $\\eta = \\dfrac{xS\\,pf}{xS\\,pf + P_c + x^2 P_{cu}}$\nSubstitution: output $= 0.5(10)(0.60) = 3.000\\text{ kW}$; losses $= 0.120 + 0.25(0.450) = 0.2325\\text{ kW}$; $\\eta = 3.000/3.2325$\nAnswer: $92.8\\%$\n89.7% scales copper loss by the load instead of its square. 95.6% uses kVA as the output power, leaving out the power factor. 84.0% keeps the full-load copper loss at half load.",
+    "difficulty": "hard",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Transformer losses and efficiency",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "caption": "10 kVA: core 120 W, full-load copper 450 W",
+      "elements": [
+        {
+          "kind": "ac-source",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            2
+          ],
+          "label": "Supply"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            2
+          ],
+          "to": [
+            2,
+            2
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            4,
+            2
+          ],
+          "to": [
+            6,
+            2
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            4,
+            0
+          ],
+          "to": [
+            6,
+            0
+          ]
+        },
+        {
+          "kind": "motor",
+          "from": [
+            6,
+            2
+          ],
+          "to": [
+            6,
+            0
+          ],
+          "label": "5 kVA, pf 0.60"
+        }
+      ],
+      "parts": [
+        {
+          "kind": "transformer",
+          "at": [
+            3,
+            1
+          ],
+          "label": "10 kVA"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b01-008",
+    "question": "A warm air system heats a mountain lodge held at $70^\\circ\\text{F}$. The building transmission and infiltration loss is $60{,}000\\text{ Btu/h}$. The fan moves $2000\\text{ cfm}$, of which $400\\text{ cfm}$ is outdoor air at $40^\\circ\\text{F}$ and the rest is return air at room temperature. The heater treats the mixture. Using $q_s = 1.08\\,(\\text{cfm})\\,\\Delta T$, what supply air temperature must leave the heater?",
+    "options": [
+      "$91.8^\\circ\\text{F}$",
+      "$104^\\circ\\text{F}$",
+      "$97.8^\\circ\\text{F}$",
+      "$73.8^\\circ\\text{F}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: loss $60{,}000\\text{ Btu/h}$; $2000\\text{ cfm}$ with $400\\text{ cfm}$ outdoor at $40^\\circ\\text{F}$; room $70^\\circ\\text{F}$\nFormula: heater $q = q_{loss} + 1.08(400)(70-40)$; $T_s = T_{mix} + \\dfrac{q}{1.08(2000)}$\nSubstitution: $T_{mix} = (1600 \\times 70 + 400 \\times 40)/2000 = 64^\\circ\\text{F}$; $q = 60{,}000 + 12{,}960 = 72{,}960\\text{ Btu/h}$; $T_s = 64 + 33.8$\nAnswer: $97.8^\\circ\\text{F}$\n91.8 F adds only the building loss to the mixed temperature and forgets the ventilation load. 104 F adds the whole heater load to room temperature, counting ventilation twice. 73.8 F adds the heater rise to the outdoor temperature.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Sensible heat balance of a warm air heating system",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-009",
+    "question": "Hot oil enters a $2000\\text{ ft}$ lagged pipe at $250^\\circ\\text{F}$ and flows at $12{,}000\\text{ lb/h}$ with $c_p = 0.48\\text{ Btu/lb}\\cdot{}^\\circ\\text{F}$. The cross section is shown. The heat loss per foot of pipe is $0.90\\text{ Btu/h}\\cdot\\text{ft}\\cdot{}^\\circ\\text{F}$ times the difference between the mean oil temperature (average of inlet and outlet) and the $80^\\circ\\text{F}$ surroundings. What is the outlet temperature of the oil?",
+    "options": [
+      "$197^\\circ\\text{F}$",
+      "$204^\\circ\\text{F}$",
+      "$182^\\circ\\text{F}$",
+      "$226^\\circ\\text{F}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 2000\\text{ ft}$; $\\dot m = 12{,}000\\text{ lb/h}$; $c_p = 0.48$; $U' = 0.90$; $T_1 = 250$; $T_a = 80^\\circ\\text{F}$\nFormula: $\\dot m c_p (T_1 - T_2) = U' L \\left(\\dfrac{T_1+T_2}{2} - T_a\\right)$\nSubstitution: $5760(250 - T_2) = 1800(45 + T_2/2)$, so $1{,}359{,}000 = 6660\\,T_2$\nAnswer: $T_2 = 204^\\circ\\text{F}$\n197 F evaluates the loss with the inlet temperature instead of the mean. 182 F drops the surroundings temperature from the difference. 226 F uses the specific heat of water, 1.0, for the oil.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Pipe heat loss and fluid energy balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "in",
+      "shape": {
+        "kind": "circle",
+        "d": 10.625,
+        "di": 6.625
+      },
+      "caption": "6.625 in. pipe with 2 in. lagging"
+    }
+  },
+  {
+    "id": "ippe-b01-010",
+    "question": "A glass-lined jacketed reactor holds $2500\\text{ kg}$ of batch with $c_p = 3.6\\text{ kJ/kg}\\cdot\\text{K}$. The jacket steam is at $120^\\circ\\text{C}$, the heating area is $6.5\\text{ m}^2$ and the overall coefficient is $350\\text{ W/m}^2\\cdot\\text{K}$. Neglecting the heat capacity of the vessel and losses, how fast is the batch temperature rising at the instant it reads $45^\\circ\\text{C}$?",
+    "options": [
+      "$1.82^\\circ\\text{C/min}$",
+      "$0.978^\\circ\\text{C/min}$",
+      "$1.14^\\circ\\text{C/min}$",
+      "$0.683^\\circ\\text{C/min}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $m = 2500$, $c_p = 3.6$; $U = 350$, $A = 6.5$; steam $120$, batch $45^\\circ\\text{C}$\nFormula: $\\dfrac{dT}{dt} = \\dfrac{UA(T_s - T)}{m c_p}$\nSubstitution: $q = 350(6.5)(75) = 170{,}625\\text{ W}$; $dT/dt = 170.625/(2500 \\times 3.6) = 0.01896\\text{ K/s}$\nAnswer: $1.14^\\circ\\text{C/min}$\n1.82 C/min uses the 120 C jacket temperature as the temperature difference. 0.978 C/min uses the specific heat of water, 4.187. 0.683 C/min uses the batch temperature, 45 C, as the difference.",
+    "difficulty": "easy",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Unsteady heating of a jacketed vessel",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-011",
+    "question": "Winter air with $3.0\\text{ g}$ of moisture per kg of dry air passes a preheat coil and then a recirculating-water washer (adiabatic, no steam), as shown. The washer's humidifying effectiveness, $(w_{out} - w_{in})/(w_{s,wb} - w_{in})$, is $80\\%$, and the air must leave it with $8.0\\text{ g/kg}$. Along the washer's wet bulb line the dry bulb falls $2.47^\\circ\\text{C}$ for each g/kg of moisture added. Saturated air holds $7.00\\text{ g/kg}$ at $8.8^\\circ\\text{C}$, $8.00\\text{ g/kg}$ at $10.7^\\circ\\text{C}$ and $9.25\\text{ g/kg}$ at $12.8^\\circ\\text{C}$. To what dry bulb temperature must the coil preheat the air?",
+    "options": [
+      "$28.2^\\circ\\text{C}$",
+      "$23.1^\\circ\\text{C}$",
+      "$18.7^\\circ\\text{C}$",
+      "$15.9^\\circ\\text{C}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $w_{in} = 3.0$, $w_{out} = 8.0\\text{ g/kg}$; $\\epsilon = 0.80$; slope $2.47^\\circ\\text{C}$ per g/kg\nFormula: $w_{s,wb} = w_{in} + \\dfrac{w_{out} - w_{in}}{\\epsilon}$; $T_1 = T_{wb} + 2.47(w_{s,wb} - w_{in})$\nSubstitution: $w_{s,wb} = 3.0 + 5.0/0.80 = 9.25\\text{ g/kg}$, so $T_{wb} = 12.8^\\circ\\text{C}$; $T_1 = 12.8 + 2.47(6.25)$\nAnswer: $28.2^\\circ\\text{C}$\n23.1 C treats the washer as fully saturating the air, taking the wet bulb for 8.0 g/kg. 18.7 C multiplies the moisture rise by the effectiveness (7.00 g/kg) instead of dividing. 15.9 C is the dry bulb leaving the washer, not leaving the coil.",
+    "difficulty": "medium",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Psychrometrics: preheat and adiabatic washer effectiveness",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "block",
+      "caption": "Preheat then washer",
+      "nodes": [
+        {
+          "id": "i",
+          "kind": "input",
+          "at": [
+            0,
+            0
+          ],
+          "label": "3.0 g/kg"
+        },
+        {
+          "id": "h",
+          "kind": "block",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Preheat coil"
+        },
+        {
+          "id": "w",
+          "kind": "block",
+          "at": [
+            5,
+            0
+          ],
+          "label": "Washer, 80%"
+        },
+        {
+          "id": "o",
+          "kind": "output",
+          "at": [
+            7,
+            0
+          ],
+          "label": "8.0 g/kg"
+        }
+      ],
+      "links": [
+        {
+          "from": "i",
+          "to": "h"
+        },
+        {
+          "from": "h",
+          "to": "w",
+          "label": "T = ?"
+        },
+        {
+          "from": "w",
+          "to": "o"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b01-012",
+    "question": "A steam table extract for a plant gives a turbine inlet of $4\\text{ MPa}$ and $400^\\circ\\text{C}$ and a condenser at $10\\text{ kPa}$, where $t_{sat} = 45.8^\\circ\\text{C}$. The actual Rankine cycle efficiency computed for these conditions is $35.3\\%$. What fraction of the Carnot efficiency between the same two extreme temperatures does the Rankine cycle reach?",
+    "options": [
+      "$39.9\\%$",
+      "$52.6\\%$",
+      "$17.3\\%$",
+      "$67.1\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T_H = 400^\\circ\\text{C}$, $T_L = 45.8^\\circ\\text{C}$; $\\eta_R = 35.3\\%$\nFormula: $\\eta_C = 1 - T_L/T_H$ (kelvin); ratio $= \\eta_R/\\eta_C$\nSubstitution: $\\eta_C = 1 - 318.95/673.15 = 52.6\\%$; ratio $= 35.3/52.6$\nAnswer: $67.1\\%$\n39.9% computes Carnot with Celsius temperatures (88.6%). 52.6% is the Carnot efficiency itself, not the fraction reached. 17.3% is the difference in percentage points between the two efficiencies.",
+    "difficulty": "easy",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Carnot limit compared with Rankine performance",
+    "category": "problem",
+    "math": true
+  }
+]
