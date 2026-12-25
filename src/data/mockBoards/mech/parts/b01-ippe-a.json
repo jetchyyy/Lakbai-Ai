@@ -581,6 +581,7 @@
         "di": 75,
         "do": 300,
         "labels": {
+          "p": "",
           "di": "rod 75 mm",
           "do": "bore 300 mm"
         }
@@ -763,12 +764,12 @@
     "question": "A gas turbine unit takes in air at $30^\\circ\\text{C}$ and $100\\text{ kPa}$ absolute, with a compressor pressure ratio of $10$. The combustor loses $4\\%$ of the compressor discharge pressure. The turbine exhausts at $105\\text{ kPa}$ absolute, its measured exhaust temperature is $520^\\circ\\text{C}$, and its isentropic efficiency is $86\\%$. Using cold-air-standard properties ($k = 1.4$), what is the turbine inlet temperature?",
     "options": [
       "$1082^\\circ\\text{C}$",
-      "$1221^\\circ\\text{C}$",
+      "$1219^\\circ\\text{C}$",
       "$871^\\circ\\text{C}$",
-      "$1056^\\circ\\text{C}$"
+      "$1055^\\circ\\text{C}$"
     ],
     "answer": 3,
-    "explanation": "Given: $p_2 = 10(100) = 1000\\text{ kPa}$; $p_3 = 0.96(1000) = 960$; $p_4 = 105$; $T_4 = 793.15\\text{ K}$; $\\eta_t = 0.86$\nFormula: $T_4 = T_3\\left[1 - \\eta_t\\left(1 - (p_4/p_3)^{(k-1)/k}\\right)\\right]$\nSubstitution: $p_3/p_4 = 9.143$, $(p_4/p_3)^{0.2857} = 0.5311$; factor $= 0.5968$; $T_3 = 793.15/0.5968 = 1329\\text{ K}$\nAnswer: $1056^\\circ\\text{C}$\n1082 C uses the compressor pressure ratio of 10 for the turbine. 1221 C takes the turbine as isentropic. 871 C does the division with the exhaust temperature in Celsius.",
+    "explanation": "Given: $p_2 = 10(100) = 1000\\text{ kPa}$; $p_3 = 0.96(1000) = 960$; $p_4 = 105$; $T_4 = 793.15\\text{ K}$; $\\eta_t = 0.86$\nFormula: $T_4 = T_3\\left[1 - \\eta_t\\left(1 - (p_4/p_3)^{(k-1)/k}\\right)\\right]$\nSubstitution: $p_3/p_4 = 9.143$, $(p_4/p_3)^{0.2857} = 0.5314$; factor $= 0.5970$; $T_3 = 793.15/0.5968 = 1329\\text{ K}$\nAnswer: $1055^\\circ\\text{C}$\n1082 C uses the compressor pressure ratio of 10 for the turbine. 1219 C takes the turbine as isentropic. 871 C does the division with the exhaust temperature in Celsius.",
     "difficulty": "hard",
     "topic": "Steam, gas turbine and combined cycle plants",
     "reference": "Brayton cycle: turbine isentropic efficiency",
@@ -781,8 +782,7 @@
         {
           "id": "1",
           "x": 2,
-          "y": 1.2,
-          "label": "30 °C, 100 kPa"
+          "y": 1.2
         },
         {
           "id": "2",
@@ -798,8 +798,7 @@
         {
           "id": "4",
           "x": 7.9,
-          "y": 4.2,
-          "label": "520 °C, 105 kPa"
+          "y": 4.2
         }
       ],
       "paths": [
@@ -845,13 +844,13 @@
     "id": "ippe-b01-028",
     "question": "A seated office worker and a warehouse packer share a room where air temperature, humidity and air speed are the same everywhere. Which statement about their thermal comfort is correct?",
     "options": [
-      "The packer is comfortable in warmer air than the clerk, and lighter clothing lowers that further",
+      "The packer is comfortable in warmer air than the office worker, and lighter clothing lowers that further",
       "Both are comfortable at one air temperature, since clothing alters only their comfortable humidity",
-      "The packer is comfortable in cooler air than the clerk, and heavier clothing raises that again",
-      "The packer is comfortable in cooler air than the clerk, and heavier clothing lowers that further"
+      "The packer is comfortable in cooler air than the office worker, and heavier clothing raises that again",
+      "The packer is comfortable in cooler air than the office worker, and heavier clothing lowers that further"
     ],
     "answer": 3,
-    "explanation": "Here the office worker is the clerk at rest. A higher metabolic rate means more heat to lose, so the active packer wants a lower temperature; added clothing resists heat loss, so the comfortable temperature falls further. The idea that the packer wants warmer air reverses the effect of activity. Clothing and activity both change the comfortable temperature, not only humidity, so one temperature does not suit both. Heavier clothing cannot raise the comfortable temperature, because it keeps more heat in.",
+    "explanation": "A higher metabolic rate means more heat to lose, so the active packer wants a lower temperature; added clothing resists heat loss, so the comfortable temperature falls further. The idea that the packer wants warmer air reverses the effect of activity. Clothing and activity both change the comfortable temperature, not only humidity, so one temperature does not suit both. Heavier clothing cannot raise the comfortable temperature, because it keeps more heat in.",
     "difficulty": "medium",
     "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
     "reference": "Thermal comfort: metabolic rate and clothing insulation",
@@ -884,7 +883,7 @@
       "$862$ kg"
     ],
     "answer": 1,
-    "explanation": "Given: $Q = 2400\\text{ m}^3\\text{/d}$; SS $320$ in, $40\\text{ mg/L}$ out; cake $22\\%$ solids\nFormula: dry solids $= Q(C_{in} - C_{out})$; wet cake $=$ dry/$0.22$\nSubstitution: dry $= 2400(280)/1000 = 672\\text{ kg/d}$; wet $= 672/0.22 = 3055$\nAnswer: $3050$ kg per day\n672 kg is the dry solids only. 3490 kg counts the whole inlet load as removed. 862 kg divides by 0.78, treating 22% as the moisture.",
+    "explanation": "Given: $Q = 2400\\text{ m}^3\\text{/d}$; SS $320$ in, $40\\text{ mg/L}$ out; cake $22\\%$ solids\nFormula: dry solids $= Q(C_{in} - C_{out})$; wet cake $=$ dry/$0.22$\nSubstitution: dry $= 2400(280)/1000 = 672\\text{ kg/d}$; wet $= 672/0.22 = 3054.5$\nAnswer: $3050$ kg per day\n672 kg is the dry solids only. 3490 kg counts the whole inlet load as removed. 862 kg divides by 0.78, treating 22% as the moisture.",
     "difficulty": "medium",
     "topic": "Safety, environment, controls and electrical machines",
     "reference": "Clarifier solids removal mass balance",
