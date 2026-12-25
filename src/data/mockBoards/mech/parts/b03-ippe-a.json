@@ -455,5 +455,351 @@
     "topic": "Pumps, fans, blowers and compressors",
     "reference": "Boiler feed pump protection",
     "category": "theory"
+  },
+  {
+    "id": "ippe-b03-013",
+    "question": "A geothermal flash plant's wells deliver $800\\text{ t/h}$ of two-phase fluid with a steam fraction of $0.2375$ by mass at the separator. Steam-jet ejectors for gas extraction take $8\\%$ of the separated steam; the rest drives the turbine, whose gross specific steam consumption is $6.8\\text{ kg/kWh}$. Cooling tower fans draw $900\\text{ kW}$ and reinjection pumps $650\\text{ kW}$, both from the plant's own output. At a capacity factor of $0.85$, what net energy is sent out in a 365-day year?",
+    "options": [
+      "$197\\text{ GWh}$",
+      "$191\\text{ GWh}$",
+      "$180\\text{ GWh}$",
+      "$212\\text{ GWh}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $800\\text{ t/h}$, $x = 0.2375$, ejector share $0.08$, $6.8\\text{ kg/kWh}$, parasitics $1550\\text{ kW}$, CF $0.85$\nFormula: $E = (P_{gross} - P_{par}) \\times 8760 \\times CF$\nSubstitution: steam $= 800(0.2375) = 190\\text{ t/h}$; turbine $= 0.92(190\\,000) = 174\\,800\\text{ kg/h}$; $P = 25\\,706\\text{ kW}$; net $= 24\\,156\\text{ kW}$; $E = 24\\,156(8760)(0.85)$\nAnswer: $E = 180\\text{ GWh}$\n197 GWh sends the ejector steam through the turbine as well. 212 GWh leaves out the capacity factor. 191 GWh does not subtract the fans and pumps.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal plant auxiliary loads and net output",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-014",
+    "question": "Why does a combined cycle's heat recovery steam generator often raise steam at two pressure levels instead of one?",
+    "options": [
+      "The low-pressure steam condenses inside the recovery boiler itself, so the condenser needs much less cooling water than before",
+      "Water boiling at a lower second pressure lets the gas cool further and narrows the temperature gap, so less exergy is lost",
+      "The second level widens the pinch point temperature difference, so more heat is transferred with less heating surface",
+      "The second drum returns part of the exhaust heat to the combustor, so the gas turbine can run at a higher inlet temperature"
+    ],
+    "answer": 1,
+    "explanation": "With one pressure, boiling occurs at a single temperature and the pinch there stops the gas from cooling much below it. A second, lower boiling temperature lets the water side follow the gas curve more closely, recovering more heat with smaller temperature differences.\nThe recovery boiler does not feed the combustor or raise turbine inlet temperature. All turbine exhaust steam still goes to the condenser. A wider pinch would reduce, not increase, heat recovery.",
+    "difficulty": "easy",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Multi-pressure heat recovery steam generation",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-015",
+    "question": "A producer gas analyzes by volume: $\\text{CO}$ $27\\%$, $\\text{H}_2$ $14\\%$, $\\text{CH}_4$ $3\\%$, $\\text{CO}_2$ $4.5\\%$, $\\text{O}_2$ $1.0\\%$ and $\\text{N}_2$ $50.5\\%$. Air is $21\\%$ oxygen by volume. With gas and air measured at the same temperature and pressure, how many cubic feet of theoretical air are needed per cubic foot of this gas?",
+    "options": [
+      "$1.21\\text{ ft}^3/\\text{ft}^3$",
+      "$1.11\\text{ ft}^3/\\text{ft}^3$",
+      "$2.19\\text{ ft}^3/\\text{ft}^3$",
+      "$1.26\\text{ ft}^3/\\text{ft}^3$"
+    ],
+    "answer": 0,
+    "explanation": "Given: combustibles CO 0.27, $\\text{H}_2$ 0.14, $\\text{CH}_4$ 0.03; $\\text{O}_2$ 0.010\nFormula: $\\text{O}_2 = 0.5\\,\\text{CO} + 0.5\\,\\text{H}_2 + 2\\,\\text{CH}_4 - \\text{O}_{2,fuel}$; air $= \\text{O}_2/0.21$\nSubstitution: $\\text{O}_2 = 0.135 + 0.070 + 0.060 - 0.010 = 0.255$; air $= 0.255/0.21$\nAnswer: $1.21\\text{ ft}^3/\\text{ft}^3$\n1.26 does not credit the oxygen already in the gas. 1.11 divides by 0.23, the mass fraction of oxygen in air. 2.19 gives CO and hydrogen one mole of oxygen each instead of half a mole.",
+    "difficulty": "hard",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Combustion of gaseous fuels by volume",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-016",
+    "question": "A diesel day tank farm has three vertical aboveground tanks inside one diked rectangle $18\\text{ m}$ by $14\\text{ m}$. Tank 1 is $6.0\\text{ m}$ in diameter and holds liquid up to $7.0\\text{ m}$; tanks 2 and 3 are each $4.5\\text{ m}$ in diameter and $5.0\\text{ m}$ high. Under the DOLE Occupational Safety and Health Standards rule on diked capacity, what is the minimum wall height (no freeboard), counting the space taken up inside the dike by the bases of the other tanks?",
+    "options": [
+      "$0.785\\text{ m}$",
+      "$1.62\\text{ m}$",
+      "$0.899\\text{ m}$",
+      "$1.03\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: dike $18 \\times 14\\text{ m}$; largest tank $D = 6\\text{ m}$, $h = 7\\text{ m}$; two other tanks $D = 4.5\\text{ m}$\nFormula: the dike must hold the full content of the largest tank: $H = V_{max}/(A_{dike} - \\Sigma A_{other\\ bases})$\nSubstitution: $V = \\pi(3)^2(7) = 197.9\\text{ m}^3$; $A = 252 - 2\\pi(2.25)^2 = 220.2\\text{ m}^2$\nAnswer: $H = 0.899\\text{ m}$\n0.785 m ignores the other tank bases. 1.03 m also deducts the base of the largest tank, whose own space is emptied into the dike. 1.62 m sizes the dike for all three tanks' contents.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "PME-147 (OSHS Rule 1945.04)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-017",
+    "question": "A lodge room served by an all-air system is comfortable with air at $23^\\circ\\text{C}$ and a mean radiant temperature of $19^\\circ\\text{C}$. Radiant panels would raise the mean radiant temperature to $24^\\circ\\text{C}$. Take operative temperature as the average of air and mean radiant temperatures, and keep it unchanged. Infiltration is $0.25\\text{ m}^3/\\text{s}$ of $5^\\circ\\text{C}$ air (density $1.2\\text{ kg/m}^3$, $c_p = 1.005\\text{ kJ/kg}\\cdot\\text{K}$). By how much does the sensible infiltration load fall?",
+    "options": [
+      "$0.603\\text{ kW}$",
+      "$1.51\\text{ kW}$",
+      "$3.92\\text{ kW}$",
+      "$5.43\\text{ kW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $t_a = 23$, $t_r = 19 \\to 24^\\circ\\text{C}$; $Q = 0.25\\text{ m}^3/\\text{s}$; outdoor $5^\\circ\\text{C}$\nFormula: $t_{op} = (t_a + t_r)/2$; saving $= \\rho Q c_p (t_{a1} - t_{a2})$\nSubstitution: $t_{op} = 21^\\circ\\text{C}$; new $t_a = 2(21) - 24 = 18^\\circ\\text{C}$; saving $= 1.2(0.25)(1.005)(23 - 18)$\nAnswer: $1.51\\text{ kW}$\n0.603 kW lowers the air only to the operative temperature, $21^\\circ\\text{C}$. 3.92 kW is the infiltration load left with the panels. 5.43 kW is the original infiltration load.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Operative temperature and infiltration load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-018",
+    "question": "A reciprocating compressor of $250\\text{ bhp}$ at $400\\text{ rpm}$ weighs $18\\,000\\text{ lb}$. Its concrete block is given the weight $W = 5000\\,\\text{bhp}/\\sqrt{\\text{rpm}}$ ($W$ in lb), and the depth is chosen afterward to suit. The block is $6\\text{ ft}$ wide. The soil's static bearing capacity is $1600\\text{ lb/ft}^2$, but only half is to be used under vibrating machinery. What is the shortest base length allowed by the soil pressure under block and compressor?",
+    "options": [
+      "$8.39\\text{ ft}$",
+      "$4.40\\text{ ft}$",
+      "$13.0\\text{ ft}$",
+      "$16.8\\text{ ft}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: 250 bhp, 400 rpm, machine $18\\,000\\text{ lb}$, width 6 ft, allowable $= 0.5(1600) = 800\\text{ lb/ft}^2$\nFormula: $W = 5000\\,\\text{bhp}/\\sqrt{N}$; $L = (W + W_m)/(q_a b)$\nSubstitution: $W = 5000(250)/20 = 62\\,500\\text{ lb}$; $L = 80\\,500/[800(6)]$\nAnswer: $L = 16.8\\text{ ft}$\n13.0 ft leaves out the compressor's own weight. 8.39 ft uses the full static bearing capacity. 4.40 ft divides by the speed instead of its square root when finding the block weight.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Machine foundation sizing by soil bearing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-019",
+    "question": "A $40\\text{ MW}$ gas turbine has a heat rate of $11\\,500\\text{ kJ/kWh}$. It exhausts $130\\text{ kg/s}$ of gas at $540^\\circ\\text{C}$ ($c_p = 1.1\\text{ kJ/kg}\\cdot\\text{K}$). A steam bottoming unit is added that cools the gas to $140^\\circ\\text{C}$ and converts $32\\%$ of the recovered heat into power, with no extra fuel and no change in gas turbine output. By what percent does the plant heat rate drop?",
+    "options": [
+      "$36.8\\%$",
+      "$45.8\\%$",
+      "$31.4\\%$",
+      "$50.5\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P_{gt} = 40\\text{ MW}$; $\\dot m = 130\\text{ kg/s}$, $540 \\to 140^\\circ\\text{C}$; $\\eta_{st} = 0.32$\nFormula: $P_{st} = \\eta_{st}\\dot m c_p \\Delta T$; same fuel, so heat rate drop $= 1 - P_{gt}/(P_{gt} + P_{st})$\nSubstitution: $P_{st} = 0.32(130)(1.1)(400) = 18\\,304\\text{ kW}$; drop $= 1 - 40/58.30$\nAnswer: $31.4\\%$\n45.8% is the increase in output, not the drop in heat rate. 36.8% cools the exhaust to a 30°C ambient instead of the 140°C stack. 50.5% adds 32% to the gas turbine efficiency of 31.3% as if both acted on the fuel heat.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Combined cycle output and heat rate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-020",
+    "question": "Air sample P is at $35^\\circ\\text{C}$ dry bulb and $25^\\circ\\text{C}$ wet bulb; sample Q is at $29^\\circ\\text{C}$ dry bulb and $25^\\circ\\text{C}$ wet bulb, both at sea level, so their enthalpies are practically equal. Equal dry-air flows of each are cooled to a room state of $24^\\circ\\text{C}$ and $50\\%$ relative humidity. Which needs more latent cooling, and why?",
+    "options": [
+      "Q, since equal wet bulb with a lower dry bulb means a higher dew point and more moisture to condense",
+      "Neither, since equal wet bulb readings fix equal humidity ratios whatever the dry bulb readings are",
+      "P, since its higher dry bulb lets it hold much more water vapor that the coil must then condense out",
+      "Neither, since equal enthalpy means that the coil removes the same latent heat from both samples"
+    ],
+    "answer": 0,
+    "explanation": "At the same enthalpy, the sample with the lower dry bulb carries more of it as latent heat: Q has a humidity ratio of about $0.0184$ and a higher dew point, against about $0.0159$ for P. Both end at the same room humidity ratio, so Q has more water to remove, while P has more sensible cooling.\nA higher dry bulb raises the capacity to hold vapor, not the amount actually present. Equal wet bulb fixes enthalpy, not humidity ratio. Equal total load does not mean an equal split between sensible and latent parts.",
+    "difficulty": "medium",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Psychrometric sensible and latent split",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-021",
+    "question": "An ideal ammonia compression cycle runs between $-10^\\circ\\text{C}$ and $30^\\circ\\text{C}$ with wet compression: the suction is a wet mixture chosen so that isentropic compression ends exactly at dry saturated vapor. Liquid leaves the condenser saturated. At $-10^\\circ\\text{C}$: $h_f = 154.1$, $h_g = 1450.3\\text{ kJ/kg}$, $s_f = 0.8295$, $s_g = 5.755\\text{ kJ/kg}\\cdot\\text{K}$. At $30^\\circ\\text{C}$: $h_f = 341.6$, $h_g = 1486.2\\text{ kJ/kg}$, $s_g = 5.263\\text{ kJ/kg}\\cdot\\text{K}$. What is the coefficient of performance?",
+    "options": [
+      "$5.92$",
+      "$7.05$",
+      "$6.58$",
+      "$6.92$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $s_1 = s_2 = 5.263$; $h_2 = 1486.2$; $h_4 = h_3 = 341.6$\nFormula: $x_1 = (s_2 - s_f)/(s_g - s_f)$; $h_1 = h_f + x_1(h_g - h_f)$; $\\text{COP} = (h_1 - h_4)/(h_2 - h_1)$\nSubstitution: $x_1 = 4.4335/4.9255 = 0.900$; $h_1 = 1320.8$; COP $= 979.2/165.4$\nAnswer: COP $= 5.92$\n6.92 is the heating COP, $(h_2 - h_3)/w$. 6.58 is the Carnot COP between the two temperatures. 7.05 takes the refrigerating effect from the evaporator-temperature liquid, $h_1 - 154.1$, instead of from the condenser liquid.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Wet compression vapor cycle",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "Ts",
+      "dome": true,
+      "states": [
+        {
+          "id": "1",
+          "xOf": "2",
+          "y": 2.6
+        },
+        {
+          "id": "2",
+          "y": 6.4,
+          "on": "vapor"
+        },
+        {
+          "id": "3",
+          "y": 6.4,
+          "on": "liquid"
+        },
+        {
+          "id": "4",
+          "x": 3.0,
+          "y": 2.6
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "label": "Compression"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "label": "30 °C"
+        },
+        {
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "from": "4",
+          "to": "1",
+          "label": "-10 °C"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-022",
+    "question": "At a mountain resort the barometric pressure is $12.23\\text{ psia}$. A sling psychrometer reads $68^\\circ\\text{F}$ dry bulb and $59^\\circ\\text{F}$ wet bulb. The saturation pressure of water is $0.2474\\text{ psia}$ at $59^\\circ\\text{F}$ and $0.3392\\text{ psia}$ at $68^\\circ\\text{F}$. Using $W_s^* = 0.622p_{ws}/(p - p_{ws})$ at the wet bulb and $W = \\dfrac{(1093 - 0.556t^*)W_s^* - 0.240(t - t^*)}{1093 + 0.444t - t^*}$ (°F, lb/lb), what is the actual humidity ratio in grains per pound of dry air ($1\\text{ lb} = 7000$ grains)?",
+    "options": [
+      "$89.9\\text{ gr/lb}$",
+      "$124\\text{ gr/lb}$",
+      "$60.1\\text{ gr/lb}$",
+      "$75.3\\text{ gr/lb}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p = 12.23$, $t = 68$, $t^* = 59^\\circ\\text{F}$, $p_{ws}^* = 0.2474\\text{ psia}$\nFormula: $W_s^*$ and $W$ as given\nSubstitution: $W_s^* = 0.622(0.2474)/11.983 = 0.012842$; $W = [(1060.2)(0.012842) - 2.16]/1064.2 = 0.010764$\nAnswer: $W = 75.3\\text{ gr/lb}$\n60.1 uses sea-level pressure, 14.696 psia, as a standard chart would. 89.9 is the saturated ratio at the wet bulb, without the wet bulb depression correction. 124 is the saturated ratio at the dry bulb.",
+    "difficulty": "hard",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Humidity ratio from wet bulb at reduced pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-023",
+    "question": "Four insulation thicknesses are offered for a steam line. For each, the annual heat loss cost and installed cost are: $25\\text{ mm}$, $₱96{,}000$ and $₱120{,}000$; $50\\text{ mm}$, $₱60{,}000$ and $₱180{,}000$; $75\\text{ mm}$, $₱46{,}000$ and $₱260{,}000$; $100\\text{ mm}$, $₱40{,}000$ and $₱350{,}000$. Installed cost is annualized with a capital recovery factor of $0.20$. Which thickness is the most economical?",
+    "options": [
+      "$25\\text{ mm}$",
+      "$50\\text{ mm}$",
+      "$75\\text{ mm}$",
+      "$100\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: loss and installed costs per thickness; factor $0.20$\nFormula: total annual cost $=$ heat loss cost $+ 0.20 \\times$ installed cost\nSubstitution: 25 mm: 120,000; 50 mm: 96,000; 75 mm: 98,000; 100 mm: 110,000 (₱ per year)\nAnswer: $50\\text{ mm}$, the lowest total\n75 mm looks attractive because the step from 50 mm saves ₱14,000 a year, but that costs ₱16,000 a year in capital recovery. 100 mm has only the least heat loss. 25 mm has only the least first cost.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Economic insulation thickness",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-024",
+    "question": "A fan delivers reduced flow of $12\\text{ m}^3/\\text{s}$. The plot gives its full-open fan curve, the duct system curve and the curve with inlet vanes partly closed; marks show the operating points with damper throttling and with vanes. The fan efficiency is $62\\%$ at the damper point and $52\\%$ at the vane point. Taking shaft power as flow times pressure rise over efficiency, how much power does vane control save compared with damper throttling?",
+    "options": [
+      "$16.9\\text{ kW}$",
+      "$18.2\\text{ kW}$",
+      "$11.3\\text{ kW}$",
+      "$8.31\\text{ kW}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $Q = 12\\text{ m}^3/\\text{s}$; damper point $1300\\text{ Pa}$, $\\eta = 0.62$; vane point $360\\text{ Pa}$, $\\eta = 0.52$\nFormula: $P = Q\\,\\Delta p/\\eta$\nSubstitution: $P_d = 12(1.300)/0.62 = 25.16\\text{ kW}$; $P_v = 12(0.360)/0.52 = 8.31\\text{ kW}$\nAnswer: $16.9\\text{ kW}$\n18.2 kW uses 62% for both points. 11.3 kW leaves out the efficiencies. 8.31 kW is the power drawn with vane control, not the saving.",
+    "difficulty": "hard",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Fan capacity control: vanes versus damper",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Flow (m³/s)",
+      "yLabel": "Pressure (Pa)",
+      "series": [
+        {
+          "label": "Fan, full open",
+          "points": [
+            [
+              4,
+              1420
+            ],
+            [
+              8,
+              1400
+            ],
+            [
+              12,
+              1300
+            ],
+            [
+              16,
+              1100
+            ],
+            [
+              20,
+              800
+            ]
+          ]
+        },
+        {
+          "label": "System",
+          "dashed": true,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              8,
+              160
+            ],
+            [
+              12,
+              360
+            ],
+            [
+              16,
+              640
+            ],
+            [
+              20,
+              1000
+            ]
+          ]
+        },
+        {
+          "label": "Fan, vanes partly closed",
+          "points": [
+            [
+              4,
+              900
+            ],
+            [
+              8,
+              720
+            ],
+            [
+              12,
+              360
+            ],
+            [
+              14,
+              100
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 12,
+          "y": 1300,
+          "label": "1300 Pa"
+        },
+        {
+          "x": 12,
+          "y": 360,
+          "label": "360 Pa"
+        }
+      ]
+    }
   }
 ]

@@ -55,3 +55,64 @@ def ippe_b03_011():
     dried = 50 / (1 - 0.20) / (1 - 0.10)
     solids = dried * (1 - 0.14)
     return solids / (1 - 0.24)
+
+
+def ippe_b03_013():
+    turbine_steam = 800e3 * 0.2375 * (1 - 0.08)
+    net = turbine_steam / 6.8 - 900 - 650
+    return net * 0.85 * 365 * 24 / 1e6
+
+
+def ippe_b03_015():
+    co, h2, ch4, o2 = 0.27, 0.14, 0.03, 0.01
+    return (co * 0.5 + h2 * 0.5 + ch4 * 2 - o2) / 0.21
+
+
+def ippe_b03_016():
+    volume = pi / 4 * 6.0**2 * 7.0
+    area = 18 * 14 - 2 * pi / 4 * 4.5**2
+    return volume / area
+
+
+def ippe_b03_017():
+    op = (23 + 19) / 2
+    new_air = 2 * op - 24
+    load = lambda t: 1.2 * 0.25 * 1.005 * (t - 5)
+    return load(23) - load(new_air)
+
+
+def ippe_b03_018():
+    block = 5000 * 250 / sqrt(400)
+    return (block + 18000) / (1600 / 2 * 6)
+
+
+def ippe_b03_019():
+    steam = 0.32 * 130 * 1.1 * (540 - 140)
+    fuel = 40000 * 11500
+    return 100 * (1 - (fuel / (40000 + steam)) / 11500)
+
+
+def ippe_b03_021():
+    s2 = 5.263
+    x = (s2 - 0.8295) / (5.755 - 0.8295)
+    h1 = 154.1 + x * (1450.3 - 154.1)
+    return (h1 - 341.6) / (1486.2 - h1)
+
+
+def ippe_b03_022():
+    from props import air
+    ws = 0.622 * 0.2474 / (12.23 - 0.2474)
+    w = ((1093 - 0.556 * 59) * ws - 0.240 * (68 - 59)) / (1093 + 0.444 * 68 - 59)
+    # cross-check with the SI property routine at the same state
+    assert abs(air(T=20, wb=15, P=12.23 * 6.894757).w / w - 1) < 0.01
+    return w * 7000
+
+
+def ippe_b03_023():
+    options = {25: (96000, 120000), 50: (60000, 180000), 75: (46000, 260000), 100: (40000, 350000)}
+    return min(options, key=lambda t: options[t][0] + 0.20 * options[t][1])
+
+
+def ippe_b03_024():
+    q = 12
+    return q * 1300 / 0.62 / 1000 - q * 360 / 0.52 / 1000
