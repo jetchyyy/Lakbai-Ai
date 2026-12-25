@@ -1,0 +1,425 @@
+[
+  {
+    "id": "ippe-064",
+    "question": "The hydroelectric plant shown has a gross head of $92\\text{ m}$ between the headwater and tailwater surfaces and a penstock head loss of $4\\text{ m}$. The flow is $14\\text{ m}^3/\\text{s}$, the turbine efficiency is $89\\%$ and the generator efficiency is $96\\%$. Water weighs $9.81\\text{ kN/m}^3$. What is the electrical output?",
+    "options": [
+      "$10.76\\text{ MW}$",
+      "$11.26\\text{ MW}$",
+      "$10.33\\text{ MW}$",
+      "$10.80\\text{ MW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H_g = 92\\text{ m}$, $h_f = 4\\text{ m}$, $Q = 14\\text{ m}^3/\\text{s}$, $\\eta_t = 0.89$, $\\eta_g = 0.96$\nFormula: $P = \\gamma Q (H_g - h_f)\\eta_t \\eta_g$\nSubstitution: $P = 9.81(14)(88)(0.89)(0.96) = 10{,}326\\text{ kW}$\nAnswer: $10.33\\text{ MW}$\n$10.80$ ignores the penstock loss, $10.76$ is the shaft output before the generator, and $11.26$ adds the loss to the head instead of subtracting it.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Fluid mechanics: hydroelectric power",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [
+          {
+            "id": "A",
+            "x": 0,
+            "elev": 92,
+            "label": "Headwater"
+          },
+          {
+            "id": "B",
+            "x": 500,
+            "elev": 0,
+            "label": "Tailwater"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "T",
+            "x": 380,
+            "elev": 2,
+            "label": "Turbine"
+          }
+        ],
+        "pipes": [
+          {
+            "from": "A",
+            "to": "T",
+            "label": "Penstock, loss 4 m"
+          },
+          {
+            "from": "T",
+            "to": "B",
+            "label": "Draft tube"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-065",
+    "question": "A run-of-river station must deliver $18\\text{ MW}$ at the generator terminals under a net head of $64\\text{ m}$. Turbine efficiency is $87\\%$ and generator efficiency is $95\\%$. Water weighs $9.81\\text{ kN/m}^3$. What discharge must pass through the turbines?",
+    "options": [
+      "$23.7\\text{ m}^3/\\text{s}$",
+      "$34.7\\text{ m}^3/\\text{s}$",
+      "$33.0\\text{ m}^3/\\text{s}$",
+      "$28.7\\text{ m}^3/\\text{s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 18\\,000\\text{ kW}$, $H = 64\\text{ m}$, $\\eta_t = 0.87$, $\\eta_g = 0.95$\nFormula: $Q = P/(\\gamma H \\eta_t \\eta_g)$\nSubstitution: $Q = 18\\,000/[9.81(64)(0.87)(0.95)]$\nAnswer: $Q = 34.7\\text{ m}^3/\\text{s}$\n$23.7$ multiplies by the efficiencies instead of dividing, $33.0$ leaves out the generator efficiency, and $28.7$ treats both machines as ideal.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Fluid mechanics: hydroelectric power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-066",
+    "question": "A Francis turbine is tested in place. The gage pressure at the casing inlet is $410\\text{ kPa}$, measured $3.2\\text{ m}$ above the tailwater surface. The velocity is $6.0\\text{ m/s}$ at the inlet and $2.0\\text{ m/s}$ where the draft tube leaves into the tailrace. The flow is $9.0\\text{ m}^3/\\text{s}$ and the turbine efficiency is $90\\%$. Take $g = 9.81\\text{ m/s}^2$ and water at $9.81\\text{ kN/m}^3$. What is the shaft output?",
+    "options": [
+      "$3{,}705\\text{ kW}$",
+      "$3{,}575\\text{ kW}$",
+      "$4{,}117\\text{ kW}$",
+      "$3{,}196\\text{ kW}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $p = 410\\text{ kPa}$ gage, $z = 3.2\\text{ m}$, $v_i = 6\\text{ m/s}$, $v_o = 2\\text{ m/s}$, $Q = 9\\text{ m}^3/\\text{s}$, $\\eta_t = 0.90$\nFormula: $H = p/\\gamma + z + (v_i^2 - v_o^2)/2g$; $P = \\gamma Q H \\eta_t$\nSubstitution: $H = 41.79 + 3.2 + 1.63 = 46.63\\text{ m}$; $P = 9.81(9)(46.63)(0.90)$\nAnswer: $P = 3{,}705\\text{ kW}$\n$3{,}575$ drops the velocity heads, $3{,}196$ subtracts the gage height above tailwater, and $4{,}117$ is the water power without the turbine efficiency.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Fluid mechanics: effective head of a reaction turbine",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-067",
+    "question": "A Pelton turbine is fed by a $900\\text{ mm}$ inside diameter penstock. Just upstream of the nozzle the gage pressure is $3.6\\text{ MPa}$ and the velocity in the pipe is $3.5\\text{ m/s}$. The turbine efficiency is $86\\%$ and the nozzle is at the level of the wheel. Use water at $9.81\\text{ kN/m}^3$ and $g = 9.81\\text{ m/s}^2$. What shaft power is developed?",
+    "options": [
+      "$27.62\\text{ MW}$",
+      "$6.91\\text{ MW}$",
+      "$9.77\\text{ MW}$",
+      "$8.03\\text{ MW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 0.90\\text{ m}$, $p = 3600\\text{ kPa}$ gage, $v = 3.5\\text{ m/s}$, $\\eta = 0.86$\nFormula: $H = p/\\gamma + v^2/2g$; $Q = (\\pi/4)D^2 v$; $P = \\gamma Q H \\eta$\nSubstitution: $H = 366.97 + 0.62 = 367.6\\text{ m}$; $Q = 2.227\\text{ m}^3/\\text{s}$; $P = 9.81(2.227)(367.6)(0.86)$\nAnswer: $P = 6.91\\text{ MW}$\n$27.62$ uses $\\pi D^2$ for the area, $8.03$ is the water power before the efficiency, and $9.77$ multiplies the velocity by the diameter instead of the area.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Fluid mechanics: Pelton turbine head and power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-068",
+    "question": "A hydraulic turbine will develop $16\\,000\\text{ hp}$ under a net head of $110\\text{ ft}$. It is to run at a specific speed close to $45$, using $N_s = N\\sqrt{P}/H^{5/4}$ with $N$ in rpm, $P$ in hp and $H$ in ft. It drives a $60\\text{ Hz}$ generator directly. How many poles should the generator have (nearest even number)?",
+    "options": [
+      "$48\\text{ poles}$",
+      "$56\\text{ poles}$",
+      "$18\\text{ poles}$",
+      "$28\\text{ poles}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 16\\,000\\text{ hp}$, $H = 110\\text{ ft}$, $N_s = 45$, $f = 60\\text{ Hz}$\nFormula: $N = N_s H^{5/4}/\\sqrt{P}$; poles $= 120f/N$\nSubstitution: $N = 45(110)^{1.25}/\\sqrt{16\\,000} = 126.7\\text{ rpm}$; $120(60)/126.7 = 56.8$, taken as $56$\nAnswer: $56$ poles, giving an actual speed of $128.6\\text{ rpm}$\n$28$ counts pole pairs, $48$ uses a $50\\text{ Hz}$ grid, and $18$ raises the head to the $3/2$ power instead of $5/4$.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Turbomachinery: specific speed and synchronous speed",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-069",
+    "question": "A turbine develops $2400\\text{ kW}$ at $600\\text{ rpm}$ under a net head of $250\\text{ m}$. Compute its specific speed in English units, $N_s = N\\sqrt{\\text{hp}}/H^{5/4}$ with $H$ in feet. Take $1\\text{ hp} = 0.746\\text{ kW}$ and $1\\text{ ft} = 0.3048\\text{ m}$.",
+    "options": [
+      "$7.75$",
+      "$6.70$",
+      "$34.23$",
+      "$222.05$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $N = 600\\text{ rpm}$, $P = 2400\\text{ kW}$, $H = 250\\text{ m}$\nFormula: $N_s = N\\sqrt{P_{hp}}/H_{ft}^{5/4}$\nSubstitution: $P = 2400/0.746 = 3217\\text{ hp}$; $H = 820.2\\text{ ft}$; $N_s = 600\\sqrt{3217}/(820.2)^{1.25}$\nAnswer: $N_s = 7.75$, in the Pelton range\n$34.23$ leaves the head in metres, $6.70$ uses kilowatts instead of horsepower, and $222.05$ uses the pump exponent $3/4$.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Turbomachinery: specific speed",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-070",
+    "question": "A Pelton wheel works under an effective head of $420\\text{ m}$ and turns at $450\\text{ rpm}$. The peripheral coefficient $\\phi = \\pi D N/(60\\sqrt{2gH})$ is $0.46$. Take $g = 9.81\\text{ m/s}^2$. What pitch circle diameter is needed?",
+    "options": [
+      "$1.77\\text{ m}$",
+      "$0.89\\text{ m}$",
+      "$1.25\\text{ m}$",
+      "$3.85\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $H = 420\\text{ m}$, $N = 450\\text{ rpm}$, $\\phi = 0.46$\nFormula: $u = \\phi\\sqrt{2gH}$; $D = 60u/(\\pi N)$\nSubstitution: $u = 0.46\\sqrt{2(9.81)(420)} = 41.76\\text{ m/s}$; $D = 60(41.76)/(\\pi \\cdot 450)$\nAnswer: $D = 1.77\\text{ m}$\n$0.89$ is the pitch radius, $3.85$ takes the bucket speed equal to the full jet velocity, and $1.25$ drops the factor 2 under the root.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Turbomachinery: Pelton wheel peripheral coefficient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-071",
+    "question": "The plant shown draws $8.0\\text{ m}^3/\\text{s}$ through a penstock $600\\text{ m}$ long and $1.6\\text{ m}$ in diameter with a Darcy friction factor of $0.016$. The gross head is $150\\text{ m}$ and the generator output is $9800\\text{ kW}$. Neglect minor losses, and use $g = 9.81\\text{ m/s}^2$. What is the combined turbine and generator efficiency based on net head?",
+    "options": [
+      "$95.6\\%$",
+      "$83.2\\%$",
+      "$80.6\\%$",
+      "$86.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $Q = 8\\text{ m}^3/\\text{s}$, $L = 600\\text{ m}$, $D = 1.6\\text{ m}$, $f = 0.016$, $H_g = 150\\text{ m}$, $P_e = 9800\\text{ kW}$\nFormula: $h_f = f(L/D)v^2/2g$; $\\eta = P_e/[\\gamma Q(H_g - h_f)]$\nSubstitution: $v = 3.979\\text{ m/s}$; $h_f = 4.84\\text{ m}$; $\\eta = 9800/[9.81(8)(145.16)]$\nAnswer: $\\eta = 86.0\\%$\n$83.2$ is based on gross head, $95.6$ treats the Darcy factor as a Fanning factor and multiplies the loss by 4, and $80.6$ adds the friction loss to the head.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Fluid mechanics: Darcy head loss in a penstock",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [
+          {
+            "id": "A",
+            "x": 0,
+            "elev": 150,
+            "label": "Forebay"
+          },
+          {
+            "id": "B",
+            "x": 700,
+            "elev": 0,
+            "label": "Tailrace"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "T",
+            "x": 560,
+            "elev": 4,
+            "label": "Powerhouse"
+          }
+        ],
+        "pipes": [
+          {
+            "from": "A",
+            "to": "T",
+            "label": "600 m, 1.6 m dia, f = 0.016"
+          },
+          {
+            "from": "T",
+            "to": "B",
+            "label": "8 m³/s"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-072",
+    "question": "In the pumped-storage scheme shown, $600\\,000\\text{ m}^3$ of water is pumped up at night and released at the daily peak. The static head is $180\\text{ m}$ and the conduit head loss is $6\\text{ m}$ in each direction. The overall pumping efficiency is $86\\%$ and the overall generating efficiency is $88\\%$. What is the round-trip efficiency (energy generated divided by energy used in pumping)?",
+    "options": [
+      "$75.7\\%$",
+      "$70.8\\%$",
+      "$73.2\\%$",
+      "$95.7\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $H = 180\\text{ m}$, $h_f = 6\\text{ m}$ each way, $\\eta_p = 0.86$, $\\eta_g = 0.88$\nFormula: $E_p = \\gamma V(H + h_f)/\\eta_p$; $E_g = \\gamma V(H - h_f)\\eta_g$\nSubstitution: $E_g/E_p = 0.86(0.88)(174/186)$\nAnswer: $70.8\\%$ (the volume cancels)\n$75.7$ ignores both head losses, $73.2$ charges the loss to generation only, and $95.7$ multiplies instead of divides by the pumping efficiency, giving $E_p$ as input times $\\eta_p$.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Power plants: pumped storage round-trip energy",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "u",
+          "kind": "tank",
+          "at": [
+            0,
+            2
+          ],
+          "label": "Upper reservoir"
+        },
+        {
+          "id": "m",
+          "kind": "box",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Pump-turbine"
+        },
+        {
+          "id": "g",
+          "kind": "motor",
+          "at": [
+            4,
+            1
+          ]
+        },
+        {
+          "id": "l",
+          "kind": "tank",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Lower reservoir"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "u",
+          "to": "m",
+          "route": "hv",
+          "state": "600 000 m³"
+        },
+        {
+          "from": "m",
+          "to": "l",
+          "route": "vh"
+        },
+        {
+          "from": "m",
+          "to": "g",
+          "shaft": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-073",
+    "question": "The annual flow-duration curve of a run-of-river site is shown, straight between the marked points: $34\\text{ m}^3/\\text{s}$ at $0\\%$ of the time, $24$ at $30\\%$, $12$ at $70\\%$ and $8$ at $100\\%$. The turbine can pass at most $20\\text{ m}^3/\\text{s}$ and there is no storage. Net head is $30\\text{ m}$, overall efficiency $85\\%$, and the year has $8760\\text{ h}$. Assume the efficiency holds at part flow. What annual energy is generated?",
+    "options": [
+      "$34916\\text{ MWh}$",
+      "$43827\\text{ MWh}$",
+      "$33747\\text{ MWh}$",
+      "$41417\\text{ MWh}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: turbine limit $20\\text{ m}^3/\\text{s}$, $H = 30\\text{ m}$, $\\eta = 0.85$\nFormula: $E = \\gamma H \\eta \\, \\bar{Q}_{used}(8760)$, with $Q_{used}$ the smaller of river flow and $20$\nSubstitution: the curve reaches $20\\text{ m}^3/\\text{s}$ at $30 + 40(4/12) = 43.33\\%$; $\\bar{Q} = 20(0.4333) + 16(0.2667) + 10(0.30) = 15.933\\text{ m}^3/\\text{s}$\nAnswer: $E = 34916\\text{ MWh}$\n$41417$ uses all the river flow without the turbine limit, $43827$ runs at full flow all year, and $33747$ caps the flow at the marked points only, missing that it stays at $20$ until $43\\%$.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Power plants: flow duration and annual energy",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Percent of time flow is equalled or exceeded",
+      "yLabel": "Flow (m³/s)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              34
+            ],
+            [
+              30,
+              24
+            ],
+            [
+              70,
+              12
+            ],
+            [
+              100,
+              8
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 34,
+          "label": "34"
+        },
+        {
+          "x": 30,
+          "y": 24,
+          "label": "24"
+        },
+        {
+          "x": 70,
+          "y": 12,
+          "label": "12"
+        },
+        {
+          "x": 100,
+          "y": 8,
+          "label": "8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-074",
+    "question": "A long pressure tunnel feeds a hydroelectric powerhouse. A tall open shaft is built where the tunnel meets the steep penstock. What is its main function?",
+    "options": [
+      "Recovering the velocity head of the water that leaves the turbine runner outlet",
+      "Absorbing the pressure rise and supplying water during sudden load changes",
+      "Passing flood water safely over the dam whenever the reservoir is already full",
+      "Removing the silt and floating debris before the water reaches the turbine gates"
+    ],
+    "answer": 1,
+    "explanation": "A surge tank gives the moving water column a free surface close to the turbine: on load rejection it takes the excess flow and limits water hammer, and on load increase it supplies water until the tunnel flow speeds up. Removing silt and debris is the job of the desander and trash rack, recovering exit velocity head is done by the draft tube, and passing floods is the job of the spillway.",
+    "difficulty": "easy",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Power plants: hydroelectric waterways",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-075",
+    "question": "An engineer proposes raising the runner of a Francis turbine well above the tailwater and lengthening the draft tube to keep it submerged. What is the main risk of this change?",
+    "options": [
+      "Higher pressure at the runner outlet, which overloads the casing and seals",
+      "Loss of the whole elevation between runner and tailwater from the net head",
+      "Higher synchronous speed of the generator, which overstresses the rotor",
+      "Lower pressure at the runner outlet, which invites cavitation on the blades"
+    ],
+    "answer": 3,
+    "explanation": "A submerged draft tube keeps the elevation below the runner as useful head, but the higher the runner sits, the lower the absolute pressure at its outlet. Near vapor pressure, bubbles form and collapse on the blades. The outlet pressure falls, it does not rise; the elevation is not lost while the draft tube stays full; and the synchronous speed depends only on poles and grid frequency.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Power plants: reaction turbine draft tube",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-076",
+    "question": "A mountain site offers a net head of about $600\\text{ m}$ with a small and variable flow. Which turbine is the usual choice?",
+    "options": [
+      "An impulse wheel of the Pelton type with adjustable needle nozzles",
+      "An axial-flow Kaplan type with blades adjustable during operation",
+      "An axial-flow propeller type with fixed blades in a spiral casing",
+      "A mixed-flow runner of the Francis type with a long draft tube"
+    ],
+    "answer": 0,
+    "explanation": "Very high head with small flow gives a low specific speed, which suits the Pelton impulse wheel, and its needle nozzles hold good efficiency at part load. Francis runners serve medium heads and larger flows, while propeller and Kaplan units are for low heads with large flows.",
+    "difficulty": "easy",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Power plants: turbine type selection",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-077",
+    "question": "A hydraulic turbine passes $420\\text{ ft}^3/\\text{s}$ under a net head of $175\\text{ ft}$ and delivers $7100\\text{ hp}$ at its shaft. Take water at $62.4\\text{ lb/ft}^3$ and $1\\text{ hp} = 550\\text{ ft·lb/s}$. What is the turbine efficiency?",
+    "options": [
+      "$63.5\\%$",
+      "$92.9\\%$",
+      "$85.1\\%$",
+      "$14.9\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $Q = 420\\text{ ft}^3/\\text{s}$, $H = 175\\text{ ft}$, shaft output $7100\\text{ hp}$\nFormula: water hp $= \\gamma Q H/550$; efficiency = shaft hp over water hp\nSubstitution: water hp $= 62.4(420)(175)/550 = 8{,}339$; $\\eta = 7100/8339$\nAnswer: $\\eta = 85.1\\%$\n$63.5$ converts the shaft output to kW before comparing, $92.9$ uses $600$ for the horsepower constant, and $14.9$ reports the share of water power lost instead of the share delivered.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Fluid mechanics: hydroelectric power in English units",
+    "category": "problem",
+    "math": true
+  }
+]
