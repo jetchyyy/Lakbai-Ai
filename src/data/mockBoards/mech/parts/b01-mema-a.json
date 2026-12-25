@@ -503,5 +503,407 @@
     "reference": "Algebra: laws of exponents",
     "category": "theory",
     "math": true
+  },
+  {
+    "id": "mema-b01-026",
+    "question": "A short bracket column has a solid rectangular section $200$ mm wide (x direction) by $300$ mm deep (y direction). It carries a $400$ kN compressive load parallel to its axis, applied $40$ mm from the centroid in the x direction and $60$ mm from the centroid in the y direction. Neglect buckling and self-weight. What is the largest compressive stress at a corner of the section?",
+    "options": [
+      "$14.7\\text{ MPa}$",
+      "$22.7\\text{ MPa}$",
+      "$16.0\\text{ MPa}$",
+      "$24.0\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b=200$, $h=300$ mm; $P=400$ kN; $e_x=40$, $e_y=60$ mm\nFormula: $\\sigma=\\dfrac{P}{A}\\left(1+\\dfrac{6e_x}{b}+\\dfrac{6e_y}{h}\\right)$\nSubstitution: $P/A=6.667$ MPa; $\\sigma=6.667(1+1.2+1.2)$\nAnswer: $22.7$ MPa compression\n$14.7$ counts bending from the x offset only. $16.0$ adds the two bending stresses and leaves out $P/A$. $24.0$ interchanges $b$ and $h$ in the two bending terms.",
+    "difficulty": "hard",
+    "topic": "Strength of materials",
+    "reference": "Strength of materials: combined axial load and biaxial bending",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "material": "plain",
+      "shape": {
+        "kind": "rect",
+        "b": 200,
+        "h": 300
+      }
+    }
+  },
+  {
+    "id": "mema-b01-027",
+    "question": "Which compound contains a coordinate covalent bond, and which atom donates the electron pair for that bond?",
+    "options": [
+      "Ammonium chloride, with hydrogen donating the shared pair",
+      "Ammonium chloride, with nitrogen donating the shared pair",
+      "Carbon dioxide, with its oxygen donating the shared pair",
+      "Sodium chloride, with its chlorine donating the shared pair"
+    ],
+    "answer": 1,
+    "explanation": "In the ammonium ion, the lone pair on the nitrogen of ammonia forms a fourth bond to a hydrogen ion that brings no electrons. That bond is coordinate covalent.\nA hydrogen ion has no electrons to donate. Carbon dioxide has ordinary double bonds to which each atom contributes. Sodium chloride is ionic: the electron is transferred, not shared. Methane, the fourth compound often compared here, has four ordinary covalent bonds.",
+    "difficulty": "medium",
+    "topic": "Chemistry",
+    "reference": "Chemistry: chemical bonding",
+    "category": "theory"
+  },
+  {
+    "id": "mema-b01-028",
+    "question": "In the circuit shown, a $24$ V source (positive terminal up) is in the left leg and a $30$ V source (positive terminal down) is in the right leg. The $4\\ \\Omega$ resistor is in the top of the left mesh, the $3\\ \\Omega$ resistor in the top of the right mesh, and the $6\\ \\Omega$ resistor is in the shared middle leg. Taking downward as positive, what is the current $I$ in the $6\\ \\Omega$ resistor?",
+    "options": [
+      "$-0.889\\text{ A}$",
+      "$0.889\\text{ A}$",
+      "$3.56\\text{ A}$",
+      "$1.33\\text{ A}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $24$ V, $30$ V reversed; $4$, $6$, $3\\ \\Omega$; bottom wire as reference\nFormula: at the top middle node, $\\dfrac{V-24}{4}+\\dfrac{V}{6}+\\dfrac{V-(-30)}{3}=0$\nSubstitution: $3V-72+2V+4V+120=0$, $V=-5.333$ V; $I=V/6$\nAnswer: $I=-0.889$ A, that is $0.889$ A flowing upward\n$0.889$ A has the direction reversed. $3.56$ A takes the 30 V source with its positive terminal up. $1.33$ A leaves the 30 V source out, replacing it with a short.",
+    "difficulty": "hard",
+    "topic": "Physics",
+    "reference": "Electricity: network analysis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "elements": [
+        {
+          "kind": "voltage-source",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            4
+          ],
+          "label": "24 V"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            0,
+            4
+          ],
+          "to": [
+            3,
+            4
+          ],
+          "label": "4 Ω"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            3,
+            4
+          ],
+          "to": [
+            3,
+            0
+          ],
+          "label": "6 Ω",
+          "current": "I"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            3,
+            4
+          ],
+          "to": [
+            6,
+            4
+          ],
+          "label": "3 Ω"
+        },
+        {
+          "kind": "voltage-source",
+          "from": [
+            6,
+            4
+          ],
+          "to": [
+            6,
+            0
+          ],
+          "label": "30 V"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            6,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mema-b01-029",
+    "question": "Crates A, B and C are weighed in combinations. The record shows A + B = $813$ kg, B + C = $683$ kg, C + A = $749$ kg and A + B + C = $1100$ kg. Exactly one of these four readings was written with two of its digits interchanged. All true readings are whole kilograms. What is the mass of the heaviest crate?",
+    "options": [
+      "$462\\text{ kg}$",
+      "$417\\text{ kg}$",
+      "$440\\text{ kg}$",
+      "$507\\text{ kg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: readings $813$, $683$, $749$, $1100$; one has two digits swapped\nFormula: true values satisfy $(A+B)+(B+C)+(C+A)=2(A+B+C)$\nSubstitution: the pairs total $2245$ against $2200$, so one pair is 45 too high, or the total is 22.5 too low (not whole). $813-45=768$ and $749-45=704$ are not digit swaps; $683-45=638$ is\nSo B + C = $638$; $A=1100-638=462$, $B=351$, $C=287$\nAnswer: $462$ kg\n$417$ kg uses the faulty $683$ with the total. $440$ kg solves the three pair readings as written. $507$ kg adds the 45 kg instead of removing it.",
+    "difficulty": "hard",
+    "topic": "Quadratic and simultaneous equations",
+    "reference": "Algebra: simultaneous linear equations",
+    "category": "problem"
+  },
+  {
+    "id": "mema-b01-030",
+    "question": "A grain hopper is a vertical cylinder on top of an inverted right circular cone, both $2.4$ m in diameter. The cone is $1.8$ m deep with its apex at the bottom, and the cylinder is $2.0$ m high. The empty hopper receives $5.0\\text{ m}^3$ of grain, levelled. How deep is the grain, measured from the apex?",
+    "options": [
+      "$2.21\\text{ m}$",
+      "$1.53\\text{ m}$",
+      "$0.505\\text{ m}$",
+      "$2.31\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r=1.2$ m, cone $h=1.8$ m, grain $5.0\\text{ m}^3$\nFormula: $V_{cone}=\\tfrac13\\pi r^2h$; the rest fills the cylinder, $V=\\pi r^2y$\nSubstitution: $V_{cone}=2.714$; $y=(5.0-2.714)/4.524=0.505$ m; depth $=1.8+0.505$\nAnswer: $2.31$ m\n$2.21$ m enlarges the cone alone as if it continued upward. $1.53$ m leaves out the one third in the cone volume. $0.505$ m is the depth in the cylinder only.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry and mensuration",
+    "reference": "Mensuration: cone and cylinder",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Distance from axis (m)",
+      "yLabel": "Height above apex (m)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              1.8
+            ],
+            [
+              1.2,
+              3.8
+            ],
+            [
+              -1.2,
+              3.8
+            ],
+            [
+              -1.2,
+              1.8
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "caption": "Vertical section through the hopper"
+    }
+  },
+  {
+    "id": "mema-b01-031",
+    "question": "Which arrangement lists potassium, sodium, aluminium and magnesium in order of increasing first ionization energy?",
+    "options": [
+      "K < Na < Al < Mg",
+      "Na < K < Al < Mg",
+      "K < Na < Mg < Al",
+      "Mg < Al < Na < K"
+    ],
+    "answer": 0,
+    "explanation": "Ionization energy falls down a group, so potassium is below sodium. Across the third period it rises overall, but aluminium is slightly below magnesium: its outer electron is in a 3p level, higher and easier to remove than magnesium's paired 3s electrons. Hence K < Na < Al < Mg.\nPutting Na below K reverses the group trend. Mg < Al ignores the dip from group 2 to group 13. The fully reversed list is the order of decreasing values.",
+    "difficulty": "medium",
+    "topic": "Chemistry",
+    "reference": "Chemistry: periodic trends",
+    "category": "theory"
+  },
+  {
+    "id": "mema-b01-032",
+    "question": "A loan of ₱1,200,000 is repaid by equal payments at the end of each quarter for 5 years. Interest is 18% per year compounded semiannually. What is each quarterly payment?",
+    "options": [
+      "₱93,490",
+      "₱131,460",
+      "₱91,480",
+      "₱97,650"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P=1\\,200\\,000$; $18\\%$ compounded semiannually; $20$ quarterly payments\nFormula: $(1+i_q)^4=(1+0.09)^2$; $A=\\dfrac{Pi_q}{1-(1+i_q)^{-20}}$\nSubstitution: $i_q=\\sqrt{1.09}-1=0.044031$; $(1+i_q)^{-20}=1.09^{-10}=0.42241$\nAnswer: $A$ = ₱91,480\n₱93,490 finds the semiannual payment and halves it. ₱131,460 charges 9% every quarter. ₱97,650 finds a yearly payment at the effective annual rate and divides it by 4.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: compounding period and payment period",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-033",
+    "question": "A uniform wooden block of specific gravity $0.90$ floats upright at the interface of oil (specific gravity $0.82$) over water. The oil is deep enough to cover the block completely. What fraction of the block's height is in the water?",
+    "options": [
+      "$0.556$",
+      "$0.444$",
+      "$0.900$",
+      "$0.0976$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $s_w=0.90$, $s_o=0.82$, water $1.00$; block fully submerged\nFormula: weight = buoyancy: $s_w=x(1.00)+(1-x)s_o$\nSubstitution: $0.90=0.82+0.18x$\nAnswer: $x=0.444$\n$0.556$ is the fraction in the oil. $0.900$ ignores the buoyancy of the oil, as for a block floating in water with air above. $0.0976$ divides $0.08$ by the oil's specific gravity.",
+    "difficulty": "hard",
+    "topic": "Fluid mechanics",
+    "reference": "Fluid mechanics: buoyancy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-034",
+    "question": "An inverted U-tube manometer with oil of specific gravity $0.75$ in its top joins pipe A, carrying water, to pipe B, carrying brine of specific gravity $1.20$. Measured above the centre of pipe A, the water-oil surface in the A leg is at $1.50$ m, the brine-oil surface in the B leg is at $0.90$ m and the centre of pipe B is at $0.30$ m. Use $\\gamma_w=9.81\\text{ kN/m}^3$. What is $p_A-p_B$?",
+    "options": [
+      "$3.24\\text{ kPa}$",
+      "$7.65\\text{ kPa}$",
+      "$12.1\\text{ kPa}$",
+      "$4.41\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: heights above A: water surface $1.50$, brine surface $0.90$, pipe B $0.30$ m\nFormula: walk from A to B: $p_A-9.81(1.50)+0.75(9.81)(0.60)+1.20(9.81)(0.60)=p_B$\nSubstitution: $p_A-p_B=9.81(1.50-0.45-0.72)$\nAnswer: $3.24$ kPa\n$7.65$ kPa leaves out the oil column. $12.1$ kPa takes the oil term with the wrong sign. $4.41$ kPa uses water instead of brine in the B leg.",
+    "difficulty": "medium",
+    "topic": "Fluid mechanics",
+    "reference": "Fluid mechanics: manometry",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [],
+        "nodes": [
+          {
+            "id": "A",
+            "x": 0,
+            "elev": 0,
+            "label": "A: water"
+          },
+          {
+            "id": "L",
+            "x": 0,
+            "elev": 2,
+            "label": ""
+          },
+          {
+            "id": "R",
+            "x": 1,
+            "elev": 2,
+            "label": ""
+          },
+          {
+            "id": "B",
+            "x": 1,
+            "elev": 0.3,
+            "label": "B: brine, 0.30 m above A"
+          }
+        ],
+        "pipes": [
+          {
+            "from": "A",
+            "to": "L",
+            "label": "water up to 1.50 m above A"
+          },
+          {
+            "from": "L",
+            "to": "R",
+            "label": "oil, SG 0.75"
+          },
+          {
+            "from": "R",
+            "to": "B",
+            "label": "brine up to 0.90 m above A"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mema-b01-035",
+    "question": "Gas in a cylinder pushes a piston restrained by a linear spring, so that the absolute pressure of the gas stays proportional to its volume. Heating takes the gas from $150$ kPa and $0.020\\text{ m}^3$ to $0.050\\text{ m}^3$. How much boundary work does the gas do?",
+    "options": [
+      "$4.50\\text{ kJ}$",
+      "$7.88\\text{ kJ}$",
+      "$11.3\\text{ kJ}$",
+      "$2.75\\text{ kJ}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p_1=150$ kPa, $V_1=0.020$, $V_2=0.050\\text{ m}^3$, $p=cV$\nFormula: $W=\\int p\\,dV=\\tfrac12(p_1+p_2)(V_2-V_1)$\nSubstitution: $p_2=150(0.050/0.020)=375$ kPa; $W=262.5(0.030)$\nAnswer: $W=7.88$ kJ\n$4.50$ kJ holds the pressure at 150 kPa. $11.3$ kJ holds it at the final 375 kPa. $2.75$ kJ uses the isothermal formula $p_1V_1\\ln(V_2/V_1)$.",
+    "difficulty": "medium",
+    "topic": "Thermodynamics",
+    "reference": "Thermodynamics: boundary work",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-036",
+    "question": "At a point in plane stress, $\\sigma_x=90$ MPa and $\\sigma_y=30$ MPa (both tensile), and $\\tau_{xy}=50$ MPa, taken as positive so that the maximum principal plane lies counterclockwise from the x face. Through what angle, counterclockwise from the x face, is the normal of the plane of maximum principal stress?",
+    "options": [
+      "$59.0^\\circ$",
+      "$39.8^\\circ$",
+      "$74.5^\\circ$",
+      "$29.5^\\circ$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\sigma_x=90$, $\\sigma_y=30$, $\\tau_{xy}=50$ MPa\nFormula: $\\tan 2\\theta_p=\\dfrac{2\\tau_{xy}}{\\sigma_x-\\sigma_y}$\nSubstitution: $\\tan2\\theta_p=100/60$, $2\\theta_p=59.04^\\circ$\nAnswer: $\\theta_p=29.5^\\circ$\n$59.0^\\circ$ is the angle on Mohr's circle, not yet halved. $39.8^\\circ$ leaves out the factor 2 on the shear stress and does not halve. $74.5^\\circ$ is the plane of maximum shear.",
+    "difficulty": "medium",
+    "topic": "Strength of materials",
+    "reference": "Strength of materials: plane stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-037",
+    "question": "The graph of $y=ax^2+bx+c$ opens downward and crosses the x-axis at two distinct points. The coefficients $b$ and $c$ are both nonzero and have the same sign. Which statement about the two roots must be true?",
+    "options": [
+      "Both of the two roots are certainly negative numbers",
+      "The two roots are certainly opposite in their signs",
+      "At least one of the two roots is a negative number",
+      "The root of larger size is certainly a positive one"
+    ],
+    "answer": 2,
+    "explanation": "The sum is $-b/a$ and the product $c/a$. Their product is $-bc/a^2<0$, so the sum and the product have opposite signs. Either the product is positive and the sum negative (two negative roots), or the product is negative (roots of opposite sign). Both cases contain a negative root.\nTwo negative roots and opposite signs are each only one of the two cases. When the roots are opposite in sign the sum is positive, so the positive root is larger, but with two negative roots it is not.",
+    "difficulty": "medium",
+    "topic": "Quadratic and simultaneous equations",
+    "reference": "Algebra: nature of the roots",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mema-b01-038",
+    "question": "If $x-y=7$ and $x-z=11$, find the value of $(x-y)^3+(y-z)^3+(z-x)^3$.",
+    "options": [
+      "$924$",
+      "$-924$",
+      "$-308$",
+      "$1738$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $x-y=7$, $x-z=11$\nFormula: if $p+q+r=0$ then $p^3+q^3+r^3=3pqr$\nSubstitution: $p=x-y=7$, $q=y-z=4$, $r=z-x=-11$; $3(7)(4)(-11)$\nAnswer: $-924$\n$924$ takes $z-x=+11$. $-308$ drops the factor 3. $1738$ adds $7^3+4^3+11^3$ with every term positive.",
+    "difficulty": "hard",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: special products",
+    "category": "problem",
+    "math": true
   }
 ]

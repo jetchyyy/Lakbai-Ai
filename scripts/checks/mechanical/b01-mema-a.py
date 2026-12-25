@@ -160,3 +160,88 @@ def mema_b01_024():
                 bal -= w
         return bal
     return _bisect(left, 0, 2000000)
+
+
+def mema_b01_026():
+    p, b, h, ex, ey = 400e3, 200, 300, 40, 60
+    area, ix, iy = b * h, b * h**3 / 12, h * b**3 / 12
+    return max(p / area + p * ex * sx * b / 2 / iy + p * ey * sy * h / 2 / ix for sx in (-1, 1) for sy in (-1, 1))
+
+
+def mema_b01_028():
+    # mesh currents, both clockwise
+    a11, a12, b1 = 4 + 6, -6, 24
+    a21, a22, b2 = -6, 3 + 6, 30
+    det = a11 * a22 - a12 * a21
+    i1 = (b1 * a22 - a12 * b2) / det
+    i2 = (a11 * b2 - b1 * a21) / det
+    return i1 - i2
+
+
+def mema_b01_029():
+    read = [813, 683, 749, 1100]
+    found = []
+    for k, value in enumerate(read):
+        digits = str(value)
+        for i in range(len(digits)):
+            for j in range(i + 1, len(digits)):
+                d = list(digits)
+                d[i], d[j] = d[j], d[i]
+                if d[0] == '0' or d == list(digits):
+                    continue
+                ab, bc, ca, t = read[:k] + [int(''.join(d))] + read[k + 1:]
+                if ab + bc + ca == 2 * t:
+                    found.append(max(t - bc, t - ca, t - ab))
+    assert len(set(found)) == 1
+    return found[0]
+
+
+def mema_b01_030():
+    r, hc, vol = 1.2, 1.8, 5.0
+
+    def held(y):
+        if y <= hc:
+            return pi * (r * y / hc) ** 2 * y / 3
+        return pi * r * r * hc / 3 + pi * r * r * (y - hc)
+    return _bisect(lambda y: held(y) - vol, 0, hc + 2)
+
+
+def mema_b01_032():
+    def balance(a):
+        bal = 1200000.0
+        for _ in range(20):
+            bal = bal * sqrt(1 + 0.18 / 2) - a
+        return bal
+    return _bisect(balance, 0, 600000)
+
+
+def mema_b01_033():
+    return _bisect(lambda x: x * 1.0 + (1 - x) * 0.82 - 0.90, 0, 1)
+
+
+def mema_b01_034():
+    g = 9.81
+    za, zl, zr, zb, so, sb = 0.0, 1.5, 0.9, 0.3, 0.75, 1.2
+    p_a = 100.0
+    p_left = p_a - g * (zl - za)
+    p_right = p_left + so * g * (zl - zr)
+    p_b = p_right + sb * g * (zr - zb)
+    return p_a - p_b
+
+
+def mema_b01_035():
+    c, n = 150 / 0.02, 1000
+    dv = (0.05 - 0.02) / n
+    return sum(c * (0.02 + (i + 0.5) * dv) * dv for i in range(n))
+
+
+def mema_b01_036():
+    sx, sy, t = 90, 30, 50
+    normal = lambda a: sx * cos(radians(a)) ** 2 + sy * sin(radians(a)) ** 2 + 2 * t * sin(radians(a)) * cos(radians(a))
+    return max((i / 1000 for i in range(-90000, 90000)), key=normal)
+
+
+def mema_b01_038():
+    x = 0
+    y, z = x - 7, x - 11
+    return (x - y) ** 3 + (y - z) ** 3 + (z - x) ** 3
