@@ -332,3 +332,110 @@ def mema_223():
 def mema_224():
     theory = 50 / 100.1 * 56.1
     return 24 / theory * 100
+
+
+def mema_225():
+    mol = 250 / 100.1
+    return mol * 22.414
+
+
+def mema_226():
+    products = 3 * -393.5 + 4 * -285.8
+    reactants = -103.8
+    return products - reactants
+
+
+def mema_227():
+    full, co_burn = -393.5, -283.0
+    return full - co_burn
+
+
+def mema_228():
+    kmol = 8.00 / 16.04
+    return kmol * 890
+
+
+def mema_231():
+    moles = 29.22 / 58.44
+    return moles / (250 / 1000)
+
+
+def mema_232():
+    return _bisect(lambda v: 12 * v - 1.5 * 5.0, 0, 5)
+
+
+def mema_233():
+    mmol_oh = 30.0 * 0.200
+    return mmol_oh / 2 / 25.0
+
+
+def mema_234():
+    h = 1e-14 / 0.004
+    return -log10(h)
+
+
+def mema_235():
+    excess = 0.100 * 0.10 - 0.080 * 0.10
+    return -log10(excess / (0.100 + 0.080))
+
+
+def mema_236():
+    mmol = 80 / 40.08 + 24.3 / 24.31
+    return mmol * 100.09
+
+
+def mema_237():
+    kmol = 324 * 500 / 1e6 / 162.1 * 1000
+    return kmol * 74.09
+
+
+def mema_238():
+    return _bisect(lambda b: (9000 + b) * 150 - b * 3000, 0, 9000)
+
+
+def mema_239():
+    electrons = 15 * 40 * 60 / 96485
+    return electrons / 2 * 63.55
+
+
+def mema_240():
+    grams = 8900 * 0.20 * 0.050e-3 * 1000
+    coulombs = grams / 58.69 * 2 * 96485
+    return coulombs / (0.95 * 40) / 60
+
+
+def mema_242():
+    charge = 0.15 * 10 * 8760 * 3600
+    grams = charge / 96485 / 2 * 24.31
+    return grams / 0.50 / 1000
+
+
+def mema_243():
+    cathode, anode = 0.34, -0.76
+    return cathode - anode
+
+
+def mema_244():
+    molality = 12 / 1.86
+    return molality * 8.0 * 62.07 / 1000
+
+
+def mema_245():
+    lam = log(2) / 5.27
+    return 80 * exp(-lam * 12)
+
+
+def mema_246():
+    return _bisect(lambda t: 0.5 ** (t / 8.02) - 0.12, 0, 200)
+
+
+def mema_247():
+    z = 92
+    for step in ("a", "a", "a", "b", "b"):
+        z += -2 if step == "a" else 1
+    return z
+
+
+def mema_248():
+    dm = 2 * (1.007825 + 1.008665) - 4.002602
+    return dm * 931.5 / 4
