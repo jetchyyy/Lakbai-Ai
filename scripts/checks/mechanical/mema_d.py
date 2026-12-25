@@ -288,3 +288,161 @@ def mema_314():
 def mema_315():
     net = 60e3 / (250 / 2.5)
     return net / 10 + 20
+
+
+def mema_316():
+    return (700 + 101.325) * 0.50 / (0.287 * (27 + 273.15))
+
+
+def mema_317():
+    return (200 + 101.325) / (20 + 273.15) * (80 + 273.15) - 101.325
+
+
+def mema_318():
+    q = 2 * 1.005 * (127 - 27)
+    w = 2 * (1.005 - 0.718) * (127 - 27)
+    return q - w
+
+
+def mema_319():
+    c = 100 * 0.200 ** 1.25
+    v2 = (c / 600) ** (1 / 1.25)
+    n = 20000
+    dv = (0.200 - v2) / n
+    return sum(c / (v2 + (i + 0.5) * dv) ** 1.25 for i in range(n)) * dv
+
+
+def mema_320():
+    t1 = 27 + 273.15
+    v_ratio = (100 / 800) ** (1 / 1.4)
+    return t1 * v_ratio ** -0.4 - 273.15
+
+
+def _shoelace(points):
+    n = len(points)
+    return abs(sum(points[i][0] * points[(i + 1) % n][1] - points[(i + 1) % n][0] * points[i][1] for i in range(n))) / 2
+
+
+def mema_321():
+    return _shoelace([(0.1, 100), (0.1, 500), (0.3, 500), (0.3, 100)])
+
+
+def mema_322():
+    return _shoelace([(0.1, 100), (0.1, 400), (0.4, 100)])
+
+
+def mema_323():
+    heat_out, work_in = 50, 120
+    return work_in - heat_out
+
+
+def mema_324():
+    inlet = 3230e3 + 40 ** 2 / 2
+    outlet = 2410e3 + 180 ** 2 / 2
+    return (3.0 * (inlet - outlet) - 150e3) / 1000
+
+
+def mema_325():
+    total = 3000e3 + 200 ** 2 / 2
+    return sqrt(2 * (total - 2800e3))
+
+
+def mema_326():
+    hot, cold = 600 + 273.15, 40 + 273.15
+    return 500 - 500 / hot * cold
+
+
+def mema_327():
+    cop = 255.15 / (305.15 - 255.15)
+    return 10 / cop
+
+
+def mema_328():
+    from props import saturated
+    f, g = saturated(P=200)
+    assert abs(504.7 / f.h - 1) < 0.005 and abs(2706.2 / g.h - 1) < 0.005
+    return 100 * (2000 - 504.7) / (2706.2 - 504.7)
+
+
+def mema_329():
+    n, t1, t2 = 20000, 293.15, 363.15
+    dt = (t2 - t1) / n
+    return sum(2 * 4.187 * dt / (t1 + (i + 0.5) * dt) for i in range(n))
+
+
+def mema_330():
+    return sum(q / t for q, t in [(-600, 800), (600, 300)])
+
+
+def mema_336():
+    return (log(500) - log(100)) / (log(0.50) - log(0.15))
+
+
+def mema_337():
+    rho_w, g = 1000, 9.81
+    p_level = 13.6 * rho_w * g * 0.200
+    return (p_level - rho_w * g * 0.400) / 1000
+
+
+def _gate(top, length, angle, width, n=20000):
+    ds = length / n
+    force = moment = 0.0
+    for i in range(n):
+        depth = top + (i + 0.5) * ds * sin(rad(angle))
+        dF = 9.81 * depth * width * ds
+        force += dF
+        moment += dF * depth
+    return force, moment
+
+
+def mema_338():
+    f, m = _gate(1.5, 2.0, 90, 3.0)
+    return m / f
+
+
+def mema_339():
+    return _gate(1.0, 3.0, 60, 2.0)[0]
+
+
+def mema_340():
+    f, m = _gate(0.0, 2.0, 90, 1.5)
+    return m / 2.0
+
+
+def mema_341():
+    volume = (600 - 400) / 9810
+    return 600 / (9810 * volume)
+
+
+def mema_342():
+    return (30 + 8) * 1000 / 1025 / (4.0 * 10)
+
+
+def mema_343():
+    v1, v2 = 0.040 / (pi / 4 * 0.150 ** 2), 0.040 / (pi / 4 * 0.075 ** 2)
+    head = 200e3 / 9810 + v1 ** 2 / 19.62 - v2 ** 2 / 19.62
+    return head * 9810 / 1000
+
+
+def mema_344():
+    return 0.62 * (pi * 0.025 ** 2) * sqrt(2 * 9.81 * 4.0) * 1000
+
+
+def mema_345():
+    head = (13.6 - 1) * 0.050
+    return sqrt(2 * 9.81 * head)
+
+
+def mema_346():
+    return 4 * 0.0080 / (pi * 0.100 * 4.0e-5)
+
+
+def mema_347():
+    mu_over_rho = 0.80 * 0.050 / 800
+    dp_over_rho = 32 * mu_over_rho * 50 * 0.80 / 0.050 ** 2
+    return dp_over_rho / 9.81
+
+
+def mema_348():
+    weight_per_m = 1000 * 9.81 * pi / 4 * 0.001 ** 2
+    return 0.072 * pi * 0.001 / weight_per_m * 1000

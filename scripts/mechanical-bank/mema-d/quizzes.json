@@ -539,7 +539,59 @@
   "topic": "Physics",
   "reference": "Physics: electricity and magnetism",
   "category": "problem",
-  "math": true
+  "math": true,
+  "figure": {
+   "type": "circuit",
+   "elements": [
+    {
+     "kind": "ac-source",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      2
+     ],
+     "label": "230 V"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      0,
+      2
+     ],
+     "to": [
+      3,
+      2
+     ],
+     "label": "1000 W element"
+    },
+    {
+     "kind": "resistor",
+     "from": [
+      3,
+      2
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "label": "1000 W element"
+    },
+    {
+     "kind": "wire",
+     "from": [
+      3,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "mema-277",
@@ -1481,5 +1533,779 @@
   "reference": "Strength of materials: axial stress and strain",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "mema-316",
+  "question": "A $0.50\\text{ m}^3$ air receiver holds air at $700\\text{ kPa}$ gauge and $27^\\circ\\text{C}$. With $R = 0.287\\text{ kJ/kg}\\cdot\\text{K}$ and atmospheric pressure $101.325\\text{ kPa}$, what mass of air is inside?",
+  "options": [
+   "$4.06\\text{ kg}$",
+   "$51.71\\text{ kg}$",
+   "$4.65\\text{ kg}$",
+   "$0.16\\text{ kg}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $V = 0.50\\text{ m}^3$, $p = 801.325\\text{ kPa}$ abs, $T = 300.15\\text{ K}$\nFormula: $m = pV/(RT)$\nSubstitution: $m = 801.325(0.50)/[0.287(300.15)]$\nAnswer: $4.65\\text{ kg}$\n$4.06\\text{ kg}$ uses gauge pressure in the gas law. $51.71\\text{ kg}$ leaves the temperature in degrees Celsius. $0.16\\text{ kg}$ uses the universal gas constant with a mass in kilograms.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: ideal gases",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-317",
+  "question": "A rigid tank of gas shows $200\\text{ kPa}$ gauge at $20^\\circ\\text{C}$. The sun warms it to $80^\\circ\\text{C}$. With atmospheric pressure $101.325\\text{ kPa}$, what gauge pressure does it now show?",
+  "options": [
+   "$261.7\\text{ kPa}$",
+   "$363.0\\text{ kPa}$",
+   "$240.9\\text{ kPa}$",
+   "$800.0\\text{ kPa}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $p_1 = 301.325\\text{ kPa}$ abs, $T_1 = 293.15$, $T_2 = 353.15\\text{ K}$\nFormula: constant volume: $p_2 = p_1T_2/T_1$\nSubstitution: $p_2 = 301.325(353.15/293.15) = 363.0\\text{ kPa}$ abs; subtract $101.325$\nAnswer: $261.7\\text{ kPa}$\n$240.9\\text{ kPa}$ applies the temperature ratio to the gauge pressure. $800.0\\text{ kPa}$ uses the ratio of Celsius temperatures. $363.0\\text{ kPa}$ reports the absolute pressure, not the gauge reading.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: ideal gases",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-318",
+  "question": "Two kilograms of air are heated at constant pressure from $27^\\circ\\text{C}$ to $127^\\circ\\text{C}$. With $c_p = 1.005$ and $c_v = 0.718\\text{ kJ/kg}\\cdot\\text{K}$, what is the change in internal energy?",
+  "options": [
+   "$143.6\\text{ kJ}$",
+   "$57.4\\text{ kJ}$",
+   "$258.4\\text{ kJ}$",
+   "$201.0\\text{ kJ}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m = 2\\text{ kg}$, $\\Delta T = 100\\text{ K}$\nFormula: $\\Delta U = mc_v\\,\\Delta T$\nSubstitution: $\\Delta U = 2(0.718)(100)$\nAnswer: $143.6\\text{ kJ}$\n$201.0\\text{ kJ}$ is the heat added, which equals the enthalpy change. $57.4\\text{ kJ}$ is the boundary work done by the air. $258.4\\text{ kJ}$ adds the work to the heat in place of subtracting it.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: first law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-319",
+  "question": "Air at $100\\text{ kPa}$ absolute and $0.200\\text{ m}^3$ is compressed in a cylinder to $600\\text{ kPa}$ following $pV^{1.25} = C$. How much work is done on the air?",
+  "options": [
+   "$33.4\\text{ kJ}$",
+   "$8.6\\text{ kJ}$",
+   "$35.8\\text{ kJ}$",
+   "$34.5\\text{ kJ}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $p_1 = 100$, $V_1 = 0.200$, $p_2 = 600$, $n = 1.25$\nFormula: $V_2 = V_1(p_1/p_2)^{1/n}$; $W_{in} = (p_2V_2 - p_1V_1)/(n - 1)$\nSubstitution: $V_2 = 0.04770\\text{ m}^3$; $W = (28.62 - 20.00)/0.25$\nAnswer: $34.5\\text{ kJ}$\n$35.8\\text{ kJ}$ treats the compression as isothermal. $8.6\\text{ kJ}$ leaves out the divisor $n - 1$. $33.4\\text{ kJ}$ uses the isentropic exponent $1.4$ instead of $1.25$.",
+  "difficulty": "hard",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: polytropic process",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-320",
+  "question": "Air at $27^\\circ\\text{C}$ and $100\\text{ kPa}$ absolute is compressed reversibly and adiabatically to $800\\text{ kPa}$ absolute. With $k = 1.4$, what is its final temperature?",
+  "options": [
+   "$543.7^\\circ\\text{C}$",
+   "$48.9^\\circ\\text{C}$",
+   "$270.6^\\circ\\text{C}$",
+   "$416.4^\\circ\\text{C}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $T_1 = 300.15\\text{ K}$, pressure ratio $8$, $k = 1.4$\nFormula: $T_2 = T_1(p_2/p_1)^{(k-1)/k}$\nSubstitution: $T_2 = 300.15(8)^{0.2857} = 543.7\\text{ K}$\nAnswer: $270.6^\\circ\\text{C}$\n$48.9^\\circ\\text{C}$ applies the ratio to the Celsius temperature. $416.4^\\circ\\text{C}$ uses the exponent $k - 1$ instead of $(k - 1)/k$. $543.7^\\circ\\text{C}$ is the kelvin value labelled as Celsius.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: isentropic process",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "cycle",
+   "axes": "Pv",
+   "states": [
+    {
+     "id": "1",
+     "x": 8,
+     "y": 2,
+     "label": "27°C, 100 kPa"
+    },
+    {
+     "id": "2",
+     "x": 2.5,
+     "y": 7.5,
+     "label": "800 kPa"
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down",
+     "label": "pV^1.4 = C"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mema-321",
+  "question": "A gas is taken round the cycle shown on the pressure-volume sketch, in the order of the arrows. What net work does it do per cycle?",
+  "options": [
+   "$20\\text{ kJ}$",
+   "$150\\text{ kJ}$",
+   "$80\\text{ kJ}$",
+   "$100\\text{ kJ}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: pressures $100$ and $500\\text{ kPa}$; volumes $0.10$ and $0.30\\text{ m}^3$\nFormula: $W_{net} = \\Delta p\\,\\Delta V$, the enclosed area\nSubstitution: $W = (500 - 100)(0.30 - 0.10)$\nAnswer: $80\\text{ kJ}$\n$100\\text{ kJ}$ is the work of the high-pressure expansion alone. $20\\text{ kJ}$ is the work of the low-pressure compression alone. $150\\text{ kJ}$ multiplies the upper pressure by the larger volume.",
+  "difficulty": "easy",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: cycles and work",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "cycle",
+   "axes": "Pv",
+   "states": [
+    {
+     "id": "1",
+     "x": 2.5,
+     "y": 2,
+     "label": "100 kPa, 0.10 m³"
+    },
+    {
+     "id": "2",
+     "x": 2.5,
+     "y": 7.5,
+     "label": "500 kPa"
+    },
+    {
+     "id": "3",
+     "x": 7.5,
+     "y": 7.5,
+     "label": "0.30 m³"
+    },
+    {
+     "id": "4",
+     "x": 7.5,
+     "y": 2
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mema-322",
+  "question": "A gas runs the three-process cycle shown, with straight lines on the pressure-volume plane. What is the net heat added to the gas in one cycle?",
+  "options": [
+   "$75\\text{ kJ}$",
+   "$45\\text{ kJ}$",
+   "$30\\text{ kJ}$",
+   "$90\\text{ kJ}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: A: $100\\text{ kPa}$, $0.10\\text{ m}^3$; B: $400\\text{ kPa}$, $0.10\\text{ m}^3$; C: $100\\text{ kPa}$, $0.40\\text{ m}^3$\nFormula: cycle: $\\Delta U = 0$, so $Q_{net} = W_{net}$, the triangle area\nSubstitution: $Q = \\tfrac12(0.40 - 0.10)(400 - 100)$\nAnswer: $45\\text{ kJ}$\n$90\\text{ kJ}$ takes the area of the enclosing rectangle. $75\\text{ kJ}$ is the work of the sloping expansion only. $30\\text{ kJ}$ is the work of the constant-pressure compression only.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: cycles and work",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "cycle",
+   "axes": "Pv",
+   "states": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 2,
+     "label": "100 kPa, 0.10 m³"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 8,
+     "label": "400 kPa"
+    },
+    {
+     "id": "C",
+     "x": 8,
+     "y": 2,
+     "label": "0.40 m³"
+    }
+   ],
+   "paths": [
+    {
+     "from": "A",
+     "to": "B"
+    },
+    {
+     "from": "B",
+     "to": "C"
+    },
+    {
+     "from": "C",
+     "to": "A"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mema-323",
+  "question": "During a process a closed system gives off $50\\text{ kJ}$ of heat while $120\\text{ kJ}$ of work is done on it. What is its change in internal energy?",
+  "options": [
+   "$-170\\text{ kJ}$",
+   "$70\\text{ kJ}$",
+   "$-70\\text{ kJ}$",
+   "$170\\text{ kJ}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $Q = -50\\text{ kJ}$, $W = -120\\text{ kJ}$\nFormula: $\\Delta U = Q - W$\nSubstitution: $\\Delta U = -50 - (-120)$\nAnswer: $70\\text{ kJ}$\n$170\\text{ kJ}$ treats the heat as added to the system. $-70\\text{ kJ}$ reverses both the heat and the work signs. $-170\\text{ kJ}$ treats the work as done by the system.",
+  "difficulty": "easy",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: first law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-324",
+  "question": "Steam flows through a turbine at $3.0\\text{ kg/s}$, entering with $h = 3230\\text{ kJ/kg}$ at $40\\text{ m/s}$ and leaving with $h = 2410\\text{ kJ/kg}$ at $180\\text{ m/s}$. The casing loses $150\\text{ kW}$ of heat. What shaft power is produced?",
+  "options": [
+   "$2310.0\\text{ kW}$",
+   "$2356.2\\text{ kW}$",
+   "$2563.8\\text{ kW}$",
+   "$2263.8\\text{ kW}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $\\dot m = 3.0\\text{ kg/s}$, $\\dot Q = -150\\text{ kW}$\nFormula: $\\dot W = \\dot m[(h_1 - h_2) + (V_1^2 - V_2^2)/2000] - \\dot Q_{loss}$\nSubstitution: $\\dot W = 3.0(820 - 15.4) - 150$\nAnswer: $2263.8\\text{ kW}$\n$2310.0\\text{ kW}$ neglects the change in kinetic energy. $2356.2\\text{ kW}$ gives the kinetic energy change the wrong sign. $2563.8\\text{ kW}$ adds the heat loss instead of subtracting it.",
+  "difficulty": "hard",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: steady flow energy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-325",
+  "question": "Steam enters a well-insulated nozzle with $h = 3000\\text{ kJ/kg}$ at $200\\text{ m/s}$ and leaves with $h = 2800\\text{ kJ/kg}$. What is the exit velocity?",
+  "options": [
+   "$489.9\\text{ m/s}$",
+   "$663.3\\text{ m/s}$",
+   "$632.5\\text{ m/s}$",
+   "$600.0\\text{ m/s}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $h_1 = 3000$, $h_2 = 2800\\text{ kJ/kg}$, $V_1 = 200\\text{ m/s}$\nFormula: $V_2 = \\sqrt{V_1^2 + 2000(h_1 - h_2)}$\nSubstitution: $V_2 = \\sqrt{40\\,000 + 400\\,000}$\nAnswer: $663.3\\text{ m/s}$\n$632.5\\text{ m/s}$ ignores the inlet velocity. $489.9\\text{ m/s}$ leaves out the factor $2$ on the enthalpy drop. $600.0\\text{ m/s}$ subtracts the inlet kinetic energy instead of adding it.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: steady flow energy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-326",
+  "question": "A reversible heat engine works between reservoirs at $600^\\circ\\text{C}$ and $40^\\circ\\text{C}$ and takes in $500\\text{ kJ}$. How much work does it deliver?",
+  "options": [
+   "$239.0\\text{ kJ}$",
+   "$320.7\\text{ kJ}$",
+   "$466.7\\text{ kJ}$",
+   "$179.3\\text{ kJ}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $T_H = 873.15\\text{ K}$, $T_L = 313.15\\text{ K}$, $Q_H = 500\\text{ kJ}$\nFormula: $W = Q_H(1 - T_L/T_H)$\nSubstitution: $W = 500(1 - 0.3586)$\nAnswer: $320.7\\text{ kJ}$\n$466.7\\text{ kJ}$ uses Celsius temperatures in the efficiency. $179.3\\text{ kJ}$ is the heat rejected to the cold reservoir. $239.0\\text{ kJ}$ converts only the sink temperature to kelvin.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: second law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-327",
+  "question": "A freezer room at $-18^\\circ\\text{C}$ must have $10\\text{ kW}$ of heat removed while the surroundings are at $32^\\circ\\text{C}$. What is the least power any refrigerator could use?",
+  "options": [
+   "$27.78\\text{ kW}$",
+   "$1.96\\text{ kW}$",
+   "$8.36\\text{ kW}$",
+   "$1.64\\text{ kW}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $T_L = 255.15\\text{ K}$, $T_H = 305.15\\text{ K}$, $Q_L = 10\\text{ kW}$\nFormula: $W_{min} = Q_L(T_H - T_L)/T_L$\nSubstitution: $W = 10(50)/255.15$\nAnswer: $1.96\\text{ kW}$\n$1.64\\text{ kW}$ divides the temperature difference by the hot temperature, as for a heat pump. $27.78\\text{ kW}$ uses the Celsius value of the cold temperature. $8.36\\text{ kW}$ multiplies the load by the ratio $T_L/T_H$.",
+  "difficulty": "hard",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: second law",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-328",
+  "question": "Wet steam at $200\\text{ kPa}$ has an enthalpy of $2000\\text{ kJ/kg}$. At this pressure $h_f = 504.7\\text{ kJ/kg}$ and $h_g = 2706.2\\text{ kJ/kg}$. What is its quality?",
+  "options": [
+   "$67.9\\%$",
+   "$73.9\\%$",
+   "$32.1\\%$",
+   "$55.3\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $h = 2000$, $h_f = 504.7$, $h_g = 2706.2\\text{ kJ/kg}$\nFormula: $x = (h - h_f)/(h_g - h_f)$\nSubstitution: $x = 1495.3/2201.5$\nAnswer: $67.9\\%$\n$73.9\\%$ divides the enthalpy by $h_g$. $32.1\\%$ is the moisture fraction. $55.3\\%$ divides by $h_g$ instead of $h_{fg}$.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: properties of steam",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-329",
+  "question": "Two kilograms of water are heated from $20^\\circ\\text{C}$ to $90^\\circ\\text{C}$. With $c = 4.187\\text{ kJ/kg}\\cdot\\text{K}$, what is the entropy change of the water?",
+  "options": [
+   "$1.793\\text{ kJ/K}$",
+   "$2.000\\text{ kJ/K}$",
+   "$1.614\\text{ kJ/K}$",
+   "$12.595\\text{ kJ/K}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m = 2\\text{ kg}$, $T_1 = 293.15$, $T_2 = 363.15\\text{ K}$\nFormula: $\\Delta S = mc\\ln(T_2/T_1)$\nSubstitution: $\\Delta S = 2(4.187)\\ln 1.2388$\nAnswer: $1.793\\text{ kJ/K}$\n$12.595\\text{ kJ/K}$ takes the logarithm of the Celsius temperatures. $1.614\\text{ kJ/K}$ divides the heat by the final temperature. $2.000\\text{ kJ/K}$ divides the heat by the initial temperature.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: entropy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-330",
+  "question": "Heat of $600\\text{ kJ}$ passes directly from a reservoir at $800\\text{ K}$ to one at $300\\text{ K}$. What is the total entropy change of the two reservoirs?",
+  "options": [
+   "$2.75\\text{ kJ/K}$",
+   "$1.20\\text{ kJ/K}$",
+   "$2.00\\text{ kJ/K}$",
+   "$1.25\\text{ kJ/K}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $Q = 600\\text{ kJ}$, $T_H = 800\\text{ K}$, $T_L = 300\\text{ K}$\nFormula: $\\Delta S = -Q/T_H + Q/T_L$\nSubstitution: $\\Delta S = -0.75 + 2.00$\nAnswer: $1.25\\text{ kJ/K}$\n$2.75\\text{ kJ/K}$ adds the two changes without the minus sign of the hot side. $2.00\\text{ kJ/K}$ counts only the reservoir that receives heat. $1.20\\text{ kJ/K}$ divides the heat by the temperature difference.",
+  "difficulty": "hard",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: entropy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-331",
+  "question": "An ideal gas flows steadily through a partly closed valve in an insulated line, with negligible change in velocity. What happens to it?",
+  "options": [
+   "Its temperature stays and entropy rises",
+   "Its temperature falls and entropy stays",
+   "Its temperature falls and entropy rises",
+   "Its temperature stays and entropy stays"
+  ],
+  "answer": 0,
+  "explanation": "Throttling keeps enthalpy constant, and for an ideal gas enthalpy depends only on temperature, so the temperature is unchanged. The pressure drop is irreversible with no heat flow, so entropy rises. A temperature fall with constant entropy would need work from an expander.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: throttling",
+  "category": "theory"
+ },
+ {
+  "id": "mema-332",
+  "question": "Which law of thermodynamics justifies using a thermometer to compare the temperatures of two bodies that never touch each other?",
+  "options": [
+   "The second law",
+   "The zeroth law",
+   "The first law",
+   "The third law"
+  ],
+  "answer": 1,
+  "explanation": "The zeroth law says two systems each in thermal equilibrium with a third are in equilibrium with each other, so the thermometer is the third system. The first law is energy conservation, the second gives the direction of processes, and the third fixes entropy at absolute zero.",
+  "difficulty": "easy",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: laws",
+  "category": "theory"
+ },
+ {
+  "id": "mema-333",
+  "question": "An inventor proposes an engine that runs in a cycle, takes heat from the sea only, and turns all of it into work. Which statement applies?",
+  "options": [
+   "It breaks the second law but not the first",
+   "It breaks both the first and second laws",
+   "It breaks neither if it has no friction",
+   "It breaks the first law but not the second"
+  ],
+  "answer": 0,
+  "explanation": "The energy balances, since work out equals heat in, so the first law holds. The Kelvin-Planck statement forbids a cyclic engine that exchanges heat with a single reservoir and produces work. Removing friction does not remove the need to reject heat to a colder sink.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: second law",
+  "category": "theory"
+ },
+ {
+  "id": "mema-334",
+  "question": "On the temperature-entropy sketch of a reversible cycle shown, what does the area enclosed by the path represent?",
+  "options": [
+   "The heat rejected in the cycle",
+   "The net work of the cycle",
+   "The change in internal energy",
+   "The heat added in the cycle"
+  ],
+  "answer": 1,
+  "explanation": "Area under a reversible path on T-s axes is heat, so the enclosed area is heat added minus heat rejected, which equals the net work. Heat added is the whole area under the upper line down to zero absolute temperature, and heat rejected is the area under the lower line. Internal energy returns to its starting value.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: second law",
+  "category": "theory",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ts",
+   "states": [
+    {
+     "id": "1",
+     "x": 3,
+     "y": 2.5
+    },
+    {
+     "id": "2",
+     "x": 3,
+     "y": 7.5
+    },
+    {
+     "id": "3",
+     "x": 7.5,
+     "y": 7.5
+    },
+    {
+     "id": "4",
+     "x": 7.5,
+     "y": 2.5
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mema-335",
+  "question": "Gas in a rigid insulated tank is stirred by a paddle wheel. Which statement about this process is correct?",
+  "options": [
+   "Work enters and the entropy of the gas rises",
+   "No energy enters and the gas entropy rises",
+   "Heat enters and the entropy of the gas rises",
+   "Work enters but the gas entropy is unchanged"
+  ],
+  "answer": 0,
+  "explanation": "Shaft work crosses the boundary of the insulated tank, so the internal energy and temperature rise, and at fixed volume this raises entropy. No heat crosses, since heat is transfer due to a temperature difference. The process is irreversible, so entropy is not constant.",
+  "difficulty": "hard",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: entropy",
+  "category": "theory"
+ },
+ {
+  "id": "mema-336",
+  "question": "A gas in a cylinder goes from $100\\text{ kPa}$ and $0.50\\text{ m}^3$ to $500\\text{ kPa}$ and $0.15\\text{ m}^3$ along a polytropic path. What is the polytropic exponent?",
+  "options": [
+   "$0.748$",
+   "$1.337$",
+   "$1.400$",
+   "$1.500$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $p_1 = 100$, $V_1 = 0.50$; $p_2 = 500$, $V_2 = 0.15$\nFormula: $n = \\ln(p_2/p_1)/\\ln(V_1/V_2)$\nSubstitution: $n = \\ln 5/\\ln 3.333 = 1.6094/1.2040$\nAnswer: $1.337$\n$0.748$ inverts the two logarithms. $1.500$ divides the pressure ratio by the volume ratio. $1.400$ assumes the isentropic value for air.",
+  "difficulty": "medium",
+  "topic": "Thermodynamics",
+  "reference": "Thermodynamics: polytropic process",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-337",
+  "question": "A U-tube mercury manometer is tapped into a water pipe. The open-limb mercury stands $200\\text{ mm}$ above the mercury surface on the pipe side, and that surface is $400\\text{ mm}$ below the pipe centre. With mercury of specific gravity $13.6$, what is the gauge pressure in the pipe?",
+  "options": [
+   "$26.68\\text{ kPa}$",
+   "$22.76\\text{ kPa}$",
+   "$24.72\\text{ kPa}$",
+   "$30.61\\text{ kPa}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: mercury rise $0.200\\text{ m}$, water column $0.400\\text{ m}$\nFormula: $p + \\gamma_w(0.400) = 13.6\\gamma_w(0.200)$\nSubstitution: $p = 9.81(2.72 - 0.40)$\nAnswer: $22.76\\text{ kPa}$\n$26.68\\text{ kPa}$ ignores the water column above the mercury. $30.61\\text{ kPa}$ adds the water column instead of subtracting it. $24.72\\text{ kPa}$ uses the differential-manometer factor $13.6 - 1$ on the mercury reading.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: fluid statics, manometry",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-338",
+  "question": "For the vertical rectangular gate shown, $3.0\\text{ m}$ wide, how far below the water surface is the centre of pressure?",
+  "options": [
+   "$2.37\\text{ m}$",
+   "$2.83\\text{ m}$",
+   "$2.50\\text{ m}$",
+   "$2.63\\text{ m}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: top $1.5\\text{ m}$ deep, height $2.0\\text{ m}$, width $3.0\\text{ m}$\nFormula: $y_p = \\bar y + h^2/(12\\bar y)$\nSubstitution: $\\bar y = 2.5\\text{ m}$; $y_p = 2.5 + 4/30$\nAnswer: $2.63\\text{ m}$\n$2.50\\text{ m}$ places the force at the centroid. $2.83\\text{ m}$ puts it two thirds down the gate, which holds only when the top is at the surface. $2.37\\text{ m}$ moves the centre of pressure above the centroid.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: fluid statics",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "gate",
+    "topDepth": 1.5,
+    "height": 2.0,
+    "angle": 90,
+    "label": "2.0 m high, 3.0 m wide"
+   }
+  }
+ },
+ {
+  "id": "mema-339",
+  "question": "The rectangular gate shown is $2.0\\text{ m}$ wide, with water on its upper side. What total hydrostatic force acts on it?",
+  "options": [
+   "$211.8\\text{ kN}$",
+   "$135.3\\text{ kN}$",
+   "$147.2\\text{ kN}$",
+   "$58.9\\text{ kN}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: top at $1.0\\text{ m}$, length $3.0\\text{ m}$ at $60^\\circ$, width $2.0\\text{ m}$\nFormula: $F = \\gamma \\bar h A$, $\\bar h = h_{top} + (L/2)\\sin\\theta$\nSubstitution: $\\bar h = 2.299\\text{ m}$; $F = 9.81(2.299)(6.0)$\nAnswer: $135.3\\text{ kN}$\n$147.2\\text{ kN}$ takes the gate length as its vertical rise. $58.9\\text{ kN}$ uses the depth of the top edge. $211.8\\text{ kN}$ uses the depth of the bottom edge.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: fluid statics",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "gate",
+    "topDepth": 1.0,
+    "height": 3.0,
+    "angle": 60,
+    "label": "3.0 m long, 2.0 m wide"
+   }
+  }
+ },
+ {
+  "id": "mema-340",
+  "question": "The vertical gate shown is $1.5\\text{ m}$ wide, hinged along its top edge at the water surface. What horizontal force at its bottom edge just holds it shut? Neglect its weight.",
+  "options": [
+   "$29.43\\text{ kN}$",
+   "$14.71\\text{ kN}$",
+   "$9.81\\text{ kN}$",
+   "$19.62\\text{ kN}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: height $2.0\\text{ m}$, width $1.5\\text{ m}$, top at the surface\nFormula: $F = \\gamma \\bar h A$ acting $2h/3$ below the hinge; $\\Sigma M_{hinge} = 0$\nSubstitution: $F = 29.43\\text{ kN}$ at $1.333\\text{ m}$; $P(2.0) = 29.43(1.333)$\nAnswer: $19.62\\text{ kN}$\n$14.71\\text{ kN}$ places the water force at the centroid. $9.81\\text{ kN}$ measures the centre of pressure from the wrong end. $29.43\\text{ kN}$ is the whole water force on the gate.",
+  "difficulty": "hard",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: fluid statics",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "gate",
+    "topDepth": 0,
+    "height": 2.0,
+    "angle": 90,
+    "hinge": "top",
+    "label": "2.0 m high, 1.5 m wide"
+   }
+  }
+ },
+ {
+  "id": "mema-341",
+  "question": "A metal casting weighs $600\\text{ N}$ in air and $400\\text{ N}$ when hung fully under water. What is its specific gravity?",
+  "options": [
+   "$1.50$",
+   "$2.00$",
+   "$3.00$",
+   "$0.33$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $W = 600\\text{ N}$, $W' = 400\\text{ N}$\nFormula: $SG = W/(W - W')$\nSubstitution: $SG = 600/200$\nAnswer: $3.00$\n$1.50$ divides the weight in air by the weight in water. $2.00$ divides the submerged weight by the buoyant force. $0.33$ inverts the ratio of weight to buoyant force.",
+  "difficulty": "easy",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: buoyancy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-342",
+  "question": "A rectangular pontoon $4.0\\text{ m}$ by $10\\text{ m}$ has a mass of $30\\text{ t}$ and floats in seawater of density $1025\\text{ kg/m}^3$. An $8.0\\text{ t}$ pump is then placed at its centre. What is the new draft?",
+  "options": [
+   "$0.732\\text{ m}$",
+   "$0.950\\text{ m}$",
+   "$0.927\\text{ m}$",
+   "$0.195\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: total mass $38\\,000\\text{ kg}$, area $40\\text{ m}^2$\nFormula: $\\rho A d = m$\nSubstitution: $d = 38\\,000/[1025(40)]$\nAnswer: $0.927\\text{ m}$\n$0.732\\text{ m}$ is the draft before the pump is added. $0.950\\text{ m}$ uses the density of fresh water. $0.195\\text{ m}$ is only the increase in draft.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: buoyancy",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-343",
+  "question": "Water flows at $40\\text{ L/s}$ through a horizontal reducer from $150\\text{ mm}$ to $75\\text{ mm}$ diameter. The pressure in the larger pipe is $200\\text{ kPa}$ gauge. Neglecting losses, what is the pressure in the smaller pipe?",
+  "options": [
+   "$192.3\\text{ kPa}$",
+   "$238.4\\text{ kPa}$",
+   "$38.4\\text{ kPa}$",
+   "$161.6\\text{ kPa}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $Q = 0.040\\text{ m}^3/\\text{s}$, $D_1 = 0.150$, $D_2 = 0.075\\text{ m}$, $p_1 = 200\\text{ kPa}$\nFormula: $V = Q/A$; $p_2 = p_1 - \\rho(V_2^2 - V_1^2)/2$\nSubstitution: $V_1 = 2.264$, $V_2 = 9.054\\text{ m/s}$; $p_2 = 200 - 38.4$\nAnswer: $161.6\\text{ kPa}$\n$192.3\\text{ kPa}$ scales the velocity by the diameter ratio instead of its square. $238.4\\text{ kPa}$ raises the pressure where the flow speeds up. $38.4\\text{ kPa}$ gives only the pressure drop.",
+  "difficulty": "hard",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: flow of fluids",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-344",
+  "question": "Water discharges through a sharp-edged $50\\text{ mm}$ orifice with a discharge coefficient of $0.62$ under a constant head of $4.0\\text{ m}$. What is the flow rate?",
+  "options": [
+   "$17.4\\text{ L/s}$",
+   "$7.6\\text{ L/s}$",
+   "$43.1\\text{ L/s}$",
+   "$10.8\\text{ L/s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $d = 0.050\\text{ m}$, $C_d = 0.62$, $h = 4.0\\text{ m}$\nFormula: $Q = C_dA\\sqrt{2gh}$\nSubstitution: $A = 1.963 \\times 10^{-3}\\text{ m}^2$; $Q = 0.62A(8.859)$\nAnswer: $10.8\\text{ L/s}$\n$17.4\\text{ L/s}$ leaves out the discharge coefficient. $7.6\\text{ L/s}$ drops the $2$ under the square root. $43.1\\text{ L/s}$ uses the diameter as the radius.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: flow of fluids",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-345",
+  "question": "A Pitot-static tube in a water pipe is joined to a mercury manometer that shows a difference of $50\\text{ mm}$. With mercury of specific gravity $13.6$ and water filling the leads, what is the velocity at the probe?",
+  "options": [
+   "$2.49\\text{ m/s}$",
+   "$3.65\\text{ m/s}$",
+   "$3.52\\text{ m/s}$",
+   "$0.99\\text{ m/s}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: deflection $0.050\\text{ m}$, $SG = 13.6$\nFormula: $V = \\sqrt{2gR(SG - 1)}$\nSubstitution: $V = \\sqrt{2(9.81)(0.050)(12.6)}$\nAnswer: $3.52\\text{ m/s}$\n$3.65\\text{ m/s}$ ignores the water in the manometer leads. $0.99\\text{ m/s}$ reads the deflection as a height of water. $2.49\\text{ m/s}$ drops the $2$ under the square root.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: flow of fluids",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-346",
+  "question": "Oil with a kinematic viscosity of $4.0 \\times 10^{-5}\\text{ m}^2/\\text{s}$ flows at $8.0\\text{ L/s}$ through a $100\\text{ mm}$ pipe. What is the Reynolds number?",
+  "options": [
+   "$2546$",
+   "$1273$",
+   "$2000$",
+   "$5093$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $Q = 0.0080\\text{ m}^3/\\text{s}$, $D = 0.100\\text{ m}$\nFormula: $Re = VD/\\nu$\nSubstitution: $V = 1.019\\text{ m/s}$; $Re = 1.019(0.100)/(4.0 \\times 10^{-5})$\nAnswer: $2546$\n$1273$ uses the radius as the length in $VD/\\nu$. $2000$ takes the pipe area as $D^2$. $5093$ uses twice the diameter as the length.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: flow of fluids",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-347",
+  "question": "Oil flows at $0.80\\text{ m/s}$ through $50\\text{ m}$ of $50\\text{ mm}$ pipe at a Reynolds number of $800$. Using the laminar friction factor and the Darcy equation, what head is lost to friction?",
+  "options": [
+   "$2.610\\text{ m}$",
+   "$0.130\\text{ m}$",
+   "$0.652\\text{ m}$",
+   "$5.219\\text{ m}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $Re = 800$, $L = 50\\text{ m}$, $D = 0.050\\text{ m}$, $V = 0.80\\text{ m/s}$\nFormula: $f = 64/Re$; $h_f = f(L/D)V^2/(2g)$\nSubstitution: $f = 0.080$; $h_f = 0.080(1000)(0.80)^2/19.62$\nAnswer: $2.610\\text{ m}$\n$0.652\\text{ m}$ uses $16/Re$, the Fanning factor, in the Darcy equation. $5.219\\text{ m}$ leaves out the $2$ in the velocity head. $0.130\\text{ m}$ multiplies by the length without dividing by the diameter.",
+  "difficulty": "hard",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: flow of fluids",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-348",
+  "question": "A clean glass tube of $1.0\\text{ mm}$ bore stands in water with a surface tension of $0.072\\text{ N/m}$. Taking a zero contact angle, how high does the water rise?",
+  "options": [
+   "$14.7\\text{ mm}$",
+   "$288.0\\text{ mm}$",
+   "$29.4\\text{ mm}$",
+   "$58.7\\text{ mm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $d = 0.0010\\text{ m}$, $\\sigma = 0.072\\text{ N/m}$\nFormula: $h = 4\\sigma/(\\rho g d)$\nSubstitution: $h = 4(0.072)/[1000(9.81)(0.0010)] = 0.02936\\text{ m}$\nAnswer: $29.4\\text{ mm}$\n$58.7\\text{ mm}$ puts the radius into the formula written for diameter. $14.7\\text{ mm}$ uses the diameter in the formula written for radius. $288.0\\text{ mm}$ leaves $g$ out of the specific weight.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: surface tension",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-349",
+  "question": "Two points on one streamline are compared with the simple Bernoulli equation. Which situation between them makes it invalid?",
+  "options": [
+   "The pressure drops below atmospheric",
+   "The pipe narrows and the flow speeds up",
+   "A pump adds energy to the stream",
+   "The pipe rises to a much higher level"
+  ],
+  "answer": 2,
+  "explanation": "The simple equation assumes no work is added or removed and no friction, so a pump between the points needs an energy term. Elevation, velocity and pressure changes are exactly what its three terms handle, including pressures below atmospheric when written consistently.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: flow of fluids",
+  "category": "theory"
+ },
+ {
+  "id": "mema-350",
+  "question": "How do the dynamic viscosities of a liquid lubricating oil and of air change as both are warmed?",
+  "options": [
+   "The oil's rises and the air's falls",
+   "Both of them rise, the air's faster",
+   "The oil's falls and the air's rises",
+   "Both of them fall, the oil's faster"
+  ],
+  "answer": 2,
+  "explanation": "In a liquid, warming weakens the cohesion between molecules, so it flows more easily. In a gas, viscosity comes from molecules carrying momentum between layers, and faster molecules carry more, so it rises.",
+  "difficulty": "medium",
+  "topic": "Fluid mechanics",
+  "reference": "Fluid mechanics: viscosity",
+  "category": "theory"
  }
 ]
