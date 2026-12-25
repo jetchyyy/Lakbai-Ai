@@ -105,7 +105,9 @@ def check(stem):
                     errors.append(f'{g["id"]}: clue or meaning contains the answer')
         if kind == 'lightning':
             errors += [f'{i["id"]}: correction is too short' for i in items if len(i.get('correction', '')) <= 10]
-        if kind == 'lightning' and items and not 0.35 <= sum(i['isTrue'] for i in items) / len(items) <= 0.65:
+        # Three statements cannot fall inside 35-65%, so 1 or 2 true passes there.
+        low_share, high_share = (0.33, 0.67) if len(items) == 3 else (0.35, 0.65)
+        if kind == 'lightning' and items and not low_share <= sum(i['isTrue'] for i in items) / len(items) <= high_share:
             errors.append('lightning: 35-65% must be true')
     for e in errors:
         print(' -', e)
