@@ -20,6 +20,8 @@ solved blind by another reader. A wrong key is the worst mistake you can make.
 | MEMA | Mathematics, Economics and Basic Engineering Sciences | 80% | where it helps, 8%: mechanics, fluids, circuits |
 | MDSP | Machine Design, Materials and Shop Practice | 65% (materials and shop practice mostly concept) | 25% or more: `machine`, `mechanism`, `section`, `beam`, `connection` |
 
+The official Mathematics table has **no calculus, differential equations, statistics or numerical methods**: write none.
+
 Level: a BSME graduate. The real papers give 6 hours for 100 items, so up to 3.5 minutes each.
 
 ## Conventions (state them in the item when they matter)
@@ -64,7 +66,13 @@ For a mechanism use vectors or a numeric derivative of the position, not the sam
   (skip if you have no browser; the orchestrator looks too).
 
 ### Pictures
-None in this bank unless your task lists them.
+Practice bank `theory` items only, one item per picture, only in the part named here. `{"type": "picture", "src": "/mechanical/m01.svg", "alt": "..."}`.
+The stem must not name the thing shown, the alt text says what is visible without naming it, and the item asks about its use,
+a reading, a limit or a mistake, not only its name.
+- mdsp-b: m01 ball bearing cut open · m02 tapered roller bearing cut open · m03 chain on a sprocket
+- mdsp-c: m04 Woodruff key in its shaft seat · m05 flexible jaw coupling, apart · m06 worm and worm wheel · m07 bevel gear pair
+- mdsp-d: m08 globe valve cut open · m09 gate valve cut open · m10 swing check valve cut open · m11 outside micrometer ·
+  m12 vernier caliper · m13 lathe with its main parts · m14 twist drill tip · m15 dial indicator on a stand · m16 V-belt section in its groove
 
 ## Laws, codes and safety
 Use **only** `docs/research/mechanical/laws.md` and `docs/research/mechanical/code-rules.md`:
@@ -77,7 +85,7 @@ Use **only** `docs/research/mechanical/laws.md` and `docs/research/mechanical/co
   Philippine rule. General engineering practice is fine when the item says "good practice" and the notes cover it.
 
 ## Reusing Civil and Electrical practice items (practice bank only, never mock boards)
-At most these counts, from `src/data/quizzes/{cstr,cmst,chge,emat,esas}.json` and their checks: MEMA 200, IPPE 30, MDSP 40; your
+At most these counts, from `src/data/quizzes/{cstr,cmst,chge,emat,esas}.json` and their checks: MEMA 100, IPPE 30, MDSP 40; your
 part's share is in your task. Take only items that truly fit the topic. Change construction and electrical settings to
 mechanical or general ones, give the item its new id and topic, copy and rename its check, and record it in
 `scripts/mechanical-bank/adapted/<stem>.json` (`{"mema-012": "cmst-045", ...}`).

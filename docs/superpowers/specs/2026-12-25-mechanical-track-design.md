@@ -24,7 +24,7 @@ Track `mech` in the "Engineering" group. Label "Mechanical Engineer", never "RME
 | Subject | Paper | Items | Time | Weight |
 |---|---|---|---|---|
 | `IPPE` | Industrial and Power Plant Engineering | 100 | 6 h | 35% |
-| `MEMA` | Mathematics, Economics and Basic Engineering Sciences | 100 (to confirm) | 6 h | 35% |
+| `MEMA` | Mathematics, Economics and Basic Engineering Sciences | 100 | 6 h | 35% |
 | `MDSP` | Machine Design, Materials and Shop Practice | 100 | 6 h | 30% |
 
 - Pass: 70% weighted, no paper below 50%.
@@ -48,13 +48,13 @@ Civil's hydraulic, beam, section and `plot` types, and pictures for shop tools, 
 | | IPPE | MEMA | MDSP | Total |
 |---|---|---|---|---|
 | Practice | 350 | 350 | 300 | 1,000 |
-| - of which adapted (up to) | 30 | 200 | 40 | 270 |
+| - of which adapted (up to) | 30 | 100 | 40 | 170 |
 | Mock boards (3) | 300 | 300 | 300 | 900 |
 | Flashcards | 80 | 70 | 70 | 220 |
 | Glossary | 40 | 30 | 35 | 105 |
 | True/false | 40 | 30 | 35 | 105 |
 
-- **Topic counts:** the official table wherever we can read it. For the missing parts we make an estimate from the law, the program and several review sources, and label it as our estimate on the Sources page.
+- **Topic counts:** the official 2013 tables, read in full (found after this design was written). They have no calculus, differential equations or statistics, so `MEMA` has none either; fewer items can be adapted from Civil and Electrical.
 - **Difficulty:** boards 1/2/3 carry 30/40/50% hard items, like Civil and Electrical. The official Machine Design mix is easier (63/19/18), and the page says so.
 - **Property values:** steam, refrigerant and air values a question needs are printed in the question. Python checks compute steam values from the published IAPWS formulas and air from standard psychrometric equations; refrigerant values need two sources.
 - **Design formulas:** textbooks differ on factors and conventions (allowable stresses, service factors, Lewis form factors). The question states the formula or factor to use whenever the choice changes the answer.
@@ -80,7 +80,6 @@ Certified Plant Mechanic, Professional Mechanical Engineer, boards 4 and up, mec
 
 ## 7. Risks
 
-- **Incomplete official table:** the topic split for all of Mathematics and for 76 of the 100 Power Plant items is unknown until the full PDF is found. If it arrives late, practice is topped up and board slots are adjusted before boards are written.
 - **The table is from 2013.** A newer one may exist.
 - **Design conventions:** more than one defensible answer is the likeliest kind of wrong key here. The checker solves without the key and flags it.
 - **No licensed review yet:** do not open to students before it.

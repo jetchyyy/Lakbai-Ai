@@ -40,6 +40,11 @@ const sections: LegalSection[] = [
           PRC&rsquo;s 2026 exam programs.
         </p>
         <p>
+          The Mechanical Engineering (MELE) item counts follow the tables of specifications in Resolution No. 57, Series of 2013 of the{' '}
+          <strong>Board of Mechanical Engineering</strong>, the newest we could find; times and weights follow PRC&rsquo;s August 2026 exam
+          program. We grouped the board&rsquo;s many small topics into larger ones.
+        </p>
+        <p>
           The NCLEX-RN topics follow the four Client Needs categories of the <strong>NCSBN NCLEX-RN Test Plan</strong>.
         </p>
         <p>
@@ -67,6 +72,7 @@ const sections: LegalSection[] = [
           <li><strong>Teachers (LET):</strong> RA 7836 (the Philippine Teachers Professionalization Act) and its amendment RA 9293; the Code of Ethics for Professional Teachers; education laws such as RA 9155, RA 10533 (K to 12), RA 10157, RA 10912 and RA 11476; DepEd orders and the K to 12 and MATATAG curricula from the {site('https://www.deped.gov.ph', 'Department of Education')}; CHED policies for teacher education programs from the {site('https://ched.gov.ph', 'Commission on Higher Education')}; TESDA training regulations for TLE and TVTEd; standard references on learning theories and teaching methods; and, for Filipino, the {site('https://kwf.gov.ph', 'Komisyon sa Wikang Filipino')} rules on spelling and grammar. Filipino items are written in Filipino.</li>
           <li><strong>Civil Engineering (CELE):</strong> standard engineering methods taught in civil engineering programs; the concrete and steel design rules of the National Structural Code of the Philippines (NSCP 2015), checked against the American ACI 318-14 and AISC 360 codes it is based on; ASTM test methods; and Philippine laws such as RA 11058 on construction safety. The drawings are our own, and a few pictures were made with AI.</li>
           <li><strong>Electrical Engineering and Master Electrician (REELE, RMELE):</strong> standard methods taught in electrical engineering programs; RA 7920 (the New Electrical Engineering Law), RA 11058, RA 11361 and the DOLE Occupational Safety and Health Standards; the Fire Code rules; and the Philippine Distribution and Grid Codes. <strong>We don&rsquo;t have a copy of the Philippine Electrical Code</strong>: questions on it use only rules that at least two public study or government sources agree on, in our own words. Check the current edition before you rely on a rule at work. The drawings are our own.</li>
+          <li><strong>Mechanical Engineering (MELE):</strong> standard methods taught in mechanical engineering programs; steam properties computed with the {site('https://www.iapws.org', 'IAPWS')} equations and refrigerant values from the {site('https://webbook.nist.gov/chemistry/fluid/', 'NIST Chemistry WebBook')}; RA 8495 (the Philippine Mechanical Engineering Act of 1998), the DOLE Occupational Safety and Health Standards, and the National Building Code and Fire Code rules. <strong>We don&rsquo;t have a copy of the Philippine Mechanical Engineering Code</strong>: most code questions use those government rules instead, and a few use public review materials. Check the current code before you rely on a rule at work. The drawings are our own.</li>
         </ul>
         <p>
           When we couldn&rsquo;t open an official document, we used summaries from accounting firms, law firms and news reports. This

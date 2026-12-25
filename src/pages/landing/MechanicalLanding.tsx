@@ -26,14 +26,14 @@ const NAV: ShellNavItem[] = [
 ];
 
 const FORMAT_NOTE =
-  "Hours and weights follow PRC's August 2026 program. Item counts follow the board's 2013 table of specifications; we could not confirm the Mathematics count, so 100 is our estimate. Always check PRC's latest program.";
+  "Hours and weights follow PRC's August 2026 program. Item counts follow the board's 2013 table of specifications, the newest we could find. Always check PRC's latest program.";
 
 const FEATURES: LandingFeature[] = [
   { icon: Cog, title: 'Drawings you can read', blurb: 'Steam and refrigeration cycles, plant layouts, gears, shafts and linkages drawn sharp on any screen, light or dark.' },
   { icon: Sigma, title: 'Worked solutions', blurb: 'Formulas typeset properly, with steps that go from given to formula to answer.' },
   { icon: ListChecks, title: 'Practice with explanations', blurb: 'Items for all three papers, with an explanation after every answer.', soon: true },
   { icon: Calculator, title: 'Scientific calculator', blurb: 'Trig, logs and powers inside the app. Keep practising on your PRC-allowed model too.', soon: true },
-  { icon: Timer, title: 'Timed mock boards', blurb: 'Full three-paper sets, each paper with its own timer.', soon: true },
+  { icon: Timer, title: 'Timed mock boards', blurb: 'Full three-paper sets that follow the official item count for every topic.', soon: true },
   { icon: Layers, title: 'Flashcards and glossary', blurb: 'Quick recall for formulas, terms and shop practice.', soon: true },
   { icon: CalendarCheck, title: 'Study plan', blurb: 'Turn your exam date and daily goal into a day-by-day plan.' },
   { icon: Gamepad2, title: 'Study games', blurb: 'Short, phone-friendly rounds on concepts, without long computations.' },
