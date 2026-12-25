@@ -69,8 +69,7 @@
     {
      "id": "A",
      "x": 7,
-     "y": 4.5,
-     "label": "30°C, h = 64.2, v = 0.877"
+     "y": 4.5
     }
    ],
    "paths": []
@@ -177,12 +176,12 @@
   "question": "Bunker fuel of 14° API (at 60°F) is billed by warehouse volume at ₱150 per gallon measured at 140°F. Correct the specific gravity by SGt = SG60 [1 − 0.00039(t − 60)], with t in °F, and take water as 8.33 lb/gal. Use HHV = 17,685 + 60 °API Btu/lb and SG = 141.5/(131.5 + °API). What is the cost per million Btu of HHV?",
   "options": [
    "₱1,032",
-   "₱999",
+   "₱1,000",
    "₱969",
    "₱1,081"
   ],
   "answer": 0,
-  "explanation": "Given: 14° API; t = 140°F; ₱150/gal\nFormula: SG60 = 141.5/(131.5 + API); SGt = SG60[1 − 0.00039(t − 60)]; cost = price / (lb/gal × HHV)\nSubstitution: SG60 = 0.9725; SG140 = 0.9422; 7.848 lb/gal; HHV = 18,525 Btu/lb; 145,390 Btu/gal; 150 / 145,390 × 10⁶\nAnswer: ₱1,032 per million Btu\n₱999 skips the temperature correction. ₱969 applies the correction with the wrong sign, making the oil denser when hot. ₱1,081 drops the °API term from the heating value.",
+  "explanation": "Given: 14° API; t = 140°F; ₱150/gal\nFormula: SG60 = 141.5/(131.5 + API); SGt = SG60[1 − 0.00039(t − 60)]; cost = price / (lb/gal × HHV)\nSubstitution: SG60 = 0.9725; SG140 = 0.9422; 7.848 lb/gal; HHV = 18,525 Btu/lb; 145,390 Btu/gal; 150 / 145,390 × 10⁶\nAnswer: ₱1,032 per million Btu\n₱1,000 skips the temperature correction. ₱969 applies the correction with the wrong sign, making the oil denser when hot. ₱1,081 drops the °API term from the heating value.",
   "difficulty": "medium",
   "topic": "Fuels, combustion and diesel engines",
   "reference": "Fuel oil API gravity and heating value",
@@ -400,7 +399,7 @@
       0,
       2
      ],
-     "label": "Fuel 10.0×10⁶ Btu/h"
+     "label": "Fuel"
     },
     {
      "id": "e",
@@ -436,7 +435,7 @@
       3,
       0
      ],
-     "label": "Jacket 26%, lube 5%, exhaust 28%"
+     "label": "Losses"
     }
    ],
    "links": [
@@ -668,7 +667,7 @@
  },
  {
   "id": "ippe-b01-081",
-  "question": "An R-22 window unit evaporates at 5°C and condenses at 35°C. Refrigerant leaves the condenser as saturated liquid at h = 243.1 kJ/kg, leaves the evaporator inside the room at h = 412.0 kJ/kg, and reaches the compressor at h = 421.0 kJ/kg after the suction line picks up heat outdoors. At 5°C, hf = 205.9 and hg = 406.9 kJ/kg. What useful cooling does each kg give the room?",
+  "question": "An R-22 window unit evaporates at 5°C and condenses at 35°C. Refrigerant leaves the condenser as saturated liquid at h = 243.1 kJ/kg (state 3), leaves the evaporator inside the room at h = 412.0 kJ/kg (state e), and reaches the compressor (state 1) at h = 421.0 kJ/kg after the suction line picks up heat outdoors. At 5°C, hf = 205.9 and hg = 406.9 kJ/kg. What useful cooling does each kg give the room?",
   "options": [
    "177.9 kJ/kg",
    "168.9 kJ/kg",
@@ -676,7 +675,7 @@
    "201.0 kJ/kg"
   ],
   "answer": 1,
-  "explanation": "Given: h3 = h4 = 243.1; evaporator exit 412.0; compressor inlet 421.0 kJ/kg\nFormula: useful effect = h(leaving the room) − h4\nSubstitution: 412.0 − 243.1\nAnswer: 168.9 kJ/kg\n177.9 counts heat picked up in the outdoor suction line. 163.8 stops at saturated vapor and drops the useful superheat. 201.0 is the latent heat at 5°C, hg − hf.",
+  "explanation": "Given: h3 = h4 = 243.1; room exit he = 412.0; compressor inlet h1 = 421.0 kJ/kg\nFormula: useful effect = h(leaving the room) − h4\nSubstitution: 412.0 − 243.1\nAnswer: 168.9 kJ/kg\n177.9 counts heat picked up in the outdoor suction line. 163.8 stops at saturated vapor and drops the useful superheat. 201.0 is the latent heat at 5°C, hg − hf.",
   "difficulty": "medium",
   "topic": "Refrigeration",
   "reference": "R-22 cycle: useful refrigerating effect",
@@ -688,26 +687,23 @@
    "states": [
     {
      "id": "1",
-     "x": 9.4,
-     "y": 3,
-     "label": "comp. in, 421.0"
+     "x": 9.6,
+     "y": 3
     },
     {
      "id": "e",
-     "x": 9,
-     "y": 3,
-     "label": "room exit, 412.0"
+     "x": 8.9,
+     "y": 3
     },
     {
      "id": "2",
-     "x": 9.8,
+     "x": 9.9,
      "y": 7
     },
     {
      "id": "3",
      "y": 7,
-     "on": "liquid",
-     "label": "243.1"
+     "on": "liquid"
     },
     {
      "id": "4",
@@ -741,15 +737,15 @@
  },
  {
   "id": "ippe-b01-082",
-  "question": "A high-pressure steam plant is designed with a reheater between the high and low pressure turbines. What is the main reason for reheating?",
+  "question": "A steam plant reheats to the original throttle temperature at about one quarter of the boiler pressure. A designer proposes moving the reheat point down to a very low pressure, only a few percent of boiler pressure, with the same reheat temperature and condenser pressure. What is the sound judgment?",
   "options": [
-   "To limit moisture at the turbine exhaust, with a small efficiency gain if the pressure is well chosen",
-   "To raise the boiler pressure the cycle can use, with the exhaust moisture left unchanged by it",
-   "To cut the condenser heat to nearly zero, with the exhaust leaving the turbine as dry superheat",
-   "To raise the average temperature of heat rejection, with the condenser load falling as a result"
+   "The exhaust gets drier, but the added heat has a lower average temperature, so efficiency falls",
+   "The exhaust gets wetter, but the added heat has a higher average temperature, so efficiency rises",
+   "The exhaust gets drier, and the condenser then rejects less heat per kilogram, so efficiency rises",
+   "The exhaust stays as before, but a higher boiler pressure then becomes usable, so efficiency rises"
   ],
   "answer": 0,
-  "explanation": "High boiler pressure lowers the entropy of the steam, so expansion would end very wet and erode the last blades. Reheating shifts the low pressure expansion to higher entropy and drier exhaust. Efficiency improves only slightly and only when the added heat is at a higher average temperature than the original.\nReheat does not set the boiler pressure, cannot remove the condenser rejection, and does not raise the heat rejection temperature, which is fixed by the condenser pressure.",
+  "explanation": "Reheating at a lower pressure to the same temperature puts the steam at a higher entropy, so it leaves the turbine drier or even superheated. But the reheat now starts from a much colder state, so its heat is added at a low average temperature and pulls the cycle efficiency down from the best reheat pressure.\nA drier exhaust does not mean better efficiency: its higher enthalpy makes the condenser reject more heat per kilogram, not less. The exhaust cannot get wetter or stay the same when the low pressure expansion moves to a higher entropy.",
   "difficulty": "hard",
   "topic": "Steam, gas turbine and combined cycle plants",
   "reference": "Rankine cycle: purpose of reheat",
@@ -791,11 +787,11 @@
    "unit": "in",
    "shape": {
     "kind": "rect",
-    "b": 72,
-    "h": 48
+    "b": 60,
+    "h": 36
    },
    "material": "plain",
-   "caption": "Foundation plan, 6 in beyond a 60 × 36 in bedplate"
+   "caption": "Bedplate, plan view"
   }
  },
  {
@@ -912,7 +908,7 @@
  },
  {
   "id": "ippe-b01-089",
-  "question": "Steam leaves a superheater at 11 MPa, 550°C (h = 3,491.9 kJ/kg) and reaches the turbine throttle at 9 MPa, 480°C (h = 3,336.3 kJ/kg). Actual turbine exhaust enthalpy is 2,275.0 kJ/kg, the condenser leaves saturated liquid at 10 kPa (h = 191.8 kJ/kg), and pump work is 11.1 kJ/kg to the boiler. Charge the boiler with the superheater outlet state and the turbine with the throttle state. What is the cycle thermal efficiency?",
+  "question": "Steam leaves a superheater at 11 MPa, 550°C (state a, h = 3,491.9 kJ/kg) and reaches the turbine throttle at 9 MPa, 480°C (state b, h = 3,336.3 kJ/kg). Actual turbine exhaust enthalpy is 2,275.0 kJ/kg, the condenser leaves saturated liquid at 10 kPa (h = 191.8 kJ/kg), and pump work is 11.1 kJ/kg to the boiler. Charge the boiler with the superheater outlet state and the turbine with the throttle state. What is the cycle thermal efficiency?",
   "options": [
    "33.5%",
    "31.9%",
@@ -933,14 +929,12 @@
     {
      "id": "a",
      "x": 7.6,
-     "y": 8.8,
-     "label": "SH out 11 MPa, 550°C"
+     "y": 8.8
     },
     {
      "id": "b",
      "x": 7.3,
-     "y": 8,
-     "label": "throttle 9 MPa, 480°C"
+     "y": 8
     },
     {
      "id": "2",
@@ -1102,14 +1096,12 @@
     {
      "id": "1",
      "x": 8.5,
-     "y": 1.2,
-     "label": "V1 = Vc + 450 cm³"
+     "y": 1.2
     },
     {
      "id": "2",
      "x": 2,
-     "y": 4.6,
-     "label": "Vc = 60 cm³"
+     "y": 4.6
     },
     {
      "id": "3",
