@@ -297,3 +297,204 @@ def mema_111():
 
 def mema_112():
     return 48 * tan(rad(35)) + 48 * tan(rad(20))
+
+
+def _shoelace(p):
+    return abs(sum(p[i - 1][0] * p[i][1] - p[i][0] * p[i - 1][1] for i in range(len(p)))) / 2
+
+
+def _foot(a, b, c, x, y):
+    """Distance from (x, y) to the foot of its perpendicular on ax + by = c."""
+    k = (c - a * x - b * y) / (a * a + b * b)
+    return hypot(k * a, k * b)
+
+
+def _slices(area, lo, hi, n=4000):
+    """Simpson's rule for a volume from its cross sections."""
+    h = (hi - lo) / n
+    return h / 3 * sum((1 if i in (0, n) else 4 if i % 2 else 2) * area(lo + i * h) for i in range(n + 1))
+
+
+def mema_113():
+    return abs(complex(14, 8) - complex(2, 3))
+
+
+def mema_114():
+    return (3 * -3 + 2 * 12) / 5
+
+
+def mema_115():
+    return _shoelace([(0, 0), (8, 0), (10, 5), (4, 9), (-1, 4)])
+
+
+def mema_116():
+    # A perpendicular of 2x - 5y = 10 has the form 5x + 2y = k.
+    k = 5 * 6 + 2 * 1
+    return k / 2
+
+
+def mema_117():
+    return _foot(3, 4, 150, 90, 70)
+
+
+def mema_118():
+    return _foot(6, 8, 45, 10 / 3, 0)
+
+
+def mema_119():
+    d = deg(abs(atan(3) - atan(-0.5)))
+    return min(d, 180 - d)
+
+
+def mema_120():
+    f = lambda x, y: 2 * x * x + 2 * y * y - 12 * x + 20 * y + 18
+    return _bisect(lambda r: f(3 + r, -5), 0.1, 50)
+
+
+def mema_121():
+    cx, cy = 2, 3
+    r = sqrt(12 + cx ** 2 + cy ** 2)
+    return _foot(4, 3, 67, cx, cy) - r
+
+
+def mema_122():
+    cx, cy = _solve([[2 * (7 - 1), 0], [2 * (4 - 1), 2 * (8 - 1)]], [49 - 1, 16 + 64 - 2])
+    return hypot(cx - 1, cy - 1)
+
+
+def mema_123():
+    a = 0.25 / 0.8 ** 2
+    return 1 / (4 * a)
+
+
+def mema_124():
+    a, b, c = _solve([[100, 10, 1], [100, -10, 1], [0, 0, 1]], [0, 0, 6])
+    return a * 36 + b * 6 + c
+
+
+def mema_125():
+    # A point of the parabola is as far from the focus (fx, 3) as from the directrix x = 2*2 - fx.
+    x = lambda y: (y * y - 6 * y + 25) / 8
+    return _bisect(lambda fx: hypot(x(10) - fx, 7) - (x(10) - (4 - fx)), 2.01, 20)
+
+
+def mema_126():
+    a, b = 500 / 2, 400 / 2
+    return sqrt(1 - (b / a) ** 2)
+
+
+def mema_127():
+    # String length 2a: from a pin at distance c, the end of the minor axis gives hypot(c, b) = a.
+    return 2 * _bisect(lambda c: hypot(c, 400) - 600, 0, 600)
+
+
+def mema_128():
+    return _bisect(lambda x: x ** 2 / 900 - 80 ** 2 / 3600 - 1, 30, 500)
+
+
+def mema_129():
+    x = 1e6
+    return sqrt((9 * x * x - 144) / 16) / x
+
+
+def mema_132():
+    return deg(atan2(5 * sqrt(3), -5))
+
+
+def mema_133():
+    n, p = (2, -1, 2), (3, -2, 4)
+    k = (1 - sum(a * b for a, b in zip(n, p))) / sum(a * a for a in n)
+    return sqrt(sum((k * a) ** 2 for a in n))
+
+
+def mema_134():
+    return _bisect(lambda y: hypot(2, y - 3) - hypot(8, y - 11), -50, 50)
+
+
+def mema_135():
+    return _slices(lambda z: pi * (0.3 + 0.9 * z / 1.8) ** 2, 0, 1.8)
+
+
+def mema_136():
+    return _slices(lambda z: (0.5 + 0.7 * z / 0.9) ** 2, 0, 0.9)
+
+
+def mema_137():
+    slant = hypot(0.48, 0.20)
+    return slant * 2 * pi * (0.50 + 0.30) / 2
+
+
+def mema_138():
+    return _slices(lambda z: pi * (2 ** 2 - (z - 2) ** 2), 0, 1.2)
+
+
+def mema_139():
+    # Surface of revolution of a circle: every slice dz of a sphere carries 2*pi*r*dz.
+    return _slices(lambda z: 2 * pi * sqrt(1.5 ** 2 - z * z) * (1.5 / sqrt(1.5 ** 2 - z * z)), -0.4, 0.4)
+
+
+def mema_140():
+    return 5 * _slices(lambda z: 2 * sqrt(max(0.0, 1 - (z - 1) ** 2)), 0, 0.5, 200000)
+
+
+def mema_141():
+    R, r = 150, 20
+    washer = lambda z: pi * ((R + sqrt(max(0, r * r - z * z))) ** 2 - (R - sqrt(max(0, r * r - z * z))) ** 2)
+    return _slices(washer, -r, r, 100000) / 1e6
+
+
+def mema_142():
+    n = 100000
+    return sum(90 * sin(pi * (i + 0.5) / n) for i in range(n)) / n
+
+
+def mema_143():
+    a, b, c = _solve([[0, 0, 1], [2.25, 1.5, 1], [9, 3, 1]], [12, 8, 6])
+    return _slices(lambda z: a * z * z + b * z + c, 0, 3)
+
+
+def mema_144():
+    R = (46 / 2) / cos(pi / 6)
+    return _shoelace([(R * cos(i * pi / 3), R * sin(i * pi / 3)) for i in range(6)])
+
+
+def mema_145():
+    R = 0.25 / sin(pi / 8)
+    return _shoelace([(R * cos(i * pi / 4), R * sin(i * pi / 4)) for i in range(8)])
+
+
+def mema_146():
+    return _slices(lambda t: 0.3 * sin(t) * 0.175 * sin(t) * 2, 0, pi)
+
+
+def mema_147():
+    ball = 4 / 3 * pi * 30 ** 3
+    return ball / (pi * 1.5 ** 2) / 1000
+
+
+def mema_148():
+    k = _bisect(lambda k: k ** 3 - 2, 1, 2)
+    return k * k
+
+
+def mema_149():
+    wall = pi * 3 * 4
+    return 2 * (wall + wall + pi * 1.5 ** 2) / 10
+
+
+def mema_150():
+    slant = hypot(300, 400)
+    return deg(2 * pi * 300 / slant)
+
+
+def mema_151():
+    return 7850 * 6 * pi * (0.084 ** 2 - 0.077 ** 2)
+
+
+def mema_152():
+    h = sqrt(5 ** 2 - 3 ** 2)
+    return _slices(lambda z: (6 * (1 - z / h)) ** 2, 0, h)
+
+
+def mema_153():
+    return pi * 0.6 ** 2 * 3 + 4 / 3 * pi * 0.6 ** 3
