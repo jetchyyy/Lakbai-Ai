@@ -801,5 +801,296 @@
         }
       ]
     }
+  },
+  {
+    "id": "ippe-b03-025",
+    "question": "The turbine hall of a boiling water reactor plant needs radiation shielding, while that of a pressurized water reactor plant normally does not. Why?",
+    "options": [
+      "Its turbine steam is boiled in the reactor core itself and carries short-lived activity such as nitrogen-16",
+      "Its turbine is driven by helium coolant that stays radioactive for years after each pass through the core",
+      "Its graphite moderator lets neutrons leak into the steam, which then carries them along to the turbine casing",
+      "Its highly enriched fuel gives off gamma rays strong enough to travel along the steam pipes to the turbine"
+    ],
+    "answer": 0,
+    "explanation": "In a boiling water reactor the water boils in the core and goes straight to the turbine, so activation products, mainly nitrogen-16 with a half-life of about seven seconds, travel with it. A pressurized water reactor keeps core water in a closed primary loop and drives the turbine with clean secondary steam.\nBoiling water reactors are moderated by light water, not graphite, and neutrons do not travel with steam. Their fuel is low-enriched like that of pressurized units, and radiation does not follow pipes like a fluid. They use no helium coolant.",
+    "difficulty": "easy",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Nuclear reactor types",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-026",
+    "question": "A diffused aeration blower draws $0.60\\text{ m}^3/\\text{s}$ of free air at $101.325\\text{ kPa}$ absolute. The diffusers are $4.5\\text{ m}$ below the water surface of the tank, and pipe and diffuser losses total $8.0\\text{ kPa}$. Use $g = 9.81\\text{ m/s}^2$, water density $1000\\text{ kg/m}^3$ and $k = 1.4$. What is the isentropic power of the blower?",
+    "options": [
+      "$25.2\\text{ kW}$",
+      "$23.2\\text{ kW}$",
+      "$26.8\\text{ kW}$",
+      "$31.3\\text{ kW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $V_1 = 0.60\\text{ m}^3/\\text{s}$, $p_1 = 101.325\\text{ kPa}$ abs, depth $4.5\\text{ m}$, losses $8\\text{ kPa}$\nFormula: $p_2 = p_1 + \\rho g h + \\Delta p_L$; $P = \\dfrac{k}{k-1}p_1V_1\\left[\\left(\\dfrac{p_2}{p_1}\\right)^{(k-1)/k} - 1\\right]$\nSubstitution: $p_2 = 101.325 + 44.15 + 8 = 153.47\\text{ kPa}$; $P = 3.5(101.325)(0.60)(1.5146^{0.2857} - 1)$\nAnswer: $P = 26.8\\text{ kW}$\n23.2 kW leaves out the pipe and diffuser losses. 25.2 kW is the isothermal power. 31.3 kW treats the air as incompressible, flow times pressure rise.",
+    "difficulty": "medium",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Isentropic blower power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-027",
+    "question": "An aircraft uses a bootstrap air-cycle unit: bleed air is cooled, further compressed by a small compressor, cooled again in a ram-air exchanger, then expanded in a turbine that drives that compressor. Why can the turbine outlet be colder than the ambient air, and what mainly keeps the COP below that of a vapor compression unit?",
+    "options": [
+      "Work is taken out of already-cooled high-pressure air; the cooling is only sensible and needs much compression work",
+      "The turbine throttles the air at constant enthalpy; the cooling is limited by the small Joule-Thomson effect of air",
+      "The turbine evaporates water carried by the bleed air; the cooling stops as soon as that moisture has all evaporated",
+      "The second compressor lowers the entropy of the air below ambient; the cooling is limited only by duct friction"
+    ],
+    "answer": 0,
+    "explanation": "The ram-air exchanger removes heat while the air is at high pressure. Expanding it with work output lowers its enthalpy, so it leaves far below ambient temperature. Each kilogram gives only sensible cooling, with no latent heat, and the compression work and heat rejection at high temperatures are large, so COP is low.\nA turbine extracts work and does not throttle. Evaporation is not the cooling mechanism. Compression cannot lower entropy below ambient conditions in this way; heat rejection does the lowering, and friction is not the only limit.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Air cycle refrigeration",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-028",
+    "question": "A gas turbine takes in $100\\text{ lb/s}$ of air at $60^\\circ\\text{F}$. The compressor pressure ratio is $10$ and its outlet is $640^\\circ\\text{F}$. The turbine inlet is at $1900^\\circ\\text{F}$ with the same pressure ratio, and the net shaft output is $14{,}000\\text{ hp}$. Neglect fuel mass and losses in pressure, and use $c_p = 0.24\\text{ Btu/lb}\\cdot^\\circ\\text{R}$, $k = 1.4$, $1\\text{ hp} = 0.7068\\text{ Btu/s}$ and $^\\circ\\text{R} = {}^\\circ\\text{F} + 460$. What is the turbine isentropic efficiency?",
+    "options": [
+      "$83.4\\%$",
+      "$36.2\\%$",
+      "$87.2\\%$",
+      "$78.8\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T_1 = 520$, $T_2 = 1100$, $T_3 = 2360^\\circ\\text{R}$, $r_p = 10$, $14{,}000\\text{ hp}$\nFormula: $w_t = w_{net} + w_c$; $\\eta_t = w_t/[c_p T_3(1 - r_p^{-0.2857})]$\nSubstitution: $w_c = 0.24(580) = 139.2$; $w_{net} = 14\\,000(0.7068)/100 = 98.95$; $w_t = 238.2$; ideal $= 0.24(2360)(0.4821) = 273.0\\text{ Btu/lb}$\nAnswer: $\\eta_t = 87.2\\%$\n78.8% uses the isentropic compressor work in the balance. 83.4% is the compressor efficiency. 36.2% divides only the net work by the ideal turbine work, forgetting that the turbine also drives the compressor.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Gas turbine energy balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-029",
+    "question": "A light-spring indicator card of a four-stroke diesel is shown with the card of the same engine when healthy (dashed); only the exhaust and intake strokes are plotted. What does the change indicate?",
+    "options": [
+      "Early exhaust valve closing, since trapped gas is recompressed at the end of the exhaust stroke",
+      "A restricted intake, since the suction line runs well below the healthy one throughout the stroke",
+      "Late exhaust valve opening, since the pressure falls late at the beginning of the exhaust stroke",
+      "Leaking piston rings, since both pumping lines lie closer to atmosphere than on the healthy card"
+    ],
+    "answer": 1,
+    "explanation": "A light spring magnifies the low-pressure pumping loop. Here the exhaust line matches the healthy card while the suction line is depressed over the whole stroke: air meets more resistance on the way in, as with a clogged intake filter.\nLate exhaust opening would keep the pressure high at the start of the exhaust stroke. Early closing would raise a pressure hump near top dead center. Leakage would pull both lines toward atmosphere rather than move the suction line farther from it.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Light-spring indicator diagrams",
+    "category": "theory",
+    "figure": {
+      "type": "plot",
+      "xLabel": "Cylinder volume (% from TDC to BDC)",
+      "yLabel": "Pressure (kPa abs)",
+      "series": [
+        {
+          "label": "Healthy, exhaust",
+          "dashed": true,
+          "points": [
+            [
+              0,
+              110
+            ],
+            [
+              30,
+              112
+            ],
+            [
+              70,
+              112
+            ],
+            [
+              100,
+              111
+            ]
+          ]
+        },
+        {
+          "label": "Healthy, intake",
+          "dashed": true,
+          "points": [
+            [
+              0,
+              100
+            ],
+            [
+              20,
+              92
+            ],
+            [
+              60,
+              91
+            ],
+            [
+              100,
+              95
+            ]
+          ]
+        },
+        {
+          "label": "Test, exhaust",
+          "points": [
+            [
+              0,
+              109
+            ],
+            [
+              30,
+              111
+            ],
+            [
+              70,
+              111
+            ],
+            [
+              100,
+              110
+            ]
+          ]
+        },
+        {
+          "label": "Test, intake",
+          "points": [
+            [
+              0,
+              100
+            ],
+            [
+              20,
+              72
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              100,
+              74
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-030",
+    "question": "Two lube oils of $32\\text{ cSt}$ and $220\\text{ cSt}$ are blended to get $68\\text{ cSt}$ at the same temperature. Use the blending index $I = \\log_{10}[\\log_{10}(\\nu + 0.8)]$, $\\nu$ in cSt, which mixes linearly by volume fraction. What volume fraction of the $220\\text{ cSt}$ oil is needed?",
+    "options": [
+      "$19.1\\%$",
+      "$39.1\\%$",
+      "$55.8\\%$",
+      "$44.2\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\nu_A = 32$, $\\nu_B = 220$, $\\nu_t = 68\\text{ cSt}$\nFormula: $x_B = (I_t - I_A)/(I_B - I_A)$\nSubstitution: $I_A = 0.18066$, $I_B = 0.36996$, $I_t = 0.26425$; $x_B = 0.08359/0.18930$\nAnswer: $44.2\\%$\n19.1% blends the viscosities linearly. 39.1% interpolates on a single logarithm of viscosity. 55.8% is the fraction of the 32 cSt oil.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Viscosity blending index",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-031",
+    "question": "A geothermal flash plant wants to recover more heat from the separated brine before reinjecting it, but silica limits how far it can be cooled. What is the reason, and which measure helps?",
+    "options": [
+      "Cooling deposits only calcite since silica stays dissolved; lowering the downhole pump stops this deposit",
+      "Cooling makes silica more soluble so that it attacks the casing; dosing alkali to raise the pH prevents this",
+      "Cooling releases noncondensable gases that block the well; enlarging the gas extraction system prevents this",
+      "Cooling makes dissolved silica supersaturated so that it deposits; dosing acid to lower the pH slows this"
+    ],
+    "answer": 3,
+    "explanation": "Amorphous silica is less soluble at lower temperature, so cooled brine, already concentrated by flashing, becomes supersaturated and scales pipes, exchangers and reinjection wells. Lowering the pH slows the polymerization of silica and delays deposition.\nNoncondensable gases leave mainly with the flashed steam and do not cause silica scale. Silica solubility falls, not rises, on cooling, and raising pH in that range speeds polymerization. Calcite is a different scale, typically tied to carbon dioxide loss near the flash point.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal brine scaling",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-032",
+    "question": "Over a year a generating plant has a load factor (average load over peak load) of $85\\%$ but a use factor (energy generated over installed capacity times hours in operation) of only $40\\%$. What do these figures indicate?",
+    "options": [
+      "The load is sharply peaked, but the units run near full capacity, so the installed capacity is barely large enough",
+      "The load is fairly steady, but the running units carry only a small share of their capacity, so the plant is oversized",
+      "The load is fairly steady, but the units have a poor thermal efficiency, so much of the fuel energy is wasted",
+      "The load is fairly steady, but the units stay shut most of the year, so little energy is made per installed kilowatt"
+    ],
+    "answer": 1,
+    "explanation": "A high load factor means average load is close to the peak. A low use factor means that during the hours of operation the average output is far below the installed capacity: much more capacity is installed than the peak requires.\nHours out of operation are excluded from the use factor, so long shutdowns do not explain it. A sharply peaked load would give a low load factor. Neither factor contains fuel energy, so nothing about thermal efficiency follows.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Load factor and use factor",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-033",
+    "question": "A level-to-inclined belt conveyor carries $300$ short tons per hour at $400\\text{ ft/min}$, is $200\\text{ ft}$ long and lifts the material $40\\text{ ft}$. Moving belt and idler parts weigh $50\\text{ lb/ft}$, the friction factor on moving parts plus material is $0.03$ over the $200\\text{ ft}$, and the lift acts on the material weight per foot. The motor pulley has $210^\\circ$ of contact and belt friction coefficient $0.30$, with $T_1/T_2 = e^{\\mu\\theta}$. What least slack-side tension must the takeup give to prevent slip?",
+    "options": [
+      "$649\\text{ lb}$",
+      "$483\\text{ lb}$",
+      "$724\\text{ lb}$",
+      "$2170\\text{ lb}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: material $= 600\\,000/(400 \\times 60) = 25\\text{ lb/ft}$; $L = 200$, $H = 40\\text{ ft}$; $\\theta = 210^\\circ = 3.665\\text{ rad}$\nFormula: $T_e = fL(w_b + w_m) + w_m H$; $T_2 = T_e/(e^{\\mu\\theta} - 1)$\nSubstitution: $T_e = 0.03(200)(75) + 25(40) = 1450\\text{ lb}$; $e^{1.0996} = 3.003$; $T_2 = 1450/2.003$\nAnswer: $T_2 = 724\\text{ lb}$\n483 lb divides by the tension ratio instead of the ratio less one. 649 lb leaves the material out of the friction term. 2170 lb is the tight-side tension.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Belt conveyor tensions and slip",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-034",
+    "question": "A regenerative gas turbine compresses air from $100\\text{ kPa}$ to $800\\text{ kPa}$. The air side of the regenerator loses $20\\text{ kPa}$, the combustor $24\\text{ kPa}$, and the exhaust gas side of the regenerator $6\\text{ kPa}$ before discharge to $100\\text{ kPa}$ (all absolute). Gas enters the turbine at $1300\\text{ K}$, turbine efficiency is $87\\%$, $c_p = 1.148\\text{ kJ/kg}\\cdot\\text{K}$ and $(k-1)/k = 0.25$. What is the turbine work per kilogram of gas?",
+    "options": [
+      "$526\\text{ kJ/kg}$",
+      "$515\\text{ kJ/kg}$",
+      "$579\\text{ kJ/kg}$",
+      "$504\\text{ kJ/kg}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T_3 = 1300\\text{ K}$, $\\eta_t = 0.87$, pressures as listed\nFormula: $p_{in} = 800 - 20 - 24$, $p_{out} = 100 + 6$; $w_t = c_p T_3 \\eta_t [1 - (p_{out}/p_{in})^{0.25}]$\nSubstitution: $p_{in}/p_{out} = 756/106 = 7.132$; $w_t = 1.148(1300)(0.87)(1 - 7.132^{-0.25})$\nAnswer: $504\\text{ kJ/kg}$\n526 uses the compressor pressure ratio of 8. 515 ignores the drop on the exhaust side of the regenerator. 579 is the isentropic work, without the turbine efficiency.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Regenerative gas turbine pressure losses",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-035",
+    "question": "A two-cell induced-draft cooling tower loses the fan of one cell, while water still flows equally to both cells and the plant load is unchanged. What happens to the mixed cold water temperature, and what is the better response?",
+    "options": [
+      "It rises, as the fanless cell's water is hardly cooled; restore that fan and cut load until it is back",
+      "It falls, as water in the fanless cell lingers longer in the fill; leave both cells wetted and carry on",
+      "It stays the same, as wet bulb alone fixes it; keep both cells running and raise the makeup water flow",
+      "It rises, as the fanless cell evaporates far more water; raise its blowdown and keep the load unchanged"
+    ],
+    "answer": 0,
+    "explanation": "Without the fan only weak natural draft passes through the cell, so nearly half the water returns almost as hot as it came and warms the basin mixture. Repairing the fan restores capacity; meanwhile reducing heat load keeps condensing temperature within limits.\nCooling depends on air flow, not merely on residence time. Cold water temperature depends on wet bulb, but also on air-to-water ratio and load. A fanless cell evaporates less, not more.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower cell operation",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-036",
+    "question": "A surface condenser is losing vacuum. Steam load is normal, the cooling water inlet temperature and temperature rise are unchanged, and no air leakage is found, but the terminal temperature difference has grown. What is the most likely cause?",
+    "options": [
+      "A partial drop in turbine load, which starves the tubes of steam and leaves surface area too large",
+      "Reduced cooling water flow, which lets less water take the heat so each kilogram leaves only warmer",
+      "Fouling or scale on the tubes, which resists heat flow so steam must condense at a hotter temperature",
+      "A higher wet bulb at the cooling tower, which warms the water and widens the gap at the outlet end"
+    ],
+    "answer": 2,
+    "explanation": "With the same heat load, water flow and inlet temperature, the water outlet temperature is unchanged. A larger terminal difference then means the saturation temperature, and with it the pressure, has risen: the overall heat transfer coefficient has fallen, typically from fouling.\nLess water flow would raise the temperature rise. A higher wet bulb raises the inlet water temperature, which did not change. A load drop would improve vacuum and reduce the terminal difference.",
+    "difficulty": "hard",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Condenser performance diagnosis",
+    "category": "theory"
   }
 ]
