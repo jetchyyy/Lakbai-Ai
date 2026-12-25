@@ -264,3 +264,120 @@ def ippe_128():
 
 def ippe_133():
     return 1200 * (95 - 75) / (0.68 + 0.80 + 11.0 + 0.45 + 0.17)
+
+
+def ippe_134():
+    vs, vd = 0.075 / (pi * 0.1 ** 2), 0.075 / (pi * 0.075 ** 2)
+    head = (345 + 28) / 9.81 + 0.6 + (vd ** 2 - vs ** 2) / (2 * 9.81)
+    return 9.81 * 0.075 * head / (0.74 * 0.91)
+
+def ippe_135():
+    head = (47 + 150 / 9.81 + 6.5) - 12
+    return 9.81 * 0.040 * head / 0.72
+
+def ippe_136():
+    water_hp = 850 * 140 / 3960
+    return water_hp / 0.76
+
+def ippe_137():
+    return 25 * (1450 / 1750) ** 3
+
+def ippe_138():
+    return (12 ** 2 * 130 / 160) ** 0.5
+
+def ippe_139():
+    g = 971.8 * 9.81 / 1000
+    return 101.325 / g - 47.4 / g + 3.5 - 1.2
+
+def ippe_140():
+    g = 995.7 * 9.81 / 1000
+    return (89.9 - 4.25) / g - 0.9 - (4.2 + 0.6)
+
+def ippe_141():
+    return 1750 * 2400 ** 0.5 / (180 / 3) ** 0.75
+
+def ippe_142():
+    lo, hi = 0.0, 150.0
+    for _ in range(80):
+        q = (lo + hi) / 2
+        if 50 - 0.008 * (q / 2) ** 2 > 15 + 0.004 * q * q:
+            lo = q
+        else:
+            hi = q
+    return q
+
+def ippe_143():
+    lo, hi = 0.0, 900.0
+    for _ in range(80):
+        q = (lo + hi) / 2
+        if 110 - 0.00012 * q * q > 25 + 50 * (q / 500) ** 2:
+            lo = q
+        else:
+            hi = q
+    return q
+
+def ippe_144():
+    water = 9.81 * 0.060
+    before = water * 38 / 0.68 / 0.92
+    after = water * 24 / 0.76 / 0.92 / 0.96
+    return 5000 * 11 * (before - after)
+
+def ippe_148():
+    air_hp = 18000 * 3.5 / 6356
+    return 100 * air_hp / 14.2
+
+def ippe_149():
+    return (85 / 1000) * 1000 / 1.15
+
+def ippe_150():
+    density_ratio = (20 + 273.15) / (180 + 273.15)
+    return 42 * density_ratio
+
+def ippe_151():
+    speed = 900 * 15000 / 12000
+    return 2.0 * (speed / 900) ** 2
+
+def ippe_152():
+    total = 900 + 0.5 * 1.2 * 16 ** 2
+    return 7.5 * total / 0.68 / 1000
+
+def ippe_153():
+    n, steps = 1.30, 20000
+    w, p_prev = 0.0, 100.0
+    for k in range(1, steps + 1):
+        p = 100 * 8 ** (k / steps)
+        mid = (p + p_prev) / 2
+        w += 0.12 * (100 / mid) ** (1 / n) * (p - p_prev)
+        p_prev = p
+    return w
+
+def ippe_154():
+    swept_per_unit = 1.0
+    intake = swept_per_unit * (1 + 0.05) - 0.05 * 7 ** (1 / 1.32)
+    displacement = 0.10 / intake
+    return 1000 * (displacement * 4 / pi / 10) ** (1 / 3)
+
+def ippe_155():
+    n = 1.3
+    work = lambda a, b, v: n / (n - 1) * a * v * ((b / a) ** ((n - 1) / n) - 1)
+    best = min(work(100, px, 0.15) + work(px, 900, 0.15 * 100 / px) for px in (200 + 0.1 * k for k in range(2000)))
+    return work(100, 900, 0.15) - best
+
+def ippe_156():
+    steps = 20000
+    w, prev = 0.0, 98.0
+    for k in range(1, steps + 1):
+        p = 98 + (690 - 98) * k / steps
+        w += 98 * (8.5 / 60) / ((p + prev) / 2) * (p - prev)
+        prev = p
+    return 100 * w / 38
+
+def ippe_157():
+    mass_like = (800 + 100) * 1.60 / (40 + 273.15)
+    return mass_like * (25 + 273.15) / 100
+
+def ippe_158():
+    return 540 * ((110 + 14.7) / 14.7) ** (0.35 / 1.35) - 460
+
+def ippe_161():
+    return 6.0 * 144 * 1200 / 0.68 / 33000
