@@ -1,0 +1,1729 @@
+[
+  {
+    "id": "mdsp-145",
+    "question": "A single-start square-thread screw of a screw jack has a mean diameter $d_m = 36\\text{ mm}$ and a lead $l = 8\\text{ mm}$. The thread friction coefficient is $0.12$. The load rests on a thrust collar with mean diameter $d_c = 60\\text{ mm}$ and friction coefficient $0.08$. Using $T = \\dfrac{F d_m}{2}\\,\\dfrac{l + \\pi f d_m}{\\pi d_m - f l} + \\dfrac{f_c F d_c}{2}$, what torque raises a $20\\text{ kN}$ load?",
+    "options": [
+      "$117\\text{ N·m}$",
+      "$65.6\\text{ N·m}$",
+      "$69.3\\text{ N·m}$",
+      "$73.5\\text{ N·m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = 20\\,000\\text{ N}$; $d_m = 36$, $l = 8$, $d_c = 60\\text{ mm}$; $f = 0.12$, $f_c = 0.08$\nFormula: $T = T_{thread} + T_{collar}$ with the formula in the stem\nSubstitution: $T_{thread} = 360\\,000\\,\\dfrac{8 + 13.57}{113.10 - 0.96} = 69\\,250\\text{ N}\\cdot\\text{mm}$; $T_{collar} = 0.08(20\\,000)(30) = 48\\,000\\text{ N}\\cdot\\text{mm}$\nAnswer: $T = 117\\text{ N}\\cdot\\text{m}$\n69.3 leaves out the collar. 65.6 changes the signs, which is the lowering case. 73.5 ignores thread friction and keeps only $Fl/2\\pi$ plus the collar.",
+    "difficulty": "hard",
+    "topic": "Screws, rivets and welds",
+    "reference": "Power screws: torque to raise a load with collar friction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-146",
+    "question": "A double-start square-thread screw has a pitch of $6\\text{ mm}$ and a mean diameter of $27\\text{ mm}$. Neglect collar friction. What is the smallest thread friction coefficient that makes the screw self-locking?",
+    "options": [
+      "$0.444$",
+      "$0.071$",
+      "$0.141$",
+      "$0.127$"
+    ],
+    "answer": 2,
+    "explanation": "Given: 2 starts; $p = 6\\text{ mm}$; $d_m = 27\\text{ mm}$\nFormula: self-locking when $f \\ge \\tan\\lambda = \\dfrac{l}{\\pi d_m}$, $l = 2p$\nSubstitution: $f = \\dfrac{12}{\\pi(27)}$\nAnswer: $f = 0.141$\n0.071 uses the pitch as the lead. 0.444 leaves out $\\pi$. 0.127 uses the major diameter $27 + p/2 = 30\\text{ mm}$ in place of the mean diameter.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Power screws: self-locking condition",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-147",
+    "question": "An Acme-thread lead screw (half thread angle $\\alpha = 14.5^\\circ$) has a mean diameter of $22\\text{ mm}$, a single-start lead of $5\\text{ mm}$ and a friction coefficient of $0.15$. Using $T = \\dfrac{F d_m}{2}\\,\\dfrac{l + \\pi f d_m \\sec\\alpha}{\\pi d_m - f l \\sec\\alpha}$ and neglecting the collar, what is the efficiency when raising a load?",
+    "options": [
+      "$32.2\\%$",
+      "$46.7\\%$",
+      "$29.3\\%$",
+      "$31.5\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $d_m = 22$, $l = 5\\text{ mm}$; $f = 0.15$; $\\alpha = 14.5^\\circ$\nFormula: $\\eta = \\dfrac{Fl}{2\\pi T}$\nSubstitution: $\\sec\\alpha = 1.0329$; $T/F = 11\\,\\dfrac{5 + 10.71}{69.12 - 0.775} = 2.528\\text{ mm}$; $\\eta = \\dfrac{5}{2\\pi(2.528)}$\nAnswer: $\\eta = 31.5\\%$\n32.2% drops $\\sec\\alpha$ and treats the thread as square. 46.7% divides the useful work by the friction torque alone, $\\eta = l/(\\pi d_m f \\sec\\alpha)$. 29.3% uses the full $29^\\circ$ thread angle for $\\alpha$.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Power screws: efficiency of an Acme thread",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-148",
+    "question": "The cap screws of a gearbox cover are M16 and must each be tightened to a preload of $60\\text{ kN}$. With $T = K F_i d$ and $K = 0.20$, what wrench torque is needed?",
+    "options": [
+      "$960\\text{ N·m}$",
+      "$96\\text{ N·m}$",
+      "$192\\text{ N·m}$",
+      "$384\\text{ N·m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F_i = 60\\,000\\text{ N}$; $d = 0.016\\text{ m}$; $K = 0.20$\nFormula: $T = K F_i d$\nSubstitution: $T = 0.20(60\\,000)(0.016)$\nAnswer: $T = 192\\text{ N}\\cdot\\text{m}$\n960 leaves out $K$, giving $F_i d$. 96 uses the radius for $d$. 384 applies $K = 0.40$, twice the given value.",
+    "difficulty": "easy",
+    "topic": "Screws, rivets and welds",
+    "reference": "Bolted joints: torque and preload",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-149",
+    "question": "An M20 × 2.5 bolt on a coupling is tightened dry to $300\\text{ N}\\cdot\\text{m}$. Take $T = 0.20 F_i d$ and the tensile stress area $A_t = \\dfrac{\\pi}{4}(d - 0.9382p)^2$. What tensile stress does the tightening put in the bolt?",
+    "options": [
+      "$333\\text{ MPa}$",
+      "$306\\text{ MPa}$",
+      "$239\\text{ MPa}$",
+      "$245\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T = 300\\,000\\text{ N}\\cdot\\text{mm}$; $d = 20$, $p = 2.5\\text{ mm}$; $K = 0.20$\nFormula: $F_i = \\dfrac{T}{K d}$; $\\sigma = \\dfrac{F_i}{A_t}$\nSubstitution: $F_i = 75\\,000\\text{ N}$; $A_t = \\dfrac{\\pi}{4}(17.65)^2 = 244.8\\text{ mm}^2$\nAnswer: $\\sigma = 306\\text{ MPa}$\n239 uses the nominal area $\\pi(20)^2/4$. 245 gives the stress area in $\\text{mm}^2$, not the stress. 333 uses the thread root diameter $d - 1.2269p$.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Bolted joints: tensile stress area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-150",
+    "question": "A bearing cap bolt is preloaded to $45\\text{ kN}$. The joint stiffness factor is $C = k_b/(k_b + k_m) = 0.25$. What external tensile load per bolt just separates the clamped faces?",
+    "options": [
+      "$36.0\\text{ kN}$",
+      "$60.0\\text{ kN}$",
+      "$45.0\\text{ kN}$",
+      "$180\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F_i = 45\\text{ kN}$; $C = 0.25$\nFormula: members keep $F_m = F_i - (1 - C)P$; separation when $F_m = 0$\nSubstitution: $P = \\dfrac{45}{1 - 0.25}$\nAnswer: $P = 60.0\\text{ kN}$\n180 divides the preload by $C$, the share the bolt takes. 45.0 assumes the faces part when the load equals the preload, as if the bolt did not stretch. 36.0 divides by $1 + C$ in place of $1 - C$.",
+    "difficulty": "hard",
+    "topic": "Screws, rivets and welds",
+    "reference": "Bolted joints: joint stiffness and separation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-151",
+    "question": "A single-riveted lap joint joins two $10\\text{ mm}$ plates with rivets at a pitch of $60\\text{ mm}$; rivets and holes are $20\\text{ mm}$ in diameter. Allowable stresses are $80\\text{ MPa}$ in rivet shear, $160\\text{ MPa}$ in bearing and $100\\text{ MPa}$ in plate tension. What is the efficiency of the joint?",
+    "options": [
+      "$66.7\\%$",
+      "$41.9\\%$",
+      "$83.8\\%$",
+      "$53.3\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p = 60$, $t = 10$, $d = 20\\text{ mm}$; $\\tau = 80$, $\\sigma_c = 160$, $\\sigma_t = 100\\text{ MPa}$; one rivet per pitch, single shear\nFormula: $P_s = \\tau\\dfrac{\\pi d^2}{4}$; $P_c = \\sigma_c d t$; $P_t = \\sigma_t (p - d)t$; $\\eta = \\dfrac{\\min}{\\sigma_t p t}$\nSubstitution: $P_s = 25.1$, $P_c = 32.0$, $P_t = 40.0\\text{ kN}$; solid plate $= 60.0\\text{ kN}$\nAnswer: $\\eta = 25.1/60.0 = 41.9\\%$\n66.7% checks only plate tearing. 53.3% uses bearing as the weakest mode. 83.8% counts two shear planes, which a lap joint does not have.",
+    "difficulty": "hard",
+    "topic": "Screws, rivets and welds",
+    "reference": "Riveted joints: efficiency of a lap joint",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 180,
+        "height": 100,
+        "label": "10 mm plates, lapped; 20 mm rivets"
+      },
+      "bolts": [
+        {
+          "x": 30,
+          "y": 50
+        },
+        {
+          "x": 90,
+          "y": 50
+        },
+        {
+          "x": 150,
+          "y": 50
+        }
+      ],
+      "load": {
+        "x": 90,
+        "y": 100,
+        "dir": "up",
+        "label": "P"
+      }
+    }
+  },
+  {
+    "id": "mdsp-152",
+    "question": "A butt joint with two cover straps has two rivets per pitch length on each side. Main plate thickness is $16\\text{ mm}$, pitch $90\\text{ mm}$, and rivet and hole diameter $23\\text{ mm}$. Each rivet is in double shear (count two full shear areas). Allowables: shear $90\\text{ MPa}$, bearing $180\\text{ MPa}$, plate tension $110\\text{ MPa}$. What load per pitch length can the joint carry?",
+    "options": [
+      "$132\\text{ kN}$",
+      "$74.8\\text{ kN}$",
+      "$150\\text{ kN}$",
+      "$118\\text{ kN}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p = 90$, $t = 16$, $d = 23\\text{ mm}$; $n = 2$ rivets, double shear\nFormula: $P_s = 2n\\tau\\dfrac{\\pi d^2}{4}$; $P_c = n\\sigma_c d t$; $P_t = \\sigma_t (p - d)t$\nSubstitution: $P_s = 149.6$, $P_c = 132.5$, $P_t = 117.9\\text{ kN}$\nAnswer: the smallest, $118\\text{ kN}$ (plate tearing governs)\n132 is the bearing value and 150 the rivet shear value, neither of which is the weakest. 74.8 counts single shear only.",
+    "difficulty": "hard",
+    "topic": "Screws, rivets and welds",
+    "reference": "Riveted joints: governing strength of a butt joint",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-153",
+    "question": "A lug is welded to a machine frame with two equal $8\\text{ mm}$ fillet welds that together resist a $120\\text{ kN}$ load parallel to them. The allowable shear stress on the throat (throat $= 0.707h$) is $96\\text{ MPa}$. What length of each weld is required?",
+    "options": [
+      "$55.2\\text{ mm}$",
+      "$78.1\\text{ mm}$",
+      "$111\\text{ mm}$",
+      "$221\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P = 120\\,000\\text{ N}$; $h = 8\\text{ mm}$; $\\tau = 96\\text{ MPa}$; 2 welds\nFormula: $P = 0.707 h (2L) \\tau$\nSubstitution: $L = \\dfrac{120\\,000}{0.707(8)(2)(96)}$\nAnswer: $L = 111\\text{ mm}$ each\n221 puts the whole load on one weld. 55.2 multiplies the load by 0.707 instead of dividing by it. 78.1 uses the leg for two welds.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Welded joints: fillet weld length",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 200,
+        "height": 100,
+        "label": "Lug on frame"
+      },
+      "welds": [
+        {
+          "x1": 20,
+          "y1": 10,
+          "x2": 140,
+          "y2": 10,
+          "label": "8 mm fillet, L = ?"
+        },
+        {
+          "x1": 20,
+          "y1": 90,
+          "x2": 140,
+          "y2": 90,
+          "label": "8 mm fillet, L = ?"
+        }
+      ],
+      "load": {
+        "x": 200,
+        "y": 50,
+        "dir": "right",
+        "label": "120 kN"
+      }
+    }
+  },
+  {
+    "id": "mdsp-154",
+    "question": "A machine-frame brace made of a steel angle is fillet welded along the two edges of its $100\\text{ mm}$ leg. Its centroidal axis is $36\\text{ mm}$ from the heel. The $8\\text{ mm}$ welds (throat $0.707h$, allowable shear $110\\text{ MPa}$) carry an axial load of $250\\text{ kN}$ along the centroidal axis. How long should the heel weld be so that the weld group is not eccentric to the load?",
+    "options": [
+      "$257\\text{ mm}$",
+      "$226\\text{ mm}$",
+      "$145\\text{ mm}$",
+      "$201\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 250\\text{ kN}$; leg $100\\text{ mm}$, centroid $36\\text{ mm}$ from heel; $h = 8\\text{ mm}$; $\\tau = 110\\text{ MPa}$\nFormula: $L = \\dfrac{P}{0.707 h \\tau}$; $L_{heel}(36) = L_{toe}(64)$\nSubstitution: $L = \\dfrac{250\\,000}{0.707(8)(110)} = 401.8\\text{ mm}$; $L_{heel} = 401.8(64/100)$\nAnswer: $L_{heel} = 257\\text{ mm}$\n145 is the toe weld. 201 splits the total equally. 226 multiplies the total by $36/64$ instead of $64/100$.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Welded joints: balanced welds on an angle",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 320,
+        "height": 100,
+        "label": "Angle leg, 100 mm wide; centroid 36 mm from heel"
+      },
+      "welds": [
+        {
+          "x1": 80,
+          "y1": 0,
+          "x2": 260,
+          "y2": 0,
+          "label": "Heel weld"
+        },
+        {
+          "x1": 80,
+          "y1": 100,
+          "x2": 260,
+          "y2": 100,
+          "label": "Toe weld"
+        }
+      ],
+      "load": {
+        "x": 320,
+        "y": 36,
+        "dir": "right",
+        "label": "250 kN"
+      }
+    }
+  },
+  {
+    "id": "mdsp-155",
+    "question": "A motor bracket is welded to a column by two horizontal fillet welds, each $100\\text{ mm}$ long and $160\\text{ mm}$ apart vertically. A $25\\text{ kN}$ vertical load acts $250\\text{ mm}$ to the right of the weld group centroid. Treating the welds as lines, $J = 2\\left(\\dfrac{L^3}{12} + L\\dfrac{h^2}{4}\\right)$. What is the largest resultant force per millimetre of weld?",
+    "options": [
+      "$533\\text{ N/mm}$",
+      "$408\\text{ N/mm}$",
+      "$357\\text{ N/mm}$",
+      "$486\\text{ N/mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 100$, $h = 160\\text{ mm}$; $P = 25\\,000\\text{ N}$; $e = 250\\text{ mm}$\nFormula: $f_v = P/2L$; $f_x = My/J$, $f_y = Mx/J$; $f = \\sqrt{f_x^2 + (f_v + f_y)^2}$\nSubstitution: $J = 1.4467\\times10^6\\text{ mm}^3$; $M = 6.25\\times10^6\\text{ N}\\cdot\\text{mm}$; $f_v = 125$; $f_x = 345.6$, $f_y = 216.0\\text{ N/mm}$\nAnswer: $f = \\sqrt{345.6^2 + 341^2} = 486\\text{ N/mm}$\n408 is the torsion part alone. 533 adds the direct and torsion values as scalars. 357 is at the far end of the welds, where the vertical parts oppose.",
+    "difficulty": "hard",
+    "topic": "Screws, rivets and welds",
+    "reference": "Welded joints: eccentric weld group",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 340,
+        "height": 200
+      },
+      "welds": [
+        {
+          "x1": 20,
+          "y1": 20,
+          "x2": 120,
+          "y2": 20,
+          "label": "100 mm"
+        },
+        {
+          "x1": 20,
+          "y1": 180,
+          "x2": 120,
+          "y2": 180,
+          "label": "100 mm"
+        }
+      ],
+      "load": {
+        "x": 320,
+        "y": 100,
+        "dir": "down",
+        "label": "25 kN, 250 mm from centroid"
+      }
+    }
+  },
+  {
+    "id": "mdsp-156",
+    "question": "A pillow-block bracket is held by four $16\\text{ mm}$ bolts at $x = \\pm75\\text{ mm}$, $y = \\pm50\\text{ mm}$ from the group centroid. An $18\\text{ kN}$ downward load acts $300\\text{ mm}$ to the right of the centroid. Use the elastic method for a rigid bracket, with the shank area resisting shear. What is the largest bolt shear stress?",
+    "options": [
+      "$74.5\\text{ MPa}$",
+      "$93.9\\text{ MPa}$",
+      "$22.4\\text{ MPa}$",
+      "$96.9\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 18\\,000\\text{ N}$; $e = 300\\text{ mm}$; 4 bolts, $d = 16\\text{ mm}$\nFormula: $F_v = P/4$; $F_x = \\dfrac{Pe\\,y}{\\Sigma(x^2+y^2)}$, $F_y = \\dfrac{Pe\\,x}{\\Sigma(x^2+y^2)}$; $\\tau = R/A$\nSubstitution: $\\Sigma = 32\\,500\\text{ mm}^2$; $F_v = 4.50$, $F_x = 8.31$, $F_y = 12.46\\text{ kN}$; $R = \\sqrt{8.31^2 + 16.96^2} = 18.89\\text{ kN}$; $A = 201.1\\text{ mm}^2$\nAnswer: $\\tau = 93.9\\text{ MPa}$\n74.5 leaves out the direct shear. 96.9 adds the torsional force and direct shear arithmetically. 22.4 counts only the direct shear.",
+    "difficulty": "hard",
+    "topic": "Screws, rivets and welds",
+    "reference": "Bolted joints: eccentrically loaded bolt group",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 420,
+        "height": 180
+      },
+      "boltDia": 16,
+      "bolts": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 180,
+          "y": 40
+        },
+        {
+          "x": 30,
+          "y": 140
+        },
+        {
+          "x": 180,
+          "y": 140
+        }
+      ],
+      "load": {
+        "x": 405,
+        "y": 90,
+        "dir": "down",
+        "label": "18 kN"
+      }
+    }
+  },
+  {
+    "id": "mdsp-157",
+    "question": "A round steel shaft of $80\\text{ mm}$ diameter is welded to a plate by a $6\\text{ mm}$ fillet all around. It transmits a torque of $4\\text{ kN}\\cdot\\text{m}$. Treat the weld as a thin ring of diameter $80\\text{ mm}$ with throat $0.707h$. What is the shear stress in the weld throat?",
+    "options": [
+      "$188\\text{ MPa}$",
+      "$93.8\\text{ MPa}$",
+      "$66.3\\text{ MPa}$",
+      "$46.9\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T = 4\\times10^6\\text{ N}\\cdot\\text{mm}$; $d = 80\\text{ mm}$; $h = 6\\text{ mm}$\nFormula: $\\tau = \\dfrac{T/r}{\\pi d (0.707h)} = \\dfrac{2T}{\\pi d^2 (0.707h)}$\nSubstitution: $\\tau = \\dfrac{8\\times10^6}{\\pi(6400)(4.242)}$\nAnswer: $\\tau = 93.8\\text{ MPa}$\n66.3 uses the leg $h$ as the throat. 46.9 uses the diameter instead of the radius as the lever arm. 188 doubles it by taking the radius as a quarter of the diameter.",
+    "difficulty": "hard",
+    "topic": "Screws, rivets and welds",
+    "reference": "Welded joints: circumferential fillet in torsion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-158",
+    "question": "For the same friction coefficient and lead, which power screw thread form wastes the least work to friction?",
+    "options": [
+      "Metric V thread with a 30° half angle",
+      "Acme thread with a 14.5° half angle",
+      "Unified thread with a 30° half angle",
+      "Square thread with a zero flank angle"
+    ],
+    "answer": 3,
+    "explanation": "The effective friction is $f \\sec\\alpha$, so the smallest half angle gives the least friction torque: the square thread.\nThe Acme thread is easier to cut and can take a split nut, but its flank angle adds some friction. The unified and metric V threads have the largest angle and suit fastening, where friction is wanted.",
+    "difficulty": "easy",
+    "topic": "Screws, rivets and welds",
+    "reference": "Power screws: thread forms",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mdsp-159",
+    "question": "A welder is told to use an E7018 electrode on a machine base. What does the \"70\" in that designation state?",
+    "options": [
+      "Maximum welding current for the electrode, about 70 amperes",
+      "Minimum tensile strength of the weld metal, about 70 ksi",
+      "Carbon content of the core wire, about 0.70 percent",
+      "Minimum yield strength of the weld metal, about 70 MPa"
+    ],
+    "answer": 1,
+    "explanation": "In the AWS E-series the first two digits of a four-digit number give the minimum tensile strength of the deposited metal in ksi, so E70 means about 70 ksi (480 MPa).\nThe number is a tensile value, not a yield value in MPa. The last two digits (18) describe the coating, current and position, and no digit states carbon content or an amperage limit.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "AWS electrode classification",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-160",
+    "question": "A connecting rod bolt is subjected to a load that varies every revolution. Why does a high initial tightening, with a soft gasket avoided, lengthen its fatigue life?",
+    "options": [
+      "The bolt then reaches yield, which removes the stress raisers at every thread root",
+      "The bolt then carries the whole load swing, but at a much lower mean stress than before",
+      "The bolt then feels only part of each load swing, since the clamped parts take the rest",
+      "The bolt then stops stretching altogether, so no alternating stress can act in it"
+    ],
+    "answer": 2,
+    "explanation": "While the faces stay clamped, the bolt picks up only the fraction $C$ of each external load swing, and stiff members (no soft gasket) make $C$ small, so the alternating stress is small.\nThe bolt does not carry the whole swing, and preload raises rather than lowers the mean stress. Yielding does not remove thread-root notches, and the bolt still stretches slightly, so some alternating stress remains.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Bolted joints: preload and fatigue",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mdsp-161",
+    "question": "A riveted lap joint fails by the plate crushing against the rivets, while the rivets and the net section of the plate are still sound. Which change raises its strength most directly?",
+    "options": [
+      "Using a stronger rivet steel in shear with the same plates",
+      "Using thicker plates with the same rivet diameter and pitch",
+      "Punching larger clearance holes around the same rivets",
+      "Using a longer rivet pitch with the same plates and rivets"
+    ],
+    "answer": 1,
+    "explanation": "Bearing strength is $n\\sigma_c d t$, so more plate thickness (or a larger rivet) raises it directly.\nA longer pitch only adds net section in tension. Stronger rivet shear does not help when bearing governs. Larger clearance holes reduce net section and let the rivet seat on a smaller area.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Riveted joints: failure modes",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mdsp-162",
+    "question": "A cylinder head with a $10\\text{ in}$ diameter gasket circle holds $250\\text{ psi}$ gauge pressure. It is fastened by 3/4-10 UNC bolts, and each bolt may carry no more than $8000\\text{ psi}$ of stress from the pressure load, on the area $A_t = \\dfrac{\\pi}{4}\\left(d - \\dfrac{0.9743}{n}\\right)^2$. How many bolts are needed at least?",
+    "options": [
+      "$8\\text{ bolts}$",
+      "$30\\text{ bolts}$",
+      "$6\\text{ bolts}$",
+      "$10\\text{ bolts}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $p = 250\\text{ psi}$; $D = 10\\text{ in}$; $d = 0.75\\text{ in}$, $n = 10$; $\\sigma = 8000\\text{ psi}$\nFormula: $W = p\\dfrac{\\pi D^2}{4}$; $N = \\dfrac{W}{\\sigma A_t}$\nSubstitution: $W = 19\\,635\\text{ lb}$; $A_t = 0.3345\\text{ in}^2$; $N = 19\\,635/2676 = 7.34$\nAnswer: round up to $8$ bolts\n6 uses the nominal area $\\pi(0.75)^2/4$, giving 5.56. 10 uses $pD^2$ without $\\pi/4$. 30 takes $10\\text{ in}$ as the radius of the gasket circle.",
+    "difficulty": "medium",
+    "topic": "Screws, rivets and welds",
+    "reference": "Bolted joints: bolts on a pressure cover",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-163",
+    "question": "A main power-transmitting shaft of $2.5\\text{ in}$ diameter runs at $300\\text{ rpm}$. Using the Philippine code short formula for that class of shaft, $P = \\dfrac{D^3 N}{80}$ ($P$ in hp, $D$ in in), what power can it transmit?",
+    "options": [
+      "$87.6\\text{ hp}$",
+      "$123\\text{ hp}$",
+      "$23.4\\text{ hp}$",
+      "$58.6\\text{ hp}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 2.5\\text{ in}$; $N = 300\\text{ rpm}$; main shaft\nFormula: $P = D^3 N/80$\nSubstitution: $P = (2.5)^3(300)/80$\nAnswer: $P = 58.6\\text{ hp}$\n87.6 uses the divisor 53.5 for a line shaft and 123 the divisor 38 for short shafts. 23.4 squares the diameter.",
+    "difficulty": "easy",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Shaft short formula for main power-transmitting shafts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-164",
+    "question": "A line shaft carrying several pulleys must transmit $30\\text{ hp}$ at $250\\text{ rpm}$. Use $P = \\dfrac{D^3 N}{53.5}$ ($P$ in hp, $D$ in in) and pick the next larger commercial size from: 1-11/16, 1-15/16, 2-3/16 and 2-11/16 in. Which size is required?",
+    "options": [
+      "$2.6875\\text{ in}$",
+      "$1.9375\\text{ in}$",
+      "$1.6875\\text{ in}$",
+      "$2.1875\\text{ in}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 30\\text{ hp}$; $N = 250\\text{ rpm}$; line shaft with pulleys\nFormula: $D = \\sqrt[3]{53.5 P/N}$\nSubstitution: $D = \\sqrt[3]{53.5(30)/250} = 1.859\\text{ in}$\nAnswer: next larger size $1\\text{-}15/16 = 1.9375\\text{ in}$\n2.1875 comes from the main-shaft divisor 80 ($2.125\\text{ in}$). 1.6875 comes from the short-shaft divisor 38 ($1.658\\text{ in}$). 2.6875 comes from taking a square root, $2.53\\text{ in}$, in place of the cube root.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Shaft short formula for line shafts and commercial sizes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-165",
+    "question": "The shaft shown has $S_y = 380\\text{ MPa}$ and $S_u = 600\\text{ MPa}$. At the critical section, which has a keyway, $M = 600\\text{ N}\\cdot\\text{m}$ and $T = 900\\text{ N}\\cdot\\text{m}$, with $K_b = 1.5$ and $K_t = 1.0$. By the ASME code, $\\tau_a$ is the smaller of $0.30S_y$ and $0.18S_u$, times $0.75$ for the keyway, and $d^3 = \\dfrac{16}{\\pi \\tau_a}\\sqrt{(K_bM)^2 + (K_tT)^2}$. What is the minimum diameter?",
+    "options": [
+      "$39.2\\text{ mm}$",
+      "$40.8\\text{ mm}$",
+      "$38.4\\text{ mm}$",
+      "$43.1\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $S_y = 380$, $S_u = 600\\text{ MPa}$; $M = 600$, $T = 900\\text{ N}\\cdot\\text{m}$; $K_b = 1.5$, $K_t = 1.0$\nFormula: the ASME equation in the stem\nSubstitution: $\\tau_a = \\min(114, 108)(0.75) = 81\\text{ MPa}$; $\\sqrt{900^2 + 900^2} = 1272.8\\text{ N}\\cdot\\text{m}$; $d^3 = \\dfrac{16(1\\,272\\,800)}{\\pi(81)}$\nAnswer: $d = 43.1\\text{ mm}$\n39.2 leaves out the keyway factor. 40.8 omits $K_b$ on the moment. 38.4 designs for torque alone.",
+    "difficulty": "hard",
+    "topic": "Shafts, keys and couplings",
+    "reference": "ASME code equation for shafts",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "unit": "mm",
+      "layout": {
+        "kind": "shaft",
+        "length": 600,
+        "bearings": [
+          {
+            "at": 50,
+            "label": "A"
+          },
+          {
+            "at": 550,
+            "label": "B"
+          }
+        ],
+        "wheels": [
+          {
+            "at": 300,
+            "size": 200,
+            "label": "Gear"
+          }
+        ],
+        "torques": [
+          {
+            "at": 300,
+            "label": "900 N·m"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-166",
+    "question": "A shaft steel has $S_y = 448\\text{ MPa}$ and $S_u = 621\\text{ MPa}$. Under the ASME code, the allowable shear stress is the smaller of $0.30S_y$ and $0.18S_u$, reduced to $75\\%$ where a keyway is present. What allowable applies at a keyed section?",
+    "options": [
+      "$83.8\\text{ MPa}$",
+      "$60.5\\text{ MPa}$",
+      "$112\\text{ MPa}$",
+      "$101\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $S_y = 448$, $S_u = 621\\text{ MPa}$; keyway\nFormula: $\\tau_a = 0.75\\min(0.30S_y,\\ 0.18S_u)$\nSubstitution: $0.30(448) = 134.4$; $0.18(621) = 111.8$; $\\tau_a = 0.75(111.8)$\nAnswer: $\\tau_a = 83.8\\text{ MPa}$\n112 forgets the keyway reduction. 101 takes the yield-based value although it is larger. 60.5 applies 0.18 to $S_y$ instead of $S_u$.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "ASME allowable shear stress for shafting",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-167",
+    "question": "A $50\\text{ mm}$ solid shaft spans $800\\text{ mm}$ between self-aligning bearings. A gear at midspan applies a resultant radial load of $6\\text{ kN}$ while the shaft carries $800\\text{ N}\\cdot\\text{m}$ of torque through that section. Neglect self-weight and stress concentration. What is the maximum shear stress?",
+    "options": [
+      "$58.8\\text{ MPa}$",
+      "$48.9\\text{ MPa}$",
+      "$32.6\\text{ MPa}$",
+      "$103\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $d = 50$, $L = 800\\text{ mm}$; $P = 6\\text{ kN}$ at midspan; $T = 800\\text{ N}\\cdot\\text{m}$\nFormula: $M = PL/4$; $\\tau_{max} = \\dfrac{16}{\\pi d^3}\\sqrt{M^2 + T^2}$\nSubstitution: $M = 1200\\text{ N}\\cdot\\text{m}$; $\\sqrt{1200^2 + 800^2} = 1442\\text{ N}\\cdot\\text{m}$\nAnswer: $\\tau_{max} = 58.8\\text{ MPa}$\n48.9 uses the bending moment alone and 32.6 the torque alone. 103 takes $M = PL/2$, twice the midspan moment of a simply supported shaft.",
+    "difficulty": "hard",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Combined bending and torsion of shafts",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "unit": "mm",
+      "layout": {
+        "kind": "shaft",
+        "length": 800,
+        "bearings": [
+          {
+            "at": 0,
+            "label": "A"
+          },
+          {
+            "at": 800,
+            "label": "B"
+          }
+        ],
+        "wheels": [
+          {
+            "at": 400,
+            "size": 250,
+            "label": "Gear"
+          }
+        ],
+        "loads": [
+          {
+            "at": 400,
+            "dir": "down",
+            "label": "6 kN"
+          }
+        ],
+        "torques": [
+          {
+            "at": 200,
+            "label": "800 N·m"
+          }
+        ],
+        "dims": [
+          0,
+          400,
+          800
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-168",
+    "question": "A solid shaft is to be replaced by a hollow one of the same steel with inside-to-outside diameter ratio $0.6$, carrying the same torque at the same maximum shear stress. What percentage of weight per metre is saved?",
+    "options": [
+      "$36.0\\%$",
+      "$29.8\\%$",
+      "$70.2\\%$",
+      "$13.8\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $k = d_i/d_o = 0.6$; same $T$ and $\\tau$\nFormula: equal section modulus: $d_o^3(1 - k^4) = d^3$; weight ratio $= (d_o/d)^2(1 - k^2)$\nSubstitution: $d_o/d = (1/0.8704)^{1/3} = 1.0474$; ratio $= 1.0970(0.64) = 0.702$\nAnswer: saving $= 29.8\\%$\n36.0% assumes the outside diameter stays unchanged, so it is just $k^2$. 13.8% sizes the outside diameter as if the section modulus varied with $1 - k^2$. 70.2% is the weight that remains, not the saving.",
+    "difficulty": "hard",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Hollow and solid shafts in torsion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-169",
+    "question": "The stepped shaft shown carries $600\\text{ N}\\cdot\\text{m}$ over its whole length: $500\\text{ mm}$ at $60\\text{ mm}$ diameter, then $400\\text{ mm}$ at $40\\text{ mm}$ diameter. With $G = 80\\text{ GPa}$ and fillet effects neglected, what is the total angle of twist?",
+    "options": [
+      "$0.304^\\circ$",
+      "$0.630^\\circ$",
+      "$0.853^\\circ$",
+      "$0.684^\\circ$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T = 600\\,000\\text{ N}\\cdot\\text{mm}$; $G = 80\\,000\\text{ MPa}$; $L_1 = 500$, $d_1 = 60$; $L_2 = 400$, $d_2 = 40\\text{ mm}$\nFormula: $\\theta = \\Sigma \\dfrac{TL}{GJ}$, $J = \\pi d^4/32$\nSubstitution: $\\theta_1 = 0.00295$, $\\theta_2 = 0.01194\\text{ rad}$; sum $= 0.01488\\text{ rad}$\nAnswer: $\\theta = 0.853^\\circ$\n0.684 counts only the small step. 0.630 uses one average diameter of 50 mm for the whole length. 0.304 treats the whole shaft as 60 mm.",
+    "difficulty": "hard",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Angle of twist of stepped shafts",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "unit": "mm",
+      "layout": {
+        "kind": "shaft",
+        "length": 900,
+        "bearings": [
+          {
+            "at": 40
+          },
+          {
+            "at": 860
+          }
+        ],
+        "steps": [
+          {
+            "from": 0,
+            "to": 500,
+            "dia": 60,
+            "label": "60 mm"
+          },
+          {
+            "from": 500,
+            "to": 900,
+            "dia": 40,
+            "label": "40 mm"
+          }
+        ],
+        "torques": [
+          {
+            "at": 100,
+            "label": "600 N·m"
+          },
+          {
+            "at": 800,
+            "label": "600 N·m",
+            "reverse": true
+          }
+        ],
+        "dims": [
+          0,
+          500,
+          900
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-170",
+    "question": "A flat key $16\\text{ mm}$ wide and $11\\text{ mm}$ high drives a pulley on a $60\\text{ mm}$ shaft that delivers $45\\text{ kW}$ at $300\\text{ rpm}$. Allowable stresses are $60\\text{ MPa}$ in shear and $130\\text{ MPa}$ in crushing on half the key height. Using $T = 9550P/N$, what minimum key length is needed?",
+    "options": [
+      "$33.4\\text{ mm}$",
+      "$66.8\\text{ mm}$",
+      "$49.7\\text{ mm}$",
+      "$24.9\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $d = 60$, $b = 16$, $h = 11\\text{ mm}$; $P = 45\\text{ kW}$, $N = 300\\text{ rpm}$; $\\tau = 60$, $\\sigma_c = 130\\text{ MPa}$\nFormula: $F = 2T/d$; $L_s = \\dfrac{F}{\\tau b}$; $L_c = \\dfrac{F}{\\sigma_c h/2}$\nSubstitution: $T = 1432.5\\text{ N}\\cdot\\text{m}$; $F = 47\\,750\\text{ N}$; $L_s = 49.7$, $L_c = 66.8\\text{ mm}$\nAnswer: the longer, $L = 66.8\\text{ mm}$\n49.7 checks shear only. 33.4 uses the full height $h$ in crushing. 24.9 uses $d$ rather than $d/2$ as the force arm in the shear check.",
+    "difficulty": "hard",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Keys: shear and crushing",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "key",
+        "labels": {
+          "d": "d = 60 mm",
+          "b": "b = 16 mm",
+          "h": "h = 11 mm",
+          "T": "T"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-171",
+    "question": "A square key $12\\text{ mm} \\times 12\\text{ mm} \\times 70\\text{ mm}$ long on a $50\\text{ mm}$ shaft transmits $600\\text{ N}\\cdot\\text{m}$. What is the shear stress in the key?",
+    "options": [
+      "$14.3\\text{ MPa}$",
+      "$57.1\\text{ MPa}$",
+      "$6.86\\text{ MPa}$",
+      "$28.6\\text{ MPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T = 600\\,000\\text{ N}\\cdot\\text{mm}$; $d = 50$, $b = 12$, $L = 70\\text{ mm}$\nFormula: $\\tau = \\dfrac{F}{bL}$, $F = \\dfrac{2T}{d}$\nSubstitution: $F = 24\\,000\\text{ N}$; $\\tau = \\dfrac{24\\,000}{12(70)}$\nAnswer: $\\tau = 28.6\\text{ MPa}$\n14.3 uses $d$ as the lever arm, halving the force. 57.1 is the crushing stress on half the key height. 6.86 spreads the force over $d \\times L$.",
+    "difficulty": "easy",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Keys: shear stress",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "key",
+        "labels": {
+          "d": "d = 50 mm",
+          "b": "12 mm",
+          "h": "12 mm",
+          "T": "600 N·m"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-172",
+    "question": "A $45\\text{ mm}$ shaft has a $14\\text{ mm}$ wide, $9\\text{ mm}$ high key, $60\\text{ mm}$ long. Allowables are $70\\text{ MPa}$ shear and $140\\text{ MPa}$ crushing (on half the height). What is the largest torque the key can transmit?",
+    "options": [
+      "$1.32\\text{ kN·m}$",
+      "$2.65\\text{ kN·m}$",
+      "$1.70\\text{ kN·m}$",
+      "$0.851\\text{ kN·m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $d = 45$, $b = 14$, $h = 9$, $L = 60\\text{ mm}$; $\\tau = 70$, $\\sigma_c = 140\\text{ MPa}$\nFormula: $T_s = \\tau b L \\dfrac{d}{2}$; $T_c = \\sigma_c \\dfrac{h}{2} L \\dfrac{d}{2}$\nSubstitution: $T_s = 1.323$, $T_c = 0.851\\text{ kN}\\cdot\\text{m}$\nAnswer: crushing governs, $T = 0.851\\text{ kN}\\cdot\\text{m}$\n1.32 checks shear only. 1.70 uses the full height for crushing. 2.65 is the shear torque with $d$ as the lever arm.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Keys: torque capacity",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "key",
+        "labels": {
+          "d": "45 mm",
+          "b": "14 mm",
+          "h": "9 mm",
+          "T": "T = ?"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-173",
+    "question": "A rigid flange coupling transmits $2.5\\text{ kN}\\cdot\\text{m}$ through six bolts on a $160\\text{ mm}$ bolt circle. The bolts are in single shear with an allowable of $45\\text{ MPa}$. Neglect flange friction. What bolt diameter is required?",
+    "options": [
+      "$29.7\\text{ mm}$",
+      "$12.1\\text{ mm}$",
+      "$8.58\\text{ mm}$",
+      "$17.2\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T = 2.5\\times10^6\\text{ N}\\cdot\\text{mm}$; $n = 6$; $D_{bc} = 160\\text{ mm}$; $\\tau = 45\\text{ MPa}$\nFormula: $T = n\\dfrac{\\pi d^2}{4}\\tau\\dfrac{D_{bc}}{2}$\nSubstitution: $d = \\sqrt{\\dfrac{8(2.5\\times10^6)}{\\pi(6)(45)(160)}}$\nAnswer: $d = 12.1\\text{ mm}$\n29.7 puts the whole torque on one bolt. 8.58 counts two shear planes per bolt. 17.2 counts only three of the six bolts.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Flange couplings: bolt size",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-174",
+    "question": "A flange coupling on a pump drive passes $75\\text{ kW}$ at $240\\text{ rpm}$ using M12 bolts (shank area) on a $180\\text{ mm}$ bolt circle, allowable shear $40\\text{ MPa}$, single shear. Use $T = 9550P/N$. What is the least number of bolts?",
+    "options": [
+      "$4\\text{ bolts}$",
+      "$7\\text{ bolts}$",
+      "$15\\text{ bolts}$",
+      "$8\\text{ bolts}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P = 75\\text{ kW}$, $N = 240\\text{ rpm}$; $d = 12\\text{ mm}$; $D_{bc} = 180\\text{ mm}$; $\\tau = 40\\text{ MPa}$\nFormula: $n = \\dfrac{T}{(\\pi d^2/4)\\tau (D_{bc}/2)}$\nSubstitution: $T = 2984\\text{ N}\\cdot\\text{m}$; torque per bolt $= 113.1(40)(0.090) = 407\\text{ N}\\cdot\\text{m}$; $n = 7.33$\nAnswer: round up to $8$ bolts\n7 rounds down and overstresses the bolts. 4 takes the whole bolt circle diameter as the arm. 15 takes a quarter of the diameter as the arm.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Flange couplings: number of bolts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-175",
+    "question": "A light shaft with one heavy pulley at midspan deflects $0.08\\text{ mm}$ at the pulley under its weight. What is the first critical speed? Use $g = 9.81\\text{ m/s}^2$ and $N_c = \\dfrac{30}{\\pi}\\sqrt{g/\\delta}$.",
+    "options": [
+      "$106\\text{ rpm}$",
+      "$350\\text{ rpm}$",
+      "$3344\\text{ rpm}$",
+      "$55.7\\text{ rpm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\delta = 0.08\\text{ mm} = 8\\times10^{-5}\\text{ m}$; $g = 9.81\\text{ m/s}^2$\nFormula: $N_c = \\dfrac{30}{\\pi}\\sqrt{g/\\delta}$\nSubstitution: $\\sqrt{9.81/0.00008} = 350.2\\text{ rad/s}$; times $30/\\pi$\nAnswer: $N_c = 3344\\text{ rpm}$\n350 is the value in rad/s and 55.7 in revolutions per second. 106 leaves the deflection in millimetres with $g$ in $\\text{m/s}^2$.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Shaft critical speed",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "unit": "mm",
+      "layout": {
+        "kind": "shaft",
+        "length": 1000,
+        "bearings": [
+          {
+            "at": 0,
+            "label": "A"
+          },
+          {
+            "at": 1000,
+            "label": "B"
+          }
+        ],
+        "wheels": [
+          {
+            "at": 500,
+            "size": 300,
+            "label": "Pulley"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-176",
+    "question": "A single Hooke (universal) joint connects shafts at $25^\\circ$. The driving shaft turns steadily at $600\\text{ rpm}$. By how much do the highest and lowest speeds of the driven shaft differ?",
+    "options": [
+      "$62.0\\text{ rpm}$",
+      "$544\\text{ rpm}$",
+      "$118\\text{ rpm}$",
+      "$662\\text{ rpm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\beta = 25^\\circ$; $N_1 = 600\\text{ rpm}$\nFormula: $N_{2,max} = N_1/\\cos\\beta$; $N_{2,min} = N_1\\cos\\beta$\nSubstitution: $N_{2,max} = 662.0$; $N_{2,min} = 543.8\\text{ rpm}$\nAnswer: difference $= 118\\text{ rpm}$\n662 and 544 are the maximum and minimum themselves. 62.0 is only the rise of the maximum above the input speed.",
+    "difficulty": "hard",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Universal joint speed fluctuation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-177",
+    "question": "For the part seated in the shaft in the two views, what is its main drawback compared with an ordinary sunk flat key?",
+    "options": [
+      "Its deep seat cuts further into the shaft and weakens it more",
+      "Its shallow seat lets it roll over at even light torque loads",
+      "It cannot be fitted to a tapered shaft end that holds a hub",
+      "It needs a gib head and a drive fit to hold the hub in place"
+    ],
+    "answer": 0,
+    "explanation": "The view shows a half-moon (Woodruff) key. Its deep semicircular seat removes more shaft section, so it suits lighter duty.\nThe deep seat actually resists rolling. It is in fact popular on tapered ends because it tilts to match the hub keyway. A gib head belongs to a taper key, not this one.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Keys: Woodruff key",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m04.svg",
+      "alt": "A half-moon shaped piece sitting in a curved slot of a round shaft, shown from the side and end"
+    }
+  },
+  {
+    "id": "mdsp-178",
+    "question": "The assembly shown joins two shafts in line, with the middle piece made of an elastomer. If that middle piece is destroyed in service, what happens?",
+    "options": [
+      "The coupling turns into a rigid one and takes up any misalignment",
+      "The lugs slip past one another and act as a torque-limiting clutch",
+      "The two shafts run free at once, so no torque at all reaches the load",
+      "The metal lugs engage each other and keep driving, with noise and shock"
+    ],
+    "answer": 3,
+    "explanation": "This is a jaw coupling: the jaws of the two hubs overlap, so if the elastomer spider fails they close up and still transmit torque, a fail-safe feature, though metal knocks on metal.\nThe shafts do not run free because the jaws interlock. Without the spider the coupling loses its damping and tolerance of misalignment, and interlocked jaws cannot slip like a clutch.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Flexible couplings",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m05.svg",
+      "alt": "Two metal hubs with projecting lugs and a star shaped rubber-like piece between them, drawn apart on one axis"
+    }
+  },
+  {
+    "id": "mdsp-179",
+    "question": "Two parallel shafts are offset by a few millimetres and must turn at exactly equal speeds. Which coupling suits the job?",
+    "options": [
+      "Oldham coupling with a sliding centre disc",
+      "Single universal joint at a small angle",
+      "Sleeve coupling with a key on each shaft",
+      "Rigid flange coupling with fitted bolts"
+    ],
+    "answer": 0,
+    "explanation": "The Oldham coupling has a centre disc sliding on two tongues at right angles, taking parallel offset while keeping a constant velocity ratio.\nA flange or sleeve coupling needs the shafts collinear. A single universal joint handles an angle, not an offset, and gives a fluctuating output speed.",
+    "difficulty": "easy",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Couplings for misaligned shafts",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-180",
+    "question": "A keyed shaft keeps cracking in fatigue at the end of its keyseat. Which change to the keyseat lowers the stress concentration there?",
+    "options": [
+      "Move the keyseat end to just inside a sharp shoulder step",
+      "Use an end-milled profile slot with square corners at both ends",
+      "Use a sled-runner end so the slot rises gradually to the surface",
+      "Cut the slot deeper so that more of the key bears on the hub"
+    ],
+    "answer": 2,
+    "explanation": "A sled-runner (runout) keyseat blends into the surface gradually, giving a lower stress concentration factor than a profile (end-milled) slot.\nSquare corners raise the peak stress, a deeper slot removes more section, and putting the end at a shoulder stacks two stress raisers together.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Keyseat stress concentration",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-181",
+    "question": "Two external spur gears shown have 24 and 66 teeth and a centre distance of $180\\text{ mm}$. What is their module?",
+    "options": [
+      "$2\\text{ mm}$",
+      "$8.57\\text{ mm}$",
+      "$4\\text{ mm}$",
+      "$12.6\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T_1 = 24$, $T_2 = 66$; $C = 180\\text{ mm}$\nFormula: $C = m(T_1 + T_2)/2$\nSubstitution: $m = \\dfrac{2(180)}{24 + 66}$\nAnswer: $m = 4\\text{ mm}$\n2 leaves out the factor 2. 8.57 uses the tooth difference, which applies to an internal pair. 12.6 is the circular pitch, $\\pi m$.",
+    "difficulty": "easy",
+    "topic": "Gears",
+    "reference": "Gear geometry: module and centre distance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 24,
+            "label": "24T"
+          },
+          {
+            "size": 66,
+            "label": "66T"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-182",
+    "question": "A full-depth spur gear has 30 teeth and a diametral pitch of $5\\text{ in}^{-1}$. What outside diameter should the blank be turned to?",
+    "options": [
+      "$6.4\\text{ in}$",
+      "$6.2\\text{ in}$",
+      "$6.0\\text{ in}$",
+      "$6.5\\text{ in}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $T = 30$; $P_d = 5\\text{ in}^{-1}$; full depth, addendum $1/P_d$\nFormula: $D_o = (T + 2)/P_d$\nSubstitution: $D_o = 32/5$\nAnswer: $D_o = 6.4\\text{ in}$\n6.0 is the pitch diameter. 6.2 adds only one addendum to the diameter. 6.5 adds two dedendums of $1.25/P_d$.",
+    "difficulty": "easy",
+    "topic": "Gears",
+    "reference": "Gear geometry: outside diameter",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-183",
+    "question": "A gear is cut with a diametral pitch of $8\\text{ in}^{-1}$. What is its circular pitch in millimetres?",
+    "options": [
+      "$9.97\\text{ mm}$",
+      "$79.8\\text{ mm}$",
+      "$3.18\\text{ mm}$",
+      "$0.393\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P_d = 8\\text{ in}^{-1}$\nFormula: $p = \\pi/P_d$ (in), then multiply by $25.4$\nSubstitution: $p = (\\pi/8)(25.4)$\nAnswer: $p = 9.97\\text{ mm}$\n3.18 is the module, $25.4/P_d$. 0.393 is the circular pitch still in inches. 79.8 multiplies $\\pi$ by 25.4 and forgets to divide by the diametral pitch.",
+    "difficulty": "easy",
+    "topic": "Gears",
+    "reference": "Gear geometry: pitch systems",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-184",
+    "question": "A spur reducer needs a speed ratio of exactly 3 to 1 with gears of module $5\\text{ mm}$ on a centre distance of $250\\text{ mm}$. How many teeth does the pinion have?",
+    "options": [
+      "$100\\text{ teeth}$",
+      "$33\\text{ teeth}$",
+      "$25\\text{ teeth}$",
+      "$75\\text{ teeth}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: ratio $3$; $m = 5\\text{ mm}$; $C = 250\\text{ mm}$\nFormula: $T_p + T_g = 2C/m$, $T_g = 3T_p$\nSubstitution: $2(250)/5 = 100 = 4T_p$\nAnswer: $T_p = 25$ teeth\n75 is the gear. 33 divides the total by the ratio instead of by ratio plus one. 100 is the sum of both tooth counts.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Gear geometry: tooth numbers from ratio and centre distance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 25,
+            "label": "Pinion, T = ?"
+          },
+          {
+            "size": 75,
+            "label": "Gear"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-185",
+    "question": "In the internal gear pair shown, the pinion has 18 teeth and the ring gear 72 teeth, both of module $4\\text{ mm}$. What is the distance between their shaft centres?",
+    "options": [
+      "$180\\text{ mm}$",
+      "$216\\text{ mm}$",
+      "$108\\text{ mm}$",
+      "$144\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T_p = 18$, $T_g = 72$; $m = 4\\text{ mm}$; internal mesh\nFormula: $C = m(T_g - T_p)/2$\nSubstitution: $C = 4(72 - 18)/2$\nAnswer: $C = 108\\text{ mm}$\n180 adds the tooth numbers, which is for an external pair. 216 omits the division by 2. 144 is the ring pitch radius alone.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Gear geometry: internal gear pairs",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 18,
+            "label": "Pinion, 18T"
+          },
+          {
+            "size": 72,
+            "label": "Ring, 72T"
+          }
+        ],
+        "internal": true
+      }
+    }
+  },
+  {
+    "id": "mdsp-186",
+    "question": "A $20^\\circ$ spur pinion of module $4\\text{ mm}$ with 24 teeth transmits $15\\text{ kW}$ at $1200\\text{ rpm}$. Using $T = 9550P/N$, what is the radial (separating) force at the mesh?",
+    "options": [
+      "$453\\text{ N}$",
+      "$905\\text{ N}$",
+      "$2487\\text{ N}$",
+      "$2647\\text{ N}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 15\\text{ kW}$, $N = 1200\\text{ rpm}$; $D = 4(24) = 96\\text{ mm}$; $\\phi = 20^\\circ$\nFormula: $F_t = 2T/D$; $F_r = F_t\\tan\\phi$\nSubstitution: $T = 119.4\\text{ N}\\cdot\\text{m}$; $F_t = 2487\\text{ N}$\nAnswer: $F_r = 905\\text{ N}$\n2487 is the tangential force. 2647 is the normal force along the line of action. 453 uses the diameter as the torque arm.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Spur gear forces",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 24,
+            "label": "24T, 15 kW, 1200 rpm"
+          },
+          {
+            "size": 48,
+            "label": "Gear"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-187",
+    "question": "The shaft shown carries a $20^\\circ$ spur gear of $300\\text{ mm}$ pitch diameter that delivers $450\\text{ N}\\cdot\\text{m}$. The gear is $300\\text{ mm}$ from bearing A and $200\\text{ mm}$ from bearing B. Neglect weights. What is the resultant radial load on bearing A?",
+    "options": [
+      "$1200\\text{ N}$",
+      "$1916\\text{ N}$",
+      "$3193\\text{ N}$",
+      "$1277\\text{ N}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T = 450\\text{ N}\\cdot\\text{m}$; $D = 0.30\\text{ m}$; $\\phi = 20^\\circ$; span $500\\text{ mm}$\nFormula: $F_t = 2T/D$; $F_n = F_t/\\cos\\phi$; $R_A = F_n (200/500)$\nSubstitution: $F_t = 3000\\text{ N}$; $F_n = 3193\\text{ N}$\nAnswer: $R_A = 1277\\text{ N}$\n1916 is the load on bearing B. 1200 uses only the tangential force and forgets the separating part. 3193 is the whole tooth force, not the share at A.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Gear forces and bearing reactions",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "unit": "mm",
+      "layout": {
+        "kind": "shaft",
+        "length": 500,
+        "bearings": [
+          {
+            "at": 0,
+            "label": "A"
+          },
+          {
+            "at": 500,
+            "label": "B"
+          }
+        ],
+        "wheels": [
+          {
+            "at": 300,
+            "size": 300,
+            "label": "20° gear"
+          }
+        ],
+        "torques": [
+          {
+            "at": 120,
+            "label": "450 N·m"
+          }
+        ],
+        "dims": [
+          0,
+          300,
+          500
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-188",
+    "question": "An $8\\text{ in}$ pitch diameter gear turns at $900\\text{ rpm}$ with a transmitted tangential load of $500\\text{ lb}$. What horsepower passes through the mesh?",
+    "options": [
+      "$28.6\\text{ hp}$",
+      "$14.3\\text{ hp}$",
+      "$1714\\text{ hp}$",
+      "$343\\text{ hp}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 8\\text{ in}$; $N = 900\\text{ rpm}$; $F_t = 500\\text{ lb}$\nFormula: $V = \\pi D N/12$ (ft/min); $hp = F_t V/33\\,000$\nSubstitution: $V = 1885\\text{ ft/min}$; $hp = 500(1885)/33\\,000$\nAnswer: $28.6\\text{ hp}$\n343 leaves the velocity in inches per minute. 14.3 uses the radius as the diameter. 1714 divides by 550, which needs ft/s.",
+    "difficulty": "easy",
+    "topic": "Gears",
+    "reference": "Pitch line velocity and gear power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-189",
+    "question": "A spur gear tooth carries $F_t = 3200\\text{ N}$ with a service factor of $1.25$ applied to it. The allowable bending stress is $138\\text{ MPa}$, module $4\\text{ mm}$, and Lewis factor $Y = 0.337$. Using $F_s = \\sigma b m Y$, what face width is needed?",
+    "options": [
+      "$6.84\\text{ mm}$",
+      "$67.6\\text{ mm}$",
+      "$17.2\\text{ mm}$",
+      "$21.5\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $F_t = 3200\\text{ N}$, factor $1.25$; $\\sigma = 138\\text{ MPa}$; $m = 4$; $Y = 0.337$\nFormula: $b = \\dfrac{1.25 F_t}{\\sigma m Y}$\nSubstitution: $b = \\dfrac{4000}{138(4)(0.337)}$\nAnswer: $b = 21.5\\text{ mm}$\n17.2 drops the service factor. 6.84 multiplies $Y$ by an extra $\\pi$. 67.6 uses $y = Y/\\pi$ in place of $Y$ while keeping the module form.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Lewis equation: face width",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-190",
+    "question": "A cut-tooth pinion has $20$ teeth, module $5\\text{ mm}$, face width $50\\text{ mm}$, $Y = 0.32$ and allowable bending stress $170\\text{ MPa}$, and runs at $900\\text{ rpm}$. Use $F_s = \\sigma b m Y$ and the dynamic allowance $F_{t} = F_s\\,\\dfrac{6}{6 + V}$ with $V$ in m/s. What power can the tooth strength transmit?",
+    "options": [
+      "$114\\text{ kW}$",
+      "$64.1\\text{ kW}$",
+      "$35.9\\text{ kW}$",
+      "$23.0\\text{ kW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T = 20$, $m = 5$, $b = 50$, $Y = 0.32$, $\\sigma = 170$; $N = 900\\text{ rpm}$\nFormula: $V = \\pi m T N/60000$; $P = F_t V$\nSubstitution: $V = 4.712\\text{ m/s}$; $F_s = 13\\,600\\text{ N}$; $F_t = 13\\,600(6/10.71) = 7617\\text{ N}$\nAnswer: $P = 35.9\\text{ kW}$\n64.1 skips the velocity factor. 114 inverts the factor and multiplies the strength by $(6 + V)/6$. 23.0 takes the velocity from the pitch radius instead of the diameter.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Lewis equation with velocity factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-191",
+    "question": "An 18-tooth steel pinion ($\\sigma = 170\\text{ MPa}$, $Y = 0.309$) drives a 54-tooth cast iron gear ($\\sigma = 100\\text{ MPa}$, $Y = 0.410$), both of module $4\\text{ mm}$ and face width $40\\text{ mm}$. By the Lewis equation $F = \\sigma b m Y$, what tangential load can the pair carry?",
+    "options": [
+      "$11\\,152\\text{ N}$",
+      "$6560\\text{ N}$",
+      "$8405\\text{ N}$",
+      "$4944\\text{ N}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $b = 40$, $m = 4$; pinion $\\sigma Y = 170(0.309)$; gear $\\sigma Y = 100(0.410)$\nFormula: the weaker member (smaller $\\sigma Y$) limits, $F = \\sigma b m Y$\nSubstitution: pinion $\\sigma Y = 52.5$; gear $41.0$; $F = 41.0(40)(4)$\nAnswer: $F = 6560\\text{ N}$, set by the gear\n8405 rates the pinion only. 11 152 pairs the pinion stress with the gear form factor, and 4944 pairs the gear stress with the pinion form factor.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Lewis equation: weaker member of a pair",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-192",
+    "question": "A pair of spur gears transmits $F_t = 1200\\text{ lb}$ at a pitch-line speed of $1500\\text{ ft/min}$, with face width $2\\text{ in}$ and dynamic constant $C = 1600\\text{ lb/in}$. By Buckingham, $F_d = F_t + \\dfrac{0.05V(bC + F_t)}{0.05V + \\sqrt{bC + F_t}}$. What is the dynamic load?",
+    "options": [
+      "$2335\\text{ lb}$",
+      "$3024\\text{ lb}$",
+      "$4200\\text{ lb}$",
+      "$3535\\text{ lb}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $F_t = 1200\\text{ lb}$; $V = 1500\\text{ ft/min}$; $b = 2\\text{ in}$; $C = 1600$\nFormula: the Buckingham equation in the stem\nSubstitution: $bC + F_t = 4400$; $0.05V = 75$; $\\sqrt{4400} = 66.3$; increment $= 75(4400)/141.3 = 2335\\text{ lb}$\nAnswer: $F_d = 3535\\text{ lb}$\n2335 is the increment without the transmitted load. 3024 leaves $F_t$ out of the bracketed sum. 4200 applies the Barth factor $(600 + V)/600$ instead.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Buckingham dynamic load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-193",
+    "question": "A 20-tooth pinion of $4\\text{ in}$ pitch diameter drives a 60-tooth gear, face width $2\\text{ in}$. With wear factor $K = 180\\text{ psi}$, $F_w = D_p b Q K$ and $Q = 2T_g/(T_g + T_p)$. What is the wear-limited tooth load?",
+    "options": [
+      "$2160\\text{ lb}$",
+      "$1440\\text{ lb}$",
+      "$6480\\text{ lb}$",
+      "$720\\text{ lb}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D_p = 4$, $b = 2\\text{ in}$; $T_p = 20$, $T_g = 60$; $K = 180$\nFormula: $F_w = D_p b Q K$\nSubstitution: $Q = 120/80 = 1.5$; $F_w = 4(2)(1.5)(180)$\nAnswer: $F_w = 2160\\text{ lb}$\n1440 omits $Q$. 720 puts the pinion teeth in the numerator of $Q$. 6480 uses the gear pitch diameter of 12 in.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Gear wear load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-194",
+    "question": "A $20^\\circ$ full-depth spur pair of module $4\\text{ mm}$ has 20 and 40 teeth with standard addendum equal to the module. The length of action is $Z = \\sqrt{r_{ao}^2 - r_b^2} + \\sqrt{R_{ao}^2 - R_b^2} - C\\sin\\phi$ and the contact ratio is $Z$ over the base pitch $\\pi m\\cos\\phi$. What is the contact ratio?",
+    "options": [
+      "$1.98$",
+      "$1.54$",
+      "$5.14$",
+      "$1.64$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r = 40$, $R = 80\\text{ mm}$; $r_{ao} = 44$, $R_{ao} = 84$; $C = 120\\text{ mm}$; $\\phi = 20^\\circ$\nFormula: $Z$ as given; base radii $r\\cos\\phi$; $m_c = Z/(\\pi m\\cos\\phi)$\nSubstitution: $Z = 22.78 + 38.0 - 41.04 = 19.31\\text{ mm}$; $p_b = 11.81\\text{ mm}$\nAnswer: $m_c = 1.64$\n1.54 divides by the circular pitch $\\pi m$. 1.98 takes the addendum as $1.25m$, the dedendum. 5.14 leaves out $\\pi$ from the base pitch.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Contact ratio",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-195",
+    "question": "A full-depth pinion with a $20^\\circ$ pressure angle meshes with a rack. Using $T_{min} = 2k/\\sin^2\\phi$ with addendum coefficient $k = 1$, what is the fewest teeth that avoids interference?",
+    "options": [
+      "$32\\text{ teeth}$",
+      "$14\\text{ teeth}$",
+      "$18\\text{ teeth}$",
+      "$12\\text{ teeth}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\phi = 20^\\circ$; $k = 1$\nFormula: $T_{min} = 2k/\\sin^2\\phi$\nSubstitution: $T_{min} = 2/0.1170 = 17.1$\nAnswer: round up to $18$ teeth\n32 is for a $14.5^\\circ$ pressure angle. 14 uses the stub addendum $k = 0.8$. 12 is for $25^\\circ$.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Interference and minimum teeth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-196",
+    "question": "In the planetary reducer shown, the sun has 24 teeth and each of three planets has 18 teeth, module $3\\text{ mm}$. A torque of $180\\text{ N}\\cdot\\text{m}$ is applied to the sun. The load is shared equally. What tangential force acts at each sun-to-planet mesh?",
+    "options": [
+      "$833\\text{ N}$",
+      "$2222\\text{ N}$",
+      "$5000\\text{ N}$",
+      "$1667\\text{ N}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T_s = 24$, $m = 3$; 3 planets; torque $180\\text{ N}\\cdot\\text{m}$\nFormula: $D_s = m T_s$; $F = \\dfrac{T_{sun}}{n (D_s/2)}$\nSubstitution: $D_s = 72\\text{ mm}$; total force $= 180/0.036 = 5000\\text{ N}$; shared by 3\nAnswer: $F = 1667\\text{ N}$\n5000 gives one planet the whole load. 833 uses the sun diameter as the arm. 2222 uses the planet pitch radius as the torque arm.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Planetary gear tooth forces",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "planetary",
+        "sun": 24,
+        "planet": 18,
+        "ring": 60,
+        "planets": 3,
+        "labels": {
+          "sun": "Sun, 24T",
+          "planet": "3 planets, 18T",
+          "ring": "Ring",
+          "arm": "Arm"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-197",
+    "question": "A helical pinion of $120\\text{ mm}$ pitch diameter with a $23^\\circ$ helix angle transmits $20\\text{ kW}$ at $1500\\text{ rpm}$. Using $T = 9550P/N$, what axial thrust must the bearings take?",
+    "options": [
+      "$901\\text{ N}$",
+      "$829\\text{ N}$",
+      "$5000\\text{ N}$",
+      "$2122\\text{ N}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 20\\text{ kW}$, $N = 1500$; $D = 0.120\\text{ m}$; $\\psi = 23^\\circ$\nFormula: $F_t = 2T/D$; $F_a = F_t\\tan\\psi$\nSubstitution: $T = 127.3\\text{ N}\\cdot\\text{m}$; $F_t = 2122\\text{ N}$\nAnswer: $F_a = 901\\text{ N}$\n5000 divides by $\\tan\\psi$. 829 multiplies by $\\sin\\psi$. 2122 is the tangential force, not the thrust.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Helical gear forces: axial thrust",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 20,
+            "label": "ψ = 23°, D = 120 mm"
+          },
+          {
+            "size": 40,
+            "label": "Gear"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-198",
+    "question": "A helical gear has a normal pressure angle of $20^\\circ$ and a helix angle of $30^\\circ$. It carries a tangential load of $2400\\text{ N}$. What is the radial (separating) force?",
+    "options": [
+      "$1386\\text{ N}$",
+      "$874\\text{ N}$",
+      "$756\\text{ N}$",
+      "$1009\\text{ N}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $F_t = 2400\\text{ N}$; $\\phi_n = 20^\\circ$; $\\psi = 30^\\circ$\nFormula: $F_r = F_t\\tan\\phi_n/\\cos\\psi$\nSubstitution: $F_r = 2400(0.3640)/0.8660$\nAnswer: $F_r = 1009\\text{ N}$\n874 treats $20^\\circ$ as the transverse angle and ignores the helix. 756 multiplies by $\\cos\\psi$. 1386 is the axial force, $F_t\\tan\\psi$.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Helical gear forces: radial load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-199",
+    "question": "A helical gear has 24 teeth and a $25^\\circ$ helix angle. For entering a Lewis factor table, what is its formative (virtual) number of teeth?",
+    "options": [
+      "$26.5\\text{ teeth}$",
+      "$17.9\\text{ teeth}$",
+      "$29.2\\text{ teeth}$",
+      "$32.2\\text{ teeth}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T = 24$; $\\psi = 25^\\circ$\nFormula: $T_v = T/\\cos^3\\psi$\nSubstitution: $T_v = 24/0.7444$\nAnswer: $T_v = 32.2$\n26.5 divides by $\\cos\\psi$ only. 17.9 multiplies by $\\cos^3\\psi$. 29.2 divides by $\\cos^2\\psi$.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Helical gears: virtual teeth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-200",
+    "question": "Two helical gears on parallel shafts have 25 and 75 teeth, normal module $3\\text{ mm}$ and a $20^\\circ$ helix angle. What is the centre distance?",
+    "options": [
+      "$150\\text{ mm}$",
+      "$141\\text{ mm}$",
+      "$319\\text{ mm}$",
+      "$160\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T_1 = 25$, $T_2 = 75$; $m_n = 3\\text{ mm}$; $\\psi = 20^\\circ$\nFormula: $m_t = m_n/\\cos\\psi$; $C = m_t(T_1 + T_2)/2$\nSubstitution: $m_t = 3.193\\text{ mm}$; $C = 3.193(100)/2$\nAnswer: $C = 160\\text{ mm}$\n150 uses the normal module as if the gears were straight. 141 multiplies by $\\cos\\psi$. 319 omits the division by 2.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Helical gear geometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-201",
+    "question": "Bevel gears on shafts at $90^\\circ$ have 18 and 45 teeth. What is the pitch angle of the pinion?",
+    "options": [
+      "$23.6^\\circ$",
+      "$21.8^\\circ$",
+      "$68.2^\\circ$",
+      "$15.9^\\circ$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T_p = 18$, $T_g = 45$; shaft angle $90^\\circ$\nFormula: $\\tan\\gamma_p = T_p/T_g$\nSubstitution: $\\gamma_p = \\tan^{-1}(18/45)$\nAnswer: $\\gamma_p = 21.8^\\circ$\n68.2 is the gear pitch angle. 23.6 uses the inverse sine of the ratio. 15.9 takes the pinion teeth over the total teeth.",
+    "difficulty": "easy",
+    "topic": "Gears",
+    "reference": "Bevel gears: pitch angle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-202",
+    "question": "A pair of $90^\\circ$ bevel gears of module $6\\text{ mm}$ has 18 and 48 teeth. A shop rule limits face width to one third of the cone distance. What is that limit?",
+    "options": [
+      "$96.0\\text{ mm}$",
+      "$51.3\\text{ mm}$",
+      "$66.0\\text{ mm}$",
+      "$154\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D_p = 108$, $D_g = 288\\text{ mm}$\nFormula: $A_o = \\dfrac12\\sqrt{D_p^2 + D_g^2}$; $b \\le A_o/3$\nSubstitution: $A_o = 153.8\\text{ mm}$; $b = 153.8/3$\nAnswer: $b = 51.3\\text{ mm}$\n154 is the cone distance itself. 66.0 takes a third of the mean pitch radius sum, $(D_p + D_g)/6$. 96.0 takes a third of the gear diameter.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Bevel gears: cone distance and face width",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-203",
+    "question": "A $20^\\circ$ straight bevel pinion with 20 teeth drives a 50-tooth gear on a perpendicular shaft. The tangential force at the mean pitch point is $2000\\text{ N}$. What axial thrust acts on the pinion shaft?",
+    "options": [
+      "$728\\text{ N}$",
+      "$743\\text{ N}$",
+      "$270\\text{ N}$",
+      "$676\\text{ N}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F_t = 2000\\text{ N}$; $\\phi = 20^\\circ$; $\\tan\\gamma = 20/50$\nFormula: $F_a = F_t\\tan\\phi\\sin\\gamma_p$\nSubstitution: $\\gamma_p = 21.8^\\circ$; $F_a = 2000(0.3640)(0.3714)$\nAnswer: $F_a = 270\\text{ N}$\n676 is the pinion radial force, $F_t\\tan\\phi\\cos\\gamma$. 728 is the whole separating force without resolving it. 743 omits $\\tan\\phi$.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Bevel gear forces",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-204",
+    "question": "A $90^\\circ$ bevel pair has a 16-tooth pinion and a 48-tooth gear. What formative number of teeth is used for the pinion in the Lewis form factor?",
+    "options": [
+      "$18.7\\text{ teeth}$",
+      "$15.2\\text{ teeth}$",
+      "$16.9\\text{ teeth}$",
+      "$152\\text{ teeth}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T_p = 16$, $T_g = 48$; $\\tan\\gamma_p = 16/48$\nFormula: $T_v = T/\\cos\\gamma$\nSubstitution: $\\gamma_p = 18.43^\\circ$; $T_v = 16/0.9487$\nAnswer: $T_v = 16.9$\n18.7 uses $\\cos^3$, the helical gear rule. 15.2 multiplies by $\\cos\\gamma$. 152 is the formative number of the gear.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Bevel gears: formative teeth",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-205",
+    "question": "A triple-start worm has an axial pitch of $15.7\\text{ mm}$ and a pitch diameter of $60\\text{ mm}$. What is its lead angle?",
+    "options": [
+      "$4.76^\\circ$",
+      "$76.0^\\circ$",
+      "$38.1^\\circ$",
+      "$14.0^\\circ$"
+    ],
+    "answer": 3,
+    "explanation": "Given: 3 starts; $p_a = 15.7$; $D_w = 60\\text{ mm}$\nFormula: $\\tan\\lambda = \\dfrac{\\text{lead}}{\\pi D_w}$, lead $= 3 p_a$\nSubstitution: $\\tan\\lambda = 47.1/188.5 = 0.2499$\nAnswer: $\\lambda = 14.0^\\circ$\n4.76 uses the axial pitch as the lead. 38.1 leaves out $\\pi$. 76.0 takes the inverse ratio, which is the helix angle from the axis.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Worm gearing: lead angle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-206",
+    "question": "A worm drives a worm wheel with lead angle $15^\\circ$, normal pressure angle $20^\\circ$ and coefficient of friction $0.10$. With $\\eta = \\dfrac{\\cos\\phi_n - f\\tan\\lambda}{\\cos\\phi_n + f\\cot\\lambda}$, what is the efficiency?",
+    "options": [
+      "$58.6\\%$",
+      "$72.8\\%$",
+      "$62.7\\%$",
+      "$69.5\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\lambda = 15^\\circ$, $\\phi_n = 20^\\circ$, $f = 0.10$\nFormula: the efficiency expression in the stem\nSubstitution: $\\cos\\phi_n = 0.9397$; numerator $= 0.9129$; denominator $= 1.3129$\nAnswer: $\\eta = 69.5\\%$\n72.8 uses $\\tan\\lambda/(\\tan\\lambda + f)$. 58.6 swaps $\\tan\\lambda$ and $\\cot\\lambda$. 62.7 keeps only $1 - f\\cot\\lambda$.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Worm gearing: efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-207",
+    "question": "A single-start worm of $75\\text{ mm}$ pitch diameter has a $12.5\\text{ mm}$ lead and a $14.5^\\circ$ normal pressure angle. What coefficient of friction is the least that makes the set self-locking, $f \\ge \\cos\\phi_n\\tan\\lambda$?",
+    "options": [
+      "$0.0548$",
+      "$0.0514$",
+      "$0.161$",
+      "$0.103$"
+    ],
+    "answer": 1,
+    "explanation": "Given: lead $= 12.5\\text{ mm}$; $D_w = 75\\text{ mm}$; $\\phi_n = 14.5^\\circ$\nFormula: $f = \\cos\\phi_n\\,\\dfrac{l}{\\pi D_w}$\nSubstitution: $\\tan\\lambda = 0.05305$; $f = 0.9681(0.05305)$\nAnswer: $f = 0.0514$\n0.0548 divides by $\\cos\\phi_n$. 0.161 leaves out $\\pi$. 0.103 takes a lead twice as large, as if the worm had two starts.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Worm gearing: self-locking",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-208",
+    "question": "A $2\\text{ kW}$ motor at $1450\\text{ rpm}$ drives a double-start worm meshing with a 40-tooth wheel. The efficiency of the set is $72\\%$. Using $T = 9550P/N$, what torque is available at the wheel shaft?",
+    "options": [
+      "$190\\text{ N·m}$",
+      "$263\\text{ N·m}$",
+      "$366\\text{ N·m}$",
+      "$379\\text{ N·m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 2\\text{ kW}$, $N = 1450\\text{ rpm}$; 2 starts, 40 teeth; $\\eta = 0.72$\nFormula: ratio $= T_g/\\text{starts}$; $T_o = T_i \\times \\text{ratio} \\times \\eta$\nSubstitution: $T_i = 13.17\\text{ N}\\cdot\\text{m}$; ratio $= 20$; $T_o = 13.17(20)(0.72)$\nAnswer: $T_o = 190\\text{ N}\\cdot\\text{m}$\n263 omits the efficiency. 379 takes the ratio as 40, as for a single-start worm. 366 divides by the efficiency.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Worm gearing: output torque",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-209",
+    "question": "A worm with a pitch diameter of $80\\text{ mm}$ drives a 50-tooth worm wheel of transverse module $6\\text{ mm}$, shafts at $90^\\circ$. What is the centre distance?",
+    "options": [
+      "$190\\text{ mm}$",
+      "$110\\text{ mm}$",
+      "$87.7\\text{ mm}$",
+      "$380\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D_w = 80$; $T_g = 50$; $m = 6\\text{ mm}$\nFormula: $C = (D_w + D_g)/2$, $D_g = mT_g$\nSubstitution: $D_g = 300\\text{ mm}$; $C = (80 + 300)/2$\nAnswer: $C = 190\\text{ mm}$\n380 omits the halving. 110 takes the difference of the diameters. 87.7 finds the wheel diameter as $mT_g/\\pi$.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Worm gearing: geometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-210",
+    "question": "In the drive shown, the lower member is turned by a motor and the wheel carries a load. Why is the wheel usually made of bronze while the threaded member is hardened steel?",
+    "options": [
+      "Bronze expands less than steel when heated, so the running backlash never changes",
+      "Rolling contact dominates, and this pair gives the highest possible Hertz stress",
+      "Sliding contact is large, and this pair resists scoring and runs with low friction",
+      "Bronze is stronger than steel in bending, so the wheel can be made much narrower"
+    ],
+    "answer": 2,
+    "explanation": "The picture shows a worm and worm wheel, which work mainly by sliding. A soft conformable bronze against hard ground steel runs in well and resists scoring, keeping friction and heat down.\nContact is not mainly rolling. Bronze is weaker than hardened steel in bending and expands more with heat, so the last two reasons are wrong.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Worm gearing: materials",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m06.svg",
+      "alt": "A screw-like shaft with helical ridges meshing with a toothed wheel above it"
+    }
+  },
+  {
+    "id": "mdsp-211",
+    "question": "When servicing the pair of gears shown, which practice is correct?",
+    "options": [
+      "Move either gear along its shaft freely, since mesh is unaffected",
+      "Replace them as a matched set and reset the mounting distances",
+      "Replace only the worn member and keep the other at its old seat",
+      "Interchange any two gears of equal pitch from separate sets"
+    ],
+    "answer": 1,
+    "explanation": "These are bevel gears. Their teeth are generated and often lapped as a pair, and both cone apexes must meet at one point, so they are renewed together and set to their mounting distances.\nA new gear against a worn one wears quickly. Equal pitch does not make bevel gears interchangeable, and axial position changes contact pattern and backlash.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Bevel gears: mounting",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m07.svg",
+      "alt": "Two conical toothed wheels meshing with their shafts at right angles"
+    }
+  },
+  {
+    "id": "mdsp-212",
+    "question": "Two standard involute spur gears are mounted with a centre distance slightly larger than the design value. What happens?",
+    "options": [
+      "Velocity ratio varies through each tooth mesh, so the output speed pulses",
+      "Velocity ratio changes, while the pressure angle and backlash stay the same",
+      "Velocity ratio stays the same while the pressure angle and backlash increase",
+      "Velocity ratio and pressure angle are unchanged, but backlash disappears"
+    ],
+    "answer": 2,
+    "explanation": "For involute profiles the ratio is fixed by the base circles, so it does not change; the operating pressure angle grows and so does the backlash.\nThe ratio cannot change with centre distance for involutes, backlash grows rather than vanishes, and the ratio stays constant through the mesh.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Involute gearing: centre distance",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-213",
+    "question": "A small pinion in a $14.5^\\circ$ set shows tooth undercutting at the root. Which change removes the interference?",
+    "options": [
+      "Reduce the pressure angle to 10° with longer addenda",
+      "Cut deeper dedendums on the pinion with the same tool",
+      "Increase the pressure angle to 20° or use stub teeth",
+      "Mesh it with a larger gear having the same tooth form"
+    ],
+    "answer": 2,
+    "explanation": "A larger pressure angle or a shorter addendum (stub) lowers the minimum tooth number that avoids interference.\nA smaller pressure angle makes interference worse. Deeper cutting undercuts even more, and a larger mating gear increases the reach of its teeth into the pinion root.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Interference remedies",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mdsp-214",
+    "question": "Why are herringbone gears chosen over single helical gears for heavy drives?",
+    "options": [
+      "They give a very high ratio in one mesh",
+      "They join shafts that cross at right angles",
+      "Their teeth are straight and cheaper to cut",
+      "Their opposed helices cancel the axial thrust"
+    ],
+    "answer": 3,
+    "explanation": "The two hands of helix produce equal and opposite thrusts that balance within the gear, so no heavy thrust bearing is needed.\nHerringbone teeth are helical and costlier to cut, their shafts are parallel, and their ratios are like those of other helical pairs, not the high ratios of worm sets.",
+    "difficulty": "easy",
+    "topic": "Gears",
+    "reference": "Helical and herringbone gears",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-215",
+    "question": "A two-stage spur reducer has meshes of 20 to 60 teeth and 18 to 72 teeth, the gear of the first and the pinion of the second sharing a shaft. Each mesh is $97\\%$ efficient. A motor gives $40\\text{ N}\\cdot\\text{m}$ to the first pinion. What torque leaves the output shaft?",
+    "options": [
+      "$452\\text{ N·m}$",
+      "$480\\text{ N·m}$",
+      "$510\\text{ N·m}$",
+      "$466\\text{ N·m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $20$ to $60$, $18$ to $72$; $\\eta = 0.97$ per mesh; $T_{in} = 40\\text{ N}\\cdot\\text{m}$\nFormula: $T_{out} = T_{in}\\,\\dfrac{60}{20}\\,\\dfrac{72}{18}\\,\\eta^2$\nSubstitution: $T_{out} = 40(3)(4)(0.97)^2$\nAnswer: $T_{out} = 452\\text{ N}\\cdot\\text{m}$\n480 ignores losses. 466 applies the efficiency once. 510 divides by the efficiencies.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Compound gear reducers",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 20,
+            "label": "20T"
+          },
+          {
+            "size": 60,
+            "label": "60T"
+          },
+          {
+            "size": 18,
+            "label": "18T",
+            "onShaft": true
+          },
+          {
+            "size": 72,
+            "label": "72T"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-216",
+    "question": "After long service, small pits appear on the tooth faces near the pitch line of a lubricated spur gear. What is the cause?",
+    "options": [
+      "Surface fatigue from repeated contact stress on the faces",
+      "Abrasive wear from grit carried around in the oil bath",
+      "Scoring from welding of metal as the oil film broke down",
+      "Bending fatigue that started at the fillet of the tooth"
+    ],
+    "answer": 0,
+    "explanation": "Pitting is a contact (Hertz) fatigue: repeated compression cracks the surface, most often near the pitch line where rolling predominates.\nBending fatigue breaks teeth at the root fillet. Scoring leaves torn streaks in the sliding direction, and abrasion gives fine scratches and uniform loss, not pits.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Gear tooth failures",
+    "category": "theory"
+  }
+]
