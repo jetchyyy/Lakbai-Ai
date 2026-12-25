@@ -1,0 +1,459 @@
+[
+  {
+    "id": "ippe-b03-001",
+    "question": "Which statement about a lithium bromide-water absorption chiller is WRONG?",
+    "options": [
+      "The evaporator is held at a deep vacuum so that water boils at a few degrees, and air leaking in reduces capacity",
+      "Lithium bromide is the refrigerant, so a hot enough generator lets the chiller cool brine well below $0^\\circ\\text{C}$",
+      "Cooling water that is much colder than design can overcool the concentrated solution and raise the risk of crystallization",
+      "Concentrated solution that is cooled too far, as after a power failure, can crystallize and block the solution heat exchanger"
+    ],
+    "answer": 1,
+    "explanation": "Water is the refrigerant and lithium bromide is the absorbent. Because water freezes at $0^\\circ\\text{C}$, these machines are limited to chilled water a few degrees above freezing, however hot the generator is.\nThe other statements are true: a salt solution cooled below its solubility limit crystallizes; water boils at about $5^\\circ\\text{C}$ only below 1 kPa absolute, and noncondensable air hinders absorption; and very cold condensing water is a known cause of crystallization, so its temperature is controlled.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Absorption refrigeration principles",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-002",
+    "question": "A laundry drying room evaporates $30\\text{ kg/h}$ of water. Outdoor air at $30^\\circ\\text{C}$ and $0.018\\text{ kg/kg dry air}$ first passes a heat recovery exchanger (no moisture transfer), then a heater that raises it to $92^\\circ\\text{C}$. Air leaves the room at $40^\\circ\\text{C}$ and $0.038\\text{ kg/kg dry air}$ and goes through the recovery exchanger, whose dry-bulb effectiveness is $0.60$ for equal dry-air flows. Take a humid specific heat of $1.04\\text{ kJ/kg dry air}\\cdot\\text{K}$. What is the heater load?",
+    "options": [
+      "$12.8\\text{ kW}$",
+      "$24.3\\text{ kW}$",
+      "$10.7\\text{ kW}$",
+      "$26.9\\text{ kW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\dot m_w = 30\\text{ kg/h}$; $\\omega_1 = 0.018$, $\\omega_2 = 0.038$; $\\varepsilon = 0.60$\nFormula: $\\dot m_a = \\dot m_w/(\\omega_2 - \\omega_1)$; $t_p = t_o + \\varepsilon(t_e - t_o)$; $Q = \\dot m_a c(t_s - t_p)$\nSubstitution: $\\dot m_a = 30/0.020 = 1500\\text{ kg/h}$; $t_p = 30 + 0.60(40 - 30) = 36^\\circ\\text{C}$; $Q = (1500/3600)(1.04)(92 - 36)$\nAnswer: $Q = 24.3\\text{ kW}$\n26.9 kW leaves out the heat recovery. 12.8 kW divides the water by the exhaust humidity ratio instead of the rise in humidity ratio. 10.7 kW applies the effectiveness to the whole 30 to $92^\\circ\\text{C}$ rise instead of the exhaust-to-outdoor difference.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Psychrometric mass and energy balances",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-003",
+    "question": "In a water-ammonia absorption system, the strong solution leaving the absorber is $38\\%$ ammonia by mass, the weak solution returning from the generator is $30\\%$ ammonia, and the vapor leaving the rectifier is $99.5\\%$ ammonia. How many kilograms of strong solution must the pump deliver per kilogram of vapor sent to the condenser?",
+    "options": [
+      "$12.5\\text{ kg/kg}$",
+      "$2.62\\text{ kg/kg}$",
+      "$8.69\\text{ kg/kg}$",
+      "$7.69\\text{ kg/kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $x_s = 0.38$, $x_w = 0.30$, $x_v = 0.995$\nFormula: $f x_s = x_v + (f - 1)x_w$, so $f = (x_v - x_w)/(x_s - x_w)$\nSubstitution: $f = (0.995 - 0.30)/(0.38 - 0.30)$\nAnswer: $f = 8.69\\text{ kg/kg}$\n7.69 is the weak solution flow, $f - 1$. 12.5 is one divided by the concentration difference, leaving out the vapor and weak solution contents. 2.62 is the ratio of vapor to strong solution concentration.",
+    "difficulty": "medium",
+    "topic": "Refrigeration",
+    "reference": "Absorption system ammonia mass balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-004",
+    "question": "The plot shows the measured temperatures of two liquid streams along a heat exchanger; the cold stream leaves hotter than the hot stream does. Which arrangement can produce this, and why can parallel flow not?",
+    "options": [
+      "Counterflow; in parallel flow both streams approach one common temperature, so the cold outlet stays below the hot outlet",
+      "Either arrangement; the outlet temperatures depend only on the two capacity rates and not on the direction of flow",
+      "Parallel flow with a small cold flow; the low capacity rate lets the cold stream overtake the hot stream near the exit",
+      "Parallel flow with enough area; the cold outlet keeps climbing after the streams meet, so it finally passes the hot outlet"
+    ],
+    "answer": 0,
+    "explanation": "The cold stream ends at $110^\\circ\\text{C}$ near the hot inlet, above the hot outlet of $70^\\circ\\text{C}$. This needs counterflow, where the two outlets are at opposite ends. In parallel flow both outlets are at the same end and heat flows only from hot to cold, so the two curves can at best meet at a mixed temperature.\nMore area in parallel flow only brings the streams closer to that common temperature. A small cold flow raises the common temperature but still cannot make the streams cross. Direction of flow does change the attainable outlet temperatures.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchanger temperature profiles",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Distance from hot inlet (fraction of length)",
+      "yLabel": "Temperature (°C)",
+      "series": [
+        {
+          "label": "Hot stream",
+          "points": [
+            [
+              0,
+              150
+            ],
+            [
+              0.25,
+              132
+            ],
+            [
+              0.5,
+              113
+            ],
+            [
+              0.75,
+              92
+            ],
+            [
+              1,
+              70
+            ]
+          ]
+        },
+        {
+          "label": "Cold stream",
+          "points": [
+            [
+              0,
+              110
+            ],
+            [
+              0.25,
+              92
+            ],
+            [
+              0.5,
+              73
+            ],
+            [
+              0.75,
+              52
+            ],
+            [
+              1,
+              30
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 110,
+          "label": "110 °C"
+        },
+        {
+          "x": 1,
+          "y": 70,
+          "label": "70 °C"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-005",
+    "question": "A wet scrubber treats the flue gas of a boiler burning $4{,}500\\text{ kg/h}$ of fuel oil containing $3.0\\%$ sulfur by mass. It removes $92\\%$ of the sulfur dioxide, using limestone that is $90\\%$ $\\text{CaCO}_3$, with one mole of $\\text{CaCO}_3$ per mole of $\\text{SO}_2$ removed. Molar masses are S $32.06$ and $\\text{CaCO}_3$ $100.09$. How much limestone is needed per day of continuous firing?",
+    "options": [
+      "$10.3\\text{ t/day}$",
+      "$9.31\\text{ t/day}$",
+      "$11.2\\text{ t/day}$",
+      "$5.17\\text{ t/day}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\dot m_f = 4500\\text{ kg/h}$, $S = 0.030$, $\\eta = 0.92$, purity $0.90$\nFormula: $m = \\dfrac{24\\,\\dot m_f S\\,\\eta\\,(100.09/32.06)}{\\text{purity}}$\nSubstitution: sulfur captured $= 4500(0.030)(0.92)(24) = 2981\\text{ kg/day}$; $\\text{CaCO}_3 = 2981(3.122) = 9307\\text{ kg}$; limestone $= 9307/0.90$\nAnswer: $m = 10.3\\text{ t/day}$\n9.31 t is pure calcium carbonate, ignoring purity. 11.2 t assumes all the sulfur dioxide is removed. 5.17 t divides by the molar mass of sulfur dioxide (64) while still using the mass of sulfur.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Flue gas desulfurization stoichiometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-006",
+    "question": "A factory pays a demand charge of $₱400$ per kW of billed demand each month. Billed demand is the month's actual peak or $80\\%$ of the highest actual peak in the same 12-month billing year, whichever is larger (the ratchet is applied to all 12 months of that year). Peaks for January to December, in kW, are 620, 640, 660, 700, 1000, 720, 690, 660, 650, 640, 630 and 610. Moving a batch load off-peak in May lowers that month's peak by $150\\text{ kW}$. What is the annual saving?",
+    "options": [
+      "$₱720{,}000$",
+      "$₱60{,}000$",
+      "$₱588{,}000$",
+      "$₱560{,}000$"
+    ],
+    "answer": 3,
+    "explanation": "Given: highest peak $1000\\text{ kW}$ before and $850\\text{ kW}$ after\nFormula: billed $= \\max(\\text{actual}, 0.80\\,P_{max})$; saving $= 400 \\times$ (drop in total kW-months)\nSubstitution: before: ratchet 800, total $= 11(800) + 1000 = 9800$; after: ratchet 680, total $= 8(680) + 700 + 850 + 720 + 690 = 8400$; saving $= 400(1400)$\nAnswer: $₱560{,}000$\n₱60,000 counts only May's 150 kW and forgets the ratchet on the other months. ₱720,000 takes 150 kW off all twelve months. ₱588,000 assumes all eleven other months fall to the new ratchet, although four have actual peaks above 680 kW.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Demand charge with ratchet clause",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-007",
+    "question": "A thermocouple in a furnace behaves as a first-order sensor. The plot shows the gas temperature and its indication during a long, steady ramp, after start-up effects have died out. Later the gas and thermocouple are in equilibrium at a constant temperature, and the gas then suddenly begins to ramp at $5^\\circ\\text{C/s}$. How much does the thermocouple read below the gas $24\\text{ s}$ after this new ramp begins?",
+    "options": [
+      "$20.8^\\circ\\text{C}$",
+      "$51.9^\\circ\\text{C}$",
+      "$60.0^\\circ\\text{C}$",
+      "$8.12^\\circ\\text{C}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: old ramp $(580-500)/40 = 2^\\circ\\text{C/s}$, steady lag $540 - 516 = 24^\\circ\\text{C}$; new ramp $r = 5^\\circ\\text{C/s}$, $t = 24\\text{ s}$\nFormula: steady error $= r\\tau$; from equilibrium $e(t) = r\\tau(1 - e^{-t/\\tau})$\nSubstitution: $\\tau = 24/2 = 12\\text{ s}$; $e = 5(12)(1 - e^{-24/12}) = 60(0.8647)$\nAnswer: $e = 51.9^\\circ\\text{C}$\n$60.0^\\circ\\text{C}$ is the final steady error, not yet reached at 24 s. $8.12^\\circ\\text{C}$ uses $e^{-t/\\tau}$ in place of $1 - e^{-t/\\tau}$. $20.8^\\circ\\text{C}$ keeps the old ramp rate of $2^\\circ\\text{C/s}$.",
+    "difficulty": "hard",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "First-order instrument response to a ramp",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Time (s)",
+      "yLabel": "Temperature (°C)",
+      "series": [
+        {
+          "label": "Gas",
+          "points": [
+            [
+              100,
+              500
+            ],
+            [
+              140,
+              580
+            ]
+          ]
+        },
+        {
+          "label": "Thermocouple",
+          "dashed": true,
+          "points": [
+            [
+              100,
+              476
+            ],
+            [
+              140,
+              556
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 120,
+          "y": 540,
+          "label": "540 °C"
+        },
+        {
+          "x": 120,
+          "y": 516,
+          "label": "516 °C"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-008",
+    "question": "A hotel chilled water plant uses primary-secondary pumping with a decoupler pipe between supply and return. The chillers take a constant primary flow of $100\\text{ L/s}$ and leave water at $6^\\circ\\text{C}$. The secondary pumps draw $130\\text{ L/s}$ for the coils, and the water returns at $13^\\circ\\text{C}$. Neglecting pipe heat gain, at what temperature is water supplied to the coils?",
+    "options": [
+      "$9.96^\\circ\\text{C}$",
+      "$7.62^\\circ\\text{C}$",
+      "$11.4^\\circ\\text{C}$",
+      "$6.00^\\circ\\text{C}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: primary $100\\text{ L/s}$ at $6^\\circ\\text{C}$; secondary $130\\text{ L/s}$; return $13^\\circ\\text{C}$\nFormula: the shortfall flows from return to supply in the decoupler and mixes: $t_s = [Q_p t_p + (Q_s - Q_p)t_r]/Q_s$\nSubstitution: $t_s = [100(6) + 30(13)]/130$\nAnswer: $t_s = 7.62^\\circ\\text{C}$\n$6.00^\\circ\\text{C}$ assumes the decoupler flows from supply to return, as when primary flow is the larger. $11.4^\\circ\\text{C}$ swaps the two weights. $9.96^\\circ\\text{C}$ mixes 100 L/s of supply with the whole 130 L/s of return.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Primary-secondary pumping mixing balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "CH",
+          "kind": "evaporator",
+          "at": [
+            0,
+            0.5
+          ],
+          "label": "Chillers"
+        },
+        {
+          "id": "A",
+          "kind": "junction",
+          "at": [
+            1.5,
+            1
+          ]
+        },
+        {
+          "id": "SP",
+          "kind": "pump",
+          "at": [
+            2.5,
+            1
+          ],
+          "label": "Secondary pump"
+        },
+        {
+          "id": "L",
+          "kind": "heat-exchanger",
+          "at": [
+            3.5,
+            0.5
+          ],
+          "label": "Coils"
+        },
+        {
+          "id": "B",
+          "kind": "junction",
+          "at": [
+            1.5,
+            0
+          ]
+        },
+        {
+          "id": "PP",
+          "kind": "pump",
+          "at": [
+            0.5,
+            0
+          ],
+          "label": "Primary pump"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "CH",
+          "to": "A",
+          "route": "vh",
+          "state": "6 °C, 100 L/s"
+        },
+        {
+          "from": "A",
+          "to": "SP",
+          "state": "130 L/s"
+        },
+        {
+          "from": "SP",
+          "to": "L"
+        },
+        {
+          "from": "L",
+          "to": "B",
+          "route": "vh",
+          "state": "13 °C"
+        },
+        {
+          "from": "B",
+          "to": "PP"
+        },
+        {
+          "from": "PP",
+          "to": "CH"
+        },
+        {
+          "from": "B",
+          "to": "A",
+          "shaft": true,
+          "state": "Decoupler"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-009",
+    "question": "A four-stroke diesel is supercharged, with charge-air cooling, and compared with its naturally aspirated version at the same speed and bore. Which statement about the supercharged engine is WRONG?",
+    "options": [
+      "Its compression ratio is normally raised, so that the larger air charge can be packed into the same clearance volume",
+      "Its brake mean effective pressure rises, because more air per cycle lets more fuel burn in the same swept volume",
+      "Its pistons and valves carry a higher thermal load, so oil cooling of pistons and valve overlap scavenging are used",
+      "Its mechanical efficiency usually improves at rated load, because friction grows less than the indicated power does"
+    ],
+    "answer": 0,
+    "explanation": "Supercharging raises the pressure and temperature at the start of compression, so the compression ratio is normally kept the same or lowered to limit peak pressure and thermal stress. The air charge is larger because its density is higher, not because it is squeezed harder.\nThe other statements are true: more fuel per cycle raises bmep; friction power rises less than indicated power; and the extra heat release calls for piston cooling and scavenging air through the clearance space.",
+    "difficulty": "hard",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Diesel engine supercharging",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-010",
+    "question": "A supply system is sized by the velocity reduction method. Air passes a filter and coil ($110\\text{ Pa}$) and the fan, then flows through main section 1 to a junction that feeds sections 2 and 3, each ending in a diffuser. Equivalent lengths (fittings included) and friction chart readings at the chosen velocities are: section 1, $20\\text{ m}$ at $0.90\\text{ Pa/m}$; section 2, $30\\text{ m}$ at $0.70\\text{ Pa/m}$, diffuser $25\\text{ Pa}$; section 3, $16\\text{ m}$ at $0.60\\text{ Pa/m}$, diffuser $45\\text{ Pa}$. Neglecting static regain and velocity pressure changes, what static pressure must the fan supply?",
+    "options": [
+      "$229\\text{ Pa}$",
+      "$174\\text{ Pa}$",
+      "$183\\text{ Pa}$",
+      "$72.6\\text{ Pa}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: filter and coil $110\\text{ Pa}$; the three sections and diffusers as listed\nFormula: fan static pressure $=$ series resistances along the path with the largest loss\nSubstitution: section 1 $= 20(0.90) = 18.0$; path 2 $= 30(0.70) + 25 = 46.0$; path 3 $= 16(0.60) + 45 = 54.6$; total $= 110 + 18.0 + 54.6$\nAnswer: $183\\text{ Pa}$\n174 Pa takes the longer section 2 as critical, although section 3 with its diffuser loses more. 229 Pa adds both parallel branches. 72.6 Pa leaves out the filter and coil on the suction side.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Duct design: velocity reduction method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [],
+        "nodes": [
+          {
+            "id": "Fan",
+            "x": 0,
+            "elev": 0
+          },
+          {
+            "id": "J",
+            "x": 200,
+            "elev": 0
+          },
+          {
+            "id": "D2",
+            "x": 500,
+            "elev": 60
+          },
+          {
+            "id": "D3",
+            "x": 360,
+            "elev": -60
+          }
+        ],
+        "pipes": [
+          {
+            "from": "Fan",
+            "to": "J",
+            "label": "1: 20 m, 0.90 Pa/m"
+          },
+          {
+            "from": "J",
+            "to": "D2",
+            "label": "2: 30 m, 0.70 Pa/m, 25 Pa"
+          },
+          {
+            "from": "J",
+            "to": "D3",
+            "label": "3: 16 m, 0.60 Pa/m, 45 Pa"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-b03-011",
+    "question": "A rice mill must deliver $50\\text{ t}$ of milled rice. It buys palay (paddy) at $24\\%$ moisture (wet basis) and dries it to $14\\%$ before milling. Hulls are $20\\%$ of the dried palay, and bran and polish removed in whitening are $10\\%$ of the brown rice left after hulling. Ignoring other losses, how much wet palay must be bought?",
+    "options": [
+      "$80.8\\text{ t}$",
+      "$78.6\\text{ t}$",
+      "$69.4\\text{ t}$",
+      "$75.5\\text{ t}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: milled rice $50\\text{ t}$; moisture $24\\% \\to 14\\%$; hull $0.20$ of dried palay; bran $0.10$ of brown rice\nFormula: dried palay $D = 50/[(1-0.20)(1-0.10)]$; dry solids constant: $W(1-0.24) = D(1-0.14)$\nSubstitution: $D = 50/0.72 = 69.44\\text{ t}$; $W = 69.44(0.86)/0.76$\nAnswer: $W = 78.6\\text{ t}$\n80.8 t takes the bran share on the dried palay instead of on the brown rice. 75.5 t treats the moisture figures as dry basis, using $1.24/1.14$. 69.4 t is the dried palay and leaves out the drying loss.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Rice milling material balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-012",
+    "question": "A boiler feed pump has a minimum-flow line that returns water to the deaerator when the feed valve is nearly closed. What does this recirculation mainly prevent?",
+    "options": [
+      "Cavitation at the impeller eye caused by available NPSH rising far above the required value",
+      "Overload of the drive motor, since this pump draws its greatest power at shutoff head",
+      "Water hammer in the discharge piping when the check valve slams shut after a motor trip",
+      "Churned water overheating in the casing and flashing to vapor, which can seize the pump"
+    ],
+    "answer": 3,
+    "explanation": "At very low flow almost all the input power goes into heating the small amount of water in the casing. Already near saturation, it can flash, so vapor locks the pump and close clearances rub. The recirculation line carries that heat away.\nA high available NPSH is beneficial and does not cause cavitation. Water hammer is handled by the check valve and piping design. A radial centrifugal pump draws its least, not greatest, power at shutoff.",
+    "difficulty": "easy",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Boiler feed pump protection",
+    "category": "theory"
+  }
+]
