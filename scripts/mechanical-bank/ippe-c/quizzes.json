@@ -14,48 +14,7 @@
     "topic": "Piping, draft systems, lubrication and foundations",
     "reference": "Darcy-Weisbach equation",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "plant",
-      "parts": [
-        {
-          "id": "t",
-          "kind": "tank",
-          "at": [
-            0,
-            0
-          ],
-          "label": "Feed tank"
-        },
-        {
-          "id": "p",
-          "kind": "pump",
-          "at": [
-            1,
-            0
-          ]
-        },
-        {
-          "id": "b",
-          "kind": "boiler",
-          "at": [
-            3,
-            0
-          ]
-        }
-      ],
-      "pipes": [
-        {
-          "from": "t",
-          "to": "p"
-        },
-        {
-          "from": "p",
-          "to": "b",
-          "state": "18 L/s"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "ippe-163",
@@ -76,18 +35,18 @@
   },
   {
     "id": "ippe-164",
-    "question": "Lubricating oil with a kinematic viscosity of $1.2 \\times 10^{-4}\\text{ m}^2/\\text{s}$ flows at $1.5\\text{ m/s}$ through $40\\text{ m}$ of $50\\text{ mm}$ inside diameter pipe in a turbine lube system. Using $g = 9.81\\text{ m/s}^2$, what is the friction head loss?",
+    "question": "Two pipes run in parallel between the same two headers of a plant water system. Pipe A has an inside diameter of $150\\text{ mm}$ and is $200\\text{ m}$ long; pipe B has an inside diameter of $100\\text{ mm}$ and is $100\\text{ m}$ long. Both have the same Darcy friction factor and minor losses are neglected. If the total flow is $50\\text{ L/s}$, what flow goes through pipe A?",
     "options": [
-      "$2.35\\text{ m}$",
-      "$9.39\\text{ m}$",
-      "$5.80\\text{ m}$",
-      "$6.26\\text{ m}$"
+      "$34.6\\text{ L/s}$",
+      "$33.0\\text{ L/s}$",
+      "$36.7\\text{ L/s}$",
+      "$39.6\\text{ L/s}$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\nu = 1.2 \\times 10^{-4}\\text{ m}^2/\\text{s}$, $V = 1.5\\text{ m/s}$, $L = 40\\text{ m}$, $D = 0.050\\text{ m}$\nFormula: $Re = VD/\\nu$; for laminar flow $f = 64/Re$ (Darcy); $h_f = f(L/D)V^2/2g$\nSubstitution: $Re = 625$, so $f = 0.1024$; $h_f = 0.1024(800)(1.5^2/19.62)$\nAnswer: $h_f = 9.39\\text{ m}$\n$2.35$ m uses the Fanning form $16/Re$ in the Darcy equation. $5.80$ m applies the turbulent Blasius factor to laminar flow. $6.26$ m leaves the velocity unsquared.",
+    "explanation": "Given: A $150\\text{ mm}$, $200\\text{ m}$; B $100\\text{ mm}$, $100\\text{ m}$; same $f$; $Q = 50\\text{ L/s}$\nFormula: equal head loss, $h_f \\propto LQ^2/D^5$, so $Q \\propto \\sqrt{D^5/L}$\nSubstitution: $Q_A/Q_B = \\sqrt{(1.5)^5(100/200)} = 1.949$; $Q_A = 50(1.949/2.949)$\nAnswer: $Q_A = 33.0\\text{ L/s}$\n$34.6$ L/s divides the flow in proportion to the pipe areas. $36.7$ L/s ignores the difference in length. $39.6$ L/s leaves out the square root on $D^5/L$.",
     "difficulty": "hard",
     "topic": "Piping, draft systems, lubrication and foundations",
-    "reference": "Laminar pipe flow",
+    "reference": "Flow division in parallel pipes",
     "category": "problem",
     "math": true
   },
@@ -215,30 +174,20 @@
   },
   {
     "id": "ippe-170",
-    "question": "A steam pipe of $114\\text{ mm}$ outside diameter, with its outer surface at $180^\\circ\\text{C}$, is covered with $50\\text{ mm}$ of insulation with $k = 0.055\\text{ W/m}\\cdot\\text{K}$. The surrounding air is at $30^\\circ\\text{C}$ and the outer film coefficient is $10\\text{ W/m}^2\\cdot\\text{K}$. What is the heat loss per metre of pipe?",
+    "question": "A process line of $219.1\\text{ mm}$ outside diameter works at $4.0\\text{ MPa}$ gauge, and the allowable stress of the pipe steel is $118\\text{ MPa}$. Take the pressure thickness as $t = PD/(2S)$, add $1.5\\text{ mm}$ for corrosion, and allow for a mill that may deliver the wall up to $12.5\\%$ thinner than nominal. What is the minimum nominal wall thickness to order?",
     "options": [
-      "$82.3\\text{ W/m}$",
-      "$59.1\\text{ W/m}$",
-      "$76.1\\text{ W/m}$",
-      "$537.2\\text{ W/m}$"
+      "$5.21\\text{ mm}$",
+      "$3.84\\text{ mm}$",
+      "$5.96\\text{ mm}$",
+      "$10.20\\text{ mm}$"
     ],
     "answer": 2,
-    "explanation": "Given: $r_1 = 0.057\\text{ m}$, $r_2 = 0.107\\text{ m}$, $k = 0.055$, $h = 10$, $\\Delta T = 150\\text{ K}$\nFormula: $q/L = \\dfrac{2\\pi\\Delta T}{\\ln(r_2/r_1)/k + 1/(h r_2)}$\nSubstitution: $\\ln(r_2/r_1)/k = 11.451$; $1/(h r_2) = 0.935$\nAnswer: $q/L = 76.1\\text{ W/m}$\n$82.3$ W/m omits the outside film. $59.1$ W/m treats the lagging as a flat slab on the bare pipe area. $537.2$ W/m is the loss of the bare pipe.",
+    "explanation": "Given: $D = 219.1\\text{ mm}$, $P = 4.0\\text{ MPa}$, $S = 118\\text{ MPa}$, corrosion $1.5\\text{ mm}$, mill tolerance $12.5\\%$\nFormula: $t_{nom} = [PD/(2S) + c]/(1 - 0.125)$\nSubstitution: $PD/(2S) = 3.714\\text{ mm}$; $t_{nom} = (3.714 + 1.5)/0.875$\nAnswer: $t_{nom} = 5.96\\text{ mm}$\n$5.21$ mm leaves out the mill tolerance. $3.84$ mm puts the radius in place of the diameter. $10.20$ mm leaves out the 2 in $PD/(2S)$.",
     "difficulty": "medium",
     "topic": "Piping, draft systems, lubrication and foundations",
-    "reference": "Radial conduction with outer convection",
+    "reference": "Pipe wall thickness with corrosion and mill allowances",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "section",
-      "unit": "mm",
-      "shape": {
-        "kind": "circle",
-        "d": 214,
-        "di": 114
-      },
-      "caption": "Pipe with insulation"
-    }
+    "math": true
   },
   {
     "id": "ippe-171",
@@ -259,18 +208,18 @@
   },
   {
     "id": "ippe-172",
-    "question": "A thin instrument tube of $20\\text{ mm}$ outside diameter is wrapped with insulation of $k = 0.17\\text{ W/m}\\cdot\\text{K}$ in air where the outside film coefficient is $8\\text{ W/m}^2\\cdot\\text{K}$, taken as constant. Up to what insulation thickness does adding insulation keep increasing the heat loss?",
+    "question": "The bearings of a turbine-generator give up $18\\text{ kW}$ of friction heat to their lubricating oil, which the cooler must remove. The oil has a specific gravity of $0.88$ and a specific heat of $1.9\\text{ kJ/kg}\\cdot\\text{K}$, and its temperature rise through the bearings is limited to $12\\text{ K}$. What oil circulation is needed?",
     "options": [
-      "$21.25\\text{ mm}$",
-      "$1.25\\text{ mm}$",
-      "$32.50\\text{ mm}$",
-      "$11.25\\text{ mm}$"
+      "$47.4\\text{ L/min}$",
+      "$24.4\\text{ L/min}$",
+      "$2.3\\text{ L/min}$",
+      "$53.8\\text{ L/min}$"
     ],
     "answer": 3,
-    "explanation": "Given: $r_1 = 10\\text{ mm}$, $k = 0.17$, $h = 8$\nFormula: $r_c = k/h$; thickness $= r_c - r_1$\nSubstitution: $r_c = 0.17/8 = 0.02125\\text{ m}$; $t = 21.25 - 10$\nAnswer: $t = 11.25\\text{ mm}$\n$21.25$ mm is the critical radius itself. $1.25$ mm subtracts the tube diameter instead of its radius. $32.50$ mm treats $2k/h$ as the critical radius.",
+    "explanation": "Given: $\\dot Q = 18\\text{ kW}$, $SG = 0.88$, $c = 1.9$, $\\Delta T = 12\\text{ K}$\nFormula: $\\dot m = \\dot Q/(c\\Delta T)$; $\\dot V = \\dot m/\\rho$\nSubstitution: $\\dot m = 18/(1.9 \\times 12) = 0.7895\\text{ kg/s}$; $\\dot V = 60\\,000(0.7895/880)$\nAnswer: $\\dot V = 53.8\\text{ L/min}$\n$47.4$ L/min uses the density of water. $24.4$ L/min uses the specific heat of water. $2.3$ L/min adds $273$ to the temperature rise.",
     "difficulty": "medium",
     "topic": "Piping, draft systems, lubrication and foundations",
-    "reference": "Critical radius of insulation",
+    "reference": "Lube oil circulation for bearing heat removal",
     "category": "problem",
     "math": true
   },
@@ -425,49 +374,7 @@
     "topic": "Piping, draft systems, lubrication and foundations",
     "reference": "Draft fan power",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "plant",
-      "parts": [
-        {
-          "id": "b",
-          "kind": "boiler",
-          "at": [
-            0,
-            0
-          ]
-        },
-        {
-          "id": "f",
-          "kind": "fan",
-          "at": [
-            2,
-            0
-          ],
-          "label": "ID fan"
-        },
-        {
-          "id": "o",
-          "kind": "out",
-          "at": [
-            3,
-            0
-          ],
-          "label": "To stack"
-        }
-      ],
-      "pipes": [
-        {
-          "from": "b",
-          "to": "f",
-          "state": "80,000 lb/h"
-        },
-        {
-          "from": "f",
-          "to": "o"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "ippe-177",
@@ -484,49 +391,7 @@
     "topic": "Piping, draft systems, lubrication and foundations",
     "reference": "Kinematic viscosity",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "plant",
-      "parts": [
-        {
-          "id": "s",
-          "kind": "tank",
-          "at": [
-            0,
-            0
-          ],
-          "label": "Oil sump"
-        },
-        {
-          "id": "p",
-          "kind": "pump",
-          "at": [
-            1,
-            0
-          ]
-        },
-        {
-          "id": "b",
-          "kind": "box",
-          "at": [
-            2.5,
-            0
-          ],
-          "label": "Bearings"
-        }
-      ],
-      "pipes": [
-        {
-          "from": "s",
-          "to": "p"
-        },
-        {
-          "from": "p",
-          "to": "b",
-          "state": "oil"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "ippe-178",
@@ -950,10 +815,10 @@
       "$40.00\\text{ lb}$",
       "$38.46\\text{ lb}$",
       "$35.71\\text{ lb}$",
-      "$45.45\\text{ lb}$"
+      "$41.67\\text{ lb}$"
     ],
     "answer": 2,
-    "explanation": "Given: $m = 500\\text{ lb}$, $R_1 = 0.12$, $R_2 = 0.04$\nFormula: bone-dry mass $B = m/(1 + R_1)$; water $= B(R_1 - R_2)$\nSubstitution: $B = 500/1.12 = 446.43\\text{ lb}$; $446.43(0.08)$\nAnswer: $35.71\\text{ lb}$\n$40.00$ lb applies the regain difference to the whole bale. $38.46$ lb finds the dry mass with the final regain. $45.45$ lb treats $12\\%$ as a wet-basis moisture.",
+    "explanation": "Given: $m = 500\\text{ lb}$, $R_1 = 0.12$, $R_2 = 0.04$\nFormula: bone-dry mass $B = m/(1 + R_1)$; water $= B(R_1 - R_2)$\nSubstitution: $B = 500/1.12 = 446.43\\text{ lb}$; $446.43(0.08)$\nAnswer: $35.71\\text{ lb}$\n$40.00$ lb applies the regain difference to the whole bale. $38.46$ lb finds the dry mass with the final regain. $41.67$ lb reads both regains as wet-basis moisture contents.",
     "difficulty": "medium",
     "topic": "Dryers, cooling towers, conveyors and industrial processes",
     "reference": "Regain (dry basis)",
@@ -1047,15 +912,15 @@
   },
   {
     "id": "ippe-194",
-    "question": "Air is heated from state 1 ($h_1 = 71.1$) to state 2 ($h_2 = 133.2\\text{ kJ/kg}$ dry air) at a constant humidity ratio of $0.016$, then dries the load to state 3, where the humidity ratio is $0.034\\text{ kg/kg}$. What heater duty is needed to evaporate $200\\text{ kg/h}$ of water?",
+    "question": "Air is heated from state 1 ($30^\\circ\\text{C}$, $h_1 = 71.1$) to state 2 ($90^\\circ\\text{C}$, $h_2 = 133.2\\text{ kJ/kg}$ dry air) at a constant humidity ratio of $0.016$, then dries the load to state 3, where the humidity ratio is $0.034\\text{ kg/kg}$. What heater duty is needed to evaporate $200\\text{ kg/h}$ of water?",
     "options": [
       "$191.7\\text{ kW}$",
       "$101.5\\text{ kW}$",
       "$411.1\\text{ kW}$",
-      "$186.3\\text{ kW}$"
+      "$186.1\\text{ kW}$"
     ],
     "answer": 0,
-    "explanation": "Given: $h_1 = 71.1$, $h_2 = 133.2$, $\\omega_1 = 0.016$, $\\omega_3 = 0.034$, $\\dot m_w = 200\\text{ kg/h}$\nFormula: $\\dot m_a = \\dot m_w/(\\omega_3 - \\omega_1)$; $Q = \\dot m_a(h_2 - h_1)$\nSubstitution: $\\dot m_a = 11111\\text{ kg/h}$; $Q = 11111(62.1)/3600$\nAnswer: $Q = 191.7\\text{ kW}$\n$101.5$ kW divides by the exit humidity instead of the pickup. $411.1$ kW omits the enthalpy already in the entering air. $186.3$ kW heats the dry air only, leaving out its vapour.",
+    "explanation": "Given: $h_1 = 71.1$, $h_2 = 133.2$, $\\omega_1 = 0.016$, $\\omega_3 = 0.034$, $\\dot m_w = 200\\text{ kg/h}$\nFormula: $\\dot m_a = \\dot m_w/(\\omega_3 - \\omega_1)$; $Q = \\dot m_a(h_2 - h_1)$\nSubstitution: $\\dot m_a = 11111\\text{ kg/h}$; $Q = 11111(62.1)/3600$\nAnswer: $Q = 191.7\\text{ kW}$\n$101.5$ kW divides by the exit humidity instead of the pickup. $411.1$ kW omits the enthalpy already in the entering air. $186.1$ kW heats the dry air only, leaving out its vapour.",
     "difficulty": "hard",
     "topic": "Dryers, cooling towers, conveyors and industrial processes",
     "reference": "Dryer heater duty on the psychrometric chart",
@@ -1067,7 +932,7 @@
       "states": [
         {
           "id": "1",
-          "x": 3,
+          "x": 5,
           "y": 3
         },
         {
@@ -1077,8 +942,8 @@
         },
         {
           "id": "3",
-          "x": 5.5,
-          "y": 6.5
+          "x": 6.8,
+          "y": 5
         }
       ],
       "paths": [
@@ -1195,49 +1060,7 @@
     "topic": "Dryers, cooling towers, conveyors and industrial processes",
     "reference": "Steam-heated dryer",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "plant",
-      "parts": [
-        {
-          "id": "s",
-          "kind": "in",
-          "at": [
-            0,
-            0
-          ],
-          "label": "Steam 600 kPa"
-        },
-        {
-          "id": "h",
-          "kind": "heat-exchanger",
-          "at": [
-            2,
-            0
-          ],
-          "label": "Dryer coils"
-        },
-        {
-          "id": "c",
-          "kind": "out",
-          "at": [
-            4,
-            0
-          ],
-          "label": "Condensate"
-        }
-      ],
-      "pipes": [
-        {
-          "from": "s",
-          "to": "h"
-        },
-        {
-          "from": "h",
-          "to": "c"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "ippe-197",
@@ -1254,63 +1077,7 @@
     "topic": "Dryers, cooling towers, conveyors and industrial processes",
     "reference": "Dryer fuel requirement",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "plant",
-      "parts": [
-        {
-          "id": "f",
-          "kind": "in",
-          "at": [
-            0,
-            0
-          ],
-          "label": "Fuel = ?"
-        },
-        {
-          "id": "b",
-          "kind": "combustor",
-          "at": [
-            1,
-            0
-          ],
-          "label": "Burner"
-        },
-        {
-          "id": "d",
-          "kind": "box",
-          "at": [
-            3,
-            0
-          ],
-          "label": "Grain dryer"
-        },
-        {
-          "id": "o",
-          "kind": "out",
-          "at": [
-            4,
-            0
-          ],
-          "label": "Exhaust"
-        }
-      ],
-      "pipes": [
-        {
-          "from": "f",
-          "to": "b"
-        },
-        {
-          "from": "b",
-          "to": "d",
-          "state": "hot gas"
-        },
-        {
-          "from": "d",
-          "to": "o"
-        }
-      ]
-    }
+    "math": true
   },
   {
     "id": "ippe-198",
@@ -1745,11 +1512,11 @@
     "options": [
       "$23.6\\text{ m/s}$",
       "$1257.5\\text{ m/s}$",
-      "$4.9\\text{ m/s}$",
+      "$15.4\\text{ m/s}$",
       "$19.6\\text{ m/s}$"
     ],
     "answer": 3,
-    "explanation": "Given: $\\dot m_s = 3.333\\text{ kg/s}$, loading $8$, $\\rho_a = 1.2$, $D = 0.150\\text{ m}$\nFormula: $\\dot m_a = \\dot m_s/8$; $v = \\dot m_a/(\\rho_a \\pi D^2/4)$\nSubstitution: $\\dot m_a = 0.4167\\text{ kg/s}$; $A = 0.01767\\text{ m}^2$\nAnswer: $v = 19.6\\text{ m/s}$\n$23.6$ m/s omits the air density. $1258$ m/s multiplies by the loading ratio instead of dividing. $4.9$ m/s takes $D$ as the radius.",
+    "explanation": "Given: $\\dot m_s = 3.333\\text{ kg/s}$, loading $8$, $\\rho_a = 1.2$, $D = 0.150\\text{ m}$\nFormula: $\\dot m_a = \\dot m_s/8$; $v = \\dot m_a/(\\rho_a \\pi D^2/4)$\nSubstitution: $\\dot m_a = 0.4167\\text{ kg/s}$; $A = 0.01767\\text{ m}^2$\nAnswer: $v = 19.6\\text{ m/s}$\n$23.6$ m/s omits the air density. $15.4$ m/s takes the flow area as $D^2$. $4.9$ m/s takes $D$ as the radius.",
     "difficulty": "medium",
     "topic": "Dryers, cooling towers, conveyors and industrial processes",
     "reference": "Pneumatic conveying",
@@ -2180,18 +1947,18 @@
   },
   {
     "id": "ippe-228",
-    "question": "A Pitot-static tube in an air duct shows a difference of $24\\text{ mm}$ of water between total and static pressure. The air density is $1.18\\text{ kg/m}^3$, water $1{,}000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$. What is the air velocity?",
+    "question": "A platinum resistance thermometer has $R_0 = 100\\ \\Omega$ at $0^\\circ\\text{C}$ and follows $R = R_0(1 + \\alpha T)$ with $\\alpha = 0.00385\\text{ per K}$. The control room measures $157.3\\ \\Omega$ across the element, with lead resistance already compensated. What temperature is it sensing?",
     "options": [
-      "$14.13\\text{ m/s}$",
-      "$0.69\\text{ m/s}$",
-      "$21.70\\text{ m/s}$",
-      "$19.98\\text{ m/s}$"
+      "$408.6^\\circ\\text{C}$",
+      "$134.2^\\circ\\text{C}$",
+      "$57.3^\\circ\\text{C}$",
+      "$148.8^\\circ\\text{C}$"
     ],
     "answer": 3,
-    "explanation": "Given: $h_w = 0.024\\text{ m}$, $\\rho_a = 1.18$\nFormula: $\\Delta p = \\rho_w gh_w$; $v = \\sqrt{2\\Delta p/\\rho_a}$\nSubstitution: $\\Delta p = 235.44\\text{ Pa}$; $v = \\sqrt{2(235.44)/1.18}$\nAnswer: $v = 19.98\\text{ m/s}$\n$14.13$ m/s leaves out the factor 2. $0.686$ m/s treats the water column as a column of air. $21.70$ m/s leaves out the air density.",
+    "explanation": "Given: $R_0 = 100\\ \\Omega$, $\\alpha = 0.00385$, $R = 157.3\\ \\Omega$\nFormula: $T = (R/R_0 - 1)/\\alpha$\nSubstitution: $T = (1.573 - 1)/0.00385$\nAnswer: $T = 148.8^\\circ\\text{C}$\n$408.6^\\circ\\text{C}$ leaves out the 1, $134.2^\\circ\\text{C}$ uses the coefficient of copper, $0.00427$, and $57.3^\\circ\\text{C}$ reads each ohm of change as one degree.",
     "difficulty": "medium",
     "topic": "Safety, environment, controls and electrical machines",
-    "reference": "Pitot tube in a duct",
+    "reference": "Platinum resistance thermometer reading",
     "category": "problem",
     "math": true
   },
@@ -2317,7 +2084,7 @@
           "id": "s",
           "kind": "sum",
           "at": [
-            1,
+            1.2,
             1
           ]
         },
@@ -2325,7 +2092,7 @@
           "id": "c",
           "kind": "block",
           "at": [
-            2,
+            2.6,
             1
           ],
           "label": "4"
@@ -2334,7 +2101,7 @@
           "id": "p",
           "kind": "block",
           "at": [
-            3,
+            4.2,
             1
           ],
           "label": "2.5"
@@ -2343,7 +2110,7 @@
           "id": "k",
           "kind": "pickoff",
           "at": [
-            4,
+            5.6,
             1
           ]
         },
@@ -2351,10 +2118,19 @@
           "id": "y",
           "kind": "output",
           "at": [
-            5,
+            6.8,
             1
           ],
           "label": "Output"
+        },
+        {
+          "id": "h",
+          "kind": "block",
+          "at": [
+            3.4,
+            0
+          ],
+          "label": "1"
         }
       ],
       "links": [
@@ -2381,8 +2157,12 @@
         },
         {
           "from": "k",
+          "to": "h",
+          "route": "vh"
+        },
+        {
+          "from": "h",
           "to": "s",
-          "route": "vh",
           "sign": "-"
         }
       ]
@@ -2395,10 +2175,10 @@
       "$90.4\\text{ dB}$",
       "$85.0\\text{ dB}$",
       "$92.8\\text{ dB}$",
-      "$255.0\\text{ dB}$"
+      "$94.0\\text{ dB}$"
     ],
     "answer": 0,
-    "explanation": "Given: $L_1 = 88$, $L_2 = 85$, $L_3 = 82\\text{ dB}$\nFormula: $L = 10\\log_{10}\\Sigma 10^{L_i/10}$\nSubstitution: $L = 10\\log_{10}(10^{8.8} + 10^{8.5} + 10^{8.2})$\nAnswer: $L = 90.4\\text{ dB}$\n$85.0$ dB averages the levels. $92.8$ dB assumes all three are as loud as the loudest. $255.0$ dB adds decibels arithmetically.",
+    "explanation": "Given: $L_1 = 88$, $L_2 = 85$, $L_3 = 82\\text{ dB}$\nFormula: $L = 10\\log_{10}\\Sigma 10^{L_i/10}$\nSubstitution: $L = 10\\log_{10}(10^{8.8} + 10^{8.5} + 10^{8.2})$\nAnswer: $L = 90.4\\text{ dB}$\n$85.0$ dB averages the levels. $92.8$ dB assumes all three are as loud as the loudest. $94.0$ dB adds $3$ dB to the loudest for each further machine.",
     "difficulty": "hard",
     "topic": "Safety, environment, controls and electrical machines",
     "reference": "Adding sound levels",
@@ -2410,12 +2190,12 @@
     "question": "A small compressor acting as a point source in open ground produces $92\\text{ dB}$ at $6\\text{ ft}$. What level is expected at $48\\text{ ft}$?",
     "options": [
       "$83.0\\text{ dB}$",
-      "$11.5\\text{ dB}$",
+      "$50.4\\text{ dB}$",
       "$44.0\\text{ dB}$",
       "$73.9\\text{ dB}$"
     ],
     "answer": 3,
-    "explanation": "Given: $L_1 = 92\\text{ dB}$ at $6\\text{ ft}$, $r_2 = 48\\text{ ft}$\nFormula: $L_2 = L_1 - 20\\log_{10}(r_2/r_1)$\nSubstitution: $L_2 = 92 - 20\\log_{10}8$\nAnswer: $L_2 = 73.9\\text{ dB}$\n$83.0$ dB uses $10\\log$, the rule for intensity ratios. $11.5$ dB divides the level by the distance ratio. $44.0$ dB takes 6 dB off per multiple of distance instead of per doubling.",
+    "explanation": "Given: $L_1 = 92\\text{ dB}$ at $6\\text{ ft}$, $r_2 = 48\\text{ ft}$\nFormula: $L_2 = L_1 - 20\\log_{10}(r_2/r_1)$\nSubstitution: $L_2 = 92 - 20\\log_{10}8$\nAnswer: $L_2 = 73.9\\text{ dB}$\n$83.0$ dB uses $10\\log$, the rule for intensity ratios. $50.4$ dB uses the natural logarithm. $44.0$ dB takes 6 dB off per multiple of distance instead of per doubling.",
     "difficulty": "medium",
     "topic": "Safety, environment, controls and electrical machines",
     "reference": "Inverse square law for noise",
@@ -2538,7 +2318,7 @@
       "$400\\text{ lb/h}$"
     ],
     "answer": 2,
-    "explanation": "Given: fuel $4\\,000\\text{ lb/h}$, S $= 2.5\\%$\nFormula: $\\text{S} + \\text{O}_2 \\rightarrow \\text{SO}_2$, so $32\\text{ lb}$ S gives $64\\text{ lb}$\nSubstitution: sulfur $= 100\\text{ lb/h}$; $SO_2 = 100(64/32)$\nAnswer: $200\\text{ lb/h}$\n$100$ lb/h is the sulfur alone. $250$ lb/h assumes sulfur trioxide. $400$ lb/h uses 16 as the molar mass of sulfur.",
+    "explanation": "Given: fuel $4\\,000\\text{ lb/h}$, S $= 2.5\\%$\nFormula: $\\text{S} + \\text{O}_2 \\rightarrow \\text{SO}_2$, so $32\\text{ lb}$ S gives $64\\text{ lb}$\nSubstitution: sulfur $= 100\\text{ lb/h}$; $SO_2 = 100(64/32)$\nAnswer: $200\\text{ lb/h}$\n$100$ lb/h is the sulfur alone. $250$ lb/h assumes sulfur trioxide. $400$ lb/h divides the molar mass of $\\text{SO}_2$ by that of oxygen, $16$, instead of by that of sulfur.",
     "difficulty": "easy",
     "topic": "Safety, environment, controls and electrical machines",
     "reference": "Sulfur dioxide from fuel",

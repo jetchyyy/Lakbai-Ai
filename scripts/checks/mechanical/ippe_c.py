@@ -23,9 +23,14 @@ def ippe_163():
 
 
 def ippe_164():
-    nu, V, D = 1.2e-4, 1.5, 0.05
-    # Hagen-Poiseuille
-    return 32 * nu * 40 * V / (_G * D ** 2)
+    # same head loss in both branches: solve for the flow in A by bisection
+    lo, hi = 0.0, 0.050
+    for _ in range(60):
+        a = (lo + hi) / 2
+        ha = 200 * (a / 0.150 ** 2) ** 2 / 0.150
+        hb = 100 * ((0.050 - a) / 0.100 ** 2) ** 2 / 0.100
+        lo, hi = (a, hi) if ha < hb else (lo, a)
+    return a * 1000
 
 
 def ippe_165():
@@ -55,10 +60,8 @@ def ippe_169():
 
 
 def ippe_170():
-    r1 = 0.114 / 2
-    r2 = r1 + 0.050
-    R = log(r2 / r1) / (2 * pi * 0.055) + 1 / (10 * 2 * pi * r2)
-    return (180 - 30) / R
+    pressure_wall = 4.0 * 219.1 / (2 * 118)
+    return (pressure_wall + 1.5) / (1 - 0.125)
 
 
 def ippe_171():
@@ -67,7 +70,8 @@ def ippe_171():
 
 
 def ippe_172():
-    return (0.17 / 8 - 0.020 / 2) * 1000
+    mass = 18 / (1.9 * 12)  # kg/s
+    return mass / (0.88 * 1000) * 1000 * 60  # L/min
 
 
 def ippe_173():
@@ -302,8 +306,7 @@ def ippe_227():
 
 
 def ippe_228():
-    air_head = 24 / 1000 * 1000 / 1.18
-    return sqrt(2 * _G * air_head)
+    return (157.3 - 100) / (100 * 0.00385)
 
 
 def ippe_229():
