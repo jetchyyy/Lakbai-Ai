@@ -39,4 +39,9 @@ Every answer below was solved twice and agrees. They depend on a rule, a design 
 | Machine Design | mdsp-061, 110, 118, 163, 164, 192, 193, 202, 227, 241, 261, 275 |
 | Mathematics, Economics and Basic Sciences (laws, ethics, boiler rules) | mema-194, 199, 200, 201, 202, 203, 205 |
 
-Mock board questions to read first: mdsp-b01-093 (P = D³N/38 for head shafts comes from student notes; the formula is printed in the question).
+Mock board questions to read first:
+
+- mdsp-b01-093: P = D³N/38 for head shafts comes from student notes; the formula is printed in the question.
+- ippe-b03-018: the block weight formula is stated as the designer's rule, not a standard.
+- ippe-b03-035: some engineers would shut the water off to the dead cell, which is not offered.
+- ippe-b03-065 and ippe-b01-082: rewritten concept questions (CO2 reading against efficiency; reheat pressure).
