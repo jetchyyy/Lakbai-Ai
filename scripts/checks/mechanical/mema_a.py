@@ -117,3 +117,86 @@ def mema_018():
         coeffs, r = _divide(coeffs, 2)
         rems.append(r)
     return rems[1]
+
+
+def mema_019():
+    return _power([-2, 3], 7)[4]
+
+
+def mema_020():
+    # (x^3 + 2)^9 / x^9: the constant term is the x^9 coefficient
+    return _power([2, 0, 0, 1], 9)[9]
+
+
+def mema_021():
+    return sum(5 ** (6 - r) * (-2) ** r * comb(6, r) for r in range(7))
+
+
+def mema_022():
+    return sum(_power([1, 0.1], 6)[:3])
+
+
+def mema_023():
+    def gap(k):
+        p = _power([1, k], 8)
+        return p[2] - p[3]
+    return _bisect(gap, 0.1, 5)
+
+
+def mema_024():
+    return _times(_power([1, 2], 5), _power([1, -1], 4))[2]
+
+
+def mema_025():
+    # match the identity at two other values of x
+    a, b = _solve([[1 / (x - 1), 1 / (x + 2)] for x in (2, 3)], [(7 * x - 1) / ((x - 1) * (x + 2)) for x in (2, 3)])
+    return a
+
+
+def mema_026():
+    xs = (2, 3, 4)
+    a, b, c = _solve([[1 / x, 1 / (x - 1), 1 / (x - 1) ** 2] for x in xs],
+                     [(3 * x * x + 2 * x + 5) / (x * (x - 1) ** 2) for x in xs])
+    return b
+
+
+def mema_027():
+    xs = (0, 1, 2)
+    a, b, c = _solve([[1 / (x + 1), x / (x * x + 4), 1 / (x * x + 4)] for x in xs],
+                     [(5 * x * x - x + 4) / ((x + 1) * (x * x + 4)) for x in xs])
+    return c
+
+
+def mema_029():
+    return sum(1 / (n * (n + 2)) for n in range(1, 21))
+
+
+def mema_030():
+    k = 0.28 * 2 ** 2 / 50
+    return k * 120 / 3 ** 2
+
+
+def mema_031():
+    rate = 240 / (6 * 8 * 5)
+    return 300 / (rate * 4 * 10)
+
+
+def mema_032():
+    a, b = _solve([[1, 600 ** 2], [1, 1000 ** 2]], [5400, 9000])
+    return a + b * 1200 ** 2
+
+
+def mema_033():
+    tin = 40 / 8
+    copper = 40 - tin
+    return _bisect(lambda add: copper / (tin + add) - 4, 0, 100)
+
+
+def mema_034():
+    k = 24 * 3 / (100 * 200 ** 2)
+    return k * 200 * 100 ** 2 / 4
+
+
+def mema_035():
+    ratio = _bisect(lambda r: sqrt(r) - 1.2, 1, 3)
+    return (ratio - 1) * 100

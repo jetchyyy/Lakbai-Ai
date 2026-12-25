@@ -304,5 +304,294 @@
     "reference": "Algebra: synthetic division",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "mema-019",
+    "question": "What is the coefficient of $x^4$ in the expansion of $(3x-2)^7$?",
+    "options": [
+      "$22\\,680$",
+      "$-22\\,680$",
+      "$-840$",
+      "$15\\,120$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $(3x-2)^7$, power $x^4$\nFormula: Term $\\dbinom{7}{r}(3x)^{7-r}(-2)^r$ with $r=3$\nSubstitution: $35(3^4)(-2)^3=35(81)(-8)$\nAnswer: The coefficient is $-22\\,680$.\n$22\\,680$ drops the negative sign of $(-2)^3$. $-840$ uses $3$ instead of $3^4$. $15\\,120$ is the coefficient of $x^3$.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: binomial theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-020",
+    "question": "What is the term free of $x$ in the expansion of $\\left(x^2+\\dfrac{2}{x}\\right)^9$?",
+    "options": [
+      "$5\\,376$",
+      "$4\\,032$",
+      "$672$",
+      "$84$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\left(x^2+2/x\\right)^9$\nFormula: General term $\\dbinom9r x^{2(9-r)}(2/x)^r$, with exponent $18-3r$\nSubstitution: $18-3r=0$ gives $r=6$; $\\dbinom96 2^6=84(64)$\nAnswer: The constant term is $5\\,376$.\n$4\\,032$ takes $r=5$, which gives $\\dbinom95 2^5$. $672$ takes $r=3$, giving $\\dbinom93 2^3$. $84$ leaves out $2^6$.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: binomial theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-021",
+    "question": "What is the sum of all numerical coefficients in the expansion of $(5x-2y)^6$?",
+    "options": [
+      "$729$",
+      "$117\\,649$",
+      "$15\\,625$",
+      "$64$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $(5x-2y)^6$\nFormula: Set every variable equal to $1$.\nSubstitution: $(5-2)^6=3^6$\nAnswer: The sum is $729$.\n$117\\,649$ adds the magnitudes, $7^6$, ignoring the minus sign. $15\\,625$ keeps only the $x$ term, $5^6$. $64$ keeps only the $y$ term, $(-2)^6$.",
+    "difficulty": "easy",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: binomial theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-022",
+    "question": "Estimate $(1.1)^6$ using only the first three terms of its binomial expansion.",
+    "options": [
+      "$1.60$",
+      "$1.90$",
+      "$1.75$",
+      "$1.66$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $(1+0.1)^6$\nFormula: $1+nx+\\dfrac{n(n-1)}{2}x^2$\nSubstitution: $1+0.6+15(0.01)$\nAnswer: The estimate is $1.75$.\n$1.60$ stops after two terms. $1.90$ does not divide $n(n-1)$ by $2!$. $1.66$ uses $n$ as the third coefficient.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: binomial theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-023",
+    "question": "In the expansion of $(1+kx)^8$, with $k$ not zero, the coefficients of $x^2$ and $x^3$ are equal. Find $k$.",
+    "options": [
+      "$0.5$",
+      "$2.0$",
+      "$1.0$",
+      "$0.71$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $(1+kx)^8$\nFormula: $\\dbinom82 k^2=\\dbinom83 k^3$\nSubstitution: $28k^2=56k^3$\nAnswer: $k$ equals $0.5$.\n$2.0$ inverts the ratio $28/56$. $1.0$ equates $k^2$ and $k^3$ without the binomial coefficients. $0.71$ takes a square root of $28/56$.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: binomial theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-024",
+    "question": "Find the coefficient of $x^2$ in the product $(1+2x)^5(1-x)^4$.",
+    "options": [
+      "$86$",
+      "$6$",
+      "$46$",
+      "$240$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $(1+2x)^5=1+10x+40x^2+\\cdots$ and $(1-x)^4=1-4x+6x^2-\\cdots$\nFormula: Add every pair of terms whose powers total $2$.\nSubstitution: $6+10(-4)+40$\nAnswer: The coefficient is $6$.\n$86$ takes the middle product as $+40$, losing the sign of $-4x$. $46$ leaves out the cross product of the two $x$ terms. $240$ multiplies only the two $x^2$ coefficients.",
+    "difficulty": "hard",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: binomial theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-025",
+    "question": "In $\\dfrac{7x-1}{(x-1)(x+2)}=\\dfrac{A}{x-1}+\\dfrac{B}{x+2}$, what is $A$?",
+    "options": [
+      "$5$",
+      "$2$",
+      "$6$",
+      "$-2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $7x-1=A(x+2)+B(x-1)$\nFormula: Put $x=1$ to remove $B$.\nSubstitution: $6=3A$\nAnswer: $A$ equals $2$.\n$5$ is $B$. $6$ forgets to divide by $3$. $-2$ divides by $-3$, taking $x+2$ as $-3$ at $x=1$.",
+    "difficulty": "easy",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: partial fractions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-026",
+    "question": "In $\\dfrac{3x^2+2x+5}{x(x-1)^2}=\\dfrac{A}{x}+\\dfrac{B}{x-1}+\\dfrac{C}{(x-1)^2}$, find $B$.",
+    "options": [
+      "$3$",
+      "$8$",
+      "$-2$",
+      "$10$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $3x^2+2x+5=A(x-1)^2+Bx(x-1)+Cx$\nFormula: $x=0$ gives $A$; compare the $x^2$ coefficients.\nSubstitution: $A=5$ and $A+B=3$\nAnswer: $B$ equals $-2$.\n$3$ ignores the $x^2$ term supplied by $A$. $8$ adds $A$ to $3$ instead of subtracting it. $10$ is the value of $C$.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: partial fractions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-027",
+    "question": "In $\\dfrac{5x^2-x+4}{(x+1)(x^2+4)}=\\dfrac{A}{x+1}+\\dfrac{Bx+C}{x^2+4}$, find $C$.",
+    "options": [
+      "$-4$",
+      "$3$",
+      "$2$",
+      "$-1$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $5x^2-x+4=A(x^2+4)+(Bx+C)(x+1)$\nFormula: Put $x=-1$, then match the other coefficients.\nSubstitution: $10=5A$, so $A=2$; $4A+C=4$\nAnswer: $C$ equals $-4$.\n$3$ is $B$. $2$ is $A$. $-1$ reads $C$ straight from the $x$ coefficient on the left.",
+    "difficulty": "hard",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: partial fractions with a quadratic factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-028",
+    "question": "What must be done first to resolve $\\dfrac{2x^3+3x^2-x+5}{x^2-x-2}$ into partial fractions?",
+    "options": [
+      "Factor the numerator into three linear factors",
+      "Multiply numerator and denominator by $x-2$",
+      "Write a repeated term over $(x-2)^2$ and $(x+1)^2$",
+      "Divide until the numerator degree is below $2$"
+    ],
+    "answer": 3,
+    "explanation": "Partial fractions apply to a proper fraction, so long division comes first and the remainder over the denominator is then split. Factoring the numerator does not lower its degree. Multiplying top and bottom by $x-2$ only creates a repeated factor. The denominator $(x-2)(x+1)$ has no repeated factor, so squared terms are not needed.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: partial fractions",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mema-029",
+    "question": "Resolve $\\dfrac{1}{n(n+2)}$ into partial fractions and find $\\displaystyle\\sum_{n=1}^{20}\\dfrac{1}{n(n+2)}$.",
+    "options": [
+      "$1.41$",
+      "$0.477$",
+      "$0.750$",
+      "$0.703$"
+    ],
+    "answer": 3,
+    "explanation": "Given: terms $n=1$ to $20$\nFormula: $\\dfrac{1}{n(n+2)}=\\dfrac12\\left(\\dfrac1n-\\dfrac1{n+2}\\right)$\nSubstitution: $\\dfrac12\\left(1+\\dfrac12-\\dfrac1{21}-\\dfrac1{22}\\right)$\nAnswer: The sum is $0.703$.\n$1.41$ leaves out the factor $1/2$. $0.477$ keeps only one surviving term at each end, $\\tfrac12(1-\\tfrac1{22})$. $0.750$ is the sum of the endless series.",
+    "difficulty": "hard",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: partial fractions and telescoping sums",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-030",
+    "question": "The resistance of a wire varies directly as its length and inversely as the square of its diameter. A $50\\text{ m}$ wire of $2\\text{ mm}$ diameter has $0.28\\ \\Omega$. What is the resistance of $120\\text{ m}$ of $3\\text{ mm}$ wire of the same metal?",
+    "options": [
+      "$0.448\\ \\Omega$",
+      "$0.672\\ \\Omega$",
+      "$0.299\\ \\Omega$",
+      "$1.51\\ \\Omega$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $R_1=0.28\\ \\Omega$, $L_1=50$, $d_1=2$; $L_2=120$, $d_2=3$\nFormula: $R_2=R_1\\dfrac{L_2}{L_1}\\left(\\dfrac{d_1}{d_2}\\right)^2$\nSubstitution: $0.28(2.4)(4/9)$\nAnswer: $R_2=0.299\\ \\Omega$.\n$0.448\\ \\Omega$ does not square the diameter ratio. $0.672\\ \\Omega$ ignores the diameter. $1.51\\ \\Omega$ inverts the diameter ratio.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: variation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-031",
+    "question": "$6$ welders working $8\\text{ h}$ a day finish $240$ joints in $5$ days. At the same rate, how many days will $4$ welders working $10\\text{ h}$ a day need for $300$ joints?",
+    "options": [
+      "$7.50\\text{ days}$",
+      "$9.38\\text{ days}$",
+      "$6.00\\text{ days}$",
+      "$3.33\\text{ days}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $240$ joints in $6(8)(5)=240$ welder-hours\nFormula: Joints vary jointly as welders, hours a day and days.\nSubstitution: $300=1(4)(10)D$\nAnswer: $D=7.50\\text{ days}$.\n$9.38\\text{ days}$ keeps the old $8\\text{ h}$ day. $6.00\\text{ days}$ leaves the job at $240$ joints. $3.33\\text{ days}$ treats days as rising with more welders and longer shifts.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: joint variation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-032",
+    "question": "A blower's yearly upkeep is a fixed amount plus an amount that varies as the square of its speed. It is ₱5,400 at $600\\text{ rpm}$ and ₱9,000 at $1000\\text{ rpm}$. What is it at $1200\\text{ rpm}$?",
+    "options": [
+      "₱10,800",
+      "₱12,960",
+      "₱11,475",
+      "₱8,100"
+    ],
+    "answer": 2,
+    "explanation": "Given: $C=a+bn^2$; $(600, 5400)$ and $(1000, 9000)$\nFormula: Solve the two equations for $a$ and $b$.\nSubstitution: $b=3600/640000=0.005625$, $a=3375$; $C=3375+0.005625(1200)^2$\nAnswer: The upkeep is ₱11,475.\n₱10,800 assumes it varies linearly with speed. ₱12,960 takes the whole cost as proportional to the square of speed from the $1000\\text{ rpm}$ point. ₱8,100 is only the speed-dependent part.",
+    "difficulty": "hard",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: partial variation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-033",
+    "question": "A bar of copper and tin in the ratio $7:1$ by mass weighs $40\\text{ kg}$. How much tin must be melted in to make the ratio $4:1$?",
+    "options": [
+      "$3.00\\text{ kg}$",
+      "$8.75\\text{ kg}$",
+      "$5.00\\text{ kg}$",
+      "$3.75\\text{ kg}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: copper $35\\text{ kg}$, tin $5\\text{ kg}$\nFormula: Copper is unchanged, so tin must be $35/4$.\nSubstitution: $35/4-5=8.75-5$\nAnswer: Add $3.75\\text{ kg}$ of tin.\n$3.00\\text{ kg}$ keeps the total at $40\\text{ kg}$ and takes $40/5-5$. $8.75\\text{ kg}$ is the final tin mass. $5.00\\text{ kg}$ is the tin already present.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: ratio and proportion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-034",
+    "question": "The safe central load on a rectangular beam varies as its width and the square of its depth, and inversely as its span. A $100\\text{ mm}$ by $200\\text{ mm}$ beam, set $200\\text{ mm}$ deep, safely carries $24\\text{ kN}$ on a $3\\text{ m}$ span. What can it carry laid flat on a $4\\text{ m}$ span?",
+    "options": [
+      "$18\\text{ kN}$",
+      "$12\\text{ kN}$",
+      "$9\\text{ kN}$",
+      "$16\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: upright $b=100$, $d=200$, $L=3$; flat $b=200$, $d=100$, $L=4$\nFormula: $W_2=W_1\\dfrac{b_2}{b_1}\\left(\\dfrac{d_2}{d_1}\\right)^2\\dfrac{L_1}{L_2}$\nSubstitution: $24(2)(1/4)(3/4)$\nAnswer: $W_2=9\\text{ kN}$.\n$18\\text{ kN}$ changes only the span, ignoring that the beam was turned. $12\\text{ kN}$ turns the beam but keeps the old span. $16\\text{ kN}$ makes the load rise with span.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: combined variation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-035",
+    "question": "The period of a simple pendulum varies as the square root of its length. By what percent must the length increase so that the period increases by $20\\%$?",
+    "options": [
+      "$20.0\\%$",
+      "$9.54\\%$",
+      "$40.0\\%$",
+      "$44.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T_2/T_1=1.20$\nFormula: $L\\propto T^2$\nSubstitution: $L_2/L_1=1.20^2=1.44$\nAnswer: The length must increase by $44.0\\%$.\n$20.0\\%$ treats length as proportional to period. $9.54\\%$ takes the square root of $1.20$ instead of squaring it. $40.0\\%$ doubles the percent, dropping the $0.2^2$ term.",
+    "difficulty": "hard",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: variation",
+    "category": "problem",
+    "math": true
   }
 ]
