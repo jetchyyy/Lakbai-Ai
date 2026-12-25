@@ -996,12 +996,12 @@
   "id": "ippe-279",
   "question": "An ammonia compressor with a clearance ratio of $0.05$ draws gas at $190.0\\text{ kPa}$ and delivers it at $1166.5\\text{ kPa}$ (both absolute). Re-expansion follows $pv^{1.1} = C$. What is its volumetric efficiency?",
   "options": [
-   "$74.3\\%$",
+   "$68.2\\%$",
    "$79.0\\%$",
    "$74.0\\%$",
    "$86.7\\%$"
   ],
-  "explanation": "Given: $c = 0.05$; $p_2/p_1 = 6.1395$; $n = 1.1$\nFormula: $\\eta_v = 1 + c - c (p_2/p_1)^{1/n}$\nSubstitution: $1.05 - 0.05(5.206)$\nAnswer: $\\eta_v =$ $79.0\\%$\n$74.3\\%$ omits the exponent $1/n$. $74.0\\%$ drops the $+c$ term. $86.7\\%$ uses the isentropic exponent $1.4$ for re-expansion.",
+  "explanation": "Given: $c = 0.05$; $p_2/p_1 = 6.1395$; $n = 1.1$\nFormula: $\\eta_v = 1 + c - c (p_2/p_1)^{1/n}$\nSubstitution: $1.05 - 0.05(5.206)$\nAnswer: $\\eta_v =$ $79.0\\%$\n$68.2\\%$ raises the pressure ratio to $n$ instead of $1/n$. $74.0\\%$ drops the $+c$ term. $86.7\\%$ uses the isentropic exponent $1.4$ for re-expansion.",
   "difficulty": "medium",
   "topic": "Refrigeration",
   "reference": "Compressor volumetric efficiency",
@@ -1192,10 +1192,10 @@
   "options": [
    "$17.92\\text{ g/kg da}$",
    "$22.70\\text{ g/kg da}$",
-   "$10.95\\text{ g/kg da}$",
+   "$10.76\\text{ g/kg da}$",
    "$11.15\\text{ g/kg da}$"
   ],
-  "explanation": "Given: $\\phi = 0.50$, $p_s = 3.568\\text{ kPa}$, $p = 101.325\\text{ kPa}$\nFormula: $p_v = \\phi p_s$; $\\omega = 0.622 p_v/(p - p_v)$\nSubstitution: $p_v = 1.784\\text{ kPa}$; $\\omega = 0.622(1.784)/99.541 = 0.01115$\nAnswer: $\\omega =$ $11.15\\text{ g/kg da}$\n$10.95\\text{ g/kg da}$ divides by the total pressure. $22.70\\text{ g/kg da}$ uses the saturation pressure, ignoring the relative humidity. $17.92\\text{ g/kg da}$ leaves out the factor $0.622$.",
+  "explanation": "Given: $\\phi = 0.50$, $p_s = 3.568\\text{ kPa}$, $p = 101.325\\text{ kPa}$\nFormula: $p_v = \\phi p_s$; $\\omega = 0.622 p_v/(p - p_v)$\nSubstitution: $p_v = 1.784\\text{ kPa}$; $\\omega = 0.622(1.784)/99.541 = 0.01115$\nAnswer: $\\omega =$ $11.15\\text{ g/kg da}$\n$10.76\\text{ g/kg da}$ adds the vapor pressure to the total instead of subtracting it. $22.70\\text{ g/kg da}$ uses the saturation pressure, ignoring the relative humidity. $17.92\\text{ g/kg da}$ leaves out the factor $0.622$.",
   "difficulty": "easy",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Humidity ratio",
@@ -1516,11 +1516,11 @@
   "question": "Air at $20^\\circ\\text{C}$ with $\\omega = 0.0050$ gets $0.0060\\text{ kg}$ of saturated steam ($h_g = 2\\,676\\text{ kJ/kg}$) per kg of dry air. Using $h = 1.006t + \\omega(2501 + 1.86t)$ and no other heat, what is the leaving temperature?",
   "options": [
    "$35.96^\\circ\\text{C}$",
-   "$21.23^\\circ\\text{C}$",
+   "$19.78^\\circ\\text{C}$",
    "$5.16^\\circ\\text{C}$",
    "$20.81^\\circ\\text{C}$"
   ],
-  "explanation": "Given: $t_1 = 20$, $\\omega_1 = 0.0050$, $\\omega_2 = 0.0110$, $h_g = 2\\,676$\nFormula: $h_2 = h_1 + \\Delta\\omega h_g$; then solve $h_2$ for $t_2$\nSubstitution: $h_1 = 32.811$; $h_2 = 48.867$; $t_2 = (h_2 - 27.51)/1.0265$\nAnswer: $t_2 =$ $20.81^\\circ\\text{C}$\n$21.23^\\circ\\text{C}$ drops the vapor heat capacity from the leaving state. $35.96^\\circ\\text{C}$ treats all the steam enthalpy as heating the dry air. $5.16^\\circ\\text{C}$ forgets to add the steam enthalpy, as if the water entered with none.",
+  "explanation": "Given: $t_1 = 20$, $\\omega_1 = 0.0050$, $\\omega_2 = 0.0110$, $h_g = 2\\,676$\nFormula: $h_2 = h_1 + \\Delta\\omega h_g$; then solve $h_2$ for $t_2$\nSubstitution: $h_1 = 32.811$; $h_2 = 48.867$; $t_2 = (h_2 - 27.51)/1.0265$\nAnswer: $t_2 =$ $20.81^\\circ\\text{C}$\n$19.78^\\circ\\text{C}$ gives the steam $2\\,501\\text{ kJ/kg}$, as if it entered at $0^\\circ\\text{C}$. $35.96^\\circ\\text{C}$ treats all the steam enthalpy as heating the dry air. $5.16^\\circ\\text{C}$ forgets to add the steam enthalpy, as if the water entered with none.",
   "difficulty": "hard",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Steam humidification",
