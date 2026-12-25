@@ -61,7 +61,9 @@ def mema_b01_008():
 
 
 def mema_b01_009():
-    return 46 / 0.46 - 38 / 0.95
+    # (x, y, eaves height); only buildings within 50 m of the stack count
+    buildings = [(24, 32, 9.0), (-45, 28, 16.0), (30, -36, 11.5)]
+    return max(h for x, y, h in buildings if sqrt(x * x + y * y) <= 50) + 5.0
 
 
 def mema_b01_012():

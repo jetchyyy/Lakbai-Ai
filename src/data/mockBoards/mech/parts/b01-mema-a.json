@@ -122,12 +122,12 @@
     "question": "A whistle that emits $1200$ Hz is fixed on the rim of a test wheel of radius $0.75$ m turning at $900$ rpm. A stationary listener stands far away in the plane of the wheel, in still air where sound travels at $343$ m/s. What is the difference between the highest and lowest frequencies heard?",
     "options": [
       "$495\\text{ Hz}$",
-      "$516\\text{ Hz}$",
-      "$312\\text{ Hz}$",
+      "$517\\text{ Hz}$",
+      "$311\\text{ Hz}$",
       "$1190\\text{ Hz}$"
     ],
     "answer": 1,
-    "explanation": "Given: $f=1200$ Hz, $r=0.75$ m, $N=900$ rpm, $c=343$ m/s\nFormula: $v=2\\pi Nr/60$; moving source $f'=\\dfrac{fc}{c\\mp v}$\nSubstitution: $v=70.69$ m/s; $f_{max}=1511$ Hz, $f_{min}=995$ Hz\nAnswer: $\\Delta f=516$ Hz\n$495$ Hz uses the moving listener form $f(1\\pm v/c)$. $312$ Hz is only the rise above 1200 Hz. $1190$ Hz uses the diameter as the radius.",
+    "explanation": "Given: $f=1200$ Hz, $r=0.75$ m, $N=900$ rpm, $c=343$ m/s\nFormula: $v=2\\pi Nr/60$; moving source $f'=\\dfrac{fc}{c\\mp v}$\nSubstitution: $v=70.69$ m/s; $f_{max}=1511$ Hz, $f_{min}=995$ Hz\nAnswer: $\\Delta f=517$ Hz\n$495$ Hz uses the moving listener form $f(1\\pm v/c)$. $311$ Hz is only the rise above 1200 Hz. $1190$ Hz uses the diameter as the radius.",
     "difficulty": "medium",
     "topic": "Physics",
     "reference": "Physics: Doppler effect",
@@ -136,18 +136,18 @@
   },
   {
     "id": "mema-b01-009",
-    "question": "A vertical boiler has $38\\text{ m}^2$ of heating surface and a water tube boiler has $46\\text{ m}^2$. Neither has any manufacturer data. Rating both by the rule in the DOLE Occupational Safety and Health Standards, by how much does the boiler horsepower of the water tube unit exceed that of the vertical unit?",
+    "question": "A new boiler smokestack stands on level ground at the plan point $(0,0)$, with coordinates in metres. The nearby buildings and their eaves heights above ground are: A at $(24,32)$, $9.0$ m; B at $(-45,28)$, $16.0$ m; C at $(30,-36)$, $11.5$ m. Taking each building at its listed point, what is the least height of the stack top above ground under the National Building Code rules?",
     "options": [
-      "$8.42\\text{ hp}$",
-      "$17.4\\text{ hp}$",
-      "$60.0\\text{ hp}$",
-      "$34.2\\text{ hp}$"
+      "$21.0\\text{ m}$",
+      "$14.0\\text{ m}$",
+      "$16.5\\text{ m}$",
+      "$11.5\\text{ m}$"
     ],
     "answer": 2,
-    "explanation": "Given: vertical $38\\text{ m}^2$; water tube $46\\text{ m}^2$; no maker's data\nFormula: one boiler hp is $0.95\\text{ m}^2$ for vertical boilers and $0.46\\text{ m}^2$ for other types\nSubstitution: vertical $38/0.95=40$ hp; water tube $46/0.46=100$ hp\nAnswer: $60.0$ hp\n$8.42$ hp uses 0.95 for both and $17.4$ hp uses 0.46 for both. $34.2$ hp swaps the two factors.",
+    "explanation": "Given: A $(24,32)$, $9.0$ m; B $(-45,28)$, $16.0$ m; C $(30,-36)$, $11.5$ m\nFormula: the stack rises at least $5.00$ m above the eaves of any building within a $50.00$ m radius\nSubstitution: distances are A $40.0$ m, B $53.0$ m, C $46.9$ m, so only A and C count; $11.5+5.0$\nAnswer: $16.5$ m\n$21.0$ m includes B, which is outside the radius. $14.0$ m uses only the nearest building. $11.5$ m stops at the highest eaves and adds no rise.",
     "difficulty": "medium",
     "topic": "ME law, code, ethics and contracts",
-    "reference": "PME-005 (OSHS Rule 1161)",
+    "reference": "PME-023 (NBC IRR 2004 s.1302)",
     "category": "problem",
     "math": true
   },
@@ -801,29 +801,63 @@
             "label": "A: water"
           },
           {
+            "id": "a",
+            "x": 1,
+            "elev": 0,
+            "label": ""
+          },
+          {
+            "id": "La",
+            "x": 1,
+            "elev": 1.5,
+            "label": ""
+          },
+          {
             "id": "L",
-            "x": 0,
+            "x": 1,
             "elev": 2,
             "label": ""
           },
           {
             "id": "R",
-            "x": 1,
+            "x": 2,
             "elev": 2,
             "label": ""
           },
           {
-            "id": "B",
-            "x": 1,
+            "id": "Rb",
+            "x": 2,
+            "elev": 0.9,
+            "label": ""
+          },
+          {
+            "id": "b",
+            "x": 2,
             "elev": 0.3,
-            "label": "B: brine, 0.30 m above A"
+            "label": ""
+          },
+          {
+            "id": "B",
+            "x": 3,
+            "elev": 0.3,
+            "label": "B: brine"
           }
         ],
         "pipes": [
           {
             "from": "A",
+            "to": "a",
+            "label": ""
+          },
+          {
+            "from": "a",
+            "to": "La",
+            "label": "water to 1.50 m"
+          },
+          {
+            "from": "La",
             "to": "L",
-            "label": "water up to 1.50 m above A"
+            "label": ""
           },
           {
             "from": "L",
@@ -832,8 +866,18 @@
           },
           {
             "from": "R",
+            "to": "Rb",
+            "label": ""
+          },
+          {
+            "from": "Rb",
+            "to": "b",
+            "label": "brine to 0.90 m"
+          },
+          {
+            "from": "b",
             "to": "B",
-            "label": "brine up to 0.90 m above A"
+            "label": ""
           }
         ]
       }
@@ -1010,7 +1054,7 @@
   },
   {
     "id": "mema-b01-045",
-    "question": "A jet leaving a tank through a sharp-edged short tube narrows before it moves as a parallel stream. Which coefficient accounts for this narrowing, and how is it related to the coefficient of velocity and the coefficient of discharge?",
+    "question": "A jet leaving a tank through a sharp-edged orifice narrows before it moves as a parallel stream. Which coefficient accounts for this narrowing, and how is it related to the coefficient of velocity and the coefficient of discharge?",
     "options": [
       "Contraction; discharge is its quotient by the velocity coefficient",
       "Velocity; discharge is its product with the contraction coefficient",
