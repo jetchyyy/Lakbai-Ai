@@ -111,7 +111,7 @@ https://lawphil.net/statutes/repacts/ra1949/ra_386_1949.html
 
 https://lawphil.net/statutes/repacts/ra2018/ra_11058_2018.html
 
-- Sec. 4 duties; Sec. 5 right to know; **Sec. 6 right to refuse unsafe work** in imminent danger; Sec. 7 right to report; **Sec. 8 free PPE**; Sec. 9 signage; Sec. 10 safe equipment; Sec. 12 OSH program; Sec. 13 OSH committee; **Sec. 14 safety officer** (may stop work); **Sec. 16** all workers take the **8-hour** safety seminar, and crane, confined space, welding and similar work needs specialized training; Sec. 20 cost borne by the employer.
+- Sec. 4 duties; Sec. 5 right to know; **Sec. 6 right to refuse unsafe work** in imminent danger (as determined by the DOLE, where the employer has not removed the danger; do not offer "after a government inspection" as a wrong option); Sec. 7 right to report; **Sec. 8 free PPE**; Sec. 9 signage; Sec. 10 safe equipment; Sec. 12 OSH program; Sec. 13 OSH committee; **Sec. 14 safety officer** (may stop work); **Sec. 16** all workers take the **8-hour** safety seminar, and crane, confined space, welding and similar work needs specialized training; Sec. 20 cost borne by the employer.
 - **Sec. 28** willful failure to comply: administrative fine up to **P100,000 per day** until corrected.
 
 ## DOLE Occupational Safety and Health Standards

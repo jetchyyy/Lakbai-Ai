@@ -570,7 +570,7 @@
    "₱227,793"
   ],
   "answer": 2,
-  "explanation": "Given: present price ₱500,000, inflation $8\\%$, interest $14\\%$, $n=6$\nFormula: future price $=C(1+f)^n$; deposit $=$ future price$/(1+i)^n$\nSubstitution: future price = ₱793,437.16; divide by $1.14^6$\nAnswer: Deposit ₱361,479.\n₱227,793 ignores the price rise. ₱793,437 is the future price with no discounting. ₱352,480 discounts at the simple difference $14\\%-8\\%$.",
+  "explanation": "Given: present price ₱500,000, inflation $8\\%$, interest $14\\%$, $n=6$\nFormula: future price $=C(1+f)^n$; deposit $=$ future price$/(1+i)^n$\nSubstitution: future price = ₱793,437.16; divide by $1.14^6$\nAnswer: Deposit ₱361,479.\n₱227,793 ignores the price rise. ₱793,437 is the future price with no discounting. ₱352,480 discounts today's price by the difference $14\\%-8\\%$ instead of discounting the future price at $14\\%$.",
   "difficulty": "medium",
   "topic": "Engineering economics",
   "reference": "Engineering economy: inflation",
@@ -747,35 +747,35 @@
  },
  {
   "id": "mema-199",
-  "question": "A repaired boiler with a maximum working pressure of $12.5\\text{ kg/cm}^2$ gauge is to be hydrostatically tested. Under the DOLE Occupational Safety and Health Standards, what test pressure applies?",
+  "question": "A plant has a vertical boiler with $19\\text{ m}^2$ of heating surface and a horizontal boiler with $46\\text{ m}^2$, both without manufacturer's data. Under the DOLE Occupational Safety and Health Standards, as amended in 2001, what total boiler horsepower is taken for them?",
   "options": [
-   "$15.00\\text{ kg/cm}^2$",
-   "$13.75\\text{ kg/cm}^2$",
-   "$18.75\\text{ kg/cm}^2$",
-   "$13.25\\text{ kg/cm}^2$"
+   "$120\\text{ boiler hp}$",
+   "$141\\text{ boiler hp}$",
+   "$68.4\\text{ boiler hp}$",
+   "$89.7\\text{ boiler hp}$"
   ],
   "answer": 0,
-  "explanation": "Given: maximum working pressure $12.5\\text{ kg/cm}^2$, repaired boiler\nFormula: test pressure $=1.2\\times$ maximum working pressure after repair\nSubstitution: $1.2(12.5)$\nAnswer: The test pressure is $15.00\\text{ kg/cm}^2$.\n$18.75\\text{ kg/cm}^2$ uses $1.5$, which applies to a new boiler on its design pressure. $13.75\\text{ kg/cm}^2$ uses a factor of $1.1$ that the rule does not give. $13.25\\text{ kg/cm}^2$ applies only the $6\\%$ allowance for overshoot.",
+  "explanation": "Given: vertical $19\\text{ m}^2$, horizontal $46\\text{ m}^2$, no manufacturer data\nFormula: one boiler horsepower is $0.95\\text{ m}^2$ for vertical types and $0.46\\text{ m}^2$ for other types\nSubstitution: $19/0.95+46/0.46=20+100$\nAnswer: The total is $120\\text{ boiler hp}$.\n$141\\text{ boiler hp}$ uses $0.46\\text{ m}^2$ for both boilers. $68.4\\text{ boiler hp}$ uses $0.95\\text{ m}^2$ for both. $89.7\\text{ boiler hp}$ interchanges the two areas per horsepower.",
   "difficulty": "medium",
   "topic": "ME law, code, ethics and contracts",
-  "reference": "PME-010 (OSHS Rule 1162.02)",
+  "reference": "PME-005 (OSHS Rule 1161)",
   "category": "problem",
   "math": true
  },
  {
   "id": "mema-200",
-  "question": "A newly installed boiler with a design pressure of $20\\text{ kg/cm}^2$ gauge is under hydrostatic test. Under the DOLE Occupational Safety and Health Standards, what is the highest pressure the test may ever reach?",
+  "question": "A plant uses only electricity and runs $24$ hours a day for $330$ days a year at a steady demand. Under RA 11285, what is the largest demand it can have and still be a Type 1 designated establishment rather than Type 2?",
   "options": [
-   "$31.80\\text{ kg/cm}^2$",
-   "$30.00\\text{ kg/cm}^2$",
-   "$25.44\\text{ kg/cm}^2$",
-   "$21.20\\text{ kg/cm}^2$"
+   "$505\\text{ kW}$",
+   "$457\\text{ kW}$",
+   "$63.1\\text{ kW}$",
+   "$1\\,515\\text{ kW}$"
   ],
   "answer": 0,
-  "explanation": "Given: design pressure $20\\text{ kg/cm}^2$, new boiler\nFormula: test pressure $=1.5\\times$ design pressure, never exceeded by more than $6\\%$\nSubstitution: $1.5(20)=30$, then $30(1.06)$\nAnswer: The highest pressure is $31.80\\text{ kg/cm}^2$.\n$30.00\\text{ kg/cm}^2$ is the required test pressure without the $6\\%$ limit. $25.44\\text{ kg/cm}^2$ starts from the $1.2$ factor used after repair. $21.20\\text{ kg/cm}^2$ adds the $6\\%$ to the design pressure and omits the test factor.",
+  "explanation": "Given: $330$ days of $24$ h; Type 1 covers $500{,}000$ to $4{,}000{,}000$ kWh a year\nFormula: demand $=$ annual energy $/$ operating hours\nSubstitution: $4{,}000{,}000/(330\\times24)$\nAnswer: The largest demand is $505\\text{ kW}$.\n$457\\text{ kW}$ spreads the energy over all $8\\,760$ hours of a year. $63.1\\text{ kW}$ uses the lower limit of Type 1, $500{,}000$ kWh. $1\\,515\\text{ kW}$ counts $8$ operating hours a day.",
   "difficulty": "hard",
   "topic": "ME law, code, ethics and contracts",
-  "reference": "PME-009, PME-012 (OSHS Rule 1162.02)",
+  "reference": "RA 11285 (Energy Efficiency and Conservation Act), Sec. 19",
   "category": "problem",
   "math": true
  },
@@ -864,13 +864,13 @@
   "id": "mema-206",
   "question": "A technician is told to weld inside a tank that still holds flammable vapour, a clear imminent danger. Which right does RA 11058 give the technician?",
   "options": [
-   "To refuse only after a government inspection",
+   "To refuse only with the supervisor's consent",
    "To do the work if a waiver is signed first",
    "To refuse the work until the danger is removed",
    "To do the work and then claim extra hazard pay"
   ],
   "answer": 2,
-  "explanation": "Sec. 6 gives the worker the right to refuse unsafe work where there is imminent danger. No government inspection is needed first, it is not traded for hazard pay, and a signed waiver cannot replace the employer's duty to remove the danger.",
+  "explanation": "Sec. 6 gives the worker the right to refuse unsafe work where there is imminent danger. It does not depend on the supervisor agreeing, it is not traded for hazard pay, and a signed waiver cannot replace the employer's duty to remove the danger.",
   "difficulty": "easy",
   "topic": "ME law, code, ethics and contracts",
   "reference": "RA 11058 (Occupational Safety and Health Standards Law), Sec. 6",
@@ -1049,13 +1049,13 @@
   "id": "mema-217",
   "question": "A gas has a density of $1.96\\text{ g/L}$ at $27^\\circ\\text{C}$ and $101.325\\text{ kPa}$. What is its molar mass? ($\\bar R=8.314\\text{ kPa}\\cdot\\text{L/mol}\\cdot\\text{K}$)",
   "options": [
-   "$96.5\\text{ g/mol}$",
+   "$39.6\\text{ g/mol}$",
    "$4.3\\text{ g/mol}$",
    "$43.9\\text{ g/mol}$",
    "$48.3\\text{ g/mol}$"
   ],
   "answer": 3,
-  "explanation": "Given: $\\rho=1.96\\text{ g/L}$, $T=300.15\\text{ K}$, $p=101.325\\text{ kPa}$\nFormula: $M=\\dfrac{\\rho\\bar RT}{p}$\nSubstitution: $M=\\dfrac{1.96(8.314)(300.15)}{101.325}$\nAnswer: $M$ is $48.3\\text{ g/mol}$.\n$43.9\\text{ g/mol}$ uses $22.414\\text{ L/mol}$, the molar volume at $0^\\circ\\text{C}$. $4.3\\text{ g/mol}$ leaves the temperature in Celsius. $96.5\\text{ g/mol}$ doubles the result, as if the molecule had to be counted twice for being diatomic.",
+  "explanation": "Given: $\\rho=1.96\\text{ g/L}$, $T=300.15\\text{ K}$, $p=101.325\\text{ kPa}$\nFormula: $M=\\dfrac{\\rho\\bar RT}{p}$\nSubstitution: $M=\\dfrac{1.96(8.314)(300.15)}{101.325}$\nAnswer: $M$ is $48.3\\text{ g/mol}$.\n$43.9\\text{ g/mol}$ uses $22.414\\text{ L/mol}$, the molar volume at $0^\\circ\\text{C}$. $4.3\\text{ g/mol}$ leaves the temperature in Celsius. $39.6\\text{ g/mol}$ subtracts $27$ from $273.15$ instead of adding it.",
   "difficulty": "medium",
   "topic": "Chemistry",
   "reference": "Chemistry: gas density and molar mass",
@@ -1286,12 +1286,12 @@
   "question": "What is the molarity of a solution of $29.22\\text{ g}$ of NaCl ($M=58.44$) made up to $250\\text{ mL}$?",
   "options": [
    "$0.125\\text{ M}$",
-   "$116.880\\text{ M}$",
+   "$0.002\\text{ M}$",
    "$0.500\\text{ M}$",
    "$2.000\\text{ M}$"
   ],
   "answer": 3,
-  "explanation": "Given: $m=29.22\\text{ g}$, $M=58.44$, $V=0.250\\text{ L}$\nFormula: $c=\\dfrac{m/M}{V}$\nSubstitution: $c=0.500/0.250$\nAnswer: $c$ is $2.000\\text{ M}$.\n$0.125\\text{ M}$ multiplies the moles by the volume. $0.500\\text{ M}$ is the number of moles, not a concentration. $116.880\\text{ M}$ is grams per litre.",
+  "explanation": "Given: $m=29.22\\text{ g}$, $M=58.44$, $V=0.250\\text{ L}$\nFormula: $c=\\dfrac{m/M}{V}$\nSubstitution: $c=0.500/0.250$\nAnswer: $c$ is $2.000\\text{ M}$.\n$0.125\\text{ M}$ multiplies the moles by the volume. $0.500\\text{ M}$ is the number of moles, not a concentration. $0.002\\text{ M}$ leaves the volume in millilitres.",
   "difficulty": "easy",
   "topic": "Chemistry",
   "reference": "Chemistry: molarity",
@@ -1305,10 +1305,10 @@
    "$4.375\\text{ L}$",
    "$0.625\\text{ L}$",
    "$0.417\\text{ L}$",
-   "$40.000\\text{ L}$"
+   "$0.714\\text{ L}$"
   ],
   "answer": 1,
-  "explanation": "Given: $C_1=12$, $C_2=1.5\\text{ M}$, $V_2=5.0\\text{ L}$\nFormula: $C_1V_1=C_2V_2$\nSubstitution: $V_1=1.5(5.0)/12$\nAnswer: $V_1$ is $0.625\\text{ L}$.\n$40.000\\text{ L}$ inverts the ratio. $4.375\\text{ L}$ is the volume of water to be added. $0.417\\text{ L}$ assumes a final concentration of $1\\text{ M}$.",
+  "explanation": "Given: $C_1=12$, $C_2=1.5\\text{ M}$, $V_2=5.0\\text{ L}$\nFormula: $C_1V_1=C_2V_2$\nSubstitution: $V_1=1.5(5.0)/12$\nAnswer: $V_1$ is $0.625\\text{ L}$.\n$0.714\\text{ L}$ divides by the difference of the two concentrations. $4.375\\text{ L}$ is the volume of water to be added. $0.417\\text{ L}$ assumes a final concentration of $1\\text{ M}$.",
   "difficulty": "easy",
   "topic": "Chemistry",
   "reference": "Chemistry: dilution",
@@ -1402,15 +1402,15 @@
  },
  {
   "id": "mema-238",
-  "question": "A boiler makes $9\\,000\\text{ kg/h}$ of steam from feedwater with $150\\text{ ppm}$ of dissolved solids. The boiler water must be kept at $3\\,000\\text{ ppm}$, and the steam carries no solids. What blowdown rate is needed?",
+  "question": "A water softener holds $200\\text{ L}$ of resin with a working exchange capacity of $1.5\\text{ eq/L}$. It treats water with a hardness of $250\\text{ mg/L}$ as $\\text{CaCO}_3$ ($100.09$). What volume of water is softened before the resin must be regenerated?",
   "options": [
-   "$473.7\\text{ kg/h}$",
-   "$500.0\\text{ kg/h}$",
-   "$428.6\\text{ kg/h}$",
-   "$450.0\\text{ kg/h}$"
+   "$60.1\\text{ m}^3$",
+   "$120\\text{ m}^3$",
+   "$30.0\\text{ m}^3$",
+   "$24.1\\text{ m}^3$"
   ],
   "answer": 0,
-  "explanation": "Given: $S=9000\\text{ kg/h}$, $C_f=150$, $C_b=3000\\text{ ppm}$\nFormula: solids balance $(S+B)C_f=BC_b$\nSubstitution: $B=\\dfrac{9000(150)}{3000-150}$\nAnswer: $B$ is $473.7\\text{ kg/h}$.\n$450.0\\text{ kg/h}$ takes the steam rate as the feed rate. $500.0\\text{ kg/h}$ divides the steam by the concentration ratio less two. $428.6\\text{ kg/h}$ divides by the concentration ratio plus one.",
+  "explanation": "Given: resin $200$ L at $1.5$ eq/L; hardness $250$ mg/L as $\\text{CaCO}_3$\nFormula: one equivalent of hardness is $100.09/2=50.05$ g of $\\text{CaCO}_3$\nSubstitution: capacity $=300$ eq $=15.01$ kg; volume $=15{,}014\\text{ g}/(250\\text{ g/m}^3)$\nAnswer: The volume is $60.1\\text{ m}^3$.\n$120\\text{ m}^3$ takes one equivalent as a whole mole of $\\text{CaCO}_3$. $30.0\\text{ m}^3$ halves the capacity for the divalent ions, although equivalents already count the charge. $24.1\\text{ m}^3$ uses the equivalent mass of calcium, $20.04$, with hardness that is stated as $\\text{CaCO}_3$.",
   "difficulty": "hard",
   "topic": "Chemistry",
   "reference": "Boiler water chemistry: dissolved solids balance",
@@ -1520,15 +1520,15 @@
  },
  {
   "id": "mema-245",
-  "question": "A cobalt-60 source (half-life $5.27$ years) used to check welds has an activity of $80\\text{ Ci}$. What activity remains after $12$ years?",
+  "question": "An iridium-192 source (half-life $73.8$ days) used to radiograph pipe welds has an activity of $50\\text{ Ci}$. What activity remains after $200$ days?",
   "options": [
-   "$8.2\\text{ Ci}$",
-   "$63.5\\text{ Ci}$",
-   "$20.0\\text{ Ci}$",
-   "$16.5\\text{ Ci}$"
+   "$7.64\\text{ Ci}$",
+   "$3.33\\text{ Ci}$",
+   "$13.5\\text{ Ci}$",
+   "$42.4\\text{ Ci}$"
   ],
-  "answer": 3,
-  "explanation": "Given: $A_0=80\\text{ Ci}$, $t=12$, $T=5.27$ years\nFormula: $A=A_0(1/2)^{t/T}$\nSubstitution: $A=80(0.5)^{2.277}$\nAnswer: $A$ is $16.5\\text{ Ci}$.\n$8.2\\text{ Ci}$ uses $e^{-t/T}$, leaving out $\\ln 2$. $20.0\\text{ Ci}$ rounds to two half-lives. $63.5\\text{ Ci}$ is the activity that has decayed.",
+  "answer": 0,
+  "explanation": "Given: $A_0=50\\text{ Ci}$, $T=73.8$ days, $t=200$ days\nFormula: $A=A_0(1/2)^{t/T}$\nSubstitution: $A=50(0.5)^{2.710}$\nAnswer: $A$ is $7.64\\text{ Ci}$.\n$3.33\\text{ Ci}$ uses $e^{-t/T}$, leaving out $\\ln 2$. $13.5\\text{ Ci}$ takes the activity as $A_0/(1+t/T)$. $42.4\\text{ Ci}$ is the activity that has decayed.",
   "difficulty": "medium",
   "topic": "Chemistry",
   "reference": "Chemistry: radioactive half-life",
@@ -1537,15 +1537,15 @@
  },
  {
   "id": "mema-246",
-  "question": "Iodine-131 has a half-life of $8.02$ days. A tracer sample used to find a leak has fallen to $12\\%$ of its starting activity. How much time has passed?",
+  "question": "Bare steel corrodes uniformly as $\\text{Fe}^{2+}$ at a current density of $25\\ \\mu\\text{A/cm}^2$. How long will it take to use up a corrosion allowance of $3.0\\text{ mm}$? (Fe $=55.85$, density $7.87\\text{ g/cm}^3$, $F=96\\,485$, year $=8\\,760$ h)",
   "options": [
-   "$17.0\\text{ days}$",
-   "$24.5\\text{ days}$",
-   "$7.4\\text{ days}$",
-   "$66.8\\text{ days}$"
+   "$10.3\\text{ years}$",
+   "$5.17\\text{ years}$",
+   "$15.5\\text{ years}$",
+   "$20.7\\text{ years}$"
   ],
-  "answer": 1,
-  "explanation": "Given: $A/A_0=0.12$, $T=8.02$ d\nFormula: $t=T\\,\\dfrac{\\ln(A_0/A)}{\\ln 2}$\nSubstitution: $t=8.02\\,\\ln(8.333)/\\ln 2$\nAnswer: $t$ is $24.5\\text{ days}$.\n$17.0\\text{ days}$ omits the division by $\\ln 2$. $7.4\\text{ days}$ uses the common logarithm and omits $\\log 2$. $66.8\\text{ days}$ divides the half-life by the fraction left.",
+  "answer": 0,
+  "explanation": "Given: $i=25\\times10^{-6}\\text{ A/cm}^2$, $n=2$, allowance $0.30\\text{ cm}$\nFormula: penetration per year $=\\dfrac{iMt}{nF\\rho}$\nSubstitution: $\\dfrac{25\\times10^{-6}(55.85)(3.1536\\times10^7)}{2(96\\,485)(7.87)}=0.02899\\text{ cm}$; $0.30/0.02899$\nAnswer: The allowance lasts $10.3\\text{ years}$.\n$5.17\\text{ years}$ takes one electron per iron atom. $15.5\\text{ years}$ takes three electrons, as if the iron left as $\\text{Fe}^{3+}$. $20.7\\text{ years}$ takes four electrons, the number used by one molecule of oxygen.",
   "difficulty": "hard",
   "topic": "Chemistry",
   "reference": "Chemistry: age from radioactive decay",
@@ -1556,13 +1556,13 @@
   "id": "mema-247",
   "question": "Uranium-238 (atomic number $92$) undergoes three alpha decays and two beta-minus decays. What is the atomic number of the nucleus that results?",
   "options": [
-   "80",
+   "82",
    "84",
    "86",
    "88"
   ],
   "answer": 3,
-  "explanation": "Given: $Z=92$, three $\\alpha$, two $\\beta^-$\nFormula: each $\\alpha$ lowers $Z$ by $2$; each $\\beta^-$ raises it by $1$\nSubstitution: $92-6+2$\nAnswer: $Z$ is 88.\n86 ignores the beta decays. 84 lowers $Z$ by $1$ for each beta. 80 lowers $Z$ by $4$, the mass change, for each alpha.",
+  "explanation": "Given: $Z=92$, three $\\alpha$, two $\\beta^-$\nFormula: each $\\alpha$ lowers $Z$ by $2$; each $\\beta^-$ raises it by $1$\nSubstitution: $92-6+2$\nAnswer: $Z$ is 88.\n86 ignores the beta decays. 84 lowers $Z$ by $1$ for each beta. 82 lowers $Z$ by $4$, the mass change, for each alpha.",
   "difficulty": "medium",
   "topic": "Chemistry",
   "reference": "Chemistry: alpha and beta decay",
@@ -1575,11 +1575,11 @@
   "options": [
    "$14.15\\text{ MeV}$",
    "$7.07\\text{ MeV}$",
-   "$3.54\\text{ MeV}$",
+   "$4.72\\text{ MeV}$",
    "$28.30\\text{ MeV}$"
   ],
   "answer": 1,
-  "explanation": "Given: two H atoms, two neutrons, $M=4.002602\\text{ u}$\nFormula: $E_b=\\Delta m\\,(931.5)$, then divide by $A=4$\nSubstitution: $\\Delta m=0.030378\\text{ u}$; $E_b=28.30\\text{ MeV}$\nAnswer: Per nucleon it is $7.07\\text{ MeV}$.\n$28.30\\text{ MeV}$ is the total binding energy. $14.15\\text{ MeV}$ divides by the two protons. $3.54\\text{ MeV}$ counts the two electrons with the nucleons and divides by eight.",
+  "explanation": "Given: two H atoms, two neutrons, $M=4.002602\\text{ u}$\nFormula: $E_b=\\Delta m\\,(931.5)$, then divide by $A=4$\nSubstitution: $\\Delta m=0.030378\\text{ u}$; $E_b=28.30\\text{ MeV}$\nAnswer: Per nucleon it is $7.07\\text{ MeV}$.\n$28.30\\text{ MeV}$ is the total binding energy. $14.15\\text{ MeV}$ divides by the two protons. $4.72\\text{ MeV}$ counts the two electrons with the nucleons and divides by six.",
   "difficulty": "medium",
   "topic": "Chemistry",
   "reference": "Chemistry: binding energy",

@@ -242,13 +242,13 @@ def mema_196():
 
 
 def mema_199():
-    working = 12.5
-    return working * 6 / 5
+    hp = {19: 0.95, 46: 0.46}     # heating surface: m2 per boiler hp
+    return sum(area / per for area, per in hp.items())
 
 
 def mema_200():
-    test = 20 + 20 / 2
-    return test + test * 6 / 100
+    hours = 330 * 24
+    return _bisect(lambda kw: kw * hours - 4_000_000, 0, 10000)
 
 
 def mema_207():
@@ -390,7 +390,9 @@ def mema_237():
 
 
 def mema_238():
-    return _bisect(lambda b: (9000 + b) * 150 - b * 3000, 0, 9000)
+    capacity = 200 * 1.5                  # equivalents
+    grams = capacity * 100.09 / 2
+    return grams / 250                    # 250 mg/L = 250 g/m3
 
 
 def mema_239():
@@ -421,12 +423,14 @@ def mema_244():
 
 
 def mema_245():
-    lam = log(2) / 5.27
-    return 80 * exp(-lam * 12)
+    lam = log(2) / 73.8
+    return 50 * exp(-lam * 200)
 
 
 def mema_246():
-    return _bisect(lambda t: 0.5 ** (t / 8.02) - 0.12, 0, 200)
+    moles_per_year = 25e-6 * 8760 * 3600 / (2 * 96485)     # per cm2
+    cm_per_year = moles_per_year * 55.85 / 7.87
+    return 0.30 / cm_per_year
 
 
 def mema_247():
