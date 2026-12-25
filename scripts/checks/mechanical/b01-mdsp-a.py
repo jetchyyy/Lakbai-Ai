@@ -111,7 +111,8 @@ def mdsp_b01_026():
 
 
 def mdsp_b01_027():
-    return 30 - (0.090 + 0.050) / (80 * 18e-6)
+    tightest = 80.090 - 80.000      # largest bush in smallest bore
+    return 30 - (tightest + 0.050) / (80 * 18e-6)
 
 
 def mdsp_b01_028():

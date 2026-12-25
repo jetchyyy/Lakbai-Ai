@@ -75,7 +75,7 @@
    "$4\\text{ belts}$"
   ],
   "answer": 2,
-  "explanation": "Given: $P = 60\\text{ hp}$, $K_s = 1.6$, $d = 9$, $D = 27$, $C = 40\\text{ in}$, rating $11.0\\text{ hp}$\nFormula: $\\theta = 180^\\circ - 2\\sin^{-1}\\dfrac{D-d}{2C}$; $n = \\dfrac{K_sP}{K_\\theta P_b}$, rounded up\nSubstitution: $\\theta = 154.0^\\circ$, $K_\\theta = 0.927$; $n = 1.6(60)/(0.927 \\times 11.0) = 9.42$\nAnswer: $n = 10\\text{ belts}$\n$9\\text{ belts}$ leaves out the arc correction (or rounds $9.42$ down). $6\\text{ belts}$ leaves out the service factor. $4\\text{ belts}$ divides the motor power by the service factor instead of multiplying.",
+  "explanation": "Given: $P = 60\\text{ hp}$, $K_s = 1.6$, $d = 9$, $D = 27$, $C = 40\\text{ in}$, rating $11.0\\text{ hp}$\nFormula: $\\theta = 180^\\circ - 2\\sin^{-1}\\dfrac{D-d}{2C}$; $n = \\dfrac{K_sP}{K_\\theta P_b}$, rounded up\nSubstitution: $\\theta = 154.0^\\circ$, $K_\\theta = 0.927$; $n = 1.6(60)/(0.927 \\times 11.0) = 9.41$\nAnswer: $n = 10\\text{ belts}$\n$9\\text{ belts}$ leaves out the arc correction (or rounds $9.41$ down). $6\\text{ belts}$ leaves out the service factor. $4\\text{ belts}$ divides the motor power by the service factor instead of multiplying.",
   "difficulty": "medium",
   "topic": "Belts, chains and springs",
   "reference": "V-belt selection: design power and arc-of-contact correction",
@@ -375,12 +375,12 @@
      {
       "at": 200,
       "size": 300,
-      "label": "Pulley: 4.0 kN horizontal"
+      "label": "Pulley"
      },
      {
       "at": 550,
       "size": 200,
-      "label": "Gear: 3.0 kN vert, 1.09 kN horiz"
+      "label": "Gear"
      }
     ],
     "dims": [
@@ -394,7 +394,7 @@
  },
  {
   "id": "mdsp-b01-018",
-  "question": "The journal shown turns clockwise in a full bearing under a steady vertical downward load, running with a hydrodynamic film. On which side of the load line does the minimum film thickness lie, and why?",
+  "question": "A horizontal journal in a full bearing turns clockwise, as seen from one end, under a steady vertical downward load, and runs on a hydrodynamic film. Seen from that end, on which side of the load line does the minimum film thickness lie, and why?",
   "options": [
    "To the right, where the journal climbs because contact friction rolls it up that side",
    "On the load line, because the load pushes the journal straight down toward the bottom",
@@ -402,22 +402,11 @@
    "To the left, past the load line, where the surface has dragged oil into a narrowing wedge"
   ],
   "answer": 3,
-  "explanation": "With clockwise rotation the lower surface of the journal moves left, carrying oil into a converging gap. The pressure built there pushes the journal sideways so that the closest approach lies downstream of the load line, on the left.\nClimbing to the right happens at starting, under boundary contact. A position straight below would give no net sideways balance of film pressure and applies to no rotating loaded journal of this kind. The minimum film cannot be opposite the load, where the clearance is largest.",
+  "explanation": "With clockwise rotation the lower surface of the journal moves left, carrying oil into a converging gap. The pressure built there pushes the journal sideways so that the closest approach lies downstream of the load line, on the left.\nClimbing to the right happens at starting, under boundary contact. Straight below is where the journal rests when it is not turning; with a wedge film it is displaced to one side. The minimum film cannot be opposite the load, where the clearance is largest.",
   "difficulty": "medium",
   "topic": "Bearings and lubrication",
   "reference": "Hydrodynamic lubrication of journal bearings",
-  "category": "theory",
-  "figure": {
-   "type": "machine",
-   "caption": "Journal bearing under load",
-   "layout": {
-    "kind": "journal",
-    "clockwise": true,
-    "labels": {
-     "load": "Load W"
-    }
-   }
-  }
+  "category": "theory"
  },
  {
   "id": "mdsp-b01-019",
@@ -592,14 +581,14 @@
      "y1": 0,
      "x2": 0,
      "y2": 120,
-     "label": "Fillet, both sides, 120 mm"
+     "label": "Fillets"
     }
    ],
    "load": {
     "x": 90,
     "y": 60,
     "dir": "down",
-    "label": "30 kN at 90 mm from shell"
+    "label": "30 kN"
    }
   }
  },
@@ -621,15 +610,15 @@
  },
  {
   "id": "mdsp-b01-025",
-  "question": "A miter gear set is assembled with blue marking compound, and the contact marks bunch at the toe end of the teeth. The shaft angle and tooth cutting are correct. What adjustment is indicated, and what geometric condition must it restore?",
+  "question": "A miter gear set is assembled with blue marking compound. All along the teeth, the contact marks on one gear sit low, near the tooth root, while those on its mate sit high, near the tooth tip. The shafts intersect at the correct angle and the teeth are correctly cut. What adjustment is indicated, and what geometric condition must it restore?",
   "options": [
    "Shim the gears along their axes until both pitch cone apexes lie apart by the backlash",
    "Shim the gears along their axes until both pitch cone apexes meet at one common point",
    "Move one shaft sideways until the pitch cone apexes pass each other by a small offset",
-   "Spread the two shafts apart until the pitch circle diameters touch only at the heel ends"
+   "Tilt one bearing housing until the shaft angle opens and only the heel ends of the teeth touch"
   ],
   "answer": 1,
-  "explanation": "Bevel teeth are conical and converge on the apex. Only when both apexes coincide do matching elements of the two teeth have the same pitch geometry along the face, so the mounting distance of each gear is set by shimming.\nBacklash is set from the same mounting distances but the apexes must still coincide. An offset belongs to hypoid gears, which are cut for it. Bevel shafts intersect, so spreading them apart does not arise.",
+  "explanation": "With the shafts and the teeth correct, a root mark on one gear and a tip mark on the other show a wrong mounting distance: a pitch cone apex has been carried past or short of the other. Bevel teeth converge on the apex, so the two apexes must coincide, and each mounting distance is set by shimming along the axis.\nBacklash changes with the mounting distances, but it is not a gap to leave between the apexes. An offset belongs to hypoid gears, which are cut for it. Changing the shaft angle moves the contact toward the toe or heel and would spoil an angle that is already correct.",
   "difficulty": "medium",
   "topic": "Gears",
   "reference": "Bevel gear mounting",
@@ -654,7 +643,7 @@
  },
  {
   "id": "mdsp-b01-027",
-  "question": "A bronze bush is to be chilled in dry ice and slid into a steel housing held at $30^\\circ\\text{C}$. The bore is nominally $80\\text{ mm}$, the interference at $30^\\circ\\text{C}$ is $0.090\\text{ mm}$, and an assembly clearance of $0.050\\text{ mm}$ is wanted. For the bronze, $\\alpha = 18 \\times 10^{-6}$ per $^\\circ\\text{C}$. To what temperature must the bush be cooled?",
+  "question": "Bronze bushes are to be chilled in dry ice and slid into steel housings held at $30^\\circ\\text{C}$. At $30^\\circ\\text{C}$ the bush outside diameters run from $80.070$ to $80.090\\text{ mm}$ and the housing bores from $80.000$ to $80.030\\text{ mm}$. Any bush must enter any housing with a diametral clearance of at least $0.050\\text{ mm}$. For the bronze, $\\alpha = 18 \\times 10^{-6}$ per $^\\circ\\text{C}$. To what temperature must the bushes be cooled?",
   "options": [
    "$-32.5^\\circ\\text{C}$",
    "$-67.2^\\circ\\text{C}$",
@@ -662,7 +651,7 @@
    "$-164^\\circ\\text{C}$"
   ],
   "answer": 1,
-  "explanation": "Given: $d = 80\\text{ mm}$, interference $0.090$, clearance $0.050\\text{ mm}$, start $30^\\circ\\text{C}$\nFormula: $\\Delta T = \\dfrac{\\delta + c}{\\alpha d}$; $T = 30 - \\Delta T$\nSubstitution: $\\Delta T = 0.140/(18 \\times 10^{-6} \\times 80) = 97.2^\\circ\\text{C}$\nAnswer: $T = -67.2^\\circ\\text{C}$, above the $-78^\\circ\\text{C}$ of dry ice\n$-32.5^\\circ\\text{C}$ omits the assembly clearance. $-97.2^\\circ\\text{C}$ reports the temperature drop as the temperature. $-164^\\circ\\text{C}$ uses the radius in place of the diameter.",
+  "explanation": "Given: bush $80.070$ to $80.090$, bore $80.000$ to $80.030\\text{ mm}$, clearance $0.050\\text{ mm}$, start $30^\\circ\\text{C}$\nFormula: the tightest pair governs, $\\delta = d_{max} - D_{min}$; $\\Delta T = \\dfrac{\\delta + c}{\\alpha d}$; $T = 30 - \\Delta T$\nSubstitution: $\\delta = 80.090 - 80.000 = 0.090\\text{ mm}$; $\\Delta T = 0.140/(18 \\times 10^{-6} \\times 80) = 97.2^\\circ\\text{C}$\nAnswer: $T = -67.2^\\circ\\text{C}$, above the $-78^\\circ\\text{C}$ of dry ice\n$-32.5^\\circ\\text{C}$ takes the loosest pair ($\\delta = 0.040\\text{ mm}$). $-97.2^\\circ\\text{C}$ reports the temperature drop as the temperature. $-164^\\circ\\text{C}$ uses the radius in place of the diameter.",
   "difficulty": "medium",
   "topic": "Materials, tolerances and engineering drawing",
   "reference": "Thermal contraction for shrink fitting",
@@ -947,12 +936,12 @@
   "question": "A cylinder cover is held by $8$ bolts, each with a tensile stress area of $157\\text{ mm}^2$ and a preload of $40\\text{ kN}$. Gas pressure in the $200\\text{ mm}$ bore fluctuates from $0$ to $1.5\\text{ MPa}$. The joint constant (bolt share of external load) is $0.25$, $S_e = 129\\text{ MPa}$ and $S_{ut} = 830\\text{ MPa}$, with stress concentration already in $S_e$. Using $1/n = \\sigma_a/S_e + \\sigma_m/S_{ut}$, what is the fatigue factor of safety of a bolt?",
   "options": [
    "$2.56$",
-   "$2.10$",
-   "$2.86$",
+   "$2.11$",
+   "$2.87$",
    "$23.8$"
   ],
   "answer": 2,
-  "explanation": "Given: $8$ bolts, $A_t = 157$, $F_i = 40\\text{ kN}$, $D = 200$, $p = 0$ to $1.5\\text{ MPa}$, $C = 0.25$\nFormula: $P = p\\pi D^2/(4 \\times 8)$; $\\sigma_a = \\dfrac{CP}{2A_t}$; $\\sigma_m = \\dfrac{F_i}{A_t} + \\sigma_a$\nSubstitution: $P = 5890\\text{ N}$, $\\sigma_a = 4.69$, $\\sigma_m = 259.5\\text{ MPa}$; $1/n = 0.0364 + 0.3126$\nAnswer: $n = 2.86$\n$2.56$ takes the full load range as the amplitude. $2.10$ gives the bolt the whole external load ($C = 1$). $23.8$ leaves the preload out of the mean stress.",
+  "explanation": "Given: $8$ bolts, $A_t = 157$, $F_i = 40\\text{ kN}$, $D = 200$, $p = 0$ to $1.5\\text{ MPa}$, $C = 0.25$\nFormula: $P = p\\pi D^2/(4 \\times 8)$; $\\sigma_a = \\dfrac{CP}{2A_t}$; $\\sigma_m = \\dfrac{F_i}{A_t} + \\sigma_a$\nSubstitution: $P = 5890\\text{ N}$, $\\sigma_a = 4.69$, $\\sigma_m = 259.5\\text{ MPa}$; $1/n = 0.03636 + 0.31261 = 0.34897$\nAnswer: $n = 2.87$\n$2.56$ takes the full load range as the amplitude. $2.11$ gives the bolt the whole external load ($C = 1$). $23.8$ leaves the preload out of the mean stress.",
   "difficulty": "hard",
   "topic": "Screws, rivets and welds",
   "reference": "Bolted joint fatigue, Goodman line",
