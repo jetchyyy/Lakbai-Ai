@@ -1092,5 +1092,425 @@
     "topic": "Steam, gas turbine and combined cycle plants",
     "reference": "Condenser performance diagnosis",
     "category": "theory"
+  },
+  {
+    "id": "ippe-b03-037",
+    "question": "A motor runs continuously through the $80\\text{ s}$ duty cycle plotted, repeated all day, at nearly constant speed. It is chosen from standard ratings of $60$, $75$, $100$, $125$ and $150\\text{ hp}$. Its rating must be at least the root-mean-square horsepower (no-load period counted as zero), and the peak load must not exceed $80\\%$ of its breakdown torque, which is $200\\%$ of rated torque. What is the smallest suitable rating?",
+    "options": [
+      "$125\\text{ hp}$",
+      "$75\\text{ hp}$",
+      "$150\\text{ hp}$",
+      "$100\\text{ hp}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: 60 hp for 20 s, 150 hp for 10 s, 40 hp for 30 s, 0 for 20 s; peak limit $0.80 \\times 2.0 = 1.6 \\times$ rating\nFormula: $P_{rms} = \\sqrt{\\Sigma P^2 t/\\Sigma t}$; rating $\\geq \\max(P_{rms},\\,P_{peak}/1.6)$\nSubstitution: $P_{rms} = \\sqrt{345\\,000/80} = 65.7\\text{ hp}$; $150/1.6 = 93.8\\text{ hp}$\nAnswer: $100\\text{ hp}$\n75 hp satisfies only the heating (rms) check; 150 hp is then 100% of its breakdown torque. 125 hp is larger than needed. 150 hp sizes the motor for the peak as if it were a continuous load.",
+    "difficulty": "hard",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "RMS horsepower method for duty cycle loads",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Time (s)",
+      "yLabel": "Load (hp)",
+      "series": [
+        {
+          "label": "One cycle",
+          "fill": true,
+          "points": [
+            [
+              0,
+              60
+            ],
+            [
+              20,
+              60
+            ],
+            [
+              20,
+              150
+            ],
+            [
+              30,
+              150
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              80,
+              0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 10,
+          "y": 60,
+          "label": "60 hp"
+        },
+        {
+          "x": 25,
+          "y": 150,
+          "label": "150 hp"
+        },
+        {
+          "x": 45,
+          "y": 40,
+          "label": "40 hp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-038",
+    "question": "A heating rod $10\\text{ mm}$ in diameter generates heat uniformly along its length. It is covered by insulation of $30\\text{ mm}$ outside diameter with $k = 0.12\\text{ W/m}\\cdot\\text{K}$, cooled by air at $35^\\circ\\text{C}$ with a film coefficient of $12\\text{ W/m}^2\\cdot\\text{K}$. No part of the insulation may exceed $105^\\circ\\text{C}$. Neglecting contact resistance and end losses, what is the greatest heat that may be generated per metre of rod?",
+    "options": [
+      "$48.0\\text{ W/m}$",
+      "$79.2\\text{ W/m}$",
+      "$29.9\\text{ W/m}$",
+      "$17.0\\text{ W/m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $r_1 = 5\\text{ mm}$, $r_2 = 15\\text{ mm}$, $\\Delta T = 105 - 35 = 70\\text{ K}$\nFormula: $q' = \\Delta T/\\left[\\dfrac{\\ln(r_2/r_1)}{2\\pi k} + \\dfrac{1}{2\\pi r_2 h}\\right]$\nSubstitution: $R_{ins} = 1.457$, $R_{air} = 0.884\\text{ m}\\cdot\\text{K/W}$; $q' = 70/2.341$\nAnswer: $q' = 29.9\\text{ W/m}$\n48.0 W/m leaves out the air film. 79.2 W/m leaves out the insulation resistance. 17.0 W/m uses the rod radius for the air-side area.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Cylindrical conduction with convection",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-039",
+    "question": "A steam-jacketed heater controls batch temperature by a cascade: the batch temperature controller sets the set point of a jacket temperature controller that moves the steam valve. Compared with a single loop, which disturbance does it correct much sooner, and which loop must respond faster?",
+    "options": [
+      "A colder batch feed charge, caught at the batch before the jacket moves; both loops must respond equally fast",
+      "A colder batch feed charge, caught at the jacket before the batch moves; the outer batch loop must be faster",
+      "A drop in steam supply pressure, caught at the batch before the jacket moves; the outer batch loop must be faster",
+      "A drop in steam supply pressure, caught at the jacket before the batch moves; the inner jacket loop must be faster"
+    ],
+    "answer": 3,
+    "explanation": "A steam pressure drop changes jacket temperature first. The inner loop senses it there and opens the valve before the batch is disturbed. For this to work, the inner loop must respond several times faster than the outer one.\nThe batch sensor cannot sense a supply upset before the jacket does. A colder feed enters the batch itself, outside the inner loop, so the cascade gives it little advantage; and equal speeds cause the two loops to interact and oscillate.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Cascade control",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-040",
+    "question": "Either of two boilers will deliver $20\\text{ million Btu/h}$ to steam. Boiler A costs $₱12{,}000{,}000$, lasts $10$ years and is $78\\%$ efficient; boiler B costs $₱30{,}000{,}000$, lasts $15$ years and is $84\\%$ efficient. Each has $10\\%$ salvage value, straight-line depreciation, and yearly interest and taxes of $10\\%$ of first cost. Fuel costs $₱600$ per million Btu of heating value. Above how many operating hours per year does B have the lower annual cost?",
+    "options": [
+      "$3{,}500\\text{ h}$",
+      "$655\\text{ h}$",
+      "$2{,}290\\text{ h}$",
+      "$2{,}370\\text{ h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: A: ₱12 M, 10 yr, 0.78; B: ₱30 M, 15 yr, 0.84; salvage 10%; 10% interest and taxes\nFormula: fixed $= 0.9C/n + 0.10C$; fuel per hour $= (20/\\eta)(600)$\nSubstitution: fixed A $= 2.28$ M, B $= 4.80$ M; fuel A $= ₱15\\,385$, B $= ₱14\\,286$ per hour; $N = 2\\,520\\,000/1098.9$\nAnswer: $2{,}290\\text{ h}$\n655 h leaves out interest and taxes. 2,370 h ignores the salvage values. 3,500 h takes the fuel saving as 6% of the useful output instead of dividing by each efficiency.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Annual cost break-even analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-041",
+    "question": "A $300\\text{ m}^2$ glass facade admits a solar heat gain factor of $450\\text{ W/m}^2$ (clear reference glass) for $1600$ sunny hours a year; its present shading coefficient is $0.95$. The chiller COP is $4.0$ and power costs $₱11/\\text{kWh}$. Options: reflective film, coefficient $0.55$, $₱450{,}000$; interior blinds, $0.70$, $₱150{,}000$; external louvers, $0.25$, $₱1{,}400{,}000$. What is the simple payback of the fastest-paying option?",
+    "options": [
+      "$0.253\\text{ years}$",
+      "$3.37\\text{ years}$",
+      "$1.89\\text{ years}$",
+      "$1.01\\text{ years}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A = 300$, SHGF $= 450$, $h = 1600$, COP $= 4$, ₱11/kWh\nFormula: saving $= \\Delta SC \\times SHGF \\times A \\times h/(\\text{COP}\\times 1000) \\times$ tariff; payback $=$ cost/saving\nSubstitution: film: ₱237,600, 1.89 y; blinds: ₱148,500, 1.01 y; louvers: ₱415,800, 3.37 y\nAnswer: $1.01\\text{ years}$ (blinds)\n0.253 years charges the whole solar heat saved as electricity, without dividing by the chiller COP. 1.89 years is the film and 3.37 years the louvers, which save more each year but pay back more slowly.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Solar heat gain and shading payback",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-042",
+    "question": "A generator set is to have its own concrete block, with its anchor bolts grouted in pipe sleeves and the block kept from passing vibration to the building. Which construction sequence is correct?",
+    "options": [
+      "Set bolts in sleeves by template, cast the isolated block, level the set, then grout sleeves and base",
+      "Cast the block strutted to the building columns, level the set, then drill and grout the bolt holes",
+      "Cast bolts solid without sleeves, pour the block dowelled to the floor slab, then level and grout the set",
+      "Grout the sleeves full, pour the block monolithic with the floor, then set and shim the generator"
+    ],
+    "answer": 0,
+    "explanation": "A template holds the bolts while the block, separated from the floor by an isolation joint and pads, is cast. The sleeves leave room to move the bolts slightly to fit the bedplate; after the set is levelled and aligned, the sleeves and the space under the base are grouted.\nBolts cast solid or sleeves filled early allow no adjustment. Dowels, struts to columns and monolithic floors all carry vibration straight into the building.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Machinery foundation construction",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-043",
+    "question": "Fuel oil of specific gravity $0.96$ at $60^\\circ\\text{F}$ is metered at $600\\text{ gal/h}$ from a tank at $86^\\circ\\text{F}$ and heated to $212^\\circ\\text{F}$ by a steam coil, where the steam only condenses, giving up $880\\text{ Btu/lb}$. Use $SG_t = SG_{60}[1 - 0.0004(t - 60)]$, water at $8.33\\text{ lb/gal}$, and oil $c_p = (0.388 + 0.00045t)/\\sqrt{SG_{60}}$ Btu/lb·°F at the mean heating temperature. What is the steam consumption?",
+    "options": [
+      "$376\\text{ lb/h}$",
+      "$680\\text{ lb/h}$",
+      "$332\\text{ lb/h}$",
+      "$316\\text{ lb/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: 600 gal/h at $86^\\circ\\text{F}$, $SG_{60} = 0.96$, $86 \\to 212^\\circ\\text{F}$\nFormula: $\\dot m_o = 600(8.33)SG_{86}$; $\\dot m_s = \\dot m_o c_p \\Delta t/880$\nSubstitution: $SG_{86} = 0.9500$, $\\dot m_o = 4748\\text{ lb/h}$; mean $149^\\circ\\text{F}$, $c_p = 0.4644$; $Q = 277\\,800\\text{ Btu/h}$\nAnswer: $316\\text{ lb/h}$\n332 uses the density of water for the oil. 680 uses the specific heat of water. 376 heats the oil from $60^\\circ\\text{F}$, the gravity reference, instead of from the tank temperature.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Fuel oil preheating",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-044",
+    "question": "A heat pump dryer passes $0.80\\text{ kg/s}$ of dry air from the drying room, at $30^\\circ\\text{C}$, over its evaporator and then over its condenser. The unit removes $6.0\\text{ kg/h}$ of water, which drains as liquid, and the compressor draws $3.0\\text{ kW}$, all of which ends in the air stream. Neglect fan power, casing losses and the sensible heat of the condensate. Use a latent heat of $2450\\text{ kJ/kg}$ and a humid specific heat of $1.02\\text{ kJ/kg dry air}\\cdot\\text{K}$. What is the air temperature leaving the condenser?",
+    "options": [
+      "$31.3^\\circ\\text{C}$",
+      "$33.7^\\circ\\text{C}$",
+      "$38.7^\\circ\\text{C}$",
+      "$35.0^\\circ\\text{C}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\dot m_a = 0.80$, $t_1 = 30^\\circ\\text{C}$, water $6\\text{ kg/h}$, $W = 3\\text{ kW}$\nFormula: $\\dot m_a c (t_2 - t_1) = W + \\dot m_w h_{fg}$\nSubstitution: $\\dot m_w h_{fg} = (6/3600)(2450) = 4.083\\text{ kW}$; $t_2 = 30 + 7.083/0.816$\nAnswer: $t_2 = 38.7^\\circ\\text{C}$\n33.7 counts only the compressor power, forgetting the latent heat released at the evaporator returns to the air. 35.0 counts only the latent heat. 31.3 subtracts the compressor power from the latent heat.",
+    "difficulty": "hard",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Heat pump dryer energy balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "i",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Room air"
+        },
+        {
+          "id": "E",
+          "kind": "evaporator",
+          "at": [
+            1,
+            0
+          ],
+          "label": "Evaporator"
+        },
+        {
+          "id": "K",
+          "kind": "condenser",
+          "at": [
+            3,
+            0
+          ],
+          "label": "Condenser"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "To room"
+        },
+        {
+          "id": "C",
+          "kind": "compressor",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "V",
+          "kind": "expansion-valve",
+          "at": [
+            2,
+            -1
+          ]
+        }
+      ],
+      "pipes": [
+        {
+          "from": "i",
+          "to": "E",
+          "state": "30 °C"
+        },
+        {
+          "from": "E",
+          "to": "K",
+          "state": "Air"
+        },
+        {
+          "from": "K",
+          "to": "o",
+          "state": "t = ?"
+        },
+        {
+          "from": "E",
+          "to": "C",
+          "route": "vh",
+          "dashed": true
+        },
+        {
+          "from": "C",
+          "to": "K",
+          "dashed": true
+        },
+        {
+          "from": "K",
+          "to": "V",
+          "route": "vh",
+          "dashed": true
+        },
+        {
+          "from": "V",
+          "to": "E",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-045",
+    "question": "On a mild rainy day a room served by a system controlled only by a cooling thermostat feels damp, though its dry bulb temperature is on set point. What is happening?",
+    "options": [
+      "The thermostat holds cooling on until humidity falls, so the room turns cold and surfaces sweat",
+      "The thermostat drives the coil below its apparatus dew point, so condensate blows back into the room",
+      "The thermostat opens the outdoor damper fully for free cooling, so the coil receives too little air",
+      "The thermostat cuts off cooling once satisfied, so little water condenses and moisture builds up"
+    ],
+    "answer": 3,
+    "explanation": "With little sensible load, the thermostat is satisfied quickly and the coil runs only briefly, while people and infiltrating rainy-day air keep adding moisture. A humidistat would call for cooling and dehumidifying, with reheat to avoid overcooling.\nA thermostat does not sense humidity, so it cannot hold cooling on for it. It does not by itself open a damper, and it cannot push the coil below its own dew point condition.",
+    "difficulty": "easy",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Thermostat and humidistat control",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-046",
+    "question": "A heater with horizontal tubes warms water from $60^\\circ\\text{F}$ to $180^\\circ\\text{F}$ with saturated steam condensing at $228^\\circ\\text{F}$ (latent heat $960\\text{ Btu/lb}$). The condensate, drained saturated, is measured at $1000\\text{ lb/h}$, and the heating surface is $20\\text{ ft}^2$. Neglecting losses, what is the overall heat transfer coefficient, in $\\text{Btu/h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{F}$, based on the log mean temperature difference?",
+    "options": [
+      "$62.6\\text{ Btu/h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{F}$",
+      "$286\\text{ Btu/h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{F}$",
+      "$501\\text{ Btu/h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{F}$",
+      "$444\\text{ Btu/h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{F}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\dot m_s = 1000\\text{ lb/h}$, $h_{fg} = 960$, water $60 \\to 180$, steam $228^\\circ\\text{F}$, $A = 20\\text{ ft}^2$\nFormula: $Q = \\dot m_s h_{fg} = U A\\,\\Delta T_{lm}$\nSubstitution: $\\Delta T_{lm} = (168 - 48)/\\ln(168/48) = 95.79^\\circ\\text{F}$; $U = 960\\,000/[20(95.79)]$\nAnswer: $U = 501$\n444 uses the arithmetic mean difference, $108^\\circ\\text{F}$. 286 uses only the inlet difference, $168^\\circ\\text{F}$. 62.6 computes the duty as if 1000 lb/h were water heated through $120^\\circ\\text{F}$.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Condensing heat exchanger",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-047",
+    "question": "A direct-fired spray dryer's combustion products mix with drying air, which enters the balance at $30^\\circ\\text{C}$ with $0.018\\text{ kg water/kg dry gas}$ and leaves the dryer at $90^\\circ\\text{C}$ with $0.060$. It evaporates $500\\text{ kg/h}$ of water fed at $30^\\circ\\text{C}$ ($h = 125.7\\text{ kJ/kg}$), and loses $150{,}000\\text{ kJ/h}$. The fuel has LHV $46{,}000\\text{ kJ/kg}$ and each kilogram forms $1.6\\text{ kg}$ of water vapor. Treat all dry gas ($c_p = 1.01$) and the entering moisture ($c_p = 1.86\\text{ kJ/kg}\\cdot\\text{K}$) as heated from $30$ to $90^\\circ\\text{C}$, evaporated water as ending at $h = 2501 + 1.86t$, and combustion water as vapor heated from $30$ to $90^\\circ\\text{C}$. What is the fuel consumption?",
+    "options": [
+      "$31.0\\text{ kg/h}$",
+      "$49.9\\text{ kg/h}$",
+      "$47.1\\text{ kg/h}$",
+      "$46.4\\text{ kg/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\Delta\\omega = 0.042$; evaporation $500\\text{ kg/h}$; loss $150\\,000\\text{ kJ/h}$\nFormula: $G\\,\\Delta\\omega = 500 + 1.6F$; $46\\,000F = G(1.01 + 0.018 \\times 1.86)(60) + 500(2501 + 1.86(90) - 125.7) + 1.6F(1.86)(60) + 150\\,000$\nSubstitution: $G = 11\\,905 + 38.10F$; $46\\,000F = 2\\,166\\,700 + 2564F$\nAnswer: $F = 49.9\\text{ kg/h}$\n47.1 ignores the water formed by combustion in the moisture balance and in the heat balance. 46.4 leaves out the heat loss. 31.0 leaves out the sensible heating of the dry gas and its moisture.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Direct-fired dryer heat and mass balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b03-048",
+    "question": "A Pelton turbine delivers $4000\\text{ hp}$ at a net head of $900\\text{ ft}$ with an overall efficiency of $85\\%$. The nozzle velocity coefficient is $0.97$. The wheel allows jets no larger than $4.0\\text{ in}$ in diameter, and the fewest equal jets are to be used. Water weighs $62.4\\text{ lb/ft}^3$ and $g = 32.2\\text{ ft/s}^2$. What jet diameter is needed?",
+    "options": [
+      "$4.25\\text{ in}$",
+      "$3.47\\text{ in}$",
+      "$6.02\\text{ in}$",
+      "$3.92\\text{ in}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $4000\\text{ hp}$, $H = 900\\text{ ft}$, $\\eta = 0.85$, $C_v = 0.97$, $d_{max} = 4\\text{ in}$\nFormula: $Q = 550P/(\\eta\\gamma H)$; $V = C_v\\sqrt{2gH}$; $Q = n(\\pi d^2/4)V$\nSubstitution: $Q = 46.09\\text{ ft}^3/\\text{s}$, $V = 233.5\\text{ ft/s}$, total area $0.1974\\text{ ft}^2$; one jet $= 6.02\\text{ in}$, two $= 4.25\\text{ in}$, three $= 3.47\\text{ in}$\nAnswer: three jets of $3.47\\text{ in}$\n4.25 in uses two jets, which exceeds the 4 in limit. 6.02 in is a single jet. 3.92 in leaves the efficiency out of the flow, which then appears to need only two jets.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Pelton turbine nozzle sizing",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [
+          {
+            "id": "Forebay",
+            "x": 0,
+            "elev": 920
+          }
+        ],
+        "nodes": [
+          {
+            "id": "Nozzle",
+            "x": 900,
+            "elev": 0,
+            "label": "Nozzle, Cv = 0.97"
+          }
+        ],
+        "pipes": [
+          {
+            "from": "Forebay",
+            "to": "Nozzle",
+            "label": "Penstock, net head 900 ft"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-b03-049",
+    "question": "Why are ammonia refrigeration systems fitted with oil drains at low points, while many halocarbon systems instead bring the oil back to the compressor along with the refrigerant?",
+    "options": [
+      "Oil barely mixes with ammonia and sinks in it, while many halocarbons dissolve oil and vapor velocity carries it back",
+      "Oil reacts with ammonia and floats on it, while halocarbons dissolve oil and no pipe velocity is needed for return",
+      "Oil barely mixes with ammonia and floats on it, while halocarbons boil the oil off and vapor carries it back",
+      "Oil mixes fully with ammonia and sinks as sludge, while halocarbons reject oil and gravity alone carries it back"
+    ],
+    "answer": 0,
+    "explanation": "Common mineral oil is nearly immiscible with liquid ammonia and denser than it, so it collects at the bottom of receivers and evaporators and is drained there. Many halocarbons mix with their oils; suction and riser pipes are then sized so vapor velocity drags the oil back.\nAmmonia does not dissolve the oil or float it, halocarbons do not reject or boil off oil under normal conditions, and vapor velocity in risers remains essential for oil return.",
+    "difficulty": "easy",
+    "topic": "Refrigeration",
+    "reference": "Refrigerant and oil miscibility",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-050",
+    "question": "A cooling water pump with flooded suction draws through a strainer. A gauge at the pump suction flange, on the pump centerline, reads $+18\\text{ kPa}$ gauge with a clean strainer and $-32\\text{ kPa}$ gauge when it is clogged, at the same flow and a suction velocity of $2.0\\text{ m/s}$. Water is $32^\\circ\\text{C}$ ($p_v = 4.76\\text{ kPa}$ abs, $\\rho = 995\\text{ kg/m}^3$), atmosphere $101.325\\text{ kPa}$, $g = 9.81\\text{ m/s}^2$, and required NPSH $7.5\\text{ m}$. What is the NPSH margin (available minus required) when clogged?",
+    "options": [
+      "$-0.89\\text{ m}$",
+      "$-0.68\\text{ m}$",
+      "$+4.44\\text{ m}$",
+      "$-0.19\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p_s = -32\\text{ kPa}$ gauge, $V = 2\\text{ m/s}$, $p_v = 4.76\\text{ kPa}$, NPSH$_R = 7.5\\text{ m}$\nFormula: NPSH$_A = (p_{atm} + p_s - p_v)/(\\rho g) + V^2/2g$\nSubstitution: $(101.325 - 32 - 4.76)/9.761 + 0.204 = 6.82\\text{ m}$; margin $= 6.82 - 7.5$\nAnswer: $-0.68\\text{ m}$, so cavitation begins\n$-0.89$ m leaves out the velocity head. $-0.19$ m leaves out the vapor pressure. $+4.44$ m is the margin with the clean strainer.",
+    "difficulty": "medium",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Available NPSH from suction gauge readings",
+    "category": "problem",
+    "math": true
   }
 ]
