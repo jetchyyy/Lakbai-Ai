@@ -114,7 +114,7 @@ def ippe_020():
 
 
 def ippe_021():
-    displacement, clearance = 1.0, 0.075
+    displacement, clearance = 1.0, 0.125
     ratio = (displacement + clearance) / clearance
     return 100 * (1 - ratio ** (1 - 1.4))
 
