@@ -69,11 +69,11 @@
     "options": [
       "700 ton-h",
       "606 ton-h",
-      "1,200 ton-h",
+      "1 200 ton-h",
       "594 ton-h"
     ],
     "answer": 3,
-    "explanation": "Daily load = 120(10) = 1 200 ton-h. With nominal capacity C: 10C + 0.70C(14) = 1 200, so C = 60.6 TR. Storage = ice made at night = 0.70(60.6)(14) = 594 ton-h. 700 ton-h ignores the derate while making ice (C = 50 TR). 606 ton-h is the daytime output of the chiller, 10C. 1,200 ton-h is the full storage case, where the chiller stays off by day.",
+    "explanation": "Daily load = 120(10) = 1 200 ton-h. With nominal capacity C: 10C + 0.70C(14) = 1 200, so C = 60.6 TR. Storage = ice made at night = 0.70(60.6)(14) = 594 ton-h. 700 ton-h ignores the derate while making ice (C = 50 TR). 606 ton-h is the daytime output of the chiller, 10C. 1 200 ton-h is the full storage case, where the chiller stays off by day.",
     "difficulty": "medium",
     "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
     "reference": "Thermal storage sizing, partial versus full storage",
@@ -216,6 +216,10 @@
             [
               120,
               0.78
+            ],
+            [
+              150,
+              0.72
             ]
           ]
         }
@@ -235,11 +239,6 @@
           "x": 90,
           "y": 0.84,
           "label": "0.84"
-        },
-        {
-          "x": 120,
-          "y": 0.78,
-          "label": "0.78"
         }
       ]
     }
@@ -344,15 +343,15 @@
   },
   {
     "id": "ippe-b03-065",
-    "question": "A boiler operator reads the flue gas with an Orsat analyzer at the furnace outlet. Which change raises the CO2 percentage there and yet lowers combustion efficiency?",
+    "question": "A boiler operator checks the combustion of a boiler furnace with an Orsat analyzer. Which change raises the CO2 percentage in the sample and yet lowers combustion efficiency?",
     "options": [
-      "Trimming excess air until CO starts to climb steeply while a little oxygen is still left in the gas",
-      "Stopping air from leaking into the gas pass between the furnace outlet and the sampling point",
+      "Reducing the air supply below its best setting until CO appears while some oxygen remains",
+      "Sealing casing leaks that let room air into the gas pass ahead of the sampling point",
       "Raising excess air far above its best setting so that the flame receives much more oxygen",
       "Improving fuel atomization at the same air flow so that less carbon leaves the furnace unburned"
     ],
     "answer": 0,
-    "explanation": "As excess air is trimmed, CO2 percentage rises. Past the best point, poor mixing leaves some carbon only partly burned: CO climbs, and the unburned loss grows faster than the dry gas loss falls, so efficiency drops even though CO2 still reads higher. Stopping leakage raises the reading without harming combustion. Much more excess air lowers CO2. Better atomization raises both CO2 and efficiency.",
+    "explanation": "As excess air is trimmed, CO2 percentage rises. Past the best point, poor mixing leaves some carbon only partly burned: CO climbs, and the unburned loss grows faster than the dry gas loss falls, so efficiency drops even though CO2 still reads higher. Sealing the leaks raises the reading without harming combustion. Much more excess air lowers CO2. Better atomization raises both CO2 and efficiency.",
     "difficulty": "hard",
     "topic": "Fuels, combustion and diesel engines",
     "reference": "Flue gas analysis and excess air",
@@ -360,7 +359,7 @@
   },
   {
     "id": "ippe-b03-066",
-    "question": "The plot shows a water pump's head-capacity curve with its efficiency marked at two points, and the system curve of the pipeline after it was lengthened. Water weighs 9.81 kN/m³. What brake power does the pump draw at the new operating point?",
+    "question": "The plot shows a water pump's head-capacity curve with two points on it marked, A (40 L/s, 50 m, pump efficiency 76%) and B (50 L/s, 45 m, 80%), and the system curve of the pipeline after it was lengthened. Water weighs 9.81 kN/m³. What brake power does the pump draw at the new operating point?",
     "options": [
       "27.6 kW",
       "24.5 kW",
@@ -399,6 +398,10 @@
             [
               60,
               38
+            ],
+            [
+              70,
+              29
             ]
           ],
           "label": "Pump"
@@ -430,12 +433,12 @@
         {
           "x": 40,
           "y": 50,
-          "label": "40 L/s, 50 m, η 76%"
+          "label": "A"
         },
         {
           "x": 50,
           "y": 45,
-          "label": "50 L/s, 45 m, η 80%"
+          "label": "B"
         }
       ]
     }
@@ -482,7 +485,7 @@
       "1.58 kg/kg"
     ],
     "answer": 3,
-    "explanation": "In the cascade exchanger the heat given up by R-22 equals the heat taken up by R-134a. R-22 enters with 399.2 + 22 = 421.2 and leaves at 205.9 kJ/kg: 215.3 kJ/kg. R-134a takes 392.7 − 256.4 = 136.3 kJ/kg. Ratio = 215.3/136.3 = 1.58. The exchanger gap is 15 K. 1.42 kg/kg leaves out the low-stage compressor work. 1.05 kg/kg uses the latent heat of R-134a at −10 °C, ignoring that its liquid arrives from 40 °C. 0.633 kg/kg is the ratio inverted.",
+    "explanation": "In the cascade exchanger the heat given up by R-22 equals the heat taken up by R-134a. R-22 enters with 399.2 + 22 = 421.2 and leaves at 205.9 kJ/kg: 215.3 kJ/kg. R-134a takes 392.7 − 256.4 = 136.3 kJ/kg. Ratio = 215.3/136.3 = 1.58. 1.42 kg/kg leaves out the low-stage compressor work. 1.05 kg/kg uses the latent heat of R-134a at −10 °C, ignoring that its liquid arrives from 40 °C. 0.633 kg/kg is the ratio inverted.",
     "difficulty": "hard",
     "topic": "Refrigeration",
     "reference": "Cascade refrigeration heat exchanger balance",
@@ -743,13 +746,13 @@
     "id": "ippe-b03-079",
     "question": "A basement car park is to be ventilated to control carbon monoxide. Why are CO sensors with variable speed fans preferred to a fixed rate of air changes, and where should the sensors go?",
     "options": [
-      "Fans run at full speed all day and save energy; sensors at breathing height near the outdoor air intake",
+      "Fans can be sized far smaller than for a fixed rate; sensors high at the ceiling, since CO is much lighter than air",
       "Fans follow the actual traffic and save energy; sensors at breathing height near the lanes and exits",
-      "Fans follow the actual traffic and save energy; sensors high at the ceiling inside the exhaust shaft",
-      "Fans run at full speed all day and save energy; sensors high at the ceiling above the ramp entrance"
+      "Fans follow the actual traffic and save energy; sensors inside the exhaust shaft, where all the air is mixed",
+      "Fans follow the actual traffic and save energy; sensors near floor level, since CO is much heavier than air"
     ],
     "answer": 1,
-    "explanation": "Demand control runs the fans hard only when engines are running, which saves fan energy, since power falls with the cube of speed. CO is close to the density of air and is measured where people breathe and where cars queue, not in the exhaust shaft or the intake, where the reading would be diluted or unrepresentative.",
+    "explanation": "Demand control runs the fans hard only when engines are running, which saves fan energy, since power falls with the cube of speed. CO is close to the density of air and is measured where people breathe and where cars queue, not in the exhaust shaft, where the mixed air hides high local levels. The fans still have to be sized for the peak traffic.",
     "difficulty": "easy",
     "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
     "reference": "Demand-controlled car park ventilation",
@@ -761,11 +764,11 @@
     "options": [
       "94.2%",
       "91.1%",
-      "83.1%",
+      "83.0%",
       "36.6%"
     ],
     "answer": 1,
-    "explanation": "Entering pv = 0.60(4.246) = 2.548 kPa, w1 = 0.01604 and v1 = 0.287(303.15)/98.78 = 0.8808 m³/kg, so dry air = 2.271 kg/s. Drop in w = (52/3 600)/2.271 = 0.00636, so w2 = 0.00968. Then pv2 = 101.325w2/(0.622 + w2) = 1.553 kPa and RH = 1.553/1.706 = 91.1%. 94.2% takes the dry air density as 1.2 kg/m³. 83.1% takes 1 kg of dry air per m³. 36.6% divides by the entering saturation pressure.",
+    "explanation": "Entering pv = 0.60(4.246) = 2.548 kPa, w1 = 0.01604 and v1 = 0.287(303.15)/98.78 = 0.8808 m³/kg, so dry air = 2.271 kg/s. Drop in w = (52/3 600)/2.271 = 0.00636, so w2 = 0.00968. Then pv2 = 101.325w2/(0.622 + w2) = 1.553 kPa and RH = 1.553/1.706 = 91.1%. 94.2% takes the dry air density as 1.2 kg/m³. 83.0% takes 1 kg of dry air per m³. 36.6% divides by the entering saturation pressure.",
     "difficulty": "hard",
     "topic": "Psychrometrics and air conditioning processes",
     "reference": "Coil moisture balance",
@@ -791,13 +794,13 @@
     "id": "ippe-b03-082",
     "question": "All control rods have been fully inserted and the chain reaction has stopped. Why must a power reactor still be cooled?",
     "options": [
-      "Neutron chain reactions keep running at low power for many days",
+      "Heat stored in the hot core is the only source and takes weeks to leave",
       "Radioactive decay of the fission products keeps releasing heat",
       "Control rods give off heat as they keep absorbing fresh neutrons",
       "Moderator keeps releasing the energy stored from slowed neutrons"
     ],
     "answer": 1,
-    "explanation": "The fission products left in the fuel are radioactive and continue to decay, giving several percent of full power just after shutdown and falling slowly. With the rods in, the chain reaction is essentially stopped, rods do not produce significant heat this way, and a moderator does not store neutron energy for later release.",
+    "explanation": "The fission products left in the fuel are radioactive and continue to decay, giving several percent of full power just after shutdown and falling slowly. The stored heat alone is carried off soon after shutdown, while decay goes on producing new heat. With the rods in, the chain reaction is essentially stopped, rods do not produce significant heat this way, and a moderator does not store neutron energy for later release.",
     "difficulty": "easy",
     "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
     "reference": "Decay heat",
@@ -1198,7 +1201,7 @@
         {
           "x": 420,
           "y": 110,
-          "label": "Pinch 8 K"
+          "label": "Pinch"
         },
         {
           "x": 720,
@@ -1215,10 +1218,10 @@
       "1 800 kg/h",
       "1 200 kg/h",
       "3 000 kg/h",
-      "600 kg/h"
+      "2 400 kg/h"
     ],
     "answer": 1,
-    "explanation": "Throttle line: m = 6 000 + 4 000L kg/h, giving 30 000 kg/h at 6 MW. Nozzle line: m = 3 000 + 4 300L, giving 28 800 kg/h. Saving = 1 200 kg/h. 1 800 kg/h multiplies only the slope difference by the load. 3 000 kg/h is the difference at no load. 600 kg/h takes the no-load difference in proportion to the unused load, 3 000(1 − 0.6)/2.",
+    "explanation": "Throttle line: m = 6 000 + 4 000L kg/h, giving 30 000 kg/h at 6 MW. Nozzle line: m = 3 000 + 4 300L, giving 28 800 kg/h. Saving = 1 200 kg/h. 1 800 kg/h multiplies only the slope difference by the load. 3 000 kg/h is the difference at no load. 2 400 kg/h draws the nozzle line from zero, 46 000 × 0.6 = 27 600 kg/h, and so drops its no-load steam.",
     "difficulty": "medium",
     "topic": "Steam, gas turbine and combined cycle plants",
     "reference": "Turbine governing and Willans line",
@@ -1239,7 +1242,7 @@
               46000
             ]
           ],
-          "label": "Throttle"
+          "label": "Throttle: 6 000 at no load"
         },
         {
           "points": [
@@ -1252,7 +1255,7 @@
               46000
             ]
           ],
-          "label": "Nozzle",
+          "label": "Nozzle: 3 000 at no load",
           "dashed": true
         }
       ],
@@ -1260,12 +1263,12 @@
         {
           "x": 0,
           "y": 6000,
-          "label": "6 000"
+          "label": ""
         },
         {
           "x": 0,
           "y": 3000,
-          "label": "3 000"
+          "label": ""
         },
         {
           "x": 10,
@@ -1316,7 +1319,7 @@
           "id": "x",
           "kind": "out",
           "at": [
-            3,
+            4,
             1
           ],
           "label": "Exhaust 180 °C"
@@ -1406,12 +1409,12 @@
           {
             "from": "T",
             "to": "J",
-            "label": "A: 300 mm, 600 m"
+            "label": "A: 300 mm"
           },
           {
             "from": "J",
             "to": "P",
-            "label": "B + new: 200 mm, 400 m each"
+            "label": "B + new"
           }
         ]
       }
@@ -1449,7 +1452,7 @@
           "id": "i",
           "kind": "block",
           "at": [
-            2,
+            3,
             1
           ],
           "label": "Indirect 70%"
@@ -1458,7 +1461,7 @@
           "id": "d",
           "kind": "block",
           "at": [
-            4,
+            7,
             1
           ],
           "label": "Direct 90%"
@@ -1467,7 +1470,7 @@
           "id": "s",
           "kind": "output",
           "at": [
-            6,
+            10,
             1
           ],
           "label": "Supply"
