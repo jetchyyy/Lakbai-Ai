@@ -284,5 +284,579 @@
     "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
     "reference": "Industrial heat stress indices",
     "category": "theory"
+  },
+  {
+    "id": "ippe-b02-013",
+    "question": "A building has four refrigerating systems charged with: P, $6\\text{ kg}$; Q, $9\\text{ kg}$; R, $12\\text{ kg}$; S, $45\\text{ kg}$. P, Q and R each have one compressor, and S has two. Every system has one liquid receiver, one liquid branch header and one suction branch header. Applying the National Building Code rules, and counting one stop valve for each required location, how many stop valves must the four systems have in total?",
+    "options": [
+      "22 valves",
+      "8 valves",
+      "12 valves",
+      "17 valves"
+    ],
+    "answer": 2,
+    "explanation": "Given: charges 6, 9, 12 and 45 kg; compressors 1, 1, 1, 2; one receiver and two branch headers each\nFormula: only systems with more than 9 kg need valves, at each compressor inlet and outlet, receiver outlet, liquid branch header and suction branch header\nSubstitution: R: 2 + 1 + 1 + 1 = 5; S: 2(2) + 1 + 1 + 1 = 7\nAnswer: 12 valves (systems R and S only)\n17 valves includes system Q, whose 9 kg is not more than 9 kg. 8 valves leaves out the two branch headers. 22 valves fits out all four systems regardless of charge.",
+    "difficulty": "easy",
+    "topic": "Refrigeration",
+    "reference": "PME-077 (NBC IRR s.1302)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-014",
+    "question": "An air handler in a hot, humid climate has an economizer section. Which sensing and control action should decide whether it takes in outdoor air or recirculates return air for free cooling?",
+    "options": [
+      "Compare outdoor and return enthalpy, and open to outdoors when it is lower",
+      "Sense supply duct humidity, and open to outdoors when the duct air is dry",
+      "Compare outdoor and return dry bulb, and open to outdoors when it is lower",
+      "Sense return air carbon dioxide, and open to outdoors when the level rises"
+    ],
+    "answer": 0,
+    "explanation": "The coil must remove both sensible and latent heat, so what matters is total heat. Outdoor air saves energy only when its enthalpy, found from temperature and humidity sensors, is below that of the return air.\nA dry bulb comparison can admit cool but very humid air that raises the coil load. A carbon dioxide sensor governs ventilation demand, not free cooling. Supply duct humidity says nothing about which source air carries less heat.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Air-side economizer: enthalpy changeover",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-015",
+    "question": "A plant draws $400\\text{ kW}$ at $0.75$ power factor lagging. A synchronous motor is added that drives a compressor, delivering $110\\text{ kW}$ at its shaft with $92\\%$ efficiency while running at $0.80$ power factor leading. What is the power factor of the whole plant?",
+    "options": [
+      "$0.892$ lagging",
+      "$0.835$ lagging",
+      "$0.931$ lagging",
+      "$0.761$ lagging"
+    ],
+    "answer": 0,
+    "explanation": "Given: load $400\\text{ kW}$, pf $0.75$ lag; motor $110\\text{ kW}$ out, $\\eta = 0.92$, pf $0.80$ lead\nFormula: $P = \\Sigma P_i$, $Q = \\Sigma Q_i$ (leading negative), pf $= \\cos(\\tan^{-1}(Q/P))$\nSubstitution: $P_m = 110/0.92 = 119.6\\text{ kW}$; $Q = 400\\tan 41.41^\\circ - 119.6\\tan 36.87^\\circ = 352.8 - 89.7 = 263.1\\text{ kvar}$; $P = 519.6\\text{ kW}$\nAnswer: pf $= \\cos 26.86^\\circ = 0.892$ lagging\n0.761 treats the motor's reactive power as lagging. 0.835 adds the motor's kvar but leaves its kW out of the total. 0.931 takes the motor's whole kVA as leading reactive power.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Power factor correction with a synchronous motor",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "circuit",
+      "caption": "Plant bus with loads in parallel",
+      "elements": [
+        {
+          "kind": "ac-source",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            2
+          ],
+          "label": "Supply"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            2
+          ],
+          "to": [
+            3,
+            2
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            2
+          ],
+          "to": [
+            6,
+            2
+          ]
+        },
+        {
+          "kind": "impedance",
+          "from": [
+            3,
+            2
+          ],
+          "to": [
+            3,
+            0
+          ],
+          "label": "400 kW, 0.75 lag"
+        },
+        {
+          "kind": "motor",
+          "from": [
+            6,
+            2
+          ],
+          "to": [
+            6,
+            0
+          ],
+          "label": "110 kW out, 0.80 lead"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ]
+        },
+        {
+          "kind": "wire",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            6,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-016",
+    "question": "A screw conveyor moves $800\\text{ ft}^3\\text{/h}$ of cement weighing $94\\text{ lb/ft}^3$ over $60\\text{ ft}$ and raises it $8\\text{ ft}$. The horsepower to move the material along the screw is $CLWF/1\\,000\\,000$, with $C$ in $\\text{ft}^3\\text{/h}$, $L$ in ft, $W$ in $\\text{lb/ft}^3$ and material factor $F = 1.4$. Add the power to raise the material, neglect empty-screw friction, and use a drive efficiency of $85\\%$. What motor horsepower is needed?",
+    "options": [
+      "$7.43\\text{ hp}$",
+      "$6.62\\text{ hp}$",
+      "$7.79\\text{ hp}$",
+      "$5.63\\text{ hp}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $C = 800$, $L = 60\\text{ ft}$, $W = 94$, $F = 1.4$, $H = 8\\text{ ft}$, $\\eta = 0.85$\nFormula: $\\text{hp}_m = CLWF/10^6$; $\\text{hp}_{lift} = \\dfrac{CWH}{60(33\\,000)}$; motor $= (\\text{hp}_m + \\text{hp}_{lift})/\\eta$\nSubstitution: $\\text{hp}_m = 6.32$; $\\text{hp}_{lift} = 0.304$; total at screw $= 6.62\\text{ hp}$\nAnswer: motor $= 6.62/0.85 = 7.79\\text{ hp}$\n7.43 hp leaves out the lift. 6.62 hp leaves out the drive efficiency. 5.63 hp multiplies by the efficiency instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Screw conveyor power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-017",
+    "question": "A two-stage ammonia system with an open flash intercooler is sketched on P-h. The low-stage compressor handles $0.50\\text{ kg/s}$ and discharges into the intercooler with measured $h_2 = 1595\\text{ kJ/kg}$. Saturated vapor leaves the intercooler at $5^\\circ\\text{C}$ ($h_3 = 1467.0\\text{ kJ/kg}$) to the high stage. Condenser liquid at $30^\\circ\\text{C}$ ($h_5 = 341.6\\text{ kJ/kg}$) is throttled into the intercooler, and saturated liquid at $5^\\circ\\text{C}$ ($h_7 = 223.2\\text{ kJ/kg}$) leaves for the evaporator. The vessel is adiabatic. What mass flow does the high-stage compressor handle?",
+    "options": [
+      "$0.553\\text{ kg/s}$",
+      "$0.410\\text{ kg/s}$",
+      "$0.500\\text{ kg/s}$",
+      "$0.610\\text{ kg/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\dot m_L = 0.50\\text{ kg/s}$; $h_2 = 1595$, $h_3 = 1467.0$, $h_6 = h_5 = 341.6$, $h_7 = 223.2\\text{ kJ/kg}$\nFormula: $\\dot m_L h_2 + \\dot m_H h_6 = \\dot m_L h_7 + \\dot m_H h_3$\nSubstitution: $\\dot m_H = 0.50(1595 - 223.2)/(1467.0 - 341.6)$\nAnswer: $\\dot m_H = 0.610\\text{ kg/s}$\n0.553 kg/s takes the low-stage discharge as saturated vapor, ignoring its superheat. 0.500 kg/s assumes both stages pass the same flow and forgets the flash gas. 0.410 kg/s inverts the ratio of enthalpy differences.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Flash intercooler mass and energy balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "Ph",
+      "dome": true,
+      "caption": "Two-stage cycle with flash intercooler",
+      "states": [
+        {
+          "id": "1",
+          "y": 2,
+          "on": "vapor"
+        },
+        {
+          "id": "2",
+          "x": 9.2,
+          "y": 4.6
+        },
+        {
+          "id": "3",
+          "y": 4.6,
+          "on": "vapor"
+        },
+        {
+          "id": "4",
+          "x": 9.4,
+          "y": 7
+        },
+        {
+          "id": "5",
+          "y": 7,
+          "on": "liquid"
+        },
+        {
+          "id": "6",
+          "xOf": "5",
+          "y": 4.6
+        },
+        {
+          "id": "7",
+          "y": 4.6,
+          "on": "liquid"
+        },
+        {
+          "id": "8",
+          "xOf": "7",
+          "y": 2
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "from": "4",
+          "to": "5"
+        },
+        {
+          "from": "5",
+          "to": "6"
+        },
+        {
+          "from": "7",
+          "to": "8"
+        },
+        {
+          "from": "8",
+          "to": "1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-018",
+    "question": "A pump takes condensate from a closed deaerator held at $170\\text{ kPa}$ absolute, where the water is saturated at $115.2^\\circ\\text{C}$. The pump needs an NPSH of $4.0\\text{ m}$, the design adds a $0.5\\text{ m}$ margin, and the suction line loses $1.2\\text{ m}$ of head. What is the least height of the water surface above the pump centreline?",
+    "options": [
+      "$5.7\\text{ m}$",
+      "$4.5\\text{ m}$",
+      "$5.2\\text{ m}$",
+      "$3.3\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: saturated water at $170\\text{ kPa}$ abs; NPSHR $= 4.0\\text{ m}$, margin $0.5\\text{ m}$, $h_f = 1.2\\text{ m}$\nFormula: $\\text{NPSHA} = \\dfrac{p - p_v}{\\gamma} + z - h_f$, with $p = p_v$ for saturated water\nSubstitution: $4.0 + 0.5 = 0 + z - 1.2$\nAnswer: $z = 5.7\\text{ m}$\n4.5 m leaves out the suction line loss. 3.3 m subtracts the loss from the requirement instead of adding it. 5.2 m leaves out the design margin.",
+    "difficulty": "medium",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Net positive suction head for saturated liquid",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "caption": "Deaerator above the pump (not to scale)",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [
+          {
+            "id": "D",
+            "x": 0,
+            "elev": 6,
+            "label": "Deaerator, 170 kPa abs, saturated"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "P",
+            "x": 4,
+            "elev": 0,
+            "label": "Pump, NPSH required 4.0 m"
+          }
+        ],
+        "pipes": [
+          {
+            "from": "D",
+            "to": "P",
+            "label": "loss 1.2 m"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-b02-019",
+    "question": "A rotary dryer returns part of its exhaust to the inlet, as shown. Humidity ratios, in lb water per lb dry air, are $0.015$ for fresh air, $0.042$ for the mixed air entering the dryer and $0.060$ for the exhaust. The dryer removes $900\\text{ lb/h}$ of water from the solids. What is the flow of recirculated dry air?",
+    "options": [
+      "$13\\,300\\text{ lb/h}$",
+      "$30\\,000\\text{ lb/h}$",
+      "$50\\,000\\text{ lb/h}$",
+      "$20\\,000\\text{ lb/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\omega_f = 0.015$, $\\omega_m = 0.042$, $\\omega_e = 0.060$; water removed $900\\text{ lb/h}$\nFormula: overall $F = W/(\\omega_e - \\omega_f)$; mixing $R(\\omega_e - \\omega_m) = F(\\omega_m - \\omega_f)$\nSubstitution: $F = 900/0.045 = 20\\,000\\text{ lb/h}$; $R/F = 0.027/0.018 = 1.5$\nAnswer: $R = 30\\,000\\text{ lb/h}$\n20 000 lb/h is the fresh dry air. 50 000 lb/h is the whole flow through the dryer. 13 300 lb/h inverts the mixing ratio.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Dryer with exhaust recirculation: moisture and mixing balances",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "block",
+      "caption": "Dryer air circuit",
+      "nodes": [
+        {
+          "id": "f",
+          "kind": "input",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Fresh 0.015"
+        },
+        {
+          "id": "m",
+          "kind": "sum",
+          "at": [
+            1.5,
+            1
+          ]
+        },
+        {
+          "id": "d",
+          "kind": "block",
+          "at": [
+            3.5,
+            1
+          ],
+          "label": "Dryer"
+        },
+        {
+          "id": "p",
+          "kind": "pickoff",
+          "at": [
+            5,
+            1
+          ]
+        },
+        {
+          "id": "e",
+          "kind": "output",
+          "at": [
+            6.5,
+            1
+          ],
+          "label": "Exhaust 0.060"
+        }
+      ],
+      "links": [
+        {
+          "from": "f",
+          "to": "m"
+        },
+        {
+          "from": "m",
+          "to": "d",
+          "label": "0.042"
+        },
+        {
+          "from": "d",
+          "to": "p"
+        },
+        {
+          "from": "p",
+          "to": "e"
+        },
+        {
+          "from": "p",
+          "to": "m",
+          "route": "vh",
+          "label": "recycle"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-020",
+    "question": "An ammonia compressor circulates $30\\text{ lb/min}$. Enthalpy is $623.5\\text{ Btu/lb}$ leaving the evaporator and $146.9\\text{ Btu/lb}$ at the expansion valve inlet, and the evaporator outlet is the compressor suction. The measured indicated power is $76\\text{ hp}$, mechanical efficiency is $90\\%$ and motor efficiency is $92\\%$. What is the overall electrical power per ton of refrigeration?",
+    "options": [
+      "$0.657\\text{ kW/ton}$",
+      "$0.793\\text{ kW/ton}$",
+      "$0.881\\text{ kW/ton}$",
+      "$0.958\\text{ kW/ton}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\dot m = 30\\text{ lb/min}$; $h_1 = 623.5$, $h_4 = 146.9\\text{ Btu/lb}$; IHP $= 76$; $\\eta_m = 0.90$, $\\eta_{motor} = 0.92$\nFormula: tons $= \\dot m(h_1 - h_4)/200$; input $= \\dfrac{\\text{IHP}(0.746)}{\\eta_m \\eta_{motor}}$\nSubstitution: tons $= 30(476.6)/200 = 71.49$; input $= 76(0.746)/(0.90 \\times 0.92) = 68.47\\text{ kW}$\nAnswer: $68.47/71.49 = 0.958\\text{ kW/ton}$\n0.881 leaves out the motor efficiency. 0.793 uses indicated power as the electrical input. 0.657 multiplies by the two efficiencies instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Refrigeration",
+    "reference": "Refrigeration compressor performance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-021",
+    "question": "A turbocharged diesel engine is reported with a volumetric efficiency of 180%. What explains a value above 100%, and what reference must be stated with it?",
+    "options": [
+      "Valve overlap traps more than swept volume, at exhaust manifold state",
+      "Injected fuel adds to the charge volume, at the fuel supply condition",
+      "Boosted charge is denser than the manifold air used as the reference",
+      "Boosted charge is denser than the ambient air used as the reference"
+    ],
+    "answer": 3,
+    "explanation": "Volumetric efficiency compares the mass inducted with the mass that would fill the swept volume at a reference density. With ambient conditions as reference, the compressor raises the charge density well above it, so the ratio exceeds 100%.\nReferred to intake manifold density the figure would fall back near or below 100%. Overlap scavenges gas but cannot trap much more than the cylinder holds. Diesel fuel is injected after the air is already trapped, so it does not count in the inducted air.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Volumetric efficiency and reference conditions",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-022",
+    "question": "A variable air volume box has a damper minimum of $200\\text{ L/s}$ and a design maximum of $500\\text{ L/s}$, and its zone needs at least $240\\text{ L/s}$ of this supply air for ventilation. Supply air enters the box at $13^\\circ\\text{C}$ and the room is held at $24^\\circ\\text{C}$. At part load the zone sensible gain is only $1.50\\text{ kW}$. Using $q = 1.23\\,Q\\,\\Delta t$ (W, with $Q$ in L/s), what reheat power is needed?",
+    "options": [
+      "$3.25\\text{ kW}$",
+      "$1.21\\text{ kW}$",
+      "$1.75\\text{ kW}$",
+      "$5.27\\text{ kW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: minimum flow $240\\text{ L/s}$ (ventilation governs); $\\Delta t = 11\\text{ K}$; gain $1.50\\text{ kW}$\nFormula: reheat $= 1.23\\,Q_{min}\\,\\Delta t - q_{zone}$\nSubstitution: $1.23(240)(11) = 3247\\text{ W}$; $3247 - 1500 = 1747\\text{ W}$\nAnswer: $1.75\\text{ kW}$\n1.21 kW holds the flow at the 200 L/s damper minimum and fails ventilation. 3.25 kW reheats all of the cooling and ignores the zone gain. 5.27 kW uses the 500 L/s maximum.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "VAV terminal with reheat",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-023",
+    "question": "Geothermal steam reaching a condenser carries noncondensable gas at $4\\%$ of the $50\\text{ kg/s}$ total flow. A compressor draws the gas at $40^\\circ\\text{C}$ and $12\\text{ kPa}$ absolute and discharges it at $101.325\\text{ kPa}$. Take the gas as carbon dioxide ($R = 0.1889\\text{ kJ/kg·K}$), polytropic with $n = 1.30$ and $75\\%$ efficient. Neglect water vapor carried with the gas. What power does the compressor need?",
+    "options": [
+      "$326\\text{ kW}$",
+      "$435\\text{ kW}$",
+      "$55.5\\text{ kW}$",
+      "$100\\text{ kW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\dot m_g = 0.04(50) = 2.0\\text{ kg/s}$; $T_1 = 313\\text{ K}$; $p_1 = 12$, $p_2 = 101.325\\text{ kPa}$; $n = 1.30$, $\\eta = 0.75$\nFormula: $P = \\dfrac{n}{n-1}\\,\\dfrac{\\dot m R T_1}{\\eta}\\left[\\left(\\dfrac{p_2}{p_1}\\right)^{(n-1)/n} - 1\\right]$\nSubstitution: $\\dot m R T_1 = 2.0(0.1889)(313) = 118.3\\text{ kW}$; bracket $= 8.444^{0.2308} - 1 = 0.6362$\nAnswer: $P = 4.333(118.3)(0.6362)/0.75 = 435\\text{ kW}$\n326 kW leaves out the efficiency. 100 kW drops the factor n/(n − 1). 55.5 kW uses 40 instead of 313 K.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Noncondensable gas extraction: polytropic compression",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-024",
+    "question": "A factory's motors put out a combined $800\\text{ hp}$ at $90\\%$ efficiency, and this input is its monthly maximum demand. It may buy on a two-part tariff of $₱500$ per kW of maximum demand per month plus $₱5.00$ per kWh, or a flat $₱7.00$ per kWh. With one shift its load factor is $25\\%$. A proposed second shift would double the energy with no change in maximum demand. Take $730$ hours per month. Under the second shift, how much per month does the cheaper tariff save over the other?",
+    "options": [
+      "₱137,300",
+      "₱184,000",
+      "₱89,500",
+      "₱152,500"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 800(0.746)/0.90 = 663.1\\text{ kW}$; new load factor $50\\%$; $t = 730\\text{ h}$\nFormula: two-part $= 500D + 5E$; flat $= 7E$; equal when $500D = 2(LF)(730)D$, so $LF = 34.2\\%$\nSubstitution: $E = 0.50(663.1)(730) = 242\\,036\\text{ kWh}$; flat $= ₱1,694,250$; two-part $= ₱1,541,740$\nAnswer: the two-part tariff is cheaper by about ₱152,500\n₱137,300 leaves out the motor efficiency. ₱89,500 is the difference at the present 25% load factor, where the flat rate is cheaper. ₱184,000 treats 800 hp as 800 kW.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Tariff comparison and break-even load factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-025",
+    "question": "A heat recovery steam generator takes $60\\text{ kg/s}$ of gas ($c_p = 1.10\\text{ kJ/kg·K}$) at $540^\\circ\\text{C}$ and makes steam at $4\\text{ MPa}$ absolute and $440^\\circ\\text{C}$ ($h = 3307.9\\text{ kJ/kg}$). Saturation is $250.4^\\circ\\text{C}$ ($h_f = 1087.4\\text{ kJ/kg}$). The pinch point is $10\\text{ K}$ and the approach point $8\\text{ K}$. Feedwater enters the economizer at $105^\\circ\\text{C}$ ($h = 443.1\\text{ kJ/kg}$), and water leaving it at the approach temperature has $h = 1048.8\\text{ kJ/kg}$. Neglect blowdown and losses. What is the stack gas temperature?",
+    "options": [
+      "$166^\\circ\\text{C}$",
+      "$179^\\circ\\text{C}$",
+      "$173^\\circ\\text{C}$",
+      "$185^\\circ\\text{C}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: gas $60\\text{ kg/s}$ at $540^\\circ\\text{C}$; pinch gas temperature $= 250.4 + 10 = 260.4^\\circ\\text{C}$; economizer exit water at $242.4^\\circ\\text{C}$\nFormula: $\\dot m_s(h_{sh} - h_{e}) = \\dot m_g c_p(540 - T_p)$; $\\dot m_s(h_e - h_{fw}) = \\dot m_g c_p(T_p - T_{stack})$\nSubstitution: $\\dot m_s = 66(279.6)/(3307.9 - 1048.8) = 8.17\\text{ kg/s}$; $T_{stack} = 260.4 - 8.17(605.7)/66$\nAnswer: $T_{stack} = 185^\\circ\\text{C}$\n179°C ignores the approach and feeds the drum with saturated water. 173°C takes the gas at the pinch as 250.4°C, forgetting the pinch difference. 166°C makes both of these mistakes.",
+    "difficulty": "hard",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "HRSG pinch and approach point analysis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Heat transferred (sketch)",
+      "yLabel": "Temperature (°C)",
+      "series": [
+        {
+          "label": "Gas",
+          "points": [
+            [
+              35,
+              260
+            ],
+            [
+              100,
+              540
+            ]
+          ]
+        },
+        {
+          "label": "Water and steam",
+          "dashed": true,
+          "points": [
+            [
+              0,
+              105
+            ],
+            [
+              32,
+              242
+            ]
+          ]
+        },
+        {
+          "label": "Evaporator",
+          "points": [
+            [
+              35,
+              250
+            ],
+            [
+              75,
+              250
+            ]
+          ]
+        },
+        {
+          "label": "Superheater",
+          "points": [
+            [
+              75,
+              250
+            ],
+            [
+              100,
+              440
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 100,
+          "y": 540,
+          "label": "Gas in 540°C"
+        },
+        {
+          "x": 100,
+          "y": 440,
+          "label": "Steam 440°C"
+        },
+        {
+          "x": 0,
+          "y": 105,
+          "label": "Feedwater 105°C"
+        },
+        {
+          "x": 35,
+          "y": 260,
+          "label": "Pinch 10 K"
+        },
+        {
+          "x": 32,
+          "y": 242,
+          "label": "Approach 8 K"
+        }
+      ]
+    }
   }
 ]
