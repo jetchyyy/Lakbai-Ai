@@ -131,3 +131,169 @@ def mema_076():
 
 def mema_077():
     return max(-0.5 * (k / 100) ** 2 + 30 * (k / 100) - 100 for k in range(0, 10001))
+
+
+def _dir(bearing_from_north, length):
+    """(east, north) of a leg; the bearing is clockwise from north."""
+    return length * sin(rad(bearing_from_north)), length * cos(rad(bearing_from_north))
+
+
+def mema_078():
+    return 135 / 360 * 6400
+
+
+def mema_079():
+    return 165 / 360 * pi * 400
+
+
+def mema_080():
+    return 1450 / 60 * (2 * pi) * (0.350 / 2)
+
+
+def mema_081():
+    f = lambda d: 2 * cos(rad(d)) ** 2 + 3 * sin(rad(d)) - 3
+    return sum(1 for d in range(360) if abs(f(d)) < 1e-9)
+
+
+def mema_082():
+    far = _bisect(lambda x: x * tan(rad(28)) - (x - 30) * tan(rad(42)), 31, 1000)
+    return far * tan(rad(28)) + 1.5
+
+
+def mema_083():
+    x = _bisect(lambda x: x * tan(rad(35)) - (80 - x) * tan(rad(50)), 0, 80)
+    return x * tan(rad(35))
+
+
+def mema_084():
+    return 18 * tan(rad(90 - 25)) - 18 * tan(rad(90 - 40))
+
+
+def mema_085():
+    x, y = 1.8 * cos(rad(112)), 1.8 * sin(rad(112))
+    return hypot(2.5 - x, y)
+
+
+def mema_086():
+    # Place the 90 side on the x axis and take the angle between the two shorter sides.
+    x = (50 ** 2 - 70 ** 2 + 90 ** 2) / 180
+    y = sqrt(50 ** 2 - x * x)
+    return 180 - deg(atan2(y, x) + atan2(y, 90 - x))
+
+
+def mema_087():
+    # c from a^2 = b^2 + c^2 - 2bc cos A
+    return _roots(1, -2 * 12 * cos(rad(35)), 144 - 64)[0]
+
+
+def mema_089():
+    x, y = 4.8 * cos(rad(68)), 4.8 * sin(rad(68))
+    return abs(6.2 * y - 0 * x) / 2
+
+
+def mema_090():
+    B = 30  # any third angle gives the same circle
+    b = 240 * sin(rad(B)) / sin(rad(52))
+    C = 180 - 52 - B
+    ax, ay = b * cos(rad(C)), b * sin(rad(C))
+    ux = 120                                      # centre on the bisector of side a, from (0,0) to (240,0)
+    uy = _bisect(lambda v: hypot(ax - ux, ay - v) - hypot(ux, v), -1000, 1000)
+    return hypot(ux, uy)
+
+
+def mema_091():
+    e1, n1 = _dir(35, 120)
+    e2, n2 = _dir(180 - 70, 90)
+    return hypot(e1 + e2, n1 + n2)
+
+
+def mema_092():
+    e1, n1 = _dir(40, 200)
+    e2, n2 = _dir(-50, 150)
+    return deg(atan2(e1 + e2, n1 + n2))
+
+
+def mema_093():
+    a = pi - asin(3 / 5)
+    b = 2 * pi - acos(5 / 13)
+    return sin(a + b)
+
+
+def mema_094():
+    theta = 2 * pi - acos(0.28)
+    return tan(theta / 2)
+
+
+def mema_095():
+    low, top = atan2(5, 12), atan2(5 + 3, 12)
+    return deg(top - low)
+
+
+def mema_097():
+    zero_to_zero = 0.08
+    return 2 * pi / zero_to_zero
+
+
+def mema_098():
+    return 1000 * _bisect(lambda t: sin(40 * pi * t + pi / 6), 0.001, 0.035)
+
+
+def mema_099():
+    return max((k / 1000 for k in range(90001)), key=lambda d: 8 * sin(rad(d)) + 15 * cos(rad(d)))
+
+
+def mema_101():
+    return 200 * sin(rad(14 + 30 / 60))
+
+
+def mema_102():
+    return deg(asin(38.6 / 100))
+
+
+def mema_103():
+    def slider(t):
+        px, py = 80 * cos(t), 80 * sin(t)
+        return px + sqrt(300 ** 2 - py ** 2)
+    return slider(0) - slider(rad(60))
+
+
+def mema_104():
+    return 2 * deg(atan2((60 - 30) / 2, 80))
+
+
+def mema_105():
+    step = 2 * pi / 8
+    return 125 * hypot(cos(step) - 1, sin(step))
+
+
+def mema_106():
+    ax, ay = 20 * cos(rad(-12)), 20 * sin(rad(-12))
+    return hypot(ax, 15 - ay)
+
+
+def mema_107():
+    x = _bisect(lambda x: x * tan(rad(62)) - (100 - x) * tan(rad(71)), 0, 100)
+    return hypot(x, x * tan(rad(62)))
+
+
+def mema_108():
+    fx, fy = 60 * cos(rad(15)), 60 * sin(rad(15))
+    return fx * tan(rad(40)) - fy
+
+
+def mema_109():
+    return _bisect(lambda t: hypot(6 * sin(rad(t)), 6 * cos(rad(t)) - 4) - 5, 1, 179)
+
+
+def mema_110():
+    # Tangent touch points: the radius makes angle a with the line of centres, cos a = (R - r) / C.
+    a = acos((250 - 100) / 900)
+    return deg(2 * a)
+
+
+def mema_111():
+    return _bisect(lambda x: tan(rad(x)) + 1 / tan(rad(x)) - 4, 1, 45)
+
+
+def mema_112():
+    return 48 * tan(rad(35)) + 48 * tan(rad(20))
