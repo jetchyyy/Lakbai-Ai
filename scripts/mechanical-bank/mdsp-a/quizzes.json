@@ -1,0 +1,635 @@
+[
+  {
+    "id": "mdsp-001",
+    "question": "In the engine-type slider-crank shown, crank OA is $120\\text{ mm}$, connecting rod AB is $450\\text{ mm}$ and the crank turns counterclockwise at $360\\text{ rpm}$. Slider B moves on a line through O. What is the speed of B when the crank is $45^\\circ$ from the line OB?",
+    "options": [
+      "$3.81\\text{ m/s}$",
+      "$3.20\\text{ m/s}$",
+      "$2.60\\text{ m/s}$",
+      "$4.52\\text{ m/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $r = 0.12\\text{ m}$, $L = 0.45\\text{ m}$, $N = 360\\text{ rpm}$, $\\theta = 45^\\circ$\nFormula: $\\sin\\phi = (r/L)\\sin\\theta$; $v_B = r\\omega\\,\\dfrac{\\sin(\\theta+\\phi)}{\\cos\\phi}$\nSubstitution: $\\omega = 37.70\\text{ rad/s}$, $\\phi = 10.87^\\circ$, $v_B = 0.12(37.70)\\sin(55.87^\\circ)/\\cos(10.87^\\circ)$\nAnswer: $v_B = 3.81\\text{ m/s}$\n$3.20\\text{ m/s}$ ignores the rod angle and uses $r\\omega\\sin\\theta$, as for a very long rod. $2.60\\text{ m/s}$ gets the sign of the second-harmonic term wrong, subtracting it. $4.52\\text{ m/s}$ is only the crankpin speed $r\\omega$.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kinematics of the slider-crank",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "linkage",
+        "joints": [
+          {
+            "id": "O",
+            "x": 0,
+            "y": 0,
+            "kind": "ground"
+          },
+          {
+            "id": "A",
+            "x": 84.9,
+            "y": 84.9
+          },
+          {
+            "id": "B",
+            "x": 526.8,
+            "y": 0,
+            "kind": "slider"
+          }
+        ],
+        "links": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "120 mm"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "450 mm"
+          }
+        ],
+        "turn": {
+          "at": "O",
+          "clockwise": false,
+          "label": "360 rpm"
+        },
+        "angles": [
+          {
+            "at": "O",
+            "to": "A",
+            "label": "45°"
+          }
+        ],
+        "arrows": [
+          {
+            "at": "B",
+            "dir": "right",
+            "label": "v = ?"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-002",
+    "question": "The crank of the slider-crank shown is $75\\text{ mm}$ long, the connecting rod is $300\\text{ mm}$ long and the crank speed is a steady $1800\\text{ rpm}$. What is the magnitude of the piston acceleration at the outer dead center, where O, A and B are in line with A between O and B?",
+    "options": [
+      "$3{,}331\\text{ m/s}^2$",
+      "$2{,}665\\text{ m/s}^2$",
+      "$1{,}999\\text{ m/s}^2$",
+      "$833\\text{ m/s}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $r = 0.075\\text{ m}$, $L = 0.300\\text{ m}$, $N = 1800\\text{ rpm}$, crank angle $0^\\circ$\nFormula: $a = r\\omega^2\\left(\\cos\\theta + \\dfrac{r}{L}\\cos 2\\theta\\right)$\nSubstitution: $\\omega = 188.50\\text{ rad/s}$, $a = 0.075(188.50)^2(1 + 0.25)$\nAnswer: $a = 3{,}331\\text{ m/s}^2$\n$2{,}665\\text{ m/s}^2$ is the crankpin centripetal acceleration only, with no rod effect. $1{,}999\\text{ m/s}^2$ is the value at the other dead center, where the two terms oppose. $833\\text{ m/s}^2$ takes $\\\\omega = \\\\pi N/60$, half the true value, so the result is a quarter.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kinematics of the slider-crank",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "linkage",
+        "joints": [
+          {
+            "id": "O",
+            "x": 0,
+            "y": 0,
+            "kind": "ground"
+          },
+          {
+            "id": "A",
+            "x": 75.0,
+            "y": 0.0
+          },
+          {
+            "id": "B",
+            "x": 375.0,
+            "y": 0,
+            "kind": "slider"
+          }
+        ],
+        "links": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "75 mm"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "300 mm"
+          }
+        ],
+        "turn": {
+          "at": "O",
+          "clockwise": false,
+          "label": "1800 rpm"
+        },
+        "arrows": [
+          {
+            "at": "B",
+            "dir": "right",
+            "label": "a = ?"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-003",
+    "question": "An offset slider-crank has a $100\\text{ mm}$ crank, a $280\\text{ mm}$ connecting rod and a slider path $80\\text{ mm}$ above the crank center O, as shown. What is the stroke of the slider?",
+    "options": [
+      "$210.2\\text{ mm}$",
+      "$200.0\\text{ mm}$",
+      "$191.5\\text{ mm}$",
+      "$256.1\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $r = 100\\text{ mm}$, $L = 280\\text{ mm}$, offset $e = 80\\text{ mm}$\nFormula: the slider is at its limits when crank and rod are in line: $s = \\sqrt{(L+r)^2-e^2} - \\sqrt{(L-r)^2-e^2}$\nSubstitution: $s = \\sqrt{380^2-80^2} - \\sqrt{180^2-80^2} = 371.5 - 161.2$\nAnswer: $s = 210.2\\text{ mm}$\n$200.0\\text{ mm}$ is $2r$, which holds only with no offset. $191.5\\text{ mm}$ corrects the extended position for the offset but not the folded one. $256.1\\text{ mm}$ treats the offset as a second leg of the crank throw.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Mechanisms: offset slider-crank limiting positions",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "linkage",
+        "joints": [
+          {
+            "id": "O",
+            "x": 0,
+            "y": 0,
+            "kind": "ground"
+          },
+          {
+            "id": "A",
+            "x": -50.0,
+            "y": 86.6
+          },
+          {
+            "id": "B",
+            "x": 229.9,
+            "y": 80,
+            "kind": "slider"
+          }
+        ],
+        "links": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "100 mm"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "280 mm"
+          }
+        ],
+        "turn": {
+          "at": "O",
+          "clockwise": false
+        }
+      },
+      "caption": "Slider path is 80 mm above O"
+    }
+  },
+  {
+    "id": "mdsp-004",
+    "question": "A four-bar linkage has the link lengths shown, with AD fixed to the frame. Crank AB is $60\\text{ mm}$, coupler BC is $150\\text{ mm}$, link CD is $120\\text{ mm}$ and frame AD is $160\\text{ mm}$. What motion does it give when AB is the input?",
+    "options": [
+      "Crank-rocker: AB rotates fully and CD oscillates",
+      "Double-crank: AB and CD both rotate fully",
+      "Double-rocker: neither AB nor CD rotates fully",
+      "Triple-rocker: no link can rotate fully"
+    ],
+    "answer": 0,
+    "explanation": "Grashof: $s + l \\le p + q$. Here $60 + 160 = 220$ and $150 + 120 = 270$, so one link can make full turns. The shortest link is next to the frame, so it is the crank and the other grounded link rocks.\nA double-crank needs the shortest link as the frame. A double-rocker of the Grashof kind needs the shortest link as the coupler. The triple-rocker is the non-Grashof case, where $s + l > p + q$.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Grashof's law",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "linkage",
+        "joints": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0,
+            "kind": "ground"
+          },
+          {
+            "id": "B",
+            "x": 20,
+            "y": 56.6
+          },
+          {
+            "id": "C",
+            "x": 156.0,
+            "y": 119.9
+          },
+          {
+            "id": "D",
+            "x": 160,
+            "y": 0,
+            "kind": "ground"
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "60"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "150"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "120"
+          }
+        ],
+        "turn": {
+          "at": "A",
+          "clockwise": false
+        }
+      },
+      "caption": "AD = 160 mm (frame)"
+    }
+  },
+  {
+    "id": "mdsp-005",
+    "question": "For the four-bar linkage in the position shown, coordinates in mm are A(0, 0), B(0, 100), C(240, 170) and D(300, 0), with A and D on the frame. Link AB turns counterclockwise at $20\\text{ rad/s}$. What is the angular speed of link CD?",
+    "options": [
+      "$10.67\\text{ rad/s}$",
+      "$11.09\\text{ rad/s}$",
+      "$2.67\\text{ rad/s}$",
+      "$33.28\\text{ rad/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\omega_2 = 20\\text{ rad/s}$, AB vertical, C relative to B is $(240, 70)$, C relative to D is $(-60, 170)$\nFormula: $\\mathbf{v}_C = \\mathbf{v}_B + \\boldsymbol\\omega_3\\times\\mathbf{r}_{BC} = \\boldsymbol\\omega_4\\times\\mathbf{r}_{DC}$\nSubstitution: $\\mathbf{v}_B = (-2000, 0)$; $x$: $-2000 - 70\\omega_3 = -170\\omega_4$; $y$: $240\\omega_3 = -60\\omega_4$; so $\\omega_3 = -2.67$, $\\omega_4 = 10.67\\text{ rad/s}$\nAnswer: $\\omega_4 = 10.67\\text{ rad/s}$, counterclockwise\n$11.09\\text{ rad/s}$ assumes B and C have equal speeds, $\\omega_2 (AB)/(CD)$, although the coupler turns. $2.67\\text{ rad/s}$ is the coupler angular speed $\\omega_3$, not that of CD. $33.28\\text{ rad/s}$ uses the frame length AD in place of AB.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Velocity analysis by relative velocity",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "linkage",
+        "joints": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0,
+            "kind": "ground"
+          },
+          {
+            "id": "B",
+            "x": 0,
+            "y": 100
+          },
+          {
+            "id": "C",
+            "x": 240,
+            "y": 170
+          },
+          {
+            "id": "D",
+            "x": 300,
+            "y": 0,
+            "kind": "ground"
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "AB"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "BC"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "label": "CD"
+          }
+        ],
+        "turn": {
+          "at": "A",
+          "clockwise": false,
+          "label": "20 rad/s"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-006",
+    "question": "A planar mechanism of six links, the frame included, is joined by seven pin and slider joints, each joining two links. How many of its instantaneous centers of velocity are not located at one of those joints?",
+    "options": [
+      "$8$",
+      "$15$",
+      "$9$",
+      "$23$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n = 6$ links (frame included), $7$ joints\nFormula: $N = n(n-1)/2$; the rest are found by Kennedy's theorem\nSubstitution: $N = 6(5)/2 = 15$; $15 - 7$ joint centers\nAnswer: $8$ centers are not at a joint\n$15$ is the total number of centers, joints included. $9$ leaves the frame out of the joint count, taking away only six. $23$ adds the joints to the total instead of subtracting them.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Instant centers and Kennedy theorem",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-007",
+    "question": "Three bodies move relative to one another in a plane. According to Kennedy's theorem, what must be true of their three instantaneous centers of velocity?",
+    "options": [
+      "All three lie on one straight line",
+      "All three lie on one common circle",
+      "They form an equilateral triangle",
+      "They coincide at a single point"
+    ],
+    "answer": 0,
+    "explanation": "Kennedy (Aronhold-Kennedy) theorem: the three instant centers shared by any three bodies in plane motion are collinear, which is how the centers that are not at joints are located.\nA common circle through three points holds for any three non-collinear points and gives no information. An equilateral arrangement is not required by any rule of relative motion. Coincidence happens only in special cases such as coaxial members.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Instant centers and Kennedy theorem",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-008",
+    "question": "A planar mechanism has 7 links including the frame, 8 lower pairs (pins and sliders, one freedom each) and 1 higher pair (a cam contact, two freedoms). By the Kutzbach-Gruebler criterion, what is its mobility?",
+    "options": [
+      "$1$",
+      "$2$",
+      "$0$",
+      "$9$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n = 7$, $j_1 = 8$, $j_2 = 1$\nFormula: $M = 3(n-1) - 2j_1 - j_2$\nSubstitution: $M = 3(6) - 2(8) - 1$\nAnswer: $M = 1$, so one input drives it\n$2$ leaves out the higher pair. $0$ treats the cam contact as a lower pair, removing two freedoms. $9$ subtracts each lower pair only once.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kutzbach-Gruebler mobility criterion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-009",
+    "question": "In the crank-and-slotted-lever quick-return drive shown, the crank CA is $90\\text{ mm}$ long, turns at constant speed, and its center C is $240\\text{ mm}$ vertically above the lever pivot O. What is the ratio of cutting time to return time?",
+    "options": [
+      "$1.65$",
+      "$1.28$",
+      "$1.59$",
+      "$7.17$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $r = 90\\text{ mm}$, $OC = 240\\text{ mm}$\nFormula: the lever is at its extremes when it is tangent to the crank circle: $\\sin\\beta = r/OC$; ratio $= (180^\\circ + 2\\beta)/(180^\\circ - 2\\beta)$\nSubstitution: $\\beta = \\sin^{-1}(90/240) = 22.02^\\circ$; ratio $= 224.05/135.95$\nAnswer: ratio $= 1.65$\n$1.28$ uses $\\beta$ instead of $2\\beta$. $1.59$ takes $\\tan\\beta = r/OC$. $7.17$ uses $\\cos\\beta = r/OC$, the complementary angle.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Mechanisms: quick-return motion",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "linkage",
+        "joints": [
+          {
+            "id": "O",
+            "x": 0,
+            "y": 0,
+            "kind": "ground"
+          },
+          {
+            "id": "C",
+            "x": 0,
+            "y": 240,
+            "kind": "ground"
+          },
+          {
+            "id": "A",
+            "x": 77.9,
+            "y": 285.0
+          },
+          {
+            "id": "P",
+            "x": 113.4,
+            "y": 414.8,
+            "kind": "point"
+          }
+        ],
+        "links": [
+          {
+            "from": "C",
+            "to": "A",
+            "label": "90 mm"
+          },
+          {
+            "from": "O",
+            "to": "A"
+          },
+          {
+            "from": "A",
+            "to": "P",
+            "label": "lever"
+          }
+        ],
+        "turn": {
+          "at": "C",
+          "clockwise": false
+        }
+      },
+      "caption": "OC = 240 mm"
+    }
+  },
+  {
+    "id": "mdsp-010",
+    "question": "A shaper has a $300\\text{ mm}$ stroke and makes 40 double strokes per minute. Its quick-return mechanism gives a cutting time to return time ratio of 1.6. What is the average speed of the tool during the cutting stroke?",
+    "options": [
+      "$19.5\\text{ m/min}$",
+      "$12.0\\text{ m/min}$",
+      "$24.0\\text{ m/min}$",
+      "$31.2\\text{ m/min}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 0.300\\text{ m}$, $N = 40\\text{ /min}$, time ratio $k = 1.6$\nFormula: cutting uses the fraction $k/(1+k)$ of each cycle: $v_c = LN(1+k)/k$\nSubstitution: $v_c = 0.300(40)(2.6)/1.6$\nAnswer: $v_c = 19.5\\text{ m/min}$\n$12.0\\text{ m/min}$ is $LN$, as if cutting filled the whole cycle. $24.0\\text{ m/min}$ is $2LN$, the average with equal cutting and return times. $31.2\\text{ m/min}$ is $LN(1+k)$, the average speed of the return stroke.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Mechanisms: quick-return motion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-011",
+    "question": "A Scotch yoke has a crank radius of $60\\text{ mm}$ turning steadily at $450\\text{ rpm}$. The yoke slides horizontally, and the crank angle is measured from the horizontal. What is the magnitude of the yoke acceleration when the crank angle is $35^\\circ$?",
+    "options": [
+      "$109.1\\text{ m/s}^2$",
+      "$76.4\\text{ m/s}^2$",
+      "$133.2\\text{ m/s}^2$",
+      "$120.5\\text{ m/s}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $r = 0.060\\text{ m}$, $N = 450\\text{ rpm}$, $\\theta = 35^\\circ$\nFormula: a Scotch yoke gives simple harmonic motion: $x = r\\cos\\theta$, $a = r\\omega^2\\cos\\theta$\nSubstitution: $\\omega = 47.12\\text{ rad/s}$; $a = 0.060(47.12)^2\\cos 35^\\circ$\nAnswer: $a = 109.1\\text{ m/s}^2$\n$76.4\\text{ m/s}^2$ uses the sine, which belongs to the velocity. $133.2\\text{ m/s}^2$ is the peak value at dead center. $120.5\\text{ m/s}^2$ adds a connecting-rod term with $r/L = 0.25$, which a yoke does not have.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Mechanisms: Scotch yoke",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-012",
+    "question": "A wheel rolls without slipping on a straight track while its center moves at $18\\text{ m/s}$. What is the speed, relative to the ground, of a point on the rim located a quarter turn from the top, level with the center?",
+    "options": [
+      "$25.5\\text{ m/s}$",
+      "$18.0\\text{ m/s}$",
+      "$36.0\\text{ m/s}$",
+      "$31.2\\text{ m/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $v_O = 18\\text{ m/s}$; point level with the center\nFormula: the contact point is the instant center: $v_P = \\omega\\,(CP)$ with $\\omega = v_O/R$\nSubstitution: $CP = \\sqrt{R^2+R^2} = 1.414R$, so $v_P = 1.414(18)$\nAnswer: $v_P = 25.5\\text{ m/s}$\n$18.0\\text{ m/s}$ is the rim speed relative to the center only, or the center speed only. $36.0\\text{ m/s}$ belongs to the top point, at $2R$ from the contact. $31.2\\text{ m/s}$ is for a point $30^\\circ$ above the center line.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kinematics: instant center of a rolling wheel",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-013",
+    "question": "A flywheel starts from rest with a constant angular acceleration of $6\\text{ rad/s}^2$. What is the magnitude of the total acceleration of a point $0.40\\text{ m}$ from its axis $0.50\\text{ s}$ after starting?",
+    "options": [
+      "$4.3\\text{ m/s}^2$",
+      "$3.6\\text{ m/s}^2$",
+      "$6.0\\text{ m/s}^2$",
+      "$2.4\\text{ m/s}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\alpha = 6\\text{ rad/s}^2$, $r = 0.40\\text{ m}$, $t = 0.50\\text{ s}$\nFormula: $a_t = r\\alpha$, $a_n = r\\omega^2$, $a = \\sqrt{a_t^2+a_n^2}$\nSubstitution: $\\omega = 3\\text{ rad/s}$; $a_t = 2.4$, $a_n = 3.6\\text{ m/s}^2$\nAnswer: $a = 4.3\\text{ m/s}^2$\n$3.6\\text{ m/s}^2$ keeps only the normal component. $6.0\\text{ m/s}^2$ adds the two perpendicular components as scalars. $2.4\\text{ m/s}^2$ keeps only the tangential component.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kinematics of rotation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-014",
+    "question": "A grinder spindle running at $1450\\text{ rpm}$ is switched off and comes to rest with uniform deceleration in $35\\text{ s}$. How many revolutions does it make while stopping?",
+    "options": [
+      "$423\\text{ rev}$",
+      "$846\\text{ rev}$",
+      "$2{,}657\\text{ rev}$",
+      "$25{,}375\\text{ rev}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $N_0 = 1450\\text{ rpm}$, $N = 0$, $t = 35\\text{ s}$\nFormula: revolutions $=$ average speed $\\times$ time\nSubstitution: $(1450/60/2)(35)$\nAnswer: $423\\text{ rev}$\n$846\\text{ rev}$ uses the initial speed for the whole time. $2{,}657\\text{ rev}$ is the angle in radians, not revolutions. $25{,}375\\text{ rev}$ multiplies rpm by seconds without converting to revolutions per second.",
+    "difficulty": "easy",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kinematics of rotation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-015",
+    "question": "The plate cam shown turns at $300\\text{ rpm}$ and raises its follower $30\\text{ mm}$ with simple harmonic motion during $120^\\circ$ of cam rotation. What is the maximum follower velocity during the rise?",
+    "options": [
+      "$0.71\\text{ m/s}$",
+      "$0.45\\text{ m/s}$",
+      "$0.90\\text{ m/s}$",
+      "$1.41\\text{ m/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h = 30\\text{ mm}$, $\\beta = 120^\\circ = 2.094\\text{ rad}$, $N = 300\\text{ rpm}$\nFormula: simple harmonic rise: $v_{max} = \\pi h\\omega/(2\\beta)$\nSubstitution: $\\omega = 31.42\\text{ rad/s}$; $v_{max} = \\pi(0.030)(31.42)/(2 \\times 2.094)$\nAnswer: $v_{max} = 0.71\\text{ m/s}$\n$0.45\\text{ m/s}$ is the constant speed of uniform motion, $h\\omega/\\beta$. $0.90\\text{ m/s}$ is the peak of parabolic or cycloidal motion. $1.41\\text{ m/s}$ drops the 2 in the denominator.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam follower motion: simple harmonic",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "cam",
+        "base": 40,
+        "lift": 20,
+        "follower": "roller",
+        "labels": {
+          "base": "Base circle",
+          "lift": "Lift 30 mm"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-016",
+    "question": "A cam turning at $420\\text{ rpm}$ lifts a roller follower $24\\text{ mm}$ with cycloidal motion over $90^\\circ$ of rotation, as shown. What is the peak follower acceleration?",
+    "options": [
+      "$118.2\\text{ m/s}^2$",
+      "$92.9\\text{ m/s}^2$",
+      "$75.3\\text{ m/s}^2$",
+      "$37.6\\text{ m/s}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h = 0.024\\text{ m}$, $\\beta = \\pi/2\\text{ rad}$, $N = 420\\text{ rpm}$\nFormula: cycloidal rise: $a_{max} = 2\\pi h\\omega^2/\\beta^2$\nSubstitution: $\\omega = 43.98\\text{ rad/s}$; $a_{max} = 2\\pi(0.024)(43.98)^2/(\\pi/2)^2$\nAnswer: $a_{max} = 118.2\\text{ m/s}^2$\n$92.9\\text{ m/s}^2$ is the peak of simple harmonic motion, $\\pi^2 h\\omega^2/(2\\beta^2)$. $75.3\\text{ m/s}^2$ is the peak of parabolic motion, $4h\\omega^2/\\beta^2$. $37.6\\text{ m/s}^2$ drops the factor $\\pi$ from the cycloidal formula.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam follower motion: cycloidal",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "cam",
+        "base": 40,
+        "lift": 20,
+        "follower": "roller",
+        "labels": {
+          "base": "Base circle",
+          "lift": "Lift 24 mm"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-017",
+    "question": "A follower rises $40\\text{ mm}$ with parabolic (constant acceleration, then equal constant deceleration) motion during $100^\\circ$ of cam rotation. How far has it risen when the cam has turned $70^\\circ$ from the start of the rise?",
+    "options": [
+      "$32.8\\text{ mm}$",
+      "$39.2\\text{ mm}$",
+      "$28.0\\text{ mm}$",
+      "$31.8\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h = 40\\text{ mm}$, $\\beta = 100^\\circ$, $\\theta = 70^\\circ$ (past the midpoint)\nFormula: second half: $y = h\\left[1 - 2\\left(1 - \\theta/\\beta\\right)^2\\right]$\nSubstitution: $y = 40[1 - 2(0.30)^2]$\nAnswer: $y = 32.8\\text{ mm}$\n$39.2\\text{ mm}$ uses the first-half expression $2h(\\theta/\\beta)^2$ past the midpoint, overshooting the lift. $28.0\\text{ mm}$ assumes uniform velocity. $31.8\\text{ mm}$ is the simple harmonic displacement.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam follower motion: parabolic",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-018",
+    "question": "A high-speed cam must give a dwell-rise-dwell motion with no sudden jump in follower acceleration at either end of the rise. Which basic motion law should be chosen?",
+    "options": [
+      "Cycloidal motion",
+      "Simple harmonic motion",
+      "Parabolic motion",
+      "Uniform velocity motion"
+    ],
+    "answer": 0,
+    "explanation": "Cycloidal acceleration is a full sine wave, zero at both ends of the rise, so it matches the zero acceleration of the dwells and keeps jerk finite.\nSimple harmonic motion starts and ends with its largest acceleration, which jumps to zero at a dwell. Parabolic motion jumps between constant positive and negative acceleration at the ends and middle. Uniform velocity gives a step in velocity, so the theoretical acceleration is infinite.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam follower motion laws",
+    "category": "theory"
+  }
+]
