@@ -435,6 +435,33 @@ export const BOSSES: Record<BossSubject, BossProfile> = {
     taunt: 'One missing ground and the whole job fails.',
     enragedTaunt: 'Red-tagged! Strikes deal less damage.',
   },
+  IPPE: {
+    subject: 'IPPE',
+    name: 'The Overfired Boiler',
+    title: 'Master of the Plant',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'gear',
+    taunt: 'Every kilowatt you waste goes up my stack.',
+    enragedTaunt: 'Safety valve lifting! Strikes deal less damage.',
+  },
+  MEMA: {
+    subject: 'MEMA',
+    name: 'The Unbalanced Equation',
+    title: 'Keeper of First Principles',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'eye',
+    taunt: 'Check your units. I already know you didn’t.',
+    enragedTaunt: 'Another unknown! Strikes deal less damage.',
+  },
+  MDSP: {
+    subject: 'MDSP',
+    name: 'The Grinding Gearbox',
+    title: 'Warden of the Machine Shop',
+    maxHp: BOSS_MAX_HP,
+    archetype: 'gear',
+    taunt: 'One wrong key and the whole shaft shears.',
+    enragedTaunt: 'Case-hardened! Strikes deal less damage.',
+  },
 };
 
 export const FALLBACK_BOSS: BossProfile = {

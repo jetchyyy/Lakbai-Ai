@@ -4,10 +4,10 @@ import { ALL_TRACKS } from './tracks';
 
 /**
  * Engineering mock boards: 3 fixed boards per license (Civil, Electrical Engineer, Master
- * Electrician). A board opens once the board before it is finished; board 1 is free, the rest
+ * Electrician, Mechanical Engineer). A board opens once the board before it is finished; board 1 is free, the rest
  * need Pro. Items, timers, weights and the pass rule live in ALL_TRACKS[id].mock.
  */
-export const ENGINEERING_BOARD_IDS = ['civil', 'ree', 'rme'] as const;
+export const ENGINEERING_BOARD_IDS = ['civil', 'ree', 'rme', 'mech'] as const;
 export type EngineeringBoardId = (typeof ENGINEERING_BOARD_IDS)[number];
 export const isEngineeringBoardId = (id: string): id is EngineeringBoardId => (ENGINEERING_BOARD_IDS as readonly string[]).includes(id);
 
@@ -59,6 +59,20 @@ const COPY: Record<EngineeringBoardId, Copy> = {
     days: [{ title: 'Technical and Electrical Code', papers: ['MTEC', 'MPEC'] }],
     schedule: 'Technical Subjects (MTEC) comes first, then the Philippine Electrical Code (MPEC), on the same day.',
     paperNames: { MTEC: 'Technical Subjects', MPEC: 'Philippine Electrical Code' },
+  },
+  mech: {
+    kind: 'mechanical engineering',
+    days: [
+      { title: 'Day 1: Power Plant', papers: ['IPPE'] },
+      { title: 'Day 2: Mathematics', papers: ['MEMA'] },
+      { title: 'Day 3: Machine Design', papers: ['MDSP'] },
+    ],
+    schedule: 'One paper a day: Industrial and Power Plant Engineering (IPPE), then Mathematics (MEMA), then Machine Design (MDSP).',
+    paperNames: {
+      IPPE: 'Industrial and Power Plant Engineering',
+      MEMA: 'Mathematics, Economics and Basic Engineering Sciences',
+      MDSP: 'Machine Design, Materials and Shop Practice',
+    },
   },
 };
 

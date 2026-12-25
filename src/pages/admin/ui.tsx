@@ -44,6 +44,7 @@ export const TRACK_LABEL: Record<string, string> = {
   civil: 'Civil Engineers Licensure Exam',
   ree: 'Registered Electrical Engineers Licensure Exam',
   rme: 'Registered Master Electricians Licensure Exam',
+  mech: 'Mechanical Engineers Licensure Exam',
 };
 
 /** Short license names for badges. */
@@ -59,6 +60,7 @@ export const TRACK_SHORT: Record<string, string> = {
   civil: 'CELE',
   ree: 'REELE',
   rme: 'RMELE',
+  mech: 'MELE',
 };
 
 /** Reviewer type for one user; students are labeled by their license's degree. */

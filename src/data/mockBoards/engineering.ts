@@ -5,7 +5,7 @@ import { engineeringBoards, type EngineeringBoardId } from '../../lib/engineerin
  * Engineering mock board papers (civil/board-01/cstr.json, ree/board-01/emat.json, ...), each
  * loaded on demand in its own chunk. A board is listed once all of its papers exist.
  */
-const files = import.meta.glob<{ default: Question[] }>('./{civil,ree,rme}/board-*/*.json');
+const files = import.meta.glob<{ default: Question[] }>('./{civil,ree,rme,mech}/board-*/*.json');
 
 const keyOf = (id: EngineeringBoardId, board: number, paper: string) => `./${id}/board-${String(board).padStart(2, '0')}/${paper.toLowerCase()}.json`;
 

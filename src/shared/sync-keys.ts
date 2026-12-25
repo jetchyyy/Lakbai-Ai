@@ -25,6 +25,7 @@ export const SYNCED_KEYS = [
   'cpa-civil-mock-boards',
   'cpa-ree-mock-boards',
   'cpa-rme-mock-boards',
+  'cpa-mech-mock-boards',
   'cpa-study-plan',
   'cpa-study-plan-done',
 ] as const;
@@ -41,11 +42,12 @@ export const SUBJECTS = [
   'LGE', 'LPE', 'LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT',
   'CSTR', 'CMST', 'CHGE',
   'EMAT', 'ESAS', 'EEPS', 'MTEC', 'MPEC',
+  'IPPE', 'MEMA', 'MDSP',
 ] as const;
 /** LET Secondary majors (8 specialization codes). Elementary takers have `letMajor: null`. */
 export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'] as const;
-/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the LET, or an engineering exam (Civil, Electrical, Master Electrician). */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'let', 'civil', 'ree', 'rme'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical). */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'let', 'civil', 'ree', 'rme', 'mech'] as const;
 export type TrackId = (typeof TRACKS)[number];
 /** Nursing licenses (NLE in the Philippines, NCLEX-RN in the US): no legacy CPA XP, nursing ranks and games. */
 export const NURSING_TRACKS: readonly TrackId[] = ['nle', 'nclex'];
@@ -53,8 +55,8 @@ export const isNursingTrack = (id: string | null | undefined): boolean => (NURSI
 /** Teaching licenses (LET): no legacy CPA XP. */
 export const TEACHING_TRACKS: readonly TrackId[] = ['let'];
 export const isTeachingTrack = (id: string | null | undefined): boolean => (TEACHING_TRACKS as readonly string[]).includes(id ?? '');
-/** Engineering licenses (Civil, Electrical Engineer, Master Electrician): no legacy CPA XP. */
-export const ENGINEERING_TRACKS: readonly TrackId[] = ['civil', 'ree', 'rme'];
+/** Engineering licenses (Civil, Electrical Engineer, Master Electrician, Mechanical Engineer): no legacy CPA XP. */
+export const ENGINEERING_TRACKS: readonly TrackId[] = ['civil', 'ree', 'rme', 'mech'];
 export const isEngineeringTrack = (id: string | null | undefined): boolean => (ENGINEERING_TRACKS as readonly string[]).includes(id ?? '');
 /** Licenses that came after per-license XP, so they start clean (no legacy CPA XP or badges). */
 export const isNonAccountingTrack = (id: string | null | undefined): boolean =>
@@ -88,6 +90,8 @@ export interface Features {
   civil?: boolean;
   /** The Electrical Engineer and Master Electrician tracks: flag on, early access, or staff. */
   electrical?: boolean;
+  /** The Mechanical Engineer track: flag on, early access, or staff. */
+  mechanical?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */
@@ -189,4 +193,10 @@ export interface AdminElectricalAccessBody {
   electrical: boolean;
   /** Also move the user onto one of the two electrical licenses. */
   switchTo?: 'ree' | 'rme';
+}
+
+/** POST /api/admin/users/:id/mechanical-access */
+export interface AdminMechanicalAccessBody {
+  mechanical: boolean;
+  switchToMechanical?: boolean;
 }

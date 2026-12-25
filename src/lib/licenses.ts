@@ -9,7 +9,7 @@ export interface LicenseGroup {
   tracks: Track[];
 }
 
-/** Groups available tracks into Accounting (CPALE + certifications), Nursing (NLE, NCLEX-RN), Teaching (LET), and Engineering (Civil, Electrical, Master Electrician). */
+/** Groups available tracks into Accounting (CPALE + certifications), Nursing (NLE, NCLEX-RN), Teaching (LET), and Engineering (Civil, Electrical, Master Electrician, Mechanical). */
 export function groupTracks(tracks: readonly Track[]): LicenseGroup[] {
   const accounting = tracks.filter((t) => !isNonAccountingTrack(t.id));
   const nursing = tracks.filter((t) => isNursingTrack(t.id));

@@ -185,10 +185,28 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
       weights: { MTEC: 50, MPEC: 50 },
     },
   },
+  // Hours, weights and pass rule: docs/research/mechanical/overview.md (Aug 2026 program, RA 8495).
+  mech: {
+    id: 'mech',
+    name: 'Mechanical Engineers Licensure Exam',
+    short: 'MELE',
+    issuer: 'PRC Board of Mechanical Engineering',
+    subjects: ['IPPE', 'MEMA', 'MDSP'],
+    calculator: 'scientific',
+    mock: {
+      items: 100,
+      minutes: 360,
+      paperMinutes: { IPPE: 360, MEMA: 360, MDSP: 360 },
+      passing: 70,
+      minPaper: 50,
+      papers: { IPPE: 100, MEMA: 100, MDSP: 100 },
+      weights: { IPPE: 35, MEMA: 35, MDSP: 30 },
+    },
+  },
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));

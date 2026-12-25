@@ -14,6 +14,7 @@ const TRACK_SUBJECTS: Record<TrackId, readonly SubjectCode[]> = {
   civil: ['CSTR', 'CMST', 'CHGE'],
   ree: ['EMAT', 'ESAS', 'EEPS'],
   rme: ['MTEC', 'MPEC'],
+  mech: ['IPPE', 'MEMA', 'MDSP'],
 };
 
 /** Adds `offset` calendar days to a YYYY-MM-DD string using UTC parts (no local-timezone drift). */

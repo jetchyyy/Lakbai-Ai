@@ -55,9 +55,14 @@ const LICENSE_COPY: Record<
     short: 'RME exam',
     schoolPlaceholder: 'e.g. TUP Manila, your company',
   },
+  mech: {
+    name: 'Mechanical Engineer',
+    short: 'ME exam',
+    schoolPlaceholder: 'e.g. Mapúa, MSU-IIT',
+  },
 };
 
-/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil, Electrical). */
+/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil, Electrical, Mechanical). */
 export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license = 'nursing' }) => {
   const copy = LICENSE_COPY[license];
   // Fixed sittings to pick from; a free month input otherwise.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FEEDBACK_GROUPS, FEEDBACK_TOPICS, feedbackRole, isFeedbackGroup, isFeedbackTopic } from '../shared/feedback';
 import { TRACKS } from '../shared/sync-keys';
-import sql from '../../supabase/migrations/20261225000000_electrical_tracks.sql?raw';
+import sql from '../../supabase/migrations/20261226000000_mechanical_track.sql?raw';
 
 describe('feedback topics', () => {
   it('cover every track plus general, each in exactly one group', () => {

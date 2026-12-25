@@ -47,6 +47,7 @@ export const TRACK_SUBJECTS: Record<TrackId, readonly SubjectCode[]> = {
   civil: ['CSTR', 'CMST', 'CHGE'],
   ree: ['EMAT', 'ESAS', 'EEPS'],
   rme: ['MTEC', 'MPEC'],
+  mech: ['IPPE', 'MEMA', 'MDSP'],
 };
 
 const OFFICIAL_TOPICS = new Map<SubjectCode, readonly string[]>();
