@@ -110,3 +110,150 @@ def ippe_b02_025():
     ms = mg_cp * (t_in - t_pinch) / (h_sh - h_eco)
     total = ms * (h_sh - h_fw)
     return t_in - total / mg_cp
+
+
+def ippe_b02_026():
+    length = 6 * 3.0 + 10 * 1.2
+    fired = length * (1800 - 150) * 8000 / 0.80
+    return fired / 1e6 * 600
+
+
+def ippe_b02_027():
+    dm, hm, nm, pm, dp, hp = 0.40, 5.0, 600, 8.0, 3.2, 20
+    n = nm * dm / dp * sqrt(hp / hm)
+    p = pm * (dp / dm) ** 2 * (hp / hm) ** 1.5
+    return p / (2 * pi * n / 60)
+
+
+def ippe_b02_028():
+    needed, n = 100 * 30 * 16 / (6000 * 0.55 * 0.70), 0
+    while n < needed:
+        n += 1
+    return n
+
+
+def ippe_b02_029():
+    pts = [(0, 100), (1000, 80), (5000, 55), (8760, 30)]
+    total = 0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        a, b = max(y0 - 55, 0), max(y1 - 55, 0)
+        total += (a + b) / 2 * (x1 - x0)
+    return total
+
+
+def ippe_b02_032():
+    ha, hb, h3, h2 = 401.5, 386.6, 256.4, 450
+    ma, mb = 20 / (ha - h3), 10 / (hb - h3)
+    h1 = (ma * ha + mb * hb) / (ma + mb)
+    return (ma + mb) * (h2 - h1)
+
+
+def ippe_b02_033():
+    h1, h2s, flow = 1380, 955, 100000
+    h2 = h1 - 13400 * 2545 / flow
+    return 100 * (h1 - h2) / (h1 - h2s)
+
+
+def ippe_b02_034():
+    area = 1.0 * 0.012 + 2 * 2.1 * 0.003 + 1.0 * 0.003
+    return 250 + 1000 * 0.65 * area * sqrt(2 * 8 / 1.2)
+
+
+def ippe_b02_035():
+    def pump_q(head, shut, k):
+        return sqrt(max(shut - head, 0) / k)
+
+    def excess(q):
+        # Pumps' combined delivery at the system head for q, minus q.
+        head = 30 + 0.006 * q * q
+        return pump_q(head, 60, 0.004) + pump_q(head, 45, 0.010) - q
+
+    q, step = 0, 100
+    for _ in range(60):
+        if excess(q + step) > 0:
+            q += step
+        step /= 2
+    return q
+
+
+def ippe_b02_036():
+    for d in (50, 65, 80, 100, 125, 150):
+        if 1.6e8 * 0.40 ** 1.85 * 250 / (d ** 5 * 8) <= 0.15:
+            return d
+
+
+def ippe_b02_038():
+    air = 200 * 1.25 * 6000 * 10
+    water = (200 * 0.62 + 11 + 9) * 6000 * 10 + 600 * 6000 / 1000 * 190
+    return abs(air - water)
+
+
+def ippe_b02_039():
+    h, hf, hfg = 1173.6, 330.7, 863.8
+    low = saturated(P=150 * 6.894757)
+    _near(hf, low[0].h / 2.326)
+    _near(hfg, (low[1].h - low[0].h) / 2.326)
+    _near(h, steam(P=14.7 * 6.894757, T=(260 - 32) / 1.8).h / 2.326)
+    return (h - hf) / hfg
+
+
+def ippe_b02_042():
+    hs, hi, ho = 2350, 125.7, 188.4
+    _near(hi, saturated(T=30)[0].h)
+    _near(ho, saturated(T=45)[0].h)
+    total = 20 * (hs - hi) / (ho - hi)     # water plus condensate leaving
+    return total - 20
+
+
+def ippe_b02_043():
+    c, co2, n2 = 0.86, 0.115, 0.834
+    gas = c / 12 / co2
+    return gas * n2 / 0.79 * 28.97
+
+
+def ippe_b02_044():
+    q = 20000 * 1.0 * (180 - 150)
+    u = 1 / (1 / 1000 + 1 / 800)
+    dt = 180 - 120
+    return q / (u * pi * 2.0 / 12 * dt)
+
+
+def ippe_b02_045():
+    f, zf, xd, xb = 1000, 0.12, 0.92, 0.02
+    bottoms = f * (xd - zf) / (xd - xb)
+    return 100 * (f * zf - bottoms * xb) / (f * zf)
+
+
+def ippe_b02_046():
+    r, qmax, x = 50, 120, 0.60
+    equal = qmax * exp((x - 1) * log(r))
+    linear = qmax / r + (qmax - qmax / r) * x
+    return linear - equal
+
+
+def ippe_b02_047():
+    full = 40.0
+    indicated = sum(full - b for b in (28.0, 27.5, 28.5, 28.0))
+    return 100 * full / indicated
+
+
+def ippe_b02_048():
+    friction = 0.010 * 4000
+    speed = pi * 4.0 / 12 * 900          # ft/min
+    heat = friction * speed / 778
+    return 0.60 * heat / (0.47 * 30)
+
+
+def ippe_b02_049():
+    flow = 15 / (2500 * (0.0093 - 0.0078))
+    supply = 24 - 35 / (1.02 * flow)
+    return 1.02 * flow * (supply - 11)
+
+
+def ippe_b02_050():
+    hb1, hd, hin, hout, hb2, hc, ho = 3000, 908.6, 612.5, 890.0, 2720, 192.2, 604.7
+    _near(hd, saturated(P=2000)[0].h)
+    _near(ho, saturated(P=400)[0].h)
+    x = (hout - hin) / (hb1 - hd + hout - hin)
+    out = 1 - x
+    return out * (ho - hc) / (hb2 - hc)

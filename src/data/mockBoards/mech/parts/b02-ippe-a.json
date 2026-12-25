@@ -189,7 +189,7 @@
   },
   {
     "id": "ippe-b02-007",
-    "question": "A canopy hood hangs $0.90\\text{ m}$ above a restaurant range with its long side of $2.4\\text{ m}$ against a wall and the other three sides, two of them $1.2\\text{ m}$, open. The capture velocity is $0.30\\text{ m/s}$ and the exhaust is $Q = 1.4PHV$, where $P$ is the open perimeter and $H$ the height. Of the exhausted volume, $60\\%$ is replaced by untempered outdoor air delivered at the hood, and the rest comes from the dining room, whose air must be made up with outdoor air cooled from $90$ to $52\\text{ kJ/kg}$. With air density $1.2\\text{ kg/m}^3$, what cooling load does that makeup air add?",
+    "question": "A rectangular canopy hood, $2.4\\text{ m}$ by $1.2\\text{ m}$, hangs $0.90\\text{ m}$ above a restaurant range with one $2.4\\text{ m}$ side against a wall and the other three sides open. The capture velocity is $0.30\\text{ m/s}$ and the exhaust is $Q = 1.4PHV$, where $P$ is the open perimeter and $H$ the height. Of the exhausted volume, $60\\%$ is replaced by untempered outdoor air delivered at the hood, and the rest comes from the dining room, whose air must be made up with outdoor air cooled from $90$ to $52\\text{ kJ/kg}$. With air density $1.2\\text{ kg/m}^3$, what cooling load does that makeup air add?",
     "options": [
       "$23.6\\text{ kW}$",
       "$82.7\\text{ kW}$",
@@ -855,6 +855,1051 @@
           "x": 32,
           "y": 242,
           "label": "Approach 8 K"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-026",
+    "question": "A process plant's steam line has insulated straight runs but $6$ bare valves and $10$ bare flange pairs. Each valve loses heat like $3.0\\text{ ft}$ of bare pipe and each flange pair like $1.2\\text{ ft}$. The loss is $1800\\text{ Btu/h}$ per ft bare and $150\\text{ Btu/h}$ per ft lagged. The line is hot $8000\\text{ h}$ a year, the boiler is $80\\%$ efficient and fuel costs $₱600$ per million Btu of fuel fired. What is the yearly fuel cost saved by lagging all the bare fittings?",
+    "options": [
+      "₱190,100",
+      "₱237,600",
+      "₱297,000",
+      "₱324,000"
+    ],
+    "answer": 2,
+    "explanation": "Given: 6 valves × $3.0\\text{ ft}$, 10 flanges × $1.2\\text{ ft}$; bare $1800$, lagged $150\\text{ Btu/h·ft}$; $8000\\text{ h}$; $\\eta = 0.80$\nFormula: saving $= L_{eq}(q_{bare} - q_{lag})\\,t/\\eta_b$, times the fuel price\nSubstitution: $L_{eq} = 30\\text{ ft}$; heat saved $= 30(1650)(8000) = 396\\times10^6\\text{ Btu}$; fuel $= 495\\times10^6\\text{ Btu}$\nAnswer: 495 × ₱600 = ₱297,000 per year\n₱237,600 leaves out the boiler efficiency. ₱324,000 assumes the lagged fittings lose nothing. ₱190,100 multiplies by the boiler efficiency instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Heat loss from uninsulated fittings by equivalent length",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "caption": "Steam line",
+      "parts": [
+        {
+          "id": "B",
+          "kind": "boiler",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Boiler 80%"
+        },
+        {
+          "id": "V",
+          "kind": "valve",
+          "at": [
+            2,
+            0
+          ],
+          "label": "6 bare valves"
+        },
+        {
+          "id": "F",
+          "kind": "box",
+          "at": [
+            4,
+            0
+          ],
+          "label": "10 bare flange pairs"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            5.5,
+            0
+          ],
+          "label": "To process"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "B",
+          "to": "V"
+        },
+        {
+          "from": "V",
+          "to": "F"
+        },
+        {
+          "from": "F",
+          "to": "o"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-027",
+    "question": "A Kaplan turbine model of runner diameter $0.40\\text{ m}$ is tested at $5.0\\text{ m}$ head, running at $600\\text{ rpm}$ and giving $8.0\\text{ kW}$. The prototype has a $3.2\\text{ m}$ runner and works at $20\\text{ m}$ head. For similar operation, $ND/\\sqrt{H}$ and $P/(D^2H^{1.5})$ are the same for both, and efficiency changes are neglected. What shaft torque does the prototype deliver?",
+    "options": [
+      "$32.6\\text{ kN·m}$",
+      "$261\\text{ kN·m}$",
+      "$130\\text{ kN·m}$",
+      "$522\\text{ kN·m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: model $D = 0.40\\text{ m}$, $H = 5.0\\text{ m}$, $N = 600\\text{ rpm}$, $P = 8.0\\text{ kW}$; prototype $D = 3.2\\text{ m}$, $H = 20\\text{ m}$\nFormula: $N_p = N_m\\dfrac{D_m}{D_p}\\sqrt{H_p/H_m}$; $P_p = P_m\\left(\\dfrac{D_p}{D_m}\\right)^2\\left(\\dfrac{H_p}{H_m}\\right)^{1.5}$; $T = P/\\omega$\nSubstitution: $N_p = 600(1/8)(2) = 150\\text{ rpm}$; $P_p = 8(64)(8) = 4096\\text{ kW}$; $\\omega = 15.71\\text{ rad/s}$\nAnswer: $T = 4096/15.71 = 261\\text{ kN·m}$\n32.6 kN·m leaves the diameter ratio out of the speed. 130 kN·m scales power with head instead of head to the 1.5 power. 522 kN·m leaves the head ratio out of the speed.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Turbine similarity (unit quantities)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-028",
+    "question": "A boiler room $30\\text{ m}$ by $16\\text{ m}$ is to be lit with luminaires giving $6000\\text{ lm}$ each. The coefficient of utilization is $0.55$ and the maintenance factor $0.70$. Under the DOLE Occupational Safety and Health Standards minimum illumination for this kind of room, what is the least number of luminaires needed?",
+    "options": [
+      "8 luminaires",
+      "21 luminaires",
+      "15 luminaires",
+      "12 luminaires"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A = 480\\text{ m}^2$; minimum $E = 100\\text{ lux}$ (engine and boiler rooms); $F = 6000\\text{ lm}$; $CU = 0.55$; $MF = 0.70$\nFormula: $N = \\dfrac{EA}{F \\cdot CU \\cdot MF}$, rounded up\nSubstitution: $N = \\dfrac{100(480)}{6000(0.55)(0.70)} = 20.8$\nAnswer: 21 luminaires\n15 luminaires leaves out the maintenance factor. 12 luminaires leaves out the coefficient of utilization. 8 luminaires leaves out both.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "PME-165 (OSHS Rule 1075.04); lumen method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-029",
+    "question": "A year's load duration curve is made of straight lines joining $(0\\text{ h}, 100\\text{ MW})$, $(1000\\text{ h}, 80\\text{ MW})$, $(5000\\text{ h}, 55\\text{ MW})$ and $(8760\\text{ h}, 30\\text{ MW})$. A base unit carries all load up to $55\\text{ MW}$ and a peaking unit carries the rest. How much energy does the peaking unit supply in the year?",
+    "options": [
+      "$85\\,000\\text{ MWh}$",
+      "$225\\,000\\text{ MWh}$",
+      "$434\\,800\\text{ MWh}$",
+      "$112\\,500\\text{ MWh}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: corner points of the curve; base level $55\\text{ MW}$\nFormula: peaking energy $=$ area between the curve and $55\\text{ MW}$\nSubstitution: $\\dfrac{45 + 25}{2}(1000) + \\dfrac{25 + 0}{2}(4000) = 35\\,000 + 50\\,000$\nAnswer: $85\\,000\\text{ MWh}$\n112 500 MWh treats the curve above 55 MW as one straight line from the peak. 225 000 MWh takes a full 45 MW rectangle over 5000 h. 434 800 MWh is the energy of the base unit.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Load duration curve areas",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Hours per year",
+      "yLabel": "Load (MW)",
+      "series": [
+        {
+          "label": "Load",
+          "points": [
+            [
+              0,
+              100
+            ],
+            [
+              250,
+              95
+            ],
+            [
+              500,
+              90
+            ],
+            [
+              750,
+              85
+            ],
+            [
+              1000,
+              80
+            ],
+            [
+              2000,
+              73.75
+            ],
+            [
+              3000,
+              67.5
+            ],
+            [
+              4000,
+              61.25
+            ],
+            [
+              5000,
+              55
+            ],
+            [
+              6253,
+              46.67
+            ],
+            [
+              7507,
+              38.33
+            ],
+            [
+              8760,
+              30
+            ]
+          ]
+        },
+        {
+          "label": "Base unit, 55 MW",
+          "dashed": true,
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              8760,
+              55
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 100,
+          "label": "100 MW"
+        },
+        {
+          "x": 1000,
+          "y": 80,
+          "label": "1000 h, 80 MW"
+        },
+        {
+          "x": 5000,
+          "y": 55,
+          "label": "5000 h"
+        },
+        {
+          "x": 8760,
+          "y": 30,
+          "label": "30 MW"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-030",
+    "question": "A mechanical draft cooling tower carries the same heat load as last year at the same entering wet bulb. Its range is unchanged but its approach has grown by several degrees. Which change best explains this?",
+    "options": [
+      "A fouled condenser, so the tower is now handed a much warmer water stream",
+      "Fouled fill or less air flow, so the tower needs warmer water to shed the load",
+      "More circulating water at the same load, so each kilogram is cooled much further",
+      "Less make-up water, so the tower now sheds much less heat by evaporation"
+    ],
+    "answer": 1,
+    "explanation": "With load and water flow fixed, the range stays the same. A larger approach at the same wet bulb means the whole water loop sits warmer, which happens when the tower's transfer ability (fill surface or air flow) has fallen.\nMore water at the same load would reduce the range. Condenser fouling raises the condensing temperature, not the temperatures of water at the tower for the same load. Make-up only replaces losses and does not set how much water evaporates.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower range and approach",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-031",
+    "question": "A power plant has a river-water surface condenser and an air-cooled oil cooler holding oil at high pressure. For cleaning and pressure containment, which fluid placement is usual?",
+    "options": [
+      "River water inside condenser tubes and oil inside the cooler tubes",
+      "River water inside condenser tubes and air inside the cooler tubes",
+      "Steam inside the condenser tubes and oil inside the cooler tubes",
+      "Steam inside the condenser tubes and air inside the cooler tubes"
+    ],
+    "answer": 0,
+    "explanation": "River water fouls, and straight tubes can be rodded or brushed. The low-pressure, very large volume steam goes to the shell. In an air cooler, the pressurised oil is held in small tubes and air flows across the fins outside.\nSteam inside condenser tubes would need a huge tube bore and would leave the fouling water on the shell side, which is hard to clean. Air inside tubes would need the oil to be held in a large casing under pressure and would waste fan power.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchanger fluid allocation",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-032",
+    "question": "One R-134a compressor serves two evaporators, as shown: $20\\text{ kW}$ at $5^\\circ\\text{C}$ and $10\\text{ kW}$ at $-20^\\circ\\text{C}$. Both leave saturated vapor ($h = 401.5$ and $386.6\\text{ kJ/kg}$) and the condenser liquid has $h = 256.4\\text{ kJ/kg}$. A back-pressure valve throttles the warmer evaporator's vapor to the lower suction pressure before the two streams mix. The measured discharge enthalpy is $450\\text{ kJ/kg}$. What is the compressor power?",
+    "options": [
+      "$10.4\\text{ kW}$",
+      "$12.0\\text{ kW}$",
+      "$13.6\\text{ kW}$",
+      "$11.6\\text{ kW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $Q_A = 20$, $Q_B = 10\\text{ kW}$; $h_A = 401.5$, $h_B = 386.6$, $h_3 = 256.4$, $h_2 = 450\\text{ kJ/kg}$\nFormula: $\\dot m = Q/(h_{out} - h_3)$; $h_1 = \\Sigma \\dot m h/\\Sigma \\dot m$ (the valve keeps $h$); $W = \\dot m (h_2 - h_1)$\nSubstitution: $\\dot m_A = 0.1378$, $\\dot m_B = 0.0768\\text{ kg/s}$; $h_1 = 396.2\\text{ kJ/kg}$\nAnswer: $W = 0.2146(450 - 396.2) = 11.6\\text{ kW}$\n13.6 kW takes the suction as the cold evaporator's vapor. 12.0 kW averages the two outlet enthalpies without weighting by mass flow. 10.4 kW takes the suction as the warm evaporator's vapor.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Multiple evaporator system with back-pressure valve",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "caption": "Two evaporators, one compressor",
+      "parts": [
+        {
+          "id": "K",
+          "kind": "condenser",
+          "at": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "j",
+          "kind": "junction",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "X1",
+          "kind": "expansion-valve",
+          "at": [
+            1,
+            2
+          ],
+          "label": "Valve A"
+        },
+        {
+          "id": "X2",
+          "kind": "expansion-valve",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Valve B"
+        },
+        {
+          "id": "E1",
+          "kind": "evaporator",
+          "at": [
+            2,
+            2
+          ],
+          "label": "5°C, 20 kW"
+        },
+        {
+          "id": "E2",
+          "kind": "evaporator",
+          "at": [
+            1,
+            0
+          ],
+          "label": "-20°C, 10 kW"
+        },
+        {
+          "id": "V",
+          "kind": "valve",
+          "at": [
+            3,
+            2
+          ],
+          "label": "BPV"
+        },
+        {
+          "id": "m",
+          "kind": "junction",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "id": "C",
+          "kind": "compressor",
+          "at": [
+            4,
+            1
+          ]
+        }
+      ],
+      "pipes": [
+        {
+          "from": "K",
+          "to": "j"
+        },
+        {
+          "from": "j",
+          "to": "X1",
+          "route": "vh"
+        },
+        {
+          "from": "j",
+          "to": "X2",
+          "route": "vh"
+        },
+        {
+          "from": "X1",
+          "to": "E1"
+        },
+        {
+          "from": "X2",
+          "to": "E2"
+        },
+        {
+          "from": "E1",
+          "to": "V"
+        },
+        {
+          "from": "V",
+          "to": "m"
+        },
+        {
+          "from": "E2",
+          "to": "m"
+        },
+        {
+          "from": "m",
+          "to": "C"
+        },
+        {
+          "from": "C",
+          "to": "K",
+          "route": "vh"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-033",
+    "question": "A turbine takes $100\\,000\\text{ lb/h}$ of steam with $h = 1380\\text{ Btu/lb}$ and delivers $13\\,400\\text{ hp}$ at its shaft. The exhaust is wet, so its enthalpy is found from the energy balance, neglecting other losses. Isentropic expansion to the condenser pressure would end at $955\\text{ Btu/lb}$. Take $1\\text{ hp} = 2545\\text{ Btu/h}$. What is the turbine's isentropic efficiency?",
+    "options": [
+      "$80.2\\%$",
+      "$19.8\\%$",
+      "$91.9\\%$",
+      "$24.7\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\dot m = 100\\,000\\text{ lb/h}$; $h_1 = 1380$, $h_{2s} = 955\\text{ Btu/lb}$; $13\\,400\\text{ hp}$\nFormula: $h_2 = h_1 - \\dfrac{P}{\\dot m}$; $\\eta = \\dfrac{h_1 - h_2}{h_1 - h_{2s}}$\nSubstitution: $P/\\dot m = 13\\,400(2545)/100\\,000 = 341.0$; $h_2 = 1039.0\\text{ Btu/lb}$\nAnswer: $\\eta = 341.0/425 = 80.2\\%$\n19.8% is the share of the isentropic drop not turned into work. 24.7% divides the actual drop by the throttle enthalpy. 91.9% divides the isentropic exit enthalpy by the actual one.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Turbine energy balance and isentropic efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-034",
+    "question": "A hospital isolation room is supplied with $250\\text{ L/s}$. It must stay $8\\text{ Pa}$ below the corridor, and the only leakage is through the door gaps: a $1.0\\text{ m}$ undercut $12\\text{ mm}$ high, and two $2.1\\text{ m}$ sides and a $1.0\\text{ m}$ top each $3\\text{ mm}$ wide. Leakage follows $Q = 0.65A\\sqrt{2\\Delta p/\\rho}$ with $\\rho = 1.2\\text{ kg/m}^3$. What exhaust flow keeps the pressure difference?",
+    "options": [
+      "$351\\text{ L/s}$",
+      "$279\\text{ L/s}$",
+      "$316\\text{ L/s}$",
+      "$185\\text{ L/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: supply $250\\text{ L/s}$; $\\Delta p = 8\\text{ Pa}$; gaps as listed\nFormula: exhaust $=$ supply $+$ inward leakage, $Q = 0.65A\\sqrt{2\\Delta p/\\rho}$\nSubstitution: $A = 0.012(1.0) + 0.003(2\\times 2.1 + 1.0) = 0.0276\\text{ m}^2$; $Q = 0.65(0.0276)\\sqrt{13.33} = 0.0655\\text{ m}^3\\text{/s}$\nAnswer: exhaust $= 250 + 65.5 = 316\\text{ L/s}$\n185 L/s subtracts the leakage, which would pressurise the room. 351 L/s leaves out the 0.65 discharge coefficient. 279 L/s counts only the undercut.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Room pressurisation by orifice flow",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-035",
+    "question": "Pumps A and B discharge through their own check valves into one line. Their curves are $H_A = 60 - 0.0040Q^2$ and $H_B = 45 - 0.010Q^2$, and the system curve is $H = 30 + 0.0060Q^2$, with $H$ in m and $Q$ in L/s (total flow for the system). What total flow does the system receive with both pumps running?",
+    "options": [
+      "$85.4\\text{ L/s}$",
+      "$72.1\\text{ L/s}$",
+      "$61.2\\text{ L/s}$",
+      "$54.8\\text{ L/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H_A$, $H_B$ and system curve; check valves on both pumps\nFormula: intersect pump A alone with the system, then compare the head with B's shutoff head\nSubstitution: $60 - 0.0040Q^2 = 30 + 0.0060Q^2$ gives $Q = 54.8\\text{ L/s}$, $H = 48\\text{ m}$, above B's $45\\text{ m}$ shutoff\nAnswer: B is held closed, so $Q = 54.8\\text{ L/s}$\n85.4 L/s adds the flows each pump would give alone. 72.1 L/s adds a flow for B taken from the negative value of its curve at 48 m. 61.2 L/s adds the heads of the two pumps as if in series.",
+    "difficulty": "hard",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Parallel operation of dissimilar pumps",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-036",
+    "question": "A compressed air main $250\\text{ m}$ long carries $0.40\\text{ m}^3\\text{/s}$ of free air at $8\\text{ bar}$ absolute. Use $\\Delta p = \\dfrac{1.6\\times10^8\\,Q^{1.85}L}{d^5 p}$, with $\\Delta p$ in bar, $Q$ the free air in $\\text{m}^3\\text{/s}$, $L$ in m, $d$ the inside diameter in mm and $p$ in bar absolute. The drop must not exceed $0.15\\text{ bar}$. Which is the smallest standard inside diameter among $50$, $65$, $80$, $100$, $125$ and $150\\text{ mm}$ that satisfies this?",
+    "options": [
+      "$80\\text{ mm}$",
+      "$100\\text{ mm}$",
+      "$50\\text{ mm}$",
+      "$150\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $L = 250\\text{ m}$, $Q = 0.40\\text{ m}^3\\text{/s}$, $p = 8$, $\\Delta p_{max} = 0.15\\text{ bar}$\nFormula: $d_{min} = \\left(\\dfrac{1.6\\times10^8 Q^{1.85}L}{\\Delta p\\,p}\\right)^{1/5}$\nSubstitution: $Q^{1.85} = 0.1836$; $d_{min} = (6.12\\times10^9)^{0.2} = 90.6\\text{ mm}$\nAnswer: the next size up, $100\\text{ mm}$\n80 mm rounds down to below the required bore, so the drop exceeds the limit. 50 mm comes from putting the compressed flow Q/8 in place of free air. 150 mm comes from leaving the line pressure p out of the denominator.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Compressed air main sizing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-037",
+    "question": "The psychrometric sketch shows air at state O and four possible leaving states. Which end points belong, in this order, to chemical dehumidification, a chilled-water spray with water below the dew point, dry steam injection and sensible cooling?",
+    "options": [
+      "2, 3, 1, 4",
+      "4, 2, 1, 3",
+      "4, 3, 1, 2",
+      "3, 4, 1, 2"
+    ],
+    "answer": 2,
+    "explanation": "A chemical (sorbent) dryer removes moisture while releasing heat, so the air moves down and to the right (4). A spray colder than the dew point both cools and dries (3). Dry steam adds moisture with almost no change in dry bulb (1). Sensible cooling is a horizontal move to the left (2).\n3, 4, 1, 2 exchanges the two drying processes, although only the spray lowers the dry bulb. 4, 2, 1, 3 gives the spray a horizontal path, which would leave moisture unchanged. 2, 3, 1, 4 has sorbent drying as sensible cooling and cooling as drying with heating.",
+    "difficulty": "hard",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Processes on the psychrometric chart",
+    "category": "theory",
+    "figure": {
+      "type": "cycle",
+      "axes": "psychro",
+      "caption": "Processes from state O",
+      "states": [
+        {
+          "id": "O",
+          "x": 6.6,
+          "y": 2.8
+        },
+        {
+          "id": "1",
+          "x": 6.8,
+          "y": 5.8
+        },
+        {
+          "id": "2",
+          "x": 4.8,
+          "y": 2.8
+        },
+        {
+          "id": "3",
+          "x": 4.4,
+          "y": 1.4
+        },
+        {
+          "id": "4",
+          "x": 8.8,
+          "y": 1.2
+        }
+      ],
+      "paths": [
+        {
+          "from": "O",
+          "to": "1"
+        },
+        {
+          "from": "O",
+          "to": "2"
+        },
+        {
+          "from": "O",
+          "to": "3"
+        },
+        {
+          "from": "O",
+          "to": "4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-038",
+    "question": "A supermarket needs $200\\text{ tons}$ of cooling for $6000\\text{ h}$ a year. An air-cooled chiller uses $1.25\\text{ kW/ton}$ in all. A water-cooled option uses $0.62\\text{ kW/ton}$ for the chiller, plus an $11\\text{ kW}$ condenser water pump and a $9\\text{ kW}$ tower fan, and consumes $600\\text{ gal/h}$ of water at $₱190$ per $1000\\text{ gal}$. Electricity is $₱10$ per kWh. What does the better option save per year?",
+    "options": [
+      "₱6,360,000",
+      "₱5,676,000",
+      "₱6,876,000",
+      "₱7,560,000"
+    ],
+    "answer": 1,
+    "explanation": "Given: $200\\text{ tons}$; $6000\\text{ h}$; $1.25$ against $0.62\\text{ kW/ton}$; pump $11$, fan $9\\text{ kW}$; water $600\\text{ gal/h}$\nFormula: yearly cost $=$ kW × h × price $+$ water cost\nSubstitution: air-cooled $250\\text{ kW}$: ₱15,000,000; water-cooled $144\\text{ kW}$: ₱8,640,000; water $3.6\\times10^6\\text{ gal}$: ₱684,000\nAnswer: water-cooled saves 15,000,000 − 8,640,000 − 684,000 = ₱5,676,000\n₱6,360,000 leaves out the water cost. ₱6,876,000 leaves out the pump and fan power. ₱7,560,000 compares the chillers alone, leaving out both the auxiliaries and the water.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Chiller plant operating cost comparison",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-039",
+    "question": "A throttling calorimeter samples a header at $150\\text{ psia}$ and exhausts at $14.7\\text{ psia}$ and $260^\\circ\\text{F}$, where $h = 1173.6\\text{ Btu/lb}$. Saturation values are: at $150\\text{ psia}$, $h_f = 330.7$, $h_{fg} = 863.8$, $h_g = 1194.5$; at $14.7\\text{ psia}$, $h_f = 180.2$, $h_{fg} = 970.1$, $h_g = 1150.3\\text{ Btu/lb}$. What is the dryness fraction of the header steam?",
+    "options": [
+      "0.976",
+      "0.869",
+      "0.949",
+      "0.706"
+    ],
+    "answer": 0,
+    "explanation": "Given: header $150\\text{ psia}$; $h_2 = 1173.6\\text{ Btu/lb}$ after throttling\nFormula: $h_1 = h_2 = h_f + x h_{fg}$ at the header pressure\nSubstitution: $x = (1173.6 - 330.7)/863.8$\nAnswer: $x = 0.976$\n0.949 takes the downstream enthalpy as saturated vapor at 14.7 psia. 0.869 divides by the latent heat at 14.7 psia. 0.706 divides by the header's vapor enthalpy instead of its latent heat.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Throttling calorimeter",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "caption": "Sampling the header",
+      "parts": [
+        {
+          "id": "h",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Header, 150 psia"
+        },
+        {
+          "id": "V",
+          "kind": "valve",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Throttle"
+        },
+        {
+          "id": "C",
+          "kind": "box",
+          "at": [
+            4,
+            0
+          ],
+          "label": "14.7 psia, 260°F"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            5.5,
+            0
+          ],
+          "label": "Vent"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "h",
+          "to": "V"
+        },
+        {
+          "from": "V",
+          "to": "C"
+        },
+        {
+          "from": "C",
+          "to": "o"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-040",
+    "question": "Which of these statements about nuclear fuel and its waste is wrong?",
+    "options": [
+      "Uranium-235 is fissile by slow neutrons, while uranium-238 is only fertile",
+      "A longer half-life means faster decay per atom, so storage can be shorter",
+      "Enrichment raises the uranium-235 share above its natural value near 0.7%",
+      "A breeder can make more fissile plutonium from uranium-238 than it uses"
+    ],
+    "answer": 1,
+    "explanation": "Half-life is the time for half the atoms to decay, so a long half-life means a slow decay per atom. Such waste stays radioactive longer and needs longer isolation, not shorter.\nThe other three are correct: U-235 fissions with slow neutrons and U-238 becomes fissile Pu-239 after capture, natural uranium holds about 0.7% U-235, and a breeder's conversion ratio exceeds one.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Nuclear fuel: fissile, fertile, enrichment, half-life",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-041",
+    "question": "Why does a plant prefer a screw compressor for steady base air demand, and why does it still waste energy when it runs unloaded?",
+    "options": [
+      "It runs without any cooling, and unloaded the dry rotors rub and take power as friction",
+      "It suits long full-load running, and unloaded it still draws power while delivering no air",
+      "It stores air in its rotor pockets, and unloaded that air leaks back to be compressed again",
+      "It works best at part load, and unloaded the closed inlet valve throws away that advantage"
+    ],
+    "answer": 1,
+    "explanation": "A screw machine has smooth, continuous delivery and tolerates a high duty cycle, unlike a piston unit that cycles. Unloaded, the motor keeps turning the rotors against losses and residual pressure, typically drawing a sizeable share of full-load power with no output.\nRotor pockets carry air forward rather than storing it. Screw compressors are most efficient at full load. Oil-injected and dry screws both need cooling, and the rotors are timed or oil-sealed so they do not rub.",
+    "difficulty": "easy",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Screw compressor duty and unloaded power",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-042",
+    "question": "A geothermal turbine exhausts $20\\text{ kg/s}$ of steam with $h = 2350\\text{ kJ/kg}$ into a direct-contact condenser. Cooling water enters at $30^\\circ\\text{C}$ ($h = 125.7\\text{ kJ/kg}$), and the condensate mixes with it, the whole leaving at $45^\\circ\\text{C}$ ($h = 188.4\\text{ kJ/kg}$). What flow of cooling water is required?",
+    "options": [
+      "$229\\text{ kg/s}$",
+      "$710\\text{ kg/s}$",
+      "$750\\text{ kg/s}$",
+      "$690\\text{ kg/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\dot m_s = 20\\text{ kg/s}$; $h_s = 2350$, $h_{wi} = 125.7$, $h_{wo} = 188.4\\text{ kJ/kg}$\nFormula: $\\dot m_s(h_s - h_{wo}) = \\dot m_w(h_{wo} - h_{wi})$\nSubstitution: $\\dot m_w = 20(2350 - 188.4)/(188.4 - 125.7)$\nAnswer: $\\dot m_w = 690\\text{ kg/s}$\n710 kg/s cools the condensate down to the water inlet instead of the outlet. 750 kg/s drops the condensate's final enthalpy altogether. 229 kg/s divides by the outlet enthalpy instead of the water's enthalpy rise.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Direct-contact condenser energy balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-043",
+    "question": "A fired heater burns a liquid fuel of $86\\%$ carbon and $14\\%$ hydrogen by mass. The dry Orsat reading is $\\text{CO}_2$ $11.5\\%$, $\\text{O}_2$ $5.1\\%$, $\\text{CO}$ $0\\%$ and $\\text{N}_2$ $83.4\\%$ by volume. All the carbon burns, and the fuel holds no nitrogen. Take air as $79\\%$ nitrogen by volume with molar mass $28.97$, and carbon as $12$. By a carbon balance with the nitrogen reading, what is the actual air-fuel ratio?",
+    "options": [
+      "$14.7\\text{ lb/lb}$",
+      "$22.2\\text{ lb/lb}$",
+      "$19.1\\text{ lb/lb}$",
+      "$15.1\\text{ lb/lb}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: C $= 0.86$; $\\text{CO}_2 = 11.5\\%$, $\\text{N}_2 = 83.4\\%$; air $79\\%$ $\\text{N}_2$\nFormula: dry gas moles $= (C/12)/y_{CO_2}$; air $= \\dfrac{y_{N_2}}{0.79}\\times$ dry gas moles $\\times 28.97$\nSubstitution: dry gas $= 0.07167/0.115 = 0.6232\\text{ lbmol/lb}$; $\\text{N}_2 = 0.5197$; air $= 0.6579$ lbmol\nAnswer: air $= (0.5197/0.79)(28.97) = 19.1\\text{ lb/lb}$\n14.7 lb/lb is the theoretical air from the analysis, ignoring excess. 15.1 lb/lb multiplies the nitrogen moles by the molar mass without dividing by 0.79. 22.2 lb/lb uses 1.0 lb of carbon per lb of fuel instead of 0.86.",
+    "difficulty": "hard",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Combustion: air-fuel ratio from Orsat analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-044",
+    "question": "A counterflow double-pipe exchanger cools $20\\,000\\text{ lb/h}$ of jacket water ($c_p = 1.0$) from $180^\\circ\\text{F}$ to $150^\\circ\\text{F}$ with water heated from $90^\\circ\\text{F}$ to $120^\\circ\\text{F}$. The inner tube is thin-walled with $2.0\\text{ in}$ diameter. The film coefficients are $1000$ and $800\\text{ Btu/h·ft}^2\\text{·°F}$, and wall resistance and fouling are neglected. What tube length is needed?",
+    "options": [
+      "$21.2\\text{ ft}$",
+      "$47.2\\text{ ft}$",
+      "$43.0\\text{ ft}$",
+      "$28.6\\text{ ft}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $Q = 20\\,000(1.0)(30) = 600\\,000\\text{ Btu/h}$; end differences $180 - 120 = 60$ and $150 - 90 = 60^\\circ\\text{F}$\nFormula: $1/U = 1/h_i + 1/h_o$; $Q = U(\\pi D L)\\Delta T_m$ with $\\Delta T_m = 60^\\circ\\text{F}$ when both ends are equal\nSubstitution: $U = 444.4$; $\\pi D = 0.5236\\text{ ft}$; $L = 600\\,000/(444.4 \\times 0.5236 \\times 60)$\nAnswer: $L = 43.0\\text{ ft}$\n28.6 ft takes 180 − 90 = 90°F as the temperature difference. 21.2 ft takes U as the arithmetic mean of the two coefficients, 900. 47.2 ft uses the parallel-flow log mean of 90 and 30°F.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Counterflow exchanger with equal end differences",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-045",
+    "question": "A distillation column is fed $1000\\text{ kg/h}$ of a mixture with $12\\%$ ethanol by mass. The distillate holds $92\\%$ ethanol and the bottoms $2.0\\%$ ethanol, both by mass. What percentage of the ethanol fed is recovered in the distillate?",
+    "options": [
+      "$85.2\\%$",
+      "$92.0\\%$",
+      "$83.3\\%$",
+      "$11.1\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = 1000\\text{ kg/h}$, $z_F = 0.12$, $x_D = 0.92$, $x_B = 0.020$\nFormula: $F = D + B$; $F z_F = D x_D + B x_B$; recovery $= D x_D/(F z_F)$\nSubstitution: $D = 1000(0.12 - 0.02)/(0.92 - 0.02) = 111.1\\text{ kg/h}$; recovery $= 111.1(0.92)/120$\nAnswer: $85.2\\%$\n83.3% takes the whole feed as bottoms when finding the alcohol lost. 92.0% is the purity of the distillate. 11.1% is the distillate share of the feed.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Distillation material balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "block",
+      "caption": "Column balance",
+      "nodes": [
+        {
+          "id": "f",
+          "kind": "input",
+          "at": [
+            0,
+            1
+          ],
+          "label": "1000 kg/h, 12%"
+        },
+        {
+          "id": "c",
+          "kind": "block",
+          "at": [
+            2.5,
+            1
+          ],
+          "label": "Column"
+        },
+        {
+          "id": "d",
+          "kind": "output",
+          "at": [
+            5,
+            2
+          ],
+          "label": "92%"
+        },
+        {
+          "id": "b",
+          "kind": "output",
+          "at": [
+            5,
+            0
+          ],
+          "label": "2.0%"
+        }
+      ],
+      "links": [
+        {
+          "from": "f",
+          "to": "c"
+        },
+        {
+          "from": "c",
+          "to": "d",
+          "route": "vh"
+        },
+        {
+          "from": "c",
+          "to": "b",
+          "route": "vh"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-046",
+    "question": "An equal percentage control valve has a rangeability of $50$ and passes $120\\text{ m}^3\\text{/h}$ fully open at a constant pressure drop. Its flow ratio is $R^{x-1}$, where $x$ is the fraction of travel. A linear valve of the same size and rangeability has flow ratio $1/R + (1 - 1/R)x$. At $60\\%$ travel, by how much does the linear valve's flow exceed the equal percentage valve's?",
+    "options": [
+      "$46.9\\text{ m}^3\\text{/h}$",
+      "$61.5\\text{ m}^3\\text{/h}$",
+      "$25.1\\text{ m}^3\\text{/h}$",
+      "$47.9\\text{ m}^3\\text{/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $R = 50$, $Q_{max} = 120\\text{ m}^3\\text{/h}$, $x = 0.60$\nFormula: $Q_{ep} = Q_{max}R^{x-1}$; $Q_{lin} = Q_{max}[1/R + (1 - 1/R)x]$\nSubstitution: $Q_{ep} = 120(50^{-0.4}) = 25.1$; $Q_{lin} = 120(0.02 + 0.98 \\times 0.60) = 73.0$\nAnswer: $73.0 - 25.1 = 47.9\\text{ m}^3\\text{/h}$\n25.1 is the equal percentage flow itself. 46.9 takes the linear flow as simply 0.60 of the maximum. 61.5 uses an exponent of −x instead of x − 1.",
+    "difficulty": "hard",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Control valve inherent characteristics",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-047",
+    "question": "A Morse test on a four-cylinder petrol engine at constant speed gives $40.0\\text{ kW}$ brake power with all cylinders firing. With cylinders 1, 2, 3 and 4 cut out in turn, the brake power is $28.0$, $27.5$, $28.5$ and $28.0\\text{ kW}$. What is the mechanical efficiency?",
+    "options": [
+      "$70.0\\%$",
+      "$83.3\\%$",
+      "$35.7\\%$",
+      "$16.7\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $BP = 40.0\\text{ kW}$; cut-out readings $28.0$, $27.5$, $28.5$, $28.0\\text{ kW}$\nFormula: $IP_i = BP - BP_i$; $IP = \\Sigma IP_i$; $\\eta_m = BP/IP$\nSubstitution: $IP = 12.0 + 12.5 + 11.5 + 12.0 = 48.0\\text{ kW}$\nAnswer: $\\eta_m = 40.0/48.0 = 83.3\\%$\n35.7% sums the cut-out brake powers as if they were indicated power. 16.7% is friction power as a share of indicated power. 70.0% divides an average cut-out reading by the full brake power.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Morse test",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-048",
+    "question": "A journal bearing carries $4000\\text{ lbf}$ on a $4.0\\text{ in}$ diameter journal turning at $900\\text{ rpm}$, with friction coefficient $0.010$. Oil carries away $60\\%$ of the friction heat and rises $30^\\circ\\text{F}$ with $c_p = 0.47\\text{ Btu/lb·°F}$. Take $778\\text{ ft·lbf} = 1\\text{ Btu}$. What oil flow is needed?",
+    "options": [
+      "$1.37\\text{ lb/min}$",
+      "$2.06\\text{ lb/min}$",
+      "$3.44\\text{ lb/min}$",
+      "$4.12\\text{ lb/min}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $W = 4000\\text{ lbf}$, $D = 4.0\\text{ in}$, $N = 900\\text{ rpm}$, $f = 0.010$, share $0.60$, $\\Delta T = 30^\\circ\\text{F}$\nFormula: $H = 2\\pi N (fWr)/778$; $\\dot m = 0.60H/(c_p\\Delta T)$\nSubstitution: $r = 1/6\\text{ ft}$; torque $= 6.667\\text{ ft·lbf}$; $H = 48.46\\text{ Btu/min}$\nAnswer: $\\dot m = 0.60(48.46)/(0.47 \\times 30) = 2.06\\text{ lb/min}$\n3.44 lb/min sends all the friction heat to the oil. 4.12 lb/min uses the diameter as the friction radius. 1.37 lb/min uses the 40% that does not go to the oil.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Journal bearing heat balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-049",
+    "question": "A reheat system serves a room at $24^\\circ\\text{C}$ with humidity ratio $0.0093$ and sensible and latent loads of $35$ and $15\\text{ kW}$. Air leaves the cooling coil at $11^\\circ\\text{C}$ with humidity ratio $0.0078$, and is only heated before entering the room on the room's sensible heat ratio line. Use $q_s = 1.02\\,\\dot m\\,\\Delta t$ and $q_l = 2500\\,\\dot m\\,\\Delta\\omega$. What reheat power is needed?",
+    "options": [
+      "$15.0\\text{ kW}$",
+      "$18.0\\text{ kW}$",
+      "$35.0\\text{ kW}$",
+      "$53.0\\text{ kW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: room $24^\\circ\\text{C}$, $0.0093$; coil exit $11^\\circ\\text{C}$, $0.0078$; $q_s = 35$, $q_l = 15\\text{ kW}$\nFormula: $\\dot m = q_l/(2500\\,\\Delta\\omega)$; $t_s = t_r - q_s/(1.02\\dot m)$; reheat $= 1.02\\dot m(t_s - t_c)$\nSubstitution: $\\dot m = 15/(2500 \\times 0.0015) = 4.0\\text{ kg/s}$; $t_s = 24 - 35/4.08 = 15.42^\\circ\\text{C}$\nAnswer: reheat $= 1.02(4.0)(15.42 - 11) = 18.0\\text{ kW}$\n53.0 kW reheats all the way to room temperature. 35.0 kW is the room sensible load, taken as the reheat. 15.0 kW is the room latent load.",
+    "difficulty": "hard",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Reheat along the room sensible heat ratio line",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "psychro",
+      "caption": "Cooling, then reheat",
+      "states": [
+        {
+          "id": "C",
+          "x": 4.4,
+          "y": 1.8,
+          "label": "coil, 11°C"
+        },
+        {
+          "id": "S",
+          "x": 5.6,
+          "y": 1.8,
+          "label": "supply"
+        },
+        {
+          "id": "R",
+          "x": 7.6,
+          "y": 3.2,
+          "label": "room, 24°C"
+        }
+      ],
+      "paths": [
+        {
+          "from": "C",
+          "to": "S"
+        },
+        {
+          "from": "S",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-050",
+    "question": "In the plant sketched, a closed feedwater heater takes the higher-pressure bleed ($h = 3000\\text{ kJ/kg}$), whose drain leaves saturated at $908.6$ and is pumped into the feedwater after that heater. Feedwater enters it at $612.5$ and leaves it at $890.0\\text{ kJ/kg}$. An open heater takes the lower-pressure bleed ($h = 2720$), receives condensate at $192.2$ and leaves saturated liquid at $604.7\\text{ kJ/kg}$. Neglect drain pump work. What fraction of the throttle steam is the lower-pressure bleed?",
+    "options": [
+      "0.144",
+      "0.126",
+      "0.163",
+      "0.117"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h_{b1} = 3000$, $h_{d} = 908.6$, $h_{in} = 612.5$, $h_{out} = 890.0$, $h_{b2} = 2720$, $h_c = 192.2$, $h_o = 604.7\\text{ kJ/kg}$\nFormula: closed: $x(h_{b1} - h_d) = (1 - x)(h_{out} - h_{in})$; open: $y h_{b2} + (1 - x - y)h_c = (1 - x)h_o$\nSubstitution: $x = 277.5/2368.9 = 0.1171$; $y = (1 - x)(604.7 - 192.2)/(2720 - 192.2)$\nAnswer: $y = 0.8829(412.5)/2527.8 = 0.144$\n0.163 takes the full throttle flow through the open heater. 0.126 cascades the closed heater drain into the open heater. 0.117 is the higher-pressure bleed fraction.",
+    "difficulty": "hard",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Regenerative cycle with closed and open heaters",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "caption": "Feed heating train",
+      "parts": [
+        {
+          "id": "T",
+          "kind": "turbine",
+          "at": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "K",
+          "kind": "condenser",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "P1",
+          "kind": "pump",
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "O",
+          "kind": "heater",
+          "at": [
+            1,
+            1
+          ],
+          "label": "Open heater"
+        },
+        {
+          "id": "P2",
+          "kind": "pump",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "H",
+          "kind": "heat-exchanger",
+          "at": [
+            3,
+            1
+          ],
+          "label": "Closed heater"
+        },
+        {
+          "id": "P3",
+          "kind": "pump",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Drain pump"
+        },
+        {
+          "id": "j",
+          "kind": "junction",
+          "at": [
+            4,
+            1
+          ]
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            5,
+            1
+          ],
+          "label": "To boiler"
+        },
+        {
+          "id": "i",
+          "kind": "in",
+          "at": [
+            2,
+            5
+          ],
+          "label": "Steam"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "i",
+          "to": "T"
+        },
+        {
+          "from": "T",
+          "to": "K"
+        },
+        {
+          "from": "K",
+          "to": "P1"
+        },
+        {
+          "from": "P1",
+          "to": "O"
+        },
+        {
+          "from": "T",
+          "to": "O",
+          "route": "hv",
+          "state": "LP bleed"
+        },
+        {
+          "from": "O",
+          "to": "P2"
+        },
+        {
+          "from": "P2",
+          "to": "H"
+        },
+        {
+          "from": "T",
+          "to": "H",
+          "route": "hv",
+          "state": "HP bleed"
+        },
+        {
+          "from": "H",
+          "to": "P3",
+          "route": "vh"
+        },
+        {
+          "from": "P3",
+          "to": "j"
+        },
+        {
+          "from": "H",
+          "to": "j"
+        },
+        {
+          "from": "j",
+          "to": "o"
         }
       ]
     }
