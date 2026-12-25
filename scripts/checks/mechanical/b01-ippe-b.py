@@ -36,3 +36,56 @@ def ippe_b01_060():
 def ippe_b01_061():
     sg = 141.5 / (131.5 + 14) * (1 - 0.00039 * (140 - 60))
     return 150 / (sg * 8.33 * (17685 + 60 * 14)) * 1e6
+
+def ippe_b01_064():
+    green = 20000 / 12 * 58
+    dry = green / 1.75
+    return dry * (0.75 - 0.12)
+
+def ippe_b01_065():
+    data = [(1.0, 195, 300), (0.75, 135, 1200), (0.5, 90, 1800), (0.25, 57, 700)]
+    return sum(k * h for _, k, h in data) / sum(300 * f * h for f, _, h in data)
+
+def ippe_b01_066():
+    q = 3.0 * 2.4 * 30 / 60
+    return q * (250 + 150) / (0.60 * 0.90) / 1000
+
+def ippe_b01_067():
+    hr = 4 * 0.9 * 5.67e-8 * 320**3
+    lo, hi = 0.0, 200.0
+    for _ in range(60):
+        t = (lo + hi) / 2
+        if 0.7 * 850 > 12 * (t - 32) + hr * (t - 7): lo = t
+        else: hi = t
+    return t
+
+def ippe_b01_068():
+    return (1500000 - 90 * 3412) / 12000
+
+def ippe_b01_069():
+    rho = 14.7 * 144 / (53.34 * (90 + 460))
+    return 8000 * 13 / 60 / rho * 1.15
+
+def ippe_b01_071():
+    seg = [(5, 2000), (3, 4000), (9, 6000), (7, 3500)]
+    avg = sum(t * p for t, p in seg) / 24
+    return avg / (max(p for _, p in seg) + 2000)
+
+def ippe_b01_072():
+    from props import steam, saturated
+    h1, h2s = 2768.3, 2109.5
+    v = saturated(P=800)[1]
+    assert abs(h1 / v.h - 1) < 0.005 and abs(h2s / steam(P=10, s=v.s).h - 1) < 0.005
+    flow = 30000 * 3600 / ((h1 - h2s) * 0.75 * 0.96)
+    return ceil(flow / 44000) + 1
+
+def ippe_b01_073():
+    brake = 1000 / 0.94 * 3412 / 10e6 * 100
+    return 100 - brake - 26 - 5 - 28
+
+def ippe_b01_074():
+    return ceil(7.0e-6 * 600 * 12 * (370 - 70) / 4)
+
+def ippe_b01_075():
+    bhp = (6000 / 30) * (95 + 25) / 3960 / 0.65
+    return min(s for s in (3, 5, 7.5, 10, 15) if s >= bhp)

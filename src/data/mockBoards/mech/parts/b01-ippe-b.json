@@ -203,5 +203,332 @@
   "topic": "Pumps, fans, blowers and compressors",
   "reference": "Reciprocating versus centrifugal pump protection",
   "category": "theory"
+ },
+ {
+  "id": "ippe-b01-063",
+  "question": "A heavy west-facing masonry wall passes its largest heat gain to the room hours after the sun on it has peaked. Which explanation and remedy are correct for lowering that peak gain?",
+  "options": [
+   "Its low conductivity alone blocks the heat; a thinner wall of the same masonry trims the peak",
+   "Outdoor air warms the wall late in the day; a darker finish on the outer face trims the peak",
+   "Masonry absorbs radiation only near sunset; a high-gloss paint on the inner face trims the peak",
+   "Its mass stores heat and releases it later; shading or outside insulation trims the peak"
+  ],
+  "answer": 3,
+  "explanation": "A heavy wall has large thermal capacity, so heat taken in at the outer face warms the mass before reaching the room: that gives the time lag. Insulation value controls how much gets through, and shading or an insulated outer face lowers the amount entering the wall.\nThinning the wall shortens the lag and removes resistance. A darker finish absorbs more sun. Gloss on the inner face does nothing for the solar heat entering outside, and masonry absorbs whenever it is irradiated.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Cooling loads: thermal mass time lag and insulation",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-064",
+  "question": "A kiln charge is 20,000 board feet of green lumber (1 board foot = 1/12 ft³). The green wood weighs 58 lb/ft³ at a moisture content of 75% on a dry basis, and the kiln dries it to 12% on a dry basis. How much water is removed per charge?",
+  "options": [
+   "60,900 lb",
+   "41,400 lb",
+   "34,800 lb",
+   "69,200 lb"
+  ],
+  "answer": 2,
+  "explanation": "Given: 20,000 bf; ρ = 58 lb/ft³ green; MC 75% to 12% dry basis\nFormula: bone-dry mass = green mass / (1 + MC1); water = dry mass × (MC1 − MC2)\nSubstitution: V = 1,666.7 ft³; green mass = 96,670 lb; dry mass = 96,670/1.75 = 55,240 lb; water = 55,240 × (0.75 − 0.12)\nAnswer: 34,800 lb\n60,900 lb applies the moisture difference to the green mass. 41,400 lb dries the wood to zero moisture. 69,200 lb reads both moisture values as wet basis.",
+  "difficulty": "hard",
+  "topic": "Dryers, cooling towers, conveyors and industrial processes",
+  "reference": "Drying: moisture on dry basis",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-065",
+  "question": "A screw chiller rated 300 tons logs these season values: 195 kW at 100% load for 300 h, 135 kW at 75% for 1,200 h, 90 kW at 50% for 1,800 h, and 57 kW at 25% for 700 h. What are the season's integrated kilowatt-hours per ton-hour?",
+  "options": [
+   "0.650 kWh/ton-h",
+   "0.619 kWh/ton-h",
+   "0.352 kWh/ton-h",
+   "0.636 kWh/ton-h"
+  ],
+  "answer": 1,
+  "explanation": "Given: 300 TR; powers 195, 135, 90, 57 kW; hours 300, 1,200, 1,800, 700\nFormula: kWh/ton-h = Σ(kW × h) / Σ(300 × load fraction × h)\nSubstitution: kWh = 58,500 + 162,000 + 162,000 + 39,900 = 422,400; ton-h = 300 × (300 + 900 + 900 + 175) = 682,500\nAnswer: 0.619 kWh/ton-h\n0.650 is the full-load value only. 0.352 divides by 300 tons over all 4,000 h, ignoring part load. 0.636 divides the average of the four powers by the average of the four loads and ignores the hours.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Chiller part-load performance",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-066",
+  "question": "A paint spray booth has an open face 3.0 m wide and 2.4 m high. Under the National Building Code rules, exhaust air must move through the spray area at not less than 30 m per minute; take the spray area cross-section as the open face. The fan must overcome a filter loss of 250 Pa plus 150 Pa in the duct, with a fan efficiency of 60% and a motor efficiency of 90%. What motor input power is needed at the minimum airflow?",
+  "options": [
+   "1.67 kW",
+   "2.40 kW",
+   "2.67 kW",
+   "1.44 kW"
+  ],
+  "answer": 2,
+  "explanation": "Given: face 3.0 × 2.4 m; V = 30 m/min; Δp = 250 + 150 = 400 Pa; ηfan = 0.60; ηmotor = 0.90\nFormula: Q = A V; P = Q Δp / (ηfan ηmotor)\nSubstitution: Q = 7.2 × 30/60 = 3.6 m³/s; P = 3.6 × 400 / (0.60 × 0.90)\nAnswer: 2.67 kW\n1.67 kW leaves out the duct loss. 2.40 kW omits the motor efficiency. 1.44 kW omits both efficiencies.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "PME-089 (NBC IRR 2004 s.1704)",
+  "category": "problem",
+  "figure": {
+   "type": "section",
+   "unit": "mm",
+   "shape": {
+    "kind": "rect",
+    "b": 3000,
+    "h": 2400
+   },
+   "material": "plain",
+   "caption": "Spray booth open face"
+  }
+ },
+ {
+  "id": "ippe-b01-067",
+  "question": "The flat steel roof of an outdoor oil tank absorbs solar radiation of 850 W/m² with absorptivity 0.70. It loses heat to air at 32°C by convection (h = 12 W/m²·K) and by radiation to a sky at 7°C. Use a linearized radiation coefficient hr = 4εσTm³ with ε = 0.90, Tm = 320 K and σ = 5.67×10⁻⁸ W/m²·K⁴. Neglect heat passing into the tank. What is the steady roof temperature?",
+  "options": [
+   "63.8°C",
+   "81.6°C",
+   "54.9°C",
+   "68.5°C"
+  ],
+  "answer": 2,
+  "explanation": "Given: G = 850 W/m²; α = 0.70; h = 12; air 32°C; sky 7°C; ε = 0.90; Tm = 320 K\nFormula: hr = 4εσTm³; αG = h(Ts − Ta) + hr(Ts − Tsky)\nSubstitution: hr = 4 × 0.90 × 5.67×10⁻⁸ × 320³ = 6.69 W/m²·K; 595 = 12(Ts − 32) + 6.69(Ts − 7)\nAnswer: Ts = 54.9°C\n63.8°C radiates to air at 32°C instead of the sky. 81.6°C leaves out radiation. 68.5°C uses the full 850 W/m² and forgets the absorptivity.",
+  "difficulty": "hard",
+  "topic": "Heat transfer and heat exchangers",
+  "reference": "Surface energy balance with solar, convection and radiation",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-068",
+  "question": "A vapor compression chiller rejects 1,500,000 Btu/h in its condenser while its compressor draws 90 kW, all of which goes into the refrigerant. Use 1 kW = 3,412 Btu/h and 1 ton = 12,000 Btu/h. What is its refrigeration capacity?",
+  "options": [
+   "99.4 tons",
+   "125 tons",
+   "151 tons",
+   "106 tons"
+  ],
+  "answer": 0,
+  "explanation": "Given: Qc = 1,500,000 Btu/h; W = 90 kW\nFormula: Qe = Qc − W; COP = Qe / W\nSubstitution: W = 90 × 3,412 = 307,080 Btu/h; Qe = 1,192,920 Btu/h = 99.4 tons; COP = 1,192,920/307,080 = 3.88\nAnswer: 99.4 tons (COP 3.88)\n125 tons divides the condenser heat directly by 12,000. 151 tons adds the compressor power. 106 tons converts 90 kW with 2,545 Btu/h, the factor for 1 hp.",
+  "difficulty": "easy",
+  "topic": "Refrigeration",
+  "reference": "Refrigeration energy balance",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-069",
+  "question": "A forced draft fan serves a boiler burning 8,000 lb of coal per hour with 13 lb of air per lb of coal. The air enters the fan at 90°F and 14.7 psia, and R = 53.34 ft·lbf/lbm·°R. Add a 15% margin to the computed volume flow. What fan capacity is needed?",
+  "options": [
+   "24,000 cfm",
+   "27,600 cfm",
+   "26,600 cfm",
+   "28,300 cfm"
+  ],
+  "answer": 1,
+  "explanation": "Given: coal 8,000 lb/h; 13 lb air/lb; 90°F; 14.7 psia; margin 15%\nFormula: ρ = P/(RT); cfm = (mass flow/60)/ρ × 1.15\nSubstitution: ρ = 14.7 × 144/(53.34 × 550) = 0.07216 lb/ft³; air = 104,000/60 = 1,733 lb/min; 24,020 cfm × 1.15\nAnswer: 27,600 cfm\n24,000 cfm omits the margin. 26,600 cfm uses 0.075 lb/ft³ standard density. 28,300 cfm divides by 0.85 instead of multiplying by 1.15.",
+  "difficulty": "medium",
+  "topic": "Pumps, fans, blowers and compressors",
+  "reference": "Draft fan capacity",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-070",
+  "question": "A refrigeration compressor has a low-pressure cutout. Which statement correctly names what it guards against and a fault that would trip it?",
+  "options": [
+   "Very high discharge pressure; a fouled condenser or a stopped condenser fan motor",
+   "Very low suction pressure; a lost refrigerant charge or a badly iced evaporator",
+   "Very low suction pressure; a fouled condenser or a stopped condenser fan motor",
+   "Very low crankcase oil level; an overcharge of refrigerant or a flooded evaporator"
+  ],
+  "answer": 1,
+  "explanation": "The low-pressure cutout opens when suction pressure falls below its setting, protecting the compressor from deep vacuum, poor cooling and oil foaming. A leak that lowers the charge, or ice that chokes airflow and lowers evaporating pressure, causes this.\nHigh discharge pressure belongs to the high-pressure cutout. A dirty condenser raises the discharge pressure and does not lower suction. Oil level is watched by an oil safety control.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Refrigeration safety controls",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-071",
+  "question": "A station's daily load in horsepower is: 00:00 to 05:00, 2,000 hp; 05:00 to 08:00, 4,000 hp; 08:00 to 17:00, 6,000 hp; 17:00 to 24:00, 3,500 hp. Installed capacity is set at the peak load plus one spare unit of 2,000 hp. What is the capacity factor?",
+  "options": [
+   "0.698",
+   "0.484",
+   "0.419",
+   "0.523"
+  ],
+  "answer": 3,
+  "explanation": "Given: loads and durations above; spare 2,000 hp\nFormula: capacity factor = average load / installed capacity\nSubstitution: energy = 2,000(5) + 4,000(3) + 6,000(9) + 3,500(7) = 100,500 hp·h; average = 4,187.5 hp; installed = 8,000 hp\nAnswer: 0.523\n0.698 divides by the peak load only, which is the load factor. 0.484 averages the four loads without their hours. 0.419 adds two spare units.",
+  "difficulty": "medium",
+  "topic": "Variable load and project feasibility",
+  "reference": "Variable load: capacity factor",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-072",
+  "question": "A dry steam turbine takes geothermal steam at h = 2,768.3 kJ/kg and, expanding isentropically to the condenser, would leave at h = 2,109.5 kJ/kg. Engine efficiency is 75%, generator efficiency 96%, and electric output is 30 MW. Each production well supplies 44,000 kg/h. With one spare well and whole wells only, how many wells are needed?",
+  "options": [
+   "6 wells",
+   "5 wells",
+   "3 wells",
+   "7 wells"
+  ],
+  "answer": 3,
+  "explanation": "Given: h1 = 2,768.3; h2s = 2,109.5; ηe = 0.75; ηg = 0.96; 30,000 kW; 44,000 kg/h per well\nFormula: steam rate = 3600/[(h1 − h2s) ηe ηg]; wells = ceil(flow/44,000) + 1\nSubstitution: work = 658.8 × 0.75 × 0.96 = 474.3 kJ/kg; rate = 7.59 kg/kWh; flow = 227,700 kg/h; 5.18 gives 6, plus 1 spare\nAnswer: 7 wells\n6 wells leaves out the spare. 5 wells drops both efficiencies. 3 wells charges the turbine with the drop to condensate (2,768 − 192) instead of the isentropic exhaust.",
+  "difficulty": "medium",
+  "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+  "reference": "Geothermal dry steam plant",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-073",
+  "question": "The block sketch shows a diesel plant heat balance on the engine's fuel heat of 10.0×10⁶ Btu/h. The generator delivers 1,000 kW at 94% efficiency, and the jacket, lube oil and exhaust take 26%, 5% and 28% of the fuel heat. Use 1 kW = 3,412 Btu/h. What share of the fuel heat is unaccounted for (radiation and others)?",
+  "options": [
+   "6.88%",
+   "8.93%",
+   "9.70%",
+   "4.70%"
+  ],
+  "answer": 3,
+  "explanation": "Given: fuel 10.0×10⁶ Btu/h; output 1,000 kW; ηg = 0.94; losses 26%, 5%, 28%\nFormula: brake share = (kW/ηg)(3,412)/fuel heat; remainder = 100 − brake − jacket − lube − exhaust\nSubstitution: brake = 1,000/0.94 = 1,063.8 kW = 3.630×10⁶ Btu/h = 36.30%; 100 − 36.30 − 26 − 5 − 28\nAnswer: 4.70%\n6.88% uses the electrical output without converting to brake power. 8.93% multiplies by the generator efficiency instead of dividing. 9.70% leaves out the lube oil share.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Diesel engine heat balance",
+  "category": "problem",
+  "figure": {
+   "type": "block",
+   "nodes": [
+    {
+     "id": "f",
+     "kind": "input",
+     "at": [
+      0,
+      2
+     ],
+     "label": "Fuel 10.0×10⁶ Btu/h"
+    },
+    {
+     "id": "e",
+     "kind": "block",
+     "at": [
+      3,
+      2
+     ],
+     "label": "Engine"
+    },
+    {
+     "id": "g",
+     "kind": "block",
+     "at": [
+      6,
+      2
+     ],
+     "label": "Generator 94%"
+    },
+    {
+     "id": "o",
+     "kind": "output",
+     "at": [
+      8,
+      2
+     ],
+     "label": "1,000 kW"
+    },
+    {
+     "id": "l",
+     "kind": "output",
+     "at": [
+      3,
+      0
+     ],
+     "label": "Jacket 26%, lube 5%, exhaust 28%"
+    }
+   ],
+   "links": [
+    {
+     "from": "f",
+     "to": "e"
+    },
+    {
+     "from": "e",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "o"
+    },
+    {
+     "from": "e",
+     "to": "l",
+     "route": "vh"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-b01-074",
+  "question": "A carbon steel steam header 600 ft long is warmed from 70°F to 370°F. Its coefficient of expansion is 7.0×10⁻⁶ per °F, and each U-shaped loop can absorb no more than 4 inches of growth. How many expansion loops are required?",
+  "options": [
+   "3 loops",
+   "5 loops",
+   "4 loops",
+   "2 loops"
+  ],
+  "answer": 2,
+  "explanation": "Given: L = 600 ft; ΔT = 300°F; α = 7.0×10⁻⁶/°F; 4 in per loop\nFormula: ΔL = α L ΔT; loops = ΔL/4, rounded up\nSubstitution: ΔL = 7.0×10⁻⁶ × 7,200 in × 300 = 15.12 in; 15.12/4 = 3.78\nAnswer: 4 loops\n3 loops rounds down, leaving growth not absorbed. 5 loops uses 370°F instead of the temperature rise. 2 loops credits each loop with 4 inches on each side.",
+  "difficulty": "easy",
+  "topic": "Piping, draft systems, lubrication and foundations",
+  "reference": "Pipe thermal expansion",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-075",
+  "question": "A booster pump lifts water from a ground cistern to an overhead tank, shown in the sketch. It must fill 6,000 gallons in 30 minutes against a static lift of 95 ft plus a friction allowance of 25 ft. Pump efficiency is 65%. Standard motor sizes are 3, 5, 7.5, 10 and 15 hp; choose the smallest that is not below the brake horsepower (water hp = gpm × ft / 3,960).",
+  "options": [
+   "7.5 hp",
+   "5 hp",
+   "15 hp",
+   "10 hp"
+  ],
+  "answer": 3,
+  "explanation": "Given: 6,000 gal in 30 min; static 95 ft; friction 25 ft; η = 0.65\nFormula: bhp = gpm × H / (3,960 η)\nSubstitution: Q = 200 gpm; H = 120 ft; water hp = 6.06; bhp = 6.06/0.65 = 9.32\nAnswer: 10 hp\n7.5 hp selects on water horsepower and ignores the pump efficiency. 5 hp multiplies by the efficiency instead of dividing (3.94 hp). 15 hp takes a needless extra size above 10 hp.",
+  "difficulty": "hard",
+  "topic": "Pumps, fans, blowers and compressors",
+  "reference": "Pump motor selection",
+  "category": "problem",
+  "figure": {
+   "type": "hydraulic",
+   "layout": {
+    "kind": "pipes",
+    "reservoirs": [
+     {
+      "id": "C",
+      "x": 0,
+      "elev": 0,
+      "label": "Cistern"
+     },
+     {
+      "id": "T",
+      "x": 10,
+      "elev": 95,
+      "label": "Tank, 6,000 gal"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "P",
+      "x": 3,
+      "elev": 0,
+      "label": "Pump"
+     }
+    ],
+    "pipes": [
+     {
+      "from": "C",
+      "to": "P"
+     },
+     {
+      "from": "P",
+      "to": "T",
+      "label": "static lift 95 ft"
+     }
+    ]
+   }
+  }
  }
 ]
