@@ -200,5 +200,308 @@
     "reference": "Trigonometry: trigonometric equations",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "mema-b01-013",
+    "question": "The volumes in three day tanks, in litres, are in continued proportion. Their sum is $38$ L, and the sum of their squares is $532\\text{ L}^2$. What is the middle volume?",
+    "options": [
+      "$12.7\\text{ L}$",
+      "$24.0\\text{ L}$",
+      "$12.0\\text{ L}$",
+      "$13.3\\text{ L}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: volumes $a$, $b$, $c$ with $b^2=ac$; $a+b+c=38$; $a^2+b^2+c^2=532$\nFormula: $(a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ca)$, and $ab+bc+ca=b(a+b+c)$\nSubstitution: $1444=532+2b(38)$\nAnswer: $b=12.0$ L\n$12.7$ L takes the arithmetic mean. $24.0$ L drops the factor 2 on the cross products. $13.3$ L takes the root mean square.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: proportion and special products",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-014",
+    "question": "A simply supported beam of $6$ m span has a pin at its left end A and a roller at its right end B. A clockwise couple of $24\\text{ kN}\\cdot\\text{m}$ acts $4$ m from A. Neglect self-weight. What is the largest absolute bending moment in the beam?",
+    "options": [
+      "$16.0\\text{ kN}\\cdot\\text{m}$",
+      "$24.0\\text{ kN}\\cdot\\text{m}$",
+      "$8.00\\text{ kN}\\cdot\\text{m}$",
+      "$12.0\\text{ kN}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L=6$ m; $M_0=24$ kN·m clockwise at $4$ m from A\nFormula: the reactions form a couple, $R=M_0/L$; the moment diagram jumps by $M_0$ at the couple\nSubstitution: $R_A=4$ kN downward, $R_B=4$ kN upward; just left $M=-4(4)=-16$, just right $M=-16+24=8$\nAnswer: $16.0$ kN·m\n$24.0$ takes the applied couple as the peak moment. $8.00$ reads only the right side of the jump. $12.0$ halves the couple as if it acted at midspan.",
+    "difficulty": "medium",
+    "topic": "Strength of materials",
+    "reference": "Statics: shear and moment diagrams",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "beam",
+      "length": 6,
+      "supports": [
+        {
+          "at": 0,
+          "kind": "pin",
+          "label": "A"
+        },
+        {
+          "at": 6,
+          "kind": "roller",
+          "label": "B"
+        }
+      ],
+      "loads": [
+        {
+          "kind": "moment",
+          "at": 4,
+          "label": "24 kN·m",
+          "clockwise": true
+        }
+      ],
+      "dims": [
+        0,
+        4,
+        6
+      ]
+    }
+  },
+  {
+    "id": "mema-b01-015",
+    "question": "Numbers $a$ and $b$, each greater than 1, and real numbers $x$ and $y$ satisfy $a^x=b^y=(ab)^6$. If $x+y=25$, what is $x^2+y^2$?",
+    "options": [
+      "$625$",
+      "$475$",
+      "$925$",
+      "$325$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $a^x=b^y=(ab)^6=K$; $x+y=25$\nFormula: $a=K^{1/x}$, $b=K^{1/y}$, $ab=K^{1/6}$, so $\\dfrac1x+\\dfrac1y=\\dfrac16$\nSubstitution: $xy=6(x+y)=150$; $x^2+y^2=(x+y)^2-2xy=625-300$\nAnswer: $325$\n$625$ takes $(x+y)^2$ alone. $475$ subtracts $xy$ once. $925$ adds $2xy$ instead of subtracting it.",
+    "difficulty": "hard",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: laws of exponents",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-016",
+    "question": "On a floor plan in metres, line 1 passes through $(-2,1)$ and $(4,10)$. Line 2 has slope $-\\tfrac34$ and passes through $(8,1)$. What is the area of the triangle bounded by the two lines and the $x$-axis?",
+    "options": [
+      "$72.0\\text{ m}^2$",
+      "$28.0\\text{ m}^2$",
+      "$36.0\\text{ m}^2$",
+      "$2.00\\text{ m}^2$"
+    ],
+    "answer": 2,
+    "explanation": "Given: line 1 through $(-2,1)$, $(4,10)$; line 2 with $m=-\\tfrac34$ through $(8,1)$\nFormula: $A=\\tfrac12(\\text{base on the }x\\text{-axis})(\\text{height of intersection})$\nSubstitution: $y=1.5x+4$, $y=-0.75x+7$; they meet at $(\\tfrac43,6)$; $x$-intercepts $-\\tfrac83$ and $\\tfrac{28}{3}$; base $12$\nAnswer: $36.0\\text{ m}^2$\n$72.0$ omits the one half. $28.0$ measures the base from the origin to the right intercept only. $2.00$ is the triangle cut off with the $y$-axis instead.",
+    "difficulty": "hard",
+    "topic": "Analytic geometry and mensuration",
+    "reference": "Analytic geometry: lines and areas",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-017",
+    "question": "Two forces of $50$ N and $70$ N pull on a ring, and their resultant is $100$ N. What is the angle between the lines of action of the two forces, measured between the forces drawn tail to tail?",
+    "options": [
+      "$111.8^\\circ$",
+      "$40.5^\\circ$",
+      "$68.2^\\circ$",
+      "$27.7^\\circ$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F_1=50$, $F_2=70$, $R=100$ N\nFormula: $R^2=F_1^2+F_2^2+2F_1F_2\\cos\\theta$\nSubstitution: $10\\,000=2500+4900+7000\\cos\\theta$, so $\\cos\\theta=0.3714$\nAnswer: $\\theta=68.2^\\circ$\n$111.8^\\circ$ is the interior angle of the force triangle, the supplement. $40.5^\\circ$ is the angle between the resultant and the 50 N force, and $27.7^\\circ$ between the resultant and the 70 N force.",
+    "difficulty": "medium",
+    "topic": "Plane trigonometry",
+    "reference": "Trigonometry: cosine law",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-018",
+    "question": "On a plan in metres, a straight wall follows the line $x-2y=0$. A pipe must run from $A(2,6)$ to a point on the wall and then to $B(8,7)$. What is the shortest total length of pipe?",
+    "options": [
+      "$6.08\\text{ m}$",
+      "$9.22\\text{ m}$",
+      "$14.3\\text{ m}$",
+      "$7.16\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: wall $x-2y=0$; $A(2,6)$, $B(8,7)$ on the same side\nFormula: reflect A: $A'=A-2\\dfrac{x_A-2y_A}{1^2+2^2}(1,-2)$; shortest length $=A'B$\nSubstitution: $A'=(6,-2)$; $A'B=\\sqrt{2^2+9^2}$\nAnswer: $9.22$ m\n$6.08$ m is the direct distance AB, which never touches the wall. $14.3$ m reflects across the $x$-axis. $7.16$ m adds the two perpendicular distances to the wall.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry and mensuration",
+    "reference": "Analytic geometry: reflection in a line",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-019",
+    "question": "Air in a water-jacketed cylinder is compressed reversibly by $pv^{1.3}=C$ from $100$ kPa and $27^\\circ\\text{C}$ to $700$ kPa (both absolute). Use $c_v=0.718$ kJ/kg·K and $k=1.4$. How much heat goes to the jacket per kilogram of air?",
+    "options": [
+      "$122\\text{ kJ/kg}$",
+      "$163\\text{ kJ/kg}$",
+      "$171\\text{ kJ/kg}$",
+      "$40.7\\text{ kJ/kg}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p_1=100$, $p_2=700$ kPa; $T_1=300$ K; $n=1.3$\nFormula: $T_2=T_1(p_2/p_1)^{(n-1)/n}$; $c_n=c_v\\dfrac{k-n}{1-n}$; $q=c_n(T_2-T_1)$\nSubstitution: $T_2=470.0$ K; $c_n=0.718(0.1/-0.3)=-0.2393$; $q=-0.2393(170.0)$\nAnswer: $40.7$ kJ/kg rejected\n$122$ is the change in internal energy $c_v\\Delta T$. $163$ is the magnitude of the compression work. $171$ uses $c_p\\Delta T$.",
+    "difficulty": "medium",
+    "topic": "Thermodynamics",
+    "reference": "Thermodynamics: polytropic process",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-020",
+    "question": "The tip of a rotating arm rises and falls sinusoidally with time. Its greatest height is $2.6$ m, its least height is $0.6$ m and one cycle takes $4$ s. For what fraction of each cycle is the tip higher than $2.2$ m?",
+    "options": [
+      "$0.200$",
+      "$0.398$",
+      "$0.295$",
+      "$0.705$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $h_{max}=2.6$, $h_{min}=0.6$ m; level $2.2$ m\nFormula: $h=h_m+A\\cos\\theta$ with $h_m=1.6$, $A=1.0$; fraction $=\\dfrac{2\\theta_0}{360^\\circ}$, $\\cos\\theta_0=\\dfrac{2.2-h_m}{A}$\nSubstitution: $\\cos\\theta_0=0.6$, $\\theta_0=53.13^\\circ$\nAnswer: $0.295$\n$0.200$ treats the height as changing uniformly. $0.398$ takes $(180^\\circ-36.87^\\circ)/360^\\circ$, mixing sine with cosine. $0.705$ is the fraction spent below the level.",
+    "difficulty": "medium",
+    "topic": "Plane trigonometry",
+    "reference": "Trigonometry: sinusoidal functions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-021",
+    "question": "A column footing on a drawing is mirrored across the line $y=x$, and the image is then mirrored across the $x$-axis. Which single transformation always gives the same final position?",
+    "options": [
+      "A $90^\\circ$ counterclockwise turn about the origin",
+      "A $90^\\circ$ clockwise rotation about the origin",
+      "A $180^\\circ$ rotation about the point at the origin",
+      "A mirroring of the footing across the line $y=-x$"
+    ],
+    "answer": 1,
+    "explanation": "Mirroring in $y=x$ sends $(x,y)$ to $(y,x)$; mirroring in the $x$-axis then gives $(y,-x)$. That is a quarter turn clockwise: $(1,0)$ goes to $(0,-1)$.\nA counterclockwise quarter turn gives $(-y,x)$, the result of doing the two mirrorings in the other order. A half turn gives $(-x,-y)$. Mirroring in $y=-x$ gives $(-y,-x)$ and would reverse the figure's handedness, which two mirrorings cannot do.",
+    "difficulty": "medium",
+    "topic": "Analytic geometry and mensuration",
+    "reference": "Analytic geometry: transformations",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mema-b01-022",
+    "question": "A cam plate has the shape of a circular sector. Its perimeter is $300$ mm and its area is $3600\\text{ mm}^2$. What is its central angle?",
+    "options": [
+      "$0.500\\text{ rad}$",
+      "$8.00\\text{ rad}$",
+      "$0.250\\text{ rad}$",
+      "$0.192\\text{ rad}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P=300$ mm, $A=3600\\text{ mm}^2$\nFormula: $P=2r+r\\theta$; $A=\\tfrac12r^2\\theta$\nSubstitution: $r^2-150r+3600=0$ gives $r=120$ or $30$ mm; $\\theta=7200/r^2$\nAnswer: $\\theta=0.500$ rad\n$8.00$ rad comes from $r=30$ mm and exceeds a full turn of $6.28$ rad. $0.250$ rad drops the one half in the area. $0.192$ rad takes $A=r^2\\theta$ from the start.",
+    "difficulty": "medium",
+    "topic": "Plane trigonometry",
+    "reference": "Trigonometry: radian measure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-023",
+    "question": "A triangular lot ABC has $AB=48$ m, $AC=36$ m and an interior angle of $65^\\circ$ at A. A fence runs from A to D, the midpoint of BC. How long is the fence?",
+    "options": [
+      "$42.0\\text{ m}$",
+      "$30.0\\text{ m}$",
+      "$23.1\\text{ m}$",
+      "$35.6\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $AB=48$, $AC=36$ m, $A=65^\\circ$; D midpoint of BC\nFormula: $a^2=b^2+c^2-2bc\\cos A$; the cosine law at D in both halves gives $m_a^2=\\dfrac{2b^2+2c^2-a^2}{4}$\nSubstitution: $a^2=2139.4$; $m_a^2=(4608+2592-2139.4)/4=1265.2$\nAnswer: $m_a=35.6$ m\n$42.0$ m averages the two sides. $30.0$ m takes $\\tfrac12\\sqrt{b^2+c^2}$, as for a right angle at A. $23.1$ m is half of BC.",
+    "difficulty": "medium",
+    "topic": "Plane trigonometry",
+    "reference": "Trigonometry: cosine law and median",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "survey",
+      "layout": {
+        "kind": "traverse",
+        "points": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "B",
+            "x": 48,
+            "y": 0
+          },
+          {
+            "id": "D",
+            "x": 31.61,
+            "y": 16.31
+          },
+          {
+            "id": "C",
+            "x": 15.21,
+            "y": 32.63
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "48 m"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "36 m"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "?"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mema-b01-024",
+    "question": "A plant deposits ₱200,000 at the end of each year for 6 years, then adds nothing and leaves the fund to grow. It makes five equal yearly withdrawals at the end of years 11 to 15, which use up the fund exactly. The fund earns 8% per year, compounded yearly. How much is each withdrawal?",
+    "options": [
+      "₱539,900",
+      "₱499,900",
+      "₱367,500",
+      "₱399,200"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A=200\\,000$ for years 1 to 6; $i=0.08$; five withdrawals in years 11 to 15\nFormula: $F_6=A\\dfrac{(1+i)^6-1}{i}$; $F_{10}=F_6(1+i)^4=W\\dfrac{1-(1+i)^{-5}}{i}$\nSubstitution: $F_6=1\\,467\\,186$; $F_{10}=1\\,996\\,090$; $W=1\\,996\\,090/3.99271$\nAnswer: $W$ = ₱499,900\n₱539,900 moves the fund to year 11 as if the first withdrawal were made then at the start. ₱367,500 lets the fund earn nothing from year 6 to 10. ₱399,200 divides the year 10 balance by 5.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: deferred annuity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-025",
+    "question": "For positive values of density $\\rho$, velocity $V$, diameter $D$ and viscosity $\\mu$, which expression reduces identically to $\\dfrac{\\rho VD}{\\mu}$?",
+    "options": [
+      "$\\left(\\rho^{-1/2}\\mu^{1/2}V^{1/2}D^{-1/2}\\right)^{-2}$",
+      "$\\left(\\rho^{1/2}\\mu^{-1/2}V^{1/2}D^{1/2}\\right)^{-2}$",
+      "$\\left(\\rho^{-1/2}\\mu^{-1/2}V^{-1/2}D^{-1/2}\\right)^{-2}$",
+      "$\\left(\\rho^{-1/2}\\mu^{1/2}V^{-1/2}D^{-1/2}\\right)^{-2}$"
+    ],
+    "answer": 3,
+    "explanation": "An outer power of $-2$ multiplies each exponent by $-2$. For the key this gives $\\rho^{1}\\mu^{-1}V^{1}D^{1}$, which is $\\rho VD/\\mu$.\nThe others reduce to $\\dfrac{\\rho D}{\\mu V}$, to $\\dfrac{\\mu}{\\rho VD}$ (the reciprocal) and to $\\rho\\mu VD$.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: laws of exponents",
+    "category": "theory",
+    "math": true
   }
 ]

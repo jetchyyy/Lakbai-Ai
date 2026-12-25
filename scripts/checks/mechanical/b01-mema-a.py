@@ -73,3 +73,90 @@ def mema_b01_012():
         x += 0.5
     assert len(roots) == 4
     return sum(roots)
+
+
+def mema_b01_013():
+    s, sq = 38, 532
+    # a + c = s - b and a*c = b^2; find b with a^2 + b^2 + c^2 = sq
+    return _bisect(lambda b: (s - b) ** 2 - 2 * b * b + b * b - sq, 0.1, s / 3 + 1)
+
+
+def mema_b01_014():
+    length, m0, at = 6, 24, 4
+    rb = m0 / length
+    ra = -rb
+    moment = lambda x: ra * x + (m0 if x > at else 0)
+    return max(abs(moment(x)) for x in (at - 1e-9, at + 1e-9, 0, length))
+
+
+def mema_b01_015():
+    s, z = 25, 6
+    x = _bisect(lambda t: 1 / t + 1 / (s - t) - 1 / z, 0.1, s / 2)
+    return x * x + (s - x) ** 2
+
+
+def mema_b01_016():
+    m1 = (10 - 1) / (4 - (-2))
+    c1 = 1 - m1 * -2
+    m2 = -3 / 4
+    c2 = 1 - m2 * 8
+    x = (c2 - c1) / (m1 - m2)
+    pts = [(x, m1 * x + c1), (-c1 / m1, 0), (-c2 / m2, 0)]
+    (ax, ay), (bx, by), (cx, cy) = pts
+    return abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
+
+
+def mema_b01_017():
+    return _bisect(lambda t: -(sqrt((50 + 70 * cos(radians(t))) ** 2 + (70 * sin(radians(t))) ** 2) - 100), 1, 179)
+
+
+def mema_b01_018():
+    a, b = (2, 6), (8, 7)
+    total = lambda t: sqrt((2 * t - a[0]) ** 2 + (t - a[1]) ** 2) + sqrt((2 * t - b[0]) ** 2 + (t - b[1]) ** 2)
+    lo, hi = -20.0, 20.0
+    for _ in range(300):
+        p, q = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        lo, hi = (lo, q) if total(p) < total(q) else (p, hi)
+    return total(lo)
+
+
+def mema_b01_019():
+    p1, p2, t1, n, k, cv = 100, 700, 300.15, 1.3, 1.4, 0.718
+    t1 = 27 + 273
+    t2 = t1 * (p2 / p1) ** ((n - 1) / n)
+    r = cv * (k - 1)
+    work = r * (t2 - t1) / (1 - n)
+    return -(cv * (t2 - t1) + work)
+
+
+def mema_b01_020():
+    mid, amp, n = (2.6 + 0.6) / 2, (2.6 - 0.6) / 2, 100000
+    return sum(mid + amp * sin(2 * pi * (i + 0.5) / n) > 2.2 for i in range(n)) / n
+
+
+def mema_b01_022():
+    per, area = 300, 3600
+    for lo, hi in ((10, 75), (75, 149)):
+        r = _bisect(lambda r: 2 * r + 2 * area / r - per, lo, hi)
+        theta = 2 * area / r**2
+        if theta < 2 * pi:
+            return theta
+
+
+def mema_b01_023():
+    b = (48, 0)
+    c = (36 * cos(radians(65)), 36 * sin(radians(65)))
+    return sqrt((b[0] + c[0]) ** 2 + (b[1] + c[1]) ** 2) / 2
+
+
+def mema_b01_024():
+    def left(w):
+        bal = 0.0
+        for year in range(1, 16):
+            bal *= 1.08
+            if year <= 6:
+                bal += 200000
+            if year >= 11:
+                bal -= w
+        return bal
+    return _bisect(left, 0, 2000000)
