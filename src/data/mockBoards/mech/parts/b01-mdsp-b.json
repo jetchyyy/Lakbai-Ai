@@ -1,0 +1,264 @@
+[
+  {
+    "id": "mdsp-b01-051",
+    "question": "A plate cam drives a follower with the velocity programme plotted below: the velocity ramps from zero to 600 mm/s between cam angles 0° and 30°, stays constant to 80°, ramps back to zero at 130°, dwells, then returns with the mirror-image negative pattern from 180° to 310°. The camshaft turns at a constant 300 rpm. What is the total lift of the follower?",
+    "options": [
+      "43.3 mm",
+      "21.7 mm",
+      "30.0 mm",
+      "16.7 mm"
+    ],
+    "answer": 2,
+    "explanation": "Given: peak velocity 600 mm/s; ramps 0-30° and 80-130°, constant 30-80°; 300 rpm\nFormula: $\\omega = 6N$ in degrees per second; lift = $\\int v\\,dt = \\dfrac{1}{\\omega}\\int v\\,d\\theta$\nSubstitution: $\\omega = 6(300) = 1800^\\circ/\\text{s}$; area $= 600(30/2 + 50 + 50/2) = 54\\,000\\text{ (mm/s)}\\cdot\\text{deg}$; lift $= 54\\,000/1800$\nAnswer: lift $= 30.0\\text{ mm}$\n43.3 mm treats the whole 130° as peak velocity (a rectangle). 21.7 mm treats it as one triangle with a 130° base. 16.7 mm counts only the constant-velocity segment.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam follower kinematics: displacement from the velocity diagram",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Cam angle (deg)",
+      "yLabel": "Follower velocity (mm/s)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              600
+            ],
+            [
+              80,
+              600
+            ],
+            [
+              130,
+              0
+            ],
+            [
+              180,
+              0
+            ],
+            [
+              230,
+              -600
+            ],
+            [
+              280,
+              -600
+            ],
+            [
+              310,
+              0
+            ],
+            [
+              360,
+              0
+            ]
+          ],
+          "fill": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "mdsp-b01-052",
+    "question": "An eye bolt screwed into a machine casing is pulled by a sling with a force of 2.5 kN inclined 30° from the bolt axis. The pull acts through the eye centre, 30 mm above the section at the thread root where the bolt leaves the casing, and the shoulder does not bear. The thread root diameter is 13.55 mm. Resolving the pull at that section into an axial force, a bending moment and a shear force, what is the maximum normal stress there? Take it at the extreme fiber, where the transverse shear stress is zero.",
+    "options": [
+      "169 MPa",
+      "104 MPa",
+      "275 MPa",
+      "154 MPa"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = 2.5\\text{ kN}$ at $30^\\circ$ to the axis; arm $h = 30\\text{ mm}$; $d_r = 13.55\\text{ mm}$\nFormula: $F_a = F\\cos 30^\\circ$, $V = F\\sin 30^\\circ$, $M = Vh$; $\\sigma = \\dfrac{4F_a}{\\pi d_r^2} + \\dfrac{32M}{\\pi d_r^3}$\nSubstitution: $F_a = 2165\\text{ N}$, $V = 1250\\text{ N}$, $M = 37\\,500\\text{ N}\\cdot\\text{mm}$; $\\sigma = 15.0 + 153.6$\nAnswer: $\\sigma_{max} = 169\\text{ MPa}$ (tension side of the root)\n104 MPa uses the 16 mm nominal diameter instead of the root diameter. 275 MPa swaps the sine and cosine components. 154 MPa keeps the bending stress and drops the axial stress.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Machine design: combined axial and bending stress",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-053",
+    "question": "The drive pinion of a truck rear axle turns at 1845 rpm and the final drive (pinion to ring gear) reduction is 4.10. The truck rounds a corner so that the midpoint of the rear axle follows a circle of 8.0 m radius. The track width, between the centres of the two rear wheels, is 1.6 m. With no tire slip and an open bevel-gear differential, what is the speed of the outer wheel?",
+    "options": [
+      "450 rpm",
+      "540 rpm",
+      "405 rpm",
+      "495 rpm"
+    ],
+    "answer": 3,
+    "explanation": "Given: $N_p = 1845\\text{ rpm}$; ratio 4.10; $R = 8.0\\text{ m}$; track $w = 1.6\\text{ m}$\nFormula: $N_{ring} = N_p/4.10 = (N_o + N_i)/2$; $N_o/N_i = (R + w/2)/(R - w/2)$\nSubstitution: $N_{ring} = 450\\text{ rpm}$; $N_o = 450(8.8/8.0)$, $N_i = 450(7.2/8.0) = 405\\text{ rpm}$\nAnswer: outer wheel $= 495\\text{ rpm}$\n450 rpm is the ring gear (case) speed, the value only in straight-line travel. 540 rpm adds the whole track, not half of it, to the radius. 405 rpm is the inner wheel.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kinematics of the bevel-gear differential",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-054",
+    "question": "A worm gear reducer takes 5.5 kW at its input and runs continuously with an overall efficiency of 80%. Its housing has an effective cooling area of 1.1 m² and a combined heat transfer coefficient of 18 W/m²·K to surrounding air at 32°C. All the lost power leaves through the housing. At steady state, what is the oil temperature, taken as equal to the housing surface temperature?",
+    "options": [
+      "55.6°C",
+      "87.6°C",
+      "93.1°C",
+      "254°C"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P_{in} = 5.5\\text{ kW}$; $\\eta = 0.80$; $A = 1.1\\text{ m}^2$; $h = 18\\text{ W/m}^2\\cdot\\text{K}$; $t_a = 32^\\circ\\text{C}$\nFormula: $Q = P_{in}(1 - \\eta) = hA(t_o - t_a)$\nSubstitution: $Q = 5500(0.20) = 1100\\text{ W}$; $t_o = 32 + 1100/(18 \\times 1.1) = 32 + 55.6$\nAnswer: $t_o = 87.6^\\circ\\text{C}$\n55.6°C is only the temperature rise. 93.1°C leaves the area out of the heat balance. 254°C treats the 4.4 kW of output power as the heat to be removed.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Worm gearing: thermal capacity of the housing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-055",
+    "question": "A drawing of an L-shaped bracket needs a cutting-plane line across one view to define a sectional view. Which line style, with its arrows, is correct under common drawing practice?",
+    "options": [
+      "Thick long dash and two short dashes, arrows pointing toward the part that is discarded",
+      "Thin long dash and one short dash, arrows pointing outward along the line of the cut",
+      "Thick long dash and two short dashes, arrows pointing the way the section is viewed",
+      "Thin short evenly spaced dashes, arrows pointing the way the section is viewed"
+    ],
+    "answer": 2,
+    "explanation": "A cutting-plane line is drawn thick, as long dashes separated by pairs of short dashes (heavy evenly spaced dashes are also accepted), with its ends turned at right angles. The arrowheads show the direction of sight, so they point toward the portion that is kept and drawn.\nArrows toward the discarded part reverse the view. A thin long-short dash line is a centre line, and arrows along the cut do not give a viewing direction. Thin short dashes are hidden edges, not a cutting plane.",
+    "difficulty": "easy",
+    "topic": "Materials, tolerances and engineering drawing",
+    "reference": "Engineering drawing: alphabet of lines and section views",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-056",
+    "question": "A thin-walled compressed-air cylinder of 500 mm inside diameter and 5.0 mm wall holds 2.0 MPa gauge. It has one longitudinal welded joint and closed ends. Its mounting also applies an axial tensile pull of 500 kN to the shell. Away from the joint and ends, what is the maximum principal membrane stress? Use the inside diameter for the pressure stresses and the 505 mm mean diameter for the area carrying the pull.",
+    "options": [
+      "113 MPa",
+      "100 MPa",
+      "163 MPa",
+      "63.0 MPa"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 500\\text{ mm}$, $t = 5\\text{ mm}$, $p = 2.0\\text{ MPa}$, $F = 500\\text{ kN}$, $D_m = 505\\text{ mm}$\nFormula: $\\sigma_h = \\dfrac{pD}{2t}$; $\\sigma_a = \\dfrac{pD}{4t} + \\dfrac{F}{\\pi D_m t}$\nSubstitution: $\\sigma_h = 100\\text{ MPa}$; $\\sigma_a = 50 + 500\\,000/(\\pi \\times 505 \\times 5) = 50 + 63.0$\nAnswer: $\\sigma_{max} = 113\\text{ MPa}$, axial: the pull makes the axial direction govern instead of the hoop direction\n100 MPa assumes hoop stress always governs and ignores the pull. 163 MPa adds the pull to the hoop stress, which acts at right angles to it. 63.0 MPa is the stress from the pull alone.",
+    "difficulty": "hard",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thin pressure vessel theory with superposed axial load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-057",
+    "question": "A designer proposes four gear drives. Which proposal wrongly matches the gear type to the arrangement of its shafts?",
+    "options": [
+      "Straight bevel gears to join two shafts whose axes cross at right angles and intersect",
+      "Herringbone gears to join two heavily loaded shafts whose axes are parallel",
+      "A worm and wheel to join two shafts whose axes are at right angles and do not intersect",
+      "Hypoid gears to join two shafts whose axes cross at right angles and intersect"
+    ],
+    "answer": 3,
+    "explanation": "Hypoid gears are made for axes that do not intersect: the pinion axis is offset from the gear axis. For intersecting axes, bevel gears are the choice.\nStraight bevel gears suit intersecting shafts. Herringbone gears suit parallel shafts and cancel their own thrust. A worm and wheel is the usual drive for perpendicular, non-intersecting shafts.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Gear types and shaft arrangements",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-058",
+    "question": "A rotating axle has a circumferential groove with a notch radius of 2.0 mm, a root diameter of 40 mm and a theoretical stress concentration factor in bending of 2.20. Use notch sensitivity $q = 1/(1 + \\sqrt{a}/\\sqrt{r})$ with Neuber's constant $\\sqrt{a} = 0.28\\text{ mm}^{1/2}$. The fully corrected endurance limit of the unnotched axle is 260 MPa and the factor of safety is 2.0. What fully reversed bending moment can the grooved section carry for infinite life?",
+    "options": [
+      "$371\\text{ N}\\cdot\\text{m}$",
+      "$408\\text{ N}\\cdot\\text{m}$",
+      "$445\\text{ N}\\cdot\\text{m}$",
+      "$817\\text{ N}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r = 2.0\\text{ mm}$; $d = 40\\text{ mm}$; $K_t = 2.20$; $\\sqrt{a} = 0.28$; $S_e = 260\\text{ MPa}$; $N = 2.0$\nFormula: $K_f = 1 + q(K_t - 1)$; $M = \\dfrac{S_e}{N K_f}\\cdot\\dfrac{\\pi d^3}{32}$\nSubstitution: $q = 1/(1 + 0.28/1.414) = 0.835$; $K_f = 2.00$; $\\pi d^3/32 = 6283\\text{ mm}^3$; $M = 260(6283)/(2.0 \\times 2.00)$\nAnswer: $M = 408\\text{ N}\\cdot\\text{m}$\n371 uses $K_t$ itself as the fatigue factor. 445 takes $K_f = qK_t$. 817 ignores the groove's stress concentration.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Fatigue: notch sensitivity (Neuber)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-059",
+    "question": "A line shaft hanger bearing has a 2.5 in bore and a 5.0 in length. The bearing material allows a unit pressure of 150 psi on the projected area and a pv value of 20,000 psi·ft/min. The shaft runs at 300 rpm. What is the allowable radial load on the bearing?",
+    "options": [
+      "1,880 lb",
+      "1,270 lb",
+      "4,000 lb",
+      "2,550 lb"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 2.5\\text{ in}$; $L = 5.0\\text{ in}$; $p_{max} = 150\\text{ psi}$; $(pv)_{max} = 20\\,000$; $N = 300\\text{ rpm}$\nFormula: $v = \\pi D N/12$; $p = W/(DL)$\nSubstitution: $v = \\pi(2.5)(300)/12 = 196.3\\text{ ft/min}$; pv limit: $p = 20\\,000/196.3 = 101.9\\text{ psi}$, below 150 psi; $W = 101.9(2.5)(5.0)$\nAnswer: $W = 1\\,270\\text{ lb}$; the pv limit governs\n1,880 lb applies only the pressure limit. 4,000 lb uses the curved surface $\\pi DL$ instead of the projected area. 2,550 lb uses the radius in the rubbing speed, doubling the pressure that the pv limit allows.",
+    "difficulty": "medium",
+    "topic": "Bearings and lubrication",
+    "reference": "Sliding bearings: unit pressure and pv limits",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-060",
+    "question": "A brass collar is clamped between two rigid washers by a steel stud that passes through it. The collar and the clamped length of the stud are both 100 mm long, and the nut has already been tightened. Stud: area 201 mm², E = 200 GPa, α = 11.7 × 10⁻⁶ /°C. Collar: area 600 mm², E = 100 GPa, α = 19.0 × 10⁻⁶ /°C. The assembly is then heated uniformly by 80°C without turning the nut, and both parts stay in contact. By how much does the tensile stress in the stud rise?",
+    "options": [
+      "117 MPa",
+      "23.4 MPa",
+      "304 MPa",
+      "69.9 MPa"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A_s = 201$, $A_b = 600\\text{ mm}^2$; $E_s = 200$, $E_b = 100\\text{ GPa}$; $\\Delta\\alpha = 7.3 \\times 10^{-6}$; $\\Delta T = 80^\\circ\\text{C}$\nFormula: $F\\left(\\dfrac{1}{A_sE_s} + \\dfrac{1}{A_bE_b}\\right) = (\\alpha_b - \\alpha_s)\\Delta T$; $\\Delta\\sigma_s = F/A_s$\nSubstitution: $F = 5.84 \\times 10^{-4}/(2.488 \\times 10^{-8} + 1.667 \\times 10^{-8}) = 14\\,060\\text{ N}$\nAnswer: $\\Delta\\sigma_s = 69.9\\text{ MPa}$\n117 MPa treats the collar as incompressible, so the stud takes all the differential strain. 23.4 MPa is the compressive stress rise in the collar. 304 MPa is $E_s\\alpha_b\\Delta T$, as if the stud alone were held against the brass expansion.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Thermal stresses in compound members",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-061",
+    "question": "A water line must carry 500 gal/min at a velocity no higher than 7.0 ft/s and a pressure of 900 psig. The wall must satisfy Barlow's formula $t = pD_o/(2S)$ with S = 9,000 psi (no other allowances). Available pipe (nominal size and schedule: outside diameter, inside diameter, wall, all in inches): 5 in sch 40: 5.563, 5.047, 0.258; 5 in sch 80: 5.563, 4.813, 0.375; 6 in sch 40: 6.625, 6.065, 0.280; 6 in sch 80: 6.625, 5.761, 0.432; 8 in sch 80: 8.625, 7.625, 0.500. Using 1 ft³/s = 448.8 gal/min, what is the inside diameter of the smallest listed pipe that satisfies both requirements?",
+    "options": [
+      "5.761 in",
+      "6.065 in",
+      "4.813 in",
+      "7.625 in"
+    ],
+    "answer": 0,
+    "explanation": "Given: $Q = 500\\text{ gal/min}$; $v \\le 7.0\\text{ ft/s}$; $p = 900\\text{ psi}$; $S = 9\\,000\\text{ psi}$\nFormula: $D_i \\ge \\sqrt{4Q/(\\pi v)}$; $t \\ge pD_o/(2S)$\nSubstitution: $Q = 1.114\\text{ ft}^3\\text{/s}$, so $D_i \\ge 0.450\\text{ ft} = 5.40\\text{ in}$; 6 in sch 40 needs $t = 0.331 > 0.280$; 6 in sch 80 needs 0.331 and has 0.432\nAnswer: 6 in schedule 80, inside diameter $5.761\\text{ in}$\n6.065 in checks flow area but not the wall. 4.813 in is the smallest pipe that passes Barlow but is too small for the flow. 7.625 in passes both but is not the smallest.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Pipe sizing: continuity and Barlow's formula",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-062",
+    "question": "The journal bearing on a turbine pedestal has a 150.00 mm journal in a 150.18 mm bore. For its running condition, the design chart gives a minimum film thickness ratio $h_0/c = 0.32$, where c is the radial clearance. The film must be at least three times the sum of the surface roughness heights of the journal (2.0 μm) and the bearing (4.0 μm). By how much does the minimum film thickness exceed this limit?",
+    "options": [
+      "22.8 μm",
+      "39.6 μm",
+      "10.8 μm",
+      "43.2 μm"
+    ],
+    "answer": 2,
+    "explanation": "Given: $d = 150.00$, $D = 150.18\\text{ mm}$; $h_0/c = 0.32$; roughness 2.0 and 4.0 μm\nFormula: $c = (D - d)/2$; $h_0 = c - e = 0.32c$; limit $= 3(R_j + R_b)$\nSubstitution: $c = 90\\ \\mu\\text{m}$; $h_0 = 28.8\\ \\mu\\text{m}$, so eccentricity $e = 61.2\\ \\mu\\text{m}$; limit $= 18\\ \\mu\\text{m}$\nAnswer: margin $= 28.8 - 18 = 10.8\\ \\mu\\text{m}$\n22.8 μm leaves out the factor of three. 39.6 μm uses the diametral clearance as c. 43.2 μm takes the eccentricity as the film thickness.",
+    "difficulty": "hard",
+    "topic": "Bearings and lubrication",
+    "reference": "Hydrodynamic journal bearings: minimum film thickness",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "caption": "Turbine pedestal journal bearing",
+      "layout": {
+        "kind": "journal",
+        "labels": {
+          "load": "W",
+          "d": "150.00 mm",
+          "clearance": "Bore 150.18 mm"
+        }
+      }
+    }
+  }
+]
