@@ -631,5 +631,595 @@
     "topic": "Kinematics, mechanisms, cams and gear trains",
     "reference": "Cam follower motion laws",
     "category": "theory"
+  },
+  {
+    "id": "mdsp-019",
+    "question": "The displacement diagram of a cam follower is shown. Each rise and return curve is the projection, on the lift axis, of a point moving at constant angular speed around a semicircle whose diameter equals the lift. What is the velocity of the follower at cam angles of 60° and 240°, the middle of the rise and of the return?",
+    "options": [
+      "It reaches its largest magnitude at both angles",
+      "It is zero at both angles while the follower reverses",
+      "It reaches its largest magnitude at 60° but is zero at 240°",
+      "It equals the average rise velocity at both angles"
+    ],
+    "answer": 0,
+    "explanation": "The construction described is simple harmonic motion, whose velocity follows a half sine wave: zero at the start and end of each stroke and largest at mid-stroke, on the rise and on the return alike.\nThe velocity is zero at the ends of the strokes, not the middle. The return is as much a harmonic stroke as the rise, only with opposite sign. The peak of harmonic motion is $\\pi/2$ times the average velocity, not equal to it.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam displacement diagrams",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Cam angle (°)",
+      "yLabel": "Lift (mm)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0.43
+            ],
+            [
+              20,
+              1.67
+            ],
+            [
+              30,
+              3.66
+            ],
+            [
+              40,
+              6.25
+            ],
+            [
+              50,
+              9.26
+            ],
+            [
+              60,
+              12.5
+            ],
+            [
+              70,
+              15.74
+            ],
+            [
+              80,
+              18.75
+            ],
+            [
+              90,
+              21.34
+            ],
+            [
+              100,
+              23.33
+            ],
+            [
+              110,
+              24.57
+            ],
+            [
+              120,
+              25.0
+            ],
+            [
+              180,
+              25
+            ],
+            [
+              190,
+              24.57
+            ],
+            [
+              200,
+              23.33
+            ],
+            [
+              210,
+              21.34
+            ],
+            [
+              220,
+              18.75
+            ],
+            [
+              230,
+              15.74
+            ],
+            [
+              240,
+              12.5
+            ],
+            [
+              250,
+              9.26
+            ],
+            [
+              260,
+              6.25
+            ],
+            [
+              270,
+              3.66
+            ],
+            [
+              280,
+              1.67
+            ],
+            [
+              290,
+              0.43
+            ],
+            [
+              300,
+              0.0
+            ],
+            [
+              360,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mdsp-020",
+    "question": "A radial roller follower jams in its guide because the pressure angle during the rise is too high. The lift, the rise angle and the motion law must stay as they are. Which change reduces the pressure angle?",
+    "options": [
+      "Increase the radius of the base circle",
+      "Reduce the radius of the base circle",
+      "Increase the rotational speed of the cam",
+      "Stiffen the spring that loads the follower"
+    ],
+    "answer": 0,
+    "explanation": "$\\tan\\alpha = (ds/d\\theta)/(R_b + R_r + s)$ for a radial follower, so a larger base circle lowers the pressure angle without touching the motion.\nA smaller base circle makes the profile steeper and raises the angle. Speed changes forces but not the geometry of the profile. A stiffer spring adds load on the contact and the guide while the angle stays the same.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam pressure angle",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mdsp-021",
+    "question": "A cam drives a radial flat-faced follower through a $20\\text{ mm}$ rise in $90^\\circ$ and a $20\\text{ mm}$ return in $120^\\circ$ of rotation, both with simple harmonic motion. The contact point shifts from the follower axis by $ds/d\\theta$ ($\\theta$ in radians). Ignoring any clearance, what is the minimum length of the follower face along the direction of sliding?",
+    "options": [
+      "$35.0\\text{ mm}$",
+      "$40.0\\text{ mm}$",
+      "$20.0\\text{ mm}$",
+      "$50.9\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h = 20\\text{ mm}$, rise angle $\\pi/2$, return angle $2\\pi/3$\nFormula: $(ds/d\\theta)_{max} = \\pi h/(2\\beta)$; face length $=$ offset on the rise $+$ offset on the return\nSubstitution: $\\pi(20)/(2 \\times \\pi/2) = 20.0$; $\\pi(20)/(2 \\times 2\\pi/3) = 15.0$; sum $= 35.0$\nAnswer: length $= 35.0\\text{ mm}$\n$40.0\\text{ mm}$ doubles the rise value, using a symmetrical face for both sides. $20.0\\text{ mm}$ allows for the rise side only. $50.9\\text{ mm}$ takes a uniform-acceleration peak, $2h/\\beta$, on both sides of the rise.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Flat-faced follower: minimum face length",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-022",
+    "question": "In the gear train shown, gear A (18 teeth) is the driver at 1750 rpm and meshes with B (54 teeth). Gear C (20 teeth) is keyed to the same shaft as B and drives D (60 teeth). What is the speed of D?",
+    "options": [
+      "$194\\text{ rpm}$",
+      "$525\\text{ rpm}$",
+      "$15{,}750\\text{ rpm}$",
+      "$1{,}750\\text{ rpm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $T_A = 18$, $T_B = 54$, $T_C = 20$, $T_D = 60$\nFormula: $N_D/N_A = (T_A T_C)/(T_B T_D)$\nSubstitution: $N_D = 1750(18)(20)/(54 \\times 60)$\nAnswer: $N_D = 194\\text{ rpm}$, same direction as A\n$525\\text{ rpm}$ treats B and C as idlers, using $T_A/T_D$. $15{,}750\\text{ rpm}$ inverts both pairs, stepping the speed up. $1{,}750\\text{ rpm}$ inverts the second pair only.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Compound gear trains",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 18,
+            "label": "A: 18T"
+          },
+          {
+            "size": 54,
+            "label": "B: 54T"
+          },
+          {
+            "size": 20,
+            "label": "C: 20T",
+            "onShaft": true
+          },
+          {
+            "size": 60,
+            "label": "D: 60T"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-023",
+    "question": "In the train shown, a 24-tooth driver turns a 72-tooth gear through a 36-tooth idler. If the idler is replaced by a 48-tooth idler and the shaft centers are moved to suit, what changes in the output?",
+    "options": [
+      "Neither its speed nor its direction changes",
+      "Its speed falls, and its direction stays the same",
+      "Its speed rises, and its direction stays the same",
+      "Its direction reverses, but its speed stays the same"
+    ],
+    "answer": 0,
+    "explanation": "The idler teeth cancel: $N_{out}/N_{in} = (24/T_i)(T_i/72) = 24/72$. One idler gives the output the same direction as the driver whatever its size.\nThe speed can neither fall nor rise because the idler size drops out of the ratio. The direction depends on the number of idlers, which is still one.",
+    "difficulty": "easy",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Gear trains: idler gears",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 24,
+            "label": "Driver 24T"
+          },
+          {
+            "size": 36,
+            "label": "Idler 36T"
+          },
+          {
+            "size": 72,
+            "label": "Output 72T"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-024",
+    "question": "A two-stage compound reducer must have an overall speed ratio of exactly 18 to 1. The first stage has a 16-tooth pinion driving a 64-tooth gear, and the pinion of the second stage has 18 teeth. How many teeth must the last gear have?",
+    "options": [
+      "$81$",
+      "$324$",
+      "$252$",
+      "$72$"
+    ],
+    "answer": 0,
+    "explanation": "Given: overall ratio 18, stage 1 ratio $64/16 = 4$, second pinion 18 teeth\nFormula: $i = i_1 i_2$, $T_D = i_2 T_C$\nSubstitution: $i_2 = 18/4 = 4.5$; $T_D = 4.5(18)$\nAnswer: $T_D = 81$ teeth\n$324$ applies the overall ratio to the second pinion, ignoring stage 1. $252$ subtracts the first ratio from the overall ratio, $(18 - 4)(18)$. $72$ repeats the first-stage ratio of 4 for the second stage.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Compound gear trains",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-025",
+    "question": "A hand winch lifts $6\\text{ kN}$ on a rope wound on a drum of $125\\text{ mm}$ radius. A $350\\text{ mm}$ crank drives the drum through two gear reductions of 3 to 1 and 4 to 1. If the overall efficiency is 75%, what force must be applied at the crank handle?",
+    "options": [
+      "$238\\text{ N}$",
+      "$179\\text{ N}$",
+      "$408\\text{ N}$",
+      "$476\\text{ N}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $W = 6000\\text{ N}$, $r_d = 125\\text{ mm}$, $R = 350\\text{ mm}$, ratios 3 and 4, $\\eta = 0.75$\nFormula: $F R (i_1 i_2)\\eta = W r_d$\nSubstitution: $F = 6000(125)/(350 \\times 12 \\times 0.75)$\nAnswer: $F = 238\\text{ N}$\n$179\\text{ N}$ is the ideal force, with the efficiency left out. $408\\text{ N}$ adds the two ratios (7) instead of multiplying them. $476\\text{ N}$ uses the drum diameter as its radius.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Gear trains: mechanical advantage",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-026",
+    "question": "In the planetary set shown, the sun has 24 teeth, each planet 18 teeth and the ring 60 teeth. The ring is held and the sun turns at 1200 rpm. What is the speed of the planet carrier (arm)?",
+    "options": [
+      "$343\\text{ rpm}$",
+      "$480\\text{ rpm}$",
+      "$857\\text{ rpm}$",
+      "$686\\text{ rpm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $S = 24$, $R = 60$, $n_R = 0$, $n_S = 1200\\text{ rpm}$\nFormula: $(n_R - n_a)/(n_S - n_a) = -S/R$, giving $n_a = n_S S/(S+R)$\nSubstitution: $n_a = 1200(24)/84$\nAnswer: $n_a = 343\\text{ rpm}$, same direction as the sun\n$480\\text{ rpm}$ applies the fixed-axis train value $S/R$ directly. $857\\text{ rpm}$ is the arm speed with the sun held and the ring driving. $686\\text{ rpm}$ replaces the ring by the planet in the denominator.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Planetary gear trains",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "planetary",
+        "sun": 24,
+        "planet": 18,
+        "ring": 60,
+        "labels": {
+          "sun": "Sun 24T",
+          "planet": "Planet 18T",
+          "ring": "Ring 60T (fixed)",
+          "arm": "Arm"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-027",
+    "question": "A planetary set has a 32-tooth sun held stationary, 24-tooth planets and an 80-tooth ring that is driven at 700 rpm. At what speed does the arm carrying the planets turn?",
+    "options": [
+      "$500\\text{ rpm}$",
+      "$200\\text{ rpm}$",
+      "$1{,}167\\text{ rpm}$",
+      "$538\\text{ rpm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $S = 32$, $R = 80$, $n_S = 0$, $n_R = 700\\text{ rpm}$\nFormula: $(n_R - n_a)/(0 - n_a) = -S/R$, giving $n_a = n_R R/(R+S)$\nSubstitution: $n_a = 700(80)/112$\nAnswer: $n_a = 500\\text{ rpm}$\n$200\\text{ rpm}$ is the formula for a fixed ring with the sun driving, $S/(S+R)$. $1{,}167\\text{ rpm}$ subtracts the sun teeth, a sign error for the external mesh. $538\\text{ rpm}$ uses the planet teeth in place of the sun teeth.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Planetary gear trains",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-028",
+    "question": "A planetary set has a 30-tooth sun, 21-tooth planets and a 72-tooth ring. The sun turns clockwise at 900 rpm while the arm is driven counterclockwise at 200 rpm. What is the speed of the ring?",
+    "options": [
+      "$658\\text{ rpm}$",
+      "$92\\text{ rpm}$",
+      "$258\\text{ rpm}$",
+      "$575\\text{ rpm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: clockwise positive: $n_S = +900$, $n_a = -200$; $S = 30$, $R = 72$\nFormula: $(n_R - n_a)/(n_S - n_a) = -S/R$\nSubstitution: $n_R = -200 - (30/72)(900 - (-200)) = -658\\text{ rpm}$\nAnswer: $n_R = 658\\text{ rpm}$ counterclockwise\n$92\\text{ rpm}$ takes the arm speed as positive in the relative sun speed, $900 - 200$, and keeps the arm term positive. $258\\text{ rpm}$ uses a positive train value, as for an internal pair alone. $575\\text{ rpm}$ uses the absolute sun speed and adds the arm speed in magnitude.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Planetary gear trains",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-029",
+    "question": "A planetary reducer with a fixed 100-tooth ring is driven through its 40-tooth sun by a $15\\text{ kW}$ motor at 1450 rpm, and the arm is the output. If the efficiency is 97%, what torque does the arm deliver?",
+    "options": [
+      "$335\\text{ N}\\cdot\\text{m}$",
+      "$240\\text{ N}\\cdot\\text{m}$",
+      "$346\\text{ N}\\cdot\\text{m}$",
+      "$96\\text{ N}\\cdot\\text{m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 15\\text{ kW}$, $n_S = 1450\\text{ rpm}$, $S = 40$, $R = 100$, $\\eta = 0.97$\nFormula: $T_S = 9550P/n$; $i = 1 + R/S$; $T_a = \\eta i T_S$\nSubstitution: $T_S = 98.8$; $i = 3.5$; $T_a = 0.97(3.5)(98.8)$\nAnswer: $T_a = 335\\text{ N}\\cdot\\text{m}$\n$240\\text{ N}\\cdot\\text{m}$ uses the ratio $R/S$, that of an ordinary train. $346\\text{ N}\\cdot\\text{m}$ omits the efficiency. $96\\text{ N}\\cdot\\text{m}$ applies no speed ratio at all.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Planetary gear trains: torque",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-030",
+    "question": "A planetary set has a 36-tooth sun, an 84-tooth ring that is fixed and equally spaced planets of equal size. The sun turns at 1000 rpm. What is the absolute rotational speed of each planet about its own axis?",
+    "options": [
+      "$750\\text{ rpm}$",
+      "$1{,}050\\text{ rpm}$",
+      "$1{,}500\\text{ rpm}$",
+      "$300\\text{ rpm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $S = 36$, $R = 84$, $n_S = 1000$, $n_R = 0$\nFormula: $P = (R - S)/2$; $n_a = n_S S/(S+R)$; $(n_P - n_a)/(n_S - n_a) = -S/P$\nSubstitution: $P = 24$; $n_a = 300$; $n_P = 300 - (36/24)(700) = -750$\nAnswer: $n_P = 750\\text{ rpm}$, opposite to the sun\n$1{,}050\\text{ rpm}$ is the planet speed relative to the arm, not the absolute speed. $1{,}500\\text{ rpm}$ treats the planet as meshing with a sun on a fixed axis. $300\\text{ rpm}$ is the speed of the arm.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Planetary gear trains",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "planetary",
+        "sun": 36,
+        "planet": 24,
+        "ring": 84,
+        "labels": {
+          "sun": "Sun 36T",
+          "ring": "Ring 84T (fixed)",
+          "planet": "Planet",
+          "arm": "Arm"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-031",
+    "question": "In a reverted gear train the input and output shafts are coaxial. The first stage, module $3\\text{ mm}$, is a 24-tooth pinion driving a 72-tooth gear. The second stage, module $4\\text{ mm}$, has a 16-tooth pinion on the intermediate shaft. What is the overall speed reduction?",
+    "options": [
+      "$10.50$",
+      "$15.00$",
+      "$9.00$",
+      "$6.50$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $m_1 = 3$, $m_2 = 4$, $T_A = 24$, $T_B = 72$, $T_C = 16$\nFormula: coaxial shafts: $m_1(T_A + T_B) = m_2(T_C + T_D)$; $i = (T_B/T_A)(T_D/T_C)$\nSubstitution: $3(96) = 4(16 + T_D)$ gives $T_D = 56$; $i = 3 \\times 56/16$\nAnswer: $i = 10.50$\n$15.00$ equates tooth sums, ignoring the different modules, which gives 80 teeth. $9.00$ assumes the second stage repeats the first ratio. $6.50$ adds the two stage ratios instead of multiplying them.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Reverted gear trains",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 24,
+            "label": "24T, m = 3"
+          },
+          {
+            "size": 72,
+            "label": "72T"
+          },
+          {
+            "size": 16,
+            "label": "16T, m = 4",
+            "onShaft": true
+          },
+          {
+            "size": 56,
+            "label": "T = ?"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-032",
+    "question": "The pinion of the internal gear set shown turns clockwise, and both shafts are on fixed axes. How does the ring gear turn?",
+    "options": [
+      "Clockwise, more slowly than the pinion",
+      "Counterclockwise, more slowly than the pinion",
+      "Clockwise, faster than the pinion turns",
+      "Counterclockwise, faster than the pinion turns"
+    ],
+    "answer": 0,
+    "explanation": "An internal mesh keeps the direction of rotation, and the ring has more teeth than the pinion, so it turns more slowly.\nCounterclockwise rotation would come from an external mesh. The ring can only turn faster than the pinion if it had fewer teeth, which an internal ring around the pinion cannot.",
+    "difficulty": "easy",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Gear trains: internal gears",
+    "category": "theory",
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 18,
+            "label": "Pinion 18T"
+          },
+          {
+            "size": 72,
+            "label": "Ring 72T"
+          }
+        ],
+        "internal": true
+      }
+    }
+  },
+  {
+    "id": "mdsp-033",
+    "question": "A six-slot external Geneva drive indexes a turntable. The driver with one pin turns steadily at 40 rpm. How long does the turntable dwell during each revolution of the driver?",
+    "options": [
+      "$1.00\\text{ s}$",
+      "$0.50\\text{ s}$",
+      "$1.25\\text{ s}$",
+      "$0.75\\text{ s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n = 6$ slots, $N = 40\\text{ rpm}$\nFormula: motion angle of the driver $= 180^\\circ(n-2)/n$; dwell is the rest of $360^\\circ$\nSubstitution: motion $120^\\circ$, dwell $240^\\circ$; period $60/40 = 1.5\\text{ s}$\nAnswer: dwell $= 1.00\\text{ s}$\n$0.50\\text{ s}$ is the indexing time itself. $1.25\\text{ s}$ assumes the driver moves the wheel for only one sixth of a turn, $60^\\circ$. $0.75\\text{ s}$ assumes motion and dwell are equal.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Mechanisms: Geneva drive",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-034",
+    "question": "In the toggle press shown, the two links are equal and each makes $6^\\circ$ with the line joining the fixed pivot A and the slider C. A force of $500\\text{ N}$ is applied at joint B, perpendicular to line AC. Neglecting friction, what pressing force is developed at C?",
+    "options": [
+      "$2{,}379\\text{ N}$",
+      "$4{,}757\\text{ N}$",
+      "$251\\text{ N}$",
+      "$105\\text{ N}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = 500\\text{ N}$, $\\alpha = 6^\\circ$\nFormula: each link carries $Q = F/(2\\sin\\alpha)$; $P = Q\\cos\\alpha = F/(2\\tan\\alpha)$\nSubstitution: $P = 500/(2\\tan 6^\\circ)$\nAnswer: $P = 2{,}379\\text{ N}$\n$4{,}757\\text{ N}$ drops the factor 2, as if one link took all of $F$. $251\\text{ N}$ divides by $2\\cos\\alpha$ instead of $2\\tan\\alpha$. $105\\text{ N}$ inverts the ratio and multiplies by $2\\tan\\alpha$.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Mechanisms: toggle joint",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "linkage",
+        "joints": [
+          {
+            "id": "A",
+            "x": 0,
+            "y": 0,
+            "kind": "ground"
+          },
+          {
+            "id": "B",
+            "x": 198.9,
+            "y": 52.3
+          },
+          {
+            "id": "C",
+            "x": 397.8,
+            "y": 0,
+            "kind": "slider"
+          }
+        ],
+        "links": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B",
+            "label": "6°"
+          }
+        ],
+        "arrows": [
+          {
+            "at": "B",
+            "dir": "down",
+            "label": "500 N"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mdsp-035",
+    "question": "A pinion of module $2.5\\text{ mm}$ with 20 teeth turns at 45 rpm and drives a rack that carries a machine table. What is the table speed?",
+    "options": [
+      "$118\\text{ mm/s}$",
+      "$38\\text{ mm/s}$",
+      "$236\\text{ mm/s}$",
+      "$59\\text{ mm/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $m = 2.5\\text{ mm}$, $T = 20$, $N = 45\\text{ rpm}$\nFormula: $v = \\pi D N/60$ with $D = mT$\nSubstitution: $D = 50\\text{ mm}$; $v = \\pi(50)(45)/60$\nAnswer: $v = 118\\text{ mm/s}$\n$38\\text{ mm/s}$ leaves out $\\pi$. $236\\text{ mm/s}$ takes $D$ as the radius in $v = r\\omega$, doubling the speed. $59\\text{ mm/s}$ uses the pitch radius in place of the diameter in $\\pi D N$.",
+    "difficulty": "easy",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Gear kinematics: rack and pinion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-036",
+    "question": "A slider moves outward along a straight slotted arm at a constant $1.5\\text{ m/s}$ relative to the arm while the arm turns steadily at $8\\text{ rad/s}$ about a fixed pivot. What is the magnitude of the slider acceleration when it is $0.25\\text{ m}$ from the pivot?",
+    "options": [
+      "$28.8\\text{ m/s}^2$",
+      "$40.0\\text{ m/s}^2$",
+      "$20.0\\text{ m/s}^2$",
+      "$24.0\\text{ m/s}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\omega = 8\\text{ rad/s}$, $v_{rel} = 1.5\\text{ m/s}$, $r = 0.25\\text{ m}$\nFormula: $a_r = -r\\omega^2$, Coriolis $a_c = 2\\omega v_{rel}$ at right angles, $a = \\sqrt{a_r^2 + a_c^2}$\nSubstitution: $a_r = 16$, $a_c = 24\\text{ m/s}^2$\nAnswer: $a = 28.8\\text{ m/s}^2$\n$40.0\\text{ m/s}^2$ adds the two perpendicular components as numbers. $20.0\\text{ m/s}^2$ leaves out the factor 2 in the Coriolis term. $24.0\\text{ m/s}^2$ is the Coriolis component alone.",
+    "difficulty": "hard",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kinematics: Coriolis acceleration",
+    "category": "problem",
+    "math": true
   }
 ]

@@ -128,3 +128,99 @@ def mdsp_017():
         y += v * step + acc * step * step / 2
         v += acc * step
     return y
+
+
+def _train(*pairs):
+    w = 1.0
+    for driver, driven in pairs:
+        w *= -driver / driven
+    return w
+
+
+def _planet(S, R, ns=None, nr=None, na=None):
+    """Willis: solve ns*S + nr*R = na*(S+R) for the missing speed."""
+    if na is None:
+        return (ns * S + nr * R) / (S + R)
+    if nr is None:
+        return (na * (S + R) - ns * S) / R
+    return (na * (S + R) - nr * R) / S
+
+
+def mdsp_021():
+    total = 0.0
+    for beta in (rad(90), rad(120)):
+        s = lambda t: 10 * (1 - cos(pi * t / beta))
+        total += _max(lambda t: _d(s, t), 0, beta)
+    return total
+
+
+def mdsp_022():
+    return abs(1750 * _train((18, 54), (20, 60)))
+
+
+def mdsp_024():
+    for td in range(1, 500):
+        if abs(1 / _train((16, 64), (18, td)) - 18) < 1e-9:
+            return td
+
+
+def mdsp_025():
+    turns_out = 1 / (3 * 4)               # drum turns per handle turn
+    work_out = 6000 * 2 * pi * 0.125 * turns_out
+    return work_out / 0.75 / (2 * pi * 0.35)
+
+
+def mdsp_026():
+    return _planet(24, 60, ns=1200, nr=0)
+
+
+def mdsp_027():
+    return _planet(32, 80, ns=0, nr=700)
+
+
+def mdsp_028():
+    return abs(_planet(30, 72, ns=900, na=-200))
+
+
+def mdsp_029():
+    w_in = 1450 * 2 * pi / 60
+    w_out = _planet(40, 100, ns=1450, nr=0) * 2 * pi / 60
+    assert w_out < w_in
+    return 0.97 * 15000 / w_out
+
+
+def mdsp_030():
+    planet = (84 - 36) / 2
+    arm = _planet(36, 84, ns=1000, nr=0)
+    # ring is fixed: planet rolls inside it
+    return abs(arm + (84 / planet) * (0 - arm))
+
+
+def mdsp_031():
+    for td in range(1, 400):
+        if 3 * (24 + 72) == 4 * (16 + td):
+            return abs(1 / _train((24, 72), (16, td)))
+
+
+def mdsp_033():
+    n = 6
+    centre = 1 / sin(pi / n)                # crank radius 1
+    engaged = 2 * atan(centre * cos(pi / n))
+    return (1 - engaged / (2 * pi)) * 60 / 40
+
+
+def mdsp_034():
+    link, F = 1.0, 500
+    half_span = lambda h: sqrt(link * link - h * h)
+    h = sin(rad(6))
+    # virtual work: F dh = P d(AC), AC = 2 half_span
+    return F / abs(_d(lambda x: 2 * half_span(x), h, 1e-7))
+
+
+def mdsp_035():
+    return pi * 2.5 * 20 * 45 / 60
+
+
+def mdsp_036():
+    z = lambda t: (0.25 + 1.5 * t) * cmath.exp(1j * 8 * t)
+    return abs(_d2(z, 0.0))
