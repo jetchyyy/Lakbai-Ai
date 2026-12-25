@@ -207,9 +207,8 @@ def mema_036():
 
 
 def mema_038():
-    f = lambda x: sqrt(3 * x + 1) - sqrt(x - 1) - 2
-    assert abs(f(1)) < 1e-12
-    return 1 + _bisect(f, 3, 20)
+    f = lambda x: log10(x ** log10(x)) - log10(x ** 3 / 100)
+    return _bisect(f, 31, 300) - _bisect(f, 3, 31)
 
 
 def mema_039():
