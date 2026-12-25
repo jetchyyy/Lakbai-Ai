@@ -1,0 +1,288 @@
+[
+  {
+    "id": "ippe-b02-001",
+    "question": "A supply fan feeds two diffusers from junction J, as sketched. Both ducts lose $1.1\\text{ Pa}$ per metre. The long run to outlet A is $36\\text{ m}$, its air moves at $5\\text{ m/s}$, and its elbows have a total loss coefficient of $0.60$. The short run to outlet B is $14\\text{ m}$, its air moves at $6\\text{ m/s}$, and its takeoff has a loss coefficient of $0.90$. Diffusers A and B need total pressures of $45\\text{ Pa}$ and $30\\text{ Pa}$ at their inlets. Coefficients apply to the velocity pressure of their own duct, air density is $1.2\\text{ kg/m}^3$, and the total pressure at J is set to just satisfy run A. How much total pressure must the damper in run B destroy?",
+    "options": [
+      "$28.8\\text{ Pa}$",
+      "$19.8\\text{ Pa}$",
+      "$13.8\\text{ Pa}$",
+      "$48.2\\text{ Pa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: A: $36\\text{ m}$, $5\\text{ m/s}$, $C = 0.60$, diffuser $45\\text{ Pa}$; B: $14\\text{ m}$, $6\\text{ m/s}$, $C = 0.90$, diffuser $30\\text{ Pa}$; $1.1\\text{ Pa/m}$\nFormula: $p_J = f L + C\\dfrac{\\rho V^2}{2} + p_{\\text{diffuser}}$; damper $= p_J - p_{B,\\text{needed}}$\nSubstitution: $p_J = 1.1(36) + 0.60(15.0) + 45 = 93.6\\text{ Pa}$; run B needs $1.1(14) + 0.90(21.6) + 30 = 64.8\\text{ Pa}$\nAnswer: damper loss $= 93.6 - 64.8 = 28.8\\text{ Pa}$\n48.2 Pa leaves out the takeoff loss of run B. 13.8 Pa compares only the duct losses and ignores that the two diffusers need different pressures. 19.8 Pa leaves out the elbow loss of run A.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Duct balancing: equal total pressure from the junction on every run",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "caption": "Supply duct layout (not to scale)",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [],
+        "nodes": [
+          {
+            "id": "J",
+            "x": 0,
+            "elev": 3,
+            "label": "J (from fan)"
+          },
+          {
+            "id": "A",
+            "x": 10,
+            "elev": 5,
+            "label": "A: needs 45 Pa"
+          },
+          {
+            "id": "B",
+            "x": 8,
+            "elev": 0,
+            "label": "B: needs 30 Pa"
+          }
+        ],
+        "pipes": [
+          {
+            "from": "J",
+            "to": "A",
+            "label": "36 m, elbows C = 0.60"
+          },
+          {
+            "from": "J",
+            "to": "B",
+            "label": "14 m, damper, takeoff C = 0.90"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-b02-002",
+    "question": "A dust collector is tested with both gas flows corrected to the same temperature and pressure. Gas enters at $15\\text{ m}^3\\text{/s}$ carrying $6.0\\text{ g/m}^3$ of dust. Because of air leaking into the casing, gas leaves at $18\\text{ m}^3\\text{/s}$ carrying $0.90\\text{ g/m}^3$. The leaking air is dust-free. What is the true collection efficiency?",
+    "options": [
+      "$87.5\\%$",
+      "$85.0\\%$",
+      "$70.8\\%$",
+      "$82.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: inlet $15\\text{ m}^3\\text{/s}$ at $6.0\\text{ g/m}^3$; outlet $18\\text{ m}^3\\text{/s}$ at $0.90\\text{ g/m}^3$\nFormula: $\\eta = 1 - \\dfrac{c_o Q_o}{c_i Q_i}$ (dust mass rates)\nSubstitution: in $= 6.0(15) = 90\\text{ g/s}$; out $= 0.90(18) = 16.2\\text{ g/s}$\nAnswer: $\\eta = 1 - 16.2/90 = 82.0\\%$\n85.0% compares concentrations only, so the dilution by leaked air looks like collection. 87.5% swaps the two gas flows. 70.8% takes the concentration efficiency and then multiplies it by the flow ratio 15/18.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Particulate collector mass balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-003",
+    "question": "Under the DOLE Occupational Safety and Health Standards, a refrigeration tank of $100\\text{ L}$ can be valved off from the rest of its system. Which overpressure protection satisfies the rule for this tank?",
+    "options": [
+      "Two relief valves in parallel on a three-way valve",
+      "Two fusible plugs piped to separate discharge lines",
+      "A single pressure relief device or a fusible plug",
+      "A rupture disc in series with a spring relief valve"
+    ],
+    "answer": 2,
+    "explanation": "The rule for a refrigeration tank of $140\\text{ L}$ or less that can be valved off asks for a pressure relief device or a fusible plug, so one of either is enough.\nPaired relief valves on a three-way valve, a disc in series with a valve and two separate plugs all ask for more than this small tank needs under the rule.",
+    "difficulty": "easy",
+    "topic": "Refrigeration",
+    "reference": "PME-073 (OSHS Rule 1176.07)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-004",
+    "question": "Why does a gas turbine combustor run with far more excess air than a boiler furnace burning the same fuel?",
+    "options": [
+      "To keep the compressor operating well away from its surge line",
+      "To keep the flame in the primary zone from blowing out at part load",
+      "To meet the minimum oxygen content that stack rules set for exhaust",
+      "To keep the turbine inlet gas within what the blades can withstand"
+    ],
+    "answer": 3,
+    "explanation": "Burning near the stoichiometric ratio would give gas far hotter than the blade metal can survive, so most of the air is used to dilute and cool the combustion products.\nVery lean mixtures make flame stability worse, not better, which is why the primary zone is kept near stoichiometric. Stack rules limit pollutants rather than demand a high oxygen content. Surge margin is set by compressor matching and bleed or vane control, not by the fuel ratio.",
+    "difficulty": "easy",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Brayton cycle: turbine inlet temperature limit",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-005",
+    "question": "A plant firing high-sulfur fuel oil plans a larger economizer so flue gas leaves at $110^\\circ\\text{C}$ instead of $170^\\circ\\text{C}$. Feedwater enters the economizer at $60^\\circ\\text{C}$, and the water dew point of the flue gas is $48^\\circ\\text{C}$. Which limit actually controls this plan?",
+    "options": [
+      "No limit yet, because gas and tubes both stay above the water dew point of the gas",
+      "Oil ash fusing on the new tubes, since cooler gas lets deposits soften and stick",
+      "Sulfuric acid condensing on cold-end tubes that sit near feedwater temperature",
+      "Water condensing in the stack, since gas at this temperature loses its buoyancy"
+    ],
+    "answer": 2,
+    "explanation": "Sulfur trioxide forms sulfuric acid vapor whose dew point is well above 100 °C for a high-sulfur oil, far above the water dew point. The tube wall is close to the water temperature, so acid condenses on the cold end and corrodes it unless the feedwater is preheated.\nStaying above the water dew point does not protect against acid. Ash softens at high temperature, so cooler gas does not cause fusion. Gas at 110 °C is still far above the water dew point and still gives draft, so water condensation in the stack is not the controlling limit.",
+    "difficulty": "hard",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Cold-end corrosion: sulfuric acid dew point",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-006",
+    "question": "A two-stage reciprocating compressor takes in $500\\text{ cfm}$ of air at $14.7\\text{ psia}$ and $70^\\circ\\text{F}$ and delivers it at $132.3\\text{ psia}$. The intercooler works at $44.1\\text{ psia}$ but returns the air to the second stage at $100^\\circ\\text{F}$. Both stages compress with $n = 1.30$. Neglect clearance, pressure drop and mechanical losses. What total indicated horsepower do the two stages need?",
+    "options": [
+      "$82.5\\text{ hp}$",
+      "$80.2\\text{ hp}$",
+      "$97.4\\text{ hp}$",
+      "$91.8\\text{ hp}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V_1 = 500\\text{ cfm}$, $p_1 = 14.7$, $p_x = 44.1$, $p_2 = 132.3\\text{ psia}$; $T_1 = 530^\\circ\\text{R}$, $T_3 = 560^\\circ\\text{R}$; $n = 1.30$\nFormula: $W_1 = \\dfrac{n}{n-1}p_1V_1\\left[\\left(\\dfrac{p_x}{p_1}\\right)^{(n-1)/n} - 1\\right]$; $W_2 = W_1\\dfrac{T_3}{T_1}$ (same pressure ratio and mass)\nSubstitution: $W_1 = 4.333(14.7)(144)(500)(3^{0.2308} - 1)/33\\,000 = 40.1\\text{ hp}$; $W_2 = 40.1(560/530) = 42.4\\text{ hp}$\nAnswer: $W = 82.5\\text{ hp}$, about $2.3\\text{ hp}$ more than with ideal intercooling to $70^\\circ\\text{F}$\n80.2 hp is the ideal intercooled case, with the second stage starting at 70°F. 91.8 hp compresses in one stage with no intercooling. 97.4 hp scales the second stage by 100/70 using Fahrenheit instead of absolute temperature.",
+    "difficulty": "hard",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Two-stage polytropic compression with imperfect intercooling",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "Pv",
+      "caption": "Two-stage compression (sketch)",
+      "states": [
+        {
+          "id": "1",
+          "x": 9,
+          "y": 1.4,
+          "label": "14.7 psia, 70°F"
+        },
+        {
+          "id": "2",
+          "x": 4.9,
+          "y": 4
+        },
+        {
+          "id": "3",
+          "x": 4,
+          "y": 4,
+          "label": "100°F"
+        },
+        {
+          "id": "4",
+          "x": 2.2,
+          "y": 8.2,
+          "label": "132.3 psia"
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "bulge": "down"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "label": "intercooler, 44.1 psia"
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "bulge": "down"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-007",
+    "question": "A canopy hood hangs $0.90\\text{ m}$ above a restaurant range with its long side of $2.4\\text{ m}$ against a wall and the other three sides, two of them $1.2\\text{ m}$, open. The capture velocity is $0.30\\text{ m/s}$ and the exhaust is $Q = 1.4PHV$, where $P$ is the open perimeter and $H$ the height. Of the exhausted volume, $60\\%$ is replaced by untempered outdoor air delivered at the hood, and the rest comes from the dining room, whose air must be made up with outdoor air cooled from $90$ to $52\\text{ kJ/kg}$. With air density $1.2\\text{ kg/m}^3$, what cooling load does that makeup air add?",
+    "options": [
+      "$23.6\\text{ kW}$",
+      "$82.7\\text{ kW}$",
+      "$49.6\\text{ kW}$",
+      "$33.1\\text{ kW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P = 2.4 + 2(1.2) = 4.8\\text{ m}$; $H = 0.90\\text{ m}$; $V = 0.30\\text{ m/s}$; tempered share $40\\%$\nFormula: $Q = 1.4PHV$; $q = \\rho (0.40 Q)(h_o - h_i)$\nSubstitution: $Q = 1.4(4.8)(0.90)(0.30) = 1.814\\text{ m}^3\\text{/s}$; $q = 1.2(0.40)(1.814)(90 - 52)$\nAnswer: $q = 33.1\\text{ kW}$\n82.7 kW cools the whole exhaust volume. 49.6 kW cools the untempered 60% share instead of the other 40%. 23.6 kW drops the 1.4 factor from the hood formula.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Canopy hood exhaust and makeup air load",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-008",
+    "question": "A radiographer works $1\\text{ m}$ from a small gamma source. Taken one at a time, which change lowers the dose received the most?",
+    "options": [
+      "Working $4\\text{ m}$ from the source instead of $1\\text{ m}$",
+      "Cutting the time beside the source to one eighth",
+      "Adding one tenth-value layer of lead shielding",
+      "Adding three half-value layers of lead shielding"
+    ],
+    "answer": 0,
+    "explanation": "A small source follows the inverse square law, so four times the distance leaves $1/4^2 = 1/16$ of the dose rate.\nOne eighth of the time leaves 1/8 of the dose. Three half-value layers leave 1/2 × 1/2 × 1/2 = 1/8. One tenth-value layer leaves 1/10. Each removes less than the distance change, which linear thinking would rate as only a quarter.",
+    "difficulty": "easy",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Radiation protection: time, distance and shielding",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-009",
+    "question": "A direct-expansion system with a thermostatic expansion valve shows bubbles in the liquid line sight glass, suction pressure below normal and high superheat at the evaporator outlet. Which fault best explains all three?",
+    "options": [
+      "A low refrigerant charge or a restriction in the liquid line",
+      "An excess refrigerant charge backed up into the condenser",
+      "An expansion valve stuck open and flooding the evaporator",
+      "A fouled condenser that is holding the head pressure too high"
+    ],
+    "answer": 0,
+    "explanation": "With too little charge, or a restriction such as a plugged drier, liquid arrives short and partly flashed. The evaporator is starved, so suction pressure falls and the vapor leaves strongly superheated.\nAn overcharge gives a clear sight glass and high head pressure. A fouled condenser raises head pressure without starving the evaporator in this way. A valve stuck open floods the evaporator, giving low superheat and higher suction pressure.",
+    "difficulty": "medium",
+    "topic": "Refrigeration",
+    "reference": "Vapor compression system troubleshooting",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-010",
+    "question": "A centrifugal pump lifting water from a sump below it runs well once primed, but after each shutdown it must be primed again. Which component is the most likely cause?",
+    "options": [
+      "A worn wearing ring between impeller and pump casing",
+      "A leaking foot valve at the bottom of the suction pipe",
+      "A leaking check valve on the pump discharge branch",
+      "A worn flexible coupling between pump and its motor"
+    ],
+    "answer": 1,
+    "explanation": "The foot valve holds water in the suction pipe and casing while the pump is stopped. If it leaks, the column drains back into the sump and prime is lost.\nA discharge check valve stops backflow from the delivery side, and a leak there does not open the suction column to the sump by itself. A worn wearing ring lowers efficiency and head while running. A worn coupling causes noise and vibration.",
+    "difficulty": "medium",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Pump priming with suction lift",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-011",
+    "question": "In a raw sugar mill, why is the syrup boiled to crystals in vacuum pans instead of at atmospheric pressure?",
+    "options": [
+      "The higher boiling point makes the sugar crystals grow much faster",
+      "The vacuum draws the molasses out of the crystals as they form",
+      "The lower boiling point limits sucrose inversion and caramelizing",
+      "The vacuum lets the pans boil syrup without any heating steam"
+    ],
+    "answer": 2,
+    "explanation": "Reducing the pressure lowers the boiling temperature, so less sucrose breaks down into invert sugars and less colour forms, which protects the yield.\nVacuum lowers the boiling point rather than raising it. Molasses is separated later in centrifugals. The pans still need steam to supply the latent heat of evaporation.",
+    "difficulty": "easy",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cane sugar manufacture: pan boiling",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-012",
+    "question": "A foundry worker is exposed to strong radiant heat, high humidity and very little air movement. Which index best combines these into one measure of heat stress?",
+    "options": [
+      "Operative temperature, from dry bulb and radiant temperature",
+      "Heat index, from dry bulb temperature and relative humidity",
+      "Wet-bulb globe temperature, from wet bulb, globe and dry bulb",
+      "Original effective temperature, from dry bulb and wet bulb"
+    ],
+    "answer": 2,
+    "explanation": "The wet-bulb globe temperature weights a naturally ventilated wet bulb (humidity and air motion), a black globe (radiant heat and air motion) and, outdoors, the dry bulb. Dry bulb alone misses radiation and the loss of evaporative cooling in humid, still air.\nThe original effective temperature does not account properly for radiant heat. The heat index assumes shade and a set air speed. Operative temperature leaves out humidity.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Industrial heat stress indices",
+    "category": "theory"
+  }
+]
