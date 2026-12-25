@@ -1,4 +1,5 @@
-import type { CircuitFigure, Figure, GridPoint, LadderPart } from '../types/figure.ts';
+import type { CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PlantPart } from '../types/figure.ts';
+
 
 const n = (v: number) => String(Number(Number(v).toFixed(3)));
 const list = (items: (string | undefined)[]) => items.filter(Boolean).join('; ');
@@ -16,6 +17,29 @@ export function onRun(p: GridPoint, a: GridPoint, b: GridPoint): boolean {
   const between = (v: number, x: number, y: number) => v > Math.min(x, y) && v < Math.max(x, y);
   return (a[1] === b[1] && p[1] === a[1] && between(p[0], a[0], b[0])) || (a[0] === b[0] && p[0] === a[0] && between(p[1], a[1], b[1]));
 }
+
+/** Saturation dome of a cycle sketch, in its 0..10 units. */
+export const DOME = { top: 8.6, foot: 0.8 };
+/** Half width of the dome at height y: 4 at the foot, 0 at the top. */
+export const domeHalf = (y: number) => 4 * Math.sqrt(Math.max(0, 1 - ((y - DOME.foot) / (DOME.top - DOME.foot)) ** 1.6));
+/** Saturation curve of the psychrometric sketch, x 0 to SATURATION_END. */
+export const saturation = (x: number) => 0.7 + 0.42 * (Math.exp(x * 0.41) - 1);
+export const SATURATION_END = 7.6;
+
+/** Place of a cycle state in 0..10 units, or null when its data is incomplete. */
+export function statePoint(st: CycleFigure['states'][number]): GridPoint | null {
+  const ok = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 10;
+  if (st.on === 'saturation') return ok(st.x) && st.x <= SATURATION_END ? [st.x, saturation(st.x)] : null;
+  if (!ok(st.y)) return null;
+  if (st.on) return st.y >= DOME.foot && st.y <= DOME.top ? [5 + (st.on === 'liquid' ? -1 : 1) * domeHalf(st.y), st.y] : null;
+  return ok(st.x) ? [st.x, st.y] : null;
+}
+
+export const PLANT_NAMES: Record<PlantPart, string> = {
+  boiler: 'Boiler', turbine: 'Turbine', condenser: 'Condenser', pump: 'Pump', compressor: 'Compressor', combustor: 'Combustor',
+  'expansion-valve': 'Expansion valve', evaporator: 'Evaporator', 'heat-exchanger': 'Heat exchanger', heater: 'Heater', 'cooling-tower': 'Cooling tower',
+  tank: 'Tank', valve: 'Valve', generator: 'G', motor: 'M', engine: 'Engine', fan: 'Fan', box: 'Unit', in: '', out: '', junction: '',
+};
 
 /** A description of the figure, built only from its data (used as the drawing's aria-label). */
 export function figureAlt(figure: Figure): string {
@@ -150,6 +174,23 @@ function describe(f: Figure): string {
       const of = (id: string) => f.nodes.find((x) => x.id === id)?.label ?? id;
       return list(['Block diagram', ...f.links.map((l) => `${of(l.from)} to ${of(l.to)}${l.sign ? ` (${l.sign === '-' ? 'minus' : 'plus'})` : ''}${l.label ? `, ${l.label}` : ''}`)]);
     }
+    case 'cycle':
+      return list([
+        `${CYCLE_NAMES[f.axes]} sketch${f.dome ? ' with the saturation dome' : ''}`,
+        ...f.states.map((s) => `state ${s.id}${s.label ? ` (${s.label})` : ''}${s.on ? ` on the ${s.on === 'saturation' ? 'saturation curve' : `saturated ${s.on} line`}` : ''} at ${pointText(statePoint(s))}`),
+        ...f.paths.map((p) => `${p.from} to ${p.to}${p.label ? `, ${p.label}` : ''}`),
+      ]);
+    case 'plant': {
+      const of = (id: string) => {
+        const p = f.parts.find((x) => x.id === id);
+        return p ? p.label ?? (p.kind === 'generator' || p.kind === 'motor' ? p.kind : PLANT_NAMES[p.kind] || p.id) : id;
+      };
+      return list(['Plant flow diagram', ...f.pipes.map((p) => `${of(p.from)} to ${of(p.to)}${p.shaft ? ' by shaft' : ''}${p.state ? `, ${p.state}` : ''}`)]);
+    }
+    case 'machine':
+      return machineText(f.layout);
+    case 'mechanism':
+      return mechanismText(f.layout);
     case 'picture':
       return f.alt;
     case 'plot':
@@ -158,6 +199,59 @@ function describe(f: Figure): string {
         ...f.series.map((s) => s.label ?? `curve from (${n(s.points[0][0])}, ${n(s.points[0][1])}) to (${n(s.points[s.points.length - 1][0])}, ${n(s.points[s.points.length - 1][1])})`),
         ...(f.marks ?? []).map((m) => `marked point ${m.label}`),
       ]);
+  }
+}
+
+const CYCLE_NAMES = { Ts: 'Temperature-entropy', Pv: 'Pressure-volume', Ph: 'Pressure-enthalpy', hs: 'Enthalpy-entropy', psychro: 'Psychrometric chart' };
+const pointText = (p: GridPoint | null) => (p ? `(${n(p[0])}, ${n(p[1])})` : 'an unknown place');
+const values = (labels?: Partial<Record<string, string>>) => Object.values(labels ?? {}).filter(Boolean).join(', ');
+const way = (clockwise: boolean) => (clockwise ? 'clockwise' : 'counterclockwise');
+
+function machineText(l: MachineFigure['layout']): string {
+  switch (l.kind) {
+    case 'belt':
+      return list([`${l.crossed ? 'Crossed' : 'Open'} belt drive between two pulleys, the left one turning ${way(l.clockwise ?? true)}`, values(l.labels)]);
+    case 'gears':
+      return list(['Gear train from left to right', ...l.gears.map((g, i) => `${g.label}${i === 0 ? '' : g.onShaft ? ', on the same shaft as the gear before it' : l.internal && i === l.gears.length - 1 ? ', a ring gear meshing on the inside' : ', in mesh with the gear before it'}`)]);
+    case 'shaft':
+      return list([
+        `Shaft ${n(l.length)} long`,
+        ...(l.steps ?? []).map((x) => `${x.label ?? `diameter ${n(x.dia)}`} from ${n(x.from)} to ${n(x.to)}`),
+        ...l.bearings.map((b) => `bearing ${b.label ?? ''} at ${n(b.at)}`),
+        ...(l.wheels ?? []).map((w) => `wheel ${w.label ?? ''} at ${n(w.at)}`),
+        ...(l.loads ?? []).map((p) => `load ${p.label} ${p.dir} at ${n(p.at)}`),
+        ...(l.torques ?? []).map((t) => `torque ${t.label} at ${n(t.at)}`),
+      ]);
+    case 'spring':
+      return list([`Helical ${l.tension ? 'tension' : 'compression'} spring`, values(l.labels)]);
+    case 'block-brake':
+      return list([`Block brake on a drum turning ${way(l.clockwise ?? true)}; lever pivot ${n(l.pivot)} left of the shoe and force ${n(l.force)} to its right`, values(l.labels)]);
+    case 'band-brake':
+      return list([`Band brake wrapped ${n(l.wrap)} degrees around a drum turning ${way(l.clockwise ?? true)}`, values(l.labels)]);
+    case 'journal':
+      return list(['Journal bearing cut across the shaft', values(l.labels)]);
+    case 'cylinder':
+      return list(['Cylinder under internal pressure, seen along its axis', values(l.labels)]);
+    case 'key':
+      return list(['Key between a shaft and a hub', values(l.labels)]);
+  }
+}
+
+function mechanismText(l: MechanismFigure['layout']): string {
+  switch (l.kind) {
+    case 'linkage':
+      return list([
+        'Linkage',
+        ...l.joints.map((j) => `${{ ground: 'fixed pivot', slider: 'slider', point: 'point', pin: 'pin' }[j.kind ?? 'pin']} ${j.id} at (${n(j.x)}, ${n(j.y)})`),
+        ...l.links.map((k) => `link ${k.from}${k.to}${k.label ? ` ${k.label}` : ''}`),
+        l.turn && `${l.turn.at} turns ${way(l.turn.clockwise)}${l.turn.label ? ` at ${l.turn.label}` : ''}`,
+        ...(l.angles ?? []).map((a) => `angle ${a.label} at ${a.at}`),
+        ...(l.arrows ?? []).map((a) => `${a.label} ${a.dir} at ${a.at}`),
+      ]);
+    case 'cam':
+      return list([`Plate cam with a ${l.follower === 'flat' ? 'flat-faced' : l.follower} follower${l.offset ? ', offset from the cam centre' : ''}, turning ${way(l.clockwise ?? false)}`, values(l.labels)]);
+    case 'planetary':
+      return list([`Planetary gear set with ${l.planets ?? 3} planet${(l.planets ?? 3) === 1 ? '' : 's'}`, values(l.labels)]);
   }
 }
 
@@ -450,8 +544,87 @@ function check(f: Figure): string[] {
       }
       break;
     }
+    case 'cycle': {
+      need(Object.keys(CYCLE_NAMES).includes(f.axes), 'unknown axes');
+      need(!f.dome || ['Ts', 'Pv', 'Ph'].includes(f.axes), 'the dome belongs on Ts, Pv or Ph axes');
+      if (!some(f.states, 'states')) break;
+      const known = new Set(f.states.map((x) => x.id));
+      need(known.size === f.states.length, 'state ids repeat');
+      for (const x of f.states) {
+        need(statePoint(x) !== null, `state ${x.id} has no place inside 0 to 10`);
+        need(!x.on || (x.on === 'saturation' ? f.axes === 'psychro' : Boolean(f.dome)), `state ${x.id} sits on a curve that is not drawn`);
+      }
+      for (const p of f.paths ?? []) {
+        need(known.has(p.from) && known.has(p.to) && p.from !== p.to, `unknown state in ${p.from}-${p.to}`);
+        need(p.bulge === undefined || p.bulge === 'up' || p.bulge === 'down', 'bulge must be up or down');
+      }
+      break;
+    }
+    case 'plant': {
+      if (!some(f.parts, 'parts') || !some(f.pipes, 'pipes')) break;
+      const known = new Set(f.parts.map((x) => x.id));
+      need(known.size === f.parts.length, 'part ids repeat');
+      need(new Set(f.parts.map((x) => x.at?.join(','))).size === f.parts.length, 'two parts share a place');
+      for (const x of f.parts) need(x.kind in PLANT_NAMES && finite(x.at?.[0], x.at?.[1]), `part ${x.id} is incomplete`);
+      for (const p of f.pipes) {
+        need(known.has(p.from) && known.has(p.to) && p.from !== p.to, `unknown part in ${p.from}-${p.to}`);
+        for (const x of errors.length ? [] : f.parts) {
+          const [a, b] = [p.from, p.to].map((id) => f.parts.find((y) => y.id === id)!.at);
+          const bend: GridPoint = p.route === 'vh' ? [a[0], b[1]] : [b[0], a[1]];
+          need(x.id === p.from || x.id === p.to || !(onRun(x.at, a, bend) || onRun(x.at, bend, b) || (x.at[0] === bend[0] && x.at[1] === bend[1])), `pipe ${p.from}-${p.to} runs through ${x.id}`);
+        }
+      }
+      for (const x of f.parts) need(f.pipes.some((p) => p.from === x.id || p.to === x.id), `${x.id} is not connected`);
+      need(new Set(f.parts.map((x) => x.at?.[0])).size <= 6, 'more than 6 columns do not fit on a phone');
+      break;
+    }
+    case 'machine': {
+      const l = f.layout;
+      if (l.kind === 'belt') need(positive(l.d1) && positive(l.d2), 'pulley sizes must be positive');
+      else if (l.kind === 'gears') {
+        if (some(l.gears, 'gears')) for (const g of l.gears) need(positive(g.size) && Boolean(g.label), 'a gear needs a size and a label');
+        need(l.gears.length >= 2 && l.gears.length <= 6, 'draw 2 to 6 gears');
+        need(!l.gears[0]?.onShaft, 'the first gear has no gear before it');
+        if (l.internal && l.gears.length > 1) need(l.gears[l.gears.length - 1].size > l.gears[l.gears.length - 2].size, 'the ring gear must be the larger one');
+      } else if (l.kind === 'shaft') {
+        need(positive(l.length), 'shaft length must be positive');
+        const on = (v: number) => finite(v) && v >= 0 && v <= l.length;
+        if (some(l.bearings, 'bearings')) for (const b of l.bearings) need(on(b.at), 'bearing is outside the shaft');
+        for (const x of l.steps ?? []) need(on(x.from) && on(x.to) && x.from < x.to && positive(x.dia), 'shaft step is wrong');
+        for (const x of [...(l.wheels ?? []), ...(l.loads ?? []), ...(l.torques ?? [])]) need(on(x.at), 'a wheel, load or torque is outside the shaft');
+        for (const x of l.wheels ?? []) need(positive(x.size), 'wheel size must be positive');
+        for (const x of l.loads ?? []) need(['up', 'down'].includes(x.dir) && Boolean(x.label), 'shaft load is incomplete');
+        for (const x of l.dims ?? []) need(on(x), 'dimension mark is outside the shaft');
+      } else if (l.kind === 'spring') need(positive(l.coils), 'coils must be positive');
+      else if (l.kind === 'block-brake') need(positive(l.pivot) && positive(l.force), 'lever arms must be positive');
+      else if (l.kind === 'band-brake') need(finite(l.wrap) && l.wrap >= 90 && l.wrap <= 300, 'wrap must be 90 to 300 degrees');
+      else if (l.kind === 'cylinder') need(positive(l.di) && positive(l.do) && l.di < l.do, 'inner diameter must be smaller than the outer');
+      else need(l.kind === 'journal' || l.kind === 'key', 'unknown machine layout');
+      break;
+    }
+    case 'mechanism': {
+      const l = f.layout;
+      if (l.kind === 'linkage') {
+        if (!some(l.joints, 'joints') || !some(l.links, 'links')) break;
+        const known = ids(l.joints, 'joint');
+        for (const j of l.joints) need(finite(j.x, j.y) && optional(j.angle), `joint ${j.id} has no position`);
+        const joint = (id: string) => need(known.has(id), `unknown joint ${id}`);
+        for (const k of l.links) { joint(k.from); joint(k.to); need(k.from !== k.to, 'a link has no length'); }
+        if (l.turn) joint(l.turn.at);
+        for (const a of l.angles ?? []) { joint(a.at); joint(a.to); }
+        for (const a of l.arrows ?? []) { joint(a.at); need(['up', 'down', 'left', 'right'].includes(a.dir), 'unknown arrow direction'); }
+      } else if (l.kind === 'cam') {
+        need(positive(l.base) && positive(l.lift) && optional(l.offset), 'cam sizes must be positive');
+        need(['knife', 'roller', 'flat'].includes(l.follower), 'unknown follower');
+        need(Math.abs(l.offset ?? 0) < l.base, 'offset is outside the base circle');
+      } else if (l.kind === 'planetary') {
+        need(positive(l.sun) && positive(l.planet) && positive(l.ring), 'gear sizes must be positive');
+        need(Math.abs(l.sun + 2 * l.planet - l.ring) < 1e-6 * l.ring, 'the ring must equal sun + 2 planets');
+      } else need(false, 'unknown mechanism layout');
+      break;
+    }
     case 'picture':
-      need(/^\/(civil|electrical)\/[a-z0-9-]+\.(webp|svg)$/.test(f.src), 'picture path is wrong');
+      need(/^\/(civil|electrical|mechanical)\/[a-z0-9-]+\.(webp|svg)$/.test(f.src), 'picture path is wrong');
       need(typeof f.alt === 'string' && f.alt.length > 10, 'picture needs an alt text');
       break;
     default:

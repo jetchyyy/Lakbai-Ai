@@ -15,10 +15,14 @@ SUBJECTS = {
     'EEPS': dict(field='electrical', track='ree', size=100, least=(400, 90, 45, 45), problems=0.6, figures=0.2),
     'MTEC': dict(field='electrical', track='rme', size=50, least=(200, 50, 25, 25), problems=0.35, figures=0.18),
     'MPEC': dict(field='electrical', track='rme', size=50, least=(200, 50, 25, 25), problems=0.1, figures=0.0),
+    'IPPE': dict(field='mechanical', track='mech', size=100, least=(350, 80, 40, 40), problems=0.6, figures=0.18),
+    'MEMA': dict(field='mechanical', track='mech', size=100, least=(350, 70, 30, 30), problems=0.6, figures=0.05),
+    'MDSP': dict(field='mechanical', track='mech', size=100, least=(300, 70, 35, 35), problems=0.6, figures=0.22),
 }
 FIGURES = {
     'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot', 'picture',
     'circuit', 'oneline', 'phasor', 'ladder', 'logic', 'block',
+    'cycle', 'plant', 'machine', 'mechanism',
 }
 
 

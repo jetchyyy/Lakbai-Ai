@@ -206,10 +206,93 @@ export interface BlockFigure extends FigureBase {
   links: { from: string; to: string; route?: 'hv' | 'vh'; sign?: '+' | '-'; label?: string }[];
 }
 
+/**
+ * Property diagram drawn as a sketch, not to scale. x and y run 0 to 10. `axes` prints the axis names:
+ * Ts, Pv, Ph (refrigeration), hs (Mollier) or psychro (dry bulb against humidity ratio).
+ */
+export interface CycleFigure extends FigureBase {
+  type: 'cycle';
+  axes: 'Ts' | 'Pv' | 'Ph' | 'hs' | 'psychro';
+  /** Saturation dome (Ts, Pv, Ph). Its top is at (5, 8.6); it meets y = 0.8 at x = 1 and x = 9. */
+  dome?: boolean;
+  /**
+   * State points. Give `x` and `y`, or `y` and `on` to sit exactly on the dome's liquid or vapor side,
+   * or `x` and `on: 'saturation'` to sit on the psychrometric saturation curve. The id is printed.
+   */
+  states: { id: string; x?: number; y?: number; on?: 'liquid' | 'vapor' | 'saturation'; label?: string }[];
+  /** Process lines with an arrow. `bulge` bends the middle up or down (a constant-pressure line on T-s bulges down). */
+  paths: { from: string; to: string; bulge?: 'up' | 'down'; dashed?: boolean; label?: string }[];
+}
+
+export type PlantPart =
+  | 'boiler' | 'turbine' | 'condenser' | 'pump' | 'compressor' | 'combustor' | 'expansion-valve' | 'evaporator'
+  | 'heat-exchanger' | 'heater' | 'cooling-tower' | 'tank' | 'valve' | 'generator' | 'motor' | 'engine' | 'fan' | 'box' | 'in' | 'out' | 'junction';
+
+/** Flow diagram of a plant: parts on a grid (x right, y up, whole or half numbers, 0 to about 6) joined by pipes with arrows. */
+export interface PlantFigure extends FigureBase {
+  type: 'plant';
+  /** `label` replaces the printed name. `in` and `out` are open pipe ends; `junction` is a dot where pipes meet. */
+  parts: { id: string; kind: PlantPart; at: GridPoint; label?: string }[];
+  /** `route` "vh" goes up or down first, then across; default across first. `shaft` is a double line without an arrow. `state` is printed beside the pipe, e.g. "3" or "3: 4 MPa". */
+  pipes: { from: string; to: string; route?: 'hv' | 'vh'; state?: string; shaft?: boolean; dashed?: boolean }[];
+}
+
+/** Machine parts, not to scale unless sizes are given. */
+export interface MachineFigure extends FigureBase {
+  type: 'machine';
+  layout:
+    /** Two pulleys or sprockets. `drive` is the left wheel. */
+    | { kind: 'belt'; d1: number; d2: number; crossed?: boolean; labels?: { d1?: string; d2?: string; c?: string; t1?: string; t2?: string }; /** Turning direction of the left wheel. */ clockwise?: boolean }
+    /** Gears in mesh from left to right by relative size (teeth or pitch diameter). `onShaft` puts a gear on the shaft of the gear before it instead of in mesh. */
+    | { kind: 'gears'; gears: { size: number; label: string; onShaft?: boolean }[]; internal?: boolean }
+    /** Shaft seen from the side. Positions run along `length`. */
+    | {
+        kind: 'shaft'; length: number; bearings: { at: number; label?: string }[];
+        /** Steps of different thickness; default one plain shaft. */
+        steps?: { from: number; to: number; dia: number; label?: string }[];
+        wheels?: { at: number; size: number; label?: string }[];
+        loads?: { at: number; dir: 'up' | 'down'; label: string }[];
+        torques?: { at: number; label: string; reverse?: boolean }[];
+        dims?: number[];
+      }
+    /** Helical spring under an axial load. */
+    | { kind: 'spring'; coils: number; tension?: boolean; labels?: { load?: string; D?: string; d?: string; free?: string } }
+    /** Block brake: drum centre at the origin, shoe pressed on its top; lever pivot and force placed by distance along the lever. */
+    | { kind: 'block-brake'; pivot: number; force: number; labels?: { r?: string; a?: string; b?: string; F?: string; c?: string }; clockwise?: boolean }
+    /** Band around a drum; `wrap` in degrees (90 to 300). */
+    | { kind: 'band-brake'; wrap: number; labels?: { r?: string; wrap?: string; t1?: string; t2?: string }; clockwise?: boolean }
+    /** Journal bearing cut across the shaft. */
+    | { kind: 'journal'; labels?: { load?: string; d?: string; clearance?: string }; clockwise?: boolean }
+    /** Thin or thick cylinder under pressure, seen along its axis. */
+    | { kind: 'cylinder'; di: number; do: number; labels?: { p?: string; di?: string; do?: string; t?: string } }
+    /** Flat or square key between shaft and hub, cut across the shaft. */
+    | { kind: 'key'; labels?: { d?: string; b?: string; h?: string; T?: string } };
+}
+
+export interface MechanismFigure extends FigureBase {
+  type: 'mechanism';
+  layout:
+    /** Bars and pins. `ground` is a fixed pivot, `slider` a block on a guide at `angle` degrees (default 0). */
+    | {
+        kind: 'linkage';
+        joints: { id: string; x: number; y: number; kind?: 'pin' | 'ground' | 'slider' | 'point'; angle?: number }[];
+        links: { from: string; to: string; label?: string }[];
+        /** Turning arrow at a ground pivot. */
+        turn?: { at: string; clockwise: boolean; label?: string };
+        /** Angle of a link from the horizontal, drawn at its first joint. */
+        angles?: { at: string; to: string; label: string }[];
+        arrows?: { at: string; dir: 'up' | 'down' | 'left' | 'right'; label: string }[];
+      }
+    /** Plate cam with a follower on top. */
+    | { kind: 'cam'; base: number; lift: number; follower: 'knife' | 'roller' | 'flat'; offset?: number; clockwise?: boolean; labels?: { base?: string; lift?: string; offset?: string } }
+    /** Sun, planets, ring and arm. Sizes are teeth or diameters; the ring must equal sun + 2 planets. */
+    | { kind: 'planetary'; sun: number; planet: number; ring: number; planets?: number; labels?: { sun?: string; planet?: string; ring?: string; arm?: string } };
+}
+
 /** A picture (equipment, instrument, material, test) for "what is shown?" items. Never for anything with dimensions. */
 export interface PictureFigure extends FigureBase {
   type: 'picture';
-  /** `/civil/<name>.webp` or `/electrical/<name>.svg` in public/ (either extension). The name must not give away the answer. */
+  /** `/civil/<name>.webp`, `/electrical/<name>.svg` or `/mechanical/<name>.svg` in public/ (either extension). The name must not give away the answer. */
   src: string;
   /** What can be seen, without naming the answer. */
   alt: string;
@@ -218,5 +301,6 @@ export interface PictureFigure extends FigureBase {
 export type Figure =
   | BeamFigure | TrussFigure | FrameFigure | SectionFigure | ConnectionFigure
   | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure
-  | CircuitFigure | OneLineFigure | PhasorFigure | LadderFigure | LogicFigure | BlockFigure;
+  | CircuitFigure | OneLineFigure | PhasorFigure | LadderFigure | LogicFigure | BlockFigure
+  | CycleFigure | PlantFigure | MachineFigure | MechanismFigure;
 export type FigureType = Figure['type'];

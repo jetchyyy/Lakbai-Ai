@@ -3,12 +3,16 @@ import { drawBeam } from './Beam';
 import { drawBlock } from './Block';
 import { drawCircuit } from './Circuit';
 import { drawConnection } from './Connection';
+import { drawCycle } from './Cycle';
 import { drawFrame } from './Frame';
 import { drawHydraulic } from './Hydraulic';
 import { drawLadder } from './Ladder';
 import { drawLogic } from './Logic';
+import { drawMachine } from './Machine';
+import { drawMechanism } from './Mechanism';
 import { drawOneLine } from './OneLine';
 import { drawPhasor } from './Phasor';
+import { drawPlant } from './Plant';
 import { drawPlot } from './Plot';
 import { drawSection } from './Section';
 import { drawSoil } from './Soil';
@@ -35,6 +39,10 @@ export function draw(s: Sheet, f: Figure) {
     case 'ladder': return drawLadder(s, f);
     case 'logic': return drawLogic(s, f);
     case 'block': return drawBlock(s, f);
+    case 'cycle': return drawCycle(s, f);
+    case 'plant': return drawPlant(s, f);
+    case 'machine': return drawMachine(s, f);
+    case 'mechanism': return drawMechanism(s, f);
     case 'picture': return; // an <img>, see FigureView
   }
 }

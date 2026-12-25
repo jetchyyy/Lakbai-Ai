@@ -16,7 +16,7 @@ import chge from '../chge.json'
 // ?bank=<part or slice>, e.g. cstr-a, b01-cstr-a, eeps-a, b01-eeps; &figures lists only its drawings; ?bank=samples shows one of every drawing
 const params = new URLSearchParams(location.search)
 const bank = params.get('bank')
-const files = import.meta.glob<Question[]>(['../../{civil,electrical}-bank/*/quizzes.json', '../../../src/data/mockBoards/{civil,ree,rme}/parts/*.json'], { eager: true, import: 'default' })
+const files = import.meta.glob<Question[]>(['../../{civil,electrical,mechanical}-bank/*/quizzes.json', '../../../src/data/mockBoards/{civil,ree,rme,mech}/parts/*.json'], { eager: true, import: 'default' })
 const part = Object.entries(files).find(([path]) => path.endsWith(`-bank/${bank}/quizzes.json`) || path.endsWith(`/parts/${bank}.json`))?.[1]
 const samples = SAMPLE_FIGURES.map((figure, i) => ({ id: `${i}-${figure.type}`, question: '', options: [], answer: 0, explanation: '', figure }))
 const ITEMS = bank === 'samples' ? (samples as unknown as Question[]) : (part ?? ([...cstr, ...cmst, ...chge] as unknown as Question[]))

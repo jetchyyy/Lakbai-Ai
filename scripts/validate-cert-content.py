@@ -116,7 +116,7 @@ def check_math(x, i, fields, figure_ok):
         need(figure_ok, f'{i}: this kind of content takes no figure')
         if isinstance(f, dict) and f.get('type') == 'picture':
             src = str(f.get('src', ''))
-            need(re.fullmatch(r'/(civil|electrical)/[a-z0-9-]+\.(webp|svg)', src), f'{i}: picture src must be /civil/<name>.webp or /electrical/<name>.svg')
+            need(re.fullmatch(r'/(civil|electrical|mechanical)/[a-z0-9-]+\.(webp|svg)', src), f'{i}: picture src must be /civil/<name>.webp or /electrical|mechanical/<name>.svg')
             need((ROOT / f'public{src}').is_file(), f'{i}: picture file public{src} is missing')
             need(len(str(f.get('alt', ''))) > 10, f'{i}: picture needs an alt text')
             need(x.get('category') == 'theory', f'{i}: picture items are theory items')

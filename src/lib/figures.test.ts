@@ -8,7 +8,7 @@ import { SAMPLE_FIGURES } from '../components/figures/samples';
 import type { Figure } from '../types/figure';
 import { figureAlt, validateFigure } from './figures';
 
-const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme}/parts/*.json'], { eager: true, import: 'default' });
+const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical,mechanical}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme,mech}/parts/*.json'], { eager: true, import: 'default' });
 const pilot: Figure[] = Object.values(files).flatMap((items) => items.flatMap((q) => (q.figure ? [q.figure] : [])));
 
 const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView, { figure }));
@@ -25,7 +25,7 @@ describe('figures', () => {
   it('has two samples of every type', () => {
     const counts = new Map<string, number>();
     for (const f of SAMPLE_FIGURES) counts.set(f.type, (counts.get(f.type) ?? 0) + 1);
-    expect(counts.size).toBe(16);
+    expect(counts.size).toBe(20);
     expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(2);
   });
 
@@ -81,6 +81,13 @@ describe('figures', () => {
       { type: 'ladder', rungs: [[]] },
       { type: 'logic', inputs: ['A'], gates: [{ id: 'X', kind: 'and', column: 0, row: 0, in: ['A', 'Q'] }], outputs: [{ from: 'X', label: 'F' }] },
       { type: 'block', nodes: [{ id: 'G', kind: 'block', at: [0, 0] }], links: [{ from: 'G', to: 'H' }] },
+      { type: 'cycle', axes: 'Ts', states: [{ id: '1', y: 3, on: 'vapor' }], paths: [] },
+      { type: 'cycle', axes: 'Pv', states: [{ id: '1', x: 2, y: 3 }], paths: [{ from: '1', to: '2' }] },
+      { type: 'plant', parts: [{ id: 'B', kind: 'boiler', at: [0, 0] }, { id: 'T', kind: 'turbine', at: [2, 0] }, { id: 'P', kind: 'pump', at: [1, 0] }], pipes: [{ from: 'B', to: 'T' }, { from: 'T', to: 'P' }] },
+      { type: 'machine', layout: { kind: 'cylinder', di: 100, do: 90 } },
+      { type: 'machine', layout: { kind: 'shaft', length: 2, bearings: [{ at: 3 }] } },
+      { type: 'mechanism', layout: { kind: 'planetary', sun: 30, planet: 20, ring: 60 } },
+      { type: 'mechanism', layout: { kind: 'linkage', joints: [{ id: 'A', x: 0, y: 0 }], links: [{ from: 'A', to: 'B' }] } },
       { type: 'frame' },
     ] as unknown as Figure[];
     for (const figure of bad) {
