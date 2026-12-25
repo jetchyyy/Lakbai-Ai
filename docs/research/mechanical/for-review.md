@@ -38,3 +38,5 @@ Every answer below was solved twice and agrees. They depend on a rule, a design 
 | Industrial and Power Plant | ippe-068, 112, 138, 181, 182, 183, 267, 322 |
 | Machine Design | mdsp-061, 110, 118, 163, 164, 192, 193, 202, 227, 241, 261, 275 |
 | Mathematics, Economics and Basic Sciences (laws, ethics, boiler rules) | mema-194, 199, 200, 201, 202, 203, 205 |
+
+Mock board questions to read first: mdsp-b01-093 (P = D³N/38 for head shafts comes from student notes; the formula is printed in the question).
