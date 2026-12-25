@@ -169,35 +169,20 @@
   },
   {
     "id": "mdsp-223",
-    "question": "The band brake shown must develop a torque of $900\\text{ N}\\cdot\\text{m}$ on its drum with a coefficient of friction of $0.30$. What tight-side tension must the band carry?",
+    "question": "A hoist is lowering a $2000\\text{ kg}$ load at $3.0\\text{ m/s}$ when its drum brake is applied, and the load stops in a further $2.0\\text{ m}$. If all the energy absorbed goes into a $12\\text{ kg}$ brake drum of specific heat $460\\text{ J/kg}\\cdot\\text{K}$, what is the drum's temperature rise? Neglect the inertia of the rotating parts.",
     "options": [
-      "$5950\\text{ N}$",
-      "$2970\\text{ N}$",
-      "$12\\,000\\text{ N}$",
-      "$1450\\text{ N}$"
+      "$8.74\\text{ K}$",
+      "$7.11\\text{ K}$",
+      "$5.48\\text{ K}$",
+      "$1.63\\text{ K}$"
     ],
     "answer": 0,
-    "explanation": "Given: $T = 900\\text{ N}\\cdot\\text{m}$, $r = 0.200\\text{ m}$, $\\theta = 270^\\circ = 4.712\\text{ rad}$, $f = 0.30$\nFormula: $F_1 - F_2 = T/r$, $F_1/F_2 = e^{f\\theta}$\nSubstitution: $F_1 - F_2 = 4500\\text{ N}$; $e^{1.414} = 4.111$; $F_1 = 4500(4.111)/3.111$\nAnswer: $F_1 = 5950\\text{ N}$\n1450 N is the slack-side tension. 2970 N uses the 400 mm diameter as the moment arm. $12\\,000\\text{ N}$ uses the $90^\\circ$ of drum not covered by the band as the contact angle.",
+    "explanation": "Given: $m = 2000\\text{ kg}$, $v = 3.0\\text{ m/s}$, $h = 2.0\\text{ m}$, $m_d = 12\\text{ kg}$, $c = 460\\text{ J/kg}\\cdot\\text{K}$\nFormula: $E = \\tfrac12 mv^2 + mgh$, $\\Delta T = E/(m_d c)$\nSubstitution: $E = 9000 + 39\\,240 = 48\\,240\\text{ J}$; $\\Delta T = 48\\,240/(12 \\times 460)$\nAnswer: $\\Delta T = 8.74\\text{ K}$\n7.11 K leaves out the kinetic energy. 1.63 K leaves out the height the load falls while stopping. 5.48 K subtracts the kinetic energy from the potential energy.",
     "difficulty": "medium",
     "topic": "Brakes, clutches, flywheels and punch presses",
-    "reference": "Machine design: simple band brakes",
+    "reference": "Machine design: heat absorbed by brake drums",
     "category": "problem",
-    "math": true,
-    "figure": {
-      "type": "machine",
-      "layout": {
-        "kind": "band-brake",
-        "wrap": 270,
-        "clockwise": true,
-        "labels": {
-          "r": "200 mm",
-          "wrap": "270° contact",
-          "t1": "F1 = ?",
-          "t2": "F2"
-        }
-      },
-      "caption": "Band brake"
-    }
+    "math": true
   },
   {
     "id": "mdsp-224",
@@ -403,18 +388,18 @@
   },
   {
     "id": "mdsp-233",
-    "question": "An engine flywheel must keep the speed between $294$ and $306\\text{ rpm}$ while the energy stored in it fluctuates by $5.0\\text{ kJ}$. What mass moment of inertia is required?",
+    "question": "A motor running at a constant $600\\text{ rpm}$ picks up a stationary machine, of mass moment of inertia $8.0\\text{ kg}\\cdot\\text{m}^2$, through a friction clutch. The clutch slips until the machine reaches motor speed. Neglecting any other load, how much heat does the clutch generate?",
     "options": [
-      "$127\\text{ kg}\\cdot\\text{m}^2$",
-      "$63.3\\text{ kg}\\cdot\\text{m}^2$",
-      "$1.39\\text{ kg}\\cdot\\text{m}^2$",
-      "$253\\text{ kg}\\cdot\\text{m}^2$"
+      "$15.8\\text{ kJ}$",
+      "$31.6\\text{ kJ}$",
+      "$7.90\\text{ kJ}$",
+      "$1440\\text{ kJ}$"
     ],
     "answer": 0,
-    "explanation": "Given: $n_{max} = 306$, $n_{min} = 294\\text{ rpm}$, $\\Delta E = 5000\\text{ J}$\nFormula: $C_f = (n_{max} - n_{min})/n_{mean}$, $I = \\Delta E/(\\omega^2 C_f)$\nSubstitution: $C_f = 12/300 = 0.040$; $\\omega = 31.42\\text{ rad/s}$; $I = 5000/(987.0 \\times 0.040)$\nAnswer: $I = 127\\text{ kg}\\cdot\\text{m}^2$\n253 uses half the speed range as the fluctuation. 63.3 uses twice the speed range. 1.39 uses rpm in place of rad/s.",
+    "explanation": "Given: $I = 8.0\\text{ kg}\\cdot\\text{m}^2$, $\\omega = 62.83\\text{ rad/s}$\nFormula: motor work $= T\\omega t = I\\omega^2$; the machine keeps $\\tfrac12 I\\omega^2$, so heat $= \\tfrac12 I\\omega^2$\nSubstitution: $\\tfrac12(8.0)(62.83^2)$\nAnswer: $15.8\\text{ kJ}$\n31.6 kJ is all the work the motor delivers, including what the machine keeps. 7.90 kJ halves the heat again for the average slip speed although the sliding angle already allows for it. 1440 kJ uses 600 as the speed in rad/s.",
     "difficulty": "medium",
     "topic": "Brakes, clutches, flywheels and punch presses",
-    "reference": "Machine design: coefficient of speed fluctuation",
+    "reference": "Machine design: energy dissipated during clutch engagement",
     "category": "problem",
     "math": true
   },
@@ -532,35 +517,35 @@
   },
   {
     "id": "mdsp-235",
-    "question": "A cast iron flywheel rim of density $7200\\text{ kg/m}^3$ has a mean diameter of $1.8\\text{ m}$ and turns at $500\\text{ rpm}$. Neglecting the restraint of the arms, what is the hoop stress in the rim?",
+    "question": "A friction face of $250\\text{ mm}$ outside and $150\\text{ mm}$ inside diameter has a lining that may not be loaded above $0.25\\text{ MPa}$. Assuming uniform wear, what is the largest axial force that may be applied?",
     "options": [
-      "$7.99\\text{ MPa}$",
-      "$16.0\\text{ MPa}$",
-      "$64.0\\text{ MPa}$",
-      "$1.63\\text{ MPa}$"
+      "$9.82\\text{ kN}$",
+      "$5.89\\text{ kN}$",
+      "$7.85\\text{ kN}$",
+      "$2.95\\text{ kN}$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\rho = 7200\\text{ kg/m}^3$, $D = 1.8\\text{ m}$, $n = 500\\text{ rpm}$\nFormula: $v = \\pi D n/60$, $\\sigma = \\rho v^2$\nSubstitution: $v = 47.12\\text{ m/s}$; $\\sigma = 7200(47.12)^2$\nAnswer: $\\sigma = 16.0\\text{ MPa}$\n64.0 MPa uses the diameter as the radius in $v = r\\omega$. 7.99 MPa adds a one half as for kinetic energy. 1.63 MPa divides by $g$ although the density is already a mass density.",
+    "explanation": "Given: $r_o = 125$, $r_i = 75\\text{ mm}$, $p_{max} = 0.25\\text{ MPa}$\nFormula: uniform wear has $pr$ constant, so $p$ peaks at $r_i$: $F = 2\\pi p_{max} r_i (r_o - r_i)$\nSubstitution: $F = 2\\pi(0.25)(75)(50)$\nAnswer: $F = 5.89\\text{ kN}$\n9.82 kN puts the peak pressure at the outer radius. 7.85 kN spreads 0.25 MPa uniformly over the whole face. 2.95 kN leaves out the 2 in $2\\pi r\\,dr$.",
     "difficulty": "medium",
     "topic": "Brakes, clutches, flywheels and punch presses",
-    "reference": "Machine design: centrifugal stress in flywheel rims",
+    "reference": "Machine design: lining pressure in disc clutches",
     "category": "problem",
     "math": true
   },
   {
     "id": "mdsp-236",
-    "question": "A flywheel rim of density $7200\\text{ kg/m}^3$ and $2.4\\text{ m}$ mean diameter may not exceed a hoop stress of $10\\text{ MPa}$ from its own rotation. Treating it as a thin ring, what is the highest safe speed?",
+    "question": "A flywheel and shaft of $25\\text{ kg}\\cdot\\text{m}^2$ total mass moment of inertia turn at $600\\text{ rpm}$ when the drive is cut and a brake applies a constant torque of $150\\text{ N}\\cdot\\text{m}$. Neglecting other friction, through how many revolutions do they turn before stopping?",
     "options": [
-      "$148\\text{ rpm}$",
-      "$593\\text{ rpm}$",
-      "$297\\text{ rpm}$",
-      "$419\\text{ rpm}$"
+      "$105$",
+      "$329$",
+      "$52.4$",
+      "$10.5$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\sigma = 10 \\times 10^6\\text{ Pa}$, $\\rho = 7200\\text{ kg/m}^3$, $D = 2.4\\text{ m}$\nFormula: $\\sigma = \\rho v^2$, $n = 60v/(\\pi D)$\nSubstitution: $v = \\sqrt{10^7/7200} = 37.27\\text{ m/s}$; $n = 60(37.27)/(2.4\\pi)$\nAnswer: $n = 297\\text{ rpm}$\n593 rpm uses the radius in $\\pi D$. 419 rpm solves $\\sigma = \\rho v^2/2$. 148 rpm uses $2\\pi D$ as the distance travelled per revolution.",
+    "explanation": "Given: $I = 25\\text{ kg}\\cdot\\text{m}^2$, $\\omega = 62.83\\text{ rad/s}$, $T = 150\\text{ N}\\cdot\\text{m}$\nFormula: $T\\theta = \\tfrac12 I\\omega^2$, revolutions $= \\theta/2\\pi$\nSubstitution: $\\theta = \\tfrac12(25)(3948)/150 = 329\\text{ rad}$\nAnswer: $52.4$ revolutions\n105 multiplies the full speed by the stopping time instead of the average speed. 329 is the angle in radians. 10.5 is the stopping time in seconds.",
     "difficulty": "medium",
     "topic": "Brakes, clutches, flywheels and punch presses",
-    "reference": "Machine design: limiting rim speed of flywheels",
+    "reference": "Machine design: braking a rotating flywheel",
     "category": "problem",
     "math": true
   },
@@ -633,7 +618,7 @@
   },
   {
     "id": "mdsp-241",
-    "question": "A flat punch needs $360\\text{ kN}$ to cut a blank from $10\\text{ mm}$ plate, and fracture is complete after a penetration of $40\\%$ of the thickness. Shear of $5.0\\text{ mm}$ is then ground on the die. If the cutting work is unchanged, what is the approximate maximum force?",
+    "question": "A flat punch needs $360\\text{ kN}$ to cut a blank from $10\\text{ mm}$ plate, and fracture is complete after a penetration of $40\\%$ of the thickness. Shear of $5.0\\text{ mm}$ is then ground on the die. Take each cutting force as constant over its travel, which is the penetration without shear and the penetration plus the shear with it. If the cutting work is unchanged, what is the force with shear?",
     "options": [
       "$160\\text{ kN}$",
       "$240\\text{ kN}$",
@@ -898,7 +883,7 @@
   },
   {
     "id": "mdsp-251",
-    "question": "A seamless-welded hemispherical head of $750\\text{ mm}$ inside radius works at $2.0\\text{ MPa}$. The allowable stress is $110\\text{ MPa}$ and the joint efficiency is $0.85$. Using $t = pR/(2SE - 0.2p)$, what thickness is required?",
+    "question": "A welded hemispherical head of $750\\text{ mm}$ inside radius works at $2.0\\text{ MPa}$. The allowable stress is $110\\text{ MPa}$ and the joint efficiency is $0.85$. Using $t = pR/(2SE - 0.2p)$, what thickness is required?",
     "options": [
       "$16.3\\text{ mm}$",
       "$8.04\\text{ mm}$",
@@ -1093,18 +1078,18 @@
   },
   {
     "id": "mdsp-260",
-    "question": "A steel pipe of $114.3\\text{ mm}$ outside diameter and $6.0\\text{ mm}$ wall is rigidly anchored at both ends with no expansion provision and then heated by $120\\text{ K}$. With $E = 200\\text{ GPa}$ and $\\alpha = 11.7 \\times 10^{-6}\\text{ per K}$, what force does it push on the anchors, assuming it does not buckle?",
+    "question": "A closed thin-walled cylinder of $500\\text{ mm}$ diameter and $6.0\\text{ mm}$ wall is made of steel with a yield strength of $250\\text{ MPa}$. By the distortion-energy theory, neglecting the radial stress, at what internal pressure does the shell begin to yield?",
     "options": [
-      "$573\\text{ kN}$",
-      "$287\\text{ kN}$",
-      "$2310\\text{ kN}$",
-      "$2880\\text{ kN}$"
+      "$6.93\\text{ MPa}$",
+      "$6.00\\text{ MPa}$",
+      "$12.0\\text{ MPa}$",
+      "$5.20\\text{ MPa}$"
     ],
     "answer": 0,
-    "explanation": "Given: $D_o = 114.3$, $D_i = 102.3\\text{ mm}$, $\\Delta T = 120\\text{ K}$\nFormula: $\\sigma = E\\alpha\\Delta T$, $F = \\sigma A$, $A = \\pi(D_o^2 - D_i^2)/4$\nSubstitution: $\\sigma = 280.8\\text{ MPa}$; $A = 2042\\text{ mm}^2$; $F = 280.8(2042)$\nAnswer: $F = 573\\text{ kN}$\n2880 kN uses the full circle of the outside diameter. 2310 kN uses the bore area instead of the metal area. 287 kN halves the area, as if only one half of the ring carried the load.",
+    "explanation": "Given: $D = 500\\text{ mm}$, $t = 6.0\\text{ mm}$, $S_y = 250\\text{ MPa}$\nFormula: $\\sigma_1 = pD/2t$, $\\sigma_2 = \\sigma_1/2$, $\\sigma' = \\sqrt{\\sigma_1^2 - \\sigma_1\\sigma_2 + \\sigma_2^2} = 0.866\\,\\sigma_1$\nSubstitution: $p = 2(6.0)(250)/(0.866 \\times 500)$\nAnswer: $p = 6.93\\text{ MPa}$\n6.00 MPa sets the hoop stress equal to yield, as the maximum shear theory does with no radial stress. 12.0 MPa checks only the axial stress. 5.20 MPa multiplies by 0.866 instead of dividing.",
     "difficulty": "hard",
     "topic": "Pressure vessels, tubes, plates and pipes",
-    "reference": "Restrained thermal expansion of pipes",
+    "reference": "Thin-walled cylinders: theories of failure",
     "category": "problem",
     "math": true
   },
@@ -1127,7 +1112,7 @@
   },
   {
     "id": "mdsp-262",
-    "question": "A square inspection hatch $400\\text{ mm}$ on each side is $12\\text{ mm}$ thick and holds $0.25\\text{ MPa}$. Its maximum stress is given by $\\sigma = 0.31pa^2/t^2$, where $a$ is the side length. What is that stress?",
+    "question": "A square inspection hatch $400\\text{ mm}$ on each side is $12\\text{ mm}$ thick, is clamped along all edges and holds $0.25\\text{ MPa}$. Its maximum stress is given by $\\sigma = 0.31pa^2/t^2$, where $a$ is the side length. What is that stress?",
     "options": [
       "$1030\\text{ MPa}$",
       "$86.1\\text{ MPa}$",
@@ -1379,7 +1364,7 @@
       "$69.1\\text{ MPa}$"
     ],
     "answer": 3,
-    "explanation": "Given: $S_u = 380\\text{ MPa}$, age 27 years, deteriorated\nFormula: factor of safety at least 5, increased by $10\\%$ after 25 years: $5(1.10) = 5.5$\nSubstitution: $380/5.5$\nAnswer: $69.1\\text{ MPa}$\n76.0 MPa uses 5 and misses the age increase. 63.3 MPa uses a factor of 6, adding one whole unit for age. 95.0 MPa uses 4, a new-design value that the rule does not allow here.",
+    "explanation": "Given: $S_u = 380\\text{ MPa}$, age 27 years, deteriorated\nFormula: factor of safety at least 5, increased by $10\\%$ after 25 years: $5(1.10) = 5.5$\nSubstitution: $380/5.5$\nAnswer: $69.1\\text{ MPa}$\n76.0 MPa uses 5 and misses the age increase. 63.3 MPa uses a factor of 6, adding one whole unit for age. 95.0 MPa uses a factor of 4, which is below the minimum of 5.",
     "difficulty": "hard",
     "topic": "Pressure vessels, tubes, plates and pipes",
     "reference": "PME-053 (OSHS Rule 1171.04)",
@@ -1674,18 +1659,18 @@
   },
   {
     "id": "mdsp-292",
-    "question": "A sine bar with $200\\text{ mm}$ between roll centres is to be set at $12.5^\\circ$ on a surface plate. What gage block height is needed under one roll?",
+    "question": "A single-pass fillet weld with equal $8\\text{ mm}$ legs and a flat face is $6.0\\text{ m}$ long. Weld metal has a density of $7850\\text{ kg/m}^3$, and only $60\\%$ of the electrode mass bought ends up in the joint. What mass of electrodes is needed?",
     "options": [
-      "$43.29\\text{ mm}$",
-      "$21.64\\text{ mm}$",
-      "$44.34\\text{ mm}$",
-      "$195.3\\text{ mm}$"
+      "$2.51\\text{ kg}$",
+      "$1.51\\text{ kg}$",
+      "$5.02\\text{ kg}$",
+      "$0.904\\text{ kg}$"
     ],
     "answer": 0,
-    "explanation": "Given: $L = 200\\text{ mm}$, $\\theta = 12.5^\\circ$\nFormula: $h = L\\sin\\theta$\nSubstitution: $h = 200(0.21644)$\nAnswer: $h = 43.29\\text{ mm}$\n44.34 mm uses the tangent. 195.3 mm uses the cosine. 21.64 mm uses half the length of the bar.",
+    "explanation": "Given: leg $w = 0.008\\text{ m}$, $L = 6.0\\text{ m}$, $\\rho = 7850\\text{ kg/m}^3$, yield $0.60$\nFormula: $m = \\rho (w^2/2) L / \\eta$\nSubstitution: $m = 7850(32 \\times 10^{-6})(6.0)/0.60$\nAnswer: $m = 2.51\\text{ kg}$\n1.51 kg is the metal in the joint with no electrode loss. 5.02 kg takes the section as a square of side 8 mm. 0.904 kg multiplies by 0.60 instead of dividing.",
     "difficulty": "easy",
     "topic": "Shop machinery and shop practice",
-    "reference": "Sine bar setup",
+    "reference": "Shop practice: welding consumables",
     "category": "problem",
     "math": true
   },

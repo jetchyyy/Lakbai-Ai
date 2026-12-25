@@ -35,9 +35,8 @@ def mdsp_222():
 
 
 def mdsp_223():
-    T, r, th, f = 900, 0.200, radians(270), 0.30
-    k = exp(f * th)
-    return T / r * k / (k - 1)
+    m, v, h, md, c = 2000, 3.0, 2.0, 12, 460
+    return (0.5 * m * v * v + m * 9.81 * h) / (md * c)
 
 
 def mdsp_224():
@@ -79,9 +78,8 @@ def mdsp_232():
 
 
 def mdsp_233():
-    hi, lo, dE = 306, 294, 5000
-    mean = (hi + lo) / 2
-    return dE / ((mean * pi / 30) ** 2 * (hi - lo) / mean)
+    I, w = 8.0, 600 * pi / 30
+    return (I * w * w - 0.5 * I * w * w) / 1000
 
 
 def mdsp_234():
@@ -93,13 +91,16 @@ def mdsp_234():
 
 
 def mdsp_235():
-    rho, D, n = 7200, 1.8, 500
-    return rho * (pi * D * n / 60) ** 2 / 1e6
+    ro, ri, p = 125, 75, 0.25
+    n = 2000
+    dr = (ro - ri) / n
+    return sum(p * ri / r * 2 * pi * r * dr for r in (ri + (k + 0.5) * dr for k in range(n))) / 1000
 
 
 def mdsp_236():
-    s, rho, D = 10e6, 7200, 2.4
-    return 60 * sqrt(s / rho) / (pi * D)
+    I, w, T = 25, 600 * pi / 30, 150
+    t = I * w / T
+    return w / 2 * t / (2 * pi)
 
 
 def mdsp_238():
@@ -214,9 +215,9 @@ def mdsp_259():
 
 
 def mdsp_260():
-    Do, t, dT, E, a = 114.3, 6.0, 120, 200000, 11.7e-6
-    A = pi * (Do ** 2 - (Do - 2 * t) ** 2) / 4
-    return E * a * dT * A / 1000
+    D, t, Sy = 500, 6.0, 250
+    s1, s2 = D / (2 * t), D / (4 * t)  # per unit pressure
+    return Sy / sqrt(s1 * s1 - s1 * s2 + s2 * s2)
 
 
 def mdsp_261():
@@ -308,8 +309,8 @@ def mdsp_291():
 
 
 def mdsp_292():
-    L, a = 200, 12.5
-    return L * sin(radians(a))
+    w, L, rho, eta = 0.008, 6.0, 7850, 0.60
+    return rho * (0.5 * w * w) * L / eta
 
 
 def mdsp_293():
