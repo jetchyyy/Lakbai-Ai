@@ -1,0 +1,30 @@
+# For review by a licensed mechanical engineer
+
+## The code edition question
+
+We have no copy of the Philippine Mechanical Engineering Code. Public sources name 2003, 2008 and 2012 editions; 2012 is the newest we found, and nothing newer. **Which edition does the current board exam follow?** The six `2008` rows and any future code rows depend on it. The National Building Code rules (Sec. 1302) defer to the Mechanical Code, so where the two differ the current code should win.
+
+## Rows to check first
+
+| Rows | Question |
+|---|---|
+| Section 9 (foundations) | All `2B`, from student computations and a review series. Sources also disagree on anchor bolt embedment (30 or 50 diameters), so it was left out. Are the 3 to 5 rule and soil values still in the 2012 code? |
+| Pipe colours (section 8) | These are the Building Code table (yellow steam, green low pressure air). Review materials and the PSME Code may use other colours. Which does the exam want? |
+| Boiler hydrostatic test | DOLE amended 2001: 1.5 times design when new, 1.2 times working pressure after repair or at periodic tests. Older reviewers say 1.5. Is 2001 still in force? |
+| Boiler room clearance | DOLE prints both 100 cm and 90 cm; Building Code 1.00 m. |
+| Safety valves above 46 or 46.5 m2 | DOLE says 46.5, Building Code 46. |
+| Smokestack | Building Code: 175 km/h, 5 m above eaves. A review series gives 160 km/h. |
+| Lap-riveted age limit | 25 years (amended DOLE), 20 (old DOLE), 30 (review series). |
+| Elevators | Rope diameter 30 mm (as printed in the Building Code) and drum type two ropes look doubtful. Pit clearance 610 mm (DOLE) or 600 mm. |
+| Comfort cooling 20 to 24 C, 50 to 60% | Official in the Building Code; newer code chapters may differ. |
+
+## Gaps (no rows, or few)
+
+Refrigerant groups and safety classes, refrigerant piping and machine room dimensions, fire pump and jockey pump sizing, fire protection water storage, internal combustion engine installation and exhaust, LPG and large fuel storage spacing (DOLE tables 45a to 45f are images we did not read), piping pressure tests and supports.
+
+## Legal points
+
+- The Code of Ethics (Res. 06, s. 2003) was read in a copy of unknown upload, not the PRC file.
+- RA 8495 Sec. 33 and 34 both cover exactly 300 kW.
+- Building Code: a Mechanical Engineer may sign plans for machinery up to 14.9 kW; RA 8495 Sec. 35 requires a PME. Which applies?
+- Clean Air particulate limits need checking against the current DENR rules.
