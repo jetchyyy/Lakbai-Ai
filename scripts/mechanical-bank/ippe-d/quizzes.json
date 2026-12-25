@@ -1185,5 +1185,474 @@
    ]
   },
   "answer": 3
+ },
+ {
+  "id": "ippe-288",
+  "question": "Room air is at $27^\\circ\\text{C}$ and $50\\%$ relative humidity at $101.325\\text{ kPa}$. The saturation pressure at $27^\\circ\\text{C}$ is $3.568\\text{ kPa}$. What is the humidity ratio?",
+  "options": [
+   "$17.92\\text{ g/kg da}$",
+   "$22.70\\text{ g/kg da}$",
+   "$10.95\\text{ g/kg da}$",
+   "$11.15\\text{ g/kg da}$"
+  ],
+  "explanation": "Given: $\\phi = 0.50$, $p_s = 3.568\\text{ kPa}$, $p = 101.325\\text{ kPa}$\nFormula: $p_v = \\phi p_s$; $\\omega = 0.622 p_v/(p - p_v)$\nSubstitution: $p_v = 1.784\\text{ kPa}$; $\\omega = 0.622(1.784)/99.541 = 0.01115$\nAnswer: $\\omega =$ $11.15\\text{ g/kg da}$\n$10.95\\text{ g/kg da}$ divides by the total pressure. $22.70\\text{ g/kg da}$ uses the saturation pressure, ignoring the relative humidity. $17.92\\text{ g/kg da}$ leaves out the factor $0.622$.",
+  "difficulty": "easy",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Humidity ratio",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-289",
+  "question": "Air in a storeroom is at $30^\\circ\\text{C}$ and $40\\%$ relative humidity. Saturation pressures are: $14^\\circ\\text{C}$, $1.599$; $15^\\circ\\text{C}$, $1.706$; $18^\\circ\\text{C}$, $2.065$; $30^\\circ\\text{C}$, $4.247\\text{ kPa}$. By interpolation, what surface temperature will just start to sweat?",
+  "options": [
+   "$14.9^\\circ\\text{C}$",
+   "$18.0^\\circ\\text{C}$",
+   "$22.5^\\circ\\text{C}$",
+   "$12.0^\\circ\\text{C}$"
+  ],
+  "explanation": "Given: $p_s(30) = 4.247\\text{ kPa}$, $\\phi = 0.40$\nFormula: dew point is the temperature where $p_s = p_v = \\phi p_s(t)$\nSubstitution: $p_v = 1.699\\text{ kPa}$, between $14$ and $15^\\circ\\text{C}$\nAnswer: $14.9^\\circ\\text{C}$\n$12.0^\\circ\\text{C}$ multiplies the dry bulb by the relative humidity. $22.5^\\circ\\text{C}$ averages the dry bulb and the dew point, as if a wet bulb were wanted. $18.0^\\circ\\text{C}$ takes the unsaturated fraction of the dry bulb.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Dew point temperature",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-290",
+  "question": "Moist air is at $32^\\circ\\text{C}$ dry bulb with a humidity ratio of $0.0180\\text{ kg/kg}$ dry air. Using $h = 1.005t + \\omega(2501 + 1.86t)$, what is its enthalpy?",
+  "options": [
+   "$46.1\\text{ kJ/kg da}$",
+   "$36.7\\text{ kJ/kg da}$",
+   "$78.2\\text{ kJ/kg da}$",
+   "$32.2\\text{ kJ/kg da}$"
+  ],
+  "explanation": "Given: $t = 32^\\circ\\text{C}$, $\\omega = 0.0180$\nFormula: $h = 1.005t + \\omega(2501 + 1.86t)$\nSubstitution: $32.16 + 0.0180(2\\,560.5)$\nAnswer: $h =$ $78.2\\text{ kJ/kg da}$\n$36.7\\text{ kJ/kg da}$ scales the latent term down by ten. $32.2\\text{ kJ/kg da}$ is the dry-air part only. $46.1\\text{ kJ/kg da}$ is the vapor part only.",
+  "difficulty": "easy",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Enthalpy of moist air",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-291",
+  "question": "A fan handles $5.0\\text{ m}^3\\text{/s}$ of moist air at $35^\\circ\\text{C}$, $101.325\\text{ kPa}$, with a vapor pressure of $3.0\\text{ kPa}$. With $R_a = 0.287\\text{ kJ/kg}\\cdot\\text{K}$, what is the mass flow of dry air?",
+  "options": [
+   "$5.90\\text{ kg/s}$",
+   "$5.73\\text{ kg/s}$",
+   "$4.89\\text{ kg/s}$",
+   "$5.56\\text{ kg/s}$"
+  ],
+  "explanation": "Given: $\\dot V = 5.0$, $T = 308.15\\text{ K}$, $p_v = 3.0\\text{ kPa}$\nFormula: $v_a = R_a T/(p - p_v)$; $\\dot m_a = \\dot V/v_a$\nSubstitution: $v_a = 0.287(308.15)/98.325 = 0.8994\\text{ m}^3\\text{/kg}$\nAnswer: $\\dot m_a =$ $5.56\\text{ kg/s}$\n$5.73\\text{ kg/s}$ uses the total pressure for the dry air. $5.90\\text{ kg/s}$ adds the vapor pressure instead of subtracting it. $4.89\\text{ kg/s}$ puts Celsius in the gas law and divides by ten.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Specific volume of moist air",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-292",
+  "question": "As sketched, $2.0\\text{ m}^3\\text{/s}$ of outdoor air (O) at $34^\\circ\\text{C}$, specific volume $0.897\\text{ m}^3\\text{/kg}$ da, mixes adiabatically with $6.0\\text{ m}^3\\text{/s}$ of return air (R) at $24^\\circ\\text{C}$, $0.854\\text{ m}^3\\text{/kg}$ da. What is the dry-bulb temperature of the mixture, to a good approximation by mass-weighting?",
+  "options": [
+   "$29.00^\\circ\\text{C}$",
+   "$27.17^\\circ\\text{C}$",
+   "$31.59^\\circ\\text{C}$",
+   "$26.41^\\circ\\text{C}$"
+  ],
+  "explanation": "Given: volumes $2.0$ and $6.0\\text{ m}^3\\text{/s}$ with their specific volumes\nFormula: $\\dot m = \\dot V/v$; $t_M = \\Sigma \\dot m t / \\Sigma \\dot m$\nSubstitution: $\\dot m_O = 2.230$, $\\dot m_R = 7.026\\text{ kg/s}$; $t_M = (2.230 \\times 34 + 7.026 \\times 24)/9.256$\nAnswer: $t_M =$ $26.41^\\circ\\text{C}$\n$27.17^\\circ\\text{C}$ divides the outdoor mass flow by the return flow instead of the total. $31.59^\\circ\\text{C}$ swaps the two mass flows. $29.00^\\circ\\text{C}$ takes a plain average.",
+  "difficulty": "hard",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Adiabatic mixing",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "psychro",
+   "states": [
+    {
+     "id": "O",
+     "x": 9,
+     "y": 6.6
+    },
+    {
+     "id": "R",
+     "x": 6.2,
+     "y": 3
+    },
+    {
+     "id": "M",
+     "x": 6.9,
+     "y": 3.9
+    }
+   ],
+   "paths": [
+    {
+     "from": "O",
+     "to": "M"
+    },
+    {
+     "from": "R",
+     "to": "M"
+    }
+   ]
+  },
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-293",
+  "question": "In the unit shown, $4.0\\text{ kg/s}$ of dry air enters the cooling coil with $\\omega = 0.0150$ and leaves with $\\omega = 0.0085\\text{ kg/kg}$. What volume of condensate drains in one hour? Take water density as $1\\,000\\text{ kg/m}^3$.",
+  "options": [
+   "$338.4\\text{ L/h}$",
+   "$216.0\\text{ L/h}$",
+   "$93.6\\text{ L/h}$",
+   "$1.6\\text{ L/h}$"
+  ],
+  "explanation": "Given: $\\dot m_a = 4.0\\text{ kg/s}$; $\\omega$ from $0.0150$ to $0.0085$\nFormula: $\\dot m_w = \\dot m_a (\\omega_1 - \\omega_2)$\nSubstitution: $4.0(0.0065)(3600) = 93.6\\text{ kg/h}$, and $1\\text{ kg}$ of water is $1\\text{ L}$\nAnswer: $93.6\\text{ L/h}$\n$216.0\\text{ L/h}$ counts all the entering moisture as condensate. $338.4\\text{ L/h}$ adds the two humidity ratios. $1.6\\text{ L/h}$ converts seconds to minutes only.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Condensate from a cooling coil",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "parts": [
+    {
+     "id": "i",
+     "kind": "in",
+     "at": [
+      0,
+      1
+     ],
+     "label": "Entering air"
+    },
+    {
+     "id": "E",
+     "kind": "heat-exchanger",
+     "at": [
+      1,
+      1
+     ],
+     "label": "Cooling coil"
+    },
+    {
+     "id": "o",
+     "kind": "out",
+     "at": [
+      2,
+      1
+     ],
+     "label": "Leaving air"
+    },
+    {
+     "id": "d",
+     "kind": "out",
+     "at": [
+      1,
+      0
+     ],
+     "label": "Condensate"
+    }
+   ],
+   "pipes": [
+    {
+     "from": "i",
+     "to": "E",
+     "state": "1"
+    },
+    {
+     "from": "E",
+     "to": "o",
+     "state": "2"
+    },
+    {
+     "from": "E",
+     "to": "d"
+    }
+   ]
+  },
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-294",
+  "question": "A coil cools $3.0\\text{ kg/s}$ of dry air from $h = 80.0\\text{ kJ/kg}$, $\\omega = 0.0185$ to $h = 36.0$, $\\omega = 0.0090$. Condensate leaves at $12^\\circ\\text{C}$ with $h_w = 50.4\\text{ kJ/kg}$. What is the coil capacity in tons of refrigeration ($3.516\\text{ kW}$)?",
+  "options": [
+   "$37.13\\text{ TR}$",
+   "$38.27\\text{ TR}$",
+   "$37.54\\text{ TR}$",
+   "$37.95\\text{ TR}$"
+  ],
+  "explanation": "Given: $\\dot m_a = 3.0$; $h_1 = 80.0$, $h_2 = 36.0\\text{ kJ/kg}$; $\\Delta\\omega = 0.0095$; $h_w = 50.4$\nFormula: $Q = \\dot m_a [(h_1 - h_2) - (\\omega_1 - \\omega_2) h_w]$\nSubstitution: $3.0(44.0 - 0.479) = 130.56\\text{ kW}$\nAnswer: $37.13\\text{ TR}$\n$37.54\\text{ TR}$ neglects the condensate enthalpy although it is given. $37.95\\text{ TR}$ adds the condensate term. $38.27\\text{ TR}$ divides by $3.412$, the Btu per watt-hour factor.",
+  "difficulty": "hard",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Cooling coil load",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-295",
+  "question": "Air enters a cooling coil at $30^\\circ\\text{C}$ dry bulb. The coil's apparatus dew point is $10^\\circ\\text{C}$ and its bypass factor is $0.15$. What is the leaving dry-bulb temperature?",
+  "options": [
+   "$13.0^\\circ\\text{C}$",
+   "$27.0^\\circ\\text{C}$",
+   "$14.5^\\circ\\text{C}$",
+   "$4.5^\\circ\\text{C}$"
+  ],
+  "explanation": "Given: $t_1 = 30$, $t_{adp} = 10^\\circ\\text{C}$, $BF = 0.15$\nFormula: $BF = (t_2 - t_{adp})/(t_1 - t_{adp})$\nSubstitution: $t_2 = 10 + 0.15(20)$\nAnswer: $t_2 =$ $13.0^\\circ\\text{C}$\n$27.0^\\circ\\text{C}$ treats the bypass factor as the contact factor. $4.5^\\circ\\text{C}$ applies it to the entering temperature alone. $14.5^\\circ\\text{C}$ adds the bypass share of the full entering temperature.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Bypass factor and apparatus dew point",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "psychro",
+   "states": [
+    {
+     "id": "1",
+     "x": 8.5,
+     "y": 5
+    },
+    {
+     "id": "2",
+     "x": 4.9,
+     "y": 2.95
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "on": "saturation",
+     "label": "ADP"
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "A",
+     "dashed": true
+    }
+   ]
+  },
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-296",
+  "question": "A two-row cooling coil has a bypass factor of $0.30$. A coil of the same surface and air velocity is built with six rows. What bypass factor is expected, if each row acts alike?",
+  "options": [
+   "$0.100$",
+   "$0.669$",
+   "$0.001$",
+   "$0.027$"
+  ],
+  "explanation": "Given: $BF = 0.30$ for two rows; six rows is three such banks in series\nFormula: $BF_{total} = BF^n$ for identical banks in series\nSubstitution: $0.30^3$\nAnswer: $BF =$ $0.027$\n$0.100$ divides the bypass factor by the number of banks. $0.001$ raises the two-row value to the number of rows, not of banks. $0.669$ takes the root, which would make a deeper coil worse.",
+  "difficulty": "hard",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Bypass factor of coil rows",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-297",
+  "question": "Air at $24^\\circ\\text{C}$ and $101.325\\text{ kPa}$ has a relative humidity of $50\\%$. The saturation pressure at $24^\\circ\\text{C}$ is $2.986\\text{ kPa}$. What is its degree of saturation?",
+  "options": [
+   "$49.25\\%$",
+   "$9.30\\%$",
+   "$50.76\\%$",
+   "$14.96\\%$"
+  ],
+  "explanation": "Given: $\\phi = 0.50$, $p_s = 2.986$, $p = 101.325\\text{ kPa}$\nFormula: $\\mu = \\omega/\\omega_s = \\dfrac{p_v/(p - p_v)}{p_s/(p - p_s)}$\nSubstitution: $p_v = 1.493$; $\\mu = 0.014956/0.030364$\nAnswer: $\\mu =$ $49.25\\%$\n$50.76\\%$ inverts the pressure correction. $9.30\\%$ reads the humidity ratio in grams per kilogram as a percentage. $14.96\\%$ reports the mole ratio of vapor to dry air per thousand.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Degree of saturation",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-298",
+  "question": "An evaporative cooler receives air at $34^\\circ\\text{C}$ dry bulb and $24^\\circ\\text{C}$ wet bulb. Its saturation effectiveness is $85\\%$. What is the leaving dry-bulb temperature?",
+  "options": [
+   "$25.5^\\circ\\text{C}$",
+   "$28.9^\\circ\\text{C}$",
+   "$22.2^\\circ\\text{C}$",
+   "$32.5^\\circ\\text{C}$"
+  ],
+  "explanation": "Given: $t_{db} = 34$, $t_{wb} = 24^\\circ\\text{C}$, $\\eta = 0.85$\nFormula: $\\eta = (t_1 - t_2)/(t_1 - t_{wb})$\nSubstitution: $t_2 = 34 - 0.85(10)$\nAnswer: $t_2 =$ $25.5^\\circ\\text{C}$\n$32.5^\\circ\\text{C}$ adds the depression to the wet bulb, giving the unreached part the wrong way round. $28.9^\\circ\\text{C}$ takes a percentage of the dry bulb. $22.2^\\circ\\text{C}$ divides by the effectiveness, which would pass below the wet bulb.",
+  "difficulty": "easy",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Evaporative cooling",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-299",
+  "question": "An evaporative cooler handles $2.5\\text{ kg/s}$ of dry air and lowers its temperature from $38^\\circ\\text{C}$ to $26^\\circ\\text{C}$ adiabatically. Taking $c_p = 1.022\\text{ kJ/kg}\\cdot\\text{K}$ for the moist air and $h_{fg} = 2\\,430\\text{ kJ/kg}$, how much water evaporates per hour?",
+  "options": [
+   "$186.1\\text{ kg/h}$",
+   "$143.8\\text{ kg/h}$",
+   "$329.5\\text{ kg/h}$",
+   "$45.4\\text{ kg/h}$"
+  ],
+  "explanation": "Given: $\\dot m_a = 2.5$; $\\Delta t = 12\\text{ K}$; $c_p = 1.022$; $h_{fg} = 2\\,430$\nFormula: $\\dot m_w h_{fg} = \\dot m_a c_p \\Delta t$\nSubstitution: $2.5(1.022)(12)/2\\,430 = 0.012617\\text{ kg/s}$\nAnswer: $45.4\\text{ kg/h}$\n$186.1\\text{ kg/h}$ uses the specific heat of water for the air. $143.8\\text{ kg/h}$ uses the entering temperature instead of the drop. $329.5\\text{ kg/h}$ uses the latent heat of fusion.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Evaporative cooling",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-300",
+  "question": "Air at $20^\\circ\\text{C}$ with $\\omega = 0.0050$ gets $0.0060\\text{ kg}$ of saturated steam ($h_g = 2\\,676\\text{ kJ/kg}$) per kg of dry air. Using $h = 1.006t + \\omega(2501 + 1.86t)$ and no other heat, what is the leaving temperature?",
+  "options": [
+   "$35.96^\\circ\\text{C}$",
+   "$21.23^\\circ\\text{C}$",
+   "$5.16^\\circ\\text{C}$",
+   "$20.81^\\circ\\text{C}$"
+  ],
+  "explanation": "Given: $t_1 = 20$, $\\omega_1 = 0.0050$, $\\omega_2 = 0.0110$, $h_g = 2\\,676$\nFormula: $h_2 = h_1 + \\Delta\\omega h_g$; then solve $h_2$ for $t_2$\nSubstitution: $h_1 = 32.811$; $h_2 = 48.867$; $t_2 = (h_2 - 27.51)/1.0265$\nAnswer: $t_2 =$ $20.81^\\circ\\text{C}$\n$21.23^\\circ\\text{C}$ drops the vapor heat capacity from the leaving state. $35.96^\\circ\\text{C}$ treats all the steam enthalpy as heating the dry air. $5.16^\\circ\\text{C}$ forgets to add the steam enthalpy, as if the water entered with none.",
+  "difficulty": "hard",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Steam humidification",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "psychro",
+   "states": [
+    {
+     "id": "1",
+     "x": 4,
+     "y": 1.4
+    },
+    {
+     "id": "2",
+     "x": 4.3,
+     "y": 2.4
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2"
+    }
+   ]
+  },
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-301",
+  "question": "A chemical dryer removes moisture from air at $25^\\circ\\text{C}$, $\\omega = 0.0120$, until $\\omega = 0.0060\\text{ kg/kg}$. Assume constant enthalpy, with $h = 1.006t + \\omega(2501 + 1.86t)$. What is the leaving temperature?",
+  "options": [
+   "$25.00^\\circ\\text{C}$",
+   "$10.08^\\circ\\text{C}$",
+   "$40.03^\\circ\\text{C}$",
+   "$32.30^\\circ\\text{C}$"
+  ],
+  "explanation": "Given: $t_1 = 25$, $\\omega_1 = 0.0120$, $\\omega_2 = 0.0060$\nFormula: $h_2 = h_1$; solve for $t_2$\nSubstitution: $h_1 = 55.720\\text{ kJ/kg}$; $t_2 = (h_1 - 15.006)/1.0172$\nAnswer: $t_2 =$ $40.03^\\circ\\text{C}$\n$32.30^\\circ\\text{C}$ takes only half the latent heat released. $10.08^\\circ\\text{C}$ makes the air cool as moisture leaves. $25.00^\\circ\\text{C}$ keeps the entering humidity ratio in the leaving state.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Chemical dehumidification",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-302",
+  "question": "In an English-unit calculation, $8\\,000\\text{ cfm}$ of standard air passes a coil and its enthalpy drops from $32.0$ to $22.5\\text{ Btu/lb}$. Using $Q\\,(\\text{Btu/h}) = 4.5 \\times \\text{cfm} \\times \\Delta h$ and $12\\,000\\text{ Btu/h}$ per ton, what is the coil load?",
+  "options": [
+   "$6.3\\text{ tons}$",
+   "$6.8\\text{ tons}$",
+   "$28.5\\text{ tons}$",
+   "$96.0\\text{ tons}$"
+  ],
+  "explanation": "Given: $8\\,000\\text{ cfm}$; $\\Delta h = 32.0 - 22.5 = 9.5\\text{ Btu/lb}$\nFormula: $Q = 4.5\\,\\text{cfm}\\,\\Delta h$; tons $= Q/12\\,000$\nSubstitution: $4.5(8\\,000)(9.5) = 342\\,000\\text{ Btu/h}$\nAnswer: $28.5\\text{ tons}$\n$6.3\\text{ tons}$ leaves out the factor $4.5$. $6.8\\text{ tons}$ uses the sensible-heat factor $1.08$. $96.0\\text{ tons}$ uses the entering enthalpy instead of the drop.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Coil load in English units",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-303",
+  "question": "On the psychrometric sketch, air goes from state 1 to state 2 along a horizontal line to the right. Which statement describes what happens?",
+  "options": [
+   "Humidity ratio rises while relative humidity stays fixed",
+   "Dew point rises while humidity ratio is held constant",
+   "Humidity ratio is constant while relative humidity falls",
+   "Wet bulb is constant while the dry bulb temperature rises"
+  ],
+  "explanation": "A horizontal line toward higher dry bulb is sensible heating: no water is added, so the humidity ratio and dew point stay fixed, and the relative humidity falls because the saturation pressure rises. A constant wet-bulb process slopes down to the right, and dew point cannot change at constant humidity ratio.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Sensible heating",
+  "category": "theory",
+  "figure": {
+   "type": "cycle",
+   "axes": "psychro",
+   "states": [
+    {
+     "id": "1",
+     "x": 4.5,
+     "y": 1.8
+    },
+    {
+     "id": "2",
+     "x": 7,
+     "y": 1.8
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2"
+    }
+   ]
+  },
+  "answer": 2
+ },
+ {
+  "id": "ippe-304",
+  "question": "A sling psychrometer shows equal dry-bulb and wet-bulb readings. What does this indicate about the air?",
+  "options": [
+   "It is completely dry, with no water vapor in it",
+   "It is saturated, at 100 percent relative humidity",
+   "It is superheated far above its dew point value",
+   "It is half saturated, at 50 percent relative humidity"
+  ],
+  "explanation": "The wet wick cools only when water can evaporate. No depression means the air cannot take up more water, so it is saturated and the dew point equals both readings. Dry or partly saturated air gives a wet bulb below the dry bulb.",
+  "difficulty": "easy",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Wet-bulb temperature",
+  "category": "theory",
+  "answer": 1
+ },
+ {
+  "id": "ippe-305",
+  "question": "Air at $22^\\circ\\text{C}$ and $101.325\\text{ kPa}$ has a humidity ratio of $0.0100\\text{ kg/kg}$ dry air. The saturation pressure at $22^\\circ\\text{C}$ is $2.645\\text{ kPa}$. What is the relative humidity?",
+  "options": [
+   "$62.6\\%$",
+   "$23.8\\%$",
+   "$38.3\\%$",
+   "$60.6\\%$"
+  ],
+  "explanation": "Given: $\\omega = 0.0100$, $p = 101.325$, $p_s = 2.645\\text{ kPa}$\nFormula: $p_v = \\omega p/(0.622 + \\omega)$; $\\phi = p_v/p_s$\nSubstitution: $p_v = 1.603\\text{ kPa}$; $\\phi = 1.603/2.645$\nAnswer: $\\phi =$ $60.6\\%$\n$38.3\\%$ takes $p_v = \\omega p$. $23.8\\%$ multiplies by $0.622$ instead of dividing by it. $62.6\\%$ subtracts $\\omega$ from $0.622$.",
+  "difficulty": "medium",
+  "topic": "Psychrometrics and air conditioning processes",
+  "reference": "Relative humidity from humidity ratio",
+  "category": "problem",
+  "answer": 3,
+  "math": true
  }
 ]

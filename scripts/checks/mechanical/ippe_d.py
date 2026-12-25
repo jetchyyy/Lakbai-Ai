@@ -86,3 +86,64 @@ def ippe_278():
 def ippe_279():
     ratio = (1166.5/190.0)**(1/1.1)
     return (1 - 0.05*(ratio-1))*100
+
+def ippe_288():
+    pv = 3.568*50/100
+    return 622*pv/(101.325-pv)
+def ippe_289():
+    pv = 4.247*40/100
+    return 14 + (15-14)*(pv-1.599)/(1.706-1.599)
+def ippe_290():
+    dry, vapor = 1.005*32, 2501+1.86*32
+    return dry + 0.0180*vapor
+def ippe_291():
+    v = 0.287*(35+273.15)/(101.325-3.0)
+    return 5.0/v
+def ippe_292():
+    mo, mr = 2.0/0.897, 6.0/0.854
+    return 24 + mo*(34-24)/(mo+mr)
+def ippe_293():
+    return 4.0*3600*(0.0150-0.0085)
+def ippe_294():
+    enter = 3.0*80.0
+    leave = 3.0*36.0 + 3.0*(0.0185-0.0090)*50.4
+    return (enter-leave)/TR
+def ippe_295():
+    contact = 1-0.15
+    return 30 - contact*(30-10)
+def ippe_296():
+    air_left = 1.0
+    for bank in range(6//2):
+        air_left *= 0.30
+    return air_left
+def ippe_297():
+    P, ps = 101.325, 2.986
+    pv = ps/2
+    return 100*pv*(P-ps)/(ps*(P-pv))
+def ippe_298():
+    depression = 34-24
+    return 24 + (1-0.85)*depression
+def ippe_299():
+    return 3600*2.5*1.022*(38-26)/2430
+def ippe_300():
+    def h(t, w):
+        return 1.006*t + w*(2501+1.86*t)
+    target = h(20, 0.005) + 0.006*2676
+    dry_air_only = h(0, 0.011)
+    per_degree = h(1, 0.011) - dry_air_only
+    return (target-dry_air_only)/per_degree
+
+def ippe_301():
+    def h(t, w):
+        return 1.006*t + w*(2501+1.86*t)
+    target = h(25, 0.012)
+    dry_air_only = h(0, 0.006)
+    per_degree = h(1, 0.006) - dry_air_only
+    return (target-dry_air_only)/per_degree
+
+def ippe_302():
+    lb_per_h = 8000*60*0.075
+    return lb_per_h*(32.0-22.5)/12000
+def ippe_305():
+    pv = 101.325*0.0100/(0.622+0.0100)
+    return pv/2.645*100
