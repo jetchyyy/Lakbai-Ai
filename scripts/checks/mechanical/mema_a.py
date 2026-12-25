@@ -200,3 +200,84 @@ def mema_034():
 def mema_035():
     ratio = _bisect(lambda r: sqrt(r) - 1.2, 1, 3)
     return (ratio - 1) * 100
+
+
+def mema_036():
+    return (sqrt(75) + sqrt(48) - sqrt(27)) / sqrt(3)
+
+
+def mema_038():
+    f = lambda x: sqrt(3 * x + 1) - sqrt(x - 1) - 2
+    assert abs(f(1)) < 1e-12
+    return 1 + _bisect(f, 3, 20)
+
+
+def mema_039():
+    return _bisect(lambda x: 9 ** (x + 1) - 27 ** (2 * x - 3), 0, 6)
+
+
+def mema_040():
+    f = lambda x: 9 ** x - 12 * 3 ** x + 27
+    return _bisect(f, 0.5, 1.5) + _bisect(f, 1.5, 3)
+
+
+def mema_041():
+    f = lambda x: abs(x - 3) ** (2 / 3) - 16
+    return _bisect(f, -200, 3) + _bisect(f, 3, 200)
+
+
+def mema_042():
+    ln_b = log(2) / 0.4307
+    assert abs(log(3) / ln_b - 0.6826) < 1e-3
+    return 3 * 0.4307 + 2 * 0.6826
+
+
+def mema_043():
+    return _bisect(lambda x: log10(x) + log10(x - 15) - 2, 15.001, 100)
+
+
+def mema_044():
+    return _bisect(lambda x: log(x, 2) + log(x, 4) + log(x, 8) - 11, 2, 1000)
+
+
+def mema_045():
+    return _bisect(lambda x: 5 ** x - 3 ** (x + 2), 0, 20)
+
+
+def mema_046():
+    return len(str(7 ** 35))
+
+
+def mema_047():
+    f = lambda x: log(x, 3) + log(3, x) - 2.5
+    return _bisect(f, 1.2, 3) * _bisect(f, 3, 30)
+
+
+def mema_049():
+    rate = 9 ** (1 / 6)
+    return _bisect(lambda t: 2000 * rate ** t - 100000, 0, 40)
+
+
+def mema_050():
+    excess = 180 - 30
+    ratio = (130 - 30) / excess
+    for _ in range(3):
+        excess *= ratio
+    return 30 + excess
+
+
+def mema_051():
+    decay = (400 / 800) ** (1 / 20)
+    return _bisect(lambda t: 800 * decay ** t - 100, 0, 200)
+
+
+def mema_052():
+    left, n = 1.0, 0
+    while left >= 0.02:
+        left *= 1 - 0.35
+        n += 1
+    return n
+
+
+def mema_053():
+    return _bisect(lambda t: 500 * 1.08 ** t - 800 * 1.02 ** t, 0, 50)
