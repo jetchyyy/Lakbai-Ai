@@ -120,11 +120,11 @@ def mdsp_166():
 
 
 def mdsp_167():
-    d, span, load, torque = 50, 800, 6000, 800e3
-    moment = (load / 2) * (span / 2)
-    bending = moment * (d / 2) / (pi * d**4 / 64)
-    shear = torque * (d / 2) / (pi * d**4 / 32)
-    return hypot(bending / 2, shear)
+    # net torque in each span of B-fed shaft: A | B | C | D
+    pulleys = (-20, 75, -30, -25)
+    worst = max(abs(sum(pulleys[: i + 1])) for i in range(3))
+    torque = worst * 1000 / (2 * pi * 300 / 60)
+    return torque * 0.030 / (pi * 0.060**4 / 32) / 1e6
 
 
 def mdsp_168():
@@ -134,9 +134,11 @@ def mdsp_168():
 
 
 def mdsp_169():
-    torque, g = 600e3, 80e3
-    rad = sum(torque * length / (g * pi * d**4 / 32) for length, d in ((500, 60), (400, 40)))
-    return degrees(rad)
+    torque = 9550 * 60 / 250 * 1000
+    d = 30.0
+    while 16 * torque / (pi * d**3) > 55 or degrees(torque * 20 * d / (80e3 * pi * d**4 / 32)) > 1:
+        d += 0.001
+    return d
 
 
 def mdsp_170():
@@ -184,8 +186,8 @@ def mdsp_181():
 
 
 def mdsp_182():
-    teeth, pitch = 30, 5
-    return teeth / pitch + 2 * (1 / pitch)
+    teeth, rpm = 30, 1750
+    return teeth * (rpm / 60)
 
 
 def mdsp_183():

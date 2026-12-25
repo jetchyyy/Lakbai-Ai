@@ -107,11 +107,11 @@
     "options": [
       "$66.7\\%$",
       "$41.9\\%$",
-      "$83.8\\%$",
+      "$62.8\\%$",
       "$53.3\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: $p = 60$, $t = 10$, $d = 20\\text{ mm}$; $\\tau = 80$, $\\sigma_c = 160$, $\\sigma_t = 100\\text{ MPa}$; one rivet per pitch, single shear\nFormula: $P_s = \\tau\\dfrac{\\pi d^2}{4}$; $P_c = \\sigma_c d t$; $P_t = \\sigma_t (p - d)t$; $\\eta = \\dfrac{\\min}{\\sigma_t p t}$\nSubstitution: $P_s = 25.1$, $P_c = 32.0$, $P_t = 40.0\\text{ kN}$; solid plate $= 60.0\\text{ kN}$\nAnswer: $\\eta = 25.1/60.0 = 41.9\\%$\n66.7% checks only plate tearing. 53.3% uses bearing as the weakest mode. 83.8% counts two shear planes, which a lap joint does not have.",
+    "explanation": "Given: $p = 60$, $t = 10$, $d = 20\\text{ mm}$; $\\tau = 80$, $\\sigma_c = 160$, $\\sigma_t = 100\\text{ MPa}$; one rivet per pitch, single shear\nFormula: $P_s = \\tau\\dfrac{\\pi d^2}{4}$; $P_c = \\sigma_c d t$; $P_t = \\sigma_t (p - d)t$; $\\eta = \\dfrac{\\min}{\\sigma_t p t}$\nSubstitution: $P_s = 25.1$, $P_c = 32.0$, $P_t = 40.0\\text{ kN}$; solid plate $= 60.0\\text{ kN}$\nAnswer: $\\eta = 25.1/60.0 = 41.9\\%$\n66.7% checks only plate tearing. 53.3% uses bearing as the weakest mode. 62.8% divides the rivet shear strength by the net plate strength instead of the solid plate strength.",
     "difficulty": "hard",
     "topic": "Screws, rivets and welds",
     "reference": "Riveted joints: efficiency of a lap joint",
@@ -380,11 +380,11 @@
     "options": [
       "Metric V thread with a 30° half angle",
       "Acme thread with a 14.5° half angle",
-      "Unified thread with a 30° half angle",
+      "Trapezoidal metric thread with a 15° half angle",
       "Square thread with a zero flank angle"
     ],
     "answer": 3,
-    "explanation": "The effective friction is $f \\sec\\alpha$, so the smallest half angle gives the least friction torque: the square thread.\nThe Acme thread is easier to cut and can take a split nut, but its flank angle adds some friction. The unified and metric V threads have the largest angle and suit fastening, where friction is wanted.",
+    "explanation": "The effective friction is $f \\sec\\alpha$, so the smallest half angle gives the least friction torque: the square thread.\nThe Acme thread is easier to cut and can take a split nut, but its flank angle adds some friction. The trapezoidal form is close to the Acme, and the metric V thread, with the largest angle, suits fastening, where friction is wanted.",
     "difficulty": "easy",
     "topic": "Screws, rivets and welds",
     "reference": "Power screws: thread forms",
@@ -409,7 +409,7 @@
   },
   {
     "id": "mdsp-160",
-    "question": "A connecting rod bolt is subjected to a load that varies every revolution. Why does a high initial tightening, with a soft gasket avoided, lengthen its fatigue life?",
+    "question": "A bolt on the cover of a reciprocating compressor cylinder is loaded and unloaded every revolution. Why do a high initial tightening and a joint without a soft gasket lengthen its fatigue life?",
     "options": [
       "The bolt then reaches yield, which removes the stress raisers at every thread root",
       "The bolt then carries the whole load swing, but at a much lower mean stress than before",
@@ -460,7 +460,7 @@
   },
   {
     "id": "mdsp-163",
-    "question": "A main power-transmitting shaft of $2.5\\text{ in}$ diameter runs at $300\\text{ rpm}$. Using the Philippine code short formula for that class of shaft, $P = \\dfrac{D^3 N}{80}$ ($P$ in hp, $D$ in in), what power can it transmit?",
+    "question": "A main power-transmitting shaft of $2.5\\text{ in}$ diameter runs at $300\\text{ rpm}$. By the short shaft formula for a main power-transmitting shaft, $P = \\dfrac{D^3 N}{80}$ ($P$ in hp, $D$ in inches, $N$ in rpm), what power can it transmit?",
     "options": [
       "$87.6\\text{ hp}$",
       "$123\\text{ hp}$",
@@ -477,7 +477,7 @@
   },
   {
     "id": "mdsp-164",
-    "question": "A line shaft carrying several pulleys must transmit $30\\text{ hp}$ at $250\\text{ rpm}$. Use $P = \\dfrac{D^3 N}{53.5}$ ($P$ in hp, $D$ in in) and pick the next larger commercial size from: 1-11/16, 1-15/16, 2-3/16 and 2-11/16 in. Which size is required?",
+    "question": "A line shaft carrying several pulleys must transmit $30\\text{ hp}$ at $250\\text{ rpm}$. Use $P = \\dfrac{D^3 N}{53.5}$ for a line shaft with pulleys ($P$ in hp, $D$ in inches, $N$ in rpm) and pick the next larger commercial size from: 1-11/16, 1-15/16, 2-3/16 and 2-11/16 in. Which size is required?",
     "options": [
       "$2.6875\\text{ in}$",
       "$1.9375\\text{ in}$",
@@ -559,18 +559,18 @@
   },
   {
     "id": "mdsp-167",
-    "question": "A $50\\text{ mm}$ solid shaft spans $800\\text{ mm}$ between self-aligning bearings. A gear at midspan applies a resultant radial load of $6\\text{ kN}$ while the shaft carries $800\\text{ N}\\cdot\\text{m}$ of torque through that section. Neglect self-weight and stress concentration. What is the maximum shear stress?",
+    "question": "The line shaft shown has a uniform $60\\text{ mm}$ diameter and turns at $300\\text{ rpm}$. Pulley B receives $75\\text{ kW}$, and pulleys A, C and D take off $20$, $30$ and $25\\text{ kW}$. Neglect bending and friction. With $T = 9550P/N$, what is the largest torsional shear stress in the shaft?",
     "options": [
-      "$58.8\\text{ MPa}$",
-      "$48.9\\text{ MPa}$",
-      "$32.6\\text{ MPa}$",
-      "$103\\text{ MPa}$"
+      "$41.3\\text{ MPa}$",
+      "$56.3\\text{ MPa}$",
+      "$22.5\\text{ MPa}$",
+      "$82.6\\text{ MPa}$"
     ],
     "answer": 0,
-    "explanation": "Given: $d = 50$, $L = 800\\text{ mm}$; $P = 6\\text{ kN}$ at midspan; $T = 800\\text{ N}\\cdot\\text{m}$\nFormula: $M = PL/4$; $\\tau_{max} = \\dfrac{16}{\\pi d^3}\\sqrt{M^2 + T^2}$\nSubstitution: $M = 1200\\text{ N}\\cdot\\text{m}$; $\\sqrt{1200^2 + 800^2} = 1442\\text{ N}\\cdot\\text{m}$\nAnswer: $\\tau_{max} = 58.8\\text{ MPa}$\n48.9 uses the bending moment alone and 32.6 the torque alone. 103 takes $M = PL/2$, twice the midspan moment of a simply supported shaft.",
+    "explanation": "Torque along a shaft with several pulleys\nGiven: $d = 60\\text{ mm}$; $N = 300\\text{ rpm}$; in at B $75$; out at A $20$, C $30$, D $25\\text{ kW}$\nFormula: power in each span is the sum taken off beyond it; $\\tau = \\dfrac{16T}{\\pi d^3}$\nSubstitution: AB $20$, BC $55$, CD $25\\text{ kW}$; $T_{BC} = 9550(55/300) = 1751\\text{ N}\\cdot\\text{m}$\nAnswer: $\\tau = 41.3\\text{ MPa}$\n56.3 applies the whole input of 75 kW to the shaft. 22.5 uses the largest single takeoff, 30 kW. 82.6 takes $J = \\pi d^4/32$ with the diameter $d$ as the outer radius, $\\tau = 32T/(\\pi d^3)$.",
     "difficulty": "hard",
     "topic": "Shafts, keys and couplings",
-    "reference": "Combined bending and torsion of shafts",
+    "reference": "Torque distribution in line shafting",
     "category": "problem",
     "math": true,
     "figure": {
@@ -578,41 +578,36 @@
       "unit": "mm",
       "layout": {
         "kind": "shaft",
-        "length": 800,
+        "length": 1200,
         "bearings": [
           {
-            "at": 0,
-            "label": "A"
+            "at": 0
           },
           {
-            "at": 800,
-            "label": "B"
+            "at": 1200
           }
         ],
         "wheels": [
           {
-            "at": 400,
-            "size": 250,
-            "label": "Gear"
-          }
-        ],
-        "loads": [
+            "at": 150,
+            "size": 220,
+            "label": "A: 20 kW out"
+          },
           {
-            "at": 400,
-            "dir": "down",
-            "label": "6 kN"
-          }
-        ],
-        "torques": [
+            "at": 450,
+            "size": 220,
+            "label": "B: 75 kW in"
+          },
           {
-            "at": 200,
-            "label": "800 N·m"
+            "at": 750,
+            "size": 220,
+            "label": "C: 30 kW out"
+          },
+          {
+            "at": 1050,
+            "size": 220,
+            "label": "D: 25 kW out"
           }
-        ],
-        "dims": [
-          0,
-          400,
-          800
         ]
       }
     }
@@ -636,18 +631,18 @@
   },
   {
     "id": "mdsp-169",
-    "question": "The stepped shaft shown carries $600\\text{ N}\\cdot\\text{m}$ over its whole length: $500\\text{ mm}$ at $60\\text{ mm}$ diameter, then $400\\text{ mm}$ at $40\\text{ mm}$ diameter. With $G = 80\\text{ GPa}$ and fillet effects neglected, what is the total angle of twist?",
+    "question": "The solid shaft shown transmits $60\\text{ kW}$ at $250\\text{ rpm}$. The shear stress may not exceed $55\\text{ MPa}$, and the twist may not exceed $1^\\circ$ in a length of 20 diameters. With $G = 80\\text{ GPa}$ and $T = 9550P/N$, what is the smallest diameter that meets both limits?",
     "options": [
-      "$0.304^\\circ$",
-      "$0.630^\\circ$",
-      "$0.853^\\circ$",
-      "$0.684^\\circ$"
+      "$59.6\\text{ mm}$",
+      "$75.2\\text{ mm}$",
+      "$69.4\\text{ mm}$",
+      "$87.4\\text{ mm}$"
     ],
     "answer": 2,
-    "explanation": "Given: $T = 600\\,000\\text{ N}\\cdot\\text{mm}$; $G = 80\\,000\\text{ MPa}$; $L_1 = 500$, $d_1 = 60$; $L_2 = 400$, $d_2 = 40\\text{ mm}$\nFormula: $\\theta = \\Sigma \\dfrac{TL}{GJ}$, $J = \\pi d^4/32$\nSubstitution: $\\theta_1 = 0.00295$, $\\theta_2 = 0.01194\\text{ rad}$; sum $= 0.01488\\text{ rad}$\nAnswer: $\\theta = 0.853^\\circ$\n0.684 counts only the small step. 0.630 uses one average diameter of 50 mm for the whole length. 0.304 treats the whole shaft as 60 mm.",
+    "explanation": "Shaft size for strength and torsional stiffness\nGiven: $P = 60\\text{ kW}$, $N = 250\\text{ rpm}$; $\\tau = 55\\text{ MPa}$; $\\theta = 1^\\circ$ in $L = 20d$; $G = 80\\,000\\text{ MPa}$\nFormula: strength $d^3 = \\dfrac{16T}{\\pi\\tau}$; stiffness $\\theta = \\dfrac{32TL}{\\pi d^4 G}$, so $d^3 = \\dfrac{640T}{\\pi G\\theta}$ with $\\theta$ in radians\nSubstitution: $T = 2292\\text{ N}\\cdot\\text{m}$; strength gives $59.6\\text{ mm}$, stiffness gives $69.4\\text{ mm}$\nAnswer: the larger, $d = 69.4\\text{ mm}$\n59.6 checks strength only. 75.2 uses $32T/(\\pi d^3)$ for the shear stress, which then appears to govern. 87.4 uses $J = \\pi d^4/64$, the second moment for bending, in the twist.",
     "difficulty": "hard",
     "topic": "Shafts, keys and couplings",
-    "reference": "Angle of twist of stepped shafts",
+    "reference": "Shaft design for torsional rigidity",
     "category": "problem",
     "math": true,
     "figure": {
@@ -658,41 +653,22 @@
         "length": 900,
         "bearings": [
           {
-            "at": 40
+            "at": 150
           },
           {
-            "at": 860
-          }
-        ],
-        "steps": [
-          {
-            "from": 0,
-            "to": 500,
-            "dia": 60,
-            "label": "60 mm"
-          },
-          {
-            "from": 500,
-            "to": 900,
-            "dia": 40,
-            "label": "40 mm"
+            "at": 750
           }
         ],
         "torques": [
           {
-            "at": 100,
-            "label": "600 N·m"
+            "at": 0,
+            "label": "60 kW, 250 rpm"
           },
           {
-            "at": 800,
-            "label": "600 N·m",
+            "at": 900,
+            "label": "to load",
             "reverse": true
           }
-        ],
-        "dims": [
-          0,
-          500,
-          900
         ]
       }
     }
@@ -704,10 +680,10 @@
       "$33.4\\text{ mm}$",
       "$66.8\\text{ mm}$",
       "$49.7\\text{ mm}$",
-      "$24.9\\text{ mm}$"
+      "$145\\text{ mm}$"
     ],
     "answer": 1,
-    "explanation": "Given: $d = 60$, $b = 16$, $h = 11\\text{ mm}$; $P = 45\\text{ kW}$, $N = 300\\text{ rpm}$; $\\tau = 60$, $\\sigma_c = 130\\text{ MPa}$\nFormula: $F = 2T/d$; $L_s = \\dfrac{F}{\\tau b}$; $L_c = \\dfrac{F}{\\sigma_c h/2}$\nSubstitution: $T = 1432.5\\text{ N}\\cdot\\text{m}$; $F = 47\\,750\\text{ N}$; $L_s = 49.7$, $L_c = 66.8\\text{ mm}$\nAnswer: the longer, $L = 66.8\\text{ mm}$\n49.7 checks shear only. 33.4 uses the full height $h$ in crushing. 24.9 uses $d$ rather than $d/2$ as the force arm in the shear check.",
+    "explanation": "Given: $d = 60$, $b = 16$, $h = 11\\text{ mm}$; $P = 45\\text{ kW}$, $N = 300\\text{ rpm}$; $\\tau = 60$, $\\sigma_c = 130\\text{ MPa}$\nFormula: $F = 2T/d$; $L_s = \\dfrac{F}{\\tau b}$; $L_c = \\dfrac{F}{\\sigma_c h/2}$\nSubstitution: $T = 1432.5\\text{ N}\\cdot\\text{m}$; $F = 47\\,750\\text{ N}$; $L_s = 49.7$, $L_c = 66.8\\text{ mm}$\nAnswer: the longer, $L = 66.8\\text{ mm}$\n49.7 checks shear only. 33.4 uses the diameter $d$, not $d/2$, as the force arm. 145 swaps the two allowable stresses.",
     "difficulty": "hard",
     "topic": "Shafts, keys and couplings",
     "reference": "Keys: shear and crushing",
@@ -760,12 +736,12 @@
     "question": "A $45\\text{ mm}$ shaft has a $14\\text{ mm}$ wide, $9\\text{ mm}$ high key, $60\\text{ mm}$ long. Allowables are $70\\text{ MPa}$ shear and $140\\text{ MPa}$ crushing (on half the height). What is the largest torque the key can transmit?",
     "options": [
       "$1.32\\text{ kN·m}$",
-      "$2.65\\text{ kN·m}$",
+      "$0.425\\text{ kN·m}$",
       "$1.70\\text{ kN·m}$",
       "$0.851\\text{ kN·m}$"
     ],
     "answer": 3,
-    "explanation": "Given: $d = 45$, $b = 14$, $h = 9$, $L = 60\\text{ mm}$; $\\tau = 70$, $\\sigma_c = 140\\text{ MPa}$\nFormula: $T_s = \\tau b L \\dfrac{d}{2}$; $T_c = \\sigma_c \\dfrac{h}{2} L \\dfrac{d}{2}$\nSubstitution: $T_s = 1.323$, $T_c = 0.851\\text{ kN}\\cdot\\text{m}$\nAnswer: crushing governs, $T = 0.851\\text{ kN}\\cdot\\text{m}$\n1.32 checks shear only. 1.70 uses the full height for crushing. 2.65 is the shear torque with $d$ as the lever arm.",
+    "explanation": "Given: $d = 45$, $b = 14$, $h = 9$, $L = 60\\text{ mm}$; $\\tau = 70$, $\\sigma_c = 140\\text{ MPa}$\nFormula: $T_s = \\tau b L \\dfrac{d}{2}$; $T_c = \\sigma_c \\dfrac{h}{2} L \\dfrac{d}{2}$\nSubstitution: $T_s = 1.323$, $T_c = 0.851\\text{ kN}\\cdot\\text{m}$\nAnswer: crushing governs, $T = 0.851\\text{ kN}\\cdot\\text{m}$\n1.32 checks shear only. 1.70 uses the diameter $d$ as the lever arm, doubling the torque. 0.425 swaps the two allowable stresses.",
     "difficulty": "medium",
     "topic": "Shafts, keys and couplings",
     "reference": "Keys: torque capacity",
@@ -902,7 +878,7 @@
     "id": "mdsp-178",
     "question": "The assembly shown joins two shafts in line, with the middle piece made of an elastomer. If that middle piece is destroyed in service, what happens?",
     "options": [
-      "The coupling turns into a rigid one and takes up any misalignment",
+      "The coupling behaves as a rigid one and runs smoothly and quietly",
       "The lugs slip past one another and act as a torque-limiting clutch",
       "The two shafts run free at once, so no torque at all reaches the load",
       "The metal lugs engage each other and keep driving, with noise and shock"
@@ -986,18 +962,18 @@
   },
   {
     "id": "mdsp-182",
-    "question": "A full-depth spur gear has 30 teeth and a diametral pitch of $5\\text{ in}^{-1}$. What outside diameter should the blank be turned to?",
+    "question": "A 30-tooth pinion turning at $1750\\text{ rpm}$ drives a 90-tooth gear. A vibration analyst looks for the gear mesh frequency, the rate at which tooth pairs come into engagement. What is it?",
     "options": [
-      "$6.4\\text{ in}$",
-      "$6.2\\text{ in}$",
-      "$6.0\\text{ in}$",
-      "$6.5\\text{ in}$"
+      "$875\\text{ Hz}$",
+      "$29.2\\text{ Hz}$",
+      "$2625\\text{ Hz}$",
+      "$52\\,500\\text{ Hz}$"
     ],
     "answer": 0,
-    "explanation": "Given: $T = 30$; $P_d = 5\\text{ in}^{-1}$; full depth, addendum $1/P_d$\nFormula: $D_o = (T + 2)/P_d$\nSubstitution: $D_o = 32/5$\nAnswer: $D_o = 6.4\\text{ in}$\n6.0 is the pitch diameter. 6.2 adds only one addendum to the diameter. 6.5 adds two dedendums of $1.25/P_d$.",
+    "explanation": "Gear mesh frequency\nGiven: $T_p = 30$; $N_p = 1750\\text{ rpm}$; $T_g = 90$\nFormula: $f_m = T_p N_p/60$\nSubstitution: $f_m = 30(1750)/60$\nAnswer: $f_m = 875\\text{ Hz}$\n29.2 is only the rotating frequency of the pinion shaft. 2625 pairs the gear teeth with the pinion speed. 52 500 is teeth per minute, not divided by 60.",
     "difficulty": "easy",
     "topic": "Gears",
-    "reference": "Gear geometry: outside diameter",
+    "reference": "Gear kinematics: mesh frequency",
     "category": "problem",
     "math": true
   },
@@ -1241,7 +1217,7 @@
   },
   {
     "id": "mdsp-192",
-    "question": "A pair of spur gears transmits $F_t = 1200\\text{ lb}$ at a pitch-line speed of $1500\\text{ ft/min}$, with face width $2\\text{ in}$ and dynamic constant $C = 1600\\text{ lb/in}$. By Buckingham, $F_d = F_t + \\dfrac{0.05V(bC + F_t)}{0.05V + \\sqrt{bC + F_t}}$. What is the dynamic load?",
+    "question": "A pair of spur gears transmits $F_t = 1200\\text{ lb}$ at a pitch-line speed of $1500\\text{ ft/min}$, with face width $2\\text{ in}$ and dynamic constant $C = 1600\\text{ lb/in}$. By Buckingham, with loads in lb, $V$ in ft/min, $b$ in inches and $C$ in lb/in, $F_d = F_t + \\dfrac{0.05V(bC + F_t)}{0.05V + \\sqrt{bC + F_t}}$. What is the dynamic load?",
     "options": [
       "$2335\\text{ lb}$",
       "$3024\\text{ lb}$",
@@ -1258,7 +1234,7 @@
   },
   {
     "id": "mdsp-193",
-    "question": "A 20-tooth pinion of $4\\text{ in}$ pitch diameter drives a 60-tooth gear, face width $2\\text{ in}$. With wear factor $K = 180\\text{ psi}$, $F_w = D_p b Q K$ and $Q = 2T_g/(T_g + T_p)$. What is the wear-limited tooth load?",
+    "question": "A 20-tooth pinion of $4\\text{ in}$ pitch diameter drives a 60-tooth gear, face width $2\\text{ in}$. With wear factor $K = 180\\text{ psi}$, $F_w = D_p b Q K$ and $Q = 2T_g/(T_g + T_p)$, where $D_p$ is the pinion pitch diameter and $b$ the face width, both in inches, and $F_w$ is in lb. What is the wear-limited tooth load?",
     "options": [
       "$2160\\text{ lb}$",
       "$1440\\text{ lb}$",
@@ -1443,7 +1419,7 @@
   },
   {
     "id": "mdsp-202",
-    "question": "A pair of $90^\\circ$ bevel gears of module $6\\text{ mm}$ has 18 and 48 teeth. A shop rule limits face width to one third of the cone distance. What is that limit?",
+    "question": "A pair of $90^\\circ$ bevel gears of module $6\\text{ mm}$ has 18 and 48 teeth. A design rule limits the face width to $b_{max} = A_o/3$, where the cone distance is $A_o = \\tfrac12\\sqrt{D_p^2 + D_g^2}$ and $D_p$, $D_g$ are the pitch diameters in mm. What is that limit?",
     "options": [
       "$96.0\\text{ mm}$",
       "$51.3\\text{ mm}$",
@@ -1451,7 +1427,7 @@
       "$154\\text{ mm}$"
     ],
     "answer": 1,
-    "explanation": "Given: $D_p = 108$, $D_g = 288\\text{ mm}$\nFormula: $A_o = \\dfrac12\\sqrt{D_p^2 + D_g^2}$; $b \\le A_o/3$\nSubstitution: $A_o = 153.8\\text{ mm}$; $b = 153.8/3$\nAnswer: $b = 51.3\\text{ mm}$\n154 is the cone distance itself. 66.0 takes a third of the mean pitch radius sum, $(D_p + D_g)/6$. 96.0 takes a third of the gear diameter.",
+    "explanation": "Given: $D_p = 108$, $D_g = 288\\text{ mm}$\nFormula: $A_o = \\dfrac12\\sqrt{D_p^2 + D_g^2}$; $b \\le A_o/3$\nSubstitution: $A_o = 153.8\\text{ mm}$; $b = 153.8/3$\nAnswer: $b = 51.3\\text{ mm}$\n154 is the cone distance itself. 66.0 adds the pitch diameters directly and takes one sixth, $(D_p + D_g)/6$, instead of the root of the squares. 96.0 takes a third of the gear diameter.",
     "difficulty": "medium",
     "topic": "Gears",
     "reference": "Bevel gears: cone distance and face width",
