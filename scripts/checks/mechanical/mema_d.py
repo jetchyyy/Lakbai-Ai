@@ -32,12 +32,13 @@ def mema_256():
 
 
 def mema_257():
-    intensity = 10 ** (92 / 10) * (2.0 / 10) ** 2
-    return 10 * log10(intensity)
+    period = 100.4 / 50
+    return 1.000 * (2 * pi / period) ** 2
 
 
 def mema_258():
-    return 10 * log10(6 * 10 ** (82 / 10))
+    swing = sqrt(2 * 9.81 * 0.10)
+    return (0.012 + 3.0) * swing / 0.012
 
 
 def mema_259():
@@ -57,7 +58,9 @@ def mema_261():
 
 
 def mema_262():
-    return 25 + (200.00 + 0.05 - 199.80) / (199.80 * 12e-6)
+    rise = 55 - 10
+    drum = 200 * (1 + 3 * 24e-6 * rise)
+    return 200 - drum / (1 + 950e-6 * rise)
 
 
 def mema_264():
@@ -155,8 +158,9 @@ def mema_287():
 
 
 def mema_288():
-    blocked = 17e-6 * 80 * 1.0 - 0.50e-3
-    return 110e3 * blocked / 1.0
+    w, L = 6.0, 4.0
+    prop = (w * L ** 4 / 8) / (L ** 3 / 3)
+    return w * L * L / 2 - prop * L
 
 
 def mema_289():
@@ -175,7 +179,8 @@ def mema_291():
 
 
 def mema_292():
-    return 320 * (pi * 25) * 8 / 1000
+    gamma = 3000 / (100 * 150) / 0.90
+    return gamma * 30
 
 
 def mema_293():
@@ -251,17 +256,22 @@ def mema_303():
 
 
 def mema_304():
-    return 1.5 * (1200 / 2) / (100 * 0.85)
+    area = pi / 4 * 25 ** 2
+    force = 350 * area
+    stretch = force * 1500 / (area * 200e3)
+    return 0.5 * force * stretch / 1000
 
 
 def mema_306():
-    a = 100 * 150
-    i = 100 * 150 ** 3 / 12
-    return 90e3 / a + 90e3 * 30 * 75 / i
+    neutral = (500 + 1.0) / 2
+    strain = ((neutral + 0.5) - neutral) / neutral
+    return 200e3 * strain
 
 
 def mema_307():
-    return max((80 + 20 + s * sqrt((80 - 20) ** 2 + 4 * 40 ** 2)) / 2 for s in (1, -1))
+    area = 1.0
+    along = 60 * area * sin(rad(30))
+    return along / (area / cos(rad(30)))
 
 
 def mema_308():
@@ -270,9 +280,11 @@ def mema_308():
 
 
 def mema_309():
-    z = pi * 40 ** 3 / 32
-    sigma, tau = 600e3 / z, 800e3 / (2 * z)
-    return sqrt((sigma / 2) ** 2 + tau ** 2)
+    parts = [(150, 50, 175), (50, 150, 75)]
+    ybar = sum(b * h * y for b, h, y in parts) / sum(b * h for b, h, y in parts)
+    i = sum(b * h ** 3 / 12 + b * h * (y - ybar) ** 2 for b, h, y in parts)
+    q = 4000 * 150 * 50 * (175 - ybar) / i
+    return 900 / q
 
 
 def mema_313():
@@ -291,7 +303,9 @@ def mema_315():
 
 
 def mema_316():
-    return (700 + 101.325) * 0.50 / (0.287 * (27 + 273.15))
+    r = 8.314 / 30.0
+    cv = r / (1.30 - 1)
+    return cv + r
 
 
 def mema_317():
@@ -438,9 +452,10 @@ def mema_346():
 
 
 def mema_347():
-    mu_over_rho = 0.80 * 0.050 / 800
-    dp_over_rho = 32 * mu_over_rho * 50 * 0.80 / 0.050 ** 2
-    return dp_over_rho / 9.81
+    tank, hole = pi * 2.0 ** 2 / 4, pi * 0.050 ** 2 / 4
+    n = 20000
+    dh = 2.0 / n
+    return sum(tank * dh / (0.61 * hole * sqrt(2 * 9.81 * (1.0 + (k + 0.5) * dh))) for k in range(n))
 
 
 def mema_348():
