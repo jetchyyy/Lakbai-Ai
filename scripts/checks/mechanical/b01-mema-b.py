@@ -58,3 +58,42 @@ def mema_b01_059():
 def mema_b01_061():
     lam = log(4800 / 3000) / 90
     return log(4800 / 300) / lam
+
+
+def mema_b01_064():
+    di = 1 / (1 / -15 - 1 / 30)
+    return 6.0 * abs(di) / 30
+
+
+def mema_b01_065():
+    return 436 + 498 / 2 - 2 * 463
+
+
+def mema_b01_066():
+    p2 = 100 * 900 / 300
+    return 0.718 * (900 - 300) + 0.287 * 900 * log(p2 / 100)
+
+
+def mema_b01_068():
+    true_per_m = 29.994 / 30                  # true metres per tape metre at 20 C
+    true = 148.250 * true_per_m + 148.250 * 11.7e-6 * 25
+    return (true - 148.250) * 1000
+
+
+def mema_b01_070():
+    return 100 * (12e6 - 7.2e6 - 2.1e6 - 0.3e6) * (1 - 0.25) / 12e6
+
+
+def mema_b01_071():
+    hi = _bisect(lambda t: t * t - 1.40 * t + 0.45, 0.7, 2)
+    return degrees(atan(hi) - atan(1.40 - hi))
+
+
+def mema_b01_073():
+    a = {35: 0.7577, 37: 0.2423}
+    return 100 * sum(a[i] * a[j] for i in a for j in a if i != j)
+
+
+def mema_b01_074():
+    roots = [_bisect(lambda r: r * r + r - 6, 0, 10), _bisect(lambda r: r * r + r - 6, -10, -0.5)]
+    return sum(r * r**2 for r in roots)
