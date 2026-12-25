@@ -1,5 +1,5 @@
 import type { MachineFigure } from '../../types/figure';
-import { add, clamp, mid, mul, pt, Sheet, SMALL, sub, textWidth, unit, W, type Pt } from './primitives';
+import { add, clamp, mid, mul, pt, Sheet, SMALL, sub, textWidth, unit, W, wrap, type Pt } from './primitives';
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 /** Point on a circle; angles counterclockwise from the right, as seen on screen. */
@@ -103,7 +103,9 @@ function gears(s: Sheet, l: Layout<'gears'>) {
     if (l.internal && i === list.length - 2) return s.label(centre.x - r - 7, 0, g.label, { size: SMALL, anchor: 'end', push: pt(-1, 0), maxWidth: 90 });
     const stacked = g.onShaft || l.gears[i + 1]?.onShaft;
     const y = ring ? low + 14 : stacked ? (g.onShaft ? -Math.max(r, list[i - 1].r) - 14 : Math.max(r, list[i + 1].r) + 14) : r > 34 && textWidth(g.label, SMALL) < r * 1.5 ? r * 0.42 : (above ? -1 : 1) * (r + 13);
-    s.label(centre.x, y, g.label, { size: SMALL, push: pt(0, Math.sign(y)), maxWidth: Math.max(80, r * 1.5) });
+    const maxWidth = Math.max(80, r * 1.5);
+    const extra = Math.abs(y) > r ? (wrap(g.label, SMALL, maxWidth).length - 1) * 8 * Math.sign(y) : 0;
+    s.label(centre.x, y + extra, g.label, { size: SMALL, push: pt(0, Math.sign(y)), maxWidth });
   });
 }
 
