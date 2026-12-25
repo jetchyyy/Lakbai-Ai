@@ -1654,5 +1654,596 @@
   "category": "problem",
   "answer": 3,
   "math": true
+ },
+ {
+  "id": "ippe-306",
+  "question": "A roof of $2\\,400\\text{ ft}^2$ has a deck resistance of $3.0$, added insulation of $R$-$12$ and combined surface films of $0.9\\text{ h}\\cdot\\text{ft}^2\\cdot^\\circ\\text{F/Btu}$. The equivalent temperature difference for the hour is $52^\\circ\\text{F}$. What is the roof cooling load?",
+  "options": [
+   "$8320\\text{ Btu/h}$",
+   "$32000\\text{ Btu/h}$",
+   "$10400\\text{ Btu/h}$",
+   "$7849\\text{ Btu/h}$"
+  ],
+  "explanation": "Given: $A = 2\\,400\\text{ ft}^2$; $R = 3.0 + 12 + 0.9 = 15.9$; equivalent $\\Delta T = 52^\\circ\\text{F}$\nFormula: $q = A\\,\\Delta T_{eq}/R_{total}$\nSubstitution: $2\\,400(52)/15.9$\nAnswer: $q =$ $7849\\text{ Btu/h}$\n$8320\\text{ Btu/h}$ leaves out the surface films. $32000\\text{ Btu/h}$ leaves out the added insulation. $10400\\text{ Btu/h}$ counts the insulation alone.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Roof load with equivalent temperature difference",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-307",
+  "question": "A west window of $60\\text{ ft}^2$ has a solar heat gain factor of $190\\text{ Btu/h}\\cdot\\text{ft}^2$, a shading coefficient of $0.55$ and a cooling load factor of $0.72$. Its $U = 1.04\\text{ Btu/h}\\cdot\\text{ft}^2\\cdot^\\circ\\text{F}$ with $14^\\circ\\text{F}$ between outdoors and indoors. What total load does the window add?",
+  "options": [
+   "$5388\\text{ Btu/h}$",
+   "$4514\\text{ Btu/h}$",
+   "$7144\\text{ Btu/h}$",
+   "$9082\\text{ Btu/h}$"
+  ],
+  "explanation": "Given: $A = 60\\text{ ft}^2$; SHGF $= 190$; SC $= 0.55$; CLF $= 0.72$; $U = 1.04$; $\\Delta T = 14^\\circ\\text{F}$\nFormula: $q = A(\\text{SHGF})(\\text{SC})(\\text{CLF}) + UA\\Delta T$\nSubstitution: $4514 + 874$\nAnswer: $q =$ $5388\\text{ Btu/h}$\n$4514\\text{ Btu/h}$ keeps only the solar part. $7144\\text{ Btu/h}$ omits the cooling load factor. $9082\\text{ Btu/h}$ omits the shading coefficient.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Glass solar and conduction load",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-308",
+  "question": "A lecture room has $40$ seated people, each giving $70\\text{ W}$ sensible and $45\\text{ W}$ latent. Other sensible gains total $6.2\\text{ kW}$ and there are no other latent gains. What is the room sensible heat ratio?",
+  "options": [
+   "$0.775$",
+   "$0.167$",
+   "$0.833$",
+   "$0.200$"
+  ],
+  "explanation": "Given: people $40 \\times (70, 45)\\text{ W}$; other sensible $6\\,200\\text{ W}$\nFormula: $\\text{SHR} = q_s/(q_s + q_l)$\nSubstitution: $q_s = 9\\,000$, $q_l = 1\\,800\\text{ W}$; $9\\,000/10\\,800$\nAnswer: SHR = $0.833$\n$0.167$ is the latent share. $0.775$ forgets the sensible heat of the people. $0.200$ divides latent by sensible heat.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Sensible heat ratio",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-309",
+  "question": "Outdoor air infiltrates a shop at $180\\text{ L/s}$. The outdoor humidity ratio is $0.0190$ and the indoor $0.0093\\text{ kg/kg}$. Using $q_l = 3010\\,Q\\,\\Delta\\omega$ ($q_l$ in W, $Q$ in L/s), and adding $15$ people at $60\\text{ W}$ latent each, what is the total latent load?",
+  "options": [
+   "$3.05\\text{ kW}$",
+   "$5.26\\text{ kW}$",
+   "$6.16\\text{ kW}$",
+   "$11.19\\text{ kW}$"
+  ],
+  "explanation": "Given: $Q = 180\\text{ L/s}$; $\\Delta\\omega = 0.0097$; $15$ people at $60\\text{ W}$\nFormula: $q_l = 3010 Q \\Delta\\omega + n q_{person}$\nSubstitution: $3010(180)(0.0097) = 5255\\text{ W}$, plus $900\\text{ W}$\nAnswer: $q_l =$ $6.16\\text{ kW}$\n$5.26\\text{ kW}$ leaves out the people. $3.05\\text{ kW}$ uses the sensible factor $1.23$ with the humidity difference in g/kg. $11.19\\text{ kW}$ uses the outdoor humidity ratio instead of the difference.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Latent load from infiltration and people",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-310",
+  "question": "In the system shown, the room sensible load is $24\\text{ kW}$. Supply air enters at $13^\\circ\\text{C}$ and the room is held at $24^\\circ\\text{C}$. With $c_p = 1.02\\text{ kJ/kg}\\cdot\\text{K}$, what supply air mass flow is needed?",
+  "options": [
+   "$0.98\\text{ kg/s}$",
+   "$2.14\\text{ kg/s}$",
+   "$0.64\\text{ kg/s}$",
+   "$1.81\\text{ kg/s}$"
+  ],
+  "explanation": "Given: $q_s = 24\\text{ kW}$; $t_r = 24$, $t_s = 13^\\circ\\text{C}$\nFormula: $\\dot m = q_s/[c_p (t_r - t_s)]$\nSubstitution: $24/[1.02(11)]$\nAnswer: $\\dot m =$ $2.14\\text{ kg/s}$\n$0.98\\text{ kg/s}$ uses the room temperature as the difference. $1.81\\text{ kg/s}$ uses the supply temperature. $0.64\\text{ kg/s}$ adds the two temperatures.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Supply air from room sensible load",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "caption": "All-air system",
+   "parts": [
+    {
+     "id": "E",
+     "kind": "heat-exchanger",
+     "at": [
+      0,
+      1
+     ],
+     "label": "Cooling coil"
+    },
+    {
+     "id": "F",
+     "kind": "fan",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "R",
+     "kind": "box",
+     "at": [
+      2,
+      1
+     ],
+     "label": "Room 24°C"
+    },
+    {
+     "id": "j",
+     "kind": "junction",
+     "at": [
+      1,
+      0
+     ],
+     "label": "Return"
+    }
+   ],
+   "pipes": [
+    {
+     "from": "E",
+     "to": "F"
+    },
+    {
+     "from": "F",
+     "to": "R",
+     "state": "13°C"
+    },
+    {
+     "from": "R",
+     "to": "j",
+     "route": "vh"
+    },
+    {
+     "from": "j",
+     "to": "E",
+     "route": "hv"
+    }
+   ]
+  },
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-311",
+  "question": "Using $q_s = 1.23\\,Q\\,\\Delta t$ ($q_s$ in W, $Q$ in L/s), what supply airflow removes a room sensible load of $18\\text{ kW}$ with a supply-to-room temperature rise of $10\\text{ K}$?",
+  "options": [
+   "$1463\\text{ L/s}$",
+   "$1765\\text{ L/s}$",
+   "$610\\text{ L/s}$",
+   "$2214\\text{ L/s}$"
+  ],
+  "explanation": "Given: $q_s = 18\\,000\\text{ W}$; $\\Delta t = 10\\text{ K}$\nFormula: $Q = q_s/(1.23\\,\\Delta t)$\nSubstitution: $18\\,000/12.3$\nAnswer: $Q =$ $1463\\text{ L/s}$\n$2214\\text{ L/s}$ multiplies by the factor. $1765\\text{ L/s}$ uses $c_p$ alone and omits the air density. $610\\text{ L/s}$ uses a room temperature as the rise.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Supply airflow",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-312",
+  "question": "A conditioned workroom has a motor rated at $7.5\\text{ kW}$ output with $88\\%$ efficiency. It runs at a load factor of $0.80$, and both motor and driven machine are inside the room. What heat does it add?",
+  "options": [
+   "$6.00\\text{ kW}$",
+   "$0.82\\text{ kW}$",
+   "$5.28\\text{ kW}$",
+   "$6.82\\text{ kW}$"
+  ],
+  "explanation": "Given: $P_{out} = 7.5\\text{ kW}$; $\\eta = 0.88$; load factor $0.80$\nFormula: with motor and machine inside, all input becomes heat: $q = P_{out} F/\\eta$\nSubstitution: $7.5(0.80)/0.88$\nAnswer: $q =$ $6.82\\text{ kW}$\n$6.00\\text{ kW}$ counts the shaft output only. $5.28\\text{ kW}$ multiplies by the efficiency. $0.82\\text{ kW}$ counts only the motor losses, which applies when the driven machine is outside.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Heat gain from motors",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-313",
+  "question": "An office has $48$ lamps of $32\\text{ W}$ each with a ballast factor of $1.2$, all switched on, and a cooling load factor of $0.85$. What is the lighting load in Btu/h? Use $1\\text{ W} = 3.412\\text{ Btu/h}$.",
+  "options": [
+   "$6289\\text{ Btu/h}$",
+   "$5346\\text{ Btu/h}$",
+   "$4455\\text{ Btu/h}$",
+   "$1567\\text{ Btu/h}$"
+  ],
+  "explanation": "Given: $48 \\times 32\\text{ W}$; ballast $1.2$; CLF $0.85$\nFormula: $q = 3.412\\,W F_b\\,\\text{CLF}$\nSubstitution: $3.412(1\\,536)(1.2)(0.85)$\nAnswer: $q =$ $5346\\text{ Btu/h}$\n$4455\\text{ Btu/h}$ omits the ballast factor. $6289\\text{ Btu/h}$ omits the cooling load factor. $1567\\text{ Btu/h}$ is still in watts.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Lighting load",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-314",
+  "question": "The system sketched has a room total load of $35\\text{ kW}$ and takes $0.60\\text{ kg/s}$ of outdoor air (O, $h = 90.0\\text{ kJ/kg}$) in a total supply of $3.0\\text{ kg/s}$. Room air (R) has $h = 48.0\\text{ kJ/kg}$. Neglecting fan and duct gains, what must the cooling coil remove?",
+  "options": [
+   "$35.0\\text{ kW}$",
+   "$60.2\\text{ kW}$",
+   "$89.0\\text{ kW}$",
+   "$161.0\\text{ kW}$"
+  ],
+  "explanation": "Given: room load $35\\text{ kW}$; $\\dot m_o = 0.60$; $h_O = 90.0$, $h_R = 48.0\\text{ kJ/kg}$\nFormula: $Q_{coil} = Q_{room} + \\dot m_o (h_O - h_R)$\nSubstitution: $35 + 0.60(42.0)$\nAnswer: $Q_{coil} =$ $60.2\\text{ kW}$\n$35.0\\text{ kW}$ ignores the outdoor air load. $161.0\\text{ kW}$ applies the enthalpy difference to the whole supply flow. $89.0\\text{ kW}$ uses the outdoor enthalpy instead of the difference.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Total coil load with ventilation",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "psychro",
+   "states": [
+    {
+     "id": "O",
+     "x": 9,
+     "y": 6.6
+    },
+    {
+     "id": "R",
+     "x": 6.2,
+     "y": 3
+    },
+    {
+     "id": "M",
+     "x": 6.76,
+     "y": 3.72
+    },
+    {
+     "id": "S",
+     "x": 4.2,
+     "on": "saturation"
+    }
+   ],
+   "paths": [
+    {
+     "from": "O",
+     "to": "R",
+     "dashed": true
+    },
+    {
+     "from": "M",
+     "to": "S"
+    },
+    {
+     "from": "S",
+     "to": "R"
+    }
+   ]
+  },
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-315",
+  "question": "A room at state R ($\\omega = 0.0093\\text{ kg/kg}$) has a sensible load of $15\\text{ kW}$ and a sensible heat ratio of $0.75$. Supply air S flows at $1\\,200\\text{ L/s}$. Using $q_l = 3010\\,Q\\,\\Delta\\omega$ ($q_l$ in W, $Q$ in L/s), what supply humidity ratio is needed?",
+  "options": [
+   "$8.26\\text{ g/kg}$",
+   "$5.15\\text{ g/kg}$",
+   "$10.68\\text{ g/kg}$",
+   "$7.92\\text{ g/kg}$"
+  ],
+  "explanation": "Given: $q_s = 15\\text{ kW}$; SHR $= 0.75$; $Q = 1\\,200\\text{ L/s}$; $\\omega_R = 0.0093$\nFormula: $q_l = q_s(1 - \\text{SHR})/\\text{SHR}$; $\\omega_S = \\omega_R - q_l/(3010 Q)$\nSubstitution: $q_l = 5\\,000\\text{ W}$; $\\Delta\\omega = 0.001384$\nAnswer: $\\omega_S =$ $7.92\\text{ g/kg}$\n$10.68\\text{ g/kg}$ adds the pickup to the room value. $8.26\\text{ g/kg}$ takes the latent load as $25\\%$ of the sensible load. $5.15\\text{ g/kg}$ treats the sensible load as latent.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Room sensible heat ratio line",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "psychro",
+   "states": [
+    {
+     "id": "S",
+     "x": 4,
+     "y": 2
+    },
+    {
+     "id": "R",
+     "x": 7,
+     "y": 3.4
+    }
+   ],
+   "paths": [
+    {
+     "from": "S",
+     "to": "R"
+    }
+   ]
+  },
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-316",
+  "question": "A room has a sensible cooling load of $54\\,000\\text{ Btu/h}$. The room is at $75^\\circ\\text{F}$ and air is supplied at $55^\\circ\\text{F}$. Using $q_s = 1.08 \\times \\text{cfm} \\times \\Delta T$, what airflow is needed?",
+  "options": [
+   "$909\\text{ cfm}$",
+   "$2500\\text{ cfm}$",
+   "$2916\\text{ cfm}$",
+   "$600\\text{ cfm}$"
+  ],
+  "explanation": "Given: $q_s = 54\\,000$; $\\Delta T = 75 - 55 = 20^\\circ\\text{F}$\nFormula: $\\text{cfm} = q_s/(1.08\\,\\Delta T)$\nSubstitution: $54\\,000/21.6$\nAnswer: $2500\\text{ cfm}$\n$909\\text{ cfm}$ uses the supply temperature as the difference. $600\\text{ cfm}$ uses $4.5$, which goes with enthalpy difference. $2916\\text{ cfm}$ multiplies by $1.08$.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Supply airflow in English units",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-317",
+  "question": "A space takes $900\\text{ cfm}$ of outdoor air at $130$ grains of moisture per lb of dry air, while the room is at $65$ grains per lb. Using $q_l = 0.68 \\times \\text{cfm} \\times \\Delta\\text{gr}$, what latent load does this air add, in tons ($12\\,000\\text{ Btu/h}$)?",
+  "options": [
+   "$5.68\\text{ tons}$",
+   "$3.31\\text{ tons}$",
+   "$6.63\\text{ tons}$",
+   "$5.27\\text{ tons}$"
+  ],
+  "explanation": "Given: $900\\text{ cfm}$; $\\Delta = 130 - 65 = 65$ grains/lb\nFormula: $q_l = 0.68\\,\\text{cfm}\\,\\Delta\\text{gr}$\nSubstitution: $0.68(900)(65) = 39\\,780\\text{ Btu/h}$\nAnswer: $3.31\\text{ tons}$\n$6.63\\text{ tons}$ uses the outdoor moisture content instead of the difference. $5.27\\text{ tons}$ uses the sensible factor $1.08$. $5.68\\text{ tons}$ divides by $7\\,000$, the grains in a pound.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Latent load in English units",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-318",
+  "question": "A room $30\\text{ ft} \\times 40\\text{ ft} \\times 10\\text{ ft}$ high receives $1.5$ air changes per hour of infiltration at $95^\\circ\\text{F}$ while held at $75^\\circ\\text{F}$. With $q_s = 1.08 \\times \\text{cfm} \\times \\Delta T$, what sensible load results?",
+  "options": [
+   "$4320\\text{ Btu/h}$",
+   "$6480\\text{ Btu/h}$",
+   "$388800\\text{ Btu/h}$",
+   "$30780\\text{ Btu/h}$"
+  ],
+  "explanation": "Given: $V = 12\\,000\\text{ ft}^3$; $1.5$ changes per hour; $\\Delta T = 20^\\circ\\text{F}$\nFormula: $\\text{cfm} = V \\times \\text{ACH}/60$; $q_s = 1.08\\,\\text{cfm}\\,\\Delta T$\nSubstitution: $\\text{cfm} = 300$; $1.08(300)(20)$\nAnswer: $q_s =$ $6480\\text{ Btu/h}$\n$388800\\text{ Btu/h}$ leaves the airflow in cubic feet per hour. $30780\\text{ Btu/h}$ uses the outdoor temperature as the difference. $4320\\text{ Btu/h}$ takes one air change instead of $1.5$.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Infiltration sensible load",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-319",
+  "question": "Each of $25$ occupants of a meeting room gives off $0.0052\\text{ L/s}$ of CO2. Outdoor air has $400\\text{ ppm}$ and the room is to stay at no more than $1\\,000\\text{ ppm}$. What outdoor airflow is required at steady state?",
+  "options": [
+   "$92.9\\text{ L/s}$",
+   "$130.0\\text{ L/s}$",
+   "$216.7\\text{ L/s}$",
+   "$8.7\\text{ L/s}$"
+  ],
+  "explanation": "Given: $G = 25(0.0052) = 0.130\\text{ L/s}$; $C_{in} = 1\\,000$, $C_{out} = 400\\text{ ppm}$\nFormula: $Q = G/(C_{in} - C_{out})$\nSubstitution: $0.130/(600 \\times 10^{-6})$\nAnswer: $Q =$ $216.7\\text{ L/s}$\n$130.0\\text{ L/s}$ ignores the CO2 already in the outdoor air. $92.9\\text{ L/s}$ adds the two concentrations. $8.7\\text{ L/s}$ is for one person only.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Dilution ventilation by CO2",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-320",
+  "question": "A cleaning bench evaporates $0.60\\text{ L}$ of solvent per hour (liquid density $0.80\\text{ kg/L}$, molar mass $92\\text{ kg/kmol}$). The room limit is $50\\text{ ppm}$ by volume, one kmol of vapor occupies $24.45\\text{ m}^3$, and a mixing safety factor of $3$ applies. With solvent-free supply air, what ventilation rate is needed?",
+  "options": [
+   "$0.71\\text{ m}^3\\text{/s}$",
+   "$2.13\\text{ m}^3\\text{/s}$",
+   "$6.74\\text{ m}^3\\text{/s}$",
+   "$2.66\\text{ m}^3\\text{/s}$"
+  ],
+  "explanation": "Given: $0.60\\text{ L/h}$, $\\rho = 0.80$, $M = 92$; limit $50\\text{ ppm}$; $K = 3$\nFormula: $G = (\\dot m/M)(24.45)$; $Q = K G/C$\nSubstitution: $G = 0.12757\\text{ m}^3\\text{/h}$; $Q = 3(0.12757)/(50 \\times 10^{-6}) = 7654\\text{ m}^3\\text{/h}$\nAnswer: $Q =$ $2.13\\text{ m}^3\\text{/s}$\n$0.71\\text{ m}^3\\text{/s}$ omits the safety factor. $2.66\\text{ m}^3\\text{/s}$ takes litres of liquid as kilograms. $6.74\\text{ m}^3\\text{/s}$ uses the molar mass of air for the vapor.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Dilution ventilation of a solvent vapor",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-321",
+  "question": "A workshop measures $15\\text{ m} \\times 10\\text{ m} \\times 4\\text{ m}$. Using the air space per person that the National Building Code rules require for workshops, $12\\text{ m}^3$, what is the most people it may hold on that basis?",
+  "options": [
+   "$40\\text{ persons}$",
+   "$12\\text{ persons}$",
+   "$50\\text{ persons}$",
+   "$60\\text{ persons}$"
+  ],
+  "explanation": "Given: volume $15 \\times 10 \\times 4 = 600\\text{ m}^3$; $12\\text{ m}^3$ per person\nFormula: $n = V/12$\nSubstitution: $600/12$\nAnswer: $50\\text{ persons}$\n$12\\text{ persons}$ divides the floor area by $12$ and drops the height. $60\\text{ persons}$ uses $10\\text{ m}^3$ per person. $40\\text{ persons}$ uses $15\\text{ m}^3$ per person.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "PME-086 (NBC IRR s.807)",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-328",
+  "question": "A round supply duct must carry $2.4\\text{ m}^3\\text{/s}$ at a velocity of $6.0\\text{ m/s}$. What inside diameter is needed?",
+  "options": [
+   "$509\\text{ mm}$",
+   "$632\\text{ mm}$",
+   "$714\\text{ mm}$",
+   "$357\\text{ mm}$"
+  ],
+  "explanation": "Given: $Q = 2.4\\text{ m}^3\\text{/s}$; $V = 6.0\\text{ m/s}$\nFormula: $A = Q/V$; $D = \\sqrt{4A/\\pi}$\nSubstitution: $A = 0.40\\text{ m}^2$; $D = \\sqrt{1.6/\\pi}$\nAnswer: $D =$ $714\\text{ mm}$\n$357\\text{ mm}$ is the radius. $632\\text{ mm}$ is the side of a square of that area. $509\\text{ mm}$ omits the square root.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Duct sizing",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-329",
+  "question": "Using $D_e = 1.3\\,(ab)^{0.625}/(a+b)^{0.25}$, what round duct gives the same friction loss at the same flow as a $24\\text{ in.} \\times 10\\text{ in.}$ rectangular duct?",
+  "options": [
+   "$14.12\\text{ in.}$",
+   "$17.00\\text{ in.}$",
+   "$17.48\\text{ in.}$",
+   "$16.55\\text{ in.}$"
+  ],
+  "explanation": "Given: $a = 24$, $b = 10\\text{ in.}$\nFormula: $D_e = 1.3 (ab)^{0.625}/(a+b)^{0.25}$\nSubstitution: $1.3(240)^{0.625}/(34)^{0.25}$\nAnswer: $D_e =$ $16.55\\text{ in.}$\n$17.48\\text{ in.}$ is the circle of equal area. $14.12\\text{ in.}$ is the hydraulic diameter. $17.00\\text{ in.}$ averages the two sides.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Equivalent round duct",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-330",
+  "question": "An equal-friction design calls for a $500\\text{ mm}$ round duct, but the ceiling space limits the duct height to $300\\text{ mm}$. Using $D_e = 1.3\\,(ab)^{0.625}/(a+b)^{0.25}$, what width is needed?",
+  "options": [
+   "$700\\text{ mm}$",
+   "$833\\text{ mm}$",
+   "$732\\text{ mm}$",
+   "$654\\text{ mm}$"
+  ],
+  "explanation": "Given: $D_e = 500$, $b = 300\\text{ mm}$\nFormula: $D_e = 1.3 (ab)^{0.625}/(a+b)^{0.25}$, solved for $a$ by trial\nSubstitution: trials close in on $a \\approx 732$, giving $D_e = 500\\text{ mm}$\nAnswer: $a =$ $732\\text{ mm}$\n$654\\text{ mm}$ keeps the area of the round duct, which gives too much friction. $833\\text{ mm}$ keeps the square of the diameter. $700\\text{ mm}$ keeps the sum of the two sides equal to two diameters.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Equivalent round duct",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-331",
+  "question": "In a static regain design, the velocity in a main drops from $11.0\\text{ m/s}$ to $8.0\\text{ m/s}$ past a branch. With air density $1.2\\text{ kg/m}^3$ and a regain factor of $0.75$, what static pressure is recovered?",
+  "options": [
+   "$25.6\\text{ Pa}$",
+   "$51.3\\text{ Pa}$",
+   "$34.2\\text{ Pa}$",
+   "$4.0\\text{ Pa}$"
+  ],
+  "explanation": "Given: $V_1 = 11$, $V_2 = 8\\text{ m/s}$; $\\rho = 1.2$; $R = 0.75$\nFormula: $\\Delta p_s = R\\,\\rho (V_1^2 - V_2^2)/2$\nSubstitution: $0.75(1.2)(121 - 64)/2$\nAnswer: $\\Delta p_s =$ $25.6\\text{ Pa}$\n$34.2\\text{ Pa}$ assumes complete regain. $4.0\\text{ Pa}$ squares the velocity difference. $51.3\\text{ Pa}$ omits the one half.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Static regain",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-332",
+  "question": "The duct system shown is sized at a constant $0.9\\text{ Pa/m}$. Duct run lengths are: fan to J $18\\text{ m}$, J to outlet A $22\\text{ m}$, J to outlet B $9\\text{ m}$. Fittings add equivalent lengths of $12\\text{ m}$ on the path to A and $30\\text{ m}$ on the path to B. Each outlet needs $25\\text{ Pa}$. What static pressure must the fan provide at its discharge?",
+  "options": [
+   "$76.3\\text{ Pa}$",
+   "$71.8\\text{ Pa}$",
+   "$131.9\\text{ Pa}$",
+   "$61.0\\text{ Pa}$"
+  ],
+  "explanation": "Given: path A $= 18+22+12 = 52\\text{ m}$; path B $= 18+9+30 = 57\\text{ m}$; outlet $25\\text{ Pa}$\nFormula: $p = r L_{max} + p_{outlet}$, governed by the path of greatest resistance\nSubstitution: $0.9(57) + 25$\nAnswer: $p =$ $76.3\\text{ Pa}$\n$71.8\\text{ Pa}$ takes the physically longer path to A. $131.9\\text{ Pa}$ adds up both branches, although they are in parallel. $61.0\\text{ Pa}$ ignores the fittings.",
+  "difficulty": "hard",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Equal friction method",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "parts": [
+    {
+     "id": "F",
+     "kind": "fan",
+     "at": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "J",
+     "kind": "junction",
+     "at": [
+      1,
+      1
+     ],
+     "label": "J"
+    },
+    {
+     "id": "A",
+     "kind": "out",
+     "at": [
+      3,
+      1
+     ],
+     "label": "Outlet A"
+    },
+    {
+     "id": "B",
+     "kind": "out",
+     "at": [
+      2,
+      0
+     ],
+     "label": "Outlet B"
+    }
+   ],
+   "pipes": [
+    {
+     "from": "F",
+     "to": "J",
+     "state": "18 m"
+    },
+    {
+     "from": "J",
+     "to": "A",
+     "state": "22 m"
+    },
+    {
+     "from": "J",
+     "to": "B",
+     "route": "vh",
+     "state": "9 m"
+    }
+   ]
+  },
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-333",
+  "question": "A fan delivers $5.0\\text{ m}^3\\text{/s}$ against a total pressure rise of $750\\text{ Pa}$ with a total efficiency of $68\\%$. The motor drive efficiency is $90\\%$. What electric power does the motor draw?",
+  "options": [
+   "$6.13\\text{ kW}$",
+   "$3.75\\text{ kW}$",
+   "$2.83\\text{ kW}$",
+   "$5.51\\text{ kW}$"
+  ],
+  "explanation": "Given: $Q = 5.0$, $\\Delta p = 750\\text{ Pa}$; $\\eta_f = 0.68$, $\\eta_m = 0.90$\nFormula: $P = Q\\Delta p/(\\eta_f \\eta_m)$\nSubstitution: $3.75/(0.68 \\times 0.90)$\nAnswer: $P =$ $6.13\\text{ kW}$\n$5.51\\text{ kW}$ is the fan shaft power only. $3.75\\text{ kW}$ is the air power only. $2.83\\text{ kW}$ multiplies by the fan efficiency.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Fan power",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-334",
+  "question": "A supply fan draws $4.0\\text{ kW}$ when delivering $3.0\\text{ m}^3\\text{/s}$. The load now calls for $3.6\\text{ m}^3\\text{/s}$ through the same duct system. By the fan laws, what power will it draw at the higher speed?",
+  "options": [
+   "$4.38\\text{ kW}$",
+   "$4.80\\text{ kW}$",
+   "$5.76\\text{ kW}$",
+   "$6.91\\text{ kW}$"
+  ],
+  "explanation": "Given: $P_1 = 4.0\\text{ kW}$; $Q_2/Q_1 = 1.2$\nFormula: $P_2 = P_1 (Q_2/Q_1)^3$\nSubstitution: $4.0(1.2)^3$\nAnswer: $P_2 =$ $6.91\\text{ kW}$\n$4.80\\text{ kW}$ scales power with flow. $5.76\\text{ kW}$ scales it as pressure does, with the square. $4.38\\text{ kW}$ uses the square root of the flow ratio.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Fan laws",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-335",
+  "question": "A rectangular duct $30\\text{ in.} \\times 16\\text{ in.}$ carries $4\\,000\\text{ cfm}$. What is the average air velocity in feet per minute?",
+  "options": [
+   "$100\\text{ fpm}$",
+   "$1200\\text{ fpm}$",
+   "$815\\text{ fpm}$",
+   "$522\\text{ fpm}$"
+  ],
+  "explanation": "Given: $Q = 4\\,000\\text{ cfm}$; $30 \\times 16\\text{ in.}$\nFormula: $V = Q/A$, $A$ in $\\text{ft}^2$\nSubstitution: $A = 480/144 = 3.333\\text{ ft}^2$; $4\\,000/3.333$\nAnswer: $V =$ $1200\\text{ fpm}$\n$100\\text{ fpm}$ divides the area in square inches by 12 instead of 144. $522\\text{ fpm}$ divides by the perimeter in feet. $815\\text{ fpm}$ treats the long side as the diameter of a round duct.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Duct velocity",
+  "category": "problem",
+  "answer": 1,
+  "math": true
  }
 ]

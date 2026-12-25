@@ -147,3 +147,79 @@ def ippe_302():
 def ippe_305():
     pv = 101.325*0.0100/(0.622+0.0100)
     return pv/2.645*100
+
+def ippe_306():
+    resistance = sum([3.0, 12, 0.9])
+    return 2400*52/resistance
+def ippe_307():
+    solar = 190*0.55*0.72
+    conduction = 1.04*14
+    return 60*(solar+conduction)
+def ippe_308():
+    sensible = 6200 + 40*70
+    total = sensible + 40*45
+    return sensible/total
+def ippe_309():
+    infiltration = 3010*180*(0.0190-0.0093)
+    return (infiltration + 15*60)/1000
+def ippe_310():
+    return 24/1.02/(24-13)
+def ippe_311():
+    return 18*1000/10/1.23
+def ippe_312():
+    electrical_in = 7.5/0.88
+    return 0.80*electrical_in
+def ippe_313():
+    watts = 48*32*1.2
+    return watts*0.85*3.412
+def ippe_314():
+    mixed_h = (0.6*90 + 2.4*48)/3.0
+    supply_h = 48 - 35/3.0
+    return 3.0*(mixed_h - supply_h)
+def ippe_315():
+    total = 15/0.75
+    latent = (total-15)*1000
+    return (0.0093 - latent/3010/1200)*1000
+def ippe_316():
+    return 54000/(75-55)/1.08
+def ippe_317():
+    return 900*0.68*(130-65)/12000
+def ippe_318():
+    cfm = 30*40*10*1.5/60
+    return cfm*1.08*(95-75)
+def ippe_319():
+    co2 = 0.0052*25
+    return co2/((1000-400)/1e6)
+def ippe_320():
+    kmol_per_s = 0.60*0.80/92/3600
+    vapor = kmol_per_s*24.45
+    return 3*vapor/(50/1e6)
+def ippe_321():
+    return (15*10*4)//12
+def ippe_328():
+    area = 2.4/6.0
+    return 2000*sqrt(area/pi)
+def ippe_329():
+    a, b = 24, 10
+    return 1.3*pow(a*b, 5/8)/pow(a+b, 1/4)
+def ippe_330():
+    a = 300.0
+    for _ in range(100):
+        a = (500*(a+300)**0.25/1.3)**(1/0.625)/300
+    return a
+def ippe_331():
+    pv1, pv2 = 1.2*11**2/2, 1.2*8**2/2
+    return 0.75*(pv1-pv2)
+def ippe_332():
+    to_a = 18+22+12
+    to_b = 18+9+30
+    return max(to_a, to_b)*0.9 + 25
+def ippe_333():
+    shaft = 5.0*750/0.68
+    return shaft/0.90/1000
+def ippe_334():
+    ratio = 3.6/3.0
+    return 4.0*ratio*ratio*ratio
+def ippe_335():
+    width, height = 30/12, 16/12
+    return 4000/(width*height)
