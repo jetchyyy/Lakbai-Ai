@@ -902,5 +902,330 @@
     "reference": "Fuel cost per unit of useful steam heat",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "ippe-b02-077",
+    "question": "A vertical bucket elevator lifts $80\\text{ ft}$ with a head pulley at the top. Chain and empty buckets weigh $12\\text{ lb/ft}$ on each strand, and the material adds $20\\text{ lb/ft}$ to the rising strand. Boot pickup drag equals the weight of $8\\text{ ft}$ of material load, added to the rising strand. The belt speed is $250\\text{ fpm}$ and the gear drive is $90\\%$ efficient. Neglecting other losses, what motor power is required?",
+    "options": [
+      "$13.5\\text{ hp}$",
+      "$12.0\\text{ hp}$",
+      "$22.9\\text{ hp}$",
+      "$14.8\\text{ hp}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: lift $80\\text{ ft}$; chain $12\\text{ lb/ft}$; load $20\\text{ lb/ft}$; pickup $8\\text{ ft}$; $v = 250\\text{ fpm}$; $\\eta = 0.90$\nFormula: $T_1 = (w_c + w_m)H + w_m H_0$; $T_2 = w_c H$; hp $= (T_1 - T_2)v/(33{,}000\\,\\eta)$\nSubstitution: $T_1 = 2{,}560 + 160 = 2{,}720\\text{ lb}$, $T_2 = 960\\text{ lb}$; hp $= 1{,}760(250)/(33{,}000 \\times 0.90)$\nAnswer: $14.8\\text{ hp}$\n13.5 leaves out the pickup drag. 22.9 ignores the balancing pull of the empty strand. 12.0 multiplies by the drive efficiency instead of dividing.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Bucket elevator strand tensions and drive power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-078",
+    "question": "A pump at $1{,}450\\text{ rpm}$ has the curve $H = 42 - 0.0075Q^2$ ($H$ in m, $Q$ in L/s) and delivers $40\\text{ L/s}$ against $18\\text{ m}$ static head plus friction that varies as $Q^2$. Its motor pulley is changed from $200\\text{ mm}$ to $240\\text{ mm}$ diameter; the pump pulley is unchanged and the motor speed is constant. Neglecting belt slip, what is the new flow?",
+    "options": [
+      "$57.6\\text{ L/s}$",
+      "$27.3\\text{ L/s}$",
+      "$53.2\\text{ L/s}$",
+      "$48.0\\text{ L/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $N$ rises by $240/200 = 1.2$; static head $18\\text{ m}$; old point $40\\text{ L/s}$ at $H = 30\\text{ m}$\nFormula: new pump curve $H = 42(1.2)^2 - 0.0075Q^2$; system $H = 18 + kQ^2$\nSubstitution: $k = (30 - 18)/40^2 = 0.0075$; $60.48 - 0.0075Q^2 = 18 + 0.0075Q^2$, so $Q^2 = 2{,}832$\nAnswer: $Q = 53.2\\text{ L/s}$\n48.0 applies $Q \\propto N$ to the old operating point, which holds only with no static head. 57.6 applies the head law $N^2$ to the flow. 27.3 inverts the pulley ratio and slows the pump.",
+    "difficulty": "medium",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Affinity laws with a system curve having static head",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-079",
+    "question": "Which statement about a closed-cycle gas turbine, compared with an open-cycle unit, is correct?",
+    "options": [
+      "Output can be varied by changing the loop pressure level, holding temperatures and efficiency nearly steady",
+      "Blade fouling is heavier, since the products of combustion keep passing round the loop and settle on blades",
+      "The working fluid must be air, since the fuel is burned inside the loop and the air supplies the oxygen",
+      "Output can be varied only by changing the firing temperature, since the mass of gas in the loop is fixed"
+    ],
+    "answer": 0,
+    "explanation": "In a closed cycle the gas stays in the loop and is heated through a heat exchanger. Adding or bleeding gas changes its density and so the mass flow and power, while temperatures and pressure ratio, hence efficiency, stay about the same. The mass in the loop can therefore be changed. External heating lets gases such as helium or nitrogen be used, and because combustion products never enter the loop, the blades stay clean.",
+    "difficulty": "hard",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Closed-cycle gas turbine characteristics",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-080",
+    "question": "An R-134a heat pump uses its evaporator to cool a locker room and its condenser to heat pool water. States: saturated vapor entering the compressor, $h_1 = 401.5\\text{ kJ/kg}$; isentropic discharge, $h_{2s} = 423.7\\text{ kJ/kg}$; saturated liquid leaving the condenser, $h_3 = 256.4\\text{ kJ/kg}$. The compressor isentropic efficiency is $80\\%$. Both heat duties are useful. What is the total useful heating and cooling per unit of compressor work?",
+    "options": [
+      "$11.5$",
+      "$6.23$",
+      "$14.1$",
+      "$5.23$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h_1 = 401.5$, $h_{2s} = 423.7$, $h_3 = 256.4\\text{ kJ/kg}$, $\\eta_s = 0.80$; throttling gives $h_4 = h_3$\nFormula: $h_2 = h_1 + (h_{2s} - h_1)/\\eta_s$; ratio $= [(h_2 - h_3) + (h_1 - h_4)]/(h_2 - h_1)$\nSubstitution: $h_2 = 429.25$; heating $172.9$, cooling $145.1$, work $27.75\\text{ kJ/kg}$\nAnswer: ratio $= 11.5$\n6.23 counts only the pool heating. 5.23 counts only the room cooling. 14.1 takes the compression as isentropic.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Heat pump with simultaneous heating and cooling duties",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-081",
+    "question": "A sensible heat recovery wheel precools $3{,}000\\text{ cfm}$ of outdoor air at $95^\\circ\\text{F}$ with $2{,}400\\text{ cfm}$ of building exhaust at $75^\\circ\\text{F}$. Its effectiveness, based on the smaller air flow, is $0.75$. Both flows are at standard air density, with $q = 1.08\\,\\text{cfm}\\,\\Delta T$ in $\\text{Btu/h}$. How much cooling coil load does the wheel save?",
+    "options": [
+      "$48{,}600\\text{ Btu/h}$",
+      "$51{,}800\\text{ Btu/h}$",
+      "$31{,}100\\text{ Btu/h}$",
+      "$38{,}900\\text{ Btu/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: outdoor $3{,}000\\text{ cfm}$ at $95^\\circ\\text{F}$; exhaust $2{,}400\\text{ cfm}$ at $75^\\circ\\text{F}$; $\\epsilon = 0.75$\nFormula: $\\epsilon = \\dfrac{C_o(T_o - T_{out})}{C_{min}(T_o - T_e)}$; $q = 1.08\\,\\text{cfm}_o (T_o - T_{out})$\nSubstitution: $T_{out} = 95 - 0.75(2400/3000)(20) = 83^\\circ\\text{F}$; $q = 1.08(3000)(12)$\nAnswer: $38{,}900\\text{ Btu/h}$\n48,600 applies the effectiveness directly to the outdoor temperature drop, ignoring the unequal flows. 51,800 takes the wheel as perfect. 31,100 uses the exhaust flow with the outdoor temperature drop.",
+    "difficulty": "hard",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Sensible heat recovery effectiveness with unequal flows",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-082",
+    "question": "An office ceiling fan discharges $1.85\\text{ m}^3/\\text{s}$ through its $1.40\\text{ m}$ diameter sweep, and the air speed at the desks is taken as this flow divided by the swept area. Its cooling effect in kelvin is $2.5(V - 0.2)$ for $V$ from $0.2$ to $1.5\\text{ m/s}$. The room is comfortable at $24.0^\\circ\\text{C}$ with still air ($V = 0.2\\text{ m/s}$). With the fan on, what thermostat setting gives equal comfort?",
+    "options": [
+      "$26.5^\\circ\\text{C}$",
+      "$21.5^\\circ\\text{C}$",
+      "$27.0^\\circ\\text{C}$",
+      "$24.3^\\circ\\text{C}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $Q = 1.85\\text{ m}^3/\\text{s}$, $D = 1.40\\text{ m}$, base setting $24.0^\\circ\\text{C}$\nFormula: $V = Q/(\\pi D^2/4)$; $\\Delta T = 2.5(V - 0.2)$; new setting $= 24.0 + \\Delta T$\nSubstitution: $V = 1.85/1.539 = 1.20\\text{ m/s}$; $\\Delta T = 2.50\\text{ K}$\nAnswer: $26.5^\\circ\\text{C}$\n24.3 uses the diameter as the radius in the swept area. 27.0 omits the still-air $0.2\\text{ m/s}$. 21.5 lowers the setting instead of raising it.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Elevated air speed and thermal comfort",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-083",
+    "question": "The power curve of a $200\\text{ kW}$ wind turbine is shown: cut-in $8\\text{ mph}$, rated $28\\text{ mph}$, cut-out $56\\text{ mph}$. In a year the site has wind at $5\\text{ mph}$ for $1{,}690\\text{ h}$, $10$ for $2{,}600\\text{ h}$, $15$ for $2{,}200\\text{ h}$, $20$ for $1{,}300\\text{ h}$, $25$ for $600\\text{ h}$, $30$ for $250\\text{ h}$ and $60\\text{ mph}$ for $120\\text{ h}$. What is the annual capacity factor?",
+    "options": [
+      "$25.7\\%$",
+      "$24.3\\%$",
+      "$19.2\\%$",
+      "$30.6\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: power at $10, 15, 20, 25\\text{ mph}$ from the curve: $10, 45, 110, 180\\text{ kW}$; $200\\text{ kW}$ at $30$; zero at $5$ and $60\\text{ mph}$\nFormula: CF $= \\Sigma (P_i t_i)/(P_{rated} \\times 8760)$\nSubstitution: energy $= 26{,}000 + 99{,}000 + 143{,}000 + 108{,}000 + 50{,}000 = 426{,}000\\text{ kWh}$; CF $= 426{,}000/1{,}752{,}000$\nAnswer: $24.3\\%$\n25.7 gives rated power to the hours above cut-out. 30.6 divides by only the generating hours. 19.2 reads the curve at the average wind speed.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Wind turbine energy yield and capacity factor",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Wind speed (mph)",
+      "yLabel": "Power (kW)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              15,
+              45
+            ],
+            [
+              20,
+              110
+            ],
+            [
+              25,
+              180
+            ],
+            [
+              28,
+              200
+            ],
+            [
+              56,
+              200
+            ],
+            [
+              56,
+              0
+            ],
+            [
+              62,
+              0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 10,
+          "y": 10,
+          "label": "10"
+        },
+        {
+          "x": 15,
+          "y": 45,
+          "label": "45"
+        },
+        {
+          "x": 20,
+          "y": 110,
+          "label": "110"
+        },
+        {
+          "x": 25,
+          "y": 180,
+          "label": "180"
+        },
+        {
+          "x": 28,
+          "y": 200,
+          "label": "200"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-084",
+    "question": "An engine block foundation, $4.0\\text{ m}$ long by $2.5\\text{ m}$ wide by $1.8\\text{ m}$ deep, is concrete at $24\\text{ kN/m}^3$. A $150\\text{ kN}$ engine sits $0.30\\text{ m}$ from the block centre along the length. A $40\\text{ kN}$ unbalanced force acts downward on the same line, and a $30\\text{ kN}$ unbalanced horizontal force acts $1.2\\text{ m}$ above the block top, both moments adding in the length direction. Assume a rigid footing on the base only. What is the minimum soil pressure?",
+    "options": [
+      "$53.7\\text{ kPa}$",
+      "$48.3\\text{ kPa}$",
+      "$26.9\\text{ kPa}$",
+      "$40.2\\text{ kPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: block $4.0 \\times 2.5 \\times 1.8\\text{ m}$; engine $150\\text{ kN}$ at $e = 0.30\\text{ m}$; $40\\text{ kN}$ down; $30\\text{ kN}$ at $1.2 + 1.8 = 3.0\\text{ m}$ above the base\nFormula: $q = P/A \\pm M/Z$, $Z = BL^2/6$\nSubstitution: $P = 432 + 190 = 622\\text{ kN}$; $M = 190(0.30) + 30(3.0) = 147\\text{ kN}\\cdot\\text{m}$; $Z = 6.667\\text{ m}^3$; $q = 62.2 \\pm 22.05$\nAnswer: $q_{min} = 40.2\\text{ kPa}$, so the base stays in contact (maximum $84.3\\text{ kPa}$)\n53.7 omits the horizontal force. 48.3 takes its arm from the block top. 26.9 bends the block about the wrong axis, using $LB^2/6$.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Eccentric loading on a machine foundation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 4000,
+        "h": 1800
+      },
+      "material": "concrete",
+      "caption": "Elevation of the block along its 4.0 m length"
+    }
+  },
+  {
+    "id": "ippe-b02-085",
+    "question": "At sea level (air density $0.075\\text{ lb/ft}^3$) a fan moves $20{,}000\\text{ cfm}$ at $900\\text{ rpm}$ and takes $16.0\\text{ bhp}$. At a mountain site the density is $0.060\\text{ lb/ft}^3$, and the same fan on the same duct system must deliver the same mass flow of air. What brake power does it need?",
+    "options": [
+      "$12.8\\text{ hp}$",
+      "$20.0\\text{ hp}$",
+      "$25.0\\text{ hp}$",
+      "$31.3\\text{ hp}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\rho_1 = 0.075$, $\\rho_2 = 0.060$, $P_1 = 16.0\\text{ bhp}$, same mass flow\nFormula: $Q_2 = Q_1\\rho_1/\\rho_2$; $N_2 = N_1 Q_2/Q_1$; $P_2 = P_1 (\\rho_2/\\rho_1)(N_2/N_1)^3$\nSubstitution: $Q_2 = 25{,}000\\text{ cfm}$, $N_2 = 1{,}125\\text{ rpm}$; $P_2 = 16.0(0.80)(1.25)^3$\nAnswer: $25.0\\text{ hp}$\n31.3 ignores the lower density in the power law. 12.8 keeps the old speed. 20.0 raises the speed ratio only to the second power, with the density factor.",
+    "difficulty": "medium",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Fan laws with a change in air density",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-086",
+    "question": "A counterflow exchanger has $UA = 6.0\\text{ kW/K}$. Oil of capacity rate $5.0\\text{ kW/K}$ enters at $110^\\circ\\text{C}$, and water enters at $30^\\circ\\text{C}$. The water flow is halved so its capacity rate becomes $4.187\\text{ kW/K}$, with $UA$ treated as constant. With $\\epsilon = \\dfrac{1 - e^{-NTU(1 - C_r)}}{1 - C_r e^{-NTU(1 - C_r)}}$, what is the new heat duty?",
+    "options": [
+      "$243\\text{ kW}$",
+      "$121\\text{ kW}$",
+      "$207\\text{ kW}$",
+      "$227\\text{ kW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $UA = 6.0\\text{ kW/K}$; $C_{oil} = 5.0$, $C_w = 4.187\\text{ kW/K}$; inlets $110$ and $30^\\circ\\text{C}$\nFormula: $NTU = UA/C_{min}$, $C_r = C_{min}/C_{max}$, $q = \\epsilon C_{min}(T_{h,in} - T_{c,in})$\nSubstitution: now water is $C_{min}$: $NTU = 1.433$, $C_r = 0.837$, $\\epsilon = 0.617$; $q = 0.617(4.187)(80)$\nAnswer: $q = 207\\text{ kW}$\nBefore the change the duty was $243\\text{ kW}$ (water $8.374\\text{ kW/K}$, oil the minimum), so 243 keeps the old duty. 227 keeps the old water rate as $C_{max}$ in $C_r$. 121 assumes the duty halves with the water flow.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Effectiveness-NTU method at changed flow",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-087",
+    "question": "A tray dryer holds $600\\text{ lb}$ of bone-dry solid with $200\\text{ ft}^2$ of drying surface. It dries from $X = 0.40$ to $0.08$ (lb water per lb dry solid). The constant rate is $0.30\\text{ lb/h}\\cdot\\text{ft}^2$, the critical moisture $0.20$ and the equilibrium moisture $0.04$. The falling rate is linear in free moisture. What is the total drying time?",
+    "options": [
+      "$3.83\\text{ h}$",
+      "$2.96\\text{ h}$",
+      "$4.22\\text{ h}$",
+      "$3.20\\text{ h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $S = 600\\text{ lb}$, $A = 200\\text{ ft}^2$, $R_c = 0.30$, $X_1 = 0.40$, $X_c = 0.20$, $X_e = 0.04$, $X_2 = 0.08$\nFormula: $t = \\dfrac{S}{A R_c}\\left[(X_1 - X_c) + (X_c - X_e)\\ln\\dfrac{X_c - X_e}{X_2 - X_e}\\right]$\nSubstitution: $S/(AR_c) = 10\\text{ h}$; $t = 10[0.20 + 0.16\\ln 4]$\nAnswer: $t = 4.22\\text{ h}$\n3.20 keeps the constant rate to the end. 3.83 leaves the equilibrium moisture out of the logarithm and its multiplier. 2.96 uses a base-10 logarithm.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Drying time: constant and falling rate periods",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-088",
+    "question": "Two diesel generator sets share a $60\\text{ Hz}$ bus and a total load of $1{,}500\\text{ hp}$. Set A is rated $1{,}200\\text{ hp}$, has $3\\%$ droop and a no-load frequency of $61.8\\text{ Hz}$. Set B is rated $800\\text{ hp}$, has $4\\%$ droop and a no-load frequency of $62.1\\text{ Hz}$. Droop is the frequency fall from no load to rated load as a percentage of $60\\text{ Hz}$. What load does set A carry?",
+    "options": [
+      "$933\\text{ hp}$",
+      "$567\\text{ hp}$",
+      "$900\\text{ hp}$",
+      "$1{,}000\\text{ hp}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P_A$: $f = 61.8 - (1.8/1200)P_A$; $P_B$: $f = 62.1 - (2.4/800)P_B$\nFormula: common $f$ and $P_A + P_B = 1{,}500$\nSubstitution: $(61.8 - f)/0.0015 + (62.1 - f)/0.003 = 1500$ gives $f = 60.4\\text{ Hz}$\nAnswer: $P_A = 933\\text{ hp}$\n900 splits the load in proportion to the ratings. 1,000 takes both no-load frequencies as $61.8\\text{ Hz}$. 567 is the load on set B.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Parallel generator load sharing with speed droop",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-089",
+    "question": "Which part of a project feasibility study answers whether the chosen site, water supply and technology can actually deliver the planned output?",
+    "options": [
+      "The management study of the project",
+      "The financial study of the project",
+      "The market study of the project",
+      "The technical study of the project"
+    ],
+    "answer": 3,
+    "explanation": "The technical study examines the location, raw materials and utilities such as water, the process, equipment and capacity, so it shows whether the plant can physically deliver. The market study estimates demand, supply and price; the financial study covers capital, costs and returns; and the management study deals with organisation and staffing.",
+    "difficulty": "easy",
+    "topic": "Variable load and project feasibility",
+    "reference": "Parts of a project feasibility study",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-090",
+    "question": "Saturated R-22 liquid leaves a receiver at $40^\\circ\\text{C}$ ($1{,}533.6\\text{ kPa}$) and rises $18\\text{ m}$ to an expansion valve, losing also $40\\text{ kPa}$ to friction. Take the liquid density as $1{,}130\\text{ kg/m}^3$. Saturation pressures are $1{,}191.9\\text{ kPa}$ at $30^\\circ\\text{C}$, $1{,}354.8\\text{ kPa}$ at $35^\\circ\\text{C}$ and $1{,}533.6\\text{ kPa}$ at $40^\\circ\\text{C}$; interpolate linearly. What minimum subcooling below $40^\\circ\\text{C}$ prevents flashing at the valve?",
+    "options": [
+      "$1.12\\text{ K}$",
+      "$1.69\\text{ K}$",
+      "$6.86\\text{ K}$",
+      "$5.64\\text{ K}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $p_1 = 1{,}533.6\\text{ kPa}$, $z = 18\\text{ m}$, $\\rho = 1{,}130\\text{ kg/m}^3$, friction $40\\text{ kPa}$\nFormula: $p_2 = p_1 - \\rho g z - \\Delta p_f$; liquid must be no warmer than $T_{sat}(p_2)$\nSubstitution: $\\rho g z = 199.5\\text{ kPa}$, $p_2 = 1{,}294.1\\text{ kPa}$, $T_{sat} = 33.14^\\circ\\text{C}$\nAnswer: $6.86\\text{ K}$\n5.64 omits friction. 1.12 omits the lift. 1.69 omits $g$ in the elevation term.",
+    "difficulty": "medium",
+    "topic": "Refrigeration",
+    "reference": "Liquid line pressure drop and subcooling",
+    "category": "problem",
+    "math": true
   }
 ]

@@ -126,3 +126,85 @@ def ippe_b02_076():
     b = cost(6600, 29000, 0.08, 0.83)
     assert a < b
     return 6600 * a / b
+
+
+def ippe_b02_077():
+    lift, chain, load, pickup = 80, 12, 20, 8
+    tight = (chain + load) * lift + load * pickup
+    slack = chain * lift
+    return (tight - slack) * 250 / 33000 / 0.90
+
+
+def ippe_b02_078():
+    n = 240 / 200
+    def gap(q):
+        return (42 * n**2 - 0.0075 * q**2) - (18 + 0.0075 * q**2)
+    lo, hi = 0.0, 100.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if gap(mid) > 0 else (lo, mid)
+    return lo
+
+
+def ippe_b02_080():
+    h1, h2s, h3 = 401.5, 423.7, 256.4
+    h2 = h1 + (h2s - h1) / 0.80
+    return ((h2 - h3) + (h1 - h3)) / (h2 - h1)
+
+
+def ippe_b02_081():
+    t_out = 95 - 0.75 * min(3000, 2400) * (95 - 75) / 3000
+    return 1.08 * 3000 * (95 - t_out)
+
+
+def ippe_b02_082():
+    v = 1.85 / (pi * 1.40**2 / 4)
+    return 24 + 2.5 * (v - 0.2)
+
+
+def ippe_b02_083():
+    hours = {5: 1690, 10: 2600, 15: 2200, 20: 1300, 25: 600, 30: 250, 60: 120}
+    power = {5: 0, 10: 10, 15: 45, 20: 110, 25: 180, 30: 200, 60: 0}
+    assert sum(hours.values()) == 8760
+    return 100 * sum(hours[v] * power[v] for v in hours) / (200 * 8760)
+
+
+def ippe_b02_084():
+    weight = 4.0 * 2.5 * 1.8 * 24
+    down = weight + 150 + 40
+    moment = (150 + 40) * 0.30 + 30 * (1.2 + 1.8)
+    area, z = 4.0 * 2.5, 2.5 * 4.0**2 / 6
+    return down / area - moment / z
+
+
+def ippe_b02_085():
+    ratio_q = 0.075 / 0.060
+    return 16 * (0.060 / 0.075) * ratio_q**3
+
+
+def ippe_b02_086():
+    Ch, Cw, UA = 5.0, 4.187, 6.0
+    cmin, cmax = min(Ch, Cw), max(Ch, Cw)
+    ntu, cr = UA / cmin, cmin / cmax
+    k = exp(-ntu * (1 - cr))
+    return (1 - k) / (1 - cr * k) * cmin * (110 - 30)
+
+
+def ippe_b02_087():
+    dry, area, rc = 600, 200, 0.30
+    x1, xc, xe, x2 = 0.40, 0.20, 0.04, 0.08
+    constant = dry * (x1 - xc) / (area * rc)
+    falling = dry * (xc - xe) / (area * rc) * log((xc - xe) / (x2 - xe))
+    return constant + falling
+
+
+def ippe_b02_088():
+    ka, kb = 0.03 * 60 / 1200, 0.04 * 60 / 800
+    f = (61.8 / ka + 62.1 / kb - 1500) / (1 / ka + 1 / kb)
+    return (61.8 - f) / ka
+
+
+def ippe_b02_090():
+    pressure = 1533.6 - 1130 * 9.81 * 18 / 1000 - 40
+    t = 30 + 5 * (pressure - 1191.9) / (1354.8 - 1191.9)
+    return 40 - t
