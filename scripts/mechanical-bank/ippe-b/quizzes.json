@@ -421,5 +421,535 @@
     "reference": "Fluid mechanics: hydroelectric power in English units",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "ippe-078",
+    "question": "A geothermal well delivers $420\\text{ kg/s}$ of saturated liquid water at $250^\\circ\\text{C}$ ($h = 1085.7\\text{ kJ/kg}$) to the flash separator shown. The separator works at $800\\text{ kPa}$ absolute, where $h_f = 721.0$ and $h_g = 2768.3\\text{ kJ/kg}$. What mass flow of steam goes to the turbine?",
+    "options": [
+      "$345.2\\text{ kg/s}$",
+      "$74.8\\text{ kg/s}$",
+      "$55.3\\text{ kg/s}$",
+      "$109.4\\text{ kg/s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\dot m = 420\\text{ kg/s}$, $h = 1085.7$, $h_f = 721.0$, $h_g = 2768.3\\text{ kJ/kg}$\nFormula: throttling keeps $h$, so $x = (h - h_f)/(h_g - h_f)$ and $\\dot m_s = x\\dot m$\nSubstitution: $x = 364.7/2047.3 = 0.1781$\nAnswer: $\\dot m_s = 74.8\\text{ kg/s}$\n$345.2$ is the separated brine, $55.3$ divides by $h_g$ instead of $h_{fg}$, and $109.4$ takes a ratio of saturation enthalpies with no flash balance.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal flash plant: energy balance at the separator",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "w",
+          "kind": "in",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Well"
+        },
+        {
+          "id": "s",
+          "kind": "box",
+          "at": [
+            1.5,
+            1
+          ],
+          "label": "Separator"
+        },
+        {
+          "id": "t",
+          "kind": "turbine",
+          "at": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "g",
+          "kind": "generator",
+          "at": [
+            4,
+            2
+          ]
+        },
+        {
+          "id": "r",
+          "kind": "out",
+          "at": [
+            3,
+            0
+          ],
+          "label": "Brine"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "w",
+          "to": "s",
+          "state": "250°C"
+        },
+        {
+          "from": "s",
+          "to": "t",
+          "route": "vh",
+          "state": "Steam"
+        },
+        {
+          "from": "t",
+          "to": "g",
+          "shaft": true
+        },
+        {
+          "from": "s",
+          "to": "r",
+          "route": "vh",
+          "state": "800 kPa"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-079",
+    "question": "A single-flash plant receives $500\\text{ kg/s}$ of geofluid with $h = 1085.7\\text{ kJ/kg}$. It flashes at $700\\text{ kPa}$ absolute ($h_f = 697.1$, $h_g = 2762.7\\text{ kJ/kg}$), and the saturated steam expands to $10\\text{ kPa}$, where the isentropic exit enthalpy is $2124.0\\text{ kJ/kg}$. Turbine isentropic efficiency is $78\\%$ and the combined mechanical and generator efficiency is $96\\%$. State 1 of the $T$-$s$ sketch is the reservoir fluid. What is the electrical output?",
+    "options": [
+      "$-106.4\\text{ MW}$",
+      "$45.0\\text{ MW}$",
+      "$239.2\\text{ MW}$",
+      "$57.7\\text{ MW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\dot m = 500\\text{ kg/s}$, $h_1 = 1085.7$, $p = 700\\text{ kPa}$, exit $10\\text{ kPa}$, $\\eta_t = 0.78$\nFormula: $x = (h_1 - h_f)/h_{fg}$; $P = x\\dot m\\,\\eta_t(h_g - h_{2s})(0.96)$\nSubstitution: $x = 0.1881$, so steam $= 94.1\\text{ kg/s}$; actual drop $= 0.78(2762.7 - 2124.0) = 498.2\\text{ kJ/kg}$\nAnswer: $P = 45.0\\text{ MW}$\n$57.7$ omits the turbine efficiency, $239.2$ sends the whole geofluid through the turbine, and $-106.4$ starts the expansion from the reservoir enthalpy instead of the separator steam.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal single-flash cycle: turbine work from steam only",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "Ts",
+      "dome": true,
+      "states": [
+        {
+          "id": "1",
+          "y": 6.4,
+          "on": "liquid"
+        },
+        {
+          "id": "2",
+          "x": 3.2,
+          "y": 5
+        },
+        {
+          "id": "3",
+          "y": 5,
+          "on": "vapor"
+        },
+        {
+          "id": "4",
+          "x": 7.6,
+          "y": 2
+        },
+        {
+          "id": "5",
+          "y": 5,
+          "on": "liquid"
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "label": "Flash"
+        },
+        {
+          "from": "2",
+          "to": "5",
+          "dashed": true
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "dashed": true
+        },
+        {
+          "from": "3",
+          "to": "4",
+          "label": "Turbine"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-080",
+    "question": "In a double-flash plant, $300\\text{ kg/s}$ of geofluid with $h = 1085.7\\text{ kJ/kg}$ is flashed at $1000\\text{ kPa}$ ($h_f = 762.7$, $h_g = 2777.1$), and the separated brine is flashed again at $150\\text{ kPa}$ ($h_f = 467.1$, $h_g = 2693.1$, all in $\\text{kJ/kg}$, pressures absolute). How much steam does the second separator produce?",
+    "options": [
+      "$83.4\\text{ kg/s}$",
+      "$48.1\\text{ kg/s}$",
+      "$39.8\\text{ kg/s}$",
+      "$33.4\\text{ kg/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\dot m = 300\\text{ kg/s}$, $h = 1085.7$, flash pressures $1000$ and $150\\text{ kPa}$\nFormula: $x_1 = (h - h_{f1})/h_{fg1}$; brine $= \\dot m(1 - x_1)$; $x_2 = (h_{f1} - h_{f2})/h_{fg2}$\nSubstitution: $x_1 = 0.1604$, brine $= 251.9\\text{ kg/s}$; $x_2 = 0.1328$\nAnswer: $33.4\\text{ kg/s}$\n$39.8$ applies the second quality to the whole well flow, $83.4$ flashes the well fluid straight to $150\\text{ kPa}$, and $48.1$ is the first separator's steam.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal double flash: second-stage steam",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-081",
+    "question": "Why does a flash-type geothermal plant normally return its separated brine and condensate to the reservoir through reinjection wells?",
+    "options": [
+      "To sustain reservoir pressure and keep dissolved minerals off the surface",
+      "To remove noncondensable gases that would collect inside the main condenser",
+      "To raise the temperature of the produced fluid above that of the reservoir",
+      "To increase the steam fraction formed in the separator at the same pressure"
+    ],
+    "answer": 0,
+    "explanation": "Reinjection replaces the mass withdrawn, which slows pressure decline, and disposes of brine carrying silica, boron, arsenic and other solutes. It cannot heat the reservoir above its natural state, gas removal from the condenser is done by ejectors or vacuum pumps, and the separator steam fraction depends on the inlet enthalpy and separator pressure.",
+    "difficulty": "easy",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal power plants: reinjection",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-082",
+    "question": "The binary plant shown takes $180\\text{ kg/s}$ of hot brine that enters the heat exchanger at $160^\\circ\\text{C}$ and leaves at $85^\\circ\\text{C}$. The brine specific heat is $4.31\\text{ kJ/kg·K}$. The organic Rankine unit converts $11\\%$ of the heat it receives into net power. What is the net output?",
+    "options": [
+      "$10.07\\text{ MW}$",
+      "$6.40\\text{ MW}$",
+      "$9.80\\text{ MW}$",
+      "$13.65\\text{ MW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\dot m = 180\\text{ kg/s}$, $160$ to $85^\\circ\\text{C}$, $c = 4.31\\text{ kJ/kg·K}$, $\\eta = 0.11$\nFormula: $\\dot Q = \\dot m c(T_1 - T_2)$; $P = \\eta \\dot Q$\nSubstitution: $\\dot Q = 180(4.31)(75) = 58{,}185\\text{ kW}$\nAnswer: $P = 6.40\\text{ MW}$\n$13.65$ cools the brine all the way to $0^\\circ\\text{C}$, $10.07$ replaces the real efficiency with a Carnot factor between the two brine temperatures, and $9.80$ inflates the efficiency by the ratio of the brine temperatures.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Binary geothermal plant: heat extracted and net efficiency",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "i",
+          "kind": "in",
+          "at": [
+            0,
+            2
+          ],
+          "label": "Brine"
+        },
+        {
+          "id": "x",
+          "kind": "heat-exchanger",
+          "at": [
+            1,
+            1
+          ],
+          "label": "Vaporizer"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Reinject"
+        },
+        {
+          "id": "t",
+          "kind": "turbine",
+          "at": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "g",
+          "kind": "generator",
+          "at": [
+            4,
+            2
+          ]
+        },
+        {
+          "id": "c",
+          "kind": "condenser",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "id": "p",
+          "kind": "pump",
+          "at": [
+            2,
+            0
+          ]
+        }
+      ],
+      "pipes": [
+        {
+          "from": "i",
+          "to": "x",
+          "route": "hv",
+          "state": "160°C"
+        },
+        {
+          "from": "x",
+          "to": "o",
+          "route": "vh",
+          "state": "85°C"
+        },
+        {
+          "from": "x",
+          "to": "t",
+          "route": "vh"
+        },
+        {
+          "from": "t",
+          "to": "g",
+          "shaft": true
+        },
+        {
+          "from": "t",
+          "to": "c"
+        },
+        {
+          "from": "c",
+          "to": "p"
+        },
+        {
+          "from": "p",
+          "to": "x",
+          "route": "hv"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-083",
+    "question": "A $60\\text{ MW}$ flash plant needs a steam rate of $7.6\\text{ kg}$ of separator steam per $\\text{kWh}$ generated. Each production well yields $72\\text{ kg/s}$ of two-phase fluid, of which $22\\%$ by mass is steam at the separator. What is the minimum number of production wells needed, with no spare?",
+    "options": [
+      "$8\\text{ wells}$",
+      "$7\\text{ wells}$",
+      "$2\\text{ wells}$",
+      "$3\\text{ wells}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $60\\,000\\text{ kW}$, $7.6\\text{ kg/kWh}$, $72\\text{ kg/s}$ per well, steam fraction $0.22$\nFormula: steam flow $= (P)(\\text{steam rate})/3600$; wells equal the steam flow over the steam per well, rounded up\nSubstitution: steam $= 60\\,000(7.6)/3600 = 126.7\\text{ kg/s}$; per well $= 0.22(72) = 15.84\\text{ kg/s}$; ratio $8.00$\nAnswer: $8$ wells\n$7$ rounds down and cannot reach full load, $2$ treats the whole well flow as steam, and $3$ uses the liquid fraction.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal field sizing: wells required",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-084",
+    "question": "A nuclear station rated $1000\\text{ MW}$ electrical runs at a capacity factor of $90\\%$ for a $365$-day year with a thermal efficiency of $33\\%$. Each fission of U-235 releases $200\\text{ MeV}$ ($1\\text{ MeV} = 1.602 \\times 10^{-13}\\text{ J}$). Using $6.022 \\times 10^{23}$ atoms per mole and molar mass $235\\text{ g/mol}$, how much U-235 is fissioned in the year?",
+    "options": [
+      "$1{,}048\\text{ kg}$",
+      "$3{,}174\\text{ kg}$",
+      "$346\\text{ kg}$",
+      "$1{,}164\\text{ kg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $1000\\text{ MW}$, capacity factor $0.90$, $\\eta = 0.33$, $200\\text{ MeV}$ per fission\nFormula: heat $= P(CF)t/\\eta$; atoms equal the heat over the energy per fission; mass $= (\\text{atoms}/N_A)(235)$\nSubstitution: heat $= 10^9(0.90)(31\\,536\\,000)/0.33 = 8.601 \\times 10^{16}\\text{ J}$; atoms $= 2.684 \\times 10^{27}$\nAnswer: $1{,}048\\text{ kg}$\n$346$ uses the electrical energy as the heat, $1{,}164$ assumes full load all year, and $3{,}174$ divides by the thermal efficiency a second time.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Nuclear power: fission energy and fuel consumption",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-085",
+    "question": "A cobalt-60 source in a plant's radiography store has an activity of $80\\text{ GBq}$. Its half-life is $5.27\\text{ years}$. After how long will the activity fall to $12\\text{ GBq}$?",
+    "options": [
+      "$10.0\\text{ years}$",
+      "$17.6\\text{ years}$",
+      "$9.0\\text{ years}$",
+      "$14.4\\text{ years}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A_0 = 80\\text{ GBq}$, $A = 12\\text{ GBq}$, $T_{1/2} = 5.27\\text{ years}$\nFormula: $A = A_0(1/2)^{t/T}$, so $t = T\\ln(A_0/A)/\\ln 2$\nSubstitution: $t = 5.27\\ln(6.667)/0.6931$\nAnswer: $t = 14.4\\text{ years}$\n$10.0$ omits the division by $\\ln 2$, $9.0$ treats the decay as linear, losing half the original activity every half-life, and $17.6$ takes activity as inversely proportional to time.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Radioactive decay: half-life",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-086",
+    "question": "Which statement correctly distinguishes a pressurized water reactor from a boiling water reactor?",
+    "options": [
+      "The PWR uses graphite to slow neutrons while the BWR runs with no moderator at all",
+      "The PWR boils water in the core and sends that steam straight through to the turbine",
+      "The PWR needs no control rods because its pressure alone regulates the chain reaction",
+      "The PWR keeps its primary water liquid and makes turbine steam in a separate generator"
+    ],
+    "answer": 3,
+    "explanation": "In a PWR the primary loop is held at high pressure so it does not boil in bulk, and a steam generator passes its heat to a separate secondary loop that feeds the turbine. Boiling in the core with steam going directly to the turbine describes the BWR, both types use light water as moderator, and both use control rods.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Nuclear reactors: PWR and BWR",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-087",
+    "question": "In a thermal nuclear reactor, what is the job of the moderator?",
+    "options": [
+      "Slowing fast neutrons by collision so they more readily cause further fission",
+      "Carrying the heat of fission out of the core to the steam-raising equipment",
+      "Absorbing surplus neutrons so that the chain reaction can be held or stopped",
+      "Containing the fission products so they cannot leak into the coolant circuit"
+    ],
+    "answer": 0,
+    "explanation": "U-235 fissions far more readily with slow neutrons, so a moderator such as water or graphite slows them without absorbing many. Absorbing neutrons is the job of the control rods, removing heat is the job of the coolant (which in light water reactors is also the moderator), and the fuel cladding holds in the fission products.",
+    "difficulty": "easy",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Nuclear reactors: moderator and control rods",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-088",
+    "question": "A wind turbine has an $82\\text{ m}$ rotor diameter. In an $11\\text{ m/s}$ wind of density $1.18\\text{ kg/m}^3$ its power coefficient is $0.43$, and the gearbox and generator together are $92\\%$ efficient. What electrical power is produced?",
+    "options": [
+      "$6{,}562\\text{ kW}$",
+      "$1{,}783\\text{ kW}$",
+      "$2{,}261\\text{ kW}$",
+      "$1{,}641\\text{ kW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 82\\text{ m}$, $v = 11\\text{ m/s}$, $\\rho = 1.18$, $C_p = 0.43$, $\\eta = 0.92$\nFormula: $P = \\frac{1}{2}\\rho A v^3 C_p \\eta$\nSubstitution: $A = 5{,}281\\text{ m}^2$; wind power $= 4{,}147\\text{ kW}$, times $0.43(0.92)$\nAnswer: $P = 1{,}641\\text{ kW}$\n$1{,}783$ is the rotor shaft power, $6{,}562$ uses the diameter as the radius in the area, and $2{,}261$ uses the Betz limit in place of the actual coefficient.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Wind power: rotor output",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-089",
+    "question": "A turbine gives $850\\text{ kW}$ in a $9\\text{ m/s}$ wind at a coastal test site ($101.3\\text{ kPa}$ absolute, $30^\\circ\\text{C}$). An identical unit is installed on a ridge where the wind is $12\\text{ m/s}$ at $89.0\\text{ kPa}$ absolute and $18^\\circ\\text{C}$. With the same power coefficient and below rated power, what output is expected?",
+    "options": [
+      "$2{,}202\\text{ kW}$",
+      "$1{,}382\\text{ kW}$",
+      "$2{,}015\\text{ kW}$",
+      "$1{,}843\\text{ kW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P_1 = 850\\text{ kW}$, $v$ from $9$ to $12\\text{ m/s}$, air from $101.3\\text{ kPa}$, $30^\\circ\\text{C}$ to $89\\text{ kPa}$, $18^\\circ\\text{C}$\nFormula: $P \\propto \\rho v^3$ and $\\rho = p/(RT)$\nSubstitution: $\\rho_2/\\rho_1 = (89/101.3)(303.15/291.15) = 0.9148$; $P_2 = 850(0.9148)(12/9)^3$\nAnswer: $P_2 = 1{,}843\\text{ kW}$\n$2{,}015$ ignores the thinner air, $2{,}202$ inverts the density ratio, and $1{,}382$ uses the square of the wind speed.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Wind power: cube law with air density",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-090",
+    "question": "A rooftop photovoltaic array must supply $240\\text{ kWh}$ per day. The site receives $4.8$ peak sun hours a day (hours at $1\\text{ kW/m}^2$), the modules are $19\\%$ efficient, and wiring, dirt, temperature and inverter losses leave a performance ratio of $0.80$. What module area is required?",
+    "options": [
+      "$66\\text{ m}^2$",
+      "$211\\text{ m}^2$",
+      "$329\\text{ m}^2$",
+      "$263\\text{ m}^2$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $E = 240\\text{ kWh/day}$, $4.8$ peak sun hours, $\\eta = 0.19$, performance ratio $0.80$\nFormula: $A = E/(H_{sun}\\,\\eta\\, PR)$ with irradiance $1\\text{ kW/m}^2$\nSubstitution: $A = 240/[4.8(0.19)(0.80)]$\nAnswer: $A = 329\\text{ m}^2$\n$263$ ignores the system losses, $66$ assumes full sun for all $24$ hours, and $211$ multiplies by the performance ratio instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Solar photovoltaic sizing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-091",
+    "question": "A flat-plate solar water heater follows $\\eta = F_R\\left[(\\tau\\alpha) - U_L (T_i - T_a)/G\\right]$ with $F_R = 0.90$, $(\\tau\\alpha) = 0.82$ and $U_L = 5.0\\text{ W/m}^2\\text{·K}$. Water enters at $45^\\circ\\text{C}$, the air is at $30^\\circ\\text{C}$ and the irradiance is $850\\text{ W/m}^2$. What is the collector efficiency?",
+    "options": [
+      "$65.0\\%$",
+      "$65.9\\%$",
+      "$50.0\\%$",
+      "$73.8\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F_R = 0.90$, $\\tau\\alpha = 0.82$, $U_L = 5$, $T_i = 45$, $T_a = 30^\\circ\\text{C}$, $G = 850$\nFormula: $\\eta = F_R[\\tau\\alpha - U_L(T_i - T_a)/G]$\nSubstitution: $\\eta = 0.90[0.82 - 5(15)/850]$\nAnswer: $\\eta = 65.9\\%$\n$73.8$ ignores the heat loss, $65.0$ leaves the loss term outside the heat removal factor, and $50.0$ uses the inlet temperature alone instead of its rise above ambient.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Solar thermal collector efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-092",
+    "question": "A sugar mill's power plant generates $12\\text{ MW}$ of electricity from wet bagasse with a higher heating value of $9600\\text{ kJ/kg}$. The overall plant efficiency, based on HHV, is $22\\%$. At what rate is bagasse burned?",
+    "options": [
+      "$4.5\\text{ t/h}$",
+      "$5.8\\text{ t/h}$",
+      "$20.5\\text{ t/h}$",
+      "$1.0\\text{ t/h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $12\\,000\\text{ kW}$, HHV $9600\\text{ kJ/kg}$, $\\eta = 0.22$\nFormula: $\\dot m_f = 3600P/(\\eta\\, HHV)$\nSubstitution: $\\dot m_f = 3600(12\\,000)/[0.22(9600)] = 20{,}455\\text{ kg/h}$\nAnswer: $20.5\\text{ t/h}$\n$4.5$ assumes the plant converts all the fuel heat, $1.0$ multiplies by the efficiency instead of dividing, and $5.8$ divides by the lost fraction $0.78$ instead of the efficiency.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Biomass power plants: fuel rate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-093",
+    "question": "A tidal basin of $6.0\\text{ km}^2$ surface area has a tidal range of $5.0\\text{ m}$. Seawater density is $1025\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$. Using $E = \\frac{1}{2}\\rho g A R^2$, what is the ideal energy from emptying the full basin once?",
+    "options": [
+      "$209\\text{ MWh}$",
+      "$84\\text{ MWh}$",
+      "$754\\text{ MWh}$",
+      "$419\\text{ MWh}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A = 6.0 \\times 10^6\\text{ m}^2$, $R = 5.0\\text{ m}$, $\\rho = 1025$\nFormula: $E = \\frac{1}{2}\\rho g A R^2$\nSubstitution: $E = 0.5(1025)(9.81)(6 \\times 10^6)(25) = 1 \\times 10^{3}\\text{ GJ}$\nAnswer: $E = 209\\text{ MWh}$\n$419$ uses the full range as the mean head, $84$ uses $R$ instead of $R^2$ with the factor one half dropped, and $754$ reports gigajoules as megawatt-hours.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Tidal power: energy of a basin",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-094",
+    "question": "An ocean thermal energy conversion plant takes surface water at $28^\\circ\\text{C}$ and cold deep water at $5^\\circ\\text{C}$. What is the highest thermal efficiency any heat engine could reach between these temperatures?",
+    "options": [
+      "$82.14\\%$",
+      "$8.27\\%$",
+      "$7.64\\%$",
+      "$17.86\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T_H = 301.15\\text{ K}$, $T_L = 278.15\\text{ K}$\nFormula: $\\eta_{max} = 1 - T_L/T_H$\nSubstitution: $\\eta = 23/301.15$\nAnswer: $7.64\\%$\n$82.14$ uses Celsius readings, $8.27$ divides by the cold-side temperature, and $17.86$ is a ratio of the Celsius readings.",
+    "difficulty": "easy",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Ocean thermal energy conversion: Carnot limit",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-095",
+    "question": "A geothermal reservoir produces pressurized hot water at only $140^\\circ\\text{C}$ with heavy scaling tendency. Which plant arrangement is usually preferred for power generation?",
+    "options": [
+      "A dry steam cycle that pipes the well fluid directly into the steam turbine",
+      "A binary cycle that boils a low-boiling working fluid in closed exchangers",
+      "A triple-flash cycle that drops the brine in three successive separators",
+      "A gas turbine cycle that burns the dissolved gases released at the wellhead"
+    ],
+    "answer": 1,
+    "explanation": "At about $140^\\circ\\text{C}$ flashing yields little low-pressure steam, so the usual choice is a binary (organic Rankine) plant that keeps the brine pressurized in heat exchangers, which also limits scaling and gas release. Dry steam needs a vapor-dominated reservoir, multiple flashing gives poor returns and more silica deposition at this temperature, and geothermal noncondensable gases are mostly carbon dioxide and cannot fire a gas turbine.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal power plant types",
+    "category": "theory",
+    "math": true
   }
 ]
