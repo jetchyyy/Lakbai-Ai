@@ -441,5 +441,321 @@
     "reference": "Carnot limit compared with Rankine performance",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "ippe-b01-013",
+    "question": "A pressurized water reactor must have its chain reaction shut down within seconds after a turbine trip and loss of the normal heat sink. Which action does this, and why?",
+    "options": [
+      "Drop the control rods, because their material absorbs neutrons and removes them from the chain",
+      "Insert extra moderator rods, because slowing the neutrons further removes them from the chain",
+      "Stop the coolant pumps, because still water can no longer carry neutrons from one fuel pin to another",
+      "Seal the containment, because it holds escaping neutrons back so they cannot cause new fissions"
+    ],
+    "answer": 0,
+    "explanation": "Control rods are made of strong neutron absorbers such as boron or silver-indium-cadmium, so dropping them takes neutrons out of the chain almost at once. A moderator only slows neutrons, which in a thermal reactor helps fission instead of stopping it; it is not an absorber. Coolant does not carry neutrons between pins, and stopping it removes the means of taking away heat. The containment holds radioactive material and pressure after a release and has no role in controlling the chain reaction.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Nuclear reactor components and shutdown",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-014",
+    "question": "The flash point of a fuel oil sample is only a little above the temperature in the day tank room. What does this property tell the operator to do?",
+    "options": [
+      "Keep foam extinguishers ready, since the oil will go on burning steadily once any flame has touched it",
+      "Keep spark sources out and ventilate, since vapour above the oil could flash when exposed to a flame",
+      "Heat the day tank and fuel line, since the oil will stop flowing to the engine pump on cool nights",
+      "Blanket the tank with nitrogen, since the oil will ignite by itself on contact with air without a flame"
+    ],
+    "answer": 1,
+    "explanation": "Flash point is the lowest temperature at which the vapour above the liquid ignites momentarily when an ignition source is applied, so a room near it needs ventilation and control of sparks. Sustained burning is described by the fire point, which is higher than the flash point. Loss of flow on cooling is governed by the pour point. Ignition without any flame is the autoignition temperature, hundreds of degrees above the room temperature here.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Fuel oil properties and handling",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-015",
+    "question": "A supplier quotes the dropping point of a grease for a kiln drive bearing that runs hot. What does this value describe?",
+    "options": [
+      "The lowest temperature at which the base oil in the grease can still be poured",
+      "The temperature at which vapour from the grease flashes when a flame is applied",
+      "The temperature at which the grease turns fluid enough to drip from a test cup",
+      "The temperature at which the ignited grease keeps burning for several seconds"
+    ],
+    "answer": 2,
+    "explanation": "The dropping point is the temperature at which a grease passes from a semisolid to a liquid state and a drop falls from the test cup, so it marks the upper limit of its consistency. The lowest temperature at which an oil still flows is the pour point. The momentary ignition of vapour is the flash point. Continued burning is the fire point.",
+    "difficulty": "easy",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Grease properties: dropping point",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-016",
+    "question": "A server room has IT equipment with a total nameplate rating of $80\\text{ kW}$, a usage factor of $0.60$ and a diversity factor (share operating together) of $0.90$. The UPS that feeds all of it is $92\\%$ efficient and stands in the same room. Ignoring people, lights and walls, what sensible cooling capacity is needed? Use $1\\text{ kW} = 3412\\text{ Btu/h}$.",
+    "options": [
+      "$12.3$ tons",
+      "$11.3$ tons",
+      "$13.4$ tons",
+      "$24.7$ tons"
+    ],
+    "answer": 2,
+    "explanation": "Given: $80\\text{ kW}$ nameplate; usage $0.60$; diversity $0.90$; UPS $\\eta = 0.92$\nFormula: $P_{IT} = 80(0.60)(0.90)$; heat in room $= P_{IT}/\\eta$; tons $= \\text{Btu/h}/12{,}000$\nSubstitution: $P_{IT} = 43.2\\text{ kW}$; heat $= 43.2/0.92 = 46.96\\text{ kW}$, which is $160{,}200\\text{ Btu/h}$\nAnswer: $13.4$ tons\n12.3 tons leaves out the UPS losses. 11.3 tons multiplies the IT load by the UPS efficiency instead of dividing. 24.7 tons uses the nameplate rating with no usage or diversity factor.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Internal sensible heat gain from electrical equipment",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-017",
+    "question": "A nuclear reactor produces $2900\\text{ MW}$ of thermal power and $1000\\text{ MW}$ of net electric power. Primary coolant enters the core at $290^\\circ\\text{C}$ and leaves at $325^\\circ\\text{C}$, with an average $c_p = 5.5\\text{ kJ/kg}\\cdot\\text{K}$. Each primary pump can deliver $4500\\text{ kg/s}$. How many pumps must run in parallel?",
+    "options": [
+      "$3$ pumps",
+      "$2$ pumps",
+      "$4$ pumps",
+      "$5$ pumps"
+    ],
+    "answer": 2,
+    "explanation": "Given: $Q_{th} = 2900\\text{ MW}$; $\\Delta T = 35\\text{ K}$; $c_p = 5.5$; pump $4500\\text{ kg/s}$\nFormula: $\\dot m = Q_{th}/(c_p \\Delta T)$; pumps $= \\dot m/4500$, rounded up\nSubstitution: $\\dot m = 2{,}900{,}000/(5.5 \\times 35) = 15{,}065\\text{ kg/s}$; $15{,}065/4500 = 3.35$\nAnswer: $4$ pumps\n3 pumps rounds down and cannot carry the flow. 2 pumps uses the electric output instead of the thermal power the coolant removes. 5 pumps takes the specific heat of cold water, 4.187.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Reactor primary coolant heat balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-018",
+    "question": "A boiler with a natural-draft chimney holds the same flue gas temperature all day. How does its draft on a cool night compare with a hot afternoon, and what should the operator do with the stack damper?",
+    "options": [
+      "Draft is stronger in the afternoon, so close the damper somewhat then to hold furnace pressure",
+      "Draft is stronger at night, so close the damper somewhat then to hold the same furnace pressure",
+      "Draft is the same all day, so leave the damper where it is while gas temperature stays unchanged",
+      "Draft is weaker at night, so open the damper further then to hold the same furnace pressure"
+    ],
+    "answer": 1,
+    "explanation": "Theoretical draft is the chimney height times the difference between outside air density and gas density. Cool night air is denser while the gas density is unchanged, so the draft rises, and partly closing the damper keeps the furnace pressure and excess air where they were. In the hot afternoon the outside air is lighter and the draft is weaker, not stronger. Draft depends on both densities, so an unchanged gas temperature does not keep it constant. Saying it falls at night has the air density effect backwards.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Natural draft and damper control",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-019",
+    "question": "A walk-in freezer has a transmission, product and infiltration load of $240{,}000\\text{ Btu}$ per day. Inside it are fan motors of $400\\text{ W}$ total that run whenever the unit runs, lights of $200\\text{ W}$ for $4\\text{ h}$, and two workers giving $1300\\text{ Btu/h}$ each for $4\\text{ h}$. Defrost heaters of $2000\\text{ W}$ work $3\\text{ h}$ a day, and half of their heat stays in the room. The unit runs $18\\text{ h}$ a day. What capacity must it have? Use $1\\text{ W} = 3.412\\text{ Btu/h}$.",
+    "options": [
+      "$12{,}000\\text{ Btu/h}$",
+      "$13{,}300\\text{ Btu/h}$",
+      "$16{,}000\\text{ Btu/h}$",
+      "$16{,}500\\text{ Btu/h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: external $240{,}000\\text{ Btu/d}$; fans $400\\text{ W}$; lights $200\\text{ W}$, $4\\text{ h}$; workers $2 \\times 1300$, $4\\text{ h}$; heaters $2000\\text{ W}$, $3\\text{ h}$, half retained; run $18\\text{ h}$\nFormula: capacity $= \\dfrac{\\text{total daily heat}}{\\text{running hours}}$\nSubstitution: fans $400(3.412)(18) = 24{,}570$; lights $2730$; workers $10{,}400$; defrost $10{,}240$; total $287{,}930\\text{ Btu/d}$; divide by $18$\nAnswer: $16{,}000\\text{ Btu/h}$\n12,000 divides by 24 h and ignores defrost downtime. 13,300 omits every internal load. 16,500 runs the fan motors for 24 h although they stop with the unit.",
+    "difficulty": "medium",
+    "topic": "Refrigeration",
+    "reference": "Freezer cooling load and equipment running time",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-020",
+    "question": "A two-cylinder, double-acting air compressor has a $300\\text{ mm}$ bore, $250\\text{ mm}$ stroke and $75\\text{ mm}$ piston rod in each cylinder, and runs at $300\\text{ rpm}$. The rod passes through the crank end only, whose piston face is shown. Its measured free air delivery, referred to intake conditions, is $16.4\\text{ m}^3\\text{/min}$. What is the volumetric efficiency?",
+    "options": [
+      "$79.8\\%$",
+      "$77.3\\%$",
+      "$82.5\\%$",
+      "$99.0\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 0.300$, $L = 0.250$, $d = 0.075\\text{ m}$; $2$ cylinders; $300\\text{ rpm}$; FAD $16.4\\text{ m}^3\\text{/min}$\nFormula: $V_D = 2 \\times \\dfrac{\\pi}{4} L N\\,[D^2 + (D^2 - d^2)]$; $\\eta_v = \\text{FAD}/V_D$\nSubstitution: $D^2 + D^2 - d^2 = 0.174375$; $V_D = 2(0.7854)(0.25)(300)(0.174375) = 20.54\\text{ m}^3\\text{/min}$\nAnswer: $79.8\\%$\n77.3% ignores the rod on the crank end. 82.5% takes the rod area out of both ends. 99.0% squares the difference (D - d) for the crank end instead of subtracting the squares.",
+    "difficulty": "hard",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Reciprocating compressor displacement and volumetric efficiency",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "caption": "Crank-end piston face, viewed along the axis",
+      "layout": {
+        "kind": "cylinder",
+        "di": 75,
+        "do": 300,
+        "labels": {
+          "di": "rod 75 mm",
+          "do": "bore 300 mm"
+        }
+      }
+    }
+  },
+  {
+    "id": "ippe-b01-021",
+    "question": "A single-flash geothermal plant is sketched. Well fluid has $h = 1190\\text{ kJ/kg}$ and is flashed at $600\\text{ kPa}$ absolute, where $h_f = 670.5$ and $h_g = 2756.1\\text{ kJ/kg}$. The turbine needs $60\\text{ kg/s}$ of separator steam. The cooling tower evaporates $75\\%$ of the condensed steam, and both the remaining condensate and all separator brine are reinjected. How much liquid is reinjected per hour?",
+    "options": [
+      "$651$ t/h",
+      "$813$ t/h",
+      "$705$ t/h",
+      "$867$ t/h"
+    ],
+    "answer": 2,
+    "explanation": "Given: $h = 1190$; $h_f = 670.5$, $h_g = 2756.1$; steam $60\\text{ kg/s}$; $75\\%$ of condensate evaporated\nFormula: $x = \\dfrac{h - h_f}{h_g - h_f}$; $\\dot m_w = 60/x$; reinjection $= (\\dot m_w - 60) + 0.25(60)$\nSubstitution: $x = 0.2491$; $\\dot m_w = 240.9\\text{ kg/s}$; reinjection $= 180.9 + 15 = 195.9\\text{ kg/s}$\nAnswer: $705$ t/h\n651 t/h is the brine alone. 813 t/h adds the evaporated 75% of the condensate instead of the 25% left. 867 t/h returns the whole well flow and forgets the evaporation.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Single-flash geothermal mass balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "w",
+          "kind": "in",
+          "at": [
+            0,
+            2
+          ],
+          "label": "Well"
+        },
+        {
+          "id": "s",
+          "kind": "box",
+          "at": [
+            1,
+            2
+          ],
+          "label": "Separator"
+        },
+        {
+          "id": "t",
+          "kind": "turbine",
+          "at": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "c",
+          "kind": "condenser",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "k",
+          "kind": "cooling-tower",
+          "at": [
+            4,
+            1
+          ]
+        },
+        {
+          "id": "r",
+          "kind": "out",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Reinjection"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "w",
+          "to": "s",
+          "state": "h = 1190"
+        },
+        {
+          "from": "s",
+          "to": "t",
+          "state": "60 kg/s steam"
+        },
+        {
+          "from": "t",
+          "to": "c"
+        },
+        {
+          "from": "c",
+          "to": "k"
+        },
+        {
+          "from": "k",
+          "to": "r",
+          "route": "vh"
+        },
+        {
+          "from": "s",
+          "to": "r",
+          "route": "vh",
+          "state": "brine"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b01-022",
+    "question": "In an ideal adiabatic saturation process, air passes over water in a long insulated duct. Which air property stays very nearly constant?",
+    "options": [
+      "Dry bulb temperature",
+      "Relative humidity",
+      "Wet bulb temperature",
+      "Dew point temperature"
+    ],
+    "answer": 2,
+    "explanation": "Water evaporates using sensible heat taken from the air, so the air follows a line of very nearly constant wet bulb temperature (and enthalpy) toward saturation. The dry bulb falls as sensible heat turns into latent heat. Relative humidity rises toward 100%. The dew point rises because moisture is added.",
+    "difficulty": "easy",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Psychrometric processes: adiabatic saturation",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-023",
+    "question": "A diesel station's monthly fuel audit shows $150{,}000\\text{ gal}$ delivered. The vertical storage tank holds $850\\text{ gal}$ per inch of depth; it sounded $62\\text{ in.}$ at the start and $74\\text{ in.}$ at the end. The station generated $1{,}925{,}000\\text{ kWh}$ and sent out $1{,}900{,}000\\text{ kWh}$. The expected heat rate on energy sent out is $10{,}200\\text{ Btu/kWh}$, and the fuel gives $141{,}000\\text{ Btu/gal}$. How much fuel is unaccounted for?",
+    "options": [
+      "$2350\\text{ gal}$",
+      "$12{,}600\\text{ gal}$",
+      "$22{,}800\\text{ gal}$",
+      "$545\\text{ gal}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: delivered $150{,}000$; soundings $62$ to $74\\text{ in.}$ at $850\\text{ gal/in.}$; sent out $1{,}900{,}000\\text{ kWh}$; heat rate $10{,}200$; $141{,}000\\text{ Btu/gal}$\nFormula: used $=$ delivered $+$ opening $-$ closing; expected $= \\dfrac{kWh \\times HR}{141{,}000}$\nSubstitution: used $= 150{,}000 - 850(12) = 139{,}800$; expected $= 137{,}450\\text{ gal}$\nAnswer: $2350\\text{ gal}$ unaccounted\n12,600 gal takes the deliveries as consumption and ignores the stock change. 22,800 gal adds the stock increase to the deliveries instead of subtracting it. 545 gal applies the sent-out heat rate to the gross generation.",
+    "difficulty": "hard",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Fuel inventory and station heat rate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-024",
+    "question": "A boiler feed pump raises condensate from $20\\text{ psia}$ to $900\\text{ psia}$ with a pump efficiency of $75\\%$. Take $v = 0.0168\\text{ ft}^3\\text{/lb}$ and $c_p = 1.0\\text{ Btu/lb}\\cdot{}^\\circ\\text{F}$. Ideal compression causes negligible temperature rise, the pump is adiabatic, and all lost work heats the water. What is the temperature rise?",
+    "options": [
+      "$3.65^\\circ\\text{F}$",
+      "$0.912^\\circ\\text{F}$",
+      "$2.74^\\circ\\text{F}$",
+      "$0.684^\\circ\\text{F}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\Delta p = 880\\text{ psi}$; $v = 0.0168$; $\\eta_p = 0.75$; $c_p = 1.0$\nFormula: $w_s = v\\,\\Delta p\\,(144/778)$; $\\Delta T = (w_s/\\eta_p - w_s)/c_p$\nSubstitution: $w_s = 2.736$, actual $3.648$, lost $0.912\\text{ Btu/lb}$\nAnswer: $0.912^\\circ\\text{F}$\n3.65 F turns the whole shaft work into temperature rise. 2.74 F uses the ideal work. 0.684 F takes 25% of the ideal work instead of the actual minus the ideal.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Feed pump work and temperature rise",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-025",
+    "question": "A mini-hydro site gauges its stream with a rectangular weir with end contractions, $Q = 3.33(L - 0.2H)H^{1.5}$ in $\\text{ft}^3\\text{/s}$, where $L = 6\\text{ ft}$ is the width and $H = 1.2\\text{ ft}$ the head on the weir. All the flow drives a plant with $85\\text{ ft}$ gross head (neglect penstock loss), turbine efficiency $80\\%$ and generator efficiency $90\\%$. At an average demand of $0.40\\text{ kW}$ per household, how many households can be served? Use $\\gamma = 62.4\\text{ lb/ft}^3$ and $1\\text{ kW} = 737.6\\text{ ft}\\cdot\\text{lb/s}$.",
+    "options": [
+      "$453$ households",
+      "$437$ households",
+      "$326$ households",
+      "$340$ households"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 6$, $H = 1.2\\text{ ft}$; head $85\\text{ ft}$; $\\eta_t = 0.80$, $\\eta_g = 0.90$; $0.40\\text{ kW}$ each\nFormula: $P = \\dfrac{\\gamma Q h\\,\\eta_t \\eta_g}{737.6}$; households $= P/0.40$\nSubstitution: $Q = 3.33(5.76)(1.3145) = 25.21\\text{ ft}^3\\text{/s}$; $P = 130.6\\text{ kW}$; $130.6/0.40 = 326$\nAnswer: $326$ households\n453 households leaves out both efficiencies. 437 households treats the horsepower value (175 hp) as kilowatts. 340 households drops the end contraction term 0.2H.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Weir discharge and hydroelectric power",
+    "category": "problem",
+    "math": true
   }
 ]

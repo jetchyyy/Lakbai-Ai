@@ -80,3 +80,53 @@ def ippe_b01_012():
     _near(45.8, saturated(P=10)[0].T)
     carnot = 1 - (45.8 + 273.15) / (400 + 273.15)
     return 35.3 / carnot
+
+
+def ippe_b01_016():
+    it = 80 * 0.60 * 0.90
+    return it / 0.92 * 3412 / 12000
+
+
+def ippe_b01_017():
+    flow = 2900e3 / (5.5 * (325 - 290))
+    return ceil(flow / 4500)
+
+
+def ippe_b01_019():
+    w = 3.412
+    run = 18
+    total = 240000 + 400 * w * run + 200 * w * 4 + 2 * 1300 * 4 + 2000 * w * 3 / 2
+    return total / run
+
+
+def ippe_b01_020():
+    bore, stroke, rod, rpm = 0.300, 0.250, 0.075, 300
+    head = pi * bore ** 2 / 4
+    crank = head - pi * rod ** 2 / 4
+    return 100 * 16.4 / (2 * (head + crank) * stroke * rpm)
+
+
+def ippe_b01_021():
+    h, hf, hg, steam_flow = 1190, 670.5, 2756.1, 60
+    _near(hf, saturated(P=600)[0].h)
+    _near(hg, saturated(P=600)[1].h)
+    well = steam_flow * (hg - hf) / (h - hf)
+    evaporated = 0.75 * steam_flow
+    return (well - evaporated) * 3600 / 1000          # everything from the well except what evaporates
+
+
+def ippe_b01_023():
+    used = 150000 - (74 - 62) * 850
+    return used - 1_900_000 * 10200 / 141000
+
+
+def ippe_b01_024():
+    ideal = 0.0168 * (900 - 20) * 144 / 778
+    return (ideal / 0.75 - ideal) / 1.0
+
+
+def ippe_b01_025():
+    width, head = 6, 1.2
+    q = 3.33 * (width - 0.2 * head) * head ** 1.5
+    kw = 62.4 * q * 85 / 737.6 * 0.80 * 0.90
+    return kw / 0.40
