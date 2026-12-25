@@ -1,0 +1,1189 @@
+[
+ {
+  "id": "ippe-253",
+  "question": "An ideal vapor compression cycle uses R-134a with saturated vapor leaving the evaporator at $-10^\\circ\\text{C}$ and saturated liquid leaving the condenser at $40^\\circ\\text{C}$. The enthalpies are $h_1 = 392.7$, $h_2 = 426.5$ (after isentropic compression) and $h_3 = 256.4\\text{ kJ/kg}$. What is the coefficient of performance?",
+  "options": [
+   "$5.03$",
+   "$0.80$",
+   "$0.25$",
+   "$4.03$"
+  ],
+  "explanation": "Given: $h_1 = 392.7$, $h_2 = 426.5$, $h_3 = h_4 = 256.4\\text{ kJ/kg}$\nFormula: $\\text{COP} = \\dfrac{h_1 - h_4}{h_2 - h_1}$\nSubstitution: $\\dfrac{392.7 - 256.4}{426.5 - 392.7} = \\dfrac{136.3}{33.8}$\nAnswer: COP = $4.03$\n$5.03$ is the heating COP, with condenser heat on top. $0.80$ divides the refrigerating effect by the condenser heat. $0.25$ is the ratio turned upside down.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Vapor compression cycle",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ph",
+   "dome": true,
+   "states": [
+    {
+     "id": "1",
+     "y": 2.6,
+     "on": "vapor"
+    },
+    {
+     "id": "2",
+     "x": 9.4,
+     "y": 6.4
+    },
+    {
+     "id": "3",
+     "y": 6.4,
+     "on": "liquid"
+    },
+    {
+     "id": "4",
+     "x": 2.75,
+     "y": 2.6
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  },
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-254",
+  "question": "An ammonia (R-717) plant of $50\\text{ TR}$ runs on an ideal cycle: saturated vapor enters the compressor at $-20^\\circ\\text{C}$ ($h_1 = 1437.4\\text{ kJ/kg}$) and saturated liquid leaves the condenser at $30^\\circ\\text{C}$ ($h_3 = 341.6\\text{ kJ/kg}$). The compressor discharge enthalpy is $1703.7\\text{ kJ/kg}$. Taking $1\\text{ TR} = 3.516\\text{ kW}$, what mass flow of ammonia is required?",
+  "options": [
+   "$0.160\\text{ kg/s}$",
+   "$0.122\\text{ kg/s}$",
+   "$0.129\\text{ kg/s}$",
+   "$0.660\\text{ kg/s}$"
+  ],
+  "explanation": "Given: $Q_L = 50(3.516) = 175.8\\text{ kW}$; $h_1 = 1437.4$, $h_4 = h_3 = 341.6\\text{ kJ/kg}$\nFormula: $\\dot m = \\dfrac{Q_L}{h_1 - h_4}$\nSubstitution: $\\dfrac{175.8}{1437.4 - 341.6}$\nAnswer: $\\dot m =$ $0.160\\text{ kg/s}$\n$0.129\\text{ kg/s}$ uses the condenser enthalpy drop $h_2 - h_3$. $0.122\\text{ kg/s}$ divides by $h_1$ alone, as if the liquid entered with zero enthalpy. $0.660\\text{ kg/s}$ divides by the compressor work.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Refrigerating effect and mass flow",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ts",
+   "dome": true,
+   "states": [
+    {
+     "id": "1",
+     "y": 3,
+     "on": "vapor"
+    },
+    {
+     "id": "2",
+     "x": 8.53,
+     "y": 7.6
+    },
+    {
+     "id": "3",
+     "y": 6,
+     "on": "liquid"
+    },
+    {
+     "id": "4",
+     "x": 2.3,
+     "y": 3
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "bulge": "down"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  },
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-255",
+  "question": "An ideal R-134a cycle delivers $70\\text{ kW}$ of cooling. Vapor leaves the evaporator saturated at $5^\\circ\\text{C}$ ($h_1 = 401.5\\text{ kJ/kg}$), leaves the compressor at $h_2 = 423.7\\text{ kJ/kg}$ and leaves the condenser as saturated liquid at $40^\\circ\\text{C}$ ($h_3 = 256.4\\text{ kJ/kg}$). What is the compressor power?",
+  "options": [
+   "$3.87\\text{ kW}$",
+   "$9.29\\text{ kW}$",
+   "$10.71\\text{ kW}$",
+   "$80.71\\text{ kW}$"
+  ],
+  "explanation": "Given: $Q_L = 70\\text{ kW}$; $h_1 = 401.5$, $h_2 = 423.7$, $h_4 = 256.4\\text{ kJ/kg}$\nFormula: $\\dot m = Q_L/(h_1 - h_4)$, $W = \\dot m (h_2 - h_1)$\nSubstitution: $\\dot m = 70/145.1 = 0.4824\\text{ kg/s}$; $W = 0.4824(22.2)$\nAnswer: $W =$ $10.71\\text{ kW}$\n$80.71\\text{ kW}$ is the heat rejected in the condenser. $9.29\\text{ kW}$ gets the mass flow from the condenser enthalpy drop. $3.87\\text{ kW}$ gets the mass flow by dividing the load by $h_1$ only.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Vapor compression cycle",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-256",
+  "question": "An R-22 compressor serves a $35\\text{ kW}$ evaporator. Suction is saturated vapor at $-10^\\circ\\text{C}$ ($h_1 = 401.2\\text{ kJ/kg}$, $v_1 = 0.0653\\text{ m}^3\\text{/kg}$) and liquid leaves the condenser saturated at $40^\\circ\\text{C}$ ($h_3 = 249.7\\text{ kJ/kg}$). The discharge enthalpy is $438.1\\text{ kJ/kg}$. If the volumetric efficiency is $80\\%$, what piston displacement rate is needed?",
+  "options": [
+   "$43.4\\text{ m}^3\\text{/h}$",
+   "$67.9\\text{ m}^3\\text{/h}$",
+   "$54.3\\text{ m}^3\\text{/h}$",
+   "$54.6\\text{ m}^3\\text{/h}$"
+  ],
+  "explanation": "Given: $Q_L = 35\\text{ kW}$; $h_1 = 401.2$, $h_4 = 249.7\\text{ kJ/kg}$; $v_1 = 0.0653\\text{ m}^3\\text{/kg}$; $\\eta_v = 0.80$\nFormula: $\\dot m = Q_L/(h_1 - h_4)$; $V_D = \\dot m v_1/\\eta_v$\nSubstitution: $\\dot m = 35/151.5 = 0.2310\\text{ kg/s}$; $V_D = 0.2310(0.0653)/0.80 = 0.01886\\text{ m}^3\\text{/s}$\nAnswer: $V_D =$ $67.9\\text{ m}^3\\text{/h}$\n$54.3\\text{ m}^3\\text{/h}$ is the actual suction volume with no volumetric efficiency. $43.4\\text{ m}^3\\text{/h}$ multiplies by the efficiency instead of dividing. $54.6\\text{ m}^3\\text{/h}$ takes the mass flow from the condenser enthalpy drop.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Compressor displacement",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-257",
+  "question": "An R-134a cycle takes saturated vapor at $-10^\\circ\\text{C}$ ($h_1 = 392.7\\text{ kJ/kg}$) and condenses to saturated liquid at $40^\\circ\\text{C}$ ($h_3 = 256.4\\text{ kJ/kg}$). Isentropic compression would end at $h = 426.5\\text{ kJ/kg}$, but the compressor has an isentropic efficiency of $75\\%$. What is the actual COP?",
+  "options": [
+   "$5.38$",
+   "$3.02$",
+   "$4.03$",
+   "$4.02$"
+  ],
+  "explanation": "Given: $h_1 = 392.7$, $h_{2s} = 426.5$, $h_4 = 256.4\\text{ kJ/kg}$; $\\eta_c = 0.75$\nFormula: $w = (h_{2s} - h_1)/\\eta_c$; $\\text{COP} = (h_1 - h_4)/w$\nSubstitution: $w = 33.8/0.75 = 45.07\\text{ kJ/kg}$; $\\text{COP} = 136.3/45.07$\nAnswer: COP = $3.02$\n$4.03$ is the ideal COP with no efficiency applied. $5.38$ multiplies the isentropic work by the efficiency. $4.02$ is the heating COP of the actual cycle.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Vapor compression cycle, actual compression",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ph",
+   "dome": true,
+   "states": [
+    {
+     "id": "1",
+     "y": 2.6,
+     "on": "vapor"
+    },
+    {
+     "id": "2",
+     "x": 9.4,
+     "y": 6.4
+    },
+    {
+     "id": "3",
+     "y": 6.4,
+     "on": "liquid"
+    },
+    {
+     "id": "4",
+     "x": 2.75,
+     "y": 2.6
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  },
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-258",
+  "question": "The ammonia system shown has a capacity of $100\\text{ TR}$ ($1\\text{ TR} = 3.516\\text{ kW}$). The enthalpies are $h_1 = 1450.3$ (saturated vapor at $-10^\\circ\\text{C}$), $h_2 = 1697.8$ and $h_3 = 390.5\\text{ kJ/kg}$ (saturated liquid at $40^\\circ\\text{C}$). What heat does the condenser reject?",
+  "options": [
+   "$433.7\\text{ kW}$",
+   "$351.6\\text{ kW}$",
+   "$285.0\\text{ kW}$",
+   "$82.1\\text{ kW}$"
+  ],
+  "explanation": "Given: $Q_L = 351.6\\text{ kW}$; $h_1 = 1450.3$, $h_2 = 1697.8$, $h_3 = h_4 = 390.5\\text{ kJ/kg}$\nFormula: $Q_H = \\dot m (h_2 - h_3)$, $\\dot m = Q_L/(h_1 - h_4)$\nSubstitution: $\\dot m = 351.6/1059.8 = 0.3318\\text{ kg/s}$; $Q_H = 0.3318(1307.3)$\nAnswer: $Q_H =$ $433.7\\text{ kW}$\n$351.6\\text{ kW}$ is only the evaporator load. $82.1\\text{ kW}$ is only the compressor power. $285.0\\text{ kW}$ applies the enthalpy ratio upside down.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Condenser heat rejection",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "caption": "Ammonia refrigeration system",
+   "parts": [
+    {
+     "id": "C",
+     "kind": "compressor",
+     "at": [
+      2,
+      0.5
+     ]
+    },
+    {
+     "id": "K",
+     "kind": "condenser",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "V",
+     "kind": "expansion-valve",
+     "at": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "id": "E",
+     "kind": "evaporator",
+     "at": [
+      1,
+      0
+     ]
+    }
+   ],
+   "pipes": [
+    {
+     "from": "E",
+     "to": "C",
+     "route": "hv",
+     "state": "1"
+    },
+    {
+     "from": "C",
+     "to": "K",
+     "route": "vh",
+     "state": "2"
+    },
+    {
+     "from": "K",
+     "to": "V",
+     "route": "hv",
+     "state": "3"
+    },
+    {
+     "from": "V",
+     "to": "E",
+     "route": "vh",
+     "state": "4"
+    }
+   ]
+  },
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-259",
+  "question": "In an ideal R-134a cycle, vapor leaves the evaporator saturated at $-10^\\circ\\text{C}$ ($h = 392.7\\text{ kJ/kg}$) and the condenser delivers saturated liquid at $40^\\circ\\text{C}$ ($h = 256.4\\text{ kJ/kg}$). A subcooler then cools this liquid by $8\\text{ K}$, with $c_p = 1.50\\text{ kJ/kg}\\cdot\\text{K}$. By what percentage does the refrigerating effect rise?",
+  "options": [
+   "$4.68\\%$",
+   "$8.09\\%$",
+   "$8.80\\%$",
+   "$3.06\\%$"
+  ],
+  "explanation": "Given: $h_1 = 392.7$, $h_3 = 256.4\\text{ kJ/kg}$; subcooling $8\\text{ K}$ at $c_p = 1.50$\nFormula: $\\Delta q = c_p \\Delta T$; increase $= \\Delta q/(h_1 - h_3)$\nSubstitution: $\\Delta q = 1.50(8) = 12.0\\text{ kJ/kg}$; $12.0/136.3$\nAnswer: $8.80\\%$\n$8.09\\%$ divides the gain by the new refrigerating effect. $4.68\\%$ divides by the liquid enthalpy. $3.06\\%$ divides by the vapor enthalpy.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Liquid subcooling",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-260",
+  "question": "The R-134a system shown has a liquid-suction heat exchanger. Saturated vapor leaves the evaporator at $-10^\\circ\\text{C}$ ($h_1 = 392.7\\text{ kJ/kg}$) and is superheated $15\\text{ K}$ in the exchanger ($c_p = 0.85\\text{ kJ/kg}\\cdot\\text{K}$) by the saturated liquid from the condenser at $40^\\circ\\text{C}$ ($h_3 = 256.4\\text{ kJ/kg}$). What is the refrigerating effect in the evaporator?",
+  "options": [
+   "$136.3\\text{ kJ/kg}$",
+   "$123.6\\text{ kJ/kg}$",
+   "$149.1\\text{ kJ/kg}$",
+   "$161.8\\text{ kJ/kg}$"
+  ],
+  "explanation": "Given: $h_1 = 392.7$, $h_3 = 256.4\\text{ kJ/kg}$; vapor gain $0.85(15) = 12.75\\text{ kJ/kg}$\nFormula: energy balance $h_3 - h_{liq} = \\Delta h_{vap}$; $q_L = h_1 - h_{liq}$\nSubstitution: $h_{liq} = 256.4 - 12.75 = 243.65\\text{ kJ/kg}$; $q_L = 392.7 - 243.65$\nAnswer: $q_L =$ $149.1\\text{ kJ/kg}$\n$136.3\\text{ kJ/kg}$ ignores the exchanger. $123.6\\text{ kJ/kg}$ adds the exchanger heat to the liquid instead of removing it. $161.8\\text{ kJ/kg}$ also counts the superheat picked up outside the evaporator.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Liquid-suction heat exchanger",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "caption": "Cycle with liquid-suction heat exchanger",
+   "parts": [
+    {
+     "id": "K",
+     "kind": "condenser",
+     "at": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "X",
+     "kind": "heat-exchanger",
+     "at": [
+      1,
+      1
+     ],
+     "label": "Heat exchanger"
+    },
+    {
+     "id": "C",
+     "kind": "compressor",
+     "at": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": "V",
+     "kind": "expansion-valve",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "E",
+     "kind": "evaporator",
+     "at": [
+      1,
+      0
+     ]
+    }
+   ],
+   "pipes": [
+    {
+     "from": "C",
+     "to": "K",
+     "route": "vh"
+    },
+    {
+     "from": "K",
+     "to": "X",
+     "state": "3"
+    },
+    {
+     "from": "X",
+     "to": "V",
+     "route": "hv"
+    },
+    {
+     "from": "V",
+     "to": "E"
+    },
+    {
+     "from": "E",
+     "to": "X",
+     "state": "1"
+    },
+    {
+     "from": "X",
+     "to": "C"
+    }
+   ]
+  },
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-261",
+  "question": "An ideal ammonia cycle evaporates at $-20^\\circ\\text{C}$ and condenses at $30^\\circ\\text{C}$, with $h_1 = 1437.4$, $h_2 = 1703.7$ and $h_3 = 341.6\\text{ kJ/kg}$. What percentage of the Carnot COP between the same two temperatures does it reach?",
+  "options": [
+   "$81.3\\%$",
+   "$15.9\\%$",
+   "$123.0\\%$",
+   "$67.9\\%$"
+  ],
+  "explanation": "Given: $T_L = 253.15\\text{ K}$, $T_H = 303.15\\text{ K}$; $h_1 = 1437.4$, $h_2 = 1703.7$, $h_4 = 341.6\\text{ kJ/kg}$\nFormula: $\\text{COP}_C = T_L/(T_H - T_L)$; $\\text{COP} = (h_1 - h_4)/(h_2 - h_1)$\nSubstitution: $\\text{COP}_C = 253.15/50 = 5.063$; $\\text{COP} = 1095.8/266.3 = 4.115$\nAnswer: ratio = $81.3\\%$\n$67.9\\%$ uses the Carnot heating COP, $T_H/\\Delta T$. $123.0\\%$ inverts the ratio. $15.9\\%$ takes the cycle COP as refrigerating effect over condenser heat.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Carnot refrigeration cycle",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-262",
+  "question": "A chiller carries $20\\text{ TR}$ with a coefficient of performance of $4.2$. Using $4.715\\text{ hp per TR}$ divided by COP, what compressor horsepower is needed?",
+  "options": [
+   "$29.5\\text{ hp}$",
+   "$39.6\\text{ hp}$",
+   "$16.7\\text{ hp}$",
+   "$22.5\\text{ hp}$"
+  ],
+  "explanation": "Given: $20\\text{ TR}$, COP $= 4.2$\nFormula: $\\text{hp} = 4.715(\\text{TR})/\\text{COP}$\nSubstitution: $4.715(20)/4.2$\nAnswer: $22.5\\text{ hp}$\n$16.7\\text{ hp}$ is the power in kilowatts, not horsepower. $39.6\\text{ hp}$ multiplies by the COP and scales by ten. $29.5\\text{ hp}$ multiplies the kilowatt constant by the COP.",
+  "difficulty": "easy",
+  "topic": "Refrigeration",
+  "reference": "Power per ton of refrigeration",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-263",
+  "question": "A packaged air conditioner gives $36\\,000\\text{ Btu/h}$ of cooling while drawing $3.2\\text{ kW}$ of electric power. What is its coefficient of performance? Use $1\\text{ kW} = 3412\\text{ Btu/h}$.",
+  "options": [
+   "$11.25$",
+   "$3.30$",
+   "$38.38$",
+   "$0.94$"
+  ],
+  "explanation": "Given: $Q = 36\\,000\\text{ Btu/h}$; $P = 3.2\\text{ kW}$\nFormula: $\\text{COP} = Q/P$ in the same units\nSubstitution: $Q = 36\\,000/3412 = 10.55\\text{ kW}$; $10.55/3.2$\nAnswer: COP = $3.30$\n$11.25$ is the energy efficiency ratio in Btu/Wh, not the COP. $38.38$ multiplies that ratio by 3.412 instead of dividing. $0.94$ divides the tons of cooling by the power.",
+  "difficulty": "easy",
+  "topic": "Refrigeration",
+  "reference": "Energy efficiency ratio and COP",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-264",
+  "question": "A two-stage ammonia system evaporates at $190.0\\text{ kPa}$ absolute and condenses at $1166.5\\text{ kPa}$ absolute. What intermediate absolute pressure gives the minimum total work for ideal intercooled stages?",
+  "options": [
+   "$637.1\\text{ kPa}$",
+   "$678.2\\text{ kPa}$",
+   "$470.8\\text{ kPa}$",
+   "$488.2\\text{ kPa}$"
+  ],
+  "explanation": "Given: $p_1 = 190.0\\text{ kPa}$, $p_2 = 1166.5\\text{ kPa}$, both absolute\nFormula: $p_i = \\sqrt{p_1 p_2}$\nSubstitution: $\\sqrt{190.0(1166.5)}$\nAnswer: $p_i =$ $470.8\\text{ kPa}$\n$678.2\\text{ kPa}$ takes the arithmetic mean. $488.2\\text{ kPa}$ takes half the pressure difference. $637.1\\text{ kPa}$ is the first interstage pressure of a three-stage split, not of two stages.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Multistage compression",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-265",
+  "question": "Saturated liquid ammonia at $30^\\circ\\text{C}$ ($h = 341.6\\text{ kJ/kg}$) is throttled into the flash tank shown, held at $5^\\circ\\text{C}$, where $h_f = 223.2$ and $h_g = 1467.0\\text{ kJ/kg}$. What percentage of the entering liquid flashes to vapor?",
+  "options": [
+   "$8.07\\%$",
+   "$34.66\\%$",
+   "$9.52\\%$",
+   "$90.48\\%$"
+  ],
+  "explanation": "Given: $h = 341.6$; $h_f = 223.2$, $h_g = 1467.0\\text{ kJ/kg}$\nFormula: $x = (h - h_f)/(h_g - h_f)$\nSubstitution: $(341.6 - 223.2)/(1467.0 - 223.2) = 118.4/1243.8$\nAnswer: $9.52\\%$\n$90.48\\%$ is the fraction that stays liquid. $8.07\\%$ divides by $h_g$ instead of the latent heat. $34.66\\%$ divides the drop in liquid enthalpy by the entering enthalpy.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Flash intercooling",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "caption": "Flash tank",
+   "parts": [
+    {
+     "id": "i",
+     "kind": "in",
+     "at": [
+      0,
+      1
+     ],
+     "label": "Liquid 30°C"
+    },
+    {
+     "id": "V",
+     "kind": "expansion-valve",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "T",
+     "kind": "tank",
+     "at": [
+      2,
+      1
+     ],
+     "label": "Flash tank 5°C"
+    },
+    {
+     "id": "v",
+     "kind": "out",
+     "at": [
+      3,
+      2
+     ],
+     "label": "Vapor"
+    },
+    {
+     "id": "l",
+     "kind": "out",
+     "at": [
+      3,
+      0
+     ],
+     "label": "Liquid"
+    }
+   ],
+   "pipes": [
+    {
+     "from": "i",
+     "to": "V"
+    },
+    {
+     "from": "V",
+     "to": "T"
+    },
+    {
+     "from": "T",
+     "to": "v",
+     "route": "vh"
+    },
+    {
+     "from": "T",
+     "to": "l",
+     "route": "vh"
+    }
+   ]
+  },
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-266",
+  "question": "Saturated liquid R-134a leaving a condenser at $40^\\circ\\text{C}$ ($h = 256.4\\text{ kJ/kg}$) passes through an expansion valve into an evaporator at $-20^\\circ\\text{C}$, where $h_f = 173.6$ and $h_g = 386.6\\text{ kJ/kg}$. What is the quality at the evaporator inlet, state 4 on the diagram?",
+  "options": [
+   "$61.1\\%$",
+   "$21.4\\%$",
+   "$38.9\\%$",
+   "$67.7\\%$"
+  ],
+  "explanation": "Given: $h_4 = h_3 = 256.4$; $h_f = 173.6$, $h_g = 386.6\\text{ kJ/kg}$\nFormula: $x_4 = (h_4 - h_f)/(h_g - h_f)$\nSubstitution: $82.8/213.0$\nAnswer: $x_4 =$ $38.9\\%$\n$61.1\\%$ is the liquid fraction. $21.4\\%$ divides by the vapor enthalpy, not the latent heat. $67.7\\%$ is the ratio of saturated liquid enthalpy to inlet enthalpy.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Throttling in the expansion valve",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ph",
+   "dome": true,
+   "states": [
+    {
+     "id": "1",
+     "y": 2.6,
+     "on": "vapor"
+    },
+    {
+     "id": "2",
+     "x": 9.4,
+     "y": 6.4
+    },
+    {
+     "id": "3",
+     "y": 6.4,
+     "on": "liquid"
+    },
+    {
+     "id": "4",
+     "x": 2.75,
+     "y": 2.6
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  },
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-267",
+  "question": "A blast freezer cools $2\\,000\\text{ kg}$ of fish from $25^\\circ\\text{C}$ to $-15^\\circ\\text{C}$ in $20\\text{ h}$. The water mass fraction is $a = 0.75$ and freezing occurs at $-2^\\circ\\text{C}$. Use $c = 3.35a + 0.84$ above freezing, $c = 1.26a + 0.84$ below (both $\\text{kJ/kg}\\cdot\\text{K}$) and latent heat $335a\\text{ kJ/kg}$. What is the average product load?",
+  "options": [
+   "$3.16\\text{ kW}$",
+   "$10.14\\text{ kW}$",
+   "$10.70\\text{ kW}$",
+   "$12.46\\text{ kW}$"
+  ],
+  "explanation": "Given: $m = 2\\,000\\text{ kg}$; $a = 0.75$; $25$ to $-2$ to $-15^\\circ\\text{C}$; $20\\text{ h}$\nFormula: $Q = m[c_1 (25-(-2)) + 335a + c_2 (-2-(-15))]/t$\nSubstitution: $c_1 = 3.353$, $c_2 = 1.785$, latent $= 251.25\\text{ kJ/kg}$; heat per kg $= 90.52 + 251.25 + 23.21 = 364.98\\text{ kJ}$\nAnswer: $Q =$ $10.14\\text{ kW}$\n$3.16\\text{ kW}$ leaves out the latent heat. $12.46\\text{ kW}$ uses the latent heat of pure water, not of the fish. $10.70\\text{ kW}$ uses the above-freezing specific heat over the whole range and no subcooling term.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Product load (Siebel formulas)",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-268",
+  "question": "A cold room has $150\\text{ m}^2$ of wall built of $0.10\\text{ m}$ of insulation ($k = 0.035\\text{ W/m}\\cdot\\text{K}$) and $0.20\\text{ m}$ of concrete block ($k = 1.0\\text{ W/m}\\cdot\\text{K}$). Surface coefficients are $8$ inside and $20\\text{ W/m}^2\\cdot\\text{K}$ outside. It is $32^\\circ\\text{C}$ outdoors and $-18^\\circ\\text{C}$ inside. What is the transmission load?",
+  "options": [
+   "$2.625\\text{ kW}$",
+   "$2.453\\text{ kW}$",
+   "$2.320\\text{ kW}$",
+   "$0.650\\text{ kW}$"
+  ],
+  "explanation": "Given: $A = 150\\text{ m}^2$; layers and film coefficients as stated; $\\Delta T = 32 - (-18) = 50\\text{ K}$\nFormula: $1/U = 1/h_i + \\Sigma L/k + 1/h_o$; $Q = UA\\Delta T$\nSubstitution: $1/U = 0.125 + 2.857 + 0.200 + 0.050 = 3.232$; $U = 0.3094$\nAnswer: $Q = 0.3094(150)(50) =$ $2.320\\text{ kW}$\n$2.453\\text{ kW}$ neglects both surface films. $0.650\\text{ kW}$ takes the temperature difference as $32 - 18$, losing the sign of the room temperature. $2.625\\text{ kW}$ counts the insulation alone, with no concrete or films.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Transmission load, overall coefficient",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-269",
+  "question": "A cold store of $240\\text{ m}^3$ receives $6$ air changes per day through door openings. Outdoor air has $h = 92\\text{ kJ/kg}$, room air has $h = 8\\text{ kJ/kg}$, and the air density is taken as $1.2\\text{ kg/m}^3$. What is the average infiltration load?",
+  "options": [
+   "$1.68\\text{ kW}$",
+   "$1.40\\text{ kW}$",
+   "$1.84\\text{ kW}$",
+   "$40.32\\text{ kW}$"
+  ],
+  "explanation": "Given: $V = 240\\text{ m}^3$; $6$ changes per day; $\\Delta h = 92 - 8 = 84\\text{ kJ/kg}$; $\\rho = 1.2$\nFormula: $Q = \\rho (nV) \\Delta h / 86\\,400\\text{ s}$\nSubstitution: $1.2(1\\,440)(84)/86\\,400$\nAnswer: $Q =$ $1.68\\text{ kW}$\n$40.32\\text{ kW}$ treats the daily air changes as hourly. $1.40\\text{ kW}$ omits the density. $1.84\\text{ kW}$ uses the outdoor enthalpy instead of the difference.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Infiltration load",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-270",
+  "question": "An ice plant makes $10$ metric tons of ice in $24\\text{ h}$ from water at $28^\\circ\\text{C}$, finishing at $-8^\\circ\\text{C}$. Use $c_p = 4.187$ (water), $c = 2.1$ (ice) in $\\text{kJ/kg}\\cdot\\text{K}$ and latent heat $335\\text{ kJ/kg}$. Heat leaks add $15\\%$ to the ice load. What capacity in TR is needed ($1\\text{ TR} = 3.516\\text{ kW}$)?",
+  "options": [
+   "$14.9\\text{ TR}$",
+   "$17.8\\text{ TR}$",
+   "$12.7\\text{ TR}$",
+   "$15.4\\text{ TR}$"
+  ],
+  "explanation": "Given: $10\\,000\\text{ kg}$ per day; $28$ to $0$ to $-8^\\circ\\text{C}$; leak allowance $15\\%$\nFormula: $q = c_w (28) + h_{if} + c_i (8)$; $\\text{TR} = 1.15\\, m q/(86\\,400 \\times 3.516)$\nSubstitution: $q = 117.24 + 335 + 16.8 = 469.04\\text{ kJ/kg}$; load $= 54.29\\text{ kW}$ before leaks\nAnswer: $17.8\\text{ TR}$\n$15.4\\text{ TR}$ forgets the $15\\%$ leakage. $12.7\\text{ TR}$ counts only the latent heat. $14.9\\text{ TR}$ divides the kilowatts by $4.187$ instead of $3.516$.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Ice plant capacity",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-271",
+  "question": "An ice maker turns water at $80^\\circ\\text{F}$ into $2\\,000\\text{ lb}$ of ice at $32^\\circ\\text{F}$ each day, running continuously. Take $c_p = 1.0\\text{ Btu/lb}\\cdot^\\circ\\text{F}$, latent heat $144\\text{ Btu/lb}$ and $1\\text{ ton} = 12\\,000\\text{ Btu/h}$. What refrigeration is needed, ignoring losses?",
+  "options": [
+   "$1.00\\text{ tons}$",
+   "$0.33\\text{ tons}$",
+   "$1.56\\text{ tons}$",
+   "$1.33\\text{ tons}$"
+  ],
+  "explanation": "Given: $2\\,000\\text{ lb/day}$; $80$ to $32^\\circ\\text{F}$, then freeze\nFormula: $\\dot Q = \\dot m [c_p \\Delta T + h_{if}]$\nSubstitution: $2\\,000(48 + 144)/24 = 16\\,000\\text{ Btu/h}$\nAnswer: $1.33\\text{ tons}$\n$1.00\\text{ tons}$ counts the latent heat only. $0.33\\text{ tons}$ counts only the sensible cooling. $1.56\\text{ tons}$ uses $80^\\circ\\text{F}$ as the temperature drop.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Ice plant capacity",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-272",
+  "question": "A cascade system has a low-temperature circuit with a COP of $3.0$ that rejects all its condenser heat into the evaporator of a high-temperature circuit with a COP of $3.5$. Neglecting other losses, what is the overall COP?",
+  "options": [
+   "$1.62$",
+   "$2.40$",
+   "$1.40$",
+   "$3.25$"
+  ],
+  "explanation": "Given: $\\text{COP}_1 = 3.0$, $\\text{COP}_2 = 3.5$; take $Q_L = 1$\nFormula: $W_1 = Q_L/\\text{COP}_1$; $W_2 = (Q_L + W_1)/\\text{COP}_2$; $\\text{COP} = Q_L/(W_1+W_2)$\nSubstitution: $W_1 = 0.3333$; $W_2 = 1.3333/3.5 = 0.3810$; total $0.7143$\nAnswer: COP = $1.40$\n$3.25$ averages the two values. $1.62$ forgets that the high circuit also absorbs the low circuit's work. $2.40$ gives the overall heating COP.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Cascade refrigeration",
+  "category": "problem",
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-273",
+  "question": "An R-134a compressor of fixed displacement and volumetric efficiency condenses at $40^\\circ\\text{C}$ ($h_3 = 256.4\\text{ kJ/kg}$). Saturated suction data are: at $5^\\circ\\text{C}$, $h_1 = 401.5$, $v_1 = 0.0584\\text{ m}^3\\text{/kg}$; at $-10^\\circ\\text{C}$, $h_1 = 392.7$, $v_1 = 0.0996$. By what percentage does cooling capacity fall when the evaporator drops from $5$ to $-10^\\circ\\text{C}$?",
+  "options": [
+   "$6.1\\%$",
+   "$41.4\\%$",
+   "$81.6\\%$",
+   "$44.9\\%$"
+  ],
+  "explanation": "Given: $q = h_1 - h_3$; $v_1 = 0.0584$ then $0.0996\\text{ m}^3\\text{/kg}$\nFormula: $Q \\propto q/v_1$ at fixed displacement\nSubstitution: $145.1/0.0584 = 2\\,485$; $136.3/0.0996 = 1\\,368\\text{ kJ/m}^3$\nAnswer: fall = $44.9\\%$\n$6.1\\%$ looks only at the refrigerating effect per kilogram. $41.4\\%$ looks only at the suction density. $81.6\\%$ is the rise from the colder to the warmer case.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Effect of evaporator temperature",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ph",
+   "dome": true,
+   "states": [
+    {
+     "id": "1",
+     "y": 2.6,
+     "on": "vapor"
+    },
+    {
+     "id": "2",
+     "x": 9.4,
+     "y": 6.4
+    },
+    {
+     "id": "3",
+     "y": 6.4,
+     "on": "liquid"
+    },
+    {
+     "id": "4",
+     "x": 2.75,
+     "y": 2.6
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  },
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-274",
+  "question": "An ideal R-22 cycle has $h_1 = 406.9$ (saturated vapor at $5^\\circ\\text{C}$), $h_2 = 427.5$ and $h_3 = 243.1\\text{ kJ/kg}$. What compressor power is needed per ton of refrigeration ($3.516\\text{ kW}$)?",
+  "options": [
+   "$2.796\\text{ kW/TR}$",
+   "$0.393\\text{ kW/TR}$",
+   "$0.126\\text{ kW/TR}$",
+   "$0.442\\text{ kW/TR}$"
+  ],
+  "explanation": "Given: $h_1 = 406.9$, $h_2 = 427.5$, $h_4 = 243.1\\text{ kJ/kg}$\nFormula: $\\text{kW/TR} = 3.516/\\text{COP}$, $\\text{COP} = (h_1-h_4)/(h_2-h_1)$\nSubstitution: $\\text{COP} = 163.8/20.6 = 7.951$\nAnswer: $0.442\\text{ kW/TR}$\n$0.393\\text{ kW/TR}$ divides the work by the condenser heat. $2.796\\text{ kW/TR}$ multiplies by the COP instead of dividing. $0.126\\text{ kW/TR}$ leaves out the $3.516\\text{ kW}$ per ton.",
+  "difficulty": "easy",
+  "topic": "Refrigeration",
+  "reference": "Power per ton of refrigeration",
+  "category": "problem",
+  "answer": 3,
+  "math": true
+ },
+ {
+  "id": "ippe-275",
+  "question": "A water-lithium bromide absorption chiller takes $160\\text{ kW}$ of steam heat in its generator and $2\\text{ kW}$ of pump power, and cools $112\\text{ kW}$ in its evaporator. What is its COP?",
+  "options": [
+   "$0.691$",
+   "$0.709$",
+   "$1.679$",
+   "$1.446$"
+  ],
+  "explanation": "Given: $Q_e = 112$, $Q_g = 160$, $W_p = 2\\text{ kW}$\nFormula: $\\text{COP} = Q_e/(Q_g + W_p)$\nSubstitution: $112/162$\nAnswer: COP = $0.691$\n$0.709$ subtracts the pump power from the generator heat. $1.446$ is the ratio upside down. $1.679$ adds the cooling to the heat on top.",
+  "difficulty": "easy",
+  "topic": "Refrigeration",
+  "reference": "Absorption refrigeration",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-276",
+  "question": "What is the highest possible COP of an absorption refrigerator that is driven by heat at $120^\\circ\\text{C}$, cools a space at $5^\\circ\\text{C}$ and rejects heat to surroundings at $32^\\circ\\text{C}$?",
+  "options": [
+   "$2.306$",
+   "$10.302$",
+   "$7.555$",
+   "$3.013$"
+  ],
+  "explanation": "Given: $T_g = 393.15$, $T_0 = 305.15$, $T_L = 278.15\\text{ K}$\nFormula: $\\text{COP}_{max} = \\left(1 - \\dfrac{T_0}{T_g}\\right)\\dfrac{T_L}{T_0 - T_L}$\nSubstitution: $(1 - 0.7762)(10.302)$\nAnswer: COP = $2.306$\n$10.302$ is the Carnot refrigerator alone, ignoring how the drive heat is converted. $7.555$ uses Celsius in the heat-engine factor. $3.013$ runs the heat engine down to the cold space instead of the surroundings.",
+  "difficulty": "hard",
+  "topic": "Refrigeration",
+  "reference": "Ideal absorption cycle",
+  "category": "problem",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-277",
+  "question": "An ideal air-cycle (reversed Brayton) refrigerator works between pressure limits with a ratio of $3.5$. Using cold-air-standard with $k = 1.4$, what is its COP?",
+  "options": [
+   "$3.324$",
+   "$0.400$",
+   "$2.324$",
+   "$0.691$"
+  ],
+  "explanation": "Given: $r_p = 3.5$, $k = 1.4$\nFormula: $\\text{COP} = \\dfrac{1}{r_p^{(k-1)/k} - 1}$\nSubstitution: $3.5^{0.2857} = 1.4304$\nAnswer: COP = $2.324$\n$0.400$ omits the exponent. $3.324$ is the heating COP, $\\text{COP}+1$. $0.691$ uses $1/k$ as the exponent.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Air-cycle refrigeration",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ts",
+   "states": [
+    {
+     "id": "1",
+     "x": 6.5,
+     "y": 4
+    },
+    {
+     "id": "2",
+     "x": 6.5,
+     "y": 8
+    },
+    {
+     "id": "3",
+     "x": 3,
+     "y": 5
+    },
+    {
+     "id": "4",
+     "x": 3,
+     "y": 2
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3",
+     "bulge": "down"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1",
+     "bulge": "down"
+    }
+   ]
+  },
+  "answer": 2,
+  "math": true
+ },
+ {
+  "id": "ippe-278",
+  "question": "In the R-134a system shown, $0.50\\text{ kg/s}$ of refrigerant enters the water-cooled condenser at $h_2 = 426.5\\text{ kJ/kg}$ and leaves as saturated liquid at $40^\\circ\\text{C}$ ($h_3 = 256.4$). The cooling water may rise $5\\text{ K}$ ($c_p = 4.187\\text{ kJ/kg}\\cdot\\text{K}$). What water flow is needed?",
+  "options": [
+   "$3.26\\text{ kg/s}$",
+   "$4.06\\text{ kg/s}$",
+   "$0.81\\text{ kg/s}$",
+   "$20.31\\text{ kg/s}$"
+  ],
+  "explanation": "Given: $\\dot m_r = 0.50\\text{ kg/s}$; $h_2 = 426.5$, $h_3 = 256.4$; $\\Delta t = 5\\text{ K}$\nFormula: $\\dot m_w c_p \\Delta t = \\dot m_r (h_2 - h_3)$\nSubstitution: $\\dot m_w = 85.05/[4.187(5)]$\nAnswer: $4.06\\text{ kg/s}$\n$0.81\\text{ kg/s}$ balances only the compressor work. $3.26\\text{ kg/s}$ balances only the evaporator load, taking $h_1 = 392.7$. $20.31\\text{ kg/s}$ divides by the specific heat only and leaves out the temperature rise.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Water-cooled condenser",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "caption": "Vapor compression system",
+   "parts": [
+    {
+     "id": "C",
+     "kind": "compressor",
+     "at": [
+      2,
+      0.5
+     ]
+    },
+    {
+     "id": "K",
+     "kind": "condenser",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "V",
+     "kind": "expansion-valve",
+     "at": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "id": "E",
+     "kind": "evaporator",
+     "at": [
+      1,
+      0
+     ]
+    }
+   ],
+   "pipes": [
+    {
+     "from": "E",
+     "to": "C",
+     "route": "hv",
+     "state": "1"
+    },
+    {
+     "from": "C",
+     "to": "K",
+     "route": "vh",
+     "state": "2"
+    },
+    {
+     "from": "K",
+     "to": "V",
+     "route": "hv",
+     "state": "3"
+    },
+    {
+     "from": "V",
+     "to": "E",
+     "route": "vh",
+     "state": "4"
+    }
+   ]
+  },
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-279",
+  "question": "An ammonia compressor with a clearance ratio of $0.05$ draws gas at $190.0\\text{ kPa}$ and delivers it at $1166.5\\text{ kPa}$ (both absolute). Re-expansion follows $pv^{1.1} = C$. What is its volumetric efficiency?",
+  "options": [
+   "$74.3\\%$",
+   "$79.0\\%$",
+   "$74.0\\%$",
+   "$86.7\\%$"
+  ],
+  "explanation": "Given: $c = 0.05$; $p_2/p_1 = 6.1395$; $n = 1.1$\nFormula: $\\eta_v = 1 + c - c (p_2/p_1)^{1/n}$\nSubstitution: $1.05 - 0.05(5.206)$\nAnswer: $\\eta_v =$ $79.0\\%$\n$74.3\\%$ omits the exponent $1/n$. $74.0\\%$ drops the $+c$ term. $86.7\\%$ uses the isentropic exponent $1.4$ for re-expansion.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Compressor volumetric efficiency",
+  "category": "problem",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-280",
+  "question": "Under the refrigerant numbering system, which chemical formula is that of R-22?",
+  "options": [
+   "$\\text{CHClF}_2$",
+   "$\\text{CHCl}_2\\text{F}$",
+   "$\\text{CCl}_2\\text{F}_2$",
+   "$\\text{CH}_2\\text{F}_2$"
+  ],
+  "explanation": "R-22 is read as R-(C−1)(H+1)(F) with a leading zero: C = 1, H = 1, F = 2, and chlorine fills the fourth bond, giving CHClF2. CCl2F2 is R-12, CHCl2F is R-21 and CH2F2 is R-32.",
+  "difficulty": "easy",
+  "topic": "Refrigeration",
+  "reference": "Refrigerant numbering system",
+  "category": "theory",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-281",
+  "question": "A technician suspects a small leak at a flange of an ammonia system. Which traditional test is suited to it?",
+  "options": [
+   "A hydrostatic test with the charge left inside",
+   "A halide torch, whose flame turns green",
+   "An electronic chlorine detector at the joint",
+   "A lit sulfur candle, which forms white smoke"
+  ],
+  "explanation": "Sulfur dioxide from a burning sulfur candle combines with ammonia vapor to form dense white fumes at the leak. A halide torch and a chlorine detector respond to halogens, which ammonia lacks. A hydrostatic test is not done with refrigerant in the system.",
+  "difficulty": "easy",
+  "topic": "Refrigeration",
+  "reference": "Refrigerant leak detection",
+  "category": "theory",
+  "answer": 3
+ },
+ {
+  "id": "ippe-282",
+  "question": "Under the DOLE Occupational Safety and Health Standards, where must the relief valves of an ammonia refrigeration tank discharge?",
+  "options": [
+   "Into a closed absorption tank kept for that use only",
+   "Into the open machine room, near the floor level",
+   "Into the compressor suction line, to be recovered",
+   "Into the plant drainage canal through a water trap"
+  ],
+  "explanation": "The rule sends ammonia or sulphur dioxide relief discharge into closed or covered absorption tanks used for no other purpose. Release into the machine room exposes workers, a suction line would leave no free path when the plant is stopped, and a drainage canal pollutes and does not contain the gas.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "PME-074 (OSHS Rule 1176.07)",
+  "category": "theory",
+  "answer": 0
+ },
+ {
+  "id": "ippe-283",
+  "question": "A $200\\text{ L}$ refrigeration tank, $40\\text{ cm}$ in diameter, can be valved off from the system. What relief protection do the DOLE Occupational Safety and Health Standards require?",
+  "options": [
+   "A rupture member alone, fitted at the bottom of the shell",
+   "Two relief valves, or one valve with a parallel rupture member",
+   "A fusible plug alone, set below the tank design temperature",
+   "One relief valve alone, with a stop valve placed ahead of it"
+  ],
+  "explanation": "A tank above 140 L and above 15 cm diameter that can be isolated needs two relief valves, or one in parallel with a rupture member. A fusible plug or single device is allowed only for tanks of 140 L or less, and a stop valve ahead of the only relief would defeat it.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "PME-072 (OSHS Rule 1176.07)",
+  "category": "theory",
+  "answer": 1,
+  "math": true
+ },
+ {
+  "id": "ippe-284",
+  "question": "Under the Fire Code rules, a refrigerant vapor detector in an ammonia machinery room must alarm at a concentration of not more than what value?",
+  "options": [
+   "$1\\,000\\text{ ppm}$",
+   "$25\\,000\\text{ ppm}$",
+   "$10\\,000\\text{ ppm}$",
+   "$5\\,000\\text{ ppm}$"
+  ],
+  "explanation": "The Fire Code requires a detection and alarm system in refrigeration machinery rooms, set at not more than 1,000 ppm for ammonia. The higher values would warn only after the air is already dangerous.",
+  "difficulty": "easy",
+  "topic": "Refrigeration",
+  "reference": "PME-079 (Fire Code RIRR s.10.4.12)",
+  "category": "theory",
+  "answer": 0,
+  "math": true
+ },
+ {
+  "id": "ippe-285",
+  "question": "Liquid refrigerant sometimes returns from an evaporator during sudden load drops. Which component fitted in the suction line protects the compressor?",
+  "options": [
+   "An oil separator, which returns oil to the crankcase",
+   "A filter drier, which traps moisture and particles",
+   "A receiver, which stores liquid from the condenser",
+   "An accumulator, which holds liquid and passes vapor"
+  ],
+  "explanation": "A suction accumulator catches liquid and lets only vapor, with a metered amount of oil, reach the compressor. A receiver sits after the condenser, an oil separator sits in the discharge line, and a filter drier normally serves the liquid line and cannot hold a slug of liquid.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Refrigeration system components",
+  "category": "theory",
+  "answer": 3
+ },
+ {
+  "id": "ippe-286",
+  "question": "Air has leaked into a vapor compression system and collects in the condenser. What is the usual effect?",
+  "options": [
+   "Head pressure falls and compressor power decreases",
+   "Suction pressure falls and discharge gets colder",
+   "Head pressure rises and compressor power increases",
+   "Condensing improves and the liquid subcools more"
+  ],
+  "explanation": "Air does not condense at these conditions, so it adds its partial pressure and blankets tube surface. Condensing pressure rises and the compressor does more work for less cooling. The other choices describe a gain or a cooler discharge, neither of which follows.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Non-condensable gases",
+  "category": "theory",
+  "answer": 2
+ },
+ {
+  "id": "ippe-287",
+  "question": "On the pressure-enthalpy diagram of an ideal cycle, the expansion through the valve appears as which kind of line?",
+  "options": [
+   "A sloping curve, because entropy is unchanged",
+   "A horizontal line, because pressure is unchanged",
+   "A dome-hugging line, because quality is unchanged",
+   "A vertical line, because enthalpy is unchanged"
+  ],
+  "explanation": "Throttling has no work and negligible heat transfer, so h3 = h4 while pressure falls: a vertical line from state 3 to state 4. Constant pressure belongs to condensing and evaporating, constant entropy to ideal compression, and quality rises across the valve.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "Throttling process",
+  "category": "theory",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ph",
+   "dome": true,
+   "states": [
+    {
+     "id": "1",
+     "y": 2.6,
+     "on": "vapor"
+    },
+    {
+     "id": "2",
+     "x": 9.4,
+     "y": 6.4
+    },
+    {
+     "id": "3",
+     "y": 6.4,
+     "on": "liquid"
+    },
+    {
+     "id": "4",
+     "x": 2.75,
+     "y": 2.6
+    }
+   ],
+   "paths": [
+    {
+     "from": "1",
+     "to": "2",
+     "bulge": "down"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    },
+    {
+     "from": "4",
+     "to": "1"
+    }
+   ]
+  },
+  "answer": 3
+ }
+]
