@@ -1644,5 +1644,429 @@
     "reference": "Columns: end conditions",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "mdsp-055",
+    "question": "For a steel column with $S_y = 290\\text{ MPa}$ and $E = 200\\text{ GPa}$, the Euler and Johnson curves meet where the Euler stress equals half the yield strength. At what slenderness ratio does this occur?",
+    "options": [
+      "$116.7$",
+      "$82.5$",
+      "$165.0$",
+      "$37.1$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $S_y = 290\\text{ MPa}$, $E = 200\\,000\\text{ MPa}$\nFormula: $\\pi^2E/(L_e/k)^2 = S_y/2$, so $L_e/k = \\sqrt{2\\pi^2E/S_y}$\nSubstitution: $L_e/k = \\sqrt{2\\pi^2(200\\,000)/290}$\nAnswer: $L_e/k = 116.7$\n$82.5$ sets the Euler stress equal to the full yield strength. $165.0$ sets it equal to a quarter of yield. $37.1$ leaves $\\pi^2$ out of the formula.",
+    "difficulty": "easy",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Columns: transition slenderness",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-056",
+    "question": "A machine link of $600\\text{ mm}^2$ section carries an axial load that varies from $30\\text{ kN}$ to $90\\text{ kN}$, both tensile. Use $S_y = 380\\text{ MPa}$, an endurance limit for the part of $220\\text{ MPa}$ and $K_f = 1.6$ applied to the alternating stress only. What is the Soderberg design factor?",
+    "options": [
+      "$1.60$",
+      "$2.04$",
+      "$1.27$",
+      "$1.89$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F_{max} = 90$, $F_{min} = 30\\text{ kN}$, $A = 600\\text{ mm}^2$, $S_y = 380$, $S_n = 220$, $K_f = 1.6$\nFormula: $\\dfrac{1}{N} = \\dfrac{\\sigma_m}{S_y} + \\dfrac{K_f\\sigma_a}{S_n}$\nSubstitution: $\\sigma_m = 100$, $\\sigma_a = 50\\text{ MPa}$; $1/N = 100/380 + 1.6(50)/220$\nAnswer: $N = 1.60$\n$2.04$ leaves out $K_f$. $1.27$ applies $K_f$ to the mean stress too. $1.89$ replaces the yield strength by an ultimate strength of $600\\text{ MPa}$, which is the Goodman line.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Variable stresses: Soderberg line",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-057",
+    "question": "A part has an ultimate strength of $620\\text{ MPa}$ and a corrected endurance limit of $250\\text{ MPa}$. Its mean stress is $150\\text{ MPa}$. Using the modified Goodman line with a design factor of 1.8, what alternating stress amplitude is permitted?",
+    "options": [
+      "$78.4\\text{ MPa}$",
+      "$189.5\\text{ MPa}$",
+      "$49.6\\text{ MPa}$",
+      "$138.9\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $S_u = 620$, $S_n = 250$, $\\sigma_m = 150\\text{ MPa}$, $N = 1.8$\nFormula: $\\dfrac{\\sigma_m}{S_u} + \\dfrac{\\sigma_a}{S_n} = \\dfrac{1}{N}$\nSubstitution: $\\sigma_a = 250(1/1.8 - 150/620)$\nAnswer: $\\sigma_a = 78.4\\text{ MPa}$\n$189.5\\text{ MPa}$ drops the design factor. $49.6\\text{ MPa}$ uses a yield strength of $420\\text{ MPa}$, which gives the Soderberg line. $138.9\\text{ MPa}$ ignores the mean stress.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Variable stresses: Goodman line",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-058",
+    "question": "A round rod carries an axial load that changes from $120\\text{ kN}$ tension to $40\\text{ kN}$ compression. Use $S_y = 420\\text{ MPa}$, a corrected axial endurance limit of $180\\text{ MPa}$, $K_f = 1.4$ on the alternating part and a design factor of 2. Ignoring buckling, what minimum diameter does the Soderberg line require?",
+    "options": [
+      "$42.7\\text{ mm}$",
+      "$30.2\\text{ mm}$",
+      "$37.1\\text{ mm}$",
+      "$35.7\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F_{max} = +120$, $F_{min} = -40\\text{ kN}$, $S_y = 420$, $S_n = 180$, $K_f = 1.4$, $N = 2$\nFormula: $F_m = 40\\text{ kN}$, $F_a = 80\\text{ kN}$; $A = N\\left(\\dfrac{F_m}{S_y} + \\dfrac{K_fF_a}{S_n}\\right)$, $d = \\sqrt{4A/\\pi}$\nSubstitution: $A = 2(40\\,000/420 + 1.4(80\\,000)/180) = 1435\\text{ mm}^2$\nAnswer: $d = 42.7\\text{ mm}$\n$30.2\\text{ mm}$ omits the design factor. $37.1\\text{ mm}$ omits $K_f$. $35.7\\text{ mm}$ swaps the mean and alternating loads.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Variable stresses: sizing by Soderberg",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-059",
+    "question": "A rotating $40\\text{ mm}$ shaft carries a constant bending moment of $500\\text{ N}\\cdot\\text{m}$, which reverses the fiber stress each turn, and a steady torque of $700\\text{ N}\\cdot\\text{m}$. Use $K_f = 1.8$ for bending, $S_y = 500\\text{ MPa}$ and endurance limit $240\\text{ MPa}$, with von Mises mean and alternating stresses on the Soderberg line. What is the design factor?",
+    "options": [
+      "$1.27$",
+      "$1.41$",
+      "$1.91$",
+      "$1.45$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $M = 500\\,000$ and $T = 700\\,000\\text{ N}\\cdot\\text{mm}$, $d = 40$, $K_f = 1.8$\nFormula: $\\sigma_a = K_f\\,32M/\\pi d^3$, $\\sigma_m = \\sqrt{3}\\,(16T/\\pi d^3)$, $\\dfrac{1}{N} = \\dfrac{\\sigma_m}{S_y} + \\dfrac{\\sigma_a}{S_n}$\nSubstitution: $\\sigma_a = 143.2$, $\\sigma_m = 96.5\\text{ MPa}$\nAnswer: $N = 1.27$\n$1.41$ uses the shear stress as the mean stress, without the $\\sqrt{3}$. $1.91$ omits $K_f$. $1.45$ puts the alternating stress over yield and the mean stress over the endurance limit.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Variable stresses in shafts",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "shaft",
+        "length": 500,
+        "bearings": [
+          {
+            "at": 0,
+            "label": "A"
+          },
+          {
+            "at": 500,
+            "label": "B"
+          }
+        ],
+        "wheels": [
+          {
+            "at": 250,
+            "size": 200,
+            "label": "Gear"
+          }
+        ],
+        "torques": [
+          {
+            "at": 120,
+            "label": "700 N·m"
+          }
+        ]
+      },
+      "caption": "Rotating shaft, 40 mm"
+    }
+  },
+  {
+    "id": "mdsp-060",
+    "question": "A shoulder fillet has a theoretical stress concentration factor of 2.2, and the notch sensitivity of the steel is 0.80. What fatigue stress concentration factor should be used?",
+    "options": [
+      "$1.96$",
+      "$1.76$",
+      "$2.50$",
+      "$0.96$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $K_t = 2.2$, $q = 0.80$\nFormula: $K_f = 1 + q(K_t - 1)$\nSubstitution: $K_f = 1 + 0.80(1.2)$\nAnswer: $K_f = 1.96$\n$1.76$ multiplies the whole factor by $q$. $2.50$ divides the excess by $q$, which gives more than $K_t$. $0.96$ keeps only the excess and omits the 1.",
+    "difficulty": "easy",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Fatigue stress concentration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-061",
+    "question": "A wrought steel bar has $S_u = 650\\text{ MPa}$. Estimate its endurance limit for reversed axial loading, taking the reversed-bending value as $0.5S_u$ with a load factor of 0.80, a size factor of 0.85 and a surface factor of 0.78.",
+    "options": [
+      "$172.4\\text{ MPa}$",
+      "$325.0\\text{ MPa}$",
+      "$215.5\\text{ MPa}$",
+      "$344.8\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $S_u = 650$, $k_{load} = 0.80$, $k_{size} = 0.85$, $k_{surf} = 0.78$\nFormula: $S_n = 0.5S_u\\,k_{load}k_{size}k_{surf}$\nSubstitution: $S_n = 325(0.80)(0.85)(0.78)$\nAnswer: $S_n = 172.4\\text{ MPa}$\n$325.0\\text{ MPa}$ is the unmodified laboratory estimate. $215.5\\text{ MPa}$ leaves out the axial load factor. $344.8\\text{ MPa}$ applies the factors to the ultimate strength instead of to half of it.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Endurance limit and modifying factors",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-062",
+    "question": "On a log-log S-N diagram a steel part has a fatigue strength of $520\\text{ MPa}$ at $10^3$ cycles and an endurance limit of $250\\text{ MPa}$ at $10^6$ cycles, joined by a straight line. How many cycles of completely reversed stress at $340\\text{ MPa}$ amplitude can it be expected to take?",
+    "options": [
+      "$55.0\\times10^3$",
+      "$100.0\\times10^3$",
+      "$667.0\\times10^3$",
+      "$110.0\\times10^3$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $(10^3, 520)$, $(10^6, 250)$, $\\sigma_a = 340\\text{ MPa}$\nFormula: $\\log S$ is linear in $\\log N$\nSubstitution: slope $= \\log(250/520)/3 = -0.1060$; $\\log N = 3 + \\log(340/520)/(-0.1060)$\nAnswer: $N = 55.0\\times10^3$ cycles\n$100.0\\times10^3$ reads the line as straight on stress against $\\log N$. $667.0\\times10^3$ interpolates stress against cycles on linear scales. $110.0\\times10^3$ is twice the correct life, counting each half cycle as a cycle.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "S-N diagram and finite life",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-063",
+    "question": "A bracket has lives of $1.0\\times10^5$, $5.0\\times10^5$ and $2.0\\times10^6$ cycles at three stress levels. It has already run 20,000 cycles at the first level and 150,000 at the second. By the linear damage rule, how many cycles can it still take at the third level?",
+    "options": [
+      "$1{,}000\\times10^3$",
+      "$1{,}600\\times10^3$",
+      "$1{,}830\\times10^3$",
+      "$1{,}400\\times10^3$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $N_1 = 10^5$, $N_2 = 5\\times10^5$, $N_3 = 2\\times10^6$; $n_1 = 20\\,000$, $n_2 = 150\\,000$\nFormula: $\\sum n_i/N_i = 1$\nSubstitution: used: $0.20 + 0.30 = 0.50$; $n_3 = 0.50(2\\times10^6)$\nAnswer: $n_3 = 1{,}000\\times10^3$ cycles\n$1{,}600\\times10^3$ counts only the first level as damage. $1{,}830\\times10^3$ subtracts the cycle counts from the third life directly. $1{,}400\\times10^3$ counts only the second level.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Cumulative fatigue damage: Miner's rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-064",
+    "question": "Shot peening raises the fatigue strength of a leaf spring. What is the main reason?",
+    "options": [
+      "It leaves compressive residual stress in the surface layer",
+      "It leaves tensile residual stress in the surface layer",
+      "It raises the modulus of elasticity of the surface layer",
+      "It adds carbon to the surface and hardens the whole skin"
+    ],
+    "answer": 0,
+    "explanation": "Fatigue cracks start at the surface under tension. Peening stretches the skin, which the core then holds in compression, lowering the net tensile stress.\nResidual tension would add to the working stress and hasten cracking. Cold work does not change the modulus of elasticity to any useful extent. Adding carbon is carburizing, a thermochemical treatment, not peening.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Residual stresses and fatigue",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-065",
+    "question": "A plate with a sharp notch is loaded once, statically. For which case may the stress concentration factor usually be left out of the strength check?",
+    "options": [
+      "A ductile steel, since local yielding redistributes stress",
+      "A brittle cast alloy, since it cannot yield at the notch",
+      "A ductile steel under repeatedly reversed loading",
+      "A brittle material in which the notch is very deep"
+    ],
+    "answer": 0,
+    "explanation": "In a ductile material under one static load, the small overstressed zone yields and passes load to its neighbours, so the average section stress governs.\nA brittle material cannot redistribute, so the peak stress starts fracture, however deep the notch. Under reversed loading a ductile part fails by fatigue from the notch, where the fatigue factor must be applied.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Stress concentration in ductile and brittle materials",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-066",
+    "question": "Why does the Euler formula overestimate the strength of a short steel column?",
+    "options": [
+      "Its predicted stress passes the elastic range, so E no longer applies",
+      "It assumes the load is eccentric, which short columns never have",
+      "It ignores the self-weight, which dominates in short columns",
+      "It takes the radius of gyration about the stronger axis of the section"
+    ],
+    "answer": 0,
+    "explanation": "Euler assumes elastic bending. At low slenderness the computed critical stress is above the proportional limit, where stiffness falls, so inelastic formulas such as Johnson are needed.\nEuler assumes a perfectly centred load, not an eccentric one. Self-weight is small in a short column. The formula is applied with the least radius of gyration.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Columns: limits of the Euler formula",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-067",
+    "question": "The stress-time record of a part is shown. It is a sine wave that runs between zero and a tensile peak. Which statement describes it?",
+    "options": [
+      "Mean and alternating stresses are both half the peak",
+      "Mean stress is zero and alternating stress equals the peak",
+      "Mean stress equals the peak and alternating stress is zero",
+      "Mean stress is half the peak and alternating stress equals it"
+    ],
+    "answer": 0,
+    "explanation": "This is repeated (pulsating) loading with $\\sigma_{min} = 0$: $\\sigma_m = (\\sigma_{max}+0)/2$ and $\\sigma_a = (\\sigma_{max}-0)/2$, so both equal half the peak and the stress ratio is 0.\nZero mean with amplitude equal to the peak is fully reversed loading. A mean equal to the peak with no amplitude is a steady load. An amplitude equal to the whole peak would make the minimum negative.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Fluctuating stresses",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Time (cycles)",
+      "yLabel": "Stress (MPa)",
+      "series": [
+        {
+          "points": [
+            [
+              0.0,
+              100.0
+            ],
+            [
+              0.1,
+              158.8
+            ],
+            [
+              0.2,
+              195.1
+            ],
+            [
+              0.3,
+              195.1
+            ],
+            [
+              0.4,
+              158.8
+            ],
+            [
+              0.5,
+              100.0
+            ],
+            [
+              0.6,
+              41.2
+            ],
+            [
+              0.7,
+              4.9
+            ],
+            [
+              0.8,
+              4.9
+            ],
+            [
+              0.9,
+              41.2
+            ],
+            [
+              1.0,
+              100.0
+            ],
+            [
+              1.1,
+              158.8
+            ],
+            [
+              1.2,
+              195.1
+            ],
+            [
+              1.3,
+              195.1
+            ],
+            [
+              1.4,
+              158.8
+            ],
+            [
+              1.5,
+              100.0
+            ],
+            [
+              1.6,
+              41.2
+            ],
+            [
+              1.7,
+              4.9
+            ],
+            [
+              1.8,
+              4.9
+            ],
+            [
+              1.9,
+              41.2
+            ],
+            [
+              2.0,
+              100.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mdsp-068",
+    "question": "How does the S-N curve of a typical wrought aluminum alloy differ from that of a typical carbon steel?",
+    "options": [
+      "It has no true endurance limit and keeps falling with cycles",
+      "It levels off sharply near one thousand cycles of loading",
+      "It rises with the number of cycles once past a million",
+      "It is flat from the first cycle up to about a million cycles"
+    ],
+    "answer": 0,
+    "explanation": "Carbon steels usually show a knee near a million cycles, below which stress life is unlimited. Aluminum alloys keep losing strength, so a fatigue strength is quoted at a stated number of cycles.\nThere is no sharp levelling at a thousand cycles. Fatigue strength does not recover with more cycles, and it is not constant in the low-cycle range.",
+    "difficulty": "easy",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "S-N curves of metals",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-069",
+    "question": "A broken shaft shows a smooth area with curved \"beach\" lines spreading from a point on the surface, and a rough area over the rest. What does this indicate?",
+    "options": [
+      "Fatigue: a crack grew from that point until the rest broke suddenly",
+      "Ductile overload: the shaft necked and tore in one application",
+      "Brittle impact: the whole section cleaved in a single blow",
+      "Creep: the shaft stretched slowly at a high temperature"
+    ],
+    "answer": 0,
+    "explanation": "Beach marks record the successive positions of a fatigue crack front, which starts at a stress raiser; the rough zone is the final sudden fracture.\nDuctile overload gives necking and a dimpled, fibrous surface. A single brittle blow leaves chevrons or a crystalline face with no slow-growth zone. Creep shows deformation and grain-boundary voids.",
+    "difficulty": "easy",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Fatigue fracture surfaces",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-070",
+    "question": "A gray cast iron rod is twisted until it breaks. What does the fracture look like, and why?",
+    "options": [
+      "A helix near 45° to the axis, where tensile stress is greatest",
+      "A flat face square to the axis, where shear stress is greatest",
+      "A helix near 45° to the axis, where shear stress is greatest",
+      "A split along the axis, where compressive stress is greatest"
+    ],
+    "answer": 0,
+    "explanation": "Torsion gives pure shear, whose principal tension acts at 45° to the axis. A brittle material is weaker in tension than in shear, so it breaks on that helical surface.\nA flat cross-sectional break is what a ductile bar does, on the plane of greatest shear. On the 45° planes the shear stress is zero. Compression does not open cracks along the axis here.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Torsion of brittle and ductile materials",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-071",
+    "question": "Which failure criterion is the usual choice for a brittle casting whose compressive strength is several times its tensile strength, under combined stress?",
+    "options": [
+      "Coulomb-Mohr, which uses both strengths",
+      "Maximum shear stress, with yield in tension",
+      "Distortion energy, with yield in tension",
+      "Maximum strain energy, with one elastic limit"
+    ],
+    "answer": 0,
+    "explanation": "Brittle materials with unequal strengths fracture according to criteria that carry both values, such as Coulomb-Mohr or modified Mohr.\nMaximum shear stress and distortion energy are yield criteria for ductile metals with equal strengths. Total strain energy is an older criterion that also assumes a single elastic limit.",
+    "difficulty": "medium",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Theories of failure for brittle materials",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-072",
+    "question": "A very slender steel column buckles well below yield. To raise its critical load, which change to the same length and end fixity would NOT help?",
+    "options": [
+      "Using a steel of much higher yield strength with equal area",
+      "Moving the same area farther from the centroid, as a tube",
+      "Adding a brace at mid-height that stops lateral movement",
+      "Enlarging the section to raise its least moment of inertia"
+    ],
+    "answer": 0,
+    "explanation": "The Euler load depends on E, I and the effective length. Steels of all strengths have nearly the same E, so a stronger grade leaves the load unchanged.\nA tube raises I for the same area. A brace at mid-height halves the effective length. A larger section raises the least I, which is the one that governs.",
+    "difficulty": "hard",
+    "topic": "Stresses, columns and variable loads",
+    "reference": "Columns: factors affecting buckling load",
+    "category": "theory"
   }
 ]

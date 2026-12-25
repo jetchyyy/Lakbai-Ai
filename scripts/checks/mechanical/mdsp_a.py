@@ -345,3 +345,56 @@ def mdsp_053():
 
 def mdsp_054():
     return 80 * (1.0 * 1500) ** 2 / (0.5 * 1500) ** 2
+
+
+def mdsp_055():
+    return _solve(lambda s: pi ** 2 * 200e3 / s ** 2 - 290 / 2, 10, 1000)
+
+
+def mdsp_056():
+    hi, lo = 90000 / 600, 30000 / 600
+    # factor by which the working stresses can all be scaled up before reaching the line
+    return _solve(lambda n: n * (hi + lo) / 2 / 380 + n * 1.6 * (hi - lo) / 2 / 220 - 1, 0.01, 100)
+
+
+def mdsp_057():
+    return _solve(lambda a: 150 / 620 + a / 250 - 1 / 1.8, -500, 500)
+
+
+def mdsp_058():
+    def excess(d):
+        area = pi * d * d / 4
+        hi, lo = 120000 / area, -40000 / area
+        return (hi + lo) / 2 / 420 + 1.4 * (hi - lo) / 2 / 180 - 1 / 2
+    return _solve(excess, 1, 500)
+
+
+def mdsp_059():
+    d = 40
+    bend = 500e3 * (d / 2) / (pi * d ** 4 / 64)
+    shear = 700e3 * (d / 2) / (pi * d ** 4 / 32)
+    mean = sqrt(3 * shear ** 2)
+    alt = 1.8 * bend
+    return _solve(lambda n: n * mean / 500 + n * alt / 240 - 1, 0.01, 100)
+
+
+def mdsp_060():
+    return 2.2 * 0.8 + (1 - 0.8)
+
+
+def mdsp_061():
+    value = 650 / 2
+    for factor in (0.8, 0.85, 0.78):
+        value *= factor
+    return value
+
+
+def mdsp_062():
+    x1, y1, x2, y2 = 3, log10(520), 6, log10(250)
+    x = _solve(lambda n: y1 + (y2 - y1) * (n - x1) / (x2 - x1) - log10(340), 3, 6)
+    return 10 ** x
+
+
+def mdsp_063():
+    used = 20000 / 1e5 + 150000 / 5e5
+    return _solve(lambda n: used + n / 2e6 - 1, 0, 2e6)
