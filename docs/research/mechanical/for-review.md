@@ -46,3 +46,4 @@ Mock board questions to read first:
 - ippe-b03-035: some engineers would shut the water off to the dead cell, which is not offered.
 - ippe-b03-065 and ippe-b01-082: rewritten concept questions (CO2 reading against efficiency; reheat pressure).
 - ippe-b02-003 (relief on a 100 L refrigeration tank, PME-073), ippe-b02-036 (compressed air pressure drop constant) and mema-b01-009 (smokestack height, PME-023).
+- mdsp-b01-018 (side of the thinnest oil film) and mdsp-b01-025 (bevel gear contact marks).

@@ -265,11 +265,13 @@ function journal(s: Sheet, l: Layout<'journal'>) {
   s.circle(c, 74, { w: 1.8 });
   s.circle(c, 54, { w: 1.8 });
   s.poly([...arc(c, 74, 0, 360), ...arc(c, 54, 360, 0)], { w: 0, fill: 'currentColor', className: 'opacity-15' });
-  const j = pt(c.x + 4, 7);
+  const cw = l.clockwise ?? true;
+  // On its oil film the journal shifts the way its loaded (bottom) surface moves: left when clockwise.
+  const j = pt(c.x + (cw ? -5 : 5), 7);
   s.circle(j, 45, { w: 2 });
   s.circle(j, 2.5, { fill: 'currentColor' });
   s.circle(c, 2, { w: 1 });
-  turn(s, j, 28, l.clockwise ?? true);
+  turn(s, j, 28, cw);
   s.arrow(pt(c.x, -114), pt(c.x, -78));
   s.label(c.x + 9, -104, t.load ?? 'W', { size: SMALL, anchor: 'start', push: pt(1, 0) });
   if (t.d) s.dim(polar(j, 45, 180), polar(j, 45, 0), t.d, pt(0, 24));
