@@ -60,7 +60,7 @@
             0,
             1
           ],
-          "label": "Set speed"
+          "label": "Set"
         },
         {
           "id": "s",
@@ -77,7 +77,7 @@
             3,
             1
           ],
-          "label": "PI: Kp = 2.5, Ti = 8 s"
+          "label": "PI"
         },
         {
           "id": "M",
@@ -112,7 +112,7 @@
             3,
             0
           ],
-          "label": "Tachometer"
+          "label": "Tach"
         }
       ],
       "links": [
@@ -326,7 +326,7 @@
   },
   {
     "id": "ippe-b02-060",
-    "question": "A $12\\text{ m}^2$ wall has, from inside to outside: $16\\text{ mm}$ gypsum board ($k = 0.16$), a $90\\text{ mm}$ cavity and $12\\text{ mm}$ plywood ($k = 0.12$). The cavity is filled with insulation ($k = 0.040$) crossed by steel stud webs ($k = 50$) as drawn; neglect the stud flanges. The film coefficients are $8\\text{ W/m}^2\\cdot\\text{K}$ inside and $20\\text{ W/m}^2\\cdot\\text{K}$ outside, and all $k$ values are in $\\text{W/m}\\cdot\\text{K}$. Treat the web and insulation as parallel paths between isothermal cavity faces. What heat flows through the wall for a $12\\text{ K}$ air temperature difference?",
+    "question": "A $12\\text{ m}^2$ wall has, from inside to outside: $16\\text{ mm}$ gypsum board ($k = 0.16$), a $90\\text{ mm}$ cavity and $12\\text{ mm}$ plywood ($k = 0.12$). The cavity is filled with insulation ($k = 0.040$) crossed by $1.6\\text{ mm}$ thick steel stud webs ($k = 50$) spaced $400\\text{ mm}$ apart; neglect the stud flanges. The film coefficients are $8\\text{ W/m}^2\\cdot\\text{K}$ inside and $20\\text{ W/m}^2\\cdot\\text{K}$ outside, and all $k$ values are in $\\text{W/m}\\cdot\\text{K}$. Treat the web and insulation as parallel paths between isothermal cavity faces. What heat flows through the wall for a $12\\text{ K}$ air temperature difference?",
     "options": [
       "$380\\text{ W}$",
       "$192\\text{ W}$",
@@ -397,13 +397,13 @@
             3,
             2
           ],
-          "label": "To turbine"
+          "label": "Turbine"
         },
         {
           "id": "F",
           "kind": "tank",
           "at": [
-            3,
+            3.5,
             0
           ],
           "label": "Silencer"
@@ -415,7 +415,7 @@
             4,
             1
           ],
-          "label": "Flash steam to air"
+          "label": "Vent"
         },
         {
           "id": "q",
@@ -442,7 +442,7 @@
           "from": "S",
           "to": "F",
           "route": "vh",
-          "state": "700 kPa brine"
+          "state": "brine"
         },
         {
           "from": "F",
@@ -647,7 +647,7 @@
     "category": "theory",
     "figure": {
       "type": "block",
-      "caption": "Three-element drum level control",
+      "caption": "Three-element drum level control; LT is the level transmitter",
       "nodes": [
         {
           "id": "sp",
@@ -656,7 +656,7 @@
             0,
             1
           ],
-          "label": "Level set point"
+          "label": "Set"
         },
         {
           "id": "s",
@@ -673,7 +673,7 @@
             2.7,
             1
           ],
-          "label": "Level controller"
+          "label": "Level"
         },
         {
           "id": "a",
@@ -690,7 +690,7 @@
             5.6,
             1
           ],
-          "label": "Flow controller and valve"
+          "label": "Flow"
         },
         {
           "id": "p",
@@ -707,7 +707,7 @@
             8.2,
             1
           ],
-          "label": "Drum level"
+          "label": "Level"
         },
         {
           "id": "st",
@@ -716,16 +716,16 @@
             4.2,
             2
           ],
-          "label": "Steam flow"
+          "label": "Steam"
         },
         {
           "id": "fw",
           "kind": "input",
           "at": [
             5.6,
-            0
+            2
           ],
-          "label": "Feedwater flow"
+          "label": "Feed"
         },
         {
           "id": "H",
@@ -734,7 +734,7 @@
             2.7,
             0
           ],
-          "label": "Level sensor"
+          "label": "LT"
         }
       ],
       "links": [
@@ -763,7 +763,8 @@
         },
         {
           "from": "fw",
-          "to": "F"
+          "to": "F",
+          "sign": "-"
         },
         {
           "from": "F",
@@ -1288,7 +1289,7 @@
       "$22.5\\text{ million Btu/h}$"
     ],
     "answer": 3,
-    "explanation": "Given: $M = 60\\text{ gpm}$, $300$ and $1{,}200\\text{ ppm}$, drift $2\\text{ gpm}$\nFormula: cycles $C = 1200/300$; solids leave in drift plus blowdown, so $E = M(C - 1)/C$; $Q = E(8.33)(60)(1000)$\nSubstitution: $C = 4$, $E = 45\\text{ gpm}$ (drift $2$ plus blowdown $13\\text{ gpm}$ make up the other $15$)\nAnswer: $22.5\\text{ million Btu/h}$\n21.7 subtracts the drift a second time on top of blowdown plus drift. 29.0 subtracts only the drift and ignores the solids limit. 24.0 sets blowdown plus drift equal to $E/C$.",
+    "explanation": "Given: $M = 60\\text{ gpm}$, $300$ and $1{,}200\\text{ ppm}$, drift $2\\text{ gpm}$\nFormula: cycles $C = 1200/300$; solids leave in drift plus blowdown, so $E = M(C - 1)/C$; $Q = E(8.33)(60)(1000)$\nSubstitution: $C = 4$, $E = 45\\text{ gpm}$ (drift $2$ plus blowdown $13\\text{ gpm}$ make up the other $15$)\nAnswer: $22.5\\text{ million Btu/h}$\n21.7 takes the drift off the make-up before applying the cycles ratio. 29.0 subtracts only the drift and ignores the solids limit. 24.0 sets blowdown plus drift equal to $E/C$.",
     "difficulty": "hard",
     "topic": "Dryers, cooling towers, conveyors and industrial processes",
     "reference": "Cooling tower water balance and cycles of concentration",
@@ -1362,44 +1363,49 @@
     "category": "problem",
     "math": true,
     "figure": {
-      "type": "hydraulic",
+      "type": "plant",
       "caption": "Fan test ducts",
-      "layout": {
-        "kind": "pipes",
-        "reservoirs": [],
-        "nodes": [
-          {
-            "id": "1",
-            "x": 0,
-            "elev": 0,
-            "label": "Inlet end"
-          },
-          {
-            "id": "F",
-            "x": 5,
-            "elev": 0,
-            "label": "Fan, 12.5 kW"
-          },
-          {
-            "id": "2",
-            "x": 10,
-            "elev": 0,
-            "label": "Outlet end"
-          }
-        ],
-        "pipes": [
-          {
-            "from": "1",
-            "to": "F",
-            "label": "0.500 m², ps = −500 Pa, pv = 120 Pa"
-          },
-          {
-            "from": "F",
-            "to": "2",
-            "label": "0.387 m², ps = +750 Pa, pv = 200 Pa"
-          }
-        ]
-      }
+      "parts": [
+        {
+          "id": "i",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Inlet"
+        },
+        {
+          "id": "F",
+          "kind": "fan",
+          "at": [
+            1.5,
+            0
+          ],
+          "label": "Fan"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            3,
+            0
+          ],
+          "label": "Outlet"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "i",
+          "to": "F",
+          "state": "0.500 m²"
+        },
+        {
+          "from": "F",
+          "to": "o",
+          "state": "0.387 m²"
+        }
+      ]
     }
   },
   {
