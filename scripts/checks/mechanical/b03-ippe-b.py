@@ -135,3 +135,58 @@ def ippe_b03_074():
         return ev * 0.050 / 0.0653 * (401.2 - h_liq)
     a, b = cap(1354.8, 243.1), cap(1533.6, 249.7)
     return (a - b) / a * 100
+
+
+def ippe_b03_075():
+    need = 49 * 1.15 / 0.95
+    rated = need / ((79.5 / 101.325) * sqrt(298 / (35 + 273)))
+    return min(c for c in (63, 75, 90, 110) if c >= rated)
+
+
+def ippe_b03_076():
+    P, eta, me, h1, he, h2 = 6000, 0.95, 5.0, 3230, 2800, 2300
+    return (P / eta + me * (he - h2)) / ((h1 - he) + (he - h2))
+
+
+def ippe_b03_077():
+    return 24 * 1.3 ** 2 - 32
+
+
+def ippe_b03_080():
+    P = 101.325
+    pv1 = 0.60 * 4.246
+    w1 = 0.622 * pv1 / (P - pv1)
+    ma = 2.00 / (0.287 * 303.15 / (P - pv1))
+    w2 = w1 - 52 / 3600 / ma
+    pv2 = P * w2 / (0.622 + w2)
+    return pv2 / 1.706 * 100
+
+
+def ippe_b03_083():
+    gain = 150 * (130 - 55) / 6.0
+    design = 1.08 * 1000 * (75 - 55)
+    flow = (design + gain) / (1.08 * (75 - 55))
+    return flow - 1000
+
+
+def ippe_b03_084():
+    mc, UA = 30000 * 0.48, 1.8 * 260
+    return mc / UA * log((180 - 80) / (130 - 80))
+
+
+def ippe_b03_085():
+    turns = 60 * 12 / (pi * (18 + 0.75))
+    return next(n for n in range(1, 100) if n >= turns + 2)
+
+
+def ippe_b03_086():
+    vapor = 20 * 4.187 * (12 - 7) / 2484
+    return 2.5 * vapor * 3600
+
+
+def ippe_b03_087():
+    total = 0
+    for t, hs, ha in ((31, 105.09, 85.63), (34, 122.67, 100.70), (36, 135.82, 110.75), (39, 158.02, 125.83)):
+        assert abs(hs / air(T=t, rh=1).h - 1) < 0.005
+        total += 1 / (hs - ha)
+    return 4.186 * (40 - 30) / 4 * total
