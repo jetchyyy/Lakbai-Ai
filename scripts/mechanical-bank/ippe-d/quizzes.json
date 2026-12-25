@@ -21,22 +21,25 @@
     {
      "id": "1",
      "y": 2.6,
-     "on": "vapor"
+     "on": "vapor",
+     "label": "h = 392.7"
     },
     {
      "id": "2",
      "x": 9.4,
-     "y": 6.4
+     "y": 6.4,
+     "label": "h = 426.5"
     },
     {
      "id": "3",
      "y": 6.4,
-     "on": "liquid"
+     "on": "liquid",
+     "label": "h = 256.4"
     },
     {
      "id": "4",
-     "x": 2.75,
-     "y": 2.6
+     "y": 2.6,
+     "xOf": "3"
     }
    ],
    "paths": [
@@ -88,8 +91,13 @@
     },
     {
      "id": "2",
-     "x": 8.53,
-     "y": 7.6
+     "xOf": "1",
+     "y": 8
+    },
+    {
+     "id": "2g",
+     "y": 6,
+     "on": "vapor"
     },
     {
      "id": "3",
@@ -98,7 +106,7 @@
     },
     {
      "id": "4",
-     "x": 2.3,
+     "x": 2.6,
      "y": 3
     }
    ],
@@ -109,8 +117,12 @@
     },
     {
      "from": "2",
-     "to": "3",
+     "to": "2g",
      "bulge": "down"
+    },
+    {
+     "from": "2g",
+     "to": "3"
     },
     {
      "from": "3",
@@ -181,25 +193,37 @@
     {
      "id": "1",
      "y": 2.6,
-     "on": "vapor"
+     "on": "vapor",
+     "label": "h = 392.7"
+    },
+    {
+     "id": "2s",
+     "x": 9.0,
+     "y": 6.4
     },
     {
      "id": "2",
-     "x": 9.4,
+     "x": 9.9,
      "y": 6.4
     },
     {
      "id": "3",
      "y": 6.4,
-     "on": "liquid"
+     "on": "liquid",
+     "label": "h = 256.4"
     },
     {
      "id": "4",
-     "x": 2.75,
+     "xOf": "3",
      "y": 2.6
     }
    ],
    "paths": [
+    {
+     "from": "1",
+     "to": "2s",
+     "dashed": true
+    },
     {
      "from": "1",
      "to": "2",
@@ -433,17 +457,17 @@
  },
  {
   "id": "ippe-262",
-  "question": "A chiller carries $20\\text{ TR}$ with a coefficient of performance of $4.2$. Using $4.715\\text{ hp per TR}$ divided by COP, what compressor horsepower is needed?",
+  "question": "A single-acting reciprocating compressor has four cylinders of $80\\text{ mm}$ bore and $70\\text{ mm}$ stroke and runs at $1\\,450\\text{ rpm}$. What is its piston displacement rate?",
   "options": [
-   "$295.3\\text{ hp}$",
-   "$396.1\\text{ hp}$",
-   "$16.7\\text{ hp}$",
-   "$22.5\\text{ hp}$"
+   "$0.0170\\text{ m}^3\\text{/s}$",
+   "$0.0085\\text{ m}^3\\text{/s}$",
+   "$0.0680\\text{ m}^3\\text{/s}$",
+   "$0.0340\\text{ m}^3\\text{/s}$"
   ],
-  "explanation": "Given: $20\\text{ TR}$, COP $= 4.2$\nFormula: $\\text{hp} = 4.715(\\text{TR})/\\text{COP}$\nSubstitution: $4.715(20)/4.2$\nAnswer: $22.5\\text{ hp}$\n$16.7\\text{ hp}$ is the power in kilowatts, not horsepower. $396.1\\text{ hp}$ multiplies by the COP instead of dividing. $295.3\\text{ hp}$ multiplies the kilowatt constant by the COP.",
+  "explanation": "Given: $D = 0.080\\text{ m}$, $L = 0.070\\text{ m}$, $4$ cylinders, $1\\,450\\text{ rpm}$, single acting\nFormula: $V_D = \\dfrac{\\pi}{4} D^2 L \\, n_{cyl} \\dfrac{N}{60}$\nSubstitution: $\\dfrac{\\pi}{4}(0.080)^2(0.070)(4)\\left(\\dfrac{1\\,450}{60}\\right)$\nAnswer: $V_D =$ $0.0340\\text{ m}^3\\text{/s}$\n$0.0170\\text{ m}^3\\text{/s}$ halves the speed as for a four-stroke engine. $0.0085\\text{ m}^3\\text{/s}$ counts one cylinder only. $0.0680\\text{ m}^3\\text{/s}$ treats the compressor as double acting.",
   "difficulty": "easy",
   "topic": "Refrigeration",
-  "reference": "Power per ton of refrigeration",
+  "reference": "Compressor displacement",
   "category": "problem",
   "answer": 3,
   "math": true
@@ -474,7 +498,7 @@
    "$470.8\\text{ kPa}$",
    "$488.2\\text{ kPa}$"
   ],
-  "explanation": "Given: $p_1 = 190.0\\text{ kPa}$, $p_2 = 1166.5\\text{ kPa}$, both absolute\nFormula: $p_i = \\sqrt{p_1 p_2}$\nSubstitution: $\\sqrt{190.0(1166.5)}$\nAnswer: $p_i =$ $470.8\\text{ kPa}$\n$678.2\\text{ kPa}$ takes the arithmetic mean. $488.2\\text{ kPa}$ takes half the pressure difference. $637.1\\text{ kPa}$ is the first interstage pressure of a three-stage split, not of two stages.",
+  "explanation": "Given: $p_1 = 190.0\\text{ kPa}$, $p_2 = 1166.5\\text{ kPa}$, both absolute\nFormula: $p_i = \\sqrt{p_1 p_2}$\nSubstitution: $\\sqrt{190.0(1166.5)}$\nAnswer: $p_i =$ $470.8\\text{ kPa}$\n$678.2\\text{ kPa}$ takes the arithmetic mean. $488.2\\text{ kPa}$ takes half the pressure difference. $637.1\\text{ kPa}$ is the upper interstage pressure of a three-stage split, not the single one of two stages.",
   "difficulty": "medium",
   "topic": "Refrigeration",
   "reference": "Multistage compression",
@@ -591,7 +615,8 @@
     {
      "id": "1",
      "y": 2.6,
-     "on": "vapor"
+     "on": "vapor",
+     "label": "h = 386.6"
     },
     {
      "id": "2",
@@ -601,12 +626,14 @@
     {
      "id": "3",
      "y": 6.4,
-     "on": "liquid"
+     "on": "liquid",
+     "label": "h = 256.4"
     },
     {
      "id": "4",
-     "x": 2.75,
-     "y": 2.6
+     "y": 2.6,
+     "xOf": "3",
+     "label": "x = ?"
     }
    ],
    "paths": [
@@ -641,7 +668,7 @@
    "$10.70\\text{ kW}$",
    "$12.46\\text{ kW}$"
   ],
-  "explanation": "Given: $m = 2\\,000\\text{ kg}$; $a = 0.75$; $25$ to $-2$ to $-15^\\circ\\text{C}$; $20\\text{ h}$\nFormula: $Q = m[c_1 (25-(-2)) + 335a + c_2 (-2-(-15))]/t$\nSubstitution: $c_1 = 3.353$, $c_2 = 1.785$, latent $= 251.25\\text{ kJ/kg}$; heat per kg $= 90.52 + 251.25 + 23.21 = 364.98\\text{ kJ}$\nAnswer: $Q =$ $10.14\\text{ kW}$\n$3.16\\text{ kW}$ leaves out the latent heat. $12.46\\text{ kW}$ uses the latent heat of pure water, not of the fish. $10.70\\text{ kW}$ uses the above-freezing specific heat over the whole range and no subcooling term.",
+  "explanation": "Given: $m = 2\\,000\\text{ kg}$; $a = 0.75$; $25$ to $-2$ to $-15^\\circ\\text{C}$; $20\\text{ h}$\nFormula: $Q = m[c_1 (25-(-2)) + 335a + c_2 (-2-(-15))]/t$\nSubstitution: $c_1 = 3.353$, $c_2 = 1.785$, latent $= 251.25\\text{ kJ/kg}$; heat per kg $= 90.52 + 251.25 + 23.21 = 364.98\\text{ kJ}$\nAnswer: $Q =$ $10.14\\text{ kW}$\n$3.16\\text{ kW}$ leaves out the latent heat. $12.46\\text{ kW}$ uses the latent heat of pure water, not of the fish. $10.70\\text{ kW}$ keeps the above-freezing specific heat for the whole $40\\text{ K}$, including the part below freezing.",
   "difficulty": "hard",
   "topic": "Refrigeration",
   "reference": "Product load (Siebel formulas)",
@@ -702,17 +729,17 @@
  },
  {
   "id": "ippe-271",
-  "question": "An ice maker turns water at $80^\\circ\\text{F}$ into $2\\,000\\text{ lb}$ of ice at $32^\\circ\\text{F}$ each day, running continuously. Take $c_p = 1.0\\text{ Btu/lb}\\cdot^\\circ\\text{F}$, latent heat $144\\text{ Btu/lb}$ and $1\\text{ ton} = 12\\,000\\text{ Btu/h}$. What refrigeration is needed, ignoring losses?",
+  "question": "A brine chiller removes $80\\text{ kW}$ while cooling brine from $-8^\\circ\\text{C}$ to $-12^\\circ\\text{C}$. The brine has $c_p = 3.5\\text{ kJ/kg}\\cdot\\text{K}$ and a specific gravity of $1.2$. What volume flow of brine is needed?",
   "options": [
-   "$1.00\\text{ tons}$",
-   "$0.33\\text{ tons}$",
-   "$1.56\\text{ tons}$",
-   "$1.33\\text{ tons}$"
+   "$5.71\\text{ L/s}$",
+   "$6.86\\text{ L/s}$",
+   "$3.98\\text{ L/s}$",
+   "$4.76\\text{ L/s}$"
   ],
-  "explanation": "Given: $2\\,000\\text{ lb/day}$; $80$ to $32^\\circ\\text{F}$, then freeze\nFormula: $\\dot Q = \\dot m [c_p \\Delta T + h_{if}]$\nSubstitution: $2\\,000(48 + 144)/24 = 16\\,000\\text{ Btu/h}$\nAnswer: $1.33\\text{ tons}$\n$1.00\\text{ tons}$ counts the latent heat only. $0.33\\text{ tons}$ counts only the sensible cooling. $1.56\\text{ tons}$ uses $80^\\circ\\text{F}$ as the temperature drop.",
+  "explanation": "Given: $Q = 80\\text{ kW}$, $\\Delta T = 4\\text{ K}$, $c_p = 3.5$, $\\rho = 1.2\\text{ kg/L}$\nFormula: $\\dot V = \\dfrac{Q}{\\rho c_p \\Delta T}$\nSubstitution: $\\dfrac{80}{1.2(3.5)(4)}$\nAnswer: $\\dot V =$ $4.76\\text{ L/s}$\n$5.71\\text{ L/s}$ is the mass flow in kg/s, ignoring the specific gravity. $6.86\\text{ L/s}$ multiplies by the specific gravity. $3.98\\text{ L/s}$ uses the specific heat of pure water.",
   "difficulty": "medium",
   "topic": "Refrigeration",
-  "reference": "Ice plant capacity",
+  "reference": "Secondary refrigerant flow",
   "category": "problem",
   "answer": 3,
   "math": true
@@ -748,52 +775,6 @@
   "topic": "Refrigeration",
   "reference": "Effect of evaporator temperature",
   "category": "problem",
-  "figure": {
-   "type": "cycle",
-   "axes": "Ph",
-   "dome": true,
-   "states": [
-    {
-     "id": "1",
-     "y": 2.6,
-     "on": "vapor"
-    },
-    {
-     "id": "2",
-     "x": 9.4,
-     "y": 6.4
-    },
-    {
-     "id": "3",
-     "y": 6.4,
-     "on": "liquid"
-    },
-    {
-     "id": "4",
-     "x": 2.75,
-     "y": 2.6
-    }
-   ],
-   "paths": [
-    {
-     "from": "1",
-     "to": "2",
-     "bulge": "down"
-    },
-    {
-     "from": "2",
-     "to": "3"
-    },
-    {
-     "from": "3",
-     "to": "4"
-    },
-    {
-     "from": "4",
-     "to": "1"
-    }
-   ]
-  },
   "answer": 3,
   "math": true
  },
@@ -1138,52 +1119,6 @@
   "topic": "Refrigeration",
   "reference": "Throttling process",
   "category": "theory",
-  "figure": {
-   "type": "cycle",
-   "axes": "Ph",
-   "dome": true,
-   "states": [
-    {
-     "id": "1",
-     "y": 2.6,
-     "on": "vapor"
-    },
-    {
-     "id": "2",
-     "x": 9.4,
-     "y": 6.4
-    },
-    {
-     "id": "3",
-     "y": 6.4,
-     "on": "liquid"
-    },
-    {
-     "id": "4",
-     "x": 2.75,
-     "y": 2.6
-    }
-   ],
-   "paths": [
-    {
-     "from": "1",
-     "to": "2",
-     "bulge": "down"
-    },
-    {
-     "from": "2",
-     "to": "3"
-    },
-    {
-     "from": "3",
-     "to": "4"
-    },
-    {
-     "from": "4",
-     "to": "1"
-    }
-   ]
-  },
   "answer": 3
  },
  {
@@ -1225,11 +1160,11 @@
   "question": "Moist air is at $32^\\circ\\text{C}$ dry bulb with a humidity ratio of $0.0180\\text{ kg/kg}$ dry air. Using $h = 1.005t + \\omega(2501 + 1.86t)$, what is its enthalpy?",
   "options": [
    "$46.1\\text{ kJ/kg da}$",
-   "$36.7\\text{ kJ/kg da}$",
+   "$36.8\\text{ kJ/kg da}$",
    "$78.2\\text{ kJ/kg da}$",
    "$32.2\\text{ kJ/kg da}$"
   ],
-  "explanation": "Given: $t = 32^\\circ\\text{C}$, $\\omega = 0.0180$\nFormula: $h = 1.005t + \\omega(2501 + 1.86t)$\nSubstitution: $32.16 + 0.0180(2\\,560.5)$\nAnswer: $h =$ $78.2\\text{ kJ/kg da}$\n$36.7\\text{ kJ/kg da}$ scales the latent term down by ten. $32.2\\text{ kJ/kg da}$ is the dry-air part only. $46.1\\text{ kJ/kg da}$ is the vapor part only.",
+  "explanation": "Given: $t = 32^\\circ\\text{C}$, $\\omega = 0.0180$\nFormula: $h = 1.005t + \\omega(2501 + 1.86t)$\nSubstitution: $32.16 + 0.0180(2\\,560.5)$\nAnswer: $h =$ $78.2\\text{ kJ/kg da}$\n$36.8\\text{ kJ/kg da}$ scales the latent term down by ten. $32.2\\text{ kJ/kg da}$ is the dry-air part only. $46.1\\text{ kJ/kg da}$ is the vapor part only.",
   "difficulty": "easy",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Enthalpy of moist air",
@@ -1243,10 +1178,10 @@
   "options": [
    "$5.90\\text{ kg/s}$",
    "$5.73\\text{ kg/s}$",
-   "$4.89\\text{ kg/s}$",
+   "$5.66\\text{ kg/s}$",
    "$5.56\\text{ kg/s}$"
   ],
-  "explanation": "Given: $\\dot V = 5.0$, $T = 308.15\\text{ K}$, $p_v = 3.0\\text{ kPa}$\nFormula: $v_a = R_a T/(p - p_v)$; $\\dot m_a = \\dot V/v_a$\nSubstitution: $v_a = 0.287(308.15)/98.325 = 0.8994\\text{ m}^3\\text{/kg}$\nAnswer: $\\dot m_a =$ $5.56\\text{ kg/s}$\n$5.73\\text{ kg/s}$ uses the total pressure for the dry air. $5.90\\text{ kg/s}$ adds the vapor pressure instead of subtracting it. $4.89\\text{ kg/s}$ puts Celsius in the gas law and divides by ten.",
+  "explanation": "Given: $\\dot V = 5.0$, $T = 308.15\\text{ K}$, $p_v = 3.0\\text{ kPa}$\nFormula: $v_a = R_a T/(p - p_v)$; $\\dot m_a = \\dot V/v_a$\nSubstitution: $v_a = 0.287(308.15)/98.325 = 0.8994\\text{ m}^3\\text{/kg}$\nAnswer: $\\dot m_a =$ $5.56\\text{ kg/s}$\n$5.73\\text{ kg/s}$ uses the total pressure for the dry air. $5.90\\text{ kg/s}$ adds the vapor pressure instead of subtracting it. $5.66\\text{ kg/s}$ is the mass of the moist air, with the vapor added back.",
   "difficulty": "medium",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Specific volume of moist air",
@@ -1311,7 +1246,7 @@
    "$93.6\\text{ L/h}$",
    "$1.6\\text{ L/h}$"
   ],
-  "explanation": "Given: $\\dot m_a = 4.0\\text{ kg/s}$; $\\omega$ from $0.0150$ to $0.0085$\nFormula: $\\dot m_w = \\dot m_a (\\omega_1 - \\omega_2)$\nSubstitution: $4.0(0.0065)(3600) = 93.6\\text{ kg/h}$, and $1\\text{ kg}$ of water is $1\\text{ L}$\nAnswer: $93.6\\text{ L/h}$\n$216.0\\text{ L/h}$ counts all the entering moisture as condensate. $338.4\\text{ L/h}$ adds the two humidity ratios. $1.6\\text{ L/h}$ converts seconds to minutes only.",
+  "explanation": "Given: $\\dot m_a = 4.0\\text{ kg/s}$; $\\omega$ from $0.0150$ to $0.0085$\nFormula: $\\dot m_w = \\dot m_a (\\omega_1 - \\omega_2)$\nSubstitution: $4.0(0.0065)(3600) = 93.6\\text{ kg/h}$, and $1\\text{ kg}$ of water is $1\\text{ L}$\nAnswer: $93.6\\text{ L/h}$\n$216.0\\text{ L/h}$ counts all the entering moisture as condensate. $338.4\\text{ L/h}$ adds the two humidity ratios. $1.6\\text{ L/h}$ multiplies by $60$ instead of $3\\,600$.",
   "difficulty": "medium",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Condensate from a cooling coil",
@@ -1469,7 +1404,7 @@
    "$50.76\\%$",
    "$14.96\\%$"
   ],
-  "explanation": "Given: $\\phi = 0.50$, $p_s = 2.986$, $p = 101.325\\text{ kPa}$\nFormula: $\\mu = \\omega/\\omega_s = \\dfrac{p_v/(p - p_v)}{p_s/(p - p_s)}$\nSubstitution: $p_v = 1.493$; $\\mu = 0.014956/0.030364$\nAnswer: $\\mu =$ $49.25\\%$\n$50.76\\%$ inverts the pressure correction. $9.30\\%$ reads the humidity ratio in grams per kilogram as a percentage. $14.96\\%$ reports the mole ratio of vapor to dry air per thousand.",
+  "explanation": "Given: $\\phi = 0.50$, $p_s = 2.986$, $p = 101.325\\text{ kPa}$\nFormula: $\\mu = \\omega/\\omega_s = \\dfrac{p_v/(p - p_v)}{p_s/(p - p_s)}$\nSubstitution: $p_v = 1.493$; $\\mu = 0.014956/0.030364$\nAnswer: $\\mu =$ $49.25\\%$\n$50.76\\%$ inverts the pressure correction. $9.30\\%$ reads the humidity ratio in grams per kilogram as a percentage. $14.96\\%$ takes $p_v/(p - p_v) = 0.014956$ alone, times a thousand, without dividing by the saturated value.",
   "difficulty": "medium",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Degree of saturation",
@@ -1486,7 +1421,7 @@
    "$22.2^\\circ\\text{C}$",
    "$32.5^\\circ\\text{C}$"
   ],
-  "explanation": "Given: $t_{db} = 34$, $t_{wb} = 24^\\circ\\text{C}$, $\\eta = 0.85$\nFormula: $\\eta = (t_1 - t_2)/(t_1 - t_{wb})$\nSubstitution: $t_2 = 34 - 0.85(10)$\nAnswer: $t_2 =$ $25.5^\\circ\\text{C}$\n$32.5^\\circ\\text{C}$ adds the depression to the wet bulb, giving the unreached part the wrong way round. $28.9^\\circ\\text{C}$ takes a percentage of the dry bulb. $22.2^\\circ\\text{C}$ divides by the effectiveness, which would pass below the wet bulb.",
+  "explanation": "Given: $t_{db} = 34$, $t_{wb} = 24^\\circ\\text{C}$, $\\eta = 0.85$\nFormula: $\\eta = (t_1 - t_2)/(t_1 - t_{wb})$\nSubstitution: $t_2 = 34 - 0.85(10)$\nAnswer: $t_2 =$ $25.5^\\circ\\text{C}$\n$32.5^\\circ\\text{C}$ adds the $8.5\\text{ K}$ drop to the wet bulb instead of taking it from the dry bulb. $28.9^\\circ\\text{C}$ takes a percentage of the dry bulb. $22.2^\\circ\\text{C}$ divides by the effectiveness, which would pass below the wet bulb.",
   "difficulty": "easy",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Evaporative cooling",
@@ -1555,11 +1490,11 @@
   "question": "A chemical dryer removes moisture from air at $25^\\circ\\text{C}$, $\\omega = 0.0120$, until $\\omega = 0.0060\\text{ kg/kg}$. Assume constant enthalpy, with $h = 1.006t + \\omega(2501 + 1.86t)$. What is the leaving temperature?",
   "options": [
    "$25.00^\\circ\\text{C}$",
-   "$10.08^\\circ\\text{C}$",
+   "$9.97^\\circ\\text{C}$",
    "$40.03^\\circ\\text{C}$",
-   "$32.30^\\circ\\text{C}$"
+   "$32.52^\\circ\\text{C}$"
   ],
-  "explanation": "Given: $t_1 = 25$, $\\omega_1 = 0.0120$, $\\omega_2 = 0.0060$\nFormula: $h_2 = h_1$; solve for $t_2$\nSubstitution: $h_1 = 55.720\\text{ kJ/kg}$; $t_2 = (h_1 - 15.006)/1.0172$\nAnswer: $t_2 =$ $40.03^\\circ\\text{C}$\n$32.30^\\circ\\text{C}$ takes only half the latent heat released. $10.08^\\circ\\text{C}$ makes the air cool as moisture leaves. $25.00^\\circ\\text{C}$ keeps the entering humidity ratio in the leaving state.",
+  "explanation": "Given: $t_1 = 25$, $\\omega_1 = 0.0120$, $\\omega_2 = 0.0060$\nFormula: $h_2 = h_1$; solve for $t_2$\nSubstitution: $h_1 = 55.720\\text{ kJ/kg}$; $t_2 = (h_1 - 15.006)/1.0172$\nAnswer: $t_2 =$ $40.03^\\circ\\text{C}$\n$32.52^\\circ\\text{C}$ takes only half of the temperature rise. $9.97^\\circ\\text{C}$ makes the air cool as moisture leaves. $25.00^\\circ\\text{C}$ keeps the entering humidity ratio in the leaving state.",
   "difficulty": "medium",
   "topic": "Psychrometrics and air conditioning processes",
   "reference": "Chemical dehumidification",
@@ -1804,17 +1739,17 @@
  },
  {
   "id": "ippe-311",
-  "question": "Using $q_s = 1.23\\,Q\\,\\Delta t$ ($q_s$ in W, $Q$ in L/s), what supply airflow removes a room sensible load of $18\\text{ kW}$ with a supply-to-room temperature rise of $10\\text{ K}$?",
+  "question": "A kitchen $6\\text{ m} \\times 5\\text{ m} \\times 3\\text{ m}$ high is to have $15$ air changes per hour. What exhaust fan capacity is needed?",
   "options": [
-   "$1463\\text{ L/s}$",
-   "$1765\\text{ L/s}$",
-   "$610\\text{ L/s}$",
-   "$2214\\text{ L/s}$"
+   "$375\\text{ L/s}$",
+   "$1350\\text{ L/s}$",
+   "$125\\text{ L/s}$",
+   "$22500\\text{ L/s}$"
   ],
-  "explanation": "Given: $q_s = 18\\,000\\text{ W}$; $\\Delta t = 10\\text{ K}$\nFormula: $Q = q_s/(1.23\\,\\Delta t)$\nSubstitution: $18\\,000/12.3$\nAnswer: $Q =$ $1463\\text{ L/s}$\n$2214\\text{ L/s}$ multiplies by the factor. $1765\\text{ L/s}$ uses $c_p$ alone and omits the air density. $610\\text{ L/s}$ uses a room temperature as the rise.",
+  "explanation": "Given: $V = 6 \\times 5 \\times 3 = 90\\text{ m}^3$; $15$ changes per hour\nFormula: $Q = nV/3\\,600$\nSubstitution: $15(90)/3\\,600 = 0.375\\text{ m}^3\\text{/s}$\nAnswer: $Q =$ $375\\text{ L/s}$\n$1350\\text{ L/s}$ is the hourly volume in m$^3$ read as L/s. $125\\text{ L/s}$ uses the floor area and drops the height. $22500\\text{ L/s}$ divides by $60$ instead of $3\\,600$.",
   "difficulty": "easy",
   "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
-  "reference": "Supply airflow",
+  "reference": "Air changes",
   "category": "problem",
   "answer": 0,
   "math": true
@@ -1952,17 +1887,17 @@
  },
  {
   "id": "ippe-316",
-  "question": "A room has a sensible cooling load of $54\\,000\\text{ Btu/h}$. The room is at $75^\\circ\\text{F}$ and air is supplied at $55^\\circ\\text{F}$. Using $q_s = 1.08 \\times \\text{cfm} \\times \\Delta T$, what airflow is needed?",
+  "question": "A conditioned floor receives $3\\,000\\text{ L/s}$ of supply air. The return duct takes back $2\\,400\\text{ L/s}$ and toilet exhaust fans remove $350\\text{ L/s}$. In steady operation, how much air leaks out through doors and cracks?",
   "options": [
-   "$909\\text{ cfm}$",
-   "$2500\\text{ cfm}$",
-   "$2916\\text{ cfm}$",
-   "$600\\text{ cfm}$"
+   "$600\\text{ L/s}$",
+   "$250\\text{ L/s}$",
+   "$950\\text{ L/s}$",
+   "$2650\\text{ L/s}$"
   ],
-  "explanation": "Given: $q_s = 54\\,000$; $\\Delta T = 75 - 55 = 20^\\circ\\text{F}$\nFormula: $\\text{cfm} = q_s/(1.08\\,\\Delta T)$\nSubstitution: $54\\,000/21.6$\nAnswer: $2500\\text{ cfm}$\n$909\\text{ cfm}$ uses the supply temperature as the difference. $600\\text{ cfm}$ uses $4.5$, which goes with enthalpy difference. $2916\\text{ cfm}$ multiplies by $1.08$.",
+  "explanation": "Given: supply $3\\,000$, return $2\\,400$, exhaust $350\\text{ L/s}$\nFormula: exfiltration $=$ supply $-$ return $-$ exhaust\nSubstitution: $3\\,000 - 2\\,400 - 350$\nAnswer: $250\\text{ L/s}$\n$600\\text{ L/s}$ leaves out the exhaust fans. $950\\text{ L/s}$ adds the exhaust instead of subtracting it. $2650\\text{ L/s}$ leaves out the return air.",
   "difficulty": "easy",
   "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
-  "reference": "Supply airflow in English units",
+  "reference": "Building air balance",
   "category": "problem",
   "answer": 1,
   "math": true
@@ -2104,14 +2039,14 @@
  },
  {
   "id": "ippe-325",
-  "question": "Which component do the National Building Code rules require to be non-combustible and to have access doors at dampers and other serviced devices?",
+  "question": "What do the National Building Code rules require of air conditioning ducts?",
   "options": [
-   "Air conditioning ducts",
-   "Chilled water pipe insulation",
-   "Electrical control conduits",
-   "Cooling tower drift eliminators"
+   "Non-combustible material, with access doors at serviced devices",
+   "Combustible material if insulated, with access doors at the fan",
+   "Non-combustible material, sealed with no openings along the run",
+   "Fire-retardant fabric, with access doors at each supply outlet"
   ],
-  "explanation": "The rule covers air conditioning ducts: non-combustible material, with access doors at automatic and fire dampers, thermostats and other devices needing service. Insulation, conduits and tower fill are outside that rule.",
+  "explanation": "Ducts must be of non-combustible material and have access doors at automatic dampers, fire dampers, thermostats and other devices that need service. Insulation does not make a combustible duct acceptable, a sealed run leaves dampers out of reach, and a fabric duct can burn.",
   "difficulty": "medium",
   "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
   "reference": "PME-083 (NBC IRR s.1302)",
@@ -2353,9 +2288,9 @@
    "$7.85\\text{ m}^3\\text{/s}$",
    "$1.39\\text{ m}^3\\text{/s}$",
    "$1.96\\text{ m}^3\\text{/s}$",
-   "$9.82\\text{ m}^3\\text{/s}$"
+   "$19.63\\text{ m}^3\\text{/s}$"
   ],
-  "explanation": "Given: $p_v = 60\\text{ Pa}$; $\\rho = 1.20$; $D = 0.50\\text{ m}$\nFormula: $V = \\sqrt{2p_v/\\rho}$; $Q = VA$\nSubstitution: $V = 10.0\\text{ m/s}$; $A = 0.19635\\text{ m}^2$\nAnswer: $Q =$ $1.96\\text{ m}^3\\text{/s}$\n$1.39\\text{ m}^3\\text{/s}$ omits the 2 in the velocity formula. $7.85\\text{ m}^3\\text{/s}$ uses the diameter as the radius. $9.82\\text{ m}^3\\text{/s}$ omits the square root.",
+  "explanation": "Given: $p_v = 60\\text{ Pa}$; $\\rho = 1.20$; $D = 0.50\\text{ m}$\nFormula: $V = \\sqrt{2p_v/\\rho}$; $Q = VA$\nSubstitution: $V = 10.0\\text{ m/s}$; $A = 0.19635\\text{ m}^2$\nAnswer: $Q =$ $1.96\\text{ m}^3\\text{/s}$\n$1.39\\text{ m}^3\\text{/s}$ omits the 2 in the velocity formula. $7.85\\text{ m}^3\\text{/s}$ uses the diameter as the radius. $19.63\\text{ m}^3\\text{/s}$ omits the square root.",
   "difficulty": "hard",
   "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
   "reference": "Velocity pressure",
@@ -2406,7 +2341,7 @@
    "$30.5\\text{ kg/s}$",
    "$6.2\\text{ kg/s}$"
   ],
-  "explanation": "Given: $Q_e = 703.2\\text{ kW}$; $W = 130\\text{ kW}$; $\\Delta t = 5.5\\text{ K}$\nFormula: $Q_c = Q_e + W$; $\\dot m = Q_c/(c_p \\Delta t)$\nSubstitution: $833.2/[4.187(5.5)]$\nAnswer: $\\dot m =$ $36.2\\text{ kg/s}$\n$30.5\\text{ kg/s}$ leaves out the compressor work. $24.9\\text{ kg/s}$ subtracts the work instead of adding it. $6.2\\text{ kg/s}$ uses a water temperature as the rise.",
+  "explanation": "Given: $Q_e = 703.2\\text{ kW}$; $W = 130\\text{ kW}$; $\\Delta t = 5.5\\text{ K}$\nFormula: $Q_c = Q_e + W$; $\\dot m = Q_c/(c_p \\Delta t)$\nSubstitution: $833.2/[4.187(5.5)]$\nAnswer: $\\dot m =$ $36.2\\text{ kg/s}$\n$30.5\\text{ kg/s}$ leaves out the compressor work. $24.9\\text{ kg/s}$ subtracts the work instead of adding it. $6.2\\text{ kg/s}$ divides by a leaving water temperature of about $32^\\circ\\text{C}$ instead of the rise.",
   "difficulty": "hard",
   "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
   "reference": "Condenser water flow",

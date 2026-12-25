@@ -31,7 +31,8 @@ def ippe_261():
     carnot = (273.15-20)/(30-(-20))
     return cop/carnot*100
 def ippe_262():
-    return 4.715/4.2*20
+    swept = pi*0.040**2*0.070
+    return 4*swept*(1450/60)
 def ippe_263():
     return (36000/3.2)/3412
 def ippe_264():
@@ -56,8 +57,8 @@ def ippe_270():
     q = 4.187*(28-0) + 335 + 2.1*(0-(-8))
     return 1.15*(10*1000)*q/(24*3600)/TR
 def ippe_271():
-    per_hour = 2000/24
-    return per_hour*(1.0*(80-32)+144)/12000
+    per_litre = 1.2*3.5*(-8-(-12))
+    return 80/per_litre
 def ippe_272():
     q = 100.0
     w1 = q/3.0
@@ -165,7 +166,8 @@ def ippe_309():
 def ippe_310():
     return 24/1.02/(24-13)
 def ippe_311():
-    return 18*1000/10/1.23
+    room = 6*5*3
+    return room*15*1000/3600
 def ippe_312():
     electrical_in = 7.5/0.88
     return 0.80*electrical_in
@@ -181,7 +183,8 @@ def ippe_315():
     latent = (total-15)*1000
     return (0.0093 - latent/3010/1200)*1000
 def ippe_316():
-    return 54000/(75-55)/1.08
+    leaving_by_ducts = 2400+350
+    return 3000-leaving_by_ducts
 def ippe_317():
     return 900*0.68*(130-65)/12000
 def ippe_318():
