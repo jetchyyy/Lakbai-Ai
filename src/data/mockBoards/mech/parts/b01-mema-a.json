@@ -533,7 +533,7 @@
   },
   {
     "id": "mema-b01-027",
-    "question": "Which compound contains a coordinate covalent bond, and which atom donates the electron pair for that bond?",
+    "question": "Of ammonium chloride, methane, carbon dioxide and sodium chloride, which contains a coordinate covalent bond, and which atom donates the electron pair for that bond?",
     "options": [
       "Ammonium chloride, with hydrogen donating the shared pair",
       "Ammonium chloride, with nitrogen donating the shared pair",
@@ -541,7 +541,7 @@
       "Sodium chloride, with its chlorine donating the shared pair"
     ],
     "answer": 1,
-    "explanation": "In the ammonium ion, the lone pair on the nitrogen of ammonia forms a fourth bond to a hydrogen ion that brings no electrons. That bond is coordinate covalent.\nA hydrogen ion has no electrons to donate. Carbon dioxide has ordinary double bonds to which each atom contributes. Sodium chloride is ionic: the electron is transferred, not shared. Methane, the fourth compound often compared here, has four ordinary covalent bonds.",
+    "explanation": "In the ammonium ion, the lone pair on the nitrogen of ammonia forms a fourth bond to a hydrogen ion that brings no electrons. That bond is coordinate covalent.\nA hydrogen ion has no electrons to donate. Carbon dioxide has ordinary double bonds to which each atom contributes. Sodium chloride is ionic: the electron is transferred, not shared. Methane has four ordinary covalent bonds.",
     "difficulty": "medium",
     "topic": "Chemistry",
     "reference": "Chemistry: chemical bonding",
@@ -666,7 +666,8 @@
     "difficulty": "hard",
     "topic": "Quadratic and simultaneous equations",
     "reference": "Algebra: simultaneous linear equations",
-    "category": "problem"
+    "category": "problem",
+    "math": true
   },
   {
     "id": "mema-b01-030",
@@ -903,6 +904,209 @@
     "difficulty": "hard",
     "topic": "Algebraic laws, polynomials, exponents and logarithms",
     "reference": "Algebra: special products",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-039",
+    "question": "A vendor claims that a heat pump has a heating COP of $10.5$ while delivering heat to a space at $45^\\circ\\text{C}$ and drawing it from outdoor air at $10^\\circ\\text{C}$. To judge the claim, find the ratio of the claimed COP to the COP of a Carnot heat pump between these temperatures.",
+    "options": [
+      "$8.17$",
+      "$1.30$",
+      "$0.866$",
+      "$1.16$"
+    ],
+    "answer": 3,
+    "explanation": "Given: COP $=10.5$; $T_H=318.15$ K, $T_L=283.15$ K\nFormula: $\\text{COP}_C=\\dfrac{T_H}{T_H-T_L}$\nSubstitution: $\\text{COP}_C=318.15/35=9.09$; ratio $=10.5/9.09$\nAnswer: $1.16$; the claim is impossible, since no heat pump can exceed the Carnot value\n$8.17$ uses Celsius temperatures. $1.30$ compares with the refrigerator COP $T_L/(T_H-T_L)$. $0.866$ inverts the ratio and would wrongly suggest the claim is possible.",
+    "difficulty": "hard",
+    "topic": "Thermodynamics",
+    "reference": "Thermodynamics: second law, Carnot heat pump",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-040",
+    "question": "A welding-gas cylinder is charged with $5.6$ kg of nitrogen (molar mass $28$ kg/kmol) and $1.2$ kg of helium (molar mass $4$ kg/kmol). The mixture pressure is $12$ MPa absolute. Treating both as ideal gases, what is the partial pressure of the helium?",
+    "options": [
+      "$2.12\\text{ MPa}$",
+      "$7.20\\text{ MPa}$",
+      "$5.14\\text{ MPa}$",
+      "$4.80\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $5.6$ kg N$_2$, $1.2$ kg He, $p=12$ MPa\nFormula: $n=m/M$; $p_{He}=y_{He}p$\nSubstitution: $n_{N_2}=0.2$, $n_{He}=0.3$ kmol; $y_{He}=0.6$. The average molar mass is $6.8/0.5=13.6$ kg/kmol\nAnswer: $p_{He}=7.20$ MPa\n$2.12$ MPa uses the mass fraction. $5.14$ MPa takes nitrogen as single atoms of molar mass 14. $4.80$ MPa is the partial pressure of the nitrogen.",
+    "difficulty": "hard",
+    "topic": "Chemistry",
+    "reference": "Chemistry: gas mixtures, Dalton's law",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-041",
+    "question": "A plant may fit one of three compressor controllers or do nothing. Controller P costs ₱200,000 and saves ₱50,000 per year; Q costs ₱300,000 and saves ₱45,000 per year; R costs ₱450,000 and saves ₱105,000 per year, all net. Each lasts 8 years with no salvage value, and money costs 10% per year. Using incremental benefit-cost analysis, what is the B-C ratio of the increment that settles the final choice?",
+    "options": [
+      "$1.17$",
+      "$1.24$",
+      "$1.33$",
+      "$2.13$"
+    ],
+    "answer": 0,
+    "explanation": "Given: costs $200$, $300$, $450$ thousand; savings $50$, $45$, $105$ thousand; $(P/A,10\\%,8)=5.3349$\nFormula: $\\Delta B/\\Delta C=\\dfrac{\\Delta S\\,(P/A)}{\\Delta C}$, taken from the best option so far\nSubstitution: P against nothing $1.33$, accept; Q costs more than P and saves less, drop it; R against P $=\\dfrac{55(5.3349)}{250}$\nAnswer: $1.17>1$, so R is chosen\n$1.24$ is R against do-nothing. $1.33$ is P against do-nothing and stops one step early. $2.13$ compares R with the dominated controller Q.",
+    "difficulty": "hard",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: incremental benefit-cost analysis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-042",
+    "question": "Solve for $x$: $10\\log_{10}\\left(\\dfrac{3x+20}{x-4}\\right)=7$.",
+    "options": [
+      "$12.0$",
+      "$4.00$",
+      "$7.99$",
+      "$19.9$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $10\\log_{10}\\dfrac{3x+20}{x-4}=7$\nFormula: $\\dfrac{3x+20}{x-4}=10^{0.7}=5.0119$\nSubstitution: $3x+20=5.0119x-20.047$, $2.0119x=40.047$\nAnswer: $x=19.9$, which keeps the argument positive since $x>4$\n$12.0$ sets the ratio equal to 7. $4.00$ forgets to divide by 10 and sets the ratio to $10^7$. $7.99$ divides $40.047$ by $5.0119$, dropping the $3x$ term.",
+    "difficulty": "medium",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: logarithmic equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-043",
+    "question": "In a thermal fission reactor the fuel is intact, the control rods are fully withdrawn and the coolant is flowing, yet the neutrons released by fission remain fast and the chain reaction cannot be sustained. Which part is failing to do its job?",
+    "options": [
+      "The control rods, which should absorb neutrons to set the reaction rate",
+      "The coolant, which should carry the heat of fission away to make steam",
+      "The moderator, which should slow neutrons so that more cause fission",
+      "The shield, which should stop radiation before it reaches the operators"
+    ],
+    "answer": 2,
+    "explanation": "Thermal reactors rely on slow neutrons, which are far more likely to cause fission. The moderator, such as water or graphite, slows them by collisions; if it fails, they stay fast.\nControl rods absorb neutrons and are withdrawn here, so they are not holding the reaction down. The coolant removes heat and is flowing. The shield protects people and does not govern neutron speed in the core.",
+    "difficulty": "easy",
+    "topic": "Chemistry",
+    "reference": "Chemistry: nuclear fission",
+    "category": "theory"
+  },
+  {
+    "id": "mema-b01-044",
+    "question": "Let $x=\\sqrt{10+2\\sqrt{21}}$. When $x+\\dfrac{8}{x}$ is written as $m\\sqrt7+n\\sqrt3$, where $m$ and $n$ are integers, what is the product $mn$?",
+    "options": [
+      "$-3$",
+      "$9$",
+      "$-63$",
+      "$-15$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $x=\\sqrt{10+2\\sqrt{21}}$\nFormula: $\\sqrt{a+b+2\\sqrt{ab}}=\\sqrt a+\\sqrt b$; rationalize with the conjugate\nSubstitution: $x=\\sqrt7+\\sqrt3$; $\\dfrac8x=\\dfrac{8(\\sqrt7-\\sqrt3)}{4}=2\\sqrt7-2\\sqrt3$\nAnswer: $x+\\dfrac8x=3\\sqrt7-\\sqrt3$, so $mn=-3$\n$9$ rationalizes to $2\\sqrt7+2\\sqrt3$, keeping the plus sign. $-63$ leaves out the denominator 4. $-15$ uses a denominator of 2.",
+    "difficulty": "hard",
+    "topic": "Algebraic laws, polynomials, exponents and logarithms",
+    "reference": "Algebra: surds",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-045",
+    "question": "A jet leaving a tank through a sharp-edged short tube narrows before it moves as a parallel stream. Which coefficient accounts for this narrowing, and how is it related to the coefficient of velocity and the coefficient of discharge?",
+    "options": [
+      "Contraction; discharge is its quotient by the velocity coefficient",
+      "Velocity; discharge is its product with the contraction coefficient",
+      "Contraction; discharge is its product with the velocity coefficient",
+      "Discharge; velocity is its product with the contraction coefficient"
+    ],
+    "answer": 2,
+    "explanation": "The coefficient of contraction is the jet's least area over the opening area. Actual flow is actual area times actual velocity, so $C_d=C_cC_v$.\nDividing by $C_v$ does not follow from that product. The velocity coefficient compares actual with ideal speed, not area. The discharge coefficient compares actual with ideal flow rate and is the result of the other two.",
+    "difficulty": "easy",
+    "topic": "Fluid mechanics",
+    "reference": "Fluid mechanics: orifice coefficients",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mema-b01-046",
+    "question": "A machine that cost ₱500,000 is depreciated by the sum-of-the-years-digits method over a life of 8 years. Its book value at the end of year 3 is ₱290,000. What salvage value was assumed?",
+    "options": [
+      "₱81,700",
+      "₱140,000",
+      "₱210,000",
+      "₱120,800"
+    ],
+    "answer": 1,
+    "explanation": "Given: $C=500\\,000$, $n=8$, $BV_3=290\\,000$\nFormula: digits total $36$; $BV_3=C-\\dfrac{8+7+6}{36}(C-S)$\nSubstitution: $210\\,000=\\dfrac{21}{36}(500\\,000-S)$, so $500\\,000-S=360\\,000$\nAnswer: $S$ = ₱140,000\n₱81,700 writes $BV_3=S+\\dfrac{15}{36}C$. ₱210,000 is the depreciation taken in three years. ₱120,800 takes $\\dfrac{15}{36}$ of the book value.",
+    "difficulty": "medium",
+    "topic": "Engineering economics",
+    "reference": "Engineering economy: depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-047",
+    "question": "A sinusoidal transverse wave with a wavelength of $4$ m travels along a string parallel to the x-axis. At $t=0$ there is a crest at $x=0$ and a trough at $x=2$ m. A quarter of a period later there is a crest at $x=1$ m and a trough at $x=3$ m. Which describes the wave's direction and the motion at $t=0$ of the string particle at $x=1$ m?",
+    "options": [
+      "Wave moves toward $+x$; the particle is moving downward",
+      "Wave moves toward $-x$; the particle is moving upward",
+      "Wave moves toward $+x$; the particle is moving upward",
+      "Wave moves toward $-x$; the particle is moving downward"
+    ],
+    "answer": 2,
+    "explanation": "In a quarter period a wave advances a quarter wavelength, $1$ m. The crest went from $x=0$ to $x=1$ m, so the wave moves toward $+x$. (Coming from the crest at $x=4$ m would need three quarters of a period.)\nThe particle at $x=1$ m is at zero displacement at $t=0$ and is at a crest a quarter period later, so it is moving upward. A downward motion would put it at a trough, and travel toward $-x$ contradicts the crest positions.",
+    "difficulty": "medium",
+    "topic": "Physics",
+    "reference": "Physics: traveling waves",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "mema-b01-048",
+    "question": "A petty cash box holds 48 coins of two kinds: ₱5 coins and coins of one other denomination. Their total value is ₱330. If the number of each kind were interchanged, the total would be ₱390. How many ₱5 coins are in the box?",
+    "options": [
+      "$30$",
+      "$18$",
+      "$27$",
+      "$36$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $x+y=48$; $5x+dy=330$; $dx+5y=390$\nFormula: add the two value equations: $(5+d)(x+y)=720$\nSubstitution: $d=10$; then $5x+10(48-x)=330$\nAnswer: $30$ ₱5 coins\n$18$ is the number of ₱10 coins. $27$ takes the change of ₱60 over a difference of 10 pesos as the excess of one count. $36$ subtracts $60/5=12$ from 48.",
+    "difficulty": "medium",
+    "topic": "Quadratic and simultaneous equations",
+    "reference": "Algebra: simultaneous equations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-049",
+    "question": "A light ray in air strikes a flat glass slab $60$ mm thick at $50^\\circ$ from the normal. The glass has an index of refraction of $1.52$, and the slab faces are parallel. How far is the emerging ray shifted sideways from the line of the entering ray?",
+    "options": [
+      "$23.5\\text{ mm}$",
+      "$20.3\\text{ mm}$",
+      "$36.5\\text{ mm}$",
+      "$31.5\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $t=60$ mm, $i=50^\\circ$, $n=1.52$\nFormula: $\\sin r=\\dfrac{\\sin i}{n}$; $d=\\dfrac{t\\sin(i-r)}{\\cos r}$\nSubstitution: $r=30.26^\\circ$; $d=60\\sin19.74^\\circ/\\cos30.26^\\circ$\nAnswer: $d=23.5$ mm\n$20.3$ mm leaves out $\\cos r$. $36.5$ mm is the offset measured along the glass face, $t(\\tan i-\\tan r)$. $31.5$ mm divides by $\\cos i$ instead of $\\cos r$.",
+    "difficulty": "medium",
+    "topic": "Physics",
+    "reference": "Physics: refraction",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mema-b01-050",
+    "question": "A triangular gusset plate is drawn on a sheet with its vertices at $(120,60)$, $(420,90)$ and $(210,360)$, in millimetres. How far is the centroid of the plate from the origin corner of the sheet?",
+    "options": [
+      "$327\\text{ mm}$",
+      "$342\\text{ mm}$",
+      "$453\\text{ mm}$",
+      "$302\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: vertices $(120,60)$, $(420,90)$, $(210,360)$\nFormula: centroid = average of the vertex coordinates; $d=\\sqrt{\\bar x^2+\\bar y^2}$\nSubstitution: $\\bar x=750/3=250$, $\\bar y=510/3=170$\nAnswer: $d=302$ mm\n$327$ mm averages the three vertex distances. $342$ mm uses the centre of the enclosing rectangle. $453$ mm divides the coordinate sums by 2.",
+    "difficulty": "easy",
+    "topic": "Analytic geometry and mensuration",
+    "reference": "Analytic geometry: centroid of a triangle",
     "category": "problem",
     "math": true
   }

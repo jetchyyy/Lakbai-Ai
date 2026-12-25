@@ -245,3 +245,71 @@ def mema_b01_038():
     x = 0
     y, z = x - 7, x - 11
     return (x - y) ** 3 + (y - z) ** 3 + (z - x) ** 3
+
+
+def mema_b01_039():
+    th, tl = 45 + 273.15, 10 + 273.15
+    return 10.5 / (1 / (1 - tl / th))
+
+
+def mema_b01_040():
+    r, t, v = 8314, 300, 1.0  # any T and V give the same split
+    p_n2, p_he = 5.6 / 28 * r * t / v, 1.2 / 4 * r * t / v
+    return 12 * p_he / (p_n2 + p_he)
+
+
+def mema_b01_041():
+    pw = sum(1.1 ** -k for k in range(1, 9))
+    alts = sorted([(200, 50), (300, 45), (450, 105)])
+    cost, save, last = 0, 0, None
+    for c, s in alts:
+        if s <= save:
+            continue
+        ratio = (s - save) * pw / (c - cost)
+        if ratio >= 1:
+            cost, save, last = c, s, ratio
+    return last
+
+
+def mema_b01_042():
+    return _bisect(lambda x: 10 * log10((3 * x + 20) / (x - 4)) - 7, 4.001, 1000)
+
+
+def mema_b01_044():
+    x = sqrt(10 + 2 * sqrt(21))
+    value = x + 8 / x
+    hits = [(m, n) for m in range(-12, 13) for n in range(-12, 13) if abs(m * sqrt(7) + n * sqrt(3) - value) < 1e-9]
+    assert len(hits) == 1
+    return hits[0][0] * hits[0][1]
+
+
+def mema_b01_046():
+    def book(s):
+        bv = 500000.0
+        for year in range(1, 4):
+            bv -= (8 - year + 1) / sum(range(1, 9)) * (500000 - s)
+        return bv
+    return _bisect(lambda s: book(s) - 290000, 0, 500000)
+
+
+def mema_b01_048():
+    found = [x for x in range(49) for d in range(1, 101)
+             if 5 * x + d * (48 - x) == 330 and d * x + 5 * (48 - x) == 390]
+    assert len(found) == 1
+    return found[0]
+
+
+def mema_b01_049():
+    i = radians(50)
+    r = asin(sin(i) / 1.52)
+    # intersect the exit point with the undeviated line
+    ex, ey = 60 * tan(r), 60
+    return abs(ex * cos(i) - ey * sin(i))
+
+
+def mema_b01_050():
+    pts = [(120, 60), (420, 90), (210, 360)]
+    # median from the first vertex, two thirds of the way
+    mx, my = (pts[1][0] + pts[2][0]) / 2, (pts[1][1] + pts[2][1]) / 2
+    gx, gy = pts[0][0] + 2 / 3 * (mx - pts[0][0]), pts[0][1] + 2 / 3 * (my - pts[0][1])
+    return sqrt(gx * gx + gy * gy)
