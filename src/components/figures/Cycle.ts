@@ -67,8 +67,16 @@ export function drawCycle(s: Sheet, f: CycleFigure) {
     const p = at.get(st.id)!;
     s.circle(p, 3.6, { fill: 'currentColor' });
     const out = at.size > 1 ? unit(sub(p, centre)) : pt(0, -1);
+    if (st.label) {
+      // a value label is set level with the diagram, inside the axes: above the upper states, below the lower ones
+      const up = p.y <= centre.y;
+      const side = p.x < W * 0.42 ? 'start' : p.x > W * 0.6 ? 'end' : 'middle';
+      const shift = side === 'start' ? -4 : side === 'end' ? 12 : 0;
+      s.label(p.x + shift, p.y + (up ? -14 : 14), `${st.id}: ${st.label}`, { size: SMALL, anchor: side, push: pt(0, up ? -1 : 1) });
+      continue;
+    }
     const t = add(p, mul(len2(out), 13));
-    s.label(t.x, t.y, st.label ? `${st.id}: ${st.label}` : st.id, { size: SMALL, bold: !st.label, push: out, anchor: st.label ? (out.x < -0.3 ? 'end' : 'start') : 'middle' });
+    s.label(t.x, t.y, st.id, { size: SMALL, bold: true, push: out });
   }
 }
 
