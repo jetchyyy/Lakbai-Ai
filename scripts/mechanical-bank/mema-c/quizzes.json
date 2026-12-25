@@ -1,0 +1,664 @@
+[
+ {
+  "id": "mema-155",
+  "question": "A supplier of boiler tubes offers credit at a nominal rate of $24\\%$ per year compounded quarterly. What effective annual rate is the plant really paying?",
+  "options": [
+   "$24.00\\%$",
+   "$26.82\\%$",
+   "$25.44\\%$",
+   "$26.25\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $r=24\\%$, $m=4$\nFormula: $i_e=(1+r/m)^m-1$\nSubstitution: $i_e=(1+0.06)^4-1$\nAnswer: $i_e$ is $26.25\\%$.\n$24.00\\%$ is the nominal rate taken as effective. $26.82\\%$ compounds monthly instead of quarterly. $25.44\\%$ compounds semiannually instead of quarterly.",
+  "difficulty": "easy",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: effective rate of interest",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-156",
+  "question": "A plant deposits its energy savings in an account earning $8\\%$ per year compounded continuously. How long will a single deposit take to triple?",
+  "options": [
+   "$8.66\\text{ years}$",
+   "$25.00\\text{ years}$",
+   "$14.27\\text{ years}$",
+   "$13.73\\text{ years}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $r=0.08$, $F/P=3$\nFormula: $F=Pe^{rt}$, so $t=\\ln(F/P)/r$\nSubstitution: $t=\\ln 3/0.08$\nAnswer: $t$ is $13.73\\text{ years}$.\n$14.27\\text{ years}$ compounds once a year instead of continuously. $25.00\\text{ years}$ uses simple interest, $2P=Prt$. $8.66\\text{ years}$ is the time to double, not to triple.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: continuous compounding",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-157",
+  "question": "A lender must quote a nominal rate compounded monthly that is equivalent to an effective rate of $30\\%$ per year. What nominal annual rate should it quote?",
+  "options": [
+   "$26.53\\%$",
+   "$30.00\\%$",
+   "$27.12\\%$",
+   "$34.49\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $i_e=0.30$, $m=12$\nFormula: $r=m\\left[(1+i_e)^{1/m}-1\\right]$\nSubstitution: $r=12(1.30^{1/12}-1)$\nAnswer: $r$ is $26.53\\%$.\n$30.00\\%$ quotes the effective rate as if it were nominal. $34.49\\%$ treats $30\\%$ as nominal and finds its effective rate, the reverse conversion. $27.12\\%$ uses quarterly compounding.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: nominal and effective rates",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-158",
+  "question": "A shop discounts a one-year note of ₱250,000 at a bank that charges a discount rate of $12\\%$ per year, taken in advance. What effective rate of interest does the shop pay?",
+  "options": [
+   "$12.00\\%$",
+   "$10.71\\%$",
+   "$13.64\\%$",
+   "$15.79\\%$"
+  ],
+  "answer": 2,
+  "explanation": "Given: discount rate $d=0.12$, $t=1$ year\nFormula: $i=\\dfrac{d}{1-d}$, interest divided by the money actually received\nSubstitution: proceeds $=250{,}000(0.88)=220{,}000$; interest $=30{,}000$; $i=30{,}000/220{,}000$\nAnswer: $i$ is $13.64\\%$.\n$12.00\\%$ is the discount rate itself. $15.79\\%$ deducts the discount twice from the face before dividing. $10.71\\%$ is $d/(1+d)$, the conversion run the wrong way.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: bank discount",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-159",
+  "question": "A ₱3,000,000 package boiler is bought with a loan repaid in equal payments at the end of each month for $5$ years at $12\\%$ compounded monthly. What is the monthly payment?",
+  "options": [
+   "₱69,352",
+   "₱50,000",
+   "₱66,733",
+   "₱80,000"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P=₱3{,}000{,}000$, $i=1\\%$ per month, $n=60$\nFormula: $A=\\dfrac{Pi}{1-(1+i)^{-n}}$\nSubstitution: $A=\\dfrac{3{,}000{,}000(0.01)}{1-1.01^{-60}}$\nAnswer: $A$ is ₱66,733.\n₱69,352 finds a yearly payment at $12\\%$ and divides it by $12$. ₱80,000 adds simple interest to the principal and spreads it evenly. ₱50,000 divides the price by $60$ and ignores interest.",
+  "difficulty": "easy",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: ordinary annuity",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-160",
+  "question": "A ₱1,800,000 loan for a chiller is repaid in $36$ equal end-of-month payments at $1\\%$ per month. What balance is still owed right after the 15th payment?",
+  "options": [
+   "₱903,214",
+   "₱1,050,000",
+   "₱1,127,379",
+   "₱828,933"
+  ],
+  "answer": 2,
+  "explanation": "Given: $P=₱1{,}800{,}000$, $i=0.01$, $n=36$, $15$ payments made\nFormula: $A=\\dfrac{Pi}{1-(1+i)^{-n}}$; balance = present worth of the payments left\nSubstitution: $A=₱59{,}785.76$; balance $=A\\dfrac{1-1.01^{-21}}{0.01}$\nAnswer: The balance is ₱1,127,379.\n₱903,214 subtracts the payments from the principal and ignores interest. ₱1,050,000 reduces the principal in straight-line fashion. ₱828,933 discounts the $15$ payments already made instead of the $21$ left.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: loan balance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-161",
+  "question": "A ₱600,000 loan is repaid by $24$ equal end-of-month payments at $1.5\\%$ per month. How much of the 9th payment goes to reduce the principal?",
+  "options": [
+   "₱23,605",
+   "₱25,000",
+   "₱6,349",
+   "₱20,954"
+  ],
+  "answer": 0,
+  "explanation": "Given: $P=₱600{,}000$, $i=0.015$, $n=24$\nFormula: principal part $=A-iB_8$, where $B_8$ is the present worth of the last $16$ payments\nSubstitution: $A=₱29{,}954.46$, $B_8=₱423{,}294.40$, interest $=₱6{,}349.42$\nAnswer: The principal part is ₱23,605.\n₱6,349 is the interest part of the same payment. ₱20,954 charges interest on the original loan, which gives the principal part of the first payment. ₱25,000 is the loan divided equally over $24$ months.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: interest and principal parts of a payment",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-162",
+  "question": "A firm leases a standby generator for ₱45,000 per month, payable at the start of each month, for $2$ years. At $2.5\\%$ per month, what is the present worth of the lease?",
+  "options": [
+   "₱804,824",
+   "₱824,945",
+   "₱1,080,000",
+   "₱1,455,707"
+  ],
+  "answer": 1,
+  "explanation": "Given: $A=₱45{,}000$, $i=0.025$, $n=24$, payments in advance\nFormula: $P=A\\dfrac{1-(1+i)^{-n}}{i}(1+i)$\nSubstitution: $P=45{,}000(17.8850)(1.025)$\nAnswer: $P$ is ₱824,945.\n₱804,824 treats the payments as made at the end of each month. ₱1,080,000 adds the payments with no discounting. ₱1,455,707 is a future worth, not a present worth.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: annuity due",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-163",
+  "question": "A heat recovery project will save ₱200,000 at the end of each year from year $4$ through year $10$, with no saving before that. At $10\\%$ per year, what is the present worth of the savings?",
+  "options": [
+   "₱665,039",
+   "₱973,684",
+   "₱731,543",
+   "₱801,642"
+  ],
+  "answer": 2,
+  "explanation": "Given: $A=₱200{,}000$ in years $4$ to $10$ ($7$ payments), $i=0.10$\nFormula: $P=A\\dfrac{1-(1+i)^{-7}}{i}(1+i)^{-3}$\nSubstitution: $P=200{,}000(4.8684)(1.1)^{-3}$\nAnswer: $P$ is ₱731,543.\n₱665,039 discounts $4$ periods although the annuity formula already places the value at the end of year $3$. ₱973,684 does not discount back to today. ₱801,642 counts $8$ payments from year $4$ to year $10$ instead of $7$.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: deferred annuity",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-164",
+  "question": "A donor endows a university power laboratory: ₱120,000 is needed at the end of every year forever for upkeep, plus ₱500,000 at the end of every $5$th year forever for overhaul. At $8\\%$ per year, how large must the endowment be?",
+  "options": [
+   "₱2,565,353",
+   "₱1,840,292",
+   "₱2,750,000",
+   "₱7,750,000"
+  ],
+  "answer": 0,
+  "explanation": "Given: $A=₱120{,}000$ yearly, $R=₱500{,}000$ every $5$ years, $i=0.08$\nFormula: $P=\\dfrac{A}{i}+\\dfrac{R}{(1+i)^5-1}$\nSubstitution: $P=1{,}500{,}000+\\dfrac{500{,}000}{0.46933}$\nAnswer: $P$ is ₱2,565,353.\n₱7,750,000 treats the overhaul as a yearly cost. ₱2,750,000 spreads the overhaul as ₱100,000 a year with no interest on the fund. ₱1,840,292 provides for only the first overhaul.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: perpetuity",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-165",
+  "question": "A water pump costs ₱400,000, must be replaced at the same price every $8$ years, has a salvage value of ₱50,000 at each replacement and costs ₱30,000 a year to run. At $10\\%$, what is its capitalized cost?",
+  "options": [
+   "₱706,054",
+   "₱1,049,776",
+   "₱1,006,054",
+   "₱1,137,500"
+  ],
+  "answer": 2,
+  "explanation": "Given: $FC=₱400{,}000$, $SV=₱50{,}000$, $k=8$, $OM=₱30{,}000$, $i=0.10$\nFormula: $CC=FC+\\dfrac{FC-SV}{(1+i)^k-1}+\\dfrac{OM}{i}$\nSubstitution: $CC=400{,}000+\\dfrac{350{,}000}{1.14359}+300{,}000$\nAnswer: $CC$ is ₱1,006,054.\n₱1,049,776 ignores the salvage value at each replacement. ₱706,054 leaves out the running cost. ₱1,137,500 spreads the replacement cost evenly over $8$ years with no interest.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: capitalized cost",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-166",
+  "question": "Maintenance of a diesel engine costs ₱60,000 at the end of year $1$ and rises by ₱15,000 each year after that through year $6$. At $12\\%$ per year, what is the present worth of the maintenance?",
+  "options": [
+   "₱380,637",
+   "₱308,356",
+   "₱396,711",
+   "₱555,040"
+  ],
+  "answer": 0,
+  "explanation": "Given: base $A=₱60{,}000$, $G=₱15{,}000$, $n=6$, $i=0.12$\nFormula: $P=A\\,(P/A)+G\\,(P/G)$, with $(P/G)=\\dfrac{1}{i}\\left[\\dfrac{1-(1+i)^{-n}}{i}-\\dfrac{n}{(1+i)^n}\\right]$\nSubstitution: $(P/A)=4.1114$, $(P/G)=8.9302$\nAnswer: $P$ is ₱380,637.\n₱308,356 treats the gradient as a second uniform series. ₱396,711 starts the increase one year early. ₱555,040 uses the last year's cost, ₱135,000, every year.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: arithmetic gradient",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-167",
+  "question": "A plant's electricity bill for its compressors is ₱500,000 at the end of year $1$ and escalates $6\\%$ each year. With money worth $10\\%$, what is the present worth of $8$ years of bills?",
+  "options": [
+   "₱3,205,726",
+   "₱2,667,463",
+   "₱3,398,070",
+   "₱3,636,364"
+  ],
+  "answer": 0,
+  "explanation": "Given: $A_1=₱500{,}000$, $g=0.06$, $i=0.10$, $n=8$\nFormula: $P=A_1\\dfrac{1-\\left(\\frac{1+g}{1+i}\\right)^n}{i-g}$\nSubstitution: $P=500{,}000\\dfrac{1-(1.06/1.10)^8}{0.04}$\nAnswer: $P$ is ₱3,205,726.\n₱2,667,463 ignores the escalation. ₱3,398,070 escalates the first year's bill as well. ₱3,636,364 adds eight equal bills and discounts them as one amount after a year.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: geometric gradient",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-168",
+  "question": "A cooling tower will need ₱900,000 worth of new fill in $6$ years. What equal end-of-year deposit into a fund earning $7\\%$ will provide it?",
+  "options": [
+   "₱188,816",
+   "₱125,816",
+   "₱117,585",
+   "₱150,000"
+  ],
+  "answer": 1,
+  "explanation": "Given: $F=₱900{,}000$, $i=0.07$, $n=6$\nFormula: $A=\\dfrac{Fi}{(1+i)^n-1}$\nSubstitution: $A=\\dfrac{900{,}000(0.07)}{1.07^6-1}$\nAnswer: $A$ is ₱125,816.\n₱150,000 ignores the interest the fund earns. ₱188,816 uses the capital recovery factor, which repays a present loan. ₱117,585 assumes the deposits are made at the start of each year.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: sinking fund",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-169",
+  "question": "A technician saves ₱8,000 at the end of each month in a fund paying $0.6\\%$ per month. After how many deposits will the fund first be worth at least ₱400,000?",
+  "options": [
+   "60 deposits",
+   "50 deposits",
+   "24 deposits",
+   "44 deposits"
+  ],
+  "answer": 3,
+  "explanation": "Given: $A=₱8{,}000$, $i=0.006$, $F=₱400{,}000$\nFormula: $F=A\\dfrac{(1+i)^n-1}{i}$, so $n=\\dfrac{\\ln(1+Fi/A)}{\\ln(1+i)}$\nSubstitution: $n=\\ln(1.3)/\\ln(1.006)=43.86$, rounded up\nAnswer: The fund passes the target at 44 deposits.\n50 deposits divides ₱400,000 by ₱8,000 and ignores interest, rounding up. 60 deposits uses the present worth formula, $400{,}000=A(1-(1+i)^{-n})/i$. 24 deposits uses $6\\%$ per month instead of $0.6\\%$.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: number of periods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-170",
+  "question": "A contractor owes ₱100,000 due at the end of year $2$ and ₱150,000 due at the end of year $5$. Money is worth $10\\%$ per year. What single payment at the end of year $3$ settles both debts?",
+  "options": [
+   "₱233,967",
+   "₱272,409",
+   "₱222,697",
+   "₱250,000"
+  ],
+  "answer": 0,
+  "explanation": "Given: ₱100,000 at year $2$, ₱150,000 at year $5$, $i=0.10$, focal date year $3$\nFormula: move each sum to year $3$ with $(1+i)^{n}$\nSubstitution: $X=100{,}000(1.1)+150{,}000(1.1)^{-2}$\nAnswer: $X$ is ₱233,967.\n₱250,000 adds the amounts without regard to their dates. ₱222,697 discounts the later debt three years instead of two. ₱272,409 moves each debt in the wrong direction.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: equivalence of payments",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-171",
+  "question": "A chiller costs ₱1,200,000 installed, has a salvage value of ₱200,000 and a life of $10$ years. Using straight-line depreciation, what is its book value at the end of year $6$?",
+  "options": [
+   "₱800,000",
+   "₱400,000",
+   "₱480,000",
+   "₱600,000"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C=₱1{,}200{,}000$, $S=₱200{,}000$, $n=10$, $m=6$\nFormula: $BV=C-m\\dfrac{C-S}{n}$\nSubstitution: $BV=1{,}200{,}000-6(100{,}000)$\nAnswer: $BV$ is ₱600,000.\n₱480,000 ignores the salvage value. ₱400,000 is the depreciable amount still to be written off, without adding back the salvage value. ₱800,000 is the book value after only $4$ years.",
+  "difficulty": "easy",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: straight-line depreciation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-172",
+  "question": "A forklift costs ₱800,000, has a salvage value of ₱80,000 after $8$ years and is depreciated by the sinking fund method at $8\\%$. What is its book value after $4$ years?",
+  "options": [
+   "₱529,237",
+   "₱440,000",
+   "₱494,978",
+   "₱305,022"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C=₱800{,}000$, $S=₱80{,}000$, $n=8$, $i=0.08$\nFormula: $d=\\dfrac{(C-S)i}{(1+i)^n-1}$; $BV=C-d\\dfrac{(1+i)^m-1}{i}$\nSubstitution: $d=₱67{,}690.63$; total depreciation after $4$ years $=₱305{,}021.55$\nAnswer: $BV$ is ₱494,978.\n₱529,237 subtracts four deposits and ignores the interest they earn. ₱440,000 uses straight-line depreciation. ₱305,022 is the total depreciation, not the book value.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: sinking fund depreciation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-173",
+  "question": "A milling machine costs ₱650,000 with a salvage value of ₱50,000 and a life of $8$ years. By the sum-of-the-years-digits method, what is the depreciation charge for year $3$?",
+  "options": [
+   "₱75,000",
+   "₱100,000",
+   "₱50,000",
+   "₱108,333"
+  ],
+  "answer": 1,
+  "explanation": "Given: $C=₱650{,}000$, $S=₱50{,}000$, $n=8$\nFormula: $d_m=\\dfrac{n-m+1}{n(n+1)/2}(C-S)$\nSubstitution: $d_3=\\dfrac{6}{36}(600{,}000)$\nAnswer: $d_3$ is ₱100,000.\n₱50,000 uses the year number $3$ as the digit instead of the remaining life. ₱108,333 applies the fraction to the first cost. ₱75,000 is the straight-line charge.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: sum-of-the-years-digits method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-174",
+  "question": "A gas turbine auxiliary costs ₱1,000,000 and will be worth ₱100,000 after $10$ years. Using the constant-percentage declining balance method, what is its book value after $4$ years?",
+  "options": [
+   "₱601,893",
+   "₱409,600",
+   "₱398,107",
+   "₱640,000"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C=₱1{,}000{,}000$, $S=₱100{,}000$, $n=10$, $m=4$\nFormula: $k=1-(S/C)^{1/n}$, $BV_m=C(1-k)^m$\nSubstitution: $k=0.20567$; $BV_4=1{,}000{,}000(0.1)^{4/10}$\nAnswer: $BV_4$ is ₱398,107.\n₱640,000 is straight-line book value. ₱409,600 uses the double declining rate $2/n=20\\%$. ₱601,893 is the total depreciation, not the book value.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: declining balance (Matheson) method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-175",
+  "question": "A welding positioner costs ₱500,000, has an estimated salvage value of ₱40,000 and a life of $8$ years. By the double declining balance method, what is its book value after $3$ years?",
+  "options": [
+   "₱327,500",
+   "₱334,961",
+   "₱210,938",
+   "₱194,062"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C=₱500{,}000$, $n=8$, $m=3$\nFormula: rate $=2/n=0.25$; $BV_m=C(1-2/n)^m$, and salvage is not subtracted first\nSubstitution: $BV_3=500{,}000(0.75)^3$\nAnswer: $BV_3$ is ₱210,938.\n₱194,062 subtracts the salvage value before applying the rate. ₱334,961 uses the rate $1/n$ instead of $2/n$. ₱327,500 is straight-line book value.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: double declining balance method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-176",
+  "question": "A punch press costs ₱900,000, is expected to make $420\\,000$ parts in its life and then be worth ₱60,000. It made $70\\,000$ parts in year $1$ and $90\\,000$ in year $2$. What is its book value after year $2$?",
+  "options": [
+   "₱720,000",
+   "₱580,000",
+   "₱557,143",
+   "₱320,000"
+  ],
+  "answer": 1,
+  "explanation": "Given: $C=₱900{,}000$, $S=₱60{,}000$, life $420\\,000$ parts, produced $160\\,000$\nFormula: rate $=\\dfrac{C-S}{\\text{total output}}$; $BV=C-\\text{rate}\\times\\text{output}$\nSubstitution: rate $=₱2$ per part; $BV=900{,}000-2(160{,}000)$\nAnswer: $BV$ is ₱580,000.\n₱320,000 is the accumulated depreciation. ₱557,143 ignores the salvage value. ₱720,000 deducts only the second year's parts.",
+  "difficulty": "easy",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: units-of-output depreciation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-177",
+  "question": "A compressor costs ₱420,000, has a salvage value of ₱42,000 and a life of $6$ years. After $2$ years, by how much does its straight-line book value exceed its sum-of-the-years-digits book value?",
+  "options": [
+   "₱45,000",
+   "₱80,000",
+   "₱222,000",
+   "₱72,000"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C=₱420{,}000$, $S=₱42{,}000$, $n=6$\nFormula: SL: $BV=C-2(C-S)/6$; SYD: $BV=C-(C-S)(6+5)/21$\nSubstitution: SL $=420{,}000-126{,}000=294{,}000$; SYD $=420{,}000-198{,}000=222{,}000$\nAnswer: The difference is ₱72,000.\n₱80,000 ignores the salvage value in both methods. ₱45,000 is the difference in the first year's charges only. ₱222,000 is the SYD book value itself.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: comparing depreciation methods",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-178",
+  "question": "Pump A costs ₱350,000, runs for ₱90,000 a year, and lasts $6$ years with ₱30,000 salvage. Pump B costs ₱600,000, runs for ₱55,000 a year, and lasts $12$ years with ₱60,000 salvage. At $12\\%$, by how much is B's annual cost lower than A's?",
+  "options": [
+   "₱22,056",
+   "₱23,267",
+   "₱24,477",
+   "₱43,333"
+  ],
+  "answer": 0,
+  "explanation": "Given: A: $350{,}000$, $90{,}000$/yr, $6$ yr, salvage $30{,}000$; B: $600{,}000$, $55{,}000$/yr, $12$ yr, salvage $60{,}000$; $i=12\\%$\nFormula: $AC=FC\\,(A/P)-SV\\,(A/F)+OM$\nSubstitution: $AC_A=₱171{,}432.23$; $AC_B=₱149{,}375.88$\nAnswer: B is cheaper by ₱22,056 a year.\n₱23,267 ignores both salvage values. ₱24,477 adds the salvage recovery as a cost instead of subtracting it. ₱43,333 divides the net cost by the life and ignores interest.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: annual cost method, unequal lives",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-179",
+  "question": "A screw compressor costs ₱750,000, costs ₱120,000 a year to run, needs a ₱100,000 overhaul at the end of year $4$ and sells for ₱90,000 at the end of year $8$. At $10\\%$, what is its present worth of cost?",
+  "options": [
+   "₱1,458,492",
+   "₱1,416,507",
+   "₱1,348,205",
+   "₱1,500,478"
+  ],
+  "answer": 1,
+  "explanation": "Given: $FC=750{,}000$, $OM=120{,}000$, overhaul $100{,}000$ at year $4$, salvage $90{,}000$ at year $8$, $i=10\\%$\nFormula: $PW=FC+OM\\,(P/A,10\\%,8)+\\dfrac{100{,}000}{1.1^4}-\\dfrac{90{,}000}{1.1^8}$\nSubstitution: $(P/A)=5.33493$\nAnswer: $PW$ is ₱1,416,507.\n₱1,500,478 adds the salvage value as a cost. ₱1,348,205 leaves out the overhaul. ₱1,458,492 leaves out the salvage value.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: present worth of cost",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-180",
+  "question": "A ₱2,000,000 cogeneration unit has a ₱200,000 salvage value after $10$ years. It earns ₱720,000 a year against ₱310,000 of expenses without depreciation. With sinking fund depreciation at $8\\%$, what is the rate of return on the investment?",
+  "options": [
+   "$14.29\\%$",
+   "$7.09\\%$",
+   "$11.50\\%$",
+   "$20.50\\%$"
+  ],
+  "answer": 0,
+  "explanation": "Given: investment ₱2,000,000, salvage ₱200,000, $n=10$, net receipts ₱410,000\nFormula: $ROR=\\dfrac{\\text{receipts}-\\text{expenses}-d}{\\text{investment}}$, $d=\\dfrac{(C-S)i}{(1+i)^n-1}$\nSubstitution: $d=₱124{,}253.08$; profit $=₱285{,}746.92$\nAnswer: $ROR$ is $14.29\\%$.\n$11.50\\%$ charges straight-line depreciation. $20.50\\%$ leaves depreciation out. $7.09\\%$ charges capital recovery, which already includes interest on the capital.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: rate of return on investment",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-181",
+  "question": "A ₱500,000 economizer is expected to save ₱120,000, ₱150,000, ₱180,000 and ₱200,000 in years $1$ to $4$, received evenly through each year. What is the simple payback period?",
+  "options": [
+   "$3.96\\text{ years}$",
+   "$3.25\\text{ years}$",
+   "$3.08\\text{ years}$",
+   "$4.17\\text{ years}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: ₱500,000 investment; savings $120$, $150$, $180$, $200$ thousand\nFormula: add savings until the investment is recovered; no interest\nSubstitution: after $3$ years ₱450,000 is recovered, ₱50,000 remains, $50{,}000/200{,}000=0.25$\nAnswer: Payback is $3.25\\text{ years}$.\n$3.08\\text{ years}$ divides by the average of the four savings. $3.96\\text{ years}$ is the discounted payback at $10\\%$, which simple payback does not use. $4.17\\text{ years}$ divides by the first year's saving only.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: payback period",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-182",
+  "question": "A city waste-to-energy plant costs ₱5,000,000 with $20$-year life and no salvage. Yearly it gives ₱1,100,000 of benefits, causes ₱100,000 of disbenefits and costs ₱200,000 to run. At $8\\%$, what is the conventional benefit-cost ratio?",
+  "options": [
+   "1.41",
+   "1.57",
+   "2.22",
+   "1.36"
+  ],
+  "answer": 0,
+  "explanation": "Given: $FC=5{,}000{,}000$, $n=20$, $i=8\\%$, benefits $1{,}100{,}000$, disbenefits $100{,}000$, $OM=200{,}000$\nFormula: conventional $B/C=\\dfrac{B-D}{FC\\,(A/P)+OM}$\nSubstitution: capital recovery $=₱509{,}261.04$; $B/C=1{,}000{,}000/(509{,}261+200{,}000)$\nAnswer: $B/C$ is 1.41.\n1.36 puts the disbenefits in the denominator as a cost. 2.22 spreads the first cost evenly and ignores interest. 1.57 is the modified ratio, which moves the running cost to the numerator.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: benefit-cost ratio",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-183",
+  "question": "An old pump bought for ₱200,000 has a book value of ₱100,000 but sells for ₱60,000 today. Kept $4$ more years it costs ₱70,000 a year to run and then sells for ₱10,000. At $10\\%$, what equivalent annual cost should be used for keeping it?",
+  "options": [
+   "₱88,928",
+   "₱86,774",
+   "₱99,392",
+   "₱130,939"
+  ],
+  "answer": 1,
+  "explanation": "Given: present market value ₱60,000, $4$ years, salvage ₱10,000, running cost ₱70,000, $i=10\\%$\nFormula: $AC=MV\\,(A/P)-SV\\,(A/F)+OM$; what was paid and the book value are sunk\nSubstitution: $AC=60{,}000(0.31547)-10{,}000(0.21547)+70{,}000$\nAnswer: $AC$ is ₱86,774.\n₱130,939 charges the original price. ₱99,392 charges the book value. ₱88,928 leaves out the salvage value at the end.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: replacement analysis (defender and challenger)",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-184",
+  "question": "A shop making pipe flanges has fixed costs of ₱1,200,000 a year and a variable cost of ₱180 per flange. Flanges sell at ₱420 each. How many must be sold in a year to break even?",
+  "options": [
+   "5,000 flanges",
+   "2,000 flanges",
+   "2,857 flanges",
+   "6,667 flanges"
+  ],
+  "answer": 0,
+  "explanation": "Given: $F=₱1{,}200{,}000$, $p=₱420$, $v=₱180$\nFormula: $Q=\\dfrac{F}{p-v}$\nSubstitution: $Q=1{,}200{,}000/240$\nAnswer: $Q$ is 5,000 flanges.\n2,857 flanges divides by the price and ignores the variable cost. 6,667 flanges divides by the variable cost. 2,000 flanges adds the price and variable cost instead of subtracting.",
+  "difficulty": "easy",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: break-even analysis",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-185",
+  "question": "Fixed costs of a valve line are ₱900,000 a year; each valve sells for ₱850 and costs ₱400 in variable cost. With a $25\\%$ income tax, how many valves give an after-tax profit of at least ₱450,000?",
+  "options": [
+   "3,334 valves",
+   "3,000 valves",
+   "2,000 valves",
+   "3,250 valves"
+  ],
+  "answer": 0,
+  "explanation": "Given: $F=₱900{,}000$, $p-v=₱450$, tax $25\\%$, target after tax ₱450,000\nFormula: $(p-v)Q-F=\\dfrac{\\text{after-tax profit}}{1-t}$\nSubstitution: before-tax profit $=600{,}000$; $Q=1{,}500{,}000/450=3333.3$, rounded up\nAnswer: $Q$ is 3,334 valves.\n3,000 valves takes the target as a before-tax profit. 3,250 valves raises the target by $25\\%$ instead of dividing by $0.75$. 2,000 valves is only the break-even volume.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: break-even with target profit",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-186",
+  "question": "A bushing can be made on a turret lathe with a ₱3,000 setup and ₱45 per piece, or on a CNC lathe with a ₱15,000 setup and ₱15 per piece. At what lot size do the two cost the same?",
+  "options": [
+   "600 pieces",
+   "200 pieces",
+   "1,000 pieces",
+   "400 pieces"
+  ],
+  "answer": 3,
+  "explanation": "Given: turret: $3{,}000+45Q$; CNC: $15{,}000+15Q$\nFormula: set the total costs equal\nSubstitution: $3{,}000+45Q=15{,}000+15Q$, so $30Q=12{,}000$\nAnswer: $Q$ is 400 pieces.\n200 pieces adds the unit costs instead of subtracting them. 600 pieces adds the setup costs instead of subtracting them. 1,000 pieces divides the CNC setup by its unit cost.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: choosing between two processes",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-187",
+  "question": "A machine costs ₱400,000. Resale values at ends of years $1$, $2$, $3$ are ₱280,000, ₱200,000 and ₱140,000; operating costs in those years are ₱60,000, ₱80,000 and ₱150,000. At $10\\%$, what is its lowest equivalent uniform annual cost?",
+  "options": [
+   "₱220,000",
+   "₱204,762",
+   "₱212,387",
+   "₱183,333"
+  ],
+  "answer": 1,
+  "explanation": "Given: first cost ₱400,000; resale $280$, $200$, $140$ thousand; operating $60$, $80$, $150$ thousand; $i=10\\%$\nFormula: $EUAC_n=P\\,(A/P,n)-S_n(A/F,n)+\\left(\\sum OM_k(1.1)^{-k}\\right)(A/P,n)$\nSubstitution: $EUAC_1=₱220{,}000$, $EUAC_2=₱204{,}762$, $EUAC_3=₱212{,}387$\nAnswer: The lowest is ₱204,762, keeping it $2$ years.\n₱220,000 is the cost of keeping it one year. ₱212,387 is the cost of keeping it three years. ₱183,333 averages the three-year costs without interest.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: economic service life",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-188",
+  "question": "A heat exchanger costs ₱500,000 today and its price rises $8\\%$ a year. How much must be deposited now, at $14\\%$ a year, to buy it $6$ years from now?",
+  "options": [
+   "₱352,480",
+   "₱793,437",
+   "₱361,479",
+   "₱227,793"
+  ],
+  "answer": 2,
+  "explanation": "Given: present price ₱500,000, inflation $8\\%$, interest $14\\%$, $n=6$\nFormula: future price $=C(1+f)^n$; deposit $=$ future price$/(1+i)^n$\nSubstitution: future price $=₱793{,}437.16$; divide by $1.14^6$\nAnswer: Deposit ₱361,479.\n₱227,793 ignores the price rise. ₱793,437 is the future price with no discounting. ₱352,480 discounts at the simple difference $14\\%-8\\%$.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: inflation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-189",
+  "question": "A machine shop has cash ₱200,000, receivables ₱300,000, inventory ₱500,000, prepaid rent ₱50,000, current liabilities ₱400,000 and a long-term loan of ₱600,000. What is its acid-test (quick) ratio?",
+  "options": [
+   "1.25",
+   "2.62",
+   "1.38",
+   "0.50"
+  ],
+  "answer": 0,
+  "explanation": "Given: quick assets are cash and receivables, ₱500,000; current liabilities ₱400,000\nFormula: quick ratio $=\\dfrac{\\text{cash}+\\text{receivables}}{\\text{current liabilities}}$\nSubstitution: $500{,}000/400{,}000$\nAnswer: The ratio is 1.25.\n2.62 is the current ratio, which keeps inventory and prepaid rent. 1.38 counts prepaid rent as a quick asset. 0.50 adds the long-term loan to the liabilities.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: financial ratios",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-190",
+  "question": "A plant paid ₱300,000 last year for a study of a new boiler. It is now deciding whether to buy the boiler. How should the ₱300,000 enter the analysis?",
+  "options": [
+   "Deducted from the yearly fuel savings",
+   "Left out, as money already spent",
+   "Spread as a yearly cost over its life",
+   "Added to the first cost of the boiler"
+  ],
+  "answer": 1,
+  "explanation": "The payment is a sunk cost: it is the same whether the boiler is bought or not, so it cannot change the choice. Adding it to the first cost, spreading it over the life or deducting it from savings would each charge the boiler for money that no decision can now recover.",
+  "difficulty": "easy",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: relevant cash flows",
+  "category": "theory"
+ },
+ {
+  "id": "mema-191",
+  "question": "Two exclusive projects both beat the $12\\%$ minimum rate. Small A returns $25\\%$; larger B returns $20\\%$, and the extra investment in B over A returns $16\\%$. Which should be chosen?",
+  "options": [
+   "A, because the extra money earns less than A does",
+   "B, because the extra money still earns more than 12%",
+   "Both, since each of them earns more than the minimum",
+   "A, because its own rate of return is higher than B's"
+  ],
+  "answer": 1,
+  "explanation": "For mutually exclusive choices, compare the increment: B's extra investment earns $16\\%$, above the $12\\%$ minimum, so B is chosen. Picking A for its higher own rate, or because the increment earns less than A, ranks by percentage and gives up earnings above the minimum. Both cannot be taken because the projects exclude each other.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: rate of return among mutually exclusive choices",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mema-192",
+  "question": "A ₱1,000,000 bond pays $10\\%$ interest once a year and is redeemed at face value after $8$ years. What price gives a buyer a yield of $12\\%$ a year?",
+  "options": [
+   "₱1,000,000",
+   "₱496,764",
+   "₱900,647",
+   "₱937,376"
+  ],
+  "answer": 2,
+  "explanation": "Given: face ₱1,000,000, coupon $10\\%$ so ₱100,000 a year, $n=8$, yield $12\\%$\nFormula: price $=rF\\,(P/A,12\\%,8)+F/(1.12)^8$\nSubstitution: price $=100{,}000(4.96764)+1{,}000{,}000/1.12^8$\nAnswer: The price is ₱900,647.\n₱1,000,000 is the face value, which is right only if the yield equals the coupon rate. ₱496,764 values the interest payments and omits the redemption. ₱937,376 discounts the interest at the coupon rate instead of the yield.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: bond valuation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mema-193",
+  "question": "A ₱1,500,000 heat recovery unit saves ₱500,000 a year and costs ₱100,000 a year to maintain. It is depreciated straight-line over $5$ years with no salvage, and income tax is $25\\%$. What is the yearly after-tax cash flow?",
+  "options": [
+   "₱300,000",
+   "₱75,000",
+   "₱400,000",
+   "₱375,000"
+  ],
+  "answer": 3,
+  "explanation": "Given: savings ₱500,000, maintenance ₱100,000, depreciation ₱300,000, tax $25\\%$\nFormula: $CF=(S-O)-t(S-O-d)$\nSubstitution: before-tax flow ₱400,000; tax $=0.25(100{,}000)=25{,}000$\nAnswer: $CF$ is ₱375,000.\n₱300,000 taxes the whole operating saving without the depreciation shield. ₱75,000 is the net income after tax, which still has depreciation deducted. ₱400,000 ignores income tax.",
+  "difficulty": "medium",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: after-tax cash flow",
+  "category": "problem",
+  "math": true
+ }
+]
