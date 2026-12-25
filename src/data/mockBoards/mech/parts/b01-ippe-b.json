@@ -530,5 +530,384 @@
     ]
    }
   }
+ },
+ {
+  "id": "ippe-b01-076",
+  "question": "A gas turbine peaking unit delivers less power on hot afternoons than on cool mornings at the same fuel control setting. What best explains this, and what remedy addresses it?",
+  "options": [
+   "Hot air is less dense, cutting mass flow and raising compressor work; cool the inlet air",
+   "Hot air burns less completely in the combustor, cutting gas temperature; clean the fuel nozzles",
+   "Hot air speeds up blade fouling in the turbine, cutting its efficiency; wash the turbine blades",
+   "Hot air lifts exhaust back pressure in the stack, cutting the pressure ratio; raise the stack"
+  ],
+  "answer": 0,
+  "explanation": "The compressor moves a nearly fixed volume of air, so warm thin air means less mass flow, and each kg takes more work to compress because the work grows with inlet temperature. Evaporative coolers, foggers or chillers at the inlet restore output.\nInlet temperature does not by itself spoil combustion, foul the turbine or raise back pressure in any significant way.",
+  "difficulty": "medium",
+  "topic": "Steam, gas turbine and combined cycle plants",
+  "reference": "Gas turbine ambient temperature effect",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-077",
+  "question": "A boiler burns 2,000 kg/h of fuel with an air-fuel ratio of 18 kg/kg; neglect ash. The flue gas leaves a 1.2 m diameter chimney at 200°C and 101.325 kPa absolute (R = 0.287 kJ/kg·K). To avoid downwash, good practice wants the exit velocity to be at least 1.5 times the wind speed, and the site wind is 10 m/s. By how much does the exit velocity fall short?",
+  "options": [
+   "3.15 m/s",
+   "11.9 m/s",
+   "2.49 m/s",
+   "9.71 m/s"
+  ],
+  "answer": 2,
+  "explanation": "Given: fuel 2,000 kg/h; A/F 18; D = 1.2 m; 473 K; wind 10 m/s\nFormula: m_g = (A/F + 1) m_f; ρ = P/(RT); v = m_g/(ρA); required = 1.5 × wind\nSubstitution: m_g = 38,000 kg/h; ρ = 0.7462 kg/m³; A = 1.131 m²; v = 12.51 m/s; required 15 m/s\nAnswer: 2.49 m/s short, so downwash is a risk\n3.15 m/s leaves the fuel out of the gas mass. 11.9 m/s uses the diameter as the radius. 9.71 m/s uses 200 instead of 473 K for the gas temperature.",
+  "difficulty": "medium",
+  "topic": "Piping, draft systems, lubrication and foundations",
+  "reference": "Chimney exit velocity and downwash",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "parts": [
+    {
+     "id": "f",
+     "kind": "in",
+     "at": [
+      0,
+      1
+     ],
+     "label": "Fuel 2,000 kg/h"
+    },
+    {
+     "id": "a",
+     "kind": "in",
+     "at": [
+      0,
+      0
+     ],
+     "label": "Air, A/F 18"
+    },
+    {
+     "id": "B",
+     "kind": "boiler",
+     "at": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": "S",
+     "kind": "out",
+     "at": [
+      4,
+      1
+     ],
+     "label": "Chimney 1.2 m, 200°C"
+    }
+   ],
+   "pipes": [
+    {
+     "from": "f",
+     "to": "B"
+    },
+    {
+     "from": "a",
+     "to": "B",
+     "route": "hv"
+    },
+    {
+     "from": "B",
+     "to": "S"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-b01-078",
+  "question": "A toilet room has 5 water closets and 3 urinals, and the design rate is 35 L/s of exhaust for each fixture. One circular duct carries the whole exhaust at a velocity of not more than 5 m/s. What is the smallest duct diameter?",
+  "options": [
+   "267 mm",
+   "134 mm",
+   "237 mm",
+   "211 mm"
+  ],
+  "answer": 0,
+  "explanation": "Given: 8 fixtures at 35 L/s; V = 5 m/s\nFormula: Q = n × rate; D = √(4Q/πV)\nSubstitution: Q = 0.280 m³/s; D = √(4 × 0.280/(5π))\nAnswer: 267 mm\n134 mm reports the radius as the diameter. 237 mm takes the area as D². 211 mm counts only the water closets.",
+  "difficulty": "easy",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Ventilation: toilet exhaust duct",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-079",
+  "question": "A sugar product sample weighing 5.250 g is oven dried to a constant 4.830 g. The sales contract states moisture on a dry basis (water per unit mass of dried solid). What value goes on the certificate?",
+  "options": [
+   "8.00%",
+   "7.41%",
+   "9.52%",
+   "8.70%"
+  ],
+  "answer": 3,
+  "explanation": "Given: initial 5.250 g; dried 4.830 g\nFormula: water = initial − dried; dry basis = water/dried; wet basis = water/initial\nSubstitution: water = 0.420 g; dry = 0.420/4.830 = 8.70%; wet = 0.420/5.250 = 8.00%\nAnswer: 8.70%, the dry basis the contract names\n8.00% is the wet basis. 7.41% adds the water to the initial mass before dividing. 9.52% subtracts the water twice from the dried mass.",
+  "difficulty": "easy",
+  "topic": "Dryers, cooling towers, conveyors and industrial processes",
+  "reference": "Moisture content on wet and dry basis",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-080",
+  "question": "A fire starts inside an energized motor control center. Which first action and extinguishing approach are correct?",
+  "options": [
+   "Cut off its supply at the upstream breaker, then use a carbon dioxide extinguisher",
+   "Aim a water fog at the doors at once, then cut off the supply at the upstream breaker",
+   "Keep the supply on for ventilation, then flood the cabinets with aqueous foam",
+   "Open the cabinet doors to inspect the fire, then throw water on the burning parts"
+  ],
+  "answer": 0,
+  "explanation": "Removing the electrical supply takes away the ignition source and the shock hazard, and carbon dioxide leaves no conducting or damaging residue.\nWater and aqueous foam conduct electricity. Keeping the supply on keeps the fire fed. Opening the doors lets in air and exposes the person to arcing.",
+  "difficulty": "medium",
+  "topic": "Safety, environment, controls and electrical machines",
+  "reference": "Electrical fire response (Class C)",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-081",
+  "question": "An R-22 window unit evaporates at 5°C and condenses at 35°C. Refrigerant leaves the condenser as saturated liquid at h = 243.1 kJ/kg, leaves the evaporator inside the room at h = 412.0 kJ/kg, and reaches the compressor at h = 421.0 kJ/kg after the suction line picks up heat outdoors. At 5°C, hf = 205.9 and hg = 406.9 kJ/kg. What useful cooling does each kg give the room?",
+  "options": [
+   "177.9 kJ/kg",
+   "168.9 kJ/kg",
+   "163.8 kJ/kg",
+   "201.0 kJ/kg"
+  ],
+  "answer": 1,
+  "explanation": "Given: h3 = h4 = 243.1; evaporator exit 412.0; compressor inlet 421.0 kJ/kg\nFormula: useful effect = h(leaving the room) − h4\nSubstitution: 412.0 − 243.1\nAnswer: 168.9 kJ/kg\n177.9 counts heat picked up in the outdoor suction line. 163.8 stops at saturated vapor and drops the useful superheat. 201.0 is the latent heat at 5°C, hg − hf.",
+  "difficulty": "medium",
+  "topic": "Refrigeration",
+  "reference": "R-22 cycle: useful refrigerating effect",
+  "category": "problem",
+  "figure": {
+   "type": "cycle",
+   "axes": "Ph",
+   "dome": true,
+   "states": [
+    {
+     "id": "1",
+     "x": 9.4,
+     "y": 3,
+     "label": "comp. in, 421.0"
+    },
+    {
+     "id": "e",
+     "x": 9,
+     "y": 3,
+     "label": "room exit, 412.0"
+    },
+    {
+     "id": "2",
+     "x": 9.8,
+     "y": 7
+    },
+    {
+     "id": "3",
+     "y": 7,
+     "on": "liquid",
+     "label": "243.1"
+    },
+    {
+     "id": "4",
+     "xOf": "3",
+     "y": 3
+    }
+   ],
+   "paths": [
+    {
+     "from": "4",
+     "to": "e"
+    },
+    {
+     "from": "e",
+     "to": "1"
+    },
+    {
+     "from": "1",
+     "to": "2"
+    },
+    {
+     "from": "2",
+     "to": "3"
+    },
+    {
+     "from": "3",
+     "to": "4"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-b01-082",
+  "question": "A high-pressure steam plant is designed with a reheater between the high and low pressure turbines. What is the main reason for reheating?",
+  "options": [
+   "To limit moisture at the turbine exhaust, with a small efficiency gain if the pressure is well chosen",
+   "To raise the boiler pressure the cycle can use, with the exhaust moisture left unchanged by it",
+   "To cut the condenser heat to nearly zero, with the exhaust leaving the turbine as dry superheat",
+   "To raise the average temperature of heat rejection, with the condenser load falling as a result"
+  ],
+  "answer": 0,
+  "explanation": "High boiler pressure lowers the entropy of the steam, so expansion would end very wet and erode the last blades. Reheating shifts the low pressure expansion to higher entropy and drier exhaust. Efficiency improves only slightly and only when the added heat is at a higher average temperature than the original.\nReheat does not set the boiler pressure, cannot remove the condenser rejection, and does not raise the heat rejection temperature, which is fixed by the condenser pressure.",
+  "difficulty": "hard",
+  "topic": "Steam, gas turbine and combined cycle plants",
+  "reference": "Rankine cycle: purpose of reheat",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-083",
+  "question": "A loaded inclined belt conveyor must not run backward when power fails. Which device provides this safeguard?",
+  "options": [
+   "A pull cord switch that stops the drive from either side",
+   "A holdback that lets the head pulley turn only forward",
+   "A belt scraper that strips carryback from the return run",
+   "A gravity takeup that keeps tension in the slack side"
+  ],
+  "answer": 1,
+  "explanation": "A holdback, or backstop, is a ratchet or sprag device on the head pulley or reducer that lets it turn only in the running direction, so the load cannot drag the belt backward.\nThe pull cord stops the motor but holds nothing. The scraper cleans the belt. The takeup only keeps tension.",
+  "difficulty": "medium",
+  "topic": "Dryers, cooling towers, conveyors and industrial processes",
+  "reference": "Conveyor safety devices",
+  "category": "theory"
+ },
+ {
+  "id": "ippe-b01-084",
+  "question": "A pump and motor set of 3,000 lb rests on a bedplate 60 in × 36 in. The foundation must extend 6 in beyond the bedplate on every side, and its concrete (150 lb/ft³) must weigh 3 times the machine. What depth is needed?",
+  "options": [
+   "37 in",
+   "30 in",
+   "48 in",
+   "20 in"
+  ],
+  "answer": 1,
+  "explanation": "Given: 3,000 lb; bedplate 60 × 36 in; 6 in clearance; 150 lb/ft³; factor 3\nFormula: block weight = 3 × machine; depth = volume/area\nSubstitution: footprint = 72 × 48 in = 24 ft²; weight = 9,000 lb; volume = 60 ft³; depth = 2.5 ft\nAnswer: 30 in\n37 in adds the clearance only once to each dimension. 48 in ignores the clearance. 20 in counts the machine as part of the 9,000 lb of concrete.",
+  "difficulty": "medium",
+  "topic": "Piping, draft systems, lubrication and foundations",
+  "reference": "Machine foundation sizing",
+  "category": "problem",
+  "figure": {
+   "type": "section",
+   "unit": "in",
+   "shape": {
+    "kind": "rect",
+    "b": 72,
+    "h": 48
+   },
+   "material": "plain",
+   "caption": "Foundation plan, 6 in beyond a 60 × 36 in bedplate"
+  }
+ },
+ {
+  "id": "ippe-b01-085",
+  "question": "A cooling tower serves a diesel plant whose jacket and lube coolers reject 6.0×10⁶ Btu/h to the water. Warm water reaches the tower at 104°F, the entering air wet bulb is 80°F, and the tower approach is 8°F. Using Q = 500 × gpm × range, what water circulation is required?",
+  "options": [
+   "750 gpm",
+   "500 gpm",
+   "1,500 gpm",
+   "375 gpm"
+  ],
+  "answer": 0,
+  "explanation": "Given: Q = 6.0×10⁶ Btu/h; hot water 104°F; wb 80°F; approach 8°F\nFormula: cold water = wb + approach; range = hot − cold; gpm = Q/(500 × range)\nSubstitution: cold = 88°F; range = 16°F; gpm = 6.0×10⁶/(500 × 16)\nAnswer: 750 gpm with cold water at 88°F\n500 gpm takes the range from the wet bulb (24°F). 1,500 gpm uses the approach as the range. 375 gpm takes the cold water 8°F below the wet bulb.",
+  "difficulty": "medium",
+  "topic": "Dryers, cooling towers, conveyors and industrial processes",
+  "reference": "Cooling tower range and approach",
+  "category": "problem",
+  "figure": {
+   "type": "plant",
+   "parts": [
+    {
+     "id": "E",
+     "kind": "engine",
+     "at": [
+      0,
+      1
+     ],
+     "label": "Diesel coolers"
+    },
+    {
+     "id": "T",
+     "kind": "cooling-tower",
+     "at": [
+      3,
+      1
+     ]
+    },
+    {
+     "id": "P",
+     "kind": "pump",
+     "at": [
+      2,
+      0
+     ]
+    }
+   ],
+   "pipes": [
+    {
+     "from": "E",
+     "to": "T",
+     "state": "104°F"
+    },
+    {
+     "from": "T",
+     "to": "P",
+     "route": "vh",
+     "state": "cold"
+    },
+    {
+     "from": "P",
+     "to": "E",
+     "route": "hv"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ippe-b01-086",
+  "question": "A boiler now burns a bagasse fuel. Its dry-basis ultimate analysis by mass is C 48%, H 6%, O 42%, N 0.3%, S 0.1% and ash 3.6%, and the fuel as fired is 50% moisture. Use the Dulong formula HHV = 33,820C + 144,212(H − O/8) + 9,304S in kJ/kg, with mass fractions on the as-fired basis. What is the higher heating value as fired?",
+  "options": [
+   "8,660 kJ/kg",
+   "17,320 kJ/kg",
+   "12,450 kJ/kg",
+   "7,440 kJ/kg"
+  ],
+  "answer": 0,
+  "explanation": "Given: dry C 0.48, H 0.06, O 0.42, S 0.001; moisture 0.50\nFormula: as-fired fraction = dry fraction × (1 − M); HHV by Dulong\nSubstitution: C = 0.24, H = 0.03, O = 0.21, S = 0.0005; HHV = 33,820(0.24) + 144,212(0.03 − 0.02625) + 9,304(0.0005)\nAnswer: 8,660 kJ/kg\n17,320 uses the dry basis values. 12,450 leaves out the O/8 term. 7,440 subtracts evaporation of the moisture, which belongs to a lower heating value.",
+  "difficulty": "hard",
+  "topic": "Fuels, combustion and diesel engines",
+  "reference": "Solid fuel basis conversion and Dulong formula",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-087",
+  "question": "A piggery digester serves 1,200 pigs, each giving 4 kg of manure a day. Each kg yields 0.06 m³ of biogas holding 60% methane, with a methane heating value of 35.8 MJ/m³. The plant uses 10% of its gas itself, and the rest fuels an engine-generator of 28% overall efficiency running continuously. What steady electric power is produced?",
+  "options": [
+   "20.0 kW",
+   "30.1 kW",
+   "64.4 kW",
+   "18.0 kW"
+  ],
+  "answer": 3,
+  "explanation": "Given: 1,200 pigs; 4 kg/day; 0.06 m³/kg; 60% CH4; 35.8 MJ/m³; own use 10%; η = 0.28\nFormula: CH4 = pigs × manure × yield × fraction; power = CH4 × 0.90 × LHV × η / 86,400 s\nSubstitution: biogas 288 m³/day; CH4 = 172.8; to engine 155.5 m³; energy 5,568 MJ/day; × 0.28 / 86,400\nAnswer: 18.0 kW\n20.0 ignores the plant's own use. 30.1 treats the biogas as all methane. 64.4 leaves out the efficiency.",
+  "difficulty": "hard",
+  "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+  "reference": "Biogas power",
+  "category": "problem"
+ },
+ {
+  "id": "ippe-b01-088",
+  "question": "A worker near a furnace is measured with air at 30°C, a 150 mm globe of emissivity 0.95 reading 45°C and air speed 0.8 m/s. Use tr = [(tg + 273)⁴ + 1.1×10⁸ va^0.6 (tg − ta)/(ε D^0.4)]^0.25 − 273, with D in m, and operative temperature to = 0.7 ta + 0.3 tr for this air speed. What is the operative temperature?",
+  "options": [
+   "48.8°C",
+   "41.3°C",
+   "56.4°C",
+   "34.5°C"
+  ],
+  "answer": 1,
+  "explanation": "Given: ta = 30, tg = 45°C; va = 0.8 m/s; D = 0.15 m; ε = 0.95\nFormula: mean radiant temperature from the globe, then to = 0.7ta + 0.3tr\nSubstitution: tr = 67.7°C; to = 0.7(30) + 0.3(67.7)\nAnswer: 41.3°C\n48.8 averages ta and tr equally. 56.4 swaps the two weights. 34.5 uses the globe reading as the mean radiant temperature.",
+  "difficulty": "medium",
+  "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+  "reference": "Thermal comfort: globe temperature and operative temperature",
+  "category": "problem"
  }
 ]
