@@ -177,3 +177,53 @@ def ippe_b01_033():
 def ippe_b01_035():
     fuel = 50000 * 2400 / (0.82 * 23000)
     return fuel * 24 / 6 / 1000
+
+
+def ippe_b01_039():
+    power = sqrt(3) * 460 * 58 * 0.84 / 1000
+    return 100 * 0.92 * power / 45
+
+
+def ippe_b01_040():
+    q2 = (2 * 40 - 30) / (0.012 + 2 * 0.004)
+    return 40 - 0.004 * q2
+
+
+def ippe_b01_041():
+    blocks = 80000
+    price = 11_200_000 / blocks
+    variable = (7_360_000 - 2_400_000) / blocks
+    fixed = 2_400_000 + (18_000_000 - 1_800_000) / 10
+    return fixed / (price - variable)
+
+
+def ippe_b01_046():
+    flow = (60 + 90) / (880 * 1.9 * 10) * 3600      # m3/h
+    return 1.25 * flow / 8 * 1000
+
+
+def ippe_b01_047():
+    pwb, pdb = 3.169, 4.759
+    _near(pwb, saturated(T=25)[0].P)
+    _near(pdb, saturated(T=32)[0].P)
+    pv = pwb - 0.000662 * 101.325 * (32 - 25)
+    return 100 * pv / pdb
+
+
+def ippe_b01_048():
+    h1, h2s, hc = 3214.4, 2686.3, 604.7
+    s1 = steam(P=4000, T=400)
+    _near(h1, s1.h)
+    _near(h2s, steam(P=400, s=s1.s).h)
+    _near(hc, saturated(P=400)[0].h)
+    h2 = h1 - 0.75 * (h1 - h2s)
+    return 20000 / (h2 - hc) * (h1 - h2) * 0.95 * 0.96
+
+
+def ippe_b01_049():
+    return 100 * 1_260_000 / (30 * 24) / 2600
+
+
+def ippe_b01_050():
+    flux = 2.2 * (180 - 90)
+    return flux * (9 / 12) / (1800 - 180)

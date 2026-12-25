@@ -1080,5 +1080,351 @@
     "topic": "Fuels, combustion and diesel engines",
     "reference": "Diesel engine troubleshooting",
     "category": "theory"
+  },
+  {
+    "id": "ippe-b01-039",
+    "question": "A three-phase induction motor rated $45\\text{ kW}$ draws $58\\text{ A}$ at $460\\text{ V}$ line with a power factor of $0.84$, by clamp meter. At this load its efficiency is $92\\%$. What is its percent loading against the rating?",
+    "options": [
+      "$86.3\\%$",
+      "$45.8\\%$",
+      "$94.5\\%$",
+      "$79.4\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V_L = 460$; $I_L = 58$; pf $0.84$; $\\eta = 0.92$; rating $45\\text{ kW}$\nFormula: $P_{in} = \\sqrt3 V_L I_L\\,pf$; loading $= \\eta P_{in}/P_{rated}$\nSubstitution: $P_{in} = 38.82\\text{ kW}$; output $= 35.71\\text{ kW}$; loading $= 35.71/45$\nAnswer: $79.4\\%$\n86.3% compares the input power with the output rating. 45.8% leaves out the square root of 3. 94.5% leaves out the power factor.",
+    "difficulty": "easy",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Three-phase motor input power and loading",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-040",
+    "question": "Two identical pumps in series discharge into one line. The plot shows the curve of one pump, $H = 40 - 0.004Q^2$, and the system curve, $H = 30 + 0.012Q^2$, with $H$ in m and $Q$ in L/s. At the operating point, what head does each pump develop?",
+    "options": [
+      "$30.0\\text{ m}$",
+      "$37.5\\text{ m}$",
+      "$60.0\\text{ m}$",
+      "$39.2\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: one pump $H = 40 - 0.004Q^2$; system $H = 30 + 0.012Q^2$; two in series\nFormula: series heads add at equal flow: $2(40 - 0.004Q^2) = 30 + 0.012Q^2$\nSubstitution: $50 = 0.020Q^2$, $Q = 50\\text{ L/s}$; each pump $H = 40 - 0.004(2500)$\nAnswer: $30.0\\text{ m}$\n37.5 m is the operating head of a single pump alone. 60.0 m is the combined head of both pumps. 39.2 m treats the pumps as parallel, adding flows.",
+    "difficulty": "hard",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Pumps in series and the system curve",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Flow Q (L/s)",
+      "yLabel": "Head H (m)",
+      "series": [
+        {
+          "label": "One pump",
+          "points": [
+            [
+              0,
+              40
+            ],
+            [
+              10,
+              39.6
+            ],
+            [
+              20,
+              38.4
+            ],
+            [
+              30,
+              36.4
+            ],
+            [
+              40,
+              33.6
+            ],
+            [
+              50,
+              30
+            ],
+            [
+              60,
+              25.6
+            ]
+          ]
+        },
+        {
+          "label": "System",
+          "dashed": true,
+          "points": [
+            [
+              0,
+              30
+            ],
+            [
+              10,
+              31.2
+            ],
+            [
+              20,
+              34.8
+            ],
+            [
+              30,
+              40.8
+            ],
+            [
+              40,
+              49.2
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              73.2
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b01-041",
+    "question": "A feasibility study of an ice plant gives an investment of ₱18,000,000 with ₱1,800,000 salvage value after 10 years (straight-line depreciation). At 80,000 blocks a year, revenue is ₱11,200,000 and the operating cost excluding depreciation is ₱7,360,000, of which ₱2,400,000 is fixed and the rest is proportional to output. How many blocks must be sold each year to break even?",
+    "options": [
+      "$30{,}800$ blocks",
+      "$64{,}100$ blocks",
+      "$53{,}800$ blocks",
+      "$51{,}500$ blocks"
+    ],
+    "answer": 3,
+    "explanation": "Given: investment ₱18,000,000; salvage ₱1,800,000; life $10$; revenue ₱11,200,000 and operating cost ₱7,360,000 at $80{,}000$ blocks, ₱2,400,000 fixed\nFormula: $Q_{BE} = \\dfrac{F}{p - v}$\nSubstitution: depreciation ₱1,620,000; $F =$ ₱4,020,000; $p =$ ₱140; $v = (7{,}360{,}000 - 2{,}400{,}000)/80{,}000 =$ ₱62\nAnswer: $Q_{BE} = 4{,}020{,}000/78 = 51{,}500$ blocks\n30,800 blocks leaves depreciation out of the fixed cost. 64,100 blocks treats the whole operating cost as fixed. 53,800 blocks ignores the salvage value in depreciation.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Break-even analysis with straight-line depreciation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-042",
+    "question": "Which expansion device holds a nearly constant suction superheat as the load changes, and which meters through a fixed restriction that cannot be adjusted?",
+    "options": [
+      "Low-side float valve, then capillary tube",
+      "Thermostatic expansion valve, then capillary tube",
+      "Thermostatic expansion valve, then hand valve",
+      "Capillary tube, then thermostatic expansion valve"
+    ],
+    "answer": 1,
+    "explanation": "A thermostatic expansion valve senses the temperature of the suction line and opens or closes to keep the superheat nearly constant, while a capillary tube is a fixed length of small bore. A low-side float valve holds a liquid level, not a superheat. A hand valve has a setting that the operator can change, so it is not a restriction that cannot be adjusted. Naming the capillary tube for superheat control swaps the two devices.",
+    "difficulty": "easy",
+    "topic": "Refrigeration",
+    "reference": "Refrigerant expansion devices",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-043",
+    "question": "A plant wants to measure the surface temperature of a rotating cement kiln shell from a safe distance. Which instrument suits this best?",
+    "options": [
+      "A thermocouple spot welded onto the shell surface",
+      "An infrared pyrometer aimed at the shell from a distance",
+      "A platinum resistance detector pressed onto the shell",
+      "A bimetal dial thermometer clamped around the shell"
+    ],
+    "answer": 1,
+    "explanation": "An infrared pyrometer reads the radiation the surface emits, so it needs no contact with the moving shell and can scan along its length, provided the emissivity is set correctly. A welded thermocouple and a pressed resistance detector need slip rings or wireless links and see only one spot, and the latter would be dragged off. A bimetal thermometer must touch the surface and be read at the kiln.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Temperature measurement instruments",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-044",
+    "question": "A fan must move gas carrying abrasive dust through a plant. Which impeller type suits this duty, and why?",
+    "options": [
+      "Radial blades, because they tend to clean themselves and resist wear",
+      "Backward curved blades, because their high efficiency wears them least",
+      "Forward curved blades, because their compact wheel keeps dust from settling",
+      "Airfoil blades, because their hollow section sheds abrasive particles best"
+    ],
+    "answer": 0,
+    "explanation": "Flat radial blades let particles slide off rather than build up, and they can be made heavy or lined to take abrasion, at the price of lower efficiency. Backward curved and airfoil blades are efficient in clean gas, but dust collects on them or erodes and punctures the hollow sections. Efficiency has nothing to do with wear. Forward curved wheels have many shallow cups that clog with dust.",
+    "difficulty": "medium",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Fan impeller selection",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-045",
+    "question": "A hospital operating room needs controlled humidity, filtration and no recirculated contamination from other rooms. Which air conditioning system suits it?",
+    "options": [
+      "Window units with washable filters mounted in the outer wall",
+      "A dedicated all-air unit with HEPA filters serving only that room",
+      "Fan coil units on a chilled water loop shared with the wards",
+      "Split units with ceiling cassettes recirculating room air"
+    ],
+    "answer": 1,
+    "explanation": "A dedicated air handler for the room can filter through HEPA, control temperature and humidity and take no return air from elsewhere. Window units and split cassettes have coarse filters, give poor humidity control and only recirculate. Fan coil units share a water loop harmlessly but recirculate room air through coarse filters with little humidity or ventilation control.",
+    "difficulty": "easy",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Air conditioning system selection for healthcare",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-046",
+    "question": "A diesel engine's forced-feed lubricating system must remove $60\\text{ kW}$ from the bearings and $90\\text{ kW}$ from the piston cooling with the oil, which rises $10\\text{ K}$ ($c_p = 1.9\\text{ kJ/kg}\\cdot\\text{K}$, density $880\\text{ kg/m}^3$). The oil pump is sized $25\\%$ above the required flow, and the oil is to turn over $8$ times per hour (pump delivery per hour divided by sump volume). What sump capacity is needed?",
+    "options": [
+      "$5050\\text{ L}$",
+      "$4040\\text{ L}$",
+      "$2020\\text{ L}$",
+      "$3030\\text{ L}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: heat $60 + 90\\text{ kW}$; $\\Delta T = 10\\text{ K}$; $c_p = 1.9$; $\\rho = 880$; margin $25\\%$; turnover $8/\\text{h}$\nFormula: $Q = \\dfrac{q}{\\rho c_p \\Delta T}$; pump $= 1.25Q$; sump $=$ pump delivery per hour$/8$\nSubstitution: $Q = 150/(880 \\times 1.9 \\times 10) = 0.00897\\text{ m}^3\\text{/s} = 32.3\\text{ m}^3\\text{/h}$; pump $40.4\\text{ m}^3\\text{/h}$\nAnswer: sump $= 40.4/8 = 5.05\\text{ m}^3 = 5050\\text{ L}$\n4040 L leaves out the 25% pump margin. 2020 L counts the bearing heat only. 3030 L counts the piston cooling heat only.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Forced-feed lubrication system sizing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-047",
+    "question": "Outdoor readings are $32^\\circ\\text{C}$ dry bulb and $25^\\circ\\text{C}$ wet bulb at $101.325\\text{ kPa}$. Use $p_v = p_{ws} - 0.000662\\,P\\,(t - t_{wb})$, where $p_{ws}$ is the saturation pressure at the wet bulb. The saturation pressures are $3.169\\text{ kPa}$ at $25^\\circ\\text{C}$ and $4.759\\text{ kPa}$ at $32^\\circ\\text{C}$. What is the relative humidity?",
+    "options": [
+      "$56.7\\%$",
+      "$66.6\\%$",
+      "$85.2\\%$",
+      "$78.1\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $t = 32$, $t_{wb} = 25^\\circ\\text{C}$; $P = 101.325$; $p_{ws}(25) = 3.169$, $p_{ws}(32) = 4.759\\text{ kPa}$\nFormula: $p_v = p_{ws,wb} - 0.000662P(t - t_{wb})$; $\\phi = p_v/p_{ws,t}$\nSubstitution: $p_v = 3.169 - 0.4695 = 2.699\\text{ kPa}$; $\\phi = 2.699/4.759$\nAnswer: $56.7\\%$\n66.6% treats the wet bulb temperature as the dew point. 85.2% divides by the saturation pressure at the wet bulb. 78.1% is just the ratio of the two temperatures.",
+    "difficulty": "medium",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Psychrometer equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-048",
+    "question": "A paper mill's back-pressure turbine takes steam at $4\\text{ MPa}$ absolute and $400^\\circ\\text{C}$ ($h = 3214.4\\text{ kJ/kg}$) and exhausts at $400\\text{ kPa}$ absolute, where the isentropic exit enthalpy is $2686.3\\text{ kJ/kg}$. Its internal efficiency is $75\\%$, mechanical efficiency $95\\%$ and generator efficiency $96\\%$. The process needs $20{,}000\\text{ kW}$ of heat from this exhaust and returns condensate at $h = 604.7\\text{ kJ/kg}$. When the heat demand sets the steam flow, what electric power is produced?",
+    "options": [
+      "$4630\\text{ kW}$",
+      "$3580\\text{ kW}$",
+      "$3390\\text{ kW}$",
+      "$3260\\text{ kW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $h_1 = 3214.4$, $h_{2s} = 2686.3$; $\\eta_i = 0.75$; $\\eta_m = 0.95$, $\\eta_g = 0.96$; process $20{,}000\\text{ kW}$; $h_c = 604.7$\nFormula: $h_2 = h_1 - \\eta_i(h_1 - h_{2s})$; $\\dot m = Q/(h_2 - h_c)$; $P = \\dot m (h_1 - h_2)\\eta_m\\eta_g$\nSubstitution: $h_2 = 2818.3$; $\\dot m = 20{,}000/2213.6 = 9.035\\text{ kg/s}$; $P = 9.035(396.1)(0.912)$\nAnswer: $3260\\text{ kW}$\n4630 kW uses the isentropic exit state and ignores the internal efficiency. 3580 kW omits the mechanical and generator efficiencies. 3390 kW divides the process heat by the latent heat at 400 kPa instead of the actual enthalpy drop.",
+    "difficulty": "hard",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Back-pressure turbine cogeneration",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "b",
+          "kind": "boiler",
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "t",
+          "kind": "turbine",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "g",
+          "kind": "generator",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "h",
+          "kind": "heat-exchanger",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Process 20 MW"
+        },
+        {
+          "id": "p",
+          "kind": "pump",
+          "at": [
+            0,
+            0
+          ]
+        }
+      ],
+      "pipes": [
+        {
+          "from": "b",
+          "to": "t",
+          "state": "4 MPa, 400 °C"
+        },
+        {
+          "from": "t",
+          "to": "g",
+          "shaft": true
+        },
+        {
+          "from": "t",
+          "to": "h",
+          "state": "400 kPa"
+        },
+        {
+          "from": "h",
+          "to": "p",
+          "state": "h = 604.7"
+        },
+        {
+          "from": "p",
+          "to": "b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b01-049",
+    "question": "A shopping mall's electric bill for a $30$-day billing period shows $1{,}260{,}000\\text{ kWh}$ of energy and a peak demand of $2600\\text{ kW}$. Its transformer is rated $4000\\text{ kVA}$, and the shops open $600$ hours in the period. What is the load factor?",
+    "options": [
+      "$67.3\\%$",
+      "$43.8\\%$",
+      "$65.0\\%$",
+      "$80.8\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $E = 1{,}260{,}000\\text{ kWh}$; $30$ days; peak $2600\\text{ kW}$\nFormula: $LF = \\dfrac{E/(24 \\times \\text{days})}{P_{peak}}$\nSubstitution: average $= 1{,}260{,}000/720 = 1750\\text{ kW}$; $1750/2600$\nAnswer: $67.3\\%$\n43.8% divides the average load by the transformer rating. 65.0% is the peak over the transformer rating. 80.8% averages the energy over the 600 opening hours instead of the whole period.",
+    "difficulty": "easy",
+    "topic": "Variable load and project feasibility",
+    "reference": "Load factor from billing data",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-050",
+    "question": "A furnace wall of refractory $9\\text{ in.}$ thick has an inner surface at $1800^\\circ\\text{F}$ and a measured outer surface at $180^\\circ\\text{F}$ in a room at $90^\\circ\\text{F}$. The outer film coefficient is $2.2\\text{ Btu/h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{F}$. What is the refractory's thermal conductivity, in $\\text{Btu/h}\\cdot\\text{ft}\\cdot{}^\\circ\\text{F}$?",
+    "options": [
+      "$0.0917$",
+      "$1.10$",
+      "$0.0868$",
+      "$0.183$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 9\\text{ in.} = 0.75\\text{ ft}$; $T_i = 1800$, $T_o = 180$, $T_a = 90^\\circ\\text{F}$; $h = 2.2$\nFormula: $k(T_i - T_o)/L = h(T_o - T_a)$\nSubstitution: $q/A = 2.2(90) = 198\\text{ Btu/h}\\cdot\\text{ft}^2$; $k = 198(0.75)/1620$\nAnswer: $k = 0.0917$\n1.10 leaves the thickness in inches. 0.0868 uses 1800 - 90 = 1710 F across the wall. 0.183 uses the outer surface temperature itself (180 F) for the film drop.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Steady conduction and convection in series",
+    "category": "problem",
+    "math": true
   }
 ]
