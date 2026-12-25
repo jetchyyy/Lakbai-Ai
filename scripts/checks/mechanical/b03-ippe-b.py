@@ -75,3 +75,63 @@ def ippe_b03_062():
     pts = [(0, 1.0), (30, 0.95), (60, 0.90), (90, 0.84), (120, 0.78)]
     factor = dict(pts)[90]
     return 0.75 * 70 - 56 * factor
+
+
+def ippe_b03_064():
+    V, ra, Ia = 240, 0.20, 80
+    E2 = (V - Ia * ra) * 600 / 900
+    R_add = (V - E2) / Ia - ra
+    return Ia ** 2 * R_add / 1000
+
+
+def ippe_b03_066():
+    pump = {40: (50, 0.76), 50: (45, 0.80)}
+    system = {40: 50, 50: 66.9}
+    Q = next(q for q in pump if pump[q][0] == system[q])
+    H, eta = pump[Q]
+    return 9.81 * Q / 1000 * H / eta
+
+
+def ippe_b03_068():
+    return 10 * (81 / 100) ** 1.5 * 85 / 89
+
+
+def ippe_b03_069():
+    q_low = 399.2 + 22 - 205.9
+    q_high = 392.7 - 256.4
+    return q_low / q_high
+
+
+def ippe_b03_070():
+    h1, h2s, h3, h4s, h5 = 1487.7, 1309.3, 1523.8, 1024.5, 94.0
+    B, psi = 2.326, 6.894757
+    a = steam(P=1600 * psi, T=(1000 - 32) / 1.8)
+    c = steam(P=400 * psi, T=(1000 - 32) / 1.8)
+    for got, want in ((h1, a.h), (h2s, steam(P=400 * psi, s=a.s).h), (h3, c.h),
+                      (h4s, steam(P=2 * psi, s=c.s).h), (h5, saturated(P=2 * psi)[0].h)):
+        assert abs(got / (want / B) - 1) < 0.005
+    h2 = h1 - 0.85 * (h1 - h2s)
+    h4 = h3 - 0.88 * (h3 - h4s)
+    work = (h1 - h2) + (h3 - h4)
+    heat = (h1 - h5) + (h3 - h2)
+    return 3412 * heat / work
+
+
+def ippe_b03_071():
+    nd = sqrt(144 / 100)
+    d_ratio = sqrt((3000 / 1000) / nd)
+    assert 1750 * nd / d_ratio <= 1750
+    return 12 * d_ratio
+
+
+def ippe_b03_072():
+    allowed = 0.05 * 222
+    return next(n for n in range(1, 223) if n > allowed)
+
+
+def ippe_b03_074():
+    def cap(p2, h_liq):
+        ev = 1 + 0.05 - 0.05 * (p2 / 354.8) ** (1 / 1.10)
+        return ev * 0.050 / 0.0653 * (401.2 - h_liq)
+    a, b = cap(1354.8, 243.1), cap(1533.6, 249.7)
+    return (a - b) / a * 100

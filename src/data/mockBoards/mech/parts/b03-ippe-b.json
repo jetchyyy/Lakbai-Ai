@@ -243,5 +243,436 @@
         }
       ]
     }
+  },
+  {
+    "id": "ippe-b03-063",
+    "question": "Gland steam leaks into a steam turbine's oil system, and after some months the reservoir shows sludge and rust because the water no longer settles out. Which property of the turbine oil has failed?",
+    "options": [
+      "Viscosity index",
+      "Demulsibility",
+      "Pour point",
+      "Flash point"
+    ],
+    "answer": 1,
+    "explanation": "Demulsibility is the ability of an oil to separate from water so that the water settles and can be drained. When it is lost, water stays emulsified, which causes rust and sludge. Viscosity index describes how viscosity changes with temperature, pour point is the lowest temperature at which the oil flows, and flash point concerns ignition of its vapor.",
+    "difficulty": "easy",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Turbine oil properties",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-064",
+    "question": "The separately excited DC motor in the circuit drives a rolling mill table. Supply voltage is 240 V, armature resistance 0.20 Ω and armature current 80 A at 900 rpm with no added resistance. The speed is reduced to 600 rpm by a resistor in series with the armature while the field and the load torque stay constant. Neglect brush drop and rotational losses. How much power is lost in the added resistor at 600 rpm?",
+    "options": [
+      "5.97 kW",
+      "5.12 kW",
+      "7.25 kW",
+      "6.40 kW"
+    ],
+    "answer": 0,
+    "explanation": "At constant field and torque the armature current stays 80 A. Back emf at 900 rpm = 240 − 80(0.20) = 224 V, so at 600 rpm it is 149.3 V. Total resistance = (240 − 149.3)/80 = 1.133 Ω, so the added resistance is 0.933 Ω and its loss is 80²(0.933) = 5.97 kW. The developed power falls from 93.3% to 62.2% of the input. 5.12 kW takes speed as proportional to supply voltage. 7.25 kW includes the armature resistance in the added one. 6.40 kW assumes the loss equals one third of the input, the share of speed lost.",
+    "difficulty": "hard",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "DC motor speed control by armature resistance",
+    "category": "problem",
+    "figure": {
+      "type": "circuit",
+      "caption": "Armature circuit",
+      "elements": [
+        {
+          "kind": "voltage-source",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            3
+          ],
+          "label": "240 V"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            0,
+            3
+          ],
+          "to": [
+            3,
+            3
+          ],
+          "label": "R added = ?",
+          "current": "80 A"
+        },
+        {
+          "kind": "resistor",
+          "from": [
+            3,
+            3
+          ],
+          "to": [
+            6,
+            3
+          ],
+          "label": "Ra = 0.20 Ω"
+        },
+        {
+          "kind": "voltage-source",
+          "from": [
+            6,
+            0
+          ],
+          "to": [
+            6,
+            3
+          ],
+          "label": "Eb"
+        },
+        {
+          "kind": "wire",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            6,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-065",
+    "question": "A boiler operator reads the flue gas with an Orsat analyzer at the furnace outlet. Which change raises the CO2 percentage there and yet lowers combustion efficiency?",
+    "options": [
+      "Trimming excess air until CO starts to climb steeply while a little oxygen is still left in the gas",
+      "Stopping air from leaking into the gas pass between the furnace outlet and the sampling point",
+      "Raising excess air far above its best setting so that the flame receives much more oxygen",
+      "Improving fuel atomization at the same air flow so that less carbon leaves the furnace unburned"
+    ],
+    "answer": 0,
+    "explanation": "As excess air is trimmed, CO2 percentage rises. Past the best point, poor mixing leaves some carbon only partly burned: CO climbs, and the unburned loss grows faster than the dry gas loss falls, so efficiency drops even though CO2 still reads higher. Stopping leakage raises the reading without harming combustion. Much more excess air lowers CO2. Better atomization raises both CO2 and efficiency.",
+    "difficulty": "hard",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Flue gas analysis and excess air",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-066",
+    "question": "The plot shows a water pump's head-capacity curve with its efficiency marked at two points, and the system curve of the pipeline after it was lengthened. Water weighs 9.81 kN/m³. What brake power does the pump draw at the new operating point?",
+    "options": [
+      "27.6 kW",
+      "24.5 kW",
+      "19.6 kW",
+      "25.8 kW"
+    ],
+    "answer": 3,
+    "explanation": "The new operating point is where the pump curve meets the new system curve: 40 L/s at 50 m, where the efficiency is 76%. Brake power = 9.81(0.040)(50)/0.76 = 25.8 kW. 27.6 kW stays at the old 50 L/s and 45 m point (80%). 24.5 kW uses 80% efficiency at the new point. 19.6 kW is the water power only.",
+    "difficulty": "medium",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Pump and system curve intersection",
+    "category": "problem",
+    "figure": {
+      "type": "plot",
+      "xLabel": "Flow (L/s)",
+      "yLabel": "Head (m)",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              60
+            ],
+            [
+              20,
+              57
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              45
+            ],
+            [
+              60,
+              38
+            ]
+          ],
+          "label": "Pump"
+        },
+        {
+          "points": [
+            [
+              0,
+              20
+            ],
+            [
+              20,
+              27.5
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              66.9
+            ]
+          ],
+          "label": "New system",
+          "dashed": true
+        }
+      ],
+      "marks": [
+        {
+          "x": 40,
+          "y": 50,
+          "label": "40 L/s, 50 m, η 76%"
+        },
+        {
+          "x": 50,
+          "y": 45,
+          "label": "50 L/s, 45 m, η 80%"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-067",
+    "question": "Occupants of an air-conditioned office say the room feels stuffy and also drafty, although its dry bulb temperature and relative humidity are on the design values. Which pair of faults best explains both complaints?",
+    "options": [
+      "Outdoor air supply is below what the occupancy needs, and supply jets reach the occupied zone at high speed",
+      "Outdoor air supply is above what the occupancy needs, and supply jets fall short of the far side of the room",
+      "Coil bypass factor is higher than the design value, and return grilles sit too high above the occupied zone",
+      "Chilled water flow is lower than the design value, and the thermostat hangs on a sunlit wall of the room"
+    ],
+    "answer": 0,
+    "explanation": "Stuffiness with correct temperature and humidity points to too little ventilation, so carbon dioxide and odors build up. Drafts point to air distribution: too long a throw or too high a terminal velocity reaching the occupied zone. The other combinations would show up as wrong temperature or humidity, or would not explain both complaints.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Ventilation rate and air distribution",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-068",
+    "question": "A Francis turbine delivers 10 MW at a head of 100 m with 89% efficiency. The reservoir drops and the head becomes 81 m at the same gate opening. The generator keeps the speed constant, so the turbine runs off its best speed and tests show the efficiency falls to 85%. Estimate the new output by using the similarity head relations for power and then correcting for the efficiency.",
+    "options": [
+      "7.29 MW",
+      "7.74 MW",
+      "6.96 MW",
+      "8.60 MW"
+    ],
+    "answer": 2,
+    "explanation": "At unchanged gate, similarity gives Q ∝ H^0.5 and power ∝ H^1.5 at unchanged efficiency: 10(0.81)^1.5 = 7.29 MW. Correcting efficiency, 7.29(85/89) = 6.96 MW. Speed cannot follow √H because the generator is synchronous, which is why the efficiency falls. 7.29 MW leaves out the efficiency change. 7.74 MW takes power proportional to head. 8.60 MW takes power proportional to the square root of head.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Turbine similarity at changed head",
+    "category": "problem"
+  },
+  {
+    "id": "ippe-b03-069",
+    "question": "The cascade system shown uses R-22 in the low circuit and R-134a in the high circuit. R-22 evaporates at −15 °C (saturated vapor h = 399.2 kJ/kg), its compressor adds 22 kJ/kg, and it condenses at 5 °C (saturated liquid h = 205.9 kJ/kg). R-134a evaporates in the same exchanger at −10 °C (saturated vapor h = 392.7, saturated liquid h = 186.7 kJ/kg) and condenses at 40 °C (saturated liquid h = 256.4 kJ/kg). Liquids enter the valves saturated and vapors leave the evaporators saturated, and the exchanger loses no heat. What is the R-134a mass flow per kilogram of R-22?",
+    "options": [
+      "1.42 kg/kg",
+      "1.05 kg/kg",
+      "0.633 kg/kg",
+      "1.58 kg/kg"
+    ],
+    "answer": 3,
+    "explanation": "In the cascade exchanger the heat given up by R-22 equals the heat taken up by R-134a. R-22 enters with 399.2 + 22 = 421.2 and leaves at 205.9 kJ/kg: 215.3 kJ/kg. R-134a takes 392.7 − 256.4 = 136.3 kJ/kg. Ratio = 215.3/136.3 = 1.58. The exchanger gap is 15 K. 1.42 kg/kg leaves out the low-stage compressor work. 1.05 kg/kg uses the latent heat of R-134a at −10 °C, ignoring that its liquid arrives from 40 °C. 0.633 kg/kg is the ratio inverted.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Cascade refrigeration heat exchanger balance",
+    "category": "problem",
+    "figure": {
+      "type": "plant",
+      "caption": "Cascade system",
+      "parts": [
+        {
+          "id": "C2",
+          "kind": "compressor",
+          "at": [
+            2,
+            3
+          ],
+          "label": "R-134a comp."
+        },
+        {
+          "id": "K",
+          "kind": "condenser",
+          "at": [
+            1,
+            4
+          ],
+          "label": "Condenser 40 °C"
+        },
+        {
+          "id": "V2",
+          "kind": "expansion-valve",
+          "at": [
+            0,
+            3
+          ],
+          "label": "Valve"
+        },
+        {
+          "id": "X",
+          "kind": "heat-exchanger",
+          "at": [
+            1,
+            2
+          ],
+          "label": "Cascade HX"
+        },
+        {
+          "id": "C1",
+          "kind": "compressor",
+          "at": [
+            2,
+            1
+          ],
+          "label": "R-22 comp."
+        },
+        {
+          "id": "V1",
+          "kind": "expansion-valve",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Valve"
+        },
+        {
+          "id": "E",
+          "kind": "evaporator",
+          "at": [
+            1,
+            0
+          ],
+          "label": "Evap. −15 °C"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "X",
+          "to": "C2"
+        },
+        {
+          "from": "C2",
+          "to": "K",
+          "route": "vh"
+        },
+        {
+          "from": "K",
+          "to": "V2"
+        },
+        {
+          "from": "V2",
+          "to": "X",
+          "route": "vh"
+        },
+        {
+          "from": "E",
+          "to": "C1"
+        },
+        {
+          "from": "C1",
+          "to": "X",
+          "route": "vh"
+        },
+        {
+          "from": "X",
+          "to": "V1"
+        },
+        {
+          "from": "V1",
+          "to": "E",
+          "route": "vh"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b03-070",
+    "question": "A reheat steam plant (English units) has throttle steam at 1 600 psia and 1 000 °F with h = 1 487.7 Btu/lb. Isentropic expansion to 400 psia would give h = 1 309.3 Btu/lb, and the high-pressure turbine efficiency is 85%. Steam is reheated at 400 psia to h = 1 523.8 Btu/lb. Isentropic expansion to 2 psia would give h = 1 024.5 Btu/lb, and the low-pressure turbine efficiency is 88%. Condensate leaves at h = 94.0 Btu/lb. Neglect pump work. What is the plant cycle heat rate?",
+    "options": [
+      "9 290 Btu/kWh",
+      "9 130 Btu/kWh",
+      "8 050 Btu/kWh",
+      "7 960 Btu/kWh"
+    ],
+    "answer": 1,
+    "explanation": "High-pressure exhaust h = 1 487.7 − 0.85(178.4) = 1 336.1. Low-pressure exhaust h = 1 523.8 − 0.88(499.3) = 1 084.4. Work = 151.6 + 439.4 = 591.0 Btu/lb. Heat added = (1 487.7 − 94.0) + (1 523.8 − 1 336.1) = 1 581.4 Btu/lb. Heat rate = 3 412(1 581.4)/591.0 = 9 130 Btu/kWh. 9 290 starts the reheater at the isentropic exhaust. 8 050 leaves out the reheat heat. 7 960 takes both turbines as isentropic for the work while keeping the actual heat added.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Reheat Rankine cycle heat rate",
+    "category": "problem"
+  },
+  {
+    "id": "ippe-b03-071",
+    "question": "A centrifugal pump with a 12 in impeller delivers 1 000 gpm against 100 ft at 1 750 rpm. A geometrically similar pump is wanted to deliver 3 000 gpm against 144 ft at any speed up to 1 750 rpm. With the similarity laws and unchanged efficiency, what impeller diameter is required?",
+    "options": [
+      "17.3 in",
+      "20.8 in",
+      "14.4 in",
+      "19.0 in"
+    ],
+    "answer": 3,
+    "explanation": "Head ∝ N²D² gives N D ratio = √1.44 = 1.2. Flow ∝ N D³ = (N D)D², so 3 = 1.2 (D ratio)² and D ratio = 1.581. D = 19.0 in, at N = 1 750(1.2/1.581) = 1 328 rpm, within the limit. 17.3 in keeps the speed and scales the flow by D³ only. 20.8 in takes ND unchanged and ignores the higher head. 14.4 in scales only for the head at unchanged speed.",
+    "difficulty": "hard",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Pump similarity laws",
+    "category": "problem"
+  },
+  {
+    "id": "ippe-b03-072",
+    "question": "A 30 m wire rope of 6 × 37 construction (222 wires in all) lifts loads on a plant hoist. The inspector counts visible broken wires along its worst stretch. Under rule PME-128 of the DOLE Occupational Safety and Health Standards, what is the smallest number of broken wires within one 10 m length that makes the rope unfit for lifting?",
+    "options": [
+      "11 wires",
+      "2 wires",
+      "12 wires",
+      "34 wires"
+    ],
+    "answer": 2,
+    "explanation": "The rope may not be used if, in any 10 m length, the visible broken wires exceed 5% of all the wires. 5% of 222 is 11.1, so 11 is still allowed and 12 exceeds the limit. 11 wires rounds down to the last permitted count. 2 wires applies 5% to the 37 wires of one strand only. 34 wires applies 5% once for each 10 m over the whole 30 m and adds them.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "PME-128 (OSHS Rule 1415.16)",
+    "category": "problem"
+  },
+  {
+    "id": "ippe-b03-073",
+    "question": "Why is a large steam turbine rotor kept turning slowly on barring gear after the unit is shut down?",
+    "options": [
+      "To keep the journals riding on an oil wedge so that the babbitt does not wipe",
+      "To keep the hot rotor from bowing as its top and bottom cool at different rates",
+      "To keep the condenser vacuum steady until the exhaust hood has cooled down",
+      "To keep condensed steam moving out of the casing drains before it can collect"
+    ],
+    "answer": 1,
+    "explanation": "After shutdown hot gas and steam collect at the top of the casing, so the bottom of the rotor cools faster than the top. A stationary rotor would sag or bow and then vibrate or rub on restart; slow rotation evens the cooling. Barring speed is too low to build a full oil film, which is why jacking oil is used, and it is not there to hold vacuum or drain the casing.",
+    "difficulty": "easy",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Steam turbine shutdown practice",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b03-074",
+    "question": "An R-22 compressor has a piston displacement of 0.050 m³/s, clearance of 5% and re-expansion index n = 1.10; take volumetric efficiency as 1 + c − c(p2/p1)^(1/n). It takes saturated vapor at −10 °C (354.8 kPa absolute, v = 0.0653 m³/kg, h = 401.2 kJ/kg). The condensing temperature rises from 35 °C (1 354.8 kPa, saturated liquid h = 243.1 kJ/kg) to 40 °C (1 533.6 kPa, h = 249.7 kJ/kg). By what percent does the refrigerating capacity fall?",
+    "options": [
+      "4.17%",
+      "2.29%",
+      "6.80%",
+      "6.37%"
+    ],
+    "answer": 3,
+    "explanation": "Volumetric efficiency is 0.881 at 35 °C and 0.861 at 40 °C. Capacity = (ηv × 0.050/0.0653)(401.2 − h liquid): 106.6 kW and 99.9 kW. Fall = 6.37% of the original. 4.17% counts only the smaller refrigerating effect. 2.29% counts only the lower volumetric efficiency. 6.80% divides the loss by the new capacity.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Vapor compression capacity and clearance volumetric efficiency",
+    "category": "problem"
   }
 ]
