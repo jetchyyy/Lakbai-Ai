@@ -34,7 +34,7 @@ describe('figures', () => {
   it('draws every pilot and bank figure', () => {
     expect(pilot.length).toBeGreaterThan(0);
     pilot.forEach(expectDrawn);
-  });
+  }, 30_000); // thousands of drawings: slow on a busy machine
 
   it('draws tiny and huge sizes, and missing optional fields', () => {
     const extremes: Figure[] = [
