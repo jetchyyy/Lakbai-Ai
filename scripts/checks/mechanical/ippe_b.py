@@ -62,7 +62,7 @@ def ippe_078():
     return 420 * (h - 721.0) / (2768.3 - 721.0)
 
 def ippe_079():
-    h1, hf, hg, h2s = 1085.7, 697.1, 2762.7, 2125.0
+    h1, hf, hg, h2s = 1085.7, 697.1, 2762.7, 2124.0
     f, g = saturated(P=700)
     assert abs(hg / g.h - 1) < 0.005 and abs(h2s / steam(P=10, s=g.s).h - 1) < 0.005
     steam_flow = 500 * (h1 - hf) / (hg - hf)
@@ -77,7 +77,7 @@ def ippe_082():
     return 0.11 * 180 * 4.31 * (160 - 85) / 1000
 
 def ippe_083():
-    return ceil((60 * 1000 * 7.6 / 3600) / (72 * 0.22))
+    return ceil((60 * 1000 * 7.6 / 3600) / (75 * 0.22))
 
 def ippe_084():
     heat = 1000e6 / 0.33 * 0.90 * 8760 * 3600

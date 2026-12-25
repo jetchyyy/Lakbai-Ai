@@ -225,7 +225,7 @@
       "$95.7\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: $H = 180\\text{ m}$, $h_f = 6\\text{ m}$ each way, $\\eta_p = 0.86$, $\\eta_g = 0.88$\nFormula: $E_p = \\gamma V(H + h_f)/\\eta_p$; $E_g = \\gamma V(H - h_f)\\eta_g$\nSubstitution: $E_g/E_p = 0.86(0.88)(174/186)$\nAnswer: $70.8\\%$ (the volume cancels)\n$75.7$ ignores both head losses, $73.2$ charges the loss to generation only, and $95.7$ multiplies instead of divides by the pumping efficiency, giving $E_p$ as input times $\\eta_p$.",
+    "explanation": "Given: $H = 180\\text{ m}$, $h_f = 6\\text{ m}$ each way, $\\eta_p = 0.86$, $\\eta_g = 0.88$\nFormula: $E_p = \\gamma V(H + h_f)/\\eta_p$; $E_g = \\gamma V(H - h_f)\\eta_g$\nSubstitution: $E_g/E_p = 0.86(0.88)(174/186)$\nAnswer: $70.8\\%$ (the volume cancels)\n$75.7$ ignores both head losses, $73.2$ charges the loss to generation only, and $95.7$ multiplies the pumping energy by $\\eta_p$ instead of dividing by it.",
     "difficulty": "hard",
     "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
     "reference": "Power plants: pumped storage round-trip energy",
@@ -258,7 +258,8 @@
           "at": [
             4,
             1
-          ]
+          ],
+          "label": "Motor-generator"
         },
         {
           "id": "l",
@@ -432,7 +433,7 @@
       "$109.4\\text{ kg/s}$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\dot m = 420\\text{ kg/s}$, $h = 1085.7$, $h_f = 721.0$, $h_g = 2768.3\\text{ kJ/kg}$\nFormula: throttling keeps $h$, so $x = (h - h_f)/(h_g - h_f)$ and $\\dot m_s = x\\dot m$\nSubstitution: $x = 364.7/2047.3 = 0.1781$\nAnswer: $\\dot m_s = 74.8\\text{ kg/s}$\n$345.2$ is the separated brine, $55.3$ divides by $h_g$ instead of $h_{fg}$, and $109.4$ takes a ratio of saturation enthalpies with no flash balance.",
+    "explanation": "Given: $\\dot m = 420\\text{ kg/s}$, $h = 1085.7$, $h_f = 721.0$, $h_g = 2768.3\\text{ kJ/kg}$\nFormula: throttling keeps $h$, so $x = (h - h_f)/(h_g - h_f)$ and $\\dot m_s = x\\dot m$\nSubstitution: $x = 364.7/2047.3 = 0.1781$\nAnswer: $\\dot m_s = 74.8\\text{ kg/s}$\n$345.2$ is the separated brine, $55.3$ divides by $h_g$ instead of $h_{fg}$, and $109.4$ takes $h_f/h_g$ as the steam fraction.",
     "difficulty": "medium",
     "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
     "reference": "Geothermal flash plant: energy balance at the separator",
@@ -549,7 +550,7 @@
         },
         {
           "id": "4",
-          "x": 7.6,
+          "x": 8.6,
           "y": 2
         },
         {
@@ -621,11 +622,11 @@
     "options": [
       "$10.07\\text{ MW}$",
       "$6.40\\text{ MW}$",
-      "$9.80\\text{ MW}$",
+      "$7.25\\text{ MW}$",
       "$13.65\\text{ MW}$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\dot m = 180\\text{ kg/s}$, $160$ to $85^\\circ\\text{C}$, $c = 4.31\\text{ kJ/kg·K}$, $\\eta = 0.11$\nFormula: $\\dot Q = \\dot m c(T_1 - T_2)$; $P = \\eta \\dot Q$\nSubstitution: $\\dot Q = 180(4.31)(75) = 58{,}185\\text{ kW}$\nAnswer: $P = 6.40\\text{ MW}$\n$13.65$ cools the brine all the way to $0^\\circ\\text{C}$, $10.07$ replaces the real efficiency with a Carnot factor between the two brine temperatures, and $9.80$ inflates the efficiency by the ratio of the brine temperatures.",
+    "explanation": "Given: $\\dot m = 180\\text{ kg/s}$, $160$ to $85^\\circ\\text{C}$, $c = 4.31\\text{ kJ/kg·K}$, $\\eta = 0.11$\nFormula: $\\dot Q = \\dot m c(T_1 - T_2)$; $P = \\eta \\dot Q$\nSubstitution: $\\dot Q = 180(4.31)(75) = 58{,}185\\text{ kW}$\nAnswer: $P = 6.40\\text{ MW}$\n$13.65$ cools the brine all the way to $0^\\circ\\text{C}$, $10.07$ replaces the real efficiency with a Carnot factor between the two brine temperatures, and $7.25$ multiplies by the outlet temperature instead of the temperature drop.",
     "difficulty": "medium",
     "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
     "reference": "Binary geothermal plant: heat extracted and net efficiency",
@@ -735,7 +736,7 @@
   },
   {
     "id": "ippe-083",
-    "question": "A $60\\text{ MW}$ flash plant needs a steam rate of $7.6\\text{ kg}$ of separator steam per $\\text{kWh}$ generated. Each production well yields $72\\text{ kg/s}$ of two-phase fluid, of which $22\\%$ by mass is steam at the separator. What is the minimum number of production wells needed, with no spare?",
+    "question": "A $60\\text{ MW}$ flash plant needs a steam rate of $7.6\\text{ kg}$ of separator steam per $\\text{kWh}$ generated. Each production well yields $75\\text{ kg/s}$ of two-phase fluid, of which $22\\%$ by mass is steam at the separator. What is the minimum number of production wells needed, with no spare?",
     "options": [
       "$8\\text{ wells}$",
       "$7\\text{ wells}$",
@@ -743,7 +744,7 @@
       "$3\\text{ wells}$"
     ],
     "answer": 0,
-    "explanation": "Given: $60\\,000\\text{ kW}$, $7.6\\text{ kg/kWh}$, $72\\text{ kg/s}$ per well, steam fraction $0.22$\nFormula: steam flow $= (P)(\\text{steam rate})/3600$; wells equal the steam flow over the steam per well, rounded up\nSubstitution: steam $= 60\\,000(7.6)/3600 = 126.7\\text{ kg/s}$; per well $= 0.22(72) = 15.84\\text{ kg/s}$; ratio $8.00$\nAnswer: $8$ wells\n$7$ rounds down and cannot reach full load, $2$ treats the whole well flow as steam, and $3$ uses the liquid fraction.",
+    "explanation": "Given: $60\\,000\\text{ kW}$, $7.6\\text{ kg/kWh}$, $75\\text{ kg/s}$ per well, steam fraction $0.22$\nFormula: steam flow $= (P)(\\text{steam rate})/3600$; wells equal the steam flow over the steam per well, rounded up\nSubstitution: steam $= 60\\,000(7.6)/3600 = 126.7\\text{ kg/s}$; per well $= 0.22(75) = 16.5\\text{ kg/s}$; ratio $7.68$\nAnswer: $8$ wells\n$7$ rounds down and cannot reach full load, $2$ treats the whole well flow as steam, and $3$ uses the liquid fraction.",
     "difficulty": "hard",
     "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
     "reference": "Geothermal field sizing: wells required",
@@ -906,12 +907,12 @@
     "question": "A tidal basin of $6.0\\text{ km}^2$ surface area has a tidal range of $5.0\\text{ m}$. Seawater density is $1025\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$. Using $E = \\frac{1}{2}\\rho g A R^2$, what is the ideal energy from emptying the full basin once?",
     "options": [
       "$209\\text{ MWh}$",
-      "$84\\text{ MWh}$",
+      "$42\\text{ MWh}$",
       "$754\\text{ MWh}$",
       "$419\\text{ MWh}$"
     ],
     "answer": 0,
-    "explanation": "Given: $A = 6.0 \\times 10^6\\text{ m}^2$, $R = 5.0\\text{ m}$, $\\rho = 1025$\nFormula: $E = \\frac{1}{2}\\rho g A R^2$\nSubstitution: $E = 0.5(1025)(9.81)(6 \\times 10^6)(25) = 1 \\times 10^{3}\\text{ GJ}$\nAnswer: $E = 209\\text{ MWh}$\n$419$ uses the full range as the mean head, $84$ uses $R$ instead of $R^2$ with the factor one half dropped, and $754$ reports gigajoules as megawatt-hours.",
+    "explanation": "Given: $A = 6.0 \\times 10^6\\text{ m}^2$, $R = 5.0\\text{ m}$, $\\rho = 1025$\nFormula: $E = \\frac{1}{2}\\rho g A R^2$\nSubstitution: $E = 0.5(1025)(9.81)(6 \\times 10^6)(25) = 754\\text{ GJ}$\nAnswer: $E = 209\\text{ MWh}$\n$419$ uses the full range as the mean head, $42$ uses $R$ in place of $R^2$, and $754$ reports gigajoules as megawatt-hours.",
     "difficulty": "medium",
     "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
     "reference": "Tidal power: energy of a basin",
@@ -1495,13 +1496,13 @@
     "id": "ippe-121",
     "question": "In the counterflow oil cooler shown, $2.5\\text{ kg/s}$ of oil ($c_p = 2.1\\text{ kJ/kg·K}$) is cooled from $120$ to $60^\\circ\\text{C}$ by water heated from $25$ to $55^\\circ\\text{C}$. The overall coefficient is $320\\text{ W/m}^2\\text{·K}$. What heat transfer area is required?",
     "options": [
-      "$15.8\\text{ m}^2$",
+      "$15.1\\text{ m}^2$",
       "$20.3\\text{ m}^2$",
       "$32.2\\text{ m}^2$",
       "$28.1\\text{ m}^2$"
     ],
     "answer": 1,
-    "explanation": "Given: $Q$ from the oil, end temperatures $120/60$ and $25/55^\\circ\\text{C}$, $U = 320$\nFormula: $Q = U A\\,\\Delta T_{lm}$\nSubstitution: $Q = 2.5(2100)(60) = 315{,}000\\text{ W}$; end differences $65$ and $35$, so $\\Delta T_{lm} = 48.46\\text{ K}$\nAnswer: $A = 20.3\\text{ m}^2$\n$32.2$ uses parallel-flow end differences, $15.8$ uses the difference of mean temperatures with an extra $25\\%$ allowance, and $28.1$ uses only the smaller end difference.",
+    "explanation": "Given: $Q$ from the oil, end temperatures $120/60$ and $25/55^\\circ\\text{C}$, $U = 320$\nFormula: $Q = U A\\,\\Delta T_{lm}$\nSubstitution: $Q = 2.5(2100)(60) = 315{,}000\\text{ W}$; end differences $65$ and $35$, so $\\Delta T_{lm} = 48.46\\text{ K}$\nAnswer: $A = 20.3\\text{ m}^2$\n$32.2$ uses parallel-flow end differences, $15.1$ uses only the larger end difference, and $28.1$ uses only the smaller end difference.",
     "difficulty": "medium",
     "topic": "Heat transfer and heat exchangers",
     "reference": "Heat exchangers: LMTD area for counterflow",
@@ -1631,13 +1632,13 @@
     "id": "ippe-125",
     "question": "A lube oil cooler takes $3.2\\text{ kg/s}$ of water that warms from $27$ to $38^\\circ\\text{C}$ ($c_p = 4.187\\text{ kJ/kg·K}$). The oil ($c_p = 1.95\\text{ kJ/kg·K}$) is cooled from $78$ to $46^\\circ\\text{C}$. Losses to the room are negligible. What oil flow is being cooled?",
     "options": [
-      "$2.15\\text{ kg/s}$",
+      "$1.48\\text{ kg/s}$",
       "$1.10\\text{ kg/s}$",
       "$2.36\\text{ kg/s}$",
       "$1.89\\text{ kg/s}$"
     ],
     "answer": 2,
-    "explanation": "Given: water $3.2\\text{ kg/s}$, $\\Delta t = 11$; oil $c_p = 1.95$, $\\Delta T = 32$\nFormula: $\\dot m_o c_o \\Delta T_o = \\dot m_w c_w \\Delta t_w$\nSubstitution: $\\dot Q = 3.2(4.187)(11) = 147.4\\text{ kW}$\nAnswer: $\\dot m_o = 147.4/[1.95(32)] = 2.36\\text{ kg/s}$\n$1.10$ takes the two specific heats as equal, $1.89$ uses a terminal difference as the oil temperature change, and $2.15$ multiplies by the oil specific heat instead of dividing.",
+    "explanation": "Given: water $3.2\\text{ kg/s}$, $\\Delta t = 11$; oil $c_p = 1.95$, $\\Delta T = 32$\nFormula: $\\dot m_o c_o \\Delta T_o = \\dot m_w c_w \\Delta t_w$\nSubstitution: $\\dot Q = 3.2(4.187)(11) = 147.4\\text{ kW}$\nAnswer: $\\dot m_o = 147.4/[1.95(32)] = 2.36\\text{ kg/s}$\n$1.10$ takes the two specific heats as equal, $1.89$ uses a terminal difference as the oil temperature change, and $1.48$ takes the difference between the two inlet temperatures as the oil temperature change.",
     "difficulty": "medium",
     "topic": "Heat transfer and heat exchangers",
     "reference": "Heat exchangers: energy balance of an oil cooler",
@@ -2085,7 +2086,7 @@
         {
           "from": "s",
           "to": "p",
-          "state": "-28 kPa"
+          "state": "28 kPa vac"
         },
         {
           "from": "p",
@@ -2132,7 +2133,7 @@
             "id": "T",
             "x": 600,
             "elev": 47,
-            "label": "Tank, 150 kPa"
+            "label": "Tank, 150 kPa gage"
           }
         ],
         "nodes": [
@@ -2649,13 +2650,13 @@
     "id": "ippe-154",
     "question": "A single-cylinder, single-acting compressor has $5\\%$ clearance and runs at $600\\text{ rpm}$ with stroke equal to bore. It takes in $0.10\\text{ m}^3/\\text{s}$ measured at suction conditions of $100\\text{ kPa}$ absolute and discharges at $700\\text{ kPa}$ absolute, with $n = 1.32$ for expansion and compression. The sketch shows the cycle. What bore is required?",
     "options": [
-      "$270\\text{ mm}$",
+      "$263\\text{ mm}$",
       "$234\\text{ mm}$",
       "$197\\text{ mm}$",
       "$248\\text{ mm}$"
     ],
     "answer": 3,
-    "explanation": "Given: $c = 0.05$, pressure ratio $7$, $n = 1.32$, $\\dot V = 0.10\\text{ m}^3/\\text{s}$, $N = 600\\text{ rpm}$, $L = D$\nFormula: $\\eta_v = 1 + c - c(p_2/p_1)^{1/n}$; $\\dot V_D = \\dot V/\\eta_v = (\\pi/4)D^2 L (N/60)$\nSubstitution: $\\eta_v = 0.8316$; $\\dot V_D = 0.1202\\text{ m}^3/\\text{s}$\nAnswer: $D = 248\\text{ mm}$\n$234$ ignores the volumetric efficiency, $197$ treats the cylinder as double acting, and $270$ omits the exponent $1/n$ in the clearance re-expansion.",
+    "explanation": "Given: $c = 0.05$, pressure ratio $7$, $n = 1.32$, $\\dot V = 0.10\\text{ m}^3/\\text{s}$, $N = 600\\text{ rpm}$, $L = D$\nFormula: $\\eta_v = 1 + c - c(p_2/p_1)^{1/n}$; $\\dot V_D = \\dot V/\\eta_v = (\\pi/4)D^2 L (N/60)$\nSubstitution: $\\eta_v = 0.8316$; $\\dot V_D = 0.1202\\text{ m}^3/\\text{s}$\nAnswer: $D = 248\\text{ mm}$\n$234$ ignores the volumetric efficiency, $197$ treats the cylinder as double acting, and $263$ omits the exponent $1/n$ in the clearance re-expansion.",
     "difficulty": "hard",
     "topic": "Pumps, fans, blowers and compressors",
     "reference": "Reciprocating compressor: volumetric efficiency and bore",
