@@ -484,5 +484,388 @@
     "topic": "Brakes, clutches, flywheels and punch presses",
     "reference": "Internal shoe brakes: leading and trailing shoes",
     "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-075",
+    "question": "A very long machine-tool bed casting needs its guideway surfaces rough and finish machined flat along its whole length. Comparing a shaper with a planer, which should be used and why?",
+    "options": [
+      "Planer: the table carries the casting past the tools, which feed sideways; return strokes are idle",
+      "Planer: the tools stroke over the fixed casting, which is fed sideways; return strokes are idle",
+      "Shaper: the ram strokes over the fixed casting, and its quick return removes all the idle time",
+      "Shaper: the table carries the casting past a fixed tool, which feeds down; returns also cut metal"
+    ],
+    "answer": 0,
+    "explanation": "A planer handles long, heavy work: the table reciprocates the casting under tool heads that feed crosswise between strokes, and several heads can cut at once. The cost in time is the non-cutting return stroke, even with a faster return speed.\nIn a planer the work, not the tool, reciprocates. A shaper's ram has a short stroke that cannot span a long bed, and its quick return only reduces idle time. A shaper's tool reciprocates while the table feeds.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Machine tools: planer and shaper",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-076",
+    "question": "A multiple-disc clutch of a press has friction faces with a 250 mm outside diameter. It is designed on uniform wear, with the lining pressure reaching its allowable value at the inner diameter. The number of friction surfaces, coefficient of friction and allowable pressure are fixed by the design. Which inner diameter lets the clutch carry the greatest torque?",
+    "options": [
+      "125 mm",
+      "144 mm",
+      "177 mm",
+      "83.3 mm"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D_o = 250\\text{ mm}$; uniform wear with $p_{max}$ at $r_i$\nFormula: $F = 2\\pi p_{max}r_i(r_o - r_i)$; $T = fnF\\dfrac{r_o + r_i}{2} = \\pi fnp_{max}r_i(r_o^2 - r_i^2)$; set $dT/dr_i = 0$\nSubstitution: $r_o^2 = 3r_i^2$, so $D_i = D_o/\\sqrt{3} = 250/1.732$\nAnswer: $D_i = 144\\text{ mm}$\n125 mm simply halves the outside diameter. 177 mm uses $D_o/\\sqrt{2}$, which maximizes something proportional to area times radius squared, not this torque. 83.3 mm uses $D_o/3$, leaving out the square root.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Disc clutches: uniform wear theory",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-077",
+    "question": "A hoist is driven through the planetary set shown: the sun (24 teeth) is the input, the carrier is held by a brake, and the ring (84 teeth) is the output, fixed to a 250 mm diameter rope drum. The planets have 30 teeth. The sun turns at 210 rpm. Taking the sun's rotation as the positive sense, what is the rope speed of the drum surface, with its sign?",
+    "options": [
+      "47.1 m/min",
+      "−36.7 m/min",
+      "−165 m/min",
+      "−47.1 m/min"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T_s = 24$, $T_p = 30$, $T_r = 84$; carrier fixed; $N_s = 210\\text{ rpm}$; $D = 0.250\\text{ m}$\nFormula: $N_r/N_s = -T_s/T_r$; $v = \\pi DN_r$\nSubstitution: $N_r = -210(24/84) = -60\\text{ rpm}$; $v = \\pi(0.250)(-60)$\nAnswer: $v = -47.1\\text{ m/min}$; the drum turns opposite to the sun, the planets acting as idlers\n47.1 m/min misses the reversal of direction. $-36.7$ m/min uses $T_s/(T_s + T_r)$, the ratio for a different member held. $-165$ m/min puts the sun speed on the drum.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Planetary gear trains",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "planetary",
+        "sun": 24,
+        "planet": 30,
+        "ring": 84,
+        "labels": {
+          "sun": "Sun, 24T, 210 rpm",
+          "planet": "Planet, 30T",
+          "ring": "Ring + drum, 84T",
+          "arm": "Carrier braked"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-b01-078",
+    "question": "Long seams on thin mild steel are to be welded with an arc fed by a continuous bare wire and shielded by a separately supplied gas. Which process is this, and what is its main drawback on site?",
+    "options": [
+      "Gas tungsten arc welding; wind can melt the tungsten electrode into the weld",
+      "Submerged arc welding; wind can blow the shielding gas away from the weld",
+      "Gas metal arc welding; wind can blow the shielding gas away from the weld",
+      "Shielded metal arc welding; wind can burn the flux off the electrode early"
+    ],
+    "answer": 2,
+    "explanation": "Gas metal arc (MIG/MAG) welding feeds a bare consumable wire through a gun that also delivers the shielding gas, giving long uninterrupted runs and little slag. Its weakness outdoors is that drafts disturb the gas shield and cause porosity.\nGas tungsten arc welding uses a non-consumable electrode with separate filler and is slow. Submerged arc uses granular flux rather than gas. Shielded metal arc uses short coated electrodes, not continuous bare wire.",
+    "difficulty": "easy",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Welding processes",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-b01-079",
+    "question": "A spur pinion and gear have 20° full-depth teeth, diametral pitch 4 and face width 3.0 in. The pinion has 20 teeth, Lewis Y = 0.320 and allowable bending stress 20,000 psi; the gear has 60 teeth, Y = 0.421 and allowable stress 12,000 psi. The pinion turns at 600 rpm. Use $F_s = sbY/P_d$ and a velocity factor $600/(600+v)$ with v in ft/min, and no other factors. What power can the pair transmit on the basis of tooth bending?",
+    "options": [
+      "49.5 hp",
+      "90.2 hp",
+      "54.9 hp",
+      "39.1 hp"
+    ],
+    "answer": 3,
+    "explanation": "Given: $P_d = 4$, $b = 3.0\\text{ in}$; pinion $sY = 6\\,400$, gear $sY = 5\\,052$; 600 rpm\nFormula: the smaller $sY$ is the weaker member; $F_s = sbY/P_d$; $F_t = F_s\\dfrac{600}{600+v}$; hp $= F_tv/33\\,000$\nSubstitution: gear is weaker: $F_s = 12\\,000(3)(0.421)/4 = 3\\,789\\text{ lb}$; $D_p = 20/4 = 5\\text{ in}$; $v = \\pi(5)(600)/12 = 785\\text{ ft/min}$; $F_t = 1\\,641\\text{ lb}$\nAnswer: $39.1\\text{ hp}$\n49.5 hp bases the pair on the pinion. 90.2 hp omits the velocity factor. 54.9 hp computes the pitch line velocity with the gear diameter at the pinion speed.",
+    "difficulty": "hard",
+    "topic": "Gears",
+    "reference": "Gears: Lewis equation and weaker member",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-080",
+    "question": "The helical tension spring shown does not begin to stretch until the pull on its hooks exceeds a certain value. Why does this happen, and how is it produced in coiling?",
+    "options": [
+      "The coils are wound with open pitch and then compressed solid by a presetting load",
+      "The coils are wound pressed tightly together by twisting the wire as it is coiled",
+      "The hooks are bent out after coiling, which locks the end coils against the body",
+      "The wire is shot peened after coiling, which welds the touching coils at the surface"
+    ],
+    "answer": 1,
+    "explanation": "A close-coiled extension spring is wound so that the wire is twisted while being formed, leaving each coil pressing on the next. The external load must first overcome this initial tension before the coils separate and deflection starts.\nAn open-pitch spring set solid is a compression spring practice and leaves gaps. Bending the hooks does not preload the coil body. Shot peening improves fatigue strength and does not join coils.",
+    "difficulty": "easy",
+    "topic": "Belts, chains and springs",
+    "reference": "Helical extension springs: initial tension",
+    "category": "theory",
+    "figure": {
+      "type": "machine",
+      "caption": "Helical extension spring",
+      "layout": {
+        "kind": "spring",
+        "coils": 10,
+        "tension": true,
+        "labels": {
+          "load": "F"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-b01-081",
+    "question": "A thin horizontal boiler drum has an inside diameter of 60 in and a plate thickness of 1.0 in. A longitudinal row of tube holes of 3.25 in diameter is drilled at a longitudinal pitch of 5.25 in. The allowable stress is 13,800 psi. Using $p = 2\\sigma t\\eta/D$ with the ligament efficiency η of the tube row, what is the allowable pressure?",
+    "options": [
+      "175 psi",
+      "285 psi",
+      "350 psi",
+      "460 psi"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 60\\text{ in}$; $t = 1.0\\text{ in}$; $d = 3.25\\text{ in}$; pitch $P = 5.25\\text{ in}$; $\\sigma = 13\\,800\\text{ psi}$\nFormula: $\\eta = (P - d)/P$; $p = 2\\sigma t\\eta/D$\nSubstitution: $\\eta = 2.00/5.25 = 0.381$; $p = 2(13\\,800)(1.0)(0.381)/60$\nAnswer: $p = 175\\text{ psi}$\n285 psi takes $d/P$ as the efficiency. 350 psi uses the radius in place of the diameter. 460 psi ignores the tube holes.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Boiler drums: ligament efficiency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-082",
+    "question": "An engine drives a load of constant torque equal to the engine's mean torque. Its output torque, plotted below, is $T = 400 + 250\\sin 2\\theta$ N·m, with θ the crank angle. The mean speed is 600 rpm and the coefficient of speed fluctuation must not exceed 0.020. What flywheel moment of inertia is needed?",
+    "options": [
+      "$6.33\\text{ kg}\\cdot\\text{m}^2$",
+      "$3.17\\text{ kg}\\cdot\\text{m}^2$",
+      "$1.58\\text{ kg}\\cdot\\text{m}^2$",
+      "$7.96\\text{ kg}\\cdot\\text{m}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T = 400 + 250\\sin 2\\theta$; $N = 600\\text{ rpm}$; $C_s = 0.020$\nFormula: $\\Delta E = \\int_0^{\\pi/2} 250\\sin 2\\theta\\,d\\theta$; $I = \\dfrac{\\Delta E}{C_s\\omega^2}$\nSubstitution: $\\Delta E = 250\\text{ J}$; $\\omega = 62.83\\text{ rad/s}$; $I = 250/(0.020 \\times 3\\,948)$\nAnswer: $I = 3.17\\text{ kg}\\cdot\\text{m}^2$\n6.33 integrates the excess torque as if it were $\\sin\\theta$, doubling the energy. 1.58 halves the energy by using only the average height of the torque loop. 7.96 uses the mean torque over a quarter turn as the fluctuation.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Flywheels: energy fluctuation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Crank angle (deg)",
+      "yLabel": "Torque (N·m)",
+      "series": [
+        {
+          "label": "Engine torque",
+          "points": [
+            [
+              0,
+              400
+            ],
+            [
+              15,
+              525
+            ],
+            [
+              30,
+              616.5
+            ],
+            [
+              45,
+              650
+            ],
+            [
+              60,
+              616.5
+            ],
+            [
+              75,
+              525
+            ],
+            [
+              90,
+              400
+            ],
+            [
+              105,
+              275
+            ],
+            [
+              120,
+              183.5
+            ],
+            [
+              135,
+              150
+            ],
+            [
+              150,
+              183.5
+            ],
+            [
+              165,
+              275
+            ],
+            [
+              180,
+              400
+            ],
+            [
+              195,
+              525
+            ],
+            [
+              210,
+              616.5
+            ],
+            [
+              225,
+              650
+            ],
+            [
+              240,
+              616.5
+            ],
+            [
+              255,
+              525
+            ],
+            [
+              270,
+              400
+            ],
+            [
+              285,
+              275
+            ],
+            [
+              300,
+              183.5
+            ],
+            [
+              315,
+              150
+            ],
+            [
+              330,
+              183.5
+            ],
+            [
+              345,
+              275
+            ],
+            [
+              360,
+              400
+            ]
+          ]
+        },
+        {
+          "label": "Mean torque",
+          "dashed": true,
+          "points": [
+            [
+              0,
+              400
+            ],
+            [
+              360,
+              400
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mdsp-b01-083",
+    "question": "A mixer gearbox uses a pair of parallel helical gears with a normal module of 3.0 mm, 23 and 67 teeth, on shafts whose measured centre distance is 140 mm. What helix angle lets the pair fit this centre distance?",
+    "options": [
+      "74.6°",
+      "44.0°",
+      "15.4°",
+      "21.6°"
+    ],
+    "answer": 2,
+    "explanation": "Given: $m_n = 3.0\\text{ mm}$; $T_1 = 23$, $T_2 = 67$; $C = 140\\text{ mm}$\nFormula: $C = \\dfrac{m_n(T_1 + T_2)}{2\\cos\\psi}$\nSubstitution: $\\cos\\psi = 3.0(90)/(2 \\times 140) = 0.9643$\nAnswer: $\\psi = 15.4^\\circ$\n74.6° takes the inverse sine of 0.9643. 44.0° takes the inverse tangent of it. 21.6° squares the ratio before taking the inverse cosine.",
+    "difficulty": "medium",
+    "topic": "Gears",
+    "reference": "Helical gears: centre distance and helix angle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-084",
+    "question": "In the plate cam shown, the line of action of the knife-edge follower passes to one side of the camshaft centre. What is the circle centred on the camshaft and tangent to that line called, and why is the offset used?",
+    "options": [
+      "Base circle; a suitably placed offset lowers the pressure angle during the rise",
+      "Offset circle; a suitably placed offset increases the total lift of the follower",
+      "Pitch circle; a suitably placed offset increases the total lift of the follower",
+      "Offset circle; a suitably placed offset lowers the pressure angle during the rise"
+    ],
+    "answer": 3,
+    "explanation": "The circle of radius equal to the offset, centred on the camshaft, is the offset circle; the follower line of action stays tangent to it during layout. Offsetting to the proper side reduces the pressure angle, and so the side thrust, during the rise (at the price of a larger angle on the return).\nThe base circle is the smallest circle of the cam profile, and the pitch circle passes through the pitch point. The lift is fixed by the profile, not increased by offset.",
+    "difficulty": "easy",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Cam layout: offset followers",
+    "category": "theory",
+    "figure": {
+      "type": "mechanism",
+      "layout": {
+        "kind": "cam",
+        "base": 40,
+        "lift": 18,
+        "follower": "knife",
+        "offset": 12,
+        "labels": {
+          "offset": "Offset"
+        }
+      }
+    }
+  },
+  {
+    "id": "mdsp-b01-085",
+    "question": "A solid motor shaft transmits 30 kW at 1450 rpm over a 2 m length. Its torsional rigidity governs: the twist must not exceed 0.25° per metre. G = 80 GPa and the allowable shear stress is 40 MPa. What is the minimum diameter required by the twist limit, with the shear stress then checked against the allowable?",
+    "options": [
+      "17.8 mm",
+      "49.0 mm",
+      "58.3 mm",
+      "29.3 mm"
+    ],
+    "answer": 1,
+    "explanation": "Given: $P = 30\\text{ kW}$; $N = 1450\\text{ rpm}$; $\\theta/L = 0.25^\\circ/\\text{m}$; $G = 80\\text{ GPa}$\nFormula: $T = \\dfrac{P}{2\\pi N/60}$; $\\dfrac{\\theta}{L} = \\dfrac{T}{GJ}$, $J = \\pi d^4/32$; $\\tau = 16T/(\\pi d^3)$\nSubstitution: $T = 197.6\\text{ N}\\cdot\\text{m}$; $\\theta/L = 0.004363\\text{ rad/m}$; $d = 49.0\\text{ mm}$; $\\tau = 8.55\\text{ MPa} < 40\\text{ MPa}$\nAnswer: $d = 49.0\\text{ mm}$\n17.8 mm leaves the twist in degrees. 58.3 mm uses $\\pi d^4/64$ (the bending value) for $J$. 29.3 mm sizes by shear strength alone at 40 MPa.",
+    "difficulty": "medium",
+    "topic": "Shafts, keys and couplings",
+    "reference": "Shafts: torsional rigidity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-086",
+    "question": "An in-line slider-crank of a reciprocating air compressor has a 60 mm crank and a 200 mm connecting rod. When the crank has turned 90° from the head dead centre position (piston farthest from the crankshaft), how far has the piston travelled from that position?",
+    "options": [
+      "69.2 mm",
+      "60.0 mm",
+      "50.8 mm",
+      "120 mm"
+    ],
+    "answer": 0,
+    "explanation": "Given: $r = 60\\text{ mm}$; $L = 200\\text{ mm}$; $\\theta = 90^\\circ$\nFormula: at head dead centre the piston pin is $r + L$ from the crankshaft; at $90^\\circ$ it is $\\sqrt{L^2 - r^2}$\nSubstitution: travel $= 260 - \\sqrt{200^2 - 60^2} = 260 - 190.8$\nAnswer: $69.2\\text{ mm}$, more than half the 120 mm stroke\n60.0 mm assumes the piston is at half stroke at a quarter turn. 50.8 mm is the travel over the other quarter turn measured from crank-end dead centre. 120 mm is the full stroke.",
+    "difficulty": "medium",
+    "topic": "Kinematics, mechanisms, cams and gear trains",
+    "reference": "Kinematics of the slider-crank mechanism",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-b01-087",
+    "question": "Flat, dished (torispherical) and hemispherical end heads are compared for one pressure vessel of the same diameter, pressure and material. Which needs the least thickness, and why does the flat head need the most?",
+    "options": [
+      "Hemispherical; a flat head has a larger projected area that the pressure can act against",
+      "Dished; a flat head resists pressure mainly in bending rather than membrane stress",
+      "Flat; a hemispherical head resists pressure mainly in bending rather than membrane stress",
+      "Hemispherical; a flat head resists pressure mainly in bending rather than membrane stress"
+    ],
+    "answer": 3,
+    "explanation": "A hemisphere carries pressure by nearly uniform membrane tension, with stress $pD/4t$, so it is the thinnest. A flat plate has no curvature to develop membrane forces and must resist by bending, which needs far more thickness.\nAll three heads present the same projected area. A dished head is better than a flat one but its knuckle keeps it thicker than a hemisphere. It is the flat head, not the hemisphere, that works in bending.",
+    "difficulty": "easy",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Pressure vessel heads",
+    "category": "theory",
+    "math": true
   }
 ]

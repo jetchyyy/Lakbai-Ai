@@ -140,3 +140,56 @@ def mdsp_b01_073():
     fb = F * 150 * r / Ix
     ft = F * 200 * r / Jp
     return sqrt(fb**2 + ft**2) / 96 / 0.707
+
+
+def mdsp_b01_076():
+    ro = 125.0
+
+    def torque(ri):
+        force = 2 * pi * ri * (ro - ri)        # pmax = 1
+        return force * (ro + ri) / 2
+    ri = max((i / 1000 for i in range(1, 125000)), key=torque)
+    return 2 * ri
+
+
+def mdsp_b01_077():
+    ts, tr, ns = 24, 84, 210
+    nr = ns * (-ts / tr)
+    return pi * 0.250 * nr
+
+
+def mdsp_b01_079():
+    weaker = min(20000 * 0.320, 12000 * 0.421)
+    fs = weaker * 3.0 / 4
+    v = pi * (20 / 4) * 600 / 12
+    return fs * 600 / (600 + v) * v / 33000
+
+
+def mdsp_b01_081():
+    eta = (5.25 - 3.25) / 5.25
+    hoop_per_psi = 60 / (2 * 1.0)
+    return 13800 * eta / hoop_per_psi
+
+
+def mdsp_b01_082():
+    de = _integral(lambda th: 250 * sin(2 * th), 0, pi / 2)
+    w = 600 * 2 * pi / 60
+    return de / (0.020 * w**2)
+
+
+def mdsp_b01_083():
+    return deg(acos((3.0 * 23 / 2 + 3.0 * 67 / 2) / 140))
+
+
+def mdsp_b01_085():
+    torque = 30000 / (2 * pi * 1450 / 60)
+    j = torque / (80e9 * rad(0.25))
+    d = (32 * j / pi) ** 0.25
+    assert 16 * torque / (pi * d**3) < 40e6
+    return d * 1000
+
+
+def mdsp_b01_086():
+    def pos(th):
+        return 60 * cos(th) + sqrt(200**2 - (60 * sin(th)) ** 2)
+    return pos(0) - pos(pi / 2)
