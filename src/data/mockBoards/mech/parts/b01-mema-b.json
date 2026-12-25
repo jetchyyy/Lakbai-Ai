@@ -188,15 +188,15 @@
  },
  {
   "id": "mema-b01-057",
-  "question": "In the expansion of $\\left(2\\sqrt{x} - \\dfrac{1}{x}\\right)^{9}$, what is the numerical coefficient of the term containing $x^{-3}$?",
+  "question": "In the expansion of $\\left(2\\sqrt{x} - \\dfrac{1}{x}\\right)^{9}$, only some terms have an integer exponent of $x$ (positive, zero or negative). What is the sum of the numerical coefficients of those terms?",
   "options": [
-   "$2016$",
-   "$-126$",
-   "$4032$",
-   "$-2016$"
+   "$9842$",
+   "$9841$",
+   "$1$",
+   "$-9841$"
   ],
   "answer": 3,
-  "explanation": "Given: $n = 9$, first term $2x^{1/2}$, second term $-x^{-1}$\nFormula: $T_{r+1} = C(9,r)(2x^{1/2})^{9-r}(-x^{-1})^r$\nSubstitution: $(9-r)/2 - r = -3$ gives $r = 5$ (6th term); coefficient $= C(9,5)(2^4)(-1)^5$\nAnswer: $-2016$\n2016 drops the sign of $(-1)^5$. $-126$ omits the factor $2^4$. 4032 takes $r = 4$, one term off.",
+  "explanation": "Given: $n = 9$, first term $2x^{1/2}$, second term $-x^{-1}$\nFormula: $T_{r+1} = C(9,r)(2x^{1/2})^{9-r}(-x^{-1})^r$, exponent $(9-3r)/2$\nSubstitution: the exponent is an integer only for odd $r$; the odd-$r$ terms of $(2-1)^9$ sum to $[(2-1)^9 - (2+1)^9]/2$\nAnswer: $(1 - 19\\,683)/2 = -9841$\n$9841$ drops the sign of $(-1)^r$. $9842$ adds the other terms, those with even $r$. $1$ is the sum of the coefficients of all ten terms.",
   "difficulty": "medium",
   "topic": "Algebraic laws, polynomials, exponents and logarithms",
   "reference": "Binomial theorem, general term",

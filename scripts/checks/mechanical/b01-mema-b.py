@@ -35,10 +35,8 @@ def mema_b01_056():
 
 
 def mema_b01_057():
-    coef = {}
-    for r in range(10):
-        coef[(9 - r) * 0.5 - r] = comb(9, r) * 2 ** (9 - r) * (-1) ** r
-    return coef[-3]
+    return sum(comb(9, r) * 2 ** (9 - r) * (-1) ** r
+               for r in range(10) if (9 - 3 * r) % 2 == 0)
 
 
 def mema_b01_058():
