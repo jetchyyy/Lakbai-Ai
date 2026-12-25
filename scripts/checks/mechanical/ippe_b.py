@@ -176,3 +176,91 @@ def ippe_111():
 def ippe_112():
     saving = 85e6 - 85e6 * 31.0 / 32.5
     return 100 * (saving - 5e5 - 12e6 / 10) / 12e6
+
+
+def ippe_113():
+    q = (900 - 70) / (0.230 / 1.2 + 0.115 / 0.15)
+    return 70 + q * 0.115 / 0.15
+
+def ippe_114():
+    r1 = 0.1682 / 2
+    r2 = r1 + 0.060
+    return 2 * pi * (220 - 30) / (log(r2 / r1) / 0.065 + 1 / (12 * r2))
+
+def ippe_115():
+    total_r = (400 - 60) / 250
+    return 1000 * 0.09 * (total_r - 0.010 / 45)
+
+def ippe_116():
+    return 0.17 / 8.5 * 1000 - 6 / 2
+
+def ippe_117():
+    ts, ta = 423.0, 300.0
+    return 2.5 * (9 * (ts - ta) + 0.80 * 5.67e-8 * (ts ** 4 - ta ** 4))
+
+def ippe_118():
+    lo, hi = 400.0, 800.0
+    f = lambda a, b, ea, eb: 5.67e-8 * (a ** 4 - b ** 4) / (1 / ea + 1 / eb - 1)
+    for _ in range(100):
+        m = (lo + hi) / 2
+        if f(800, m, 0.8, 0.1) > f(m, 400, 0.1, 0.8):
+            lo = m
+        else:
+            hi = m
+    return f(800, m, 0.8, 0.1) / 1000
+
+def ippe_119():
+    area = pi * (4.5 / 12) * 60
+    return 0.79 * 0.1714 * area * ((760 / 100) ** 4 - (540 / 100) ** 4)
+
+def ippe_120():
+    return 1 / sum([1 / 4500, 0.00018, 0.00009, 1 / 9000])
+
+def ippe_121():
+    q = 2.5 * 2100 * (120 - 60)
+    lm = (65 - 35) / log(65 / 35)
+    return q / (320 * lm)
+
+def ippe_122():
+    counter = 10 / log(70 / 60)
+    parallel = 110 / log(12)
+    return counter / parallel
+
+def ippe_123():
+    lm = ((45 - 28) - (45 - 36)) / log((45 - 28) / (45 - 36))
+    area = 18.6e6 / 2900 / lm
+    return area / (3200 * pi * 0.0254)
+
+def ippe_124():
+    # solve the counterflow rate equation for the hot outlet
+    lo, hi = 21.0, 199.0
+    for _ in range(100):
+        th = (lo + hi) / 2
+        q = 4.0 * (200 - th)
+        tc = 20 + q / 8.0
+        a, b = 200 - tc, th - 20
+        lm = (a - b) / log(a / b) if abs(a - b) > 1e-9 else a
+        if q > 6.0 * lm:
+            lo = th
+        else:
+            hi = th
+    return th
+
+def ippe_125():
+    return 3.2 * 4.187 * (38 - 27) / 1.95 / (78 - 46)
+
+def ippe_126():
+    lm = (185 - 130) / log(185 / 130)
+    return 0.88 * 55 * 42 * lm / 1000
+
+def ippe_127():
+    return (28 - 8) / log(28 / 8)
+
+def ippe_128():
+    ts = 158.8
+    assert abs(ts / saturated(P=600)[0].T - 1) < 0.005
+    lm = 40 / log((ts - 110) / (ts - 150))
+    return 25 * 4.3 * 40 / 2.8 / lm
+
+def ippe_133():
+    return 1200 * (95 - 75) / (0.68 + 0.80 + 11.0 + 0.45 + 0.17)

@@ -1354,5 +1354,541 @@
     "reference": "Project feasibility: rate of return of an upgrade",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "ippe-113",
+    "question": "A furnace wall has $230\\text{ mm}$ of firebrick ($k = 1.2\\text{ W/m·K}$) backed by $115\\text{ mm}$ of insulating brick ($k = 0.15\\text{ W/m·K}$). The hot face is at $900^\\circ\\text{C}$ and the cold face at $70^\\circ\\text{C}$. Contact resistance is negligible. What is the temperature at the interface of the two layers?",
+    "options": [
+      "$485^\\circ\\text{C}$",
+      "$347^\\circ\\text{C}$",
+      "$734^\\circ\\text{C}$",
+      "$236^\\circ\\text{C}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L_1 = 0.23\\text{ m}$, $k_1 = 1.2$; $L_2 = 0.115\\text{ m}$, $k_2 = 0.15$; $900$ and $70^\\circ\\text{C}$\nFormula: $q = \\Delta T/\\Sigma(L/k)$; $T_i = T_1 - qL_1/k_1$\nSubstitution: $R_1 = 0.1917$, $R_2 = 0.7667\\text{ m}^2\\text{·K/W}$; $q = 866\\text{ W/m}^2$\nAnswer: $T_i = 734^\\circ\\text{C}$\n$236^\\circ\\text{C}$ applies the firebrick drop from the cold side, $347^\\circ\\text{C}$ shares the drop by thickness and ignores conductivity, and $485^\\circ\\text{C}$ assumes equal drops.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat transfer: conduction through a composite wall",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-114",
+    "question": "A steam pipe of $168.2\\text{ mm}$ outside diameter has its outer wall at $220^\\circ\\text{C}$. It is covered with $60\\text{ mm}$ of insulation with $k = 0.065\\text{ W/m·K}$, and the outside film coefficient is $12\\text{ W/m}^2\\text{·K}$. The room air is at $30^\\circ\\text{C}$. What is the heat loss per metre of pipe?",
+    "options": [
+      "$220.1\\text{ W/m}$",
+      "$144.1\\text{ W/m}$",
+      "$103.3\\text{ W/m}$",
+      "$134.7\\text{ W/m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r_1 = 0.0841\\text{ m}$, $r_2 = 0.1441\\text{ m}$, $k = 0.065$, $h = 12$, $\\Delta T = 190\\text{ K}$\nFormula: $q' = \\Delta T/[\\ln(r_2/r_1)/(2\\pi k) + 1/(2\\pi r_2 h)]$\nSubstitution: conduction resistance $= 1.3185$, film resistance $= 0.0920\\text{ m·K/W}$\nAnswer: $q' = 134.7\\text{ W/m}$\n$144.1$ leaves out the outside film, $220.1$ adds the thickness only once to the diameter, and $103.3$ treats the insulation as a flat slab on the inner area.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat transfer: insulated pipe",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-115",
+    "question": "A $10\\text{ mm}$ steel duct wall ($k = 45\\text{ W/m·K}$) has its inner face at $400^\\circ\\text{C}$. It is to be lagged with a material of $k = 0.09\\text{ W/m·K}$ so that the outer face of the lagging is at $60^\\circ\\text{C}$ and the heat flux does not exceed $250\\text{ W/m}^2$. Treat the wall as flat. What minimum lagging thickness is needed?",
+    "options": [
+      "$22\\text{ mm}$",
+      "$122\\text{ mm}$",
+      "$61\\text{ mm}$",
+      "$144\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\Delta T = 340\\text{ K}$, $q = 250\\text{ W/m}^2$, steel $0.010\\text{ m}$ at $k = 45$, lagging $k = 0.09$\nFormula: $\\Delta T/q = L_s/k_s + L/k$\nSubstitution: $L = 0.09(340/250 - 0.010/45)$\nAnswer: $L = 122\\text{ mm}$\n$144$ uses $400\\text{ K}$ as the drop, ignoring the surface temperature, $61$ halves the path as though heat flowed from both faces, and $22$ uses the outer face temperature itself as the temperature drop.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat transfer: insulation thickness",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-116",
+    "question": "A $6\\text{ mm}$ diameter electric lead is to be sheathed with a plastic of $k = 0.17\\text{ W/m·K}$. The outside film coefficient is $8.5\\text{ W/m}^2\\text{·K}$. What sheath thickness gives the greatest heat loss from the lead?",
+    "options": [
+      "$34.0\\text{ mm}$",
+      "$14.0\\text{ mm}$",
+      "$17.0\\text{ mm}$",
+      "$20.0\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: wire radius $3\\text{ mm}$, $k = 0.17$, $h = 8.5$\nFormula: critical outer radius $r_c = k/h$; thickness $= r_c - r_1$\nSubstitution: $r_c = 0.17/8.5 = 0.020\\text{ m}$; $t = 20 - 3$\nAnswer: $t = 17.0\\text{ mm}$\n$20.0$ is the critical radius itself, $34.0$ is the critical diameter less the wire diameter, and $14.0$ subtracts the wire diameter from the radius.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat transfer: critical radius of insulation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-117",
+    "question": "A vertical oven door of $2.5\\text{ m}^2$ has a surface at $150^\\circ\\text{C}$ and emissivity $0.80$. The room air and surrounding walls are both at $27^\\circ\\text{C}$, and the convection coefficient is $9\\text{ W/m}^2\\text{·K}$. Use $\\sigma = 5.67 \\times 10^{-8}\\text{ W/m}^2\\text{·K}^4$ and $T(\\text{K}) = t + 273$. What is the total heat loss?",
+    "options": [
+      "$2{,}768\\text{ W}$",
+      "$5{,}480\\text{ W}$",
+      "$2{,}825\\text{ W}$",
+      "$6{,}158\\text{ W}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A = 2.5\\text{ m}^2$, $423\\text{ K}$, $300\\text{ K}$, $h = 9$, $\\varepsilon = 0.80$\nFormula: $q = hA\\Delta T + \\varepsilon\\sigma A(T_s^4 - T_\\infty^4)$\nSubstitution: convection $= 2{,}768\\text{ W}$; radiation $= 2{,}712\\text{ W}$\nAnswer: $q = 5{,}480\\text{ W}$\n$2{,}768$ omits radiation, $6{,}158$ treats the door as a black body, and $2{,}825$ raises Celsius temperatures to the fourth power.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat transfer: combined convection and radiation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-118",
+    "question": "Two large parallel plates at $800\\text{ K}$ and $400\\text{ K}$ each have emissivity $0.8$. A thin shield of emissivity $0.1$ on both faces is placed midway between them. With $\\sigma = 5.67 \\times 10^{-8}\\text{ W/m}^2\\text{·K}^4$, what is the net radiant flux with the shield in place?",
+    "options": [
+      "$7.26\\text{ kW/m}^2$",
+      "$14.52\\text{ kW/m}^2$",
+      "$2.12\\text{ kW/m}^2$",
+      "$1.06\\text{ kW/m}^2$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $800$ and $400\\text{ K}$, plate $\\varepsilon = 0.8$, shield $\\varepsilon = 0.1$\nFormula: $q = \\sigma(T_1^4 - T_2^4)/\\Sigma R$, with each gap $R = 1/\\varepsilon_a + 1/\\varepsilon_b - 1$\nSubstitution: each gap $R = 1.25 + 10 - 1 = 10.25$; two gaps $= 20.5$\nAnswer: $q = 1.06\\text{ kW/m}^2$\n$14.52$ is the flux without the shield, $7.26$ assumes any single shield halves it regardless of emissivity, and $2.12$ counts only one of the two gaps.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat transfer: radiation shield between parallel plates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-119",
+    "question": "A bare steel pipe of $4.5\\text{ in}$ outside diameter and $60\\text{ ft}$ long at $300^\\circ\\text{F}$ runs through a large room whose walls are at $80^\\circ\\text{F}$. The emissivity is $0.79$. Use $\\sigma = 0.1714 \\times 10^{-8}\\text{ Btu/h·ft}^2\\text{·}^\\circ\\text{R}^4$ and $T(^\\circ\\text{R}) = t + 460$. What is the radiant heat loss?",
+    "options": [
+      "$7{,}574\\text{ Btu/h}$",
+      "$23{,}793\\text{ Btu/h}$",
+      "$30{,}118\\text{ Btu/h}$",
+      "$285{,}521\\text{ Btu/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 0.375\\text{ ft}$, $L = 60\\text{ ft}$, $T_1 = 760^\\circ\\text{R}$, $T_2 = 540^\\circ\\text{R}$, $\\varepsilon = 0.79$\nFormula: $q = \\varepsilon\\sigma A(T_1^4 - T_2^4)$ with $A = \\pi D L$\nSubstitution: $A = 70.69\\text{ ft}^2$\nAnswer: $q = 23{,}793\\text{ Btu/h}$\n$30{,}118$ treats the pipe as black, $285{,}521$ leaves the diameter in inches, and $7{,}574$ uses $DL$ without $\\pi$ for the surface.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat transfer: radiation from a small body, English units",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-120",
+    "question": "A thin-walled condenser tube has water-side and steam-side film coefficients of $4500$ and $9000\\text{ W/m}^2\\text{·K}$. In service it collects fouling resistances of $0.00018$ on the water side and $0.00009\\text{ m}^2\\text{·K/W}$ on the steam side. Neglect wall resistance and curvature. What is the fouled overall coefficient?",
+    "options": [
+      "$1{,}948\\text{ W/m}^2\\text{·K}$",
+      "$3{,}704\\text{ W/m}^2\\text{·K}$",
+      "$1{,}657\\text{ W/m}^2\\text{·K}$",
+      "$3{,}000\\text{ W/m}^2\\text{·K}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $h_i = 4500$, $h_o = 9000$, $R_{f} = 0.00018 + 0.00009$\nFormula: $1/U = 1/h_i + R_{fi} + R_{fo} + 1/h_o$\nSubstitution: $1/U = 0.000222 + 0.00027 + 0.000111 = 0.000603$\nAnswer: $U = 1{,}657\\text{ W/m}^2\\text{·K}$\n$3{,}000$ is the clean coefficient, $1{,}948$ includes only the water-side fouling, and $3{,}704$ uses the fouling resistances alone.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchangers: overall coefficient with fouling",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-121",
+    "question": "In the counterflow oil cooler shown, $2.5\\text{ kg/s}$ of oil ($c_p = 2.1\\text{ kJ/kg·K}$) is cooled from $120$ to $60^\\circ\\text{C}$ by water heated from $25$ to $55^\\circ\\text{C}$. The overall coefficient is $320\\text{ W/m}^2\\text{·K}$. What heat transfer area is required?",
+    "options": [
+      "$15.8\\text{ m}^2$",
+      "$20.3\\text{ m}^2$",
+      "$32.2\\text{ m}^2$",
+      "$28.1\\text{ m}^2$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $Q$ from the oil, end temperatures $120/60$ and $25/55^\\circ\\text{C}$, $U = 320$\nFormula: $Q = U A\\,\\Delta T_{lm}$\nSubstitution: $Q = 2.5(2100)(60) = 315{,}000\\text{ W}$; end differences $65$ and $35$, so $\\Delta T_{lm} = 48.46\\text{ K}$\nAnswer: $A = 20.3\\text{ m}^2$\n$32.2$ uses parallel-flow end differences, $15.8$ uses the difference of mean temperatures with an extra $25\\%$ allowance, and $28.1$ uses only the smaller end difference.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchangers: LMTD area for counterflow",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "oi",
+          "kind": "in",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Oil 120°C"
+        },
+        {
+          "id": "x",
+          "kind": "heat-exchanger",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Oil cooler"
+        },
+        {
+          "id": "oo",
+          "kind": "out",
+          "at": [
+            4,
+            1
+          ],
+          "label": "Oil 60°C"
+        },
+        {
+          "id": "wi",
+          "kind": "in",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Water 25°C"
+        },
+        {
+          "id": "wo",
+          "kind": "out",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Water 55°C"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "oi",
+          "to": "x"
+        },
+        {
+          "from": "x",
+          "to": "oo"
+        },
+        {
+          "from": "wi",
+          "to": "x"
+        },
+        {
+          "from": "x",
+          "to": "wo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-122",
+    "question": "A hot gas is to be cooled from $150$ to $90^\\circ\\text{C}$ while water rises from $30$ to $80^\\circ\\text{C}$. For the same duty and overall coefficient, what is the area needed in parallel flow divided by the area needed in counterflow?",
+    "options": [
+      "$1.00$",
+      "$1.00$",
+      "$1.47$",
+      "$0.68$"
+    ],
+    "answer": 2,
+    "explanation": "Given: hot $150 \\to 90$, cold $30 \\to 80^\\circ\\text{C}$\nFormula: $A = Q/(U\\,\\Delta T_{lm})$, so $A_p/A_c = \\Delta T_{lm,c}/\\Delta T_{lm,p}$\nSubstitution: counterflow ends $70$ and $60$, $\\Delta T_{lm} = 64.87$; parallel ends $120$ and $10$, $\\Delta T_{lm} = 44.27$\nAnswer: $A_p/A_c = 1.47$\n$0.68$ is the ratio inverted, $1.00$ uses the arithmetic mean $65$ for parallel flow, and $1.00$ compares arithmetic means for both arrangements.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchangers: parallel versus counterflow area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-123",
+    "question": "A two-pass surface condenser must reject $18.6\\text{ MW}$. Steam condenses at $45^\\circ\\text{C}$ while cooling water rises from $28$ to $36^\\circ\\text{C}$. There are $1600$ tubes per pass of $25.4\\text{ mm}$ outside diameter, and the overall coefficient on the outside area is $2900\\text{ W/m}^2\\text{·K}$. What tube length (one pass) is required?",
+    "options": [
+      "$3.99\\text{ m}$",
+      "$2.79\\text{ m}$",
+      "$2.00\\text{ m}$",
+      "$1.48\\text{ m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $Q = 18.6\\text{ MW}$, steam $45^\\circ\\text{C}$, water $28 \\to 36$, $1600$ tubes per pass, $2$ passes, $d_o = 0.0254\\text{ m}$, $U = 2900$\nFormula: $A = Q/(U\\,\\Delta T_{lm}) = \\pi d_o L (1600)(2)$\nSubstitution: $\\Delta T_{lm} = 8/\\ln(17/9) = 12.58\\text{ K}$; $A = 510\\text{ m}^2$\nAnswer: $L = 2.00\\text{ m}$\n$3.99$ counts only one pass of tubes, $2.79$ uses only the outlet-end difference, and $1.48$ uses only the inlet-end difference.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Surface condenser: tube length",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-124",
+    "question": "A counterflow exchanger has $UA = 6.0\\text{ kW/K}$. The hot stream (capacity rate $4.0\\text{ kW/K}$) enters at $200^\\circ\\text{C}$ and the cold stream (capacity rate $8.0\\text{ kW/K}$) enters at $20^\\circ\\text{C}$. Use $\\varepsilon = \\dfrac{1 - e^{-N(1-C_r)}}{1 - C_r e^{-N(1-C_r)}}$. What is the hot stream outlet temperature?",
+    "options": [
+      "$144^\\circ\\text{C}$",
+      "$138^\\circ\\text{C}$",
+      "$76^\\circ\\text{C}$",
+      "$93^\\circ\\text{C}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $C_h = 4$, $C_c = 8\\text{ kW/K}$, $UA = 6$, inlets $200$ and $20^\\circ\\text{C}$\nFormula: $N = UA/C_{min}$, $C_r = C_{min}/C_{max}$, $T_{h2} = T_{h1} - \\varepsilon(T_{h1} - T_{c1})$\nSubstitution: $N = 1.5$, $C_r = 0.5$, $\\varepsilon = 0.6908$\nAnswer: $T_{h2} = 76^\\circ\\text{C}$\n$93^\\circ\\text{C}$ uses the parallel-flow effectiveness, $144^\\circ\\text{C}$ adds the drop to the cold inlet, and $138^\\circ\\text{C}$ gives the hot side the smaller temperature change of the cold stream.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchangers: effectiveness-NTU, counterflow",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-125",
+    "question": "A lube oil cooler takes $3.2\\text{ kg/s}$ of water that warms from $27$ to $38^\\circ\\text{C}$ ($c_p = 4.187\\text{ kJ/kg·K}$). The oil ($c_p = 1.95\\text{ kJ/kg·K}$) is cooled from $78$ to $46^\\circ\\text{C}$. Losses to the room are negligible. What oil flow is being cooled?",
+    "options": [
+      "$2.15\\text{ kg/s}$",
+      "$1.10\\text{ kg/s}$",
+      "$2.36\\text{ kg/s}$",
+      "$1.89\\text{ kg/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: water $3.2\\text{ kg/s}$, $\\Delta t = 11$; oil $c_p = 1.95$, $\\Delta T = 32$\nFormula: $\\dot m_o c_o \\Delta T_o = \\dot m_w c_w \\Delta t_w$\nSubstitution: $\\dot Q = 3.2(4.187)(11) = 147.4\\text{ kW}$\nAnswer: $\\dot m_o = 147.4/[1.95(32)] = 2.36\\text{ kg/s}$\n$1.10$ takes the two specific heats as equal, $1.89$ uses a terminal difference as the oil temperature change, and $2.15$ multiplies by the oil specific heat instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchangers: energy balance of an oil cooler",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-126",
+    "question": "A finned crossflow heater with $42\\text{ m}^2$ of surface and $U = 55\\text{ W/m}^2\\text{·K}$ cools flue gas from $300$ to $170^\\circ\\text{C}$ while heating air from $40$ to $115^\\circ\\text{C}$. The correction factor on the counterflow log-mean difference is $0.88$. What is the heat transfer rate?",
+    "options": [
+      "$409.2\\text{ kW}$",
+      "$360.1\\text{ kW}$",
+      "$268.3\\text{ kW}$",
+      "$316.9\\text{ kW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $U = 55$, $A = 42\\text{ m}^2$, $F = 0.88$, gas $300 \\to 170$, air $40 \\to 115^\\circ\\text{C}$\nFormula: $Q = UAF\\,\\Delta T_{lm,cf}$\nSubstitution: ends $185$ and $130$, $\\Delta T_{lm} = 155.89\\text{ K}$\nAnswer: $Q = 316.9\\text{ kW}$\n$360.1$ omits the correction factor, $409.2$ divides by it, and $268.3$ uses parallel-flow end differences.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchangers: crossflow correction factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-127",
+    "question": "The plot shows the temperatures along a water-cooled condenser: vapor condenses at a constant $52^\\circ\\text{C}$ while the water warms from $24$ to $44^\\circ\\text{C}$. What log-mean temperature difference should be used to size it?",
+    "options": [
+      "$16.0^\\circ\\text{C}$",
+      "$18.0^\\circ\\text{C}$",
+      "$33.0^\\circ\\text{C}$",
+      "$15.0^\\circ\\text{C}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: condensing $52^\\circ\\text{C}$, water $24 \\to 44^\\circ\\text{C}$\nFormula: $\\Delta T_{lm} = (\\Delta t_a - \\Delta t_b)/\\ln(\\Delta t_a/\\Delta t_b)$\nSubstitution: $\\Delta t_a = 28$, $\\Delta t_b = 8$; $\\Delta T_{lm} = 20/\\ln 3.5$\nAnswer: $16.0^\\circ\\text{C}$\n$18.0^\\circ\\text{C}$ is the arithmetic mean, $15.0^\\circ\\text{C}$ is the geometric mean of the end differences, and $33.0^\\circ\\text{C}$ is a log mean of the water temperatures.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Surface condenser: LMTD from a temperature profile",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Position along tube (%)",
+      "yLabel": "Temperature (°C)",
+      "series": [
+        {
+          "label": "Condensing vapor",
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              100,
+              52
+            ]
+          ]
+        },
+        {
+          "label": "Water",
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              40,
+              35
+            ],
+            [
+              60,
+              38
+            ],
+            [
+              80,
+              42
+            ],
+            [
+              100,
+              44
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0,
+          "y": 24,
+          "label": "24"
+        },
+        {
+          "x": 100,
+          "y": 44,
+          "label": "44"
+        },
+        {
+          "x": 50,
+          "y": 52,
+          "label": "52"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-128",
+    "question": "A closed feedwater heater warms $25\\text{ kg/s}$ of water ($c_p = 4.3\\text{ kJ/kg·K}$) from $110$ to $150^\\circ\\text{C}$ with steam condensing at $600\\text{ kPa}$ absolute, where the saturation temperature is $158.8^\\circ\\text{C}$. The overall coefficient is $2.8\\text{ kW/m}^2\\text{·K}$. What surface area is needed?",
+    "options": [
+      "$174.5\\text{ m}^2$",
+      "$53.3\\text{ m}^2$",
+      "$65.8\\text{ m}^2$",
+      "$31.5\\text{ m}^2$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $25\\text{ kg/s}$, $110 \\to 150^\\circ\\text{C}$, $t_{sat} = 158.8$, $U = 2.8$\nFormula: $Q = \\dot m c \\Delta t$; $A = Q/(U\\,\\Delta T_{lm})$\nSubstitution: $Q = 4{,}300\\text{ kW}$; $\\Delta T_{lm} = 40/\\ln(48.8/8.8) = 23.35\\text{ K}$\nAnswer: $A = 65.8\\text{ m}^2$\n$53.3$ uses the arithmetic mean difference, $31.5$ uses the inlet end only, and $174.5$ uses the outlet end only.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Feedwater heater: tube area with condensing steam",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-129",
+    "question": "Why is counterflow generally preferred over parallel flow when both fluids change temperature in an exchanger?",
+    "options": [
+      "It lowers the pressure drop on both sides for the same velocities and tube length",
+      "It gives a larger mean temperature difference, so less surface does the same duty",
+      "It keeps the tube wall at a uniform temperature from one end of the unit to the other",
+      "It gives a larger overall coefficient, since the two fluids move in opposite ways"
+    ],
+    "answer": 1,
+    "explanation": "For the same terminal temperatures the counterflow log-mean difference is at least as large as the parallel-flow one, so the area $Q/(U\\,\\Delta T_{lm})$ is smaller, and the cold outlet may exceed the hot outlet. The film coefficients depend on velocity and properties, not on relative direction; parallel flow gives the more uniform wall temperature; and pressure drop is unaffected.",
+    "difficulty": "easy",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchangers: flow arrangement",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-130",
+    "question": "A gas-to-water heat exchanger has a gas-side coefficient of about $50$ and a water-side coefficient of about $3000\\text{ W/m}^2\\text{·K}$. Where should fins be added to raise the duty most?",
+    "options": [
+      "On both sides equally, because the two resistances act in series on the wall",
+      "On the water side, because fins there also thin the deposit on the tube wall",
+      "On the gas side, because its resistance controls the overall heat transfer",
+      "On the water side, because its large coefficient makes each fin work harder"
+    ],
+    "answer": 2,
+    "explanation": "The resistances are in series and the gas film, about sixty times the water film, controls. Adding area there cuts the largest term. Fins on the water side reduce an already small resistance and have low fin efficiency at a high coefficient, splitting them wastes most of the material, and fins do not remove fouling.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Extended surfaces",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-131",
+    "question": "The plot shows the temperature of two streams along an exchanger. Which service does it represent?",
+    "options": [
+      "A condenser, with a vapor condensing while a coolant is being warmed",
+      "An evaporator, with a boiling fluid heated by a hot stream that cools",
+      "A balanced counterflow exchanger, with equal capacity rates on both sides",
+      "A parallel-flow exchanger, with two liquids that approach each other"
+    ],
+    "answer": 1,
+    "explanation": "One stream stays at a constant temperature below the other, so it is absorbing heat while changing phase: it is boiling, and the hotter stream cools. In a condenser the constant line would be the hotter one. Parallel-flow liquids would both change temperature, and balanced counterflow gives two parallel sloping lines.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat exchanger temperature profiles",
+    "category": "theory",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Position along exchanger (%)",
+      "yLabel": "Temperature (°C)",
+      "series": [
+        {
+          "label": "Stream 1",
+          "points": [
+            [
+              0,
+              180
+            ],
+            [
+              25,
+              151
+            ],
+            [
+              50,
+              132
+            ],
+            [
+              75,
+              119
+            ],
+            [
+              100,
+              110
+            ]
+          ]
+        },
+        {
+          "label": "Stream 2",
+          "points": [
+            [
+              0,
+              90
+            ],
+            [
+              100,
+              90
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-132",
+    "question": "A thin radiation shield is placed between two hot and cold surfaces. Which property gives the largest reduction in radiant heat flow?",
+    "options": [
+      "High thermal conductivity, since the shield then passes heat across more quickly",
+      "Large thickness, since radiant energy must then travel a longer path inside it",
+      "Low emissivity on both faces, since this raises the surface resistance of each gap",
+      "High emissivity on both faces, since the shield then absorbs more of the radiation"
+    ],
+    "answer": 2,
+    "explanation": "Each gap has a radiation resistance $1/\\varepsilon_a + 1/\\varepsilon_b - 1$, which is large when the shield emissivity is small, so polished foil works well. A high emissivity barely reduces the flow beyond the halving of a second gap, a thin metal shield already has negligible conduction resistance, and radiation does not travel through an opaque shield.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Radiation: surface properties",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-133",
+    "question": "An insulated wall of $1200\\text{ ft}^2$ has these resistances in $\\text{h·ft}^2\\text{·}^\\circ\\text{F/Btu}$: inside film $0.68$, plasterboard $0.80$, mineral wool $11.0$, plaster $0.45$ and outside film $0.17$. The outside air is at $95^\\circ\\text{F}$ and the room at $75^\\circ\\text{F}$. What heat gain passes through the wall?",
+    "options": [
+      "$1{,}959\\text{ Btu/h}$",
+      "$1{,}832\\text{ Btu/h}$",
+      "$2{,}182\\text{ Btu/h}$",
+      "$2{,}025\\text{ Btu/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A = 1200\\text{ ft}^2$, series resistances, $\\Delta t = 20^\\circ\\text{F}$\nFormula: $U = 1/\\Sigma R$; $q = UA\\Delta t$\nSubstitution: $\\Sigma R = 13.10$, $U = 0.0763$\nAnswer: $q = 1{,}832\\text{ Btu/h}$\n$1{,}959$ omits both air films, $2{,}182$ counts only the insulation, and $2{,}025$ leaves out the plasterboard and plaster.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Heat transmission: wall with R-values, English units",
+    "category": "problem",
+    "math": true
   }
 ]
