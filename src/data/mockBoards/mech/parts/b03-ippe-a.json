@@ -385,22 +385,26 @@
           {
             "id": "Fan",
             "x": 0,
-            "elev": 0
+            "elev": 0,
+            "label": "Fan"
           },
           {
             "id": "J",
             "x": 200,
-            "elev": 0
+            "elev": 0,
+            "label": "Junction"
           },
           {
             "id": "D2",
             "x": 500,
-            "elev": 60
+            "elev": 60,
+            "label": "Diffuser 2"
           },
           {
             "id": "D3",
             "x": 360,
-            "elev": -60
+            "elev": -60,
+            "label": "Diffuser 3"
           }
         ],
         "pipes": [
@@ -542,7 +546,7 @@
   },
   {
     "id": "ippe-b03-018",
-    "question": "A reciprocating compressor of $250\\text{ bhp}$ at $400\\text{ rpm}$ weighs $18\\,000\\text{ lb}$. Its concrete block is given the weight $W = 5000\\,\\text{bhp}/\\sqrt{\\text{rpm}}$ ($W$ in lb), and the depth is chosen afterward to suit. The block is $6\\text{ ft}$ wide. The soil's static bearing capacity is $1600\\text{ lb/ft}^2$, but only half is to be used under vibrating machinery. What is the shortest base length allowed by the soil pressure under block and compressor?",
+    "question": "A reciprocating compressor of $250\\text{ bhp}$ at $400\\text{ rpm}$ weighs $18\\,000\\text{ lb}$. The designer's rule for this job sets the weight of its concrete block at $W = 5000\\,\\text{bhp}/\\sqrt{\\text{rpm}}$ ($W$ in lb), and the depth is chosen afterward to suit. The block is $6\\text{ ft}$ wide. The soil's static bearing capacity is $1600\\text{ lb/ft}^2$, but only half is to be used under vibrating machinery. What is the shortest base length allowed by the soil pressure under block and compressor?",
     "options": [
       "$8.39\\text{ ft}$",
       "$4.40\\text{ ft}$",
@@ -636,8 +640,7 @@
       "paths": [
         {
           "from": "1",
-          "to": "2",
-          "label": "Compression"
+          "to": "2"
         },
         {
           "from": "2",
@@ -1387,18 +1390,18 @@
   },
   {
     "id": "ippe-b03-045",
-    "question": "On a mild rainy day a room served by a system controlled only by a cooling thermostat feels damp, though its dry bulb temperature is on set point. What is happening?",
+    "question": "A room is cooled by a system controlled only by a cooling thermostat. On mild rainy days it holds its dry bulb set point but feels damp. Which change addresses the cause without leaving the room too cold?",
     "options": [
-      "The thermostat holds cooling on until humidity falls, so the room turns cold and surfaces sweat",
-      "The thermostat drives the coil below its apparatus dew point, so condensate blows back into the room",
-      "The thermostat opens the outdoor damper fully for free cooling, so the coil receives too little air",
-      "The thermostat cuts off cooling once satisfied, so little water condenses and moisture builds up"
+      "Lower the thermostat set point several degrees, so that the coil runs longer and removes more moisture",
+      "Install a larger cooling unit, so that each shorter on cycle pulls more moisture out of the room air",
+      "Keep the supply fan running continuously, so that the wet coil has more time to dry the room air",
+      "Add a humidistat that can run the cooling coil for moisture removal, with reheat to hold the dry bulb"
     ],
     "answer": 3,
-    "explanation": "With little sensible load, the thermostat is satisfied quickly and the coil runs only briefly, while people and infiltrating rainy-day air keep adding moisture. A humidistat would call for cooling and dehumidifying, with reheat to avoid overcooling.\nA thermostat does not sense humidity, so it cannot hold cooling on for it. It does not by itself open a damper, and it cannot push the coil below its own dew point condition.",
+    "explanation": "With little sensible load the thermostat is soon satisfied, so the coil runs too little to remove the moisture that people and infiltration add. A humidistat can call for the coil when humidity is high, and reheat replaces the sensible cooling that is not wanted.\nA lower set point removes some water but overcools the room. A larger unit cycles off even sooner. A fan left running over an idle wet coil evaporates the condensate back into the supply air.",
     "difficulty": "easy",
     "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
-    "reference": "Thermostat and humidistat control",
+    "reference": "Humidity control with reheat",
     "category": "theory"
   },
   {
@@ -1459,7 +1462,8 @@
           {
             "id": "Forebay",
             "x": 0,
-            "elev": 920
+            "elev": 920,
+            "label": "Forebay"
           }
         ],
         "nodes": [
