@@ -60,3 +60,69 @@ def ippe_b02_061():
     brine = weir / (1 - flash)
     steam_flow = 22.0
     return (steam_flow * hg + brine * hf) / (steam_flow + brine)
+
+
+def ippe_b02_063():
+    groups = [(300, 0.6, 1.5), (500, 0.75, 1.25), (200, 0.5, 2.0)]
+    return sum(cl * df / dv for cl, df, dv in groups) / 1.2 / 0.85
+
+
+def ippe_b02_066():
+    area, v = 300, 0.15
+    pw, pa = 3.782, 0.60 * 4.008
+    assert abs(pw / sat_p(28) - 1) < 0.005 and abs(4.008 / sat_p(29) - 1) < 0.005
+    xs = 0.622 * pw / (101.325 - pw)
+    x = 0.622 * pa / (101.325 - pa)
+    evap = (25 + 19 * v) * area * (xs - x)
+    dry = evap / (x - 0.0100)
+    return dry * 0.287 * 302.15 / (101.325 - pa)
+
+
+def ippe_b02_067():
+    k, r, rp, rc, p1, T1 = 1.4, 14, 1.5, 1.3, 100, 300
+    R = 0.287
+    cv, cp = R / (k - 1), k * R / (k - 1)
+    T2 = T1 * r ** (k - 1)
+    T3 = T2 * rp
+    T4 = T3 * rc
+    v1 = R * T1 / p1
+    v2 = v1 / r
+    T5 = T4 * (rc * v2 / v1) ** (k - 1)
+    w = cv * (T3 - T2) + cp * (T4 - T3) - cv * (T5 - T1)
+    return w / (v1 - v2)
+
+
+def ippe_b02_071():
+    A, Ch = 18, 4.0 * 2.0
+
+    def U(th_out, tc_out):
+        q = Ch * (90 - th_out)
+        a, b = 90 - tc_out, th_out - 30
+        return q * 1000 / (A * (a - b) / log(a / b))
+
+    return 1 / U(60, 41.5) - 1 / U(55, 43.4)
+
+
+def ippe_b02_072():
+    v_design, v_actual = 0.2060, 0.2608
+    assert abs(v_design / steam(P=1000, T=200).v - 1) < 0.005 and abs(v_actual / steam(P=800, T=200).v - 1) < 0.005
+    return 12000 * sqrt(v_design / v_actual)
+
+
+def ippe_b02_074():
+    return 1800 * 2 / 0.90 / 0.60 / 24
+
+
+def ippe_b02_075():
+    area = 6000 / 1500
+    b = sqrt(area / 2)
+    return 2 * (2 * b + b) * 120 * 1.156
+
+
+def ippe_b02_076():
+    def cost(price, dry_hv, m, eff):
+        return price / (dry_hv * (1 - m) * eff)
+    a = cost(4200, 25000, 0.22, 0.78)
+    b = cost(6600, 29000, 0.08, 0.83)
+    assert a < b
+    return 6600 * a / b

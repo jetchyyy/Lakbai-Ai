@@ -351,5 +351,556 @@
       "material": "plain",
       "caption": "One 400 mm bay of the cavity: steel web 1.6 mm thick, the rest insulation"
     }
+  },
+  {
+    "id": "ippe-b02-061",
+    "question": "A geothermal well feeds a separator at $700\\text{ kPa}$ absolute. The separated steam, measured at $22.0\\text{ kg/s}$, goes to the turbine. The separator brine flashes down to $101.325\\text{ kPa}$ in a silencer, and only the remaining liquid crosses a weir, which reads $0.085\\text{ m}^3/\\text{s}$ at a density of $958\\text{ kg/m}^3$. At $700\\text{ kPa}$, $h_f = 697.1$ and $h_g = 2{,}762.7\\text{ kJ/kg}$; at $101.325\\text{ kPa}$, $h_f = 419.0$ and $h_{fg} = 2{,}256.5\\text{ kJ/kg}$. Neglecting heat losses, what is the wellhead enthalpy?",
+    "options": [
+      "$1{,}298\\text{ kJ/kg}$",
+      "$1{,}093\\text{ kJ/kg}$",
+      "$1{,}136\\text{ kJ/kg}$",
+      "$1{,}186\\text{ kJ/kg}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $m_s = 22.0\\text{ kg/s}$; weir $0.085\\text{ m}^3/\\text{s}$ at $958\\text{ kg/m}^3$; separator and atmospheric properties\nFormula: silencer flash $x_2 = (h_{f,sep} - h_{f,atm})/h_{fg,atm}$; $m_b = m_{weir}/(1 - x_2)$; $h = (m_s h_g + m_b h_f)/(m_s + m_b)$\nSubstitution: $m_{weir} = 81.43\\text{ kg/s}$, $x_2 = 0.1232$, $m_b = 92.87\\text{ kg/s}$, $h = [22.0(2762.7) + 92.87(697.1)]/114.87$\nAnswer: $h = 1{,}093\\text{ kJ/kg}$\n1,136 takes the weir flow as the separator brine, ignoring the silencer flash. 1,186 uses the ratio of steam to brine as the steam quality. 1,298 counts the silencer flash steam as turbine steam from the separator.",
+    "difficulty": "hard",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Geothermal well testing by the separator and weir method",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "caption": "Two-phase well test",
+      "parts": [
+        {
+          "id": "w",
+          "kind": "in",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Well"
+        },
+        {
+          "id": "S",
+          "kind": "box",
+          "at": [
+            1.5,
+            1
+          ],
+          "label": "Separator"
+        },
+        {
+          "id": "t",
+          "kind": "out",
+          "at": [
+            3,
+            2
+          ],
+          "label": "To turbine"
+        },
+        {
+          "id": "F",
+          "kind": "tank",
+          "at": [
+            3,
+            0
+          ],
+          "label": "Silencer"
+        },
+        {
+          "id": "v",
+          "kind": "out",
+          "at": [
+            4,
+            1
+          ],
+          "label": "Flash steam to air"
+        },
+        {
+          "id": "q",
+          "kind": "out",
+          "at": [
+            5,
+            0
+          ],
+          "label": "Weir"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "w",
+          "to": "S"
+        },
+        {
+          "from": "S",
+          "to": "t",
+          "route": "vh",
+          "state": "22.0 kg/s"
+        },
+        {
+          "from": "S",
+          "to": "F",
+          "route": "vh",
+          "state": "700 kPa brine"
+        },
+        {
+          "from": "F",
+          "to": "v",
+          "route": "vh"
+        },
+        {
+          "from": "F",
+          "to": "q",
+          "state": "0.085 m³/s"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-062",
+    "question": "A machine shop has these exposed drives, with heights measured from the floor to the exposed parts: flywheel P at $1{,}950\\text{ mm}$, flywheel Q at $2{,}250\\text{ mm}$, horizontal flat belt drive R at $2{,}080\\text{ mm}$ and horizontal flat belt drive S at $2{,}400\\text{ mm}$. Under the DOLE Occupational Safety and Health Standards height limits, which must be guarded?",
+    "options": [
+      "P and R only",
+      "R and S only",
+      "P and Q only",
+      "Q and S only"
+    ],
+    "answer": 0,
+    "explanation": "Exposed parts of a flywheel $2{,}100\\text{ mm}$ or less above the floor are guarded, and so is a horizontal flat belt and pulley drive $2{,}100\\text{ mm}$ or less above the floor. P at $1{,}950\\text{ mm}$ and R at $2{,}080\\text{ mm}$ are within the limit; Q at $2{,}250\\text{ mm}$ and S at $2{,}400\\text{ mm}$ are above it. P and Q would guard by machine type, R and S would treat only belts as hazards, and Q and S reverses the height test.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "PME-115 and PME-116 (OSHS Rules 1205.01 and 1205.07)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-063",
+    "question": "One substation feeds three consumer groups. Group A has $300\\text{ kW}$ connected, demand factor $0.60$ and diversity factor $1.5$ within the group. Group B has $500\\text{ kW}$, $0.75$ and $1.25$. Group C has $200\\text{ kW}$, $0.50$ and $2.0$. The diversity factor among the three groups is $1.2$. The demand factors apply to individual consumers. At a power factor of $0.85$, what transformer capacity is needed to carry the substation peak?",
+    "options": [
+      "$461\\text{ kVA}$",
+      "$553\\text{ kVA}$",
+      "$333\\text{ kVA}$",
+      "$642\\text{ kVA}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: connected loads, demand and diversity factors; pf $= 0.85$\nFormula: group peak $= \\Sigma$ (connected $\\times$ demand factor) / diversity; substation peak $= \\Sigma$ group peaks / group diversity; kVA $=$ kW/pf\nSubstitution: group peaks $120$, $300$, $50\\text{ kW}$; substation $= 470/1.2 = 391.7\\text{ kW}$\nAnswer: $391.7/0.85 = 461\\text{ kVA}$\n553 leaves out the diversity among the groups. 642 leaves out the diversity within the groups. 333 multiplies by the power factor instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Variable load and project feasibility",
+    "reference": "Demand and diversity factors in distribution loading",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-064",
+    "question": "Why is vacuum cooling well suited to leafy vegetables such as lettuce but poorly suited to dense root crops such as carrots?",
+    "options": [
+      "Cooling comes from water freezing inside the product, and leaves freeze sooner than dense roots",
+      "Cooling comes from water evaporating off the product, and leaves offer a large surface per unit mass",
+      "Cooling comes from cold air drawn through the product, and leaves let that air pass more freely",
+      "Cooling comes from conduction into the chamber wall, and leaves press closer against that wall"
+    ],
+    "answer": 1,
+    "explanation": "Lowering the pressure makes water on and in the product boil at a low temperature, taking its latent heat from the product. Thin leaves have a large surface and free moisture, so evaporation is fast and even; dense roots have little surface per mass and cool slowly. The chamber is evacuated, so there is no cold air stream; wall conduction is negligible; and the aim is to cool without freezing.",
+    "difficulty": "easy",
+    "topic": "Refrigeration",
+    "reference": "Precooling methods for produce: vacuum cooling",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-065",
+    "question": "A foundation designer keeps the natural frequency of a machine and its foundation well away from the running speed. Which statement about this practice is correct?",
+    "options": [
+      "Near resonance the vibration is greatly reduced, so the added mass serves only to spread the soil load",
+      "A stiffer mount always passes less vibration to the floor, whatever the ratio of speed to frequency",
+      "Near resonance the vibration is greatly amplified, and adding foundation mass lowers the natural frequency",
+      "Adding foundation mass raises the natural frequency and so always moves it above the running speed"
+    ],
+    "answer": 2,
+    "explanation": "When the forcing frequency is close to the natural frequency the response is amplified, so the two are kept apart. Natural frequency goes as $\\sqrt{k/m}$, so more mass lowers it and also reduces the motion for a given unbalanced force. Resonance does not reduce vibration. A stiffer mount raises the natural frequency and can bring it toward the running speed; isolation needs a speed above about $\\sqrt{2}$ times the natural frequency, which calls for soft mounts.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Machine foundation vibration and isolation",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-066",
+    "question": "An indoor pool has a $300\\text{ m}^2$ surface and air speed $v = 0.15\\text{ m/s}$ over the water. Evaporation is $W = (25 + 19v)A(x_s - x)$ in $\\text{kg/h}$, with $x$ the humidity ratio. The water is at $28^\\circ\\text{C}$ ($p_s = 3.782\\text{ kPa}$) and the hall air at $29^\\circ\\text{C}$, $60\\%$ relative humidity ($p_s = 4.008\\text{ kPa}$), at $101.325\\text{ kPa}$. Ventilation air enters with a humidity ratio of $0.0100$ and leaves at hall conditions. With $R_{air} = 0.287\\text{ kJ/kg}\\cdot\\text{K}$, what air flow, measured at hall conditions, holds the humidity?",
+    "options": [
+      "$11{,}500\\text{ m}^3/\\text{h}$",
+      "$14{,}700\\text{ m}^3/\\text{h}$",
+      "$12{,}900\\text{ m}^3/\\text{h}$",
+      "$4{,}670\\text{ m}^3/\\text{h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A = 300\\text{ m}^2$, $v = 0.15\\text{ m/s}$, water and air states, $x_{in} = 0.0100$\nFormula: $x = 0.622p_v/(P - p_v)$; $m_a = W/(x - x_{in})$; $V = m_a R T/(P - p_v)$\nSubstitution: $x_s = 0.02412$, $x = 0.01512$, $W = 27.85(300)(0.00900) = 75.2\\text{ kg/h}$, $m_a = 14{,}680\\text{ kg/h}$, specific volume $= 0.877\\text{ m}^3/\\text{kg}$\nAnswer: $V = 12{,}900\\text{ m}^3/\\text{h}$\n4,670 uses the water surface humidity ratio instead of the hall value in the ventilation balance. 14,700 takes the dry air mass flow as the volume flow. 11,500 drops the air speed term.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Pool hall ventilation for dehumidification",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-067",
+    "question": "The air-standard dual cycle shown has a compression ratio of $14$, a pressure ratio of $1.5$ during constant-volume heat addition and a cutoff ratio of $1.3$. Air enters compression at $100\\text{ kPa}$ absolute and $300\\text{ K}$. With $k = 1.4$ and $R = 0.287\\text{ kJ/kg}\\cdot\\text{K}$ (cold-air standard), what is the mean effective pressure?",
+    "options": [
+      "$560\\text{ kPa}$",
+      "$874\\text{ kPa}$",
+      "$421\\text{ kPa}$",
+      "$520\\text{ kPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $r = 14$, $r_p = 1.5$, $r_c = 1.3$, $p_1 = 100\\text{ kPa}$, $T_1 = 300\\text{ K}$\nFormula: $w = c_v(T_3 - T_2) + c_p(T_4 - T_3) - c_v(T_5 - T_1)$; mep $= w/(v_1 - v_2)$\nSubstitution: $T_2 = 862$, $T_3 = 1293$, $T_4 = 1681$, $T_5 = 650\\text{ K}$; $w = 448\\text{ kJ/kg}$; $v_1 = 0.861$, $v_2 = 0.0615\\text{ m}^3/\\text{kg}$\nAnswer: mep $= 560\\text{ kPa}$\n520 divides by $v_1$ instead of the swept volume. 874 divides the heat added, not the net work, by the swept volume. 421 uses $c_v$ for the constant-pressure heat addition.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Air-standard dual cycle",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "Pv",
+      "caption": "Dual cycle: r = 14, pressure ratio 1.5, cutoff ratio 1.3",
+      "states": [
+        {
+          "id": "1",
+          "x": 8.5,
+          "y": 1
+        },
+        {
+          "id": "2",
+          "x": 2,
+          "y": 5.5
+        },
+        {
+          "id": "3",
+          "x": 2,
+          "y": 8.5
+        },
+        {
+          "id": "4",
+          "x": 3.4,
+          "y": 8.5
+        },
+        {
+          "id": "5",
+          "x": 8.5,
+          "y": 2.8
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "bulge": "down"
+        },
+        {
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "from": "4",
+          "to": "5",
+          "bulge": "down"
+        },
+        {
+          "from": "5",
+          "to": "1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-068",
+    "question": "A low-temperature evaporator uses hot gas defrost. Why is this method chosen, and what protects the compressor while the refrigerant condensed during defrost returns?",
+    "options": [
+      "It melts frost from inside the tubes with compressor heat; a suction accumulator holds back the returning liquid",
+      "It melts frost from inside the tubes with compressor heat; an oil separator holds back the returning liquid",
+      "It melts frost from outside the fins with a warm air blast; a suction accumulator holds back the returning liquid",
+      "It melts frost from outside the fins with a warm air blast; a liquid receiver holds back the returning liquid"
+    ],
+    "answer": 0,
+    "explanation": "Discharge gas sent into the evaporator condenses there and gives its heat to the tube wall, so frost is freed from the metal outward, quickly and without electric heaters. The condensed liquid can rush back to the suction side, so an accumulator traps it and lets it boil off gradually. An oil separator sits in the discharge line and a receiver in the high-pressure liquid line; neither guards the suction. Hot gas defrost does not use warm air from outside.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Evaporator defrost methods and suction line protection",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-069",
+    "question": "The drum level control shown uses level, steam flow and feedwater flow signals. Why does it respond better than level control alone when steam demand rises suddenly?",
+    "options": [
+      "The level first stays unchanged for minutes; the feedwater signal raises the firing rate to move it",
+      "The level first shrinks downward and would raise feedwater; the steam flow signal cuts feedwater at once",
+      "The level first swells upward and would cut feedwater; the steam flow signal raises feedwater at once",
+      "The level first swells upward and would raise feedwater; the steam flow signal holds feedwater fixed"
+    ],
+    "answer": 2,
+    "explanation": "A sudden draw of steam drops drum pressure, bubbles expand and the level swells even though the drum is losing water mass. Level control alone would then close the feedwater valve, the wrong way. The steam flow signal acts as feedforward and increases feedwater to match the outflow, while the feedwater flow signal corrects supply upsets and level trims the result. A demand rise gives swell, not shrink; the level does not sit unchanged, and feedwater signals do not set firing.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Three-element boiler drum level control",
+    "category": "theory",
+    "figure": {
+      "type": "block",
+      "caption": "Three-element drum level control",
+      "nodes": [
+        {
+          "id": "sp",
+          "kind": "input",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Level set point"
+        },
+        {
+          "id": "s",
+          "kind": "sum",
+          "at": [
+            1.5,
+            1
+          ]
+        },
+        {
+          "id": "L",
+          "kind": "block",
+          "at": [
+            2.7,
+            1
+          ],
+          "label": "Level controller"
+        },
+        {
+          "id": "a",
+          "kind": "sum",
+          "at": [
+            4.2,
+            1
+          ]
+        },
+        {
+          "id": "F",
+          "kind": "block",
+          "at": [
+            5.6,
+            1
+          ],
+          "label": "Flow controller and valve"
+        },
+        {
+          "id": "p",
+          "kind": "pickoff",
+          "at": [
+            7.2,
+            1
+          ]
+        },
+        {
+          "id": "y",
+          "kind": "output",
+          "at": [
+            8.2,
+            1
+          ],
+          "label": "Drum level"
+        },
+        {
+          "id": "st",
+          "kind": "input",
+          "at": [
+            4.2,
+            2
+          ],
+          "label": "Steam flow"
+        },
+        {
+          "id": "fw",
+          "kind": "input",
+          "at": [
+            5.6,
+            0
+          ],
+          "label": "Feedwater flow"
+        },
+        {
+          "id": "H",
+          "kind": "block",
+          "at": [
+            2.7,
+            0
+          ],
+          "label": "Level sensor"
+        }
+      ],
+      "links": [
+        {
+          "from": "sp",
+          "to": "s",
+          "sign": "+"
+        },
+        {
+          "from": "s",
+          "to": "L"
+        },
+        {
+          "from": "L",
+          "to": "a",
+          "sign": "+"
+        },
+        {
+          "from": "st",
+          "to": "a",
+          "sign": "+"
+        },
+        {
+          "from": "a",
+          "to": "F"
+        },
+        {
+          "from": "fw",
+          "to": "F"
+        },
+        {
+          "from": "F",
+          "to": "p"
+        },
+        {
+          "from": "p",
+          "to": "y"
+        },
+        {
+          "from": "p",
+          "to": "H",
+          "route": "vh"
+        },
+        {
+          "from": "H",
+          "to": "s",
+          "sign": "-"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-070",
+    "question": "Why is a drum boiler blown down continuously from near the water surface in the steam drum but only intermittently from the mud drum?",
+    "options": [
+      "Dissolved solids leave with the steam at the surface, while the mud drum only drains excess water",
+      "Dissolved gases collect where steam leaves the water, while oil settles slowly at the bottom",
+      "Dissolved solids concentrate where steam leaves the water, while sludge settles slowly at the bottom",
+      "Sludge floats where steam leaves the water, while dissolved solids settle slowly at the bottom"
+    ],
+    "answer": 2,
+    "explanation": "Evaporation leaves the dissolved salts behind, so their concentration builds up where steam separates from the water; a steady surface bleed holds it at the allowed value and limits carryover. Precipitated sludge is heavy and collects in the lowest drum, where short periodic blows flush it out. Sludge does not float and dissolved salts do not settle, gases are removed mainly by the deaerator, and most dissolved solids stay in the water instead of leaving with the steam.",
+    "difficulty": "easy",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Boiler blowdown practice",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-071",
+    "question": "A counterflow oil cooler with $18\\text{ m}^2$ of surface takes $4.0\\text{ kg/s}$ of oil ($c_p = 2.0\\text{ kJ/kg}\\cdot\\text{K}$) at $90^\\circ\\text{C}$ and water at $30^\\circ\\text{C}$. When clean, the oil left at $55^\\circ\\text{C}$ and the water at $43.4^\\circ\\text{C}$. Months later, at the same flows and inlet temperatures, the oil leaves at $60^\\circ\\text{C}$ and the water at $41.5^\\circ\\text{C}$. Assuming only fouling changed, what fouling resistance has built up?",
+    "options": [
+      "$28.9 \\times 10^{-4}\\text{ m}^2\\cdot\\text{K/W}$",
+      "$6.59 \\times 10^{-4}\\text{ m}^2\\cdot\\text{K/W}$",
+      "$3.72 \\times 10^{-4}\\text{ m}^2\\cdot\\text{K/W}$",
+      "$7.52 \\times 10^{-4}\\text{ m}^2\\cdot\\text{K/W}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A = 18\\text{ m}^2$; clean outlets $55$ and $43.4^\\circ\\text{C}$; fouled outlets $60$ and $41.5^\\circ\\text{C}$\nFormula: $q = m c_p \\Delta T_{oil}$; $U = q/(A\\,\\text{LMTD})$; $R_f = 1/U_f - 1/U_c$\nSubstitution: clean: $q = 280\\text{ kW}$, LMTD $= 34.69$, $U_c = 448\\text{ W/m}^2\\cdot\\text{K}$; fouled: $q = 240\\text{ kW}$, LMTD $= 38.51$, $U_f = 346$\nAnswer: $R_f = 6.59 \\times 10^{-4}\\text{ m}^2\\cdot\\text{K/W}$\nThe value $3.72 \\times 10^{-4}$ keeps the clean LMTD for the fouled condition. $7.52 \\times 10^{-4}$ uses parallel-flow end differences. $28.9 \\times 10^{-4}$ is the whole fouled resistance $1/U_f$, not the added part.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Fouling resistance from clean and service overall coefficients",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-072",
+    "question": "An orifice meter on a superheated steam line was calibrated at $1{,}000\\text{ kPa}$ absolute and $200^\\circ\\text{C}$ ($v = 0.2060\\text{ m}^3/\\text{kg}$). The line now runs at $800\\text{ kPa}$ absolute and $200^\\circ\\text{C}$ ($v = 0.2608\\text{ m}^3/\\text{kg}$). The uncorrected mass flow reading is $12{,}000\\text{ kg/h}$. Ignoring changes in discharge and expansion factors, what is the true mass flow?",
+    "options": [
+      "$13{,}500\\text{ kg/h}$",
+      "$15{,}200\\text{ kg/h}$",
+      "$9{,}480\\text{ kg/h}$",
+      "$10{,}700\\text{ kg/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $v_d = 0.2060$, $v_a = 0.2608\\text{ m}^3/\\text{kg}$; indicated $12{,}000\\text{ kg/h}$\nFormula: for the same differential pressure $m \\propto \\sqrt{\\rho}$, so $m = m_{ind}\\sqrt{v_d/v_a}$\nSubstitution: $m = 12000\\sqrt{0.2060/0.2608}$\nAnswer: $m = 10{,}700\\text{ kg/h}$\n9,480 corrects in direct proportion to density. 13,500 inverts the ratio under the root. 15,200 inverts the ratio and drops the root.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Density correction of orifice flow meters",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-073",
+    "question": "A combined cycle plant must run at part load. Compared with cutting the firing temperature at full airflow, what is the effect of first closing the gas turbine's inlet guide vanes to cut airflow?",
+    "options": [
+      "Exhaust temperature stays high, but steam output rises above full load and efficiency rises",
+      "Exhaust temperature stays high, so the steam side keeps up and plant efficiency falls less",
+      "Exhaust temperature drops sharply, so steam output falls and plant efficiency falls more",
+      "Exhaust mass flow stays full, so steam output is unchanged and plant efficiency holds"
+    ],
+    "answer": 1,
+    "explanation": "With the vanes closed, less air is compressed and fuel is cut to match, so the firing and exhaust temperatures stay high; the recovery boiler still makes steam at good conditions and plant efficiency suffers less. Cutting firing temperature instead lowers exhaust temperature and hurts both cycles. The exhaust mass flow falls, so steam output cannot stay at or above the full-load value.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Part-load control of combined cycle plants with inlet guide vanes",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-074",
+    "question": "An off-grid solar home system serves an AC load of $1{,}800\\text{ Wh}$ per day through an inverter of $90\\%$ efficiency. The battery bank is $24\\text{ V}$, must cover $2$ days without sun and may be discharged to a depth of $60\\%$. Neglect other losses. What battery capacity is needed?",
+    "options": [
+      "$167\\text{ Ah}$",
+      "$250\\text{ Ah}$",
+      "$278\\text{ Ah}$",
+      "$225\\text{ Ah}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $E = 1{,}800\\text{ Wh/day}$, $N = 2$, DoD $= 0.60$, $V = 24\\text{ V}$, $\\eta = 0.90$\nFormula: $C = \\dfrac{E N}{\\eta\\,\\text{DoD}\\,V}$\nSubstitution: $C = 1800(2)/[(0.90)(0.60)(24)]$\nAnswer: $C = 278\\text{ Ah}$\n250 omits the inverter efficiency. 167 omits the depth of discharge. 225 multiplies by the inverter efficiency instead of dividing.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Stand-alone photovoltaic battery sizing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-075",
+    "question": "A rectangular duct $120\\text{ ft}$ long must carry $6{,}000\\text{ cfm}$ at $1{,}500\\text{ fpm}$ with a width-to-height ratio of $2:1$. The sheet weighs $1.156\\text{ lb/ft}^2$. Ignoring seams, joints and waste, what mass of sheet metal is needed?",
+    "options": [
+      "$1{,}110\\text{ lb}$",
+      "$1{,}180\\text{ lb}$",
+      "$589\\text{ lb}$",
+      "$984\\text{ lb}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $Q = 6{,}000\\text{ cfm}$, $V = 1{,}500\\text{ fpm}$, $a = 2b$, $L = 120\\text{ ft}$\nFormula: $A = Q/V$; mass $= 2(a + b)L(1.156)$\nSubstitution: $A = 4\\text{ ft}^2$, $b = 1.414\\text{ ft}$, $a = 2.828\\text{ ft}$, perimeter $= 8.485\\text{ ft}$\nAnswer: mass $= 1{,}180\\text{ lb}$\n1,110 sizes a square duct. 984 sizes a round duct. 589 counts only one width and one height in the perimeter.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Duct sizing and sheet metal takeoff",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-076",
+    "question": "A boiler can burn either coal. Coal A costs $₱4{,}200$ per tonne, has a dry-basis heating value of $25{,}000\\text{ kJ/kg}$, $22\\%$ moisture and gives $78\\%$ boiler efficiency. Coal B costs $₱6{,}600$ per tonne, has $29{,}000\\text{ kJ/kg}$ dry basis, $8\\%$ moisture and gives $83\\%$. Efficiencies are on the as-received heating value. At what price per tonne would the coal that is now dearer per unit of steam heat break even with the other?",
+    "options": [
+      "$₱6{,}115$",
+      "$₱5{,}184$",
+      "$₱5{,}400$",
+      "$₱5{,}746$"
+    ],
+    "answer": 0,
+    "explanation": "Given: prices, dry heating values, moisture and efficiencies\nFormula: as-received HV $=$ dry HV$(1 - M)$; cost per GJ of steam $=$ price$/(\\text{HV}\\,\\eta)$\nSubstitution: A: $4200/(19.50 \\times 0.78) = ₱276/\\text{GJ}$; B: $6600/(26.68 \\times 0.83) = ₱298/\\text{GJ}$, so B is dearer; break-even B $= 276.1(26.68)(0.83)$\nAnswer: $₱6{,}115$ per tonne\n₱5,184 ignores the moisture. ₱5,746 ignores the efficiencies. ₱5,400 applies the efficiency ratio upside down.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Fuel cost per unit of useful steam heat",
+    "category": "problem",
+    "math": true
   }
 ]
