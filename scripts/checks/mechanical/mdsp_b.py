@@ -185,8 +185,8 @@ def mdsp_126():
 
 
 def mdsp_127():
-    half = math.acos((300 - 100) / 900)  # angle between centre line and tangent radius
-    return math.degrees(2 * half)
+    power = lambda v: (2400 - 0.8 * v * v) * v  # the wrap factor does not move the peak
+    return max((i / 1000 for i in range(1, 55000)), key=power)
 
 
 def mdsp_128():

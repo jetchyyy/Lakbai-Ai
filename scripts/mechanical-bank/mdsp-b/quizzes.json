@@ -914,11 +914,11 @@
     "options": [
       "$43.1\\text{ mPa}\\cdot\\text{s}$",
       "$38.4\\text{ mPa}\\cdot\\text{s}$",
-      "$44.9\\text{ mPa}\\cdot\\text{s}$",
+      "$40.0\\text{ mPa}\\cdot\\text{s}$",
       "$48.4\\text{ mPa}\\cdot\\text{s}$"
     ],
     "answer": 1,
-    "explanation": "Given: $t = 200\\text{ s}$; SG $= 0.89$\nFormula: $\\nu = 0.22t - 180/t$; $\\mu = \\nu\\rho$ (cSt $\\times$ SG = mPa·s)\nSubstitution: $\\nu = 44 - 0.9 = 43.1\\text{ cSt}$; $\\mu = 43.1(0.89)$\nAnswer: $38.4\\text{ mPa}\\cdot\\text{s}$\n$43.1\\text{ mPa}\\cdot\\text{s}$ stops at the kinematic viscosity. $48.4\\text{ mPa}\\cdot\\text{s}$ divides by the specific gravity. $44.9\\text{ mPa}\\cdot\\text{s}$ adds the $180/t$ term and also skips the density.",
+    "explanation": "Given: $t = 200\\text{ s}$; SG $= 0.89$\nFormula: $\\nu = 0.22t - 180/t$; $\\mu = \\nu\\rho$ (cSt $\\times$ SG = mPa·s)\nSubstitution: $\\nu = 44 - 0.9 = 43.1\\text{ cSt}$; $\\mu = 43.1(0.89)$\nAnswer: $38.4\\text{ mPa}\\cdot\\text{s}$\n$43.1\\text{ mPa}\\cdot\\text{s}$ stops at the kinematic viscosity. $48.4\\text{ mPa}\\cdot\\text{s}$ divides by the specific gravity. $40.0\\text{ mPa}\\cdot\\text{s}$ adds the $180/t$ term in place of subtracting it.",
     "difficulty": "medium",
     "topic": "Bearings and lubrication",
     "reference": "Viscosity units: Saybolt seconds to centipoise",
@@ -961,18 +961,18 @@
   },
   {
     "id": "mdsp-120",
-    "question": "A heavily loaded turbine journal at rest is started. In the first few revolutions, before the shaft speed rises, which lubrication condition exists between journal and bearing?",
+    "question": "A plain journal bearing carries a steady load that presses the journal down into the lower half of the bushing. Where should the oil supply groove be cut?",
     "options": [
-      "Hydrostatic lubrication, made by the journal's own rotation",
-      "Hydrodynamic lubrication, with a full wedge carrying the load",
-      "Elastohydrodynamic lubrication, typical of the full-speed wedge",
-      "Boundary lubrication, with surface contact through a thin film"
+      "Along the bottom line, directly under the applied load",
+      "Around the full circumference, at mid-length of the bearing",
+      "Across the lower half, where the oil film pressure peaks",
+      "In the unloaded upper half, away from the pressure film"
     ],
     "answer": 3,
-    "explanation": "At very low speed no pressure wedge has formed, so the surfaces touch at their high points through adsorbed films. That is the boundary condition and where most wear occurs.\nA full wedge needs speed, hydrostatic support needs an external pump rather than rotation, and elastohydrodynamic films belong to concentrated contacts such as gear teeth and rolling elements.",
+    "explanation": "Oil is fed where the film pressure is low, so the supply can enter easily and the load-carrying film is left whole. With a steady downward load that is the upper half.\nA groove under the load or across the pressure zone lets oil escape and lowers the film pressure, and a full circumferential groove splits the bearing into two short bearings that carry less.",
     "difficulty": "medium",
     "topic": "Bearings and lubrication",
-    "reference": "Lubrication regimes",
+    "reference": "Oil groove location in plain bearings",
     "category": "theory"
   },
   {
@@ -1076,18 +1076,18 @@
   },
   {
     "id": "mdsp-127",
-    "question": "An open belt connects a $200\\text{ mm}$ pulley and a $600\\text{ mm}$ pulley on centers $900\\text{ mm}$ apart. What is the angle of contact on the smaller pulley?",
+    "question": "A flat belt of mass $0.8\\text{ kg/m}$ may carry at most $2400\\text{ N}$ on its tight side. The power is $P=(F_1-F_c)\\left(1-e^{-f\\theta}\\right)v$ with $F_c=m'v^2$, $f$ and $\\theta$ fixed, and $F_1$ held at the limit. At what belt speed is the power greatest?",
     "options": [
-      "$167.2^\\circ$",
-      "$154.3^\\circ$",
-      "$205.7^\\circ$",
-      "$127.2^\\circ$"
+      "$44.7\\text{ m/s}$",
+      "$31.6\\text{ m/s}$",
+      "$54.8\\text{ m/s}$",
+      "$38.7\\text{ m/s}$"
     ],
     "answer": 1,
-    "explanation": "Given: $D = 600$, $d = 200$, $C = 900\\text{ mm}$\nFormula: $\\theta_s = 180^\\circ - 2\\sin^{-1}[(D-d)/2C]$\nSubstitution: $(D-d)/2C = 400/1800 = 0.2222$\nAnswer: $154.3^\\circ$\n$205.7^\\circ$ is the angle on the larger pulley. $167.2^\\circ$ subtracts the half-angle only once. $127.2^\\circ$ uses $(D-d)/C$, omitting the 2.",
+    "explanation": "Given: $F_1 = 2400\\text{ N}$; $m' = 0.8\\text{ kg/m}$\nFormula: $\\dfrac{dP}{dv}=0$ gives $F_1 = 3m'v^2$\nSubstitution: $v = \\sqrt{2400/(3\\times0.8)}$\nAnswer: $31.6\\text{ m/s}$\n$54.8\\text{ m/s}$ sets $F_c = F_1$, where the power falls to zero. $38.7\\text{ m/s}$ sets $F_c = F_1/2$. $44.7\\text{ m/s}$ sets $F_c = 2F_1/3$, confusing the centrifugal share with the tension left for driving.",
     "difficulty": "medium",
     "topic": "Belts, chains and springs",
-    "reference": "Open belt drive: angle of contact",
+    "reference": "Belt speed for maximum power",
     "category": "problem",
     "math": true,
     "figure": {
@@ -1095,15 +1095,14 @@
       "layout": {
         "kind": "belt",
         "d1": 200,
-        "d2": 600,
+        "d2": 400,
         "crossed": false,
         "labels": {
-          "d1": "200 mm",
-          "d2": "600 mm",
-          "c": "900 mm"
+          "t1": "Slack side",
+          "t2": "F1 = 2400 N"
         }
       },
-      "caption": "Open belt drive"
+      "caption": "Flat belt drive"
     }
   },
   {
@@ -1172,7 +1171,7 @@
   },
   {
     "id": "mdsp-130",
-    "question": "A drive uses $4$ V-belts in $38^\\circ$ grooves with a $150^\\circ$ contact angle, $f = 0.20$, a tight side tension of $900\\text{ N}$ per belt and a speed of $20\\text{ m/s}$. Neglect centrifugal tension and use $F_1/F_2 = e^{f\\theta/\\sin(\\beta/2)}$. With a service factor of $1.3$, what rated load power should the drive be given?",
+    "question": "A drive uses $4$ V-belts in $38^\\circ$ grooves with a $150^\\circ$ contact angle, $f = 0.20$, a tight side tension of $900\\text{ N}$ per belt and a speed of $20\\text{ m/s}$. Neglect centrifugal tension and use $F_1/F_2 = e^{f\\theta/\\sin(\\beta/2)}$. With a service factor of $1.3$, what is the largest rated load power the drive should serve?",
     "options": [
       "$22.6\\text{ kW}$",
       "$44.3\\text{ kW}$",
@@ -1341,7 +1340,7 @@
       "Pins and bushings have worn; fit a new strand"
     ],
     "answer": 3,
-    "explanation": "The picture shows a roller chain on a sprocket. Apparent stretch is mainly wear at the pin and bushing joints, which lengthens the effective pitch so the rollers climb the teeth. A worn chain is replaced, and the sprockets are checked for hooked teeth.\nMelted plates or a grown hub are not what elongates a chain, and running a worn chain longer only damages the sprocket.",
+    "explanation": "The picture shows a roller chain on a sprocket. Apparent stretch is mainly wear at the pin and bushing joints, which lengthens the effective pitch so the rollers climb the teeth. A worn chain is replaced, and the sprockets are checked for hooked teeth.\nSoftened link plates or a grown hub are not what elongates a chain, and running a worn chain longer only damages the sprocket.",
     "difficulty": "medium",
     "topic": "Belts, chains and springs",
     "reference": "Chain wear and maintenance",
@@ -1372,7 +1371,7 @@
       "type": "machine",
       "layout": {
         "kind": "spring",
-        "coils": 8,
+        "coils": 10,
         "labels": {
           "load": "120 lb",
           "D": "D = 2.0 in",
@@ -1431,7 +1430,7 @@
   },
   {
     "id": "mdsp-140",
-    "question": "Two springs of rate $12\\text{ N/mm}$ and $18\\text{ N/mm}$ sit side by side (parallel) and carry a plate. Under the plate assembly, in series with that pair, is a third spring of $20\\text{ N/mm}$. How far does the top of the assembly move under $600\\text{ N}$?",
+    "question": "Two springs of rates $12\\text{ N/mm}$ and $18\\text{ N/mm}$ stand side by side between a top plate and a middle plate. The middle plate rests on a single third spring of rate $20\\text{ N/mm}$. How far does the top plate move under a $600\\text{ N}$ load?",
     "options": [
       "$113.3\\text{ mm}$",
       "$12.0\\text{ mm}$",
