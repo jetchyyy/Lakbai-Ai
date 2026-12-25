@@ -220,12 +220,12 @@ export const SAMPLE_FIGURES: Figure[] = [
   },
   {
     type: 'cycle', caption: 'Ideal Rankine cycle', axes: 'Ts', dome: true,
-    states: [{ id: '1', x: 8.4, y: 9 }, { id: '2', x: 8.4, y: 2 }, { id: '3', y: 2, on: 'liquid' }, { id: '4', x: 1.35, y: 2.7 }, { id: '5', y: 6, on: 'liquid' }, { id: '6', y: 6, on: 'vapor' }],
+    states: [{ id: '1', x: 8.4, y: 9 }, { id: '2', xOf: '1', y: 2 }, { id: '3', y: 2, on: 'liquid' }, { id: '4', x: 1.35, y: 2.7 }, { id: '5', y: 6, on: 'liquid' }, { id: '6', y: 6, on: 'vapor' }],
     paths: [{ from: '1', to: '2', label: 'Turbine' }, { from: '2', to: '3', label: 'Condenser' }, { from: '3', to: '4' }, { from: '4', to: '5', bulge: 'down' }, { from: '5', to: '6', label: 'Boiler' }, { from: '6', to: '1', bulge: 'down' }],
   },
   {
     type: 'cycle', caption: 'Vapor compression cycle', axes: 'Ph', dome: true,
-    states: [{ id: '1', y: 2.6, on: 'vapor' }, { id: '2', x: 9.4, y: 6.4 }, { id: '3', y: 6.4, on: 'liquid' }, { id: '4', x: 2.75, y: 2.6 }],
+    states: [{ id: '1', y: 2.6, on: 'vapor' }, { id: '2', x: 9.4, y: 6.4 }, { id: '3', y: 6.4, on: 'liquid' }, { id: '4', xOf: '3', y: 2.6 }],
     paths: [{ from: '1', to: '2', bulge: 'down', label: 'Compression' }, { from: '2', to: '3', label: 'Condensing, 1.0 MPa' }, { from: '3', to: '4' }, { from: '4', to: '1', label: 'Evaporating, 0.2 MPa' }],
   },
   {

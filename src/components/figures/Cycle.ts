@@ -34,7 +34,7 @@ export function drawCycle(s: Sheet, f: CycleFigure) {
     s.poly([...side(-1), ...side(1).reverse()], { w: 1.4, closed: false, className: 'text-sky-700 dark:text-sky-300' });
   }
 
-  const at = new Map(f.states.map((st) => [st.id, map(pt(...statePoint(st)!))]));
+  const at = new Map(f.states.map((st) => [st.id, map(pt(...statePoint(st, f.states)!))]));
   const centre = mul([...at.values()].reduce(add, pt(0, 0)), 1 / at.size);
   for (const p of f.paths) {
     const a = at.get(p.from)!;
@@ -45,7 +45,9 @@ export function drawCycle(s: Sheet, f: CycleFigure) {
     let dir = sub(b, a);
     if (p.bulge) {
       const size = Math.min(34, Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) * 0.3);
-      const c = pt(m.x, m.y + (p.bulge === 'up' ? -1 : 1) * size * 2);
+      const wanted = m.y + (p.bulge === 'up' ? -1 : 1) * size * 2;
+      // on a sloping process the curve bends but never turns back
+      const c = pt(m.x, Math.abs(b.y - a.y) > 24 ? Math.min(Math.max(a.y, b.y), Math.max(Math.min(a.y, b.y), wanted)) : wanted);
       const curve = Array.from({ length: 21 }, (_, i) => {
         const t = i / 20;
         return add(add(mul(a, (1 - t) ** 2), mul(c, 2 * t * (1 - t))), mul(b, t * t));

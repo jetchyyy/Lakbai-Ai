@@ -1,6 +1,7 @@
 import { PLANT_NAMES } from '../../lib/figures';
 import type { PlantFigure, PlantPart } from '../../types/figure';
 import { add, mid, mul, pt, Sheet, SMALL, sub, textWidth, unit, W, wrap, type Pt } from './primitives';
+import { spread } from './spread';
 
 const ROUND = new Set<PlantPart>(['pump', 'fan', 'generator', 'motor']);
 const VALVES = new Set<PlantPart>(['valve', 'expansion-valve']);
@@ -9,12 +10,27 @@ const OPEN = new Set<PlantPart>(['in', 'out', 'junction']);
 export function drawPlant(s: Sheet, f: PlantFigure) {
   const xs = [...new Set(f.parts.map((p) => p.at[0]))].sort((a, b) => a - b);
   const ys = [...new Set(f.parts.map((p) => p.at[1]))].sort((a, b) => a - b);
+  // Names decide how wide the boxes are; columns then share the sheet so that no box is cut or touched.
+  const roomy = xs.length > 1 ? (W - 60) / (xs.length - 1) : W;
+  const box = (p: PlantFigure['parts'][number]) => {
+    const max = Math.max(62, Math.min(104, roomy * 0.95));
+    const lines = wrap(p.label ?? PLANT_NAMES[p.kind], SMALL, max - 12);
+    return { lines, max, w: Math.max(24, (Math.min(max, Math.max(...lines.map((l) => textWidth(l, SMALL))) + 14)) / 2), h: Math.max(17, lines.length * 8.5 + 6) };
+  };
+  const halfWidth = (p: PlantFigure['parts'][number]) => (OPEN.has(p.kind) ? 4 : ROUND.has(p.kind) || VALVES.has(p.kind) ? 15 : box(p).w);
+  const widest = (x: number) => Math.max(...f.parts.filter((p) => p.at[0] === x).map(halfWidth));
+  const left = widest(xs[0]) + 6;
+  const right = widest(xs[xs.length - 1]) + 6;
   const span = xs[xs.length - 1] - xs[0];
-  const edge = (x: number) => (f.parts.some((p) => p.at[0] === x && !OPEN.has(p.kind)) ? 42 : 12);
-  const l = edge(xs[0]);
-  const X = (x: number) => (span ? l + ((x - xs[0]) / span) * (W - l - edge(xs[xs.length - 1])) : W / 2);
-  const Y = (y: number) => (ys[ys.length - 1] - y) * 74;
-  const pitch = xs.length > 1 ? Math.min(...xs.slice(1).map((x, i) => X(x) - X(xs[i]))) : 90;
+  const even = xs.map((x) => (span ? ((x - xs[0]) / span) * (W - left - right) : 0));
+  const spans = ys.flatMap((y) => {
+    const row = f.parts.filter((p) => p.at[1] === y).sort((a, b) => a.at[0] - b.at[0]);
+    return row.slice(1).map((p, i) => ({ from: xs.indexOf(row[i].at[0]), to: xs.indexOf(p.at[0]), min: halfWidth(row[i]) + halfWidth(p) + 22 }));
+  });
+  const px = spread(even, spans, W - left - right) ?? even;
+  const X = (x: number) => (span ? left + px[xs.indexOf(x)] : W / 2);
+  const rowGap = Math.min(1, ...ys.slice(1).map((y, i) => y - ys[i]));
+  const Y = (y: number) => (ys[ys.length - 1] - y) * Math.max(74, 54 / rowGap);
   const at = new Map(f.parts.map((p) => [p.id, pt(X(p.at[0]), Y(p.at[1]))]));
   const kind = new Map(f.parts.map((p) => [p.id, p.kind]));
   const half = new Map<string, Pt>();
@@ -30,7 +46,12 @@ export function drawPlant(s: Sheet, f: PlantFigure) {
     }
     if (part.kind === 'in' || part.kind === 'out') {
       half.set(part.id, pt(0, 0));
-      s.label(c.x, c.y - 13, name, { size: SMALL, anchor: c.x < W * 0.25 ? 'start' : c.x > W * 0.75 ? 'end' : 'middle', maxWidth: 110 });
+      // a pipe that ends going up or down has its name past the end, not on the pipe
+      const pipe = f.pipes.find((p) => p.from === part.id || p.to === part.id);
+      const other = pipe && f.parts.find((p) => p.id === (pipe.from === part.id ? pipe.to : pipe.from));
+      const down = other && other.at[0] === part.at[0] ? Math.sign(other.at[1] - part.at[1]) : 0;
+      if (down) s.label(c.x, c.y + down * 11, name, { size: SMALL, push: pt(0, down), maxWidth: 110 });
+      else s.label(c.x, c.y - 13, name, { size: SMALL, anchor: c.x < W * 0.25 ? 'start' : c.x > W * 0.75 ? 'end' : 'middle', maxWidth: 110 });
       continue;
     }
     if (ROUND.has(part.kind)) {
@@ -48,13 +69,18 @@ export function drawPlant(s: Sheet, f: PlantFigure) {
       half.set(part.id, pt(12, 8));
       s.poly([pt(c.x - 12, c.y - 8), pt(c.x + 12, c.y + 8), pt(c.x + 12, c.y - 8), pt(c.x - 12, c.y + 8)], { w: 1.8 });
       s.solid(c.x - 12, c.y - 8, c.x + 12, c.y + 8);
-      s.label(c.x, c.y + 19, name, { size: SMALL, push: pt(0, 1), maxWidth: 80 });
+      // beside the valve when a pipe leaves it going down
+      const below = f.pipes.some((p) => {
+        const other = f.parts.find((o) => o.id === (p.from === part.id ? p.to : p.to === part.id ? p.from : ''));
+        const turnsHere = other && (p.from === part.id ? p.route === 'vh' : p.route !== 'vh');
+        return other !== undefined && other.at[1] < part.at[1] && (other.at[0] === part.at[0] || turnsHere);
+      });
+      const side = c.x > W * 0.6 ? -1 : 1;
+      if (below) s.label(c.x + side * 18, c.y, name, { size: SMALL, anchor: side > 0 ? 'start' : 'end', push: pt(side, 0), maxWidth: 80 });
+      else s.label(c.x, c.y + 19, name, { size: SMALL, push: pt(0, 1), maxWidth: 80 });
       continue;
     }
-    const max = Math.max(58, Math.min(104, pitch * 0.92));
-    const lines = wrap(name, SMALL, max - 8);
-    const w = Math.max(24, Math.min(max, Math.max(...lines.map((t) => textWidth(t, SMALL))) + 20) / 2);
-    const h = Math.max(17, lines.length * 8.5 + 6);
+    const { max, w, h } = box(part);
     half.set(part.id, pt(w, h));
     s.solid(c.x - w, c.y - h, c.x + w, c.y + h);
     // a turbine widens and a compressor narrows in the direction of flow (left to right)
@@ -66,7 +92,7 @@ export function drawPlant(s: Sheet, f: PlantFigure) {
       s.poly(Array.from({ length: n + 1 }, (_, i) => pt(c.x - w + (2 * w * i) / n, c.y + h + 5 + (i % 2 ? 4 : -4) * (i === 0 || i === n ? 0 : 1))), { w: 1.2, closed: false });
       half.set(part.id, pt(w, h));
     }
-    s.label(c.x, c.y, name, { size: SMALL, bare: true, pin: true, maxWidth: max - 8 });
+    s.label(c.x, c.y, name, { size: SMALL, bare: true, pin: true, maxWidth: max - 12 });
   }
 
   // Several pipes on one side of a part are spaced along that side.

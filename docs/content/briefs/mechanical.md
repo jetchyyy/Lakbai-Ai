@@ -56,7 +56,8 @@ For a mechanism use vectors or a numeric derivative of the position, not the sam
 ## Drawings
 - `cycle` is a sketch on a 0 to 10 grid. Put saturated states on the dome with `on`. The order of the states must be
   physically right: compression raises pressure, entropy never falls in an adiabatic step, superheated states lie right of the
-  dome, subcooled left. State numbers must match the text.
+  dome, subcooled left. Use `xOf` for a truly vertical step (isentropic on T-s, throttling on P-h). On T-s, condensing
+  superheated vapor needs a state at saturated vapor: one curve to the dome, then a flat line. State numbers must match the text.
 - `plant`: whole or half grid numbers, at most 4 columns on one row if the parts have long names. A pipe never runs through
   a part. Loops go around. `shaft: true` for a mechanical link.
 - `machine` and `mechanism`: labels carry the givens with units. Sizes only set the proportions.

@@ -27,10 +27,15 @@ export const saturation = (x: number) => 0.7 + 0.42 * (Math.exp(x * 0.41) - 1);
 export const SATURATION_END = 7.6;
 
 /** Place of a cycle state in 0..10 units, or null when its data is incomplete. */
-export function statePoint(st: CycleFigure['states'][number]): GridPoint | null {
+export function statePoint(st: CycleFigure['states'][number], all: CycleFigure['states'] = []): GridPoint | null {
   const ok = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 10;
   if (st.on === 'saturation') return ok(st.x) && st.x <= SATURATION_END ? [st.x, saturation(st.x)] : null;
   if (!ok(st.y)) return null;
+  if (st.xOf !== undefined) {
+    const other = all.find((o) => o.id === st.xOf && o.xOf === undefined);
+    const at = other && statePoint(other);
+    return at ? [at[0], st.y] : null;
+  }
   if (st.on) return st.y >= DOME.foot && st.y <= DOME.top ? [5 + (st.on === 'liquid' ? -1 : 1) * domeHalf(st.y), st.y] : null;
   return ok(st.x) ? [st.x, st.y] : null;
 }
@@ -177,7 +182,7 @@ function describe(f: Figure): string {
     case 'cycle':
       return list([
         `${CYCLE_NAMES[f.axes]} sketch${f.dome ? ' with the saturation dome' : ''}`,
-        ...f.states.map((s) => `state ${s.id}${s.label ? ` (${s.label})` : ''}${s.on ? ` on the ${s.on === 'saturation' ? 'saturation curve' : `saturated ${s.on} line`}` : ''} at ${pointText(statePoint(s))}`),
+        ...f.states.map((s) => `state ${s.id}${s.label ? ` (${s.label})` : ''}${s.on ? ` on the ${s.on === 'saturation' ? 'saturation curve' : `saturated ${s.on} line`}` : ''} at ${pointText(statePoint(s, f.states))}`),
         ...f.paths.map((p) => `${p.from} to ${p.to}${p.label ? `, ${p.label}` : ''}`),
       ]);
     case 'plant': {
@@ -551,7 +556,7 @@ function check(f: Figure): string[] {
       const known = new Set(f.states.map((x) => x.id));
       need(known.size === f.states.length, 'state ids repeat');
       for (const x of f.states) {
-        need(statePoint(x) !== null, `state ${x.id} has no place inside 0 to 10`);
+        need(statePoint(x, f.states) !== null, `state ${x.id} has no place inside 0 to 10`);
         need(!x.on || (x.on === 'saturation' ? f.axes === 'psychro' : Boolean(f.dome)), `state ${x.id} sits on a curve that is not drawn`);
       }
       for (const p of f.paths ?? []) {

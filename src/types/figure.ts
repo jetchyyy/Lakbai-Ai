@@ -217,9 +217,10 @@ export interface CycleFigure extends FigureBase {
   dome?: boolean;
   /**
    * State points. Give `x` and `y`, or `y` and `on` to sit exactly on the dome's liquid or vapor side,
-   * or `x` and `on: 'saturation'` to sit on the psychrometric saturation curve. The id is printed.
+   * or `x` and `on: 'saturation'` to sit on the psychrometric saturation curve. `xOf` takes the x of another state
+   * (an isentropic step on T-s, constant volume on P-v, throttling on P-h). The id is printed.
    */
-  states: { id: string; x?: number; y?: number; on?: 'liquid' | 'vapor' | 'saturation'; label?: string }[];
+  states: { id: string; x?: number; y?: number; xOf?: string; on?: 'liquid' | 'vapor' | 'saturation'; label?: string }[];
   /** Process lines with an arrow. `bulge` bends the middle up or down (a constant-pressure line on T-s bulges down). */
   paths: { from: string; to: string; bulge?: 'up' | 'down'; dashed?: boolean; label?: string }[];
 }
