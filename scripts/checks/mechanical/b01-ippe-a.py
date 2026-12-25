@@ -130,3 +130,50 @@ def ippe_b01_025():
     q = 3.33 * (width - 0.2 * head) * head ** 1.5
     kw = 62.4 * q * 85 / 737.6 * 0.80 * 0.90
     return kw / 0.40
+
+
+def ippe_b01_026():
+    p3, p4, t4, eta = 0.96 * 10 * 100, 105, 520 + 273.15, 0.86
+    ratio = (p4 / p3) ** (0.4 / 1.4)
+    return t4 / (1 - eta * (1 - ratio)) - 273.15
+
+
+def ippe_b01_027():
+    b, theta = 0.280, -10
+    cycle = 4500 * b ** 2 / -theta + 1.2
+    return 400 * 150 * 24 / cycle / 1000
+
+
+def ippe_b01_029():
+    pulldown = 12000 * 0.90 * (85 - 55)
+    return pulldown + 60000 / 2000 * 6600 + 12000 / 2000 * 13200
+
+
+def ippe_b01_030():
+    dry = 2400 * 1000 * (320 - 40) / 1e6
+    return dry / 0.22
+
+
+def ippe_b01_031():
+    torque = (1000 - 120) * 9.81 * 2.5
+    power = torque * 2 * pi * 120 / 60 / 1000
+    fuel = 14.0 * 0.90 * 60 / 12
+    return fuel / power
+
+
+def ippe_b01_032():
+    gt, st = 150, 72
+    fuel = (gt + st) / 0.52
+    exhaust = fuel - gt - 0.03 * fuel
+    return 100 * st / exhaust
+
+
+def ippe_b01_033():
+    feed, oil, water = 2000, 0.63, 0.06
+    cake = feed * (1 - oil - water) / (1 - 0.09 - 0.10)
+    return feed * oil - 0.09 * cake
+
+
+def ippe_b01_035():
+    fuel = 50000 * 2400 / (0.82 * 23000)
+    return fuel * 24 / 6 / 1000

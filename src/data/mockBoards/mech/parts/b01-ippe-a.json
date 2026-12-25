@@ -757,5 +757,328 @@
     "reference": "Weir discharge and hydroelectric power",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "ippe-b01-026",
+    "question": "A gas turbine unit takes in air at $30^\\circ\\text{C}$ and $100\\text{ kPa}$ absolute, with a compressor pressure ratio of $10$. The combustor loses $4\\%$ of the compressor discharge pressure. The turbine exhausts at $105\\text{ kPa}$ absolute, its measured exhaust temperature is $520^\\circ\\text{C}$, and its isentropic efficiency is $86\\%$. Using cold-air-standard properties ($k = 1.4$), what is the turbine inlet temperature?",
+    "options": [
+      "$1082^\\circ\\text{C}$",
+      "$1221^\\circ\\text{C}$",
+      "$871^\\circ\\text{C}$",
+      "$1056^\\circ\\text{C}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p_2 = 10(100) = 1000\\text{ kPa}$; $p_3 = 0.96(1000) = 960$; $p_4 = 105$; $T_4 = 793.15\\text{ K}$; $\\eta_t = 0.86$\nFormula: $T_4 = T_3\\left[1 - \\eta_t\\left(1 - (p_4/p_3)^{(k-1)/k}\\right)\\right]$\nSubstitution: $p_3/p_4 = 9.143$, $(p_4/p_3)^{0.2857} = 0.5311$; factor $= 0.5968$; $T_3 = 793.15/0.5968 = 1329\\text{ K}$\nAnswer: $1056^\\circ\\text{C}$\n1082 C uses the compressor pressure ratio of 10 for the turbine. 1221 C takes the turbine as isentropic. 871 C does the division with the exhaust temperature in Celsius.",
+    "difficulty": "hard",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Brayton cycle: turbine isentropic efficiency",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "Ts",
+      "states": [
+        {
+          "id": "1",
+          "x": 2,
+          "y": 1.2,
+          "label": "30 °C, 100 kPa"
+        },
+        {
+          "id": "2",
+          "x": 2.8,
+          "y": 4.4
+        },
+        {
+          "id": "3",
+          "x": 7,
+          "y": 8.8,
+          "label": "T = ?"
+        },
+        {
+          "id": "4",
+          "x": 7.9,
+          "y": 4.2,
+          "label": "520 °C, 105 kPa"
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "bulge": "down"
+        },
+        {
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "from": "4",
+          "to": "1",
+          "bulge": "down"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b01-027",
+    "question": "An ice plant's brine tank holds $400$ cans, each with a cross section of $280\\text{ mm}$ by $560\\text{ mm}$ and making a $150\\text{ kg}$ block. Brine is at $-10^\\circ\\text{C}$. The freezing time in hours is $t = 4500\\,b^2/(-\\theta)$, where $b$ is the smaller can side in metres and $\\theta$ the brine temperature in $^\\circ\\text{C}$. Harvesting and refilling add $1.2\\text{ h}$ to each cycle. What is the daily ice production when the tank runs continuously?",
+    "options": [
+      "$40.8$ t/day",
+      "$10.1$ t/day",
+      "$39.5$ t/day",
+      "$60.0$ t/day"
+    ],
+    "answer": 2,
+    "explanation": "Given: $400$ cans; $150\\text{ kg}$; $b = 0.280\\text{ m}$; $\\theta = -10^\\circ\\text{C}$; handling $1.2\\text{ h}$\nFormula: $t = 4500 b^2/(-\\theta)$; daily output $= N m \\times 24/(t + 1.2)$\nSubstitution: $t = 35.28\\text{ h}$; cycle $36.48\\text{ h}$; output $= 400(150)(24/36.48) = 39{,}470\\text{ kg}$\nAnswer: $39.5$ t/day\n40.8 t/day leaves out the harvesting and refilling time. 10.1 t/day uses the 560 mm side as b. 60.0 t/day assumes every can is harvested once a day.",
+    "difficulty": "hard",
+    "topic": "Refrigeration",
+    "reference": "Ice plant can freezing time and capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-028",
+    "question": "A seated office worker and a warehouse packer share a room where air temperature, humidity and air speed are the same everywhere. Which statement about their thermal comfort is correct?",
+    "options": [
+      "The packer is comfortable in warmer air than the clerk, and lighter clothing lowers that further",
+      "Both are comfortable at one air temperature, since clothing alters only their comfortable humidity",
+      "The packer is comfortable in cooler air than the clerk, and heavier clothing raises that again",
+      "The packer is comfortable in cooler air than the clerk, and heavier clothing lowers that further"
+    ],
+    "answer": 3,
+    "explanation": "Here the office worker is the clerk at rest. A higher metabolic rate means more heat to lose, so the active packer wants a lower temperature; added clothing resists heat loss, so the comfortable temperature falls further. The idea that the packer wants warmer air reverses the effect of activity. Clothing and activity both change the comfortable temperature, not only humidity, so one temperature does not suit both. Heavier clothing cannot raise the comfortable temperature, because it keeps more heat in.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Thermal comfort: metabolic rate and clothing insulation",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-029",
+    "question": "A mango cold store at $55^\\circ\\text{F}$ already holds $60{,}000\\text{ lb}$ of cooled fruit. A new $12{,}000\\text{ lb}$ lot at $85^\\circ\\text{F}$ is cooled to $55^\\circ\\text{F}$ in $24\\text{ h}$ ($c_p = 0.90\\text{ Btu/lb}\\cdot{}^\\circ\\text{F}$). Respiration heat is $6600\\text{ Btu/ton}\\cdot\\text{day}$ at $55^\\circ\\text{F}$, and the new lot averages $13{,}200$ during the pull-down day. With $1\\text{ ton} = 2000\\text{ lb}$ and no other loads, what is that day's refrigeration load?",
+    "options": [
+      "$324{,}000\\text{ Btu}$",
+      "$601{,}000\\text{ Btu}$",
+      "$562{,}000\\text{ Btu}$",
+      "$522{,}000\\text{ Btu}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: stored $60{,}000\\text{ lb}$; new $12{,}000\\text{ lb}$, $85$ to $55^\\circ\\text{F}$, $c_p = 0.90$; respiration $6600$ and $13{,}200$\nFormula: $Q = m c_p \\Delta T + \\sum (\\text{tons} \\times \\text{respiration rate})$\nSubstitution: pull-down $324{,}000$; stored $30 \\times 6600 = 198{,}000$; new $6 \\times 13{,}200 = 79{,}200$\nAnswer: $601{,}000\\text{ Btu}$\n324,000 counts only the pull-down. 562,000 uses the cold rate for the warm lot too. 522,000 leaves out respiration of the new lot.",
+    "difficulty": "medium",
+    "topic": "Refrigeration",
+    "reference": "Cold storage product load and respiration heat",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-030",
+    "question": "A plant's wastewater clarifier treats $2400\\text{ m}^3$ a day. Suspended solids are $320\\text{ mg/L}$ at the inlet and $40\\text{ mg/L}$ at the outlet. The settled solids are dewatered to a cake of $22\\%$ solids by mass. What mass of wet cake is produced per day?",
+    "options": [
+      "$672$ kg",
+      "$3050$ kg",
+      "$3490$ kg",
+      "$862$ kg"
+    ],
+    "answer": 1,
+    "explanation": "Given: $Q = 2400\\text{ m}^3\\text{/d}$; SS $320$ in, $40\\text{ mg/L}$ out; cake $22\\%$ solids\nFormula: dry solids $= Q(C_{in} - C_{out})$; wet cake $=$ dry/$0.22$\nSubstitution: dry $= 2400(280)/1000 = 672\\text{ kg/d}$; wet $= 672/0.22 = 3055$\nAnswer: $3050$ kg per day\n672 kg is the dry solids only. 3490 kg counts the whole inlet load as removed. 862 kg divides by 0.78, treating 22% as the moisture.",
+    "difficulty": "medium",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "Clarifier solids removal mass balance",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-031",
+    "question": "A two-stroke marine diesel is tested on a Prony brake with an arm of $2.5\\text{ m}$. The scale reads $1000\\text{ kg}$ while running at $120\\text{ rpm}$; the tare (dead weight of the arm) is $120\\text{ kg}$. It uses $14.0\\text{ L}$ of fuel (specific gravity $0.90$) in $12\\text{ min}$. Using $g = 9.81\\text{ m/s}^2$, what is the brake specific fuel consumption?",
+    "options": [
+      "$0.204$ kg/kWh",
+      "$0.465$ kg/kWh",
+      "$0.258$ kg/kWh",
+      "$0.232$ kg/kWh"
+    ],
+    "answer": 3,
+    "explanation": "Given: arm $2.5\\text{ m}$; scale $1000$, tare $120\\text{ kg}$; $N = 120\\text{ rpm}$; $14.0\\text{ L}$ in $12\\text{ min}$; SG $0.90$\nFormula: $P_b = 2\\pi N T/60$; $T = (W - W_t)g r$; bsfc $= \\dot m_f/P_b$\nSubstitution: $T = 880(9.81)(2.5) = 21{,}580\\text{ N}\\cdot\\text{m}$; $P_b = 271.2\\text{ kW}$; $\\dot m_f = 14.0(0.90)/0.2 = 63.0\\text{ kg/h}$\nAnswer: $0.232$ kg/kWh\n0.204 kg/kWh forgets the tare. 0.465 kg/kWh halves the speed as for a four-stroke power calculation, which brake power does not do. 0.258 kg/kWh takes litres of fuel as kilograms.",
+    "difficulty": "hard",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Engine testing: Prony brake and BSFC",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-032",
+    "question": "A combined cycle plant has a gas turbine output of $150\\text{ MW}$, a steam turbine output of $72\\text{ MW}$ and an overall efficiency of $52\\%$ on fuel heat. Of the fuel heat, $3\\%$ is lost from the gas turbine set itself (casing and mechanical losses), and all other heat not converted to gas turbine power leaves in its exhaust. What is the efficiency of the steam bottoming part based on the exhaust heat available?",
+    "options": [
+      "$27.3\\%$",
+      "$26.0\\%$",
+      "$16.9\\%$",
+      "$32.4\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P_{GT} = 150$, $P_{ST} = 72\\text{ MW}$; $\\eta = 0.52$; GT set loss $3\\%$ of fuel heat\nFormula: $Q_f = (P_{GT} + P_{ST})/\\eta$; $Q_{ex} = 0.97 Q_f - P_{GT}$; $\\eta_b = P_{ST}/Q_{ex}$\nSubstitution: $Q_f = 426.9\\text{ MW}$; $Q_{ex} = 264.1\\text{ MW}$; $\\eta_b = 72/264.1$\nAnswer: $27.3\\%$\n26.0% forgets the 3% loss, overstating the exhaust heat. 16.9% divides the steam output by the total fuel heat. 32.4% divides steam turbine output by total electrical output.",
+    "difficulty": "hard",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Combined cycle efficiency: bottoming cycle",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-033",
+    "question": "A coconut oil mill presses copra containing $63\\%$ oil and $6\\%$ moisture by mass. The pressed cake leaves with $9\\%$ oil and $10\\%$ moisture. Per short ton ($2000\\text{ lb}$) of copra, how much oil is recovered? The non-oil, moisture-free solids all go to the cake.",
+    "options": [
+      "$1080\\text{ lb}$",
+      "$1190\\text{ lb}$",
+      "$1150\\text{ lb}$",
+      "$1260\\text{ lb}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: feed $2000\\text{ lb}$: oil $63\\%$, water $6\\%$; cake oil $9\\%$, water $10\\%$\nFormula: solids balance: cake $=$ solids/$(1 - 0.09 - 0.10)$; oil recovered $=$ oil in $-$ oil in cake\nSubstitution: solids $= 2000(0.31) = 620\\text{ lb}$; cake $= 620/0.81 = 765.4\\text{ lb}$; cake oil $= 68.9\\text{ lb}$; recovered $= 1260 - 68.9$\nAnswer: $1190\\text{ lb}$\n1080 lb subtracts the percentages (63 - 9) on the feed mass. 1150 lb loses 9% of the feed oil instead of 9% of the cake mass. 1260 lb assumes the cake holds no oil.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Oil extraction material balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "block",
+      "caption": "Copra press",
+      "nodes": [
+        {
+          "id": "i",
+          "kind": "input",
+          "at": [
+            0,
+            1
+          ],
+          "label": "2000 lb copra"
+        },
+        {
+          "id": "p",
+          "kind": "block",
+          "at": [
+            3,
+            1
+          ],
+          "label": "Press"
+        },
+        {
+          "id": "o",
+          "kind": "output",
+          "at": [
+            6,
+            1
+          ],
+          "label": "Oil = ?"
+        },
+        {
+          "id": "c",
+          "kind": "output",
+          "at": [
+            3,
+            0
+          ],
+          "label": "Cake: 9% oil"
+        }
+      ],
+      "links": [
+        {
+          "from": "i",
+          "to": "p",
+          "label": "63% oil"
+        },
+        {
+          "from": "p",
+          "to": "o"
+        },
+        {
+          "from": "p",
+          "to": "c",
+          "route": "vh"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b01-034",
+    "question": "A room unit's thermostat cycles the compressor and evaporator fan together on a very narrow differential. The differential is now widened. What changes should the operator expect?",
+    "options": [
+      "Fewer starts per hour, a narrower temperature swing and shorter runs that drain less moisture",
+      "More starts per hour, a wider temperature swing and longer runs that drain more moisture",
+      "More starts per hour, a narrower temperature swing and shorter runs that drain less moisture",
+      "Fewer starts per hour, a wider temperature swing and longer runs that drain more moisture"
+    ],
+    "answer": 3,
+    "explanation": "A wider band means the room must drift farther before the compressor starts and stops, so it starts less often, the temperature swings more, and each run is long enough for condensate to build on the coil and drain away instead of re-evaporating after a short run. A narrower swing belongs to a tighter differential. More starts per hour cannot go with a wider band, since each crossing of the band takes longer. The combination of more starts, narrow swing and short runs describes the present narrow setting, not the change.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Thermostat differential and short cycling",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-035",
+    "question": "A coal-fired boiler delivers $50{,}000\\text{ kg/h}$ of steam continuously with an enthalpy gain of $2400\\text{ kJ/kg}$ above feedwater, at $82\\%$ efficiency, burning coal of $23{,}000\\text{ kJ/kg}$. The belt to the bunker may run only $6\\text{ h}$ each day, while firing continues around the clock. What belt capacity restores the daily bunker level?",
+    "options": [
+      "$19.1$ t/h",
+      "$25.5$ t/h",
+      "$20.9$ t/h",
+      "$6.36$ t/h"
+    ],
+    "answer": 1,
+    "explanation": "Given: steam $50{,}000\\text{ kg/h}$; $\\Delta h = 2400$; $\\eta = 0.82$; HV $23{,}000$; belt window $6\\text{ h}$\nFormula: $\\dot m_f = \\dfrac{\\dot m_s \\Delta h}{\\eta\\,HV}$; belt $= 24\\,\\dot m_f/6$\nSubstitution: $\\dot m_f = 6363\\text{ kg/h}$; belt $= 6363(24)/6 = 25{,}450\\text{ kg/h}$\nAnswer: $25.5$ t/h\n19.1 t/h replaces only the 18 h of firing outside the window. 20.9 t/h leaves out the boiler efficiency. 6.36 t/h is just the firing rate.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Fuel handling: coal conveyor sizing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b01-036",
+    "question": "Which description fits the working fluid of a binary geothermal power plant and how it receives heat?",
+    "options": [
+      "A low boiling point and dry expansion, heated by mixing directly with the hot brine",
+      "A low boiling point and dry expansion, heated by the brine through exchanger walls",
+      "A high boiling point and wet expansion, heated by the brine through exchanger walls",
+      "A high latent heat and water-like behaviour, heated by mixing directly with the brine"
+    ],
+    "answer": 1,
+    "explanation": "A binary plant boils a second fluid, such as isopentane or a refrigerant, that vaporizes at the modest brine temperature, and a dry or nearly dry expansion keeps droplets off the turbine blades. The two streams stay separate in heat exchangers so that brine goes back underground. Mixing the fluids directly would lose the working fluid and foul the turbine loop. A high boiling point would not vaporize at these temperatures, and water-like fluids expand wet.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Binary cycle geothermal plants",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-037",
+    "question": "A newly grouted pump-motor set vibrates. When one particular motor hold-down bolt is slackened, the vibration drops sharply. What should be checked first?",
+    "options": [
+      "Grout voids: a hollow spot in the grout under the baseplate",
+      "Anchor torque: foundation bolts tightened below the set value",
+      "Alignment: an offset between the two coupling hubs as set cold",
+      "Soft foot: a gap or distortion under that motor foot"
+    ],
+    "answer": 3,
+    "explanation": "If slackening one bolt relieves the vibration, tightening that bolt is bending the motor frame, which means the foot does not sit flat on its pad; check it with a dial indicator or feeler gauge and shim. Grout voids give a hollow sound and resonance of the base, not relief from one motor bolt. Low anchor torque would get worse, not better, when a bolt is slackened. Misalignment is rechecked after soft foot is corrected, because a distorted frame spoils the alignment readings.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Machine installation: soft foot",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b01-038",
+    "question": "One cylinder of a diesel generator shows a rising exhaust temperature and the station's exhaust turns black, while the other cylinders read normal. What is the most likely cause?",
+    "options": [
+      "A fouled or dribbling fuel injector on that cylinder",
+      "Jacket water running too cold on all the cylinders",
+      "A new fuel delivery with a much higher cetane number",
+      "Too much excess air reaching that one hot cylinder"
+    ],
+    "answer": 0,
+    "explanation": "A fault on a single cylinder points to something that belongs to that cylinder. A fouled or dribbling injector atomizes badly, so fuel burns late and incompletely, giving black smoke and a hotter exhaust. Cold jacket water and a fuel property would affect every cylinder, and a high cetane number shortens ignition delay. Excess air lowers exhaust temperature and clears the smoke.",
+    "difficulty": "medium",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Diesel engine troubleshooting",
+    "category": "theory"
   }
 ]
