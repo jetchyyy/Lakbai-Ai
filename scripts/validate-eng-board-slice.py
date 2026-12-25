@@ -82,6 +82,7 @@ for q in qs:
     text = ' '.join([str(q.get('question')), str(q.get('explanation')), *map(str, opts or [])])
     need(q.get('math') or not re.search(r'[$\\]', text), f'{i}: has a formula, so math must be true')
     need(not re.search(r'\b[Oo]ptions? [A-D]\b|\([A-D]\) (?:is|uses|omits)|\b(?:[Ff]irst|[Ss]econd|[Tt]hird|[Ff]ourth|[Ll]ast) (?:options?|choices?|statements?)\b', text), f'{i}: names an option by letter or position (options are shuffled); give its value')
+    need(not re.search(r'\\text\{[^{}]*\^', text), f'{i}: ^ inside \\text{{}} (write \\text{{ m}}^2)')
     need(text.count('$') % 2 == 0, f'{i}: unbalanced $')
     need(not re.search(r'[\t\f\b\r]', text), f'{i}: control character (bad JSON escaping of a LaTeX command)')
     if 'figure' in q:

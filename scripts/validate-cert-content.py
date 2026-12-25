@@ -131,6 +131,8 @@ def check_math(x, i, fields, figure_ok):
             if '\\$' in text:
                 need(False, f'{i}: {name} has $ used as money (write ₱ or PHP)')
                 continue
+            if re.search(r'\\text\{[^{}]*\^', text):
+                need(False, f'{i}: {name} has ^ inside \\text{{}} (write \\text{{ m}}^2, not \\text{{ m^2}})')
             parts = re.split(r'\${1,2}', text)  # odd parts are formulas
             formulas, plain = parts[1::2], parts[0::2]
             latex = re.search(r'\\[A-Za-z%]', text)
