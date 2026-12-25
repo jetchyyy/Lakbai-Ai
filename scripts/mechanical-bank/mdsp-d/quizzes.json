@@ -1,0 +1,1850 @@
+[
+  {
+    "id": "mdsp-217",
+    "question": "The short-shoe block brake shown must hold a drum torque of $120\\text{ N}\\cdot\\text{m}$. The drum turns clockwise, the coefficient of friction is $0.30$, and the lever pivot is $50\\text{ mm}$ above the friction surface of the shoe. What force $F$ is needed at the end of the lever?",
+    "options": [
+      "$895\\text{ N}$",
+      "$952\\text{ N}$",
+      "$1010\\text{ N}$",
+      "$1570\\text{ N}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T = 120\\text{ N}\\cdot\\text{m}$, $r = 0.150\\text{ m}$, $f = 0.30$, $a = 250$, $b = 450$, $e = 50\\text{ mm}$\nFormula: $N = \\dfrac{T}{f r}$; for this rotation the friction moment opposes the lever, $F(a+b) = N(a + fe)$\nSubstitution: $N = 120/(0.30 \\times 0.150) = 2667\\text{ N}$; $F = 2667(250 + 15)/700$\nAnswer: $F = 1010\\text{ N}$\n895 N takes the friction moment as helping the lever. 952 N leaves the friction moment out. 1570 N divides by $b = 450\\text{ mm}$ instead of the full lever length of 700 mm.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: block brakes, short-shoe analysis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "block-brake",
+        "pivot": 250,
+        "force": 450,
+        "clockwise": true,
+        "labels": {
+          "r": "150 mm",
+          "a": "250 mm",
+          "b": "450 mm",
+          "F": "F = ?",
+          "c": "f = 0.30"
+        }
+      },
+      "caption": "Short-shoe block brake"
+    }
+  },
+  {
+    "id": "mdsp-218",
+    "question": "In the block brake shown, the drum turns counterclockwise and a $400\\text{ N}$ force acts at the lever end. The lever pivot is $80\\text{ mm}$ above the friction surface of the short shoe, and $f = 0.35$. What braking torque is developed on the drum?",
+    "options": [
+      "$61.8\\text{ N}\\cdot\\text{m}$",
+      "$84.0\\text{ N}\\cdot\\text{m}$",
+      "$92.6\\text{ N}\\cdot\\text{m}$",
+      "$76.8\\text{ N}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F = 400\\text{ N}$, $a = 300$, $b = 600$, $e = 80\\text{ mm}$, $r = 200\\text{ mm}$, $f = 0.35$\nFormula: counterclockwise rotation makes the shoe self-energizing: $F(a+b) = N(a - fe)$, $T = fNr$\nSubstitution: $N = 400(900)/(300 - 28) = 1324\\text{ N}$; $T = 0.35(1324)(0.200)$\nAnswer: $T = 92.6\\text{ N}\\cdot\\text{m}$\n76.8 uses $a + fe$, the opposite rotation. 84.0 ignores the pivot offset. 61.8 takes the applied force's arm as $b$ only.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: self-energizing block brakes",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "block-brake",
+        "pivot": 300,
+        "force": 600,
+        "clockwise": false,
+        "labels": {
+          "r": "200 mm",
+          "a": "300 mm",
+          "b": "600 mm",
+          "F": "400 N",
+          "c": "f = 0.35"
+        }
+      },
+      "caption": "Short-shoe block brake"
+    }
+  },
+  {
+    "id": "mdsp-219",
+    "question": "For the block brake shown, the drum turns counterclockwise. The shoe contact is $90\\text{ mm}$ horizontally from the pivot, and the pivot is $250\\text{ mm}$ above the friction surface. At what coefficient of friction does the brake just become self-locking?",
+    "options": [
+      "$2.78$",
+      "$0.265$",
+      "$0.640$",
+      "$0.360$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $a = 90\\text{ mm}$, $e = 250\\text{ mm}$\nFormula: $F(a+b) = N(a - fe)$; self-locking begins when $F = 0$, so $a = fe$\nSubstitution: $f = 90/250$\nAnswer: $f = 0.360$\n0.265 divides $a$ by $a + e$. 0.640 computes $1 - a/e$. 2.78 inverts the ratio.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: self-locking condition of block brakes",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "block-brake",
+        "pivot": 90,
+        "force": 400,
+        "clockwise": false,
+        "labels": {
+          "r": "r",
+          "a": "90 mm",
+          "b": "400 mm",
+          "F": "F",
+          "c": "f = ?"
+        }
+      },
+      "caption": "Short-shoe block brake"
+    }
+  },
+  {
+    "id": "mdsp-220",
+    "question": "A brake drum $400\\text{ mm}$ in diameter turns at a steady $600\\text{ rpm}$ while a shoe is pressed against it with a normal force of $1.8\\text{ kN}$. With $f = 0.30$, at what rate must the brake dissipate heat?",
+    "options": [
+      "$3.39\\text{ kW}$",
+      "$64.8\\text{ kW}$",
+      "$22.6\\text{ kW}$",
+      "$6.79\\text{ kW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 0.400\\text{ m}$, $N_{rpm} = 600$, $N = 1800\\text{ N}$, $f = 0.30$\nFormula: $v = \\pi D n$, $H = fNv$\nSubstitution: $v = \\pi(0.400)(10) = 12.57\\text{ m/s}$; $H = 0.30(1800)(12.57)$\nAnswer: $H = 6.79\\text{ kW}$\n3.39 kW uses the radius in $\\pi D n$. 22.6 kW leaves out the coefficient of friction. 64.8 kW uses 600 as the angular speed in rad/s.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: heat generated in friction brakes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-221",
+    "question": "A brake shoe with a projected contact area of $80\\text{ mm} \\times 150\\text{ mm}$ is pressed with $6.0\\text{ kN}$ against a $300\\text{ mm}$ diameter drum turning at $400\\text{ rpm}$. The coefficient of friction is $0.30$. What $pv$ value, taken as unit pressure times rubbing speed, does the lining work at?",
+    "options": [
+      "$1.57\\text{ MPa}\\cdot\\text{m/s}$",
+      "$0.942\\text{ MPa}\\cdot\\text{m/s}$",
+      "$3.14\\text{ MPa}\\cdot\\text{m/s}$",
+      "$188\\text{ MPa}\\cdot\\text{m/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $A = 80(150) = 12\\,000\\text{ mm}^2$, $N = 6000\\text{ N}$, $D = 0.300\\text{ m}$, 400 rpm\nFormula: $p = N/A$, $v = \\pi D n$\nSubstitution: $p = 0.500\\text{ MPa}$; $v = \\pi(0.300)(400/60) = 6.28\\text{ m/s}$\nAnswer: $pv = 3.14\\text{ MPa}\\cdot\\text{m/s}$\n0.942 multiplies by $f$, which gives friction power per unit area rather than $pv$. 1.57 uses the radius for the rubbing speed. 188 leaves the speed in metres per minute.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: pv limit of brake linings",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-222",
+    "question": "In the band brake shown, the tight-side tension is $4.0\\text{ kN}$, the coefficient of friction is $0.25$ and the drum diameter is $500\\text{ mm}$. What braking torque does the band develop?",
+    "options": [
+      "$1350\\text{ N}\\cdot\\text{m}$",
+      "$1300\\text{ N}\\cdot\\text{m}$",
+      "$649\\text{ N}\\cdot\\text{m}$",
+      "$351\\text{ N}\\cdot\\text{m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F_1 = 4000\\text{ N}$, $f = 0.25$, $\\theta = 240^\\circ = 4.189\\text{ rad}$, $r = 0.250\\text{ m}$\nFormula: $F_1/F_2 = e^{f\\theta}$, $T = (F_1 - F_2)r$\nSubstitution: $F_2 = 4000/e^{1.047} = 1404\\text{ N}$; $T = (4000 - 1404)(0.250)$\nAnswer: $T = 649\\text{ N}\\cdot\\text{m}$\n351 is the slack-side tension times the radius. 1350 adds the two tensions. 1300 uses the diameter as the radius.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: simple band brakes",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "band-brake",
+        "wrap": 240,
+        "clockwise": true,
+        "labels": {
+          "r": "250 mm",
+          "wrap": "240° contact",
+          "t1": "4.0 kN",
+          "t2": "F2"
+        }
+      },
+      "caption": "Band brake"
+    }
+  },
+  {
+    "id": "mdsp-223",
+    "question": "The band brake shown must develop a torque of $900\\text{ N}\\cdot\\text{m}$ on its drum with a coefficient of friction of $0.30$. What tight-side tension must the band carry?",
+    "options": [
+      "$5950\\text{ N}$",
+      "$2970\\text{ N}$",
+      "$12\\,000\\text{ N}$",
+      "$1450\\text{ N}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $T = 900\\text{ N}\\cdot\\text{m}$, $r = 0.200\\text{ m}$, $\\theta = 270^\\circ = 4.712\\text{ rad}$, $f = 0.30$\nFormula: $F_1 - F_2 = T/r$, $F_1/F_2 = e^{f\\theta}$\nSubstitution: $F_1 - F_2 = 4500\\text{ N}$; $e^{1.414} = 4.111$; $F_1 = 4500(4.111)/3.111$\nAnswer: $F_1 = 5950\\text{ N}$\n1450 N is the slack-side tension. 2970 N uses the 400 mm diameter as the moment arm. $12\\,000\\text{ N}$ uses the $90^\\circ$ of drum not covered by the band as the contact angle.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: simple band brakes",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "band-brake",
+        "wrap": 270,
+        "clockwise": true,
+        "labels": {
+          "r": "200 mm",
+          "wrap": "270° contact",
+          "t1": "F1 = ?",
+          "t2": "F2"
+        }
+      },
+      "caption": "Band brake"
+    }
+  },
+  {
+    "id": "mdsp-224",
+    "question": "A differential band brake has both band ends pinned to one lever. The slack side, $F_2 = 1.0\\text{ kN}$, acts $150\\text{ mm}$ from the fulcrum and resists the operating force. The tight side, $F_1 = 3.0\\text{ kN}$, acts $40\\text{ mm}$ from the fulcrum and helps it. The operating force acts $500\\text{ mm}$ from the fulcrum, on a lever arm perpendicular to it, as do both tensions. What operating force is required?",
+    "options": [
+      "$540\\text{ N}$",
+      "$820\\text{ N}$",
+      "$60\\text{ N}$",
+      "$300\\text{ N}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F_2 = 1000\\text{ N}$ at $a = 150\\text{ mm}$, $F_1 = 3000\\text{ N}$ at $b = 40\\text{ mm}$, $L = 500\\text{ mm}$\nFormula: moments about the fulcrum: $P L = F_2 a - F_1 b$\nSubstitution: $P = [1000(150) - 3000(40)]/500$\nAnswer: $P = 60\\text{ N}$\n540 N adds both band moments, as if the tight side also resisted. 820 N puts the tight-side tension on the 150 mm arm. 300 N drops the tight-side moment.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: differential band brakes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-225",
+    "question": "A single-plate clutch with both faces effective has friction faces of $300\\text{ mm}$ outside and $150\\text{ mm}$ inside diameter. The springs give an axial force of $5.0\\text{ kN}$ and $f = 0.30$. Assuming uniform wear, what torque can the clutch transmit?",
+    "options": [
+      "$675\\text{ N}\\cdot\\text{m}$",
+      "$338\\text{ N}\\cdot\\text{m}$",
+      "$350\\text{ N}\\cdot\\text{m}$",
+      "$169\\text{ N}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r_o = 0.150$, $r_i = 0.075\\text{ m}$, $F = 5000\\text{ N}$, $f = 0.30$, $n = 2$\nFormula: uniform wear: $T = n f F (r_o + r_i)/2$\nSubstitution: $T = 2(0.30)(5000)(0.1125)$\nAnswer: $T = 338\\text{ N}\\cdot\\text{m}$\n350 uses the uniform-pressure mean radius. 169 counts only one friction face. 675 adds the radii without halving.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: disc clutches, uniform wear",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-226",
+    "question": "A wet multiple-disc clutch must transmit $200\\text{ N}\\cdot\\text{m}$. Its faces have outside and inside radii of $100$ and $60\\text{ mm}$, the axial force is $3.0\\text{ kN}$ and $f = 0.12$. Using uniform wear, how many pairs of contacting surfaces are needed at the least?",
+    "options": [
+      "$4$",
+      "$14$",
+      "$6$",
+      "$7$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T = 200\\text{ N}\\cdot\\text{m}$, $F = 3000\\text{ N}$, $f = 0.12$, $r_o = 0.100$, $r_i = 0.060\\text{ m}$\nFormula: $T = n f F (r_o + r_i)/2$, $n$ rounded up\nSubstitution: torque per pair $= 0.12(3000)(0.080) = 28.8\\text{ N}\\cdot\\text{m}$; $n = 200/28.8 = 6.94$\nAnswer: $7$ pairs of surfaces\n4 credits each pair with two friction faces. 6 rounds down, which leaves the clutch short of torque. 14 halves the mean radius, so each pair seems to carry only 14.4 N·m.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: multiple-disc clutches",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-227",
+    "question": "A cone clutch transmits $15\\text{ kW}$ at $1450\\text{ rpm}$. The mean friction diameter is $300\\text{ mm}$, the semi-cone angle is $12.5^\\circ$ and $f = 0.30$. What axial force keeps it engaged without slip?",
+    "options": [
+      "$475\\text{ N}$",
+      "$10\\,100\\text{ N}$",
+      "$2200\\text{ N}$",
+      "$238\\text{ N}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 15\\text{ kW}$, $n = 1450\\text{ rpm}$, $r_m = 0.150\\text{ m}$, $\\alpha = 12.5^\\circ$, $f = 0.30$\nFormula: $T = 9550P/n$; $T = f F r_m/\\sin\\alpha$\nSubstitution: $T = 98.8\\text{ N}\\cdot\\text{m}$; $F = 98.8 \\sin 12.5^\\circ/[0.30(0.150)]$\nAnswer: $F = 475\\text{ N}$\n238 N uses the mean diameter as the radius. 2200 N treats it as a flat disc clutch and leaves out $\\sin\\alpha$. $10\\,100\\text{ N}$ divides by $\\sin\\alpha$ instead of multiplying.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: cone clutches",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-228",
+    "question": "A centrifugal clutch has four $1.2\\text{ kg}$ shoes whose mass centres run at a $120\\text{ mm}$ radius inside a drum of $150\\text{ mm}$ inside radius. The springs are set so that engagement starts at $750\\text{ rpm}$. With $f = 0.25$, what torque can the clutch carry at $1200\\text{ rpm}$?",
+    "options": [
+      "$48.0\\text{ N}\\cdot\\text{m}$",
+      "$208\\text{ N}\\cdot\\text{m}$",
+      "$341\\text{ N}\\cdot\\text{m}$",
+      "$166\\text{ N}\\cdot\\text{m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $m = 1.2\\text{ kg}$, $r = 0.120$, $R = 0.150\\text{ m}$, 4 shoes, $f = 0.25$, $\\omega_1 = 78.54$, $\\omega = 125.7\\text{ rad/s}$\nFormula: $N = m r(\\omega^2 - \\omega_1^2)$, $T = 4 f N R$\nSubstitution: $N = 1.2(0.120)(15\\,791 - 6169) = 1386\\text{ N}$; $T = 4(0.25)(1386)(0.150)$\nAnswer: $T = 208\\text{ N}\\cdot\\text{m}$\n341 ignores the spring force. 48.0 squares the difference of the speeds instead of subtracting their squares. 166 uses the mass-centre radius as the friction radius.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: centrifugal clutches",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-229",
+    "question": "The pivot of the lever in the block brake shown is above the friction surface of the shoe. The drum now turns as drawn, clockwise. If the drum is reversed and the same force F is applied, what happens to the braking torque?",
+    "options": [
+      "It rises, because the friction force on the shoe now helps to press the shoe on the drum",
+      "It stays equal, because the friction coefficient does not depend on the direction of sliding",
+      "It stays equal, because the lever arm of the applied force F about the pivot is unchanged",
+      "It falls, because the friction force on the shoe now helps to lift the shoe off the drum"
+    ],
+    "answer": 0,
+    "explanation": "As drawn, friction on the shoe acts to the right, below the pivot, and its moment opposes the applied force. Reversing the drum reverses the friction force, so its moment now adds to that of F: the normal force grows and so does the torque (a self-energizing shoe).\nA fall would need the friction moment to begin opposing F, which is the case before reversal, not after. The coefficient does not change with direction, but the normal force does. The arm of F is unchanged, but F is not the only moment on the lever.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: self-energizing brakes",
+    "category": "theory",
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "block-brake",
+        "pivot": 250,
+        "force": 500,
+        "clockwise": true,
+        "labels": {
+          "r": "r",
+          "a": "a",
+          "b": "b",
+          "F": "F",
+          "c": "f"
+        }
+      },
+      "caption": "Short-shoe block brake"
+    }
+  },
+  {
+    "id": "mdsp-230",
+    "question": "The section shows a flexible drive member seated in the groove of a wheel, gripping by friction. A mechanic installs a replacement so narrow that it rests on the flat bottom of the groove. What is the main effect on the drive?",
+    "options": [
+      "The speed ratio is unchanged and the torque capacity rises with the contact area",
+      "The wedging on the flanks is lost, so it slips at a much smaller load than before",
+      "The member runs cooler and lasts longer because only its flat base does the driving",
+      "The wedging on the flanks doubles, so the bearings carry a much larger side load"
+    ],
+    "answer": 1,
+    "explanation": "The grip comes from the member wedging between the inclined flanks, which multiplies the effective friction coefficient to f/sin(β/2). Sitting on the bottom removes that normal-force multiplication, so it slips and glazes.\nThe wedge action cannot increase when the flanks no longer carry the member. Friction capacity depends on the normal force, not on apparent contact area, and the running diameter changes too. Slip on the bottom produces more heat, not less.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: wedge action in grooved friction drives",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m16.svg",
+      "alt": "A cross-section of a trapezoid-shaped member with a row of cords, seated between the two sloping sides of a grooved wheel rim"
+    }
+  },
+  {
+    "id": "mdsp-231",
+    "question": "The flywheel on the shaft shown must absorb an energy fluctuation of $3.5\\text{ kJ}$ at a mean speed of $300\\text{ rpm}$ with a coefficient of fluctuation of $0.04$. Treating all the inertia as a rim at a mean radius of $600\\text{ mm}$, what rim mass is needed?",
+    "options": [
+      "$246\\text{ kg}$",
+      "$2.70\\text{ kg}$",
+      "$61.6\\text{ kg}$",
+      "$493\\text{ kg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\Delta E = 3500\\text{ J}$, $\\omega = 2\\pi(300)/60 = 31.42\\text{ rad/s}$, $C_f = 0.04$, $r = 0.600\\text{ m}$\nFormula: $\\Delta E = I\\omega^2 C_f$, $I = m r^2$\nSubstitution: $I = 3500/[31.42^2(0.04)] = 88.65\\text{ kg}\\cdot\\text{m}^2$; $m = 88.65/0.36$\nAnswer: $m = 246\\text{ kg}$\n61.6 kg uses the mean diameter as the radius. 493 kg writes $\\Delta E = \\tfrac12 I\\omega^2 C_f$. 2.70 kg uses 300 rpm as the angular speed.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: flywheel inertia from energy fluctuation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "shaft",
+        "length": 10,
+        "bearings": [
+          {
+            "at": 1
+          },
+          {
+            "at": 9
+          }
+        ],
+        "wheels": [
+          {
+            "at": 5,
+            "size": 10,
+            "label": "Rim radius 600 mm"
+          }
+        ],
+        "torques": [
+          {
+            "at": 0,
+            "label": "300 rpm"
+          }
+        ]
+      },
+      "caption": "Flywheel shaft"
+    }
+  },
+  {
+    "id": "mdsp-232",
+    "question": "A flywheel with a mass moment of inertia of $12\\text{ kg}\\cdot\\text{m}^2$ slows from $240$ to $210\\text{ rpm}$ during a working stroke. How much energy does it give up?",
+    "options": [
+      "$1780\\text{ J}$",
+      "$81\\,000\\text{ J}$",
+      "$888\\text{ J}$",
+      "$59.2\\text{ J}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $I = 12\\text{ kg}\\cdot\\text{m}^2$, $\\omega_1 = 25.13$, $\\omega_2 = 21.99\\text{ rad/s}$\nFormula: $\\Delta E = \\tfrac12 I(\\omega_1^2 - \\omega_2^2)$\nSubstitution: $\\Delta E = 6(631.7 - 483.6)$\nAnswer: $\\Delta E = 888\\text{ J}$\n59.2 J squares the difference of the speeds. 1780 J omits the one half. $81\\,000\\text{ J}$ leaves the speeds in rpm.",
+    "difficulty": "easy",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Dynamics: kinetic energy of a flywheel",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-233",
+    "question": "An engine flywheel must keep the speed between $294$ and $306\\text{ rpm}$ while the energy stored in it fluctuates by $5.0\\text{ kJ}$. What mass moment of inertia is required?",
+    "options": [
+      "$127\\text{ kg}\\cdot\\text{m}^2$",
+      "$63.3\\text{ kg}\\cdot\\text{m}^2$",
+      "$1.39\\text{ kg}\\cdot\\text{m}^2$",
+      "$253\\text{ kg}\\cdot\\text{m}^2$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $n_{max} = 306$, $n_{min} = 294\\text{ rpm}$, $\\Delta E = 5000\\text{ J}$\nFormula: $C_f = (n_{max} - n_{min})/n_{mean}$, $I = \\Delta E/(\\omega^2 C_f)$\nSubstitution: $C_f = 12/300 = 0.040$; $\\omega = 31.42\\text{ rad/s}$; $I = 5000/(987.0 \\times 0.040)$\nAnswer: $I = 127\\text{ kg}\\cdot\\text{m}^2$\n253 uses half the speed range as the fluctuation. 63.3 uses twice the speed range. 1.39 uses rpm in place of rad/s.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: coefficient of speed fluctuation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-234",
+    "question": "The plot shows the excess of engine torque over load torque through one cycle. The areas between the curve and the zero line are, in order, $+400$, $-550$, $+320$, $-480$, $+610$ and $-300\\text{ J}$. What fluctuation of energy must the flywheel absorb?",
+    "options": [
+      "$1330\\text{ J}$",
+      "$610\\text{ J}$",
+      "$400\\text{ J}$",
+      "$710\\text{ J}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: successive areas $+400$, $-550$, $+320$, $-480$, $+610$, $-300\\text{ J}$\nFormula: $\\Delta E = E_{max} - E_{min}$ of the running total\nSubstitution: running totals $0, 400, -150, 170, -310, 300, 0$; $\\Delta E = 400 - (-310)$\nAnswer: $\\Delta E = 710\\text{ J}$\n610 J takes only the largest single area. 400 J takes only the highest running total above the start. 1330 J adds all the positive areas.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: turning moment diagrams",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Crank angle",
+      "yLabel": "Excess torque",
+      "series": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1.6,
+              -5.5
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.6,
+              3.2
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3.5,
+              -4.8
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4.7,
+              6.1
+            ],
+            [
+              5.4,
+              0
+            ],
+            [
+              5.7,
+              -3
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0.5,
+          "y": 4,
+          "label": "+400 J"
+        },
+        {
+          "x": 1.6,
+          "y": -5.5,
+          "label": "-550 J"
+        },
+        {
+          "x": 2.6,
+          "y": 3.2,
+          "label": "+320 J"
+        },
+        {
+          "x": 3.5,
+          "y": -4.8,
+          "label": "-480 J"
+        },
+        {
+          "x": 4.7,
+          "y": 6.1,
+          "label": "+610 J"
+        },
+        {
+          "x": 5.7,
+          "y": -3,
+          "label": "-300 J"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mdsp-235",
+    "question": "A cast iron flywheel rim of density $7200\\text{ kg/m}^3$ has a mean diameter of $1.8\\text{ m}$ and turns at $500\\text{ rpm}$. Neglecting the restraint of the arms, what is the hoop stress in the rim?",
+    "options": [
+      "$7.99\\text{ MPa}$",
+      "$16.0\\text{ MPa}$",
+      "$64.0\\text{ MPa}$",
+      "$1.63\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\rho = 7200\\text{ kg/m}^3$, $D = 1.8\\text{ m}$, $n = 500\\text{ rpm}$\nFormula: $v = \\pi D n/60$, $\\sigma = \\rho v^2$\nSubstitution: $v = 47.12\\text{ m/s}$; $\\sigma = 7200(47.12)^2$\nAnswer: $\\sigma = 16.0\\text{ MPa}$\n64.0 MPa uses the diameter as the radius in $v = r\\omega$. 7.99 MPa adds a one half as for kinetic energy. 1.63 MPa divides by $g$ although the density is already a mass density.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: centrifugal stress in flywheel rims",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-236",
+    "question": "A flywheel rim of density $7200\\text{ kg/m}^3$ and $2.4\\text{ m}$ mean diameter may not exceed a hoop stress of $10\\text{ MPa}$ from its own rotation. Treating it as a thin ring, what is the highest safe speed?",
+    "options": [
+      "$148\\text{ rpm}$",
+      "$593\\text{ rpm}$",
+      "$297\\text{ rpm}$",
+      "$419\\text{ rpm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\sigma = 10 \\times 10^6\\text{ Pa}$, $\\rho = 7200\\text{ kg/m}^3$, $D = 2.4\\text{ m}$\nFormula: $\\sigma = \\rho v^2$, $n = 60v/(\\pi D)$\nSubstitution: $v = \\sqrt{10^7/7200} = 37.27\\text{ m/s}$; $n = 60(37.27)/(2.4\\pi)$\nAnswer: $n = 297\\text{ rpm}$\n593 rpm uses the radius in $\\pi D$. 419 rpm solves $\\sigma = \\rho v^2/2$. 148 rpm uses $2\\pi D$ as the distance travelled per revolution.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: limiting rim speed of flywheels",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-237",
+    "question": "An engine driving a shop compressor runs with a governor and also carries a heavy flywheel. Which problem is the flywheel there to solve?",
+    "options": [
+      "Speed changes over many cycles, as the average load on the engine rises or falls for minutes",
+      "Overspeed after the load is suddenly lost, which is prevented by cutting the fuel supplied",
+      "Poor part-load fuel economy, which is improved by storing energy until the load is higher",
+      "Speed swings within one cycle, as torque supplied and torque demanded differ with crank angle"
+    ],
+    "answer": 3,
+    "explanation": "A flywheel stores energy when torque supplied exceeds torque demanded and returns it when demand is larger, limiting the fluctuation inside each cycle. It does not set the mean speed.\nHolding the mean speed as the load changes, and cutting fuel to stop overspeed, are the work of the governor and trip, which change the energy supplied. A flywheel adds no efficiency at part load.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: flywheel and governor functions",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-238",
+    "question": "A hole $25\\text{ mm}$ in diameter is punched through a $10\\text{ mm}$ steel plate with an ultimate shear strength of $310\\text{ MPa}$. What maximum punching force is needed?",
+    "options": [
+      "$152\\text{ kN}$",
+      "$122\\text{ kN}$",
+      "$243\\text{ kN}$",
+      "$487\\text{ kN}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $d = 25$, $t = 10\\text{ mm}$, $S_{us} = 310\\text{ MPa}$\nFormula: $F = \\pi d t S_{us}$\nSubstitution: $F = \\pi(25)(10)(310)$\nAnswer: $F = 243\\text{ kN}$\n152 kN multiplies the area of the hole by the strength. 122 kN uses the radius as the diameter. 487 kN counts the sheared surface twice.",
+    "difficulty": "easy",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Shop practice: punching force",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-239",
+    "question": "A press blanks $80\\text{ mm}$ diameter discs from $3.0\\text{ mm}$ sheet of $350\\text{ MPa}$ shear strength at $40$ strokes per minute. Take the work per stroke as one half of the maximum force times the thickness and the overall efficiency as $75\\%$. What average motor power is needed?",
+    "options": [
+      "$704\\text{ W}$",
+      "$264\\text{ W}$",
+      "$21\\,100\\text{ W}$",
+      "$352\\text{ W}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $d = 80$, $t = 3.0\\text{ mm}$, $S_{us} = 350\\text{ MPa}$, 40 strokes/min, $\\eta = 0.75$\nFormula: $F = \\pi d t S_{us}$, $W = F t/2$, $P = W(\\text{strokes/s})/\\eta$\nSubstitution: $F = 263.9\\text{ kN}$; $W = 395.8\\text{ J}$; $P = 395.8(40/60)/0.75$\nAnswer: $P = 352\\text{ W}$\n704 W uses the full product $Ft$ as the work. 264 W leaves out the efficiency. $21\\,100\\text{ W}$ takes 40 strokes per second.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Shop practice: press work and motor power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-240",
+    "question": "Holes are to be punched in $14\\text{ mm}$ plate of $320\\text{ MPa}$ shear strength with a punch whose compressive stress is limited to $1100\\text{ MPa}$. What is the smallest hole diameter the punch can safely make?",
+    "options": [
+      "$4.07\\text{ mm}$",
+      "$56.0\\text{ mm}$",
+      "$16.3\\text{ mm}$",
+      "$8.15\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $t = 14\\text{ mm}$, $S_{us} = 320\\text{ MPa}$, $S_c = 1100\\text{ MPa}$\nFormula: $\\pi d t S_{us} = S_c \\pi d^2/4$, so $d = 4 t S_{us}/S_c$\nSubstitution: $d = 4(14)(320)/1100$\nAnswer: $d = 16.3\\text{ mm}$\n8.15 mm uses 2 in place of 4, as for a stress area of $\\pi d^2/2$. 4.07 mm drops the 4 altogether. 56.0 mm sets the two strengths equal.",
+    "difficulty": "medium",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Shop practice: minimum punched hole",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-241",
+    "question": "A flat punch needs $360\\text{ kN}$ to cut a blank from $10\\text{ mm}$ plate, and fracture is complete after a penetration of $40\\%$ of the thickness. Shear of $5.0\\text{ mm}$ is then ground on the die. If the cutting work is unchanged, what is the approximate maximum force?",
+    "options": [
+      "$160\\text{ kN}$",
+      "$240\\text{ kN}$",
+      "$180\\text{ kN}$",
+      "$288\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $F = 360\\text{ kN}$, $t = 10\\text{ mm}$, penetration $k = 0.40$, shear $s = 5.0\\text{ mm}$\nFormula: equal work: $F(kt) = F'(kt + s)$\nSubstitution: $F' = 360(4)/(4 + 5)$\nAnswer: $F' = 160\\text{ kN}$\n240 kN uses the full thickness in place of the penetration. 288 kN divides the penetration by the shear alone. 180 kN scales the force by the ratio of shear to thickness.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Shop practice: shear on punches and dies",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-242",
+    "question": "A compound die cuts the rectangular blank shown and punches its four $18\\text{ mm}$ holes in the same stroke, from $8.0\\text{ mm}$ sheet with a shear strength of $320\\text{ MPa}$. All cutting edges are flat and act together. What press force is needed?",
+    "options": [
+      "$2220\\text{ kN}$",
+      "$1780\\text{ kN}$",
+      "$4430\\text{ kN}$",
+      "$1640\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: blank $200 \\times 120\\text{ mm}$, four 18 mm holes, $t = 8.0\\text{ mm}$, $S_{us} = 320\\text{ MPa}$\nFormula: $F = L t S_{us}$, $L$ = total length cut\nSubstitution: $L = 2(200 + 120) + 4\\pi(18) = 866.2\\text{ mm}$; $F = 866.2(8)(320)$\nAnswer: $F = 2220\\text{ kN}$\n1640 kN cuts only the outline. 1780 kN counts the perimeter of only one hole. 4430 kN shears every edge twice.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Shop practice: blanking and piercing force",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "connection",
+      "unit": "mm",
+      "plate": {
+        "width": 200,
+        "height": 120,
+        "label": "8 mm sheet 200 × 120, four 18 mm holes"
+      },
+      "bolts": [
+        {
+          "x": 40,
+          "y": 30
+        },
+        {
+          "x": 160,
+          "y": 30
+        },
+        {
+          "x": 40,
+          "y": 90
+        },
+        {
+          "x": 160,
+          "y": 90
+        }
+      ]
+    }
+  },
+  {
+    "id": "mdsp-243",
+    "question": "Each punching stroke takes $4.2\\text{ kJ}$ and lasts $0.25\\text{ s}$ of a $2.0\\text{ s}$ cycle, while the motor delivers energy at a constant rate over the whole cycle. The flywheel slows from $200$ to $170\\text{ rpm}$ during punching, and its rim has a mean radius of $500\\text{ mm}$. Neglecting losses, what rim mass is needed?",
+    "options": [
+      "$121\\text{ kg}$",
+      "$276\\text{ kg}$",
+      "$241\\text{ kg}$",
+      "$60.4\\text{ kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $W = 4200\\text{ J}$, punch time $0.25\\text{ s}$ of $2.0\\text{ s}$, $\\omega_1 = 20.94$, $\\omega_2 = 17.80\\text{ rad/s}$, $r = 0.500\\text{ m}$\nFormula: $\\Delta E = W(1 - 0.25/2.0) = \\tfrac12 m r^2(\\omega_1^2 - \\omega_2^2)$\nSubstitution: $\\Delta E = 3675\\text{ J}$; $m = 2(3675)/[0.25(438.6 - 316.9)]$\nAnswer: $m = 241\\text{ kg}$\n276 kg takes the whole punching work from the flywheel although the motor supplies part of it during the stroke. 60.4 kg uses the diameter as the radius. 121 kg omits the one half.",
+    "difficulty": "hard",
+    "topic": "Brakes, clutches, flywheels and punch presses",
+    "reference": "Machine design: punch press flywheels",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "shaft",
+        "length": 10,
+        "bearings": [
+          {
+            "at": 1
+          },
+          {
+            "at": 9
+          }
+        ],
+        "wheels": [
+          {
+            "at": 5,
+            "size": 10,
+            "label": "Rim r = 500 mm"
+          }
+        ],
+        "torques": [
+          {
+            "at": 0,
+            "label": "200 to 170 rpm"
+          }
+        ]
+      },
+      "caption": "Punch press flywheel shaft"
+    }
+  },
+  {
+    "id": "mdsp-244",
+    "question": "A welded air receiver shell of $1200\\text{ mm}$ inside diameter carries $1.4\\text{ MPa}$ gage. The allowable stress is $120\\text{ MPa}$, the longitudinal joint efficiency is $0.85$ and $1.5\\text{ mm}$ is added for corrosion. Using $t = pR/(SE - 0.6p)$ before the allowance, what plate thickness is required?",
+    "options": [
+      "$8.30\\text{ mm}$",
+      "$9.80\\text{ mm}$",
+      "$8.55\\text{ mm}$",
+      "$18.1\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p = 1.4\\text{ MPa}$, $R = 600\\text{ mm}$, $S = 120\\text{ MPa}$, $E = 0.85$, allowance $1.5\\text{ mm}$\nFormula: $t = \\dfrac{pR}{SE - 0.6p} + c$\nSubstitution: $t = 1.4(600)/(102 - 0.84) + 1.5 = 8.30 + 1.5$\nAnswer: $t = 9.80\\text{ mm}$\n8.30 mm leaves out the corrosion allowance. 8.55 mm omits the joint efficiency. 18.1 mm puts the inside diameter where the radius belongs.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Code-style cylindrical shell formula with joint efficiency and corrosion allowance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "cylinder",
+        "di": 1200,
+        "do": 1230,
+        "labels": {
+          "p": "1.4 MPa",
+          "di": "1.2 m",
+          "t": "t = ?"
+        }
+      },
+      "caption": "Cylinder under internal pressure"
+    }
+  },
+  {
+    "id": "mdsp-245",
+    "question": "A thin-walled steel cooling-water main has an inside diameter of $900\\text{ mm}$ and an $8\\text{ mm}$ wall. The allowable hoop stress is $120\\text{ MPa}$. What is the largest internal gage pressure it may carry, using thin-wall theory?",
+    "options": [
+      "$4.27\\text{ MPa}$",
+      "$2.13\\text{ MPa}$",
+      "$1.07\\text{ MPa}$",
+      "$0.533\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 900\\text{ mm}$, $t = 8\\text{ mm}$, $\\sigma = 120\\text{ MPa}$\nFormula: $\\sigma = pD/(2t)$, so $p = 2t\\sigma/D$\nSubstitution: $p = 2(8)(120)/900$\nAnswer: $p = 2.13\\text{ MPa}$\n4.27 MPa uses the radius in place of the diameter (or applies the longitudinal formula). 1.07 MPa drops the factor 2 from the wall. 0.533 MPa divides by 4 instead of multiplying by 2.",
+    "difficulty": "easy",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thin-walled cylinders: hoop stress",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "cylinder",
+        "di": 900,
+        "do": 916,
+        "labels": {
+          "p": "p = ?",
+          "t": "8 mm"
+        }
+      },
+      "caption": "Cylinder under internal pressure"
+    }
+  },
+  {
+    "id": "mdsp-246",
+    "question": "A thin-walled spherical gas storage vessel of $2.40\\text{ m}$ inside diameter and $10\\text{ mm}$ wall holds gas at $1.50\\text{ MPa}$ gage. What is the tensile stress in its wall?",
+    "options": [
+      "$90.0\\text{ MPa}$",
+      "$360\\text{ MPa}$",
+      "$45.0\\text{ MPa}$",
+      "$180\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $p = 1.50\\text{ MPa}$, $D = 2400\\text{ mm}$, $t = 10\\text{ mm}$\nFormula: $\\sigma = pD/(4t)$\nSubstitution: $\\sigma = 1.50(2400)/40$\nAnswer: $\\sigma = 90.0\\text{ MPa}$\n180 MPa uses the cylinder hoop formula $pD/(2t)$. 45.0 MPa uses the radius with $4t$. 360 MPa leaves out the 4.",
+    "difficulty": "easy",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thin-walled spherical vessels",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-247",
+    "question": "A wood-stave cooling-water pipe of $1.20\\text{ m}$ inside diameter runs full under a pressure head of $30.0\\text{ m}$ of water ($9.81\\text{ kN/m}^3$). It is bound by steel hoops of $300\\text{ mm}^2$ section and $140\\text{ MPa}$ allowable stress. Neglecting initial band tension, what is the largest permissible hoop spacing?",
+    "options": [
+      "$238\\text{ mm}$",
+      "$119\\text{ mm}$",
+      "$75.7\\text{ mm}$",
+      "$476\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 1200\\text{ mm}$, $h = 30.0\\text{ m}$, $A = 300\\text{ mm}^2$, $S = 140\\text{ MPa}$\nFormula: $p = \\gamma h$; one hoop resists a length $s$ with two cuts: $2AS = pDs$\nSubstitution: $p = 0.2943\\text{ MPa}$; $s = 2(300)(140)/[0.2943(1200)]$\nAnswer: $s = 238\\text{ mm}$\n119 mm counts only one side of the hoop. 75.7 mm uses the circumference in place of the diameter. 476 mm uses the radius in place of the diameter.",
+    "difficulty": "hard",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Hoop tension in banded pipes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-248",
+    "question": "A thin-walled cylindrical tank with closed ends, made of one ductile plate with seams as strong as the plate, is pressurized until it bursts. Which crack should be expected in the shell, away from the ends?",
+    "options": [
+      "A crack along the axis, since the hoop stress there is twice the axial stress",
+      "A crack at any angle, since pressure loads the wall equally in every direction",
+      "A crack around the girth, since the axial stress there is twice the hoop stress",
+      "A crack around the girth, since the end forces act directly on that whole section"
+    ],
+    "answer": 0,
+    "explanation": "Hoop stress pD/2t is twice the longitudinal stress pD/4t, so the wall tears across the hoop direction, that is, along the axis.\nThe axial stress is half the hoop stress, not twice it. The end force does act on the girth section, but it spreads over the whole circumference and gives only pD/4t. The fluid pressure is equal in all directions; the membrane stresses it causes in a cylinder are not.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thin-walled cylinders: hoop and longitudinal stress",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-249",
+    "question": "A thin cylindrical vessel of $1000\\text{ mm}$ inside diameter holds $2.0\\text{ MPa}$. The allowable stress is $100\\text{ MPa}$, the longitudinal joint efficiency is $0.85$ and the girth joint efficiency is only $0.40$. Using thin-wall formulas, what minimum wall thickness satisfies both joints?",
+    "options": [
+      "$25.0\\text{ mm}$",
+      "$12.5\\text{ mm}$",
+      "$11.8\\text{ mm}$",
+      "$5.88\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p = 2.0\\text{ MPa}$, $D = 1000\\text{ mm}$, $S = 100\\text{ MPa}$, $E_L = 0.85$, $E_G = 0.40$\nFormula: longitudinal seam: $t = pD/(2SE_L)$; girth seam: $t = pD/(4SE_G)$\nSubstitution: $t_L = 2000/170 = 11.8\\text{ mm}$; $t_G = 2000/160 = 12.5\\text{ mm}$\nAnswer: $t = 12.5\\text{ mm}$, the girth seam governs\n11.8 mm checks only the longitudinal seam. 25.0 mm puts the girth seam under the hoop stress. 5.88 mm applies the axial formula with the longitudinal efficiency.",
+    "difficulty": "hard",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Joint efficiency in thin cylinders",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "cylinder",
+        "di": 1000,
+        "do": 1026,
+        "labels": {
+          "p": "2.0 MPa",
+          "t": "t = ?"
+        }
+      },
+      "caption": "Cylinder under internal pressure"
+    }
+  },
+  {
+    "id": "mdsp-250",
+    "question": "A compressed-air tank of $48\\text{ in}$ inside diameter carries $250\\text{ psi}$ gage. With an allowable stress of $15\\,000\\text{ psi}$, a joint efficiency of $0.80$ and $t = pD/(2SE)$, what wall thickness is needed?",
+    "options": [
+      "$1.00\\text{ in}$",
+      "$0.500\\text{ in}$",
+      "$0.400\\text{ in}$",
+      "$0.250\\text{ in}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p = 250\\text{ psi}$, $D = 48\\text{ in}$, $S = 15\\,000\\text{ psi}$, $E = 0.80$\nFormula: $t = pD/(2SE)$\nSubstitution: $t = 250(48)/[2(15\\,000)(0.80)]$\nAnswer: $t = 0.500\\text{ in}$\n0.250 in divides by $4SE$, the longitudinal formula. 0.400 in omits the joint efficiency. 1.00 in leaves out the 2.",
+    "difficulty": "easy",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thin-walled pressure vessels, English units",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-251",
+    "question": "A seamless-welded hemispherical head of $750\\text{ mm}$ inside radius works at $2.0\\text{ MPa}$. The allowable stress is $110\\text{ MPa}$ and the joint efficiency is $0.85$. Using $t = pR/(2SE - 0.2p)$, what thickness is required?",
+    "options": [
+      "$16.3\\text{ mm}$",
+      "$8.04\\text{ mm}$",
+      "$6.83\\text{ mm}$",
+      "$4.01\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p = 2.0\\text{ MPa}$, $R = 750\\text{ mm}$, $S = 110\\text{ MPa}$, $E = 0.85$\nFormula: $t = pR/(2SE - 0.2p)$\nSubstitution: $t = 2.0(750)/(187 - 0.4)$\nAnswer: $t = 8.04\\text{ mm}$\n16.3 mm uses the cylindrical shell formula $pR/(SE - 0.6p)$. 6.83 mm omits the joint efficiency. 4.01 mm divides by $4SE$.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Hemispherical head thickness",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-252",
+    "question": "The thick cylinder shown, of $100\\text{ mm}$ inside and $200\\text{ mm}$ outside diameter, holds oil at $40\\text{ MPa}$ gage. What is the hoop stress at its bore by the Lamé equation?",
+    "options": [
+      "$80.0\\text{ MPa}$",
+      "$26.7\\text{ MPa}$",
+      "$40.0\\text{ MPa}$",
+      "$66.7\\text{ MPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p = 40\\text{ MPa}$, $r_i = 50$, $r_o = 100\\text{ mm}$\nFormula: $\\sigma_t = p(r_o^2 + r_i^2)/(r_o^2 - r_i^2)$\nSubstitution: $\\sigma_t = 40(12\\,500)/7500$\nAnswer: $\\sigma_t = 66.7\\text{ MPa}$\n40.0 MPa is the thin-wall $pD_i/(2t)$. 26.7 MPa is the hoop stress at the outer surface. 80.0 MPa is the thin-wall formula using the outside diameter.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thick cylinders: Lamé equations",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "cylinder",
+        "di": 100,
+        "do": 200,
+        "labels": {
+          "p": "40 MPa",
+          "di": "100 mm",
+          "do": "200 mm"
+        }
+      },
+      "caption": "Thick cylinder"
+    }
+  },
+  {
+    "id": "mdsp-253",
+    "question": "A hydraulic cylinder of $120\\text{ mm}$ bore must hold $30\\text{ MPa}$ with a maximum tangential stress of $90\\text{ MPa}$. Using the Lamé equation for internal pressure, what outside diameter is required?",
+    "options": [
+      "$160\\text{ mm}$",
+      "$170\\text{ mm}$",
+      "$140\\text{ mm}$",
+      "$240\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $d_i = 120\\text{ mm}$, $p = 30\\text{ MPa}$, $\\sigma = 90\\text{ MPa}$\nFormula: $\\sigma = p\\dfrac{r_o^2 + r_i^2}{r_o^2 - r_i^2}$, so $d_o = d_i\\sqrt{\\dfrac{\\sigma + p}{\\sigma - p}}$\nSubstitution: $d_o = 120\\sqrt{120/60}$\nAnswer: $d_o = 170\\text{ mm}$\n160 mm uses thin-wall theory, $t = pd_i/(2\\sigma) = 20\\text{ mm}$. 240 mm forgets the square root. 140 mm uses the radius in the thin-wall formula.",
+    "difficulty": "hard",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thick cylinder design by Lamé",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "cylinder",
+        "di": 120,
+        "do": 180,
+        "labels": {
+          "p": "30 MPa",
+          "di": "120 mm",
+          "do": "do = ?"
+        }
+      },
+      "caption": "Thick cylinder"
+    }
+  },
+  {
+    "id": "mdsp-254",
+    "question": "A thick tube of $80\\text{ mm}$ inside and $120\\text{ mm}$ outside diameter carries an internal pressure of $50\\text{ MPa}$. What is the maximum shear stress in the wall?",
+    "options": [
+      "$130\\text{ MPa}$",
+      "$90.0\\text{ MPa}$",
+      "$65.0\\text{ MPa}$",
+      "$40.0\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $p = 50\\text{ MPa}$, $r_i = 40$, $r_o = 60\\text{ mm}$\nFormula: at the bore $\\tau_{max} = (\\sigma_t - \\sigma_r)/2 = p r_o^2/(r_o^2 - r_i^2)$\nSubstitution: $\\tau = 50(3600)/2000$\nAnswer: $\\tau_{max} = 90.0\\text{ MPa}$\n130 MPa is the hoop stress at the bore. 40.0 MPa uses $r_i^2$ in the numerator. 65.0 MPa halves the hoop stress and ignores the radial stress $-p$.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thick cylinders: maximum shear stress",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "cylinder",
+        "di": 80,
+        "do": 120,
+        "labels": {
+          "p": "50 MPa",
+          "di": "80 mm",
+          "do": "120 mm"
+        }
+      },
+      "caption": "Thick tube"
+    }
+  },
+  {
+    "id": "mdsp-255",
+    "question": "A tube of $60.3\\text{ mm}$ outside diameter and $3.9\\text{ mm}$ wall has an allowable stress of $103\\text{ MPa}$. By Barlow's formula, what is its allowable internal pressure?",
+    "options": [
+      "$15.3\\text{ MPa}$",
+      "$13.3\\text{ MPa}$",
+      "$26.6\\text{ MPa}$",
+      "$6.66\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D_o = 60.3\\text{ mm}$, $t = 3.9\\text{ mm}$, $S = 103\\text{ MPa}$\nFormula: $p = 2St/D_o$\nSubstitution: $p = 2(103)(3.9)/60.3$\nAnswer: $p = 13.3\\text{ MPa}$\n15.3 MPa uses the inside diameter, which Barlow's form does not. 6.66 MPa omits the 2. 26.6 MPa uses $4St/D_o$.",
+    "difficulty": "easy",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Barlow's formula for tubes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-256",
+    "question": "A process pipe works at $6.2\\text{ MPa}$ with an allowable stress of $95\\text{ MPa}$. Using the approximation schedule number $= 1000p/S$, which of the standard schedules 40, 60, 80 and 160 is the smallest acceptable?",
+    "options": [
+      "$60$",
+      "$40$",
+      "$80$",
+      "$160$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $p = 6.2\\text{ MPa}$, $S = 95\\text{ MPa}$\nFormula: schedule $\\approx 1000p/S$, then take the next standard schedule up\nSubstitution: $1000(6.2)/95 = 65.3$\nAnswer: schedule $80$\n60 rounds down below the required 65.3. 40 halves the number, as if the formula were $500p/S$. 160 doubles it, as if it were $2000p/S$.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Pipe schedule numbers",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-257",
+    "question": "A steel main of $168.3\\text{ mm}$ outside diameter carries $5.0\\text{ MPa}$ with an allowable stress of $100\\text{ MPa}$. Using $t = pD_o/(2S) + c$ with a threading and corrosion allowance $c = 2.5\\text{ mm}$, what minimum wall is required?",
+    "options": [
+      "$6.71\\text{ mm}$",
+      "$4.60\\text{ mm}$",
+      "$10.9\\text{ mm}$",
+      "$4.21\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D_o = 168.3\\text{ mm}$, $p = 5.0\\text{ MPa}$, $S = 100\\text{ MPa}$, $c = 2.5\\text{ mm}$\nFormula: $t = pD_o/(2S) + c$\nSubstitution: $t = 5.0(168.3)/200 + 2.5 = 4.21 + 2.5$\nAnswer: $t = 6.71\\text{ mm}$\n4.21 mm omits the allowance. 4.60 mm uses the radius in Barlow's term. 10.9 mm leaves out the 2.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Pipe wall thickness with allowances",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-258",
+    "question": "A pipe needs a minimum wall of $6.71\\text{ mm}$ everywhere. The mill may supply a wall up to $12.5\\%$ thinner than nominal. What is the smallest nominal wall that may be ordered?",
+    "options": [
+      "$5.87\\text{ mm}$",
+      "$8.77\\text{ mm}$",
+      "$6.71\\text{ mm}$",
+      "$7.67\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $t_{min} = 6.71\\text{ mm}$, under-tolerance $12.5\\%$\nFormula: $t_{nom}(1 - 0.125) \\ge t_{min}$\nSubstitution: $t_{nom} = 6.71/0.875$\nAnswer: $t_{nom} = 7.67\\text{ mm}$\n6.71 mm ignores the tolerance. 5.87 mm multiplies by 0.875, which goes the wrong way. 8.77 mm applies the tolerance twice.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Mill tolerance on pipe wall",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-259",
+    "question": "A straight run of steel steam pipe $40\\text{ m}$ long is installed at $30^\\circ\\text{C}$ and operates at $210^\\circ\\text{C}$. With $\\alpha = 11.7 \\times 10^{-6}\\text{ per K}$, how much expansion must the loops and joints take up?",
+    "options": [
+      "$98.3\\text{ mm}$",
+      "$226\\text{ mm}$",
+      "$84.2\\text{ mm}$",
+      "$14.0\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 40\\,000\\text{ mm}$, $\\Delta T = 180\\text{ K}$, $\\alpha = 11.7 \\times 10^{-6}\\text{ per K}$\nFormula: $\\Delta L = \\alpha L \\Delta T$\nSubstitution: $\\Delta L = 11.7 \\times 10^{-6}(40\\,000)(180)$\nAnswer: $\\Delta L = 84.2\\text{ mm}$\n98.3 mm uses the operating temperature as the rise. 14.0 mm uses the installation temperature as the rise. 226 mm uses the operating temperature in kelvin, 483 K, as the rise.",
+    "difficulty": "easy",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Thermal expansion of piping",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-260",
+    "question": "A steel pipe of $114.3\\text{ mm}$ outside diameter and $6.0\\text{ mm}$ wall is rigidly anchored at both ends with no expansion provision and then heated by $120\\text{ K}$. With $E = 200\\text{ GPa}$ and $\\alpha = 11.7 \\times 10^{-6}\\text{ per K}$, what force does it push on the anchors, assuming it does not buckle?",
+    "options": [
+      "$573\\text{ kN}$",
+      "$287\\text{ kN}$",
+      "$2310\\text{ kN}$",
+      "$2880\\text{ kN}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D_o = 114.3$, $D_i = 102.3\\text{ mm}$, $\\Delta T = 120\\text{ K}$\nFormula: $\\sigma = E\\alpha\\Delta T$, $F = \\sigma A$, $A = \\pi(D_o^2 - D_i^2)/4$\nSubstitution: $\\sigma = 280.8\\text{ MPa}$; $A = 2042\\text{ mm}^2$; $F = 280.8(2042)$\nAnswer: $F = 573\\text{ kN}$\n2880 kN uses the full circle of the outside diameter. 2310 kN uses the bore area instead of the metal area. 287 kN halves the area, as if only one half of the ring carried the load.",
+    "difficulty": "hard",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Restrained thermal expansion of pipes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-261",
+    "question": "A flat circular cover of $500\\text{ mm}$ unsupported diameter, clamped at its edge, carries $1.2\\text{ MPa}$. Using $\\sigma = 0.75pr^2/t^2$ and an allowable stress of $100\\text{ MPa}$, what thickness is required?",
+    "options": [
+      "$30.5\\text{ mm}$",
+      "$47.4\\text{ mm}$",
+      "$27.4\\text{ mm}$",
+      "$23.7\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r = 250\\text{ mm}$, $p = 1.2\\text{ MPa}$, $S = 100\\text{ MPa}$, $K = 0.75$\nFormula: $t = r\\sqrt{Kp/S}$\nSubstitution: $t = 250\\sqrt{0.75(1.2)/100}$\nAnswer: $t = 23.7\\text{ mm}$\n47.4 mm uses the diameter for $r$. 27.4 mm omits the coefficient $K$. 30.5 mm uses $K = 1.24$, which is for a simply supported edge.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Flat circular plates under pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-262",
+    "question": "A square inspection hatch $400\\text{ mm}$ on each side is $12\\text{ mm}$ thick and holds $0.25\\text{ MPa}$. Its maximum stress is given by $\\sigma = 0.31pa^2/t^2$, where $a$ is the side length. What is that stress?",
+    "options": [
+      "$1030\\text{ MPa}$",
+      "$86.1\\text{ MPa}$",
+      "$21.5\\text{ MPa}$",
+      "$278\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $a = 400\\text{ mm}$, $t = 12\\text{ mm}$, $p = 0.25\\text{ MPa}$\nFormula: $\\sigma = 0.31 pa^2/t^2$\nSubstitution: $\\sigma = 0.31(0.25)(400^2)/12^2$\nAnswer: $\\sigma = 86.1\\text{ MPa}$\n21.5 MPa uses half the side as $a$. 278 MPa leaves out the coefficient 0.31. 1030 MPa does not square the thickness.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Flat rectangular plates under pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-263",
+    "question": "A flat circular cover under uniform pressure is found to be overstressed when it simply rests on its seat and can rotate at the rim. Without changing its thickness, material or diameter, which change lowers its largest bending stress?",
+    "options": [
+      "Drilling a relief hole at the centre where the deflection is highest",
+      "Loosening the rim bolts so that the plate can rotate more freely",
+      "Using a steel of higher yield strength for the same dimensions",
+      "Clamping the rim rigidly so that it cannot rotate at the seat"
+    ],
+    "answer": 3,
+    "explanation": "A fixed edge shares the bending between rim and centre and gives a smaller maximum coefficient (about 0.75 against 1.24 for pr²/t²).\nFreeing the rim moves the plate toward the simply supported case, which is the worse one. A central hole raises the stress around it and also lets the fluid out. A stronger steel raises the allowable stress but leaves the stress itself unchanged.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Flat plates: effect of edge support",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-264",
+    "question": "A cylinder head closes a $300\\text{ mm}$ pressure circle under $2.0\\text{ MPa}$. It uses M20 studs with a tensile stress area of $245\\text{ mm}^2$ and an allowable stress of $60\\text{ MPa}$ for the pressure load. What is the least number of studs?",
+    "options": [
+      "$3$",
+      "$8$",
+      "$9$",
+      "$10$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 300\\text{ mm}$, $p = 2.0\\text{ MPa}$, $A_s = 245\\text{ mm}^2$, $S = 60\\text{ MPa}$\nFormula: $n = \\dfrac{p\\pi D^2/4}{SA_s}$, rounded up\nSubstitution: $F = 141.4\\text{ kN}$; $SA_s = 14.7\\text{ kN}$; $n = 9.62$\nAnswer: $10$ studs\n9 rounds down and overloads the studs. 8 uses the 20 mm shank area instead of the stress area. 3 uses the radius as the diameter of the pressure circle.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Bolted covers of pressure vessels",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-265",
+    "question": "A flat stayed plate under $1.0\\text{ MPa}$ has stay rods on a $150\\text{ mm} \\times 150\\text{ mm}$ square pitch. With an allowable stress of $60\\text{ MPa}$ and neglecting the area taken by the rod itself, what rod diameter is needed?",
+    "options": [
+      "$15.5\\text{ mm}$",
+      "$19.4\\text{ mm}$",
+      "$21.9\\text{ mm}$",
+      "$10.9\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: pitch $150 \\times 150\\text{ mm}$, $p = 1.0\\text{ MPa}$, $S = 60\\text{ MPa}$\nFormula: each stay holds $F = pA_{pitch}$; $\\pi d^2/4 = F/S$\nSubstitution: $F = 22\\,500\\text{ N}$; $d = \\sqrt{4(22\\,500)/(60\\pi)}$\nAnswer: $d = 21.9\\text{ mm}$\n19.4 mm takes the rod area as $d^2$. 15.5 mm uses $\\pi d^2/2$, as though each rod were in double shear. 10.9 mm gives the radius.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Stayed flat surfaces",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-266",
+    "question": "A long thin steel tube of $50\\text{ mm}$ mean diameter and $1.0\\text{ mm}$ wall is under external pressure. Using $p_{cr} = \\dfrac{2E}{1-\\nu^2}\\left(\\dfrac{t}{D}\\right)^3$ with $E = 200\\text{ GPa}$ and $\\nu = 0.30$, what pressure collapses it?",
+    "options": [
+      "$3.52\\text{ MPa}$",
+      "$3.20\\text{ MPa}$",
+      "$176\\text{ MPa}$",
+      "$28.1\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $E = 200\\,000\\text{ MPa}$, $\\nu = 0.30$, $t = 1.0\\text{ mm}$, $D = 50\\text{ mm}$\nFormula: $p_{cr} = \\dfrac{2E}{1-\\nu^2}(t/D)^3$\nSubstitution: $p_{cr} = (400\\,000/0.91)(0.02)^3$\nAnswer: $p_{cr} = 3.52\\text{ MPa}$\n3.20 MPa omits $1-\\nu^2$. 28.1 MPa uses the radius in place of the diameter. 176 MPa squares $t/D$ instead of cubing it.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "External pressure collapse of long tubes",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-267",
+    "question": "A long thin-walled vacuum vessel is predicted to buckle under atmospheric pressure. The wall thickness and diameter cannot be changed. Which modification raises its collapse pressure most effectively?",
+    "options": [
+      "Fitting stiffening rings around the shell to shorten the unsupported length",
+      "Fitting longitudinal stringers along the shell to share the end thrust only",
+      "Choosing a higher-strength steel of the same modulus of elasticity as before",
+      "Raising the joint efficiency of the welded seams by full radiography of each"
+    ],
+    "answer": 0,
+    "explanation": "Buckling of a shell under external pressure depends on stiffness and on the unsupported length; rings divide the shell into short lengths that collapse only at a much higher pressure.\nLongitudinal stringers do little against the lobed circumferential buckle. Joint efficiency affects tensile strength of seams, not elastic buckling. Buckling is governed by E, so a higher yield strength alone changes little.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "External pressure on vessels",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-268",
+    "question": "A high-pressure barrel is made by shrinking a hot outer sleeve over an inner tube before service. What is the reason for building it this way?",
+    "options": [
+      "The bore starts in tensile hoop stress, so the service pressure can relax it",
+      "The bore starts in compressive hoop stress, so the service tension there is lower",
+      "The radial stress at the bore becomes smaller than the applied fluid pressure",
+      "The wall stress becomes uniform for any pressure, so thin formulas apply"
+    ],
+    "answer": 1,
+    "explanation": "The interference puts the inner tube in compression. Internal pressure must first cancel that before the bore goes into tension, so the peak stress is lower and the load is shared more evenly.\nA tensile prestress at the bore would add to the service stress. The radial stress at the bore must equal the fluid pressure by equilibrium. The distribution improves but is not uniform and does not turn a thick wall into a thin one.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Compound cylinders",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-269",
+    "question": "A fitter specifies a steel pipe of the same nominal size 4 in but changes from schedule 40 to schedule 80. Which dimensions change?",
+    "options": [
+      "Both diameters rise in proportion while the wall ratio stays as before",
+      "Both diameters fall so that the metal area of the pipe stays as before",
+      "The inside diameter falls while the outside diameter stays as before",
+      "The outside diameter rises while the inside diameter stays as before"
+    ],
+    "answer": 2,
+    "explanation": "For a nominal pipe size the outside diameter is fixed so that threads and fittings match; a higher schedule adds wall inward, reducing the bore and flow area.\nIf the outside diameter grew, the same fittings would no longer fit. Neither diameter scales with the schedule, and the metal area increases with the heavier wall.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Pipe nominal sizes and schedules",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-270",
+    "question": "Which duty is the device shown in section best suited to?",
+    "options": [
+      "Releasing excess pressure without an operator once a set value is reached",
+      "Full-open or full-closed isolation where the pressure drop must be tiny",
+      "Automatically stopping reverse flow when the pump behind it is stopped",
+      "Frequent throttling of flow, at the cost of a fairly large pressure drop"
+    ],
+    "answer": 3,
+    "explanation": "The disc moves straight onto a seat set across an S-shaped path, so the opening changes gradually and the seat resists wear when partly open; the two turns of the flow cost pressure.\nLow-drop on-off service calls for a gate valve, whose bore is straight. Stopping backflow needs a check valve with a free disc, not a handwheel. Relief needs a spring-loaded valve that opens by itself.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Valve types and their service",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m08.svg",
+      "alt": "A valve in section: a handwheel and stem lower a small disc onto a ring seat in a passage that turns twice between two flanges"
+    }
+  },
+  {
+    "id": "mdsp-271",
+    "question": "A crew leaves the device shown in section about a quarter open for weeks to limit the flow. What is the likely result?",
+    "options": [
+      "The flow settles exactly at a quarter of the full-open rate and stays there",
+      "The wedge vibrates and its seats erode, so it later fails to shut tight",
+      "The stem rotates open under the pressure until the valve passes full flow",
+      "The pressure drop becomes smaller than when fully open, saving pump power"
+    ],
+    "answer": 1,
+    "explanation": "The wedge-shaped closure lifts out of a straight bore. Partly open, the jet passes under it at high speed, shaking the wedge and wire-drawing the seats. It is an on-off valve.\nFlow is very non-linear with its stem position, so a quarter turn does not mean a quarter flow. Pressure does not turn a threaded stem open in normal service. A partial opening raises the pressure drop.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Valve types and their service",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m09.svg",
+      "alt": "A valve in section: a handwheel and threaded stem raise a tapered plate that sits between two sloped seats across a straight passage"
+    }
+  },
+  {
+    "id": "mdsp-272",
+    "question": "Where can the device shown in section NOT be relied on to do its job as installed, with no spring or counterweight added?",
+    "options": [
+      "In a horizontal line with its cover on top of the body",
+      "In a vertical line where the normal flow is upward",
+      "In a vertical line where the normal flow is downward",
+      "At a pump discharge in a horizontal run of clean water"
+    ],
+    "answer": 2,
+    "explanation": "The hinged disc closes by its own weight and by backflow. With flow running downward the disc hangs open and may not swing shut.\nUpward vertical flow and horizontal mounting with the cover on top let gravity seat the disc, and a pump discharge is a common place for it.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Check valves",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m10.svg",
+      "alt": "A valve body in section with a disc hanging on a hinge arm beside a seat, under a bolted top cover, between two flanges"
+    }
+  },
+  {
+    "id": "mdsp-273",
+    "question": "A steam vessel needs protection against overpressure, and a water-filled line needs protection against thermal expansion. Which pairing of devices is correct?",
+    "options": [
+      "A globe valve set partly open on the steam, a gate valve shut on the water line",
+      "A check valve on the steam vessel, a manual vent cock on the water-filled line",
+      "A gradually opening relief valve on the steam, a pop-action safety valve on the water",
+      "A pop-action safety valve on the steam, a gradually opening relief valve on the water"
+    ],
+    "answer": 3,
+    "explanation": "A compressible fluid stores much energy and needs a safety valve that pops fully open; a liquid's pressure falls with a small discharge, so a relief valve that opens in proportion is used.\nSwapping them gives slow venting of steam and chattering on liquid. Globe and gate valves are manual and cannot protect by themselves. A check valve stops reverse flow and a vent cock needs an operator.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Safety and relief valves",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-274",
+    "question": "An unfired pressure vessel has a maximum permissible working pressure of $1.2\\text{ MPa}$ gage. Under the DOLE Occupational Safety and Health Standards, when the authority requires a hydrostatic test, what is the lowest acceptable test pressure?",
+    "options": [
+      "$1.44\\text{ MPa}$",
+      "$1.80\\text{ MPa}$",
+      "$1.32\\text{ MPa}$",
+      "$2.40\\text{ MPa}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: working pressure $1.2\\text{ MPa}$\nFormula: test pressure at least $1.5$ times the maximum permissible working pressure\nSubstitution: $1.5(1.2)$\nAnswer: $1.80\\text{ MPa}$\n1.44 MPa uses 1.2 times, the figure for a boiler after repair. 1.32 MPa adds 10 percent, which relates to safety-valve settings. 2.40 MPa uses twice the pressure, the design basis of a pneumatic water tank.",
+    "difficulty": "easy",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "PME-052 (OSHS Rule 1171.11)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-275",
+    "question": "Under the DOLE Occupational Safety and Health Standards, a pressure vessel with a maximum permissible working pressure of 1.00 MPa is fitted with two safety valves. Which pair of set pressures is acceptable?",
+    "options": [
+      "One at 1.12 MPa and the other at 1.15 MPa",
+      "One at 1.00 MPa and the other at 1.08 MPa",
+      "One at 1.00 MPa and the other at 1.25 MPa",
+      "One at 1.15 MPa and the other at 1.20 MPa"
+    ],
+    "answer": 1,
+    "explanation": "With two or more valves, all but one may be set slightly above the maximum permissible working pressure, but not more than 10 percent above, that is up to 1.10 MPa. One valve stays at the working pressure.\n1.15 and 1.20 MPa exceed the 10 percent limit and leave no valve near 1.00 MPa. 1.25 MPa is 25 percent high. 1.12 and 1.15 MPa are both above 1.10 MPa.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "PME-057 (OSHS Rule 1171.07)",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-276",
+    "question": "A deteriorated air receiver is $27$ years old and its plate has an ultimate strength of $380\\text{ MPa}$. Under the DOLE Occupational Safety and Health Standards, what is the highest working stress consistent with its required factor of safety?",
+    "options": [
+      "$63.3\\text{ MPa}$",
+      "$95.0\\text{ MPa}$",
+      "$76.0\\text{ MPa}$",
+      "$69.1\\text{ MPa}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $S_u = 380\\text{ MPa}$, age 27 years, deteriorated\nFormula: factor of safety at least 5, increased by $10\\%$ after 25 years: $5(1.10) = 5.5$\nSubstitution: $380/5.5$\nAnswer: $69.1\\text{ MPa}$\n76.0 MPa uses 5 and misses the age increase. 63.3 MPa uses a factor of 6, adding one whole unit for age. 95.0 MPa uses 4, a new-design value that the rule does not allow here.",
+    "difficulty": "hard",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "PME-053 (OSHS Rule 1171.04)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-277",
+    "question": "A shell of $1500\\text{ mm}$ inside diameter was built $10\\text{ mm}$ thick and has lost $2.0\\text{ mm}$ to corrosion. With $S = 110\\text{ MPa}$, $E = 0.85$ and $p = SEt/(R + 0.6t)$, using the remaining wall and the original radius, what pressure may it still carry?",
+    "options": [
+      "$0.991\\text{ MPa}$",
+      "$0.497\\text{ MPa}$",
+      "$1.17\\text{ MPa}$",
+      "$1.24\\text{ MPa}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $R = 750\\text{ mm}$, $t = 8.0\\text{ mm}$, $S = 110\\text{ MPa}$, $E = 0.85$\nFormula: $p = SEt/(R + 0.6t)$\nSubstitution: $p = 110(0.85)(8)/(750 + 4.8)$\nAnswer: $p = 0.991\\text{ MPa}$\n1.24 MPa uses the original 10 mm wall. 1.17 MPa omits the joint efficiency. 0.497 MPa puts the diameter for $R$.",
+    "difficulty": "hard",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Rating a corroded shell",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-278",
+    "question": "The steel pipe shown has an outside diameter of $219.1\\text{ mm}$ and an inside diameter of $202.7\\text{ mm}$. Taking steel as $7850\\text{ kg/m}^3$ and water as $1000\\text{ kg/m}^3$, what mass per metre must the supports carry when the pipe is full?",
+    "options": [
+      "$80.4\\text{ kg/m}$",
+      "$74.9\\text{ kg/m}$",
+      "$32.3\\text{ kg/m}$",
+      "$42.6\\text{ kg/m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D_o = 0.2191$, $D_i = 0.2027\\text{ m}$\nFormula: $m' = \\rho_s\\pi(D_o^2 - D_i^2)/4 + \\rho_w \\pi D_i^2/4$\nSubstitution: steel $42.6\\text{ kg/m}$; water $32.3\\text{ kg/m}$\nAnswer: $m' = 74.9\\text{ kg/m}$\n42.6 kg/m is the empty pipe. 80.4 kg/m fills the whole outside circle with water. 32.3 kg/m is the water alone.",
+    "difficulty": "medium",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Pipe support loads",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 219.1,
+        "di": 202.7
+      },
+      "material": "plain",
+      "caption": "Pipe section"
+    }
+  },
+  {
+    "id": "mdsp-279",
+    "question": "A closed thin cylinder of $800\\text{ mm}$ diameter and $8.0\\text{ mm}$ wall holds $2.0\\text{ MPa}$. With $E = 200\\text{ GPa}$ and Poisson's ratio $0.30$, by how much does its diameter increase?",
+    "options": [
+      "$0.280\\text{ mm}$",
+      "$0.400\\text{ mm}$",
+      "$0.200\\text{ mm}$",
+      "$0.340\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $p = 2.0\\text{ MPa}$, $D = 800$, $t = 8.0\\text{ mm}$, $E = 200\\,000\\text{ MPa}$, $\\nu = 0.30$\nFormula: $\\sigma_h = pD/2t$, $\\sigma_L = pD/4t$, $\\Delta D = D(\\sigma_h - \\nu\\sigma_L)/E$\nSubstitution: $\\sigma_h = 100$, $\\sigma_L = 50\\text{ MPa}$; $\\Delta D = 800(100 - 15)/200\\,000$\nAnswer: $\\Delta D = 0.340\\text{ mm}$\n0.400 mm ignores the Poisson effect of the axial stress. 0.280 mm subtracts $\\nu$ times the hoop stress. 0.200 mm uses the axial stress alone.",
+    "difficulty": "hard",
+    "topic": "Pressure vessels, tubes, plates and pipes",
+    "reference": "Strain of thin cylinders",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-280",
+    "question": "On the machine shown, a long shallow taper must be turned between centres and no taper attachment is available. What is the usual setup?",
+    "options": [
+      "Tilt the left-hand headstock upward so that the tool meets the work at a rising height",
+      "Offset the right-hand centre support sideways so the work axis is at a slant to the feed",
+      "Raise the cutting tool above centre height and feed it along the bed in the normal way",
+      "Change the lead screw gears so that the tool advances faster near one end of the work"
+    ],
+    "answer": 1,
+    "explanation": "Setting over the tailstock slants the axis of the work relative to the carriage travel, so the diameter changes uniformly along the length under power feed.\nThe headstock is fixed to the bed. Tool height changes the effective rake and clearance, not the taper. Changing the feed rate alters surface finish or thread pitch, not diameter.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Lathe operations: taper turning",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m13.svg",
+      "alt": "A machine tool with a rotating chuck at the left, a long bar held up to a pointed support at the right, a tool post on a carriage and a long screw along the bed"
+    }
+  },
+  {
+    "id": "mdsp-281",
+    "question": "The point of the tool shown has been hand-ground so that its two cutting lips are of unequal length, the web being off centre. What fault will this cause in drilling?",
+    "options": [
+      "The hole is cut larger than the tool size because it turns off its true centre",
+      "The hole is cut smaller than the tool size because only the short lip is cutting",
+      "The tool cannot enter at all because the chisel edge no longer touches the metal",
+      "The flutes clog because the helix angle changes when the point is reground"
+    ],
+    "answer": 0,
+    "explanation": "With unequal lips the point is off the axis, the longer lip reaches farther and the tool wanders in a circle, so the hole comes out oversize and the lips wear unevenly.\nThe longer lip cuts a larger radius, so the hole cannot come out undersize. The chisel edge still touches and cuts, though poorly. Point grinding does not change the helix angle of the flutes.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Drill point geometry",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m14.svg",
+      "alt": "Side and end views of a cylindrical cutting tool with two spiral grooves and a pointed tip with two edges"
+    }
+  },
+  {
+    "id": "mdsp-282",
+    "question": "What is the purpose of turning the instrument shown by the small knob at the far end of its barrel when taking a reading?",
+    "options": [
+      "It applies the same light measuring force every time, whoever is using it",
+      "It moves the fixed anvil so that the zero can be set before each reading",
+      "It locks the spindle at the measured size so the part can be withdrawn",
+      "It multiplies the travel of the spindle so that finer graduations are read"
+    ],
+    "answer": 0,
+    "explanation": "The knob is a ratchet or friction drive that slips at a set torque, so the contact force, and with it the reading, does not depend on the user's touch.\nThe anvil is fixed in the frame and zero is adjusted at the sleeve. The thimble and screw pitch set the resolution, not the knob. Locking is done by a separate clamp near the frame.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Precision measurement",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m11.svg",
+      "alt": "A C-shaped frame holding a fixed stop and a moving spindle, with a graduated sleeve, a rotating graduated barrel and a small knob at its end"
+    }
+  },
+  {
+    "id": "mdsp-283",
+    "question": "With the jaws of the instrument shown closed, the zero of its sliding scale sits 0.04 mm to the right of the zero of the fixed beam. How should later readings be treated?",
+    "options": [
+      "Use each reading as shown, since closed jaws define the zero",
+      "Add 0.04 mm to each reading, since the error is negative",
+      "Subtract 0.04 mm from each reading, since the error is positive",
+      "Subtract 0.02 mm from each reading, since each jaw shares it"
+    ],
+    "answer": 2,
+    "explanation": "When closed the instrument already indicates +0.04 mm, a positive zero error, so every reading is high by that amount and 0.04 mm is subtracted.\nAdding would double the error. Closed jaws should read zero, and here they do not. The whole error appears in the reading; it is not split between the two jaws.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Vernier zero error",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m12.svg",
+      "alt": "A long graduated beam with a fixed jaw at one end and a sliding jaw carrying a short second scale, a lock screw and a thumb wheel"
+    }
+  },
+  {
+    "id": "mdsp-284",
+    "question": "A shaft rests in two V-blocks and the instrument shown touches it at mid-length. Over one full turn the pointer sweeps a total of 0.12 mm. Assuming the shaft is round, how far is its centre line off at that point?",
+    "options": [
+      "0.12 mm, equal to the total indicator reading",
+      "0.06 mm, half of the total indicator reading",
+      "0.03 mm, a quarter of the total indicator reading",
+      "0.24 mm, twice the total indicator reading"
+    ],
+    "answer": 1,
+    "explanation": "An offset e of the centre line moves the surface from +e to -e as the shaft turns, so the total reading is 2e and e = 0.06 mm.\n0.12 mm is the runout itself, not the offset. 0.24 mm doubles instead of halving. 0.03 mm halves twice.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Dial indicator: runout and eccentricity",
+    "category": "theory",
+    "figure": {
+      "type": "picture",
+      "src": "/mechanical/m15.svg",
+      "alt": "A gauge with a round graduated face and a plunger, held by a horizontal arm on an upright post fixed to a heavy base on a flat surface"
+    }
+  },
+  {
+    "id": "mdsp-285",
+    "question": "A $75\\text{ mm}$ diameter bar is to be turned at a cutting speed of $30\\text{ m/min}$. What spindle speed is required?",
+    "options": [
+      "$127\\text{ rpm}$",
+      "$63.7\\text{ rpm}$",
+      "$400\\text{ rpm}$",
+      "$255\\text{ rpm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = 30\\text{ m/min}$, $D = 0.075\\text{ m}$\nFormula: $N = V/(\\pi D)$\nSubstitution: $N = 30/[\\pi(0.075)]$\nAnswer: $N = 127\\text{ rpm}$\n255 rpm uses the radius. 400 rpm leaves out $\\pi$. 63.7 rpm doubles the diameter.",
+    "difficulty": "easy",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Cutting speed and spindle speed",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-286",
+    "question": "A $60\\text{ mm}$ bar is turned over a length of $450\\text{ mm}$ in two passes at a cutting speed of $90\\text{ m/min}$ and a feed of $0.30\\text{ mm}$ per revolution. Neglecting approach and the small change in diameter, what is the total cutting time?",
+    "options": [
+      "$3.14\\text{ min}$",
+      "$33.3\\text{ min}$",
+      "$6.28\\text{ min}$",
+      "$12.6\\text{ min}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D = 60\\text{ mm}$, $L = 450\\text{ mm}$, $V = 90\\text{ m/min}$, $f = 0.30\\text{ mm/rev}$, 2 passes\nFormula: $N = V/(\\pi D)$, $t = 2L/(fN)$\nSubstitution: $N = 477.5\\text{ rpm}$; $t = 900/[0.30(477.5)]$\nAnswer: $t = 6.28\\text{ min}$\n3.14 min is one pass only. 12.6 min uses a diameter of 120 mm for the speed. 33.3 min uses 90 as the spindle speed in rpm.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Machining time in turning",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-287",
+    "question": "A $20\\text{ mm}$ drill with a $118^\\circ$ point goes through a $50\\text{ mm}$ plate at $400\\text{ rpm}$ and $0.20\\text{ mm}$ per revolution. Allowing $0.3D$ for the point, what is the drilling time?",
+    "options": [
+      "$0.625\\text{ min}$",
+      "$0.750\\text{ min}$",
+      "$0.700\\text{ min}$",
+      "$0.875\\text{ min}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $D = 20$, $t = 50\\text{ mm}$, $N = 400\\text{ rpm}$, $f = 0.20\\text{ mm/rev}$\nFormula: time $= (t + 0.3D)/(fN)$\nSubstitution: $(50 + 6)/[0.20(400)]$\nAnswer: $0.700\\text{ min}$\n0.625 min omits the point allowance. 0.750 min adds half the diameter. 0.875 min adds a full diameter.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Machining time in drilling",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-288",
+    "question": "A turning cut takes $3.0\\text{ mm}$ depth at $0.25\\text{ mm}$ per revolution and $120\\text{ m/min}$. The material needs $0.045\\text{ kW}$ per $\\text{cm}^3\\text{/min}$ removed and the drive is $80\\%$ efficient. What motor power is needed?",
+    "options": [
+      "$5.06\\text{ kW}$",
+      "$3.24\\text{ kW}$",
+      "$10.1\\text{ kW}$",
+      "$4.05\\text{ kW}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $d = 3.0$, $f = 0.25\\text{ mm}$, $V = 120\\text{ m/min}$, unit power $0.045$, $\\eta = 0.80$\nFormula: $Q = Vfd$, $P = uQ/\\eta$\nSubstitution: $Q = 120\\,000(0.25)(3.0) = 90\\,000\\text{ mm}^3\\text{/min} = 90\\text{ cm}^3\\text{/min}$; $P = 0.045(90)/0.80$\nAnswer: $P = 5.06\\text{ kW}$\n4.05 kW is the cutting power without the drive loss. 3.24 kW multiplies by the efficiency. 10.1 kW takes the depth on the diameter, doubling the metal removed.",
+    "difficulty": "hard",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Metal removal rate and cutting power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-289",
+    "question": "A milling cutter with $8$ teeth runs at $180\\text{ rpm}$ with a feed of $0.10\\text{ mm}$ per tooth. The work is $300\\text{ mm}$ long and the cutter needs $40\\text{ mm}$ of extra table travel. How long does one pass take?",
+    "options": [
+      "$4.72\\text{ min}$",
+      "$2.08\\text{ min}$",
+      "$18.9\\text{ min}$",
+      "$2.36\\text{ min}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $z = 8$, $N = 180\\text{ rpm}$, $f_t = 0.10\\text{ mm}$, travel $300 + 40\\text{ mm}$\nFormula: table feed $F = f_t z N$, time $= L/F$\nSubstitution: $F = 144\\text{ mm/min}$; $t = 340/144$\nAnswer: $t = 2.36\\text{ min}$\n2.08 min leaves out the extra travel. 4.72 min counts 4 teeth. 18.9 min treats the feed per tooth as the feed per revolution.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Milling feed and time",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-290",
+    "question": "A tool lasts $90\\text{ min}$ at $50\\text{ m/min}$. Its Taylor exponent is $n = 0.20$. What life can be expected at $60\\text{ m/min}$, other conditions unchanged?",
+    "options": [
+      "$36.2\\text{ min}$",
+      "$75.0\\text{ min}$",
+      "$62.5\\text{ min}$",
+      "$86.8\\text{ min}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V_1 = 50$, $T_1 = 90\\text{ min}$, $V_2 = 60\\text{ m/min}$, $n = 0.20$\nFormula: $VT^n = C$, so $T_2 = T_1(V_1/V_2)^{1/n}$\nSubstitution: $T_2 = 90(50/60)^5$\nAnswer: $T_2 = 36.2\\text{ min}$\n62.5 min uses an exponent of 2. 75.0 min takes life as inversely proportional to speed. 86.8 min raises the speed ratio to $n$ instead of $1/n$.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Taylor's tool life equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-291",
+    "question": "A gear of $28$ teeth is cut on a milling machine with a $40:1$ dividing head. Each tooth needs one full crank turn plus some holes on a $21$-hole circle. How many holes is that?",
+    "options": [
+      "$15$",
+      "$12$",
+      "$9$",
+      "$30$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $40:1$ head, 28 divisions, 21-hole circle\nFormula: crank turns $= 40/\\text{divisions}$\nSubstitution: $40/28 = 1\\,\\tfrac{3}{7}$; $\\tfrac{3}{7}(21) = 9$\nAnswer: $9$ holes beyond one turn\n12 takes $4/7$, the complement of the fraction. 15 applies the inverted ratio $28/40$ to the circle. 30 is the total number of holes in $1\\,\\tfrac{3}{7}$ turns, including the full turn.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Simple indexing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-292",
+    "question": "A sine bar with $200\\text{ mm}$ between roll centres is to be set at $12.5^\\circ$ on a surface plate. What gage block height is needed under one roll?",
+    "options": [
+      "$43.29\\text{ mm}$",
+      "$21.64\\text{ mm}$",
+      "$44.34\\text{ mm}$",
+      "$195.3\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 200\\text{ mm}$, $\\theta = 12.5^\\circ$\nFormula: $h = L\\sin\\theta$\nSubstitution: $h = 200(0.21644)$\nAnswer: $h = 43.29\\text{ mm}$\n44.34 mm uses the tangent. 195.3 mm uses the cosine. 21.64 mm uses half the length of the bar.",
+    "difficulty": "easy",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Sine bar setup",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-293",
+    "question": "A bar $400\\text{ mm}$ long between centres needs a taper $150\\text{ mm}$ long running from $50\\text{ mm}$ down to $44\\text{ mm}$ diameter. How far must the tailstock be set over?",
+    "options": [
+      "$8.00\\text{ mm}$",
+      "$3.00\\text{ mm}$",
+      "$16.0\\text{ mm}$",
+      "$1.13\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $L = 400$, $l = 150$, $D = 50$, $d = 44\\text{ mm}$\nFormula: offset $= L(D - d)/(2l)$\nSubstitution: $400(6)/300$\nAnswer: $8.00\\text{ mm}$\n3.00 mm is half the diameter difference, right only if the taper ran the whole length. 16.0 mm omits the 2. 1.13 mm inverts the length ratio.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Tailstock set-over for taper turning",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-294",
+    "question": "A full-depth spur gear with $40$ teeth and a diametral pitch of $8$ per inch is to be cut. To what outside diameter should the blank be turned?",
+    "options": [
+      "$5.125\\text{ in}$",
+      "$5.250\\text{ in}$",
+      "$5.500\\text{ in}$",
+      "$5.000\\text{ in}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T = 40$, $P_d = 8\\text{ per in}$\nFormula: $D_o = (T + 2)/P_d$\nSubstitution: $D_o = 42/8$\nAnswer: $D_o = 5.250\\text{ in}$\n5.000 in is the pitch diameter. 5.125 in adds one addendum to the diameter instead of two. 5.500 in adds two addenda on each side.",
+    "difficulty": "easy",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Gear blank size",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-295",
+    "question": "What tap drill size suits an M12 $\\times$ 1.75 internal thread by the usual shop rule, drill $=$ nominal diameter minus pitch?",
+    "options": [
+      "$10.25\\text{ mm}$",
+      "$8.50\\text{ mm}$",
+      "$9.73\\text{ mm}$",
+      "$11.13\\text{ mm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 12\\text{ mm}$, $p = 1.75\\text{ mm}$\nFormula: tap drill $= D - p$\nSubstitution: $12 - 1.75$\nAnswer: $10.25\\text{ mm}$\n8.50 mm subtracts twice the pitch. 11.13 mm subtracts half the pitch, leaving almost no thread. 9.73 mm subtracts about 1.3 pitches, near the root size, which overloads the tap.",
+    "difficulty": "easy",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Tap drill size",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "mdsp-296",
+    "question": "A grinding wheel is marked A 46 K 5 V. What does the letter K tell the machinist?",
+    "options": [
+      "The bond type, or material that cements the abrasive grains together",
+      "The structure, or spacing of the abrasive grains through the wheel",
+      "The grade, or strength with which the bond holds the abrasive grains",
+      "The grain size, or screen number of the abrasive used in the wheel"
+    ],
+    "answer": 2,
+    "explanation": "The marking reads abrasive (A, aluminium oxide), grain size (46), grade (K), structure (5) and bond (V, vitrified). The grade letter runs from soft to hard toward Z.\nStructure is the number after the grade. Grain size is 46. The bond type is the final letter V.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Grinding wheel marking",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-297",
+    "question": "A shop wants to use climb (down) milling on an old knee-type machine. What must be checked first?",
+    "options": [
+      "That the spindle speed is halved to stop the teeth from rubbing",
+      "That the cutter turns so each tooth enters at zero chip thickness",
+      "That the table is fed against the direction the cutter teeth move",
+      "That backlash in the table feed screw is taken up or eliminated"
+    ],
+    "answer": 3,
+    "explanation": "In climb milling the cutter pulls the work in the feed direction; with slack in the screw the table is snatched forward, breaking teeth or spoiling the part.\nZero entering thickness and feeding against the teeth describe conventional (up) milling. Halving speed does not stop the table being pulled.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Up and down milling",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-298",
+    "question": "Which oxy-acetylene flame setting is normally used to weld brass, and why?",
+    "options": [
+      "Slightly oxidizing, because an oxide film limits the loss of zinc as fume",
+      "Carburizing, because the extra carbon dissolves into the copper and hardens it",
+      "Strongly carburizing, because a cooler flame keeps the brass from ever melting",
+      "Neutral, because any excess gas would make the zinc melt before the copper"
+    ],
+    "answer": 0,
+    "explanation": "A little excess oxygen forms a film of oxide on the weld pool that holds back the zinc, which would otherwise boil off and leave porosity and fumes.\nCarbon does not harden brass this way and a carburizing flame gives porous welds. A neutral flame is the choice for most steel but lets zinc vaporize from brass. Welding requires melting, so keeping the metal solid is not an aim.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Gas welding flames",
+    "category": "theory"
+  },
+  {
+    "id": "mdsp-299",
+    "question": "A $2.5\\text{ mm}$ pitch single-start thread is cut on a lathe with a $6\\text{ mm}$ pitch single-start lead screw using the compound train shown: A (on the spindle) drives B, and C (on B's shaft) drives D (on the lead screw). With A = 30, B = 60 and C = 50 teeth, how many teeth must D have?",
+    "options": [
+      "$60$",
+      "$144$",
+      "$240$",
+      "$72$"
+    ],
+    "answer": 0,
+    "explanation": "Given: thread pitch $2.5\\text{ mm}$, lead screw pitch $6\\text{ mm}$, $A = 30$, $B = 60$, $C = 50$\nFormula: $\\dfrac{A}{B}\\cdot\\dfrac{C}{D} = \\dfrac{\\text{thread lead}}{\\text{screw lead}}$\nSubstitution: $\\dfrac{30}{60}\\cdot\\dfrac{50}{D} = \\dfrac{2.5}{6}$\nAnswer: $D = 60$ teeth\n72 treats it as a simple train from A to D. 144 takes B as the only driver of D. 240 inverts the first pair, using B/A.",
+    "difficulty": "hard",
+    "topic": "Shop machinery and shop practice",
+    "reference": "Change gears for thread cutting",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "machine",
+      "layout": {
+        "kind": "gears",
+        "gears": [
+          {
+            "size": 30,
+            "label": "A: 30T"
+          },
+          {
+            "size": 60,
+            "label": "B: 60T"
+          },
+          {
+            "size": 50,
+            "label": "C: 50T",
+            "onShaft": true
+          },
+          {
+            "size": 60,
+            "label": "D = ?"
+          }
+        ]
+      },
+      "caption": "Change-gear train"
+    }
+  },
+  {
+    "id": "mdsp-300",
+    "question": "A guard on a driven machine in a plant must come off so that an adjustment can be made. Which practice agrees with the DOLE Occupational Safety and Health Standards?",
+    "options": [
+      "Keep the machine running behind a rope barrier while the guard is off",
+      "Leave the guard off after adjusting, provided a warning sign is posted",
+      "Remove the guard while running slowly, and refit it at the end of the shift",
+      "Stop the machine, remove the guard for the work, and refit it before use"
+    ],
+    "answer": 3,
+    "explanation": "Guards are removed only for repair or adjustment, with the machine stopped, and are put back before the machine is used again.\nSlow running still exposes moving parts. A sign or a rope barrier does not replace the guard, and leaving it off until later lets the machine be used unguarded.",
+    "difficulty": "medium",
+    "topic": "Shop machinery and shop practice",
+    "reference": "PME-111 (OSHS Rule 1202.02)",
+    "category": "theory"
+  }
+]
