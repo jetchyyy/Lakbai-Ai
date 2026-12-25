@@ -1,0 +1,355 @@
+[
+  {
+    "id": "ippe-b02-051",
+    "question": "An air compressor draws $900\\text{ m}^3/\\text{h}$ of humid air at $101.325\\text{ kPa}$ absolute, $32^\\circ\\text{C}$ and $75\\%$ relative humidity. The air leaves the intercooler saturated at $300\\text{ kPa}$ absolute and $35^\\circ\\text{C}$. Saturation pressures are $4.759\\text{ kPa}$ at $32^\\circ\\text{C}$ and $5.627\\text{ kPa}$ at $35^\\circ\\text{C}$; take $R_{air} = 0.287\\text{ kJ/kg}\\cdot\\text{K}$. How much water condenses in the intercooler?",
+    "options": [
+      "$11.3\\text{ kg/h}$",
+      "$10.9\\text{ kg/h}$",
+      "$18.9\\text{ kg/h}$",
+      "$10.3\\text{ kg/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $V = 900\\text{ m}^3/\\text{h}$ at $101.325\\text{ kPa}$, $32^\\circ\\text{C}$, $\\phi = 0.75$; outlet saturated at $300\\text{ kPa}$, $35^\\circ\\text{C}$\nFormula: $m_a = \\dfrac{(P - p_v)V}{R T}$; $\\omega = 0.622\\dfrac{p_v}{P - p_v}$; $m_w = m_a(\\omega_1 - \\omega_2)$\nSubstitution: $p_{v1} = 0.75(4.759) = 3.569\\text{ kPa}$, $m_a = 1004.7\\text{ kg/h}$, $\\omega_1 = 0.02271$, $\\omega_2 = 0.622(5.627)/(300 - 5.627) = 0.01189$\nAnswer: $m_w = 10.9\\text{ kg/h}$\n10.3 divides by the total pressure instead of the dry air pressure in both humidity ratios. 11.3 takes all of the inlet volume as dry air at the total pressure. 18.9 treats the inlet air as saturated.",
+    "difficulty": "medium",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Psychrometrics: humidity ratio at total pressure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-052",
+    "question": "A boiler burns $2{,}400\\text{ kg/h}$ of coal with an air-fuel ratio of $14.5$ by mass. The coal has $12\\%$ ash, all of which is removed before the chimney. The flue gas enters the chimney base at $240^\\circ\\text{C}$ and cools along the height to $180^\\circ\\text{C}$ at the top. Treat the gas as air ($R = 0.287\\text{ kJ/kg}\\cdot\\text{K}$) at $101.325\\text{ kPa}$. What top inside diameter keeps the gas velocity leaving the chimney at $9.0\\text{ m/s}$?",
+    "options": [
+      "$1.36\\text{ m}$",
+      "$1.33\\text{ m}$",
+      "$1.41\\text{ m}$",
+      "$1.45\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $m_f = 2{,}400\\text{ kg/h}$, $A/F = 14.5$, ash $= 0.12$, exit $180^\\circ\\text{C}$, $v = 9.0\\text{ m/s}$\nFormula: $m_g = m_f(A/F + 1 - \\text{ash})$; $\\rho = P/(RT)$ at the exit; $D = \\sqrt{4 m_g/(\\pi \\rho v)}$\nSubstitution: $m_g = 2400(15.38)/3600 = 10.25\\text{ kg/s}$, $\\rho = 101.325/(0.287 \\times 453.15) = 0.7791\\text{ kg/m}^3$, $Q = 13.16\\text{ m}^3/\\text{s}$, $A = 1.462\\text{ m}^2$\nAnswer: $D = 1.36\\text{ m}$\n1.41 uses the average of the inlet and outlet temperatures. 1.45 uses the inlet temperature. 1.33 takes the gas mass as the air alone, leaving out the burned part of the coal.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Chimney sizing from mass flow and gas density at the point of interest",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-053",
+    "question": "A speed loop uses a PI controller, $u = u_0 + K_p\\left(e + \\dfrac{1}{T_i}\\int e\\,dt\\right)$, with a tachometer as the feedback element. With $K_p = 2.5$ and $T_i = 8\\text{ s}$, the output is steady at $40\\%$ and the error is zero. For a test, the error is then stepped to $+6\\%$ and held there (feedback loop opened). What is the controller output $12\\text{ s}$ after the step?",
+    "options": [
+      "$62.5\\%$",
+      "$55.0\\%$",
+      "$64.0\\%$",
+      "$77.5\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $u_0 = 40\\%$, $K_p = 2.5$, $T_i = 8\\text{ s}$, $e = 6\\%$, $t = 12\\text{ s}$\nFormula: $u = u_0 + K_p e + \\dfrac{K_p}{T_i} e t$\nSubstitution: $u = 40 + 2.5(6) + (2.5/8)(6)(12) = 40 + 15 + 22.5$\nAnswer: $u = 77.5\\%$\n55.0 stops at the proportional jump. 62.5 adds the integral ramp but leaves out the proportional jump. 64.0 leaves the gain out of the integral term, adding only $e t/T_i = 9\\%$.",
+    "difficulty": "hard",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "PI control action: proportional step plus integral ramp",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "block",
+      "caption": "Speed control with PI controller",
+      "nodes": [
+        {
+          "id": "R",
+          "kind": "input",
+          "at": [
+            0,
+            1
+          ],
+          "label": "Set speed"
+        },
+        {
+          "id": "s",
+          "kind": "sum",
+          "at": [
+            1.5,
+            1
+          ]
+        },
+        {
+          "id": "C",
+          "kind": "block",
+          "at": [
+            3,
+            1
+          ],
+          "label": "PI: Kp = 2.5, Ti = 8 s"
+        },
+        {
+          "id": "M",
+          "kind": "block",
+          "at": [
+            5,
+            1
+          ],
+          "label": "Drive"
+        },
+        {
+          "id": "p",
+          "kind": "pickoff",
+          "at": [
+            6.2,
+            1
+          ]
+        },
+        {
+          "id": "Y",
+          "kind": "output",
+          "at": [
+            7.2,
+            1
+          ],
+          "label": "Speed"
+        },
+        {
+          "id": "H",
+          "kind": "block",
+          "at": [
+            3,
+            0
+          ],
+          "label": "Tachometer"
+        }
+      ],
+      "links": [
+        {
+          "from": "R",
+          "to": "s",
+          "sign": "+"
+        },
+        {
+          "from": "s",
+          "to": "C",
+          "label": "e"
+        },
+        {
+          "from": "C",
+          "to": "M",
+          "label": "u"
+        },
+        {
+          "from": "M",
+          "to": "p"
+        },
+        {
+          "from": "p",
+          "to": "Y"
+        },
+        {
+          "from": "p",
+          "to": "H",
+          "route": "vh"
+        },
+        {
+          "from": "H",
+          "to": "s",
+          "sign": "-"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-054",
+    "question": "A large auditorium in a humid climate has a full audience, so its latent load is high and its sensible heat ratio is low. It also sits partly filled for long periods. The designer compares a constant-volume system with reheat against a variable air volume (VAV) system. Which is the sounder judgment?",
+    "options": [
+      "VAV, because low airflow raises the supply velocity at the diffusers and so improves the mixing of air in the occupied zone",
+      "Constant volume with reheat, because cutting VAV airflow at part load can let room humidity and air distribution suffer",
+      "VAV, because throttling the airflow at part load automatically raises moisture removal by the same share as sensible cooling",
+      "Constant volume with reheat, because reheating the supply air removes more moisture from it than the cooling coil alone does"
+    ],
+    "answer": 1,
+    "explanation": "Constant volume with reheat keeps full air circulation while the coil stays cold enough to remove moisture; reheat then prevents overcooling. A VAV box throttles on room dry-bulb temperature, so when the sensible load falls it delivers less dry air even though the latent load may remain, and the room humidity can climb while diffusers dump cold air at low throw. Reheat adds no moisture removal because the humidity ratio is unchanged by heating. Throttling does not scale latent capacity to match the room. Lower airflow lowers, not raises, the diffuser velocity.",
+    "difficulty": "medium",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Air conditioning system selection: CAV with reheat and VAV",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-055",
+    "question": "In the diesel plant cooling system shown, the engine jacket water circulates in a closed loop and gives its heat to raw water in a heat exchanger. Why is treated water kept in the jacket loop instead of sending hard raw water through the engine?",
+    "options": [
+      "Hard water has a much lower specific heat than treated water, so the jacket pump could not move enough heat",
+      "Hard water would mix into the lube oil through the liner walls, thinning the oil film on the main bearings",
+      "Hard water would leave scale on the hot liners and heads, blocking heat flow until they overheat and may crack",
+      "Hard water has a much lower boiling point than treated water, so it would flash to steam in the jacket at once"
+    ],
+    "answer": 2,
+    "explanation": "Dissolved calcium and magnesium salts come out of solution on hot surfaces and form an insulating scale on liners and cylinder heads, so the metal runs hot and can crack; a closed loop with treated water needs little make-up and stays clean, while the raw water fouls only the exchanger, which can be cleaned. Hardness does not lower the boiling point or change the specific heat by much. Water does not pass through sound liner walls into the oil.",
+    "difficulty": "easy",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Diesel engine cooling water treatment",
+    "category": "theory",
+    "figure": {
+      "type": "plant",
+      "caption": "Closed jacket water loop with raw water cooling",
+      "parts": [
+        {
+          "id": "E",
+          "kind": "engine",
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "X",
+          "kind": "heat-exchanger",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Heat exchanger"
+        },
+        {
+          "id": "P",
+          "kind": "pump",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "i",
+          "kind": "in",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Raw water in"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            3,
+            2
+          ],
+          "label": "Raw water out"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "E",
+          "to": "X",
+          "state": "hot jacket water"
+        },
+        {
+          "from": "X",
+          "to": "P",
+          "route": "vh"
+        },
+        {
+          "from": "P",
+          "to": "E"
+        },
+        {
+          "from": "i",
+          "to": "X"
+        },
+        {
+          "from": "X",
+          "to": "o",
+          "route": "vh"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-b02-056",
+    "question": "A plant is ordering fittings for the ammonia cylinders it handles. Under the DOLE Occupational Safety and Health Standards, which material must not be used on the fittings of ammonia cylinders?",
+    "options": [
+      "Stainless steel, since ammonia with moisture makes it brittle",
+      "Carbon steel and iron, since ammonia with moisture attacks them",
+      "Nickel steel, since ammonia with moisture dissolves the nickel",
+      "Copper and its alloys, since ammonia with moisture attacks them"
+    ],
+    "answer": 3,
+    "explanation": "The rule bars copper and copper alloys, such as brass and bronze, on ammonia cylinder fittings, because moist ammonia corrodes them and can cause cracking and leaks. Carbon steel and iron are the usual materials for ammonia service, and stainless steel is also suitable. Nickel steel is not the material the rule prohibits.",
+    "difficulty": "easy",
+    "topic": "Safety, environment, controls and electrical machines",
+    "reference": "PME-062 (OSHS Rule 1178.04)",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-057",
+    "question": "Successive oil analysis reports of a diesel engine show silicon rising first and iron rising after it. Viscosity, flash point, sodium and potassium stay normal. What is the most sensible diagnosis and first action?",
+    "options": [
+      "The oil's additive pack is used up; change to an oil of higher base number and keep the same interval",
+      "Coolant is leaking into the oil; pressure test the cooling system and liner seals, then renew the oil",
+      "Dirt is getting in with the intake air; check the air filter and intake joints for leaks, then renew the oil",
+      "Fuel is diluting the lube oil; check the injectors and fuel pump seals for leaks, then renew the oil"
+    ],
+    "answer": 2,
+    "explanation": "Silicon is the usual mark of airborne dust, and the later rise of iron shows the abrasive is wearing liners and rings, so find the intake leak or bad filter first and then change the oil. Fuel dilution would lower viscosity and flash point. A coolant leak would show sodium or potassium from the inhibitors. Additive depletion would not raise silicon.",
+    "difficulty": "easy",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Used oil analysis: wear metals and contaminants",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-058",
+    "question": "A surface condenser receives $60{,}000\\text{ kg/h}$ of steam. The steam (leak-free condensate) carries $0.8\\text{ ppm}$ of dissolved solids, the condensate leaving the hotwell carries $4.2\\text{ ppm}$, and the cooling water carries $1{,}850\\text{ ppm}$. What is the rate of cooling water leaking into the condensate?",
+    "options": [
+      "$162\\text{ kg/h}$",
+      "$136\\text{ kg/h}$",
+      "$26.0\\text{ kg/h}$",
+      "$111\\text{ kg/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $m_s = 60{,}000\\text{ kg/h}$, $c_s = 0.8$, $c = 4.2$, $c_w = 1{,}850\\text{ ppm}$\nFormula: solids balance $m_s c_s + L c_w = (m_s + L)c$, so $L = \\dfrac{m_s(c - c_s)}{c_w - c}$\nSubstitution: $L = 60000(3.4)/1845.8$\nAnswer: $L = 111\\text{ kg/h}$\n136 ignores the solids already in the steam. 162 adds the steam's solids to the condensate reading instead of subtracting them. 26.0 puts only the steam's 0.8 ppm in the numerator.",
+    "difficulty": "medium",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Mass and dissolved solids balance on a surface condenser",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-059",
+    "question": "The table gives the cooling loads of three rooms served by one chilled water plant.\nRoom A: $44\\text{ kW}$ at 10 h, $30\\text{ kW}$ at 14 h, $20\\text{ kW}$ at 16 h\nRoom B: $18\\text{ kW}$ at 10 h, $36\\text{ kW}$ at 14 h, $48\\text{ kW}$ at 16 h\nRoom C: $30\\text{ kW}$ at 10 h, $40\\text{ kW}$ at 14 h, $34\\text{ kW}$ at 16 h\nA ventilation load of $14\\text{ kW}$ is constant through these hours, and pump and pipe heat gain adds $5\\%$ to the total. Sizing for the block load, what chiller capacity is needed?",
+    "options": [
+      "$126\\text{ kW}$",
+      "$122\\text{ kW}$",
+      "$111\\text{ kW}$",
+      "$153\\text{ kW}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: hourly room loads; ventilation $14\\text{ kW}$; gains $5\\%$\nFormula: block load = largest simultaneous sum; capacity $= 1.05(\\text{block} + \\text{ventilation})$\nSubstitution: sums are $92$ at 10 h, $106$ at 14 h, $102\\text{ kW}$ at 16 h; capacity $= 1.05(106 + 14)$\nAnswer: $126\\text{ kW}$\n153 adds the three room peaks $(44 + 48 + 40 = 132)$, although they occur at different hours. 122 takes 16 h, the hour of the largest single room load. 111 leaves out the ventilation load.",
+    "difficulty": "hard",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Cooling load: block load and diversity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-060",
+    "question": "A $12\\text{ m}^2$ wall has, from inside to outside: $16\\text{ mm}$ gypsum board ($k = 0.16$), a $90\\text{ mm}$ cavity and $12\\text{ mm}$ plywood ($k = 0.12$). The cavity is filled with insulation ($k = 0.040$) crossed by steel stud webs ($k = 50$) as drawn; neglect the stud flanges. The film coefficients are $8\\text{ W/m}^2\\cdot\\text{K}$ inside and $20\\text{ W/m}^2\\cdot\\text{K}$ outside, and all $k$ values are in $\\text{W/m}\\cdot\\text{K}$. Treat the web and insulation as parallel paths between isothermal cavity faces. What heat flows through the wall for a $12\\text{ K}$ air temperature difference?",
+    "options": [
+      "$380\\text{ W}$",
+      "$192\\text{ W}$",
+      "$250\\text{ W}$",
+      "$54.9\\text{ W}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: web $1.6\\text{ mm}$ per $400\\text{ mm}$ bay, so $f = 0.004$; $A = 12\\text{ m}^2$; $\\Delta T = 12\\text{ K}$\nFormula: cavity $\\dfrac{1}{R_c} = \\dfrac{f k_s}{L} + \\dfrac{(1-f)k_i}{L}$; then $q = \\dfrac{A\\,\\Delta T}{1/h_i + \\Sigma R + 1/h_o}$\nSubstitution: $1/R_c = [0.004(50) + 0.996(0.040)]/0.090 = 2.665$, $R_c = 0.375\\text{ m}^2\\cdot\\text{K/W}$; $R_{total} = 0.125 + 0.100 + 0.375 + 0.100 + 0.050 = 0.750$\nAnswer: $q = 12(12)/0.750 = 192\\text{ W}$\n380 uses the plain mean of the two conductivities, ignoring how little area the web covers. 54.9 ignores the steel web. 250 leaves out the two air films.",
+    "difficulty": "hard",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Conduction through series and parallel thermal resistances",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "rect",
+        "b": 400,
+        "h": 90
+      },
+      "material": "plain",
+      "caption": "One 400 mm bay of the cavity: steel web 1.6 mm thick, the rest insulation"
+    }
+  }
+]
