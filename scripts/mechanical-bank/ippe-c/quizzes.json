@@ -852,5 +852,1093 @@
     "topic": "Piping, draft systems, lubrication and foundations",
     "reference": "Vibration isolation of foundations",
     "category": "theory"
+  },
+  {
+    "id": "ippe-190",
+    "question": "A rotary dryer takes $2{,}000\\text{ kg/h}$ of wet material at $35\\%$ moisture and delivers it at $8\\%$ moisture, both on the wet basis. How much water does it remove?",
+    "options": [
+      "$540\\text{ kg/h}$",
+      "$587\\text{ kg/h}$",
+      "$351\\text{ kg/h}$",
+      "$1\\,413\\text{ kg/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F = 2\\,000\\text{ kg/h}$, $M_1 = 35\\%$, $M_2 = 8\\%$ (wet basis)\nFormula: dry solid constant: $P = F(1 - M_1)/(1 - M_2)$; water $= F - P$\nSubstitution: $P = 2000(0.65)/0.92 = 1413.0$\nAnswer: water removed $= 587\\text{ kg/h}$\n$540$ kg/h subtracts the two wet-basis percentages of the feed. $351$ kg/h applies that difference to the dry solid. $1,413$ kg/h is the product leaving the dryer.",
+    "difficulty": "easy",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Moisture balance, wet basis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "i",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Wet feed"
+        },
+        {
+          "id": "d",
+          "kind": "box",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Rotary dryer"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Product 8%"
+        },
+        {
+          "id": "w",
+          "kind": "out",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Water"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "i",
+          "to": "d",
+          "state": "35%"
+        },
+        {
+          "from": "d",
+          "to": "o"
+        },
+        {
+          "from": "d",
+          "to": "w"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-191",
+    "question": "A copra dryer must deliver $1{,}500\\text{ kg}$ of dried copra at $6\\%$ moisture from fresh meat at $45\\%$ moisture, both wet basis. How much fresh meat must be charged?",
+    "options": [
+      "$2\\,564\\text{ kg}$",
+      "$2\\,727\\text{ kg}$",
+      "$2\\,052\\text{ kg}$",
+      "$1\\,410\\text{ kg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $P = 1\\,500\\text{ kg}$ at $6\\%$; feed at $45\\%$ (wet basis)\nFormula: $F(1 - 0.45) = P(1 - 0.06)$\nSubstitution: $F = 1500(0.94)/0.55$\nAnswer: $F = 2,564\\text{ kg}$\n$2,727$ kg treats the whole product as dry solid. $2,052$ kg reads both moistures as dry-basis regain. $1,410$ kg is the bone-dry solid alone.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Moisture balance, wet basis",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-192",
+    "question": "A $250\\text{ kg}$ bale of fibre has a regain of $12\\%$ (dry basis). It is dried until the regain is $4\\%$. What mass of water is removed?",
+    "options": [
+      "$20.00\\text{ kg}$",
+      "$19.23\\text{ kg}$",
+      "$17.86\\text{ kg}$",
+      "$22.73\\text{ kg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $m = 250\\text{ kg}$, $R_1 = 0.12$, $R_2 = 0.04$\nFormula: bone-dry mass $B = m/(1 + R_1)$; water $= B(R_1 - R_2)$\nSubstitution: $B = 250/1.12 = 223.21\\text{ kg}$; $223.21(0.08)$\nAnswer: $17.86\\text{ kg}$\n$20.00$ kg applies the regain difference to the whole bale. $19.23$ kg finds the dry mass with the final regain. $22.73$ kg treats $12\\%$ as a wet-basis moisture.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Regain (dry basis)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-193",
+    "question": "A convection dryer must carry off $420\\text{ kg/h}$ of water. Ambient air enters the heater with a humidity ratio of $0.012\\text{ kg/kg}$ dry air and specific volume $0.875\\text{ m}^3/\\text{kg}$ dry air, and leaves the dryer at $0.040\\text{ kg/kg}$. What volume of ambient air must the fan draw?",
+    "options": [
+      "$15\\,000\\text{ m^3/h}$",
+      "$9\\,188\\text{ m^3/h}$",
+      "$13\\,125\\text{ m^3/h}$",
+      "$30\\,625\\text{ m^3/h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: water $420\\text{ kg/h}$, $\\omega_1 = 0.012$, $\\omega_2 = 0.040$, $v_1 = 0.875$\nFormula: $\\dot m_a = \\dot m_w/(\\omega_2 - \\omega_1)$; $\\dot V = \\dot m_a v_1$\nSubstitution: $\\dot m_a = 420/0.028 = 15,000\\text{ kg/h}$; $\\dot V = 15000(0.875)$\nAnswer: $\\dot V = 13,125\\text{ m}^3/\\text{h}$\n$15,000$ is the dry air mass, with the specific volume left out. $9,188$ ignores the moisture already in the air. $30,625$ divides by the inlet humidity only.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Air requirement of a dryer",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "a",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Ambient air"
+        },
+        {
+          "id": "f",
+          "kind": "fan",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "h",
+          "kind": "heater",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "d",
+          "kind": "box",
+          "at": [
+            3,
+            0
+          ],
+          "label": "Dryer"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Exhaust"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "a",
+          "to": "f",
+          "state": "0.012"
+        },
+        {
+          "from": "f",
+          "to": "h"
+        },
+        {
+          "from": "h",
+          "to": "d"
+        },
+        {
+          "from": "d",
+          "to": "o",
+          "state": "0.040"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-194",
+    "question": "Air is heated from state 1 ($h_1 = 71.1$) to state 2 ($h_2 = 133.2\\text{ kJ/kg}$ dry air) at a constant humidity ratio of $0.016$, then dries the load to state 3, where the humidity ratio is $0.034\\text{ kg/kg}$. What heater duty is needed to evaporate $200\\text{ kg/h}$ of water?",
+    "options": [
+      "$191.7\\text{ kW}$",
+      "$101.5\\text{ kW}$",
+      "$411.1\\text{ kW}$",
+      "$186.3\\text{ kW}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $h_1 = 71.1$, $h_2 = 133.2$, $\\omega_1 = 0.016$, $\\omega_3 = 0.034$, $\\dot m_w = 200\\text{ kg/h}$\nFormula: $\\dot m_a = \\dot m_w/(\\omega_3 - \\omega_1)$; $Q = \\dot m_a(h_2 - h_1)$\nSubstitution: $\\dot m_a = 11111\\text{ kg/h}$; $Q = 11111(62.1)/3600$\nAnswer: $Q = 191.7\\text{ kW}$\n$101.5$ kW divides by the exit humidity instead of the pickup. $411.1$ kW omits the enthalpy already in the entering air. $186.3$ kW heats the dry air only, leaving out its vapour.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Dryer heater duty on the psychrometric chart",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "psychro",
+      "states": [
+        {
+          "id": "1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "id": "2",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "id": "3",
+          "x": 5.5,
+          "y": 6.5
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2",
+          "label": "Heater"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "label": "Dryer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-195",
+    "question": "A dryer takes $1{,}000\\text{ kg/h}$ of wet solid at $20\\%$ moisture and $30^\\circ\\text{C}$ and discharges it at $5\\%$ moisture (both wet basis) and $80^\\circ\\text{C}$. The dry solid has $c = 1.5$ and water $c = 4.19\\text{ kJ/kg}\\cdot\\text{K}$. The evaporated water leaves as vapour with $h = 2{,}650\\text{ kJ/kg}$; liquid water at $30^\\circ\\text{C}$ has $h = 125.7$. Neglecting losses, what heat rate must be supplied?",
+    "options": [
+      "$110.7\\text{ kW}$",
+      "$124.8\\text{ kW}$",
+      "$19.1\\text{ kW}$",
+      "$129.8\\text{ kW}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: feed $1\\,000\\text{ kg/h}$ at $20\\%$, so dry solid $800\\text{ kg/h}$; product at $5\\%$\nFormula: $Q = m_s c_s\\Delta T + m_{w,ret}c_w\\Delta T + m_{ev}(h_v - h_{f,30})$\nSubstitution: product $= 842.1$, evaporated $= 157.9$, retained water $= 42.1\\text{ kg/h}$; $\\Delta T = 50\\text{ K}$\nAnswer: $Q = 129.8\\text{ kW}$\n$110.7$ kW counts only the evaporation. $124.8$ kW subtracts the two wet-basis percentages to get $150\\text{ kg/h}$ evaporated. $19.1$ kW is only the sensible heating of the product.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Dryer heat balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "i",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Feed 30°C"
+        },
+        {
+          "id": "d",
+          "kind": "box",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Dryer"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Product 80°C"
+        },
+        {
+          "id": "q",
+          "kind": "in",
+          "at": [
+            2,
+            -1
+          ],
+          "label": "Q = ?"
+        },
+        {
+          "id": "v",
+          "kind": "out",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Vapour"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "i",
+          "to": "d"
+        },
+        {
+          "from": "d",
+          "to": "o"
+        },
+        {
+          "from": "q",
+          "to": "d"
+        },
+        {
+          "from": "d",
+          "to": "v"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-196",
+    "question": "The coils of a dryer use saturated steam at $600\\text{ kPa}$ absolute ($h_{fg} = 2{,}085.6\\text{ kJ/kg}$), leaving as saturated liquid. The process takes $520{,}000\\text{ kJ/h}$, and $15\\%$ of the heat given up by the steam is lost to the surroundings. What steam flow is needed?",
+    "options": [
+      "$249.3\\text{ kg/h}$",
+      "$293.3\\text{ kg/h}$",
+      "$286.7\\text{ kg/h}$",
+      "$222.0\\text{ kg/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $Q_u = 520\\,000\\text{ kJ/h}$, loss $15\\%$ of the steam heat, $h_{fg} = 2\\,085.6$\nFormula: $\\dot m_s h_{fg}(1 - 0.15) = Q_u$\nSubstitution: $\\dot m_s = 520000/(0.85 \\times 2085.6)$\nAnswer: $\\dot m_s = 293.3\\text{ kg/h}$\n$249.3$ kg/h neglects the loss. $286.7$ kg/h adds $15\\%$ of the useful heat, not $15\\%$ of the steam heat. $222.0$ kg/h uses the enthalpy of the steam instead of its latent heat.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Steam-heated dryer",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "s",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Steam 600 kPa"
+        },
+        {
+          "id": "h",
+          "kind": "heat-exchanger",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Dryer coils"
+        },
+        {
+          "id": "c",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Condensate"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "s",
+          "to": "h"
+        },
+        {
+          "from": "h",
+          "to": "c"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-197",
+    "question": "A grain dryer removes $300\\text{ kg/h}$ of water and needs $3{,}600\\text{ kJ}$ of heat per kilogram of water removed. Its oil burner is $80\\%$ efficient and the fuel LHV is $42{,}500\\text{ kJ/kg}$. What is the fuel consumption?",
+    "options": [
+      "$31.8\\text{ kg/h}$",
+      "$25.4\\text{ kg/h}$",
+      "$20.3\\text{ kg/h}$",
+      "$21.2\\text{ kg/h}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\dot m_w = 300\\text{ kg/h}$, $3\\,600\\text{ kJ/kg}$ of water, $\\eta = 0.80$, LHV $= 42\\,500$\nFormula: $\\dot m_f = \\dot m_w q_w/(\\eta\\,LHV)$\nSubstitution: $\\dot m_f = 300(3600)/(0.80 \\times 42500)$\nAnswer: $\\dot m_f = 31.8\\text{ kg/h}$\n$25.4$ kg/h ignores burner efficiency. $20.3$ kg/h multiplies by it. $21.2$ kg/h uses a latent heat near $2\\,400\\text{ kJ/kg}$ in place of the dryer heat demand.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Dryer fuel requirement",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "f",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Fuel = ?"
+        },
+        {
+          "id": "b",
+          "kind": "combustor",
+          "at": [
+            1,
+            0
+          ],
+          "label": "Burner"
+        },
+        {
+          "id": "d",
+          "kind": "box",
+          "at": [
+            3,
+            0
+          ],
+          "label": "Grain dryer"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Exhaust"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "f",
+          "to": "b"
+        },
+        {
+          "from": "b",
+          "to": "d",
+          "state": "hot gas"
+        },
+        {
+          "from": "d",
+          "to": "o"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-198",
+    "question": "A tray dryer holds $80\\text{ kg}$ of bone-dry solid with $4\\text{ m}^2$ of drying surface. In the constant-rate period the drying rate is $1.5\\text{ kg/m}^2\\cdot\\text{h}$. How long does it take to dry from $0.60$ to $0.25\\text{ kg}$ water per kg dry solid, if both lie in the constant-rate period?",
+    "options": [
+      "$8.00\\text{ h}$",
+      "$4.67\\text{ h}$",
+      "$18.67\\text{ h}$",
+      "$7.47\\text{ h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $S = 80\\text{ kg}$, $A = 4\\text{ m}^2$, $N = 1.5$, $X_1 = 0.60$, $X_2 = 0.25$\nFormula: $t = S(X_1 - X_2)/(AN)$\nSubstitution: $t = 80(0.35)/(4 \\times 1.5)$\nAnswer: $t = 4.67\\text{ h}$\n$8.00$ h dries all the way to bone dry. $18.67$ h leaves out the surface area. $7.47$ h uses the wet mass in place of the dry solid.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Constant-rate drying time",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-199",
+    "question": "A cooling tower cools water from $42^\\circ\\text{C}$ to $32^\\circ\\text{C}$ when the entering air has a dry bulb of $33^\\circ\\text{C}$ and a wet bulb of $27^\\circ\\text{C}$. What is the tower efficiency (effectiveness)?",
+    "options": [
+      "$33.3\\%$",
+      "$50.0\\%$",
+      "$23.8\\%$",
+      "$66.7\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $t_{in} = 42$, $t_{out} = 32$, $t_{wb} = 27^\\circ\\text{C}$\nFormula: efficiency $=$ range/(range $+$ approach); range $= t_{in} - t_{out}$, approach $= t_{out} - t_{wb}$\nSubstitution: range $= 10$, approach $= 5$; $10/15$\nAnswer: $66.7\\%$\n$33.3\\%$ puts the approach on top. $50.0\\%$ divides approach by range. $23.8\\%$ divides the range by the hot water temperature.",
+    "difficulty": "easy",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower efficiency",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "h",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Water 42°C"
+        },
+        {
+          "id": "t",
+          "kind": "cooling-tower",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "c",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Water 32°C"
+        },
+        {
+          "id": "a",
+          "kind": "in",
+          "at": [
+            2,
+            -1
+          ],
+          "label": "Air wb 27°C"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "h",
+          "to": "t"
+        },
+        {
+          "from": "t",
+          "to": "c"
+        },
+        {
+          "from": "a",
+          "to": "t"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-200",
+    "question": "A tower circulates $500\\text{ m}^3/\\text{h}$ of water through a range of $8\\text{ K}$. All heat leaves by evaporation at $2{,}420\\text{ kJ/kg}$, with water at $1{,}000\\text{ kg/m}^3$ and $c_p = 4.187$. Drift is $0.1\\%$ of circulation and the cycles of concentration are 4, with blowdown taken as $E/(C - 1)$. How much make-up water is needed?",
+    "options": [
+      "$7.42\\text{ m^3/h}$",
+      "$9.23\\text{ m^3/h}$",
+      "$9.73\\text{ m^3/h}$",
+      "$2.81\\text{ m^3/h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\dot V = 500$, range $8\\text{ K}$, drift $0.1\\%$, $C = 4$\nFormula: $E = \\dot m c_p\\Delta T/L$; $B = E/(C - 1)$; make-up $= E + D + B$\nSubstitution: $E = 6.92$, $D = 0.50$, $B = 2.31\\text{ m}^3/\\text{h}$\nAnswer: make-up $= 9.73\\text{ m}^3/\\text{h}$\n$7.42$ leaves out blowdown. $9.23$ leaves out drift. $2.81$ leaves out the evaporation itself.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower make-up water",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "t",
+          "kind": "cooling-tower",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "p",
+          "kind": "pump",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "id": "c",
+          "kind": "condenser",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "m",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Make-up = ?"
+        },
+        {
+          "id": "b",
+          "kind": "out",
+          "at": [
+            1,
+            -1
+          ],
+          "label": "Blowdown"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "m",
+          "to": "t"
+        },
+        {
+          "from": "t",
+          "to": "p"
+        },
+        {
+          "from": "p",
+          "to": "c"
+        },
+        {
+          "from": "c",
+          "to": "t",
+          "route": "hv"
+        },
+        {
+          "from": "t",
+          "to": "b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-201",
+    "question": "A cooling tower receives $900\\text{ gpm}$ of water at $95^\\circ\\text{F}$ and returns it at $85^\\circ\\text{F}$ with the air wet bulb at $78^\\circ\\text{F}$. Heat rejected is $500 \\times \\text{gpm} \\times \\Delta T$ Btu/h and one tower ton is $15{,}000\\text{ Btu/h}$. How many tower tons is it handling?",
+    "options": [
+      "$375\\text{ tons}$",
+      "$210\\text{ tons}$",
+      "$510\\text{ tons}$",
+      "$300\\text{ tons}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $900\\text{ gpm}$, $\\Delta T = 95 - 85 = 10^\\circ\\text{F}$\nFormula: tons $= 500(\\text{gpm})(\\Delta T)/15\\,000$\nSubstitution: $500(900)(10)/15000$\nAnswer: $300$ tower tons\n$375$ tons uses the refrigeration ton of $12\\,000\\text{ Btu/h}$. $210$ tons uses the approach instead of the range. $510$ tons measures the drop down to the wet bulb.",
+    "difficulty": "easy",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower ton",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-202",
+    "question": "A tower cools $80\\text{ kg/s}$ of water from $40^\\circ\\text{C}$ to $30^\\circ\\text{C}$ ($c_p = 4.187$). Air enters with $h_1 = 84.8\\text{ kJ/kg}$ dry air and $\\omega_1 = 0.0206$ and leaves with $h_2 = 130.5$ and $\\omega_2 = 0.0367$. Make-up is not added inside the tower, so the leaving water flow is less by the amount evaporated. What dry air flow is required?",
+    "options": [
+      "$73.3\\text{ kg/s}$",
+      "$25.7\\text{ kg/s}$",
+      "$70.2\\text{ kg/s}$",
+      "$76.7\\text{ kg/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\dot m_w = 80\\text{ kg/s}$, $40$ to $30^\\circ\\text{C}$; air $h$: $84.8$ to $130.5$; $\\omega$: $0.0206$ to $0.0367$\nFormula: $\\dot m_a(h_2 - h_1) = \\dot m_w c(t_1 - t_2) + \\dot m_a(\\omega_2 - \\omega_1)c\\,t_2$\nSubstitution: $\\dot m_a = 80(4.187)(10)/[45.7 - 0.0161(4.187)(30)]$\nAnswer: $\\dot m_a = 76.7\\text{ kg/s}$\n$73.3$ kg/s ignores the water lost to evaporation in the balance. $25.7$ kg/s omits the entering air enthalpy. $70.2$ kg/s gives the evaporation term the wrong sign.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower energy balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "h",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Water 40°C"
+        },
+        {
+          "id": "t",
+          "kind": "cooling-tower",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "c",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Water 30°C"
+        },
+        {
+          "id": "a",
+          "kind": "in",
+          "at": [
+            2,
+            -1
+          ],
+          "label": "Air in: 1"
+        },
+        {
+          "id": "b",
+          "kind": "out",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Air out: 2"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "h",
+          "to": "t"
+        },
+        {
+          "from": "t",
+          "to": "c"
+        },
+        {
+          "from": "a",
+          "to": "t"
+        },
+        {
+          "from": "t",
+          "to": "b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-203",
+    "question": "The curve gives the cold water temperature of a cooling tower against the entering wet bulb at its design load, where the range is $8\\text{ K}$. What is the tower efficiency when the wet bulb is $26^\\circ\\text{C}$?",
+    "options": [
+      "$34.4\\%$",
+      "$20.9\\%$",
+      "$190.5\\%$",
+      "$65.6\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: from the curve, cold water $= 30.2^\\circ\\text{C}$ at $t_{wb} = 26^\\circ\\text{C}$; range $8\\text{ K}$\nFormula: efficiency $=$ range/(range $+$ approach)\nSubstitution: approach $= 30.2 - 26 = 4.2\\text{ K}$; $8/12.2$\nAnswer: $65.6\\%$\n$34.4\\%$ puts the approach on top. $20.9\\%$ divides the range by the hot water temperature. $190.5\\%$ divides range by approach alone.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower performance curve",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Entering wet bulb, °C",
+      "yLabel": "Cold water, °C",
+      "series": [
+        {
+          "points": [
+            [
+              18,
+              25
+            ],
+            [
+              22,
+              27.5
+            ],
+            [
+              26,
+              30.2
+            ],
+            [
+              28,
+              31.7
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 18,
+          "y": 25,
+          "label": "25.0"
+        },
+        {
+          "x": 22,
+          "y": 27.5,
+          "label": "27.5"
+        },
+        {
+          "x": 26,
+          "y": 30.2,
+          "label": "30.2"
+        },
+        {
+          "x": 28,
+          "y": 31.7,
+          "label": "31.7"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-204",
+    "question": "A troughed belt has a full load cross-section of $0.060\\text{ m}^2$ and is run at $75\\%$ of that fill. The bulk density of the material is $800\\text{ kg/m}^3$. What belt speed delivers $180$ metric tons per hour?",
+    "options": [
+      "$1.39\\text{ m/s}$",
+      "$1.04\\text{ m/s}$",
+      "$0.78\\text{ m/s}$",
+      "$5.00\\text{ m/s}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $A = 0.060\\text{ m}^2$, fill $0.75$, $\\rho = 800$, capacity $180\\text{ t/h} = 50\\text{ kg/s}$\nFormula: $\\dot m = \\rho(0.75A)v$\nSubstitution: $v = 50/(800 \\times 0.045)$\nAnswer: $v = 1.39\\text{ m/s}$\n$1.04$ m/s ignores the fill. $0.78$ m/s multiplies the flow by the fill. $5.00$ m/s treats $180\\text{ t/h}$ as $180\\text{ kg/s}$.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Belt conveyor capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-205",
+    "question": "A bucket elevator must lift $60\\text{ t/h}$ of grain with bulk density $720\\text{ kg/m}^3$. Its buckets each hold $4.5\\text{ L}$, are filled to $75\\%$, and are spaced $0.45\\text{ m}$ apart. What chain speed is required?",
+    "options": [
+      "$2.31\\text{ m/s}$",
+      "$3.09\\text{ m/s}$",
+      "$6.86\\text{ m/s}$",
+      "$15.24\\text{ m/s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\dot m = 16.667\\text{ kg/s}$, bucket $4.5\\text{ L}$ at $75\\%$, $\\rho = 720$, spacing $0.45\\text{ m}$\nFormula: mass per bucket $= V_b(\\text{fill})\\rho$; $v = (\\dot m/m_b)s$\nSubstitution: $m_b = 2.43\\text{ kg}$; buckets per second $= 6.859$\nAnswer: $v = 3.09\\text{ m/s}$\n$2.31$ m/s takes the buckets as completely full. $6.86$ is the number of buckets per second, not the speed. $15.24$ divides by the spacing.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Bucket elevator capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-206",
+    "question": "A bucket elevator raises $80\\text{ t/h}$ of material through $30\\text{ m}$. The elevator is $65\\%$ efficient and the motor with its drive is $90\\%$ efficient ($g = 9.81\\text{ m/s}^2$). What is the input power to the motor?",
+    "options": [
+      "$10.06\\text{ kW}$",
+      "$6.54\\text{ kW}$",
+      "$11.18\\text{ kW}$",
+      "$3.83\\text{ kW}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\dot m = 22.22\\text{ kg/s}$, $H = 30\\text{ m}$, $\\eta_e = 0.65$, $\\eta_m = 0.90$\nFormula: $P_{in} = \\dot m gH/(\\eta_e\\eta_m)$\nSubstitution: $\\dot m gH = 6.54\\text{ kW}$; $/(0.65 \\times 0.90)$\nAnswer: $P_{in} = 11.18\\text{ kW}$\n$10.06$ kW stops at the elevator shaft. $6.54$ kW is the lifting power with no losses. $3.83$ kW multiplies by the efficiencies.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Bucket elevator power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-207",
+    "question": "An inclined belt conveyor carries $300$ short tons per hour and raises the load $40\\text{ ft}$. Friction in the loaded and empty runs takes a further $6.5\\text{ hp}$, and the drive is $90\\%$ efficient. What motor power is needed ($1\\text{ hp} = 33{,}000\\text{ ft}\\cdot\\text{lbf/min}$)?",
+    "options": [
+      "$20.7\\text{ hp}$",
+      "$18.6\\text{ hp}$",
+      "$7.2\\text{ hp}$",
+      "$22.3\\text{ hp}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $300$ short tons/h, $H = 40\\text{ ft}$, friction $6.5\\text{ hp}$, $\\eta = 0.90$\nFormula: $P = (\\dot W H/33\\,000 + P_f)/\\eta$\nSubstitution: $\\dot W = 10000\\text{ lbf/min}$; lift $= 12.12\\text{ hp}$\nAnswer: $P = 20.7\\text{ hp}$\n$18.6$ hp ignores the drive efficiency. $7.2$ hp omits lifting the load. $22.3$ hp uses the long ton of $2\\,240\\text{ lb}$.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Inclined belt conveyor power",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-208",
+    "question": "A screw conveyor has a $300\\text{ mm}$ diameter flight with a $250\\text{ mm}$ pitch, turns at $60\\text{ rpm}$ and runs $30\\%$ full. Neglecting slip and the shaft, with a bulk density of $650\\text{ kg/m}^3$, what is its capacity?",
+    "options": [
+      "$41.4\\text{ t/h}$",
+      "$744.3\\text{ t/h}$",
+      "$3.1\\text{ t/h}$",
+      "$12.4\\text{ t/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $D = 0.30\\text{ m}$, pitch $0.25\\text{ m}$, $N = 60\\text{ rpm} = 1\\text{ rev/s}$, fill $0.30$, $\\rho = 650$\nFormula: $\\dot m = (\\pi D^2/4)(\\text{pitch})N(\\text{fill})\\rho$\nSubstitution: $\\dot m = 0.07069(0.25)(1)(0.30)(650) = 3.446\\text{ kg/s}$\nAnswer: $12.4\\text{ t/h}$\n$41.4$ t/h assumes a full trough. $744.3$ t/h uses rpm as revolutions per second. $3.1$ t/h uses the radius as the diameter.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Screw conveyor capacity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-209",
+    "question": "A dilute-phase pneumatic conveyor moves $12\\text{ t/h}$ of pellets with $8\\text{ kg}$ of solids per kg of air. The air density in the $150\\text{ mm}$ line is $1.2\\text{ kg/m}^3$. What is the mean air velocity, neglecting the volume of the solids?",
+    "options": [
+      "$23.6\\text{ m/s}$",
+      "$1257.5\\text{ m/s}$",
+      "$4.9\\text{ m/s}$",
+      "$19.6\\text{ m/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\dot m_s = 3.333\\text{ kg/s}$, loading $8$, $\\rho_a = 1.2$, $D = 0.150\\text{ m}$\nFormula: $\\dot m_a = \\dot m_s/8$; $v = \\dot m_a/(\\rho_a \\pi D^2/4)$\nSubstitution: $\\dot m_a = 0.4167\\text{ kg/s}$; $A = 0.01767\\text{ m}^2$\nAnswer: $v = 19.6\\text{ m/s}$\n$23.6$ m/s omits the air density. $1258$ m/s multiplies by the loading ratio instead of dividing. $4.9$ m/s takes $D$ as the radius.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Pneumatic conveying",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-210",
+    "question": "An evaporator station in a sugar mill receives $50\\text{ t/h}$ of clarified juice at $15^\\circ$ Brix (percent dissolved solids by mass) and discharges syrup at $60^\\circ$ Brix. How much water is evaporated?",
+    "options": [
+      "$12.5\\text{ t/h}$",
+      "$37.5\\text{ t/h}$",
+      "$22.5\\text{ t/h}$",
+      "$7.5\\text{ t/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $F = 50\\text{ t/h}$ at $15\\%$ solids; syrup at $60\\%$ solids\nFormula: solids balance $F(0.15) = S(0.60)$; water $= F - S$\nSubstitution: $S = 50(15/60) = 12.5\\text{ t/h}$\nAnswer: water evaporated $= 37.5\\text{ t/h}$\n$12.5$ t/h is the syrup flow. $22.5$ t/h subtracts the Brix values and applies the difference to the feed. $7.5$ t/h is the dissolved solids flow.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Sugar evaporator balance",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "j",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Juice 15°"
+        },
+        {
+          "id": "e",
+          "kind": "evaporator",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "Syrup 60°"
+        },
+        {
+          "id": "v",
+          "kind": "out",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Vapour = ?"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "j",
+          "to": "e",
+          "state": "50 t/h"
+        },
+        {
+          "from": "e",
+          "to": "s"
+        },
+        {
+          "from": "e",
+          "to": "v"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-211",
+    "question": "A multiple-effect evaporator concentrates $10{,}000\\text{ kg/h}$ of liquor from $10\\%$ to $50\\%$ solids using $3{,}200\\text{ kg/h}$ of live steam. What is the steam economy?",
+    "options": [
+      "$3.12$",
+      "$0.62$",
+      "$2.50$",
+      "$0.40$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $F = 10\\,000$, $x_1 = 0.10$, $x_2 = 0.50$, steam $3\\,200\\text{ kg/h}$\nFormula: economy $=$ water evaporated / live steam\nSubstitution: product $= 2000$; water $= 8000\\text{ kg/h}$\nAnswer: economy $= 2.50$\n$3.12$ divides the feed by the steam. $0.62$ divides the product by the steam. $0.40$ is the steam needed per kilogram evaporated, the inverse.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Evaporator steam economy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-212",
+    "question": "A milk plant has to turn concentrated milk into a free-flowing powder within seconds, without scorching the heat-sensitive solids. Which dryer suits this duty?",
+    "options": [
+      "A tray dryer, which holds the liquid in shallow pans while warm air sweeps over them",
+      "A rotary dryer, which tumbles the material in a slightly inclined cylinder of hot gas",
+      "A tunnel dryer, which moves loaded trucks slowly through a long chamber of hot air",
+      "A spray dryer, which atomizes the liquid into hot gas so that droplets dry in seconds"
+    ],
+    "answer": 3,
+    "explanation": "Atomizing gives an enormous surface, so drying is over in seconds and the powder stays cool while water remains. Tray and tunnel dryers need hours and suit solids in layers. A rotary dryer handles granular solids, not a liquid feed.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Dryer selection",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-213",
+    "question": "In a drying test the rate stays constant for a while and then falls steadily although the air conditions are unchanged. What causes the fall?",
+    "options": [
+      "Water now moves to the surface too slowly, so inner diffusion and capillary flow control the rate",
+      "The air film at the surface has grown so thick that heat can no longer reach the solid at all",
+      "The wet bulb temperature of the air has risen to its dry bulb and drying has nearly stopped",
+      "The surface has cooled below the air dew point so that water begins to condense back on it"
+    ],
+    "answer": 0,
+    "explanation": "Once the surface is no longer continuously wet, the supply of water from inside limits the process, so the rate drops and the surface warms. The air film and wet bulb do not change at constant air conditions, and a drying surface warms rather than cooling below the dew point.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Falling-rate drying",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-214",
+    "question": "A supplier promises to cool the condenser water of a mechanical draft tower down to 24°C when the entering air is at 33°C dry bulb and 27°C wet bulb. How should this promise be judged?",
+    "options": [
+      "It can be met, since the water only needs to stay below the dry bulb of the entering air",
+      "It can be met by enlarging the fill, since a large enough tower reaches any temperature",
+      "It cannot be met, since evaporative cooling cannot take water below the entering wet bulb",
+      "It cannot be met, since a tower cannot cool water by more than five degrees in one pass"
+    ],
+    "answer": 2,
+    "explanation": "The entering wet bulb is the theoretical floor for the leaving water, so 24°C against 27°C is impossible however large the tower. The dry bulb is not the limit, more fill only narrows the approach, and there is no five degree cap on range.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower limits",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-215",
+    "question": "Large power stations often use tall hyperbolic natural draft cooling towers. What moves the air through such a tower?",
+    "options": [
+      "Warm moist air inside is lighter than the outside air, so it rises through the tall shell",
+      "A large fan near the outlet draws the air up through the packing and out at the top",
+      "The falling water drags the surrounding air downward and out through the bottom louvres",
+      "Wind blowing across the narrow throat creates the whole flow without any density change"
+    ],
+    "answer": 0,
+    "explanation": "The density difference between the warm saturated air in the shell and the cooler outside air creates the draft, and the height of the shell multiplies it. A fan would make it mechanical draft. Air flows up, against the water, and wind is only a secondary effect.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Natural draft cooling towers",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-216",
+    "question": "In a rice mill, which order of operations is followed after the paddy has been dried?",
+    "options": [
+      "Cleaning, then dehusking, then paddy separation, then whitening, then grading",
+      "Dehusking, then cleaning, then whitening, then paddy separation, then grading",
+      "Cleaning, then whitening, then dehusking, then grading, then paddy separation",
+      "Whitening, then cleaning, then dehusking, then paddy separation, then grading"
+    ],
+    "answer": 0,
+    "explanation": "Foreign matter is removed first to protect the machines, the husk comes off next, unhulled grain is separated and returned, the bran is then removed by whitening, and the milled rice is graded. The other orders whiten grain still in its husk or dehusk uncleaned paddy.",
+    "difficulty": "easy",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Rice milling sequence",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-217",
+    "question": "In raw cane sugar manufacture, what is the next main step after the clarified juice has been concentrated to syrup in the multiple-effect evaporators?",
+    "options": [
+      "Centrifuging, where the syrup is spun to throw its crystals to the basket",
+      "Liming, where milk of lime is added to settle out the suspended impurities",
+      "Milling, where the syrup is pressed again to recover the sugar left in it",
+      "Vacuum pan boiling, where crystals are seeded and grown from the syrup"
+    ],
+    "answer": 3,
+    "explanation": "Syrup is boiled under vacuum to form and grow crystals. Centrifuging comes after that, separating crystals from molasses. Liming belongs to clarification before evaporation, and milling extracts juice from cane at the very start.",
+    "difficulty": "medium",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Sugar process flow",
+    "category": "theory"
   }
 ]
