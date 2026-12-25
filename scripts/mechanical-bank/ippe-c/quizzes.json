@@ -1,0 +1,856 @@
+[
+  {
+    "id": "ippe-162",
+    "question": "A boiler feed pump suction and discharge run totals $180\\text{ m}$ of pipe with an inside diameter of $100\\text{ mm}$, carrying water at $18\\text{ L/s}$. The Darcy friction factor is $0.020$. Neglect fittings and use $g = 9.81\\text{ m/s}^2$. What is the friction head loss?",
+    "options": [
+      "$9.64\\text{ m}$",
+      "$38.55\\text{ m}$",
+      "$19.28\\text{ m}$",
+      "$4.21\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $Q = 0.018\\text{ m}^3/\\text{s}$, $D = 0.100\\text{ m}$, $L = 180\\text{ m}$, $f = 0.020$\nFormula: $v = Q/(\\pi D^2/4)$; $h_f = f\\dfrac{L}{D}\\dfrac{v^2}{2g}$\nSubstitution: $v = 2.292\\text{ m/s}$; $h_f = 0.020(1800)(2.292^2)/19.62$\nAnswer: $h_f = 9.64\\text{ m}$\n$38.55$ m treats the Darcy factor as a Fanning factor and multiplies by 4. $19.28$ m puts the radius in place of the diameter in $L/D$. $4.21$ m leaves the velocity unsquared.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Darcy-Weisbach equation",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "t",
+          "kind": "tank",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Feed tank"
+        },
+        {
+          "id": "p",
+          "kind": "pump",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "kind": "boiler",
+          "at": [
+            3,
+            0
+          ]
+        }
+      ],
+      "pipes": [
+        {
+          "from": "t",
+          "to": "p"
+        },
+        {
+          "from": "p",
+          "to": "b",
+          "state": "18 L/s"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-163",
+    "question": "A water line of $500\\text{ ft}$ and $6\\text{ in}$ inside diameter carries flow at an average velocity of $8\\text{ ft/s}$. The Fanning friction factor is $0.005$, so $h_f = 4f\\dfrac{L}{D}\\dfrac{V^2}{2g}$ with $g = 32.2\\text{ ft/s}^2$. What is the friction head loss?",
+    "options": [
+      "$4.97\\text{ ft}$",
+      "$1.66\\text{ ft}$",
+      "$19.88\\text{ ft}$",
+      "$9.94\\text{ ft}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $L = 500\\text{ ft}$, $D = 6\\text{ in} = 0.5\\text{ ft}$, $V = 8\\text{ ft/s}$, $f_F = 0.005$\nFormula: $h_f = 4f_F\\dfrac{L}{D}\\dfrac{V^2}{2g}$\nSubstitution: $h_f = 4(0.005)(1000)(8^2/64.4)$\nAnswer: $h_f = 19.88\\text{ ft}$\n$4.97$ ft uses the Fanning factor as if it were the Darcy factor. $1.66$ ft leaves the diameter in inches. $9.94$ ft divides by $4g$ instead of $2g$.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Fanning friction equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-164",
+    "question": "Lubricating oil with a kinematic viscosity of $1.2 \\times 10^{-4}\\text{ m}^2/\\text{s}$ flows at $1.5\\text{ m/s}$ through $40\\text{ m}$ of $50\\text{ mm}$ inside diameter pipe in a turbine lube system. Using $g = 9.81\\text{ m/s}^2$, what is the friction head loss?",
+    "options": [
+      "$2.35\\text{ m}$",
+      "$9.39\\text{ m}$",
+      "$5.80\\text{ m}$",
+      "$6.26\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\nu = 1.2 \\times 10^{-4}\\text{ m}^2/\\text{s}$, $V = 1.5\\text{ m/s}$, $L = 40\\text{ m}$, $D = 0.050\\text{ m}$\nFormula: $Re = VD/\\nu$; for laminar flow $f = 64/Re$ (Darcy); $h_f = f(L/D)V^2/2g$\nSubstitution: $Re = 625$, so $f = 0.1024$; $h_f = 0.1024(800)(1.5^2/19.62)$\nAnswer: $h_f = 9.39\\text{ m}$\n$2.35$ m uses the Fanning form $16/Re$ in the Darcy equation. $5.80$ m applies the turbulent Blasius factor to laminar flow. $6.26$ m leaves the velocity unsquared.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Laminar pipe flow",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-165",
+    "question": "A $75\\text{ mm}$ inside diameter line has $60\\text{ m}$ of straight pipe, four elbows ($L_e/D = 30$ each), two gate valves ($L_e/D = 8$ each) and one globe valve ($L_e/D = 340$). Water moves at $2.0\\text{ m/s}$ and the Darcy friction factor is $0.022$. With $g = 9.81\\text{ m/s}^2$, what is the total friction head loss?",
+    "options": [
+      "$5.72\\text{ m}$",
+      "$3.59\\text{ m}$",
+      "$5.28\\text{ m}$",
+      "$4.20\\text{ m}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D = 0.075\\text{ m}$, $L = 60\\text{ m}$, $f = 0.022$, $V = 2.0\\text{ m/s}$\nFormula: $L_{total} = L + \\Sigma(L_e/D)D$; $h_f = f(L_{total}/D)V^2/2g$\nSubstitution: $\\Sigma L_e/D = 4(30) + 2(8) + 340 = 476$; $L_{total} = 60 + 476(0.075) = 95.7\\text{ m}$\nAnswer: $h_f = 5.72\\text{ m}$\n$3.59$ m ignores all fittings. $5.28$ m counts only one fitting of each kind. $4.20$ m leaves out the globe valve.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Equivalent length method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-166",
+    "question": "A steam main carries $5{,}400\\text{ kg/h}$ of saturated steam at $1{,}000\\text{ kPa}$ absolute, with a specific volume of $0.1943\\text{ m}^3/\\text{kg}$. The velocity is to be $30\\text{ m/s}$. What inside diameter is required?",
+    "options": [
+      "$572\\text{ mm}$",
+      "$56\\text{ mm}$",
+      "$111\\text{ mm}$",
+      "$99\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\dot m = 5400/3600 = 1.5\\text{ kg/s}$, $v_s = 0.1943\\text{ m}^3/\\text{kg}$, $V = 30\\text{ m/s}$\nFormula: $\\dot V = \\dot m v_s = (\\pi D^2/4)V$\nSubstitution: $\\dot V = 0.2914\\text{ m}^3/\\text{s}$; $D = \\sqrt{4(0.2914)/(30\\pi)}$\nAnswer: $D = 111\\text{ mm}$\n$572$ mm uses the specific volume as if it were density. $56$ mm is the radius. $99$ mm takes the flow area as $D^2$ instead of $\\pi D^2/4$.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Continuity equation for steam lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-167",
+    "question": "Water flows by gravity from tank A to tank B through $250\\text{ m}$ of $150\\text{ mm}$ inside diameter pipe, as shown. The Darcy friction factor is $0.020$ and the minor loss coefficients, including entrance and exit, total $8.0$. Using $g = 9.81\\text{ m/s}^2$, what is the flow rate?",
+    "options": [
+      "$47.0\\text{ L/s}$",
+      "$42.2\\text{ L/s}$",
+      "$66.7\\text{ L/s}$",
+      "$10.5\\text{ L/s}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: water surfaces at $30\\text{ m}$ and $18\\text{ m}$, $L = 250\\text{ m}$, $D = 0.150\\text{ m}$, $f = 0.020$, $\\Sigma K = 8.0$\nFormula: $\\Delta z = (fL/D + \\Sigma K)V^2/2g$; $Q = AV$\nSubstitution: $\\Delta z = 12\\text{ m}$; $fL/D + \\Sigma K = 41.33$; $V = 2.387\\text{ m/s}$\nAnswer: $Q = 42.2\\text{ L/s}$\n$47.0$ L/s neglects the minor losses. $66.7$ L/s uses the elevation of tank A as the head instead of the difference. $10.5$ L/s uses the radius in the area formula.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Energy equation with minor losses",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [
+          {
+            "id": "A",
+            "x": 0,
+            "elev": 30,
+            "label": "A: 30 m"
+          },
+          {
+            "id": "B",
+            "x": 10,
+            "elev": 18,
+            "label": "B: 18 m"
+          }
+        ],
+        "nodes": [],
+        "pipes": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "250 m, 150 mm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-168",
+    "question": "A $200\\text{ ft}$ straight steel steam line is installed at $70^\\circ\\text{F}$ and operates at $388^\\circ\\text{F}$. The mean coefficient of linear expansion is $6.5 \\times 10^{-6}$ per $^\\circ\\text{F}$. How much must the line be allowed to grow?",
+    "options": [
+      "$0.41\\text{ in}$",
+      "$6.05\\text{ in}$",
+      "$2.76\\text{ in}$",
+      "$4.96\\text{ in}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $L = 200\\text{ ft} = 2400\\text{ in}$, $\\Delta T = 388 - 70 = 318^\\circ\\text{F}$, $\\alpha = 6.5 \\times 10^{-6}/^\\circ\\text{F}$\nFormula: $\\Delta L = \\alpha L \\Delta T$\nSubstitution: $\\Delta L = 6.5 \\times 10^{-6}(2400)(318)$\nAnswer: $\\Delta L = 4.96\\text{ in}$\n$0.41$ in keeps the length in feet but reports inches. $6.05$ in uses the operating temperature instead of the rise. $2.76$ in converts the rise to Celsius degrees while keeping the per-Fahrenheit coefficient.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Linear thermal expansion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-169",
+    "question": "A straight run of the steel pipe shown is anchored rigidly at both ends with no expansion loop or joint. It is heated by $80\\text{ K}$ above the temperature at which it was anchored. Take $E = 200\\text{ GPa}$ and $\\alpha = 11.7 \\times 10^{-6}$ per K, and assume the pipe stays elastic and does not buckle. What axial force acts on each anchor?",
+    "options": [
+      "$1921\\text{ kN}$",
+      "$382\\text{ kN}$",
+      "$1539\\text{ kN}$",
+      "$191\\text{ kN}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $D = 114.3\\text{ mm}$, $d = 102.3\\text{ mm}$, $E = 200\\,000\\text{ MPa}$, $\\alpha = 11.7 \\times 10^{-6}$, $\\Delta T = 80\\text{ K}$\nFormula: $\\sigma = E\\alpha\\Delta T$; $F = \\sigma A$, $A = \\pi(D^2 - d^2)/4$\nSubstitution: $\\sigma = 187.2\\text{ MPa}$; $A = 2041\\text{ mm}^2$\nAnswer: $F = 382\\text{ kN}$\n$1921$ kN uses the area of a solid bar. $1539$ kN uses the bore area that carries the fluid. $191$ kN halves the force between the two anchors, although each anchor carries the full force.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Thermal stress in a restrained pipe",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 114.3,
+        "di": 102.3
+      }
+    }
+  },
+  {
+    "id": "ippe-170",
+    "question": "A steam pipe of $114\\text{ mm}$ outside diameter, with its outer surface at $180^\\circ\\text{C}$, is covered with $50\\text{ mm}$ of insulation with $k = 0.055\\text{ W/m}\\cdot\\text{K}$. The surrounding air is at $30^\\circ\\text{C}$ and the outer film coefficient is $10\\text{ W/m}^2\\cdot\\text{K}$. What is the heat loss per metre of pipe?",
+    "options": [
+      "$82.3\\text{ W/m}$",
+      "$59.1\\text{ W/m}$",
+      "$76.1\\text{ W/m}$",
+      "$537.2\\text{ W/m}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $r_1 = 0.057\\text{ m}$, $r_2 = 0.107\\text{ m}$, $k = 0.055$, $h = 10$, $\\Delta T = 150\\text{ K}$\nFormula: $q/L = \\dfrac{2\\pi\\Delta T}{\\ln(r_2/r_1)/k + 1/(h r_2)}$\nSubstitution: $\\ln(r_2/r_1)/k = 11.451$; $1/(h r_2) = 0.935$\nAnswer: $q/L = 76.1\\text{ W/m}$\n$82.3$ W/m omits the outside film. $59.1$ W/m treats the lagging as a flat slab on the bare pipe area. $537.2$ W/m is the loss of the bare pipe.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Radial conduction with outer convection",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "section",
+      "unit": "mm",
+      "shape": {
+        "kind": "circle",
+        "d": 214,
+        "di": 114
+      },
+      "caption": "Pipe with insulation"
+    }
+  },
+  {
+    "id": "ippe-171",
+    "question": "A process pipe of $168\\text{ mm}$ outside diameter has a surface temperature of $220^\\circ\\text{C}$. It is to be lagged with material of $k = 0.070\\text{ W/m}\\cdot\\text{K}$ so that the loss is no more than $120\\text{ W/m}$, with the outer surface of the lagging at $50^\\circ\\text{C}$. What is the minimum lagging thickness?",
+    "options": [
+      "$156.6\\text{ mm}$",
+      "$72.6\\text{ mm}$",
+      "$145.3\\text{ mm}$",
+      "$104.1\\text{ mm}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $r_1 = 84\\text{ mm}$, $\\Delta T = 220 - 50 = 170\\text{ K}$, $k = 0.070$, $q/L = 120\\text{ W/m}$\nFormula: $q/L = 2\\pi k\\Delta T/\\ln(r_2/r_1)$; thickness $= r_2 - r_1$\nSubstitution: $\\ln(r_2/r_1) = 2\\pi(0.070)(170)/120 = 0.6231$; $r_2 = 156.6\\text{ mm}$\nAnswer: $t = 72.6\\text{ mm}$\n$156.6$ mm is the outer radius, not the thickness. $145.3$ mm puts the diameter in place of the radius. $104.1$ mm uses the pipe temperature itself as the temperature difference.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Radial conduction, insulation thickness",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-172",
+    "question": "A thin instrument tube of $20\\text{ mm}$ outside diameter is wrapped with insulation of $k = 0.17\\text{ W/m}\\cdot\\text{K}$ in air where the outside film coefficient is $8\\text{ W/m}^2\\cdot\\text{K}$, taken as constant. Up to what insulation thickness does adding insulation keep increasing the heat loss?",
+    "options": [
+      "$21.25\\text{ mm}$",
+      "$1.25\\text{ mm}$",
+      "$32.50\\text{ mm}$",
+      "$11.25\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r_1 = 10\\text{ mm}$, $k = 0.17$, $h = 8$\nFormula: $r_c = k/h$; thickness $= r_c - r_1$\nSubstitution: $r_c = 0.17/8 = 0.02125\\text{ m}$; $t = 21.25 - 10$\nAnswer: $t = 11.25\\text{ mm}$\n$21.25$ mm is the critical radius itself. $1.25$ mm subtracts the tube diameter instead of its radius. $32.50$ mm treats $2k/h$ as the critical radius.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Critical radius of insulation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-173",
+    "question": "A $45\\text{ m}$ chimney holds flue gas at a mean $260^\\circ\\text{C}$ while the outside air is at $30^\\circ\\text{C}$. Take both at $101.325\\text{ kPa}$ absolute with $R = 0.287\\text{ kJ/kg}\\cdot\\text{K}$ for air and gas. What is the theoretical draft in millimetres of water?",
+    "options": [
+      "$29.8\\text{ mm}$",
+      "$52.4\\text{ mm}$",
+      "$22.6\\text{ mm}$",
+      "$34.1\\text{ mm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $H = 45\\text{ m}$, $T_a = 303.15\\text{ K}$, $T_g = 533.15\\text{ K}$, $p = 101.325\\text{ kPa}$\nFormula: $\\rho = p/RT$; $h_w = H(\\rho_a - \\rho_g)$ in mm of water\nSubstitution: $\\rho_a = 1.1646$, $\\rho_g = 0.6622\\text{ kg/m}^3$\nAnswer: $h_w = 22.6\\text{ mm}$\n$29.8$ mm uses only the gas density. $52.4$ mm uses only the air density, as if the stack held no gas. $34.1$ is the draft as metres of hot gas column, not millimetres of water.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Chimney theoretical draft",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "f",
+          "kind": "boiler",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Furnace"
+        },
+        {
+          "id": "s",
+          "kind": "box",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Chimney 45 m"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            2,
+            1
+          ],
+          "label": "Gas out"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "f",
+          "to": "s",
+          "state": "260°C"
+        },
+        {
+          "from": "s",
+          "to": "o"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-174",
+    "question": "A boiler needs an actual draft of $18\\text{ mm}$ of water at the chimney base. Friction and exit losses in the stack take $20\\%$ of the theoretical draft. The outside air density is $1.15\\text{ kg/m}^3$ and the mean gas density is $0.65\\text{ kg/m}^3$. How tall must the chimney be?",
+    "options": [
+      "$36.0\\text{ m}$",
+      "$45.0\\text{ m}$",
+      "$43.2\\text{ m}$",
+      "$28.8\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: actual draft $18\\text{ mm}$, losses $20\\%$ of theoretical, $\\rho_a = 1.15$, $\\rho_g = 0.65\\text{ kg/m}^3$\nFormula: $h_{th} = h_{act}/(1 - 0.20)$; $h_{th} = H(\\rho_a - \\rho_g)$\nSubstitution: $h_{th} = 18/0.80 = 22.5\\text{ mm}$; $H = 22.5/0.50$\nAnswer: $H = 45.0\\text{ m}$\n$36.0$ m ignores the losses. $43.2$ m adds $20\\%$ of the actual draft instead of taking $20\\%$ of the theoretical draft. $28.8$ m subtracts the losses from the actual draft.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Chimney height",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-175",
+    "question": "A chimney passes $15\\text{ kg/s}$ of flue gas of density $0.70\\text{ kg/m}^3$. The theoretical draft is $25\\text{ mm}$ of water and the actual gas velocity is $0.40\\sqrt{2gh_g}$, where $h_g$ is that draft expressed as a height of gas. With water at $1{,}000\\text{ kg/m}^3$ and $g = 9.81\\text{ m/s}^2$, what inside diameter is needed?",
+    "options": [
+      "$1.015\\text{ m}$",
+      "$9.869\\text{ m}$",
+      "$1.343\\text{ m}$",
+      "$1.605\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\dot m = 15\\text{ kg/s}$, $\\rho_g = 0.70$, $h_w = 25\\text{ mm}$, $K_v = 0.40$\nFormula: $h_g = h_w\\rho_w/(1000\\rho_g)$; $V = K_v\\sqrt{2gh_g}$; $\\dot m/\\rho_g = (\\pi D^2/4)V$\nSubstitution: $h_g = 35.71\\text{ m}$; $V = 10.59\\text{ m/s}$; $\\dot V = 21.43\\text{ m}^3/\\text{s}$\nAnswer: $D = 1.605\\text{ m}$\n$1.015$ m omits the velocity coefficient. $9.869$ m uses the water head directly as a gas head. $1.343$ m uses the mass flow as a volume flow.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Chimney diameter",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "f",
+          "kind": "boiler",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Furnace"
+        },
+        {
+          "id": "s",
+          "kind": "box",
+          "at": [
+            2,
+            0
+          ],
+          "label": "Chimney, D = ?"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            2,
+            1
+          ],
+          "label": "15 kg/s"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "f",
+          "to": "s"
+        },
+        {
+          "from": "s",
+          "to": "o"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-176",
+    "question": "An induced draft fan handles $38{,}000\\text{ kg/h}$ of flue gas of density $0.75\\text{ kg/m}^3$ and raises its total pressure by $180\\text{ mm}$ of water ($g = 9.81\\text{ m/s}^2$). The total fan efficiency is $65\\%$. What shaft power is needed?",
+    "options": [
+      "$24.9\\text{ kW}$",
+      "$38.2\\text{ kW}$",
+      "$16.2\\text{ kW}$",
+      "$28.7\\text{ kW}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\dot m = 38\\,000\\text{ kg/h}$, $\\rho = 0.75$, $\\Delta p = 180\\text{ mm}$ water, $\\eta = 0.65$\nFormula: $\\dot V = \\dot m/\\rho$; $P = \\dot V\\Delta p/\\eta$\nSubstitution: $\\dot V = 14.074\\text{ m}^3/\\text{s}$; $\\Delta p = 1.7658\\text{ kPa}$\nAnswer: $P = 38.2\\text{ kW}$\n$24.9$ kW is the air power without efficiency. $16.2$ kW multiplies by the efficiency. $28.7$ kW uses the mass flow as a volume flow.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Draft fan power",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "b",
+          "kind": "boiler",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "f",
+          "kind": "fan",
+          "at": [
+            2,
+            0
+          ],
+          "label": "ID fan"
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            3,
+            0
+          ],
+          "label": "To stack"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "b",
+          "to": "f",
+          "state": "38,000 kg/h"
+        },
+        {
+          "from": "f",
+          "to": "o"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-177",
+    "question": "A lubricating oil at operating temperature has a dynamic viscosity of $0.086\\text{ Pa}\\cdot\\text{s}$ and a specific gravity of $0.88$. What is its kinematic viscosity in centistokes?",
+    "options": [
+      "$75.7\\text{ cSt}$",
+      "$86.0\\text{ cSt}$",
+      "$10.0\\text{ cSt}$",
+      "$97.7\\text{ cSt}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $\\mu = 0.086\\text{ Pa}\\cdot\\text{s}$, $SG = 0.88$, so $\\rho = 880\\text{ kg/m}^3$\nFormula: $\\nu = \\mu/\\rho$; $1\\text{ cSt} = 10^{-6}\\text{ m}^2/\\text{s}$\nSubstitution: $\\nu = 0.086/880 = 9.773 \\times 10^{-5}\\text{ m}^2/\\text{s}$\nAnswer: $\\nu = 97.7\\text{ cSt}$\n$75.7$ cSt multiplies by density instead of dividing. $86.0$ cSt takes the density of water. $10.0$ cSt divides by specific weight instead of density.",
+    "difficulty": "easy",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Kinematic viscosity",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "s",
+          "kind": "tank",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Oil sump"
+        },
+        {
+          "id": "p",
+          "kind": "pump",
+          "at": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "kind": "box",
+          "at": [
+            2.5,
+            0
+          ],
+          "label": "Bearings"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "s",
+          "to": "p"
+        },
+        {
+          "from": "p",
+          "to": "b",
+          "state": "oil"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-178",
+    "question": "At $40^\\circ\\text{C}$ a test oil has a viscosity of $62\\text{ cSt}$. The two reference oils with the same viscosity as it at $100^\\circ\\text{C}$ read, at $40^\\circ\\text{C}$, $L = 100\\text{ cSt}$ (index 0) and $H = 55\\text{ cSt}$ (index 100). With $VI = 100(L - U)/(L - H)$, what is the viscosity index?",
+    "options": [
+      "$84.4$",
+      "$15.6$",
+      "$38.0$",
+      "$88.7$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $U = 62$, $L = 100$, $H = 55\\text{ cSt}$\nFormula: $VI = 100(L - U)/(L - H)$\nSubstitution: $VI = 100(100 - 62)/(100 - 55)$\nAnswer: $VI = 84.4$\n$15.6$ measures from the wrong reference oil. $38.0$ divides by $L$ instead of the spread between the references. $88.7$ is just a ratio of viscosities.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Viscosity index",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-179",
+    "question": "A reciprocating air compressor must be started on cold mornings in a highland plant, with its lube oil drawn by a splash system from a cold sump. Which oil property should be checked first against the lowest expected temperature?",
+    "options": [
+      "Its flash point, the temperature at which its vapour ignites momentarily",
+      "Its carbon residue, the deposit left after the oil is evaporated and cracked",
+      "Its pour point, the lowest temperature at which the oil will still flow",
+      "Its neutralization number, the measure of acid formed as the oil ages"
+    ],
+    "answer": 2,
+    "explanation": "A cold sump starves the splash system if the oil gels, and the pour point marks the limit of flow. The flash point concerns vapour ignition in hot parts, carbon residue concerns deposits on valves, and neutralization number tracks oxidation in service.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Lubrication practice",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-180",
+    "question": "A turbine journal bearing runs for months without measurable wear, yet shows wear after a period of many starts and stops. Which explanation fits this behaviour?",
+    "options": [
+      "At low speed the oil film is thicker than at full speed, which overheats the white metal",
+      "At low speed the oil turns turbulent in the clearance and washes away the bearing metal",
+      "At low speed the oil film is too thin to separate the surfaces, so they touch in boundary lubrication",
+      "At low speed the load on the journal rises several times above its value at full speed"
+    ],
+    "answer": 2,
+    "explanation": "A hydrodynamic film is built by the motion of the journal; near rest it collapses and the surfaces meet, so wear happens mainly at start and stop. The film gets thinner, not thicker, at low speed. Turbulence belongs to high speed. The steady load does not rise when speed falls.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Hydrodynamic lubrication",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-181",
+    "question": "An engine-generator of $8{,}000\\text{ kg}$ sits on a concrete foundation four times its own mass. Following the Philippine Mechanical Engineering Code rule of using only half of the safe soil bearing capacity, the safe capacity being $96\\text{ kPa}$, what is the minimum base area? Take $g = 9.81\\text{ m/s}^2$ and neglect dynamic loads.",
+    "options": [
+      "$8.17\\text{ m^2}$",
+      "$4.09\\text{ m^2}$",
+      "$6.54\\text{ m^2}$",
+      "$1.64\\text{ m^2}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: machine $8\\,000\\text{ kg}$, foundation $4 \\times 8\\,000 = 32\\,000\\text{ kg}$, $q_{safe} = 96\\text{ kPa}$\nFormula: $A = (m_m + m_f)g/(q_{safe}/2)$\nSubstitution: $W = 40\\,000(9.81)/1000 = 392.4\\text{ kN}$; $A = 392.4/48$\nAnswer: $A = 8.17\\text{ m}^2$\n$4.09$ m² uses the full bearing capacity. $6.54$ m² leaves out the machine. $1.64$ m² leaves out the foundation.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "PME-106 (PSME Code 2008); PME-104",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-182",
+    "question": "A machine foundation block measures $2.0\\text{ m} \\times 3.5\\text{ m} \\times 1.2\\text{ m}$, with concrete of $2{,}400\\text{ kg/m}^3$. The Philippine Mechanical Engineering Code asks for reinforcing bars weighing 0.5 to 1 percent of the foundation. What is the least mass of steel bars?",
+    "options": [
+      "$201.6\\text{ kg}$",
+      "$329.7\\text{ kg}$",
+      "$1008.0\\text{ kg}$",
+      "$100.8\\text{ kg}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 2.0(3.5)(1.2) = 8.4\\text{ m}^3$, $\\rho = 2\\,400\\text{ kg/m}^3$\nFormula: $m_{steel,min} = 0.005\\,\\rho V$\nSubstitution: $m = 8.4(2400) = 20\\,160\\text{ kg}$; $0.005(20\\,160)$\nAnswer: $100.8\\text{ kg}$\n$201.6$ kg is the upper limit. $329.7$ kg takes $0.5\\%$ of the volume as solid steel. $1008.0$ kg reads $0.5\\%$ as $0.05$.",
+    "difficulty": "easy",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "PME-108 (PSME Code 2008)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-183",
+    "question": "The mass of a concrete foundation for a $5{,}200\\text{ kg}$ engine running at $750\\text{ rpm}$ is estimated as $m_f = 0.11\\,m_e\\sqrt{N}$, with $N$ in rpm. For concrete of $2{,}400\\text{ kg/m}^3$, what volume of concrete is needed?",
+    "options": [
+      "$6.53\\text{ m^3}$",
+      "$59.34\\text{ m^3}$",
+      "$15.66\\text{ m^3}$",
+      "$0.84\\text{ m^3}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $m_e = 5\\,200\\text{ kg}$, $N = 750\\text{ rpm}$, $\\rho = 2\\,400\\text{ kg/m}^3$\nFormula: $m_f = 0.11\\,m_e\\sqrt{N}$; $V = m_f/\\rho$\nSubstitution: $m_f = 0.11(5200)(27.386) = 15665\\text{ kg}$\nAnswer: $V = 6.53\\text{ m}^3$\n$59.34$ m³ drops the coefficient. $15.66$ m³ uses the density of water. $0.84$ m³ puts the speed in revolutions per second.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Machine foundation mass, empirical formula",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-184",
+    "question": "Oil flows at $1.5\\text{ m/s}$ through $12\\text{ m}$ of $25\\text{ mm}$ inside diameter tube. The oil is at $50^\\circ\\text{C}$, and its kinematic viscosity is read from the chart. With $g = 9.81\\text{ m/s}^2$ and the Darcy factor, what is the friction head loss?",
+    "options": [
+      "$8.46\\text{ m}$",
+      "$0.89\\text{ m}$",
+      "$1.88\\text{ m}$",
+      "$3.57\\text{ m}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 1.5\\text{ m/s}$, $L = 12\\text{ m}$, $D = 0.025\\text{ m}$; chart at $50^\\circ\\text{C}$: $\\nu = 38\\text{ cSt} = 38 \\times 10^{-6}\\text{ m}^2/\\text{s}$\nFormula: $Re = VD/\\nu$; $f = 64/Re$; $h_f = f(L/D)V^2/2g$\nSubstitution: $Re = 987$ (laminar); $f = 0.0649$\nAnswer: $h_f = 3.57\\text{ m}$\n$8.46$ m reads the chart at $30^\\circ\\text{C}$. $0.89$ m uses $16/Re$ in the Darcy equation. $1.88$ m reads the chart at $70^\\circ\\text{C}$.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Laminar flow with a viscosity chart",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "xLabel": "Oil temperature, °C",
+      "yLabel": "Kinematic viscosity, cSt",
+      "series": [
+        {
+          "points": [
+            [
+              30,
+              90
+            ],
+            [
+              40,
+              55
+            ],
+            [
+              50,
+              38
+            ],
+            [
+              60,
+              27
+            ],
+            [
+              70,
+              20
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 30,
+          "y": 90,
+          "label": "90"
+        },
+        {
+          "x": 40,
+          "y": 55,
+          "label": "55"
+        },
+        {
+          "x": 50,
+          "y": 38,
+          "label": "38"
+        },
+        {
+          "x": 60,
+          "y": 27,
+          "label": "27"
+        },
+        {
+          "x": 70,
+          "y": 20,
+          "label": "20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-185",
+    "question": "A $100\\text{ mm}$ line is to be replaced by a $125\\text{ mm}$ line carrying the same flow over the same length. Assuming the same Darcy friction factor in both, by what percentage does the friction head loss drop?",
+    "options": [
+      "$67.2\\%$",
+      "$59.0\\%$",
+      "$36.0\\%$",
+      "$20.0\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $D_1 = 100\\text{ mm}$, $D_2 = 125\\text{ mm}$, same $Q$, $L$ and $f$\nFormula: $V = 4Q/\\pi D^2$, so $h_f \\propto Q^2/D^5$\nSubstitution: $h_2/h_1 = (100/125)^5 = 0.3277$\nAnswer: drop $= 67.2\\%$\n$59.0\\%$ counts only the velocity squared and leaves out $1/D$. $36.0\\%$ uses the area ratio alone. $20.0\\%$ takes the loss as inversely proportional to diameter.",
+    "difficulty": "hard",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Darcy equation at constant flow",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-186",
+    "question": "A lagged steam main $60\\text{ m}$ long loses $95\\text{ W}$ per metre. It carries saturated steam at $700\\text{ kPa}$ absolute ($h_f = 697.1$, $h_g = 2{,}762.7\\text{ kJ/kg}$). How much condensate should the drip trap handle in steady operation?",
+    "options": [
+      "$7.428\\text{ kg/h}$",
+      "$9.934\\text{ kg/h}$",
+      "$29.436\\text{ kg/h}$",
+      "$0.166\\text{ kg/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\dot Q = 95(60) = 5.7\\text{ kW}$, $h_{fg} = 2762.7 - 697.1 = 2065.6\\text{ kJ/kg}$\nFormula: $\\dot m = 3600\\dot Q/h_{fg}$\nSubstitution: $\\dot m = 3600(5.7)/2065.6$\nAnswer: $\\dot m = 9.934\\text{ kg/h}$\n$7.428$ kg/h divides by the steam enthalpy. $29.436$ kg/h divides by the liquid enthalpy. $0.166$ is kilograms per minute labelled per hour.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Steam line condensate",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plant",
+      "parts": [
+        {
+          "id": "i",
+          "kind": "in",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Steam 700 kPa"
+        },
+        {
+          "id": "j",
+          "kind": "junction",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "o",
+          "kind": "out",
+          "at": [
+            4,
+            0
+          ],
+          "label": "To process"
+        },
+        {
+          "id": "v",
+          "kind": "valve",
+          "at": [
+            2,
+            -1
+          ],
+          "label": "Drip trap"
+        },
+        {
+          "id": "c",
+          "kind": "out",
+          "at": [
+            3,
+            -1
+          ],
+          "label": "Condensate"
+        }
+      ],
+      "pipes": [
+        {
+          "from": "i",
+          "to": "j",
+          "state": "60 m"
+        },
+        {
+          "from": "j",
+          "to": "o"
+        },
+        {
+          "from": "j",
+          "to": "v"
+        },
+        {
+          "from": "v",
+          "to": "c"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ippe-187",
+    "question": "A boiler furnace is fitted with both a forced draft fan and an induced draft fan. Why is the furnace usually held slightly below atmospheric pressure in such a balanced system?",
+    "options": [
+      "So that the induced draft fan can be stopped whenever the boiler load is low",
+      "So that leaks draw cool air inward instead of blowing flame and hot gas out",
+      "So that the combustion air needs no preheating before it enters the burners",
+      "So that the chimney can be left out of the gas path of the boiler entirely"
+    ],
+    "answer": 1,
+    "explanation": "With a slight vacuum any opening or leak pulls air in, which protects the operators. The induced draft fan must run to hold that vacuum. Air preheating is a separate efficiency measure. A stack is still needed to discharge gas at height.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Draft systems",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-188",
+    "question": "A long hot water main is fitted with a single axial expansion joint between two fixed points. What must also be provided for the joint to work as intended?",
+    "options": [
+      "Loose hangers at the ends of the run and no guides, so the pipe can sway freely",
+      "Firm anchors at the ends of the run and guides that keep the pipe moving axially",
+      "A rigid clamp at the middle of the joint so that its bellows cannot compress",
+      "A second joint bolted to the first so that both take the same movement together"
+    ],
+    "answer": 1,
+    "explanation": "An axial joint only absorbs movement along the pipe, and it pushes on whatever holds the ends, so anchors must take that thrust and guides must prevent buckling or sideways bending. Loose supports let the joint squirm. Clamping the bellows defeats it. Stacking joints adds nothing without anchors.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Expansion loops and anchors",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-189",
+    "question": "A reciprocating compressor is to be installed inside a building where nearby offices complain of vibration. Which foundation arrangement is the better practice?",
+    "options": [
+      "A separate block, isolated from the floor slab and walls by a gap or resilient material",
+      "A block cast as one piece with the floor slab so that the building shares the load",
+      "A steel base welded to the building columns so that the frame can absorb the motion",
+      "A thin pad on the upper floor so that the structure flexes along with the machine"
+    ],
+    "answer": 0,
+    "explanation": "A separate, massive block with a break from the structure keeps the shaking out of the building. Casting it into the slab or tying it to columns carries vibration straight to the offices, and a light pad on a flexible floor invites resonance.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Vibration isolation of foundations",
+    "category": "theory"
+  }
+]
