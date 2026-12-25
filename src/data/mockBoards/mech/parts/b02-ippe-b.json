@@ -216,8 +216,8 @@
           "id": "i",
           "kind": "in",
           "at": [
-            2,
-            0
+            3,
+            1
           ],
           "label": "Raw water in"
         },
@@ -225,7 +225,7 @@
           "id": "o",
           "kind": "out",
           "at": [
-            3,
+            2,
             2
           ],
           "label": "Raw water out"
@@ -1101,7 +1101,7 @@
   },
   {
     "id": "ippe-b02-084",
-    "question": "An engine block foundation, $4.0\\text{ m}$ long by $2.5\\text{ m}$ wide by $1.8\\text{ m}$ deep, is concrete at $24\\text{ kN/m}^3$. A $150\\text{ kN}$ engine sits $0.30\\text{ m}$ from the block centre along the length. A $40\\text{ kN}$ unbalanced force acts downward on the same line, and a $30\\text{ kN}$ unbalanced horizontal force acts $1.2\\text{ m}$ above the block top, both moments adding in the length direction. Assume a rigid footing on the base only. What is the minimum soil pressure?",
+    "question": "An engine block foundation, $4.0\\text{ m}$ long by $2.5\\text{ m}$ wide by $1.8\\text{ m}$ deep, is concrete at $24\\text{ kN/m}^3$. A $150\\text{ kN}$ engine sits $0.30\\text{ m}$ from the block centre along the length. A $40\\text{ kN}$ unbalanced force acts downward on the same line, and a $30\\text{ kN}$ unbalanced horizontal force acts $1.2\\text{ m}$ above the block top, both moments adding in the length direction. Treat the block as rigid and bearing only on its base. What is the minimum soil pressure?",
     "options": [
       "$53.7\\text{ kPa}$",
       "$48.3\\text{ kPa}$",
@@ -1227,5 +1227,325 @@
     "reference": "Liquid line pressure drop and subcooling",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "ippe-b02-091",
+    "question": "A reservoir with a $45\\text{ ha}$ surface is drawn down $2.5\\text{ m}$ while its plant runs at $5\\text{ MW}$ electrical output. Treat the area and the $60\\text{ m}$ net head as constant. The overall turbine-generator efficiency is $85\\%$, and the stream inflow during generation is $3.2\\text{ m}^3/\\text{s}$. How long can the plant run before reaching the drawdown limit?",
+    "options": [
+      "$59.0\\text{ h}$",
+      "$46.0\\text{ h}$",
+      "$23.7\\text{ h}$",
+      "$31.3\\text{ h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $A = 45\\text{ ha}$, drawdown $2.5\\text{ m}$, $P = 5\\text{ MW}$, $H = 60\\text{ m}$, $\\eta = 0.85$, inflow $3.2\\text{ m}^3/\\text{s}$\nFormula: $Q = P/(\\gamma H \\eta)$; $t = V/(Q - Q_{in})$\nSubstitution: $V = 1{,}125{,}000\\text{ m}^3$, $Q = 5000/(9.81 \\times 60 \\times 0.85) = 9.993\\text{ m}^3/\\text{s}$, $t = 1{,}125{,}000/6.793 = 165{,}600\\text{ s}$\nAnswer: $46.0\\text{ h}$\n31.3 ignores the inflow. 59.0 ignores the efficiency. 23.7 adds the inflow to the turbine flow instead of subtracting it.",
+    "difficulty": "medium",
+    "topic": "Hydroelectric, geothermal, nuclear and renewable plants",
+    "reference": "Reservoir pondage and hours of generation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-092",
+    "question": "In a packaged vapor compression chiller, what do the oil separator and the liquid receiver do, and where are they placed?",
+    "options": [
+      "Separator returns oil from the suction line; receiver stores liquid after the evaporator",
+      "Separator returns oil from the discharge line; receiver stores liquid after the evaporator",
+      "Separator returns oil from the liquid line; receiver stores vapor after the compressor",
+      "Separator returns oil from the discharge line; receiver stores liquid after the condenser"
+    ],
+    "answer": 3,
+    "explanation": "Oil carried out of the compressor is caught in the discharge line, before it can coat the condenser and evaporator, and returned to the crankcase. The receiver sits after the condenser and holds liquid refrigerant for the expansion device as load changes and for pump-down. An oil separator in the suction or liquid line would be too late, and liquid is not stored after the evaporator, which should deliver vapor.",
+    "difficulty": "easy",
+    "topic": "Comfort, cooling loads, ducts, ventilation and equipment",
+    "reference": "Refrigeration system accessories: oil separator and receiver",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-093",
+    "question": "A cogeneration proposal costs $₱60{,}000{,}000$, with $₱6{,}000{,}000$ salvage after $10$ years (straight-line depreciation). A $400\\text{ kW}$ engine running $6{,}000\\text{ h}$ a year avoids electricity bought at $₱9.00/\\text{kWh}$, and its heat avoids $₱6{,}000{,}000$ of boiler fuel a year. It adds $₱14{,}000{,}000$ of engine fuel and $₱1{,}600{,}000$ of upkeep a year. What is the rate of return (annual net saving after depreciation over initial cost)?",
+    "options": [
+      "$20.0\\%$",
+      "$10.0\\%$",
+      "$13.7\\%$",
+      "$11.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: capital $₱60\\text{M}$, salvage $₱6\\text{M}$, $10$ years; $400\\text{ kW}$, $6{,}000\\text{ h}$; fuel credit and costs\nFormula: saving $=$ avoided electricity $+$ fuel credit $-$ added costs $-$ depreciation; rate $=$ saving/capital\nSubstitution: electricity $= 400(6000)(9) = ₱21.6\\text{M}$; depreciation $= ₱5.4\\text{M}$; net $= 21.6 + 6 - 14 - 1.6 - 5.4 = ₱6.6\\text{M}$\nAnswer: $11.0\\%$\n20.0 leaves out depreciation. 13.7 leaves out the upkeep. 10.0 depreciates the full cost with no salvage value.",
+    "difficulty": "hard",
+    "topic": "Variable load and project feasibility",
+    "reference": "Economic evaluation of a cogeneration proposal",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-094",
+    "question": "A cooling tower can draw at most $60\\text{ gpm}$ of well water make-up with $300\\text{ ppm}$ dissolved solids. The circulating water must stay at or below $1{,}200\\text{ ppm}$, and drift, which carries circulating water and its solids, is $2\\text{ gpm}$. Evaporation absorbs about $1{,}000\\text{ Btu}$ per lb, and water weighs $8.33\\text{ lb/gal}$. Take all the tower heat as evaporation. What is the largest heat load the tower can carry?",
+    "options": [
+      "$29.0\\text{ million Btu/h}$",
+      "$21.7\\text{ million Btu/h}$",
+      "$24.0\\text{ million Btu/h}$",
+      "$22.5\\text{ million Btu/h}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $M = 60\\text{ gpm}$, $300$ and $1{,}200\\text{ ppm}$, drift $2\\text{ gpm}$\nFormula: cycles $C = 1200/300$; solids leave in drift plus blowdown, so $E = M(C - 1)/C$; $Q = E(8.33)(60)(1000)$\nSubstitution: $C = 4$, $E = 45\\text{ gpm}$ (drift $2$ plus blowdown $13\\text{ gpm}$ make up the other $15$)\nAnswer: $22.5\\text{ million Btu/h}$\n21.7 subtracts the drift a second time on top of blowdown plus drift. 29.0 subtracts only the drift and ignores the solids limit. 24.0 sets blowdown plus drift equal to $E/C$.",
+    "difficulty": "hard",
+    "topic": "Dryers, cooling towers, conveyors and industrial processes",
+    "reference": "Cooling tower water balance and cycles of concentration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-095",
+    "question": "A plant load is $900\\text{ kW}$ for $10\\text{ h}$ and $300\\text{ kW}$ for $14\\text{ h}$ every day of a $365$-day year. One $1{,}000\\text{ kW}$ diesel set burns $40 + 0.200P\\text{ kg/h}$. Two $500\\text{ kW}$ sets each burn $18 + 0.205P\\text{ kg/h}$, share load equally when both run, and only as many run as needed. Fuel costs $₱62/\\text{kg}$. How much does the two-set plan save a year?",
+    "options": [
+      "$₱10{,}460{,}000$",
+      "$₱6{,}380{,}000$",
+      "$₱679{,}000$",
+      "$₱5{,}250{,}000$"
+    ],
+    "answer": 1,
+    "explanation": "Given: load profile; fuel lines; $₱62/\\text{kg}$\nFormula: daily fuel $= \\Sigma (a + bP)t$ for each running set\nSubstitution: one set: $10(220) + 14(100) = 3{,}600\\text{ kg}$; two sets: $10(2)(110.25) + 14(79.5) = 3{,}318\\text{ kg}$; saving $= 282(365)(62)$\nAnswer: $₱6{,}380{,}000$\n₱679,000 keeps both small sets running all day. ₱10,460,000 counts the no-load fuel of only one set at $900\\text{ kW}$. ₱5,250,000 uses $300$ days.",
+    "difficulty": "hard",
+    "topic": "Fuels, combustion and diesel engines",
+    "reference": "Unit commitment with engine fuel lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-096",
+    "question": "Several boilers discharge into one common chimney. Why does each boiler need its own damper, closed when that boiler is idle?",
+    "options": [
+      "An open idle boiler lets cold air into the chimney, weakening the draft and efficiency of the others",
+      "An open idle boiler draws flue gas backward into its furnace, raising the draft of the other boilers",
+      "An open idle boiler leaves the draft unchanged but wastes feedwater heat through its empty drum",
+      "An open idle boiler lets cold air into the chimney, strengthening the draft and raising excess air"
+    ],
+    "answer": 0,
+    "explanation": "Cold air pulled through the idle furnace and passes mixes with the hot gas, lowering the mean gas temperature and adding volume in the common flue, so the running boilers get less draft, burn poorly and lose efficiency. The cold leak does not strengthen draft, the flow goes toward the chimney rather than back into the idle furnace, and the effect is not limited to the idle drum.",
+    "difficulty": "medium",
+    "topic": "Piping, draft systems, lubrication and foundations",
+    "reference": "Common chimney operation and boiler dampers",
+    "category": "theory"
+  },
+  {
+    "id": "ippe-b02-097",
+    "question": "A bare thermocouple in a hot gas duct reads $900^\\circ\\text{F}$ while the duct walls are at $600^\\circ\\text{F}$. Its emissivity is $0.80$, the convection coefficient is $20\\text{ Btu/h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{R}$ and $\\sigma = 0.1714 \\times 10^{-8}\\text{ Btu/h}\\cdot\\text{ft}^2\\cdot{}^\\circ\\text{R}^4$. Take $^\\circ\\text{R} = {}^\\circ\\text{F} + 460$, large surroundings and no conduction along the leads. What is the true gas temperature?",
+    "options": [
+      "$752^\\circ\\text{F}$",
+      "$1{,}048^\\circ\\text{F}$",
+      "$1{,}085^\\circ\\text{F}$",
+      "$936^\\circ\\text{F}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $T_c = 1{,}360^\\circ\\text{R}$, $T_w = 1{,}060^\\circ\\text{R}$, $\\epsilon = 0.80$, $h = 20$\nFormula: $h(T_g - T_c) = \\epsilon\\sigma(T_c^4 - T_w^4)$\nSubstitution: $T_g - T_c = 0.80(0.1714 \\times 10^{-8})(1360^4 - 1060^4)/20 = 148^\\circ\\text{F}$\nAnswer: $1{,}048^\\circ\\text{F}$\n936 puts Fahrenheit values in the fourth powers. 1,085 takes the emissivity as 1. 752 subtracts the radiation correction.",
+    "difficulty": "medium",
+    "topic": "Heat transfer and heat exchangers",
+    "reference": "Radiation error of a thermocouple",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-098",
+    "question": "A fan test gives, at the inlet duct ($0.500\\text{ m}^2$), a static pressure of $-500\\text{ Pa}$ gage and a velocity pressure of $120\\text{ Pa}$; at the outlet duct ($0.387\\text{ m}^2$), $+750\\text{ Pa}$ gage and $200\\text{ Pa}$. The air density is $1.20\\text{ kg/m}^3$ and the shaft power is $12.5\\text{ kW}$. Fan static pressure is fan total pressure less the outlet velocity pressure. What is the fan static efficiency?",
+    "options": [
+      "$63.9\\%$",
+      "$14.1\\%$",
+      "$70.7\\%$",
+      "$75.2\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: inlet $p_s = -500$, $p_v = 120\\text{ Pa}$, $A = 0.500\\text{ m}^2$; outlet $+750$, $200\\text{ Pa}$\nFormula: $Q = A\\sqrt{2p_v/\\rho}$; $p_t = (p_{s2} + p_{v2}) - (p_{s1} + p_{v1})$; $p_{fs} = p_t - p_{v2}$; $\\eta = Q p_{fs}/P$\nSubstitution: $Q = 7.07\\text{ m}^3/\\text{s}$, $p_t = 950 - (-380) = 1{,}330\\text{ Pa}$, $p_{fs} = 1{,}130\\text{ Pa}$; $\\eta = 7.07(1.130)/12.5$\nAnswer: $63.9\\%$\n70.7 uses only the difference of the static pressures. 75.2 is the total efficiency. 14.1 takes the inlet static pressure as positive in a static-only difference.",
+    "difficulty": "hard",
+    "topic": "Pumps, fans, blowers and compressors",
+    "reference": "Fan total and static pressure and efficiency",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "hydraulic",
+      "caption": "Fan test ducts",
+      "layout": {
+        "kind": "pipes",
+        "reservoirs": [],
+        "nodes": [
+          {
+            "id": "1",
+            "x": 0,
+            "elev": 0,
+            "label": "Inlet end"
+          },
+          {
+            "id": "F",
+            "x": 5,
+            "elev": 0,
+            "label": "Fan, 12.5 kW"
+          },
+          {
+            "id": "2",
+            "x": 10,
+            "elev": 0,
+            "label": "Outlet end"
+          }
+        ],
+        "pipes": [
+          {
+            "from": "1",
+            "to": "F",
+            "label": "0.500 m², ps = −500 Pa, pv = 120 Pa"
+          },
+          {
+            "from": "F",
+            "to": "2",
+            "label": "0.387 m², ps = +750 Pa, pv = 200 Pa"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ippe-b02-099",
+    "question": "At $101.325\\text{ kPa}$, equal dry-air masses of saturated air at $40^\\circ\\text{C}$ ($\\omega = 0.04889$, $h = 166.1$) and saturated air at $0^\\circ\\text{C}$ ($\\omega = 0.00377$, $h = 9.44$) mix adiabatically. Saturated values ($\\omega_s$, $h_s$) are: $24^\\circ\\text{C}$: $0.01888$, $72.2$; $26^\\circ\\text{C}$: $0.02136$, $80.6$; $28^\\circ\\text{C}$: $0.02412$, $89.7$; $30^\\circ\\text{C}$: $0.02721$, $99.7$. Here $h$ is in kJ per kg dry air; liquid water has $h = 4.187t$. Interpolating linearly, how much liquid fog forms per kg of dry air in the mixture?",
+    "options": [
+      "$5.0\\text{ g}$",
+      "$2.2\\text{ g}$",
+      "$11.6\\text{ g}$",
+      "$2.9\\text{ g}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: mixture $\\omega = 0.02633$, $h = 87.77\\text{ kJ/kg}$ dry air\nFormula: at the final $t$: $h = h_s(t) + (\\omega - \\omega_s)(4.187t)$; liquid $= \\omega - \\omega_s$\nSubstitution: the right side is $81.1$ at $26^\\circ\\text{C}$ and $90.0$ at $28^\\circ\\text{C}$, so $t = 27.5^\\circ\\text{C}$ and $\\omega_s = 0.02343$\nAnswer: $0.02633 - 0.02343 = 2.9\\text{ g}$\n5.0 takes the $26^\\circ\\text{C}$ row as the final state. 2.2 takes the $28^\\circ\\text{C}$ row. 11.6 averages the dry-bulb temperatures to $20^\\circ\\text{C}$, ignoring the latent heat given up by condensing water.",
+    "difficulty": "hard",
+    "topic": "Psychrometrics and air conditioning processes",
+    "reference": "Adiabatic mixing into the fog region",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "ippe-b02-100",
+    "question": "The ideal gas turbine cycle shown has two compressor stages with intercooling to $300\\text{ K}$, two turbine stages with reheat to $1{,}400\\text{ K}$, a pressure ratio of $3$ in every stage and an ideal regenerator. With $k = 1.4$ and constant specific heats (air standard), what is the thermal efficiency?",
+    "options": [
+      "$59.9\\%$",
+      "$46.6\\%$",
+      "$70.7\\%$",
+      "$39.0\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $T_1 = T_3 = 300\\text{ K}$, $T_6 = T_8 = 1{,}400\\text{ K}$, stage $r_p = 3$\nFormula: $T_{comp} = 300(3)^{0.2857}$, $T_{turb} = 1400/3^{0.2857}$; with ideal regeneration heat is added only from $T_{turb}$ to $1{,}400\\text{ K}$ in each combustor; $\\eta = 1 - (T_{comp} - 300)/(1400 - T_{turb})$\nSubstitution: $T_{comp} = 410.6\\text{ K}$, $T_{turb} = 1{,}022.9\\text{ K}$; $\\eta = 1 - 110.6/377.1$\nAnswer: $70.7\\%$\n39.0 ignores the regenerator. 46.6 uses a simple Brayton cycle of overall pressure ratio 9. 59.9 applies the ratio of 9 to every stage.",
+    "difficulty": "hard",
+    "topic": "Steam, gas turbine and combined cycle plants",
+    "reference": "Brayton cycle with intercooling, reheat and regeneration",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "cycle",
+      "axes": "Ts",
+      "caption": "Intercooled, reheated, regenerative gas turbine; stage pressure ratio 3",
+      "states": [
+        {
+          "id": "1",
+          "x": 3.2,
+          "y": 2,
+          "label": "300 K"
+        },
+        {
+          "id": "2",
+          "xOf": "1",
+          "y": 3.5
+        },
+        {
+          "id": "3",
+          "x": 1.8,
+          "y": 2,
+          "label": "300 K"
+        },
+        {
+          "id": "4",
+          "xOf": "3",
+          "y": 3.5
+        },
+        {
+          "id": "5",
+          "x": 4.5,
+          "y": 6
+        },
+        {
+          "id": "6",
+          "x": 6.4,
+          "y": 8.8,
+          "label": "1400 K"
+        },
+        {
+          "id": "7",
+          "xOf": "6",
+          "y": 6
+        },
+        {
+          "id": "8",
+          "x": 8.2,
+          "y": 8.8,
+          "label": "1400 K"
+        },
+        {
+          "id": "9",
+          "xOf": "8",
+          "y": 6
+        },
+        {
+          "id": "10",
+          "x": 4.6,
+          "y": 3.5
+        }
+      ],
+      "paths": [
+        {
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "from": "2",
+          "to": "3",
+          "bulge": "down",
+          "label": "Intercooler"
+        },
+        {
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "from": "4",
+          "to": "5",
+          "bulge": "down",
+          "label": "Regen"
+        },
+        {
+          "from": "5",
+          "to": "6",
+          "bulge": "down"
+        },
+        {
+          "from": "6",
+          "to": "7"
+        },
+        {
+          "from": "7",
+          "to": "8",
+          "bulge": "down"
+        },
+        {
+          "from": "8",
+          "to": "9"
+        },
+        {
+          "from": "9",
+          "to": "10",
+          "bulge": "down",
+          "label": "Regen"
+        },
+        {
+          "from": "10",
+          "to": "1",
+          "bulge": "down"
+        }
+      ]
+    }
   }
 ]

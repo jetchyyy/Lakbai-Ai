@@ -204,3 +204,64 @@ def ippe_b02_090():
     pressure = 1533.6 - 1130 * 9.81 * 18 / 1000 - 40
     t = 30 + 5 * (pressure - 1191.9) / (1354.8 - 1191.9)
     return 40 - t
+
+
+def ippe_b02_091():
+    volume = 45 * 10_000 * 2.5
+    q_turbine = 5000 / (9.81 * 60 * 0.85)
+    return volume / (q_turbine - 3.2) / 3600
+
+
+def ippe_b02_093():
+    invest, salvage, years = 60_000_000, 6_000_000, 10
+    elec = 400 * 6000 * 9.00
+    saving = elec + 6_000_000 - 14_000_000 - 1_600_000 - (invest - salvage) / years
+    return 100 * saving / invest
+
+
+def ippe_b02_094():
+    makeup, cycles = 60, 1200 / 300
+    evap = makeup * (cycles - 1) / cycles
+    return evap * 8.33 * 60 * 1000 / 1e6
+
+
+def ippe_b02_095():
+    big = lambda p: 40 + 0.200 * p
+    small = lambda p: 18 + 0.205 * p
+    one = 10 * big(900) + 14 * big(300)
+    two = 10 * 2 * small(450) + 14 * small(300)
+    return (one - two) * 365 * 62
+
+
+def ippe_b02_097():
+    tc, tw = 900 + 460, 600 + 460
+    return 900 + 0.8 * 0.1714e-8 * (tc**4 - tw**4) / 20
+
+
+def ippe_b02_098():
+    q = sqrt(2 * 120 / 1.2) * 0.50
+    total_in, total_out = -500 + 120, 750 + 200
+    static_rise = (total_out - total_in) - 200
+    assert abs(sqrt(2 * 200 / 1.2) * 0.387 / q - 1) < 0.005
+    return 100 * q * static_rise / 1000 / 12.5
+
+
+def ippe_b02_099():
+    wa, ha, wb, hb = 0.04889, 166.1, 0.00377, 9.44
+    w, h = (wa + wb) / 2, (ha + hb) / 2
+    lo = (26, 0.02136, 80.6)
+    hi = (28, 0.02412, 89.7)
+    fog = lambda t, ws, hs: hs + (w - ws) * 4.187 * t
+    f = (h - fog(*lo)) / (fog(*hi) - fog(*lo))
+    ws = lo[1] + f * (hi[1] - lo[1])
+    assert abs(lo[1] / (0.622 * sat_p(26) / (101.325 - sat_p(26))) - 1) < 0.005
+    return 1000 * (w - ws)
+
+
+def ippe_b02_100():
+    k, t1, t3 = 1.4, 300, 1400
+    ratio = 3 ** ((k - 1) / k)
+    t2, t4 = t1 * ratio, t3 / ratio
+    w_net = 2 * (t3 - t4) - 2 * (t2 - t1)
+    q_in = (t3 - t4) + (t3 - t4)   # both combustors start from the hp/lp exhaust level
+    return 100 * w_net / q_in
