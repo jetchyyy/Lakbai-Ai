@@ -94,10 +94,10 @@ def pcog_187():
 
 
 def pcog_192():
-    na, cl, hco3 = 136.0, 98.0, 12.0
-    return na - (cl + hco3)
+    na, glu, bun = 142.0, 270.0, 28.0
+    return 2.0 * na + glu / 18.0 + bun / 2.8
 
 
 def pcog_198():
-    ca, alb = 7.6, 2.0
-    return ca + 0.8 * (4.0 - alb)
+    iron, tibc = 42.0, 350.0
+    return (iron / tibc) * 100.0
