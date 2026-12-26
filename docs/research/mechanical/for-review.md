@@ -47,3 +47,7 @@ Mock board questions to read first:
 - ippe-b03-065 and ippe-b01-082: rewritten concept questions (CO2 reading against efficiency; reheat pressure).
 - ippe-b02-003 (relief on a 100 L refrigeration tank, PME-073), ippe-b02-036 (compressed air pressure drop constant) and mema-b01-009 (smokestack height, PME-023).
 - mdsp-b01-018 (side of the thinnest oil film) and mdsp-b01-025 (bevel gear contact marks).
+- mema-b02-079 (RA 8495 Secs. 16 & 33 CPM qualification), mema-b02-096 (PME-128 / OSHS Rule 1415.16), mema-b02-099 and mema-b02-100 (rewritten theory items).
+- mdsp-b02-087 (illustrative section height caption).
+- mema-b03-032 (PME-143 / NBC IRR s.1302), mema-b03-077 (concentric overlapping shaft steps readability), mema-b03-099 and mema-b03-100 (replacement items).
+- mdsp-b03-005 (printed helical tip sliding velocity approximation), mdsp-b03-019, mdsp-b03-029, mdsp-b03-030 (drawings).
