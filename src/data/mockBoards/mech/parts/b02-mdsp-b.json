@@ -69,11 +69,11 @@
     "options": [
       "0.41",
       "0.56",
-      "1.13",
-      "0.78"
+      "0.74",
+      "0.70"
     ],
     "answer": 1,
-    "explanation": "Given: $F_{\\min} = 10\\text{ kN}$, $F_{\\max} = 50\\text{ kN}$, $A = 400\\text{ mm}^2$; $S_u = 600\\text{ MPa}$, $S_y = 450\\text{ MPa}$, $S_e = 210\\text{ MPa}$, $K_f = 1.60$\nFormula: $\\sigma_m = \\dfrac{\\sigma_{\\max}+\\sigma_{\\min}}{2}$, $\\sigma_a = \\dfrac{\\sigma_{\\max}-\\sigma_{\\min}}{2}$; Gerber: $\\dfrac{n\\,K_f\\sigma_a}{S_e} + \\left(\\dfrac{n\\sigma_m}{S_u}\\right)^2 = 1$; Soderberg: $\\dfrac{1}{n_S} = \\dfrac{\\sigma_m}{S_y} + \\dfrac{K_f\\sigma_a}{S_e}$\nSubstitution: $\\sigma_m = 75\\text{ MPa}$, $\\sigma_a = 50\\text{ MPa}$, $K_f\\sigma_a = 80\\text{ MPa}$; Gerber gives $0.015625n^2 + 0.38095n - 1 = 0 \\implies n_G = 2.388$; Soderberg gives $1/n_S = 75/450 + 80/210 = 0.5476 \\implies n_S = 1.826$; $\\Delta n = 2.388 - 1.826$\nAnswer: $0.56$\n0.41 compares Gerber against the modified Goodman line instead of Soderberg. 1.13 omits the fatigue stress concentration factor $K_f$ from both criteria. 0.78 omits the squared term on $n$ in Gerber while using $S_y$ in Soderberg.",
+    "explanation": "Given: $F_{\\min} = 10\\text{ kN}$, $F_{\\max} = 50\\text{ kN}$, $A = 400\\text{ mm}^2$; $S_u = 600\\text{ MPa}$, $S_y = 450\\text{ MPa}$, $S_e = 210\\text{ MPa}$, $K_f = 1.60$\nFormula: $\\sigma_m = \\dfrac{\\sigma_{\\max}+\\sigma_{\\min}}{2}$, $\\sigma_a = \\dfrac{\\sigma_{\\max}-\\sigma_{\\min}}{2}$; Gerber: $\\dfrac{n\\,K_f\\sigma_a}{S_e} + \\left(\\dfrac{n\\sigma_m}{S_u}\\right)^2 = 1$; Soderberg: $\\dfrac{1}{n_S} = \\dfrac{\\sigma_m}{S_y} + \\dfrac{K_f\\sigma_a}{S_e}$\nSubstitution: $\\sigma_m = 75\\text{ MPa}$, $\\sigma_a = 50\\text{ MPa}$, $K_f\\sigma_a = 80\\text{ MPa}$; Gerber gives $0.015625n^2 + 0.38095n - 1 = 0 \\implies n_G = 2.391$; Soderberg gives $1/n_S = 75/450 + 80/210 = 0.5476 \\implies n_S = 1.826$; $\\Delta n = 2.391 - 1.826$\nAnswer: $0.56$\n0.41 compares Gerber against the modified Goodman line instead of Soderberg. 0.74 omits the fatigue stress concentration factor $K_f$ from both criteria. 0.70 omits the squared exponent on $n$ in Gerber while using $S_y$ in Soderberg.",
     "difficulty": "hard",
     "topic": "Stresses, columns and variable loads",
     "reference": "Fatigue design: Gerber parabola vs Soderberg criterion",
@@ -119,10 +119,10 @@
       "6.2 mm",
       "12.3 mm",
       "16.4 mm",
-      "7.9 mm"
+      "3.7 mm"
     ],
     "answer": 1,
-    "explanation": "Given: $r_i = 50\\text{ mm}$, $p = 40\\text{ MPa}$, $\\sigma_{\\text{all}} = 160\\text{ MPa}$, $\\tau_{\\text{all}} = 80\\text{ MPa}$\nFormula: Normal stress (bore hoop): $r_o = r_i\\sqrt{\\dfrac{\\sigma_{\\text{all}}+p}{\\sigma_{\\text{all}}-p}}$; Shear stress (bore): $\\tau_{\\max} = p\\dfrac{r_o^2}{r_o^2-r_i^2} = \\tau_{\\text{all}} \\implies r_o = r_i\\sqrt{\\dfrac{\\sigma_{\\text{all}}}{\\sigma_{\\text{all}}-2p}}$\nSubstitution: Normal: $d_{o1} = 100\\sqrt{200/120} = 129.10\\text{ mm}$; Shear: $d_{o2} = 100\\sqrt{160/80} = 141.42\\text{ mm}$; $\\Delta d_o = 141.42 - 129.10$\nAnswer: $12.3\\text{ mm}$\n6.2 mm is the difference in outer radius rather than outer diameter. 16.4 mm compares the shear-theory diameter against a thin-wall estimate. 7.9 mm uses the von Mises shear limit $0.577\\sigma_{\\text{all}}$ instead of $0.5\\sigma_{\\text{all}}$.",
+    "explanation": "Given: $r_i = 50\\text{ mm}$, $p = 40\\text{ MPa}$, $\\sigma_{\\text{all}} = 160\\text{ MPa}$, $\\tau_{\\text{all}} = 80\\text{ MPa}$\nFormula: Normal stress (bore hoop): $r_o = r_i\\sqrt{\\dfrac{\\sigma_{\\text{all}}+p}{\\sigma_{\\text{all}}-p}}$; Shear stress (bore): $\\tau_{\\max} = p\\dfrac{r_o^2}{r_o^2-r_i^2} = \\tau_{\\text{all}} \\implies r_o = r_i\\sqrt{\\dfrac{\\sigma_{\\text{all}}}{\\sigma_{\\text{all}}-2p}}$\nSubstitution: Normal: $d_{o1} = 100\\sqrt{200/120} = 129.10\\text{ mm}$; Shear: $d_{o2} = 100\\sqrt{160/80} = 141.42\\text{ mm}$; $\\Delta d_o = 141.42 - 129.10$\nAnswer: $12.3\\text{ mm}$\n6.2 mm is the difference in outer radius rather than outer diameter. 16.4 mm compares the shear-theory diameter against a thin-wall estimate. 3.7 mm uses the von Mises shear limit $0.577\\sigma_{\\text{all}}$ instead of $0.5\\sigma_{\\text{all}}$.",
     "difficulty": "medium",
     "topic": "Pressure vessels, tubes, plates and pipes",
     "reference": "Thick cylinders: Lamé equations with normal vs shear failure theories",
@@ -235,7 +235,7 @@
       "0.30 mm"
     ],
     "answer": 3,
-    "explanation": "Given: housing $99.88$ to $100.12\\text{ mm}$; spacers max $25.00 + 25.00 + 30.05 + 19.53 = 99.58\\text{ mm}$; spacers min $24.92 + 24.92 + 29.95 + 19.45 = 99.24\\text{ mm}$\nFormula: $c_{\\min} = L_{\\text{housing,min}} - \\Sigma L_{\\text{spacer,max}}$\nSubstitution: $c_{\\min} = 99.88 - 99.58$\nAnswer: $0.30\\text{ mm}$\n0.88 mm is the maximum axial clearance ($100.12 - 99.24$). 0.54 mm subtracts the minimum spacer sum from the nominal housing length ($100.00 - 99.24 = 0.76$ or similar mixed limit: $99.88 - 99.24 = 0.64$, while $100.12 - 99.58 = 0.54\\text{ mm}$). 0.42 mm subtracts the maximum spacer sum from the nominal housing length ($100.00 - 99.58$).",
+    "explanation": "Given: housing $99.88$ to $100.12\\text{ mm}$; spacers max $25.00 + 25.00 + 30.05 + 19.53 = 99.58\\text{ mm}$; spacers min $24.92 + 24.92 + 29.95 + 19.45 = 99.24\\text{ mm}$\nFormula: $c_{\\min} = L_{\\text{housing,min}} - \\Sigma L_{\\text{spacer,max}}$\nSubstitution: $c_{\\min} = 99.88 - 99.58$\nAnswer: $0.30\\text{ mm}$\n0.88 mm is the maximum axial clearance ($100.12 - 99.24$). 0.54 mm subtracts the maximum spacer sum from the maximum housing length ($100.12 - 99.58$). 0.42 mm subtracts the maximum spacer sum from the nominal housing length ($100.00 - 99.58$).",
     "difficulty": "medium",
     "topic": "Materials, tolerances and engineering drawing",
     "reference": "Tolerancing: worst-case axial tolerance stack-up",
@@ -264,11 +264,11 @@
     "options": [
       "22.7 cm²",
       "56.7 cm²",
-      "82.6 cm²",
+      "82.5 cm²",
       "61.8 cm²"
     ],
     "answer": 1,
-    "explanation": "Given: $r_m = 0.40\\text{ m}$, $\\rho = 7200\\text{ kg/m}^3$, $N = 300\\text{ rpm}$ ($\\omega = 10\\pi\\text{ rad/s}$), $C_f = 0.040$\nFormula: $T_m = \\dfrac{1}{2\\pi}\\int_0^{2\\pi} T_L\\,d\\theta$; $\\Delta E = \\int (T_L - T_m)^+\\,d\\theta = m r_m^2 \\omega^2 C_f$; $m = 2\\pi r_m A \\rho$\nSubstitution: Work per cycle $= 600\\times\\frac{120+60}{2}\\times\\frac{\\pi}{180} = 300\\pi\\text{ J} \\implies T_m = 150\\text{ N}\\cdot\\text{m}$; above $T_m$, trapezoid height is $450\\text{ N}\\cdot\\text{m}$ with bases $105^\\circ$ and $60^\\circ$, so $\\Delta E = 450(82.5^\\circ)\\frac{\\pi}{180} = 648.0\\text{ J}$; $m = 648.0/(0.40^2 \\times 986.96 \\times 0.040) = 102.6\\text{ kg}$; $A = 102.6/(2\\pi \\times 0.40 \\times 7200)$\nAnswer: $56.7\\text{ cm}^2$\n22.7 cm² uses $r_m$ to the first power instead of $r_m^2$ in $I = m r_m^2$. 82.6 cm² uses the total cycle work $300\\pi = 942.5\\text{ J}$ as $\\Delta E$ instead of the excess energy above $T_m$. 61.8 cm² keeps the full $120^\\circ$ base at height $450\\text{ N}\\cdot\\text{m}$ ($706.9\\text{ J}$) instead of finding where the ramp crosses $T_m$.",
+    "explanation": "Given: $r_m = 0.40\\text{ m}$, $\\rho = 7200\\text{ kg/m}^3$, $N = 300\\text{ rpm}$ ($\\omega = 10\\pi\\text{ rad/s}$), $C_f = 0.040$\nFormula: $T_m = \\dfrac{1}{2\\pi}\\int_0^{2\\pi} T_L\\,d\\theta$; $\\Delta E = \\int (T_L - T_m)^+\\,d\\theta = m r_m^2 \\omega^2 C_f$; $m = 2\\pi r_m A \\rho$\nSubstitution: Work per cycle $= 600\\times\\frac{120+60}{2}\\times\\frac{\\pi}{180} = 300\\pi\\text{ J} \\implies T_m = 150\\text{ N}\\cdot\\text{m}$; above $T_m$, trapezoid height is $450\\text{ N}\\cdot\\text{m}$ with bases $105^\\circ$ and $60^\\circ$, so $\\Delta E = 450(82.5^\\circ)\\frac{\\pi}{180} = 648.0\\text{ J}$; $m = 648.0/(0.40^2 \\times 986.96 \\times 0.040) = 102.6\\text{ kg}$; $A = 102.6/(2\\pi \\times 0.40 \\times 7200)$\nAnswer: $56.7\\text{ cm}^2$\n22.7 cm² uses $r_m$ to the first power instead of $r_m^2$ in $I = m r_m^2$. 82.5 cm² uses the total cycle work $300\\pi = 942.5\\text{ J}$ as $\\Delta E$ instead of the excess energy above $T_m$. 61.8 cm² keeps the full $120^\\circ$ base at height $450\\text{ N}\\cdot\\text{m}$ ($706.9\\text{ J}$) instead of finding where the ramp crosses $T_m$.",
     "difficulty": "medium",
     "topic": "Brakes, clutches, flywheels and punch presses",
     "reference": "Flywheel sizing from a torque-angle diagram",
@@ -455,6 +455,7 @@
     "figure": {
       "type": "section",
       "unit": "mm",
+      "material": "plain",
       "shape": {
         "kind": "rect",
         "b": 12,
@@ -499,13 +500,13 @@
     "id": "mdsp-b02-072",
     "question": "A thin steel ring ($E_s = 200\\text{ GPa}$, $\\alpha_s = 11.7 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$, wall thickness $t = 4.0\\text{ mm}$) is fitted around a solid brass disc ($E_b = 100\\text{ GPa}$, $\\alpha_b = 19.0 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$, $\\nu_b = 0.34$, diameter $D = 100\\text{ mm}$) with zero interface pressure at $20^\\circ\\text{C}$. The assembly is heated uniformly to $120^\\circ\\text{C}$. Treating the brass disc as plane stress (radial displacement $u_b = -p r(1 - \\nu_b)/E_b$) and using thin-ring hoop stress $\\sigma_s = p r/t$, what interface pressure $p$ develops?",
     "options": [
-      "5.54 MPa",
+      "5.55 MPa",
       "10.07 MPa",
       "10.56 MPa",
       "11.68 MPa"
     ],
     "answer": 2,
-    "explanation": "Given: $r = 50\\text{ mm}$, $t = 4.0\\text{ mm}$, $\\Delta T = 100^\\circ\\text{C}$; $E_s = 200\\text{ GPa}$, $\\alpha_s = 11.7\\times 10^{-6}/^\\circ\\text{C}$; $E_b = 100\\text{ GPa}$, $\\alpha_b = 19.0\\times 10^{-6}/^\\circ\\text{C}$, $\\nu_b = 0.34$\nFormula: $p r\\left(\\dfrac{r}{t E_s} + \\dfrac{1 - \\nu_b}{E_b}\\right) = r(\\alpha_b - \\alpha_s)\\Delta T$\nSubstitution: $\\frac{50}{4.0(200{,}000)} + \\frac{0.66}{100{,}000} = 6.91\\times 10^{-5}\\text{ MPa}^{-1}$; mismatch strain $= (19.0 - 11.7)\\times 10^{-6}(100) = 7.30\\times 10^{-4}$; $p = 7.30\\times 10^{-4}/(6.91\\times 10^{-5})$\nAnswer: $10.56\\text{ MPa}$\n5.54 MPa uses the diameter $D$ instead of the radius $r$ in the thin-ring hoop formula. 10.07 MPa omits $(1 - \\nu_b)$ from the brass disc compliance. 11.68 MPa treats the brass core as completely rigid ($u_b = 0$).",
+    "explanation": "Given: $r = 50\\text{ mm}$, $t = 4.0\\text{ mm}$, $\\Delta T = 100^\\circ\\text{C}$; $E_s = 200\\text{ GPa}$, $\\alpha_s = 11.7\\times 10^{-6}/^\\circ\\text{C}$; $E_b = 100\\text{ GPa}$, $\\alpha_b = 19.0\\times 10^{-6}/^\\circ\\text{C}$, $\\nu_b = 0.34$\nFormula: $p r\\left(\\dfrac{r}{t E_s} + \\dfrac{1 - \\nu_b}{E_b}\\right) = r(\\alpha_b - \\alpha_s)\\Delta T$\nSubstitution: $\\frac{50}{4.0(200{,}000)} + \\frac{0.66}{100{,}000} = 6.91\\times 10^{-5}\\text{ MPa}^{-1}$; mismatch strain $= (19.0 - 11.7)\\times 10^{-6}(100) = 7.30\\times 10^{-4}$; $p = 7.30\\times 10^{-4}/(6.91\\times 10^{-5})$\nAnswer: $10.56\\text{ MPa}$\n5.55 MPa uses the diameter $D$ instead of the radius $r$ in the thin-ring hoop formula. 10.07 MPa omits $(1 - \\nu_b)$ from the brass disc compliance. 11.68 MPa treats the brass core as completely rigid ($u_b = 0$).",
     "difficulty": "medium",
     "topic": "Stresses, columns and variable loads",
     "reference": "Thermal interference stress in a compound ring-and-disc assembly",
@@ -865,6 +866,8 @@
     "figure": {
       "type": "section",
       "unit": "in",
+      "material": "plain",
+      "caption": "Rectangular strut section, width b = 3.0 in (thickness t unknown)",
       "shape": {
         "kind": "rect",
         "b": 3.0,
@@ -1052,7 +1055,7 @@
   },
   {
     "id": "mdsp-b02-097",
-    "question": "A helical pinion has a transverse diametral pitch $P_d = 8\\text{ teeth/in}$ and a helix angle $\\psi = 30^\\circ$. What is the axial pitch $p_x$ of the pinion (and the normal diametral pitch $P_{nd} = P_d/\\cos\\psi$ is $9.24\\text{ teeth/in}$)?",
+    "question": "A helical pinion has a transverse diametral pitch $P_d = 8\\text{ teeth/in}$ and a helix angle $\\psi = 30^\\circ$. The cutter's normal diametral pitch is $P_{nd} = P_d/\\cos\\psi = 9.24\\text{ teeth/in}$; what is the axial pitch $p_x$ of the pinion?",
     "options": [
       "0.340 in",
       "0.393 in",
