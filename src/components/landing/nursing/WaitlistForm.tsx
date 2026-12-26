@@ -23,7 +23,7 @@ const INITIAL_VALUES: WaitlistFormValues = {
 };
 
 const LICENSE_COPY: Record<
-  WaitlistLicense,
+  WaitlistLicense | 'phle',
   {
     name: string;
     short: string;
@@ -60,13 +60,18 @@ const LICENSE_COPY: Record<
     short: 'ME exam',
     schoolPlaceholder: 'e.g. Mapúa, MSU-IIT',
   },
+  phle: {
+    name: 'Pharmacy',
+    short: 'PhLE',
+    schoolPlaceholder: 'e.g. UP Manila, UST',
+  },
 };
 
-/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil, Electrical, Mechanical). */
-export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license = 'nursing' }) => {
+/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil, Electrical, Mechanical, Pharmacy). */
+export const WaitlistForm: React.FC<{ license?: WaitlistLicense | 'phle' }> = ({ license = 'nursing' }) => {
   const copy = LICENSE_COPY[license];
   // Fixed sittings to pick from; a free month input otherwise.
-  const examMonths = WAITLIST_EXAM_MONTHS[license];
+  const examMonths = WAITLIST_EXAM_MONTHS[license as WaitlistLicense];
   const baseId = useId();
   const [values, setValues] = useState<WaitlistFormValues>(INITIAL_VALUES);
   const [status, setStatus] = useState<SubmitState>('idle');
@@ -93,7 +98,7 @@ export const WaitlistForm: React.FC<{ license?: WaitlistLicense }> = ({ license 
     e.preventDefault();
     if (status === 'sending') return;
 
-    const result = validateWaitlistForm(values, license);
+    const result = validateWaitlistForm(values, license as WaitlistLicense);
     if (!result.ok) {
       setStatus('error');
       setError(result.error);

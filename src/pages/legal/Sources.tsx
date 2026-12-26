@@ -45,6 +45,11 @@ const sections: LegalSection[] = [
           program. We grouped the board&rsquo;s many small topics into larger ones.
         </p>
         <p>
+          The Pharmacist Licensure Exam (PhLE) six-module structure, weights, item counts and passing rule follow{' '}
+          <strong>RA 10918 (Philippine Pharmacy Act, Sec. 17)</strong> and the <strong>Board of Pharmacy</strong> Tables of Specifications
+          (Resolution No. 10, Series of 2013) as summarized in PRC exam announcements.
+        </p>
+        <p>
           The NCLEX-RN topics follow the four Client Needs categories of the <strong>NCSBN NCLEX-RN Test Plan</strong>.
         </p>
         <p>
@@ -73,6 +78,7 @@ const sections: LegalSection[] = [
           <li><strong>Civil Engineering (CELE):</strong> standard engineering methods taught in civil engineering programs; the concrete and steel design rules of the National Structural Code of the Philippines (NSCP 2015), checked against the American ACI 318-14 and AISC 360 codes it is based on; ASTM test methods; and Philippine laws such as RA 11058 on construction safety. The drawings are our own, and a few pictures were made with AI.</li>
           <li><strong>Electrical Engineering and Master Electrician (REELE, RMELE):</strong> standard methods taught in electrical engineering programs; RA 7920 (the New Electrical Engineering Law), RA 11058, RA 11361 and the DOLE Occupational Safety and Health Standards; the Fire Code rules; and the Philippine Distribution and Grid Codes. <strong>We don&rsquo;t have a copy of the Philippine Electrical Code</strong>: questions on it use only rules that at least two public study or government sources agree on, in our own words. Check the current edition before you rely on a rule at work. The drawings are our own.</li>
           <li><strong>Mechanical Engineering (MELE):</strong> standard methods taught in mechanical engineering programs; steam properties computed with the {site('https://www.iapws.org', 'IAPWS')} equations and refrigerant values from the {site('https://webbook.nist.gov/chemistry/fluid/', 'NIST Chemistry WebBook')}; RA 8495 (the Philippine Mechanical Engineering Act of 1998), the DOLE Occupational Safety and Health Standards, and the National Building Code and Fire Code rules. <strong>We don&rsquo;t have a copy of the Philippine Mechanical Engineering Code</strong>: most code questions use those government rules instead, and a few use public review materials. Check the current code before you rely on a rule at work. The drawings are our own.</li>
+          <li><strong>Pharmacy (PhLE):</strong> RA 10918 (the Philippine Pharmacy Act), RA 9165 (Comprehensive Dangerous Drugs Act), RA 6675 (Generics Act), RA 9711 (FDA Act), RA 9502 (Cheaper Medicines Act), RA 8203 (Special Law on Counterfeit Drugs), RA 8423 (TAMA), and FDA/DOH issuances, read on {site('https://lawphil.net', 'Lawphil')}; plus the Philippine National Formulary (PNF) and standard USP/BP compendial, pharmacognosy, pharmacology and pharmaceutical calculation references.</li>
         </ul>
         <p>
           When we couldn&rsquo;t open an official document, we used summaries from accounting firms, law firms and news reports. This
