@@ -582,18 +582,18 @@
   },
   {
     "id": "pcol-021",
-    "question": "A single $500\\text{ mg}$ IV bolus dose of an antibiotic produces an extrapolated initial plasma concentration $C_0 = 25\\text{ mg/L}$ in a one-compartment model. What is the apparent volume of distribution $V_d$?",
+    "question": "A drug is eliminated partly by the kidneys. During a constant-rate IV infusion at steady state, the plasma concentration is $C_p = 4.0\\text{ mg/L}$ and $120\\text{ mg}$ of unchanged drug is recovered in the urine over a $6.0\\text{-h}$ collection interval. What is the renal clearance $Cl_R$ of the drug?",
     "options": [
-      "$40.0\\text{ L}$",
-      "$20.0\\text{ L}$",
-      "$10.0\\text{ L}$",
-      "$25.0\\text{ L}$"
+      "$20.0\\text{ L/h}$",
+      "$5.0\\text{ L/h}$",
+      "$30.0\\text{ L/h}$",
+      "$1.25\\text{ L/h}$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\text{Dose} = 500\\text{ mg}$; $C_0 = 25\\text{ mg/L}$\nFormula: $V_d = \\dfrac{\\text{Dose}}{C_0}$\nSubstitution: $V_d = \\dfrac{500}{25} = 20.0\\text{ L}$\nAnswer: $20.0\\text{ L}$\n10.0 L halves the true volume. 25.0 L repeats $C_0$ as a volume. 40.0 L doubles the true volume.",
+    "explanation": "Given: $A_u = 120\\text{ mg}$ over $\\Delta t = 6.0\\text{ h}$; $C_p = 4.0\\text{ mg/L}$\nFormula: $Cl_R = \\dfrac{\\Delta A_u / \\Delta t}{C_p}$\nSubstitution: $\\text{Excretion rate} = \\dfrac{120}{6.0} = 20.0\\text{ mg/h}$; $Cl_R = \\dfrac{20.0}{4.0} = 5.0\\text{ L/h}$\nAnswer: $5.0\\text{ L/h}$\n20.0 L/h is the urinary excretion rate without dividing by $C_p$. 30.0 L/h divides $120$ by $4.0$ without dividing by $6.0\\text{ h}$. 1.25 L/h divides by $C_p$ twice.",
     "difficulty": "medium",
     "topic": "ADME and clinical pharmacokinetics calculations",
-    "reference": "Pharmacokinetics: one-compartment IV bolus",
+    "reference": "Shargel & Yu, Applied Biopharmaceutics & Pharmacokinetics",
     "category": "problem",
     "math": true
   },
@@ -847,18 +847,18 @@
   },
   {
     "id": "pcol-030",
-    "question": "In a crossover bioavailability study, a $200\\text{ mg}$ IV dose yields $\\text{AUC}_{\\text{IV}} = 80\\text{ mg}\\cdot\\text{h/L}$ and a $500\\text{ mg}$ oral tablet yields $\\text{AUC}_{\\text{PO}} = 120\\text{ mg}\\cdot\\text{h/L}$. What is the absolute oral bioavailability $F$?",
+    "question": "A drug has a plasma volume $V_p = 3.0\\text{ L}$, extravascular tissue water volume $V_t = 39\\text{ L}$, unbound fraction in plasma $f_u = 0.20$, and unbound fraction in tissue $f_{u,T} = 0.10$. Using $V_d = V_p + V_t \\left(\\dfrac{f_u}{f_{u,T}}\\right)$, what is the apparent volume of distribution $V_d$?",
     "options": [
-      "$40.0\\%$",
-      "$75.0\\%$",
-      "$66.7\\%$",
-      "$60.0\\%$"
+      "$42.0\\text{ L}$",
+      "$22.5\\text{ L}$",
+      "$78.0\\text{ L}$",
+      "$81.0\\text{ L}$"
     ],
     "answer": 3,
-    "explanation": "Given: $\\text{Dose}_{\\text{IV}} = 200\\text{ mg}$; $\\text{AUC}_{\\text{IV}} = 80\\text{ mg}\\cdot\\text{h/L}$; $\\text{Dose}_{\\text{PO}} = 500\\text{ mg}$; $\\text{AUC}_{\\text{PO}} = 120\\text{ mg}\\cdot\\text{h/L}$\nFormula: $F = \\dfrac{\\text{AUC}_{\\text{PO}} \\times \\text{Dose}_{\\text{IV}}}{\\text{AUC}_{\\text{IV}} \\times \\text{Dose}_{\\text{PO}}} \\times 100\\%$\nSubstitution: $F = \\dfrac{120 \\times 200}{80 \\times 500} \\times 100\\% = \\dfrac{24000}{40000} \\times 100\\% = 60.0\\%$\nAnswer: $60.0\\%$\n40.0% takes only the dose ratio $\\text{Dose}_{\\text{IV}}/\\text{Dose}_{\\text{PO}}$. 66.7% takes $\\text{AUC}_{\\text{IV}}/\\text{AUC}_{\\text{PO}}$. 75.0% multiplies $\\text{AUC}_{\\text{PO}}/\\text{AUC}_{\\text{IV}}$ by 0.5.",
+    "explanation": "Given: $V_p = 3.0\\text{ L}$; $V_t = 39\\text{ L}$; $f_u = 0.20$; $f_{u,T} = 0.10$\nFormula: $V_d = V_p + V_t \\left(\\dfrac{f_u}{f_{u,T}}\\right)$\nSubstitution: $V_d = 3.0 + 39 \\left(\\dfrac{0.20}{0.10}\\right) = 3.0 + 78.0 = 81.0\\text{ L}$\nAnswer: $81.0\\text{ L}$\n42.0 L ignores protein binding ($V_p + V_t$). 22.5 L inverts the binding ratio ($f_{u,T}/f_u$). 78.0 L omits the plasma volume $V_p$.",
     "difficulty": "medium",
     "topic": "ADME and clinical pharmacokinetics calculations",
-    "reference": "Pharmacokinetics: absolute bioavailability",
+    "reference": "Rowland & Tozer, Clinical Pharmacokinetics and Pharmacodynamics",
     "category": "problem",
     "math": true
   },
@@ -881,18 +881,18 @@
   },
   {
     "id": "pcol-032",
-    "question": "A $65\\text{-year-old}$ male weighing $70\\text{ kg}$ has a serum creatinine $S_{cr} = 1.5\\text{ mg/dL}$. Using the Cockcroft-Gault equation $\\text{CrCl} = \\dfrac{(140 - \\text{age}) \\times \\text{weight (kg)}}{72 \\times S_{cr}}$, what is his estimated creatinine clearance?",
+    "question": "An antibiotic is $80\\%$ excreted unchanged in the urine ($f_e = 0.80$), and the normal maintenance dose is $1{,}000\\text{ mg/day}$ at $\\text{CrCl}_{\\text{norm}} = 100\\text{ mL/min}$. Using the Giusti-Hayton equation $\\text{Dose}_{\\text{adj}} = \\text{Dose}_{\\text{norm}} \\left[1 - f_e \\left(1 - \\dfrac{\\text{CrCl}_{\\text{pt}}}{\\text{CrCl}_{\\text{norm}}}\\right)\\right]$, what daily dose is needed for a patient with $\\text{CrCl}_{\\text{pt}} = 25\\text{ mL/min}$?",
     "options": [
-      "$48.6\\text{ mL/min}$",
-      "$41.3\\text{ mL/min}$",
-      "$57.2\\text{ mL/min}$",
-      "$72.9\\text{ mL/min}$"
+      "$400\\text{ mg/day}$",
+      "$250\\text{ mg/day}$",
+      "$800\\text{ mg/day}$",
+      "$600\\text{ mg/day}$"
     ],
     "answer": 0,
-    "explanation": "Given: $\\text{age} = 65\\text{ yr}$; $\\text{weight} = 70\\text{ kg}$; $S_{cr} = 1.5\\text{ mg/dL}$ (male)\nFormula: $\\text{CrCl} = \\dfrac{(140 - \\text{age}) \\times \\text{weight}}{72 \\times S_{cr}}$\nSubstitution: $\\text{CrCl} = \\dfrac{(140 - 65) \\times 70}{72 \\times 1.5} = \\dfrac{5250}{108} = 48.6\\text{ mL/min}$\nAnswer: $48.6\\text{ mL/min}$\n41.3 mL/min applies the female 0.85 factor to a male patient. 72.9 mL/min omits $S_{cr} = 1.5$. 57.2 mL/min divides by 0.85.",
+    "explanation": "Given: $\\text{Dose}_{\\text{norm}} = 1{,}000\\text{ mg/day}$; $f_e = 0.80$; $\\text{CrCl}_{\\text{pt}} = 25\\text{ mL/min}$; $\\text{CrCl}_{\\text{norm}} = 100\\text{ mL/min}$\nFormula: $\\text{Dose}_{\\text{adj}} = \\text{Dose}_{\\text{norm}} \\left[1 - f_e \\left(1 - \\dfrac{\\text{CrCl}_{\\text{pt}}}{\\text{CrCl}_{\\text{norm}}}\\right)\\right]$\nSubstitution: $\\text{Dose}_{\\text{adj}} = 1{,}000 \\left[1 - 0.80 \\left(1 - \\dfrac{25}{100}\\right)\\right] = 1{,}000 \\times (1 - 0.60) = 400\\text{ mg/day}$\nAnswer: $400\\text{ mg/day}$\n250 mg/day scales linearly by $\\text{CrCl}_{\\text{pt}}/\\text{CrCl}_{\\text{norm}}$ and ignores non-renal clearance. 600 mg/day reports the fractional reduction ($0.60 \\times 1{,}000$). 800 mg/day multiplies the normal dose by $f_e$.",
     "difficulty": "medium",
     "topic": "ADME and clinical pharmacokinetics calculations",
-    "reference": "Clinical pharmacokinetics: Cockcroft-Gault equation",
+    "reference": "Shargel & Yu, Applied Biopharmaceutics & Pharmacokinetics",
     "category": "problem",
     "math": true
   },
@@ -1431,18 +1431,18 @@
   },
   {
     "id": "pcol-053",
-    "question": "A surgical patient develops acute bleeding shortly after receiving an IV bolus of $7{,}500\\text{ units}$ of unfractionated heparin. Using the standard neutralization ratio of $1\\text{ mg}$ protamine sulfate per $100\\text{ units}$ of heparin, what dose of protamine sulfate is required?",
+    "question": "A patient with hypertension has a blood pressure reading of $150/90\\text{ mmHg}$. Using $\\text{MAP} = \\text{DBP} + \\dfrac{1}{3}(\\text{SBP} - \\text{DBP})$, what is the patient's mean arterial pressure (MAP)?",
     "options": [
-      "$150\\text{ mg}$",
-      "$75.0\\text{ mg}$",
-      "$37.5\\text{ mg}$",
-      "$7.5\\text{ mg}$"
+      "$120\\text{ mmHg}$",
+      "$110\\text{ mmHg}$",
+      "$130\\text{ mmHg}$",
+      "$100\\text{ mmHg}$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\text{Heparin dose} = 7{,}500\\text{ units}$; ratio $= 1\\text{ mg} / 100\\text{ units}$\nFormula: $\\text{Protamine (mg)} = \\dfrac{\\text{Heparin units}}{100}$\nSubstitution: $\\dfrac{7{,}500}{100} = 75.0\\text{ mg}$\nAnswer: $75.0\\text{ mg}$\n37.5 mg halves the required dose. 150 mg uses 2 mg per 100 units. 7.5 mg divides by 1000 instead of 100.",
+    "explanation": "Given: $\\text{SBP} = 150\\text{ mmHg}$; $\\text{DBP} = 90\\text{ mmHg}$\nFormula: $\\text{MAP} = \\text{DBP} + \\dfrac{1}{3}(\\text{SBP} - \\text{DBP})$\nSubstitution: $\\text{MAP} = 90 + \\dfrac{1}{3}(150 - 90) = 90 + 20 = 110\\text{ mmHg}$\nAnswer: $110\\text{ mmHg}$\n120 mmHg takes the arithmetic mean $(150 + 90)/2$. 130 mmHg weights SBP by $2/3$ instead of $1/3$. 100 mmHg adds $10$ instead of $20$.",
     "difficulty": "easy",
     "topic": "Autonomic and cardiovascular pharmacology",
-    "reference": "Cardiovascular pharmacology: heparin reversal",
+    "reference": "Katzung, Basic & Clinical Pharmacology",
     "category": "problem",
     "math": true
   },
@@ -1712,18 +1712,18 @@
   },
   {
     "id": "pcol-068",
-    "question": "An $80\\text{-kg}$ patient in cardiogenic shock is ordered a continuous IV dopamine infusion at $5.0\\text{ mcg/kg/min}$. The infusion bag contains $400\\text{ mg}$ dopamine in $250\\text{ mL}$ D5W ($1{,}600\\text{ mcg/mL}$). What pump rate (in $\\text{mL/h}$) should be set?",
+    "question": "An $80\\text{-kg}$ patient presenting with acute ischemic stroke is ordered IV alteplase at $0.9\\text{ mg/kg}$ (maximum total dose $90\\text{ mg}$), given as $10\\%$ by IV bolus over $1\\text{ min}$ and the remaining $90\\%$ by IV infusion over $60\\text{ min}$. What is the IV bolus dose (in $\\text{mg}$)?",
     "options": [
-      "$30.0\\text{ mL/h}$",
-      "$7.5\\text{ mL/h}$",
-      "$15.0\\text{ mL/h}$",
-      "$12.0\\text{ mL/h}$"
+      "$9.0\\text{ mg}$",
+      "$64.8\\text{ mg}$",
+      "$7.2\\text{ mg}$",
+      "$8.0\\text{ mg}$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\text{weight} = 80\\text{ kg}$; $\\text{rate} = 5.0\\text{ mcg/kg/min}$; $\\text{conc} = 1{,}600\\text{ mcg/mL}$\nFormula: $\\text{mL/h} = \\dfrac{\\text{mcg/kg/min} \\times \\text{weight} \\times 60}{\\text{conc (mcg/mL)}}$\nSubstitution: $\\dfrac{5.0 \\times 80 \\times 60}{1{,}600} = \\dfrac{24{,}000}{1{,}600} = 15.0\\text{ mL/h}$\nAnswer: $15.0\\text{ mL/h}$\n12.0 mL/h uses 4.0 mcg/kg/min. 30.0 mL/h doubles the true rate. 7.5 mL/h halves it.",
+    "explanation": "Given: $\\text{weight} = 80\\text{ kg}$; $\\text{dose} = 0.9\\text{ mg/kg}$ (max $90\\text{ mg}$); $\\text{bolus} = 10\\%$\nFormula: $\\text{Total dose} = \\min(0.9 \\times \\text{weight}, 90)$; $\\text{Bolus} = 0.10 \\times \\text{Total dose}$\nSubstitution: $\\text{Total dose} = 0.9 \\times 80 = 72.0\\text{ mg}$; $\\text{Bolus} = 0.10 \\times 72.0 = 7.2\\text{ mg}$\nAnswer: $7.2\\text{ mg}$\n9.0 mg uses the $90\\text{ mg}$ maximum cap instead of the weight-based $72\\text{ mg}$ dose. 64.8 mg computes the $90\\%$ infusion dose. 8.0 mg uses $1.0\\text{ mg/kg} \\times 10\\%$.",
     "difficulty": "hard",
     "topic": "Autonomic and cardiovascular pharmacology",
-    "reference": "Clinical pharmacology: vasoactive IV infusion rate",
+    "reference": "AHA/ASA Acute Ischemic Stroke Guidelines; Goodman & Gilman",
     "category": "problem",
     "math": true
   },
@@ -1995,18 +1995,18 @@
   },
   {
     "id": "pcol-080",
-    "question": "A malnourished patient with serum albumin $= 2.0\\text{ g/dL}$ (normal $4.4\\text{ g/dL}$) has a measured total phenytoin concentration $C_{\\text{total}} = 8.0\\text{ mg/L}$. Using the Winter-Tozer equation $C_{\\text{corrected}} = \\dfrac{C_{\\text{total}}}{0.2 \\times \\text{albumin (g/dL)} + 0.1}$, what is the corrected total phenytoin concentration?",
+    "question": "A $70\\text{-kg}$ adult requires local infiltration with $2\\%\\text{ w/v}$ lidocaine containing $1:100{,}000$ epinephrine. Given a maximum safe dose of $7.0\\text{ mg/kg}$ for lidocaine with epinephrine, what is the maximum safe volume (in $\\text{mL}$) of the $2\\%\\text{ w/v}$ solution?",
     "options": [
-      "$12.0\\text{ mg/L}$",
-      "$8.0\\text{ mg/L}$",
-      "$20.0\\text{ mg/L}$",
-      "$16.0\\text{ mg/L}$"
+      "$15.8\\text{ mL}$",
+      "$49.0\\text{ mL}$",
+      "$12.3\\text{ mL}$",
+      "$24.5\\text{ mL}$"
     ],
     "answer": 3,
-    "explanation": "Given: $C_{\\text{total}} = 8.0\\text{ mg/L}$; $\\text{albumin} = 2.0\\text{ g/dL}$\nFormula: $C_{\\text{corrected}} = \\dfrac{C_{\\text{total}}}{0.2 \\times \\text{albumin} + 0.1}$\nSubstitution: $0.2(2.0) + 0.1 = 0.50$; $C_{\\text{corrected}} = \\dfrac{8.0}{0.50} = 16.0\\text{ mg/L}$\nAnswer: $16.0\\text{ mg/L}$\n8.0 mg/L uses the uncorrected total level. 12.0 mg/L uses a denominator of 0.67. 20.0 mg/L uses a denominator of 0.40 (omitting the $+0.1$ term).",
+    "explanation": "Given: $\\text{weight} = 70\\text{ kg}$; $\\text{max dose} = 7.0\\text{ mg/kg}$; $2\\%\\text{ w/v} = 20\\text{ mg/mL}$\nFormula: $\\text{Max volume} = \\dfrac{\\text{weight} \\times \\text{max dose}}{\\text{conc (mg/mL)}}$\nSubstitution: $\\text{Max dose} = 70 \\times 7.0 = 490\\text{ mg}$; $\\text{Max volume} = \\dfrac{490}{20} = 24.5\\text{ mL}$\nAnswer: $24.5\\text{ mL}$\n15.8 mL uses the $4.5\\text{ mg/kg}$ limit for plain lidocaine without epinephrine. 49.0 mL treats $2\\%\\text{ w/v}$ as $10\\text{ mg/mL}$. 12.3 mL divides by $40\\text{ mg/mL}$.",
     "difficulty": "hard",
     "topic": "Central nervous system and psychotropic pharmacology",
-    "reference": "CNS pharmacology: Winter-Tozer phenytoin correction",
+    "reference": "Katzung, Basic & Clinical Pharmacology",
     "category": "problem",
     "math": true
   },
@@ -2143,18 +2143,18 @@
   },
   {
     "id": "pcol-088",
-    "question": "A patient with bipolar I disorder stabilized on lithium carbonate $900\\text{ mg/day}$ has a steady-state serum lithium concentration of $0.60\\text{ mEq/L}$. Assuming linear kinetics, what total daily dose is needed to achieve a target steady-state concentration of $1.00\\text{ mEq/L}$?",
+    "question": "A $75\\text{-kg}$ adult in status epilepticus is ordered an IV phenytoin loading dose of $20\\text{ mg/kg}$ infused at the maximum safe rate of $50\\text{ mg/min}$ to avoid hypotension and arrhythmias. How many minutes will the infusion take?",
     "options": [
-      "$1{,}350\\text{ mg/day}$",
-      "$1{,}800\\text{ mg/day}$",
-      "$1{,}200\\text{ mg/day}$",
-      "$1{,}500\\text{ mg/day}$"
+      "$15.0\\text{ min}$",
+      "$60.0\\text{ min}$",
+      "$37.5\\text{ min}$",
+      "$30.0\\text{ min}$"
     ],
     "answer": 3,
-    "explanation": "Given: $\\text{Dose}_1 = 900\\text{ mg/day}$; $C_{ss,1} = 0.60\\text{ mEq/L}$; $C_{ss,2} = 1.00\\text{ mEq/L}$\nFormula: $\\text{Dose}_2 = \\text{Dose}_1 \\times \\dfrac{C_{ss,2}}{C_{ss,1}}$\nSubstitution: $\\text{Dose}_2 = 900 \\times \\dfrac{1.00}{0.60} = 1{,}500\\text{ mg/day}$\nAnswer: $1{,}500\\text{ mg/day}$\n1,200 mg/day increases the dose by only 33%. 1,350 mg/day increases the dose by 50%. 1,800 mg/day doubles the dose.",
+    "explanation": "Given: $\\text{weight} = 75\\text{ kg}$; $\\text{dose} = 20\\text{ mg/kg}$; $\\text{rate} = 50\\text{ mg/min}$\nFormula: $\\text{Time} = \\dfrac{\\text{weight} \\times \\text{dose}}{\\text{rate}}$\nSubstitution: $\\text{Total dose} = 75 \\times 20 = 1{,}500\\text{ mg}$; $\\text{Time} = \\dfrac{1{,}500}{50} = 30.0\\text{ min}$\nAnswer: $30.0\\text{ min}$\n15.0 min uses a $10\\text{ mg/kg}$ dose. 60.0 min uses a $25\\text{ mg/min}$ rate. 37.5 min divides body weight by $2$.",
     "difficulty": "medium",
     "topic": "Central nervous system and psychotropic pharmacology",
-    "reference": "CNS pharmacology: linear steady-state dose proportionality",
+    "reference": "DiPiro, Pharmacotherapy: A Pathophysiologic Approach",
     "category": "problem",
     "math": true
   },

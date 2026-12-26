@@ -42,8 +42,8 @@ def pcol_015():
 
 
 def pcol_021():
-    dose, c0 = 500, 25
-    return dose / c0
+    au, dt, cp = 120, 6.0, 4.0
+    return (au / dt) / cp
 
 
 def pcol_022():
@@ -92,8 +92,8 @@ def pcol_029():
 
 
 def pcol_030():
-    dose_iv, auc_iv, dose_po, auc_po = 200, 80, 500, 120
-    return (auc_po * dose_iv) / (auc_iv * dose_po) * 100
+    vp, vt, fu, fut = 3.0, 39, 0.20, 0.10
+    return vp + vt * (fu / fut)
 
 
 def pcol_031():
@@ -103,8 +103,8 @@ def pcol_031():
 
 
 def pcol_032():
-    age, weight, scr = 65, 70, 1.5
-    return ((140 - age) * weight) / (72 * scr)
+    dose_norm, fe, crcl_pt, crcl_norm = 1000, 0.80, 25, 100
+    return dose_norm * (1 - fe * (1 - crcl_pt / crcl_norm))
 
 
 def pcol_033():
@@ -165,8 +165,8 @@ def pcol_042():
 
 
 def pcol_053():
-    heparin_units, ratio = 7500, 100
-    return heparin_units / ratio
+    sbp, dbp = 150, 90
+    return dbp + (sbp - dbp) / 3
 
 
 def pcol_060():
@@ -176,18 +176,20 @@ def pcol_060():
 
 
 def pcol_068():
-    weight, rate_mcg_kg_min, conc_mcg_ml = 80, 5.0, 1600
-    return (rate_mcg_kg_min * weight * 60) / conc_mcg_ml
+    weight, dose_per_kg, max_dose, bolus_frac = 80, 0.9, 90, 0.10
+    total = min(weight * dose_per_kg, max_dose)
+    return total * bolus_frac
 
 
 def pcol_080():
-    c_total, albumin = 8.0, 2.0
-    return c_total / (0.2 * albumin + 0.1)
+    weight, max_mg_kg, pct_wv = 70, 7.0, 2.0
+    conc_mg_ml = pct_wv * 10
+    return (weight * max_mg_kg) / conc_mg_ml
 
 
 def pcol_088():
-    dose1, css1, css2 = 900, 0.60, 1.00
-    return dose1 * (css2 / css1)
+    weight, dose_per_kg, rate_mg_min = 75, 20, 50
+    return (weight * dose_per_kg) / rate_mg_min
 
 
 def pcol_095():
