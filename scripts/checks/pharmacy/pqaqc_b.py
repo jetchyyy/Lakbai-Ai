@@ -20,9 +20,8 @@ def pqaqc_109():
 
 
 def pqaqc_110():
-    x_bar, s, k = 97.2, 2.1, 2.4
-    m = 98.5  # x_bar < 98.5
-    return abs(m - x_bar) + k * s
+    c_s, vol_ml, sink_factor = 0.15, 900, 3
+    return (c_s * vol_ml) / sink_factor
 
 
 def pqaqc_113():
