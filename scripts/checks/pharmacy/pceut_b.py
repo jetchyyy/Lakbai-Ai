@@ -19,10 +19,8 @@ def pceut_091():
 
 
 def pceut_092():
-    d_cm = 20e-4
-    rho_s, rho_0, g, eta_p = 1.45, 1.05, 980, 50 / 100
-    v_cms = (d_cm**2 * (rho_s - rho_0) * g) / (18 * eta_p)
-    return v_cms * 3600
+    s, a = 152, 200
+    return 20 * (1 - s / a)
 
 
 def pceut_093():
@@ -61,8 +59,8 @@ def pceut_099():
 
 
 def pceut_100():
-    eta1, rho1, t1, rho2, t2 = 0.890, 0.997, 42.0, 1.280, 168.0
-    return eta1 * (rho2 * t2) / (rho1 * t1)
+    v_total, frac_fixed, frac_vol = 200, 0.30, 0.10
+    return (v_total * frac_fixed) / 4 + (v_total * frac_vol) / 2
 
 
 def pceut_101():
@@ -77,8 +75,8 @@ def pceut_102():
 
 
 def pceut_103():
-    f_yield, f_stress, g_rate = 40, 120, 200
-    return (f_stress - f_yield) / g_rate
+    g1, f1, g2, f2 = 50, 100, 200, 240
+    return (f1 / g1) - (f2 / g2)
 
 
 def pceut_113():
@@ -155,8 +153,9 @@ def pceut_134():
 
 
 def pceut_135():
-    d, s, h, cs = 6.0e-6, 120, 2.5e-3, 4.0
-    return (d * s * cs) / h
+    dose, ae_inf, cl_total = 500, 360, 125
+    fe = ae_inf / dose
+    return cl_total * (1 - fe)
 
 
 def pceut_136():
@@ -214,13 +213,13 @@ def pceut_153():
 
 
 def pceut_154():
-    w_wet, w_dry = 2.50, 2.35
-    return ((w_wet - w_dry) / w_wet) * 100
+    mg_per_tab, n_tabs = 2.50, 80000
+    return (mg_per_tab * n_tabs) / 1000
 
 
 def pceut_155():
-    w1, w2 = 10.400, 10.322
-    return ((w1 - w2) / w1) * 100
+    v_room, q_airflow = 120, 3600
+    return q_airflow / v_room
 
 
 def pceut_156():
@@ -246,8 +245,8 @@ def pceut_159():
 
 
 def pceut_160():
-    t90_1, t1, t2, q10 = 2.0, 45, 25, 3.0
-    return t90_1 * (q10 ** ((t1 - t2) / 10))
+    stations, rpm, eff = 36, 25, 0.90
+    return stations * rpm * 60 * eff
 
 
 def pceut_173():
