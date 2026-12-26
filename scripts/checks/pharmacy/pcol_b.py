@@ -41,8 +41,10 @@ def pcol_122():
 
 
 def pcol_125():
-    age, wt_kg, scr = 68, 72, 1.6
-    return ((140 - age) * wt_kg) / (72 * scr)
+    ht_in, tbw_kg, dose_mg_kg = 70, 113, 5
+    ibw = 50 + 2.3 * (ht_in - 60)
+    adj_bw = ibw + 0.4 * (tbw_kg - ibw)
+    return adj_bw * dose_mg_kg
 
 
 def pcol_128():
@@ -88,8 +90,8 @@ def pcol_154():
 
 
 def pcol_158():
-    heparin_units, units_per_mg = 5000, 100
-    return heparin_units / units_per_mg
+    wt_kg, dose_g_kg, conc_g_ml = 24, 1.0, 50 / 250
+    return (wt_kg * dose_g_kg) / conc_g_ml
 
 
 def pcol_163():
@@ -129,8 +131,9 @@ def pcol_190():
 
 
 def pcol_191():
-    c_meas, alb = 7.0, 2.0
-    return c_meas / (0.2 * alb + 0.1)
+    fe, crcl_norm, crcl_pt, normal_dose = 0.80, 100, 25, 500
+    q = 1 - fe * (1 - crcl_pt / crcl_norm)
+    return normal_dose * q
 
 
 def pcol_193():
@@ -139,13 +142,14 @@ def pcol_193():
 
 
 def pcol_195():
-    old_dose, target_c, current_c = 600, 0.9, 0.6
-    return old_dose * (target_c / current_c)
+    ca, cv, qh = 12.0, 3.0, 90
+    er = (ca - cv) / ca
+    return qh * er
 
 
 def pcol_197():
-    dose_mg, c0 = 240, 8.0
-    return dose_mg / c0
+    vd, cl = 40, 4.62
+    return (0.693 * vd) / cl
 
 
 def pcol_199():
@@ -154,8 +158,8 @@ def pcol_199():
 
 
 def pcol_200():
-    target_c, vd, f, s = 15, 40, 1.0, 1.0
-    return (target_c * vd) / (f * s)
+    dose_mg, auc = 300, 60
+    return dose_mg / auc
 
 
 

@@ -144,13 +144,13 @@ def pprac_137():
 
 
 def pprac_138():
-    age_yr, adult_mg = 4, 500
-    return age_yr / (age_yr + 12) * adult_mg
+    age_yr, adult_mg = 5, 400
+    return age_yr / 20 * adult_mg
 
 
 def pprac_139():
-    age_mo, adult_mg = 9, 250
-    return age_mo / 150 * adult_mg
+    drams, gr_per_dram, mg_per_gr = 2, 60, 64.8
+    return drams * gr_per_dram * mg_per_gr / 1000
 
 
 def pprac_140():
@@ -186,8 +186,8 @@ def pprac_145():
 
 
 def pprac_146():
-    days_per_step = 3
-    return days_per_step * (4 + 3 + 2 + 1)
+    dose_ml, doses_per_day, days = 3.5, 2, 10
+    return dose_ml * doses_per_day * days
 
 
 def pprac_147():
@@ -340,9 +340,10 @@ def pprac_179():
 
 
 def pprac_181():
-    vol_ml, pct, e_val = 60, 1, 0.23
+    vol_ml, pct, e_zn, e_dex = 60, 0.25, 0.15, 0.16
     w_drug = vol_ml * (pct / 100)
-    return 0.009 * vol_ml - w_drug * e_val
+    deficit = 0.009 * vol_ml - w_drug * e_zn
+    return deficit / e_dex
 
 
 def pprac_182():
@@ -353,9 +354,10 @@ def pprac_182():
 
 
 def pprac_183():
-    vol_ml, pct, e_val = 60, 1, 0.13
-    w_drug = vol_ml * (pct / 100)
-    return w_drug * e_val * 111.1
+    vol_ml, pct1, e1, pct2, e2 = 30, 0.5, 0.23, 1.0, 0.24
+    w1 = vol_ml * (pct1 / 100)
+    w2 = vol_ml * (pct2 / 100)
+    return 0.009 * vol_ml - (w1 * e1 + w2 * e2)
 
 
 def pprac_184():
@@ -405,8 +407,9 @@ def pprac_191():
 
 
 def pprac_192():
-    vol_ml, hours, drop_factor = 1000, 8, 15
-    return (vol_ml * drop_factor) / (hours * 60)
+    rem_ml, total_h, elapsed_h, drop_factor = 600, 10, 4, 15
+    rem_min = (total_h - elapsed_h) * 60
+    return (rem_ml * drop_factor) / rem_min
 
 
 def pprac_193():
@@ -420,10 +423,10 @@ def pprac_194():
 
 
 def pprac_195():
-    wt_kg, dose_mcg_kg_min, bag_mg, bag_ml = 75, 5, 400, 250
-    mg_per_h = (wt_kg * dose_mcg_kg_min * 60) / 1000
-    conc_mg_ml = bag_mg / bag_ml
-    return mg_per_h / conc_mg_ml
+    dose_mcg_min, bag_mg, bag_ml = 8, 4, 250
+    mcg_per_h = dose_mcg_min * 60
+    conc_mcg_ml = (bag_mg * 1000) / bag_ml
+    return mcg_per_h / conc_mcg_ml
 
 
 def pprac_196():

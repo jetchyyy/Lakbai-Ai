@@ -675,7 +675,7 @@
       "$32$"
     ],
     "answer": 0,
-    "explanation": "Given: control event rate $\\text{CER} = 8.0\\% = 0.080$; experimental event rate $\\text{EER} = 5.5\\% = 0.055$.\nFormula: $\\text{ARR} = \\text{CER} - \\text{EER}$; $\\text{NNT} = \\dfrac{1}{\\text{ARR}}$.\nSubstitution: $\\text{ARR} = 0.080 - 0.055 = 0.025$; $\\text{NNT} = \\dfrac{1}{0.025} = 40$.\nAnswer: $40$.\n13 takes $1/0.080$ (rounded); 18 takes $1/0.055$ (rounded); 32 computes $1/\\text{RRR}$ using $\\text{RRR} = 0.3125$ instead of ARR.",
+    "explanation": "Given: $\\text{CER} = 8.0\\% = 0.080$; $\\text{EER} = 5.5\\% = 0.055$.\nFormula: $\\text{ARR} = \\text{CER} - \\text{EER}$; $\\text{NNT} = \\dfrac{1}{\\text{ARR}}$.\nSubstitution: $\\text{ARR} = 0.080 - 0.055 = 0.025$; $\\text{NNT} = \\dfrac{1}{0.025} = 40$.\nAnswer: $40$.\n13 takes $1/0.080$ (rounded); 18 takes $1/0.055$ (rounded); 32 misplaces the decimal on $\\text{RRR} = 31.25\\%$ as $0.03125$ and computes $1/0.03125$.",
     "difficulty": "medium",
     "topic": "Drug information, literature evaluation and pharmacovigilance",
     "reference": "Biostatistics; clinical trial measures of effect",
@@ -741,7 +741,7 @@
       "$55$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\text{EER} = 6.2\\% = 0.062$; $\\text{CER} = 2.2\\% = 0.022$.\nFormula: $\\text{ARI} = \\text{EER} - \\text{CER}$; $\\text{NNH} = \\dfrac{1}{\\text{ARI}}$.\nSubstitution: $\\text{ARI} = 0.062 - 0.022 = 0.040$; $\\text{NNH} = \\dfrac{1}{0.040} = 25$.\nAnswer: $25$.\n16 takes $1/0.062$; 45 takes $1/0.022$; 55 uses the reciprocal of relative risk increase instead of absolute risk increase.",
+    "explanation": "Given: $\\text{EER} = 6.2\\% = 0.062$; $\\text{CER} = 2.2\\% = 0.022$.\nFormula: $\\text{ARI} = \\text{EER} - \\text{CER}$; $\\text{NNH} = \\dfrac{1}{\\text{ARI}}$.\nSubstitution: $\\text{ARI} = 0.062 - 0.022 = 0.040$; $\\text{NNH} = \\dfrac{1}{0.040} = 25$.\nAnswer: $25$.\n16 takes $1/0.062$; 45 takes $1/0.022$; 55 takes $100 / \\text{RRI}$ using $\\text{RRI} = (0.062 - 0.022)/0.022 = 1.818$.",
     "difficulty": "hard",
     "topic": "Drug information, literature evaluation and pharmacovigilance",
     "reference": "Biostatistics; Number Needed to Harm",
@@ -750,19 +750,20 @@
   },
   {
     "id": "pprac-122",
-    "question": "The Philippine FDA issues an urgent advisory pulling out a batch of pediatric paracetamol syrup contaminated with diethylene glycol, which poses a potentially life-threatening risk of acute renal failure and death. Under FDA Circular No. 2016-012, which recall classification applies?",
+    "question": "In a bioequivalence study comparing a generic tablet with the innovator reference product, which statistical criterion must the $90\\%$ confidence intervals of the geometric mean Test-to-Reference ratios for both $C_{\\max}$ and $\\text{AUC}$ satisfy?",
     "options": [
-      "Class I recall requiring immediate pullout and public advisory",
-      "Class II recall for temporary and medically reversible adverse effects",
-      "Class III recall for minor administrative or labeling non-compliance",
-      "Class IV recall reserved for voluntary manufacturer packaging updates"
+      "Both 90% confidence intervals must fall entirely within 80.00% to 125.00%",
+      "Both 95% confidence intervals must fall entirely within 90.00% to 110.00%",
+      "The mean difference in elimination half-life must yield a p-value above 0.05",
+      "Both 90% confidence intervals must fall entirely within 75.00% to 133.00%"
     ],
     "answer": 0,
-    "explanation": "Under FDA Circular No. 2016-012 (PH-9711-04), a Class I recall applies to products that are potentially life-threatening or could cause severe health risk, permanent damage, or death (as well as grossly deceptive products), requiring immediate pullout and a public FDA Advisory. Class II covers temporary or medically reversible hazards, Class III covers administrative or labeling issues with no significant health hazard, and there is no Class IV recall category.",
+    "explanation": "Regulatory bioequivalence standards (US FDA and Philippine FDA) require that the $90\\%$ confidence intervals of the Test-to-Reference geometric mean ratios for both $C_{\\max}$ and $\\text{AUC}_{0\\to t}$ (and $\\text{AUC}_{0\\to\\infty}$) lie entirely within $80.00\\%\\text{ to }125.00\\%$. Narrower $90\\text{–}110\\%$ bounds apply only to selected narrow therapeutic index drugs, not standard generic tablets; $75\\text{–}133\\%$ is too wide; and non-significant $p$-values for $t_{1/2}$ do not establish bioequivalence.",
+    "reference": "FDA Bioequivalence Guidance; Philippine FDA Circular on Generic Bioequivalence",
     "difficulty": "medium",
     "topic": "Drug information, literature evaluation and pharmacovigilance",
-    "reference": "PH-9711-04 (FDA Circular No. 2016-012; RA 9711 Sec. 5)",
-    "category": "theory"
+    "category": "theory",
+    "math": true
   },
   {
     "id": "pprac-123",
@@ -1119,35 +1120,35 @@
   },
   {
     "id": "pprac-138",
-    "question": "A 4-year-old child is prescribed an oral antibiotic whose usual adult dose is $500\\text{ mg}$. Using Young's Rule, $\\text{Dose} = \\dfrac{\\text{Age (yr)}}{\\text{Age (yr)} + 12} \\times \\text{Adult Dose}$, what is the calculated child's dose?",
+    "question": "A 5-year-old child requires an oral medication whose usual adult dose is $400\\text{ mg}$. Using Dilling's Rule, $\\text{Dose} = \\dfrac{\\text{Age (yr)}}{20} \\times \\text{Adult Dose}$, what is the calculated child's dose?",
     "options": [
-      "$166.7\\text{ mg}$",
-      "$125.0\\text{ mg}$",
-      "$104.2\\text{ mg}$",
-      "$13.3\\text{ mg}$"
+      "$117.6\\text{ mg}$",
+      "$100.0\\text{ mg}$",
+      "$120.0\\text{ mg}$",
+      "$83.3\\text{ mg}$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\text{Age} = 4\\text{ yr}$, $\\text{Adult Dose} = 500\\text{ mg}$.\nFormula: $\\text{Dose} = \\dfrac{\\text{Age}}{\\text{Age} + 12} \\times \\text{Adult Dose}$.\nSubstitution: $\\text{Dose} = \\dfrac{4}{4 + 12} \\times 500 = \\dfrac{4}{16} \\times 500 = 125.0\\text{ mg}$.\nAnswer: $125.0\\text{ mg}$.\n166.7 mg omits the child's age from the denominator ($4/12$); 104.2 mg uses Cowling's Rule $(4+1)/24$; 13.3 mg uses Fried's Rule denominator $150$ with age in years.",
+    "explanation": "Given: $\\text{Age} = 5\\text{ yr}$, $\\text{Adult Dose} = 400\\text{ mg}$.\nFormula: $\\text{Dose} = \\dfrac{\\text{Age (yr)}}{20} \\times \\text{Adult Dose}$.\nSubstitution: $\\text{Dose} = \\dfrac{5}{20} \\times 400 = 100.0\\text{ mg}$.\nAnswer: $100.0\\text{ mg}$.\n117.6 mg applies Young's Rule ($5/(5+12)$); 120.0 mg uses $\\text{Age} + 1$ ($6/20$) in the numerator; 83.3 mg uses $24$ in the denominator ($5/24$).",
+    "reference": "Pediatric dosage calculations; Dilling's Rule",
     "difficulty": "easy",
     "topic": "Systems of measurement, density, specific gravity and dosage",
-    "reference": "Pediatric dosing; Young's Rule",
     "category": "problem",
     "math": true
   },
   {
     "id": "pprac-139",
-    "question": "An infant aged 9 months requires a medication with an adult dose of $250\\text{ mg}$. Using Fried's Rule, $\\text{Dose} = \\dfrac{\\text{Age (months)}}{150} \\times \\text{Adult Dose}$, what is the calculated infant dose?",
+    "question": "An older extemporaneous formula calls for $2\\text{ drams}$ (apothecary) of zinc oxide. Using $1\\text{ dram (apothecary)} = 60\\text{ grains}$ and $1\\text{ grain} = 64.8\\text{ mg}$, how many grams of zinc oxide are required?",
     "options": [
-      "$22.5\\text{ mg}$",
-      "$107.1\\text{ mg}$",
-      "$15.0\\text{ mg}$",
-      "$187.5\\text{ mg}$"
+      "$3.89\\text{ g}$",
+      "$7.20\\text{ g}$",
+      "$7.78\\text{ g}$",
+      "$15.55\\text{ g}$"
     ],
     "answer": 2,
-    "explanation": "Given: $\\text{Age} = 9\\text{ months}$, $\\text{Adult Dose} = 250\\text{ mg}$.\nFormula: $\\text{Dose} = \\dfrac{\\text{Age (months)}}{150} \\times \\text{Adult Dose}$.\nSubstitution: $\\text{Dose} = \\dfrac{9}{150} \\times 250 = 15.0\\text{ mg}$.\nAnswer: $15.0\\text{ mg}$.\n22.5 mg uses $100$ in the denominator instead of $150$; 107.1 mg applies Young's Rule using months ($9/(9+12)$); 187.5 mg divides by $12$ instead of $150$.",
+    "explanation": "Given: $2\\text{ drams (apothecary)}$, $1\\text{ dram} = 60\\text{ gr}$, $1\\text{ gr} = 64.8\\text{ mg}$.\nFormula: $\\text{Mass (g)} = \\dfrac{\\text{Drams} \\times 60 \\times 64.8}{1{,}000}$.\nSubstitution: $\\text{Mass} = \\dfrac{2 \\times 60 \\times 64.8}{1{,}000} = \\dfrac{7{,}776}{1{,}000} = 7.776\\text{ g}$.\nAnswer: $7.78\\text{ g}$.\n3.89 g calculates only $1\\text{ dram}$; 7.20 g uses $1\\text{ gr} = 60\\text{ mg}$; 15.55 g calculates $4\\text{ drams}$.",
+    "reference": "Apothecary-to-metric weight conversions",
     "difficulty": "easy",
     "topic": "Systems of measurement, density, specific gravity and dosage",
-    "reference": "Pediatric dosing; Fried's Rule",
     "category": "problem",
     "math": true
   },
@@ -1255,18 +1256,18 @@
   },
   {
     "id": "pprac-146",
-    "question": "A patient is prescribed a tapering oral prednisone regimen as shown on the dispensing label. What total number of $5\\text{ mg}$ tablets must be dispensed to complete the entire 12-day taper?",
+    "question": "A child is prescribed cefuroxime axetil $250\\text{ mg/5 mL}$ oral suspension as shown on the dispensing label. What total volume, in milliliters, is needed to complete the entire 10-day course?",
     "options": [
-      "$10\\text{ tablets}$",
-      "$30\\text{ tablets}$",
-      "$27\\text{ tablets}$",
-      "$48\\text{ tablets}$"
+      "$35\\text{ mL}$",
+      "$70\\text{ mL}$",
+      "$105\\text{ mL}$",
+      "$50\\text{ mL}$"
     ],
     "answer": 1,
-    "explanation": "Given: $4\\text{ tabs/day} \\times 3\\text{ d} + 3\\text{ tabs/day} \\times 3\\text{ d} + 2\\text{ tabs/day} \\times 3\\text{ d} + 1\\text{ tab/day} \\times 3\\text{ d}$.\nFormula: $\\text{Total tablets} = 3(4 + 3 + 2 + 1)$.\nSubstitution: $\\text{Total tablets} = 3(10) = 30\\text{ tablets}$.\nAnswer: $30\\text{ tablets}$.\n10 tablets sums only one day of each step; 27 tablets omits the final 3-day step ($1\\text{ tab/day}$); 48 tablets multiplies $4\\text{ tabs}$ by all $12\\text{ days}$.",
+    "explanation": "Given: dose $= 3.5\\text{ mL}$, frequency $= \\text{q12h}$ ($2\\text{ doses/day}$), duration $= 10\\text{ days}$.\nFormula: $\\text{Total volume (mL)} = \\text{mL/dose} \\times \\text{doses/day} \\times \\text{days}$.\nSubstitution: $\\text{Total volume} = 3.5 \\times 2 \\times 10 = 70\\text{ mL}$.\nAnswer: $70\\text{ mL}$.\n35 mL assumes once-daily dosing; 105 mL assumes q8h ($3\\text{ doses/day}$); 50 mL calculates $5\\text{ mL}$ once daily for $10\\text{ days}$.",
+    "reference": "Prescription interpretation; antibiotic course volume",
     "difficulty": "medium",
     "topic": "Systems of measurement, density, specific gravity and dosage",
-    "reference": "Dispensing calculations; tapering regimens",
     "category": "problem",
     "math": true,
     "figure": {
@@ -1274,12 +1275,12 @@
       "kind": "label",
       "header": "MANILA CENTRAL PHARMACY · TEL. (02) 8711-0490",
       "date": "2026-11-14",
-      "patient": "Teresa Ramos, 45 y/o F",
+      "patient": "Marco Santos, 6 y/o M",
       "rxLines": [
-        "Prednisone 5 mg Tablet",
-        "Sig: 4 tabs PO qd x 3d, then 3 tabs PO qd x 3d, then 2 tabs PO qd x 3d, then 1 tab PO qd x 3d"
+        "Cefuroxime Axetil 250 mg/5 mL Oral Suspension",
+        "Sig: 3.5 mL PO q12h x 10 days"
       ],
-      "footer": "Take with food in the morning. RPh: M. Reyes, Lic. #0072104"
+      "footer": "SHAKE WELL BEFORE USE. Take with food. RPh: M. Reyes, Lic. #0072104"
     }
   },
   {
@@ -1925,18 +1926,18 @@
   },
   {
     "id": "pprac-181",
-    "question": "A pharmacist needs to prepare $60\\text{ mL}$ of a $1\\%\\text{ w/v}$ pilocarpine hydrochloride ophthalmic solution ($E$-value $= 0.23$), made isotonic with sodium chloride ($0.9\\%\\text{ w/v}$ NaCl equivalent). How many grams of sodium chloride must be added?",
+    "question": "A pharmacist prepares $60\\text{ mL}$ of a $0.25\\%\\text{ w/v}$ zinc sulfate ophthalmic solution ($E_{\\text{ZnSO}_4} = 0.15$) using dextrose ($E_{\\text{dextrose}} = 0.16$) to adjust tonicity to $0.9\\%\\text{ w/v}$ NaCl equivalent, as shown on the prescription. How many grams of dextrose must be added?",
     "options": [
-      "$0.540\\text{ g}$",
-      "$0.402\\text{ g}$",
-      "$0.138\\text{ g}$",
-      "$0.678\\text{ g}$"
+      "$0.518\\text{ g}$",
+      "$3.23\\text{ g}$",
+      "$3.38\\text{ g}$",
+      "$0.083\\text{ g}$"
     ],
     "answer": 1,
-    "explanation": "Given: $V = 60\\text{ mL}$, $W_{\\text{drug}} = 0.60\\text{ g}$, $E = 0.23$, isotonic NaCl $= 0.9\\%\\text{ w/v}$.\nFormula: $\\text{NaCl to add} = 0.009 V - (W_{\\text{drug}} \\times E)$.\nSubstitution: $0.009(60) = 0.540\\text{ g}$; $W_{\\text{drug}} \\times E = 0.60 \\times 0.23 = 0.138\\text{ g}$; $\\text{NaCl to add} = 0.540 - 0.138 = 0.402\\text{ g}$.\nAnswer: $0.402\\text{ g}$.\n0.540 g omits subtracting the drug's NaCl equivalent; 0.138 g is the NaCl equivalent of the drug alone; 0.678 g adds instead of subtracting.",
+    "explanation": "Given: $V = 60\\text{ mL}$, $\\text{ZnSO}_4 = 0.25\\%\\text{ w/v}$ ($0.150\\text{ g}$), $E_{\\text{ZnSO}_4} = 0.15$, $E_{\\text{dextrose}} = 0.16$.\nFormula: $\\text{NaCl deficit} = 0.009V - W_{\\text{drug}} E_{\\text{drug}}$; $W_{\\text{dextrose}} = \\dfrac{\\text{NaCl deficit}}{E_{\\text{dextrose}}}$.\nSubstitution: $\\text{NaCl deficit} = 0.540 - (0.150 \\times 0.15) = 0.5175\\text{ g}$; $W_{\\text{dextrose}} = \\dfrac{0.5175}{0.16} = 3.234\\text{ g}$.\nAnswer: $3.23\\text{ g}$.\n0.518 g is the NaCl equivalent deficit before dividing by $E_{\\text{dextrose}}$; 3.38 g omits the tonicity contribution of zinc sulfate ($0.540/0.16$); 0.083 g multiplies the deficit by $0.16$ instead of dividing.",
+    "reference": "Isotonicity calculations; non-NaCl tonicity adjustment",
     "difficulty": "hard",
     "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
-    "reference": "Isotonicity calculations; sodium chloride equivalent method",
     "category": "problem",
     "math": true,
     "figure": {
@@ -1946,9 +1947,9 @@
       "date": "2026-11-19",
       "patient": "Lourdes Santos, 63 y/o F",
       "rxLines": [
-        "Pilocarpine HCl 1% w/v Ophthalmic Solution, 60 mL",
-        "NaCl q.s. to make isotonic (E = 0.23)",
-        "Sig: 1 gtt OU q6h"
+        "Zinc Sulfate 0.25% w/v Ophthalmic Solution, 60 mL",
+        "Dextrose q.s. to make isotonic (E_ZnSO4 = 0.15, E_dextrose = 0.16)",
+        "Sig: 1 gtt OU BID"
       ],
       "prescriber": "Dr. Paolo Reyes, MD",
       "licenseNo": "0089102",
@@ -1974,18 +1975,18 @@
   },
   {
     "id": "pprac-183",
-    "question": "Using the White-Vincent method, $V_{\\text{iso}} = W_{\\text{drug (g)}} \\times E \\times 111.1$, how many milliliters of purified water should be used to dissolve the active drug when compounding $60\\text{ mL}$ of an isotonic $1\\%\\text{ w/v}$ atropine sulfate ophthalmic solution ($E = 0.13$) before bringing to volume with isotonic vehicle?",
+    "question": "A pharmacist compounds $30\\text{ mL}$ of an ophthalmic solution containing $0.5\\%\\text{ w/v}$ ephedrine sulfate ($E = 0.23$) and $1\\%\\text{ w/v}$ chlorobutanol ($E = 0.24$), adjusted to isotonicity ($0.9\\%\\text{ w/v}$ NaCl equivalent) with sodium chloride. How many grams of sodium chloride are required?",
     "options": [
-      "$14.44\\text{ mL}$",
-      "$7.80\\text{ mL}$",
-      "$51.33\\text{ mL}$",
-      "$8.67\\text{ mL}$"
+      "$0.236\\text{ g}$",
+      "$0.198\\text{ g}$",
+      "$0.107\\text{ g}$",
+      "$0.164\\text{ g}$"
     ],
     "answer": 3,
-    "explanation": "Given: $V_{\\text{final}} = 60\\text{ mL}$, $W_{\\text{drug}} = 0.60\\text{ g}$, $E = 0.13$.\nFormula: $V_{\\text{iso}} = W_{\\text{drug}} \\times E \\times 111.1$.\nSubstitution: $V_{\\text{iso}} = 0.60 \\times 0.13 \\times 111.1 = 8.666\\text{ mL}$.\nAnswer: $8.67\\text{ mL}$.\n14.44 mL uses $1.0\\text{ g}$ of drug ($100\\text{ mL}$ basis) instead of $0.60\\text{ g}$; 7.80 mL multiplies by $100$ instead of $111.1$; 51.33 mL is the volume of isotonic vehicle added ($60 - 8.67$).",
+    "explanation": "Given: $V = 30\\text{ mL}$, ephedrine $= 0.15\\text{ g}$ ($E = 0.23$), chlorobutanol $= 0.30\\text{ g}$ ($E = 0.24$).\nFormula: $W_{\\text{NaCl}} = 0.009V - (W_1 E_1 + W_2 E_2)$.\nSubstitution: $\\text{Drug NaCl eq} = 0.15(0.23) + 0.30(0.24) = 0.0345 + 0.0720 = 0.1065\\text{ g}$; $W_{\\text{NaCl}} = 0.270 - 0.1065 = 0.1635\\text{ g}$.\nAnswer: $0.164\\text{ g}$.\n0.236 g subtracts only ephedrine sulfate; 0.198 g subtracts only chlorobutanol; 0.107 g is the total NaCl equivalent of the two drugs rather than the remaining deficit.",
+    "reference": "Multi-ingredient isotonicity calculations",
     "difficulty": "hard",
     "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
-    "reference": "White-Vincent isotonicity method",
     "category": "problem",
     "math": true
   },
@@ -2202,18 +2203,18 @@
   },
   {
     "id": "pprac-192",
-    "question": "A patient is ordered the intravenous fluid shown on the hospital prescription using a macrodrip administration set calibrated at $15\\text{ gtt/mL}$. What is the required drip rate in drops per minute?",
+    "question": "A patient is ordered the $1{,}000\\text{ mL}$ intravenous fluid over $10\\text{ hours}$ shown on the hospital prescription. After $4\\text{ hours}$, $600\\text{ mL}$ remains in the bag. Using a $15\\text{ gtt/mL}$ macrodrip set, what adjusted drip rate in $\\text{gtt/min}$ is needed to finish the remaining volume on schedule?",
     "options": [
-      "$62.5\\text{ gtt/min}$",
+      "$15.0\\text{ gtt/min}$",
+      "$37.5\\text{ gtt/min}$",
       "$41.7\\text{ gtt/min}$",
-      "$20.8\\text{ gtt/min}$",
-      "$31.3\\text{ gtt/min}$"
+      "$25.0\\text{ gtt/min}$"
     ],
     "answer": 3,
-    "explanation": "Given: $V = 1{,}000\\text{ mL}$, time $= 8\\text{ h} = 480\\text{ min}$, drop factor $= 15\\text{ gtt/mL}$.\nFormula: $\\text{Rate (gtt/min)} = \\dfrac{V\\text{ (mL)} \\times \\text{drop factor (gtt/mL)}}{\\text{time (min)}}$.\nSubstitution: $\\text{Rate} = \\dfrac{1{,}000 \\times 15}{8 \\times 60} = \\dfrac{15{,}000}{480} = 31.25\\text{ gtt/min}$.\nAnswer: $31.3\\text{ gtt/min}$.\n41.7 gtt/min uses a $20\\text{ gtt/mL}$ set; 20.8 gtt/min uses a $10\\text{ gtt/mL}$ set; 62.5 gtt/min divides by $4\\text{ h}$ instead of $8\\text{ h}$.",
+    "explanation": "Given: remaining volume $= 600\\text{ mL}$, remaining time $= 10 - 4 = 6\\text{ h} = 360\\text{ min}$, drop factor $= 15\\text{ gtt/mL}$.\nFormula: $\\text{Adjusted rate (gtt/min)} = \\dfrac{V_{\\text{rem}} \\times \\text{drop factor}}{\\text{time}_{\\text{rem}}\\text{ (min)}}$.\nSubstitution: $\\text{Rate} = \\dfrac{600 \\times 15}{6 \\times 60} = \\dfrac{9{,}000}{360} = 25.0\\text{ gtt/min}$.\nAnswer: $25.0\\text{ gtt/min}$.\n15.0 gtt/min divides $600\\text{ mL}$ over the full $10\\text{ hours}$; 37.5 gtt/min divides $600\\text{ mL}$ over the elapsed $4\\text{ hours}$; 41.7 gtt/min uses the original $1{,}000\\text{ mL}$ over $6\\text{ hours}$.",
+    "reference": "IV flow rate adjustments",
     "difficulty": "medium",
     "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
-    "reference": "IV flow rate calculations",
     "category": "problem",
     "math": true,
     "figure": {
@@ -2224,7 +2225,7 @@
       "patient": "Antonio Garcia, 54 y/o M",
       "rxLines": [
         "D5LR 1,000 mL IV Bottle #1",
-        "Sig: Infuse IV over 8 hours via macrodrip set (15 gtt/mL)"
+        "Sig: Infuse IV over 10 hours via macrodrip set (15 gtt/mL)"
       ],
       "prescriber": "Dr. Sofia Evangelista, MD",
       "licenseNo": "0119044",
@@ -2281,18 +2282,18 @@
   },
   {
     "id": "pprac-195",
-    "question": "A $75\\text{ kg}$ ICU patient is ordered a continuous IV dopamine infusion at $5\\text{ mcg/kg/min}$ using the premixed bag shown on the pharmacy label. What infusion pump rate in $\\text{mL/h}$ delivers the ordered dose?",
+    "question": "An ICU patient with septic shock is ordered a continuous IV norepinephrine infusion at $8\\text{ mcg/min}$ using the premixed bag shown on the pharmacy label. What infusion pump rate in $\\text{mL/h}$ delivers the ordered dose?",
     "options": [
-      "$5.63\\text{ mL/h}$",
-      "$28.13\\text{ mL/h}$",
-      "$2.34\\text{ mL/h}$",
-      "$14.06\\text{ mL/h}$"
+      "$0.5\\text{ mL/h}$",
+      "$15.0\\text{ mL/h}$",
+      "$60.0\\text{ mL/h}$",
+      "$30.0\\text{ mL/h}$"
     ],
     "answer": 3,
-    "explanation": "Given: weight $= 75\\text{ kg}$, dose $= 5\\text{ mcg/kg/min}$, bag $= 400\\text{ mg}$ in $250\\text{ mL}$ ($1.6\\text{ mg/mL}$).\nFormula: $\\text{Rate (mL/h)} = \\dfrac{\\text{Weight} \\times \\text{Dose (mcg/kg/min)} \\times 60 / 1{,}000}{\\text{Concentration (mg/mL)}}$.\nSubstitution: $\\text{mg/h} = \\dfrac{75 \\times 5 \\times 60}{1{,}000} = 22.5\\text{ mg/h}$; $\\text{Rate} = \\dfrac{22.5}{1.6} = 14.06\\text{ mL/h}$.\nAnswer: $14.06\\text{ mL/h}$.\n5.63 mL/h assumes a $400\\text{ mg/100 mL}$ ($4\\text{ mg/mL}$) concentration; 28.13 mL/h doubles the dose to $10\\text{ mcg/kg/min}$; 2.34 mL/h omits multiplying by $60\\text{ min/h}$ and misplaces a decimal.",
+    "explanation": "Given: dose $= 8\\text{ mcg/min}$, bag $= 4\\text{ mg}$ ($4{,}000\\text{ mcg}$) in $250\\text{ mL}$ ($16\\text{ mcg/mL}$).\nFormula: $\\text{Rate (mL/h)} = \\dfrac{\\text{Dose (mcg/min)} \\times 60\\text{ min/h}}{\\text{Concentration (mcg/mL)}}$.\nSubstitution: $\\text{mcg/h} = 8 \\times 60 = 480\\text{ mcg/h}$; $\\text{Rate} = \\dfrac{480}{16} = 30.0\\text{ mL/h}$.\nAnswer: $30.0\\text{ mL/h}$.\n0.5 mL/h omits multiplying by $60\\text{ min/h}$; 15.0 mL/h assumes an $8\\text{ mg/250 mL}$ ($32\\text{ mcg/mL}$) bag; 60.0 mL/h assumes a $2\\text{ mg/250 mL}$ ($8\\text{ mcg/mL}$) bag.",
+    "reference": "Critical care vasoactive IV infusion rate",
     "difficulty": "hard",
     "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
-    "reference": "Critical care vasoactive IV infusion rate",
     "category": "problem",
     "math": true,
     "figure": {
@@ -2300,10 +2301,10 @@
       "kind": "label",
       "header": "ST. JUDE ICU PHARMACY · IV ADMIXTURE",
       "date": "2026-11-21",
-      "patient": "Miguel Santos, 67 y/o M (Wt: 75 kg)",
+      "patient": "Miguel Santos, 67 y/o M",
       "rxLines": [
-        "Dopamine HCl 400 mg in 250 mL D5W",
-        "Sig: Infuse IV at 5 mcg/kg/min; titrate to MAP ≥ 65 mmHg"
+        "Norepinephrine Bitartrate 4 mg in 250 mL D5W",
+        "Sig: Infuse IV at 8 mcg/min; titrate to MAP ≥ 65 mmHg"
       ],
       "footer": "HIGH-ALERT MEDICATION. Infuse via smart pump. RPh: C. Diaz, Lic. #0089412"
     }
@@ -2378,18 +2379,18 @@
   },
   {
     "id": "pprac-200",
-    "question": "According to ISMP High-Alert Medication safety standards, why must concentrated potassium chloride ($2\\text{ mEq/mL}$) vials be removed from general hospital ward floor stock?",
+    "question": "Although $5\\%$ dextrose in water ($\\text{D}_5\\text{W}$, $\\approx 278\\text{ mOsmol/L}$) is iso-osmotic in the IV bag, why does it behave as a hypotonic solution once infused into the bloodstream?",
     "options": [
-      "Undiluted potassium chloride is a PDEA dangerous drug requiring a yellow prescription",
-      "Concentrated potassium chloride precipitates immediately when stored below 25 degrees Celsius",
-      "Potassium ions oxidize plastic IV tubing within 30 minutes of preparation",
-      "Accidental undiluted IV bolus administration causes rapid hyperkalemia and fatal cardiac arrest"
+      "Dextrose draws sodium ions out of erythrocytes into the interstitial space by active transport",
+      "Hepatic gluconeogenesis converts infused dextrose into hyperosmolar glycogen granules",
+      "Renal tubules immediately excrete all infused dextrose before it crosses capillary membranes",
+      "Cellular metabolism rapidly consumes the dextrose, leaving free water that lowers plasma tonicity"
     ],
     "answer": 3,
-    "explanation": "Concentrated potassium chloride is an ISMP High-Alert Medication because inadvertent undiluted IV push administration causes abrupt, fatal hyperkalemia and cardiac arrest; therefore, premixed IV bags are stocked and concentrated vials are restricted to pharmacy compounding areas. KCl does not precipitate at room temperature, does not oxidize PVC tubing, and is not a controlled substance under RA 9165.",
+    "explanation": "In the IV bag, $\\text{D}_5\\text{W}$ has an osmolarity near $278\\text{ mOsmol/L}$ and is iso-osmotic with plasma. Once infused, cells rapidly take up and metabolize the dextrose, leaving solute-free water behind, which lowers extracellular osmolarity and shifts water into cells like a hypotonic fluid.",
+    "reference": "Clinical fluid therapy; osmolarity vs in vivo tonicity",
     "difficulty": "easy",
     "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
-    "reference": "ISMP High-Alert Medications; concentrated electrolyte safety",
     "category": "theory",
     "math": true
   }
