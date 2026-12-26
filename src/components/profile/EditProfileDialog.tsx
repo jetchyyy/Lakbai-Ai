@@ -4,10 +4,10 @@ import { Button } from '../common/Button';
 import { inputClass } from '../auth/styles';
 import { api, ApiError } from '../../lib/api';
 import { useSession } from '../../lib/auth';
-import { DEFAULT_DAILY_QUESTIONS, nextEngineeringSittings, nextLetSittings, nextMonths, nextSittings, useProfile, type Profile, type ReviewerStatus } from '../../lib/profile';
+import { DEFAULT_DAILY_QUESTIONS, nextEngineeringSittings, nextLetSittings, nextMonths, nextPharmacySittings, nextSittings, useProfile, type Profile, type ReviewerStatus } from '../../lib/profile';
 import { toApiProfile } from '../../lib/sync';
 import { useTrack } from '../../lib/tracks';
-import { isEngineeringTrack, isNursingTrack, isTeachingTrack } from '../../shared/sync-keys';
+import { isEngineeringTrack, isNursingTrack, isPharmacyTrack, isTeachingTrack } from '../../shared/sync-keys';
 
 const label = 'block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5';
 
@@ -17,6 +17,7 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
   const { profile, setProfile } = useProfile();
   const track = useTrack();
   const nursing = isNursingTrack(track.id);
+  const pharmacy = isPharmacyTrack(track.id);
   const teaching = isTeachingTrack(track.id);
   const engineering = isEngineeringTrack(track.id);
 
@@ -35,16 +36,18 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
           ? nextLetSittings()
           : engineering
             ? nextEngineeringSittings(track.id)
-            : nursing
-              ? nextMonths(new Date(), 12)
-              : nextMonths();
+            : pharmacy
+              ? nextPharmacySittings()
+              : nursing
+                ? nextMonths(new Date(), 12)
+                : nextMonths();
     const options = [...list, { value: 'later', label: 'Later than that' }, { value: 'unsure', label: 'Not sure yet' }];
     // Keep a saved date that's no longer in the list (e.g. this month's exam).
     if (profile?.targetExam && !options.some((o) => o.value === profile.targetExam)) {
       options.unshift({ value: profile.targetExam, label: profile.targetExam });
     }
     return options;
-  }, [track.id, teaching, engineering, nursing, profile?.targetExam]);
+  }, [track.id, teaching, engineering, pharmacy, nursing, profile?.targetExam]);
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,7 +109,7 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
         <div>
           <label htmlFor="ep-status" className={label}>Where you are</label>
           <select id="ep-status" className={inputClass} value={status} onChange={(e) => setStatus(e.target.value as ReviewerStatus)}>
-            <option value="student">{nursing ? 'Nursing student' : teaching ? 'Education student' : engineering ? 'Engineering student' : 'BSA student'}</option>
+            <option value="student">{nursing ? 'Nursing student' : pharmacy ? 'Pharmacy student' : teaching ? 'Education student' : engineering ? 'Engineering student' : 'BSA student'}</option>
             <option value="first-taker">First-time taker</option>
             <option value="retaker">Retaker</option>
             <option value="working">Working while reviewing</option>

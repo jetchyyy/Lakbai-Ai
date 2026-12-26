@@ -12,16 +12,16 @@ const makeTrack = (id: Track['id'], name: string): Track => ({
 });
 
 describe('groupTracks', () => {
-  it('groups accounting tracks separately from nursing when both are present', () => {
-    const tracks = [makeTrack('cpa', 'CPA'), makeTrack('ctt', 'CTT'), makeTrack('nle', 'NLE')];
+  it('groups accounting tracks separately from healthcare when both are present', () => {
+    const tracks = [makeTrack('cpa', 'CPA'), makeTrack('ctt', 'CTT'), makeTrack('nle', 'NLE'), makeTrack('phle', 'PhLE')];
     const groups = groupTracks(tracks);
     expect(groups.map((g) => ({ id: g.id, label: g.label, ids: g.tracks.map((t) => t.id) }))).toEqual([
       { id: 'accounting', label: 'Accounting', ids: ['cpa', 'ctt'] },
-      { id: 'nursing', label: 'Nursing', ids: ['nle'] },
+      { id: 'healthcare', label: 'Healthcare', ids: ['nle', 'phle'] },
     ]);
   });
 
-  it('omits the nursing group when nursing is not available', () => {
+  it('omits the healthcare group when no healthcare tracks are available', () => {
     const tracks = [makeTrack('cpa', 'CPA'), makeTrack('cb', 'CB')];
     const groups = groupTracks(tracks);
     expect(groups).toHaveLength(1);

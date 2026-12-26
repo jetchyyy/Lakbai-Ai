@@ -203,10 +203,28 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
       weights: { IPPE: 35, MEMA: 35, MDSP: 30 },
     },
   },
+  // Hours, weights and pass rule: docs/research/pharmacy/overview.md (RA 10918 Sec. 17).
+  phle: {
+    id: 'phle',
+    name: 'Pharmacist Licensure Exam',
+    short: 'PhLE',
+    issuer: 'PRC Board of Pharmacy',
+    subjects: ['PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC'],
+    calculator: 'scientific',
+    mock: {
+      items: 100,
+      minutes: 120,
+      paperMinutes: { PCHEM: 120, PCOG: 90, PPRAC: 120, PCOL: 90, PCEUT: 120, PQAQC: 120 },
+      passing: 75,
+      minPaper: 50,
+      papers: { PCHEM: 100, PCOG: 100, PPRAC: 100, PCOL: 100, PCEUT: 100, PQAQC: 100 },
+      weights: { PCHEM: 20, PCOG: 15, PPRAC: 17.5, PCOL: 15, PCEUT: 17.5, PQAQC: 15 },
+    },
+  },
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));

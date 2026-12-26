@@ -18,6 +18,7 @@ import { recordEvents } from '../game/store';
 import { AVAILABLE_BOARDS, loadPaper } from '../data/mockBoards';
 import { AVAILABLE_LET_BOARDS, loadLetPaper } from '../data/mockBoards/let';
 import { availableEngineeringBoards, loadEngineeringPaper } from '../data/mockBoards/engineering';
+import { availablePharmacyBoards, loadPharmacyPaper } from '../data/mockBoards/pharmacy';
 import { loadSubjects } from '../data/content';
 import { QUESTIONS_BY_SUBJECT } from '../data/questionBank';
 import {
@@ -66,6 +67,11 @@ import {
   type EngineeringBoardId,
   type EngineeringProgress,
 } from '../lib/engineeringBoards';
+import {
+  PHARMACY_BOARD_COUNT,
+  pharmacyBoards,
+  type PharmacyProgress,
+} from '../lib/pharmacyBoards';
 import type { Question, Situation, SubjectCode } from '../types';
 
 type BoardItem = Question & { situation?: string; situationNo?: number };
@@ -95,12 +101,13 @@ function itemsOf(data: Situation[]): BoardItem[] {
   return data.flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
 }
 
-/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET and engineering mock boards. */
+/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET, Pharmacy and engineering mock boards. */
 export const MockBoards: React.FC = () => {
   const track = useTrack();
   const { board, paper } = useParams();
   // key: switching between engineering licenses must not carry one license's saved boards into another
   if (isEngineeringBoardId(track.id)) return <EngineeringMockBoards key={track.id} id={track.id} board={board} paper={paper} />;
+  if (track.id === 'phle') return <PharmacyMockBoards board={board} paper={paper} />;
   if (track.id === 'let') return <LetMockBoards track={track} board={board} paper={paper} />;
   if (track.id !== 'nle') return <Navigate to="/mock-exam" replace />;
   return <NleMockBoards board={board} paper={paper} />;
@@ -296,6 +303,68 @@ const EngineeringMockBoards: React.FC<{ id: EngineeringBoardId; board?: string; 
       }))}
       paperSeconds={(p) => boards.seconds(p as SubjectCode)}
       dayLabel={boards.days.length > 1 ? (p) => `Day ${boards.days.findIndex((d) => d.papers.includes(p as SubjectCode)) + 1}` : undefined}
+    />
+  );
+};
+
+const PharmacyMockBoards: React.FC<{ board?: string; paper?: string }> = ({ board, paper }) => {
+  const isPro = useIsPro();
+  const boards = useMemo(() => pharmacyBoards(), []);
+  const available = useMemo(() => availablePharmacyBoards(), []);
+  const [progress, setProgress] = useLocalStorage<PharmacyProgress>(boards.storageKey, {});
+  const n = Number(board);
+  const paperCount = boards.papers.length;
+  const lockOf = (b: number) => boards.lock(progress, b, { isPro, available });
+
+  if (!board) {
+    return (
+      <BoardList
+        boardCount={PHARMACY_BOARD_COUNT}
+        notice={
+          available.length === 0
+            ? 'The mock boards are coming soon. We are still writing and checking them. Practice questions are a good place to start while you wait.'
+            : undefined
+        }
+        description={`${PHARMACY_BOARD_COUNT} full Pharmacist Licensure Exam mock boards. Day 1 covers PCHEM, PCOG and PPRAC; Day 2 covers PCOL, PCEUT and PQAQC. Finish a board to open the next one. Each board is harder than the last.`}
+        ruleText={`You pass when your general weighted average (${boards.papers.map((p) => `${p} ${boards.weights[p]}%`).join(', ')}) is ${boards.passAverage}% or higher and no module is below ${boards.passMinimum}%.`}
+        progress={progress}
+        papers={boards.papers}
+        getLock={lockOf}
+        getResult={(b) => boards.result(progress[b])}
+        isDone={(b) => boards.done(progress, b)}
+        getNext={(b) => boards.nextPaper(progress, b)}
+        cardMeta={(b) => `${TIER_LABEL[boards.tier(b)]} · ${boards.totalItems} items · ${paperCount} modules${b === 1 ? ' · Free' : ''}`}
+      />
+    );
+  }
+
+  if (!Number.isInteger(n) || n < 1 || n > PHARMACY_BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
+  const code = boards.papers.find((p) => p === paper?.toUpperCase());
+  if (paper && !code) return <Navigate to={`/mock-boards/${n}`} replace />;
+
+  return (
+    <BoardGate
+      board={n}
+      boardCount={PHARMACY_BOARD_COUNT}
+      nextAvailable={available.includes(n + 1)}
+      paper={code}
+      lock={lockOf(n)}
+      progress={progress}
+      setProgress={setProgress as React.Dispatch<React.SetStateAction<AnyProgress>>}
+      loadItems={(b, p) => loadPharmacyPaper(b, p)}
+      nextPaper={boards.nextPaper(progress, n)}
+      boardDone={boards.done(progress, n)}
+      result={boards.result(progress[n])}
+      passAverage={boards.passAverage}
+      passMinimum={boards.passMinimum}
+      weights={boards.weights}
+      overviewSubtitle={`${TIER_LABEL[boards.tier(n)]} difficulty · ${paperCount} modules. Answers are shown only after you submit a module.`}
+      sections={boards.days.map((d) => ({
+        title: d.title,
+        papers: d.papers.map((c) => ({ code: c, label: `${c} · ${boards.paperNames[c]}`, items: boards.items(c), seconds: boards.seconds(c) })),
+      }))}
+      paperSeconds={(p) => boards.seconds(p as SubjectCode)}
+      dayLabel={(p) => `Day ${boards.days.findIndex((d) => d.papers.includes(p as SubjectCode)) + 1}`}
     />
   );
 };

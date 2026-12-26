@@ -61,7 +61,7 @@ const LICENSE_COPY: Record<
     schoolPlaceholder: 'e.g. Mapúa, MSU-IIT',
   },
   phle: {
-    name: 'Pharmacy',
+    name: 'Pharmacist Licensure Exam',
     short: 'PhLE',
     schoolPlaceholder: 'e.g. UP Manila, UST',
   },

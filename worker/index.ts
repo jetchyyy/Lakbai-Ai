@@ -438,15 +438,16 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'GET /api/features': {
       // Signed-out pages (landing, sign-up) ask whether gated tracks are open to everyone.
-      const [nursing, nclex, letOpen, civil, electrical, mechanical] = await Promise.all([
+      const [nursing, nclex, letOpen, civil, electrical, mechanical, pharmacy] = await Promise.all([
         flagOn(env, 'nursing_enabled'),
         flagOn(env, 'nclex_enabled'),
         flagOn(env, 'let_enabled'),
         flagOn(env, 'civil_enabled'),
         flagOn(env, 'electrical_enabled'),
         flagOn(env, 'mechanical_enabled'),
+        flagOn(env, 'pharmacy_enabled'),
       ]);
-      return json({ nursing, nclex, let: letOpen, civil, electrical, mechanical } satisfies Features, 200, 'public, max-age=60');
+      return json({ nursing, nclex, let: letOpen, civil, electrical, mechanical, pharmacy } satisfies Features, 200, 'public, max-age=60');
     }
 
     case 'GET /api/plans/public': {
@@ -850,7 +851,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
   const user = data.user;
   if (!user) return json({ user: null } satisfies MeResponse);
 
-  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, letOpen, civilOpen, electricalOpen, mechanicalOpen, aiOn, odyChatOn] = await Promise.all([
+  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, letOpen, civilOpen, electricalOpen, mechanicalOpen, pharmacyOpen, aiOn, odyChatOn] = await Promise.all([
     // select('*') keeps working if the admin migration hasn't been run yet (no role/suspended columns).
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('user_state').select('key, data').eq('user_id', user.id),
@@ -862,6 +863,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     flagOn(env, 'civil_enabled'),
     flagOn(env, 'electrical_enabled'),
     flagOn(env, 'mechanical_enabled'),
+    flagOn(env, 'pharmacy_enabled'),
     flagOn(env, 'ai_tutor'),
     flagOn(env, 'ody_chat'),
   ]);
@@ -903,6 +905,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
       civil: civilOpen || (r?.early_access ?? []).includes('civil') || r?.role === 'admin' || r?.role === 'viewer',
       electrical: electricalOpen || (r?.early_access ?? []).includes('electrical') || r?.role === 'admin' || r?.role === 'viewer',
       mechanical: mechanicalOpen || (r?.early_access ?? []).includes('mechanical') || r?.role === 'admin' || r?.role === 'viewer',
+      pharmacy: pharmacyOpen || (r?.early_access ?? []).includes('pharmacy') || r?.role === 'admin' || r?.role === 'viewer',
       aiTutor: aiOn && Boolean(env.ANTHROPIC_API_KEY),
       odyChat: odyChatOn && Boolean(env.ANTHROPIC_API_KEY),
     } satisfies Features,
@@ -1065,6 +1068,22 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
       if (error) throw new HttpError(400, error.message);
       await audit(s, mechanical ? 'user.mechanical_access_on' : 'user.mechanical_access_off', id, { track: patch.track ?? cur.track });
+      return json({ ok: true });
+    }
+    if (action === 'pharmacy-access' && method === 'POST') {
+      // Testers: give or take early access to Pharmacist (PhLE); optionally move them onto the track.
+      const { pharmacy, switchToPharmacy } = await body<{ pharmacy: boolean; switchToPharmacy?: boolean }>(request);
+      if (typeof pharmacy !== 'boolean') throw new HttpError(400, 'Invalid value.');
+      const { data: cur, error: readErr } = await s.svc.from('profiles').select('early_access, track').eq('id', id).maybeSingle();
+      if (readErr || !cur) throw new HttpError(404, 'User not found.');
+      const others = ((cur.early_access ?? []) as string[]).filter((f) => f !== 'pharmacy');
+      const patch: Record<string, unknown> = { early_access: pharmacy ? [...others, 'pharmacy'] : others };
+      if (pharmacy && switchToPharmacy) patch.track = 'phle';
+      // Taking access away also moves them off Pharmacist (PhLE), back to CPA.
+      if (!pharmacy && cur.track === 'phle') patch.track = 'cpa';
+      const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
+      if (error) throw new HttpError(400, error.message);
+      await audit(s, pharmacy ? 'user.pharmacy_access_on' : 'user.pharmacy_access_off', id, { track: patch.track ?? cur.track });
       return json({ ok: true });
     }
     if (action === 'export' && method === 'GET') {

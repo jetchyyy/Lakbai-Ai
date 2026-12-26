@@ -26,6 +26,7 @@ export const SYNCED_KEYS = [
   'cpa-ree-mock-boards',
   'cpa-rme-mock-boards',
   'cpa-mech-mock-boards',
+  'cpa-phle-mock-boards',
   'cpa-study-plan',
   'cpa-study-plan-others',
   'cpa-study-plan-done',
@@ -44,15 +45,21 @@ export const SUBJECTS = [
   'CSTR', 'CMST', 'CHGE',
   'EMAT', 'ESAS', 'EEPS', 'MTEC', 'MPEC',
   'IPPE', 'MEMA', 'MDSP',
+  'PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC',
 ] as const;
 /** LET Secondary majors (8 specialization codes). Elementary takers have `letMajor: null`. */
 export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'] as const;
-/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical). */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'let', 'civil', 'ree', 'rme', 'mech'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the Pharmacist Licensure Exam (PhLE), the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical). */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'phle', 'let', 'civil', 'ree', 'rme', 'mech'] as const;
 export type TrackId = (typeof TRACKS)[number];
 /** Nursing licenses (NLE in the Philippines, NCLEX-RN in the US): no legacy CPA XP, nursing ranks and games. */
 export const NURSING_TRACKS: readonly TrackId[] = ['nle', 'nclex'];
 export const isNursingTrack = (id: string | null | undefined): boolean => (NURSING_TRACKS as readonly string[]).includes(id ?? '');
+/** Pharmacy license (PhLE): no legacy CPA XP, pharmacy ranks. */
+export const PHARMACY_TRACKS: readonly TrackId[] = ['phle'];
+export const isPharmacyTrack = (id: string | null | undefined): boolean => (PHARMACY_TRACKS as readonly string[]).includes(id ?? '');
+/** Healthcare licenses (Nursing + Pharmacy). */
+export const isHealthcareTrack = (id: string | null | undefined): boolean => isNursingTrack(id) || isPharmacyTrack(id);
 /** Teaching licenses (LET): no legacy CPA XP. */
 export const TEACHING_TRACKS: readonly TrackId[] = ['let'];
 export const isTeachingTrack = (id: string | null | undefined): boolean => (TEACHING_TRACKS as readonly string[]).includes(id ?? '');
@@ -61,7 +68,7 @@ export const ENGINEERING_TRACKS: readonly TrackId[] = ['civil', 'ree', 'rme', 'm
 export const isEngineeringTrack = (id: string | null | undefined): boolean => (ENGINEERING_TRACKS as readonly string[]).includes(id ?? '');
 /** Licenses that came after per-license XP, so they start clean (no legacy CPA XP or badges). */
 export const isNonAccountingTrack = (id: string | null | undefined): boolean =>
-  isNursingTrack(id) || isTeachingTrack(id) || isEngineeringTrack(id);
+  isNursingTrack(id) || isPharmacyTrack(id) || isTeachingTrack(id) || isEngineeringTrack(id);
 export const STATUSES = ['student', 'first-taker', 'retaker', 'working'] as const;
 
 /** Profile as the app sends and receives it over /api. */
@@ -93,6 +100,8 @@ export interface Features {
   electrical?: boolean;
   /** The Mechanical Engineer track: flag on, early access, or staff. */
   mechanical?: boolean;
+  /** The Pharmacist (PhLE) track: flag on, early access, or staff. */
+  pharmacy?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */
@@ -200,4 +209,10 @@ export interface AdminElectricalAccessBody {
 export interface AdminMechanicalAccessBody {
   mechanical: boolean;
   switchToMechanical?: boolean;
+}
+
+/** POST /api/admin/users/:id/pharmacy-access */
+export interface AdminPharmacyAccessBody {
+  pharmacy: boolean;
+  switchToPharmacy?: boolean;
 }

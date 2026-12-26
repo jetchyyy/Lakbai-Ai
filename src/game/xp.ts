@@ -1,5 +1,5 @@
 import type { QuestionCategory } from '../types';
-import { isEngineeringTrack, isNursingTrack, type TrackId } from '../shared/sync-keys';
+import { isEngineeringTrack, isNursingTrack, isPharmacyTrack, type TrackId } from '../shared/sync-keys';
 
 export type RankId = 'reviewee' | 'staff' | 'senior' | 'manager' | 'partner' | 'cpa';
 
@@ -56,10 +56,20 @@ export const MECHANICAL_RANKS: Rank[] = [
 
 const RME_RANKS: Rank[] = ELECTRICAL_RANKS.map((r) => (r.id === 'cpa' ? { ...r, name: 'Board-Ready RME' } : r));
 
+export const PHARMACY_RANKS: Rank[] = [
+  { id: 'reviewee', name: 'Reviewee', minXp: 0 },
+  { id: 'staff', name: 'Pharmacy Intern', minXp: 500 },
+  { id: 'senior', name: 'Junior Pharmacist', minXp: 1500 },
+  { id: 'manager', name: 'Clinical Pharmacist', minXp: 3500 },
+  { id: 'partner', name: 'Chief Pharmacist', minXp: 7000 },
+  { id: 'cpa', name: 'Board-Ready RPh', minXp: 12000 },
+];
+
 export function ranksFor(trackId?: TrackId): Rank[] {
   if (trackId === 'ree') return ELECTRICAL_RANKS;
   if (trackId === 'rme') return RME_RANKS;
   if (trackId === 'mech') return MECHANICAL_RANKS;
+  if (isPharmacyTrack(trackId)) return PHARMACY_RANKS;
   if (isEngineeringTrack(trackId)) return CIVIL_RANKS;
   return isNursingTrack(trackId) ? NLE_RANKS : RANKS;
 }

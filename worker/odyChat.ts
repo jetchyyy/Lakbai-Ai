@@ -48,6 +48,7 @@ export const TRACK_SUBJECTS: Record<TrackId, readonly SubjectCode[]> = {
   ree: ['EMAT', 'ESAS', 'EEPS'],
   rme: ['MTEC', 'MPEC'],
   mech: ['IPPE', 'MEMA', 'MDSP'],
+  phle: ['PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC'],
 };
 
 const OFFICIAL_TOPICS = new Map<SubjectCode, readonly string[]>();

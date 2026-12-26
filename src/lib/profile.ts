@@ -66,6 +66,9 @@ export const nextElectricalSittings = (now = new Date()) => nextTwoSittings([3, 
 /** The next two Mechanical Engineer sittings (February and August) after `now`. */
 export const nextMechanicalSittings = (now = new Date()) => nextTwoSittings([1, 7], now);
 
+/** The next two Pharmacist Licensure Exam sittings (April and October) after `now`. */
+export const nextPharmacySittings = (now = new Date()) => nextTwoSittings([3, 9], now);
+
 /** The next two sittings after `now` for an exam held in these (0-based) months every year. */
 function nextTwoSittings(months: readonly number[], now: Date): { value: string; label: string }[] {
   const out: { value: string; label: string }[] = [];

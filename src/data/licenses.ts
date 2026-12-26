@@ -153,6 +153,21 @@ export const LICENSES: License[] = [
     openBlurb: 'Select-all-that-apply items, Next Gen case studies, flashcards and an 85-item practice exam for the NCLEX-RN.',
     openFacts: ['All four NCSBN Client Needs categories', '400 practice items, 100 of them select-all-that-apply', '40 Next Gen case studies'],
   },
+  {
+    id: 'pharmacy',
+    path: '/pharmacy',
+    brand: 'Pharmacy',
+    exam: 'Pharmacist Licensure Exam',
+    short: 'PhLE',
+    audience: 'Pharmacy graduates and BS Pharmacy students',
+    status: 'waitlist',
+    blurb: 'A Pharmacist Licensure Exam reviewer is on the way. Join the waitlist and be first in when it opens.',
+    facts: ['All six PhLE modules', 'Calculations, prescriptions and curves', 'Coming soon'],
+    waitlist: 'phle',
+    flag: 'pharmacy',
+    openBlurb: 'Board-style practice, prescriptions, curves and 2-day mock boards for all six PhLE modules.',
+    openFacts: ['All six modules: PCHEM, PCOG, PPRAC, PCOL, PCEUT, PQAQC', 'Prescriptions, PK/titration plots and worked solutions', 'Weighted 6-module mock boards (75% GWA, 50% floor)'],
+  },
 ];
 
 export const licenseById = (id: string) => LICENSES.find((l) => l.id === id);

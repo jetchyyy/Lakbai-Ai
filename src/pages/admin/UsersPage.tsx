@@ -84,6 +84,7 @@ const UsersPage: React.FC = () => {
           <option value="">All licenses</option>
           <option value="accounting">All accounting</option>
           <option value="nursing">All nursing</option>
+          <option value="pharmacy">All pharmacy</option>
           <option value="teaching">All teaching</option>
           <option value="engineering">All engineering</option>
           {Object.entries(TRACK_LABEL).map(([v, l]) => (

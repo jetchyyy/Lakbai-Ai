@@ -1,23 +1,23 @@
-import { TRACK_SWITCH_DAYS, isEngineeringTrack, isNonAccountingTrack, isNursingTrack, isTeachingTrack } from '../shared/sync-keys';
+import { TRACK_SWITCH_DAYS, isEngineeringTrack, isHealthcareTrack, isNonAccountingTrack, isTeachingTrack } from '../shared/sync-keys';
 import type { Track } from './tracks';
 
 const MS_PER_DAY = 86_400_000;
 
 export interface LicenseGroup {
-  id: 'accounting' | 'nursing' | 'teaching' | 'engineering';
+  id: 'accounting' | 'healthcare' | 'teaching' | 'engineering';
   label: string;
   tracks: Track[];
 }
 
-/** Groups available tracks into Accounting (CPALE + certifications), Nursing (NLE, NCLEX-RN), Teaching (LET), and Engineering (Civil, Electrical, Master Electrician, Mechanical). */
+/** Groups available tracks into Accounting (CPALE + certifications), Healthcare (NLE, NCLEX-RN, PhLE), Teaching (LET), and Engineering (Civil, Electrical, Master Electrician, Mechanical). */
 export function groupTracks(tracks: readonly Track[]): LicenseGroup[] {
   const accounting = tracks.filter((t) => !isNonAccountingTrack(t.id));
-  const nursing = tracks.filter((t) => isNursingTrack(t.id));
+  const healthcare = tracks.filter((t) => isHealthcareTrack(t.id));
   const teaching = tracks.filter((t) => isTeachingTrack(t.id));
   const engineering = tracks.filter((t) => isEngineeringTrack(t.id));
   const groups: LicenseGroup[] = [];
   if (accounting.length > 0) groups.push({ id: 'accounting', label: 'Accounting', tracks: accounting });
-  if (nursing.length > 0) groups.push({ id: 'nursing', label: 'Nursing', tracks: nursing });
+  if (healthcare.length > 0) groups.push({ id: 'healthcare', label: 'Healthcare', tracks: healthcare });
   if (teaching.length > 0) groups.push({ id: 'teaching', label: 'Teaching', tracks: teaching });
   if (engineering.length > 0) groups.push({ id: 'engineering', label: 'Engineering', tracks: engineering });
   return groups;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_TRACKS, contentReady, trackForProfile, trackOf, tracksFor, trackOfSubject } from './tracks';
-import { LET_MAJORS, isEngineeringTrack } from '../shared/sync-keys';
+import { LET_MAJORS, isEngineeringTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
 
 describe('trackForProfile', () => {
   it('returns only LGE and LPE for Elementary LET (null letMajor)', () => {
@@ -78,5 +78,49 @@ describe('civil (Civil Engineering) track', () => {
   it('shows with the flag only once its content has shipped', () => {
     expect(tracksFor({ nursing: false, civil: true }).some((t) => t.id === 'civil')).toBe(shipped);
     expect(trackOf('civil').id).toBe(shipped ? 'civil' : 'cpa');
+  });
+});
+
+describe('phle (Pharmacist Licensure Exam) track', () => {
+  const quizFiles = Object.keys(import.meta.glob('../data/quizzes/*.json'));
+  const shipped = ['pchem', 'pcog', 'pprac', 'pcol', 'pceut', 'pqaqc'].every((c) => quizFiles.includes(`../data/quizzes/${c}.json`));
+
+  it('has the six modules, scientific calculator, weights and pass rule', () => {
+    const t = ALL_TRACKS.phle;
+    expect(t.name).toBe('Pharmacist Licensure Exam');
+    expect(t.short).toBe('PhLE');
+    expect(t.issuer).toBe('PRC Board of Pharmacy');
+    expect(t.calculator).toBe('scientific');
+    expect(t.subjects).toEqual(['PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC']);
+    expect(t.mock).toMatchObject({
+      papers: { PCHEM: 100, PCOG: 100, PPRAC: 100, PCOL: 100, PCEUT: 100, PQAQC: 100 },
+      paperMinutes: { PCHEM: 120, PCOG: 90, PPRAC: 120, PCOL: 90, PCEUT: 120, PQAQC: 120 },
+      weights: { PCHEM: 20, PCOG: 15, PPRAC: 17.5, PCOL: 15, PCEUT: 17.5, PQAQC: 15 },
+      passing: 75,
+      minPaper: 50,
+    });
+    expect(isPharmacyTrack('phle')).toBe(true);
+    expect(isHealthcareTrack('phle')).toBe(true);
+    expect(isNonAccountingTrack('phle')).toBe(true);
+    for (const code of t.subjects) expect(trackOfSubject(code).id).toBe('phle');
+  });
+
+  it('is gated without the pharmacy flag', () => {
+    expect(tracksFor(null).some((t) => t.id === 'phle')).toBe(false);
+    expect(tracksFor({ nursing: true, nclex: true, let: true, civil: true }).some((t) => t.id === 'phle')).toBe(false);
+  });
+
+  it('counts as ready only when all six quiz files exist', () => {
+    const codes = ALL_TRACKS.phle.subjects;
+    const live = new Set<string>(codes);
+    const all = new Set(codes.map((c) => `../data/quizzes/${c.toLowerCase()}.json`));
+    expect(contentReady(codes, live, all)).toBe(true);
+    expect(contentReady(codes, live, new Set([...all].slice(1)))).toBe(false);
+    expect(contentReady(codes, new Set(), all)).toBe(false);
+  });
+
+  it('shows with the flag only once its content has shipped', () => {
+    expect(tracksFor({ nursing: false, pharmacy: true }).some((t) => t.id === 'phle')).toBe(shipped);
+    expect(trackOf('phle').id).toBe(shipped ? 'phle' : 'cpa');
   });
 });

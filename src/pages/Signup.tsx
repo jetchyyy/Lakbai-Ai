@@ -33,7 +33,7 @@ import {
   Utensils,
   Wrench,
   Zap,
-  type LucideIcon, Stethoscope, HardHat, PlugZap, Cog,
+  type LucideIcon, Stethoscope, HardHat, PlugZap, Cog, Pill,
 } from 'lucide-react';
 import { AuthShell } from '../components/auth/AuthShell';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
@@ -46,19 +46,19 @@ import { PENDING_PROFILE_KEY, toApiProfile } from '../lib/sync';
 import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EmailCodeForm } from '../components/auth/EmailCodeForm';
 import { TermsConsent } from '../components/auth/TermsConsent';
-import { nextEngineeringSittings, nextLetSittings, nextMonths, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
+import { nextEngineeringSittings, nextLetSittings, nextMonths, nextPharmacySittings, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
 import { groupTracks } from '../lib/licenses';
 import { letMajors, subjectsOf, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
 import { cn } from '../lib/utils';
 import { REF_CODE_RE, clearRefCode, normalizeRefCode, readRefCode, saveRefCode } from '../lib/referral';
-import { isEngineeringTrack, isNonAccountingTrack, isNursingTrack, isTeachingTrack, type Features } from '../shared/sync-keys';
+import { isEngineeringTrack, isNonAccountingTrack, isNursingTrack, isPharmacyTrack, isTeachingTrack, type Features } from '../shared/sync-keys';
 import type { SubjectCode } from '../types';
 
 const EXPO = [0.16, 1, 0.3, 1] as const;
 
 type Option<T> = { value: T; label: string; hint?: string; icon?: LucideIcon };
 
-const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope, let: GraduationCap, civil: HardHat, ree: Zap, rme: PlugZap, mech: Cog };
+const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope, phle: Pill, let: GraduationCap, civil: HardHat, ree: Zap, rme: PlugZap, mech: Cog };
 const toTrackOption = (t: Track): Option<TrackId> => ({
   value: t.id,
   label: t.id === 'cpa' ? 'CPA Licensure Exam (CPALE)' : `${t.name} (${t.short})`,
@@ -71,11 +71,13 @@ const statusOptionsFor = (trackId: TrackId): Option<ReviewerStatus>[] => [
     value: 'student',
     label: isNursingTrack(trackId)
       ? 'Nursing student'
-      : isTeachingTrack(trackId)
-        ? 'Education student'
-        : isEngineeringTrack(trackId)
-          ? 'Engineering student'
-          : 'BSA student',
+      : isPharmacyTrack(trackId)
+        ? 'Pharmacy student'
+        : isTeachingTrack(trackId)
+          ? 'Education student'
+          : isEngineeringTrack(trackId)
+            ? 'Engineering student'
+            : 'BSA student',
     hint: 'Still in college',
     icon: GraduationCap,
   },
@@ -240,12 +242,13 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
   const step = steps[stepIndex];
   const questionCount = steps.length - 1; // "done" is not a question
 
-  // CPALE: May/October sittings; LET and Civil: March/September sittings; electrical: April/September; mechanical: February/August; NLE/NCLEX: next 12 months; certifications: next 3 months.
+  // CPALE: May/October; LET & Civil: March/September; electrical: April/September; mechanical: February/August; pharmacy: April/October; NLE/NCLEX: next 12 months; certifications: next 3 months.
   const sittings = useMemo(
     () => {
       if (track.id === 'cpa') return nextSittings();
       if (isLet) return nextLetSittings();
       if (isEngineeringTrack(track.id)) return nextEngineeringSittings(track.id);
+      if (isPharmacyTrack(track.id)) return nextPharmacySittings();
       return isNursingTrack(track.id) ? nextMonths(new Date(), 12) : nextMonths();
     },
     [isLet, track],
@@ -463,7 +466,9 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                     ? 'Where are you in your CPA journey?'
                     : isNursingTrack(track.id)
                       ? 'Where are you in your nursing journey?'
-                      : isTeachingTrack(track.id)
+                      : isPharmacyTrack(track.id)
+                        ? 'Where are you in your pharmacy journey?'
+                        : isTeachingTrack(track.id)
                         ? 'Where are you in your teaching journey?'
                         : isEngineeringTrack(track.id)
                           ? 'Where are you in your engineering journey?'
@@ -723,6 +728,7 @@ function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string |
       return 'Your major is 40% of the Secondary LET.';
     case 'status':
       if (isNursingTrack(a.track)) return `Hi, I'm Ody! Steady daily practice makes all the difference for the ${a.track === 'nclex' ? 'NCLEX-RN' : 'NLE'}.`;
+      if (isPharmacyTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the PhLE.";
       if (isTeachingTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the LET.";
       if (isEngineeringTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the " + (a.track === 'civil' ? 'CELE.' : a.track === 'ree' ? 'REELE.' : a.track === 'mech' ? 'MELE.' : 'RMELE.');
       return a.track && a.track !== 'cpa' ? 'Nice pick. Certifications reward steady practice.' : "Hi, I'm Ody! A few taps and your review is set up.";
@@ -730,6 +736,7 @@ function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string |
       return 'Starting early pays off. Even 10 questions a day adds up.';
     case 'exam':
       if (isNursingTrack(a.track)) return `${a.track === 'nclex' ? 'NCLEX' : 'NLE'} schedules vary by year. Your best guess is fine.`;
+      if (isPharmacyTrack(a.track)) return 'The PhLE runs every April and October.';
       if (isTeachingTrack(a.track)) return 'The LET runs every March and September.';
       if (a.track === 'mech') return 'The MELE runs in February and August.';
       if (isEngineeringTrack(a.track)) return a.track === 'civil' ? 'The CELE is usually held in March and September.' : 'In 2026 the electrical exams were in April and September.';
