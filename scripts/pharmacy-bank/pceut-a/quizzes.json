@@ -134,18 +134,18 @@
   },
   {
     "id": "pceut-006",
-    "question": "A poorly water-soluble drug has a saturation solubility $C_s = 1.20\\text{ mg/mL}$ and a diffusion coefficient $D = 5.0 \\times 10^{-6}\\text{ cm}^2/\\text{s}$. Under sink conditions ($C \\approx 0$), a tablet exposes a surface area $S = 4.0\\text{ cm}^2$ with a stagnant diffusion layer thickness $h = 2.5 \\times 10^{-3}\\text{ cm}$. According to the Noyes-Whitney equation, what is the initial dissolution rate $dM/dt$ in $\\text{mg/s}$?",
+    "question": "A weakly acidic drug ($\\text{p}K_a = 4.80$) has an intrinsic octanol-water partition coefficient $K = 15.0$ for the unionized species. Assuming only the unionized species partitions into octanol, what is the apparent distribution coefficient $D$ at $\\text{pH } 5.40$?",
     "options": [
-      "$0.0024\\text{ mg/s}$",
-      "$0.0048\\text{ mg/s}$",
-      "$0.0192\\text{ mg/s}$",
-      "$0.0096\\text{ mg/s}$"
+      "$11.99$",
+      "$3.77$",
+      "$59.7$",
+      "$3.01$"
     ],
     "answer": 3,
-    "explanation": "Given: $D = 5.0 \\times 10^{-6}\\text{ cm}^2/\\text{s}$; $S = 4.0\\text{ cm}^2$; $h = 2.5 \\times 10^{-3}\\text{ cm}$; $C_s = 1.20\\text{ mg/mL}$ (since $1\\text{ mL} = 1\\text{ cm}^3$).\nFormula: $\\frac{dM}{dt} = \\frac{D \\cdot S}{h}(C_s - C) \\approx \\frac{D \\cdot S \\cdot C_s}{h}$\nSubstitution: $\\frac{dM}{dt} = \\frac{(5.0 \\times 10^{-6})(4.0)(1.20)}{2.5 \\times 10^{-3}} = \\frac{2.4 \\times 10^{-5}}{2.5 \\times 10^{-3}} = 0.0096\\text{ mg/s}$\nAnswer: $0.0096\\text{ mg/s}$\n$0.0024\\text{ mg/s}$ omits the surface area $S = 4.0\\text{ cm}^2$. $0.0048\\text{ mg/s}$ divides by $h = 5.0 \\times 10^{-3}\\text{ cm}$ or halves $S$. $0.0192\\text{ mg/s}$ doubles the rate.",
+    "explanation": "Given: $\\text{p}K_a = 4.80$; $\\text{pH} = 5.40$; $K = 15.0$.\nFormula: $D = \\frac{K}{1 + 10^{\\text{pH} - \\text{p}K_a}}$\nSubstitution: $D = \\frac{15.0}{1 + 10^{5.40 - 4.80}} = \\frac{15.0}{1 + 10^{0.60}} = \\frac{15.0}{1 + 3.981} = 3.011$\nAnswer: $3.01$\n$11.99$ reverses the exponent to $10^{\\text{p}K_a - \\text{pH}}$. $3.77$ omits the $+1$ in the denominator ($15.0 / 10^{0.60}$). $59.7$ multiplies $K$ by $10^{\\text{pH} - \\text{p}K_a}$ instead of dividing.",
     "difficulty": "hard",
     "topic": "States of matter, solubility, pH and buffer systems",
-    "reference": "Noyes-Whitney dissolution equation",
+    "reference": "Martin's Physical Pharmacy and Pharmaceutical Sciences (Distribution & Ionization)",
     "category": "problem",
     "math": true
   },
@@ -499,18 +499,18 @@
   },
   {
     "id": "pceut-021",
-    "question": "A pharmaceutical suspension contains drug particles of uniform diameter $d = 5.0 \\times 10^{-4}\\text{ cm}$ ($5.0\\,\\mu\\text{m}$) and density $\\rho_s = 1.40\\text{ g/cm}^3$ dispersed in a vehicle of density $\\rho_0 = 1.05\\text{ g/cm}^3$ and viscosity $\\eta = 0.050\\text{ P}$ ($\\text{g}/(\\text{cm}\\cdot\\text{s})$). Using $g = 980\\text{ cm/s}^2$, what is the Stokes' law sedimentation velocity $v$ in $\\text{cm/s}$?",
+    "question": "Microscopic particle-size analysis of a pharmaceutical powder yields $100$ particles of diameter $2.0\\,\\mu\\text{m}$, $50$ particles of $4.0\\,\\mu\\text{m}$, and $10$ particles of $10.0\\,\\mu\\text{m}$. Using $d_{vs} = \\frac{\\sum n_i d_i^3}{\\sum n_i d_i^2}$, what is the volume-surface mean diameter $d_{vs}$?",
     "options": [
-      "$9.53 \\times 10^{-5}\\text{ cm/s}$",
-      "$1.91 \\times 10^{-4}\\text{ cm/s}$",
-      "$4.76 \\times 10^{-5}\\text{ cm/s}$",
-      "$3.81 \\times 10^{-2}\\text{ cm/s}$"
+      "$6.36\\,\\mu\\text{m}$",
+      "$3.13\\,\\mu\\text{m}$",
+      "$4.40\\,\\mu\\text{m}$",
+      "$5.33\\,\\mu\\text{m}$"
     ],
     "answer": 0,
-    "explanation": "Given: $d = 5.0 \\times 10^{-4}\\text{ cm}$; $\\rho_s - \\rho_0 = 1.40 - 1.05 = 0.35\\text{ g/cm}^3$; $g = 980\\text{ cm/s}^2$; $\\eta = 0.050\\text{ P}$.\nFormula: $v = \\frac{d^2 (\\rho_s - \\rho_0) g}{18 \\eta}$\nSubstitution: $v = \\frac{(5.0 \\times 10^{-4})^2 (0.35)(980)}{18 (0.050)} = \\frac{8.575 \\times 10^{-5}}{0.90} = 9.528 \\times 10^{-5}\\text{ cm/s}$\nAnswer: $9.53 \\times 10^{-5}\\text{ cm/s}$\n$1.91 \\times 10^{-4}\\text{ cm/s}$ uses $9\\eta$ in the denominator instead of $18\\eta$. $4.76 \\times 10^{-5}\\text{ cm/s}$ divides by $36\\eta$ (doubling the $18$ factor). $3.81 \\times 10^{-2}\\text{ cm/s}$ uses the radius $r = 2.5 \\times 10^{-4}$ without squaring $d$.",
+    "explanation": "Given: $(n_1, d_1) = (100, 2.0)$; $(n_2, d_2) = (50, 4.0)$; $(n_3, d_3) = (10, 10.0)$.\nFormula: $d_{vs} = \\frac{\\sum n_i d_i^3}{\\sum n_i d_i^2}$\nSubstitution: $\\sum n_i d_i^3 = 100(8) + 50(64) + 10(1000) = 14{,}000\\,\\mu\\text{m}^3$; $\\sum n_i d_i^2 = 100(4) + 50(16) + 10(100) = 2{,}200\\,\\mu\\text{m}^2$; $d_{vs} = \\frac{14{,}000}{2{,}200} = 6.364\\,\\mu\\text{m}$\nAnswer: $6.36\\,\\mu\\text{m}$\n$3.13\\,\\mu\\text{m}$ computes the number-length mean $d_{ln} = \\sum n_i d_i / \\sum n_i$. $4.40\\,\\mu\\text{m}$ computes the surface-length mean $d_{sl} = \\sum n_i d_i^2 / \\sum n_i d_i$. $5.33\\,\\mu\\text{m}$ takes the unweighted mean of the three size classes.",
     "difficulty": "hard",
     "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
-    "reference": "Stokes' law for suspension sedimentation",
+    "reference": "Martin's Physical Pharmacy and Pharmaceutical Sciences (Micromeritics)",
     "category": "problem",
     "math": true
   },
@@ -601,75 +601,105 @@
   },
   {
     "id": "pceut-027",
-    "question": "In an Ostwald capillary viscometer at $25\\,^\\circ\\text{C}$, pure water ($\\rho_w = 1.00\\text{ g/mL}$, $\\eta_w = 0.890\\text{ cP}$) has a flow time of $32.0\\text{ s}$. An aqueous glycerin syrup of density $\\rho_s = 1.12\\text{ g/mL}$ has a flow time of $96.0\\text{ s}$ in the same viscometer. What is the dynamic viscosity $\\eta_s$ of the syrup in centipoise ($\\text{cP}$)?",
+    "question": "In a Du Noüy ring tensiometer measurement at $25\\,^\\circ\\text{C}$, a platinum-iridium ring of mean circumference $L = 6.00\\text{ cm}$ requires a detachment force $F = 640\\text{ dyn}$ to pull through the surface of an aqueous surfactant solution. Using a correction factor $\\beta = 0.920$ in $\\gamma = \\frac{F \\cdot \\beta}{2L}$, what is the surface tension $\\gamma$ in $\\text{dyn/cm}$?",
     "options": [
-      "$2.38\\text{ cP}$",
-      "$2.99\\text{ cP}$",
-      "$2.67\\text{ cP}$",
-      "$3.36\\text{ cP}$"
+      "$53.3\\text{ dyn/cm}$",
+      "$49.1\\text{ dyn/cm}$",
+      "$98.1\\text{ dyn/cm}$",
+      "$24.5\\text{ dyn/cm}$"
     ],
     "answer": 1,
-    "explanation": "Given: $\\rho_w = 1.00\\text{ g/mL}$, $\\eta_w = 0.890\\text{ cP}$, $t_w = 32.0\\text{ s}$; $\\rho_s = 1.12\\text{ g/mL}$, $t_s = 96.0\\text{ s}$.\nFormula: $\\frac{\\eta_s}{\\eta_w} = \\frac{\\rho_s t_s}{\\rho_w t_w}$\nSubstitution: $\\eta_s = 0.890 \\times \\frac{1.12 \\times 96.0}{1.00 \\times 32.0} = 0.890 \\times 3.36 = 2.990\\text{ cP}$\nAnswer: $2.99\\text{ cP}$\n$2.38\\text{ cP}$ inverts the density ratio ($1.00/1.12$). $2.67\\text{ cP}$ omits the density ratio completely ($0.890 \\times 3$). $3.36\\text{ cP}$ forgets to multiply by $\\eta_w = 0.890\\text{ cP}$.",
+    "explanation": "Given: $F = 640\\text{ dyn}$; $\\beta = 0.920$; $L = 6.00\\text{ cm}$.\nFormula: $\\gamma = \\frac{F \\cdot \\beta}{2L}$\nSubstitution: $\\gamma = \\frac{640 \\times 0.920}{2 \\times 6.00} = \\frac{588.8}{12.0} = 49.07\\text{ dyn/cm}$\nAnswer: $49.1\\text{ dyn/cm}$\n$53.3\\text{ dyn/cm}$ omits the correction factor $\\beta = 0.920$. $98.1\\text{ dyn/cm}$ omits the factor of $2$ in the denominator for the two liquid interfaces. $24.5\\text{ dyn/cm}$ divides by $4L$ instead of $2L$.",
     "difficulty": "hard",
     "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
-    "reference": "Ostwald viscometer relative viscosity",
+    "reference": "Martin's Physical Pharmacy and Pharmaceutical Sciences (Interfacial Phenomena)",
     "category": "problem",
     "math": true
   },
   {
     "id": "pceut-028",
-    "question": "A topical cream exhibits Bingham plastic flow as shown in the rheogram, with a yield value $f = 400\\text{ dyn/cm}^2$. When a shearing stress $F = 1{,}600\\text{ dyn/cm}^2$ is applied, the rate of shear is $G = 300\\text{ s}^{-1}$. What is the plastic viscosity $U$ of the cream in poise ($\\text{P}$)?",
+    "question": "In the sedimentation study shown for two $50\\text{ mL}$ oral suspensions, the flocculated formulation reaches an ultimate sediment volume $V_u = 36.0\\text{ mL}$ whereas the deflocculated control reaches $V_\\infty = 12.0\\text{ mL}$. Using $F = V_u / V_0$ and $\\beta = F / F_\\infty$, what is the degree of flocculation $\\beta$?",
     "options": [
-      "$1.33\\text{ P}$",
-      "$4.00\\text{ P}$",
-      "$5.33\\text{ P}$",
-      "$6.67\\text{ P}$"
+      "$0.72$",
+      "$3.00$",
+      "$0.33$",
+      "$1.39$"
     ],
     "answer": 1,
-    "explanation": "Given: $f = 400\\text{ dyn/cm}^2$; $F = 1{,}600\\text{ dyn/cm}^2$; $G = 300\\text{ s}^{-1}$.\nFormula: $U = \\frac{F - f}{G}$\nSubstitution: $U = \\frac{1{,}600 - 400}{300} = \\frac{1{,}200}{300} = 4.00\\text{ P}$\nAnswer: $4.00\\text{ P}$\n$1.33\\text{ P}$ divides $f$ by $G$ ($400/300$). $5.33\\text{ P}$ omits the yield value $f$ ($1{,}600/300$). $6.67\\text{ P}$ adds $f$ to $F$ instead of subtracting ($2{,}000/300$).",
+    "explanation": "Given: $V_0 = 50.0\\text{ mL}$; $V_u = 36.0\\text{ mL}$; $V_\\infty = 12.0\\text{ mL}$.\nFormula: $F = \\frac{V_u}{V_0}$; $F_\\infty = \\frac{V_\\infty}{V_0}$; $\\beta = \\frac{F}{F_\\infty}$\nSubstitution: $F = \\frac{36.0}{50.0} = 0.72$; $F_\\infty = \\frac{12.0}{50.0} = 0.24$; $\\beta = \\frac{0.72}{0.24} = 3.00$\nAnswer: $3.00$\n$0.72$ reports the sedimentation volume $F$ alone rather than $\\beta$. $0.33$ inverts the ratio to $F_\\infty / F$. $1.39$ computes $V_0 / V_u$.",
     "difficulty": "hard",
     "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
-    "reference": "Bingham plastic flow and plastic viscosity",
+    "reference": "Martin's Physical Pharmacy and Pharmaceutical Sciences (Coarse Dispersions)",
     "category": "problem",
     "math": true,
     "figure": {
       "type": "plot",
-      "caption": "Bingham plastic rheogram with yield value f = 400 dyn/cm2",
-      "xLabel": "Shearing stress F (dyn/cm2)",
-      "yLabel": "Rate of shear G (s-1)",
+      "caption": "Sedimentation volume vs time for 50 mL suspensions",
+      "xLabel": "Time (h)",
+      "yLabel": "Sediment volume (mL)",
       "series": [
         {
-          "label": "Plastic flow",
+          "label": "Flocculated",
           "points": [
             [
-              400,
-              0
+              0,
+              50.0
             ],
             [
-              800,
-              100
+              1,
+              41.0
             ],
             [
-              1200,
-              200
+              2,
+              37.5
             ],
             [
-              1600,
-              300
+              4,
+              36.0
+            ],
+            [
+              8,
+              36.0
             ]
           ]
+        },
+        {
+          "label": "Deflocculated",
+          "points": [
+            [
+              0,
+              50.0
+            ],
+            [
+              1,
+              44.0
+            ],
+            [
+              2,
+              32.0
+            ],
+            [
+              4,
+              18.0
+            ],
+            [
+              8,
+              12.0
+            ]
+          ],
+          "dashed": true
         }
       ],
       "marks": [
         {
-          "x": 400,
-          "y": 0,
-          "label": "Yield f = 400"
+          "x": 8,
+          "y": 36.0,
+          "label": "Vu = 36 mL"
         },
         {
-          "x": 1600,
-          "y": 300,
-          "label": "F = 1600, G = 300"
+          "x": 8,
+          "y": 12.0,
+          "label": "Vinf = 12 mL"
         }
       ]
     }
@@ -1236,7 +1266,7 @@
       "$34.7\\text{ h}$"
     ],
     "answer": 2,
-    "explanation": "Given: $C_0 = 0.050\\text{ M}$; $k_2 = 0.40\\text{ L/(mol}\\cdot\\text{h)}$.\nFormula: $t_{1/2} = \\frac{1}{k_2 C_0}$\nSubstitution: $t_{1/2} = \\frac{1}{(0.40)(0.050)} = \\frac{1}{0.020} = 50.0\\text{ h}$\nAnswer: $50.0\\text{ h}$\n$1.25\\text{ h}$ uses the zero-order formula $C_0 / (2k_2)$? No, $0.40 / (0.050 \\times 6.4)$ or $0.050 / 0.040 = 1.25\\text{ h}$ ($C_0 / k_2$ with a decimal shift). $25.0\\text{ h}$ multiplies the denominator by $2$ ($1 / (2 k_2 C_0)$). $34.7\\text{ h}$ uses $0.693 / (k_2 C_0)$ (mixing in the first-order $\\ln 2$ numerator).",
+    "explanation": "Given: $C_0 = 0.050\\text{ M}$; $k_2 = 0.40\\text{ L/(mol}\\cdot\\text{h)}$.\nFormula: $t_{1/2} = \\frac{1}{k_2 C_0}$\nSubstitution: $t_{1/2} = \\frac{1}{(0.40)(0.050)} = \\frac{1}{0.020} = 50.0\\text{ h}$\nAnswer: $50.0\\text{ h}$\n$1.25\\text{ h}$ omits $C_0$ and computes $1 / (2 k_2)$. $25.0\\text{ h}$ multiplies the denominator by $2$ ($1 / (2 k_2 C_0)$). $34.7\\text{ h}$ uses $0.693 / (k_2 C_0)$ (mixing in the first-order $\\ln 2$ numerator).",
     "difficulty": "medium",
     "topic": "Chemical kinetics, drug stability and shelf-life",
     "reference": "Second-order reaction half-life",
@@ -1250,10 +1280,10 @@
       "$9.38 \\times 10^{-3}\\text{ h}^{-1}$",
       "$4.26 \\times 10^{-3}\\text{ h}^{-1}$",
       "$1.28 \\times 10^{-2}\\text{ h}^{-1}$",
-      "$2.16 \\times 10^{-2}\\text{ h}^{-1}$"
+      "$7.03 \\times 10^{-2}\\text{ h}^{-1}$"
     ],
     "answer": 0,
-    "explanation": "Given: $k_1 = 2.0 \\times 10^{-3}\\text{ h}^{-1}$; $T_1 = 298.15\\text{ K}$; $T_2 = 313.15\\text{ K}$; $E_a = 80{,}000\\text{ J/mol}$; $R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$.\nFormula: $\\ln\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$\nSubstitution: $\\ln\\left(\\frac{k_2}{k_1}\\right) = \\frac{80{,}000}{8.314}\\left(\\frac{1}{298.15} - \\frac{1}{313.15}\\right) = 9622.32 \\times 1.6066 \\times 10^{-4} = 1.5459$; $k_2 = 2.0 \\times 10^{-3} \\times e^{1.5459} = 9.38 \\times 10^{-3}\\text{ h}^{-1}$\nAnswer: $9.38 \\times 10^{-3}\\text{ h}^{-1}$\n$4.26 \\times 10^{-3}\\text{ h}^{-1}$ divides the Arrhenius exponent by $2.303$ while still using base $e$ instead of base $10$. $1.28 \\times 10^{-2}\\text{ h}^{-1}$ uses $E_a = 85\\text{ kJ/mol}$ instead of $80\\text{ kJ/mol}$. $2.16 \\times 10^{-2}\\text{ h}^{-1}$ uses $R = 1.987$ with Joules.",
+    "explanation": "Given: $k_1 = 2.0 \\times 10^{-3}\\text{ h}^{-1}$; $T_1 = 298.15\\text{ K}$; $T_2 = 313.15\\text{ K}$; $E_a = 80{,}000\\text{ J/mol}$; $R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$.\nFormula: $\\ln\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$\nSubstitution: $\\ln\\left(\\frac{k_2}{k_1}\\right) = \\frac{80{,}000}{8.314}\\left(\\frac{1}{298.15} - \\frac{1}{313.15}\\right) = 9622.32 \\times 1.6066 \\times 10^{-4} = 1.5459$; $k_2 = 2.0 \\times 10^{-3} \\times e^{1.5459} = 9.38 \\times 10^{-3}\\text{ h}^{-1}$\nAnswer: $9.38 \\times 10^{-3}\\text{ h}^{-1}$\n$4.26 \\times 10^{-3}\\text{ h}^{-1}$ divides the Arrhenius exponent by $2.303$ while still using base $e$ instead of base $10$. $1.28 \\times 10^{-2}\\text{ h}^{-1}$ uses $E_a = 85\\text{ kJ/mol}$ instead of $80\\text{ kJ/mol}$. $7.03 \\times 10^{-2}\\text{ h}^{-1}$ applies base $10$ ($10^{1.5459}$) to the natural-log exponent instead of base $e$.",
     "difficulty": "hard",
     "topic": "Chemical kinetics, drug stability and shelf-life",
     "reference": "Arrhenius equation for accelerated stability",
@@ -1265,12 +1295,12 @@
     "question": "From the Arrhenius plot shown, a drug solution has a degradation rate constant $k_1 = 1.20 \\times 10^{-4}\\text{ day}^{-1}$ at $25\\,^\\circ\\text{C}$ ($298.15\\text{ K}$) and $k_2 = 1.80 \\times 10^{-3}\\text{ day}^{-1}$ at $50\\,^\\circ\\text{C}$ ($323.15\\text{ K}$). Using $R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$, what is the activation energy $E_a$ in $\\text{kJ/mol}$?",
     "options": [
       "$86.8\\text{ kJ/mol}$",
-      "$65.4\\text{ kJ/mol}$",
+      "$73.8\\text{ kJ/mol}$",
       "$37.6\\text{ kJ/mol}$",
       "$94.2\\text{ kJ/mol}$"
     ],
     "answer": 0,
-    "explanation": "Given: $k_1 = 1.20 \\times 10^{-4}\\text{ day}^{-1}$ at $T_1 = 298.15\\text{ K}$; $k_2 = 1.80 \\times 10^{-3}\\text{ day}^{-1}$ at $T_2 = 323.15\\text{ K}$; $R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$.\nFormula: $E_a = \\frac{R \\ln(k_2 / k_1)}{\\frac{1}{T_1} - \\frac{1}{T_2}}$\nSubstitution: $\\ln(1.80 \\times 10^{-3} / 1.20 \\times 10^{-4}) = \\ln(15.0) = 2.7081$; $\\frac{1}{298.15} - \\frac{1}{323.15} = 2.5947 \\times 10^{-4}\\text{ K}^{-1}$; $E_a = \\frac{8.314 \\times 2.7081}{2.5947 \\times 10^{-4}} = 86{,}773\\text{ J/mol} = 86.8\\text{ kJ/mol}$\nAnswer: $86.8\\text{ kJ/mol}$\n$37.6\\text{ kJ/mol}$ uses $\\log_{10}(15)$ instead of $\\ln(15)$ without multiplying by $2.303$. $65.4\\text{ kJ/mol}$ uses $R = 6.26$ or $\\ln(10)$. $94.2\\text{ kJ/mol}$ uses $T_2 - T_1 = 25\\text{ K}$ with $300\\text{ K}^2$ approximation error.",
+    "explanation": "Given: $k_1 = 1.20 \\times 10^{-4}\\text{ day}^{-1}$ at $T_1 = 298.15\\text{ K}$; $k_2 = 1.80 \\times 10^{-3}\\text{ day}^{-1}$ at $T_2 = 323.15\\text{ K}$; $R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$.\nFormula: $E_a = \\frac{R \\ln(k_2 / k_1)}{\\frac{1}{T_1} - \\frac{1}{T_2}}$\nSubstitution: $\\ln(1.80 \\times 10^{-3} / 1.20 \\times 10^{-4}) = \\ln(15.0) = 2.7081$; $\\frac{1}{298.15} - \\frac{1}{323.15} = 2.5947 \\times 10^{-4}\\text{ K}^{-1}$; $E_a = \\frac{8.314 \\times 2.7081}{2.5947 \\times 10^{-4}} = 86{,}773\\text{ J/mol} = 86.8\\text{ kJ/mol}$\nAnswer: $86.8\\text{ kJ/mol}$\n$37.6\\text{ kJ/mol}$ uses $\\log_{10}(15)$ instead of $\\ln(15)$ without multiplying by $2.303$. $73.8\\text{ kJ/mol}$ uses $\\ln(10)$ instead of $\\ln(15)$. $94.2\\text{ kJ/mol}$ approximates $T_1 T_2$ as $300^2$ and rounds $k_2/k_1$.",
     "difficulty": "hard",
     "topic": "Chemical kinetics, drug stability and shelf-life",
     "reference": "Arrhenius activation energy determination",
@@ -1401,18 +1431,18 @@
   },
   {
     "id": "pceut-054",
-    "question": "Under ICH Q1A(R2) and ASEAN stability guidelines for Climatic Zone IVb (including the Philippines), what are the standard long-term storage conditions for stability testing of finished pharmaceutical products?",
+    "question": "Why is a phenolic antioxidant such as butylated hydroxytoluene (BHT) or $\\alpha$-tocopherol classified as a chain-breaking (primary) antioxidant rather than an oxygen scavenger?",
     "options": [
-      "$25\\,^\\circ\\text{C} \\pm 2\\,^\\circ\\text{C}$ and $60\\% \\pm 5\\%$ relative humidity",
-      "$30\\,^\\circ\\text{C} \\pm 2\\,^\\circ\\text{C}$ and $65\\% \\pm 5\\%$ relative humidity",
-      "$30\\,^\\circ\\text{C} \\pm 2\\,^\\circ\\text{C}$ and $75\\% \\pm 5\\%$ relative humidity",
-      "$40\\,^\\circ\\text{C} \\pm 2\\,^\\circ\\text{C}$ and $75\\% \\pm 5\\%$ relative humidity"
+      "It lowers the solution $\\text{pH}$ below $3.0$ to prevent specific base-catalyzed hydrolysis",
+      "It chelates trace transition-metal ions such as $\\text{Fe}^{2+}$ and $\\text{Cu}^{2+}$ in solution",
+      "It donates a hydrogen atom to free radicals, forming a resonance-stabilized radical",
+      "It consumes dissolved headspace oxygen by undergoing irreversible oxidation first"
     ],
     "answer": 2,
-    "explanation": "Climatic Zone IVb (hot and very humid, adopted by ASEAN and the Philippine FDA) specifies long-term stability testing at $30\\,^\\circ\\text{C} \\pm 2\\,^\\circ\\text{C}$ and $75\\% \\pm 5\\%$ RH. $25\\,^\\circ\\text{C}/60\\%$ RH is for temperate Zone II, $30\\,^\\circ\\text{C}/65\\%$ RH is for Zone IVa (hot/humid), and $40\\,^\\circ\\text{C}/75\\%$ RH is the accelerated stability condition.",
+    "explanation": "Phenolic antioxidants (BHT, BHA, propyl gallate, $\\alpha$-tocopherol) act as chain-breaking (primary) antioxidants by donating a phenolic hydrogen atom ($\\text{H}\\cdot$) to lipid or drug peroxy radicals ($\\text{ROO}\\cdot$), forming a resonance-stabilized phenoxy radical that terminates the autoxidation chain reaction. Oxygen scavengers (such as sodium bisulfite or ascorbic acid) are preferentially oxidized by dissolved oxygen, whereas chelating agents (such as EDTA) sequester trace metal catalysts.",
     "difficulty": "medium",
     "topic": "Chemical kinetics, drug stability and shelf-life",
-    "reference": "ICH Q1A(R2) and ASEAN Zone IVb stability",
+    "reference": "Aulton's Pharmaceutics & Ansel's Pharmaceutical Dosage Forms (Oxidation & Antioxidants)",
     "category": "theory",
     "math": true
   },
@@ -1559,35 +1589,35 @@
   },
   {
     "id": "pceut-061",
-    "question": "During in-process quality control, $20$ uncoated tablets with a combined initial weight of $10.400\\text{ g}$ are tumbled in a Roche friabilator at $25\\text{ rpm}$ for $4\\text{ minutes}$ ($100\\text{ revolutions}$). After dedusting, the tablets weigh $10.322\\text{ g}$. What is the percent friability of the batch?",
+    "question": "A flat-faced round tablet of diameter $D = 10.0\\text{ mm}$ and thickness $t = 4.0\\text{ mm}$ fractures under a diametral crushing force $F = 94.2\\text{ N}$ ($\\pi \\approx 3.14$). Using $\\sigma_t = \\frac{2F}{\\pi D t}$, what is the tablet tensile strength $\\sigma_t$ in $\\text{MPa}$ ($\\text{N/mm}^2$)?",
     "options": [
-      "$0.75\\%$",
-      "$0.65\\%$",
-      "$0.76\\%$",
-      "$1.33\\%$"
+      "$1.50\\text{ MPa}$",
+      "$0.75\\text{ MPa}$",
+      "$3.00\\text{ MPa}$",
+      "$2.36\\text{ MPa}$"
     ],
     "answer": 0,
-    "explanation": "Given: $W_{\\text{initial}} = 10.400\\text{ g}$; $W_{\\text{final}} = 10.322\\text{ g}$.\nFormula: $\\%\\text{ Friability} = \\frac{W_{\\text{initial}} - W_{\\text{final}}}{W_{\\text{initial}}} \\times 100\\%$\nSubstitution: $\\%\\text{ Friability} = \\frac{10.400 - 10.322}{10.400} \\times 100\\% = \\frac{0.078}{10.400} \\times 100\\% = 0.750\\%$\nAnswer: $0.75\\%$ (passes USP limit of $\\le 1.0\\%$)\n$0.65\\%$ divides $0.078$ by $12.0\\text{ g}$. $0.76\\%$ divides by $W_{\\text{final}}$ ($0.078/10.322 = 0.756\\%$). $1.33\\%$ inverts the ratio to $W_{\\text{initial}}/(100 \\times \\Delta W)$ or miscomputes $10.400/7.8$.",
+    "explanation": "Given: $F = 94.2\\text{ N}$; $D = 10.0\\text{ mm}$; $t = 4.0\\text{ mm}$; $\\pi \\approx 3.14$.\nFormula: $\\sigma_t = \\frac{2F}{\\pi D t}$\nSubstitution: $\\sigma_t = \\frac{2 \\times 94.2}{3.14 \\times 10.0 \\times 4.0} = \\frac{188.4}{125.6} = 1.50\\text{ MPa}$\nAnswer: $1.50\\text{ MPa}$\n$0.75\\text{ MPa}$ omits the factor of $2$ in the numerator ($F / (\\pi D t)$). $3.00\\text{ MPa}$ substitutes the radius $r = 5.0\\text{ mm}$ instead of the diameter $D = 10.0\\text{ mm}$. $2.36\\text{ MPa}$ omits both $2$ and $\\pi$ ($94.2 / 40.0$).",
     "difficulty": "medium",
     "topic": "Solid dosage forms and tablet manufacturing",
-    "reference": "USP <1216> tablet friability",
+    "reference": "Aulton's Pharmaceutics & USP <1217> Tablet Breaking Force",
     "category": "problem",
     "math": true
   },
   {
     "id": "pceut-062",
-    "question": "A $5.00\\text{ g}$ sample of wet tablet granulation is dried in a moisture balance at $105\\,^\\circ\\text{C}$ to a constant dry weight of $4.75\\text{ g}$. What is the percent Loss on Drying ($\\%\\text{ LOD}$) of the granulation?",
+    "question": "A tablet granulation batch has a dry weight of $24.0\\text{ kg}$ before final blending. The master formula specifies $0.75\\%\\text{ w/w}$ magnesium stearate (based on the granulation weight) as a lubricant. How many grams of magnesium stearate must be weighed for this batch?",
     "options": [
-      "$4.75\\%$",
-      "$95.0\\%$",
-      "$5.26\\%$",
-      "$5.00\\%$"
+      "$18.0\\text{ g}$",
+      "$1{,}800\\text{ g}$",
+      "$320\\text{ g}$",
+      "$180\\text{ g}$"
     ],
     "answer": 3,
-    "explanation": "Given: $W_{\\text{wet}} = 5.00\\text{ g}$; $W_{\\text{dry}} = 4.75\\text{ g}$.\nFormula: $\\%\\text{ LOD} = \\frac{W_{\\text{wet}} - W_{\\text{dry}}}{W_{\\text{wet}}} \\times 100\\%$\nSubstitution: $\\%\\text{ LOD} = \\frac{5.00 - 4.75}{5.00} \\times 100\\% = \\frac{0.25}{5.00} \\times 100\\% = 5.00\\%$\nAnswer: $5.00\\%$\n$4.75\\%$ reports the dry weight in grams as a percentage. $5.26\\%$ calculates moisture content on a dry-weight basis ($0.25 / 4.75 \\times 100\\%$). $95.0\\%$ is the percent dry solids ($4.75 / 5.00 \\times 100\\%$).",
+    "explanation": "Given: Granulation weight $= 24.0\\text{ kg} = 24{,}000\\text{ g}$; magnesium stearate $= 0.75\\%\\text{ w/w}$.\nFormula: $M_{\\text{lubricant}} = M_{\\text{granulation}} \\times \\frac{0.75}{100}$\nSubstitution: $M_{\\text{lubricant}} = 24{,}000\\text{ g} \\times 0.0075 = 180\\text{ g}$\nAnswer: $180\\text{ g}$\n$18.0\\text{ g}$ misplaces the decimal point by using $0.075\\%$. $1{,}800\\text{ g}$ uses $7.5\\%$ instead of $0.75\\%$. $320\\text{ g}$ divides $24.0\\text{ kg}$ by $0.75$ and scales by $10$.",
     "difficulty": "easy",
     "topic": "Solid dosage forms and tablet manufacturing",
-    "reference": "Loss on drying (LOD) vs moisture content",
+    "reference": "Ansel's Pharmaceutical Dosage Forms and Drug Delivery Systems (Tablets)",
     "category": "problem",
     "math": true
   },

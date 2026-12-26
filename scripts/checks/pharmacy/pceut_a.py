@@ -29,8 +29,8 @@ def pceut_005():
 
 
 def pceut_006():
-    d, s, h, cs = 5.0e-6, 4.0, 2.5e-3, 1.20
-    return (d * s * cs) / h
+    pka, ph, k_part = 4.80, 5.40, 15.0
+    return k_part / (1.0 + 10.0 ** (ph - pka))
 
 
 def pceut_007():
@@ -59,8 +59,10 @@ def pceut_011():
 
 
 def pceut_021():
-    d, rho_s, rho_0, g, eta = 5.0e-4, 1.40, 1.05, 980.0, 0.050
-    return (d ** 2) * (rho_s - rho_0) * g / (18.0 * eta)
+    groups = [(100, 2.0), (50, 4.0), (10, 10.0)]
+    num = sum(n * (d ** 3) for n, d in groups)
+    den = sum(n * (d ** 2) for n, d in groups)
+    return num / den
 
 
 def pceut_022():
@@ -89,14 +91,15 @@ def pceut_026():
 
 
 def pceut_027():
-    rho_w, eta_w, t_w = 1.00, 0.890, 32.0
-    rho_s, t_s = 1.12, 96.0
-    return eta_w * (rho_s * t_s) / (rho_w * t_w)
+    f_dial, beta, length = 640.0, 0.920, 6.00
+    return (f_dial * beta) / (2.0 * length)
 
 
 def pceut_028():
-    f_yield, f_stress, g_rate = 400.0, 1600.0, 300.0
-    return (f_stress - f_yield) / g_rate
+    v0, vu, v_inf = 50.0, 36.0, 12.0
+    f_sed = vu / v0
+    f_inf = v_inf / v0
+    return f_sed / f_inf
 
 
 def pceut_029():
@@ -169,13 +172,13 @@ def pceut_051():
 
 
 def pceut_061():
-    w_init, w_final = 10.400, 10.322
-    return (w_init - w_final) / w_init * 100.0
+    force_n, diam_mm, thick_mm, pi = 94.2, 10.0, 4.0, 3.14
+    return (2.0 * force_n) / (pi * diam_mm * thick_mm)
 
 
 def pceut_062():
-    w_wet, w_dry = 5.00, 4.75
-    return (w_wet - w_dry) / w_wet * 100.0
+    batch_kg, pct_w_w = 24.0, 0.75
+    return batch_kg * 1000.0 * (pct_w_w / 100.0)
 
 
 def pceut_063():
