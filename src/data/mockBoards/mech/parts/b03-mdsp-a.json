@@ -1,0 +1,1122 @@
+[
+ {
+  "id": "mdsp-b03-001",
+  "question": "A hydraulic press C-frame has a rectangular throat section $b = 3\\text{ in}$ wide and $h = 6\\text{ in}$ deep radially, with inner radius $r_i = 4\\text{ in}$ and outer radius $r_o = 10\\text{ in}$. A tensile load $P = 18{,}000\\text{ lb}$ acts along a line $12\\text{ in}$ from the section centroidal axis ($r_c = 7\\text{ in}$), tending to open the frame. Using the curved-beam neutral-axis radius $r_n = \\dfrac{h}{\\ln(r_o/r_i)}$ and $\\sigma_i = \\dfrac{P}{A} + \\dfrac{M(r_n - r_i)}{A(r_c - r_n)r_i}$, by how many ksi does the curved-beam inner-fibre tensile stress exceed the straight-beam estimate?",
+  "options": [
+   "$7.91\\text{ ksi}$",
+   "$3.69\\text{ ksi}$",
+   "$4.92\\text{ ksi}$",
+   "$17.92\\text{ ksi}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $b = 3\\text{ in}$, $h = 6\\text{ in}$, $r_i = 4\\text{ in}$, $r_o = 10\\text{ in}$, $r_c = 7\\text{ in}$, $P = 18{,}000\\text{ lb}$, $e_0 = 12\\text{ in}$.\nFormula: $A = bh$, $I = bh^3/12$, $M = Pe_0$, $r_n = h/\\ln(r_o/r_i)$, $e = r_c - r_n$, $c_i = r_n - r_i$, $\\sigma_{\\text{curved}} = P/A + Mc_i/(Aer_i)$, $\\sigma_{\\text{straight}} = P/A + M(h/2)/I$.\nSubstitution: $A = 18\\text{ in}^2$, $I = 54\\text{ in}^4$, $M = 216{,}000\\text{ lb}\\cdot\\text{in}$, $r_n = 6/\\ln(2.5) = 6.548\\text{ in}$, $e = 0.4518\\text{ in}$, $c_i = 2.548\\text{ in}$; $\\sigma_{\\text{curved}} = 1.00 + 16.92 = 17.92\\text{ ksi}$, $\\sigma_{\\text{straight}} = 1.00 + 12.00 = 13.00\\text{ ksi}$.\nAnswer: $17.92 - 13.00 = 4.92\\text{ ksi}$.\n$7.91\\text{ ksi}$ replaces $c_i = r_n - r_i$ with $h/2 = 3\\text{ in}$ in the curved-beam formula. $3.69\\text{ ksi}$ subtracts $h/2$ from the $12\\text{ in}$ moment arm. $17.92\\text{ ksi}$ reports the total curved-beam stress rather than its excess over the straight-beam value.",
+  "difficulty": "hard",
+  "topic": "Stresses, columns and variable loads",
+  "reference": "Curved beams: Winkler-Bach neutral axis and inner-fibre stress",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-002",
+  "question": "A flanged cast bracket has an angled mounting pad with a drilled circular hole perpendicular to that slanted face. Why does the hole appear as a true circle only in an auxiliary view rather than in the front, top or right-side views?",
+  "options": [
+   "The auxiliary projection plane is parallel to the slanted face, so the circular edge projects in true size without foreshortening",
+   "Standard principal views omit circular features on inclined faces to avoid cluttering hidden lines across the drawing",
+   "The auxiliary view rotates the hole axis into the front plane using first-angle projection so its diameter can be scaled",
+   "Orthographic projection cannot represent curved edges on inclined surfaces unless a full section is taken through the hole"
+  ],
+  "answer": 0,
+  "explanation": "An auxiliary view is projected onto a plane parallel to the inclined face, so every feature on that face is seen along its true normal and a circular hole projects as a true circle.\nPrincipal views are not parallel to the slanted face, so the hole projects as an ellipse there, not because it is omitted. An auxiliary view is still orthographic projection rather than a section or a first-angle rotation.",
+  "difficulty": "easy",
+  "topic": "Materials, tolerances and engineering drawing",
+  "reference": "Engineering drawing: primary auxiliary views",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-003",
+  "question": "A differential chain hoist has an upper compound sprocket sheave with pitch diameters $D = 10.5\\text{ in}$ and $d = 9.5\\text{ in}$. At a mechanical efficiency of $40\\%$, what hand-chain pull is needed to raise a $2{,}100\\text{ lb}$ machine bed?",
+  "options": [
+   "$500\\text{ lb}$",
+   "$100\\text{ lb}$",
+   "$276\\text{ lb}$",
+   "$250\\text{ lb}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $D = 10.5\\text{ in}$, $d = 9.5\\text{ in}$, $W = 2{,}100\\text{ lb}$, $\\eta = 0.40$.\nFormula: $VR = \\dfrac{2D}{D - d}$, $F = \\dfrac{W}{\\eta\\,VR}$.\nSubstitution: $VR = \\dfrac{2(10.5)}{10.5 - 9.5} = 21$; $F = \\dfrac{2{,}100}{0.40(21)}$.\nAnswer: $F = 250\\text{ lb}$.\n$500\\text{ lb}$ omits the factor of $2$ in the velocity ratio. $100\\text{ lb}$ is the ideal effort without dividing by efficiency. $276\\text{ lb}$ uses the smaller diameter $d$ in the numerator of $VR$.",
+  "difficulty": "medium",
+  "topic": "Kinematics, mechanisms, cams and gear trains",
+  "reference": "Differential pulley block: velocity ratio and efficiency",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-004",
+  "question": "A bolted steel frame member has a sharp shoulder notch. Along with a generous fillet and undercut relief grooves, the designer drills two small stress-relieving holes beside the notch. How can adding holes lower the peak tensile stress at the notch?",
+  "options": [
+   "The holes increase the net load-bearing area at the shoulder, which lowers the nominal axial stress",
+   "The holes smooth the force-flow path around the notch, spreading the load transition over a gentler curve",
+   "Drilling introduces compressive residual hoop stress around the notch root that cancels applied tension",
+   "The holes shift the neutral axis of the frame away from the notch so the outer fibre carries zero bending"
+  ],
+  "answer": 1,
+  "explanation": "Force-flow lines bunch tightly at an abrupt shoulder notch. Placing smaller relief holes ahead of or beside the notch guides the load path smoothly around the discontinuity, lowering the stress concentration factor $K_t$.\nAdding holes reduces rather than increases net cross-sectional area, does not create beneficial compressive residual stress like shot peening, and does not move the neutral axis enough to eliminate bending at the outer fibre.",
+  "difficulty": "medium",
+  "topic": "Stresses, columns and variable loads",
+  "reference": "Stress concentration reduction: relief grooves and holes",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-005",
+  "question": "A parallel-shaft helical gear pair has normal module $m_n = 4\\text{ mm}$, helix angle $\\psi = 25^\\circ$, normal pressure angle $\\phi_n = 20^\\circ$, $T_p = 20$ teeth on the pinion turning at $1{,}800\\text{ rpm}$, and $T_g = 50$ teeth on the gear, transmitting $30\\text{ kW}$. Using the printed approximations $v_s = (\\omega_p + \\omega_g)\\dfrac{m_n}{\\sin\\phi_n}$ for tip sliding velocity and $P_{\\text{loss}} = \\dfrac{\\mu F_n v_s}{2}$ with $\\mu = 0.06$ and $F_n = \\dfrac{F_t}{\\cos\\psi\\cos\\phi_n}$ for mesh loss, what is the mesh power loss?",
+  "options": [
+   "$392\\text{ W}$",
+   "$784\\text{ W}$",
+   "$334\\text{ W}$",
+   "$168\\text{ W}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $m_n = 4\\text{ mm}$, $\\psi = 25^\\circ$, $\\phi_n = 20^\\circ$, $T_p = 20$, $T_g = 50$, $N_p = 1{,}800\\text{ rpm}$, $P = 30\\text{ kW}$, $\\mu = 0.06$.\nFormula: $\\omega_p = \\dfrac{2\\pi N_p}{60}$, $\\omega_g = \\omega_p\\dfrac{T_p}{T_g}$, $D_p = \\dfrac{m_n T_p}{\\cos\\psi}$, $F_t = \\dfrac{2P}{\\omega_p D_p}$, $F_n = \\dfrac{F_t}{\\cos\\psi\\cos\\phi_n}$, $v_s = (\\omega_p + \\omega_g)\\dfrac{m_n}{\\sin\\phi_n}$, $P_{\\text{loss}} = \\dfrac{\\mu F_n v_s}{2}$.\nSubstitution: $\\omega_p = 188.50\\text{ rad/s}$, $\\omega_g = 75.40\\text{ rad/s}$, $v_s = 3.086\\text{ m/s}$, $D_p = 0.08827\\text{ m}$, $F_t = 3{,}606\\text{ N}$, $F_n = 4{,}234\\text{ N}$; $P_{\\text{loss}} = 0.06(4{,}234)(3.086)/2$.\nAnswer: $P_{\\text{loss}} = 392\\text{ W}$ (mesh efficiency $\\eta \\approx 98.7\\%$). \n$784\\text{ W}$ omits the factor of $1/2$ for average sliding velocity. $334\\text{ W}$ uses tangential force $F_t$ instead of normal force $F_n$. $168\\text{ W}$ uses $\\omega_p - \\omega_g$ instead of $\\omega_p + \\omega_g$ in $v_s$.",
+  "difficulty": "hard",
+  "topic": "Gears",
+  "reference": "Helical gear sliding velocity and mesh power loss",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-006",
+  "question": "A rotating stepped shaft ($N = 1{,}000\\text{ rpm}$) has a $30\\text{ mm}$ diameter shoulder with fatigue stress-concentration factor $K_f = 1.6$ and S-N relation $S_f = 1{,}000\\,N_f^{-0.10}\\text{ MPa}$. It runs under completely reversed bending at $M_1 = 380\\text{ N}\\cdot\\text{m}$ for $15\\text{ h}$, then $M_2 = 310\\text{ N}\\cdot\\text{m}$ for $40\\text{ h}$, and finally $M_3 = 260\\text{ N}\\cdot\\text{m}$ until failure. Using Miner's linear damage rule, how many hours remain at $M_3$?",
+  "options": [
+   "$1{,}607\\text{ h}$",
+   "$1{,}839\\text{ h}$",
+   "$940\\text{ h}$",
+   "$1{,}172\\text{ h}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $d = 30\\text{ mm}$, $K_f = 1.6$, $N = 1{,}000\\text{ rpm}$, $a = 1{,}000\\text{ MPa}$, $b = -0.10$; $(M_1, t_1) = (380\\text{ N}\\cdot\\text{m}, 15\\text{ h})$, $(M_2, t_2) = (310\\text{ N}\\cdot\\text{m}, 40\\text{ h})$, $M_3 = 260\\text{ N}\\cdot\\text{m}$.\nFormula: $\\sigma_a = K_f\\dfrac{32M}{\\pi d^3}$, $N_f = (\\sigma_a/a)^{1/b}$, $D_i = \\dfrac{60Nt_i}{N_{fi}}$, $t_3 = (1 - D_1 - D_2)\\dfrac{N_{f3}}{60N}$.\nSubstitution: $N_{f1}/(60N) = 41.35\\text{ h}$, $N_{f2}/(60N) = 316.7\\text{ h}$, $N_{f3}/(60N) = 1{,}838.9\\text{ h}$; $D_1 = 15/41.35 = 0.3628$, $D_2 = 40/316.7 = 0.1263$; $t_3 = (1 - 0.3628 - 0.1263)(1{,}838.9)$.\nAnswer: $t_3 = 940\\text{ h}$.\n$1{,}607\\text{ h}$ omits the first-block damage $D_1$. $1{,}839\\text{ h}$ ignores all prior damage. $1{,}172\\text{ h}$ omits the second-block damage $D_2$.",
+  "difficulty": "hard",
+  "topic": "Stresses, columns and variable loads",
+  "reference": "Miner's cumulative fatigue damage rule",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "machine",
+   "caption": "Stepped shaft under reversed bending",
+   "unit": "mm",
+   "layout": {
+    "kind": "shaft",
+    "length": 400,
+    "bearings": [
+     {
+      "at": 0,
+      "label": "A"
+     },
+     {
+      "at": 400,
+      "label": "B"
+     }
+    ],
+    "steps": [
+     {
+      "from": 0,
+      "to": 180,
+      "dia": 30,
+      "label": "30 mm"
+     },
+     {
+      "from": 180,
+      "to": 400,
+      "dia": 42,
+      "label": "42 mm"
+     }
+    ],
+    "loads": [
+     {
+      "at": 200,
+      "dir": "down",
+      "label": "F"
+     }
+    ],
+    "dims": [
+     0,
+     180,
+     400
+    ]
+   }
+  }
+ },
+ {
+  "id": "mdsp-b03-007",
+  "question": "Two crossed helical gears of the same hand operate on perpendicular nonintersecting shafts ($\\Sigma = 90^\\circ$) with normal module $m_n = 4\\text{ mm}$. Gear 1 has $T_1 = 18$ teeth and helix angle $\\psi_1 = 35^\\circ$, and gear 2 has $T_2 = 30$ teeth and helix angle $\\psi_2 = 55^\\circ$. What is the centre distance between the shafts?",
+  "options": [
+   "$96.0\\text{ mm}$",
+   "$148.6\\text{ mm}$",
+   "$136.0\\text{ mm}$",
+   "$297.1\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $m_n = 4\\text{ mm}$, $T_1 = 18$, $\\psi_1 = 35^\\circ$, $T_2 = 30$, $\\psi_2 = 55^\\circ$.\nFormula: $D_1 = \\dfrac{m_n T_1}{\\cos\\psi_1}$, $D_2 = \\dfrac{m_n T_2}{\\cos\\psi_2}$, $C = \\dfrac{D_1 + D_2}{2}$ (speed ratio is $T_2/T_1 = 5/3$).\nSubstitution: $D_1 = \\dfrac{4(18)}{\\cos 35^\\circ} = 87.90\\text{ mm}$, $D_2 = \\dfrac{4(30)}{\\cos 55^\\circ} = 209.21\\text{ mm}$; $C = \\dfrac{87.90 + 209.21}{2}$.\nAnswer: $C = 148.6\\text{ mm}$.\n$96.0\\text{ mm}$ treats the normal module as the transverse module without dividing by $\\cos\\psi$. $136.0\\text{ mm}$ swaps the two helix angles. $297.1\\text{ mm}$ adds the pitch diameters without dividing by $2$.",
+  "difficulty": "hard",
+  "topic": "Gears",
+  "reference": "Crossed helical gears: pitch diameters and centre distance",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-008",
+  "question": "In precipitation hardening of an aluminium-copper aircraft alloy, what is the proper sequence of heat-treatment steps, and why are aircraft rivets stored in a freezer after quenching?",
+  "options": [
+   "Ageing, solution treatment, then quenching; freezing prevents oxidation of the copper-rich surface film",
+   "Quenching, ageing, then solution treatment; freezing shrinks the rivet diameter for a loose clearance fit",
+   "Solution treatment, ageing, then quenching; freezing relieves residual thermal stresses from the quench",
+   "Solution treatment, quenching, then ageing; freezing delays natural ageing so rivets stay soft to drive"
+  ],
+  "answer": 3,
+  "explanation": "Precipitation hardening begins with solution heat treatment to dissolve the copper-rich phase, followed by rapid quenching to trap a supersaturated solid solution, and then controlled ageing to form fine strengthening precipitates. Refrigerating quenched rivets slows diffusion so natural ageing does not harden them before driving.\nAgeing before quenching or solution-treating last destroys the precipitate dispersion, and refrigeration is used to preserve ductility rather than to shrink the rivet or stop oxidation.",
+  "difficulty": "medium",
+  "topic": "Materials, tolerances and engineering drawing",
+  "reference": "Nonferrous heat treatment: precipitation hardening",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-009",
+  "question": "A radial ball bearing supports a steady radial load on a rotating shaft inside a stationary housing, whereas a second bearing supports a rotating wheel hub on a stationary axle. Which ring receives the interference fit in each case, and what damage occurs if that ring is fitted loosely?",
+  "options": [
+   "Fit the rotating ring tightly (inner on the shaft, outer in the wheel hub); a loose rotating ring creeps, causing fretting and scoring",
+   "Always fit the inner ring tightly and the outer ring loosely; a loose inner ring fractures the rolling elements under static load",
+   "Fit the stationary ring tightly (outer in the housing, inner on the axle); a loose stationary ring blocks axial thermal expansion",
+   "Always fit the outer ring tightly and the inner ring loosely; a loose outer ring causes brinelling dents across the raceway"
+  ],
+  "answer": 0,
+  "explanation": "The ring that rotates relative to the load vector experiences a continuously shifting contact zone, so it must have an interference fit to prevent circumferential creep. A loose fit on that ring allows micro-slip, leading to fretting corrosion, seat scoring, and overheating.\nAlways fitting the same ring regardless of which member rotates leaves one application with a loose rotating ring, and brinelling is caused by impact or static overload rather than ring creep.",
+  "difficulty": "medium",
+  "topic": "Bearings and lubrication",
+  "reference": "Rolling-element bearing mounting: rotating-load ring fits",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-010",
+  "question": "A caliper disc brake presses two opposing pads against a rotor using one $40\\text{ mm}$ diameter hydraulic piston per pad at a line pressure of $4.0\\text{ MPa}$. Each pad has inner radius $r_i = 120\\text{ mm}$, outer radius $r_o = 160\\text{ mm}$, and friction coefficient $\\mu = 0.35$. Using the uniform-wear effective radius $r_m = (r_o + r_i)/2$, what angular deceleration does the brake produce on a rotating inertia of $12.0\\text{ kg}\\cdot\\text{m}^2$?",
+  "options": [
+   "$20.5\\text{ rad/s}^2$",
+   "$46.9\\text{ rad/s}^2$",
+   "$41.1\\text{ rad/s}^2$",
+   "$164.2\\text{ rad/s}^2$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $d_p = 40\\text{ mm}$, $p = 4.0\\text{ MPa}$, $n = 2$ pads, $r_i = 120\\text{ mm}$, $r_o = 160\\text{ mm}$, $\\mu = 0.35$, $I = 12.0\\text{ kg}\\cdot\\text{m}^2$.\nFormula: $A_p = \\pi d_p^2/4$, $N = pA_p$, $r_m = (r_o + r_i)/2$, $T = 2\\mu N r_m$, $\\alpha = T/I$.\nSubstitution: $A_p = 1{,}256.6\\text{ mm}^2$, $N = 5{,}026.5\\text{ N}$, $r_m = 0.140\\text{ m}$, $T = 2(0.35)(5{,}026.5)(0.140) = 492.6\\text{ N}\\cdot\\text{m}$; $\\alpha = 492.6/12.0$.\nAnswer: $\\alpha = 41.1\\text{ rad/s}^2$.\n$20.5\\text{ rad/s}^2$ counts only one friction pad instead of two. $46.9\\text{ rad/s}^2$ uses the outer radius $r_o$ instead of $r_m$. $164.2\\text{ rad/s}^2$ uses the piston diameter as its radius in $A_p$.",
+  "difficulty": "hard",
+  "topic": "Brakes, clutches, flywheels and punch presses",
+  "reference": "Disc brake torque and rotational deceleration",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-011",
+  "question": "A $1{,}200\\text{ rpm}$ spindle is supported by identical ball bearings ($C = 32\\text{ kN}$) at A ($x = 0$) and B ($x = 400\\text{ mm}$). A gear at $x = 150\\text{ mm}$ applies a $6.0\\text{ kN}$ radial load and a $2.5\\text{ kN}$ axial thrust carried entirely by the locating bearing A (bearing B floats axially). Using $P = XF_r + YF_a$ with $X = 0.56$ and $Y = 1.45$ when $F_a/F_r > 0.30$ (otherwise $P = F_r$), and $L_{10} = (C/P)^3$ million revolutions, what is the $L_{10h}$ life of the shorter-lived bearing?",
+  "options": [
+   "$8{,}628\\text{ h}$",
+   "$2{,}425\\text{ h}$",
+   "$7{,}602\\text{ h}$",
+   "$1{,}134\\text{ h}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $L = 400\\text{ mm}$, gear at $150\\text{ mm}$, $F_r = 6.0\\text{ kN}$, $F_a = 2.5\\text{ kN}$ on A, $C = 32\\text{ kN}$, $N = 1{,}200\\text{ rpm}$.\nFormula: $R_B = F_r(150/400)$, $R_A = F_r - R_B$, $P_A = XF_{rA} + YF_a$, $L_{10h} = \\dfrac{(C/P)^3 \\times 10^6}{60N}$.\nSubstitution: $R_B = 2.25\\text{ kN}$, $R_A = 3.75\\text{ kN}$; $F_a/R_A = 0.667 > 0.30$, so $P_A = 0.56(3.75) + 1.45(2.5) = 5.725\\text{ kN} > P_B = 2.25\\text{ kN}$; $L_{10h} = \\dfrac{(32/5.725)^3 \\times 10^6}{60(1{,}200)}$.\nAnswer: $L_{10h} = 2{,}425\\text{ h}$ (bearing A).\n$8{,}628\\text{ h}$ ignores the axial load on bearing A. $7{,}602\\text{ h}$ splits the axial thrust equally between A and B. $1{,}134\\text{ h}$ uses $X = 1.0$ instead of $0.56$ in the equivalent load.",
+  "difficulty": "hard",
+  "topic": "Bearings and lubrication",
+  "reference": "Rolling bearing combined radial-axial life",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "machine",
+   "caption": "Spindle with locating bearing A",
+   "unit": "mm",
+   "layout": {
+    "kind": "shaft",
+    "length": 400,
+    "bearings": [
+     {
+      "at": 0,
+      "label": "A"
+     },
+     {
+      "at": 400,
+      "label": "B"
+     }
+    ],
+    "wheels": [
+     {
+      "at": 150,
+      "size": 120,
+      "label": "Gear"
+     }
+    ],
+    "loads": [
+     {
+      "at": 150,
+      "dir": "down",
+      "label": "6 kN"
+     }
+    ],
+    "dims": [
+     0,
+     150,
+     400
+    ]
+   }
+  }
+ },
+ {
+  "id": "mdsp-b03-012",
+  "question": "A macro-etched cross section of a fillet weld shows a sharp groove melted into the base plate right along the weld toe and left unfilled by filler metal. Which weld defect is this, and what most commonly causes it?",
+  "options": [
+   "Porosity, caused by moisture in the electrode flux coating releasing trapped gas pockets",
+   "Overlap, caused by excess filler metal spilling onto cold base plate without melting it",
+   "Incomplete fusion, caused by welding current set too low to melt the joint root face",
+   "Undercut, caused by excessive welding current or travel speed leaving a groove at the toe"
+  ],
+  "answer": 3,
+  "explanation": "Undercut is an unfilled groove melted into the base metal at the weld toe, reducing the plate thickness and creating a stress raiser; it usually results from excessive current, too fast a travel speed, or poor electrode angle.\nPorosity appears as internal or surface gas cavities, overlap is protruding unfused weld metal resting on the plate surface, and incomplete fusion is lack of bonding at the joint interface rather than an eroded toe groove.",
+  "difficulty": "medium",
+  "topic": "Screws, rivets and welds",
+  "reference": "Weld inspection: discontinuities and causes",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-013",
+  "question": "A circular flat steel cover plate of radius $a = 200\\text{ mm}$ has a clamped outer edge and carries a central concentrated load $P = 18\\text{ kN}$. Using the printed peak bending stress relation $\\sigma_{\\max} = \\dfrac{KP}{t^2}$ with $K = 1.25$ and an allowable stress of $90\\text{ MPa}$, what minimum plate thickness $t$ is required?",
+  "options": [
+   "$14.1\\text{ mm}$",
+   "$15.8\\text{ mm}$",
+   "$12.6\\text{ mm}$",
+   "$22.4\\text{ mm}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $P = 18{,}000\\text{ N}$, $K = 1.25$, $\\sigma_{\\text{allow}} = 90\\text{ MPa}$.\nFormula: $t = \\sqrt{\\dfrac{KP}{\\sigma_{\\text{allow}}}}$.\nSubstitution: $t = \\sqrt{\\dfrac{1.25(18{,}000)}{90}} = \\sqrt{250}$.\nAnswer: $t = 15.8\\text{ mm}$.\n$14.1\\text{ mm}$ omits the stress coefficient $K = 1.25$. $12.6\\text{ mm}$ divides by $K$ instead of multiplying. $22.4\\text{ mm}$ includes an extra factor of $2$ inside the radical.",
+  "difficulty": "medium",
+  "topic": "Pressure vessels, tubes, plates and pipes",
+  "reference": "Flat circular plates: clamped edge with central load",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-014",
+  "question": "A single-acting Scotch yoke pump has a $4.0\\text{ in}$ cylinder bore and delivers $37.70\\text{ in}^3$ per stroke at $100\\%$ volumetric efficiency. Measuring crank angle $\\theta$ from top dead centre, what is the piston displacement from top dead centre at the first crank angle where piston velocity reaches half of its maximum value?",
+  "options": [
+   "$0.750\\text{ in}$",
+   "$0.402\\text{ in}$",
+   "$1.299\\text{ in}$",
+   "$0.201\\text{ in}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $D = 4.0\\text{ in}$, $V = 37.70\\text{ in}^3$, $v = v_{\\max}/2$.\nFormula: $S = \\dfrac{V}{\\pi D^2/4}$, $r = \\dfrac{S}{2}$, $v = r\\omega\\sin\\theta$ so $\\sin\\theta = 0.5$, $x = r(1 - \\cos\\theta)$.\nSubstitution: $S = \\dfrac{37.70}{12.566} = 3.00\\text{ in}$, $r = 1.50\\text{ in}$, $\\theta = 30^\\circ$; $x = 1.50(1 - \\cos 30^\\circ)$.\nAnswer: $x = 0.201\\text{ in}$.\n$0.750\\text{ in}$ uses $\\cos\\theta = 0.5$ ($\\theta = 60^\\circ$) instead of $\\sin\\theta = 0.5$. $0.402\\text{ in}$ uses the full stroke $S$ instead of crank radius $r$. $1.299\\text{ in}$ computes $r\\cos 30^\\circ$ (distance from mid-stroke) instead of $r(1 - \\cos 30^\\circ)$.",
+  "difficulty": "hard",
+  "topic": "Kinematics, mechanisms, cams and gear trains",
+  "reference": "Scotch yoke kinematics: simple harmonic motion",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-015",
+  "question": "A solid round steel furnace-roof strut of diameter $d = 50\\text{ mm}$ and length $L = 1.8\\text{ m}$ has fixed-pinned ends ($K = 0.70$, theoretical). At operating temperature, $E = 150\\text{ GPa}$ and $S_y = 180\\text{ MPa}$. Using a design factor of $2.5$ on the critical buckling load and checking $C_c = \\sqrt{2\\pi^2 E/S_y}$, what is the safe axial load?",
+  "options": [
+   "$97.7\\text{ kN}$",
+   "$114.4\\text{ kN}$",
+   "$56.0\\text{ kN}$",
+   "$130.5\\text{ kN}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $d = 50\\text{ mm}$, $L = 1{,}800\\text{ mm}$, $K = 0.70$, $E = 150{,}000\\text{ MPa}$, $S_y = 180\\text{ MPa}$, $N = 2.5$.\nFormula: $k = d/4$, $L_e/k = KL/k$, $C_c = \\sqrt{2\\pi^2 E/S_y}$; if $L_e/k < C_c$, $P_{\\text{cr}} = S_y A\\left[1 - \\dfrac{S_y(L_e/k)^2}{4\\pi^2 E}\\right]$, $P_{\\text{safe}} = P_{\\text{cr}}/N$.\nSubstitution: $k = 12.5\\text{ mm}$, $L_e/k = 100.8 < C_c = 128.3$ (Johnson applies); $A = 1{,}963.5\\text{ mm}^2$, $P_{\\text{cr}} = 244.3\\text{ kN}$, $P_{\\text{safe}} = 244.3/2.5$.\nAnswer: $P_{\\text{safe}} = 97.7\\text{ kN}$.\n$114.4\\text{ kN}$ applies Euler's formula even though $L_e/k < C_c$. $56.0\\text{ kN}$ uses $K = 1.0$ with Euler's formula. $130.5\\text{ kN}$ uses $k = d/2$ instead of $d/4$.",
+  "difficulty": "hard",
+  "topic": "Stresses, columns and variable loads",
+  "reference": "Columns at elevated temperature: Johnson vs Euler",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-016",
+  "question": "A steel ball-bearing outer ring is press-fitted into a cast aluminium gearbox housing at room temperature. As the gearbox warms to $100^\\circ\\text{C}$, how does the fit change, and what design remedy prevents trouble?",
+  "options": [
+   "The housing shrinks relative to the steel ring and crushes radial clearance; specify a looser cold interference",
+   "Steel expands faster than aluminium so the fit tightens; grind a larger internal clearance on the bearing",
+   "Aluminium expands roughly twice as fast as steel so the fit loosens; use higher cold interference or a steel liner",
+   "Both metals expand at the same rate so the cold fit stays constant; no thermal compensation is needed"
+  ],
+  "answer": 2,
+  "explanation": "Aluminium has roughly twice the linear thermal expansion coefficient of steel, so as the housing heats up its bore grows faster than the steel outer ring, reducing the interference and potentially allowing the outer ring to creep. Increasing the cold interference (within hoop-stress limits) or pressing a steel sleeve into the housing preserves the grip at operating temperature.\nThe housing does not shrink onto the ring, steel does not expand faster than aluminium, and the two expansion coefficients are not equal.",
+  "difficulty": "medium",
+  "topic": "Materials, tolerances and engineering drawing",
+  "reference": "Thermal expansion in bearing housing fits",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-017",
+  "question": "An oil-flooded journal bearing of diameter $d = 80\\text{ mm}$, length $L = 80\\text{ mm}$, and radial clearance $c = 0.040\\text{ mm}$ runs at $2{,}400\\text{ rpm}$. Oil dynamic viscosity varies linearly as $\\mu = 42\\text{ mPa}\\cdot\\text{s}$ at $40^\\circ\\text{C}$ and $14\\text{ mPa}\\cdot\\text{s}$ at $80^\\circ\\text{C}$. Using Petroff friction heat $H_g = \\dfrac{4\\pi^2\\mu n^2 r^3 L}{c}$ (with $n$ in rev/s) and oil carry-off plus housing dissipation $H_d = 6.0(T - 25)\\text{ W}$, what is the equilibrium oil temperature $T$?",
+  "options": [
+   "$61.4^\\circ\\text{C}$",
+   "$49.0^\\circ\\text{C}$",
+   "$91.2^\\circ\\text{C}$",
+   "$42.0^\\circ\\text{C}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $r = 0.040\\text{ m}$, $L = 0.080\\text{ m}$, $c = 4.0\\times 10^{-5}\\text{ m}$, $n = 2{,}400/60 = 40\\text{ rev/s}$, $\\mu(T) = 42 - 0.70(T - 40)\\text{ mPa}\\cdot\\text{s}$, $H_d = 6.0(T - 25)\\text{ W}$.\nFormula: $H_g = \\dfrac{4\\pi^2 n^2 r^3 L}{c}\\mu(T) = H_d(T)$.\nSubstitution: $\\dfrac{4\\pi^2(40)^2(0.040)^3(0.080)}{4.0\\times 10^{-5}} = 8{,}085\\text{ W/(Pa}\\cdot\\text{s)} = 8.085\\text{ W/(mPa}\\cdot\\text{s)}$; $8.085[70 - 0.70T] = 6.0T - 150 \\implies 11.660T = 716.0$.\nAnswer: $T = 61.4^\\circ\\text{C}$.\n$49.0^\\circ\\text{C}$ uses the diametral clearance ($0.080\\text{ mm}$) in place of the radial clearance. $91.2^\\circ\\text{C}$ uses the shaft diameter ($0.080\\text{ m}$) in place of the radius $r$. $42.0^\\circ\\text{C}$ writes $\\mu(T) = 42 - 0.70T$ without subtracting $40^\\circ\\text{C}$.",
+  "difficulty": "hard",
+  "topic": "Bearings and lubrication",
+  "reference": "Journal bearing thermal equilibrium: Petroff heat vs dissipation",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "machine",
+   "caption": "Oil-flooded journal bearing",
+   "layout": {
+    "kind": "journal",
+    "labels": {
+     "d": "d = 80 mm",
+     "clearance": "c = 0.040 mm"
+    },
+    "clockwise": true
+   }
+  }
+ },
+ {
+  "id": "mdsp-b03-018",
+  "question": "Which machine requires the smallest coefficient of speed fluctuation $C_f$ (and therefore the largest coefficient of steadiness $m = 1/C_f$), and how does a smaller $C_f$ affect the required flywheel mass for a given energy pulse $\\Delta E$?",
+  "options": [
+   "A punching press, and a smaller $C_f$ reduces the required flywheel mass because less energy is stored",
+   "A stone crusher, and a smaller $C_f$ increases the required flywheel mass inversely with $C_f$",
+   "A reciprocating pump, and a smaller $C_f$ leaves flywheel mass unchanged because $\\Delta E$ sets it alone",
+   "An AC electric generator, and a smaller $C_f$ increases the required flywheel mass inversely with $C_f$"
+  ],
+  "answer": 3,
+  "explanation": "An AC electric generator must hold tight frequency regulation, so it needs the smallest $C_f$ (typically $0.003$ to $0.01$, highest steadiness $m = 1/C_f$). Since $\\Delta E = I\\omega_{\\text{avg}}^2 C_f$, halving $C_f$ doubles the required moment of inertia and flywheel mass.\nPunching presses and stone crushers tolerate large speed drops ($C_f \\approx 0.10$ to $0.20$), and flywheel mass scales inversely with $C_f$ rather than staying constant or shrinking.",
+  "difficulty": "medium",
+  "topic": "Brakes, clutches, flywheels and punch presses",
+  "reference": "Flywheels: coefficient of fluctuation and steadiness",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-019",
+  "question": "An automotive overhead camshaft is driven by a toothed timing belt rather than a flat belt or V-belt. Why does the timing belt need very little initial tension yet fail suddenly without prior slip warning, and what keeps it tracked on the pulleys?",
+  "options": [
+   "Wedge friction in deep V-grooves carries the load; crowned pulley rims keep the belt centred on the face",
+   "Positive tooth engagement transmits torque without friction slip; pulley flanges guide the belt, and cord fatigue snaps it",
+   "High centrifugal wrap force seats the flat back; idler tensioners steer the belt, and rubber glazing warns before failure",
+   "Adhesive contact along the pitch line eliminates slip; tapered pulley faces centre the belt, and gradual stretch triggers squeal"
+  ],
+  "answer": 1,
+  "explanation": "A timing belt transmits power by positive meshing of its moulded teeth with pulley grooves, so it needs only light seating tension (reducing shaft and bearing loads), uses pulley flanges for axial guidance, and runs without slip until tensile cord fatigue causes abrupt tooth shear or belt fracture.\nV-belt wedging and crowned-pulley tracking belong to friction belts, which stretch and squeal gradually rather than failing without slip warning.",
+  "difficulty": "medium",
+  "topic": "Belts, chains and springs",
+  "reference": "Synchronous timing belts vs friction belts",
+  "category": "theory",
+  "figure": {
+   "type": "machine",
+   "caption": "Camshaft belt drive",
+   "layout": {
+    "kind": "belt",
+    "d1": 80,
+    "d2": 160,
+    "labels": {
+     "d1": "Crank",
+     "d2": "Cam"
+    }
+   }
+  }
+ },
+ {
+  "id": "mdsp-b03-020",
+  "question": "A hollow steel hub ($d_o = 110\\text{ mm}$, $L = 75\\text{ mm}$) is press-fitted onto a hollow steel shaft ($d_i = 30\\text{ mm}$) at a nominal interface diameter $d = 60\\text{ mm}$, with $E = 200\\text{ GPa}$ and friction coefficient $\\mu = 0.15$. Using the printed equal-modulus interference relation $\\delta = \\dfrac{pd}{E}\\left(\\dfrac{d_o^2 + d^2}{d_o^2 - d^2} + \\dfrac{d^2 + d_i^2}{d^2 - d_i^2}\\right)$, what minimum diametral interference $\\delta$ is needed to transmit $2{,}400\\text{ N}\\cdot\\text{m}$ of torque?",
+  "options": [
+   "$0.0199\\text{ mm}$",
+   "$0.0323\\text{ mm}$",
+   "$0.0398\\text{ mm}$",
+   "$0.0465\\text{ mm}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $d_i = 30\\text{ mm}$, $d = 60\\text{ mm}$, $d_o = 110\\text{ mm}$, $L = 75\\text{ mm}$, $E = 200{,}000\\text{ MPa}$, $\\mu = 0.15$, $T = 2{,}400\\text{ N}\\cdot\\text{m} = 2.4\\times 10^6\\text{ N}\\cdot\\text{mm}$.\nFormula: $p = \\dfrac{2T}{\\mu\\pi d^2 L}$, $\\delta = \\dfrac{pd}{E}\\left(\\dfrac{d_o^2 + d^2}{d_o^2 - d^2} + \\dfrac{d^2 + d_i^2}{d^2 - d_i^2}\\right)$.\nSubstitution: $p = \\dfrac{2(2.4\\times 10^6)}{0.15\\pi(60)^2(75)} = 37.73\\text{ MPa}$; geometry factor $= \\dfrac{15{,}700}{8{,}500} + \\dfrac{4{,}500}{2{,}700} = 1.847 + 1.667 = 3.514$; $\\delta = \\dfrac{37.73(60)}{200{,}000}(3.514)$.\nAnswer: $\\delta = 0.0398\\text{ mm}$.\n$0.0199\\text{ mm}$ computes radial interference ($\\delta/2$) or omits the factor of $2$ in torque. $0.0323\\text{ mm}$ treats the shaft as solid ($d_i = 0$). $0.0465\\text{ mm}$ adds $2\\nu = 0.60$ to the geometry factor instead of letting Poisson's ratio cancel.",
+  "difficulty": "hard",
+  "topic": "Materials, tolerances and engineering drawing",
+  "reference": "Press fits: hollow shaft and hub Lamé interference",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-021",
+  "question": "In a ratchet-and-pawl holdback mechanism, where should the pawl pivot pin be located relative to the line of action of the normal tooth force so that the load itself tends to pull the pawl tighter into engagement?",
+  "options": [
+   "Inside the circle tangent to the tooth-face normal (on the wheel-centre side of the normal)",
+   "Outside the circle tangent to the tooth-face normal (away from the wheel centre)",
+   "Directly on the tooth-face normal so the normal reaction creates zero pivot moment",
+   "Along the wheel pitch circle tangent to the tooth tip regardless of tooth face angle"
+  ],
+  "answer": 0,
+  "explanation": "For the normal tooth force to create a torque that drives the pawl inward toward the ratchet root, the normal's line of action must pass outside the pawl pivot—meaning the pivot sits inside the circle tangent to the tooth-face normal (on the wheel-centre side).\nPlacing the pivot outside that circle reverses the moment and tends to kick the pawl out of engagement, while placing it on the line of action gives zero self-engaging moment.",
+  "difficulty": "medium",
+  "topic": "Brakes, clutches, flywheels and punch presses",
+  "reference": "Ratchet and pawl geometry: self-engaging pivot placement",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-022",
+  "question": "A chemical plant must throttle and shut off an abrasive, corrosive slurry. Comparing a needle valve, a butterfly valve, and a diaphragm valve, which valve isolates the line fluid from all operating parts and why?",
+  "options": [
+   "A butterfly valve, because its disc rotates inside an elastomer seat ring",
+   "A diaphragm valve, because a flexible membrane seals the bonnet and stem from the flow",
+   "A needle valve, because its tapered plug seats tightly inside a replaceable body liner",
+   "A butterfly valve, because its quarter-turn stem passes through a double-packed gland"
+  ],
+  "answer": 1,
+  "explanation": "In a diaphragm valve, a flexible elastomeric or PTFE diaphragm forms the closure element and completely separates the stem, threads, and actuator from the corrosive slurry.\nA needle valve's fine orifice plugs easily with solids and exposes the stem tip, while a butterfly valve exposes the disc and shaft bearings to the slurry.",
+  "difficulty": "easy",
+  "topic": "Pressure vessels, tubes, plates and pipes",
+  "reference": "Industrial valves: diaphragm valve isolation",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-023",
+  "question": "A cam rotating at $\\omega = 20\\text{ rad/s}$ drives a follower through a rise $h = 24\\text{ mm}$ over a cam angle $\\beta = 120^\\circ$ using the 3-4-5 polynomial $s(\\theta) = h\\left[10u^3 - 15u^4 + 6u^5\\right]$, where $u = \\theta/\\beta$ ($0 \\le u \\le 1$). Checking both end conditions ($u = 0$ and $u = 1$) and locating where acceleration is zero inside the rise, what is the maximum follower velocity?",
+  "options": [
+   "$229\\text{ mm/s}$",
+   "$360\\text{ mm/s}$",
+   "$255\\text{ mm/s}$",
+   "$430\\text{ mm/s}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $h = 24\\text{ mm}$, $\\beta = 120^\\circ = 2\\pi/3\\text{ rad}$, $\\omega = 20\\text{ rad/s}$, $s(u) = h(10u^3 - 15u^4 + 6u^5)$.\nFormula: $v = \\dfrac{h\\omega}{\\beta}(30u^2 - 60u^3 + 30u^4)$, $a = \\dfrac{60h\\omega^2}{\\beta^2}u(1 - u)(1 - 2u)$.\nSubstitution: $a = 0$ at $u = 0, 1$ (rest ends, $v = 0$) and $u = 0.5$ (interior peak); at $u = 0.5$, $30(0.25) - 60(0.125) + 30(0.0625) = 1.875$, so $v_{\\max} = 1.875\\dfrac{24(20)}{2\\pi/3}$.\nAnswer: $v_{\\max} = 430\\text{ mm/s}$.\n$229\\text{ mm/s}$ uses the uniform-motion formula $h\\omega/\\beta$. $360\\text{ mm/s}$ uses the simple-harmonic peak $\\pi h\\omega/(2\\beta)$. $255\\text{ mm/s}$ drops the $6u^5$ term and evaluates at $u = 1/3$.",
+  "difficulty": "hard",
+  "topic": "Kinematics, mechanisms, cams and gear trains",
+  "reference": "Cam follower kinematics: 3-4-5 polynomial motion",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-024",
+  "question": "A double-threaded worm ($N_{\\text{starts}} = 2$) driven at $1{,}200\\text{ rpm}$ by an $8.0\\text{ hp}$ motor meshes with a $40$-tooth worm wheel of pitch diameter $D_g = 10.0\\text{ in}$ and face width $b = 1.75\\text{ in}$ at a mesh efficiency of $82\\%$. Using the printed allowable wear load $F_w = D_g b K_w$ with $K_w = 115\\text{ psi}$, by how many pounds does $F_w$ exceed the tangential force $F_t$ on the wheel?",
+  "options": [
+   "$1{,}378\\text{ lb}$",
+   "$331\\text{ lb}$",
+   "$634\\text{ lb}$",
+   "$1{,}007\\text{ lb}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $N_w = 1{,}200\\text{ rpm}$, $N_{\\text{starts}} = 2$, $T_g = 40$, $D_g = 10.0\\text{ in}$, $b = 1.75\\text{ in}$, $P = 8.0\\text{ hp}$, $\\eta = 0.82$, $K_w = 115\\text{ psi}$.\nFormula: $F_w = D_g b K_w$, $N_g = N_w\\dfrac{N_{\\text{starts}}}{T_g}$, $v_g = \\dfrac{\\pi D_g N_g}{12}$, $F_t = \\dfrac{33{,}000\\,\\eta P}{v_g}$.\nSubstitution: $F_w = 10.0(1.75)(115) = 2{,}012.5\\text{ lb}$; $N_g = 60\\text{ rpm}$, $v_g = 157.08\\text{ ft/min}$, $F_t = \\dfrac{33{,}000(0.82)(8.0)}{157.08} = 1{,}378.2\\text{ lb}$; $F_w - F_t = 2{,}012.5 - 1{,}378.2$.\nAnswer: $634\\text{ lb}$.\n$1{,}378\\text{ lb}$ reports $F_t$ itself instead of the excess $F_w - F_t$. $331\\text{ lb}$ omits the mesh efficiency $\\eta = 0.82$ when computing $F_t$. $1{,}007\\text{ lb}$ treats the worm as single-threaded ($N_g = 30\\text{ rpm}$).",
+  "difficulty": "medium",
+  "topic": "Gears",
+  "reference": "Worm gear wear load vs tangential wheel force",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-025",
+  "question": "A heavy diesel crankshaft is hot-forged in closed dies rather than machined from rolled bar stock. How does forging improve fatigue resistance at the crankpin fillets compared with machining from bar?",
+  "options": [
+   "Forging eliminates all residual surface stresses, whereas machining leaves deep compressive layers",
+   "Forging aligns continuous grain flow along the crank throws and fillets instead of cutting across grain lines",
+   "Forging produces a coarse equiaxed grain structure that softens the fillet against crack growth",
+   "Machining from bar work-hardens the fillet surface into brittle martensite that cracks under bending"
+  ],
+  "answer": 1,
+  "explanation": "Hot forging shapes the metal plastically so that the fibrous grain flow follows the contour of the webs, journals, and fillets continuously, avoiding exposed end-grain at high-stress fillets where fatigue cracks start in bar-machined shafts.\nForging does not eliminate all residual stress or create coarse equiaxed grains for strength, and ordinary turning does not transform steel into martensite.",
+  "difficulty": "medium",
+  "topic": "Shop machinery and shop practice",
+  "reference": "Forging vs machining: grain flow and fatigue",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-026",
+  "question": "A spiral-welded cylindrical pressure tank of inside diameter $D = 48\\text{ in}$ and wall thickness $t = 0.50\\text{ in}$ holds an internal gauge pressure $p = 200\\text{ psi}$. The outward normal to the helical weld seam makes an angle $\\theta = 30^\\circ$ with the circumferential (hoop) direction. Using thin-wall principal stresses, what is the in-plane shear stress along the helical weld?",
+  "options": [
+   "$2{,}078\\text{ psi}$",
+   "$1{,}200\\text{ psi}$",
+   "$2{,}400\\text{ psi}$",
+   "$4{,}157\\text{ psi}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $D = 48\\text{ in}$, $t = 0.50\\text{ in}$, $p = 200\\text{ psi}$, $\\theta = 30^\\circ$.\nFormula: $\\sigma_h = \\dfrac{pD}{2t}$, $\\sigma_l = \\dfrac{pD}{4t}$, $|\\tau| = \\dfrac{\\sigma_h - \\sigma_l}{2}\\sin(2\\theta)$.\nSubstitution: $\\sigma_h = \\dfrac{200(48)}{2(0.50)} = 9{,}600\\text{ psi}$, $\\sigma_l = 4{,}800\\text{ psi}$; $|\\tau| = \\dfrac{9{,}600 - 4{,}800}{2}\\sin 60^\\circ$.\nAnswer: $|\\tau| = 2{,}078\\text{ psi}$.\n$1{,}200\\text{ psi}$ uses $\\sin\\theta$ instead of $\\sin(2\\theta)$. $2{,}400\\text{ psi}$ omits $\\sin 60^\\circ$ (giving the maximum in-plane shear stress at $45^\\circ$). $4{,}157\\text{ psi}$ omits the factor of $1/2$ in $(\\sigma_h - \\sigma_l)/2$.",
+  "difficulty": "hard",
+  "topic": "Pressure vessels, tubes, plates and pipes",
+  "reference": "Thin-wall pressure vessel: stress on a helical weld",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-027",
+  "question": "A cam displacement curve uses parabolic acceleration-deceleration blends at the start and end of the rise joined by a straight constant-velocity segment in the middle. Why does this modified constant-velocity curve replace pure uniform motion, and how does its peak velocity compare for the same lift and rise angle?",
+  "options": [
+   "It eliminates all follower acceleration over the entire rise, and peak velocity drops below $h\\omega/\\beta$",
+   "It replaces the mid-rise straight line with a dwell, and peak velocity equals the simple-harmonic value",
+   "It lowers the pressure angle to zero at mid-rise, and peak velocity stays equal to $h\\omega/\\beta$",
+   "It removes infinite acceleration spikes at both ends, and peak velocity rises above $h\\omega/\\beta$"
+  ],
+  "answer": 3,
+  "explanation": "Pure uniform motion has instantaneous velocity jumps at the start and end of the rise, producing theoretically infinite acceleration (shock). Blending both ends with parabolic segments gives finite acceleration and smooth velocity transitions, while shortening the effective rise time raises the mid-stroke constant velocity above $h\\omega/\\beta$.\nThe curve still has finite acceleration in the parabolic blends, has no dwell in the middle, and cannot keep peak velocity at $h\\omega/\\beta$ once the end slopes are flattened.",
+  "difficulty": "medium",
+  "topic": "Kinematics, mechanisms, cams and gear trains",
+  "reference": "Cam motion programs: modified constant velocity",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "caption": "Modified constant-velocity cam rise",
+   "xLabel": "θ/β",
+   "yLabel": "s/h",
+   "series": [
+    {
+     "points": [
+      [0, 0],
+      [0.125, 0.042],
+      [0.25, 0.167],
+      [0.75, 0.833],
+      [0.875, 0.958],
+      [1, 1]
+     ],
+     "label": "Blended rise"
+    },
+    {
+     "points": [
+      [0, 0],
+      [1, 1]
+     ],
+     "label": "Uniform",
+     "dashed": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "mdsp-b03-028",
+  "question": "A $45^\\circ$ rectangular strain-gauge rosette on the surface of a steel shaft ($E = 200\\text{ GPa}$, $\\nu = 0.30$) reads $\\varepsilon_a = 420\\,\\mu\\varepsilon$ at $0^\\circ$, $\\varepsilon_b = 310\\,\\mu\\varepsilon$ at $45^\\circ$, and $\\varepsilon_c = -140\\,\\mu\\varepsilon$ at $90^\\circ$. What is the maximum shear stress at this point on the shaft surface?",
+  "options": [
+   "$65.5\\text{ MPa}$",
+   "$45.2\\text{ MPa}$",
+   "$50.4\\text{ MPa}$",
+   "$100.8\\text{ MPa}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\varepsilon_a = 420\\,\\mu\\varepsilon$, $\\varepsilon_b = 310\\,\\mu\\varepsilon$, $\\varepsilon_c = -140\\,\\mu\\varepsilon$, $E = 200\\text{ GPa}$, $\\nu = 0.30$.\nFormula: $\\gamma_{\\max} = \\sqrt{(\\varepsilon_a - \\varepsilon_c)^2 + (2\\varepsilon_b - \\varepsilon_a - \\varepsilon_c)^2}$, $G = \\dfrac{E}{2(1 + \\nu)}$, $\\tau_{\\max} = \\dfrac{G\\gamma_{\\max}}{2}$ (since $\\sigma_1 > 0$ and $\\sigma_2 < 0$).\nSubstitution: $\\gamma_{\\max} = \\sqrt{560^2 + 340^2} = 655.1\\,\\mu\\varepsilon$, $G = \\dfrac{200{,}000}{2.6} = 76{,}923\\text{ MPa}$; $\\sigma_1 = 90.4\\text{ MPa}$, $\\sigma_2 = -10.4\\text{ MPa}$; $\\tau_{\\max} = 76{,}923(655.1\\times 10^{-6})/2$.\nAnswer: $\\tau_{\\max} = 50.4\\text{ MPa}$.\n$65.5\\text{ MPa}$ uses $E/2$ instead of $G = E/[2(1 + \\nu)]$. $45.2\\text{ MPa}$ uses $\\sigma_1/2$ instead of $(\\sigma_1 - \\sigma_2)/2$. $100.8\\text{ MPa}$ reports $G\\gamma_{\\max} = \\sigma_1 - \\sigma_2$ without dividing by $2$.",
+  "difficulty": "hard",
+  "topic": "Stresses, columns and variable loads",
+  "reference": "Strain-gauge rosette: principal stresses and maximum shear stress",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-029",
+  "question": "An offset slider-crank quick-return drive has crank radius $r = 100\\text{ mm}$ turning at constant speed, connecting rod length $L = 300\\text{ mm}$, and a horizontal slider path offset $e = 120\\text{ mm}$ above the crank pivot $O$. What is the time ratio of the longer (working) stroke to the shorter (return) stroke?",
+  "options": [
+   "$1.24$",
+   "$1.12$",
+   "$1.45$",
+   "$1.67$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $r = 100\\text{ mm}$, $L = 300\\text{ mm}$, $e = 120\\text{ mm}$.\nFormula: At dead centres, $\\sin\\theta_1 = \\dfrac{e}{L + r}$ and $\\sin\\theta_2 = \\dfrac{e}{L - r}$; $\\Delta\\theta_{\\text{work}} = 180^\\circ + (\\theta_2 - \\theta_1)$, $\\Delta\\theta_{\\text{return}} = 180^\\circ - (\\theta_2 - \\theta_1)$, $Q = \\dfrac{\\Delta\\theta_{\\text{work}}}{\\Delta\\theta_{\\text{return}}}$.\nSubstitution: $\\theta_1 = \\sin^{-1}(120/400) = 17.46^\\circ$, $\\theta_2 = \\sin^{-1}(120/200) = 36.87^\\circ$; $\\Delta\\theta_{\\text{work}} = 199.41^\\circ$, $\\Delta\\theta_{\\text{return}} = 160.59^\\circ$; $Q = 199.41/160.59$.\nAnswer: $Q = 1.24$.\n$1.12$ divides $180^\\circ + \\theta_2 - \\theta_1$ by $180^\\circ$ instead of $180^\\circ - (\\theta_2 - \\theta_1)$. $1.45$ adds $\\theta_1 + \\theta_2$ instead of taking $\\theta_2 - \\theta_1$. $1.67$ uses $(L + r)/(L - r)$ with $r$ and $L$ swapped.",
+  "difficulty": "hard",
+  "topic": "Kinematics, mechanisms, cams and gear trains",
+  "reference": "Offset slider-crank: dead-centre angles and time ratio",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "mechanism",
+   "caption": "Offset slider-crank drive",
+   "layout": {
+    "kind": "linkage",
+    "joints": [
+     {
+      "id": "O",
+      "x": 0,
+      "y": 0,
+      "kind": "ground"
+     },
+     {
+      "id": "A",
+      "x": 0.5,
+      "y": 0.87
+     },
+     {
+      "id": "B",
+      "x": 3.5,
+      "y": 1.2,
+      "kind": "slider"
+     }
+    ],
+    "links": [
+     {
+      "from": "O",
+      "to": "A",
+      "label": "100 mm"
+     },
+     {
+      "from": "A",
+      "to": "B",
+      "label": "300 mm"
+     }
+    ],
+    "turn": {
+     "at": "O",
+     "clockwise": false,
+     "label": "ω"
+    }
+   }
+  }
+ },
+ {
+  "id": "mdsp-b03-030",
+  "question": "A simple band brake on a $250\\text{ mm}$ radius drum must hold $1{,}200\\text{ N}\\cdot\\text{m}$ of torque with friction coefficient $\\mu = 0.30$. The tight band end is anchored at the brake lever pivot, and the slack end is pulled through a compound lever: a $150\\text{ N}$ effort at $400\\text{ mm}$ from pivot A pulls a link at $100\\text{ mm}$ from A, which pulls the brake lever at $300\\text{ mm}$ from pivot B while the slack band attaches at $120\\text{ mm}$ from B. What minimum wrap angle in degrees is required?",
+  "options": [
+   "$160^\\circ$",
+   "$274^\\circ$",
+   "$215^\\circ$",
+   "$312^\\circ$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $r = 0.25\\text{ m}$, $T = 1{,}200\\text{ N}\\cdot\\text{m}$, $\\mu = 0.30$, $P = 150\\text{ N}$, lever ratios $400/100$ and $300/120$.\nFormula: $F_{\\text{link}} = P(400/100)$, $F_2 = F_{\\text{link}}(300/120)$, $F_1 = F_2 + T/r$, $\\theta = \\dfrac{1}{\\mu}\\ln(F_1/F_2)$.\nSubstitution: $F_{\\text{link}} = 600\\text{ N}$, $F_2 = 1{,}500\\text{ N}$, $F_1 = 1{,}500 + 1{,}200/0.25 = 6{,}300\\text{ N}$; $\\theta = \\dfrac{\\ln(6{,}300/1{,}500)}{0.30} = 4.784\\text{ rad}$.\nAnswer: $\\theta = 274^\\circ$.\n$160^\\circ$ uses the drum diameter $0.50\\text{ m}$ in place of the radius $0.25\\text{ m}$ when finding $F_1 - F_2$. $215^\\circ$ omits $F_2$ when computing $F_1 = T/r$. $312^\\circ$ underestimates $F_2$ as $1{,}200\\text{ N}$ by misreading the second lever ratio.",
+  "difficulty": "hard",
+  "topic": "Brakes, clutches, flywheels and punch presses",
+  "reference": "Compound-lever band brake: wrap angle",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "machine",
+   "caption": "Band brake on 250 mm drum",
+   "layout": {
+    "kind": "band-brake",
+    "wrap": 270,
+    "labels": {
+     "r": "250 mm",
+     "wrap": "θ = ?",
+     "t1": "F1",
+     "t2": "F2"
+    }
+   }
+  }
+ },
+ {
+  "id": "mdsp-b03-031",
+  "question": "A pair of $20^\\circ$ involute spur gears has a nominal base-tangent span over $4$ teeth of $W_{\\text{nom}} = 53.85\\text{ mm}$. Measured spans on the two gears are $W_1 = 53.67\\text{ mm}$ and $W_2 = 53.63\\text{ mm}$, giving a total normal backlash $B_n = (W_{\\text{nom}} - W_1) + (W_{\\text{nom}} - W_2)$. Using $B_n = 2\\,\\Delta C\\,\\sin\\phi$, by how much should the centre distance be reduced to remove this backlash?",
+  "options": [
+   "$1.170\\text{ mm}$",
+   "$0.213\\text{ mm}$",
+   "$0.549\\text{ mm}$",
+   "$0.585\\text{ mm}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $W_{\\text{nom}} = 53.85\\text{ mm}$, $W_1 = 53.67\\text{ mm}$, $W_2 = 53.63\\text{ mm}$, $\\phi = 20^\\circ$.\nFormula: $B_n = (W_{\\text{nom}} - W_1) + (W_{\\text{nom}} - W_2)$, $\\Delta C = \\dfrac{B_n}{2\\sin\\phi}$.\nSubstitution: $B_n = 0.18 + 0.22 = 0.40\\text{ mm}$; $\\Delta C = \\dfrac{0.40}{2\\sin 20^\\circ}$.\nAnswer: $\\Delta C = 0.585\\text{ mm}$.\n$1.170\\text{ mm}$ omits the factor of $2$ in the denominator. $0.213\\text{ mm}$ uses $\\cos 20^\\circ$ instead of $\\sin 20^\\circ$. $0.549\\text{ mm}$ uses $\\tan 20^\\circ$ instead of $\\sin 20^\\circ$.",
+  "difficulty": "hard",
+  "topic": "Gears",
+  "reference": "Gear span measurement and backlash adjustment",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-032",
+  "question": "A high-velocity pneumatic conveying line carrying fine abrasive dust must make a $90^\\circ$ turn. Comparing a long-radius elbow, a short-radius elbow, and a single-mitre bend of the same pipe bore, which gives the least pressure loss and wall erosion, and why?",
+  "options": [
+   "The mitre bend, because a sharp corner reflects particles back into the core flow away from the wall",
+   "The short-radius elbow, because the shorter arc length gives less wall friction along the turn",
+   "The long-radius elbow, because gentler curvature limits flow separation, secondary swirl, and outer-wall impingement",
+   "All three give nearly the same loss and wear because pressure drop depends only on pipe diameter"
+  ],
+  "answer": 2,
+  "explanation": "A long-radius elbow ($R \\approx 1.5D$ or larger) turns the flow gradually, keeping the boundary layer attached, weakening secondary Dean vortices, and reducing the angle at which entrained particles strike the outer wall.\nA mitre bend and a short-radius elbow force sharp flow separation, high turbulence loss, and concentrated particle impingement erosion on the outer extrados.",
+  "difficulty": "medium",
+  "topic": "Pressure vessels, tubes, plates and pipes",
+  "reference": "Piping bends: pressure loss and abrasive erosion",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-033",
+  "question": "A jackshaft is supported by bearings at A ($x = 0$) and B ($x = 300\\text{ mm}$) with an overhung bevel gear at $x = 420\\text{ mm}$ (mean pitch radius $r_m = 150\\text{ mm}$). The gear transmits tangential force $F_t = 3.0\\text{ kN}$ (horizontal), radial force $F_r = 1.0\\text{ kN}$ (downward), and axial thrust $F_a = 1.5\\text{ kN}$ acting at radius $r_m$ in the vertical plane so that its couple $F_a r_m$ adds to the vertical bending moment from $F_r$. Using the ASME shaft equation $d^3 = \\dfrac{16}{\\pi\\tau_a}\\sqrt{(K_b M)^2 + (K_t T)^2}$ with $K_b = 1.5$, $K_t = 1.2$, and $\\tau_a = 55\\text{ MPa}$, what minimum shaft diameter is needed at bearing B?",
+  "options": [
+   "$43.9\\text{ mm}$",
+   "$40.4\\text{ mm}$",
+   "$39.1\\text{ mm}$",
+   "$55.3\\text{ mm}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: overhang $c = 120\\text{ mm}$, $r_m = 150\\text{ mm}$, $F_t = 3.0\\text{ kN}$, $F_r = 1.0\\text{ kN}$, $F_a = 1.5\\text{ kN}$, $K_b = 1.5$, $K_t = 1.2$, $\\tau_a = 55\\text{ MPa}$.\nFormula: $M_v = F_r c + F_a r_m$, $M_h = F_t c$, $M = \\sqrt{M_v^2 + M_h^2}$, $T = F_t r_m$, $d = \\left[\\dfrac{16}{\\pi\\tau_a}\\sqrt{(K_b M)^2 + (K_t T)^2}\\right]^{1/3}$.\nSubstitution: $M_v = 1{,}000(0.120) + 1{,}500(0.150) = 345\\text{ N}\\cdot\\text{m}$, $M_h = 3{,}000(0.120) = 360\\text{ N}\\cdot\\text{m}$, $M = 498.6\\text{ N}\\cdot\\text{m}$, $T = 450\\text{ N}\\cdot\\text{m}$; $T_e = \\sqrt{[1.5(498.6)]^2 + [1.2(450)]^2} = 922.5\\text{ N}\\cdot\\text{m}$; $d = [16(922{,}500)/(\\pi\\cdot 55)]^{1/3}$.\nAnswer: $d = 43.9\\text{ mm}$.\n$40.4\\text{ mm}$ omits the axial-thrust bending couple $F_a r_m$. $39.1\\text{ mm}$ omits the shock factors ($K_b = K_t = 1$). $55.3\\text{ mm}$ uses $32/(\\pi\\tau_a)$ instead of $16/(\\pi\\tau_a)$.",
+  "difficulty": "hard",
+  "topic": "Shafts, keys and couplings",
+  "reference": "ASME shaft design: overhung bevel gear with thrust couple",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "machine",
+   "caption": "Overhung bevel gear jackshaft",
+   "unit": "mm",
+   "layout": {
+    "kind": "shaft",
+    "length": 420,
+    "bearings": [
+     {
+      "at": 0,
+      "label": "A"
+     },
+     {
+      "at": 300,
+      "label": "B"
+     }
+    ],
+    "wheels": [
+     {
+      "at": 420,
+      "size": 180,
+      "label": "Bevel"
+     }
+    ],
+    "loads": [
+     {
+      "at": 420,
+      "dir": "down",
+      "label": "Fr"
+     }
+    ],
+    "dims": [
+     0,
+     300,
+     420
+    ]
+   }
+  }
+ },
+ {
+  "id": "mdsp-b03-034",
+  "question": "A vertical CNC Z-axis ball screw has a lead $l = 0.250\\text{ in}$, carries a suspended axis weight $W = 1{,}600\\text{ lb}$, and has a forward driving efficiency $\\eta_f = 90\\%$ and a back-driving efficiency $\\eta_r = 85\\%$. What brake holding torque is required on the screw shaft when the drive motor is unpowered to prevent the axis from back-driving downward?",
+  "options": [
+   "$63.7\\text{ lb}\\cdot\\text{in}$",
+   "$54.1\\text{ lb}\\cdot\\text{in}$",
+   "$74.9\\text{ lb}\\cdot\\text{in}$",
+   "$108.2\\text{ lb}\\cdot\\text{in}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $W = 1{,}600\\text{ lb}$, $l = 0.250\\text{ in}$, $\\eta_f = 0.90$, $\\eta_r = 0.85$.\nFormula: $T_{\\text{back}} = \\dfrac{Wl\\eta_r}{2\\pi}$ (since $\\eta_r > 0$, the ball screw back-drives without a brake).\nSubstitution: $T_{\\text{back}} = \\dfrac{1{,}600(0.250)(0.85)}{2\\pi}$.\nAnswer: $T_{\\text{back}} = 54.1\\text{ lb}\\cdot\\text{in}$.\n$63.7\\text{ lb}\\cdot\\text{in}$ is the ideal frictionless torque $Wl/(2\\pi)$. $74.9\\text{ lb}\\cdot\\text{in}$ divides by $\\eta_r$ instead of multiplying. $108.2\\text{ lb}\\cdot\\text{in}$ omits the factor of $2$ in $2\\pi$.",
+  "difficulty": "hard",
+  "topic": "Screws, rivets and welds",
+  "reference": "Ball screw back-driving torque",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-035",
+  "question": "A keyway broach cuts a total depth of $0.240\\text{ in}$ with a rise of $0.004\\text{ in}$ per roughing tooth, followed by $4$ finishing teeth of zero rise. All $N$ teeth are spaced at pitch $p = 0.50\\text{ in}$, with a toothed-section length of $Np$, plus $10.5\\text{ in}$ combined for the pull shank, front pilot, and rear follower. What is the overall length of the broach?",
+  "options": [
+   "$40.5\\text{ in}$",
+   "$32.0\\text{ in}$",
+   "$42.5\\text{ in}$",
+   "$44.5\\text{ in}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: depth $h = 0.240\\text{ in}$, rise $f_t = 0.004\\text{ in}$, $n_{\\text{fin}} = 4$, pitch $p = 0.50\\text{ in}$, non-toothed length $= 10.5\\text{ in}$.\nFormula: $N = \\dfrac{h}{f_t} + n_{\\text{fin}}$, $L = Np + 10.5$.\nSubstitution: $N = \\dfrac{0.240}{0.004} + 4 = 60 + 4 = 64\\text{ teeth}$; $L = 64(0.50) + 10.5$.\nAnswer: $L = 42.5\\text{ in}$.\n$40.5\\text{ in}$ omits the $4$ finishing teeth. $32.0\\text{ in}$ reports only the toothed length $Np$. $44.5\\text{ in}$ adds $4$ inches instead of $4$ teeth to the length.",
+  "difficulty": "medium",
+  "topic": "Shop machinery and shop practice",
+  "reference": "Broach design: number of teeth and overall length",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-036",
+  "question": "When a new worm and worm-wheel set is blued and run under light load during initial inspection, where should the initial contact pattern sit on the wheel teeth, and why?",
+  "options": [
+   "On the entering side, so that tooth deflection shifts the contact toward the root as load increases",
+   "Uniformly across the entire tooth face, so that full hydrodynamic pressure forms on the first revolution",
+   "Strictly at the pitch line only, so that sliding velocity stays zero across the contact zone",
+   "On the leaving (exit) side, so that a converging wedge on the entering side draws oil into the mesh"
+  ],
+  "answer": 3,
+  "explanation": "A new worm wheel is cut slightly oversize in lead or offset so initial light-load contact appears on the leaving side of the wheel tooth; this leaves a converging oil-wedge clearance on the entering side to draw lubricant into the mesh, and as load increases the contact spreads smoothly across the face.\nInitial contact on the entering side scrapes oil away from the mesh and causes scuffing.",
+  "difficulty": "easy",
+  "topic": "Gears",
+  "reference": "Worm gear running-in and tooth contact pattern",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-037",
+  "question": "A tapered shaft end of mean diameter $D = 1.50\\text{ in}$ transmits a torque $T = 4{,}200\\text{ lb}\\cdot\\text{in}$ through identical Woodruff keys, each of width $b = 0.250\\text{ in}$, chord length $L = 1.000\\text{ in}$, and effective bearing height above the shaft $h_e = 0.140\\text{ in}$. With allowable key shear stress $\\tau_a = 8{,}000\\text{ psi}$ and allowable bearing stress $\\sigma_c = 16{,}000\\text{ psi}$, how many keys are required?",
+  "options": [
+   "$3\\text{ keys}$",
+   "$2\\text{ keys}$",
+   "$4\\text{ keys}$",
+   "$5\\text{ keys}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $D = 1.50\\text{ in}$, $T = 4{,}200\\text{ lb}\\cdot\\text{in}$, $b = 0.250\\text{ in}$, $L = 1.000\\text{ in}$, $h_e = 0.140\\text{ in}$, $\\tau_a = 8{,}000\\text{ psi}$, $\\sigma_c = 16{,}000\\text{ psi}$.\nFormula: $F = \\dfrac{2T}{D}$, $F_s = \\tau_a bL$, $F_c = \\sigma_c h_e L$, $n = \\lceil F/\\min(F_s, F_c)\\rceil$.\nSubstitution: $F = \\dfrac{2(4{,}200)}{1.50} = 5{,}600\\text{ lb}$; $F_s = 8{,}000(0.250)(1.000) = 2{,}000\\text{ lb}$, $F_c = 16{,}000(0.140)(1.000) = 2{,}240\\text{ lb}$ (shear governs); $n = \\lceil 5{,}600/2{,}000\\rceil = \\lceil 2.8\\rceil$.\nAnswer: $n = 3\\text{ keys}$.\n$2\\text{ keys}$ uses $T/D = 2{,}800\\text{ lb}$ instead of $2T/D$. $4\\text{ keys}$ assumes a $1{,}600\\text{ lb}$ per-key capacity from using $b = 0.200\\text{ in}$ or $70\\%$ key-length efficiency. $5\\text{ keys}$ uses $\\tau_a = 8{,}000\\text{ psi}$ on the bearing area $h_e L$ ($1{,}120\\text{ lb}$ per key).",
+  "difficulty": "hard",
+  "topic": "Shafts, keys and couplings",
+  "reference": "Woodruff key sizing: shear vs bearing",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "machine",
+   "caption": "Keyed shaft and hub",
+   "layout": {
+    "kind": "key",
+    "labels": {
+     "d": "1.50 in",
+     "b": "0.250 in",
+     "h": "0.140 in",
+     "T": "4200 lb·in"
+    }
+   }
+  }
+ },
+ {
+  "id": "mdsp-b03-038",
+  "question": "A single-cylinder reciprocating engine has crank radius $r = 50\\text{ mm}$, connecting rod length $L = 200\\text{ mm}$ ($L/r = 4.0$), reciprocating piston mass $m = 0.80\\text{ kg}$, and runs at $3{,}000\\text{ rpm}$. By how many newtons does the magnitude of the piston inertia force at top dead centre exceed its magnitude at bottom dead centre?",
+  "options": [
+   "$4{,}935\\text{ N}$",
+   "$1{,}974\\text{ N}$",
+   "$2{,}961\\text{ N}$",
+   "$987\\text{ N}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $r = 0.050\\text{ m}$, $L = 0.200\\text{ m}$ ($n = L/r = 4.0$), $m = 0.80\\text{ kg}$, $N = 3{,}000\\text{ rpm}$.\nFormula: $\\omega = \\dfrac{2\\pi N}{60}$, $F_{\\text{TDC}} = mr\\omega^2(1 + 1/n)$, $F_{\\text{BDC}} = mr\\omega^2(1 - 1/n)$, $\\Delta F = F_{\\text{TDC}} - F_{\\text{BDC}} = \\dfrac{2mr\\omega^2}{n}$.\nSubstitution: $\\omega = 100\\pi = 314.16\\text{ rad/s}$, $mr\\omega^2 = 0.80(0.050)(314.16)^2 = 3{,}947.8\\text{ N}$; $F_{\\text{TDC}} = 4{,}934.8\\text{ N}$ ($66.7\\%$ larger than $F_{\\text{BDC}} = 2{,}960.9\\text{ N}$); $\\Delta F = 4{,}934.8 - 2{,}960.9$.\nAnswer: $\\Delta F = 1{,}974\\text{ N}$.\n$4{,}935\\text{ N}$ reports $F_{\\text{TDC}}$ itself. $2{,}961\\text{ N}$ reports $F_{\\text{BDC}}$ itself. $987\\text{ N}$ uses $mr\\omega^2/n$ instead of $2mr\\omega^2/n$.",
+  "difficulty": "hard",
+  "topic": "Kinematics, mechanisms, cams and gear trains",
+  "reference": "Slider-crank piston acceleration and inertia force",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-039",
+  "question": "When inspecting involute spur gear tooth thickness, why does a gear-tooth vernier caliper reading depend on the accuracy of the gear blank's outside diameter, whereas a base-tangent (span) micrometer reading does not?",
+  "options": [
+   "The gear-tooth caliper contacts the tooth flanks at the base circle, which shifts with blank turning error",
+   "The base-tangent micrometer indexes off the tooth tips, whereas the gear-tooth caliper rests on the root circle",
+   "The gear-tooth caliper sets its depth tongue from the tooth tip, whereas the span micrometer bridges tangent to the base circle",
+   "Both instruments index off the outside diameter, but the span micrometer averages out error over several teeth"
+  ],
+  "answer": 2,
+  "explanation": "A gear-tooth vernier caliper measures chordal thickness at a preset chordal addendum depth measured downward from the tooth tip, so any error in the blank's outside diameter shifts the measurement depth along the tapered flank. A base-tangent micrometer contacts opposite involute flanks tangent to the base circle, which is fixed by tooth geometry and independent of the outside diameter.\nThe span micrometer does not index off the tooth tips, and averaging over teeth does not remove an OD datum error.",
+  "difficulty": "medium",
+  "topic": "Gears",
+  "reference": "Gear inspection: chordal thickness vs base-tangent span",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-040",
+  "question": "A semi-elliptic leaf spring of span $L = 1{,}000\\text{ mm}$ carries a central load $2W = 10\\text{ kN}$ ($W = 5.0\\text{ kN}$ at each end). It has $n_f = 2$ full-length leaves and $n_g = 6$ graduated leaves, all $b = 75\\text{ mm}$ wide and $t = 10\\text{ mm}$ thick, assembled with no initial nip. Using the printed load-sharing relation $W_f = \\dfrac{3n_f}{3n_f + 2n_g}W$ for the share carried by the full-length leaves and $\\sigma_f = \\dfrac{6W_f(L/2)}{n_f b t^2}$, what is the bending stress in the full-length leaves?",
+  "options": [
+   "$333\\text{ MPa}$",
+   "$250\\text{ MPa}$",
+   "$222\\text{ MPa}$",
+   "$667\\text{ MPa}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $L = 1{,}000\\text{ mm}$, $W = 5{,}000\\text{ N}$, $n_f = 2$, $n_g = 6$, $b = 75\\text{ mm}$, $t = 10\\text{ mm}$.\nFormula: $W_f = \\dfrac{3n_f}{3n_f + 2n_g}W$, $\\sigma_f = \\dfrac{6W_f(L/2)}{n_f b t^2}$.\nSubstitution: $W_f = \\dfrac{3(2)}{3(2) + 2(6)}(5{,}000) = \\dfrac{6}{18}(5{,}000) = 1{,}666.7\\text{ N}$; $\\sigma_f = \\dfrac{6(1{,}666.7)(500)}{2(75)(10)^2}$.\nAnswer: $\\sigma_f = 333\\text{ MPa}$.\n$250\\text{ MPa}$ assumes uniform stress across all $8$ leaves without the extra stiffness of full-length leaves. $222\\text{ MPa}$ uses $2n_f/(3n_f + 2n_g)$ instead of $3n_f/(3n_f + 2n_g)$. $667\\text{ MPa}$ uses the full span $L$ instead of the cantilever half-span $L/2$.",
+  "difficulty": "hard",
+  "topic": "Belts, chains and springs",
+  "reference": "Semi-elliptic leaf spring: full-length vs graduated leaves",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "beam",
+   "caption": "Semi-elliptic leaf spring",
+   "length": 1.0,
+   "supports": [
+    {
+     "at": 0,
+     "kind": "pin",
+     "label": "A"
+    },
+    {
+     "at": 1.0,
+     "kind": "roller",
+     "label": "B"
+    }
+   ],
+   "loads": [
+    {
+     "kind": "point",
+     "at": 0.5,
+     "value": 10,
+     "label": "10 kN"
+    }
+   ],
+   "dims": [
+    0,
+    0.5,
+    1.0
+   ]
+  }
+ },
+ {
+  "id": "mdsp-b03-041",
+  "question": "A rigid flange coupling on a reversing-torque conveyor drive is assembled with standard bolts in clearance holes that are only lightly tightened. Which failure mode follows in service, and what fitting practice prevents it?",
+  "options": [
+   "Bolts seize by thread galling; coat threads with anti-seize paste and leave bolts hand-tight",
+   "The coupling hub splits axially from hoop tension; shrink-fit the hub onto the shaft with a key",
+   "Bolts fail by shear-fatigue from impact hammer; use softer brass bolts to cushion torque reversals",
+   "Bolts suffer impact shear and hole elongation across the clearance; use reamed body-fit bolts or high preload"
+  ],
+  "answer": 3,
+  "explanation": "With clearance holes and low preload, each torque reversal slams the flanges through the bolt clearance, subjecting the bolts to impact shear, bending, and hole wall pounding until the bolts fatigue or shear off. Using reamed (body-fit) bolts with zero clearance—or sufficient clamping preload so flange friction transmits the reversing torque—prevents relative slip.\nGalling, hub splitting, and softer brass bolts do not address clearance-induced impact shear.",
+  "difficulty": "medium",
+  "topic": "Shafts, keys and couplings",
+  "reference": "Flange coupling bolts: clearance vs body-fit and preload",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-042",
+  "question": "High-temperature steam flange studs are tightened well below their yield strength at commissioning, yet after thousands of service hours the gasket leaks and the studs must be retightened. Why did the joint lose clamping force even though the studs never yielded?",
+  "options": [
+   "Cyclic thermal expansion permanently work-hardened the nuts, increasing thread friction until they backed off",
+   "Time-dependent creep converted part of the elastic bolt stretch into permanent plastic strain, relaxing preload",
+   "High-pressure steam diffused into the steel grain boundaries and lowered the elastic modulus of the studs",
+   "The flange faces oxidized and grew thicker over time, compressing the gasket beyond its elastic recovery"
+  ],
+  "answer": 1,
+  "explanation": "At elevated steam temperatures, steel studs under sustained tension undergo slow creep: total bolt length stays fixed by the flanges, so creep strain replaces elastic strain and bolt preload steadily relaxes below the minimum gasket seating stress. Periodic hot retightening restores the lost elastic stretch.\nNeither nut work-hardening, modulus collapse, nor flange oxidation growth explains stress relaxation in high-temperature bolted joints.",
+  "difficulty": "medium",
+  "topic": "Screws, rivets and welds",
+  "reference": "High-temperature bolted joints: creep relaxation",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-043",
+  "question": "A compound sine table has a lower plate of roller centre distance $L_1 = 200\\text{ mm}$ elevated by a gauge-block stack $h_1 = 80.0\\text{ mm}$ and an upper plate of centre distance $L_2 = 150\\text{ mm}$ elevated in the same vertical plane by $h_2 = 45.0\\text{ mm}$. A taper plug rests with its bottom generator on the upper plate, and a dial indicator confirms its top generator is horizontal. What is the included angle of the taper plug?",
+  "options": [
+   "$38.50^\\circ$",
+   "$20.52^\\circ$",
+   "$41.04^\\circ$",
+   "$6.12^\\circ$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $L_1 = 200\\text{ mm}$, $h_1 = 80.0\\text{ mm}$, $L_2 = 150\\text{ mm}$, $h_2 = 45.0\\text{ mm}$.\nFormula: $\\theta_1 = \\sin^{-1}(h_1/L_1)$, $\\theta_2 = \\sin^{-1}(h_2/L_2)$, included angle $\\theta = \\theta_1 + \\theta_2$.\nSubstitution: $\\theta_1 = \\sin^{-1}(80/200) = 23.58^\\circ$, $\\theta_2 = \\sin^{-1}(45/150) = 17.46^\\circ$; $\\theta = 23.58^\\circ + 17.46^\\circ$.\nAnswer: $\\theta = 41.04^\\circ$.\n$38.50^\\circ$ uses $\\tan^{-1}(h/L)$ instead of $\\sin^{-1}(h/L)$. $20.52^\\circ$ halves the sum as if $\\theta_1 + \\theta_2$ were twice the included angle. $6.12^\\circ$ subtracts $\\theta_2$ from $\\theta_1$ instead of adding.",
+  "difficulty": "hard",
+  "topic": "Shop machinery and shop practice",
+  "reference": "Compound sine table: taper angle measurement",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-044",
+  "question": "A long copper-nickel heat-exchanger tube ($D_o = 25.4\\text{ mm}$, $E = 110\\text{ GPa}$, $\\nu = 0.34$, allowable tensile stress $S = 70\\text{ MPa}$) sees a shell-side external pressure $p_{\\text{ext}} = 2.5\\text{ MPa}$ with a collapse safety factor $N_c = 3.0$, and an internal pressure $p_{\\text{int}} = 2.5\\text{ MPa}$. Using the printed elastic collapse formula $p_{\\text{cr}} = N_c p_{\\text{ext}} = \\dfrac{2E}{1 - \\nu^2}\\left(\\dfrac{t}{D_o}\\right)^3$ and Barlow's internal-pressure wall $t_{\\text{int}} = \\dfrac{p_{\\text{int}}D_o}{2S}$, by how many millimetres does the external-pressure minimum wall exceed the internal-pressure wall?",
+  "options": [
+   "$0.337\\text{ mm}$",
+   "$0.791\\text{ mm}$",
+   "$0.454\\text{ mm}$",
+   "$0.095\\text{ mm}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $D_o = 25.4\\text{ mm}$, $E = 110{,}000\\text{ MPa}$, $\\nu = 0.34$, $S = 70\\text{ MPa}$, $p_{\\text{ext}} = p_{\\text{int}} = 2.5\\text{ MPa}$, $N_c = 3.0$.\nFormula: $t_{\\text{ext}} = D_o\\left[\\dfrac{N_c p_{\\text{ext}}(1 - \\nu^2)}{2E}\\right]^{1/3}$, $t_{\\text{int}} = \\dfrac{p_{\\text{int}}D_o}{2S}$.\nSubstitution: $t_{\\text{ext}} = 25.4\\left[\\dfrac{7.5(0.8844)}{220{,}000}\\right]^{1/3} = 0.791\\text{ mm}$, $t_{\\text{int}} = \\dfrac{2.5(25.4)}{2(70)} = 0.454\\text{ mm}$; $\\Delta t = 0.791 - 0.454$.\nAnswer: $\\Delta t = 0.337\\text{ mm}$.\n$0.791\\text{ mm}$ reports $t_{\\text{ext}}$ itself rather than $t_{\\text{ext}} - t_{\\text{int}}$. $0.454\\text{ mm}$ reports $t_{\\text{int}}$ itself. $0.095\\text{ mm}$ omits the collapse safety factor $N_c = 3.0$.",
+  "difficulty": "hard",
+  "topic": "Pressure vessels, tubes, plates and pipes",
+  "reference": "Heat-exchanger tubes: external collapse vs internal pressure",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-045",
+  "question": "During deep drawing of a cylindrical sheet-metal cup, what causes radial waves (wrinkling) to form on the outer flange, and which press-tool element prevents it?",
+  "options": [
+   "Excessive punch-to-die clearance stretches the wall; a knockout ejector pin prevents it",
+   "Circumferential compressive hoop stress buckles the flange; a blank holder (pressure pad) prevents it",
+   "Axial tensile stress tears the cup corner; a sharper die entry radius prevents it",
+   "Elastic springback opens the cup rim; a rigid stripper plate prevents it"
+  ],
+  "answer": 1,
+  "explanation": "As the outer blank diameter is drawn radially inward toward the die throat, its circumference shrinks, generating high circumferential compressive hoop stress that buckles the thin flange into wrinkles. A blank holder (pressure pad) clamps the flange against the die face to suppress buckling while still allowing radial flow.\nKnockout pins eject the finished cup, sharper die radii worsen tearing rather than preventing it, and stripper plates remove scrap from punches.",
+  "difficulty": "easy",
+  "topic": "Brakes, clutches, flywheels and punch presses",
+  "reference": "Sheet-metal deep drawing: flange wrinkling and blank holder",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-046",
+  "question": "A hypoeutectoid plain-carbon steel containing $0.30\\%$ carbon is slowly cooled to just below the eutectoid temperature ($727^\\circ\\text{C}$). Using ferrite carbon solubility $0.02\\%\\text{ C}$ and eutectoid (pearlite) composition $0.80\\%\\text{ C}$, what mass percentage of the microstructure is pearlite?",
+  "options": [
+   "$64.1\\%$",
+   "$37.5\\%$",
+   "$4.2\\%$",
+   "$35.9\\%$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C_0 = 0.30\\%$, $C_\\alpha = 0.02\\%$, $C_e = 0.80\\%$.\nFormula: $W_{\\text{pearlite}} = \\dfrac{C_0 - C_\\alpha}{C_e - C_\\alpha}\\times 100\\%$ (lever rule).\nSubstitution: $W_{\\text{pearlite}} = \\dfrac{0.30 - 0.02}{0.80 - 0.02}\\times 100\\% = \\dfrac{0.28}{0.78}\\times 100\\%$.\nAnswer: $35.9\\%$ pearlite ($64.1\\%$ proeutectoid ferrite).\n$64.1\\%$ is the proeutectoid ferrite fraction. $37.5\\%$ uses $0.30/0.80$, ignoring the $0.02\\%$ ferrite carbon solubility. $4.2\\%$ computes total cementite using $6.67\\%\\text{ C}$ in the denominator.",
+  "difficulty": "hard",
+  "topic": "Materials, tolerances and engineering drawing",
+  "reference": "Iron-carbon phase diagram: lever rule for pearlite",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-047",
+  "question": "A continuous horizontal steel pipe ($D_o = 168.3\\text{ mm}$, $D_i = 154.1\\text{ mm}$) weighs $0.420\\text{ kN/m}$ when full of water. Modeling each equal span as fixed-ended ($M_{\\max} = wL^2/12$) with allowable bending stress $\\sigma_a = 65\\text{ MPa}$, what is the maximum permissible support spacing $L$?",
+  "options": [
+   "$13.1\\text{ m}$",
+   "$11.4\\text{ m}$",
+   "$16.1\\text{ m}$",
+   "$22.7\\text{ m}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $D_o = 168.3\\text{ mm}$, $D_i = 154.1\\text{ mm}$, $w = 0.420\\text{ N/mm}$, $\\sigma_a = 65\\text{ MPa}$.\nFormula: $Z = \\dfrac{\\pi(D_o^4 - D_i^4)}{32D_o}$, $M_{\\max} = \\dfrac{wL^2}{12} = \\sigma_a Z$, $L = \\sqrt{\\dfrac{12\\sigma_a Z}{w}}$.\nSubstitution: $Z = \\dfrac{\\pi(168.3^4 - 154.1^4)}{32(168.3)} = 139{,}060\\text{ mm}^3$; $L = \\sqrt{\\dfrac{12(65)(139{,}060)}{0.420}} = 16{,}070\\text{ mm}$.\nAnswer: $L = 16.1\\text{ m}$.\n$13.1\\text{ m}$ uses the simply-supported moment $wL^2/8$ instead of $wL^2/12$. $11.4\\text{ m}$ uses $2D_o$ in place of $D_o$ when finding $Z$ (halving $Z$). $22.7\\text{ m}$ uses $wL^2/24$ (mid-span moment) instead of $wL^2/12$ (support moment).",
+  "difficulty": "medium",
+  "topic": "Pressure vessels, tubes, plates and pipes",
+  "reference": "Piping support spacing: continuous-beam bending",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-048",
+  "question": "A diesel engine connecting-rod big-end bearing survives peak firing loads whose instantaneous unit pressure far exceeds the steady-load hydrodynamic rating of the same bearing. What mechanism keeps the oil film from collapsing during combustion?",
+  "options": [
+   "Squeeze-film damping resists rapid thinning of the viscous oil during the brief millisecond firing pulse",
+   "Anti-wear boundary additives fuse into a solid zinc film that carries the peak load without oil",
+   "Crankshaft angular speed doubles during the power stroke, raising Petroff hydrodynamic pressure",
+   "Elastic flattening of the bronze shell doubles the projected bearing area at peak cylinder pressure"
+  ],
+  "answer": 0,
+  "explanation": "Because the combustion peak lasts only a few milliseconds before the load reverses, viscous oil trapped in the thin radial clearance cannot be expelled instantaneously; this squeeze-film action builds a high transient pressure spike that supports the journal without metal-to-metal contact.\nBoundary additives help only if contact occurs, crankshaft speed does not double per stroke, and shell elasticity does not double projected area.",
+  "difficulty": "medium",
+  "topic": "Bearings and lubrication",
+  "reference": "Dynamic journal bearings: squeeze-film lubrication",
+  "category": "theory"
+ },
+ {
+  "id": "mdsp-b03-049",
+  "question": "A progressive vehicle suspension coil spring supports a sprung corner mass $m = 360\\text{ kg}$. Its initial spring rate is $k_1 = 28\\text{ kN/m}$; after the soft end coils close under heavier load, the active rate rises to $k_2 = 42\\text{ kN/m}$. Using $f = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}$, by how many hertz does the undamped natural bounce frequency increase after the end coils close?",
+  "options": [
+   "$1.72\\text{ Hz}$",
+   "$1.40\\text{ Hz}$",
+   "$0.70\\text{ Hz}$",
+   "$0.315\\text{ Hz}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $m = 360\\text{ kg}$, $k_1 = 28{,}000\\text{ N/m}$, $k_2 = 42{,}000\\text{ N/m}$.\nFormula: $f = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}$, $\\Delta f = f_2 - f_1$.\nSubstitution: $f_1 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{28{,}000}{360}} = 1.404\\text{ Hz}$, $f_2 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{42{,}000}{360}} = 1.719\\text{ Hz}$; $\\Delta f = 1.719 - 1.404$.\nAnswer: $\\Delta f = 0.315\\text{ Hz}$.\n$1.72\\text{ Hz}$ reports $f_2$ itself rather than the increase. $1.40\\text{ Hz}$ reports $f_1$ itself. $0.70\\text{ Hz}$ scales $f_1$ linearly by $k_2/k_1 = 1.5$ instead of $\\sqrt{k_2/k_1}$.",
+  "difficulty": "hard",
+  "topic": "Belts, chains and springs",
+  "reference": "Progressive coil springs: natural frequency shift",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "mdsp-b03-050",
+  "question": "A hollow cast-iron column ($D_o = 150\\text{ mm}$, $D_i = 110\\text{ mm}$, pinned length $L = 3.6\\text{ m}$) has $E = 100\\text{ GPa}$, design factor $N = 4$, and Rankine-Gordon constants $\\sigma_c = 550\\text{ MPa}$ and $a = 1/1{,}600$ in $P_{\\text{cr}} = \\dfrac{\\sigma_c A}{1 + a(L_e/k)^2}$. By how many kilonewtons does Euler's safe load exceed the Rankine-Gordon safe load?",
+  "options": [
+   "$237\\text{ kN}$",
+   "$99.6\\text{ kN}$",
+   "$336\\text{ kN}$",
+   "$165\\text{ kN}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $D_o = 150\\text{ mm}$, $D_i = 110\\text{ mm}$, $L_e = 3{,}600\\text{ mm}$, $E = 100{,}000\\text{ MPa}$, $\\sigma_c = 550\\text{ MPa}$, $a = 1/1{,}600$, $N = 4$.\nFormula: $A = \\dfrac{\\pi}{4}(D_o^2 - D_i^2)$, $I = \\dfrac{\\pi}{64}(D_o^4 - D_i^4)$, $k = \\sqrt{I/A}$, $P_{\\text{RG}} = \\dfrac{\\sigma_c A}{N[1 + a(L_e/k)^2]}$, $P_E = \\dfrac{\\pi^2 E I}{N L_e^2}$.\nSubstitution: $A = 8{,}168\\text{ mm}^2$, $I = 17.666\\times 10^6\\text{ mm}^4$, $k = 46.50\\text{ mm}$, $L_e/k = 77.42$; $P_{\\text{RG}} = 236.7\\text{ kN}$, $P_E = 336.3\\text{ kN}$; $\\Delta P = 336.3 - 236.7$.\nAnswer: $\\Delta P = 99.6\\text{ kN}$.\n$237\\text{ kN}$ reports the Rankine-Gordon safe load itself. $336\\text{ kN}$ reports Euler's safe load itself. $165\\text{ kN}$ uses $k = D_o/4 = 37.5\\text{ mm}$ (solid outer circle radius of gyration) in Rankine-Gordon.",
+  "difficulty": "medium",
+  "topic": "Stresses, columns and variable loads",
+  "reference": "Hollow cast-iron columns: Rankine-Gordon vs Euler",
+  "category": "problem",
+  "math": true,
+  "figure": {
+   "type": "section",
+   "caption": "Hollow cast-iron column section",
+   "unit": "mm",
+   "material": "plain",
+   "shape": {
+    "kind": "circle",
+    "d": 150,
+    "di": 110
+   }
+  }
+ }
+]
