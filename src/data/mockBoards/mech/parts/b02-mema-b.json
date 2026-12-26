@@ -971,56 +971,36 @@
  },
  {
   "id": "mema-b02-099",
-  "question": "A steel wire vibrates at a fundamental frequency of $240\\text{ Hz}$ when tensioned by a hanging metal block ($\\text{SG} = 7.50$) in air. When the hanging block is completely submerged in water ($\\text{SG}_w = 1.00$), what is the new fundamental frequency of the wire?",
+  "question": "For the binomial expansion of $(2x - y)^6$ in descending powers of $x$, which statement is true?",
   "options": [
-   "$223\\text{ Hz}$",
-   "$208\\text{ Hz}$",
-   "$258\\text{ Hz}$",
-   "$87.6\\text{ Hz}$"
+   "The expansion has 7 alternating-sign terms, a negative middle term, and a coefficient sum of 1",
+   "The expansion has 6 alternating-sign terms, no single middle term, and a coefficient sum of 0",
+   "The expansion has 7 alternating-sign terms, a positive middle term, and a coefficient sum of 1",
+   "The expansion has 7 terms with a negative middle term, and its coefficient sum equals 64"
   ],
   "answer": 0,
-  "explanation": "Given: $f_1 = 240\\text{ Hz}$, $\\text{SG} = 7.50$, $\\text{SG}_w = 1.00$\nFormula: $T_2 = T_1\\left(1 - \\dfrac{\\text{SG}_w}{\\text{SG}}\\right)$; $f_2 = f_1\\sqrt{\\dfrac{T_2}{T_1}}$\nSubstitution: $\\dfrac{T_2}{T_1} = 1 - \\dfrac{1.00}{7.50} = \\dfrac{13}{15}$; $f_2 = 240\\sqrt{\\dfrac{13}{15}}$\nAnswer: $f_2 = 223\\text{ Hz}$\n208 Hz omits the square root on $T_2/T_1$. 258 Hz inverts the ratio to $\\sqrt{15/13}$. 87.6 Hz uses the buoyant force fraction $1/7.50$ instead of the apparent weight $1 - 1/7.50$.",
+  "explanation": "For $(a - b)^n$ with $n = 6$, the expansion has $n + 1 = 7$ terms whose signs alternate starting with $+$. The single middle term is the $(6/2 + 1) = 4\\text{th}$ term ($r = 3$), which carries $(-y)^3$ and is negative ($-160x^3y^3$). Setting $x = y = 1$ gives the sum of all numerical coefficients as $(2 - 1)^6 = 1$.\nSaying 6 terms forgets the $+1$ in $n + 1$. Saying the middle term is positive assigns $(-1)^4$ instead of $(-1)^3$. Saying the sum is 64 or 0 evaluates $2^6$ or $(1 - 1)^6$ instead of $(2 - 1)^6$.",
   "difficulty": "medium",
-  "topic": "Physics",
-  "reference": "Waves and buoyancy: standing-wave frequency with submerged tension weight",
-  "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "machine",
-   "layout": {
-    "kind": "spring",
-    "coils": 6,
-    "tension": true,
-    "labels": {
-     "load": "W (SG = 7.50)"
-    }
-   }
-  }
+  "topic": "Algebraic laws, polynomials, exponents and logarithms",
+  "reference": "Algebra: properties of a binomial expansion",
+  "category": "theory",
+  "math": true
  },
  {
   "id": "mema-b02-100",
-  "question": "A circular ventilation duct of diameter $400\\text{ mm}$ is obliquely truncated so that its shortest side is $0.90\\text{ m}$ and its longest side is $1.50\\text{ m}$. Using the mean-height method, what is the internal volume of this duct section?",
+  "question": "A machine with first cost $P$, useful life $N = 8\\text{ years}$, and salvage value $S = 0.15P$ is depreciated without switching methods. At midlife (end of year $4$), how do its book values under straight-line (SL), sum-of-years-digits (SYD), and double declining balance (DDB) compare, and which method can miss $S$ at year $N$?",
   "options": [
-   "$0.113\\text{ m}^3$",
-   "$0.188\\text{ m}^3$",
-   "$0.603\\text{ m}^3$",
-   "$0.151\\text{ m}^3$"
+   "$\\text{DDB} > \\text{SYD} > \\text{SL}$ midlife; only SL misses $S$ at year $N$ because it ignores asset wear",
+   "$\\text{SL} > \\text{DDB} > \\text{SYD}$ midlife; both SYD and DDB miss $S$ at year $N$ without switching",
+   "$\\text{SYD} > \\text{SL} > \\text{DDB}$ midlife; only SYD misses $S$ at year $N$ due to the fraction sum",
+   "$\\text{SL} > \\text{SYD} > \\text{DDB}$ midlife; only DDB can miss $S$ at year $N$ without capping"
   ],
   "answer": 3,
-  "explanation": "Given: $d = 400\\text{ mm} = 0.40\\text{ m}$, $h_1 = 0.90\\text{ m}$, $h_2 = 1.50\\text{ m}$\nFormula: $h_{\\text{mean}} = \\dfrac{h_1 + h_2}{2}$; $V = \\dfrac{\\pi d^2}{4} h_{\\text{mean}}$\nSubstitution: $h_{\\text{mean}} = \\dfrac{0.90 + 1.50}{2} = 1.20\\text{ m}$; $V = \\dfrac{\\pi (0.40)^2}{4}(1.20)$\nAnswer: $V = 0.151\\text{ m}^3$\n0.113 m³ uses the shortest side $0.90\\text{ m}$ instead of the mean height. 0.188 m³ uses the longest side $1.50\\text{ m}$. 0.603 m³ substitutes the diameter $0.40\\text{ m}$ as the radius in $\\pi r^2 h_{\\text{mean}}$.",
-  "difficulty": "medium",
-  "topic": "Analytic geometry and mensuration",
-  "reference": "Mensuration: volume of a truncated right circular cylinder",
-  "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "section",
-   "unit": "mm",
-   "material": "plain",
-   "shape": {
-    "kind": "circle",
-    "d": 400
-   }
-  }
+  "explanation": "At midlife ($k = 4$ of $N = 8$ years with $S = 0.15P$), SL depreciates linearly to $BV_{\\text{SL}} = 0.575P$, SYD accelerates early depreciation to $BV_{\\text{SYD}} = 0.386P$, and DDB applies rate $2/N = 0.25$ to $P$ without subtracting $S$, giving $BV_{\\text{DDB}} = (0.75)^4 P = 0.316P$, so $\\text{SL} > \\text{SYD} > \\text{DDB}$. Both SL and SYD always reach $S$ at year $N$, whereas DDB yields $P(1 - 2/N)^N = 0.100P \\ne S$ unless capped or switched.\nReversing the ordering confuses accelerated depreciation with higher remaining book value. Claiming SL or SYD misses $S$ ignores that both depreciate exactly $(P - S)$ over $N$ years.",
+  "difficulty": "hard",
+  "topic": "Engineering economics",
+  "reference": "Engineering economy: comparison of SL, SYD, and DDB book values",
+  "category": "theory",
+  "math": true
  }
 ]
