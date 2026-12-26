@@ -14,6 +14,7 @@ import { drawOneLine } from './OneLine';
 import { drawPhasor } from './Phasor';
 import { drawPlant } from './Plant';
 import { drawPlot } from './Plot';
+import { drawPrescription } from './Prescription';
 import { drawSection } from './Section';
 import { drawSoil } from './Soil';
 import { drawSurvey } from './Survey';
@@ -43,6 +44,7 @@ export function draw(s: Sheet, f: Figure) {
     case 'plant': return drawPlant(s, f);
     case 'machine': return drawMachine(s, f);
     case 'mechanism': return drawMechanism(s, f);
+    case 'prescription': return drawPrescription(s, f);
     case 'picture': return; // an <img>, see FigureView
   }
 }

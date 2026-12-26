@@ -8,7 +8,7 @@ import { SAMPLE_FIGURES } from '../components/figures/samples';
 import type { Figure } from '../types/figure';
 import { figureAlt, validateFigure } from './figures';
 
-const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical,mechanical}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme,mech}/parts/*.json'], { eager: true, import: 'default' });
+const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical,mechanical,pharmacy}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme,mech,phle}/parts/*.json'], { eager: true, import: 'default' });
 const pilot: Figure[] = Object.values(files).flatMap((items) => items.flatMap((q) => (q.figure ? [q.figure] : [])));
 
 const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView, { figure }));
@@ -25,7 +25,7 @@ describe('figures', () => {
   it('has two samples of every type', () => {
     const counts = new Map<string, number>();
     for (const f of SAMPLE_FIGURES) counts.set(f.type, (counts.get(f.type) ?? 0) + 1);
-    expect(counts.size).toBe(20);
+    expect(counts.size).toBe(21);
     expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(2);
   });
 
@@ -46,6 +46,9 @@ describe('figures', () => {
       { type: 'hydraulic', layout: { kind: 'gate', topDepth: 5000, height: 0.01, angle: 1 } },
       { type: 'truss', joints: [{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 1, y: 0 }], members: [['a', 'b']], supports: [{ at: 'a', kind: 'pin' }], loads: [] },
       { type: 'plot', xLabel: 'x', yLabel: 'y', series: [{ points: [[2, 0], [2, 0]] }] },
+      { type: 'prescription', kind: 'rx', rxLines: ['Paracetamol 500 mg Tablet #10'] },
+      { type: 'prescription', kind: 'yellow-rx', rxLines: ['Diazepam 5 mg Tablet #14', 'Sig: 1 tab HS PRN'], s2No: 'S2-2026-0001' },
+      { type: 'prescription', kind: 'label', rxLines: ['Calamine Lotion 60 mL', 'Sig: Apply TID PRN itching'], footer: 'Shake well before use' },
     ];
     extremes.forEach(expectDrawn);
   });
@@ -88,6 +91,9 @@ describe('figures', () => {
       { type: 'machine', layout: { kind: 'shaft', length: 2, bearings: [{ at: 3 }] } },
       { type: 'mechanism', layout: { kind: 'planetary', sun: 30, planet: 20, ring: 60 } },
       { type: 'mechanism', layout: { kind: 'linkage', joints: [{ id: 'A', x: 0, y: 0 }], links: [{ from: 'A', to: 'B' }] } },
+      { type: 'prescription', kind: 'rx', rxLines: [] },
+      { type: 'prescription', kind: 'rx', rxLines: ['   '] },
+      { type: 'prescription', kind: 'invalid', rxLines: ['Drug A'] },
       { type: 'frame' },
     ] as unknown as Figure[];
     for (const figure of bad) {

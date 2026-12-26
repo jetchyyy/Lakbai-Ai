@@ -299,9 +299,25 @@ export interface PictureFigure extends FigureBase {
   alt: string;
 }
 
+/** Philippine prescription (standard or PDEA yellow Rx) or pharmacy dispensing/compounding label. */
+export interface PrescriptionFigure extends FigureBase {
+  type: 'prescription';
+  kind: 'rx' | 'yellow-rx' | 'label';
+  header?: string;
+  date?: string;
+  patient?: string;
+  /** Drug name, strength, dosage form, quantity, and Sig. */
+  rxLines: string[];
+  prescriber?: string;
+  licenseNo?: string;
+  ptrNo?: string;
+  s2No?: string;
+  footer?: string;
+}
+
 export type Figure =
   | BeamFigure | TrussFigure | FrameFigure | SectionFigure | ConnectionFigure
   | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure
   | CircuitFigure | OneLineFigure | PhasorFigure | LadderFigure | LogicFigure | BlockFigure
-  | CycleFigure | PlantFigure | MachineFigure | MechanismFigure;
+  | CycleFigure | PlantFigure | MachineFigure | MechanismFigure | PrescriptionFigure;
 export type FigureType = Figure['type'];

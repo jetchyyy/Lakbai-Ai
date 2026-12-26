@@ -204,6 +204,19 @@ function describe(f: Figure): string {
         ...f.series.map((s) => s.label ?? `curve from (${n(s.points[0][0])}, ${n(s.points[0][1])}) to (${n(s.points[s.points.length - 1][0])}, ${n(s.points[s.points.length - 1][1])})`),
         ...(f.marks ?? []).map((m) => `marked point ${m.label}`),
       ]);
+    case 'prescription':
+      return list([
+        f.kind === 'yellow-rx' ? 'PDEA yellow prescription' : f.kind === 'label' ? 'Pharmacy dispensing label' : 'Prescription',
+        f.header,
+        f.date ? `Date: ${f.date}` : undefined,
+        f.patient ? `Patient: ${f.patient}` : undefined,
+        ...f.rxLines,
+        f.prescriber ? `Prescriber: ${f.prescriber}` : undefined,
+        f.licenseNo ? `License No.: ${f.licenseNo}` : undefined,
+        f.ptrNo ? `PTR No.: ${f.ptrNo}` : undefined,
+        f.s2No ? `S2 No.: ${f.s2No}` : undefined,
+        f.footer,
+      ]);
   }
 }
 
@@ -633,6 +646,12 @@ function check(f: Figure): string[] {
     case 'picture':
       need(/^\/(civil|electrical|mechanical)\/[a-z0-9-]+\.(webp|svg)$/.test(f.src), 'picture path is wrong');
       need(typeof f.alt === 'string' && f.alt.length > 10, 'picture needs an alt text');
+      break;
+    case 'prescription':
+      need(['rx', 'yellow-rx', 'label'].includes(f.kind), 'unknown prescription kind');
+      if (some(f.rxLines, 'rxLines')) {
+        for (const line of f.rxLines) need(typeof line === 'string' && line.trim().length > 0, 'prescription line is empty');
+      }
       break;
     default:
       errors.push('unknown figure type');
