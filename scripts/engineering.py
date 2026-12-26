@@ -18,11 +18,18 @@ SUBJECTS = {
     'IPPE': dict(field='mechanical', track='mech', size=100, least=(350, 80, 40, 40), problems=0.6, figures=0.18),
     'MEMA': dict(field='mechanical', track='mech', size=100, least=(350, 70, 30, 30), problems=0.6, figures=0.05),
     'MDSP': dict(field='mechanical', track='mech', size=100, least=(300, 70, 35, 35), problems=0.6, figures=0.22),
+    'PCHEM': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.25, figures=0.05),
+    'PCOG': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.1, figures=0.0),
+    'PPRAC': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.4, figures=0.12),
+    'PCOL': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.2, figures=0.06),
+    'PCEUT': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.25, figures=0.08),
+    'PQAQC': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.25, figures=0.06),
 }
 FIGURES = {
     'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot', 'picture',
     'circuit', 'oneline', 'phasor', 'ladder', 'logic', 'block',
     'cycle', 'plant', 'machine', 'mechanism',
+    'prescription',
 }
 
 
