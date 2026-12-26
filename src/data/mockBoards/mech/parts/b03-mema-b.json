@@ -502,7 +502,7 @@
      { "from": 0, "to": 0.95, "dia": 20, "label": "Steel: Ls" },
      { "from": 0, "to": 0.60, "dia": 34, "label": "Brass: Lb" }
     ],
-    "dims": [ 0, 0.60, 0.95 ]
+    "dims": [ 0.60, 0.95 ]
    }
   }
  },
@@ -925,59 +925,36 @@
  },
  {
   "id": "mema-b03-099",
-  "question": "A steel wire stretched between two bridges vibrates in its fundamental mode at $300\\text{ Hz}$ when tensioned by a hanging brass block ($\\text{SG} = 8.50$) in air. When the brass block is completely submerged in water, what is the new fundamental frequency of the wire?",
+  "question": "A $12.0\\text{ g}$ test projectile fired horizontally embeds itself in a $2.40\\text{ kg}$ wooden block suspended from light cords of length $1.50\\text{ m}$. After impact, the block and projectile swing together until the cords make a maximum angle of $28.0^\\circ$ with the vertical. With $g = 9.81\\text{ m/s}^2$, what was the speed of the projectile just before impact?",
   "options": [
-   "$282\\text{ Hz}$",
-   "$265\\text{ Hz}$",
-   "$319\\text{ Hz}$",
-   "$103\\text{ Hz}$"
+   "$373\\text{ m/s}$",
+   "$794\\text{ m/s}$",
+   "$264\\text{ m/s}$",
+   "$747\\text{ m/s}$"
   ],
   "answer": 0,
-  "explanation": "Given: $f_1 = 300\\text{ Hz}$, $\\text{SG} = 8.50$\nFormula: $f \\propto \\sqrt{T}$; $T_2 = T_1\\left(1 - \\dfrac{1}{\\text{SG}}\\right) \\implies f_2 = f_1\\sqrt{1 - \\dfrac{1}{\\text{SG}}}$\nSubstitution: $f_2 = 300\\sqrt{1 - \\dfrac{1}{8.50}} = 300\\sqrt{\\dfrac{7.50}{8.50}}$\nAnswer: $f_2 = 282\\text{ Hz}$\n$265\\text{ Hz}$ scales frequency linearly with tension instead of $\\sqrt{T}$. $319\\text{ Hz}$ inverts the tension ratio inside the square root. $103\\text{ Hz}$ divides by $\\sqrt{\\text{SG}}$ instead of multiplying by $\\sqrt{1 - 1/\\text{SG}}$.",
+  "explanation": "Given: $m = 0.0120\\text{ kg}$, $M = 2.40\\text{ kg}$, $L = 1.50\\text{ m}$, $\\theta = 28.0^\\circ$, $g = 9.81\\text{ m/s}^2$\nFormula: $h = L(1 - \\cos\\theta)$; $V = \\sqrt{2gh}$; $m v_0 = (m + M)V \\implies v_0 = \\dfrac{m + M}{m}V$\nSubstitution: $h = 1.50(1 - \\cos 28.0^\\circ) = 0.1756\\text{ m}$; $V = \\sqrt{2(9.81)(0.1756)} = 1.856\\text{ m/s}$; $v_0 = \\dfrac{2.412}{0.0120}(1.856)$\nAnswer: $v_0 = 373\\text{ m/s}$\n$794\\text{ m/s}$ uses $h = L(1 - \\sin\\theta)$ instead of $L(1 - \\cos\\theta)$. $264\\text{ m/s}$ omits the factor of $2$ inside $V = \\sqrt{2gh}$. $747\\text{ m/s}$ uses $h = L\\sin\\theta$ instead of $L(1 - \\cos\\theta)$.",
   "difficulty": "medium",
   "topic": "Physics",
-  "reference": "Standing waves on a string and buoyancy",
+  "reference": "Ballistic pendulum: momentum and energy conservation",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "machine",
-   "layout": {
-    "kind": "shaft",
-    "length": 1.2,
-    "bearings": [
-     { "at": 0, "label": "A" },
-     { "at": 1.0, "label": "B" }
-    ],
-    "loads": [
-     { "at": 1.2, "dir": "down", "label": "SG = 8.50" }
-    ]
-   }
-  }
+  "math": true
  },
  {
   "id": "mema-b03-100",
-  "question": "A circular sheet-metal duct of diameter $400\\text{ mm}$ is cut obliquely by a plane so that its shortest side is $500\\text{ mm}$ and its longest side is $900\\text{ mm}$. What is the volume of the truncated duct in litres ($1\\text{ L} = 10^6\\text{ mm}^3$)?",
+  "question": "In layout coordinates (in metres), a circular tank rim has equation $x^2 + y^2 - 4x + 2y - 95 = 0$. A straight laser sightline along $3x + 4y - 32 = 0$ crosses the tank. What is the length of the chord cut by the sightline inside the circle?",
   "options": [
-   "$62.8\\text{ L}$",
-   "$88.0\\text{ L}$",
-   "$113.1\\text{ L}$",
-   "$50.3\\text{ L}$"
+   "$8.00\\text{ m}$",
+   "$16.0\\text{ m}$",
+   "$15.4\\text{ m}$",
+   "$23.3\\text{ m}$"
   ],
   "answer": 1,
-  "explanation": "Given: $d = 400\\text{ mm}$, $h_1 = 500\\text{ mm}$, $h_2 = 900\\text{ mm}$\nFormula: $V = \\dfrac{\\pi d^2}{4}\\left(\\dfrac{h_1 + h_2}{2}\\right)$\nSubstitution: $h_{\\text{avg}} = \\dfrac{500 + 900}{2} = 700\\text{ mm}$; $V = \\dfrac{\\pi(400)^2}{4}(700) = 8.796 \\times 10^7\\text{ mm}^3$\nAnswer: $V = 88.0\\text{ L}$\n$62.8\\text{ L}$ uses the shortest side $500\\text{ mm}$ instead of the mean height. $113.1\\text{ L}$ uses the longest side $900\\text{ mm}$. $50.3\\text{ L}$ uses the difference $900 - 500 = 400\\text{ mm}$.",
+  "explanation": "Given: circle $x^2 + y^2 - 4x + 2y - 95 = 0$, line $3x + 4y - 32 = 0$\nFormula: Complete the square to find center $(h, k)$ and radius $r$; distance $d = \\dfrac{|Ah + Bk + C|}{\\sqrt{A^2 + B^2}}$; chord $L = 2\\sqrt{r^2 - d^2}$\nSubstitution: $(x - 2)^2 + (y + 1)^2 = 100$ gives center $(2, -1)$ and $r = 10\\text{ m}$; $d = \\dfrac{|3(2) + 4(-1) - 32|}{\\sqrt{3^2 + 4^2}} = \\dfrac{30}{5} = 6.0\\text{ m}$; $L = 2\\sqrt{10^2 - 6^2}$\nAnswer: $L = 16.0\\text{ m}$\n$8.00\\text{ m}$ is the half-chord $\\sqrt{r^2 - d^2}$ without multiplying by $2$. $15.4\\text{ m}$ uses $r^2 = 95$ directly from the constant term instead of completing the square. $23.3\\text{ m}$ computes $2\\sqrt{r^2 + d^2}$ instead of $2\\sqrt{r^2 - d^2}$.",
   "difficulty": "medium",
   "topic": "Analytic geometry and mensuration",
-  "reference": "Mensuration: volume of an obliquely truncated cylinder",
+  "reference": "Analytic geometry: chord of a circle",
   "category": "problem",
-  "math": true,
-  "figure": {
-   "type": "section",
-   "unit": "mm",
-   "material": "plain",
-   "shape": {
-    "kind": "circle",
-    "d": 400
-   }
-  }
+  "math": true
  }
 ]
