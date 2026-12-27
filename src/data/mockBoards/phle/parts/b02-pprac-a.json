@@ -237,7 +237,7 @@
       "Insulin glargine (Lantus) 100 U/mL, Sig: 20 units SQ daily"
     ],
     "answer": 0,
-    "explanation": "The original order has three ISMP error-prone abbreviations—`U` (which can be misread as `0`, `4`, or `cc`; write out `units`), `QD` (which can be misread as `QID` or `OD`; write `once daily` or `daily`), and `SC` (write `subcutaneously` or `SubQ`)—and omits the generic name (`insulin glargine`), making it violative under RA 6675.\nUsing `IU` with `OD` still leaves an error-prone frequency abbreviation and places the brand name before the generic name. Keeping lowercase `u` and `q.d.` retains two ISMP-flagged abbreviations. Leaving `100 U/mL` retains `U` and `SQ` is also discouraged.",
+    "explanation": "The original order has three ISMP error-prone abbreviations—`U` (which can be misread as `0`, `4`, or `cc`; write out `units`), `QD` (which can be misread as `QID` or `OD`; write `once daily` or `daily`), and `SC` (write `subcutaneously` or `SubQ`)—and omits the generic name (`insulin glargine`), making it violative under RA 6675.\nUsing `IU` (which can be misread as `IV` or `10`) and placing the brand name before the generic name violates both ISMP safety and RA 6675. Keeping lowercase `u` and `SC` retains two ISMP-flagged abbreviations. Leaving `100 U/mL` retains `U`, and `SQ` is also discouraged.",
     "difficulty": "hard",
     "topic": "Prescription interpretation, abbreviations and dispensing",
     "reference": "ISMP List of Error-Prone Abbreviations; RA 6675 Sec. 6",
@@ -574,7 +574,7 @@
       "$40\\text{ mg/kg}$"
     ],
     "answer": 2,
-    "explanation": "Given: weight $= 7.5\\text{ kg}$, concentration $= 100\\text{ mg}/5\\text{ mL}$ ($20\\text{ mg/mL}$), ordered volume $= 7.5\\text{ mL}$\nFormula: $\\text{Single dose (mg)} = 7.5\\text{ mL} \\times \\dfrac{100\\text{ mg}}{5\\text{ mL}}$; $\\text{Dose (mg/kg)} = \\dfrac{\\text{Single dose (mg)}}{\\text{Weight (kg)}}$\nSubstitution: $\\text{Single dose} = 150\\text{ mg}$; $\\text{Dose (mg/kg)} = \\dfrac{150}{7.5}$\nAnswer: $20\\text{ mg/kg}$ (exceeds the $10\\text{ mg/kg/dose}$ pediatric limit, so the prescriber must be contacted)\n$10\\text{ mg/kg}$ assumes $100\\text{ mg}$ ($5\\text{ mL}$) instead of $150\\text{ mg}$ ($7.5\\text{ mL}$). $15\\text{ mg/kg}$ uses $112.5\\text{ mg}$ or divides $150\\text{ mg}$ by $10\\text{ kg}$. $40\\text{ mg/kg}$ doubles the concentration to $40\\text{ mg/mL}$.",
+    "explanation": "Given: weight $= 7.5\\text{ kg}$, concentration $= 100\\text{ mg}/5\\text{ mL}$ ($20\\text{ mg/mL}$), ordered volume $= 7.5\\text{ mL}$\nFormula: $\\text{Single dose (mg)} = 7.5\\text{ mL} \\times \\dfrac{100\\text{ mg}}{5\\text{ mL}}$; $\\text{Dose (mg/kg)} = \\dfrac{\\text{Single dose (mg)}}{\\text{Weight (kg)}}$\nSubstitution: $\\text{Single dose} = 150\\text{ mg}$; $\\text{Dose (mg/kg)} = \\dfrac{150}{7.5}$\nAnswer: $20\\text{ mg/kg}$ (exceeds the $10\\text{ mg/kg/dose}$ pediatric limit, so the prescriber must be contacted)\n$10\\text{ mg/kg}$ assumes $75\\text{ mg}$ (misreading $7.5\\text{ mL}$ as $75\\text{ mg}$ instead of $150\\text{ mg}$). $15\\text{ mg/kg}$ divides $150\\text{ mg}$ by $10\\text{ kg}$ instead of $7.5\\text{ kg}$. $40\\text{ mg/kg}$ doubles the concentration to $40\\text{ mg/mL}$.",
     "difficulty": "hard",
     "topic": "Patient counseling, medication errors and dispensing safety",
     "reference": "Lexicomp Pediatric Dosing; Ansel's Pharmaceutical Calculations",
@@ -876,9 +876,9 @@
     "question": "Which empiric antibiotic regimen is recommended for a hospitalized non-ICU adult with community-acquired pneumonia (CAP) and no MRSA or Pseudomonas risk factors?",
     "options": [
       "Ceftriaxone plus azithromycin (or respiratory fluoroquinolone monotherapy)",
-      "Vancomycin plus meropenem plus tobramycin",
-      "Oral cephalexin monotherapy for 5 days",
-      "Metronidazole plus clindamycin"
+      "Vancomycin plus meropenem and tobramycin for broad empiric coverage",
+      "Oral cephalexin monotherapy for 5 days in an outpatient-equivalent dose",
+      "Metronidazole plus clindamycin for dual anaerobic respiratory coverage"
     ],
     "answer": 0,
     "explanation": "For hospitalized non-ICU CAP without MRSA or Pseudomonas risk factors, IDSA/ATS guidelines recommend a beta-lactam (e.g., ceftriaxone) plus a macrolide (azithromycin) [or doxycycline], or monotherapy with a respiratory fluoroquinolone (levofloxacin or moxifloxacin).\nVancomycin plus meropenem/tobramycin is reserved for severe/MDR-risk pneumonia, oral cephalexin lacks atypical and adequate pneumococcal coverage, and metronidazole/clindamycin targets anaerobes rather than typical CAP pathogens.",
