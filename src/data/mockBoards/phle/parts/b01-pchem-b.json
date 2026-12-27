@@ -1,0 +1,921 @@
+[
+  {
+    "id": "pchem-b01-051",
+    "question": "Why does $(Z)$-tamoxifen act as an estrogen receptor antagonist in breast tissue, whereas its geometric isomer $(E)$-tamoxifen exhibits weak estrogenic agonist activity?",
+    "options": [
+      "The $(Z)$-isomer positions the dimethylaminoethoxy side chain to block helix-12 closure over the receptor pocket",
+      "The $(Z)$-isomer undergoes rapid CYP2D6 hydroxylation to endoxifen, whereas the $(E)$-isomer resists metabolism",
+      "The $(E)$-isomer forms an irreversible covalent bond with the receptor's zinc finger DNA-binding domain",
+      "The $(E)$-isomer carries a planar triphenylethylene core, whereas the $(Z)$-isomer is non-planar and fails to bind"
+    ],
+    "answer": 0,
+    "explanation": "In $(Z)$-tamoxifen, the basic dimethylaminoethoxy-substituted phenyl ring is oriented so that the bulky side chain protrudes from the ligand-binding pocket and sterically prevents helix-12 (H12) from folding into the active agonist conformation, blocking coactivator recruitment in breast tissue.\nBoth isomers can undergo CYP2D6 metabolism, so metabolic rate does not explain the opposite intrinsic activity. Neither isomer binds covalently to the DNA-binding domain, and $(Z)$-tamoxifen binds the ligand-binding pocket with high affinity rather than failing to bind.",
+    "difficulty": "medium",
+    "topic": "Functional groups, stereochemistry and drug metabolism",
+    "reference": "Foye's Principles of Medicinal Chemistry: Estrogens, Progestins, and Androgens",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-052",
+    "question": "Which enzymatic sequence describes the Phase II glycine conjugation pathway that converts benzoic acid into hippuric acid and salicylic acid into salicyluric acid?",
+    "options": [
+      "Direct condensation with UDP-glucuronic acid via UGT, followed by renal tubular decarboxylation",
+      "ATP-dependent activation to an acyl-CoA thioester, followed by glycine N-acyltransferase conjugation",
+      "CYP450 aromatic epoxidation, followed by glutathione S-transferase coupling and N-acetylation",
+      "SULT-mediated transfer of an active sulfate from PAPS, followed by non-enzymatic amide rearrangement"
+    ],
+    "answer": 1,
+    "explanation": "Carboxylic acids such as benzoic acid and salicylic acid undergo mitochondrial Phase II amino acid conjugation by first reacting with ATP and CoASH via acyl-CoA synthetase to form benzoyl-CoA or salicyloyl-CoA, which is then coupled to glycine by glycine N-acyltransferase (GLYAT) to yield hippuric acid or salicyluric acid.\nUGT catalyzes glucuronidation rather than glycine conjugation. CYP450/GST forms mercapturic acids from electrophiles, and SULT/PAPS catalyzes sulfation of phenols and alcohols.",
+    "difficulty": "medium",
+    "topic": "Functional groups, stereochemistry and drug metabolism",
+    "reference": "Foye's Principles of Medicinal Chemistry: Drug Metabolism",
+    "category": "theory"
+  },
+  {
+    "id": "pchem-b01-053",
+    "question": "The $\\log D$ versus pH profile of an amphoteric fluoroquinolone ($\\text{p}K_{a1} = 6.0$ for the 3-carboxylic acid; $\\text{p}K_{a2} = 8.8$ for the 7-piperazine amine) is shown. At what isoelectric pH ($\\text{pI}$) does the net-neutral zwitterionic species predominate for optimal passive intestinal absorption?",
+    "options": [
+      "$6.0$",
+      "$8.8$",
+      "$7.4$",
+      "$2.8$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\text{p}K_{a1} = 6.0$, $\\text{p}K_{a2} = 8.8$\nFormula: $\\text{pI} = \\dfrac{\\text{p}K_{a1} + \\text{p}K_{a2}}{2}$\nSubstitution: $\\text{pI} = \\dfrac{6.0 + 8.8}{2}$\nAnswer: $7.4$ (matching the peak of the bell-shaped $\\log D$ profile where the net-neutral zwitterion predominates)\n$6.0$ is $\\text{p}K_{a1}$ alone, where the cationic and zwitterionic forms are equal. $8.8$ is $\\text{p}K_{a2}$ alone, where the zwitterionic and anionic forms are equal. $2.8$ subtracts $\\text{p}K_{a1}$ from $\\text{p}K_{a2}$ instead of averaging them.",
+    "difficulty": "hard",
+    "topic": "Functional groups, stereochemistry and drug metabolism",
+    "reference": "Foye's Principles of Medicinal Chemistry: Physicochemical Properties & Ionization",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Distribution coefficient (log D) vs pH for an amphoteric fluoroquinolone",
+      "xLabel": "pH",
+      "yLabel": "log D",
+      "series": [
+        {
+          "label": "log D",
+          "points": [
+            [2.0, -3.50],
+            [4.0, -1.50],
+            [6.0, 0.20],
+            [7.4, 0.47],
+            [8.8, 0.20],
+            [10.0, -0.73],
+            [12.0, -2.70]
+          ]
+        }
+      ],
+      "marks": [
+        { "x": 6.0, "y": 0.20, "label": "pKa1 = 6.0" },
+        { "x": 7.4, "y": 0.47, "label": "pI" },
+        { "x": 8.8, "y": 0.20, "label": "pKa2 = 8.8" }
+      ]
+    }
+  },
+  {
+    "id": "pchem-b01-054",
+    "question": "How does microsomal epoxide hydrolase (mEH) detoxify reactive arene oxide intermediates generated during CYP450 oxidation of phenytoin and carbamazepine?",
+    "options": [
+      "It reduces the epoxide oxygen back to the parent aromatic alkene using NADPH as hydride donor",
+      "It conjugates the strained oxirane ring directly with reduced glutathione to form a mercapturic acid",
+      "It transfers an acetyl group from acetyl-CoA to mask the electrophilic epoxide ring carbons",
+      "It catalyzes trans-addition of water across the oxirane ring to form a trans-dihydrodiol"
+    ],
+    "answer": 3,
+    "explanation": "Microsomal epoxide hydrolase (mEH) opens the electrophilic three-membered oxirane ring of arene oxides and epoxides by catalyzing the trans-addition of water, converting the reactive intermediate into a stable, water-soluble trans-dihydrodiol before it can covalently alkylate cellular proteins or DNA.\nmEH does not reduce epoxides back to alkenes, does not use glutathione (which is catalyzed by GST), and does not perform N- or O-acetylation.",
+    "difficulty": "hard",
+    "topic": "Functional groups, stereochemistry and drug metabolism",
+    "reference": "Foye's Principles of Medicinal Chemistry: Drug Metabolism & Bioactivation",
+    "category": "theory"
+  },
+  {
+    "id": "pchem-b01-055",
+    "question": "Which ranking orders carboxylic acid esters, amides, and carbamates from fastest to slowest hydrolysis by plasma esterases and amidases, and what electronic property accounts for this trend?",
+    "options": [
+      "Esters > carbamates > amides, because nitrogen lone-pair resonance stabilizes the amide carbonyl",
+      "Amides > carbamates > esters, because the amide N-H bond increases carbonyl electrophilicity toward water",
+      "Carbamates > esters > amides, because two flanking heteroatoms destabilize the carbamate ground state",
+      "Esters > amides > carbamates, because ester oxygen inductively donates electrons to accelerate acyl cleavage"
+    ],
+    "answer": 0,
+    "explanation": "Hydrolytic susceptibility follows esters > carbamates > amides. In amides, the less electronegative nitrogen atom donates its lone pair into the carbonyl $\\pi^*$ system more effectively than oxygen does in esters, lowering carbonyl electrophilicity and conferring high metabolic stability; esters lack this strong resonance stabilization and are rapidly cleaved by plasma esterases, making them ideal for carrier-linked prodrugs.\nAmides are the most stable rather than the fastest to hydrolyze, carbamates are more stable than simple esters, and oxygen donation would stabilize rather than accelerate cleavage.",
+    "difficulty": "hard",
+    "topic": "Functional groups, stereochemistry and drug metabolism",
+    "reference": "Wilson and Gisvold's Textbook of Organic Medicinal and Pharmaceutical Chemistry: Prodrug Design",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-056",
+    "question": "Why does flavin-containing monooxygenase (FMO) selectively oxidize soft nucleophilic tertiary amines and sulfides while rarely causing clinically significant drug-drug interactions?",
+    "options": [
+      "FMO requires cytochrome P450 reductase and heme iron, which prevents competitive substrate binding",
+      "FMO forms a C4a-hydroperoxyflavin intermediate prior to substrate binding and is not induced by xenobiotics",
+      "FMO exclusively oxidizes hard electrophilic carbonyls and is rapidly cleared by renal tubular secretion",
+      "FMO operates only in intestinal enterocytes and is irreversibly inactivated after a single catalytic turnover"
+    ],
+    "answer": 1,
+    "explanation": "FMO activates $\\text{O}_2$ using FAD and NADPH to form a stable C4a-hydroperoxyflavin intermediate before the drug binds; soft nucleophiles (such as tertiary amines and sulfides) then attack the electrophilic distal oxygen directly. Because FMO is not readily induced by classic PXR/CAR nuclear receptors and has an exposed oxidant pocket, it rarely produces induction- or competition-based DDIs.\nFMO does not use heme or CYP450 reductase, targets soft nucleophiles rather than electrophiles, and acts catalytically in hepatic microsomes rather than being single-turnover.",
+    "difficulty": "hard",
+    "topic": "Functional groups, stereochemistry and drug metabolism",
+    "reference": "Foye's Principles of Medicinal Chemistry: Non-CYP Oxidative Enzymes",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-057",
+    "question": "In catecholamine metabolism, which phenolic hydroxyl group of epinephrine is methylated by catechol-O-methyltransferase (COMT), and what reaction does monoamine oxidase (MAO) catalyze?",
+    "options": [
+      "COMT methylates the para (C4) hydroxyl; MAO catalyzes N-demethylation of the secondary amine",
+      "COMT methylates the beta-hydroxyl on the side chain; MAO catalyzes aromatic ring hydroxylation",
+      "COMT methylates the meta (C3) hydroxyl; MAO catalyzes oxidative deamination of the amine",
+      "COMT methylates both C3 and C4 hydroxyls simultaneously; MAO catalyzes O-glucuronidation"
+    ],
+    "answer": 2,
+    "explanation": "COMT regioselectively transfers a methyl group from S-adenosylmethionine (SAM) to the meta (3-position) phenolic hydroxyl group of epinephrine to yield metanephrine, whereas MAO catalyzes oxidative deamination of the ethylamine side chain to an aldehyde.\nCOMT does not methylate the para (C4) or side-chain $\\beta$-hydroxyl groups, and MAO does not perform N-demethylation, ring hydroxylation, or glucuronidation.",
+    "difficulty": "easy",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Adrenergic Agonists & Antagonists",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-058",
+    "question": "Why is physostigmine effective for reversing central anticholinergic delirium, whereas neostigmine is restricted to peripheral indications such as myasthenia gravis?",
+    "options": [
+      "Physostigmine is an irreversible organophosphate ester, whereas neostigmine is a reversible carbamate",
+      "Physostigmine inhibits only butyrylcholinesterase, whereas neostigmine inhibits only acetylcholinesterase",
+      "Physostigmine is a prodrug activated by brain esterases, whereas neostigmine is destroyed by plasma MAO",
+      "Physostigmine is an uncharged tertiary carbamate crossing the BBB, whereas neostigmine is quaternary"
+    ],
+    "answer": 3,
+    "explanation": "Physostigmine is a tertiary amine carbamate that exists partly in an un-ionized, lipophilic form at physiological pH, allowing it to cross the blood-brain barrier and reverse both central and peripheral muscarinic blockade. Neostigmine contains a permanently charged quaternary ammonium group that prevents CNS penetration.\nBoth drugs are reversible carbamates (not organophosphates), both inhibit acetylcholinesterase, and neither requires brain esterase activation or undergoes MAO degradation.",
+    "difficulty": "easy",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Wilson and Gisvold's Textbook of Organic Medicinal and Pharmaceutical Chemistry: Cholinergic Agents",
+    "category": "theory"
+  },
+  {
+    "id": "pchem-b01-059",
+    "question": "To which chemical classes of L-type calcium channel blockers do verapamil and diltiazem belong, respectively?",
+    "options": [
+      "Verapamil is a phenylalkylamine; diltiazem is a benzothiazepine",
+      "Verapamil is a 1,4-dihydropyridine; diltiazem is a phenylalkylamine",
+      "Verapamil is a benzothiazepine; diltiazem is a 1,4-dihydropyridine",
+      "Verapamil is a diarylalkylamine; diltiazem is a quinazoline"
+    ],
+    "answer": 0,
+    "explanation": "Verapamil is the prototype phenylalkylamine calcium channel blocker, and diltiazem is the prototype benzothiazepine calcium channel blocker; both non-dihydropyridine agents depress AV nodal conduction and cardiac contractility.\n1,4-Dihydropyridines include nifedipine and amlodipine rather than verapamil or diltiazem, and quinazolines are $\\alpha_1$-adrenergic blockers such as prazosin.",
+    "difficulty": "easy",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Calcium Channel Blockers",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-060",
+    "question": "Based on the compounding label shown for $2\\%\\text{ w/w}$ lidocaine HCl topical gel (anhydrous lidocaine HCl $\\text{MW} = 270.8\\text{ g/mol}$; lidocaine free base $\\text{MW} = 234.3\\text{ g/mol}$), what mass of lidocaine free-base equivalent is contained in the $30\\text{ g}$ tube?",
+    "options": [
+      "$600.0\\text{ mg}$",
+      "$519.1\\text{ mg}$",
+      "$693.5\\text{ mg}$",
+      "$259.6\\text{ mg}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $2\\%\\text{ w/w}$ lidocaine HCl in $30\\text{ g}$ gel; $\\text{MW}_{\\text{salt}} = 270.8\\text{ g/mol}$; $\\text{MW}_{\\text{base}} = 234.3\\text{ g/mol}$\nFormula: $m_{\\text{base}} = (0.02 \\times 30\\text{ g} \\times 1000\\text{ mg/g}) \\times \\dfrac{\\text{MW}_{\\text{base}}}{\\text{MW}_{\\text{salt}}}$\nSubstitution: $m_{\\text{base}} = 600\\text{ mg} \\times \\dfrac{234.3}{270.8}$\nAnswer: $519.1\\text{ mg}$\n$600.0\\text{ mg}$ is the mass of lidocaine HCl salt without converting to free base. $693.5\\text{ mg}$ inverts the molecular weight ratio as $270.8/234.3$. $259.6\\text{ mg}$ uses $1\\%\\text{ w/w}$ instead of $2\\%\\text{ w/w}$.",
+    "difficulty": "medium",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "USP-NF / Ansel's Pharmaceutical Calculations: Salt-to-Base Equivalency",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "prescription",
+      "kind": "label",
+      "caption": "Extemporaneous compounding label for topical anesthetic gel",
+      "header": "SAN LAZARO COMPOUNDING PHARMACY · MANILA",
+      "date": "2026-11-05",
+      "patient": "R. Mendoza, 42 y/o F",
+      "rxLines": [
+        "Lidocaine HCl 2% w/w Topical Gel",
+        "Dispense: 30 g tube",
+        "Sig: Apply thinly to affected area TID PRN pain"
+      ],
+      "footer": "FOR EXTERNAL USE ONLY. Store at 15-25°C. RPh: C. Bautista, Lic. #0071234"
+    }
+  },
+  {
+    "id": "pchem-b01-061",
+    "question": "How does the $\\alpha$-methyl substituent on the ethylamine side chain of ephedrine and methamphetamine confer oral bioavailability and prolonged duration compared with norepinephrine?",
+    "options": [
+      "It donates electron density into the phenyl ring, preventing catechol-O-methyltransferase (COMT) methylation",
+      "It converts the secondary amine into a quaternary salt that resists hepatic glucuronidation",
+      "It sterically hinders monoamine oxidase (MAO) from abstracting the $\\alpha$-hydrogen during oxidative deamination",
+      "It induces spontaneous Hofmann elimination in plasma to release an active amphetamine metabolite"
+    ],
+    "answer": 2,
+    "explanation": "An $\\alpha$-methyl group on the carbon adjacent to the nitrogen atom sterically blocks monoamine oxidase (MAO) from binding and abstracting the $\\alpha$-hydrogen, preventing first-pass oxidative deamination in the gut and liver and thereby conferring oral activity and longer duration.\nThe $\\alpha$-methyl group does not affect COMT (which acts on catechol ring hydroxyls, absent in methamphetamine/ephedrine), does not form a quaternary salt, and does not undergo Hofmann elimination.",
+    "difficulty": "medium",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Sympathomimetic SAR",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-062",
+    "question": "How do prazosin and tamsulosin differ in chemical scaffold and $\\alpha_1$-adrenoceptor subtype selectivity?",
+    "options": [
+      "Prazosin is a sulfamoylphenethylamine selective for $\\alpha_{1A}$ receptors; tamsulosin is a non-selective quinazoline",
+      "Prazosin is a 1,4-dihydropyridine selective for $\\alpha_{1B}$ receptors; tamsulosin is an ergot alkaloid",
+      "Prazosin is an imidazoline $\\alpha_2$ agonist; tamsulosin is a phenoxybenzamine-like irreversible alkylator",
+      "Prazosin is a non-selective quinazoline $\\alpha_1$ blocker; tamsulosin is an $\\alpha_{1A}$-selective sulfamoylphenethylamine"
+    ],
+    "answer": 3,
+    "explanation": "Prazosin is a 2,4-diamino-6,7-dimethoxyquinazoline that blocks all $\\alpha_1$ subtypes ($\\alpha_{1A}, \\alpha_{1B}, \\alpha_{1D}$), causing vascular $\\alpha_{1B}$-mediated first-dose orthostatic hypotension. Tamsulosin is a chiral sulfamoylphenethylamine derivative with selectivity for prostatic $\\alpha_{1A}$ (and $\\alpha_{1D}$) receptors, minimizing blood pressure drops.\nReversing the scaffolds swaps the two drugs, and neither drug is a dihydropyridine, ergot alkaloid, imidazoline, or irreversible haloalkylamine.",
+    "difficulty": "medium",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Adrenergic Antagonists",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-063",
+    "question": "Why does replacing the C2-carbonyl oxygen of pentobarbital with a sulfur atom (thiopental) or adding an N1-methyl group (methohexital) produce ultra-short-acting intravenous anesthesia?",
+    "options": [
+      "It lowers lipophilicity so the drug remains trapped in plasma and acts on peripheral baroreceptors",
+      "It increases lipophilicity, accelerating blood-brain barrier penetration and rapid redistribution",
+      "It converts the barbiturate into a permanent zwitterion that undergoes active CNS influx",
+      "It induces rapid CYP2C19 ring cleavage in the brain within seconds of intravenous injection"
+    ],
+    "answer": 1,
+    "explanation": "Replacing the polar C2-oxo group with a less electronegative, weaker hydrogen-bonding thiocarbonyl (thiopental) or removing an N-H hydrogen-bond donor via N1-methylation (methohexital) markedly increases $\\log P$, enabling rapid brain uptake within one arm-brain circulation time followed by rapid redistribution to muscle and fat.\nIncreasing lipophilicity rather than lowering it accelerates CNS entry, barbiturates are weak acids rather than zwitterions, and termination of anesthesia is driven by redistribution rather than brain CYP metabolism.",
+    "difficulty": "medium",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Sedative-Hypnotics",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-064",
+    "question": "How do tertiary amine tricyclic antidepressants (amitriptyline, imipramine) differ from their N-demethylated secondary amine metabolites (nortriptyline, desipramine) in monoamine reuptake selectivity?",
+    "options": [
+      "Tertiary amines selectively inhibit norepinephrine reuptake, whereas secondary amines selectively inhibit dopamine reuptake",
+      "Tertiary amines act as irreversible MAO-A inhibitors, whereas secondary amines inhibit COMT",
+      "Tertiary amines more potently inhibit serotonin reuptake, whereas secondary amines favor norepinephrine reuptake",
+      "Tertiary amines lack anticholinergic affinity, whereas secondary amines cause severe muscarinic blockade"
+    ],
+    "answer": 2,
+    "explanation": "Tertiary amine TCAs (amitriptyline, imipramine) are stronger inhibitors of the serotonin transporter (SERT) and produce greater anticholinergic and sedative effects, whereas hepatic N-demethylation to secondary amines (nortriptyline, desipramine) shifts potency toward the norepinephrine transporter (NET) with fewer antimuscarinic side effects.\nNeither class selectively targets dopamine reuptake or irreversibly inhibits MAO/COMT, and secondary amines actually have lower anticholinergic affinity than tertiary amines.",
+    "difficulty": "medium",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Wilson and Gisvold's Textbook of Organic Medicinal and Pharmaceutical Chemistry: Antidepressants",
+    "category": "theory"
+  },
+  {
+    "id": "pchem-b01-065",
+    "question": "A patient is switched from oral losartan potassium ($\\text{MW} = 461.0\\text{ g/mol}$; losartan free acid $\\text{MW} = 422.9\\text{ g/mol}$) $50\\text{ mg}$ of the potassium salt daily to valsartan ($\\text{MW} = 435.5\\text{ g/mol}$) $80\\text{ mg}$ daily. What is the molar ratio of valsartan to losartan free acid administered per day?",
+    "options": [
+      "$1.69$",
+      "$1.55$",
+      "$1.60$",
+      "$0.59$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $50\\text{ mg}$ losartan potassium ($\\text{MW} = 461.0\\text{ g/mol}$); $80\\text{ mg}$ valsartan ($\\text{MW} = 435.5\\text{ g/mol}$)\nFormula: $\\text{Ratio} = \\dfrac{n_{\\text{valsartan}}}{n_{\\text{losartan}}} = \\dfrac{80 / 435.5}{50 / 461.0}$\nSubstitution: $\\text{Ratio} = \\dfrac{0.18370\\text{ mmol}}{0.10846\\text{ mmol}}$\nAnswer: $1.69$\n$1.55$ divides $50\\text{ mg}$ by the free-acid $\\text{MW}$ ($422.9$) instead of the potassium-salt $\\text{MW}$ ($461.0$). $1.60$ takes the simple mass ratio $80/50$. $0.59$ inverts the molar ratio as $n_{\\text{losartan}}/n_{\\text{valsartan}}$.",
+    "difficulty": "hard",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Angiotensin Receptor Blockers",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-066",
+    "question": "According to the Easson-Stedman hypothesis, why is $(R)-(-)$-epinephrine markedly more potent than both $(S)-(+)$-epinephrine and achiral deoxyepinephrine (epinine)?",
+    "options": [
+      "Only $(R)-(-)$-epinephrine undergoes rapid COMT methylation in the synaptic cleft to activate receptors",
+      "Only $(R)-(-)$-epinephrine avoids protonation at physiological pH, allowing passive diffusion into the receptor",
+      "Only $(R)-(-)$-epinephrine makes a three-point attachment via its catechol, amine, and $\\beta$-OH",
+      "Only $(R)-(-)$-epinephrine chelates extracellular $\\text{Mg}^{2+}$ ions required for $\\alpha$- and $\\beta$-receptor coupling"
+    ],
+    "answer": 2,
+    "explanation": "The Easson-Stedman hypothesis explains stereoselectivity at adrenergic receptors by a three-point attachment: $(R)-(-)$-epinephrine engages the receptor simultaneously through its catechol ring, protonated amine, and correctly oriented $\\beta$-hydroxyl group. Neither $(S)-(+)$-epinephrine (wrong $\\beta$-OH orientation) nor deoxyepinephrine (lacking the $\\beta$-OH) can form the third hydrogen bond, so both achieve only a two-point attachment.\nCOMT methylation inactivates epinephrine, protonation of the amine is required for ionic receptor binding, and $\\text{Mg}^{2+}$ chelation is not the basis of the Easson-Stedman hypothesis.",
+    "difficulty": "hard",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Stereochemistry & Adrenergic Receptors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-067",
+    "question": "How does the metabolic clearance of atracurium and cisatracurium differ from that of succinylcholine and mivacurium?",
+    "options": [
+      "Atracurium and cisatracurium are hydrolyzed by plasma pseudocholinesterase, whereas succinylcholine undergoes Hofmann elimination",
+      "Atracurium and cisatracurium undergo hepatic CYP3A4 oxidation, whereas mivacurium is cleared unchanged by glomerular filtration",
+      "Atracurium and cisatracurium are cleaved by red blood cell esterases, whereas succinylcholine requires renal amidases",
+      "Atracurium undergoes spontaneous Hofmann elimination to laudanosine; succinylcholine is hydrolyzed by pseudocholinesterase"
+    ],
+    "answer": 3,
+    "explanation": "Atracurium and cisatracurium undergo non-enzymatic, pH- and temperature-dependent Hofmann elimination at physiological pH ($7.4$) and $37\\,^\\circ\\text{C}$ to yield laudanosine (with cisatracurium generating far less laudanosine), making their clearance independent of liver or kidney function. Succinylcholine and mivacurium are ester neuromuscular blockers rapidly hydrolyzed by plasma pseudocholinesterase (butyrylcholinesterase).\nReversing the two pathways swaps the drug classes, and neither CYP3A4 oxidation nor RBC/renal amidases govern their offset.",
+    "difficulty": "hard",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Neuromuscular Blocking Agents",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-068",
+    "question": "What medicinal chemistry role do the biphenyl-tetrazole scaffold and CYP2C9-mediated oxidation to EXP-3174 play in the antihypertensive activity of losartan?",
+    "options": [
+      "The tetrazole mimics a carboxylate, and CYP2C9 forms EXP-3174, a more potent $\\text{AT}_1$ antagonist",
+      "The tetrazole chelates the active-site $\\text{Zn}^{2+}$ of ACE, and CYP2C9 oxidation inactivates losartan for renal clearance",
+      "The biphenyl ring irreversibly alkylates angiotensinogen, and CYP2C9 cleaves the tetrazole to release nitric oxide",
+      "The tetrazole blocks voltage-gated $\\text{Ca}^{2+}$ channels, and CYP2C9 glucuronidation enables enterohepatic recycling"
+    ],
+    "answer": 0,
+    "explanation": "The acidic tetrazole ring on losartan's biphenyl core is a classical non-classical bioisostere of the C-terminal carboxylate of angiotensin II, enhancing oral bioavailability while preserving ionic interaction with the $\\text{AT}_1$ receptor. Hepatic CYP2C9 oxidizes losartan's 5-hydroxymethylimidazole group to a carboxylic acid (EXP-3174), which is 10–40 times more potent and produces insurmountable $\\text{AT}_1$ blockade.\nLosartan does not inhibit ACE (no $\\text{Zn}^{2+}$ chelation), does not release nitric oxide or alkylate angiotensinogen, and does not block calcium channels.",
+    "difficulty": "hard",
+    "topic": "CNS, autonomic and cardiovascular medicinal chemistry",
+    "reference": "Foye's Principles of Medicinal Chemistry: Renin-Angiotensin System Agents",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-069",
+    "question": "Which peptidoglycan target does vancomycin bind via five hydrogen bonds, and what structural substitution in vancomycin-resistant enterococci (VRE) causes high-level resistance?",
+    "options": [
+      "It binds the N-acetylmuramic acid sugar; VRE replaces it with N-acetylglucosamine",
+      "It binds the D-Ala-D-Ala terminus; VRE replaces the terminal D-Ala with D-lactate (D-Ala-D-Lac)",
+      "It binds the penicillin-binding protein transpeptidase; VRE mutates the active-site serine to cysteine",
+      "It binds the bactoprenol lipid carrier; VRE acetylates the terminal phosphate ester"
+    ],
+    "answer": 1,
+    "explanation": "Vancomycin forms a tight cup-like complex around the D-Ala-D-Ala terminus of peptidoglycan pentapeptide precursors through five hydrogen bonds, blocking cell-wall cross-linking. VRE strains carrying *vanA* or *vanB* substitute D-lactate for the terminal D-alanine (D-Ala-D-Lac), replacing an amide NH with an ester oxygen and eliminating a key hydrogen bond, which drops binding affinity roughly 1,000-fold.\nVancomycin does not bind MurNAc, PBP active sites, or bactoprenol directly.",
+    "difficulty": "easy",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Glycopeptide Antibiotics",
+    "category": "theory"
+  },
+  {
+    "id": "pchem-b01-070",
+    "question": "Which structural class and ribosomal mechanism distinguish linezolid and prevent cross-resistance with macrolides, clindamycin, and tetracyclines?",
+    "options": [
+      "It is a streptogramin that blocks peptide bond elongation at the 30S decoding center",
+      "It is a pleuromutilin that inhibits bacterial isoleucyl-tRNA synthetase in the cytoplasm",
+      "It is a fluoro-aryl morpholino-oxazolidinone blocking 70S initiation complex assembly",
+      "It is a lipopeptide that depolarizes the bacterial cell membrane via calcium-dependent pore formation"
+    ],
+    "answer": 2,
+    "explanation": "Linezolid is a synthetic oxazolidinone containing a 3-fluoro-4-morpholinophenyl substituent. It binds a distinct pocket on the 23S rRNA of the 50S subunit to prevent assembly of the functional 70S initiation complex (fMet-tRNA + 30S + 50S), avoiding cross-resistance with elongation inhibitors such as macrolides or tetracyclines.\nStreptogramins, pleuromutilins (retapamulin, not tRNA synthetase), and lipopeptides (daptomycin) belong to different classes and mechanisms.",
+    "difficulty": "easy",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Wilson and Gisvold's Textbook of Organic Medicinal and Pharmaceutical Chemistry: Oxazolidinones",
+    "category": "theory"
+  },
+  {
+    "id": "pchem-b01-071",
+    "question": "Based on the outpatient prescription shown, what total daily dose of amoxicillin ($\\text{MW} = 365.4\\text{ g/mol}$) in millimoles is prescribed for the patient?",
+    "options": [
+      "$2.39\\text{ mmol}$",
+      "$5.47\\text{ mmol}$",
+      "$3.42\\text{ mmol}$",
+      "$4.79\\text{ mmol}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Amoxicillin $875\\text{ mg}$ per tablet, taken BID ($2\\text{ tablets/day}$); $\\text{MW} = 365.4\\text{ g/mol}$\nFormula: $n_{\\text{daily}} = \\dfrac{\\text{dose per tab} \\times 2}{\\text{MW}}$\nSubstitution: $n_{\\text{daily}} = \\dfrac{875\\text{ mg} \\times 2}{365.4\\text{ g/mol}} = \\dfrac{1750\\text{ mg}}{365.4\\text{ mg/mmol}}$\nAnswer: $4.79\\text{ mmol}$\n$2.39\\text{ mmol}$ computes only a single $875\\text{ mg}$ dose instead of the BID daily total. $5.47\\text{ mmol}$ adds clavulanate ($875 + 125 = 1000\\text{ mg}$ per dose) before dividing by amoxicillin's MW. $3.42\\text{ mmol}$ uses $625\\text{ mg}$ BID ($1250\\text{ mg/day}$) instead of $875\\text{ mg}$ BID.",
+    "difficulty": "medium",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Ansel's Pharmaceutical Calculations / Philippine National Formulary: Amoxicillin-Clavulanate",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "prescription",
+      "kind": "rx",
+      "caption": "Outpatient antibiotic prescription",
+      "header": "MAKATI MEDICAL OUTPATIENT CLINIC",
+      "date": "2026-11-10",
+      "patient": "M. Soriano, 29 y/o M",
+      "rxLines": [
+        "Amoxicillin / Clavulanic Acid (Co-amoxiclav) 875 mg / 125 mg Tablet #14",
+        "Sig: 1 tab PO BID (q12h) x 7 days"
+      ],
+      "prescriber": "Dr. R. Navarro, MD",
+      "licenseNo": "0114582",
+      "ptrNo": "7742190"
+    }
+  },
+  {
+    "id": "pchem-b01-072",
+    "question": "A lyophilized vial of meropenem trihydrate ($\\text{MW} = 437.5\\text{ g/mol}$) is labeled to deliver $500\\text{ mg}$ of anhydrous meropenem equivalent ($\\text{MW} = 383.5\\text{ g/mol}$). What actual mass of meropenem trihydrate salt is contained in the vial?",
+    "options": [
+      "$570.4\\text{ mg}$",
+      "$438.3\\text{ mg}$",
+      "$554.0\\text{ mg}$",
+      "$523.5\\text{ mg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: Anhydrous meropenem equivalent $= 500\\text{ mg}$; $\\text{MW}_{\\text{anhydrous}} = 383.5\\text{ g/mol}$; $\\text{MW}_{\\text{trihydrate}} = 437.5\\text{ g/mol}$\nFormula: $m_{\\text{trihydrate}} = m_{\\text{anhydrous}} \\times \\dfrac{\\text{MW}_{\\text{trihydrate}}}{\\text{MW}_{\\text{anhydrous}}}$\nSubstitution: $m_{\\text{trihydrate}} = 500\\text{ mg} \\times \\dfrac{437.5}{383.5}$\nAnswer: $570.4\\text{ mg}$\n$438.3\\text{ mg}$ inverts the molecular weight ratio as $383.5/437.5$. $554.0\\text{ mg}$ adds the mass of three waters ($3 \\times 18 = 54\\text{ mg}$) directly to $500\\text{ mg}$ without molar scaling. $523.5\\text{ mg}$ scales for a monohydrate ($+18\\text{ g/mol}$) instead of a trihydrate ($+54\\text{ g/mol}$).",
+    "difficulty": "medium",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "USP-NF / Ansel's Pharmaceutical Calculations: Hydrate Equivalency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-073",
+    "question": "How does the $7\\alpha$-methoxy substituent of cephamycins (cefoxitin, cefotetan) protect the $\\beta$-lactam ring against class A and class C $\\beta$-lactamases?",
+    "options": [
+      "It donates electrons into the dihydrothiazine sulfur to prevent ring-opening decarboxylation",
+      "It sterically shields the $\\beta$-lactam carbonyl from nucleophilic attack by the $\\beta$-lactamase active-site serine",
+      "It forms an intramolecular hydrogen bond with the C3 leaving group to lock the bicyclic ring planar",
+      "It irreversibly acylates the $\\beta$-lactamase enzyme before the $\\beta$-lactam ring can be cleaved"
+    ],
+    "answer": 1,
+    "explanation": "The $7\\alpha$-methoxy ($-\\text{OCH}_3$) group on cephamycins sits on the $\\alpha$-face of the $\\beta$-lactam ring and creates steric hindrance that blocks the active-site serine of many $\\beta$-lactamases from attacking the $\\beta$-lactam carbonyl, conferring $\\beta$-lactamase stability and strong anaerobic (*Bacteroides fragilis*) coverage.\nIt does not act by stabilizing the dihydrothiazine sulfur, locking the ring planar, or acting as a suicide inhibitor like clavulanic acid.",
+    "difficulty": "medium",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Beta-Lactam Antibiotics",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-074",
+    "question": "Why can meropenem and ertapenem be administered without cilastatin, whereas imipenem must be co-formulated with cilastatin?",
+    "options": [
+      "Meropenem and ertapenem contain a C2-ester prodrug that bypasses renal tubular uptake",
+      "Meropenem and ertapenem are excreted exclusively via biliary secretion rather than the kidneys",
+      "Meropenem and ertapenem carry a $1\\beta$-methyl group that sterically blocks renal dehydropeptidase-1 (DHP-1)",
+      "Meropenem and ertapenem lack a $\\beta$-lactam carbonyl and therefore are not substrates for DHP-1"
+    ],
+    "answer": 2,
+    "explanation": "Imipenem lacks a substituent at C1 and is rapidly hydrolyzed by renal brush-border dehydropeptidase-1 (DHP-1), requiring co-administration with the DHP-1 inhibitor cilastatin. Adding a $1\\beta$-methyl group to meropenem and ertapenem sterically protects the $\\beta$-lactam ring from DHP-1 cleavage, allowing monotherapy.\nNeither drug is a C2-ester prodrug, both undergo renal elimination, and both retain the essential $\\beta$-lactam carbonyl.",
+    "difficulty": "medium",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Carbapenems",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-075",
+    "question": "What structural modification in amikacin (derived from kanamycin A) preserves activity against many gentamicin-resistant Gram-negative bacteria?",
+    "options": [
+      "Removal of all amino groups from the 2-deoxystreptamine ring to prevent ribosomal dissociation",
+      "Methylation of the $6'$-hydroxyl group to block bacterial efflux pumps",
+      "Replacement of the aminosugar rings with a lipophilic macrolide lactone ring",
+      "N-1 acylation with an L-HABA chain that shields against modifying enzymes"
+    ],
+    "answer": 3,
+    "explanation": "Amikacin is prepared from kanamycin A by acylating the N-1 amine of the 2-deoxystreptamine ring with an (S)-4-amino-2-hydroxybutyryl (L-HABA) substituent. This bulky, hydrophilic side chain sterically blocks bacterial aminoglycoside-modifying enzymes (acetyltransferases, adenyltransferases, phosphotransferases) while preserving 30S ribosomal binding.\nAmino groups are essential for polycationic ribosomal binding, and amikacin retains its aminoglycoside sugars rather than becoming a macrolide.",
+    "difficulty": "medium",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Wilson and Gisvold's Textbook of Organic Medicinal and Pharmaceutical Chemistry: Aminoglycosides",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-076",
+    "question": "How does the chemical bioactivation of temozolomide differ from that of mechlorethamine in forming DNA-alkylating species?",
+    "options": [
+      "Temozolomide spontaneously hydrolyzes at physiological pH to MTIC, whereas mechlorethamine cyclizes into an aziridinium ion",
+      "Temozolomide requires hepatic CYP2B6 oxidation to phosphoramide mustard, whereas mechlorethamine requires nitroreductase",
+      "Temozolomide undergoes glutathione conjugation to form an episulfonium ion, whereas mechlorethamine is active unchanged",
+      "Temozolomide requires thymidine kinase phosphorylation, whereas mechlorethamine undergoes esterase cleavage"
+    ],
+    "answer": 0,
+    "explanation": "Temozolomide is an imidazotetrazine prodrug that undergoes spontaneous, non-enzymatic hydrolysis at physiological pH ($7.4$) to 5-(3-methyltriazen-1-yl)imidazole-4-carboxamide (MTIC), which fragments to the methyldiazonium cation that methylates DNA. Mechlorethamine (a nitrogen mustard) undergoes rapid intramolecular nucleophilic displacement of chloride to form a strained cyclic aziridinium ion that cross-links DNA.\nCYP2B6 activation applies to cyclophosphamide rather than temozolomide, glutathione conjugation is not the activation pathway for temozolomide, and neither alkylating agent requires thymidine kinase.",
+    "difficulty": "medium",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Cancer Chemotherapy",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-077",
+    "question": "The pH-rate degradation profile ($\\log k_{\\text{obs}}$ versus pH) of aqueous ampicillin sodium ($\\text{p}K_{a1} = 2.5$ for the carboxylic acid; $\\text{p}K_{a2} = 7.3$ for the $\\alpha$-amino group) is shown, where acid-catalyzed degradation accelerates below pH 3 and hydroxide-catalyzed $\\beta$-lactam hydrolysis accelerates above pH 8. At what pH of maximum stability does the zwitterionic species predominate?",
+    "options": [
+      "$2.5$",
+      "$4.9$",
+      "$7.3$",
+      "$9.8$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\text{p}K_{a1} = 2.5$, $\\text{p}K_{a2} = 7.3$\nFormula: $\\text{pH}_{\\text{max stability}} = \\dfrac{\\text{p}K_{a1} + \\text{p}K_{a2}}{2}$\nSubstitution: $\\text{pH}_{\\text{max stability}} = \\dfrac{2.5 + 7.3}{2}$\nAnswer: $4.9$ (corresponding to the minimum of the U-shaped $\\log k_{\\text{obs}}$ curve)\n$2.5$ is $\\text{p}K_{a1}$ alone, where specific acid catalysis is already rising. $7.3$ is $\\text{p}K_{a2}$ alone, approaching the alkaline hydrolysis limb. $9.8$ adds $\\text{p}K_{a1} + \\text{p}K_{a2}$ instead of averaging them.",
+    "difficulty": "hard",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Connors' Chemical Stability of Pharmaceuticals / Foye's Medicinal Chemistry: Penicillins",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "pH-rate stability profile (log k_obs vs pH) of aqueous ampicillin sodium at 25°C",
+      "xLabel": "pH",
+      "yLabel": "log k_obs (h^-1)",
+      "series": [
+        {
+          "label": "log k_obs",
+          "points": [
+            [1.0, -0.4],
+            [2.5, -1.6],
+            [4.9, -2.6],
+            [7.3, -1.8],
+            [9.0, -0.7],
+            [11.0, 0.5]
+          ]
+        }
+      ],
+      "marks": [
+        { "x": 4.9, "y": -2.6, "label": "min k_obs" }
+      ]
+    }
+  },
+  {
+    "id": "pchem-b01-078",
+    "question": "Why does the therapeutic activity of camptothecin analogs (irinotecan, SN-38, topotecan) depend strictly on maintaining an acidic local microenvironment around their E-ring?",
+    "options": [
+      "Alkaline pH protonates the quinoline nitrogen and precipitates the drug inside lysosomes",
+      "Acidic pH promotes CYP3A4 oxidation of the E-ring into an active aldehyde metabolite",
+      "Acidic pH favors the closed $\\alpha$-hydroxy-lactone E-ring required for topoisomerase I inhibition",
+      "Alkaline pH induces irreversible decarboxylation of the A-ring into an inactive dimer"
+    ],
+    "answer": 2,
+    "explanation": "Camptothecin analogs undergo a pH-dependent equilibrium between the active closed E-ring lactone (favored at acidic $\\text{pH} < 5$) and the inactive open-ring hydroxycarboxylate (favored at physiological/alkaline $\\text{pH} \\ge 7.4$). Only the intact lactone binds and stabilizes the topoisomerase I–DNA cleavage complex; additionally, human serum albumin preferentially binds the open carboxylate, driving inactivation.\nProtonation/precipitation in lysosomes, CYP3A4 aldehyde formation, and A-ring decarboxylation do not govern E-ring activity.",
+    "difficulty": "hard",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Topoisomerase Inhibitors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-079",
+    "question": "How do sofosbuvir and tenofovir disoproxil fumarate (TDF) both bypass the rate-limiting first intracellular phosphorylation step required by conventional nucleoside analogs?",
+    "options": [
+      "Both enter cells already bearing a triphosphate group protected by lipophilic benzyl esters",
+      "Both inhibit host nucleoside phosphorylase so endogenous ATP phosphorylates them extracellularly",
+      "Both are converted by hepatic xanthine oxidase directly into diphosphate nucleotide analogs",
+      "Sofosbuvir delivers a masked phosphoramidate monophosphate, whereas TDF is a masked acyclic phosphonate"
+    ],
+    "answer": 3,
+    "explanation": "Conventional nucleoside analogs depend on host nucleoside kinases for the slow first monophosphorylation. Sofosbuvir uses a ProTide (aryloxy phosphoramidate) moiety to deliver an already-phosphorylated nucleoside monophosphate intracellularly after esterase and phosphoramidase cleavage. Tenofovir disoproxil fumarate contains a metabolically stable phosphonate ($\\text{P–C}$ bond) masked as disoproxil esters for oral absorption, likewise bypassing the first kinase.\nTriphosphate prodrugs are too unstable/charged, and neither extracellular ATP nor xanthine oxidase activates these drugs.",
+    "difficulty": "hard",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Antiviral Agents",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-080",
+    "question": "Why does zidovudine (AZT) cause immediate DNA chain termination, whereas gemcitabine ($2',2'$-difluorodeoxycytidine) acts as a masked chain terminator?",
+    "options": [
+      "AZT lacks a $3'$-OH (replaced by $3'$-azido), whereas gemcitabine retains a $3'$-OH allowing one more nucleotide",
+      "AZT is incorporated into RNA only, whereas gemcitabine cross-links opposite guanine strands",
+      "AZT inhibits ribonucleotide reductase directly, whereas gemcitabine lacks a $5'$-hydroxyl for phosphorylation",
+      "AZT forms an irreversible covalent bond with reverse transcriptase, whereas gemcitabine intercalates DNA"
+    ],
+    "answer": 0,
+    "explanation": "Zidovudine (AZT) has a $3'$-azido ($-\\text{N}_3$) group in place of the $3'$-OH, so once incorporated by HIV reverse transcriptase no $3',5'$-phosphodiester bond can form, causing obligate immediate termination. Gemcitabine retains a $3'$-OH, allowing DNA polymerase to add one additional deoxynucleotide before steric/electronic distortion from the $2',2'$-difluoro group stalls elongation—masking the lesion from $3'\\rightarrow 5'$ exonuclease excision.\nAZT acts on DNA synthesis via reverse transcriptase rather than RNA, and gemcitabine retains a $5'$-OH for dCK phosphorylation.",
+    "difficulty": "hard",
+    "topic": "Anti-infectives, antineoplastics and chemotherapeutic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Nucleoside Antimetabolites",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-081",
+    "question": "What structural modification converts hydrocortisone (cortisol) into prednisolone, increasing anti-inflammatory potency while reducing mineralocorticoid sodium retention?",
+    "options": [
+      "Addition of a $9\\alpha$-fluoro substituent on ring B",
+      "Introduction of a $\\text{C}1=\\text{C}2$ double bond in ring A",
+      "Removal of the $11\\beta$-hydroxyl group on ring C",
+      "Conversion of the C21-hydroxyl into a C21-methyl ketone"
+    ],
+    "answer": 1,
+    "explanation": "Prednisolone differs from hydrocortisone solely by a $\\text{C}1=\\text{C}2$ double bond in ring A ($\\Delta^1$-dehydrogenation). This flattens the A-ring conformation, increasing glucocorticoid potency roughly fourfold while decreasing mineralocorticoid receptor affinity and sodium retention.\nA $9\\alpha$-fluoro group (fludrocortisone) markedly increases mineralocorticoid activity, the $11\\beta$-hydroxyl is essential for glucocorticoid activity, and the C21-OH is retained in prednisolone.",
+    "difficulty": "easy",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Adrenocorticoids",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-082",
+    "question": "Which functional group in $\\alpha$-tocopherol (vitamin E) is directly responsible for scavenging lipid peroxyl radicals within cell membranes?",
+    "options": [
+      "The saturated phytyl hydrocarbon tail",
+      "The heterocyclic ether oxygen of the pyran ring",
+      "The C6 phenolic hydroxyl on the chromanol ring",
+      "The C5-methyl substituent on the aromatic ring"
+    ],
+    "answer": 2,
+    "explanation": "$\\alpha$-Tocopherol terminates lipid peroxidation chain reactions when its C6 phenolic hydroxyl group on the chromanol ring donates a hydrogen atom ($\\text{H}^\\bullet$) to a lipid peroxyl radical ($\\text{LOO}^\\bullet$), generating a resonance-stabilized tocopheroxyl radical that is subsequently regenerated by ascorbate (vitamin C).\nThe phytyl tail anchors vitamin E in the lipid bilayer rather than donating hydrogen, and neither the pyran ether oxygen nor the C5-methyl group scavenges radicals directly.",
+    "difficulty": "easy",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Fat-Soluble Vitamins",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-083",
+    "question": "A pediatric patient is prescribed oral prednisolone sodium phosphate ($\\text{MW} = 484.4\\text{ g/mol}$) at a strength of $15\\text{ mg}/5\\text{ mL}$. What equivalent mass of prednisolone free alcohol ($\\text{MW} = 360.4\\text{ g/mol}$) is delivered in each $5\\text{ mL}$ dose?",
+    "options": [
+      "$20.16\\text{ mg}$",
+      "$15.00\\text{ mg}$",
+      "$7.44\\text{ mg}$",
+      "$11.16\\text{ mg}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $15\\text{ mg}$ prednisolone sodium phosphate per $5\\text{ mL}$; $\\text{MW}_{\\text{salt}} = 484.4\\text{ g/mol}$; $\\text{MW}_{\\text{free alcohol}} = 360.4\\text{ g/mol}$\nFormula: $m_{\\text{free}} = m_{\\text{salt}} \\times \\dfrac{\\text{MW}_{\\text{free alcohol}}}{\\text{MW}_{\\text{salt}}}$\nSubstitution: $m_{\\text{free}} = 15\\text{ mg} \\times \\dfrac{360.4}{484.4}$\nAnswer: $11.16\\text{ mg}$\n$20.16\\text{ mg}$ inverts the molecular weight ratio as $484.4/360.4$. $15.00\\text{ mg}$ assumes a 1:1 mass equivalency between the ester salt and free alcohol. $7.44\\text{ mg}$ erroneously uses a $10\\text{ mg}$ dose instead of $15\\text{ mg}$.",
+    "difficulty": "medium",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "USP-NF / Ansel's Pharmaceutical Calculations: Ester-Salt Equivalency",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-084",
+    "question": "How does swapping the B28-proline and B29-lysine residues in insulin lispro produce a rapid-acting pharmacokinetic profile after subcutaneous injection?",
+    "options": [
+      "It destabilizes dimer formation, causing hexamers to dissociate rapidly into absorbable monomers",
+      "It introduces a fatty-acid acyl chain that binds subcutaneous albumin to accelerate capillary uptake",
+      "It raises the isoelectric point to pH 7.4 so the insulin precipitates and dissolves slowly",
+      "It prevents cleavage by hepatic insulin-degrading enzyme during first-pass portal transit"
+    ],
+    "answer": 0,
+    "explanation": "In regular human insulin, the C-terminal B28-Pro and B29-Lys residues stabilize self-association into dimers and zinc-bound hexamers that absorb slowly from subcutaneous tissue. Transposing them to B28-Lys and B29-Pro in insulin lispro weakens the dimer interface, so hexamers rapidly dissociate into monomers upon injection.\nFatty-acid acylation (detemir/degludec) and pI shifting to ~6.7–7.4 (glargine) are strategies used for long-acting basal insulins, and subcutaneous insulin bypasses first-pass hepatic extraction.",
+    "difficulty": "medium",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Insulin & Oral Hypoglycemics",
+    "category": "theory"
+  },
+  {
+    "id": "pchem-b01-085",
+    "question": "How do the chemical mechanisms of omeprazole and famotidine differ in suppressing gastric acid secretion?",
+    "options": [
+      "Omeprazole reversibly blocks $\\text{H}_2$ receptors, whereas famotidine rearranges in acid to inhibit $\\text{H}^+/\\text{K}^+$-ATPase",
+      "Omeprazole forms a cationic sulfenamide inhibiting $\\text{H}^+/\\text{K}^+$-ATPase; famotidine is a reversible $\\text{H}_2$ antagonist",
+      "Omeprazole chelates gastric $\\text{Ca}^{2+}$ to neutralize acid directly, whereas famotidine irreversibly acetylates gastrin receptors",
+      "Omeprazole inhibits carbonic anhydrase in parietal cells, whereas famotidine activates prostaglandin $\\text{E}_2$ synthesis"
+    ],
+    "answer": 1,
+    "explanation": "Omeprazole is a substituted benzimidazole prodrug that concentrates in the acidic secretory canaliculi of gastric parietal cells, undergoes acid-catalyzed rearrangement to a reactive cationic sulfenamide, and forms a covalent disulfide bond with Cys813 on the $\\text{H}^+/\\text{K}^+$-ATPase pump. Famotidine requires no acid activation and acts as a reversible competitive antagonist at basolateral histamine $\\text{H}_2$ receptors.\nReversing the two drugs swaps their mechanisms, and neither acts as a direct calcium chelator, gastrin acetylator, or carbonic anhydrase inhibitor.",
+    "difficulty": "medium",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Gastrointestinal Drugs",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-086",
+    "question": "Why does fexofenadine produce minimal CNS sedation compared with first-generation diphenhydramine?",
+    "options": [
+      "Fexofenadine selectively blocks peripheral $\\text{H}_2$ receptors without binding $\\text{H}_1$ receptors",
+      "Fexofenadine is rapidly inactivated by brain monoamine oxidase before reaching $\\text{H}_1$ receptors",
+      "Fexofenadine is a polar zwitterionic carboxylate and a P-glycoprotein substrate with poor BBB penetration",
+      "Fexofenadine carries a permanent quaternary ammonium group that undergoes rapid renal hydrolysis"
+    ],
+    "answer": 2,
+    "explanation": "Unlike lipophilic diphenhydramine, fexofenadine possesses both a basic piperidine amine and an acidic carboxylate, existing as a polar zwitterion at physiological pH. Combined with active efflux by blood-brain barrier P-glycoprotein, this prevents significant CNS entry and $\\text{H}_1$-mediated sedation.\nFexofenadine is a potent $\\text{H}_1$ (not $\\text{H}_2$) antagonist, is not degraded by brain MAO, and is a tertiary amine zwitterion rather than a quaternary ammonium salt.",
+    "difficulty": "medium",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Antihistamines",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-087",
+    "question": "What glycosidic linkage classifies empagliflozin and explains its oral stability compared with the natural SGLT inhibitor phlorizin?",
+    "options": [
+      "Empagliflozin is an $O$-glucoside whose ether bond resists acid hydrolysis in the stomach",
+      "Empagliflozin is an $N$-glucoside whose amide bond is stabilized by resonance with the aglycone",
+      "Empagliflozin is an $S$-glucoside whose thioether linkage resists hepatic CYP3A4 oxidation",
+      "Empagliflozin is a $C$-glucoside whose $\\text{C–C}$ aryl-glycosidic bond resists intestinal $\\beta$-glucosidases"
+    ],
+    "answer": 3,
+    "explanation": "Phlorizin is a natural $O$-glucoside whose $\\text{C–O}$ glycosidic bond is rapidly cleaved by intestinal $\\beta$-glucosidases, limiting oral bioavailability. Empagliflozin replaces that oxygen linkage with a direct $\\text{C–C}$ bond between the glucose C1 carbon and the aglycone aromatic ring ($C$-aryl glucoside), conferring complete resistance to glycosidase hydrolysis.\nEmpagliflozin is neither an $O$-, $N$-, nor $S$-glucoside.",
+    "difficulty": "medium",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: SGLT2 Inhibitors",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-088",
+    "question": "A $50\\text{ mL}$ vial of iopamidol 370 ($\\text{C}_{17}\\text{H}_{22}\\text{I}_3\\text{N}_3\\text{O}_8$, $\\text{MW} = 777.09\\text{ g/mol}$, iodine $\\text{AW} = 126.90\\text{ g/mol}$) contains $755\\text{ mg/mL}$ of iopamidol and has a solution density of $1.405\\text{ g/mL}$. What is the elemental iodine concentration of this contrast solution in $\\%\\text{ w/w}$?",
+    "options": [
+      "$26.3\\%\\text{ w/w}$",
+      "$37.0\\%\\text{ w/w}$",
+      "$53.7\\%\\text{ w/w}$",
+      "$18.5\\%\\text{ w/w}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = 50\\text{ mL}$; $C_{\\text{iopamidol}} = 755\\text{ mg/mL}$; $\\rho = 1.405\\text{ g/mL}$; $\\text{MW} = 777.09\\text{ g/mol}$; $3\\text{ I}$ atoms ($3 \\times 126.90 = 380.70\\text{ g/mol}$)\nFormula: $\\%\\text{ w/w I} = \\dfrac{m_{\\text{iopamidol}} \\times (3 \\times \\text{AW}_{\\text{I}} / \\text{MW}_{\\text{iopamidol}})}{V \\times \\rho} \\times 100$\nSubstitution: $m_{\\text{I}} = 37.75\\text{ g} \\times \\dfrac{380.70}{777.09} = 18.494\\text{ g}$; $m_{\\text{soln}} = 50 \\times 1.405 = 70.25\\text{ g}$; $\\%\\text{ w/w I} = \\dfrac{18.494}{70.25} \\times 100$\nAnswer: $26.3\\%\\text{ w/w}$\n$37.0\\%\\text{ w/w}$ reports the $\\%\\text{ w/v}$ iodine ($370\\text{ mg/mL}$) without dividing by solution density ($1.405\\text{ g/mL}$). $53.7\\%\\text{ w/w}$ divides total iopamidol mass ($37.75\\text{ g}$) by solution mass ($70.25\\text{ g}$) instead of elemental iodine mass. $18.5\\%\\text{ w/w}$ reports total grams of iodine ($18.5\\text{ g}$) in the vial as if it were $\\%\\text{ w/w}$.",
+    "difficulty": "hard",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "USP-NF / Remington: Radiopaque Contrast Media",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-089",
+    "question": "Why do macrocyclic gadolinium chelates (e.g., gadoterate meglumine) carry a much lower risk of nephrogenic systemic fibrosis (NSF) than linear chelates (e.g., gadodiamide)?",
+    "options": [
+      "Macrocyclic chelates bind $\\text{Gd}^{3+}$ in a rigid cage, resisting transmetallation and toxic free $\\text{Gd}^{3+}$ release",
+      "Macrocyclic chelates are cleared exclusively by hepatic biliary excretion rather than glomerular filtration",
+      "Linear chelates cross the blood-brain barrier and precipitate inside dermal fibroblasts",
+      "Linear chelates oxidize $\\text{Gd}^{3+}$ to insoluble $\\text{Gd}^{4+}$ oxide within renal proximal tubules"
+    ],
+    "answer": 0,
+    "explanation": "Macrocyclic chelates (such as DOTA in gadoterate) encapsulate $\\text{Gd}^{3+}$ inside a pre-organized, rigid macrocyclic cavity, providing much higher kinetic and thermodynamic stability against transmetallation by endogenous $\\text{Zn}^{2+}$ or $\\text{Ca}^{2+}$ and minimizing free $\\text{Gd}^{3+}$ release that triggers NSF in renal failure.\nBoth classes are renally excreted, NSF is a systemic dermal/organ fibrosis rather than a BBB phenomenon, and gadolinium remains in the $+3$ oxidation state.",
+    "difficulty": "hard",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Diagnostic Imaging Agents",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-090",
+    "question": "Why is oral $17\\alpha$-methyltestosterone associated with cholestatic hepatotoxicity, whereas parenteral testosterone esters and nandrolone largely avoid this liver injury?",
+    "options": [
+      "Testosterone esters undergo complete gastrointestinal hydrolysis prior to portal absorption",
+      "The $17\\alpha$-methyl group blocks hepatic $17\\beta$-oxidation during first-pass transit, injuring canalicular bile transport",
+      "Nandrolone lacks the C3-ketone required for hepatocyte uptake via organic anion transporters",
+      "Parenteral testosterone esters are converted directly to estradiol in muscle without hepatic metabolism"
+    ],
+    "answer": 1,
+    "explanation": "Adding a $17\\alpha$-methyl substituent sterically prevents hepatic $17\\beta$-hydroxysteroid dehydrogenase from oxidizing the $17\\beta$-OH to an inactive ketone, conferring oral bioavailability but causing cholestatic hepatotoxicity via canalicular bile-salt transporter impairment. Parenteral esters (testosterone enanthate, nandrolone decanoate) bypass first-pass hepatic exposure and lack $17\\alpha$-alkylation.\nTestosterone esters are given IM rather than orally, nandrolone retains the C3-ketone, and liver metabolism still occurs without $17\\alpha$-alkyl cholestasis.",
+    "difficulty": "hard",
+    "topic": "Hormones, autacoids, vitamins and diagnostic agents",
+    "reference": "Foye's Principles of Medicinal Chemistry: Androgens & Anabolic Steroids",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-091",
+    "question": "Which set of flame test colors correctly identifies barium ($\\text{Ba}^{2+}$), calcium ($\\text{Ca}^{2+}$), and strontium ($\\text{Sr}^{2+}$) salts in qualitative inorganic analysis?",
+    "options": [
+      "$\\text{Ba}^{2+}$: violet; $\\text{Ca}^{2+}$: intense yellow; $\\text{Sr}^{2+}$: blue-green",
+      "$\\text{Ba}^{2+}$: crimson; $\\text{Ca}^{2+}$: apple-green; $\\text{Sr}^{2+}$: brick-red",
+      "$\\text{Ba}^{2+}$: apple-green; $\\text{Ca}^{2+}$: brick-red; $\\text{Sr}^{2+}$: crimson",
+      "$\\text{Ba}^{2+}$: brick-red; $\\text{Ca}^{2+}$: carmine red; $\\text{Sr}^{2+}$: pale blue"
+    ],
+    "answer": 2,
+    "explanation": "In classical Bunsen flame tests, $\\text{Ba}^{2+}$ imparts an apple-green (yellowish-green) flame, $\\text{Ca}^{2+}$ produces a brick-red (orange-red) flame, and $\\text{Sr}^{2+}$ yields a deep crimson flame.\nViolet belongs to $\\text{K}^+$, intense yellow to $\\text{Na}^+$, blue-green to $\\text{Cu}^{2+}$, and carmine red to $\\text{Li}^+$.",
+    "difficulty": "easy",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "Vogel's Qualitative Inorganic Analysis: Flame Tests",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-092",
+    "question": "Which reagent and positive observation distinguish an aldehyde from a ketone in qualitative organic functional-group testing?",
+    "options": [
+      "2,4-Dinitrophenylhydrazine reagent yielding a yellow-orange precipitate",
+      "Lucas reagent ($\\text{ZnCl}_2/\\text{HCl}$) yielding immediate white turbidity",
+      "Ferric chloride reagent yielding a deep violet coordination complex",
+      "Schiff's reagent yielding restoration of a magenta-pink color"
+    ],
+    "answer": 3,
+    "explanation": "Schiff's reagent (fuchsin decolorized with sulfurous acid) reacts specifically with aldehydes to restore a magenta-pink color, whereas ketones give no reaction. By contrast, 2,4-DNP forms yellow-orange hydrazone precipitates with both aldehydes and ketones.\nLucas reagent differentiates $1^\\circ/2^\\circ/3^\\circ$ alcohols, and $\\text{FeCl}_3$ detects phenols and enols.",
+    "difficulty": "easy",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "Shriner's Systematic Identification of Organic Compounds: Carbonyl Tests",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-093",
+    "question": "In a USP Water Determination ($\\langle 921 \\rangle$, Karl Fischer titration), a $1.200\\text{ g}$ sample of an active pharmaceutical ingredient consumes $4.80\\text{ mL}$ of Karl Fischer reagent standardized at $5.00\\text{ mg H}_2\\text{O/mL}$. What is the percentage water content of the sample?",
+    "options": [
+      "$2.00\\%$",
+      "$0.20\\%$",
+      "$2.40\\%$",
+      "$5.00\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $m_{\\text{sample}} = 1.200\\text{ g}$; $V_{\\text{KF}} = 4.80\\text{ mL}$; factor $= 5.00\\text{ mg H}_2\\text{O/mL}$\nFormula: $\\%\\text{ H}_2\\text{O} = \\dfrac{V_{\\text{KF}} \\times \\text{factor}}{m_{\\text{sample}} \\times 1000\\text{ mg/g}} \\times 100$\nSubstitution: $\\%\\text{ H}_2\\text{O} = \\dfrac{4.80 \\times 5.00}{1.200 \\times 1000} \\times 100 = \\dfrac{24.0\\text{ mg}}{1200\\text{ mg}} \\times 100$\nAnswer: $2.00\\%$\n$0.20\\%$ misplaces the decimal during $\\text{mg}$-to-$\\text{g}$ conversion. $2.40\\%$ omits dividing by the $1.200\\text{ g}$ sample weight. $5.00\\%$ inverts the ratio as $(1.200 / 24.0) \\times 100$.",
+    "difficulty": "medium",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "USP-NF <921> Water Determination (Karl Fischer Titrimetry)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-094",
+    "question": "During a USP Kjeldahl nitrogen determination ($\\langle 461 \\rangle$), ammonia distilled from a $0.500\\text{ g}$ sample is trapped in boric acid and requires $14.20\\text{ mL}$ of $0.100\\text{ N H}_2\\text{SO}_4$ for titration. What is the percentage nitrogen ($\\text{AW} = 14.01\\text{ g/mol}$) in the sample?",
+    "options": [
+      "$1.99\\%$",
+      "$3.98\\%$",
+      "$7.96\\%$",
+      "$2.84\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $m_{\\text{sample}} = 0.500\\text{ g}$; $V_{\\text{acid}} = 14.20\\text{ mL}$; $N_{\\text{acid}} = 0.100\\text{ N}$; $\\text{AW}_{\\text{N}} = 14.01\\text{ g/mol}$\nFormula: $\\%\\text{ N} = \\dfrac{V_{\\text{acid}} \\times N_{\\text{acid}} \\times 14.01}{m_{\\text{sample}} \\times 1000} \\times 100$\nSubstitution: $\\%\\text{ N} = \\dfrac{14.20 \\times 0.100 \\times 14.01}{0.500 \\times 1000} \\times 100 = \\dfrac{19.894\\text{ mg}}{500\\text{ mg}} \\times 100$\nAnswer: $3.98\\%$\n$1.99\\%$ erroneously divides the normality ($0.100\\text{ N}$) by $2$. $7.96\\%$ erroneously multiplies $0.100\\text{ N}$ by $2$ as if it were molarity. $2.84\\%$ omits the nitrogen atomic weight factor ($14.01$).",
+    "difficulty": "medium",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "USP-NF <461> Nitrogen Determination (Kjeldahl Method)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-095",
+    "question": "How does the Hinsberg test (benzenesulfonyl chloride in aqueous $\\text{NaOH}$) differentiate primary, secondary, and tertiary amines?",
+    "options": [
+      "Primary amines form an alkali-insoluble precipitate; secondary amines dissolve in $\\text{NaOH}$; tertiary amines form a gas",
+      "Primary amines fail to react; secondary amines form an alkali-soluble salt; tertiary amines form an insoluble amide",
+      "Primary amines give NaOH-soluble sulfonamides; secondary give insoluble sulfonamides; tertiary do not react",
+      "All three classes form alkali-insoluble precipitates, differentiated only by melting point after recrystallization"
+    ],
+    "answer": 2,
+    "explanation": "In the Hinsberg test, a primary amine reacts with benzenesulfonyl chloride to give an $N$-substituted sulfonamide whose remaining acidic $\\text{N–H}$ proton dissolves in aqueous $\\text{NaOH}$ (precipitating on acidification). A secondary amine yields an $N,N$-disubstituted sulfonamide lacking an $\\text{N–H}$ proton, remaining insoluble in $\\text{NaOH}$. A tertiary amine forms no stable sulfonamide and dissolves only upon acidification with $\\text{HCl}$.\nThe other options swap the solubility behavior of primary and secondary sulfonamides or misstate tertiary amine reactivity.",
+    "difficulty": "medium",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "Shriner's Systematic Identification of Organic Compounds: Hinsberg Test",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-096",
+    "question": "How do carbonate ($\\text{CO}_3^{2-}$) and bicarbonate ($\\text{HCO}_3^-$) ions behave differently when treated with cold aqueous magnesium sulfate ($\\text{MgSO}_4$) solution?",
+    "options": [
+      "Bicarbonate gives an immediate white precipitate, whereas carbonate precipitates only after boiling",
+      "Both ions evolve carbon dioxide gas vigorously without forming any precipitate",
+      "Carbonate forms a deep blue complex, whereas bicarbonate yields a black sulfide precipitate",
+      "Carbonate gives an immediate white precipitate, whereas bicarbonate precipitates only upon boiling"
+    ],
+    "answer": 3,
+    "explanation": "Carbonate ($\\text{CO}_3^{2-}$) reacts immediately with cold $\\text{MgSO}_4$ to form an insoluble white precipitate of magnesium carbonate ($\\text{MgCO}_3$). Bicarbonate ($\\text{HCO}_3^-$) forms soluble $\\text{Mg(HCO}_3)_2$ in the cold and yields a white precipitate only upon boiling, which decomposes $\\text{HCO}_3^-$ into $\\text{CO}_3^{2-}$ and $\\text{CO}_2$.\nReversing the two ions swaps their solubility behavior, and neither forms a blue or black sulfide precipitate.",
+    "difficulty": "medium",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "Vogel's Qualitative Inorganic Analysis: Anion Identification",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-097",
+    "question": "How do the biuret test and the ninhydrin test differ in chemical specificity and color observations for proteins and amino acids?",
+    "options": [
+      "Biuret detects $\\ge 2$ peptide bonds (violet $\\text{Cu}^{2+}$ complex); ninhydrin detects free $\\alpha$-amino acids (purple, or yellow for proline)",
+      "Biuret detects free $\\alpha$-amino acids (violet complex); ninhydrin detects only aromatic rings (yellow nitration product)",
+      "Biuret detects disulfide bonds (black $\\text{PbS}$); ninhydrin detects peptide bonds exclusively (blue-violet complex)",
+      "Biuret detects reducing sugars (brick-red $\\text{Cu}_2\\text{O}$); ninhydrin detects free sulfhydryl groups (red nitroprusside complex)"
+    ],
+    "answer": 0,
+    "explanation": "The biuret test uses alkaline $\\text{CuSO}_4$ to chelate molecules containing at least two peptide bonds (proteins and polypeptides, not free amino acids), producing a violet complex. Ninhydrin reacts with free $\\alpha$-amino acids to produce Ruhemann's purple, except secondary amines such as proline and hydroxyproline, which yield a yellow adduct.\nAromatic ring nitration is the xanthoproteic test, black $\\text{PbS}$ is the sulfur/cysteine test, and brick-red $\\text{Cu}_2\\text{O}$ is Benedict's/Fehling's test.",
+    "difficulty": "medium",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "Harper's Illustrated Biochemistry / Pharmaceutical Analysis: Protein & Amino Acid Tests",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-098",
+    "question": "What chemical reaction sequence produces the characteristic violet ring at the liquid junction in Molisch's test for carbohydrates?",
+    "options": [
+      "Alkaline $\\text{Cu}^{2+}$ oxidation of the anomeric carbon to a carboxylate with $\\text{Cu}_2\\text{O}$ precipitation",
+      "Acid-catalyzed dehydration of sugars to furfural or 5-HMF, followed by condensation with $\\alpha$-naphthol",
+      "Iodine intercalation into helical amylose chains to form a blue-violet charge-transfer complex",
+      "Nitration of hexose hydroxyls by nitric acid to yield a yellow-violet picrate derivative"
+    ],
+    "answer": 1,
+    "explanation": "In Molisch's test, concentrated $\\text{H}_2\\text{SO}_4$ hydrolyzes glycosidic bonds and dehydrates pentoses to furfural and hexoses to 5-hydroxymethylfurfural (5-HMF). These furan aldehydes then condense with $\\alpha$-naphthol at the interface to form a purple-violet ring, making Molisch's test positive for virtually all carbohydrates.\nAlkaline $\\text{Cu}^{2+}$ reduction describes Benedict's/Fehling's test, and iodine intercalation describes the starch-iodine test.",
+    "difficulty": "medium",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "Vogel's Textbook of Practical Organic Chemistry: Carbohydrate Tests",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-099",
+    "question": "In classical qualitative inorganic analysis, how are Group II cations ($\\text{Hg}^{2+}, \\text{Pb}^{2+}, \\text{Bi}^{3+}, \\text{Cu}^{2+}, \\text{Cd}^{2+}, \\text{As}^{3+}, \\text{Sb}^{3+}, \\text{Sn}^{2+}$) precipitated and subdivided into Group IIA and Group IIB?",
+    "options": [
+      "Precipitated with dilute $\\text{HCl}$, then separated with hot water into soluble $\\text{PbCl}_2$ and insoluble $\\text{AgCl}$",
+      "Precipitated with $\\text{NH}_4\\text{OH}/\\text{NH}_4\\text{Cl}$, then separated with $\\text{NaOH}/\\text{H}_2\\text{O}_2$ into amphoteric hydroxides",
+      "Precipitated with $\\text{H}_2\\text{S}$ in $0.3\\text{ M HCl}$, then separated with yellow $(\\text{NH}_4)_2\\text{S}_x$ into insoluble IIA and soluble IIB",
+      "Precipitated with $(\\text{NH}_4)_2\\text{CO}_3$, then separated with acetic acid and $\\text{K}_2\\text{CrO}_4$ into chromate salts"
+    ],
+    "answer": 2,
+    "explanation": "Group II cations precipitate as acid-insoluble sulfides when treated with $\\text{H}_2\\text{S}$ in $0.3\\text{ M HCl}$ (suppressing $[\\text{S}^{2-}]$ so Group IV sulfides remain dissolved). Treatment with yellow ammonium sulfide, $(\\text{NH}_4)_2\\text{S}_x$, leaves the copper subgroup (Group IIA: $\\text{HgS}, \\text{PbS}, \\text{Bi}_2\\text{S}_3, \\text{CuS}, \\text{CdS}$) insoluble while dissolving the arsenic/tin subgroup (Group IIB: $\\text{As}, \\text{Sb}, \\text{Sn}$) as soluble thioanions.\nDilute $\\text{HCl}$ precipitates Group I, $\\text{NH}_4\\text{OH}/\\text{NH}_4\\text{Cl}$ precipitates Group III, and $(\\text{NH}_4)_2\\text{CO}_3$ precipitates Group V.",
+    "difficulty": "hard",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "Vogel's Qualitative Inorganic Analysis: Group II Cation Separation",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pchem-b01-100",
+    "question": "What reaction sequence explains the positive burgundy-violet color observed in the hydroxamic acid test for carboxylic acid esters and lactones?",
+    "options": [
+      "Ester hydrolysis in $\\text{H}_2\\text{SO}_4$ followed by $\\text{KMnO}_4$ oxidation to a purple manganate ester",
+      "Direct $\\text{FeCl}_3$ coordination to the intact ester carbonyl oxygen in neutral ethanol",
+      "Acidic decarboxylation of the ester to an alkane, followed by diazotization with $\\text{NaNO}_2$",
+      "Alkaline reaction with hydroxylamine to form a hydroxamic acid that chelates $\\text{Fe}^{3+}$ in dilute $\\text{HCl}$"
+    ],
+    "answer": 3,
+    "explanation": "In the hydroxamic acid test, an ester or lactone undergoes nucleophilic acyl substitution with hydroxylamine ($\\text{NH}_2\\text{OH}$) in alkaline solution to yield a hydroxamic acid ($\\text{R–CONHOH}$). Upon acidification with dilute $\\text{HCl}$ and addition of $\\text{FeCl}_3$, the hydroxamic acid chelates $\\text{Fe}^{3+}$ to form a deeply colored burgundy or red-violet ferric hydroxamate complex.\nIntact esters do not give this color directly with $\\text{FeCl}_3$ without prior conversion to a hydroxamic acid.",
+    "difficulty": "hard",
+    "topic": "Qualitative analysis, ion tests and compendial limit tests",
+    "reference": "Shriner's Systematic Identification of Organic Compounds: Hydroxamic Acid Test",
+    "category": "theory",
+    "math": true
+  }
+]
