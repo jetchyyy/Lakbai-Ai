@@ -20,11 +20,11 @@ def pcog_b01_062():
 
 
 def pcog_b01_071():
-    # Modern P/O: NADH = 2.5, FADH2 = 1.5; G3P shuttle converts 2 cytosolic NADH -> 2 FADH2
-    glycolysis = 2.0 + 2.0 * 1.5
-    pdh = 2.0 * 2.5
-    tca = 6.0 * 2.5 + 2.0 * 1.5 + 2.0
-    return glycolysis + pdh + tca
+    # Modern P/O: NADH = 2.5, FADH2 = 1.5; 2 mol lactate via LDH (G3P shuttle), PDH, TCA
+    ldh_g3p = 1.5
+    pdh = 2.5
+    tca = 3.0 * 2.5 + 1.5 + 1.0
+    return 2.0 * (ldh_g3p + pdh + tca)
 
 
 def pcog_b01_074():
@@ -36,7 +36,7 @@ def pcog_b01_074():
 
 
 def pcog_b01_082():
-    carbons = 14
+    carbons = 12
     acetyl_coa = carbons // 2
     cycles = acetyl_coa - 1
     return cycles * (2.5 + 1.5) + acetyl_coa * 10.0 - 2.0
