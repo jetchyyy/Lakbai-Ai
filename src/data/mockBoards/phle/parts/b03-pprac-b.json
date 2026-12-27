@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "pprac-b03-051",
+    "question": "A patient with acute kidney injury presents with a serum potassium of $6.8\\text{ mEq/L}$ and peaked T waves with widened QRS complexes on ECG. Which sequence of interventions correctly prioritizes immediate cardiac stabilization, intracellular potassium shift, and total-body potassium elimination?",
+    "options": [
+      "Oral sodium zirconium cyclosilicate first, then IV furosemide, and finally IV calcium gluconate",
+      "IV regular insulin with dextrose first, then oral patiromer, and finally IV calcium gluconate",
+      "IV calcium gluconate first, then IV insulin with dextrose, and finally loop diuretics or dialysis",
+      "IV sodium bicarbonate first, then nebulized albuterol, and finally intramuscular calcium chloride"
+    ],
+    "answer": 2,
+    "explanation": "When severe hyperkalemia ($\\text{K}^+ = 6.8\\text{ mEq/L}$) is accompanied by ECG changes, the immediate first step is IV calcium gluconate to stabilize the cardiac myocyte membrane threshold within $1\\text{–}3\\text{ minutes}$ (without lowering serum $\\text{K}^+$). Next, IV regular insulin with dextrose (plus nebulized albuterol as an adjunct) shifts potassium intracellularly within $15\\text{–}30\\text{ minutes}$. Finally, loop diuretics, potassium binders, or hemodialysis remove excess potassium from the body.\nOral potassium binders act too slowly to prevent arrhythmias in acute ECG-positive hyperkalemia. Insulin lowers serum $\\text{K}^+$ but does not immediately protect the myocardium. Calcium chloride is a vesicant given IV via central access, never intramuscularly, and sodium bicarbonate alone is unreliable without metabolic acidosis.",
+    "difficulty": "medium",
+    "topic": "Clinical pharmacotherapy and medication therapy management",
+    "reference": "KDIGO & AHA Guidelines for Acute Hyperkalemia Management",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-052",
+    "question": "A $75\\text{ kg}$ patient receives vancomycin $1{,}250\\text{ mg}$ IV infused over $1\\text{ h}$ every $12\\text{ h}$, with measured serum concentrations of $C_1 = 28.0\\text{ mg/L}$ at $t = 2\\text{ h}$ and $C_2 = 11.0\\text{ mg/L}$ at $t = 10\\text{ h}$ after the start of infusion, as shown in the one-compartment plot. Using first-order elimination ($k_e = \\frac{\\ln(C_1/C_2)}{t_2 - t_1}$), what is the predicted $12$-hour trough concentration ($C_{\\text{min}}$) at $t = 12\\text{ h}$?",
+    "options": [
+      "$8.71\\text{ mg/L}$",
+      "$6.75\\text{ mg/L}$",
+      "$9.42\\text{ mg/L}$",
+      "$7.85\\text{ mg/L}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $C_1 = 28.0\\text{ mg/L}$ at $t_1 = 2\\text{ h}$, $C_2 = 11.0\\text{ mg/L}$ at $t_2 = 10\\text{ h}$, target $t = 12\\text{ h}$\nFormula: $k_e = \\dfrac{\\ln(C_1/C_2)}{t_2 - t_1}$; $t_{1/2} = \\dfrac{0.693}{k_e}$; $C_{12} = C_2 \\cdot e^{-k_e(12 - 10)}$\nSubstitution: $k_e = \\dfrac{\\ln(28.0/11.0)}{10 - 2} = 0.1168\\text{ h}^{-1}$ ($t_{1/2} = 5.93\\text{ h}$); $C_{12} = 11.0 \\cdot e^{-0.1168 \\times 2}$\nAnswer: $8.71\\text{ mg/L}$\n$6.75\\text{ mg/L}$ extrapolates linearly using the average slope $(28.0 - 11.0)/8 = 2.125\\text{ mg/L/h}$ over $2\\text{ h}$ ($11.0 - 4.25$). $9.42\\text{ mg/L}$ divides $\\ln(28.0/11.0)$ by $12\\text{ h}$ instead of $8\\text{ h}$ when computing $k_e$. $7.85\\text{ mg/L}$ uses $\\log_{10}$ instead of $\\ln$ or applies $3\\text{ h}$ of decay from $t = 10\\text{ h}$.",
+    "difficulty": "hard",
+    "topic": "Clinical pharmacotherapy and medication therapy management",
+    "reference": "ASHP/IDSA Vancomycin Therapeutic Monitoring Guidelines (Sawchuk-Zaske Method)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Vancomycin serum concentration-time profile after 1,250 mg IV over 1 h",
+      "xLabel": "Time after infusion start (h)",
+      "yLabel": "Serum concentration (mg/L)",
+      "series": [
+        {
+          "label": "Vancomycin",
+          "points": [
+            [1, 31.47],
+            [2, 28.0],
+            [4, 22.17],
+            [6, 17.56],
+            [8, 13.9],
+            [10, 11.0]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 2,
+          "y": 28.0,
+          "label": "C1: 28.0 mg/L"
+        },
+        {
+          "x": 10,
+          "y": 11.0,
+          "label": "C2: 11.0 mg/L"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pprac-b03-053",
+    "question": "A patient with end-stage renal disease ($\\text{CrCl} = 12\\text{ mL/min}$) receiving phenytoin $350\\text{ mg/day}$ has a measured total serum phenytoin of $9.5\\text{ mg/L}$ and a serum albumin of $2.2\\text{ g/dL}$. Using the modified Winter-Tozer equation for renal failure ($C_{\\text{corr}} = \\frac{C_{\\text{meas}}}{0.1 \\times \\text{Alb} + 0.1}$), what is the corrected phenytoin concentration?",
+    "options": [
+      "$17.6\\text{ mg/L}$",
+      "$22.6\\text{ mg/L}$",
+      "$29.7\\text{ mg/L}$",
+      "$43.2\\text{ mg/L}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $C_{\\text{meas}} = 9.5\\text{ mg/L}$, $\\text{Alb} = 2.2\\text{ g/dL}$, $\\text{CrCl} = 12\\text{ mL/min}$ ($< 20\\text{ mL/min}$)\nFormula: $C_{\\text{corr}} = \\dfrac{C_{\\text{meas}}}{0.1 \\times \\text{Alb} + 0.1}$\nSubstitution: $C_{\\text{corr}} = \\dfrac{9.5}{0.1(2.2) + 0.1} = \\dfrac{9.5}{0.32}$\nAnswer: $29.7\\text{ mg/L}$ ($29.69\\text{ mg/L}$)\n$17.6\\text{ mg/L}$ applies the normal-renal-function Winter-Tozer coefficient ($0.2 \\times 2.2 + 0.1 = 0.54$). $22.6\\text{ mg/L}$ uses $0.2$ as the unbound constant term ($0.1 \\times 2.2 + 0.2 = 0.42$). $43.2\\text{ mg/L}$ omits the $+ 0.1$ term in the denominator ($9.5 / 0.22$).",
+    "difficulty": "hard",
+    "topic": "Clinical pharmacotherapy and medication therapy management",
+    "reference": "Winter's Basic Clinical Pharmacokinetics: Modified Winter-Tozer Equation in Renal Failure",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-054",
+    "question": "Review the outpatient prescription shown for a $68$-year-old man with atrial fibrillation, hypertension, and BPH. After identifying that amiodarone inhibits warfarin metabolism (CYP2C9/CYP3A4) and naproxen adds major GI bleeding risk, the prescriber discontinues naproxen and orders a $40\\%$ empiric reduction in the current warfarin regimen. What is the patient's new weekly warfarin dose in $\\text{mg/week}$?",
+    "options": [
+      "$14.0\\text{ mg/week}$",
+      "$35.0\\text{ mg/week}$",
+      "$28.0\\text{ mg/week}$",
+      "$21.0\\text{ mg/week}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Current warfarin $= 5\\text{ mg}$ PO once daily $= 35\\text{ mg/week}$, empiric reduction $= 40\\%$\nFormula: $\\text{New weekly dose} = \\text{Current weekly dose} \\times (1 - 0.40)$\nSubstitution: $35.0 \\times 0.60$\nAnswer: $21.0\\text{ mg/week}$ ($3\\text{ mg/day}$)\n$14.0\\text{ mg/week}$ computes $40\\%$ of $35\\text{ mg}$ rather than subtracting $40\\%$ from $35\\text{ mg}$. $28.0\\text{ mg/week}$ applies only a $20\\%$ reduction. $35.0\\text{ mg/week}$ leaves the warfarin dose unadjusted despite concomitant amiodarone.",
+    "difficulty": "hard",
+    "topic": "Clinical pharmacotherapy and medication therapy management",
+    "reference": "CHEST Antithrombotic Guidelines & Lexicomp Drug Interactions (Warfarin-Amiodarone)",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "prescription",
+      "caption": "Outpatient prescription for a 68-year-old man with atrial fibrillation and BPH",
+      "kind": "rx",
+      "header": "QUEZON CITY CARDIOVASCULAR CLINIC",
+      "date": "2026-11-18",
+      "patient": "Roberto Navarro, 68 y/o M",
+      "rxLines": [
+        "Warfarin 5 mg Tablet #30 — Sig: 1 tab PO once daily",
+        "Amiodarone 200 mg Tablet #30 — Sig: 1 tab PO once daily",
+        "Tamsulosin 0.4 mg Capsule #30 — Sig: 1 cap PO at bedtime",
+        "Naproxen 500 mg Tablet #20 — Sig: 1 tab PO BID for knee pain"
+      ],
+      "prescriber": "Dr. Elena Bautista, MD",
+      "licenseNo": "0104521",
+      "ptrNo": "7823104"
+    }
+  },
+  {
+    "id": "pprac-b03-055",
+    "question": "A $60\\text{ kg}$ patient in cardiogenic shock is ordered a continuous dopamine infusion at $10\\text{ mcg/kg/min}$ using a premixed bag containing $400\\text{ mg}$ of dopamine in $250\\text{ mL}$ of $\\text{D}_5\\text{W}$. What volumetric pump rate in $\\text{mL/h}$ should be programmed?",
+    "options": [
+      "$11.3\\text{ mL/h}$",
+      "$45.0\\text{ mL/h}$",
+      "$22.5\\text{ mL/h}$",
+      "$36.0\\text{ mL/h}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\text{Weight} = 60\\text{ kg}$, $\\text{Dose} = 10\\text{ mcg/kg/min}$, $\\text{Bag} = 400\\text{ mg}$ in $250\\text{ mL}$\nFormula: $\\text{Rate (mL/h)} = \\dfrac{\\text{Dose (mcg/kg/min)} \\times \\text{Weight (kg)} \\times 60\\text{ min/h}}{\\text{Concentration (mcg/mL)}}$\nSubstitution: $\\text{Dose/h} = 10 \\times 60 \\times 60 = 36{,}000\\text{ mcg/h}$; $\\text{Conc} = \\dfrac{400{,}000\\text{ mcg}}{250\\text{ mL}} = 1{,}600\\text{ mcg/mL}$; $\\text{Rate} = \\dfrac{36{,}000}{1{,}600}$\nAnswer: $22.5\\text{ mL/h}$\n$11.3\\text{ mL/h}$ assumes a double-concentrated bag ($800\\text{ mg/250 mL}$). $45.0\\text{ mL/h}$ assumes a half-concentrated bag ($200\\text{ mg/250 mL}$). $36.0\\text{ mL/h}$ treats the hourly dose ($36\\text{ mg/h}$) as the flow rate using a $1\\text{ mg/mL}$ concentration.",
+    "difficulty": "hard",
+    "topic": "Clinical pharmacotherapy and medication therapy management",
+    "reference": "Ansel's Pharmaceutical Calculations: Critical Care IV Infusion Rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-056",
+    "question": "A patient stabilized on oral furosemide $80\\text{ mg}$ twice daily (oral bioavailability $F = 0.50$) is admitted with acute pulmonary edema and transitioned to intravenous furosemide. What is the bioequivalent intravenous dose (in $\\text{mg}$) per administration?",
+    "options": [
+      "$40\\text{ mg}$",
+      "$80\\text{ mg}$",
+      "$160\\text{ mg}$",
+      "$20\\text{ mg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\text{Oral dose} = 80\\text{ mg}$ per administration, $F_{\\text{PO}} = 0.50$, $F_{\\text{IV}} = 1.0$\nFormula: $\\text{IV dose} = \\text{Oral dose} \\times F_{\\text{PO}}$\nSubstitution: $80\\text{ mg} \\times 0.50$\nAnswer: $40\\text{ mg}$ per administration (a $2:1$ oral-to-IV conversion)\n$80\\text{ mg}$ assumes $100\\%$ oral bioavailability and doubles the systemic exposure. $160\\text{ mg}$ divides by $0.50$ instead of multiplying, which is the reverse IV-to-oral conversion. $20\\text{ mg}$ applies a $4:1$ conversion ratio instead of $2:1$.",
+    "difficulty": "hard",
+    "topic": "Clinical pharmacotherapy and medication therapy management",
+    "reference": "ACCF/AHA Heart Failure Guidelines: Loop Diuretic Bioavailability Conversion",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-057",
+    "question": "Three weeks after starting carbamazepine $400\\text{ mg}$ BID, a Filipino patient develops a generalized maculopapular rash, fever ($38.9\\,^\\circ\\text{C}$), facial edema, eosinophilia, and elevated hepatic transaminases. Which diagnosis, pharmacogenetic risk marker, and immediate action are most appropriate?",
+    "options": [
+      "Stevens-Johnson syndrome; screen for CYP2C9*3 and switch carbamazepine to full-dose phenytoin immediately",
+      "DRESS syndrome; note HLA-A*3101/HLA-B*1502 risk, stop carbamazepine, and start systemic corticosteroids",
+      "Type A dose-dependent toxicity; check serum carbamazepine level, halve the dose, and add oral antihistamines",
+      "Serum sickness-like reaction; continue carbamazepine with topical hydrocortisone and monitor liver enzymes weekly"
+    ],
+    "answer": 1,
+    "explanation": "Delayed onset ($2\\text{–}6\\text{ weeks}$) with fever, generalized rash, facial edema, eosinophilia, and internal organ involvement (transaminitis) is characteristic of Drug Reaction with Eosinophilia and Systemic Symptoms (DRESS). Carbamazepine hypersensitivity in Asian populations is strongly linked to HLA-B*1502 (SJS/TEN) and HLA-A*3101 (DRESS). Management requires immediate discontinuation of carbamazepine, supportive care, and systemic corticosteroids for visceral organ involvement.\nPhenytoin shares aromatic anticonvulsant cross-reactivity with carbamazepine and must be avoided. Dose reduction or continuing carbamazepine is dangerous in severe idiosyncratic Type B hypersensitivity.",
+    "difficulty": "hard",
+    "topic": "Clinical pharmacotherapy and medication therapy management",
+    "reference": "CPIC Guidelines for HLA Genotype and Carbamazepine & RegiSCAR DRESS Criteria",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-058",
+    "question": "A patient with COPD has experienced two moderate exacerbations requiring oral corticosteroids in the past year, has a blood eosinophil count of $350\\text{ cells/}\\mu\\text{L}$, and is classified as GOLD Group E. Which initial maintenance inhaler regimen is most appropriate?",
+    "options": [
+      "Inhaled corticosteroid (ICS) monotherapy daily with an as-needed short-acting $\\beta_2$-agonist",
+      "Triple therapy combining a LAMA, a LABA, and an inhaled corticosteroid in a single inhaler",
+      "Oral roflumilast monotherapy once daily without any inhaled maintenance bronchodilators",
+      "Oral sustained-release theophylline twice daily plus an as-needed short-acting muscarinic antagonist"
+    ],
+    "answer": 1,
+    "explanation": "Under GOLD guidelines, patients in Group E ($\\ge 2$ moderate exacerbations or $\\ge 1$ hospitalization in the past year) should start on LAMA + LABA, or single-inhaler triple therapy (LAMA + LABA + ICS) when blood eosinophils are $\\ge 300\\text{ cells/}\\mu\\text{L}$.\nICS monotherapy is never recommended in COPD because it increases pneumonia risk without adequate bronchodilation. Roflumilast is an add-on therapy for chronic bronchitis with severe airflow limitation and prior exacerbations on triple therapy, not initial monotherapy. Oral theophylline has a narrow therapeutic index and is not first-line.",
+    "difficulty": "hard",
+    "topic": "Clinical pharmacotherapy and medication therapy management",
+    "reference": "GOLD Global Strategy for the Diagnosis, Management, and Prevention of COPD",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-059",
+    "question": "In evidence-based pharmacotherapy, what does Number Needed to Harm (NNH) represent, and how should a clinician weigh it against Number Needed to Treat (NNT) when evaluating a preventive drug?",
+    "options": [
+      "Average number of patients treated for one additional adverse event; favored when NNT is smaller than NNH",
+      "Percentage of clinical trial participants who withdraw due to toxicity; favored when NNH is smaller than NNT",
+      "Ratio of fatal adverse events to total prescriptions dispensed; favored when NNT is equal to NNH",
+      "Total sample size required to achieve $80\\%$ statistical power; favored when NNT exceeds twice the NNH"
+    ],
+    "answer": 0,
+    "explanation": "Number Needed to Harm ($\\text{NNH} = 1 / \\text{ARI}$, where ARI is absolute risk increase) is the average number of patients who must be exposed to an intervention over a defined period for one additional patient to experience an adverse event. For a favorable benefit-to-risk profile in preventive therapy (assuming comparable event severity), NNT should be meaningfully smaller than NNH (fewer patients need treatment to prevent one bad outcome than to cause one harm).\nNNH is not a dropout percentage, a fatal-event ratio, or a sample-size power calculation, and having NNH smaller than NNT indicates harm occurs more frequently than benefit.",
+    "difficulty": "easy",
+    "topic": "Drug information, literature evaluation and pharmacovigilance",
+    "reference": "Malone Drug Information: A Guide for Pharmacists (Biostatistics & Risk Measures)",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-060",
+    "question": "In a randomized clinical trial of a PCSK9 inhibitor, major adverse cardiovascular events occurred in $9.8\\%$ of patients in the treatment group versus $11.3\\%$ of patients in the placebo group over the study period. Based on the Absolute Risk Reduction (ARR), what is the Number Needed to Treat (NNT)?",
+    "options": [
+      "$13.3\\text{ patients}$",
+      "$88.5\\text{ patients}$",
+      "$66.7\\text{ patients}$",
+      "$10.2\\text{ patients}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\text{CER (placebo)} = 11.3\\% = 0.113$, $\\text{EER (treatment)} = 9.8\\% = 0.098$\nFormula: $\\text{ARR} = \\text{CER} - \\text{EER}$; $\\text{NNT} = \\dfrac{1}{\\text{ARR}}$\nSubstitution: $\\text{ARR} = 0.113 - 0.098 = 0.015$ ($1.5\\%$); $\\text{NNT} = \\dfrac{1}{0.015}$\nAnswer: $66.7\\text{ patients}$ (relative risk reduction is $0.015 / 0.113 = 13.3\\%$)\n$13.3\\text{ patients}$ reports the Relative Risk Reduction percentage ($13.3\\%$) as NNT. $88.5\\text{ patients}$ takes $1 / 0.0113$ using the placebo rate alone divided by $10$. $10.2\\text{ patients}$ takes the reciprocal of the treatment event rate ($1 / 0.098$).",
+    "difficulty": "medium",
+    "topic": "Drug information, literature evaluation and pharmacovigilance",
+    "reference": "Clinical Epidemiology: Absolute Risk Reduction and Number Needed to Treat",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-061",
+    "question": "A rapid antigen test for influenza has $80\\%$ sensitivity and $95\\%$ specificity when used in a population of $1{,}000$ patients with a $10\\%$ disease prevalence. What is the Positive Predictive Value (PPV) of the test in this population?",
+    "options": [
+      "$80.0\\%$",
+      "$64.0\\%$",
+      "$97.7\\%$",
+      "$36.0\\%$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $N = 1{,}000$, prevalence $= 10\\%$, sensitivity $= 80\\%$, specificity $= 95\\%$\nFormula: $\\text{TP} = \\text{Diseased} \\times \\text{Sens}$; $\\text{FP} = \\text{Healthy} \\times (1 - \\text{Spec})$; $\\text{PPV} = \\dfrac{\\text{TP}}{\\text{TP} + \\text{FP}} \\times 100\\%$\nSubstitution: $\\text{Diseased} = 100$, $\\text{Healthy} = 900$; $\\text{TP} = 100 \\times 0.80 = 80$, $\\text{FP} = 900 \\times 0.05 = 45$; $\\text{PPV} = \\dfrac{80}{80 + 45} \\times 100\\%$\nAnswer: $64.0\\%$\n$80.0\\%$ confuses sensitivity with PPV. $97.7\\%$ is the Negative Predictive Value ($855 / 875$). $36.0\\%$ is the false discovery rate ($\\text{FP} / (\\text{TP} + \\text{FP}) = 45 / 125$).",
+    "difficulty": "medium",
+    "topic": "Drug information, literature evaluation and pharmacovigilance",
+    "reference": "Clinical Biostatistics: Diagnostic Test Performance & Predictive Values",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-062",
+    "question": "A large randomized trial reports that a new antihypertensive lowers systolic blood pressure by $1.8\\text{ mmHg}$ more than placebo ($p = 0.002$), whereas the minimal clinically important difference (MCID) is $5.0\\text{ mmHg}$. How should a pharmacist interpret this finding?",
+    "options": [
+      "The difference is clinically significant because a $p$-value below $0.05$ guarantees a large patient benefit",
+      "The difference is statistically significant ($p < 0.05$) but not clinically significant, being below the MCID",
+      "The difference is neither statistically nor clinically significant because small effect sizes invalidate the $p$-value",
+      "The difference is clinically significant but not statistically significant due to excessive sample size"
+    ],
+    "answer": 1,
+    "explanation": "Statistical significance ($p < 0.05$) indicates that an observed difference is unlikely due to random chance alone, which can occur even for tiny effects when a trial has a very large sample size. Clinical significance evaluates whether the magnitude of benefit reaches the minimal clinically important difference (MCID) needed to meaningfully improve patient outcomes; here, $1.8\\text{ mmHg} < 5.0\\text{ mmHg}$ is statistically significant but not clinically meaningful.\nA low $p$-value does not measure effect size or clinical importance, and large sample sizes increase power to detect small differences rather than making results statistically nonsignificant.",
+    "difficulty": "medium",
+    "topic": "Drug information, literature evaluation and pharmacovigilance",
+    "reference": "Malone Drug Information: Statistical vs. Clinical Significance in Literature Evaluation",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-063",
+    "question": "Examine the receiver operating characteristic (ROC) plot comparing two sepsis biomarkers: Test A ($\\text{AUC} = 0.89$) and Test B ($\\text{AUC} = 0.71$). Test A demonstrates superior overall discrimination, and its optimal cutoff maximizes the Youden index ($J = \\text{Sensitivity} + \\text{Specificity} - 1$) at $(1 - \\text{Specificity} = 0.14,\\ \\text{Sensitivity} = 0.84)$. What is the Youden index ($J$) at this optimal cutoff?",
+    "options": [
+      "$0.70$",
+      "$0.84$",
+      "$0.86$",
+      "$0.98$"
+    ],
+    "answer": 0,
+    "explanation": "Given: At optimal cutoff for Test A, $1 - \\text{Specificity} = 0.14$ (so $\\text{Specificity} = 0.86$) and $\\text{Sensitivity} = 0.84$\nFormula: $J = \\text{Sensitivity} + \\text{Specificity} - 1$\nSubstitution: $J = 0.84 + 0.86 - 1$\nAnswer: $0.70$\n$0.84$ reports sensitivity alone without subtracting the false-positive rate. $0.86$ reports specificity ($1 - 0.14$) alone. $0.98$ adds $0.84 + 0.14$ instead of using specificity.",
+    "difficulty": "hard",
+    "topic": "Drug information, literature evaluation and pharmacovigilance",
+    "reference": "Clinical Epidemiology: ROC Curves, AUC, and Youden Index",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "ROC curves comparing Sepsis Biomarker Test A (AUC = 0.89) and Test B (AUC = 0.71)",
+      "xLabel": "1 - Specificity (False Positive Rate)",
+      "yLabel": "Sensitivity (True Positive Rate)",
+      "series": [
+        {
+          "label": "Test A (AUC = 0.89)",
+          "points": [
+            [0.0, 0.0],
+            [0.04, 0.55],
+            [0.14, 0.84],
+            [0.3, 0.93],
+            [0.6, 0.98],
+            [1.0, 1.0]
+          ]
+        },
+        {
+          "label": "Test B (AUC = 0.71)",
+          "points": [
+            [0.0, 0.0],
+            [0.1, 0.35],
+            [0.25, 0.58],
+            [0.5, 0.78],
+            [0.75, 0.9],
+            [1.0, 1.0]
+          ]
+        },
+        {
+          "label": "No discrimination (AUC = 0.50)",
+          "points": [
+            [0.0, 0.0],
+            [1.0, 1.0]
+          ],
+          "dashed": true
+        }
+      ],
+      "marks": [
+        {
+          "x": 0.14,
+          "y": 0.84,
+          "label": "Optimal Test A (0.14, 0.84)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pprac-b03-064",
+    "question": "In a case-control study investigating fluoroquinolone-associated aortic aneurysm, $36$ of $120$ cases were exposed to a fluoroquinolone compared with $24$ of $240$ controls. What is the Odds Ratio ($\\text{OR}$) for fluoroquinolone exposure among cases versus controls?",
+    "options": [
+      "$3.00$",
+      "$1.50$",
+      "$0.26$",
+      "$3.86$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Cases exposed $a = 36$, unexposed $c = 120 - 36 = 84$; Controls exposed $b = 24$, unexposed $d = 240 - 24 = 216$\nFormula: $\\text{OR} = \\dfrac{a \\cdot d}{b \\cdot c}$\nSubstitution: $\\text{OR} = \\dfrac{36 \\times 216}{24 \\times 84} = \\dfrac{7{,}776}{2{,}016}$\nAnswer: $3.86$ ($3.857$, indicating nearly $4$-fold higher odds of exposure among cases)\n$3.00$ computes the ratio of exposure proportions $(36/120) / (24/240)$ instead of the cross-product odds ratio. $1.50$ divides raw exposed counts ($36 / 24$) without accounting for unexposed totals. $0.26$ inverts the odds ratio ($b c / a d$).",
+    "difficulty": "hard",
+    "topic": "Drug information, literature evaluation and pharmacovigilance",
+    "reference": "Pharmacoepidemiology: Case-Control Study Odds Ratio",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-065",
+    "question": "The funnel plot shown displays $14$ antiemetic trials ($\\ln \\text{OR}$ vs. standard error) with a pooled $\\ln \\text{OR} = +0.42$ ($\\text{OR} = 1.52$) and marked bottom-left asymmetry where small null or negative trials are missing, suggesting publication bias (Egger's test $p = 0.012$). After Duval and Tweedie trim-and-fill imputation of $4$ missing small studies on the bottom-left, the adjusted pooled $\\ln \\text{OR}$ shifts to $+0.25$. What is the trim-and-fill adjusted pooled Odds Ratio ($\\text{OR} = e^{\\ln \\text{OR}}$)?",
+    "options": [
+      "$1.52$",
+      "$1.95$",
+      "$0.78$",
+      "$1.28$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Adjusted pooled $\\ln(\\text{OR}) = +0.25$ after trim-and-fill correction for publication bias\nFormula: $\\text{OR} = e^{\\ln(\\text{OR})}$\nSubstitution: $\\text{OR} = e^{0.25}$\nAnswer: $1.28$ ($1.284$)\n$1.52$ is the unadjusted pooled odds ratio ($e^{0.42}$) before trim-and-fill correction. $0.78$ uses a negative exponent ($e^{-0.25}$) instead of $+0.25$. $1.95$ sums the two log odds ratios ($e^{0.42 + 0.25}$) instead of using the adjusted value.",
+    "difficulty": "hard",
+    "topic": "Drug information, literature evaluation and pharmacovigilance",
+    "reference": "Cochrane Handbook: Funnel Plots, Egger's Test, and Trim-and-Fill Analysis",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Funnel plot of 14 antiemetic trials showing bottom-left asymmetry (missing small negative/null studies)",
+      "xLabel": "Log Odds Ratio, ln(OR)",
+      "yLabel": "Standard Error (SE)",
+      "series": [
+        {
+          "label": "Pooled ln(OR) = 0.42",
+          "points": [
+            [0.42, 0.0],
+            [0.42, 0.4]
+          ],
+          "dashed": true
+        },
+        {
+          "label": "Published trials (n = 14)",
+          "points": [
+            [0.39, 0.06],
+            [0.44, 0.07],
+            [0.36, 0.09],
+            [0.47, 0.1],
+            [0.33, 0.13],
+            [0.49, 0.14],
+            [0.54, 0.17],
+            [0.41, 0.18],
+            [0.6, 0.22],
+            [0.51, 0.24],
+            [0.68, 0.28],
+            [0.75, 0.31],
+            [0.64, 0.34],
+            [0.82, 0.37]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 0.42,
+          "y": 0.05,
+          "label": "Pooled ln(OR) = 0.42"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pprac-b03-066",
+    "question": "Under Philippine FDA pharmacovigilance regulations (DOH AO 2011-0009 and FDA Circular 2020-003), within how many calendar days must a Marketing Authorization Holder submit a serious unexpected suspected adverse drug reaction (SUSAR) report, and how do WHO-UMC and Naranjo causality assessments differ?",
+    "options": [
+      "Within 30 calendar days; WHO-UMC uses a weighted numerical score, whereas Naranjo uses qualitative clinical categories",
+      "Within 7 calendar days for all non-fatal ADRs; both WHO-UMC and Naranjo require laboratory rechallenge confirmation",
+      "Within 15 calendar days; WHO-UMC uses qualitative clinical judgment categories, whereas Naranjo uses a 10-question numerical score",
+      "Within 45 calendar days; WHO-UMC applies solely to biologics, whereas Naranjo applies solely to herbal supplements"
+    ],
+    "answer": 2,
+    "explanation": "Under Philippine FDA pharmacovigilance guidelines (RA 9711 Sec. 5; DOH AO 2011-0009; FDA Circular 2020-003), Marketing Authorization Holders must report serious unexpected adverse drug reactions (SUSARs) within $15\\text{ calendar days}$ of receipt. In causality assessment, the WHO-UMC system assigns qualitative clinical categories (Certain, Probable/Likely, Possible, Unlikely, Conditional/Unclassified, Unassessable), whereas the Naranjo algorithm uses a structured $10$-question numerical point scale ($\\ge 9$ Definite, $5\\text{–}8$ Probable, $1\\text{–}4$ Possible, $\\le 0$ Doubtful).\nThirty and $45\\text{ days}$ exceed the expedited $15$-day reporting window, and the other descriptions swap or mischaracterize the two causality tools.",
+    "difficulty": "hard",
+    "topic": "Drug information, literature evaluation and pharmacovigilance",
+    "reference": "PH-9711-03 (RA 9711 Sec. 5; DOH AO 2011-0009; FDA Circ. 2020-003) & WHO-UMC/Naranjo",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-067",
+    "question": "A dermatologic compounding formula calls for $4\\text{ apothecary drams}$ of salicylic acid. Using $1\\text{ dram (apothecary)} = 3.888\\text{ g}$, what mass in grams should be weighed?",
+    "options": [
+      "$7.09\\text{ g}$",
+      "$15.55\\text{ g}$",
+      "$113.40\\text{ g}$",
+      "$124.40\\text{ g}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $4\\text{ apothecary drams}$, $1\\text{ dram (apoth.)} = 3.888\\text{ g}$\nFormula: $\\text{Mass (g)} = \\text{drams} \\times 3.888\\text{ g/dram}$\nSubstitution: $4 \\times 3.888$\nAnswer: $15.55\\text{ g}$ ($15.552\\text{ g}$)\n$7.09\\text{ g}$ uses the avoirdupois dram ($1.772\\text{ g}$) instead of the apothecary dram. $113.40\\text{ g}$ multiplies by $28.35\\text{ g}$ (avoirdupois ounce). $124.40\\text{ g}$ multiplies by $31.1\\text{ g}$ (apothecary ounce).",
+    "difficulty": "easy",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Apothecary Weight Conversions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-068",
+    "question": "A compounding order requires $450\\text{ mL}$ of polyethylene glycol $400$ ($\\text{SG} = 1.13$) to be weighed on an electronic balance instead of measured by volume. What mass in grams is required?",
+    "options": [
+      "$398.2\\text{ g}$",
+      "$450.0\\text{ g}$",
+      "$585.0\\text{ g}$",
+      "$508.5\\text{ g}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 450\\text{ mL}$, $\\text{SG} = 1.13$\nFormula: $\\text{Mass (g)} = \\text{Volume (mL)} \\times \\text{SG}$\nSubstitution: $450 \\times 1.13$\nAnswer: $508.5\\text{ g}$\n$398.2\\text{ g}$ divides volume by specific gravity ($450 / 1.13$) instead of multiplying. $450.0\\text{ g}$ assumes a specific gravity of $1.00$. $585.0\\text{ g}$ uses $\\text{SG} = 1.30$ instead of $1.13$.",
+    "difficulty": "medium",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Specific Gravity and Weight-Volume Conversions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-069",
+    "question": "A $50\\text{ mL}$ pycnometer weighs $31.0\\text{ g}$ empty, $81.0\\text{ g}$ when filled with purified water, and $72.5\\text{ g}$ when filled with an organic solvent at $25\\,^\\circ\\text{C}$. What is the specific gravity of the organic solvent?",
+    "options": [
+      "$0.83$",
+      "$0.90$",
+      "$1.20$",
+      "$1.45$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $W_{\\text{empty}} = 31.0\\text{ g}$, $W_{\\text{water+pyc}} = 81.0\\text{ g}$, $W_{\\text{solvent+pyc}} = 72.5\\text{ g}$\nFormula: $\\text{SG} = \\dfrac{W_{\\text{solvent}} - W_{\\text{empty}}}{W_{\\text{water}} - W_{\\text{empty}}}$\nSubstitution: $\\text{SG} = \\dfrac{72.5 - 31.0}{81.0 - 31.0} = \\dfrac{41.5}{50.0}$\nAnswer: $0.83$\n$0.90$ divides the gross filled weights ($72.5 / 81.0$) without subtracting the tare weight of the pycnometer. $1.20$ inverts the ratio ($50.0 / 41.5$). $1.45$ divides the gross solvent weight ($72.5$) by the net water weight ($50.0$).",
+    "difficulty": "medium",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Pycnometer Specific Gravity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-070",
+    "question": "An $8$-year-old child requires an oral antibiotic whose usual adult dose is $500\\text{ mg}$. Using Young's rule ($\\text{Pediatric dose} = \\frac{\\text{Age (yr)}}{\\text{Age (yr)} + 12} \\times \\text{Adult dose}$), what is the calculated child's dose?",
+    "options": [
+      "$300\\text{ mg}$",
+      "$167\\text{ mg}$",
+      "$200\\text{ mg}$",
+      "$333\\text{ mg}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $\\text{Age} = 8\\text{ yr}$, $\\text{Adult dose} = 500\\text{ mg}$\nFormula: $\\text{Pediatric dose} = \\dfrac{\\text{Age}}{\\text{Age} + 12} \\times \\text{Adult dose}$\nSubstitution: $\\dfrac{8}{8 + 12} \\times 500 = \\dfrac{8}{20} \\times 500$\nAnswer: $200\\text{ mg}$\n$300\\text{ mg}$ uses $12 / (8 + 12)$ in the numerator instead of $8$. $167\\text{ mg}$ divides by $24$ ($8 / 24 \\times 500$). $333\\text{ mg}$ divides age by $12$ ($8 / 12 \\times 500$) without adding age to the denominator.",
+    "difficulty": "medium",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Young's Rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-071",
+    "question": "A child weighing $42\\text{ lb}$ is prescribed an oral medication whose usual adult dose is $300\\text{ mg}$. Using Clark's rule ($\\text{Pediatric dose} = \\frac{\\text{Weight (lb)}}{150} \\times \\text{Adult dose}$), what is the calculated pediatric dose?",
+    "options": [
+      "$38.2\\text{ mg}$",
+      "$84.0\\text{ mg}$",
+      "$105.0\\text{ mg}$",
+      "$180.0\\text{ mg}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\text{Weight} = 42\\text{ lb}$, $\\text{Adult dose} = 300\\text{ mg}$\nFormula: $\\text{Pediatric dose} = \\dfrac{\\text{Weight (lb)}}{150} \\times \\text{Adult dose}$\nSubstitution: $\\dfrac{42}{150} \\times 300$\nAnswer: $84.0\\text{ mg}$\n$38.2\\text{ mg}$ converts $42\\text{ lb}$ to kilograms ($19.09\\text{ kg}$) and still divides by $150\\text{ lb}$. $105.0\\text{ mg}$ divides by $120$ instead of $150$. $180.0\\text{ mg}$ divides $42\\text{ lb}$ by an adult reference weight of $70\\text{ kg}$ without unit conversion.",
+    "difficulty": "medium",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Clark's Rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-072",
+    "question": "A $120\\text{ mL}$ bottle of USP olive oil ($\\text{SG} = 0.91$) costs ₱$180.00$. What is the cost per $500\\text{ grams}$ of olive oil?",
+    "options": [
+      "₱$750.00$",
+      "₱$682.50$",
+      "₱$824.18$",
+      "₱$905.69$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $V = 120\\text{ mL}$, $\\text{SG} = 0.91$, $\\text{Cost} = \\text{₱}180.00$\nFormula: $\\text{Mass (g)} = V \\times \\text{SG}$; $\\text{Cost per 500 g} = \\dfrac{\\text{Cost}}{\\text{Mass (g)}} \\times 500$\nSubstitution: $\\text{Mass} = 120 \\times 0.91 = 109.2\\text{ g}$; $\\text{Cost per 500 g} = \\dfrac{180}{109.2} \\times 500$\nAnswer: ₱$824.18$\n₱$750.00$ computes the cost per $500\\text{ mL}$ ($180 / 120 \\times 500$) without applying specific gravity. ₱$682.50$ multiplies ₱$750.00$ by $0.91$ instead of dividing. ₱$905.69$ divides by $0.91$ twice ($750 / 0.91^2$).",
+    "difficulty": "medium",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Specific Gravity in Cost Calculations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-073",
+    "question": "A pharmacist must obtain $4\\text{ mg}$ of a potent powder on a prescription balance with a sensitivity requirement ($\\text{SR}$) of $6\\text{ mg}$ and a maximum permissible error of $4\\%$. Using the exact minimum weighable quantity ($\\text{MWQ}$) of active drug diluted with lactose so that a single $\\text{MWQ}$-sized aliquot contains $4\\text{ mg}$ of active drug, how many milligrams of lactose diluent are needed?",
+    "options": [
+      "$5{,}475\\text{ mg}$",
+      "$5{,}625\\text{ mg}$",
+      "$150\\text{ mg}$",
+      "$600\\text{ mg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $\\text{Desired dose} = 4\\text{ mg}$, $\\text{SR} = 6\\text{ mg}$, $\\text{Error} = 4\\% = 0.04$\nFormula: $\\text{MWQ} = \\dfrac{\\text{SR}}{\\text{Error}}$; $\\text{Total mass} = \\dfrac{\\text{MWQ}}{\\text{Desired dose}} \\times \\text{MWQ}$; $\\text{Lactose} = \\text{Total mass} - \\text{MWQ}$\nSubstitution: $\\text{MWQ} = \\dfrac{6}{0.04} = 150\\text{ mg}$; $\\text{Total mass} = \\dfrac{150}{4} \\times 150 = 5{,}625\\text{ mg}$; $\\text{Lactose} = 5{,}625 - 150$\nAnswer: $5{,}475\\text{ mg}$ ($150\\text{ mg}$ drug $+ 5{,}475\\text{ mg}$ lactose; a $150\\text{ mg}$ aliquot contains $4\\text{ mg}$)\n$5{,}625\\text{ mg}$ is the total trituration mass rather than the lactose diluent alone. $150\\text{ mg}$ is only the minimum weighable quantity. $600\\text{ mg}$ multiplies $150$ by $4$ instead of $150 / 4$.",
+    "difficulty": "hard",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Aliquot Method of Weighing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-074",
+    "question": "A pediatric patient (height $115\\text{ cm}$, weight $22\\text{ kg}$) is prescribed oral methotrexate $15\\text{ mg/m}^2$ once weekly. Using the Mosteller formula ($\\text{BSA} = \\sqrt{\\frac{\\text{Height (cm)} \\times \\text{Weight (kg)}}{3{,}600}}$), what is the weekly methotrexate dose in milligrams?",
+    "options": [
+      "$10.5\\text{ mg}$",
+      "$12.6\\text{ mg}$",
+      "$13.8\\text{ mg}$",
+      "$7.3\\text{ mg}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $\\text{Height} = 115\\text{ cm}$, $\\text{Weight} = 22\\text{ kg}$, regimen $= 15\\text{ mg/m}^2$\nFormula: $\\text{BSA} = \\sqrt{\\dfrac{\\text{Ht} \\times \\text{Wt}}{3{,}600}}$; $\\text{Dose} = \\text{BSA} \\times 15\\text{ mg/m}^2$\nSubstitution: $\\text{BSA} = \\sqrt{\\dfrac{115 \\times 22}{3{,}600}} = \\sqrt{0.7028} = 0.8383\\text{ m}^2$; $\\text{Dose} = 0.8383 \\times 15$\nAnswer: $12.6\\text{ mg}$ ($12.57\\text{ mg}$)\n$10.5\\text{ mg}$ omits the square root in the Mosteller formula ($0.7028 \\times 15$). $13.8\\text{ mg}$ divides by $3{,}000$ instead of $3{,}600$ inside the square root. $7.3\\text{ mg}$ divides the calculated dose by the adult reference BSA of $1.73\\text{ m}^2$.",
+    "difficulty": "hard",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Mosteller BSA Dosing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-075",
+    "question": "Examine the compounding prescription shown calling for $120\\text{ mL}$ of an oral vehicle composed of $25\\text{ mL}$ glycerin ($\\text{SG} = 1.25$), $35\\text{ mL}$ sorbitol $70\\%$ ($\\text{SG} = 1.30$), and $60\\text{ mL}$ purified water ($\\text{SG} = 1.00$). Assuming no volume contraction upon mixing, what is the composite specific gravity of the final $120\\text{ mL}$ vehicle?",
+    "options": [
+      "$1.18$",
+      "$1.12$",
+      "$1.14$",
+      "$0.88$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $25\\text{ mL}$ glycerin ($\\text{SG} = 1.25$), $35\\text{ mL}$ sorbitol $70\\%$ ($\\text{SG} = 1.30$), $60\\text{ mL}$ water ($\\text{SG} = 1.00$)\nFormula: $\\text{SG}_{\\text{mix}} = \\dfrac{\\sum (V_i \\times \\text{SG}_i)}{\\sum V_i}$\nSubstitution: $\\text{Mass} = (25 \\times 1.25) + (35 \\times 1.30) + (60 \\times 1.00) = 31.25 + 45.50 + 60.00 = 136.75\\text{ g}$; $\\text{SG}_{\\text{mix}} = \\dfrac{136.75}{120}$\nAnswer: $1.14$ ($1.1396$)\n$1.18$ takes the unweighted arithmetic mean of the three specific gravities ($(1.25 + 1.30 + 1.00) / 3$). $1.12$ uses $\\text{SG} = 1.25$ for sorbitol or miscomputes the glycerin mass. $0.88$ inverts the ratio ($120 / 136.75$).",
+    "difficulty": "hard",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Specific Gravity of Mixtures",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "prescription",
+      "caption": "Compounding formula for 120 mL oral liquid vehicle",
+      "kind": "rx",
+      "header": "ST. LUKE'S COMPOUNDING PHARMACY",
+      "date": "2026-11-20",
+      "patient": "Pediatric Oral Vehicle Stock #12",
+      "rxLines": [
+        "Glycerin USP (SG 1.25) ............ 25 mL",
+        "Sorbitol 70% Solution (SG 1.30) .... 35 mL",
+        "Purified Water USP (SG 1.00) ....... 60 mL",
+        "M. ft. sol. 120 mL (assume no volume contraction)"
+      ],
+      "prescriber": "Dr. Liza Villanueva, MD",
+      "licenseNo": "0112890",
+      "ptrNo": "8104552"
+    }
+  },
+  {
+    "id": "pprac-b03-076",
+    "question": "A solid piece of wax weighs $18.0\\text{ g}$ in air. A sinker alone weighs $25.0\\text{ g}$ when submerged in purified water, and the wax attached to the sinker weighs $21.0\\text{ g}$ when both are submerged in water. What is the specific gravity of the wax?",
+    "options": [
+      "$0.72$",
+      "$0.82$",
+      "$0.86$",
+      "$1.22$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $W_{\\text{wax, air}} = 18.0\\text{ g}$, $W_{\\text{sinker, water}} = 25.0\\text{ g}$, $W_{\\text{wax+sinker, water}} = 21.0\\text{ g}$\nFormula: $W_{\\text{displaced water}} = W_{\\text{wax, air}} + W_{\\text{sinker, water}} - W_{\\text{wax+sinker, water}}$; $\\text{SG} = \\dfrac{W_{\\text{wax, air}}}{W_{\\text{displaced water}}}$\nSubstitution: $W_{\\text{displaced water}} = 18.0 + 25.0 - 21.0 = 22.0\\text{ g}$; $\\text{SG} = \\dfrac{18.0}{22.0}$\nAnswer: $0.82$ ($0.818$)\n$0.72$ divides $18.0$ by the sinker's weight in water ($25.0$). $0.86$ divides $18.0$ by the combined submerged weight ($21.0$). $1.22$ inverts the ratio ($22.0 / 18.0$).",
+    "difficulty": "hard",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Specific Gravity of Solids Lighter than Water",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-077",
+    "question": "A $100\\text{ mL}$ IV bag contains $200\\text{ mg}$ of drug. A pharmacist withdraws $15\\text{ mL}$ of this solution, dilutes it to $60\\text{ mL}$ with $\\text{D}_5\\text{W}$, and administers $10\\text{ mL}$ of the second solution to a $50\\text{ kg}$ patient. What dose did the patient receive in $\\text{mcg/kg}$?",
+    "options": [
+      "$100.0\\text{ mcg/kg}$",
+      "$400.0\\text{ mcg/kg}$",
+      "$25.0\\text{ mcg/kg}$",
+      "$600.0\\text{ mcg/kg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: Bag $= 200\\text{ mg}/100\\text{ mL}$, aliquot $1 = 15\\text{ mL}$ diluted to $60\\text{ mL}$, aliquot $2 = 10\\text{ mL}$, weight $= 50\\text{ kg}$\nFormula: $C_1 = \\dfrac{200\\text{ mg}}{100\\text{ mL}}$; $C_2 = \\dfrac{C_1 \\times 15}{60}$; $\\text{Dose (mcg/kg)} = \\dfrac{C_2 \\times 10 \\times 1{,}000}{50}$\nSubstitution: $C_1 = 2.0\\text{ mg/mL}$; $C_2 = \\dfrac{2.0 \\times 15}{60} = 0.5\\text{ mg/mL}$; $\\text{Dose} = \\dfrac{0.5 \\times 10 \\times 1{,}000}{50}$\nAnswer: $100.0\\text{ mcg/kg}$ ($5.0\\text{ mg}$ total)\n$400.0\\text{ mcg/kg}$ omits the second dilution to $60\\text{ mL}$ ($10 \\times 2{,}000 / 50$). $25.0\\text{ mcg/kg}$ divides by $4$ twice. $600.0\\text{ mcg/kg}$ administers the entire $30\\text{ mg}$ from the $15\\text{ mL}$ aliquot rather than $10\\text{ mL}$ of the $60\\text{ mL}$ dilution.",
+    "difficulty": "hard",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Serial Dilutions and Weight-Based Dosing",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-078",
+    "question": "A transdermal clonidine patch is labeled to deliver $0.2\\text{ mg/day}$ continuously for $7\\text{ days}$. If the patch actually contains $5.0\\text{ mg}$ of clonidine to maintain the zero-order concentration gradient, what percentage of the total drug remains in the patch after $7\\text{ days}$ of use?",
+    "options": [
+      "$28.0\\%$",
+      "$96.0\\%$",
+      "$72.0\\%$",
+      "$60.0\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Delivery rate $= 0.2\\text{ mg/day}$, duration $= 7\\text{ days}$, initial content $= 5.0\\text{ mg}$\nFormula: $\\text{Remaining (\\%)} = \\dfrac{\\text{Initial} - (\\text{Rate} \\times \\text{Days})}{\\text{Initial}} \\times 100\\%$\nSubstitution: $\\text{Delivered} = 0.2 \\times 7 = 1.4\\text{ mg}$; $\\text{Remaining} = \\dfrac{5.0 - 1.4}{5.0} \\times 100\\% = \\dfrac{3.6}{5.0} \\times 100\\%$\nAnswer: $72.0\\%$ ($3.6\\text{ mg}$ residual clonidine, which is why used patches must be folded and disposed of safely)\n$28.0\\%$ is the percentage of drug delivered ($1.4 / 5.0$) rather than remaining. $96.0\\%$ subtracts only $1\\text{ day}$ of delivery ($0.2\\text{ mg}$). $60.0\\%$ assumes $2.0\\text{ mg}$ was delivered.",
+    "difficulty": "hard",
+    "topic": "Systems of measurement, density, specific gravity and dosage",
+    "reference": "Ansel's Pharmaceutical Calculations: Transdermal Delivery Systems",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-079",
+    "question": "A $0.04\\%\\text{ w/v}$ benzalkonium chloride antiseptic solution is expressed as a ratio strength of $1:X\\text{ w/v}$. What is the value of $X$?",
+    "options": [
+      "$250$",
+      "$4{,}000$",
+      "$25{,}000$",
+      "$2{,}500$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Concentration $= 0.04\\%\\text{ w/v} = 0.04\\text{ g}$ per $100\\text{ mL}$\nFormula: $\\dfrac{0.04\\text{ g}}{100\\text{ mL}} = \\dfrac{1\\text{ g}}{X\\text{ mL}} \\implies X = \\dfrac{100}{0.04}$\nSubstitution: $X = \\dfrac{100}{0.04}$\nAnswer: $2{,}500$ (ratio strength $1:2{,}500\\text{ w/v}$)\n$250$ misplaces the decimal point by one power of $10$ ($10/0.04$). $4{,}000$ divides $100$ by $0.025$ or multiplies $0.04$ by $10^5$. $25{,}000$ misplaces the decimal point by one power of $10$ in the opposite direction ($1{,}000/0.04$).",
+    "difficulty": "easy",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Percentage and Ratio Strength",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-080",
+    "question": "How many milliliters of a $5\\%\\text{ w/v}$ acetic acid stock solution are required to prepare $600\\text{ mL}$ of a $0.25\\%\\text{ w/v}$ otic irrigation solution?",
+    "options": [
+      "$30.0\\text{ mL}$",
+      "$15.0\\text{ mL}$",
+      "$120.0\\text{ mL}$",
+      "$3.0\\text{ mL}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $C_1 = 5\\%\\text{ w/v}$, $C_2 = 0.25\\%\\text{ w/v}$, $V_2 = 600\\text{ mL}$\nFormula: $C_1 V_1 = C_2 V_2 \\implies V_1 = \\dfrac{C_2 V_2}{C_1}$\nSubstitution: $V_1 = \\dfrac{0.25 \\times 600}{5} = \\dfrac{150}{5}$\nAnswer: $30.0\\text{ mL}$\n$15.0\\text{ mL}$ uses $V_2 = 300\\text{ mL}$ or a $10\\%$ stock solution. $120.0\\text{ mL}$ divides $600$ by $5$ without multiplying by $0.25$. $3.0\\text{ mL}$ misplaces the decimal point in $0.25\\%$ ($0.025\\%$).",
+    "difficulty": "medium",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Dilution Equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-081",
+    "question": "Using alligation alternate, how many milliliters of $95\\%\\text{ v/v}$ ethanol must be mixed with $30\\%\\text{ v/v}$ ethanol to prepare $650\\text{ mL}$ of $70\\%\\text{ v/v}$ ethanol?",
+    "options": [
+      "$250\\text{ mL}$",
+      "$325\\text{ mL}$",
+      "$479\\text{ mL}$",
+      "$400\\text{ mL}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $H = 95\\%$, $L = 30\\%$, $D = 70\\%$, $V_{\\text{total}} = 650\\text{ mL}$\nFormula: $\\text{Parts } H = D - L$; $\\text{Parts } L = H - D$; $V_H = \\dfrac{\\text{Parts } H}{\\text{Total parts}} \\times V_{\\text{total}}$\nSubstitution: $\\text{Parts } 95\\% = 70 - 30 = 40$; $\\text{Parts } 30\\% = 95 - 70 = 25$; $\\text{Total} = 65\\text{ parts}$; $V_{95\\%} = \\dfrac{40}{65} \\times 650$\nAnswer: $400\\text{ mL}$ (mixed with $250\\text{ mL}$ of $30\\%\\text{ v/v}$ ethanol)\n$250\\text{ mL}$ is the required volume of the $30\\%\\text{ v/v}$ ethanol rather than the $95\\%\\text{ v/v}$ ethanol. $479\\text{ mL}$ applies $C_1 V_1 = C_2 V_2$ assuming dilution with pure water ($0\\%$) instead of $30\\%$. $325\\text{ mL}$ splits the total volume equally.",
+    "difficulty": "medium",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Alligation Alternate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-082",
+    "question": "A pharmacist combines $80\\text{ g}$ of $20\\%\\text{ w/w}$, $120\\text{ g}$ of $10\\%\\text{ w/w}$, and $200\\text{ g}$ of $2.5\\%\\text{ w/w}$ zinc oxide ointments. Using alligation medial, what is the resulting percentage strength ($\\%\\text{ w/w}$) of zinc oxide?",
+    "options": [
+      "$10.83\\%$",
+      "$6.60\\%$",
+      "$8.25\\%$",
+      "$11.00\\%$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $80\\text{ g}$ at $20\\%$, $120\\text{ g}$ at $10\\%$, $200\\text{ g}$ at $2.5\\%$\nFormula: $\\%\\text{ w/w}_{\\text{final}} = \\dfrac{\\sum (Q_i \\times C_i)}{\\sum Q_i}$\nSubstitution: $\\text{Active} = (80 \\times 0.20) + (120 \\times 0.10) + (200 \\times 0.025) = 16 + 12 + 5 = 33\\text{ g}$; $\\text{Total} = 80 + 120 + 200 = 400\\text{ g}$; $\\% = \\dfrac{33}{400} \\times 100\\%$\nAnswer: $8.25\\%$\n$10.83\\%$ takes the unweighted average of the three percentages ($(20 + 10 + 2.5)/3$). $6.60\\%$ divides $33\\text{ g}$ by $500\\text{ g}$ instead of $400\\text{ g}$. $11.00\\%$ divides $33\\text{ g}$ by $300\\text{ g}$.",
+    "difficulty": "medium",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Alligation Medial",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-083",
+    "question": "A therapeutic hydrotherapy pool disinfectant is maintained at $4\\text{ ppm (w/v)}$ free chlorine. How many grams of chlorine are present in $50{,}000\\text{ liters}$ of pool water?",
+    "options": [
+      "$20\\text{ g}$",
+      "$2{,}000\\text{ g}$",
+      "$125\\text{ g}$",
+      "$200\\text{ g}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: Concentration $= 4\\text{ ppm (w/v)} = 4\\text{ mg/L}$, volume $= 50{,}000\\text{ L}$\nFormula: $\\text{Mass (g)} = \\dfrac{\\text{ppm (mg/L)} \\times V\\text{ (L)}}{1{,}000\\text{ mg/g}}$\nSubstitution: $\\text{Mass} = \\dfrac{4 \\times 50{,}000}{1{,}000}$\nAnswer: $200\\text{ g}$\n$20\\text{ g}$ and $2{,}000\\text{ g}$ reflect power-of-$10$ metric conversion errors between milligrams, grams, and liters. $125\\text{ g}$ divides $50{,}000$ by $400$ instead of multiplying by $4 / 1{,}000$.",
+    "difficulty": "medium",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Parts Per Million (ppm)",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-084",
+    "question": "How many milliliters of purified water must be added to $150\\text{ mL}$ of a $12\\%\\text{ w/v}$ dextrose solution to reduce its concentration to $5\\%\\text{ w/v}$?",
+    "options": [
+      "$210\\text{ mL}$",
+      "$360\\text{ mL}$",
+      "$180\\text{ mL}$",
+      "$62.5\\text{ mL}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V_1 = 150\\text{ mL}$, $C_1 = 12\\%\\text{ w/v}$, $C_2 = 5\\%\\text{ w/v}$\nFormula: $V_2 = \\dfrac{C_1 V_1}{C_2}$; $V_{\\text{water}} = V_2 - V_1$\nSubstitution: $V_2 = \\dfrac{12 \\times 150}{5} = 360\\text{ mL}$; $V_{\\text{water}} = 360 - 150$\nAnswer: $210\\text{ mL}$\n$360\\text{ mL}$ is the total final volume ($V_2$) rather than the volume of water added. $180\\text{ mL}$ uses $C_2 = 10\\%$ or miscalculates $(12/5 - 1)$ as $1.2$. $62.5\\text{ mL}$ inverts the concentration ratio ($5 \\times 150 / 12$).",
+    "difficulty": "medium",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Diluent Volume Added",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-085",
+    "question": "A compounding pharmacist must prepare $180\\text{ mL}$ of an oral suspension containing $150\\text{ mg/5 mL}$ by diluting a $250\\text{ mg/5 mL}$ commercial suspension with cherry syrup. How many milliliters of the $250\\text{ mg/5 mL}$ commercial suspension are required?",
+    "options": [
+      "$72\\text{ mL}$",
+      "$108\\text{ mL}$",
+      "$36\\text{ mL}$",
+      "$120\\text{ mL}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $C_1 = 250\\text{ mg/5 mL}$ ($50\\text{ mg/mL}$), $C_2 = 150\\text{ mg/5 mL}$ ($30\\text{ mg/mL}$), $V_2 = 180\\text{ mL}$\nFormula: $C_1 V_1 = C_2 V_2 \\implies V_1 = \\dfrac{C_2 V_2}{C_1}$\nSubstitution: $V_1 = \\dfrac{150 \\times 180}{250}$\nAnswer: $108\\text{ mL}$ (diluted with $72\\text{ mL}$ of cherry syrup, yielding $180/5 = 36$ doses of $5\\text{ mL}$)\n$72\\text{ mL}$ is the volume of cherry syrup diluent ($180 - 108$). $36\\text{ mL}$ confuses the number of $5\\text{ mL}$ doses ($36$ doses) with the stock volume. $120\\text{ mL}$ uses a $2:3$ ratio instead of $3:5$.",
+    "difficulty": "hard",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Concentration Dilution of Oral Suspensions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-086",
+    "question": "Examine the compounding prescription shown calling for $250\\text{ g}$ of $4\\%\\text{ w/w}$ sulfur ointment prepared from $10\\%\\text{ w/w}$ sulfur ointment and white petrolatum. How many grams of the $10\\%\\text{ w/w}$ sulfur ointment are required?",
+    "options": [
+      "$150.0\\text{ g}$",
+      "$62.5\\text{ g}$",
+      "$10.0\\text{ g}$",
+      "$100.0\\text{ g}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $C_1 = 10\\%\\text{ w/w}$, $C_2 = 4\\%\\text{ w/w}$, $Q_2 = 250\\text{ g}$\nFormula: $Q_1 C_1 = Q_2 C_2 \\implies Q_1 = \\dfrac{Q_2 C_2}{C_1}$\nSubstitution: $Q_1 = \\dfrac{250 \\times 4}{10}$\nAnswer: $100.0\\text{ g}$ of $10\\%\\text{ w/w}$ sulfur ointment (mixed with $150.0\\text{ g}$ of white petrolatum)\n$150.0\\text{ g}$ is the required mass of white petrolatum base ($250 - 100$). $62.5\\text{ g}$ uses a $1:4$ ratio ($250 / 4$) instead of $4:10$. $10.0\\text{ g}$ is the mass of pure elemental sulfur ($4\\%$ of $250\\text{ g}$), not the $10\\%$ stock ointment.",
+    "difficulty": "medium",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Solid/Semisolid Dilution",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "prescription",
+      "caption": "Compounding prescription for 250 g of 4% w/w sulfur ointment",
+      "kind": "rx",
+      "header": "MAKATI DERMATOLOGY & COMPOUNDING CLINIC",
+      "date": "2026-11-22",
+      "patient": "Carla Reyes, 29 y/o F",
+      "rxLines": [
+        "Sulfur Ointment 10% w/w (stock) ........ q.s.",
+        "White Petrolatum USP ................... q.s.",
+        "M. ft. ung. 4% w/w Sulfur, Disp. 250 g",
+        "Sig: Apply thinly to affected areas HS"
+      ],
+      "prescriber": "Dr. Marco Soriano, MD",
+      "licenseNo": "0094318",
+      "ptrNo": "6912044"
+    }
+  },
+  {
+    "id": "pprac-b03-087",
+    "question": "How many grams of pure hydrocortisone powder ($100\\%$) must be incorporated into $180\\text{ g}$ of a $1\\%\\text{ w/w}$ hydrocortisone cream to raise its concentration to $2.5\\%\\text{ w/w}$?",
+    "options": [
+      "$2.70\\text{ g}$",
+      "$4.50\\text{ g}$",
+      "$1.80\\text{ g}$",
+      "$2.77\\text{ g}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $Q_1 = 180\\text{ g}$, $C_1 = 1\\%\\text{ w/w}$, $H = 100\\%$, $D = 2.5\\%\\text{ w/w}$\nFormula: $180(0.01) + x(1.00) = (180 + x)(0.025)$ (or alligation: $\\text{parts } H = 2.5 - 1 = 1.5$, $\\text{parts } L = 100 - 2.5 = 97.5$)\nSubstitution: $1.8 + x = 4.5 + 0.025x \\implies 0.975x = 2.7 \\implies x = \\dfrac{2.7}{0.975}$\nAnswer: $2.77\\text{ g}$ ($2.769\\text{ g}$)\n$2.70\\text{ g}$ ignores the increase in total ointment weight ($180 \\times (0.025 - 0.01)$). $4.50\\text{ g}$ computes $2.5\\%$ of $180\\text{ g}$ without subtracting the $1.80\\text{ g}$ already present. $1.80\\text{ g}$ is the mass of hydrocortisone initially present in the $1\\%$ cream.",
+    "difficulty": "hard",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Fortification with Pure Active Ingredient",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-088",
+    "question": "A compounding pharmacist mixes $400\\text{ mL}$ of $80\\%\\text{ v/v}$ isopropyl alcohol, $100\\text{ mL}$ of $50\\%\\text{ v/v}$ isopropyl alcohol, and $100\\text{ mL}$ of purified water. Assuming no volume contraction, what is the final percentage strength ($\\%\\text{ v/v}$) of isopropyl alcohol?",
+    "options": [
+      "$61.67\\%$",
+      "$74.00\\%$",
+      "$65.00\\%$",
+      "$43.33\\%$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $400\\text{ mL}$ of $80\\%$, $100\\text{ mL}$ of $50\\%$, $100\\text{ mL}$ of $0\\%$ water\nFormula: $\\%\\text{ v/v}_{\\text{final}} = \\dfrac{\\sum (V_i \\times C_i)}{\\sum V_i}$\nSubstitution: $\\text{Pure IPA} = (400 \\times 0.80) + (100 \\times 0.50) + (100 \\times 0) = 320 + 50 = 370\\text{ mL}$; $\\text{Total} = 600\\text{ mL}$; $\\% = \\dfrac{370}{600} \\times 100\\%$\nAnswer: $61.67\\%$\n$74.00\\%$ divides $370\\text{ mL}$ by $500\\text{ mL}$, omitting the $100\\text{ mL}$ of purified water from the total volume. $65.00\\%$ averages $80\\%$ and $50\\%$ without weighting or water. $43.33\\%$ takes the unweighted average of $80\\%$, $50\\%$, and $0\\%$.",
+    "difficulty": "hard",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Alligation Medial with Diluent",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-089",
+    "question": "Concentrated phosphoric acid NF has a concentration of $85\\%\\text{ w/w}$ and a specific gravity of $1.71$. How many milliliters of concentrated phosphoric acid are required to prepare $400\\text{ mL}$ of a $15\\%\\text{ w/v}$ phosphoric acid solution?",
+    "options": [
+      "$70.6\\text{ mL}$",
+      "$41.3\\text{ mL}$",
+      "$120.7\\text{ mL}$",
+      "$35.1\\text{ mL}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: Stock $= 85\\%\\text{ w/w}$, $\\text{SG} = 1.71$; target $= 400\\text{ mL}$ of $15\\%\\text{ w/v}$\nFormula: $C_{\\text{stock (g/mL)}} = 0.85 \\times 1.71$; $\\text{Solute needed} = 400 \\times 0.15$; $V_{\\text{stock}} = \\dfrac{\\text{Solute needed}}{C_{\\text{stock (g/mL)}}}$\nSubstitution: $C_{\\text{stock}} = 1.4535\\text{ g/mL}$ ($145.35\\%\\text{ w/v}$); $\\text{Solute} = 60.0\\text{ g}$; $V_{\\text{stock}} = \\dfrac{60.0}{1.4535}$\nAnswer: $41.3\\text{ mL}$ ($41.28\\text{ mL}$)\n$70.6\\text{ mL}$ divides $60.0\\text{ g}$ by $0.85$ without accounting for specific gravity. $120.7\\text{ mL}$ divides $0.85$ by $1.71$ instead of multiplying. $35.1\\text{ mL}$ divides $60.0\\text{ g}$ by $1.71$, omitting the $85\\%\\text{ w/w}$ purity factor.",
+    "difficulty": "hard",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Weight-in-Weight Stock Acids",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-090",
+    "question": "A pharmacist must prepare $100\\text{ mL}$ of a concentrated potassium permanganate stock solution such that diluting $15\\text{ mL}$ of the stock to $3{,}000\\text{ mL}$ with water yields a $1:5{,}000\\text{ w/v}$ antiseptic soak. How many grams of potassium permanganate are required to prepare the $100\\text{ mL}$ stock solution?",
+    "options": [
+      "$0.60\\text{ g}$",
+      "$2.00\\text{ g}$",
+      "$4.00\\text{ g}$",
+      "$12.00\\text{ g}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: Final soak $= 3{,}000\\text{ mL}$ at $1:5{,}000\\text{ w/v}$, aliquot $= 15\\text{ mL}$, stock volume $= 100\\text{ mL}$\nFormula: $\\text{Drug in } 15\\text{ mL aliquot} = \\dfrac{3{,}000}{5{,}000}$; $\\text{Drug in } 100\\text{ mL stock} = \\dfrac{\\text{Drug in aliquot}}{15} \\times 100$\nSubstitution: $\\text{Drug in aliquot} = 0.60\\text{ g}$; $\\text{Drug in stock} = \\dfrac{0.60}{15} \\times 100$\nAnswer: $4.00\\text{ g}$\n$0.60\\text{ g}$ is the mass of $\\text{KMnO}_4$ in the $15\\text{ mL}$ aliquot alone rather than the full $100\\text{ mL}$ stock. $2.00\\text{ g}$ computes for a $1:10{,}000$ soak or $50\\text{ mL}$ stock. $12.00\\text{ g}$ multiplies $0.60\\text{ g}$ by $20$ instead of $100/15$.",
+    "difficulty": "hard",
+    "topic": "Dilutions, concentrations and alligation",
+    "reference": "Ansel's Pharmaceutical Calculations: Stock Solutions for Home Dilution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-091",
+    "question": "How many milliequivalents ($\\text{mEq}$) of magnesium ($\\text{Mg}^{2+}$, valence $= 2$) are contained in a $10\\text{ mL}$ vial of $50\\%\\text{ w/v}$ magnesium sulfate heptahydrate ($\\text{MgSO}_4\\cdot 7\\text{H}_2\\text{O}$, $\\text{MW} = 246.5\\text{ g/mol}$)?",
+    "options": [
+      "$20.3\\text{ mEq}$",
+      "$81.1\\text{ mEq}$",
+      "$10.1\\text{ mEq}$",
+      "$40.6\\text{ mEq}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 10\\text{ mL}$, concentration $= 50\\%\\text{ w/v}$, $\\text{MW} = 246.5\\text{ g/mol}$, valence $= 2$\nFormula: $\\text{mEq} = \\dfrac{\\text{mg} \\times \\text{valence}}{\\text{MW}}$\nSubstitution: $\\text{Mass} = 10 \\times 0.50 = 5.0\\text{ g} = 5{,}000\\text{ mg}$; $\\text{mEq} = \\dfrac{5{,}000 \\times 2}{246.5}$\nAnswer: $40.6\\text{ mEq}$ ($40.57\\text{ mEq}$, or $4.06\\text{ mEq/mL}$)\n$20.3\\text{ mEq}$ omits the divalent factor ($\\text{valence} = 2$), reporting millimoles instead of milliequivalents. $81.1\\text{ mEq}$ doubles the correct value ($20\\text{ mL}$ vial). $10.1\\text{ mEq}$ divides by $2$ instead of multiplying by $2$.",
+    "difficulty": "easy",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: Milliequivalent Calculations",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-092",
+    "question": "A compounding order calls for $30\\text{ mL}$ of a $1.5\\%\\text{ w/v}$ lidocaine hydrochloride solution ($E = 0.22$). How many milligrams of sodium chloride must be added to render the solution isotonic?",
+    "options": [
+      "$171\\text{ mg}$",
+      "$270\\text{ mg}$",
+      "$99\\text{ mg}$",
+      "$204\\text{ mg}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = 30\\text{ mL}$, $C = 1.5\\%\\text{ w/v}$, $E = 0.22$\nFormula: $\\text{NaCl to add} = (0.009 \\times V) - (W_{\\text{drug}} \\times E)$\nSubstitution: $W_{\\text{drug}} = 30 \\times 0.015 = 0.45\\text{ g}$; $\\text{NaCl equiv.} = 0.45 \\times 0.22 = 0.099\\text{ g}$; $\\text{Total NaCl} = 30 \\times 0.009 = 0.270\\text{ g}$; $\\text{NaCl to add} = 0.270 - 0.099 = 0.171\\text{ g}$\nAnswer: $171\\text{ mg}$\n$270\\text{ mg}$ is the total NaCl for $30\\text{ mL}$ of $0.9\\%$ saline without subtracting the drug's tonicity contribution. $99\\text{ mg}$ is the NaCl equivalent of lidocaine HCl alone. $204\\text{ mg}$ calculates using a $1.0\\%\\text{ w/v}$ lidocaine solution ($0.270 - 0.066$) instead of $1.5\\%\\text{ w/v}$.",
+    "difficulty": "medium",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: Sodium Chloride Equivalent Method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-093",
+    "question": "Using the White-Vincent method ($V_{\\text{iso}} = W_{\\text{drug (g)}} \\times E \\times 111.1$), what volume of purified water ($V_{\\text{iso}}$) is needed to dissolve $0.45\\text{ g}$ of zinc sulfate ($E = 0.15$) before bringing the final volume to $30\\text{ mL}$ with an isotonic buffer?",
+    "options": [
+      "$22.50\\text{ mL}$",
+      "$7.50\\text{ mL}$",
+      "$15.00\\text{ mL}$",
+      "$3.33\\text{ mL}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $W_{\\text{drug}} = 0.45\\text{ g}$, $E = 0.15$\nFormula: $V_{\\text{iso (mL)}} = W_{\\text{drug (g)}} \\times E \\times 111.1$\nSubstitution: $V_{\\text{iso}} = 0.45 \\times 0.15 \\times 111.1$\nAnswer: $7.50\\text{ mL}$ ($7.499\\text{ mL}$, then q.s. to $30\\text{ mL}$ with $22.50\\text{ mL}$ of isotonic buffer)\n$22.50\\text{ mL}$ is the remaining volume of isotonic buffer added after dissolving the drug ($30 - 7.50$). $15.00\\text{ mL}$ doubles $V_{\\text{iso}}$. $3.33\\text{ mL}$ divides $0.45 / 0.15$ and multiplies by $1.11$ instead of using $0.45 \\times 0.15 \\times 111.1$.",
+    "difficulty": "medium",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: White-Vincent Method",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-094",
+    "question": "What is the theoretical osmolarity (in $\\text{mOsmol/L}$) of a $1.4\\%\\text{ w/v}$ sodium bicarbonate IV solution ($\\text{NaHCO}_3$, $\\text{MW} = 84\\text{ g/mol}$, dissociation factor $i = 2$)?",
+    "options": [
+      "$167\\text{ mOsmol/L}$",
+      "$667\\text{ mOsmol/L}$",
+      "$333\\text{ mOsmol/L}$",
+      "$33.3\\text{ mOsmol/L}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $1.4\\%\\text{ w/v} = 14\\text{ g/L} = 14{,}000\\text{ mg/L}$, $\\text{MW} = 84\\text{ g/mol}$, $i = 2$\nFormula: $\\text{mOsmol/L} = \\dfrac{\\text{mg/L}}{\\text{MW}} \\times i$\nSubstitution: $\\text{mOsmol/L} = \\dfrac{14{,}000}{84} \\times 2$\nAnswer: $333\\text{ mOsmol/L}$ ($333.3\\text{ mOsmol/L}$)\n$167\\text{ mOsmol/L}$ omits the dissociation factor ($i = 2$), reporting $\\text{mmol/L}$ instead. $667\\text{ mOsmol/L}$ multiplies by $4$ instead of $2$. $33.3\\text{ mOsmol/L}$ uses $1.4\\text{ g/L}$ instead of $14\\text{ g/L}$ for a $1.4\\%\\text{ w/v}$ solution.",
+    "difficulty": "medium",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: Theoretical Osmolarity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-095",
+    "question": "An adult patient is ordered $1{,}500\\text{ mL}$ of $\\text{D}_5\\text{W}$ to infuse over $12\\text{ hours}$ using a macrodrip administration set delivering $15\\text{ gtt/mL}$. What is the required flow rate in drops per minute ($\\text{gtt/min}$)?",
+    "options": [
+      "$125.0\\text{ gtt/min}$",
+      "$41.7\\text{ gtt/min}$",
+      "$20.8\\text{ gtt/min}$",
+      "$31.3\\text{ gtt/min}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $V = 1{,}500\\text{ mL}$, time $= 12\\text{ h} = 720\\text{ min}$, drop factor $= 15\\text{ gtt/mL}$\nFormula: $\\text{Rate (gtt/min)} = \\dfrac{V\\text{ (mL)} \\times \\text{Drop factor (gtt/mL)}}{\\text{Time (min)}}$\nSubstitution: $\\text{Rate} = \\dfrac{1{,}500 \\times 15}{12 \\times 60} = \\dfrac{22{,}500}{720}$\nAnswer: $31.3\\text{ gtt/min}$ ($31.25\\text{ gtt/min}$, practically $31\\text{ gtt/min}$)\n$125.0\\text{ gtt/min}$ uses a $60\\text{ gtt/mL}$ microdrip factor (or reports the $\\text{mL/h}$ pump rate). $41.7\\text{ gtt/min}$ uses a $20\\text{ gtt/mL}$ set. $20.8\\text{ gtt/min}$ uses a $10\\text{ gtt/mL}$ set.",
+    "difficulty": "medium",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: IV Flow Rate",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-096",
+    "question": "Using the freezing point depression method ($\\Delta T_f = 0.52\\,^\\circ\\text{C}$ for isotonicity), how many grams of boric acid ($\\Delta T_{f,1\\%} = 0.29\\,^\\circ\\text{C}$) are required to make $60\\text{ mL}$ of a $1.5\\%\\text{ w/v}$ homatropine hydrobromide solution ($\\Delta T_{f,1\\%} = 0.11\\,^\\circ\\text{C}$) isotonic?",
+    "options": [
+      "$0.73\\text{ g}$",
+      "$1.22\\text{ g}$",
+      "$0.85\\text{ g}$",
+      "$1.08\\text{ g}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = 60\\text{ mL}$, $C_{\\text{drug}} = 1.5\\%\\text{ w/v}$, $\\Delta T_{f,1\\%\\text{ drug}} = 0.11\\,^\\circ\\text{C}$, $\\Delta T_{f,1\\%\\text{ boric acid}} = 0.29\\,^\\circ\\text{C}$\nFormula: $\\%\\text{ boric acid} = \\dfrac{0.52 - (C_{\\text{drug}} \\times \\Delta T_{f,1\\%\\text{ drug}})}{\\Delta T_{f,1\\%\\text{ boric acid}}}$; $\\text{Mass} = \\dfrac{\\%}{100} \\times V$\nSubstitution: $\\Delta T_{f,\\text{drug}} = 1.5 \\times 0.11 = 0.165\\,^\\circ\\text{C}$; $\\%\\text{ boric acid} = \\dfrac{0.52 - 0.165}{0.29} = 1.224\\%\\text{ w/v}$; $\\text{Mass} = 0.01224 \\times 60$\nAnswer: $0.73\\text{ g}$ ($0.734\\text{ g}$)\n$1.22\\text{ g}$ reports the percentage strength ($1.22\\%\\text{ w/v}$, i.e., grams per $100\\text{ mL}$) instead of scaling to $60\\text{ mL}$. $0.85\\text{ g}$ uses $0.11\\,^\\circ\\text{C}$ for $1\\%$ instead of $1.5\\%$. $1.08\\text{ g}$ omits homatropine's freezing point contribution ($0.52/0.29 \\times 0.60$).",
+    "difficulty": "hard",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: Freezing Point Depression Isotonicity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-097",
+    "question": "Examine the continuous IV infusion plasma concentration–time plot shown for a drug infused at $R_0 = 150\\text{ mg/h}$ in a patient with $V_d = 30\\text{ L}$ and elimination rate constant $k_e = 0.10\\text{ h}^{-1}$ ($t_{1/2} = 6.93\\text{ h}$, reaching $90\\%$ of steady state at $23.0\\text{ h}$). What is the steady-state plasma concentration ($C_{ss}$)?",
+    "options": [
+      "$5.0\\text{ mg/L}$",
+      "$50.0\\text{ mg/L}$",
+      "$34.9\\text{ mg/L}$",
+      "$45.0\\text{ mg/L}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $R_0 = 150\\text{ mg/h}$, $V_d = 30\\text{ L}$, $k_e = 0.10\\text{ h}^{-1}$\nFormula: $C_{ss} = \\dfrac{R_0}{k_e \\cdot V_d}$\nSubstitution: $C_{ss} = \\dfrac{150}{0.10 \\times 30} = \\dfrac{150}{3.0}$\nAnswer: $50.0\\text{ mg/L}$\n$5.0\\text{ mg/L}$ divides $R_0$ by $V_d$ alone ($150/30$) without including $k_e$. $34.9\\text{ mg/L}$ is the non-steady-state concentration at $t = 12\\text{ h}$ on the plot. $45.0\\text{ mg/L}$ is $90\\%$ of $C_{ss}$ rather than $100\\%$ of $C_{ss}$.",
+    "difficulty": "hard",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Shargel Applied Biopharmaceutics & Pharmacokinetics: Continuous IV Infusion",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Plasma concentration-time profile during the first 12 h of a continuous IV infusion (R0 = 150 mg/h)",
+      "xLabel": "Infusion time (h)",
+      "yLabel": "Plasma concentration (mg/L)",
+      "series": [
+        {
+          "label": "IV Infusion",
+          "points": [
+            [0, 0.0],
+            [2, 9.06],
+            [4, 16.48],
+            [6, 22.56],
+            [8, 27.53],
+            [10, 31.61],
+            [12, 34.94]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 10,
+          "y": 31.61,
+          "label": "t = 10 h: 31.6 mg/L"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pprac-b03-098",
+    "question": "A $1{,}000\\text{ mL}$ IV admixture contains $5\\%\\text{ w/v}$ dextrose ($\\text{MW} = 180\\text{ g/mol}$, $i = 1$), $0.9\\%\\text{ w/v}$ NaCl ($\\text{MW} = 58.5\\text{ g/mol}$, $i = 2$), and $40\\text{ mEq}$ of potassium acetate ($\\text{KC}_2\\text{H}_3\\text{O}_2$, univalent, $i = 2$). What is the total theoretical osmolarity of this admixture in $\\text{mOsmol/L}$?",
+    "options": [
+      "$625\\text{ mOsmol/L}$",
+      "$512\\text{ mOsmol/L}$",
+      "$665\\text{ mOsmol/L}$",
+      "$585\\text{ mOsmol/L}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $1{,}000\\text{ mL}$ containing $5\\%$ dextrose ($50{,}000\\text{ mg/L}$, $\\text{MW} = 180$, $i = 1$), $0.9\\%$ NaCl ($9{,}000\\text{ mg/L}$, $\\text{MW} = 58.5$, $i = 2$), and $40\\text{ mEq}$ K acetate ($40\\text{ mmol}$, $i = 2$)\nFormula: $\\text{Total mOsmol/L} = \\text{mOsmol}_{\\text{dex}} + \\text{mOsmol}_{\\text{NaCl}} + \\text{mOsmol}_{\\text{KAc}}$\nSubstitution: $\\text{Dex} = \\dfrac{50{,}000}{180} \\times 1 = 277.8$; $\\text{NaCl} = \\dfrac{9{,}000}{58.5} \\times 2 = 307.7$; $\\text{KAc} = 40 \\times 2 = 80.0$; $\\text{Total} = 277.8 + 307.7 + 80.0$\nAnswer: $665\\text{ mOsmol/L}$ ($665.5\\text{ mOsmol/L}$)\n$625\\text{ mOsmol/L}$ omits $i = 2$ for potassium acetate ($+40$ instead of $+80$). $512\\text{ mOsmol/L}$ omits $i = 2$ for NaCl ($277.8 + 153.8 + 80$). $585\\text{ mOsmol/L}$ omits potassium acetate completely.",
+    "difficulty": "hard",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: Multi-Component IV Admixture Osmolarity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-099",
+    "question": "A pharmacist adds $30\\text{ mL}$ of $23.4\\%\\text{ w/v}$ hypertonic sodium chloride ($\\text{MW} = 58.5\\text{ g/mol}$) to a $500\\text{ mL}$ bag of $\\text{D}_5\\text{W}$ (total volume $530\\text{ mL}$, delivering $120\\text{ mEq Na}^+$). What is the final percentage strength ($\\%\\text{ w/v}$) of sodium chloride in the bag?",
+    "options": [
+      "$1.40\\%$",
+      "$0.90\\%$",
+      "$2.65\\%$",
+      "$1.32\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $30\\text{ mL}$ of $23.4\\%\\text{ w/v}$ NaCl added to $500\\text{ mL}$ $\\text{D}_5\\text{W}$, final volume $= 530\\text{ mL}$\nFormula: $\\text{Mass NaCl} = V_{\\text{add}} \\times 0.234$; $\\%\\text{ w/v}_{\\text{final}} = \\dfrac{\\text{Mass NaCl}}{V_{\\text{total}}} \\times 100\\%$\nSubstitution: $\\text{Mass NaCl} = 30 \\times 0.234 = 7.02\\text{ g}$ ($120\\text{ mEq Na}^+$); $\\%\\text{ w/v} = \\dfrac{7.02}{530} \\times 100\\%$\nAnswer: $1.32\\%$ ($1.325\\%\\text{ w/v}$)\n$1.40\\%$ divides $7.02\\text{ g}$ by $500\\text{ mL}$ without adding the $30\\text{ mL}$ volume of hypertonic saline. $0.90\\%$ assumes standard normal saline. $2.65\\%$ doubles the final concentration.",
+    "difficulty": "hard",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: Hypertonic Saline Admixture",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pprac-b03-100",
+    "question": "An IV infusion of $1{,}000\\text{ mL}$ started at 06:00 at $42\\text{ gtt/min}$ using a $15\\text{ gtt/mL}$ administration set. At 09:00, $500\\text{ mL}$ remains in the bag. What adjusted drip rate in $\\text{gtt/min}$ is required to complete the infusion by 11:30?",
+    "options": [
+      "$50.0\\text{ gtt/min}$",
+      "$42.0\\text{ gtt/min}$",
+      "$33.3\\text{ gtt/min}$",
+      "$66.7\\text{ gtt/min}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: Remaining volume $= 500\\text{ mL}$, remaining time (09:00 to 11:30) $= 2.5\\text{ h} = 150\\text{ min}$, drop factor $= 15\\text{ gtt/mL}$\nFormula: $\\text{Adjusted rate (gtt/min)} = \\dfrac{V_{\\text{rem}} \\times \\text{Drop factor}}{\\text{Time}_{\\text{rem}}\\text{ (min)}}$\nSubstitution: $\\text{Adjusted rate} = \\dfrac{500 \\times 15}{150}$\nAnswer: $50.0\\text{ gtt/min}$\n$42.0\\text{ gtt/min}$ leaves the original drip rate unchanged, which would finish late. $33.3\\text{ gtt/min}$ uses a $10\\text{ gtt/mL}$ drop factor instead of $15\\text{ gtt/mL}$. $66.7\\text{ gtt/min}$ uses a $20\\text{ gtt/mL}$ drop factor.",
+    "difficulty": "hard",
+    "topic": "Isotonicity, milliequivalents, osmolarity and IV flow rates",
+    "reference": "Ansel's Pharmaceutical Calculations: Recalculating IV Drip Rates",
+    "category": "problem",
+    "math": true
+  }
+]
