@@ -136,6 +136,29 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-131: Divorce vs ongoing interparental conflict (10yo adjustment)
 - devp-132: Cattell-Horn fluid vs crystallized intelligence (66yo professor vs 25yo)
 - devp-133: Midlife crisis myth vs normative midlife transition
+- devp-134: Adolescent depression vs brief moodiness (duration & impairment)
+- devp-135: Early childhood media (content quality, co-viewing, timing vs duration)
+- devp-136: Emerging adulthood exploration/instability vs pathology (21yo psych grad)
+- devp-137: Caregiver burden buffered by family/barangay respite support
+- devp-138: Workplace ageism against 61yo applicant without skills test
+- devp-139: Mourning (cultural expression) vs grief (inner response)
+- devp-140: Bereavement (objective state of loss)
+- devp-141: Thanatology (study of death, dying, bereavement)
+- devp-142: Brain death (irreversible cessation of brain & brainstem activity)
+- devp-143: Non-functionality in children's mature concept of death
+- devp-144: Havighurst three sources of developmental tasks (maturation, social, values)
+- devp-145: Havighurst outcomes of timely task mastery (happiness & later success)
+- devp-146: Havighurst infancy/early childhood tasks (walk, solids, talk, elimination)
+- devp-147: Havighurst early childhood readiness (reading readiness & right/wrong)
+- devp-148: Havighurst middle childhood peer/game tasks
+- devp-149: Havighurst middle childhood fundamental reading/writing/calculating
+- devp-150: Havighurst adolescence accepting physique & body
+- devp-151: Havighurst adolescence career prep & ethical system
+- devp-152: Havighurst early adulthood (mate, occupation, home)
+- devp-153: Havighurst middle adulthood (assisting teens)
+- devp-154: Havighurst later maturity (retirement, reduced income, spouse death)
+- devp-155: Arnett emerging adulthood 'feeling in-between'
+- devp-156: Schaie achieving stage vs acquisitive stage
 - devp-157: Havighurst middle childhood vs adolescence tasks (Carlo & Clarisse)
 - devp-188: Middle adulthood sandwich generation (Elena nurse, son & father)
 - devp-216: Early milestone sequence (social smile, sit without support, first words, two-word)
