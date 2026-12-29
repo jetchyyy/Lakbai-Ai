@@ -1,6 +1,6 @@
 # Psychometrician (`pmle`) track: design and plan
 
-Date: 2026-12-29. Status: **draft, waiting for the owner's approval**. Exam facts, sources and the full blueprint: `docs/research/psychometrician/overview.md`.
+Date: 2026-12-29. Status: approved 2026-12-29 ("build it"), being built. Exam facts, sources and the full blueprint: `docs/research/psychometrician/overview.md`.
 
 ## 1. Why
 
@@ -84,12 +84,15 @@ Rules:
 6. **Mock boards 1 to 3**, written one after the other so repeats are caught, then each sat in the app.
 7. **License holder's review and testers**, then open the flag when the owner says so.
 
-| Agents (10 for the whole job) | |
-|---|---|
-| Research and guides | 1 |
-| App side and landing page | 1 |
-| Writers (`DEVP`, `ABNP`, `IOPS`, `PSAS` x2), each keeping its subject through the pilot, bank and boards | 5 |
-| Blind checkers | 3 |
+| Agents (10 for the whole job) | Model | Count |
+|---|---|---|
+| Research and guides | Sonnet | 1 |
+| App side and landing page | Sonnet | 1 |
+| Writers: `DEVP`, `IOPS`, `PSAS` second half | Hydrogen | 3 |
+| Writers: `ABNP`, `PSAS` first half | Sonnet | 2 |
+| Blind checkers, each on work the other model wrote | 2 Sonnet, 1 Hydrogen | 3 |
+
+Each writer keeps its subject through the sample, bank and boards.
 
 Medium effort, below Opus; Opus only orchestrates. Pushing, the migration and each deploy need the owner's word.
 
@@ -105,9 +108,8 @@ Medium effort, below Opus; Opus only orchestrates. Pushing, the migration and ea
 | A safety filter stops an agent on sensitive cases, as happened in Pharmacy | Keep cases clinical; a person finishes that part, no repeated retries |
 | Few repeaters | Time marketing for January to August; do not build past 3 boards until there is demand |
 
-## 7. For the owner to decide
+## 7. Owner's decisions (2026-12-29)
 
-1. Go ahead with this now, given one sitting a year and a 91.72% pass rate?
-2. Is 1,200 practice questions plus 3 full boards the right size? (Recommended.)
-3. Do you know a licensed psychometrician or psychologist who can review? If not, do we open without one, with a clear "not yet reviewed" note?
-4. Which agents: Antigravity first (the usual rule) or Claude Sonnet?
+- Build it, at the size in section 4.
+- A mix of Antigravity (Gemini Hydrogen, medium) and Claude Sonnet (medium): researcher, app builder, writers, fact-checkers. At most 10 agents for the whole job; Opus only orchestrates.
+- Still open: who the licensed reviewer is. The flag stays off until the owner decides.
