@@ -174,7 +174,7 @@ Source: `https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html` (approve
 Source: `https://lawphil.net/statutes/repacts/ra2009/ra_9851_2009.html` (approved 11 December 2009).
 
 - **PH-9851-01 (Sec. 2):** The Philippines renounces war as an instrument of national policy, adopts the generally accepted principles of international law (including the Hague and Geneva Conventions), and affirms that the most serious crimes of concern to the international community must not go unpunished.
-- **PH-9851-02 (Sec. 4):** **War crimes** include grave breaches of the Geneva Conventions (willful killing, torture, taking of hostages, extensive destruction of property not justified by military necessity) and other serious violations of the laws and customs of armed conflict (such as intentionally directing attacks against civilians or recruiting children under **15 years**—or under **18 years** in non-international armed conflict per domestic law—into armed forces).
+- **PH-9851-02 (Sec. 4):** **War crimes** include grave breaches of the Geneva Conventions (willful killing, torture, taking of hostages, extensive destruction of property not justified by military necessity) and other serious violations of the laws and customs of armed conflict (such as intentionally directing attacks against civilians or recruiting children into armed forces or groups **[?]** age limits differ by type of force: do not test the ages).
 - **PH-9851-03 (Sec. 5):** **Genocide** means acts committed with intent to destroy, in whole or in part, a national, ethnic, racial, or religious group (killing members, causing serious bodily/mental harm, inflicting conditions calculated to destroy the group, preventing births, or forcibly transferring children).
 - **PH-9851-04 (Sec. 6):** **Other crimes against humanity** include murder, extermination, enslavement, deportation, torture, rape/sexual violence, persecution, and enforced disappearance committed as part of a widespread or systematic attack directed against any civilian population.
 - **PH-9851-05 (Sec. 7):** Penalties for war crimes, genocide, or crimes against humanity: *reclusion temporal* in its medium to maximum period and a fine of **₱100,000 to ₱500,000**; if resulting in death, serious physical injury, or constituting rape, *reclusion perpetua* and a fine of **₱500,000 to ₱1,000,000**.
@@ -195,6 +195,8 @@ Sources: `ra_7610_1992.html`, `ra_11648_2022.html`, `ra_9262_2004.html`, `ra_103
 ---
 
 ## 4. Peace Process Basics (RA 11054: Bangsamoro Organic Law)
+
+> **Changing area.** Do not test which provinces belong to BARMM (the Supreme Court excluded Sulu in 2024), election dates, transition arrangements, or the current membership of the Parliament. Test the stable ideas: parliamentary form, general supervision by the President, ratification by plebiscite, Shari'ah courts, block grant.
 
 Source: `https://lawphil.net/statutes/repacts/ra2018/ra_11054_2018.html` (approved 26 July 2018).
 

@@ -68,6 +68,8 @@ Mock board weight: **45 items** (30 English + 15 Filipino) in both Professional 
    - **RIN / RAW:** kapag ang sinusundang salita ay nagtatapos sa **patinig** (*a, e, i, o, u*) o malapatinig na **w** at **y** (*ikaw **raw***, *bahay **rin***, *dito **rin***).
    - **DIN / DAW:** kapag ang sinusundang salita ay nagtatapos sa **katinig** maliban sa *w* at *y* (*aklat **din***, *malakas **daw***, *salamat **din***).
 
+   - **Paalala:** itinuturing ng KWF na usapin ng estilo ang *rin/din* at *raw/daw*, hindi mahigpit na pagkakamali. Kaya itanong lamang kung alin ang sumusunod sa *tradisyonal na tuntunin*, at sabihin ito sa tanong. Huwag gamitin sa "alin ang may mali". Iwasan din ang salitang nagtatapos sa *-ra, -ri, -raw, -ray* (*araw, maaari*), na may ibang gawi.
+
 3. **KUNG kumpara sa KONG:**
    - **KUNG:** pangatnig na panubali (*if*) — *Sasama ako **kung** papayag siya.*
    - **KONG:** panghalip na *ko* + pang-angkop na *-ng* — *Ang pangarap **kong** makapaglingkod.*
@@ -85,7 +87,7 @@ Mock board weight: **45 items** (30 English + 15 Filipino) in both Professional 
    - Sa **paghihiwalay ng katinig at patinig** sa pagitan ng panlapi at salitang-ugat (*pag-asa, mag-aral, pang-opisina*).
    - Bago ang **pangngalang pantangi** (*maka-Filipino, pa-Maynila*) o **salitang banyaga sa orihinal na baybay** (*mag-email, pa-cute*).
    - Sa **oras at petsa** (*alas-otso, ika-14 ng Marso*) at panlaping *de-* / *di-* (*de-kalidad, di-tiyak*).
-   - Sa **tambalang salita** na nananatili ang kahulugan o may bagong kahulugan (*lipat-bahay, bahaghari* — tingnan ang listahan sa ibaba para sa mga salitang pinagtatalunan).
+   - Sa **tambalang salita** na nananatili ang kahulugan (*lipat-bahay*). Walang gitling kapag nag-iba na ang kahulugan (*bahaghari, hampaslupa*). Tingnan sa ibaba ang mga pinagtatalunan.
 
 7. **Pahirin vs Pahiran; Punasan vs Punasin; Operahan vs Operahin:**
    - **-in:** bagay na tinatanggal o tinutukoy (*Pahirin* ang pawis; *Operahin* ang bukol).

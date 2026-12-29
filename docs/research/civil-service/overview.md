@@ -3,7 +3,7 @@
 Researched on 2026-12-29. Direct requests to `https://csc.gov.ph/phocadownload/userupload/erpo/announcements/2026/ExamAnn_2026_06_Conduct%20of%2014%20March%202027%20CSE-PPT%20orig%20signed.pdf` and `csc.gov.ph` returned HTTP 302 redirecting to `https://maintenance.csc.gov.ph/`, so the full PDF could not be downloaded directly. Official facts below were verified via search summaries of CSC Examination Announcements, `csc.gov.ph` pages, and `pia.gov.ph` releases, cross-checked against secondary reviewer sites.
 
 Confidence tags per fact:
-- **OFFICIAL**: directly confirmed in search summaries of CSC Examination Announcements (`csc.gov.ph`), `pia.gov.ph`, or Philippine statutes (`lawphil.net`).
+- **OFFICIAL**: reported in *search summaries* of official pages. **Nobody here has read the CSC document itself**, so treat format facts (items, time, scored split) as unconfirmed until Announcement No. 06 is opened. Based on CSC Examination Announcements (`csc.gov.ph`), `pia.gov.ph`, or Philippine statutes (`lawphil.net`).
 - **SEVERAL SITES**: agreed across two or more independent secondary reviewer/news sites (e.g., `csepass.ph`, `cseexamreview.com`, `talkdrill.com`, `topnotcher.ph`, `boardexams.ph`).
 - **ONE SITE**: reported by only one secondary source; treat as unconfirmed.
 
