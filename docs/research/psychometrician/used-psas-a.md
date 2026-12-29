@@ -205,3 +205,62 @@
 - psas-203: one significant of twenty
 - psas-204: statistics for ranked data
 - psas-205: small expected counts: Fisher
+- psas-b01-001: equal means, unequal SDs
+- psas-b01-002: false negative proportion
+- psas-b01-003: different validity coefficients by group
+- psas-b01-004: multiple regression prediction
+- psas-b01-005: T 60 to percentile
+- psas-b01-006: why validate locally
+- psas-b01-007: near-cutoff score and SEM
+- psas-b01-008: two close applicant scores
+- psas-b01-009: r from covariance
+- psas-b01-010: variance definition
+- psas-b01-011: validity coefficient name
+- psas-b01-012: triple a short scale against a requirement
+- psas-b01-013: scaled score to index scale
+- psas-b01-014: upper 95% limit on a 500 scale
+- psas-b01-015: grade norm definition
+- psas-b01-016: clinical test proposed for promotion
+- psas-b01-017: mastered but low rank
+- psas-b01-018: critical difference from reliabilities
+- psas-b01-019: tiny narrow norm group
+- psas-b01-020: one-sample z for a group mean
+- psas-b01-021: standardized alpha from inter-item r
+- psas-b01-022: factor analysis with N below items
+- psas-b01-023: difference in explained variance
+- psas-b01-024: top scorers drop on retest
+- psas-b01-025: rank correlation with outliers
+- psas-b01-026: compare two ICC slopes (plot)
+- psas-b01-027: adult norms applied to adolescents
+- psas-b01-028: split-half identification
+- psas-b01-029: keep a well performing item
+- psas-b01-030: Kendall W identification
+- psas-b01-031: raw score at 84th percentile
+- psas-b01-032: ceiling effect in gifted screening
+- psas-b01-033: slope from covariance
+- psas-b01-034: chi-square for sex by outcome
+- psas-b01-035: df of a 3 by 4 table
+- psas-b01-036: dated item content
+- psas-b01-037: factorial ANOVA choice
+- psas-b01-038: reliable but unpredictive inventory
+- psas-b01-039: compare standing across two tests
+- psas-b01-040: why separate age norms
+- psas-b01-041: platykurtic definition
+- psas-b01-042: normative sample name
+- psas-b01-043: heterogeneous test lowers alpha
+- psas-b01-044: reading a negative correlation
+- psas-b01-045: Wilcoxon identification
+- psas-b01-046: lengthen by half
+- psas-b01-047: unvalidated short form
+- psas-b01-048: easy item on a mastery test
+- psas-b01-049: mean of nominal codes
+- psas-b01-050: reliability for judging change
+- psas-b01-051: conclusion from r contradicts scatterplot
+- psas-b01-052: overall accuracy weighted by base rate
+- psas-b01-053: cheap screen before costly measure
+- psas-b01-054: SEM from variance
+- psas-b01-055: mean from a frequency count
+- psas-b01-056: distractor favored by top group
+- psas-b01-057: criterion-only correction
+- psas-b01-058: difficulty from extreme groups
+- psas-b01-059: selection ratio computation
