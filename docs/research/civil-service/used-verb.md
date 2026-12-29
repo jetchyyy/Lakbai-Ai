@@ -23,3 +23,30 @@
 - Talasalitaan: matiyaga, masikip, suntok sa buwan, bukas ang palad, sapagkat, tahasan, magkandakuba, lagdaan, matabil, magbilang ng sisiw, maagap, masusi, masayang, magkamayaw, bisig, malabo, ibinuod, may sinasabi, pansamantala, nanlulupaypay, pang-angkop na "na", mapangahas, kahit, ilaw ng tahanan, masamain, balitaktakan, salat, pasakalye, umiiral, mahabang pisi, masagana, ininda, pagtugmain, bihasa, nasa huli ang pagsisisi, tahimik, hidwaan, isantabi, bayanihan
 - Wastong gamit: kung/kong, ng/nang, din/rin, daw/raw, sina/nina/kina/kay/kila, may/mayroon, gitling, pahirin, walisan/walisin, operahan/operahin, pang/pan/pam, sing/sin, pokus at aspekto, pang-angkop, para sa
 - Talata at binasa: kalamansi juice, pangingisda, paghihiwalay ng basura, antok sa klase, butaw, malunggay, kard ng utang, pagguho, pagtahi, komite ng pista, payong, aklatan sa silid, pila ng dyip, isda sa pampang, brownout, gamot, hardin sa bubong, nawalang pusa, pila sa botohan; turuang magbasa, abiso ng brownout, pagsasanay sa kooperatiba, takdang-aralin, kampana, alagang hayop at haba ng buhay, piyesa ng relo, tindahan ng tapat, permit, katahimikan sa pulong, bakawan, bilang ng reklamo, hugas-bigas, bayong, paskil ng proyekto, karanasan, inumin sa kantina, gulong na taniman, libreng bag, rekord sa klinika
+
+## Mock board 1 (verb-b01)
+- WM: waive, feasible, candid, lapse, firm/obstinate
+- SC: holiday clinic, frank yet considerate, future perfect progressive (chairs), defer, suggestive/backlog
+- ER: every one, finished time, class/drafts (no error), inverted agreement (storeroom), who/believed
+- SS: neither of the elevators, stamped form, not only/but also, online dues, "only one" stall
+- PO: blood donation, leaking faucet, birthday calendar, library fines, rice terraces
+- RC: umbrella shelf, walking and sidewalks, store reorder counts, breakfast and scores, blaming vs process
+- Filipino: payak, nagbubuhat ng sariling bangko, nakabatay, maaliwalas, pag-iisipan ko (pagtanggi), kung, punasan, may/mayroon, kay, nang/ng; baha at estante, pampublikong timbangan, oras na walang abala, tangke ng tubig, sarbey sa salusalo
+
+## Mock board 2 (verb-b02)
+- WM: lucrative, exacerbate, tacit, lenient, economical/meager
+- SC: in case, so that (boxes), preventing (deposit), worded/conceding, contradictory/subsiding
+- ER: by me and him (no error), neither-nor, parallel infinitives, whose members include, only after inversion
+- SS: there are many reasons, sweeping under stairs, road and school bus, number of seniors, wish we had
+- PO: ice candy, lost-and-found tags, adult swimming, bee colony, slow town clock
+- RC: dental mission cards, dressmaker measurements, red flag, delivery route rates, unconnected camera
+- Filipino: matumal, itaga sa bato, mahinahon, sapantaha, pakitang-tao, magluluto, sulatan, pambata, mag-ingat, pokus sa sanhi; palitan ng binhi, pagproseso ng papeles, menu ng karinderya, papuri sa bata, salbabida sa bangka
+
+## Mock board 3 (verb-b03)
+- WM: ample, perfunctory, ambivalent, mitigate, astute/cunning
+- SC: fond of, pressing, had been printed, introduced/requisitioning, accompanied/caused
+- ER: each of two brothers, us volunteers, not only/but also with "who", bulk of which (no error), along with
+- SS: taller than any other, the more/the calmer, semicolon, reported question, none of the forms
+- PO: moving with colored tape, salt making, well water sample, night market litter, waiters' memory
+- RC: tide board, shorter clinic form, old houses that survive, shared drain turns, one sheet of notes
+- Filipino: masigasig, urong-sulong, naghugas-kamay, pasubali, maawain/galante, kong, ika-3, pokus sa ganapan, nang (paraan), no error (nang ibalita); poso, ilaw sa daan at tulay, bayad-pasulong, pagbabasa sa telepono, talaan ng kabiguan
