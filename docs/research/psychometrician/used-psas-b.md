@@ -1,0 +1,248 @@
+# Used ideas: `psas-b`
+
+## Practice bank (`scripts/psychometrician-bank/psas-b/quizzes.json`)
+- `psas-206`: Cohen & Swerdlik distinction between psychological testing and assessment
+- `psas-207`: Screening test vs diagnostic evaluation purpose
+- `psas-208`: Placement vs selection decision
+- `psas-209`: Program evaluation purpose (school anti-bullying intervention)
+- `psas-210`: Structured interview format (fixed questions/order)
+- `psas-211`: Case history and collateral records purpose
+- `psas-212`: Portfolio assessment purpose (work samples over time)
+- `psas-213`: Standardization benefit (uniform procedures for comparability)
+- `psas-214`: Incremental benefit of tests beyond unstructured clinical impression
+- `psas-215`: Group-administered testing efficiency for mass screening
+- `psas-216`: Computer-based testing precision in timing, scoring, and missing-item checks
+- `psas-217`: Behavioral observation ecological benefit in classroom context
+- `psas-218`: Semi-structured interview balance of standardization and follow-up probes
+- `psas-219`: Multi-method assessment triangulation across sources
+- `psas-220`: Objective self-report inventory scoring and reliability advantages
+- `psas-221`: Role-play simulations in HR assessment centers
+- `psas-222`: Power test graded difficulty for mastery vs speed test
+- `psas-223`: Literal translation of English mood scale without local norms/equivalence (Cebuano seniors)
+- `psas-224`: Nonverbal matrix-reasoning test for non-literate Binukid-speaking adult
+- `psas-225`: Group self-report screening for 1,200 incoming university students
+- `psas-226`: Braille/audio accommodation for low-vision applicant
+- `psas-227`: Nonverbal reasoning + qualified sign-language interpreter for congenitally deaf child
+- `psas-228`: Splitting brief large-print sessions for fatigable 81-year-old
+- `psas-229`: Embedded validity scales for forensic competency evaluation
+- `psas-230`: Group-administered resilience/symptom inventories for 400 disaster volunteers
+- `psas-231`: Vocational interest + multiple-aptitude battery for Grade 12 career guidance
+- `psas-232`: Paper-and-pencil group booklets in island barangays without power/internet
+- `psas-233`: Assessing language dominance/proficiency in bilingual Bicolano-English student
+- `psas-234`: Computer/adapted response format for adult with wrist rheumatoid arthritis
+- `psas-235`: Brief state symptom-severity scale for weekly depression progress monitoring
+- `psas-236`: Behaviorally anchored customer-escalation role-play for call-center leaders
+- `psas-237`: Speed test motor confound after stroke vs untimed power test
+- `psas-238`: Faking good / socially desirable responding in pre-employment self-reports
+- `psas-239`: Projective inkblot rich idiographic material vs weaker psychometric support
+- `psas-240`: Group ability test missing quiet/anxious gifted students due to lack of observation
+- `psas-241`: Unstructured interview low inter-rater reliability across intake clinicians
+- `psas-242`: Paper-to-online mode equivalence required before using paper norms
+- `psas-243`: Acquiescence bias on all-positively-keyed Likert scale
+- `psas-244`: Manager performance ratings showing leniency and halo bias
+- `psas-245`: Self-report anger checklist limited by low self-insight and defensiveness
+- `psas-246`: Evaluating CAT vs fixed paper form under spotty provincial infrastructure
+- `psas-247`: Rejecting ipsative forced-choice inventory for inter-person ranking
+- `psas-248`: Positive impression management in child-custody personality profiles
+- `psas-249`: Speeded math test confounding test anxiety with mastery vs untimed power test
+- `psas-250`: Brief cognitive screen (MMSE/MoCA) insufficient alone to diagnose dementia
+- `psas-251`: MMPI-2 / MMPI-3 empirical criterion keying for adult psychopathology
+- `psas-252`: Achievement test measuring acquired school learning
+- `psas-253`: MCMI-IV clinical population base-rate scores (18+)
+- `psas-254`: 16PF 5th Edition (16 primary, 5 global factors, 16+)
+- `psas-255`: Self-Directed Search / Holland RIASEC vocational interests
+- `psas-256`: Panukat ng Ugali at Pagkatao (Enriquez & Guanzon)
+- `psas-257`: WAIS-5 five primary indexes (2024)
+- `psas-258`: Aptitude test (future learning potential) vs achievement test (prior knowledge)
+- `psas-259`: Clarifying the referral question before choosing tests
+- `psas-260`: Maximal-performance vs typical-performance distinction
+- `psas-261`: Culture Fair Intelligence Test as culture-reduced rather than culture-free
+- `psas-262`: BDI-II two-week severity screen vs full MDD diagnostic criteria
+- `psas-263`: Why MBTI is avoided for high-stakes personnel selection
+- `psas-264`: PAI non-overlapping scales advantage
+- `psas-265`: Checking norm currency (Flynn effect / Code VII-D)
+- `psas-266`: Weighing cost, time, and reading level alongside psychometrics
+- `psas-267`: Stanford-Binet 5 routing subtests rationale
+- `psas-268`: Intellectual disability requires adaptive functioning domain alongside IQ
+- `psas-269`: WPPSI-IV age range (2:6–7:7) for 4-year-old preschooler
+- `psas-270`: MMPI-A / MMPI-A-RF (14–18) for 15-year-old adolescent
+- `psas-271`: Neuropsychological screening and memory assessment after head injury
+- `psas-272`: Standardized achievement testing for Grade 8 reading/math gap
+- `psas-273`: Vocational interest + multiple-aptitude battery for Grade 12 major choice
+- `psas-274`: Bender-Gestalt II for visual-motor integration in 10-year-old
+- `psas-275`: NEO-PI-R / NEO-PI-3 for normal-range Big Five facets
+- `psas-276`: WISC-V age range (6:0–16:11) for 12-year-old
+- `psas-277`: NEO-FFI 60-item short form for 15-minute HR screening
+- `psas-278`: Panukat ng Pagkataong Pilipino (Carlota)
+- `psas-279`: Children's Apperception Test (Bellak) for 6-year-old
+- `psas-280`: Rotter Incomplete Sentences Blank (40-stem semi-structured adjustment)
+- `psas-281`: Bayley Scales of Infant and Toddler Development for 18-month-old
+- `psas-282`: MCMI-IV base-rate clinical inventory for 32yo personality disorder intake
+- `psas-283`: Raven's Advanced Progressive Matrices (APM) for gifted college applicants
+- `psas-284`: Adaptive behavior scale (ABAS-3) for stroke survivor daily-living independence
+- `psas-285`: Comprehensive neuropsychological battery (Halstead-Reitan) for 70yo decline
+- `psas-286`: Eysenck EPQ-R (P, E, N, Lie scale)
+- `psas-287`: Multiple-aptitude battery (DAT/GATB) for tech-voc trade placement
+- `psas-288`: BDI-II two-week depression severity screen for 19yo student
+- `psas-289`: Masaklaw na Panukat ng Loob (del Pilar)
+- `psas-290`: Individual achievement test (WIAT-4) for college student writing/math gap
+- `psas-291`: MoCA 10-minute cognitive screen for 74yo outpatient
+- `psas-292`: Pairing PAI (clinical) vs NEO-PI-3 (healthy college sample)
+- `psas-293`: EPPS ipsative within-person counseling vs between-person HR selection
+- `psas-294`: SB5 five verbal/nonverbal factors vs WAIS-5 split Visual Spatial / Fluid Reasoning
+- `psas-295`: MMPI-A-RF (16yo clinical) vs 16PF (25yo pre-employment)
+- `psas-296`: Group symptom screen for 500 workers vs individual interview + PAI for inpatient
+- `psas-297`: R-PAS implicit processing vs MMPI-3 explicit self-report with validity scales
+- `psas-298`: Achievement (acquired skills) vs intelligence (broader reasoning) for remedial vs broad delay
+- `psas-299`: Army Alpha (verbal) vs Army Beta (nonverbal) design for varying schooling
+- `psas-300`: MMPI-3 (335 items, 2020) vs MMPI-2 (567 items) for reading fatigue
+- `psas-301`: WPPSI-IV (5yo) vs WISC-V + WIAT-4 (15yo math decline)
+- `psas-302`: Using depression severity scale alone to rule out workplace anxiety
+- `psas-303`: Using vocational interest inventory alone for STEM strand admission
+- `psas-304`: Applying clinical MCMI-IV to healthy call-center applicants
+- `psas-305`: Relying on 30-min one-on-one IQ test alone to rule out ADHD
+- `psas-306`: Language/reading mismatch (Grade 4 Kinaray-a on English inventory)
+- `psas-307`: Relying on single projective drawing for high-stakes trauma removal
+- `psas-308`: Relying on face-valid blog quiz for managerial selection
+- `psas-309`: Self-report memory questionnaire alone in 78yo with reduced insight
+- `psas-310`: Evaluating Hiligaynon vs English proficiency before reading-disorder diagnosis
+- `psas-311`: Outdated 1985 norms inflating gifted placements via Flynn effect
+- `psas-312`: Psychometrician assessment plan (Filipino-medium factory applicant: objective personality + depression screen under supervision)
+- `psas-313`: Intake battery for 19yo student (depression screen + vocational interest + intake interview)
+- `psas-314`: Two-stage livelihood scholarship workflow for 250 out-of-school youths
+- `psas-315`: Geriatric outpatient plan (hearing aid check + interview + cognitive screen + depression scale)
+- `psas-316`: Clerical scoring error (transposing digits in raw score lookup)
+- `psas-317`: Administration error (giving unofficial hints on test items)
+- `psas-318`: Pre-testing materials error (obsolete booklet with current answer sheet)
+- `psas-319`: Chronological age subtraction error leading to wrong age-band norm table
+- `psas-320`: Environmental administration error (active construction drilling noise)
+- `psas-321`: Definition of scorer/observer drift
+- `psas-322`: Profile plotting error (transposing columns on profile sheet)
+- `psas-323`: Pre-testing check for eyeglasses or working hearing aids
+- `psas-324`: Scoring error from omitting reverse-scoring on negatively worded items
+- `psas-325`: Rosenthal examiner expectancy effect
+- `psas-326`: Failing to follow basal/ceiling discontinue rule
+- `psas-327`: Misentered chronological age (7yo on 8yo norms) depresses standard score
+- `psas-328`: Coaching or extra hints on test items distorting norm comparisons
+- `psas-329`: Poor rapport causing guarded responses in shy 8yo
+- `psas-330`: Extra 10 minutes on timed speeded test invalidating 20-min norms
+- `psas-331`: Acute sleep deprivation (2 hours sleep) adding error variance
+- `psas-332`: Practice/carryover effects on 2-week same-form retest
+- `psas-333`: Raw-score miscount (+3) shifting scaled score and clinical cutoff
+- `psas-334`: Severe test anxiety consuming working memory on timed tasks
+- `psas-335`: Using obsolete edition scoring key on revised test (Code VII-D)
+- `psas-336`: Observer reactivity in classroom behavioral observation
+- `psas-337`: Eyeballing 3-point subtest difference without checking SED
+- `psas-338`: Client sobbing mid-inventory: pause, attend to distress, consult supervisor
+- `psas-339`: Examinee asking what 'occasionally' means: repeat neutrally without coaching
+- `psas-340`: Fire-alarm evacuation mid-timed test: document, check manual, reschedule if needed
+- `psas-341`: Suspected copying in group test: document discreetly, check validity, consult supervisor
+- `psas-342`: Hand-tremor accommodation (scribe for bubble-marking) + documentation
+- `psas-343`: Examinee arriving with 39C fever: reschedule after recovery
+- `psas-344`: Examinee asking 'am I failing?': neutral effort encouragement without key feedback
+- `psas-345`: Examinee asking to take booklet home: decline for test security (Code VII-H)
+- `psas-346`: Brief 2-min interruption (child knocking): note time, restore quiet, resume if manual allows
+- `psas-347`: HR requesting preliminary T-scores before supervisor sign-off: decline, send co-signed report
+- `psas-348`: Applicant marking two circles per row in group test: quietly clarify instruction
+- `psas-349`: Early 'Submit' click locking computer inventory: check manual missing-item rules + supervisor
+- `psas-350`: Cataract client forgot glasses: use approved large-print form or reschedule
+- `psas-351`: Discovering 6-point raw addition error in colleague's scoring: recalculate and inform supervisor
+- `psas-352`: Applicant worried manager sees personal answers: clarify recipients, limits, and raw data rule
+- `psas-353`: Using Maranao interpreter: brief on confidentiality, neutral translation, and test security
+- `psas-354`: Ultra-fast 3-min completion with phone distraction: log behavior, check validity, consult supervisor
+- `psas-355`: Report draft saying T=74 'proves' MDD: revise to cautious integrated phrasing
+- `psas-356`: Client asking what T-score 65 means: explain 1.5 SD above norm mean in plain language
+- `psas-357`: Optical scanner yielding 8 implausibly low profiles: hand-check sheets for misalignment
+- `psas-358`: Phone ringing three times in session: politely ask to silence, note distraction
+- `psas-359`: Client struggling with U.S. idioms: note language difficulty, consult supervisor on better tool
+- `psas-360`: Two scorers drifting apart on sentence-completion: calibrate with manual anchor protocols
+- `psas-361`: 15-min power outage in windowless group room: pause timing, secure booklets, follow manual
+- `psas-362`: 6-month follow-up retest: check manual retest interval and consider parallel form
+- `psas-363`: Wrong gender norm table used on raw responses: re-score raw data on correct norm table
+- `psas-364`: Applicant refusing 12 substance-use items: respect refusal, check scorable threshold, consult supervisor
+- `psas-365`: Writing behavioral observations neutrally (restless, watch-checking) without diagnostic leaps
+- `psas-366`: Extreme clinical elevations + inconsistent responding: check scoring first, then validity/conditions
+- `psas-367`: Ceiling effect on 50-item placement math test (85% scoring 47-50)
+- `psas-368`: Floor effect in preschool screening (half scoring 0-1)
+- `psas-369`: VCI 116 vs PSI 78 scatter with pencil breaks and eye fatigue during timed tasks
+- `psas-370`: High infrequency (F) with normal inconsistency during marital crisis
+- `psas-371`: Hiring L-scale T=72 (faking good) masking later missed deadlines
+- `psas-372`: Shared 17-True/18-False run across 15 applicants indicating leaked-key coaching
+- `psas-373`: 5th to 60th percentile jump from noisy hallway to quiet room + parallel form
+- `psas-374`: Oral reading inflated vs computer test (Rosenthal examiner expectancy)
+- `psas-375`: Rater A (mean 4.4, SD 0.3) vs Rater B (mean 2.8, SD 0.9), r=.85 (leniency + range restriction)
+- `psas-376`: Unproctored online hiring test lacking identity verification and item security
+- `psas-377`: Adapting individual inventory to group classroom without equivalence study
+- `psas-378`: Untested Bisaya translation of career interest inventory (exploratory only)
+- `psas-379`: Encrypted video tele-assessment utility when privacy, audio, and limits documented
+- `psas-380`: Forensic personality testing in noisy holding room with guards nearby
+- `psas-381`: Reusing 3-year-old personality profile for new managerial role (Code VII-D)
+- `psas-382`: Non-equivalent room conditions (AC morning vs hot gym afternoon after queue)
+- `psas-383`: Inpatient tested 1 hour after sedating medication (validity caveats / defer)
+- `psas-384`: Unnormed Filipino version scored against English hiring cutoffs
+- `psas-385`: Verbal comprehension subtest interpreted via sign language on hearing norms
+- `psas-386`: PRBP Res. No. 11, s. 2017 four general ethical principles vs APA five principles
+- `psas-387`: RA 10029 Sec. 3(d) psychometrician scope (objective/structured personality under supervision)
+- `psas-388`: Code Sec. VII-B three exceptions to prior informed consent in assessment
+- `psas-389`: Code Sec. IV-E / VII-F definition of protected test data
+- `psas-390`: RA 10173 Sec. 3(l) / Sec. 13 test results as sensitive personal information
+- `psas-391`: RA 10029 Sec. 30 privileged communication covering psychometricians and staff
+- `psas-392`: Code Sec. I-B resolving unresolvable conflict between ethics code and law (follow law)
+- `psas-393`: Code Sec. III-G third-party referral disclosures (client, role, uses, confidentiality limits)
+- `psas-394`: Code Sec. VII-A reviewing another's results without direct examination (state limits)
+- `psas-395`: RA 11036 IRR Sec. 8 five elements of informed consent
+- `psas-396`: RA 10029 Sec. 22 COR, PIC, issue date, validity, PTR on official documents
+- `psas-397`: Code Sec. IV-B disclosing privacy risks of electronic transmission
+- `psas-398`: Code Sec. III-E when multiple relationships are prohibited (impair objectivity / exploitation)
+- `psas-399`: Cohen & Swerdlik test-taker right to least stigmatizing label
+- `psas-400`: Photocopying test booklets violates test security and copyright (Code VII-H)
+- `psas-401`: Omitting validity caveats in report violates Code Sec. VII-E
+- `psas-402`: Psychometrician administering TAT even on supervisor's verbal request violates RA 10029 / VII-I
+- `psas-403`: Releasing adult's report to spouse without written consent violates IV-E / VII-G
+- `psas-404`: Using obsolete edition when current revision exists violates Code Sec. VII-D
+- `psas-405`: Assessing a close friend violates multiple-relationship rule (Code III-E / II-E)
+- `psas-406`: Posting recognizable profile on social media without first name still violates IV-G / RA 10173
+- `psas-407`: Advertising '100% guarantee or money back' violates Code Sec. V-B
+- `psas-408`: Processing test scores under 'legitimate interest' violates RA 10173 Sec. 13
+- `psas-409`: LGU clinic staffed only by psychometrician without psychologist violates RA 10029 Sec. 33
+- `psas-410`: Parents requesting raw answer sheets for tutor: decline raw data, explain findings in plain language
+- `psas-411`: Court subpoena for outpatient records: release only pertinent records, notify client (IV-B / Sec. 30)
+- `psas-412`: Imminent plan to harm coworker: notify supervisor, disclose minimum needed (IV-B / IV-E / RA 11036)
+- `psas-413`: 14yo reluctant minor: parental permission plus age-appropriate assent (Code III-J / RA 11036 Sec. 8)
+- `psas-414`: Employer paying bill demands secrecy from applicant: clarify purpose, client, recipients beforehand (III-G / III-K)
+- `psas-415`: School psychometrician resigning: orderly confidential transfer of 150 files (III-L / VI-B)
+- `psas-416`: Client with unpaid bill requests summary for psychiatrist: do not withhold records for fees (VI-C)
+- `psas-417`: HR asks for scoring key and manual: decline to unqualified staff (VII-H / VII-I)
+- `psas-418`: Stolen laptop with unencrypted client reports: notify NPC and affected clients (RA 10173 Sec. 20)
+- `psas-419`: Using code numbers instead of client names in shared tracking sheet (Code VI-B)
+- `psas-420`: Mother requesting father's personality profile in custody case: require father's written consent or court order
+- `psas-421`: Thesis researcher requesting 100 identifiable outpatient profiles: require management approval, ethics review, de-identification/consent
+- `psas-422`: Self-referred adult requesting her own record: provide access and explain in plain language (RA 11036 Sec. 5(r), Code VII-G)
+- `psas-423`: Review center selling photocopied IQ test items: report misuse to supervisor/authorities (I-A, I-D, VII-H)
+- `psas-424`: Confused adult unable to consent: seek legal representative permission plus client assent (III-J, VII-B, RA 11036 Sec. 10)
+- `psas-425`: Former client offering video testimonial for clinic ad: decline soliciting testimonials (V-E)
+- `psas-426`: 10yo showing bruises and reporting physical abuse: consult supervisor and report immediately (RA 11036 Sec. 5(l), IV-B)
+- `psas-427`: Employer asking psychometrician to run standalone CBT: decline, requires psychologist (RA 10029 Sec. 3(b),(d))
+- `psas-428`: Supervising psychologist dies with 3 unfinished reports: arrange another psychologist's supervision/co-signature
+- `psas-429`: Psychometrician with burnout making scoring errors: inform supervisor, limit/suspend duties, seek help (II-F)
+- `psas-430`: HR asking for reports over unencrypted messaging app: use encrypted channels and explain risks (IV-B, RA 10173 Sec. 20)
+- `psas-431`: Hospitalized client designating sister as supporter: supported decision-making up to 3 supporters (RA 11036 Sec. 11)
+- `psas-432`: Psychometrician with expired PIC asked to test: decline practice until PIC renewed (RA 10029 Sec. 21, 33)
+- `psas-433`: Psychometrician conducting preparatory intake interview for psychotherapy under supervision (RA 10029 Sec. 3(d))
+- `psas-434`: Preventing third-party confidentiality disputes at intake via signed recipient/limits agreement (III-G, III-K)
+- `psas-435`: Locked cabinets, encrypted drives, and coded logs for 500 protocols (IV-A, VI-B, RA 10173 Sec. 20)
+- `psas-436`: Reassigning psychometrician's younger brother to another qualified staff member (III-E, II-E)
+- `psas-437`: Pre-adoption training and local/forensic validity check before using computerized custody inventory (II-A, VII-C)
+- `psas-438`: Clinic workflow separating supervised psychometrician testing/drafts from psychologist co-signature (RA 10029 / IRR)
+- `psas-439`: School division collecting only needed screening data with specific consent and limited retention (RA 10173 Sec. 11, 13)
+- `psas-440`: Written consent or thorough disguise for workshop case-study brochure (Code IV-G)
+- `psas-441`: Psychometrician signing/releasing report without supervising psychologist signature (RA 10029 / IRR Sec. 3(d))
+- `psas-442`: Routine organizational implied consent (VII-B) vs storing diagnoses on shared HR drive without specific consent (RA 10173 Sec. 13)
+- `psas-443`: Court-ordered competency evaluation: consent exception (VII-B) + notice (III-J) + pertinent-only disclosure (IV-B)
+- `psas-444`: Psychologist delegating projective battery to psychometrician with co-signature still violates RA 10029 Sec. 3(d) / VII-I
+- `psas-445`: Compliant minor evaluation: parental consent + minor assent + plain-language feedback + protecting manual (III-J, VII-G, VII-H)
+- `psas-446`: Record-only review of another's report stating limits explicitly complies with Code Sec. VII-A
+- `psas-447`: Evaluating false claim that PRBP Code sets a fixed 5-year retention period (no fixed years in Code VI-A/VI-B)
+- `psas-448`: Free public seminar inventory demonstration on stage without risk briefing violates Code Sec. V-F
+- `psas-449`: Releasing 2-year-old clinical report to former employer on blanket intake signature violates IV-E / RA 10173 Sec. 13
+- `psas-450`: Psychometrician providing emergency crisis support in evacuation center until competent help arrives (Code Sec. II-B)
