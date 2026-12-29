@@ -32,3 +32,12 @@
 - PO: blood donation, leaking faucet, birthday calendar, library fines, rice terraces
 - RC: umbrella shelf, walking and sidewalks, store reorder counts, breakfast and scores, blaming vs process
 - Filipino: payak, nagbubuhat ng sariling bangko, nakabatay, maaliwalas, pag-iisipan ko (pagtanggi), kung, punasan, may/mayroon, kay, nang/ng; baha at estante, pampublikong timbangan, oras na walang abala, tangke ng tubig, sarbey sa salusalo
+
+## Mock board 2 (verb-b02)
+- WM: lucrative, exacerbate, tacit, lenient, economical/meager
+- SC: in case, so that (boxes), preventing (deposit), worded/conceding, contradictory/subsiding
+- ER: by me and him (no error), neither-nor, parallel infinitives, whose members include, only after inversion
+- SS: there are many reasons, sweeping under stairs, road and school bus, number of seniors, wish we had
+- PO: ice candy, lost-and-found tags, adult swimming, bee colony, slow town clock
+- RC: dental mission cards, dressmaker measurements, red flag, delivery route rates, unconnected camera
+- Filipino: matumal, itaga sa bato, mahinahon, sapantaha, pakitang-tao, magluluto, sulatan, pambata, mag-ingat, pokus sa sanhi; palitan ng binhi, pagproseso ng papeles, menu ng karinderya, papuri sa bata, salbabida sa bangka
