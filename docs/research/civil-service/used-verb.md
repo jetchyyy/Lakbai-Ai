@@ -23,3 +23,12 @@
 - Talasalitaan: matiyaga, masikip, suntok sa buwan, bukas ang palad, sapagkat, tahasan, magkandakuba, lagdaan, matabil, magbilang ng sisiw, maagap, masusi, masayang, magkamayaw, bisig, malabo, ibinuod, may sinasabi, pansamantala, nanlulupaypay, pang-angkop na "na", mapangahas, kahit, ilaw ng tahanan, masamain, balitaktakan, salat, pasakalye, umiiral, mahabang pisi, masagana, ininda, pagtugmain, bihasa, nasa huli ang pagsisisi, tahimik, hidwaan, isantabi, bayanihan
 - Wastong gamit: kung/kong, ng/nang, din/rin, daw/raw, sina/nina/kina/kay/kila, may/mayroon, gitling, pahirin, walisan/walisin, operahan/operahin, pang/pan/pam, sing/sin, pokus at aspekto, pang-angkop, para sa
 - Talata at binasa: kalamansi juice, pangingisda, paghihiwalay ng basura, antok sa klase, butaw, malunggay, kard ng utang, pagguho, pagtahi, komite ng pista, payong, aklatan sa silid, pila ng dyip, isda sa pampang, brownout, gamot, hardin sa bubong, nawalang pusa, pila sa botohan; turuang magbasa, abiso ng brownout, pagsasanay sa kooperatiba, takdang-aralin, kampana, alagang hayop at haba ng buhay, piyesa ng relo, tindahan ng tapat, permit, katahimikan sa pulong, bakawan, bilang ng reklamo, hugas-bigas, bayong, paskil ng proyekto, karanasan, inumin sa kantina, gulong na taniman, libreng bag, rekord sa klinika
+
+## Mock board 1 (verb-b01)
+- WM: waive, feasible, candid, lapse, firm/obstinate
+- SC: holiday clinic, frank yet considerate, future perfect progressive (chairs), defer, suggestive/backlog
+- ER: every one, finished time, class/drafts (no error), inverted agreement (storeroom), who/believed
+- SS: neither of the elevators, stamped form, not only/but also, online dues, "only one" stall
+- PO: blood donation, leaking faucet, birthday calendar, library fines, rice terraces
+- RC: umbrella shelf, walking and sidewalks, store reorder counts, breakfast and scores, blaming vs process
+- Filipino: payak, nagbubuhat ng sariling bangko, nakabatay, maaliwalas, pag-iisipan ko (pagtanggi), kung, punasan, may/mayroon, kay, nang/ng; baha at estante, pampublikong timbangan, oras na walang abala, tangke ng tubig, sarbey sa salusalo
