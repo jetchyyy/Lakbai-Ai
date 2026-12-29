@@ -315,9 +315,51 @@ export interface PrescriptionFigure extends FigureBase {
   footer?: string;
 }
 
+/** Data table or chart (bar, line, pie) for data interpretation items. */
+export type ChartFigure = FigureBase & (
+  | { type: 'chart'; kind: 'table'; title?: string; headers: string[]; rows: (string | number)[][] }
+  | { type: 'chart'; kind: 'bar' | 'line'; title?: string; categories: string[]; series: { name: string; values: number[] }[]; axisLabel?: string; showValues?: boolean }
+  | { type: 'chart'; kind: 'pie'; title?: string; slices: { label: string; percent: number }[] }
+);
+
+export type PatternShapeKind =
+  | 'circle' | 'square' | 'triangle' | 'diamond' | 'pentagon' | 'hexagon'
+  | 'star' | 'arrow' | 'line' | 'dot' | 'cross' | 'half-circle';
+
+export type PatternPosition =
+  | 'top-left' | 'top' | 'top-right'
+  | 'left' | 'center' | 'right'
+  | 'bottom-left' | 'bottom' | 'bottom-right';
+
+export interface PatternShape {
+  kind: PatternShapeKind;
+  /** Position on a 3x3 grid inside the cell. Default 'center'. */
+  position?: PatternPosition;
+  /** Relative size inside the cell. Default 'm'. */
+  size?: 's' | 'm' | 'l';
+  /** Rotation in degrees, clockwise. Default 0. */
+  rotation?: number;
+  /** Fill style. Default 'none'. */
+  fill?: 'none' | 'solid' | 'striped' | 'half';
+  /** Optional repeat count inside the position. Default 1. */
+  count?: number;
+}
+
+/** A cell is a list of shapes, or '?' for the unknown cell. */
+export type PatternCell = PatternShape[] | '?';
+
+/** Abstract reasoning pattern: a sequence or 2x2/3x3 grid with one '?' and four choices Figure A–D. */
+export interface PatternFigure extends FigureBase {
+  type: 'pattern';
+  sequence?: PatternCell[];
+  grid?: PatternCell[][];
+  choices: [PatternShape[], PatternShape[], PatternShape[], PatternShape[]];
+}
+
 export type Figure =
   | BeamFigure | TrussFigure | FrameFigure | SectionFigure | ConnectionFigure
   | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure
   | CircuitFigure | OneLineFigure | PhasorFigure | LadderFigure | LogicFigure | BlockFigure
-  | CycleFigure | PlantFigure | MachineFigure | MechanismFigure | PrescriptionFigure;
+  | CycleFigure | PlantFigure | MachineFigure | MechanismFigure | PrescriptionFigure
+  | ChartFigure | PatternFigure;
 export type FigureType = Figure['type'];

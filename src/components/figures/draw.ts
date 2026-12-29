@@ -1,6 +1,7 @@
 import type { Figure } from '../../types/figure';
 import { drawBeam } from './Beam';
 import { drawBlock } from './Block';
+import { drawChart } from './Chart';
 import { drawCircuit } from './Circuit';
 import { drawConnection } from './Connection';
 import { drawCycle } from './Cycle';
@@ -11,6 +12,7 @@ import { drawLogic } from './Logic';
 import { drawMachine } from './Machine';
 import { drawMechanism } from './Mechanism';
 import { drawOneLine } from './OneLine';
+import { drawPattern } from './Pattern';
 import { drawPhasor } from './Phasor';
 import { drawPlant } from './Plant';
 import { drawPlot } from './Plot';
@@ -45,6 +47,8 @@ export function draw(s: Sheet, f: Figure) {
     case 'machine': return drawMachine(s, f);
     case 'mechanism': return drawMechanism(s, f);
     case 'prescription': return drawPrescription(s, f);
+    case 'chart': return drawChart(s, f);
+    case 'pattern': return drawPattern(s, f);
     case 'picture': return; // an <img>, see FigureView
   }
 }

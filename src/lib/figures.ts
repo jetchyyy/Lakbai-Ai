@@ -1,4 +1,4 @@
-import type { CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PlantPart } from '../types/figure.ts';
+import type { ChartFigure, CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PatternCell, PatternShape, PlantPart } from '../types/figure.ts';
 
 
 const n = (v: number) => String(Number(Number(v).toFixed(3)));
@@ -217,7 +217,66 @@ function describe(f: Figure): string {
         f.s2No ? `S2 No.: ${f.s2No}` : undefined,
         f.footer,
       ]);
+    case 'chart':
+      return chartText(f);
+    case 'pattern':
+      return patternText(f);
   }
+}
+
+function chartText(f: ChartFigure): string {
+  if (f.kind === 'table') {
+    return list([
+      f.title ?? 'Data table',
+      `Columns: ${f.headers.join(', ')}`,
+      ...f.rows.map((r, i) => `row ${i + 1}: ${r.map((v, j) => `${f.headers[j] ?? j}: ${v}`).join(', ')}`),
+    ]);
+  }
+  if (f.kind === 'pie') {
+    return list([
+      f.title ?? 'Pie chart',
+      ...f.slices.map((s) => `${s.label} ${n(s.percent)}%`),
+    ]);
+  }
+  const unitNote = f.unit ? ` (${f.unit})` : '';
+  return list([
+    f.title ?? `${f.kind === 'bar' ? 'Bar' : 'Line'} chart`,
+    f.axisLabel ? `Vertical axis: ${f.axisLabel}${unitNote}` : f.unit ? `Unit: ${f.unit}` : undefined,
+    ...f.series.map((sr) => `${sr.name}: ${sr.values.map((v, i) => `${f.categories[i]} ${n(v)}`).join(', ')}`),
+  ]);
+}
+
+function describeShape(s: PatternShape): string {
+  const parts: string[] = [];
+  if (s.count && s.count > 1) parts.push(String(s.count));
+  if (s.size && s.size !== 'm') parts.push(s.size === 's' ? 'small' : 'large');
+  if (s.fill && s.fill !== 'none') parts.push(s.fill);
+  parts.push(s.kind);
+  if (s.rotation) parts.push(`rotated ${n(s.rotation)}°`);
+  if (s.position && s.position !== 'center') parts.push(`at ${s.position}`);
+  return parts.join(' ');
+}
+
+function describeCell(cell: PatternCell): string {
+  if (cell === '?') return 'unknown';
+  if (cell.length === 0) return 'empty';
+  return cell.map(describeShape).join(', ');
+}
+
+function patternText(f: Extract<Figure, { type: 'pattern' }>): string {
+  const body = f.sequence
+    ? [`Pattern sequence`, ...f.sequence.map((c, i) => `cell ${i + 1}: ${describeCell(c)}`)]
+    : f.grid
+      ? [
+          `${f.grid.length}x${f.grid.length} pattern grid`,
+          ...f.grid.flatMap((row, r) => row.map((c, col) => `row ${r + 1} col ${col + 1}: ${describeCell(c)}`)),
+        ]
+      : ['Pattern'];
+  const letters = ['A', 'B', 'C', 'D'];
+  return list([
+    ...body,
+    ...f.choices.map((c, i) => `Figure ${letters[i]}: ${describeCell(c)}`),
+  ]);
 }
 
 const CYCLE_NAMES = { Ts: 'Temperature-entropy', Pv: 'Pressure-volume', Ph: 'Pressure-enthalpy', hs: 'Enthalpy-entropy', psychro: 'Psychrometric chart' };
@@ -653,8 +712,157 @@ function check(f: Figure): string[] {
         for (const line of f.rxLines) need(typeof line === 'string' && line.trim().length > 0, 'prescription line is empty');
       }
       break;
+    case 'chart': {
+      if (f.kind === 'table') {
+        if (some(f.headers, 'headers')) {
+          for (const h of f.headers) need(typeof h === 'string' && h.trim().length > 0, 'table header is empty');
+        }
+        if (some(f.rows, 'rows')) {
+          for (const row of f.rows) {
+            need(Array.isArray(row) && row.length === (f.headers?.length ?? 0), 'table row length must match headers');
+            if (Array.isArray(row)) {
+              for (const cell of row) need(typeof cell === 'string' || finite(cell), 'table cell must be string or finite number');
+            }
+          }
+        }
+      } else if (f.kind === 'bar' || f.kind === 'line') {
+        if (some(f.categories, 'categories')) {
+          for (const c of f.categories) need(typeof c === 'string' && c.trim().length > 0, 'chart category is empty');
+        }
+        if (some(f.series, 'series')) {
+          need(f.series.length <= 4, 'chart supports at most 4 series');
+          for (const sr of f.series) {
+            need(typeof sr.name === 'string' && sr.name.trim().length > 0, 'chart series needs a name');
+            need(Array.isArray(sr.values) && sr.values.length === (f.categories?.length ?? 0), 'series values must match categories');
+            if (Array.isArray(sr.values)) {
+              for (const v of sr.values) need(finite(v), 'chart value must be finite');
+            }
+          }
+        }
+      } else if (f.kind === 'pie') {
+        if (some(f.slices, 'slices')) {
+          let sum = 0;
+          for (const sl of f.slices) {
+            need(typeof sl.label === 'string' && sl.label.trim().length > 0, 'pie slice needs a label');
+            need(positive(sl.percent), 'pie slice percent must be positive');
+            sum += sl.percent;
+          }
+          need(Math.abs(sum - 100) <= 2, 'pie slices must total ~100%');
+        }
+      } else {
+        need(false, 'unknown chart kind');
+      }
+      break;
+    }
+    case 'pattern': {
+      const SHAPE_KINDS = new Set([
+        'circle', 'square', 'triangle', 'diamond', 'pentagon', 'hexagon',
+        'star', 'arrow', 'line', 'dot', 'cross', 'half-circle',
+      ]);
+      const POSITIONS = new Set([
+        'top-left', 'top', 'top-right',
+        'left', 'center', 'right',
+        'bottom-left', 'bottom', 'bottom-right',
+      ]);
+      const SIZES = new Set(['s', 'm', 'l']);
+      const FILLS = new Set(['none', 'solid', 'striped', 'half']);
+
+      const checkShape = (sh: PatternShape) => {
+        need(Boolean(sh) && SHAPE_KINDS.has(sh.kind), `unknown pattern shape ${sh?.kind}`);
+        need(sh.position === undefined || POSITIONS.has(sh.position), `unknown pattern position ${sh.position}`);
+        need(sh.size === undefined || SIZES.has(sh.size), `unknown pattern size ${sh.size}`);
+        need(optional(sh.rotation), 'pattern rotation must be finite');
+        need(sh.fill === undefined || FILLS.has(sh.fill), `unknown pattern fill ${sh.fill}`);
+        need(sh.count === undefined || (Number.isInteger(sh.count) && sh.count >= 1 && sh.count <= 9), 'pattern count must be 1..9');
+      };
+
+      const checkCell = (cell: PatternCell, allowUnknown: boolean): number => {
+        if (cell === '?') {
+          need(allowUnknown, 'choices cannot be "?"');
+          return 1;
+        }
+        need(Array.isArray(cell), 'pattern cell must be an array of shapes or "?"');
+        if (Array.isArray(cell)) for (const sh of cell) checkShape(sh);
+        return 0;
+      };
+
+      const hasSeq = Array.isArray(f.sequence);
+      const hasGrid = Array.isArray(f.grid);
+      need(hasSeq !== hasGrid, 'pattern must have either sequence or grid');
+      let unknowns = 0;
+      if (hasSeq) {
+        need(f.sequence!.length >= 2, 'pattern sequence needs at least 2 cells');
+        for (const c of f.sequence!) unknowns += checkCell(c, true);
+      } else if (hasGrid) {
+        const rows = f.grid!.length;
+        need(rows === 2 || rows === 3, 'pattern grid must be 2x2 or 3x3');
+        for (const row of f.grid!) {
+          need(Array.isArray(row) && row.length === rows, 'pattern grid rows must match grid size');
+          if (Array.isArray(row)) for (const c of row) unknowns += checkCell(c, true);
+        }
+      }
+      need(unknowns === 1, 'pattern must have exactly one "?" cell');
+
+      need(Array.isArray(f.choices) && f.choices.length === 4, 'pattern must have exactly 4 choices');
+      if (Array.isArray(f.choices)) {
+        const seen = new Set<string>();
+        for (const ch of f.choices) {
+          checkCell(ch, false);
+          if (Array.isArray(ch)) {
+            const key = canonicalCell(ch);
+            need(!seen.has(key), 'pattern choices must be visually distinct');
+            seen.add(key);
+          }
+        }
+      }
+      break;
+    }
     default:
       errors.push('unknown figure type');
   }
   return errors;
+}
+
+function symmetryPeriod(kind: PatternShape['kind'], fill: PatternShape['fill']): number {
+  const f = fill ?? 'none';
+  if (f === 'half') return 360;
+  if (f === 'striped') {
+    return kind === 'circle' || kind === 'dot' || kind === 'square' || kind === 'diamond' || kind === 'hexagon' || kind === 'line' || kind === 'cross'
+      ? 180
+      : 360;
+  }
+  switch (kind) {
+    case 'circle':
+    case 'dot':
+      return 0;
+    case 'square':
+    case 'cross':
+      return 90;
+    case 'diamond':
+    case 'line':
+      return 180;
+    case 'triangle':
+      return 120;
+    case 'pentagon':
+    case 'star':
+      return 72;
+    case 'hexagon':
+      return 60;
+    case 'arrow':
+    case 'half-circle':
+      return 360;
+  }
+}
+
+function canonicalCell(shapes: PatternShape[]): string {
+  return shapes
+    .map((sh) => {
+      const period = symmetryPeriod(sh.kind, sh.fill);
+      const rawRot = sh.rotation ?? 0;
+      const rot = period === 0 ? 0 : (((rawRot % period) + period) % period);
+      const normRot = Math.abs(rot - period) < 1e-6 ? 0 : Number(rot.toFixed(3));
+      return `${sh.kind}|${sh.position ?? 'center'}|${sh.size ?? 'm'}|${normRot}|${sh.fill ?? 'none'}|${sh.count ?? 1}`;
+    })
+    .sort()
+    .join(';');
 }

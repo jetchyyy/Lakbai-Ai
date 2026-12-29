@@ -16,7 +16,8 @@ const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView
 function expectDrawn(figure: Figure) {
   expect(validateFigure(figure), JSON.stringify(figure)).toEqual([]);
   const html = render(figure);
-  expect(html).toContain(figure.type === 'picture' ? '<img' : '<svg');
+  const tag = figure.type === 'picture' ? '<img' : figure.type === 'chart' && figure.kind === 'table' ? '<table' : '<svg';
+  expect(html).toContain(tag);
   expect(html).not.toMatch(/NaN|undefined|Infinity/);
   expect(figureAlt(figure)).not.toMatch(/NaN|undefined/);
 }
@@ -25,7 +26,7 @@ describe('figures', () => {
   it('has two samples of every type', () => {
     const counts = new Map<string, number>();
     for (const f of SAMPLE_FIGURES) counts.set(f.type, (counts.get(f.type) ?? 0) + 1);
-    expect(counts.size).toBe(21);
+    expect(counts.size).toBe(23);
     expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(2);
   });
 
@@ -49,6 +50,10 @@ describe('figures', () => {
       { type: 'prescription', kind: 'rx', rxLines: ['Paracetamol 500 mg Tablet #10'] },
       { type: 'prescription', kind: 'yellow-rx', rxLines: ['Diazepam 5 mg Tablet #14', 'Sig: 1 tab HS PRN'], s2No: 'S2-2026-0001' },
       { type: 'prescription', kind: 'label', rxLines: ['Calamine Lotion 60 mL', 'Sig: Apply TID PRN itching'], footer: 'Shake well before use' },
+      { type: 'chart', kind: 'table', headers: ['Item', 'Count'], rows: [['A', 1]] },
+      { type: 'chart', kind: 'bar', categories: ['X'], series: [{ name: 'S1', values: [0] }] },
+      { type: 'chart', kind: 'pie', slices: [{ label: 'All', percent: 100 }] },
+      { type: 'pattern', sequence: [[{ kind: 'circle' }], '?'], choices: [[{ kind: 'square' }], [{ kind: 'triangle' }], [{ kind: 'diamond' }], [{ kind: 'star' }]] },
     ];
     extremes.forEach(expectDrawn);
   });
@@ -94,6 +99,11 @@ describe('figures', () => {
       { type: 'prescription', kind: 'rx', rxLines: [] },
       { type: 'prescription', kind: 'rx', rxLines: ['   '] },
       { type: 'prescription', kind: 'invalid', rxLines: ['Drug A'] },
+      { type: 'chart', kind: 'table', headers: ['A', 'B'], rows: [['only-one']] },
+      { type: 'chart', kind: 'bar', categories: ['X'], series: [] },
+      { type: 'chart', kind: 'pie', slices: [{ label: 'Half', percent: 50 }] },
+      { type: 'pattern', sequence: [[{ kind: 'circle' }], [{ kind: 'square' }]], choices: [[{ kind: 'circle' }], [{ kind: 'square' }], [{ kind: 'triangle' }], [{ kind: 'diamond' }]] },
+      { type: 'pattern', sequence: [[{ kind: 'circle' }], '?'], choices: [[{ kind: 'square', rotation: 0 }], [{ kind: 'square', rotation: 90 }], [{ kind: 'triangle' }], [{ kind: 'diamond' }]] },
       { type: 'frame' },
     ] as unknown as Figure[];
     for (const figure of bad) {

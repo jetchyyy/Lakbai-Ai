@@ -329,4 +329,82 @@ export const SAMPLE_FIGURES: Figure[] = [
     ],
     footer: 'FOR EXTERNAL USE ONLY. Store below 25°C. RPh: A. Villanueva, Lic. #0054321',
   },
+  {
+    type: 'chart',
+    kind: 'table',
+    title: 'Regional Civil Service Exam Passers',
+    headers: ['Region', 'Takers', 'Passers', 'Rate (%)'],
+    rows: [
+      ['NCR', 42500, 7650, '18.0'],
+      ['Region IV-A', 28400, 4260, '15.0'],
+      ['Region VII', 19200, 2688, '14.0'],
+    ],
+  },
+  {
+    type: 'chart',
+    kind: 'bar',
+    title: 'Quarterly Municipal Budget',
+    axisLabel: 'Amount',
+    unit: '₱M',
+    showValues: true,
+    categories: ['Q1', 'Q2', 'Q3', 'Q4'],
+    series: [
+      { name: 'Health', values: [12, 15, 14, 18] },
+      { name: 'Education', values: [18, 16, 20, 22] },
+    ],
+  },
+  {
+    type: 'chart',
+    kind: 'line',
+    title: 'Monthly Water Consumption',
+    axisLabel: 'Volume',
+    unit: 'm³',
+    categories: ['Jan', 'Feb', 'Mar', 'Apr'],
+    series: [
+      { name: '2025', values: [24, 22, 26, 29] },
+      { name: '2026', values: [21, 23, 25, 27] },
+    ],
+  },
+  {
+    type: 'chart',
+    kind: 'pie',
+    title: 'Household Monthly Expenses',
+    slices: [
+      { label: 'Food', percent: 40 },
+      { label: 'Housing', percent: 30 },
+      { label: 'Transport', percent: 15 },
+      { label: 'Other', percent: 15 },
+    ],
+  },
+  {
+    type: 'pattern',
+    caption: 'Abstract reasoning sequence',
+    sequence: [
+      [{ kind: 'square', size: 'l' }, { kind: 'circle', size: 's', fill: 'solid' }],
+      [{ kind: 'square', size: 'l' }, { kind: 'triangle', size: 's', fill: 'solid', rotation: 90 }],
+      [{ kind: 'square', size: 'l' }, { kind: 'diamond', size: 's', fill: 'striped' }],
+      '?',
+    ],
+    choices: [
+      [{ kind: 'square', size: 'l' }, { kind: 'pentagon', size: 's', fill: 'none' }],
+      [{ kind: 'square', size: 'l' }, { kind: 'pentagon', size: 's', fill: 'solid' }],
+      [{ kind: 'circle', size: 'l' }, { kind: 'pentagon', size: 's', fill: 'solid' }],
+      [{ kind: 'square', size: 'l' }, { kind: 'star', size: 's', fill: 'half' }],
+    ],
+  },
+  {
+    type: 'pattern',
+    caption: '3x3 abstract reasoning matrix',
+    grid: [
+      [[{ kind: 'arrow', rotation: 0 }], [{ kind: 'arrow', rotation: 90 }], [{ kind: 'arrow', rotation: 180 }]],
+      [[{ kind: 'dot', count: 1, position: 'top-left' }], [{ kind: 'dot', count: 2, position: 'center' }], [{ kind: 'dot', count: 3, position: 'bottom-right' }]],
+      [[{ kind: 'half-circle', fill: 'half', rotation: 0 }], [{ kind: 'cross' }], '?'],
+    ],
+    choices: [
+      [{ kind: 'hexagon', fill: 'none' }],
+      [{ kind: 'hexagon', fill: 'solid' }],
+      [{ kind: 'hexagon', fill: 'striped' }],
+      [{ kind: 'line', rotation: 45 }],
+    ],
+  },
 ];

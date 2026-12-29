@@ -51,6 +51,20 @@ describe('select-all-that-apply scoring', () => {
     expect(m.options[m.answer]).toBe('c');
     expect(m.select).toBeUndefined();
   });
+
+  it('keeps Figure A-D options in order when shuffling', () => {
+    const patternQ: Question = {
+      ...mcq,
+      id: 'anly-001',
+      options: ['Figure A', 'Figure B', 'Figure C', 'Figure D'],
+      answer: 2,
+    };
+    for (let n = 0; n < 20; n++) {
+      const shuffled = shuffleChoices(patternQ);
+      expect(shuffled.options).toEqual(['Figure A', 'Figure B', 'Figure C', 'Figure D']);
+      expect(shuffled.answer).toBe(2);
+    }
+  });
 });
 
 describe('single-answer pools exclude SATA', () => {

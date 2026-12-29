@@ -74,7 +74,7 @@ function crosses(a: Pt, b: Pt, box: Box): boolean {
   return true;
 }
 
-export type Pattern = 'sand' | 'clay' | 'gravel' | 'rock' | 'fill' | 'concrete' | 'water';
+export type Pattern = 'sand' | 'clay' | 'gravel' | 'rock' | 'fill' | 'concrete' | 'water' | 'striped' | 'dots' | 'cross';
 
 /**
  * Collects shapes and labels. Shapes draw in call order; labels are placed last (moving aside
@@ -131,6 +131,12 @@ export class Sheet {
     const tone = pattern === 'water' ? 'text-sky-600 dark:text-sky-400' : undefined;
     if (pattern === 'water') this.poly(points, { w: 0, fill: 'currentColor', className: 'text-sky-500 opacity-15' });
     this.poly(points, { w: 0, fill: `url(#${this.uid}-${pattern})`, className: tone });
+  }
+
+  /** Registers a pattern and returns its SVG fill url(#...) reference. */
+  patternFill(pattern: Pattern): string {
+    this.patterns.add(pattern);
+    return `url(#${this.uid}-${pattern})`;
   }
 
   circle(c: Pt, radius: number, { w = 1.5, dash, className, fill = 'none' }: LineStyle & { fill?: string } = {}) {
@@ -313,6 +319,9 @@ function pattern(kind: Pattern, id: string) {
     fill: { size: 10, body: <path d="M0 10L10 0" {...s} /> },
     concrete: { size: 18, body: <><path d="M3 6l3-3 2 4zM11 14l4-2-1 4z" {...s} />{dot(13, 4)}{dot(5, 13)}</> },
     water: { size: 26, body: <path d="M3 8h8M15 20h8" {...s} /> },
+    striped: { size: 6, body: <path d="M0 6L6 0" stroke="currentColor" strokeWidth={1.3} opacity={0.7} /> },
+    dots: { size: 7, body: <circle cx={3.5} cy={3.5} r={1.3} fill="currentColor" opacity={0.7} /> },
+    cross: { size: 7, body: <path d="M0 7L7 0M0 0l7 7" stroke="currentColor" strokeWidth={1} opacity={0.65} /> },
   };
   const { size, body } = tiles[kind];
   return <pattern key={id} id={id} width={size} height={size} patternUnits="userSpaceOnUse">{body}</pattern>;
