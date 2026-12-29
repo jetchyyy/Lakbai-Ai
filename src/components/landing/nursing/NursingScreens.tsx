@@ -3,10 +3,11 @@ import {
   AlertCircle,
   ArrowDown,
   ArrowLeft,
-  ArrowRight,
   ArrowUp,
   Award,
   BookOpen,
+  ClipboardList,
+  UserRound,
   Bookmark,
   Check,
   CheckCircle2,
@@ -18,7 +19,6 @@ import {
   Gift,
   HelpCircle,
   Home,
-  Menu,
   Minus,
   Moon,
   Shuffle,
@@ -28,10 +28,9 @@ import {
   X,
 } from 'lucide-react';
 import { AppMark, AppWordmark } from '../../common/AppMark';
-import { MeanderField } from '../../common/Greek';
-import { Ody } from '../../common/Ody';
 import { CoinIcon } from '../../play/CoinIcon';
 import { StatusBar } from '../PhoneHome';
+import { HomeStill } from '../HomeStill';
 import { NLE_PAPERS } from '../../../data/licenses';
 
 /**
@@ -72,13 +71,14 @@ const TopBar: React.FC = () => (
 
 const TABS = [
   { icon: Home, label: 'Home' },
-  { icon: Gamepad2, label: 'Play' },
   { icon: BookOpen, label: 'Subjects' },
-  { icon: Award, label: 'Cards' },
-  { icon: Menu, label: 'More' },
+  { icon: Gamepad2, label: 'Play' },
+  { icon: ClipboardList, label: 'Boards' },
+  { icon: UserRound, label: 'Profile' },
 ] as const;
 
-type Tab = (typeof TABS)[number]['label'];
+/** Flashcards opens from the menu and subject pages, so it has no tab of its own. */
+type Tab = (typeof TABS)[number]['label'] | 'Flashcards';
 
 /** The app's phone tab bar (BottomNav), with room for the home indicator. */
 const TabBar: React.FC<{ active: Tab }> = ({ active }) => (
@@ -199,36 +199,18 @@ const StatCard: React.FC<(typeof STATS)[number]> = ({ title, value, icon: Icon, 
   </div>
 );
 
-/** Home with the NLE daily challenge, as on a phone. */
+/** Home with today's review, as on a phone. */
 export const NurseHome: React.FC = () => (
   <AppScreen tab="Home">
-    <div className="relative mb-8 flex items-center overflow-hidden rounded-3xl bg-navy p-5 text-warm-white ring-1 ring-slate-800">
-      <MeanderField className="text-white/[0.045]" />
-      <Ody expression="happy" size={64} panel decorative className="absolute right-5 top-5 z-20" />
-      <div className="relative z-10 w-full min-w-0 text-left">
-        <div className="min-h-[84px] pr-24">
-          <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-orange-300">
-            <Flame className="h-3.5 w-3.5" />
-            Daily Challenge &middot; NLE
-          </span>
-          <p className="mb-2 font-display text-2xl font-bold leading-tight tracking-tight">Today&rsquo;s Daily Challenge</p>
-        </div>
-        <p className="mb-5 text-xs font-medium leading-relaxed text-mist">10 fresh questions · keep your streak alive</p>
-        <div className="flex flex-col gap-2.5">
-          <AccentButton className="w-full">
-            Start Daily Challenge <ArrowRight className="ml-2 h-4 w-4" />
-          </AccentButton>
-          <span className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-white/20 text-sm font-semibold text-warm-white">
-            Play &amp; Review
-          </span>
-        </div>
-      </div>
-    </div>
-    <div className="space-y-6">
-      {STATS.map((s) => (
-        <StatCard key={s.title} {...s} />
-      ))}
-    </div>
+    <HomeStill
+      sample={{
+        short: 'NLE',
+        review: '6 past mistakes · 4 cards · 2 new',
+        streak: 9,
+        subject: { code: 'NP1', name: 'Community Health Nursing' },
+        mock: 'Mock boards',
+      }}
+    />
   </AppScreen>
 );
 
@@ -456,7 +438,7 @@ export const PriorityScreen: React.FC = () => (
 
 /** fc-np2-002 (Naegele's rule), flipped to its answer. */
 export const NurseFlashcard: React.FC = () => (
-  <AppScreen tab="Cards">
+  <AppScreen tab="Flashcards">
     <div className="mb-6 flex flex-col gap-4">
       <div>
         <p className="font-display text-2xl font-extrabold text-slate-800 dark:text-slate-100">Concept Flashcards</p>

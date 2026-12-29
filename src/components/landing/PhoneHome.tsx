@@ -1,8 +1,8 @@
 import React from 'react';
-import { BookOpen, Flame, Gamepad2, Home, Layers, ListChecks, Menu, Timer, TriangleAlert, TrendingUp, Award } from 'lucide-react';
+import { BookOpen, ClipboardList, Flame, Gamepad2, Home, UserRound } from 'lucide-react';
 import { AppMark } from '../common/AppMark';
-import { Ody } from '../common/Ody';
 import { CoinIcon } from '../play/CoinIcon';
+import { HomeStill } from './HomeStill';
 
 /**
  * A still of the Lakbai AI home screen for the landing-page iPhone.
@@ -29,21 +29,21 @@ export const StatusBar: React.FC = () => (
   </div>
 );
 
-const ACTIONS = [
-  { icon: ListChecks, label: 'Quiz' },
-  { icon: Layers, label: 'Flashcards' },
-  { icon: Gamepad2, label: 'Games' },
-  { icon: Timer, label: 'Mock exam' },
-  { icon: TriangleAlert, label: 'Mistakes' },
-];
-
 const TABS = [
   { icon: Home, label: 'Home', active: true },
-  { icon: Gamepad2, label: 'Play' },
   { icon: BookOpen, label: 'Subjects' },
-  { icon: Award, label: 'Cards' },
-  { icon: Menu, label: 'More' },
+  { icon: Gamepad2, label: 'Play' },
+  { icon: ClipboardList, label: 'Mock' },
+  { icon: UserRound, label: 'Profile' },
 ];
+
+const SAMPLE = {
+  short: 'CPALE',
+  review: '6 past mistakes · 4 cards · 2 new',
+  streak: 12,
+  subject: { code: 'FAR', name: 'Financial Accounting and Reporting' },
+  mock: 'Mock exam',
+};
 
 export const PhoneHome: React.FC = () => (
   <div className="relative h-full w-full bg-slate-50 font-sans text-slate-800 dark:bg-slate-950 dark:text-slate-100">
@@ -66,81 +66,8 @@ export const PhoneHome: React.FC = () => (
       </span>
     </div>
 
-    {/* Greeting */}
-    <div className="px-5 pt-2">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Sunday, December 13</p>
-      <p className="mt-1 font-display text-[25px] font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-        Good evening, <span className="font-bold">Ana</span>!
-      </p>
-    </div>
-
-    {/* Ody tip */}
-    <div className="relative mt-4 flex items-end gap-2 bg-blue-50 px-4 pt-3 dark:bg-blue-500/10">
-      <Ody expression="thinking" size={96} decorative className="shrink-0 -mb-1" />
-      <div className="mb-4 flex-1 rounded-2xl bg-white px-3.5 py-3 shadow-sm dark:bg-slate-900">
-        <p className="text-[12px] font-bold text-blue-600 dark:text-blue-400">Ody</p>
-        <p className="mt-0.5 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">
-          You're 2 days from a 14-day streak. Today's Daily Challenge takes about 5 minutes.
-        </p>
-      </div>
-    </div>
-
-    {/* Daily challenge */}
-    <div className="mx-5 mt-4 rounded-2xl bg-navy p-4 text-warm-white">
-      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-400">Daily challenge · CPALE</p>
-      <div className="mt-1.5 flex items-center justify-between">
-        <div>
-          <p className="font-display text-[18px] font-bold">10 questions</p>
-          <p className="text-[12px] text-mist">FAR, AUD and Tax · about 5 min</p>
-        </div>
-        <span className="rounded-xl bg-blue-500 px-4 py-2 text-[13px] font-bold text-slate-900">Start</span>
-      </div>
-    </div>
-
-    {/* Quick actions */}
-    <div className="mt-5 px-5">
-      <p className="font-display text-[15px] font-bold text-slate-900 dark:text-slate-50">Quick actions</p>
-      <div className="mt-3 flex justify-between">
-        {ACTIONS.map(({ icon: Icon, label }) => (
-          <span key={label} className="flex w-[62px] flex-col items-center gap-1.5">
-            <span className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-slate-100 bg-white text-blue-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-blue-400">
-              <Icon className="h-[22px] w-[22px]" />
-            </span>
-            <span className="text-[10.5px] font-medium text-slate-600 dark:text-slate-300">{label}</span>
-          </span>
-        ))}
-      </div>
-    </div>
-
-    {/* Progress cards */}
-    <div className="mt-5 grid grid-cols-2 gap-3 px-5">
-      <div className="rounded-2xl border border-slate-100 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-        <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Accuracy</p>
-        <div className="mt-2 flex items-center gap-3">
-          <svg width="58" height="58" viewBox="0 0 36 36" aria-hidden>
-            <circle cx="18" cy="18" r="15" fill="none" strokeWidth="5" className="stroke-slate-100 dark:stroke-slate-800" />
-            <circle cx="18" cy="18" r="15" fill="none" strokeWidth="5" strokeLinecap="round" stroke="#FF6F07" strokeDasharray="68 94.2" transform="rotate(-90 18 18)" />
-            <text x="18" y="21" textAnchor="middle" fontSize="9" fontWeight="700" className="fill-slate-900 dark:fill-slate-50">72%</text>
-          </svg>
-          <div className="space-y-1 text-[10.5px] text-slate-500 dark:text-slate-400">
-            <p><b className="text-slate-800 dark:text-slate-100">FAR</b> 78%</p>
-            <p><b className="text-slate-800 dark:text-slate-100">AUD</b> 70%</p>
-            <p><b className="text-slate-800 dark:text-slate-100">TAX</b> 64%</p>
-          </div>
-        </div>
-      </div>
-      <div className="rounded-2xl border border-slate-100 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-        <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">This week</p>
-        <p className="mt-2 flex items-center gap-1.5 font-display text-[20px] font-bold text-slate-900 dark:text-slate-50">
-          <TrendingUp className="h-4 w-4 text-emerald-500" /> 148
-        </p>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">questions answered</p>
-        <div className="mt-2.5 flex h-[26px] items-end gap-1">
-          {[40, 65, 30, 80, 55, 95, 70].map((h, i) => (
-            <span key={i} className={i === 5 ? 'flex-1 rounded-sm bg-blue-500' : 'flex-1 rounded-sm bg-slate-200 dark:bg-slate-700'} style={{ height: `${h}%` }} />
-          ))}
-        </div>
-      </div>
+    <div className="px-5 pt-3">
+      <HomeStill sample={SAMPLE} />
     </div>
 
     {/* Tab bar */}

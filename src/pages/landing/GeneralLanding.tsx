@@ -10,19 +10,15 @@ import {
   ShieldCheck,
   Bot,
   Target,
-  Check,
   Compass,
-  Flame,
   Gamepad2,
   Layers,
   ListChecks,
   Quote,
-  RotateCcw,
-  Smartphone,
   Timer,
   Trophy,
 } from 'lucide-react';
-import { visibleLicenses, isLicenseOpen, licenseCopy } from '../../data/licenses';
+import { visibleLicenses, isLicenseOpen } from '../../data/licenses';
 import type { Features } from '../../shared/sync-keys';
 import { SITE_GAMES, SITE_STATS } from '../../data/siteStats';
 import { APP_NAME } from '../../lib/brand';
@@ -32,10 +28,12 @@ import { LandingShell } from '../../components/landing/LandingShell';
 import { CountUp, Reveal, WordRise } from '../../components/landing/motion';
 import { DeviceStage } from '../../components/landing/general/DeviceStage';
 import { AiStage } from '../../components/landing/general/AiStage';
+import { FeatureShowcase } from '../../components/landing/general/FeatureShowcase';
+import { LicenseGrid } from '../../components/landing/general/LicenseGrid';
 import { PricingSection } from '../../components/landing/PricingSection';
 import { usePageTitle, usePublicFeatures, usePublicPlans, useTestimonials } from '../../components/landing/publicData';
 import { SectionHead } from '../../components/landing/SectionHead';
-import { EASE, EASE_EXPO, stagger } from '../../components/landing/tokens';
+import { EASE_EXPO, stagger } from '../../components/landing/tokens';
 import { PartnerInquirySection } from '../../components/plans/PartnerInquirySection';
 
 const NAV = [
@@ -70,39 +68,6 @@ const FOCUS_RING =
 
 const CARD_FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900';
-
-const CORE_FEATURES = [
-  {
-    icon: ListChecks,
-    title: 'Exam-style questions with explanations',
-    desc: 'Practice with items written like the real exam, each with an explanation of the answer and its source.',
-  },
-  {
-    icon: Layers,
-    title: 'Flashcards',
-    desc: 'Drill key terms, concepts, and rules in quick sessions designed to help important details stick.',
-  },
-  {
-    icon: Timer,
-    title: 'Timed mock exams',
-    desc: 'Simulate exam-day pacing and stamina with full timed practice tests before the real thing.',
-  },
-  {
-    icon: RotateCcw,
-    title: 'Mistakes list to re-drill',
-    desc: 'Questions you get wrong go to a mistakes list, so you can come back and re-drill your weak topics.',
-  },
-  {
-    icon: Gamepad2,
-    title: `${SITE_GAMES.length} study games`,
-    desc: `Turn daily recall into a habit with ${SITE_GAMES.length} quick study games when you want a break from long drills.`,
-  },
-  {
-    icon: Flame,
-    title: 'Streaks, ranks and daily rewards',
-    desc: 'Stay consistent through review season with study streaks, progression ranks, and daily rewards for showing up.',
-  },
-] as const;
 
 /**
  * The AI study partner. `soon: true` shows a "Soon" tag; flip it to false when the feature ships.
@@ -296,169 +261,18 @@ export const GeneralLanding: React.FC = () => {
       {/* Licenses */}
       <section id="licenses" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <SectionHead eyebrow="Licenses" title="Choose your license" />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-          {visibleLicenses(features).map((license, i) => {
-            const isLive = isLicenseOpen(license, features);
-            return (
-              <Reveal
-                key={license.id}
-                as="article"
-                delay={stagger(i, 0.08)}
-                from={{ y: 36, scale: 0.96 }}
-                className="h-full"
-              >
-                <motion.div
-                  whileHover={reduce ? undefined : { y: -5 }}
-                  transition={{ duration: 0.25, ease: EASE }}
-                  className="h-full flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900 p-6 transition-colors"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      {license.short}
-                    </span>
-                    {!isLive && (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-[0.06em] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-                        Coming soon
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="mt-3 font-display font-bold text-xl text-slate-900 dark:text-slate-50 leading-snug">
-                    {license.brand}
-                  </h3>
-                  <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mt-0.5">{license.exam}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{license.audience}</p>
-
-                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{licenseCopy(license, isLive).blurb}</p>
-
-                  <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-200 flex-1">
-                    {licenseCopy(license, isLive).facts.map((fact) => (
-                      <li key={fact} className="flex items-start gap-2.5">
-                        <Check
-                          className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"
-                          strokeWidth={2.5}
-                          aria-hidden
-                        />
-                        <span>{fact}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-                    <Link
-                      to={license.path}
-                      className={cn(
-                        'group w-full inline-flex items-center justify-center h-11 px-4 rounded-xl text-sm font-semibold active:scale-[0.97] transition',
-                        isLive
-                          ? 'bg-blue-500 hover:bg-blue-400 text-slate-900'
-                          : 'border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-800 dark:text-slate-100',
-                        CARD_FOCUS_RING,
-                      )}
-                    >
-                      {isLive ? "See what's inside" : 'Join the waitlist'}
-                      <ArrowRight
-                        className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden
-                      />
-                    </Link>
-                  </div>
-                </motion.div>
-              </Reveal>
-            );
-          })}
-
-          {/* Muted card for future tracks */}
-          <Reveal
-            as="article"
-            delay={stagger(visibleLicenses(features).length, 0.08)}
-            from={{ y: 36, scale: 0.96 }}
-            className="h-full"
-          >
-            <div className="h-full flex flex-col justify-between rounded-2xl bg-slate-100/70 dark:bg-slate-900/50 border border-dashed border-slate-300 dark:border-slate-700 p-6">
-              <div>
-                <span
-                  aria-hidden
-                  className="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400"
-                >
-                  <Compass className="w-5 h-5" />
-                </span>
-                <h3 className="mt-4 font-display font-bold text-xl text-slate-700 dark:text-slate-200 leading-snug">
-                  More licenses on the way
-                </h3>
-                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                  We are bringing {APP_NAME} to more Philippine licenses over time, from professional board exams to
-                  driver&rsquo;s licenses and certifications. New tracks will appear here as they open.
-                </p>
-              </div>
-              <p className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
-                One account and one Pro plan work across every live track.
-              </p>
-            </div>
-          </Reveal>
-        </div>
+        <LicenseGrid features={features} />
       </section>
 
       {/* Features */}
-      <section id="features" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
-        <SectionHead eyebrow="Features" title="What every license gets" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-          {CORE_FEATURES.map(({ icon: Icon, title, desc }, i) => (
-            <Reveal
-              key={title}
-              as="article"
-              delay={stagger(i)}
-              from={{ y: 32, scale: 0.96 }}
-              className="h-full"
-            >
-              <motion.div
-                whileHover={reduce ? undefined : { y: -4 }}
-                transition={{ duration: 0.25, ease: EASE }}
-                className="h-full flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900 p-6 transition-colors"
-              >
-                <span
-                  aria-hidden
-                  className="w-11 h-11 shrink-0 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400"
-                >
-                  <Icon className="w-5 h-5" />
-                </span>
-                <h3 className="mt-4 font-display font-semibold text-base text-slate-900 dark:text-slate-50 leading-snug">
-                  {title}
-                </h3>
-                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{desc}</p>
-              </motion.div>
-            </Reveal>
-          ))}
-
-          {/* Full-width card for browser / home screen access */}
-          <Reveal
-            as="article"
-            delay={stagger(CORE_FEATURES.length)}
-            from={{ y: 32, scale: 0.96 }}
-            className="sm:col-span-2 lg:col-span-3"
-          >
-            <motion.div
-              whileHover={reduce ? undefined : { y: -4 }}
-              transition={{ duration: 0.25, ease: EASE }}
-              className="h-full flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-900 p-6 transition-colors"
-            >
-              <span
-                aria-hidden
-                className="w-12 h-12 shrink-0 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center text-blue-600 dark:text-blue-400"
-              >
-                <Smartphone className="w-6 h-6" />
-              </span>
-              <div>
-                <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-50 leading-snug">
-                  Works on any phone or laptop, no app store needed
-                </h3>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Study right in your browser on Android, iPhone, or desktop, and add {APP_NAME} to your home screen
-                  for quick access without an app store download.
-                </p>
-              </div>
-            </motion.div>
-          </Reveal>
+      <section id="features" className="scroll-mt-20 py-12">
+        <div className="max-w-6xl mx-auto px-4 md:px-6">
+          <SectionHead eyebrow="Features" title="Everything you need to review, in one app" />
         </div>
+        <FeatureShowcase features={features} />
+        <p className="max-w-6xl mx-auto px-4 md:px-6 mt-6 text-base text-slate-700 dark:text-slate-200">
+          Works in the browser on any phone or laptop. Add it to your home screen, no app store needed.
+        </p>
       </section>
 
       {/* Brand story band */}
