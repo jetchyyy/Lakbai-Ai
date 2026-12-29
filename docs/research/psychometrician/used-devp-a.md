@@ -355,3 +355,30 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b01-098: Havighurst reading readiness vs adolescent social responsibility
 - devp-b01-099: Childhood bullying (10yo Carlo) vs early adulthood rent/overtime (24yo Paolo)
 - devp-b01-100: PRBP Sec X-A independent ethics review & withdrawal rights
+
+## `b02-devp`
+- devp-b02-001: Marcia identity achievement (22yo clerk -> nursing school)
+- devp-b02-002: 8-10 month milestones (crawling & emerging pincer grasp)
+- devp-b02-003: Adolescent self-consciousness & body image (16yo Dan braces)
+- devp-b02-004: Erikson autonomy -> will virtue (2yo Miko scooping rice)
+- devp-b02-005: Late adulthood retirement & role loss (66yo Mateo treasurer)
+- devp-b02-006: Childhood dyslexia (7yo Ria) vs adolescent identity choices (17yo Bea)
+- devp-b02-007: Havighurst middle childhood personal independence vs adolescent emotional independence (Jun & Cara)
+- devp-b02-008: Turner syndrome (XO in biological females)
+- devp-b02-009: Havighurst selecting a mate vs learning to live with partner
+- devp-b02-010: Preterm (32w) and very low birth weight (1,420 g < 1,500 g)
+- devp-b02-011: Early adulthood work/intimacy (25yo Elena) vs late-life macular degeneration & widowhood
+- devp-b02-012: Proximodistal trend (whole-arm swiping before pincer grasp)
+- devp-b02-013: Piaget preoperational animism (5yo Clara 'sun got sleepy')
+- devp-b02-014: Teratology organ-specific timing (week 4 heart vs week 28 brain)
+- devp-b02-015: Havighurst early childhood habits/modesty vs middle childhood peer games
+- devp-b02-016: Patient autonomy refusing dialysis (64yo Davao)
+- devp-b02-017: Causality component of children's death concept
+- devp-b02-018: Havighurst middle adulthood assisting teens rationale
+- devp-b02-019: Havighurst middle childhood academic skills vs adolescent career prep
+- devp-b02-020: Havighurst later maturity age-group affiliation (69yo Rosa walking club)
+- devp-b02-021: PRBP Sec X-M student thesis primary authorship
+- devp-b02-022: Foodborne/pollutant teratogens (mercury, Listeria crossing placenta)
+- devp-b02-023: Childhood abuse -> disrupted attachment & peer dysregulation
+- devp-b02-024: Middle childhood mastery feedback vs public ranking charts
+- devp-b02-025: Arnett feeling in-between (24yo Marco DepEd vs grad school)
