@@ -253,3 +253,30 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-248: Passive vs active euthanasia (ventilator withdrawal vs lethal drug)
 - devp-249: Organ donation ethics (autonomy & beneficence after brain death)
 - devp-250: Patient autonomy + culturally sensitive family dialogue in Cebu end-of-life care
+
+## `b01-devp`
+- devp-b01-001: Longitudinal practice effects inflating spatial-puzzle gains
+- devp-b01-002: Havighurst middle adulthood civic & social responsibility rationale
+- devp-b01-003: 21mo Tarlac toddler walking steps, kicking, 'No bed!'
+- devp-b01-004: Levinson early adult transition & the Dream (22yo Paulo)
+- devp-b01-005: Havighurst early childhood concept formation vs adolescent marriage prep
+- devp-b01-006: Adolescent body image (15yo Rica) vs midlife empty nest/plateau (52yo Lorna)
+- devp-b01-007: Early adulthood transition to parenthood sleep/role/finance stress
+- devp-b01-008: Prenatal intrauterine adversity vs late-life chronic illness
+- devp-b01-009: Worden Task 1 accepting reality of loss
+- devp-b01-010: PRBP Sec X-C recording voice/image exceptions
+- devp-b01-011: Baumrind permissive parenting outcome (warmth + low limits -> impulsivity)
+- devp-b01-012: Fantz visual-preference method in newborns
+- devp-b01-013: Erikson role confusion from unexamined parental pre-law pressure
+- devp-b01-014: Marcia ideological moratorium (19yo Clara interfaith dialogues)
+- devp-b01-015: RA 11036 Sec 10 legal representative order (spouse first)
+- devp-b01-016: Mahler differentiation/hatching subphase (7mo Kira comparing faces)
+- devp-b01-017: Pavlov stimulus generalization -> discrimination (white coat vs syringe)
+- devp-b01-018: Inadequate prenatal care (missed preeclampsia/anemia/infection)
+- devp-b01-019: Late-life compensation (74yo Delia seamstress magnifier & checklists)
+- devp-b01-020: Baltes maintenance & regulation of loss (84yo Ernesto post-hip surgery)
+- devp-b01-021: Palliative care alongside active chemo vs hospice
+- devp-b01-022: Schaie executive stage (48yo Dr. Reyes hospital director)
+- devp-b01-023: Active vs passive child (curious infant eliciting caregiver speech)
+- devp-b01-024: Vygotsky internalization of private speech to inner speech (8yo Mateo)
+- devp-b01-025: Paternal prenatal factors (toxins, secondhand smoke, paternal age)
