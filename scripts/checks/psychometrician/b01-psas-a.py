@@ -26,10 +26,6 @@ def psas_b01_013():
     return 100 + 15 * (13 - 10) / 3
 
 
-def psas_b01_014():
-    return 540 + 1.96 * 100 * math.sqrt(1 - 0.91)
-
-
 def psas_b01_018():
     return 1.96 * 15 * math.sqrt(2 - 0.95 - 0.95)
 

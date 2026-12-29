@@ -218,7 +218,7 @@
 - psas-b01-011: validity coefficient name
 - psas-b01-012: triple a short scale against a requirement
 - psas-b01-013: scaled score to index scale
-- psas-b01-014: upper 95% limit on a 500 scale
+- psas-b01-014: score band converted to percentiles
 - psas-b01-015: grade norm definition
 - psas-b01-016: clinical test proposed for promotion
 - psas-b01-017: mastered but low rank
@@ -300,7 +300,7 @@
 - psas-b02-034: sten to T
 - psas-b02-035: r from r squared with sign
 - psas-b02-036: SEM after doubling length
-- psas-b02-037: estimated true score below mean
+- psas-b02-037: score needed for CI above a bar
 - psas-b02-038: Friedman for repeated ranks
 - psas-b02-039: test bias definition
 - psas-b02-040: inter-scorer definition
@@ -314,12 +314,71 @@
 - psas-b02-048: screen moved to low-prevalence setting
 - psas-b02-049: caution on single subtests
 - psas-b02-050: 68% lower limit
-- psas-b02-051: correct both at .80
+- psas-b02-051: area from -1 to +2 SD
 - psas-b02-052: Bonferroni alpha
 - psas-b02-053: life events checklist
 - psas-b02-054: choose item for criterion prediction
 - psas-b02-055: phone version needs equivalence
-- psas-b02-056: rho with six ranks
+- psas-b02-056: within-groups df
 - psas-b02-057: scatterplot definition
 - psas-b02-058: all items p=.50 for wide range
 - psas-b02-059: SE estimate of zero
+- psas-b03-001: mean definition
+- psas-b03-002: sensitivity term
+- psas-b03-003: true score definition
+- psas-b03-004: index of reliability
+- psas-b03-005: empirical keying same-sample accuracy
+- psas-b03-006: extreme groups inflate r
+- psas-b03-007: construct-irrelevant instructions
+- psas-b03-008: why standardized procedures matter
+- psas-b03-009: meaning of a significant correlation
+- psas-b03-010: validity depends on use and population
+- psas-b03-011: tryout sample unlike target takers
+- psas-b03-012: convergent evidence term
+- psas-b03-013: minimum experts with panel of 20
+- psas-b03-014: mean CVR against a standard
+- psas-b03-015: deviation score
+- psas-b03-016: hard items from untaught content
+- psas-b03-017: raw from z above mean
+- psas-b03-018: percent agreement across three levels
+- psas-b03-019: mean p from mean total score
+- psas-b03-020: line passes through means
+- psas-b03-021: compare z, T and percentile
+- psas-b03-022: no gain over shorter scale
+- psas-b03-023: item validity index
+- psas-b03-024: weak item on essential content
+- psas-b03-025: SD after multiplying by 3
+- psas-b03-026: Pearson on ranks justification
+- psas-b03-027: post hoc after significant F
+- psas-b03-028: why point-biserial for item-total
+- psas-b03-029: adding a constant leaves r unchanged
+- psas-b03-030: IQ-type 70 to z
+- psas-b03-031: no qualified examiner
+- psas-b03-032: subscale use with only total reliability
+- psas-b03-033: purpose of tryout before norming
+- psas-b03-034: scaled score 4 to percentile
+- psas-b03-035: solve SD from distance
+- psas-b03-036: ordinal scale definition
+- psas-b03-037: SD of uncorrelated composite
+- psas-b03-038: item difficulty term
+- psas-b03-039: uneven prediction across range
+- psas-b03-040: cutoff adjustment when misses are costly
+- psas-b03-041: mean change does not apply to all
+- psas-b03-042: cherry-picked subgroup correlation
+- psas-b03-043: percentile 99 is not percent correct
+- psas-b03-044: selection ratio 5% versus 80%
+- psas-b03-045: equal reliability unequal usefulness
+- psas-b03-046: poor CFA fit reading
+- psas-b03-047: specificity from flagged counts
+- psas-b03-048: sample SD from sum of squares
+- psas-b03-049: pooled SD
+- psas-b03-050: middle 68% range
+- psas-b03-051: chi-square identification
+- psas-b03-052: stanine capped at 9
+- psas-b03-053: practice effect on retest
+- psas-b03-054: variance explained against adoption rule
+- psas-b03-055: number of pairwise comparisons
+- psas-b03-056: size of shrinkage
+- psas-b03-057: 95% margin against adoption limit
+- psas-b03-058: subtest gap in SD units
+- psas-b03-059: known-groups evidence in a case

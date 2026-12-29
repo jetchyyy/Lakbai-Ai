@@ -61,10 +61,6 @@ def psas_b02_036():
     return 10 * math.sqrt(1 - r)
 
 
-def psas_b02_037():
-    return 50 + 0.90 * (30 - 50)
-
-
 def psas_b02_041():
     return (75 - 20) / 1.1
 
@@ -82,14 +78,17 @@ def psas_b02_050():
     return 130 - 20 * math.sqrt(1 - 0.96)
 
 
-def psas_b02_051():
-    return 0.48 / math.sqrt(0.80 * 0.80)
-
-
 def psas_b02_052():
     return 0.05 / 5
 
 
+def psas_b02_037():
+    return 100 + 1.96 * 5
+
+
+def psas_b02_051():
+    return 34 + 95 / 2
+
+
 def psas_b02_056():
-    n, d2 = 6, 14
-    return 1 - 6 * d2 / (n * (n ** 2 - 1))
+    return 3 * 12 - 3
