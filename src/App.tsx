@@ -51,6 +51,7 @@ const CivilLanding = lazy(() => import('./pages/landing/CivilLanding'));
 const ElectricalLanding = lazy(() => import('./pages/landing/ElectricalLanding'));
 const MechanicalLanding = lazy(() => import('./pages/landing/MechanicalLanding'));
 const PharmacyLanding = lazy(() => import('./pages/landing/PharmacyLanding'));
+const CivilServiceLanding = lazy(() => import('./pages/landing/CivilServiceLanding'));
 const Login = lazy(() => import('./pages/Login'));
 const Signup = lazy(() => import('./pages/Signup'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
@@ -133,6 +134,7 @@ export const App: React.FC = () => (
         <Route path="/electrical" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <ElectricalLanding />} />
         <Route path="/mechanical" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <MechanicalLanding />} />
         <Route path="/pharmacy" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <PharmacyLanding />} />
+        <Route path="/civil-service" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <CivilServiceLanding />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
