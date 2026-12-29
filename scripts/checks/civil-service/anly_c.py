@@ -25,12 +25,6 @@ def anly_273():
     return ((90 + 110) / (300 + 500)) * 100
 
 
-def anly_274():
-    digital_pct = ((60 - 20) / 20) * 100
-    room_pct = ((60 - 40) / 40) * 100
-    return digital_pct - room_pct
-
-
 def anly_275():
     return (120 * 30000 + 80 * 40000) / (120 + 80)
 
@@ -49,10 +43,6 @@ def anly_279():
 
 def anly_280():
     return 0.25 * 360
-
-
-def anly_281():
-    return 1.10 * 300 + 1.20 * 200
 
 
 def anly_307():
@@ -80,13 +70,11 @@ def anly_313():
 
 
 def anly_314():
-    solar_pct = ((65 - 25) / 25) * 100
-    hydro_pct = ((60 - 50) / 50) * 100
-    return solar_pct - hydro_pct
+    return round(65 / (65 + 60) * 100)
 
 
 def anly_315():
-    return (60 * 500 + 40 * 600) / (60 + 40)
+    return (60 * 500 + 40 * 600) / 600
 
 
 def anly_316():
@@ -134,13 +122,11 @@ def anly_347():
 
 
 def anly_348():
-    epay_pct = ((60 - 20) / 20) * 100
-    cash_pct = ((100 - 80) / 80) * 100
-    return epay_pct - cash_pct
+    return (65 + 15) / ((125 - 5) + (65 + 15)) * 100
 
 
 def anly_349():
-    return (30 * 25000 + 20 * 30000) / (30 + 20)
+    return (1500000 - (30 * 25000 + 20 * 30000)) / 25000
 
 
 def anly_350():

@@ -7,11 +7,11 @@ def anly_b03_038():
 
 
 def anly_b03_039():
-    return round((50 + 60 + 70 + 60) / 4 - (45 + 50 + 55 + 50) / 4)
+    return sum(c / a >= 0.85 for a, c in [(60, 54), (80, 66), (50, 44), (90, 72)])
 
 
 def anly_b03_040():
-    return round(((240 - 120) / 240) * 100)
+    return 320 * (320 / 400)
 
 
 def anly_b03_041():
@@ -19,13 +19,7 @@ def anly_b03_041():
 
 
 def anly_b03_042():
-    return round((60 * 700 + 40 * 500) / 100)
-
-
-def anly_b03_043():
-    tele = ((75 - 25) / 25) * 100
-    walk = ((100 - 80) / 80) * 100
-    return round(tele - walk)
+    return round((60 * 500 * 0.10) / (40 * 750 + 60 * 500) * 100, 1)
 
 
 def anly_b03_044():
@@ -33,4 +27,4 @@ def anly_b03_044():
 
 
 def anly_b03_045():
-    return round(1.15 * 400 + 0.90 * 300)
+    return ((920 - 320) - 480) / 480 * 100
