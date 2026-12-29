@@ -32,3 +32,28 @@ def pceut_b03_059():
 def pceut_b03_062():
     t,temp,ref,z=5.0,131.1,121.1,10
     return t*10**((temp-ref)/z)
+
+
+def pceut_b03_063():
+    c,dt_drug,dt_nacl,target,v=2.0,0.14,0.576,0.52,60
+    return (target-c*dt_drug)/dt_nacl/100*v
+
+
+def pceut_b03_068():
+    at,dt,ar,dr=28,100,35,100
+    return (at/dt)/(ar/dr)*100
+
+
+def pceut_b03_069():
+    pka,ph=8.4,7.4
+    return 100/(1+10**(pka-ph))
+
+
+def pceut_b03_072():
+    dl,r0,t=50,15,12
+    return dl+r0*t
+
+
+def pceut_b03_073():
+    iv,s,f=140,0.85,0.70
+    return iv/(s*f)
