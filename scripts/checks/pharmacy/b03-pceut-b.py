@@ -80,3 +80,8 @@ def pceut_b03_082():
 def pceut_b03_083():
     usl,lsl,mean,sd=315,285,303,4.0
     return min(usl-mean,mean-lsl)/(3*sd)
+
+
+def pceut_b03_088():
+    qty,price,vat,disc=14,44.80,0.12,0.20
+    return qty*price/(1+vat)*(1-disc)
