@@ -194,3 +194,184 @@ def numa_173():
     rem_profit = 62000 - 12000
     ana_share = 20000 / (20000 + 30000 + 50000)
     return 12000 + rem_profit * ana_share
+
+
+def numa_174():
+    return 60 * 3.5
+
+
+def numa_175():
+    return 270 / 3
+
+
+def numa_176():
+    return (1080 / 6) / 60
+
+
+def numa_177():
+    return 120 / 15
+
+
+def numa_178():
+    return 60 * 0.25
+
+
+def numa_179():
+    return 24 * 15
+
+
+def numa_180():
+    return 1 / (1 / 10 + 1 / 15)
+
+
+def numa_181():
+    return 420 / (55 + 65)
+
+
+def numa_182():
+    return 180 / (18 + 22)
+
+
+def numa_183():
+    return 72 * (40 / 60)
+
+
+def numa_184():
+    return 1 / (1 / 6 - 1 / 12)
+
+
+def numa_185():
+    salt = 20 * 0.30 + 30 * 0.10
+    return (salt / (20 + 30)) * 100
+
+
+def numa_186():
+    return 1 / (1 / 4 - 1 / 12)
+
+
+def numa_187():
+    down = 45 / 3
+    up = 45 / 5
+    return (down + up) / 2
+
+
+def numa_188():
+    down = 60 / 3
+    up = 60 / 6
+    return (down - up) / 2
+
+
+def numa_189():
+    return (6 / 8 + 4 / 4) * 60
+
+
+def numa_190():
+    head_start = 60 * 1
+    return head_start / (80 - 60)
+
+
+def numa_191():
+    water = 30 * (1 - 0.20)
+    final_vol = water / (1 - 0.40)
+    return final_vol - 30
+
+
+def numa_192():
+    return 1 / (1 / 6 + 1 / 12 + 1 / 12)
+
+
+def numa_193():
+    total_dist = 24 * 2
+    total_time = 24 / 12 + 24 / 24
+    return total_dist / total_time
+
+
+def numa_194():
+    # 300(30 - x) + 450x = 350*30
+    return (350 * 30 - 300 * 30) / (450 - 300)
+
+
+def numa_195():
+    return (150 / 6) * 3.6
+
+
+def numa_196():
+    rem = 1 - 1 / 4
+    combined = 1 / 4 + 1 / 12
+    return rem / combined
+
+
+def numa_197():
+    total_dist = 150 + 180
+    total_time = 150 / 50 + 180 / 60
+    return total_dist / total_time
+
+
+def numa_198():
+    salt = 50 * 0.12
+    final_vol = salt / 0.20
+    return 50 - final_vol
+
+
+def numa_199():
+    return (360 / 15) * (60 + 20)
+
+
+def numa_200():
+    done_2h = 2 * (1 / 8 + 1 / 12 - 1 / 24)
+    rem = 1 - done_2h
+    return rem / (1 / 8 + 1 / 12)
+
+
+def numa_201():
+    rem_dist = 320 - 50 * 1
+    return 1 + rem_dist / (50 + 40)
+
+
+def numa_202():
+    water = 20 * 0.90 + 20 * 0.70
+    final_vol = water / (1 - 0.50)
+    return final_vol - (20 + 20)
+
+
+def numa_203():
+    speed = (200 + 400) / 30
+    return (200 + 160) / speed
+
+
+def numa_204():
+    pair_sum = 1 / 12 + 1 / 15 + 1 / 20
+    return 1 / (pair_sum / 2)
+
+
+def numa_205():
+    # 36/(v-3) + 36/(v+3) = 5 -> 5v^2 - 72v - 45 = 0
+    return next(v for v in range(4, 100) if abs(36 / (v - 3) + 36 / (v + 3) - 5) < 1e-9)
+
+
+def numa_206():
+    total_time = 20 / 20 + 0.5 + 20 / 8
+    return 40 / total_time
+
+
+def numa_207():
+    rem = 8 * 15 - 8 * 5 - 5 * 2
+    return 5 + 2 + rem / 10
+
+
+def numa_208():
+    return 60 * (0.40 - 0.25) / (1 - 0.25)
+
+
+def numa_209():
+    combined = 360 / 4
+    return (combined + 10) / 2
+
+
+def numa_210():
+    return next(q for q in range(1, 50) if abs(1 / q + 1 / (q + 6) - 1 / 4) < 1e-9)
+
+
+def numa_211():
+    drive_time = 3 - 0.5
+    return drive_time / (1 / 40 + 1 / 60)
