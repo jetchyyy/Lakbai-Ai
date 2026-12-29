@@ -157,7 +157,9 @@ function drawSingleShape(s: Sheet, shape: PatternShape, c: Pt, r: number) {
 }
 
 function drawShape(s: Sheet, shape: PatternShape, x0: number, y0: number, cellSize: number) {
-  const [ox, oy] = POS_OFFSET[shape.position ?? 'center'];
+  // Small marks sit further out, so a corner dot never lands on the corner of a shape in the middle.
+  const out = shape.size !== 's' ? 1 : shape.kind !== 'dot' ? 1.15 : shape.count === 2 ? 1.2 : 1.3;
+  const [ox, oy] = POS_OFFSET[shape.position ?? 'center'].map((v) => v * out);
   const cx = x0 + cellSize * (0.5 + ox);
   const cy = y0 + cellSize * (0.5 + oy);
   const baseR = cellSize * SIZE_FACTOR[shape.size ?? 'm'];

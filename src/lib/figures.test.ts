@@ -8,7 +8,7 @@ import { SAMPLE_FIGURES } from '../components/figures/samples';
 import type { Figure } from '../types/figure';
 import { figureAlt, validateFigure } from './figures';
 
-const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical,mechanical,pharmacy}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme,mech,phle}/parts/*.json'], { eager: true, import: 'default' });
+const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical,mechanical,pharmacy,civil-service}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme,mech,phle,cse}/parts/*.json'], { eager: true, import: 'default' });
 const pilot: Figure[] = Object.values(files).flatMap((items) => items.flatMap((q) => (q.figure ? [q.figure] : [])));
 
 const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView, { figure }));
