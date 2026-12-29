@@ -57,3 +57,26 @@ def pceut_b03_072():
 def pceut_b03_073():
     iv,s,f=140,0.85,0.70
     return iv/(s*f)
+
+
+def pceut_b03_078():
+    v,fill,rho=100,0.55,0.60
+    return v*fill*rho
+
+
+def pceut_b03_079():
+    gain,days,limit=42,14,2.0
+    return gain/days-limit
+
+
+def pceut_b03_082():
+    vol=12*10*3
+    q=4500
+    ach=q/vol
+    target=30 if ach<30 else 90
+    return target*vol-q
+
+
+def pceut_b03_083():
+    usl,lsl,mean,sd=315,285,303,4.0
+    return min(usl-mean,mean-lsl)/(3*sd)
