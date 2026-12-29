@@ -79,7 +79,9 @@ def numa_b01_018():
 
 
 def numa_b01_019():
-    return 14000 + 0.05 * (200000 - 80000)
+    gross, returns = 200000, 15000
+    return (gross - returns) * 4 / 100
+
 
 
 def numa_b01_020():

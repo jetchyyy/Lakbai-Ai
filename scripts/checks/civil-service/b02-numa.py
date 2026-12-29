@@ -19,7 +19,9 @@ def numa_b02_003():
 
 
 def numa_b02_004():
-    return sum(n for n in range(31, 50) if _is_prime(n))
+    primes = lambda lo, hi: sum(n for n in range(lo, hi + 1) if all(n % d for d in range(2, n)))
+    return primes(50, 70) - primes(30, 40)
+
 
 
 def numa_b02_005():
@@ -41,7 +43,8 @@ def numa_b02_008():
 
 
 def numa_b02_009():
-    return 200 * 1.40 * 0.85
+    return 20 * 1.40 * 10 * 0.85 - 20 * 10
+
 
 
 def numa_b02_010():
