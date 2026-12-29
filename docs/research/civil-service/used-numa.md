@@ -27,3 +27,11 @@ Log of setups and patterns already used in `numa-a` and `numa-b` to avoid repeat
 - `numa-b01-016`–`020` (Money): 20% off ₱1,800 = ₱1,440; ₱18,000 @ 6% for 2.5 yr = ₱2,700; ₱850 -> ₱1,020 = 20% markup; ₱14,000 + 5% over ₱80k on ₱200k = ₱20,000; +40% then -25% = ₱1,260 -> ₱1,200 cost.
 - `numa-b01-021`–`025` (Work/Rate/Dist): 18 km/h for 2h20m = 42 km; 8h & 12h = 4.8 h; 30 L 24% -> 15% = 18 L water; 120@60 + 1h rest + 120@40 = 40 km/h; 12d & 18d for 4d then B alone = 8 d.
 - `numa-b01-026`–`030` (Age/Avg/Meas): 4.25 L = 4,250 mL; 5 avg 74 -> 6 avg 78 = 98; father 3x son, in 12 yr 2x = 12; triangle area 108 base 18 -> h=12; cylinder r=70 h=100 3/4 full = 1,155 L.
+
+## Mock Board 2 (`b02-numa`)
+- `numa-b02-001`–`005` (Basic Operations): `85 - 36 ÷ 6 × 5 + 3² = 64`; `(4/5 - 1/3) × (15/14) = 1/2`; `0.125×72 + 0.625×32 = 29`; sum of primes 30–50 = `199`; `(2/3 - 2/5)n = 24 -> 5/6 n = 75`.
+- `numa-b02-006`–`010` (Percent/Ratio): 56 of 160 = 35%; ₱32,000 -> ₱27,200 = -15%; 5:8 diff 27 -> sum 117; 200 m² (+40%, -15%) = 238 m²; 60%@30% + 40%@50% = 38%.
+- `numa-b02-011`–`015` (Sequences): `-12` (`60`); `×3 - 2` (`487`); second-diff `+5` (`79`); interleaved `+7` / `÷2` (`32`); Tribonacci `1,2,4,7,13,24,44` (`81`).
+- `numa-b02-016`–`020` (Money): 15% of ₱2,400 = ₱360; ₱15,000 -> ₱3,600 in 3y = 8%; ₱1,600 +25% -10% = ₱1,800; 60@₱250 sold 40@₱320 + 20@₱200 = ₱1,800 profit; ₱50k @ 10% comp - ₱20k Y1 = ₱38,500 Y2.
+- `numa-b02-021`–`025` (Work/Rate/Dist): 225 km in 3h45m = 60 km/h; fill 9h drain 18h = 18 h; 90@45 + 90@30 = 36 km/h; 40L 30% + 60L 15% + 20L water = 17.5%; 420 km staggered 7:00@60 & 8:30@50 = 4.5 h.
+- `numa-b02-026`–`030` (Age/Avg/Meas): 3.6 m² = 36,000 cm²; 12@80 + 8@90 = 84; trapezoid (14+22) h=9 -> 162 cm²; 5y ago 3x, +5y 2x -> Bea=15; 50-item +3/-2 score 105 -> 41 correct.

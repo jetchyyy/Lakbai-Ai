@@ -25,3 +25,11 @@ Log of legal rules and scenarios already used in `ginf-a` and `ginf-b` to avoid 
 - `ginf-b01-016`–`020`: RA 6713 professionalism; Sec. 7(d) contractor honorarium; Sec. 8(A) joint/separate spouse SALN; Sec. 7(b) 1-yr ban without confidential docs; Secs. 8(A)+9 25-day SALN vs 40-day resignation.
 - `ginf-b01-021`–`025`: UDHR Art. 13 movement/travel pass; RA 9262 Sec. 16 PPO duration; RA 11054 Bangsamoro Parliament; RA 9851 Sec. 4 under-18 child soldiering war crime; RA 9745 Secs. 3+6 mental torture + no waiver.
 - `ginf-b01-026`–`030`: RA 9003 Sec. 21 at-source segregation; RA 9275 Sec. 19 DENR water enforcement; RA 11038 PAMB pier clearance; RA 9275 Sec. 28 ₱10k–₱200k/day fine; RA 10121 Sec. 21 70% preparedness + 5-yr trust fund.
+
+## Mock Board 2 (`b02-ginf`)
+- `ginf-b02-001`–`005`: Art. II Sec. 3 civilian supremacy; Art. III Sec. 4 newspaper license retaliation; Secs. 12+17 accused stand refusal; Sec. 21 double jeopardy acquittal; Sec. 13 bail + writ suspension.
+- `ginf-b02-006`–`010`: Art. VIII Sec. 1 judicial power; Art. VI Sec. 11 6-month traffic arrest privilege; Sec. 29(2) church chapel funds; Art. VII Sec. 15 2-month appointment ban; Sec. 21 treaty 2/3 Senate vs executive agreement.
+- `ginf-b02-011`–`015`: Art. XI Sec. 12 Ombudsman protector; Art. IX-C Sec. 1 COMELEC Bar majority; Art. X Sec. 5 LGU taxing power; Art. XI Sec. 3(3) 1/3 House override; Art. XVII Sec. 2 3% per-district fail.
+- `ginf-b02-016`–`020`: RA 6713 public interest; Sec. 5(a) 15-working-day reply; Sec. 7(d) foreign travel grant; Secs. 7(b)+8(A) 26-day SALN + non-agency work; Secs. 8(C)+8(D) commercial SALN ban.
+- `ginf-b02-021`–`025`: UDHR Art. 21 equal suffrage; RA 9262 dating stalking; RA 11054 Shari'ah Courts; RA 10368 1972–1986 vs 1995; RA 9745 Secs. 6+12+13 secret detention + exam + superior.
+- `ginf-b02-026`–`030`: RA 6969 DENR chemical inventory; RA 9003 Sec. 37 open dump ban; RA 10121 DND chair + OCD secretariat; RA 11898 ₱100M + 80% by 2028; RA 11038 ECC vs PAMB + forfeiture.
