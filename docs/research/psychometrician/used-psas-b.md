@@ -1,51 +1,51 @@
 # Used ideas: `psas-b`
 
 ## Practice bank (`scripts/psychometrician-bank/psas-b/quizzes.json`)
-- `psas-206`: Cohen & Swerdlik distinction between psychological testing and assessment
-- `psas-207`: Screening test vs diagnostic evaluation purpose
-- `psas-208`: Placement vs selection decision
-- `psas-209`: Program evaluation purpose (school anti-bullying intervention)
+- `psas-206`: In Cohen and Swerdlik's distinction, which activity is psychological testing rather than psychological assessment? -> Giving a set ability measure and scoring it by the manual's rules
+- `psas-207`: A brief mood checklist is given to all incoming students, and those above a cutoff are interviewed. What does the checklist step do? -> Screening: it sorts who needs a closer look
+- `psas-208`: A senior high school has already admitted 300 students and now uses a mathematics test to assign each of them to a regular or an enriched section. What kind of decision is this? -> Placement
+- `psas-209`: A guidance office compares bullying survey results from before and after a school-wide campaign to judge whether the campaign should continue. Which purpose of assessment is this? -> Program evaluation
 - `psas-210`: Structured interview format (fixed questions/order)
-- `psas-211`: Case history and collateral records purpose
-- `psas-212`: Portfolio assessment purpose (work samples over time)
-- `psas-213`: Standardization benefit (uniform procedures for comparability)
-- `psas-214`: Incremental benefit of tests beyond unstructured clinical impression
-- `psas-215`: Group-administered testing efficiency for mass screening
-- `psas-216`: Computer-based testing precision in timing, scoring, and missing-item checks
-- `psas-217`: Behavioral observation ecological benefit in classroom context
-- `psas-218`: Semi-structured interview balance of standardization and follow-up probes
-- `psas-219`: Multi-method assessment triangulation across sources
-- `psas-220`: Objective self-report inventory scoring and reliability advantages
-- `psas-221`: Role-play simulations in HR assessment centers
-- `psas-222`: Power test graded difficulty for mastery vs speed test
-- `psas-223`: Literal translation of English mood scale without local norms/equivalence (Cebuano seniors)
-- `psas-224`: Nonverbal matrix-reasoning test for non-literate Binukid-speaking adult
-- `psas-225`: Group self-report screening for 1,200 incoming university students
-- `psas-226`: Braille/audio accommodation for low-vision applicant
-- `psas-227`: Nonverbal reasoning + qualified sign-language interpreter for congenitally deaf child
-- `psas-228`: Splitting brief large-print sessions for fatigable 81-year-old
-- `psas-229`: Embedded validity scales for forensic competency evaluation
-- `psas-230`: Group-administered resilience/symptom inventories for 400 disaster volunteers
-- `psas-231`: Vocational interest + multiple-aptitude battery for Grade 12 career guidance
-- `psas-232`: Paper-and-pencil group booklets in island barangays without power/internet
-- `psas-233`: Assessing language dominance/proficiency in bilingual Bicolano-English student
-- `psas-234`: Computer/adapted response format for adult with wrist rheumatoid arthritis
-- `psas-235`: Brief state symptom-severity scale for weekly depression progress monitoring
-- `psas-236`: Behaviorally anchored customer-escalation role-play for call-center leaders
-- `psas-237`: Speed test motor confound after stroke vs untimed power test
-- `psas-238`: Faking good / socially desirable responding in pre-employment self-reports
-- `psas-239`: Projective inkblot rich idiographic material vs weaker psychometric support
-- `psas-240`: Group ability test missing quiet/anxious gifted students due to lack of observation
-- `psas-241`: Unstructured interview low inter-rater reliability across intake clinicians
-- `psas-242`: Paper-to-online mode equivalence required before using paper norms
+- `psas-211`: Which kind of information is collected mainly through a case history rather than through a standardized test given today? -> How the client's difficulty began and changed over the years
+- `psas-212`: A teacher keeps a student's drafts, final essays and self-reflections from June to March and judges growth from them. Which assessment tool is this? -> Portfolio assessment
+- `psas-213`: Two clinics give the same inventory, but one paraphrases the instructions and the other reads them as printed. What is the main problem in comparing their scores? -> Part of any score difference may come from the procedure
+- `psas-214`: A supervisor is confident from a short conversation that an applicant is 'very conscientious'. What does a well-normed inventory add that the conversation cannot? -> A standing relative to a defined comparison group
+- `psas-215`: What is the main reason an organization starts with a group test when thousands must be evaluated? -> One examiner can gather comparable scores from many people at once
+- `psas-216`: Which of these is a benefit that computer administration can offer over a paper form of a personality inventory? -> Response times for each item are recorded for later review
+- `psas-217`: A teacher rating scale says a boy is often off task. What can a classroom observation add that the rating scale does not? -> What happens just before and after each off-task episode
+- `psas-218`: Why might a clinician choose a semi-structured interview over a fully structured one? -> It allows follow-up questions while still covering set areas
+- `psas-219`: A self-report scale, a parent interview and a school record all point to attention problems. Why is this stronger evidence than three self-report scales that agree? -> The sources are unlikely to share the same method bias
+- `psas-220`: Which feature most directly explains why objective inventories have high scorer reliability? -> Each response option has a predetermined score
+- `psas-221`: An assessment center adds a role-play to a written test of supervisory knowledge. What does the role-play mainly add? -> Evidence of what applicants actually do, not only what they know
+- `psas-222`: A review test has 40 items and a generous time limit, with items that rise steeply in difficulty. A low score on it most likely reflects what? -> Limits in the level of problems the examinee can solve
+- `psas-223`: A team has a translated mood scale for Cebuano-speaking older adults. Back-translation matched the English original well, but no local data have been collected. Which use is justified now? -> Pilot it and study its properties before applying cutoffs
+- `psas-224`: The team needs a reasoning estimate for an adult who speaks only Binukid and never attended school. A nonverbal matrix test is chosen. What must still be checked before interpreting the percentile? -> Whether the norm group included people with comparable schooling
+- `psas-225`: A guidance center must screen 1,200 freshmen for academic stress in one week, then interview those flagged. Missing a distressed student is the bigger worry. Which choice best fits? -> A short validated group screen with a lower referral cutoff
+- `psas-226`: An applicant who is blind and reads Braille is to take a clerical knowledge test. A Braille edition exists but has no separate timing data. Which arrangement is most defensible? -> Use it with the publisher's time guidance and report the change
+- `psas-227`: A Deaf 10-year-old fluent in Filipino Sign Language is tested on a nonverbal reasoning test normed on hearing children, with instructions signed by a qualified interpreter. How should the standard score be treated? -> As useful evidence, with the changed instructions and norm group noted
+- `psas-228`: An 81-year-old client tires after about 25 minutes. The planned battery takes 75 minutes and the manuals permit breaks between subtests. Which arrangement is best? -> Split it into sessions, stopping at subtest boundaries
+- `psas-229`: A court-referred adult has a clear motive to appear impaired. Two inventories have equally good clinical-scale evidence and local acceptability. Which added feature should decide the choice? -> Scales that detect over-reporting of rare or implausible problems
+- `psas-230`: Four hundred disaster volunteers must be screened for current distress within two days, with clinicians available to see only those flagged. What should weigh most in choosing the screen? -> Sensitivity of its cutoff in adults from a comparable population
+- `psas-231`: A Grade 12 student is strongly interested in engineering but unsure whether she can handle its spatial and numerical demands. Which pairing answers both parts of her question? -> An interest inventory and a multiple-aptitude battery
+- `psas-232`: Island schools with no stable power must give the same readiness test to 2,000 pupils. A vendor offers a tablet version normed only as a computer test, while the publisher's paper form has group norms for this grade. Which is the sounder choice? -> The paper group form, since its norms match how it will be given
+- `psas-233`: A Grade 5 pupil speaks Bicolano at home and has had English-medium schooling for two years. She is referred for possible learning disability. What should be done before choosing verbal measures? -> Assess her proficiency and schooling history in each language
+- `psas-234`: A client with painful wrists is to take a long objective inventory that requires shading bubbles. Which change is least likely to alter what the inventory measures? -> Letting her point to answers while a trained staff member marks them
+- `psas-235`: A clinic wants to check depression symptoms every week over a 12-week program. Which property matters most for this use? -> Sensitivity to change over a short recall period
+- `psas-236`: A call center can add one method to its structured interview to learn how applicants actually handle an angry caller. Which should it choose? -> A scored role-play of a difficult call
+- `psas-237`: After a stroke, a man writes slowly with his dominant hand. He scores low on a timed paper reasoning test but average on an untimed matrix test answered by pointing. Which reading is best supported? -> Motor slowing likely lowered the timed score
+- `psas-238`: Most applicants for a cabin crew job score very high on a transparent conscientiousness scale. What is the most likely consequence for using the scale to choose among them? -> Its correlation with later performance will be weakened
+- `psas-239`: Why is a projective test a weak sole basis for a diagnosis even when a trained psychologist finds its material rich? -> Evidence for its scoring and validity is uneven across indices
+- `psas-240`: A gifted-program group test missed several anxious pupils who reason well in class. Which feature of group administration best explains how this went unnoticed during testing? -> One examiner cannot follow how each pupil is approaching items
+- `psas-241`: Two clinicians using unstructured interviews disagree about the same client. Which change targets the largest likely source of the disagreement? -> Agreeing on the areas to be asked and the criteria for rating them
+- `psas-242`: A university moves a timed aptitude test from paper to computer and keeps the paper norms. Which evidence would best justify this? -> Randomly assigned groups taking each mode score comparably
 - `psas-243`: Acquiescence bias on all-positively-keyed Likert scale
-- `psas-244`: Manager performance ratings showing leniency and halo bias
-- `psas-245`: Self-report anger checklist limited by low self-insight and defensiveness
-- `psas-246`: Evaluating CAT vs fixed paper form under spotty provincial infrastructure
+- `psas-244`: One rater gives nearly all 12 staff a 4 or 5 on every trait, including staff with documented problems. Another rater of the same staff gives everyone 3. Which pair of errors best describes them? -> Leniency in the first and central tendency in the second
+- `psas-245`: A referred young man denies any anger problem and scores in the normal range on a face-valid anger checklist, although family and school report repeated outbursts. What does the checklist score mainly show? -> How he described himself on those items
+- `psas-246`: A board must test 8,000 scholarship applicants in one morning in schools with old computers and unreliable internet. A vendor offers an adaptive test with a strong item bank. Which judgment is soundest? -> A fixed paper form fits, since the delivery conditions cannot be assured
 - `psas-247`: Rejecting ipsative forced-choice inventory for inter-person ranking
-- `psas-248`: Positive impression management in child-custody personality profiles
-- `psas-249`: Speeded math test confounding test anxiety with mastery vs untimed power test
-- `psas-250`: Brief cognitive screen (MMSE/MoCA) insufficient alone to diagnose dementia
+- `psas-248`: In a custody evaluation, both parents deny common minor faults and show flat, trouble-free profiles. What is the soundest reading? -> Favorable self-presentation may be masking difficulties
+- `psas-249`: A student with generalized anxiety solves advanced problems untimed but scores low on a speeded math placement test. The course itself gives ample time. How appropriate is the placement score? -> Weak, since it mixes speed and anxiety into a skill the course does not time
+- `psas-250`: A health center treats a low score on a 15-item memory screen as a dementia diagnosis. What is the main flaw? -> The screen cannot show decline from earlier functioning or rule out causes
 - `psas-251`: MMPI-2 / MMPI-3 empirical criterion keying for adult psychopathology
 - `psas-252`: Achievement test measuring acquired school learning
 - `psas-253`: MCMI-IV clinical population base-rate scores (18+)
@@ -53,196 +53,196 @@
 - `psas-255`: Self-Directed Search / Holland RIASEC vocational interests
 - `psas-256`: Panukat ng Ugali at Pagkatao (Enriquez & Guanzon)
 - `psas-257`: WAIS-5 five primary indexes (2024)
-- `psas-258`: Aptitude test (future learning potential) vs achievement test (prior knowledge)
-- `psas-259`: Clarifying the referral question before choosing tests
-- `psas-260`: Maximal-performance vs typical-performance distinction
-- `psas-261`: Culture Fair Intelligence Test as culture-reduced rather than culture-free
-- `psas-262`: BDI-II two-week severity screen vs full MDD diagnostic criteria
+- `psas-258`: A firm wants to know who among applicants with no coding background will learn programming fastest in its bootcamp. Why pick an aptitude test over a programming achievement test? -> Applicants have had no course content for achievement to measure
+- `psas-259`: Why should the referral question be settled before any test is chosen? -> It tells what must be measured and what decision the results serve
+- `psas-260`: Which example pairs a maximal-performance measure with a typical-performance measure, in that order? -> A timed reasoning test and a work-style inventory
+- `psas-261`: A test uses only figures and pantomimed instructions, yet groups with more schooling still score higher. What does this show? -> Reducing language does not remove all cultural influence
+- `psas-262`: A client's score on the BDI-II falls in the severe range. Why can this score not by itself establish major depressive disorder? -> It rates symptom severity and does not rule out other explanations
 - `psas-263`: Why MBTI is avoided for high-stakes personnel selection
-- `psas-264`: PAI non-overlapping scales advantage
-- `psas-265`: Checking norm currency (Flynn effect / Code VII-D)
-- `psas-266`: Weighing cost, time, and reading level alongside psychometrics
+- `psas-264`: Why does it help that the scales of the Personality Assessment Inventory do not share items? -> One answer cannot raise two scales, so elevations are easier to separate
+- `psas-265`: A cognitive test normed about 20 years ago is given to a client today. How are the resulting standard scores likely to err? -> They tend to overstate the client's standing among today's peers
+- `psas-266`: A brief inventory has strong validity evidence, but its items are written at a Grade 10 level and the clients read at about Grade 4. What should happen? -> Choose a measure with evidence for readers at the clients' level
 - `psas-267`: Stanford-Binet 5 routing subtests rationale
 - `psas-268`: Intellectual disability requires adaptive functioning domain alongside IQ
 - `psas-269`: WPPSI-IV age range (2:6–7:7) for 4-year-old preschooler
-- `psas-270`: MMPI-A / MMPI-A-RF (14–18) for 15-year-old adolescent
-- `psas-271`: Neuropsychological screening and memory assessment after head injury
-- `psas-272`: Standardized achievement testing for Grade 8 reading/math gap
-- `psas-273`: Vocational interest + multiple-aptitude battery for Grade 12 major choice
+- `psas-270`: A 15-year-old is referred for unusual beliefs and withdrawal, and the psychologist wants an MMPI-family inventory. Which form fits? -> MMPI-A-RF
+- `psas-271`: Over one year a 68-year-old has grown forgetful and now misses bill payments, and the family asks what has changed. Which area should the first assessment emphasize? -> Memory and other cognition, with a functional history
+- `psas-272`: A school must know which Grade 8 reading skills a student has and has not yet mastered, so that lessons can target the gaps. Which kind of measure fits best? -> A criterion-referenced reading test keyed to the skills
+- `psas-273`: A Grade 12 student has top aptitude scores in every area and still cannot choose among nursing, engineering and accountancy. What should be added next? -> Measures of interests and work values
 - `psas-274`: Bender-Gestalt II for visual-motor integration in 10-year-old
-- `psas-275`: NEO-PI-R / NEO-PI-3 for normal-range Big Five facets
-- `psas-276`: WISC-V age range (6:0–16:11) for 12-year-old
-- `psas-277`: NEO-FFI 60-item short form for 15-minute HR screening
+- `psas-275`: A psychologist wants facet-level Big Five scores for a 24-year-old graduate applicant. Which instrument supplies them? -> NEO-PI-3
+- `psas-276`: A 12-year-old is referred for attention and working-memory concerns, and the psychologist wants a Wechsler battery. Which one covers her age? -> WISC-V
+- `psas-277`: An HR team must obtain Big Five domain scores from 200 trainees in about 15 minutes per group and has no use for facet detail. Which instrument best fits? -> NEO-FFI
 - `psas-278`: Panukat ng Pagkataong Pilipino (Carlota)
-- `psas-279`: Children's Apperception Test (Bellak) for 6-year-old
-- `psas-280`: Rotter Incomplete Sentences Blank (40-stem semi-structured adjustment)
-- `psas-281`: Bayley Scales of Infant and Toddler Development for 18-month-old
-- `psas-282`: MCMI-IV base-rate clinical inventory for 32yo personality disorder intake
+- `psas-279`: A psychologist uses a picture-story method with a 6-year-old, choosing the version that often shows animal figures. Which instrument is it? -> Children's Apperception Test
+- `psas-280`: A counselor wants students to finish sentence beginnings about school and family so that signs of maladjustment can be explored. Which instrument is this? -> Rotter Incomplete Sentences Blank
+- `psas-281`: An 18-month-old shows delayed walking and few words. Which measure directly samples the child's own motor and language behavior at this age? -> Bayley Scales, fourth edition
+- `psas-282`: A psychologist wants an inventory of personality disorder patterns for a 32-year-old in psychiatric care, scored with base rates. Which one fits? -> MCMI-IV
 - `psas-283`: Raven's Advanced Progressive Matrices (APM) for gifted college applicants
-- `psas-284`: Adaptive behavior scale (ABAS-3) for stroke survivor daily-living independence
-- `psas-285`: Comprehensive neuropsychological battery (Halstead-Reitan) for 70yo decline
+- `psas-284`: Before discharge, a team must judge whether a stroke survivor can manage cooking, money and getting around the community. Which type of measure addresses this most directly? -> An adaptive behavior scale rated by someone who knows the patient
+- `psas-285`: A brief screen for a 70-year-old came out borderline, and the team now needs to map which cognitive domains are affected. What should come next? -> A neuropsychological battery
 - `psas-286`: Eysenck EPQ-R (P, E, N, Lie scale)
-- `psas-287`: Multiple-aptitude battery (DAT/GATB) for tech-voc trade placement
-- `psas-288`: BDI-II two-week depression severity screen for 19yo student
+- `psas-287`: A training center has young adults who have never studied electrical work, drafting or bookkeeping and must advise who is likely to learn each. Which class of test fits best? -> Multiple-aptitude battery
+- `psas-288`: A counselor needs a quick self-report estimate of how severe a college student's depressive symptoms have been over the past two weeks. Which instrument fits? -> Beck Depression Inventory-II
 - `psas-289`: Masaklaw na Panukat ng Loob (del Pilar)
-- `psas-290`: Individual achievement test (WIAT-4) for college student writing/math gap
+- `psas-290`: A university student's written expression and calculation are suspected to lag well behind reasoning ability. Which measure supplies the academic half of that comparison? -> Individually given achievement test
 - `psas-291`: MoCA 10-minute cognitive screen for 74yo outpatient
 - `psas-292`: Pairing PAI (clinical) vs NEO-PI-3 (healthy college sample)
 - `psas-293`: EPPS ipsative within-person counseling vs between-person HR selection
-- `psas-294`: SB5 five verbal/nonverbal factors vs WAIS-5 split Visual Spatial / Fluid Reasoning
+- `psas-294`: A 17-year-old has strong verbal skills and a suspected gap between seeing spatial relations and solving novel problems. A colleague says SB5 cannot be used because only WAIS-5 separates these. How should this be judged? -> Mistaken, since SB5 also reports visual-spatial and fluid reasoning separately
 - `psas-295`: MMPI-A-RF (16yo clinical) vs 16PF (25yo pre-employment)
-- `psas-296`: Group symptom screen for 500 workers vs individual interview + PAI for inpatient
-- `psas-297`: R-PAS implicit processing vs MMPI-3 explicit self-report with validity scales
-- `psas-298`: Achievement (acquired skills) vs intelligence (broader reasoning) for remedial vs broad delay
-- `psas-299`: Army Alpha (verbal) vs Army Beta (nonverbal) design for varying schooling
-- `psas-300`: MMPI-3 (335 items, 2020) vs MMPI-2 (567 items) for reading fatigue
+- `psas-296`: Which plan best fits two needs: finding which of 500 health workers are burned out, and working out why one hospital patient has trauma symptoms with physical complaints? -> Group screen for the workers; interview plus broad inventory for the patient
+- `psas-297`: A team adds R-PAS to a battery that already has the MMPI-3. What different kind of information does it mainly contribute? -> Behavior observed while the person solves an ambiguous visual task
+- `psas-298`: A Grade 4 pupil reads far below grade level, and the school asks whether this is a narrow reading problem or a broad cognitive delay. Which result pattern points to the narrow problem? -> Low reading achievement with average reasoning and daily functioning
+- `psas-299`: Factory applicants vary widely in schooling and several read little English. The job requires learning from demonstrations. Which group ability test is the better choice, and why? -> A nonverbal one, since reading would otherwise lower scores for reasons unrelated to the job
+- `psas-300`: A client tires after 45 minutes of reading, and the team weighs the MMPI-3 against the MMPI-2. Which consideration favors the MMPI-3? -> It has about 230 fewer items and more recent norms
 - `psas-301`: WPPSI-IV (5yo) vs WISC-V + WIAT-4 (15yo math decline)
-- `psas-302`: Using depression severity scale alone to rule out workplace anxiety
-- `psas-303`: Using vocational interest inventory alone for STEM strand admission
-- `psas-304`: Applying clinical MCMI-IV to healthy call-center applicants
-- `psas-305`: Relying on 30-min one-on-one IQ test alone to rule out ADHD
-- `psas-306`: Language/reading mismatch (Grade 4 Kinaray-a on English inventory)
-- `psas-307`: Relying on single projective drawing for high-stakes trauma removal
-- `psas-308`: Relying on face-valid blog quiz for managerial selection
-- `psas-309`: Self-report memory questionnaire alone in 78yo with reduced insight
-- `psas-310`: Evaluating Hiligaynon vs English proficiency before reading-disorder diagnosis
-- `psas-311`: Outdated 1985 norms inflating gifted placements via Flynn effect
+- `psas-302`: A clinic ruled out any anxiety disorder because a client scored below the cutoff on a depression severity scale. What is wrong with this conclusion? -> The scale was not built to measure the condition being ruled out
+- `psas-303`: A school admits students to an accelerated STEM strand using only a high 'Investigative' score on an interest inventory. What evidence is most clearly missing? -> Whether the students have the needed mathematics and science skills
+- `psas-304`: HR uses the MCMI-IV to screen healthy call-center applicants for 'difficult personalities'. Why are the resulting scores misleading? -> Its base rates assume people already in clinical care
+- `psas-305`: A boy sits still through a one-to-one intelligence test, and the examiner concludes he has no attention problem. What does the conclusion most lack? -> Information on his behavior at home and at school
+- `psas-306`: A man with four years of schooling in Kinaray-a answers an English inventory and shows a high unusual-response score. What should the team conclude first? -> The elevation may reflect misread items, so the profile needs caution
+- `psas-307`: A single human-figure drawing is offered as proof that a child was abused and should be removed from home. What is the main problem? -> Drawing features have not been shown to identify abuse
+- `psas-308`: A company says its blog-sourced sales quiz is good because applicants enjoy it and call it relevant. What has been shown? -> Favorable reactions from test takers
+- `psas-309`: A memory questionnaire filled in only by a 78-year-old shows no complaints, although her children report repeated lapses. What is the best next step? -> Test memory directly and obtain a structured informant report
+- `psas-310`: A Hiligaynon-dominant 11-year-old scores low in reading on an English-normed test. What finding would most support a learning disability rather than limited English? -> Similar difficulty learning to read in Hiligaynon despite instruction
+- `psas-311`: A gifted program uses norms from 1985 and finds far more pupils above IQ 130 than expected. What is the soundest next step? -> Re-evaluate the pupils with a test that has current norms
 - `psas-312`: Psychometrician assessment plan (Filipino-medium factory applicant: objective personality + depression screen under supervision)
-- `psas-313`: Intake battery for 19yo student (depression screen + vocational interest + intake interview)
-- `psas-314`: Two-stage livelihood scholarship workflow for 250 out-of-school youths
-- `psas-315`: Geriatric outpatient plan (hearing aid check + interview + cognitive screen + depression scale)
-- `psas-316`: Clerical scoring error (transposing digits in raw score lookup)
-- `psas-317`: Administration error (giving unofficial hints on test items)
-- `psas-318`: Pre-testing materials error (obsolete booklet with current answer sheet)
-- `psas-319`: Chronological age subtraction error leading to wrong age-band norm table
-- `psas-320`: Environmental administration error (active construction drilling noise)
+- `psas-313`: A first-year student reports four weeks of low mood, poor concentration and doubts about engineering. Which initial plan should come first in priority and order? -> Interview with risk check, then a depression measure; career tools once mood is assessed
+- `psas-314`: A supervising psychologist's team must place 250 out-of-school youths in livelihood courses within two weeks and catch those needing counseling. Which design is most defensible? -> Group aptitude, interest and distress screens, then interviews for those flagged
+- `psas-315`: A 67-year-old with a hearing aid, fluent in Tagalog, is referred for word-finding trouble and low mood. What should the plan secure before any score is interpreted? -> Working hearing aid and measures normed or validated for her language
+- `psas-316`: Which of these is a scoring error rather than an administration or selection error? -> Adding the item points of a subtest incorrectly
+- `psas-317`: Which examiner action departs from standardized administration? -> Rewording a test question after the examinee looks puzzled
+- `psas-318`: Which is a preparation error that an inspection of materials before the session would catch? -> An answer sheet from a different edition than the booklet
+- `psas-319`: An examiner forgets to borrow months when computing a child's age. What is the direct consequence that may follow? -> Raw scores may be converted with the wrong age table
+- `psas-320`: During a group test, which of these is an error in administration? -> Starting the timer before all booklets have been distributed
 - `psas-321`: Definition of scorer/observer drift
-- `psas-322`: Profile plotting error (transposing columns on profile sheet)
-- `psas-323`: Pre-testing check for eyeglasses or working hearing aids
-- `psas-324`: Scoring error from omitting reverse-scoring on negatively worded items
+- `psas-322`: A profile sheet shows the Depression score plotted in the Anxiety column and the Anxiety score in the Depression column. Which type of error is this? -> Transcription error
+- `psas-323`: Why are clients asked about eyeglasses and hearing aids before testing begins? -> So that a sensory limit is not scored as a lack of ability
+- `psas-324`: Several Likert items are negatively worded, but the scorer adds their raw values as marked. What is the name of the omitted step? -> Reverse scoring
 - `psas-325`: Rosenthal examiner expectancy effect
-- `psas-326`: Failing to follow basal/ceiling discontinue rule
-- `psas-327`: Misentered chronological age (7yo on 8yo norms) depresses standard score
-- `psas-328`: Coaching or extra hints on test items distorting norm comparisons
-- `psas-329`: Poor rapport causing guarded responses in shy 8yo
-- `psas-330`: Extra 10 minutes on timed speeded test invalidating 20-min norms
-- `psas-331`: Acute sleep deprivation (2 hours sleep) adding error variance
-- `psas-332`: Practice/carryover effects on 2-week same-form retest
-- `psas-333`: Raw-score miscount (+3) shifting scaled score and clinical cutoff
-- `psas-334`: Severe test anxiety consuming working memory on timed tasks
-- `psas-335`: Using obsolete edition scoring key on revised test (Code VII-D)
-- `psas-336`: Observer reactivity in classroom behavioral observation
-- `psas-337`: Eyeballing 3-point subtest difference without checking SED
-- `psas-338`: Client sobbing mid-inventory: pause, attend to distress, consult supervisor
-- `psas-339`: Examinee asking what 'occasionally' means: repeat neutrally without coaching
-- `psas-340`: Fire-alarm evacuation mid-timed test: document, check manual, reschedule if needed
-- `psas-341`: Suspected copying in group test: document discreetly, check validity, consult supervisor
-- `psas-342`: Hand-tremor accommodation (scribe for bubble-marking) + documentation
-- `psas-343`: Examinee arriving with 39C fever: reschedule after recovery
-- `psas-344`: Examinee asking 'am I failing?': neutral effort encouragement without key feedback
-- `psas-345`: Examinee asking to take booklet home: decline for test security (Code VII-H)
-- `psas-346`: Brief 2-min interruption (child knocking): note time, restore quiet, resume if manual allows
-- `psas-347`: HR requesting preliminary T-scores before supervisor sign-off: decline, send co-signed report
-- `psas-348`: Applicant marking two circles per row in group test: quietly clarify instruction
-- `psas-349`: Early 'Submit' click locking computer inventory: check manual missing-item rules + supervisor
-- `psas-350`: Cataract client forgot glasses: use approved large-print form or reschedule
-- `psas-351`: Discovering 6-point raw addition error in colleague's scoring: recalculate and inform supervisor
-- `psas-352`: Applicant worried manager sees personal answers: clarify recipients, limits, and raw data rule
-- `psas-353`: Using Maranao interpreter: brief on confidentiality, neutral translation, and test security
-- `psas-354`: Ultra-fast 3-min completion with phone distraction: log behavior, check validity, consult supervisor
-- `psas-355`: Report draft saying T=74 'proves' MDD: revise to cautious integrated phrasing
+- `psas-326`: A manual says to stop a subtest after three consecutive failures. An examiner keeps going for six more items. Which rule was broken? -> Discontinue rule
+- `psas-327`: A child aged 7 years 2 months is scored on the 8-year-old norm table. What happens to the standard score? -> It comes out lower than it should
+- `psas-328`: An examiner hints at the method for solving scored items. Which interpretation of the resulting high score is justified? -> It may overstate unaided ability, so norm comparison is doubtful
+- `psas-329`: A shy 8-year-old is tested right after meeting the examiner and gives many 'I don't know' answers. What is the most likely effect on the obtained score? -> It may understate what the child can do
+- `psas-330`: Ten extra minutes were given on a 20-minute speeded clerical test. What follows for the examinee's percentile rank? -> It cannot be read from the norms, which assume 20 minutes
+- `psas-331`: An examinee slept two hours and scores below earlier estimates of ability. How is this best described? -> A temporary state adding irrelevant variance to the score
+- `psas-332`: The same ability form is repeated after two weeks and the score rises by 8 points, with no teaching in between. What most likely accounts for the rise? -> Familiarity with the items and strategies from the first sitting
+- `psas-333`: A scorer adds 3 raw points by mistake to a subtest where each raw point is worth about one scaled score point. What is the practical risk? -> A real weakness in that area may go unnoticed
+- `psas-334`: Why can high test anxiety make an ability score hard to interpret? -> It can depress performance for reasons apart from ability
+- `psas-335`: A revised inventory's answer sheet is scored with the previous edition's key. What is the main result? -> Scale totals may count the wrong items and be invalid
+- `psas-336`: A teacher behaves unusually patiently on the day a child is being observed. Which threat to the observation is this? -> Reactivity
+- `psas-337`: Two index scores differ by 5 points, and the difference needed for significance is 11. An examiner calls the higher one a strength. What is the error? -> Treating a difference within measurement error as real
+- `psas-338`: Halfway through an untimed inventory a client starts to cry, says an item recalled a recent death, and says she wants to continue. The manual permits breaks. What should the psychometrician do first? -> Offer a pause, check that she feels able to go on, and note what happened
+- `psas-339`: An examinee asks what 'occasionally' means in an inventory item. The manual allows instructions to be repeated but says item words are not to be defined. What should the psychometrician say? -> Answer it as you understand it, choosing what fits you best
+- `psas-340`: A drill interrupts a timed group test at minute 10 of 30. Booklets were left open, some examinees talked about items outside, and the manual bars resuming a broken timed section. What should be done? -> Record what happened and retest with an alternate form
+- `psas-341`: A proctor thinks an applicant is copying from a neighbor during a knowledge test. Nothing has been confirmed. What should the proctor do during the session? -> Quietly separate them, record what was seen, and report it afterward
+- `psas-342`: An applicant with a hand tremor asks for help marking an untimed inventory. The manual allows a recorder. Which arrangement is best? -> A trained recorder marks what she indicates, and the report notes it
+- `psas-343`: An applicant arrives with a fever for a cognitive test that the employer wants scored today. What should the psychometrician do? -> Reschedule, record why, and tell the employer the new date
+- `psas-344`: Midway through a structured assessment a client asks, 'Am I failing this?' What should the psychometrician say? -> You are working steadily; keep giving each one your honest try
+- `psas-345`: A client with 80 inventory items left says he must leave and asks to finish them at home tonight. The manual requires supervised completion. What is the best response? -> Arrange a supervised time to finish, and secure the materials now
+- `psas-346`: A client's child walks into the testing room during an untimed inventory and leaves after two minutes. The client continues calmly. What should the psychometrician do? -> Let her go on and record the interruption with its length
+- `psas-347`: An HR officer phones for an applicant's scores before the supervising psychologist has reviewed the draft. Consent covers release of a co-signed report to HR. What should the psychometrician say? -> The reviewed and co-signed report will be sent once it is ready
+- `psas-348`: In a group inventory, the proctor sees one applicant marking two answers in each of the first several rows. What is the best action? -> Quietly restate the marking instruction and have her correct the rows
+- `psas-349`: A computer inventory locked after an examinee submitted with 25 items unanswered. The manual allows a supervised reopening before anyone views scores. What should be done? -> Reopen it under supervision, let her finish, and record the event
+- `psas-350`: A client arrives without her reading glasses and squints at the booklet. A large-print form exists with the same items and the publisher accepts its use. What is the best step? -> Use the large-print form and note the change in the report
+- `psas-351`: While checking a colleague's hand scoring before release, a psychometrician finds a 6-point addition error. What should be done? -> Correct it with a dated note, rescore what depends on it, and inform the supervisor
+- `psas-352`: Before an employment inventory, an applicant asks whether his manager will see his answers about family matters. The signed agreement sends only a co-signed summary to HR. What is the best reply? -> HR receives a summary; your item answers are not passed to your manager
+- `psas-353`: A Maranao-speaking client needs an interpreter for the intake interview before testing. The only volunteer at hand is the client's cousin. What should the psychometrician do? -> Arrange an independent interpreter briefed on confidentiality and accuracy
+- `psas-354`: An examinee finishes a 60-item inventory in 3 minutes while checking a phone; the usual time is about 15. The answer sheet is complete. What is the best next step? -> Check the validity indicators and ask about it before interpreting
+- `psas-355`: A draft report says, 'His Depression T-score of 74 proves major depressive disorder.' Which revision is most appropriate? -> Say the score is markedly elevated and needs to be weighed with history and interview
 - `psas-356`: Client asking what T-score 65 means: explain 1.5 SD above norm mean in plain language
-- `psas-357`: Optical scanner yielding 8 implausibly low profiles: hand-check sheets for misalignment
-- `psas-358`: Phone ringing three times in session: politely ask to silence, note distraction
-- `psas-359`: Client struggling with U.S. idioms: note language difficulty, consult supervisor on better tool
-- `psas-360`: Two scorers drifting apart on sentence-completion: calibrate with manual anchor protocols
-- `psas-361`: 15-min power outage in windowless group room: pause timing, secure booklets, follow manual
-- `psas-362`: 6-month follow-up retest: check manual retest interval and consider parallel form
-- `psas-363`: Wrong gender norm table used on raw responses: re-score raw data on correct norm table
-- `psas-364`: Applicant refusing 12 substance-use items: respect refusal, check scorable threshold, consult supervisor
-- `psas-365`: Writing behavioral observations neutrally (restless, watch-checking) without diagnostic leaps
-- `psas-366`: Extreme clinical elevations + inconsistent responding: check scoring first, then validity/conditions
-- `psas-367`: Ceiling effect on 50-item placement math test (85% scoring 47-50)
-- `psas-368`: Floor effect in preschool screening (half scoring 0-1)
-- `psas-369`: VCI 116 vs PSI 78 scatter with pencil breaks and eye fatigue during timed tasks
+- `psas-357`: On a first run of a new optical scanner, 8 of 30 answer sheets show implausibly low scores on every scale. What should be done first? -> Compare those sheets by hand with what the scanner read
+- `psas-358`: An examinee's phone rings during an untimed one-to-one inventory and visibly breaks his concentration. What should the psychometrician do? -> Have him silence it, let him settle, and note the interruption
+- `psas-359`: An adult with good conversational English asks for help on four idiomatic items of a U.S.-normed inventory. A Filipino version with local evidence exists. What is the best course? -> Stop, note the difficulty, and consult on using the Filipino version instead
+- `psas-360`: Two scorers of a sentence-completion measure have drifted apart in how they rate the same kinds of answers. What is the best remedy? -> Retrain both on the manual's anchors and recheck their agreement
+- `psas-361`: A brownout interrupts a timed group section after 12 of 20 minutes. Booklets are closed at once, no one talks about items, and the manual allows resuming after short breaks. Power returns in 10 minutes. What should the team do? -> Resume with exactly 8 minutes left and record the interruption
+- `psas-362`: A client is to be retested after three months with an ability measure. The manual warns of practice effects within a year and offers an alternate form. What should be done? -> Use the alternate form and note the earlier testing in the report
+- `psas-363`: A psychometrician finds that a profile was converted with the male norm table, although the clinic's procedure for this referral calls for combined-gender norms. The report is still a draft. What should be done? -> Reconvert the raw scores with the correct table and tell the supervisor
+- `psas-364`: An applicant declines to answer 12 items about past substance use. The manual allows omissions up to a stated number, which has not been exceeded on any scale. What should the psychometrician do? -> Accept the omissions, record them, and score by the manual's rules
+- `psas-365`: Which sentence belongs in a behavioral-observations section about a client who kept checking his watch and sighing? -> He checked his watch about every five minutes and sighed often
+- `psas-366`: A long-serving employee's profile has very high elevations on nearly all clinical scales and a high inconsistent-responding score. Scoring has been verified. What is the most sensible reading? -> The profile may not be interpretable, so explore how he answered before retesting
+- `psas-367`: On a placement test, 85% of freshmen score between 47 and 50 out of 50. For which decision is this distribution most damaging? -> Choosing the strongest students for an advanced section
+- `psas-368`: Half of the 3-year-olds in a screening score 0 or 1 on a subtest. A colleague concludes that they all have similar, severe delays. What is the flaw? -> The subtest cannot separate children at the low end of ability
+- `psas-369`: A client scores 116 on Verbal Comprehension and 78 on Processing Speed. She broke pencil lead twice and rubbed her eyes during the timed subtests. What should be done first? -> Check scoring and whether the timed conditions were fair before interpreting the gap
 - `psas-370`: High infrequency (F) with normal inconsistency during marital crisis
-- `psas-371`: Hiring L-scale T=72 (faking good) masking later missed deadlines
-- `psas-372`: Shared 17-True/18-False run across 15 applicants indicating leaked-key coaching
-- `psas-373`: 5th to 60th percentile jump from noisy hallway to quiet room + parallel form
-- `psas-374`: Oral reading inflated vs computer test (Rosenthal examiner expectancy)
-- `psas-375`: Rater A (mean 4.4, SD 0.3) vs Rater B (mean 2.8, SD 0.9), r=.85 (leniency + range restriction)
-- `psas-376`: Unproctored online hiring test lacking identity verification and item security
-- `psas-377`: Adapting individual inventory to group classroom without equivalence study
-- `psas-378`: Untested Bisaya translation of career interest inventory (exploratory only)
-- `psas-379`: Encrypted video tele-assessment utility when privacy, audio, and limits documented
-- `psas-380`: Forensic personality testing in noisy holding room with guards nearby
-- `psas-381`: Reusing 3-year-old personality profile for new managerial role (Code VII-D)
-- `psas-382`: Non-equivalent room conditions (AC morning vs hot gym afternoon after queue)
-- `psas-383`: Inpatient tested 1 hour after sedating medication (validity caveats / defer)
-- `psas-384`: Unnormed Filipino version scored against English hiring cutoffs
-- `psas-385`: Verbal comprehension subtest interpreted via sign language on hearing norms
+- `psas-371`: An applicant tops an integrity inventory and also has a high virtue-claiming validity score. Supervisors later report missed deadlines. What most likely explains the mismatch? -> A favorable self-presentation raised the hiring score
+- `psas-372`: A review sheet matching the key of a workplace questionnaire circulated before testing, and 15 of 18 applicants answered exactly as it shows. What should the team conclude? -> The group's scores cannot be trusted as their own responses
+- `psas-373`: A client scores at the 5th percentile on attention in a noisy hallway and at the 60th on an alternate form in a quiet room two weeks later. Which score is the better estimate, and why? -> The second, since the first was taken under conditions that disrupt attention
+- `psas-374`: A boy scores average on oral reading given by a teacher who is fond of him but two grades low on a computer-scored comprehension test. What should be examined first? -> Whether the two tasks measure the same reading skill and how the oral one was run
+- `psas-375`: Rater A averages 4.4 (SD 0.3) and Rater B 2.8 (SD 0.9) on the same interviews, with a rank correlation of .85. What follows if a fixed passing mark of 3.5 is used? -> Pass decisions will differ widely despite the similar ranking
+- `psas-376`: A firm plans an unproctored online reasoning test with a hiring cutoff. Which step best protects the decision? -> Verify finalists with a short supervised test on unseen items
+- `psas-377`: An individually normed inventory is now given to whole classes. Which evidence would best show that the individual norms still apply? -> A study finding comparable scores when groups are assigned to each format
+- `psas-378`: A locally translated career interest inventory has no reliability or structure study yet. A counselor wants to use it next week. Which use is defensible? -> As a discussion starter, with its untested status explained to students
+- `psas-379`: Structured interviews and symptom screens are moved to video during a lockdown. Which report statement best handles the change? -> Results were gathered remotely; the conditions and their limits are stated
+- `psas-380`: A detainee completes an inventory in a crowded holding room within earshot of guards. Which problem most limits the interpretation? -> He may answer to protect himself rather than describe himself
+- `psas-381`: A returning candidate for a new managerial post has a personality profile from three years ago. What should the team consider before reusing it? -> Whether it is current and was validated for this kind of decision
+- `psas-382`: Group A tests in a cool room at 8 a.m.; Group B in a hot, dim gym after a two-hour queue. One cutoff is applied to both. What is the best appraisal? -> Group B faces a disadvantage that may cause wrong rejections
+- `psas-383`: An inpatient sedated an hour before testing shows slurred speech and drooping eyelids. The referral asks for current cognitive ability. What is the best appraisal? -> Defer and retest when alert, since the scores would reflect the medication
+- `psas-384`: An employer lets applicants choose an English or Filipino form. The Filipino form has no local norms and is scored with the English cutoff. What evidence is needed before this is fair? -> That the two forms yield comparable scores for comparable applicants
+- `psas-385`: A 9-year-old Deaf boy's signed administration of a verbal comprehension subtest, normed on hearing children, yields a very low score reported as intellectual deficit. What is the main problem? -> The task no longer measures for him what it measured in the norm group
 - `psas-386`: PRBP Res. No. 11, s. 2017 four general ethical principles vs APA five principles
 - `psas-387`: RA 10029 Sec. 3(d) psychometrician scope (objective/structured personality under supervision)
 - `psas-388`: Code Sec. VII-B three exceptions to prior informed consent in assessment
-- `psas-389`: Code Sec. IV-E / VII-F definition of protected test data
+- `psas-389`: Under the Code, which of these counts as test data that is not to be disclosed? -> An examinee's answers to the individual items
 - `psas-390`: RA 10173 Sec. 3(l) / Sec. 13 test results as sensitive personal information
 - `psas-391`: RA 10029 Sec. 30 privileged communication covering psychometricians and staff
-- `psas-392`: Code Sec. I-B resolving unresolvable conflict between ethics code and law (follow law)
-- `psas-393`: Code Sec. III-G third-party referral disclosures (client, role, uses, confidentiality limits)
-- `psas-394`: Code Sec. VII-A reviewing another's results without direct examination (state limits)
+- `psas-392`: A practitioner finds that a Code provision conflicts with a law and that the conflict cannot be resolved. What does the Code direct? -> Follow the law
+- `psas-393`: A firm asks a clinic to assess an employee and send it the findings. Besides the purpose and limits of confidentiality, what must be made clear to the employee at the start? -> Who the client is and who will receive the results
+- `psas-394`: A practitioner gives an opinion after reviewing another examiner's records without seeing the person. What must accompany the opinion? -> A statement of the limits of a records-only review
 - `psas-395`: RA 11036 IRR Sec. 8 five elements of informed consent
-- `psas-396`: RA 10029 Sec. 22 COR, PIC, issue date, validity, PTR on official documents
-- `psas-397`: Code Sec. IV-B disclosing privacy risks of electronic transmission
-- `psas-398`: Code Sec. III-E when multiple relationships are prohibited (impair objectivity / exploitation)
-- `psas-399`: Cohen & Swerdlik test-taker right to least stigmatizing label
-- `psas-400`: Photocopying test booklets violates test security and copyright (Code VII-H)
-- `psas-401`: Omitting validity caveats in report violates Code Sec. VII-E
-- `psas-402`: Psychometrician administering TAT even on supervisor's verbal request violates RA 10029 / VII-I
-- `psas-403`: Releasing adult's report to spouse without written consent violates IV-E / VII-G
-- `psas-404`: Using obsolete edition when current revision exists violates Code Sec. VII-D
-- `psas-405`: Assessing a close friend violates multiple-relationship rule (Code III-E / II-E)
-- `psas-406`: Posting recognizable profile on social media without first name still violates IV-G / RA 10173
-- `psas-407`: Advertising '100% guarantee or money back' violates Code Sec. V-B
+- `psas-396`: Which item does RA 10029 require on a report that a licensed practitioner signs, as part of professional identification? -> Professional tax receipt number
+- `psas-397`: A report is to be sent to a client by email at the client's request. What does the Code expect the practitioner to tell the client beforehand? -> The privacy risks of electronic transmission
+- `psas-398`: Which situation is a multiple relationship that the Code would have a psychometrician avoid? -> Testing a friend with whom one shares a small business
+- `psas-399`: A report could describe a client either with a broad pejorative label or with a narrower description that the findings equally support. Which test-taker right favors the narrower one? -> The right to the least stigmatizing label
+- `psas-400`: A clinic photocopies a published inventory's booklets to save money. Apart from copyright, what is the main professional concern? -> It weakens control over secure materials and standard format
+- `psas-401`: A report gives scores from a session in which the client was visibly exhausted but says nothing about it. Which duty in the Code is most directly breached? -> Stating reservations about the validity of results
+- `psas-402`: A supervisor tells a psychometrician to give a picture-story projective test and says she will interpret it herself. Why should the psychometrician still decline? -> Projective tests are outside what the law lets a psychometrician do
+- `psas-403`: A clinic gives a self-referred adult's report to her husband without her written permission. Why is this a breach? -> Marriage gives a spouse no right to her confidential results
+- `psas-404`: A clinic keeps using an old edition although a revised, restandardized one is available. What is the main reason this breaches the Code? -> Conclusions may rest on outdated norms and content
+- `psas-405`: A psychometrician is asked to give a pre-employment inventory to her close friend. What is the central ethical problem? -> Her personal tie may reasonably impair her objectivity
+- `psas-406`: A psychologist posts a client's score profile online with the name removed but with the client's rare job, town and recent accident. Why is this still a breach? -> The details together can identify the client without consent
+- `psas-407`: A clinic advertises 'accurate diagnosis or your money back.' Which Code concern does the offer raise? -> It guarantees outcomes and offers refunds to draw clients
 - `psas-408`: Processing test scores under 'legitimate interest' violates RA 10173 Sec. 13
-- `psas-409`: LGU clinic staffed only by psychometrician without psychologist violates RA 10029 Sec. 33
-- `psas-410`: Parents requesting raw answer sheets for tutor: decline raw data, explain findings in plain language
-- `psas-411`: Court subpoena for outpatient records: release only pertinent records, notify client (IV-B / Sec. 30)
-- `psas-412`: Imminent plan to harm coworker: notify supervisor, disclose minimum needed (IV-B / IV-E / RA 11036)
-- `psas-413`: 14yo reluctant minor: parental permission plus age-appropriate assent (Code III-J / RA 11036 Sec. 8)
-- `psas-414`: Employer paying bill demands secrecy from applicant: clarify purpose, client, recipients beforehand (III-G / III-K)
-- `psas-415`: School psychometrician resigning: orderly confidential transfer of 150 files (III-L / VI-B)
-- `psas-416`: HR director asks psychometrician to upload raw item responses to shared folder: clarify conflict and offer co-signed summaries (I-C, VII-F)
-- `psas-417`: HR asks for scoring key and manual: decline to unqualified staff (VII-H / VII-I)
-- `psas-418`: Stolen laptop with unencrypted client reports: notify NPC and affected clients (RA 10173 Sec. 20)
-- `psas-419`: Using code numbers instead of client names in shared tracking sheet (Code VI-B)
-- `psas-420`: Mother requesting father's personality profile in custody case: require father's written consent or court order
-- `psas-421`: Thesis researcher requesting 100 identifiable outpatient profiles: require management approval, ethics review, de-identification/consent
-- `psas-422`: Self-referred adult requesting her own record: provide access and explain in plain language (RA 11036 Sec. 5(r), Code VII-G)
-- `psas-423`: Review center selling photocopied IQ test items: report misuse to supervisor/authorities (I-A, I-D, VII-H)
-- `psas-424`: Confused adult unable to consent: seek legal representative permission plus client assent (III-J, VII-B, RA 11036 Sec. 10)
-- `psas-425`: Former client offering video testimonial for clinic ad: decline soliciting testimonials (V-E)
-- `psas-426`: 10yo showing bruises and reporting physical abuse: consult supervisor and report immediately (RA 11036 Sec. 5(l), IV-B)
-- `psas-427`: Employer asking psychometrician to run standalone CBT: decline, requires psychologist (RA 10029 Sec. 3(b),(d))
-- `psas-428`: Supervising psychologist dies with 3 unfinished reports: arrange another psychologist's supervision/co-signature
-- `psas-429`: Psychometrician with burnout making scoring errors: inform supervisor, limit/suspend duties, seek help (II-F)
-- `psas-430`: HR asking for reports over unencrypted messaging app: use encrypted channels and explain risks (IV-B, RA 10173 Sec. 20)
+- `psas-409`: A company runs a testing unit staffed by two psychometricians and no psychologist, offering reports to the public. What is the violation? -> Psychometric services are being run without a supervising psychologist
+- `psas-410`: Parents ask for their 12-year-old's completed answer sheets so a tutor can coach the weak items. What should the team offer instead? -> A plain-language account of strengths, needs and study suggestions
+- `psas-411`: A clinic receives a subpoena from a lawyer, not yet acted on by a court, for a former client's whole file. The client has not consented. What should the clinic do first? -> Refer it to the supervising psychologist and seek the client's consent or a court order
+- `psas-412`: A client says calmly that he will harm a named coworker this afternoon and shows what he says he will use. The supervising psychologist is in the next room. What should the psychometrician do? -> Tell the supervisor now so that needed protective steps can be taken
+- `psas-413`: Parents have signed consent for their 14-year-old's school-adjustment assessment. The student says she does not know why she is there. What should happen next? -> Explain it in terms she understands and ask for her assent
+- `psas-414`: An employer paying for an assessment asks that the applicant not be told who will see the report. What should the psychometrician say? -> The applicant must be told the recipients before testing begins
+- `psas-415`: A school psychometrician is leaving, and 150 open assessment files are in a locked cabinet. What is the proper arrangement? -> Hand them over, documented, to a designated qualified custodian
+- `psas-416`: A company's HR director orders its psychometrician to upload applicants' item responses to a folder recruiters can open. What should the psychometrician do first? -> Explain the Code's limit and propose sharing co-signed summaries instead
+- `psas-417`: An HR manager asks for the scoring key so staff can score future applicants in-house, and offers to sign a nondisclosure form. What is the best reply? -> Decline the key and offer scoring and reporting by qualified staff
+- `psas-418`: A laptop with unencrypted client reports is stolen from a staff car. Which response does RA 10173 point to, given a real risk of serious harm? -> Notify the National Privacy Commission and the affected clients
+- `psas-419`: A clinic keeps a shared tracking sheet of monthly testing. Which design best follows the Code's advice on records? -> Client codes on the sheet, with the name list kept separately and secured
+- `psas-420`: In a custody case, a mother asks for the father's personality report to give her lawyer. The father has not consented. What should the psychometrician tell her? -> It cannot be released without his written consent or a court order
+- `psas-421`: A thesis student asks a hospital psychometrician for 100 past patients' profiles with names. The student promises to store them safely. What is the proper response? -> Require institutional approval, ethics review, and de-identified data or consent
+- `psas-422`: A self-referred client asks to see the findings in her own record, and the attending psychologist sees no risk of harm. What should the clinic do? -> Give her access and explain the findings in understandable language
+- `psas-423`: A psychometrician sees a review center selling photocopies of a real intelligence test's items. What should she do? -> Report it to her supervisor and the publisher and document what she saw
+- `psas-424`: An adult referred for possible neurocognitive impairment cannot say what the assessment is for after two careful explanations. What should the team do before testing? -> Seek permission from a legal representative and keep seeking his assent
+- `psas-425`: A grateful former client offers to film a testimonial, and the clinic director asks the psychometrician to arrange it. What should the psychometrician advise? -> The clinic should not solicit testimonials from former clients
+- `psas-426`: A 10-year-old shows bruises during testing and says an uncle beats him over grades. His mother, waiting outside, asks that it stay private. What should the psychometrician do? -> Inform the supervisor at once so the suspected abuse is reported
+- `psas-427`: An employer asks its newly licensed psychometrician, with no psychologist on staff, to run weekly therapy sessions for stressed employees. What is the proper response? -> Decline, explain the legal scope and propose a referral arrangement
+- `psas-428`: A psychometrician's supervising psychologist dies, leaving three drafts unsigned. What should the psychometrician do? -> Arrange review and co-signature by another licensed psychologist
+- `psas-429`: A psychometrician notices that exhaustion after a family crisis has led to several scoring errors this week. What should she do? -> Tell her supervisor, have the work checked and reduce duties as needed
+- `psas-430`: HR asks for applicants' reports through a free chat app because it is faster. What should the clinic arrange? -> Send through a secured, access-controlled channel to named recipients
 - `psas-431`: Hospitalized client designating sister as supporter: supported decision-making up to 3 supporters (RA 11036 Sec. 11)
-- `psas-432`: Psychometrician with expired PIC asked to test: decline practice until PIC renewed (RA 10029 Sec. 21, 33)
+- `psas-432`: A psychometrician's ID card has expired and renewal is still pending. The clinic asks her to score a batch today under supervision. What should she answer? -> She cannot practice until the card is renewed, supervised or not
 - `psas-433`: Psychometrician conducting preparatory intake interview for psychotherapy under supervision (RA 10029 Sec. 3(d))
-- `psas-434`: Preventing third-party confidentiality disputes at intake via signed recipient/limits agreement (III-G, III-K)
-- `psas-435`: Locked cabinets, encrypted drives, and coded logs for 500 protocols (IV-A, VI-B, RA 10173 Sec. 20)
-- `psas-436`: Reassigning psychometrician's younger brother to another qualified staff member (III-E, II-E)
-- `psas-437`: Pre-adoption training and local/forensic validity check before using computerized custody inventory (II-A, VII-C)
-- `psas-438`: Clinic workflow separating supervised psychometrician testing/drafts from psychologist co-signature (RA 10029 / IRR)
-- `psas-439`: School division collecting only needed screening data with specific consent and limited retention (RA 10173 Sec. 11, 13)
-- `psas-440`: Written consent or thorough disguise for workshop case-study brochure (Code IV-G)
+- `psas-434`: A clinic starts testing for employers. Which single measure best prevents later disputes over who may see results? -> A signed agreement naming client, recipients and limits, shared with examinees
+- `psas-435`: Raw protocols are locked in a cabinet, but any of 20 staff can open the shared drive holding scored reports. Which added control addresses the remaining gap? -> Role-based access to the drive, with a log of who opens files
+- `psas-436`: The only psychometrician in a guidance office is asked to assess her brother, and another qualified examiner works at a partner school. What is the best arrangement? -> Refer the whole assessment to the examiner at the partner school
+- `psas-437`: A clinic will use a new computerized inventory in custody cases. Which step should come before the first case? -> Review its evidence for this use and train staff under supervision
+- `psas-438`: Reports from two new psychometricians sometimes reach employers before the psychologist has seen them. Which change best prevents this? -> Release reports only after the psychologist's review and signature are recorded
+- `psas-439`: A school division plans a mental health screen for 20 high schools. Which design choice best reflects proportionality under RA 10173? -> Collect only what the screening purpose needs, with a set retention period
+- `psas-440`: A psychologist wants to use an unusual adolescent case in a workshop handout. Which plan best meets the Code? -> Get written consent or disguise the case so that it cannot be traced
 - `psas-441`: Psychometrician signing/releasing report without supervising psychologist signature (RA 10029 / IRR Sec. 3(d))
 - `psas-442`: Routine organizational implied consent (VII-B) vs storing diagnoses on shared HR drive without specific consent (RA 10173 Sec. 13)
 - `psas-443`: Court-ordered competency evaluation: consent exception (VII-B) + notice (III-J) + pertinent-only disclosure (IV-B)
 - `psas-444`: Psychologist delegating projective battery to psychometrician with co-signature still violates RA 10029 Sec. 3(d) / VII-I
-- `psas-445`: Compliant minor evaluation: parental consent + minor assent + plain-language feedback + protecting manual (III-J, VII-G, VII-H)
-- `psas-446`: Record-only review of another's report stating limits explicitly complies with Code Sec. VII-A
-- `psas-447`: Evaluating false claim that PRBP Code sets a fixed 5-year retention period (no fixed years in Code VI-A/VI-B)
-- `psas-448`: Free public seminar inventory demonstration on stage without risk briefing violates Code Sec. V-F
+- `psas-445`: A team assesses a 16-year-old at her parents' request, gets consent and assent, then gives the parents her item responses but explains nothing to her. How should this be evaluated? -> Both acts after testing fall short: test data were released and she got no feedback
+- `psas-446`: A reviewer hired by a law firm writes that a litigant 'has an antisocial personality disorder', based only on another examiner's report, and notes no limits. How should this be judged? -> Improper: it diagnoses an unexamined person and states no limits
+- `psas-447`: A new staff member says the 2017 Code requires records to be destroyed after five years. How should the clinic respond? -> The Code states no fixed period, so set policy from law and institutional rules
+- `psas-448`: At a public seminar, a volunteer who was told the risks and agreed answers a short mock questionnaire on stage, using invented items. How should this be evaluated? -> Acceptable, as the person was briefed, consented and no real test was exposed
 - `psas-449`: Releasing 2-year-old clinical report to former employer on blanket intake signature violates IV-E / RA 10173 Sec. 13
-- `psas-450`: Psychometrician providing emergency crisis support in evacuation center until competent help arrives (Code Sec. II-B)
+- `psas-450`: With no psychologist reachable after a fire, a psychometrician gives basic support, then keeps seeing the survivor weekly for two months although a psychologist is now available. How should this be judged? -> The first aid was justified, but it should have ended when help arrived
