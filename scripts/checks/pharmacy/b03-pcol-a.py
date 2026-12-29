@@ -71,3 +71,13 @@ def pcol_b03_031():
 def pcol_b03_038():
     required, last_dose, now = 24, 22, 7
     return required - (now - last_dose) % 24
+
+
+def pcol_b03_049():
+    patch, ref_patch, ref_morphine, cut = 50, 25, 60, 0.25
+    return patch / ref_patch * ref_morphine * (1 - cut)
+
+
+def pcol_b03_050():
+    dose, per_day, divisor = 200, 2, 3
+    return dose * per_day / divisor
