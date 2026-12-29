@@ -40,7 +40,8 @@ A definition question is never `applying` or higher. Difficult means more reason
 - **Sensitive topics** (suicide, abuse, sexual disorders, death): clinical, brief, respectful; no methods or graphic detail; no victims described sexually; paraphilic disorders by definition and criteria only, never through a story about a child.
 - **Ethics items:** the key follows a rule in `laws.md`; the wrong options are what a well-meaning professional might really do. Keep to what a psychometrician may do under supervision.
 - **Fair:** no jobs, disorders or personality traits tied to gender, region, religion or income. Mix Filipino names and settings (school, HR, hospital, LGU). No real living people except as authors of theories.
-- **Wrong options must tempt:** each is a real confusion, and the explanation names it.
+- **Wrong options must tempt:** each is a real confusion, and the explanation names it. No straw men: a wrong option states its own concept correctly, or is something a competent professional would do in another situation, and fails because of one fact in the case. No planted "only", "exclusively", "regardless". In hard items at least two options survive a first reading.
+- **No definitions inside options** in case items ("Avoidant, marked by ..."), and no stem that names the answer's defining words. Show behavior; let the reader infer.
 - **Never point to an option by letter or place** ("the last option"); the app shuffles. Quote its words.
 - **Explanation:** why the key is right, then why each wrong option is wrong. Plain English, 2 to 6 sentences.
 - **`reference`:** source and topic a student can look up, e.g. `Papalia: attachment`, `Cohen & Swerdlik: reliability`, `DSM-5: panic disorder`, `RA 10029, Sec. 18`. No page numbers, no internal ids.

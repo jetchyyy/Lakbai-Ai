@@ -20,6 +20,7 @@ Work it a second way or look up a standard source. Fix the item (stem, option, k
 - The Bloom level is honest: a definition is not `applying`.
 - No real test items, copied DSM sentences, graphic detail or stereotypes.
 - Explanations cover each wrong option, never by letter or place. No length, shape or word tells.
+- Difficulty is real: rewrite straw-man options (false on their face, absurd, or three flaws at once) and options that define themselves. Hard items keep at least two options alive after a first reading.
 - No repeats by idea within the subject, bank and boards together.
 
 ## 4. Finish
