@@ -14,8 +14,8 @@ def pceut_b03_052():
 
 
 def pceut_b03_053():
-    v1,eta_ratio,d_ratio=3.6,3,1/3
-    return v1*d_ratio**2/eta_ratio
+    v1,v2,eta_ratio=3.6,0.075,3
+    return math.sqrt(v2/v1*eta_ratio)
 
 
 def pceut_b03_058():
@@ -30,8 +30,8 @@ def pceut_b03_059():
 
 
 def pceut_b03_062():
-    t,temp,ref,z=5.0,131.1,121.1,10
-    return t*10**((temp-ref)/z)
+    holds,ref,z=[(2.0,131.1),(8.0,121.1),(10.0,111.1)],121.1,10
+    return sum(t*10**((temp-ref)/z) for t,temp in holds)
 
 
 def pceut_b03_063():
