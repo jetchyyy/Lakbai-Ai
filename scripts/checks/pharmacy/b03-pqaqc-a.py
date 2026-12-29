@@ -2,21 +2,21 @@
 import math
 
 
+def _signals(z):
+    for side in (1, -1):
+        s = [side * v for v in z]
+        if (s[-1] > 3 or (len(s) >= 3 and sum(v > 2 for v in s[-3:]) >= 2)
+                or (len(s) >= 5 and sum(v > 1 for v in s[-5:]) >= 4)
+                or (len(s) >= 8 and all(v > 0 for v in s[-8:]))):
+            return True
+    return False
+
+
 def pqaqc_b03_006():
     means = [498, 503, 496, 511, 499, 502, 503, 501, 504, 502, 504, 503, 504, 502, 503]
     cl, sigma = 500, (515 - 500) / 3
     z = [(m - cl) / sigma for m in means]
-
-    def _hit(i):
-        for side in (1, -1):
-            s = [side * v for v in z[:i + 1]]
-            if (s[-1] > 3 or (len(s) >= 3 and sum(v > 2 for v in s[-3:]) >= 2)
-                    or (len(s) >= 5 and sum(v > 1 for v in s[-5:]) >= 4)
-                    or (len(s) >= 8 and all(v > 0 for v in s[-8:]))):
-                return True
-        return False
-
-    return next(i + 1 for i in range(len(z)) if _hit(i))
+    return next(i + 1 for i in range(len(z)) if _signals(z[:i + 1]))
 
 
 def pqaqc_b03_007():
