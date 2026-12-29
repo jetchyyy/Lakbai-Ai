@@ -13,6 +13,7 @@ Then `python3 scripts/build-eng-bank.py --compare <part or path> <scratch>/picks
 Work it a second way or look up a standard source. Fix the item (stem, option, key, explanation, check together) or accept your own mistake. Never change a key just to agree.
 
 ## 3. Read every item as an examiner
+Searches and scripts do not count as reading. For every `theory` item write one line to `<scratch>/notes-<file>.md`: id | strongest wrong option | why it fails, from the stem | verdict (`ok`, `fixed`, `doubt`). If you cannot say why it fails, the item has two answers: fix it. If no wrong option is worth arguing for, the item is too easy: strengthen its options. Give the notes path and the count of each verdict in your reply.
 - One best answer, even for a professor who prefers another textbook. If sources differ, the author or model is named.
 - Diagnosis cases give duration, onset and functioning, and rule out the runner-up. DSM-5 vs DSM-5-TR handled.
 - Statistics: right formula, right interpretation (for example, what a confidence interval or alpha does and does not mean).
