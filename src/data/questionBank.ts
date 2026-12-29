@@ -4,6 +4,7 @@ import { filterByQuestionType, type QuestionTypeFilter } from '../lib/questionCa
 import { singleAnswerOnly } from '../lib/sata';
 import { trackOfSubject } from '../lib/tracks';
 import { isEngineeringTrack } from '../shared/sync-keys';
+import { boardItems } from './boardItems';
 import { questionsOf, situationsOf } from './content';
 
 /**
@@ -50,10 +51,20 @@ export function situationQuestionsOf(subject: SubjectCode): Question[] {
   return situationsOf([subject]).flatMap((s) => s.questions.map((q) => ({ ...q, situation: s.text })));
 }
 
+const indexes = new WeakMap<object, Map<string, Question>>();
+/** Id lookup for a loaded content array, built once per array. */
+function indexOf<T extends object>(source: T, items: () => Question[]): Map<string, Question> {
+  let index = indexes.get(source);
+  if (!index) indexes.set(source, (index = new Map(items().map((q) => [q.id, q]))));
+  return index;
+}
+
 export function findQuestion(questionId: string): Question | undefined {
   const subject = subjectOf(questionId);
+  const bank = questionsOf([subject]);
   return (
-    QUESTIONS_BY_SUBJECT[subject]?.find((q) => q.id === questionId) ??
-    situationQuestionsOf(subject).find((q) => q.id === questionId)
+    (bank.length ? indexOf(bank, () => bank).get(questionId) : undefined) ??
+    (situationsOf([subject]).length ? indexOf(situationsOf([subject]), () => situationQuestionsOf(subject)).get(questionId) : undefined) ??
+    boardItems.get(questionId)
   );
 }

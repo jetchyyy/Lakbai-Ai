@@ -74,13 +74,16 @@ export interface Subject {
   iconName: string;
 }
 
+/** The part of a question kept in quiz history (see lib/history.ts). */
+export type SessionQuestion = Pick<Question, 'id' | 'topic' | 'answer' | 'select'>;
+
 export interface QuizSession {
   id: string;
   subjectId: string;
   /** Optional display label (e.g., for custom quizzes). */
   label?: string;
   isMock: boolean;
-  questions: Question[];
+  questions: SessionQuestion[];
   userAnswers: Record<number, number>; // questionIndex -> selectedOptionIndex
   score: number;
   timeSpent: number; // in seconds

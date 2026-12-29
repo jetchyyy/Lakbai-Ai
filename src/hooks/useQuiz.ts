@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Question, QuizSession, Bookmark } from '../types';
 import { useLocalStorage } from './useLocalStorage';
-import { logMistake, recordStudyActivity } from '../lib/activity';
+import { logMistake, logMistakes, recordStudyActivity } from '../lib/activity';
 import { subjectOf } from '../data/questionBank';
+import { slimQuestion } from '../lib/history';
 import { isCorrectAnswer, isSata, toggleOption } from '../lib/sata';
 import { recordEvents } from '../game/store';
 import type { GameEvent } from '../game/missions';
@@ -129,12 +130,23 @@ export function useQuiz(
     return score;
   }, [questions, selectedAnswers]);
 
+  /** Every wrong answer so far goes to Mistakes and Today's Review. */
+  const logWrongAnswers = () => {
+    logMistakes(
+      questions.flatMap((q, idx) => {
+        const chosen = selectedAnswers[idx];
+        return chosen !== undefined && !isCorrectAnswer(q, chosen) ? [{ questionId: q.id, subjectCode: subjectOf(q.id), userAnswer: chosen }] : [];
+      }),
+    );
+  };
+
   const recordPartialProgress = () => {
     if (recordedRef.current) return;
     const answeredCount = Object.keys(selectedAnswers).length;
     if (answeredCount === 0) return;
     recordedRef.current = true;
     setIsPaused(true);
+    logWrongAnswers();
 
     const finalScore = calculateScore();
     recordStudyActivity({
@@ -159,15 +171,7 @@ export function useQuiz(
     setIsFinished(true);
     const finalScore = calculateScore();
 
-    // In mock exams, check all answers and add incorrect ones to mistakes
-    if (isMock) {
-      questions.forEach((q, idx) => {
-        const chosen = selectedAnswers[idx];
-        if (chosen !== undefined && !isCorrectAnswer(q, chosen)) {
-          addMistake(q.id, chosen);
-        }
-      });
-    }
+    logWrongAnswers();
 
     // Save session to history
     const session: QuizSession = {
@@ -175,7 +179,7 @@ export function useQuiz(
       subjectId: subjectId.toUpperCase(),
       ...(sessionLabel ? { label: sessionLabel } : {}),
       isMock,
-      questions,
+      questions: questions.map(slimQuestion),
       userAnswers: selectedAnswers,
       score: finalScore,
       timeSpent,

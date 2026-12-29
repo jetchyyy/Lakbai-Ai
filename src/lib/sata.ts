@@ -32,7 +32,7 @@ export const toggleOption = (mask: number | undefined, optionIdx: number): numbe
 export const correctIndexes = (q: Question): number[] => (isSata(q) ? [...q.select!].sort((a, b) => a - b) : [q.answer]);
 
 /** Whether the stored pick is a fully correct answer (SATA is all-or-nothing). */
-export function isCorrectAnswer(q: Question, chosen: number | undefined): boolean {
+export function isCorrectAnswer(q: Pick<Question, 'answer' | 'select'>, chosen: number | undefined): boolean {
   if (chosen === undefined) return false;
   return isSata(q) ? chosen === maskOf(q.select!) : chosen === q.answer;
 }

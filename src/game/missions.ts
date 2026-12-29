@@ -6,7 +6,7 @@ export type { SubjectCode };
 export type GameId = 'run' | 'swipe' | 'match' | 'lightning' | 'crossword' | 'snl' | 'pet' | 'boss' | 'daily' | 'journal' | 'hangman' | 'spot' | 'birform';
 
 export type GameEvent =
-  | { type: 'answer'; subject: SubjectCode; category: QuestionCategory; correct: boolean; combo: number; source: GameId | 'practice' | 'quiz' | 'mock' }
+  | { type: 'answer'; subject: SubjectCode; category: QuestionCategory; correct: boolean; combo: number; source: GameId | 'practice' | 'quiz' | 'mock' | 'review' }
   | { type: 'run_complete'; correct: number; total: number }
   | { type: 'match_complete'; subject: SubjectCode | 'ALL'; seconds: number; pairs?: number }
   | { type: 'lightning_complete'; subject: SubjectCode | 'ALL'; score: number }
@@ -17,6 +17,8 @@ export type GameEvent =
   | { type: 'boss_win'; subject: SubjectCode | 'ALL' }
   /** Today's Daily Challenge was finished; `date` is the local YYYY-MM-DD it was played for. */
   | { type: 'daily_complete'; date: string; score: number; total: number }
+  /** Today's Review was finished, the first time that day. */
+  | { type: 'review_complete' }
   /** A round of a puzzle game (Journal Entry Builder, Term Hangman, Spot the Error) ended. */
   | { type: 'puzzle_complete'; game: 'journal' | 'hangman' | 'spot' | 'birform'; correct: number; total: number }
   /**

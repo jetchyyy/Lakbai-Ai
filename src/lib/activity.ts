@@ -1,5 +1,6 @@
 import { dateKey } from '../game/random';
 import { celebrate } from './celebrate';
+import { scheduleMistakes } from './review';
 import type { Mistake } from '../types';
 
 export const ACTIVITY_KEY = 'cpa-daily-activity';
@@ -98,17 +99,19 @@ export function currentStreak(storage: Storage | null = defaultStorage()): numbe
   return Number(readJson<Partial<UserStats>>(storage, STATS_KEY, {}).streak) || 0;
 }
 
-/** Adds a wrong answer to the Mistakes pool, once per question. */
-export function logMistake(
-  m: { questionId: string; subjectCode: string; userAnswer: number },
-  storage: Storage | null = defaultStorage(),
-): void {
-  if (!storage) return;
+type NewMistake = Omit<Mistake, 'timestamp'>;
+
+/** Adds a wrong answer to the Mistakes pool, once per question, and schedules it for Today's Review. */
+export const logMistake = (m: NewMistake, storage: Storage | null = defaultStorage()): void => logMistakes([m], storage);
+
+export function logMistakes(items: readonly NewMistake[], storage: Storage | null = defaultStorage()): void {
+  if (!storage || items.length === 0) return;
   const list = readJson<Mistake[]>(storage, MISTAKES_KEY, []);
   const arr = Array.isArray(list) ? list : [];
-  if (arr.some((x) => x.questionId === m.questionId)) return;
-  arr.push({ ...m, timestamp: Date.now() });
-  writeJson(storage, MISTAKES_KEY, arr);
+  const known = new Set(arr.map((x) => x.questionId));
+  const added = items.filter((m) => !known.has(m.questionId)).map((m) => ({ ...m, timestamp: Date.now() }));
+  if (added.length) writeJson(storage, MISTAKES_KEY, [...arr, ...added]);
+  scheduleMistakes(items.map((m) => m.questionId), storage);
 }
 
 /**

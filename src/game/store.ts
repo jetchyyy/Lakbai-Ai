@@ -50,7 +50,10 @@ export function readProgress(opts: { storage?: Storage | null; today?: string } 
   const storage = opts.storage === undefined ? defaultStorage() : opts.storage;
   const today = opts.today ?? dateKey();
   if (!storage) return ensureToday(loadProgress({ getItem: () => null }), today, null);
-  return ensureToday(loadProgress(storage), today, weakestFromStorage(storage), trackSubjectsFromStorage(storage));
+  const progress = loadProgress(storage);
+  // Runs on every answer: only read the quiz history when a new day needs new missions.
+  if (progress.missionsDate === today && progress.missions.length > 0) return progress;
+  return ensureToday(progress, today, weakestFromStorage(storage), trackSubjectsFromStorage(storage));
 }
 
 export function recordEvents(events: GameEvent[], opts: { storage?: Storage | null; today?: string } = {}): RecordResult {

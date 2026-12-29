@@ -13,6 +13,7 @@ export const SYNCED_KEYS = [
   'cpa-daily-activity',
   'cpa-game-progress',
   'cpa-srs',
+  'cpa-review',
   'cpa-snl-save',
   'cpa-pet',
   'cpa-rank-seen',

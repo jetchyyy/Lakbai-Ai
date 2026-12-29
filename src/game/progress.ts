@@ -151,7 +151,8 @@ function eventXp(e: GameEvent): number {
     case 'crossword_complete': return crosswordReward(e.hints);
     case 'snl_win': return XP_SNL_WIN;
     case 'boss_win': return XP_BOSS_WIN;
-    case 'daily_complete': return XP_DAILY_COMPLETE;
+    case 'daily_complete':
+    case 'review_complete': return XP_DAILY_COMPLETE;
     case 'puzzle_complete': return XP_PUZZLE_CORRECT * Math.max(0, e.correct);
     case 'swipe_review': return e.gotIt ? XP_SWIPE_GOT_IT : 0;
     case 'round_exit': {

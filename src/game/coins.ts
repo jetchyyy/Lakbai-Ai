@@ -53,6 +53,7 @@ export function coinsForEvent(e: GameEvent): number {
     case 'snl_win':
     case 'boss_win':
     case 'daily_complete':
+    case 'review_complete':
       return COIN_WIN_BONUS;
     default:
       return 0;

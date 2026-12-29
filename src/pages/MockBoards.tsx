@@ -13,7 +13,7 @@ import { useIsPro } from '../lib/plan';
 import { useTrack, type Track } from '../lib/tracks';
 import subjectsData from '../data/subjects.json';
 import { OPTION_LETTERS, correctIndexes, isCorrectAnswer, isPicked, isSata, toggleOption } from '../lib/sata';
-import { recordStudyActivity } from '../lib/activity';
+import { logMistakes, recordStudyActivity } from '../lib/activity';
 import { recordEvents } from '../game/store';
 import { AVAILABLE_BOARDS, loadPaper } from '../data/mockBoards';
 import { AVAILABLE_LET_BOARDS, loadLetPaper } from '../data/mockBoards/let';
@@ -777,6 +777,12 @@ const PaperSession: React.FC<PaperSessionProps> = ({
     const score = items.reduce((a, q, i) => a + (isCorrectAnswer(q, current.answers[i]) ? 1 : 0), 0);
     const answered = Object.keys(current.answers).length;
     onSave({ ...current, finishedAt: Date.now(), score, total: items.length });
+    logMistakes(
+      items.flatMap((q, i) => {
+        const chosen = current.answers[i];
+        return chosen !== undefined && !isCorrectAnswer(q, chosen) ? [{ questionId: q.id, subjectCode: paper, userAnswer: chosen }] : [];
+      }),
+    );
     if (answered > 0) {
       recordStudyActivity({
         questionsAnswered: answered,

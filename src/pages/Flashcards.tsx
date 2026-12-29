@@ -10,6 +10,7 @@ import { Flashcard as FlashcardType, Bookmark, SubjectCode } from '../types';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { shuffleArray } from '../lib/utils';
 import { useTrack } from '../lib/tracks';
+import { recordReview } from '../lib/review';
 
 export const Flashcards: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -92,11 +93,13 @@ export const Flashcards: React.FC = () => {
   };
 
   const handleKnown = () => {
+    if (cards[currentIdx]) recordReview(cards[currentIdx].id, true);
     setKnownCount(prev => prev + 1);
     handleNext();
   };
 
   const handleReview = () => {
+    if (cards[currentIdx]) recordReview(cards[currentIdx].id, false);
     setReviewCount(prev => prev + 1);
     handleNext();
   };
@@ -113,7 +116,7 @@ export const Flashcards: React.FC = () => {
             Concept Flashcards
           </h2>
           <p className="text-xs text-slate-400 font-medium mt-0.5">
-            Active recall drills for key terms, rules and facts.
+            Mark each card Got It or Review. We bring it back in Today&rsquo;s Review before you forget it.
           </p>
         </div>
 
