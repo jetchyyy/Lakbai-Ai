@@ -375,3 +375,189 @@ def numa_210():
 def numa_211():
     drive_time = 3 - 0.5
     return drive_time / (1 / 40 + 1 / 60)
+
+
+def numa_212():
+    return (78 + 84 + 90 + 92) / 4
+
+
+def numa_213():
+    return 3.5 * 1000
+
+
+def numa_214():
+    return 2 * (14 + 9)
+
+
+def numa_215():
+    n = (47 - 1) // 2
+    return n + 1
+
+
+def numa_216():
+    return 14 * 3
+
+
+def numa_217():
+    return 12 ** 2
+
+
+def numa_218():
+    return 5 * 82 - (76 + 82 + 85 + 79)
+
+
+def numa_219():
+    now_sum = 46 - 5 - 5
+    return (now_sum - 4) / 2
+
+
+def numa_220():
+    mid = 78 // 3
+    return mid + 2
+
+
+def numa_221():
+    return 0.5 * 18 * 12
+
+
+def numa_222():
+    return 2.4 * (100 ** 2)
+
+
+def numa_223():
+    return (36 - 12) - 12
+
+
+def numa_224():
+    return (38 + 7) / 5
+
+
+def numa_225():
+    return (50 * 30 * 20) / 1000
+
+
+def numa_226():
+    return 5 * 24 - 4 * 22
+
+
+def numa_227():
+    return (22 / 7) * (7 ** 2)
+
+
+def numa_228():
+    mia_past = 14 - 6
+    rico_past = 3 * mia_past
+    return rico_past + 6
+
+
+def numa_229():
+    w = (64 / 2) / (3 + 1)
+    l = 3 * w
+    return l * w
+
+
+def numa_230():
+    return (4.5 * 1000) / 18
+
+
+def numa_231():
+    return 18 / (1 - 2 / 3)
+
+
+def numa_232():
+    return 0.5 * (10 + 18) * 8
+
+
+def numa_233():
+    return (6 * 4.5 + 8.0) / 7
+
+
+def numa_234():
+    return (15 / 0.5) * (12 / 0.5)
+
+
+def numa_235():
+    total = 24 * 3
+    return total * 2 / (2 + 3 + 7)
+
+
+def numa_236():
+    minute_deg = 20 * 6
+    hour_deg = 3 * 30 + 20 * 0.5
+    return abs(minute_deg - hour_deg)
+
+
+def numa_237():
+    a = (42 + 14) / 2
+    b = 42 - a
+    return a * b
+
+
+def numa_238():
+    return 3 * (22 / 7) * 70
+
+
+def numa_239():
+    # (k + 16)/(2k + 16) = 3/4 -> 4k + 64 = 6k + 48 -> k = 8
+    k = (4 * 16 - 3 * 16) / (3 * 2 - 4)
+    return k + 8
+
+
+def numa_240():
+    outer = (20 + 4) * (14 + 4)
+    inner = 20 * 14
+    return outer - inner
+
+
+def numa_241():
+    removed_sum = 8 * 35 - 6 * 32
+    return removed_sum - 40
+
+
+def numa_242():
+    mid = 104 // 4
+    return (mid - 3) * (mid + 3)
+
+
+def numa_243():
+    vol_m3 = (22 / 7) * (1 ** 2) * 2.1
+    return vol_m3 * 1000 * 0.80
+
+
+def numa_244():
+    # t + u = 11, u - t = 27 / 9 = 3
+    diff = 27 // 9
+    t = (11 - diff) // 2
+    u = 11 - t
+    return 10 * t + u
+
+
+def numa_245():
+    wrong = (26 * 4 - 84) / (4 + 1)
+    return 26 - wrong
+
+
+def numa_246():
+    return (30 - 6) * (20 - 6) * 3
+
+
+def numa_247():
+    all_now = 4 * 26
+    children_now = 2 * 7 + 2 * 5
+    return (all_now - children_now) / 2
+
+
+def numa_248():
+    hyp = (9 ** 2 + 12 ** 2) ** 0.5
+    side = (9 + 12 + hyp) / 4
+    return side ** 2
+
+
+def numa_249():
+    last = 25 + 9 * 3
+    return 10 * (25 + last) / 2
+
+
+def numa_250():
+    s = (150 / 6) ** 0.5
+    return (2 * s) ** 3 - s ** 3
