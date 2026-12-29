@@ -484,3 +484,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b03-023: High school anti-truancy mentoring vs automatic expulsion
 - devp-b03-024: Case study method (single rare brain-injury child)
 - devp-b03-025: Bowlby & Parkes phase following numbness (yearning and searching)
+- devp-b03-026: Late-maturing boys longitudinal coping flexibility
+- devp-b03-027: Havighurst middle childhood age-mates vs adolescent mature peer relations
+- devp-b03-028: Pavlov extinction -> spontaneous recovery (barking dog)
+- devp-b03-029: 2-3yo milestones (short sentences & parallel play)
+- devp-b03-030: 4yo milestones (tricycle, space stories, false belief)
+- devp-b03-031: Evolutionary human paternal investment (two-parent provisioning)
+- devp-b03-032: Vygotsky private speech spike when Lego bridge collapses
+- devp-b03-033: Havighurst early childhood spoon/talk vs middle childhood cursive/subtraction
+- devp-b03-034: Genotype vs phenotype in PKU diet
+- devp-b03-035: Marcia moratorium -> achievement (19yo Paolo clinical nutrition)
+- devp-b03-036: Empty nest marital satisfaction rebound (53yo Ramon & Tess)
+- devp-b03-037: PRBP Sec X-B required informed consent elements
+- devp-b03-038: Vygotsky MKO across ages (14yo grandson teaching 74yo Lola Rosa video calls)
+- devp-b03-039: Skinner positive reinforcement (star) vs negative reinforcement (buzzer off)
+- devp-b03-040: Baltes nonnormative life event definition
+- devp-b03-041: Bronfenbrenner exosystem (city council rezoning playground)
+- devp-b03-042: Cooing milestone (~2-4 months)
+- devp-b03-043: Grief (inner response) vs bereavement (state of loss)
+- devp-b03-044: Middle childhood reading fluency & reciprocal best friendships
+- devp-b03-045: Postformal relativistic thought (33yo Nina workplace ethics context)
+- devp-b03-046: Havighurst middle adulthood career performance (46yo architect Marco)
+- devp-b03-047: Adolescent scooter dare (16yo) vs early adulthood wedding/mortgage (27yo)
+- devp-b03-048: Maternal poorly controlled asthma/hypoxia -> reduced placental O2
+- devp-b03-049: PKU autosomal recessive transmission
+- devp-b03-050: Havighurst teachable moment (toilet training at 9mo vs 2.5yo)
