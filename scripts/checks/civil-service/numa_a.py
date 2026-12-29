@@ -99,7 +99,8 @@ def numa_021():
 
 
 def numa_022():
-    return math.lcm(4, 5, 6) + 3
+    return next(n for n in range(4, 1000) if n % 4 == n % 5 == n % 6 == 3)
+
 
 
 def numa_023():

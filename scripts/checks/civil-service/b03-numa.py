@@ -19,10 +19,12 @@ def numa_b03_003():
 
 
 def numa_b03_004():
-    p = Fraction(1, 1)
-    for k in range(3, 11):
-        p *= 1 - Fraction(1, k)
-    return float(p)
+    p = q = 1
+    for n in range(2, 10):
+        p *= 1 + 1 / n
+        q *= 1 - 1 / n
+    return p - q
+
 
 
 def numa_b03_005():
@@ -82,7 +84,9 @@ def numa_b03_017():
 
 
 def numa_b03_018():
-    return (50 * 160 * 1.35) / (50 - 5)
+    cost, price = 45 / 3, 100 / 5
+    return 600 / (price - cost)
+
 
 
 def numa_b03_019():
@@ -102,8 +106,9 @@ def numa_b03_022():
 
 
 def numa_b03_023():
-    rem = 1 - 2 * (Fraction(1, 6) + Fraction(1, 8) - Fraction(1, 12))
-    return float(rem / (Fraction(1, 6) + Fraction(1, 8)))
+    done = 2 / 6
+    return 2 + (1 - done) / (1 / 6 - 1 / 12)
+
 
 
 def numa_b03_024():
