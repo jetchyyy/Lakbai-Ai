@@ -36,9 +36,11 @@ def pprac_b03_008():
 
 
 def pprac_b03_009():
-    grains_per_dose, mg_per_grain, doses_per_day, days, tab_mg = 0.5, 60, 3, 21, 30
-    tabs_per_dose = (grains_per_dose * mg_per_grain) / tab_mg
-    return tabs_per_dose * doses_per_day * days
+    grains_per_dose, mg_per_grain, doses_per_day, days = 0.5, 60, 3, 21
+    elixir_mg, elixir_ml = 20, 5
+    dose_ml = grains_per_dose * mg_per_grain * elixir_ml / elixir_mg
+    return dose_ml * doses_per_day * days
+
 
 
 def pprac_b03_010():
@@ -70,9 +72,11 @@ def pprac_b03_019():
 
 
 def pprac_b03_020():
-    cap_lactose_mg, count, drug_mg, density_ratio = 240, 30, 60, 1.5
-    lactose_per_cap_mg = cap_lactose_mg - (drug_mg / density_ratio)
-    return (count * lactose_per_cap_mg) / 1000
+    capacity_mg, count = 240, 30
+    drugs = ((60, 1.5), (50, 0.5))  # (mg, density relative to lactose)
+    displaced_mg = sum(mg / ratio for mg, ratio in drugs)
+    return count * (capacity_mg - displaced_mg) / 1000
+
 
 
 def pprac_b03_021():
@@ -82,8 +86,10 @@ def pprac_b03_021():
 
 
 def pprac_b03_022():
-    vol_ml, sg = 40, 1.25
-    return vol_ml * sg
+    vol_ml, conc_mg, conc_ml, tab_mg, tab_g, glycerin_ml, sg = 120, 250, 5, 500, 0.8, 40, 1.25
+    tablets = vol_ml * conc_mg / conc_ml / tab_mg
+    return tablets * tab_g + glycerin_ml * sg
+
 
 
 def pprac_b03_028():
@@ -114,8 +120,9 @@ def pprac_b03_037():
 
 
 def pprac_b03_038():
-    vol_ml, drop_factor, time_min = 50, 15, 20
-    return (vol_ml * drop_factor) / time_min
+    bag_ml, additive_ml, drop_factor, time_min = 50, 10, 15, 20
+    return (bag_ml + additive_ml) * drop_factor / time_min
+
 
 
 def pprac_b03_040():
