@@ -128,6 +128,8 @@ def check(stem):
     if problems:
         ok &= run('scripts/check-eng-answers.py', code, '--items', quiz, '--checks', f'scripts/checks/{field_of(stem)}/{stem.replace("-", "_")}.py')
     ok &= run('scripts/check-choice-bias.py', code, '--file', quiz)
+    if has_blueprint(code):
+        ok &= run('scripts/check-straw-options.py', quiz)
     print('PART OK' if ok and not errors else f'{len(errors)} part problem(s)')
     return ok and not errors
 

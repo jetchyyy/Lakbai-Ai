@@ -118,6 +118,10 @@ r = subprocess.run([sys.executable, str(SCRIPTS / 'check-choice-bias.py'), code,
                    env={**os.environ, 'CONTENT_ROOT': str(ROOT)}, capture_output=True, text=True)
 print(r.stdout.strip() + r.stderr.strip())
 need(r.returncode == 0, 'check-choice-bias.py failed')
+if planned:
+    r = subprocess.run([sys.executable, str(SCRIPTS / 'check-straw-options.py'), str(path)], capture_output=True, text=True)
+    print(r.stdout.strip() + r.stderr.strip())
+    need(r.returncode == 0, 'check-straw-options.py failed (run it with --list)')
 r = subprocess.run([sys.executable, str(SCRIPTS / 'check-eng-answers.py'), code, '--items', str(path),
                     '--checks', str(ROOT / f'scripts/checks/{field}/{path.stem}.py')],
                    capture_output=True, text=True)

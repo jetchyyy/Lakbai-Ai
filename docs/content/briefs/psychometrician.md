@@ -54,6 +54,7 @@ Flashcards, glossary (one word, 3-10 capitals, unique) and true/false: counts an
 
 ## Checks (fix until clean)
 ```
+python3 scripts/check-straw-options.py <file> --list                              # options that give themselves away
 python3 scripts/build-eng-bank.py --check <part>                                  # must print PART OK
 python3 scripts/validate-eng-board-slice.py <CODE> src/data/mockBoards/pmle/parts/<slice>.json   # must print OK
 npx vitest run src/lib/figures.test.ts src/components/common/RichText.test.ts     # only if you used math or figures
