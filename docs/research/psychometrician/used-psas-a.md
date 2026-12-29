@@ -134,6 +134,28 @@
 - psas-133: thin item bank at high ability
 - psas-134: linking new and old editions
 - psas-135: high c parameter
+- psas-136: nominal scale example
+- psas-137: median definition
+- psas-138: positive skew definition
+- psas-139: leptokurtic definition
+- psas-140: Spearman rho use
+- psas-141: point-biserial use
+- psas-142: Type I error definition
+- psas-143: interquartile range definition
+- psas-144: phi coefficient use
+- psas-145: scree plot name
+- psas-146: Kruskal-Wallis identification
+- psas-147: meaning of r squared
+- psas-148: correlation is not causation
+- psas-149: median for skewed data
+- psas-150: biserial versus point-biserial rationale
+- psas-151: meaning of p < .05
+- psas-152: meaning of low power
+- psas-153: significance versus magnitude
+- psas-154: why not average percentiles
+- psas-155: why n - 1
+- psas-156: linear transformation keeps shape
+- psas-157: curvilinear relation and r
 - psas-165: predicted criterion score by linear regression
 - psas-188: oblique rotation for related factors
 - psas-200: Cohen's kappa against high percent agreement
