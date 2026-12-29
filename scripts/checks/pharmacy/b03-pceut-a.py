@@ -23,33 +23,34 @@ def pceut_b03_007():
 
 
 def pceut_b03_012():
-    v0, vf = 100.0, 78.0
-    return (v0 - vf) / v0 * 100
+    bulk, ci = 0.50, 22.0
+    return bulk / (1 - ci / 100)
 
 
 def pceut_b03_013():
-    eta0, phi = 0.89, 0.05
+    mass, true, volume, eta0 = 8.0, 1.60, 100.0, 0.89
+    phi = mass / true / volume
     return eta0 * (1 + 2.5 * phi)
 
 
 def pceut_b03_016():
-    d_cm, rho = 2.5e-4, 1.25
-    return 6 / (rho * d_cm) / 1e4
+    sw_cm2, rho = 3.0 * 1e4, 1.25
+    return 6 / (rho * sw_cm2) * 1e4
 
 
 def pceut_b03_017():
-    f, length, beta = 580.0, 6.0, 0.96
-    return f * beta / (2 * length)
+    gamma, f, length = 72.0, 900.0, 6.0
+    return 2 * length * gamma / f
 
 
 def pceut_b03_022():
-    c0, k0 = 50.0, 1.2
-    return 0.10 * c0 / k0
+    label, c0, k0 = 50.0, 55.0, 1.2
+    return (c0 - 0.90 * label) / k0
 
 
 def pceut_b03_023():
     k = math.log(1 / 0.90) / 12
-    return 0.693 / k
+    return 100 * math.exp(-k * 48)
 
 
 def pceut_b03_026():
@@ -60,23 +61,22 @@ def pceut_b03_026():
 
 def pceut_b03_027():
     c0, k = 0.040, 0.25
-    return 1 / (k * c0)
+    return (1 / (0.25 * c0) - 1 / c0) / k
 
 
 def pceut_b03_033():
-    core_mg, gain, n, solids = 350.0, 0.040, 20000, 0.15
-    return core_mg * gain * n / solids / 1e6
+    core_mg, gain, n, solids, sprayed_kg = 350.0, 0.040, 20000, 0.15, 2.50
+    return 100 * core_mg * n / 1e6 * gain / (sprayed_kg * solids)
 
 
 def pceut_b03_034():
-    f, d, t = 90.0, 12.0, 4.0
-    return 2 * f / (math.pi * d * t)
+    sigma, d, t = 1.5, 12.0, 4.0
+    return sigma * math.pi * d * t / 2
 
 
 def pceut_b03_038():
-    m, d, h, true = 0.500, 1.00, 0.50, 1.45
-    apparent = m / (math.pi * (d / 2) ** 2 * h)
-    return 100 * (1 - apparent / true)
+    m, d, porosity, true = 0.500, 1.00, 0.120, 1.45
+    return 10 * m / (true * (1 - porosity) * math.pi * (d / 2) ** 2)
 
 
 def pceut_b03_039():
@@ -97,5 +97,5 @@ def pceut_b03_046():
 
 
 def pceut_b03_047():
-    oil = 60.0
-    return oil * 1 / 4
+    acacia = 12.5
+    return 4 * acacia

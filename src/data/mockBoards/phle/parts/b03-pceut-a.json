@@ -1,18 +1,18 @@
 [
  {
   "id": "pceut-b03-001",
-  "question": "Carbon dioxide ($T_c = 31.1\\,^\\circ\\text{C}$, $P_c = 73.8\\text{ bar}$) is held at $45\\,^\\circ\\text{C}$ and $100\\text{ bar}$. In what state is it, and what is this state used for in pharmacy?",
+  "question": "Supercritical $\\text{CO}_2$ at $45\\,^\\circ\\text{C}$ and $100\\text{ bar}$ ($T_c = 31.1\\,^\\circ\\text{C}$, $P_c = 73.8\\text{ bar}$) carrying a dissolved drug is sprayed through a nozzle into a chamber at $1\\text{ bar}$. Why does this give very fine drug particles?",
   "options": [
-   "Compressed liquid, used for extraction and particle micronization",
-   "Supercritical fluid, used for extraction and particle micronization",
-   "Superheated vapor, used for terminal sterilization of thermolabile drugs",
-   "Triple-point mixture, used for freeze-drying of heat-sensitive drugs"
+   "The expanding gas freezes into dry ice, which then grinds the drug crystals to a fine size",
+   "Solvent power collapses as density drops, so the drug precipitates from high supersaturation",
+   "The drug melts in the warm nozzle and is sheared into droplets that solidify on cooling",
+   "The gas reacts with the drug on release, forming a fine carbonate salt that settles out"
   ],
   "answer": 1,
-  "explanation": "Both the temperature ($45 > 31.1\\,^\\circ\\text{C}$) and the pressure ($100 > 73.8\\text{ bar}$) exceed the critical values, so $\\text{CO}_2$ is a supercritical fluid with gas-like diffusivity and liquid-like solvent density, useful for solvent extraction and micronization.\nA compressed liquid cannot exist above $T_c$. A superheated vapor lies below the critical pressure and is not a sterilant here. The triple point of $\\text{CO}_2$ is near $-56.6\\,^\\circ\\text{C}$ and $5.2\\text{ bar}$.",
+  "explanation": "This is rapid expansion of a supercritical solution (RESS). The solvent power of $\\text{CO}_2$ depends on its density; dropping the pressure far below $P_c$ turns it into a low-density gas almost instantly. The sudden high supersaturation causes rapid nucleation of many small particles, free of liquid solvent.\nMilling by dry ice, melting of the drug and salt formation play no part in the process.",
   "difficulty": "easy",
   "topic": "States of matter, solubility, pH and buffer systems",
-  "reference": "Phase equilibria: supercritical fluids",
+  "reference": "Supercritical fluids: rapid expansion (RESS)",
   "category": "theory",
   "math": true
  },
@@ -257,15 +257,15 @@
  },
  {
   "id": "pceut-b03-011",
-  "question": "A drug powder gives a contact angle of $105^\\circ$ with water. What does this indicate about its wettability?",
+  "question": "Adding a little polysorbate 80 to water lowers its contact angle on a hydrophobic drug powder from $105^\\circ$ to $60^\\circ$. Using Young's equation, $\\gamma_{SV} = \\gamma_{SL} + \\gamma_{LV}\\cos\\theta$, what explains this?",
   "options": [
-   "Good wetting: the powder is hydrophilic and needs no wetting agent",
-   "Complete wetting: water spreads spontaneously as a film on the powder",
-   "Partial dissolution: the powder lowers the surface tension of water",
-   "Poor wetting: the powder is hydrophobic and needs a wetting agent"
+   "It raises the liquid-vapor and solid-liquid tensions, so $\\cos\\theta$ increases",
+   "It lowers the solid-vapor tension of the dry powder, so $\\cos\\theta$ increases",
+   "It raises the solid-liquid tension at the powder surface, so $\\cos\\theta$ increases",
+   "It lowers the liquid-vapor and solid-liquid tensions, so $\\cos\\theta$ increases"
   ],
   "answer": 3,
-  "explanation": "A contact angle above $90^\\circ$ means water beads rather than spreads, so the powder is poorly wetted (hydrophobic) and a surfactant or hydrophilic coating helps.\nGood wetting requires an angle below $90^\\circ$. Complete wetting corresponds to an angle near $0^\\circ$. Contact angle does not measure dissolution of the powder.",
+  "explanation": "Rearranged, $\\cos\\theta = (\\gamma_{SV} - \\gamma_{SL})/\\gamma_{LV}$. A wetting agent adsorbs at the solid-liquid and liquid-vapor interfaces, lowering $\\gamma_{SL}$ and $\\gamma_{LV}$. $\\cos\\theta$ changes from negative to positive and $\\theta$ falls below $90^\\circ$.\nRaising either tension would oppose spreading. A lower $\\gamma_{SV}$ would reduce $\\cos\\theta$, not raise it.",
   "difficulty": "easy",
   "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
   "reference": "Wetting and contact angle",
@@ -274,15 +274,15 @@
  },
  {
   "id": "pceut-b03-012",
-  "question": "A powder has a bulk volume of $100\\text{ mL}$ that settles to a tapped volume of $78\\text{ mL}$. On the USP scale, where a Carr index of $21$ to $25\\%$ is passable flow, what is its Carr compressibility index?",
+  "question": "A powder with passable flow has a bulk density of $0.50\\text{ g/mL}$ and a Carr compressibility index of $22\\%$. What is its tapped density?",
   "options": [
-   "$22.0\\%$",
-   "$28.2\\%$",
-   "$78.0\\%$",
-   "$1.28\\%$"
+   "$0.641\\text{ g/mL}$",
+   "$0.610\\text{ g/mL}$",
+   "$0.390\\text{ g/mL}$",
+   "$2.27\\text{ g/mL}$"
   ],
   "answer": 0,
-  "explanation": "Given: $V_0 = 100\\text{ mL}$; $V_f = 78\\text{ mL}$.\nFormula: $\\text{CI} = \\dfrac{V_0 - V_f}{V_0} \\times 100$\nSubstitution: $\\dfrac{100 - 78}{100} \\times 100$\nAnswer: $22.0\\%$ (passable flow)\n$28.2\\%$ divides by the tapped volume. $78.0\\%$ reports the tapped volume as a percentage of the bulk volume. $1.28\\%$ is the Hausner ratio $100/78$ labelled as a percentage.",
+  "explanation": "Given: $\\rho_b = 0.50\\text{ g/mL}$; $\\text{CI} = 22\\%$.\nFormula: $\\text{CI} = \\dfrac{\\rho_t - \\rho_b}{\\rho_t} \\times 100$, so $\\rho_t = \\dfrac{\\rho_b}{1 - \\text{CI}/100}$\nSubstitution: $\\rho_t = \\dfrac{0.50}{1 - 0.22} = \\dfrac{0.50}{0.78}$\nAnswer: $0.641\\text{ g/mL}$\n$0.610$ adds $22\\%$ to the bulk density. $0.390$ takes $22\\%$ off the bulk density, though tapping makes it denser. $2.27$ divides the bulk density by $0.22$.",
   "difficulty": "medium",
   "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
   "reference": "USP <1174> Powder Flow: compressibility index",
@@ -291,15 +291,15 @@
  },
  {
   "id": "pceut-b03-013",
-  "question": "A dilute suspension in water ($\\eta_0 = 0.89\\text{ cP}$) has a volume fraction of rigid spheres $\\phi = 0.05$. Using the Einstein relation $\\eta = \\eta_0(1 + 2.5\\phi)$, what is its viscosity?",
+  "question": "A dilute suspension holds $8.0\\text{ g}$ of rigid spheres (true density $1.60\\text{ g/cm}^3$) in every $100\\text{ mL}$ of suspension, in water ($\\eta_0 = 0.89\\text{ cP}$). Using the Einstein relation $\\eta = \\eta_0(1 + 2.5\\phi)$, what is its viscosity?",
   "options": [
+   "$1.07\\text{ cP}$",
    "$0.935\\text{ cP}$",
-   "$0.111\\text{ cP}$",
    "$1.00\\text{ cP}$",
-   "$12.0\\text{ cP}$"
+   "$0.111\\text{ cP}$"
   ],
   "answer": 2,
-  "explanation": "Given: $\\eta_0 = 0.89\\text{ cP}$; $\\phi = 0.05$.\nFormula: $\\eta = \\eta_0(1 + 2.5\\phi)$\nSubstitution: $\\eta = 0.89(1 + 0.125)$\nAnswer: $1.00\\text{ cP}$\n$0.935\\text{ cP}$ omits the factor $2.5$. $0.111\\text{ cP}$ drops the $1$ and gives only the increment. $12.0\\text{ cP}$ enters $\\phi$ as $5$ instead of $0.05$.",
+  "explanation": "Given: $8.0\\text{ g}$ per $100\\text{ mL}$; $\\rho = 1.60\\text{ g/cm}^3$; $\\eta_0 = 0.89\\text{ cP}$.\nFormula: $\\phi = \\dfrac{m/\\rho}{V}$; $\\eta = \\eta_0(1 + 2.5\\phi)$\nSubstitution: $\\phi = \\dfrac{8.0/1.60}{100} = 0.050$; $\\eta = 0.89(1 + 0.125)$\nAnswer: $1.00\\text{ cP}$\n$1.07$ uses the mass fraction $0.08$ as $\\phi$. $0.935$ omits the factor $2.5$. $0.111$ drops the $1$ and gives only the increment.",
   "difficulty": "medium",
   "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
   "reference": "Einstein viscosity equation",
@@ -308,15 +308,15 @@
  },
  {
   "id": "pceut-b03-014",
-  "question": "Why does the surface tension of water fall as a surfactant is added but stay nearly constant above the critical micelle concentration (CMC)?",
+  "question": "A surfactant solution at five times its critical micelle concentration (CMC) is diluted with an equal volume of water. What happens to its surface tension?",
   "options": [
-   "Above the CMC, added molecules form micelles, so the free monomer level at the surface hardly changes",
-   "Above the CMC, added molecules stack in thicker surface layers, so each extra layer has no further effect",
-   "Above the CMC, added molecules precipitate as crystals, so the dissolved amount in water stops increasing",
-   "Above the CMC, micelles adsorb at the surface in place of monomers, so the two effects cancel each other"
+   "It stays about the same, as micelles give up monomers and the level is still above the CMC",
+   "It rises about halfway to that of water, as half of the adsorbed surfactant leaves the surface",
+   "It rises to about twice its value, as surface tension varies inversely with concentration",
+   "It falls further, as dilution breaks up micelles and frees more monomers than were there"
   ],
   "answer": 0,
-  "explanation": "Below the CMC added surfactant adsorbs at the air-water interface and lowers surface tension. Once the CMC is reached, further molecules associate into micelles in the bulk, so monomer activity and surface adsorption stay essentially constant.\nSurfactants form a monolayer, not stacked layers. Micelle formation is not crystallization. Micelles have hydrophilic exteriors and are not surface active.",
+  "explanation": "After dilution the total concentration is still 2.5 times the CMC. Some micelles break up, the free monomer concentration stays near the CMC, and adsorption at the surface is essentially unchanged.\nSurface coverage follows the monomer level, not the total amount of surfactant, so it is not halved. Surface tension is not inversely proportional to concentration. Dilution cannot push the monomer level above the CMC.",
   "difficulty": "medium",
   "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
   "reference": "Surface activity and micellization",
@@ -326,7 +326,7 @@
   "id": "pceut-b03-015",
   "question": "For predicting the dissolution behavior of a polydisperse drug powder, why is the volume-surface (Sauter) diameter $d_{vs}$ preferred over the number-length mean $d_{ln}$?",
   "options": [
-   "$d_{vs}$ is directly related to specific surface area, while $d_{ln}$ is a simple count average",
+   "$d_{vs}$ is directly proportional to specific surface area, while $d_{ln}$ is a simple count average",
    "$d_{vs}$ counts only the number of fine particles, while $d_{ln}$ weighs them by their surfaces",
    "$d_{vs}$ is the size at the most frequent count, while $d_{ln}$ is weighted by particle volume",
    "$d_{vs}$ is inversely related to specific surface area, while $d_{ln}$ is a simple count average"
@@ -341,15 +341,15 @@
  },
  {
   "id": "pceut-b03-016",
-  "question": "A drug powder consists of uniform nonporous spheres of diameter $2.5\\ \\mu\\text{m}$ and true density $1.25\\text{ g/cm}^3$. What is its specific surface area?",
+  "question": "A drug powder of uniform nonporous spheres must have a specific surface area of $3.0\\text{ m}^2\\text{/g}$. Its true density is $1.25\\text{ g/cm}^3$. What particle diameter is required?",
   "options": [
-   "$3.84\\text{ m}^2\\text{/g}$",
-   "$1.92\\text{ m}^2\\text{/g}$",
-   "$0.960\\text{ m}^2\\text{/g}$",
-   "$2.40\\text{ m}^2\\text{/g}$"
+   "$0.80\\ \\mu\\text{m}$",
+   "$1.6\\ \\mu\\text{m}$",
+   "$2.0\\ \\mu\\text{m}$",
+   "$2.5\\ \\mu\\text{m}$"
   ],
   "answer": 1,
-  "explanation": "Given: $d = 2.5 \\times 10^{-4}\\text{ cm}$; $\\rho = 1.25\\text{ g/cm}^3$.\nFormula: $S_w = \\dfrac{6}{\\rho d}$\nSubstitution: $S_w = \\dfrac{6}{1.25 \\times 2.5 \\times 10^{-4}} = 19{,}200\\text{ cm}^2\\text{/g}$\nAnswer: $1.92\\text{ m}^2\\text{/g}$\n$3.84$ puts the radius in place of the diameter. $0.960$ uses $3/(\\rho d)$. $2.40$ omits the density.",
+  "explanation": "Given: $S_w = 3.0\\text{ m}^2\\text{/g} = 30{,}000\\text{ cm}^2\\text{/g}$; $\\rho = 1.25\\text{ g/cm}^3$.\nFormula: $d = \\dfrac{6}{\\rho S_w}$\nSubstitution: $d = \\dfrac{6}{1.25 \\times 30{,}000} = 1.6 \\times 10^{-4}\\text{ cm}$\nAnswer: $1.6\\ \\mu\\text{m}$\n$0.80$ uses $3/(\\rho S_w)$, which gives the radius. $2.0$ omits the density. $2.5$ multiplies by the density instead of dividing.",
   "difficulty": "hard",
   "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
   "reference": "Specific surface area of spherical particles",
@@ -358,15 +358,15 @@
  },
  {
   "id": "pceut-b03-017",
-  "question": "A du Noüy ring tensiometer reading is a force $F = 580\\text{ dyn}$ with a ring of circumference $L = 6.0\\text{ cm}$ and correction factor $\\beta = 0.96$. Using $\\gamma = \\dfrac{F\\beta}{2L}$, what is the surface tension?",
+  "question": "A du Noüy tensiometer is calibrated with water (true surface tension $72.0\\text{ dyn/cm}$). The ring, of circumference $6.0\\text{ cm}$, detaches at $900\\text{ dyn}$. In $\\gamma = \\dfrac{F\\beta}{2L}$, what correction factor $\\beta$ does this give?",
   "options": [
-   "$46.4\\text{ dyn/cm}$",
-   "$92.8\\text{ dyn/cm}$",
-   "$48.3\\text{ dyn/cm}$",
-   "$50.3\\text{ dyn/cm}$"
+   "$0.960$",
+   "$1.04$",
+   "$0.480$",
+   "$1.92$"
   ],
   "answer": 0,
-  "explanation": "Given: $F = 580\\text{ dyn}$; $L = 6.0\\text{ cm}$; $\\beta = 0.96$.\nFormula: $\\gamma = \\dfrac{F\\beta}{2L}$\nSubstitution: $\\gamma = \\dfrac{580 \\times 0.96}{2 \\times 6.0}$\nAnswer: $46.4\\text{ dyn/cm}$\n$92.8$ omits the $2$ for the inner and outer liquid films. $48.3$ omits the correction factor. $50.3$ divides by $\\beta$ instead of multiplying.",
+  "explanation": "Given: $\\gamma = 72.0\\text{ dyn/cm}$; $F = 900\\text{ dyn}$; $L = 6.0\\text{ cm}$.\nFormula: $\\beta = \\dfrac{2L\\gamma}{F}$\nSubstitution: $\\beta = \\dfrac{2 \\times 6.0 \\times 72.0}{900}$\nAnswer: $0.960$\n$1.04$ inverts the fraction. $0.480$ omits the $2$ for the two liquid films. $1.92$ counts the $2$ twice.",
   "difficulty": "hard",
   "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
   "reference": "Du Noüy ring method",
@@ -437,15 +437,15 @@
  },
  {
   "id": "pceut-b03-019",
-  "question": "Equal additions of NaCl, $\\text{CaCl}_2$ and $\\text{AlCl}_3$ solutions are tested on a negatively charged sol. According to the Schulze-Hardy rule, how do the minimum cation concentrations needed to flocculate it compare?",
+  "question": "$\\text{AlCl}_3$ flocculates a negatively charged sol at a far lower concentration than $\\text{NaCl}$ does (Schulze-Hardy rule). When much more $\\text{AlCl}_3$ is added, the sol becomes stable again. Why?",
   "options": [
-   "$\\text{Al}^{3+}$ far above $\\text{Ca}^{2+}$, which is far above $\\text{Na}^+$, roughly as $z^6$",
-   "$\\text{Na}^+$ far above $\\text{Ca}^{2+}$, which is far above $\\text{Al}^{3+}$, roughly as $1/z^6$",
-   "$\\text{Na}^+$ above $\\text{Ca}^{2+}$, which is above $\\text{Al}^{3+}$, in a simple $3:2:1$ ratio",
-   "$\\text{Na}^+$, $\\text{Ca}^{2+}$ and $\\text{Al}^{3+}$ about equal, as the chloride ion decides"
+   "Excess $\\text{Cl}^-$ adsorbs on the particles and rebuilds their first negative charge",
+   "Adsorbed $\\text{Al}^{3+}$ goes past neutralization and reverses the charge, restoring repulsion",
+   "The higher ionic strength widens the double layer, so particles cannot come close",
+   "Excess $\\text{Al}^{3+}$ dissolves the particles, leaving a clear true solution behind"
   ],
   "answer": 1,
-  "explanation": "Flocculating power is governed by the valence of the counterion (here the cation) and rises very steeply with it: the flocculation value varies roughly with $1/z^6$, so far less $\\text{Al}^{3+}$ than $\\text{Ca}^{2+}$, and less $\\text{Ca}^{2+}$ than $\\text{Na}^+$, is needed.\nThe $z^6$ order describes flocculating power, not the concentration needed. The dependence is not a linear charge ratio. Chloride is the co-ion of a negative sol and has little effect.",
+  "explanation": "The trivalent counterion first neutralizes the negative surface charge, so the zeta potential nears zero and the sol flocculates. Further strongly adsorbed $\\text{Al}^{3+}$ (and its hydrolysis products) makes the surface positive, and electrostatic repulsion returns.\nChloride is repelled by a negative surface and is not what restores stability. Added electrolyte compresses, not widens, the double layer. The particles are not dissolved.",
   "difficulty": "hard",
   "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
   "reference": "Schulze-Hardy rule",
@@ -547,15 +547,15 @@
  },
  {
   "id": "pceut-b03-022",
-  "question": "A reconstituted oral suspension containing $50\\text{ mg/mL}$ degrades by zero-order kinetics with $k_0 = 1.2\\text{ mg/mL/day}$. After how many days will it reach $90\\%$ of the initial concentration?",
+  "question": "A suspension labeled $50\\text{ mg/mL}$ is made with a $10\\%$ overage ($55\\text{ mg/mL}$) and degrades by zero-order kinetics with $k_0 = 1.2\\text{ mg/mL/day}$. It expires when it falls to $90\\%$ of the labeled strength. What is its shelf-life?",
   "options": [
-   "$4.38\\text{ days}$",
-   "$20.8\\text{ days}$",
+   "$4.17\\text{ days}$",
+   "$4.58\\text{ days}$",
    "$37.5\\text{ days}$",
-   "$4.17\\text{ days}$"
+   "$8.33\\text{ days}$"
   ],
   "answer": 3,
-  "explanation": "Given: $C_0 = 50\\text{ mg/mL}$; $k_0 = 1.2\\text{ mg/mL/day}$.\nFormula: $t_{90} = \\dfrac{0.10\\, C_0}{k_0}$\nSubstitution: $t_{90} = \\dfrac{5.0}{1.2}$\nAnswer: $4.17\\text{ days}$\n$4.38$ applies the first-order $0.105/k$ with $k = 1.2/50$. $20.8$ is the half-life. $37.5$ is the time until $90\\%$ is lost.",
+  "explanation": "Given: $C_0 = 55\\text{ mg/mL}$; limit $= 0.90 \\times 50 = 45\\text{ mg/mL}$; $k_0 = 1.2\\text{ mg/mL/day}$.\nFormula: $t = \\dfrac{C_0 - C}{k_0}$\nSubstitution: $t = \\dfrac{55 - 45}{1.2}$\nAnswer: $8.33\\text{ days}$\n$4.17$ ignores the overage. $4.58$ allows only a $10\\%$ fall from the starting $55\\text{ mg/mL}$. $37.5$ divides the limit concentration by $k_0$.",
   "difficulty": "medium",
   "topic": "Chemical kinetics, drug stability and shelf-life",
   "reference": "Zero-order kinetics: shelf-life",
@@ -564,15 +564,15 @@
  },
  {
   "id": "pceut-b03-023",
-  "question": "An IV admixture loses $10\\%$ of its potency in $12\\text{ h}$ at $25\\,^\\circ\\text{C}$ by first-order kinetics. What is its half-life at this temperature?",
+  "question": "An IV admixture loses $10\\%$ of its potency in $12\\text{ h}$ at $25\\,^\\circ\\text{C}$ by first-order kinetics. What percentage of the initial potency remains after $48\\text{ h}$?",
   "options": [
-   "$60.0\\text{ h}$",
-   "$182\\text{ h}$",
-   "$78.9\\text{ h}$",
-   "$3.61\\text{ h}$"
+   "$60.0\\%$",
+   "$34.4\\%$",
+   "$65.6\\%$",
+   "$83.3\\%$"
   ],
   "answer": 2,
-  "explanation": "Given: $C/C_0 = 0.90$ at $t = 12\\text{ h}$.\nFormula: $k_1 = \\dfrac{\\ln(C_0/C)}{t}$; $t_{1/2} = \\dfrac{0.693}{k_1}$\nSubstitution: $k_1 = \\dfrac{\\ln(1/0.90)}{12} = 0.00878\\text{ h}^{-1}$\nAnswer: $t_{1/2} = 78.9\\text{ h}$\n$60.0\\text{ h}$ assumes a constant $10\\%$ loss every $12\\text{ h}$ (zero order). $182\\text{ h}$ uses $\\log$ instead of $\\ln$ for $k_1$. $3.61\\text{ h}$ takes $90\\%$ as lost instead of remaining.",
+  "explanation": "Given: $C/C_0 = 0.90$ at $12\\text{ h}$; $t = 48\\text{ h}$.\nFormula: $\\ln\\dfrac{C}{C_0} = -k_1 t$\nSubstitution: $k_1 = \\dfrac{\\ln(1/0.90)}{12} = 0.00878\\text{ h}^{-1}$; $C/C_0 = e^{-0.00878 \\times 48} = 0.90^4$\nAnswer: $65.6\\%$\n$60.0\\%$ subtracts a constant $10\\%$ every $12\\text{ h}$ (zero order). $34.4\\%$ is the amount lost. $83.3\\%$ uses $\\log$ instead of $\\ln$ for $k_1$.",
   "difficulty": "medium",
   "topic": "Chemical kinetics, drug stability and shelf-life",
   "reference": "First-order kinetics: rate constant and half-life",
@@ -581,15 +581,15 @@
  },
  {
   "id": "pceut-b03-024",
-  "question": "Why can a suspension of a poorly soluble drug show apparent zero-order degradation although the dissolved drug degrades by first-order kinetics?",
+  "question": "A suspension of a poorly soluble drug has been losing potency at a constant (apparent zero-order) rate. What happens once all the suspended solid has dissolved?",
   "options": [
-   "Undissolved solid keeps replacing what degrades, so the dissolved concentration stays constant",
-   "Undissolved solid degrades faster than the solution, so the two rates always add up to a constant",
-   "Suspended particles adsorb the water, so the reaction no longer depends on any drug concentration",
-   "Suspended particles raise the viscosity, so diffusion fixes the rate at a single constant value"
+   "The dissolved concentration starts to fall, so the loss becomes first order",
+   "The dissolved concentration stays at saturation, so the loss stays zero order",
+   "The dissolved concentration rises sharply, so a faster zero-order loss begins",
+   "The reaction has no solid left to act on, so the loss of drug comes to a stop"
   ],
   "answer": 0,
-  "explanation": "Degradation rate is $k_1[\\text{D}]$ in solution. As long as excess solid remains, dissolution restores $[\\text{D}]$ to the solubility $S$, so the rate $k_1 S = k_0$ is constant (apparent zero order).\nThe solid usually degrades much more slowly than the solution. Water is not removed by the particles. Viscosity is not what makes the rate independent of the total drug.",
+  "explanation": "Degradation occurs in solution at the rate $k_1[\\text{D}]$. Excess solid keeps $[\\text{D}]$ equal to the solubility, giving a constant rate. When the reserve is gone, $[\\text{D}]$ is no longer replaced and falls, so the rate falls with it (first order).\nSaturation cannot be maintained without solid, the dissolved level cannot rise when there is nothing left to dissolve, and dissolved drug keeps degrading.",
   "difficulty": "medium",
   "topic": "Chemical kinetics, drug stability and shelf-life",
   "reference": "Apparent zero-order kinetics in suspensions",
@@ -598,15 +598,15 @@
  },
  {
   "id": "pceut-b03-025",
-  "question": "How do primary antioxidants such as BHT and alpha-tocopherol differ from secondary antioxidants such as sodium metabisulfite and ascorbic acid in this classification?",
+  "question": "A formulator needs one antioxidant for an aqueous injection and one for an oil-based injection. Which choice, with its mode of action, is correct?",
   "options": [
-   "Primary ones are oxidized first and use up oxygen; secondary ones donate hydrogen to free radicals",
-   "Primary ones bind trace metal catalysts; secondary ones donate hydrogen to the peroxy free radicals",
-   "Primary ones block light that starts oxidation; secondary ones bind the trace metals that speed it",
-   "Primary ones donate hydrogen to free radicals; secondary ones are oxidized first and use up oxygen"
+   "Aqueous: BHT, oxidized first; oily: sodium metabisulfite, gives H to radicals",
+   "Aqueous: disodium edetate, gives H to radicals; oily: ascorbic acid, binds metals",
+   "Aqueous: alpha-tocopherol, binds metals; oily: sodium bisulfite, oxidized first",
+   "Aqueous: sodium metabisulfite, oxidized first; oily: BHT, gives H to radicals"
   ],
   "answer": 3,
-  "explanation": "Primary (chain-breaking) antioxidants give a hydrogen atom or electron to peroxy radicals, forming stable radicals that stop propagation. Secondary ones such as sulfites and ascorbic acid are reducing agents preferentially oxidized, consuming oxygen.\nThe reverse assignment swaps the two. Metal binding is the action of chelating synergists such as EDTA. Blocking light is done by opaque or amber packaging.",
+  "explanation": "Sodium metabisulfite is a water-soluble reducing agent that is preferentially oxidized, using up oxygen. BHT is an oil-soluble chain-breaking antioxidant that donates a hydrogen atom to peroxy radicals.\nBHT and alpha-tocopherol are oil-soluble and the sulfites are water-soluble, so they cannot be swapped. Edetate is a chelator, not a hydrogen donor, and alpha-tocopherol is not a metal binder.",
   "difficulty": "medium",
   "topic": "Chemical kinetics, drug stability and shelf-life",
   "reference": "Antioxidants: chain-breaking and oxygen-scavenging",
@@ -631,15 +631,15 @@
  },
  {
   "id": "pceut-b03-027",
-  "question": "A drug and an excipient, each initially $0.040\\text{ M}$, react by second-order kinetics with $k_2 = 0.25\\text{ L/(mol}\\cdot\\text{h)}$. What is the half-life of the drug?",
+  "question": "A drug and an excipient, each initially $0.040\\text{ M}$, react by second-order kinetics with $k_2 = 0.25\\text{ L/(mol}\\cdot\\text{h)}$. How long does it take for $75\\%$ of the drug to react?",
   "options": [
-   "$100\\text{ h}$",
-   "$50.0\\text{ h}$",
-   "$2.77\\text{ h}$",
-   "$0.0800\\text{ h}$"
+   "$300\\text{ h}$",
+   "$200\\text{ h}$",
+   "$150\\text{ h}$",
+   "$5.55\\text{ h}$"
   ],
   "answer": 0,
-  "explanation": "Given: $C_0 = 0.040\\text{ M}$ each; $k_2 = 0.25$.\nFormula: $t_{1/2} = \\dfrac{1}{k_2 C_0}$\nSubstitution: $t_{1/2} = \\dfrac{1}{0.25 \\times 0.040}$\nAnswer: $100\\text{ h}$\n$50.0$ uses the summed concentration $0.080\\text{ M}$. $2.77$ uses the first-order $0.693/k$. $0.0800$ uses the zero-order $C_0/(2k)$.",
+  "explanation": "Given: $C_0 = 0.040\\text{ M}$ each; $C = 0.25\\,C_0 = 0.010\\text{ M}$; $k_2 = 0.25$.\nFormula: $\\dfrac{1}{C} - \\dfrac{1}{C_0} = k_2 t$\nSubstitution: $t = \\dfrac{100 - 25}{0.25}$\nAnswer: $300\\text{ h}$\n$200$ takes two equal half-lives of $100\\text{ h}$, which holds only for first order. $150$ takes the time as proportional to the amount reacted ($1.5$ half-lives, zero order). $5.55$ uses the first-order $\\ln 4/k$.",
   "difficulty": "hard",
   "topic": "Chemical kinetics, drug stability and shelf-life",
   "reference": "Second-order kinetics: half-life",
@@ -648,15 +648,15 @@
  },
  {
   "id": "pceut-b03-028",
-  "question": "The pH-rate profile of an ester drug at constant temperature is shown. Which conclusion does it support?",
+  "question": "Using the pH-rate profile shown, an ester solution is changed from pH 6 to pH 8 at the same temperature. What happens to its shelf-life?",
   "options": [
-   "Most stable near pH 4; specific base catalysis below it and specific acid catalysis above it",
-   "Most stable near pH 4; specific acid catalysis below it and specific base catalysis above it",
-   "Least stable near pH 4; specific acid catalysis below it and specific base catalysis above it",
-   "Most stable near pH 7; specific acid catalysis below it and specific base catalysis above it"
+   "It falls to about 1/3, as base catalysis raises the rate constant 3-fold",
+   "It falls to about 1/100, as base catalysis raises the rate constant 100-fold",
+   "It falls to about 1/100, as acid catalysis raises the rate constant 100-fold",
+   "It rises about 100-fold, as base catalysis lowers the rate constant to 1/100"
   ],
   "answer": 1,
-  "explanation": "$\\log k_{obs}$ is lowest near pH 4, so degradation is slowest there. On the left the slope is about $-1$ (rate proportional to $[\\text{H}^+]$, specific acid catalysis); on the right about $+1$ (proportional to $[\\text{OH}^-]$, specific base catalysis).\nSwapping the catalysts contradicts the slopes. A minimum in rate is maximum stability, not minimum. The minimum is not at pH 7.",
+  "explanation": "$\\log k_{obs}$ rises from $-3$ at pH 6 to $-1$ at pH 8: two log units, or a 100-fold faster rate. Shelf-life is inversely proportional to $k$. Above the minimum the slope is about $+1$, the mark of specific base catalysis.\nA 3-fold change treats the logarithms $-3$ and $-1$ as the rate constants themselves. Acid catalysis operates below the minimum, where the slope is negative. A higher $k$ shortens, not lengthens, shelf-life.",
   "difficulty": "hard",
   "topic": "Chemical kinetics, drug stability and shelf-life",
   "reference": "pH-rate profile and specific acid-base catalysis",
@@ -742,15 +742,15 @@
  },
  {
   "id": "pceut-b03-031",
-  "question": "Crospovidone, sodium starch glycolate and croscarmellose sodium are added to a tablet at a few percent. How do they promote its breakup?",
+  "question": "Why are superdisintegrants such as crospovidone and croscarmellose sodium made as cross-linked polymers?",
   "options": [
-   "They form a water-repelling film that cuts friction at the die wall",
-   "They wick water into the tablet and swell, pushing the particles apart",
-   "They melt at body temperature and leave open channels in the tablet",
-   "They react with gastric acid to release gas that bursts the tablet"
+   "So they dissolve very fast, and leave open pores for water as the tablet gets wet",
+   "So they do not dissolve, and swell or wick water instead of forming a viscous gel",
+   "So they repel water, and cut the friction between the tablet and the die wall",
+   "So they break down in acid, and give off a gas that bursts the tablet apart"
   ],
   "answer": 1,
-  "explanation": "These superdisintegrants take up water by capillary action (wicking) and swell, and some also recover elastically, generating forces that break the compact.\nA hydrophobic film for die-wall friction describes a lubricant such as magnesium stearate. They do not melt. Gas release describes effervescent couples.",
+  "explanation": "Cross-linking makes the polymer water-insoluble. It takes up water by wicking and swelling (and elastic recovery), pushing particles apart, without forming a viscous layer that would slow water entry.\nA fast-dissolving material is a soluble excipient, not a disintegrant of this class. Water repellence describes hydrophobic lubricants, and gas release describes effervescent couples.",
   "difficulty": "easy",
   "topic": "Solid dosage forms and tablet manufacturing",
   "reference": "Tablet disintegrants",
@@ -758,15 +758,15 @@
  },
  {
   "id": "pceut-b03-032",
-  "question": "In traditional sugar coating, why is a shellac or zein sealing coat applied to the tablet cores first?",
+  "question": "In traditional sugar coating, why is the shellac sealing coat kept as thin as possible?",
   "options": [
-   "To keep water in the subcoating syrup from penetrating the cores",
-   "To build up the rounded shape and weight before syrup coating",
-   "To give a smooth glossy surface after the color coats are dried",
-   "To make the cores dissolve only in the higher pH of the intestine"
+   "Shellac can harden as it ages, which delays disintegration and drug release",
+   "Shellac dissolves fast in syrup, which makes the color of later layers bleed",
+   "Shellac takes up much moisture, which makes the cores swell during storage",
+   "Shellac is very soft when dry, which makes the finished tablets stick together"
   ],
   "answer": 0,
-  "explanation": "The sealing coat is a water barrier that protects moisture-sensitive cores (and prevents softening) during application of aqueous syrups.\nBuilding up shape and weight is the role of subcoating. Gloss is from polishing. Enteric release requires an enteric polymer, not the purpose of this sealing step.",
+  "explanation": "The seal coat only has to keep syrup water out of the core. Shellac polymerizes on aging, so a thick or repeated application can slow disintegration and dissolution.\nShellac is a water-resistant resin: it does not dissolve in the syrup or take up much moisture, and it dries to a hard film.",
   "difficulty": "easy",
   "topic": "Solid dosage forms and tablet manufacturing",
   "reference": "Sugar coating process: sealing",
@@ -774,15 +774,15 @@
  },
  {
   "id": "pceut-b03-033",
-  "question": "Tablet cores weighing $350\\text{ mg}$ each are film-coated to a $4.0\\%$ weight gain with a $15\\%$ w/w solids dispersion. Assuming all solids deposit on the cores, what mass of dispersion is needed for $20{,}000$ tablets?",
+  "question": "$20{,}000$ tablet cores of $350\\text{ mg}$ each are film-coated. Spraying $2.50\\text{ kg}$ of a $15\\%$ w/w solids dispersion gives a weight gain of $4.0\\%$ of the core weight. What is the coating efficiency?",
   "options": [
-   "$1.94\\text{ kg}$",
-   "$0.280\\text{ kg}$",
-   "$0.0420\\text{ kg}$",
-   "$1.87\\text{ kg}$"
+   "$71.8\\%$",
+   "$11.2\\%$",
+   "$25.3\\%$",
+   "$74.7\\%$"
   ],
   "answer": 3,
-  "explanation": "Given: core $350\\text{ mg}$; gain $4.0\\%$; $20{,}000$ tablets; $15\\%$ solids.\nFormula: dispersion $= \\dfrac{\\text{solids needed}}{0.15}$\nSubstitution: solids $= 0.040 \\times 350 \\times 20{,}000 = 280\\,000\\text{ mg} = 0.280\\text{ kg}$; dispersion $= 0.280/0.15$\nAnswer: $1.87\\text{ kg}$\n$1.94$ takes $4.0\\%$ of the coated weight rather than of the core. $0.280$ is only the dry solids. $0.0420$ multiplies the solids by $0.15$.",
+  "explanation": "Given: cores $20{,}000 \\times 350\\text{ mg} = 7.00\\text{ kg}$; gain $4.0\\%$; $2.50\\text{ kg}$ sprayed at $15\\%$ solids.\nFormula: efficiency $= \\dfrac{\\text{solids deposited}}{\\text{solids sprayed}} \\times 100$\nSubstitution: $\\dfrac{0.040 \\times 7.00}{0.15 \\times 2.50} = \\dfrac{0.280}{0.375}$\nAnswer: $74.7\\%$\n$71.8\\%$ takes $4.0\\%$ of the coated weight instead of the core weight. $11.2\\%$ divides the deposit by the whole dispersion mass. $25.3\\%$ is the fraction lost.",
   "difficulty": "medium",
   "topic": "Solid dosage forms and tablet manufacturing",
   "reference": "Film coating weight gain calculation",
@@ -791,15 +791,15 @@
  },
  {
   "id": "pceut-b03-034",
-  "question": "A flat-faced tablet $12.0\\text{ mm}$ in diameter and $4.0\\text{ mm}$ thick breaks at a diametral crushing force of $90\\text{ N}$. Using $\\sigma_t = 2F/(\\pi Dt)$, what is its tensile strength?",
+  "question": "A flat-faced tablet $12.0\\text{ mm}$ in diameter and $4.0\\text{ mm}$ thick must have a tensile strength of $1.5\\text{ MPa}$. Using $\\sigma_t = 2F/(\\pi Dt)$, what diametral breaking force is required?",
   "options": [
-   "$1.19\\text{ MPa}$",
-   "$0.597\\text{ MPa}$",
-   "$0.796\\text{ MPa}$",
-   "$1.88\\text{ MPa}$"
+   "$113\\text{ N}$",
+   "$226\\text{ N}$",
+   "$36.0\\text{ N}$",
+   "$170\\text{ N}$"
   ],
   "answer": 0,
-  "explanation": "Given: $F = 90\\text{ N}$; $D = 12.0\\text{ mm}$; $t = 4.0\\text{ mm}$.\nFormula: $\\sigma_t = \\dfrac{2F}{\\pi D t}$\nSubstitution: $\\sigma_t = \\dfrac{180}{\\pi \\times 12.0 \\times 4.0}$\nAnswer: $1.19\\text{ MPa}$\n$0.597$ omits the $2$. $0.796$ divides force by the circular face area. $1.88$ omits $\\pi$.",
+  "explanation": "Given: $\\sigma_t = 1.5\\text{ MPa} = 1.5\\text{ N/mm}^2$; $D = 12.0\\text{ mm}$; $t = 4.0\\text{ mm}$.\nFormula: $F = \\dfrac{\\sigma_t \\pi D t}{2}$\nSubstitution: $F = \\dfrac{1.5 \\times \\pi \\times 12.0 \\times 4.0}{2}$\nAnswer: $113\\text{ N}$\n$226\\text{ N}$ omits the $2$. $36.0\\text{ N}$ omits $\\pi$. $170\\text{ N}$ multiplies the strength by the circular face area.",
   "difficulty": "medium",
   "topic": "Solid dosage forms and tablet manufacturing",
   "reference": "Diametral compression tensile strength",
@@ -808,15 +808,15 @@
  },
  {
   "id": "pceut-b03-035",
-  "question": "Why is mannitol often the preferred diluent for chewable tablets?",
+  "question": "Why is mannitol usually chosen over sorbitol as the main diluent of a chewable tablet containing a moisture-sensitive drug?",
   "options": [
-   "It releases heat as it dissolves, giving a warming taste, and is non-cariogenic",
-   "It absorbs heat as it dissolves, giving a cooling taste, and is non-cariogenic",
-   "It is strongly hygroscopic, keeping the tablet soft and moist during long storage",
-   "It is a reducing sugar, reacting with amine drugs to give a sweet brown product"
+   "Mannitol reacts with free water as a reducing sugar, which protects the drug",
+   "Mannitol takes up very little moisture from the air, which protects the drug",
+   "Mannitol gives off heat when it dissolves, which keeps the granules very dry",
+   "Mannitol is far more hygroscopic, which draws the water away from the drug"
   ],
   "answer": 1,
-  "explanation": "Mannitol absorbs heat as it dissolves (an endothermic heat of solution, felt as cooling), tastes pleasantly sweet, is non-cariogenic and is nonhygroscopic.\nIt does not warm the mouth, is not hygroscopic, and, as a sugar alcohol, is not a reducing sugar and does not give Maillard browning.",
+  "explanation": "Mannitol and sorbitol are isomers, but mannitol is essentially nonhygroscopic while sorbitol readily absorbs moisture. Mannitol also gives a sweet, cool, non-gritty mouthfeel.\nMannitol is a sugar alcohol, not a reducing sugar. Its heat of solution is negative (cooling), which has no drying effect. A hygroscopic diluent would bring water to the drug.",
   "difficulty": "medium",
   "topic": "Solid dosage forms and tablet manufacturing",
   "reference": "Tablet diluents: mannitol",
@@ -857,15 +857,15 @@
  },
  {
   "id": "pceut-b03-038",
-  "question": "A cylindrical flat-faced tablet weighs $500\\text{ mg}$ and is $10.0\\text{ mm}$ in diameter and $5.0\\text{ mm}$ thick. The true density of the blend is $1.45\\text{ g/cm}^3$. What is the tablet porosity?",
+  "question": "A tablet press must give cylindrical flat-faced tablets of $500\\text{ mg}$, $10.0\\text{ mm}$ in diameter, with $12.0\\%$ porosity. The true density of the blend is $1.45\\text{ g/cm}^3$. What tablet thickness is needed?",
   "options": [
-   "$12.2\\%$",
-   "$87.8\\%$",
-   "$13.9\\%$",
-   "$78.1\\%$"
+   "$4.99\\text{ mm}$",
+   "$4.39\\text{ mm}$",
+   "$1.25\\text{ mm}$",
+   "$36.6\\text{ mm}$"
   ],
   "answer": 0,
-  "explanation": "Given: $m = 0.500\\text{ g}$; $r = 0.50\\text{ cm}$; $h = 0.50\\text{ cm}$; $\\rho_t = 1.45$.\nFormula: $\\varepsilon = 1 - \\dfrac{\\rho_{app}}{\\rho_t}$, $\\rho_{app} = \\dfrac{m}{\\pi r^2 h}$\nSubstitution: $\\rho_{app} = 0.500/0.3927 = 1.273\\text{ g/cm}^3$; $\\varepsilon = 1 - 1.273/1.45$\nAnswer: $12.2\\%$\n$87.8\\%$ is the solid fraction. $13.9\\%$ divides the density difference by the apparent density. $78.1\\%$ uses the diameter as the radius.",
+  "explanation": "Given: $m = 0.500\\text{ g}$; $r = 0.50\\text{ cm}$; $\\varepsilon = 0.120$; $\\rho_t = 1.45$.\nFormula: $\\rho_{app} = \\rho_t(1 - \\varepsilon)$; $h = \\dfrac{m}{\\rho_{app}\\,\\pi r^2}$\nSubstitution: $\\rho_{app} = 1.45 \\times 0.880 = 1.276\\text{ g/cm}^3$; $h = \\dfrac{0.500}{1.276 \\times 0.7854} = 0.499\\text{ cm}$\nAnswer: $4.99\\text{ mm}$\n$4.39$ ignores the porosity. $1.25$ uses the diameter as the radius. $36.6$ uses the porosity, not the solid fraction, to find the apparent density.",
   "difficulty": "hard",
   "topic": "Solid dosage forms and tablet manufacturing",
   "reference": "Tablet porosity from apparent and true density",
@@ -891,7 +891,7 @@
   "figure": {
    "type": "prescription",
    "kind": "rx",
-   "patient": "Child, 9 years old",
+   "patient": "Child, 5 years old",
    "rxLines": [
     "Amoxicillin 125 mg capsules",
     "Disp. #60",
@@ -1033,15 +1033,15 @@
  },
  {
   "id": "pceut-b03-043",
-  "question": "Why do pellets coated in a Wurster (bottom-spray) fluid bed show little agglomeration?",
+  "question": "Pellets in a Wurster (bottom-spray) coater begin to stick together in clumps. Which change best corrects this?",
   "options": [
-   "A top-mounted nozzle sprays against the rising bed, so droplets dry before reaching them",
-   "A partition column carries them past the nozzle apart, and they dry before falling back",
-   "A rotating perforated pan tumbles them slowly, so each one dries between the spray passes",
-   "A central impeller chops the wet mass at high speed, so clumps break as soon as they form"
+   "Raise the spray rate, so each film is complete before the pellets can touch",
+   "Lower the spray rate, so the droplets dry before the pellets touch each other",
+   "Lower the inlet air temperature, so the films stay soft and spread further",
+   "Lower the fluidizing air flow, so the pellets stay close below the column"
   ],
   "answer": 1,
-  "explanation": "In the Wurster process, high-velocity air lifts particles through the partition column past the spray nozzle; they are separated, coated, dried in the expansion chamber and fall back outside the column, repeating in a controlled cycle.\nTop spray is a different fluid-bed set-up. A perforated pan is pan coating. An impeller and chopper belong to high-shear granulation.",
+  "explanation": "Agglomeration means the bed is overwetted: wet pellets meet and bridge. Spraying more slowly (or increasing drying capacity or atomizing pressure) restores the balance between wetting and drying while the column keeps pellets circulating apart.\nA faster spray and cooler inlet air both leave surfaces wetter. Less fluidizing air slows circulation and lets wet pellets stay in contact.",
   "difficulty": "hard",
   "topic": "Solid dosage forms and tablet manufacturing",
   "reference": "Wurster fluid-bed coating",
@@ -1065,15 +1065,15 @@
  },
  {
   "id": "pceut-b03-045",
-  "question": "Which statement correctly describes the sucrose content of Syrup NF (simple syrup) and why it resists microbial growth?",
+  "question": "Syrup NF ($85\\%$ w/v sucrose) is diluted with one third of its volume of water to make a liquid vehicle. Why does the vehicle now need a preservative?",
   "options": [
-   "65% w/v (about 85% w/w) sucrose; high osmotic pressure and low water activity",
-   "85% w/v (about 65% w/w) sucrose; acidic breakdown products that kill microbes",
-   "65% w/v (about 50% w/w) sucrose; high viscosity that stops microbes from moving",
-   "85% w/v (about 65% w/w) sucrose; high osmotic pressure and low water activity"
+   "Its sucrose all inverts at once, and only invert sugar can feed microbes",
+   "Its viscosity rises on dilution, so the microbes stay trapped and multiply",
+   "Its osmotic pressure rises, so microbes swell with water and then multiply",
+   "Its water activity rises, so microbes have enough free water to grow"
   ],
   "answer": 3,
-  "explanation": "Simple syrup contains $850\\text{ g}$ of sucrose per liter ($85\\%$ w/v), about $64.7\\%$ w/w. The concentrated solution has little free water and high osmotic pressure, so it is self-preserving.\n$65\\%$ w/v (about $85\\%$ w/w) swaps the two expressions. Preservation does not come from acidic products. A $65\\%$ w/v solution is too dilute to be self-preserving.",
+  "explanation": "Undiluted syrup is self-preserving because nearly all its water is bound to sucrose. Dilution to about $64\\%$ w/v frees water (higher water activity) and lowers osmotic pressure, allowing molds and yeasts to grow.\nInversion is slow and microbes can also use sucrose. Dilution lowers both viscosity and osmotic pressure.",
   "difficulty": "easy",
   "topic": "Liquid, disperse systems, HLB and semi-solid dosage forms",
   "reference": "USP-NF Syrup",
@@ -1099,15 +1099,15 @@
  },
  {
   "id": "pceut-b03-047",
-  "question": "A primary emulsion of $60\\text{ mL}$ mineral oil is made by the continental method using a $4:2:1$ ratio of oil, water and acacia (volume, volume, weight). What weight of acacia is needed?",
+  "question": "Only $12.5\\text{ g}$ of acacia is on hand for a primary emulsion of mineral oil made by the continental method ($4:2:1$ oil, water, acacia; volume, volume, weight). What volume of mineral oil can be emulsified?",
   "options": [
-   "$15.0\\text{ g}$",
-   "$30.0\\text{ g}$",
-   "$20.0\\text{ g}$",
-   "$8.57\\text{ g}$"
+   "$50.0\\text{ mL}$",
+   "$25.0\\text{ mL}$",
+   "$37.5\\text{ mL}$",
+   "$87.5\\text{ mL}$"
   ],
   "answer": 0,
-  "explanation": "Given: oil $60\\text{ mL}$; oil : water : acacia $= 4 : 2 : 1$.\nFormula: acacia $= \\text{oil}/4$; water $= \\text{oil}/2$\nSubstitution: acacia $= 60/4$; water $= 60/2 = 30\\text{ mL}$\nAnswer: $15.0\\text{ g}$ (with $30\\text{ mL}$ water)\n$30.0$ uses the water part for the gum. $20.0$ uses a $3:2:1$ ratio. $8.57$ divides the oil by the total of $7$ parts.",
+  "explanation": "Given: acacia $12.5\\text{ g}$; oil : water : acacia $= 4 : 2 : 1$.\nFormula: oil $= 4 \\times$ acacia\nSubstitution: oil $= 4 \\times 12.5$ (with $2 \\times 12.5 = 25\\text{ mL}$ of water)\nAnswer: $50.0\\text{ mL}$\n$25.0$ uses the $2:2:1$ ratio for a volatile oil. $37.5$ uses a $3:2:1$ ratio. $87.5$ multiplies the gum by all $7$ parts of the ratio.",
   "difficulty": "medium",
   "topic": "Liquid, disperse systems, HLB and semi-solid dosage forms",
   "reference": "Continental (dry gum) method",
@@ -1116,15 +1116,15 @@
  },
  {
   "id": "pceut-b03-048",
-  "question": "Compared with a deflocculated suspension, how does a flocculated suspension behave on standing?",
+  "question": "Monobasic potassium phosphate is added in small steps to a caked, positively charged bismuth subnitrate suspension. What happens?",
   "options": [
-   "Settles slowly with a cloudy supernatant and a compact sediment that tends to cake",
-   "Settles fast with a cloudy supernatant and a compact sediment that tends to cake",
-   "Settles fast with a clear supernatant and a bulky sediment that redisperses easily",
-   "Settles slowly with a clear supernatant and a bulky sediment that redisperses easily"
+   "Zeta potential climbs higher and loose flocs form; excess keeps them loose and easy to disperse",
+   "Zeta potential nears zero and a hard cake forms; excess reverses the charge and flocs return",
+   "Zeta potential nears zero and loose flocs form; excess reverses the charge and caking returns",
+   "Zeta potential stays unchanged and only viscosity rises; excess turns the system into a gel"
   ],
   "answer": 2,
-  "explanation": "Loose flocs are large, so they settle quickly, leaving a clear supernatant and a high-volume, porous sediment that redisperses readily.\nSlow settling, cloudiness and caking describe a deflocculated system. Fast settling does not leave a compact cake in a flocculated system, and large flocs do not settle slowly.",
+  "explanation": "Phosphate anions adsorb on the positive particles and lower the zeta potential. Near zero the particles form loose flocs with a large, noncaking sediment. More phosphate makes the surface strongly negative, repulsion returns, and the particles again settle into a cake.\nCaking goes with a high zeta potential of either sign, and the anion does change the particle charge.",
   "difficulty": "medium",
   "topic": "Liquid, disperse systems, HLB and semi-solid dosage forms",
   "reference": "Flocculated and deflocculated suspensions",
