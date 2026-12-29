@@ -52,7 +52,7 @@ export const DashboardScreen: React.FC<{ license: string; facts: PaperFact[]; ac
     <main className="flex-1 overflow-hidden px-10 py-8">
       <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Sample dashboard</p>
       <p className="mt-1 font-display text-[34px] font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-        Your {facts.length === 2 ? 'two' : 'three'} papers
+        Your {['two', 'three', 'four'][facts.length - 2]} papers
       </p>
 
       <div className="mt-6 grid auto-cols-fr grid-flow-col gap-5">

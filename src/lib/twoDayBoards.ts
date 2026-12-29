@@ -1,0 +1,118 @@
+import type { SubjectCode } from '../types';
+import { boardResult, paperDone, secondsLeft, type BoardResult, type PaperProgress } from './mockBoards';
+import { ALL_TRACKS } from './tracks';
+
+/**
+ * Two-day mock boards (PhLE and PmLE): 3 fixed boards. Board 1 is free, Boards 2-3 need Pro;
+ * each board opens once the board before it is finished.
+ * Items, timers, weights and the pass rule live in ALL_TRACKS[id].mock.
+ */
+export const TWO_DAY_BOARD_COUNT = 3;
+export const TWO_DAY_FREE_BOARDS = 1;
+
+export type TwoDayBoardId = 'phle' | 'pmle';
+
+interface TwoDayConfig {
+  storageKey: string;
+  /** Full exam name. */
+  exam: string;
+  /** What the exam calls a paper. */
+  unit: 'module' | 'subject';
+  /** Later boards are harder; false when every board has the official difficulty mix. */
+  tiered: boolean;
+  days: { title: string; papers: SubjectCode[] }[];
+  paperNames: Partial<Record<SubjectCode, string>>;
+  /** Extra line under a result that isn't a pass. */
+  resultNote?: (result: BoardResult<string>) => string | null;
+}
+
+/** RA 10029 Sec. 18: a high enough average with a low subject means retaking only that subject. */
+function pmleRetakeNote({ average, below }: BoardResult<string>): string | null {
+  const { passing, minPaper } = ALL_TRACKS.pmle.mock;
+  if (average === null || average < passing || below.length === 0) return null;
+  return `Under RA 10029 (Sec. 18), you don't repeat the whole exam in this case. You retake only ${below.join(' and ')} within two years, and need at least ${passing}% in ${below.length > 1 ? 'each of them' : 'it'}, not just ${minPaper}%.`;
+}
+
+export const TWO_DAY_BOARDS: Record<TwoDayBoardId, TwoDayConfig> = {
+  phle: {
+    storageKey: 'cpa-phle-mock-boards',
+    exam: 'Pharmacist Licensure Exam',
+    unit: 'module',
+    tiered: true,
+    days: [
+      { title: 'Day 1: PCHEM, PCOG and PPRAC', papers: ['PCHEM', 'PCOG', 'PPRAC'] },
+      { title: 'Day 2: PCOL, PCEUT and PQAQC', papers: ['PCOL', 'PCEUT', 'PQAQC'] },
+    ],
+    paperNames: {
+      PCHEM: 'Pharmaceutical Chemistry',
+      PCOG: 'Pharmacognosy & Biochemistry',
+      PPRAC: 'Practice of Pharmacy',
+      PCOL: 'Pharmacology & Pharmacokinetics',
+      PCEUT: 'Pharmaceutics',
+      PQAQC: 'Quality Assurance / Quality Control',
+    },
+  },
+  pmle: {
+    storageKey: 'cpa-pmle-mock-boards',
+    exam: 'Psychometricians Licensure Exam',
+    unit: 'subject',
+    tiered: false,
+    days: [
+      { title: 'Day 1: DEVP and ABNP', papers: ['DEVP', 'ABNP'] },
+      { title: 'Day 2: IOPS and PSAS', papers: ['IOPS', 'PSAS'] },
+    ],
+    paperNames: {
+      DEVP: 'Developmental Psychology',
+      ABNP: 'Abnormal Psychology',
+      IOPS: 'Industrial-Organizational Psychology',
+      PSAS: 'Psychological Assessment',
+    },
+    resultNote: pmleRetakeNote,
+  },
+};
+
+export const isTwoDayBoardId = (id: string): id is TwoDayBoardId => id === 'phle' || id === 'pmle';
+
+export const twoDayPapers = (id: TwoDayBoardId): SubjectCode[] => TWO_DAY_BOARDS[id].days.flatMap((d) => d.papers);
+
+/** Saved progress: board number -> paper code -> progress. Synced to the account. */
+export type TwoDayProgress = Record<string, Partial<Record<string, PaperProgress>>>;
+
+/** Everything the mock board pages need for one two-day track. */
+export function twoDayBoards(id: TwoDayBoardId) {
+  const { mock } = ALL_TRACKS[id];
+  const papers = twoDayPapers(id);
+  const items = (p: SubjectCode) => mock.papers![p]!;
+  const seconds = (p: SubjectCode) => mock.paperMinutes![p]! * 60;
+  const weights = Object.fromEntries(papers.map((p) => [p, mock.weights![p]!])) as Record<string, number>;
+  const done = (progress: TwoDayProgress, board: number) => papers.every((p) => paperDone(progress[board]?.[p]));
+  return {
+    ...TWO_DAY_BOARDS[id],
+    id,
+    papers,
+    items,
+    seconds,
+    totalItems: papers.reduce((sum, p) => sum + items(p), 0),
+    weights,
+    /** Weighted average needed to pass, and the floor for each paper. */
+    passAverage: mock.passing,
+    passMinimum: mock.minPaper!,
+    /** Difficulty tier (tiered tracks only): each of the three boards is its own tier. */
+    tier: (board: number): 1 | 2 | 3 => (board <= 1 ? 1 : board === 2 ? 2 : 3),
+    done,
+    /** Why a board can't be opened yet, or null when it can. */
+    lock(progress: TwoDayProgress, board: number, opts: { isPro: boolean; available: readonly number[] }): 'soon' | 'pro' | 'previous' | null {
+      if (!opts.available.includes(board)) return 'soon';
+      if (board > TWO_DAY_FREE_BOARDS && !opts.isPro) return 'pro';
+      if (board > 1 && !done(progress, board - 1)) return 'previous';
+      return null;
+    },
+    /** Next unfinished paper in exam order, or null when all are done. */
+    nextPaper: (progress: TwoDayProgress, board: number): SubjectCode | null => papers.find((p) => !paperDone(progress[board]?.[p])) ?? null,
+    /** Seconds left on a started paper (0 when its time is up). */
+    secondsLeft: (p: Pick<PaperProgress, 'startedAt'>, paper: SubjectCode, now = Date.now()): number => secondsLeft(p, now, seconds(paper)),
+    /** Weighted result: the track's average with no paper under its floor. */
+    result: (saved: TwoDayProgress[string] | undefined): BoardResult<string> =>
+      boardResult(saved, papers, { passing: mock.passing, minPaper: mock.minPaper!, weights }),
+  };
+}

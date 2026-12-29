@@ -65,6 +65,11 @@ const LICENSE_COPY: Record<
     short: 'PhLE',
     schoolPlaceholder: 'e.g. UP Manila, UST',
   },
+  pmle: {
+    name: 'Psychometricians Licensure Exam',
+    short: 'PmLE',
+    schoolPlaceholder: 'e.g. UP Diliman, DLSU',
+  },
   cse: {
     name: 'Civil Service Exam',
     short: 'CSE',
@@ -72,7 +77,7 @@ const LICENSE_COPY: Record<
   },
 };
 
-/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil, Electrical, Mechanical, Pharmacy). */
+/** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil, Electrical, Mechanical, Pharmacy, Psychometrician). */
 export const WaitlistForm: React.FC<{ license?: WaitlistLicense | 'phle' }> = ({ license = 'nursing' }) => {
   const copy = LICENSE_COPY[license];
   // Fixed sittings to pick from; a free month input otherwise.

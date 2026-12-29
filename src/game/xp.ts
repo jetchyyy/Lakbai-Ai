@@ -1,5 +1,5 @@
 import type { QuestionCategory } from '../types';
-import { isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, type TrackId } from '../shared/sync-keys';
+import { isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, type TrackId } from '../shared/sync-keys';
 
 export type RankId = 'reviewee' | 'staff' | 'senior' | 'manager' | 'partner' | 'cpa';
 
@@ -65,6 +65,15 @@ export const PHARMACY_RANKS: Rank[] = [
   { id: 'cpa', name: 'Board-Ready RPh', minXp: 12000 },
 ];
 
+export const PSYCHOMETRICIAN_RANKS: Rank[] = [
+  { id: 'reviewee', name: 'Reviewee', minXp: 0 },
+  { id: 'staff', name: 'Psychology Intern', minXp: 500 },
+  { id: 'senior', name: 'Junior Psychometrician', minXp: 1500 },
+  { id: 'manager', name: 'Senior Psychometrician', minXp: 3500 },
+  { id: 'partner', name: 'Assessment Lead', minXp: 7000 },
+  { id: 'cpa', name: 'Board-Ready RPm', minXp: 12000 },
+];
+
 /** Civil Service: government-service steps (game ranks, not real plantilla positions or salary grades). */
 export const CIVIL_SERVICE_RANKS: Rank[] = [
   { id: 'reviewee', name: 'Reviewee', minXp: 0 },
@@ -81,6 +90,7 @@ export function ranksFor(trackId?: TrackId): Rank[] {
   if (trackId === 'rme') return RME_RANKS;
   if (trackId === 'mech') return MECHANICAL_RANKS;
   if (isPharmacyTrack(trackId)) return PHARMACY_RANKS;
+  if (isPsychologyTrack(trackId)) return PSYCHOMETRICIAN_RANKS;
   if (isEngineeringTrack(trackId)) return CIVIL_RANKS;
   return isNursingTrack(trackId) ? NLE_RANKS : RANKS;
 }

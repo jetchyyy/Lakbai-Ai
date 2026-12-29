@@ -8,14 +8,15 @@ import { loadPaper } from './mockBoards';
 import { loadCseSubtest } from './mockBoards/cse';
 import { loadEngineeringPaper } from './mockBoards/engineering';
 import { loadLetPaper } from './mockBoards/let';
-import { loadPharmacyPaper } from './mockBoards/pharmacy';
+import { loadTwoDayPaper } from './mockBoards/twoDay';
+import { isTwoDayBoardId } from '../lib/twoDayBoards';
 
 const BOARD_ID = /^([a-z0-9]+)-b(\d+)-/;
 
 function loadPaperOf(paper: SubjectCode, board: number): Promise<Question[]> {
   const track = trackOfSubject(paper).id;
   if (isEngineeringBoardId(track)) return loadEngineeringPaper(track, board, paper);
-  if (track === 'phle') return loadPharmacyPaper(board, paper);
+  if (isTwoDayBoardId(track)) return loadTwoDayPaper(track, board, paper);
   // Civil Service ids carry the subtest (verb-b01-001), whichever level sat it.
   if (track === 'cse') return loadCseSubtest(board, paper);
   if (track === 'let') return loadLetPaper(board, paper as LetCorePaper);

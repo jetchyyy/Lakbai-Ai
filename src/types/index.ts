@@ -1,5 +1,5 @@
 import type { Figure } from './figure';
-/** CPA board subjects, one subject per technician certification, then the five NLE papers, four NCLEX-RN subjects, the LET subjects, three Civil Engineering papers, the Electrical Engineer and Master Electrician papers, the Mechanical Engineer papers, the six Pharmacist Licensure Exam modules, and the five Civil Service subtests (see lib/tracks.ts). */
+/** CPA board subjects, one subject per technician certification, then the five NLE papers, four NCLEX-RN subjects, the LET subjects, three Civil Engineering papers, the Electrical Engineer and Master Electrician papers, the Mechanical Engineer papers, the six Pharmacist Licensure Exam modules, the five Civil Service subtests, and the four Psychometricians exam subjects (see lib/tracks.ts). */
 export type SubjectCode =
   | 'FAR' | 'AFAR' | 'AUD' | 'TAX' | 'RFBT' | 'MAS'
   | 'CTT' | 'CTB' | 'CB' | 'CAT'
@@ -10,7 +10,8 @@ export type SubjectCode =
   | 'EMAT' | 'ESAS' | 'EEPS' | 'MTEC' | 'MPEC'
   | 'IPPE' | 'MEMA' | 'MDSP'
   | 'PCHEM' | 'PCOG' | 'PPRAC' | 'PCOL' | 'PCEUT' | 'PQAQC'
-  | 'VERB' | 'NUMA' | 'ANLY' | 'CLER' | 'GINF';
+  | 'VERB' | 'NUMA' | 'ANLY' | 'CLER' | 'GINF'
+  | 'DEVP' | 'ABNP' | 'IOPS' | 'PSAS';
 export const SUBJECT_CODES: SubjectCode[] = [
   'FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS',
   'CTT', 'CTB', 'CB', 'CAT',
@@ -22,6 +23,7 @@ export const SUBJECT_CODES: SubjectCode[] = [
   'IPPE', 'MEMA', 'MDSP',
   'PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC',
   'VERB', 'NUMA', 'ANLY', 'CLER', 'GINF',
+  'DEVP', 'ABNP', 'IOPS', 'PSAS',
 ];
 
 /** Theory = concepts and rules; problem = computations, entries and adjustments. */

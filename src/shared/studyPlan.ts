@@ -16,6 +16,7 @@ const TRACK_SUBJECTS: Record<TrackId, readonly SubjectCode[]> = {
   rme: ['MTEC', 'MPEC'],
   mech: ['IPPE', 'MEMA', 'MDSP'],
   phle: ['PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC'],
+  pmle: ['DEVP', 'ABNP', 'IOPS', 'PSAS'],
   cse: ['VERB', 'NUMA', 'ANLY', 'CLER', 'GINF'],
 };
 

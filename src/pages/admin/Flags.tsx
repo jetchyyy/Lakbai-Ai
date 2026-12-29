@@ -59,6 +59,11 @@ const FLAG_COPY: Record<string, FlagCopy> = {
     description:
       'When on, every user can pick Pharmacist Licensure Exam in sign-up and Settings, and the public /pharmacy page can switch from waitlist to sign-up. Leave off while testing with early-access users.',
   },
+  psychometrician_enabled: {
+    label: 'Psychometrician (PmLE) for everyone',
+    description:
+      'When on, every user can pick Psychometricians Licensure Exam in sign-up and Settings, and the public /psychometrician page can switch from waitlist to sign-up. Leave off while testing with early-access users.',
+  },
   civil_service_enabled: {
     label: 'Civil Service Exam for everyone',
     description:
@@ -193,6 +198,8 @@ const Flags: React.FC = () => {
                         ? 'This opens the Pharmacist Licensure Exam (PhLE) track to every user in sign-up and Settings, and allows the public /pharmacy page to switch from waitlist to sign-up.'
                         : confirmOn?.key === 'civil_service_enabled'
                           ? 'This opens the Civil Service Exam track to every user in sign-up and Settings, and allows the public /civil-service page to switch from waitlist to sign-up.'
+                        : confirmOn?.key === 'psychometrician_enabled'
+                          ? 'This opens the Psychometricians Licensure Exam (PmLE) track to every user in sign-up and Settings, and allows the public /psychometrician page to switch from waitlist to sign-up.'
                 : confirmCopy?.description}
         </p>
         <div className="flex justify-end gap-2 mt-5">

@@ -126,4 +126,9 @@ describe('formatWaitlistError', () => {
   it('falls back to a clear message on unexpected errors', () => {
     expect(formatWaitlistError(new TypeError('Failed to fetch'))).toMatch(/connection/i);
   });
+
+  it('takes the August 2027 sitting for the psychometrician waitlist', () => {
+    expect(validateWaitlistForm({ ...base, examMonth: '2027-08' }, 'pmle')).toMatchObject({ ok: true, body: { license: 'pmle' } });
+    expect(validateWaitlistForm({ ...base, examMonth: '2027-02' }, 'pmle')).toMatchObject({ ok: false, field: 'examMonth' });
+  });
 });
