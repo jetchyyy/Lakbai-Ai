@@ -141,7 +141,30 @@
 - `psas-343`: Examinee arriving with 39C fever: reschedule after recovery
 - `psas-344`: Examinee asking 'am I failing?': neutral effort encouragement without key feedback
 - `psas-345`: Examinee asking to take booklet home: decline for test security (Code VII-H)
+- `psas-346`: Brief 2-min interruption (child knocking): note time, restore quiet, resume if manual allows
+- `psas-347`: HR requesting preliminary T-scores before supervisor sign-off: decline, send co-signed report
+- `psas-348`: Applicant marking two circles per row in group test: quietly clarify instruction
+- `psas-349`: Early 'Submit' click locking computer inventory: check manual missing-item rules + supervisor
+- `psas-350`: Cataract client forgot glasses: use approved large-print form or reschedule
+- `psas-351`: Discovering 6-point raw addition error in colleague's scoring: recalculate and inform supervisor
+- `psas-352`: Applicant worried manager sees personal answers: clarify recipients, limits, and raw data rule
+- `psas-353`: Using Maranao interpreter: brief on confidentiality, neutral translation, and test security
+- `psas-354`: Ultra-fast 3-min completion with phone distraction: log behavior, check validity, consult supervisor
+- `psas-355`: Report draft saying T=74 'proves' MDD: revise to cautious integrated phrasing
+- `psas-356`: Client asking what T-score 65 means: explain 1.5 SD above norm mean in plain language
+- `psas-357`: Optical scanner yielding 8 implausibly low profiles: hand-check sheets for misalignment
+- `psas-358`: Phone ringing three times in session: politely ask to silence, note distraction
+- `psas-359`: Client struggling with U.S. idioms: note language difficulty, consult supervisor on better tool
+- `psas-360`: Two scorers drifting apart on sentence-completion: calibrate with manual anchor protocols
+- `psas-361`: 15-min power outage in windowless group room: pause timing, secure booklets, follow manual
+- `psas-362`: 6-month follow-up retest: check manual retest interval and consider parallel form
+- `psas-363`: Wrong gender norm table used on raw responses: re-score raw data on correct norm table
+- `psas-364`: Applicant refusing 12 substance-use items: respect refusal, check scorable threshold, consult supervisor
+- `psas-365`: Writing behavioral observations neutrally (restless, watch-checking) without diagnostic leaps
 - `psas-366`: Extreme clinical elevations + inconsistent responding: check scoring first, then validity/conditions
+- `psas-367`: Ceiling effect on 50-item placement math test (85% scoring 47-50)
+- `psas-368`: Floor effect in preschool screening (half scoring 0-1)
+- `psas-369`: VCI 116 vs PSI 78 scatter with pencil breaks and eye fatigue during timed tasks
 - `psas-386`: PRBP Res. No. 11, s. 2017 four general ethical principles vs APA five principles
 - `psas-410`: Parents requesting raw answer sheets for tutor: decline raw data, explain findings in plain language
 - `psas-441`: Psychometrician signing/releasing report without supervising psychologist signature (RA 10029 / IRR Sec. 3(d))
