@@ -407,3 +407,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b02-048: Marcia identity diffusion (21yo Miguel drifting retail gigs)
 - devp-b02-049: MZ twin depression discordance via nonshared env & epigenetics
 - devp-b02-050: Bronfenbrenner mesosystem (grandparents & daycare teacher toilet training)
+- devp-b02-051: 4mo milestones (Kira laughs, steady head, rolls tummy to back)
+- devp-b02-052: Continuity (vocabulary growth) vs discontinuity (conservation shift)
+- devp-b02-053: Havighurst middle adulthood adjusting to aging parents (54yo Lorna nursing/pension)
+- devp-b02-054: Mirror self-recognition (~18-24 months)
+- devp-b02-055: PRBP Sec X-G timing of deception debriefing
+- devp-b02-056: Maternal stress -> cortisol crossing placenta & fetal reactivity
+- devp-b02-057: Ainsworth secure attachment (15mo Noah greets warmly, settles quickly)
+- devp-b02-058: Early childhood neglect (4yo) vs adolescent party-pill peer risk (16yo)
+- devp-b02-059: Kohlberg Stage 3 loyalty vs Stage 4 hospital protocol (medication log)
+- devp-b02-060: Prenatal tobacco nicotine vasoconstriction -> growth restriction
+- devp-b02-061: 2.5yo milestones (6-block tower, page turning, 3-word phrase)
+- devp-b02-062: Ageism in clinical care ('old people are naturally depressed')
+- devp-b02-063: Freud anal-expulsive fixation (messy, missed bills, defiant)
+- devp-b02-064: Vygotsky ZPD peer pairing in Grade 2 reading
+- devp-b02-065: Bandura self-efficacy persistence after failed mock quiz
+- devp-b02-066: Lorenz imprinting critical period vs human attachment sensitive period
+- devp-b02-067: Schaie acquisitive stage (childhood/adolescence)
+- devp-b02-068: 13yo male milestones (spermarche, voice deepening, growth spurt, abstract debate)
+- devp-b02-069: Bandura media violence modeling & desensitization
+- devp-b02-070: Childhood poverty & early school readiness gap
+- devp-b02-071: Baltes multidimensionality (biological, cognitive, socioemotional)
+- devp-b02-072: Worden Task 4 enduring connection while moving forward
+- devp-b02-073: Havighurst early adulthood congenial social group (28yo Lea Davao)
+- devp-b02-074: Nonshared environment explaining sibling personality differences
+- devp-b02-075: Vygotsky scaffolding fading fraction prompts
