@@ -2,7 +2,7 @@ import { currentStreak } from '../lib/activity';
 import { celebrate } from '../lib/celebrate';
 import { dateKey } from './random';
 import { weakestSubject, type GameEvent, type Mission } from './missions';
-import { trackOf } from '../lib/tracks';
+import { trackForProfile, trackOf } from '../lib/tracks';
 import { applyEvent, ensureToday, loadProgress, saveProgress, PROGRESS_KEY, type GameProgress } from './progress';
 
 /** Same event name as useLocalStorage, so hooks on PROGRESS_KEY update live. */
@@ -30,7 +30,10 @@ function readArray(storage: Storage, key: string): unknown[] {
 /** The track saved in the device profile (CPA when none). */
 function trackFromStorage(storage: Storage) {
   try {
-    return trackOf((JSON.parse(storage.getItem('cpa-profile') ?? 'null') as { track?: string } | null)?.track);
+    const saved = JSON.parse(storage.getItem('cpa-profile') ?? 'null') as { track?: string; cseLevel?: 'prof' | 'sub' } | null;
+    const track = trackOf(saved?.track);
+    // Civil Service: missions only ask for the subtests of the person's level.
+    return track.id === 'cse' ? trackForProfile(track, null, saved?.cseLevel) : track;
   } catch {
     return trackOf(null);
   }

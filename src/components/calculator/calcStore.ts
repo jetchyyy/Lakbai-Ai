@@ -18,7 +18,7 @@ interface Store {
 
 export type CalcMode = NonNullable<Track['calculator']>;
 
-/** Which calculator a track gets: the basic one unless it asks for scientific. */
+/** Which calculator a track gets: the basic one unless it asks for scientific or none. */
 export const calcModeFor = (track: Track): CalcMode => track.calculator ?? 'basic';
 
 // Written out here (not imported) so the parser stays in the scientific panel's own download.

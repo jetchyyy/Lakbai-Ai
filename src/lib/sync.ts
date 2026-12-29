@@ -153,6 +153,7 @@ export const toApiProfile = (p: Profile, firstName = ''): ApiProfile => ({
   focusSubjects: p.focusSubjects,
   dailyQuestions: p.dailyQuestions,
   letMajor: p.track === 'let' ? (p.letMajor ?? null) : null,
+  cseLevel: p.track === 'cse' ? (p.cseLevel ?? 'prof') : null,
 });
 
 /** Saves the account's profile on the device (Home reads the daily goal from it). */
@@ -166,6 +167,7 @@ export function applyProfile(p: ApiProfile | null | undefined): void {
     focusSubjects: p.focusSubjects as SubjectCode[],
     dailyQuestions: p.dailyQuestions,
     letMajor: p.letMajor ?? null,
+    cseLevel: p.cseLevel ?? undefined,
     trackChangedAt: p.trackChangedAt ?? null,
   };
   write(PROFILE_KEY, JSON.stringify(profile));

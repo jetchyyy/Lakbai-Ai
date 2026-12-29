@@ -1,5 +1,5 @@
 import type { QuestionCategory } from '../types';
-import { isEngineeringTrack, isNursingTrack, isPharmacyTrack, type TrackId } from '../shared/sync-keys';
+import { isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, type TrackId } from '../shared/sync-keys';
 
 export type RankId = 'reviewee' | 'staff' | 'senior' | 'manager' | 'partner' | 'cpa';
 
@@ -65,7 +65,18 @@ export const PHARMACY_RANKS: Rank[] = [
   { id: 'cpa', name: 'Board-Ready RPh', minXp: 12000 },
 ];
 
+/** Civil Service: government-service steps (game ranks, not real plantilla positions or salary grades). */
+export const CIVIL_SERVICE_RANKS: Rank[] = [
+  { id: 'reviewee', name: 'Reviewee', minXp: 0 },
+  { id: 'staff', name: 'Administrative Aide', minXp: 500 },
+  { id: 'senior', name: 'Administrative Assistant', minXp: 1500 },
+  { id: 'manager', name: 'Administrative Officer', minXp: 3500 },
+  { id: 'partner', name: 'Division Chief', minXp: 7000 },
+  { id: 'cpa', name: 'Exam-Ready Civil Servant', minXp: 12000 },
+];
+
 export function ranksFor(trackId?: TrackId): Rank[] {
+  if (isGovernmentTrack(trackId)) return CIVIL_SERVICE_RANKS;
   if (trackId === 'ree') return ELECTRICAL_RANKS;
   if (trackId === 'rme') return RME_RANKS;
   if (trackId === 'mech') return MECHANICAL_RANKS;

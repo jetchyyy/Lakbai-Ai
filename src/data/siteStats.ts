@@ -7,6 +7,7 @@ import { TRACKS } from '../lib/tracks';
  * (see siteData() in vite.config.ts), so these pages don't load the question bank.
  */
 const subjects = subjectsData as { code: string; name: string; description: string; coverage: string[] }[];
+const QUIZ_CODES = Object.fromEntries(Object.keys(import.meta.glob('./quizzes/*.json')).map((f) => [f.slice(10, -5).toUpperCase(), true]));
 const CPA_CODES = new Set<string>(TRACKS.find((t) => t.id === 'cpa')?.subjects ?? []);
 
 /** The six CPA board subjects. */
@@ -23,7 +24,8 @@ export const SITE_CERTS = TRACKS.filter((t) => t.id !== 'cpa').map((t) => ({
 export const SITE_STATS = {
   ...STATS,
   subjects: SITE_SUBJECTS.length,
-  topics: subjects.reduce((n, s) => n + s.coverage.length, 0),
+  // subjects.json entries can land before their questions do; those topics aren't counted yet.
+  topics: subjects.filter((s) => s.code in QUIZ_CODES).reduce((n, s) => n + s.coverage.length, 0),
 };
 
 export const SITE_GAMES = [

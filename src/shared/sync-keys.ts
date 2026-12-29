@@ -28,6 +28,7 @@ export const SYNCED_KEYS = [
   'cpa-rme-mock-boards',
   'cpa-mech-mock-boards',
   'cpa-phle-mock-boards',
+  'cpa-cse-mock-boards',
   'cpa-study-plan',
   'cpa-study-plan-others',
   'cpa-study-plan-done',
@@ -47,11 +48,15 @@ export const SUBJECTS = [
   'EMAT', 'ESAS', 'EEPS', 'MTEC', 'MPEC',
   'IPPE', 'MEMA', 'MDSP',
   'PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC',
+  'VERB', 'NUMA', 'ANLY', 'CLER', 'GINF',
 ] as const;
+/** Civil Service Exam levels: Professional or Subprofessional. */
+export const CSE_LEVELS = ['prof', 'sub'] as const;
+export type CseLevel = (typeof CSE_LEVELS)[number];
 /** LET Secondary majors (8 specialization codes). Elementary takers have `letMajor: null`. */
 export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'] as const;
-/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the Pharmacist Licensure Exam (PhLE), the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical). */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'phle', 'let', 'civil', 'ree', 'rme', 'mech'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the Pharmacist Licensure Exam (PhLE), the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical), or the Civil Service Exam. */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'phle', 'let', 'civil', 'ree', 'rme', 'mech', 'cse'] as const;
 export type TrackId = (typeof TRACKS)[number];
 /** Nursing licenses (NLE in the Philippines, NCLEX-RN in the US): no legacy CPA XP, nursing ranks and games. */
 export const NURSING_TRACKS: readonly TrackId[] = ['nle', 'nclex'];
@@ -67,9 +72,12 @@ export const isTeachingTrack = (id: string | null | undefined): boolean => (TEAC
 /** Engineering licenses (Civil, Electrical Engineer, Master Electrician, Mechanical Engineer): no legacy CPA XP. */
 export const ENGINEERING_TRACKS: readonly TrackId[] = ['civil', 'ree', 'rme', 'mech'];
 export const isEngineeringTrack = (id: string | null | undefined): boolean => (ENGINEERING_TRACKS as readonly string[]).includes(id ?? '');
+/** Government exams (Civil Service): no legacy CPA XP, government-service ranks. */
+export const GOVERNMENT_TRACKS: readonly TrackId[] = ['cse'];
+export const isGovernmentTrack = (id: string | null | undefined): boolean => (GOVERNMENT_TRACKS as readonly string[]).includes(id ?? '');
 /** Licenses that came after per-license XP, so they start clean (no legacy CPA XP or badges). */
 export const isNonAccountingTrack = (id: string | null | undefined): boolean =>
-  isNursingTrack(id) || isPharmacyTrack(id) || isTeachingTrack(id) || isEngineeringTrack(id);
+  isNursingTrack(id) || isPharmacyTrack(id) || isTeachingTrack(id) || isEngineeringTrack(id) || isGovernmentTrack(id);
 export const STATUSES = ['student', 'first-taker', 'retaker', 'working'] as const;
 
 /** Profile as the app sends and receives it over /api. */
@@ -83,6 +91,8 @@ export interface ApiProfile {
   dailyQuestions: number;
   /** Secondary LET major (one of the 8 major subject codes), or null for Elementary / non-LET tracks. */
   letMajor?: SubjectCode | null;
+  /** Civil Service level; null for other tracks. */
+  cseLevel?: CseLevel | null;
   /** When the license last changed (ISO); switching is allowed again 30 days later. Read-only. */
   trackChangedAt?: string | null;
 }
@@ -103,7 +113,7 @@ export interface Features {
   mechanical?: boolean;
   /** The Pharmacist (PhLE) track: flag on, early access, or staff. */
   pharmacy?: boolean;
-  /** The Civil Service Exam (CSE) track: flag on, early access, or staff. */
+  /** The Civil Service Exam track: flag on, early access, or staff. */
   civilService?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
@@ -218,4 +228,10 @@ export interface AdminMechanicalAccessBody {
 export interface AdminPharmacyAccessBody {
   pharmacy: boolean;
   switchToPharmacy?: boolean;
+}
+
+/** POST /api/admin/users/:id/civil-service-access */
+export interface AdminCivilServiceAccessBody {
+  civilService: boolean;
+  switchToCivilService?: boolean;
 }

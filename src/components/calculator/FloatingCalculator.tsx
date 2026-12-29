@@ -41,7 +41,7 @@ export const FloatingCalculator: React.FC = () => {
 
   useEffect(() => setCalcMode(mode, complex), [mode, complex]);
 
-  if (!active) return null;
+  if (!active || mode === 'none') return null;
 
   if (!open) {
     return (

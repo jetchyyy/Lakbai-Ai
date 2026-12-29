@@ -1,6 +1,6 @@
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { SubjectCode } from '../types';
-import type { TrackId } from '../shared/sync-keys';
+import type { CseLevel, TrackId } from '../shared/sync-keys';
 
 export type ReviewerStatus = 'student' | 'first-taker' | 'retaker' | 'working';
 
@@ -16,6 +16,8 @@ export interface Profile {
   focusSubjects: SubjectCode[];
   /** Secondary LET major (one of the 13 major subject codes), or null for Elementary / non-LET tracks. */
   letMajor?: SubjectCode | null;
+  /** Civil Service level; missing means Professional. */
+  cseLevel?: CseLevel;
   /** Questions per day; drives the Home daily goal. */
   dailyQuestions: number;
   /** When the license last changed (ISO); switching is allowed again 30 days later. Read-only. */
@@ -68,6 +70,9 @@ export const nextMechanicalSittings = (now = new Date()) => nextTwoSittings([1, 
 
 /** The next two Pharmacist Licensure Exam sittings (April and October) after `now`. */
 export const nextPharmacySittings = (now = new Date()) => nextTwoSittings([3, 9], now);
+
+/** The next two Civil Service Exam (paper and pencil) sittings, March and August, after `now`. */
+export const nextCseSittings = (now = new Date()) => nextTwoSittings([2, 7], now);
 
 /** The next two sittings after `now` for an exam held in these (0-based) months every year. */
 function nextTwoSittings(months: readonly number[], now: Date): { value: string; label: string }[] {

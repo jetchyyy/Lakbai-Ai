@@ -6,7 +6,7 @@ describe('calculator mode', () => {
   it('is basic for every track that does not ask for scientific', () => {
     expect(calcModeFor(ALL_TRACKS.cpa)).toBe('basic');
     for (const t of Object.values(ALL_TRACKS)) {
-      if (t.calculator !== 'scientific') expect(calcModeFor(t)).toBe('basic');
+      if (!t.calculator || t.calculator === 'basic') expect(calcModeFor(t)).toBe('basic');
     }
     expect(calcModeFor({ ...ALL_TRACKS.cpa, calculator: 'scientific' })).toBe('scientific');
   });

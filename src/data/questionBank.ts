@@ -17,9 +17,19 @@ export const QUESTIONS_BY_SUBJECT = Object.defineProperties(
   Object.fromEntries(SUBJECT_CODES.map((c) => [c, { enumerable: true, get: () => questionsOf([c]) }])),
 );
 
-/** Quick games ask only concept items from engineering tracks: no computations to work out, no drawings. */
+/** Longest Civil Service question a quick game shows (reading passages are longer). */
+const QUICK_GAME_MAX_CHARS = 280;
+
+/**
+ * Quick games ask only concept items from engineering tracks: no computations to work out, no drawings.
+ * Civil Service also skips drawings, long passages and computations.
+ */
 export const quickGameItems = (qs: Question[]): Question[] =>
-  qs.filter((q) => !isEngineeringTrack(trackOfSubject(subjectOf(q.id)).id) || (q.category === 'theory' && !q.figure));
+  qs.filter((q) => {
+    const track = trackOfSubject(subjectOf(q.id)).id;
+    if (track === 'cse') return !q.figure && q.question.length <= QUICK_GAME_MAX_CHARS && q.category !== 'problem';
+    return !isEngineeringTrack(track) || (q.category === 'theory' && !q.figure);
+  });
 
 /**
  * Questions for a subject (or all of `scope`, the user's track subjects), question type

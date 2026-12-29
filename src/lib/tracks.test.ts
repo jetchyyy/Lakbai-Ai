@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_TRACKS, contentReady, trackForProfile, trackOf, tracksFor, trackOfSubject } from './tracks';
-import { LET_MAJORS, isEngineeringTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
+import { LET_MAJORS, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
 
 describe('trackForProfile', () => {
   it('returns only LGE and LPE for Elementary LET (null letMajor)', () => {
@@ -122,5 +122,41 @@ describe('phle (Pharmacist Licensure Exam) track', () => {
   it('shows with the flag only once its content has shipped', () => {
     expect(tracksFor({ nursing: false, pharmacy: true }).some((t) => t.id === 'phle')).toBe(shipped);
     expect(trackOf('phle').id).toBe(shipped ? 'phle' : 'cpa');
+  });
+});
+
+describe('cse (Civil Service Exam) track', () => {
+  const quizFiles = Object.keys(import.meta.glob('../data/quizzes/*.json'));
+  const shipped = ['verb', 'numa', 'anly', 'cler', 'ginf'].every((c) => quizFiles.includes(`../data/quizzes/${c}.json`));
+
+  it('has the five subtests, no calculator and government grouping', () => {
+    const t = ALL_TRACKS.cse;
+    expect(t.name).toBe('Civil Service Exam');
+    expect(t.short).toBe('CSE');
+    expect(t.issuer).toBe('Civil Service Commission');
+    expect(t.calculator).toBe('none');
+    expect(t.subjects).toEqual(['VERB', 'NUMA', 'ANLY', 'CLER', 'GINF']);
+    expect(isGovernmentTrack('cse')).toBe(true);
+    expect(isNonAccountingTrack('cse')).toBe(true);
+    for (const code of t.subjects) expect(trackOfSubject(code).id).toBe('cse');
+  });
+
+  it('narrows the subtests and mock numbers by level, Professional by default', () => {
+    for (const level of [undefined, null, 'prof'] as const) {
+      const prof = trackForProfile(ALL_TRACKS.cse, null, level);
+      expect(prof.subjects).toEqual(['VERB', 'NUMA', 'ANLY', 'GINF']);
+      expect(prof.mock).toMatchObject({ items: 150, minutes: 190, passing: 80, sections: { VERB: 45, NUMA: 30, ANLY: 45, GINF: 30 } });
+    }
+    const sub = trackForProfile(ALL_TRACKS.cse, null, 'sub');
+    expect(sub.subjects).toEqual(['VERB', 'NUMA', 'CLER', 'GINF']);
+    expect(sub.mock).toMatchObject({ items: 145, minutes: 160, passing: 80, sections: { VERB: 45, NUMA: 30, CLER: 40, GINF: 30 } });
+    expect(ALL_TRACKS.cse.subjects).toHaveLength(5);
+  });
+
+  it('is gated, and shows with the flag only once its content has shipped', () => {
+    expect(tracksFor(null).some((t) => t.id === 'cse')).toBe(false);
+    expect(tracksFor({ nursing: true, civil: true }).some((t) => t.id === 'cse')).toBe(false);
+    expect(tracksFor({ nursing: false, civilService: true }).some((t) => t.id === 'cse')).toBe(shipped);
+    expect(trackOf('cse').id).toBe(shipped ? 'cse' : 'cpa');
   });
 });

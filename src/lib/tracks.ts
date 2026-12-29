@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
+import { CSE_EXAM, cseItems, cseLevelOf, cseSubjects } from './civilService';
 import subjectsData from '../data/subjects.json';
-import { LET_MAJORS, TRACKS as TRACK_IDS, type TrackId } from '../shared/sync-keys';
+import { LET_MAJORS, TRACKS as TRACK_IDS, type CseLevel, type TrackId } from '../shared/sync-keys';
 import type { Subject, SubjectCode } from '../types';
 import { useProfile } from './profile';
 import { useSession } from './auth';
@@ -11,7 +12,8 @@ export type { TrackId };
 /** What a user reviews for: the CPA board exam, one technician certification, or the Nursing board exam. */
 export interface Track {
   /** In-app calculator; default 'basic' (the desk type PRC allows for CPALE). */
-  calculator?: 'basic' | 'scientific';
+  /** 'none': no calculator button (Civil Service). */
+  calculator?: 'basic' | 'scientific' | 'none';
   /** Adds complex numbers (j, ∠) to the scientific calculator. */
   complexNumbers?: boolean;
   id: TrackId;
@@ -44,6 +46,8 @@ export interface Track {
      * standalone items drawn across all the track's subjects (NCLEX-RN).
      */
     caseStudies?: number;
+    /** One mixed paper: this many items from each subtest, in this order (Civil Service). */
+    sections?: Partial<Record<SubjectCode, number>>;
   };
 }
 
@@ -222,10 +226,20 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
       weights: { PCHEM: 20, PCOG: 15, PPRAC: 17.5, PCOL: 15, PCEUT: 17.5, PQAQC: 15 },
     },
   },
+  // Lists all five subtests; trackForProfile narrows them (and the mock numbers) to the person's level.
+  cse: {
+    id: 'cse',
+    name: 'Civil Service Exam',
+    short: 'CSE',
+    issuer: 'Civil Service Commission',
+    subjects: ['VERB', 'NUMA', 'ANLY', 'CLER', 'GINF'],
+    calculator: 'none',
+    mock: { items: cseItems('prof'), minutes: CSE_EXAM.levels.prof.minutes, passing: CSE_EXAM.passing, sections: CSE_EXAM.levels.prof.sections },
+  },
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));
@@ -281,9 +295,15 @@ const LET_CORE: readonly SubjectCode[] = ['LGE', 'LPE'];
 
 /**
  * Returns the track tailored to the user's profile. For LET, narrows `subjects`
- * to `['LGE', 'LPE']` plus the chosen Secondary major (if any).
+ * to `['LGE', 'LPE']` plus the chosen Secondary major (if any). For Civil Service,
+ * narrows the subtests and the mock numbers to the level (Professional by default).
  */
-export function trackForProfile(track: Track, letMajor?: SubjectCode | null): Track {
+export function trackForProfile(track: Track, letMajor?: SubjectCode | null, cseLevel?: CseLevel | null): Track {
+  if (track.id === 'cse') {
+    const level = cseLevelOf(cseLevel);
+    const { minutes, sections } = CSE_EXAM.levels[level];
+    return { ...track, subjects: cseSubjects(level), mock: { ...track.mock, items: cseItems(level), minutes, sections } };
+  }
   if (track.id !== 'let') return track;
   const validMajor = letMajor && (LET_MAJORS as readonly string[]).includes(letMajor) ? letMajor : null;
   return {
@@ -295,6 +315,9 @@ export function trackForProfile(track: Track, letMajor?: SubjectCode | null): Tr
 /** The signed-in user's track (CPA until they pick another). */
 export function useTrack(): Track {
   const { profile } = useProfile();
-  // Stable between renders: LET builds a new object for the chosen major, and effects depend on the track.
-  return useMemo(() => trackForProfile(trackOf(profile?.track), profile?.letMajor), [profile?.track, profile?.letMajor]);
+  // Stable between renders: LET and Civil Service build a new object for the major or level, and effects depend on the track.
+  return useMemo(
+    () => trackForProfile(trackOf(profile?.track), profile?.letMajor, profile?.cseLevel),
+    [profile?.track, profile?.letMajor, profile?.cseLevel],
+  );
 }

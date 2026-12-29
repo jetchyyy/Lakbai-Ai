@@ -22,6 +22,7 @@ export const FEEDBACK_SHORT: Record<FeedbackTopic, string> = {
   rme: 'RMELE',
   mech: 'MELE',
   phle: 'PhLE',
+  cse: 'CSE',
   general: 'General',
 };
 
@@ -39,6 +40,7 @@ export const FEEDBACK_GROUPS = {
   rme: ['rme'],
   mech: ['mech'],
   phle: ['phle'],
+  cse: ['cse'],
   general: ['general'],
 } as const satisfies Record<string, readonly FeedbackTopic[]>;
 export type FeedbackGroup = keyof typeof FEEDBACK_GROUPS;

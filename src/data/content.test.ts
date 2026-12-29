@@ -20,7 +20,7 @@ describe('glossary.json', () => {
   });
   it('has at least 25 entries per subject', () => {
     const glossary = glossaryOf(ALL_SUBJECT_CODES);
-    for (const s of LIVE) expect(glossary.filter((g) => g.subjectCode === s).length).toBeGreaterThanOrEqual(25);
+    for (const s of LIVE) expect(glossary.filter((g) => g.subjectCode === s).length).toBeGreaterThanOrEqual(CSE_CODES.has(s) ? 20 : 25);
   });
   it('uses single-word answers of 3-10 capital letters, unique within a subject', () => {
     const glossary = glossaryOf(ALL_SUBJECT_CODES);
@@ -94,8 +94,11 @@ describe('topic tags', () => {
   });
 });
 
+/** Civil Service subjects: the design gives some of them 20 glossary terms. */
+const CSE_CODES = new Set<string>(ALL_TRACKS.cse.subjects);
+
 /** LET and Civil subjects: many topics each, so lower per-topic minimums. */
-const WIDE_CODES = new Set<string>([...ALL_TRACKS.let.subjects, ...ALL_TRACKS.civil.subjects, ...ALL_TRACKS.ree.subjects, ...ALL_TRACKS.rme.subjects, ...ALL_TRACKS.mech.subjects, ...ALL_TRACKS.phle.subjects]);
+const WIDE_CODES = new Set<string>([...ALL_TRACKS.let.subjects, ...ALL_TRACKS.civil.subjects, ...ALL_TRACKS.ree.subjects, ...ALL_TRACKS.rme.subjects, ...ALL_TRACKS.mech.subjects, ...ALL_TRACKS.phle.subjects, ...ALL_TRACKS.cse.subjects]);
 
 describe('per-topic play', () => {
   const subjects = (subjectsRaw as { code: string; coverage: string[] }[]).filter((s) => LIVE.includes(s.code));
