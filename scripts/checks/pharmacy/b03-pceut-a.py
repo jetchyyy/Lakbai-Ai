@@ -71,3 +71,31 @@ def pceut_b03_033():
 def pceut_b03_034():
     f, d, t = 90.0, 12.0, 4.0
     return 2 * f / (math.pi * d * t)
+
+
+def pceut_b03_038():
+    m, d, h, true = 0.500, 1.00, 0.50, 1.45
+    apparent = m / (math.pi * (d / 2) ** 2 * h)
+    return 100 * (1 - apparent / true)
+
+
+def pceut_b03_039():
+    capsules, dose, source, contents, size, grain = 60, 125, 250, 300, 2, 65
+    total = capsules * (7 - size) * grain
+    used = capsules * dose / source * contents
+    return (total - used) / 1000
+
+
+def pceut_b03_040():
+    au, as_, cs, dilution, vol, label = 0.420, 0.500, 0.05, 2, 900, 100
+    return au / as_ * cs * dilution * vol / label * 100
+
+
+def pceut_b03_046():
+    high, low, target, total = 5.0, 0.5, 2.0, 90.0
+    return total * (target - low) / (high - low)
+
+
+def pceut_b03_047():
+    oil = 60.0
+    return oil * 1 / 4
