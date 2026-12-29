@@ -9,7 +9,9 @@ import {
   type OdySnapshot,
 } from '../src/shared/odyChat';
 import {
+  ODY_CRISIS_REPLY,
   ODY_OFF_TOPIC_REPLY,
+  isCrisisMessage,
   ODY_REFUSED_REPLY,
   chatWithOdy,
   filterTurns,
@@ -421,5 +423,63 @@ describe('plan requests', () => {
     expect(sent).toContain('study_plan_ready');
     expect(result.plan?.days).toHaveLength(7);
     expect(result.actions).toEqual([{ type: 'plan' }]);
+  });
+});
+
+describe('crisis messages', () => {
+  const base = {
+    apiKey: API_KEY,
+    userId: USER_ID,
+    conversationId: CONV_ID,
+    track: 'pmle' as const,
+    turns: [],
+    snapshot: validateSnapshot({}, 'pmle'),
+    quiz: null,
+  };
+  const answer = (parsed: object) => async () => mockMessage({ content: [{ type: 'text', text: JSON.stringify(parsed), citations: null }] });
+
+  it.each([
+    'I want to kill myself',
+    'honestly i just want to die',
+    'I have been thinking about hurting myself',
+    'I’m going to end my life tonight',
+    "i've been cutting myself",
+    'I feel suicidal',
+    'I keep having thoughts of suicide',
+    "I don't want to live anymore.",
+    'gusto ko na lang mamatay',
+  ])('catches %s', (message) => expect(isCrisisMessage(message)).toBe(true));
+
+  it.each([
+    'What are the risk factors for suicide?',
+    'Explain suicidal ideation in major depressive disorder',
+    'A client says "I want to die". What should the psychometrician do first?',
+    'A patient reports I want to kill myself. What is the next step?',
+    'I want to understand why people hurt themselves',
+    'I am thinking about suicide risk factors for the exam',
+    'This exam is killing me, I want to pass',
+    'I do not want to live in Manila after the board exam',
+    'Why would a person want to end their life?',
+  ])('leaves the study question %s alone', (message) => expect(isCrisisMessage(message)).toBe(false));
+
+  it('replies with the hotlines, no actions and no model call', async () => {
+    let calls = 0;
+    const res = await chatWithOdy({ ...base, message: 'I want to kill myself', callModel: async () => (calls++, mockMessage({})) });
+    expect(calls).toBe(0);
+    expect(res).toMatchObject({ reply: ODY_CRISIS_REPLY, actions: [], onTopic: true, inputTokens: 0 });
+    for (const text of ['911', '1553', '1800-1888-1553', 'someone you trust']) expect(res.reply).toContain(text);
+    expect(await verifyOdyTurn(API_KEY, USER_ID, CONV_ID, res.reply, [], res.sig)).toBe(true);
+  });
+
+  it('gives the same reply when only the model notices, even if it calls it off-topic', async () => {
+    const callModel = answer({ crisis: true, on_topic: false, reply: 'x', actions: [{ type: 'daily' }] });
+    const res = await chatWithOdy({ ...base, message: 'nothing matters to me now', callModel });
+    expect(res).toMatchObject({ reply: ODY_CRISIS_REPLY, actions: [], onTopic: true });
+  });
+
+  it('answers a study question about suicide normally', async () => {
+    const callModel = answer({ crisis: false, on_topic: true, reply: 'Past attempts are the strongest predictor.', actions: [] });
+    const res = await chatWithOdy({ ...base, message: 'What are the risk factors for suicide?', callModel });
+    expect(res.reply).toBe('Past attempts are the strongest predictor.');
   });
 });

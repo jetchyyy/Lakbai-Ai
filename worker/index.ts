@@ -65,7 +65,7 @@ import { ROOM_CODE_ALPHABET, ROOM_CODE_RE, type CreateRoomBody, type RoomKind } 
 import { AI_DAILY_LIMIT, AI_KB_PREFIX, AI_MESSAGE_MAX, AI_MODES, type AiExplainBody, type AiExplainResponse, type AiMode, type AiStatus } from '../src/shared/aiTutor';
 import { ODY_MESSAGE_MAX, type OdyChatBody, type OdyChatResponse } from '../src/shared/odyChat';
 import { askOdy, cleanStudentMessage, loadKbQuestion } from './aiTutor';
-import { chatWithOdy, filterTurns, isValidConversationId, validateQuizContext, validateSnapshot } from './odyChat';
+import { ODY_CRISIS_REPLY, chatWithOdy, crisisResult, filterTurns, isCrisisMessage, isValidConversationId, validateQuizContext, validateSnapshot } from './odyChat';
 
 export { GameRoom, RoomDirectory };
 
@@ -2354,6 +2354,11 @@ async function aiExplain(request: Request, url: URL, sb: SupabaseClient, env: En
     message = cleanStudentMessage(b.message);
     if (message.length < 2) throw new HttpError(400, 'Type your question first.');
   }
+  if (isCrisisMessage(message)) {
+    const { data } = await serviceClient(env).rpc('ai_status_v2', { p_user: user.id });
+    const st = (data ?? {}) as { used?: number; credits?: number };
+    return json({ answer: ODY_CRISIS_REPLY, onTopic: true, used: Number(st.used ?? 0), limit: aiLimit(env), credits: Number(st.credits ?? 0) } satisfies AiExplainResponse);
+  }
 
   // Burst limit per account (Pro included), before touching the database.
   if (env.AI_LIMITER) {
@@ -2401,6 +2406,14 @@ async function odyChat(request: Request, sb: SupabaseClient, env: Env): Promise<
   }
   if (b.turns !== undefined && !Array.isArray(b.turns)) {
     throw new HttpError(400, 'Invalid request.');
+  }
+
+  // A student who may hurt themselves gets help at once: no Pro, quota or burst check, no model call.
+  if (isCrisisMessage(message)) {
+    const { data } = await serviceClient(env).rpc('ai_status_v2', { p_user: user.id });
+    const st = (data ?? {}) as { used?: number; credits?: number };
+    const { reply, actions, sig, onTopic } = await crisisResult(env.ANTHROPIC_API_KEY ?? '', user.id, b.conversationId);
+    return json({ reply, actions, sig, onTopic, used: Number(st.used ?? 0), limit: aiLimit(env), credits: Number(st.credits ?? 0) } satisfies OdyChatResponse);
   }
 
   // Burst limit per account (Pro included), before touching the database.
