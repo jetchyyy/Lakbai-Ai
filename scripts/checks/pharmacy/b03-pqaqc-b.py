@@ -88,3 +88,37 @@ def pqaqc_b03_085():
 def pqaqc_b03_086():
     count, volume = 180, 40
     return count / volume
+
+
+def pqaqc_b03_090():
+    tb_deaths, tb_cases = 80, 1200
+    return tb_deaths / tb_cases * 100
+
+
+def pqaqc_b03_091():
+    do0, do5, seed, dilution = 8.4, 2.4, 0.2, 25
+    return (do0 - do5 - seed) * dilution
+
+
+def pqaqc_b03_095():
+    points = [(1 / p, 0.20 + 0.90 / p) for p in [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12]]
+    xs = [1 / se for se, _ in points]
+    ys = [y / se for se, y in points]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+    return my - slope * mx
+
+
+def pqaqc_b03_096():
+    observed, expected = 45, 30
+    return observed / expected * 100
+
+
+def pqaqc_b03_097():
+    before, after, true_gain = 20, 45, 0
+    return after - before - true_gain
+
+
+def pqaqc_b03_098():
+    a, c, b, d = 60, 40, 30, 70
+    return a * d / (b * c)
