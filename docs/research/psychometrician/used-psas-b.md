@@ -46,8 +46,31 @@
 - `psas-248`: Positive impression management in child-custody personality profiles
 - `psas-249`: Speeded math test confounding test anxiety with mastery vs untimed power test
 - `psas-250`: Brief cognitive screen (MMSE/MoCA) insufficient alone to diagnose dementia
+- `psas-251`: MMPI-2 / MMPI-3 empirical criterion keying for adult psychopathology
+- `psas-252`: Achievement test measuring acquired school learning
+- `psas-253`: MCMI-IV clinical population base-rate scores (18+)
+- `psas-254`: 16PF 5th Edition (16 primary, 5 global factors, 16+)
+- `psas-255`: Self-Directed Search / Holland RIASEC vocational interests
+- `psas-256`: Panukat ng Ugali at Pagkatao (Enriquez & Guanzon)
+- `psas-257`: WAIS-5 five primary indexes (2024)
 - `psas-258`: Aptitude test (future learning potential) vs achievement test (prior knowledge)
+- `psas-259`: Clarifying the referral question before choosing tests
+- `psas-260`: Maximal-performance vs typical-performance distinction
+- `psas-261`: Culture Fair Intelligence Test as culture-reduced rather than culture-free
+- `psas-262`: BDI-II two-week severity screen vs full MDD diagnostic criteria
+- `psas-263`: Why MBTI is avoided for high-stakes personnel selection
+- `psas-264`: PAI non-overlapping scales advantage
+- `psas-265`: Checking norm currency (Flynn effect / Code VII-D)
+- `psas-266`: Weighing cost, time, and reading level alongside psychometrics
+- `psas-267`: Stanford-Binet 5 routing subtests rationale
 - `psas-268`: Intellectual disability requires adaptive functioning domain alongside IQ
+- `psas-269`: WPPSI-IV age range (2:6–7:7) for 4-year-old preschooler
+- `psas-270`: MMPI-A / MMPI-A-RF (14–18) for 15-year-old adolescent
+- `psas-271`: Neuropsychological screening and memory assessment after head injury
+- `psas-272`: Standardized achievement testing for Grade 8 reading/math gap
+- `psas-273`: Vocational interest + multiple-aptitude battery for Grade 12 major choice
+- `psas-274`: Bender-Gestalt II for visual-motor integration in 10-year-old
+- `psas-275`: NEO-PI-R / NEO-PI-3 for normal-range Big Five facets
 - `psas-312`: Psychometrician assessment plan (Filipino-medium factory applicant: objective personality + depression screen under supervision)
 - `psas-327`: Misentered chronological age (7yo on 8yo norms) depresses standard score
 - `psas-338`: Client sobbing mid-inventory: pause, attend to distress, consult supervisor
