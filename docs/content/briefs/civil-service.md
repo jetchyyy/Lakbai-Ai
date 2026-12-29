@@ -37,6 +37,9 @@ Goal: someone who masters these items is ready for the CSE-PPT (Professional or 
 
 - **No underlining in the app.** Error Recognition items mark parts with brackets and a number in the sentence, e.g. "The list of requirements [1: are posted] [2: on the board] [3: near the entrance]." The options repeat the marked words ("are posted", ...); the options follow the sentence order and the last is always "No error" ("Walang mali" in Filipino); it is the key in about 1 item in 5. These are not shuffled, so spread their keys yourself. Word meaning items put the word in capitals or quotes.
 - **Plain text.** No LaTeX and no `math` unless a fraction or symbol really needs it; write `3/4`, `×`, `÷`, `If P, then Q`.
+- **Wrong options must tempt.** Each one is a real mistake or a common misconception, and the explanation names it. For computed items the named mistake must give exactly that number. "Miscalculates" or "divides 1,300 by 4" (a total found nowhere) is not a reason.
+- **Never point to a choice by place.** The app shuffles choices, so "the last", "the third", "the first three options" become wrong. Quote the words of the choice instead.
+- **Patterns:** no `fill` on an arrow, line or cross (it can't be seen); at most 6 shapes in a group that is not in the center; look at every drawing.
 - **Honest difficulty.** Hard means more reasoning, not trivia: at least three linked steps, two rules at once, or a choice between two close answers. A standard two-step dilution, weighted average or "which law bans X" item is medium. `GINF`: at most 1 item in 10 may ask for a fine or a prison term; prefer situations that apply a rule.
 - **Fairness.** No real living people, parties or current politics. Mix Filipino names and places; do not give jobs or roles by gender.
 - **Word Analogy and Assumptions:** write down the one relation or gap that makes the key right, then try to argue for each wrong option. If you can, rewrite it.

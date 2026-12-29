@@ -174,11 +174,19 @@ function drawShape(s: Sheet, shape: PatternShape, x0: number, y0: number, cellSi
   const rows = Math.ceil(count / cols);
   const subR = baseR * (count <= 2 ? 0.62 : 0.48);
   const step = subR * 2.3;
+  // A big group near an edge moves inward until it is inside the frame.
+  const edge = shape.kind === 'dot' ? Math.max(2.2, subR * 0.45) : subR * 1.1;
+  const inside = (c: number, start: number, n: number) => {
+    const half = ((n - 1) / 2) * step + edge + 2.5;
+    return half * 2 > cellSize ? c : Math.min(Math.max(c, start + half), start + cellSize - half);
+  };
+  const gx = inside(cx, x0, cols);
+  const gy = inside(cy, y0, rows);
   for (let i = 0; i < count; i++) {
     const col = i % cols;
     const row = Math.floor(i / cols);
-    const sx = cx + (col - (cols - 1) / 2) * step;
-    const sy = cy + (row - (rows - 1) / 2) * step;
+    const sx = gx + (col - (cols - 1) / 2) * step;
+    const sy = gy + (row - (rows - 1) / 2) * step;
     drawSingleShape(s, shape, pt(sx, sy), subR);
   }
 }

@@ -135,7 +135,9 @@ function drawBarOrLine(s: Sheet, f: Extract<ChartFigure, { kind: 'bar' | 'line' 
       pts.forEach((p, ci) => {
         drawMarker(s, p, si, color);
         if (f.showValues) {
-          s.label(p.x, p.y - 10, short(sr.values[ci]), { size: 10.5, bare: true, pin: true });
+          // Under the marker when another line passes just above it.
+          const crowded = f.series.some((o, oi) => oi !== si && p.y - Y(o.values[ci]) >= 0 && p.y - Y(o.values[ci]) < 24 && (p.y > Y(o.values[ci]) || oi < si));
+          s.label(p.x, p.y + (crowded ? 13 : -10), short(sr.values[ci]), { size: 10.5, bare: true, pin: true });
         }
       });
     });

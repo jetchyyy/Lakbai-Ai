@@ -774,6 +774,8 @@ function check(f: Figure): string[] {
         need(optional(sh.rotation), 'pattern rotation must be finite');
         need(sh.fill === undefined || FILLS.has(sh.fill), `unknown pattern fill ${sh.fill}`);
         need(sh.count === undefined || (Number.isInteger(sh.count) && sh.count >= 1 && sh.count <= 9), 'pattern count must be 1..9');
+        need(!['arrow', 'line', 'cross'].includes(sh.kind) || !sh.fill || sh.fill === 'none', `no fill on ${sh.kind}: it has no inside, so its fill can't be seen`);
+        need((sh.count ?? 1) <= 6 || (sh.position ?? 'center') === 'center', 'more than 6 shapes only fit in the center');
       };
 
       const checkCell = (cell: PatternCell, allowUnknown: boolean): number => {

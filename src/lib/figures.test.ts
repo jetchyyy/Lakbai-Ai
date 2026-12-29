@@ -104,6 +104,8 @@ describe('figures', () => {
       { type: 'chart', kind: 'pie', slices: [{ label: 'Half', percent: 50 }] },
       { type: 'pattern', sequence: [[{ kind: 'circle' }], [{ kind: 'square' }]], choices: [[{ kind: 'circle' }], [{ kind: 'square' }], [{ kind: 'triangle' }], [{ kind: 'diamond' }]] },
       { type: 'pattern', sequence: [[{ kind: 'circle' }], '?'], choices: [[{ kind: 'square', rotation: 0 }], [{ kind: 'square', rotation: 90 }], [{ kind: 'triangle' }], [{ kind: 'diamond' }]] },
+      { type: 'pattern', sequence: [[{ kind: 'circle' }], '?'], choices: [[{ kind: 'arrow', fill: 'none' }], [{ kind: 'arrow', fill: 'striped' }], [{ kind: 'triangle' }], [{ kind: 'diamond' }]] },
+      { type: 'pattern', sequence: [[{ kind: 'dot', count: 7, position: 'top-left' }], '?'], choices: [[{ kind: 'circle' }], [{ kind: 'square' }], [{ kind: 'triangle' }], [{ kind: 'diamond' }]] },
       { type: 'frame' },
     ] as unknown as Figure[];
     for (const figure of bad) {
