@@ -35,3 +35,11 @@ Log of setups and patterns already used in `numa-a` and `numa-b` to avoid repeat
 - `numa-b02-016`–`020` (Money): 15% of ₱2,400 = ₱360; ₱15,000 -> ₱3,600 in 3y = 8%; ₱1,600 +25% -10% = ₱1,800; 60@₱250 sold 40@₱320 + 20@₱200 = ₱1,800 profit; ₱50k @ 10% comp - ₱20k Y1 = ₱38,500 Y2.
 - `numa-b02-021`–`025` (Work/Rate/Dist): 225 km in 3h45m = 60 km/h; fill 9h drain 18h = 18 h; 90@45 + 90@30 = 36 km/h; 40L 30% + 60L 15% + 20L water = 17.5%; 420 km staggered 7:00@60 & 8:30@50 = 4.5 h.
 - `numa-b02-026`–`030` (Age/Avg/Meas): 3.6 m² = 36,000 cm²; 12@80 + 8@90 = 84; trapezoid (14+22) h=9 -> 162 cm²; 5y ago 3x, +5y 2x -> Bea=15; 50-item +3/-2 score 105 -> 41 correct.
+
+## Mock Board 3 (`b03-numa`)
+- `numa-b03-001`–`005` (Basic Operations): `96 - 42 ÷ 7 × 4 + 4² = 88`; `(5/6 - 3/8) ÷ (11/12) = 1/2`; `>30, ≡2 (mod 5), ≡3 (mod 7) -> 52`; telescoping `(1-1/3)...(1-1/10) = 0.2`; `(a²-b²)/(b-c) = 15/16`.
+- `numa-b03-006`–`010` (Percent/Ratio): 12.5% = 45 -> 40% = 144; 28:12 -> 7:5 (+8 doctors); 60kg 40% + 15kg Cu = 52%; 2:3:4 of ₱90k, Z gives 25% equally -> X=₱25k; 800 (15% unripe) -120R -40U = 87.5% ripe.
+- `numa-b03-011`–`015` (Sequences): `×4` (`2,048`); second-diff `-3` (`50`); alternating `×2-1, +5` (`119`); interleaved `n²` / `+11` (`25`); consecutive prime products (`221`).
+- `numa-b03-016`–`020` (Money): ₱24k @ 5% 18m = ₱1,800; 15% tax net ₱34k -> ₱40k; 50@₱160, 5 damaged, +35% = ₱240/umbrella; ₱18k+₱2k net after 20% fee -> ₱25k; ₱25k 30% vs 20%+12% saves ₱100.
+- `numa-b03-021`–`025` (Work/Rate/Dist): 450 L 1/5 full @ 18 L/m = 20 m; 180m train @ 72 km/h + 220m bridge = 20 s; 6h & 8h - 12h drain 2h then close = 2.0 h; 40L 64% drain 10L twice = 36%; 60 km boat 16±4 = 8.0 h.
+- `numa-b03-026`–`030` (Age/Avg/Meas): 4 consec odd avg 24 -> 27; 6m×4.5m w/ 30cm tiles = 300; m+10 = 2(m-8) -> 26; 24×16 w/ 2m inner walkway = 240 m²; S_15=375, a_1=5 -> a_15=45.

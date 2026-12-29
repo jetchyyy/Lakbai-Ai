@@ -33,3 +33,11 @@ Log of legal rules and scenarios already used in `ginf-a` and `ginf-b` to avoid 
 - `ginf-b02-016`–`020`: RA 6713 public interest; Sec. 5(a) 15-working-day reply; Sec. 7(d) foreign travel grant; Secs. 7(b)+8(A) 26-day SALN + non-agency work; Secs. 8(C)+8(D) commercial SALN ban.
 - `ginf-b02-021`–`025`: UDHR Art. 21 equal suffrage; RA 9262 dating stalking; RA 11054 Shari'ah Courts; RA 10368 1972–1986 vs 1995; RA 9745 Secs. 6+12+13 secret detention + exam + superior.
 - `ginf-b02-026`–`030`: RA 6969 DENR chemical inventory; RA 9003 Sec. 37 open dump ban; RA 10121 DND chair + OCD secretariat; RA 11898 ₱100M + 80% by 2028; RA 11038 ECC vs PAMB + forfeiture.
+
+## Mock Board 3 (`b03-ginf`)
+- `ginf-b03-001`–`005`: Art. III Sec. 22 bill of attainder; Sec. 18(2) involuntary servitude; Secs. 1+9 eminent domain due process & just compensation; Sec. 12 uncounseled confession; Art. IV Sec. 1 1968 election vs 1975 birth.
+- `ginf-b03-006`–`010`: Art. VI Sec. 6 House age 25; Sec. 14 private counsel ban; Sec. 25(2) budget rider; Art. VII Sec. 11 Cabinet/President inability 48h/2/3; Art. VIII Sec. 4(3) division 1-1-1 en banc referral.
+- `ginf-b03-011`–`015`: Art. IX-B Sec. 3 CSC central personnel agency; Sec. 8 double compensation; Art. X Secs. 10–11 city & metro plebiscite; Art. IX-D Secs. 3–4 COA annual report & no exemptions; Art. XI Sec. 8 Ombudsman/Deputy age 40.
+- `ginf-b03-016`–`020`: RA 6713 Sec. 4(A)(e) clear language; Sec. 8(C) 10-yr SALN retention; Secs. 7(b)(3)+7(d) supplier recommendation + loan; Sec. 11(a) admin fine/suspension; Secs. 3(i)+9 non-conflicting shares.
+- `ginf-b03-021`–`025`: UDHR Art. 11 presumption of innocence; RA 9262 Sec. 33 no mediation; RA 11054 Art. V reserved/exclusive powers; RA 9851 Sec. 17 extraterritorial jurisdiction; RA 7610 Sec. 10 child mendicancy.
+- `ginf-b03-026`–`030`: PD 1586 ECC; RA 10121 Secs. 11–12 LDRRMO vs BDRRMC; RA 9147 Sec. 4 PCSD Palawan; RA 8749 Sec. 20 + RA 9003 farm burning vs plastics; RA 9729/10174 PSF community orgs + LCCAP.
