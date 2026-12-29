@@ -2,10 +2,8 @@
 
 
 def pcol_b03_005():
-    pka, ph_low, ph_high = 3.5, 5.5, 7.5
-    ratio_low = 10 ** (ph_low - pka)
-    ratio_high = 10 ** (ph_high - pka)
-    return ratio_high / ratio_low
+    ec50, n, f = 4, 2, 0.90
+    return ec50 * (f / (1 - f)) ** (1 / n)
 
 
 def pcol_b03_006():
@@ -19,18 +17,18 @@ def pcol_b03_007():
 
 
 def pcol_b03_013():
-    cl, t_half = 6.0, 4.62
-    return cl / (0.693 / t_half)
+    renal, metabolic, remaining = 0.25, 0.75, 0.5
+    return 1 / (renal + metabolic * remaining)
 
 
 def pcol_b03_014():
-    f, vd, c = 0.75, 30, 10
-    return c * vd / f
+    bound_before, bound_after = 0.99, 0.97
+    return (1 - bound_after) / (1 - bound_before)
 
 
 def pcol_b03_015():
-    r1, c1, c2 = 120, 15, 20
-    return r1 * c2 / c1
+    ka, ke, ln6 = 1.2, 0.20, 1.792
+    return ln6 / (ka - ke)
 
 
 def pcol_b03_018():
@@ -64,8 +62,8 @@ def pcol_b03_022():
 
 
 def pcol_b03_031():
-    weight, dose, mg, ml = 70, 0.1, 4, 250
-    return dose * weight * 60 / (mg * 1000 / ml)
+    map_, cvp, hr, sv_ml = 70, 10, 100, 60
+    return 80 * (map_ - cvp) / (hr * sv_ml / 1000)
 
 
 def pcol_b03_038():
@@ -74,8 +72,8 @@ def pcol_b03_038():
 
 
 def pcol_b03_049():
-    patch, ref_patch, ref_morphine, cut = 50, 25, 60, 0.25
-    return patch / ref_patch * ref_morphine * (1 - cut)
+    mac_sevo, mac_n2o, n2o, target = 2.0, 104, 52, 1.3
+    return (target - n2o / mac_n2o) * mac_sevo
 
 
 def pcol_b03_050():
