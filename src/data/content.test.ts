@@ -98,7 +98,7 @@ describe('topic tags', () => {
 const CSE_CODES = new Set<string>(ALL_TRACKS.cse.subjects);
 
 /** LET and Civil subjects: many topics each, so lower per-topic minimums. */
-const WIDE_CODES = new Set<string>([...ALL_TRACKS.let.subjects, ...ALL_TRACKS.civil.subjects, ...ALL_TRACKS.ree.subjects, ...ALL_TRACKS.rme.subjects, ...ALL_TRACKS.mech.subjects, ...ALL_TRACKS.phle.subjects, ...ALL_TRACKS.cse.subjects]);
+const WIDE_CODES = new Set<string>([...ALL_TRACKS.let.subjects, ...ALL_TRACKS.civil.subjects, ...ALL_TRACKS.ree.subjects, ...ALL_TRACKS.rme.subjects, ...ALL_TRACKS.mech.subjects, ...ALL_TRACKS.phle.subjects, ...ALL_TRACKS.cse.subjects, ...ALL_TRACKS.pmle.subjects]);
 
 describe('per-topic play', () => {
   const subjects = (subjectsRaw as { code: string; coverage: string[] }[]).filter((s) => LIVE.includes(s.code));

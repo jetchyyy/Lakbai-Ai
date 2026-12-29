@@ -71,6 +71,9 @@ export const nextMechanicalSittings = (now = new Date()) => nextTwoSittings([1, 
 /** The next two Pharmacist Licensure Exam sittings (April and October) after `now`. */
 export const nextPharmacySittings = (now = new Date()) => nextTwoSittings([3, 9], now);
 
+/** The next two Psychometricians Licensure Exam sittings (held once a year, in August) after `now`. */
+export const nextPsychometricianSittings = (now = new Date()) => nextTwoSittings([7], now);
+
 /** The next two Civil Service Exam (paper and pencil) sittings, March and August, after `now`. */
 export const nextCseSittings = (now = new Date()) => nextTwoSittings([2, 7], now);
 

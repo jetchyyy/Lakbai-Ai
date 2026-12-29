@@ -160,3 +160,42 @@ describe('cse (Civil Service Exam) track', () => {
     expect(trackOf('cse').id).toBe(shipped ? 'cse' : 'cpa');
   });
 });
+
+describe('pmle (Psychometricians Licensure Exam) track', () => {
+  const quizFiles = Object.keys(import.meta.glob('../data/quizzes/*.json'));
+  const shipped = ['devp', 'abnp', 'iops', 'psas'].every((c) => quizFiles.includes(`../data/quizzes/${c}.json`));
+
+  it('has the four subjects, scientific calculator, weights and pass rule', () => {
+    const t = ALL_TRACKS.pmle;
+    expect([t.name, t.short, t.issuer, t.calculator, t.splitsQuestionTypes]).toEqual(['Psychometricians Licensure Exam', 'PmLE', 'PRC Board of Psychology', 'scientific', false]);
+    expect(t.subjects).toEqual(['DEVP', 'ABNP', 'IOPS', 'PSAS']);
+    expect(t.mock).toMatchObject({
+      papers: { DEVP: 100, ABNP: 100, IOPS: 100, PSAS: 130 },
+      paperMinutes: { DEVP: 180, ABNP: 180, IOPS: 180, PSAS: 180 },
+      weights: { DEVP: 20, ABNP: 20, IOPS: 20, PSAS: 40 },
+      passing: 75,
+      minPaper: 60,
+    });
+    expect(isHealthcareTrack('pmle')).toBe(true);
+    expect(isNonAccountingTrack('pmle')).toBe(true);
+    for (const code of t.subjects) expect(trackOfSubject(code).id).toBe('pmle');
+  });
+
+  it('is gated, and shows with the flag only once its content has shipped', () => {
+    expect(tracksFor(null).some((t) => t.id === 'pmle')).toBe(false);
+    expect(tracksFor({ nursing: true, pharmacy: true }).some((t) => t.id === 'pmle')).toBe(false);
+    expect(tracksFor({ nursing: false, psychometrician: true }).some((t) => t.id === 'pmle')).toBe(shipped);
+    expect(trackOf('pmle').id).toBe(shipped ? 'pmle' : 'cpa');
+  });
+});
+
+describe('psychometrician migration', () => {
+  const sql = Object.values(import.meta.glob<string>('../../supabase/migrations/20261231000000_psychometrician_track.sql', { query: '?raw', import: 'default', eager: true }))[0];
+
+  it('adds pmle and keeps the earlier licenses and flags', () => {
+    for (const t of ['nle', 'nclex', 'let', 'civil', 'ree', 'rme', 'mech', 'phle', 'cse', 'pmle']) expect(sql).toContain(`'${t}'`);
+    for (const f of ['nursing', 'nclex', 'let', 'civil', 'electrical', 'mechanical', 'pharmacy', 'civil-service', 'psychometrician']) expect(sql).toContain(`'${f}'`);
+    expect(sql).toContain("('psychometrician_enabled', false) on conflict");
+    for (const f of ['pharmacy', 'civil_service', 'psychometrician']) expect(sql).toContain(`can_use_${f}(old.early_access, old.role)`);
+  });
+});

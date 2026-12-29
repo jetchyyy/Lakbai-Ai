@@ -85,6 +85,7 @@ const UsersPage: React.FC = () => {
           <option value="accounting">All accounting</option>
           <option value="nursing">All nursing</option>
           <option value="pharmacy">All pharmacy</option>
+          <option value="psychology">All psychology</option>
           <option value="teaching">All teaching</option>
           <option value="engineering">All engineering</option>
           <option value="government">All government</option>

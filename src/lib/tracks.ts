@@ -228,6 +228,25 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
       weights: { PCHEM: 20, PCOG: 15, PPRAC: 17.5, PCOL: 15, PCEUT: 17.5, PQAQC: 15 },
     },
   },
+  // Items, hours, weights and pass rule: docs/research/psychometrician/overview.md (RA 10029 Sec. 18).
+  pmle: {
+    id: 'pmle',
+    name: 'Psychometricians Licensure Exam',
+    short: 'PmLE',
+    issuer: 'PRC Board of Psychology',
+    subjects: ['DEVP', 'ABNP', 'IOPS', 'PSAS'],
+    calculator: 'scientific',
+    splitsQuestionTypes: false,
+    mock: {
+      items: 100,
+      minutes: 180,
+      paperMinutes: { DEVP: 180, ABNP: 180, IOPS: 180, PSAS: 180 },
+      passing: 75,
+      minPaper: 60,
+      papers: { DEVP: 100, ABNP: 100, IOPS: 100, PSAS: 130 },
+      weights: { DEVP: 20, ABNP: 20, IOPS: 20, PSAS: 40 },
+    },
+  },
   // Lists all five subtests; trackForProfile narrows them (and the mock numbers) to the person's level.
   cse: {
     id: 'cse',
@@ -242,7 +261,7 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService', pmle: 'psychometrician' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));

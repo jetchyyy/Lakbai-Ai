@@ -13,11 +13,11 @@ const makeTrack = (id: Track['id'], name: string): Track => ({
 
 describe('groupTracks', () => {
   it('groups accounting tracks separately from healthcare when both are present', () => {
-    const tracks = [makeTrack('cpa', 'CPA'), makeTrack('ctt', 'CTT'), makeTrack('nle', 'NLE'), makeTrack('phle', 'PhLE')];
+    const tracks = [makeTrack('cpa', 'CPA'), makeTrack('ctt', 'CTT'), makeTrack('nle', 'NLE'), makeTrack('phle', 'PhLE'), makeTrack('pmle', 'PmLE')];
     const groups = groupTracks(tracks);
     expect(groups.map((g) => ({ id: g.id, label: g.label, ids: g.tracks.map((t) => t.id) }))).toEqual([
       { id: 'accounting', label: 'Accounting', ids: ['cpa', 'ctt'] },
-      { id: 'healthcare', label: 'Healthcare', ids: ['nle', 'phle'] },
+      { id: 'healthcare', label: 'Healthcare', ids: ['nle', 'phle', 'pmle'] },
     ]);
   });
 
