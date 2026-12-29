@@ -208,4 +208,27 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-203: Middle adulthood empty nest vs late adulthood widowhood/isolation
 - devp-204: Continuity theory vs activity theory in retirement (Victor vs Noel)
 - devp-205: Carstensen socioemotional selectivity vs involuntary social isolation (Rosa vs Pedro)
+- devp-206: Childhood separation anxiety (7yo) vs adolescent suicide warning signs (16yo)
+- devp-207: Middle adulthood normative health (50yo Gina) vs late-life chronic illness (82yo mother)
+- devp-208: Baltes SOC (75yo Leo 5K) vs Carstensen socioemotional selectivity (Cora)
+- devp-209: Childhood caregiver neglect (6yo) vs adolescent peer risk-taking (15yo binge drinking)
+- devp-210: Early adulthood work/intimacy (26yo Mateo) vs late-life cognitive slowing/life review
+- devp-211: Worden four tasks of mourning
+- devp-212: Stroebe & Schut dual process model (loss vs restoration oscillation)
+- devp-213: Bowlby & Parkes four phases of grief
+- devp-214: Kübler-Ross stages (dying patients, not fixed/universal)
+- devp-215: Typical acute grief vs prolonged/complicated grief
 - devp-216: Early milestone sequence (social smile, sit without support, first words, two-word)
+- devp-217: Gross motor sequence (lift head, roll, sit without support, crawl)
+- devp-218: Pincer grasp fine-motor milestone (~8-10 mo)
+- devp-219: Early language sequence (cooing, canonical babbling, first words, two-word)
+- devp-220: Stranger wariness & separation anxiety (second half of first year)
+- devp-221: Mirror self-recognition (~18-24 months)
+- devp-222: Parten play sequence (solitary, parallel, associative, cooperative)
+- devp-223: Parten parallel vs associative play
+- devp-224: False-belief task / theory of mind (~4 years)
+- devp-225: Middle childhood milestones (conservation, reading fluency, best friendships)
+- devp-226: Puberty primary vs secondary sex characteristics
+- devp-227: Early adulthood physical strength & reaction-speed peak
+- devp-228: Middle adulthood presbyopia & menopause
+- devp-229: Late adulthood slower processing, wisdom & life review
