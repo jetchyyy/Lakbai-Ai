@@ -66,3 +66,25 @@ def pqaqc_b03_073():
     f = sum(unk) / 3 - sum(std) / 3
     e = ((std[2] - std[0]) + (unk[2] - unk[0])) / 4
     return 100 * 10 ** (f / e * math.log10(2))
+
+
+def pqaqc_b03_083():
+    rna_day = 10
+    (d0, s0), (d1, s1), cutoff = (22, 0.6), (26, 1.4), 1.0
+    ab_day = d0 + (cutoff - s0) * (d1 - d0) / (s1 - s0)
+    return ab_day - rna_day
+
+
+def pqaqc_b03_084():
+    acute, fold = 320, 2 ** 2
+    return acute * fold
+
+
+def pqaqc_b03_085():
+    titer, cutoff, half_life = 256, 16, 21
+    return math.log2(titer / cutoff) * half_life
+
+
+def pqaqc_b03_086():
+    count, volume = 180, 40
+    return count / volume
