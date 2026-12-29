@@ -11,3 +11,12 @@ Items below were found in secondary/regulatory summaries or older issuances, or 
 | **Code of Ethics (BoP Res. No. 23, s. 2021)** | Full text of individual articles/sections was not read from PRC; only legal basis (RA 10918 Sec. 8(g)) and core principles were verified. |
 | **FDA LTO & CPR Validity (AO 2020-0017 vs AO 2024-0015)** | Confirm exact LTO and CPR validity periods expected on current PhLE items (initial vs renewal; 3 vs 5 vs 6 years depending on product/establishment size). |
 | **DOH AO 62, s. 1989 Sec. 4.5 (Impossible Rx)** | *Del Rosario v. Bengzon* (G.R. No. 88265) quotes 4.5.1–4.5.3; some reviewers add "drug not registered with BFAD/FDA" as 4.5.4. Confirm against original AO 62 text. |
+
+## Mock Board 3 questions to read first
+
+The checkers settled every key but asked for a pharmacist's eye on these.
+
+- Half `b03-pcog-a` (pcog-b03-001 to 050): a blind solve matched all 50 keys, but the examiner's read (drawings, setups, sources) was not finished.
+- pcog-b03: 061, 070, 087.
+- pchem-b03: 061, 065, 067, 071, 093.
+- pcol-b03: 063, 076, 086, 091, 092, 096.
