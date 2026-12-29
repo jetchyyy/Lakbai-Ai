@@ -3,7 +3,7 @@ import { loadSubjects as loadAllSubjects } from '../data/content';
 import { SUBJECT_CODES as ALL_SUBJECT_CODES } from '../types';
 
 beforeAll(() => loadAllSubjects(ALL_SUBJECT_CODES));
-import { buildCasePaper, buildMockPaper, buildSituationPaper, paperMinutesFor, papersFor, situationQuotas } from './mockExam';
+import { buildCasePaper, buildMockPaper, buildSectionPaper, buildSituationPaper, paperMinutesFor, papersFor, situationQuotas } from './mockExam';
 import type { Question, Situation } from '../types';
 import { getPool } from '../data/questionBank';
 import { ALL_TRACKS, trackOf } from './tracks';
@@ -207,5 +207,32 @@ describe('LET mock exam config and per-paper timing', () => {
       LPE: 150,
       LTVT: 100,
     });
+  });
+});
+
+describe('mixed mock paper (Civil Service)', () => {
+  const pool = (code: string, n: number): Question[] =>
+    Array.from({ length: n }, (_, i) => ({
+      id: `${code}-${i}`,
+      question: 'q',
+      options: ['a', 'b', 'c', 'd'],
+      answer: 0,
+      explanation: 'e',
+      difficulty: 'easy',
+      topic: 't',
+      reference: 'r',
+      category: 'theory',
+    }));
+
+  it('keeps the subtests in order, with their counts', () => {
+    const paper = buildSectionPaper([{ pool: pool('verb', 60), items: 45 }, { pool: pool('numa', 40), items: 30 }]);
+    expect(paper).toHaveLength(75);
+    expect(paper.slice(0, 45).every((q) => q.id.startsWith('verb-'))).toBe(true);
+    expect(paper.slice(45).every((q) => q.id.startsWith('numa-'))).toBe(true);
+    expect(new Set(paper.map((q) => q.id)).size).toBe(75);
+  });
+
+  it('gives a shorter paper from a short bank', () => {
+    expect(buildSectionPaper([{ pool: pool('verb', 3), items: 45 }, { pool: [], items: 30 }])).toHaveLength(3);
   });
 });

@@ -31,6 +31,8 @@ export interface PaperProgress {
   /** Correct items, set when the paper is finished. */
   score?: number;
   total?: number;
+  /** Score per subtest, for papers that mix subtests (Civil Service). */
+  parts?: Record<string, { score: number; total: number }>;
 }
 
 /** Saved progress: board number → paper → progress. Stored in localStorage and synced to the account. */

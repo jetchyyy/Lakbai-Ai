@@ -20,6 +20,12 @@ import { AVAILABLE_LET_BOARDS, loadLetPaper } from '../data/mockBoards/let';
 import { availableEngineeringBoards, loadEngineeringPaper } from '../data/mockBoards/engineering';
 import { availablePharmacyBoards, loadPharmacyPaper } from '../data/mockBoards/pharmacy';
 import { loadSubjects } from '../data/content';
+import { availableCseBoards, loadCsePaper } from '../data/mockBoards/cse';
+import { CSE_ESTIMATE_NOTE, cseLevelOf } from '../lib/civilService';
+import { CSE_BOARD_COUNT, civilServiceBoards, subtestScores, type CseProgress } from '../lib/civilServiceBoards';
+import { useProfile } from '../lib/profile';
+import { subjectOf } from '../data/questionBank';
+import { SubtestBreakdown } from '../components/quiz/SubtestBreakdown';
 import { QUESTIONS_BY_SUBJECT } from '../data/questionBank';
 import {
   BOARD_COUNT,
@@ -81,6 +87,8 @@ const TIER_LABEL = { 1: 'Standard', 2: 'Harder', 3: 'Hardest' } as const;
 const SUBJECT_NAMES = Object.fromEntries((subjectsData as { code: string; name: string }[]).map((s) => [s.code, s.name]));
 
 const formatHours = (seconds: number): string => {
+  // Odd lengths like 3 h 10 min (Civil Service) read better than a decimal.
+  if (seconds % 1800) return `${Math.floor(seconds / 3600)} h ${Math.round((seconds % 3600) / 60)} min`;
   const h = seconds / 3600;
   return `${h} ${h === 1 ? 'hour' : 'hours'}`;
 };
@@ -101,13 +109,14 @@ function itemsOf(data: Situation[]): BoardItem[] {
   return data.flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
 }
 
-/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET, Pharmacy and engineering mock boards. */
+/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET, Pharmacy, engineering and Civil Service mock boards. */
 export const MockBoards: React.FC = () => {
   const track = useTrack();
   const { board, paper } = useParams();
   // key: switching between engineering licenses must not carry one license's saved boards into another
   if (isEngineeringBoardId(track.id)) return <EngineeringMockBoards key={track.id} id={track.id} board={board} paper={paper} />;
   if (track.id === 'phle') return <PharmacyMockBoards board={board} paper={paper} />;
+  if (track.id === 'cse') return <CivilServiceMockBoards board={board} paper={paper} />;
   if (track.id === 'let') return <LetMockBoards track={track} board={board} paper={paper} />;
   if (track.id !== 'nle') return <Navigate to="/mock-exam" replace />;
   return <NleMockBoards board={board} paper={paper} />;
@@ -369,6 +378,76 @@ const PharmacyMockBoards: React.FC<{ board?: string; paper?: string }> = ({ boar
   );
 };
 
+const CivilServiceMockBoards: React.FC<{ board?: string; paper?: string }> = ({ board, paper }) => {
+  const isPro = useIsPro();
+  const navigate = useNavigate();
+  const { profile } = useProfile();
+  const level = cseLevelOf(profile?.cseLevel);
+  const boards = useMemo(() => civilServiceBoards(level), [level]);
+  const available = useMemo(() => availableCseBoards(boards.subjects), [boards]);
+  const [progress, setProgress] = useLocalStorage<CseProgress>(boards.storageKey, {});
+  const n = Number(board);
+  const paperName = `${boards.levelName} paper`;
+  const lockOf = (b: number) => boards.lock(progress, b, { isPro, available });
+
+  if (!board) {
+    return (
+      <BoardList
+        boardCount={CSE_BOARD_COUNT}
+        levelLabel={`${boards.levelName} level`}
+        notice={
+          available.length === 0
+            ? 'The mock boards are coming soon. We are still writing and checking them. Practice questions are a good place to start while you wait.'
+            : undefined
+        }
+        description={`${CSE_BOARD_COUNT} full Civil Service Exam mock boards, one sitting each: ${boards.subjects.map((s) => SUBJECT_NAMES[s]).join(', ')}. Finish a board to open the next one. ${CSE_ESTIMATE_NOTE}`}
+        ruleText={`You pass at ${boards.passing}% or higher.`}
+        progress={progress}
+        papers={[boards.paper]}
+        getLock={lockOf}
+        getResult={(b) => boards.result(progress[b])}
+        isDone={(b) => boards.done(progress, b)}
+        getNext={() => paperName}
+        cardMeta={(b) => `${TIER_LABEL[boards.tier(b)]} · ${boards.totalItems} items · ${formatHours(boards.seconds)}${b === 1 ? ' · Free' : ''}`}
+        footer={
+          <Button variant="secondary" className="mt-6" onClick={() => navigate('/mock-exam')}>
+            Quick mock: one freshly shuffled paper
+          </Button>
+        }
+      />
+    );
+  }
+
+  if (!Number.isInteger(n) || n < 1 || n > CSE_BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
+  const code = paper?.toUpperCase();
+  if (paper && code !== boards.paper) return <Navigate to={`/mock-boards/${n}`} replace />;
+
+  return (
+    <BoardGate
+      // key: a level change must not keep the other level's items on screen
+      key={level}
+      board={n}
+      boardCount={CSE_BOARD_COUNT}
+      nextAvailable={available.includes(n + 1)}
+      paper={code}
+      paperName={paperName}
+      mixed
+      lock={lockOf(n)}
+      progress={progress}
+      setProgress={setProgress as React.Dispatch<React.SetStateAction<AnyProgress>>}
+      loadItems={(b) => loadCsePaper(b, boards.subjects)}
+      nextPaper={boards.nextPaper(progress, n)}
+      boardDone={boards.done(progress, n)}
+      result={boards.result(progress[n])}
+      passAverage={boards.passing}
+      passMinimum={boards.passing}
+      overviewSubtitle={`${boards.levelName} level · ${TIER_LABEL[boards.tier(n)]} difficulty · one sitting. Answers are shown only after you submit the paper.`}
+      sections={[{ papers: [{ code: boards.paper, label: paperName, items: boards.totalItems, seconds: boards.seconds }] }]}
+      paperSeconds={() => boards.seconds}
+    />
+  );
+};
+
 interface BoardListProps {
   boardCount: number;
   levelLabel?: string;
@@ -382,6 +461,7 @@ interface BoardListProps {
   isDone: (board: number) => boolean;
   getNext: (board: number) => string | null;
   cardMeta: (board: number) => string;
+  footer?: React.ReactNode;
 }
 
 const BoardList: React.FC<BoardListProps> = ({
@@ -397,6 +477,7 @@ const BoardList: React.FC<BoardListProps> = ({
   isDone,
   getNext,
   cardMeta,
+  footer,
 }) => {
   const navigate = useNavigate();
   return (
@@ -466,6 +547,7 @@ const BoardList: React.FC<BoardListProps> = ({
           );
         })}
       </div>
+      {footer}
     </PageWrapper>
   );
 };
@@ -498,6 +580,10 @@ interface BoardGateProps {
   paperSeconds: (paper: string) => number;
   dayLabel?: (paper: string) => string;
   hasSituations?: boolean;
+  /** Shown instead of the paper code. */
+  paperName?: string;
+  /** One paper mixes subtests (Civil Service): scored per subtest, no per-paper minimum. */
+  mixed?: boolean;
 }
 
 /** Checks the board can be opened, then shows the overview, or loads one paper and shows it. */
@@ -522,6 +608,8 @@ const BoardGate: React.FC<BoardGateProps> = ({
   paperSeconds,
   dayLabel,
   hasSituations,
+  paperName,
+  mixed,
 }) => {
   const [items, setItems] = useState<BoardItem[] | null>(null);
   const [error, setError] = useState(false);
@@ -575,6 +663,7 @@ const BoardGate: React.FC<BoardGateProps> = ({
         subtitle={overviewSubtitle}
         sections={sections}
         day1Banner={day1Banner}
+        mixed={mixed}
       />
     );
   }
@@ -582,14 +671,14 @@ const BoardGate: React.FC<BoardGateProps> = ({
     return (
       <PageWrapper>
         <div className="flex items-center justify-center min-h-[400px]">
-          <p className="text-sm text-slate-400 font-bold animate-pulse">Loading Board {board} {paper}...</p>
+          <p className="text-sm text-slate-400 font-bold animate-pulse">Loading Board {board} {paperName ?? paper}...</p>
         </div>
       </PageWrapper>
     );
   }
   const p = progress[board]?.[paper];
   if (paperDone(p)) {
-    return <PaperReview board={board} paper={paper} items={items} progress={p!} passMinimum={passMinimum} />;
+    return <PaperReview board={board} paper={paperName ?? paper} items={items} progress={p!} passMinimum={passMinimum} mixed={mixed} />;
   }
   // Papers go in order, like the real exam.
   if (next !== paper) return <Navigate to={`/mock-boards/${board}`} replace />;
@@ -598,6 +687,8 @@ const BoardGate: React.FC<BoardGateProps> = ({
       key={`${board}-${paper}`}
       board={board}
       paper={paper}
+      paperName={paperName}
+      mixed={mixed}
       dayLabel={dayLabel?.(paper)}
       items={items}
       paperSeconds={paperSeconds(paper)}
@@ -624,6 +715,7 @@ interface BoardOverviewProps {
   subtitle: string;
   sections: OverviewSection[];
   day1Banner?: { title: string; body: string };
+  mixed?: boolean;
 }
 
 const BoardOverview: React.FC<BoardOverviewProps> = ({
@@ -639,9 +731,11 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
   subtitle,
   sections,
   day1Banner,
+  mixed,
 }) => {
   const navigate = useNavigate();
   const papers = progress[board];
+  const parts = mixed ? papers?.[sections[0].papers[0].code]?.parts : undefined;
 
   return (
     <PageWrapper>
@@ -655,10 +749,12 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
             {result.passed ? <CheckCircle2 className="w-8 h-8 text-emerald-500" /> : <XCircle className="w-8 h-8 text-red-500" />}
             <div>
               <p className="font-display font-bold text-lg text-slate-900 dark:text-slate-50">
-                {result.passed ? 'Passed' : 'Not passed'} · {result.average}% {weights ? 'weighted average' : 'average'}
+                {result.passed ? 'Passed' : 'Not passed'} · {result.average}% {mixed ? 'score' : weights ? 'weighted average' : 'average'}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {result.passed
+                {mixed
+                  ? `The passing mark is ${passAverage}%.`
+                  : result.passed
                   ? `${weights ? 'Weighted average' : 'Average'} of ${passAverage}% or more and every paper at ${passMinimum}% or more.`
                   : [
                       result.average < passAverage ? `Your ${weights ? 'weighted ' : ''}average is below ${passAverage}%.` : null,
@@ -685,6 +781,8 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
           )}
         </Card>
       )}
+
+      {parts && <SubtestBreakdown parts={parts} />}
 
       {day1Banner && (
         <Card className="mt-6 p-5 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40">
@@ -754,6 +852,8 @@ interface PaperSessionProps {
   items: BoardItem[];
   paperSeconds: number;
   hasSituations?: boolean;
+  paperName?: string;
+  mixed?: boolean;
   progress?: PaperProgress;
   onSave: (next: PaperProgress) => void;
 }
@@ -765,9 +865,13 @@ const PaperSession: React.FC<PaperSessionProps> = ({
   items,
   paperSeconds,
   hasSituations,
+  paperName = paper,
+  mixed,
   progress: p,
   onSave,
 }) => {
+  // A mixed paper's items belong to their own subtests, not to the paper.
+  const subjectFor = (q: BoardItem) => (mixed ? subjectOf(q.id) : (paper as SubjectCode));
   const navigate = useNavigate();
   const [idx, setIdx] = useState(0);
   const [confirming, setConfirming] = useState(false);
@@ -776,11 +880,12 @@ const PaperSession: React.FC<PaperSessionProps> = ({
   const finish = (current: PaperProgress) => {
     const score = items.reduce((a, q, i) => a + (isCorrectAnswer(q, current.answers[i]) ? 1 : 0), 0);
     const answered = Object.keys(current.answers).length;
-    onSave({ ...current, finishedAt: Date.now(), score, total: items.length });
+    const parts = mixed ? subtestScores(items, (q, i) => isCorrectAnswer(q, current.answers[i])) : undefined;
+    onSave({ ...current, finishedAt: Date.now(), score, total: items.length, ...(parts ? { parts } : {}) });
     logMistakes(
       items.flatMap((q, i) => {
         const chosen = current.answers[i];
-        return chosen !== undefined && !isCorrectAnswer(q, chosen) ? [{ questionId: q.id, subjectCode: paper, userAnswer: chosen }] : [];
+        return chosen !== undefined && !isCorrectAnswer(q, chosen) ? [{ questionId: q.id, subjectCode: subjectFor(q), userAnswer: chosen }] : [];
       }),
     );
     if (answered > 0) {
@@ -799,7 +904,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
           return [
             {
               type: 'answer' as const,
-              subject: paper as SubjectCode,
+              subject: subjectFor(q),
               category: q.category ?? 'theory',
               correct,
               combo,
@@ -831,7 +936,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
         <Card className="max-w-lg mx-auto p-6 md:p-8 text-center border-t-8 border-t-blue-600">
           <Clock className="w-10 h-10 text-blue-600 mx-auto mb-3" />
           <h1 className="font-display font-bold text-xl text-slate-900 dark:text-slate-50">
-            Board {board} · {paper}
+            Board {board} · {paperName}
             {dayLabel ? ` · ${dayLabel}` : ''}
           </h1>
           <ul className="text-sm text-slate-600 dark:text-slate-300 mt-4 space-y-2 text-left">
@@ -843,7 +948,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
             <li>· When time runs out, the paper is submitted for you.</li>
           </ul>
           <Button className="mt-6" fullWidth onClick={() => onSave({ answers: {}, startedAt: Date.now() })}>
-            Start {paper}
+            Start {paperName}
           </Button>
         </Card>
       </PageWrapper>
@@ -872,7 +977,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
       <PageWrapper>
         <Card className="max-w-md w-full mx-auto p-6 md:p-8 text-center border-t-8 border-t-blue-600">
           <AlertCircle className="w-12 h-12 text-blue-600 mx-auto mb-4" />
-          <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">Submit {paper}?</h3>
+          <h3 className="font-display font-bold text-lg text-slate-800 dark:text-slate-100 mb-2">Submit {paperName}?</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
             You answered {answeredCount} of {items.length} items.
             {answeredCount < items.length && ` ${items.length - answeredCount} are still blank and will count as wrong.`} You can't
@@ -918,6 +1023,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
           <Card className="p-6">
             <span className="inline-block mb-4 text-[10px] font-extrabold px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400">
               ITEM {idx + 1} OF {items.length}
+              {mixed && ` · ${SUBJECT_NAMES[subjectOf(q.id)]}`}
             </span>
             <QuestionStem
               text={q.question}
@@ -962,7 +1068,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
             </Button>
             {idx === items.length - 1 ? (
               <Button variant="success" onClick={() => setConfirming(true)}>
-                Submit {paper} <CheckCircle2 className="w-4 h-4 ml-1.5" />
+                Submit {paperName} <CheckCircle2 className="w-4 h-4 ml-1.5" />
               </Button>
             ) : (
               <Button onClick={() => setIdx(idx + 1)}>
@@ -1006,7 +1112,7 @@ const PaperSession: React.FC<PaperSessionProps> = ({
               onClick={() => setConfirming(true)}
               className="mt-6 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
             >
-              Submit {paper}
+              Submit {paperName}
             </Button>
           </Card>
         </div>
@@ -1021,10 +1127,11 @@ interface PaperReviewProps {
   items: BoardItem[];
   progress: PaperProgress;
   passMinimum: number;
+  mixed?: boolean;
 }
 
 /** After a paper: every item with your answer, the key and the explanation. */
-const PaperReview: React.FC<PaperReviewProps> = ({ board, paper, items, progress: p, passMinimum }) => {
+const PaperReview: React.FC<PaperReviewProps> = ({ board, paper, items, progress: p, passMinimum, mixed }) => {
   const [wrongOnly, setWrongOnly] = useState(false);
   const shown = items
     .map((q, i) => ({ q, i, correct: isCorrectAnswer(q, p.answers[i]) }))
@@ -1047,6 +1154,7 @@ const PaperReview: React.FC<PaperReviewProps> = ({ board, paper, items, progress
           <input type="checkbox" checked={wrongOnly} onChange={(e) => setWrongOnly(e.target.checked)} /> Show only wrong or blank items
         </label>
       </div>
+      {mixed && <SubtestBreakdown parts={subtestScores(items, (q, i) => isCorrectAnswer(q, p.answers[i]))} />}
       <div className="mt-6 space-y-4">
         {shown.map(({ q, i, correct }) => {
           const correctSet = correctIndexes(q);

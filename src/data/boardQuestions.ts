@@ -5,6 +5,7 @@ import { trackOfSubject } from '../lib/tracks';
 import type { Question, SubjectCode } from '../types';
 import { boardItems } from './boardItems';
 import { loadPaper } from './mockBoards';
+import { loadCseSubtest } from './mockBoards/cse';
 import { loadEngineeringPaper } from './mockBoards/engineering';
 import { loadLetPaper } from './mockBoards/let';
 import { loadPharmacyPaper } from './mockBoards/pharmacy';
@@ -15,6 +16,8 @@ function loadPaperOf(paper: SubjectCode, board: number): Promise<Question[]> {
   const track = trackOfSubject(paper).id;
   if (isEngineeringBoardId(track)) return loadEngineeringPaper(track, board, paper);
   if (track === 'phle') return loadPharmacyPaper(board, paper);
+  // Civil Service ids carry the subtest (verb-b01-001), whichever level sat it.
+  if (track === 'cse') return loadCseSubtest(board, paper);
   if (track === 'let') return loadLetPaper(board, paper as LetCorePaper);
   return loadPaper(board, paper as BoardPaper).then((sits) => sits.flatMap((s) => s.questions.map((q) => ({ ...q, situation: s.text }))));
 }

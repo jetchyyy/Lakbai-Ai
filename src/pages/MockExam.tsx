@@ -13,12 +13,15 @@ import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useQuiz } from '../hooks/useQuiz';
 import { useFreeLimits } from '../lib/plan';
 import nleBlueprint from '../data/nursing/nleBlueprint.json';
-import { buildCasePaper, buildMockPaper, buildSituationPaper, paperMinutesFor, papersFor, type MixedItem } from '../lib/mockExam';
-import { OPTION_LETTERS, isPicked, isSata } from '../lib/sata';
+import { buildCasePaper, buildMockPaper, buildSectionPaper, buildSituationPaper, paperMinutesFor, papersFor, type MixedItem } from '../lib/mockExam';
+import { OPTION_LETTERS, isCorrectAnswer, isPicked, isSata } from '../lib/sata';
 import { Question, SubjectCode } from '../types';
 import subjectsData from '../data/subjects.json';
 
-import { getPool } from '../data/questionBank';
+import { CSE_ESTIMATE_NOTE } from '../lib/civilService';
+import { subtestScores } from '../lib/civilServiceBoards';
+import { SubtestBreakdown } from '../components/quiz/SubtestBreakdown';
+import { getPool, subjectOf } from '../data/questionBank';
 import { situationsOf } from '../data/content';
 import { useTrack } from '../lib/tracks';
 import { QuestionStem } from '../components/quiz/QuestionStem';
@@ -156,7 +159,10 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
     // Situational boards (NLE): 20 situations x 5 items, when the paper has enough situations.
     const situations = subject && mock.situations ? situationsOf([subject]) : [];
     // Mixed paper (NCLEX-RN): case studies spread among standalone items from every subject, SATA included.
-    const paper = subject && mock.situations && situations.length >= mock.situations
+    // Civil Service: one mixed paper, a set number of items per subtest.
+    const paper = mock.sections
+      ? buildSectionPaper(track.subjects.map((s) => ({ pool: getPool(s, 'all', null, undefined, true), items: mock.sections![s] ?? 0 })))
+      : subject && mock.situations && situations.length >= mock.situations
       ? buildSituationPaper(situations, mock.situations, NLE_BLUEPRINT[subject])
       : subject
         ? buildMockPaper(getPool(subject, 'all', null, undefined, true), mock.papers?.[subject] ?? mock.items)
@@ -247,6 +253,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
       </div>
 
       {isFinished ? (
+        <>
         <ScoreModal
           score={score}
           total={totalQuestions}
@@ -257,6 +264,13 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
           onRetry={() => { allowUnload(); window.location.reload(); }}
           onHome={() => navigate('/')}
         />
+        {mock.sections && (
+          <SubtestBreakdown
+            parts={subtestScores(examQuestions, (q, i) => isCorrectAnswer(q, selectedAnswers[i]))}
+            note={CSE_ESTIMATE_NOTE}
+          />
+        )}
+        </>
       ) : isConfirmingSubmit ? (
         <Card className="max-w-md w-full mx-auto p-6 md:p-8 text-center border-t-8 border-t-blue-600">
           <AlertCircle className="w-12 h-12 text-blue-600 mx-auto mb-4" />
@@ -295,7 +309,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
               {/* Question metadata */}
               <div className="flex justify-between items-center mb-4">
                 <span className="text-[10px] font-extrabold px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400">
-                  ITEM {currentIdx + 1} OF {totalQuestions} &bull; {currentQuestion.topic}
+                  ITEM {currentIdx + 1} OF {totalQuestions} &bull; {mock.sections ? `${SUBJECT_NAMES[subjectOf(currentQuestion.id)]} · ` : ''}{currentQuestion.topic}
                 </span>
                 <button
                   onClick={() => toggleBookmark(currentQuestion.id)}

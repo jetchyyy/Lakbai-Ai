@@ -32,6 +32,14 @@ export function buildMockPaper(pool: Question[], items: number | 'all'): Questio
     .map(shuffleChoices);
 }
 
+/**
+ * A mixed paper with a set number of items per subtest (Civil Service): subtests in the given
+ * order, items shuffled inside each. A short bank gives a short paper.
+ */
+export function buildSectionPaper(sections: readonly { pool: Question[]; items: number }[]): Question[] {
+  return sections.flatMap((s) => buildMockPaper(s.pool, s.items));
+}
+
 /** A board-style paper item: the question plus which situation it sits under (1-based). */
 export type SituationItem = Question & { situation: string; situationNo: number };
 
