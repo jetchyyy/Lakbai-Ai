@@ -11,7 +11,7 @@ Read on 2026-12-29. Unless tagged, every fact below comes from a PRC document op
 | RA 10029, Philippine Psychology Act of 2009 | https://www.prc.gov.ph/sites/default/files/Psychology%20-%20Board%20Law_0.pdf |
 | September 2026 results | https://www.prc.gov.ph/article/september-2026-psychometricians-licensure-examination-results-released-three-3-working-days |
 
-No newer table of specifications was found in searches on 2026-12-29. The Board's own resolutions page did not list its resolutions when fetched, so **check again before content is written and when the 2027 program comes out**.
+No newer table of specifications was found in searches on 2026-12-29 (two research passes). The Board's own resolutions page did not list its resolutions when fetched, so **check again before content is written and when the 2027 program comes out**.
 
 ## 1. Papers
 
