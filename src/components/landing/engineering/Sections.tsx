@@ -21,7 +21,7 @@ export const PaperCards: React.FC<{ facts: PaperFact[] }> = ({ facts }) => (
       ))}
     </div>
 
-    <div className={`grid gap-4 ${facts.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
+    <div className={`grid gap-4 ${facts.length === 2 ? 'md:grid-cols-2' : facts.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
       {facts.map((p, i) => (
         <Reveal key={p.code} as="article" delay={stagger(i, 0.08)} from={{ y: 36, scale: 0.96 }}>
           <div className="h-full flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6">

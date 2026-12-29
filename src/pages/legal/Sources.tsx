@@ -4,7 +4,7 @@ import { BookMarked, Bot, Flag } from 'lucide-react';
 import { LegalPage, Short, type LegalSection } from '../../components/legal/LegalPage';
 import { DPO_EMAIL } from '../../lib/auth';
 
-const SOURCES_UPDATED = 'December 24, 2026';
+const SOURCES_UPDATED = 'December 29, 2026';
 const site = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
 
 const sections: LegalSection[] = [
@@ -50,6 +50,15 @@ const sections: LegalSection[] = [
           (Resolution No. 10, Series of 2013) as summarized in PRC exam announcements.
         </p>
         <p>
+          The Psychometricians (PmLE) subjects, item counts and topic areas follow the <strong>Board of Psychology</strong>&rsquo;s
+          {site('https://www.prc.gov.ph/sites/default/files/2023-02%20publishedPSYCHO.pdf', 'Resolution No. 02, Series of 2023')} and its{' '}
+          {site('https://www.prc.gov.ph/sites/default/files/2023-02%20published%20Annex%20ABpsycho.pdf', 'Annex B table of specifications')}; exam times follow PRC&rsquo;s{' '}
+          {site('https://www.prc.gov.ph/sites/default/files/Revised%20program%20psych%20Sept%202026.pdf', 'September 2026 exam program')}, the exam date its{' '}
+          {site('https://www.prc.gov.ph/sites/default/files/2026-2270%20Schedule%20of%20Licensure%20Examinations%20for%20the%20Year%202027.pdf', '2027 schedule')}, and the
+          passing rule {site('https://www.prc.gov.ph/sites/default/files/Psychology%20-%20Board%20Law_0.pdf', 'RA 10029, the Philippine Psychology Act of 2009')}. We are not
+          affiliated with PRC, and we don&rsquo;t use questions from actual exams or real test items, scoring keys or norm tables.
+        </p>
+        <p>
           The Civil Service Exam subtests, number of items, time limits and passing rating follow the <strong>Civil Service Commission</strong>&rsquo;s
           Examinee&rsquo;s Guide for the pen and paper test (July 2026). The CSC does not publish how many items each subtest has, so that
           split is our estimate, and our questions have four choices while the CSC answer sheet has five. We are not affiliated with the
@@ -85,6 +94,7 @@ const sections: LegalSection[] = [
           <li><strong>Electrical Engineering and Master Electrician (REELE, RMELE):</strong> standard methods taught in electrical engineering programs; RA 7920 (the New Electrical Engineering Law), RA 11058, RA 11361 and the DOLE Occupational Safety and Health Standards; the Fire Code rules; and the Philippine Distribution and Grid Codes. <strong>We don&rsquo;t have a copy of the Philippine Electrical Code</strong>: questions on it use only rules that at least two public study or government sources agree on, in our own words. Check the current edition before you rely on a rule at work. The drawings are our own.</li>
           <li><strong>Mechanical Engineering (MELE):</strong> standard methods taught in mechanical engineering programs; steam properties computed with the {site('https://www.iapws.org', 'IAPWS')} equations and refrigerant values from the {site('https://webbook.nist.gov/chemistry/fluid/', 'NIST Chemistry WebBook')}; RA 8495 (the Philippine Mechanical Engineering Act of 1998), the DOLE Occupational Safety and Health Standards, and the National Building Code and Fire Code rules. <strong>We don&rsquo;t have a copy of the Philippine Mechanical Engineering Code</strong>: most code questions use those government rules instead, and a few use public review materials. Check the current code before you rely on a rule at work. The drawings are our own.</li>
           <li><strong>Pharmacy (PhLE):</strong> RA 10918 (the Philippine Pharmacy Act), RA 9165 (Comprehensive Dangerous Drugs Act), RA 6675 (Generics Act), RA 9711 (FDA Act), RA 9502 (Cheaper Medicines Act), RA 8203 (Special Law on Counterfeit Drugs), RA 8423 (TAMA), and FDA/DOH issuances, read on {site('https://lawphil.net', 'Lawphil')}; plus the Philippine National Formulary (PNF) and standard USP/BP compendial, pharmacognosy, pharmacology and pharmaceutical calculation references.</li>
+          <li><strong>Psychometrician (PmLE):</strong> RA 10029 (the Philippine Psychology Act), RA 11036 (the Mental Health Act), RA 10173 (the Data Privacy Act) and the code of ethics for Philippine psychologists and psychometricians; plus standard references on developmental, abnormal, industrial-organizational psychology and psychological assessment. Diagnostic criteria are written in our own words.</li>
           <li><strong>Civil Service Exam:</strong> the 1987 Constitution, RA 6713 (Code of Conduct and Ethical Standards), human rights and environmental laws, read on {site('https://lawphil.net', 'Lawphil')}, and the Universal Declaration of Human Rights; the spelling and grammar guides of the Komisyon sa Wikang Filipino; and standard alphabetical filing rules, which we list in the explanations because offices differ. The drawings and charts are our own, and the charts use made-up figures.</li>
         </ul>
         <p>

@@ -6,7 +6,7 @@ import { AI_KB_PREFIX, AI_KB_SHARDS, aiShardOf, type AiKbQuestion } from './src/
 import { aiKbQuestion, type AiKbSource } from './src/lib/aiKb.ts'
 
 /** Public pages search engines should index (the rest of the app is behind login). */
-const PUBLIC_ROUTES = ['/welcome', '/pharmacy', '/login', '/signup', '/terms', '/privacy', '/sources']
+const PUBLIC_ROUTES = ['/welcome', '/pharmacy', '/psychometrician', '/login', '/signup', '/terms', '/privacy', '/sources']
 
 /** Emits robots.txt and sitemap.xml for the site address in VITE_SITE_URL. */
 function seoFiles(siteUrl: string): Plugin {
