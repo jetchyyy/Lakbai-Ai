@@ -25,7 +25,11 @@ POWER = r'10\s*\^\s*(?:\{\s*([+-]?\d+)\s*\}|([+-]?\d+))'
 OPTION = re.compile(
     rf'\s*(?P<sign>[+-])?\s*(?P<peso>₱)?\s*(?P<sign2>[+-])?\s*(?:'
     rf'(?P<pow>{POWER})|'
-    rf'(?:{FRAC}|(?P<num>{NUM})(?:\s*/\s*(?P<den>{NUM}))?)(?:\s*{TIMES}\s*{POWER})?)')
+    rf'(?:{FRAC}|(?P<whole>\d+)\s+(?P<mnum>\d+)\s*/\s*(?P<mden>\d+)|(?P<num>{NUM})(?:\s*/\s*(?P<den>{NUM}))?)(?:\s*{TIMES}\s*{POWER})?)')
+HM_DURATION = re.compile(
+    r'^\s*(?P<h>\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)\s+(?P<m>\d+(?:\.\d+)?)\s*(?:m|min|mins|minute|minutes)\s*$',
+    re.I,
+)
 
 
 def read_option(text):
@@ -33,6 +37,8 @@ def read_option(text):
     s = text.replace('$', '').replace('−', '-').replace('\\%', '%').replace('\\text{₱}', '₱')
     s = re.sub(r'(?<=\d)(?:\{,\}|\\,|,|[  ])(?=\d{3}(?!\d))', '', s)  # thousands separators
     s = re.sub(r'\\(?:left|right)(?![A-Za-z])|\\[,;:! ]|~', ' ', s)
+    if hm := HM_DURATION.match(s):
+        return float(hm['h']) + float(hm['m']) / 60.0, 'h'
     m = OPTION.match(s)
     if not m:
         return None
@@ -46,6 +52,8 @@ def read_option(text):
             value = 10.0 ** int(pow_a or pow_b)
         elif top is not None:
             value = float(top) / float(bottom)
+        elif m['whole'] is not None:
+            value = float(m['whole']) + float(m['mnum']) / float(m['mden'])
         else:
             value = float(m['num']) / float(m['den'] or 1)
     except ZeroDivisionError:
@@ -57,7 +65,10 @@ def read_option(text):
     unit = (m['peso'] or '') + s[m.end():]
     unit = unit.replace('\\cdot', '·').replace('⋅', '·').replace('²', '^2').replace('³', '^3')
     unit = re.sub(r'\\(?:text|mathrm|textrm)(?![A-Za-z])', '', unit)
-    return value, re.sub(r'[\s{}]', '', unit)
+    unit = re.sub(r'[\s{}]', '', unit)
+    if unit.lower() in ('h', 'hr', 'hrs', 'hour', 'hours'):
+        unit = 'h'
+    return value, unit
 
 
 def read_phasor(text):

@@ -38,8 +38,9 @@ def shown(text):
 def measure(text):
     return len(re.sub(r'\s+', ' ', unicodedata.normalize('NFC', text)).strip())
 
+FIGURE_OPTIONS = ['Figure A', 'Figure B', 'Figure C', 'Figure D']
 longest, giveaway, shortest = [], [], []
-qs = [q for q in qs if not q.get('select')]  # select-all-that-apply items have no single key
+qs = [q for q in qs if not q.get('select') and q.get('options') != FIGURE_OPTIONS]  # SATA and Figure A-D items have no length signal
 for q in qs:
     lens = [measure(shown(o) if q.get('math') else o) for o in q['options']]
     c = lens[q['answer']]

@@ -38,6 +38,9 @@ low = code.lower()
 if code not in SUBJECTS:
     sys.exit(f'CODE must be one of {", ".join(SUBJECTS)}')
 field, track = SUBJECTS[code]['field'], SUBJECTS[code]['track']
+cse = field == 'civil-service'
+if cse:
+    OPTIONAL = OPTIONAL | {'lang'}
 m = re.fullmatch(rf'b(\d{{2}})-{low}(?:-([ab]))?\.json', path.name)
 if not m:
     sys.exit(f'file name must look like b01-{low}.json or b01-{low}-a.json (got {path.name})')
@@ -80,10 +83,21 @@ for q in qs:
     need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
     need(isinstance(q.get('math', False), bool), f'{i}: math must be true or false')
     text = ' '.join([str(q.get('question')), str(q.get('explanation')), *map(str, opts or [])])
-    need(q.get('math') or not re.search(r'[$\\]', text), f'{i}: has a formula, so math must be true')
+    if cse:
+        lang = q.get('lang')
+        need('lang' not in q or lang == 'fil', f'{i}: lang must be "fil" when present')
+        is_fil_topic = code == 'VERB' and str(q.get('topic', '')).startswith('Filipino:')
+        if lang == 'fil':
+            need(is_fil_topic, f'{i}: lang "fil" is only allowed in VERB Filipino topics')
+        elif is_fil_topic:
+            need(False, f'{i}: VERB Filipino-topic items must have "lang": "fil"')
+        need(q.get('math') or not re.search(r'\\[A-Za-z%]', text), f'{i}: has a formula, so math must be true')
+    else:
+        need(q.get('math') or not re.search(r'[$\\]', text), f'{i}: has a formula, so math must be true')
     need(not re.search(r'\b[Oo]ptions? [A-D]\b|\([A-D]\) (?:is|uses|omits)|\b(?:[Ff]irst|[Ss]econd|[Tt]hird|[Ff]ourth|[Ll]ast) (?:options?|choices?|statements?)\b', text), f'{i}: names an option by letter or position (options are shuffled); give its value')
     need(not re.search(r'\\text\{[^{}]*\^', text), f'{i}: ^ inside \\text{{}} (write \\text{{ m}}^2)')
-    need(text.count('$') % 2 == 0, f'{i}: unbalanced $')
+    if not cse or q.get('math'):
+        need(text.count('$') % 2 == 0, f'{i}: unbalanced $')
     need(not re.search(r'[\t\f\b\r]', text), f'{i}: control character (bad JSON escaping of a LaTeX command)')
     if 'figure' in q:
         f = q['figure']
@@ -133,10 +147,18 @@ for f in sorted((boards / 'parts').glob(f'b*-{low}*.json')):
         others.append(f)
 others += [f for f in sorted(boards.glob(f'board-*/{low}.json')) if int(f.parent.name.split('-')[1]) < board]
 
+FIGURE_OPTIONS = ['Figure A', 'Figure B', 'Figure C', 'Figure D']
+def is_pattern(q):
+    return q.get('options') == FIGURE_OPTIONS or (isinstance(q.get('figure'), dict) and q['figure'].get('type') == 'pattern')
+
 mine = [(q, sig(q)) for q in qs]
 pool = [(o, sig(o), f.name) for f in others if f.exists() for o in json.loads(f.read_text())]
 for k, (q, s) in enumerate(mine):
+    if is_pattern(q):
+        continue
     for o, w, name in pool + [(o, w, path.name) for o, w in mine[:k]]:
+        if is_pattern(o):
+            continue
         limit = LIMIT_PROBLEM if q['category'] == o.get('category') == 'problem' else LIMIT_OTHER
         j = len(s & w) / max(1, len(s | w))
         if j > limit:

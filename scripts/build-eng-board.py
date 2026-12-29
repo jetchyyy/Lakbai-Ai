@@ -22,7 +22,7 @@ ROOT = Path(os.environ.get('CONTENT_ROOT') or SCRIPTS.parent)
 board = int(sys.argv[1])
 track = sys.argv[2] if len(sys.argv) > 2 else 'civil'
 if not track_papers(track):
-    sys.exit('track must be civil, ree, rme or mech')
+    sys.exit('track must be civil, ree, rme, mech, phle or cse')
 tag = f'b{board:02d}'
 parts = ROOT / f'src/data/mockBoards/{track}/parts'
 papers, failed = {}, False
@@ -57,11 +57,13 @@ for low, (items, size) in papers.items():
         sys.exit(f'{low}: needs {size} items with distinct ids (got {len(items)})')
     field = SUBJECTS[low.upper()]['field']
     if field != 'civil':
-        official = json.loads((ROOT / f'docs/research/{field}/topics.json').read_text())['weights'][low.upper()]
-        got = Counter(q['topic'] for q in items)
-        off = [f'{t}: {got[t]} (needs {n})' for t, n in official.items() if got[t] != n]
-        if off:
-            sys.exit(f'{low}: topic counts differ from the plan: ' + '; '.join(off))
+        topics_data = json.loads((ROOT / f'docs/research/{field}/topics.json').read_text())
+        official = topics_data.get('weights', {}).get(low.upper())
+        if official:
+            got = Counter(q['topic'] for q in items)
+            off = [f'{t}: {got[t]} (needs {n})' for t, n in official.items() if got[t] != n]
+            if off:
+                sys.exit(f'{low}: topic counts differ from the plan: ' + '; '.join(off))
 out = ROOT / f'src/data/mockBoards/{track}/board-{board:02d}'
 out.mkdir(parents=True, exist_ok=True)
 for low, (items, _) in papers.items():

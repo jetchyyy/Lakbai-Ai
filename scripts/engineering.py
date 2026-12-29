@@ -24,12 +24,18 @@ SUBJECTS = {
     'PCOL': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.2, figures=0.06),
     'PCEUT': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.25, figures=0.08),
     'PQAQC': dict(field='pharmacy', track='phle', size=100, least=(200, 60, 30, 30), problems=0.25, figures=0.06),
+    'VERB': dict(field='civil-service', track='cse', size=45, least=(350, 80, 40, 30), problems=0.0, figures=0.0),
+    'NUMA': dict(field='civil-service', track='cse', size=30, least=(250, 40, 20, 30), problems=0.9, figures=0.0),
+    'ANLY': dict(field='civil-service', track='cse', size=45, least=(350, 30, 20, 30), problems=0.08, figures=0.3),
+    'CLER': dict(field='civil-service', track='cse', size=40, least=(200, 40, 20, 30), problems=0.0, figures=0.0),
+    'GINF': dict(field='civil-service', track='cse', size=30, least=(250, 80, 40, 40), problems=0.0, figures=0.0),
 }
 FIGURES = {
     'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot', 'picture',
     'circuit', 'oneline', 'phasor', 'ladder', 'logic', 'block',
     'cycle', 'plant', 'machine', 'mechanism',
     'prescription',
+    'chart', 'pattern',
 }
 
 

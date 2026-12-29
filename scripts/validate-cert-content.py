@@ -38,6 +38,7 @@ low = code.lower()
 rn = re.fullmatch(r'RN[1-4]', code) is not None
 let = re.fullmatch(r'L(GE|PE|ENG|FIL|MAT|SCI|SOC|VAL|PED|CAR|AFA|HE|IA|ICT|TVT)', code) is not None
 eng = SUBJECTS.get(code)
+cse = bool(eng and eng['field'] == 'civil-service')
 if eng:
     topics_file = f'docs/research/{eng["field"]}/topics.json'
 elif let:
@@ -72,7 +73,7 @@ def check_choices(q, i, extra=frozenset()):
     `extra`: optional fields allowed here (NLE situation items carry `bloom`)."""
     opts = q.get('options')
     q = {k: v for k, v in q.items() if k not in extra}
-    if let:
+    if let or cse:
         q = {k: v for k, v in q.items() if k != 'lang'}
     if eng:
         q = {k: v for k, v in q.items() if k not in ('math', 'figure')}
@@ -94,11 +95,15 @@ def check_choices(q, i, extra=frozenset()):
         need(q.get('answer') in (0, 1, 2, 3), f'{i}: answer must be 0-3')
 
 def check_lang(q, i):
-    """LET `lang` rules: only "fil" is a valid value; LFIL needs it on every item; LGE on Filipino topics."""
+    """LET and Civil Service `lang` rules: only "fil" is valid; Filipino topics require it and no other item may have it."""
     lang = q.get('lang')
     need('lang' not in q or lang == 'fil', f'{i}: lang must be "fil" when present (English items omit it)')
     if lang == 'fil':
-        need(code in ('LFIL', 'LGE'), f'{i}: lang "fil" is only allowed in LFIL and LGE')
+        if cse:
+            need(code == 'VERB' and str(q.get('topic', '')).startswith('Filipino:'),
+                 f'{i}: lang "fil" is only allowed in VERB Filipino topics')
+        else:
+            need(code in ('LFIL', 'LGE'), f'{i}: lang "fil" is only allowed in LFIL and LGE')
         text = ' '.join([q.get('question', ''), q.get('explanation', '')] + [o for o in q.get('options', []) if isinstance(o, str)])
         hits = sum(w in FIL_MARKERS for w in re.findall(r"[\w']+", text.lower()))
         need(hits >= 2, f'{i}: lang is "fil" but the text does not look like Filipino')
@@ -106,6 +111,8 @@ def check_lang(q, i):
         need(False, f'{i}: LFIL items must have "lang": "fil"')
     elif code == 'LGE' and q.get('topic') in fil_topics:
         need(False, f'{i}: LGE Filipino-topic items must have "lang": "fil"')
+    elif cse and code == 'VERB' and str(q.get('topic', '')).startswith('Filipino:'):
+        need(False, f'{i}: VERB Filipino-topic items must have "lang": "fil"')
 
 def check_math(x, i, fields, figure_ok):
     """Engineering formula and figure rules for one item of any kind."""
@@ -128,7 +135,7 @@ def check_math(x, i, fields, figure_ok):
             if re.search(r'[\t\f\b\r]', text):
                 need(False, f'{i}: {name} has a control character (bad JSON escaping: write \\\\times, \\\\frac, \\\\text)')
                 continue
-            if '\\$' in text:
+            if not cse and '\\$' in text:
                 need(False, f'{i}: {name} has $ used as money (write ₱ or PHP)')
                 continue
             if re.search(r'\\text\{[^{}]*\^', text):
@@ -137,7 +144,10 @@ def check_math(x, i, fields, figure_ok):
             formulas, plain = parts[1::2], parts[0::2]
             latex = re.search(r'\\[A-Za-z%]', text)
             if math is not True:
-                need(not latex and '$' not in text, f'{i}: {name} has LaTeX or $, so it needs "math": true (money is ₱, not $)')
+                if cse:
+                    need(not latex, f'{i}: {name} has LaTeX, so it needs "math": true')
+                else:
+                    need(not latex and '$' not in text, f'{i}: {name} has LaTeX or $, so it needs "math": true (money is ₱, not $)')
                 continue
             if len(parts) % 2 == 0:
                 need(False, f'{i}: {name} has an unbalanced $')
@@ -161,7 +171,7 @@ def check_quiz_item(q, id_pattern, id_example):
     need(q.get('topic') in topics, f'{i}: topic not in syllabus: {q.get("topic")}')
     need(len(q.get('explanation', '')) > 40, f'{i}: explanation too short')
     need(len(q.get('reference', '')) > 0, f'{i}: missing reference')
-    if let:
+    if let or cse:
         check_lang(q, i)
     if eng:
         check_math(q, i, ('question', 'options', 'explanation'), True)

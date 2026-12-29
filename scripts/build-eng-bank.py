@@ -47,8 +47,13 @@ NOTES = re.compile(r"\b(wait|hmm|oops|let me|let's|actually,|recalculat\w*|TODO|
 LETTERS = re.compile(r'\b[Oo]ptions? [A-D]\b|\([A-D]\) (?:is|uses|omits)|\b(?:[Ff]irst|[Ss]econd|[Tt]hird|[Ff]ourth|[Ll]ast) (?:options?|choices?|statements?)\b')
 
 
+FIGURE_OPTIONS = ['Figure A', 'Figure B', 'Figure C', 'Figure D']
+
+
 def shuffled(q):
     """The item with its options in a random but repeatable order, so keys never follow a pattern."""
+    if q.get('options') == FIGURE_OPTIONS:
+        return q
     order = list(range(4))
     random.Random(q['id']).shuffle(order)
     return {**q, 'options': [q['options'][k] for k in order], 'answer': order.index(q['answer'])}
