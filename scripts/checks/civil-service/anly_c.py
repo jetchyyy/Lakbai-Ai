@@ -53,3 +53,57 @@ def anly_280():
 
 def anly_281():
     return 1.10 * 300 + 1.20 * 200
+
+
+def anly_307():
+    return 220 + 260 + 240 + 280
+
+
+def anly_308():
+    return 0.35 * 20000000
+
+
+def anly_309():
+    return ((100 - 80) / 80) * 100
+
+
+def anly_310():
+    return (100 + 120 + 110 + 150) / 4
+
+
+def anly_312():
+    return 4500 / 0.45
+
+
+def anly_313():
+    return ((100 + 60) / (250 + 150)) * 100
+
+
+def anly_314():
+    solar_pct = ((65 - 25) / 25) * 100
+    hydro_pct = ((60 - 50) / 50) * 100
+    return solar_pct - hydro_pct
+
+
+def anly_315():
+    return (60 * 500 + 40 * 600) / (60 + 40)
+
+
+def anly_316():
+    return 0.25 * (0.20 * 4000000)
+
+
+def anly_318():
+    return ((250 - 100) / 250) * 100
+
+
+def anly_319():
+    return 40 + 50 + 35 + 60 + 45
+
+
+def anly_320():
+    return 0.40 * 360
+
+
+def anly_321():
+    return 1.20 * 400 + 0.90 * 200
