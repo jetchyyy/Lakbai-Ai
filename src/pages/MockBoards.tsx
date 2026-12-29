@@ -18,7 +18,7 @@ import { recordEvents } from '../game/store';
 import { AVAILABLE_BOARDS, loadPaper } from '../data/mockBoards';
 import { AVAILABLE_LET_BOARDS, loadLetPaper } from '../data/mockBoards/let';
 import { availableEngineeringBoards, loadEngineeringPaper } from '../data/mockBoards/engineering';
-import { availablePharmacyBoards, loadPharmacyPaper } from '../data/mockBoards/pharmacy';
+import { availableTwoDayBoards, loadTwoDayPaper } from '../data/mockBoards/twoDay';
 import { loadSubjects } from '../data/content';
 import { availableCseBoards, loadCsePaper } from '../data/mockBoards/cse';
 import { CSE_ESTIMATE_NOTE, cseLevelOf } from '../lib/civilService';
@@ -73,11 +73,7 @@ import {
   type EngineeringBoardId,
   type EngineeringProgress,
 } from '../lib/engineeringBoards';
-import {
-  PHARMACY_BOARD_COUNT,
-  pharmacyBoards,
-  type PharmacyProgress,
-} from '../lib/pharmacyBoards';
+import { TWO_DAY_BOARD_COUNT, isTwoDayBoardId, twoDayBoards, type TwoDayBoardId, type TwoDayProgress } from '../lib/twoDayBoards';
 import type { Question, Situation, SubjectCode } from '../types';
 
 type BoardItem = Question & { situation?: string; situationNo?: number };
@@ -109,13 +105,13 @@ function itemsOf(data: Situation[]): BoardItem[] {
   return data.flatMap((s, i) => s.questions.map((q) => ({ ...q, situation: s.text, situationNo: i + 1 })));
 }
 
-/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET, Pharmacy, engineering and Civil Service mock boards. */
+/** Routes: /mock-boards, /mock-boards/:board, /mock-boards/:board/:paper. NLE, LET, Pharmacy, Psychometrician, engineering and Civil Service mock boards. */
 export const MockBoards: React.FC = () => {
   const track = useTrack();
   const { board, paper } = useParams();
   // key: switching between engineering licenses must not carry one license's saved boards into another
   if (isEngineeringBoardId(track.id)) return <EngineeringMockBoards key={track.id} id={track.id} board={board} paper={paper} />;
-  if (track.id === 'phle') return <PharmacyMockBoards board={board} paper={paper} />;
+  if (isTwoDayBoardId(track.id)) return <TwoDayMockBoards key={track.id} id={track.id} board={board} paper={paper} />;
   if (track.id === 'cse') return <CivilServiceMockBoards board={board} paper={paper} />;
   if (track.id === 'let') return <LetMockBoards track={track} board={board} paper={paper} />;
   if (track.id !== 'nle') return <Navigate to="/mock-exam" replace />;
@@ -316,58 +312,62 @@ const EngineeringMockBoards: React.FC<{ id: EngineeringBoardId; board?: string; 
   );
 };
 
-const PharmacyMockBoards: React.FC<{ board?: string; paper?: string }> = ({ board, paper }) => {
+const TwoDayMockBoards: React.FC<{ id: TwoDayBoardId; board?: string; paper?: string }> = ({ id, board, paper }) => {
   const isPro = useIsPro();
-  const boards = useMemo(() => pharmacyBoards(), []);
-  const available = useMemo(() => availablePharmacyBoards(), []);
-  const [progress, setProgress] = useLocalStorage<PharmacyProgress>(boards.storageKey, {});
+  const boards = useMemo(() => twoDayBoards(id), [id]);
+  const available = useMemo(() => availableTwoDayBoards(id), [id]);
+  const [progress, setProgress] = useLocalStorage<TwoDayProgress>(boards.storageKey, {});
   const n = Number(board);
   const paperCount = boards.papers.length;
   const lockOf = (b: number) => boards.lock(progress, b, { isPro, available });
+  const units = `${boards.unit}s`;
+  const tierText = (b: number) => (boards.tiered ? `${TIER_LABEL[boards.tier(b)]} · ` : '');
 
   if (!board) {
     return (
       <BoardList
-        boardCount={PHARMACY_BOARD_COUNT}
+        boardCount={TWO_DAY_BOARD_COUNT}
         notice={
           available.length === 0
             ? 'The mock boards are coming soon. We are still writing and checking them. Practice questions are a good place to start while you wait.'
             : undefined
         }
-        description={`${PHARMACY_BOARD_COUNT} full Pharmacist Licensure Exam mock boards. Day 1 covers PCHEM, PCOG and PPRAC; Day 2 covers PCOL, PCEUT and PQAQC. Finish a board to open the next one. Each board is harder than the last.`}
-        ruleText={`You pass when your general weighted average (${boards.papers.map((p) => `${p} ${boards.weights[p]}%`).join(', ')}) is ${boards.passAverage}% or higher and no module is below ${boards.passMinimum}%.`}
+        description={`${TWO_DAY_BOARD_COUNT} full ${boards.exam} mock boards. ${boards.days.map((d) => d.title.replace(':', ' covers')).join('; ')}. Finish a board to open the next one. ${boards.tiered ? 'Each board is harder than the last.' : 'All three follow the official easy, moderate and difficult mix.'}`}
+        ruleText={`You pass when your general weighted average (${boards.papers.map((p) => `${p} ${boards.weights[p]}%`).join(', ')}) is ${boards.passAverage}% or higher and no ${boards.unit} is below ${boards.passMinimum}%.`}
         progress={progress}
         papers={boards.papers}
         getLock={lockOf}
         getResult={(b) => boards.result(progress[b])}
         isDone={(b) => boards.done(progress, b)}
         getNext={(b) => boards.nextPaper(progress, b)}
-        cardMeta={(b) => `${TIER_LABEL[boards.tier(b)]} · ${boards.totalItems} items · ${paperCount} modules${b === 1 ? ' · Free' : ''}`}
+        cardMeta={(b) => `${tierText(b)}${boards.totalItems} items · ${paperCount} ${units}${b === 1 ? ' · Free' : ''}`}
       />
     );
   }
 
-  if (!Number.isInteger(n) || n < 1 || n > PHARMACY_BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
+  if (!Number.isInteger(n) || n < 1 || n > TWO_DAY_BOARD_COUNT) return <Navigate to="/mock-boards" replace />;
   const code = boards.papers.find((p) => p === paper?.toUpperCase());
   if (paper && !code) return <Navigate to={`/mock-boards/${n}`} replace />;
 
   return (
     <BoardGate
       board={n}
-      boardCount={PHARMACY_BOARD_COUNT}
+      boardCount={TWO_DAY_BOARD_COUNT}
       nextAvailable={available.includes(n + 1)}
       paper={code}
       lock={lockOf(n)}
       progress={progress}
       setProgress={setProgress as React.Dispatch<React.SetStateAction<AnyProgress>>}
-      loadItems={(b, p) => loadPharmacyPaper(b, p)}
+      loadItems={(b, p) => loadTwoDayPaper(id, b, p)}
       nextPaper={boards.nextPaper(progress, n)}
       boardDone={boards.done(progress, n)}
       result={boards.result(progress[n])}
       passAverage={boards.passAverage}
       passMinimum={boards.passMinimum}
       weights={boards.weights}
-      overviewSubtitle={`${TIER_LABEL[boards.tier(n)]} difficulty · ${paperCount} modules. Answers are shown only after you submit a module.`}
+      overviewSubtitle={`${boards.tiered ? `${TIER_LABEL[boards.tier(n)]} difficulty · ` : ''}${paperCount} ${units}. Answers are shown only after you submit a ${boards.unit}.`}
+      resultNote={boards.resultNote}
+      harder={boards.tiered}
       sections={boards.days.map((d) => ({
         title: d.title,
         papers: d.papers.map((c) => ({ code: c, label: `${c} · ${boards.paperNames[c]}`, items: boards.items(c), seconds: boards.seconds(c) })),
@@ -584,6 +584,10 @@ interface BoardGateProps {
   paperName?: string;
   /** One paper mixes subtests (Civil Service): scored per subtest, no per-paper minimum. */
   mixed?: boolean;
+  /** Extra line under the result (PmLE retake rule). */
+  resultNote?: (result: BoardResult<string>) => string | null;
+  /** False when later boards aren't harder. */
+  harder?: boolean;
 }
 
 /** Checks the board can be opened, then shows the overview, or loads one paper and shows it. */
@@ -610,6 +614,8 @@ const BoardGate: React.FC<BoardGateProps> = ({
   hasSituations,
   paperName,
   mixed,
+  resultNote,
+  harder = true,
 }) => {
   const [items, setItems] = useState<BoardItem[] | null>(null);
   const [error, setError] = useState(false);
@@ -634,7 +640,7 @@ const BoardGate: React.FC<BoardGateProps> = ({
         <UpgradePrompt
           variant="modal"
           title={`Board ${board} is a Pro board`}
-          message={`Board 1 is free. Pro opens all ${boardCount} mock boards, each one harder than the last.`}
+          message={`Board 1 is free. Pro opens all ${boardCount} mock boards${harder ? ', each one harder than the last' : ''}.`}
         />
       </PageWrapper>
     );
@@ -664,6 +670,7 @@ const BoardGate: React.FC<BoardGateProps> = ({
         sections={sections}
         day1Banner={day1Banner}
         mixed={mixed}
+        note={resultNote?.(result)}
       />
     );
   }
@@ -716,6 +723,7 @@ interface BoardOverviewProps {
   sections: OverviewSection[];
   day1Banner?: { title: string; body: string };
   mixed?: boolean;
+  note?: string | null;
 }
 
 const BoardOverview: React.FC<BoardOverviewProps> = ({
@@ -732,6 +740,7 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
   sections,
   day1Banner,
   mixed,
+  note,
 }) => {
   const navigate = useNavigate();
   const papers = progress[board];
@@ -767,6 +776,7 @@ const BoardOverview: React.FC<BoardOverviewProps> = ({
               </p>
             </div>
           </div>
+          {note && <p className="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200">{note}</p>}
           {weights && (
             <ul className="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-300">
               {Object.entries(weights).map(([code, weight]) => (

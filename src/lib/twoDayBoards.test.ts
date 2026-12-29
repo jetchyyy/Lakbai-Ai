@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { PHARMACY_BOARD_COUNT, PHARMACY_BOARDS_KEY, PHARMACY_DAYS, PHARMACY_PAPERS, pharmacyBoards, type PharmacyProgress } from './pharmacyBoards';
+import { TWO_DAY_BOARD_COUNT, twoDayBoards, twoDayPapers, type TwoDayProgress } from './twoDayBoards';
+import { availableTwoDayBoards, loadTwoDayPaper } from '../data/mockBoards/twoDay';
 
-describe('pharmacyBoards', () => {
-  const boards = pharmacyBoards();
+describe('twoDayBoards (PhLE)', () => {
+  const boards = twoDayBoards('phle');
+  const PHARMACY_PAPERS = twoDayPapers('phle');
   const done = (score: number) => ({ answers: {}, startedAt: 0, finishedAt: 1, score, total: 100 });
 
   it('defines 3 fixed 2-day 6-module boards', () => {
-    expect(PHARMACY_BOARD_COUNT).toBe(3);
-    expect(PHARMACY_BOARDS_KEY).toBe('cpa-phle-mock-boards');
-    expect(PHARMACY_DAYS).toHaveLength(2);
-    expect(PHARMACY_DAYS[0].papers).toEqual(['PCHEM', 'PCOG', 'PPRAC']);
-    expect(PHARMACY_DAYS[1].papers).toEqual(['PCOL', 'PCEUT', 'PQAQC']);
+    expect(TWO_DAY_BOARD_COUNT).toBe(3);
+    expect(boards.storageKey).toBe('cpa-phle-mock-boards');
+    expect(boards.days).toHaveLength(2);
+    expect(boards.days[0].papers).toEqual(['PCHEM', 'PCOG', 'PPRAC']);
+    expect(boards.days[1].papers).toEqual(['PCOL', 'PCEUT', 'PQAQC']);
     expect(PHARMACY_PAPERS).toEqual(['PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC']);
     expect(boards.totalItems).toBe(600);
     expect(boards.passAverage).toBe(75);
@@ -27,16 +29,53 @@ describe('pharmacyBoards', () => {
   });
 
   it('scores weighted average (75% GWA, 50% floor)', () => {
-    const passing: PharmacyProgress[string] = Object.fromEntries(PHARMACY_PAPERS.map((p) => [p, done(75)]));
+    const passing: TwoDayProgress[string] = Object.fromEntries(PHARMACY_PAPERS.map((p) => [p, done(75)]));
     expect(boards.result(passing).passed).toBe(true);
 
     // Weighted average >= 75 (80*0.2 + 80*0.15 + 80*0.175 + 80*0.15 + 80*0.175 + 49*0.15 = 75.35) but PQAQC < 50 -> fail
-    const belowFloor: PharmacyProgress[string] = {
+    const belowFloor: TwoDayProgress[string] = {
       ...Object.fromEntries(['PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT'].map((p) => [p, done(80)])),
       PQAQC: done(49),
     };
     const res = boards.result(belowFloor);
     expect(res.average).toBe(75.4);
     expect(res.passed).toBe(false);
+  });
+});
+
+describe('twoDayBoards (PmLE)', () => {
+  const boards = twoDayBoards('pmle');
+  const done = (score: number, total = 100) => ({ answers: {}, startedAt: 0, finishedAt: 1, score, total });
+  const saved = (devp: number, abnp: number, iops: number, psas: number) => ({ DEVP: done(devp), ABNP: done(abnp), IOPS: done(iops), PSAS: done(psas, 130) });
+
+  it('has two days, 430 items, weights 20/20/20/40 and its own storage key', () => {
+    expect(boards.storageKey).toBe('cpa-pmle-mock-boards');
+    expect(boards.days.map((d) => d.papers)).toEqual([['DEVP', 'ABNP'], ['IOPS', 'PSAS']]);
+    expect(boards.totalItems).toBe(430);
+    expect(boards.weights).toEqual({ DEVP: 20, ABNP: 20, IOPS: 20, PSAS: 40 });
+    expect([boards.passAverage, boards.passMinimum]).toEqual([75, 60]);
+    expect(boards.seconds('PSAS')).toBe(3 * 60 * 60);
+    expect(boards.tiered).toBe(false);
+  });
+
+  it('explains the retake rule only when the average passes and a subject is under 60', () => {
+    const note = (r: ReturnType<typeof boards.result>) => boards.resultNote!(r);
+    const retake = boards.result(saved(90, 55, 90, 117));
+    expect(retake.passed).toBe(false);
+    expect(note(retake)).toMatch(/RA 10029 \(Sec\. 18\).*only ABNP within two years.*75% in it/);
+    expect(note(boards.result(saved(80, 80, 80, 104)))).toBeNull(); // passed
+    expect(note(boards.result(saved(60, 55, 60, 78)))).toBeNull(); // average under 75
+    expect(twoDayBoards('phle').resultNote).toBeUndefined();
+  });
+
+  it('lists only boards whose four papers exist, each with the official item counts', async () => {
+    for (const board of availableTwoDayBoards('pmle')) {
+      for (const paper of boards.papers) {
+        const items = await loadTwoDayPaper('pmle', board, paper);
+        expect(items.length, `${board} ${paper}`).toBe(boards.items(paper));
+        const prefix = `${paper.toLowerCase()}-b${String(board).padStart(2, '0')}-`;
+        expect(items.every((q) => q.id.startsWith(prefix)), `${board} ${paper}`).toBe(true);
+      }
+    }
   });
 });
