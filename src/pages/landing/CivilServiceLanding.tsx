@@ -47,11 +47,13 @@ const FEATURES: LandingFeature[] = [
     icon: Calculator,
     title: 'Hand-method solutions',
     blurb: 'No calculator is allowed on exam day. Every numerical solution shows the mental or paper method step by step.',
+    soon: true,
   },
   {
     icon: BarChart3,
     title: 'Charts, tables & logic',
     blurb: 'Data interpretation items with bar charts, tables, word analogies, assumptions and abstract patterns.',
+    soon: true,
   },
   {
     icon: BookOpen,
