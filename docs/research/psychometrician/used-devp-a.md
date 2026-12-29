@@ -457,3 +457,30 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b02-098: Piaget deferred imitation (18mo Mia stirring bowl next day)
 - devp-b02-099: Apgar 1-min score 9 (healthy immediate adaptation)
 - devp-b02-100: Continuity theory of aging (72yo panadero Mang Tony baking pandesal)
+
+## `b03-devp`
+- devp-b03-001: Stroebe & Schut restoration-oriented coping
+- devp-b03-002: 2mo milestones (Mia turns to voice, lifts chin, social smile)
+- devp-b03-003: Childhood asthma/crowding (6yo) vs midlife plateau & parent meds (46yo)
+- devp-b03-004: Piaget conservation of number (6yo Leo spread-out coins)
+- devp-b03-005: Kohlberg preconventional bonus fear vs Stage 4 cooperative trust (cash box)
+- devp-b03-006: Havighurst later maturity decreasing strength/health rationale
+- devp-b03-007: Adolescent acne/peer teasing (14yo Marco) vs late-life friend loss & slowing (69yo)
+- devp-b03-008: Carstensen socioemotional selectivity (78yo Elena tea with nieces)
+- devp-b03-009: Ainsworth insecure-avoidant (13mo Danica looks at shoes on father's return)
+- devp-b03-010: Havighurst middle childhood conscience/values -> adolescent ethics prep
+- devp-b03-011: Rubella timing (first trimester cardiac/ear risk vs 8th month)
+- devp-b03-012: Erikson integrity -> wisdom (68yo Lilia mentoring & gratitude)
+- devp-b03-013: Active G-E correlation (Rafael guitar lessons, rondalla, cultural centers)
+- devp-b03-014: Baltes lifelong plasticity within limits (65yo learning Mandarin)
+- devp-b03-015: Wilson evolutionary flexibility & stepparent caregiving via cultural norms
+- devp-b03-016: Baltes history-graded influences (martial law vs digital globalization cohorts)
+- devp-b03-017: 10mo milestones (Leo pulls to stand, pincer corn kernels, separation cry)
+- devp-b03-018: Congenital (present at birth) vs genetic (inherited)
+- devp-b03-019: Havighurst early adulthood starting occupation vs adolescent prep
+- devp-b03-020: Childhood neglect -> deprived serve-and-return neural wiring
+- devp-b03-021: Parten associative play definition
+- devp-b03-022: Full-term (39w), normal birth weight (3,200 g), Apgar 9/10
+- devp-b03-023: High school anti-truancy mentoring vs automatic expulsion
+- devp-b03-024: Case study method (single rare brain-injury child)
+- devp-b03-025: Bowlby & Parkes phase following numbness (yearning and searching)
