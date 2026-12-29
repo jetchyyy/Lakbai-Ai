@@ -30,9 +30,10 @@ export const Subjects: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
-  const [questionType, setQuestionType] = useLocalStorage<QuestionTypeFilter>('cpa-question-type', 'all');
+  const [savedType, setQuestionType] = useLocalStorage<QuestionTypeFilter>('cpa-question-type', 'all');
   const [subjectProgress, setSubjectProgress] = useState<Record<string, { progress: number; avgScore: number }>>({});
   const track = useTrack();
+  const questionType = track.splitsQuestionTypes === false ? 'all' : savedType;
   const trackSubjects = subjectsOf(track);
 
   useEffect(() => {
@@ -294,6 +295,7 @@ export const Subjects: React.FC = () => {
             </div>
 
             {/* Question type: theory vs problem solving */}
+            {track.splitsQuestionTypes !== false && (
             <div className="space-y-2">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 Question Type
@@ -323,6 +325,7 @@ export const Subjects: React.FC = () => {
                 })}
               </div>
             </div>
+            )}
 
             {/* Launch Practice */}
             <div className="space-y-2">

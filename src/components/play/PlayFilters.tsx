@@ -21,7 +21,7 @@ const chip = (active: boolean) =>
   }`;
 
 export const PlayFilters: React.FC<PlayFiltersProps> = ({ subject, type, topic, onChange }) => {
-  const { subjects } = useTrack();
+  const { subjects, splitsQuestionTypes } = useTrack();
   const quizzesLoaded = useSubjectsLoaded(subjects, ['quizzes']);
   return (
   <div className="space-y-3">
@@ -35,6 +35,7 @@ export const PlayFilters: React.FC<PlayFiltersProps> = ({ subject, type, topic, 
       ))}
     </div>
     )}
+    {splitsQuestionTypes !== false && (
     <div role="radiogroup" aria-label="Question type" className="flex flex-wrap gap-2">
       {(['all', 'theory', 'problem'] as QuestionTypeFilter[]).map((t) => (
         <button key={t} role="radio" aria-checked={type === t} className={chip(type === t)} onClick={() => onChange({ type: t })}>
@@ -42,6 +43,7 @@ export const PlayFilters: React.FC<PlayFiltersProps> = ({ subject, type, topic, 
         </button>
       ))}
     </div>
+    )}
     {subject !== 'ALL' && (
       <label className="block">
         <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 mb-1">Topic</span>

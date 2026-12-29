@@ -246,6 +246,7 @@ export const CustomQuiz: React.FC = () => {
 
           <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 dark:border-slate-800 sm:grid-cols-2">
             {/* Question type */}
+            {track.splitsQuestionTypes !== false && (
             <div className="space-y-2">
               <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Question type
@@ -277,6 +278,7 @@ export const CustomQuiz: React.FC = () => {
                 })}
               </div>
             </div>
+            )}
 
             {/* Timer */}
             <div className="space-y-2">

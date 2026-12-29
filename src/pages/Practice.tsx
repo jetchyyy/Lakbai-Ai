@@ -38,8 +38,9 @@ export const Practice: React.FC = () => {
   const [isReady, setIsReady] = useState(false);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
   const [combo, setCombo] = useState(0);
-  const questionType = parseQuestionType(searchParams.get('type'));
-  const defaultSubject = useTrack().subjects[0].toLowerCase();
+  const track = useTrack();
+  const questionType = track.splitsQuestionTypes === false ? 'all' : parseQuestionType(searchParams.get('type'));
+  const defaultSubject = track.subjects[0].toLowerCase();
   const topic = parseTopic((searchParams.get('subject') || defaultSubject).toUpperCase() as SubjectCode, searchParams.get('topic'));
 
   useEffect(() => {

@@ -16,12 +16,12 @@ export function usePlayFilters() {
   const [savedType, setSavedType] = useLocalStorage<QuestionTypeFilter>('cpa-question-type', 'all');
 
   // "All subjects" means all of the user's track; a subject from another track falls back to it.
-  const scope = useTrack().subjects;
+  const { subjects: scope, splitsQuestionTypes } = useTrack();
   const rawSubject = (params.get('subject') ?? 'ALL').toUpperCase();
   // A one-subject track (a certification) is always that subject, so its topics can be picked.
   const subject: PlaySubject =
     scope.length === 1 ? scope[0] : (scope as string[]).includes(rawSubject) ? (rawSubject as SubjectCode) : 'ALL';
-  const type = params.has('type') ? parseQuestionType(params.get('type')) : savedType;
+  const type = splitsQuestionTypes === false ? 'all' : params.has('type') ? parseQuestionType(params.get('type')) : savedType;
   const topic = parseTopic(subject, params.get('topic'));
 
   const setFilters = (next: { subject?: PlaySubject; type?: QuestionTypeFilter; topic?: string | null }) => {

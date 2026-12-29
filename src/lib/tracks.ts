@@ -14,6 +14,8 @@ export interface Track {
   /** In-app calculator; default 'basic' (the desk type PRC allows for CPALE). */
   /** 'none': no calculator button (Civil Service). */
   calculator?: 'basic' | 'scientific' | 'none';
+  /** False when Theory / Problem Solving doesn't fit the exam: every topic is one kind, so the filter would only empty topics (Civil Service). */
+  splitsQuestionTypes?: false;
   /** Adds complex numbers (j, ∠) to the scientific calculator. */
   complexNumbers?: boolean;
   id: TrackId;
@@ -234,6 +236,7 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
     issuer: 'Civil Service Commission',
     subjects: ['VERB', 'NUMA', 'ANLY', 'CLER', 'GINF'],
     calculator: 'none',
+    splitsQuestionTypes: false,
     mock: { items: cseItems('prof'), minutes: CSE_EXAM.levels.prof.minutes, passing: CSE_EXAM.passing, sections: CSE_EXAM.levels.prof.sections },
   },
 };

@@ -2,6 +2,8 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { _setContent, loadSubjects } from './content';
 import { getPool, subjectOf, QUESTIONS_BY_SUBJECT } from './questionBank';
 import { SUBJECT_CODES } from '../types';
+import { topicsFor } from '../lib/topics';
+import { ALL_TRACKS } from '../lib/tracks';
 
 describe('questionBank', () => {
   beforeAll(() => loadSubjects(SUBJECT_CODES));
@@ -20,6 +22,16 @@ describe('questionBank', () => {
     const pool = getPool('RFBT', 'problem');
     expect(pool.length).toBeGreaterThan(0);
     expect(pool.every((q) => q.category === 'problem' && q.id.startsWith('rfbt-'))).toBe(true);
+  });
+  it('gives every Civil Service topic items to play, practice and quiz', () => {
+    for (const code of ALL_TRACKS.cse.subjects) {
+      expect(getPool(code, 'all').length, code).toBeGreaterThan(0);
+      for (const topic of topicsFor(code)) {
+        expect(getPool(code, 'all', topic).length, `${code} ${topic}`).toBeGreaterThanOrEqual(20);
+      }
+    }
+    // Mixed games still leave the slow items out.
+    expect(getPool('ALL', 'all', null, ALL_TRACKS.cse.subjects).some((q) => q.figure || q.category === 'problem')).toBe(false);
   });
   // The public "Our sources" page promises both of these.
   it('gives every question a valid answer key, an explanation and a reference', () => {

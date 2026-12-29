@@ -85,7 +85,7 @@ const QuizSessionView: React.FC<QuizSessionViewProps> = ({ isCustom, customConfi
   const [isReady, setIsReady] = useState(false);
   const isDaily = !isCustom && searchParams.get('daily') === '1';
   const track = useTrack();
-  const questionType = parseQuestionType(searchParams.get('type'));
+  const questionType = track.splitsQuestionTypes === false ? 'all' : parseQuestionType(searchParams.get('type'));
   const defaultSubject = track.subjects[0].toLowerCase();
   const topic = parseTopic((searchParams.get('subject') || defaultSubject).toUpperCase() as SubjectCode, searchParams.get('topic'));
 

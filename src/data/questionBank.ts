@@ -38,7 +38,8 @@ export const quickGameItems = (qs: Question[]): Question[] =>
  * Select-all-that-apply items are left out unless `withSata`: the games, daily challenge and
  * live rooms can only ask single-answer questions, so they all go through here. Quiz,
  * Practice, Mock exam and Mistakes read SATA items (they render checkboxes).
- * Without `withSata` (the quick games), quickGameItems also applies.
+ * Without `withSata` (the quick games), quickGameItems also applies. A Civil Service subject or topic
+ * that is all passages, drawings or computations keeps its items, so picking it is never a dead end.
  */
 export function getPool(
   subject: SubjectCode | 'ALL',
@@ -48,8 +49,14 @@ export function getPool(
   withSata = false,
 ): Question[] {
   const base = subject === 'ALL' ? scope.flatMap((s) => QUESTIONS_BY_SUBJECT[s]) : QUESTIONS_BY_SUBJECT[subject] ?? [];
-  const typed = filterByQuestionType(withSata ? base : quickGameItems(singleAnswerOnly(base)), type);
-  return topic ? typed.filter((q) => q.topic === topic) : typed;
+  const pick = (qs: Question[]) => {
+    const typed = filterByQuestionType(qs, type);
+    return topic ? typed.filter((q) => q.topic === topic) : typed;
+  };
+  if (withSata) return pick(base);
+  const single = singleAnswerOnly(base);
+  const quick = pick(quickGameItems(single));
+  return quick.length === 0 && subject !== 'ALL' && trackOfSubject(subject).id === 'cse' ? pick(single) : quick;
 }
 
 export function subjectOf(questionId: string): SubjectCode {
