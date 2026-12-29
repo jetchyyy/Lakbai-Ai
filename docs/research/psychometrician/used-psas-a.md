@@ -264,3 +264,62 @@
 - psas-b01-057: criterion-only correction
 - psas-b01-058: difficulty from extreme groups
 - psas-b01-059: selection ratio computation
+- psas-b02-001: testimonials instead of evidence
+- psas-b02-002: percentile 16 to T
+- psas-b02-003: meaning of zero reliability
+- psas-b02-004: two rules give different hires (table)
+- psas-b02-005: criterion term
+- psas-b02-006: parallel forms with unequal means
+- psas-b02-007: range definition
+- psas-b02-008: reverse validity ceiling
+- psas-b02-009: unreached items look hard
+- psas-b02-010: expected successes from PPV
+- psas-b02-011: skewed reaction times
+- psas-b02-012: why percentiles help parents
+- psas-b02-013: random responding invalidates profile
+- psas-b02-014: median from a frequency table
+- psas-b02-015: Likert item with no variance
+- psas-b02-016: number of missed cases
+- psas-b02-017: percentage in middle stanines
+- psas-b02-018: screen then interview
+- psas-b02-019: Celsius interval scale
+- psas-b02-020: count items passing a CVR threshold
+- psas-b02-021: why concurrent for current status
+- psas-b02-022: CI for r includes zero
+- psas-b02-023: floor effect for impaired clients
+- psas-b02-024: regression residual
+- psas-b02-025: population SD
+- psas-b02-026: reliability drops in homogeneous group
+- psas-b02-027: meaning of r equal to zero
+- psas-b02-028: IQ 85 to percentile
+- psas-b02-029: undescribed samples
+- psas-b02-030: chi-square on 2x2 counts
+- psas-b02-031: very low reliability for placement
+- psas-b02-032: self-selected groups
+- psas-b02-033: 50th percentile is average
+- psas-b02-034: sten to T
+- psas-b02-035: r from r squared with sign
+- psas-b02-036: SEM after doubling length
+- psas-b02-037: estimated true score below mean
+- psas-b02-038: Friedman for repeated ranks
+- psas-b02-039: test bias definition
+- psas-b02-040: inter-scorer definition
+- psas-b02-041: solve regression for X
+- psas-b02-042: cutoff with best hit rate (table)
+- psas-b02-043: independent t choice
+- psas-b02-044: interpret a 95% CI statement
+- psas-b02-045: negative z score
+- psas-b02-046: common method inflation
+- psas-b02-047: standard score definition
+- psas-b02-048: screen moved to low-prevalence setting
+- psas-b02-049: caution on single subtests
+- psas-b02-050: 68% lower limit
+- psas-b02-051: correct both at .80
+- psas-b02-052: Bonferroni alpha
+- psas-b02-053: life events checklist
+- psas-b02-054: choose item for criterion prediction
+- psas-b02-055: phone version needs equivalence
+- psas-b02-056: rho with six ranks
+- psas-b02-057: scatterplot definition
+- psas-b02-058: all items p=.50 for wide range
+- psas-b02-059: SE estimate of zero
