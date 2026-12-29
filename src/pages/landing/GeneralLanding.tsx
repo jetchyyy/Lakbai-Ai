@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { visibleLicenses, isLicenseOpen } from '../../data/licenses';
 import type { Features } from '../../shared/sync-keys';
-import { SITE_GAMES, SITE_STATS } from '../../data/siteStats';
+import { SITE_GAMES, openBankCounts } from '../../data/siteStats';
 import { APP_NAME } from '../../lib/brand';
 import { cn } from '../../lib/utils';
 import { Laurel, MeanderField } from '../../components/common/Greek';
@@ -55,10 +55,11 @@ const statsFor = (features: Features): { value: number; label: string; suffix?: 
   const shown = visibleLicenses(features);
   const live = shown.filter((l) => isLicenseOpen(l, features)).length;
   const soon = shown.length - live;
+  const bank = openBankCounts(features);
   return [
     { value: live, label: live === 1 ? 'License live' : 'Licenses live', suffix: soon ? `+${soon} coming soon` : undefined },
-    { value: SITE_STATS.questions, label: 'Practice questions' },
-    { value: SITE_STATS.flashcards, label: 'Flashcards' },
+    { value: bank.questions, label: 'Practice questions' },
+    { value: bank.flashcards, label: 'Flashcards' },
     { value: SITE_GAMES.length, label: 'Study games' },
   ];
 };

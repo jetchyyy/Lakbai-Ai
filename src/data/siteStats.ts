@@ -1,6 +1,7 @@
 import subjectsData from './subjects.json';
 import { STATS } from 'virtual:site-data';
-import { TRACKS } from '../lib/tracks';
+import { TRACKS, tracksFor } from '../lib/tracks';
+import type { Features } from '../shared/sync-keys';
 
 /**
  * Counts for the landing and login pages. They are worked out at build time
@@ -27,6 +28,13 @@ export const SITE_STATS = {
   // subjects.json entries can land before their questions do; those topics aren't counted yet.
   topics: subjects.filter((s) => s.code in QUIZ_CODES).reduce((n, s) => n + s.coverage.length, 0),
 };
+
+/** Practice questions and flashcards across every license open to everyone today (general landing page). */
+export function openBankCounts(features: Features): { questions: number; flashcards: number } {
+  const codes = tracksFor(features).flatMap((t) => t.subjects);
+  const sum = (by: Record<string, number>) => codes.reduce((n, c) => n + (by[c] ?? 0), 0);
+  return { questions: sum(STATS.allQuestions), flashcards: sum(STATS.allFlashcards) };
+}
 
 export const SITE_GAMES = [
   { name: 'Quick Run', blurb: 'Fast quiz, build combos' },

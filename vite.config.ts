@@ -51,8 +51,8 @@ function siteData(): Plugin {
     resolveId: (source) => (source === id ? '\0' + id : undefined),
     load(resolved) {
       if (resolved !== '\0' + id) return
-      const count = (dir: string) =>
-        Object.fromEntries([...SUBJECT_FILES, ...CERT_FILES].map((f) => {
+      const count = (dir: string, codes = [...SUBJECT_FILES, ...CERT_FILES]) =>
+        Object.fromEntries(codes.map((f) => {
           const file = `./src/data/${dir}/${f}.json`
           this.addWatchFile(new URL(file, import.meta.url).pathname)
           return [f.toUpperCase(), (readJson(file) as unknown[]).length]
@@ -60,6 +60,7 @@ function siteData(): Plugin {
       const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0)
 
       const questionsBySubject = count('quizzes')
+      const allFiles = (dir: string) => readdirSync(new URL(`./src/data/${dir}/`, import.meta.url)).filter((n) => n.endsWith('.json')).map((n) => n.replace('.json', ''))
       type Q = { question: string; options: string[] }
       const samples = SUBJECT_FILES.flatMap((f) =>
         (readJson(`./src/data/quizzes/${f}.json`) as Q[]).filter(
@@ -72,6 +73,8 @@ function siteData(): Plugin {
         flashcards: sum(count('flashcards')),
         lightning: sum(count('lightning')),
         glossary: sum(count('glossary')),
+        allQuestions: count('quizzes', allFiles('quizzes')),
+        allFlashcards: count('flashcards', allFiles('flashcards')),
       }
       return `export const STATS = ${JSON.stringify(stats)};\nexport const SAMPLE_QUESTIONS = ${JSON.stringify(samples)};\n`
     },
