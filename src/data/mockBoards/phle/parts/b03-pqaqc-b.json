@@ -50,15 +50,15 @@
   },
   {
     "id": "pqaqc-b03-054",
-    "question": "A drug degrades by second-order kinetics (equal reactant concentrations) with $k_2 = 0.040\\text{ L}\\,\\text{mol}^{-1}\\,\\text{h}^{-1}$ and $C_0 = 0.50\\text{ mol/L}$. How long does the second half-life take, that is, the fall from $0.25$ to $0.125\\text{ mol/L}$?",
+    "question": "A second-order degradation (equal reactant concentrations) starting at $0.50\\text{ mol/L}$ has a first half-life of $50\\text{ h}$. How long does the whole fall from $0.50$ to $0.0625\\text{ mol/L}$ take?",
     "options": [
-      "$100\\text{ h}$",
-      "$50.0\\text{ h}$",
-      "$17.3\\text{ h}$",
-      "$25.0\\text{ h}$"
+      "$350\\text{ h}$",
+      "$150\\text{ h}$",
+      "$200\\text{ h}$",
+      "$87.5\\text{ h}$"
     ],
     "answer": 0,
-    "explanation": "Given: $k_2 = 0.040$; $C_0 = 0.50\\text{ mol/L}$; second half-life starts at $0.25\\text{ mol/L}$\nFormula: $t_{1/2} = \\dfrac{1}{k_2 C}$, where $C$ is the concentration at the start of that interval\nSubstitution: first $t_{1/2} = 1/(0.040 \\times 0.50) = 50\\text{ h}$; second $= 1/(0.040 \\times 0.25)$\nAnswer: $100\\text{ h}$, twice the first half-life.\n$50.0\\text{ h}$ assumes the half-life stays constant as in first order. $17.3\\text{ h}$ uses $\\ln 2/k$. $25.0\\text{ h}$ assumes each half-life halves, as in zero order.",
+    "explanation": "Given: $C_0 = 0.50\\text{ mol/L}$; first $t_{1/2} = 50\\text{ h}$; final $C = 0.0625\\text{ mol/L}$, three half-lives\nFormula: second order, $t_{1/2} = \\dfrac{1}{kC}$, so each half-life is twice the one before\nSubstitution: $50 + 100 + 200$\nAnswer: $350\\text{ h}$; check with $k = 0.040$: $(1/0.0625 - 1/0.50)/0.040 = 350\\text{ h}$.\n\n$150\\text{ h}$ keeps the half-life constant, as in first order. $200\\text{ h}$ is the third half-life alone. $87.5\\text{ h}$ halves each half-life, as in zero order.",
     "difficulty": "medium",
     "topic": "Physical, dissolution, disintegration and stability testing",
     "reference": "Martin's Physical Pharmacy: chemical kinetics and stability",
@@ -67,15 +67,15 @@
   },
   {
     "id": "pqaqc-b03-055",
-    "question": "In a USP <1216> friability test, ten $650\\text{ mg}$ tablets weigh $6.520\\text{ g}$ before and $6.462\\text{ g}$ after 100 revolutions, with no cracked or broken tablets. What is the friability, to be judged against the $1.0\\%$ limit?",
+    "question": "In a USP <1216> friability test, the first run of ten $650\\text{ mg}$ tablets loses $1.40\\%$ with no cracked tablets, above the $1.0\\%$ target. Two repeat runs on fresh samples lose $0.75\\%$ and $0.70\\%$. What result is reported?",
     "options": [
-      "$99.11\\%$",
-      "$0.89\\%$",
-      "$0.58\\%$",
-      "$8.90\\%$"
+      "$1.40\\%$",
+      "$0.95\\%$",
+      "$0.73\\%$",
+      "$2.85\\%$"
     ],
     "answer": 1,
-    "explanation": "Given: $W_1 = 6.520\\text{ g}$; $W_2 = 6.462\\text{ g}$\nFormula: $\\%F = \\dfrac{W_1 - W_2}{W_1} \\times 100$\nSubstitution: $(6.520 - 6.462)/6.520 \\times 100 = 0.058/6.520 \\times 100$\nAnswer: $0.89\\%$, which passes.\n$0.58\\%$ multiplies the gram loss by 10 instead of dividing by the initial weight. $8.90\\%$ slips a decimal place. $99.11\\%$ is the weight retained, not lost.",
+    "explanation": "Given: run 1 $= 1.40\\%$; repeats $= 0.75\\%$ and $0.70\\%$\nFormula: when the loss exceeds the target, repeat twice and take the mean of all three runs\nSubstitution: $(1.40 + 0.75 + 0.70)/3 = 2.85/3$\nAnswer: $0.95\\%$, within the $1.0\\%$ target, so the batch passes.\n\n$1.40\\%$ stops at the first run. $0.73\\%$ discards the first run and averages only the repeats. $2.85\\%$ adds the three losses without dividing.",
     "difficulty": "medium",
     "topic": "Physical, dissolution, disintegration and stability testing",
     "reference": "USP <1216> Tablet Friability",
@@ -84,19 +84,20 @@
   },
   {
     "id": "pqaqc-b03-056",
-    "question": "Both USP dissolution Apparatus 5 and Apparatus 6 are used for transdermal patches. Which statement correctly tells them apart?",
+    "question": "A transdermal patch is tested with USP dissolution Apparatus 6. How is it mounted on the cylinder, and at what medium temperature?",
     "options": [
-      "Apparatus 5 dips the patch on a reciprocating holder; Apparatus 6 mounts it on a rotating cylinder",
-      "Apparatus 5 mounts the patch on a rotating cylinder; Apparatus 6 holds it on a disk under a paddle",
-      "Apparatus 5 holds the patch on a disk under a paddle; Apparatus 6 mounts it on a rotating cylinder",
-      "Apparatus 5 holds the patch on a disk under a paddle; Apparatus 6 pumps medium through a flow cell"
+      "Release side facing inward, medium at $32\\,^\\circ\\text{C}$ to mimic skin",
+      "Release side facing outward, medium at $37\\,^\\circ\\text{C}$ to mimic blood",
+      "Release side facing outward, medium at $32\\,^\\circ\\text{C}$ to mimic skin",
+      "Release side facing inward, medium at $37\\,^\\circ\\text{C}$ to mimic blood"
     ],
     "answer": 2,
-    "explanation": "Apparatus 5 (paddle over disk) keeps the patch flat on a disk assembly at the vessel bottom, release side up, under a rotating paddle. Apparatus 6 (cylinder) replaces the paddle shaft with a stainless-steel cylinder on which the patch is mounted, release side out.\nReversing the two swaps their designs. A reciprocating holder is Apparatus 7, and a flow-through cell is Apparatus 4.",
+    "explanation": "Apparatus 6 replaces the paddle shaft with a stainless-steel cylinder. The backing of the patch goes against the cylinder so that the release surface faces the medium, which is held at $32\\,^\\circ\\text{C}$, close to skin surface temperature.\n\nWith the release side facing the cylinder, drug could not diffuse freely into the medium. $37\\,^\\circ\\text{C}$ is the usual temperature for oral dosage forms, not for patches.",
     "difficulty": "medium",
     "topic": "Physical, dissolution, disintegration and stability testing",
     "reference": "USP <724> Drug Release",
-    "category": "theory"
+    "category": "theory",
+    "math": true
   },
   {
     "id": "pqaqc-b03-057",
@@ -200,7 +201,7 @@
       "$7.00$"
     ],
     "answer": 0,
-    "explanation": "Given: acid arm through $(1, -0.5)$ and $(2, -1.5)$; base arm through $(7, -1.5)$ and $(9, 0.5)$\nFormula: acid arm $\\log k = 0.5 - \\text{pH}$ (slope $-1$); base arm $\\log k = \\text{pH} - 8.5$ (slope $+1$); minimum where they meet\nSubstitution: $0.5 - \\text{pH} = \\text{pH} - 8.5$, so $2\\,\\text{pH} = 9.0$\nAnswer: pH $4.50$\n$4.00$ stops where the acid arm reaches $\\log k = -3.5$ without solving for the intersection. $5.00$ is the midpoint of the lowest and highest pH studied. $7.00$ assumes neutrality is always most stable.",
+    "explanation": "Given: acid arm through $(1, -0.5)$ and $(2, -1.5)$; base arm through $(7, -1.5)$ and $(9, 0.5)$\nFormula: acid arm $\\log k = 0.5 - \\text{pH}$ (slope $-1$); base arm $\\log k = \\text{pH} - 8.5$ (slope $+1$); minimum where they meet\nSubstitution: $0.5 - \\text{pH} = \\text{pH} - 8.5$, so $2\\,\\text{pH} = 9.0$\nAnswer: pH $4.50$\n$4.00$ is the midpoint of pH $1$ and $7$, the first point of each arm. $5.00$ is the midpoint of the lowest and highest pH studied. $7.00$ assumes neutrality is always most stable.",
     "difficulty": "hard",
     "topic": "Physical, dissolution, disintegration and stability testing",
     "reference": "Martin's Physical Pharmacy: specific acid-base catalysis",
@@ -327,18 +328,18 @@
   },
   {
     "id": "pqaqc-b03-065",
-    "question": "An ethylene oxide cycle has a D-value of $3.0\\text{ min}$ for $\\textit{Bacillus atrophaeus}$. What exposure time reduces a bioburden of $10^3$ spores per unit to a sterility assurance level of $10^{-6}$?",
+    "question": "In validating an ethylene oxide cycle, a $90\\text{ min}$ half cycle inactivates all $10^6$ $\\textit{Bacillus atrophaeus}$ spores on every biological indicator. Counting this as a $6$-log reduction with log-linear kill, what survival probability per indicator does the $180\\text{ min}$ full cycle support?",
     "options": [
-      "$18\\text{ min}$",
-      "$9\\text{ min}$",
-      "$27\\text{ min}$",
-      "$36\\text{ min}$"
+      "$10^{-3}$",
+      "$10^{-12}$",
+      "$10^{-6}$",
+      "$10^{0}$"
     ],
     "answer": 2,
-    "explanation": "Given: $D = 3.0\\text{ min}$; $N_0 = 10^3$; $N = 10^{-6}$\nFormula: $t = D \\log_{10}(N_0/N)$\nSubstitution: $t = 3.0 \\times \\log_{10}(10^9) = 3.0 \\times 9$\nAnswer: $27\\text{ min}$\n$18\\text{ min}$ counts only the six logs of the SAL and ignores the bioburden. $9\\text{ min}$ stops at one survivor per unit. $36\\text{ min}$ is a 12-log overkill cycle.",
+    "explanation": "Given: $N_0 = 10^6$; $6$ logs in $90\\text{ min}$; full cycle $= 180\\text{ min}$\nFormula: $\\log N = \\log N_0 - \\text{total log reduction}$\nSubstitution: $180\\text{ min}$ gives $12$ logs, so $\\log N = 6 - 12 = -6$\nAnswer: $10^{-6}$. This is the half-cycle overkill approach.\n\n$10^{-12}$ reports the $12$-log reduction and forgets the $10^6$ starting spores. $10^{0}$ is the end of the half cycle. $10^{-3}$ credits the second half with only half of its logs.",
     "difficulty": "medium",
     "topic": "Pharmaceutical microbiology, sterilization and sterility testing",
-    "reference": "USP <1229> Sterilization of Compendial Articles",
+    "reference": "ISO 11135 Sterilization of health-care products: ethylene oxide; half-cycle overkill approach",
     "category": "problem",
     "math": true
   },
@@ -486,13 +487,13 @@
     "id": "pqaqc-b03-072",
     "question": "A $2.0\\text{ g}$ cefazolin vial is reconstituted to $20\\text{ mL}$ and given to a $70\\text{ kg}$ adult as a 15-minute bolus, no more than one dose in any hour. $K = 5\\text{ EU/kg}$ per hour, and lysate sensitivity $\\lambda = 0.06\\text{ EU/mL}$. What is the maximum valid dilution of the reconstituted solution?",
     "options": [
-      "$146$",
-      "$292$",
+      "$145.8$",
+      "$291.7$",
       "$4.17$",
       "$72.9$"
     ],
     "answer": 1,
-    "explanation": "Given: $M = 2000\\text{ mg}/70\\text{ kg} = 28.57\\text{ mg/kg}$ in one hour; $c = 100\\text{ mg/mL}$; $K = 5$; $\\lambda = 0.06$\nFormula: $\\text{EL} = K/M$; $\\text{MVD} = \\dfrac{\\text{EL} \\times c}{\\lambda}$\nSubstitution: $\\text{EL} = 5/28.57 = 0.175\\text{ EU/mg}$; $\\text{MVD} = 0.175 \\times 100/0.06$\nAnswer: $292$\n$72.9$ scales the 15-minute rate up to four doses in the hour. $146$ takes $M$ as two doses in the hour. $4.17$ omits the body weight from $M$, using 2000 mg/kg.",
+    "explanation": "Given: $M = 2000\\text{ mg}/70\\text{ kg} = 28.57\\text{ mg/kg}$ in one hour; $c = 100\\text{ mg/mL}$; $K = 5$; $\\lambda = 0.06$\nFormula: $\\text{EL} = K/M$; $\\text{MVD} = \\dfrac{\\text{EL} \\times c}{\\lambda}$\nSubstitution: $\\text{EL} = 5/28.57 = 0.175\\text{ EU/mg}$; $\\text{MVD} = 0.175 \\times 100/0.06$\nAnswer: $291.7$\n$72.9$ scales the 15-minute rate up to four doses in the hour. $145.8$ takes $M$ as two doses in the hour. $4.17$ omits the body weight from $M$, using 2000 mg/kg.",
     "difficulty": "hard",
     "topic": "Pharmaceutical microbiology, sterilization and sterility testing",
     "reference": "USP <85> Bacterial Endotoxins Test",
@@ -685,7 +686,7 @@
     "math": true,
     "figure": {
       "type": "plot",
-      "caption": "Acute HIV infection markers",
+      "caption": "HIV RNA and antibody in acute infection",
       "xLabel": "Days after exposure",
       "yLabel": "Marker value",
       "series": [
@@ -719,28 +720,6 @@
           ]
         },
         {
-          "label": "CD4 count (×100 cells/µL)",
-          "dashed": true,
-          "points": [
-            [
-              0,
-              9
-            ],
-            [
-              10,
-              8.5
-            ],
-            [
-              21,
-              4.5
-            ],
-            [
-              30,
-              6
-            ]
-          ]
-        },
-        {
           "label": "Antibody (S/CO)",
           "points": [
             [
@@ -770,15 +749,15 @@
   },
   {
     "id": "pqaqc-b03-084",
-    "question": "In an area of the Philippines endemic for typhoid, a first-week Widal test shows anti-O 1:320 and anti-H 1:160, while blood culture is still pending. A single serum cannot confirm infection. What is the lowest reciprocal anti-O titer in a sample 10 to 14 days later that would be a significant rise?",
+    "question": "In a typhoid-endemic area, a tube Widal test is set up: tube 1 holds serum diluted $1:10$, each next tube is a further twofold dilution, and an equal volume of O antigen is then added to every tube. Agglutination is last seen in tube 5. What reciprocal anti-O titer, based on the final serum dilution, is reported?",
     "options": [
-      "$2560$",
-      "$1280$",
-      "$5120$",
-      "$640$"
+      "$160$",
+      "$320$",
+      "$640$",
+      "$100$"
     ],
     "answer": 1,
-    "explanation": "Given: acute anti-O reciprocal titer 320\nFormula: a significant rise is at least fourfold (two doubling dilutions)\nSubstitution: $320 \\times 4$\nAnswer: $1280$. Past exposure and vaccination raise single titers in endemic areas, so blood culture, most often positive in week 1, is the better early test.\n$640$ is only a twofold rise, within test variation. $2560$ demands an eightfold rise. $5120$ reads four doubling dilutions as the requirement.",
+    "explanation": "Given: tube 1 $= 1:10$; twofold series; equal volume of antigen; end point in tube 5\nFormula: final dilution $= 1:(10 \\times 2^{5-1} \\times 2)$\nSubstitution: tube 5 serum is $1:160$; adding an equal volume of antigen doubles it\nAnswer: $320$, that is, $1:320$. In an endemic area one titer cannot confirm typhoid, because past infection and vaccination raise it; a fourfold rise or, better, a blood culture in week 1 is needed.\n\n$160$ ignores the antigen volume. $640$ counts one doubling too many. $100$ raises the dilution by equal steps ($1:10, 1:20, 1:30, 1:40, 1:50$, then doubled) instead of twofold.",
     "difficulty": "hard",
     "topic": "Pathogenic microorganisms, parasitology and immunology",
     "reference": "Jawetz Medical Microbiology: Salmonella serology",
@@ -855,31 +834,31 @@
   },
   {
     "id": "pqaqc-b03-089",
-    "question": "Under DOH health care waste segregation, which bag colors are used for infectious or pathological waste and for dry non-infectious general waste, respectively?",
+    "question": "Under DOH health care waste segregation, which bag colors are used for infectious or pathological waste and for non-biodegradable general waste, respectively?",
     "options": [
-      "Orange for infectious; black for dry general",
-      "Red for infectious; green for dry general",
-      "Yellow for infectious; green for dry general",
-      "Yellow for infectious; black for dry general"
+      "Orange for infectious; black for non-biodegradable general",
+      "Red for infectious; green for non-biodegradable general",
+      "Yellow for infectious; green for non-biodegradable general",
+      "Yellow for infectious; black for non-biodegradable general"
     ],
     "answer": 3,
-    "explanation": "Infectious and pathological wastes go into yellow bags and dry non-infectious general waste into black bags.\nGreen bags are for wet, biodegradable general waste, so they do not take dry waste. Orange marks radioactive waste. Red is not the DOH color for infectious or pathological waste bags.",
+    "explanation": "Infectious and pathological wastes go into yellow bags and non-biodegradable general waste into black bags.\n\nGreen bags are for biodegradable general waste. Orange marks radioactive waste, and red is not used for infectious or pathological waste.",
     "difficulty": "easy",
     "topic": "Public health, epidemiology, sanitation and disease control",
-    "reference": "DOH Health Care Waste Management Manual",
+    "reference": "DOH Health Care Waste Management Manual, 4th ed. (2020), Table 4",
     "category": "theory"
   },
   {
     "id": "pqaqc-b03-090",
-    "question": "A community of $50{,}000$ residents records $400$ deaths in a year. Among its $1{,}200$ diagnosed tuberculosis patients, $80$ die of the disease. What is the tuberculosis case fatality rate?",
+    "question": "A community of $50{,}000$ residents has a crude death rate of $8.0$ per $1{,}000$ for the year. Tuberculosis was diagnosed in $1{,}200$ residents, and $80$ of them died of it. What is the proportionate mortality from tuberculosis?",
     "options": [
-      "$20.0\\%$",
-      "$0.160\\%$",
       "$6.67\\%$",
+      "$0.160\\%$",
+      "$20.0\\%$",
       "$2.40\\%$"
     ],
     "answer": 2,
-    "explanation": "Given: 80 TB deaths among 1 200 cases\nFormula: $\\text{CFR} = \\dfrac{\\text{deaths from the disease}}{\\text{diagnosed cases}} \\times 100$\nSubstitution: $80/1200 \\times 100$\nAnswer: $6.67\\%$ (the crude death rate here is 8.0 per 1 000).\n$20.0\\%$ is the share of all deaths due to TB. $0.160\\%$ is the TB-specific death rate in the whole population. $2.40\\%$ is the proportion of residents with TB.",
+    "explanation": "Given: $\\text{CDR} = 8.0$ per $1{,}000$; population $50{,}000$; $80$ TB deaths\nFormula: all deaths $= \\text{CDR} \\times \\dfrac{\\text{population}}{1000}$; proportionate mortality $= \\dfrac{\\text{deaths from the cause}}{\\text{all deaths}} \\times 100$\nSubstitution: all deaths $= 8.0 \\times 50 = 400$; $80/400 \\times 100$\nAnswer: $20.0\\%$\n\n$6.67\\%$ is the case fatality rate, $80/1200$. $0.160\\%$ is the TB-specific death rate in the whole population. $2.40\\%$ is the proportion of residents diagnosed with TB.",
     "difficulty": "medium",
     "topic": "Public health, epidemiology, sanitation and disease control",
     "reference": "Gordis Epidemiology: measures of mortality",
@@ -1066,32 +1045,32 @@
   },
   {
     "id": "pqaqc-b03-098",
-    "question": "A case-control study finds, among cases, 60 exposed and 40 unexposed; among controls, 30 exposed and 70 unexposed. What is the odds ratio for exposure?",
+    "question": "A 1:1 matched case-control study has $100$ pairs: both exposed in $20$, only the case exposed in $30$, only the control exposed in $12$, and neither in $38$. What is the matched-pairs odds ratio for exposure?",
     "options": [
-      "$2.00$",
-      "$3.50$",
-      "$1.83$",
-      "$0.286$"
+      "$2.13$",
+      "$2.50$",
+      "$1.56$",
+      "$0.40$"
     ],
     "answer": 1,
-    "explanation": "Given: $a = 60$, $b = 30$, $c = 40$, $d = 70$\nFormula: $\\text{OR} = \\dfrac{ad}{bc}$\nSubstitution: $(60 \\times 70)/(30 \\times 40) = 4200/1200$\nAnswer: $3.50$, above 1, so exposure is a risk factor.\n$0.286$ inverts the ratio. $1.83$ computes a relative risk, $(60/90)/(40/110)$, which a case-control design cannot give. $2.00$ is the ratio of exposed cases to exposed controls.",
+    "explanation": "Given: discordant pairs $b = 30$ (case only) and $c = 12$ (control only)\nFormula: matched $\\text{OR} = b/c$\nSubstitution: $30/12$\nAnswer: $2.50$; exposure is a risk factor. Concordant pairs carry no information on the association.\n\n$2.13$ breaks the matching and takes $ad/bc$ from $50/50$ cases and $32/68$ controls. $1.56$ is the ratio of exposed cases to exposed controls, $50/32$. $0.40$ inverts the discordant pairs.",
     "difficulty": "hard",
     "topic": "Public health, epidemiology, sanitation and disease control",
-    "reference": "Gordis Epidemiology: case-control studies and the odds ratio",
+    "reference": "Gordis Epidemiology: matched-pairs case-control studies",
     "category": "problem",
     "math": true
   },
   {
     "id": "pqaqc-b03-099",
-    "question": "In a Phase III trial, which assignment correctly matches each safeguard to the bias it mainly controls?",
+    "question": "A randomized trial was double-blind, but recruiters could read the next assignment through thin envelopes and held frail patients back from the new drug. Which safeguard failed, and what bias resulted?",
     "options": [
-      "Randomization: confounding; concealment: selection bias; blinding: ascertainment bias",
-      "Randomization: ascertainment bias; concealment: confounding; blinding: selection bias",
-      "Randomization: confounding; concealment: ascertainment bias; blinding: selection bias",
-      "Randomization: selection bias; concealment: ascertainment bias; blinding: confounding"
+      "Allocation concealment, giving selection bias",
+      "Outcome blinding, giving ascertainment bias",
+      "Sequence generation, giving recall bias",
+      "Intention-to-treat, giving attrition bias"
     ],
     "answer": 0,
-    "explanation": "Randomization balances known and unknown confounders between arms. Concealing the allocation sequence stops recruiters from steering who enters which arm. Blinding participants and assessors stops knowledge of treatment from shaping how outcomes are reported and judged.\nBlinding cannot fix who was enrolled, concealment has no effect on how outcomes are later assessed, and the other pairings move these roles to the wrong safeguard.",
+    "explanation": "Allocation concealment keeps the upcoming assignment unknown until a patient is enrolled. When recruiters can foresee it, they can steer who enters each arm, so the groups differ at baseline: selection bias.\n\nBlinding acts after assignment and was intact. The random sequence itself may have been sound, and recall bias concerns remembered exposures. Intention-to-treat governs how enrolled patients are analyzed, not who is enrolled.",
     "difficulty": "hard",
     "topic": "Public health, epidemiology, sanitation and disease control",
     "reference": "ICH E9 Statistical Principles for Clinical Trials; CONSORT",

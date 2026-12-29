@@ -4,14 +4,14 @@ import math
 
 
 def pqaqc_b03_054():
-    k2, c0 = 0.040, 0.50
-    start = c0 / 2
-    return (1 / (start / 2) - 1 / start) / k2
+    c0, first = 0.50, 50
+    k = 1 / (first * c0)
+    return (1 / 0.0625 - 1 / c0) / k
 
 
 def pqaqc_b03_055():
-    before, after = 6.520, 6.462
-    return (before - after) / before * 100
+    runs = [1.40, 0.75, 0.70]
+    return sum(runs) / len(runs)
 
 
 def pqaqc_b03_058():
@@ -35,8 +35,8 @@ def pqaqc_b03_060():
 
 
 def pqaqc_b03_065():
-    d, n0, sal = 3.0, 1e3, 1e-6
-    return d * math.log10(n0 / sal)
+    spores, half_logs, half, full = 1e6, 6, 90, 180
+    return spores * 10 ** (-half_logs * full / half)
 
 
 def pqaqc_b03_066():
@@ -76,8 +76,8 @@ def pqaqc_b03_083():
 
 
 def pqaqc_b03_084():
-    acute, fold = 320, 2 ** 2
-    return acute * fold
+    start, tube, antigen = 10, 5, 2
+    return start * 2 ** (tube - 1) * antigen
 
 
 def pqaqc_b03_085():
@@ -91,8 +91,8 @@ def pqaqc_b03_086():
 
 
 def pqaqc_b03_090():
-    tb_deaths, tb_cases = 80, 1200
-    return tb_deaths / tb_cases * 100
+    cdr, population, tb_deaths = 8.0, 50000, 80
+    return tb_deaths / (cdr * population / 1000) * 100
 
 
 def pqaqc_b03_091():
@@ -120,5 +120,5 @@ def pqaqc_b03_097():
 
 
 def pqaqc_b03_098():
-    a, c, b, d = 60, 40, 30, 70
-    return a * d / (b * c)
+    case_only, control_only = 30, 12
+    return case_only / control_only
