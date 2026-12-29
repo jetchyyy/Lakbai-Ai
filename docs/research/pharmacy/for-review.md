@@ -20,7 +20,7 @@ The checkers settled every key but asked for a pharmacist's eye on these.
 - pcog-b03: 061, 070, 087.
 - pchem-b03: 042, 044, 061, 065, 067, 071, 093.
 - pprac-b03: 005, 012, 016, 024, 047.
-- pcol-b03: 063, 076, 086, 091, 092, 096.
+- pcol-b03: 054, 062, 063, 064, 076, 086, 091, 092, 096, 098.
 
 ## Which USP <795> rules does the exam use?
 
