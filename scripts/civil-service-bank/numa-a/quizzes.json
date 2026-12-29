@@ -259,13 +259,13 @@
     "id": "numa-017",
     "question": "Evaluate: 4 1/2 - 2 3/4 + 1 5/8",
     "options": [
-      "2 7/8",
       "3 3/8",
       "3 7/8",
-      "4 1/8"
+      "4 1/8",
+      "4 3/8"
     ],
-    "answer": 1,
-    "explanation": "Convert to eighths: 4 4/8 - 2 6/8 + 1 5/8.\nBorrow 1 from 4: 3 12/8 - 2 6/8 = 1 6/8.\nAdd 1 5/8: 2 11/8 = 3 3/8.\n2 7/8 subtracts 1/2 too much when borrowing (2 7/8 + 1/2 = 3 3/8). 3 7/8 subtracts 2 1/4 instead of 2 3/4 (4 4/8 - 2 2/8 + 1 5/8). 4 1/8 subtracts 2 instead of 2 3/4 (4 4/8 - 2 + 1 5/8).",
+    "answer": 0,
+    "explanation": "Convert to eighths: 4 4/8 - 2 6/8 + 1 5/8.\nBorrow 1 from 4: 3 12/8 - 2 6/8 = 1 6/8.\nAdd 1 5/8: 2 11/8 = 3 3/8.\n4 3/8 forgets to reduce 4 to 3 when borrowing 1 (4 12/8 - 2 6/8 + 1 5/8). 3 7/8 subtracts 2 1/4 instead of 2 3/4 (4 4/8 - 2 2/8 + 1 5/8). 4 1/8 subtracts 2 instead of 2 3/4 (4 4/8 - 2 + 1 5/8).",
     "difficulty": "medium",
     "topic": "Basic Operations: Whole Numbers, Fractions and Decimals",
     "reference": "Fractions: mixed-number addition and subtraction",
@@ -293,11 +293,11 @@
     "options": [
       "3",
       "6",
-      "8",
-      "11"
+      "7",
+      "9"
     ],
     "answer": 1,
-    "explanation": "Subtract multiples of 13: 13 × 300 = 3,900, leaving 4,387 - 3,900 = 487.\nNext, 13 × 30 = 390, leaving 487 - 390 = 97.\nFinally, 13 × 7 = 91, leaving a remainder of 97 - 91 = 6.\n3 uses 13 × 7 = 94 (97 - 94 = 3). 8 uses 13 × 3 = 399 instead of 390 (95 - 87 = 8, or subtracting 89 from 97). 11 subtracts 13 × 6 = 78 from 89 instead of 97.",
+    "explanation": "Subtract multiples of 13: 13 × 300 = 3,900, leaving 4,387 - 3,900 = 487.\nNext, 13 × 30 = 390, leaving 487 - 390 = 97.\nFinally, 13 × 7 = 91, leaving a remainder of 97 - 91 = 6.\n7 is the final quotient digit (13 × 7 = 91) rather than the remainder. 3 is the hundreds/tens quotient digit (337). 9 stops after dividing 438 by 13 without bringing down the final 7 (438 - 429 = 9).",
     "difficulty": "medium",
     "topic": "Basic Operations: Whole Numbers, Fractions and Decimals",
     "reference": "Whole numbers: division and remainder",
@@ -633,7 +633,7 @@
       "14"
     ],
     "answer": 1,
-    "explanation": "Find total pieces: (15 3/4) ÷ (1 1/8) = (63/4) ÷ (9/8) = (63/4) × (8/9) = 7 × 2 = 14 pieces.\nPieces given away: (2/7) × 14 = 4 pieces.\nRemaining pieces: 14 - 4 = 10.\n14 is the total number of pieces before giving any away. 4 is the number of pieces given away. 12 subtracts 2 instead of 2/7 of 14.",
+    "explanation": "Find total pieces: (15 3/4) ÷ (1 1/8) = (63/4) ÷ (9/8) = (63/4) × (8/9) = 7 × 2 = 14 pieces.\nPieces given away: (2/7) × 14 = 4 pieces.\nRemaining pieces: 14 - 4 = 10.\n14 is the total number of pieces before giving any away. 4 is the number of pieces given away. 12 subtracts the numerator 2 directly instead of 2/7 of 14.",
     "difficulty": "hard",
     "topic": "Basic Operations: Whole Numbers, Fractions and Decimals",
     "reference": "Fractions: division followed by fractional remainder",
@@ -886,10 +886,10 @@
       "₱760",
       "₱800",
       "₱840",
-      "₱880"
+      "₱1,000"
     ],
     "answer": 1,
-    "explanation": "After 25% markup: ₱800 + ₱200 = ₱1,000.\nAfter 20% discount on ₱1,000: ₱1,000 - ₱200 = ₱800.\n₱840 adds the net 5% (25% - 20%) to ₱800. ₱760 subtracts 5% from ₱800. ₱880 applies a 10% markup.",
+    "explanation": "After 25% markup: ₱800 + ₱200 = ₱1,000.\nAfter 20% discount on ₱1,000: ₱1,000 - ₱200 = ₱800.\n₱840 adds the net 5% (25% - 20%) to ₱800. ₱760 subtracts 5% from ₱800. ₱1,000 stops after the 25% markup without applying the 20% discount.",
     "difficulty": "medium",
     "topic": "Percent, Ratio and Proportion",
     "reference": "Percent: successive markup and discount",
@@ -932,12 +932,12 @@
     "question": "If 6 workers can paint a fence in 10 days, how many days will 15 workers take at the same rate?",
     "options": [
       "4 days",
-      "5 days",
-      "12 days",
+      "6 days",
+      "16 days",
       "25 days"
     ],
     "answer": 0,
-    "explanation": "Total work = 6 × 10 = 60 worker-days.\nWith 15 workers: 60 ÷ 15 = 4 days.\n25 days uses direct proportion (15 ÷ 6 × 10) instead of inverse proportion. 5 days assumes 12 workers. 12 days adds 2 to 10.",
+    "explanation": "Total work = 6 × 10 = 60 worker-days.\nWith 15 workers: 60 ÷ 15 = 4 days.\n25 days uses direct proportion (15 ÷ 6 × 10) instead of inverse proportion. 16 days adds 6 + 10 instead of multiplying and dividing. 6 days divides 60 worker-days by 10 days instead of 15 workers.",
     "difficulty": "medium",
     "topic": "Percent, Ratio and Proportion",
     "reference": "Proportion: inverse proportion",
@@ -1206,10 +1206,10 @@
       "8 machines",
       "15 machines",
       "18 machines",
-      "24 machines"
+      "108 machines"
     ],
     "answer": 2,
-    "explanation": "Total machine-hours: 12 × 9 = 108.\nMachines needed for 6 hours: 108 ÷ 6 = 18 machines.\n8 machines uses direct proportion (12 × 6/9) instead of inverse proportion. 15 machines adds 3 instead of scaling. 24 machines assumes 4.5 hours.",
+    "explanation": "Total machine-hours: 12 × 9 = 108.\nMachines needed for 6 hours: 108 ÷ 6 = 18 machines.\n8 machines uses direct proportion (12 × 6 ÷ 9) instead of inverse proportion. 15 machines adds the 3-hour difference (9 - 6) directly to 12. 108 machines stops at total machine-hours without dividing by 6.",
     "difficulty": "medium",
     "topic": "Percent, Ratio and Proportion",
     "reference": "Proportion: inverse proportion for machines",
@@ -1395,13 +1395,13 @@
     "id": "numa-088",
     "question": "A trader buys goods at a 20% discount off the ₱5,000 list price and sells them at a 15% markup over the list price. What is the trader's profit as a percent of the cost paid?",
     "options": [
+      "30.4%",
       "35%",
-      "40%",
-      "43.75%",
-      "48%"
+      "38%",
+      "43.75%"
     ],
-    "answer": 2,
-    "explanation": "Cost paid: 80% of ₱5,000 = ₱4,000.\nSelling price: 115% of ₱5,000 = ₱5,750.\nProfit = ₱1,750; profit as percent of cost = 1,750 ÷ 4,000 = 7 ÷ 16 = 43.75%.\n35% adds 20% + 15% based on list price. 40% divides ₱1,750 by ₱4,375 (using 87.5% as cost). 48% adds 1.20 × 1.15 - 1 = 38% plus 10%.",
+    "answer": 3,
+    "explanation": "Cost paid: 80% of ₱5,000 = ₱4,000.\nSelling price: 115% of ₱5,000 = ₱5,750.\nProfit = ₱1,750; profit as percent of cost = 1,750 ÷ 4,000 = 7 ÷ 16 = 43.75%.\n35% adds 20% + 15% based on list price. 30.4% divides ₱1,750 profit by the ₱5,750 selling price instead of cost. 38% computes 1.20 × 1.15 - 1 instead of 1.15 ÷ 0.80 - 1.",
     "difficulty": "hard",
     "topic": "Percent, Ratio and Proportion",
     "reference": "Percent: profit percent based on cost vs list price",
@@ -1412,12 +1412,12 @@
     "question": "A price is increased by 25%, then decreased by 20%, and finally increased by 10%. What is the overall percent increase from the original price?",
     "options": [
       "10%",
-      "12%",
+      "5%",
       "15%",
-      "18%"
+      "35%"
     ],
     "answer": 0,
-    "explanation": "Start with 100: +25% gives 125; -20% of 125 (-25) returns to 100; +10% of 100 gives 110.\nOverall percent increase: 110 - 100 = 10%.\n15% adds and subtracts the percents directly (25 - 20 + 10). 12% subtracts 20 from 125 (20% of 100) and then adds 7 (125 - 20 + 7 = 112). 18% subtracts 15 instead of 25 and adds 8 (125 - 15 + 8 = 118).",
+    "explanation": "Start with 100: +25% gives 125; -20% of 125 (-25) returns to 100; +10% of 100 gives 110.\nOverall percent increase: 110 - 100 = 10%.\n15% adds and subtracts the percents directly (25 - 20 + 10). 5% stops after subtracting 25 - 20 without adding 10%. 35% adds 25% + 10% while ignoring the 20% decrease.",
     "difficulty": "hard",
     "topic": "Percent, Ratio and Proportion",
     "reference": "Percent: three successive percent changes",
@@ -1955,13 +1955,13 @@
     "id": "numa-123",
     "question": "What number should replace the blank in the sequence: 2, 5, 14, 41, 122, ___?",
     "options": [
+      "203",
       "244",
-      "325",
       "365",
-      "390"
+      "487"
     ],
     "answer": 2,
-    "explanation": "Each term is multiplied by 3 minus 1 (or differences triple: +3, +9, +27, +81, +243).\nNext term: 122 × 3 - 1 = 366 - 1 = 365.\n244 doubles 122. 325 adds 203 (using 122 + 203 instead of 122 + 243). 390 adds 24 to 366 instead of subtracting 1.",
+    "explanation": "Each term is multiplied by 3 minus 1 (or differences triple: +3, +9, +27, +81, +243).\nNext term: 122 × 3 - 1 = 366 - 1 = 365.\n203 repeats the previous difference of +81 (122 + 81). 244 doubles 122. 487 multiplies by 4 minus 1 (122 × 4 - 1) instead of 3.",
     "difficulty": "medium",
     "topic": "Number Sequence",
     "reference": "Number sequences: tripling minus one",
@@ -2068,12 +2068,12 @@
     "question": "What number should replace the blank in the sequence: 50, 48, 44, 36, 20, ___?",
     "options": [
       "-12",
-      "-4",
+      "2",
       "4",
       "12"
     ],
     "answer": 0,
-    "explanation": "The differences double in magnitude while staying negative: -2, -4, -8, -16.\nThe next difference is -32, so 20 - 32 = -12.\n4 repeats -16. -4 subtracts 24. 12 subtracts 8.",
+    "explanation": "The differences double in magnitude while staying negative: -2, -4, -8, -16.\nThe next difference is -32, so 20 - 32 = -12.\n4 repeats -16 (20 - 16). 2 subtracts 18 (increasing the difference by 2 instead of doubling). 12 subtracts 8 (20 - 8).",
     "difficulty": "hard",
     "topic": "Number Sequence",
     "reference": "Number sequences: negative doubling differences",
