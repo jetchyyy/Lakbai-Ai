@@ -32,3 +32,37 @@ def pqaqc_b03_059():
 def pqaqc_b03_060():
     emitted, fine = 240, 84
     return fine / emitted * 100
+
+
+def pqaqc_b03_065():
+    d, n0, sal = 3.0, 1e3, 1e-6
+    return d * math.log10(n0 / sal)
+
+
+def pqaqc_b03_066():
+    growth = [0.1, 0.01]
+    return 1 / min(growth)
+
+
+def pqaqc_b03_070():
+    pts = [(0, 0), (4, 0.10), (8, 1.0), (20, 1.0), (24, 0.10), (28, 0)]
+    return sum((t2 - t1) * (a + b) / 2 for (t1, a), (t2, b) in zip(pts, pts[1:]))
+
+
+def pqaqc_b03_071():
+    positive, filled = 2, 5000
+    return positive / filled * 100
+
+
+def pqaqc_b03_072():
+    mg, ml, kg, k, lam = 2000, 20, 70, 5, 0.06
+    limit = k / (mg / kg)
+    return limit * (mg / ml) / lam
+
+
+def pqaqc_b03_073():
+    std = [14.1, 16.0, 18.1]
+    unk = [13.3, 15.4, 17.3]
+    f = sum(unk) / 3 - sum(std) / 3
+    e = ((std[2] - std[0]) + (unk[2] - unk[0])) / 4
+    return 100 * 10 ** (f / e * math.log10(2))
