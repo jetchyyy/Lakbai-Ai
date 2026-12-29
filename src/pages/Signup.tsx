@@ -34,6 +34,7 @@ import {
   Wrench,
   Zap,
   type LucideIcon, Stethoscope, HardHat, PlugZap, Cog, Pill,
+  Landmark,
 } from 'lucide-react';
 import { AuthShell } from '../components/auth/AuthShell';
 import { EMAIL_RE, inputClass } from '../components/auth/styles';
@@ -46,19 +47,20 @@ import { PENDING_PROFILE_KEY, toApiProfile } from '../lib/sync';
 import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EmailCodeForm } from '../components/auth/EmailCodeForm';
 import { TermsConsent } from '../components/auth/TermsConsent';
-import { nextEngineeringSittings, nextLetSittings, nextMonths, nextPharmacySittings, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
+import { nextCseSittings, nextEngineeringSittings, nextLetSittings, nextMonths, nextPharmacySittings, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
 import { groupTracks } from '../lib/licenses';
-import { letMajors, subjectsOf, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
+import { letMajors, subjectsOf, trackForProfile, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
 import { cn } from '../lib/utils';
 import { REF_CODE_RE, clearRefCode, normalizeRefCode, readRefCode, saveRefCode } from '../lib/referral';
-import { isEngineeringTrack, isNonAccountingTrack, isNursingTrack, isPharmacyTrack, isTeachingTrack, type Features } from '../shared/sync-keys';
+import { CSE_LEVELS, isEngineeringTrack, isGovernmentTrack, isNonAccountingTrack, isNursingTrack, isPharmacyTrack, isTeachingTrack, type CseLevel, type Features } from '../shared/sync-keys';
+import { CSE_EXAM, cseItems } from '../lib/civilService';
 import type { SubjectCode } from '../types';
 
 const EXPO = [0.16, 1, 0.3, 1] as const;
 
 type Option<T> = { value: T; label: string; hint?: string; icon?: LucideIcon };
 
-const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope, phle: Pill, let: GraduationCap, civil: HardHat, ree: Zap, rme: PlugZap, mech: Cog };
+const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope, phle: Pill, let: GraduationCap, civil: HardHat, ree: Zap, rme: PlugZap, mech: Cog, cse: Landmark };
 const toTrackOption = (t: Track): Option<TrackId> => ({
   value: t.id,
   label: t.id === 'cpa' ? 'CPA Licensure Exam (CPALE)' : `${t.name} (${t.short})`,
@@ -77,7 +79,9 @@ const statusOptionsFor = (trackId: TrackId): Option<ReviewerStatus>[] => [
           ? 'Education student'
           : isEngineeringTrack(trackId)
             ? 'Engineering student'
-            : 'BSA student',
+            : isGovernmentTrack(trackId)
+              ? 'College student'
+              : 'BSA student',
     hint: 'Still in college',
     icon: GraduationCap,
   },
@@ -109,6 +113,13 @@ const LET_MAJOR_ICONS: Record<string, LucideIcon> = {
   LTVT: Briefcase,
 };
 
+const CSE_LEVEL_OPTIONS: Option<CseLevel>[] = CSE_LEVELS.map((value) => ({
+  value,
+  label: CSE_EXAM.levels[value].name,
+  hint: `${value === 'prof' ? 'With Analytical Ability' : 'With Clerical Ability'} · ${cseItems(value)} items`,
+  icon: value === 'prof' ? Landmark : BookOpen,
+}));
+
 const YEARS: Option<number>[] = [1, 2, 3, 4, 5].map((y) => ({
   value: y,
   label: ['1st', '2nd', '3rd', '4th', '5th'][y - 1] + ' year',
@@ -127,6 +138,7 @@ interface Answers {
   track?: TrackId;
   letLevel?: LetLevel;
   letMajor?: SubjectCode | null;
+  cseLevel?: CseLevel;
   status?: ReviewerStatus;
   yearLevel?: number;
   targetExam?: string;
@@ -211,7 +223,12 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     }
   }, [wantedLicense, availableTracks, answers.track]);
 
-  const track = trackOf(answers.track);
+  // Civil Service: the subtests asked about follow the chosen level. Memoized: the steps depend on it.
+  const track = useMemo(() => {
+    const t = trackOf(answers.track);
+    return t.id === 'cse' ? trackForProfile(t, null, answers.cseLevel) : t;
+  }, [answers.track, answers.cseLevel]);
+  const isCse = track.id === 'cse';
   const isLet = isTeachingTrack(track.id);
   const majorOptions = useMemo<Option<SubjectCode>[]>(
     () =>
@@ -228,7 +245,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
   const steps: StepId[] = useMemo(
     () => [
       ...(availableTracks.length > 1 ? (['track'] as StepId[]) : []),
-      ...(isLet ? (['level'] as StepId[]) : []),
+      ...(isLet || isCse ? (['level'] as StepId[]) : []),
       ...(isLet && answers.letLevel === 'secondary' ? (['major'] as StepId[]) : []),
       'status',
       answers.status === 'student' ? 'year' : 'exam',
@@ -237,7 +254,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
       completing ? 'agree' : 'account',
       'done',
     ],
-    [answers.letLevel, answers.status, availableTracks.length, completing, isLet, track],
+    [answers.letLevel, answers.status, availableTracks.length, completing, isCse, isLet, track],
   );
   const step = steps[stepIndex];
   const questionCount = steps.length - 1; // "done" is not a question
@@ -249,9 +266,10 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
       if (isLet) return nextLetSittings();
       if (isEngineeringTrack(track.id)) return nextEngineeringSittings(track.id);
       if (isPharmacyTrack(track.id)) return nextPharmacySittings();
+      if (isCse) return nextCseSittings();
       return isNursingTrack(track.id) ? nextMonths(new Date(), 12) : nextMonths();
     },
-    [isLet, track],
+    [isCse, isLet, track],
   );
   const EXAMS: Option<string>[] = [
     ...sittings.map((s, i) => ({ value: s.value, label: s.label, icon: i === 0 ? CalendarCheck : CalendarDays })),
@@ -281,7 +299,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
 
   /** Changing the track clears subjects, LET level/major, and the exam date picked for the old one. */
   const chooseTrack = (value: TrackId) => {
-    setAnswers((a) => (a.track === value ? a : { ...a, track: value, letLevel: undefined, letMajor: undefined, focusSubjects: [], targetExam: undefined }));
+    setAnswers((a) => (a.track === value ? a : { ...a, track: value, letLevel: undefined, letMajor: undefined, cseLevel: undefined, focusSubjects: [], targetExam: undefined }));
     window.setTimeout(() => go(1), 260);
   };
 
@@ -291,6 +309,11 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
       letLevel: value,
       letMajor: value === 'elementary' ? null : a.letMajor,
     }));
+    window.setTimeout(() => go(1), 260);
+  };
+
+  const chooseCseLevel = (value: CseLevel) => {
+    setAnswers((a) => (a.cseLevel === value ? a : { ...a, cseLevel: value, focusSubjects: [] }));
     window.setTimeout(() => go(1), 260);
   };
 
@@ -307,6 +330,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
     targetExam: answers.status === 'student' ? undefined : answers.targetExam,
     focusSubjects: answers.focusSubjects,
     letMajor: isLet && answers.letLevel === 'secondary' ? (answers.letMajor ?? null) : null,
+    cseLevel: isCse ? (answers.cseLevel ?? 'prof') : undefined,
     dailyQuestions: answers.dailyQuestions ?? 30,
   });
 
@@ -447,7 +471,13 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
               </Question>
             )}
 
-            {step === 'level' && (
+            {step === 'level' && isCse && (
+              <Question title="Which Civil Service level are you taking?" sub="You can change it any time in Settings.">
+                <Choices options={CSE_LEVEL_OPTIONS} selected={answers.cseLevel} onPick={chooseCseLevel} />
+              </Question>
+            )}
+
+            {step === 'level' && !isCse && (
               <Question title="Which LET level are you taking?">
                 <Choices options={LET_LEVELS} selected={answers.letLevel} onPick={chooseLetLevel} />
               </Question>
@@ -472,6 +502,8 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                         ? 'Where are you in your teaching journey?'
                         : isEngineeringTrack(track.id)
                           ? 'Where are you in your engineering journey?'
+                        : isGovernmentTrack(track.id)
+                          ? 'Where are you in your Civil Service review?'
                         : `Where are you in your ${track.short} review?`
                 }
               >
@@ -492,6 +524,8 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                     ? 'When will you take the CPALE?'
                     : isNursingTrack(track.id)
                       ? `When will you take the ${track.short}?`
+                      : isGovernmentTrack(track.id)
+                      ? 'When will you take the Civil Service Exam?'
                       : `When will you take the ${track.short} exam?`
                 }
               >
@@ -723,10 +757,12 @@ function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string |
         ? "Hi, I'm Ody! Pick your license or certification and I'll set up your reviewer."
         : "Hi, I'm Ody! CPA board or a technician certification, I've got reviewers for both.";
     case 'level':
+      if (a.track === 'cse') return 'Professional has Analytical Ability. Subprofessional has Clerical Ability instead.';
       return "General Ed and Prof Ed are shared by every LET taker, so we'll start there.";
     case 'major':
       return 'Your major is 40% of the Secondary LET.';
     case 'status':
+      if (isGovernmentTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the Civil Service Exam.";
       if (isNursingTrack(a.track)) return `Hi, I'm Ody! Steady daily practice makes all the difference for the ${a.track === 'nclex' ? 'NCLEX-RN' : 'NLE'}.`;
       if (isPharmacyTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the PhLE.";
       if (isTeachingTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the LET.";
@@ -735,6 +771,7 @@ function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string |
     case 'year':
       return 'Starting early pays off. Even 10 questions a day adds up.';
     case 'exam':
+      if (isGovernmentTrack(a.track)) return 'The paper and pencil Civil Service Exam is usually held in March and August.';
       if (isNursingTrack(a.track)) return `${a.track === 'nclex' ? 'NCLEX' : 'NLE'} schedules vary by year. Your best guess is fine.`;
       if (isPharmacyTrack(a.track)) return 'The PhLE runs every April and October.';
       if (isTeachingTrack(a.track)) return 'The LET runs every March and September.';
