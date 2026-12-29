@@ -1,0 +1,384 @@
+# Ideas already used: psas-a
+
+- psas-001: test-retest = coefficient of stability
+- psas-002: KR-20 is for dichotomous items
+- psas-003: concurrent validity definition
+- psas-004: content validity = sampling of domain
+- psas-005: CTT definition of the reliability coefficient
+- psas-006: face validity definition
+- psas-007: incremental validity definition
+- psas-008: definition of norms
+- psas-009: criterion-referenced definition
+- psas-010: definition of standardization
+- psas-011: purpose of Spearman-Brown
+- psas-012: alternate forms = equivalence
+- psas-013: Lawshe CVR inputs
+- psas-014: MTMM authors
+- psas-015: criterion contamination definition
+- psas-016: Fleiss kappa for more than two raters
+- psas-017: stratified sampling for norms
+- psas-018: higher reliability needed for individual decisions
+- psas-019: reliable but not valid illustration
+- psas-020: raw score needs a frame of reference
+- psas-021: what a high alpha supports
+- psas-022: what an SEM band tells a reader
+- psas-023: why reliability limits validity
+- psas-024: discriminant evidence from a low correlation
+- psas-025: utility: valid but not worth the cost
+- psas-026: Flynn effect and old norms
+- psas-027: face versus content validity
+- psas-028: percentile rank versus percentage correct
+- psas-029: restriction of range lowers r
+- psas-030: carryover effects in test-retest
+- psas-031: why split-half inflates for speed tests
+- psas-032: why admissions need predictive evidence
+- psas-033: value of local norms
+- psas-034: mean difference is not proof of bias
+- psas-035: choose test with evidence for the intended use over slightly higher reliability
+- psas-036: maximum validity from two reliabilities
+- psas-037: CVR from panel counts
+- psas-038: KR-20 computation
+- psas-039: KR-21 computation
+- psas-040: Spearman-Brown, items needed to reach a required reliability
+- psas-041: alpha from item variances
+- psas-042: split-half correction before judging
+- psas-043: reliability of a shortened form
+- psas-044: compare SEM of two tests
+- psas-045: experts needed for a target CVR
+- psas-046: lengthening factor
+- psas-047: reject alpha as evidence for a speed test
+- psas-048: low stability expected for a state measure
+- psas-049: reject for outdated foreign norms
+- psas-050: reject for now: norms and validity evidence from unlike people and language
+- psas-051: face-valid quiz without evidence
+- psas-052: prefer predictive evidence for forecasting decisions
+- psas-053: translation alone does not carry norms
+- psas-054: .80 acceptable for research, not individual decisions
+- psas-055: reliability from variance components
+- psas-056: reliability recovered from SEM and SD
+- psas-057: minimum reliability for an SEM limit
+- psas-058: reject a predictor that adds almost nothing
+- psas-059: reading level mismatch
+- psas-060: shortest length keeping a required reliability
+- psas-061: reversed convergent-discriminant pattern
+- psas-062: tripling test length
+- psas-063: wrong coefficient for Likert items
+- psas-064: require alternate forms for retesting
+- psas-065: contaminated validity coefficient
+- psas-066: raw to T score
+- psas-067: reverse conversion T to raw
+- psas-068: percent below +2 SD
+- psas-069: count above +1 SD
+- psas-070: lower limit of 95% CI around obtained score
+- psas-071: width of 99% CI
+- psas-072: SED from two reliabilities
+- psas-073: minimum reliable difference
+- psas-074: compute SEM
+- psas-075: standard error of estimate
+- psas-076: z to stanine
+- psas-077: T to sten
+- psas-078: z to NCE
+- psas-079: 500-scale to IQ scale
+- psas-080: reverse IQ-scale to raw
+- psas-081: percentile rank with ties
+- psas-082: estimated true score
+- psas-083: ratio IQ computation
+- psas-084: solve for SD from T score
+- psas-085: raw score to standard score (mean 100, SD 15), below the mean
+- psas-086: relative standing across subjects (table)
+- psas-087: judge a profile difference with SED
+- psas-088: raw cutoff for top 16 percent
+- psas-089: weighted composite of z scores
+- psas-090: unequal units of percentile gains
+- psas-091: mastery standard overrides percentile
+- psas-092: count above T 70
+- psas-093: average of two standard scores
+- psas-094: narrowing of CI with higher reliability
+- psas-095: solve for mean from z
+- psas-096: reliability of a difference score
+- psas-097: raw to scaled score
+- psas-098: sensitivity from a 2x2 table
+- psas-099: false positives from specificity
+- psas-100: effect of raising a cutoff
+- psas-101: positive predictive value at a low base rate
+- psas-102: hit rate from a selection table
+- psas-103: gain over base rate
+- psas-104: hurdle then ranking when a skill cannot be offset
+- psas-105: count qualifiers under multiple cutoffs (table)
+- psas-106: predicted retest score
+- psas-107: remedial gains and regression to the mean
+- psas-108: negative predictive value
+- psas-109: PPV difference between two base rates
+- psas-110: equal slopes, different intercepts: under- and over-prediction
+- psas-111: no strength when bands overlap widely
+- psas-112: difference in SED units
+- psas-113: same raw score against two norm groups
+- psas-114: choose cutoff by weighted error cost (table)
+- psas-115: language confound in verbal score
+- psas-116: applicants needed given selection ratio and acceptance
+- psas-117: restricted validity understates applicant validity
+- psas-118: base rate beats the test's hit rate
+- psas-119: very easy item with no discrimination
+- psas-120: non-functioning distractor
+- psas-121: cross-validation shrinkage judgement
+- psas-122: IRT item for a cut point
+- psas-123: DIF review
+- psas-124: redundancy behind very high alpha
+- psas-125: distractor favored by upper group, negative D: check the key (table)
+- psas-126: difficulty for discriminating among high scorers
+- psas-127: ipsative scores cannot rank persons
+- psas-128: ambiguous Thurstone statement
+- psas-129: unrepresentative standardization sample
+- psas-130: negative item-total: check reverse keying
+- psas-131: alpha-if-item-deleted decision
+- psas-132: Angoff for minimum competence
+- psas-133: thin item bank at high ability
+- psas-134: linking new and old editions
+- psas-135: high c parameter
+- psas-136: nominal scale example
+- psas-137: median definition
+- psas-138: positive skew definition
+- psas-139: leptokurtic definition
+- psas-140: Spearman rho use
+- psas-141: point-biserial use
+- psas-142: Type I error definition
+- psas-143: interquartile range definition
+- psas-144: phi coefficient use
+- psas-145: scree plot name
+- psas-146: Kruskal-Wallis identification
+- psas-147: meaning of r squared
+- psas-148: correlation is not causation
+- psas-149: median for skewed data
+- psas-150: biserial versus point-biserial rationale
+- psas-151: meaning of p < .05
+- psas-152: meaning of low power
+- psas-153: significance versus magnitude
+- psas-154: why not average percentiles
+- psas-155: why n - 1
+- psas-156: linear transformation keeps shape
+- psas-157: curvilinear relation and r
+- psas-158: median of an even set
+- psas-159: sample variance
+- psas-160: r from z cross-products
+- psas-161: unexplained variance
+- psas-162: correction for attenuation
+- psas-163: regression intercept
+- psas-164: regression slope
+- psas-165: predicted criterion score by linear regression
+- psas-166: recover r from slope
+- psas-167: predicted z score
+- psas-168: Spearman rho from d squared
+- psas-169: item difficulty index
+- psas-170: discrimination index
+- psas-171: item reliability index
+- psas-172: optimal difficulty for five options
+- psas-173: Cohen's d
+- psas-174: chi-square expected frequency
+- psas-175: chi-square goodness of fit
+- psas-176: df for independent t
+- psas-177: correction for guessing
+- psas-178: conditions for largest Taylor-Russell gain
+- psas-179: choose Naylor-Shine for mean gain
+- psas-180: BCG utility gain
+- psas-181: read an expectancy table
+- psas-182: tetrachoric choice
+- psas-183: weighted mean
+- psas-184: kappa from po and pe
+- psas-185: standard error of the mean
+- psas-186: ANOVA for three groups
+- psas-187: Mann-Whitney for ordinal two groups
+- psas-188: oblique rotation for related factors
+- psas-189: low power and Type II error
+- psas-190: interaction in factorial design
+- psas-191: F ratio from sums of squares
+- psas-192: why paired t
+- psas-193: familywise error rate
+- psas-194: Kaiser criterion count
+- psas-195: communality
+- psas-196: design for stability claim
+- psas-197: concurrent design claimed as predictive
+- psas-198: one-group pretest-posttest limits
+- psas-199: cross-sectional cohort confound
+- psas-200: Cohen's kappa against high percent agreement
+- psas-201: r versus absolute agreement
+- psas-202: CFA on same sample as EFA
+- psas-203: one significant of twenty
+- psas-204: statistics for ranked data
+- psas-205: small expected counts: Fisher
+- psas-b01-001: equal means, unequal SDs
+- psas-b01-002: false negative proportion
+- psas-b01-003: different validity coefficients by group
+- psas-b01-004: multiple regression prediction
+- psas-b01-005: T 60 to percentile
+- psas-b01-006: why validate locally
+- psas-b01-007: near-cutoff score and SEM
+- psas-b01-008: two close applicant scores
+- psas-b01-009: r from covariance
+- psas-b01-010: variance definition
+- psas-b01-011: validity coefficient name
+- psas-b01-012: triple a short scale against a requirement
+- psas-b01-013: scaled score to index scale
+- psas-b01-014: score band converted to percentiles
+- psas-b01-015: grade norm definition
+- psas-b01-016: clinical test proposed for promotion
+- psas-b01-017: mastered but low rank
+- psas-b01-018: critical difference from reliabilities
+- psas-b01-019: tiny narrow norm group
+- psas-b01-020: one-sample z for a group mean
+- psas-b01-021: standardized alpha from inter-item r
+- psas-b01-022: factor analysis with N below items
+- psas-b01-023: difference in explained variance
+- psas-b01-024: top scorers drop on retest
+- psas-b01-025: rank correlation with outliers
+- psas-b01-026: compare two ICC slopes (plot)
+- psas-b01-027: adult norms applied to adolescents
+- psas-b01-028: split-half identification
+- psas-b01-029: keep a well performing item
+- psas-b01-030: Kendall W identification
+- psas-b01-031: raw score at 84th percentile
+- psas-b01-032: ceiling effect in gifted screening
+- psas-b01-033: slope from covariance
+- psas-b01-034: chi-square for sex by outcome
+- psas-b01-035: df of a 3 by 4 table
+- psas-b01-036: dated item content
+- psas-b01-037: factorial ANOVA choice
+- psas-b01-038: reliable but unpredictive inventory
+- psas-b01-039: compare standing across two tests
+- psas-b01-040: why separate age norms
+- psas-b01-041: platykurtic definition
+- psas-b01-042: normative sample name
+- psas-b01-043: heterogeneous test lowers alpha
+- psas-b01-044: reading a negative correlation
+- psas-b01-045: Wilcoxon identification
+- psas-b01-046: lengthen by half
+- psas-b01-047: unvalidated short form
+- psas-b01-048: easy item on a mastery test
+- psas-b01-049: mean of nominal codes
+- psas-b01-050: reliability for judging change
+- psas-b01-051: conclusion from r contradicts scatterplot
+- psas-b01-052: overall accuracy weighted by base rate
+- psas-b01-053: cheap screen before costly measure
+- psas-b01-054: SEM from variance
+- psas-b01-055: mean from a frequency count
+- psas-b01-056: distractor favored by top group
+- psas-b01-057: criterion-only correction
+- psas-b01-058: difficulty from extreme groups
+- psas-b01-059: selection ratio computation
+- psas-b02-001: testimonials instead of evidence
+- psas-b02-002: percentile 16 to T
+- psas-b02-003: meaning of zero reliability
+- psas-b02-004: two rules give different hires (table)
+- psas-b02-005: criterion term
+- psas-b02-006: parallel forms with unequal means
+- psas-b02-007: range definition
+- psas-b02-008: reverse validity ceiling
+- psas-b02-009: unreached items look hard
+- psas-b02-010: expected successes from PPV
+- psas-b02-011: skewed reaction times
+- psas-b02-012: why percentiles help parents
+- psas-b02-013: random responding invalidates profile
+- psas-b02-014: median from a frequency table
+- psas-b02-015: Likert item with no variance
+- psas-b02-016: number of missed cases
+- psas-b02-017: percentage in middle stanines
+- psas-b02-018: screen then interview
+- psas-b02-019: Celsius interval scale
+- psas-b02-020: count items passing a CVR threshold
+- psas-b02-021: why concurrent for current status
+- psas-b02-022: CI for r includes zero
+- psas-b02-023: floor effect for impaired clients
+- psas-b02-024: regression residual
+- psas-b02-025: population SD
+- psas-b02-026: reliability drops in homogeneous group
+- psas-b02-027: meaning of r equal to zero
+- psas-b02-028: IQ 85 to percentile
+- psas-b02-029: undescribed samples
+- psas-b02-030: chi-square on 2x2 counts
+- psas-b02-031: very low reliability for placement
+- psas-b02-032: self-selected groups
+- psas-b02-033: 50th percentile is average
+- psas-b02-034: sten to T
+- psas-b02-035: r from r squared with sign
+- psas-b02-036: SEM after doubling length
+- psas-b02-037: score needed for CI above a bar
+- psas-b02-038: Friedman for repeated ranks
+- psas-b02-039: test bias definition
+- psas-b02-040: inter-scorer definition
+- psas-b02-041: solve regression for X
+- psas-b02-042: cutoff with best hit rate (table)
+- psas-b02-043: independent t choice
+- psas-b02-044: interpret a 95% CI statement
+- psas-b02-045: negative z score
+- psas-b02-046: common method inflation
+- psas-b02-047: standard score definition
+- psas-b02-048: screen moved to low-prevalence setting
+- psas-b02-049: caution on single subtests
+- psas-b02-050: 68% lower limit
+- psas-b02-051: area from -1 to +2 SD
+- psas-b02-052: Bonferroni alpha
+- psas-b02-053: life events checklist
+- psas-b02-054: choose item for criterion prediction
+- psas-b02-055: phone version needs equivalence
+- psas-b02-056: within-groups df
+- psas-b02-057: scatterplot definition
+- psas-b02-058: all items p=.50 for wide range
+- psas-b02-059: SE estimate of zero
+- psas-b03-001: mean definition
+- psas-b03-002: sensitivity term
+- psas-b03-003: true score definition
+- psas-b03-004: index of reliability
+- psas-b03-005: empirical keying same-sample accuracy
+- psas-b03-006: extreme groups inflate r
+- psas-b03-007: construct-irrelevant instructions
+- psas-b03-008: why standardized procedures matter
+- psas-b03-009: meaning of a significant correlation
+- psas-b03-010: validity depends on use and population
+- psas-b03-011: tryout sample unlike target takers
+- psas-b03-012: convergent evidence term
+- psas-b03-013: minimum experts with panel of 20
+- psas-b03-014: mean CVR against a standard
+- psas-b03-015: deviation score
+- psas-b03-016: hard items from untaught content
+- psas-b03-017: raw from z above mean
+- psas-b03-018: percent agreement across three levels
+- psas-b03-019: mean p from mean total score
+- psas-b03-020: line passes through means
+- psas-b03-021: compare z, T and percentile
+- psas-b03-022: no gain over shorter scale
+- psas-b03-023: item validity index
+- psas-b03-024: weak item on essential content
+- psas-b03-025: SD after multiplying by 3
+- psas-b03-026: Pearson on ranks justification
+- psas-b03-027: post hoc after significant F
+- psas-b03-028: why point-biserial for item-total
+- psas-b03-029: adding a constant leaves r unchanged
+- psas-b03-030: IQ-type 70 to z
+- psas-b03-031: no qualified examiner
+- psas-b03-032: subscale use with only total reliability
+- psas-b03-033: purpose of tryout before norming
+- psas-b03-034: scaled score 4 to percentile
+- psas-b03-035: solve SD from distance
+- psas-b03-036: ordinal scale definition
+- psas-b03-037: SD of uncorrelated composite
+- psas-b03-038: item difficulty term
+- psas-b03-039: uneven prediction across range
+- psas-b03-040: cutoff adjustment when misses are costly
+- psas-b03-041: mean change does not apply to all
+- psas-b03-042: cherry-picked subgroup correlation
+- psas-b03-043: percentile 99 is not percent correct
+- psas-b03-044: selection ratio 5% versus 80%
+- psas-b03-045: equal reliability unequal usefulness
+- psas-b03-046: poor CFA fit reading
+- psas-b03-047: specificity from flagged counts
+- psas-b03-048: sample SD from sum of squares
+- psas-b03-049: pooled SD
+- psas-b03-050: middle 68% range
+- psas-b03-051: chi-square identification
+- psas-b03-052: stanine capped at 9
+- psas-b03-053: practice effect on retest
+- psas-b03-054: variance explained against adoption rule
+- psas-b03-055: number of pairwise comparisons
+- psas-b03-056: size of shrinkage
+- psas-b03-057: 95% margin against adoption limit
+- psas-b03-058: subtest gap in SD units
+- psas-b03-059: known-groups evidence in a case
