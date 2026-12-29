@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import { useSession } from '../../lib/auth';
 import { InlineLoader } from '../../components/common/Loader';
-import { isEngineeringTrack, isNursingTrack, isPharmacyTrack, isTeachingTrack } from '../../shared/sync-keys';
+import { isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isTeachingTrack } from '../../shared/sync-keys';
 
 /** Shared bits for the admin pages. */
 
@@ -46,6 +46,7 @@ export const TRACK_LABEL: Record<string, string> = {
   rme: 'Registered Master Electricians Licensure Exam',
   mech: 'Mechanical Engineers Licensure Exam',
   phle: 'Pharmacist Licensure Exam',
+  cse: 'Civil Service Exam',
 };
 
 /** Short license names for badges. */
@@ -63,6 +64,7 @@ export const TRACK_SHORT: Record<string, string> = {
   rme: 'RMELE',
   mech: 'MELE',
   phle: 'PhLE',
+  cse: 'CSE',
 };
 
 /** Reviewer type for one user; students are labeled by their license's degree. */
@@ -70,6 +72,7 @@ export const statusLabel = (status: string | null | undefined, track?: string | 
   if (status === 'student' && track) {
     if (isEngineeringTrack(track)) return 'Engineering student';
     if (isPharmacyTrack(track)) return 'Pharmacy student';
+    if (isGovernmentTrack(track)) return 'College student';
     return isNursingTrack(track) ? 'Nursing student' : isTeachingTrack(track) ? 'Education student' : 'BSA student';
   }
   return STATUS_LABEL[status ?? 'unanswered'] ?? status ?? '–';

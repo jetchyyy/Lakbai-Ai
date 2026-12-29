@@ -5,7 +5,8 @@ import { useAdminData } from './useAdmin';
 import { Btn, ErrorNote, Loading, PageTitle, Panel, Stat, dateTime, fmt } from './ui';
 import { cn } from '../../lib/utils';
 
-const LABELS: Record<WaitlistLicense, { tab: string; title: string }> = {
+// 'cse' is listed by name so this compiles before and after it joins WAITLIST_LICENSES.
+const LABELS: Record<WaitlistLicense | 'cse', { tab: string; title: string }> = {
   nursing: { tab: 'Nursing (NLE)', title: 'Nursing (NLE)' },
   let: { tab: 'LET', title: 'LET' },
   civil: { tab: 'Civil (CELE)', title: 'Civil Engineering' },
