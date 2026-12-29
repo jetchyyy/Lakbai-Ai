@@ -21,7 +21,31 @@
 - `psas-223`: Literal translation of English mood scale without local norms/equivalence (Cebuano seniors)
 - `psas-224`: Nonverbal matrix-reasoning test for non-literate Binukid-speaking adult
 - `psas-225`: Group self-report screening for 1,200 incoming university students
+- `psas-226`: Braille/audio accommodation for low-vision applicant
+- `psas-227`: Nonverbal reasoning + qualified sign-language interpreter for congenitally deaf child
+- `psas-228`: Splitting brief large-print sessions for fatigable 81-year-old
+- `psas-229`: Embedded validity scales for forensic competency evaluation
+- `psas-230`: Group-administered resilience/symptom inventories for 400 disaster volunteers
+- `psas-231`: Vocational interest + multiple-aptitude battery for Grade 12 career guidance
+- `psas-232`: Paper-and-pencil group booklets in island barangays without power/internet
+- `psas-233`: Assessing language dominance/proficiency in bilingual Bicolano-English student
+- `psas-234`: Computer/adapted response format for adult with wrist rheumatoid arthritis
+- `psas-235`: Brief state symptom-severity scale for weekly depression progress monitoring
+- `psas-236`: Behaviorally anchored customer-escalation role-play for call-center leaders
 - `psas-237`: Speed test motor confound after stroke vs untimed power test
+- `psas-238`: Faking good / socially desirable responding in pre-employment self-reports
+- `psas-239`: Projective inkblot rich idiographic material vs weaker psychometric support
+- `psas-240`: Group ability test missing quiet/anxious gifted students due to lack of observation
+- `psas-241`: Unstructured interview low inter-rater reliability across intake clinicians
+- `psas-242`: Paper-to-online mode equivalence required before using paper norms
+- `psas-243`: Acquiescence bias on all-positively-keyed Likert scale
+- `psas-244`: Manager performance ratings showing leniency and halo bias
+- `psas-245`: Self-report anger checklist limited by low self-insight and defensiveness
+- `psas-246`: Evaluating CAT vs fixed paper form under spotty provincial infrastructure
+- `psas-247`: Rejecting ipsative forced-choice inventory for inter-person ranking
+- `psas-248`: Positive impression management in child-custody personality profiles
+- `psas-249`: Speeded math test confounding test anxiety with mastery vs untimed power test
+- `psas-250`: Brief cognitive screen (MMSE/MoCA) insufficient alone to diagnose dementia
 - `psas-258`: Aptitude test (future learning potential) vs achievement test (prior knowledge)
 - `psas-268`: Intellectual disability requires adaptive functioning domain alongside IQ
 - `psas-312`: Psychometrician assessment plan (Filipino-medium factory applicant: objective personality + depression screen under supervision)
