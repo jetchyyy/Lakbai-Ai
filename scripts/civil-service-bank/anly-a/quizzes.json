@@ -36,12 +36,12 @@
     "question": "If a municipal ordinance is approved by the sanggunian, then the mayor signs it within ten days. The mayor did not sign the proposed zoning ordinance within ten days. Which conclusion follows with certainty?",
     "options": [
       "The proposed zoning ordinance was not approved by the sanggunian.",
-      "The mayor formally vetoed the proposed zoning ordinance.",
-      "The sanggunian will revise the proposed zoning ordinance.",
+      "No proposed zoning ordinance was approved by the sanggunian this year.",
+      "The sanggunian approved the proposed zoning ordinance, and the mayor delayed signing it.",
       "The proposed zoning ordinance is still pending under committee review."
     ],
     "answer": 0,
-    "explanation": "Let P be 'the ordinance is approved by the sanggunian' and Q be 'the mayor signs it within ten days.' From 'If P, then Q' and 'not Q', modus tollens yields 'not P': the proposed zoning ordinance was not approved by the sanggunian. A formal veto is not guaranteed because the ordinance never passed the sanggunian; future revision by the sanggunian is not stated; and it could have been rejected or withdrawn rather than remaining in committee.",
+    "explanation": "From \"If the ordinance is approved by the sanggunian, then the mayor signs it within ten days\" and \"the mayor did not sign within ten days,\" the condition was not met: the proposed zoning ordinance was not approved by the sanggunian. Overgeneralizing to all ordinances this year does not follow; claiming the sanggunian approved it contradicts the rule; and remaining in committee is unstated.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus tollens",
@@ -57,7 +57,7 @@
       "Some engineers in the provincial office are not permanent civil servants."
     ],
     "answer": 3,
-    "explanation": "From the third premise, at least one engineer in the provincial office is a contractual employee. By the second premise, that engineer is not covered by GSIS insurance. By the contrapositive of the first premise, anyone not covered by GSIS insurance is not a permanent civil servant; thus, some engineers in the provincial office are not permanent civil servants. Concluding that no engineer is permanent overgeneralizes from 'some' to 'all'; claiming some permanent civil servants are contractual contradicts the disjointness established by the first two premises; and claiming all uninsured employees are contractual illicitly converts 'No contractual employee is GSIS-covered.'",
+    "explanation": "From the third premise, at least one engineer in the provincial office is a contractual employee. By the second premise, that engineer is not covered by GSIS insurance. Since all permanent civil servants are covered by GSIS insurance, anyone not covered by GSIS insurance cannot be a permanent civil servant; thus, some engineers in the provincial office are not permanent civil servants. Concluding that no engineer is permanent overgeneralizes from \"some\" to \"all\"; claiming some permanent civil servants are contractual contradicts the separation established by the first two premises; and claiming all uninsured employees are contractual invalidly reverses \"No contractual employee is GSIS-covered.\"",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical and conditional deduction",
@@ -388,12 +388,12 @@
     "question": "If a barangay submits its annual budget on time, it receives its quarterly allocation on schedule. Barangay Mabini submitted its annual budget on time. Which conclusion follows with certainty?",
     "options": [
       "Barangay Mabini will receive its quarterly allocation on schedule.",
-      "Barangay Mabini had a budget surplus from the previous year.",
-      "Other barangays in the municipality missed the budget deadline.",
+      "Every barangay in the municipality submitted its annual budget on time.",
+      "Any barangay that receives its quarterly allocation on schedule submitted its annual budget on time.",
       "Barangay Mabini's budget was approved without any amendments."
     ],
     "answer": 0,
-    "explanation": "By modus ponens (If P, then Q; P; therefore Q), submitting the annual budget on time guarantees receiving the quarterly allocation on schedule. Neither a prior surplus, other barangays' actions, nor approval without amendments is stated in the premises.",
+    "explanation": "Because submitting the annual budget on time guarantees receiving the quarterly allocation on schedule, and Barangay Mabini submitted its budget on time, Barangay Mabini will receive its quarterly allocation on schedule. Generalizing to every barangay, reversing the \"if...then\" rule, and assuming approval without amendments do not follow from the premises.",
     "difficulty": "easy",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus ponens",
@@ -405,11 +405,11 @@
     "options": [
       "Clarissa must submit a medical certificate.",
       "Clarissa has already completed her interview.",
-      "Clarissa will be hired after submitting her certificate.",
-      "Clarissa scored the highest on the written test."
+      "Anyone who submits a medical certificate passed the written test.",
+      "Clarissa will be hired after submitting her medical certificate."
     ],
     "answer": 0,
-    "explanation": "By hypothetical syllogism (If P, then Q; If Q, then R; therefore If P, then R) combined with modus ponens on P, Clarissa is scheduled for an interview and therefore must submit a medical certificate. Having completed the interview, being hired, and scoring highest do not follow from the premises.",
+    "explanation": "Chaining the two rules gives: passing the written test leads to an interview schedule, which requires submitting a medical certificate. Since Clarissa passed the written test, she must submit a medical certificate. Being scheduled does not mean the interview is already completed, reversing the rule to \"anyone who submits a medical certificate passed\" is invalid, and being hired is unstated.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: hypothetical syllogism",
@@ -420,12 +420,12 @@
     "question": "Either the procurement request is routed to the Bids and Awards Committee, or it is processed under small-value procurement. The request was not processed under small-value procurement. Which conclusion follows with certainty?",
     "options": [
       "The procurement request is routed to the Bids and Awards Committee.",
-      "The procurement request was rejected for lacking funds.",
-      "The Bids and Awards Committee has already awarded the contract.",
-      "The procurement request exceeded the agency's annual budget."
+      "No procurement request is ever processed under small-value procurement.",
+      "The Bids and Awards Committee will also process the request under small-value procurement.",
+      "The Bids and Awards Committee has already awarded the contract."
     ],
     "answer": 0,
-    "explanation": "By disjunctive syllogism (P or Q; not Q; therefore P), ruling out small-value procurement forces the remaining disjunct: the request is routed to the Bids and Awards Committee. Rejection, contract award, and exceeding the budget are not implied.",
+    "explanation": "Since the request must take one of two routes—the Bids and Awards Committee or small-value procurement—and small-value procurement is ruled out, it must be routed to the Bids and Awards Committee. Generalizing to all requests, claiming it will still use small-value procurement, and assuming the contract is already awarded do not follow.",
     "difficulty": "easy",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: disjunctive syllogism",
@@ -441,7 +441,7 @@
       "Only records officers in the regional bureau completed the archival seminar."
     ],
     "answer": 0,
-    "explanation": "By categorical syllogism (Barbara: All A are B; All B are C; therefore All A are C), all records officers in the regional bureau are authorized to handle classified files. Claiming all authorized employees are records officers or that only records officers completed the seminar commits illicit conversion; claiming some records officers do not handle classified files does not follow.",
+    "explanation": "Since all records officers completed the archival seminar, and all who completed it are authorized to handle classified files, all records officers in the regional bureau are authorized to handle classified files. Claiming all authorized employees are records officers or that only records officers completed the seminar invalidly reverses the rule; claiming some records officers do not handle classified files contradicts it.",
     "difficulty": "easy",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Barbara",
@@ -468,12 +468,12 @@
     "question": "If a citizen's application is incomplete, the clerk returns the folder at the counter. Mateo's application was complete. Which conclusion follows with certainty?",
     "options": [
       "The clerk did not return Mateo's folder at the counter.",
+      "Only incomplete applications are ever returned at the counter.",
       "Mateo's application was approved on the same day.",
-      "The clerk forwarded Mateo's folder to the division chief.",
       "None of the other conclusions follows with certainty."
     ],
     "answer": 3,
-    "explanation": "Concluding that the clerk did not return Mateo's folder commits the fallacy of denying the antecedent (If P, then Q; not P; therefore not Q is invalid): the folder could still be returned for another reason, such as wrong jurisdiction or missing payment. Same-day approval and forwarding to the division chief are also unstated.",
+    "explanation": "Concluding that the clerk did not return Mateo's folder, or that only incomplete applications are returned, assumes that \"if incomplete, then returned\" also means \"if complete, then not returned,\" which is invalid: the folder could still be returned for another reason, such as wrong jurisdiction or missing payment. Same-day approval is also unstated, so none of the other conclusions follows with certainty.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: denying the antecedent fallacy",
@@ -489,7 +489,7 @@
       "Some certified public accountants are not internal evaluators."
     ],
     "answer": 0,
-    "explanation": "By categorical Darii (All B are C; Some A are B; therefore Some A are C), some internal evaluators in the agency passed the ethics audit. Generalizing to all internal evaluators, converting 'All B are C' to 'All who passed are evaluators', and inferring 'Some B are not A' from 'Some A are B' are all invalid.",
+    "explanation": "Since some internal evaluators are certified public accountants, and every certified public accountant in the agency passed the ethics audit, those internal evaluators who are CPAs passed the ethics audit—so some internal evaluators in the agency passed the ethics audit. Generalizing to all internal evaluators, reversing \"all CPAs passed\" into \"all who passed are evaluators,\" and assuming some CPAs are not evaluators are all invalid.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Darii",
@@ -521,7 +521,7 @@
       "All permanent workers are division chiefs."
     ],
     "answer": 0,
-    "explanation": "From 'No temporary worker is eligible for longevity pay' and 'All division chiefs are eligible for longevity pay', the two groups are disjoint on eligibility, so by Cesare (No A is B; All C are B; therefore No C is A), no division chief is a temporary worker. Converting 'All division chiefs are eligible' into 'All eligible are division chiefs' is illicit, claiming some temporary workers are division chiefs contradicts the conclusion, and 'permanent workers' is not mentioned.",
+    "explanation": "From \"No temporary worker is eligible for longevity pay\" and \"All division chiefs are eligible for longevity pay,\" the two groups cannot overlap, so no division chief is a temporary worker. Reversing \"All division chiefs are eligible\" into \"All eligible are division chiefs\" is invalid, claiming some temporary workers are division chiefs contradicts the deduction, and \"permanent workers\" is not mentioned.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Cesare",
@@ -564,12 +564,12 @@
     "question": "If the audit team finds a missing voucher, the disbursement is flagged. If the disbursement is flagged, the treasurer freezes the petty cash fund. Last Friday, the treasurer did not freeze the petty cash fund. Which conclusion follows with certainty?",
     "options": [
       "The audit team did not find a missing voucher.",
-      "The disbursement was approved by the internal auditor.",
-      "All vouchers were reconciled before the audit began.",
-      "The treasurer closed the petty cash fund permanently."
+      "The disbursement was flagged, even though the petty cash fund was not frozen.",
+      "No disbursement in the agency has ever been flagged by the audit team.",
+      "All vouchers were reconciled before the audit began."
     ],
     "answer": 0,
-    "explanation": "Chaining the two conditionals gives: If the audit team finds a missing voucher, then the treasurer freezes the petty cash fund. Since the treasurer did not freeze the fund, modus tollens yields that the audit team did not find a missing voucher. Approval, prior reconciliation, and permanent closure do not follow.",
+    "explanation": "Chaining the two rules gives: if the audit team finds a missing voucher, then the treasurer freezes the petty cash fund. Since the treasurer did not freeze the fund, the audit team did not find a missing voucher. Claiming the disbursement was flagged contradicts the second rule, generalizing to no disbursement ever being flagged goes beyond the facts, and prior reconciliation is unstated.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: chained modus tollens",
@@ -585,7 +585,7 @@
       "None of the other conclusions follows with certainty."
     ],
     "answer": 3,
-    "explanation": "Both groups share the predicate 'submits reports electronically', which is an undistributed middle term (All A are B; All C are B). This does not establish any overlap or inclusion between A and C, so none of the first three conclusions follows with certainty.",
+    "explanation": "Both groups share the trait \"submits reports electronically\" (All A are B; All C are B). Sharing a common trait does not prove any overlap or inclusion between field inspectors with tablets and monitoring-unit employees, so none of the three specific claims about those two groups follows with certainty.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: undistributed middle fallacy",
@@ -613,11 +613,11 @@
     "options": [
       "The generator started automatically last night.",
       "The clinic lights stayed on last night.",
-      "There was no power interruption last night.",
-      "The vaccine refrigerator was disconnected last night."
+      "The generator did not start automatically last night.",
+      "There was no power interruption last night."
     ],
     "answer": 1,
-    "explanation": "From 'If the clinic lights do not stay on, the alarm sounds' and 'the alarm did not sound', modus tollens gives 'the clinic lights stayed on.' However, 'If the generator starts automatically, the lights stay on' plus 'the lights stayed on' does not prove the generator started (affirming the consequent—main grid power could have stayed on). Neither no power interruption nor disconnection follows.",
+    "explanation": "From \"If the clinic lights do not stay on, the alarm sounds\" and \"the alarm did not sound,\" the clinic lights must have stayed on. However, \"If the generator starts automatically, the lights stay on\" plus \"the lights stayed on\" does not prove whether the generator started (main grid power could have stayed on), so neither \"the generator started\" nor \"the generator did not start\" nor \"no power interruption\" follows.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus tollens vs affirming the consequent",
@@ -628,12 +628,12 @@
     "question": "All items tagged as urgent are reviewed by the director. No item reviewed by the director is left unsigned after 5:00 PM. Memo 14 was left unsigned after 5:00 PM. Which conclusion follows with certainty?",
     "options": [
       "Memo 14 was not tagged as urgent.",
-      "Memo 14 was misplaced by the records clerk.",
-      "Memo 14 was reviewed by the assistant director.",
+      "No item tagged as urgent was signed before 5:00 PM.",
+      "All items left unsigned after 5:00 PM were reviewed by the director.",
       "Memo 14 will be signed first thing tomorrow."
     ],
     "answer": 0,
-    "explanation": "Since no item reviewed by the director is left unsigned after 5:00 PM, Memo 14 was not reviewed by the director. Since all urgent items are reviewed by the director, by modus tollens Memo 14 was not tagged as urgent. Misplacement, assistant director review, and next-day signing are not implied.",
+    "explanation": "Since no item reviewed by the director is left unsigned after 5:00 PM, Memo 14 was not reviewed by the director. Since all urgent items are reviewed by the director, Memo 14 was not tagged as urgent. Claiming no urgent item was signed before 5:00 PM misreads the rule, claiming all unsigned items were reviewed by the director contradicts the second rule, and tomorrow's signing is unstated.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical and modus tollens",
@@ -665,7 +665,7 @@
       "Carlo has an unpaid tuition balance with the bursar."
     ],
     "answer": 1,
-    "explanation": "The premise has the form 'If (R and B), then D.' Given 'not D', modus tollens gives 'not (R and B)', which by De Morgan's law means 'not R or not B'—at least one of the two did not sign. Concluding neither signed is too strong (one could have signed); concluding specifically that the registrar signed and the bursar did not picks one arbitrary case; and an unpaid balance is not stated.",
+    "explanation": "The rule has the form \"If both R and B sign, then D.\" Since Carlo did not receive a diploma (not D), it cannot be that both signed—so at least one of the registrar or the bursar did not sign. Concluding neither signed is too strong (one could have signed); picking specifically the registrar signing and the bursar not signing is arbitrary; and an unpaid balance is not stated.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus tollens with De Morgan's law",
@@ -681,7 +681,7 @@
       "Some verified vouchers are not paid by the cashier."
     ],
     "answer": 0,
-    "explanation": "By categorical Ferio (No B is C; Some A are B; therefore Some A are not C), some travel reimbursements are not paid by the cashier. Extending 'some' to 'no' overgeneralizes; claiming all paid vouchers are travel reimbursements is an illicit conversion; and nothing is stated about verified vouchers.",
+    "explanation": "Since no unverified voucher is paid by the cashier, and some travel reimbursements are unverified vouchers, those unverified travel reimbursements are not paid by the cashier—so some travel reimbursements are not paid by the cashier. Extending \"some\" to \"no\" overgeneralizes; claiming all paid vouchers are travel reimbursements invalidly reverses the relation; and nothing is stated about verified vouchers.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Ferio",
@@ -1028,12 +1028,12 @@
     "question": "If a barangay health station runs out of tetanus toxoid, the nurse notifies the municipal health office. Yesterday, the nurse did not notify the municipal health office. Which conclusion follows with certainty?",
     "options": [
       "The barangay health station did not run out of tetanus toxoid yesterday.",
-      "The barangay health station had an oversupply of tetanus toxoid yesterday.",
-      "The municipal health office delivered fresh vaccines yesterday.",
+      "No barangay health station in the municipality ever runs out of tetanus toxoid.",
+      "The barangay health station ran out of tetanus toxoid without notifying the office.",
       "The nurse was on official leave from the station yesterday."
     ],
     "answer": 0,
-    "explanation": "By modus tollens (If P, then Q; not Q; therefore not P), since the nurse did not notify the municipal health office, the station did not run out of tetanus toxoid. Having an oversupply, receiving a delivery, and the nurse being on leave are not implied.",
+    "explanation": "Since running out of tetanus toxoid requires the nurse to notify the municipal health office, and the nurse did not notify the office yesterday, the station did not run out of tetanus toxoid yesterday. Generalizing to all stations ever, claiming it ran out without notification, and assuming the nurse was on leave do not follow.",
     "difficulty": "easy",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus tollens",
@@ -1049,7 +1049,7 @@
       "Some licensed social workers in the city office are not case managers."
     ],
     "answer": 0,
-    "explanation": "By categorical Darii (All B are C; Some A are B; therefore Some A are C), some case managers completed trauma-informed training. Generalizing to all case managers, converting 'All B are C' into 'All C are A', and inferring 'Some B are not A' from 'Some A are B' are all invalid.",
+    "explanation": "Since all licensed social workers completed trauma-informed training, and some case managers are licensed social workers, those case managers completed the training—so some case managers in the city office completed trauma-informed training. Generalizing to all case managers, reversing the rule to \"everyone who completed training is a case manager,\" and inferring some social workers are not case managers are all invalid.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Darii",
@@ -1060,12 +1060,12 @@
     "question": "If the regional director approves the travel order, the accountant releases the cash advance. If the accountant releases the cash advance, the driver fuels the service vehicle. The regional director approved the travel order. Which conclusion follows with certainty?",
     "options": [
       "The driver fuels the service vehicle.",
-      "The service vehicle has already left the compound.",
-      "The travel order covers an overnight provincial trip.",
-      "The accountant approved the travel order as well."
+      "Whenever the driver fuels the service vehicle, the regional director has approved a travel order.",
+      "The accountant refused to release the cash advance for the travel order.",
+      "The service vehicle has already left the compound."
     ],
     "answer": 0,
-    "explanation": "By hypothetical syllogism chained with modus ponens (P -> Q, Q -> R, P; therefore R), the driver fuels the service vehicle. Departure from the compound, trip duration, and accountant approval of the travel order are not stated.",
+    "explanation": "Chaining the two rules: regional director approval leads to releasing the cash advance, which leads to the driver fueling the service vehicle. Since the director approved the travel order, the driver fuels the service vehicle. Reversing the chain (\"whenever the driver fuels, the director approved\"), claiming the accountant refused, and assuming departure are invalid.",
     "difficulty": "easy",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: hypothetical syllogism and modus ponens",
@@ -1081,7 +1081,7 @@
       "Only Precinct 12 submitted sealed ballot boxes."
     ],
     "answer": 0,
-    "explanation": "By categorical Cesare (No U is A; All P are A; therefore No P is U), no ballot box from Precinct 12 was unsealed (every one was sealed). Claiming all sealed boxes came from Precinct 12, inferring transit delays, and claiming only Precinct 12 submitted sealed boxes are invalid.",
+    "explanation": "Since no unsealed ballot box is accepted by the canvassing board, and every ballot box from Precinct 12 was accepted, no ballot box from Precinct 12 was unsealed. Claiming all sealed boxes came from Precinct 12 or that only Precinct 12 submitted sealed boxes invalidly reverses the rule, and transit delays are unstated.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Cesare",
@@ -1092,12 +1092,12 @@
     "question": "Either the procurement notice is posted on PhilGEPS or the contract is canceled. The procurement notice was posted on PhilGEPS. Which conclusion follows with certainty?",
     "options": [
       "The contract is not canceled.",
+      "If the contract is canceled, the procurement notice was not posted on PhilGEPS.",
       "The contract was awarded to the lowest bidder.",
-      "The posting on PhilGEPS remained open for seven days.",
       "None of the other conclusions follows with certainty."
     ],
     "answer": 3,
-    "explanation": "In standard inclusive disjunction ('P or Q'), knowing P is true does not rule out Q: the contract could still be canceled for another reason (such as lack of bidders). Neither non-cancellation, award, nor posting duration follows with certainty.",
+    "explanation": "In standard \"either P or Q\" statements, both can be true: knowing the notice was posted on PhilGEPS does not rule out the contract being canceled for another reason (such as lack of bidders). Thus neither \"not canceled\" nor \"if canceled, not posted\" nor \"awarded to the lowest bidder\" follows with certainty.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: inclusive disjunction trap",
@@ -1124,12 +1124,12 @@
     "question": "If the printer has toner and paper is loaded, the clerk prints the daily docket. Today, the clerk did not print the daily docket, even though paper is loaded. Which conclusion follows with certainty?",
     "options": [
       "The printer does not have toner.",
-      "The printer is unplugged from the outlet.",
-      "The clerk printed a different report instead.",
-      "Both toner and paper are missing today."
+      "Paper is not loaded in the printer today.",
+      "Both toner and paper are missing today.",
+      "The clerk printed a different report instead."
     ],
     "answer": 0,
-    "explanation": "The rule is 'If (T and P), then D.' Since D is false, modus tollens yields 'not (T and P)', meaning either T is false or P is false. Because P (paper is loaded) is given as true, T (the printer has toner) must be false. Being unplugged, printing another report, or missing both supplies do not follow.",
+    "explanation": "The rule states that if both toner and paper are present, the clerk prints the daily docket. Since the clerk did not print it today, at least one of toner or paper is missing. Because paper is given as loaded, the printer must not have toner. Claiming paper is not loaded or both are missing contradicts the given, and printing another report is unstated.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: conjunctive antecedent modus tollens",
@@ -1145,7 +1145,7 @@
       "No ordinance passed before 2025 regulates single-use plastics."
     ],
     "answer": 0,
-    "explanation": "By categorical Darii (Some A are B; All B are C; therefore Some A are C), some municipal ordinances passed in 2025 require barangay enforcement. Generalizing to all 2025 ordinances, converting 'All B are C' into 'All C are B', and making claims about pre-2025 ordinances are invalid.",
+    "explanation": "Since some 2025 municipal ordinances regulate single-use plastics, and all ordinances regulating single-use plastics require barangay enforcement, those 2025 ordinances require barangay enforcement—so some municipal ordinances passed in 2025 require barangay enforcement. Generalizing to all 2025 ordinances, reversing the rule to \"all requiring enforcement regulate plastics,\" and making claims about pre-2025 ordinances are invalid.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Darii",
@@ -1161,7 +1161,7 @@
       "None of the other conclusions follows with certainty."
     ],
     "answer": 3,
-    "explanation": "Inferring anything about who holds the key to File 402 from 'File 402 is not marked confidential' commits the fallacy of denying the antecedent (If P, then Q; not P; therefore not Q is invalid). File 402 could still be locked with only the custodian holding the key, so none of the first three options follows.",
+    "explanation": "Inferring anything about who holds the key to File 402 from \"File 402 is not marked confidential\" invalidly treats \"If confidential, then only custodian holds key\" as meaning \"If not confidential, then not only custodian holds key.\" File 402 could still be locked with only the custodian holding the key, so none of the three specific claims about the key or public access follows.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: denying the antecedent fallacy",
@@ -1204,12 +1204,12 @@
     "question": "If the budget hearing ends before noon, the council votes on the resolution in the afternoon. If the council votes on the resolution in the afternoon, the clerk publishes the minutes by 6:00 PM. The clerk did not publish the minutes by 6:00 PM. Which conclusion follows with certainty?",
     "options": [
       "The budget hearing did not end before noon.",
-      "The council voted against the resolution in the afternoon.",
-      "The clerk will publish the minutes tomorrow morning.",
+      "The council voted on the resolution in the afternoon even though the minutes were not published.",
+      "If the clerk publishes the minutes by 6:00 PM, the budget hearing ended before noon.",
       "The budget hearing was postponed to next week."
     ],
     "answer": 0,
-    "explanation": "Chaining the two conditionals gives: If the budget hearing ends before noon, then the clerk publishes the minutes by 6:00 PM. Since the clerk did not publish the minutes by 6:00 PM, modus tollens yields that the budget hearing did not end before noon. Voting against the resolution, tomorrow's publication, and postponement are not implied.",
+    "explanation": "Chaining the two rules gives: if the budget hearing ends before noon, the clerk publishes the minutes by 6:00 PM. Since the clerk did not publish the minutes by 6:00 PM, the budget hearing did not end before noon. Claiming the council voted in the afternoon contradicts the second rule, reversing the chain is invalid, and postponement is unstated.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: chained modus tollens",
@@ -1268,12 +1268,12 @@
     "question": "Either the bridge is closed for repairs or the ferry operates until midnight. If the ferry operates until midnight, extra fuel is delivered to the pier. Extra fuel was not delivered to the pier today. Which conclusion follows with certainty?",
     "options": [
       "The bridge is closed for repairs today.",
-      "The ferry broke down before midnight.",
-      "The bridge will reopen tomorrow morning.",
+      "The ferry operates until midnight even without extra fuel delivery.",
+      "Both the bridge is closed for repairs and the ferry operates until midnight.",
       "Commuters used an alternate highway today."
     ],
     "answer": 0,
-    "explanation": "From 'If the ferry operates until midnight, extra fuel is delivered' and 'extra fuel was not delivered', modus tollens gives 'the ferry does not operate until midnight.' Combining that with 'Either the bridge is closed or the ferry operates until midnight' via disjunctive syllogism yields 'the bridge is closed for repairs today.' Ferry breakdown, reopening, and alternate highways are not stated.",
+    "explanation": "From \"If the ferry operates until midnight, extra fuel is delivered\" and \"extra fuel was not delivered,\" the ferry does not operate until midnight. Combining that with \"Either the bridge is closed or the ferry operates until midnight\" forces \"the bridge is closed for repairs today.\" Claiming the ferry operates without fuel contradicts the second rule, claiming both hold fails because the ferry option is ruled out, and alternate highways are unstated.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus tollens + disjunctive syllogism",
@@ -1289,7 +1289,7 @@
       "All clerks who work on Sunday are assigned to the records vault."
     ],
     "answer": 0,
-    "explanation": "By categorical Cesare (No E is S; All R are S; therefore No R is E), no clerk assigned to the records vault is an evening shift clerk. Claims about morning shift clerks, weekday vault work, and all Sunday workers do not follow.",
+    "explanation": "Since no evening shift clerk works on Sunday, and every clerk assigned to the records vault works on Sunday, no clerk assigned to the records vault is an evening shift clerk. Claims about morning shift clerks, weekday vault work, and reversing \"all vault clerks work Sunday\" to \"all Sunday workers are vault clerks\" do not follow.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Cesare",
@@ -1316,12 +1316,12 @@
     "question": "If the sensor detects smoke, the sprinkler valve opens. If the water pressure is low, the sprinkler valve does not open. Today, the sensor detected smoke. Which conclusion follows with certainty?",
     "options": [
       "The water pressure is not low today.",
-      "The water pressure is at maximum capacity.",
-      "The lobby alarm rang during a fire drill.",
-      "The sprinkler valve remained closed today."
+      "Whenever the sprinkler valve opens, the sensor must have detected smoke.",
+      "The sprinkler valve remained closed today.",
+      "The lobby alarm rang during a fire drill."
     ],
     "answer": 0,
-    "explanation": "Since the sensor detected smoke, modus ponens gives 'the sprinkler valve opens.' By modus tollens on 'If the water pressure is low, the sprinkler valve does not open', the water pressure cannot be low today. Maximum capacity, fire drills, and a closed valve do not follow (the last contradicts the deduction).",
+    "explanation": "Since the sensor detected smoke, the first rule guarantees the sprinkler valve opens. By the second rule, if the water pressure were low, the valve would not open—so the water pressure cannot be low today. Reversing the first rule (\"whenever the valve opens, smoke was detected\"), claiming the valve stayed closed (which contradicts the first rule), and fire drills do not follow.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus ponens + modus tollens",
@@ -1636,12 +1636,12 @@
     "question": "If the municipal treasury closes at 4:00 PM, late taxpayers pay at the automated kiosk. Today, the municipal treasury closed at 4:00 PM. Which conclusion follows with certainty?",
     "options": [
       "Late taxpayers pay at the automated kiosk today.",
-      "The automated kiosk ran out of receipt paper today.",
-      "All taxpayers paid before 4:00 PM today.",
-      "The municipal treasury will open earlier tomorrow."
+      "Whenever late taxpayers pay at the automated kiosk, the municipal treasury closed at 4:00 PM.",
+      "If the municipal treasury does not close at 4:00 PM, no taxpayer pays at the automated kiosk.",
+      "The automated kiosk ran out of receipt paper today."
     ],
     "answer": 0,
-    "explanation": "By modus ponens (If P, then Q; P; therefore Q), since the treasury closed at 4:00 PM today, late taxpayers pay at the automated kiosk today. Receipt paper, all taxpayers paying early, and tomorrow's opening hours are not stated.",
+    "explanation": "Since closing at 4:00 PM means late taxpayers pay at the automated kiosk, and the treasury closed at 4:00 PM today, late taxpayers pay at the automated kiosk today. Reversing the rule (\"whenever they pay at the kiosk, it closed at 4:00 PM\"), negating both sides, and receipt paper issues do not follow.",
     "difficulty": "easy",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus ponens",
@@ -1657,7 +1657,7 @@
       "No volunteer firefighter missed the disaster drill."
     ],
     "answer": 0,
-    "explanation": "By categorical Disamis (All B are C; Some B are A; therefore Some A are C), some volunteer firefighters attended the disaster drill. Generalizing to all volunteer firefighters or claiming every attendee was a barangay captain is invalid.",
+    "explanation": "Since some barangay captains in the district are volunteer firefighters, and all barangay captains attended the disaster drill, those captain-firefighters attended—so some volunteer firefighters attended the disaster drill. Generalizing to all volunteer firefighters or claiming every attendee was a barangay captain is invalid.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Disamis",
@@ -1668,12 +1668,12 @@
     "question": "If a procurement bid lacks a tax clearance, the committee disqualifies the bidder. The committee disqualified Northstar Builders. Which conclusion follows with certainty?",
     "options": [
       "Northstar Builders' bid lacked a tax clearance.",
+      "Any bidder with a valid tax clearance is never disqualified by the committee.",
       "Northstar Builders submitted the highest price.",
-      "Northstar Builders will appeal the disqualification soon.",
       "None of the other conclusions follows with certainty."
     ],
     "answer": 3,
-    "explanation": "Concluding that the bid lacked a tax clearance commits the fallacy of affirming the consequent (If P, then Q; Q; therefore P is invalid): Northstar Builders could have been disqualified for an expired permit, missing signature, or late submission. None of the first three conclusions follows.",
+    "explanation": "Concluding that Northstar Builders' bid lacked a tax clearance, or that having a valid tax clearance prevents disqualification, invalidly reverses or negates \"If a bid lacks a tax clearance, the committee disqualifies the bidder\": Northstar Builders could have been disqualified for an expired permit, missing signature, or late submission. Highest price is also unstated, so none of the three specific claims about Northstar Builders follows.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: affirming the consequent fallacy",
@@ -1689,7 +1689,7 @@
       "All paper receipts are handwritten."
     ],
     "answer": 0,
-    "explanation": "Since no paper receipt lacks a stamped control number, any receipt lacking one cannot be a paper receipt. Given that some handwritten receipts in the drawer lack a stamped control number, by Ferio some handwritten receipts in the drawer are not paper receipts. Invalidity, 'none', and 'all paper receipts are handwritten' do not follow.",
+    "explanation": "Since no paper receipt lacks a stamped control number, any receipt lacking one cannot be a paper receipt. Given that some handwritten receipts in the drawer lack a stamped control number, some handwritten receipts in the drawer are not paper receipts. Invalidity, \"none,\" and \"all paper receipts are handwritten\" do not follow.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Ferio",
@@ -1716,12 +1716,12 @@
     "question": "If the rainfall gauge reaches 100 mm, the mayor suspends classes. If the mayor suspends classes, the DRRMO opens the evacuation center. The DRRMO did not open the evacuation center today. Which conclusion follows with certainty?",
     "options": [
       "The rainfall gauge did not reach 100 mm today.",
-      "There was zero rainfall in the municipality today.",
-      "Classes were held indoors all afternoon.",
-      "The DRRMO ran out of relief goods today."
+      "The mayor suspended classes today even though the evacuation center did not open.",
+      "Whenever the evacuation center opens, the rainfall gauge has reached 100 mm.",
+      "There was zero rainfall in the municipality today."
     ],
     "answer": 0,
-    "explanation": "Chaining the two conditionals gives: If the rainfall gauge reaches 100 mm, then the DRRMO opens the evacuation center. Since the center did not open, modus tollens yields that the rainfall gauge did not reach 100 mm. Zero rainfall, indoor classes, and relief goods are not implied.",
+    "explanation": "Chaining the two rules gives: if the rainfall gauge reaches 100 mm, the DRRMO opens the evacuation center. Since the center did not open, the rainfall gauge did not reach 100 mm. Claiming the mayor suspended classes contradicts the second rule, reversing the chain is invalid, and zero rainfall is not implied.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: chained modus tollens",
@@ -1732,12 +1732,12 @@
     "question": "Either the zoning variance is approved by the board, or the warehouse project is relocated. If the warehouse project is relocated, the developer forfeits the deposit. The developer did not forfeit the deposit. Which conclusion follows with certainty?",
     "options": [
       "The zoning variance was approved by the board.",
-      "The warehouse project is already under construction.",
-      "The board increased the developer's permit fee.",
+      "The warehouse project was relocated even though the developer kept the deposit.",
+      "If the zoning variance had not been approved, the developer would have kept the deposit.",
       "The developer withdrew the variance application."
     ],
     "answer": 0,
-    "explanation": "Since the developer did not forfeit the deposit, modus tollens on the second premise gives 'the warehouse project is not relocated.' Combining that with the disjunction via disjunctive syllogism yields 'the zoning variance was approved by the board.' Construction, fee increases, and withdrawal do not follow.",
+    "explanation": "Since the developer did not forfeit the deposit, the second rule implies the warehouse project is not relocated. Combining that with \"either the zoning variance is approved or the warehouse project is relocated\" forces \"the zoning variance was approved by the board.\" Claiming relocation without forfeiture contradicts the second rule, claiming non-approval lets the developer keep the deposit contradicts the chain, and withdrawal is unstated.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: modus tollens + disjunctive syllogism",
@@ -1753,7 +1753,7 @@
       "Some structural reviewers in that office do not hold PRC licenses."
     ],
     "answer": 0,
-    "explanation": "By categorical Barbara (All S are C; All C are L; therefore All S are L), all structural reviewers in that office hold PRC licenses. Converting 'All S are L' into 'All L are S' is invalid, and the last two options contradict the premises.",
+    "explanation": "Since all structural reviewers are civil engineers, and all civil engineers hold PRC licenses, all structural reviewers in that office hold PRC licenses. Reversing \"All structural reviewers hold licenses\" into \"All license holders are structural reviewers\" is invalid, and claiming no civil engineer is a structural reviewer or that some structural reviewers do not hold licenses contradicts the premises.",
     "difficulty": "easy",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Barbara",
@@ -1764,12 +1764,12 @@
     "question": "If the network switch overheats, the server room fan turns on. Today, the network switch did not overheat. Which conclusion follows with certainty?",
     "options": [
       "The server room fan did not turn on today.",
+      "Whenever the server room fan turns on, the network switch has overheated.",
       "The server room air conditioner is working properly.",
-      "The network switch was replaced earlier this morning.",
       "None of the other conclusions follows with certainty."
     ],
     "answer": 3,
-    "explanation": "Concluding that the fan did not turn on commits the fallacy of denying the antecedent (If P, then Q; not P; therefore not Q is invalid): the fan could turn on on a timer or because another server heated up. None of the first three options follows.",
+    "explanation": "Concluding that the fan did not turn on invalidly assumes that \"if the switch overheats, the fan turns on\" means \"if it did not overheat, the fan stays off\": the fan could turn on via a timer or another hot server. Reversing the rule (\"whenever the fan turns on, the switch overheated\") and claiming the air conditioner works properly also do not follow, so none of the three specific claims about the fan, switch, or air conditioner follows.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: denying the antecedent fallacy",
@@ -1801,7 +1801,7 @@
       "None of the other conclusions follows with certainty."
     ],
     "answer": 3,
-    "explanation": "Both premises share the predicate 'is reviewed by the vice mayor' (undistributed middle: All A are B; All C are B). This proves no link between A and C, so none of the first three conclusions follows.",
+    "explanation": "Both groups share the trait \"is reviewed by the vice mayor\" (All A are B; All C are B). Sharing that trait proves no link between ordinances drafted by the legal officer and ordinances passed on third reading, so none of the three specific claims linking them follows.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: undistributed middle fallacy",
@@ -1817,7 +1817,7 @@
       "All clinics outside Barangay Dos are accredited laboratories."
     ],
     "answer": 0,
-    "explanation": "By categorical Celarent (No U is H; All B are U; therefore No B is H), no clinic in Barangay Dos is hired by the health department. Emergency hiring contradicts the rule, and claims about every accredited lab or clinics outside Barangay Dos do not follow.",
+    "explanation": "Since no unaccredited laboratory is hired by the health department, and every clinic in Barangay Dos is an unaccredited laboratory, no clinic in Barangay Dos is hired by the health department. Emergency hiring contradicts the rule, and claims about every accredited lab or clinics outside Barangay Dos do not follow.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: categorical Celarent",
@@ -1829,11 +1829,11 @@
     "options": [
       "Neither the mayor attended the ribbon-cutting nor the vice mayor delivered the keynote.",
       "The mayor attended the ribbon-cutting, but the vice mayor did not speak.",
-      "The ribbon-cutting ceremony was postponed until next month.",
+      "Whenever the press office issues a media advisory, both the mayor and vice mayor appear.",
       "The press office was closed for a local holiday today."
     ],
     "answer": 0,
-    "explanation": "The premise has the form 'If (M or V), then A.' Given 'not A', modus tollens gives 'not (M or V)', which by De Morgan's law means 'not M and not V': neither did the mayor attend nor did the vice mayor deliver the keynote. Postponement and a holiday are not stated.",
+    "explanation": "The rule says that if either the mayor attends or the vice mayor delivers the keynote, the press office issues a media advisory. Since no advisory was issued today, neither event happened: neither did the mayor attend nor did the vice mayor deliver the keynote. Claiming the mayor attended contradicts the deduction, reversing the rule is invalid, and a holiday is unstated.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: disjunctive antecedent modus tollens",
@@ -1865,7 +1865,7 @@
       "Some employees who completed the module are barred from the portal."
     ],
     "answer": 0,
-    "explanation": "At least one temporary clerk is barred from the HR portal, so by the second premise that clerk did not receive a certificate. By the contrapositive of the first premise, that clerk did not complete the cybersecurity module; thus some temporary clerks did not complete it. Generalizing to 'no temporary clerk' or 'all barred employees' is invalid, and claiming some who completed the module are barred contradicts the second premise.",
+    "explanation": "At least one temporary clerk is barred from the HR portal, so by the second rule that clerk did not receive a certificate. Since everyone who completes the cybersecurity module receives a certificate, that clerk did not complete the module; thus some temporary clerks did not complete it. Generalizing to \"no temporary clerk\" or \"all barred employees\" is invalid, and claiming some who completed the module are barred contradicts the second rule.",
     "difficulty": "hard",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: 3-premise categorical deduction",
@@ -1876,12 +1876,12 @@
     "question": "If the archive room is unlocked, the dehumidifier must be running. If the dehumidifier is running, the humidity gauge reads below 55%. Today, the humidity gauge reads 62%. Which conclusion follows with certainty?",
     "options": [
       "The archive room is not unlocked today.",
-      "The dehumidifier is broken and needs repair.",
-      "The paper files inside the archive room are damaged.",
+      "The dehumidifier is running even though the humidity gauge reads 62%.",
+      "Whenever the humidity gauge reads below 55%, the archive room is unlocked.",
       "The humidity gauge was not calibrated this week."
     ],
     "answer": 0,
-    "explanation": "Since the humidity gauge reads 62%, it does not read below 55%. By modus tollens on the second premise, the dehumidifier is not running. By modus tollens on the first premise, the archive room is not unlocked today. Equipment failure, file damage, and calibration issues are not implied.",
+    "explanation": "Since the humidity gauge reads 62%, it does not read below 55%. By the second rule, the dehumidifier is not running; by the first rule, the archive room is therefore not unlocked today. Claiming the dehumidifier is running contradicts the second rule, reversing the chain is invalid, and calibration issues are unstated.",
     "difficulty": "medium",
     "topic": "Symbolic Logic",
     "reference": "Symbolic Logic: chained modus tollens",
