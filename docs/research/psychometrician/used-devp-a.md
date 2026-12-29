@@ -183,5 +183,29 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-178: Levinson midlife transition reappraising life structure (42yo Davao architect)
 - devp-179: Arnett emerging adulthood self-focus (23yo Nadia)
 - devp-180: Schaie reintegrative stage in late adulthood (75yo botanist orchids)
+- devp-181: Prenatal maternal hypertension/gestational diabetes (placental flow)
+- devp-182: Prenatal maternal malnutrition (fetal brain growth & preterm risk)
+- devp-183: Childhood abuse & neglect (attachment & stress-regulation disruption)
+- devp-184: Childhood persistent poverty (cumulative risk burden)
+- devp-185: Childhood bullying definition (repeated, intentional, power imbalance)
+- devp-186: Childhood unrecognized learning difficulties -> self-efficacy & peer spillover
+- devp-187: Childhood resilience protective factor (stable caring adult)
 - devp-188: Middle adulthood sandwich generation (Elena nurse, son & father)
+- devp-189: Adolescent identity confusion (16yo Marco shifting friend groups, empty)
+- devp-190: Adolescent peer pressure toward risk behavior (15yo Leo cigarette)
+- devp-191: Adolescent pregnancy compounded health & educational risks (16yo Visayas)
+- devp-192: Adolescent body image dissatisfaction (14yo Pia filters & skipping lunch)
+- devp-193: Early adulthood work entry & financial independence (23yo call-center agent)
+- devp-194: Middle adulthood career plateau (47yo bank supervisor)
+- devp-195: Middle adulthood menopause (51yo Marisol 12 months amenorrhea)
+- devp-196: Late adulthood loss of work identity upon retirement (65yo principal)
+- devp-197: Activity theory of aging (Cebu senior volunteers tutoring)
+- devp-198: Carstensen socioemotional selectivity (77yo Lolo Bert quiet lunches)
+- devp-199: Baltes SOC model (80yo pianist Ruben selective optimization with compensation)
+- devp-200: Prenatal teratogen vs childhood family adversity mechanism
+- devp-201: Childhood poverty/health vs adolescent peer-norm pressure
+- devp-202: Early adulthood work entry vs middle adulthood career plateau
+- devp-203: Middle adulthood empty nest vs late adulthood widowhood/isolation
+- devp-204: Continuity theory vs activity theory in retirement (Victor vs Noel)
+- devp-205: Carstensen socioemotional selectivity vs involuntary social isolation (Rosa vs Pedro)
 - devp-216: Early milestone sequence (social smile, sit without support, first words, two-word)
