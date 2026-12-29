@@ -22,7 +22,7 @@ Goal: someone who masters these items is ready for the CSE-PPT (Professional or 
 | `GINF` | General Information | 30 | 30 | 250 | 30 | Every item cites a `laws.md` id in `reference` |
 
 ## Item rules
-- **Four options per item** (owner's decision; the CSC sheet has five circles). Keys spread evenly (16%–34% each), in no pattern.
+- **Four options per item** (approved design; the CSC answer sheet is reported to have five circles). Keys spread evenly (16%–34% each), in no pattern.
 - **Originality:** Never use recalled/leaked CSC items or copy other reviewers.
 - **`category`:** `"problem"` **ONLY** for items whose answer is a computed number (`NUMA` and numeric `ANLY` Data Interpretation). Every `"problem"` item has a Python check in `scripts/checks/civil-service/`. Everything else is `"theory"`.
 - **Filipino items (`VERB` Filipino topics):** Carry `"lang": "fil"` with `question`, `options`, and `explanation` written in Filipino following KWF *Ortograpiyang Pambansa* rules in `verb.md`.
