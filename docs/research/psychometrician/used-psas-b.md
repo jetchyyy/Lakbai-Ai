@@ -188,5 +188,30 @@
 - `psas-390`: RA 10173 Sec. 3(l) / Sec. 13 test results as sensitive personal information
 - `psas-391`: RA 10029 Sec. 30 privileged communication covering psychometricians and staff
 - `psas-392`: Code Sec. I-B resolving unresolvable conflict between ethics code and law (follow law)
+- `psas-393`: Code Sec. III-G third-party referral disclosures (client, role, uses, confidentiality limits)
+- `psas-394`: Code Sec. VII-A reviewing another's results without direct examination (state limits)
+- `psas-395`: RA 11036 IRR Sec. 8 five elements of informed consent
+- `psas-396`: RA 10029 Sec. 22 COR, PIC, issue date, validity, PTR on official documents
+- `psas-397`: Code Sec. IV-B disclosing privacy risks of electronic transmission
+- `psas-398`: Code Sec. III-E when multiple relationships are prohibited (impair objectivity / exploitation)
+- `psas-399`: Cohen & Swerdlik test-taker right to least stigmatizing label
+- `psas-400`: Photocopying test booklets violates test security and copyright (Code VII-H)
+- `psas-401`: Omitting validity caveats in report violates Code Sec. VII-E
+- `psas-402`: Psychometrician administering TAT even on supervisor's verbal request violates RA 10029 / VII-I
+- `psas-403`: Releasing adult's report to spouse without written consent violates IV-E / VII-G
+- `psas-404`: Using obsolete edition when current revision exists violates Code Sec. VII-D
+- `psas-405`: Assessing a close friend violates multiple-relationship rule (Code III-E / II-E)
+- `psas-406`: Posting recognizable profile on social media without first name still violates IV-G / RA 10173
+- `psas-407`: Advertising '100% guarantee or money back' violates Code Sec. V-B
+- `psas-408`: Processing test scores under 'legitimate interest' violates RA 10173 Sec. 13
+- `psas-409`: LGU clinic staffed only by psychometrician without psychologist violates RA 10029 Sec. 33
 - `psas-410`: Parents requesting raw answer sheets for tutor: decline raw data, explain findings in plain language
+- `psas-411`: Court subpoena for outpatient records: release only pertinent records, notify client (IV-B / Sec. 30)
+- `psas-412`: Imminent plan to harm coworker: notify supervisor, disclose minimum needed (IV-B / IV-E / RA 11036)
+- `psas-413`: 14yo reluctant minor: parental permission plus age-appropriate assent (Code III-J / RA 11036 Sec. 8)
+- `psas-414`: Employer paying bill demands secrecy from applicant: clarify purpose, client, recipients beforehand (III-G / III-K)
+- `psas-415`: School psychometrician resigning: orderly confidential transfer of 150 files (III-L / VI-B)
+- `psas-416`: Client with unpaid bill requests summary for psychiatrist: do not withhold records for fees (VI-C)
+- `psas-417`: HR asks for scoring key and manual: decline to unqualified staff (VII-H / VII-I)
+- `psas-418`: Stolen laptop with unencrypted client reports: notify NPC and affected clients (RA 10173 Sec. 20)
 - `psas-441`: Psychometrician signing/releasing report without supervising psychologist signature (RA 10029 / IRR Sec. 3(d))
