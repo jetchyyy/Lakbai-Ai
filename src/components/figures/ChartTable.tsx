@@ -12,14 +12,14 @@ export const ChartTable: React.FC<{ figure: TableFigure }> = ({ figure }) => (
       </div>
     )}
     <div className="w-full overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
-      <table className="w-full min-w-max border-collapse text-xs text-slate-700 dark:text-slate-200 sm:text-sm">
+      <table className="w-full border-collapse text-xs text-slate-700 dark:text-slate-200 sm:text-sm">
         <thead>
           <tr className="bg-slate-100 dark:bg-slate-800">
             {figure.headers.map((header, i) => (
               <th
                 key={i}
                 scope="col"
-                className="border-b border-slate-200 px-2.5 py-1.5 text-left font-semibold whitespace-nowrap dark:border-slate-700"
+                className="border-b border-slate-200 px-2.5 py-1.5 text-left align-bottom font-semibold dark:border-slate-700"
               >
                 {header}
               </th>
