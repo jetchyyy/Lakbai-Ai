@@ -281,24 +281,24 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 2,
-    "explanation": "Two rules apply: (1) the central pentagon rotates 45 degrees clockwise in each step (0, 45, 90, 135, so the fifth frame is at 180 degrees, pointing down); (2) the bottom-right dot count alternates 1, 2, 1, 2, so the fifth frame has 1 dot. Figure C matches both rules. Figure A has 2 dots instead of 1; Figure B is rotated 135 degrees instead of 180; Figure D is rotated 90 degrees instead of 180.",
+    "explanation": "Two rules apply: (1) the central pentagon rotates 90 degrees clockwise in each step (0, 90, 180, 270, returning to 0 degrees, pointing up); (2) the bottom-right dot count alternates 1, 2, 1, 2, so the fifth frame has 1 dot. Figure C matches both rules. Figure A has 2 dots instead of 1; Figure B is rotated 270 degrees instead of 0; Figure D is rotated 90 degrees instead of 0.",
     "difficulty": "medium",
     "topic": "Abstract Reasoning",
-    "reference": "Abstract Reasoning: 45-degree rotation and alternating count",
+    "reference": "Abstract Reasoning: 90-degree rotation and alternating count",
     "category": "theory",
     "figure": {
       "type": "pattern",
       "sequence": [
         [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 45 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 135 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
         "?"
       ],
       "choices": [
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 135 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
         [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }]
       ]
     }
@@ -372,7 +372,7 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 0,
-    "explanation": "Three rules apply across the five given frames: (1) the central shape and fill alternate between unshaded diamond and solid triangle, so the sixth frame is a solid triangle; (2) the central shape rotates 90 degrees clockwise each step (0, 90, 180, 270, 0, so the sixth frame is at 90 degrees); (3) the top-left dot count cycles 1, 2, 3, 1, 2, so the sixth frame has 3 dots. Figure A matches all three rules. Figure B uses a diamond instead of a triangle; Figure C is unshaded instead of solid; Figure D has rotation 0 instead of 90 degrees.",
+    "explanation": "Three rules apply across the five given frames: (1) the central shape and fill alternate between unshaded half-circle and solid triangle, so the sixth frame is a solid triangle; (2) the central shape rotates 90 degrees clockwise each step (0, 90, 180, 270, 0, so the sixth frame is at 90 degrees); (3) the top-left dot count cycles 1, 2, 3, 1, 2, so the sixth frame has 3 dots. Figure A matches all three rules. Figure B uses a half-circle instead of a triangle; Figure C is unshaded instead of solid; Figure D has rotation 0 instead of 90 degrees.",
     "difficulty": "hard",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: 3-attribute alternating sequence",
@@ -380,16 +380,16 @@
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "diamond", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
+        [{ "kind": "half-circle", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
         [{ "kind": "triangle", "size": "m", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
-        [{ "kind": "diamond", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
+        [{ "kind": "half-circle", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
         [{ "kind": "triangle", "size": "m", "fill": "solid", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
-        [{ "kind": "diamond", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+        [{ "kind": "half-circle", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
         "?"
       ],
       "choices": [
         [{ "kind": "triangle", "size": "m", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
-        [{ "kind": "diamond", "size": "m", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
+        [{ "kind": "half-circle", "size": "m", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
         [{ "kind": "triangle", "size": "m", "fill": "none", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
         [{ "kind": "triangle", "size": "m", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }]
       ]
@@ -664,7 +664,7 @@
     "question": "Which figure completes the 3x3 matrix?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 1,
-    "explanation": "Three rules govern each row and column: (1) each row has one triangle, one pentagon, and one hexagon—Row 3 has hexagon and triangle, so the missing shape is a pentagon; (2) each row has one unshaded, one half-shaded, and one solid fill—Row 3 has half-shaded and solid, so the missing fill is unshaded; (3) rotation increases by 90 degrees clockwise across each row (Row 3 goes 180, 270, 0). Figure B matches all three rules. Figure A is half-shaded instead of unshaded; Figure C uses a hexagon instead of a pentagon; Figure D is rotated 90 degrees instead of 0.",
+    "explanation": "Three rules govern each row and column: (1) each row has one triangle, one pentagon, and one half-circle—Row 3 has half-circle and triangle, so the missing shape is a pentagon; (2) each row has one unshaded, one striped, and one solid fill—Row 3 has striped and solid, so the missing fill is unshaded; (3) rotation increases by 90 degrees clockwise across each row (Row 3 goes 180, 270, 0). Figure B matches all three rules. Figure A is striped instead of unshaded; Figure C uses a half-circle instead of a pentagon; Figure D is rotated 90 degrees instead of 0.",
     "difficulty": "hard",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: 3x3 shape-fill-rotation matrix",
@@ -674,24 +674,24 @@
       "grid": [
         [
           [{ "kind": "triangle", "size": "m", "fill": "none", "rotation": 0 }],
-          [{ "kind": "pentagon", "size": "m", "fill": "half", "rotation": 90 }],
-          [{ "kind": "hexagon", "size": "m", "fill": "solid", "rotation": 180 }]
+          [{ "kind": "pentagon", "size": "m", "fill": "striped", "rotation": 90 }],
+          [{ "kind": "half-circle", "size": "m", "fill": "solid", "rotation": 180 }]
         ],
         [
           [{ "kind": "pentagon", "size": "m", "fill": "solid", "rotation": 90 }],
-          [{ "kind": "hexagon", "size": "m", "fill": "none", "rotation": 180 }],
-          [{ "kind": "triangle", "size": "m", "fill": "half", "rotation": 270 }]
+          [{ "kind": "half-circle", "size": "m", "fill": "none", "rotation": 180 }],
+          [{ "kind": "triangle", "size": "m", "fill": "striped", "rotation": 270 }]
         ],
         [
-          [{ "kind": "hexagon", "size": "m", "fill": "half", "rotation": 180 }],
+          [{ "kind": "half-circle", "size": "m", "fill": "striped", "rotation": 180 }],
           [{ "kind": "triangle", "size": "m", "fill": "solid", "rotation": 270 }],
           "?"
         ]
       ],
       "choices": [
-        [{ "kind": "pentagon", "size": "m", "fill": "half", "rotation": 0 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "striped", "rotation": 0 }],
         [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }],
-        [{ "kind": "hexagon", "size": "m", "fill": "none", "rotation": 0 }],
+        [{ "kind": "half-circle", "size": "m", "fill": "none", "rotation": 0 }],
         [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 90 }]
       ]
     }
@@ -728,7 +728,7 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 0,
-    "explanation": "Two rules apply: (1) the small solid triangle inside the large square rotates 90 degrees clockwise each step (0, 90, 180, 270, returning to 0 degrees); (2) the top-left dot count increases by 1 each step (1, 2, 3, 4, so the fifth frame has 5 dots). Figure A matches both rules. Figure B rotates the inner triangle 90 degrees instead of 0; Figure C has 4 dots instead of 5; Figure D rotates the inner triangle 180 degrees instead of 0.",
+    "explanation": "Two rules apply: (1) the small solid triangle inside the medium square rotates 90 degrees clockwise each step (0, 90, 180, 270, returning to 0 degrees); (2) the top-left dot count increases by 1 each step (1, 2, 3, 4, so the fifth frame has 5 dots). Figure A matches both rules. Figure B rotates the inner triangle 90 degrees instead of 0; Figure C has 4 dots instead of 5; Figure D rotates the inner triangle 180 degrees instead of 0.",
     "difficulty": "medium",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: nested shape rotation and dot count",
@@ -736,17 +736,17 @@
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "square", "size": "l", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
-        [{ "kind": "square", "size": "l", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
-        [{ "kind": "square", "size": "l", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
-        [{ "kind": "square", "size": "l", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }],
         "?"
       ],
       "choices": [
-        [{ "kind": "square", "size": "l", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }],
-        [{ "kind": "square", "size": "l", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }],
-        [{ "kind": "square", "size": "l", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }],
-        [{ "kind": "square", "size": "l", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }]
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }]
       ]
     }
   },
@@ -791,13 +791,13 @@
     "id": "anly-145",
     "question": "What was the total number of barangay health consultations across all four clinics in March?",
     "options": [
+      "1,170 consultations",
       "1,200 consultations",
-      "1,300 consultations",
-      "1,350 consultations",
-      "1,450 consultations"
+      "1,250 consultations",
+      "1,350 consultations"
     ],
-    "answer": 2,
-    "explanation": "Given: March consultations by clinic = 420, 310, 380, 240.\nFormula: Total = North + South + East + West\nSubstitution: Total = 420 + 310 + 380 + 240\nAnswer: 1,350 consultations\n1,200 omits part of West or mis-adds 380 + 240 as 470. 1,300 drops 50 during addition. 1,450 overcounts by 100.",
+    "answer": 3,
+    "explanation": "Given: March consultations by clinic = 420, 310, 380, 240.\nFormula: Total = North + South + East + West\nSubstitution: Total = 420 + 310 + 380 + 240\nAnswer: 1,350 consultations\n1,170 is North's three-month total (360 + 390 + 420). 1,200 is January's total (360 + 280 + 320 + 240). 1,250 is February's total (390 + 300 + 350 + 210).",
     "difficulty": "easy",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: table row sum",
@@ -819,12 +819,12 @@
     "question": "If a family's total monthly budget is ₱40,000, how much more is allocated to Food than to Utilities?",
     "options": [
       "₱6,000",
-      "₱8,000",
+      "₱4,000",
       "₱10,000",
       "₱14,000"
     ],
     "answer": 2,
-    "explanation": "Given: Total budget = ₱40,000; Food = 35%; Utilities = 10%.\nFormula: Difference = (Food % − Utilities %) × Total budget\nSubstitution: Difference = (35% − 10%) × 40,000 = 0.25 × 40,000\nAnswer: ₱10,000\n₱6,000 uses Housing (25%) minus Utilities (10%). ₱8,000 uses 20% of ₱40,000. ₱14,000 is the Food allocation alone (35% of ₱40,000).",
+    "explanation": "Given: Total budget = ₱40,000; Food = 35%; Utilities = 10%.\nFormula: Difference = (Food % − Utilities %) × Total budget\nSubstitution: Difference = (35% − 10%) × 40,000 = 0.25 × 40,000\nAnswer: ₱10,000\n₱6,000 is Housing minus Utilities ((25% − 10%) × 40,000). ₱4,000 is Food minus Housing ((35% − 25%) × 40,000). ₱14,000 is the Food allocation alone (35% × 40,000).",
     "difficulty": "easy",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: pie chart difference",
@@ -987,13 +987,13 @@
     "id": "anly-152",
     "question": "What was the average daily water consumption (in cubic meters) for Barangay Uno from Monday to Friday?",
     "options": [
-      "128 m³",
+      "125 m³",
       "132 m³",
-      "136 m³",
+      "135 m³",
       "140 m³"
     ],
     "answer": 1,
-    "explanation": "Given: Daily consumption Mon–Fri = 120, 130, 125, 140, 145 m³.\nFormula: Average = Sum ÷ 5\nSubstitution: (120 + 130 + 125 + 140 + 145) ÷ 5 = 660 ÷ 5\nAnswer: 132 m³\n128 divides 640 by 5. 136 divides 680 by 5. 140 is Thursday's value alone.",
+    "explanation": "Given: Daily consumption Mon–Fri = 120, 130, 125, 140, 145 m³.\nFormula: Average = Sum ÷ 5\nSubstitution: (120 + 130 + 125 + 140 + 145) ÷ 5 = 660 ÷ 5\nAnswer: 132 m³\n125 m³ averages only Monday through Wednesday ((120 + 130 + 125) ÷ 3). 135 m³ averages only Tuesday through Friday ((130 + 125 + 140 + 145) ÷ 4). 140 m³ is Thursday's consumption alone.",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: line chart 5-day average",
@@ -1042,13 +1042,13 @@
     "id": "anly-154",
     "question": "If Infrastructure receives ₱18 million more than Environment, what is the city's total annual capital budget (in ₱ millions)?",
     "options": [
+      "₱45 million",
+      "₱72 million",
       "₱90 million",
-      "₱100 million",
-      "₱120 million",
-      "₱150 million"
+      "₱120 million"
     ],
-    "answer": 2,
-    "explanation": "Given: Infrastructure = 40%; Environment = 25%; difference = ₱18 million.\nFormula: Total = Difference ÷ (Infrastructure % − Environment %)\nSubstitution: 18 ÷ (0.40 − 0.25) = 18 ÷ 0.15\nAnswer: ₱120 million\n₱90 million divides 18 by 0.20. ₱100 million divides 15 by 0.15. ₱150 million divides 18 by 0.12.",
+    "answer": 3,
+    "explanation": "Given: Infrastructure = 40%; Environment = 25%; difference = ₱18 million.\nFormula: Total = Difference ÷ (Infrastructure % − Environment %)\nSubstitution: 18 ÷ (0.40 − 0.25) = 18 ÷ 0.15\nAnswer: ₱120 million\n₱45 million divides 18 by Infrastructure's 40% alone (18 ÷ 0.40). ₱72 million divides 18 by Environment's 25% alone (18 ÷ 0.25). ₱90 million divides 18 by Public Safety's 20% (18 ÷ 0.20).",
     "difficulty": "hard",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: pie chart reverse total",
@@ -1069,13 +1069,13 @@
     "id": "anly-155",
     "question": "From 2022 to 2025, what was the percent increase in Online permits minus the percent increase in Walk-in permits (in percentage points)?",
     "options": [
-      "120 percentage points",
+      "20 percentage points",
       "140 percentage points",
-      "160 percentage points",
-      "180 percentage points"
+      "170 percentage points",
+      "200 percentage points"
     ],
     "answer": 1,
-    "explanation": "Given: Online permits 2022 = 25, 2025 = 75; Walk-in permits 2022 = 50, 2025 = 80.\nFormula: Difference = Online % increase − Walk-in % increase\nSubstitution: Online % increase = ((75 − 25) ÷ 25) × 100% = 200%; Walk-in % increase = ((80 − 50) ÷ 50) × 100% = 60%; Difference = 200 − 60\nAnswer: 140 percentage points\n120 subtracts 80% instead of 60%. 160 subtracts 40% instead of 60%. 180 uses 240% − 60%.",
+    "explanation": "Given: Online permits 2022 = 25, 2025 = 75; Walk-in permits 2022 = 50, 2025 = 80.\nFormula: Difference = Online % increase − Walk-in % increase\nSubstitution: Online % increase = ((75 − 25) ÷ 25) × 100% = 200%; Walk-in % increase = ((80 − 50) ÷ 50) × 100% = 60%; Difference = 200 − 60\nAnswer: 140 percentage points\n20 percentage points subtracts the raw increases (50 − 30). 170 percentage points subtracts Walk-in's raw 30-thousand increase from 200%. 200 percentage points is Online's percent increase alone.",
     "difficulty": "hard",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: comparing two percent increases",
@@ -1126,13 +1126,13 @@
     "id": "anly-157",
     "question": "If the weighted average unit cost of all items purchased by the office in Q1 was computed from the table, what is the total Q1 cost (in ₱)?",
     "options": [
-      "₱62,000",
-      "₱68,000",
+      "₱47,000",
+      "₱57,000",
       "₱72,000",
-      "₱76,000"
+      "₱87,000"
     ],
     "answer": 2,
-    "explanation": "Given: Paper (40 boxes × ₱800); Toner (10 units × ₱2,500); Folders (30 packs × ₱500).\nFormula: Total cost = Σ (Quantity × Unit Cost)\nSubstitution: 40(800) + 10(2,500) + 30(500) = 32,000 + 25,000 + 15,000\nAnswer: ₱72,000\n₱62,000 miscalculates 40 × 800 as 22,000. ₱68,000 uses ₱400 per pack for Folders instead of ₱500 (32,000 + 25,000 + 12,000 = 69,000, or drops 4,000). ₱76,000 adds an extra ₱4,000.",
+    "explanation": "Given: Paper (40 boxes × ₱800); Toner (10 units × ₱2,500); Folders (30 packs × ₱500).\nFormula: Total cost = Σ (Quantity × Unit Cost)\nSubstitution: 40(800) + 10(2,500) + 30(500) = 32,000 + 25,000 + 15,000\nAnswer: ₱72,000\n₱47,000 omits Printer Toner (32,000 + 15,000). ₱57,000 omits Expanding Folders (32,000 + 25,000). ₱87,000 adds Expanding Folders twice (72,000 + 15,000).",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: table weighted sum",
@@ -1181,12 +1181,12 @@
     "question": "In the pie chart, if Personnel Services is reduced by 10% of its current share and that amount is shifted to Maintenance, what will Maintenance's new percentage share of the budget be?",
     "options": [
       "25%",
-      "28%",
+      "27.5%",
       "30%",
       "35%"
     ],
     "answer": 2,
-    "explanation": "Given: Personnel Services = 50%; Maintenance = 25%; shift = 10% of Personnel Services.\nFormula: New Maintenance % = Current Maintenance % + 0.10 × Personnel Services %\nSubstitution: 25 + 0.10(50) = 25 + 5\nAnswer: 30%\n25% assumes no change. 28% adds 3 percentage points instead of 5. 35% adds 10 percentage points directly (confusing 10% of Personnel Services with 10% of the total budget).",
+    "explanation": "Given: Personnel Services = 50%; Maintenance = 25%; shift = 10% of Personnel Services.\nFormula: New Maintenance % = Current Maintenance % + 0.10 × Personnel Services %\nSubstitution: 25 + 0.10(50) = 25 + 5\nAnswer: 30%\n25% is Maintenance's original share before the shift. 27.5% takes 10% of Maintenance itself (25 + 0.10 × 25) instead of 10% of Personnel Services. 35% adds 10 percentage points directly (25 + 10), confusing 10% of Personnel Services with 10% of the total budget.",
     "difficulty": "hard",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: pie chart relative shift",
@@ -1236,13 +1236,13 @@
     "id": "anly-161",
     "question": "In the line chart, what was the percent decrease in paper usage (in reams) from Q1 to Q4?",
     "options": [
-      "25%",
-      "30%",
-      "35%",
-      "40%"
+      "28.0%",
+      "40.0%",
+      "60.0%",
+      "66.7%"
     ],
-    "answer": 3,
-    "explanation": "Given: Q1 = 250 reams; Q4 = 150 reams.\nFormula: Percent decrease = ((Q1 − Q4) ÷ Q1) × 100%\nSubstitution: ((250 − 150) ÷ 250) × 100% = (100 ÷ 250) × 100%\nAnswer: 40%\n25% divides 100 by 400. 30% uses Q2 (220) to Q4. 35% miscalculates 100 ÷ 250.",
+    "answer": 1,
+    "explanation": "Given: Q1 = 250 reams; Q4 = 150 reams.\nFormula: Percent decrease = ((Q1 − Q4) ÷ Q1) × 100%\nSubstitution: ((250 − 150) ÷ 250) × 100% = (100 ÷ 250) × 100%\nAnswer: 40.0%\n28.0% stops at Q3 instead of Q4 ((250 − 180) ÷ 250). 60.0% divides Q4 by Q1 (150 ÷ 250, the remaining share rather than the decrease). 66.7% divides the 100-ream decrease by Q4's 150 instead of Q1's 250.",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: line chart percent decrease",
@@ -1291,13 +1291,13 @@
     "id": "anly-163",
     "question": "In the bar chart, what is the combined total of Road Maintenance and Bridge Repair spending across all three years (in ₱ millions)?",
     "options": [
+      "₱30 million",
+      "₱75 million",
       "₱95 million",
-      "₱105 million",
-      "₱115 million",
-      "₱125 million"
+      "₱105 million"
     ],
-    "answer": 1,
-    "explanation": "Given: Road Maintenance = 20 + 25 + 30 = ₱75M; Bridge Repair = 10 + 10 + 10 = ₱30M.\nFormula: Combined total = Road Maintenance + Bridge Repair\nSubstitution: 75 + 30\nAnswer: ₱105 million\n₱95 million omits one ₱10M Bridge Repair year. ₱115 million adds an extra ₱10M. ₱125 million adds an extra ₱20M.",
+    "answer": 3,
+    "explanation": "Given: Road Maintenance = 20 + 25 + 30 = ₱75M; Bridge Repair = 10 + 10 + 10 = ₱30M.\nFormula: Combined total = Road Maintenance + Bridge Repair\nSubstitution: 75 + 30\nAnswer: ₱105 million\n₱30 million is Bridge Repair alone (10 + 10 + 10). ₱75 million is Road Maintenance alone (20 + 25 + 30). ₱95 million omits one ₱10M Bridge Repair year (75 + 20).",
     "difficulty": "easy",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: bar chart grand total",
@@ -1376,25 +1376,25 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 2,
-    "explanation": "Two rules apply: (1) the central shape alternates between circle and square, so the fifth frame is a circle; (2) the bottom-left dot count increases by 2 each step (1, 3, 5, 7, so the fifth frame has 9 dots). Figure C matches both rules. Figure A uses a square instead of a circle; Figure B has 7 dots instead of 9; Figure D has 8 dots instead of 9.",
+    "explanation": "Two rules apply: (1) the central shape alternates between circle and square, so the fifth frame is a circle; (2) the bottom-left dot count increases by 1 each step (1, 2, 3, 4, so the fifth frame has 5 dots). Figure C matches both rules. Figure A uses a square instead of a circle; Figure B has 4 dots instead of 5; Figure D has 6 dots instead of 5.",
     "difficulty": "medium",
     "topic": "Abstract Reasoning",
-    "reference": "Abstract Reasoning: alternating shape and +2 dot count",
+    "reference": "Abstract Reasoning: alternating shape and +1 dot count",
     "category": "theory",
     "figure": {
       "type": "pattern",
       "sequence": [
         [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 1 }],
-        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 3 }],
-        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 5 }],
-        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 7 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 2 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 3 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 4 }],
         "?"
       ],
       "choices": [
-        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 9 }],
-        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 7 }],
-        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 9 }],
-        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 8 }]
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 5 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 4 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 5 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left", "count": 6 }]
       ]
     }
   },
@@ -1403,7 +1403,7 @@
     "question": "Which figure completes the 3x3 matrix?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 0,
-    "explanation": "Three rules govern each row and column: (1) each row contains one arrow, one cross, and one star—Row 3 has cross and star, so the missing shape is an arrow; (2) each row contains one unshaded, one striped, and one solid fill—Row 3 has striped and solid, so the missing fill is unshaded; (3) the top-left dot count is 1, 2, 3 in each row—Row 3 has 3 and 1, so the missing count is 2. Figure A matches all three rules. Figure B is striped instead of unshaded; Figure C uses a star instead of an arrow; Figure D has 3 dots instead of 2.",
+    "explanation": "Three rules govern each row and column: (1) each row contains one triangle, one diamond, and one star—Row 3 has diamond and star, so the missing shape is a triangle; (2) each row contains one unshaded, one striped, and one solid fill—Row 3 has striped and solid, so the missing fill is unshaded; (3) the top-left dot count is 1, 2, 3 in each row—Row 3 has 3 and 1, so the missing count is 2. Figure A matches all three rules. Figure B is striped instead of unshaded; Figure C uses a star instead of a triangle; Figure D has 3 dots instead of 2.",
     "difficulty": "hard",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: 3x3 Latin-square matrix",
@@ -1412,26 +1412,26 @@
       "type": "pattern",
       "grid": [
         [
-          [{ "kind": "arrow", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
-          [{ "kind": "cross", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+          [{ "kind": "triangle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
+          [{ "kind": "diamond", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
           [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }]
         ],
         [
-          [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+          [{ "kind": "diamond", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
           [{ "kind": "star", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
-          [{ "kind": "arrow", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }]
+          [{ "kind": "triangle", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }]
         ],
         [
           [{ "kind": "star", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
-          [{ "kind": "arrow", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
+          [{ "kind": "triangle", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
           "?"
         ]
       ],
       "choices": [
-        [{ "kind": "arrow", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
-        [{ "kind": "arrow", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+        [{ "kind": "triangle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+        [{ "kind": "triangle", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
         [{ "kind": "star", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }]
+        [{ "kind": "triangle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }]
       ]
     }
   },
@@ -1522,7 +1522,7 @@
     "question": "Which figure completes the 3x3 matrix?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 0,
-    "explanation": "Three rules govern each row: (1) the central shape is constant within each row (triangle in Row 1, square in Row 2, pentagon in Row 3); (2) the central fill cycles unshaded, half-shaded, solid across each row, so Row 3 needs solid; (3) the top-right dot count in Column 3 equals Column 2 minus Column 1 (5−2=3, 6−1=5, so 7−3=4). Figure A matches all three rules. Figure B is half-shaded instead of solid; Figure C uses a square instead of a pentagon; Figure D has 3 dots instead of 4.",
+    "explanation": "Three rules govern each row: (1) the central shape is constant within each row (triangle in Row 1, square in Row 2, pentagon in Row 3); (2) the central fill cycles unshaded, half-shaded, solid across each row, so Row 3 needs solid; (3) the top-right dot count in Column 3 equals Column 2 minus Column 1 (4−2=2, 5−1=4, so 6−3=3). Figure A matches all three rules. Figure B is half-shaded instead of solid; Figure C uses a square instead of a pentagon; Figure D has 4 dots instead of 3.",
     "difficulty": "hard",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: 3x3 subtractive dot count matrix",
@@ -1532,25 +1532,25 @@
       "grid": [
         [
           [{ "kind": "triangle", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }],
-          [{ "kind": "triangle", "size": "m", "fill": "half" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 5 }],
-          [{ "kind": "triangle", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }]
+          [{ "kind": "triangle", "size": "m", "fill": "half" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }],
+          [{ "kind": "triangle", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }]
         ],
         [
           [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 1 }],
-          [{ "kind": "square", "size": "m", "fill": "half" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 6 }],
-          [{ "kind": "square", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 5 }]
+          [{ "kind": "square", "size": "m", "fill": "half" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 5 }],
+          [{ "kind": "square", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }]
         ],
         [
           [{ "kind": "pentagon", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
-          [{ "kind": "pentagon", "size": "m", "fill": "half" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 7 }],
+          [{ "kind": "pentagon", "size": "m", "fill": "half" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 6 }],
           "?"
         ]
       ],
       "choices": [
-        [{ "kind": "pentagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "half" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }],
-        [{ "kind": "square", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }]
+        [{ "kind": "pentagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "half" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
+        [{ "kind": "square", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }]
       ]
     }
   },
@@ -1704,26 +1704,26 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 3,
-    "explanation": "Three rules apply across the five given frames: (1) the small arrow inside the large circle rotates 90 degrees clockwise each step (0, 90, 180, 270, 0, so the sixth frame is 90 degrees); (2) the small arrow alternates unshaded and solid (none, solid, none, solid, none, so the sixth frame is solid); (3) the bottom-right dot count cycles 1, 2, 3, 1, 2, so the sixth frame has 3 dots. Figure D matches all three rules. Figure A rotates the arrow 0 degrees instead of 90; Figure B has an unshaded arrow instead of solid; Figure C has 2 dots instead of 3.",
+    "explanation": "Three rules apply across the five given frames: (1) the small triangle inside the medium circle rotates 90 degrees clockwise each step (0, 90, 180, 270, 0, so the sixth frame is 90 degrees); (2) the small triangle alternates unshaded and solid (none, solid, none, solid, none, so the sixth frame is solid); (3) the bottom-right dot count cycles 1, 2, 3, 1, 2, so the sixth frame has 3 dots. Figure D matches all three rules. Figure A rotates the triangle 0 degrees instead of 90; Figure B has an unshaded triangle instead of solid; Figure C has 2 dots instead of 3.",
     "difficulty": "hard",
     "topic": "Abstract Reasoning",
-    "reference": "Abstract Reasoning: nested arrow + 3-attribute sequence",
+    "reference": "Abstract Reasoning: nested triangle + 3-attribute sequence",
     "category": "theory",
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "solid", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
         "?"
       ],
       "choices": [
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "none", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "arrow", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }]
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "none", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "triangle", "size": "s", "fill": "solid", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }]
       ]
     }
   },
@@ -1732,7 +1732,7 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 1,
-    "explanation": "The solid star stays fixed in the center while the unshaded circle moves one step counterclockwise around the 8-point perimeter: top-right, top, top-left, left, and bottom-left in the fifth frame. Figure B places the circle at bottom-left. Figure A places it at top-left, Figure C at bottom, and Figure D at left.",
+    "explanation": "The solid star stays fixed in the center while the small unshaded circle moves one step counterclockwise around the 8-point perimeter: top-right, top, top-left, left, and bottom-left in the fifth frame. Figure B places the circle at bottom-left. Figure A places it at top-left, Figure C at bottom, and Figure D at left.",
     "difficulty": "medium",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: 8-point CCW perimeter movement",
@@ -1740,17 +1740,17 @@
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "top-right" }],
-        [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "top" }],
-        [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "top-left" }],
-        [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "left" }],
+        [{ "kind": "star", "size": "s", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "top-right" }],
+        [{ "kind": "star", "size": "s", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "top" }],
+        [{ "kind": "star", "size": "s", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "top-left" }],
+        [{ "kind": "star", "size": "s", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "left" }],
         "?"
       ],
       "choices": [
-        [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "top-left" }],
-        [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "bottom-left" }],
-        [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "bottom" }],
-        [{ "kind": "star", "size": "m", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "left" }]
+        [{ "kind": "star", "size": "s", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "top-left" }],
+        [{ "kind": "star", "size": "s", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "bottom-left" }],
+        [{ "kind": "star", "size": "s", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "bottom" }],
+        [{ "kind": "star", "size": "s", "fill": "solid" }, { "kind": "circle", "size": "s", "fill": "none", "position": "left" }]
       ]
     }
   },
@@ -1997,10 +1997,10 @@
       "225 MWh",
       "240 MWh",
       "250 MWh",
-      "265 MWh"
+      "255 MWh"
     ],
     "answer": 1,
-    "explanation": "Given: Consumption 2022–2025 = 260, 250, 230, 220 MWh.\nFormula: Average = Sum ÷ 4\nSubstitution: (260 + 250 + 230 + 220) ÷ 4 = 960 ÷ 4\nAnswer: 240 MWh\n225 averages 2024 and 2025 only. 250 is the 2023 value alone. 265 overcounts the sum by 100.",
+    "explanation": "Given: Consumption 2022–2025 = 260, 250, 230, 220 MWh.\nFormula: Average = Sum ÷ 4\nSubstitution: (260 + 250 + 230 + 220) ÷ 4 = 960 ÷ 4\nAnswer: 240 MWh\n225 MWh averages only 2024 and 2025 ((230 + 220) ÷ 2). 250 MWh is the 2023 value alone. 255 MWh averages only 2022 and 2023 ((260 + 250) ÷ 2).",
     "difficulty": "easy",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: line chart 4-year average",
@@ -2161,13 +2161,13 @@
     "id": "anly-193",
     "question": "From 2023 to 2025, by what percent did the combined budget of Health and Education grow?",
     "options": [
-      "20%",
-      "25%",
-      "30%",
-      "35%"
+      "20.0%",
+      "25.0%",
+      "33.3%",
+      "125.0%"
     ],
     "answer": 1,
-    "explanation": "Given: 2023 combined = 30 + 50 = ₱80M; 2025 combined = 40 + 60 = ₱100M.\nFormula: Percent growth = ((2025 − 2023) ÷ 2023) × 100%\nSubstitution: ((100 − 80) ÷ 80) × 100% = (20 ÷ 80) × 100%\nAnswer: 25%\n20% divides 20 by 100 (2025's total instead of 2023's). 30% and 35% misread the bar heights.",
+    "explanation": "Given: 2023 combined = 30 + 50 = ₱80M; 2025 combined = 40 + 60 = ₱100M.\nFormula: Percent growth = ((2025 − 2023) ÷ 2023) × 100%\nSubstitution: ((100 − 80) ÷ 80) × 100% = (20 ÷ 80) × 100%\nAnswer: 25.0%\n20.0% divides the ₱20M growth by 2025's ₱100M instead of 2023's ₱80M. 33.3% is Health's growth alone ((40 − 30) ÷ 30). 125.0% divides 100 by 80 without subtracting the base 100%.",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: bar chart combined percent growth",
@@ -2246,13 +2246,13 @@
     "id": "anly-196",
     "question": "In the table, what is the average processing time (in days) per application across all 100 applications?",
     "options": [
-      "4.0 days",
+      "3.5 days",
       "4.2 days",
-      "4.5 days",
-      "4.8 days"
+      "4.7 days",
+      "6.0 days"
     ],
     "answer": 1,
-    "explanation": "Given: Fast-track (40 apps × 2 days); Standard (40 apps × 5 days); Complex (20 apps × 7 days).\nFormula: Average = Total days ÷ Total applications\nSubstitution: (40×2 + 40×5 + 20×7) ÷ 100 = (80 + 200 + 140) ÷ 100 = 420 ÷ 100\nAnswer: 4.2 days\n4.0 days rounds down or mis-adds 80 + 200 + 120. 4.5 days is the simple average of 2, 5, and 7 (14 ÷ 3 ≈ 4.67) or 450 ÷ 100. 4.8 days overcounts Complex apps.",
+    "explanation": "Given: Fast-track (40 apps × 2 days); Standard (40 apps × 5 days); Complex (20 apps × 7 days).\nFormula: Average = Total days ÷ Total applications\nSubstitution: (40×2 + 40×5 + 20×7) ÷ 100 = (80 + 200 + 140) ÷ 100 = 420 ÷ 100\nAnswer: 4.2 days\n3.5 days averages only Fast-track and Standard ((80 + 200) ÷ 80). 4.7 days takes the unweighted average of 2, 5, and 7 ((2 + 5 + 7) ÷ 3 = 4.67). 6.0 days averages Standard and Complex (5 and 7).",
     "difficulty": "hard",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: table weighted mean",
@@ -2273,13 +2273,13 @@
     "id": "anly-197",
     "question": "In the bar chart, by what percent did Region B's enrollment exceed Region A's enrollment in 2025?",
     "options": [
-      "15%",
-      "20%",
-      "25%",
-      "30%"
+      "20.0%",
+      "21.4%",
+      "25.0%",
+      "33.3%"
     ],
     "answer": 2,
-    "explanation": "Given: 2025 Region A = 800; Region B = 1,000.\nFormula: Percent more = ((B − A) ÷ A) × 100%\nSubstitution: ((1,000 − 800) ÷ 800) × 100% = (200 ÷ 800) × 100%\nAnswer: 25%\n15% underestimates 200 ÷ 800. 20% divides 200 by 1,000 (Region B) instead of 800 (Region A). 30% overestimates the difference.",
+    "explanation": "Given: 2025 Region A = 800; Region B = 1,000.\nFormula: Percent more = ((B − A) ÷ A) × 100%\nSubstitution: ((1,000 − 800) ÷ 800) × 100% = (200 ÷ 800) × 100%\nAnswer: 25.0%\n20.0% divides 200 by 1,000 (Region B) instead of 800 (Region A). 21.4% uses 2024's values ((850 − 700) ÷ 700). 33.3% uses 2023's Region A base ((1,000 − 800) ÷ 600).",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: bar chart percent difference",
@@ -2330,13 +2330,13 @@
     "id": "anly-199",
     "question": "In the line chart, what was the total rainfall (in mm) recorded across all five days?",
     "options": [
+      "120 mm",
+      "140 mm",
       "145 mm",
-      "155 mm",
-      "165 mm",
-      "175 mm"
+      "165 mm"
     ],
-    "answer": 2,
-    "explanation": "Given: Mon–Fri rainfall = 25, 40, 35, 45, 20 mm.\nFormula: Total = Sum of daily rainfall\nSubstitution: 25 + 40 + 35 + 45 + 20\nAnswer: 165 mm\n145 mm omits Friday's 20 mm. 155 mm drops 10 mm in addition. 175 mm adds 10 mm.",
+    "answer": 3,
+    "explanation": "Given: Mon–Fri rainfall = 25, 40, 35, 45, 20 mm.\nFormula: Total = Sum of daily rainfall\nSubstitution: 25 + 40 + 35 + 45 + 20\nAnswer: 165 mm\n120 mm omits Thursday's 45 mm (25 + 40 + 35 + 20). 140 mm omits Monday's 25 mm (40 + 35 + 45 + 20). 145 mm omits Friday's 20 mm (25 + 40 + 35 + 45).",
     "difficulty": "easy",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: line chart sum",
@@ -2440,13 +2440,13 @@
     "id": "anly-203",
     "question": "In the line chart, what was the percent increase in Bus Ridership from 2022 to 2025?",
     "options": [
-      "40%",
-      "50%",
-      "60%",
-      "75%"
+      "28.6%",
+      "33.3%",
+      "50.0%",
+      "60.0%"
     ],
-    "answer": 1,
-    "explanation": "Given: 2022 = 120 thousand; 2025 = 180 thousand.\nFormula: Percent increase = ((180 − 120) ÷ 120) × 100%\nSubstitution: (60 ÷ 120) × 100%\nAnswer: 50%\n40% divides 60 by 150. 60% uses the raw increase of 60 thousand as a percent. 75% divides 90 by 120.",
+    "answer": 2,
+    "explanation": "Given: 2022 = 120 thousand; 2025 = 180 thousand.\nFormula: Percent increase = ((180 − 120) ÷ 120) × 100%\nSubstitution: (60 ÷ 120) × 100%\nAnswer: 50.0%\n28.6% uses 2023 (140) instead of 2022 (120): (180 − 140) ÷ 140. 33.3% divides the 60-thousand increase by 2025's 180 instead of 2022's 120. 60.0% uses the raw 60-thousand increase as a percent.",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: line chart percent increase",
@@ -2468,14 +2468,14 @@
     "id": "anly-204",
     "question": "If the 2026 Barangay SK budget allocates ₱120,000 to Sports, how much is allocated to Education & Training?",
     "options": [
+      "₱90,000",
       "₱150,000",
       "₱180,000",
-      "₱200,000",
       "₱240,000"
     ],
-    "answer": 1,
-    "explanation": "Given: Sports = 20% = ₱120,000; Education & Training = 30%.\nFormula: Education = Sports × (30% ÷ 20%)\nSubstitution: 120,000 × 1.5\nAnswer: ₱180,000\n₱150,000 is 25%. ₱200,000 is 33.3%. ₱240,000 doubles Sports (40%).",
-    "difficulty": "hard",
+    "answer": 2,
+    "explanation": "Given: Sports = 20% = ₱120,000; Education & Training = 30%.\nFormula: Education = Sports × (30% ÷ 20%)\nSubstitution: 120,000 × 1.5\nAnswer: ₱180,000\n₱90,000 uses Health & Nutrition's 15% share (120,000 × 15 ÷ 20). ₱150,000 uses Environment's 25% share (120,000 × 25 ÷ 20). ₱240,000 doubles Sports (120,000 × 2).",
+    "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: pie chart proportional scaling",
     "category": "problem",
@@ -2524,25 +2524,25 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 2,
-    "explanation": "Two rules apply: (1) the central pentagon rotates 180 degrees each step (0, 180, 0, 180, returning to 0 degrees); (2) the top-left dot count increases by 2 each step (1, 3, 5, 7, so the fifth frame has 9 dots). Figure C matches both rules. Figure A is rotated 180 degrees instead of 0; Figure B has 7 dots instead of 9; Figure D has 8 dots instead of 9.",
+    "explanation": "Two rules apply: (1) the central pentagon rotates 180 degrees each step (0, 180, 0, 180, returning to 0 degrees); (2) the top-left dot count increases by 1 each step (1, 2, 3, 4, so the fifth frame has 5 dots). Figure C matches both rules. Figure A is rotated 180 degrees instead of 0; Figure B has 4 dots instead of 5; Figure D has 6 dots instead of 5.",
     "difficulty": "medium",
     "topic": "Abstract Reasoning",
-    "reference": "Abstract Reasoning: 180-degree flip and +2 dots",
+    "reference": "Abstract Reasoning: 180-degree flip and +1 dots",
     "category": "theory",
     "figure": {
       "type": "pattern",
       "sequence": [
         [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 7 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }],
         "?"
       ],
       "choices": [
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 9 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 7 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 9 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 8 }]
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 6 }]
       ]
     }
   },
@@ -2615,26 +2615,26 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 0,
-    "explanation": "Three rules apply across the five given frames: (1) the central arrow rotates 90 degrees counterclockwise each step (0, 270, 180, 90, 0, so the sixth frame is 270 degrees); (2) the central arrow alternates unshaded and striped (none, striped, none, striped, none, so the sixth frame is striped); (3) the top-right dot count cycles 1, 2, 3, 1, 2, so the sixth frame has 3 dots. Figure A matches all three rules. Figure B is rotated 90 degrees instead of 270; Figure C is unshaded instead of striped; Figure D has 2 dots instead of 3.",
+    "explanation": "Three rules apply across the five given frames: (1) the central triangle rotates 90 degrees counterclockwise each step (0, 270, 180, 90, 0, so the sixth frame is 270 degrees); (2) the central triangle alternates unshaded and striped (none, striped, none, striped, none, so the sixth frame is striped); (3) the top-right dot count cycles 1, 2, 3, 1, 2, so the sixth frame has 3 dots. Figure A matches all three rules. Figure B is rotated 90 degrees instead of 270; Figure C is unshaded instead of striped; Figure D has 2 dots instead of 3.",
     "difficulty": "hard",
     "topic": "Abstract Reasoning",
-    "reference": "Abstract Reasoning: 3-attribute 5-frame arrow sequence",
+    "reference": "Abstract Reasoning: 3-attribute 5-frame triangle sequence",
     "category": "theory",
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 1 }],
-        [{ "kind": "arrow", "size": "m", "fill": "striped", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
-        [{ "kind": "arrow", "size": "m", "fill": "striped", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 1 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }],
+        [{ "kind": "triangle", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 1 }],
+        [{ "kind": "triangle", "size": "m", "fill": "striped", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }],
+        [{ "kind": "triangle", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
+        [{ "kind": "triangle", "size": "m", "fill": "striped", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 1 }],
+        [{ "kind": "triangle", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }],
         "?"
       ],
       "choices": [
-        [{ "kind": "arrow", "size": "m", "fill": "striped", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
-        [{ "kind": "arrow", "size": "m", "fill": "striped", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
-        [{ "kind": "arrow", "size": "m", "fill": "striped", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }]
+        [{ "kind": "triangle", "size": "m", "fill": "striped", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
+        [{ "kind": "triangle", "size": "m", "fill": "striped", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
+        [{ "kind": "triangle", "size": "m", "fill": "none", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }],
+        [{ "kind": "triangle", "size": "m", "fill": "striped", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }]
       ]
     }
   },
@@ -2670,7 +2670,7 @@
     "question": "Which figure completes the 3x3 matrix?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 1,
-    "explanation": "Three rules govern each row: (1) each row has one arrow, one half-circle, and one triangle—Row 3 has triangle and arrow, so the missing shape is a half-circle; (2) each row has one unshaded, one half-shaded, and one solid fill—Row 3 has half-shaded and solid, so the missing fill is unshaded; (3) rotation increases by 90 degrees clockwise across each row (Row 3 goes 180, 270, 0). Figure B matches all three rules. Figure A is half-shaded instead of unshaded; Figure C uses an arrow instead of a half-circle; Figure D is rotated 90 degrees instead of 0.",
+    "explanation": "Three rules govern each row: (1) each row has one pentagon, one half-circle, and one triangle—Row 3 has triangle and pentagon, so the missing shape is a half-circle; (2) each row has one unshaded, one half-shaded, and one solid fill—Row 3 has half-shaded and solid, so the missing fill is unshaded; (3) rotation increases by 90 degrees clockwise across each row (Row 3 goes 180, 270, 0). Figure B matches all three rules. Figure A is half-shaded instead of unshaded; Figure C uses a pentagon instead of a half-circle; Figure D is rotated 90 degrees instead of 0.",
     "difficulty": "hard",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: 3x3 Latin square + rotation",
@@ -2679,25 +2679,25 @@
       "type": "pattern",
       "grid": [
         [
-          [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }],
+          [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }],
           [{ "kind": "half-circle", "size": "m", "fill": "half", "rotation": 90 }],
           [{ "kind": "triangle", "size": "m", "fill": "solid", "rotation": 180 }]
         ],
         [
           [{ "kind": "half-circle", "size": "m", "fill": "solid", "rotation": 90 }],
           [{ "kind": "triangle", "size": "m", "fill": "none", "rotation": 180 }],
-          [{ "kind": "arrow", "size": "m", "fill": "half", "rotation": 270 }]
+          [{ "kind": "pentagon", "size": "m", "fill": "half", "rotation": 270 }]
         ],
         [
           [{ "kind": "triangle", "size": "m", "fill": "half", "rotation": 180 }],
-          [{ "kind": "arrow", "size": "m", "fill": "solid", "rotation": 270 }],
+          [{ "kind": "pentagon", "size": "m", "fill": "solid", "rotation": 270 }],
           "?"
         ]
       ],
       "choices": [
         [{ "kind": "half-circle", "size": "m", "fill": "half", "rotation": 0 }],
         [{ "kind": "half-circle", "size": "m", "fill": "none", "rotation": 0 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "none", "rotation": 0 }],
         [{ "kind": "half-circle", "size": "m", "fill": "none", "rotation": 90 }]
       ]
     }
@@ -2825,7 +2825,7 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 3,
-    "explanation": "Two rules apply: (1) the top-right dot count decreases by 1 each step (8, 7, 6, 5, so the fifth frame has 4 dots); (2) the bottom-left dot alternates solid and unshaded (solid, unshaded, solid, unshaded, so the fifth frame is solid). Figure D matches both rules. Figure A has an unshaded bottom-left dot; Figure B has 5 top-right dots instead of 4; Figure C has 3 top-right dots instead of 4.",
+    "explanation": "Two rules apply: (1) the top-right dot count decreases by 1 each step (6, 5, 4, 3, so the fifth frame has 2 dots); (2) the bottom-left dot alternates solid and unshaded (solid, unshaded, solid, unshaded, so the fifth frame is solid). Figure D matches both rules. Figure A has an unshaded bottom-left dot; Figure B has 3 top-right dots instead of 2; Figure C has 1 top-right dot instead of 2.",
     "difficulty": "medium",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: decreasing count and alt corner dot",
@@ -2833,17 +2833,17 @@
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 8 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }],
-        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 7 }, { "kind": "dot", "size": "s", "fill": "none", "position": "bottom-left" }],
         [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 6 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }],
         [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 5 }, { "kind": "dot", "size": "s", "fill": "none", "position": "bottom-left" }],
+        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }],
+        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }, { "kind": "dot", "size": "s", "fill": "none", "position": "bottom-left" }],
         "?"
       ],
       "choices": [
-        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }, { "kind": "dot", "size": "s", "fill": "none", "position": "bottom-left" }],
-        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 5 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }],
+        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }, { "kind": "dot", "size": "s", "fill": "none", "position": "bottom-left" }],
         [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 3 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }],
-        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 4 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }]
+        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 1 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }],
+        [{ "kind": "diamond", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right", "count": 2 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }]
       ]
     }
   },
@@ -2880,7 +2880,7 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 2,
-    "explanation": "The solid cross stays fixed in the center while the small unshaded square moves clockwise around the 8-point perimeter: top, top-right, right, bottom-right, and bottom in the fifth frame. Figure C places the small square at the bottom. Figure A places it at bottom-right, Figure B at bottom-left, and Figure D at right.",
+    "explanation": "The solid hexagon stays fixed in the center while the small unshaded square moves clockwise around the 8-point perimeter: top, top-right, right, bottom-right, and bottom in the fifth frame. Figure C places the small square at the bottom. Figure A places it at bottom-right, Figure B at bottom-left, and Figure D at right.",
     "difficulty": "medium",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: 8-point CW perimeter movement",
@@ -2888,17 +2888,17 @@
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "top" }],
-        [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "top-right" }],
-        [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "right" }],
-        [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "bottom-right" }],
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "top" }],
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "top-right" }],
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "right" }],
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "bottom-right" }],
         "?"
       ],
       "choices": [
-        [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "bottom-right" }],
-        [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "bottom-left" }],
-        [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "bottom" }],
-        [{ "kind": "cross", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "right" }]
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "bottom-right" }],
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "bottom-left" }],
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "bottom" }],
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "square", "size": "s", "fill": "none", "position": "right" }]
       ]
     }
   },
@@ -2971,7 +2971,7 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 0,
-    "explanation": "Two rules apply: (1) the small diamond inside the large circle alternates unshaded and solid (none, solid, none, solid, so the fifth frame is unshaded); (2) the bottom-right dot count increases by 1 each step (2, 3, 4, 5, so the fifth frame has 6 dots). Figure A matches both rules. Figure B has a solid inner diamond instead of unshaded; Figure C has 5 dots instead of 6; Figure D has 7 dots instead of 6.",
+    "explanation": "Two rules apply: (1) the small diamond inside the medium circle alternates unshaded and solid (none, solid, none, solid, so the fifth frame is unshaded); (2) the bottom-right dot count increases by 1 each step (1, 2, 3, 4, so the fifth frame has 5 dots). Figure A matches both rules. Figure B has a solid inner diamond instead of unshaded; Figure C has 4 dots instead of 5; Figure D has 6 dots instead of 5.",
     "difficulty": "medium",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: nested diamond and dot count",
@@ -2979,17 +2979,17 @@
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 4 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 5 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 1 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 2 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 3 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 4 }],
         "?"
       ],
       "choices": [
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 6 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 6 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 5 }],
-        [{ "kind": "circle", "size": "l", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 7 }]
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 5 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 5 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 4 }],
+        [{ "kind": "circle", "size": "m", "fill": "none" }, { "kind": "diamond", "size": "s", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right", "count": 6 }]
       ]
     }
   },
@@ -2998,7 +2998,7 @@
     "question": "Which figure completes the 3x3 matrix?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 2,
-    "explanation": "Three rules govern each row: (1) the central shape is constant in each row (triangle in Row 1, hexagon in Row 2, pentagon in Row 3); (2) across each row, the central fill cycles unshaded, striped, solid; (3) the top-left dot count in Column 3 equals Column 1 × Column 2 (1×2=2, 2×3=6, so 2×4=8). Figure C matches all three rules. Figure A is striped instead of solid; Figure B uses a hexagon instead of a pentagon; Figure D has 6 dots instead of 8.",
+    "explanation": "Three rules govern each row: (1) the central shape is constant in each row (triangle in Row 1, hexagon in Row 2, pentagon in Row 3); (2) across each row, the central fill cycles unshaded, striped, solid; (3) the top-left dot count in Column 3 equals Column 1 × Column 2 (1×2=2, 2×2=4, so 2×3=6). Figure C matches all three rules. Figure A is striped instead of solid; Figure B uses a hexagon instead of a pentagon; Figure D has 5 dots instead of 6.",
     "difficulty": "hard",
     "topic": "Abstract Reasoning",
     "reference": "Abstract Reasoning: 3x3 multiplicative dot count matrix",
@@ -3013,20 +3013,20 @@
         ],
         [
           [{ "kind": "hexagon", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
-          [{ "kind": "hexagon", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
-          [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 6 }]
+          [{ "kind": "hexagon", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+          [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }]
         ],
         [
           [{ "kind": "pentagon", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
-          [{ "kind": "pentagon", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }],
+          [{ "kind": "pentagon", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
           "?"
         ]
       ],
       "choices": [
-        [{ "kind": "pentagon", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 8 }],
-        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 8 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 8 }],
-        [{ "kind": "pentagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 6 }]
+        [{ "kind": "pentagon", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 6 }],
+        [{ "kind": "hexagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 6 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 6 }],
+        [{ "kind": "pentagon", "size": "m", "fill": "solid" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }]
       ]
     }
   },
@@ -3034,13 +3034,13 @@
     "id": "anly-223",
     "question": "In the table, what was the total number of passports issued across all four quarters of 2025?",
     "options": [
-      "18,000 passports",
-      "19,500 passports",
-      "20,000 passports",
-      "21,500 passports"
+      "14,500 passports",
+      "14,800 passports",
+      "15,500 passports",
+      "20,000 passports"
     ],
-    "answer": 2,
-    "explanation": "Given: Q1 = 4,500; Q2 = 5,200; Q3 = 4,800; Q4 = 5,500.\nFormula: Total = Q1 + Q2 + Q3 + Q4\nSubstitution: 4,500 + 5,200 + 4,800 + 5,500\nAnswer: 20,000 passports\n18,000 undercounts by 2,000. 19,500 drops 500. 21,500 overcounts by 1,500.",
+    "answer": 3,
+    "explanation": "Given: Q1 = 4,500; Q2 = 5,200; Q3 = 4,800; Q4 = 5,500.\nFormula: Total = Q1 + Q2 + Q3 + Q4\nSubstitution: 4,500 + 5,200 + 4,800 + 5,500\nAnswer: 20,000 passports\n14,500 omits Q4's 5,500 (4,500 + 5,200 + 4,800). 14,800 omits Q2's 5,200 (4,500 + 4,800 + 5,500). 15,500 omits Q1's 4,500 (5,200 + 4,800 + 5,500).",
     "difficulty": "easy",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: table column sum",
@@ -3089,13 +3089,13 @@
     "id": "anly-225",
     "question": "In the bar chart, what is the percent increase in Total Trees Planted (Barangay A + Barangay B) from 2023 to 2025?",
     "options": [
-      "40%",
-      "50%",
-      "60%",
-      "75%"
+      "33.3%",
+      "50.0%",
+      "66.7%",
+      "150.0%"
     ],
     "answer": 1,
-    "explanation": "Given: 2023 total = 120 + 80 = 200; 2025 total = 180 + 120 = 300.\nFormula: Percent increase = ((2025 − 2023) ÷ 2023) × 100%\nSubstitution: ((300 − 200) ÷ 200) × 100% = (100 ÷ 200) × 100%\nAnswer: 50%\n40% divides 100 by 250. 60% uses 180 ÷ 300. 75% divides 150 by 200.",
+    "explanation": "Given: 2023 total = 120 + 80 = 200; 2025 total = 180 + 120 = 300.\nFormula: Percent increase = ((2025 − 2023) ÷ 2023) × 100%\nSubstitution: ((300 − 200) ÷ 200) × 100% = (100 ÷ 200) × 100%\nAnswer: 50.0%\n33.3% divides the 100-tree increase by 2025's 300 instead of 2023's 200. 66.7% uses 2023 to 2024? No: (250 − 200) ÷ 200 = 25.0%, while 200 ÷ 300 = 66.7% (2023 share of 2025)! Use 25.0% (stops at 2024: (250 − 200) ÷ 200) and 66.7% (divides 2023's 200 by 2025's 300). 150.0% divides 300 by 200 without subtracting the base 100%.",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: bar chart combined percent increase",
@@ -3145,13 +3145,13 @@
     "id": "anly-227",
     "question": "In the table, what percent of all 2025 Civil Service applicants in Region V passed?",
     "options": [
-      "12.0%",
+      "13.3%",
+      "14.7%",
       "15.0%",
-      "16.0%",
-      "18.0%"
+      "16.0%"
     ],
-    "answer": 1,
-    "explanation": "Given: Professional = 10,000 takers, 1,600 passers; Subprofessional = 6,000 takers, 800 passers.\nFormula: Overall passing rate = (Total passers ÷ Total takers) × 100%\nSubstitution: ((1,600 + 800) ÷ (10,000 + 6,000)) × 100% = (2,400 ÷ 16,000) × 100%\nAnswer: 15.0%\n12.0% undercounts passers. 16.0% is the Professional rate alone (1,600 ÷ 10,000). 18.0% overcounts passers.",
+    "answer": 2,
+    "explanation": "Given: Professional = 10,000 takers, 1,600 passers; Subprofessional = 6,000 takers, 800 passers.\nFormula: Overall passing rate = (Total passers ÷ Total takers) × 100%\nSubstitution: ((1,600 + 800) ÷ (10,000 + 6,000)) × 100% = (2,400 ÷ 16,000) × 100%\nAnswer: 15.0%\n13.3% is the Subprofessional passing rate alone (800 ÷ 6,000). 14.7% is the simple unweighted average of the two rates ((16.0% + 13.33%) ÷ 2). 16.0% is the Professional passing rate alone (1,600 ÷ 10,000).",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: table combined passing rate",
@@ -3198,13 +3198,13 @@
     "id": "anly-229",
     "question": "In the bar chart, what is the average quarterly electric bill (in ₱ thousands) for Office B?",
     "options": [
-      "₱40 thousand",
+      "₱35 thousand",
       "₱45 thousand",
-      "₱50 thousand",
-      "₱55 thousand"
+      "₱55 thousand",
+      "₱57.5 thousand"
     ],
     "answer": 1,
-    "explanation": "Given: Office B bills = 35, 45, 55, 45 thousand.\nFormula: Average = Sum ÷ 4\nSubstitution: (35 + 45 + 55 + 45) ÷ 4 = 180 ÷ 4\nAnswer: ₱45 thousand\n₱40 thousand divides 160 by 4. ₱50 thousand divides 200 by 4. ₱55 thousand is Q3's bill alone.",
+    "explanation": "Given: Office B bills = 35, 45, 55, 45 thousand.\nFormula: Average = Sum ÷ 4\nSubstitution: (35 + 45 + 55 + 45) ÷ 4 = 180 ÷ 4\nAnswer: ₱45 thousand\n₱35 thousand is Office B's Q1 bill alone. ₱55 thousand is Office B's Q3 bill alone. ₱57.5 thousand is Office A's quarterly average ((50 + 60 + 65 + 55) ÷ 4 = 230 ÷ 4).",
     "difficulty": "easy",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: bar chart average",
@@ -3227,13 +3227,13 @@
     "id": "anly-230",
     "question": "In the line chart, by how many percentage points did the percent increase in Bike Lane users from 2022 to 2025 exceed the percent increase in Bus Commuters from 2022 to 2025?",
     "options": [
+      "10 percentage points",
       "75 percentage points",
-      "100 percentage points",
       "125 percentage points",
       "150 percentage points"
     ],
     "answer": 2,
-    "explanation": "Given: Bike Lane 2022 = 20k, 2025 = 50k -> ((50 − 20) ÷ 20) × 100% = 150%; Bus 2022 = 80k, 2025 = 100k -> ((100 − 80) ÷ 80) × 100% = 25%.\nFormula: Difference = Bike % increase − Bus % increase\nSubstitution: 150 − 25\nAnswer: 125 percentage points\n75 subtracts 75% instead of 25%. 100 uses 125% − 25%. 150 is Bike Lane's percent increase alone without subtracting Bus's 25%.",
+    "explanation": "Given: Bike Lane 2022 = 20k, 2025 = 50k -> ((50 − 20) ÷ 20) × 100% = 150%; Bus 2022 = 80k, 2025 = 100k -> ((100 − 80) ÷ 80) × 100% = 25%.\nFormula: Difference = Bike % increase − Bus % increase\nSubstitution: 150 − 25\nAnswer: 125 percentage points\n10 subtracts the raw commuter increases ((50 − 20) − (100 − 80) = 30 − 20) instead of percent increases. 75 stops at 2024 for Bike Lane ((40 − 20) ÷ 20 = 100%) and subtracts Bus's 25%. 150 is Bike Lane's percent increase alone without subtracting Bus's 25%.",
     "difficulty": "hard",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: line chart percent-change comparison",
@@ -3256,13 +3256,13 @@
     "id": "anly-231",
     "question": "In the table, what is the weighted average salary (in ₱) per employee across all 50 staff members?",
     "options": [
-      "₱24,000",
+      "₱20,000",
       "₱26,000",
-      "₱28,000",
+      "₱28,333",
       "₱30,000"
     ],
     "answer": 1,
-    "explanation": "Given: Clerks (25 × ₱20,000); Analysts (15 × ₱30,000); Supervisors (10 × ₱35,000).\nFormula: Weighted average = Total payroll ÷ Total staff\nSubstitution: (25×20,000 + 15×30,000 + 10×35,000) ÷ 50 = (500,000 + 450,000 + 350,000) ÷ 50 = 1,300,000 ÷ 50\nAnswer: ₱26,000\n₱24,000 divides 1,200,000 by 50. ₱28,000 is the simple average of ₱20,000, ₱30,000, and ₱35,000 (₱28,333 rounded). ₱30,000 is the Analysts' salary alone.",
+    "explanation": "Given: Clerks (25 × ₱20,000); Analysts (15 × ₱30,000); Supervisors (10 × ₱35,000).\nFormula: Weighted average = Total payroll ÷ Total staff\nSubstitution: (25×20,000 + 15×30,000 + 10×35,000) ÷ 50 = (500,000 + 450,000 + 350,000) ÷ 50 = 1,300,000 ÷ 50\nAnswer: ₱26,000\n₱20,000 is the Clerks' salary alone. ₱28,333 is the simple unweighted average of ₱20,000, ₱30,000, and ₱35,000 (85,000 ÷ 3). ₱30,000 is the Analysts' salary alone.",
     "difficulty": "hard",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: table weighted salary",
@@ -3283,14 +3283,14 @@
     "id": "anly-232",
     "question": "In the pie chart, if Total Energy Use is 1,000 MWh and Lighting is cut by 20% of its current consumption, what percent of the original 1,000 MWh total will be saved?",
     "options": [
-      "4%",
+      "2%",
+      "3%",
       "5%",
-      "6%",
       "20%"
     ],
-    "answer": 1,
-    "explanation": "Given: Lighting = 25% of total; reduction = 20% of Lighting.\nFormula: Total savings % = 20% × Lighting %\nSubstitution: 0.20 × 25%\nAnswer: 5%\n4% uses 20% × 20%. 6% uses 20% × 30%. 20% confuses the reduction in Lighting with the reduction in the whole building's energy.",
-    "difficulty": "hard",
+    "answer": 2,
+    "explanation": "Given: Lighting = 25% of total; reduction = 20% of Lighting.\nFormula: Total savings % = 20% × Lighting %\nSubstitution: 0.20 × 25%\nAnswer: 5%\n2% applies the 20% cut to Elevators & Other (0.20 × 10%). 3% applies the 20% cut to IT Equipment (0.20 × 15%). 20% confuses the reduction in Lighting with the reduction in the whole building's energy.",
+    "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: pie chart nested percentage",
     "category": "problem",
@@ -3339,13 +3339,13 @@
     "id": "anly-234",
     "question": "In the line chart, what was the percent decrease in Unresolved Complaints from Q1 to Q4?",
     "options": [
-      "45%",
+      "40%",
       "50%",
-      "55%",
-      "60%"
+      "60%",
+      "150%"
     ],
-    "answer": 3,
-    "explanation": "Given: Q1 = 150; Q4 = 60.\nFormula: Percent decrease = ((Q1 − Q4) ÷ Q1) × 100%\nSubstitution: ((150 − 60) ÷ 150) × 100% = (90 ÷ 150) × 100%\nAnswer: 60%\n45% divides 90 by 200. 50% uses 75 ÷ 150. 55% miscalculates 90 ÷ 150.",
+    "answer": 2,
+    "explanation": "Given: Q1 = 150; Q4 = 60.\nFormula: Percent decrease = ((Q1 − Q4) ÷ Q1) × 100%\nSubstitution: ((150 − 60) ÷ 150) × 100% = (90 ÷ 150) × 100%\nAnswer: 60%\n40% stops at Q3 ((150 − 90) ÷ 150), or divides Q4 by Q1 (60 ÷ 150). 50% uses Q2 (120) instead of Q1 (150): (120 − 60) ÷ 120. 150% divides the 90-complaint drop by Q4's 60 instead of Q1's 150.",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: line chart percent decrease",
@@ -3447,13 +3447,13 @@
     "id": "anly-238",
     "question": "In the table, what is the combined total revenue (in ₱) from all three ticket types?",
     "options": [
-      "₱135,000",
-      "₱145,000",
-      "₱155,000",
-      "₱165,000"
+      "₱105,000",
+      "₱125,000",
+      "₱150,000",
+      "₱155,000"
     ],
-    "answer": 2,
-    "explanation": "Given: Regular (300 × ₱250); Student (200 × ₱150); Senior (250 × ₱200).\nFormula: Total = Σ (Tickets × Price)\nSubstitution: 300(250) + 200(150) + 250(200) = 75,000 + 30,000 + 50,000\nAnswer: ₱155,000\n₱135,000 miscalculates 300 × 250 as 55,000. ₱145,000 drops ₱10,000. ₱165,000 adds ₱10,000.",
+    "answer": 3,
+    "explanation": "Given: Regular (300 × ₱250); Student (200 × ₱150); Senior (250 × ₱200).\nFormula: Total = Σ (Tickets × Price)\nSubstitution: 300(250) + 200(150) + 250(200) = 75,000 + 30,000 + 50,000\nAnswer: ₱155,000\n₱105,000 omits Senior tickets (75,000 + 30,000). ₱125,000 omits Student tickets (75,000 + 50,000). ₱150,000 multiplies total tickets (750) by the simple average price ((250 + 150 + 200) ÷ 3 = ₱200).",
     "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: table revenue sum",
@@ -3474,13 +3474,13 @@
     "id": "anly-239",
     "question": "In the line chart, what was the average annual number of solar streetlamps installed across the four years?",
     "options": [
+      "150 streetlamps",
       "200 streetlamps",
-      "215 streetlamps",
       "225 streetlamps",
-      "240 streetlamps"
+      "250 streetlamps"
     ],
     "answer": 2,
-    "explanation": "Given: 2022–2025 = 150, 200, 250, 300.\nFormula: Average = Sum ÷ 4\nSubstitution: (150 + 200 + 250 + 300) ÷ 4 = 900 ÷ 4\nAnswer: 225 streetlamps\n200 is the 2023 value alone. 215 divides 860 by 4. 240 divides 960 by 4.",
+    "explanation": "Given: 2022–2025 = 150, 200, 250, 300.\nFormula: Average = Sum ÷ 4\nSubstitution: (150 + 200 + 250 + 300) ÷ 4 = 900 ÷ 4\nAnswer: 225 streetlamps\n150 is the 2022 value alone (or the total increase 300 − 150). 200 is the 2023 value alone (or the 3-year average of 2022–2024: 600 ÷ 3). 250 is the 2024 value alone (or the 3-year average of 2023–2025: 750 ÷ 3).",
     "difficulty": "easy",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: line chart average",
@@ -3501,14 +3501,14 @@
     "id": "anly-240",
     "question": "In the bar chart, if 2025 Office Supplies spending was ₱180,000, and Office Supplies accounted for 30% of the department's total 2025 budget, what was the department's total 2025 budget (in ₱)?",
     "options": [
-      "₱500,000",
+      "₱54,000",
+      "₱400,000",
       "₱540,000",
-      "₱600,000",
-      "₱660,000"
+      "₱600,000"
     ],
-    "answer": 2,
-    "explanation": "Given: 2025 Office Supplies = ₱180,000 = 30% of total budget.\nFormula: Total budget = Office Supplies ÷ 0.30\nSubstitution: 180,000 ÷ 0.30\nAnswer: ₱600,000\n₱500,000 divides 150,000 by 0.30. ₱540,000 multiplies 180,000 by 3 instead of dividing by 0.30. ₱660,000 adds 10%.",
-    "difficulty": "hard",
+    "answer": 3,
+    "explanation": "Given: 2025 Office Supplies = ₱180,000 = 30% of total budget.\nFormula: Total budget = Office Supplies ÷ 0.30\nSubstitution: 180,000 ÷ 0.30\nAnswer: ₱600,000\n₱54,000 multiplies 180,000 by 0.30 instead of dividing by 0.30. ₱400,000 uses 2022's ₱120,000 instead of 2025's ₱180,000 (120,000 ÷ 0.30). ₱540,000 multiplies 180,000 by 3 instead of dividing by 0.30.",
+    "difficulty": "medium",
     "topic": "Data Interpretation",
     "reference": "Data Interpretation: bar chart reverse percentage",
     "category": "problem",
