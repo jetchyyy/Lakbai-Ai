@@ -67,3 +67,41 @@ def pqaqc_b03_021():
 def pqaqc_b03_022():
     mass, water, v = 25.00, 0.1566, 0.85
     return mass * water / v
+
+
+def pqaqc_b03_026():
+    mass, vol, obs, length, base, salt = 1.00, 20, -1.42, 1.00, 183.20, 333.29
+    return obs / (length * (mass / vol) * base / salt)
+
+
+def pqaqc_b03_027():
+    x, y, dilution = [0, 10, 20, 30], [24, 40, 56, 72], 5
+    slope = (y[-1] - y[0]) / (x[-1] - x[0])
+    return y[0] / slope * dilution
+
+
+def pqaqc_b03_028():
+    h, d, o = 1, 2, 16
+    mu_h, mu_d = h * o / (h + o), d * o / (d + o)
+    return 3400 * math.sqrt(mu_h / mu_d)
+
+
+def pqaqc_b03_032():
+    a, b, c, d = 12000, 3000, 2000, 10000
+    a240, a280 = 0.660, 0.560
+    return (a * a280 - c * a240) / (a * d - b * c)
+
+
+def pqaqc_b03_033():
+    t1, t2 = 0.050, 0.368
+    return (t2 * math.log(t2)) / (t1 * math.log(t1))
+
+
+def pqaqc_b03_034():
+    positive, dept90 = 6, 4
+    return positive - dept90
+
+
+def pqaqc_b03_035():
+    total, quartet_h, all_h = 65, 2, 13
+    return total * quartet_h / all_h
