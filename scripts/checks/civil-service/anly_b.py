@@ -160,3 +160,67 @@ def anly_203():
 
 def anly_204():
     return 120000 * (30 / 20)
+
+
+def anly_223():
+    return 4500 + 5200 + 4800 + 5500
+
+
+def anly_224():
+    return 0.30 * 200000
+
+
+def anly_225():
+    y23 = 120 + 80
+    y25 = 180 + 120
+    return ((y25 - y23) / y23) * 100
+
+
+def anly_227():
+    return ((1600 + 800) / (10000 + 6000)) * 100
+
+
+def anly_228():
+    return 450000 * (30 / 15)
+
+
+def anly_229():
+    return (35 + 45 + 55 + 45) / 4
+
+
+def anly_230():
+    bike_pct = ((50 - 20) / 20) * 100
+    bus_pct = ((100 - 80) / 80) * 100
+    return bike_pct - bus_pct
+
+
+def anly_231():
+    return (25 * 20000 + 15 * 30000 + 10 * 35000) / (25 + 15 + 10)
+
+
+def anly_232():
+    return 0.20 * 25
+
+
+def anly_234():
+    return ((150 - 60) / 150) * 100
+
+
+def anly_235():
+    return 1.20 * 400000 + 1.10 * 200000
+
+
+def anly_236():
+    return 0.30 * 360
+
+
+def anly_238():
+    return 300 * 250 + 200 * 150 + 250 * 200
+
+
+def anly_239():
+    return (150 + 200 + 250 + 300) / 4
+
+
+def anly_240():
+    return 180000 / 0.30
