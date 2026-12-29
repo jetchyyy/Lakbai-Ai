@@ -221,3 +221,202 @@ def numa_047():
 def numa_048():
     n = 28 / 0.35
     return (1 / 4) * (1.5 * n)
+
+
+def numa_049():
+    return 0.25 * 320
+
+
+def numa_050():
+    return (45 / 180) * 100
+
+
+def numa_051():
+    return 60 / 0.15
+
+
+def numa_052():
+    return 1500 * 3 / (2 + 3)
+
+
+def numa_053():
+    return (100 / 4) * 9
+
+
+def numa_054():
+    return (3 / 8) * 100
+
+
+def numa_055():
+    return (18 / (18 + 22)) * 100
+
+
+def numa_056():
+    return 800 * 1.25 * 0.80
+
+
+def numa_057():
+    return ((27600 - 24000) / 24000) * 100
+
+
+def numa_058():
+    return (350 / 5) * 2
+
+
+def numa_059():
+    return (6 * 10) / 15
+
+
+def numa_060():
+    return 45000 * (4 - 2) / (2 + 3 + 4)
+
+
+def numa_061():
+    return 0.125 * 640
+
+
+def numa_062():
+    n = 42 * 3
+    return 0.50 * n
+
+
+def numa_063():
+    return 4.8 * 25
+
+
+def numa_064():
+    return ((14000 - 12500) / 12500) * 100
+
+
+def numa_065():
+    b = 12 * 4 / 3
+    return b * 5 / 2
+
+
+def numa_066():
+    cap = 140 / 0.35
+    return cap - 140
+
+
+def numa_067():
+    return (180 / 3) * 12
+
+
+def numa_068():
+    return ((1600 - 1280) / 1600) * 100
+
+
+def numa_069():
+    part = 27 / (8 - 5)
+    return 8 * part
+
+
+def numa_070():
+    x = 240 / 0.80
+    return 0.35 * x
+
+
+def numa_071():
+    return 350 / (210 / 15)
+
+
+def numa_072():
+    return 500 * (1 - 0.64 - 0.28)
+
+
+def numa_073():
+    return 24 * (15 / 10)
+
+
+def numa_074():
+    return 250 * 1.40
+
+
+def numa_075():
+    return (18 / (18 + 12)) * 100
+
+
+def numa_076():
+    return (12 * 9) / 6
+
+
+def numa_077():
+    return 54 * 2 / (2 + 7)
+
+
+def numa_078():
+    return 6000 / (1 - 0.25)
+
+
+def numa_079():
+    return 7500 * 6
+
+
+def numa_080():
+    discounted = 4480 / 1.12
+    return discounted / (1 - 0.20)
+
+
+def numa_081():
+    remaining_work = 12 * 20 - 12 * 5
+    return remaining_work / (12 - 3)
+
+
+def numa_082():
+    girls = 0.55 * 600
+    boys = 600 - girls
+    club = 0.10 * girls + 0.20 * boys
+    return (club / 600) * 100
+
+
+def numa_083():
+    x = (1200 * 2) / (5 - 3)
+    return 7 * x
+
+
+def numa_084():
+    return (1 - 1.20 * 0.70) * 100
+
+
+def numa_085():
+    k = (5 * 6 - 8 * 6) / (8 * 4 - 5 * 7)
+    return (4 + 7) * k
+
+
+def numa_086():
+    cap = 150 / (0.55 - 0.30)
+    return 0.45 * cap
+
+
+def numa_087():
+    # 5:3 = 25:15, 7:3 = 28:12 -> 3 parts = 12 -> 1 part = 4 -> total 40*4
+    parts_diff = (7 * 4) - (5 * 5)
+    return 40 * (12 / parts_diff)
+
+
+def numa_088():
+    cost = 5000 * 0.80
+    sell = 5000 * 1.15
+    return ((sell - cost) / cost) * 100
+
+
+def numa_089():
+    return (1.25 * 0.80 * 1.10 - 1) * 100
+
+
+def numa_090():
+    # C = 4 parts, B = 3 parts, A = 2 parts
+    return 72000 * 4 / (2 + 3 + 4)
+
+
+def numa_091():
+    fiction = 0.45 * 800 - 100
+    total = 800 - 100 + 100
+    return (fiction / total) * 100
+
+
+def numa_092():
+    c = 100
+    b = 0.75 * c
+    a = (0.60 * b) / 0.40
+    return (a / c) * 100

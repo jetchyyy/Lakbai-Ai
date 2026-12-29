@@ -7,6 +7,8 @@ Log of setups and patterns already used in `numa-a` and `numa-b` to avoid repeat
 - `numa-002` (Medium | Percent, Ratio and Proportion): Partitive proportion `4:3:5` of ₱36,000, then +15% increase on medicine share → ₱13,800.
 - `numa-003` (Medium | Number Sequence): Second-difference arithmetic (`+4, +8, +12, +16, +20`) starting at 3 → 63.
 - `numa-004` (Hard | Number Sequence): Alternating interleaved sequence (`×3` on odd positions `4, 12, 36`; `+6` on even positions `7, 13, 19`) → 108.
+- `numa-005`–`numa-048` (Basic Operations: Whole Numbers, Fractions and Decimals): GEMDAS, fraction arithmetic & complex fractions, decimal ×/÷, GCF/LCM (product identity, remainder conditions, periodic bells), place value, fraction comparison, mixed numbers, powers of 10, inclusion-exclusion, prime sum, telescoping product, reversing wrong operation.
+- `numa-049`–`numa-092` (Percent, Ratio and Proportion): benchmark percents (25%, 12.5%, 33 1/3%, 16 2/3%), rate/base/part, partitive proportion, direct & inverse proportion, chaining ratios, successive markup/discount/VAT, workforce change, subgroup weighted %, share transfer equalization, compound area change, constant-total ratio shift, inventory replacement, 3-variable percent chain.
 
 ## `numa-b`
 - `numa-131` (Medium | Money, Discount and Interest): Successive discounts (20% then 10%) on ₱2,500 laptop bag → ₱1,800.
