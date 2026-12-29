@@ -193,7 +193,9 @@ def psas_089():
 
 
 def psas_092():
-    return 2000 * 0.025
+    z = (66 - 50) / 8
+    share_above = {2: 0.025}[z]
+    return 2000 * share_above * 0.60
 
 
 def psas_093():

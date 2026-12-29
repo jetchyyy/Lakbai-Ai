@@ -55,15 +55,15 @@
   },
   {
     "id": "psas-b03-004",
-    "question": "A developer's new scale has a reliability coefficient of .81. What is its index of reliability, the expected correlation between observed and true scores?",
+    "question": "A manual reports an index of reliability of .90 and a standard deviation of 10. What is the standard error of measurement?",
     "options": [
-      "0.81",
-      "0.66",
-      "0.90",
-      "0.19"
+      "3.16",
+      "1.90",
+      "4.36",
+      "9.00"
     ],
     "answer": 2,
-    "explanation": "The index of reliability is the square root of the coefficient: sqrt(.81) = 0.90. 0.81 is the coefficient itself. 0.66 squares it. 0.19 is the error share of variance.",
+    "explanation": "The index of reliability is the square root of the reliability coefficient, so r = .81 and SEM = 10 x sqrt(.19) = 4.36. 3.16 treats .90 as the coefficient itself. 1.90 multiplies the SD by 1 - r without the square root. 9.00 multiplies the SD by the index.",
     "difficulty": "medium",
     "topic": "Research methods and statistics",
     "reference": "Kaplan & Saccuzzo: reliability",
@@ -75,13 +75,13 @@
     "id": "psas-b03-005",
     "question": "A developer picked the 30 items of a scale because each separated a clinic group from controls, then reported the scale's accuracy on those same people. What is the fairest judgment?",
     "options": [
-      "The accuracy is final, since the items were chosen empirically",
-      "The accuracy cannot be computed once items have been chosen",
-      "The accuracy is likely overstated until tested on new samples",
-      "The accuracy is understated, since clinic groups are variable"
+      "The accuracy is sound, since the items were chosen on empirical grounds",
+      "The accuracy is likely understated, since two groups limit the range",
+      "The reported accuracy is likely overstated until checked on new samples",
+      "The accuracy is sound if the clinic group was diagnosed independently"
     ],
     "answer": 2,
-    "explanation": "Choosing items on the basis of one sample capitalizes on its chance features, so performance on that sample is inflated. Empirical choice does not make it final, nothing suggests understatement, and accuracy is computable.",
+    "explanation": "Choosing items on one sample capitalizes on its chance features, so accuracy measured on the same people is inflated until checked on new ones. Empirical selection is what creates this capitalization. Comparing a clinic group with controls tends to widen, not limit, the spread. An independent diagnosis protects against criterion contamination but not against reusing the sample.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: criterion keying and cross-validation",
@@ -93,13 +93,13 @@
     "id": "psas-b03-006",
     "question": "Why does a correlation computed from only very high and very low scorers, omitting the middle, tend to mislead?",
     "options": [
-      "Keeping only the extremes usually reverses the relationship",
-      "Keeping only the extremes changes the data into nominal form",
-      "Keeping only the extremes always makes the coefficient zero",
-      "Keeping only the extremes usually exaggerates the relationship"
+      "Using extreme groups usually attenuates the relationship, so r is too low",
+      "Using extreme groups mainly lowers reliability, so r must be corrected",
+      "Using extreme groups makes r reflect the difference in the group sizes",
+      "Using only the extremes usually exaggerates the strength of the relationship"
     ],
     "answer": 3,
-    "explanation": "Sampling only extremes widens the spread relative to error and usually inflates r compared with the full range. It does not normally reverse or erase the relationship, and the measurement level is unchanged.",
+    "explanation": "Dropping the middle widens the spread of scores relative to error and usually inflates r compared with the full range. Attenuation is what restriction of range does, the opposite case. Reliability tends to rise, not fall, when scores are more spread out. Unequal group sizes affect the value but are not why this design misleads.",
     "difficulty": "easy",
     "topic": "Research methods and statistics",
     "reference": "Cohen & Swerdlik: range and correlation",
@@ -111,13 +111,13 @@
     "id": "psas-b03-007",
     "question": "Two entrance tests have equal validity, but applicants of one minority language group score low on Test A only because its instructions are very long and complex. What does analysis point to?",
     "options": [
-      "Test A is the better choice, since harder instructions add rigor",
-      "The group lacks the trait, since validity figures are equal",
-      "Test B must be biased, since it gives that group higher scores",
-      "Test A measures an irrelevant skill that disadvantages that group"
+      "Test A has intercept bias, since it overpredicts that group's performance",
+      "Test A has lower reliability for all groups, so both of them score lower",
+      "Test A and Test B are equally fair, since their validity coefficients match",
+      "Test A also measures an irrelevant skill, which puts that language group at a disadvantage"
     ],
     "answer": 3,
-    "explanation": "Complex instructions add language demand unrelated to the construct, lowering scores for one group. Difficulty of instructions is not desirable rigor, higher scores on B do not show bias, and equal overall validity does not show the group lacks the trait.",
+    "explanation": "Long and complex instructions add a language demand unrelated to the construct, which lowers scores for one group. Intercept bias would be shown by comparing predicted and actual performance, and a lowered score would more likely underpredict. Nothing shows a general drop in reliability. Equal validity does not rule out construct-irrelevant difficulty for a subgroup.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: test fairness",
@@ -129,13 +129,13 @@
     "id": "psas-b03-008",
     "question": "Why is it important that a test's items be administered and scored the same way for every examinee?",
     "options": [
-      "It removes the need to collect any norms for the test",
-      "It guarantees that the test measures what it claims to measure",
-      "It keeps score differences from arising from uneven conditions",
-      "It makes every examinee's score equal to the group average"
+      "It keeps the standard error of measurement the same for every examinee",
+      "It lets each examinee's score be read as a criterion-referenced result",
+      "It keeps differences in scores from arising from uneven testing conditions",
+      "It shows that the test's content covers the domain it was designed for"
     ],
     "answer": 2,
-    "explanation": "Standard procedures reduce error from administration and scoring, so differences reflect examinees. They do not equalize scores, do not by themselves establish validity, and do not replace norms.",
+    "explanation": "Uniform administration and scoring keep differences in scores from coming from differences in conditions. The standard error describes precision for a group and is not equalized person by person. Criterion referencing depends on a defined standard. Content coverage is established when the items are written and reviewed.",
     "difficulty": "easy",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: standardized administration",
@@ -147,13 +147,13 @@
     "id": "psas-b03-009",
     "question": "What does the statement 'the correlation is significant' mean?",
     "options": [
-      "The observed relationship is unlikely if the true value were zero",
-      "The observed relationship is proof that one variable causes the other",
-      "The observed relationship is the same in every possible sample",
-      "The observed relationship is large enough to be useful in practice"
+      "A relationship this large would be unlikely if the true correlation were zero",
+      "The observed relationship is large enough to matter for practical decisions",
+      "The probability that the true correlation is zero is below the alpha level",
+      "The observed correlation would likely be about the same in a new sample"
     ],
     "answer": 0,
-    "explanation": "Significance concerns whether a result this extreme would be rare under a zero population correlation. It says nothing about practical size, cause or identical results across samples.",
+    "explanation": "Significance means a result this extreme would be rare if the population correlation were zero. Practical size is judged from the coefficient itself. The p value is computed assuming a zero correlation, so it is not the probability that it is zero. Replication of the same size is not what the test addresses.",
     "difficulty": "easy",
     "topic": "Research methods and statistics",
     "reference": "Kaplan & Saccuzzo: inferential statistics",
@@ -165,13 +165,13 @@
     "id": "psas-b03-010",
     "question": "Why is validity not a fixed property of a test in all circumstances?",
     "options": [
-      "Validity changes every day with the mood of the examiner",
-      "Validity applies to the examinees and never to the scores",
-      "Validity is only the number of items printed in the booklet",
-      "Evidence supports particular uses with particular kinds of people"
+      "Validity changes with the length of the test, which users may alter",
+      "Validity is a property of scores, which differ from sitting to sitting",
+      "Validity depends on reliability, which differs between test forms",
+      "Evidence supports a particular use with a particular kind of examinee"
     ],
     "answer": 3,
-    "explanation": "Validity concerns the appropriateness of inferences for a purpose and population, so it must be judged for each use. It is not about examiner mood or item count, and it refers to interpretations of scores.",
+    "explanation": "Validity concerns how appropriate the inferences are for a purpose and a population, so evidence is needed for each use. Length can affect validity but is not why it depends on use. Score differences across sittings concern reliability. Reliability limits validity, yet a reliable form can still be valid for one use and not another.",
     "difficulty": "easy",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: validity",
@@ -183,13 +183,13 @@
     "id": "psas-b03-011",
     "question": "A test meant to certify competence was revised using the item statistics of a tryout group that had not yet taken the course. Why is this a weak basis?",
     "options": [
-      "Item statistics cannot be computed for people who were not trained",
+      "Item statistics from a tryout are stable only when the sample exceeds 1,000",
       "Item statistics from untrained people misrepresent the intended takers",
-      "Untrained people always answer every item correctly by guessing",
-      "Certification tests never need item statistics of any kind at all"
+      "Item difficulty from untrained people reflects guessing, so D is inflated",
+      "Certification items should be judged by expert ratings and not by statistics"
     ],
     "answer": 1,
-    "explanation": "Difficulty and discrimination depend on the sample; untrained examinees behave unlike those the test certifies, so revisions based on them may be wrong. Statistics can be computed, guessing does not give perfect scores, and certification tests use item analysis.",
+    "explanation": "Difficulty and discrimination depend on who takes the items, and people who have not had the course behave unlike the intended examinees, so revisions based on them may be wrong. Larger samples help, but size does not fix the wrong population. Guessing tends to lower discrimination. Expert judgment matters in certification but works with item statistics, not instead of them.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: test tryout",
@@ -253,15 +253,15 @@
   },
   {
     "id": "psas-b03-015",
-    "question": "Five pupils' scores are 10, 12, 14, 16 and 18. What is the deviation score of the pupil who scored 18?",
+    "question": "Five pupils' scores are 10, 12, 14, 16 and 18. Treating them as the whole population, what is the z score of the pupil who scored 18?",
     "options": [
-      "4",
-      "8",
-      "18",
-      "2"
+      "1.41",
+      "4.00",
+      "0.50",
+      "1.26"
     ],
     "answer": 0,
-    "explanation": "The mean is 14, so the deviation is 18 - 14 = 4. 18 is the raw score, 8 is the range and 2 is the gap between adjacent scores.",
+    "explanation": "The mean is 14 and the squared deviations total 40, so the population SD is sqrt(40 / 5) = 2.83 and z = 4 / 2.83 = 1.41. 4.00 is the deviation score before dividing by the SD. 0.50 divides the deviation by the variance of 8. 1.26 uses the sample SD of 3.16.",
     "difficulty": "medium",
     "topic": "Research methods and statistics",
     "reference": "Cohen & Swerdlik: descriptive statistics",
@@ -271,15 +271,15 @@
   },
   {
     "id": "psas-b03-016",
-    "question": "Half of an achievement test's items were answered correctly by under 25% of a tryout group whose instruction covered only part of the content. What should the developer conclude first?",
+    "question": "Half of an achievement test's items were answered correctly by under 25% of a tryout group. The group's instruction covered only part of the test's content. What should the developer do first?",
     "options": [
-      "The items are defective, so discard all of them right away",
+      "The items are too hard for the group, so replace them with easier items",
       "Difficulty may reflect untaught content, so check coverage first",
-      "The group is weak, so keep all items without any review",
-      "The test is valid, since hard items always separate people"
+      "The items may be miskeyed, so rescore them using the most chosen answer",
+      "The test will discriminate well, so keep the items for the final form"
     ],
     "answer": 1,
-    "explanation": "Low p values for material not taught say little about item quality, so match of items to the instruction and intended takers should be checked. Discarding or keeping them blindly skips that check, and hard items do not guarantee validity.",
+    "explanation": "A low p value on material that was not taught says little about item quality, so the match between items, instruction and intended takers should be checked first. Replacing them at once may remove needed content. Changing keys to the popular answer rewards error. Very hard items usually discriminate poorly, so keeping them as they are is not justified.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: item analysis",
@@ -289,15 +289,15 @@
   },
   {
     "id": "psas-b03-017",
-    "question": "On a test with a mean of 60 and a standard deviation of 8, Jay's z score is 1.75. What raw score did Jay obtain?",
+    "question": "Jay scored 74 on Test A, which has a mean of 60 and a standard deviation of 8. Test B has a mean of 40 and a standard deviation of 6. Which Test B score shows the same relative standing?",
     "options": [
-      "68",
-      "74",
-      "46",
-      "61.75"
+      "54.0",
+      "50.5",
+      "49.3",
+      "29.5"
     ],
     "answer": 1,
-    "explanation": "Raw = 60 + 1.75(8) = 74. 46 subtracts the 14 points. 61.75 adds the z score to the mean without multiplying. 68 adds one standard deviation only.",
+    "explanation": "Jay's z on Test A is (74 - 60) / 8 = 1.75, and 40 + 1.75(6) = 50.5. 54.0 carries the 14 raw points over to Test B without standardizing. 49.3 keeps the ratio of score to mean, 74 / 60, which ignores the spread. 29.5 reverses the sign of z.",
     "difficulty": "medium",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: z scores",
@@ -381,13 +381,13 @@
     "id": "psas-b03-022",
     "question": "A developer's trial scale correlates .80 with an established scale, but it takes twice as long to give and adds nothing to prediction beyond it. What is the soundest decision?",
     "options": [
-      "Adopt it, since longer tests always predict performance best",
-      "Do not adopt it because .80 shows the two are unrelated",
-      "Adopt it, since a correlation of .80 proves it is better",
-      "Do not adopt it in place of the shorter established scale"
+      "Adopt it, since a correlation of .80 shows it has better construct validity",
+      "Adopt it, since its greater length should make its scores more reliable",
+      "Adopt it for research only, since .80 is too low to replace the older scale",
+      "Keep the shorter established scale rather than adopt the longer one"
     ],
     "answer": 3,
-    "explanation": "A longer test with no added value is a poor trade, so the established scale remains preferable. A high correlation shows overlap, not superiority, length does not guarantee prediction, and .80 is a strong relationship.",
+    "explanation": "A scale that takes twice as long and adds no prediction offers less utility than the established one. A correlation of .80 shows overlap, not superiority. Longer tests tend to be more reliable, but that has not paid off in prediction here. The level of the correlation is not the problem.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: utility and test development",
@@ -417,13 +417,13 @@
     "id": "psas-b03-024",
     "question": "Two candidate items on a licensure test have the same difficulty. Item G discriminates .05 and Item H discriminates .42. An expert says Item G covers essential content. What is the best course?",
     "options": [
-      "Keep content needs in view and revise G to discriminate better",
-      "Keep G unchanged, since expert importance overrides statistics",
-      "Drop H, since a high index shows it measures something else",
-      "Drop the content area, since G proves it cannot be tested"
+      "Keep the content covered, and revise Item G so that it discriminates better",
+      "Keep G as written, since content validity takes priority over statistics",
+      "Drop G and add more items like H, since high D raises internal consistency",
+      "Keep G but weight H more heavily so that total discrimination stays high"
     ],
     "answer": 0,
-    "explanation": "Both content coverage and statistics matter: essential content should be kept, with the weak item rewritten and retried. Ignoring the index keeps a poor item, a .42 index is good, and one weak item does not make an area untestable.",
+    "explanation": "Essential content should stay on the test, while an item with D = .05 is not doing its job, so it should be revised and tried again. Keeping it unchanged ignores poor performance. Replacing it with items like H may leave the content uncovered. Weighting H does nothing to repair G.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: item analysis and content",
@@ -453,13 +453,13 @@
     "id": "psas-b03-026",
     "question": "A researcher computes a Pearson r between supervisor rank orders of 8 employees and their test ranks, and reports that the choice is beyond question because both are numbers. What is wrong?",
     "options": [
-      "Ranks have no order, so no index of association can exist",
-      "Ranks are nominal, so only a chi-square test is permissible",
+      "Pearson r applied to untied ranks is invalid, so the value has no meaning",
+      "Ranks from different raters are nominal, so a phi coefficient is needed",
       "Ranks are ordinal, so a rank-order index should be justified",
-      "Ranks are ratio data, so the coefficient of variation is needed"
+      "Eight employees are too few for any index, so none should be reported"
     ],
     "answer": 2,
-    "explanation": "Numbers that are ranks carry order only; Spearman's rho is the index designed for them. Ranks are not nominal or ratio, and they do have order.",
+    "explanation": "Ranks carry order only, and the choice of index should follow from the data, with Spearman's rho being the one designed for ranks. The claim that any numbers will do is the error. With untied ranks Pearson r in fact equals rho, so the number is not meaningless, but the stated reason does not justify it. Ranks are ordinal, not nominal. A small sample calls for caution rather than no index.",
     "difficulty": "hard",
     "topic": "Research methods and statistics",
     "reference": "Cohen & Swerdlik: choosing a correlation",
@@ -471,13 +471,13 @@
     "id": "psas-b03-027",
     "question": "An analyst runs a one-way ANOVA on three teaching methods and finds a significant F. What further step is needed to know which methods differ?",
     "options": [
-      "A second ANOVA using the same scores and grouping",
-      "Post hoc comparisons with a control on Type I error",
-      "A correlation between the group numbers and scores",
-      "A chi-square test on the three group mean scores"
+      "Separate t tests on each pair of methods at the .05 level for each one",
+      "Post hoc comparisons of the pairs, with control of the Type I error rate",
+      "A second one-way ANOVA with the two highest groups and the same alpha",
+      "A comparison of effect sizes to see which group mean is the largest"
     ],
     "answer": 1,
-    "explanation": "A significant omnibus F shows that some difference exists; post hoc tests such as Tukey's locate it while controlling error. Repeating the ANOVA adds nothing, group numbers are labels, and chi-square is not for means.",
+    "explanation": "A significant F shows that some difference exists among the means, and post hoc tests such as Tukey's locate it while holding Type I error down. Unadjusted t tests inflate the error rate. Repeating ANOVA on a chosen pair is another unadjusted comparison. An effect size for the whole analysis does not say which pairs differ.",
     "difficulty": "hard",
     "topic": "Research methods and statistics",
     "reference": "Kaplan & Saccuzzo: analysis of variance",
@@ -489,13 +489,13 @@
     "id": "psas-b03-028",
     "question": "Why is a point-biserial correlation suitable for relating a right-or-wrong item to the total test score?",
     "options": [
-      "Both variables are ranks assigned by two different judges",
-      "One variable is nominal with several unordered categories",
+      "One variable is an artificial split of a continuum and the other ranks",
+      "One variable is continuous and the other has been normalized into ranks",
       "One variable has two categories and the other is continuous",
-      "Both variables are dichotomies with underlying continua"
+      "Both variables are dichotomies, one for the item and one for the total"
     ],
     "answer": 2,
-    "explanation": "An item scored 0 or 1 is a dichotomy and the total is continuous, which is the point-biserial case. It does not involve ranks, two dichotomies, or a multi-category nominal variable.",
+    "explanation": "An item scored right or wrong is treated as a true dichotomy and the total score as continuous, which is the point-biserial case. An artificial split treated as continuous underneath would call for biserial, and ranks for Spearman. Normalized ranks are not involved. The total score is not dichotomous.",
     "difficulty": "easy",
     "topic": "Research methods and statistics",
     "reference": "Cohen & Swerdlik: item-total correlation",
@@ -523,15 +523,15 @@
   },
   {
     "id": "psas-b03-030",
-    "question": "On a test with a mean of 100 and SD of 15, what is the z score for a standard score of 70?",
+    "question": "A score of 70 on a scale with a mean of 100 and SD of 15 must be reported on a scale with a mean of 500 and SD of 100. What value should appear?",
     "options": [
-      "-30.00",
-      "2.00",
-      "-2.00",
-      "0.70"
+      "470",
+      "700",
+      "300",
+      "350"
     ],
     "answer": 2,
-    "explanation": "z = (70 - 100) / 15 = -2.00. -30.00 is the raw deviation. 0.70 divides the score by the mean. 2.00 drops the sign.",
+    "explanation": "The z score is (70 - 100) / 15 = -2, and 500 + 100(-2) = 300. 470 subtracts the raw 30 points from 500. 700 reverses the sign of z. 350 multiplies the raw 30-point gap by 5 instead of standardizing.",
     "difficulty": "medium",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: score conversions",
@@ -543,13 +543,13 @@
     "id": "psas-b03-031",
     "question": "An office finds a test with excellent reliability and validity, but giving it requires months of specialized training that none of its staff has. What is the sound decision?",
     "options": [
-      "Adopt it and let each staff member learn during live testing",
-      "Do not adopt it until a qualified examiner can administer it",
-      "Adopt it, since good coefficients offset untrained examiners",
-      "Do not adopt it, since strong coefficients indicate test bias"
+      "Adopt it and have staff follow the manual closely until they are trained",
+      "Hold off on adopting it until a qualified examiner can administer it",
+      "Adopt it, but use its scores as supplementary information in reports",
+      "Replace it with any shorter test so that the present staff can give it"
     ],
     "answer": 1,
-    "explanation": "Sound scores depend on a qualified examiner following standard procedures, so the test should wait for one. Coefficients from trained examiners do not carry over to untrained ones, learning on real examinees is unsafe, and strong coefficients do not indicate bias.",
+    "explanation": "Sound scores depend on a qualified examiner who can follow standard procedures, so the test should wait until one is available. Reading the manual does not replace required training. Labeling scores as supplementary does not make badly obtained scores accurate. A shorter test is not automatically appropriate and needs its own evidence.",
     "difficulty": "medium",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: test user qualifications",
@@ -561,13 +561,13 @@
     "id": "psas-b03-032",
     "question": "A manual reports reliability only for a battery's total score. A school intends to place pupils using each of its four subscale scores. What should be the judgment?",
     "options": [
-      "Multiply the total score reliability by four for each one",
-      "Accept the total score figure as each subscale's reliability",
-      "Require reliability evidence for each subscale before such use",
-      "Divide the total score reliability equally among subscales"
+      "Use the total score's coefficient, since the subscales come from the same norms",
+      "Estimate each subscale's reliability by applying Spearman-Brown to the total",
+      "Require reliability evidence for each subscale before using it to place pupils",
+      "Rely on the total's standard error of measurement for each of the subscales"
     ],
     "answer": 2,
-    "explanation": "Each score used for decisions needs its own evidence, and subscales are usually less reliable than the total. The total's coefficient does not transfer, and dividing or multiplying it has no basis.",
+    "explanation": "Each score used for a decision needs its own reliability evidence, and subscales are usually less reliable than the total. Shared norms do not transfer a coefficient. Spearman-Brown assumes comparable items, which different subscales are not. The total's standard error is on a different score and length.",
     "difficulty": "medium",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: reliability of subscores",
@@ -579,13 +579,13 @@
     "id": "psas-b03-033",
     "question": "Why do developers try out a scale on many examinees before setting norms?",
     "options": [
-      "It guarantees the finished norms will never need updating",
-      "It makes each examinee's true score exactly equal to observed",
-      "It removes the need to check the reliability of the final test",
-      "It shows which items work and whether scores behave sensibly"
+      "It provides the reference data against which later takers are compared",
+      "It shows that the scale predicts the criteria it was designed to predict",
+      "It fixes each item's wording so that no later revision will be needed",
+      "It shows which items work and whether scores behave in a sensible way"
     ],
     "answer": 3,
-    "explanation": "Tryout data guide item selection and reveal problems before norming. It does not remove error, does not replace reliability checks, and norms still age.",
+    "explanation": "Tryout data show which items work and reveal problems of difficulty, discrimination and format before norming. Reference data for comparing takers come from the later standardization sample. Prediction of criteria needs validity studies. Tryout improves wording but scales are still revised over time.",
     "difficulty": "easy",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: test development",
@@ -613,15 +613,15 @@
   },
   {
     "id": "psas-b03-035",
-    "question": "A score of 96 lies 1.2 standard deviations below the mean of 120. What is the standard deviation of the test?",
+    "question": "On a test with a mean of 120, a score of 96 lies 1.2 standard deviations below the mean. What raw score lies 0.5 standard deviation above the mean?",
     "options": [
-      "28.8",
-      "20",
-      "100",
-      "24"
+      "132",
+      "130",
+      "110",
+      "120.5"
     ],
     "answer": 1,
-    "explanation": "1.2 SD = 120 - 96 = 24, so SD = 20. 24 is the raw distance. 28.8 multiplies the distance by 1.2. 100 divides the mean itself by 1.2.",
+    "explanation": "The 24-point distance equals 1.2 SD, so the SD is 20, and 120 + 0.5(20) = 130. 132 treats the 24 points as the SD. 110 places the score below the mean. 120.5 adds the z value to the mean without multiplying by the SD.",
     "difficulty": "medium",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: z scores",
@@ -687,13 +687,13 @@
     "id": "psas-b03-039",
     "question": "A firm's validity study shows the test predicts well for applicants below the mean but not above it. What is the best analysis?",
     "options": [
-      "The result is impossible, since r holds for every level",
+      "The test has intercept bias, so a single regression line underpredicts some",
       "The relationship changes across the range, so check the scatterplot",
-      "The high scorers should be removed so the overall r rises",
-      "The test is equally useful for all, since its overall r is positive"
+      "The range above the mean is restricted, so the test's validity is higher there",
+      "The criterion is unreliable, so the overall correlation should be corrected"
     ],
     "answer": 1,
-    "explanation": "A single coefficient can hide different prediction accuracy at different score levels (nonlinearity or heteroscedasticity), so the plot should be examined. Overall r does not show equal accuracy, removing cases distorts the study, and it is certainly possible.",
+    "explanation": "A single coefficient can hide different accuracy at different score levels, so the scatterplot should be examined for nonlinearity or unequal spread. Intercept bias compares groups, not score levels. Restriction of range would lower, not raise, the observed validity. Correcting for criterion unreliability raises the overall figure without explaining the uneven prediction.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: heteroscedasticity",
@@ -705,13 +705,13 @@
     "id": "psas-b03-040",
     "question": "A test has a sensitivity of .70 and specificity of .95. Missing a case is very harmful, and false alarms are cheap to check. What should the analyst suggest?",
     "options": [
-      "Lower the cutoff to catch more cases, accepting more false alarms",
-      "Keep the cutoff, since sensitivity cannot change with a cutoff",
-      "Keep the cutoff, since high specificity already prevents misses",
-      "Raise the cutoff to cut false alarms, accepting more missed cases"
+      "Lower the cutoff to catch more cases, accepting the added false alarms",
+      "Raise the cutoff and follow up the negatives with a second screening later",
+      "Keep the cutoff and report the specificity so clients can judge the result",
+      "Keep the cutoff but give the screen twice and count either positive as final"
     ],
     "answer": 0,
-    "explanation": "When misses are costly, a lower (more inclusive) cutoff raises sensitivity at some cost in specificity. Raising it increases misses, specificity does not prevent them, and sensitivity depends directly on the cutoff.",
+    "explanation": "When misses are costly and false alarms cheap, lowering the cutoff raises sensitivity at an acceptable cost in specificity. Raising it creates more misses now. Reporting specificity does not change who is missed. Retesting with the same cutoff may catch a few cases but mostly repeats the same errors, and counting a positive as final skips the follow-up check.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: cut scores",
@@ -721,15 +721,15 @@
   },
   {
     "id": "psas-b03-041",
-    "question": "A report uses only the group mean to say that a program helped every participant. What is the best appraisal?",
+    "question": "A 40-person program raised the group's mean skills score from 62 to 70, a significant difference on a paired test, and the standard deviation grew from 6 to 13. The report says the program helped every participant. What is the best appraisal?",
     "options": [
-      "A mean change cannot be computed for before and after data",
-      "A mean change is valid only if the standard deviation is zero",
+      "A mean change shows the program works if the difference is significant",
+      "A mean change is enough if the standard deviation stays about the same",
       "A mean change hides individuals who did not improve or got worse",
-      "A mean change shows every participant improved by that amount"
+      "A mean change should be converted to an effect size to show who gained"
     ],
     "answer": 2,
-    "explanation": "An average can rise while some individuals stay the same or decline, so individual changes or the spread should be reported. A mean does not describe each person, a zero SD is not required, and pre-post means are computable.",
+    "explanation": "An average can rise while some participants stay the same or get worse, so individual changes or their spread should be reported. Significance concerns the average difference, not each person. A similar standard deviation can hide people changing places. An effect size still summarizes the group.",
     "difficulty": "hard",
     "topic": "Research methods and statistics",
     "reference": "Cohen & Swerdlik: descriptive statistics",
@@ -741,13 +741,13 @@
     "id": "psas-b03-042",
     "question": "A validation report computes dozens of subgroup correlations and announces the one high value as the test's validity. What is the best judgment?",
     "options": [
-      "It is required, since a test's validity is its largest correlation",
-      "It is acceptable, since sample sizes of subgroups do not matter",
-      "It is good practice, since the highest value shows the true validity",
+      "It is acceptable if the high value is significant at the .05 level",
+      "It is acceptable if the subgroup is the one the firm mostly hires from",
+      "It should be averaged with the other values to give the test's validity",
       "It is selective reporting and needs replication before being trusted"
     ],
     "answer": 3,
-    "explanation": "Picking the largest of many small-sample correlations capitalizes on chance. The highest value is not the truth, small subgroups make correlations unstable, and no such rule exists.",
+    "explanation": "Picking the largest of many subgroup correlations capitalizes on chance, so it needs replication. With dozens tested, some will reach .05 by chance. Relevance of the subgroup helps only when it was chosen in advance. Averaging small, unplanned subgroup values does not replace a properly designed validity study.",
     "difficulty": "hard",
     "topic": "Research methods and statistics",
     "reference": "Kaplan & Saccuzzo: research appraisal",
@@ -759,13 +759,13 @@
     "id": "psas-b03-043",
     "question": "Why is a percentile rank of 99 not evidence that an examinee answered 99% of items correctly?",
     "options": [
-      "Percentile ranks describe items passed, but only on speed tests",
-      "Percentile ranks can never go above the number of test items",
-      "Percentile ranks are computed from the examiner's judgment",
+      "Percentile ranks give the share of items passed by the whole norm group",
+      "Percentile ranks are corrected for guessing, unlike the percentage correct",
+      "Percentile ranks are normalized scores, so they sit on an equal-unit scale",
       "Percentile ranks describe standing among others, not items passed"
     ],
     "answer": 3,
-    "explanation": "A percentile rank is relative to a norm group. It is not an item tally on any type of test, is not limited by test length, and is computed from data.",
+    "explanation": "A percentile rank describes standing relative to a norm group: 99 means the score exceeds about 99% of that group. It is not the share of items passed by anyone. No guessing correction is involved. Percentile ranks are ordinal and not equal-unit scores, and that would not make them item percentages.",
     "difficulty": "easy",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: percentile ranks",
@@ -777,13 +777,13 @@
     "id": "psas-b03-044",
     "question": "A school admits only 5% of applicants to a special program using a test with modest validity. Compared with admitting 80%, what should analysis show?",
     "options": [
-      "The test adds more to the success rate among those admitted",
-      "The test adds nothing, since modest validity is always useless",
-      "The test adds less to the success rate among those admitted",
-      "The test adds the same, since validity alone fixes the gain"
+      "The test adds much more to the success rate among those who are admitted",
+      "The test adds less, since few admitted students leave little room to improve",
+      "The test adds the same amount, since its validity coefficient is unchanged",
+      "The test adds less, since a small admitted group lowers the validity figure"
     ],
     "answer": 0,
-    "explanation": "A very low selection ratio lets even a modest test pick much stronger candidates. A high ratio leaves little room, gain depends on ratio and base rate as well as validity, and modest validity can be useful.",
+    "explanation": "With a very low selection ratio even a modest test can pick noticeably stronger candidates than chance. Room to improve depends on the base rate, not on how few are admitted. Gain depends on selection ratio and base rate as well as validity. Restriction among those admitted affects a later observed correlation, not the gain from selecting.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: Taylor-Russell tables",
@@ -795,13 +795,13 @@
     "id": "psas-b03-045",
     "question": "Why can two tests with equal reliability still differ in usefulness for one decision?",
     "options": [
-      "One may have far better validity evidence for that decision",
-      "One cannot be scored by the same examiner as the other",
-      "One will always be longer than the other in minutes",
-      "One must have a different standard deviation of true scores"
+      "One of them may have far better validity evidence for that particular decision",
+      "One may have a smaller standard error because its scores use a larger unit",
+      "One may have higher alpha, which shows its items cover the decision better",
+      "One may be longer, which raises the ceiling on what its scores can mean"
     ],
     "answer": 0,
-    "explanation": "Reliability says scores are consistent, but usefulness depends on evidence that they relate to what the decision concerns. Spread, length and scorer identity do not determine it.",
+    "explanation": "Reliability says scores are consistent, while usefulness depends on evidence that they relate to what the decision concerns. The size of a standard error in raw units depends on the scale and says nothing about relevance. The stem states reliability is equal, and alpha shows consistency, not coverage. Length can raise reliability, which again is equal here.",
     "difficulty": "easy",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: psychometric properties",
@@ -813,13 +813,13 @@
     "id": "psas-b03-046",
     "question": "A confirmatory factor analysis of a three-factor model shows poor fit, and several items have large residual correlations across factors. What is the most reasonable reading?",
     "options": [
-      "The items are unreliable, since any misfit means error",
-      "The specified model does not describe these data well",
-      "Poor fit confirms that the three factors are correct",
-      "The data are wrong, since the model came from theory"
+      "The sample is biased, so the same model should be refitted until it fits",
+      "The model as specified does not describe the relationships in these data well",
+      "The factors are correlated, so a varimax rotation should be applied to them",
+      "The items with large residuals confirm that each factor is well defined"
     ],
     "answer": 1,
-    "explanation": "Poor fit and patterned residuals indicate the model misses relationships in the data, so it should be reconsidered and retested on new data. Theory does not make data wrong, poor fit is not confirmation, and misfit is not proof of unreliability.",
+    "explanation": "Poor fit with patterned residuals across factors means the specified model misses relationships in the data, so it should be reconsidered and tested on new data. Repeatedly modifying a model on one sample capitalizes on chance. Varimax is an exploratory rotation that forces factors to be uncorrelated. Large cross-factor residuals point to unclear, not well defined, factors.",
     "difficulty": "hard",
     "topic": "Research methods and statistics",
     "reference": "Cohen & Swerdlik: confirmatory factor analysis",
@@ -939,13 +939,13 @@
     "id": "psas-b03-053",
     "question": "Pupils took the same reasoning form twice in one week and most scored higher the second time, with no instruction in between. How should the psychometrician read the gain?",
     "options": [
-      "It reflects regression to the mean, since all scores went up",
+      "It reflects real growth in reasoning, since no instruction could explain it",
       "It likely reflects practice with the form rather than new ability",
-      "It shows the first scores were wrong and should be discarded",
-      "It shows that reasoning ability grew quickly during that week"
+      "It reflects regression to the mean, which lifts scores on a second testing",
+      "It shows the form has low reliability, so neither score should be reported"
     ],
     "answer": 1,
-    "explanation": "Familiarity with the items and format commonly raises retest scores. A week without instruction is unlikely to change ability much, first scores are not automatically wrong, and regression to the mean moves extremes toward the average rather than raising most scores.",
+    "explanation": "Familiarity with the items and format commonly raises retest scores, especially over a short interval. Reasoning is unlikely to change much in a week. Regression toward the mean pulls extreme scores toward the average and would not raise most of them. A general rise can occur with a highly reliable form.",
     "difficulty": "hard",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Kaplan & Saccuzzo: practice effects",
@@ -991,15 +991,15 @@
   },
   {
     "id": "psas-b03-056",
-    "question": "A test's validity coefficient was .52 in the development sample and .31 in a fresh sample. What amount of shrinkage should be weighed in deciding whether to adopt it?",
+    "question": "A test's validity coefficient was .52 in the development sample and .31 in a fresh sample. By how many percentage points did the criterion variance it explains shrink?",
     "options": [
-      "0.21",
-      "0.83",
-      "0.60",
-      "0.42"
+      "17.4",
+      "21.0",
+      "4.4",
+      "9.6"
     ],
     "answer": 0,
-    "explanation": "Shrinkage is the drop from the first figure to the cross-validated one, .52 - .31 = 0.21. 0.83 adds them. 0.42 averages them. 0.60 is the ratio of the second to the first.",
+    "explanation": "Explained variance is r squared: .2704 in development and .0961 in the fresh sample, a drop of 17.4 points. 21.0 subtracts the coefficients themselves. 4.4 squares that difference. 9.6 is the share still explained in the fresh sample.",
     "difficulty": "medium",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: validity shrinkage",
@@ -1027,15 +1027,15 @@
   },
   {
     "id": "psas-b03-058",
-    "question": "An examinee's two subtest standard scores, both on a mean of 100 and SD of 15, are 115 and 85. By how many standard deviations do they differ?",
+    "question": "An examinee has a standard score of 115 on a scale with a mean of 100 and SD of 15, and a subtest scaled score of 7 on a scale with a mean of 10 and SD of 3. By how many standard deviations do the two standings differ?",
     "options": [
-      "0.50",
+      "108.00",
       "2.00",
-      "1.00",
-      "30.00"
+      "0.00",
+      "1.00"
     ],
     "answer": 1,
-    "explanation": "(115 - 85) / 15 = 30 / 15 = 2.00. 30.00 is the raw point difference. 1.00 counts only one score's distance from the mean. 0.50 divides 15 by 30.",
+    "explanation": "The z scores are (115 - 100) / 15 = +1 and (7 - 10) / 3 = -1, a difference of 2.00. 108.00 subtracts the two reported numbers although they are on different scales. 0.00 drops the negative sign. 1.00 counts only one score's distance from its mean.",
     "difficulty": "medium",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: score differences",
