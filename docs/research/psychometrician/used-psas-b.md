@@ -94,7 +94,30 @@
 - `psas-296`: Group symptom screen for 500 workers vs individual interview + PAI for inpatient
 - `psas-297`: R-PAS implicit processing vs MMPI-3 explicit self-report with validity scales
 - `psas-298`: Achievement (acquired skills) vs intelligence (broader reasoning) for remedial vs broad delay
+- `psas-299`: Army Alpha (verbal) vs Army Beta (nonverbal) design for varying schooling
+- `psas-300`: MMPI-3 (335 items, 2020) vs MMPI-2 (567 items) for reading fatigue
+- `psas-301`: WPPSI-IV (5yo) vs WISC-V + WIAT-4 (15yo math decline)
+- `psas-302`: Using depression severity scale alone to rule out workplace anxiety
+- `psas-303`: Using vocational interest inventory alone for STEM strand admission
+- `psas-304`: Applying clinical MCMI-IV to healthy call-center applicants
+- `psas-305`: Relying on 30-min one-on-one IQ test alone to rule out ADHD
+- `psas-306`: Language/reading mismatch (Grade 4 Kinaray-a on English inventory)
+- `psas-307`: Relying on single projective drawing for high-stakes trauma removal
+- `psas-308`: Relying on face-valid blog quiz for managerial selection
+- `psas-309`: Self-report memory questionnaire alone in 78yo with reduced insight
+- `psas-310`: Evaluating Hiligaynon vs English proficiency before reading-disorder diagnosis
+- `psas-311`: Outdated 1985 norms inflating gifted placements via Flynn effect
 - `psas-312`: Psychometrician assessment plan (Filipino-medium factory applicant: objective personality + depression screen under supervision)
+- `psas-313`: Intake battery for 19yo student (depression screen + vocational interest + intake interview)
+- `psas-314`: Two-stage livelihood scholarship workflow for 250 out-of-school youths
+- `psas-315`: Geriatric outpatient plan (hearing aid check + interview + cognitive screen + depression scale)
+- `psas-316`: Clerical scoring error (transposing digits in raw score lookup)
+- `psas-317`: Administration error (giving unofficial hints on test items)
+- `psas-318`: Pre-testing materials error (obsolete booklet with current answer sheet)
+- `psas-319`: Chronological age subtraction error leading to wrong age-band norm table
+- `psas-320`: Environmental administration error (active construction drilling noise)
+- `psas-321`: Definition of scorer/observer drift
+- `psas-322`: Profile plotting error (transposing columns on profile sheet)
 - `psas-327`: Misentered chronological age (7yo on 8yo norms) depresses standard score
 - `psas-338`: Client sobbing mid-inventory: pause, attend to distress, consult supervisor
 - `psas-366`: Extreme clinical elevations + inconsistent responding: check scoring first, then validity/conditions
