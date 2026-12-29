@@ -66,7 +66,7 @@
   },
   {
     "id": "pqaqc-b03-005",
-    "question": "A pharmacy repackages a nonsterile tablet into unit-dose containers. The bulk bottle expires in $16$ months and there are no stability data for the new package. Applying the USP $\\langle 1178 \\rangle$ unit-dose limit that considers the remaining dating of the bulk container, what is the latest beyond-use date from today?",
+    "question": "A pharmacy repackages a nonsterile tablet into unit-dose containers, with no stability data for the new package. It follows the USP $\\langle 1178 \\rangle$ unit-dose dating limit: the earliest of $6$ months from repackaging, the manufacturer's expiration date, or $25\\%$ of the time remaining to that date. The bulk bottle expires in $16$ months. What is the latest beyond-use date from today?",
     "options": [
       "$6$ months",
       "$12$ months",
@@ -74,7 +74,7 @@
       "$4$ months"
     ],
     "answer": 3,
-    "explanation": "The limit is the earliest of: 6 months from repackaging, the manufacturer's expiration date, or $25\\%$ of the time remaining to that date. $25\\%$ of $16$ months is $4$ months, the shortest.\n$6$ months ignores the $25\\%$ condition. $12$ months applies a one-year rule without regard to remaining dating. $16$ months carries over the bulk expiry to a different container.",
+    "explanation": "The three limits are $6$ months, $16$ months (the bulk expiry) and $25\\%$ of $16 = 4$ months. The earliest one applies, so $4$ months.\n$6$ months ignores the $25\\%$ condition. $12$ months applies a one-year rule found in other dating standards, which is not the limit stated here. $16$ months carries over the bulk expiry to a different container.",
     "difficulty": "medium",
     "topic": "Quality assurance, GMP/GLP and pharmacopeial standards",
     "reference": "USP <1178> Good Repackaging Practices",
@@ -391,15 +391,15 @@
   },
   {
     "id": "pqaqc-b03-013",
-    "question": "In a peroxide value determination, $5.000\\text{ g}$ of vegetable oil liberates iodine that requires $4.50\\text{ mL}$ of $0.0100\\text{ N}$ sodium thiosulfate; the blank requires $0.20\\text{ mL}$. What is the peroxide value in mEq O₂ per kg of oil?",
+    "question": "A specification limits the peroxide value of a fixed oil to not more than $10.0$ mEq O₂ per kg. A $5.000\\text{ g}$ sample is tested with $0.0100\\text{ N}$ sodium thiosulfate, and the blank requires $0.20\\text{ mL}$. What is the largest sample titration volume that still passes?",
     "options": [
-      "$4.30$",
-      "$8.60$",
-      "$9.00$",
-      "$9.40$"
+      "$4.80\\text{ mL}$",
+      "$5.20\\text{ mL}$",
+      "$5.00\\text{ mL}$",
+      "$10.2\\text{ mL}$"
     ],
     "answer": 1,
-    "explanation": "Given: $V_s = 4.50$, $V_b = 0.20\\text{ mL}$; $N = 0.0100$; $W = 5.000\\text{ g}$\nFormula: $\\text{PV} = \\dfrac{(V_s - V_b) N \\times 1000}{W}$\nSubstitution: $(4.30)(0.0100)(1000)/5.000$\nAnswer: $8.60$ mEq O₂/kg\n$4.30$ halves the result by dividing by a valence factor of 2. $9.00$ omits the blank. $9.40$ adds the blank instead of subtracting it.",
+    "explanation": "Given: PV limit $= 10.0$; $W = 5.000\\text{ g}$; $N = 0.0100$; $V_b = 0.20\\text{ mL}$\nFormula: $\\text{PV} = \\dfrac{(V_s - V_b) N \\times 1000}{W}$, so $V_s = \\dfrac{\\text{PV} \\times W}{1000 N} + V_b$\nSubstitution: $\\dfrac{(10.0)(5.000)}{(1000)(0.0100)} + 0.20$\nAnswer: $5.20\\text{ mL}$\n$4.80$ subtracts the blank from the net volume. $5.00$ ignores the blank. $10.2$ reads the limit as mmol of O₂ and so doubles the milliequivalents.",
     "difficulty": "medium",
     "topic": "Titrimetric, gravimetric and compendial drug assays",
     "reference": "USP <401> Fats and Fixed Oils: peroxide value",
@@ -408,15 +408,15 @@
   },
   {
     "id": "pqaqc-b03-014",
-    "question": "A $0.3500\\text{ g}$ sample containing ascorbic acid (MW $= 176.12$; loses $2$ electrons) is titrated with $39.20\\text{ mL}$ of $0.1000\\text{ N}$ iodine. What is the percent w/w ascorbic acid?",
+    "question": "Twenty tablets labeled as $500\\text{ mg}$ ascorbic acid weigh $12.400\\text{ g}$. A $0.4000\\text{ g}$ portion of the powdered tablets requires $35.90\\text{ mL}$ of $0.1000\\text{ N}$ iodine. Ascorbic acid (MW $= 176.12$) loses $2$ electrons. What percent of the label claim is present?",
     "options": [
-      "$34.5\\%$",
-      "$49.3\\%$",
-      "$98.6\\%$",
-      "$101.4\\%$"
+      "$79.0\\%$",
+      "$49.0\\%$",
+      "$98.0\\%$",
+      "$196\\%$"
     ],
     "answer": 2,
-    "explanation": "Given: $W = 0.3500\\text{ g}$; $V = 39.20\\text{ mL}$; $N = 0.1000$; equivalent weight $= 176.12/2 = 88.06$\nFormula: $\\% = \\dfrac{V N (\\text{Eq wt}/1000)}{W} \\times 100$\nSubstitution: $39.20 \\times 0.1000 \\times 0.08806 = 0.3452\\text{ g}$; $0.3452/0.3500 \\times 100$\nAnswer: $98.6\\%$\n$34.5\\%$ reports the grams found as if the sample weighed $1\\text{ g}$. $49.3\\%$ divides by the two electrons twice. $101.4\\%$ inverts the ratio of found to sample weight.",
+    "explanation": "Given: 20 tablets $= 12.400\\text{ g}$, so average $= 620.0\\text{ mg}$; sample $= 400.0\\text{ mg}$; equivalent weight $= 88.06$\nFormula: $\\% \\text{ label claim} = \\dfrac{V N (\\text{Eq wt}) \\times \\text{average weight}/\\text{sample weight}}{\\text{label}} \\times 100$\nSubstitution: $35.90 \\times 0.1000 \\times 88.06 = 316.1\\text{ mg}$; $316.1 \\times 620.0/400.0 = 490.0\\text{ mg}$ per tablet; $490.0/500 \\times 100$\nAnswer: $98.0\\%$\n$79.0\\%$ is the percent w/w of the powder, not of the label claim. $49.0\\%$ divides by the two electrons twice. $196\\%$ uses the molecular weight as the equivalent weight.",
     "difficulty": "medium",
     "topic": "Titrimetric, gravimetric and compendial drug assays",
     "reference": "Iodimetric assay of ascorbic acid",
@@ -652,20 +652,19 @@
   },
   {
     "id": "pqaqc-b03-023",
-    "question": "Why must a Mohr chloride titration be run near neutral pH, about $6.5$ to $10$?",
+    "question": "The Mohr method gives good results for chloride and bromide. Why is it unsuitable for iodide and thiocyanate?",
     "options": [
-      "Acid precipitates silver chromate early, hastening the endpoint; strong base dissolves silver chloride",
-      "Acid dissolves silver chloride as a complex, hastening the endpoint; strong base reduces chromate ion",
-      "Acid turns dichromate into chromate, hastening the endpoint; strong base precipitates potassium chloride",
-      "Acid turns chromate into dichromate, delaying the endpoint; strong base precipitates silver oxide"
+      "AgI and AgSCN are more soluble than silver chromate, so the red precipitate forms first",
+      "Iodide and thiocyanate reduce chromate to chromium(III) at neutral pH, destroying the indicator",
+      "Iodide and thiocyanate keep silver in soluble complexes, so no precipitate forms near the endpoint",
+      "AgI and AgSCN strongly adsorb chromate and other ions, giving an early and indistinct endpoint"
     ],
     "answer": 3,
-    "explanation": "In acid, $\\text{CrO}_4^{2-}$ is protonated and converts to dichromate, lowering free chromate so more $\\text{Ag}^+$ is needed before $\\text{Ag}_2\\text{CrO}_4$ forms. In strong base, $\\text{Ag}^+$ precipitates as AgOH/Ag₂O, consuming titrant.\nSilver chromate does not form early in acid, silver chloride is not dissolved by these conditions, and potassium chloride stays soluble.",
+    "explanation": "Silver iodide and silver thiocyanate precipitates are strongly adsorbing: they take up chromate and halide or thiocyanate ions, so the color change appears early and is hard to see. They are therefore usually assayed by the Volhard or an adsorption-indicator method.\nBoth salts are much less soluble than silver chromate, not more. Chromate is not appreciably reduced in the neutral titration medium, and at these concentrations the silver salts do precipitate rather than stay dissolved.",
     "difficulty": "hard",
     "topic": "Titrimetric, gravimetric and compendial drug assays",
-    "reference": "Argentometric titrimetry: Mohr method",
-    "category": "theory",
-    "math": true
+    "reference": "Argentometric titrimetry: Mohr method limitations",
+    "category": "theory"
   },
   {
     "id": "pqaqc-b03-024",
@@ -686,23 +685,24 @@
   },
   {
     "id": "pqaqc-b03-025",
-    "question": "Which use best fits near-infrared (NIR) spectroscopy in tablet manufacture?",
+    "question": "Absorption bands of pharmaceutical materials in the near-infrared region arise mainly from which transitions?",
     "options": [
-      "Trace heavy metal quantitation in digested raw materials and excipients",
-      "Exact molecular mass determination of unknown degradation impurities",
-      "Nondestructive raw material identification and blend uniformity checks",
-      "Absolute structural elucidation of a newly synthesized drug substance"
+      "Fundamental stretching and bending of polar covalent bonds",
+      "Electronic transitions of conjugated and aromatic chromophores",
+      "Overtones and combinations of C–H, O–H and N–H vibrations",
+      "Pure rotational transitions of molecules with permanent dipoles"
     ],
     "answer": 2,
-    "explanation": "NIR measures overtone and combination bands, needs little or no sample preparation and can read through containers or in a blender, so with chemometric models it suits raw material identification and blend uniformity.\nTrace metals are measured by atomic spectrometry, exact mass by high resolution MS, and structure mainly by NMR with MS.",
+    "explanation": "NIR (about $780$ to $2500\\text{ nm}$) records overtones and combination bands, chiefly of bonds to hydrogen. They are weak and overlapping, which allows measurement of intact solids but usually calls for chemometric models.\nFundamental vibrations lie in the mid-IR, electronic transitions of chromophores in the UV-visible region, and pure rotational transitions in the microwave and far-IR.",
     "difficulty": "easy",
     "topic": "Spectroscopic analysis (UV-Vis, IR, AAS, fluorometry)",
     "reference": "USP <856> Near-Infrared Spectroscopy",
-    "category": "theory"
+    "category": "theory",
+    "math": true
   },
   {
     "id": "pqaqc-b03-026",
-    "question": "Epinephrine bitartrate (MW $= 333.29$), $1.00\\text{ g}$ made up to $20\\text{ mL}$, shows a rotation of $-1.42^\\circ$ in a $1.00\\text{ dm}$ tube. What is its specific rotation calculated on the epinephrine base (MW $= 183.20$)?",
+    "question": "Epinephrine bitartrate (MW $= 333.29$), $1.00\\text{ g}$ made up to $20\\text{ mL}$, shows a rotation of $-1.42^\\circ$ in a $1.00\\text{ dm}$ tube. Ignoring any rotation by the tartrate ion, what is the specific rotation calculated on the epinephrine base (MW $= 183.20$)?",
     "options": [
       "$-51.7^\\circ$",
       "$-5.17^\\circ$",
@@ -710,7 +710,7 @@
       "$-28.4^\\circ$"
     ],
     "answer": 0,
-    "explanation": "Given: $\\alpha = -1.42^\\circ$; $l = 1.00\\text{ dm}$; salt $1.00\\text{ g}/20\\text{ mL} = 0.0500\\text{ g/mL}$\nFormula: $[\\alpha] = \\alpha/(l c)$, with $c$ as base $= c_{salt} \\times 183.20/333.29$\nSubstitution: $c = 0.02748\\text{ g/mL}$; $-1.42/(1.00 \\times 0.02748)$\nAnswer: $-51.7^\\circ$, within the usual $-50^\\circ$ to $-53.5^\\circ$ range\n$-5.17^\\circ$ enters the tube length as $10$ (cm). $-15.6^\\circ$ applies the molecular weight ratio upside down. $-28.4^\\circ$ leaves the value on the salt basis.",
+    "explanation": "Given: $\\alpha = -1.42^\\circ$; $l = 1.00\\text{ dm}$; salt $1.00\\text{ g}/20\\text{ mL} = 0.0500\\text{ g/mL}$\nFormula: $[\\alpha] = \\alpha/(l c)$, with $c$ as base $= c_{salt} \\times 183.20/333.29$\nSubstitution: $c = 0.02748\\text{ g/mL}$; $-1.42/(1.00 \\times 0.02748)$\nAnswer: $-51.7^\\circ$\n$-5.17^\\circ$ enters the tube length as $10$ (cm). $-15.6^\\circ$ applies the molecular weight ratio upside down. $-28.4^\\circ$ leaves the value on the salt basis.",
     "difficulty": "medium",
     "topic": "Spectroscopic analysis (UV-Vis, IR, AAS, fluorometry)",
     "reference": "USP <781> Optical Rotation",
@@ -719,7 +719,7 @@
   },
   {
     "id": "pqaqc-b03-027",
-    "question": "In the standard addition plot, every solution contains the same amount of a plasma extract in which the plasma is diluted $1$ to $5$; the x-axis is the quinine added, as final concentration. What is the quinine concentration in the undiluted plasma?",
+    "question": "Each solution in the standard addition plot contains the same plasma sample at a final dilution of $1$ to $5$, plus added quinine (x-axis, final concentration). Intensities are blank-corrected. What is the quinine concentration in the undiluted plasma?",
     "options": [
       "$3.00\\text{ ng/mL}$",
       "$75.0\\text{ ng/mL}$",
@@ -852,18 +852,18 @@
   },
   {
     "id": "pqaqc-b03-032",
-    "question": "Two drugs are assayed together in a $1\\text{ cm}$ cell. Molar absorptivities in $\\text{M}^{-1}\\text{cm}^{-1}$: drug 1 is $12\\,000$ at $240\\text{ nm}$ and $2000$ at $280\\text{ nm}$; drug 2 is $3000$ at $240\\text{ nm}$ and $10\\,000$ at $280\\text{ nm}$. The mixture reads $A_{240} = 0.660$ and $A_{280} = 0.560$. What is the concentration of drug 2?",
+    "question": "Drugs X and Y are assayed together by the absorbance ratio (Q) method in a $1\\text{ cm}$ cell. At the isoabsorptive wavelength, $262\\text{ nm}$, both have $A(1\\%, 1\\text{ cm}) = 400$. At $285\\text{ nm}$ the value is $600$ for X and $100$ for Y. The mixture reads $A_{262} = 0.480$ and $A_{285} = 0.540$. What is the concentration of X?",
     "options": [
-      "$4.74 \\times 10^{-5}\\text{ M}$",
-      "$4.16 \\times 10^{-5}\\text{ M}$",
-      "$4.32 \\times 10^{-5}\\text{ M}$",
-      "$5.60 \\times 10^{-5}\\text{ M}$"
+      "$8.40\\ \\mu\\text{g/mL}$",
+      "$3.60\\ \\mu\\text{g/mL}$",
+      "$9.00\\ \\mu\\text{g/mL}$",
+      "$12.0\\ \\mu\\text{g/mL}$"
     ],
     "answer": 0,
-    "explanation": "Given: $0.660 = 12000 c_1 + 3000 c_2$; $0.560 = 2000 c_1 + 10000 c_2$\nFormula: solve simultaneously (Cramer's rule)\nSubstitution: $c_2 = \\dfrac{12000(0.560) - 2000(0.660)}{12000(10000) - 3000(2000)} = \\dfrac{5400}{1.14 \\times 10^8}$\nAnswer: $4.74 \\times 10^{-5}\\text{ M}$\n$4.16 \\times 10^{-5}$ swaps the two cross absorptivities between the equations. $4.32 \\times 10^{-5}$ is the concentration of drug 1. $5.60 \\times 10^{-5}$ ignores drug 1 at 280 nm.",
+    "explanation": "Given: $Q_m = 0.540/0.480 = 1.125$; $Q_X = 600/400 = 1.50$; $Q_Y = 100/400 = 0.25$\nFormula: fraction of X $F_X = \\dfrac{Q_m - Q_Y}{Q_X - Q_Y}$; total $c = A_{262}/400$ in g per $100\\text{ mL}$\nSubstitution: $F_X = 0.875/1.25 = 0.70$; $c = 0.480/400 = 0.00120\\text{ g}/100\\text{ mL} = 12.0\\ \\mu\\text{g/mL}$; $0.70 \\times 12.0$\nAnswer: $8.40\\ \\mu\\text{g/mL}$\n$3.60$ is the concentration of Y. $9.00$ assigns all of the $285\\text{ nm}$ absorbance to X. $12.0$ is the total concentration of both drugs.",
     "difficulty": "hard",
     "topic": "Spectroscopic analysis (UV-Vis, IR, AAS, fluorometry)",
-    "reference": "Vierordt simultaneous equation method",
+    "reference": "Absorbance ratio (Q-analysis) method",
     "category": "problem",
     "math": true
   },
@@ -1002,15 +1002,15 @@
   },
   {
     "id": "pqaqc-b03-041",
-    "question": "At $5\\%$ of peak height, an HPLC peak has a front half-width of $0.14\\text{ min}$ and a back half-width of $0.36\\text{ min}$. What is its USP tailing factor?",
+    "question": "At $5\\%$ of peak height, the front half-width of an HPLC peak is $0.14\\text{ min}$. The system suitability limit is a USP tailing factor of not more than $2.0$. What is the largest back half-width that still passes?",
     "options": [
-      "$0.694$",
-      "$2.57$",
-      "$1.79$",
-      "$3.57$"
+      "$0.28\\text{ min}$",
+      "$0.56\\text{ min}$",
+      "$0.42\\text{ min}$",
+      "$0.14\\text{ min}$"
     ],
     "answer": 2,
-    "explanation": "Given: $f = 0.14$, $b = 0.36$ min; $W_{0.05} = f + b = 0.50$ min\nFormula: $T = W_{0.05}/(2f)$\nSubstitution: $0.50/0.28$\nAnswer: $1.79$, which meets a limit of not more than 2.0\n$0.694$ uses the back half-width in the denominator. $2.57$ is the simple ratio $b/f$. $3.57$ omits the factor 2.",
+    "explanation": "Given: $f = 0.14\\text{ min}$; $T \\le 2.0$\nFormula: $T = \\dfrac{f + b}{2f}$, so $b = 2fT - f$\nSubstitution: $2(0.14)(2.0) - 0.14$\nAnswer: $0.42\\text{ min}$\n$0.28$ sets $b/f$ equal to $2.0$. $0.56$ reports the whole width $f + b$ as the back half-width. $0.14$ assumes the peak must be symmetrical.",
     "difficulty": "medium",
     "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
     "reference": "USP <621> Chromatography: tailing factor",
@@ -1104,15 +1104,15 @@
   },
   {
     "id": "pqaqc-b03-044",
-    "question": "Why are the fatty acids of a fixed oil converted to methyl esters with BF₃ in methanol before GC analysis?",
+    "question": "The fatty acids of a fixed oil are converted to methyl esters with BF₃ in methanol and run on a polar polyethylene glycol capillary column. In what order do the C18 esters elute, first to last?",
     "options": [
-      "The esters are more polar and less volatile, giving longer retention on the capillary column",
-      "The esters carry a boron tag, giving a selective response with a flame ionization detector",
-      "The esters are water soluble and ionized, giving direct injection from an aqueous solution",
-      "The esters are more volatile and less polar, giving sharper peaks without decomposition"
+      "Linoleate, then oleate, then stearate",
+      "Oleate, then stearate, then linoleate",
+      "Stearate, then linoleate, then oleate",
+      "Stearate, then oleate, then linoleate"
     ],
     "answer": 3,
-    "explanation": "Triglycerides and free fatty acids are poorly volatile, and free acids hydrogen-bond and tail. Transesterification and esterification give volatile, thermally stable FAMEs that separate by chain length and unsaturation.\nThe derivatives are less polar, contain no boron and are not ionized or water soluble.",
+    "explanation": "On a polar polyethylene glycol phase, each double bond adds interaction with the stationary phase, so esters of the same chain length elute in order of rising unsaturation: stearate (18:0), oleate (18:1), linoleate (18:2).\nThe reverse order can be seen on a non-polar phase, where unsaturated esters tend to elute before the saturated one. The other two sequences do not follow the number of double bonds.",
     "difficulty": "medium",
     "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
     "reference": "USP <401> Fats and Fixed Oils: fatty acid composition",

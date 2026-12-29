@@ -35,14 +35,13 @@ def pqaqc_b03_012():
 
 
 def pqaqc_b03_013():
-    w, vs, vb, n = 5.000, 4.50, 0.20, 0.0100
-    return (vs - vb) * n * 1000 / w
-
+    w, limit, vb, n = 5.000, 10.0, 0.20, 0.0100
+    return limit * w / (n * 1000) + vb
 
 def pqaqc_b03_014():
-    w, v, n, mw, electrons = 0.3500, 39.20, 0.1000, 176.12, 2
-    return v * n * (mw / electrons) / 1000 / w * 100
-
+    tablets, total_g, label_mg, sample_mg, v, n, mw = 20, 12.400, 500, 400.0, 35.90, 0.1000, 176.12
+    found_mg = v * n * mw / 2
+    return found_mg * (total_g * 1000 / tablets) / sample_mg / label_mg * 100
 
 def pqaqc_b03_018():
     va, n, v2 = 20.00, 0.100, 25.0
@@ -87,10 +86,9 @@ def pqaqc_b03_028():
 
 
 def pqaqc_b03_032():
-    a, b, c, d = 12000, 3000, 2000, 10000
-    a240, a280 = 0.660, 0.560
-    return (a * a280 - c * a240) / (a * d - b * c)
-
+    iso, x285, y285, a262, a285 = 400, 600, 100, 0.480, 0.540
+    fraction_x = (a285 / a262 - y285 / iso) / (x285 / iso - y285 / iso)
+    return fraction_x * a262 / iso * 10000
 
 def pqaqc_b03_033():
     t1, t2 = 0.050, 0.368
@@ -113,9 +111,8 @@ def pqaqc_b03_040():
 
 
 def pqaqc_b03_041():
-    f, b = 0.14, 0.36
-    return (f + b) / (2 * f)
-
+    f, limit = 0.14, 2.0
+    return 2 * f * limit - f
 
 def pqaqc_b03_042():
     x1, y1, x2, y2, ratio = 5, 0.35, 40, 2.10, 1.45
