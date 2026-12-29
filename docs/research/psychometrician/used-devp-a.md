@@ -330,3 +330,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b01-073: Maternal age <18 vs >35 prenatal risk differences
 - devp-b01-074: Baltes normative age-graded influences (Grade 1, puberty, menopause)
 - devp-b01-075: Parten cooperative play definition
+- devp-b01-076: Fragile X syndrome (X chromosome inherited intellectual disability)
+- devp-b01-077: Universality component of children's death concept
+- devp-b01-078: Adolescent depression & suicide risk (16yo Liza 1-month anhedonia)
+- devp-b01-079: Maternal severe anemia -> reduced placental oxygen & LBW
+- devp-b01-080: Apgar 5-min score improving from 5 to 8 (good stabilization)
+- devp-b01-081: Bronfenbrenner macrosystem (national K-12 curriculum law)
+- devp-b01-082: Early-maturing girls in K-6 vs older-peer schools (context risk)
+- devp-b01-083: Vygotsky cultural tools (Pampanga bamboo tally sticks)
+- devp-b01-084: Harlow contact comfort vs wire feeding surrogate
+- devp-b01-085: Parten onlooker play definition
+- devp-b01-086: Middle childhood motor milestones (8yo bike, cursive, softball)
+- devp-b01-087: Havighurst early childhood talking & simple concepts -> school readiness
+- devp-b01-088: Wilson & Trivers parental investment -> mate selectivity
+- devp-b01-089: Havighurst middle childhood academic skills vs adolescent physique
+- devp-b01-090: Freud phallic stage -> same-sex parent identification & superego
+- devp-b01-091: Canonical babbling (~6-8 months)
+- devp-b01-092: 3yo milestones (stairs alternating feet, kick ball, 3-word sentences)
+- devp-b01-093: Evocative G-E correlation (5mo fussy twin eliciting terse care)
+- devp-b01-094: Worden Task 2 processing pain of grief
+- devp-b01-095: Social smile milestone (~2 months)
+- devp-b01-096: Late adulthood milestones (80yo Victor reading glasses, wisdom, life review)
+- devp-b01-097: Teratogen dosage & frequency (sip vs 5 cocktails daily)
+- devp-b01-098: Havighurst reading readiness vs adolescent social responsibility
+- devp-b01-099: Childhood bullying (10yo Carlo) vs early adulthood rent/overtime (24yo Paolo)
+- devp-b01-100: PRBP Sec X-A independent ethics review & withdrawal rights
