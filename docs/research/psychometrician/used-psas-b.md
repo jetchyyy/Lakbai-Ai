@@ -1,0 +1,33 @@
+# Used ideas: `psas-b`
+
+## Practice bank (`scripts/psychometrician-bank/psas-b/quizzes.json`)
+- `psas-206`: Cohen & Swerdlik distinction between psychological testing and assessment
+- `psas-207`: Screening test vs diagnostic evaluation purpose
+- `psas-208`: Placement vs selection decision
+- `psas-209`: Program evaluation purpose (school anti-bullying intervention)
+- `psas-210`: Structured interview format (fixed questions/order)
+- `psas-211`: Case history and collateral records purpose
+- `psas-212`: Portfolio assessment purpose (work samples over time)
+- `psas-213`: Standardization benefit (uniform procedures for comparability)
+- `psas-214`: Incremental benefit of tests beyond unstructured clinical impression
+- `psas-215`: Group-administered testing efficiency for mass screening
+- `psas-216`: Computer-based testing precision in timing, scoring, and missing-item checks
+- `psas-217`: Behavioral observation ecological benefit in classroom context
+- `psas-218`: Semi-structured interview balance of standardization and follow-up probes
+- `psas-219`: Multi-method assessment triangulation across sources
+- `psas-220`: Objective self-report inventory scoring and reliability advantages
+- `psas-221`: Role-play simulations in HR assessment centers
+- `psas-222`: Power test graded difficulty for mastery vs speed test
+- `psas-223`: Literal translation of English mood scale without local norms/equivalence (Cebuano seniors)
+- `psas-224`: Nonverbal matrix-reasoning test for non-literate Binukid-speaking adult
+- `psas-225`: Group self-report screening for 1,200 incoming university students
+- `psas-237`: Speed test motor confound after stroke vs untimed power test
+- `psas-258`: Aptitude test (future learning potential) vs achievement test (prior knowledge)
+- `psas-268`: Intellectual disability requires adaptive functioning domain alongside IQ
+- `psas-312`: Psychometrician assessment plan (Filipino-medium factory applicant: objective personality + depression screen under supervision)
+- `psas-327`: Misentered chronological age (7yo on 8yo norms) depresses standard score
+- `psas-338`: Client sobbing mid-inventory: pause, attend to distress, consult supervisor
+- `psas-366`: Extreme clinical elevations + inconsistent responding: check scoring first, then validity/conditions
+- `psas-386`: PRBP Res. No. 11, s. 2017 four general ethical principles vs APA five principles
+- `psas-410`: Parents requesting raw answer sheets for tutor: decline raw data, explain findings in plain language
+- `psas-441`: Psychometrician signing/releasing report without supervising psychologist signature (RA 10029 / IRR Sec. 3(d))
