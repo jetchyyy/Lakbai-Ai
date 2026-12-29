@@ -173,7 +173,7 @@ function drawShape(s: Sheet, shape: PatternShape, x0: number, y0: number, cellSi
   const cols = count <= 2 ? count : count <= 4 ? 2 : 3;
   const rows = Math.ceil(count / cols);
   const subR = baseR * (count <= 2 ? 0.62 : 0.48);
-  const step = subR * 2.3;
+  const step = subR * (shape.kind === 'dot' && count > 2 ? 1.85 : 2.3);
   // A big group near an edge moves inward until it is inside the frame.
   const edge = shape.kind === 'dot' ? Math.max(2.2, subR * 0.45) : subR * 1.1;
   const inside = (c: number, start: number, n: number) => {
