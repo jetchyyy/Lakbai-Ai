@@ -595,5 +595,247 @@
   "reference": "Apparent zero-order kinetics in suspensions",
   "category": "theory",
   "math": true
+ },
+ {
+  "id": "pceut-b03-025",
+  "question": "How do primary antioxidants such as BHT and alpha-tocopherol differ from secondary antioxidants such as sodium metabisulfite and ascorbic acid in this classification?",
+  "options": [
+   "Primary ones are oxidized first and use up oxygen; secondary ones donate hydrogen to free radicals",
+   "Primary ones bind trace metal catalysts; secondary ones donate hydrogen to the peroxy free radicals",
+   "Primary ones block light that starts oxidation; secondary ones bind the trace metals that speed it",
+   "Primary ones donate hydrogen to free radicals; secondary ones are oxidized first and use up oxygen"
+  ],
+  "answer": 3,
+  "explanation": "Primary (chain-breaking) antioxidants give a hydrogen atom or electron to peroxy radicals, forming stable radicals that stop propagation. Secondary ones such as sulfites and ascorbic acid are reducing agents preferentially oxidized, consuming oxygen.\nThe reverse assignment swaps the two. Metal binding is the action of chelating synergists such as EDTA. Blocking light is done by opaque or amber packaging.",
+  "difficulty": "medium",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "Antioxidants: chain-breaking and oxygen-scavenging",
+  "category": "theory"
+ },
+ {
+  "id": "pceut-b03-026",
+  "question": "A drug degrades by first-order kinetics with $k_1 = 5.0 \\times 10^{-3}\\text{ day}^{-1}$ at $40\\,^\\circ\\text{C}$ and $E_a = 75.0\\text{ kJ/mol}$. Using $R = 8.314\\text{ J/mol}\\cdot\\text{K}$, $K = {}^\\circ\\text{C} + 273.15$ and $t_{90} = 0.105/k_1$, what is its shelf-life at $25\\,^\\circ\\text{C}$?",
+  "options": [
+   "$21.0\\text{ days}$",
+   "$591\\text{ days}$",
+   "$89.5\\text{ days}$",
+   "$4.93\\text{ days}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $k_{40} = 5.0 \\times 10^{-3}$; $E_a = 75\\,000\\text{ J/mol}$; $T_1 = 298.15$, $T_2 = 313.15\\text{ K}$.\nFormula: $\\ln\\dfrac{k_{25}}{k_{40}} = -\\dfrac{E_a}{R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)$\nSubstitution: $\\ln\\dfrac{k_{25}}{k_{40}} = -1.449$, so $k_{25} = 1.17 \\times 10^{-3}\\text{ day}^{-1}$; $t_{90} = 0.105/k_{25}$\nAnswer: $89.5\\text{ days}$\n$21.0$ is $t_{90}$ at $40\\,^\\circ\\text{C}$. $591$ is the half-life at $25\\,^\\circ\\text{C}$. $4.93$ reverses the sign, making the rate faster at $25\\,^\\circ\\text{C}$.",
+  "difficulty": "hard",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "Arrhenius equation and shelf-life extrapolation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-027",
+  "question": "A drug and an excipient, each initially $0.040\\text{ M}$, react by second-order kinetics with $k_2 = 0.25\\text{ L/(mol}\\cdot\\text{h)}$. What is the half-life of the drug?",
+  "options": [
+   "$100\\text{ h}$",
+   "$50.0\\text{ h}$",
+   "$2.77\\text{ h}$",
+   "$0.0800\\text{ h}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $C_0 = 0.040\\text{ M}$ each; $k_2 = 0.25$.\nFormula: $t_{1/2} = \\dfrac{1}{k_2 C_0}$\nSubstitution: $t_{1/2} = \\dfrac{1}{0.25 \\times 0.040}$\nAnswer: $100\\text{ h}$\n$50.0$ uses the summed concentration $0.080\\text{ M}$. $2.77$ uses the first-order $0.693/k$. $0.0800$ uses the zero-order $C_0/(2k)$.",
+  "difficulty": "hard",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "Second-order kinetics: half-life",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-028",
+  "question": "The pH-rate profile of an ester drug at constant temperature is shown. Which conclusion does it support?",
+  "options": [
+   "Most stable near pH 4; specific base catalysis below it and specific acid catalysis above it",
+   "Most stable near pH 4; specific acid catalysis below it and specific base catalysis above it",
+   "Least stable near pH 4; specific acid catalysis below it and specific base catalysis above it",
+   "Most stable near pH 7; specific acid catalysis below it and specific base catalysis above it"
+  ],
+  "answer": 1,
+  "explanation": "$\\log k_{obs}$ is lowest near pH 4, so degradation is slowest there. On the left the slope is about $-1$ (rate proportional to $[\\text{H}^+]$, specific acid catalysis); on the right about $+1$ (proportional to $[\\text{OH}^-]$, specific base catalysis).\nSwapping the catalysts contradicts the slopes. A minimum in rate is maximum stability, not minimum. The minimum is not at pH 7.",
+  "difficulty": "hard",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "pH-rate profile and specific acid-base catalysis",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "caption": "pH-rate profile of an ester drug",
+   "xLabel": "pH",
+   "yLabel": "log k_obs",
+   "series": [
+    {
+     "label": "Ester",
+     "points": [
+      [
+       1,
+       -2
+      ],
+      [
+       2,
+       -3
+      ],
+      [
+       3,
+       -3.96
+      ],
+      [
+       4,
+       -4.4
+      ],
+      [
+       5,
+       -3.96
+      ],
+      [
+       6,
+       -3
+      ],
+      [
+       7,
+       -2
+      ],
+      [
+       8,
+       -1
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "pceut-b03-029",
+  "question": "A hydrolysis-prone cephalosporin is lyophilized. Which description of the three stages is correct?",
+  "options": [
+   "Freezing, then desorption of bound water under vacuum, then sublimation of ice with more heat",
+   "Freezing, then melting of ice under vacuum, then evaporation of the liquid water with more heat",
+   "Freezing, then sublimation of ice under vacuum, then desorption of bound water with more heat",
+   "Freezing, then sublimation of ice at high pressure, then desorption of bound water by cooling"
+  ],
+  "answer": 2,
+  "explanation": "The solution is frozen, primary drying removes ice by sublimation below the collapse temperature under vacuum, and secondary drying removes adsorbed water by desorption at a higher shelf temperature. The low final moisture and low processing temperature limit hydrolysis.\nDesorption cannot precede removal of the bulk ice. Ice must not melt. Sublimation needs low pressure, and desorption needs heat.",
+  "difficulty": "hard",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "Lyophilization stages",
+  "category": "theory"
+ },
+ {
+  "id": "pceut-b03-030",
+  "question": "Why does a low water activity, maintained by desiccants in blister packs, protect aspirin and clavulanate potassium tablets?",
+  "options": [
+   "Less oxygen is available in the sealed cavity because desiccants absorb it before it reacts",
+   "Less water is chemically bound in crystal lattices, and only that bound water causes hydrolysis",
+   "Less microbial growth occurs, and microbial enzymes are the main cause of this hydrolysis",
+   "Less mobile water is available to form surface films in which the drug dissolves and hydrolyzes"
+  ],
+  "answer": 3,
+  "explanation": "Solid-state hydrolysis occurs mainly in adsorbed water films that dissolve some drug and give molecules mobility. Lowering water activity (and keeping it low with desiccant) reduces this available water.\nDesiccants take up moisture, not oxygen. Tightly bound crystal water is generally the least reactive. Hydrolysis of these drugs is chemical, not microbial.",
+  "difficulty": "hard",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "Water activity and solid-state hydrolysis",
+  "category": "theory"
+ },
+ {
+  "id": "pceut-b03-031",
+  "question": "Crospovidone, sodium starch glycolate and croscarmellose sodium are added to a tablet at a few percent. How do they promote its breakup?",
+  "options": [
+   "They form a water-repelling film that cuts friction at the die wall",
+   "They wick water into the tablet and swell, pushing the particles apart",
+   "They melt at body temperature and leave open channels in the tablet",
+   "They react with gastric acid to release gas that bursts the tablet"
+  ],
+  "answer": 1,
+  "explanation": "These superdisintegrants take up water by capillary action (wicking) and swell, and some also recover elastically, generating forces that break the compact.\nA hydrophobic film for die-wall friction describes a lubricant such as magnesium stearate. They do not melt. Gas release describes effervescent couples.",
+  "difficulty": "easy",
+  "topic": "Solid dosage forms and tablet manufacturing",
+  "reference": "Tablet disintegrants",
+  "category": "theory"
+ },
+ {
+  "id": "pceut-b03-032",
+  "question": "In traditional sugar coating, why is a shellac or zein sealing coat applied to the tablet cores first?",
+  "options": [
+   "To keep water in the subcoating syrup from penetrating the cores",
+   "To build up the rounded shape and weight before syrup coating",
+   "To give a smooth glossy surface after the color coats are dried",
+   "To make the cores dissolve only in the higher pH of the intestine"
+  ],
+  "answer": 0,
+  "explanation": "The sealing coat is a water barrier that protects moisture-sensitive cores (and prevents softening) during application of aqueous syrups.\nBuilding up shape and weight is the role of subcoating. Gloss is from polishing. Enteric release requires an enteric polymer, not the purpose of this sealing step.",
+  "difficulty": "easy",
+  "topic": "Solid dosage forms and tablet manufacturing",
+  "reference": "Sugar coating process: sealing",
+  "category": "theory"
+ },
+ {
+  "id": "pceut-b03-033",
+  "question": "Tablet cores weighing $350\\text{ mg}$ each are film-coated to a $4.0\\%$ weight gain with a $15\\%$ w/w solids dispersion. Assuming all solids deposit on the cores, what mass of dispersion is needed for $20{,}000$ tablets?",
+  "options": [
+   "$1.94\\text{ kg}$",
+   "$0.280\\text{ kg}$",
+   "$0.0420\\text{ kg}$",
+   "$1.87\\text{ kg}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: core $350\\text{ mg}$; gain $4.0\\%$; $20{,}000$ tablets; $15\\%$ solids.\nFormula: dispersion $= \\dfrac{\\text{solids needed}}{0.15}$\nSubstitution: solids $= 0.040 \\times 350 \\times 20{,}000 = 280\\,000\\text{ mg} = 0.280\\text{ kg}$; dispersion $= 0.280/0.15$\nAnswer: $1.87\\text{ kg}$\n$1.94$ takes $4.0\\%$ of the coated weight rather than of the core. $0.280$ is only the dry solids. $0.0420$ multiplies the solids by $0.15$.",
+  "difficulty": "medium",
+  "topic": "Solid dosage forms and tablet manufacturing",
+  "reference": "Film coating weight gain calculation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-034",
+  "question": "A flat-faced tablet $12.0\\text{ mm}$ in diameter and $4.0\\text{ mm}$ thick breaks at a diametral crushing force of $90\\text{ N}$. Using $\\sigma_t = 2F/(\\pi Dt)$, what is its tensile strength?",
+  "options": [
+   "$1.19\\text{ MPa}$",
+   "$0.597\\text{ MPa}$",
+   "$0.796\\text{ MPa}$",
+   "$1.88\\text{ MPa}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $F = 90\\text{ N}$; $D = 12.0\\text{ mm}$; $t = 4.0\\text{ mm}$.\nFormula: $\\sigma_t = \\dfrac{2F}{\\pi D t}$\nSubstitution: $\\sigma_t = \\dfrac{180}{\\pi \\times 12.0 \\times 4.0}$\nAnswer: $1.19\\text{ MPa}$\n$0.597$ omits the $2$. $0.796$ divides force by the circular face area. $1.88$ omits $\\pi$.",
+  "difficulty": "medium",
+  "topic": "Solid dosage forms and tablet manufacturing",
+  "reference": "Diametral compression tensile strength",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-035",
+  "question": "Why is mannitol often the preferred diluent for chewable tablets?",
+  "options": [
+   "It releases heat as it dissolves, giving a warming taste, and is non-cariogenic",
+   "It absorbs heat as it dissolves, giving a cooling taste, and is non-cariogenic",
+   "It is strongly hygroscopic, keeping the tablet soft and moist during long storage",
+   "It is a reducing sugar, reacting with amine drugs to give a sweet brown product"
+  ],
+  "answer": 1,
+  "explanation": "Mannitol absorbs heat as it dissolves (an endothermic heat of solution, felt as cooling), tastes pleasantly sweet, is non-cariogenic and is nonhygroscopic.\nIt does not warm the mouth, is not hygroscopic, and, as a sugar alcohol, is not a reducing sugar and does not give Maillard browning.",
+  "difficulty": "medium",
+  "topic": "Solid dosage forms and tablet manufacturing",
+  "reference": "Tablet diluents: mannitol",
+  "category": "theory"
+ },
+ {
+  "id": "pceut-b03-036",
+  "question": "Two tablet defects are seen in one product: patchy, uneven color and broken edges. Which names and likely causes are correct?",
+  "options": [
+   "Mottling from over-dried granules or worn punches; chipping from dye migration during tray drying",
+   "Picking from dye migration during tray drying; capping from over-dried granules or worn punches",
+   "Mottling from dye migration during tray drying; chipping from over-dried granules or worn punches",
+   "Mottling from excess lubricant in the blend; chipping from dye migration during slow drying"
+  ],
+  "answer": 2,
+  "explanation": "Uneven color is mottling, often due to soluble dye migrating to granule surfaces during tray drying. Broken edges are chipping, associated with damaged punches or granules that are too dry.\nThe causes cannot be exchanged. Picking is material stuck to the punch face, and capping is the top separating. Excess lubricant does not mottle color in this way, and dye migration does not break edges.",
+  "difficulty": "medium",
+  "topic": "Solid dosage forms and tablet manufacturing",
+  "reference": "Tablet defects: mottling and chipping",
+  "category": "theory"
  }
 ]

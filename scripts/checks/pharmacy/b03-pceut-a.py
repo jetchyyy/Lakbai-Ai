@@ -50,3 +50,24 @@ def pceut_b03_022():
 def pceut_b03_023():
     k = math.log(1 / 0.90) / 12
     return 0.693 / k
+
+
+def pceut_b03_026():
+    k40, ea, r = 5.0e-3, 75000.0, 8.314
+    k25 = k40 * math.exp(-ea / r * (1 / 298.15 - 1 / 313.15))
+    return 0.105 / k25
+
+
+def pceut_b03_027():
+    c0, k = 0.040, 0.25
+    return 1 / (k * c0)
+
+
+def pceut_b03_033():
+    core_mg, gain, n, solids = 350.0, 0.040, 20000, 0.15
+    return core_mg * gain * n / solids / 1e6
+
+
+def pceut_b03_034():
+    f, d, t = 90.0, 12.0, 4.0
+    return 2 * f / (math.pi * d * t)
