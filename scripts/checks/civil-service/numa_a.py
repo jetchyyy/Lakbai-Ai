@@ -567,8 +567,9 @@ def numa_120():
 
 
 def numa_121():
-    even_terms = [9, 18, 27]
-    return even_terms[-1] + (even_terms[1] - even_terms[0])
+    t7 = 7 ** 2 + 1
+    t9 = 9 ** 2 + 1
+    return t9 - t7
 
 
 def numa_122():
@@ -586,8 +587,11 @@ def numa_124():
 
 
 def numa_125():
-    seq = [3, 8, 18, 38, 78]
-    return seq[-1] * 2 + 2
+    p = 4
+    for _ in range(5):
+        p = 2 * p + 1
+    q = 100 - (5 + 10 + 15 + 20 + 25)
+    return p - q
 
 
 def numa_126():
@@ -596,8 +600,10 @@ def numa_126():
 
 
 def numa_127():
-    seq = [1, 2, 4, 7, 13, 24, 44]
-    return sum(seq[-3:])
+    term = 2
+    for _ in range(6):
+        term = 2 * term + 2
+    return term % 11
 
 
 def numa_128():
