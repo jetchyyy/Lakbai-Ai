@@ -102,17 +102,22 @@ const WAITLIST_PROMISES = [
   { icon: Gift, text: 'Free plan to start, and one Pro plan covers every license' },
 ] as const;
 
+const START_Q = 'Can I start reviewing now?';
+const START_OPEN = 'Yes. Create a free account and pick Civil Engineering. Mock Board 1 is free, and Pro opens Boards 2 and 3.';
+/** Only makes sense before the track opens. */
+const TARGET_Q = 'Which exam is it being built for?';
+
 const FAQ_ITEMS: { q: string; a: React.ReactNode }[] = [
   {
     q: 'What is the format of the Civil Engineering license exam?',
     a: `Three papers: ${CIVIL_PAPER_FACTS.map((p) => `${p.name} (${p.items} items, ${p.hours} hours, ${p.weight}%)`).join('; ')}. Passing takes a ${passing}% weighted average with no paper below ${minPaper}%. ${FORMAT_NOTE}`,
   },
   {
-    q: 'Can I start reviewing now?',
+    q: START_Q,
     a: 'Not yet. We are still building the Civil Engineering reviewer. Join the waitlist and we will email you when it opens.',
   },
   {
-    q: 'Which exam is it being built for?',
+    q: TARGET_Q,
     a: 'Our target is the September 2027 sitting. You can tell us on the waitlist form if you plan to take the March 2027 exam instead.',
   },
   {
@@ -231,13 +236,15 @@ export const CivilLanding: React.FC = () => {
       {/* 3. What's inside */}
       <section id="features" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <SectionHead eyebrow="What's inside" title="Built for computation, not just recall" tight />
-        <Reveal delay={0.08}>
-          <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
-            Items marked Soon are in testing and will open with the Civil Engineering track.
-          </p>
-        </Reveal>
+        {!open && (
+          <Reveal delay={0.08}>
+            <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+              Items marked Soon are in testing and will open with the Civil Engineering track.
+            </p>
+          </Reveal>
+        )}
 
-        <FeatureGrid features={FEATURES} />
+        <FeatureGrid features={FEATURES} open={open} />
       </section>
 
       {/* 4. Mock boards and the passing rule */}
@@ -245,7 +252,7 @@ export const CivilLanding: React.FC = () => {
         <Reveal from={{ y: 28 }}>
           <div className="grid lg:grid-cols-2 gap-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 md:p-10">
             <div>
-              <SectionHead eyebrow="Mock boards · Soon" title="Scored the way the exam is" tight />
+              <SectionHead eyebrow={open ? 'Mock boards' : 'Mock boards · Soon'} title="Scored the way the exam is" tight />
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 To pass you need a <strong>{passing}% weighted average</strong> and{' '}
                 <strong>no paper below {minPaper}%</strong>. The mock boards will apply both rules, with a separate
@@ -295,7 +302,7 @@ export const CivilLanding: React.FC = () => {
       <section id="faq" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 pt-12 pb-16">
         <SectionHead eyebrow="FAQ" title="Questions & answers" />
 
-        <FaqList items={FAQ_ITEMS} />
+        <FaqList items={open ? FAQ_ITEMS.filter((f) => f.q !== TARGET_Q).map((f) => (f.q === START_Q ? { ...f, a: START_OPEN } : f)) : FAQ_ITEMS} />
       </section>
     </LandingShell>
   );

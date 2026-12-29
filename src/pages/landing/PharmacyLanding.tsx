@@ -47,11 +47,14 @@ const PROMISES = [
 
 const modulesText = PHARMACY_FACTS.map((p) => `${p.name} (${p.items} items, ${p.hours} hours, ${p.weight}%)`).join('; ');
 
+const START_Q = 'Can I start reviewing now?';
+const START_OPEN = 'Yes. Create a free account and pick Pharmacist Licensure Exam. Mock Board 1 is free, and Pro opens Boards 2 and 3.';
+
 const FAQ: { q: string; a: string }[] = [
   { q: 'What is the format of the Pharmacist Licensure Exam (PhLE)?', a: `Six modules over two days (600 items total): ${modulesText}.` },
   { q: 'What is the passing score?', a: `Under RA 10918 (Sec. 17), you need a ${passing}% general weighted average with no rating lower than ${minPaper}% in any module. After three failed attempts, a refresher program in an accredited institution is required.` },
   { q: 'When is the next exam?', a: 'PRC administers the PhLE twice a year, typically in April and October (or November). For 2027, PRC Resolution No. 2270 schedules sittings on April 17–18 and October 25–26, 2027. Check the PRC website for official updates and filing deadlines.' },
-  { q: 'Can I start reviewing now?', a: 'Not yet. We are still building the reviewer. Join the waitlist and we will email you when it opens.' },
+  { q: START_Q, a: 'Not yet. We are still building the reviewer. Join the waitlist and we will email you when it opens.' },
   { q: 'Do I still need my own calculator?', a: 'Yes. PRC Commission Resolution No. 1809, s. 2024 enforces an exclusive list of allowed non-programmable calculators (models like Casio fx-991ES and fx-570ES Plus are banned). The in-app calculator is for studying.' },
 ];
 
@@ -129,10 +132,12 @@ export const PharmacyLanding: React.FC = () => {
 
       <section id="features" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <SectionHead eyebrow="What's inside" title="Built for pharmacy calculations, laws and cases" tight />
-        <Reveal delay={0.08}>
-          <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">Items marked Soon are still being written or tested.</p>
-        </Reveal>
-        <FeatureGrid features={FEATURES} />
+        {!open && (
+          <Reveal delay={0.08}>
+            <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">Items marked Soon are still being written or tested.</p>
+          </Reveal>
+        )}
+        <FeatureGrid features={FEATURES} open={open} />
       </section>
 
       <section id="mock-boards" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
@@ -182,7 +187,7 @@ export const PharmacyLanding: React.FC = () => {
 
       <section id="faq" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 pt-12 pb-16">
         <SectionHead eyebrow="FAQ" title="Questions & answers" />
-        <FaqList items={FAQ} />
+        <FaqList items={open ? FAQ.map((f) => (f.q === START_Q ? { ...f, a: START_OPEN } : f)) : FAQ} />
       </section>
     </LandingShell>
   );

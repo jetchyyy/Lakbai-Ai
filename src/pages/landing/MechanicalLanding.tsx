@@ -48,10 +48,13 @@ const PROMISES = [
 
 const papersText = MECHANICAL_FACTS.map((p) => `${p.name} (${p.items} items, ${p.hours} hours, ${p.weight}%)`).join('; ');
 
+const START_Q = 'Can I start reviewing now?';
+const START_OPEN = 'Yes. Create a free account and pick Mechanical Engineer. Mock Board 1 is free, and Pro opens Boards 2 and 3.';
+
 const FAQ: { q: string; a: string }[] = [
   { q: 'What is the format of the Mechanical Engineer exam?', a: `Three papers over three days: ${papersText}.` },
   { q: 'When is the next exam?', a: 'PRC runs it twice a year, in February and August. Check the PRC website for the exact dates and filing deadlines.' },
-  { q: 'Can I start reviewing now?', a: 'Not yet. We are still building the reviewer. Join the waitlist and we will email you when it opens.' },
+  { q: START_Q, a: 'Not yet. We are still building the reviewer. Join the waitlist and we will email you when it opens.' },
   { q: 'Does it cover Certified Plant Mechanic?', a: 'No. This reviewer is for the Mechanical Engineer exam only.' },
   { q: 'Do I still need my own calculator?', a: 'Yes. Bring and practise on a calculator model that PRC allows. The in-app one is for studying.' },
 ];
@@ -129,10 +132,12 @@ export const MechanicalLanding: React.FC = () => {
 
       <section id="features" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <SectionHead eyebrow="What's inside" title="Built for computation, not just recall" tight />
-        <Reveal delay={0.08}>
-          <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">Items marked Soon are still being written or tested.</p>
-        </Reveal>
-        <FeatureGrid features={FEATURES} />
+        {!open && (
+          <Reveal delay={0.08}>
+            <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">Items marked Soon are still being written or tested.</p>
+          </Reveal>
+        )}
+        <FeatureGrid features={FEATURES} open={open} />
       </section>
 
       <section id="mock-boards" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
@@ -181,7 +186,7 @@ export const MechanicalLanding: React.FC = () => {
 
       <section id="faq" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 pt-12 pb-16">
         <SectionHead eyebrow="FAQ" title="Questions & answers" />
-        <FaqList items={FAQ} />
+        <FaqList items={open ? FAQ.map((f) => (f.q === START_Q ? { ...f, a: START_OPEN } : f)) : FAQ} />
       </section>
     </LandingShell>
   );

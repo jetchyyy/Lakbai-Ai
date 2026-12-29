@@ -54,7 +54,8 @@ export const PaperCards: React.FC<{ facts: PaperFact[] }> = ({ facts }) => (
 
 export interface LandingFeature { icon: LucideIcon; title: string; blurb: string; soon?: boolean }
 
-export const FeatureGrid: React.FC<{ features: LandingFeature[] }> = ({ features }) => (
+/** `open` hides the Soon tags: once a track is open, everything listed is live. */
+export const FeatureGrid: React.FC<{ features: LandingFeature[]; open?: boolean }> = ({ features, open }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
     {features.map((feature, i) => {
       const Icon = feature.icon;
@@ -67,7 +68,7 @@ export const FeatureGrid: React.FC<{ features: LandingFeature[] }> = ({ features
             <div className="min-w-0">
               <h3 className="font-display font-semibold text-slate-900 dark:text-slate-50">
                 {feature.title}
-                {feature.soon && (
+                {feature.soon && !open && (
                   <span className="ml-2 inline-block rounded-full bg-amber-50 px-2 py-0.5 align-middle text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
                     Soon
                   </span>

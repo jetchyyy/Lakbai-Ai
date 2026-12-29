@@ -267,7 +267,7 @@ export const CivilServiceLanding: React.FC = () => {
             </p>
           </Reveal>
         )}
-        <FeatureGrid features={open ? FEATURES.map((f) => ({ ...f, soon: false })) : FEATURES} />
+        <FeatureGrid features={FEATURES} open={open} />
       </section>
 
       <section id="mock-exams" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
