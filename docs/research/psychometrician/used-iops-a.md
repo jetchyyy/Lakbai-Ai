@@ -1,0 +1,252 @@
+# Used items: iops-a (250 practice items)
+
+- iops-001 | A1.1 | understanding | Katz & Kahn: open systems theory | In Katz and Kahn's open systems theory, what does the principle of equifinality state about how an organizatio
+- iops-002 | A1.1 | understanding | Aamodt: classical organization theory | In Frederick Taylor's scientific management, what is the primary purpose of conducting a time-and-motion study
+- iops-003 | A1.1 | understanding | Daft: Fayol's administrative principles | Which principle from Henri Fayol's administrative theory is directly violated when a junior accountant receive
+- iops-004 | A1.1 | understanding | Robbins & Judge: Weber's bureaucracy | In Max Weber's model of bureaucracy, why is impersonality emphasized in how rules and promotions are applied?
+- iops-005 | A1.1 | understanding | Muchinsky: Hawthorne studies | What central conclusion did Elton Mayo and Fritz Roethlisberger draw from the Hawthorne studies?
+- iops-006 | A1.1 | understanding | Cummings & Worley: sociotechnical systems | According to Eric Trist's sociotechnical systems theory, how should an organization design work when introduci
+- iops-007 | A1.1 | understanding | Daft: Burns and Stalker contingency theory | In Burns and Stalker's contingency framework, which type of organizational structure is most effective for a f
+- iops-008 | A1.1 | understanding | Daft: Woodward technology contingency | Joan Woodward's contingency research on manufacturing firms demonstrated that an organization's ideal structur
+- iops-009 | A1.1 | understanding | Daft: Lawrence and Lorsch differentiation and integration | In Lawrence and Lorsch's contingency model, when an organization faces a highly complex environment with diver
+- iops-010 | A1.1 | understanding | Robbins & Judge: bounded rationality and satisficing | What does Herbert Simon's concept of 'satisficing' mean in organizational decision-making?
+- iops-011 | A1.1 | understanding | Muchinsky: content vs process motivation theories | Which pairing correctly groups two process theories of work motivation rather than content theories?
+- iops-012 | A1.1 | understanding | Robbins & Judge: French and Raven bases of power | In French and Raven's taxonomy of power bases, a junior software developer who holds no supervisory title stil
+- iops-013 | A1.1 | understanding | Schein: organizational culture levels | In Edgar Schein's three-level model of organizational culture, which level consists of visible office layouts,
+- iops-014 | A1.2a | applying | McGregor: Theory X and Theory Y | A newly promoted operations supervisor at a Batangas cold-storage facility believes most packers dislike work,
+- iops-015 | A1.2a | applying | McClelland: acquired needs theory | An IT manager in Makati needs a lead for a high-stakes client migration. One senior developer thrives on solvi
+- iops-016 | A1.2a | applying | Adams: equity theory | A staff nurse at a private hospital in Bacolod learns that a newly hired nurse with the exact same credentials
+- iops-017 | A1.2a | applying | Vroom: expectancy theory | Sales representatives at a Quezon City appliance distributor know they can easily hit their quarterly quota an
+- iops-018 | A1.2a | applying | House: path-goal leadership theory | A newly hired records clerk at a municipal hall in Pampanga is assigned to digitize scattered archive files wi
+- iops-019 | A1.2a | applying | Hersey & Blanchard: situational leadership | At a Pasig market-research agency, a senior data analyst has seven years of strong delivery, masters every sta
+- iops-020 | A1.2a | applying | Bass: transformational and transactional leadership | A rural health center director in Bohol rallies overworked nurses during a dengue surge by articulating an ins
+- iops-021 | A1.2a | applying | Locke & Latham: goal-setting theory | A non-profit literacy program in Naga asks its volunteer coordinators to 'do your best to recruit more reading
+- iops-022 | A1.2a | applying | Deci & Ryan: self-determination theory | Student assistants at a university library in Baguio originally loved curating book displays on their own init
+- iops-023 | A1.2a | applying | Alderfer: ERG theory | At a Makati accounting firm, junior auditors who are repeatedly denied stretch assignments and professional de
+- iops-024 | A1.2a | applying | Fiedler: contingency model of leadership | Under Fiedler's contingency model, a task-oriented (low-LPC) project manager is assigned to lead a software de
+- iops-025 | A1.2a | applying | Vroom & Yetton: normative decision model | A plant safety officer in Laguna must decide how to schedule mandatory fire-drill evacuations. Technical compl
+- iops-026 | A1.2b | analyzing | Muchinsky: classical vs human relations | When a garment factory in Cavite introduces a generous individual piece-rate bonus, seamstresses still cap the
+- iops-027 | A1.2b | analyzing | Daft: Taylor vs Fayol | Two consultants advise a growing courier company in Pampanga. Consultant A focuses on redesigning parcel-sorti
+- iops-028 | A1.2b | analyzing | Katz & Kahn: open vs closed systems | A diagnostic clinic in Davao streamlines its internal blood-processing steps using strict standard operating p
+- iops-029 | A1.2b | analyzing | Daft: contingency theories compared | Within the same Quezon City telecommunications firm, the billing department thrives under rigid procedures and
+- iops-030 | A1.2b | analyzing | Robbins & Judge: Maslow vs Alderfer ERG | During a company-wide reorganization, several senior engineers who already earn high salaries and enjoy strong
+- iops-031 | A1.2b | analyzing | Muchinsky: Adams vs Vroom | Two sales associates in Cebu both stop putting in weekend calls. Associate A stops because she learned a less 
+- iops-032 | A1.2b | analyzing | Robbins & Judge: Herzberg vs Hackman & Oldham | To address high turnover among call-center quality analysts, an HR team debates two frameworks: Herzberg's two
+- iops-033 | A1.2b | analyzing | Cummings & Worley: Taylor vs sociotechnical systems | A packaging plant in Laguna installs automated scanners. Under Taylor's approach, engineers lock in fixed scan
+- iops-034 | A1.2b | evaluating | Herzberg: two-factor theory | After warehouse pickers at a Cebu logistics hub receive a 15 percent base-pay increase alongside clearly defin
+- iops-035 | A1.2b | evaluating | McGregor & Taylor: theory fit evaluation | An independent game-design studio in Quezon City wants to boost artist output. One partner proposes Taylor-sty
+- iops-036 | A1.2b | evaluating | Daft: Weber vs Burns and Stalker | A provincial disaster risk reduction office in Albay must coordinate sudden typhoon evacuations across 18 bara
+- iops-037 | A1.2b | evaluating | Daft: Lawrence and Lorsch evaluation | After two regional cooperative banks merge in Iloilo, the lending and compliance units develop sharp subcultur
+- iops-038 | A1.2b | evaluating | Locke vs Deci & Ryan: motivation evaluation | A community health NGO tracks outreach workers with minute-by-minute GPS logs and strict daily household quota
+- iops-039 | A1.2b | evaluating | Katz & Kahn: open systems evaluation | A private college in Bulacan sees freshman enrollment fall 30 percent over three years while its academic coun
+- iops-040 | A1.2b | evaluating | Robbins & Judge: Fiedler vs Hersey-Blanchard | An HR director wants to send all 40 branch supervisors to a two-day workshop so they learn to switch seamlessl
+- iops-041 | A1.3 | analyzing | Robbins & Judge: communication networks | A Makati fintech firm forms a five-person task force to resolve an ambiguous, cross-departmental fraud vulnera
+- iops-042 | A1.3 | analyzing | Robbins & Judge: grapevine communication | Rumors about impending layoffs sweep through a Cebu call center while executives delay announcing a client con
+- iops-043 | A1.3 | analyzing | Robbins & Judge: upward communication filtering | Branch supervisors at a retail pharmacy chain consistently omit customer complaint spikes from their weekly re
+- iops-044 | A1.3 | analyzing | Robbins & Judge: Leader-Member Exchange theory | Within an engineering division, a manager gives three favored analysts stretch projects, frequent mentoring, a
+- iops-045 | A1.3 | analyzing | Schein: espoused values vs underlying assumptions | Posters in a Taguig hospital lobby proclaim 'Patient Safety Before Speed,' yet nurses who pause a discharge to
+- iops-046 | A1.3 | analyzing | Robbins & Judge: power bases and commitment | Two project managers at a construction firm achieve on-time delivery differently: Manager A relies on threaten
+- iops-047 | A1.3 | analyzing | Muchinsky: Ohio State leadership studies | Measured against the Ohio State leadership studies, a plant superintendent scores very high on scheduling task
+- iops-048 | A1.3 | analyzing | Hackman & Oldham: job characteristics model | Job analysis of a laboratory technician role shows high skill variety, clear task identity, and strong task si
+- iops-049 | A1.3 | analyzing | Bass: full-range leadership model | A regional warehouse director practices passive management-by-exception, intervening only after audit failures
+- iops-050 | A1.3 | analyzing | Daft: horizontal coordination and incentives | Although a software company urges developers and customer-support reps to collaborate laterally on bug fixes, 
+- iops-051 | B2.1 | evaluating | Daft: organizational models and systems | After joining a fast-growing Manila fintech startup, an HR director proposes copying the exact McKinsey 7S con
+- iops-052 | B2.1 | evaluating | Cummings & Worley: Burke-Litwin model | Using the Burke-Litwin model of organizational performance and change, an HR consultant advises a utility firm
+- iops-053 | B2.1 | evaluating | Nadler & Tushman: value of organizational models | During a hospital merger, finance, nursing, and HR leaders argue over whether rising overtime stems from poor 
+- iops-054 | B2.1 | evaluating | Daft: limits of organizational models | An internal OD team uses McKinsey 7S to audit a retail bank and concludes that strategy, structure, systems, a
+- iops-055 | B2.1 | evaluating | Cummings & Worley: diagnostic models | A newly appointed HRD head insists on using one comprehensive organizational model for every client engagement
+- iops-056 | B2.2 | remembering | Robbins & Judge: organizational structures | Which disadvantage is most characteristic of a matrix organizational structure?
+- iops-057 | B2.2 | remembering | Daft: functional structure | Which advantage is a primary strength of a functional organizational structure?
+- iops-058 | B2.2 | remembering | Daft: functional structure drawbacks | What is a common drawback of a functional organizational structure as a company grows larger?
+- iops-059 | B2.2 | remembering | Robbins & Judge: divisional structure | Which advantage makes a multi-divisional structure attractive to a conglomerate operating distinct consumer-go
+- iops-060 | B2.2 | remembering | Daft: divisional structure drawbacks | What is a major disadvantage of organizing a firm into separate product or geographic divisions?
+- iops-061 | B2.2 | remembering | Robbins & Judge: flat vs tall structures | Which benefit is typically associated with a flat organizational structure?
+- iops-062 | B2.2 | remembering | Robbins & Judge: flat structure drawbacks | What common problem emerges when a rapidly growing company tries to maintain a flat organizational structure?
+- iops-063 | B2.2 | remembering | Daft: hierarchical structure | Which advantage is characteristic of a tall, hierarchical organizational structure?
+- iops-064 | B2.2 | remembering | Robbins & Judge: tall structure drawbacks | Which drawback commonly affects communication in a tall, hierarchical organization?
+- iops-065 | B2.2 | remembering | Daft: matrix structure advantages | Why do engineering and consulting firms often adopt a matrix organizational structure despite its complexity?
+- iops-066 | B2.2 | remembering | Robbins & Judge: team-based structure | Which benefit is a primary strength of a team-based organizational structure?
+- iops-067 | B2.2 | remembering | Daft: team-based structure drawbacks | What is a recognized disadvantage of relying heavily on a team-based organizational structure?
+- iops-068 | B2.2 | remembering | Robbins & Judge: network structure | Which advantage makes a network (virtual) organizational structure appealing to a startup launching apparel li
+- iops-069 | B2.2 | remembering | Daft: network structure drawbacks | What is a major risk of operating with a network organizational structure?
+- iops-070 | B2.2 | remembering | Daft: types of organizational structures | Which organizational structure consists of a small central hub that contracts out major business functions—suc
+- iops-071 | B2.3 | understanding | Robbins & Judge: job design | How does job enrichment differ from job enlargement in organizational job design?
+- iops-072 | B2.3 | understanding | Daft: departmentation | A commercial bank organizes its lending operations into separate units for corporate accounts, small-business 
+- iops-073 | B2.3 | understanding | Daft: delegation and accountability | When a department manager delegates an annual audit project to a senior analyst along with the authority to re
+- iops-074 | B2.3 | understanding | Robbins & Judge: span of control | All else being equal, what happens to an organization's hierarchy when management widens the average span of c
+- iops-075 | B2.3 | understanding | Robbins & Judge: formalization and centralization | What does 'formalization' refer to as a structural element of an organization?
+- iops-076 | B2.4 | applying | Daft: organizational design and accountability | During a hospital IT upgrade in Quezon City, delays occur because both the nursing director and the IT head be
+- iops-077 | B2.4 | applying | Robbins & Judge: role ambiguity and job clarity | A newly hired community-relations officer at a Davao power utility has no written job description, receives va
+- iops-078 | B2.4 | applying | Muchinsky: role conflict | A quality-assurance specialist at a Pampanga food plant is told by the production manager to approve a borderl
+- iops-079 | B2.4 | applying | Muchinsky: role overload | Following two resignations in a municipal budget office, the remaining analyst is assigned all payroll audits,
+- iops-080 | B2.4 | applying | Robbins & Judge: Management by Objectives | An HR director at a Cebu hotel chain wants to replace vague annual trait ratings with Peter Drucker's Manageme
+- iops-081 | B2.4 | applying | Kaplan & Norton: balanced scorecard | A Makati logistics company cuts driver training and truck maintenance to boost short-term quarterly profit mar
+- iops-082 | B2.4 | applying | Daft: decision rights and role clarity | Two managers at a BGC e-commerce firm repeatedly clash over who decides vendor refund caps: the operations lea
+- iops-083 | B2.4 | applying | Daft: SMART goals and performance accountability | A customer-care supervisor tells agents their quarterly goal is 'to improve caller friendliness substantially.
+- iops-084 | B2.4 | applying | Daft: role clarity and accountability | When a software rollout misses its launch date, three team leads each say they completed their coding tasks on
+- iops-085 | B2.4 | applying | Daft: delegation and span of control | A newly promoted warehouse manager in Bulacan continues personally approving every ₱500 supply purchase and re
+- iops-086 | B2.5 | understanding | Chandler: strategy and structure | What central principle did Alfred Chandler establish in his historical study of large American corporations?
+- iops-087 | B2.5 | understanding | Daft: Porter generic strategies and structure | According to Michael Porter's generic strategies, which organizational structure best supports a firm pursuing
+- iops-088 | B2.5 | understanding | Daft: Porter differentiation strategy | In Porter's framework, why does a differentiation strategy typically require a more organic, decentralized org
+- iops-089 | B2.5 | understanding | Daft: Miles and Snow typology | In Miles and Snow's strategy typology, how does a 'Prospector' organization differ from a 'Defender' organizat
+- iops-090 | B2.5 | understanding | Daft: vertical vs horizontal alignment | When a company aligns its marketing, operations, and finance workflows with one another to deliver seamless cu
+- iops-091 | B2.6 | applying | Nadler & Tushman: congruence model | A retail chain introduces self-checkout kiosks and trains cashiers to act as floor troubleshooters. However, s
+- iops-092 | B2.6 | applying | Nadler & Tushman: congruence model | A diagnostic laboratory upgrades to automated genomic sequencers requiring bioinformatics interpretation, but 
+- iops-093 | B2.6 | applying | Nadler & Tushman: congruence model | A Cebu software firm shifts its strategy from custom enterprise contracts to rapid monthly consumer-app releas
+- iops-094 | B2.6 | applying | Nadler & Tushman: congruence model | Senior research scientists hired for independent biotech discovery grow demoralized when HR enforces strict 8:
+- iops-095 | B2.6 | applying | Nadler & Tushman: congruence model | A hospital introduces interdisciplinary bedside rounds where nurses and pharmacists flag medication risks alon
+- iops-096 | B2.6 | applying | Nadler & Tushman: congruence model | An audit firm launches a formal ethics hotline and mandatory compliance training, yet junior associates never 
+- iops-097 | B2.6 | applying | Nadler & Tushman: congruence model | After a bank trains branch tellers in consultative financial advising (People), management leaves their 90-sec
+- iops-098 | B2.6 | applying | Nadler & Tushman: congruence model | In Nadler and Tushman's congruence model, how are corporate strategy and the external environment classified r
+- iops-099 | B2.6 | applying | Nadler & Tushman: congruence model | A tech company plans to shift all product teams to permanent remote work. Before announcing the policy, HR map
+- iops-100 | B2.6 | applying | Nadler & Tushman: congruence model | Following an acquisition, a logistics firm sees individual driver turnover spike, cross-depot teamwork stall, 
+- iops-101 | C3.1 | applying | DeSimone & Werner: McLagan HRD framework | An HR director audits her department's learning programs and groups them into three pillars: skill workshops, 
+- iops-102 | C3.1 | applying | Nadler: training, education, and development | A manufacturing firm sponsors three learning initiatives: (1) teaching welders a new safety gauge used today, 
+- iops-103 | C3.1 | applying | DeSimone & Werner: HRD vs HRM | A growing Cebu retail chain separates its people team into HRM and HRD functions. Which activity belongs squar
+- iops-104 | C3.1 | applying | Cummings & Worley: OD vs training | A provincial hospital sends its nursing and pharmacy units to separate customer-service workshops, yet medicat
+- iops-105 | C3.1 | applying | DeSimone & Werner: career development in HRD | Mid-career engineers at a Laguna semiconductor plant are resigning not because they lack technical skills, but
+- iops-106 | C3.1 | applying | DeSimone & Werner: developmental vs administrative appraisal | A BPO company uses the exact same annual appraisal rating both to award merit bonuses and to coach agents on s
+- iops-107 | C3.1 | applying | Cummings & Worley: nature of OD | An incoming CEO announces a sudden overnight layoff of 15 percent of staff and imposes new reporting lines by 
+- iops-108 | C3.1 | applying | DeSimone & Werner: training vs non-training solutions | Pharmacy clerks at a Quezon City clinic make frequent dosage-label errors even though they score 100 percent o
+- iops-109 | C3.1 | applying | DeSimone & Werner: strategic HRD | Previously, an HR department offered generic courses whenever employees requested them. Now, the HRD head maps
+- iops-110 | C3.1 | applying | DeSimone & Werner: coaching vs mentoring | A newly hired branch manager struggles with weekly sales-pipeline reviews, so her regional director holds 20-m
+- iops-111 | C3.1 | applying | DeSimone & Werner: employee orientation and socialization | During onboarding, an HR coordinator finishes tax and ID paperwork on Day 1, then spends the rest of the month
+- iops-112 | C3.1 | applying | DeSimone & Werner: HRM vs HRD roles | A unionized utility company faces repeated formal grievances over overtime fairness, while cross-shift handoff
+- iops-113 | C3.2 | remembering | DeSimone & Werner: training needs assessment | In McGehee and Thayer's training needs assessment framework, which three levels of analysis are conducted befo
+- iops-114 | C3.2 | remembering | DeSimone & Werner: ADDIE model | In the ADDIE instructional design model, which phase involves building the actual trainer guides, slide decks,
+- iops-115 | C3.2 | remembering | McGehee & Thayer: organization analysis | During a training needs assessment, which level of analysis examines corporate strategic goals, available trai
+- iops-116 | C3.2 | remembering | McGehee & Thayer: task analysis | In McGehee and Thayer's needs assessment model, which activity is the focus of task analysis?
+- iops-117 | C3.2 | remembering | McGehee & Thayer: person analysis | Which HRD needs-assessment step determines which specific employees have skill gaps and are ready to benefit f
+- iops-118 | C3.2 | remembering | DeSimone & Werner: succession planning | Which HRD activity systematically identifies high-potential employees and prepares them over time to step into
+- iops-119 | C3.2 | remembering | DeSimone & Werner: job rotation | Moving a management trainee across accounting, logistics, and branch operations for four-month stints to broad
+- iops-120 | C3.3 | applying | Aamodt: distributed vs massed practice | An IT training lead must teach 60 bank tellers a complex new loan-origination system. She can either run one e
+- iops-121 | C3.3 | applying | DeSimone & Werner: transfer of training | Supervisors at a Cebu hotel attend a conflict-de-escalation workshop and pass the role-play test, yet back on 
+- iops-122 | C3.3 | applying | Kirkpatrick & Phillips: training evaluation levels | After a leadership workshop, an HRD specialist collects post-course satisfaction forms, administers a concept 
+- iops-123 | C3.3 | applying | DeSimone & Werner: behavior modeling training | A hospital wants triage nurses to master calm verbal de-escalation when dealing with distressed families. Whic
+- iops-124 | C3.3 | analyzing | Aamodt: performance appraisal errors | At a Makati BPO, a team leader rates an agent 'needs improvement' on punctuality, product knowledge, and teamw
+- iops-125 | C3.3 | analyzing | Kahn: psychological conditions of engagement | In a Baguio social enterprise, frontline coordinators feel their work deeply helps local farmers and they trus
+- iops-126 | C3.3 | analyzing | Spreitzer: psychological empowerment | A senior policy analyst at a Pasig think tank finds her research deeply meaningful, feels confident in her sta
+- iops-127 | C3.3 | analyzing | Aamodt: BARS vs graphic rating scales | When supervisors at a Cebu hospital used a simple 1-to-5 graphic rating scale for 'teamwork,' ratings varied w
+- iops-128 | C3.3 | analyzing | DeSimone & Werner: 360-degree feedback | In a 360-degree feedback report for a Makati division head, her senior vice president rates her 'strategic exe
+- iops-129 | C3.3 | analyzing | Super: career stages and plateau | At age 44, a veteran systems architect has mastered her specialty, holds a respected senior title, and has no 
+- iops-130 | C3.3 | analyzing | DeSimone & Werner: nine-box talent grid | During a nine-box talent review, an HRD team classifies a newly hired analyst as 'high potential, low current 
+- iops-131 | C3.4 | analyzing | Dessler: compensation and pay equity | A Davao manufacturing plant discovers that newly hired machine operators are paid ₱2,000 more per month than t
+- iops-132 | C3.4 | analyzing | Dessler: manpower planning and forecasting | A regional electric cooperative realizes 35 percent of its licensed linemen will reach mandatory retirement ag
+- iops-133 | C3.4 | analyzing | Dessler: job description vs job specification | A BPO recruiter posts a vacancy listing daily ticket-handling duties and shift hours accurately, yet forgets t
+- iops-134 | C3.4 | analyzing | Sackett et al. (2022) vs Schmidt & Hunter (1998) | An HR director cites Schmidt and Hunter (1998) to justify relying on unstructured interviews over work samples
+- iops-135 | C3.4 | analyzing | Aamodt: realistic job previews | After adding a candid video showing weekend warehouse overtime and cold-room conditions to its hiring page, a 
+- iops-136 | C3.4 | analyzing | Aamodt: structured vs unstructured interviews | Two hiring panels interview the same 12 management trainees. Panel A asks spontaneous, conversational question
+- iops-137 | C3.4 | analyzing | Muchinsky: work samples vs cognitive ability | A shipyard needs to hire experienced marine welders immediately without a six-month apprenticeship, whereas an
+- iops-138 | C3.4 | analyzing | Aamodt: assessment centers | To select regional store directors, a retail group puts candidates through an in-basket exercise, a leaderless
+- iops-139 | C3.4 | analyzing | Dessler: internal vs external recruiting | A family-owned bank fills every senior branch post exclusively through internal promotion for five years. Mora
+- iops-140 | C3.4 | analyzing | Aamodt: adverse impact and four-fifths rule | In a multinational firm auditing its hiring under the US four-fifths (80 percent) guideline, 60 percent of Gro
+- iops-141 | C3.4 | analyzing | Dessler: job evaluation and market pricing | An HR team uses the point method of job evaluation to price internal roles by skill, effort, responsibility, a
+- iops-142 | C3.4 | analyzing | Dessler: turnover metrics and monitoring | A Cebu retail chain sees annual turnover hit 28 percent, but a closer audit shows 19 percent comes from season
+- iops-143 | C3.4 | analyzing | Dessler: progressive discipline and due process | A warehouse supervisor wants to fire an operator immediately after a third late arrival, yet HR finds no writt
+- iops-144 | C3.4 | analyzing | Dessler: grievance handling | In a unionized manufacturing plant, three night-shift technicians file a formal grievance claiming overtime wa
+- iops-145 | C3.4 | analyzing | Dessler: retention, exit vs stay interviews | An HR team relies solely on exit interviews to diagnose turnover, where departing staff politely cite 'better 
+- iops-146 | C3.4 | analyzing | Aamodt: HR evaluation and utility analysis | A recruitment team celebrates cutting cost-per-hire by 40 percent after dropping structured simulations and hi
+- iops-147 | C3.4 | analyzing | Aamodt: biodata vs reference checks | A retail chain finds that 95 percent of applicant reference letters praise candidates as 'hardworking and reli
+- iops-148 | C3.4 | analyzing | Dessler: employee wellness and retention | To curb rising stress-related sick leaves among hospital billing clerks, HR introduces a discounted gym member
+- iops-149 | C3.4 | analyzing | Dessler: individual vs team incentives | An engineering consultancy switches from team bonuses to individual billable-hour commissions. Within months, 
+- iops-150 | C3.4 | analyzing | Dessler: HR audit and evaluation | During an annual HR audit, a manufacturing plant passes every labor-law and 201-file checklist with zero viola
+- iops-151 | C3.5 | applying | DeSimone & Werner: HR vs HRD manager | A Cebu manufacturing firm has both an HR manager and an HRD manager. Following new safety regulations and a sh
+- iops-152 | C3.5 | applying | Ulrich: HR business partner roles | In Dave Ulrich's HR business-partner model, an HRD director sits on the executive committee to identify which 
+- iops-153 | C3.5 | applying | Ulrich: administrative expert role | An HR manager automates leave approvals, digitizes 201 personnel files, and cuts monthly payroll processing fr
+- iops-154 | C3.5 | applying | Ulrich: employee champion role | During a tense post-pandemic return-to-office transition, an HR manager runs listening circles, secures commut
+- iops-155 | C3.5 | applying | Ulrich: change agent role | When a traditional print publisher shifts to digital subscriptions, the HRD manager coaches editors through re
+- iops-156 | C3.5 | applying | DeSimone & Werner: HR and HRD onboarding | A retail group is onboarding 40 new store supervisors. How should the HR manager and the HRD manager coordinat
+- iops-157 | C3.5 | applying | DeSimone & Werner: HR vs HRD in appraisals | At annual performance-review time, a hospital's appraisal cycle is stalling because supervisors inflate rating
+- iops-158 | C3.5 | applying | Cummings & Worley: HR vs HRD in restructuring | A telecommunications firm is merging two regional call centers, requiring redeployment of 30 staff and integra
+- iops-159 | C3.5 | applying | DeSimone & Werner: workforce and succession planning | When a logistics firm forecasts a shortage of branch managers in two years, how do the HR manager and HRD mana
+- iops-160 | C3.5 | applying | DeSimone & Werner: HR and HRD retention roles | Voluntary resignations among mid-level IT analysts spike at a Makati bank. Which paired response reflects the 
+- iops-161 | D4.1 | applying | Katzenbach & Smith: groups vs teams | Five regional sales reps meet weekly to share territory updates, yet each rep works alone, protects personal c
+- iops-162 | D4.1 | applying | Robbins & Judge: types of teams | An assembly plant convenes eight operators from the same shift for one hour every Friday to analyze defect cau
+- iops-163 | D4.1 | applying | Robbins & Judge: self-managed teams | At a Cavite electronics plant, a 10-person production cell schedules its own shift rotations, assigns stations
+- iops-164 | D4.1 | applying | Robbins & Judge: cross-functional teams | To launch a new pediatric vaccine service within 90 days, a hospital pulls one physician, one pharmacist, one 
+- iops-165 | D4.1 | applying | Robbins & Judge: virtual teams | Software engineers in Manila, Cebu, and Singapore collaborate via chat and video to maintain a shared payment 
+- iops-166 | D4.1 | applying | Katzenbach & Smith: complementary skills | A tech startup recruits five star solo programmers for a flagship app, yet misses every sprint because all fiv
+- iops-167 | D4.1 | applying | Robbins & Judge: team size and effectiveness | A hospital forms a 16-member committee to redesign outpatient triage, yet meetings drag on with few members sp
+- iops-168 | D4.1 | applying | Robbins & Judge: process loss and synergy | Four experienced auditors working separately can review 40 client files per day, yet when combined into an unc
+- iops-169 | D4.2 | understanding | Robbins & Judge: punctuated equilibrium model | In Gersick's punctuated equilibrium model of group development, what typically happens to a temporary project 
+- iops-170 | D4.2 | understanding | Tuckman: stages of group development | In Bruce Tuckman's model of group development, what characterizes the Forming stage?
+- iops-171 | D4.2 | understanding | Tuckman: storming stage | During the third week of a cross-department project, members begin openly challenging the team lead's schedule
+- iops-172 | D4.2 | understanding | Tuckman: norming stage | Which development marks the transition from Storming to Norming in Tuckman's model?
+- iops-173 | D4.2 | understanding | Tuckman: performing stage | In Tuckman's model, when a team has fully functional, accepted roles and channels its collective energy into a
+- iops-174 | D4.2 | understanding | Tuckman & Jensen (1977): adjourning stage | In Tuckman and Jensen's (1977) five-stage model, what is the primary focus of the final stage, Adjourning?
+- iops-175 | D4.2 | understanding | Robbins & Judge: regression in Tuckman stages | A high-performing software squad adds three new engineers and replaces its team lead mid-year, after which hea
+- iops-176 | D4.2 | understanding | Robbins & Judge: Tuckman vs Gersick | How does Gersick's punctuated equilibrium model differ from Tuckman's stage model in describing temporary proj
+- iops-177 | D4.3 | applying | Benne & Sheats: group roles | During tense budget meetings, one member keeps the group focused by summarizing action items, another eases te
+- iops-178 | D4.3 | applying | Robbins & Judge: task vs relationship conflict | A product-design team debates two competing user-interface layouts vigorously (focusing on data and usability)
+- iops-179 | D4.3 | applying | Thomas & Kilmann: conflict-handling modes | Two hospital department heads disagree on how to allocate a shared diagnostic room: one wants priority morning
+- iops-180 | D4.3 | applying | Robbins & Judge: Nominal Group Technique | An LGU task force includes both outspoken department heads and shy junior analysts; during open brainstorming,
+- iops-181 | D4.3 | applying | Aamodt: Delphi technique | A national health agency wants 25 epidemiology experts across Luzon, Visayas, and Mindanao to forecast regiona
+- iops-182 | D4.4 | understanding | Robbins & Judge: social loafing | What phenomenon did Max Ringelmann and later Bibb Latané demonstrate when individuals pull a rope or clap toge
+- iops-183 | D4.4 | understanding | Muchinsky: Zajonc social facilitation | According to Robert Zajonc's social facilitation theory, how does the mere presence of coworkers or an audienc
+- iops-184 | D4.4 | understanding | Robbins & Judge: group polarization | A hiring panel enters a meeting mildly skeptical of remote-work applicants, and after 40 minutes of talking mo
+- iops-185 | D4.4 | understanding | Harvey: Abilene paradox | In Jerry Harvey's Abilene paradox, why does a team end up pursuing a project that every single member privatel
+- iops-186 | D4.4 | understanding | Janis: symptoms of groupthink | In Irving Janis's groupthink model, what role does a 'mindguard' play inside a cohesive decision-making team?
+- iops-187 | D4.4 | understanding | Lencioni: five dysfunctions of a team | In Patrick Lencioni's five dysfunctions of a team, which foundational dysfunction directly causes team members
+- iops-188 | D4.4 | understanding | Muchinsky: free riding in groups | In a group project where every member receives the exact same grade regardless of effort, what problem occurs 
+- iops-189 | D4.4 | understanding | Robbins & Judge: groupthink vs polarization | How does groupthink differ from group polarization in team decision-making?
+- iops-190 | D4.5 | applying | Janis: preventing groupthink | A hospital executive committee in Quezon City is reviewing a costly clinic expansion. Whenever a junior direct
+- iops-191 | D4.5 | applying | Robbins & Judge: reducing social loafing | A 12-person marketing squad submits weak campaign drafts because several members assume others will finish the
+- iops-192 | D4.5 | applying | Robbins & Judge: managing team conflict | Two senior analysts on a product team fiercely debate cloud-cost tradeoffs (helping spot flaws), yet their exc
+- iops-193 | D4.5 | applying | Tuckman: resolving storming conflict | A newly formed hospital quality team has entered Tuckman's Storming stage, with nurses and pharmacists arguing
+- iops-194 | D4.5 | applying | Harvey: overcoming the Abilene paradox | A regional director notices her management team often nods along to costly promotional trips that members late
+- iops-195 | D4.5 | applying | Lencioni: building vulnerability-based trust | In Patrick Lencioni's five dysfunctions model, a leadership team avoids candid debate because members fear loo
+- iops-196 | D4.5 | applying | Cummings & Worley: process consultation | An OD consultant sits in on a manufacturing team's weekly meetings, observes how members interrupt each other 
+- iops-197 | D4.5 | applying | Muchinsky: applying social facilitation | Junior accountants make frequent errors when learning a complex tax-audit software in an open-plan bullpen whe
+- iops-198 | D4.5 | applying | Aamodt: deterring free riding | A university capstone team complains that one member skips meetings yet expects equal credit on the final pape
+- iops-199 | D4.5 | applying | Robbins & Judge: countering group polarization | A credit committee composed solely of aggressive growth managers repeatedly approves riskier loan packages aft
+- iops-200 | D4.5 | applying | Cummings & Worley: role negotiation and team building | Members of a cross-functional product squad keep dropping customer-handoff tasks because engineering, design, 
+- iops-201 | E5.1 | applying | Cummings & Worley: change, OD, and transformation | A retail bank updates its teller uniform policy overnight (A), runs an 18-month participative program to build
+- iops-202 | E5.1 | applying | Cummings & Worley: first-order vs second-order change | A hospital trims outpatient wait times by 10 minutes using better appointment reminders without altering who m
+- iops-203 | E5.1 | applying | Anderson & Anderson: developmental change | Under Anderson and Anderson's change typology, a customer-service center coaches agents to raise call-resoluti
+- iops-204 | E5.1 | applying | Anderson & Anderson: transitional change | In Anderson and Anderson's change model, a university replaces its legacy paper enrollment system with a defin
+- iops-205 | E5.1 | applying | Anderson & Anderson: transformational change | Under Anderson and Anderson's typology, a coal-dependent power utility pivots toward decentralized renewable m
+- iops-206 | E5.1 | applying | Cummings & Worley: organization development | A newly hired CEO wants to improve cross-unit trust and shared problem solving over two years using survey fee
+- iops-207 | E5.1 | applying | Cummings & Worley: training vs transformation | A struggling print newspaper sends reporters to a two-day podcast-editing class, yet leaves its print-first de
+- iops-208 | E5.1 | applying | Cummings & Worley: planned OD process | Before rolling out a new hybrid-work policy, an OD practitioner interviews focus groups across departments, sh
+- iops-209 | E5.2 | analyzing | Lewin: force field analysis | To push adoption of a new electronic medical record, hospital executives double weekly compliance memos and ad
+- iops-210 | E5.2 | analyzing | Robbins & Judge: external drivers of change | A traditional travel agency loses corporate bookings after airlines launch direct AI self-booking portals, for
+- iops-211 | E5.2 | analyzing | Daft: regulatory drivers of change | Following enactment of a stricter national data-privacy statute, a private hospital overhauls its patient inta
+- iops-212 | E5.2 | analyzing | Robbins & Judge: workforce demographic drivers | A Manila audit firm notices that 40 percent of its senior partners are nearing retirement while Gen-Z associat
+- iops-213 | E5.2 | analyzing | Daft: competitive and global drivers | When cross-border e-commerce rivals enter Visayas offering 24-hour doorstep delivery, a regional hardware chai
+- iops-214 | E5.2 | analyzing | Cummings & Worley: internal drivers of change | A family-owned food distributor appoints an outside professional CEO, who immediately shifts bonuses from gros
+- iops-215 | E5.2 | analyzing | Cummings & Worley: performance gaps as drivers | A telecommunications provider hits all internal call-handling speed targets, yet quarterly subscriber churn cl
+- iops-216 | E5.2 | analyzing | Daft: growth as an internal driver | A software agency grows from 18 friends in one room to 280 employees across four cities, causing missed payrol
+- iops-217 | E5.2 | analyzing | Robbins & Judge: crisis as a driver of change | After a super-typhoon knocks out a provincial bank's main data server for four days, the board approves an imm
+- iops-218 | E5.2 | analyzing | Cummings & Worley: diagnosing change drivers | Rising fuel inflation squeezes a courier company's margins (external), while outdated manual routing software 
+- iops-219 | E5.3 | understanding | Nadler & Tushman: types of change | In Nadler and Tushman's typology of organizational change, which type represents incremental adjustments made 
+- iops-220 | E5.3 | understanding | Nadler & Tushman: adaptation | Under Nadler and Tushman's change framework, when a retailer makes modest, incremental tweaks to store hours a
+- iops-221 | E5.3 | understanding | Nadler & Tushman: reorientation | In Nadler and Tushman's typology, which change type involves a fundamental, strategic transformation initiated
+- iops-222 | E5.3 | understanding | Nadler & Tushman: re-creation | According to Nadler and Tushman, when a company faces an acute survival crisis and must rapidly overhaul its e
+- iops-223 | E5.3 | understanding | Hammer & Champy: business process reengineering | In Hammer and Champy's concept of Business Process Reengineering (BPR), what distinguishes BPR from routine co
+- iops-224 | E5.3 | understanding | Cummings & Worley: Total Quality Management | Which large-scale approach emphasizes ongoing, incremental quality improvements across every function, driven 
+- iops-225 | E5.3 | understanding | Cummings & Worley: downsizing vs rightsizing | How does 'rightsizing' differ in intent from simple across-the-board 'downsizing'?
+- iops-226 | E5.3 | understanding | Cummings & Worley: restructuring | When an organization reorganizes reporting relationships, merges overlapping departments, and alters spans of 
+- iops-227 | E5.3 | understanding | Cummings & Worley: mergers and acquisitions | Why do many corporate mergers and acquisitions fail to achieve projected financial gains despite sound balance
+- iops-228 | E5.3 | understanding | Cummings & Worley: culture change | Which large-scale change focuses on transforming shared values, unwritten norms, and basic assumptions about h
+- iops-229 | E5.3 | understanding | Daft: digital transformation | What defines digital transformation as a large-scale organizational change beyond simply buying new computers 
+- iops-230 | E5.3 | understanding | Daft: strategic alliances vs mergers | How does a strategic alliance differ from a full merger as a form of large-scale organizational change?
+- iops-231 | E5.3 | understanding | Daft: outsourcing as structural change | When a hospital transfers its cafeteria, laundry, and basic IT helpdesk operations to specialized external ven
+- iops-232 | E5.3 | understanding | Cummings & Worley: delayering | What is the primary goal of 'delayering' during a corporate restructuring?
+- iops-233 | E5.3 | understanding | Cummings & Worley: episodic vs continuous change | In Weick and Quinn's distinction, how does 'continuous change' differ from 'episodic change'?
+- iops-234 | E5.4 | evaluating | Cummings & Worley: four intervention classes | After an OD consultant runs a three-day human-process team-building retreat for a sales unit, interpersonal wa
+- iops-235 | E5.4 | evaluating | Cummings & Worley: implementation vs evaluation feedback | A bank invests in a new coaching program across 50 branches and measures customer satisfaction six months late
+- iops-236 | E5.4 | evaluating | Cummings & Worley: evaluating OD interventions | A retail chain pilots a new store-autonomy program in 10 Cebu stores and sees revenue rise 12 percent over six
+- iops-237 | E5.4 | evaluating | Golembiewski: alpha, beta, and gamma change | Before a leadership-transparency intervention, staff rate 'executive openness' at 4.0/5; six months after work
+- iops-238 | E5.4 | evaluating | Cummings & Worley: action research model | An OD consultant administers a hospital-wide climate survey, analyzes the data privately with the CEO, and imm
+- iops-239 | E5.4 | evaluating | Cooperrider: Appreciative Inquiry 4-D | A burned-out university faculty resists yet another 'root-cause failure audit,' so an OD facilitator uses Coop
+- iops-240 | E5.4 | evaluating | Cummings & Worley: evaluating unintended effects | A bottling plant introduces an individual speed bonus that raises hourly output by 18 percent, yet equipment b
+- iops-241 | E5.5 | applying | Kotter & Schlesinger: managing resistance to change | An Iloilo university is migrating from manual grade encoding to a cloud portal. Several veteran faculty member
+- iops-242 | E5.5 | applying | Lewin: three-step change model | Before launching a new digital procurement system, a municipal treasurer shares audit findings showing how pap
+- iops-243 | E5.5 | applying | Lewin: refreezing stage | Six months after a bank adopts agile daily huddles, branch managers update promotion criteria, onboarding chec
+- iops-244 | E5.5 | applying | Kotter: eight-step change model | To launch a hospital-wide safety overhaul, the medical director first recruits respected chief nurses, senior 
+- iops-245 | E5.5 | applying | Kotter: short-term wins | Eight months into a three-year ERP rollout, staff morale dips because employees see heavy workload without vis
+- iops-246 | E5.5 | applying | Kotter: consolidating gains and anchoring | After one successful pilot branch hits its digital-service goal, executives disband the change team and celebr
+- iops-247 | E5.5 | applying | Prosci: ADKAR model | Warehouse clerks understand why barcode scanning is needed and genuinely want the faster system to succeed, ye
+- iops-248 | E5.5 | applying | Bridges: transition model | Six weeks after a company retires its legacy billing system and before the new automated workflow stabilizes, 
+- iops-249 | E5.5 | applying | Kotter & Schlesinger: participation strategy | A logistics firm is redesigning regional dispatch routes. Headquarters lacks local traffic knowledge, and disp
+- iops-250 | E5.5 | applying | Cummings & Worley: internal vs external change agents | A hospital hires an external OD consultant rather than relying solely on an internal HR officer to mediate a s
