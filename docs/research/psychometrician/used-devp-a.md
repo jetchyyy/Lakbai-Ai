@@ -382,3 +382,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b02-023: Childhood abuse -> disrupted attachment & peer dysregulation
 - devp-b02-024: Middle childhood mastery feedback vs public ranking charts
 - devp-b02-025: Arnett feeling in-between (24yo Marco DepEd vs grad school)
+- devp-b02-026: Baumrind authoritarian parenting in adolescence -> anxious compliance/rebellion
+- devp-b02-027: Honoring valid DNR directive over conflicting relative request (88yo dementia)
+- devp-b02-028: Cross-sectional cohort educational access confounding (75yo Grade 6 vs 25yo college)
+- devp-b02-029: Bowlby separation protest (10mo Leo daycare drop-off)
+- devp-b02-030: Piaget concrete operational class inclusion (5 roses + 3 daisies)
+- devp-b02-031: 12-month milestones (pointing, first words, first steps)
+- devp-b02-032: 18-24 month language (vocabulary spurt & two-word 'More milk')
+- devp-b02-033: Evolutionary developmental function of newborn crying (proximity-promoting)
+- devp-b02-034: Prenatal malnutrition (neural proliferation) vs childhood poverty (cumulative stress)
+- devp-b02-035: Adolescent evening media (melatonin suppression + peer arousal)
+- devp-b02-036: Freud rationalization (19yo Carlo 'varsity is a waste of time')
+- devp-b02-037: Bronfenbrenner chronosystem (parental migration at age 3 vs 14)
+- devp-b02-038: Worden Task 3 adjusting to world without deceased
+- devp-b02-039: Freud oral fixation (30yo pen chewing, smoking, passive dependency)
+- devp-b02-040: Kohlberg Stage 1 fine avoidance vs Stage 4 traffic-law social order
+- devp-b02-041: Age children grasp death components (~7 years, Papalia/Santrock)
+- devp-b02-042: Parten solitary play definition
+- devp-b02-043: 12-month milestones (Nina pulls up, waves bye-bye, 'mama')
+- devp-b02-044: Maternal preeclampsia (31w hypertension + proteinuria)
+- devp-b02-045: Correlational design (screen hours vs sleep r = -0.42)
+- devp-b02-046: Havighurst early childhood right vs wrong -> groundwork for conscience
+- devp-b02-047: Havighurst middle childhood conscience vs adolescent ethical system (Paolo & Mara)
+- devp-b02-048: Marcia identity diffusion (21yo Miguel drifting retail gigs)
+- devp-b02-049: MZ twin depression discordance via nonshared env & epigenetics
+- devp-b02-050: Bronfenbrenner mesosystem (grandparents & daycare teacher toilet training)
