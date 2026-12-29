@@ -2,6 +2,15 @@
 
 *Written 2026-12-29. Writers: do not build an item on anything here until it is settled, unless the item names the source or author.*
 
+## Where a reviewer's time matters most (2026-12-30)
+Every question was solved without the key by a second AI agent; none was checked by a license holder or against an opened textbook or DSM. In order:
+1. `psas` ethics items (topic "Ethics and standards of practice"): do the keys match current practice and the 2017 code?
+2. `abnp` disorder items: durations, symptom counts and age limits against the DSM.
+3. Items 1, 2, 15, 26 and 32 below: code of ethics version, who may give ability tests, DSM edition, the "4 business elements", choices per item.
+4. `psas` test table facts: editions, ages, item counts.
+5. `devp`: Havighurst wording and ages.
+Practice questions are in `src/data/quizzes/{devp,abnp,iops,psas}.json`, mock boards in `src/data/mockBoards/pmle/`.
+
 ## How the notes were sourced (read first)
 - `laws.md`: RA 10029, its IRR, the 2017 code, RA 11036 and RA 10173 were opened and read. The IRR 10029 and the code are scans read by OCR; check quoted wording against the PDFs before quoting it. The RA 11036 IRR came from legaldex.com, not an official site.
 - `psas.md`, `abnp.md`, `devp.md`, `iops.md`: `[T]` facts are textbook consensus written from the researcher's knowledge. **No textbook or DSM manual was opened.** A reviewer should spot-check, especially numbers (durations, criteria counts, test ages, item counts, edition years).

@@ -1,6 +1,6 @@
 # Psychometrician (`pmle`) track: design and plan
 
-Date: 2026-12-29. Status: approved 2026-12-29 ("build it"), being built. Exam facts, sources and the full blueprint: `docs/research/psychometrician/overview.md`.
+Date: 2026-12-29. Status: built 2026-12-30, not pushed or deployed; flag off until the owner opens it. Exam facts, sources and the full blueprint: `docs/research/psychometrician/overview.md`.
 
 ## 1. Why
 
