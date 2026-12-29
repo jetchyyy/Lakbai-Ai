@@ -65,8 +65,38 @@
 - psas-063: wrong coefficient for Likert items
 - psas-064: require alternate forms for retesting
 - psas-065: contaminated validity coefficient
+- psas-066: raw to T score
+- psas-067: reverse conversion T to raw
+- psas-068: percent below +2 SD
+- psas-069: count above +1 SD
 - psas-070: lower limit of 95% CI around obtained score
+- psas-071: width of 99% CI
+- psas-072: SED from two reliabilities
+- psas-073: minimum reliable difference
+- psas-074: compute SEM
+- psas-075: standard error of estimate
+- psas-076: z to stanine
+- psas-077: T to sten
+- psas-078: z to NCE
+- psas-079: 500-scale to IQ scale
+- psas-080: reverse IQ-scale to raw
+- psas-081: percentile rank with ties
+- psas-082: estimated true score
+- psas-083: ratio IQ computation
+- psas-084: solve for SD from T score
 - psas-085: raw score to standard score (mean 100, SD 15), below the mean
+- psas-086: relative standing across subjects (table)
+- psas-087: judge a profile difference with SED
+- psas-088: raw cutoff for top 16 percent
+- psas-089: weighted composite of z scores
+- psas-090: unequal units of percentile gains
+- psas-091: mastery standard overrides percentile
+- psas-092: count above T 70
+- psas-093: average of two standard scores
+- psas-094: narrowing of CI with higher reliability
+- psas-095: solve for mean from z
+- psas-096: reliability of a difference score
+- psas-097: raw to scaled score
 - psas-101: positive predictive value at a low base rate
 - psas-110: equal slopes, different intercepts: under- and over-prediction
 - psas-125: distractor favored by upper group, negative D: check the key (table)

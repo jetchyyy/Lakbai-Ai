@@ -109,3 +109,109 @@ def psas_060():
 def psas_062():
     r, n = 0.50, 3
     return n * r / (1 + (n - 1) * r)
+
+
+def psas_066():
+    return 50 + 10 * (39 - 30) / 6
+
+
+def psas_067():
+    return 80 + 10 * (38 - 50) / 10
+
+
+def psas_068():
+    return 50 + 95 / 2
+
+
+def psas_069():
+    return 500 * (1 - 0.68) / 2
+
+
+def psas_071():
+    return 2 * 2.58 * 15 * math.sqrt(1 - 0.96)
+
+
+def psas_072():
+    return 10 * math.sqrt(2 - 0.91 - 0.84)
+
+
+def psas_073():
+    return 1.96 * math.sqrt(3 ** 2 + 4 ** 2)
+
+
+def psas_074():
+    return 8 * math.sqrt(1 - 0.75)
+
+
+def psas_075():
+    return 0.50 * math.sqrt(1 - 0.60 ** 2)
+
+
+def psas_076():
+    return round(5 + 2 * 0.90)
+
+
+def psas_077():
+    return 5.5 + 2 * (65 - 50) / 10
+
+
+def psas_078():
+    return 50 + 21.06 * 1
+
+
+def psas_079():
+    return 100 + 15 * (630 - 500) / 100
+
+
+def psas_080():
+    return 24 + 6 * (130 - 100) / 15
+
+
+def psas_081():
+    below, tied, total = 42, 6, 60
+    return 100 * (below + tied / 2) / total
+
+
+def psas_082():
+    return 100 + 0.80 * (130 - 100)
+
+
+def psas_083():
+    return 10 / 8 * 100
+
+
+def psas_084():
+    return (68 - 50) / ((65 - 50) / 10)
+
+
+def psas_088():
+    return 42 + 1 * 7
+
+
+def psas_089():
+    return 50 + 10 * (0.30 * 1.00 + 0.70 * -0.50)
+
+
+def psas_092():
+    return 2000 * 0.025
+
+
+def psas_093():
+    return 50 + 10 * ((66 - 60) / 4 + (45 - 50) / 10) / 2
+
+
+def psas_094():
+    return 2 * 1.96 * 10 * (math.sqrt(1 - 0.75) - math.sqrt(1 - 0.91))
+
+
+def psas_095():
+    return 57 - (-0.50) * 6
+
+
+def psas_096():
+    r1, r2, r12 = 0.90, 0.80, 0.60
+    return ((r1 + r2) / 2 - r12) / (1 - r12)
+
+
+def psas_097():
+    return 10 + 3 * (31 - 23) / 4
