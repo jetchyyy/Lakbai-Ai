@@ -165,6 +165,28 @@
 - `psas-367`: Ceiling effect on 50-item placement math test (85% scoring 47-50)
 - `psas-368`: Floor effect in preschool screening (half scoring 0-1)
 - `psas-369`: VCI 116 vs PSI 78 scatter with pencil breaks and eye fatigue during timed tasks
+- `psas-370`: High infrequency (F) with normal inconsistency during marital crisis
+- `psas-371`: Hiring L-scale T=72 (faking good) masking later missed deadlines
+- `psas-372`: Shared 17-True/18-False run across 15 applicants indicating leaked-key coaching
+- `psas-373`: 5th to 60th percentile jump from noisy hallway to quiet room + parallel form
+- `psas-374`: Oral reading inflated vs computer test (Rosenthal examiner expectancy)
+- `psas-375`: Rater A (mean 4.4, SD 0.3) vs Rater B (mean 2.8, SD 0.9), r=.85 (leniency + range restriction)
+- `psas-376`: Unproctored online hiring test lacking identity verification and item security
+- `psas-377`: Adapting individual inventory to group classroom without equivalence study
+- `psas-378`: Untested Bisaya translation of career interest inventory (exploratory only)
+- `psas-379`: Encrypted video tele-assessment utility when privacy, audio, and limits documented
+- `psas-380`: Forensic personality testing in noisy holding room with guards nearby
+- `psas-381`: Reusing 3-year-old personality profile for new managerial role (Code VII-D)
+- `psas-382`: Non-equivalent room conditions (AC morning vs hot gym afternoon after queue)
+- `psas-383`: Inpatient tested 1 hour after sedating medication (validity caveats / defer)
+- `psas-384`: Unnormed Filipino version scored against English hiring cutoffs
+- `psas-385`: Verbal comprehension subtest interpreted via sign language on hearing norms
 - `psas-386`: PRBP Res. No. 11, s. 2017 four general ethical principles vs APA five principles
+- `psas-387`: RA 10029 Sec. 3(d) psychometrician scope (objective/structured personality under supervision)
+- `psas-388`: Code Sec. VII-B three exceptions to prior informed consent in assessment
+- `psas-389`: Code Sec. IV-E / VII-F definition of protected test data
+- `psas-390`: RA 10173 Sec. 3(l) / Sec. 13 test results as sensitive personal information
+- `psas-391`: RA 10029 Sec. 30 privileged communication covering psychometricians and staff
+- `psas-392`: Code Sec. I-B resolving unresolvable conflict between ethics code and law (follow law)
 - `psas-410`: Parents requesting raw answer sheets for tutor: decline raw data, explain findings in plain language
 - `psas-441`: Psychometrician signing/releasing report without supervising psychologist signature (RA 10029 / IRR Sec. 3(d))
