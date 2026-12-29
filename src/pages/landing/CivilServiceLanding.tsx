@@ -104,6 +104,10 @@ const PROMISES = [
   { icon: Gift, text: 'Free plan to start, and one Pro plan covers every track' },
 ] as const;
 
+const START_Q = 'Can I start reviewing now?';
+const START_OPEN =
+  'Yes. Create a free account and pick Professional or Subprofessional. Mock Board 1 is free, and Pro opens Boards 2 and 3.';
+
 const FAQ: { q: string; a: string }[] = [
   {
     q: 'What is the reported format of the Civil Service Exam?',
@@ -122,7 +126,7 @@ const FAQ: { q: string; a: string }[] = [
     a: 'No. Calculators are not allowed during the Civil Service Exam. Our numerical explanations teach the hand and mental methods you can use on exam day.',
   },
   {
-    q: 'Can I start reviewing now?',
+    q: START_Q,
     a: 'Not yet. Content is still being written and checked. Join the waitlist and we will email you when the Civil Service Exam reviewer opens.',
   },
 ];
@@ -256,12 +260,14 @@ export const CivilServiceLanding: React.FC = () => {
 
       <section id="features" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <SectionHead eyebrow="What's inside" title="Built for hand math, data charts and both languages" tight />
-        <Reveal delay={0.08}>
-          <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
-            Items marked Soon are still being written or checked.
-          </p>
-        </Reveal>
-        <FeatureGrid features={FEATURES} />
+        {!open && (
+          <Reveal delay={0.08}>
+            <p className="mb-6 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+              Items marked Soon are still being written or checked.
+            </p>
+          </Reveal>
+        )}
+        <FeatureGrid features={open ? FEATURES.map((f) => ({ ...f, soon: false })) : FEATURES} />
       </section>
 
       <section id="mock-exams" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
@@ -353,7 +359,7 @@ export const CivilServiceLanding: React.FC = () => {
 
       <section id="faq" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 pt-12 pb-10">
         <SectionHead eyebrow="FAQ" title="Questions & answers" />
-        <FaqList items={FAQ} />
+        <FaqList items={open ? FAQ.map((f) => (f.q === START_Q ? { ...f, a: START_OPEN } : f)) : FAQ} />
         <p className="mt-8 max-w-3xl text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
           Lakbai AI is an independent reviewer and is not affiliated with the Civil Service Commission. Check csc.gov.ph for official announcements.
         </p>
