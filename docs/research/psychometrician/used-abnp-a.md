@@ -540,7 +540,7 @@ One line per item: id (competency): start of the stem -> keyed answer.
 - abnp-b03-086 (B1.12): …ll has mild odd beliefs. If signs continue for another month, what would the label become? -> Schizophrenia
 - abnp-b03-087 (B1.12): …nd keeping friends. What feature makes delusional disorder more likely than schizophrenia? -> Functioning is preserved apart from the effects of the belief
 - abnp-b03-088 (B1.10): What is the usual sequence of feelings in kleptomania around a theft? -> Rising tension before, then pleasure or relief during the act
-- abnp-b03-089 (B1.6): … remitted for six months, then low mood again. Which course specifier concept is involved? -> The persistent disorder must be judged on gaps longer than two months
+- abnp-b03-089 (B1.6): …ersistent depressive disorder running since the first low period. What is wrong with this? -> The six symptom-free months break the run, which allows no gap over two months
 - abnp-b03-090 (B1.11): …not finish a report for fear of small errors. She sees this as high standards. Which fits? -> Obsessive-compulsive personality disorder
 - abnp-b03-091 (B1.2): …for two months, affecting her commute. A trainee writes "PTSD." What is the best analysis? -> The event lacks the severity required, so another label should be weighed
 - abnp-b03-092 (B1.9): …k driving in a year and keeps drinking despite family conflict. Which analysis fits DSM-5? -> Criteria can be met even though he does not drink every day
