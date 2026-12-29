@@ -61,3 +61,13 @@ def pcol_b03_022():
     import math
     test, reference, se, t = 8.8, 10.0, 0.060, 1.717
     return math.exp(math.log(test / reference) - t * se) * 100
+
+
+def pcol_b03_031():
+    weight, dose, mg, ml = 70, 0.1, 4, 250
+    return dose * weight * 60 / (mg * 1000 / ml)
+
+
+def pcol_b03_038():
+    required, last_dose, now = 24, 22, 7
+    return required - (now - last_dose) % 24
