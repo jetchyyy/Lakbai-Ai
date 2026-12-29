@@ -1,0 +1,554 @@
+# Used ideas: abnp-a and boards
+
+One line per item: id (competency): start of the stem -> keyed answer.
+
+- abnp-001 (A1.1): … refers to behavior that differs markedly from a society's ideas about proper functioning? -> Deviance
+- abnp-002 (A1.1): …to behavior that interferes with a person's ability to work, study or care for themselves? -> Dysfunction
+- abnp-003 (A1.1): …identifying a person whose intellectual ability is far above that of almost everyone else? -> Statistical infrequency
+- abnp-004 (A1.1): …s the term for the number of new cases of a disorder that appear during a specific period? -> Incidence
+- abnp-005 (A1.1): What is the term for the anticipated course and likely outcome of a disorder? -> Prognosis
+- abnp-006 (A1.1): …a psychological dysfunction associated with distress or impairment and a response that is: -> Not typical or culturally expected
+- abnp-007 (A1.1): …SM-5 definition of mental disorder, which of these does NOT by itself count as a disorder? -> A conflict that is mainly between a person and society
+- abnp-008 (A1.1): What is the term for the presence of two or more disorders in the same person? -> Comorbidity
+- abnp-009 (A1.1): …ormality is met when a person's own feelings of anguish or suffering are the main concern? -> Personal distress
+- abnp-010 (A1.2): …res for her grandchildren and joins the prayers for him. Which judgment is best supported? -> It is an expected grief response in her culture and does not by itself indicate a disorder
+- abnp-011 (A1.2): …lf afterward, and neighbors value her role. What is the best judgment about this behavior? -> It is culturally sanctioned and, on these facts, not a sign of disorder
+- abnp-012 (A1.2): …nts behave unusually. Whose behavior gives the strongest reason for a clinical evaluation? -> One who stopped bathing and attending class for a month and seems frightened
+- abnp-013 (A1.2): …w checks twice for a few days, and leaves on time. Which reasoning about this is soundest? -> It is a proportionate reaction to a recent event and does not impair him
+- abnp-014 (A1.2): …ing and an adult's nightly bedwetting are equally unusual. What should guide the judgment? -> What is expected at each person's developmental level
+- abnp-015 (A1.2): …the HR manager. Colleagues call this pathological shyness. Which response is the best one? -> Check the cultural norm and whether the trait causes distress or impairment
+- abnp-016 (B1.1): … exercising to avoid them. Medical tests are normal. Which diagnosis does this illustrate? -> Panic disorder
+- abnp-017 (B1.1): …sleeps poorly on most nights. He has had no sudden attacks of fear. Which example is this? -> Generalized anxiety disorder
+- abnp-018 (B1.1): Which of these cases best illustrates agoraphobia? -> A woman avoids buses, malls and queues for a year, fearing she could not get out if she felt ill
+- abnp-019 (B1.1): …sts are normal and the child knows the language of instruction. What does this illustrate? -> Selective mutism
+- abnp-020 (B1.1): …n to her mother. She plays happily when her mother is home. Which disorder is illustrated? -> Separation anxiety disorder
+- abnp-021 (B1.1): …oing both alone. He wants to join them but dreads it. Which disorder does this illustrate? -> Social anxiety disorder
+- abnp-022 (B1.1): …eeded blood tests. He is otherwise calm and fears nothing else. What does this illustrate? -> Specific phobia
+- abnp-023 (B1.1): …eat intolerance. Before an anxiety disorder is considered, what should be ruled out first? -> A thyroid or other medical condition
+- abnp-024 (B1.1): Which of these is the clearest example of an unexpected panic attack? -> Sudden terror and palpitations while calmly watching a familiar TV show
+- abnp-025 (B1.1): …se with no one to help. She has never had a full panic attack. Which statement is correct? -> Agoraphobia can be diagnosed even though she has had no panic attacks
+- abnp-026 (B1.1): …tern most clearly shows generalized anxiety disorder rather than illness anxiety disorder? -> Uncontrolled worry that shifts among work, money, family and health
+- abnp-027 (B1.1): …does not change her behavior or worry about further attacks. What is the best description? -> Expected panic attacks, which alone do not make up panic disorder
+- abnp-028 (B1.2): …tently sad and still enjoys family life and weekend basketball. Which diagnosis fits best? -> Adjustment disorder
+- abnp-029 (B1.2): …. He cannot work. Which fact most clearly rules out posttraumatic stress disorder for now? -> The symptoms have lasted only ten days since the event
+- abnp-030 (B1.2): …thlessness, fatigue and trouble concentrating. What best separates their likely diagnoses? -> Whether the full criteria for a major depressive episode are met
+- abnp-031 (B1.2): …stress disorder because nothing happened to the responder. Which flaw is in this argument? -> Repeated professional exposure to aversive details of trauma can qualify
+- abnp-032 (B1.2): …o unfamiliar adults' laps. Which feature separates this from reactive attachment disorder? -> The child is overly familiar with strangers rather than emotionally withdrawn
+- abnp-033 (B1.2): …, self-blame and hypervigilance that now meet all criteria. How should this be understood? -> Posttraumatic stress disorder with delayed expression
+- abnp-034 (B1.2): …e does not have the broad low mood or anhedonia of depression. Under DSM-5-TR, which fits? -> Prolonged grief disorder
+- abnp-035 (B1.2): …ns his job. A trainee writes "posttraumatic stress disorder." What is the best correction? -> The event and symptoms fit better with an adjustment reaction
+- abnp-036 (B1.2): … be established to choose between acute stress disorder and posttraumatic stress disorder? -> How long the symptoms have now persisted since the event
+- abnp-037 (B1.2): …heavy debt and collection calls, continue. Does this duration exclude adjustment disorder? -> No, since the stressor's consequences have not yet ended
+- abnp-038 (B1.3): … ritual. Which feature best separates this from obsessive-compulsive personality disorder? -> She has unwanted intrusive fears that she finds distressing and senseless
+- abnp-039 (B1.3): …al. He eats normally and has no concern about weight. What is the most fitting conclusion? -> Body dysmorphic disorder, as the focus is a perceived flaw in appearance
+- abnp-040 (B1.3): …es great distress because the person believes it may be needed. Which reasoning is flawed? -> "This is collecting, since the person keeps the items on purpose."
+- abnp-041 (B1.3): …She pulls while studying, not to correct how she looks. Which diagnosis is best supported? -> Trichotillomania
+- abnp-042 (B1.3): …ls, that officials are poisoning her water. What best separates the first from the second? -> The first performs repetitive acts meant to neutralize an intrusive thought
+- abnp-043 (B1.3): …ss. A parent suspects obsessive-compulsive disorder. Which point argues most against that? -> The movement is not done to reduce anxiety or to prevent a feared event
+- abnp-044 (B1.3): …wash, and sees nothing excessive in it. Under DSM-5, how should this affect the diagnosis? -> Obsessive-compulsive disorder may still apply, with the absent-insight specifier
+- abnp-045 (B1.3): …trying. Which further finding would point away from excoriation disorder as the diagnosis? -> She picks to remove insects she firmly believes are under her skin
+- abnp-046 (B1.3): …stion is most useful for telling obsessive-compulsive disorder apart from a careful habit? -> Do the checks take much time, cause distress or disrupt your life?
+- abnp-047 (B1.3): … fixed ritual. Why is body dysmorphic disorder not the better label for the thigh concern? -> The concern is about body fat and weight within an eating disorder picture
+- abnp-048 (B1.4): Which statement best explains somatic symptom disorder under DSM-5? -> Distressing bodily symptoms come with excessive thoughts, worry or time spent on them
+- abnp-049 (B1.4): What chiefly distinguishes factitious disorder from malingering? -> In factitious disorder, deception occurs without an obvious external reward
+- abnp-050 (B1.4): Which best explains functional neurological symptom (conversion) disorder? -> Movement or sensation is altered in ways incompatible with known neurological disease
+- abnp-051 (B1.4): …his condition, which brings repeated attacks. Which category does this pattern illustrate? -> Psychological factors affecting other medical conditions
+- abnp-052 (B1.4): In illness anxiety disorder, what are the somatic symptoms usually like? -> Absent or only mild, while the worry about illness is intense
+- abnp-053 (B1.4): …ts unexplained illness, seeking no money or other outside benefit. How is this classified? -> Factitious disorder imposed on another, diagnosed in the parent
+- abnp-054 (B1.4): …is a normal medical work-up, taken alone, not enough to diagnose somatic symptom disorder? -> The disorder depends on excessive thoughts, feelings and behaviors about symptoms
+- abnp-055 (B1.4): How are the older labels "hypochondriasis" and "somatization disorder" treated in DSM-5? -> They were dropped, and their cases fall under newer somatic-related diagnoses
+- abnp-056 (B1.4): …nd she is not faking. She seems oddly unconcerned. How should the unconcern be understood? -> It may occur, but it is neither required nor enough for the diagnosis
+- abnp-057 (B1.4): Which phrase best captures the two care-related types of illness anxiety disorder? -> Care-seeking and care-avoidant
+- abnp-058 (B1.5): …attacks of fear, and medical and drug tests are clear. Which conclusion is best supported? -> Depersonalization/derealization disorder, since she knows the experiences are not literally true
+- abnp-059 (B1.5): … and the loss began after a severe financial disaster. Which conclusion is best supported? -> Dissociative amnesia with dissociative fugue
+- abnp-060 (B1.5): …n at home and is more outgoing at parties. What is the best evaluation of this conclusion? -> Weak, since it shows neither distinct personality states nor memory gaps
+- abnp-061 (B1.5): …is head and was briefly unconscious, nor the hour before it. Which conclusion is soundest? -> A head injury explanation must be considered before dissociative amnesia
+- abnp-062 (B1.5): …estion and cultural scripts shape it. Which stance is most defensible for a report-writer? -> Both accounts are debated, so neither should be stated as settled fact
+- abnp-063 (B1.5): …ons. Which finding most strongly favors dissociative identity disorder over schizophrenia? -> Recurrent memory gaps together with shifts in identity that others observe
+- abnp-064 (B1.5): …ich report gives the best reason NOT to diagnose depersonalization/derealization disorder? -> The person is convinced that the world around them has truly become a stage set
+- abnp-065 (B1.6): …had a distinct period of elated mood or reduced need for sleep. Which diagnosis fits best? -> Disruptive mood dysregulation disorder
+- abnp-066 (B1.6): …She has never had a period of unusually high energy. Which diagnosis does this illustrate? -> Major depressive disorder
+- abnp-067 (B1.6): Which example best illustrates premenstrual dysphoric disorder? -> Marked irritability and low mood in the week before most periods that lift soon after onset
+- abnp-068 (B1.6): …omnia even while the baby sleeps, guilt and poor concentration. How is this best recorded? -> Major depressive disorder with peripartum onset
+- abnp-069 (B1.6): …veral years, with oversleeping and carbohydrate craving. Which specifier illustrates this? -> With seasonal pattern
+- abnp-070 (B1.6): Which client illustrates a depressive episode "with melancholic features"? -> One who finds no pleasure in anything, wakes very early and feels worst each morning
+- abnp-071 (B1.6): …impairment. He also had a past major depressive episode. Which diagnosis is now indicated? -> Bipolar II disorder
+- abnp-072 (B1.6): …ts well and thinks clearly, but her class attendance has slipped. Which illustration fits? -> Adjustment disorder with depressed mood
+- abnp-073 (B1.6): …sm. The mood lifts as thyroid treatment takes effect. Which category does this illustrate? -> Depressive disorder due to another medical condition
+- abnp-074 (B1.6): …ajor depressive episode or manic period has occurred. Which disorder does this illustrate? -> Persistent depressive disorder
+- abnp-075 (B1.6): …hared memories, goes to work and keeps his sense of self-worth. What does this illustrate? -> An expected grief reaction rather than a depressive disorder
+- abnp-076 (B1.6): Which case illustrates a depressive episode with psychotic features? -> A woman in a deep depression who is certain her organs have rotted as punishment
+- abnp-077 (B1.6): …ria for a major depressive episode, which never fully cleared. How does DSM-5 handle this? -> Persistent depressive disorder can be diagnosed with the major episode noted as a specifier
+- abnp-078 (B1.6): …in a child's history most clearly points away from disruptive mood dysregulation disorder? -> A week-long spell of elation with little sleep and grandiose plans
+- abnp-079 (B1.6): …verely depressed; the mood cleared after the drug was tapered. Which illustration applies? -> Substance/medication-induced depressive disorder
+- abnp-080 (B1.6): Which pattern illustrates a depressive episode "with atypical features"? -> Mood lifts with good events, plus oversleeping, overeating and sensitivity to rejection
+- abnp-081 (B1.6): …antrums disruptive mood dysregulation disorder. What is the clearest reason this is wrong? -> The diagnosis should not be first made before the age of six
+- abnp-082 (B1.7): Which statement correctly explains how a sleep terror differs from a nightmare? -> After a sleep terror the person is confused and recalls little, but after a nightmare is alert and recalls the dream
+- abnp-083 (B1.7): What chiefly separates anorexia nervosa, binge-eating/purging type, from bulimia nervosa? -> Body weight is significantly low in anorexia but usually not in bulimia
+- abnp-084 (B1.7): Why is binge-eating disorder not the same as bulimia nervosa? -> It lacks the regular compensatory behaviors that follow binges in bulimia
+- abnp-085 (B1.7): Which best describes avoidant/restrictive food intake disorder? -> Limited intake that harms nutrition or functioning without distorted body image
+- abnp-086 (B1.7): How is insomnia disorder best distinguished from ordinary short-term sleeplessness? -> It occurs at least three nights a week for three months despite chance to sleep
+- abnp-087 (B1.7): What does cataplexy, a feature of some narcolepsy, refer to? -> Sudden loss of muscle tone, often set off by laughter or strong emotion
+- abnp-088 (B1.7): Which statement correctly describes rapid eye movement sleep behavior disorder? -> Muscle paralysis normal to dreaming is lost, so the sleeper acts out dreams
+- abnp-089 (B1.7): …son with anorexia nervosa have normal periods and still receive the diagnosis under DSM-5? -> Loss of menstruation was removed as a requirement for the diagnosis
+- abnp-090 (B1.8): …ionship are unaffected, and no one is harmed or non-consenting. What is the best judgment? -> An atypical interest is present, but no paraphilic disorder
+- abnp-091 (B1.8): …d working double shifts. What is the best conclusion about a sexual dysfunction diagnosis? -> Premature, since it is brief and better explained by present stressors
+- abnp-092 (B1.8): Which person's situation best meets the DSM-5 basis for gender dysphoria? -> An adult with a year of marked incongruence with assigned gender and clear distress
+- abnp-093 (B1.8): …e medicine was prescribed. Before a sexual dysfunction is named, which step is most sound? -> Check whether the medicine accounts for the difficulty
+- abnp-094 (B1.8): …nt "disordered" solely because the client is transgender. What is the strongest objection? -> The diagnosis concerns distress or impairment, not identity itself
+- abnp-095 (B1.9): … is delayed, but takes them as directed with no other problems. Which analysis is correct? -> These two signs do not count toward a use disorder in supervised treatment
+- abnp-096 (B1.9): …vings, and keeps drinking despite fights with his family. How is severity best classified? -> Moderate, since four criteria are met
+- abnp-097 (B1.9): …tremors, sweating, anxiety and insomnia. Which distinction explains what is happening now? -> These are withdrawal symptoms, which differ from intoxication and use disorder
+- abnp-098 (B1.9): …nd become restless when she tries to stop. No drug is involved. Which analysis fits DSM-5? -> Gambling disorder, classed with substance-related and addictive disorders
+- abnp-099 (B1.9): Why was DSM-IV's separation of substance "abuse" and "dependence" replaced in DSM-5? -> The criteria were combined into one disorder graded by severity
+- abnp-100 (B1.10): …h statement best explains how conduct disorder differs from oppositional defiant disorder? -> Conduct disorder violates others' rights or major rules, going beyond defiance
+- abnp-101 (B1.10): What best explains the pattern in intermittent explosive disorder? -> Impulsive aggressive outbursts that are far out of proportion to the trigger
+- abnp-102 (B1.10): How does kleptomania differ from ordinary shoplifting? -> The items are not needed and the urge to take them is repeatedly not resisted
+- abnp-103 (B1.10): Which set of features explains pyromania, as distinct from arson for gain? -> Deliberate fire setting with tension before and relief after, not for any gain
+- abnp-104 (B1.10): What does the specifier "with limited prosocial emotions" describe in conduct disorder? -> Little remorse or empathy, unconcern about performance and shallow affect
+- abnp-105 (B1.10): …d of the history before antisocial personality disorder can be diagnosed in a 25-year-old? -> Evidence of conduct disorder with onset before age fifteen
+- abnp-106 (B1.10): Why is oppositional defiant disorder not diagnosed for a toddler's occasional refusals? -> The behavior must persist at least six months and exceed what is developmentally usual
+- abnp-107 (B1.11): … work, with relatives and in dating. Which personality disorder does this best illustrate? -> Avoidant
+- abnp-108 (B1.11): …s no fixed false belief or hallucination. Which personality disorder does this illustrate? -> Paranoid
+- abnp-109 (B1.11): …s no close friends and wants none, and shows flat, detached manner. Which pattern is this? -> Schizoid
+- abnp-110 (B1.11): … when he knows them. He has no sustained psychotic episode. Which disorder is illustrated? -> Schizotypal personality disorder
+- abnp-111 (B1.11): …s caught stealing and vandalizing repeatedly. He is now 28. Which disorder is illustrated? -> Antisocial
+- abnp-112 (B1.11): …essly and has repeatedly hurt herself after quarrels. Which disorder does this illustrate? -> Borderline
+- abnp-113 (B1.11): … draw eyes and describes new acquaintances as dear friends. Which disorder is illustrated? -> Histrionic
+- abnp-114 (B1.11): …eagues and cannot see why his team is upset by his demands. Which disorder is illustrated? -> Narcissistic
+- abnp-115 (B1.11): …ess alone and rushes into a new relationship when one ends. Which disorder is illustrated? -> Dependent
+- abnp-116 (B1.11): …abits as virtues. There are no unwanted intrusive thoughts. Which disorder is illustrated? -> Obsessive-compulsive personality disorder
+- abnp-117 (B1.11): …sent across settings and not explained by a developmental stage. What follows under DSM-5? -> A personality disorder may be diagnosed, since the pattern has lasted a year
+- abnp-118 (B1.11): Which case illustrates Cluster C rather than Cluster A or B? -> A clerk who stays in the background because she is sure she will be ridiculed
+- abnp-119 (B1.12): …ief continued for two months. Medical and drug tests are clear. Which diagnosis fits best? -> Schizoaffective disorder, depressive type
+- abnp-120 (B1.12): …fully back to her usual functioning. Drug tests were clear. Which disorder is illustrated? -> Brief psychotic disorder
+- abnp-121 (B1.12): … is involved, and the problem began only three months ago. What is the best current label? -> Schizophreniform disorder
+- abnp-122 (B1.12): …r money as before, and has no hallucinations or odd speech. Which disorder is illustrated? -> Delusional disorder, erotomanic type
+- abnp-123 (B1.12): Which of these is a negative symptom of schizophrenia? -> Markedly reduced drive to start and keep up activities
+- abnp-124 (B1.12): …for years, she has had no psychotic symptoms at all. Which diagnosis does this illustrate? -> Major depressive disorder with psychotic features
+- abnp-125 (B1.12): …wed an active phase with delusions that has since faded. Which phase does this illustrate? -> Residual phase
+- abnp-126 (B1.12): …lant use, and they cleared within days of stopping. Which explanation is best illustrated? -> Substance-induced psychotic disorder
+- abnp-127 (B1.12): …k, resists being moved and sometimes repeats others' words. How is this pattern described? -> Catatonia
+- abnp-128 (B1.12): … thoughts are broadcast. No mood episode or drug is involved. Which label is most fitting? -> Schizophrenia, with a prodrome before the active phase
+- abnp-129 (B1.12): How does DSM-5 handle the old schizophrenia subtypes such as paranoid and disorganized? -> They were removed, and symptom severity can be rated instead
+- abnp-130 (B1.12): Which example illustrates disorganized speech? -> "The jeepney is red, so tomorrow the moon pays rent on Tuesday's shoes."
+- abnp-131 (B1.13): In intellectual developmental disorder, severity levels are based mainly on: -> Adaptive functioning
+- abnp-132 (B1.13): …rder requires several motor tics and at least one vocal tic, present for more than a year? -> Tourette's disorder
+- abnp-133 (B1.13): Before what age must several ADHD symptoms have been present under DSM-5? -> 12 years
+- abnp-134 (B1.13): What are the two core domains of autism spectrum disorder in DSM-5? -> Social-communication deficits and restricted, repetitive behavior
+- abnp-135 (B1.13): …ty learning academic skills such as reading or arithmetic despite targeted help is called: -> Specific learning disorder
+- abnp-136 (B1.13): …developmental milestones but cannot yet be reliably assessed for intellectual functioning? -> Global developmental delay
+- abnp-137 (B1.14): …der develops over hours to days and fluctuates, mainly disturbing attention and awareness? -> Delirium
+- abnp-138 (B1.14): What distinguishes major from mild neurocognitive disorder? -> Whether cognitive decline interferes with independence in daily activities
+- abnp-139 (B1.14): …r typically shows fluctuating cognition, recurrent visual hallucinations and parkinsonism? -> Lewy body disease
+- abnp-140 (B1.14): Which cognitive domain is NOT one of the six listed for neurocognitive disorders in DSM-5? -> Emotional intelligence
+- abnp-141 (C1.1): …hrenia, the other has it about half the time. What is the soundest reading of this result? -> Genes raise risk strongly, but nonshared factors must also play a part
+- abnp-142 (C1.1): …ain population. A client with the disorder asks what this means. Which answer is accurate? -> About 60% of differences between people in that group relate to genes
+- abnp-143 (C1.1): …doptees, even when raised by non-drinking families. What does this design best illustrate? -> A genetic contribution separated from the rearing environment
+- abnp-144 (C1.1): Why do most researchers describe common mental disorders as polygenic? -> Many genes of small effect together shape the level of risk
+- abnp-145 (C1.1): …public. A student concludes this alone proves a genetic cause. Why is the conclusion weak? -> Family members share environments as well as genes
+- abnp-146 (C1.1): …cordance of 30% in identical and 12% in fraternal pairs. What do these figures illustrate? -> Genetic influence, with room for environmental causes
+- abnp-147 (C1.1): In a child with fragile X syndrome, intellectual disability arises mainly from: -> A change in a single gene on the X chromosome
+- abnp-148 (C1.1): …ariants for schizophrenia also raise risk for bipolar disorder. What does this illustrate? -> Genetic overlap across disorders, not one gene per disorder
+- abnp-149 (C1.1): …her own risk is higher than average but far from certain. What principle is being applied? -> Genes confer vulnerability, not an inevitable outcome
+- abnp-150 (C1.2): … dopamine receptors reduce hallucinations. Which hypothesis does this observation support? -> The dopamine hypothesis of positive psychotic symptoms
+- abnp-151 (C1.2): … fear response to a structure that quickly detects threat. Which structure is illustrated? -> Amygdala
+- abnp-152 (C1.2): …stress leads to sustained cortisol release through a hormone system. Which system is this? -> Hypothalamic-pituitary-adrenal axis
+- abnp-153 (C1.2): …ory neurotransmitter rapidly calms an anxious patient. Which neurotransmitter is involved? -> GABA
+- abnp-154 (C1.2): …vere difficulty forming new memories. Which brain structure is most likely involved early? -> Hippocampus
+- abnp-155 (C1.2): …man blurts insults and takes rash risks. Which brain function has most likely been harmed? -> Prefrontal control of impulses and judgment
+- abnp-156 (C1.2): …ads that depression is "simply a serotonin imbalance." Which comment is the most accurate? -> It oversimplifies, since many systems and causes are involved
+- abnp-157 (C1.2): … rituals and motor habits have been linked to activity in circuits involving which region? -> Basal ganglia
+- abnp-158 (C1.2): …ing a severe urinary infection and recovers when it is treated. What does this illustrate? -> A medical condition producing a brain-based change in cognition
+- abnp-159 (C1.3): …has not walked there again. In learning terms, what best explains why the fear has lasted? -> Relief negatively reinforces avoidance, which also keeps the fear from being extinguished
+- abnp-160 (C1.3): …rs cockroaches too, without any bad experience of their own. Which process is illustrated? -> Observational learning
+- abnp-161 (C1.3): …fter the rat was repeatedly paired with a loud noise. What was the rat after conditioning? -> A conditioned stimulus
+- abnp-162 (C1.3): …stops trying even when success is now within reach. Which learning concept is illustrated? -> Learned helplessness
+- abnp-163 (C1.3): …ck dog after being bitten and now fears all dogs, even small ones. Which process is shown? -> Stimulus generalization
+- abnp-164 (C1.3): Why might people more readily develop fears of snakes than of electric sockets? -> Humans are biologically prepared to learn some fears
+- abnp-165 (C1.3): …g them from tasks, and the outbursts increase. Which principle best explains the increase? -> Negative reinforcement, since the outbursts remove an unwanted task
+- abnp-166 (C1.3): …s only now and then, at unpredictable times. Which learning idea explains the persistence? -> Variable-ratio reinforcement resists extinction
+- abnp-167 (C1.3): …n now feels sick upon seeing the clinic's hallway. Which response is the hallway's nausea? -> Conditioned response
+- abnp-168 (C1.4): In Beck's cognitive theory, the "negative cognitive triad" refers to negative views of: -> The self, the world and the future
+- abnp-169 (C1.4): …ccording to Ellis's ABC model, what mainly produces the emotional consequence of an event? -> The person's beliefs about the activating event
+- abnp-170 (C1.4): … person who makes one mistake and concludes "I am a total failure" shows which distortion? -> All-or-nothing thinking
+- abnp-171 (C1.4): …ution style is most closely linked with depression in the reformulated helplessness model? -> Internal, stable and global causes for bad events
+- abnp-172 (C1.4): How does Clark's cognitive model explain panic attacks? -> Bodily sensations are misread as signs of imminent catastrophe
+- abnp-173 (C1.5): …out it, feels low for a week and recovers. Which analysis fits the diathesis-stress model? -> The same stressor produced disorder where vulnerability was greater
+- abnp-174 (C1.5): …lnerability, develops one only after surviving a disaster. What principle links the cases? -> The greater the diathesis, the less stress is needed
+- abnp-175 (C1.5): …them after months of heavy drug use and homelessness. Which analysis is the most complete? -> Inherited risk stayed latent until added stress and substance exposure
+- abnp-176 (C1.5): …y mild, brief distress. What does this case suggest within the diathesis-stress framework? -> Low vulnerability or protective factors can buffer significant stress
+- abnp-177 (C1.5): Which case best shows a cognitive diathesis interacting with stress? -> A man who tends to blame himself becomes depressed after a breakup
+- abnp-178 (C1.5): …ession only in people who already think in hopeless ways. What is the best interpretation? -> The effect of stress depends on a prior vulnerability
+- abnp-179 (C1.5): …ond differently. Which missing information is most relevant to a diathesis-stress account? -> Each client's preexisting vulnerabilities and resources
+- abnp-180 (C1.6): …hich gene-environment process best accounts for the change in how his parents treated him? -> Evocative correlation
+- abnp-181 (C1.6): …s grows up in a quiet home with few social events. Which gene-environment process is this? -> Passive correlation
+- abnp-182 (C1.6): …s on motorbikes, then has more injuries and substance use. Which process is chiefly shown? -> Active correlation
+- abnp-183 (C1.6): …s in warm homes; children without it vary little. Which idea does this pattern illustrate? -> Differential susceptibility to environments
+- abnp-184 (C1.7): …ecalls little. Her family calls this ataque de nervios. What is the best way to assess it? -> Ask what it means in her culture and whether it causes lasting impairment
+- abnp-185 (C1.7): … criticize and hover constantly. Which judgment about the family's role is best supported? -> High expressed emotion raises relapse risk and is worth addressing
+- abnp-186 (D1.1): In psychoanalytic therapy, what is transference? -> The client relates to the therapist as to an important past figure
+- abnp-187 (D1.1): Which condition did Rogers emphasize as necessary for change in person-centered therapy? -> Unconditional positive regard
+- abnp-188 (D1.1): What is the main idea of exposure therapy for anxiety? -> Facing feared situations without escape lets fear subside and new learning occur
+- abnp-189 (D1.1): In dialectical behavior therapy, which set of skills is taught? -> Mindfulness, distress tolerance, emotion regulation and interpersonal skills
+- abnp-190 (D1.1): Which phrase best explains systematic desensitization? -> Relaxation paired with a graded hierarchy of feared images or situations
+- abnp-191 (D1.1): In motivational interviewing, what does the counselor mainly do? -> Draws out the client's own reasons for change and works with ambivalence
+- abnp-192 (D1.1): What does acceptance and commitment therapy chiefly aim to build? -> Acceptance of inner experiences while acting on personal values
+- abnp-193 (D1.1): Interpersonal therapy for depression focuses mainly on: -> Current problems in relationships, such as grief, disputes and role changes
+- abnp-194 (D1.2): …rknob in session and is helped not to wash afterward. Which intervention is being applied? -> Exposure and response prevention
+- abnp-195 (D1.2): … dressing and joining activities, exchangeable for privileges. Which intervention is this? -> Token economy
+- abnp-196 (D1.2): …." The therapist asks for evidence for and against this. Which technique is being applied? -> Cognitive restructuring
+- abnp-197 (D1.2): … are coached to take charge of her meals until weight is restored. Which approach is this? -> Family-based treatment
+- abnp-198 (D1.2): … spin in a chair and hyperventilate to produce feared sensations. Which technique is used? -> Interoceptive exposure
+- abnp-199 (D1.2): … a safe setting, and visits avoided places until distress drops. Which therapy is applied? -> Prolonged exposure
+- abnp-200 (D1.2): … drinks, a provider offers vouchers for each clean urine test. Which intervention is this? -> Contingency management
+- abnp-201 (D1.2): …p and to get up if unable to sleep after about twenty minutes. Which technique is applied? -> Stimulus control
+- abnp-202 (D1.2): …atches the therapist calmly pet a dog and then does it with help. Which method is applied? -> Participant modeling
+- abnp-203 (D1.2): …arents stop giving candy whenever she cries. Which behavioral principle have they applied? -> Extinction
+- abnp-204 (D1.2): …ict learns to restate each other's concerns before replying. Which skill is being applied? -> Active listening
+- abnp-205 (D1.2): …erapist has a client speak to an imagined father in a vacant seat. What technique is this? -> Empty chair
+- abnp-206 (D1.3): …t. What is the most serious reason this does not yet show that the program is efficacious? -> Without a randomly assigned comparison group, other causes of the improvement remain open
+- abnp-207 (D1.3): …nts, but weaker results appear in busy community clinics. Which judgment is most accurate? -> Its efficacy is supported, but its effectiveness in practice is weaker
+- abnp-208 (D1.3): …tes 200 satisfied clients as proof that a new technique works. Which response is soundest? -> Testimonials cannot show that the technique caused any improvement
+- abnp-209 (D1.3): …dy design gives the strongest support that a therapy, not expectation, causes improvement? -> Random assignment to the therapy or a credible placebo condition
+- abnp-210 (D1.3): …ients do better on average than about most untreated ones. What can it NOT show by itself? -> That the treatment will help any particular individual client
+- abnp-211 (E1.1): Which factor may lead a clinician to misread a client's religious experience as a symptom? -> Unfamiliarity with the client's religious and cultural background
+- abnp-212 (E1.1): …hich DSM-5 tool is designed to explore a client's cultural understanding of their problem? -> Cultural Formulation Interview
+- abnp-213 (E1.1): …lated into Filipino is used with no local norms. What risk does this create for diagnosis? -> Scores may be misread because the norm group differs from the client
+- abnp-214 (E1.1): The influence of a clinician's own stereotypes on a diagnosis is called: -> Clinician bias
+- abnp-215 (E1.1): In the DSM sense, an "idiom of distress" is: -> A shared way of expressing suffering in a cultural group
+- abnp-216 (E1.1): Which of these is a possible harm of attaching a diagnostic label? -> Stigma that shapes how others treat the person
+- abnp-217 (E2.1): …lway and asks, "Does my child have borderline personality disorder?" What should Carla do? -> Explain that one score is not a diagnosis and arrange for the supervising psychologist to discuss it
+- abnp-218 (E2.1): … a psychometrician, to tell her diagnosis from last week's inventory. What should Juan do? -> Explain his limits and arrange a prompt discussion with a psychologist
+- abnp-219 (E2.1): …disorder based only on one 20-item screening scale. Which ethical problem is most serious? -> A conclusion is drawn without an adequate assessment
+- abnp-220 (E2.1): …out a person never examined and is asked for an opinion on diagnosis. What should be done? -> State that conclusions are limited because the person was not examined
+- abnp-221 (E2.1): …lans to add a long battery of unrelated tests "to be thorough". What is the best response? -> Use only tests pertinent to the referral question
+- abnp-222 (E2.1): …ry last normed forty years ago because it is what the office owns. What is the right step? -> Raise the problem and seek a current instrument with suitable evidence
+- abnp-223 (E2.1): …client, Mia learns the client plans to harm a named person soon. What should she do first? -> Tell her supervising psychologist at once so that action can be taken
+- abnp-224 (E2.1): … employee's raw answers to an inventory to "judge for ourselves". What is the best action? -> Decline to release test data and offer the interpreted report to agreed users
+- abnp-225 (E2.1): …a client who speaks mostly Cebuano with a Tagalog inventory, what is most ethically sound? -> Check whether the client can understand it and whether another tool suits better
+- abnp-226 (F1.1): …ich body did RA 11036 create to make policy, plan, coordinate and advise on mental health? -> Philippine Council for Mental Health
+- abnp-227 (F1.1): …n the IASC pyramid for mental health and psychosocial support, which layer forms the base? -> Basic services and security
+- abnp-228 (F1.1): The WHO psychological first aid approach can be summarized by which three actions? -> Look, listen and link
+- abnp-229 (F1.1): …WHO report global prevalence of anxiety and depression rose in the first year of COVID-19? -> About 25%
+- abnp-230 (F1.1): How does ICD-11 classify burnout? -> As an occupational phenomenon, not a medical condition
+- abnp-231 (F1.1): … realizes abilities, copes with normal stresses, shows resilience, works productively and: -> Makes a positive contribution to the community
+- abnp-232 (F1.1): RA 11036 requires employers to do which of the following? -> Develop workplace mental health policies and programs
+- abnp-233 (F1.1): Under RA 11036, what must public and private educational institutions have? -> Mental health professionals
+- abnp-234 (F1.1): RA 11036 directs that hotlines for suicide prevention and response be available: -> Twenty-four hours a day, seven days a week
+- abnp-235 (F1.1): …nder RA 11036, disclosure of a service user's information without consent is allowed when: -> It is needed to prevent harm in a life-threatening emergency
+- abnp-236 (F1.1): …sion-making provision of RA 11036, a service user may designate up to how many supporters? -> Three
+- abnp-237 (F1.1): …36, what document lets a person set out in advance their preferences for future treatment? -> Advance directive
+- abnp-238 (F1.1): RA 11036 requires community mental health services to be integrated into: -> Basic health services
+- abnp-239 (F1.2): …rm or privacy check. Which evaluation is most sound under RA 11036 and data privacy rules? -> It preserved access but left consent and confidentiality unprotected
+- abnp-240 (F1.2): … to one distant hospital. Which criterion shows this most clearly falls short of RA 11036? -> Community-based services that are accessible and least restrictive
+- abnp-241 (F1.2): …hile its counselor post stayed vacant during remote learning. What is the best evaluation? -> Insufficient, since schools must support, identify and refer at-risk learners
+- abnp-242 (F1.2): …then dismissed an employee who disclosed panic attacks. Which judgment is most defensible? -> It undercuts RA 11036, which calls for support and no discrimination
+- abnp-243 (F1.2): …ery survivor retell the worst moment in a single group session. How should this be judged? -> Unsound, since forced retelling is not psychological first aid and may harm
+- abnp-244 (F1.2): …ents and refer serious cases to professionals. How does this align with a tiered approach? -> Well, since it strengthens community support while linking to specialists
+- abnp-245 (F1.2): … without consent or later review, saying "it was a pandemic." What is the best evaluation? -> The emergency allows only limited, necessary action with later review
+- abnp-246 (F1.2): …se fewer people visited clinics during lockdown. Which weakness most undermines the claim? -> Fewer visits may reflect blocked access rather than lower need
+- abnp-247 (F1.2): …lthough many students had weak internet. Which criterion best shows the plan's limitation? -> Equitable access to services for all those who need them
+- abnp-248 (F1.2): …s to "check fitness for duty" without consent or legal order. Which assessment is correct? -> A breach of confidentiality, since no permitted ground applies
+- abnp-249 (F1.2): … to judge whether its pandemic mental health response worked. Which evidence is strongest? -> Outcomes and access data gathered from users before and after services
+- abnp-250 (F1.2): … client in distress to "protect them" during an outbreak. What is the strongest objection? -> RA 11036 upholds care in the least restrictive setting that is suitable
+- abnp-b01-001 (B1.6): …uding loss of interest and suicidal thoughts. How should the current picture be described? -> Persistent depressive disorder with a current major depressive episode
+- abnp-b01-002 (B1.3): …ertain that he has heart disease despite normal tests. What best separates their problems? -> One is preoccupied with a flaw in looks, the other with having an illness
+- abnp-b01-003 (C1.2): …ech well but produces only halting, effortful words. Which idea does this case illustrate? -> Damage to a particular brain area can disrupt a particular function
+- abnp-b01-004 (C1.7): …inician finds no depression because no one says they feel sad. Which judgment is soundest? -> The clinician should ask about culturally typical expressions of distress
+- abnp-b01-005 (F1.2): …ould first get a supervisor's referral. Which evaluation best identifies the main barrier? -> Needing a supervisor's referral may deter workers and threaten privacy
+- abnp-b01-006 (B1.10): Why is fire setting by a teenager to hide a burglary not pyromania? -> The fire is set for a practical purpose rather than to relieve tension
+- abnp-b01-007 (B1.7): …tement best explains why pica is not diagnosed in a 10-month-old who mouths toys and dirt? -> Mouthing objects is expected at that age and is not clinically significant
+- abnp-b01-008 (D1.2): …lanes and finally boarding, moving on only when calm. Which intervention is being applied? -> Systematic desensitization
+- abnp-b01-009 (C1.1): …many carriers of risk genes never fall ill. Which conclusion does this pattern illustrate? -> Inheritance raises vulnerability without guaranteeing the disorder
+- abnp-b01-010 (B1.1): …es and restlessness. It has gone on for two months only. What is the best next conclusion? -> Generalized anxiety disorder cannot yet be named for so short a period
+- abnp-b01-011 (C1.3): …has grown longer and louder over months. Which learning process does this best illustrate? -> Positive reinforcement of crying by the mother's added attention
+- abnp-b01-012 (B1.2): …an only be burnout. Which feature points to a trauma-related disorder rather than burnout? -> Intrusive re-experiencing of specific deaths together with avoidance of reminders
+- abnp-b01-013 (B1.12): … had no major mood episode and drug tests are clear. Which illustrates her current status? -> Schizophreniform disorder
+- abnp-b01-014 (B1.6): …she can still enjoy stories about him and accepts comfort. Which is the best illustration? -> A normal grief response that should be followed over time
+- abnp-b01-015 (D1.2): …o estimate what would actually happen and what he could do next. Which technique is shown? -> Decatastrophizing
+- abnp-b01-016 (B1.2): … finding would change the diagnosis from adjustment disorder to major depressive disorder? -> He meets five or more symptoms, including low mood, for two weeks
+- abnp-b01-017 (B1.14): …nitive disorder is most often linked with a stepwise decline after repeated small strokes? -> Vascular neurocognitive disorder
+- abnp-b01-018 (C1.5): …ly tired. A manager says the job alone caused Ana's disorder. Which flaw is in this claim? -> It ignores Ana's prior vulnerability, which the same stressor activated
+- abnp-b01-019 (E1.1): …se is a socio-cultural factor that may affect whether a behavior is reported as a problem? -> Family beliefs about shame and seeking outside help
+- abnp-b01-020 (B1.11): … shifts with each partner, and he drives recklessly after quarrels. Which pattern is this? -> Borderline personality disorder
+- abnp-b01-021 (B1.2): …ess that stop her from working. Which diagnosis best separates this from the alternatives? -> Acute stress disorder, given a qualifying trauma and two weeks of symptoms
+- abnp-b01-022 (B1.6): …, talked nonstop, spent his savings and was hospitalized. Which illustrates his condition? -> Bipolar I disorder, current episode depressed
+- abnp-b01-023 (B1.8): …He is anxious about performing, and this has lasted two months. What is the best judgment? -> Delay a dysfunction diagnosis and explore anxiety and relationship factors
+- abnp-b01-024 (E2.1): …So should I stop my medication since the test says it's mild?" What is the right response? -> Advise against changing it alone and refer the question to the prescriber
+- abnp-b01-025 (A1.1): …term describes a disorder that began suddenly, as opposed to one that developed gradually? -> Acute onset
+- abnp-b01-026 (D1.2): … schedule small, rewarding activities each day and track mood. Which intervention is this? -> Behavioral activation
+- abnp-b01-027 (B1.9): …ren, lost a job from use, and kept using despite paranoia. Which flaw is in his reasoning? -> A use disorder can be present without physical withdrawal symptoms
+- abnp-b01-028 (C1.5): …. Months later, with the stressor gone, attacks continue. Which account is best supported? -> A prior sensitivity met stress, and new processes now keep it going
+- abnp-b01-029 (B1.11): …without sentimental value. He believes others are careless. Which disorder is illustrated? -> Obsessive-compulsive personality disorder
+- abnp-b01-030 (B1.4): …est explains the difference between somatic symptom disorder and illness anxiety disorder? -> Whether distressing bodily symptoms are prominent or are absent or mild
+- abnp-b01-031 (B1.3): …rapper for possible use and feels no doubt about them. What best separates their problems? -> The first acts to reduce fear from a doubt; the second holds on to items
+- abnp-b01-032 (C1.3): … the crying fades as she sees many white-clad people. Which processes are shown, in order? -> Stimulus generalization, then extinction
+- abnp-b01-033 (B1.4): …oes the diagnosis of conversion disorder not require a psychological stressor under DSM-5? -> A stressor is often found but is not always present or identifiable
+- abnp-b01-034 (B1.12): …job, speaks coherently and has no hallucinations or mood episodes. Which illustrates this? -> Delusional disorder, grandiose type
+- abnp-b01-035 (B1.5): …nician concludes DID is certain because of the abuse history. What is the best evaluation? -> Abuse history alone cannot establish it; current features must be assessed
+- abnp-b01-036 (F1.1): …ommonly cited problem for learners when schools shifted to remote classes during COVID-19? -> Loss of face-to-face access to school counselors and peers
+- abnp-b01-037 (C1.3): …f chlorine but has never consciously connected the two. Which learning idea explains this? -> A neutral smell became a conditioned cue for fear
+- abnp-b01-038 (A1.1): Which of these is a sign rather than a symptom? -> Slowed speech observed by the interviewer
+- abnp-b01-039 (B1.11): … a file of "evidence" against them, yet has no fixed false belief. Which illustrates this? -> Paranoid personality disorder
+- abnp-b01-040 (F1.1): Under RA 11036, what does the term "service user" mean? -> A person with lived experience of a mental health condition
+- abnp-b01-041 (F1.2): …sh, while most residents speak a local language. Which judgment best captures the problem? -> The service exists but is not accessible to many who need it
+- abnp-b01-042 (F1.2): …ne calls for psychiatric inpatients for two months. Which response is the best evaluation? -> It restricts communication rights beyond what safety appears to need
+- abnp-b01-043 (D1.1): In cognitive therapy, what is meant by "collaborative empiricism"? -> Therapist and client test the client's thoughts as hypotheses together
+- abnp-b01-044 (B1.5): …ever when sober. A trainee concludes it is dissociative amnesia. Which evaluation is best? -> Unsound, since alcohol can by itself explain these memory gaps
+- abnp-b01-045 (B1.6): …is cheerful an hour later, with no severe outbursts. Which illustration best fits, if any? -> Ordinary variation in mood that does not meet a disorder
+- abnp-b01-046 (B1.5): …e before and after. No head injury or drugs are found. Which conclusion is best supported? -> Dissociative amnesia, localized to the period of the captivity
+- abnp-b01-047 (F1.2): …l screening but no referral path or staff to follow up. What is the most serious weakness? -> Identifying at-risk learners without support may leave them unhelped
+- abnp-b01-048 (C1.4): …on tend to recall their failures more readily than successes, according to Beck's account? -> Negative schemas bias attention and memory toward confirming information
+- abnp-b01-049 (B1.11): …s her best friend. She feels ignored when not noticed. Which best illustrates her pattern? -> Histrionic personality disorder
+- abnp-b01-050 (B1.2): …id not witness the death. Which consideration most clearly excludes acute stress disorder? -> The event is not exposure to actual or threatened death by trauma
+- abnp-b01-051 (B1.1): …nd judge her. She has no such worry about the elevator breaking. Which diagnosis fits her? -> Social anxiety disorder, since the fear is of being judged by others
+- abnp-b01-052 (C1.4): … heart attack and grips the wall. In Clark's model, what would most likely end this cycle? -> Learning that the sensation is harmless and does not predict a disaster
+- abnp-b01-053 (B1.13): …istent motor clumsiness that interferes with daily tasks, with onset in early development? -> Developmental coordination disorder
+- abnp-b01-054 (B1.14): What is the usual early feature of frontotemporal neurocognitive disorder? -> Changes in behavior, personality or language
+- abnp-b01-055 (E2.1): …d by a sibling and asks that nothing be written. What should the psychometrician do first? -> Inform the supervising psychologist and explain the limits of secrecy
+- abnp-b01-056 (F1.2): …staff reported "feeling supported" in one unsigned poll. What is the strongest limitation? -> A single self-report without a baseline cannot show a change in outcomes
+- abnp-b01-057 (C1.1): …ith bipolar disorder. She asks what this means for her. Which statement is best supported? -> Her risk is much higher than average, though not certain
+- abnp-b01-058 (B1.3): …ows it is excessive. Which account best separates this from a simple preference for order? -> The arranging is driven by distress, takes much time and disrupts life
+- abnp-b01-059 (D1.1): What is the main goal of family therapy that uses a systems view? -> To change patterns of interaction among family members
+- abnp-b01-060 (F1.1): Which was a reported stressor for health workers during COVID-19? -> Long hours, infection risk and moral distress over care choices
+- abnp-b01-061 (B1.8): …peated acts in the past year, though he says he feels no guilt. What is the best judgment? -> Exhibitionistic disorder can apply, since others have been harmed
+- abnp-b01-062 (B1.11): …sant tasks to be liked and panics at the thought of living alone. Which disorder is shown? -> Dependent personality disorder
+- abnp-b01-063 (C1.2): …al weeks. A student concludes this proves low serotonin caused it. Which point is correct? -> A treatment's effect does not by itself show what caused the disorder
+- abnp-b01-064 (D1.2): … becoming nauseated whenever he pictures lighting a cigarette. Which technique is applied? -> Covert sensitization
+- abnp-b01-065 (B1.10): Which example of stealing is most consistent with kleptomania? -> Pocketing cheap hair clips she could easily buy, then feeling relief and shame
+- abnp-b01-066 (B1.9): …s tried to stop without success and keeps using despite falls. Which analysis is soundest? -> These patterns of loss of control and risk suggest a use disorder
+- abnp-b01-067 (B1.12): …has not worked for months. No major mood episodes occurred. Which disorder is illustrated? -> Schizophrenia
+- abnp-b01-068 (A1.2): …mary there. The school calls this a sign of autism. Which response is the most defensible? -> Assess across settings, weigh cultural norms and seek other signs
+- abnp-b01-069 (A1.2): …found blocked exits. He now loses sleep over giving anything away. Which judgment is best? -> The harm and distress now make it a clinical concern to assess
+- abnp-b01-070 (B1.12): … a week after he stopped. He had no psychosis before. Which explanation best fits for now? -> Substance-induced psychosis, since it arose during heavy use
+- abnp-b01-071 (C1.1): …ised apart still resemble her in anxious temperament. Which influence is best illustrated? -> Inherited temperament that appears across different homes
+- abnp-b01-072 (B1.4): …hich statement best explains "functional neurological symptom disorder" in everyday terms? -> The signals that run movement or sensation fail without a structural lesion
+- abnp-b01-073 (B1.1): …or two months, with worry about the next one. She avoids no places. Which label fits best? -> Panic disorder
+- abnp-b01-074 (F1.1): Under RA 11036, which official chairs the Philippine Council for Mental Health? -> The Secretary of Health
+- abnp-b01-075 (B1.12): …baseline after a few more days. No drug use is found. Which label illustrates the episode? -> Brief psychotic disorder with marked stressor
+- abnp-b01-076 (B1.13): …ring the developmental period and deficits in both reasoning and everyday adaptive skills? -> Intellectual developmental disorder
+- abnp-b01-077 (C1.1): …born can be tested now to learn whether the child will develop it. What is the best reply? -> No single test can predict it, as risk comes from many genes and factors
+- abnp-b01-078 (B1.1): …s stopped taking that route for a year. He drives elsewhere freely. Which label best fits? -> Specific phobia, situational type
+- abnp-b01-079 (B1.1): … most strongly points to generalized anxiety disorder rather than OCD for the money worry? -> It is a realistic-themed worry with no ritual that neutralizes it
+- abnp-b01-080 (E2.1): …nts to record a client's session for training without telling the client. What is correct? -> Get the client's permission first and explain how it will be used
+- abnp-b01-081 (D1.1): Which best describes what a therapist does in person-centered reflection? -> Restates the client's feelings so the client feels understood and can explore
+- abnp-b01-082 (B1.7): …to diagnose anorexia nervosa in someone who insists they are not afraid of gaining weight? -> Persistent behavior that prevents weight gain can stand in for stated fear
+- abnp-b01-083 (C1.3): …eels anxious at airports. He has never flown himself. Which learning route is illustrated? -> Information or vicarious transmission of fear
+- abnp-b01-084 (B1.4): In somatic symptom disorder, how long is the symptomatic state typically present? -> More than six months
+- abnp-b01-085 (D1.3): … 70% of clients improved. What is the most important question before judging its efficacy? -> How many would have improved without the program
+- abnp-b01-086 (C1.2): … skills but cannot remember having practiced them. Which structure is most likely damaged? -> Hippocampus
+- abnp-b01-087 (D1.2): …eave for longer periods each day while praising calm staying. Which intervention is shown? -> Graded exposure with reinforcement
+- abnp-b01-088 (B1.3): …annot see. Which fact best points to body dysmorphic disorder instead of trichotillomania? -> The pulling is aimed at fixing a perceived flaw in appearance
+- abnp-b01-089 (D1.3): …ults in a small study with no untreated group. What can be concluded about their efficacy? -> Neither is shown to beat no treatment, so efficacy remains unsettled
+- abnp-b01-090 (C1.5): …, a divorce and bullying at once, she develops depression. Which best explains the timing? -> Accumulated stress exceeded what her vulnerability could withstand
+- abnp-b01-091 (C1.6): …ly when parents are harsh. Children without it show no difference. Which concept is shown? -> Gene-environment interaction
+- abnp-b01-092 (B1.6): … medicine known to affect mood. What should be checked before calling it major depression? -> Whether the medicine explains the onset and course of the symptoms
+- abnp-b01-093 (F1.1): …roup did WHO's early pandemic reviews point to as more strongly affected in mental health? -> Young people and women
+- abnp-b01-094 (A1.1): What is the term for the typical onset age of a disorder? -> Age of onset
+- abnp-b01-095 (B1.7): How does binge-eating disorder's frequency criterion compare with bulimia nervosa's? -> Both require at least weekly episodes for three months
+- abnp-b01-096 (C1.6): …ock climbing as parents encourage it. Which correlation does the parents' part illustrate? -> Passive
+- abnp-b01-097 (B1.13): …mingly driven, purposeless movements such as head banging that begin in early development? -> Stereotypic movement disorder
+- abnp-b01-098 (C1.2): …ins having hallucinations. Which explanation is most consistent with neurochemical theory? -> Raising dopamine activity can produce psychotic symptoms
+- abnp-b01-099 (E1.1): …ch is an example of a socio-cultural factor that can raise the risk of a missed diagnosis? -> Language differences between client and clinician
+- abnp-b01-100 (B1.10): What does the term "vindictiveness" add in describing oppositional defiant disorder? -> Spiteful or revengeful behavior shown at least twice in six months
+- abnp-b02-001 (B1.7): What best explains why sleepwalking is usually not remembered the next morning? -> It happens during a partial arousal from deep non-REM sleep
+- abnp-b02-002 (E2.1): …onfirmed'" on a report after only an intake interview. What should the psychometrician do? -> Raise the concern that the finding is not yet supported by assessment
+- abnp-b02-003 (B1.4): … best explains why illness anxiety disorder may lead a person to avoid doctors altogether? -> Fear of hearing bad news can make medical settings feel threatening
+- abnp-b02-004 (B1.11): …ple, and exploits friends' goodwill without regard for their needs. Which pattern is this? -> Narcissistic
+- abnp-b02-005 (B1.3): …it. Which finding would most favor obsessive-compulsive disorder over generalized anxiety? -> The checking is a ritual aimed at reducing a specific intrusive doubt
+- abnp-b02-006 (B1.5): …e fugue" because she forgot where she parked twice this week. What is the best evaluation? -> It misuses the term, since everyday forgetting is not a fugue
+- abnp-b02-007 (B1.4): … given up work, although a disc injury does explain some pain. Which statement is correct? -> A medical cause does not rule out somatic symptom disorder
+- abnp-b02-008 (C1.3): …uting drops and hand-raising rises. Which principle accounts for the rise in hand-raising? -> Positive reinforcement
+- abnp-b02-009 (B1.8): …s him. He recently began an antidepressant known to cause this. What is the best judgment? -> The medicine should be weighed before a dysfunction is named
+- abnp-b02-010 (D1.2): …ipping social plans lowers her mood, then schedules small outings. Which idea guides this? -> Activity and mood affect each other, so increasing activity can lift mood
+- abnp-b02-011 (B1.14): …rocognitive disorder is associated with a chorea, psychiatric changes and a dominant gene? -> Huntington's disease
+- abnp-b02-012 (E2.1): …ng a test to a 15-year-old for a school guidance referral, which step is most appropriate? -> Explain the purpose, seek the minor's assent and a parent's consent
+- abnp-b02-013 (C1.2): …bes and emotion centers reacts with rage to small frustrations. What does this illustrate? -> Disrupted brain regulation can weaken control of emotional responses
+- abnp-b02-014 (D1.1): What does the psychodynamic technique of free association ask the client to do? -> Say whatever comes to mind without censoring it
+- abnp-b02-015 (B1.13): …syllables and prolongs sounds, with fear of speaking, since age 4. Which disorder is this? -> Childhood-onset fluency disorder
+- abnp-b02-016 (B1.10): … is it important to ask whether outbursts in intermittent explosive disorder were planned? -> The disorder involves impulsive rather than premeditated aggression
+- abnp-b02-017 (C1.4): According to Beck, what is an automatic thought? -> A quick, unbidden interpretation that shapes emotion in the moment
+- abnp-b02-018 (B1.2): …kup and avoids shared places four weeks later. What best separates their likely diagnoses? -> Only the first faced an event that meets the trauma requirement
+- abnp-b02-019 (B1.5): … trainee writes depersonalization/derealization disorder. What is the strongest objection? -> The experience is explained by the effects of a substance
+- abnp-b02-020 (B1.3): …question for deciding whether her belief is part of this disorder or a separate psychosis? -> Whether the belief is tied only to the perceived appearance flaw
+- abnp-b02-021 (B1.13): …using verbal and nonverbal language socially, without restricted and repetitive behaviors? -> Social (pragmatic) communication disorder
+- abnp-b02-022 (B1.2): …d avoidance. What makes a trauma-related diagnosis possible even though she was not there? -> Learning that violent harm befell a close family member can qualify
+- abnp-b02-023 (B1.6): … would best support persistent depressive disorder rather than recurrent major depression? -> Low mood most days without any symptom-free spell over two months
+- abnp-b02-024 (C1.1): …disorder have a child with a disorder linked to a new mutation. What does this illustrate? -> A genetic cause need not be inherited from affected parents
+- abnp-b02-025 (D1.3): …inic wants to use it for severely ill adolescents. Which is the most appropriate judgment? -> The evidence may not generalize, so outcomes should be monitored
+- abnp-b02-026 (B1.2): …ildings and has nightmares. A trainee writes adjustment disorder. What is wrong with this? -> A qualifying trauma with these symptoms over a month points to PTSD
+- abnp-b02-027 (F1.2): …ring the pandemic by funding only more psychiatric beds. What is the strongest evaluation? -> It neglects community supports that would reach most people earlier
+- abnp-b02-028 (F1.2): … in the same small room, and no one mentioned it. What is the most appropriate evaluation? -> Privacy was not protected, so limits and settings should be discussed
+- abnp-b02-029 (B1.6): …week before menses and clears after it starts, over most cycles. Which conclusion is best? -> Premenstrual dysphoric disorder, pending prospective daily ratings
+- abnp-b02-030 (A1.2): …d feels comforted. A visitor calls it pathological. Which is the most defensible judgment? -> It is a shared ritual with comfort and no harm, so not a disorder
+- abnp-b02-031 (F1.1): …ted caring for children's remote lessons while working. Which stressor does this describe? -> Increased caregiving load
+- abnp-b02-032 (C1.1): …flushing that makes drinking unpleasant, and both drink little. What does this illustrate? -> A genetic factor that can lower risk of a disorder
+- abnp-b02-033 (F1.2): …nd excludes field workers from counseling. Which criterion most directly exposes the flaw? -> Fair access without discrimination for those who need support
+- abnp-b02-034 (E1.1): Which socio-cultural factor can lead to overdiagnosis of psychosis in some groups? -> Clinician misreading of culturally accepted beliefs as delusions
+- abnp-b02-035 (C1.6): …ullying schools they develop anxiety far more than bold children do. Which idea fits best? -> Temperament and environment interact in shaping risk
+- abnp-b02-036 (B1.11): …fuses to share personal details and keeps grudges from years ago. Which disorder is shown? -> Paranoid personality disorder
+- abnp-b02-037 (A1.1): Which term describes a disorder that tends to last for a long time, sometimes a lifetime? -> Chronic course
+- abnp-b02-038 (B1.10): Which is required for conduct disorder to be specified as childhood-onset type? -> At least one symptom before age ten
+- abnp-b02-039 (B1.1): …eels no concern about weight and has no other worries. Which disorder is best illustrated? -> Specific phobia of vomiting
+- abnp-b02-040 (A1.1): What is the term for the features that a person first reports when seeking help? -> Presenting problem
+- abnp-b02-041 (A1.1): …rm describes a disorder that comes on gradually over months, with no clear starting point? -> Insidious onset
+- abnp-b02-042 (A1.2): …a farm well. A nurse from the city records "delusions." Which response is most defensible? -> Treat it as a shared belief and look for distress or impairment first
+- abnp-b02-043 (B1.11): …s unmoved by praise and reports no odd ideas or suspicions. Which disorder is illustrated? -> Schizoid personality disorder
+- abnp-b02-044 (B1.8): …hows voyeuristic disorder, though the behavior occurred once. What is the best evaluation? -> One act does not by itself show the recurrent arousal required
+- abnp-b02-045 (B1.7): How is narcolepsy best distinguished from hypersomnolence disorder? -> Narcolepsy includes irresistible sleep attacks with signs like cataplexy
+- abnp-b02-046 (D1.3): …proven because one well-run trial found it better than a waitlist. What is the best reply? -> Replication and comparison with active treatments would strengthen it
+- abnp-b02-047 (F1.2): …symptoms and shared them with an employer without telling them. Which judgment is correct? -> It violated privacy, since sensitive data was shared without a ground
+- abnp-b02-048 (B1.12): …usiness failure. There is no mood episode or drug use. How should this be labeled for now? -> Schizophreniform disorder
+- abnp-b02-049 (C1.1): …r while she does not, though both grew up with an affected father. Which explanation fits? -> Siblings share only some genes and also differ in experiences
+- abnp-b02-050 (B1.3): …ther finding would most support body dysmorphic disorder over ordinary self-consciousness? -> Hours of daily preoccupation that keep her from work and friends
+- abnp-b02-051 (F1.1): …health facilities to set up bodies that review treatment, restraint and confinement cases? -> Internal review boards
+- abnp-b02-052 (C1.3): … takes the stairs her anxiety falls. In Mowrer's account, how was the fear first acquired? -> By classical conditioning of the elevator to the distress of being stuck
+- abnp-b02-053 (B1.6): …lt worthless and lost interest. He says retirement explains it. What is the soundest view? -> A full depressive episode can be diagnosed even with a clear trigger
+- abnp-b02-054 (F1.1): …oes RA 11036 give the Department of Labor and Employment and the Civil Service Commission? -> Setting guidelines for workplace mental health programs
+- abnp-b02-055 (D1.2): … and increasing each week, without relying on rehearsed lines. Which intervention is this? -> Graded in-vivo exposure
+- abnp-b02-056 (C1.4): According to Ellis, which belief is irrational? -> "I absolutely must be liked by everyone I meet."
+- abnp-b02-057 (D1.1): Which best describes the goal of interpretation in psychodynamic therapy? -> Helping the client see the unconscious meaning behind behavior
+- abnp-b02-058 (B1.1): …le to leave. She has had one panic attack in her life. Which best illustrates her problem? -> Agoraphobia
+- abnp-b02-059 (C1.3): …with the dentist handing out stickers, reduced the fear. Which process chiefly reduced it? -> Extinction through repeated painless exposure
+- abnp-b02-060 (F1.1): Under RA 11036, who is described as a mental health worker? -> A trained person or volunteer working under a professional's supervision
+- abnp-b02-061 (B1.11): … uneasy around people even after years. No sustained psychosis occurred. Which label fits? -> Schizotypal personality disorder
+- abnp-b02-062 (C1.5): …pear. A colleague says the genetic tendency must have been absent. Which analysis is best? -> The tendency was present, and lost supports and stress let it emerge
+- abnp-b02-063 (D1.2): …apist has her record the thought, the evidence and a fairer view. Which technique is used? -> Thought record for cognitive restructuring
+- abnp-b02-064 (B1.5): …us family crisis. Which observation would most clearly argue against dissociative amnesia? -> A brain scan showing a lesion that accounts for the memory loss
+- abnp-b02-065 (B1.3): …s wife will die, although he says this makes no sense. Which phrase describes his insight? -> Good or fair insight
+- abnp-b02-066 (B1.6): …l episode, separated by months of normal mood, with no mania. Which best illustrates this? -> Major depressive disorder, recurrent
+- abnp-b02-067 (B1.1): …ee intake of ten cups daily. What should be checked before diagnosing generalized anxiety? -> Whether the caffeine accounts for the symptoms
+- abnp-b02-068 (B1.14): Which of these medical conditions most often produces delirium in older adults? -> Acute infection or metabolic disturbance
+- abnp-b02-069 (B1.13): Which of these is true of the age at which autism spectrum symptoms must be present? -> They begin in the early developmental period
+- abnp-b02-070 (C1.1): …al twins raised apart than in unrelated people raised together. What does this illustrate? -> Genetic similarity matters beyond a shared home
+- abnp-b02-071 (B1.12): … die, and no psychosis occurred before or outside this low period. Which illustrates this? -> Major depressive disorder with mood-congruent psychotic features
+- abnp-b02-072 (D1.2): …room, then nearer, then holding it, each step only after calm. Which principle is applied? -> Gradual exposure along a hierarchy
+- abnp-b02-073 (B1.4): Which statement about factitious disorder best explains why it can be hard to detect? -> The person deliberately deceives while appearing to seek genuine care
+- abnp-b02-074 (B1.1): … lasted six weeks and affects school. He has no other fears. Which label illustrates this? -> Separation anxiety disorder
+- abnp-b02-075 (B1.2): … one and persist. A report states "acute stress disorder, chronic." What is wrong with it? -> Acute stress disorder cannot extend beyond one month after trauma
+- abnp-b02-076 (C1.7): …ifficulty getting care. Which judgment about culture and social factors is best supported? -> Social disconnection and barriers can raise risk and limit help
+- abnp-b02-077 (B1.11): …ast midnight checking minor details and keeps a rigid schedule for her family. Which fits? -> Obsessive-compulsive personality disorder
+- abnp-b02-078 (E2.1): …riend to interpret the friend's sibling's test from their clinic. What is the best action? -> Decline, since the role conflicts and the results are confidential
+- abnp-b02-079 (B1.7): Why does rumination disorder differ from bulimia nervosa? -> Food is brought up and rechewed without aiming to control weight
+- abnp-b02-080 (F1.1): Which was a mental health issue reported for students during school closures? -> Loneliness and disrupted daily routines
+- abnp-b02-081 (B1.9): …th have persisted for a year alongside failed attempts to stop. Which analysis is correct? -> Tolerance, withdrawal and loss of control all count toward alcohol use disorder
+- abnp-b02-082 (C1.5): …sion; the other, who sees setbacks as temporary, did not. Which analysis is most accurate? -> A thinking style acted as a vulnerability that the stressor triggered
+- abnp-b02-083 (F1.2): …ess posts," yet no data show whether anyone reached services. What is the best evaluation? -> Activity counts do not show whether people's needs were met
+- abnp-b02-084 (C1.3): …er fails to escape when escape is possible. Which concept does this experiment illustrate? -> Learned helplessness
+- abnp-b02-085 (D1.1): What is the chief idea of reinforcement-based behavior therapy? -> Behavior followed by rewards becomes more frequent and can be shaped
+- abnp-b02-086 (B1.1): …judged; he now takes sick leave on meeting days. He speaks easily with family. Which fits? -> Social anxiety disorder
+- abnp-b02-087 (C1.5): …reactivity. A reader concludes genes cause anxiety regardless of stress. What is the flaw? -> The finding shows genes matter through their pairing with stress
+- abnp-b02-088 (B1.10): What is a defining difference between kleptomania and antisocial stealing? -> Kleptomania is driven by impulse and tension rather than gain
+- abnp-b02-089 (B1.9): … to feel the same excitement and has hidden debts from his family. Which analysis applies? -> Signs of tolerance-like escalation, chasing and lying fit gambling disorder
+- abnp-b02-090 (E1.1): Which of these is a socio-cultural factor that may shape how symptoms are reported? -> Gender roles that discourage men from admitting sadness
+- abnp-b02-091 (C1.2): …m staggers and has poorly coordinated speech but normal memory. What does this illustrate? -> Specific brain areas support specific functions
+- abnp-b02-092 (B1.6): …-like week with no hospital care but clear impairment. Which best illustrates her history? -> Bipolar I disorder
+- abnp-b02-093 (B1.12): …His work and speech are normal and he has no hallucinations. Which label illustrates this? -> Delusional disorder, jealous type
+- abnp-b02-094 (B1.12): Which feature distinguishes schizoaffective disorder from schizophrenia? -> A major mood episode is present for most of the illness
+- abnp-b02-095 (C1.6): …parents, and later the scolding itself predicts more defiance. Which chain is illustrated? -> Child traits evoke a response that then adds to the problem
+- abnp-b02-096 (C1.2): …GABA activity in certain circuits shows ongoing tension. Which statement is most accurate? -> Reduced inhibition is one possible contributor to anxiety
+- abnp-b02-097 (D1.2): … and loses points for leaving his seat. Which procedure is used along with a token system? -> Response cost
+- abnp-b02-098 (B1.4): In conversion disorder, what is meant by "incompatibility" with neurological disease? -> Clinical signs do not match the patterns of known disease
+- abnp-b02-099 (B1.12): …et. Symptoms have lasted eight months, with a decline in self-care. Which label fits best? -> Schizophrenia
+- abnp-b02-100 (C1.2): …otonin availability reduces rituals in many patients with OCD. What is the best statement? -> Serotonin systems are involved, though they are not the whole story
+- abnp-b03-001 (A1.1): What does it mean to call a symptom "ego-dystonic"? -> The person experiences it as alien, unwanted or at odds with the self
+- abnp-b03-002 (C1.5): …in, with a supportive family, does not. Which analysis goes furthest without overreaching? -> Shared stress met different vulnerability and support in the two nurses
+- abnp-b03-003 (B1.3): …trainee calls this conscientiousness. Which fact most clearly argues against that reading? -> He feels compelled to do it, it takes hours and relief fades quickly
+- abnp-b03-004 (B1.5): …oses. A psychometrician's note says "dissociative amnesia." What is the soundest judgment? -> The note is premature until medication effects have been excluded
+- abnp-b03-005 (F1.2): …ent who is in immediate danger during a call. Which evaluation identifies the gravest gap? -> There is no way to locate and reach a student at risk during a session
+- abnp-b03-006 (F1.1): …ten used for exhaustion among people who cared for others for long periods without relief? -> Caregiver burnout
+- abnp-b03-007 (B1.1): …hecks exits, and she also dislikes speaking in public. Which illustrates her main problem? -> Panic disorder
+- abnp-b03-008 (F1.1): …ccording to the WHO guidance on psychological first aid, which of these is part of "link"? -> Connecting people with basic needs, information and support
+- abnp-b03-009 (C1.1): …earchers find differences in how certain genes are switched on. What does this illustrate? -> Epigenetic differences can change gene activity without changing the code
+- abnp-b03-010 (B1.12): …cord his thoughts. He has no mood episode or substance use. What is the fitting label now? -> Schizophreniform disorder
+- abnp-b03-011 (C1.3): …t rains, even when he is at home. Which learning process accounts for his tension at home? -> Generalization of a conditioned response to a related cue
+- abnp-b03-012 (A1.2): … friends. Parents ask whether this is abnormal. Which response rests on the best criteria? -> Unconventional appearance without distress or impairment is not a disorder
+- abnp-b03-013 (C1.1): …romosome 21 and has intellectual disability. Which statement about this cause is accurate? -> It is a chromosomal condition, distinct from polygenic risk
+- abnp-b03-014 (B1.9): …ices she is tolerant to its appetite effect. She has no other problems. What best follows? -> This alone does not point to a stimulant use disorder
+- abnp-b03-015 (B1.11): …ed at 13 for bullying and theft and, at 30, feels no guilt. Which illustrates his pattern? -> Antisocial personality disorder
+- abnp-b03-016 (C1.6): … researchers looked only at adoptive families. Which explanation should be examined first? -> Shared genes may account for part of the link in biological families
+- abnp-b03-017 (B1.1): … and friends, including adults she knows, she is relaxed. What illustrates her difficulty? -> Social anxiety disorder
+- abnp-b03-018 (B1.6): …eks, with no past mania. He drinks no alcohol and takes no medicine. Which is illustrated? -> Major depressive disorder, single episode
+- abnp-b03-019 (E1.1): Which of these is a socio-cultural factor that can affect the diagnosis of a child? -> Expectations in the family about how children should show respect
+- abnp-b03-020 (B1.2): …no intrusions or avoidance of the looting scene, and works less well. Which analysis fits? -> Adjustment disorder, given a stressor without trauma-type symptoms
+- abnp-b03-021 (C1.2): …speaks fluently but with little meaning and understands poorly. What does this illustrate? -> Damage to a specific region can disrupt language comprehension
+- abnp-b03-022 (C1.3): …, and he now leaves early more and more often. Which process is strengthening his leaving? -> Negative reinforcement
+- abnp-b03-023 (B1.8): …es, and is distressed. A gynecologist finds no physical cause. Which is the best judgment? -> Genito-pelvic pain/penetration disorder can be considered
+- abnp-b03-024 (A1.1): Which term refers to the study of how disorders are distributed in populations? -> Epidemiology
+- abnp-b03-025 (B1.13): …ore inattention symptoms but fewer than six hyperactivity-impulsivity symptoms in a child? -> Predominantly inattentive
+- abnp-b03-026 (C1.3): …oning there, though he knows it was a single bad dish. Which learning explanation applies? -> One strong pairing created a conditioned aversion to the place
+- abnp-b03-027 (B1.7): …t feature marks night eating syndrome as described among other specified eating disorders? -> Repeated eating after waking at night or heavy intake after supper, with awareness
+- abnp-b03-028 (B1.1): …nd hides in an inner room. The fear has lasted years and is limited to storms. Which fits? -> Specific phobia, natural environment type
+- abnp-b03-029 (B1.4): …ortant not to tell a client with functional neurological symptoms that "nothing is wrong"? -> The symptoms are real and disabling even without a structural lesion
+- abnp-b03-030 (D1.1): What does Gestalt therapy emphasize most? -> Awareness of present experience and taking responsibility for it
+- abnp-b03-031 (B1.13): …istent difficulty producing speech sounds that makes a child hard to understand is called: -> Speech sound disorder
+- abnp-b03-032 (C1.1): …alist writes that the environment therefore does not matter. Which correction is soundest? -> High heritability does not show that environmental change has no effect
+- abnp-b03-033 (D1.2): …y drop a pen in a meeting and notice what colleagues actually do. Which technique is used? -> Behavioral experiment
+- abnp-b03-034 (D1.2): … approximation of putting on shoes, until the whole task is done. Which procedure is used? -> Shaping
+- abnp-b03-035 (B1.14): …d neurocognitive disorder caused by a transmissible misfolded protein, with rapid decline? -> Prion disease
+- abnp-b03-036 (B1.3): …ites "social anxiety disorder." Which feature argues for body dysmorphic disorder instead? -> Her distress centers on the perceived defect and drives checking and hiding
+- abnp-b03-037 (B1.12): … illness. Between episodes, voices continued for weeks with normal mood. Which label fits? -> Schizoaffective disorder, bipolar type
+- abnp-b03-038 (D1.2): … a fear of needles first learns to tense her leg muscles while watching a blood draw. Why? -> Applied tension offsets the drop in blood pressure that can cause fainting
+- abnp-b03-039 (D1.2): … helps parents ignore mild whining and praise calm requests. Which combination is applied? -> Extinction plus differential reinforcement
+- abnp-b03-040 (C1.2): …ucture in a person with long-term severe stress. Which structure is most often implicated? -> Hippocampus
+- abnp-b03-041 (D1.3): …ssions, and raters do not know group membership. What is the main strength of this design? -> It controls for attention and reduces rater expectation
+- abnp-b03-042 (C1.7): … show many anxious adolescents. Which judgment about cultural influence is best supported? -> Cultural pressure plausibly raises risk, alongside individual factors
+- abnp-b03-043 (B1.6): …eting full episode criteria, with no stable stretch over two months. Which is illustrated? -> Cyclothymic disorder
+- abnp-b03-044 (C1.2): … slowed thinking and trouble planning. Which conclusion does this illustrate about causes? -> Physical brain injury can produce lasting cognitive change
+- abnp-b03-045 (D1.3): …es outcomes slightly but significantly. Which consideration should accompany this finding? -> Whether the size of the gain is meaningful for clients
+- abnp-b03-046 (B1.14): Which neurocognitive condition results from HIV infection affecting the brain? -> HIV-associated neurocognitive disorder
+- abnp-b03-047 (B1.6): …businesses and spending recklessly, with obvious impairment. Which episode is illustrated? -> Manic episode
+- abnp-b03-048 (B1.2): …ingle finding would point to adjustment disorder instead of posttraumatic stress disorder? -> The symptoms are few and do not fill the required clusters
+- abnp-b03-049 (F1.2): …iting list because staff were reassigned during the outbreak. What is the best evaluation? -> Early recognition is weakened when timely care is unavailable
+- abnp-b03-050 (C1.5): …les, then drinks heavily after moving near bars with peers who drink. Which analysis fits? -> A protective setting restrained a risk that a new setting released
+- abnp-b03-051 (E2.1): …e's assessment report to a new employer without the employee knowing. What should be done? -> Refuse unless the employee consents or a lawful ground applies
+- abnp-b03-052 (C1.2): …ng and low mood that lift after hormone replacement. Which principle does this illustrate? -> Endocrine disturbance can produce psychological symptoms
+- abnp-b03-053 (B1.3): … and she knows the link makes no sense. Which best separates this from a hoarding problem? -> The acts relate to order and feared harm, not to difficulty discarding
+- abnp-b03-054 (B1.2): …ree months. Which conclusion about their diagnoses is warranted, other criteria being met? -> The first fits acute stress disorder and the second posttraumatic stress disorder
+- abnp-b03-055 (F1.1): …, what must happen before a service user is given treatment, apart from stated exceptions? -> Informed consent must be obtained from the service user
+- abnp-b03-056 (D1.2): …ns he still cares about and pick one small step toward one. Which approach is illustrated? -> Values-based action
+- abnp-b03-057 (B1.3): …s. Which feature is most consistent with trichotillomania rather than a compulsion in OCD? -> The pulling is not driven by an obsessive fear of harm
+- abnp-b03-058 (B1.12): …pells of about three weeks, returning to full functioning after each. What is illustrated? -> Recurrent brief psychotic disorder
+- abnp-b03-059 (B1.7): How is hypersomnolence disorder different from insomnia disorder? -> It involves excessive sleepiness despite enough main sleep
+- abnp-b03-060 (D1.1): In exposure therapy, why is a fear hierarchy built with the client? -> It orders situations so that practice can rise gradually and safely
+- abnp-b03-061 (B1.7): …week for six months, feels ashamed, and does not purge, fast or over-exercise. Which fits? -> Binge-eating disorder
+- abnp-b03-062 (A1.2): … and is not distressed. A new intern lists "hallucinations." What is the most sound reply? -> The experience is expected within the rite and causes no harm
+- abnp-b03-063 (C1.6): …ood that appears only among people who have faced repeated loss. What should be concluded? -> The gene's influence depends on the environment people meet
+- abnp-b03-064 (B1.1): …as an overactive thyroid. What should happen before generalized anxiety disorder is named? -> Treat or exclude the thyroid disorder as the source of the anxiety
+- abnp-b03-065 (F1.2): … a lockdown and calls its mental health program a success. Which weakness is most serious? -> Missing or delayed reporting and no comparison make the claim unsupported
+- abnp-b03-066 (C1.4): What is a "schema" in cognitive theory? -> An organized set of beliefs that shapes how events are read
+- abnp-b03-067 (A1.1): …or the pattern in which a disorder improves and then returns after a period of being well? -> Relapse
+- abnp-b03-068 (B1.1): …to be excused from it every time, for a year. She is calm in most other tasks. Which fits? -> Social anxiety disorder
+- abnp-b03-069 (B1.6): …romotion. She also has five other symptoms and no medical cause. What should be concluded? -> A major depressive episode can occur after a positive event too
+- abnp-b03-070 (B1.11): …erstand why others feel used. He has no depression or mania. Which pattern does this show? -> Narcissistic personality disorder
+- abnp-b03-071 (B1.11): …s into harmless messages, but holds no fixed belief that resists all evidence. Which fits? -> Paranoid personality disorder
+- abnp-b03-072 (F1.2): …aid time, although many shift workers slept during those hours. How should this be judged? -> The schedule shut out workers who need it, so access is unequal
+- abnp-b03-073 (F1.1): …ding to RA 11036's definitions, which of these is counted as a mental health professional? -> A social worker with training in mental health
+- abnp-b03-074 (B1.4): Which best explains why a person with somatic symptom disorder may keep seeking new tests? -> Persistent health worry is not relieved for long by reassurance
+- abnp-b03-075 (F1.1): During COVID-19, which concern was raised about domestic life under stay-at-home orders? -> Higher risk of violence in homes with less outside contact
+- abnp-b03-076 (E2.1): …ient who is also a cousin, and no other staff are free this week. What is the best action? -> Tell the supervisor about the relationship and arrange another assessor
+- abnp-b03-077 (C1.4): …"my classmates think I'm stupid" without any evidence. Which cognitive distortion is this? -> Mind reading
+- abnp-b03-078 (B1.8): …y with his own items, in private. What judgment about a paraphilic disorder is most sound? -> It can apply, since the distress about the interest is clinically significant
+- abnp-b03-079 (B1.10): …child with oppositional defiant disorder often argues with adults but rarely harms others? -> The disorder centers on angry, defiant behavior rather than violating rights
+- abnp-b03-080 (C1.5): …t only the one raised in a chaotic home develops a disorder. What is the best explanation? -> Shared vulnerability was pushed past threshold in the stressful home
+- abnp-b03-081 (B1.5): …s "normal grief forgetting." What most strongly favors assessing for dissociative amnesia? -> The loss is extensive, covers a specific period and is distressing
+- abnp-b03-082 (F1.2): …ehealth but did not budget for interpreters for Deaf clients. What is the best evaluation? -> The plan leaves a group without usable access to mental health care
+- abnp-b03-083 (B1.13): Which best describes a "specifier" for autism spectrum disorder severity? -> Level of support needed for communication and behavior
+- abnp-b03-084 (B1.5): …y gaps. A colleague labels this dissociative identity disorder. What is the best critique? -> Role-based changes in manner without amnesia do not meet the criteria
+- abnp-b03-085 (B1.4): In conversion disorder, what does a "functional" seizure refer to? -> An episode that resembles epilepsy without matching electrical activity
+- abnp-b03-086 (B1.12): …ll has mild odd beliefs. If signs continue for another month, what would the label become? -> Schizophrenia
+- abnp-b03-087 (B1.12): …nd keeping friends. What feature makes delusional disorder more likely than schizophrenia? -> Functioning is preserved apart from the effects of the belief
+- abnp-b03-088 (B1.10): What is the usual sequence of feelings in kleptomania around a theft? -> Rising tension before, then pleasure or relief during the act
+- abnp-b03-089 (B1.6): …ersistent depressive disorder running since the first low period. What is wrong with this? -> The six symptom-free months break the run, which allows no gap over two months
+- abnp-b03-090 (B1.11): …not finish a report for fear of small errors. She sees this as high standards. Which fits? -> Obsessive-compulsive personality disorder
+- abnp-b03-091 (B1.2): …for two months, affecting her commute. A trainee writes "PTSD." What is the best analysis? -> The event lacks the severity required, so another label should be weighed
+- abnp-b03-092 (B1.9): …k driving in a year and keeps drinking despite family conflict. Which analysis fits DSM-5? -> Criteria can be met even though he does not drink every day
+- abnp-b03-093 (C1.3): …ar of water began after seeing her mother panic in a pool. Which process best explains it? -> Vicarious learning from a model's reaction
+- abnp-b03-094 (C1.1): …der linked to a recessive gene, although neither parent has it. What does this illustrate? -> Both parents can carry one copy without showing the disorder
+- abnp-b03-095 (E1.1): …s a relative to interpret an intake. What socio-cultural risk to diagnosis does this pose? -> The relative may filter or soften what the client says
+- abnp-b03-096 (B1.4): Which feature of illness anxiety disorder best explains frequent body checking? -> Preoccupation with having a serious illness that is not yet found
+- abnp-b03-097 (B1.11): …hout regret and was often truant and cruel to animals before 14. He is now 33. Which fits? -> Antisocial personality disorder
+- abnp-b03-098 (E2.1): … score from a report before it is sent to an employer. What should the psychometrician do? -> Explain that results cannot be altered and discuss concerns with the supervisor
+- abnp-b03-099 (B1.10): What best explains why setting fires in pyromania is repeated despite risk? -> Tension and fascination build and are relieved by the act
+- abnp-b03-100 (D1.1): What does "therapeutic alliance" refer to? -> The working bond and agreement on goals between client and therapist
