@@ -14,6 +14,7 @@ import json, os, subprocess, sys
 from collections import Counter
 from pathlib import Path
 
+from blueprint import EXTRA
 from engineering import SUBJECTS, track_papers
 from references import public_reference
 
@@ -22,7 +23,7 @@ ROOT = Path(os.environ.get('CONTENT_ROOT') or SCRIPTS.parent)
 board = int(sys.argv[1])
 track = sys.argv[2] if len(sys.argv) > 2 else 'civil'
 if not track_papers(track):
-    sys.exit('track must be civil, ree, rme, mech, phle or cse')
+    sys.exit('track must be civil, ree, rme, mech, phle, cse or pmle')
 tag = f'b{board:02d}'
 parts = ROOT / f'src/data/mockBoards/{track}/parts'
 papers, failed = {}, False
@@ -69,6 +70,8 @@ out.mkdir(parents=True, exist_ok=True)
 for low, (items, _) in papers.items():
     items.sort(key=lambda q: q['id'])
     for q in items:
+        for k in EXTRA:
+            q.pop(k, None)
         q['reference'] = public_reference(q.get('reference', ''))
     (out / f'{low}.json').write_text(json.dumps(items, ensure_ascii=False, indent=1) + '\n')
     print(f'wrote {out.relative_to(ROOT)}/{low}.json: {len(items)} items')

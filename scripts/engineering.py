@@ -4,6 +4,7 @@ field: folder name in docs/research/<field>/topics.json, scripts/<field>-bank, s
 track: folder name in src/data/mockBoards/<track>
 size:  items in one mock board paper
 least: full-bank minimums (questions, flashcards, glossary, true/false)
+split: how many topics (in order) the first half of a mock board paper holds, for papers with a blueprint (scripts/blueprint.py)
 problems, figures: smallest share of computation items and of items with a drawing in the bank
 """
 SUBJECTS = {
@@ -29,6 +30,10 @@ SUBJECTS = {
     'ANLY': dict(field='civil-service', track='cse', size=45, least=(350, 30, 20, 30), problems=0.08, figures=0.3),
     'CLER': dict(field='civil-service', track='cse', size=40, least=(200, 40, 20, 30), problems=0.0, figures=0.0),
     'GINF': dict(field='civil-service', track='cse', size=30, least=(250, 80, 40, 40), problems=0.0, figures=0.0),
+    'DEVP': dict(field='psychometrician', track='pmle', size=100, least=(250, 60, 35, 35), problems=0.0, figures=0.0),
+    'ABNP': dict(field='psychometrician', track='pmle', size=100, least=(250, 60, 35, 35), problems=0.0, figures=0.0),
+    'IOPS': dict(field='psychometrician', track='pmle', size=100, least=(250, 60, 35, 35), problems=0.0, figures=0.0),
+    'PSAS': dict(field='psychometrician', track='pmle', size=130, least=(450, 120, 55, 55), problems=0.12, figures=0.0, split=3),
 }
 FIGURES = {
     'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot', 'picture',

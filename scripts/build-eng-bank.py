@@ -16,6 +16,7 @@ from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from blueprint import EXTRA, has_blueprint, slot_errors, slots_for
 from engineering import SUBJECTS
 from references import public_reference
 
@@ -94,6 +95,8 @@ def check(stem):
             if LETTERS.search(text):
                 errors.append(f'{i.get("id")}: names an option by letter or position (options are shuffled); give its value')
         if kind == 'quizzes':
+            if has_blueprint(low.upper()):
+                errors += slot_errors(items, slots_for(stem))
             continue
         for i in items:
             if set(i) - {'math'} != FIELDS[kind]:
@@ -149,6 +152,8 @@ def build(code):
                     if a['topic'] == b['topic'] and SequenceMatcher(None, a['question'], b['question'], autojunk=False).ratio() > 0.8:
                         print(f' - near repeat: {a["id"]} {b["id"]}')
         for i in items:
+            for k in EXTRA:
+                i.pop(k, None)
             if 'reference' in i:
                 i['reference'] = public_reference(i['reference'])
         out = ROOT / f'src/data/{kind}/{low}.json'

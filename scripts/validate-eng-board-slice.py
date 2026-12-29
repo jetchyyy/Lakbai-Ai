@@ -12,6 +12,8 @@ The file name must be bNN-<code>.json (whole paper, sizes in scripts/engineering
   - each answer letter A-D is the key for 16% to 34% of items
   - no item near-copies another item of this slice, the practice bank (src/data/quizzes/<code>.json), the other
     half of this board, or an EARLIER board (word and number overlap of stem, figure values and keyed option)
+  - tracks with a blueprint: each id holds its planned competency, Bloom level and difficulty (scripts/blueprint.py),
+    which replaces the hard share
   - every problem item's key matches its recomputed answer (scripts/check-eng-answers.py), with the checks
     in scripts/checks/<field>/<slice file stem>.py, e.g. b01-cstr-a.py
 CONTENT_ROOT overrides the repo root (used by the tests).
@@ -20,6 +22,7 @@ import json, os, re, subprocess, sys
 from collections import Counter
 from pathlib import Path
 
+from blueprint import EXTRA, board_slots, has_blueprint, slot_errors
 from engineering import FIGURES as ALL_FIGURES, SUBJECTS
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -48,7 +51,10 @@ board, part = int(m.group(1)), m.group(2)
 if board not in (1, 2, 3):
     sys.exit('board must be 01, 02 or 03')
 size = SUBJECTS[code]['size']
-half = (size + 1) // 2
+planned = board_slots(code, board, part) if has_blueprint(code) else None
+if planned:
+    OPTIONAL = OPTIONAL | set(EXTRA)
+half = (size + 1) // 2 if not planned else len(board_slots(code, board, 'a'))
 lo, hi = {None: (1, size), 'a': (1, half), 'b': (half + 1, size)}[part]
 target = float(args[args.index('--hard') + 1]) if '--hard' in args else {1: 0.30, 2: 0.40, 3: 0.50}[board]
 errors = []
@@ -102,6 +108,8 @@ for q in qs:
     if 'figure' in q:
         f = q['figure']
         need(isinstance(f, dict) and f.get('type') in FIGURES, f'{i}: figure type must be one of {", ".join(sorted(FIGURES))}')
+if planned:
+    errors += slot_errors(qs, planned)
 if errors:  # the checks below assume well-formed items
     print('\n'.join([f'{len(errors)} problem(s):'] + [f' - {e}' for e in errors[:60]]))
     sys.exit(1)
@@ -117,7 +125,7 @@ print(r.stdout.strip() + r.stderr.strip())
 need(r.returncode == 0, 'check-eng-answers.py failed')
 
 hard = sum(q['difficulty'] == 'hard' for q in qs) / n
-need(abs(hard - target) <= 0.05 + 1e-9, f'{hard:.0%} hard items (board {board} needs {target:.0%}, within 5 points)')
+need(planned or abs(hard - target) <= 0.05 + 1e-9, f'{hard:.0%} hard items (board {board} needs {target:.0%}, within 5 points)')
 letters = Counter(q['answer'] for q in qs)
 for i, L in enumerate('ABCD'):
     need(0.16 * n - 1e-9 <= letters[i] <= 0.34 * n + 1e-9,
@@ -137,6 +145,8 @@ def sig(q):
 
 boards = ROOT / f'src/data/mockBoards/{track}'
 others = [ROOT / f'src/data/quizzes/{low}.json']
+if planned:  # boards are written before the bank parts are merged
+    others += sorted((ROOT / f'scripts/{field}-bank').glob(f'{low}-*/quizzes.json'))
 for f in sorted((boards / 'parts').glob(f'b*-{low}*.json')):
     fm = re.fullmatch(rf'b(\d{{2}})-{low}(?:-([ab]))?\.json', f.name)
     if not fm:

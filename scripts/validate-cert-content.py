@@ -28,6 +28,7 @@ their files before the subject goes live in subjects.json.
 import json, os, re, sys
 from pathlib import Path
 
+from blueprint import EXTRA, has_blueprint
 from engineering import FIGURES, SUBJECTS
 
 ROOT = Path(os.environ.get('CONTENT_ROOT') or Path(__file__).resolve().parent.parent)
@@ -38,6 +39,7 @@ low = code.lower()
 rn = re.fullmatch(r'RN[1-4]', code) is not None
 let = re.fullmatch(r'L(GE|PE|ENG|FIL|MAT|SCI|SOC|VAL|PED|CAR|AFA|HE|IA|ICT|TVT)', code) is not None
 eng = SUBJECTS.get(code)
+slice_file = sys.argv[3] if eng and part == 'quizzes' and len(sys.argv) > 3 else None
 cse = bool(eng and eng['field'] == 'civil-service')
 if eng:
     topics_file = f'docs/research/{eng["field"]}/topics.json'
@@ -76,7 +78,8 @@ def check_choices(q, i, extra=frozenset()):
     if let or cse:
         q = {k: v for k, v in q.items() if k != 'lang'}
     if eng:
-        q = {k: v for k, v in q.items() if k not in ('math', 'figure')}
+        # Parts of a track with a blueprint also carry competency and bloom (scripts/blueprint.py); build-eng-bank.py drops them.
+        q = {k: v for k, v in q.items() if k not in ('math', 'figure', *(EXTRA if slice_file and has_blueprint(code) else ()))}
     if 'select' in q:
         need(rn, f'{i}: select-all-that-apply items are for NCLEX-RN subjects only')
         need(set(q) == BASE_KEYS | {'select'}, f'{i}: SATA fields must be exactly {sorted(BASE_KEYS | {"select"})}')
@@ -182,7 +185,6 @@ min_q, min_fc, min_gl, min_lt = (8, 3, 2, 2) if let or eng else (8, 5, 3, 3) if 
 
 if part in ('quizzes', 'all'):
     # Engineering only: a third argument checks one writer's part (per-item rules, no file-wide counts).
-    slice_file = sys.argv[3] if eng and part == 'quizzes' and len(sys.argv) > 3 else None
     qs = json.loads(Path(slice_file).read_text()) if slice_file else load('quizzes')
     ids = [q.get('id') for q in qs]
     need(len(set(ids)) == len(ids), 'quizzes: duplicate ids')
