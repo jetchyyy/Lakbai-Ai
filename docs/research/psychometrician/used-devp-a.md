@@ -160,5 +160,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-155: Arnett emerging adulthood 'feeling in-between'
 - devp-156: Schaie achieving stage vs acquisitive stage
 - devp-157: Havighurst middle childhood vs adolescence tasks (Carlo & Clarisse)
+- devp-158: Havighurst early childhood reading readiness vs middle childhood peer skills (Pio & Liam)
+- devp-159: Havighurst middle childhood game skills vs adolescent physique (Miguel & Rafael)
+- devp-160: Havighurst adolescent emotional independence vs 7yo parental guidance
+- devp-161: Havighurst middle childhood conscience vs adolescent ethical system (Tessa & Marco)
+- devp-162: Havighurst early childhood bodily regulation vs middle childhood personal independence (Kenji & Andre)
+- devp-163: Havighurst adolescent preparing for marriage vs early adulthood living with partner
+- devp-164: Havighurst adolescent career prep vs early adulthood starting occupation
+- devp-165: Havighurst middle childhood age-mates vs adolescent social responsibility (Rico & Lara)
+- devp-166: Havighurst cumulative failure (Noel missed reading -> Grade 7 overwhelm)
+- devp-167: Havighurst early childhood sex differences vs adolescent social roles
+- devp-168: Havighurst teachable moment (Grade 1 phonics at 6 vs age 2)
+- devp-169: Havighurst early adulthood selecting a mate (27yo Paolo)
+- devp-170: Havighurst early adulthood starting occupation & managing home (24yo Mara)
+- devp-171: Havighurst early adulthood civic responsibility & congenial social group (29yo Carlo)
+- devp-172: Havighurst middle adulthood relating to spouse as a person (Liza & Rico)
+- devp-173: Havighurst middle adulthood adjusting to aging parents (53yo Nestor)
+- devp-174: Havighurst middle adulthood career performance & leisure (50yo Teresa)
+- devp-175: Havighurst later maturity retirement & reduced income (65yo Mateo)
+- devp-176: Havighurst later maturity explicit affiliation with age group (72yo Lola Carmen)
+- devp-177: Havighurst later maturity adjusting to death of spouse (74yo Ramon)
+- devp-178: Levinson midlife transition reappraising life structure (42yo Davao architect)
+- devp-179: Arnett emerging adulthood self-focus (23yo Nadia)
+- devp-180: Schaie reintegrative stage in late adulthood (75yo botanist orchids)
 - devp-188: Middle adulthood sandwich generation (Elena nurse, son & father)
 - devp-216: Early milestone sequence (social smile, sit without support, first words, two-word)
