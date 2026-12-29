@@ -20,6 +20,8 @@ interface OverviewData {
   focus: Record<string, number>;
   /** Users per license; empty until the 20261218000000 migration is run. */
   byTrack?: Record<string, number>;
+  /** New users who studied again; null until the 20261229000000 migration is run. */
+  retention?: Record<'day1' | 'week2' | 'month2', { users: number; back: number }> | null;
   openReports: number;
   newFeedback: number;
   daily: { date: string; signups: number; questions: number; activeUsers: number }[];
@@ -59,6 +61,17 @@ const Overview: React.FC = () => {
           <Stat label="New feedback" value={fmt(data.newFeedback)} tone={data.newFeedback ? 'alert' : 'default'} hint="Read in Feedback →" />
         </Link>
       </div>
+
+      {data.retention && (
+        <Panel title="Coming back after sign-up (last 90 days)" className="mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {([['day1', 'Next day'], ['week2', 'Days 7 to 13'], ['month2', 'Days 30 to 36']] as const).map(([key, label]) => {
+              const r = data.retention![key];
+              return <Stat key={key} label={label} value={r.users ? pct(r.back, r.users) : 'No data yet'} hint={`${fmt(r.back)} of ${fmt(r.users)} new users studied`} />;
+            })}
+          </div>
+        </Panel>
+      )}
 
       <Panel title="Last 30 days" className="mb-6">
         <div className="h-64 -ml-4">

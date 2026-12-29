@@ -939,10 +939,11 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
   const s = await requireStaff(sb, env, method === 'GET' ? 'viewer' : 'admin');
 
   if (section === 'overview' && method === 'GET') {
-    const [{ data, error }, tracks] = await Promise.all([s.svc.rpc('admin_overview'), s.svc.rpc('admin_track_counts')]);
+    const [{ data, error }, tracks, retention] = await Promise.all([s.svc.rpc('admin_overview'), s.svc.rpc('admin_track_counts'), s.svc.rpc('admin_retention')]);
     if (error) throw new Error(error.message);
     // byTrack stays empty until the 20261218000000 migration is run.
-    return json({ ...data, byTrack: tracks.error ? {} : (tracks.data ?? {}) });
+    // retention stays null until the 20261229000000 migration is run.
+    return json({ ...data, byTrack: tracks.error ? {} : (tracks.data ?? {}), retention: retention.error ? null : retention.data });
   }
 
   if (section === 'users') {
