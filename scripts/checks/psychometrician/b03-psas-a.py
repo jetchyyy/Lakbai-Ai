@@ -3,11 +3,14 @@ import math
 
 def psas_b03_015():
     x = [10, 12, 14, 16, 18]
-    return 18 - sum(x) / len(x)
+    mean = sum(x) / len(x)
+    sd = math.sqrt(sum((v - mean) ** 2 for v in x) / len(x))
+    return (18 - mean) / sd
 
 
 def psas_b03_017():
-    return 60 + 1.75 * 8
+    z = (74 - 60) / 8
+    return 40 + 6 * z
 
 
 def psas_b03_020():
@@ -29,7 +32,8 @@ def psas_b03_029():
 
 
 def psas_b03_030():
-    return (70 - 100) / 15
+    z = (70 - 100) / 15
+    return 500 + 100 * z
 
 
 def psas_b03_037():
@@ -45,11 +49,12 @@ def psas_b03_052():
 
 
 def psas_b03_058():
-    return (115 - 85) / 15
+    return (115 - 100) / 15 - (7 - 10) / 3
 
 
 def psas_b03_004():
-    return math.sqrt(0.81)
+    reliability = 0.90 ** 2
+    return 10 * math.sqrt(1 - reliability)
 
 
 def psas_b03_013():
@@ -78,7 +83,9 @@ def psas_b03_034():
 
 
 def psas_b03_035():
-    return (120 - 96) / 1.2
+    mean = 120
+    sd = (mean - 96) / 1.2
+    return mean + 0.5 * sd
 
 
 def psas_b03_047():
@@ -100,7 +107,7 @@ def psas_b03_055():
 
 
 def psas_b03_056():
-    return 0.52 - 0.31
+    return 100 * (0.52 ** 2 - 0.31 ** 2)
 
 
 def psas_b03_057():

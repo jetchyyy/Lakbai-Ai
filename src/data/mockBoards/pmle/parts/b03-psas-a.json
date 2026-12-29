@@ -55,15 +55,15 @@
   },
   {
     "id": "psas-b03-004",
-    "question": "A developer's new scale has a reliability coefficient of .81. What is its index of reliability, the expected correlation between observed and true scores?",
+    "question": "A manual reports an index of reliability of .90 and a standard deviation of 10. What is the standard error of measurement?",
     "options": [
-      "0.81",
-      "0.66",
-      "0.90",
-      "0.19"
+      "3.16",
+      "1.90",
+      "4.36",
+      "9.00"
     ],
     "answer": 2,
-    "explanation": "The index of reliability is the square root of the coefficient: sqrt(.81) = 0.90. 0.81 is the coefficient itself. 0.66 squares it. 0.19 is the error share of variance.",
+    "explanation": "The index of reliability is the square root of the reliability coefficient, so r = .81 and SEM = 10 x sqrt(.19) = 4.36. 3.16 treats .90 as the coefficient itself. 1.90 multiplies the SD by 1 - r without the square root. 9.00 multiplies the SD by the index.",
     "difficulty": "medium",
     "topic": "Research methods and statistics",
     "reference": "Kaplan & Saccuzzo: reliability",
@@ -253,15 +253,15 @@
   },
   {
     "id": "psas-b03-015",
-    "question": "Five pupils' scores are 10, 12, 14, 16 and 18. What is the deviation score of the pupil who scored 18?",
+    "question": "Five pupils' scores are 10, 12, 14, 16 and 18. Treating them as the whole population, what is the z score of the pupil who scored 18?",
     "options": [
-      "4",
-      "8",
-      "18",
-      "2"
+      "1.41",
+      "4.00",
+      "0.50",
+      "1.26"
     ],
     "answer": 0,
-    "explanation": "The mean is 14, so the deviation is 18 - 14 = 4. 18 is the raw score, 8 is the range and 2 is the gap between adjacent scores.",
+    "explanation": "The mean is 14 and the squared deviations total 40, so the population SD is sqrt(40 / 5) = 2.83 and z = 4 / 2.83 = 1.41. 4.00 is the deviation score before dividing by the SD. 0.50 divides the deviation by the variance of 8. 1.26 uses the sample SD of 3.16.",
     "difficulty": "medium",
     "topic": "Research methods and statistics",
     "reference": "Cohen & Swerdlik: descriptive statistics",
@@ -289,15 +289,15 @@
   },
   {
     "id": "psas-b03-017",
-    "question": "On a test with a mean of 60 and a standard deviation of 8, Jay's z score is 1.75. What raw score did Jay obtain?",
+    "question": "Jay scored 74 on Test A, which has a mean of 60 and a standard deviation of 8. Test B has a mean of 40 and a standard deviation of 6. Which Test B score shows the same relative standing?",
     "options": [
-      "68",
-      "74",
-      "46",
-      "61.75"
+      "54.0",
+      "50.5",
+      "49.3",
+      "29.5"
     ],
     "answer": 1,
-    "explanation": "Raw = 60 + 1.75(8) = 74. 46 subtracts the 14 points. 61.75 adds the z score to the mean without multiplying. 68 adds one standard deviation only.",
+    "explanation": "Jay's z on Test A is (74 - 60) / 8 = 1.75, and 40 + 1.75(6) = 50.5. 54.0 carries the 14 raw points over to Test B without standardizing. 49.3 keeps the ratio of score to mean, 74 / 60, which ignores the spread. 29.5 reverses the sign of z.",
     "difficulty": "medium",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: z scores",
@@ -523,15 +523,15 @@
   },
   {
     "id": "psas-b03-030",
-    "question": "On a test with a mean of 100 and SD of 15, what is the z score for a standard score of 70?",
+    "question": "A score of 70 on a scale with a mean of 100 and SD of 15 must be reported on a scale with a mean of 500 and SD of 100. What value should appear?",
     "options": [
-      "-30.00",
-      "2.00",
-      "-2.00",
-      "0.70"
+      "470",
+      "700",
+      "300",
+      "350"
     ],
     "answer": 2,
-    "explanation": "z = (70 - 100) / 15 = -2.00. -30.00 is the raw deviation. 0.70 divides the score by the mean. 2.00 drops the sign.",
+    "explanation": "The z score is (70 - 100) / 15 = -2, and 500 + 100(-2) = 300. 470 subtracts the raw 30 points from 500. 700 reverses the sign of z. 350 multiplies the raw 30-point gap by 5 instead of standardizing.",
     "difficulty": "medium",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: score conversions",
@@ -613,15 +613,15 @@
   },
   {
     "id": "psas-b03-035",
-    "question": "A score of 96 lies 1.2 standard deviations below the mean of 120. What is the standard deviation of the test?",
+    "question": "On a test with a mean of 120, a score of 96 lies 1.2 standard deviations below the mean. What raw score lies 0.5 standard deviation above the mean?",
     "options": [
-      "28.8",
-      "20",
-      "100",
-      "24"
+      "132",
+      "130",
+      "110",
+      "120.5"
     ],
     "answer": 1,
-    "explanation": "1.2 SD = 120 - 96 = 24, so SD = 20. 24 is the raw distance. 28.8 multiplies the distance by 1.2. 100 divides the mean itself by 1.2.",
+    "explanation": "The 24-point distance equals 1.2 SD, so the SD is 20, and 120 + 0.5(20) = 130. 132 treats the 24 points as the SD. 110 places the score below the mean. 120.5 adds the z value to the mean without multiplying by the SD.",
     "difficulty": "medium",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: z scores",
@@ -721,7 +721,7 @@
   },
   {
     "id": "psas-b03-041",
-    "question": "A report uses only the group mean to say that a program helped every participant. What is the best appraisal?",
+    "question": "A 40-person program raised the group's mean skills score from 62 to 70, a significant difference on a paired test, and the standard deviation grew from 6 to 13. The report says the program helped every participant. What is the best appraisal?",
     "options": [
       "A mean change shows the program works if the difference is significant",
       "A mean change is enough if the standard deviation stays about the same",
@@ -991,15 +991,15 @@
   },
   {
     "id": "psas-b03-056",
-    "question": "A test's validity coefficient was .52 in the development sample and .31 in a fresh sample. What amount of shrinkage should be weighed in deciding whether to adopt it?",
+    "question": "A test's validity coefficient was .52 in the development sample and .31 in a fresh sample. By how many percentage points did the criterion variance it explains shrink?",
     "options": [
-      "0.21",
-      "0.83",
-      "0.60",
-      "0.42"
+      "17.4",
+      "21.0",
+      "4.4",
+      "9.6"
     ],
     "answer": 0,
-    "explanation": "Shrinkage is the drop from the first figure to the cross-validated one, .52 - .31 = 0.21. 0.83 adds them. 0.42 averages them. 0.60 is the ratio of the second to the first.",
+    "explanation": "Explained variance is r squared: .2704 in development and .0961 in the fresh sample, a drop of 17.4 points. 21.0 subtracts the coefficients themselves. 4.4 squares that difference. 9.6 is the share still explained in the fresh sample.",
     "difficulty": "medium",
     "topic": "Reliability, validity, utility and norms",
     "reference": "Cohen & Swerdlik: validity shrinkage",
@@ -1027,15 +1027,15 @@
   },
   {
     "id": "psas-b03-058",
-    "question": "An examinee's two subtest standard scores, both on a mean of 100 and SD of 15, are 115 and 85. By how many standard deviations do they differ?",
+    "question": "An examinee has a standard score of 115 on a scale with a mean of 100 and SD of 15, and a subtest scaled score of 7 on a scale with a mean of 10 and SD of 3. By how many standard deviations do the two standings differ?",
     "options": [
-      "0.50",
+      "108.00",
       "2.00",
-      "1.00",
-      "30.00"
+      "0.00",
+      "1.00"
     ],
     "answer": 1,
-    "explanation": "(115 - 85) / 15 = 30 / 15 = 2.00. 30.00 is the raw point difference. 1.00 counts only one score's distance from the mean. 0.50 divides 15 by 30.",
+    "explanation": "The z scores are (115 - 100) / 15 = +1 and (7 - 10) / 3 = -1, a difference of 2.00. 108.00 subtracts the two reported numbers although they are on different scales. 0.00 drops the negative sign. 1.00 counts only one score's distance from its mean.",
     "difficulty": "medium",
     "topic": "Interpreting and applying psychometric properties",
     "reference": "Cohen & Swerdlik: score differences",

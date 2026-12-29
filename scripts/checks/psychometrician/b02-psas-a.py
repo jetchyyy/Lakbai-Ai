@@ -2,7 +2,9 @@ import math
 
 
 def psas_b02_002():
-    return 50 - 10
+    low = 50 + 10 * -1
+    high = 50 + 10 * 2
+    return high - low
 
 
 def psas_b02_008():
@@ -71,7 +73,9 @@ def psas_b02_042():
 
 
 def psas_b02_045():
-    return (18 - 24) / 4
+    stress = (18 - 24) / 4
+    sleep = (17 - 12) / 5
+    return (stress + sleep) / 2
 
 
 def psas_b02_050():
