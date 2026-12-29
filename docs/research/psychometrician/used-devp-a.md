@@ -501,8 +501,8 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b03-040: Baltes nonnormative life event definition
 - devp-b03-041: Bronfenbrenner exosystem (city council rezoning playground)
 - devp-b03-042: Cooing milestone (~2-4 months)
-- devp-b03-043: Grief (inner response) vs bereavement (state of loss)
-- devp-b03-044: Middle childhood reading fluency & reciprocal best friendships
+- devp-b03-043: Anticipatory grief definition
+- devp-b03-044: Fast mapping in toddler/preschool vocabulary spurt
 - devp-b03-045: Postformal relativistic thought (33yo Nina workplace ethics context)
 - devp-b03-046: Havighurst middle adulthood career performance (46yo architect Marco)
 - devp-b03-047: Adolescent scooter dare (16yo) vs early adulthood wedding/mortgage (27yo)
@@ -534,3 +534,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b03-073: Ainsworth insecure-resistant (16mo Mia clings, swats toy on reunion)
 - devp-b03-074: Protective role of one reciprocal best friend in Grade 5 peer rejection
 - devp-b03-075: Baltes SOC model (77yo Mang Bert bonsai & kneeling stools)
+- devp-b03-076: G-E interaction (MAOA gene variant + severe maltreatment -> antisocial)
+- devp-b03-077: Erikson generativity (48yo engineer Noel solar lamps & mentoring)
+- devp-b03-078: Erikson inferiority (8yo Mateo unfavorable comparison to sister)
+- devp-b03-079: Midlife career transition & retraining after automation (49yo Marisol)
+- devp-b03-080: Havighurst early adulthood civic responsibility (29yo Bea legal-aid clinic)
+- devp-b03-081: Havighurst later maturity declining strength/health (76yo Lolo Dan post-stent walk/diet)
+- devp-b03-082: Baumrind authoritative parenting in adolescence (15yo Clara concert negotiation)
+- devp-b03-083: Freud displacement (kicks locker) vs projection ('coach hates me')
+- devp-b03-084: Levinson midlife transition (44yo Dr. Santos reappraising 60-hr weeks)
+- devp-b03-085: PRBP Sec X-K & X-L prohibiting fabrication & plagiarism
+- devp-b03-086: Rh incompatibility in second Rh+ pregnancy without RhoGAM
+- devp-b03-087: Habituation method in 4mo infant (familiarity -> decreased looking)
+- devp-b03-088: Freud ego reality principle (4yo waiting for cake after dinner)
+- devp-b03-089: Teratology genetic susceptibility (toxin metabolism differences)
+- devp-b03-090: Havighurst infancy/early childhood walking & solid foods
+- devp-b03-091: Thomas & Chess goodness of fit (3yo Nina cozy reading corner)
+- devp-b03-092: Havighurst middle childhood personal independence vs adolescent career prep
+- devp-b03-093: Main & Solomon disorganized attachment (18mo Miko backward walk & freeze)
+- devp-b03-094: Childhood resilience protective factors (caring adult & competence)
+- devp-b03-095: Adolescence pubertal milestones (menarche, spermarche, growth spurt)
+- devp-b03-096: Early childhood attachment neglect (5yo) vs late-life bereavement isolation (80yo)
+- devp-b03-097: Prenatal poverty + malnutrition compounding risk
+- devp-b03-098: Arnett emerging adulthood identity exploration
+- devp-b03-099: Passive vs active euthanasia (withdrawing breathing tube vs lethal injection)
+- devp-b03-100: Mourning (cultural expression) vs bereavement (state of loss)
