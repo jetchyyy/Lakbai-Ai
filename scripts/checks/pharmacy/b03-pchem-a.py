@@ -39,8 +39,8 @@ def pchem_b03_009():
 
 
 def pchem_b03_010():
-    c0, c, k = 20.0, 18.0, 0.0045
-    return math.log(c0 / c) / k
+    k = math.log(20.0 / 16.0) / 48.0
+    return math.log(100 / 90) / k
 
 
 def pchem_b03_011():
@@ -49,24 +49,17 @@ def pchem_b03_011():
 
 
 def pchem_b03_014():
-    g_nacl, mw_nacl, i_nacl = 4.5, 58.44, 2
-    g_kcl, mw_kcl, i_kcl = 2.24, 74.55, 2
-    vol_l = 1.0
-    mosm_nacl = (g_nacl / mw_nacl) * i_nacl * 1000.0 / vol_l
-    mosm_kcl = (g_kcl / mw_kcl) * i_kcl * 1000.0 / vol_l
-    return mosm_nacl + mosm_kcl
+    return 4500 / 58.44 + 2240 / 74.55
 
 
 def pchem_b03_015():
-    dose_mg, mw, valence = 4000.0, 246.47, 2
-    return (dose_mg / mw) * valence
+    return 4000.0 * 24.31 / 246.47
 
 
 def pchem_b03_018():
-    pct_wv, mw, i = 8.4, 84.01, 2
-    g_per_l = pct_wv * 10.0
-    molarity = g_per_l / mw
-    return molarity * i * 1000.0
+    dose_meq = 0.5 * 0.3 * 70 * 10
+    meq_per_ml = 84.0 / 84.01
+    return dose_meq / meq_per_ml
 
 
 def pchem_b03_019():
@@ -111,3 +104,7 @@ def pchem_b03_041():
 def pchem_b03_047():
     p, m0, v_water, v_oct = 400.0, 100.0, 100.0, 25.0
     return m0 * (v_water / (v_water + p * v_oct))
+
+
+def pchem_b03_045():
+    return 100 - 4 - 3
