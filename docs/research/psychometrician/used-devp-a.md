@@ -232,3 +232,24 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-227: Early adulthood physical strength & reaction-speed peak
 - devp-228: Middle adulthood presbyopia & menopause
 - devp-229: Late adulthood slower processing, wisdom & life review
+- devp-230: 3mo social smile & cooing (Tala)
+- devp-231: 4mo rolling over & steady head control (Mateo)
+- devp-232: 7mo independent sitting & canonical babbling (Lia)
+- devp-233: 9mo crawling, pincer grasp & stranger wariness (Enzo)
+- devp-234: 12mo first steps, pointing & first words (Maya)
+- devp-235: 20mo running, vocabulary spurt & two-word speech (Noah)
+- devp-236: 2yo Parten parallel play (daycare toy trucks)
+- devp-237: 4yo tricycle, hopping, copying circle & pretend play (Clara)
+- devp-238: 4yo theory of mind / false belief task (Carlo Max red/blue box)
+- devp-239: 9yo reading fluency, conservation & reciprocal best friend (Sofia)
+- devp-240: 12yo menarche, growth spurt & formal thought (Bea)
+- devp-241: 25yo physical peak, career entry & partnership (Marco)
+- devp-242: 48yo presbyopia & peak crystallized leadership (Elena)
+- devp-243: 81yo hearing loss, slower retrieval & life-review memoir (Lolo Andres)
+- devp-244: RA 11036 S9 advance directive (signed, dated, notarized)
+- devp-245: Living will refusing mechanical ventilation (70yo lung disease)
+- devp-246: DNR order (79yo terminal cancer refusing CPR)
+- devp-247: Hospice care (68yo heart failure comfort & symptom relief)
+- devp-248: Passive vs active euthanasia (ventilator withdrawal vs lethal drug)
+- devp-249: Organ donation ethics (autonomy & beneficence after brain death)
+- devp-250: Patient autonomy + culturally sensitive family dialogue in Cebu end-of-life care
