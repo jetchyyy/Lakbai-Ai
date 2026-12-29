@@ -7,8 +7,8 @@ def pcol_b03_057():
 
 
 def pcol_b03_064():
-    wt_kg, rx_mg_kg_day, max_safe_mg_kg_day = 3.2, 100, 25
-    return (rx_mg_kg_day - max_safe_mg_kg_day) * wt_kg
+    wt_kg, dose_mg, doses_per_day, max_mg_kg_day = 3.2, 80, 4, 25
+    return dose_mg * doses_per_day - max_mg_kg_day * wt_kg
 
 
 def pcol_b03_075():
@@ -18,18 +18,13 @@ def pcol_b03_075():
 
 
 def pcol_b03_076():
-    dose_mg, doses_per_day, hold_hours = 1000, 2, 48
-    return dose_mg * doses_per_day * (hold_hours / 24)
+    ca, albumin, phos = 7.8, 2.4, 6.5
+    return (ca + 0.8 * (4.0 - albumin)) * phos
 
 
 def pcol_b03_081():
     wt_kg, vd_l_kg, target_g_l = 70, 0.6, 1.0
     return target_g_l * (vd_l_kg * wt_kg)
-
-
-def pcol_b03_086():
-    pka, ph_init, ph_alk = 3.0, 5.5, 7.5
-    return (10 ** (ph_alk - pka)) / (10 ** (ph_init - pka))
 
 
 def pcol_b03_094():
