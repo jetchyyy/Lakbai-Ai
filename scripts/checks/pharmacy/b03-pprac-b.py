@@ -14,16 +14,12 @@ def pprac_b03_053():
 
 
 def pprac_b03_054():
-    daily_mg, days, reduction = 5.0, 7, 0.40
-    return daily_mg * days * (1 - reduction)
-
+    weekly_mg = 3 * 5.0 + 4 * 2.5
+    return weekly_mg * (1 - 0.30)
 
 def pprac_b03_055():
-    wt_kg, rate_mcg_kg_min, bag_mg, bag_ml = 60, 10, 400, 250
-    dose_mcg_h = rate_mcg_kg_min * wt_kg * 60
-    conc_mcg_ml = (bag_mg * 1000) / bag_ml
-    return dose_mcg_h / conc_mcg_ml
-
+    conc_mcg_ml = 400 * 1000 / 250
+    return 27 * conc_mcg_ml / 60 / 60
 
 def pprac_b03_056():
     po_dose, f_po = 80, 0.50
@@ -44,10 +40,8 @@ def pprac_b03_061():
 
 
 def pprac_b03_063():
-    fpr, sens = 0.14, 0.84
-    spec = 1 - fpr
-    return sens + spec - 1
-
+    marked = [(0.04, 0.55), (0.14, 0.84), (0.30, 0.93)]
+    return max(sens - fpr for fpr, sens in marked)
 
 def pprac_b03_064():
     a, cases = 36, 120
@@ -55,11 +49,6 @@ def pprac_b03_064():
     c = cases - a
     d = controls - b
     return (a * d) / (b * c)
-
-
-def pprac_b03_065():
-    adj_ln_or = 0.25
-    return math.exp(adj_ln_or)
 
 
 def pprac_b03_067():
@@ -151,9 +140,8 @@ def pprac_b03_081():
 
 
 def pprac_b03_082():
-    q1, c1, q2, c2, q3, c3 = 80, 20, 120, 10, 200, 2.5
-    return (q1 * c1 + q2 * c2 + q3 * c3) / (q1 + q2 + q3)
-
+    lots = [(80, 20), (120, 10), (200, 2.5), (100, 0)]
+    return sum(q * p for q, p in lots) / sum(q for q, _ in lots)
 
 def pprac_b03_083():
     ppm, vol_l = 4, 50000
@@ -238,9 +226,9 @@ def pprac_b03_096():
 
 
 def pprac_b03_097():
-    r0, vd, ke = 150, 30, 0.10
-    return r0 / (ke * vd)
-
+    r0, vd, ke, target = 150, 30, 0.10, 45
+    css = r0 / (ke * vd)
+    return -math.log(1 - target / css) / ke
 
 def pprac_b03_098():
     dex_mosmol = (50000 / 180) * 1
