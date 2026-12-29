@@ -237,3 +237,12 @@
 - `psas-439`: School division collecting only needed screening data with specific consent and limited retention (RA 10173 Sec. 11, 13)
 - `psas-440`: Written consent or thorough disguise for workshop case-study brochure (Code IV-G)
 - `psas-441`: Psychometrician signing/releasing report without supervising psychologist signature (RA 10029 / IRR Sec. 3(d))
+- `psas-442`: Routine organizational implied consent (VII-B) vs storing diagnoses on shared HR drive without specific consent (RA 10173 Sec. 13)
+- `psas-443`: Court-ordered competency evaluation: consent exception (VII-B) + notice (III-J) + pertinent-only disclosure (IV-B)
+- `psas-444`: Psychologist delegating projective battery to psychometrician with co-signature still violates RA 10029 Sec. 3(d) / VII-I
+- `psas-445`: Compliant minor evaluation: parental consent + minor assent + plain-language feedback + protecting manual (III-J, VII-G, VII-H)
+- `psas-446`: Record-only review of another's report stating limits explicitly complies with Code Sec. VII-A
+- `psas-447`: Evaluating false claim that PRBP Code sets a fixed 5-year retention period (no fixed years in Code VI-A/VI-B)
+- `psas-448`: Free public seminar inventory demonstration on stage without risk briefing violates Code Sec. V-F
+- `psas-449`: Releasing 2-year-old clinical report to former employer on blanket intake signature violates IV-E / RA 10173 Sec. 13
+- `psas-450`: Psychometrician providing emergency crisis support in evacuation center until competent help arrives (Code Sec. II-B)
