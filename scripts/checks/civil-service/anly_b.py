@@ -84,3 +84,79 @@ def anly_163():
 
 def anly_164():
     return (0.35 - 0.25) * 5000000
+
+
+def anly_185():
+    return (60 + 80 + 50) + (15 + 20 + 15)
+
+
+def anly_186():
+    return 0.25 * 800
+
+
+def anly_187():
+    return (260 + 250 + 230 + 220) / 4
+
+
+def anly_188():
+    total = 40 + 50 + 50 + 60
+    return (60 / total) * 100
+
+
+def anly_189():
+    return ((500000 - 400000) / 400000) * 100
+
+
+def anly_192():
+    return 0.30 * 80 + 0.30 * 90 + 0.40 * 77.5
+
+
+def anly_193():
+    y23 = 30 + 50
+    y25 = 40 + 60
+    return ((y25 - y23) / y23) * 100
+
+
+def anly_194():
+    nets = [60 - 40, 55 - 45, 70 - 45, 80 - 50]
+    return max(nets) - min(nets)
+
+
+def anly_195():
+    return (0.30 + 0.25) * 180
+
+
+def anly_196():
+    return (40 * 2 + 40 * 5 + 20 * 7) / (40 + 40 + 20)
+
+
+def anly_197():
+    return ((1000 - 800) / 800) * 100
+
+
+def anly_199():
+    return 25 + 40 + 35 + 45 + 20
+
+
+def anly_200():
+    return 0.35 * 8000000
+
+
+def anly_201():
+    filings = (60 + 70 + 80 + 70) / 4
+    resolutions = (50 + 55 + 60 + 55) / 4
+    return filings - resolutions
+
+
+def anly_202():
+    total = 300 + 400 + 300
+    non_voters = 0.20 * 400
+    return ((total - non_voters) / total) * 100
+
+
+def anly_203():
+    return ((180 - 120) / 120) * 100
+
+
+def anly_204():
+    return 120000 * (30 / 20)
