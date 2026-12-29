@@ -211,7 +211,7 @@
 - `psas-413`: 14yo reluctant minor: parental permission plus age-appropriate assent (Code III-J / RA 11036 Sec. 8)
 - `psas-414`: Employer paying bill demands secrecy from applicant: clarify purpose, client, recipients beforehand (III-G / III-K)
 - `psas-415`: School psychometrician resigning: orderly confidential transfer of 150 files (III-L / VI-B)
-- `psas-416`: Client with unpaid bill requests summary for psychiatrist: do not withhold records for fees (VI-C)
+- `psas-416`: HR director asks psychometrician to upload raw item responses to shared folder: clarify conflict and offer co-signed summaries (I-C, VII-F)
 - `psas-417`: HR asks for scoring key and manual: decline to unqualified staff (VII-H / VII-I)
 - `psas-418`: Stolen laptop with unencrypted client reports: notify NPC and affected clients (RA 10173 Sec. 20)
 - `psas-419`: Using code numbers instead of client names in shared tracking sheet (Code VI-B)
