@@ -1,17 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import { Home, Gamepad2, BookOpen, Award, type LucideIcon } from 'lucide-react';
+import { Home, Gamepad2, BookOpen, ClipboardList, type LucideIcon } from 'lucide-react';
 import { SPRING } from '../../lib/motion';
 import { cn } from '../../lib/utils';
 import { AnimatedIcon } from '../common/AnimatedIcon';
 import { initialsOf, useSession } from '../../lib/auth';
+import { mockNav } from '../../lib/mockNav';
+import { useTrack } from '../../lib/tracks';
 
 const LEFT = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { to: '/subjects', label: 'Subjects', icon: BookOpen, end: false },
 ];
-const RIGHT = [{ to: '/flashcards', label: 'Cards', icon: Award, end: false }];
 
 const tab = 'flex-1 flex flex-col items-center justify-center gap-1 min-h-14 text-[11px] font-semibold select-none';
 
@@ -60,9 +61,10 @@ const BottomTabContent: React.FC<BottomTabContentProps> = ({ isActive, icon, lab
   );
 };
 
-/** Phone tab bar: Home · Subjects · Play (center) · Cards · Profile. The full menu is in the top bar. */
+/** Phone tab bar: Home · Subjects · Play (center) · Boards (or Mock) · Profile. The full menu is in the top bar. */
 export const BottomNav: React.FC = () => {
   const { session } = useSession();
+  const mock = mockNav(useTrack().id);
   const item = (t: { to: string; label: string; icon: LucideIcon; end: boolean }) => (
     <NavLink
       key={t.to}
@@ -101,7 +103,7 @@ export const BottomNav: React.FC = () => {
         )}
       </NavLink>
 
-      {RIGHT.map(item)}
+      {item({ to: mock.to, label: mock.short, icon: ClipboardList, end: false })}
 
       {/* Profile (avatar) */}
       <NavLink

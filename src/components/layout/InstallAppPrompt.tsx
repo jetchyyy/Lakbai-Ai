@@ -132,7 +132,7 @@ export const IosInstallModal: React.FC<IosInstallModalProps> = ({ open, isSafari
   );
 };
 
-const QUIET_ROUTES = ['/quiz', '/mock-exam'];
+const QUIET_ROUTES = ['/quiz', '/mock-exam', '/review', '/practice', '/mock-boards/'];
 
 /**
  * Floating PWA install prompt for Android/Chromium (native install prompt)

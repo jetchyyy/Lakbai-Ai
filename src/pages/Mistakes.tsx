@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircle, Trash2, ArrowRight, BookOpen, Check, HelpCircle } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
@@ -12,11 +12,16 @@ import { partitionMistakes, useFreeLimits } from '../lib/plan';
 import { Mistake, Question } from '../types';
 import { useSubjectsLoaded } from '../data/content';
 import { findQuestion, subjectOf } from '../data/questionBank';
+import { loadBoardQuestions } from '../data/boardQuestions';
+import { recordReview, unschedule } from '../lib/review';
 import { OPTION_LETTERS, correctIndexes, isCorrectAnswer, isPicked, isSata, toggleOption } from '../lib/sata';
 import { useTrack } from '../lib/tracks';
 import { QuestionStem } from '../components/quiz/QuestionStem';
 import { RichText } from '../components/common/RichText';
 
+
+/** Questions shown at a time; each one is a full card. */
+const PAGE_SIZE = 20;
 
 export const Mistakes: React.FC = () => {
   const navigate = useNavigate();
@@ -38,6 +43,7 @@ export const Mistakes: React.FC = () => {
     [allowedMistakes],
   );
   useSubjectsLoaded(mistakeSubjects, ['quizzes']);
+  const [shown, setShown] = useState(PAGE_SIZE);
 
   const getFilteredMistakes = () => {
     if (activeSubject === 'ALL') return allowedMistakes;
@@ -67,7 +73,10 @@ export const Mistakes: React.FC = () => {
     setCheckedMistakes(prev => ({ ...prev, [mistakeId]: true }));
   };
 
-  const handleRemoveMistake = (qId: string) => {
+  /** Off the list by hand: a corrected one still comes back in Today's Review, a deleted one doesn't. */
+  const handleRemoveMistake = (qId: string, corrected = false) => {
+    if (corrected) recordReview(qId, true);
+    else unschedule([qId]);
     setMistakes(prev => prev.filter(m => m.questionId !== qId));
     
     // Clear local state
@@ -79,6 +88,7 @@ export const Mistakes: React.FC = () => {
 
   const handleClearAll = () => {
     if (window.confirm("Are you sure you want to clear your entire mistakes history?")) {
+      unschedule(mistakes.map((m) => m.questionId));
       setMistakes([]);
       setSelectedAnswers({});
       setCheckedMistakes({});
@@ -86,6 +96,17 @@ export const Mistakes: React.FC = () => {
   };
 
   const filteredMistakes = getFilteredMistakes();
+  const pageMistakes = filteredMistakes.slice(0, shown);
+  // Mock board items live in their own files; load the ones on screen.
+  const pageKey = pageMistakes.map((m) => m.questionId).join();
+  const [, redraw] = useState(0);
+  useEffect(() => {
+    let live = true;
+    void loadBoardQuestions(pageKey ? pageKey.split(',') : []).then(() => live && redraw((n) => n + 1));
+    return () => {
+      live = false;
+    };
+  }, [pageKey]);
 
   return (
     <PageWrapper>
@@ -96,7 +117,7 @@ export const Mistakes: React.FC = () => {
             Incorrect Answers Pool
           </h2>
           <p className="text-xs text-slate-400 font-medium mt-0.5">
-            Mistakes are logged here automatically. Attempt them again to reinforce your learning.
+            Every question you miss is saved here and comes back in Today&rsquo;s Review.
           </p>
         </div>
 
@@ -113,7 +134,10 @@ export const Mistakes: React.FC = () => {
         {subjects.map(sub => (
           <button
             key={sub}
-            onClick={() => setActiveSubject(sub)}
+            onClick={() => {
+              setActiveSubject(sub);
+              setShown(PAGE_SIZE);
+            }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
               activeSubject === sub
                 ? 'bg-blue-600 text-white'
@@ -133,7 +157,7 @@ export const Mistakes: React.FC = () => {
         </Card>
       ) : (
         <div className="space-y-6 max-w-3xl mx-auto">
-          {filteredMistakes.map((m) => {
+          {pageMistakes.map((m) => {
             const q = getQuestionDetail(m.questionId);
             if (!q) return null;
 
@@ -225,7 +249,7 @@ export const Mistakes: React.FC = () => {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => handleRemoveMistake(q.id)}
+                          onClick={() => handleRemoveMistake(q.id, true)}
                           className="text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-950/20 text-xs font-bold"
                         >
                           Clear from list
@@ -252,6 +276,12 @@ export const Mistakes: React.FC = () => {
               </Card>
             );
           })}
+
+          {filteredMistakes.length > shown && (
+            <Button variant="secondary" fullWidth onClick={() => setShown((n) => n + PAGE_SIZE)}>
+              Show {Math.min(PAGE_SIZE, filteredMistakes.length - shown)} more
+            </Button>
+          )}
 
           {!isPro && filteredHiddenCount > 0 && (
             <UpgradePrompt

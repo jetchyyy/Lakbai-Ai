@@ -22,6 +22,7 @@ import { OfferBanner } from './components/layout/OfferBanner';
 // Each page is its own file, downloaded when first opened, so the landing
 // page doesn't wait for the quiz, games and charts.
 const Home = lazy(() => import('./pages/Home'));
+const Review = lazy(() => import('./pages/Review'));
 const Subjects = lazy(() => import('./pages/Subjects'));
 const Quiz = lazy(() => import('./pages/Quiz'));
 const CustomQuiz = lazy(() => import('./pages/CustomQuiz'));
@@ -95,6 +96,7 @@ import { CelebrateHost } from './components/common/CelebrateHost';
 import { FullScreenLoader, InlineLoader } from './components/common/Loader';
 import { ContentGate, type ContentKind } from './data/content';
 import { useTrack } from './lib/tracks';
+import { prefetchApp } from './lib/prefetch';
 import { AccountingOnlyGame } from './components/play/AccountingOnlyGame';
 import { NursingOnlyGame } from './components/play/NursingOnlyGame';
 import { NclexOnlyGame } from './components/play/NclexOnlyGame';
@@ -221,17 +223,32 @@ const PageSpinner: React.FC = () => <InlineLoader label="Opening" />;
 const Splash: React.FC = () => {
   const { status } = useSession();
   if (status === 'loading') return <FullScreenLoader target={0.8} text="Checking your account" />;
+  if (status === 'signing-out') return <FullScreenLoader target={0.9} text="Saving your progress and logging out" />;
   if (status === 'syncing') return <FullScreenLoader target={0.95} text="Loading your progress" />;
   return <FullScreenLoader target={0.9} text="Opening Lakbai AI" />;
 };
 
+/**
+ * Pages that only show progress open at once from this device's copy. The rest save answers, so
+ * they wait the moment it takes to get the account's latest (studying on top of an old copy could
+ * overwrite what was done on another device).
+ */
+const INSTANT_PAGES = ['/', '/play', '/subjects', '/leaderboard', '/profile', '/analytics', '/resources', '/notifications', '/mock-boards', '/refer'];
+
 const AppShell: React.FC = () => {
+  const { dataVersion } = useSession();
+  // Newer progress arrived from another device: redraw everything from it.
+  return <AppFrame key={dataVersion} />;
+};
+
+const AppFrame: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [streak, setStreak] = useState(0);
-  const { offer } = useSession();
+  const { offer, synced } = useSession();
+  const { subjects } = useTrack();
   const { pathname } = useLocation();
   // Inside a game (not the Play menu or the Live hub), hide the top bar and tab bar; GameHeader's back button exits.
-  const inGame = pathname.startsWith('/play/') && pathname !== '/play/live';
+  const inGame = (pathname.startsWith('/play/') && pathname !== '/play/live') || pathname === '/review';
 
   useEffect(() => {
     // Read daily streak on load
@@ -245,6 +262,8 @@ const AppShell: React.FC = () => {
       console.error(e);
     }
   }, []);
+
+  useEffect(() => (synced ? prefetchApp(subjects) : undefined), [synced, subjects]);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -281,9 +300,13 @@ const AppShell: React.FC = () => {
           
           <main className={`flex-1 flex flex-col ${inGame ? 'pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]' : ''} md:overflow-y-auto md:overscroll-contain md:pb-[env(safe-area-inset-bottom)]`}>
             {/* Inside the shell, keep the sidebar and top bar while a page loads. */}
+            {!synced && !INSTANT_PAGES.includes(pathname) ? (
+              <InlineLoader label="Getting your latest progress" />
+            ) : (
             <Suspense fallback={<PageSpinner />}>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/review" element={<Needs kinds={['quizzes', 'situations', 'flashcards', 'glossary']}><Review /></Needs>} />
               <Route path="/play" element={<Play />} />
               <Route path="/leaderboard" element={<Leaderboard />} />
               <Route path="/play/run" element={<Needs kinds={['quizzes']}><QuickRun /></Needs>} />
@@ -332,15 +355,21 @@ const AppShell: React.FC = () => {
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>
+            )}
           </main>
           {!inGame && <BottomNav />}
           {!IS_STORE_APP && <InstallAppPrompt />}
-          <NotificationPrompt />
-          <ReferralRewardToast />
-          <PetBuddy />
-          <ReferralSpotlight />
-          <RewardsHost />
-          <DailyGoalReward />
+          {/* These save coins, rewards or the pet, so they wait for the account's latest too. */}
+          {synced && (
+            <>
+              <NotificationPrompt />
+              <ReferralRewardToast />
+              <PetBuddy />
+              <ReferralSpotlight />
+              <RewardsHost />
+              <DailyGoalReward />
+            </>
+          )}
           <LeaveGuard />
           <FloatingCalculator />
         </div>

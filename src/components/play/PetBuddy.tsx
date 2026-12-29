@@ -7,7 +7,7 @@ import { useDraggableOffset } from '../../hooks/useDraggableOffset';
 import { FREEZE_WARNING_MS, isFrozen, moodOf, msUntilFreeze, neediest, stageFor, THAW_NEEDED, type PetStat } from '../../game/pet';
 
 /** Pages where the buddy would cover answers or distract: games, quizzes, exams and its own page. */
-const HIDDEN_PREFIXES = ['/play/', '/quiz', '/mock-exam', '/practice'];
+const HIDDEN_PREFIXES = ['/play/', '/review', '/quiz', '/mock-exam', '/practice'];
 
 const NEED_LINE: Record<PetStat, string> = { fullness: "I'm hungry!", joy: "I'm bored. Play with me?", clean: 'I need a bath!' };
 const CHEERS = [

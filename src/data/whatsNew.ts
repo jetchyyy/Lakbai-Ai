@@ -26,6 +26,15 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    id: '2026-12-29-todays-review',
+    date: '2026-12-29',
+    kind: 'new',
+    title: 'Today’s Review',
+    body: 'Home now starts with one short review made for you: questions you missed, cards you are about to forget and a few new questions from your weak topics. Every wrong answer is saved, including the ones from quizzes and mock boards, and comes back on a schedule until you know it.',
+    link: '/review',
+    linkLabel: 'Start review',
+  },
+  {
     id: '2026-12-25-plan-per-license',
     date: '2026-12-25',
     kind: 'fixed',

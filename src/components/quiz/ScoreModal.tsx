@@ -99,6 +99,12 @@ export const ScoreModal: React.FC<ScoreModalProps> = ({
             : "Do not get discouraged. Review your incorrect answers using the mistakes review panel to master these concepts."}
       </p>
 
+      {score < total && (
+        <p className="mb-5 rounded-xl bg-blue-50 px-4 py-3 text-sm font-semibold text-slate-800 dark:bg-blue-950/30 dark:text-slate-100">
+          What you missed is saved. It comes back in Today&rsquo;s Review tomorrow.
+        </p>
+      )}
+
       {/* Buttons */}
       <div className="flex flex-col gap-2.5">
         {onReviewMistakes && score < total && (
