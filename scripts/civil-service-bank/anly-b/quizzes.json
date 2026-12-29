@@ -200,25 +200,25 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 0,
-    "explanation": "The arrow rotates 90 degrees clockwise in each step: up (0 degrees), right (90 degrees), down (180 degrees), left (270 degrees), and back to up (0 degrees) in the fifth frame. Figure A points up. Figure B points right (90 degrees), Figure C points down (180 degrees), and Figure D points left (270 degrees).",
-    "difficulty": "easy",
+    "explanation": "Two rules apply: (1) the arrow rotates 90 degrees clockwise in each step (up 0, right 90, down 180, left 270, returning to up 0); (2) the solid dot moves counterclockwise around the four corners (top-right, top-left, bottom-left, bottom-right, returning to top-right). Figure A matches both rules. Figure B points right (90 degrees) instead of up; Figure C places the dot at top-left instead of top-right; Figure D points left (270 degrees) instead of up.",
+    "difficulty": "medium",
     "topic": "Abstract Reasoning",
-    "reference": "Abstract Reasoning: 90-degree clockwise rotation",
+    "reference": "Abstract Reasoning: 90-degree CW rotation and CCW corner dot",
     "category": "theory",
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 90 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 180 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 270 }],
+        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right" }],
+        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left" }],
+        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 180 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-left" }],
+        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "bottom-right" }],
         "?"
       ],
       "choices": [
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 90 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 180 }],
-        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 270 }]
+        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right" }],
+        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 90 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right" }],
+        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 0 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left" }],
+        [{ "kind": "arrow", "size": "m", "fill": "none", "rotation": 270 }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-right" }]
       ]
     }
   },
@@ -227,25 +227,25 @@
     "question": "Which figure completes the sequence?",
     "options": ["Figure A", "Figure B", "Figure C", "Figure D"],
     "answer": 3,
-    "explanation": "The number of solid dots increases by 1 in each consecutive frame: 1, 2, 3, 4, so the fifth frame has 5 dots. Figure D has 5 dots. Figure A has 3 dots, Figure B has 4 dots, and Figure C has 6 dots.",
-    "difficulty": "easy",
+    "explanation": "Two rules apply: (1) the central square alternates unshaded and striped (unshaded, striped, unshaded, striped, so the fifth frame is unshaded); (2) the top-left solid dot count increases by 1 each step (1, 2, 3, 4, so the fifth frame has 5 dots). Figure D matches both rules. Figure A has 3 dots instead of 5; Figure B is striped instead of unshaded; Figure C has 6 dots instead of 5.",
+    "difficulty": "medium",
     "topic": "Abstract Reasoning",
-    "reference": "Abstract Reasoning: dot count progression",
+    "reference": "Abstract Reasoning: alternating fill and dot count progression",
     "category": "theory",
     "figure": {
       "type": "pattern",
       "sequence": [
-        [{ "kind": "dot", "size": "s", "fill": "solid", "count": 1 }],
-        [{ "kind": "dot", "size": "s", "fill": "solid", "count": 2 }],
-        [{ "kind": "dot", "size": "s", "fill": "solid", "count": 3 }],
-        [{ "kind": "dot", "size": "s", "fill": "solid", "count": 4 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 1 }],
+        [{ "kind": "square", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 2 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
+        [{ "kind": "square", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 4 }],
         "?"
       ],
       "choices": [
-        [{ "kind": "dot", "size": "s", "fill": "solid", "count": 3 }],
-        [{ "kind": "dot", "size": "s", "fill": "solid", "count": 4 }],
-        [{ "kind": "dot", "size": "s", "fill": "solid", "count": 6 }],
-        [{ "kind": "dot", "size": "s", "fill": "solid", "count": 5 }]
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 3 }],
+        [{ "kind": "square", "size": "m", "fill": "striped" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 6 }],
+        [{ "kind": "square", "size": "m", "fill": "none" }, { "kind": "dot", "size": "s", "fill": "solid", "position": "top-left", "count": 5 }]
       ]
     }
   },
