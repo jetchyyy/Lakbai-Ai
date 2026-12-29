@@ -44,6 +44,8 @@ export const isPicked = (q: Question, chosen: number | undefined, idx: number): 
 /** Hides SATA items from places that can only ask a single-answer question (games, daily, live rooms). */
 export const singleAnswerOnly = (qs: Question[]): Question[] => qs.filter((q) => !isSata(q));
 
+/** Error items list the marked parts in sentence order, with this choice last. */
+const NO_ERROR = /^(no error|walang mali)\.?$/i;
 const FIXED_FIGURE_OPTIONS = ['Figure A', 'Figure B', 'Figure C', 'Figure D'];
 
 /** The same question with its choices in a fresh random order (answer and select follow). */
@@ -51,6 +53,7 @@ export function shuffleChoices(q: Question): Question {
   if (q.options.length === 4 && q.options.every((opt, i) => opt.trim() === FIXED_FIGURE_OPTIONS[i])) {
     return q;
   }
+  if (NO_ERROR.test(q.options[q.options.length - 1]?.trim() ?? '')) return q;
   const order = shuffleArray(q.options.map((_, i) => i));
   const moved = (old: number) => order.indexOf(old);
   const select = isSata(q) ? q.select!.map(moved).sort((a, b) => a - b) : undefined;

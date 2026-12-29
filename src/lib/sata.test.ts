@@ -67,6 +67,11 @@ describe('select-all-that-apply scoring', () => {
   });
 });
 
+it('keeps "No error" last when shuffling', () => {
+  const q: Question = { ...mcq, options: ['have received', 'a certificate', 'from the council', 'No error'], answer: 0 };
+  for (let n = 0; n < 20; n++) expect(shuffleChoices(q)).toEqual(q);
+});
+
 describe('single-answer pools exclude SATA', () => {
   beforeAll(async () => {
     await loadSubjects(['CAT'], ['quizzes']);

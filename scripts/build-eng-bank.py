@@ -48,11 +48,13 @@ LETTERS = re.compile(r'\b[Oo]ptions? [A-D]\b|\([A-D]\) (?:is|uses|omits)|\b(?:[F
 
 
 FIGURE_OPTIONS = ['Figure A', 'Figure B', 'Figure C', 'Figure D']
+# Error items list the marked parts in sentence order with this last (same rule in src/lib/sata.ts).
+NO_ERROR = {'no error', 'walang mali'}
 
 
 def shuffled(q):
     """The item with its options in a random but repeatable order, so keys never follow a pattern."""
-    if q.get('options') == FIGURE_OPTIONS:
+    if q.get('options') == FIGURE_OPTIONS or q['options'][-1].strip(' .').lower() in NO_ERROR:
         return q
     order = list(range(4))
     random.Random(q['id']).shuffle(order)
