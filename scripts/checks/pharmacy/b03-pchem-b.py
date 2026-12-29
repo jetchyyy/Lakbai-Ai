@@ -18,8 +18,8 @@ def pchem_b03_063():
 
 
 def pchem_b03_071():
-    dose_mg, doses_per_day, mw = 600.0, 2, 337.35
-    return (dose_mg * doses_per_day) / mw
+    dose_per_m2, bsa, mw_cisplatin, aw_pt = 100.0, 1.70, 300.05, 195.08
+    return dose_per_m2 * bsa * (aw_pt / mw_cisplatin)
 
 
 def pchem_b03_075():
@@ -28,8 +28,8 @@ def pchem_b03_075():
 
 
 def pchem_b03_082():
-    dose_mg, doses_per_day, mw = 500.0, 2, 176.12
-    return (dose_mg * doses_per_day) / mw
+    iu_per_week, weeks, iu_per_mcg, mw = 50000.0, 8, 40.0, 384.6
+    return (iu_per_week * weeks / iu_per_mcg) / mw
 
 
 def pchem_b03_086():
