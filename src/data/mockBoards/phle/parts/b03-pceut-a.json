@@ -288,5 +288,312 @@
   "reference": "USP <1174> Powder Flow: compressibility index",
   "category": "problem",
   "math": true
+ },
+ {
+  "id": "pceut-b03-013",
+  "question": "A dilute suspension in water ($\\eta_0 = 0.89\\text{ cP}$) has a volume fraction of rigid spheres $\\phi = 0.05$. Using the Einstein relation $\\eta = \\eta_0(1 + 2.5\\phi)$, what is its viscosity?",
+  "options": [
+   "$0.935\\text{ cP}$",
+   "$0.111\\text{ cP}$",
+   "$1.00\\text{ cP}$",
+   "$12.0\\text{ cP}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $\\eta_0 = 0.89\\text{ cP}$; $\\phi = 0.05$.\nFormula: $\\eta = \\eta_0(1 + 2.5\\phi)$\nSubstitution: $\\eta = 0.89(1 + 0.125)$\nAnswer: $1.00\\text{ cP}$\n$0.935\\text{ cP}$ omits the factor $2.5$. $0.111\\text{ cP}$ drops the $1$ and gives only the increment. $12.0\\text{ cP}$ enters $\\phi$ as $5$ instead of $0.05$.",
+  "difficulty": "medium",
+  "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
+  "reference": "Einstein viscosity equation",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-014",
+  "question": "Why does the surface tension of water fall as a surfactant is added but stay nearly constant above the critical micelle concentration (CMC)?",
+  "options": [
+   "Above the CMC, added molecules form micelles, so the free monomer level at the surface hardly changes",
+   "Above the CMC, added molecules stack in thicker surface layers, so each extra layer has no further effect",
+   "Above the CMC, added molecules precipitate as crystals, so the dissolved amount in water stops increasing",
+   "Above the CMC, micelles adsorb at the surface in place of monomers, so the two effects cancel each other"
+  ],
+  "answer": 0,
+  "explanation": "Below the CMC added surfactant adsorbs at the air-water interface and lowers surface tension. Once the CMC is reached, further molecules associate into micelles in the bulk, so monomer activity and surface adsorption stay essentially constant.\nSurfactants form a monolayer, not stacked layers. Micelle formation is not crystallization. Micelles have hydrophilic exteriors and are not surface active.",
+  "difficulty": "medium",
+  "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
+  "reference": "Surface activity and micellization",
+  "category": "theory"
+ },
+ {
+  "id": "pceut-b03-015",
+  "question": "For predicting the dissolution behavior of a polydisperse drug powder, why is the volume-surface (Sauter) diameter $d_{vs}$ preferred over the number-length mean $d_{ln}$?",
+  "options": [
+   "$d_{vs}$ is directly related to specific surface area, while $d_{ln}$ is a simple count average",
+   "$d_{vs}$ counts only the number of fine particles, while $d_{ln}$ weighs them by their surfaces",
+   "$d_{vs}$ is the size at the most frequent count, while $d_{ln}$ is weighted by particle volume",
+   "$d_{vs}$ is inversely related to specific surface area, while $d_{ln}$ is a simple count average"
+  ],
+  "answer": 3,
+  "explanation": "$d_{vs} = \\sum nd^3 / \\sum nd^2$ and $S_w = 6/(\\rho\\, d_{vs})$, so it links directly to the surface available for dissolution. $d_{ln} = \\sum nd / \\sum n$ is the arithmetic count mean, heavily influenced by numerous fines.\nSurface area rises as $d_{vs}$ falls, so the relation is inverse. $d_{vs}$ is not a count of fines, and $d_{ln}$ is not surface weighted. The most frequent size is the mode.",
+  "difficulty": "medium",
+  "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
+  "reference": "Micromeritics: statistical diameters",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-016",
+  "question": "A drug powder consists of uniform nonporous spheres of diameter $2.5\\ \\mu\\text{m}$ and true density $1.25\\text{ g/cm}^3$. What is its specific surface area?",
+  "options": [
+   "$3.84\\text{ m}^2\\text{/g}$",
+   "$1.92\\text{ m}^2\\text{/g}$",
+   "$0.960\\text{ m}^2\\text{/g}$",
+   "$2.40\\text{ m}^2\\text{/g}$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $d = 2.5 \\times 10^{-4}\\text{ cm}$; $\\rho = 1.25\\text{ g/cm}^3$.\nFormula: $S_w = \\dfrac{6}{\\rho d}$\nSubstitution: $S_w = \\dfrac{6}{1.25 \\times 2.5 \\times 10^{-4}} = 19{,}200\\text{ cm}^2\\text{/g}$\nAnswer: $1.92\\text{ m}^2\\text{/g}$\n$3.84$ puts the radius in place of the diameter. $0.960$ uses $3/(\\rho d)$. $2.40$ omits the density.",
+  "difficulty": "hard",
+  "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
+  "reference": "Specific surface area of spherical particles",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-017",
+  "question": "A du Noüy ring tensiometer reading is a force $F = 580\\text{ dyn}$ with a ring of circumference $L = 6.0\\text{ cm}$ and correction factor $\\beta = 0.96$. Using $\\gamma = \\dfrac{F\\beta}{2L}$, what is the surface tension?",
+  "options": [
+   "$46.4\\text{ dyn/cm}$",
+   "$92.8\\text{ dyn/cm}$",
+   "$48.3\\text{ dyn/cm}$",
+   "$50.3\\text{ dyn/cm}$"
+  ],
+  "answer": 0,
+  "explanation": "Given: $F = 580\\text{ dyn}$; $L = 6.0\\text{ cm}$; $\\beta = 0.96$.\nFormula: $\\gamma = \\dfrac{F\\beta}{2L}$\nSubstitution: $\\gamma = \\dfrac{580 \\times 0.96}{2 \\times 6.0}$\nAnswer: $46.4\\text{ dyn/cm}$\n$92.8$ omits the $2$ for the inner and outer liquid films. $48.3$ omits the correction factor. $50.3$ divides by $\\beta$ instead of multiplying.",
+  "difficulty": "hard",
+  "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
+  "reference": "Du Noüy ring method",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-018",
+  "question": "The plot shows the surface tension of aqueous solutions of a nonionic surfactant against $\\log_{10}$ concentration. Which statement gives the CMC and the correct use of the Gibbs adsorption isotherm?",
+  "options": [
+   "CMC $1.0 \\times 10^{-3}\\text{ M}$; surface excess is minus the plateau slope divided by $2.303RT$",
+   "CMC $1.0 \\times 10^{-3}\\text{ M}$; surface excess is minus the falling slope times $2.303RT$",
+   "CMC $1.0 \\times 10^{-3}\\text{ M}$; surface excess is minus the falling slope divided by $2.303RT$",
+   "CMC $1.0 \\times 10^{-5}\\text{ M}$; surface excess is minus the falling slope divided by $2.303RT$"
+  ],
+  "answer": 2,
+  "explanation": "The curve breaks at $\\log C = -3$, so the CMC is $10^{-3}\\text{ M}$. The Gibbs isotherm for a nonionic surfactant is $\\Gamma = -\\dfrac{1}{2.303RT}\\dfrac{d\\gamma}{d\\log C}$, using the slope of the descending line just below the CMC.\nThe plateau slope is about zero and would give no adsorption. Multiplying by $2.303RT$ inverts the relation. $10^{-5}\\text{ M}$ is only the lowest concentration plotted.",
+  "difficulty": "hard",
+  "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
+  "reference": "Gibbs adsorption isotherm and CMC determination",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "caption": "Surface tension against log concentration",
+   "xLabel": "log C (C in mol/L)",
+   "yLabel": "Surface tension (dyn/cm)",
+   "series": [
+    {
+     "label": "Surfactant",
+     "points": [
+      [
+       -5,
+       72
+      ],
+      [
+       -4.5,
+       63
+      ],
+      [
+       -4,
+       54
+      ],
+      [
+       -3.5,
+       45
+      ],
+      [
+       -3,
+       36
+      ],
+      [
+       -2.5,
+       36
+      ],
+      [
+       -2,
+       36
+      ],
+      [
+       -1.5,
+       36
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "pceut-b03-019",
+  "question": "Equal additions of NaCl, $\\text{CaCl}_2$ and $\\text{AlCl}_3$ solutions are tested on a negatively charged sol. According to the Schulze-Hardy rule, how do the minimum cation concentrations needed to flocculate it compare?",
+  "options": [
+   "$\\text{Al}^{3+}$ far above $\\text{Ca}^{2+}$, which is far above $\\text{Na}^+$, roughly as $z^6$",
+   "$\\text{Na}^+$ far above $\\text{Ca}^{2+}$, which is far above $\\text{Al}^{3+}$, roughly as $1/z^6$",
+   "$\\text{Na}^+$ above $\\text{Ca}^{2+}$, which is above $\\text{Al}^{3+}$, in a simple $3:2:1$ ratio",
+   "$\\text{Na}^+$, $\\text{Ca}^{2+}$ and $\\text{Al}^{3+}$ about equal, as the chloride ion decides"
+  ],
+  "answer": 1,
+  "explanation": "Flocculating power is governed by the valence of the counterion (here the cation) and rises very steeply with it: the flocculation value varies roughly with $1/z^6$, so far less $\\text{Al}^{3+}$ than $\\text{Ca}^{2+}$, and less $\\text{Ca}^{2+}$ than $\\text{Na}^+$, is needed.\nThe $z^6$ order describes flocculating power, not the concentration needed. The dependence is not a linear charge ratio. Chloride is the co-ion of a negative sol and has little effect.",
+  "difficulty": "hard",
+  "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
+  "reference": "Schulze-Hardy rule",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-020",
+  "question": "The rheogram of an ophthalmic gel supplied in a syringe is shown. Which interpretation is correct?",
+  "options": [
+   "It has a yield value and is antithixotropic: it thickens on injection and then thins in the eye",
+   "It has no yield value and is thixotropic: it thins on injection and slowly rebuilds in the eye",
+   "It has a yield value and is thixotropic: it thins on injection and stays thin once in the eye",
+   "It has a yield value and is thixotropic: it thins on injection and slowly rebuilds in the eye"
+  ],
+  "answer": 3,
+  "explanation": "Flow starts only above a stress of about $20\\text{ dyn/cm}^2$ (yield value). The down curve lies at lower stress than the up curve, so structure was broken by shear: thixotropy. It thins under the plunger (syringeability) and recovers its structure at rest, which prolongs ocular retention.\nAntithixotropy puts the down curve at higher stress. The curve does not start at zero stress. Thixotropic structure recovers with time, so it does not stay thin.",
+  "difficulty": "hard",
+  "topic": "Rheology, interfacial phenomena, colloids and micromeritics",
+  "reference": "Thixotropy and hysteresis loops",
+  "category": "theory",
+  "math": true,
+  "figure": {
+   "type": "plot",
+   "caption": "Flow curve of an ophthalmic gel",
+   "xLabel": "Shear stress (dyn/cm²)",
+   "yLabel": "Rate of shear (s⁻¹)",
+   "series": [
+    {
+     "label": "Up curve",
+     "points": [
+      [
+       20,
+       0
+      ],
+      [
+       48,
+       10
+      ],
+      [
+       68,
+       20
+      ],
+      [
+       82,
+       30
+      ],
+      [
+       90,
+       40
+      ]
+     ]
+    },
+    {
+     "label": "Down curve",
+     "dashed": true,
+     "points": [
+      [
+       90,
+       40
+      ],
+      [
+       66,
+       30
+      ],
+      [
+       46,
+       20
+      ],
+      [
+       28,
+       10
+      ],
+      [
+       12,
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "pceut-b03-021",
+  "question": "A biological product must be kept in a pharmacy refrigerator, and a vaccine in a freezer. Which pair states the USP temperature ranges for these two storage conditions?",
+  "options": [
+   "Refrigerator $8$ to $15\\,^\\circ\\text{C}$; freezer $-25$ to $-10\\,^\\circ\\text{C}$",
+   "Refrigerator $2$ to $8\\,^\\circ\\text{C}$; freezer $-25$ to $-10\\,^\\circ\\text{C}$",
+   "Refrigerator $2$ to $8\\,^\\circ\\text{C}$; freezer $-80$ to $-60\\,^\\circ\\text{C}$",
+   "Refrigerator $0$ to $5\\,^\\circ\\text{C}$; freezer $-10$ to $0\\,^\\circ\\text{C}$"
+  ],
+  "answer": 1,
+  "explanation": "USP defines a refrigerator (controlled cold temperature) as $2$ to $8\\,^\\circ\\text{C}$ and a freezer as $-25$ to $-10\\,^\\circ\\text{C}$.\n$8$ to $15\\,^\\circ\\text{C}$ is cool storage. $-80$ to $-60\\,^\\circ\\text{C}$ is ultra-cold storage, not the USP freezer range. $0$ to $5\\,^\\circ\\text{C}$ and $-10$ to $0\\,^\\circ\\text{C}$ are not the USP limits.",
+  "difficulty": "easy",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "USP <659> Packaging and Storage Requirements",
+  "category": "theory",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-022",
+  "question": "A reconstituted oral suspension containing $50\\text{ mg/mL}$ degrades by zero-order kinetics with $k_0 = 1.2\\text{ mg/mL/day}$. After how many days will it reach $90\\%$ of the initial concentration?",
+  "options": [
+   "$4.38\\text{ days}$",
+   "$20.8\\text{ days}$",
+   "$37.5\\text{ days}$",
+   "$4.17\\text{ days}$"
+  ],
+  "answer": 3,
+  "explanation": "Given: $C_0 = 50\\text{ mg/mL}$; $k_0 = 1.2\\text{ mg/mL/day}$.\nFormula: $t_{90} = \\dfrac{0.10\\, C_0}{k_0}$\nSubstitution: $t_{90} = \\dfrac{5.0}{1.2}$\nAnswer: $4.17\\text{ days}$\n$4.38$ applies the first-order $0.105/k$ with $k = 1.2/50$. $20.8$ is the half-life. $37.5$ is the time until $90\\%$ is lost.",
+  "difficulty": "medium",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "Zero-order kinetics: shelf-life",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-023",
+  "question": "An IV admixture loses $10\\%$ of its potency in $12\\text{ h}$ at $25\\,^\\circ\\text{C}$ by first-order kinetics. What is its half-life at this temperature?",
+  "options": [
+   "$60.0\\text{ h}$",
+   "$182\\text{ h}$",
+   "$78.9\\text{ h}$",
+   "$3.61\\text{ h}$"
+  ],
+  "answer": 2,
+  "explanation": "Given: $C/C_0 = 0.90$ at $t = 12\\text{ h}$.\nFormula: $k_1 = \\dfrac{\\ln(C_0/C)}{t}$; $t_{1/2} = \\dfrac{0.693}{k_1}$\nSubstitution: $k_1 = \\dfrac{\\ln(1/0.90)}{12} = 0.00878\\text{ h}^{-1}$\nAnswer: $t_{1/2} = 78.9\\text{ h}$\n$60.0\\text{ h}$ assumes a constant $10\\%$ loss every $12\\text{ h}$ (zero order). $182\\text{ h}$ uses $\\log$ instead of $\\ln$ for $k_1$. $3.61\\text{ h}$ takes $90\\%$ as lost instead of remaining.",
+  "difficulty": "medium",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "First-order kinetics: rate constant and half-life",
+  "category": "problem",
+  "math": true
+ },
+ {
+  "id": "pceut-b03-024",
+  "question": "Why can a suspension of a poorly soluble drug show apparent zero-order degradation although the dissolved drug degrades by first-order kinetics?",
+  "options": [
+   "Undissolved solid keeps replacing what degrades, so the dissolved concentration stays constant",
+   "Undissolved solid degrades faster than the solution, so the two rates always add up to a constant",
+   "Suspended particles adsorb the water, so the reaction no longer depends on any drug concentration",
+   "Suspended particles raise the viscosity, so diffusion fixes the rate at a single constant value"
+  ],
+  "answer": 0,
+  "explanation": "Degradation rate is $k_1[\\text{D}]$ in solution. As long as excess solid remains, dissolution restores $[\\text{D}]$ to the solubility $S$, so the rate $k_1 S = k_0$ is constant (apparent zero order).\nThe solid usually degrades much more slowly than the solution. Water is not removed by the particles. Viscosity is not what makes the rate independent of the total drug.",
+  "difficulty": "medium",
+  "topic": "Chemical kinetics, drug stability and shelf-life",
+  "reference": "Apparent zero-order kinetics in suspensions",
+  "category": "theory",
+  "math": true
  }
 ]
