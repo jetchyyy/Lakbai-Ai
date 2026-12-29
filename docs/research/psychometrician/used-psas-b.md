@@ -71,6 +71,29 @@
 - `psas-273`: Vocational interest + multiple-aptitude battery for Grade 12 major choice
 - `psas-274`: Bender-Gestalt II for visual-motor integration in 10-year-old
 - `psas-275`: NEO-PI-R / NEO-PI-3 for normal-range Big Five facets
+- `psas-276`: WISC-V age range (6:0–16:11) for 12-year-old
+- `psas-277`: NEO-FFI 60-item short form for 15-minute HR screening
+- `psas-278`: Panukat ng Pagkataong Pilipino (Carlota)
+- `psas-279`: Children's Apperception Test (Bellak) for 6-year-old
+- `psas-280`: Rotter Incomplete Sentences Blank (40-stem semi-structured adjustment)
+- `psas-281`: Bayley Scales of Infant and Toddler Development for 18-month-old
+- `psas-282`: MCMI-IV base-rate clinical inventory for 32yo personality disorder intake
+- `psas-283`: Raven's Advanced Progressive Matrices (APM) for gifted college applicants
+- `psas-284`: Adaptive behavior scale (ABAS-3) for stroke survivor daily-living independence
+- `psas-285`: Comprehensive neuropsychological battery (Halstead-Reitan) for 70yo decline
+- `psas-286`: Eysenck EPQ-R (P, E, N, Lie scale)
+- `psas-287`: Multiple-aptitude battery (DAT/GATB) for tech-voc trade placement
+- `psas-288`: BDI-II two-week depression severity screen for 19yo student
+- `psas-289`: Masaklaw na Panukat ng Loob (del Pilar)
+- `psas-290`: Individual achievement test (WIAT-4) for college student writing/math gap
+- `psas-291`: MoCA 10-minute cognitive screen for 74yo outpatient
+- `psas-292`: Pairing PAI (clinical) vs NEO-PI-3 (healthy college sample)
+- `psas-293`: EPPS ipsative within-person counseling vs between-person HR selection
+- `psas-294`: SB5 five verbal/nonverbal factors vs WAIS-5 split Visual Spatial / Fluid Reasoning
+- `psas-295`: MMPI-A-RF (16yo clinical) vs 16PF (25yo pre-employment)
+- `psas-296`: Group symptom screen for 500 workers vs individual interview + PAI for inpatient
+- `psas-297`: R-PAS implicit processing vs MMPI-3 explicit self-report with validity scales
+- `psas-298`: Achievement (acquired skills) vs intelligence (broader reasoning) for remedial vs broad delay
 - `psas-312`: Psychometrician assessment plan (Filipino-medium factory applicant: objective personality + depression screen under supervision)
 - `psas-327`: Misentered chronological age (7yo on 8yo norms) depresses standard score
 - `psas-338`: Client sobbing mid-inventory: pause, attend to distress, consult supervisor
