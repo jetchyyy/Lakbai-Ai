@@ -13,6 +13,7 @@ const LABELS: Record<WaitlistLicense, { tab: string; title: string }> = {
   rme: { tab: 'Master Electrician (RMELE)', title: 'Master Electrician' },
   mech: { tab: 'Mechanical (MELE)', title: 'Mechanical Engineer' },
   phle: { tab: 'Pharmacy (PhLE)', title: 'Pharmacist Licensure Exam' },
+  cse: { tab: 'Civil Service (CSE)', title: 'Civil Service Exam' },
 };
 
 const monthLabel = (ym: string | null) =>

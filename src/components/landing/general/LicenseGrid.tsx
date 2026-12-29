@@ -30,6 +30,13 @@ const TONES = {
     chip: 'bg-slate-100 dark:bg-slate-800',
     action: 'bg-navy text-warm-white dark:bg-blue-500 dark:text-slate-900',
   },
+  emerald: {
+    tile: 'bg-emerald-700 text-warm-white dark:bg-emerald-800 dark:ring-1 dark:ring-white/10',
+    body: 'text-emerald-50/90',
+    check: 'text-emerald-200',
+    chip: 'bg-white/15',
+    action: 'bg-white text-emerald-900',
+  },
 } as const;
 /** Ordered so tiles next to or above each other differ. */
 const ORDER: (keyof typeof TONES)[] = ['navy', 'orange', 'light', 'navy', 'orange', 'navy', 'orange', 'light'];
@@ -82,7 +89,7 @@ export const LicenseGrid: React.FC<{ features: Features }> = ({ features }) => {
           const wide = wideTile(i, licenses.length);
           return (
             <Reveal key={license.id} as="li" delay={stagger(i % 3, 0.08)} from={{ y: 28 }} className={wide ? 'lg:col-span-3' : 'lg:col-span-2'}>
-              <Tile license={license} open={isLicenseOpen(license, features)} wide={wide} tone={ORDER[i % ORDER.length]} />
+              <Tile license={license} open={isLicenseOpen(license, features)} wide={wide} tone={license.id === 'civil-service' ? 'emerald' : ORDER[i % ORDER.length]} />
             </Reveal>
           );
         })}

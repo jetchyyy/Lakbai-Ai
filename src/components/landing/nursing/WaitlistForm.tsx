@@ -65,6 +65,11 @@ const LICENSE_COPY: Record<
     short: 'PhLE',
     schoolPlaceholder: 'e.g. UP Manila, UST',
   },
+  cse: {
+    name: 'Civil Service Exam',
+    short: 'CSE',
+    schoolPlaceholder: 'e.g. UP Diliman, or your agency',
+  },
 };
 
 /** Waitlist sign-up form for upcoming reviewers (Nursing, LET, Civil, Electrical, Mechanical, Pharmacy). */

@@ -68,6 +68,19 @@ describe('validateWaitlistForm', () => {
     expect(validateWaitlistForm({ ...base, examMonth: '2028-03' }, 'civil')).toMatchObject({ ok: false, field: 'examMonth' });
   });
 
+  it('offers only March and August 2027 sittings for cse', () => {
+    expect(validateWaitlistForm({ ...base, examMonth: '2027-03' }, 'cse')).toMatchObject({
+      ok: true,
+      body: { license: 'cse', examMonth: '2027-03' },
+    });
+    expect(validateWaitlistForm({ ...base, examMonth: '2027-08' }, 'cse')).toMatchObject({
+      ok: true,
+      body: { license: 'cse', examMonth: '2027-08' },
+    });
+    expect(validateWaitlistForm(base, 'cse').ok).toBe(true);
+    expect(validateWaitlistForm({ ...base, examMonth: '2027-09' }, 'cse')).toMatchObject({ ok: false, field: 'examMonth' });
+  });
+
   it('rejects empty, too-short, or too-long names', () => {
     expect(validateWaitlistForm({ ...base, name: '   ' })).toMatchObject({ ok: false, field: 'name' });
     expect(validateWaitlistForm({ ...base, name: 'A' })).toMatchObject({ ok: false, field: 'name' });

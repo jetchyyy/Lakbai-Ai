@@ -103,6 +103,8 @@ export interface Features {
   mechanical?: boolean;
   /** The Pharmacist (PhLE) track: flag on, early access, or staff. */
   pharmacy?: boolean;
+  /** The Civil Service Exam (CSE) track: flag on, early access, or staff. */
+  civilService?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */

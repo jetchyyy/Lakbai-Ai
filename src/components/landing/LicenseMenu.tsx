@@ -99,7 +99,7 @@ export const LicenseMenu: React.FC<Props> = ({ features, nav, theme, onToggleThe
             className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-slate-200 bg-slate-50 shadow-lg dark:border-slate-800 dark:bg-slate-950"
           >
             <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7">
-              <nav aria-label="Licenses" className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
+              <nav aria-label="Licenses" className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-5">
                 {LICENSE_GROUPS.map((group) => {
                   const licenses = licensesByGroup(group.id, features);
                   if (licenses.length === 0) return null;

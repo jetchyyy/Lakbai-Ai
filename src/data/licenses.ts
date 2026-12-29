@@ -15,6 +15,7 @@ export const LICENSE_GROUPS = [
   { id: 'engineering', label: 'Engineering' },
   { id: 'accounting', label: 'Accounting' },
   { id: 'teaching', label: 'Teaching' },
+  { id: 'government', label: 'Government' },
 ] as const;
 export type LicenseGroupId = (typeof LICENSE_GROUPS)[number]['id'];
 
@@ -185,6 +186,22 @@ export const LICENSES: License[] = [
     flag: 'pharmacy',
     openBlurb: 'Board-style practice, prescriptions, curves and 2-day mock boards for all six PhLE modules.',
     openFacts: ['All six modules: PCHEM, PCOG, PPRAC, PCOL, PCEUT, PQAQC', 'Prescriptions, PK/titration plots and worked solutions', 'Weighted 6-module mock boards (75% GWA, 50% floor)'],
+  },
+  {
+    id: 'civil-service',
+    group: 'government',
+    path: '/civil-service',
+    brand: 'Civil Service',
+    exam: 'Civil Service Exam',
+    short: 'CSE',
+    audience: 'Professional and Subprofessional eligibility takers',
+    status: 'waitlist',
+    blurb: 'A Civil Service Exam reviewer for Professional and Subprofessional levels is on the way. Join the waitlist and be first in when it opens.',
+    facts: ['Professional & Subprofessional levels', 'Verbal (English & Filipino), Numerical, Analytical, Clerical & GenInfo', 'Coming soon'],
+    waitlist: 'cse',
+    flag: 'civilService',
+    openBlurb: 'Practice, hand-method numerical solutions, data interpretation and timed mock exams for Professional and Subprofessional levels.',
+    openFacts: ['Professional & Subprofessional levels', 'Verbal (English & Filipino), Numerical, Analytical, Clerical & GenInfo', 'No-calculator hand methods & 80% readiness target'],
   },
 ];
 
