@@ -1,9 +1,70 @@
 # Ideas already used: psas-a
 
+- psas-001: test-retest = coefficient of stability
+- psas-002: KR-20 is for dichotomous items
+- psas-003: concurrent validity definition
+- psas-004: content validity = sampling of domain
 - psas-005: CTT definition of the reliability coefficient
+- psas-006: face validity definition
+- psas-007: incremental validity definition
+- psas-008: definition of norms
+- psas-009: criterion-referenced definition
+- psas-010: definition of standardization
+- psas-011: purpose of Spearman-Brown
+- psas-012: alternate forms = equivalence
+- psas-013: Lawshe CVR inputs
+- psas-014: MTMM authors
+- psas-015: criterion contamination definition
+- psas-016: Fleiss kappa for more than two raters
+- psas-017: stratified sampling for norms
+- psas-018: higher reliability needed for individual decisions
+- psas-019: reliable but not valid illustration
+- psas-020: raw score needs a frame of reference
+- psas-021: what a high alpha supports
 - psas-022: what an SEM band tells a reader
+- psas-023: why reliability limits validity
+- psas-024: discriminant evidence from a low correlation
+- psas-025: utility: valid but not worth the cost
+- psas-026: Flynn effect and old norms
+- psas-027: face versus content validity
+- psas-028: percentile rank versus percentage correct
+- psas-029: restriction of range lowers r
+- psas-030: carryover effects in test-retest
+- psas-031: why split-half inflates for speed tests
+- psas-032: why admissions need predictive evidence
+- psas-033: value of local norms
+- psas-034: mean difference is not proof of bias
+- psas-035: choose test with evidence for the intended use over slightly higher reliability
+- psas-036: maximum validity from two reliabilities
+- psas-037: CVR from panel counts
+- psas-038: KR-20 computation
+- psas-039: KR-21 computation
 - psas-040: Spearman-Brown, items needed to reach a required reliability
+- psas-041: alpha from item variances
+- psas-042: split-half correction before judging
+- psas-043: reliability of a shortened form
+- psas-044: compare SEM of two tests
+- psas-045: experts needed for a target CVR
+- psas-046: lengthening factor
+- psas-047: reject alpha as evidence for a speed test
+- psas-048: low stability expected for a state measure
+- psas-049: reject for outdated foreign norms
 - psas-050: reject for now: norms and validity evidence from unlike people and language
+- psas-051: face-valid quiz without evidence
+- psas-052: prefer predictive evidence for forecasting decisions
+- psas-053: translation alone does not carry norms
+- psas-054: .80 acceptable for research, not individual decisions
+- psas-055: reliability from variance components
+- psas-056: reliability recovered from SEM and SD
+- psas-057: minimum reliability for an SEM limit
+- psas-058: reject a predictor that adds almost nothing
+- psas-059: reading level mismatch
+- psas-060: shortest length keeping a required reliability
+- psas-061: reversed convergent-discriminant pattern
+- psas-062: tripling test length
+- psas-063: wrong coefficient for Likert items
+- psas-064: require alternate forms for retesting
+- psas-065: contaminated validity coefficient
 - psas-070: lower limit of 95% CI around obtained score
 - psas-085: raw score to standard score (mean 100, SD 15), below the mean
 - psas-101: positive predictive value at a low base rate

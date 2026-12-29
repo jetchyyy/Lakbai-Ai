@@ -36,3 +36,76 @@ def psas_200():
     second = (both_pass + only_second) / n
     chance = first * second + (1 - first) * (1 - second)
     return (observed - chance) / (1 - chance)
+
+
+def psas_036():
+    return math.sqrt(0.64 * 0.81)
+
+
+def psas_037():
+    essential, panel = 9, 12
+    return (essential - panel / 2) / (panel / 2)
+
+
+def psas_038():
+    k, sum_pq, var = 25, 4.5, 18
+    return k / (k - 1) * (1 - sum_pq / var)
+
+
+def psas_039():
+    k, mean, var = 30, 21, 30
+    return k / (k - 1) * (1 - mean * (k - mean) / (k * var))
+
+
+def psas_041():
+    k, item_var, total_var = 10, 8, 32
+    return k / (k - 1) * (1 - item_var / total_var)
+
+
+def psas_042():
+    half = 0.60
+    return 2 * half / (1 + half)
+
+
+def psas_043():
+    r, n = 0.90, 30 / 60
+    return n * r / (1 + (n - 1) * r)
+
+
+def psas_044():
+    return min(10 * math.sqrt(1 - 0.84), 15 * math.sqrt(1 - 0.96))
+
+
+def psas_045():
+    cvr, panel = 0.50, 16
+    return panel / 2 + cvr * panel / 2
+
+
+def psas_046():
+    now, goal = 0.60, 0.80
+    return goal * (1 - now) / (now * (1 - goal))
+
+
+def psas_055():
+    true_var, error_var = 36, 9
+    return true_var / (true_var + error_var)
+
+
+def psas_056():
+    sd, sem = 12, 3.6
+    return 1 - (sem / sd) ** 2
+
+
+def psas_057():
+    sd, sem = 15, 3
+    return 1 - (sem / sd) ** 2
+
+
+def psas_060():
+    items, now, goal = 80, 0.95, 0.90
+    return math.ceil(items * goal * (1 - now) / (now * (1 - goal)))
+
+
+def psas_062():
+    r, n = 0.50, 3
+    return n * r / (1 + (n - 1) * r)
