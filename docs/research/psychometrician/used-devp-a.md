@@ -305,3 +305,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b01-048: Maternal infections crossing placenta (CMV, syphilis)
 - devp-b01-049: Thomas & Chess easy temperament (2mo Rafael regular & adaptable)
 - devp-b01-050: Late adulthood chronic illness & sensory loss adaptation (79yo Ben)
+- devp-b01-051: Freud sublimation (boxing coach channeling competitive anger)
+- devp-b01-052: Erikson mistrust in inconsistent residential nursery (6mo Liam)
+- devp-b01-053: Late preschool 4-5yo milestones (buttons, triangle, hop, 3-part story)
+- devp-b01-054: Preterm kangaroo care (skin-to-skin warmth & stability)
+- devp-b01-055: Ethnography (immersive participant observation of child-rearing)
+- devp-b01-056: Arnett age of possibilities (20yo nursing student Tessa)
+- devp-b01-057: Erikson identity exploration (16yo Maya robotics, theater, designer)
+- devp-b01-058: Normal retrieval slowing vs dementia (78yo Nora librarian)
+- devp-b01-059: Autosomal recessive carrier parents (sickle-cell anemia)
+- devp-b01-060: Skinner variable-ratio vs fixed-interval extinction resistance
+- devp-b01-061: Childhood magical/safety grief vs late-life role reorganization
+- devp-b01-062: Childhood obesity family-wide habit change vs shaming
+- devp-b01-063: Irreversibility component of children's death understanding
+- devp-b01-064: Piaget concrete operational seriation (8yo Rico 8 dowels)
+- devp-b01-065: Adolescent peer conformity (15yo Ken) vs midlife sandwich care (51yo Grace)
+- devp-b01-066: Havighurst middle childhood personal independence vs adolescent emotional independence
+- devp-b01-067: Kohlberg Stage 2 instrumental exchange vs Stage 3 conformity (cleanup)
+- devp-b01-068: Kohlberg Stage 5 social contract vs Stage 6 conscience (barangay curfew)
+- devp-b01-069: Freud intellectualization (nursing intern lecturing on cardiac arrest)
+- devp-b01-070: Bronfenbrenner PPCT proximal process (father & 3yo picture books)
+- devp-b01-071: Adolescent circadian phase delay vs 'laziness' at 6:30 a.m.
+- devp-b01-072: Havighurst later maturity living arrangements (78yo Mateo ground-floor)
+- devp-b01-073: Maternal age <18 vs >35 prenatal risk differences
+- devp-b01-074: Baltes normative age-graded influences (Grade 1, puberty, menopause)
+- devp-b01-075: Parten cooperative play definition
