@@ -107,3 +107,41 @@ def anly_320():
 
 def anly_321():
     return 1.20 * 400 + 0.90 * 200
+
+
+def anly_341():
+    return (300 + 350 + 350) + (60 + 70 + 70)
+
+
+def anly_342():
+    return 0.30 * 1500000
+
+
+def anly_343():
+    return ((120 - 80) / 80) * 100
+
+
+def anly_344():
+    return (300 + 350 + 320 + 430) / 4
+
+
+def anly_346():
+    return 1400000 / 0.35
+
+
+def anly_347():
+    return ((130 + 170) / (200 + 300)) * 100
+
+
+def anly_348():
+    epay_pct = ((60 - 20) / 20) * 100
+    cash_pct = ((100 - 80) / 80) * 100
+    return epay_pct - cash_pct
+
+
+def anly_349():
+    return (30 * 25000 + 20 * 30000) / (30 + 20)
+
+
+def anly_350():
+    return 0.25 * (0.40 * 2000000)
