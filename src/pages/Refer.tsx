@@ -4,7 +4,7 @@ import { Check, Copy, Crown, Gift, Link2, Share2, Trophy, UserPlus, Users, Calen
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { inputClass } from '../components/auth/styles';
-import { api } from '../lib/api';
+import { api, apiCached } from '../lib/api';
 import { InlineLoader } from '../components/common/Loader';
 import { REF_CODE_RE, inviteLink, normalizeRefCode, proDaysLeft } from '../lib/referral';
 import { useTrack } from '../lib/tracks';
@@ -28,8 +28,7 @@ const Refer: React.FC = () => {
   const [copied, setCopied] = useState<'link' | 'code' | null>(null);
 
   const load = useCallback(() => {
-    api<ReferralsResponse>('/api/referrals')
-      .then(setData)
+    apiCached<ReferralsResponse>('/api/referrals', setData)
       .catch((e: Error) => setError(e.message));
   }, []);
   useEffect(load, [load]);

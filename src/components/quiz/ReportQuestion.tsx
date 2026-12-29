@@ -33,12 +33,15 @@ export const ReportQuestion: React.FC<{ questionId: string; className?: string }
 
   const send = async () => {
     if (!reason) return setError('Pick a reason.');
+    // Thank them right away and send in the background; if it fails, the form comes back as it was.
     setBusy(true);
+    setSent(true);
+    setOpen(false);
     try {
       await api('/api/reports', { body: { questionId, reason, note: note.trim() || undefined } });
-      setSent(true);
-      close();
     } catch (err) {
+      setSent(false);
+      setOpen(true);
       setError(friendlyAuthError((err as Error).message));
     } finally {
       setBusy(false);

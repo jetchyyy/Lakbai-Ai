@@ -1,4 +1,4 @@
-import React, { useEffect, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import type { Flashcard, GlossaryEntry, LightningItem, Question, Situation, SubjectCode } from '../types';
 
 /**
@@ -33,6 +33,8 @@ const store: Record<ContentKind, Map<SubjectCode, unknown[]>> = {
   situations: new Map(),
 };
 const pending = new Map<string, Promise<void>>();
+/** Downloads a page is waiting for. Background ones stay silent, so an open page isn't redrawn for them. */
+const wanted = new Set<string>();
 
 // Subscribers re-render when more content arrives; `version` changes on every load.
 let version = 0;
@@ -46,26 +48,30 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
-function loadOne(kind: ContentKind, code: SubjectCode): Promise<void> {
+function loadOne(kind: ContentKind, code: SubjectCode, quiet = false): Promise<void> {
   if (store[kind].has(code)) return Promise.resolve();
   const key = `${kind}:${code}`;
+  if (!quiet) wanted.add(key);
   let p = pending.get(key);
   if (!p) {
     const load = FILES[kind][`./${kind}/${code.toLowerCase()}.json`];
     p = (load ? load().then((m) => (Array.isArray(m.default) ? m.default : [])) : Promise.resolve([]))
       .then((items) => {
         store[kind].set(code, items);
-        notify();
+        if (wanted.has(key)) notify();
       })
-      .finally(() => pending.delete(key));
+      .finally(() => {
+        pending.delete(key);
+        wanted.delete(key);
+      });
     pending.set(key, p);
   }
   return p;
 }
 
-/** Downloads (once) the given subjects' content. Subjects without a file load as empty. */
-export function loadSubjects(codes: readonly SubjectCode[], kinds: readonly ContentKind[] = CONTENT_KINDS): Promise<void> {
-  return Promise.all(codes.flatMap((c) => kinds.map((k) => loadOne(k, c)))).then(() => undefined);
+/** Downloads (once) the given subjects' content. Subjects without a file load as empty. `quiet`: ahead of need, see lib/prefetch.ts. */
+export function loadSubjects(codes: readonly SubjectCode[], kinds: readonly ContentKind[] = CONTENT_KINDS, quiet = false): Promise<void> {
+  return Promise.all(codes.flatMap((c) => kinds.map((k) => loadOne(k, c, quiet)))).then(() => undefined);
 }
 
 export function isLoaded(codes: readonly SubjectCode[], kinds: readonly ContentKind[] = CONTENT_KINDS): boolean {
@@ -81,11 +87,19 @@ export function useContentVersion(): number {
 export function useSubjectsLoaded(codes: readonly SubjectCode[], kinds: readonly ContentKind[] = CONTENT_KINDS): boolean {
   useContentVersion();
   const key = `${codes.join(',')}|${kinds.join(',')}`;
+  const loaded = isLoaded(codes, kinds);
+  const [, redraw] = useState(0);
   useEffect(() => {
-    void loadSubjects(codes, kinds);
+    if (loaded) return;
+    let live = true;
+    // Redraw here too: a background download may have finished between render and this effect.
+    void loadSubjects(codes, kinds).then(() => live && redraw((n) => n + 1));
+    return () => {
+      live = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  return isLoaded(codes, kinds);
+  return loaded;
 }
 
 /** Renders children once the subjects' content is loaded; `fallback` until then. */

@@ -30,13 +30,16 @@ const Feedback: React.FC = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!message.trim()) return setError('Write a short message first.');
+    // Thank them right away; if sending fails, the form comes back with their words in it.
+    setError(null);
     setBusy(true);
+    setSent(true);
     try {
       await api('/api/feedback', {
         body: { rating: rating || undefined, message: message.trim(), allowTestimonial: allow, displayName, displayRole, track: topic },
       });
-      setSent(true);
     } catch (err) {
+      setSent(false);
       setError(friendlyAuthError((err as Error).message));
     } finally {
       setBusy(false);

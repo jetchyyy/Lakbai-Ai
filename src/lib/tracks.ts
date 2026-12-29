@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import subjectsData from '../data/subjects.json';
 import { LET_MAJORS, TRACKS as TRACK_IDS, type TrackId } from '../shared/sync-keys';
 import type { Subject, SubjectCode } from '../types';
@@ -294,5 +295,6 @@ export function trackForProfile(track: Track, letMajor?: SubjectCode | null): Tr
 /** The signed-in user's track (CPA until they pick another). */
 export function useTrack(): Track {
   const { profile } = useProfile();
-  return trackForProfile(trackOf(profile?.track), profile?.letMajor);
+  // Stable between renders: LET builds a new object for the chosen major, and effects depend on the track.
+  return useMemo(() => trackForProfile(trackOf(profile?.track), profile?.letMajor), [profile?.track, profile?.letMajor]);
 }

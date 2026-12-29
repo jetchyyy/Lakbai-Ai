@@ -95,12 +95,12 @@ export const Leaderboard: React.FC = () => {
     let active = true;
     setLoading(true);
     setError(null);
-    fetchLeaderboard(board, trackFilter)
-      .then((res) => {
-        if (!active) return;
-        setEntries(res.entries);
-        setMe(res.me);
-      })
+    fetchLeaderboard(board, trackFilter, (res) => {
+      if (!active) return;
+      setEntries(res.entries);
+      setMe(res.me);
+      setLoading(false);
+    })
       .catch((err: unknown) => {
         if (!active) return;
         setError(err instanceof Error ? err.message : 'Could not load leaderboard.');

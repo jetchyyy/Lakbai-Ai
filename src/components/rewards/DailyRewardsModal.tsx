@@ -42,8 +42,15 @@ export const DailyRewardsModal: React.FC = () => {
 
   const claim = async (e: React.MouseEvent<HTMLButtonElement>) => {
     const origin = originOf(e.currentTarget);
-    setBusy(true);
+    const reward = checkinReward(status.day);
     setError(null);
+    // Coins: show the result at once and let the server confirm it. Free Pro days wait for the server.
+    const early = reward.proDays === 0;
+    if (early) {
+      setMessage(`Day ${status.day} claimed: +${reward.coins} coins`);
+      celebrate('coins', { amount: reward.coins, ...origin });
+    }
+    setBusy(true);
     try {
       const r = await claimCheckin();
       if (r.proDays > 0) {
@@ -52,9 +59,10 @@ export const DailyRewardsModal: React.FC = () => {
         celebrate('confetti', origin);
       } else if (r.claimed) {
         setMessage(`Day ${r.day} claimed: +${r.coins} coins`);
-        if (r.coins > 0) celebrate('coins', { amount: r.coins, ...origin });
+        if (!early && r.coins > 0) celebrate('coins', { amount: r.coins, ...origin });
       }
     } catch {
+      setMessage(null);
       setError('Could not claim right now. Check your connection and try again.');
     } finally {
       setBusy(false);
@@ -146,7 +154,7 @@ export const DailyRewardsModal: React.FC = () => {
             </ol>
 
             <div className="mt-4">
-              {status.claimedToday ? (
+              {status.claimedToday || (busy && message) ? (
                 <p className="text-center text-sm font-semibold text-emerald-600 dark:text-emerald-400">
                   Today&rsquo;s check-in is done. Next one in {formatCountdown(ms)}.
                 </p>

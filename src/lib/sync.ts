@@ -45,22 +45,48 @@ const parse = (raw: string): unknown => {
   }
 };
 
+/** JSON with sorted object keys: the database doesn't keep their order, so raw strings can't be compared. */
+function canonical(value: unknown): string {
+  return JSON.stringify(value, (_, v) =>
+    v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v,
+  );
+}
+
+/** What this device holds now, taken when the app opens before the account has answered. */
+export const snapshotState = (): Map<string, string | null> => new Map(SYNCED_KEYS.map((k) => [k, read(k)]));
+
 /**
  * Puts the account's saved progress on this device. Keys the account has never
  * saved keep what is on the device and are uploaded by the next push, so progress
  * made before the first login is kept.
+ *
+ * `base` is the snapshot from when the app opened early: a key changed on this device since then
+ * is kept (and uploaded) as long as the account's copy hasn't changed too; otherwise the account wins.
+ * Returns true when anything on the device was replaced.
  */
-export function applyRemoteState(rows: { key: string; data: unknown }[]): void {
+export function applyRemoteState(rows: { key: string; data: unknown }[], base?: Map<string, string | null>): boolean {
   const remote = new Map(rows.map((r) => [r.key, r.data]));
+  let replaced = false;
   for (const key of SYNCED_KEYS) {
-    if (remote.has(key)) {
-      const raw = JSON.stringify(remote.get(key));
+    if (!remote.has(key)) {
+      lastSynced.set(key, null);
+      continue;
+    }
+    const raw = JSON.stringify(remote.get(key));
+    const incoming = canonical(remote.get(key));
+    const local = read(key);
+    const opened = base?.get(key) ?? null;
+    if (local !== null && canonical(parse(local)) === incoming) {
+      lastSynced.set(key, local);
+    } else if (base && local !== opened && opened !== null && canonical(parse(opened)) === incoming) {
+      lastSynced.set(key, raw); // changed here only: the next push uploads it
+    } else {
       write(key, raw);
       lastSynced.set(key, raw);
-    } else {
-      lastSynced.set(key, null);
+      replaced = true;
     }
   }
+  return replaced;
 }
 
 /** Sends keys that changed since the last sync; deletes keys removed on the device. */
@@ -76,7 +102,7 @@ export async function pushState(): Promise<void> {
   if (!upserts.length && !deletes.length) return;
 
   const sent = new Map(SYNCED_KEYS.map((k) => [k, read(k)]));
-  const res = await api<{ referralReward?: { rewardDays: number } | null }>('/api/state', { body: { upserts, deletes } });
+  const res = await api<{ referralReward?: { rewardDays: number } | null }>('/api/state', { body: { upserts, deletes }, keepalive: true });
   // A referred friend just qualified (enough questions answered): celebrate the free Pro days.
   if (res.referralReward?.rewardDays) {
     window.dispatchEvent(new CustomEvent(REFERRAL_REWARD_EVENT, { detail: res.referralReward }));

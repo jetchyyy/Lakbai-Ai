@@ -18,13 +18,17 @@ export interface Session {
 
 /**
  * loading: checking for a saved login · syncing: signed in, pulling progress onto the device
- * ready: signed in and the device is up to date · signed-out
+ * ready: signed in and usable (see `synced`) · signing-out: last save before the device is cleared · signed-out
  */
-export type AuthStatus = 'loading' | 'syncing' | 'ready' | 'signed-out';
+export type AuthStatus = 'loading' | 'syncing' | 'ready' | 'signed-out' | 'signing-out';
 
 export interface AuthValue {
   status: AuthStatus;
   session: Session | null;
+  /** False while the app is open on this device's saved copy and the account's latest is still loading. */
+  synced: boolean;
+  /** Changes when newer progress from another device replaced what was on screen. */
+  dataVersion: number;
   signOut: () => Promise<void>;
   /** True after signing out from an active session so RequireSession goes straight to /login. */
   signedOutToLogin: boolean;

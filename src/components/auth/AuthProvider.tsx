@@ -1,12 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { api } from '../../lib/api';
+import { api, clearApiCache } from '../../lib/api';
+import { slimStoredHistory } from '../../lib/history';
 import { AuthContext, SUSPENDED_FLAG, type AuthStatus, type Session } from '../../lib/auth';
 import {
   LAST_USER_KEY,
+  PENDING_PROFILE_KEY,
+  PROFILE_KEY,
   applyProfile,
   applyRemoteState,
   clearLocalState,
   pushState,
+  snapshotState,
   startAutoSync,
   takePendingProfile,
   toApiProfile,
@@ -16,13 +20,27 @@ import type { Announcement, MeResponse } from '../../shared/sync-keys';
 import { pausePush } from '../../lib/push';
 import { clearRefCode, readRefCode } from '../../lib/referral';
 
+/** Pages that handle signing in themselves, and admin, always wait for the server. */
+const WAIT_FOR_SERVER = /^\/(admin|auth|login|signup|onboarding|forgot-password|reset-password|welcome|r)(\/|$)/;
+
+const lastUser = (): Session | null => {
+  try {
+    return JSON.parse(localStorage.getItem(LAST_USER_KEY) ?? 'null') as Session | null;
+  } catch {
+    return null;
+  }
+};
+
 /**
  * Asks the Worker who is signed in (the session is an HttpOnly cookie), puts the
- * account's profile and progress on the device before the app renders, then keeps syncing.
+ * account's profile and progress on the device, then keeps syncing. Someone already signed in on
+ * this device sees the app at once from its saved copy while the server answers.
  */
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [session, setSession] = useState<Session | null>(null);
+  const [synced, setSynced] = useState(false);
+  const [dataVersion, setDataVersion] = useState(0);
   const [signedOutToLogin, setSignedOutToLogin] = useState(false);
   const [announcement, setAnnouncement] = useState<Announcement | null>(null);
   const [offer, setOffer] = useState<Offer | null>(null);
@@ -34,6 +52,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     stopSyncRef.current?.();
     stopSyncRef.current = null;
     sessionRef.current = null;
+    setSynced(false);
+    clearApiCache();
     // Visitors who studied before accounts existed keep their progress; it is
     // uploaded on their first sign-in.
     if (wasSignedIn) {
@@ -56,24 +76,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       stopSyncRef.current?.();
       stopSyncRef.current = startAutoSync(() => reset(true));
+      setSynced(true);
       setStatus('ready');
     },
     [reset],
   );
 
   /** Re-checks the session with the Worker (on load, and after login, sign-up or an email link). */
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (openEarly = false) => {
     let me: MeResponse;
+    let base: Map<string, string | null> | undefined;
+    const last = openEarly ? lastUser() : null;
+    if (last?.userId && !last.needsOnboarding && !readRefCode() && !localStorage.getItem(PENDING_PROFILE_KEY) && !WAIT_FOR_SERVER.test(window.location.pathname)) {
+      // Nothing is uploaded until the account has answered: begin() starts the sync.
+      base = snapshotState();
+      setSession(last);
+      setStatus('ready');
+    }
     try {
       me = await api<MeResponse>('/api/me');
     } catch {
       // Offline: open with whoever was last signed in on this device, if anyone.
-      try {
-        const last = JSON.parse(localStorage.getItem(LAST_USER_KEY) ?? 'null') as Session | null;
-        if (last) return begin(last);
-      } catch {
-        /* ignore */
-      }
+      const offlineUser = lastUser();
+      if (offlineUser) return begin(offlineUser);
       return reset(false);
     }
 
@@ -85,11 +110,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           /* ignore */
         }
       }
+      if (base) {
+        // The saved login has expired: ask them to log in, and don't open early again until they do.
+        localStorage.removeItem(LAST_USER_KEY);
+        setSignedOutToLogin(true);
+      }
       return reset(sessionRef.current !== null || Boolean(me.suspended));
     }
 
-    setStatus('syncing');
-    applyRemoteState(me.state ?? []);
+    if (!base) setStatus('syncing');
+    const profileBefore = localStorage.getItem(PROFILE_KEY);
+    let replaced = applyRemoteState(me.state ?? [], last?.userId === me.user.id ? base : undefined);
+    slimStoredHistory(localStorage);
     let profile = me.profile;
     const pending = takePendingProfile(); // answers from a Google sign-up that just finished (Terms already accepted there)
     if (pending) {
@@ -98,6 +130,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       profile = { ...p, firstName: profile?.firstName ?? '' };
     }
     applyProfile(profile);
+    replaced ||= localStorage.getItem(PROFILE_KEY) !== profileBefore;
     // Came in through an invite link (e.g. via Google sign-in): link this new account to the inviter.
     // The server ignores it for older accounts or ones already linked, so it is safe to send once and forget.
     const refCode = readRefCode();
@@ -105,7 +138,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       clearRefCode();
       await api('/api/referrals/claim', { body: { code: refCode } }).catch(() => undefined);
     }
-    await pushState().catch((e) => console.warn('First sync failed; will retry.', e)); // uploads pre-login progress
+    pushState().catch((e) => console.warn('First sync failed; will retry.', e)); // uploads pre-login progress
+    if (base && replaced) setDataVersion((n) => n + 1);
 
     setAnnouncement(me.announcement ?? null);
     setOffer(me.offer ?? null);
@@ -128,12 +162,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       /* ignore */
     }
-    void refresh();
+    void refresh(true);
     return () => stopSyncRef.current?.();
   }, [refresh]);
 
+  const recheck = useCallback(() => refresh(), [refresh]);
+
   const signOut = useCallback(async () => {
-    await pushState().catch(() => undefined); // last save before the device is cleared
+    setStatus('signing-out');
+    if (stopSyncRef.current) await pushState().catch(() => undefined); // last save before the device is cleared
     await pausePush().catch(() => undefined); // the next person on this device shouldn't get these
     await api('/api/auth/logout', { body: {} }).catch(() => undefined);
     reset(true);
@@ -156,8 +193,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const setName = useCallback((name: string) => patchSession({ name }), [patchSession]);
 
   const value = useMemo(
-    () => ({ status, session, signOut, signedOutToLogin, refresh, setProUntil, setName, announcement, offer }),
-    [status, session, signOut, signedOutToLogin, refresh, setProUntil, setName, announcement, offer],
+    () => ({ status, session, synced, dataVersion, signOut, signedOutToLogin, refresh: recheck, setProUntil, setName, announcement, offer }),
+    [status, session, synced, dataVersion, signOut, signedOutToLogin, recheck, setProUntil, setName, announcement, offer],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

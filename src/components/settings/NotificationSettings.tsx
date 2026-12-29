@@ -51,8 +51,11 @@ export const NotificationSettings: React.FC = () => {
   const change = (key: keyof PushPrefs, value: boolean) =>
     run(async () => {
       const prefs = { ...info.prefs, [key]: value };
-      await api('/api/push/prefs', { method: 'PUT', body: prefs });
-      setInfo({ ...info, prefs });
+      setInfo({ ...info, prefs }); // flip the switch now, undo it if the save fails
+      await api('/api/push/prefs', { method: 'PUT', body: prefs }).catch((e) => {
+        setInfo(info);
+        throw e;
+      });
     });
 
   return (

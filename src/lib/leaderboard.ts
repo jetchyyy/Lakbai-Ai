@@ -1,4 +1,4 @@
-import { api } from './api';
+import { apiCached } from './api';
 import type { TrackId } from '../shared/sync-keys';
 
 export type LeaderboardBoard = 'overall' | 'daily' | 'lightning' | 'match' | 'run' | 'crossword' | 'snl' | 'boss' | 'pet';
@@ -70,7 +70,8 @@ export function formatLeaderboardScore(board: LeaderboardBoard, score: number): 
   }
 }
 
-export function fetchLeaderboard(board: LeaderboardBoard, track: TrackId | 'all'): Promise<LeaderboardResponse> {
+/** Calls `onData` with the last ranking right away (if this one was opened before), then with the fresh one. */
+export function fetchLeaderboard(board: LeaderboardBoard, track: TrackId | 'all', onData: (res: LeaderboardResponse) => void): Promise<void> {
   const qs = new URLSearchParams({ board, track });
-  return api<LeaderboardResponse>(`/api/leaderboard?${qs.toString()}`);
+  return apiCached<LeaderboardResponse>(`/api/leaderboard?${qs.toString()}`, onData);
 }
