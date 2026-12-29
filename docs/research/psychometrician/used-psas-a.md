@@ -97,9 +97,43 @@
 - psas-095: solve for mean from z
 - psas-096: reliability of a difference score
 - psas-097: raw to scaled score
+- psas-098: sensitivity from a 2x2 table
+- psas-099: false positives from specificity
+- psas-100: effect of raising a cutoff
 - psas-101: positive predictive value at a low base rate
+- psas-102: hit rate from a selection table
+- psas-103: gain over base rate
+- psas-105: count qualifiers under multiple cutoffs (table)
+- psas-106: predicted retest score
+- psas-107: remedial gains and regression to the mean
+- psas-108: negative predictive value
+- psas-109: PPV difference between two base rates
 - psas-110: equal slopes, different intercepts: under- and over-prediction
+- psas-111: no strength when bands overlap widely
+- psas-112: difference in SED units
+- psas-113: same raw score against two norm groups
+- psas-114: choose cutoff by weighted error cost (table)
+- psas-115: language confound in verbal score
+- psas-116: applicants needed given selection ratio and acceptance
+- psas-117: restricted validity understates applicant validity
+- psas-118: base rate beats the test's hit rate
+- psas-119: very easy item with no discrimination
+- psas-120: non-functioning distractor
+- psas-121: cross-validation shrinkage judgement
+- psas-122: IRT item for a cut point
+- psas-123: DIF review
+- psas-124: redundancy behind very high alpha
 - psas-125: distractor favored by upper group, negative D: check the key (table)
+- psas-126: difficulty for discriminating among high scorers
+- psas-127: ipsative scores cannot rank persons
+- psas-128: ambiguous Thurstone statement
+- psas-129: unrepresentative standardization sample
+- psas-130: negative item-total: check reverse keying
+- psas-131: alpha-if-item-deleted decision
+- psas-132: Angoff for minimum competence
+- psas-133: thin item bank at high ability
+- psas-134: linking new and old editions
+- psas-135: high c parameter
 - psas-165: predicted criterion score by linear regression
 - psas-188: oblique rotation for related factors
 - psas-200: Cohen's kappa against high percent agreement

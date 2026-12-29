@@ -215,3 +215,55 @@ def psas_096():
 
 def psas_097():
     return 10 + 3 * (31 - 23) / 4
+
+
+def psas_098():
+    return 45 / (45 + 5)
+
+
+def psas_099():
+    return 200 * (1 - 0.85)
+
+
+def psas_102():
+    return 100 * (36 + 39) / (36 + 9 + 16 + 39)
+
+
+def psas_103():
+    return 100 * 42 / 60 - 50
+
+
+def psas_105():
+    scores = [(50, 45, 33), (72, 38, 41), (48, 55, 44), (66, 52, 27), (58, 40, 30)]
+    return sum(r >= 50 and lang >= 40 and n >= 30 for r, lang, n in scores)
+
+
+def psas_106():
+    return 100 + 0.70 * (60 - 100)
+
+
+def psas_108():
+    n, base, sens, spec = 1000, 0.10, 0.80, 0.90
+    true_neg = n * (1 - base) * spec
+    false_neg = n * base * (1 - sens)
+    return 100 * true_neg / (true_neg + false_neg)
+
+
+def psas_109():
+    def ppv(base):
+        hit, false = base * 0.80, (1 - base) * 0.20
+        return 100 * hit / (hit + false)
+    return ppv(0.50) - ppv(0.10)
+
+
+def psas_112():
+    return 12 / math.sqrt(3 ** 2 + 3 ** 2)
+
+
+def psas_114():
+    errors = {40: (30, 4), 50: (14, 10), 60: (5, 25), 70: (2, 45)}
+    return min(errors, key=lambda c: 5 * errors[c][0] + errors[c][1])
+
+
+def psas_116():
+    return 30 / 0.75 / 0.20
