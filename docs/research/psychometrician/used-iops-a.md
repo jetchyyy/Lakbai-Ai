@@ -98,7 +98,7 @@
 - iops-096 | B2.6 | applying | Nadler & Tushman: congruence model | An audit firm launches a formal ethics hotline and mandatory compliance training, yet junior associates never 
 - iops-097 | B2.6 | applying | Nadler & Tushman: congruence model | After a bank trains branch tellers in consultative financial advising (People), management leaves their 90-sec
 - iops-098 | B2.6 | applying | Nadler & Tushman: congruence model | In Nadler and Tushman's congruence model, how are corporate strategy and the external environment classified r
-- iops-099 | B2.6 | applying | Nadler & Tushman: congruence model | A tech company plans to shift all product teams to permanent remote work. Before announcing the policy, HR map
+- iops-099 | B2.6 | applying | Nadler & Tushman: congruence model | Which question tests informal organization and work fit for a remote-work move
 - iops-100 | B2.6 | applying | Nadler & Tushman: congruence model | Following an acquisition, a logistics firm sees individual driver turnover spike, cross-depot teamwork stall, 
 - iops-101 | C3.1 | applying | DeSimone & Werner: McLagan HRD framework | An HR director audits her department's learning programs and groups them into three pillars: skill workshops, 
 - iops-102 | C3.1 | applying | Nadler: training, education, and development | A manufacturing firm sponsors three learning initiatives: (1) teaching welders a new safety gauge used today, 
@@ -133,7 +133,7 @@
 - iops-131 | C3.4 | analyzing | Dessler: compensation and pay equity | A Davao manufacturing plant discovers that newly hired machine operators are paid ₱2,000 more per month than t
 - iops-132 | C3.4 | analyzing | Dessler: manpower planning and forecasting | A regional electric cooperative realizes 35 percent of its licensed linemen will reach mandatory retirement ag
 - iops-133 | C3.4 | analyzing | Dessler: job description vs job specification | A BPO recruiter posts a vacancy listing daily ticket-handling duties and shift hours accurately, yet forgets t
-- iops-134 | C3.4 | analyzing | Sackett et al. (2022) vs Schmidt & Hunter (1998) | An HR director cites Schmidt and Hunter (1998) to justify relying on unstructured interviews over work samples
+- iops-134 | C3.4 | analyzing | criterion contamination and deficiency | Bank teller ratings depend on branch and ignore cash accuracy
 - iops-135 | C3.4 | analyzing | Aamodt: realistic job previews | After adding a candid video showing weekend warehouse overtime and cold-room conditions to its hiring page, a 
 - iops-136 | C3.4 | analyzing | Aamodt: structured vs unstructured interviews | Two hiring panels interview the same 12 management trainees. Panel A asks spontaneous, conversational question
 - iops-137 | C3.4 | analyzing | Muchinsky: work samples vs cognitive ability | A shipyard needs to hire experienced marine welders immediately without a six-month apprenticeship, whereas an
