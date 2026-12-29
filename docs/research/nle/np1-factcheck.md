@@ -63,7 +63,7 @@ Audited by independent medical fact-checker on 2026-12-15 against `docs/research
 | `fc-np1-076`, `lt-np1-035` | SDG 3 2030 targets: MMR <70/100,000; NMR ≤12/1,000; U5MR ≤25/1,000 | **Verified** | Confirmed by UN SDG Targets 3.1 and 3.2. |
 | `fc-np1-095` | PD 856 Level I (15–25 households within 250 m) and Level II (4–6 households/faucet within 25 m) | **Verified** | Confirmed by PD 856 / NEDA water supply standards. |
 | `fc-np1-097`, `gl-np1-048` | Emergency water disinfection (rolling boil 1–2/3 min; 2 drops 5% bleach/L, wait 30 min) | **Verified** | Confirmed by DOH emergency WASH guidelines. |
-| `fc-np1-099`, `lt-np1-045` | DOH healthcare waste bag colors (black, green, yellow, yellow w/ black band, orange, red sharps) | **Verified** | Confirmed by DOH Health Care Waste Management Manual. |
+| `fc-np1-099`, `lt-np1-045` | DOH healthcare waste bag colors (black, green, yellow, yellow w/ black band, orange, red sharps) | **Corrected 2026-12-29** | 4th ed. (2020), Table 4: sharps yellow, chemical and pharmaceutical brown (older editions: red, yellow with black band). |
 | `fc-np1-104`, `gl-np1-047`, `lt-np1-048` | Sharps container fill limit of 3/4 full before sealing | **Verified** | Confirmed by DOH Health Care Waste Management Manual. |
 | `fc-np1-129` | BON Resolution No. 220 year (s. 2004) | **Verified** | Confirmed: promulgated July 14, 2004 (PRC BON Res. No. 220, s. 2004). |
 
