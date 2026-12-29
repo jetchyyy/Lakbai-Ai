@@ -280,3 +280,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b01-023: Active vs passive child (curious infant eliciting caregiver speech)
 - devp-b01-024: Vygotsky internalization of private speech to inner speech (8yo Mateo)
 - devp-b01-025: Paternal prenatal factors (toxins, secondhand smoke, paternal age)
+- devp-b01-026: Rooting reflex (stroking cheek/mouth corner)
+- devp-b01-027: Baltes multidisciplinary principle
+- devp-b01-028: Piaget preoperational irreversibility (4yo counting jeepneys)
+- devp-b01-029: Preschool egocentrism -> self-blame in parental separation
+- devp-b01-030: Havighurst early adulthood rearing children (31yo twin toddlers)
+- devp-b01-031: Wilson & Hamilton inclusive fitness (alarm call for 3 siblings)
+- devp-b01-032: Havighurst early childhood modesty vs adolescent ethical system
+- devp-b01-033: Polygenic inheritance & continuous variation (height, reading, temperament)
+- devp-b01-034: Maternal employment & childcare quality (NICHD sensitivity > employment alone)
+- devp-b01-035: Bowlby internal working model (8yo Nico expecting peer rejection)
+- devp-b01-036: Erikson initiative vs guilt (5yo Ella yelled at for flower pot)
+- devp-b01-037: Havighurst middle adulthood physiological changes
+- devp-b01-038: Living will vs organ donation consent (72yo family conference)
+- devp-b01-039: MZ twins reared apart (Visayas & Luzon mechanical engineering/introversion)
+- devp-b01-040: Pubertal spermarche (first ejaculation)
+- devp-b01-041: Marcia political foreclosure (19yo Mateo parents' party)
+- devp-b01-042: Elkind personal fable (16yo Paolo riding without helmet)
+- devp-b01-043: FASD neurocognitive deficits without classic facial signs
+- devp-b01-044: Parten associative play (4yo sharing markers without joint goal)
+- devp-b01-045: Baltes history-graded (mobile messaging) vs nonnormative (house fire)
+- devp-b01-046: Levinson age-30 transition (28-33 re-evaluating initial choices)
+- devp-b01-047: Havighurst middle adulthood leisure vs early adulthood occupation
+- devp-b01-048: Maternal infections crossing placenta (CMV, syphilis)
+- devp-b01-049: Thomas & Chess easy temperament (2mo Rafael regular & adaptable)
+- devp-b01-050: Late adulthood chronic illness & sensory loss adaptation (79yo Ben)
