@@ -509,3 +509,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b03-048: Maternal poorly controlled asthma/hypoxia -> reduced placental O2
 - devp-b03-049: PKU autosomal recessive transmission
 - devp-b03-050: Havighurst teachable moment (toilet training at 9mo vs 2.5yo)
+- devp-b03-051: 5yo egocentric self-blame in divorce vs 67yo retirement role loss
+- devp-b03-052: Adolescent identity confusion (15yo Enzo shifting cliques)
+- devp-b03-053: RA 11036 Sec 9 revoking advance directive (new directive or notarized revocation)
+- devp-b03-054: 3-5 month milestones (steady head & rolling over)
+- devp-b03-055: Hospice bereavement follow-up for surviving family
+- devp-b03-056: Embryonic stage week 6 toxoplasmosis (brain & eye risk)
+- devp-b03-057: Baltes age-graded (menopause at 51) vs nonnormative (factory layoff)
+- devp-b03-058: Piaget concrete operational decentration (7yo Maya height & width)
+- devp-b03-059: Bronfenbrenner microsystem (5yo Carlo barangay daycare teacher & peers)
+- devp-b03-060: 12mo milestones (Lian cruising, pointing at mango, 'ma-ma')
+- devp-b03-061: 8yo milestones (Nina size-color matrix, jump rope, best friend)
+- devp-b03-062: Erikson isolation (32yo designer superficial friendships, avoids commitment)
+- devp-b03-063: Low-conflict divorce + reliable Saturday dad buffering child adjustment
+- devp-b03-064: Newborn quiet alertness state (4-day-old scanning mother's face)
+- devp-b03-065: 23yo physical peak (sprint/jump) + hospital PT post & wedding
+- devp-b03-066: Havighurst early adulthood managing a home (26yo apartment budget/chores)
+- devp-b03-067: Cross-sectional efficiency for rapid multi-age library snapshot
+- devp-b03-068: Freud denial (rejects X-ray lesion) vs repression (forgets childhood fire)
+- devp-b03-069: General-to-specific motor principle (whole-arm sweep before bead pinch)
+- devp-b03-070: Marcia moratorium (18yo Paolo gap year before seminary pledge)
+- devp-b03-071: Havighurst middle childhood math/reading vs adolescent marriage/family prep
+- devp-b03-072: Kohlberg Stage 2 (₱200 voucher) vs Stage 5 (fair barangay disaster compact)
+- devp-b03-073: Ainsworth insecure-resistant (16mo Mia clings, swats toy on reunion)
+- devp-b03-074: Protective role of one reciprocal best friend in Grade 5 peer rejection
+- devp-b03-075: Baltes SOC model (77yo Mang Bert bonsai & kneeling stools)
