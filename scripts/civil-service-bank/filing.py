@@ -1,68 +1,79 @@
 """Filing-order helper for Civil Service Clerical (CLER) items.
 
-Rules live in RULES so they can be matched directly to docs/research/civil-service/filing-rules.md.
+RULES carries the rule numbers of docs/research/civil-service/filing-rules.md.
 """
 import re
 from datetime import datetime
 
 RULES = [
-    ('R1', 'Alphabetize unit by unit (A before B; nothing comes before something).'),
-    ('R2', 'Personal names: Surname, Given name, Middle name/initial; titles (Dr., Atty., Mr., Mrs., Ms.) disregarded; suffixes (Jr., Sr., II, III) placed last.'),
-    ('R3', 'Surname prefixes (De, Del, De la, De los, San, Sta.) and hyphenated surnames count as one indexing unit.'),
-    ('R4', 'Business, government and institution names: index as written; leading articles (The, A, An) disregarded; & and "and" ignored or standardized; punctuation stripped.'),
-    ('R5', 'Dates: chronological order (earliest to latest). Numbers and codes: natural numeric/alphanumeric ascending order.'),
+    ('1-3', 'Compare unit by unit, letter by letter; nothing comes before something; punctuation and hyphens are ignored.'),
+    ('4-5', 'Personal names: surname, given name, middle name; initials and abbreviations as written.'),
+    ('6', 'Surname prefixes (De, Dela, De la, Delos, San, Santa, Sta., Van) join the surname as one unit. Mc and Mac as spelled.'),
+    ('7', 'Jr., Sr., II, III come last: numerals in number order, then Jr., then Sr.'),
+    ('8', 'Titles (Dr., Atty., Engr.) are ignored in personal names.'),
+    ('9-12', 'Businesses, institutions and government offices: as written; a leading A, An or The moves to the end; & counts as AND; of, for and and count as units.'),
+    ('13', 'Digits come before letters, in number order (4th counts as 4); spelled-out numbers file as words.'),
+    ('14', 'Codes: letters alphabetically, number parts by value.'),
+    ('15', 'Dates from earliest to latest.'),
 ]
 
-TITLES = {'mr', 'mrs', 'ms', 'miss', 'dr', 'atty', 'engr', 'prof', 'rev', 'hon', 'gen', 'capt', 'col', 'sgt'}
-SUFFIXES = {'jr', 'sr', 'ii', 'iii', 'iv', 'v'}
-SURNAME_PREFIXES = {'de', 'del', 'dela', 'de la', 'de los', 'delos', 'san', 'sta', 'sta.', 'santo', 'santa', 'mc', 'mac'}
+TITLES = {'mr', 'mrs', 'ms', 'miss', 'dr', 'dra', 'atty', 'engr', 'prof', 'rev', 'hon', 'gen', 'capt', 'col', 'sgt'}
+# "V" is left out: it is more often a middle initial.
+NUMERALS = {'ii': 2, 'iii': 3, 'iv': 4}
+SUFFIXES = {*NUMERALS, 'jr', 'sr'}
+PREFIXES = {'de', 'da', 'del', 'dela', 'delos', 'di', 'du', 'la', 'las', 'le', 'los', 'san', 'santa', 'santo', 'sta', 'sto', 'van', 'von'}
 ARTICLES = {'the', 'a', 'an'}
 
 
-def _clean_units(text):
-    return [u for u in re.sub(r"[^\w\s-]", ' ', text).lower().split() if u]
+def _units(text):
+    return re.sub(r'[^\w\s]', '', text.lower().replace('&', ' and ')).split()
+
+
+def _unit(u):
+    """Digits before letters and by value; an ordinal (4th) counts as its number."""
+    m = re.fullmatch(r'(\d+)(?:st|nd|rd|th)?', u)
+    return (0, int(m.group(1)), '') if m else (1, 0, u)
 
 
 def personal_key(name):
-    """Indexing key for a personal name ('First [M.] Last' or 'Last, First [M.]')."""
-    if ',' in name:
-        last_part, rest_part = [p.strip() for p in name.split(',', 1)]
-        last_units = _clean_units(last_part)
-        rest_units = _clean_units(rest_part)
+    """Indexing key for 'Last, First Middle [Suffix]', 'Last, First, Jr.' or 'First Middle Last [Suffix]'."""
+    parts = [p for p in map(_units, name.split(',')) if p]
+    suffix = ()
+    if parts and parts[-1][-1] in SUFFIXES and sum(map(len, parts)) > 2:
+        s = parts[-1].pop()
+        suffix = (0, NUMERALS[s], '') if s in NUMERALS else (1, 0, s)
+        parts = [p for p in parts if p]
+    if len(parts) > 1:
+        last, rest = parts[0], [u for p in parts[1:] for u in p]
     else:
-        units = _clean_units(name)
-        while units and units[0] in TITLES:
-            units.pop(0)
-        suffix = [units.pop()] if units and units[-1] in SUFFIXES else []
-        if len(units) >= 2 and units[-2] in SURNAME_PREFIXES:
-            last_units = [''.join(units[-2:])]
-            rest_units = units[:-2] + suffix
-        elif units:
-            last_units = [units[-1].replace('-', '')]
-            rest_units = units[:-1] + suffix
-        else:
-            last_units, rest_units = [], []
-        return tuple(last_units + rest_units)
-
-    while rest_units and rest_units[0] in TITLES:
-        rest_units.pop(0)
-    last_clean = [''.join(last_units).replace('-', '')] if last_units else []
-    return tuple(last_clean + rest_units)
+        units = [u for u in (parts[0] if parts else []) if u not in TITLES]
+        cut = len(units) - 1
+        while cut > 1 and units[cut - 1] in PREFIXES:
+            cut -= 1
+        last, rest = units[cut:], units[:cut]
+    return (''.join(last), tuple(u for u in rest if u not in TITLES), suffix)
 
 
 def business_key(name):
     """Indexing key for a business, government or institution name."""
-    units = _clean_units(name)
+    units = _units(name)
     if units and units[0] in ARTICLES:
-        units.pop(0)
-    units = [u.replace('-', '') for u in units if u != 'and']
-    return tuple(units)
+        units = units[1:] + units[:1]
+    joined, open_prefix = [], False
+    for u in units:
+        # "Dela Cruz" and "San Jose" inside a name are one unit
+        if open_prefix:
+            joined[-1] += u
+        else:
+            joined.append(u)
+        open_prefix = u in PREFIXES
+    return tuple(map(_unit, joined))
 
 
 def date_key(text):
-    """Chronological key (year, month, day) for common date formats."""
+    """Chronological key. Slashed dates are refused: rule 15 bans them as ambiguous."""
     s = text.strip()
-    for fmt in ('%Y-%m-%d', '%m/%d/%Y', '%m-%d-%Y', '%B %d, %Y', '%b %d, %Y', '%d %B %Y', '%d %b %Y'):
+    for fmt in ('%Y-%m-%d', '%B %d, %Y', '%b %d, %Y', '%d %B %Y', '%d %b %Y'):
         try:
             d = datetime.strptime(s, fmt)
             return (d.year, d.month, d.day)
@@ -87,8 +98,7 @@ KEY_FNS = {
 
 def sort_items(items, kind='personal'):
     """Return `items` sorted by the numbered rules for `kind`."""
-    fn = KEY_FNS[kind]
-    return sorted(items, key=fn)
+    return sorted(items, key=KEY_FNS[kind])
 
 
 def check_order(items, keyed_indices, kind='personal'):
@@ -98,10 +108,9 @@ def check_order(items, keyed_indices, kind='personal'):
     """
     if not items:
         return False, 'empty item list'
+    if len({KEY_FNS[kind](i) for i in items}) != len(items):
+        return False, 'two entries tie under the rules; change one'
     base = 1 if min(keyed_indices) == 1 else 0
-    zero_based = [i - base for i in keyed_indices]
-    expected_items = sort_items(items, kind)
-    actual_items = [items[i] for i in zero_based]
-    if actual_items == expected_items:
-        return True, 'OK'
-    return False, f'expected order {expected_items!r}, got {actual_items!r}'
+    expected = sort_items(items, kind)
+    actual = [items[i - base] for i in keyed_indices]
+    return (True, 'OK') if actual == expected else (False, f'expected order {expected!r}, got {actual!r}')

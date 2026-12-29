@@ -193,15 +193,16 @@ class FilingHelper(unittest.TestCase):
     def test_personal_business_dates_and_codes(self):
         names = ['Dr. Juan Dela Cruz', 'Maria Clara Santos', 'Juan de la Cruz Jr.', 'Ana Reyes-Mendoza']
         sorted_names = filing.sort_items(names, 'personal')
-        self.assertEqual(sorted_names[0], 'Juan de la Cruz Jr.')
-        ok, _ = filing.check_order(names, [2, 0, 3, 1], 'personal')
+        # nothing comes before something: no suffix files before Jr.
+        self.assertEqual(sorted_names[0], 'Dr. Juan Dela Cruz')
+        ok, _ = filing.check_order(names, [0, 2, 3, 1], 'personal')
         self.assertTrue(ok)
 
         biz = ['The Manila Times', 'A & B Trading', 'Bureau of Internal Revenue']
         self.assertEqual(filing.sort_items(biz, 'business'), ['A & B Trading', 'Bureau of Internal Revenue', 'The Manila Times'])
 
-        dates = ['March 5, 2025', '2024-12-01', '01/15/2025']
-        self.assertEqual(filing.sort_items(dates, 'date'), ['2024-12-01', '01/15/2025', 'March 5, 2025'])
+        dates = ['March 5, 2025', '2024-12-01', 'January 15, 2025']
+        self.assertEqual(filing.sort_items(dates, 'date'), ['2024-12-01', 'January 15, 2025', 'March 5, 2025'])
 
         codes = ['A-10', 'A-2', 'B-1']
         self.assertEqual(filing.sort_items(codes, 'code'), ['A-2', 'A-10', 'B-1'])

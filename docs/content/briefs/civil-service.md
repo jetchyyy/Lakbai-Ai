@@ -30,6 +30,7 @@ Goal: someone who masters these items is ready for the CSE-PPT (Professional or 
 - **Peso amounts:** `₱`, never `$`. Numbers in `NUMA` must be workable by hand (no calculator).
 - **Sequences & patterns (`NUMA` Number Sequence, `ANLY` Abstract Reasoning):** Check that no second valid rule fits the given terms/frames and points to another option.
 - **Figures (`chart` and `pattern`):** Show givens only. In `pattern` items, choices stay plain text `"Figure A"` to `"Figure D"`.
+- **Table numbers** with four or more digits are strings with commas (`"42,500"`).
 - **Explanations:** Teach the method (mental/paper math for `NUMA`), and say why **each** wrong option is wrong. Never point to an option by letter or position (except `"Figure A"` to `"Figure D"` in `pattern` items).
 - **`GINF` citations:** Cite a `laws.md` rule id in `reference` (e.g. `PH-1987-ART3-04 (1987 Constitution, Art. III, Sec. 4)`). Never test `[?]` items from `laws.md` / `for-review.md` as settled facts.
 
