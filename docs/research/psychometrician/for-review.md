@@ -38,6 +38,7 @@
 23. **F2:** milestone ages differ (WHO, Denver II, CDC 2022).
 24. **E1.2:** age of viability; **E1.4:** age children grasp death.
 25. **F2.3:** legal status of active euthanasia in the Philippines was not researched.
+- Independent check, items to confirm: `devp-b02-041` (keys "about 7" for the mature death concept; sources give later ages), `devp-b03-005` (the cooperative-trust reason is keyed Stage 4; Stage 5 is arguable), `devp-165` ("socially responsible behavior" vs "civic responsibility" turns on Havighurst's exact wording), `devp-b01-081` (a national education law keyed macrosystem).
 
 ## I-O (IOPS)
 26. **B2.6:** which "4 business elements" the Board means. Proposed: Nadler-Tushman (work, people, formal organization, informal organization). Alternative four-part model: Leavitt's diamond.
