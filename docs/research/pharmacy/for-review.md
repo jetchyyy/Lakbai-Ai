@@ -21,3 +21,7 @@ The checkers settled every key but asked for a pharmacist's eye on these.
 - pchem-b03: 018, 020, 031, 039, 040, 042, 044, 045, 061, 065, 067, 071, 093.
 - pprac-b03: 005, 012, 016, 024, 047.
 - pcol-b03: 063, 076, 086, 091, 092, 096.
+
+## Which USP <795> rules does the exam use?
+
+Beyond-use dates changed in the 2023 edition. The practice bank and boards 1-2 test the older rules and say "classic"; board 3 tests the 2023 rules and says "current (2023)". Every question names its edition, but the exam may want only one. Questions: pprac-032, 033, fc-pprac-011, lt-pprac-005, pprac-b01-021, pprac-b02-018 (classic); pprac-b03-016, pqaqc-b03-057 (2023).
