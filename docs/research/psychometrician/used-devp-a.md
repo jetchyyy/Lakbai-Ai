@@ -1,0 +1,561 @@
+# Used ideas: `devp-a` and mock boards (`b01-devp`, `b02-devp`, `b03-devp`)
+
+Track one line per item (`id: core concept / scenario`) to prevent idea repeats across the bank and boards.
+
+## `devp-a`
+- devp-001: G-E interaction vs G-E correlation (definition/distinction)
+- devp-002: Sibling differences via unique genotypes + nonshared environment
+- devp-003: Reaction range (genotype limits, environment sets phenotype)
+- devp-004: Canalization (Waddington, biologically buffered pathway)
+- devp-005: Epigenetics (gene expression without DNA sequence change)
+- devp-006: Heritability statistic (population variance, not individual %)
+- devp-007: Passive G-E correlation (reader parents, Mateo)
+- devp-008: Evocative G-E correlation (cheerful Jasmine elicits warmth)
+- devp-009: Active G-E correlation / niche-picking (Noel joins rondalla/drafting)
+- devp-010: G-E interaction vignette (Batangas stress-sensitivity & family conflict)
+- devp-011: PKU diet modifying genetic phenotype (Manila newborn screening)
+- devp-012: MZ vs DZ twin concordance for conscientiousness (genetics + nonshared env)
+- devp-013: Down syndrome (trisomy 21)
+- devp-014: Klinefelter syndrome (XXY in biological male)
+- devp-015: Huntington's disease (single dominant allele, midlife onset)
+- devp-016: Baltes lifelong principle (no single age period supreme)
+- devp-017: Baltes multidirectionality (gains and losses simultaneously)
+- devp-018: Baltes plasticity (modifiability across life span)
+- devp-019: Cephalocaudal vs proximodistal growth patterns
+- devp-020: Sensitive period vs critical period (catch-up vs irreversible)
+- devp-021: Discontinuity vs continuity (qualitatively distinct stages)
+- devp-022: Baltes normative history-graded vs age-graded cohort (2018 vs 2021 graduates)
+- devp-023: Baltes nonnormative life event (Makati engineer loses parents, assumes guardianship)
+- devp-024: Baltes multidirectionality (70yo Pampanga judge slower on apps, sharper vocabulary/judgment)
+- devp-025: Baltes bounded plasticity (68yo post-stroke speech recovery with speed ceiling)
+- devp-026: Sensitive period language (early vs late ear-infection hearing correction)
+- devp-027: Cephalocaudal + proximodistal motor profile (6mo head/arm control before pincer)
+- devp-028: Baltes contextualism (fishing town vs university town adolescent timetables)
+- devp-029: Discontinuity qualitative shift (Paolo conservation height vs width)
+- devp-030: Nonshared environment (MZ twins diverging in social anxiety via bullying vs debate)
+- devp-031: PRBP Res 11 s 2017 Sec X-B minor assent + parent consent (10yo study)
+- devp-032: PRBP Sec X-A non-verbal refusal/withdrawal (toddler crying)
+- devp-033: PRBP Sec X-G deception justification (significant value, no alternative)
+- devp-034: PRBP Sec X-H withdraw data after debriefing
+- devp-035: PRBP Sec X-E dispensing with consent (no distress/harm, anonymous/archival)
+- devp-036: PRBP Sec X-F excessive inducements prohibited
+- devp-037: Sequential design (Schaie, multiple cohorts over time)
+- devp-038: Microgenetic design (dense sessions during rapid skill change)
+- devp-039: Infant dishabituation (renewed looking = discrimination)
+- devp-040: Experimental vs correlational (random assignment -> causal inference)
+- devp-041: Naturalistic observation (spontaneous play in public park)
+- devp-042: Case study limitation (limited generalizability)
+- devp-043: Cross-sectional cohort effect vs longitudinal within-person change (Cebu digital literacy)
+- devp-044: Longitudinal selective attrition (Manila aging study survivors biased)
+- devp-045: Cross-sectional inability to track individual stability (5yo to 15yo impulsivity)
+- devp-046: Freud/Anna Freud reaction formation vs displacement/projection/sublimation (Marco & boss)
+- devp-047: Freud anal-retentive fixation (color-coded spreadsheet, rigid control)
+- devp-048: Freud denial (mock exam failure, rejects marked answer sheet)
+- devp-049: Freud regression (7yo thumb-sucking/bottle after newborn sister)
+- devp-050: Freud displacement (Baguio grad student snaps at brother after adviser critique)
+- devp-051: Freud superego guilt (24yo trainee resists cheating)
+- devp-052: Freud latency period (9yo girl badminton & schoolwork)
+- devp-053: Freud projection vs displacement/sublimation (accuses teammates of plotting)
+- devp-054: Erikson initiative vs guilt (4yo Rafa cardboard jeepney)
+- devp-055: Erikson autonomy -> will virtue (2yo Maya 'Me do it!')
+- devp-056: Erikson generativity vs stagnation (52yo Laguna carpenter mentoring)
+- devp-057: Erikson integrity -> wisdom virtue (76yo Ilocos retired teacher)
+- devp-058: Erikson industry vs inferiority (8yo struggling with reading/math)
+- devp-059: Erikson intimacy vs isolation (29yo Taguig dev avoids commitment)
+- devp-060: Erikson balance of trust and mistrust (syntonic/dystonic poles)
+- devp-061: Erikson stagnation (46yo executive self-absorbed, no mentoring)
+- devp-062: Erikson epigenetic principle (identity before intimacy in 22yo)
+- devp-063: Erikson industry vs inferiority (parent takes over Marco's science project)
+- devp-064: Ainsworth Strange Situation insecure-resistant/ambivalent (Mateo reunion)
+- devp-065: Ainsworth insecure-avoidant (13mo Bea ignores father on return)
+- devp-066: Main & Solomon disorganized-disoriented attachment (15mo Danica freezes/backs up)
+- devp-067: Bowlby/Ainsworth secure base (11mo glances back at mother while exploring)
+- devp-068: Mahler practicing subphase (13mo Nico gleefully toddles down hall)
+- devp-069: Mahler rapprochement subphase (20mo Ella clings yet pushes mother away)
+- devp-070: Mahler emotional object constancy (3yo calm at preschool with internal image)
+- devp-071: Marcia identity achievement (19yo Bianca shadows nurse, commits to public health)
+- devp-072: Marcia identity foreclosure (18yo Paolo engineering for family firm)
+- devp-073: Marcia identity moratorium (Trisha explores forums/majors before committing)
+- devp-074: Marcia identity diffusion (20yo Kevin drops out, gaming, drifting)
+- devp-075: Marcia MAMA cycle (24yo teacher returns to moratorium after budget cuts)
+- devp-076: Piaget accommodation vs assimilation (Ligaya dog vs goat)
+- devp-077: Piaget object permanence (9mo Leo pulls blanket for ringing toy)
+- devp-078: Piaget preoperational centration (5yo Sam flattened clay pancake)
+- devp-079: Piaget preoperational egocentrism (3yo Mia holds drawing to phone)
+- devp-080: Piaget concrete operational transitivity (8yo Ben Ana > Bea > Cara)
+- devp-081: Piaget formal operational hypothetico-deductive (14yo Camille pendulum)
+- devp-082: Elkind imaginary audience (15yo Rica pimple at mall)
+- devp-083: Kohlberg Stage 4 law-and-order vs Stage 5 social contract (Bulacan pharmacists)
+- devp-084: Kohlberg Stage 1 punishment vs Stage 2 instrumental exchange (cookies)
+- devp-085: Kohlberg Stage 3 interpersonal conformity vs Stage 4 law and order
+- devp-086: Kohlberg Stage 6 universal ethical principles (bioethics physician)
+- devp-087: Gilligan critique of Kohlberg (care vs justice orientation)
+- devp-088: Bronfenbrenner exosystem (Cebuano mother's factory overtime)
+- devp-089: Bronfenbrenner mesosystem (Davao parent-teacher conferences)
+- devp-090: Bronfenbrenner microsystem (10yo Miko peers, grandparents, catechism)
+- devp-091: Bronfenbrenner macrosystem (filial piety and child-protection laws)
+- devp-092: Bronfenbrenner chronosystem (post-divorce adjustment & smartphone rise)
+- devp-093: Vygotsky ZPD (Grade 1 pupil two-digit addition with sister)
+- devp-094: Vygotsky/Wood-Bruner-Ross scaffolding (6yo Enzo tying shoelaces)
+- devp-095: Vygotsky private speech (5yo Bea whispering puzzle steps)
+- devp-096: Vygotsky MKO (Ilocos weaver cousin modeling loom)
+- devp-097: Vygotsky cultural tools (abacus vs place-value chart visualization)
+- devp-098: Skinner negative reinforcement vs negative punishment (homework/chores vs curfew/phone)
+- devp-099: Bandura Bobo doll learning vs performance without reinforcement
+- devp-100: Bandura vicarious reinforcement (12yo Mara cheering teammates)
+- devp-101: Bandura reciprocal determinism vs radical behaviorism (shy debater cycle)
+- devp-102: Wilson sociobiology kin selection (rescuing sibling/niece in flood)
+- devp-103: Wilson & Trivers parental investment (prolonged human brain immaturity)
+- devp-104: Wilson critique of genetic determinism (evolved != unchangeable)
+- devp-105: Lorenz imprinting vs Bowlby human attachment (gradual sensitive period)
+- devp-106: Teratology principle of genetic susceptibility (same dose, different outcome)
+- devp-107: Maternal folate & neural tube defects (spina bifida prevention)
+- devp-108: Alcohol & FASD (crosses placenta, brain & facial morphogenesis)
+- devp-109: Maternal smoking & low birth weight (vasoconstriction, reduced oxygen)
+- devp-110: Maternal chronic stress & cortisol (crosses placenta, fetal reactivity)
+- devp-111: Rh incompatibility (Rh- mother antibodies attacking Rh+ fetus)
+- devp-112: Radiation & teratogenic drugs (disrupt rapid embryonic cell division)
+- devp-113: Prenatal embryonic period week 5 rubella structural anomalies
+- devp-114: Germinal stage (day 10 blastocyst & uterine implantation)
+- devp-115: Fetal stage (28 weeks fat gain, breathing movements, sound response)
+- devp-116: Age of viability (~22-24 weeks, Papalia/Santrock)
+- devp-117: Apgar scale (5 newborn signs at 1 min in Davao hospital)
+- devp-118: Full-term (38w) with low birth weight (2,150 g < 2,500 g)
+- devp-119: Thomas & Chess difficult temperament (baby Tala irregular, intense)
+- devp-120: Thomas & Chess slow-to-warm-up temperament (baby Miko gentle adaptation)
+- devp-121: Thomas & Chess goodness of fit (calm predictable routines for energetic toddler)
+- devp-122: Advanced maternal age 41 & meiotic nondisjunction (trisomy 21)
+- devp-123: Thalidomide weeks 4-6 vs week 8 (timing of teratogen exposure)
+- devp-124: Social support buffering prenatal stress & birth weight
+- devp-125: Newborn active REM sleep (eye movements, irregular breathing, twitches)
+- devp-126: Baumrind authoritative vs authoritarian parenting (Quezon City math homework)
+- devp-127: Maccoby & Martin neglectful/uninvolved parenting (13yo unmonitored)
+- devp-128: Adolescent risk-taking (limbic reward vs lagging prefrontal control)
+- devp-129: Early vs late puberty timing (interaction with gender & peer context)
+- devp-130: School bullying intervention (peer-group norms & bystanders vs suspension)
+- devp-131: Divorce vs ongoing interparental conflict (10yo adjustment)
+- devp-132: Cattell-Horn fluid vs crystallized intelligence (66yo professor vs 25yo)
+- devp-133: Midlife crisis myth vs normative midlife transition
+- devp-134: Adolescent depression vs brief moodiness (duration & impairment)
+- devp-135: Early childhood media (content quality, co-viewing, timing vs duration)
+- devp-136: Emerging adulthood exploration/instability vs pathology (21yo psych grad)
+- devp-137: Caregiver burden buffered by family/barangay respite support
+- devp-138: Workplace ageism against 61yo applicant without skills test
+- devp-139: Mourning (cultural expression) vs grief (inner response)
+- devp-140: Bereavement (objective state of loss)
+- devp-141: Thanatology (study of death, dying, bereavement)
+- devp-142: Brain death (irreversible cessation of brain & brainstem activity)
+- devp-143: Non-functionality in children's mature concept of death
+- devp-144: Havighurst three sources of developmental tasks (maturation, social, values)
+- devp-145: Havighurst outcomes of timely task mastery (happiness & later success)
+- devp-146: Havighurst infancy/early childhood tasks (walk, solids, talk, elimination)
+- devp-147: Havighurst early childhood readiness (reading readiness & right/wrong)
+- devp-148: Havighurst middle childhood peer/game tasks
+- devp-149: Havighurst middle childhood fundamental reading/writing/calculating
+- devp-150: Havighurst adolescence accepting physique & body
+- devp-151: Havighurst adolescence career prep & ethical system
+- devp-152: Havighurst early adulthood (mate, occupation, home)
+- devp-153: Havighurst middle adulthood (assisting teens)
+- devp-154: Havighurst later maturity (retirement, reduced income, spouse death)
+- devp-155: Arnett emerging adulthood 'feeling in-between'
+- devp-156: Schaie achieving stage vs acquisitive stage
+- devp-157: Havighurst middle childhood vs adolescence tasks (Carlo & Clarisse)
+- devp-158: Havighurst early childhood reading readiness vs middle childhood peer skills (Pio & Liam)
+- devp-159: Havighurst middle childhood game skills vs adolescent physique (Miguel & Rafael)
+- devp-160: Havighurst adolescent emotional independence vs 7yo parental guidance
+- devp-161: Havighurst middle childhood conscience vs adolescent ethical system (Tessa & Marco)
+- devp-162: Havighurst early childhood bodily regulation vs middle childhood personal independence (Kenji & Andre)
+- devp-163: Havighurst adolescent preparing for marriage vs early adulthood living with partner
+- devp-164: Havighurst adolescent career prep vs early adulthood starting occupation
+- devp-165: Havighurst middle childhood age-mates vs adolescent social responsibility (Rico & Lara)
+- devp-166: Havighurst cumulative failure (Noel missed reading -> Grade 7 overwhelm)
+- devp-167: Havighurst early childhood sex differences vs adolescent social roles
+- devp-168: Havighurst teachable moment (Grade 1 phonics at 6 vs age 2)
+- devp-169: Havighurst early adulthood selecting a mate (27yo Paolo)
+- devp-170: Havighurst early adulthood starting occupation & managing home (24yo Mara)
+- devp-171: Havighurst early adulthood civic responsibility & congenial social group (29yo Carlo)
+- devp-172: Havighurst middle adulthood relating to spouse as a person (Liza & Rico)
+- devp-173: Havighurst middle adulthood adjusting to aging parents (53yo Nestor)
+- devp-174: Havighurst middle adulthood career performance & leisure (50yo Teresa)
+- devp-175: Havighurst later maturity retirement & reduced income (65yo Mateo)
+- devp-176: Havighurst later maturity explicit affiliation with age group (72yo Lola Carmen)
+- devp-177: Havighurst later maturity adjusting to death of spouse (74yo Ramon)
+- devp-178: Levinson midlife transition reappraising life structure (42yo Davao architect)
+- devp-179: Arnett emerging adulthood self-focus (23yo Nadia)
+- devp-180: Schaie reintegrative stage in late adulthood (75yo botanist orchids)
+- devp-181: Prenatal maternal hypertension/gestational diabetes (placental flow)
+- devp-182: Prenatal maternal malnutrition (fetal brain growth & preterm risk)
+- devp-183: Childhood abuse & neglect (attachment & stress-regulation disruption)
+- devp-184: Childhood persistent poverty (cumulative risk burden)
+- devp-185: Childhood bullying definition (repeated, intentional, power imbalance)
+- devp-186: Childhood unrecognized learning difficulties -> self-efficacy & peer spillover
+- devp-187: Childhood resilience protective factor (stable caring adult)
+- devp-188: Middle adulthood sandwich generation (Elena nurse, son & father)
+- devp-189: Adolescent identity confusion (16yo Marco shifting friend groups, empty)
+- devp-190: Adolescent peer pressure toward risk behavior (15yo Leo cigarette)
+- devp-191: Adolescent pregnancy compounded health & educational risks (16yo Visayas)
+- devp-192: Adolescent body image dissatisfaction (14yo Pia filters & skipping lunch)
+- devp-193: Early adulthood work entry & financial independence (23yo call-center agent)
+- devp-194: Middle adulthood career plateau (47yo bank supervisor)
+- devp-195: Middle adulthood menopause (51yo Marisol 12 months amenorrhea)
+- devp-196: Late adulthood loss of work identity upon retirement (65yo principal)
+- devp-197: Activity theory of aging (Cebu senior volunteers tutoring)
+- devp-198: Carstensen socioemotional selectivity (77yo Lolo Bert quiet lunches)
+- devp-199: Baltes SOC model (80yo pianist Ruben selective optimization with compensation)
+- devp-200: Prenatal teratogen vs childhood family adversity mechanism
+- devp-201: Childhood poverty/health vs adolescent peer-norm pressure
+- devp-202: Early adulthood work entry vs middle adulthood career plateau
+- devp-203: Middle adulthood empty nest vs late adulthood widowhood/isolation
+- devp-204: Continuity theory vs activity theory in retirement (Victor vs Noel)
+- devp-205: Carstensen socioemotional selectivity vs involuntary social isolation (Rosa vs Pedro)
+- devp-206: Childhood separation anxiety (7yo) vs adolescent suicide warning signs (16yo)
+- devp-207: Middle adulthood normative health (50yo Gina) vs late-life chronic illness (82yo mother)
+- devp-208: Baltes SOC (75yo Leo 5K) vs Carstensen socioemotional selectivity (Cora)
+- devp-209: Childhood caregiver neglect (6yo) vs adolescent peer risk-taking (15yo binge drinking)
+- devp-210: Early adulthood work/intimacy (26yo Mateo) vs late-life cognitive slowing/life review
+- devp-211: Worden four tasks of mourning
+- devp-212: Stroebe & Schut dual process model (loss vs restoration oscillation)
+- devp-213: Bowlby & Parkes four phases of grief
+- devp-214: Kübler-Ross stages (dying patients, not fixed/universal)
+- devp-215: Typical acute grief vs prolonged/complicated grief
+- devp-216: Early milestone sequence (social smile, sit without support, first words, two-word)
+- devp-217: Gross motor sequence (lift head, roll, sit without support, crawl)
+- devp-218: Pincer grasp fine-motor milestone (~8-10 mo)
+- devp-219: Early language sequence (cooing, canonical babbling, first words, two-word)
+- devp-220: Stranger wariness & separation anxiety (second half of first year)
+- devp-221: Mirror self-recognition (~18-24 months)
+- devp-222: Parten play sequence (solitary, parallel, associative, cooperative)
+- devp-223: Parten parallel vs associative play
+- devp-224: False-belief task / theory of mind (~4 years)
+- devp-225: Middle childhood milestones (conservation, reading fluency, best friendships)
+- devp-226: Puberty primary vs secondary sex characteristics
+- devp-227: Early adulthood physical strength & reaction-speed peak
+- devp-228: Middle adulthood presbyopia & menopause
+- devp-229: Late adulthood slower processing, wisdom & life review
+- devp-230: 3mo social smile & cooing (Tala)
+- devp-231: 4mo rolling over & steady head control (Mateo)
+- devp-232: 7mo independent sitting & canonical babbling (Lia)
+- devp-233: 9mo crawling, pincer grasp & stranger wariness (Enzo)
+- devp-234: 12mo first steps, pointing & first words (Maya)
+- devp-235: 20mo running, vocabulary spurt & two-word speech (Noah)
+- devp-236: 2yo Parten parallel play (daycare toy trucks)
+- devp-237: 4yo tricycle, hopping, copying circle & pretend play (Clara)
+- devp-238: 4yo theory of mind / false belief task (Carlo Max red/blue box)
+- devp-239: 9yo reading fluency, conservation & reciprocal best friend (Sofia)
+- devp-240: 12yo menarche, growth spurt & formal thought (Bea)
+- devp-241: 25yo physical peak, career entry & partnership (Marco)
+- devp-242: 48yo presbyopia & peak crystallized leadership (Elena)
+- devp-243: 81yo hearing loss, slower retrieval & life-review memoir (Lolo Andres)
+- devp-244: RA 11036 S9 advance directive (signed, dated, notarized)
+- devp-245: Living will refusing mechanical ventilation (70yo lung disease)
+- devp-246: DNR order (79yo terminal cancer refusing CPR)
+- devp-247: Hospice care (68yo heart failure comfort & symptom relief)
+- devp-248: Passive vs active euthanasia (ventilator withdrawal vs lethal drug)
+- devp-249: Organ donation ethics (autonomy & beneficence after brain death)
+- devp-250: Patient autonomy + culturally sensitive family dialogue in Cebu end-of-life care
+
+## `b01-devp`
+- devp-b01-001: Longitudinal practice effects inflating spatial-puzzle gains
+- devp-b01-002: Havighurst middle adulthood civic & social responsibility rationale
+- devp-b01-003: 21mo Tarlac toddler walking steps, kicking, 'No bed!'
+- devp-b01-004: Levinson early adult transition & the Dream (22yo Paulo)
+- devp-b01-005: Havighurst early childhood concept formation vs adolescent marriage prep
+- devp-b01-006: Adolescent body image (15yo Rica) vs midlife empty nest/plateau (52yo Lorna)
+- devp-b01-007: Early adulthood transition to parenthood sleep/role/finance stress
+- devp-b01-008: Prenatal intrauterine adversity vs late-life chronic illness
+- devp-b01-009: Worden Task 1 accepting reality of loss
+- devp-b01-010: PRBP Sec X-C recording voice/image exceptions
+- devp-b01-011: Baumrind permissive parenting outcome (warmth + low limits -> impulsivity)
+- devp-b01-012: Fantz visual-preference method in newborns
+- devp-b01-013: Erikson role confusion from unexamined parental pre-law pressure
+- devp-b01-014: Marcia ideological moratorium (19yo Clara interfaith dialogues)
+- devp-b01-015: RA 11036 Sec 10 legal representative order (spouse first)
+- devp-b01-016: Mahler differentiation/hatching subphase (7mo Kira comparing faces)
+- devp-b01-017: Pavlov stimulus generalization -> discrimination (white coat vs syringe)
+- devp-b01-018: Inadequate prenatal care (missed preeclampsia/anemia/infection)
+- devp-b01-019: Late-life compensation (74yo Delia seamstress magnifier & checklists)
+- devp-b01-020: Baltes maintenance & regulation of loss (84yo Ernesto post-hip surgery)
+- devp-b01-021: Palliative care alongside active chemo vs hospice
+- devp-b01-022: Schaie executive stage (48yo Dr. Reyes hospital director)
+- devp-b01-023: Active vs passive child (curious infant eliciting caregiver speech)
+- devp-b01-024: Vygotsky internalization of private speech to inner speech (8yo Mateo)
+- devp-b01-025: Paternal prenatal factors (toxins, secondhand smoke, paternal age)
+- devp-b01-026: Rooting reflex (stroking cheek/mouth corner)
+- devp-b01-027: Baltes multidisciplinary principle
+- devp-b01-028: Piaget preoperational irreversibility (4yo counting jeepneys)
+- devp-b01-029: Preschool egocentrism -> self-blame in parental separation
+- devp-b01-030: Havighurst early adulthood rearing children (31yo twin toddlers)
+- devp-b01-031: Wilson & Hamilton inclusive fitness (alarm call for 3 siblings)
+- devp-b01-032: Havighurst early childhood modesty vs adolescent ethical system
+- devp-b01-033: Polygenic inheritance & continuous variation (height, reading, temperament)
+- devp-b01-034: Maternal employment & childcare quality (NICHD sensitivity > employment alone)
+- devp-b01-035: Bowlby internal working model (8yo Nico expecting peer rejection)
+- devp-b01-036: Erikson initiative vs guilt (5yo Ella yelled at for flower pot)
+- devp-b01-037: Havighurst middle adulthood physiological changes
+- devp-b01-038: Living will vs organ donation consent (72yo family conference)
+- devp-b01-039: MZ twins reared apart (Visayas & Luzon mechanical engineering/introversion)
+- devp-b01-040: Pubertal spermarche (first ejaculation)
+- devp-b01-041: Marcia political foreclosure (19yo Mateo parents' party)
+- devp-b01-042: Elkind personal fable (16yo Paolo riding without helmet)
+- devp-b01-043: FASD neurocognitive deficits without classic facial signs
+- devp-b01-044: Parten associative play (4yo sharing markers without joint goal)
+- devp-b01-045: Baltes history-graded (mobile messaging) vs nonnormative (house fire)
+- devp-b01-046: Levinson age-30 transition (28-33 re-evaluating initial choices)
+- devp-b01-047: Havighurst middle adulthood leisure vs early adulthood occupation
+- devp-b01-048: Maternal infections crossing placenta (CMV, syphilis)
+- devp-b01-049: Thomas & Chess easy temperament (2mo Rafael regular & adaptable)
+- devp-b01-050: Late adulthood chronic illness & sensory loss adaptation (79yo Ben)
+- devp-b01-051: Freud sublimation (boxing coach channeling competitive anger)
+- devp-b01-052: Erikson mistrust in inconsistent residential nursery (6mo Liam)
+- devp-b01-053: Late preschool 4-5yo milestones (buttons, triangle, hop, 3-part story)
+- devp-b01-054: Preterm kangaroo care (skin-to-skin warmth & stability)
+- devp-b01-055: Ethnography (immersive participant observation of child-rearing)
+- devp-b01-056: Arnett age of possibilities (20yo nursing student Tessa)
+- devp-b01-057: Erikson identity exploration (16yo Maya robotics, theater, designer)
+- devp-b01-058: Normal retrieval slowing vs dementia (78yo Nora librarian)
+- devp-b01-059: Autosomal recessive carrier parents (sickle-cell anemia)
+- devp-b01-060: Skinner variable-ratio vs fixed-interval extinction resistance
+- devp-b01-061: Childhood magical/safety grief vs late-life role reorganization
+- devp-b01-062: Childhood obesity family-wide habit change vs shaming
+- devp-b01-063: Irreversibility component of children's death understanding
+- devp-b01-064: Piaget concrete operational seriation (8yo Rico 8 dowels)
+- devp-b01-065: Adolescent peer conformity (15yo Ken) vs midlife sandwich care (51yo Grace)
+- devp-b01-066: Havighurst middle childhood personal independence vs adolescent emotional independence
+- devp-b01-067: Kohlberg Stage 2 instrumental exchange vs Stage 3 conformity (cleanup)
+- devp-b01-068: Kohlberg Stage 5 social contract vs Stage 6 conscience (barangay curfew)
+- devp-b01-069: Freud intellectualization (nursing intern lecturing on cardiac arrest)
+- devp-b01-070: Bronfenbrenner PPCT proximal process (father & 3yo picture books)
+- devp-b01-071: Adolescent circadian phase delay vs 'laziness' at 6:30 a.m.
+- devp-b01-072: Havighurst later maturity living arrangements (78yo Mateo ground-floor)
+- devp-b01-073: Maternal age <18 vs >35 prenatal risk differences
+- devp-b01-074: Baltes normative age-graded influences (Grade 1, puberty, menopause)
+- devp-b01-075: Parten cooperative play definition
+- devp-b01-076: Fragile X syndrome (X chromosome inherited intellectual disability)
+- devp-b01-077: Universality component of children's death concept
+- devp-b01-078: Adolescent depression & suicide risk (16yo Liza 1-month anhedonia)
+- devp-b01-079: Maternal severe anemia -> reduced placental oxygen & LBW
+- devp-b01-080: Apgar 5-min score improving from 5 to 8 (good stabilization)
+- devp-b01-081: Bronfenbrenner macrosystem (national K-12 curriculum law)
+- devp-b01-082: Early-maturing girls in K-6 vs older-peer schools (context risk)
+- devp-b01-083: Vygotsky cultural tools (Pampanga bamboo tally sticks)
+- devp-b01-084: Harlow contact comfort vs wire feeding surrogate
+- devp-b01-085: Parten onlooker play definition
+- devp-b01-086: Middle childhood motor milestones (8yo bike, cursive, softball)
+- devp-b01-087: Havighurst early childhood talking & simple concepts -> school readiness
+- devp-b01-088: Wilson & Trivers parental investment -> mate selectivity
+- devp-b01-089: Havighurst middle childhood academic skills vs adolescent physique
+- devp-b01-090: Freud phallic stage -> same-sex parent identification & superego
+- devp-b01-091: Canonical babbling (~6-8 months)
+- devp-b01-092: 3yo milestones (stairs alternating feet, kick ball, 3-word sentences)
+- devp-b01-093: Evocative G-E correlation (5mo fussy twin eliciting terse care)
+- devp-b01-094: Worden Task 2 processing pain of grief
+- devp-b01-095: Social smile milestone (~2 months)
+- devp-b01-096: Late adulthood milestones (80yo Victor reading glasses, wisdom, life review)
+- devp-b01-097: Teratogen dosage & frequency (sip vs 5 cocktails daily)
+- devp-b01-098: Havighurst reading readiness vs adolescent social responsibility
+- devp-b01-099: Childhood bullying (10yo Carlo) vs early adulthood rent/overtime (24yo Paolo)
+- devp-b01-100: PRBP Sec X-A independent ethics review & withdrawal rights
+
+## `b02-devp`
+- devp-b02-001: Marcia identity achievement (22yo clerk -> nursing school)
+- devp-b02-002: 8-10 month milestones (crawling & emerging pincer grasp)
+- devp-b02-003: Adolescent self-consciousness & body image (16yo Dan braces)
+- devp-b02-004: Erikson autonomy -> will virtue (2yo Miko scooping rice)
+- devp-b02-005: Late adulthood retirement & role loss (66yo Mateo treasurer)
+- devp-b02-006: Childhood dyslexia (7yo Ria) vs adolescent identity choices (17yo Bea)
+- devp-b02-007: Havighurst middle childhood personal independence vs adolescent emotional independence (Jun & Cara)
+- devp-b02-008: Turner syndrome (XO in biological females)
+- devp-b02-009: Havighurst selecting a mate vs learning to live with partner
+- devp-b02-010: Preterm (32w) and very low birth weight (1,420 g < 1,500 g)
+- devp-b02-011: Early adulthood work/intimacy (25yo Elena) vs late-life macular degeneration & widowhood
+- devp-b02-012: Proximodistal trend (whole-arm swiping before pincer grasp)
+- devp-b02-013: Piaget preoperational animism (5yo Clara 'sun got sleepy')
+- devp-b02-014: Teratology organ-specific timing (week 4 heart vs week 28 brain)
+- devp-b02-015: Havighurst early childhood habits/modesty vs middle childhood peer games
+- devp-b02-016: Patient autonomy refusing dialysis (64yo Davao)
+- devp-b02-017: Causality component of children's death concept
+- devp-b02-018: Havighurst middle adulthood assisting teens rationale
+- devp-b02-019: Havighurst middle childhood academic skills vs adolescent career prep
+- devp-b02-020: Havighurst later maturity age-group affiliation (69yo Rosa walking club)
+- devp-b02-021: PRBP Sec X-M student thesis primary authorship
+- devp-b02-022: Foodborne/pollutant teratogens (mercury, Listeria crossing placenta)
+- devp-b02-023: Childhood abuse -> disrupted attachment & peer dysregulation
+- devp-b02-024: Middle childhood mastery feedback vs public ranking charts
+- devp-b02-025: Arnett feeling in-between (24yo Marco DepEd vs grad school)
+- devp-b02-026: Baumrind authoritarian parenting in adolescence -> anxious compliance/rebellion
+- devp-b02-027: Honoring valid DNR directive over conflicting relative request (88yo dementia)
+- devp-b02-028: Cross-sectional cohort educational access confounding (75yo Grade 6 vs 25yo college)
+- devp-b02-029: Bowlby separation protest (10mo Leo daycare drop-off)
+- devp-b02-030: Piaget concrete operational class inclusion (5 roses + 3 daisies)
+- devp-b02-031: 12-month milestones (pointing, first words, first steps)
+- devp-b02-032: 18-24 month language (vocabulary spurt & two-word 'More milk')
+- devp-b02-033: Evolutionary developmental function of newborn crying (proximity-promoting)
+- devp-b02-034: Prenatal malnutrition (neural proliferation) vs childhood poverty (cumulative stress)
+- devp-b02-035: Adolescent evening media (melatonin suppression + peer arousal)
+- devp-b02-036: Freud rationalization (19yo Carlo 'varsity is a waste of time')
+- devp-b02-037: Bronfenbrenner chronosystem (parental migration at age 3 vs 14)
+- devp-b02-038: Worden Task 3 adjusting to world without deceased
+- devp-b02-039: Freud oral fixation (30yo pen chewing, smoking, passive dependency)
+- devp-b02-040: Kohlberg Stage 1 fine avoidance vs Stage 4 traffic-law social order
+- devp-b02-041: Age children grasp death components (~7 years, Papalia/Santrock)
+- devp-b02-042: Parten solitary play definition
+- devp-b02-043: 12-month milestones (Nina pulls up, waves bye-bye, 'mama')
+- devp-b02-044: Maternal preeclampsia (31w hypertension + proteinuria)
+- devp-b02-045: Correlational design (screen hours vs sleep r = -0.42)
+- devp-b02-046: Havighurst early childhood right vs wrong -> groundwork for conscience
+- devp-b02-047: Havighurst middle childhood conscience vs adolescent ethical system (Paolo & Mara)
+- devp-b02-048: Marcia identity diffusion (21yo Miguel drifting retail gigs)
+- devp-b02-049: MZ twin depression discordance via nonshared env & epigenetics
+- devp-b02-050: Bronfenbrenner mesosystem (grandparents & daycare teacher toilet training)
+- devp-b02-051: 4mo milestones (Kira laughs, steady head, rolls tummy to back)
+- devp-b02-052: Continuity (vocabulary growth) vs discontinuity (conservation shift)
+- devp-b02-053: Havighurst middle adulthood adjusting to aging parents (54yo Lorna nursing/pension)
+- devp-b02-054: Parten unoccupied play definition
+- devp-b02-055: PRBP Sec X-G timing of deception debriefing
+- devp-b02-056: Maternal stress -> cortisol crossing placenta & fetal reactivity
+- devp-b02-057: Ainsworth secure attachment (15mo Noah greets warmly, settles quickly)
+- devp-b02-058: Early childhood neglect (4yo) vs adolescent party-pill peer risk (16yo)
+- devp-b02-059: Kohlberg Stage 3 loyalty vs Stage 4 hospital protocol (medication log)
+- devp-b02-060: Prenatal tobacco nicotine vasoconstriction -> growth restriction
+- devp-b02-061: 2.5yo milestones (6-block tower, page turning, 3-word phrase)
+- devp-b02-062: Ageism in clinical care ('old people are naturally depressed')
+- devp-b02-063: Freud anal-expulsive fixation (messy, missed bills, defiant)
+- devp-b02-064: Vygotsky ZPD peer pairing in Grade 2 reading
+- devp-b02-065: Bandura self-efficacy persistence after failed mock quiz
+- devp-b02-066: Lorenz imprinting critical period vs human attachment sensitive period
+- devp-b02-067: Schaie acquisitive stage (childhood/adolescence)
+- devp-b02-068: 13yo male milestones (spermarche, voice deepening, growth spurt, abstract debate)
+- devp-b02-069: Bandura media violence modeling & desensitization
+- devp-b02-070: Childhood poverty & early school readiness gap
+- devp-b02-071: Baltes multidimensionality (biological, cognitive, socioemotional)
+- devp-b02-072: Worden Task 4 enduring connection while moving forward
+- devp-b02-073: Havighurst early adulthood congenial social group (28yo Lea Davao)
+- devp-b02-074: Nonshared environment explaining sibling personality differences
+- devp-b02-075: Vygotsky scaffolding fading fraction prompts
+- devp-b02-076: Waddington canalization of 7mo Leo's canonical babbling
+- devp-b02-077: Midlife hot flashes/marriage (51yo Elena) vs late-life heart failure/dependency (84yo mother)
+- devp-b02-078: Adolescent pregnancy school dropout & stigma barriers (17yo Clara)
+- devp-b02-079: Early adulthood rotating shifts, Leyte remittances & dating delay (26yo Paolo)
+- devp-b02-080: Havighurst middle adulthood relating to spouse as person (50yo orchid garden)
+- devp-b02-081: High-dose pelvic radiation at week 4 as environmental teratogen
+- devp-b02-082: Ainsworth insecure-avoidant (14mo Kira averts gaze on reunion)
+- devp-b02-083: Erikson despair (75yo retired seafarer Tomas regretting wasted life)
+- devp-b02-084: Baltes contextualism principle
+- devp-b02-085: Erikson industry -> competence (9yo Sofia recorder ensemble)
+- devp-b02-086: Rural folic acid 400 mcg preventing neural tube defects (spina bifida)
+- devp-b02-087: Passive G-E correlation (swimmer parents stocking gear & lessons)
+- devp-b02-088: 7mo sitting without support & hand-to-hand rattle transfer
+- devp-b02-089: Levinson settling down period (ages 33-40)
+- devp-b02-090: RA 11036 Sec 11 supported decision-making (up to 3 supporters)
+- devp-b02-091: Havighurst early childhood bladder control vs middle childhood basketball skills
+- devp-b02-092: Sensitive period in congenital cataract visual wiring (3mo vs 6yo)
+- devp-b02-093: Erikson trust -> hope (4mo Leo responsive feeding & rocking)
+- devp-b02-094: Object permanence active search (~8-10 months)
+- devp-b02-095: Middle adulthood presbyopia & crystallized editorials (52yo Carla)
+- devp-b02-096: Longitudinal design definition
+- devp-b02-097: Bandura motivation process in observational learning (10yo Enzo dance)
+- devp-b02-098: Piaget deferred imitation (18mo Mia stirring bowl next day)
+- devp-b02-099: Apgar 1-min score 9 (healthy immediate adaptation)
+- devp-b02-100: Continuity theory of aging (72yo panadero Mang Tony baking pandesal)
+
+## `b03-devp`
+- devp-b03-001: Stroebe & Schut restoration-oriented coping
+- devp-b03-002: 2mo milestones (Mia turns to voice, lifts chin, social smile)
+- devp-b03-003: Childhood asthma/crowding (6yo) vs midlife plateau & parent meds (46yo)
+- devp-b03-004: Piaget conservation of number (6yo Leo spread-out coins)
+- devp-b03-005: Kohlberg preconventional bonus fear vs Stage 4 cooperative trust (cash box)
+- devp-b03-006: Havighurst later maturity decreasing strength/health rationale
+- devp-b03-007: Adolescent acne/peer teasing (14yo Marco) vs late-life friend loss & slowing (69yo)
+- devp-b03-008: Carstensen socioemotional selectivity (78yo Elena tea with nieces)
+- devp-b03-009: Ainsworth insecure-avoidant (13mo Danica looks at shoes on father's return)
+- devp-b03-010: Havighurst middle childhood conscience/values -> adolescent ethics prep
+- devp-b03-011: Rubella timing (first trimester cardiac/ear risk vs 8th month)
+- devp-b03-012: Erikson integrity -> wisdom (68yo Lilia mentoring & gratitude)
+- devp-b03-013: Active G-E correlation (Rafael guitar lessons, rondalla, cultural centers)
+- devp-b03-014: Baltes lifelong plasticity within limits (65yo learning Mandarin)
+- devp-b03-015: Wilson evolutionary flexibility & stepparent caregiving via cultural norms
+- devp-b03-016: Baltes history-graded influences (martial law vs digital globalization cohorts)
+- devp-b03-017: 10mo milestones (Leo pulls to stand, pincer corn kernels, separation cry)
+- devp-b03-018: Congenital (present at birth) vs genetic (inherited)
+- devp-b03-019: Havighurst early adulthood starting occupation vs adolescent prep
+- devp-b03-020: Childhood neglect -> deprived serve-and-return neural wiring
+- devp-b03-021: Parten associative play definition
+- devp-b03-022: Full-term (39w), normal birth weight (3,200 g), Apgar 9/10
+- devp-b03-023: High school anti-truancy mentoring vs automatic expulsion
+- devp-b03-024: Case study method (single rare brain-injury child)
+- devp-b03-025: Bowlby & Parkes phase following numbness (yearning and searching)
+- devp-b03-026: Late-maturing boys longitudinal coping flexibility
+- devp-b03-027: Havighurst middle childhood age-mates vs adolescent mature peer relations
+- devp-b03-028: Pavlov extinction -> spontaneous recovery (barking dog)
+- devp-b03-029: 2-3yo milestones (short sentences & parallel play)
+- devp-b03-030: 4yo milestones (tricycle, space stories, false belief)
+- devp-b03-031: Evolutionary human paternal investment (two-parent provisioning)
+- devp-b03-032: Vygotsky private speech spike when Lego bridge collapses
+- devp-b03-033: Havighurst early childhood spoon/talk vs middle childhood cursive/subtraction
+- devp-b03-034: Genotype vs phenotype in PKU diet
+- devp-b03-035: Marcia moratorium -> achievement (19yo Paolo clinical nutrition)
+- devp-b03-036: Empty nest marital satisfaction rebound (53yo Ramon & Tess)
+- devp-b03-037: PRBP Sec X-B required informed consent elements
+- devp-b03-038: Vygotsky MKO across ages (14yo grandson teaching 74yo Lola Rosa video calls)
+- devp-b03-039: Skinner positive reinforcement (star) vs negative reinforcement (buzzer off)
+- devp-b03-040: Baltes nonnormative life event definition
+- devp-b03-041: Bronfenbrenner exosystem (city council rezoning playground)
+- devp-b03-042: Cooing milestone (~2-4 months)
+- devp-b03-043: Anticipatory grief definition
+- devp-b03-044: Fast mapping in toddler/preschool vocabulary spurt
+- devp-b03-045: Postformal relativistic thought (33yo Nina workplace ethics context)
+- devp-b03-046: Havighurst middle adulthood career performance (46yo architect Marco)
+- devp-b03-047: Adolescent scooter dare (16yo) vs early adulthood wedding/mortgage (27yo)
+- devp-b03-048: Maternal poorly controlled asthma/hypoxia -> reduced placental O2
+- devp-b03-049: PKU autosomal recessive transmission
+- devp-b03-050: Havighurst teachable moment (toilet training at 9mo vs 2.5yo)
+- devp-b03-051: 5yo egocentric self-blame in divorce vs 67yo retirement role loss
+- devp-b03-052: Adolescent identity confusion (15yo Enzo shifting cliques)
+- devp-b03-053: RA 11036 Sec 9 revoking advance directive (new directive or notarized revocation)
+- devp-b03-054: 3-5 month milestones (steady head & rolling over)
+- devp-b03-055: Hospice bereavement follow-up for surviving family
+- devp-b03-056: Embryonic stage week 6 toxoplasmosis (brain & eye risk)
+- devp-b03-057: Baltes age-graded (menopause at 51) vs nonnormative (factory layoff)
+- devp-b03-058: Piaget concrete operational decentration (7yo Maya height & width)
+- devp-b03-059: Bronfenbrenner microsystem (5yo Carlo barangay daycare teacher & peers)
+- devp-b03-060: 12mo milestones (Lian cruising, pointing at mango, 'ma-ma')
+- devp-b03-061: 8yo milestones (Nina size-color matrix, jump rope, best friend)
+- devp-b03-062: Erikson isolation (32yo designer superficial friendships, avoids commitment)
+- devp-b03-063: Low-conflict divorce + reliable Saturday dad buffering child adjustment
+- devp-b03-064: Newborn quiet alertness state (4-day-old scanning mother's face)
+- devp-b03-065: 23yo physical peak (sprint/jump) + hospital PT post & wedding
+- devp-b03-066: Havighurst early adulthood managing a home (26yo apartment budget/chores)
+- devp-b03-067: Cross-sectional efficiency for rapid multi-age library snapshot
+- devp-b03-068: Freud denial (rejects X-ray lesion) vs repression (forgets childhood fire)
+- devp-b03-069: General-to-specific motor principle (whole-arm sweep before bead pinch)
+- devp-b03-070: Marcia moratorium (18yo Paolo gap year before seminary pledge)
+- devp-b03-071: Havighurst middle childhood math/reading vs adolescent marriage/family prep
+- devp-b03-072: Kohlberg Stage 2 (₱200 voucher) vs Stage 5 (fair barangay disaster compact)
+- devp-b03-073: Ainsworth insecure-resistant (16mo Mia clings, swats toy on reunion)
+- devp-b03-074: Protective role of one reciprocal best friend in Grade 5 peer rejection
+- devp-b03-075: Baltes SOC model (77yo Mang Bert bonsai & kneeling stools)
+- devp-b03-076: G-E interaction (MAOA gene variant + severe maltreatment -> antisocial)
+- devp-b03-077: Erikson generativity (48yo engineer Noel solar lamps & mentoring)
+- devp-b03-078: Erikson inferiority (8yo Mateo unfavorable comparison to sister)
+- devp-b03-079: Midlife career transition & retraining after automation (49yo Marisol)
+- devp-b03-080: Havighurst early adulthood civic responsibility (29yo Bea legal-aid clinic)
+- devp-b03-081: Havighurst later maturity declining strength/health (76yo Lolo Dan post-stent walk/diet)
+- devp-b03-082: Baumrind authoritative parenting in adolescence (15yo Clara concert negotiation)
+- devp-b03-083: Freud displacement (kicks locker) vs projection ('coach hates me')
+- devp-b03-084: Levinson midlife transition (44yo Dr. Santos reappraising 60-hr weeks)
+- devp-b03-085: PRBP Sec X-K & X-L prohibiting fabrication & plagiarism
+- devp-b03-086: Rh incompatibility in second Rh+ pregnancy without RhoGAM
+- devp-b03-087: Habituation method in 4mo infant (familiarity -> decreased looking)
+- devp-b03-088: Freud ego reality principle (4yo waiting for cake after dinner)
+- devp-b03-089: Teratology genetic susceptibility (toxin metabolism differences)
+- devp-b03-090: Havighurst infancy/early childhood walking & solid foods
+- devp-b03-091: Thomas & Chess goodness of fit (3yo Nina cozy reading corner)
+- devp-b03-092: Havighurst middle childhood personal independence vs adolescent career prep
+- devp-b03-093: Main & Solomon disorganized attachment (18mo Miko backward walk & freeze)
+- devp-b03-094: Childhood resilience protective factors (caring adult & competence)
+- devp-b03-095: Adolescence pubertal milestones (menarche, spermarche, growth spurt)
+- devp-b03-096: Early childhood attachment neglect (5yo) vs late-life bereavement isolation (80yo)
+- devp-b03-097: Prenatal poverty + malnutrition compounding risk
+- devp-b03-098: Arnett emerging adulthood identity exploration
+- devp-b03-099: Passive vs active euthanasia (withdrawing breathing tube vs lethal injection)
+- devp-b03-100: Mourning (cultural expression) vs bereavement (state of loss)
