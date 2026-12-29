@@ -933,5 +933,382 @@
     "topic": "Spectroscopic analysis (UV-Vis, IR, AAS, fluorometry)",
     "reference": "USP <852> Atomic Absorption Spectroscopy",
     "category": "theory"
+  },
+  {
+    "id": "pqaqc-b03-037",
+    "question": "Why can a chemiluminescence assay such as luminol with peroxide reach lower detection limits than conventional fluorescence?",
+    "options": [
+      "Light comes from a laser pulse, so a delayed reading removes all scattered background",
+      "Light is absorbed by the product, so a longer cell path raises the measured response",
+      "Light comes from a triplet state, so freezing the sample removes collisional quenching",
+      "Light comes from a chemical reaction, so no excitation source adds scattered background"
+    ],
+    "answer": 3,
+    "explanation": "The excited state is produced chemically, so there is no excitation lamp, no Rayleigh or Raman scatter and no stray excitation light; a photomultiplier measures emission against a nearly dark background.\nLaser time-gating describes time-resolved fluorescence, a longer path describes absorbance, and low-temperature triplet emission describes phosphorescence.",
+    "difficulty": "hard",
+    "topic": "Spectroscopic analysis (UV-Vis, IR, AAS, fluorometry)",
+    "reference": "Chemiluminescence and photoluminescence analysis",
+    "category": "theory"
+  },
+  {
+    "id": "pqaqc-b03-038",
+    "question": "In ATR-FTIR, which change increases the penetration depth of the evanescent wave into a sample?",
+    "options": [
+      "Measuring a band at a lower wavenumber, which means a longer wavelength",
+      "Replacing a ZnSe crystal with a Ge crystal, which has a higher refractive index",
+      "Raising the angle of incidence from 45 to 60 degrees on the same ATR crystal",
+      "Measuring a band at a higher wavenumber, which means a shorter wavelength"
+    ],
+    "answer": 0,
+    "explanation": "$d_p = \\dfrac{\\lambda}{2\\pi n_1 \\sqrt{\\sin^2\\theta - (n_2/n_1)^2}}$, so depth grows with wavelength (lower wavenumber).\nA higher crystal index such as Ge and a larger incidence angle both reduce the depth, as does a shorter wavelength.",
+    "difficulty": "hard",
+    "topic": "Spectroscopic analysis (UV-Vis, IR, AAS, fluorometry)",
+    "reference": "USP <854> Mid-Infrared Spectroscopy: ATR",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pqaqc-b03-039",
+    "question": "What is the main function of a guard column placed between the autosampler and the analytical C18 column in HPLC?",
+    "options": [
+      "To remove dissolved gases from the mobile phase before they reach the detector cell",
+      "To damp pump pressure pulses before the mobile phase reaches the autosampler valve",
+      "To trap particulates and strongly retained matter before they reach the main column",
+      "To provide most of the theoretical plates needed to resolve closely eluting peaks"
+    ],
+    "answer": 2,
+    "explanation": "A guard column is a short, replaceable column with similar packing that sacrificially retains particles and irreversibly adsorbed matrix, extending analytical column life.\nDegassing is done by a degasser, pulse damping sits at the pump, and the separation is done by the analytical column.",
+    "difficulty": "easy",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "USP <621> Chromatography",
+    "category": "theory"
+  },
+  {
+    "id": "pqaqc-b03-040",
+    "question": "In a linear temperature-programmed GC run, n-octane elutes at $4.20\\text{ min}$, an unknown terpenoid at $5.76\\text{ min}$ and n-nonane at $6.80\\text{ min}$. What is the retention index of the unknown?",
+    "options": [
+      "$823$",
+      "$840$",
+      "$960$",
+      "$860$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $t_n = 4.20$, $t_x = 5.76$, $t_{n+1} = 6.80$ min; $n = 8$\nFormula: linear (temperature-programmed) index $I = 100\\left[n + \\dfrac{t_x - t_n}{t_{n+1} - t_n}\\right]$\nSubstitution: $100(8 + 1.56/2.60)$\nAnswer: $860$\n$823$ divides the increment by the nonane retention time. $840$ uses the distance from nonane instead of octane. $960$ takes $n = 9$.",
+    "difficulty": "medium",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "Van den Dool and Kratz retention index",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pqaqc-b03-041",
+    "question": "At $5\\%$ of peak height, an HPLC peak has a front half-width of $0.14\\text{ min}$ and a back half-width of $0.36\\text{ min}$. What is its USP tailing factor?",
+    "options": [
+      "$0.694$",
+      "$2.57$",
+      "$1.79$",
+      "$3.57$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $f = 0.14$, $b = 0.36$ min; $W_{0.05} = f + b = 0.50$ min\nFormula: $T = W_{0.05}/(2f)$\nSubstitution: $0.50/0.28$\nAnswer: $1.79$, which meets a limit of not more than 2.0\n$0.694$ uses the back half-width in the denominator. $2.57$ is the simple ratio $b/f$. $3.57$ omits the factor 2.",
+    "difficulty": "medium",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "USP <621> Chromatography: tailing factor",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pqaqc-b03-042",
+    "question": "From the internal standard calibration plot, what analyte concentration corresponds to a sample peak area ratio (analyte/IS) of $1.45$?",
+    "options": [
+      "$27.0\\ \\mu\\text{g/mL}$",
+      "$0.173\\ \\mu\\text{g/mL}$",
+      "$29.0\\ \\mu\\text{g/mL}$",
+      "$31.0\\ \\mu\\text{g/mL}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: points $(5, 0.35)$, $(10, 0.60)$, $(20, 1.10)$, $(40, 2.10)$\nFormula: $R = mC + b$\nSubstitution: $m = (2.10 - 0.35)/35 = 0.050$; $b = 0.10$; $C = (1.45 - 0.10)/0.050$\nAnswer: $27.0\\ \\mu\\text{g/mL}$\n$0.173$ puts the ratio in as the concentration. $29.0$ ignores the intercept. $31.0$ adds the intercept instead of subtracting it.",
+    "difficulty": "medium",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "Internal standard calibration",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Internal standard calibration",
+      "xLabel": "Concentration (ug/mL)",
+      "yLabel": "Peak area ratio (analyte/IS)",
+      "series": [
+        {
+          "label": "Standards",
+          "points": [
+            [
+              5,
+              0.35
+            ],
+            [
+              10,
+              0.6
+            ],
+            [
+              20,
+              1.1
+            ],
+            [
+              40,
+              2.1
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 5,
+          "y": 0.35,
+          "label": "(5, 0.35)"
+        },
+        {
+          "x": 10,
+          "y": 0.6,
+          "label": "(10, 0.60)"
+        },
+        {
+          "x": 20,
+          "y": 1.1,
+          "label": "(20, 1.10)"
+        },
+        {
+          "x": 40,
+          "y": 2.1,
+          "label": "(40, 2.10)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pqaqc-b03-043",
+    "question": "A weakly basic drug (conjugate acid $pK_a$ $8.0$) is strongly retained on a sulfonate strong cation-exchange column at pH $3$. Which mobile phase change will elute it sooner?",
+    "options": [
+      "Lower the buffer salt concentration, so fewer counter-ions compete for the sulfonate sites",
+      "Raise the buffer salt concentration, so more counter-ions compete for the sulfonate sites",
+      "Lower the pH to $2$, so that the sulfonate groups lose their charge and release the drug",
+      "Lower the column temperature, so counter-ions exchange more slowly and the drug is released sooner"
+    ],
+    "answer": 1,
+    "explanation": "In ion exchange, a higher counter-ion concentration (or a stronger counter-ion) displaces the protonated drug; raising pH toward and above the $pK_a$ would also neutralize it.\nLess salt increases retention. Sulfonic acid is a strong acid that stays ionized at pH 2. Cooling slows mass transfer and does not release the drug from the exchange sites.",
+    "difficulty": "medium",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "Ion-exchange chromatography",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "pqaqc-b03-044",
+    "question": "Why are the fatty acids of a fixed oil converted to methyl esters with BF₃ in methanol before GC analysis?",
+    "options": [
+      "The esters are more polar and less volatile, giving longer retention on the capillary column",
+      "The esters carry a boron tag, giving a selective response with a flame ionization detector",
+      "The esters are water soluble and ionized, giving direct injection from an aqueous solution",
+      "The esters are more volatile and less polar, giving sharper peaks without decomposition"
+    ],
+    "answer": 3,
+    "explanation": "Triglycerides and free fatty acids are poorly volatile, and free acids hydrogen-bond and tail. Transesterification and esterification give volatile, thermally stable FAMEs that separate by chain length and unsaturation.\nThe derivatives are less polar, contain no boron and are not ionized or water soluble.",
+    "difficulty": "medium",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "USP <401> Fats and Fixed Oils: fatty acid composition",
+    "category": "theory"
+  },
+  {
+    "id": "pqaqc-b03-045",
+    "question": "In a reversed-phase assay, a basic drug peak tails badly, while a neutral compound on the same column is symmetrical. What is the most likely cause?",
+    "options": [
+      "Mass overload of the stationary phase that produces a typical fronting peak",
+      "Secondary interaction of the protonated base with exposed silanol groups",
+      "A void at the column inlet that distorts only the most hydrophilic solutes",
+      "Injection in a solvent much stronger than the mobile phase used in the run"
+    ],
+    "answer": 1,
+    "explanation": "Ionized residual silanols attract protonated bases, adding a slow secondary retention mechanism that causes tailing specific to bases; end-capped columns, low pH or a competing amine reduce it.\nOverload of this kind is described as fronting, while a void or a strong injection solvent would distort the neutral peak too.",
+    "difficulty": "medium",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "Reversed-phase HPLC peak shape",
+    "category": "theory"
+  },
+  {
+    "id": "pqaqc-b03-046",
+    "question": "The chromatogram was obtained with a $0$ to $100\\%$ acetonitrile gradient over $20\\text{ min}$; every peak has the same baseline width. What is the peak capacity of this $20$-minute gradient?",
+    "options": [
+      "$51$",
+      "$5$",
+      "$26$",
+      "$101$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $t_G = 20$ min; baseline width $w = 0.40$ min\nFormula: $n_c = 1 + t_G/w$\nSubstitution: $1 + 20/0.40$\nAnswer: $51$\nThe gradient compresses late bands, so widths stay nearly constant instead of growing with retention as in isocratic elution.\n$5$ counts the peaks observed. $26$ uses twice the width. $101$ uses half the width.",
+    "difficulty": "hard",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "Gradient elution: peak capacity",
+    "category": "problem",
+    "math": true,
+    "figure": {
+      "type": "plot",
+      "caption": "Gradient chromatogram; each baseline width is 0.40 min",
+      "xLabel": "Time (min)",
+      "yLabel": "Response",
+      "series": [
+        {
+          "label": "Detector signal",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3.8,
+              0
+            ],
+            [
+              4,
+              100
+            ],
+            [
+              4.2,
+              0
+            ],
+            [
+              6.8,
+              0
+            ],
+            [
+              7,
+              100
+            ],
+            [
+              7.2,
+              0
+            ],
+            [
+              9.8,
+              0
+            ],
+            [
+              10,
+              100
+            ],
+            [
+              10.2,
+              0
+            ],
+            [
+              12.8,
+              0
+            ],
+            [
+              13,
+              100
+            ],
+            [
+              13.2,
+              0
+            ],
+            [
+              15.8,
+              0
+            ],
+            [
+              16,
+              100
+            ],
+            [
+              16.2,
+              0
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "x": 4,
+          "y": 100,
+          "label": "w = 0.40 min"
+        },
+        {
+          "x": 16,
+          "y": 100,
+          "label": "w = 0.40 min"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pqaqc-b03-047",
+    "question": "Two isomers have $R_s = 1.40$ on a $150\\text{ mm}$ column packed with $5\\ \\mu\\text{m}$ particles. Assume $N$ is proportional to $L/d_p$ and selectivity and retention are unchanged. What length of $3\\ \\mu\\text{m}$ column gives $R_s = 2.0$?",
+    "options": [
+      "$129\\text{ mm}$",
+      "$306\\text{ mm}$",
+      "$510\\text{ mm}$",
+      "$184\\text{ mm}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $R_{s1} = 1.40$, $R_{s2} = 2.0$; $L_1 = 150$ mm; $d_{p1} = 5$, $d_{p2} = 3\\ \\mu\\text{m}$\nFormula: $R_s \\propto \\sqrt{N} \\propto \\sqrt{L/d_p}$, so $L_2 = L_1 (R_{s2}/R_{s1})^2 (d_{p2}/d_{p1})$\nSubstitution: $150 \\times 2.041 \\times 0.60$\nAnswer: $184\\text{ mm}$\n$129$ takes resolution as proportional to $N$ rather than its square root. $306$ ignores the particle size change. $510$ applies the particle size ratio upside down.",
+    "difficulty": "hard",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "Fundamental resolution equation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pqaqc-b03-048",
+    "question": "A Q-TOF measures a cation at $m/z$ $285.1256$. Candidate: C₁₆H₁₇N₂O₃⁺. Masses: C $12.000000$, H $1.007825$, N $14.003074$, O $15.994915$, electron $0.000549$. What is the mass error against this candidate?",
+    "options": [
+      "$2.2\\text{ ppm}$",
+      "$4.0\\text{ ppm}$",
+      "$7.8\\text{ ppm}$",
+      "$5.9\\text{ ppm}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: measured $285.1256$; formula C₁₆H₁₇N₂O₃ minus one electron\nFormula: $\\text{ppm} = (m_{meas} - m_{calc})/m_{calc} \\times 10^6$\nSubstitution: $m_{calc} = 285.12337$; $(0.00223/285.12337) \\times 10^6$\nAnswer: $7.8$ ppm, outside a $\\pm 5$ ppm window, so this assignment is rejected\n$2.2$ reports the difference in mDa as ppm. $4.0$ adds the electron mass instead of removing it. $5.9$ ignores the electron.",
+    "difficulty": "hard",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "High-resolution mass spectrometry: mass accuracy",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pqaqc-b03-049",
+    "question": "In the EI mass spectrum of methyl pentadeuteriobenzoate, C₆D₅COOCH₃ (molecular ion $m/z$ $141$), the base peak arises by alpha cleavage next to the carbonyl with loss of the alkoxy radical. At what $m/z$ is it?",
+    "options": [
+      "$82$",
+      "$110$",
+      "$105$",
+      "$107$"
+    ],
+    "answer": 1,
+    "explanation": "Given: M⁺· $= 141$; radical lost is ·OCH₃ (31)\nFormula: acylium $m/z =$ M $-$ 31\nSubstitution: $141 - 31 = 110$ (C₆D₅CO⁺)\nAnswer: $110$\nIt then loses CO to give C₆D₅⁺ at $82$, which is the secondary fragment. $105$ is the value for the unlabeled compound. $107$ assumes a ·OCD₃ radical (34) is lost.",
+    "difficulty": "hard",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "Electron ionization fragmentation of aromatic esters",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "pqaqc-b03-050",
+    "question": "In a triple quadrupole LC-MS/MS bioassay run in multiple reaction monitoring mode, what do Q1, q2 and Q3 do, in order?",
+    "options": [
+      "Select the precursor ion, fragment it by collision, then pass a chosen product ion",
+      "Scan all precursor ions, select one of them, then fragment it inside the detector",
+      "Fragment all ions from the source, select one fragment, then scan its isotopes",
+      "Select the precursor ion, trap it for accumulation, then measure its exact mass"
+    ],
+    "answer": 0,
+    "explanation": "Q1 filters the precursor m/z, q2 is the collision cell where it is dissociated with an inert gas, and Q3 filters a specific product ion. Requiring both masses removes most matrix background.\nThe other sequences describe scanning, source fragmentation or trap and high resolution instruments, not MRM.",
+    "difficulty": "hard",
+    "topic": "Chromatographic separations (HPLC, GC, TLC) and mass spectrometry",
+    "reference": "Tandem mass spectrometry: MRM",
+    "category": "theory"
   }
 ]

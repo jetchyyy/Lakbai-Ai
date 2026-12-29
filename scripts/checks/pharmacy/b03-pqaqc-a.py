@@ -105,3 +105,40 @@ def pqaqc_b03_034():
 def pqaqc_b03_035():
     total, quartet_h, all_h = 65, 2, 13
     return total * quartet_h / all_h
+
+
+def pqaqc_b03_040():
+    t8, tx, t9 = 4.20, 5.76, 6.80
+    return 100 * (8 + (tx - t8) / (t9 - t8))
+
+
+def pqaqc_b03_041():
+    f, b = 0.14, 0.36
+    return (f + b) / (2 * f)
+
+
+def pqaqc_b03_042():
+    x1, y1, x2, y2, ratio = 5, 0.35, 40, 2.10, 1.45
+    slope = (y2 - y1) / (x2 - x1)
+    return (ratio - (y1 - slope * x1)) / slope
+
+
+def pqaqc_b03_046():
+    gradient, width = 20, 0.40
+    return 1 + gradient / width
+
+
+def pqaqc_b03_047():
+    rs1, rs2, length, dp1, dp2 = 1.40, 2.0, 150, 5, 3
+    return length * (rs2 / rs1) ** 2 * dp2 / dp1
+
+
+def pqaqc_b03_048():
+    measured = 285.1256
+    calc = 16 * 12.000000 + 17 * 1.007825 + 2 * 14.003074 + 3 * 15.994915 - 0.000549
+    return (measured - calc) / calc * 1e6
+
+
+def pqaqc_b03_049():
+    molecular_ion, methoxy = 141, 12 + 3 * 1 + 16
+    return molecular_ion - methoxy
