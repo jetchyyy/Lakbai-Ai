@@ -6,6 +6,7 @@ Log of legal rules and scenarios already used in `ginf-a` and `ginf-b` to avoid 
 - `ginf-001` (Easy | Principles, Bill of Rights, Citizenship): `PH-1987-ART3-03` — warrantless police search of locked cabinet, inadmissibility of seized firearms (exclusionary rule).
 - `ginf-002` (Medium | Three Branches): `PH-1987-ART6-12` — Congress overriding a presidential veto (2/3 of all Members of each House, voting separately).
 - `ginf-003` (Hard | Commissions, Accountability, LGU): `PH-1987-ART9-04` — 1-year appointment ban for losing candidates (applied to GOCC director appointment 4 months post-election).
+- `ginf-004`–`ginf-047` (Principles, Bill of Rights and Citizenship): Art. I archipelagic waters; Art. II sovereignty, civilian supremacy, church-state, nuclear-free, unborn, ecology, political dynasties, int'l law; Art. III due process/tenure, general warrant, wiretapping, speech/assembly, religion/non-establishment, abode vs travel, info access, unions, eminent domain, contracts, Miranda waiver, bail (reclusion perpetua), confrontation/presumption of innocence, habeas corpus, self-incrimination, speedy disposition/free access, secret detention/political beliefs/involuntary servitude, debt/poll tax, double jeopardy, ex post facto & bill of attainder; Art. IV citizenship by marriage, election before 1973, dual allegiance; Art. V suffrage age, literacy/property ban, 6-month local residency.
 
 ## `ginf-b`
 - `ginf-131` (Medium | RA 6713): `PH-6713-03` — 15-working-day deadline to respond to a citizen's written inquiry (Sec. 5(a)).
