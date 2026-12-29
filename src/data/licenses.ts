@@ -9,8 +9,18 @@ import type { Features } from '../shared/sync-keys';
  */
 export type LicenseStatus = 'live' | 'waitlist';
 
+/** Fields the header menu groups licenses by, in display order. */
+export const LICENSE_GROUPS = [
+  { id: 'healthcare', label: 'Healthcare' },
+  { id: 'engineering', label: 'Engineering' },
+  { id: 'accounting', label: 'Accounting' },
+  { id: 'teaching', label: 'Teaching' },
+] as const;
+export type LicenseGroupId = (typeof LICENSE_GROUPS)[number]['id'];
+
 export interface License {
   id: string;
+  group: LicenseGroupId;
   /** Public page, e.g. /cpa. */
   path: string;
   /** What students call it on our side, e.g. CEEPA for the CPA track. */
@@ -42,6 +52,7 @@ const fmt = (n: number) => `${(Math.floor(n / 100) * 100).toLocaleString('en-PH'
 export const LICENSES: License[] = [
   {
     id: 'cpa',
+    group: 'accounting',
     path: '/cpa',
     brand: 'CEEPA',
     exam: 'CPA Licensure Exam',
@@ -57,6 +68,7 @@ export const LICENSES: License[] = [
   },
   {
     id: 'nursing',
+    group: 'healthcare',
     path: '/nursing',
     brand: 'Nursing',
     exam: 'Nursing Licensure Exam',
@@ -72,6 +84,7 @@ export const LICENSES: License[] = [
   },
   {
     id: 'let',
+    group: 'teaching',
     path: '/let',
     brand: 'LET',
     exam: 'Licensure Examination for Teachers',
@@ -95,6 +108,7 @@ export const LICENSES: License[] = [
   },
   {
     id: 'civil',
+    group: 'engineering',
     path: '/civil',
     brand: 'Civil',
     exam: 'Civil Engineers Licensure Exam',
@@ -110,6 +124,7 @@ export const LICENSES: License[] = [
   },
   {
     id: 'electrical',
+    group: 'engineering',
     path: '/electrical',
     brand: 'Electrical',
     exam: 'Electrical Engineer and Master Electrician Exams',
@@ -125,6 +140,7 @@ export const LICENSES: License[] = [
   },
   {
     id: 'mechanical',
+    group: 'engineering',
     path: '/mechanical',
     brand: 'Mechanical',
     exam: 'Mechanical Engineers Licensure Exam',
@@ -140,6 +156,7 @@ export const LICENSES: License[] = [
   },
   {
     id: 'nclex',
+    group: 'healthcare',
     path: '/nclex',
     brand: 'NCLEX-RN',
     exam: 'NCLEX-RN Examination',
@@ -155,6 +172,7 @@ export const LICENSES: License[] = [
   },
   {
     id: 'pharmacy',
+    group: 'healthcare',
     path: '/pharmacy',
     brand: 'Pharmacy',
     exam: 'Pharmacist Licensure Exam',
@@ -179,6 +197,12 @@ export const isLicenseOpen = (l: License, features: Features): boolean =>
 /** Licenses to list on the landing pages, as of today's flags. */
 export const visibleLicenses = (features: Features): License[] =>
   LICENSES.filter((l) => !l.hiddenUntilOpen || isLicenseOpen(l, features));
+
+/** One group's licenses, open ones first. */
+export const licensesByGroup = (group: LicenseGroupId, features: Features): License[] =>
+  visibleLicenses(features)
+    .filter((l) => l.group === group)
+    .sort((a, b) => Number(isLicenseOpen(b, features)) - Number(isLicenseOpen(a, features)));
 
 /** Card blurb and facts for a license, as of today's flags. */
 export const licenseCopy = (l: License, open: boolean) => ({

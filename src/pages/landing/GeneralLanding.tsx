@@ -40,7 +40,6 @@ import { PartnerInquirySection } from '../../components/plans/PartnerInquirySect
 
 const NAV = [
   { href: '#ai', label: 'AI' },
-  { href: '#licenses', label: 'Licenses' },
   { href: '#features', label: 'Features' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#partner', label: 'For schools' },
