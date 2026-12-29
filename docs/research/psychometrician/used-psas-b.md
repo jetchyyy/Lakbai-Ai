@@ -118,8 +118,29 @@
 - `psas-320`: Environmental administration error (active construction drilling noise)
 - `psas-321`: Definition of scorer/observer drift
 - `psas-322`: Profile plotting error (transposing columns on profile sheet)
+- `psas-323`: Pre-testing check for eyeglasses or working hearing aids
+- `psas-324`: Scoring error from omitting reverse-scoring on negatively worded items
+- `psas-325`: Rosenthal examiner expectancy effect
+- `psas-326`: Failing to follow basal/ceiling discontinue rule
 - `psas-327`: Misentered chronological age (7yo on 8yo norms) depresses standard score
+- `psas-328`: Coaching or extra hints on test items distorting norm comparisons
+- `psas-329`: Poor rapport causing guarded responses in shy 8yo
+- `psas-330`: Extra 10 minutes on timed speeded test invalidating 20-min norms
+- `psas-331`: Acute sleep deprivation (2 hours sleep) adding error variance
+- `psas-332`: Practice/carryover effects on 2-week same-form retest
+- `psas-333`: Raw-score miscount (+3) shifting scaled score and clinical cutoff
+- `psas-334`: Severe test anxiety consuming working memory on timed tasks
+- `psas-335`: Using obsolete edition scoring key on revised test (Code VII-D)
+- `psas-336`: Observer reactivity in classroom behavioral observation
+- `psas-337`: Eyeballing 3-point subtest difference without checking SED
 - `psas-338`: Client sobbing mid-inventory: pause, attend to distress, consult supervisor
+- `psas-339`: Examinee asking what 'occasionally' means: repeat neutrally without coaching
+- `psas-340`: Fire-alarm evacuation mid-timed test: document, check manual, reschedule if needed
+- `psas-341`: Suspected copying in group test: document discreetly, check validity, consult supervisor
+- `psas-342`: Hand-tremor accommodation (scribe for bubble-marking) + documentation
+- `psas-343`: Examinee arriving with 39C fever: reschedule after recovery
+- `psas-344`: Examinee asking 'am I failing?': neutral effort encouragement without key feedback
+- `psas-345`: Examinee asking to take booklet home: decline for test security (Code VII-H)
 - `psas-366`: Extreme clinical elevations + inconsistent responding: check scoring first, then validity/conditions
 - `psas-386`: PRBP Res. No. 11, s. 2017 four general ethical principles vs APA five principles
 - `psas-410`: Parents requesting raw answer sheets for tutor: decline raw data, explain findings in plain language
