@@ -420,3 +420,198 @@ def numa_092():
     b = 0.75 * c
     a = (0.60 * b) / 0.40
     return (a / c) * 100
+
+
+def numa_093():
+    seq = [5, 11, 17, 23, 29]
+    return seq[-1] + (seq[1] - seq[0])
+
+
+def numa_094():
+    seq = [84, 77, 70, 63, 56]
+    return seq[-1] + (seq[1] - seq[0])
+
+
+def numa_095():
+    seq = [3, 6, 12, 24, 48]
+    return seq[-1] * (seq[1] // seq[0])
+
+
+def numa_096():
+    seq = [320, 160, 80, 40, 20]
+    return seq[-1] * (seq[1] / seq[0])
+
+
+def numa_097():
+    return 7 ** 2
+
+
+def numa_098():
+    seq = [2.5, 4.0, 5.5, 7.0, 8.5]
+    return seq[-1] + (seq[1] - seq[0])
+
+
+def numa_099():
+    seq = [4, 6, 10, 16, 24, 34]
+    diffs = [b - a for a, b in zip(seq, seq[1:])]
+    return seq[-1] + diffs[-1] + (diffs[1] - diffs[0])
+
+
+def numa_100():
+    seq = [1, 1, 2, 3, 5, 8, 13]
+    return seq[-1] + seq[-2]
+
+
+def numa_101():
+    seq = [2, 5, 11, 23, 47]
+    return seq[-1] * 2 + 1
+
+
+def numa_102():
+    seq = [80, 78, 74, 68, 60]
+    diffs = [b - a for a, b in zip(seq, seq[1:])]
+    return seq[-1] + diffs[-1] + (diffs[1] - diffs[0])
+
+
+def numa_103():
+    seq = [1 / 16, 1 / 8, 1 / 4, 1 / 2, 1]
+    return seq[-1] * (seq[1] / seq[0])
+
+
+def numa_104():
+    return 6 ** 3
+
+
+def numa_105():
+    seq = [5, 10, 8, 16, 14, 28]
+    return seq[-1] - 2
+
+
+def numa_106():
+    seq = [3, 9, 27, 81, 243]
+    return seq[-1] * (seq[1] // seq[0])
+
+
+def numa_107():
+    seq = [12, 15, 21, 30, 42]
+    diffs = [b - a for a, b in zip(seq, seq[1:])]
+    return seq[-1] + diffs[-1] + (diffs[1] - diffs[0])
+
+
+def numa_108():
+    seq = [100, 95, 85, 70, 50]
+    diffs = [b - a for a, b in zip(seq, seq[1:])]
+    return seq[-1] + diffs[-1] + (diffs[1] - diffs[0])
+
+
+def numa_109():
+    seq = [2, 6, 18, 54, 162]
+    return seq[-1] * (seq[1] // seq[0])
+
+
+def numa_110():
+    seq = [1, 3, 7, 15, 31]
+    return seq[-1] * 2 + 1
+
+
+def numa_111():
+    seq = [1440, 720, 240, 60, 12]
+    return seq[-1] / 6
+
+
+def numa_112():
+    seq = [4, 10, 22, 46, 94]
+    return seq[-1] * 2 + 2
+
+
+def numa_113():
+    seq = [2, 3, 5, 7, 11, 13]
+    n = seq[-1] + 1
+    while any(n % d == 0 for d in range(2, int(n ** 0.5) + 1)):
+        n += 1
+    return n
+
+
+def numa_114():
+    seq = [0.2, 0.6, 1.8, 5.4, 16.2]
+    return seq[-1] * (seq[1] / seq[0])
+
+
+def numa_115():
+    seq = [3, 4, 7, 11, 18, 29]
+    return seq[-1] + seq[-2]
+
+
+def numa_116():
+    seq = [9, 13, 21, 33, 49]
+    diffs = [b - a for a, b in zip(seq, seq[1:])]
+    return seq[-1] + diffs[-1] + (diffs[1] - diffs[0])
+
+
+def numa_117():
+    seq = [1 / 4, 3 / 4, 9 / 4, 27 / 4]
+    return seq[-1] * (seq[1] / seq[0])
+
+
+def numa_118():
+    seq = [64, 32, 48, 24, 36, 18]
+    return seq[-1] * 1.5
+
+
+def numa_119():
+    return 11 * 12
+
+
+def numa_120():
+    return 6 ** 3 + 5
+
+
+def numa_121():
+    even_terms = [9, 18, 27]
+    return even_terms[-1] + (even_terms[1] - even_terms[0])
+
+
+def numa_122():
+    return math.factorial(6)
+
+
+def numa_123():
+    seq = [2, 5, 14, 41, 122]
+    return seq[-1] * 3 - 1
+
+
+def numa_124():
+    seq = [10, 14, 23, 39, 64]
+    return seq[-1] + 6 ** 2
+
+
+def numa_125():
+    seq = [3, 8, 18, 38, 78]
+    return seq[-1] * 2 + 2
+
+
+def numa_126():
+    seq = [1, 3, 12, 60, 360]
+    return seq[-1] * 7
+
+
+def numa_127():
+    seq = [1, 2, 4, 7, 13, 24, 44]
+    return sum(seq[-3:])
+
+
+def numa_128():
+    seq = [16, 24, 36, 54, 81]
+    return seq[-1] * (seq[1] / seq[0])
+
+
+def numa_129():
+    seq = [4, 5, 8, 17, 44]
+    diffs = [b - a for a, b in zip(seq, seq[1:])]
+    return seq[-1] + diffs[-1] * 3
+
+
+def numa_130():
+    seq = [50, 48, 44, 36, 20]
+    diffs = [b - a for a, b in zip(seq, seq[1:])]
+    return seq[-1] + diffs[-1] * 2
