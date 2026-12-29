@@ -103,6 +103,7 @@
 - psas-101: positive predictive value at a low base rate
 - psas-102: hit rate from a selection table
 - psas-103: gain over base rate
+- psas-104: hurdle then ranking when a skill cannot be offset
 - psas-105: count qualifiers under multiple cutoffs (table)
 - psas-106: predicted retest score
 - psas-107: remedial gains and regression to the mean
@@ -156,6 +157,51 @@
 - psas-155: why n - 1
 - psas-156: linear transformation keeps shape
 - psas-157: curvilinear relation and r
+- psas-158: median of an even set
+- psas-159: sample variance
+- psas-160: r from z cross-products
+- psas-161: unexplained variance
+- psas-162: correction for attenuation
+- psas-163: regression intercept
+- psas-164: regression slope
 - psas-165: predicted criterion score by linear regression
+- psas-166: recover r from slope
+- psas-167: predicted z score
+- psas-168: Spearman rho from d squared
+- psas-169: item difficulty index
+- psas-170: discrimination index
+- psas-171: item reliability index
+- psas-172: optimal difficulty for five options
+- psas-173: Cohen's d
+- psas-174: chi-square expected frequency
+- psas-175: chi-square goodness of fit
+- psas-176: df for independent t
+- psas-177: correction for guessing
+- psas-178: conditions for largest Taylor-Russell gain
+- psas-179: choose Naylor-Shine for mean gain
+- psas-180: BCG utility gain
+- psas-181: read an expectancy table
+- psas-182: tetrachoric choice
+- psas-183: weighted mean
+- psas-184: kappa from po and pe
+- psas-185: standard error of the mean
+- psas-186: ANOVA for three groups
+- psas-187: Mann-Whitney for ordinal two groups
 - psas-188: oblique rotation for related factors
+- psas-189: low power and Type II error
+- psas-190: interaction in factorial design
+- psas-191: F ratio from sums of squares
+- psas-192: why paired t
+- psas-193: familywise error rate
+- psas-194: Kaiser criterion count
+- psas-195: communality
+- psas-196: design for stability claim
+- psas-197: concurrent design claimed as predictive
+- psas-198: one-group pretest-posttest limits
+- psas-199: cross-sectional cohort confound
 - psas-200: Cohen's kappa against high percent agreement
+- psas-201: r versus absolute agreement
+- psas-202: CFA on same sample as EFA
+- psas-203: one significant of twenty
+- psas-204: statistics for ranked data
+- psas-205: small expected counts: Fisher

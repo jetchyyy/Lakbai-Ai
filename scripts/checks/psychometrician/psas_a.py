@@ -267,3 +267,122 @@ def psas_114():
 
 def psas_116():
     return 30 / 0.75 / 0.20
+
+
+def psas_158():
+    times = sorted([12, 15, 15, 18, 20, 40])
+    return (times[2] + times[3]) / 2
+
+
+def psas_159():
+    x = [4, 6, 8, 10, 12]
+    mean = sum(x) / len(x)
+    return sum((v - mean) ** 2 for v in x) / (len(x) - 1)
+
+
+def psas_160():
+    return 6.5 / 10
+
+
+def psas_161():
+    return 100 * (1 - 0.70 ** 2)
+
+
+def psas_162():
+    return 0.42 / math.sqrt(0.70 * 0.90)
+
+
+def psas_163():
+    b = 0.50 * 8 / 4
+    return 70 - b * 20
+
+
+def psas_164():
+    return 0.80 * 6 / 12
+
+
+def psas_166():
+    return 1.5 * 4 / 10
+
+
+def psas_167():
+    return 0.40 * 2.00
+
+
+def psas_168():
+    n, d2 = 5, 4
+    return 1 - 6 * d2 / (n * (n ** 2 - 1))
+
+
+def psas_169():
+    return 45 / 60
+
+
+def psas_170():
+    return 21 / 25 - 9 / 25
+
+
+def psas_171():
+    return math.sqrt(0.5 * 0.5) * 0.40
+
+
+def psas_172():
+    return (1 + 1 / 5) / 2
+
+
+def psas_173():
+    return (54 - 48) / 12
+
+
+def psas_174():
+    return 60 * 50 / 200
+
+
+def psas_175():
+    observed, expected = [40, 20], 60 / 2
+    return sum((o - expected) ** 2 / expected for o in observed)
+
+
+def psas_176():
+    return 18 + 22 - 2
+
+
+def psas_177():
+    return 40 - 12 / (4 - 1)
+
+
+def psas_180():
+    hires, years, validity, sdy, z, cost = 10, 2, 0.40, 100000, 1.0, 100000
+    return hires * years * validity * sdy * z - cost
+
+
+def psas_181():
+    return 30 / 60
+
+
+def psas_183():
+    return (40 * 70 + 10 * 85) / 50
+
+
+def psas_184():
+    return (0.90 - 0.50) / (1 - 0.50)
+
+
+def psas_185():
+    return 15 / math.sqrt(225)
+
+
+def psas_191():
+    return (120 / 2) / (540 / 27)
+
+
+def psas_193():
+    return 1 - (1 - 0.05) ** 3
+
+
+def psas_194():
+    return sum(e > 1 for e in [4.1, 2.3, 1.2, 0.9, 0.6])
+
+
+def psas_195():
+    return 0.60 ** 2 + 0.50 ** 2
