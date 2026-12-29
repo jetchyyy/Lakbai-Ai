@@ -2,6 +2,10 @@
 
 Researched on 2026-12-29. Direct requests to `https://csc.gov.ph/phocadownload/userupload/erpo/announcements/2026/ExamAnn_2026_06_Conduct%20of%2014%20March%202027%20CSE-PPT%20orig%20signed.pdf` and `csc.gov.ph` returned HTTP 302 redirecting to `https://maintenance.csc.gov.ph/`, so the full PDF could not be downloaded directly. Official facts below were verified via search summaries of CSC Examination Announcements, `csc.gov.ph` pages, and `pia.gov.ph` releases, cross-checked against secondary reviewer sites.
 
+**Confirmed on 2026-12-29 from the CSC "Examinee's Guide in Taking the CSE-PPT", July 2026 edition (22 pages, copy on `onsa.csc5.online`), read in full text:** the scope for both levels; 150 / 145 test items plus 20 EDQ; 3 h 10 min / 2 h 40 min; **five** answer options per item; a general rating of at least 80.00, with no rounding and no re-checking; no calculator; scratch work only in the test booklet; black ballpen only; an answer may be changed only once. The guide gives no items per subtest and no sample questions. It asks examinees not to redistribute it, so do not copy the file into this repo or quote it at length. The March 2027 announcement itself is still unread.
+
+**Past exams:** the CSC publishes no past papers or review material and prohibits sharing test questions (the guide cites RA 9416). "Actual exam" files online are unverified or leaked. Never use them, even to compare. Content is checked against the published scope only. The owner decided on 2026-12-29 to keep four choices.
+
 Confidence tags per fact:
 - **OFFICIAL**: reported in *search summaries* of official pages. **Nobody here has read the CSC document itself**, so treat format facts (items, time, scored split) as unconfirmed until Announcement No. 06 is opened. Based on CSC Examination Announcements (`csc.gov.ph`), `pia.gov.ph`, or Philippine statutes (`lawphil.net`).
 - **SEVERAL SITES**: agreed across two or more independent secondary reviewer/news sites (e.g., `csepass.ph`, `cseexamreview.com`, `talkdrill.com`, `topnotcher.ph`, `boardexams.ph`).
@@ -44,13 +48,13 @@ Verified from search summaries of CSC Examination Announcements for the March 14
 | **Scored items vs unscored EDQ** | **150 scored** + 20 unscored Examinee Descriptive Questionnaire (EDQ) personal/background items | **145 scored** + 20 unscored EDQ personal/background items | **OFFICIAL / SEVERAL SITES** (`csc.gov.ph` search summary on EDQ + `csepass.ph` on 150/145 split; exact 20-item EDQ count on `csepass.ph`) |
 | **Time limit** | **3 hours and 10 minutes** (one sitting, typically 8:00 AM–11:10 AM) | **2 hours and 40 minutes** (one sitting, typically 8:00 AM–10:40 AM) | **OFFICIAL / SEVERAL SITES** (`csc.gov.ph` search summary, `cse.ph`, `talkdrill.com`) |
 | **Passing rating** | **80.00** general rating (no published minimum per subtest) | **80.00** general rating (no published minimum per subtest) | **OFFICIAL / SEVERAL SITES** (`csc.gov.ph` search summary, `governmentph.com`, `talkdrill.com`) |
-| **Choices per item** | **5 shaded circles (A–E)** on the CSC Answer Sheet; items typically have 4 or 5 choices | Same | **OFFICIAL** (`csc.gov.ph` answer sheet guide via search summary) |
+| **Choices per item** | **5 shaded circles (A–E)** on the CSC Answer Sheet; the July 2026 guide says five answer options per item | Same | **OFFICIAL** (`csc.gov.ph` answer sheet guide via search summary) |
 | **Calculator rule** | **Strictly prohibited** (no basic, scientific, or watch calculators) | **Strictly prohibited** | **OFFICIAL / SEVERAL SITES** (`csc.gov.ph` search summary, `eligigov.com`, `cseexamreview.com`) |
 | **Wrong-answer penalty** | **None** (no negative marking; score is based on correct answers) | **None** | **SEVERAL SITES** (`cseexamreview.com`, `csepass.ph`) |
 | **Items per subtest** | **Not published by CSC** | **Not published by CSC** | **OFFICIAL / SEVERAL SITES** (any per-subtest split in our app is an estimate) |
 | **Examination fee** | **₱500** | **₱500** | **SEVERAL SITES** (`talkdrill.com`, `cse.ph`) |
 
-> **App convention:** Although the CSC answer sheet provides 5 circles (A–E) and some CSC items use 5 options, our practice bank and mock boards use **4 options (A–D)** per item and label our estimated subtest splits (`VERB 45 / NUMA 30 / ANLY 45 / GINF 30` = 150 Prof; `VERB 45 / NUMA 30 / CLER 40 / GINF 30` = 145 Subprof) as estimates. CSC reports a "general rating" (exact raw-to-rating scaling is not published); we display a plain percentage with **80%** as the readiness target.
+> **App convention:** Although the CSC answer sheet provides 5 circles (A–E) and five options per item, our practice bank and mock boards use **4 options (A–D)** per item and label our estimated subtest splits (`VERB 45 / NUMA 30 / ANLY 45 / GINF 30` = 150 Prof; `VERB 45 / NUMA 30 / CLER 40 / GINF 30` = 145 Subprof) as estimates. CSC reports a "general rating" (exact raw-to-rating scaling is not published); we display a plain percentage with **80%** as the readiness target.
 
 ---
 
