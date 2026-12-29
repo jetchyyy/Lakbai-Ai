@@ -18,5 +18,5 @@ The checkers settled every key but asked for a pharmacist's eye on these.
 
 - Half `b03-pcog-a` (pcog-b03-001 to 050): a blind solve matched all 50 keys, but the examiner's read (drawings, setups, sources) was not finished.
 - pcog-b03: 061, 070, 087.
-- pchem-b03: 061, 065, 067, 071, 093.
+- pchem-b03: 018, 020, 031, 039, 040, 042, 044, 045, 061, 065, 067, 071, 093.
 - pcol-b03: 063, 076, 086, 091, 092, 096.
