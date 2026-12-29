@@ -410,7 +410,7 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b02-051: 4mo milestones (Kira laughs, steady head, rolls tummy to back)
 - devp-b02-052: Continuity (vocabulary growth) vs discontinuity (conservation shift)
 - devp-b02-053: Havighurst middle adulthood adjusting to aging parents (54yo Lorna nursing/pension)
-- devp-b02-054: Mirror self-recognition (~18-24 months)
+- devp-b02-054: Parten unoccupied play definition
 - devp-b02-055: PRBP Sec X-G timing of deception debriefing
 - devp-b02-056: Maternal stress -> cortisol crossing placenta & fetal reactivity
 - devp-b02-057: Ainsworth secure attachment (15mo Noah greets warmly, settles quickly)
@@ -432,3 +432,28 @@ Track one line per item (`id: core concept / scenario`) to prevent idea repeats 
 - devp-b02-073: Havighurst early adulthood congenial social group (28yo Lea Davao)
 - devp-b02-074: Nonshared environment explaining sibling personality differences
 - devp-b02-075: Vygotsky scaffolding fading fraction prompts
+- devp-b02-076: Waddington canalization of 7mo Leo's canonical babbling
+- devp-b02-077: Midlife hot flashes/marriage (51yo Elena) vs late-life heart failure/dependency (84yo mother)
+- devp-b02-078: Adolescent pregnancy school dropout & stigma barriers (17yo Clara)
+- devp-b02-079: Early adulthood rotating shifts, Leyte remittances & dating delay (26yo Paolo)
+- devp-b02-080: Havighurst middle adulthood relating to spouse as person (50yo orchid garden)
+- devp-b02-081: High-dose pelvic radiation at week 4 as environmental teratogen
+- devp-b02-082: Ainsworth insecure-avoidant (14mo Kira averts gaze on reunion)
+- devp-b02-083: Erikson despair (75yo retired seafarer Tomas regretting wasted life)
+- devp-b02-084: Baltes contextualism principle
+- devp-b02-085: Erikson industry -> competence (9yo Sofia recorder ensemble)
+- devp-b02-086: Rural folic acid 400 mcg preventing neural tube defects (spina bifida)
+- devp-b02-087: Passive G-E correlation (swimmer parents stocking gear & lessons)
+- devp-b02-088: 7mo sitting without support & hand-to-hand rattle transfer
+- devp-b02-089: Levinson settling down period (ages 33-40)
+- devp-b02-090: RA 11036 Sec 11 supported decision-making (up to 3 supporters)
+- devp-b02-091: Havighurst early childhood bladder control vs middle childhood basketball skills
+- devp-b02-092: Sensitive period in congenital cataract visual wiring (3mo vs 6yo)
+- devp-b02-093: Erikson trust -> hope (4mo Leo responsive feeding & rocking)
+- devp-b02-094: Object permanence active search (~8-10 months)
+- devp-b02-095: Middle adulthood presbyopia & crystallized editorials (52yo Carla)
+- devp-b02-096: Longitudinal design definition
+- devp-b02-097: Bandura motivation process in observational learning (10yo Enzo dance)
+- devp-b02-098: Piaget deferred imitation (18mo Mia stirring bowl next day)
+- devp-b02-099: Apgar 1-min score 9 (healthy immediate adaptation)
+- devp-b02-100: Continuity theory of aging (72yo panadero Mang Tony baking pandesal)
