@@ -428,7 +428,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
             : 'Welcome! A few taps to set you up.'
           : isDl
             ? 'Your driver\'s license review starts with a few taps.'
-            : 'Your board exam journey starts with a few taps.'
+            : 'Your exam journey starts with a few taps.'
       }
       backTo={null}
     >
