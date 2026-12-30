@@ -20,12 +20,17 @@ export const QUESTIONS_BY_SUBJECT = Object.defineProperties(
 /** Longest Civil Service question a quick game shows (reading passages are longer). */
 const QUICK_GAME_MAX_CHARS = 280;
 
+/** Driver's license subjects. In games a sign or signal drawing is the point of the item, but a road scene is too big to read in a game card. */
+const DRIVING = new Set<string>(['DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO']);
+
 /**
  * Quick games ask only concept items from engineering tracks: no computations to work out, no drawings.
  * Civil Service also skips drawings, long passages and computations.
+ * Driver's license keeps sign pictures and signals (every game card draws the question's figure) and skips road scenes.
  */
 export const quickGameItems = (qs: Question[]): Question[] =>
   qs.filter((q) => {
+    if (DRIVING.has(subjectOf(q.id))) return !q.figure || q.figure.type === 'picture' || q.figure.type === 'signal';
     const track = trackOfSubject(subjectOf(q.id)).id;
     if (track === 'cse') return !q.figure && q.question.length <= QUICK_GAME_MAX_CHARS && q.category !== 'problem';
     return !isEngineeringTrack(track) || (q.category === 'theory' && !q.figure);
