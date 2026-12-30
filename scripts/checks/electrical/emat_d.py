@@ -120,10 +120,7 @@ def emat_309():
 
 
 def emat_310():
-    v, n = 85000, 0
-    while v >= 40000:
-        v, n = v * 0.85, n + 1
-    return n
+    return next(n for n in range(1, 200) if abs(3600 / n - 3600 / (n + 3) - 60) < 1e-9)
 
 
 def emat_311():
@@ -195,5 +192,184 @@ def emat_328():
 
 
 def emat_330():
-    d = sqrt(36 - 16)
-    return ((6 + d) / 2) ** 3 + ((6 - d) / 2) ** 3
+    def gap(k):
+        x = k / 2  # root shared after subtracting the two equations
+        return x * x - 7 * x + 2 * k
+    return _root(gap, 1, 50)
+
+
+def emat_331():
+    return radians(150)
+
+
+def emat_332():
+    return _root(lambda h: hypot(h, 2.5) - 6.5, 0, 6.5)
+
+
+def emat_333():
+    return tan(acos(0.6))
+
+
+def emat_334():
+    return 80 * sin(radians(52))
+
+
+def emat_335():
+    return degrees(atan2(0.90, 7.2))
+
+
+def emat_336():
+    return 12 * sin(radians(75)) / sin(radians(40))
+
+
+def emat_337():
+    return 0.5 * 8 * 11 * sin(radians(30))
+
+
+def emat_338():
+    return 2 * pi * 0.60 * 135 / 360
+
+
+def emat_339():
+    return 2 * pi * 0.075 * 1750 / 60
+
+
+def emat_345():
+    return 25 * tan(radians(18)) + 1.6
+
+
+def emat_346():
+    return max(x for x in range(360) if abs(2 * cos(radians(x)) - 1) < 1e-9)
+
+
+def emat_347():
+    return sin(radians(75))
+
+
+def emat_348():
+    return pi * 1.2**2 * 80 / 360
+
+
+def emat_349():
+    return degrees(atan2(90, 120))
+
+
+def emat_350():
+    return 27 * tan(atan(6.0 / 4.5))
+
+
+def emat_351():
+    return (180 * cexp(1j * 377 * 0.002)).imag
+
+
+def emat_352():
+    a = radians(37)
+    return sin(a) ** 2 + cos(a) ** 2 + tan(pi / 4)
+
+
+def emat_353():
+    return 12 / cos(radians(90 - 65))
+
+
+def emat_354():
+    return _root(lambda h: h / tan(radians(42)) + h / tan(radians(58)) - 500, 0, 2000)
+
+
+def emat_355():
+    x = _root(lambda x: sin(x) + cos(x) - 1.2, 0, pi / 4)
+    return sin(2 * x)
+
+
+def emat_356():
+    return 180 - degrees(asin(12 * sin(radians(36)) / 9))
+
+
+def emat_357():
+    return degrees(acos((7**2 + 9**2 - 12**2) / (2 * 7 * 9)))
+
+
+def emat_358():
+    return abs(40 + 60 * cexp(1j * radians(70)))
+
+
+def emat_359():
+    return max(x for x in range(360) if abs(2 * sin(radians(x)) ** 2 - sin(radians(x)) - 1) < 1e-9)
+
+
+def emat_360():
+    leg1 = 40 * cexp(1j * radians(90 - 60))
+    leg2 = 70 * cexp(1j * radians(-60))
+    return abs(leg1 + leg2)
+
+
+def emat_361():
+    t = atan(2.4) + pi
+    return sin(t) + cos(t)
+
+
+def emat_362():
+    return max(100 * sin(radians(x / 10)) + 100 * cos(radians(x / 10)) for x in range(3600))
+
+
+def emat_363():
+    return radians(90 + 90 + 60 - 180) * 10**2
+
+
+def emat_365():
+    return 25 * 60 * 1.852
+
+
+def emat_366():
+    return degrees(15 / 12)
+
+
+def emat_367():
+    return hypot(0.45 / tan(radians(30)), 0.45)
+
+
+def emat_370():
+    return degrees(atan(40 / 50) - atan(40 / 100))
+
+
+def emat_372():
+    return 30 - 40 * tan(radians(20))
+
+
+def emat_373():
+    return cos(atan(0.75))
+
+
+def emat_374():
+    a, b = radians(32), radians(38)
+    return _root(lambda h: (h / tan(a)) ** 2 - (h / tan(b)) ** 2 - 60**2, 1, 500)
+
+
+def emat_375():
+    a, b = radians(40), radians(50)
+    # angle between the position vectors of the leg ends about the right-angle vertex
+    p, q = (cos(a), sin(a), 0), (cos(b), 0, sin(b))
+    return degrees(acos(sum(x * y for x, y in zip(p, q))))
+
+
+def emat_376():
+    # vertex at the origin; where the bisector ray meets the line joining the two side ends
+    p, q = 6 + 0j, 9 * cexp(1j * radians(80))
+    u = cexp(1j * radians(40))
+    cross = lambda a, b: a.real * b.imag - a.imag * b.real
+    return cross(p, q - p) / cross(u, q - p)
+
+
+def emat_377():
+    a, b, c = 50, 60, 70
+    angle = acos((a * a + b * b - c * c) / (2 * a * b))
+    return c / (2 * sin(angle))
+
+
+def emat_378():
+    da, db = (sin(radians(40)), cos(radians(40))), (-sin(radians(50)), cos(radians(50)))
+    det = da[0] * -db[1] + db[0] * da[1]
+    return 20 * -db[1] / det
+
+
+def emat_379():
+    return max(3 * sin(x / 10000) ** 2 + 4 * sin(x / 10000) * cos(x / 10000) for x in range(31416))
