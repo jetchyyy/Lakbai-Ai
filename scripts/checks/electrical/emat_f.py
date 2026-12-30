@@ -203,3 +203,119 @@ def emat_517():
 def emat_520():
     p = lambda t: 1000 / (1 + 9 * exp(-0.5 * t))
     return _d(p, _max(lambda t: _d(p, t), 0, 20))
+
+
+def emat_521():
+    return _int(lambda x: 2 * x + 5, 0, 3)
+
+
+def emat_523():
+    return _int(lambda x: 3 * sqrt(x), 1, 4)
+
+
+def emat_524():
+    return _int(lambda x: 4 / x, 1, 5)
+
+
+def emat_525():
+    return _int(lambda x: exp(3 * x), 0, 2)
+
+
+def emat_526():
+    return _int(lambda x: x * x, 0, 6)
+
+
+def emat_527():
+    return _int(lambda x: 8 * cos(x), 0, pi / 6)
+
+
+def emat_528():
+    return _int(lambda t: 24 + 0.5 * t * t, 0, 6) / 6
+
+
+def emat_529():
+    return _int(lambda t: 3 * t * t + 2, 1, 3)
+
+
+def emat_530():
+    return _int(lambda x: 6 * x * (x * x + 1) ** 2, 0, 1)
+
+
+def emat_533():
+    return _int(lambda x: abs(x - 1), 0, 1) + _int(lambda x: abs(x - 1), 1, 4)
+
+
+def emat_534():
+    return _root(lambda k: _int(lambda x: 4 * x, 0, k, 20) - 50, 0, 20)
+
+
+def emat_535():
+    return _int(lambda x: pi * x * x, 0, 3)
+
+
+def emat_536():
+    return _int(lambda x: _int(lambda y: x * y, 0, 2, 20), 0, 3, 20)
+
+
+def emat_537():
+    return _int(lambda x: x * exp(x), 0, 2)
+
+
+def emat_538():
+    return _int(lambda x: 6 * sin(x) ** 2, 0, pi / 4)
+
+
+def emat_539():
+    return _int(lambda x: 1 / (x * x - 1), 2, 5)
+
+
+def emat_540():
+    return _int(lambda x: 1 / sqrt(16 - x * x), 0, 2)
+
+
+def emat_541():
+    return _int(lambda y: 4 - y * y, -2, 2)
+
+
+def emat_542():
+    # washers along y: outer radius 2, inner radius sqrt(y)
+    return _int(lambda y: pi * (4 - y), 0, 4)
+
+
+def emat_543():
+    f = lambda x: 2 / 3 * x**1.5
+    n = 20000
+    return sum(sqrt((3 / n) ** 2 + (f(3 * (k + 1) / n) - f(3 * k / n)) ** 2) for k in range(n))
+
+
+def emat_544():
+    return _int(lambda x: x * x * x, 0, 4) / _int(lambda x: x * x, 0, 4)
+
+
+def emat_545():
+    return _int(lambda t: 100 * sin(t), 0, pi) / (2 * pi)
+
+
+def emat_546():
+    return _int(lambda t: 5 * exp(-0.2 * t), 0, 200, 20000)
+
+
+def emat_549():
+    return _int(lambda x: cos(x) / (1 + sin(x)), 0, pi / 2)
+
+
+def emat_550():
+    return _int(lambda t: 0.5 * (2 + cos(t)) ** 2, 0, 2 * pi)
+
+
+def emat_551():
+    return _int(lambda y: 9810 * pi * (y / 2) ** 2 * (4 - y), 0, 4) / 1000
+
+
+def emat_552():
+    # washers along y: from x = 0 to x = sqrt(y), about x = 3
+    return _int(lambda u: pi * (9 - (3 - u) ** 2) * 2 * u, 0, 2)
+
+
+def emat_553():
+    return _int(lambda x: _int(lambda y: exp(-(x * x + y * y)), 0, sqrt(1 - x * x), 200), 0, 1, 4000)

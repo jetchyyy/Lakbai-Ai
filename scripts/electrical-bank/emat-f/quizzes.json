@@ -678,5 +678,600 @@
     "reference": "Differential calculus: maximum growth rate",
     "category": "problem",
     "math": true
+  },
+  {
+    "id": "emat-521",
+    "question": "Evaluate $\\displaystyle\\int_0^3 (2x + 5)\\,dx$.",
+    "options": [
+      "$11$",
+      "$24$",
+      "$6$",
+      "$33$"
+    ],
+    "answer": 1,
+    "explanation": "Given: limits $0$ to $3$\nFormula: $\\int x^n dx = \\dfrac{x^{n+1}}{n+1}$\nSubstitution: $[x^2 + 5x]_0^3 = 9 + 15$\nAnswer: $24$\n$11$ is the integrand at $x = 3$. $6$ is the integrand at $3$ minus the integrand at $0$. $33$ integrates $2x$ as $2x^2$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: definite integral of a polynomial",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-522",
+    "question": "$v(t)$ is the velocity of a cart on a straight track. What does $\\displaystyle\\int_2^6 v(t)\\,dt$ give?",
+    "options": [
+      "Its average velocity",
+      "Its change in velocity",
+      "Its net change in position",
+      "Its total distance travelled"
+    ],
+    "answer": 2,
+    "explanation": "Adding velocity times time, with signs, gives the net displacement from $t = 2$ to $t = 6$.\nTotal distance needs $\\int |v|\\,dt$, since backward motion cancels forward motion here. Average velocity is the integral divided by $4$. Change in velocity is the integral of acceleration, not of velocity.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: meaning of a definite integral",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-523",
+    "question": "Evaluate $\\displaystyle\\int_1^4 3\\sqrt{x}\\,dx$.",
+    "options": [
+      "$3.00$",
+      "$16.0$",
+      "$21.0$",
+      "$14.0$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $3x^{1/2}$ from $1$ to $4$\nFormula: $\\int x^{1/2}dx = \\tfrac23 x^{3/2}$\nSubstitution: $[2x^{3/2}]_1^4 = 2(8) - 2(1)$\nAnswer: $14.0$\n$16.0$ skips the lower limit. $3.00$ only subtracts the integrand's values at the limits. $21.0$ raises the power but does not divide by $3/2$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: power rule with roots",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-524",
+    "question": "Evaluate $\\displaystyle\\int_1^5 \\dfrac{4}{x}\\,dx$.",
+    "options": [
+      "$6.44$",
+      "$16.0$",
+      "$3.20$",
+      "$1.61$"
+    ],
+    "answer": 0,
+    "explanation": "Given: integrand $4/x$\nFormula: $\\int \\dfrac{dx}{x} = \\ln|x|$\nSubstitution: $4(\\ln 5 - \\ln 1)$\nAnswer: $6.44$\n$3.20$ integrates $1/x$ as $-1/x$. $1.61$ drops the constant $4$. $16.0$ multiplies $4$ by the width of the interval.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: integral of 1/x",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-525",
+    "question": "Evaluate $\\displaystyle\\int_0^2 e^{3x}\\,dx$.",
+    "options": [
+      "$6.39$",
+      "$1210$",
+      "$134$",
+      "$402$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $e^{3x}$ from $0$ to $2$\nFormula: $\\int e^{kx}dx = \\dfrac{e^{kx}}{k}$\nSubstitution: $\\dfrac{e^6 - 1}{3}$\nAnswer: $134$\n$402$ forgets to divide by $3$. $1210$ multiplies by $3$, as in differentiation. $6.39$ integrates $e^x$, dropping the $3$ completely.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: integral of an exponential",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-526",
+    "question": "What is the area under $y = x^2$ from $x = 0$ to $x = 6$, in square units?",
+    "options": [
+      "$36.0$",
+      "$216$",
+      "$12.0$",
+      "$72.0$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $y = x^2$, $0 \\le x \\le 6$\nFormula: $A = \\int y\\,dx$\nSubstitution: $\\dfrac{6^3}{3}$\nAnswer: $72.0$\n$36.0$ is the height of the curve at $x = 6$. $216$ raises the power without dividing by $3$. $12.0$ differentiates instead of integrating.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: area under a curve",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-527",
+    "question": "Evaluate $\\displaystyle\\int_0^{\\pi/6} 8\\cos x\\,dx$.",
+    "options": [
+      "$6.93$",
+      "$8.00$",
+      "$1.07$",
+      "$4.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: limits $0$ to $30^\\circ$\nFormula: $\\int \\cos x\\,dx = \\sin x$\nSubstitution: $8(\\sin 30^\\circ - \\sin 0)$\nAnswer: $4.00$\n$6.93$ keeps cosine and evaluates it at the upper limit. $1.07$ takes $8(1 - \\cos 30^\\circ)$, integrating as if the function were sine. $8.00$ takes $\\sin 30^\\circ$ as $1$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: integral of cosine",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-528",
+    "question": "From noon, the temperature in a shed is $T = 24 + 0.5t^2$ degrees Celsius, with $t$ in hours. What is its average value from $t = 0$ to $t = 6$?",
+    "options": [
+      "$33.0^\\circ\\text{C}$",
+      "$180^\\circ\\text{C}$",
+      "$42.0^\\circ\\text{C}$",
+      "$30.0^\\circ\\text{C}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $T = 24 + 0.5t^2$ on $0 \\le t \\le 6$\nFormula: average $= \\dfrac{1}{b-a}\\int_a^b T\\,dt$\nSubstitution: $\\dfrac16\\left[24t + \\dfrac{t^3}{6}\\right]_0^6 = \\dfrac{180}{6}$\nAnswer: $30.0^\\circ\\text{C}$\n$33.0$ averages only the two end temperatures. $42.0$ is the final temperature. $180$ is the integral before dividing by $6$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: average value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-529",
+    "question": "A tricycle has velocity $v = 3t^2 + 2$ metres per second. How far does it travel from $t = 1\\text{ s}$ to $t = 3\\text{ s}$?",
+    "options": [
+      "$33\\text{ m}$",
+      "$30\\text{ m}$",
+      "$24\\text{ m}$",
+      "$29\\text{ m}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $v = 3t^2 + 2 > 0$\nFormula: distance $= \\int v\\,dt$\nSubstitution: $[t^3 + 2t]_1^3 = 33 - 3$\nAnswer: $30\\text{ m}$\n$33$ skips the lower limit. $24$ is the change in velocity. $29$ is the velocity at $3\\text{ s}$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: distance from velocity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-530",
+    "question": "Evaluate $\\displaystyle\\int_0^1 6x(x^2 + 1)^2\\,dx$.",
+    "options": [
+      "$7.00$",
+      "$14.0$",
+      "$3.50$",
+      "$8.00$"
+    ],
+    "answer": 0,
+    "explanation": "Given: let $u = x^2 + 1$, so $du = 2x\\,dx$ and $u$ goes from $1$ to $2$\nFormula: $\\int u^n du = \\dfrac{u^{n+1}}{n+1}$\nSubstitution: $3\\int_1^2 u^2 du = [u^3]_1^2 = 8 - 1$\nAnswer: $7.00$\n$8.00$ skips the lower limit. $14.0$ keeps the $6$ although $du$ already takes a factor $2$. $3.50$ divides by $2$ a second time.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: substitution",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-531",
+    "question": "Which technique fits $\\displaystyle\\int x e^{x}\\,dx$ directly?",
+    "options": [
+      "Substituting $u = e^{x}$",
+      "Trigonometric substitution",
+      "Integration by parts",
+      "Partial fractions"
+    ],
+    "answer": 2,
+    "explanation": "The integrand is a product of $x$, which gets simpler when differentiated, and $e^x$, which is easy to integrate.\nPartial fractions splits rational functions. Trigonometric substitution suits roots such as $\\sqrt{a^2 - x^2}$. With $u = e^x$ the integral becomes $\\int \\ln u\\,du$, which still needs another method.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: choosing a technique",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-532",
+    "question": "$f(x) < 0$ on $[a, b]$ and $\\displaystyle\\int_a^b f(x)\\,dx = -6$. What does this say about the graph?",
+    "options": [
+      "It lies below the axis at a depth of 6",
+      "It falls steadily, dropping by 6 units",
+      "It lies left of the y-axis, enclosing area 6",
+      "It lies below the axis, enclosing area 6"
+    ],
+    "answer": 3,
+    "explanation": "A definite integral counts area below the $x$-axis as negative, so the region has area $6$ under the axis.\nThe sign comes from the values of $f$, not from where $x$ is. The integral says nothing about rising or falling. A depth of $6$ would give $-6(b-a)$, which equals $-6$ only for a width of $1$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: signed area",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-533",
+    "question": "Evaluate $\\displaystyle\\int_0^4 |x - 1|\\,dx$.",
+    "options": [
+      "$4.50$",
+      "$4.00$",
+      "$5.00$",
+      "$0.500$"
+    ],
+    "answer": 2,
+    "explanation": "Given: the sign of $x - 1$ changes at $x = 1$\nFormula: split the integral there\nSubstitution: $\\int_0^1 (1-x)\\,dx + \\int_1^4 (x-1)\\,dx = 0.5 + 4.5$\nAnswer: $5.00$\n$4.00$ ignores the absolute value, so the part below the axis cancels. $4.50$ counts only $1$ to $4$. $0.500$ counts only $0$ to $1$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: integral of an absolute value",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-534",
+    "question": "For what positive $k$ is $\\displaystyle\\int_0^k 4x\\,dx = 50$?",
+    "options": [
+      "$7.07$",
+      "$12.5$",
+      "$5.00$",
+      "$25.0$"
+    ],
+    "answer": 2,
+    "explanation": "Given: the integral equals $50$\nFormula: $\\int_0^k 4x\\,dx = 2k^2$\nSubstitution: $2k^2 = 50$\nAnswer: $k = 5.00$\n$12.5$ divides $50$ by $4$. $7.07$ integrates $4x$ as $x^2$. $25.0$ stops at $k^2$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: finding a limit of integration",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-535",
+    "question": "The region under $y = x$ from $x = 0$ to $x = 3$ is revolved about the $x$-axis. What is the volume, in cubic units?",
+    "options": [
+      "$9.00$",
+      "$28.3$",
+      "$14.1$",
+      "$84.8$"
+    ],
+    "answer": 1,
+    "explanation": "Given: radius of each disk $= x$\nFormula: $V = \\pi\\int y^2 dx$\nSubstitution: $\\pi\\left[\\dfrac{x^3}{3}\\right]_0^3 = 9\\pi$\nAnswer: $28.3$\n$14.1$ does not square the radius. $84.8$ forgets to divide by $3$. $9.00$ leaves out $\\pi$.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: volume by disks",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-536",
+    "question": "Evaluate $\\displaystyle\\int_0^3 \\int_0^2 xy\\,dy\\,dx$.",
+    "options": [
+      "$9.00$",
+      "$6.00$",
+      "$36.0$",
+      "$18.0$"
+    ],
+    "answer": 0,
+    "explanation": "Given: integrate over $y$ first, holding $x$ constant\nFormula: $\\int_0^2 xy\\,dy = x\\left[\\dfrac{y^2}{2}\\right]_0^2 = 2x$\nSubstitution: $\\int_0^3 2x\\,dx = 9$\nAnswer: $9.00$\n$36.0$ forgets to halve both powers. $18.0$ forgets one of the halves. $6.00$ is the area of the rectangle.",
+    "difficulty": "easy",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: double integral",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-537",
+    "question": "Evaluate $\\displaystyle\\int_0^2 x e^{x}\\,dx$.",
+    "options": [
+      "$8.39$",
+      "$14.8$",
+      "$7.39$",
+      "$6.39$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $u = x$, $dv = e^x dx$\nFormula: $\\int u\\,dv = uv - \\int v\\,du$\nSubstitution: $[xe^x - e^x]_0^2 = (2e^2 - e^2) - (0 - 1)$\nAnswer: $8.39$\n$14.8$ keeps only $uv = 2e^2$. $6.39$ integrates $e^x$ alone and drops the $x$. $7.39$ ignores the value at the lower limit.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: integration by parts",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-538",
+    "question": "Evaluate $\\displaystyle\\int_0^{\\pi/4} 6\\sin^2 x\\,dx$.",
+    "options": [
+      "$0.856$",
+      "$1.71$",
+      "$0.707$",
+      "$3.86$"
+    ],
+    "answer": 0,
+    "explanation": "Given: limits $0$ to $\\pi/4$\nFormula: $\\sin^2 x = \\tfrac12(1 - \\cos 2x)$\nSubstitution: $3\\left[x - \\tfrac12\\sin 2x\\right]_0^{\\pi/4} = 3(0.7854 - 0.5)$\nAnswer: $0.856$\n$3.86$ uses the identity for $\\cos^2 x$. $1.71$ leaves out the $\\tfrac12$ of the identity. $0.707$ treats $\\sin^2 x$ like $u^2$ and writes $6\\sin^3 x/3$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: powers of sine",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-539",
+    "question": "Evaluate $\\displaystyle\\int_2^5 \\dfrac{dx}{x^2 - 1}$.",
+    "options": [
+      "$0.347$",
+      "$2.08$",
+      "$0.549$",
+      "$0.693$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $x^2 - 1 = (x-1)(x+1)$\nFormula: $\\dfrac{1}{x^2-1} = \\tfrac12\\left(\\dfrac{1}{x-1} - \\dfrac{1}{x+1}\\right)$\nSubstitution: $\\tfrac12\\left[\\ln\\dfrac{x-1}{x+1}\\right]_2^5 = \\tfrac12\\left(\\ln\\tfrac23 - \\ln\\tfrac13\\right)$\nAnswer: $0.347$\n$0.693$ leaves out the $\\tfrac12$. $0.549$ uses only the lower limit. $2.08$ writes $\\ln(x^2 - 1)$ as the antiderivative.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: partial fractions",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-540",
+    "question": "Evaluate $\\displaystyle\\int_0^2 \\dfrac{dx}{\\sqrt{16 - x^2}}$, with angles in radians.",
+    "options": [
+      "$0.464$",
+      "$2.09$",
+      "$0.131$",
+      "$0.524$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $a = 4$\nFormula: $\\int \\dfrac{dx}{\\sqrt{a^2 - x^2}} = \\arcsin\\dfrac{x}{a}$\nSubstitution: $\\arcsin 0.5 - \\arcsin 0$\nAnswer: $0.524$\n$0.464$ uses $\\arctan 0.5$. $0.131$ puts $1/a$ in front, as in the arctangent form. $2.09$ puts $a$ in front.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: inverse sine form",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-541",
+    "question": "What is the area enclosed by the parabola $x = y^2$ and the line $x = 4$, in square units?",
+    "options": [
+      "$5.33$",
+      "$2.67$",
+      "$10.7$",
+      "$16.0$"
+    ],
+    "answer": 2,
+    "explanation": "Given: the curves meet at $y = \\pm 2$\nFormula: $A = \\int (x_{\\text{right}} - x_{\\text{left}})\\,dy$\nSubstitution: $\\int_{-2}^{2}(4 - y^2)\\,dy = 2\\left(8 - \\tfrac83\\right)$\nAnswer: $10.7$\n$5.33$ takes only the upper half. $16.0$ is the whole $4$ by $4$ rectangle. $2.67$ integrates $y^2$ from $0$ to $2$, the piece outside the region.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: area between curves",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-542",
+    "question": "The region under $y = x^2$ from $x = 0$ to $x = 2$ is revolved about the $y$-axis. What is the volume, in cubic units?",
+    "options": [
+      "$12.6$",
+      "$20.1$",
+      "$25.1$",
+      "$16.8$"
+    ],
+    "answer": 2,
+    "explanation": "Given: shell radius $x$, height $x^2$\nFormula: $V = 2\\pi\\int x\\,y\\,dx$\nSubstitution: $2\\pi\\int_0^2 x^3 dx = 2\\pi(4)$\nAnswer: $25.1$\n$20.1$ revolves about the $x$-axis instead. $12.6$ uses $\\pi$ instead of $2\\pi$. $16.8$ leaves out the radius $x$ of the shell.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: volume by shells",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-543",
+    "question": "What is the length of the curve $y = \\tfrac23 x^{3/2}$ from $x = 0$ to $x = 3$, in units?",
+    "options": [
+      "$5.33$",
+      "$7.50$",
+      "$3.46$",
+      "$4.67$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $y' = x^{1/2}$\nFormula: $L = \\int \\sqrt{1 + (y')^2}\\,dx$\nSubstitution: $\\int_0^3 \\sqrt{1+x}\\,dx = \\tfrac23(4^{3/2} - 1)$\nAnswer: $4.67$\n$5.33$ skips the lower limit. $7.50$ drops the square root. $3.46$ is only the rise in $y$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: arc length",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-544",
+    "question": "What is the $x$-coordinate of the centroid of the region under $y = x^2$ from $x = 0$ to $x = 4$?",
+    "options": [
+      "$3.00$",
+      "$2.00$",
+      "$4.80$",
+      "$2.67$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $y = x^2$, $0 \\le x \\le 4$\nFormula: $\\bar{x} = \\dfrac{\\int x y\\,dx}{\\int y\\,dx}$\nSubstitution: $\\dfrac{64}{64/3}$\nAnswer: $3.00$\n$4.80$ is the $y$-coordinate of the centroid. $2.00$ is the middle of the base. $2.67$ is the centroid of a triangle on the same base, as if the top were straight.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: centroid",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-545",
+    "question": "A half-wave rectified voltage is $100\\sin\\theta$ volts for $0 \\le \\theta \\le \\pi$ and zero for $\\pi < \\theta \\le 2\\pi$. What is its average over one full period?",
+    "options": [
+      "$63.7\\text{ V}$",
+      "$70.7\\text{ V}$",
+      "$50.0\\text{ V}$",
+      "$31.8\\text{ V}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: period $2\\pi$, peak $100\\text{ V}$\nFormula: $V_{\\text{avg}} = \\dfrac{1}{2\\pi}\\int_0^{2\\pi} v\\,d\\theta$\nSubstitution: $\\dfrac{100(2)}{2\\pi}$\nAnswer: $31.8\\text{ V}$\n$63.7$ divides by the half period. $50.0$ is the RMS value of this wave, not its average. $70.7$ is the RMS value of a full sine wave.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: average of a rectified wave",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-546",
+    "question": "Evaluate $\\displaystyle\\int_0^{\\infty} 5e^{-0.2t}\\,dt$.",
+    "options": [
+      "$25.0$",
+      "$5.00$",
+      "$1.00$",
+      "$125$"
+    ],
+    "answer": 0,
+    "explanation": "Given: the upper limit is infinite\nFormula: $\\int_0^{\\infty} e^{-kt}dt = \\dfrac1k$\nSubstitution: $5/0.2$\nAnswer: $25.0$\n$1.00$ multiplies by $0.2$. $5.00$ is the value of the integrand at $t = 0$. $125$ divides by $0.2$ twice.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: improper integral",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-547",
+    "question": "The region between $y = \\sqrt{x}$ (upper) and $y = x$ (lower), $0 \\le x \\le 1$, is revolved about the $x$-axis. What is the area of a cross-section at $x$?",
+    "options": [
+      "$\\pi(x + x^2)$",
+      "$\\pi(x - x^2)$",
+      "$\\pi(\\sqrt{x} - x)^2$",
+      "$\\pi(x^2 - x)$"
+    ],
+    "answer": 1,
+    "explanation": "The cross-section is a washer with outer radius $\\sqrt x$ and inner radius $x$, so $A = \\pi(R^2 - r^2) = \\pi(x - x^2)$.\n$\\pi(\\sqrt x - x)^2$ squares the difference of the radii. $\\pi(x + x^2)$ adds the hole instead of removing it. $\\pi(x^2 - x)$ swaps the radii and gives a negative area.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: washer method",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-548",
+    "question": "Two curves cross once inside $[a, b]$. How should the total area between them over $[a, b]$ be set up?",
+    "options": [
+      "Split at the crossing and keep each part positive",
+      "Subtract their areas at the two ends only",
+      "Integrate their difference in one piece",
+      "Integrate their sum from the crossing to $b$"
+    ],
+    "answer": 0,
+    "explanation": "Which curve is on top changes at the crossing, so integrate upper minus lower on each side and add.\nA single integral of the difference lets the two parts cancel. The sum of the curves has no link to the gap between them. End values give heights, not area.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: area when curves cross",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-549",
+    "question": "Evaluate $\\displaystyle\\int_0^{\\pi/2} \\dfrac{\\cos x}{1 + \\sin x}\\,dx$.",
+    "options": [
+      "$0.693$",
+      "$0.301$",
+      "$0.500$",
+      "$1.00$"
+    ],
+    "answer": 0,
+    "explanation": "Given: let $u = 1 + \\sin x$, so $du = \\cos x\\,dx$, with $u$ from $1$ to $2$\nFormula: $\\int \\dfrac{du}{u} = \\ln u$\nSubstitution: $\\ln 2 - \\ln 1$\nAnswer: $0.693$\n$1.00$ integrates $\\cos x$ and ignores the denominator. $0.500$ integrates $u^{-1}$ as $-u^{-1}$. $0.301$ uses the common logarithm.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: substitution giving a logarithm",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-550",
+    "question": "What is the area enclosed by the limacon $r = 2 + \\cos\\theta$, in square units?",
+    "options": [
+      "$28.3$",
+      "$12.6$",
+      "$14.1$",
+      "$15.7$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $0 \\le \\theta \\le 2\\pi$\nFormula: $A = \\tfrac12\\int r^2 d\\theta$\nSubstitution: $\\tfrac12\\int (4 + 4\\cos\\theta + \\cos^2\\theta)\\,d\\theta = \\tfrac12(8\\pi + 0 + \\pi)$\nAnswer: $14.1$\n$12.6$ drops $\\cos^2\\theta$. $28.3$ leaves out the $\\tfrac12$. $15.7$ takes $\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta$ as $2\\pi$.",
+    "difficulty": "medium",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: polar area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-551",
+    "question": "A conical tank, vertex down, is $4\\text{ m}$ deep with a top radius of $2\\text{ m}$ and is full of water. Using $9810\\text{ N/m}^3$, how much work pumps all the water to the top rim?",
+    "options": [
+      "$16.8\\text{ kJ}$",
+      "$164\\text{ kJ}$",
+      "$493\\text{ kJ}$",
+      "$986\\text{ kJ}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: at height $y$ above the vertex, $r = y/2$; lift $= 4 - y$\nFormula: $W = \\gamma\\int \\pi r^2 (4 - y)\\,dy$\nSubstitution: $9810\\,\\dfrac{\\pi}{4}\\int_0^4 (4y^2 - y^3)\\,dy = 9810\\,\\dfrac{\\pi}{4}(21.33)$\nAnswer: $W = 164\\text{ kJ}$\n$493$ uses $y$ as the lift, the distance from the bottom. $986$ treats the tank as a cylinder. $16.8$ multiplies by $1000$, the density, so gravity is missing.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: work to pump a tank",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-552",
+    "question": "The first-quadrant region bounded by $y = x^2$, $y = 4$ and the $y$-axis is revolved about the line $x = 3$. What is the volume, in cubic units?",
+    "options": [
+      "$25.1$",
+      "$75.4$",
+      "$37.7$",
+      "$101$"
+    ],
+    "answer": 1,
+    "explanation": "Given: vertical strips of height $4 - x^2$, $0 \\le x \\le 2$\nFormula: shells: $V = 2\\pi\\int (3 - x)(4 - x^2)\\,dx$\nSubstitution: $2\\pi\\int_0^2 (12 - 4x - 3x^2 + x^3)\\,dx = 2\\pi(12)$\nAnswer: $75.4$\n$25.1$ uses radius $x$, revolving about the $y$-axis. $101$ uses radius $3$ for every strip. $37.7$ uses $\\pi$ instead of $2\\pi$.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: volume about a vertical line",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-553",
+    "question": "Evaluate $\\displaystyle\\iint_R e^{-(x^2 + y^2)}\\,dA$, where $R$ is the quarter disk of radius $1$ in the first quadrant.",
+    "options": [
+      "$1.99$",
+      "$0.993$",
+      "$0.558$",
+      "$0.496$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $0 \\le r \\le 1$, $0 \\le \\theta \\le \\pi/2$\nFormula: $dA = r\\,dr\\,d\\theta$\nSubstitution: $\\dfrac{\\pi}{2}\\int_0^1 r e^{-r^2}dr = \\dfrac{\\pi}{4}(1 - e^{-1})$\nAnswer: $0.496$\n$0.993$ misses the $\\tfrac12$ from the substitution $u = r^2$. $0.558$ integrates over the unit square instead. $1.99$ covers the whole disk.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: polar coordinates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-554",
+    "question": "What can be said about $\\displaystyle\\int_1^{\\infty} \\dfrac{dx}{x^2 + \\sin^2 x}$?",
+    "options": [
+      "It diverges: $\\sin^2 x$ keeps on oscillating",
+      "It converges to the value of $\\int_1^{\\infty} dx/x^2$",
+      "It diverges: the integrand exceeds $1/(2x)$",
+      "It converges: the integrand is at most $1/x^2$"
+    ],
+    "answer": 3,
+    "explanation": "Since $\\sin^2 x \\ge 0$, the denominator is at least $x^2$, so the positive integrand stays under a function with a finite integral.\nOscillation inside a bounded term does not cause divergence. For large $x$ the integrand is far below $1/(2x)$. The value is less than $1$, the integral of $1/x^2$, not equal to it.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: comparison test",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-555",
+    "question": "$f$ is continuous on $[0, 5]$ and $\\displaystyle\\int_0^5 f(x)\\,dx = 0$. What must be true?",
+    "options": [
+      "$f$ is odd about the point $x = 2.5$",
+      "$f$ is zero everywhere in $[0, 5]$",
+      "$f$ is zero somewhere in $[0, 5]$",
+      "$f(0)$ and $f(5)$ differ in sign"
+    ],
+    "answer": 2,
+    "explanation": "The mean value theorem for integrals gives a $c$ with $f(c)$ equal to the average value, which is $0$.\n$f$ may be positive in one part and negative in another, so it need not vanish everywhere. The areas can cancel without any symmetry. $f(x) = (x - 2.5)^2 - 25/12$ integrates to zero with equal end values.",
+    "difficulty": "hard",
+    "topic": "Integral calculus",
+    "reference": "Integral calculus: mean value theorem for integrals",
+    "category": "theory",
+    "math": true
   }
 ]
