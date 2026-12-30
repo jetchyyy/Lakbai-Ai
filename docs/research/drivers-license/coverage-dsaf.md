@@ -1,0 +1,143 @@
+# DSAF Coverage Map (Safe Driving, `dsaf-a`)
+
+One line per LTO fact from `lto-manual-vol1.txt` (Vehicle Maintenance, Road Courtesy and Safety, Emergencies, Road Hazards, Motorcycle notes, and LTO Reviewer sets) and `lto-reviewer-pro-light.txt`, mapped to `dsaf-a` items.
+
+## Defensive Driving and Attitude (`dsaf-001`–`dsaf-035`)
+- Defensive driving mindset (anticipating others' errors): `dsaf-001`, `fc-dsaf-001`, `gl-dsaf-002`
+- Handling a tailgater (slow down and let pass): `dsaf-002`, `fc-dsaf-003`, `lt-dsaf-001`, `gl-dsaf-001`
+- 2-to-3 second following distance rule via fixed landmark: `dsaf-003`, `fc-dsaf-002`
+- Stopping distance = perception/reaction + braking (80 m at 100 kph): `dsaf-004`
+- Yielding to elderly pedestrians at crosswalks: `dsaf-005`
+- Yielding to PWDs/wheelchair users at crosswalks: `dsaf-006`
+- Parked school service with hazard lights (slow/stop for crossing students): `dsaf-007`
+- Following a student-driver patiently: `dsaf-008`
+- Being overtaken (stay right, never speed up): `dsaf-009`
+- Hesitant to overtake (do not overtake): `dsaf-010`, `lt-dsaf-002`
+- Oncoming overtaking / counterflow head-on course (slow down, pull right): `dsaf-011`, `fc-dsaf-005`
+- Forced off road by counterflow (aim for soft bushes/barriers or angled fence): `dsaf-012`
+- Doctrine of Last Clear Chance: `dsaf-013`, `fc-dsaf-006`, `lt-dsaf-005`
+- Changing lanes in heavy traffic (watch filtering cyclists/motorcyclists): `dsaf-014`
+- Wrong lane at busy junction (stay in lane until safe to return): `dsaf-015`, `lt-dsaf-003`
+- Closed road ahead in leftmost lane (signal and merge carefully): `dsaf-016`
+- Narrow road with fast oncoming traffic (pull into right passing place): `dsaf-017`
+- Stopping uphill behind a heavy truck (leave extra space for rollback): `dsaf-018`
+- Never overtake a turning large truck (straddles lanes, blind spots): `dsaf-019`
+- Blind spots when reversing (all-around check, shoulder glance, spotter): `dsaf-020`, `gl-dsaf-003`
+- Backing up straight (look over right shoulder): `dsaf-021`, `lt-dsaf-004`
+- SIPDE defensive driving process: `dsaf-022`
+- Road rage triggers (cutting off, tailgating, rude gestures, horn): `dsaf-023`, `gl-dsaf-004`
+- Avoiding road rage escalation (stay calm, keep distance, no eye contact/retaliation): `dsaf-024`
+- Proper use of vehicle horn (warn others, not out of impatience): `dsaf-025`
+- Driver distractions (phones, videos, loud music, rubbernecking): `dsaf-026`
+- Driving under drowsy medication (do not drive / consult doctor): `dsaf-027`
+- Fatigue on long drives (park at rest stop and nap): `dsaf-028`
+- Planning regular rest stops on long trips: `dsaf-029`
+- Alcohol impairment (slows reaction, impairs judgment, false confidence): `dsaf-030`
+- Stopped by traffic enforcer (pull over right, stay calm, ask politely): `dsaf-031`
+- Disputing a citation (never negotiate; contest at adjudication office): `dsaf-032`
+- Unmarked two-way street (drive cautiously on rightmost side): `dsaf-033`
+- Checking for cyclists/motorcyclists before opening car door: `dsaf-034`
+- Never leave vehicle unattended with engine running: `dsaf-035`
+
+## Motorcycle Riding (`dsaf-036`–`dsaf-070`)
+- Standard protective helmet and full body gear: `dsaf-036`, `gl-dsaf-005`
+- ICC or PS sticker at back of helmet as quality proof: `dsaf-037`, `fc-dsaf-007`
+- Bright/reflective clothing for night riding: `dsaf-038`
+- Feet firmly on footrests while riding: `dsaf-039`
+- Maximum one back rider on a motorcycle: `dsaf-040`, `fc-dsaf-008`, `lt-dsaf-006`
+- Longer braking distance when carrying a back rider: `dsaf-041`, `fc-dsaf-008`
+- RA 10666 medical emergency exemption for child back rider: `dsaf-042`
+- RA 10666 child requirements (feet on pegs, arms around waist, helmet): `dsaf-043`, `fc-dsaf-009`
+- Wet-road skidding caused by improper/abrupt braking: `dsaf-044`
+- Normal stopping with both front and rear brakes together: `dsaf-045`, `fc-dsaf-010`, `lt-dsaf-007`
+- Avoiding front wheel brake during a tight U-turn: `dsaf-046`, `fc-dsaf-010`
+- Adjusting side mirrors upon boarding and before moving: `dsaf-047`
+- Turning off carburetor choke before moving off: `dsaf-048`, `gl-dsaf-008`
+- Placing side stand / turning off engine before dismounting: `dsaf-049`
+- Using center stand for long parking and never parking downhill: `dsaf-050`
+- Turning around by dismounting and pushing back (not spinning on side stand): `dsaf-051`
+- Avoiding push-starting modern motorcycles: `dsaf-052`
+- Left-turn positioning nearest the center of the highway: `dsaf-053`
+- Why left turns are more dangerous than right turns (faster oncoming traffic): `dsaf-054`
+- Merging into traffic (check speed, brakes, side mirrors, signals): `dsaf-055`
+- Risk of riding alongside a car (blind spots): `dsaf-056`
+- Staying further back behind long trucks/buses for visibility: `dsaf-057`
+- Never overtaking on curves/hills (blind sightline, rear-tire skid risk): `dsaf-058`
+- Habitual/unnecessary lane weaving amounts to reckless driving: `dsaf-059`
+- Prohibition on riding on sidewalks and center islands: `dsaf-060`
+- Expressway minimum 400 cc engine displacement: `dsaf-061`, `fc-dsaf-012`, `lt-dsaf-009`
+- Keeping motorcycle headlight switched on for safety: `dsaf-062`
+- Allowable headlight (yellowish white/yellow) and brake light (bright red) colors: `dsaf-063`, `fc-dsaf-012`
+- Prohibition on blinker/flashing taillights (JAO 2014-01): `dsaf-064`, `lt-dsaf-008`
+- Maximum 6 LED bulbs per auxiliary lamp: `dsaf-065`
+- Group riding "Follow me" signal (left hand straight up, palm forward): `dsaf-066`
+- Unlawful/unsafe foot or head signals (e.g., raising left foot): `dsaf-067`, `lt-dsaf-010`
+- Custom top box max 2 x 2 x 2 ft (max 2 helmets): `dsaf-068`, `fc-dsaf-011`, `gl-dsaf-006`
+- Saddle bags limits (below seat, max 14 in from sides, not past tail light): `dsaf-069`, `fc-dsaf-011`, `gl-dsaf-007`
+- Spilled diesel/oil hazard to motorcyclists: `dsaf-070`
+
+## Night, Rain, Flood and Hills (`dsaf-071`–`dsaf-090`)
+- Driving within headlight visibility range at night: `dsaf-071`, `fc-dsaf-013`
+- Switching to low beam within 200 m of vehicle ahead: `dsaf-072`, `fc-dsaf-013`, `gl-dsaf-010`, `lt-dsaf-011`
+- Turning headlights on before sunset; dirty/defective lenses hurt visibility: `dsaf-073`
+- Avoiding staring at oncoming high beams (look toward right road edge): `dsaf-074`
+- Using 4-way hazard flashers when parked roadside at night: `dsaf-075`
+- Heavy rain zero visibility (<20 m): headlights/hazards on, find safe parking: `dsaf-076`, `fc-dsaf-014`
+- Heavy fog: park at rest area or vehicle stop until fog lifts: `dsaf-077`, `fc-dsaf-014`, `lt-dsaf-012`
+- Avoiding hard/slam braking on wet roads (skid/loss of steering): `dsaf-078`
+- Hydroplaning cause and response: `dsaf-079`, `gl-dsaf-009`
+- Flooded road speed and drying brakes gently afterward: `dsaf-080`, `fc-dsaf-015`, `lt-dsaf-013`
+- Easing off gas and avoiding braking inside floodwater: `dsaf-081`
+- Approaching hill crest (slow down, stay in lane): `dsaf-082`, `gl-dsaf-011`
+- Shifting to low gear before steep downhill descent: `dsaf-083`, `lt-dsaf-014`
+- Preserving brakes downhill via engine braking: `dsaf-084`, `fc-dsaf-016`, `gl-dsaf-012`
+- Yielding to ascending vehicles on steep narrow hills: `dsaf-085`
+- Parking downhill with curb (front wheels toward curb): `dsaf-086`, `fc-dsaf-017`
+- Parking uphill with curb (front wheels away from curb): `dsaf-087`, `fc-dsaf-017`, `lt-dsaf-015`
+- Parking uphill without curb (front wheels toward road edge): `dsaf-088`, `fc-dsaf-017`
+- Night cargo overhang >1 m (red light visible 50 m): `dsaf-089`, `fc-dsaf-018`
+- Why first rain on dry roads is extra slick (oil/rubber/tar mix): `dsaf-090`
+
+## Emergencies and Road Crashes (`dsaf-091`–`dsaf-110`)
+- Early Warning Device (EWD) placement: 4 m front and 4 m behind: `dsaf-091`, `fc-dsaf-019`, `lt-dsaf-016`
+- Highway breakdown: park off roadway, never walk/hitchhike for help: `dsaf-092`
+- Stopping on expressways (only at safe lay-by for emergency or enforcer order): `dsaf-093`
+- Brake failure steps (pump non-ABS, downshift, horn/lights, gradual parking brake): `dsaf-094`
+- ABS vs. non-ABS emergency braking (do not pump ABS): `dsaf-095`, `fc-dsaf-021`, `lt-dsaf-020`
+- Tire blowout steps (grip wheel, off gas, no slam braking, slow gradually, pull over): `dsaf-096`, `fc-dsaf-020`, `gl-dsaf-013`, `lt-dsaf-017`
+- Skidding recovery (off brake/gas, steer into escape path, straighten): `dsaf-097`, `gl-dsaf-014`
+- Jammed gas pedal (shift to neutral, keep engine on while steering to stop): `dsaf-098`, `fc-dsaf-022`, `lt-dsaf-018`
+- Pavement drop-off recovery (slow straight, slight angle back, straighten): `dsaf-099`, `gl-dsaf-015`
+- Submerged vehicle (exit immediately; floats ~30–60 s): `dsaf-100`, `gl-dsaf-016`
+- Vehicle fire (ABC extinguisher, never water on fuel fire, exit if uncontainable): `dsaf-101`, `fc-dsaf-024`, `lt-dsaf-019`
+- Primary duty of driver in road crash (stop, assist injured, call help): `dsaf-102`
+- Pedestrian crash (stop, assess, call help, never move unconscious victim): `dsaf-103`
+- Five LTO road crash steps (stop, hazards, check people, photos, call police): `dsaf-104`, `fc-dsaf-023`
+- RA 4136 Sec. 55 exceptions to staying at crash scene: `dsaf-105`, `fc-dsaf-023`
+- First motorist arriving at crash scene (offer reasonable assistance): `dsaf-106`
+- Notifying nearest hospital and nearest police station after injury crash: `dsaf-107`
+- Proper use of hazard lights on open road (emergencies/hazards ahead): `dsaf-108`
+- Bus conductor duty in road crash when unhurt (assist injured, call help): `dsaf-109`
+- Why ABC fire extinguisher is carried for vehicle fires: `dsaf-110`, `fc-dsaf-024`
+
+## Vehicle Checks and Maintenance (`dsaf-111`–`dsaf-130`)
+- Completing BLOWBAGETS pre-trip inspection before operating vehicle: `dsaf-111`, `fc-dsaf-025`, `gl-dsaf-017`
+- Meaning of 'S' (Self) in BLOWBAGETS: `dsaf-112`, `lt-dsaf-021`
+- Thorough pre-trip check before long trip to avoid breakdown: `dsaf-113`
+- Proactive vs. corrective maintenance: `dsaf-114`, `gl-dsaf-019`
+- Low/leaking brake fluid as direct crash cause: `dsaf-115`
+- Main steering system components (tie rod, steering box, pump, linkages): `dsaf-116`
+- Cold coolant reservoir check between lower and upper marks, no overfill: `dsaf-117`, `fc-dsaf-028`, `gl-dsaf-020`, `lt-dsaf-024`
+- Usual causes of flat tires (improper inflation, overloading, tread wear): `dsaf-118`, `fc-dsaf-027`
+- Checking tire pressure when cold: `dsaf-119`, `fc-dsaf-027`, `lt-dsaf-022`
+- Outer front-tire wear = advanced toe-in (needs alignment): `dsaf-120`, `fc-dsaf-029`
+- Using brand-new tires within 5 years of manufacture date: `dsaf-121`
+- Motorcycle tube-tire valve tilt = low pressure (deflate, roll back to align, reinflate): `dsaf-122`
+- Battery explosion cause (overcharging drained battery): `dsaf-123`
+- Tachometer measures engine RPM: `dsaf-124`, `gl-dsaf-018`, `lt-dsaf-025`
+- Electrical safety (no water on dashboard, no substandard/spaghetti wiring): `dsaf-125`
+- Checking motorcycle engine oil regularly for roadworthiness: `dsaf-126`
+- Smoke emission colors (blue = oil, white = coolant/fuel, black = excess fuel): `dsaf-127`, `fc-dsaf-026`, `lt-dsaf-023`
+- Reducing air pollution and fuel waste via maintenance and smooth driving: `dsaf-128`
+- Starting gear position (Neutral for manual, Park for automatic): `dsaf-129`
+- Extra motorcycle pre-ride checks (cables, throttle, drive chain/belt): `dsaf-130`
