@@ -19,6 +19,7 @@ import { Question, SubjectCode } from '../types';
 import subjectsData from '../data/subjects.json';
 
 import { CSE_ESTIMATE_NOTE } from '../lib/civilService';
+import { DL_ESTIMATE_NOTE } from '../lib/driversLicense';
 import { subtestScores } from '../lib/civilServiceBoards';
 import { SubtestBreakdown } from '../components/quiz/SubtestBreakdown';
 import { getPool, subjectOf } from '../data/questionBank';
@@ -44,7 +45,7 @@ export const MockExam: React.FC = () => {
         <UpgradePrompt
           variant="modal"
           title="Free mock exam used"
-          message={`Free accounts include ${mockLimit} full mock board exam — unlock unlimited mock exams with Pro.`}
+          message={`Free accounts include ${mockLimit} full mock ${track.id === 'dl' ? 'exam' : 'board exam'} — unlock unlimited mock exams with Pro.`}
         />
       </PageWrapper>
     );
@@ -73,7 +74,7 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
       >
         <ArrowLeft className="w-4 h-4" /> Back
       </button>
-      <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">Mock Board Exam</h1>
+      <h1 className="font-display font-bold text-2xl text-slate-900 dark:text-slate-50">{track.id === 'dl' ? 'Mock Exam' : 'Mock Board Exam'}</h1>
       <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
         {track.mock.paperMinutes ? (
           <>
@@ -267,7 +268,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
         {mock.sections && (
           <SubtestBreakdown
             parts={subtestScores(examQuestions, (q, i) => isCorrectAnswer(q, selectedAnswers[i]))}
-            note={CSE_ESTIMATE_NOTE}
+            note={track.id === 'dl' ? DL_ESTIMATE_NOTE : CSE_ESTIMATE_NOTE}
           />
         )}
         </>
