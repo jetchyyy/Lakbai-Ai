@@ -43,7 +43,9 @@ def emat_389():
 
 
 def emat_390():
-    return 20 / 4
+    h = 6 / 2
+    return h * h - 6 * h + 11
+
 
 
 def emat_391():
@@ -89,9 +91,9 @@ def emat_402():
 
 
 def emat_403():
-    # perpendicular to 3x + 2y = 8 has the form 2x - 3y = k
-    k = 2 * 6 - 3 * -1
-    return k / -3
+    # normals (k, 6) and (2, -3) are perpendicular
+    return 6 * 3 / 2
+
 
 
 def emat_404():
@@ -101,11 +103,14 @@ def emat_404():
 
 
 def emat_405():
-    return abs(4 * 5 + 3 * 2 - 1) / sqrt(4**2 + 3**2)
+    # tangent at (3, 4) is 3x + 4y = 25
+    return 25 / 4
+
 
 
 def emat_406():
-    return -(20 / 2) / 2
+    return dist((1, 2), (9, 8)) - 3
+
 
 
 def emat_407():
@@ -147,8 +152,9 @@ def emat_416():
 
 
 def emat_417():
-    centre = (2 / 2, -4 / 2, 6 / 2)
-    return sqrt(sum(v * v for v in centre) + 11)
+    t = (10 - (1 - 2 + 3)) / (2 + 1 - 1)
+    return 1 + 2 * t
+
 
 
 def emat_419():
@@ -161,12 +167,14 @@ def emat_420():
 
 
 def emat_421():
-    a, b = 8, 6
+    a, b = 24, 10
     return (a + b - sqrt(a * a + b * b)) / 2
 
 
+
 def emat_422():
-    return _shoelace([(1, 1), (7, 2), (6, 8), (2, 6)])
+    return (6 + sqrt(36 - 20)) / 2
+
 
 
 def emat_425():
@@ -240,8 +248,8 @@ def emat_443():
 
 
 def emat_444():
-    people = ['G'] * 6 + ['B'] * 5
-    return sum([people[i] for i in t].count('G') == 2 for t in combinations(range(11), 4))
+    return comb(12, 2) - comb(5, 2) + 1
+
 
 
 def emat_445():
@@ -254,7 +262,8 @@ def emat_446():
 
 
 def emat_447():
-    return 0.6 * 0.3 + 0.4 * 0.7
+    return (0.8 - 0.5) / (1 - 0.5)
+
 
 
 def emat_448():
@@ -293,13 +302,15 @@ def emat_456():
 
 
 def emat_457():
-    draws = list(combinations('RRRRRBBB', 3))
-    return sum(d.count('R') >= 2 for d in draws) / len(draws)
+    red = 3 / 5 * 3 / 5
+    return red / (red + 2 / 5 * 2 / 5)
+
 
 
 def emat_458():
-    # enumerate pass/fail of six units
-    return sum(0.1 ** sum(t) * 0.9 ** (6 - sum(t)) for t in product((0, 1), repeat=6) if sum(t) == 3 and t[-1])
+    s = [a + b for a, b in product(range(1, 7), repeat=2)]
+    return s.count(5) / (s.count(5) + s.count(7))
+
 
 
 def emat_459():
@@ -339,12 +350,15 @@ def emat_466():
 
 
 def emat_470():
-    return (60 * 70 + 40 * 90) / 100
+    x = sorted([4, 21, 23, 24, 25, 27, 58])[1:-1]
+    return sum(x) / len(x)
+
 
 
 def emat_471():
-    q1, q3 = 20, 32
-    return q3 + 1.5 * (q3 - q1)
+    x = [0] * 10 + [1] * 15 + [2] * 20 + [3] * 5
+    return (x[24] + x[25]) / 2
+
 
 
 def emat_472():
@@ -352,7 +366,8 @@ def emat_472():
 
 
 def emat_473():
-    return 20 - (3 * 4 + 5)
+    return (sqrt(1.21 * 1.44) - 1) * 100
+
 
 
 def emat_474():
@@ -365,8 +380,8 @@ def emat_475():
 
 
 def emat_477():
-    z = (8.7 - 9.0) / 0.20
-    return 0.5 * (1 - erf(z / sqrt(2)))
+    return (235 - 232) / (235 - 225)
+
 
 
 def emat_478():
