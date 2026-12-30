@@ -25,6 +25,8 @@ import { markTopicPracticed } from '../lib/studyPlanStore';
 import { useTrack, type Track } from '../lib/tracks';
 import { shuffleArray } from '../lib/utils';
 import type { Bookmark, Question, QuizSession } from '../types';
+import type { Figure } from '../types/figure';
+import { FigureView } from '../components/figures/LazyFigure';
 
 interface ReviewCard {
   id: string;
@@ -33,6 +35,7 @@ interface ReviewCard {
   answer: string;
   detail?: string;
   math?: boolean;
+  figure?: Figure;
 }
 type Item = { kind: 'question'; fresh: boolean; q: Question } | { kind: 'card'; card: ReviewCard };
 
@@ -61,7 +64,7 @@ async function buildSession(track: Track): Promise<Item[]> {
   prepareReview(track.subjects);
   const cards = new Map<string, ReviewCard>();
   for (const g of glossaryOf(track.subjects)) cards.set(g.id, { id: g.id, subject: g.subjectCode, prompt: g.clue, answer: g.answer, detail: g.meaning, math: g.math });
-  for (const f of flashcardsOf(track.subjects)) cards.set(f.id, { id: f.id, subject: f.subjectCode, prompt: f.question, answer: f.answer, math: f.math });
+  for (const f of flashcardsOf(track.subjects)) cards.set(f.id, { id: f.id, subject: f.subjectCode, prompt: f.question, answer: f.answer, math: f.math, figure: f.figure });
 
   const resolve = (id: string): Item | null => {
     if (isCardId(id)) {
@@ -277,6 +280,7 @@ const Session: React.FC<{ items: Item[]; track: Track; onMore: () => void }> = (
                 <p className="mt-3 text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-50">
                   <RichText text={item.card.prompt} math={item.card.math} />
                 </p>
+                {item.card.figure && <FigureView figure={item.card.figure} className="mt-3" />}
                 <div className="mt-auto pt-6">
                   {checked ? (
                     <>

@@ -6,6 +6,7 @@ import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { ProgressBar } from '../components/quiz/ProgressBar';
 import { QuestionCard } from '../components/quiz/QuestionCard';
+import { LangToggle } from '../components/common/LangToggle';
 import { HintBar } from '../components/play/HintBar';
 import { UpgradePrompt } from '../components/plan/UpgradePrompt';
 import { useChoiceHints } from '../hooks/useChoiceHints';
@@ -180,6 +181,7 @@ export const Practice: React.FC = () => {
       <div className="max-w-3xl w-full mx-auto space-y-6">
         {/* Progress bar */}
         <ProgressBar current={currentIdx + 1} total={totalQuestions} />
+        <div className="flex justify-end"><LangToggle /></div>
 
         {/* Question Card */}
         <QuestionCard

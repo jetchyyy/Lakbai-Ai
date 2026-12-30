@@ -5,6 +5,7 @@ import { PageWrapper } from '../components/layout/PageWrapper';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { Flashcard } from '../components/cards/Flashcard';
+import { LangToggle } from '../components/common/LangToggle';
 import { flashcardsOf, useContentVersion } from '../data/content';
 import { Flashcard as FlashcardType, Bookmark, SubjectCode } from '../types';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -121,7 +122,8 @@ export const Flashcards: React.FC = () => {
         </div>
 
         {/* Shuffle & Actions */}
-        <div className="flex gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <LangToggle />
           <Button variant="secondary" size="sm" onClick={handleShuffle}>
             <Shuffle className="w-4 h-4 mr-1.5" />
             Shuffle Cards

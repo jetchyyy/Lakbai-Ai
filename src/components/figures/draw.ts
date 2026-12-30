@@ -17,7 +17,9 @@ import { drawPhasor } from './Phasor';
 import { drawPlant } from './Plant';
 import { drawPlot } from './Plot';
 import { drawPrescription } from './Prescription';
+import { drawRoad } from './Road';
 import { drawSection } from './Section';
+import { drawSignal } from './Signal';
 import { drawSoil } from './Soil';
 import { drawSurvey } from './Survey';
 import { drawTruss } from './Truss';
@@ -49,6 +51,8 @@ export function draw(s: Sheet, f: Figure) {
     case 'prescription': return drawPrescription(s, f);
     case 'chart': return drawChart(s, f);
     case 'pattern': return drawPattern(s, f);
+    case 'road': return drawRoad(s, f);
+    case 'signal': return drawSignal(s, f);
     case 'picture': return; // an <img>, see FigureView
   }
 }

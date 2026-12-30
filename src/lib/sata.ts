@@ -60,6 +60,7 @@ export function shuffleChoices(q: Question): Question {
   return {
     ...q,
     options: order.map((i) => q.options[i]),
+    ...(q.fil?.options.length === q.options.length ? { fil: { ...q.fil, options: order.map((i) => q.fil!.options[i]) } } : {}),
     answer: select ? select[0] : moved(q.answer),
     ...(select ? { select } : {}),
   };

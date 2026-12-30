@@ -26,6 +26,8 @@ import { situationsOf } from '../data/content';
 import { useTrack } from '../lib/tracks';
 import { QuestionStem } from '../components/quiz/QuestionStem';
 import { RichText } from '../components/common/RichText';
+import { LangToggle } from '../components/common/LangToggle';
+import { localizeQuestion, useContentLang } from '../lib/contentLang';
 
 export const MockExam: React.FC = () => {
   const { isPro, canTakeMock, mockLimit } = useFreeLimits();
@@ -147,6 +149,7 @@ const MockPaperPicker: React.FC<{ papers: Partial<Record<SubjectCode, number>>; 
 
 const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
   const navigate = useNavigate();
+  const lang = useContentLang();
   const [examQuestions, setExamQuestions] = useState<MixedItem[]>([]);
   const [isReady, setIsReady] = useState(false);
   const [isConfirmingSubmit, setIsConfirmingSubmit] = useState(false);
@@ -200,7 +203,7 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
     );
   }
 
-  const currentQuestion = examQuestions[currentIdx];
+  const currentQuestion = localizeQuestion(examQuestions[currentIdx], lang);
   const totalQuestions = examQuestions.length;
   // Item range of the current situation, e.g. items 6-10.
   const situationNo = currentQuestion.situationNo;
@@ -248,7 +251,10 @@ const MockExamSession: React.FC<{ subject?: SubjectCode }> = ({ subject }) => {
         </button>
 
         {!isFinished && (
-          <Timer time={timeLeft} isCountdown={true} totalTime={TIME_LIMIT} />
+          <div className="flex items-center gap-3">
+            <LangToggle />
+            <Timer time={timeLeft} isCountdown={true} totalTime={TIME_LIMIT} />
+          </div>
         )}
       </div>
 

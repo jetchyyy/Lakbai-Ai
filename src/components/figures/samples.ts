@@ -407,4 +407,55 @@ export const SAMPLE_FIGURES: Figure[] = [
       [{ kind: 'line', rotation: 45 }],
     ],
   },
+  {
+    type: 'road', layout: 'cross', lanes: 1, center: 'broken-white', crosswalks: ['S', 'W'], pedestrian: 'S',
+    controls: [{ arm: 'S', kind: 'stop' }, { arm: 'E', kind: 'give-way' }, { arm: 'W', kind: 'red' }, { arm: 'N', kind: 'green' }],
+    vehicles: [
+      { label: 'A', kind: 'car', from: 'S', move: 'left' },
+      { label: 'B', kind: 'jeepney', from: 'E', move: 'straight' },
+      { label: 'C', kind: 'motorcycle', from: 'N', move: 'right' },
+      { label: 'D', kind: 'bus', from: 'W', move: 'straight' },
+    ],
+  },
+  {
+    type: 'road', layout: 'cross', lanes: 2, center: 'double-yellow', yellowBox: true,
+    controls: [{ arm: 'S', kind: 'yellow' }],
+    vehicles: [
+      { label: 'A', kind: 'truck', from: 'S', lane: 2, move: 'straight' },
+      { label: 'B', kind: 'ambulance', from: 'W', move: 'u-turn', at: 'inside' },
+      { label: 'C', kind: 'fire-truck', from: 'N', lane: 1, move: 'left' },
+      { label: 'D', kind: 'police', from: 'E', lane: 2, move: 'right' },
+    ],
+  },
+  {
+    type: 'road', layout: 'straight', center: 'solid-broken-yellow', caption: 'Two-way road',
+    vehicles: [
+      { label: 'A', kind: 'car', from: 'S', move: 'overtake' },
+      { label: 'B', kind: 'truck', from: 'S', move: 'straight' },
+      { label: 'C', kind: 'bicycle', from: 'N', move: 'parked' },
+      { label: 'D', kind: 'motorcycle', from: 'N', move: 'straight' },
+    ],
+  },
+  {
+    type: 'road', layout: 'tee', center: 'solid-white', crosswalks: ['E'], pedestrian: 'E', controls: [{ arm: 'S', kind: 'green' }],
+    vehicles: [
+      { label: 'A', kind: 'bicycle', from: 'S', move: 'right' },
+      { label: 'B', kind: 'car', from: 'E', move: 'straight' },
+    ],
+  },
+  {
+    type: 'road', layout: 'roundabout', controls: [{ arm: 'S', kind: 'give-way' }, { arm: 'W', kind: 'give-way' }],
+    vehicles: [
+      { label: 'A', kind: 'car', from: 'S', move: 'straight' },
+      { label: 'B', kind: 'jeepney', from: 'E', at: 'inside', move: 'right' },
+      { label: 'C', kind: 'bus', from: 'W', move: 'left' },
+    ],
+  },
+  { type: 'signal', shown: { kind: 'light', color: 'red', flashing: true } },
+  { type: 'signal', shown: { kind: 'light', color: 'green', arrow: 'left' } },
+  { type: 'signal', shown: { kind: 'lane', mark: 'red-x' } },
+  { type: 'signal', shown: { kind: 'lane', mark: 'green-arrow' } },
+  { type: 'signal', shown: { kind: 'hand', pose: 'left' } },
+  { type: 'signal', shown: { kind: 'hand', pose: 'right' } },
+  { type: 'signal', shown: { kind: 'hand', pose: 'stop' } },
 ];

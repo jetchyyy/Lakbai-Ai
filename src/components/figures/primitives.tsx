@@ -111,6 +111,12 @@ export class Sheet {
     this.see(pt(x0, y0), pt(x1, y1));
   }
 
+  /** A ready-made SVG element (own colours, rotation) and the box it covers, so the sheet height includes it. */
+  raw(node: React.ReactElement, x0: number, y0: number, x1: number, y1: number) {
+    this.see(pt(x0, y0), pt(x1, y1));
+    this.push(node);
+  }
+
   line(a: Pt, b: Pt, { w = 1.5, dash, className, avoid = true }: LineStyle = {}) {
     this.see(a, b);
     if (avoid) this.segments.push([a, b]);
