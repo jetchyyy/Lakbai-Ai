@@ -5,8 +5,12 @@ import { setContentLang, useContentLang } from '../../lib/contentLang';
 /** English | Filipino switch for study content. Shown only when loaded items have a Filipino version. */
 export const LangToggle: React.FC<{ className?: string }> = ({ className = '' }) => {
   useContentVersion();
+  return hasFilipino() ? <LangSwitch className={className} /> : null;
+};
+
+/** The switch itself, always shown (for places that know their items have a Filipino version). */
+export const LangSwitch: React.FC<{ className?: string }> = ({ className = '' }) => {
   const lang = useContentLang();
-  if (!hasFilipino()) return null;
   return (
     <div role="group" aria-label="Language of the questions" className={`inline-flex shrink-0 rounded-xl border border-slate-200 bg-white p-0.5 text-xs font-bold dark:border-slate-700 dark:bg-slate-900 ${className}`}>
       {([['en', 'EN', 'English'], ['fil', 'FIL', 'Filipino']] as const).map(([code, short, name]) => (

@@ -122,6 +122,8 @@ export interface Features {
   civilService?: boolean;
   /** The Psychometricians (PmLE) track: flag on, early access, or staff. */
   psychometrician?: boolean;
+  /** The Driver's License (LTO exam) track: flag on, early access, or staff. */
+  driversLicense?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */

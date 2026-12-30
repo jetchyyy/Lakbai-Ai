@@ -1,6 +1,6 @@
 /** Waitlists for licenses that aren't live yet. Shared by the app and the Worker. */
 
-export const WAITLIST_LICENSES = ['nursing', 'let', 'civil', 'ree', 'rme', 'mech', 'phle', 'cse', 'pmle'] as const;
+export const WAITLIST_LICENSES = ['nursing', 'let', 'civil', 'ree', 'rme', 'mech', 'phle', 'cse', 'pmle', 'dl'] as const;
 export type WaitlistLicense = (typeof WAITLIST_LICENSES)[number];
 
 export const isWaitlistLicense = (v: unknown): v is WaitlistLicense =>
