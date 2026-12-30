@@ -141,11 +141,13 @@ def emat_502():
 
 
 def emat_503():
-    return _d(lambda t: pi * (12 + 0.5 * t) ** 2, 0)
+    p, q, dp, dq = 50, 800, 2, -30
+    return _d(lambda t: (p + dp * t) * (q + dq * t), 0)
 
 
 def emat_504():
-    return _d(lambda t: sqrt((30 + 6 * t) ** 2 + 40**2), 0)
+    v = 12
+    return _d(lambda t: v / (4 + 0.5 * t), 0)
 
 
 def emat_505():
@@ -181,18 +183,18 @@ def emat_512():
 
 
 def emat_514():
-    f = lambda x: x * x
-    return (1 + _d(f, 0.5) ** 2) ** 1.5 / abs(_d2(f, 0.5))
+    return _d(lambda x: 3 * 2 ** (x * x), 1)
 
 
 def emat_515():
-    volume = lambda h: _int(lambda y: 1.0 * y / 0.8 * 4, 0, h, 10)
-    return 0.06 / _d(volume, 0.5)
+    return _d(lambda t: (60 + 2 * t) ** 2 / (20 + 0.5 * t), 0)
 
 
 def emat_516():
-    cost = lambda r: 2 * pi * r * r + 2 * pi * r * (2000 / (pi * r * r))
-    return _max(lambda r: -cost(r), 1, 40)
+    def cost(a):
+        loss_w = 40 ** 2 * 0.0172 * 200 / a
+        return 150 * a + loss_w * 3000 / 1000 * 12
+    return _max(lambda a: -cost(a), 1, 500)
 
 
 def emat_517():
@@ -230,7 +232,7 @@ def emat_527():
 
 
 def emat_528():
-    return _int(lambda t: 24 + 0.5 * t * t, 0, 6) / 6
+    return _int(lambda x: (x + 1) * (x - 1), 0, 3)
 
 
 def emat_529():
@@ -250,11 +252,11 @@ def emat_534():
 
 
 def emat_535():
-    return _int(lambda x: pi * x * x, 0, 3)
+    return _int(lambda x: 3 * x * x + 2 * x, 0, 4)
 
 
 def emat_536():
-    return _int(lambda x: _int(lambda y: x * y, 0, 2, 20), 0, 3, 20)
+    return _int(lambda x: _int(lambda y: 2 * y, 0, x, 20), 0, 3, 200)
 
 
 def emat_537():
@@ -278,14 +280,11 @@ def emat_541():
 
 
 def emat_542():
-    # washers along y: outer radius 2, inner radius sqrt(y)
-    return _int(lambda y: pi * (4 - y), 0, 4)
+    return _int(lambda x: sin(3 * x) * cos(x), 0, pi / 2)
 
 
 def emat_543():
-    f = lambda x: 2 / 3 * x**1.5
-    n = 20000
-    return sum(sqrt((3 / n) ** 2 + (f(3 * (k + 1) / n) - f(3 * k / n)) ** 2) for k in range(n))
+    return _int(lambda t: 200 * sin(pi * t / 12), 0, 4)
 
 
 def emat_544():
@@ -293,7 +292,8 @@ def emat_544():
 
 
 def emat_545():
-    return _int(lambda t: 100 * sin(t), 0, pi) / (2 * pi)
+    from math import atan
+    return _int(atan, 0, 1)
 
 
 def emat_546():
@@ -309,12 +309,13 @@ def emat_550():
 
 
 def emat_551():
-    return _int(lambda y: 9810 * pi * (y / 2) ** 2 * (4 - y), 0, 4) / 1000
+    def q(t):
+        return 2 + _int(lambda x: 2 * exp(-2 * (x - 1)), 1, t, 400)
+    return _root(lambda t: q(t) - 2.6, 1, 3)
 
 
 def emat_552():
-    # washers along y: from x = 0 to x = sqrt(y), about x = 3
-    return _int(lambda u: pi * (9 - (3 - u) ** 2) * 2 * u, 0, 2)
+    return _int(lambda x: x * x / sqrt(4 - x * x), 0, 1)
 
 
 def emat_553():
@@ -369,12 +370,13 @@ def emat_568():
 
 
 def emat_569():
-    return _rk4(lambda x, y: (x + y) / x, 1, 2, e)
+    return _rk4(lambda x, y: (y * y + 2 * x * y) / (x * x), 1, 1, 1.5)
 
 
 def emat_570():
-    current = lambda t: _rk4(lambda s, i: (20 - 10 * i) / 0.5, 0, 0, t, 400)
-    return 1000 * _root(lambda t: current(t) - 1.5, 0.001, 0.3)
+    def speed(t):
+        return _rk4(lambda x, n: 0.2 * (60 - n), 0, 20, t, 400)
+    return _root(lambda t: speed(t) - 45, 0.1, 30)
 
 
 def emat_571():
@@ -382,16 +384,9 @@ def emat_571():
 
 
 def emat_572():
-    # time between successive downward zero crossings of the simulated response
-    h, t, y, v, hits = 1e-4, 0.0, 1.0, 0.0, []
-    while len(hits) < 2:
-        ym, vm = y + h / 2 * v, v + h / 2 * (-2 * v - 5 * y)
-        new, v = y + h * vm, v + h * (-2 * vm - 5 * ym)
-        t += h
-        if y > 0 >= new:
-            hits.append(t)
-        y = new
-    return hits[1] - hits[0]
+    c2 = 2
+    c1 = (14 - 8 - c2) / 2
+    return _rk4(lambda x, s: [s[1], 6 * x], 0, [2, c1], 1)[0]
 
 
 def emat_573():
