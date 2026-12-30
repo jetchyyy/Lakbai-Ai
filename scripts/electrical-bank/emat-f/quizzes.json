@@ -1,0 +1,682 @@
+[
+  {
+    "id": "emat-481",
+    "question": "Evaluate $\\lim_{x \\to 4} \\dfrac{x^2 - 16}{x - 4}$.",
+    "options": [
+      "$8$",
+      "$0$",
+      "$16$",
+      "$4$"
+    ],
+    "answer": 0,
+    "explanation": "Given: direct substitution gives $0/0$\nFormula: $a^2 - b^2 = (a - b)(a + b)$\nSubstitution: $\\dfrac{(x-4)(x+4)}{x-4} = x + 4$, then put $x = 4$\nAnswer: $8$\n$0$ reads $0/0$ as zero. $4$ puts $x = 4$ into $x$ alone after cancelling and drops the $+4$. $16$ uses only the constant $16$ and never factors.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: limits by factoring",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-482",
+    "question": "$V(t)$ is the volume of water in a tank in litres, with $t$ in minutes. What does $V'(5) = -3$ tell you?",
+    "options": [
+      "The volume fell by 3 L in the first 5 minutes",
+      "The volume is falling at 3 L/min at minute 5",
+      "The tank holds 3 L less at minute 5 than at the start",
+      "The volume fell at an average of 3 L/min for 5 minutes"
+    ],
+    "answer": 1,
+    "explanation": "A derivative is the rate of change at one instant, and the negative sign means the volume is decreasing at $t = 5$.\nA total drop of 3 L and being 3 L below the start both describe a change in volume, which needs $V(5) - V(0)$. An average rate is $[V(5) - V(0)]/5$, not the derivative at one instant.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: meaning of a derivative",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-483",
+    "question": "If $f(x) = 5x^3 - 2x^2 + 7x - 9$, what is $f'(2)$?",
+    "options": [
+      "$37$",
+      "$59$",
+      "$75$",
+      "$52$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $f(x) = 5x^3 - 2x^2 + 7x - 9$\nFormula: $\\dfrac{d}{dx}x^n = nx^{n-1}$; a constant differentiates to zero\nSubstitution: $f'(x) = 15x^2 - 4x + 7 = 60 - 8 + 7$\nAnswer: $f'(2) = 59$\n$37$ is $f(2)$, not the derivative. $52$ drops the derivative of $7x$. $75$ adds the $4x$ term instead of subtracting it.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: power rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-484",
+    "question": "What is the slope of the curve $y = \\sqrt{x}$ at $x = 25$?",
+    "options": [
+      "$2.50$",
+      "$0.200$",
+      "$0.100$",
+      "$5.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = x^{1/2}$\nFormula: $y' = \\tfrac12 x^{-1/2} = \\dfrac{1}{2\\sqrt{x}}$\nSubstitution: $y' = \\dfrac{1}{2(5)}$\nAnswer: $0.100$\n$5.00$ is the height of the curve. $0.200$ leaves out the factor $\\tfrac12$. $2.50$ multiplies by $\\tfrac12$ but does not lower the power.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: power rule with roots",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-485",
+    "question": "If $y = (x^2 + 1)(2x - 5)$, what is $\\dfrac{dy}{dx}$ at $x = 3$?",
+    "options": [
+      "$12$",
+      "$6$",
+      "$26$",
+      "$20$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $u = x^2 + 1$, $v = 2x - 5$\nFormula: $(uv)' = u'v + uv'$\nSubstitution: $u' = 2x = 6$, $v = 1$, $u = 10$, $v' = 2$: $6(1) + 10(2)$\nAnswer: $26$\n$12$ multiplies the two derivatives. $6$ keeps only $u'v$. $20$ keeps only $uv'$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: product rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-486",
+    "question": "If $y = (3x - 5)^4$, what is $\\dfrac{dy}{dx}$ at $x = 2$?",
+    "options": [
+      "$3$",
+      "$1$",
+      "$4$",
+      "$12$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $u = 3x - 5$, so $y = u^4$\nFormula: chain rule $\\dfrac{dy}{dx} = 4u^3 \\dfrac{du}{dx}$\nSubstitution: $u = 1$ at $x = 2$: $4(1)^3(3)$\nAnswer: $12$\n$4$ forgets the inner derivative $3$. $3$ keeps only the inner derivative. $1$ is the value of $y$ itself.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: chain rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-487",
+    "question": "If $y = 4\\sin 3x$ with $x$ in radians, what is the slope of the curve at $x = 0$?",
+    "options": [
+      "$-12$",
+      "$0$",
+      "$12$",
+      "$4$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = 4\\sin 3x$\nFormula: $\\dfrac{d}{dx}\\sin u = \\cos u \\dfrac{du}{dx}$\nSubstitution: $y' = 12\\cos 3x = 12\\cos 0$\nAnswer: $12$\n$4$ forgets the factor $3$ from inside the sine. $0$ keeps $\\sin$ instead of changing it to $\\cos$. $-12$ puts a minus sign on the derivative of sine, which belongs to cosine.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: derivative of sine",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-488",
+    "question": "If $y = \\ln 5x$, what is $\\dfrac{dy}{dx}$ at $x = 4$?",
+    "options": [
+      "$0.250$",
+      "$3.00$",
+      "$0.0500$",
+      "$1.25$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $y = \\ln u$ with $u = 5x$\nFormula: $\\dfrac{dy}{dx} = \\dfrac{u'}{u}$\nSubstitution: $\\dfrac{5}{5x} = \\dfrac{1}{x} = \\dfrac14$\nAnswer: $0.250$\n$0.0500$ is $1/(5x)$ without the inner derivative. $1.25$ is $5/x$, which forgets the $5$ in the denominator. $3.00$ is the value of $\\ln 20$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: derivative of a logarithm",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-489",
+    "question": "If $y = 6e^{0.5x}$, what is $\\dfrac{dy}{dx}$ at $x = 2$?",
+    "options": [
+      "$6.00$",
+      "$8.15$",
+      "$4.95$",
+      "$16.3$"
+    ],
+    "answer": 1,
+    "explanation": "Given: $y = 6e^{0.5x}$\nFormula: $\\dfrac{d}{dx}e^{kx} = ke^{kx}$\nSubstitution: $y' = 6(0.5)e^{0.5(2)} = 3e^1$\nAnswer: $8.15$\n$16.3$ forgets the factor $0.5$. $4.95$ uses $e^{0.5}$ instead of $e^{1}$. $6.00$ treats $e^{0.5x}$ like a power of $x$ and lowers the exponent by one.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: derivative of an exponential",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-490",
+    "question": "If $y = \\dfrac{2x + 3}{x + 1}$, what is $\\dfrac{dy}{dx}$ at $x = 1$?",
+    "options": [
+      "$-0.250$",
+      "$2.00$",
+      "$0.250$",
+      "$-0.500$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $u = 2x + 3$, $v = x + 1$\nFormula: $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$\nSubstitution: $\\dfrac{2(2) - 5(1)}{2^2} = \\dfrac{-1}{4}$\nAnswer: $-0.250$\n$0.250$ reverses the order in the numerator. $2.00$ divides the derivative of the top by that of the bottom. $-0.500$ does not square the denominator.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: quotient rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-491",
+    "question": "A cart moves along a straight track with position $s = t^3 - 6t^2 + 20t$ metres, $t$ in seconds. What is its velocity at $t = 5\\text{ s}$?",
+    "options": [
+      "$75\\text{ m/s}$",
+      "$15\\text{ m/s}$",
+      "$35\\text{ m/s}$",
+      "$18\\text{ m/s}$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $s = t^3 - 6t^2 + 20t$\nFormula: $v = ds/dt = 3t^2 - 12t + 20$\nSubstitution: $3(25) - 12(5) + 20$\nAnswer: $v = 35\\text{ m/s}$\n$75$ is the position at $5\\text{ s}$. $18$ is the acceleration, the second derivative. $15$ is the average velocity $s/t$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: velocity as a derivative",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-492",
+    "question": "Which function needs the chain rule but neither the product rule nor the quotient rule?",
+    "options": [
+      "$y = x \\ln x$",
+      "$y = (x^2 + 4)^7$",
+      "$y = x^2 e^{x}$",
+      "$y = \\dfrac{\\sin x}{x}$"
+    ],
+    "answer": 1,
+    "explanation": "$(x^2 + 4)^7$ is one function inside another, so the chain rule alone works.\n$x^2e^x$ and $x\\ln x$ are products of two functions of $x$, so they need the product rule. $\\sin x / x$ is a ratio of two functions, so it needs the quotient rule.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: choosing a derivative rule",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-493",
+    "question": "What is the slope of the line normal to $y = x^2 - 4x + 7$ at $x = 5$?",
+    "options": [
+      "$0.167$",
+      "$6.00$",
+      "$-0.167$",
+      "$-6.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = x^2 - 4x + 7$\nFormula: tangent slope $m = y'$; normal slope $= -1/m$\nSubstitution: $m = 2x - 4 = 6$, so the normal slope is $-1/6$\nAnswer: $-0.167$\n$6.00$ is the tangent slope. $0.167$ takes the reciprocal but not the negative. $-6.00$ changes the sign but does not take the reciprocal.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: normal line",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-494",
+    "question": "The daily profit from making $x$ rice cakes is $P = 80x - 0.5x^2 - 1000$ pesos. How many rice cakes give the largest profit?",
+    "options": [
+      "$13.7$",
+      "$160$",
+      "$80$",
+      "$40$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $P = 80x - 0.5x^2 - 1000$\nFormula: at a maximum, $dP/dx = 0$\nSubstitution: $80 - x = 0$\nAnswer: $x = 80$ (and $P'' = -1 < 0$, a maximum)\n$40$ divides $80$ by $2$ although $2(0.5) = 1$. $160$ solves $80x = 0.5x^2$, leaving out the derivative. $13.7$ is where the profit is zero, not largest.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: maximum of a function",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-495",
+    "question": "If $z = 3x^2 y + y^3$, what is $\\dfrac{\\partial z}{\\partial y}$ at $(2, 1)$?",
+    "options": [
+      "$13$",
+      "$12$",
+      "$3$",
+      "$15$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $z = 3x^2y + y^3$\nFormula: differentiate with respect to $y$, holding $x$ constant\nSubstitution: $z_y = 3x^2 + 3y^2 = 3(4) + 3(1)$\nAnswer: $15$\n$12$ is $\\partial z/\\partial x$. $13$ is the value of $z$. $3$ drops the term $3x^2y$ as if it were constant in $y$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: partial derivatives",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-496",
+    "question": "Direct substitution into a limit of a quotient gives $\\dfrac{0}{5}$. What follows?",
+    "options": [
+      "The limit equals 5",
+      "The limit equals 0",
+      "The form is indeterminate",
+      "The limit does not exist"
+    ],
+    "answer": 1,
+    "explanation": "Zero divided by a nonzero number is an ordinary value, so the limit is $0$.\nOnly forms such as $0/0$ or $\\infty/\\infty$ are indeterminate. A limit fails to exist here only if the bottom went to zero while the top did not. The $5$ is the denominator, not the result.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: evaluating limits",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-497",
+    "question": "Evaluate $\\lim_{x \\to \\infty} \\dfrac{6x^2 + 5x}{2x^2 - 7}$.",
+    "options": [
+      "$3.00$",
+      "$6.00$",
+      "$-0.714$",
+      "$2.50$"
+    ],
+    "answer": 0,
+    "explanation": "Given: the form is $\\infty/\\infty$\nFormula: divide top and bottom by the highest power, $x^2$\nSubstitution: $\\dfrac{6 + 5/x}{2 - 7/x^2} \\to \\dfrac{6}{2}$\nAnswer: $3.00$\n$2.50$ uses the coefficient of the $x$ term. $-0.714$ divides the last terms, $5$ by $-7$. $6.00$ keeps only the numerator's leading coefficient.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: limits at infinity",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-498",
+    "question": "If $y = x^4 - 3x^2$, what is $\\dfrac{d^2y}{dx^2}$ at $x = 2$?",
+    "options": [
+      "$48$",
+      "$20$",
+      "$42$",
+      "$4$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = x^4 - 3x^2$\nFormula: differentiate twice\nSubstitution: $y' = 4x^3 - 6x$, $y'' = 12x^2 - 6 = 48 - 6$\nAnswer: $42$\n$20$ is the first derivative. $4$ is the value of $y$. $48$ drops the $-6$.",
+    "difficulty": "easy",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: higher derivatives",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-499",
+    "question": "For the curve $x^2 + xy + y^3 = 11$, what is $\\dfrac{dy}{dx}$ at $(1, 2)$?",
+    "options": [
+      "$-0.154$",
+      "$-16.0$",
+      "$-0.308$",
+      "$-0.333$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $x^2 + xy + y^3 = 11$ at $(1, 2)$\nFormula: differentiate each term, with $y$ a function of $x$\nSubstitution: $2x + (y + xy') + 3y^2y' = 0$, so $4 + 13y' = 0$\nAnswer: $y' = -0.308$\n$-0.154$ differentiates $xy$ as $y'$ only, losing the $y$. $-0.333$ drops the $xy'$ part. $-16.0$ differentiates $y^3$ without multiplying by $y'$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: implicit differentiation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-500",
+    "question": "A curve is given by $x = 3\\cos t$ and $y = 5\\sin t$. What is $\\dfrac{dy}{dx}$ at $t = 30^\\circ$?",
+    "options": [
+      "$-0.346$",
+      "$2.89$",
+      "$-2.89$",
+      "$-0.962$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $x = 3\\cos t$, $y = 5\\sin t$\nFormula: $\\dfrac{dy}{dx} = \\dfrac{dy/dt}{dx/dt}$\nSubstitution: $\\dfrac{5\\cos 30^\\circ}{-3\\sin 30^\\circ} = \\dfrac{4.330}{-1.5}$\nAnswer: $-2.89$\n$-0.962$ uses $\\tan t$ where $\\cot t$ belongs. $2.89$ loses the minus sign of the derivative of cosine. $-0.346$ divides $dx/dt$ by $dy/dt$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: parametric differentiation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-501",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{e^{4x} - 1}{\\sin 2x}$.",
+    "options": [
+      "$0.500$",
+      "$1.00$",
+      "$4.00$",
+      "$2.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: substitution gives $0/0$\nFormula: L'Hôpital: differentiate the top and the bottom separately\nSubstitution: $\\dfrac{4e^{4x}}{2\\cos 2x} \\to \\dfrac{4}{2}$\nAnswer: $2.00$\n$0.500$ inverts the ratio. $4.00$ forgets the $2$ from $\\sin 2x$. $1.00$ forgets both inner derivatives.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: L'Hôpital's rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-502",
+    "question": "Evaluate $\\lim_{x \\to 0} \\dfrac{e^{x} - 1 - x}{x^2}$.",
+    "options": [
+      "$0.500$",
+      "$2.00$",
+      "$1.00$",
+      "$0$"
+    ],
+    "answer": 0,
+    "explanation": "Given: substitution gives $0/0$\nFormula: apply L'Hôpital until the form is no longer $0/0$\nSubstitution: $\\dfrac{e^x - 1}{2x}$ is still $0/0$; again: $\\dfrac{e^x}{2}$\nAnswer: $0.500$\n$1.00$ takes the top of the last step and ignores the $2$. $0$ stops at the first step and reads the zero top as the answer. $2.00$ inverts the final ratio.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: repeated L'Hôpital's rule",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-503",
+    "question": "A circular oil spill on a calm pond spreads so that its radius grows at $0.5\\text{ m/s}$. How fast is its area growing when the radius is $12\\text{ m}$?",
+    "options": [
+      "$75.4\\text{ m}^2\\text{/s}$",
+      "$18.8\\text{ m}^2\\text{/s}$",
+      "$452\\text{ m}^2\\text{/s}$",
+      "$37.7\\text{ m}^2\\text{/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $r = 12\\text{ m}$, $dr/dt = 0.5\\text{ m/s}$\nFormula: $A = \\pi r^2$, so $dA/dt = 2\\pi r \\dfrac{dr}{dt}$\nSubstitution: $2\\pi(12)(0.5)$\nAnswer: $37.7\\text{ m}^2\\text{/s}$\n$75.4$ leaves out $dr/dt$. $452$ is the area itself. $18.8$ differentiates $r^2$ as $r$, losing the $2$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: related rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-504",
+    "question": "A drone flies level at a height of $40\\text{ m}$, moving straight away from the point above a surveyor at $6\\text{ m/s}$. How fast is its distance from the surveyor increasing when its horizontal distance is $30\\text{ m}$? Take the surveyor's eye at ground level.",
+    "options": [
+      "$6.00\\text{ m/s}$",
+      "$4.50\\text{ m/s}$",
+      "$4.80\\text{ m/s}$",
+      "$3.60\\text{ m/s}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: height $40\\text{ m}$ (constant), $x = 30\\text{ m}$, $dx/dt = 6\\text{ m/s}$\nFormula: $D^2 = x^2 + 40^2$, so $D\\,D' = x\\,x'$\nSubstitution: $D = 50\\text{ m}$; $D' = \\dfrac{30(6)}{50}$\nAnswer: $3.60\\text{ m/s}$\n$4.80$ uses the height $40$ in place of $x$. $4.50$ divides by the height instead of $D$. $6.00$ assumes the slant distance grows as fast as the drone moves.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: related rates",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-505",
+    "question": "A canteen sells 200 meals a day at ₱60 each. Every ₱2 increase in price loses 4 sales. What price gives the largest daily sales amount?",
+    "options": [
+      "₱80",
+      "₱160",
+      "₱110",
+      "₱100"
+    ],
+    "answer": 0,
+    "explanation": "Given: after $n$ increases, price $= 60 + 2n$, meals $= 200 - 4n$\nFormula: $R = (60 + 2n)(200 - 4n)$; set $dR/dn = 0$\nSubstitution: $R = 12\\,000 + 160n - 8n^2$; $160 - 16n = 0$, so $n = 10$\nAnswer: price $= 60 + 2(10) =$ ₱80\n₱110 drops the $-240n$ term from the product. ₱160 is the price at which sales fall to zero. ₱100 differentiates $-8n^2$ as $-8n$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: optimization",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-506",
+    "question": "At what value of $x$ is the tangent to $y = x^2 - 3x + 2$ parallel to the line $y = 5x - 1$?",
+    "options": [
+      "$1.00$",
+      "$6.00$",
+      "$2.50$",
+      "$4.00$"
+    ],
+    "answer": 3,
+    "explanation": "Given: parallel lines have equal slopes, so the tangent slope is $5$\nFormula: $y' = 2x - 3$\nSubstitution: $2x - 3 = 5$\nAnswer: $x = 4.00$\n$1.00$ moves the $3$ with the wrong sign. $2.50$ drops the $-3$ from the derivative. $6.00$ is the $y$ coordinate of the point, not $x$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: tangent lines",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-507",
+    "question": "A learner finds $f''(c) = 0$. What else is needed to call $x = c$ an inflection point of a smooth curve?",
+    "options": [
+      "$f$ changes sign at $c$",
+      "$f'$ is also zero at $c$",
+      "$f''$ changes sign at $c$",
+      "$f'$ changes sign at $c$"
+    ],
+    "answer": 2,
+    "explanation": "An inflection point is where concavity changes, so $f''$ must change sign.\n$f'(c) = 0$ is not needed: the curve may be sloping there. A sign change of $f$ only means it crosses the $x$-axis. A sign change of $f'$ marks a maximum or minimum. For example, $y = x^4$ has $f''(0) = 0$ but no inflection.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: inflection points",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-508",
+    "question": "If $y = \\sin^3 2x$, what is $\\dfrac{dy}{dx}$ at $x = 15^\\circ$, taking $x$ in radians for the derivative?",
+    "options": [
+      "$1.50$",
+      "$0.650$",
+      "$1.30$",
+      "$4.50$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = (\\sin 2x)^3$, $2x = 30^\\circ$\nFormula: $y' = 3\\sin^2 2x \\cdot \\cos 2x \\cdot 2$\nSubstitution: $3(0.25)(0.8660)(2)$\nAnswer: $1.30$\n$0.650$ forgets the inner $2$. $1.50$ leaves out $\\cos 2x$. $4.50$ differentiates the outer power after the sine, using $3\\cos^2 2x \\cdot 2$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: chain rule with trigonometry",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-509",
+    "question": "What is the local maximum value of $y = x^2 e^{-x}$ for $x > 0$?",
+    "options": [
+      "$4.00$",
+      "$0.368$",
+      "$0.541$",
+      "$2.00$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $y = x^2e^{-x}$\nFormula: product rule, then set $y' = 0$\nSubstitution: $y' = xe^{-x}(2 - x) = 0$ gives $x = 2$; $y = 4e^{-2}$\nAnswer: $0.541$\n$2.00$ is where the maximum occurs, not its value. $0.368$ evaluates at $x = 1$. $4.00$ forgets the factor $e^{-2}$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: maximum of a function",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-510",
+    "question": "Making $x$ units costs $C = 0.02x^2 + 4x + 800$ pesos. What is the lowest possible average cost per unit?",
+    "options": [
+      "₱8.00",
+      "₱14.00",
+      "₱20.00",
+      "₱12.00"
+    ],
+    "answer": 3,
+    "explanation": "Given: average cost $A = C/x = 0.02x + 4 + 800/x$\nFormula: $dA/dx = 0.02 - 800/x^2 = 0$\nSubstitution: $x = \\sqrt{800/0.02} = 200$; $A = 4 + 4 + 4$\nAnswer: ₱12.00\n₱8.00 leaves out the ₱4 per unit term. ₱14.00 evaluates at $x = 100$. ₱20.00 is the marginal cost at $x = 400$.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: minimum average cost",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-511",
+    "question": "A solid cylinder has radius $5\\text{ cm}$ and height $12\\text{ cm}$. Its radius increases by $0.02\\text{ cm}$ while its height decreases by $0.05\\text{ cm}$. Using differentials, what is the change in volume?",
+    "options": [
+      "$11.5\\text{ cm}^3$",
+      "$7.54\\text{ cm}^3$",
+      "$3.61\\text{ cm}^3$",
+      "$-3.93\\text{ cm}^3$"
+    ],
+    "answer": 2,
+    "explanation": "Given: $r = 5$, $h = 12$, $dr = 0.02$, $dh = -0.05\\text{ cm}$\nFormula: $V = \\pi r^2 h$, $dV = 2\\pi rh\\,dr + \\pi r^2\\,dh$\nSubstitution: $\\pi(120)(0.02) - \\pi(25)(0.05)$\nAnswer: $dV = 3.61\\text{ cm}^3$\n$11.5$ adds both effects as if the height also grew. $7.54$ uses only the radius change. $-3.93$ uses only the height change.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: total differential",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-512",
+    "question": "Estimate $\\sin 0.4$ (radians) using the first two nonzero terms of its Maclaurin series.",
+    "options": [
+      "$0.4000$",
+      "$0.4107$",
+      "$0.3680$",
+      "$0.3893$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $x = 0.4$\nFormula: $\\sin x = x - \\dfrac{x^3}{3!} + \\cdots$\nSubstitution: $0.4 - \\dfrac{0.064}{6}$\nAnswer: $0.3893$\n$0.4107$ adds the second term. $0.3680$ divides by $2$ instead of $3!$. $0.4000$ stops after one term.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: series approximation",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-513",
+    "question": "A bus covers $90\\text{ km}$ of an expressway in exactly one hour, moving without jumps in position and with a speed defined at every instant. What does the mean value theorem guarantee?",
+    "options": [
+      "Its top speed on the trip was $90\\text{ km/h}$",
+      "Its speed stayed near $90\\text{ km/h}$ all trip",
+      "At some instant its speed was $90\\text{ km/h}$",
+      "Its speed was $90\\text{ km/h}$ at the halfway time"
+    ],
+    "answer": 2,
+    "explanation": "The theorem says the instantaneous rate equals the average rate, $90\\text{ km/h}$, at least once.\nThe top speed may have been higher, the speed may have varied widely, and the theorem does not say when that instant occurred.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: mean value theorem",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-514",
+    "question": "What is the radius of curvature of $y = x^2$ at $x = 0.5$?",
+    "options": [
+      "$1.41$",
+      "$0.500$",
+      "$1.00$",
+      "$0.707$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $y' = 2x = 1$, $y'' = 2$\nFormula: $\\rho = \\dfrac{[1 + (y')^2]^{3/2}}{|y''|}$\nSubstitution: $\\dfrac{2^{1.5}}{2}$\nAnswer: $1.41$\n$0.707$ is the curvature, the reciprocal. $1.00$ leaves out the power $3/2$. $0.500$ is $1/y''$, which holds only where the slope is zero.",
+    "difficulty": "medium",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: radius of curvature",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-515",
+    "question": "A trough $4\\text{ m}$ long has a vertical cross-section shaped like an inverted triangle (point down), $1\\text{ m}$ wide at the top and $0.8\\text{ m}$ deep. Water enters at $0.06\\text{ m}^3\\text{/min}$. How fast is the level rising when the water is $0.5\\text{ m}$ deep?",
+    "options": [
+      "$0.0480\\text{ m/min}$",
+      "$0.0240\\text{ m/min}$",
+      "$0.0150\\text{ m/min}$",
+      "$0.0120\\text{ m/min}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: width at depth $h$: $w = (1/0.8)h = 1.25h$; $dV/dt = 0.06$\nFormula: $V = \\tfrac12 wh(4) = 2.5h^2$\nSubstitution: $\\dfrac{dV}{dt} = 5h\\dfrac{dh}{dt}$, so $0.06 = 2.5\\,\\dfrac{dh}{dt}$\nAnswer: $0.0240\\text{ m/min}$\n$0.0150$ uses the full top width of $1\\text{ m}$. $0.0480$ halves the volume twice. $0.0120$ leaves out the $\\tfrac12$ of the triangle area.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: related rates in a trough",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-516",
+    "question": "An open-top cylindrical can must hold $2000\\text{ cm}^3$. Its bottom material costs twice as much per $\\text{cm}^2$ as its side material. What radius gives the cheapest can?",
+    "options": [
+      "$6.83\\text{ cm}$",
+      "$8.60\\text{ cm}$",
+      "$5.42\\text{ cm}$",
+      "$13.7\\text{ cm}$"
+    ],
+    "answer": 0,
+    "explanation": "Given: $V = \\pi r^2 h = 2000$; side cost $k$, bottom cost $2k$\nFormula: $C = 2k\\pi r^2 + k(2\\pi rh) = 2k\\pi r^2 + \\dfrac{2kV}{r}$\nSubstitution: $4\\pi r - \\dfrac{2V}{r^2} = 0$, so $r^3 = V/(2\\pi) = 318.3$\nAnswer: $r = 6.83\\text{ cm}$\n$8.60$ gives bottom and side the same price. $5.42$ applies the double price twice. $13.7$ is the height of the best can, not its radius.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: optimization with unequal costs",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-517",
+    "question": "A rectangle has its base on the $x$-axis and its two upper corners on the parabola $y = 12 - x^2$. What is its largest possible area, in square units?",
+    "options": [
+      "$55.4$",
+      "$16.0$",
+      "$29.4$",
+      "$32.0$"
+    ],
+    "answer": 3,
+    "explanation": "Given: upper corners at $(\\pm x, 12 - x^2)$\nFormula: $A = 2x(12 - x^2)$; set $dA/dx = 0$\nSubstitution: $24 - 6x^2 = 0$, so $x = 2$; $A = 4(8)$\nAnswer: $32.0$\n$16.0$ takes the base as $x$ instead of $2x$. $55.4$ is the whole area under the parabola. $29.4$ places the top at half the height, $y = 6$.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: optimization of area",
+    "category": "problem",
+    "math": true
+  },
+  {
+    "id": "emat-518",
+    "question": "At $x = c$, $f' = f'' = f''' = 0$ and the fourth derivative is negative. What does the curve have at $c$?",
+    "options": [
+      "A local minimum",
+      "A local maximum",
+      "No decidable feature",
+      "A horizontal inflection"
+    ],
+    "answer": 1,
+    "explanation": "The first nonzero derivative is of even order, so the point is an extremum, and its negative sign makes it a maximum, as with $y = -x^4$ at $0$.\nA minimum needs a positive fourth derivative. A horizontal inflection needs the first nonzero derivative to be of odd order. The second derivative test is silent here, but higher derivatives still decide.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: higher derivative test",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-519",
+    "question": "Which statement describes $f(x) = |x - 3|$ at $x = 3$?",
+    "options": [
+      "Continuous there but not differentiable",
+      "Neither continuous nor differentiable",
+      "Differentiable there but not continuous",
+      "Differentiable there with a slope of zero"
+    ],
+    "answer": 0,
+    "explanation": "The graph has no break at $3$, but the slope is $-1$ from the left and $+1$ from the right, so there is no derivative.\nA low point is not enough for a zero slope at a sharp corner. The function approaches $f(3) = 0$ from both sides, so it is continuous. Differentiability always implies continuity, so the last statement cannot hold for any function.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: continuity and differentiability",
+    "category": "theory",
+    "math": true
+  },
+  {
+    "id": "emat-520",
+    "question": "A bacterial culture follows $P(t) = \\dfrac{1000}{1 + 9e^{-0.5t}}$ cells, with $t$ in hours. What is the fastest rate at which it grows?",
+    "options": [
+      "$45.0\\text{ cells/h}$",
+      "$125\\text{ cells/h}$",
+      "$250\\text{ cells/h}$",
+      "$500\\text{ cells/h}$"
+    ],
+    "answer": 1,
+    "explanation": "Given: logistic curve with $K = 1000$, $r = 0.5$\nFormula: $\\dfrac{dP}{dt} = rP\\left(1 - \\dfrac{P}{K}\\right)$, largest when $P = K/2$\nSubstitution: $0.5(500)(1 - 0.5)$\nAnswer: $125$ cells per hour\n$250$ is $rK/2$, leaving out the factor $(1 - P/K)$. $45.0$ is the rate at $t = 0$. $500$ is the population when growth is fastest, not the rate.",
+    "difficulty": "hard",
+    "topic": "Differential calculus",
+    "reference": "Differential calculus: maximum growth rate",
+    "category": "problem",
+    "math": true
+  }
+]
