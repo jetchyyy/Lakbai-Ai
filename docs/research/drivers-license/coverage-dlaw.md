@@ -14,7 +14,7 @@ One line per LTO sample / law fact, mapped to `dlaw-a` item ids.
 - Carry license & OR/CR at all times; never lend license; 15-day address notice: dlaw-018, dlaw-019, dlaw-020, dlaw-021, fc-dlaw-008
 - Medical certificate 60-day validity; written next working day vs practical 7 calendar days: dlaw-022, dlaw-023, dlaw-024, lt-dlaw-006
 - Number plates front & rear, no swapping; unsafe vehicle plate surrender / 72-hr suspension: dlaw-025, dlaw-026, dlaw-027
-- License is a privilege not a right; LTO mandate; MVUC (RA 8794); unregistered ₱10k; private for hire: dlaw-028, dlaw-029, dlaw-030, dlaw-031, dlaw-032, dlaw-035, gl-dlaw-001
+- License is a privilege not a right; LTO mandate; MVUC (RA 8794); unregistered ₱10k; private for hire; expired license cannot be used (RA 4136 Sec. 19, dlaw-035): dlaw-028, dlaw-029, dlaw-030, dlaw-031, dlaw-032, dlaw-035, gl-dlaw-001
 - Demerit points (5/3/1, double for PUV, 40 = 2-yr revocation, reset on renewal, 10+ DEP+exam, 3/6/12-mo code ban, SP 5 pts): dlaw-036, dlaw-037, dlaw-038, dlaw-039, dlaw-040, dlaw-041, dlaw-042, fc-dlaw-010, fc-dlaw-011, gl-dlaw-006, gl-dlaw-008, lt-dlaw-008, lt-dlaw-010, lt-dlaw-013
 - 2026 no on-the-spot confiscation, 15 working days settle / 30-day suspension, 5-day written contest, rights of driver, no negotiation: dlaw-043, dlaw-044, dlaw-045, dlaw-046, fc-dlaw-012, gl-dlaw-009, gl-dlaw-010, lt-dlaw-009
 - No valid license ₱3k + 1-yr ban vs not carrying ₱1k; DTS ₱1k; illegal modification (blinking brake lights): dlaw-047, dlaw-048, dlaw-053, dlaw-055, fc-dlaw-013
