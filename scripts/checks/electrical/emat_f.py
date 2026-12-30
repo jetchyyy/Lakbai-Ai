@@ -1,5 +1,5 @@
 """Answer checks for EMAT part F (emat-481 to emat-580)."""
-from math import atan, cos, e, exp, log, pi, radians, sin, sqrt
+from math import asin, cos, e, exp, log, pi, radians, sin, sqrt, tan
 
 
 def _d(f, x, h=1e-5):
@@ -149,8 +149,9 @@ def emat_504():
 
 
 def emat_505():
-    n = _max(lambda n: (60 + 2 * n) * (200 - 4 * n), 0, 50)
-    return 60 + 2 * n
+    s = lambda t: t**3 - 9 * t**2 + 24 * t
+    second_stop = _root(lambda t: _d(s, t), 3, 8)
+    return _d2(s, second_stop)
 
 
 def emat_506():
@@ -162,13 +163,12 @@ def emat_508():
 
 
 def emat_509():
-    f = lambda x: x * x * exp(-x)
-    return f(_max(f, 0.5, 6))
+    return _d(lambda x: asin(2 * x), 0.3)
 
 
 def emat_510():
-    a = lambda x: (0.02 * x * x + 4 * x + 800) / x
-    return a(_max(lambda x: -a(x), 1, 2000))
+    f = lambda x: x / tan(3 * x)
+    return (f(1e-6) + f(-1e-6)) / 2
 
 
 def emat_511():
@@ -196,8 +196,8 @@ def emat_516():
 
 
 def emat_517():
-    area = lambda x: 2 * x * (12 - x * x)
-    return area(_max(area, 0, sqrt(12)))
+    slope = lambda x: _d(lambda u: u / (u * u + 4), x)
+    return slope(_max(lambda x: -slope(x), 1, 10))
 
 
 def emat_520():
@@ -319,3 +319,104 @@ def emat_552():
 
 def emat_553():
     return _int(lambda x: _int(lambda y: exp(-(x * x + y * y)), 0, sqrt(1 - x * x), 200), 0, 1, 4000)
+
+
+def emat_557():
+    return _rk4(lambda x, y: 3 * x * x, 1, 4, 2)
+
+
+def emat_558():
+    return _rk4(lambda t, y: 0.2 * y, 0, 50, 5)
+
+
+def emat_559():
+    return _rk4(lambda x, y: 2 * y / x, 3, 36, 5)
+
+
+def emat_561():
+    return exp(_int(lambda x: 3 / x, 1, 2))
+
+
+def emat_562():
+    return _rk4(lambda t, y: 6 - 2 * y, 0, 0, 1)
+
+
+def emat_563():
+    return _rk4(lambda t, n: -log(2) / 6 * n, 0, 80, 15)
+
+
+def emat_564():
+    f = lambda r: r * r - 7 * r + 10
+    return _root(f, 3.5, 20)
+
+
+def _second(acc, y0, v0, t1):
+    """y(t1) for y'' = acc(t, y, y')."""
+    return _rk4(lambda t, s: [s[1], acc(t, s[0], s[1])], 0, [y0, v0], t1)[0]
+
+
+def emat_565():
+    return _second(lambda t, y, v: -16 * y, 3, 0, pi / 12)
+
+
+def emat_567():
+    return _rk4(lambda x, y: y * cos(x), 0, 2, pi / 2)
+
+
+def emat_568():
+    # line integral of M dx + N dy from (0,0): along x with y = 0, then up x = 1
+    return _int(lambda x: 2 * x * 0 + 3, 0, 1) + _int(lambda y: 1 + 4 * y, 0, 2)
+
+
+def emat_569():
+    return _rk4(lambda x, y: (x + y) / x, 1, 2, e)
+
+
+def emat_570():
+    current = lambda t: _rk4(lambda s, i: (20 - 10 * i) / 0.5, 0, 0, t, 400)
+    return 1000 * _root(lambda t: current(t) - 1.5, 0.001, 0.3)
+
+
+def emat_571():
+    return _rk4(lambda t, v: 9.81 - 0.5 * v, 0, 0, 2)
+
+
+def emat_572():
+    # time between successive downward zero crossings of the simulated response
+    h, t, y, v, hits = 1e-4, 0.0, 1.0, 0.0, []
+    while len(hits) < 2:
+        ym, vm = y + h / 2 * v, v + h / 2 * (-2 * v - 5 * y)
+        new, v = y + h * vm, v + h * (-2 * vm - 5 * ym)
+        t += h
+        if y > 0 >= new:
+            hits.append(t)
+        y = new
+    return hits[1] - hits[0]
+
+
+def emat_573():
+    left = lambda a: _d2(lambda x: a * exp(x), 0) + 3 * _d(lambda x: a * exp(x), 0) + 2 * a
+    return _root(lambda a: left(a) - 12, 0, 100)
+
+
+def emat_575():
+    return _int(lambda t: (3 * t * t + 4) * exp(-2 * t), 0, 40, 20000)
+
+
+def emat_576():
+    y = lambda t: _rk4(lambda s, v: 6 - 3 * v, 0, 5, t, 40) if t else 5
+    # transform of the numerical solution up to t = 6, plus the steady value 2 beyond it
+    return _int(lambda t: y(t) * exp(-2 * t), 0, 6, 600) + 2 * exp(-12) / 2
+
+
+def emat_577():
+    v2 = _rk4(lambda t, v: 5 - 0.5 * v, 0, 0, 2)
+    return _rk4(lambda t, v: -0.5 * v, 2, v2, 4)
+
+
+def emat_578():
+    return _second(lambda t, y, v: 3 * sin(t) - 4 * y, 0, 0, pi / 4)
+
+
+def emat_580():
+    return _rk4(lambda x, s: [s[1], (3 * x * s[1] - 4 * s[0]) / x**2], 1, [2, 5], 3)[0]
