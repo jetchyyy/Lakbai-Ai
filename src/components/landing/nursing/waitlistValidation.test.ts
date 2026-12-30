@@ -131,4 +131,9 @@ describe('formatWaitlistError', () => {
     expect(validateWaitlistForm({ ...base, examMonth: '2027-08' }, 'pmle')).toMatchObject({ ok: true, body: { license: 'pmle' } });
     expect(validateWaitlistForm({ ...base, examMonth: '2027-02' }, 'pmle')).toMatchObject({ ok: false, field: 'examMonth' });
   });
+
+  it('takes any month for the driver\'s license waitlist', () => {
+    expect(validateWaitlistForm({ ...base, examMonth: '2027-02' }, 'dl')).toMatchObject({ ok: true, body: { license: 'dl' } });
+    expect(validateWaitlistForm(base, 'dl').ok).toBe(true);
+  });
 });

@@ -70,6 +70,11 @@ const LICENSE_COPY: Record<
     short: 'PmLE',
     schoolPlaceholder: 'e.g. UP Diliman, DLSU',
   },
+  dl: {
+    name: "Driver's License",
+    short: 'LTO Exam',
+    schoolPlaceholder: 'e.g. your driving school',
+  },
   cse: {
     name: 'Civil Service Exam',
     short: 'CSE',

@@ -17,6 +17,7 @@ import { NotificationSettings } from '../components/settings/NotificationSetting
 import { TrackSetting } from '../components/settings/TrackSetting';
 import { LetMajorSetting } from '../components/settings/LetMajorSetting';
 import { CseLevelSetting } from '../components/settings/CseLevelSetting';
+import { DlLevelSetting } from '../components/settings/DlLevelSetting';
 import { useTheme } from '../hooks/useTheme';
 import { useMotionLevel } from '../hooks/useMotionLevel';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -127,6 +128,7 @@ export const Settings: React.FC = () => {
         <TrackSetting />
         <LetMajorSetting />
         <CseLevelSetting />
+        <DlLevelSetting />
         
         {/* Appearance Settings */}
         <Card className="p-6">

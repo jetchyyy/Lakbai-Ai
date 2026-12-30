@@ -16,5 +16,6 @@ export function taglineFor(track: { id: TrackId; short: string }): string {
   if (track.id === 'rme') return 'Engineering · RMELE';
   if (track.id === 'mech') return 'Engineering · MELE';
   if (track.id === 'cse') return 'Government · CSE';
+  if (track.id === 'dl') return 'Driving · LTO Exam';
   return `${track.short} Reviewer`;
 }

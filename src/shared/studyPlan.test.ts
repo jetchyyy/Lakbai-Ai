@@ -443,3 +443,37 @@ describe('rescheduleMissed review tasks', () => {
     expect(out.days[2].tasks.map((t) => t.id)).toEqual(['t-FAR-0', undefined]);
   });
 });
+
+describe("self plan for a Driver's License exam 1 to 30 days away", () => {
+  const today = '2026-12-30';
+  const addDays = (_ymd: string, n: number) => new Date(Date.UTC(2026, 11, 30 + n)).toISOString().slice(0, 10);
+  const topics = (n: number) => Array.from({ length: n }, (_, i) => ({ subject: (['DSGN', 'DRUL', 'DLAW', 'DSAF'] as const)[i % 4], topic: `Topic ${i + 1}` }));
+
+  it('builds a plan for every length from 1 to 30 days, with at least one topic day and every topic planned', () => {
+    for (let days = 1; days <= 30; days++) {
+      const input: SelfPlanInput = { track: 'dl', startDate: today, examDate: addDays(today, days), topics: topics(6) };
+      const summary = summarizeSelfPlan(input, today);
+      expect(summary.error, `${days} days`).toBeNull();
+      expect(summary.studyDays, `${days} days`).toBe(days);
+      expect(summary.topicDays, `${days} days`).toBeGreaterThanOrEqual(1);
+      expect(summary.topicDays + summary.reviewDays, `${days} days`).toBe(days);
+      const plan = buildSelfPlan(input, today);
+      expect(plan, `${days} days`).not.toBeNull();
+      expect(plan!.days).toHaveLength(days);
+      const planned = plan!.days.flatMap((d) => d.tasks).filter((t) => t.kind === 'topic' && !t.id?.startsWith('r-'));
+      expect(planned.length, `${days} days`).toBe(6);
+      expect(plan!.days.every((d) => d.tasks.length > 0), `${days} days`).toBe(true);
+    }
+  });
+
+  it('a one-day plan is all topics and no review; review days start once there are 4 days', () => {
+    expect(summarizeSelfPlan({ track: 'dl', startDate: today, examDate: addDays(today, 1), topics: topics(3) }, today)).toMatchObject({ studyDays: 1, topicDays: 1, reviewDays: 0, maxPerDay: 3 });
+    expect(summarizeSelfPlan({ track: 'dl', startDate: today, examDate: addDays(today, 3), topics: topics(3) }, today).reviewDays).toBe(0);
+    expect(summarizeSelfPlan({ track: 'dl', startDate: today, examDate: addDays(today, 4), topics: topics(3) }, today).reviewDays).toBe(1);
+  });
+
+  it('refuses an exam date that is today or earlier', () => {
+    expect(summarizeSelfPlan({ track: 'dl', startDate: today, examDate: today, topics: topics(3) }, today).error).not.toBeNull();
+    expect(buildSelfPlan({ track: 'dl', startDate: today, examDate: today, topics: topics(3) }, today)).toBeNull();
+  });
+});

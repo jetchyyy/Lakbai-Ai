@@ -123,7 +123,7 @@ export const OdyChat: React.FC = () => {
     const snapshot = buildOdySnapshot({
       track: track.id,
       subjects: track.subjects,
-      examMonth: profile?.targetExam,
+      examMonth: profile?.targetExam?.slice(0, 7), // a Driver's License date (2027-05-14) counts as its month
     });
 
     const body: OdyChatBody = {

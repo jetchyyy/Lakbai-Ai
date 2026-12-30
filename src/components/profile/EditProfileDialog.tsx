@@ -1,13 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { Button } from '../common/Button';
+import { DlExamDate } from '../common/DlExamDate';
+import { isValidDlDate } from '../../lib/driversLicense';
 import { inputClass } from '../auth/styles';
 import { api, ApiError } from '../../lib/api';
 import { useSession } from '../../lib/auth';
 import { DEFAULT_DAILY_QUESTIONS, nextCseSittings, nextEngineeringSittings, nextLetSittings, nextMonths, nextPharmacySittings, nextPsychometricianSittings, nextSittings, useProfile, type Profile, type ReviewerStatus } from '../../lib/profile';
 import { toApiProfile } from '../../lib/sync';
 import { useTrack } from '../../lib/tracks';
-import { isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack } from '../../shared/sync-keys';
+import { isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack, isDrivingTrack } from '../../shared/sync-keys';
 
 const label = 'block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5';
 
@@ -22,11 +24,16 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
   const teaching = isTeachingTrack(track.id);
   const engineering = isEngineeringTrack(track.id);
   const government = isGovernmentTrack(track.id);
+  const driving = isDrivingTrack(track.id);
 
   const [firstName, setFirstName] = useState(session?.name ?? '');
-  const [status, setStatus] = useState<ReviewerStatus>(profile?.status ?? 'first-taker');
+  const [status, setStatus] = useState<ReviewerStatus>(driving && profile?.status === 'student' ? 'first-taker' : (profile?.status ?? 'first-taker'));
   const [yearLevel, setYearLevel] = useState<number | undefined>(profile?.yearLevel);
-  const [targetExam, setTargetExam] = useState(profile?.targetExam ?? 'unsure');
+  const [targetExam, setTargetExam] = useState(() => {
+    const saved = profile?.targetExam ?? 'unsure';
+    // Driver's License: a date that has passed (or an old sitting month) becomes "Not booked yet".
+    return driving && saved !== 'unsure' && !isValidDlDate(saved) ? 'unsure' : saved;
+  });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -115,7 +122,7 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
         <div>
           <label htmlFor="ep-status" className={label}>Where you are</label>
           <select id="ep-status" className={inputClass} value={status} onChange={(e) => setStatus(e.target.value as ReviewerStatus)}>
-            <option value="student">{nursing ? 'Nursing student' : pharmacy ? 'Pharmacy student' : psychology ? 'Psychology student' : teaching ? 'Education student' : engineering ? 'Engineering student' : government ? 'College student' : 'BSA student'}</option>
+            {!driving && <option value="student">{nursing ? 'Nursing student' : pharmacy ? 'Pharmacy student' : psychology ? 'Psychology student' : teaching ? 'Education student' : engineering ? 'Engineering student' : government ? 'College student' : 'BSA student'}</option>}
             <option value="first-taker">First-time taker</option>
             <option value="retaker">Retaker</option>
             <option value="working">Working while reviewing</option>
@@ -134,14 +141,18 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
           </div>
         )}
 
-        <div>
-          <label htmlFor="ep-exam" className={label}>When you&rsquo;re taking the {track.short}</label>
-          <select id="ep-exam" className={inputClass} value={targetExam} onChange={(e) => setTargetExam(e.target.value)}>
-            {exams.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
-        </div>
+        {driving ? (
+          <DlExamDate id="ep-exam" value={targetExam} onChange={setTargetExam} />
+        ) : (
+          <div>
+            <label htmlFor="ep-exam" className={label}>When you&rsquo;re taking the {track.short}</label>
+            <select id="ep-exam" className={inputClass} value={targetExam} onChange={(e) => setTargetExam(e.target.value)}>
+              {exams.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <p className="text-xs text-slate-500 dark:text-slate-400">To change your license, go to Settings.</p>
         {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}

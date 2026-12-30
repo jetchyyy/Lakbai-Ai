@@ -30,10 +30,10 @@ function readArray(storage: Storage, key: string): unknown[] {
 /** The track saved in the device profile (CPA when none). */
 function trackFromStorage(storage: Storage) {
   try {
-    const saved = JSON.parse(storage.getItem('cpa-profile') ?? 'null') as { track?: string; cseLevel?: 'prof' | 'sub' } | null;
+    const saved = JSON.parse(storage.getItem('cpa-profile') ?? 'null') as { track?: string; cseLevel?: 'prof' | 'sub'; dlLevel?: 'nonpro' | 'pro' } | null;
     const track = trackOf(saved?.track);
-    // Civil Service: missions only ask for the subtests of the person's level.
-    return track.id === 'cse' ? trackForProfile(track, null, saved?.cseLevel) : track;
+    // Civil Service and Driver's License: missions only ask for the subjects of the person's level.
+    return track.id === 'cse' || track.id === 'dl' ? trackForProfile(track, null, saved?.cseLevel, saved?.dlLevel) : track;
   } catch {
     return trackOf(null);
   }

@@ -9,7 +9,7 @@
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
 import { createClient, type EmailOtpType, type SupabaseClient, type User } from '@supabase/supabase-js';
 import { FEEDBACK_GROUPS, FEEDBACK_SHORT, feedbackRole, isFeedbackGroup, isFeedbackTopic } from '../src/shared/feedback';
-import { CSE_LEVELS, isSyncedKey, LET_MAJORS, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type Features, type MeResponse, type Role, type TrackId } from '../src/shared/sync-keys';
+import { CSE_LEVELS, DL_LEVELS, isSyncedKey, LET_MAJORS, STATUSES, SUBJECTS, TRACKS, type ApiProfile, type Features, type MeResponse, type Role, type TrackId } from '../src/shared/sync-keys';
 import type { SubjectCode } from '../src/types';
 import {
   extendProUntil,
@@ -245,6 +245,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         daily_questions: p.dailyQuestions,
         ...(p.track === 'let' ? { let_major: p.letMajor ?? null } : {}),
         ...(p.track === 'cse' ? { cse_level: p.cseLevel ?? 'prof' } : {}),
+        ...(p.track === 'dl' ? { dl_level: p.dlLevel ?? 'nonpro' } : {}),
         terms_accepted: true,
         // The database trigger links the new account to the inviter.
         referral_code: typeof b.referralCode === 'string' && REFERRAL_CODE_RE.test(b.referralCode.trim()) ? b.referralCode.trim().toUpperCase() : undefined,
@@ -372,6 +373,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
       };
       if (p.track === 'let') row.let_major = p.letMajor ?? null;
       if (p.track === 'cse') row.cse_level = p.cseLevel ?? 'prof';
+      if (p.track === 'dl') row.dl_level = p.dlLevel ?? 'nonpro';
       if (p.firstName) row.first_name = p.firstName;
       if (b.acceptTerms === true) row.terms_accepted_at = new Date().toISOString();
       const { data, error } = await sb.from('profiles').update(row).eq('id', user.id).select('id');
@@ -440,7 +442,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
 
     case 'GET /api/features': {
       // Signed-out pages (landing, sign-up) ask whether gated tracks are open to everyone.
-      const [nursing, nclex, letOpen, civil, electrical, mechanical, pharmacy, civilService, psychometrician] = await Promise.all([
+      const [nursing, nclex, letOpen, civil, electrical, mechanical, pharmacy, civilService, psychometrician, driversLicense] = await Promise.all([
         flagOn(env, 'nursing_enabled'),
         flagOn(env, 'nclex_enabled'),
         flagOn(env, 'let_enabled'),
@@ -450,8 +452,9 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         flagOn(env, 'pharmacy_enabled'),
         flagOn(env, 'civil_service_enabled'),
         flagOn(env, 'psychometrician_enabled'),
+        flagOn(env, 'drivers_license_enabled'),
       ]);
-      return json({ nursing, nclex, let: letOpen, civil, electrical, mechanical, pharmacy, civilService, psychometrician } satisfies Features, 200, 'public, max-age=60');
+      return json({ nursing, nclex, let: letOpen, civil, electrical, mechanical, pharmacy, civilService, psychometrician, driversLicense } satisfies Features, 200, 'public, max-age=60');
     }
 
     case 'GET /api/plans/public': {
@@ -855,7 +858,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
   const user = data.user;
   if (!user) return json({ user: null } satisfies MeResponse);
 
-  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, letOpen, civilOpen, electricalOpen, mechanicalOpen, pharmacyOpen, civilServiceOpen, psychometricianOpen, aiOn, odyChatOn] = await Promise.all([
+  const [profileRes, stateRes, annRes, offerRes, nursingOpen, nclexOpen, letOpen, civilOpen, electricalOpen, mechanicalOpen, pharmacyOpen, civilServiceOpen, psychometricianOpen, driversLicenseOpen, aiOn, odyChatOn] = await Promise.all([
     // select('*') keeps working if the admin migration hasn't been run yet (no role/suspended columns).
     sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
     sb.from('user_state').select('key, data').eq('user_id', user.id),
@@ -870,6 +873,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
     flagOn(env, 'pharmacy_enabled'),
     flagOn(env, 'civil_service_enabled'),
     flagOn(env, 'psychometrician_enabled'),
+    flagOn(env, 'drivers_license_enabled'),
     flagOn(env, 'ai_tutor'),
     flagOn(env, 'ody_chat'),
   ]);
@@ -898,7 +902,9 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
           dailyQuestions: r.daily_questions,
           letMajor: (r.let_major as SubjectCode | null) ?? null,
           cseLevel: (r.cse_level as ApiProfile['cseLevel']) ?? null,
+          dlLevel: (r.dl_level as ApiProfile['dlLevel']) ?? null,
           trackChangedAt: r.track_changed_at ?? null,
+          trackBeforeDl: (r.track_before_dl as ApiProfile['trackBeforeDl']) ?? null,
         }
       : null,
     state: stateRes.data,
@@ -914,6 +920,7 @@ async function me(sb: SupabaseClient, env: Env): Promise<Response> {
       mechanical: mechanicalOpen || (r?.early_access ?? []).includes('mechanical') || r?.role === 'admin' || r?.role === 'viewer',
       pharmacy: pharmacyOpen || (r?.early_access ?? []).includes('pharmacy') || r?.role === 'admin' || r?.role === 'viewer',
       civilService: civilServiceOpen || (r?.early_access ?? []).includes('civil-service') || r?.role === 'admin' || r?.role === 'viewer',
+      driversLicense: driversLicenseOpen || (r?.early_access ?? []).includes('drivers-license') || r?.role === 'admin' || r?.role === 'viewer',
       psychometrician: psychometricianOpen || (r?.early_access ?? []).includes('psychometrician') || r?.role === 'admin' || r?.role === 'viewer',
       aiTutor: aiOn && Boolean(env.ANTHROPIC_API_KEY),
       odyChat: odyChatOn && Boolean(env.ANTHROPIC_API_KEY),
@@ -1110,6 +1117,22 @@ async function adminRoute(request: Request, url: URL, env: Env, sb: SupabaseClie
       const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
       if (error) throw new HttpError(400, error.message);
       await audit(s, psychometrician ? 'user.psychometrician_access_on' : 'user.psychometrician_access_off', id, { track: patch.track ?? cur.track });
+      return json({ ok: true });
+    }
+    if (action === 'drivers-license-access' && method === 'POST') {
+      // Testers: give or take early access to Driver's License (LTO exam); optionally move them onto the track.
+      const { driversLicense, switchToDriversLicense } = await body<{ driversLicense: boolean; switchToDriversLicense?: boolean }>(request);
+      if (typeof driversLicense !== 'boolean') throw new HttpError(400, 'Invalid value.');
+      const { data: cur, error: readErr } = await s.svc.from('profiles').select('early_access, track').eq('id', id).maybeSingle();
+      if (readErr || !cur) throw new HttpError(404, 'User not found.');
+      const others = ((cur.early_access ?? []) as string[]).filter((f) => f !== 'drivers-license');
+      const patch: Record<string, unknown> = { early_access: driversLicense ? [...others, 'drivers-license'] : others };
+      if (driversLicense && switchToDriversLicense) patch.track = 'dl';
+      // Taking access away also moves them off Driver's License (LTO exam), back to CPA.
+      if (!driversLicense && cur.track === 'dl') patch.track = 'cpa';
+      const { error } = await s.svc.from('profiles').update(patch).eq('id', id);
+      if (error) throw new HttpError(400, error.message);
+      await audit(s, driversLicense ? 'user.drivers_license_access_on' : 'user.drivers_license_access_off', id, { track: patch.track ?? cur.track });
       return json({ ok: true });
     }
     if (action === 'civil-service-access' && method === 'POST') {
@@ -2478,6 +2501,23 @@ async function requireUser(sb: SupabaseClient) {
   return data.user;
 }
 
+/**
+ * An exam sitting ("2027-05", "later" or "unsure"). Driver's License has no sittings: people pick
+ * a date (YYYY-MM-DD) from today to one year ahead, or leave it as "unsure" (not booked yet).
+ */
+function validTargetExam(v: unknown, track: ApiProfile['track']): string | null {
+  if (typeof v !== 'string') return null;
+  if (/^(\d{4}-\d{2}|later|unsure)$/.test(v)) return v;
+  if (track === 'dl' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+    const day = Date.parse(`${v}T00:00:00Z`);
+    const now = Date.now();
+    // A day of slack each way for time zones (the app picks dates in the person's local time).
+    const ok = Number.isFinite(day) && new Date(day).toISOString().slice(0, 10) === v && day >= now - 2 * 86_400_000 && day <= now + 367 * 86_400_000;
+    return ok ? v : null;
+  }
+  return null;
+}
+
 /** Keeps only valid profile fields (the database checks them again). */
 function cleanProfile(p: Partial<ApiProfile>): ApiProfile {
   const year = Number(p.yearLevel);
@@ -2488,13 +2528,14 @@ function cleanProfile(p: Partial<ApiProfile>): ApiProfile {
     track,
     status: (STATUSES as readonly string[]).includes(p.status as string) ? (p.status as ApiProfile['status']) : null,
     yearLevel: Number.isInteger(year) && year >= 1 && year <= 5 ? year : null,
-    targetExam: typeof p.targetExam === 'string' && /^(\d{4}-\d{2}|later|unsure)$/.test(p.targetExam) ? p.targetExam : null,
+    targetExam: validTargetExam(p.targetExam, track),
     focusSubjects: Array.isArray(p.focusSubjects) ? p.focusSubjects.filter((s) => (SUBJECTS as readonly string[]).includes(s)) : [],
     dailyQuestions: Number.isInteger(daily) && daily >= 1 && daily <= 500 ? daily : 30,
     letMajor:
       track === 'let' && typeof p.letMajor === 'string' && (LET_MAJORS as readonly string[]).includes(p.letMajor)
         ? (p.letMajor as SubjectCode)
         : null,
+    dlLevel: track === 'dl' ? (DL_LEVELS.find((l) => l === p.dlLevel) ?? 'nonpro') : null,
     cseLevel: track === 'cse' ? (CSE_LEVELS.find((l) => l === p.cseLevel) ?? 'prof') : null,
   };
 }
