@@ -1,6 +1,6 @@
 # Driver's License (`dl`) track: design and plan
 
-Date: 2026-12-30. Status: **draft, waiting for the owner's go-ahead.** Nothing is built. Updated the same day: format and price settled, goal is traffic, public sources checked.
+Date: 2026-12-30. Status: approved 2026-12-30 ("build it", no 40-item pilot), being built. Goal: traffic. Content covers every fact in the LTO manual's own reviewer chapter; facts: `docs/research/drivers-license/facts.md`.
 
 Covers the LTO theoretical (written) exam for the Non-Professional and Professional driver's licenses. It does not teach the practical driving test and does not replace the required driving courses.
 
