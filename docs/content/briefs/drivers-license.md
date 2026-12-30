@@ -21,7 +21,10 @@ Go through every LTO sample question that fits your topics. **Each fact tested t
 - **`fil`** = `{question, options, explanation}`: the same item in natural Filipino as spoken by drivers, options in the same order. Keep usual English road words (stop sign, overtake, U-turn, preno, busina, rotonda, tawiran). Not word for word, not deep Tagalog. Flashcards need `fil: {question, answer}`; true/false needs `fil: {statement, correction}`. Glossary has no `fil`.
 - Short. Questions under 220 characters where possible; options under 90; explanations 2-4 sentences: why the key is right, then why the tempting wrong choice is wrong. Plain words a 17-year-old reads once and understands.
 - **One right answer.** For "what should you do" items, if a second choice can be defended, rewrite it. Never "all of the above".
-- Wrong choices are real driver mistakes or myths, not jokes. Same length and shape as the key.
+- **Wrong choices must tempt a real learner.** Each is something actual drivers do or believe, a near-miss number, the right action at the wrong time or in the wrong order, or the rule for another vehicle, sign or license. Test: could a careful person who never studied pick it? If nobody would, rewrite it. At least two of the three wrong choices must pass this test in every item.
+  - Bad: "Ask passengers to stand in the lane waving handkerchiefs", "Wash the fuse box with soapy water", "Oil locks the brake caliper within seconds".
+  - Good (stalled car that still rolls): "Turn on the hazard lights and stay in the lane", "Place the early warning device before moving the car", "Stop at once and call for a tow".
+- Same length and shape as the key.
 - Never name a choice by letter or position; the app shuffles them.
 - Difficulty for each file: about 35% easy, 45% medium, 20% hard. The real exam is mostly easy and medium.
 - `reference`: what the student can look up, e.g. `RA 4136, Sec. 42(a)`, `RA 10913, Sec. 4`, `LTO Filipino Driver's Manual Vol. 1, p. 109`, `DPWH sign R1-2`. Never an `F` number.
