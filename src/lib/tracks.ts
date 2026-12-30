@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { CSE_EXAM, cseItems, cseLevelOf, cseSubjects } from './civilService';
+import { DL_EXAM, dlItems, dlLevelOf, dlSubjects } from './driversLicense';
 import subjectsData from '../data/subjects.json';
-import { LET_MAJORS, TRACKS as TRACK_IDS, type CseLevel, type TrackId } from '../shared/sync-keys';
+import { LET_MAJORS, TRACKS as TRACK_IDS, type CseLevel, type DlLevel, type TrackId } from '../shared/sync-keys';
 import type { Subject, SubjectCode } from '../types';
 import { useProfile } from './profile';
 import { useSession } from './auth';
@@ -12,9 +13,9 @@ export type { TrackId };
 /** What a user reviews for: the CPA board exam, one technician certification, or the Nursing board exam. */
 export interface Track {
   /** In-app calculator; default 'basic' (the desk type PRC allows for CPALE). */
-  /** 'none': no calculator button (Civil Service). */
+  /** 'none': no calculator button (Civil Service, Driver's License). */
   calculator?: 'basic' | 'scientific' | 'none';
-  /** False when Theory / Problem Solving doesn't fit the exam: every topic is one kind, so the filter would only empty topics (Civil Service). */
+  /** False when Theory / Problem Solving doesn't fit the exam: every topic is one kind, so the filter would only empty topics (Civil Service, Driver's License). */
   splitsQuestionTypes?: false;
   /** Adds complex numbers (j, ∠) to the scientific calculator. */
   complexNumbers?: boolean;
@@ -48,7 +49,7 @@ export interface Track {
      * standalone items drawn across all the track's subjects (NCLEX-RN).
      */
     caseStudies?: number;
-    /** One mixed paper: this many items from each subtest, in this order (Civil Service). */
+    /** One mixed paper: this many items from each subtest, in this order (Civil Service, Driver's License). */
     sections?: Partial<Record<SubjectCode, number>>;
   };
 }
@@ -258,10 +259,22 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
     splitsQuestionTypes: false,
     mock: { items: cseItems('prof'), minutes: CSE_EXAM.levels.prof.minutes, passing: CSE_EXAM.passing, sections: CSE_EXAM.levels.prof.sections },
   },
+  // The LTO written exam: 60 items, 80%. Time and split are our estimate (see lib/driversLicense.ts).
+  // No Mock Boards: the mixed mock exam is its mock. Lists all five subjects; trackForProfile narrows to the level.
+  dl: {
+    id: 'dl',
+    name: "Driver's License",
+    short: 'LTO Exam',
+    issuer: 'Land Transportation Office',
+    subjects: ['DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO'],
+    calculator: 'none',
+    splitsQuestionTypes: false,
+    mock: { items: dlItems('nonpro'), minutes: DL_EXAM.levels.nonpro.minutes, passing: DL_EXAM.passing, sections: DL_EXAM.levels.nonpro.sections },
+  },
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService', pmle: 'psychometrician' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService', pmle: 'psychometrician', dl: 'driversLicense' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));
@@ -318,9 +331,14 @@ const LET_CORE: readonly SubjectCode[] = ['LGE', 'LPE'];
 /**
  * Returns the track tailored to the user's profile. For LET, narrows `subjects`
  * to `['LGE', 'LPE']` plus the chosen Secondary major (if any). For Civil Service,
- * narrows the subtests and the mock numbers to the level (Professional by default).
+ * narrows the subtests and the mock numbers to the level (Professional by default). For Driver's License, the same for Non-Professional (default) or Professional.
  */
-export function trackForProfile(track: Track, letMajor?: SubjectCode | null, cseLevel?: CseLevel | null): Track {
+export function trackForProfile(track: Track, letMajor?: SubjectCode | null, cseLevel?: CseLevel | null, dlLevel?: DlLevel | null): Track {
+  if (track.id === 'dl') {
+    const level = dlLevelOf(dlLevel);
+    const { minutes, sections } = DL_EXAM.levels[level];
+    return { ...track, subjects: dlSubjects(level), mock: { ...track.mock, items: dlItems(level), minutes, sections } };
+  }
   if (track.id === 'cse') {
     const level = cseLevelOf(cseLevel);
     const { minutes, sections } = CSE_EXAM.levels[level];
@@ -337,9 +355,9 @@ export function trackForProfile(track: Track, letMajor?: SubjectCode | null, cse
 /** The signed-in user's track (CPA until they pick another). */
 export function useTrack(): Track {
   const { profile } = useProfile();
-  // Stable between renders: LET and Civil Service build a new object for the major or level, and effects depend on the track.
+  // Stable between renders: LET, Civil Service and Driver's License build a new object for the major or level, and effects depend on the track.
   return useMemo(
-    () => trackForProfile(trackOf(profile?.track), profile?.letMajor, profile?.cseLevel),
-    [profile?.track, profile?.letMajor, profile?.cseLevel],
+    () => trackForProfile(trackOf(profile?.track), profile?.letMajor, profile?.cseLevel, profile?.dlLevel),
+    [profile?.track, profile?.letMajor, profile?.cseLevel, profile?.dlLevel],
   );
 }

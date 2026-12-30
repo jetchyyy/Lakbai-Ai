@@ -1,5 +1,5 @@
 import type { QuestionCategory } from '../types';
-import { isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, type TrackId } from '../shared/sync-keys';
+import { isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, type TrackId } from '../shared/sync-keys';
 
 export type RankId = 'reviewee' | 'staff' | 'senior' | 'manager' | 'partner' | 'cpa';
 
@@ -74,6 +74,16 @@ export const PSYCHOMETRICIAN_RANKS: Rank[] = [
   { id: 'cpa', name: 'Board-Ready RPm', minXp: 12000 },
 ];
 
+/** Driver's License: licence-to-road steps (game ranks, not real LTO classifications). */
+export const DRIVING_RANKS: Rank[] = [
+  { id: 'reviewee', name: 'Reviewee', minXp: 0 },
+  { id: 'staff', name: 'Student Driver', minXp: 500 },
+  { id: 'senior', name: 'Careful Driver', minXp: 1500 },
+  { id: 'manager', name: 'Road-Savvy Driver', minXp: 3500 },
+  { id: 'partner', name: 'Safety Champion', minXp: 7000 },
+  { id: 'cpa', name: 'Exam-Ready Driver', minXp: 12000 },
+];
+
 /** Civil Service: government-service steps (game ranks, not real plantilla positions or salary grades). */
 export const CIVIL_SERVICE_RANKS: Rank[] = [
   { id: 'reviewee', name: 'Reviewee', minXp: 0 },
@@ -86,6 +96,7 @@ export const CIVIL_SERVICE_RANKS: Rank[] = [
 
 export function ranksFor(trackId?: TrackId): Rank[] {
   if (isGovernmentTrack(trackId)) return CIVIL_SERVICE_RANKS;
+  if (isDrivingTrack(trackId)) return DRIVING_RANKS;
   if (trackId === 'ree') return ELECTRICAL_RANKS;
   if (trackId === 'rme') return RME_RANKS;
   if (trackId === 'mech') return MECHANICAL_RANKS;

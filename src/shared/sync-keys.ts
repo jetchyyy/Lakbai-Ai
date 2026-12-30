@@ -51,14 +51,18 @@ export const SUBJECTS = [
   'PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC',
   'VERB', 'NUMA', 'ANLY', 'CLER', 'GINF',
   'DEVP', 'ABNP', 'IOPS', 'PSAS',
+  'DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO',
 ] as const;
 /** Civil Service Exam levels: Professional or Subprofessional. */
 export const CSE_LEVELS = ['prof', 'sub'] as const;
 export type CseLevel = (typeof CSE_LEVELS)[number];
+/** Driver's License levels: Non-Professional or Professional. */
+export const DL_LEVELS = ['nonpro', 'pro'] as const;
+export type DlLevel = (typeof DL_LEVELS)[number];
 /** LET Secondary majors (8 specialization codes). Elementary takers have `letMajor: null`. */
 export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'] as const;
-/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the Pharmacist Licensure Exam (PhLE), the Psychometricians exam (PmLE), the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical), or the Civil Service Exam. */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'phle', 'pmle', 'let', 'civil', 'ree', 'rme', 'mech', 'cse'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the Pharmacist Licensure Exam (PhLE), the Psychometricians exam (PmLE), the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical), the Civil Service Exam, or the LTO Driver's License exam. */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'phle', 'pmle', 'let', 'civil', 'ree', 'rme', 'mech', 'cse', 'dl'] as const;
 export type TrackId = (typeof TRACKS)[number];
 /** Nursing licenses (NLE in the Philippines, NCLEX-RN in the US): no legacy CPA XP, nursing ranks and games. */
 export const NURSING_TRACKS: readonly TrackId[] = ['nle', 'nclex'];
@@ -80,9 +84,12 @@ export const isEngineeringTrack = (id: string | null | undefined): boolean => (E
 /** Government exams (Civil Service): no legacy CPA XP, government-service ranks. */
 export const GOVERNMENT_TRACKS: readonly TrackId[] = ['cse'];
 export const isGovernmentTrack = (id: string | null | undefined): boolean => (GOVERNMENT_TRACKS as readonly string[]).includes(id ?? '');
+/** Driving license (LTO Driver's License exam): no legacy CPA XP, driving ranks. */
+export const DRIVING_TRACKS: readonly TrackId[] = ['dl'];
+export const isDrivingTrack = (id: string | null | undefined): boolean => (DRIVING_TRACKS as readonly string[]).includes(id ?? '');
 /** Licenses that came after per-license XP, so they start clean (no legacy CPA XP or badges). */
 export const isNonAccountingTrack = (id: string | null | undefined): boolean =>
-  isHealthcareTrack(id) || isTeachingTrack(id) || isEngineeringTrack(id) || isGovernmentTrack(id);
+  isHealthcareTrack(id) || isTeachingTrack(id) || isEngineeringTrack(id) || isGovernmentTrack(id) || isDrivingTrack(id);
 export const STATUSES = ['student', 'first-taker', 'retaker', 'working'] as const;
 
 /** Profile as the app sends and receives it over /api. */
@@ -98,8 +105,12 @@ export interface ApiProfile {
   letMajor?: SubjectCode | null;
   /** Civil Service level; null for other tracks. */
   cseLevel?: CseLevel | null;
+  /** Driver's License level; null for other tracks. */
+  dlLevel?: DlLevel | null;
   /** When the license last changed (ISO); switching is allowed again 30 days later. Read-only. */
   trackChangedAt?: string | null;
+  /** The license the person came from when they opened Driver's License (free to go back to). Read-only, set by the database. */
+  trackBeforeDl?: TrackId | null;
 }
 
 /** Features this user (or, signed out, any visitor) can use. */
@@ -122,6 +133,8 @@ export interface Features {
   civilService?: boolean;
   /** The Psychometricians (PmLE) track: flag on, early access, or staff. */
   psychometrician?: boolean;
+  /** The Driver's License (LTO exam) track: flag on, early access, or staff. */
+  driversLicense?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */
@@ -247,4 +260,10 @@ export interface AdminCivilServiceAccessBody {
 export interface AdminPsychometricianAccessBody {
   psychometrician: boolean;
   switchToPsychometrician?: boolean;
+}
+
+/** POST /api/admin/users/:id/drivers-license-access */
+export interface AdminDriversLicenseAccessBody {
+  driversLicense: boolean;
+  switchToDriversLicense?: boolean;
 }

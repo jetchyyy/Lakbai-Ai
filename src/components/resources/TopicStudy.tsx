@@ -35,7 +35,9 @@ type SectionId = (typeof SECTIONS)[number]['id'];
 export const TopicStudy: React.FC = () => {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const scope = useTrack().subjects;
+  const currentTrack = useTrack();
+  const scope = currentTrack.subjects;
+  const trackId = currentTrack.id;
   const contentVersion = useContentVersion();
   const subject = parseSubject(params.get('subject'), scope);
   const topics = topicsFor(subject);
@@ -212,7 +214,7 @@ export const TopicStudy: React.FC = () => {
         <h4 className="mb-1 flex items-center gap-2 font-display font-bold text-base text-slate-800 dark:text-slate-100">
           <GraduationCap className="w-5 h-5 text-blue-600 dark:text-blue-400" aria-hidden /> Explained questions
         </h4>
-        <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">Board-style questions with the answer and the full explanation. Tap one to reveal it.</p>
+        <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">{trackId === 'dl' ? 'Exam-style' : 'Board-style'} questions with the answer and the full explanation. Tap one to reveal it.</p>
         <div className="space-y-2">
           {data.questions.slice(0, workedShown).map((q, i) => (
             <details key={q.id} className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">

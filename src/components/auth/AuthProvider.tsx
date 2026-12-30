@@ -150,7 +150,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       role: me.user.role ?? 'user',
       needsOnboarding: !profile?.status,
       proUntil: me.user.proUntil ?? null,
-      features: { nursing: Boolean(me.features?.nursing), nclex: Boolean(me.features?.nclex), let: Boolean(me.features?.let), civil: Boolean(me.features?.civil), electrical: Boolean(me.features?.electrical), mechanical: Boolean(me.features?.mechanical), pharmacy: Boolean(me.features?.pharmacy), civilService: Boolean(me.features?.civilService), psychometrician: Boolean(me.features?.psychometrician), aiTutor: Boolean(me.features?.aiTutor), odyChat: Boolean(me.features?.odyChat) },
+      features: { nursing: Boolean(me.features?.nursing), nclex: Boolean(me.features?.nclex), let: Boolean(me.features?.let), civil: Boolean(me.features?.civil), electrical: Boolean(me.features?.electrical), mechanical: Boolean(me.features?.mechanical), pharmacy: Boolean(me.features?.pharmacy), civilService: Boolean(me.features?.civilService), psychometrician: Boolean(me.features?.psychometrician), driversLicense: Boolean(me.features?.driversLicense), aiTutor: Boolean(me.features?.aiTutor), odyChat: Boolean(me.features?.odyChat) },
     });
   }, [begin, reset]);
 

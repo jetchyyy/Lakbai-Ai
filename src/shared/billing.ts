@@ -50,6 +50,13 @@ export interface Plan {
   aiMessages: number | null;
 }
 
+/**
+ * The 6-month Season Pass. Driver's License users hide it: they need the exam for days or weeks,
+ * so a whole review season makes no sense there. Prices are unchanged for everyone else.
+ */
+export const isSeasonPlan = (p: Pick<Plan, 'id' | 'kind' | 'durationDays'>): boolean =>
+  p.id === 'season' || (p.kind === 'paid' && p.durationDays === 180);
+
 export interface PaymentMethod {
   id: number;
   label: string;

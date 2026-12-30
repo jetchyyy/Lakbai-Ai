@@ -19,6 +19,7 @@ import {
 } from '../components/plans/billingUi';
 import { api } from '../lib/api';
 import { useSession } from '../lib/auth';
+import { useTrack } from '../lib/tracks';
 import { FIVE_PLAN_GRID, FREE_LIMITS, formatPhp } from '../lib/plan';
 import { proDaysLeft } from '../lib/referral';
 import { cn } from '../lib/utils';
@@ -28,6 +29,7 @@ import {
   PROMO_HASH_RE,
   STUDENT_PLAN_ID,
   SUBSCRIPTION_RETURN_PARAM,
+  isSeasonPlan,
   type Plan,
   type PlansResponse,
   type SubscriptionStateResponse,
@@ -67,6 +69,7 @@ const Plans: React.FC = () => {
   const { hash, search } = useLocation();
   const navigate = useNavigate();
   const { offer, session, setProUntil } = useSession();
+  const track = useTrack();
   const [returnIntent, setReturnIntent] = useState<ReturnIntent | null>(() => readReturnIntent(search));
 
   const load = useCallback((silent = false) => {
@@ -154,7 +157,8 @@ const Plans: React.FC = () => {
   const isPro = daysLeft > 0;
   const canBuyPacks = isPro || session?.role === 'admin';
   const proUntilLabel = formatBillingDate(data.proUntil);
-  const activePlans = data.plans.filter((p) => p.active);
+  // Driver's License: no 6-month Season Pass (people need the exam for days or weeks).
+  const activePlans = data.plans.filter((p) => p.active && !(track.id === 'dl' && isSeasonPlan(p)));
   const activePacks = data.packs.filter((p) => p.active);
   const activeMethods = data.methods.filter((m) => m.active);
   const hasAutoRenewPlan = data.checkout.online && data.checkout.autoRenew && activePlans.some((p) => p.autoRenew);
@@ -365,7 +369,7 @@ const Plans: React.FC = () => {
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.label}>
                     <th scope="row" className="py-3.5 px-6 font-medium text-slate-800 dark:text-slate-100">
-                      {row.label}
+                      {track.id === 'dl' ? row.label.replace('Mock board exams', 'Mock exams') : row.label}
                     </th>
                     <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 tabular-nums">
                       {row.free}

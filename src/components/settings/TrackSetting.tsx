@@ -4,7 +4,7 @@ import { Button } from '../common/Button';
 import { Card } from '../common/Card';
 import { api, ApiError } from '../../lib/api';
 import { useSession } from '../../lib/auth';
-import { formatSwitchDate, groupTracks, nextSwitchDate } from '../../lib/licenses';
+import { applySwitch, formatSwitchDate, groupTracks, isFreeSwitch, nextSwitchDate, nextSwitchDateFor, type SwitchState } from '../../lib/licenses';
 import { useProfile, DEFAULT_DAILY_QUESTIONS, type Profile } from '../../lib/profile';
 import { toApiProfile } from '../../lib/sync';
 import { useTrack, useTracks, type TrackId } from '../../lib/tracks';
@@ -13,6 +13,7 @@ import { cn } from '../../lib/utils';
 /**
  * Settings card for switching between licenses (grouped by field).
  * Progress is kept per license, and switching is limited to once every 30 days.
+ * Opening Driver's License, and going back to the license you came from, is free and does not count.
  * Staff (admin/viewer) can switch any time, for testing; the database exempts them too.
  */
 export const TrackSetting: React.FC = () => {
@@ -28,12 +29,16 @@ export const TrackSetting: React.FC = () => {
   if (tracks.length < 2) return null;
 
   const groups = groupTracks(tracks);
+  const state: SwitchState = { track: current.id, trackChangedAt: profile?.trackChangedAt, trackBeforeDl: profile?.trackBeforeDl };
   const unlockDate = isStaff ? null : nextSwitchDate(profile?.trackChangedAt);
   const locked = unlockDate !== null;
+  /** True when this license can't be opened right now (free switches never wait). */
+  const lockedFor = (id: TrackId) => !isStaff && nextSwitchDateFor(state, id) !== null;
+  const cameFrom = current.id === 'dl' && profile?.trackBeforeDl ? tracks.find((t) => t.id === profile.trackBeforeDl) ?? null : null;
   const pendingTrack = pendingId ? tracks.find((t) => t.id === pendingId) ?? null : null;
 
   const requestSwitch = (id: TrackId) => {
-    if (id === current.id || saving || locked) return;
+    if (id === current.id || saving || lockedFor(id)) return;
     setPendingId(id);
     setError(null);
   };
@@ -41,7 +46,6 @@ export const TrackSetting: React.FC = () => {
   const confirmSwitch = async (id: TrackId) => {
     if (id === current.id || saving) return;
     const next: Profile = {
-      status: profile?.status ?? 'first-taker',
       dailyQuestions: profile?.dailyQuestions ?? DEFAULT_DAILY_QUESTIONS,
       ...profile,
       track: id,
@@ -49,12 +53,14 @@ export const TrackSetting: React.FC = () => {
       focusSubjects: [],
       targetExam: undefined,
       letMajor: null,
+      // Driver's License has no college students.
+      status: id === 'dl' && profile?.status === 'student' ? 'first-taker' : (profile?.status ?? 'first-taker'),
     };
     setSaving(true);
     setError(null);
     try {
       await api('/api/profile', { method: 'PUT', body: toApiProfile(next) });
-      setProfile({ ...next, trackChangedAt: new Date().toISOString() });
+      setProfile({ ...next, ...applySwitch(state, id) }); // mirrors what the database stores
       setPendingId(null);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not switch right now. Check your connection and try again.');
@@ -76,6 +82,13 @@ export const TrackSetting: React.FC = () => {
             ? `You can switch again on ${formatSwitchDate(unlockDate)}.`
             : 'You can switch once every 30 days. Your progress in each license is kept.'}
       </p>
+      {!isStaff && tracks.some((t) => t.id === 'dl') && (
+        <p className="text-[11px] text-slate-500 dark:text-slate-400 -mt-3 mb-4">
+          {cameFrom
+            ? `Driver\u2019s License is free to open and does not count as a switch. You can go back to ${cameFrom.id === 'cpa' ? 'CPA Licensure Exam' : cameFrom.name} any time. Choosing any other license follows the 30-day rule.`
+            : 'Driver\u2019s License is free to open and does not count as a switch. From it you can go back to the license you came from any time. Choosing any other license follows the 30-day rule.'}
+        </p>
+      )}
       <div role="radiogroup" aria-label="License" className="space-y-4">
         {groups.map((group) => (
           <div key={group.id} role="group" aria-labelledby={`settings-license-group-${group.id}`}>
@@ -89,7 +102,7 @@ export const TrackSetting: React.FC = () => {
               {group.tracks.map((t) => {
                 const on = t.id === current.id;
                 const selected = t.id === pendingId;
-                const disabled = saving || (locked && !on);
+                const disabled = saving || (!on && lockedFor(t.id));
                 return (
                   <button
                     key={t.id}
@@ -132,7 +145,12 @@ export const TrackSetting: React.FC = () => {
         >
           <p className="text-xs font-medium text-slate-800 dark:text-slate-100">
             Switch to {pendingTrack.id === 'cpa' ? 'CPA Licensure Exam' : pendingTrack.name}?
-            {isStaff ? '' : ' You won\u2019t be able to switch again for 30 days.'}
+            {isStaff || isFreeSwitch(state, pendingTrack.id) ? '' : ' You won\u2019t be able to switch again for 30 days.'}
+            {!isStaff && isFreeSwitch(state, pendingTrack.id)
+              ? pendingTrack.id === 'dl'
+                ? ' This one is free: it does not start the 30 days, and you can go back any time.'
+                : ' This one is free and does not start the 30 days.'
+              : ''}
           </p>
           <div className="mt-3 flex items-center gap-2">
             <Button type="button" variant="accent" size="sm" disabled={saving} onClick={() => void confirmSwitch(pendingTrack.id)}>

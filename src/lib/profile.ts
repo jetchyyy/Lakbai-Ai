@@ -1,6 +1,6 @@
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { SubjectCode } from '../types';
-import type { CseLevel, TrackId } from '../shared/sync-keys';
+import type { CseLevel, DlLevel, TrackId } from '../shared/sync-keys';
 
 export type ReviewerStatus = 'student' | 'first-taker' | 'retaker' | 'working';
 
@@ -11,17 +11,21 @@ export interface Profile {
   status: ReviewerStatus;
   /** BSA year level, students only (1-5). */
   yearLevel?: number;
-  /** Target exam sitting, e.g. "2027-05", or "later" / "unsure". */
+  /** Target exam sitting, e.g. "2027-05", or "later" / "unsure". Driver's License: a date, "2027-05-14". */
   targetExam?: string;
   focusSubjects: SubjectCode[];
   /** Secondary LET major (one of the 13 major subject codes), or null for Elementary / non-LET tracks. */
   letMajor?: SubjectCode | null;
   /** Civil Service level; missing means Professional. */
   cseLevel?: CseLevel;
+  /** Driver's License level; missing means Non-Professional. */
+  dlLevel?: DlLevel;
   /** Questions per day; drives the Home daily goal. */
   dailyQuestions: number;
   /** When the license last changed (ISO); switching is allowed again 30 days later. Read-only. */
   trackChangedAt?: string | null;
+  /** The license the person came from when they opened Driver's License; they can go back to it for free. Read-only. */
+  trackBeforeDl?: TrackId | null;
 }
 
 export const DEFAULT_DAILY_QUESTIONS = 30;
