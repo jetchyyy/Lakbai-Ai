@@ -5,7 +5,7 @@ import { api } from '../../lib/api';
 import { useSession } from '../../lib/auth';
 import { proDaysLeft } from '../../lib/referral';
 import { extendProUntil, PRO_MAX_DAYS } from '../../shared/billing';
-import { TRACK_SWITCH_DAYS, type AdminEarlyAccessBody, type AdminLetAccessBody, type AdminCivilAccessBody, type AdminElectricalAccessBody, type AdminMechanicalAccessBody, type AdminNclexAccessBody, type AdminPharmacyAccessBody, type AdminCivilServiceAccessBody, type AdminPsychometricianAccessBody, type AdminUserLicense } from '../../shared/sync-keys';
+import { TRACK_SWITCH_DAYS, type AdminEarlyAccessBody, type AdminLetAccessBody, type AdminCivilAccessBody, type AdminElectricalAccessBody, type AdminMechanicalAccessBody, type AdminNclexAccessBody, type AdminPharmacyAccessBody, type AdminCivilServiceAccessBody, type AdminPsychometricianAccessBody, type AdminDriversLicenseAccessBody, type AdminUserLicense } from '../../shared/sync-keys';
 import { cn } from '../../lib/utils';
 import { rankForXp } from '../../game/xp';
 import { BADGES } from '../../game/badges';
@@ -68,6 +68,7 @@ const UserDetail: React.FC = () => {
   const [switchToPharmacy, setSwitchToPharmacy] = useState(false);
   const [switchToCivilService, setSwitchToCivilService] = useState(false);
   const [switchToPsychometrician, setSwitchToPsychometrician] = useState(false);
+  const [switchToDriversLicense, setSwitchToDriversLicense] = useState(false);
 
   if (loading && !data) return <Loading />;
   if (error) return <ErrorNote error={error} />;
@@ -91,6 +92,8 @@ const UserDetail: React.FC = () => {
   const isOnPharmacy = lic?.track === 'phle';
   const hasPsychometricianAccess = Boolean(lic?.earlyAccess?.includes('psychometrician'));
   const isOnPsychometrician = lic?.track === 'pmle';
+  const hasDriversLicenseAccess = Boolean(lic?.earlyAccess?.includes('drivers-license'));
+  const isOnDriversLicense = lic?.track === 'dl';
   const hasCivilServiceAccess = Boolean(lic?.earlyAccess?.includes('civil-service'));
   const isOnCivilService = lic?.track === 'cse';
   const isStaff = p?.role === 'admin' || p?.role === 'viewer';
@@ -291,6 +294,24 @@ const UserDetail: React.FC = () => {
       () => api(`/api/admin/users/${id}/psychometrician-access`, { body }),
       () => {
         setSwitchToPsychometrician(false);
+        setNotice(msg);
+        reload();
+      },
+    );
+  };
+
+  const handleDriversLicenseToggle = () => {
+    if (!canEdit || action.busy) return;
+    const who = p?.first_name || data.user.email;
+    const grant = !hasDriversLicenseAccess;
+    const body: AdminDriversLicenseAccessBody = { driversLicense: grant, ...(grant && switchToDriversLicense ? { switchToDriversLicense: true } : {}) };
+    const msg = grant
+      ? `Granted Driver's License early access to ${who}${switchToDriversLicense ? ' and switched them to it' : ''}.`
+      : `Removed Driver's License early access from ${who}${isOnDriversLicense ? ' and moved them back to CPA' : ''}.`;
+    action.run(
+      () => api(`/api/admin/users/${id}/drivers-license-access`, { body }),
+      () => {
+        setSwitchToDriversLicense(false);
         setNotice(msg);
         reload();
       },
@@ -866,6 +887,49 @@ const UserDetail: React.FC = () => {
                 className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-blue-500 disabled:opacity-50"
               />
               <span>Also switch them to Psychometrician (PmLE) now</span>
+            </label>
+          )}
+
+          <div className="flex items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-slate-900 dark:text-slate-50">Early access to Driver&rsquo;s License (LTO exam)</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {hasDriversLicenseAccess && isOnDriversLicense
+                  ? 'Turning access off will also move this user back to CPA Licensure Exam.'
+                  : "Lets this user pick Driver's License while the global feature flag is off."}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hasDriversLicenseAccess}
+              aria-label="Early access to Driver's License (LTO exam)"
+              disabled={!canEdit || action.busy}
+              onClick={handleDriversLicenseToggle}
+              className={cn(
+                'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
+                hasDriversLicenseAccess ? 'bg-blue-500' : 'bg-slate-300 dark:bg-slate-700',
+              )}
+            >
+              <span
+                className={cn(
+                  'inline-block h-4.5 w-4.5 rounded-full bg-white shadow transition-transform',
+                  hasDriversLicenseAccess ? 'translate-x-5.5' : 'translate-x-1',
+                )}
+              />
+            </button>
+          </div>
+
+          {!hasDriversLicenseAccess && (
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200 select-none">
+              <input
+                type="checkbox"
+                checked={switchToDriversLicense}
+                disabled={!canEdit || action.busy}
+                onChange={(e) => setSwitchToDriversLicense(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-blue-500 disabled:opacity-50"
+              />
+              <span>Also switch them to Driver&rsquo;s License (LTO exam) now</span>
             </label>
           )}
 

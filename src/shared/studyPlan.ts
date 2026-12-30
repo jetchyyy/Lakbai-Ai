@@ -18,6 +18,7 @@ const TRACK_SUBJECTS: Record<TrackId, readonly SubjectCode[]> = {
   phle: ['PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC'],
   pmle: ['DEVP', 'ABNP', 'IOPS', 'PSAS'],
   cse: ['VERB', 'NUMA', 'ANLY', 'CLER', 'GINF'],
+  dl: ['DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO'],
 };
 
 /** Adds `offset` calendar days to a YYYY-MM-DD string using UTC parts (no local-timezone drift). */

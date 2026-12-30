@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import { useSession } from '../../lib/auth';
 import { InlineLoader } from '../../components/common/Loader';
-import { isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack } from '../../shared/sync-keys';
+import { isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack } from '../../shared/sync-keys';
 
 /** Shared bits for the admin pages. */
 
@@ -48,6 +48,7 @@ export const TRACK_LABEL: Record<string, string> = {
   phle: 'Pharmacist Licensure Exam',
   pmle: 'Psychometricians Licensure Exam',
   cse: 'Civil Service Exam',
+  dl: "Driver's License (LTO exam)",
 };
 
 /** Short license names for badges. */
@@ -67,6 +68,7 @@ export const TRACK_SHORT: Record<string, string> = {
   phle: 'PhLE',
   pmle: 'PmLE',
   cse: 'CSE',
+  dl: 'LTO Exam',
 };
 
 /** Reviewer type for one user; students are labeled by their license's degree. */
@@ -76,6 +78,7 @@ export const statusLabel = (status: string | null | undefined, track?: string | 
     if (isPharmacyTrack(track)) return 'Pharmacy student';
     if (isPsychologyTrack(track)) return 'Psychology student';
     if (isGovernmentTrack(track)) return 'College student';
+    if (isDrivingTrack(track)) return 'Student';
     return isNursingTrack(track) ? 'Nursing student' : isTeachingTrack(track) ? 'Education student' : 'BSA student';
   }
   return STATUS_LABEL[status ?? 'unanswered'] ?? status ?? '–';
@@ -85,7 +88,9 @@ export const examLabel = (v?: string | null) => {
   if (!v) return '–';
   if (v === 'later') return 'Later';
   if (v === 'unsure') return 'Not sure';
-  const [y, m] = v.split('-').map(Number);
+  const [y, m, d] = v.split('-').map(Number);
+  // Driver's License people pick a date (YYYY-MM-DD); the others pick a sitting month.
+  if (d) return new Date(y, m - 1, d).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
   return new Date(y, m - 1).toLocaleString('en-PH', { month: 'short', year: 'numeric' });
 };
 
