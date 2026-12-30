@@ -1,6 +1,6 @@
 # Driver's License (`dl`) track: design and plan
 
-Date: 2026-12-30. Status: built 2026-12-30, not deployed. Flag `drivers_license_enabled` off. Facts: `docs/research/drivers-license/facts.md`. Coverage of the LTO sample questions: `coverage-*.md` in the same folder. To go live: run `supabase/migrations/20270101000000_drivers_license_track.sql`, deploy, test, then turn the flag on.
+Date: 2026-12-30. Status: built and deployed 2026-12-30, migration run by the owner. Flag `drivers_license_enabled` off. Facts: `docs/research/drivers-license/facts.md`. Coverage of the LTO sample questions: `coverage-*.md` in the same folder. To go live: run `supabase/migrations/20270101000000_drivers_license_track.sql`, deploy, test, then turn the flag on.
 
 Covers the LTO theoretical (written) exam for the Non-Professional and Professional driver's licenses. It does not teach the practical driving test and does not replace the required driving courses.
 
