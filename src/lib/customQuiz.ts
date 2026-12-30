@@ -11,15 +11,20 @@ export interface CustomQuizTopic {
   topic: string;
 }
 
+export type QuestionLevel = Question['difficulty'];
+
 export interface CustomQuizConfig {
   subjects: SubjectCode[];
   topics: CustomQuizTopic[];
   count: number;
   type: QuestionTypeFilter;
+  /** Only questions of this difficulty. Omitted = any level. */
+  level?: QuestionLevel;
   /** Seconds per question; the quiz counts down timer × questions. Omitted = no limit. */
   timer?: number;
 }
 
+const LEVELS: readonly unknown[] = ['easy', 'medium', 'hard'] satisfies QuestionLevel[];
 const VALID_SUBJECTS = new Set<string>(SUBJECT_CODES);
 
 function clampCount(value: unknown): number {
@@ -51,6 +56,7 @@ export function encodeConfig(c: CustomQuizConfig): string {
     count: c.count,
     type: c.type,
   };
+  if (c.level) payload.level = c.level;
   if (typeof c.timer === 'number' && Number.isFinite(c.timer) && c.timer > 0) {
     payload.timer = c.timer;
   }
@@ -105,6 +111,7 @@ export function decodeConfig(raw: string | null): CustomQuizConfig | null {
 
   const count = clampCount(obj.count);
   const type = parseQuestionType(typeof obj.type === 'string' ? obj.type : null);
+  const level = LEVELS.includes(obj.level) ? (obj.level as QuestionLevel) : undefined;
   const timer =
     typeof obj.timer === 'number' && Number.isFinite(obj.timer) && obj.timer > 0 ? obj.timer : undefined;
 
@@ -113,6 +120,7 @@ export function decodeConfig(raw: string | null): CustomQuizConfig | null {
     topics,
     count,
     type,
+    ...(level ? { level } : {}),
     ...(timer !== undefined ? { timer } : {}),
   };
 }
@@ -134,6 +142,7 @@ function poolEntriesFor(config: CustomQuizConfig): PoolEntry[] {
     const base = QUESTIONS_BY_SUBJECT[subject] ?? [];
     const typed = filterByQuestionType(base, config.type);
     for (const q of typed) {
+      if (config.level && q.difficulty !== config.level) continue;
       if (allowedTopics && !allowedTopics.has(`${subject}|${q.topic ?? ''}`)) continue;
       entries.push({ subject, question: q });
     }

@@ -18,6 +18,7 @@ import {
   encodeConfig,
   poolFor,
   type CustomQuizConfig,
+  type QuestionLevel,
 } from '../lib/customQuiz';
 import {
   QUESTION_TYPE_LABELS,
@@ -30,6 +31,12 @@ import type { SubjectCode } from '../types';
 
 const COUNT_PRESETS = [5, 10, 20, 30, 50, 100] as const;
 const QUESTION_TYPES: QuestionTypeFilter[] = ['all', 'theory', 'problem'];
+const LEVEL_OPTIONS: { value: QuestionLevel | undefined; label: string }[] = [
+  { value: undefined, label: 'Any' },
+  { value: 'easy', label: 'Easy' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'hard', label: 'Hard' },
+];
 const TIMER_OPTIONS = [
   { value: 0, label: 'No timer' },
   { value: 60, label: '60s / Q' },
@@ -73,6 +80,7 @@ export const CustomQuiz: React.FC = () => {
     resolveInitialSelection(searchParams, track.subjects),
   );
   const [questionType, setQuestionType] = useState<QuestionTypeFilter>('all');
+  const [level, setLevel] = useState<QuestionLevel | undefined>(undefined);
   const [count, setCount] = useState<number>(20);
   const [countDraft, setCountDraft] = useState<string | null>(null);
   const [timer, setTimer] = useState<number>(0);
@@ -85,6 +93,7 @@ export const CustomQuiz: React.FC = () => {
         topics: [],
         count: CUSTOM_QUIZ_MAX,
         type: questionType,
+        level,
       });
       for (const q of pool) {
         if (!q.topic) continue;
@@ -93,7 +102,7 @@ export const CustomQuiz: React.FC = () => {
       }
     }
     return counts;
-  }, [track.subjects, questionType, contentVersion]);
+  }, [track.subjects, questionType, level, contentVersion]);
 
   const countFor = useMemo(
     () => (subject: SubjectCode, topic: string) =>
@@ -113,8 +122,9 @@ export const CustomQuiz: React.FC = () => {
       topics: selected,
       count: CUSTOM_QUIZ_MAX,
       type: questionType,
+      level,
     });
-  }, [selected, selectedSubjects, questionType, contentVersion]);
+  }, [selected, selectedSubjects, questionType, level, contentVersion]);
 
   const maxCount = Math.min(available, CUSTOM_QUIZ_MAX);
   const effectiveCount =
@@ -152,6 +162,7 @@ export const CustomQuiz: React.FC = () => {
       topics: selected,
       count: effectiveCount,
       type: questionType,
+      ...(level ? { level } : {}),
       ...(timer > 0 ? { timer } : {}),
     };
     navigate(`/quiz?custom=${encodeConfig(config)}`);
@@ -279,6 +290,39 @@ export const CustomQuiz: React.FC = () => {
               </div>
             </div>
             )}
+
+            {/* Level */}
+            <div className="space-y-2">
+              <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Level
+              </span>
+              <div
+                role="radiogroup"
+                aria-label="Question level"
+                className="flex flex-wrap gap-1.5"
+              >
+                {LEVEL_OPTIONS.map((opt) => {
+                  const active = level === opt.value;
+                  return (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setLevel(opt.value)}
+                      className={cn(
+                        'min-h-[40px] rounded-xl border px-3 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
+                        active
+                          ? 'border-slate-900 bg-slate-900 text-white dark:border-blue-500 dark:bg-blue-500 dark:text-slate-900'
+                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800',
+                      )}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
             {/* Timer */}
             <div className="space-y-2">

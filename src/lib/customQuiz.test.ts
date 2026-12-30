@@ -34,6 +34,15 @@ function toBase64Url(obj: unknown): string {
 }
 
 describe('customQuiz', () => {
+  it('keeps only the chosen level, round-trips it, and ignores an unknown one', () => {
+    const config: CustomQuizConfig = { subjects: ['EMAT'], topics: [], count: 20, type: 'all', level: 'easy' };
+    expect(decodeConfig(encodeConfig(config))).toEqual(config);
+    const quiz = buildCustomQuiz(config, mulberry32(1));
+    expect(quiz).toHaveLength(20);
+    expect(quiz.every((q) => q.difficulty === 'easy')).toBe(true);
+    expect(decodeConfig(toBase64Url({ ...config, level: 'silly' }))).not.toHaveProperty('level');
+  });
+
   it('round-trips a valid config through encodeConfig and decodeConfig', () => {
     const taxTopics = topicsFor('TAX');
     const config: CustomQuizConfig = {

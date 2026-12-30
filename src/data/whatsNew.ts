@@ -26,6 +26,25 @@ export interface WhatsNewEntry {
  */
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    id: '2026-12-30-ree-math-basics',
+    date: '2026-12-30',
+    kind: 'new',
+    title: '300 more Math questions, from basic to hard',
+    body: 'You asked for more basics. Mathematics now has 300 more solved questions in algebra, trigonometry, geometry, probability, data analysis, calculus and differential equations, with step-by-step solutions, plus new flashcards and key terms. Choose Easy under Level to start with the basics.',
+    link: '/quiz/custom?subject=EMAT',
+    linkLabel: 'Pick topics',
+    tracks: ['ree'],
+  },
+  {
+    id: '2026-12-30-quiz-level',
+    date: '2026-12-30',
+    kind: 'new',
+    title: 'Choose your level',
+    body: 'Custom quiz now lets you pick Easy, Medium or Hard questions, so you can start with the basics and work your way up.',
+    link: '/quiz/custom',
+    linkLabel: 'Build a quiz',
+  },
+  {
     id: '2026-12-29-todays-review',
     date: '2026-12-29',
     kind: 'new',

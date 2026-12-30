@@ -22,3 +22,8 @@ whether the **rule** is current and worded fairly. Rule sheet: `pec-rules.md`.
 - MTEC mock boards: b03-037 (medical check after a shock), b03-047 (fire class after power is cut)
 - ESAS mock boards: b03-037 (ethics)
 - Net metering limit (100 kW, reported to have changed in 2026): no item uses it now.
+
+## Engineering math, basic to hard (added 2026-12-30)
+300 original items, `emat-281` to `emat-580`, solved blind by a second reader; replaced items were solved once more.
+- `emat-516`: cheapest conductor size, uses a simplified yearly cost per mm². Is the set-up realistic?
+- `emat-367`: conduit offset with sharp corners, bend radius neglected (stated in the item).
