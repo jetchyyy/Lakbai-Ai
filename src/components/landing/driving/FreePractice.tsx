@@ -60,8 +60,9 @@ export const FreePractice: React.FC<{ open: boolean }> = ({ open }) => {
     setRun({ mode, items: shuffleArray(pool).map(shuffleChoices), picks: [], at: 0, checked: false });
   };
 
-  const q = run ? localizeQuestion(run.items[run.at], lang) : null;
   const done = run !== null && run.at >= run.items.length;
+  // On the score screen there is no current question.
+  const q = run && !done ? localizeQuestion(run.items[run.at], lang) : null;
 
   if (failed) return <p className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 text-sm text-slate-600 dark:text-slate-300">The practice could not load. Check your connection and refresh the page.</p>;
 
@@ -113,7 +114,7 @@ export const FreePractice: React.FC<{ open: boolean }> = ({ open }) => {
         </div>
       )}
 
-      {run && !done && q && (
+      {run && q && (
         <div aria-live="polite">
           <div className="mb-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" aria-hidden="true">
             <div className="h-full rounded-full bg-blue-500 transition-all" style={{ width: `${(run.at / run.items.length) * 100}%` }} />

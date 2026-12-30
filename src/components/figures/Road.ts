@@ -247,7 +247,7 @@ export function drawRoad(s: Sheet, f: RoadFigure) {
   const round = f.layout === 'roundabout';
   const ri = 32;
   const ro = ri + 40 + (lanes - 1) * 8;
-  const edge = round ? ro : f.layout === 'straight' ? 6 : hw;
+  const edge = round ? ro : f.layout === 'straight' ? 0 : hw;
   const arms = ROAD_ARMS[f.layout];
   const O = pt(CX, CY);
   const armLen = (a: RoadArm) => (a === 'N' || a === 'S' ? ARM_V : W / 2);
@@ -380,6 +380,16 @@ export function drawRoad(s: Sheet, f: RoadFigure) {
 
   // Vehicles, in the order given: a vehicle listed later waits behind an earlier one in the same lane.
   const queue = new Map<string, number>();
+  const bodies: (() => void)[] = [];
+  const straight = f.layout === 'straight';
+  // `inside`: in the junction, or farther ahead on a straight road.
+  const insideFront = straight ? -84 : hw * 0.45;
+  const laneOf = (v: Vehicle) => `${v.from}${Math.min(v.lane ?? 1, lanes)}${v.move === 'parked' ? 'p' : ''}`;
+  // Where the last vehicle ahead ends in each lane, so the ones behind it never overlap it.
+  const insideRear = new Map<string, number>();
+  for (const v of f.vehicles ?? []) {
+    if (v.at === 'inside' && !round) insideRear.set(laneOf(v), (insideRear.get(laneOf(v)) ?? insideFront) + SIZE[v.kind].l * VS + 6);
+  }
   const rm = (ri + ro) / 2;
   for (const v of f.vehicles ?? []) {
     const base = SIZE[v.kind];
@@ -398,13 +408,16 @@ export function drawRoad(s: Sheet, f: RoadFigure) {
       h = pt(-Math.sin(rad(deg)), -Math.cos(rad(deg)));
       front = add(c, mul(h, l / 2));
     } else {
-      const key = `${v.from}${lane}${inside ? 'i' : 'a'}${parked ? 'p' : ''}`;
-      const used = queue.get(key) ?? 0;
+      const key = `${laneOf(v)}${inside ? 'i' : 'a'}`;
       const gap = 6;
-      const frontDist = inside ? hw * 0.45 : stopDist(v.from) + 6;
-      const dist = frontDist + used + l / 2 + (parked ? 28 : 0);
-      queue.set(key, used + l + gap);
-      const side = parked ? hw - w / 2 + 1 : p;
+      // Parked on a crosswalk: `parked` and `inside` on an arm that has one.
+      const onCrosswalk = parked && inside && cw.has(v.from);
+      const first = onCrosswalk ? edge + 10 - l / 2 : inside ? insideFront : Math.max(stopDist(v.from) + 6 + (parked ? 28 : 0), insideRear.get(laneOf(v)) ?? -Infinity);
+      const frontDist = queue.get(key) ?? first;
+      const dist = frontDist + l / 2;
+      queue.set(key, frontDist + l + gap);
+      // Parked at the edge of the road, or in lane 1 beside a parked vehicle (double parking).
+      const side = parked && !(lanes === 2 && v.lane === 1) ? hw - w / 2 + 1 : p;
       c = along(v.from, dist, side);
       front = add(c, mul(h, l / 2));
     }
@@ -429,7 +442,7 @@ export function drawRoad(s: Sheet, f: RoadFigure) {
           path = [front, ...(inside ? [] : [ringPt(O, rm, ANGLE[arm] + 8)]), ...arc, outDir];
         }
       } else if (v.move === 'straight') {
-        path = [front, fwd(hw + 16, p)];
+        path = [front, straight ? add(front, mul(hv, 46)) : fwd(hw + 16, p)];
       } else if (v.move === 'right') {
         path = sample(bez2(front, add(add(O, mul(rt, p)), mul(hv, -p)), add(add(O, mul(rt, hw + 14)), mul(hv, -p))), 14);
       } else if (v.move === 'left') {
@@ -448,14 +461,17 @@ export function drawRoad(s: Sheet, f: RoadFigure) {
     const small = v.kind === 'motorcycle' || v.kind === 'bicycle';
     const badge = small ? add(c, mul(h, -(l / 2 + 10))) : c;
     const ext = Math.max(w, l) / 2 + 12;
-    s.raw(
+    // Drawn after every arrow, so an arrow never covers a vehicle's letter.
+    const at = c;
+    bodies.push(() => s.raw(
       el('g', null,
-        el('g', { transform: `translate(${xy(c)}) rotate(${r2(rotateTo(h))}) scale(${VS})` }, body(v.kind)),
+        el('g', { transform: `translate(${xy(at)}) rotate(${r2(rotateTo(h))}) scale(${VS})` }, body(v.kind)),
         el('circle', { cx: r2(badge.x), cy: r2(badge.y), r: 8.5, fill: WHITE, stroke: INK, strokeWidth: 1.2 }),
         el('text', { x: r2(badge.x), y: r2(badge.y + 4.6), textAnchor: 'middle', fontSize: 13, fontWeight: 800, fill: INK }, v.label),
       ),
-      c.x - ext, c.y - ext, c.x + ext, c.y + ext,
-    );
+      at.x - ext, at.y - ext, at.x + ext, at.y + ext,
+    ));
   }
+  bodies.forEach((draw) => draw());
 }
 

@@ -161,20 +161,20 @@ export const DriversLicenseLanding: React.FC = () => {
       <section id="levels" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <SectionHead eyebrow="Two levels" title="Non-Professional or Professional?" tight />
         <div className="overflow-x-auto rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <table className="w-full min-w-[34rem] text-left text-sm text-slate-700 dark:text-slate-200">
+          <table className="w-full text-left text-[13px] sm:text-sm text-slate-700 dark:text-slate-200">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-950 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                <th scope="col" className="px-4 py-3 font-semibold"><span className="sr-only">Topic</span></th>
-                <th scope="col" className="px-4 py-3 font-semibold">Non-Professional</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Professional</th>
+              <tr className="bg-slate-50 dark:bg-slate-950 text-[11px] sm:text-xs uppercase sm:tracking-wide text-slate-500 dark:text-slate-400">
+                <th scope="col" className="px-2.5 sm:px-4 py-3 font-semibold"><span className="sr-only">Topic</span></th>
+                <th scope="col" className="px-2.5 sm:px-4 py-3 font-semibold">Non-Professional</th>
+                <th scope="col" className="px-2.5 sm:px-4 py-3 font-semibold">Professional</th>
               </tr>
             </thead>
             <tbody>
               {DL_LEVELS.map((r) => (
                 <tr key={r.row} className="border-t border-slate-100 dark:border-slate-800 align-top">
-                  <th scope="row" className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-50 whitespace-nowrap">{r.row}</th>
-                  <td className="px-4 py-3">{r.nonpro}</td>
-                  <td className="px-4 py-3">{r.pro}</td>
+                  <th scope="row" className="px-2.5 sm:px-4 py-3 font-semibold text-slate-900 dark:text-slate-50">{r.row}</th>
+                  <td className="px-2.5 sm:px-4 py-3">{r.nonpro}</td>
+                  <td className="px-2.5 sm:px-4 py-3">{r.pro}</td>
                 </tr>
               ))}
             </tbody>

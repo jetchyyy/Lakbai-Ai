@@ -878,7 +878,6 @@ function check(f: Figure): string[] {
         need(v.move === undefined || ['straight', 'left', 'right', 'u-turn', 'overtake', 'parked'].includes(v.move), 'unknown move');
         need(v.lane === undefined || v.lane === 1 || (v.lane === 2 && f.lanes === 2), 'lane 2 needs a two-lane road');
         need(v.at === undefined || v.at === 'approach' || v.at === 'inside', 'unknown place');
-        need(f.layout !== 'straight' || !v.move || ['straight', 'overtake', 'parked'].includes(v.move), 'a straight road has no turns');
         need(f.layout !== 'roundabout' || (v.move !== 'overtake' && v.move !== 'parked'), 'no overtaking or parking drawn on a roundabout');
         need(f.layout !== 'tee' || v.from !== 'N', 'a T-junction has no north road');
       }
