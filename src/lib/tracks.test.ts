@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_TRACKS, contentReady, trackForProfile, trackOf, tracksFor, trackOfSubject } from './tracks';
-import { LET_MAJORS, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
+import { hasMockBoards } from './mockNav';
+import { LET_MAJORS, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
 
 describe('trackForProfile', () => {
   it('returns only LGE and LPE for Elementary LET (null letMajor)', () => {
@@ -197,5 +198,74 @@ describe('psychometrician migration', () => {
     for (const f of ['nursing', 'nclex', 'let', 'civil', 'electrical', 'mechanical', 'pharmacy', 'civil-service', 'psychometrician']) expect(sql).toContain(`'${f}'`);
     expect(sql).toContain("('psychometrician_enabled', false) on conflict");
     for (const f of ['pharmacy', 'civil_service', 'psychometrician']) expect(sql).toContain(`can_use_${f}(old.early_access, old.role)`);
+  });
+});
+
+describe('dl (Driver\'s License) track', () => {
+  const quizFiles = Object.keys(import.meta.glob('../data/quizzes/*.json'));
+  const shipped = ['dsgn', 'drul', 'dlaw', 'dsaf', 'dpro'].every((c) => quizFiles.includes(`../data/quizzes/${c}.json`));
+
+  it('has the name, issuer, five subjects and no calculator', () => {
+    const t = ALL_TRACKS.dl;
+    expect([t.name, t.short, t.issuer, t.calculator, t.splitsQuestionTypes]).toEqual(["Driver's License", 'LTO Exam', 'Land Transportation Office', 'none', false]);
+    expect(t.subjects).toEqual(['DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO']);
+    expect(isDrivingTrack('dl')).toBe(true);
+    expect(isNonAccountingTrack('dl')).toBe(true);
+    expect(isHealthcareTrack('dl')).toBe(false);
+    for (const code of t.subjects) expect(trackOfSubject(code).id).toBe('dl');
+  });
+
+  it('narrows the subjects and mock to the level: 60 items, 80%, 60 minutes for both', () => {
+    const nonpro = trackForProfile(ALL_TRACKS.dl, null, null, 'nonpro');
+    expect(nonpro.subjects).toEqual(['DSGN', 'DRUL', 'DLAW', 'DSAF']);
+    expect(nonpro.mock).toMatchObject({ items: 60, minutes: 60, passing: 80, sections: { DSGN: 18, DRUL: 18, DLAW: 10, DSAF: 14 } });
+    const pro = trackForProfile(ALL_TRACKS.dl, null, null, 'pro');
+    expect(pro.subjects).toEqual(['DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO']);
+    expect(pro.mock).toMatchObject({ items: 60, minutes: 60, passing: 80, sections: { DSGN: 14, DRUL: 14, DLAW: 10, DSAF: 10, DPRO: 12 } });
+    // Non-Professional is the default, and the level of other tracks is ignored.
+    expect(trackForProfile(ALL_TRACKS.dl).subjects).toEqual(nonpro.subjects);
+    expect(trackForProfile(ALL_TRACKS.cpa, null, null, 'pro')).toBe(ALL_TRACKS.cpa);
+  });
+
+  it('has no mock boards: the mixed mock exam is its mock', () => {
+    expect(hasMockBoards('dl')).toBe(false);
+  });
+
+  it('is gated, and shows with the flag only once its content has shipped', () => {
+    expect(tracksFor(null).some((t) => t.id === 'dl')).toBe(false);
+    expect(tracksFor({ nursing: true, psychometrician: true }).some((t) => t.id === 'dl')).toBe(false);
+    expect(tracksFor({ nursing: false, driversLicense: true }).some((t) => t.id === 'dl')).toBe(shipped);
+    expect(trackOf('dl').id).toBe(shipped ? 'dl' : 'cpa');
+  });
+});
+
+describe('drivers license migration', () => {
+  const sql = Object.values(import.meta.glob<string>('../../supabase/migrations/20270101000000_drivers_license_track.sql', { query: '?raw', import: 'default', eager: true }))[0];
+
+  it('adds dl and keeps the earlier licenses and flags', () => {
+    for (const t of ['nle', 'nclex', 'let', 'civil', 'ree', 'rme', 'mech', 'phle', 'cse', 'pmle', 'dl']) expect(sql).toContain(`'${t}'`);
+    for (const f of ['nursing', 'nclex', 'let', 'civil', 'electrical', 'mechanical', 'pharmacy', 'civil-service', 'psychometrician', 'drivers-license']) expect(sql).toContain(`'${f}'`);
+    expect(sql).toContain("('drivers_license_enabled', false) on conflict");
+    for (const f of ['pharmacy', 'civil_service', 'psychometrician', 'drivers_license']) expect(sql).toContain(`can_use_${f}(old.early_access, old.role)`);
+    for (const code of ['DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO']) expect(sql).toContain(`'${code}'`);
+  });
+
+  it('grants the new level column but never track_before_dl', () => {
+    expect(sql).toContain('grant insert (dl_level) on table public.profiles to authenticated');
+    expect(sql).toContain('grant update (dl_level) on table public.profiles to authenticated');
+    expect(sql).not.toMatch(/grant [^;]*track_before_dl/);
+  });
+
+  it('accepts a date as the exam date, in the table and in the sign-up trigger', () => {
+    expect(sql.split('\\d{4}-\\d{2}-\\d{2}').length - 1).toBeGreaterThanOrEqual(2);
+  });
+
+  it('frees the Driver\'s License moves without touching track_changed_at', () => {
+    expect(sql).toContain("free_move := new.track = 'dl' or (old.track = 'dl' and old.track_before_dl is not null and new.track = old.track_before_dl)");
+    expect(sql).toMatch(/if not free_move\s+and old\.track_changed_at is not null/); // the 30-day check skips free moves
+    expect(sql).toContain('if not free_move then');
+    expect(sql).toContain('new.track_before_dl := old.track;');
+    expect(sql).toContain('new.track_before_dl := old.track_before_dl;'); // users can't set it
+    expect(sql).toContain('interval \'30 days\'');
   });
 });
