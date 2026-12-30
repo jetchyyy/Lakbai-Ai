@@ -28,7 +28,7 @@ One line per LTO fact from `lto-manual-vol1.txt` (Vehicle Maintenance, Road Cour
 - Road rage triggers (cutting off, tailgating, rude gestures, horn): `dsaf-023`, `gl-dsaf-004`
 - Avoiding road rage escalation (stay calm, keep distance, no eye contact/retaliation): `dsaf-024`
 - Proper use of vehicle horn (warn others, not out of impatience): `dsaf-025`
-- Driver distractions (phones, videos, loud music, rubbernecking): `dsaf-026`
+- Handheld phone use in traffic / red light (RA 10913): `dsaf-026`
 - Driving under drowsy medication (do not drive / consult doctor): `dsaf-027`
 - Fatigue on long drives (park at rest stop and nap): `dsaf-028`
 - Planning regular rest stops on long trips: `dsaf-029`
@@ -69,7 +69,7 @@ One line per LTO fact from `lto-manual-vol1.txt` (Vehicle Maintenance, Road Cour
 - Keeping motorcycle headlight switched on for safety: `dsaf-062`
 - Allowable headlight (yellowish white/yellow) and brake light (bright red) colors: `dsaf-063`, `fc-dsaf-012`
 - Prohibition on blinker/flashing taillights (JAO 2014-01): `dsaf-064`, `lt-dsaf-008`
-- Maximum 6 LED bulbs per auxiliary lamp: `dsaf-065`
+- Motorcyclist never allowed to stop inside a yellow box: `dsaf-065`
 - Group riding "Follow me" signal (left hand straight up, palm forward): `dsaf-066`
 - Unlawful/unsafe foot or head signals (e.g., raising left foot): `dsaf-067`, `lt-dsaf-010`
 - Custom top box max 2 x 2 x 2 ft (max 2 helmets): `dsaf-068`, `fc-dsaf-011`, `gl-dsaf-006`
