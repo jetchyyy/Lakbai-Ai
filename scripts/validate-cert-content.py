@@ -41,6 +41,7 @@ let = re.fullmatch(r'L(GE|PE|ENG|FIL|MAT|SCI|SOC|VAL|PED|CAR|AFA|HE|IA|ICT|TVT)'
 eng = SUBJECTS.get(code)
 slice_file = sys.argv[3] if eng and part == 'quizzes' and len(sys.argv) > 3 else None
 cse = bool(eng and eng['field'] == 'civil-service')
+dl = bool(eng and eng['field'] == 'drivers-license')
 if eng:
     topics_file = f'docs/research/{eng["field"]}/topics.json'
 elif let:
@@ -77,6 +78,8 @@ def check_choices(q, i, extra=frozenset()):
     q = {k: v for k, v in q.items() if k not in extra}
     if let or cse:
         q = {k: v for k, v in q.items() if k != 'lang'}
+    if dl:
+        q = {k: v for k, v in q.items() if k != 'fil'}
     if eng:
         # Parts of a track with a blueprint also carry competency and bloom (scripts/blueprint.py); build-eng-bank.py drops them.
         q = {k: v for k, v in q.items() if k not in ('math', 'figure', *(EXTRA if slice_file and has_blueprint(code) else ()))}
@@ -117,6 +120,19 @@ def check_lang(q, i):
     elif cse and code == 'VERB' and str(q.get('topic', '')).startswith('Filipino:'):
         need(False, f'{i}: VERB Filipino-topic items must have "lang": "fil"')
 
+def check_fil(x, i, fields):
+    """Driver's license items carry a Filipino version in `fil`: same fields, same option order."""
+    f = x.get('fil')
+    if not isinstance(f, dict) or set(f) != set(fields):
+        need(False, f'{i}: fil must have exactly {sorted(fields)}')
+        return
+    for name in fields:
+        need(type(f[name]) is type(x.get(name)) and bool(f[name]), f'{i}: fil.{name} is empty or the wrong kind')
+    if 'options' in fields and isinstance(f['options'], list):
+        need(len(f['options']) == 4 and len(set(f['options'])) == 4, f'{i}: fil.options needs 4 distinct options')
+    text = ' '.join(str(v) for v in f.values())
+    need(sum(w in FIL_MARKERS for w in re.findall(r"[\w']+", text.lower())) >= 2, f'{i}: fil does not look like Filipino')
+
 def check_math(x, i, fields, figure_ok):
     """Engineering formula and figure rules for one item of any kind."""
     math = x.get('math', False)
@@ -126,10 +142,10 @@ def check_math(x, i, fields, figure_ok):
         need(figure_ok, f'{i}: this kind of content takes no figure')
         if isinstance(f, dict) and f.get('type') == 'picture':
             src = str(f.get('src', ''))
-            need(re.fullmatch(r'/(civil|electrical|mechanical)/[a-z0-9-]+\.(webp|svg)', src), f'{i}: picture src must be /civil/<name>.webp or /electrical|mechanical/<name>.svg')
+            need(re.fullmatch(r'/(civil|electrical|mechanical|signs)/[a-z0-9-]+\.(webp|svg|png)', src), f'{i}: picture src must be /civil/<name>.webp or /electrical|mechanical/<name>.svg')
             need((ROOT / f'public{src}').is_file(), f'{i}: picture file public{src} is missing')
             need(len(str(f.get('alt', ''))) > 10, f'{i}: picture needs an alt text')
-            need(x.get('category') == 'theory', f'{i}: picture items are theory items')
+            need(x.get('category', 'theory') == 'theory', f'{i}: picture items are theory items')
         need(isinstance(f, dict) and f.get('type') in FIGURES, f'{i}: figure type must be one of {", ".join(sorted(FIGURES))}')
     for name in fields:
         value = x.get(name, '')
@@ -178,6 +194,8 @@ def check_quiz_item(q, id_pattern, id_example):
         check_lang(q, i)
     if eng:
         check_math(q, i, ('question', 'options', 'explanation'), True)
+    if dl:
+        check_fil(q, i, ('question', 'options', 'explanation'))
 
 # NCLEX-RN and LET subjects have more topics for fewer items, so their per-topic floors are lower.
 # LET majors carry 60 flashcards / 30 glossary / 30 true-false over 8-16 topics, so their study floors are lower still. Engineering uses the LET floors.
@@ -227,7 +245,9 @@ if part in ('study', 'all'):
     if eng:
         for items, fields in ((fc, ('question', 'answer')), (gl, ('clue', 'meaning')), (lt, ('statement', 'correction'))):
             for x in items:
-                check_math(x, x.get('id'), fields, False)
+                check_math(x, x.get('id'), fields, dl and items is fc)
+                if dl and items is not gl:
+                    check_fil(x, x.get('id'), fields)
     for f in fc:
         need(re.fullmatch(rf'fc-{low}-\d{{3}}', str(f.get('id'))) is not None, f'{f.get("id")}: id must look like fc-{low}-001')
         need(len(f.get('question', '')) > 5 and len(f.get('answer', '')) > 2, f'{f.get("id")}: question/answer too short')

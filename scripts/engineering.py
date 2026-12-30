@@ -34,6 +34,11 @@ SUBJECTS = {
     'ABNP': dict(field='psychometrician', track='pmle', size=100, least=(250, 60, 35, 35), problems=0.0, figures=0.0),
     'IOPS': dict(field='psychometrician', track='pmle', size=100, least=(250, 60, 35, 35), problems=0.0, figures=0.0),
     'PSAS': dict(field='psychometrician', track='pmle', size=130, least=(450, 120, 55, 55), problems=0.12, figures=0.0, split=3),
+    'DSGN': dict(field='drivers-license', track='dl', size=60, least=(180, 90, 20, 25), problems=0.0, figures=0.6),
+    'DRUL': dict(field='drivers-license', track='dl', size=60, least=(160, 30, 20, 25), problems=0.0, figures=0.2),
+    'DLAW': dict(field='drivers-license', track='dl', size=60, least=(100, 30, 20, 25), problems=0.0, figures=0.0),
+    'DSAF': dict(field='drivers-license', track='dl', size=60, least=(130, 30, 20, 25), problems=0.0, figures=0.0),
+    'DPRO': dict(field='drivers-license', track='dl', size=60, least=(120, 30, 20, 25), problems=0.0, figures=0.0),
 }
 FIGURES = {
     'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot', 'picture',
@@ -41,6 +46,7 @@ FIGURES = {
     'cycle', 'plant', 'machine', 'mechanism',
     'prescription',
     'chart', 'pattern',
+    'road', 'signal',
 }
 
 

@@ -703,7 +703,7 @@ function check(f: Figure): string[] {
       break;
     }
     case 'picture':
-      need(/^\/(civil|electrical|mechanical)\/[a-z0-9-]+\.(webp|svg)$/.test(f.src), 'picture path is wrong');
+      need(/^\/(civil|electrical|mechanical|signs)\/[a-z0-9-]+\.(webp|svg|png)$/.test(f.src), 'picture path is wrong');
       need(typeof f.alt === 'string' && f.alt.length > 10, 'picture needs an alt text');
       break;
     case 'prescription':

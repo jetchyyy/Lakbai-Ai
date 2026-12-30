@@ -11,7 +11,8 @@ export type SubjectCode =
   | 'IPPE' | 'MEMA' | 'MDSP'
   | 'PCHEM' | 'PCOG' | 'PPRAC' | 'PCOL' | 'PCEUT' | 'PQAQC'
   | 'VERB' | 'NUMA' | 'ANLY' | 'CLER' | 'GINF'
-  | 'DEVP' | 'ABNP' | 'IOPS' | 'PSAS';
+  | 'DEVP' | 'ABNP' | 'IOPS' | 'PSAS'
+  | 'DSGN' | 'DRUL' | 'DLAW' | 'DSAF' | 'DPRO';
 export const SUBJECT_CODES: SubjectCode[] = [
   'FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS',
   'CTT', 'CTB', 'CB', 'CAT',
@@ -24,6 +25,7 @@ export const SUBJECT_CODES: SubjectCode[] = [
   'PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC',
   'VERB', 'NUMA', 'ANLY', 'CLER', 'GINF',
   'DEVP', 'ABNP', 'IOPS', 'PSAS',
+  'DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO',
 ];
 
 /** Theory = concepts and rules; problem = computations, entries and adjustments. */
@@ -52,6 +54,8 @@ export interface Question {
   math?: boolean;
   /** Drawing shown under the question text. */
   figure?: Figure;
+  /** Filipino version (driver's license items); options in the same order. */
+  fil?: { question: string; options: string[]; explanation: string };
   /** Bloom's level from the PRC Table of Specifications (NLE situation items). */
   bloom?: 'remembering' | 'understanding' | 'applying' | 'analyzing' | 'evaluating' | 'creating';
 }
@@ -117,6 +121,10 @@ export interface Flashcard {
   question: string;
   answer: string;
   topic: string;
+  /** Sign or road drawing on the question side (driver's license). */
+  figure?: Figure;
+  /** Filipino version (driver's license). */
+  fil?: { question: string; answer: string };
 }
 
 export interface Formula {

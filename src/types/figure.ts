@@ -293,7 +293,7 @@ export interface MechanismFigure extends FigureBase {
 /** A picture (equipment, instrument, material, test) for "what is shown?" items. Never for anything with dimensions. */
 export interface PictureFigure extends FigureBase {
   type: 'picture';
-  /** `/civil/<name>.webp`, `/electrical/<name>.svg` or `/mechanical/<name>.svg` in public/ (either extension). The name must not give away the answer. */
+  /** `/civil/<name>.webp`, `/electrical/<name>.svg`, `/mechanical/<name>.svg` or `/signs/<name>.png|svg` in public/ (either extension). The name must not give away the answer. */
   src: string;
   /** What can be seen, without naming the answer. */
   alt: string;
@@ -356,10 +356,49 @@ export interface PatternFigure extends FigureBase {
   choices: [PatternShape[], PatternShape[], PatternShape[], PatternShape[]];
 }
 
+/** An arm of an intersection seen from above, N at the top. */
+export type RoadArm = 'N' | 'S' | 'E' | 'W';
+/** A road seen from above; traffic keeps right. */
+export interface RoadFigure extends FigureBase {
+  type: 'road';
+  /** `tee` has no N arm; `straight` runs S to N. */
+  layout: 'cross' | 'tee' | 'straight' | 'roundabout';
+  /** Line between the two directions (default broken-white). For `solid-broken-yellow` the solid line is on the northbound side. */
+  center?: 'broken-white' | 'solid-white' | 'broken-yellow' | 'solid-yellow' | 'double-yellow' | 'solid-broken-yellow';
+  /** Lanes per direction (default 1). Lane 1 is next to the center line. */
+  lanes?: 1 | 2;
+  vehicles?: {
+    /** One capital letter, e.g. "A", as named in the question. */
+    label: string;
+    kind: 'car' | 'motorcycle' | 'jeepney' | 'bus' | 'truck' | 'bicycle' | 'ambulance' | 'fire-truck' | 'police';
+    /** The arm it comes from. */
+    from: RoadArm;
+    /** Where it wants to go; draws an arrow. `overtake` curves into the opposite lane. */
+    move?: 'straight' | 'left' | 'right' | 'u-turn' | 'overtake' | 'parked';
+    lane?: 1 | 2;
+    /** `inside`: already in the intersection or roundabout. */
+    at?: 'approach' | 'inside';
+  }[];
+  controls?: { arm: RoadArm; kind: 'stop' | 'give-way' | 'red' | 'yellow' | 'green' }[];
+  crosswalks?: RoadArm[];
+  /** A person on that arm's crosswalk. */
+  pedestrian?: RoadArm;
+  yellowBox?: boolean;
+}
+
+/** A traffic light, a toll lane light, or a driver's hand signal seen from behind. */
+export interface SignalFigure extends FigureBase {
+  type: 'signal';
+  shown:
+    | { kind: 'light'; color: 'red' | 'yellow' | 'green'; flashing?: boolean; arrow?: 'left' | 'right' | 'up' }
+    | { kind: 'lane'; mark: 'red-x' | 'green-arrow' }
+    | { kind: 'hand'; pose: 'left' | 'right' | 'stop' };
+}
+
 export type Figure =
   | BeamFigure | TrussFigure | FrameFigure | SectionFigure | ConnectionFigure
   | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure
   | CircuitFigure | OneLineFigure | PhasorFigure | LadderFigure | LogicFigure | BlockFigure
   | CycleFigure | PlantFigure | MachineFigure | MechanismFigure | PrescriptionFigure
-  | ChartFigure | PatternFigure;
+  | ChartFigure | PatternFigure | RoadFigure | SignalFigure;
 export type FigureType = Figure['type'];

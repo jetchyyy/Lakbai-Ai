@@ -59,7 +59,10 @@ def shuffled(q):
         return q
     order = list(range(4))
     random.Random(q['id']).shuffle(order)
-    return {**q, 'options': [q['options'][k] for k in order], 'answer': order.index(q['answer'])}
+    mixed = {**q, 'options': [q['options'][k] for k in order], 'answer': order.index(q['answer'])}
+    if 'fil' in q:
+        mixed['fil'] = {**q['fil'], 'options': [q['fil']['options'][k] for k in order]}
+    return mixed
 
 
 def load(stem, kind):
@@ -99,7 +102,8 @@ def check(stem):
                 errors += slot_errors(items, slots_for(stem))
             continue
         for i in items:
-            if set(i) - {'math'} != FIELDS[kind]:
+            extra = {'fil', 'figure'} if field_of(stem) == 'drivers-license' else set()
+            if set(i) - {'math'} - extra != FIELDS[kind]:
                 errors.append(f'{i.get("id")}: fields must be {sorted(FIELDS[kind])} (plus math)')
             text = ' '.join(str(v) for v in i.values())
             if ('$' in text or '\\' in text) and not i.get('math'):
