@@ -24,7 +24,7 @@ def emat_282():
 
 
 def emat_283():
-    return _root(lambda x: log10(x) + log10(x - 3) - 1, 3.0001, 100)
+    return _root(lambda b: log(8) / log(b) - 1.5, 1.1, 100)
 
 
 def emat_284():
@@ -56,8 +56,7 @@ def emat_290():
 
 
 def emat_291():
-    r = (135 / 5) ** (1 / 3)
-    return 5 * r**5
+    return sum(5 * 2**day for day in range(8))
 
 
 def emat_292():
@@ -91,7 +90,7 @@ def emat_300():
 
 
 def emat_303():
-    return 1560 / (8 * 15) * 10 * 18
+    return 18 / (1.5 * 0.8) * 2.5 * 1.2
 
 
 def emat_304():
@@ -104,7 +103,7 @@ def emat_305():
 
 
 def emat_306():
-    return (0.18 * 45 - 0.12 * 45) / (0.30 - 0.12)
+    return sum(1 for x in range(-50, 51) if x * x - 3 * x - 10 < 0)
 
 
 def emat_307():
@@ -125,12 +124,13 @@ def emat_310():
 
 def emat_311():
     k = (7 * 2 + 1) / 3
-    d = csqrt((3 * k - 1) ** 2 + 144 * 1)
-    return (((-(3 * k - 1) + d) / 4) * ((-(3 * k - 1) - d) / 4)).real
+    d = csqrt((3 * k - 1) ** 2 + 144)
+    r, s = (-(3 * k - 1) + d) / 4, (-(3 * k - 1) - d) / 4
+    return (1 / r + 1 / s).real
 
 
 def emat_312():
-    return next(comb(6, r) * 2**r for r in range(7) if 2 * (6 - r) - r == 3)
+    return sum(comb(10, r) * 0.02**r for r in range(3))
 
 
 def emat_313():
@@ -139,8 +139,8 @@ def emat_313():
 
 
 def emat_318():
-    k = 40 / (5 * 2 * 6)
-    return 96 / (k * 3 * 8)
+    x = log(5) / log(2)
+    return 8**x + 4**x
 
 
 def emat_319():
@@ -272,7 +272,8 @@ def emat_353():
 
 
 def emat_354():
-    return _root(lambda h: h / tan(radians(42)) + h / tan(radians(58)) - 500, 0, 2000)
+    t = radians(100)
+    return 0.5 * 12**2 * t - 0.5 * 12**2 * sin(t)
 
 
 def emat_355():
@@ -289,17 +290,17 @@ def emat_357():
 
 
 def emat_358():
-    return abs(40 + 60 * cexp(1j * radians(70)))
+    a, b = radians(70), radians(10)
+    return (sin(a) - sin(b)) / (cos(a) + cos(b))
 
 
 def emat_359():
-    return max(x for x in range(360) if abs(2 * sin(radians(x)) ** 2 - sin(radians(x)) - 1) < 1e-9)
+    return sin(2 * atan(1 / 3))
 
 
 def emat_360():
-    leg1 = 40 * cexp(1j * radians(90 - 60))
-    leg2 = 70 * cexp(1j * radians(-60))
-    return abs(leg1 + leg2)
+    end = 40 * cexp(1j * radians(60)) + 70 * cexp(1j * radians(150))  # phase measured as a bearing from north
+    return 180 - degrees(phase(end))
 
 
 def emat_361():
@@ -308,7 +309,7 @@ def emat_361():
 
 
 def emat_362():
-    return max(100 * sin(radians(x / 10)) + 100 * cos(radians(x / 10)) for x in range(3600))
+    return _root(lambda x: sin(radians(2 * x + 10)) - cos(radians(3 * x - 5)), 1, 30)
 
 
 def emat_363():
