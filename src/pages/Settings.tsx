@@ -262,7 +262,7 @@ export const Settings: React.FC = () => {
               <option value={30}>30 Minutes</option>
               <option value={60}>60 Minutes (Recommended)</option>
               <option value={120}>120 Minutes (Intensive)</option>
-              <option value={180}>180 Minutes (Board Standard)</option>
+              <option value={180}>180 Minutes (3 hours)</option>
             </select>
           </div>
 

@@ -49,7 +49,7 @@ const SLOT_LABELS: Record<WearSlot, Record<string, string>> = {
     scarf: 'scarf',
     tie: 'necktie',
     parol: 'parol lantern necklace',
-    medal: 'board passer medal',
+    medal: 'exam passer medal',
   },
 };
 

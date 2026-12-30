@@ -409,7 +409,8 @@ export function drawRoad(s: Sheet, f: RoadFigure) {
       front = add(c, mul(h, l / 2));
     } else {
       const key = `${laneOf(v)}${inside ? 'i' : 'a'}`;
-      const gap = 6;
+      // A motorcycle's or bicycle's letter sits behind it.
+      const gap = v.kind === 'motorcycle' || v.kind === 'bicycle' ? 22 : 6;
       // Parked on a crosswalk: `parked` and `inside` on an arm that has one.
       const onCrosswalk = parked && inside && cw.has(v.from);
       const first = onCrosswalk ? edge + 10 - l / 2 : inside ? insideFront : Math.max(stopDist(v.from) + 6 + (parked ? 28 : 0), insideRear.get(laneOf(v)) ?? -Infinity);

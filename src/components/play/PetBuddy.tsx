@@ -14,7 +14,7 @@ const CHEERS = [
   "Let's study!",
   'One more question?',
   'You got this!',
-  'Board-ready soon!',
+  'Exam-ready soon!',
   'Take a break if you need one.',
   'Debits on the left!',
 ];
