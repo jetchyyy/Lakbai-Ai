@@ -190,4 +190,6 @@ export interface LightningItem {
   reference: string;
   /** Official syllabus topic (one of the subject's coverage strings). */
   topic?: string;
+  /** Filipino version (driver's license). */
+  fil?: { statement: string; correction: string };
 }

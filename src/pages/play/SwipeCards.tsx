@@ -9,6 +9,8 @@ import { GameHeader } from '../../components/play/GameHeader';
 import { byTopic } from '../../lib/topics';
 import { GameReview } from '../../components/play/GameReview';
 import { RichText } from '../../components/common/RichText';
+import { FigureView } from '../../components/figures/LazyFigure';
+import type { Figure } from '../../types/figure';
 import { UpgradePrompt } from '../../components/plan/UpgradePrompt';
 import type { ReviewItem } from '../../game/review';
 import { useGameProgress } from '../../hooks/useGameProgress';
@@ -28,6 +30,7 @@ interface SwipeCard {
   detail?: string;
   topic?: string;
   math?: boolean;
+  figure?: Figure;
 }
 
 const SESSION_SIZE = 20;
@@ -50,7 +53,7 @@ export const SwipeCards: React.FC = () => {
     const subjects = subject === 'ALL' ? scope : [subject];
     const all: SwipeCard[] = [
       ...glossaryOf(subjects).map((g) => ({ id: g.id, subject: g.subjectCode, prompt: g.clue, answer: g.answer, detail: g.meaning, topic: g.topic, math: g.math })),
-      ...flashcardsOf(subjects).map((f) => ({ id: f.id, subject: f.subjectCode, prompt: f.question, answer: f.answer, topic: f.topic, math: f.math })),
+      ...flashcardsOf(subjects).map((f) => ({ id: f.id, subject: f.subjectCode, prompt: f.question, answer: f.answer, topic: f.topic, math: f.math, figure: f.figure })),
     ];
     return byTopic(all, topic);
   }, [subject, topic, scope, contentVersion]);
@@ -177,6 +180,7 @@ export const SwipeCards: React.FC = () => {
           >
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{card!.subject}</span>
             <p className="mt-3 text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-50"><RichText text={card!.prompt} math={card!.math} /></p>
+            {card!.figure && <FigureView figure={card!.figure} className="mt-3" />}
             <div className="mt-auto pt-6">
               {revealed ? (
                 <div>

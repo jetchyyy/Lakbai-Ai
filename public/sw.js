@@ -1,4 +1,8 @@
-const CACHE_NAME = 'ceepa-v14';
+const CACHE_NAME = 'ceepa-v15';
+// Public pages that the build writes as their own HTML (title, description, summary text). Their
+// responses must not become the offline copy of /index.html, which belongs to the plain app shell.
+// Keep in step with src/data/public/seoPages.ts (src/data/public/seoPages.test.ts checks it).
+const PRERENDERED = /^\/(welcome|cpa|nursing|let|civil|electrical|mechanical|pharmacy|psychometrician|civil-service|drivers-license(\/fil)?)$/;
 // Only files that exist in the production build. Hashed JS/CSS in /assets is
 // cached on first use by the fetch handler below.
 const ASSETS = [
@@ -51,11 +55,12 @@ self.addEventListener('fetch', (e) => {
         .then((res) => {
           if (res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+            const own = PRERENDERED.test(new URL(e.request.url).pathname);
+            caches.open(CACHE_NAME).then((cache) => cache.put(own ? e.request : '/index.html', copy));
           }
           return res;
         })
-        .catch(() => caches.match('/index.html').then((r) => r || caches.match('/')))
+        .catch(() => caches.match(e.request).then((r) => r || caches.match('/index.html')).then((r) => r || caches.match('/')))
     );
     return;
   }

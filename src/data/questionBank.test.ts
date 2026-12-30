@@ -1,6 +1,6 @@
 import { beforeAll, describe, it, expect } from 'vitest';
 import { _setContent, loadSubjects } from './content';
-import { getPool, subjectOf, QUESTIONS_BY_SUBJECT } from './questionBank';
+import { getPool, quickGameItems, subjectOf, QUESTIONS_BY_SUBJECT } from './questionBank';
 import { SUBJECT_CODES } from '../types';
 import { topicsFor } from '../lib/topics';
 import { ALL_TRACKS } from '../lib/tracks';
@@ -78,5 +78,15 @@ describe('quick games', () => {
   it('keeps every Civil item for mock papers', () => {
     _setContent('quizzes', 'CSTR', items('cstr'));
     expect(getPool('CSTR', 'all', null, undefined, true)).toHaveLength(3);
+  });
+  it('driving games keep sign and signal drawings and skip road scenes', () => {
+    const base = { options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'x', difficulty: 'easy', topic: 't', reference: 'r', category: 'theory' } as const;
+    const pool = [
+      { ...base, id: 'dsgn-001', question: 'plain' },
+      { ...base, id: 'dsgn-002', question: 'sign', figure: { type: 'picture', src: '/signs/r1-1.png', alt: 'A red octagon with white letters' } },
+      { ...base, id: 'dsgn-003', question: 'light', figure: { type: 'signal', shown: { kind: 'light', color: 'red' } } },
+      { ...base, id: 'drul-001', question: 'scene', figure: { type: 'road', layout: 'cross' } },
+    ];
+    expect(quickGameItems(pool as never).map((q) => q.id)).toEqual(['dsgn-001', 'dsgn-002', 'dsgn-003']);
   });
 });

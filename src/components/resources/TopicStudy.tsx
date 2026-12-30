@@ -201,7 +201,7 @@ export const TopicStudy: React.FC = () => {
           {data.cards.map((c) => (
             <details key={`${c.id}-${showAll}`} open={showAll} className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-3 p-4 text-sm font-medium text-slate-900 dark:text-slate-50 [&::-webkit-details-marker]:hidden">
-                <span className="min-w-0"><RichText text={c.question} math={c.math} /></span>
+                <span className="min-w-0 flex-1"><RichText text={c.question} math={c.math} />{c.figure && <FigureView figure={c.figure} className="mt-2" />}</span>
                 <ChevronDown className="w-4 h-4 mt-0.5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden />
               </summary>
               <p className="px-4 pb-4 -mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-line"><RichText text={c.answer} math={c.math} /></p>

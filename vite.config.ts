@@ -1,12 +1,38 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import { AI_KB_PREFIX, AI_KB_SHARDS, aiShardOf, type AiKbQuestion } from './src/shared/aiTutor.ts'
 import { aiKbQuestion, type AiKbSource } from './src/lib/aiKb.ts'
+import { SEO_PAGES } from './src/data/public/seoPages.ts'
+import { renderPublicPage } from './src/lib/prerender.ts'
 
 /** Public pages search engines should index (the rest of the app is behind login). */
-const PUBLIC_ROUTES = ['/welcome', '/pharmacy', '/psychometrician', '/login', '/signup', '/terms', '/privacy', '/sources']
+const PUBLIC_ROUTES = [...SEO_PAGES.map((p) => p.path), '/login', '/signup', '/terms', '/privacy', '/sources']
+
+/**
+ * After the build, writes one HTML file per public page next to index.html (/drivers-license is served from
+ * drivers-license.html: Workers Assets answers /x from x.html without a redirect), each with its own title,
+ * description, canonical, share tags and a short crawlable summary. No work per request.
+ */
+function prerenderPages(siteUrl: string): Plugin {
+  return {
+    name: 'ceepa-prerender-pages',
+    apply: 'build',
+    applyToEnvironment: (environment) => environment.name === 'client',
+    writeBundle(options) {
+      const dir = options.dir
+      if (!dir) return
+      const shell = readFileSync(join(dir, 'index.html'), 'utf8')
+      for (const page of SEO_PAGES) {
+        const file = join(dir, `${page.path.slice(1)}.html`)
+        mkdirSync(dirname(file), { recursive: true })
+        writeFileSync(file, renderPublicPage(shell, page, siteUrl))
+      }
+    },
+  }
+}
 
 /** Emits robots.txt and sitemap.xml for the site address in VITE_SITE_URL. */
 function seoFiles(siteUrl: string): Plugin {
@@ -133,6 +159,6 @@ export default defineConfig(({ mode }) => {
   }
   return {
     // cloudflare(): runs worker/index.ts (the /api) inside Vite in dev and builds it for deploy.
-    plugins: [react(), cloudflare(), siteData(), seoFiles(siteUrl), aiKnowledge()],
+    plugins: [react(), cloudflare(), siteData(), seoFiles(siteUrl), aiKnowledge(), prerenderPages(siteUrl)],
   }
 })

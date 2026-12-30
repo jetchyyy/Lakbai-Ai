@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import { getContentLang, localizeFlashcard, localizeLightning, localizeQuestion, subscribeContentLang } from '../lib/contentLang';
 import type { Flashcard, GlossaryEntry, LightningItem, Question, Situation, SubjectCode } from '../types';
 
 /**
@@ -43,6 +44,8 @@ const notify = () => {
   version += 1;
   listeners.forEach((l) => l());
 };
+// Choosing English or Filipino redraws every page that reads content (see lib/contentLang.ts).
+subscribeContentLang(notify);
 const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
@@ -78,6 +81,9 @@ export function isLoaded(codes: readonly SubjectCode[], kinds: readonly ContentK
   return codes.every((c) => kinds.every((k) => store[k].has(c)));
 }
 
+/** The current content version (see useContentVersion). */
+export const getContentVersion = () => version;
+
 /** Changes whenever more content has loaded: use it as a memo dependency. */
 export function useContentVersion(): number {
   return useSyncExternalStore(subscribe, () => version, () => version);
@@ -112,14 +118,40 @@ export const ContentGate: React.FC<{
   useSubjectsLoaded(subjects, kinds) ? React.createElement(React.Fragment, null, children) : React.createElement(React.Fragment, null, fallback);
 
 const EMPTY: never[] = [];
-/** One subject returns the cached array itself (stable for React deps); several are combined. */
-const read = <T,>(kind: ContentKind, codes: readonly SubjectCode[]): T[] =>
-  codes.length === 1 ? ((store[kind].get(codes[0]) ?? EMPTY) as T[]) : codes.flatMap((c) => (store[kind].get(c) ?? EMPTY) as T[]);
 
-export const questionsOf = (codes: readonly SubjectCode[]) => read<Question>('quizzes', codes);
-export const flashcardsOf = (codes: readonly SubjectCode[]) => read<Flashcard>('flashcards', codes);
+/** Filipino copies of a loaded array, made once per array (so a subject's array stays stable for React deps). */
+const filipino = new WeakMap<object, unknown[]>();
+function inChosenLanguage<T>(items: T[], localize?: (item: T) => T): T[] {
+  if (!localize || getContentLang() !== 'fil' || !items.some((i) => (i as { fil?: unknown }).fil)) return items;
+  let copy = filipino.get(items) as T[] | undefined;
+  if (!copy) filipino.set(items, (copy = items.map(localize)));
+  return copy;
+}
+
+/** One subject returns the cached array itself (stable for React deps); several are combined. */
+const read = <T,>(kind: ContentKind, codes: readonly SubjectCode[], localize?: (item: T) => T): T[] =>
+  codes.length === 1
+    ? inChosenLanguage((store[kind].get(codes[0]) ?? EMPTY) as T[], localize)
+    : codes.flatMap((c) => inChosenLanguage((store[kind].get(c) ?? EMPTY) as T[], localize));
+
+const hasFil = new WeakMap<object, boolean>();
+/** True when any loaded question, flashcard or true/false item has a Filipino version (of `codes`, default every loaded subject). */
+export function hasFilipino(codes?: readonly SubjectCode[]): boolean {
+  for (const k of ['quizzes', 'flashcards', 'lightning'] as const) {
+    for (const [code, items] of store[k]) {
+      if (codes && !codes.includes(code)) continue;
+      let found = hasFil.get(items);
+      if (found === undefined) hasFil.set(items, (found = items.some((i) => (i as { fil?: unknown }).fil !== undefined)));
+      if (found) return true;
+    }
+  }
+  return false;
+}
+
+export const questionsOf = (codes: readonly SubjectCode[]) => read<Question>('quizzes', codes, (q) => localizeQuestion(q, 'fil'));
+export const flashcardsOf = (codes: readonly SubjectCode[]) => read<Flashcard>('flashcards', codes, (c) => localizeFlashcard(c, 'fil'));
 export const glossaryOf = (codes: readonly SubjectCode[]) => read<GlossaryEntry>('glossary', codes);
-export const lightningOf = (codes: readonly SubjectCode[]) => read<LightningItem>('lightning', codes);
+export const lightningOf = (codes: readonly SubjectCode[]) => read<LightningItem>('lightning', codes, (t) => localizeLightning(t, 'fil'));
 /** Board-style situations (case + 5 items); only some subjects (the NLE papers) have them. */
 export const situationsOf = (codes: readonly SubjectCode[]) => read<Situation>('situations', codes);
 

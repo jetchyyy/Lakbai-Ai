@@ -18,6 +18,7 @@ import { OPTION_LETTERS, correctIndexes, isCorrectAnswer, isPicked, isSata, togg
 import { useTrack } from '../lib/tracks';
 import { QuestionStem } from '../components/quiz/QuestionStem';
 import { RichText } from '../components/common/RichText';
+import { LangToggle } from '../components/common/LangToggle';
 
 
 /** Questions shown at a time; each one is a full card. */
@@ -128,6 +129,8 @@ export const Mistakes: React.FC = () => {
           </Button>
         )}
       </div>
+
+      <div className="mb-3 flex justify-end"><LangToggle /></div>
 
       {/* Filter Bar */}
       <div className="flex gap-1.5 overflow-x-auto pb-3 mb-6 scrollbar-hide border-b border-slate-50 dark:border-slate-800/80">

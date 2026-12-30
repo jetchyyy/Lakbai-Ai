@@ -8,9 +8,16 @@ import { ChartTable } from './ChartTable';
 import { draw } from './draw';
 import { Sheet } from './primitives';
 
-function render(figure: Figure, uid: string): React.ReactElement | null {
+/** Sign pictures are small drawings: keep their own proportions and cap their size (they look wrong stretched). */
+const isSign = (figure: Figure) => figure.type === 'picture' && figure.src.startsWith('/signs/');
+
+function render(figure: Figure, uid: string, big = false): React.ReactElement | null {
   try {
     if (validateFigure(figure).length) return null;
+    if (figure.type === 'picture' && isSign(figure)) {
+      const cap = big ? 'max-h-80 max-w-[20rem]' : 'max-h-[200px] max-w-[200px]';
+      return <img src={figure.src} alt={figureAlt(figure)} className={cn('mx-auto block h-auto w-auto rounded-lg', cap)} />;
+    }
     if (figure.type === 'picture') return <img src={figure.src} alt={figureAlt(figure)} width={960} height={720} className="h-auto w-full rounded-lg" />;
     if (figure.type === 'chart' && figure.kind === 'table') return <ChartTable figure={figure} />;
     const sheet = new Sheet(uid);
@@ -54,7 +61,7 @@ const Enlarged: React.FC<{ figure: Figure; onClose: () => void }> = ({ figure, o
         </button>
         {/* On a phone the drawing is wider than the screen, so it can be panned. */}
         <div className="overflow-auto">
-          <div className={figure.type === 'picture' || (figure.type === 'chart' && figure.kind === 'table') ? undefined : 'min-w-[30rem]'}>{render(figure, uid)}</div>
+          <div className={figure.type === 'picture' || (figure.type === 'chart' && figure.kind === 'table') ? undefined : 'min-w-[30rem]'}>{render(figure, uid, true)}</div>
         </div>
         {figure.caption && <p className="pt-2 text-center text-sm text-slate-600 dark:text-slate-300">{figure.caption}</p>}
       </div>

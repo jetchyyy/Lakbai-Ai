@@ -17,6 +17,7 @@ import { useFreeLimits } from '../lib/plan';
 import { useSession } from '../lib/auth';
 import { buildQuizContext } from '../lib/odySnapshot';
 import { shuffleArray } from '../lib/utils';
+import { LangToggle } from '../components/common/LangToggle';
 import { QUESTION_TYPE_LABELS, filterByQuestionType, parseQuestionType } from '../lib/questionCategory';
 import { parseTopic } from '../lib/topics';
 import { useTrack } from '../lib/tracks';
@@ -309,6 +310,7 @@ const QuizSessionView: React.FC<QuizSessionViewProps> = ({ isCustom, customConfi
 
           {/* Progress bar */}
           <ProgressBar current={currentIdx + 1} total={totalQuestions} />
+          <div className="flex justify-end"><LangToggle /></div>
 
           {/* Question Card */}
           <QuestionCard

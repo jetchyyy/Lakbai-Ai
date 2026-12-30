@@ -9,6 +9,7 @@ import { CATEGORY_LABELS } from '../../lib/questionCategory';
 import { AskOdy } from './AskOdy';
 import { OPTION_LETTERS, isPicked, isSata, correctIndexes } from '../../lib/sata';
 import { QuestionStem } from './QuestionStem';
+import { localizeQuestion, useContentLang } from '../../lib/contentLang';
 import { RichText } from '../common/RichText';
 
 interface QuestionCardProps {
@@ -26,7 +27,7 @@ interface QuestionCardProps {
 }
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
-  question,
+  question: held,
   selectedIdx,
   showFeedback,
   isBookmarked,
@@ -35,6 +36,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   removedOptions,
   hintSlot,
 }) => {
+  // A question held by the page (choices already shuffled) follows the chosen language, order unchanged.
+  const lang = useContentLang();
+  const question = localizeQuestion(held, lang);
   const sata = isSata(question);
   const correct = correctIndexes(question);
   useCalculatorFor(question.category === 'problem');

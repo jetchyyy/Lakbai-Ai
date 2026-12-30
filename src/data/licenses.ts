@@ -16,6 +16,7 @@ export const LICENSE_GROUPS = [
   { id: 'accounting', label: 'Accounting' },
   { id: 'teaching', label: 'Teaching' },
   { id: 'government', label: 'Government' },
+  { id: 'driving', label: 'Driving' },
 ] as const;
 export type LicenseGroupId = (typeof LICENSE_GROUPS)[number]['id'];
 
@@ -218,6 +219,22 @@ export const LICENSES: License[] = [
     flag: 'civilService',
     openBlurb: 'Practice, hand-method numerical solutions, data interpretation and timed mock exams for Professional and Subprofessional levels.',
     openFacts: ['Professional & Subprofessional levels', 'Verbal (English & Filipino), Numerical, Analytical, Clerical & GenInfo', 'No-calculator hand methods & 80% readiness target'],
+  },
+  {
+    id: 'drivers-license',
+    group: 'driving',
+    path: '/drivers-license',
+    brand: "Driver's License",
+    exam: "Driver's License Written Exam (LTO)",
+    short: 'LTO exam',
+    audience: 'Student drivers and first-time license applicants, Non-Professional and Professional',
+    status: 'waitlist',
+    blurb: "Free practice for the LTO written exam, in English and Filipino, with road signs. The full 60-item mock exam is coming.",
+    facts: ['Try 20 free questions and a sign quiz, no account', 'Non-Professional and Professional levels', 'English and Filipino'],
+    waitlist: 'dl',
+    flag: 'driversLicense',
+    openBlurb: 'Road signs, road rules and laws, with a 60-item mock exam, in English and Filipino.',
+    openFacts: ['60-item mock exam, 80% to pass', 'Non-Professional and Professional levels', 'English and Filipino, with road sign drawings'],
   },
 ];
 

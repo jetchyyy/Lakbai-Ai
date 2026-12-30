@@ -1,5 +1,15 @@
-import type { ChartFigure, CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PatternCell, PatternShape, PlantPart } from '../types/figure.ts';
+import type { ChartFigure, RoadArm, RoadFigure, SignalFigure, CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PatternCell, PatternShape, PlantPart } from '../types/figure.ts';
 
+
+/** Arms that exist in each layout. */
+export const ROAD_ARMS: Record<RoadFigure['layout'], RoadArm[]> = {
+  cross: ['N', 'E', 'S', 'W'],
+  tee: ['E', 'S', 'W'],
+  straight: ['N', 'S'],
+  roundabout: ['N', 'E', 'S', 'W'],
+};
+
+export const ROAD_KINDS: string[] = ['car', 'motorcycle', 'jeepney', 'bus', 'truck', 'bicycle', 'ambulance', 'fire-truck', 'police'];
 
 const n = (v: number) => String(Number(Number(v).toFixed(3)));
 const list = (items: (string | undefined)[]) => items.filter(Boolean).join('; ');
@@ -221,7 +231,40 @@ function describe(f: Figure): string {
       return chartText(f);
     case 'pattern':
       return patternText(f);
+    case 'road':
+      return roadText(f);
+    case 'signal':
+      return signalText(f);
   }
+}
+
+const ARM_WORD = { N: 'north', S: 'south', E: 'east', W: 'west' } as const;
+const LAYOUT_WORD = { cross: 'Four-way intersection', tee: 'T-junction', straight: 'Straight road', roundabout: 'Roundabout with four roads' } as const;
+const CENTER_WORD = {
+  'broken-white': 'a broken white center line', 'solid-white': 'a solid white center line', 'broken-yellow': 'a broken yellow center line',
+  'solid-yellow': 'a solid yellow center line', 'double-yellow': 'a double solid yellow center line',
+  'solid-broken-yellow': 'a yellow center line, solid on the northbound side and broken on the other',
+} as const;
+
+/** What is drawn, never what it means. Vehicles are listed in the order given (the first is nearest the junction). */
+function roadText(f: RoadFigure): string {
+  const lanes = f.lanes ?? 1;
+  const moves = { straight: 'going straight', left: 'turning left', right: 'turning right', 'u-turn': 'making a U-turn', overtake: 'moving into the opposite lane to pass', parked: 'parked at the road edge' } as const;
+  return list([
+    `Top view, north at the top, traffic keeps right: ${LAYOUT_WORD[f.layout].toLowerCase()} with ${lanes === 2 ? 'two lanes' : 'one lane'} each way and ${CENTER_WORD[f.center ?? 'broken-white']}`,
+    ...(f.vehicles ?? []).map((v) => `vehicle ${v.label} is a ${v.kind.replace('-', ' ')} coming from the ${ARM_WORD[v.from]}${v.at === 'inside' ? ', already inside the junction' : ''}${v.move ? `, ${moves[v.move]}` : ''}${lanes === 2 && v.lane ? `, in lane ${v.lane}` : ''}`),
+    ...(f.controls ?? []).map((c) => `${c.kind === 'stop' ? 'stop sign' : c.kind === 'give-way' ? 'give way sign' : `${c.kind} traffic light`} on the right-hand side of the ${ARM_WORD[c.arm]} road`),
+    f.crosswalks?.length ? `crosswalk on the ${f.crosswalks.map((a) => ARM_WORD[a]).join(' and ')} road${f.crosswalks.length > 1 ? 's' : ''}` : undefined,
+    f.pedestrian ? `a person on the ${ARM_WORD[f.pedestrian]} crosswalk` : undefined,
+    f.yellowBox ? 'a yellow box with a cross painted in the junction' : undefined,
+  ]);
+}
+
+function signalText(f: SignalFigure): string {
+  const s = f.shown;
+  if (s.kind === 'light') return `Vertical traffic light with the ${s.color} lamp lit${s.arrow ? ` as a ${s.arrow === 'up' ? 'straight-ahead' : s.arrow} arrow` : ''}${s.flashing ? ', flashing' : ''}`;
+  if (s.kind === 'lane') return s.mark === 'red-x' ? 'Overhead lane signal showing a red cross' : 'Overhead lane signal showing a green arrow pointing down';
+  return `Rear view of a car with the driver's left arm ${s.pose === 'left' ? 'stretched straight out of the window' : s.pose === 'right' ? 'out of the window, forearm bent upward' : 'out of the window, forearm pointing down'}`;
 }
 
 function chartText(f: ChartFigure): string {
@@ -817,6 +860,43 @@ function check(f: Figure): string[] {
           }
         }
       }
+      break;
+    }
+    case 'road': {
+      const arms = ROAD_ARMS[f.layout];
+      need(Boolean(arms), 'unknown road layout');
+      if (!arms) break;
+      need(f.center === undefined || ['broken-white', 'solid-white', 'broken-yellow', 'solid-yellow', 'double-yellow', 'solid-broken-yellow'].includes(f.center), 'unknown center line');
+      need(f.lanes === undefined || f.lanes === 1 || f.lanes === 2, 'lanes must be 1 or 2');
+      const vs = f.vehicles ?? [];
+      need(vs.length <= 6, 'draw at most 6 vehicles');
+      need(new Set(vs.map((v) => v.label)).size === vs.length, 'vehicle letters repeat');
+      for (const v of vs) {
+        need(/^[A-Z]$/.test(v.label), 'a vehicle letter is one capital letter');
+        need(ROAD_KINDS.includes(v.kind), `unknown vehicle ${v.kind}`);
+        need(arms.includes(v.from), `vehicle ${v.label} comes from an arm that does not exist`);
+        need(v.move === undefined || ['straight', 'left', 'right', 'u-turn', 'overtake', 'parked'].includes(v.move), 'unknown move');
+        need(v.lane === undefined || v.lane === 1 || (v.lane === 2 && f.lanes === 2), 'lane 2 needs a two-lane road');
+        need(v.at === undefined || v.at === 'approach' || v.at === 'inside', 'unknown place');
+        need(f.layout !== 'straight' || !v.move || ['straight', 'overtake', 'parked'].includes(v.move), 'a straight road has no turns');
+        need(f.layout !== 'roundabout' || (v.move !== 'overtake' && v.move !== 'parked'), 'no overtaking or parking drawn on a roundabout');
+        need(f.layout !== 'tee' || v.from !== 'N', 'a T-junction has no north road');
+      }
+      for (const c of f.controls ?? []) {
+        need(arms.includes(c.arm) && ['stop', 'give-way', 'red', 'yellow', 'green'].includes(c.kind), 'a sign or light is on an arm that does not exist');
+        need(f.layout !== 'straight', 'a straight road has no junction to control');
+      }
+      for (const a of f.crosswalks ?? []) need(arms.includes(a), 'a crosswalk is on an arm that does not exist');
+      need(!f.pedestrian || (f.crosswalks ?? []).includes(f.pedestrian), 'a person needs a crosswalk');
+      need(!f.yellowBox || f.layout === 'cross' || f.layout === 'tee', 'a yellow box needs a cross or T-junction');
+      break;
+    }
+    case 'signal': {
+      const s = f.shown;
+      if (!s) { need(false, 'nothing is shown'); break; }
+      if (s.kind === 'light') need(['red', 'yellow', 'green'].includes(s.color) && (s.arrow === undefined || ['left', 'right', 'up'].includes(s.arrow)), 'unknown light');
+      else if (s.kind === 'lane') need(s.mark === 'red-x' || s.mark === 'green-arrow', 'unknown lane mark');
+      else need(s.kind === 'hand' && ['left', 'right', 'stop'].includes(s.pose), 'unknown hand signal');
       break;
     }
     default:

@@ -26,7 +26,7 @@ describe('figures', () => {
   it('has two samples of every type', () => {
     const counts = new Map<string, number>();
     for (const f of SAMPLE_FIGURES) counts.set(f.type, (counts.get(f.type) ?? 0) + 1);
-    expect(counts.size).toBe(23);
+    expect(counts.size).toBe(25);
     expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(2);
   });
 

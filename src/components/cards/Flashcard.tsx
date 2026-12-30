@@ -4,6 +4,7 @@ import { Flashcard as FlashcardType } from '../../types';
 import { Card } from '../common/Card';
 import { QuestionStem } from '../quiz/QuestionStem';
 import { RichText } from '../common/RichText';
+import { localizeFlashcard, useContentLang } from '../../lib/contentLang';
 
 interface FlashcardProps {
   card: FlashcardType;
@@ -14,12 +15,13 @@ interface FlashcardProps {
 }
 
 export const Flashcard: React.FC<FlashcardProps> = ({
-  card,
+  card: held,
   isBookmarked,
   onBookmarkToggle,
   onSwipeRight,
   onSwipeLeft,
 }) => {
+  const card = localizeFlashcard(held, useContentLang());
   const [flipped, setFlipped] = useState(false);
 
   const handleCardClick = () => {
@@ -32,7 +34,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
   };
 
   return (
-    <div className="w-full max-w-md h-80 mx-auto select-none" style={{ perspective: '1000px' }}>
+    <div className={`w-full max-w-md mx-auto select-none ${card.figure ? 'h-[30rem]' : 'h-80'}`} style={{ perspective: '1000px' }}>
       {/* Outer Animator Div */}
       <div
         onClick={handleCardClick}
@@ -64,8 +66,8 @@ export const Flashcard: React.FC<FlashcardProps> = ({
           </div>
 
           {/* Question Text */}
-          <div className="flex-1 flex flex-col justify-center items-center text-center px-2">
-            <QuestionStem text={card.question} math={card.math} className="max-w-full text-base md:text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug" />
+          <div className="flex-1 min-h-0 flex flex-col justify-center items-center text-center px-2 overflow-y-auto">
+            <QuestionStem text={card.question} math={card.math} figure={card.figure} className="max-w-full text-base md:text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug" />
           </div>
 
           {/* Footer Instruction */}
