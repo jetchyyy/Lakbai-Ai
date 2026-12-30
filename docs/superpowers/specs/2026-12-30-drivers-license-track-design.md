@@ -1,6 +1,6 @@
 # Driver's License (`dl`) track: design and plan
 
-Date: 2026-12-30. Status: **draft, waiting for the owner's decisions in section 8.** Nothing is built.
+Date: 2026-12-30. Status: **draft, waiting for the owner's go-ahead.** Nothing is built. Updated the same day: format and price settled, goal is traffic, public sources checked.
 
 Covers the LTO theoretical (written) exam for the Non-Professional and Professional driver's licenses. It does not teach the practical driving test and does not replace the required driving courses.
 
@@ -16,24 +16,24 @@ Against:
 - **Strong free competition.** Many sites give practice tests without a login. Paid ones seen on 2026-12-30 were ₱149 and ₱299, one time.
 - We found no official count of takers or passing rate, so we cannot size it the way we did Civil Service.
 
-So treat it mainly as a way to get people into Lakbai AI, with Pro sales as a bonus.
+**Owner's decision: this track is here to drive traffic.** Pro sales are a bonus. That puts the public page and free practice first (section 3).
 
 ## 2. The exam
 
-`lto.gov.ph` refuses automated reads (HTTP 403), so no official text was read. **Step 1 is to confirm this table from the PDFs in Sources, opened by the owner in a browser.**
+The owner took this exam and remembers 60 items and 80% to pass, which matches the best public sources. We build on that. `lto.gov.ph` refuses automated reads (HTTP 403), so no LTO page or PDF was read directly.
 
 | | Non-Professional | Professional | How sure |
 |---|---|---|---|
-| Items | 60, drawn at random | 60, drawn at random | Good: a driving-course slide deck on RA 10930 and two sites that cite its rules (IRR sec. 11.1.3) |
+| Items | 60, drawn at random | 60, drawn at random | Settled: the owner's own exam, a driving-course slide deck on RA 10930, and sites that cite its rules (IRR sec. 11.1.3) |
 | To pass | 48 (80%) | 48 (80%) | Same sources |
 | Extra | - | Code CE (articulated vehicles): 10 more items, 8 to pass | Same sources |
 | Minimum age | 17 | 18 for motorcycles and light vehicles; 21-22 for heavy | The slide deck |
 | Time limit | Not published | Not published | One site says the Citizen's Charter allots 1 h 40 min for the whole step |
 | Language | English or Filipino | English or Filipino | Reviewer sites only |
-| Retake after failing | **Unclear** | **Unclear** | Sites say next working day, one month, or up to two years |
+| Retake after failing | Next working day | Next working day | Two sites citing the Citizen's Charter; older sites say one month (a 2005 circular). Page says to confirm with the LTO |
 | Items per topic | Not published | Not published | Any split is our estimate |
 
-**The common mistake:** many sites still say 40 items for Non-Pro and 60 for Pro, with 75% to pass. That traces to a 2008 circular (AHS-2008-949), older than RA 10930. We go with 60 and 80% unless the PDFs say otherwise; it is also the safer target, since anyone ready for 80% is ready for 75%.
+**The common mistake:** many sites still say 40 items for Non-Pro and 60 for Pro, with 75% to pass. That traces to a 2008 circular (AHS-2008-949), older than RA 10930. We use 60 and 80%, and the page can explain why other sites differ. People search for exactly this.
 
 Exams can be for one vehicle code or a combination (A motorcycle, B car, C truck, D bus, and so on). Not in version 1 as a setting; motorcycle and heavy vehicle are topics people can pick.
 
@@ -55,12 +55,22 @@ Exams can be for one vehicle code or a combination (A motorcycle, B car, C truck
 - Mock exam: 60 items, 80%, 60 minutes, always labeled as our own time limit. No Mock Boards page in version 1.
 - The page says we are not affiliated with the LTO. No LTO logo.
 
+### Traffic: what brings people in
+
+1. **Free practice without an account, at `/drivers-license`.** 20 questions with explanations, a sign quiz, and an English/Filipino switch. Competing pages already give this without a login, so a sign-up wall would lose the visit. After the score, invite them to save progress, take the full 60-item mock and practice weak topics in a free account.
+2. **Pages Google can read.** Today every public page is sent with the same title and no text of its own until the app loads (checked on `/cpa` and `/civil-service`). Give `/drivers-license` and its Filipino version ready-made HTML with their own title, description, questions and answers. Do it so every license page benefits.
+3. **A few useful pages:** road signs and their meanings, Non-Pro and Pro differences, passing score and retakes, and the reviewer in Filipino.
+4. **A "Preparing for another exam?" link** to the other licenses, starting with Civil Service, which also needs no particular degree.
+5. **Measure it:** visits, finished free quizzes, sign-ups, and moves to another license. Judge the track by those, not by sales.
+
+Public practice runs in the browser from a static file, so it adds almost no Worker requests on the Free plan.
+
 ### What must change beyond the usual track steps
 
 | Piece | Why |
 |---|---|
 | **License switch rule** | Switching tracks is limited to once every 30 days. A nurse who opens Driver's License for a week would be locked out of NLE. Entering `dl`, and going back to the license they came from, should be free. Going from `dl` to a third license still counts, or it becomes a loophole. Needs one column to remember the previous license. |
-| **Sign drawings** | New figure type `sign`: a shape plus a symbol, drawn in code like our other figures. Around 90 signs. Also used on flashcards. |
+| **Sign drawings** | New figure type `sign`: shows a ready-made drawing by its sign code. Wikimedia Commons has about 270 files for Philippine signs: 219 public domain, about 50 CC BY-SA (expressway, route and direction signs). Use the public domain ones; draw our own where only CC BY-SA exists. Around 90 signs needed. Also used on flashcards. |
 | **Road drawings** | New figure type `road`: an intersection seen from above with vehicles, arrows, lane lines and lights, for right of way and markings. |
 | **Filipino and English** | Today an item has one language. Add an optional Filipino version of the question, choices and explanation, and an English/Filipino switch for this track. Same item, same id, so progress is shared. |
 | **Exam date** | Sign-up offers fixed sittings. Here people pick their own date, or "not booked yet", and the study plan must accept 3 to 30 days. |
@@ -85,6 +95,7 @@ Rules for writers:
 - **Original items only.** Never copy other reviewers or "leaked" LTO questions. If the LTO publishes sample questions, use them only to learn scope and style.
 - Signs follow the DPWH Road Signs and Pavement Markings Manual (May 2012 edition, made the official reference by DO 41 s. 2012). Check for a newer edition first.
 - Every law or penalty item cites its section and the date checked. Main sources: RA 4136, RA 10930 and its rules, RA 8750 (seat belts), RA 10054 (helmets), RA 10586 (drunk and drugged driving), RA 10666 (children on motorcycles), RA 10913 (distracted driving), RA 11229 (child seats).
+- The LTO manual is "all rights reserved", and copying needs written permission. Learn the scope and facts from it; write our own words and never reuse its text or pictures.
 - Fines and fees change often. Keep them few, and in one list so one edit finds every affected item.
 - Where national law and a city rule differ, ask about the national law and say so.
 - Safety items need one clearly right answer. "What would you do" items with two defensible answers are cut.
@@ -99,10 +110,10 @@ Rules for writers:
 
 ## 5. Order of work
 
-1. **Confirm facts.** Owner downloads the four LTO PDFs. Write `docs/research/drivers-license/`: overview, laws, sign list, one guide per subject.
-2. **Waitlist page.** Can go live on its own.
+1. **Research** from the public sources below. Write `docs/research/drivers-license/`: overview, laws, sign list, one guide per subject.
+2. **Public page** with free practice, as soon as the pilot items are checked. This replaces the usual waitlist page.
 3. **App side.** Track, level, migration, switch rule, own exam date, tests.
-4. **Drawings.** `sign`, then `road`, with a page showing all of them for the owner to check.
+4. **Drawings.** `sign` from public domain files, then `road`, with a page showing all of them for the owner to check.
 5. **Language switch.**
 6. **Pilot of 40 items** in both languages, including 15 signs, for the owner to read.
 7. **Full bank**, signs and rules first, Professional last. Then Filipino.
@@ -129,34 +140,45 @@ Pushing, the migration and each deploy need the owner's word.
 
 | Risk | What we do |
 |---|---|
-| Format is not what we think | Step 1 comes before any content; all numbers live in one config file |
+| LTO changes the format | All numbers live in one config file |
 | Wrong or outdated law | Source and date on every law item; one list of fines and fees; recheck twice a year |
 | Wrong sign drawing | Side by side check against the DPWH manual |
-| Too few people pay | Small bank, no mock boards, reuse Civil Service code; look at numbers before phase 2 |
+| Traffic does not come: these searches are crowded | Public page first, before the full bank; look at visits and sign-ups before phase 2 |
 | Many free users on the Cloudflare Free plan (100,000 requests a day) | Check usage first; open in batches from the waitlist |
 | Users aged 17 | Check that the sign-up terms, privacy page and payments cover minors before opening |
 
-## 8. Decisions for the owner
+## 8. Decisions
 
-| | Recommended | Other option |
-|---|---|---|
-| Price | Same Pro as other tracks; show Pro Monthly and hide the Season Pass here | A cheap one-time pass just for this track. Pro is one date for the whole account today, so a cheap pass would open every license unless we also build per-track Pro |
-| Language | English and Filipino at launch | English first, Filipino later. Less work, but weaker for jeepney, taxi and delivery drivers |
-| Level | Both at launch | Non-Pro first; saves only `DPRO` |
-| Switch rule | Free to enter and return | Keep the 30-day limit; few board takers would try it |
-| Renewal exam | After launch | At launch |
-| Reviewer | A driving instructor reads flagged items | Agents and owner only |
+Owner, 2026-12-30:
+- 60 items, 80% to pass.
+- Same price as the other tracks.
+- The goal is traffic.
+- Use public sources.
+
+Planned unless the owner says otherwise:
+- English and Filipino at launch. People search in both.
+- Both levels at launch.
+- Free to switch in, and back to the license they came from.
+- Hide the 6-month Season Pass on this track.
+- Renewal (CDE) exam after launch.
+- A driving instructor reads the flagged items if one is available.
 
 ## Sources
 
 Read or found by search on 2026-12-30.
 
-Official, to be opened by the owner (blocked for us):
+Official or public, opened by us:
+- Laws, full text on lawphil.net: [RA 4136](https://lawphil.net/statutes/repacts/ra1964/ra_4136_1964.html), [RA 10930](https://lawphil.net/statutes/repacts/ra2017/ra_10930_2017.html), [RA 8750](https://lawphil.net/statutes/repacts/ra1999/ra_8750_1999.html), [RA 10054](https://lawphil.net/statutes/repacts/ra2010/ra_10054_2010.html), [RA 10586](https://lawphil.net/statutes/repacts/ra2013/ra_10586_2013.html), [RA 10666](https://lawphil.net/statutes/repacts/ra2015/ra_10666_2015.html), [RA 10913](https://lawphil.net/statutes/repacts/ra2016/ra_10913_2016.html), [RA 11229](https://lawphil.net/statutes/repacts/ra2019/ra_11229_2019.html). Check each for later amendments.
+- Sign manual order, DPWH DO 41 s. 2012: https://dpwh.gov.ph/DPWH/sites/default/files/issuances/DO_041_S2012.pdf (the order; not confirmed that it holds the full manual)
+- Sign list and drawings: https://en.wikipedia.org/wiki/Road_signs_in_the_Philippines
+- Text of the LTO Filipino Driver's Manual Vol. 1, 2nd edition 2021, on an unofficial copy: https://pdfcoffee.com/free-lto-filipino-drivers-manual-vol-1-2nd-edition-2-pdf-free.html
+- Retake rule and other Charter details: https://papelesph.com/lto-exam-reviewer/ (independent site)
+
+Official but blocked for our tools; a normal browser may open them:
+- Filipino Driver's Manual Vol. 1: https://lto.gov.ph/wp-content/uploads/2023/10/FDM-Vol.-1-2nd-Edition.pdf
+- Course page with Vol. 2 and topic PDFs: https://lto.gov.ph/comprehensive-drivers-education-program/
 - Rules of RA 10930: https://lto.gov.ph/wp-content/uploads/2023/09/IRR-RA10930-1.pdf
 - Citizen's Charter 2025: https://lto.gov.ph/wp-content/uploads/2025/09/LTO-CC-2025-External.pdf
-- Licensing rules AVT-2015-030: https://lto.gov.ph/wp-content/uploads/2023/10/AVT_2015_030.pdf
-- The LTO Filipino Driver's Manual; reported free on lto.gov.ph, direct link not found
-- DPWH DO 41 s. 2012: https://dpwh.gov.ph/DPWH/sites/default/files/issuances/DO_041_S2012.pdf
 
 60 items, 80%:
 - https://www.slideshare.net/slideshow/tdc15s012-ra-10930-v92021pptx/259673612 (driving-course slides)
