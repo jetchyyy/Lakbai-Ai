@@ -1,0 +1,102 @@
+# Used ideas: b01-hist (Mock Board 1 — Histopathologic Techniques, MT Laws & Ethics)
+
+- hist-b01-001: Soaking brittle leiomyoma paraffin block face-down in ice water/softener before recutting
+- hist-b01-002: RA 5527 Sec. 29 penalty (P2,000-5,000 / 6 mo-2 yr) for fraudulent laboratory report
+- hist-b01-003: Cytology QA random 10% rescreening of negative Pap smears + cytologic-histologic correlation
+- hist-b01-004: Chloroform clearing agent for dense/tough tissues with minimal shrinkage/brittleness
+- hist-b01-005: Cryostat section curling caused by misaligned/too-high anti-roll plate
+- hist-b01-006: RA 11166 Sec. 30 compulsory HIV testing permitted for blood/organ donation prerequisites
+- hist-b01-007: DOH AO 2021-0037 satellite lab (same compound, institution-based) vs mobile lab
+- hist-b01-008: Eosin Y controlled differentiation through 95% and 100% ethanol baths
+- hist-b01-009: Span of control violation (28 direct reports under one section head)
+- hist-b01-010: Over-decalcification in 10% nitric acid hydrolyzing DNA and causing pale nuclei
+- hist-b01-011: PRB Res. No. 72, s. 2022 Art. II Sec. 4 strict confidentiality against HR request without consent
+- hist-b01-012: Delayed fixation (warm ischemia) causing mucosal sloughing, autolysis, loss of mitoses
+- hist-b01-013: RA 5527 Sec. 14 foreign exchange professor exemption strictly limited to teaching/consultation
+- hist-b01-014: Removing metallic surgical staples/clips before microwave tissue processing (arcing)
+- hist-b01-015: B-5 mercuric chloride fixative requiring plastic cassettes/forceps to avoid metal corrosion
+- hist-b01-016: Michel's transport medium for skin biopsy direct immunofluorescence (DIF)
+- hist-b01-017: Overheated 72 C paraffin bath causing shrinkage, brittleness, and IHC epitope loss
+- hist-b01-018: RA 5527 Sec. 21 mandatory workplace display of Certificate of Registration (COR)
+- hist-b01-019: 1% acid alcohol differentiation in regressive Harris hematoxylin staining
+- hist-b01-020: Perls' Prussian blue reaction for ferric iron (Fe3+) in hemosiderin
+- hist-b01-021: DOH AO 2021-0037 limited clinical laboratory (1-2 specialized tests)
+- hist-b01-022: RA 5527 Sec. 19 passing rule (76% avg, >=50% floor, <60% weight failed = pass)
+- hist-b01-023: Anaplasia (lack of differentiation, pleomorphism, hyperchromatism in malignancy)
+- hist-b01-024: RA 10912 Sec. 7 CPD Council composition (PRB chair, AIPO/APO officer, academe officer)
+- hist-b01-025: Carnoy's fixative overnight overfixation causing shrinkage, hardening, RBC lysis
+- hist-b01-026: GMS chromic acid oxidation of fungal cell-wall polysaccharides to aldehydes
+- hist-b01-027: Alcoholic picric acid removal of acid hematin (formalin pigment) on slides
+- hist-b01-028: Static electricity ribbon clinging resolved by local humidity or anti-static device
+- hist-b01-029: Letulle en masse autopsy evisceration preserving vascular/anatomic continuity
+- hist-b01-030: Ultimate managerial accountability remaining with chief MT despite delegation
+- hist-b01-031: Weigert's iron hematoxylin resisting acidic solutions in Masson's trichrome
+- hist-b01-032: Open carousel processor reagent evaporation and power-loss drying risk
+- hist-b01-033: Alveolar macrophages (dust cells) confirming lower-respiratory sputum adequacy
+- hist-b01-034: Unique accession number on container, cassette, and slide preventing mix-ups
+- hist-b01-035: LBC rinsing/detaching cervical brush directly into preservative vial for full yield
+- hist-b01-036: Ventilated hoods and periodic vapor badge monitoring for formalin/xylene exposure
+- hist-b01-037: RA 5527 Secs. 7-8 MT Board composition (pathologist Chair + 2 RMTs, 10-yr practice)
+- hist-b01-038: Grossing tissue slices <= 3-5 mm thick for complete 10% NBF penetration
+- hist-b01-039: RA 5527 Sec. 24 30-day COR surrender deadline after final revocation
+- hist-b01-040: Vacuum during paraffin infiltration removing air bubbles/solvent in spongy lung
+- hist-b01-041: Avoiding 95% ethanol directly on uncentrifuged protein-rich serous effusion (clot trap)
+- hist-b01-042: Resinous mounting media (Permount/DPX) matching glass RI ~1.52 and preventing fading
+- hist-b01-043: Idiopathic disease arising without identifiable underlying cause
+- hist-b01-044: RA 5527 Sec. 13 DOH (through BRL) + Board accreditation of MT training laboratories
+- hist-b01-045: RA 5527 Sec. 23 written refusal of COR for incurable communicable disease
+- hist-b01-046: Aligning multiple small endoscopic biopsies side by side in same horizontal plane
+- hist-b01-047: Saccomanno fixative (50% ethanol + 2% Carbowax) for sputum preservation and blending
+- hist-b01-048: Preventing Pap stain floaters by separate runs for cellular fluids and daily stain filtering
+- hist-b01-049: Ziehl-Neelsen carbol fuchsin retention by mycolic acid cell wall against acid-alcohol
+- hist-b01-050: RA 11166 Secs. 44-46 shared medical confidentiality with treating health workers only
+- hist-b01-051: RA 7170 Secs. 2(j)/9 death certification by two independent qualified physicians
+- hist-b01-052: Epoxy/acrylic resin embedding for 50-90 nm EM ultrathin or undecalcified bone sections
+- hist-b01-053: Prodromal stage with early nonspecific malaise/fever before specific signs
+- hist-b01-054: RA 10173 Sec. 13 processing sensitive health data for medical treatment with safeguards
+- hist-b01-055: Alkaline bluing converting soluble red-purple hematein to insoluble blue-black lake
+- hist-b01-056: DOH AO 2021-0037 non-transferable LTO requiring new application on sale/relocation
+- hist-b01-057: Bioethics non-maleficence requiring holding failed-QC ER/PR IHC results
+- hist-b01-058: Snap-freezing skeletal muscle in liquid-N2-cooled isopentane to prevent ice crystals
+- hist-b01-059: Manual processing advantage for tiny delicate biopsies needing tailored short immersion
+- hist-b01-060: Light green SF yellowish in EA-36/50 staining active parabasal/endocervical cells blue-green
+- hist-b01-061: PRB Res. 72 Art. III Sec. 4 & RA 5527 Sec. 29(j) refusing to countersign unregistered aide's work
+- hist-b01-062: Absolute ethanol fixation for gouty monosodium urate crystals (water-soluble)
+- hist-b01-063: RA 9288 Sec. 6 7-day newborn screening limit for NICU infants
+- hist-b01-064: Chi-square test of independence for categorical HER2 vs tumor grade counts
+- hist-b01-065: Prolonged 6-week 10% NBF fixation masking IHC epitopes via excessive cross-linking
+- hist-b01-066: DOH AO 2021-0037 maximum 3-month referral duration for equipment breakdown
+- hist-b01-067: Hereditary (germline DNA) vs congenital (present at birth) disease distinction
+- hist-b01-068: Acetone rapid dehydration for tiny urgent biopsies vs shrinkage/flammability
+- hist-b01-069: Fresh unfixed skeletal muscle biopsy in saline-dampened gauze on ice for ATPase/NADH-TR
+- hist-b01-070: Excessive blade clearance angle (>12-15 deg) causing microtomy chatter
+- hist-b01-071: RA 10968 PQF coordinating DepED, TESDA, CHED, and PRC
+- hist-b01-072: RA 7170 Sec. 9 48-hour relative-location effort before unclaimed cadaver organ removal
+- hist-b01-073: Positively charged (silane) slides preventing section detachment during HIER
+- hist-b01-074: Agar-paraffin double embedding binding friable curettings together
+- hist-b01-075: Skimming water bath and cleaning blade between blocks to prevent tissue floaters
+- hist-b01-076: RA 7719 Sec. 14 superseding RA 1517 (1956 Blood Banking Law) in its entirety
+- hist-b01-077: RA 10912 Sec. 5 CPD credit sources (formal, nonformal, informal, self-directed, online, work)
+- hist-b01-078: Urine cytology preservation with 1:1 50% ethanol or 2-8 C refrigeration
+- hist-b01-079: Alcoholometer/hydrometer check of final absolute ethanol station in automated processor
+- hist-b01-080: Negative predictive value (NPV) probability that a negative test rules out disease
+- hist-b01-081: Holding Pap spray fixative 25-30 cm away to avoid cell blow-away and cold distortion
+- hist-b01-082: RA 9165 Sec. 21 24-hour submission of seized dangerous drugs to PDEA Forensic Lab
+- hist-b01-083: RA 5527 Sec. 2(a),(d) registered MLT allowed to assist in histopathologic/cytotechnology
+- hist-b01-084: Liquefactive necrosis in ischemic cerebral infarction
+- hist-b01-085: Apoptosis (cell shrinkage, chromatin condensation, intact membrane, no acute inflammation)
+- hist-b01-086: Surface decalcification of paraffin block with unexpected dystrophic calcification
+- hist-b01-087: LBC RBC lysis and mucus dispersion yielding uniform clean monolayer
+- hist-b01-088: Thin 2-3 um renal biopsy sections for glomerular basement membrane resolution
+- hist-b01-089: RA 5527 Sec. 19 failing 60% of subjects by relative weight (three 20% subjects)
+- hist-b01-090: Verhoeff-van Gieson (VVG) colors (elastic black, collagen red, muscle yellow)
+- hist-b01-091: Remounting in xylene to fix 'corn-flaking' air bubbles from dried xylene
+- hist-b01-092: PD 1534 Sec. 3 repealing RA 5527 Sec. 11(g),(i) on lab staff adequacy/classification
+- hist-b01-093: Rigor mortis from postmortem ATP depletion preventing actin-myosin detachment
+- hist-b01-094: Pairing air-dried Diff-Quik (cytoplasm/stroma) with wet-fixed Pap (nuclei) in FNA
+- hist-b01-095: Warming closed processor retort (40-45 C) to accelerate reagent diffusion
+- hist-b01-096: Management function of planning (forecasting supplies, TAT targets, contingencies)
+- hist-b01-097: DOH AO 2021-0037 3-year DOH-HFSRB registration for research/teaching-only labs
+- hist-b01-098: Cytology daily workload cap (<=100 slides/24h) preventing visual-fatigue false negatives
+- hist-b01-099: Transitional epithelium (urothelium) with umbrella cells lining urinary tract
+- hist-b01-100: Pathognomonic finding specifically identifying a particular disease

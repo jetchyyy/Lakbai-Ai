@@ -1,0 +1,102 @@
+# Used ideas: b01-cche (Mock Board 1 — Clinical Chemistry)
+
+- cche-b01-001: CETP heteroexchange of cholesteryl esters from HDL to VLDL/LDL for triglycerides
+- cche-b01-002: Immediate reporting, incident documentation, and PEP evaluation after needlestick
+- cche-b01-003: SAMHSA urine temperature check (32-38 C within 4 minutes) for drug testing
+- cche-b01-004: Digoxin TDM delayed sampling (6-8 hours post-dose) due to slow tissue distribution
+- cche-b01-005: Enzymatic GLDH plasma ammonia assay measuring NADPH oxidation at 340 nm
+- cche-b01-006: Transferrin upregulation accounting for elevated TIBC in iron-deficiency anemia
+- cche-b01-007: IUBMB EC 3 Hydrolases classification (amylase, lipase, ALP)
+- cche-b01-008: Glycogen phosphorylase phosphorolytic cleavage of alpha-1,4 bonds to G1P
+- cche-b01-009: Spontaneous pNPP hydrolysis to p-nitrophenol causing high 405 nm reagent blank
+- cche-b01-010: Daily two-level IQC spanning normal and abnormal clinical decision limits
+- cche-b01-011: Biuret insensitivity (<1 g/dL) requiring dye-binding/turbidimetric assay for CSF protein
+- cche-b01-012: DOH HCWM 4th ed. (2020) 24-hour refrigeration rule for uncollected pathological waste
+- cche-b01-013: Centrifuge tube breakage protocol (stop, settle, open sealed cups in BSC)
+- cche-b01-014: Atrial natriuretic peptide (ANP) promoting natriuresis and inhibiting aldosterone
+- cche-b01-015: Pancreatic delta-cell somatostatin inhibiting both insulin and glucagon
+- cche-b01-016: Pareto chart ranking specimen rejection causes by frequency and cumulative %
+- cche-b01-017: Positive nitrogen balance in pregnancy and active childhood growth
+- cche-b01-018: Insulinoma (hypoglycemia, elevated insulin and C-peptide, negative sulfonylurea)
+- cche-b01-019: NIST neutral-density glass filters verifying photometric accuracy and linearity
+- cche-b01-020: Subclinical hypothyroidism table chart (high TSH, normal FT4, positive anti-TPO)
+- cche-b01-021: Plain red-top 30-60 min clotting time before centrifugation to prevent fibrin clots
+- cche-b01-022: 20-day parallel crossover testing for new unassayed QC lot mean and SD
+- cche-b01-023: Capillary heel-stick wipe first drop and avoid milking (interstitial fluid/hemolysis)
+- cche-b01-024: Percent transmittance calculation from absorbance (A = 0.602 -> 25.0%T)
+- cche-b01-025: Creatinine glomerular filtration + ~7-10% proximal tubular secretion overestimating GFR
+- cche-b01-026: Avoiding fish/shellfish 48-72h before 24-h urine arsenic (arsenobetaine)
+- cche-b01-027: Autoimmune Type 1 DM (low C-peptide, positive GAD65 and IA-2 autoantibodies)
+- cche-b01-028: Beer-Lambert concentration in umol/L from A, molar absorptivity, and pathlength
+- cche-b01-029: Corpus luteum progesterone driving secretory endometrium and basal temp rise
+- cche-b01-030: Photomultiplier tube (PMT) cascading secondary electron amplification at dynodes
+- cche-b01-031: OGTT 3-day >=150 g/day carbohydrate diet and 8-14h overnight fast prep
+- cche-b01-032: Equilibrium dialysis + LC-MS/MS for Free T4 in familial dysalbuminemic hyperthyroxinemia
+- cche-b01-033: TRAb/TSI distinguishing Graves disease from subacute thyroiditis or exogenous T4
+- cche-b01-034: Methamphetamine sympathomimetic toxidrome and pseudoephedrine immunoassay cross-reactivity
+- cche-b01-035: Acute respiratory alkalosis ABG interpretation (pH 7.54, pCO2 25, HCO3- 21)
+- cche-b01-036: NCEP total cholesterol analytical goals (CV <= 3.0%, bias <= +/-3.0%)
+- cche-b01-037: Methanol metabolism to formic acid causing HAGMA and optic nerve toxicity
+- cche-b01-038: 5'-Nucleotidase (5'-NT) confirming hepatobiliary ALP without alcohol/drug induction
+- cche-b01-039: Reye syndrome (hyperammonemia, high AST, hypoglycemia, normal bilirubin post-aspirin)
+- cche-b01-040: Jendrassik-Grof (caffeine-sodium benzoate, 600 nm) resistance to Hb/pH vs Malloy-Evelyn
+- cche-b01-041: Primary hyperaldosteronism (Conn syndrome: high PAC, suppressed PRA, high ARR, hypokalemia)
+- cche-b01-042: Six Sigma DMAIC Control phase sustaining gains via SOPs and ongoing monitoring
+- cche-b01-043: Fructose-1,6-bisphosphatase bypassing irreversible PFK-1 in gluconeogenesis
+- cche-b01-044: GHS flame-over-circle pictogram for oxidizing chemicals segregated from flammables
+- cche-b01-045: CK-BB (CK-1) brain/smooth muscle isoenzyme with fastest anodal migration
+- cche-b01-046: Serum calcium mg/dL to mmol/L SI unit conversion using atomic weight 40.08
+- cche-b01-047: Ionized calcium anaerobic handling preventing CO2 loss, pH rise, and falsely low iCa2+
+- cche-b01-048: Substrate depletion (hook effect) in extreme transaminase activity requiring dilution
+- cche-b01-049: Proficiency testing Standard Deviation Index (SDI / z-score) calculation
+- cche-b01-050: Friedewald LDL-C calculation in SI units (mmol/L, TG / 2.2)
+- cche-b01-051: Inner-ring 5-deiodinase converting T4 to inactive reverse T3 (rT3)
+- cche-b01-052: Renal 1-alpha-hydroxylase calcitriol activation stimulated by PTH
+- cche-b01-053: Two-level Levey-Jennings plot showing R_4s random error violation at Run 7
+- cche-b01-054: Severinghaus pCO2 electrode measuring pH change across CO2-permeable membrane
+- cche-b01-055: Dubin-Johnson syndrome conjugated hyperbilirubinemia from defective canalicular MRP2
+- cche-b01-056: Prohibition on inter-laboratory PT result communication before submission deadline
+- cche-b01-057: CSF and paired serum isoelectric focusing for oligoclonal IgG bands in MS
+- cche-b01-058: Pilocarpine iontophoresis sweat chloride (>= 60 mmol/L) for cystic fibrosis
+- cche-b01-059: Ascorbic acid negative interference in uricase-peroxidase Trinder uric acid assay
+- cche-b01-060: Lineweaver-Burk plot distinguishing competitive (higher Km) vs noncompetitive inhibition
+- cche-b01-061: Hypertriglyceridemia causing falsely normal amylase with elevated lipase in acute pancreatitis
+- cche-b01-062: Icodextrin (maltose) falsely elevating GDH-PQQ point-of-care glucose meter readings
+- cche-b01-063: Stage 5 CKD / uremia panel table (high BUN/Cr, hyperkalemia, hyperphosphatemia, hypocalcemia)
+- cche-b01-064: Renal proximal tubular glutaminase ammonia synthesis for acid-base H+ excretion as NH4+
+- cche-b01-065: Abetalipoproteinemia (MTP deficiency, absent Apo B/LDL, acanthocytosis)
+- cche-b01-066: First-pass hepatic metabolism reducing oral drug bioavailability relative to IV dosing
+- cche-b01-067: Apo B-100 reflecting total atherogenic particle number when LDL-C and TG are discordant
+- cche-b01-068: CLRW deionization resin exhaustion raising conductivity and causing erratic ALP/Ca blanks
+- cche-b01-069: Serum osmolal gap calculation from measured osmolality, Na+, glucose, and BUN
+- cche-b01-070: HPLC pump air bubbles or worn check-valves causing pressure fluctuations and RT shifts
+- cche-b01-071: Converting BUN (mg/dL) to blood urea (mg/dL) using MW 60.06 and 2N = 28.02
+- cche-b01-072: NFPA 704 white quadrant W-with-slash warning against water contact
+- cche-b01-073: Method comparison regression slope 1.18 indicating proportional systematic bias
+- cche-b01-074: Familial combined hyperlipidemia (VLDL/Apo B-100 overproduction, variable phenotypes)
+- cche-b01-075: Adrenal zona glomerulosa aldosterone synthesis regulated by angiotensin II and K+
+- cche-b01-076: Glycerol-blanked triglyceride assay eliminating endogenous free glycerol interference
+- cche-b01-077: Incretin effect (GLP-1 and GIP) augmenting glucose-dependent insulin release after oral load
+- cche-b01-078: Primary biliary cholangitis (elevated ALP/GGT, elevated IgM, positive AMA)
+- cche-b01-079: Late-night salivary cortisol screening for loss of nocturnal nadir in Cushing syndrome
+- cche-b01-080: Nephrotic syndrome SPEP pattern (low albumin, low gamma, prominent elevated alpha-2 band)
+- cche-b01-081: Anion gap with potassium calculation from Na+, K+, Cl-, and HCO3-
+- cche-b01-082: Cotlove coulometric-amperometric chloridometry generating Ag+ at constant rate
+- cche-b01-083: Beta-hydroxybutyrate enzymatic assay vs nitroprusside test missing it in DKA
+- cche-b01-084: Secondary (hypogonadotropic) hypogonadism (low testosterone with low/normal LH and FSH)
+- cche-b01-085: CK-MB relative index (%) calculation from CK-MB mass and total CK
+- cche-b01-086: Hepatic phase I (CYP450) and phase II (conjugation) xenobiotic detoxification
+- cche-b01-087: Beer-Lambert calibration plot requiring 1:2 dilution for A = 0.76 in non-linear plateau
+- cche-b01-088: Preventive maintenance of water bath (37.0 C) and ISE/sample probes against salt buildup
+- cche-b01-089: Pre-existing plasma ammonia falsely elevating unblanked urease BUN assays
+- cche-b01-090: Avoiding venipuncture above active IV infusion site (CLSI GP41 opposite arm or distal/pause)
+- cche-b01-091: Electrochemiluminescence immunoassay (ECLIA) using Ru(bpy)3(2+) and TPA coreactant
+- cche-b01-092: Ultracentrifugation (beta-quantification) density separation of VLDL, LDL, and HDL
+- cche-b01-093: C-reactive protein (CRP) IL-6-driven acute-phase reactant activating classical complement
+- cche-b01-094: Analytical measurement range (AMR) vs clinically reportable range (CRR) via dilution
+- cche-b01-095: Observed total error (TE_obs = |Bias| + 2 * CV) calculation
+- cche-b01-096: Direct ISE avoiding hyperproteinemic pseudohyponatremia seen on indirect ISE
+- cche-b01-097: EDTA/citrate/oxalate chelating Ca2+ cofactor and falsely lowering amylase activity
+- cche-b01-098: Macro-AST (AST-Ig complex) confirmed by polyethylene glycol (PEG) precipitation
+- cche-b01-099: Serum total bile acids as sensitive marker for intrahepatic cholestasis of pregnancy
+- cche-b01-100: Caraway phosphotungstic acid uric acid method non-specificity for reducing interferents
