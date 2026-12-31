@@ -1,0 +1,22 @@
+# Mock Board 2 LEAD ideas used (one line per item)
+
+- lead-b02-001: GIS area-level hot spot calls for neighborhood-wide response
+- lead-b02-002: bahala na: fatalism vs courage to act
+- lead-b02-003: GIS overlay with bar closing hours: manage activity at closing
+- lead-b02-004: business impact analysis identifies critical processes first
+- lead-b02-005: ningas-kugon meaning
+- lead-b02-006: PATROL scorecard base perspective is resource management
+- lead-b02-007: situational telling style for new low-competence recruits
+- lead-b02-008: delivery periods by penalty: correctional 18 hours
+- lead-b02-009: penalty for violating the Flag Code
+- lead-b02-010: problem-oriented policing response stage: tailor beyond arrest
+- lead-b02-011: deportation warrant after Board of Commissioners determination
+- lead-b02-012: civilian character of police means no active military member holds police position
+- lead-b02-013: mixed-use urban design creates eyes on the street
+- lead-b02-014: delegating (able and willing) vs laissez-faire abdication
+- lead-b02-015: half-mast means halfway between top and bottom
+- lead-b02-016: controlling includes corrective action
+- lead-b02-017: assisting counsel disqualification: one charged with prosecution
+- lead-b02-018: Confidential classification: administrative embarrassment or injury to individual
+- lead-b02-019: PCG attached to DOTr / aids to navigation
+- lead-b02-020: problem-oriented policing is Herman Goldstein's
