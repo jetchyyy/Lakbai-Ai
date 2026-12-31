@@ -52,7 +52,7 @@
 - claj-b01-050: simple imprudence definition
 - claj-b01-051: chartered city: file with prosecutor
 - claj-b01-052: ordinary witness: looked drunk
-- claj-b01-053: conspiracy: killing outside common design
+- claj-b01-053: conspiracy of four: killing outside common design
 - claj-b01-054: barangay settlement after six months: court action
 - claj-b01-055: judicial admission needs no proof
 - claj-b01-056: private slap without injury: slight physical injuries

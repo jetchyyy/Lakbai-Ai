@@ -1,6 +1,6 @@
 # Mock Board 1 LEAD ideas used (one line per item)
 
-- lead-b01-001: organizing after plan and budget
+- lead-b01-001: three acts in Mintzberg role groups
 - lead-b01-002: PCG investigates maritime accident
 - lead-b01-003: satisficing radio supplier
 - lead-b01-004: information resource weak
@@ -12,7 +12,7 @@
 - lead-b01-010: meaning of national motto
 - lead-b01-011: yellow notice for missing elderly
 - lead-b01-012: BFP fire safety evaluation clearance before building permit
-- lead-b01-013: controlling: weekly standard check
+- lead-b01-013: control needs a standard first
 - lead-b01-014: new country name needs referendum
 - lead-b01-015: efficiency distinct from effectiveness
 - lead-b01-016: BFP files arson complaint
