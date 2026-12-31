@@ -100,3 +100,23 @@
 - hist-098: RA 10173 Secs. 3(l)/32(b) health records as sensitive personal information
 - hist-099: RA 7719 Sec. 12 48-hour disposal rule for TTD-contaminated blood
 - hist-100: RA 10912 Sec. 10 CPD mandatory for PRC PIC renewal
+- hist-101: RA 10968 Sec. 8 PQF four level descriptor domains
+- hist-102: RA 10912 Sec. 8(e) CPD Council validation of self-directed online learning
+- hist-103: PRB Res. 72 Art. V Sec. 3 independent decision-making with HPI
+- hist-104: Bioethics autonomy in competent adult refusal of blood transfusion
+- hist-105: PRB Res. 72 Art. III Sec. 4 duty to report illegal acts/falsification
+- hist-106: PRB Res. 72 Annex 1 dual employment allowed only without conflict of interest
+- hist-107: PRB Res. 72 Art. II Sec. 3 seeking assistance beyond knowledge/skills
+- hist-108: PRB Res. 72 Art. VI ethical violations as grounds for COR reprimand/suspension/revocation
+- hist-109: Inventory management FEFO/FIFO stock rotation for reagents
+- hist-110: Management function of controlling (monitoring indicators, CAPA)
+- hist-111: Budget classification of stains/slides/blades as operating supplies
+- hist-112: Unity of command (reporting to one immediate supervisor)
+- hist-113: Departmentalized lab organization with pathologist, Chief MT, section heads
+- hist-114: RA 4688 Sec. 2 mandatory DOH-authorized physician supervision for licensing
+- hist-115: DOH HCWM Manual 4th ed. Table 4 yellow puncture-proof sharps container
+- hist-116: DOH HCWM Manual 4th ed. brown chemical container, never pour down drain
+- hist-117: RA 4688 Sec. 1 mandatory annual DOH license for clinical laboratories
+- hist-118: DOH HCWM Manual 4th ed. Box 23 never re-sort poorly segregated waste
+- hist-119: Independent-samples t-test for comparing two independent group means
+- hist-120: Diagnostic sensitivity as true-positive detection rate
