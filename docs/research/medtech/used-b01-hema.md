@@ -1,0 +1,22 @@
+# Used ideas: HEMA Mock Board 1 (`b01-hema`)
+
+- hema-b01-001: Postanalytical amended/corrected report protocol for clerical transcription error (preserve audit trail, notify clinician)
+- hema-b01-002: Chart figure — Mantle cell lymphoma (CD19+/CD20bright+/CD5+/CD23-/FMC7+/t(11;14) CCND1::IGH)
+- hema-b01-003: Deferring hereditary antithrombin testing during acute thrombosis and heparin therapy
+- hema-b01-004: Intrinsic tenase complex (FIXa + FVIIIa + PL + Ca2+) activating Factor X
+- hema-b01-005: Acute bacterial infection neutrophil kinetics (rapid release of marrow post-mitotic storage pool causing left shift)
+- hema-b01-006: Chart figure — Factor XI deficiency (isolated prolonged aPTT correcting on 1:1 mix, normal FVIII/FIX)
+- hema-b01-007: Free Protein S antigen preferred over total Protein S (C4b-binding protein acute-phase interference)
+- hema-b01-008: Metamyelocyte stage as first nuclear indentation (kidney-bean shape) in granulopoiesis
+- hema-b01-009: VCS high-frequency electromagnetic conductivity measuring internal N:C density and nuclear lobularity
+- hema-b01-010: Plasma cell morphology (eccentric clock-face nucleus, deep blue cytoplasm, perinuclear Golgi halo)
+- hema-b01-011: Why mature RBCs have ~120-day lifespan (no nucleus/ribosomes to replace enzymes/membrane proteins)
+- hema-b01-012: Uremic platelet dysfunction (normal plt/PT/aPTT, prolonged PFA-100, dialyzable toxin interference)
+- hema-b01-013: Warfarin-induced skin necrosis in Protein C deficiency (short Protein C half-life vs FII/FX)
+- hema-b01-014: Chart figure — Combined iron and B12/folate deficiency (dimorphic smear, normal MCV, high RDW)
+- hema-b01-015: Prolonged tourniquet (>1 min) causing hemoconcentration (falsely high RBC, Hb, Hct)
+- hema-b01-016: PFA-100 replacing manual Ivy bleeding time as primary hemostasis screen
+- hema-b01-017: Calculation — Hematocrit from MCV and RBC
+- hema-b01-018: Aperture impedance coincidence error (simultaneous cells counted as one larger pulse)
+- hema-b01-019: Multiple myeloma (lytic bone lesions, IgG/IgA M-protein, Mott cells) vs Waldenstrom macroglobulinemia
+- hema-b01-020: Romanowsky stain cationic thiazine dyes (methylene blue/azure B) binding acidic DNA/RNA
