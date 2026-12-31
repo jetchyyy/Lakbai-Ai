@@ -9,3 +9,7 @@
 - `claj-b03-078`: Check RA 11053 exact text on whether school authorities who knew of hazing activities and allowed them to take place are liable as accomplices or principals.
 - `claj-b03-088`: Verify whether a witness's physical gesture/demonstration on the stand is classified as testimonial evidence or object evidence in Philippine Evidence law.
 - `claj-b03-091`: Verify RA 11862 amendment to Sec. 12 of RA 9208 on prescriptive period (10 years vs 20 years).
+
+## LEAD 001–050
+- `lead-b03-019`: Stem cites "Rules of Criminal Procedure" (Rule 113 Sec. 14 says "in urgent cases, of the night"), whereas RA 7438 Sec. 2(f) says "at any hour of the day or night". Check whether Rule 113 Sec. 14's urgent-cases qualifier creates a conflict with the option.
+- `lead-b03-046`: Verify primary jurisdiction over human trafficking cases committed in airports (NBI vs BI under RA 9208 / RA 10364 / RA 11862 or IACAT rules).
