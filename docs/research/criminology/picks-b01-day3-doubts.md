@@ -20,3 +20,18 @@
 - `cora-b01-018`: Chose "Maximum security" for a recidivist; need to verify BuCor Manual 2024 security classification.
 - `cora-b01-031`: Chose "The PPA Administrator, confirmed by the Board"; need to verify BPP rules on parolee travel abroad.
 - `cora-b01-037`: Chose "1998" for BJMP TCMP introduction with DAYTOP; need to verify exact year.
+
+## CORA Batch 4 (051-100)
+- `cora-b01-052`: Chose 5 days quarantine + 55 days orientation/diagnosis/classification; need to verify BuCor Manual 2024.
+- `cora-b01-054`: Chose 60 study hours a month; need to verify BuCor Manual / RA 10592 IRR.
+- `cora-b01-055`: Chose at least weekly surprise searches; need to verify BJMP Manual.
+- `cora-b01-056`: Chose "Haircut" for staff-led structured reprimand with 4 residents; need to verify BJMP TCMP manual.
+- `cora-b01-057`: Chose 48 hours for BJMP disciplinary board hearing; need to verify BJMP Manual.
+- `cora-b01-059`: Chose "The assistant warden" as chair of BJMP classification board; need to verify BJMP Manual.
+- `cora-b01-065`: Chose "He is not serving in the national penitentiary as the rules require"; need to verify BPP rules.
+- `cora-b01-074`: Chose "One fifth of the period of his sentence" under Art. 98 as amended by RA 10592; need to verify exact statutory text.
+- `cora-b01-082`: Chose "30 days" for offended party comment on executive clemency; need to verify BPP rules.
+- `cora-b01-084`: Chose "Resolution and commitment" as phase after exploring why feelings arose in TC encounter group.
+- `cora-b01-093`: Chose "Extra work is a sanction listed for prisoners, not for detainees"; need to verify BJMP Manual.
+- `cora-b01-094`: Chose "Minimum security" for brown uniform; need to verify BuCor Manual color coding.
+- `cora-b01-100`: Chose "All six years are credited and deducted from 40 years" vs 30 years; need to verify RPC Art. 29 / RA 10592 / BuCor Manual.
