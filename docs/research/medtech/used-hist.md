@@ -1,0 +1,122 @@
+# Used ideas: HIST (Histopathologic Techniques, MT Laws & Ethics)
+
+- hist-001: Metaplasia definition vs dysplasia, hyperplasia, hypertrophy
+- hist-002: Endothelium as simple squamous lining of blood/lymph vessels
+- hist-003: Iatrogenic disease from broad-spectrum antibiotic superinfection
+- hist-004: Etiology (cause) vs pathogenesis (mechanism)
+- hist-005: Objective signs (splenomegaly, scleral icterus) vs subjective symptoms
+- hist-006: Exacerbation vs remission, prodrome, convalescence
+- hist-007: Karyolysis vs pyknosis and karyorrhexis
+- hist-008: Coagulative necrosis in ischemic renal infarction
+- hist-009: Virchow autopsy technique (organ-by-organ removal)
+- hist-010: Livor mortis vs algor mortis, rigor mortis, autolysis
+- hist-011: Autopsy assistant pre-incision verification of ID and consent
+- hist-012: Chain-of-custody documentation for medico-legal autopsy toxicology
+- hist-013: Fresh unfixed transport for frozen section and flow cytometry
+- hist-014: Glutaraldehyde for electron microscopy ultrastructure
+- hist-015: Non-aqueous/alcoholic fixation (Rossman's/absolute ethanol) for glycogen
+- hist-016: Bouin's picric acid fixative for testicular/GI biopsies
+- hist-017: Phosphate buffers in 10% NBF prevent acid hematin (formalin pigment)
+- hist-018: Slow formalin penetration in unsliced thick liver wedge causing central autolysis
+- hist-019: Mercuric chloride pigment removal with alcoholic iodine + sodium thiosulfate
+- hist-020: EDTA chelating decalcification preserves nuclear staining and IHC epitopes
+- hist-021: Calcium oxalate endpoint test precipitate indicates incomplete decalcification
+- hist-022: Inadequate fixative-to-tissue volume ratio causing drying and uneven fixation
+- hist-023: Ethanol instead of 10% NBF causes shrinkage and altered IHC immunoreactivity
+- hist-024: Acid decalcification before fixation swells and hydrolyzes unfixed proteins
+- hist-025: Purpose of dehydration (remove water so clearing agent is miscible)
+- hist-026: Xylene miscible with both absolute ethanol and molten paraffin
+- hist-027: Skin biopsy embedded on edge to show epidermis, dermis, subcutis
+- hist-028: Graded alcohols prevent osmotic currents and severe shrinkage
+- hist-029: Paraffin infiltration replaces clearing agent and supports tissue
+- hist-030: Water bath kept below paraffin melting point to flatten without dispersing
+- hist-031: Tubular structures embedded upright for transverse cross-section
+- hist-032: Cloudy xylene indicates water carryover from incomplete dehydration
+- hist-033: Mushy shrinking tissue and curling ribbon from incomplete clearing/infiltration
+- hist-034: Chatter/venetian-blind artifact from loose blade/chuck or wrong clearance angle
+- hist-035: Lengthwise scratch/split from nicked blade edge or hard grit
+- hist-036: Brittle crumbling leiomyoma from prolonged xylene or overheated paraffin
+- hist-037: Vacuum during paraffin infiltration removes air/residual solvent
+- hist-038: Closed fluid-transfer processor keeps tissues in retort while pumping fluids
+- hist-039: Agitation prevents reagent stagnation in automated processors
+- hist-040: Checking reagent fill levels prevents top cassettes from drying out
+- hist-041: Sequential reagent rotation in automated tissue processors
+- hist-042: Automated vs manual processing (loss of individual timing, power/mechanical dependence)
+- hist-043: Small 2-mm biopsy on long resection schedule becomes hard/brittle
+- hist-044: OCT compound for cryostat frozen section embedding
+- hist-045: Lowering cryostat temperature for fatty/breast frozen sections
+- hist-046: Microwave processing accelerates diffusion via uniform internal dielectric heating
+- hist-047: Frozen section limitation (ice crystal artifacts, thicker sections, less cytologic detail)
+- hist-048: Celloidin room-temperature embedding for whole eyes/brain without heat shrinkage
+- hist-049: Hematoxylin oxidized to hematein + metal mordant forms cationic dye-lake
+- hist-050: Scott's tap water substitute neutralizes acid and blues nuclei
+- hist-051: Incomplete xylene removal before aqueous stain causes patchy unstained areas
+- hist-052: Incomplete final dehydration causes hazy refractile water droplets under coverslip
+- hist-053: Progressive hematoxylin (Mayer's) omits acid-alcohol differentiation
+- hist-054: Pale nuclei with bright red cytoplasm from over-differentiation or exhausted hematoxylin
+- hist-055: Periodic acid oxidizes 1,2-glycols to aldehydes for Schiff reagent in PAS
+- hist-056: Oil Red O for neutral lipids requires frozen sections and aqueous mounting
+- hist-057: Diastase digestion distinguishes glycogen (labile) from alpha-1-antitrypsin (resistant)
+- hist-058: Hydrogen peroxide quenches endogenous peroxidase before HRP-DAB IHC
+- hist-059: Negative tumor and internal control in IHC points to omitted HIER or antibody
+- hist-060: Congo red apple-green birefringence under polarized light confirms amyloid
+- hist-061: 95% ethanol as standard wet fixative for conventional Pap smears
+- hist-062: Carbowax coating fixative forms protective film to prevent air-drying
+- hist-063: Short-term 2-8 C refrigeration for fresh body cavity effusions
+- hist-064: Mild lysing wash (Carnoy's/acetic-alcohol) for bloody cytology effusions
+- hist-065: Cell block enables paraffin embedding, serial sections, and IHC panels
+- hist-066: Pick-and-smear selects bloody/gray-white mucoid flecks from sputum
+- hist-067: Liquid-based cytology deposits uniform monolayer with less blood/mucus
+- hist-068: Filtration-transfer vs density-gradient centrifugation in automated LBC
+- hist-069: Air-drying artifact from delayed wet fixation causes swollen pale nuclei
+- hist-070: Cytospin edge crowding/rupture from misaligned filter card or excess speed
+- hist-071: Pap stain OG-6 (keratinized orange) vs EA (pink/blue-green non-keratinized)
+- hist-072: Filtering stains and cleaning baths prevents cytologic floaters
+- hist-073: Pre-analytical QMS covers accessioning and patient ID verification
+- hist-074: Document control removes obsolete SOPs and archives marked historical copy
+- hist-075: Failed AFB positive control requires holding patient slide and repeating run
+- hist-076: Daily temperature logging for paraffin baths, ovens, water baths, cryostats
+- hist-077: EQA/proficiency testing benchmarks staining accuracy against peers
+- hist-078: CAPA for H&E floaters (clean water bath, filter stains, wipe forceps)
+- hist-079: RA 5527 Sec. 17 (PD 498) 10% weight for Histopathologic Techniques & Laws
+- hist-080: RA 5527 Sec. 19 12-month refresher course after 3 MTLE failures
+- hist-081: RA 5527 Sec. 16 (PD 498) 4-year BSMT or BSPH degree requirement
+- hist-082: RA 5527 Sec. 19 <50% in one major subject fails despite >=75% average
+- hist-083: RA 5527 Sec. 21 (PD 498) minimum age 21 for COR issuance
+- hist-084: RA 5527 Sec. 14 exemption for duly registered physicians
+- hist-085: RA 5527 Sec. 20 mandatory professional oath before practice
+- hist-086: RA 5527 Sec. 21 (PD 498) >=70% general rating MLT registration without exam
+- hist-087: RA 5527 Sec. 23 refusal of COR for moral turpitude conviction with written reason
+- hist-088: RA 5527 Sec. 29(b) practicing without pathologist or DOH-authorized physician supervision
+- hist-089: RA 5527 Sec. 24 unanimous 3-member Board vote required for COR revocation
+- hist-090: RA 5527 Sec. 29(j) (PD 498) employing unregistered person to practice MT
+- hist-091: RA 11166 Sec. 29 independent consent for HIV testing at age 15 to below 18
+- hist-092: RA 9288 Sec. 6 newborn screening window >24 hours to 3 days
+- hist-093: RA 9165 Secs. 36/38 two-step drug testing (screening + confirmatory)
+- hist-094: RA 9288 Sec. 7 written acknowledgment of risk for religious refusal of NBS
+- hist-095: RA 9165 Sec. 37 penalties for issuing false/fraudulent drug test results
+- hist-096: RA 7719 Sec. 2(b) blood provision is a medical service, not a commodity sale
+- hist-097: RA 7170 Sec. 4(a) priority order for organ donation (spouse first)
+- hist-098: RA 10173 Secs. 3(l)/32(b) health records as sensitive personal information
+- hist-099: RA 7719 Sec. 12 48-hour disposal rule for TTD-contaminated blood
+- hist-100: RA 10912 Sec. 10 CPD mandatory for PRC PIC renewal
+- hist-101: RA 10968 Sec. 8 PQF four level descriptor domains
+- hist-102: RA 10912 Sec. 8(e) CPD Council validation of self-directed online learning
+- hist-103: PRB Res. 72 Art. V Sec. 3 independent decision-making with HPI
+- hist-104: Bioethics autonomy in competent adult refusal of blood transfusion
+- hist-105: PRB Res. 72 Art. III Sec. 4 duty to report illegal acts/falsification
+- hist-106: PRB Res. 72 Annex 1 dual employment allowed only without conflict of interest
+- hist-107: PRB Res. 72 Art. II Sec. 3 seeking assistance beyond knowledge/skills
+- hist-108: PRB Res. 72 Art. VI ethical violations as grounds for COR reprimand/suspension/revocation
+- hist-109: Inventory management FEFO/FIFO stock rotation for reagents
+- hist-110: Management function of controlling (monitoring indicators, CAPA)
+- hist-111: Budget classification of stains/slides/blades as operating supplies
+- hist-112: Unity of command (reporting to one immediate supervisor)
+- hist-113: Departmentalized lab organization with pathologist, Chief MT, section heads
+- hist-114: RA 4688 Sec. 2 mandatory DOH-authorized physician supervision for licensing
+- hist-115: DOH HCWM Manual 4th ed. Table 4 yellow puncture-proof sharps container
+- hist-116: DOH HCWM Manual 4th ed. brown chemical container, never pour down drain
+- hist-117: RA 4688 Sec. 1 mandatory annual DOH license for clinical laboratories
+- hist-118: DOH HCWM Manual 4th ed. Box 23 never re-sort poorly segregated waste
+- hist-119: Independent-samples t-test for comparing two independent group means
+- hist-120: Diagnostic sensitivity as true-positive detection rate
