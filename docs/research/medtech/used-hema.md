@@ -20,3 +20,23 @@
 - hema-018: Diagnostic efficiency calculation (malaria smear protocol)
 - hema-019: Underfilled 3.2% sodium citrate tube (<90% fill) rejection
 - hema-020: Citrate volume adjustment for polycythemia (Hct >55%)
+- hema-021: Delta check failure on MCV/Hb indicating specimen misidentification
+- hema-022: Smear review for platelet clumping before releasing critical low platelet count
+- hema-023: Critical value telephone read-back and LIS documentation protocol
+- hema-024: RA 10173 confidentiality for flow cytometry results over telephone
+- hema-025: Electrical impedance (Coulter) pulse height proportional to cell volume
+- hema-026: Flow cytometry side scatter (SSC) reflects internal granularity/complexity
+- hema-027: Cyanmethemoglobin (Drabkin's) method measured at 540 nm
+- hema-028: Flow cytometry immunophenotyping with fluorochrome-labeled CD antibodies
+- hema-029: FISH detection of rearrangements in non-dividing interphase cells
+- hema-030: RT-qPCR sensitivity for BCR::ABL1 minimal residual disease monitoring
+- hema-031: Automated reticulocyte fluorescent dyes staining residual ribosomal RNA
+- hema-032: Immersion oil refractive index matching on 100x objective
+- hema-033: Westergren ESR reading from top of plasma meniscus to red cell column at 1 hour
+- hema-034: Wedge blood smear monolayer zone selection for differential and RBC morphology
+- hema-035: Manual WBC hemacytometer count calculation (1:20 dilution, 4 corner squares)
+- hema-036: Manual RBC hemacytometer count calculation (1:200 dilution, 5 small squares)
+- hema-037: Manual platelet hemacytometer count calculation (1:100 dilution, central 1 mm2)
+- hema-038: Inadequate microhematocrit centrifugation causing trapped plasma and falsely high Hct
+- hema-039: Acidic buffer (<6.4) or over-washing causing pink RBCs and pale nuclei
+- hema-040: Manual reticulocyte count calculation using Miller ocular disc (9:1 ratio)
