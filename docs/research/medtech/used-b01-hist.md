@@ -60,3 +60,23 @@
 - hist-b01-058: Snap-freezing skeletal muscle in liquid-N2-cooled isopentane to prevent ice crystals
 - hist-b01-059: Manual processing advantage for tiny delicate biopsies needing tailored short immersion
 - hist-b01-060: Light green SF yellowish in EA-36/50 staining active parabasal/endocervical cells blue-green
+- hist-b01-061: PRB Res. 72 Art. III Sec. 4 & RA 5527 Sec. 29(j) refusing to countersign unregistered aide's work
+- hist-b01-062: Absolute ethanol fixation for gouty monosodium urate crystals (water-soluble)
+- hist-b01-063: RA 9288 Sec. 6 7-day newborn screening limit for NICU infants
+- hist-b01-064: Chi-square test of independence for categorical HER2 vs tumor grade counts
+- hist-b01-065: Prolonged 6-week 10% NBF fixation masking IHC epitopes via excessive cross-linking
+- hist-b01-066: DOH AO 2021-0037 maximum 3-month referral duration for equipment breakdown
+- hist-b01-067: Hereditary (germline DNA) vs congenital (present at birth) disease distinction
+- hist-b01-068: Acetone rapid dehydration for tiny urgent biopsies vs shrinkage/flammability
+- hist-b01-069: Fresh unfixed skeletal muscle biopsy in saline-dampened gauze on ice for ATPase/NADH-TR
+- hist-b01-070: Excessive blade clearance angle (>12-15 deg) causing microtomy chatter
+- hist-b01-071: RA 10968 PQF coordinating DepED, TESDA, CHED, and PRC
+- hist-b01-072: RA 7170 Sec. 9 48-hour relative-location effort before unclaimed cadaver organ removal
+- hist-b01-073: Positively charged (silane) slides preventing section detachment during HIER
+- hist-b01-074: Agar-paraffin double embedding binding friable curettings together
+- hist-b01-075: Skimming water bath and cleaning blade between blocks to prevent tissue floaters
+- hist-b01-076: RA 7719 Sec. 14 superseding RA 1517 (1956 Blood Banking Law) in its entirety
+- hist-b01-077: RA 10912 Sec. 5 CPD credit sources (formal, nonformal, informal, self-directed, online, work)
+- hist-b01-078: Urine cytology preservation with 1:1 50% ethanol or 2-8 C refrigeration
+- hist-b01-079: Alcoholometer/hydrometer check of final absolute ethanol station in automated processor
+- hist-b01-080: Negative predictive value (NPV) probability that a negative test rules out disease
