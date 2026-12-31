@@ -1,6 +1,6 @@
 # Mock Board 2 FSCI ideas used (one line per item)
 
-- fsci-b02-001: drawing: secondary from right double loop over left ulnar loop
+- fsci-b02-001: drawing: whorl extension symbol for a double loop on a ring finger
 - fsci-b02-002: hospital cuts garment away from bullet holes
 - fsci-b02-003: drawing: bullet receives rifling marks
 - fsci-b02-004: drawing: rimless case recognized
