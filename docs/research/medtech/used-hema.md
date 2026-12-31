@@ -140,3 +140,23 @@
 - hema-138: Platelet GPIIb/IIIa binding fibrinogen for aggregation
 - hema-139: Platelet dense (delta) granules storing ADP, ATP, calcium, and serotonin
 - hema-140: Platelet dense tubular system (DTS) as calcium store and COX-1 TXA2 site
+- hema-141: Demarcation membrane system (DMS) subdividing megakaryocyte cytoplasm
+- hema-142: Normal splenic platelet pool (~30%) in equilibrium with circulating pool
+- hema-143: Normal circulating platelet lifespan of 8 to 10 days
+- hema-144: Circumferential microtubule coil and actin-myosin filaments in sol-gel zone
+- hema-145: High-shear platelet adhesion via vWF bridging collagen to GPIb/IX/V
+- hema-146: Platelet activation shape change to spiny spheres with filopodia
+- hema-147: Aspirin irreversible COX-1 acetylation lasting 8-10 days in anucleate platelets
+- hema-148: Scramblase phosphatidylserine exposure supporting tenase and prothrombinase assembly
+- hema-149: P2Y12 ADP receptor amplifying sustained GPIIb/IIIa aggregation
+- hema-150: Microscopy figure — spherocyte in hereditary spherocytosis (high MCHC)
+- hema-151: Microscopy figure — target cell (codocyte) in Hb C disease and liver disease
+- hema-152: Microscopy figure — burr cell (echinocyte) in uremia
+- hema-153: Microscopy figure — acanthocyte (spur cell) in abetalipoproteinemia
+- hema-154: Microscopy figure — basophilic stippling in lead poisoning
+- hema-155: Microscopy figure — Pappenheimer bodies (iron granules) in sideroblastic anemia
+- hema-156: Peripheral smear platelet estimate calculation (14/OIF x 20 x 10^9/L)
+- hema-157: Microscopy figure — stomatocyte in Rh-null disease
+- hema-158: Chart figure — megaloblastic anemia pancytopenia, high MCV, hypersegmented neutrophils
+- hema-159: Saline wet prep dispersing rouleaux stacks while true agglutinates persist
+- hema-160: Congenital Pelger-Huet anomaly vs acquired pseudo-Pelger-Huet in MDS

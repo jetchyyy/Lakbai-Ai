@@ -87,5 +87,11 @@ def hema_121():
     return (iron / tibc) * 100
 
 
+def hema_156():
+    plt_oif, factor = 14, 20
+    return plt_oif * factor
+
+
+
 
 
