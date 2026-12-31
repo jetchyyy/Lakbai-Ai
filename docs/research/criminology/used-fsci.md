@@ -20,3 +20,23 @@
 - fsci-018: which mark is the delta and its use
 - fsci-019: central pocket loop versus plain whorl
 - fsci-020: loop lacking a ridge count is a tented arch
+- fsci-021: accidental whorl from loop plus tented arch
+- fsci-022: choosing bifurcation over dot as delta
+- fsci-023: core placement with an even number of rods
+- fsci-024: why ridge pattern persists despite cell shedding
+- fsci-025: ninhydrin for latent prints on paper
+- fsci-026: small particle reagent on wet metal
+- fsci-027: first chemical process for plastic bag
+- fsci-028: photograph bloody print before processing
+- fsci-029: classifying a print in putty as plastic
+- fsci-030: purpose of plain impressions
+- fsci-031: printing perspiring fingers
+- fsci-032: recording an amputated finger on the card
+- fsci-033: recording an extra digit
+- fsci-034: powder and lift background for a black surface
+- fsci-035: order of document examination and latent processing
+- fsci-036: reagent sequence DFO then ninhydrin
+- fsci-037: ACE-V analysis step
+- fsci-038: ACE-V verification
+- fsci-039: insufficient latent detail gives inconclusive
+- fsci-040: exclusion on first level detail
