@@ -20,3 +20,23 @@
 - cora-b01-018: recidivist goes to maximum security
 - cora-b01-019: recidivist not barred from parole
 - cora-b01-020: values reflection is intellectual-spiritual
+- cora-b01-021: flood: activate plan, evacuate under custody
+- cora-b01-022: command transfer needs a briefing
+- cora-b01-023: excluded from preventive imprisonment credit
+- cora-b01-024: delay weakens swiftness
+- cora-b01-025: escapee disqualified from parole
+- cora-b01-026: who grants time allowances
+- cora-b01-027: specialized program for elderly PWD PDL
+- cora-b01-028: clemency excludes impeachment
+- cora-b01-029: GCTA for three years computed
+- cora-b01-030: heinous facility: separate building for women and children
+- cora-b01-031: parolee travel abroad approval
+- cora-b01-032: condition against freedom of conscience
+- cora-b01-033: Maconochie mark system
+- cora-b01-034: national security offense bars probation
+- cora-b01-035: reformation staff: corrections technical officers
+- cora-b01-036: anger handling is emotional-psychological
+- cora-b01-037: TCMP introduced 1998
+- cora-b01-038: violation of conditional pardon over six years
+- cora-b01-039: Goffman total institution
+- cora-b01-040: safekeeping function: cut off criminal networks
