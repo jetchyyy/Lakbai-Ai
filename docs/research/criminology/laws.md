@@ -31,6 +31,13 @@ Read 2026-12-31. `[C]` = the official or primary text was opened and read that d
 | VALENZUELA | G.R. No. 160188, 21 Jun 2007 | LP/judjuris/juri2007/jun2007/gr_160188_2007.html |
 | INTOD | G.R. No. 103119, 21 Oct 1992 | LP/judjuris/juri1992/oct1992/gr_103119_1992.html |
 | URZAIS | G.R. No. 207662, Apr 2016 | LP/judjuris/juri2016/apr2016/gr_207662_2016.html |
+| WHITE LIGHT | G.R. No. 122846, Jan 2009 | LP/judjuris/juri2009/jan2009/gr_122846_2009.html |
+| CAYAT | People v. Cayat, G.R. No. L-45987, May 1939 | LP/judjuris/juri1939/may1939/gr_l-45987_1939.html |
+| BELTRAN | Beltran v. Samson, G.R. No. 32025, Sep 1929 | LP/judjuris/juri1929/sep1929/gr_32025_1929.html |
+| GALLARDE | G.R. No. 133025, Feb 2000 | LP/judjuris/juri2000/feb2000/gr_133025_2000.html |
+| PERALTA | G.R. No. L-19069, Oct 1968 | LP/judjuris/juri1968/oct1968/gr_l-19069_1968.html |
+| DUMANCAS | G.R. No. 133527-28, Dec 1999 | LP/judjuris/juri1999/dec1999/gr_133527_1999.html |
+| RIVERA | G.R. No. 166326, Jan 2006 | LP/judjuris/juri2006/jan2006/gr_166326_2006.html |
 | ALAGABAN | G.R. No. 244842, 16 Jan 2023 | LP/judjuris/juri2023/jan2023/gr_244842_2023.html |
 
 Could not open: sc.judiciary.gov.ph (HTTP 403, including the Nov 2026 amendment to the Rules on Expedited Procedures), doj.gov.ph (403), officialgazette.gov.ph (blocked). Not found on lawphil: the 2022 Rules on Expedited Procedures, A.M. 21-06-08-SC (body cameras), A.M. 17-11-03-SC (cybercrime warrants), A.M. 15-06-10-SC (continuous trial).
@@ -60,6 +67,9 @@ Could not open: sc.judiciary.gov.ph (HTTP 403, including the Nov 2026 amendment 
 
 ## CLAJ: human rights
 
+- **HR-DUE-KINDS** [C] Procedural due process concerns the procedure followed (notice, hearing); substantive due process asks whether government has sufficient justification for the deprivation. WHITE LIGHT.
+- **HR-EQUAL** [C] Equal protection is not violated by reasonable classification, which (1) rests on substantial distinctions, (2) is germane to the purpose of the law, (3) is not limited to existing conditions only, and (4) applies equally to all members of the class. CAYAT.
+
 - **HR-DUE** [C] No deprivation of life, liberty or property without due process of law, nor denial of equal protection. CONST, Art. III, Sec. 1; Sec. 14(1) (no one held to answer for an offense without due process).
 - **HR-SEARCH** [C] No search or arrest warrant except on probable cause determined personally by the judge after examining under oath the complainant and witnesses, particularly describing the place and the persons or things. CONST, Art. III, Sec. 2.
 - **HR-EXCL** [C] Evidence obtained in violation of the privacy or search clauses is inadmissible for any purpose in any proceeding. CONST, Art. III, Sec. 3(2).
@@ -68,7 +78,8 @@ Could not open: sc.judiciary.gov.ph (HTTP 403, including the Nov 2026 amendment 
 - **HR-CUSTODY** [C] A person under investigation has the right to be informed of the right to remain silent and to competent and independent counsel preferably of own choice; if unable to afford one, counsel is provided. Waiver only in writing and in the presence of counsel. No torture, force, threat or anything vitiating free will; secret, solitary or incommunicado detention is banned; confessions taken in violation of this or Sec. 17 are inadmissible against the person. CONST, Art. III, Sec. 12.
 - **HR-7438** [C] RA 7438 (1992): assisted by counsel at all times; rights told in a language known to the person; custodial report read and explained by counsel before signing, else void; extrajudicial confession must be written and signed with counsel present (or, on valid waiver, in the presence of listed persons); Art. 125 waivers written and signed with counsel; visits by family, doctor, priest or accredited NGO; "custodial investigation" includes an **invitation** to a suspect.
 - **HR-TORTURE** [C] RA 9745 (2009): freedom from torture and cruel, inhuman or degrading treatment is absolute (war, emergency or an order of battle never justify it); secret detention and solitary or incommunicado detention prohibited; statements obtained by torture are inadmissible except against the alleged torturers. Secs. 6-8.
-- **HR-SELF** [C] No person shall be compelled to be a witness against himself. CONST, Art. III, Sec. 17. A witness may refuse an answer that would expose him or her to punishment for an offense (EVID, Rule 132, Sec. 3(4)); an accused may not be compelled to testify and silence causes no prejudice (ROC-CRIM, Rule 115, Sec. 1(d)-(e)). The clause protects against testimonial compulsion, not the taking of physical evidence from the body: **[?]** (case law not opened).
+- **HR-SELF** [C] No person shall be compelled to be a witness against himself. CONST, Art. III, Sec. 17. A witness may refuse an answer that would expose him or her to punishment for an offense (EVID, Rule 132, Sec. 3(4)); an accused may not be compelled to testify and silence causes no prejudice (ROC-CRIM, Rule 115, Sec. 1(d)-(e)).
+- **HR-SELF-SCOPE** [C] The right bars physical or moral compulsion to extort **communications** (testimonial compulsion), not inclusion of the body as evidence: photographing an accused, even without counsel, is a mechanical act (GALLARDE); but a person may not be compelled to write from dictation so the handwriting can be compared (BELTRAN).
 - **HR-BAILCONST** [C] All persons, except those charged with offenses punishable by reclusion perpetua when evidence of guilt is strong, are bailable before conviction; bail survives suspension of the writ of habeas corpus; no excessive bail. CONST, Art. III, Sec. 13.
 - **HR-4200** [C] RA 4200: unlawful for any person not authorized by **all** parties to a private communication to secretly record or intercept it, or to possess, replay or share such a recording; court-authorized wiretapping only for listed crimes (national security, kidnapping and others). Secs. 1, 3.
 - **WRIT-HC** [C] Habeas corpus reaches all illegal confinement or detention, and cases where rightful custody is withheld. It is not allowed, or release not ordered, where the person is held under process or judgment of a court with jurisdiction. CONST Art. III, Sec. 15 (suspension of the privilege only for invasion or rebellion when public safety requires); R102, Secs. 1, 4.
@@ -95,7 +106,9 @@ Could not open: sc.judiciary.gov.ph (HTTP 403, including the Nov 2026 amendment 
 - **RPC-7** [C] Light felonies are punishable only when consummated, except those against persons or property. Art. 7.
 - **VALENZUELA** [C] There is no frustrated theft: theft is consummated on unlawful taking, even without free disposal of the goods.
 - **RPC-8** [C] Conspiracy and proposal are punishable only when the law provides a penalty. Conspiracy: two or more agree to commit a felony and decide to commit it. Proposal: one who has decided to commit it proposes its execution to another. Art. 8.
-- **RPC-CONSPIRACY-DOCTRINE** [?] "The act of one is the act of all" (case law, not opened; items may test only the Art. 8 definition and Art. 17, or state the agreement and participation so that liability follows from Art. 17).
+- **PERALTA-CONSP** [C] Once conspiracy is proved, all conspirators are liable as co-principals whatever the extent of their part; the act of one is the act of all, and each answers for all crimes committed in furtherance of the common design. PERALTA.
+- **DUMANCAS-INDUCE** [C] Principal by inducement: (1) the inducement is made intending to procure the crime and (2) it is the determining cause of the commission by the material executor. A chance or thoughtless remark, or a vague order, is not enough. Direct forcing is by irresistible force or uncontrollable fear. DUMANCAS.
+- **RIVERA-STAGE** [C] Intent to kill is essential in attempted, frustrated and consummated homicide or murder. Where the offender attacks with intent to kill but the wound is not mortal, the offense is attempted, not frustrated; an overt act is a physical deed that would ripen into the crime if not stopped, more than preparation. RIVERA.
 - **RPC-9** [C] Grave felonies: capital or afflictive penalties in any period. Less grave: penalties whose maximum is correctional. Light: arresto menor or a fine not above ₱40,000, or both. Art. 9, as amended by RA 10951.
 - **RPC-25** [C] Scale: capital (death); afflictive (reclusion perpetua, reclusion temporal, perpetual or temporary disqualification, prision mayor); correctional (prision correccional, arresto mayor, suspension, destierro); light (arresto menor, public censure); fine and bond to keep the peace in any class. Death may no longer be imposed (RA 9346, 2006).
 - **RPC-26** [C] A fine is afflictive if over ₱1,200,000; correctional from ₱40,000 to ₱1,200,000; light if below ₱40,000. Art. 26, as amended by RA 10951.
