@@ -80,3 +80,23 @@
 - crim-b03-078: vishing advice: caller ID can be spoofed
 - crim-b03-079: span of control: split fourteen into teams
 - crim-b03-080: mode for nominal data
+- crim-b03-081: gross negligence with property damage: suspend or revoke
+- crim-b03-082: Durkheim: crime reaction unites and marks boundaries
+- crim-b03-083: arriving units held in staging area
+- crim-b03-084: quietly dropping contrary interviews
+- crim-b03-085: spatial displacement to unguarded terminal
+- crim-b03-086: prosecutor investigates alleged ill-treatment of child
+- crim-b03-087: LCPC is primary agency for delinquency prevention plan
+- crim-b03-088: prescription suspended during diversion, up to two years
+- crim-b03-089: superior responsibility for known unlawful force
+- crim-b03-090: political crime typology
+- crim-b03-091: hate crime typology
+- crim-b03-092: protected witness cannot refuse on self-incrimination
+- crim-b03-093: Miller focal concern: smartness
+- crim-b03-094: officer must decline gift from inspected business
+- crim-b03-095: existing groups comparison is not an experiment
+- crim-b03-096: pangkat extension of up to fifteen days
+- crim-b03-097: situational prevention: reduce provocations by separating rivals
+- crim-b03-098: refuse to suppress a finding for extra fee
+- crim-b03-099: child courier arrested: separate detention, free legal aid
+- crim-b03-100: default legal representative: spouse first
