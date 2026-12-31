@@ -1,0 +1,233 @@
+# Check notes: `lead-a` (Law Enforcement Administration)
+
+Checked 2026-12-31. Blind solve score: 180 agree, 0 differ, 0 not solved (last picks commit `d3c694c5`).
+
+## Law lines checked (44 lines opened; 0 downgraded; 0 changed)
+
+- **CONST-POLICE** | https://lawphil.net/consti/cons1987.html | "shall establish and maintain one police force, which shall be national in scope and civilian in character"
+- **PNP-ROLE-INSURG** | https://lawphil.net/statutes/repacts/ra1998/ra_8551_1998.html | "relieved of the primary responsibility on matters involving the suppression of insurgency and other serious threats"
+- **NAPOLCOM-COMP** | https://lawphil.net/statutes/repacts/ra1998/ra_8551_1998.html | "Secretary of the Department of the Interior and Local Government as ex officio Chairman"
+- **PNP-RANKS** | https://lawphil.net/statutes/repacts/ra2019/ra_11200_2019.html | "rank classification of the uniformed personnel of the PNP shall be as follows: Police General"
+- **PNP-LGU** | https://lawphil.net/statutes/repacts/ra1990/ra_6975_1990.html | "thirty (30) days immediately preceding and following any national, local or barangay elections"
+- **PNP-DEPLOY** | https://lawphil.net/statutes/repacts/ra1998/ra_8551_1998.html | "operational supervision and control shall mean the power to direct, superintend, and oversee"
+- **PNP-IAS** | https://lawphil.net/statutes/repacts/ra1998/ra_8551_1998.html | "pro-actively conduct inspections and audits on PNP personnel and units; investigate complaints"
+- **BFP-POW** | https://lawphil.net/statutes/repacts/ra2021/ra_11589_2021.html | "fire safety evaluation clearance shall be issued as a prerequisite for"
+- **PCG-POW** | https://lawphil.net/statutes/repacts/ra2010/ra_9993_2010.html | "detain, stop or prevent a ship or vessel which does not comply with safety standards"
+- **BI-FUNC** | https://lawphil.net/statutes/comacts/ca1940/ca_613_1940.html | "arrested upon the warrant of the Commissioner of Immigration ... after a determination by the Board of Commissioners"
+- **PDEA-LEAD** | https://lawphil.net/statutes/repacts/ra2002/ra_9165_2002.html | "Narcotics Group of the PNP, the Narcotics Division of the NBI ... are hereby abolished"
+- **PSS-TERMS** | https://lawphil.net/statutes/repacts/ra2022/ra_11917_2022.html | "License to Exercise Security Profession (LESP) refers to a permit issued by the Chief"
+- **PSS-AGENCY** | https://lawphil.net/statutes/repacts/ra2022/ra_11917_2022.html | "shall not employ more than two thousand (2,000) private security professionals"
+- **PSS-LESP** | https://lawphil.net/statutes/repacts/ra2022/ra_11917_2022.html | "LESP of duly qualified PSPs shall be valid for a period of five (5) years"
+- **PSS-OLD** | https://lawphil.net/statutes/repacts/ra2022/ra_11917_2022.html | "Republic Act No. 5487 is hereby repealed."
+- **FLAG-DISPLAY** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "permanently hoisted, day and night throughout the year, in front of ... the Rizal Monument"
+- **FLAG-DAYS** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "period from May 28 to June 12 of each year is declared as Flag Days"
+- **FLAG-POSITION** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "on a stage or platform or government office, the flag shall be at the left"
+- **FLAG-OTHER** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "separate staffs of the same height and shall be of equal size. The Philippine flag shall be hoisted first"
+- **FLAG-WORN** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "flag worn out through wear and tear, shall not be thrown away. It shall be solemnly burned"
+- **FLAG-TIMES** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "flag shall be raised at sunrise and lowered at sunset"
+- **FLAG-ACROSS** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "blue field pointing east, if the road is heading south or north, or pointing north if ... east or west"
+- **FLAG-CEREMONY** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "observe the flag-raising ceremony every Monday morning and the flag lowering ceremony every Friday afternoon"
+- **FLAG-HALF** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "President or a former President, for ten (10) days; ... Vice-President, the Chief Justice ... for seven (7) days"
+- **FLAG-CASKET** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "white triangle shall be at the head and the blue portion shall cover the right side"
+- **FLAG-PROHIB** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "print, paint or attach representation of the flag on handkerchiefs, napkins, cushions, and other articles of merchandise"
+- **ANTHEM** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "shall not be played and sung for mere recreation, amusement or entertainment purposes except"
+- **MOTTO** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "The National Motto shall be 'MAKA-DIYOS, MAKA-TAO, MAKAKALIKASAN AT MAKABANSA.'"
+- **FLAG-DESIGN** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "width of the flag, 1; the length of the flag, 2; and the sides of the white triangle, 1"
+- **FLAG-SEAL** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "The Great Seal shall be circular in form ... affixed to or placed upon all commissions signed by the President"
+- **CONST-I** | https://lawphil.net/consti/cons1987.html | "waters around, between, and connecting the islands of the archipelago, regardless of their breadth and dimensions"
+- **CONST-II** | https://lawphil.net/consti/cons1987.html | "Civilian authority is, at all times, supreme over the military."
+- **CONST-XIV** | https://lawphil.net/consti/cons1987.html | "The national language of the Philippines is Filipino."
+- **CONST-XV** | https://lawphil.net/consti/cons1987.html | "The State recognizes the Filipino family as the foundation of the nation."
+- **CONST-XVI** | https://lawphil.net/consti/cons1987.html | "Such law shall take effect only upon its ratification by the people in a national referendum."
+- **EXT-DEF** | https://lawphil.net/statutes/presdecs/pd1977/pd_1069_1977.html | "Extradition may be granted only pursuant to a treaty or convention"
+- **BP880-POLICE** | https://lawphil.net/statutes/bataspam/bp1985/bp_880_1985.html | "stationed in a place at least one hundred (100) meter away from the area of activity"
+- **NBI-S4** | https://lawphil.net/statutes/repacts/ra2016/pdf/ra_10867_2016.pdf | "Issue subpoena for the appearance of any person ... through its officers from the ranks of Regional Director"
+- **NBI-S5** | https://lawphil.net/statutes/repacts/ra2016/pdf/ra_10867_2016.pdf | "The NBI shall have primary jurisdiction to undertake investigations in the following cases: ... (c) Killings of justices and judges"
+- **HR-7438** | https://lawphil.net/statutes/repacts/ra1992/ra_7438_1992.html | "allowed visits by or conferences with any member of his immediate family, or any medical doctor"
+- **HR-4200** | https://lawphil.net/statutes/repacts/ra1965/ra_4200_1965.html | "unlawful for any person, not being authorized by all the parties to any private communication"
+- **ROC-113-S5** | https://lawphil.net/courts/rules/rc_110-127_crim.html | "offense has just been committed and he has probable cause to believe based on personal knowledge"
+- **ROC-126-S8** | https://lawphil.net/courts/rules/rc_110-127_crim.html | "in the absence of the latter, two witnesses of sufficient age and discretion residing in the same locality"
+- **AMPARO** | https://lawphil.net/judjuris/juri2007/sep2007/am_07-9-12-sc_2007.html | "remedy available to any person whose right to life, liberty and security is violated or threatened"
+
+## Item-by-item examiner check (180 items: 159 ok, 21 fixed, 0 doubt)
+
+- lead-001 | Scalar chain | Unity of command means one subordinate, one boss, which prevents conflicting orders | ok
+- lead-002 | The number of levels through which an order passes to the lowest rank | Span of control is the number of people a superior directs effectively | ok
+- lead-003 | The chief transfers the position of station chief to the deputy for scheduling matters | Delegation shares authority and creates an obligation on the subordinate, but the superior stays answerable for the unit's performance | ok
+- lead-004 | The logistics section that issues vehicles and radios | Line units carry out the primary police mission directly, such as patrol, investigation and traffic | ok
+- lead-005 | Loss of unity of direction, because a second unit now sets its own objective | Specialization builds skill but divides work, so cases that touch several units need coordination | ok
+- lead-006 | Philippine Drug Enforcement Agency | RA 10867 names killings of justices and judges among the cases under the NBI's primary jurisdiction | ok
+- lead-007 | Keep it with the NBI, because the agency that first discovered an offense keeps it | Sec | ok
+- lead-008 | National Bureau of Investigation | The BFP investigates all causes of fires and, if necessary, files the complaint with the prosecutor | ok
+- lead-009 | Bureau of Fire Protection | RA 9993 gives the Coast Guard power to inspect merchant vessels and to stop or detain those that do not comply with safety standards | ok
+- lead-010 | Arrest on a court's warrant and deport after trial before the Regional Trial Court | CA 613 provides for arrest on the Commissioner's warrant and deportation after the Board of Commissioners finds the ground, with notice of the charge and a hearing | ok
+- lead-011 | Binding, because the mayor keeps operational supervision throughout the year | A mayor's operational supervision and control is suspended during the 30 days before and after elections, when the Commission on Elections supervises the local police | ok
+- lead-012 | Stay out entirely, since insurgency is left to the military and the NBI | RA 8551 relieves the DILG of primary responsibility for insurgency; the PNP supports the AFP through information gathering and ordinary police functions unless the President calls it to support combat operations | ok
+- lead-013 | Response | Scanning identifies recurring problems, confirms and prioritizes them | ok
+- lead-014 | Scanning | Assessment asks whether the plan was carried out and whether the goals were met, using data from before and after | ok
+- lead-015 | By the number of officers deployed for each thousand residents | The Peelian principle holds that the test of efficiency is the absence of crime and disorder | ok
+- lead-016 | A syndicate steals vehicles in one province and sells them in the next province | Transnational crime involves more than one state, for example in where it is planned, committed or felt | ok
+- lead-017 | Yellow notice | A red notice asks police worldwide to locate and provisionally arrest a wanted person pending extradition or similar action | ok
+- lead-018 | INTERPOL officers may arrest if a Philippine prosecutor gives them written consent | INTERPOL is a network that shares information through National Central Bureaus and has no agents with arrest powers | ok
+- lead-019 | Extradition may be granted if fraud is also punishable under Philippine law | PD 1069 allows extradition only pursuant to a treaty or convention in force | ok
+- lead-020 | Intelligence-led policing | The defining features are a lasting partnership, stable assignment and shared priority setting, which is community policing | ok
+- lead-021 | Community policing | Intelligence-led policing lets assessed intelligence on risk and serious repeat offenders direct priorities and operations | ok
+- lead-022 | The station should raise its arrest quota further, since higher arrest volume deters robbery | Arrests are outputs; the goal is less crime, more order and public safety | fixed
+- lead-023 | Rely on walk-in reports alone, since outreach would amount to favoring one group | Multicultural policing removes barriers such as language and distrust while keeping equal application of the law | ok
+- lead-024 | Letter of Authority to Train | The License to Operate is what a security or training agency needs | ok
+- lead-025 | Three years | Sec | ok
+- lead-026 | The Director General of the Technical Education and Skills Development Authority | The Act places licensing in the Chief PNP or representative, in practice through the PNP's supervisory office | ok
+- lead-027 | It moved licensing from the PNP to the Department of Labor and Employment | RA 11917 expressly repeals RA 5487 and covers security and investigation services together | fixed
+- lead-028 | Automatic upgrading of the license after five years of clean service | Sec | ok
+- lead-029 | Order the visitor to leave at once and threaten arrest if the visitor asks questions | Courtesy and access control go together: explain the rule and offer the proper route to authorization | ok
+- lead-030 | Keep shoppers inside and lock exits to stop looting | Life safety comes before property: alert and evacuate by the planned routes while responders are called | ok
+- lead-031 | Buy the supplier's payroll data from a clerk who is willing to sell it | Due diligence from lawful and open sources is proper corporate intelligence | ok
+- lead-032 | Conduct a security inspection | A survey is a full reconnaissance, study and analysis that identifies weaknesses and recommends remedies | ok
+- lead-033 | Emergency lighting | Standby lighting is laid out like continuous lighting but is turned on when activity is suspected or detected | ok
+- lead-034 | Personal-recognition system | In the exchange system one badge is surrendered for a second that is held only while inside | ok
+- lead-035 | Protection should rest on the strongest barrier, so money spent inside is wasted | Defense in depth uses successive layers such as perimeter, building, room and monitoring to delay and detect | ok
+- lead-036 | Natural access control | Residents can see the yard, so surveillance exists; what is missing is a sense of ownership that leads them to care for and defend the space | ok
+- lead-037 | Peace and Order Alliance for Training, Readiness and Organizational Learning | P | ok
+- lead-038 | A highly modern, well-armed and feared police force | The vision speaks of a highly capable, effective and credible police service working in partnership with a responsive community | ok
+- lead-039 | Honor, duty and country | The plan states its philosophy as service, honor and justice | ok
+- lead-040 | Process excellence | The map builds upward from resource management, through learning and growth and process excellence, to the community that the police serve | ok
+- lead-041 | Total Quality Management | The plan is anchored on the Balanced Scorecard, adapted locally as the Performance Governance System | ok
+- lead-042 | A project to renovate the station's lobby this quarter | Standing plans guide recurring activity, as a booking procedure does | ok
+- lead-043 | It fixes the steps officers follow when answering a particular call | Strategic plans look years ahead and cover the organization as a whole | ok
+- lead-044 | To set the organization's vision and goals for the next ten years or more | A contingency plan anticipates a possible event so that action is ready if it occurs | ok
+- lead-045 | Assigning people to the chosen course of action | Planning starts by deciding what is to be achieved | ok
+- lead-046 | So that its objectives may be dropped whenever a request is refused | A plan must be feasible: stating resources shows whether it can be done | ok
+- lead-047 | Planning replaces controlling once a written plan has been approved | Plans give targets; control compares performance with them and corrects deviations | ok
+- lead-048 | Submit the after-operation report to the regional office beforehand | The manual requires that no operation be conducted without the approval of the unit head, obtained through a pre-operational clearance | ok
+- lead-049 | Police may fire them once, into the air, after a verbal warning | The manual prohibits warning shots outright | ok
+- lead-050 | The right to remain silent, the right to counsel, and the charge | Under Rule 7 | fixed
+- lead-051 | Ask the Department of the Interior and Local Government to take over the pursuit | When formal coordination is not feasible, the unit notifies the territorial office by any available means and, if not even that is possible, reports in writing right after the operation | ok
+- lead-052 | Inspect the finished building and issue an occupancy permit | The BFP evaluates plans for compliance with the Fire Code and issues a fire safety evaluation clearance as a prerequisite to the permit | ok
+- lead-053 | Drive to the front door with siren and lights so that the robbers surrender | The manual has responders stop some distance away and approach on foot in silence with extreme caution | ok
+- lead-054 | Take down the witnesses' full statements before anything | The procedures give priority to aiding the injured while working to arrest offenders | fixed
+- lead-055 | Crime scene sketch, evidence log, witness list, autopsy and lab request | Under Rule 9 | fixed
+- lead-056 | Ask the Dangerous Drugs Board to carry out the arrest itself | The law keeps the PDEA as lead agency and requires the PNP, NBI and Customs to coordinate closely with it on drug matters | ok
+- lead-057 | Assess and collect the duties due on the smuggled cargo | The Coast Guard assists in enforcing tariff and customs and other laws at sea, and may board and inspect vessels | ok
+- lead-058 | To issue a search warrant for the company's main office | The NBI may issue subpoenas through officials from Regional Director up to Director | ok
+- lead-059 | A written agreement of the alien to leave, signed before the arrest | CA 613 forbids deportation without telling the alien the specific grounds and giving a hearing | ok
+- lead-060 | Stand in the middle of the crowd with firearms to discourage disorder | Police do not interfere with a permitted assembly; a contingent may stand at least 100 meters away | ok
+- lead-061 | Order the contingent to fire shots in the air to scatter the whole gathering | When actual violence reaches that point, the officer first gives an audible warning that dispersal will follow if the disturbance continues | ok
+- lead-062 | Hold the rights advice until an information is filed, since rights attach to an accused on trial | RA 7438 says custodial investigation includes an invitation to a person suspected of the offense, so the rights to silence and counsel apply | ok
+- lead-063 | Both acts are allowed, because entering a checkpoint is consent to a full search of the car | A routine checkpoint allows looking into the vehicle and visual inspection only; anything more intrusive needs probable cause | ok
+- lead-064 | Any two members of the searching team who will later sign the inventory | When the lawful occupant or a family member is absent, the search is made in the presence of two witnesses of sufficient age and discretion residing in the same locality | ok
+- lead-065 | Yes, because a person who does not object to an open search is taken to have agreed to it | Consent must be unequivocal, specific, intelligent and free from duress, shown by clear evidence; passive submission to a show of force is not consent | ok
+- lead-066 | Visits from these persons are deferred until the information has been filed in court | RA 7438 protects visits and conferences with the immediate family, a medical doctor, a priest or minister, or an accredited NGO | ok
+- lead-067 | Consented search, since the man did not physically resist when the officer touched him | Stop and frisk allows a limited protective search of outer clothing on suspicious circumstances personally observed | ok
+- lead-068 | Yes, because robbery is a serious offense that may be acted on within the next twenty-four hours | A warrantless arrest needs an offense in the officer's presence, or one just committed with probable cause from personal knowledge of facts | ok
+- lead-069 | Admissible, because extortion is a serious offense that justifies the recording | RA 4200 forbids unauthorized interception and bars the recording in judicial, quasi-judicial, legislative and administrative proceedings | ok
+- lead-070 | Writ of certiorari, for grave abuse of discretion by a court or a quasi-judicial body | Amparo answers violations or threats to life, liberty and security, including enforced disappearance, by officials or private persons, with investigative reliefs | ok
+- lead-071 | Forward the incident to the People's Law Enforcement Board, which alone may act on it | RA 8551 requires the IAS to investigate, on its own initiative, firearm discharges, serious injury or death in operations and serious injury of a suspect in custody | ok
+- lead-072 | Arrest the shouting teenagers at once to show the crowd that insults are not allowed | Maximum tolerance is the highest degree of restraint during an assembly or its dispersal | ok
+- lead-073 | Each incident is shown as a separate pin at the exact place it occurred | A choropleth shades defined areas by their counts or rates | ok
+- lead-074 | Points automatically turn raw counts into rates per thousand residents | Overlapping incidents stack at the same coordinates and look like one dot, hiding repeat locations; graduated symbols can show the count | fixed
+- lead-075 | Graduated symbol mapping | Kernel density estimation computes values over a fine grid from nearby incidents, producing a smooth surface | ok
+- lead-076 | One household's gate is damaged again and again | A repeat place gathers many incidents at one location with possibly different victims | ok
+- lead-077 | The finding means that areas without any outlets cannot record any assault incidents | Spatial regression measures how variables relate across areas while allowing for neighboring effects | ok
+- lead-078 | Risk cannot be compared, because the two barangays differ in number of households | Rates adjust for the number of possible targets: 30 per 3,000 is 10 per 1,000, and 40 per 10,000 is 4 per 1,000 | ok
+- lead-079 | Remove the burglaries from the data so that the map looks more balanced | With a tiny population the rate swells and says little about risk; another base such as premises, or a count, fits better | ok
+- lead-080 | Saturate the entire district with roadblocks at random hours | A point hot spot calls for action at that place | ok
+- lead-081 | As a shaded province, with a general campaign on snatching | A concentration along a street is a line hot spot, shown as a line and addressed along the segment | ok
+- lead-082 | Widen the hot spot to take in neighboring barangays with no theft | Hot spots have times as well as places; timing analysis lets patrols match the peak | ok
+- lead-083 | Map only the matched half, since 50% geocoding is the standard threshold | Low geocoding match rates can hide or create clusters because unplaced cases are often non-random | fixed
+- lead-084 | Ranking barangays by population | A buffer draws a zone at a chosen distance around a feature so incidents inside it can be counted | ok
+- lead-085 | The burglaries were committed by one and the same offender | A nearest-neighbor distance well below the random expectation indicates clustering | ok
+- lead-086 | Add a heavy lock at each end that residents open only with their own keys | Natural surveillance lets ordinary users see what happens | ok
+- lead-087 | Post an armed guard inside each yard to challenge every passerby | Access control through landscaping steers people toward legitimate entries | ok
+- lead-088 | Fence the lot with razor wire and leave the trash inside as a deterrent | Image and maintenance show that someone owns and watches the place | ok
+- lead-089 | A higher perimeter wall around the barangay to cut it off from its neighbors | Second-generation CPTED restores the social side: cohesion, culture, connectivity and capacity | ok
+- lead-090 | That dim lighting alone caused every robbery recorded near those bars | Layering shows spatial coincidence that guides inquiry and response | ok
+- lead-091 | Buying a large flag for the house while selling one's vote at election time | Nationalism shows in duties that serve the nation and its people | ok
+- lead-092 | Isang Bansa, Isang Diwa, Isang Wika at Isang Lahi | RA 8491 states the motto as Maka-Diyos, Maka-Tao, Makakalikasan at Makabansa | ok
+- lead-093 | The seal carries no sun or stars, while the arms carries both of them | The Great Seal is circular, carries the arms and the national motto and is affixed to commissions signed by the President, who keeps it | ok
+- lead-094 | Filipino and English are both national languages, and Filipino is the only official one | Art | ok
+- lead-095 | Uniformity of custom, under a single approved artistic style | Art | ok
+- lead-096 | June 12 to July 4 | RA 8491 declares May 28 to June 12 as flag days, from National Flag Day to Independence Day | ok
+- lead-097 | The law permits it only for commemorative items distributed free on Flag Days | RA 8491, Sec | fixed
+- lead-098 | The second, since sovereignty lets officers decide whose rights are to be respected | The Constitution guarantees respect for human dignity and adheres to amity with all nations, so patriotism does not justify unequal protection | ok
+- lead-099 | Pakikisama, because keeping the peace within the squad comes before any rule | Public office is a public trust, and officials must observe honesty; in-group loyalty is good only within that limit | ok
+- lead-100 | Both, since any joint action by neighbors is an expression of the same value | Bayanihan is mutual help toward a common good within the law | ok
+- lead-101 | The anthem is fixed forever by the Constitution and cannot be replaced by any means | Art | ok
+- lead-102 | The office of a barangay captain | RA 8491 lists sites such as the Rizal Monument, Malacañang, Congress and the Supreme Court for permanent hoisting | ok
+- lead-103 | Width 1, length 2, and each side of the white triangle 2 | The law sets the width at 1, the length at 2 and the triangle sides at 1 | ok
+- lead-104 | Raised at eight o'clock and lowered at noon | The flag is raised at sunrise and lowered at sunset, and is on the mast at the start of office hours | ok
+- lead-105 | Raising every weekday morning and lowering every Saturday | The Act requires a flag-raising ceremony every Monday morning and a lowering ceremony every Friday afternoon | ok
+- lead-106 | Stand at ease with both hands clasped behind the back | Civilians stand at attention facing the flag with the right palm over the chest, hats off | ok
+- lead-107 | Three days | The law gives ten days for a President or former President | ok
+- lead-108 | Three days | The Vice President, Chief Justice, Senate President and Speaker are mourned for seven days | ok
+- lead-109 | Keep it at half-mast until the mourning period ends | A half-mast flag is raised to the peak again before it is lowered for the day | ok
+- lead-110 | Hoist it straight to half-mast and stop there without touching the peak | Half-mast hoisting goes first to the peak for a moment and then down to the middle | ok
+- lead-111 | Lower it to half-mast to lessen the strain until the storm has passed | The flag is not raised in inclement weather, but one already raised is not lowered | ok
+- lead-112 | West | When the road runs east or west the blue field points north; when it runs north or south it points east | ok
+- lead-113 | Separate poles with the Philippine flag on a taller one | Two national flags are flown on separate staffs of the same height and equal size | ok
+- lead-114 | Both hoisted and lowered at exactly the same time | With another national flag, the Philippine flag goes up first and comes down last | ok
+- lead-115 | Below it, and twice as large as the national one | A flag that is not a national flag may share the halyard only below the Philippine flag and cannot be bigger | ok
+- lead-116 | Cut it into pieces and use the cloth for other decorations | A worn-out flag is replaced immediately and solemnly burned to avoid misuse or desecration | ok
+- lead-117 | White triangle at the feet, red side on the casket's right | The white triangle goes at the head and the blue portion covers the right side | ok
+- lead-118 | In front of the stage, below the platform | On a stage or platform the flag is at the left facing the stage | ok
+- lead-119 | Yes, since private establishments may play it if patrons stand at attention | RA 8491, Sec | fixed
+- lead-120 | The State shall ensure the autonomy of local governments, even from Congress | Art | ok
+- lead-121 | They are territorial sea only if a town lies on each shore | Art | ok
+- lead-122 | The prime duty of the Government is to serve and protect the people | Art | ok
+- lead-123 | Teaching religion within regular class hours, which is never allowed anywhere | Optional religious instruction may be given within class hours, by instructors approved by religious authorities, to children whose parents ask in writing and without added government cost | ok
+- lead-124 | Allowed, since private schools may choose whom they will serve | Art | ok
+- lead-125 | It is contrary only because Congress, not a single official, must declare war | Art | fixed
+- lead-126 | It is consistent, since marriage and family are private matters the State ignores | Art | ok
+- lead-127 | Rules applied differently to friends of the superior | Weber's model has a hierarchy, written rules, impersonality, specialization and merit-based selection | ok
+- lead-128 | Giving workers autonomy to set their own schedules without supervision | Taylor urged systematic study of tasks, selection and training of workers and cooperation on the one best way | fixed
+- lead-129 | Unity of command | Unity of direction calls for one head and one plan for activities with the same objective | ok
+- lead-130 | The changes were motivators, but officers were too mature to respond to them | Herzberg separates hygiene factors such as pay and conditions, whose lack causes dissatisfaction, from motivators such as achievement and recognition that drive effort | ok
+- lead-131 | Taylor's scientific management | Theory Y assumes people can enjoy work, seek responsibility and exercise self-direction | ok
+- lead-132 | Self-actualization | Job security and protection against harm are safety needs | ok
+- lead-133 | Equity theory | Expectancy theory says effort depends on believing that effort leads to performance and performance to valued rewards | ok
+- lead-134 | Need-for-achievement theory | Equity theory holds that people compare their ratio of inputs to outcomes with that of others and act to restore balance | ok
+- lead-135 | Clear written rules and technical competence are what drive performance | The Hawthorne studies, linked with Elton Mayo, showed that attention, group relations and feeling valued influence output | fixed
+- lead-136 | Top manager | First-line managers, such as shift or team supervisors, direct the people doing the work | ok
+- lead-137 | Human skill | Conceptual skill is the ability to see the whole and the relations among its parts, and grows more important at higher levels | ok
+- lead-138 | Transactional | A laissez-faire leader leaves members largely to decide for themselves | ok
+- lead-139 | One who avoids involvement unless a serious problem forces a response | Transformational leaders inspire and develop followers around a vision | ok
+- lead-140 | Delegating: hand over the task and leave the officer alone | In Hersey and Blanchard's classic 1977 model, a willing but not yet able follower (R2) needs high task direction and high relationship support, which is the selling style (Blanchard's later SLII instead maps low competence with high commitment to directing) | fixed
+- lead-141 | Middle of the road (5,5) | High concern for production with low concern for people is the 9,1 style | ok
+- lead-142 | Consideration | Initiating structure is task-oriented behavior such as planning, assigning and setting standards | ok
+- lead-143 | The leader should shift to a relationship style, since high trust makes task focus redundant | Fiedler holds that task-motivated leaders do well in very favorable or very unfavorable situations | fixed
+- lead-144 | Let each volunteer choose a way out to respect their independence | When time is short and followers lack skill, directive leadership protects life; participation can follow later | ok
+- lead-145 | Leave the team wholly unguided and accept whatever they happen to do | With capable people and adequate time, participative leadership uses their knowledge and builds commitment | ok
+- lead-146 | It is sound, since rewards make officers more honest than rules alone could | A single count can distort behavior: officers may ticket unfairly or neglect other duties | ok
+- lead-147 | Set the same uniform numerical quota for every section without consulting the heads | MBO relies on jointly set, specific measurable goals, periodic review and feedback | fixed
+- lead-148 | The second, because Katz's model treats technical skill as unnecessary above patrol rank | Trait and behavior research points to qualities such as integrity, fair judgment and responsibility | fixed
+- lead-149 | Leading | Organizing structures the work and allocates resources | ok
+- lead-150 | Budgeting | Staffing is the personnel function of bringing in and training people and maintaining favorable conditions | ok
+- lead-151 | Financial resources | People and their skills are human resources | ok
+- lead-152 | Neither efficient nor effective | Effectiveness is reaching the goal; efficiency is doing it with minimum waste | ok
+- lead-153 | Organizing | Controlling measures performance against standards and corrects deviations | ok
+- lead-154 | Directing | Setting objectives and choosing actions is planning | ok
+- lead-155 | Controlling | Leading influences and motivates people toward the goals | ok
+- lead-156 | Spokesperson | The figurehead performs ceremonial duties as head of the unit | ok
+- lead-157 | Negotiator | The monitor seeks and receives information | ok
+- lead-158 | Monitor | The disseminator transmits information to subordinates | ok
+- lead-159 | Liaison | A spokesperson sends information to people outside the organization | ok
+- lead-160 | Disturbance handler | Deciding who gets what and how much is the resource allocator's work | ok
+- lead-161 | Figurehead | Disturbance handling is reacting to unplanned crises | ok
+- lead-162 | Resource allocator | The entrepreneur initiates change to improve the unit | ok
+- lead-163 | Leader | A liaison maintains relationships outside the vertical chain of command | ok
+- lead-164 | Disseminator | Bargaining to reach agreement is the negotiator role | ok
+- lead-165 | A lack of division of work | Two superiors giving conflicting orders to one person breaks unity of command | ok
+- lead-166 | Physical resources, so deploy extra patrol vehicles to increase street visibility | The gap is knowledge of where the problem lies; data collection and analysis fill it | fixed
+- lead-167 | Deciding a new crime-prevention strategy after a sharp change in trends | Programmed decisions are routine and handled by established rules | ok
+- lead-168 | Evaluate the outcome of the action | One must know what problem is being solved before thinking of options | ok
+- lead-169 | Devil's advocacy | Delphi collects anonymous written judgments and feeds back summaries over rounds | ok
+- lead-170 | Refuse to decide until all of the information in the world has been gathered | Limits of information, time and mental capacity lead people to satisfice | ok
+- lead-171 | Brainstorming | Silent writing, round-robin sharing and ranking define the nominal group technique | ok
+- lead-172 | Only the ranking officer may offer the first of the ideas | Brainstorming seeks many ideas and holds criticism back so members keep contributing | fixed
+- lead-173 | Escalation of commitment | Groupthink is the push for agreement that suppresses doubts and alternatives | ok
+- lead-174 | Groupthink | Continuing because of sunk cost despite poor results is escalation of commitment | ok
+- lead-175 | Confirmation bias | A vivid recent event is judged more likely than records show, which is the availability bias | ok
+- lead-176 | Formal rational analysis, which weighs all possible explanations in sequence at speed | Experienced people recognize patterns quickly, a form of recognition-primed intuitive decision making, but it can err and should be verified against facts | fixed
+- lead-177 | Relied on the most recent incident as the guide for every future decision | Analyzing why the thefts happen found a design cause that patrols alone did not address | ok
+- lead-178 | Transfer the responsibility for the plan to the officer who objects | Assigning a devil's advocate tests assumptions and lowers the risk of groupthink | fixed
+- lead-179 | Uncertainty | Risk means outcomes are not sure but their likelihoods can be estimated | ok
+- lead-180 | Hold back from approaching until a full background check is completed at the station | Quick decisions under time pressure rest on a rapid threat assessment that is updated as new facts appear | fixed
