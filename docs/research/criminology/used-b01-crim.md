@@ -1,0 +1,102 @@
+# Mock Board 1 CRIM ideas used (one line per item)
+
+- crim-b01-001: Conklin alcoholic robber
+- crim-b01-002: intervening variable in a patrol-fear-market chain
+- crim-b01-003: theoretical versus conceptual framework
+- crim-b01-004: warm family but no monitoring of night whereabouts
+- crim-b01-005: three negative views after setbacks: cognitive triad
+- crim-b01-006: competence: fingerprint specialist offered a signature case
+- crim-b01-007: Sumner folkways versus mores
+- crim-b01-008: superior surveys own subordinates in formation
+- crim-b01-009: oath pledge: legal orders only
+- crim-b01-010: weighted mean of a five-point rating
+- crim-b01-011: BPO cannot give removal and support; go to court
+- crim-b01-012: state witness refused: appears most guilty
+- crim-b01-013: suspected device found: 300 m and no radio transmission
+- crim-b01-014: identify and warn before firing
+- crim-b01-015: commitment time credited to CICL sentence
+- crim-b01-016: two citizens file protection order
+- crim-b01-017: mediator cannot testify after failed mediation
+- crim-b01-018: match intervention to the family discipline risk
+- crim-b01-019: mini-trial recognized
+- crim-b01-020: Agnew strain from loss and bullying
+- crim-b01-021: industrial security vigilance: chained fire exit
+- crim-b01-022: snowball sampling of fences
+- crim-b01-023: scope and delimitation sentence
+- crim-b01-024: cluster B description
+- crim-b01-025: adolescent peer sensitivity and impulsivity
+- crim-b01-026: certificate of good standing for PIC renewal
+- crim-b01-027: neutralization: insured store, denial of injury
+- crim-b01-028: 5 Ps: training and simulation is Prepare
+- crim-b01-029: searching an arrestee with PTSD
+- crim-b01-030: debriefing defined
+- crim-b01-031: court-referred mediation for premature suit
+- crim-b01-032: distressed victim during research interview
+- crim-b01-033: territorial reinforcement versus access control
+- crim-b01-034: working child trust fund at 200,000
+- crim-b01-035: CICL probation any time
+- crim-b01-036: WPP breach of MOA ends protection
+- crim-b01-037: PIC reissued every three years
+- crim-b01-038: experiment: manipulation and random assignment
+- crim-b01-039: child in alcohol advertisement prohibited
+- crim-b01-040: Bentham hedonistic calculus
+- crim-b01-041: fake CPD certificate to renew PIC: which prohibition
+- crim-b01-042: relative with megaphone at a hostage scene
+- crim-b01-043: venue: dispute arising at the workplace
+- crim-b01-044: organized gambling and lending group
+- crim-b01-045: billing for days not worked
+- crim-b01-046: state compensation for victims
+- crim-b01-047: suspended criminologist still signing own reports
+- crim-b01-048: Bahay Pag-asa defined
+- crim-b01-049: enforcing a settlement after six months
+- crim-b01-050: first sign of violence at permitted rally
+- crim-b01-051: building specific questions from a general problem
+- crim-b01-052: reusing recordings for a new study
+- crim-b01-053: no useful contingency plan: Crisis Action Plan
+- crim-b01-054: imaginary victim: motorcycle never stolen
+- crim-b01-055: why positivists individualize treatment
+- crim-b01-056: corporation practicing criminology
+- crim-b01-057: local declaration of state of calamity
+- crim-b01-058: crediting an absent colleague's method
+- crim-b01-059: uncited paraphrase is plagiarism
+- crim-b01-060: temporary permit length
+- crim-b01-061: moral entrepreneurs
+- crim-b01-062: no device found: police inform, do not order evacuation
+- crim-b01-063: sampling interval computation
+- crim-b01-064: less grave penalty for Chapter III violation
+- crim-b01-065: aggressor injured in self-defense: solely guilty victim
+- crim-b01-066: unequal care between two clients
+- crim-b01-067: horizon scanning under Predict
+- crim-b01-068: officer favors mayor's supporters
+- crim-b01-069: doubt on age resolved for the child
+- crim-b01-070: longitudinal design recognized
+- crim-b01-071: situational offender: hospital bill
+- crim-b01-072: neglected versus dependent child
+- crim-b01-073: criminaloid case
+- crim-b01-074: what an adoption study can suggest
+- crim-b01-075: ethnography versus other qualitative designs
+- crim-b01-076: organized scene: a lead, not proof
+- crim-b01-077: cautious resident of high-crime block
+- crim-b01-078: no handcuffs on a calm child
+- crim-b01-079: battered woman syndrome effect
+- crim-b01-080: store burglarized twice
+- crim-b01-081: assumption of truthful answers
+- crim-b01-082: weapon in plain view at domestic call
+- crim-b01-083: picking the community risk factor from a survey
+- crim-b01-084: help desk favors acquaintance over vendor
+- crim-b01-085: neglected parking building: maintenance
+- crim-b01-086: after surrender: processing and debriefing venue
+- crim-b01-087: edge between village and market
+- crim-b01-088: gendered pathways of girls
+- crim-b01-089: grounded theory for desistance
+- crim-b01-090: crime rate per 100,000
+- crim-b01-091: diversion for victimless offense
+- crim-b01-092: child and parents refuse diversion
+- crim-b01-093: dangerous intoxication in custody
+- crim-b01-094: court-level diversion before arraignment
+- crim-b01-095: benefactor asks to soften findings
+- crim-b01-096: pilot test internal consistency
+- crim-b01-097: school decline before joining peers
+- crim-b01-098: unconditional positive regard
+- crim-b01-099: IQ works through school performance
+- crim-b01-100: qualitative research described

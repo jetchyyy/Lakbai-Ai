@@ -1,0 +1,102 @@
+# Mock Board 1 CORA ideas used (one line per item)
+
+- cora-b01-001: post-release plan lacking follow-up
+- cora-b01-002: Crofton and the Irish system
+- cora-b01-003: perfected appeal bars probation
+- cora-b01-004: classification unit stay 30 to 60 days
+- cora-b01-005: passive refusal: persuasion then least force
+- cora-b01-006: probation period for fine with subsidiary imprisonment
+- cora-b01-007: prescription of reclusion temporal
+- cora-b01-008: absolute pardon leaves civil indemnity
+- cora-b01-009: appellant in jail is still a detainee
+- cora-b01-010: probation discharge versus parole final release
+- cora-b01-011: order denying probation not appealable
+- cora-b01-012: maximum not over one year: no parole
+- cora-b01-013: liberty pending probation investigation
+- cora-b01-014: work release versus furlough and halfway house
+- cora-b01-015: elderly PDL minimum security
+- cora-b01-016: incapacitation: cannot offend while confined
+- cora-b01-017: TC expulsion of a detainee needs court order
+- cora-b01-018: recidivist goes to maximum security
+- cora-b01-019: recidivist not barred from parole
+- cora-b01-020: values reflection is intellectual-spiritual
+- cora-b01-021: flood: activate plan, evacuate under custody
+- cora-b01-022: command transfer needs a briefing
+- cora-b01-023: excluded from preventive imprisonment credit
+- cora-b01-024: delay weakens swiftness
+- cora-b01-025: escapee disqualified from parole
+- cora-b01-026: who grants time allowances
+- cora-b01-027: specialized program for elderly PWD PDL
+- cora-b01-028: clemency excludes impeachment
+- cora-b01-029: GCTA for three years computed
+- cora-b01-030: heinous facility: separate building for women and children
+- cora-b01-031: parolee travel abroad approval
+- cora-b01-032: condition against freedom of conscience
+- cora-b01-033: Maconochie mark system
+- cora-b01-034: national security offense bars probation
+- cora-b01-035: reformation staff: corrections technical officers
+- cora-b01-036: anger handling is emotional-psychological
+- cora-b01-037: TCMP introduced 1998
+- cora-b01-038: violation of conditional pardon over six years
+- cora-b01-039: Goffman total institution
+- cora-b01-040: safekeeping function: cut off criminal networks
+- cora-b01-041: evasion during calamity: one fifth capped at six months
+- cora-b01-042: free health care equal to community
+- cora-b01-043: trades and literacy are vocational-survival
+- cora-b01-044: destierro: release after thirty days
+- cora-b01-045: probation only once
+- cora-b01-046: Elmira reformatory
+- cora-b01-047: custodial ratio computation
+- cora-b01-048: minimum served opens review, not a right to parole
+- cora-b01-049: revocation: serve the original penalty
+- cora-b01-050: interrupting prescription of penalty
+- cora-b01-051: civil kept apart from criminal prisoners
+- cora-b01-052: reception center quarantine split
+- cora-b01-053: allowances earned while a detainee still count
+- cora-b01-054: study allowance hour threshold
+- cora-b01-055: surprise searches weekly
+- cora-b01-056: haircut tool described
+- cora-b01-057: disciplinary hearing within 48 hours
+- cora-b01-058: same-name detainees: verify identity
+- cora-b01-059: assistant warden chairs classification board
+- cora-b01-060: re-parole after one fourth of unexpired term
+- cora-b01-061: containment step
+- cora-b01-062: intensive program 16 hours a month
+- cora-b01-063: Tokyo Rules minimum intervention
+- cora-b01-064: investigation report privileged
+- cora-b01-065: confinement in provincial jail bars review
+- cora-b01-066: non-custodial preference for mothers
+- cora-b01-067: who does pre-parole investigation
+- cora-b01-068: restraints as punishment prohibited
+- cora-b01-069: conditional pardonee supervised by PPO
+- cora-b01-070: external relations handles release programs
+- cora-b01-071: release before completing TC phases
+- cora-b01-072: prolonged solitary over fifteen days
+- cora-b01-073: extended group for deeper work
+- cora-b01-074: detainee who stayed earns two fifths
+- cora-b01-075: post-incident debrief medical evidence
+- cora-b01-076: sedition excluded from parole
+- cora-b01-077: no double punishment
+- cora-b01-078: first officer hands over to negotiator
+- cora-b01-079: restitution for damaged property
+- cora-b01-080: gradual pre-release regime after long custody
+- cora-b01-081: BPP minimums bind Board not President
+- cora-b01-082: offended party 30 days to comment
+- cora-b01-083: bread baking is work and livelihood
+- cora-b01-084: encounter group phase order
+- cora-b01-085: good conduct plus mentoring allowance month
+- cora-b01-086: contraband blade: seize, record, hearing
+- cora-b01-087: volunteer probation assistant gets no salary
+- cora-b01-088: no restraints during labor
+- cora-b01-089: election offense clemency needs COMELEC
+- cora-b01-090: appeal does not stop good conduct allowance
+- cora-b01-091: least force to stop self-harm
+- cora-b01-092: medical model named
+- cora-b01-093: extra work sanction is for prisoners
+- cora-b01-094: brown uniform is minimum security
+- cora-b01-095: substandard penal facilities dealt with by law
+- cora-b01-096: month 24 versus month 30 brackets
+- cora-b01-097: after-care eighteen months for exemption
+- cora-b01-098: prescription of penalty starts at evasion
+- cora-b01-099: not rehabilitated after second commitment
+- cora-b01-100: credit against thirty years for reclusion perpetua
