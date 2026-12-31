@@ -75,3 +75,18 @@ Influences: family supervision and attachment, peers (strongest correlate in ado
 - **Problem and hypotheses:** null versus alternative (directional or not); independent and dependent variables; theoretical versus conceptual framework (input-process-output); literature review finds gaps.
 - **Ethics:** informed consent, voluntary participation, right to withdraw, anonymity versus confidentiality, no harm, special protection for vulnerable groups (children, PDL), assent plus parental consent, honest reporting, no fabrication, falsification or plagiarism; Data Privacy Act for personal data.
 - **Interpretation:** p < .05 rejects the null at the 5% level; correlation strength; do not over-generalize.
+
+## Added for Mock Board 2 (opened 2026-12-31)
+
+| Key | Text | URL |
+|---|---|---|
+| KPU14 | KPU 14.3, theories of victimisation | https://kpu.pressbooks.pub/introcrim2e/chapter/14-3-theories-of-victimization/ |
+| KPU15 | KPU 15.3 and 15.4, occupational and corporate crime | https://kpu.pressbooks.pub/introcrim2e/chapter/15-4-corporate-crime/ |
+| SSR-C | Bhattacherjee, *Social Science Research* (revised edition), ch. 3, 5, 7, 8, 10, 14, 15, 16 | https://usq.pressbooks.pub/socialscienceresearch/ |
+| RA9262 | RA 9262, Secs. 3(a), 30, 33 | https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html |
+
+- Christie's **ideal victim** (KPU14): most readily given victim status when seen as weak, doing something respectable, not to blame, and harmed by a "big and bad" stranger. Critical victimology adds how identity affects who is recognised.
+- **Occupational crime** (KPU15): theft or abuse of one's position for personal benefit. **Corporate crime**: using one's position to illegally benefit the organization (profit, market share).
+- **RA 9262 coverage** (Sec. 3(a)): wife, former wife, a woman with whom the person has or had a sexual or dating relationship, or with whom he has a common child, and her child. Psychological violence includes stalking, public ridicule, repeated verbal abuse.
+- **Research (SSR-C):** internal, external, construct, statistical conclusion validity; quasi-experiment = treatment without random assignment; threats: history, maturation, testing, instrumentation, mortality, regression to the mean; cross-sectional (variables measured at one time) versus longitudinal; secondary data analysis; focus group (about 6-10 people, a facilitator); action research (researcher acts inside the setting on a real problem and observes effects); operationalization (precise measures for abstract constructs); content validity, inter-rater reliability; convenience and quota sampling (proportional or not); mode, range, standard deviation; t-test compares two group means; bonus points only for participants is coercive (offer an alternative task); unexpected and negative findings are disclosed in full; confidentiality is weaker than anonymity and has no lawyer-type privilege, so remove identifiers once not needed; anonymity is not possible face to face.
+- RA 4200 (1965), Sec. 1, opened 2026-12-31: unlawful to secretly record a private communication without authority of all parties (https://lawphil.net/statutes/repacts/ra1965/ra_4200_1965.html).

@@ -1,0 +1,102 @@
+# Mock Board 2 CORA ideas used (one line per item)
+
+- cora-b02-001: habitual delinquent barred from parole
+- cora-b02-002: accommodation for disability is not discrimination
+- cora-b02-003: BPP recommends clemency
+- cora-b02-004: no probation without prior investigation
+- cora-b02-005: Health and Welfare directorate
+- cora-b02-006: probation order effective on issuance
+- cora-b02-007: oral agreement without counsel: no full credit
+- cora-b02-008: BuCor Internal Affairs Service
+- cora-b02-009: blue alert level
+- cora-b02-010: failed to surrender when summoned: no credit
+- cora-b02-011: first-time minor drug offender: probation or community service
+- cora-b02-012: clemency: names published for objections
+- cora-b02-013: PDL ignoring alarm order
+- cora-b02-014: BuCor applicant age 21-40
+- cora-b02-015: RDC may refuse incomplete papers
+- cora-b02-016: Justice Secretary chairs BPP
+- cora-b02-017: undeclared money is contraband
+- cora-b02-018: community service only once
+- cora-b02-019: viewing remains beyond 30 km
+- cora-b02-020: custodial death reported to independent authority
+- cora-b02-021: no loyalty allowance for ordinary escape
+- cora-b02-022: 30 days make a month in GCTA computation
+- cora-b02-023: life imprisonment: no parole
+- cora-b02-024: certificate of final release, early
+- cora-b02-025: illiterate PDL attend adult education
+- cora-b02-026: pre-morning meeting
+- cora-b02-027: probation officer's oaths and police powers
+- cora-b02-028: spurious subpoena: return PDL
+- cora-b02-029: pardon must be pleaded and proved
+- cora-b02-030: death after final judgment: fine remains
+- cora-b02-031: encounter group rule: remain seated
+- cora-b02-032: refusal of convict rules still earns four fifths
+- cora-b02-033: overnight: turn over to nearest jail by court order
+- cora-b02-034: officer may not proselytize
+- cora-b02-035: who appoints a BuCor officer
+- cora-b02-036: GCTA suspension needs Director General approval
+- cora-b02-037: Mandela normalization rule
+- cora-b02-038: violation hearing not bound by technical evidence rules
+- cora-b02-039: Board may recommend below minimum
+- cora-b02-040: director-ordered restraint: alert health staff, report
+- cora-b02-041: release of a PDL with a communicable disease: arrange follow-up care
+- cora-b02-042: complaint center acts in 72 hours
+- cora-b02-043: applying for probation waives appeal
+- cora-b02-044: mutiny participant gets no loyalty allowance
+- cora-b02-045: visitor with drugs: deny, arrest, inventory
+- cora-b02-046: lost GCTA restored after penalty served
+- cora-b02-047: chaplain's privileged communication
+- cora-b02-048: Board acts by majority
+- cora-b02-049: modify unduly restrictive probation condition
+- cora-b02-050: infant may stay one year
+- cora-b02-051: prisoner's access to own records
+- cora-b02-052: Walnut Street Jail city
+- cora-b02-053: standard for granting parole
+- cora-b02-054: who appoints volunteer probation assistant
+- cora-b02-055: Bangkok Rules identified
+- cora-b02-056: birth certificate silent on prison
+- cora-b02-057: death penalty under the Constitution
+- cora-b02-058: no separation center while under punishment
+- cora-b02-059: parole violation: arrest and recommitment
+- cora-b02-060: timing of amnesty versus pardon
+- cora-b02-061: big brother in orientation phase
+- cora-b02-062: teaching allowance versus loyalty allowance
+- cora-b02-063: intoxicated visitor refused
+- cora-b02-064: RA 9346 substitute penalty
+- cora-b02-065: affirmation in morning meeting
+- cora-b02-066: minor explained lapse: no arrest warrant
+- cora-b02-067: accessory penalties remain after final release
+- cora-b02-068: media interview denied without consent
+- cora-b02-069: MSEC task
+- cora-b02-070: aftercare lessens prejudice
+- cora-b02-071: dealt-with panel composition
+- cora-b02-072: no retaliation for complaints
+- cora-b02-073: volunteer project: minimum security only
+- cora-b02-074: water main break: supply drinking water
+- cora-b02-075: exit interview versus career guidance
+- cora-b02-076: no work for staff's private benefit
+- cora-b02-077: continuing part in the community
+- cora-b02-078: untried not required to work
+- cora-b02-079: Infraction Report
+- cora-b02-080: violator of conditional pardon: no parole
+- cora-b02-081: gambling is a serious violation
+- cora-b02-082: failed reassessment: no study allowance
+- cora-b02-083: savings versus release assistance
+- cora-b02-084: implicated guards out of the inquiry
+- cora-b02-085: second light violation takes less serious penalty
+- cora-b02-086: mental health first in classification
+- cora-b02-087: no PDL in disciplinary capacity
+- cora-b02-088: manuscript not circulated inside
+- cora-b02-089: imprisonment must not aggravate suffering
+- cora-b02-090: therapeutic community under behavior modification
+- cora-b02-091: no justification for torture
+- cora-b02-092: release needs committee evaluation and approval
+- cora-b02-093: 48 hours to surrender for loyalty allowance
+- cora-b02-094: possible maximum reached counting GCTA: release
+- cora-b02-095: who lowers the alert level
+- cora-b02-096: prescription of penalty starts at evasion
+- cora-b02-097: one hour open air exercise
+- cora-b02-098: male staff in women's section accompanied
+- cora-b02-099: escort ratio computation
+- cora-b02-100: definite sentence: no parole

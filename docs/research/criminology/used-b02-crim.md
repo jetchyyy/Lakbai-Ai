@@ -1,0 +1,102 @@
+# Mock Board 2 CRIM ideas used (one line per item)
+
+- crim-b02-001: Conklin: which robber type is most common
+- crim-b02-002: two-wave survey can promise confidentiality, not anonymity
+- crim-b02-003: CICL record not used against the person as adult
+- crim-b02-004: action aimed at community risk factor (drugs, weapons)
+- crim-b02-005: strip identifiers once not needed
+- crim-b02-006: criminal by passion
+- crim-b02-007: t-test for two group means
+- crim-b02-008: RA 10121 response
+- crim-b02-009: data shown on signed documents (Sec. 31)
+- crim-b02-010: RA 9262 coverage: former dating relationship
+- crim-b02-011: unrousable intoxicated arrestee is an emergency
+- crim-b02-012: lupon execution within six months
+- crim-b02-013: negative reinforcement (curfew lifted)
+- crim-b02-014: child at risk, no offense: intervention
+- crim-b02-015: school-domain risk, school plan
+- crim-b02-016: operational definition
+- crim-b02-017: corporate versus occupational crime
+- crim-b02-018: below 15: 4 hours a day
+- crim-b02-019: standard deviation comparison
+- crim-b02-020: Moffitt life-course-persistent
+- crim-b02-021: differential selection explains somatotype finding
+- crim-b02-022: stale domestic report: assist, no warrantless arrest
+- crim-b02-023: status offense example
+- crim-b02-024: testosterone direction of effect
+- crim-b02-025: classical: same penalty for same act
+- crim-b02-026: passed exam, no oath yet: may not practice
+- crim-b02-027: cross-sectional survey
+- crim-b02-028: pangkat chosen by lot
+- crim-b02-029: appearance of impropriety: side job from subject
+- crim-b02-030: take part in PRC/Board/AIPO programs
+- crim-b02-031: Hirschi commitment
+- crim-b02-032: UDHR Art. 9 arbitrary detention
+- crim-b02-033: inter-rater reliability
+- crim-b02-034: Maslow lower needs first
+- crim-b02-035: three concerned citizens may file RA 7610 complaint
+- crim-b02-036: Mendelsohn provoker, more guilty
+- crim-b02-037: report unexpected findings fully
+- crim-b02-038: action research
+- crim-b02-039: CPTED territorial reinforcement
+- crim-b02-040: client asks secret recording: refuse
+- crim-b02-041: quota sampling
+- crim-b02-042: reinstatement petition after two years
+- crim-b02-043: secondary data analysis
+- crim-b02-044: correct a colleague's error privately
+- crim-b02-045: children as zones of peace
+- crim-b02-046: content validity
+- crim-b02-047: diagnosis alone does not mean dangerous
+- crim-b02-048: oath: professional rules at all times and places
+- crim-b02-049: PFA link to family and services
+- crim-b02-050: no signing an assistant's unverified report
+- crim-b02-051: reporting an unregistered signer is not maligning
+- crim-b02-052: sextortion advice
+- crim-b02-053: non-directional hypothesis
+- crim-b02-054: med-arb
+- crim-b02-055: diversion within 45 days
+- crim-b02-056: parent modeling rule-breaking
+- crim-b02-057: witness may not be dismissed for absences
+- crim-b02-058: disposition objectives met: dismiss and discharge
+- crim-b02-059: RA 10121 mitigation
+- crim-b02-060: serving both sides of one case
+- crim-b02-061: bomb search with persons familiar with premises
+- crim-b02-062: urging mob action breaches respect for law
+- crim-b02-063: backdating a report
+- crim-b02-064: retreatism versus rebellion
+- crim-b02-065: city committee first (lowest jurisdiction)
+- crim-b02-066: restorative measure for broken window
+- crim-b02-067: birth certificate first for age
+- crim-b02-068: UNCC duty to prevent and report abuse
+- crim-b02-069: bounded rationality
+- crim-b02-070: hostage scene witnesses recorded and moved
+- crim-b02-071: bomb evacuation assembly area
+- crim-b02-072: competency and life skills for CICL
+- crim-b02-073: release on reform: positivist
+- crim-b02-074: condemnation of condemners
+- crim-b02-075: who qualifies for witness protection
+- crim-b02-076: disclosure before participation
+- crim-b02-077: quasi-experiment
+- crim-b02-078: EO 82 Health for public health threats
+- crim-b02-079: administrative liability separate from criminal
+- crim-b02-080: identity theft loan advice
+- crim-b02-081: descriptive versus explanatory purpose
+- crim-b02-082: mala in se example (killing for a fee)
+- crim-b02-083: unit of analysis: barangay
+- crim-b02-084: neighbor's lawful intervention not liable
+- crim-b02-085: marking lowers target suitability
+- crim-b02-086: moderating variable
+- crim-b02-087: RA 9262 ten days paid leave
+- crim-b02-088: circular reasoning in inferiority claim
+- crim-b02-089: law is formally enforced by the State
+- crim-b02-090: minor helped by next of kin at barangay
+- crim-b02-091: UDHR effective remedy
+- crim-b02-092: Christie ideal victim
+- crim-b02-093: repudiate arbitration agreement in 5 days
+- crim-b02-094: who speaks at hostage incident
+- crim-b02-095: bonus points: offer alternative task
+- crim-b02-096: record restraint used on a child and why
+- crim-b02-097: lifestyle exposure versus precipitation
+- crim-b02-098: design a study of an anger program
+- crim-b02-099: EO 82 post-action reports
+- crim-b02-100: foreign practice needs reciprocity
