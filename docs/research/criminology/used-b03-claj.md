@@ -40,3 +40,23 @@
 - claj-b03-038: arresto mayor offense is less grave
 - claj-b03-039: penalty for a complex crime
 - claj-b03-040: consenting spouse loses the benefit of Art. 247
+- claj-b03-041: helper unaware of the criminal design has no liability
+- claj-b03-042: vindication of grave offense to mother after an interval
+- claj-b03-043: deadline to reserve a separate civil action
+- claj-b03-044: organized opposing groups: not a tumultuous affray
+- claj-b03-045: Art. 247 needs surprise in the act, not suspicion and later encounter
+- claj-b03-046: exclusion of public for offensive evidence on court's own motion
+- claj-b03-047: venue for kidnapping crossing from one city to a province
+- claj-b03-048: supplementary application of the Code to special laws
+- claj-b03-049: rebuttal evidence against an alibi witness
+- claj-b03-050: go directly to court when the action may prescribe
+- claj-b03-051: torture statement admissible against the alleged torturers
+- claj-b03-052: hazing may not be a condition of employment
+- claj-b03-053: accused may defend in person if able to protect own rights
+- claj-b03-054: BFP files the fire complaint with the prosecutor
+- claj-b03-055: theft of coconuts from a plantation is qualified
+- claj-b03-056: fake police detaining one day is serious illegal detention
+- claj-b03-057: privileged incomplete self-defense applied first, then surrender to period
+- claj-b03-058: forcible fondling without intent of intercourse is acts of lasciviousness
+- claj-b03-059: family Bible entry as evidence of pedigree
+- claj-b03-060: oral offer of documentary evidence after testimonial evidence
