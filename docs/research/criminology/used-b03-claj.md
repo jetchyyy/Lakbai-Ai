@@ -20,3 +20,23 @@
 - claj-b03-018: general warrant: all records relating to illegal activities
 - claj-b03-019: conspirators answer for wounding done in furtherance of robbery
 - claj-b03-020: recall of witness needs leave of court
+- claj-b03-021: priest-penitent privilege requires the penitent's consent
+- claj-b03-022: offended party's violent character in self-defense claim
+- claj-b03-023: qualified trespass exception for entering to prevent serious harm
+- claj-b03-024: rape of a detainee through grave abuse of authority
+- claj-b03-025: penalty of the concubine is destierro
+- claj-b03-026: which complaint needs conciliation: penalty within one year and 5,000 limit
+- claj-b03-027: private guard's in flagrante arrest and turnover as best action
+- claj-b03-028: conclusive presumption: tenant cannot deny landlord's title
+- claj-b03-029: illness diminishing will-power is mitigating, not exempting
+- claj-b03-030: unlawful entry through a window aggravates
+- claj-b03-031: penalty prescription interrupted by committing another crime
+- claj-b03-032: uncontradicted disputable presumption is satisfactory
+- claj-b03-033: judicial affidavit is testimonial, though in writing
+- claj-b03-034: written libel is filed with the RTC despite a penalty within six years
+- claj-b03-035: definition of a search warrant
+- claj-b03-036: demurrer without leave waives the defense's evidence
+- claj-b03-037: serious physical injuries on a parent: higher penalty, not parricide
+- claj-b03-038: arresto mayor offense is less grave
+- claj-b03-039: penalty for a complex crime
+- claj-b03-040: consenting spouse loses the benefit of Art. 247
