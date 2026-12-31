@@ -40,3 +40,23 @@
 - cdin-b01-038: acknowledgment as the notarial act for a voluntary deed
 - cdin-b01-039: answer as the pleading that sets up defenses
 - cdin-b01-040: attempt to sell dangerous drugs is punished like the consummated act
+- cdin-b01-041: assembling a set of presidential issuances for three needs
+- cdin-b01-042: wildlife killing exception for imminent danger to human life
+- cdin-b01-043: point of no escape in the sequence of a traffic accident
+- cdin-b01-044: natural fire cause from lightning despite a suspicious owner detail
+- cdin-b01-045: choosing a give-way sign versus a stop sign
+- cdin-b01-046: single vehicle overturn is a non-collision accident
+- cdin-b01-047: adipocere formation in wet conditions versus mummification
+- cdin-b01-048: who may subscribe a criminal complaint under Rule 110
+- cdin-b01-049: gambling games outside the numbers law covered by PD 1602
+- cdin-b01-050: terrorism surveillance needs Court of Appeals order
+- cdin-b01-051: screening test within 24 hours for arrested person showing signs
+- cdin-b01-052: marking when the offender escapes
+- cdin-b01-053: fire dampers for smoke and fire through ducts
+- cdin-b01-054: provisional lab certification when a large seizure cannot be finished
+- cdin-b01-055: body-worn camera omission in a search warrant service
+- cdin-b01-056: report written as final report when an after-operation report was needed
+- cdin-b01-057: class A fire extinguished by cooling
+- cdin-b01-058: enforcement as a component of traffic management
+- cdin-b01-059: photograph and sketch the fire scene before debris is moved
+- cdin-b01-060: motor vehicle mortgages recorded with the land transportation office
