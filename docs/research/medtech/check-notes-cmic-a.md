@@ -1,0 +1,122 @@
+# Examiner check notes for `cmic-a`
+
+- `cmic-001` | Descending limb of the loop of Henle | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Renal Function) | ok
+- `cmic-002` | High hydrostatic pressure in the efferent arteriole | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Glomerular Filtration) | ok
+- `cmic-003` | Creatinine | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Composition) | ok
+- `cmic-004` | Glucose and total protein | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Composition) | ok
+- `cmic-005` | $100.0\text{ mL/min}/1.73\text{ m}^2$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Creatinine Clearance) | ok
+- `cmic-006` | $1.020$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Specific Gravity) | ok
+- `cmic-007` | Uroerythrin | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Color) | ok
+- `cmic-008` | Phenylpyruvic acid | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Odor) | ok
+- `cmic-009` | Amorphous urates | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Clarity) | ok
+- `cmic-010` | Oscillation frequency of a U-shaped glass tube filled with urine | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Refractometry) | ok
+- `cmic-011` | Shift in light refraction angle across a temperature-compensated prism | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Automated Specific Gravity) | ok
+- `cmic-012` | Phenazopyridine metabolite | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Physical Examination) | ok
+- `cmic-013` | $1.020$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urinometer Calibration) | ok
+- `cmic-014` | Myoglobin | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Hemoglobin vs. Myoglobin) | fixed (changed normal-colored plasma to pink-red plasma so all clues agree with hemoglobin)
+- `cmic-015` | Uncompensated room-temperature storage | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Specific Gravity Discrepancies) | ok
+- `cmic-016` | Normal tubular concentrating ability after overnight hydration | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Isosthenuria) | ok
+- `cmic-017` | Diazo coupling with sulfanilic acid in acid medium | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Reagent Strip Protein) | ok
+- `cmic-018` | Hexokinase phosphorylates glucose followed by NADP+ reduction | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Reagent Strip Glucose) | ok
+- `cmic-019` | It is inhibited by urinary glucose concentrations above $500\text{ mg/dL}$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Ketones) | ok
+- `cmic-020` | Ascorbic acid enhances the Griess reaction in Gram-negative infections | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Nitrite) | fixed (fixed Griess typo; reworded key to avoid echoing Gram-positive cocci from stem)
+- `cmic-021` | Skeletal muscle myoglobinuria | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Reagent Strip Blood) | ok
+- `cmic-022` | Positive bilirubin and absent urobilinogen | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Bilirubin and Urobilinogen) | ok
+- `cmic-023` | Renal glycosuria from proximal tubular immaturity | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Copper Reduction Test) | ok
+- `cmic-024` | Albuminuria masked by low urine specific gravity | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Sulfosalicylic Acid Test) | ok
+- `cmic-025` | Sodium hypochlorite | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Ascorbic Acid Interference) | ok
+- `cmic-026` | Selective precipitation of Bence Jones light chains on the strip | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Protein Interferences) | ok
+- `cmic-027` | Repeat the dipstick after diluting the urine 1:10 with saline | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Ictotest) | ok
+- `cmic-028` | Acidify the aged specimen with hydrochloric acid and retest | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Specimen Stability) | ok
+- `cmic-029` | Specimen A | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Crystals) | ok
+- `cmic-030` | Specimen A | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Alkaline Urine Crystals) | ok
+- `cmic-031` | Soluble in dilute acetic acid, seen in urease-positive UTI | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Abnormal Crystals) | fixed (rewrote picture item to ask solubility and clinical profile of Specimen D instead of shape-to-letter)
+- `cmic-032` | Acute glomerular bleeding after streptococcal infection | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urinary Casts) | fixed (rewrote picture item to ask clinical significance of Specimen A instead of shape-to-letter)
+- `cmic-033` | Specimen A | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Glomerulonephritis) | ok
+- `cmic-034` | Specimen A | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Nephrotic Syndrome) | ok
+- `cmic-035` | Pollen grains | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Sediment Artifacts) | ok
+- `cmic-036` | Waxy casts dissolve immediately when $2\%$ acetic acid is added under the coverslip | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Sediment Artifacts) | ok
+- `cmic-037` | Prussian blue stain | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Sediment Stains) | ok
+- `cmic-038` | Oil Red O stain | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Hemosiderin) | ok
+- `cmic-039` | Alkaline pH triggered a false-positive leukocyte esterase color shift on the pad | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Leukocyte Esterase) | ok
+- `cmic-040` | Dysmorphic erythrocytes | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Sediment Correlation) | ok
+- `cmic-041` | Gram-negative rods lysed the leukocytes before microscopic examination | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Specimen Preservation) | ok
+- `cmic-042` | Order an immediate 24-hour urine collection for Bence Jones protein | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Physiological Cylindruria) | ok
+- `cmic-043` | Acid-producing Escherichia coli | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Alkaline Urine Crystals) | ok
+- `cmic-044` | $2.0 \times 10^5\text{ casts/12 h}$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Addis Count) | ok
+- `cmic-045` | Uric acid and sodium urate | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Renal Calculi) | ok
+- `cmic-046` | Uric acid | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Renal Calculi) | ok
+- `cmic-047` | Clumps of free neutrophils | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Pyelonephritis) | ok
+- `cmic-048` | Minimal change nephrotic syndrome | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Acute Tubular Necrosis) | ok
+- `cmic-049` | Brick-red precipitate | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Metabolic Screening) | ok
+- `cmic-050` | Ehrlich aldehyde test | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Cystinuria Screening) | fixed (fixed Ehrlich spelling)
+- `cmic-051` | Upper gastrointestinal hemorrhage | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Fecal Analysis) | ok
+- `cmic-052` | Colonic mucin binds iron to form black ferrous sulfide without hemolysis | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Macroscopic Fecal Exam) | fixed (replaced weak platelet-aggregation distractor)
+- `cmic-053` | Plant chlorophyll stains the filter paper green and masks the blue endpoint | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Fecal Occult Blood) | ok
+- `cmic-054` | Neonatal gastrointestinal bleeding containing hemoglobin F | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Apt Test) | ok
+- `cmic-055` | Exocrine pancreatic lipase deficiency | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Fecal Fat Staining) | ok
+- `cmic-056` | Enteric viral pathogens (rotavirus) | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Fecal Leukocytes) | ok
+- `cmic-057` | Traumatic lumbar puncture | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Macroscopic Exam) | fixed (replaced weak dietary-bilirubin distractor)
+- `cmic-058` | Multiple sclerosis | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Clot Formation) | ok
+- `cmic-059` | Lumbar puncture triggers an acute catecholamine surge that falsely lowers CSF glucose | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Glucose) | ok
+- `cmic-060` | Acute bacterial meningitis | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Protein Electrophoresis) | ok
+- `cmic-061` | Values above $35\text{ mg/dL}$ confirm uncomplicated viral meningitis and fluctuate directly with serum glucose | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Lactate) | ok
+- `cmic-062` | $42\text{ cells/}\mu\text{L}$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Cell Count) | ok
+- `cmic-063` | Candida albicans | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Microbiology) | ok
+- `cmic-064` | Viral aseptic meningitis | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Meningitis Patterns) | ok
+- `cmic-065` | Bulbourethral (Cowper) glands | Ruled out by stem givens/mechanism (WHO Laboratory Manual for the Examination and Processing of Human Semen (6th ed.)) | ok (WHO 6th ed. liquefaction: not opened, search_web summary only)
+- `cmic-066` | Isolated prostatic inflammation with normal seminal vesicles | Ruled out by stem givens/mechanism (WHO Laboratory Manual for the Examination and Processing of Human Semen (6th ed.)) | ok (WHO 6th ed. >=1.4 mL, pH >=7.2: not opened, search_web summary only)
+- `cmic-067` | Prostate gland | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Semen Chemical Analysis) | ok
+- `cmic-068` | Citric acid | Ruled out by stem givens/mechanism (WHO Laboratory Manual for the Examination and Processing of Human Semen (6th ed.)) | ok
+- `cmic-069` | Bacterial prostatitis with leukocytospermia | Ruled out by stem givens/mechanism (WHO Laboratory Manual for the Examination and Processing of Human Semen (6th ed.)) | ok (WHO 5th/6th ed. MAR >=50%: not opened)
+- `cmic-070` | $12.8 \times 10^6\text{ sperm/mL}$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Sperm Concentration) | ok
+- `cmic-071` | Dead spermatozoa with denatured chromatin | Ruled out by stem givens/mechanism (WHO Laboratory Manual for the Examination and Processing of Human Semen (6th ed.)) | ok (WHO 6th ed. vitality >=54%: not opened, search_web summary only)
+- `cmic-072` | Eosin-nigrosin vitality stain | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Semen Round Cells) | ok
+- `cmic-073` | Necrozoospermia caused by prolonged post-ejaculatory delay before analysis | Ruled out by stem givens/mechanism (WHO Laboratory Manual for the Examination and Processing of Human Semen (6th ed.)) | ok (WHO 6th ed. limits: not opened, search_web summary only)
+- `cmic-074` | Hemolytic disease of the fetus and newborn | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Amniotic Fluid Color) | ok
+- `cmic-075` | Falsely increases $\Delta A_{450}$ due to hemolysis of fetal erythrocytes | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Amniotic Fluid Handling) | ok
+- `cmic-076` | Lecithin/sphingomyelin (L/S) ratio | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Fetal Lung Maturity) | ok
+- `cmic-077` | Urinary incontinence contaminating the vaginal vault | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Fern Test) | ok
+- `cmic-078` | Noninflammatory osteoarthritis with preserved mucin polymerization | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Synovial Mucin Clot) | ok
+- `cmic-079` | Normal joint effusion | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Synovial Glucose) | ok
+- `cmic-080` | Calcium hydroxyapatite (non-birefringent clumps); calcific periarthritis | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Synovial Crystals) | ok
+- `cmic-081` | Reiter cells | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Synovial Fluid Cells) | ok
+- `cmic-082` | Pseudochylous effusion from chronic rheumatoid pleuritis | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Chylous vs. Pseudochylous Effusions) | fixed (removed chylous effusion from stem parenthetical)
+- `cmic-083` | Pleural fluid hematocrit is less than $25\%$ of the peripheral blood hematocrit | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Serous Fluid Appearance) | fixed (rewrote stem and 3 weak distractors to pass half-prepared student test)
+- `cmic-084` | When the pleural/serum protein ratio exceeds $0.5$ but LDH is normal | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Light's Criteria) | ok (Light criteria: not opened, search_web summary only)
+- `cmic-085` | Acute pancreatitis | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Peritoneal Fluid) | ok
+- `cmic-086` | Transudate consistent with uncomplicated congestive heart failure | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Pleural Fluid Chemistry) | fixed (replaced chylous transudate distractor; Light criteria: not opened, search_web summary only)
+- `cmic-087` | Uniform round cells with a perinuclear clear zone ('fried-egg' appearance) and low N:C ratio | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Serous Fluid Cytology) | ok
+- `cmic-088` | Primary pulmonary tuberculosis without pleural air | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Pleural Fluid Differential) | ok
+- `cmic-089` | Cleanse back-to-front, collect the initial stream, and discard the remaining volume | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Collection) | fixed (rewrote 3 weak distractors to plausible clean-catch steps)
+- `cmic-090` | Include both the 7:00 AM Monday void and the 7:00 AM Tuesday void in the jug | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, 24-Hour Urine Collection) | ok
+- `cmic-091` | Afternoon (2:00–4:00 PM) specimen | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Types of Urine Specimens) | ok
+- `cmic-092` | First-morning specimen upon waking | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Timed Urine Specimens) | ok
+- `cmic-093` | Thymol | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Preservatives) | ok
+- `cmic-094` | Addition of $10\%$ formalin to fix cellular and chemical components | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, 24-Hour Urine Preservatives) | ok
+- `cmic-095` | Tube 2 | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Specimen Handling) | ok
+- `cmic-096` | Heparin binds hyaluronic acid and prevents leukocyte counting in the chamber | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Synovial Fluid Handling) | ok
+- `cmic-097` | Neutrophils multiply rapidly in CSF at $4^\circ\text{C}$ and elevate the WBC count | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, CSF Stability) | ok
+- `cmic-098` | Dissolution of hyaline and cellular casts into amorphous sediment | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urine Refrigeration) | fixed (rewrote 3 weak distractors to plausible temperature-related urine changes)
+- `cmic-099` | Reagent strip indicators precipitate out of the cellulose pad below $15^\circ\text{C}$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Reagent Strip Technique) | ok
+- `cmic-100` | Place on crushed ice at $4^\circ\text{C}$ and deliver within 4 hours | Ruled out by stem givens/mechanism (WHO Laboratory Manual for the Examination and Processing of Human Semen (6th ed.)) | ok (WHO 6th ed. transport: not opened)
+- `cmic-101` | Correct the hospital number on the requisition form after calling the ward nurse | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Specimen Rejection) | ok
+- `cmic-102` | Centrifuge the specimen twice and analyze the clear supernatant | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Specimen Rejection) | ok
+- `cmic-103` | Bright-field microscopy with full condenser aperture | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Microscopy) | ok
+- `cmic-104` | Interference-contrast microscopy | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Polarized Microscopy) | fixed (removed polarizing from stem)
+- `cmic-105` | A phase plate retards transmitted rays by half a wavelength to darken the organism | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Dark-Field Microscopy) | ok
+- `cmic-106` | Nephelometry | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Automated Urinalysis) | ok
+- `cmic-107` | Cell size and cross-sectional area | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Automated Sediment Analysis) | ok
+- `cmic-108` | Freezing-point osmometer | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Cytocentrifugation) | ok
+- `cmic-109` | Vapor-pressure osmometers cannot measure osmolality values above $300\text{ mOsm/kg}$ | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Osmolality) | ok
+- `cmic-110` | $2\%$ acetic acid | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Refractometer Calibration) | ok
+- `cmic-111` | Black | Ruled out by stem givens/mechanism (DOH Health Care Waste Management Manual (4th ed., 2020), Table 4) | ok (confirmed in docs/research/medtech/laws.md [C] HCWM4 Table 4)
+- `cmic-112` | Neutralize the eye with dilute sodium bicarbonate solution before rinsing | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Chemical Safety) | ok
+- `cmic-113` | Using uncapped conical tubes inside a covered rotor and opening the lid immediately after power-off | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Biological Safety) | fixed (rewrote 3 silly distractors to plausible centrifuge practices)
+- `cmic-114` | Wipe with dry paper towels and discard them into the black general waste bin | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids; DOH HCWM4) | fixed (replaced 6N HCl spill distractor with 3% H2O2)
+- `cmic-115` | Store the opened bottle in the $2^\circ\text{C}\text{–}8^\circ\text{C}$ refrigerator to extend pad enzyme stability | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Urinalysis Quality Control) | ok
+- `cmic-116` | To remove interfering urinary pigments such as phenazopyridine before reading | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Reagent Strip Technique) | fixed (rewrote 3 silly distractors to plausible blotting reasons)
+- `cmic-117` | 1 month | Ruled out by stem givens/mechanism (DOH AO 2021-0037, Annex A, Sec. VII) | ok (confirmed in docs/research/medtech/laws.md [C] AO 2021-0037 Annex A VII)
+- `cmic-118` | Soak the objective tip in xylene to dissolve dried oil and mounting medium | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Microscope Maintenance) | fixed (tightened coarse paper towels distractor)
+- `cmic-119` | Testing distilled water specific gravity in the supernatant after spinning | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Centrifuge Maintenance) | fixed (replaced autoclaving/oiling distractors with plausible centrifuge checks)
+- `cmic-120` | To align the forward-scatter photodiode and zero the leukocyte esterase reflectance blank | Ruled out by stem givens/mechanism (Strasinger & Di Lorenzo: Urinalysis and Body Fluids, Automated Analyzer Maintenance) | fixed (rewrote 3 silly distractors to plausible analyzer maintenance reasons)
