@@ -80,3 +80,23 @@
 - cora-b01-078: first officer hands over to negotiator
 - cora-b01-079: restitution for damaged property
 - cora-b01-080: release help: papers, home, work, clothing
+- cora-b01-081: BPP minimums bind Board not President
+- cora-b01-082: offended party 30 days to comment
+- cora-b01-083: bread baking is work and livelihood
+- cora-b01-084: encounter group phase order
+- cora-b01-085: good conduct plus mentoring allowance month
+- cora-b01-086: contraband blade: seize, record, hearing
+- cora-b01-087: volunteer probation assistant gets no salary
+- cora-b01-088: no restraints during labor
+- cora-b01-089: election offense clemency needs COMELEC
+- cora-b01-090: appeal does not stop good conduct allowance
+- cora-b01-091: least force to stop self-harm
+- cora-b01-092: medical model named
+- cora-b01-093: extra work sanction is for prisoners
+- cora-b01-094: brown uniform is minimum security
+- cora-b01-095: substandard penal facilities dealt with by law
+- cora-b01-096: month 24 versus month 30 brackets
+- cora-b01-097: after-care eighteen months for exemption
+- cora-b01-098: prescription of penalty starts at evasion
+- cora-b01-099: not rehabilitated after second commitment
+- cora-b01-100: credit against thirty years for reclusion perpetua
