@@ -16,3 +16,8 @@
 - `fsci-b03-007`: Check FBI Science of Fingerprints Final Classification rule for a whorl on the right little finger (left delta to core vs right delta to core).
 - `fsci-b03-031`: Check FM 3-19.13 exact rule on marking/packaging fired shotshell cases, wad, and buckshot pellets.
 - `fsci-b03-036`: Check FBI Handbook of Forensic Services collection windows for blood vs urine at 72 hours.
+
+## FSCI 051-100
+- `fsci-b03-068`: Check FBI Science of Fingerprints exact three groupings for permanent scars.
+- `fsci-b03-085`: Check FM 3-19.13 rule on collecting known writings for many questioned checks with repeated entries.
+- `fsci-b03-096`: Check FBI Science of Fingerprints Ch. XV on printing deceased fingers curled by rigor mortis.
