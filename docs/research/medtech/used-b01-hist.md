@@ -40,3 +40,23 @@
 - hist-b01-038: Grossing tissue slices <= 3-5 mm thick for complete 10% NBF penetration
 - hist-b01-039: RA 5527 Sec. 24 30-day COR surrender deadline after final revocation
 - hist-b01-040: Vacuum during paraffin infiltration removing air bubbles/solvent in spongy lung
+- hist-b01-041: Avoiding 95% ethanol directly on uncentrifuged protein-rich serous effusion (clot trap)
+- hist-b01-042: Resinous mounting media (Permount/DPX) matching glass RI ~1.52 and preventing fading
+- hist-b01-043: Idiopathic disease arising without identifiable underlying cause
+- hist-b01-044: RA 5527 Sec. 13 DOH (through BRL) + Board accreditation of MT training laboratories
+- hist-b01-045: RA 5527 Sec. 23 written refusal of COR for incurable communicable disease
+- hist-b01-046: Aligning multiple small endoscopic biopsies side by side in same horizontal plane
+- hist-b01-047: Saccomanno fixative (50% ethanol + 2% Carbowax) for sputum preservation and blending
+- hist-b01-048: Preventing Pap stain floaters by separate runs for cellular fluids and daily stain filtering
+- hist-b01-049: Ziehl-Neelsen carbol fuchsin retention by mycolic acid cell wall against acid-alcohol
+- hist-b01-050: RA 11166 Secs. 44-46 shared medical confidentiality with treating health workers only
+- hist-b01-051: RA 7170 Secs. 2(j)/9 death certification by two independent qualified physicians
+- hist-b01-052: Epoxy/acrylic resin embedding for 50-90 nm EM ultrathin or undecalcified bone sections
+- hist-b01-053: Prodromal stage with early nonspecific malaise/fever before specific signs
+- hist-b01-054: RA 10173 Sec. 13 processing sensitive health data for medical treatment with safeguards
+- hist-b01-055: Alkaline bluing converting soluble red-purple hematein to insoluble blue-black lake
+- hist-b01-056: DOH AO 2021-0037 non-transferable LTO requiring new application on sale/relocation
+- hist-b01-057: Bioethics non-maleficence requiring holding failed-QC ER/PR IHC results
+- hist-b01-058: Snap-freezing skeletal muscle in liquid-N2-cooled isopentane to prevent ice crystals
+- hist-b01-059: Manual processing advantage for tiny delicate biopsies needing tailored short immersion
+- hist-b01-060: Light green SF yellowish in EA-36/50 staining active parabasal/endocervical cells blue-green
