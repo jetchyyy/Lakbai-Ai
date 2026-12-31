@@ -109,7 +109,7 @@
 - crim-107: subculture vs strain
 - crim-108: adolescence and persistence
 - crim-109: RA 7610 child definition
-- crim-110: PD 603 right to family life
+- crim-110: PD 603 responsibility versus right
 - crim-111: parent exploiting child for begging
 - crim-112: child working in family business
 - crim-113: child performer permit
@@ -195,7 +195,7 @@
 - crim-193: confidentiality through identifiers
 - crim-194: data privacy in research
 - crim-195: funder pressure
-- crim-196: risk minimization and support
+- crim-196: conflict of interest in ethics review
 - crim-197: p-value decision
 - crim-198: percentage computation
 - crim-199: nonsignificant correlation

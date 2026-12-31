@@ -64,3 +64,35 @@ Open points on 2026-12-31 for `fsci-a`. A licensed examiner should settle these.
 ### Least sure
 
 - fsci-044 (visible range, general physics), fsci-063 and fsci-115 (US Army numbers), fsci-076 (surveillance advice), fsci-147 (postponing for illness is standard practice, not read in a named standard), fsci-187 (area A and B wording on the drawing).
+
+## CRIM
+
+Open points on 2026-12-31 for `crim-a`. A licensed examiner should settle these.
+
+### Where Philippine reviewers may differ from the source used
+
+1. **Code of Ethics.** The 2024 Code (in effect 31 January 2025) was read in full from PRC's scan. Older reviewers still quote the 2000s Code of Ethics or the Code of Good Governance. The printed text numbers two items "2.3" in Chapter IV, Sec. 2; no item depends on the numbering.
+2. **Oath.** The text used is PRC Form 001 (Rev. Nov 2007), in Filipino. A newer oath form (PRD-19) is reported; it was not opened. crim-081 and 082 rest on the old form.
+3. **Conklin's robbers** are listed as professional, opportunist, addict, alcoholic, from a paper that quotes Conklin (1972); the book was not opened. Some reviewers say "amateur" or "drug addict".
+4. **Mendelsohn's categories** vary in wording between reviewers. crim-059 asks only for the completely innocent victim.
+5. **Father of victimology:** Mendelsohn (UNAFEI). Some reviewers give von Hentig.
+6. **Father or originator of CPTED:** Jeffery coined the term, Newman wrote of defensible space. No item asks who "founded" it.
+7. **Erikson's age bands** differ between books. Items avoid ages.
+8. **PNP crisis stages.** The 2021 manual uses pre-disaster, disaster response and post-disaster "stages in disaster management" and 5 Ps; older reviewers quote proactive, reactive and post-action phases from the earlier CIMOP. Alert levels and escalation follow the 2021 manual, whose copy is marked "Restricted" although posted on a PNP district site. Confirm whether PNP MC 2020-081 (revised CIMOP, not opened) changed them.
+9. **PD 603** defines a child as below 21 (Art. 2). Items use RA 7610 and RA 9344 (below 18) and avoid PD 603 ages and the abandonment period.
+10. **RA 7658** is named by the blueprint but was superseded on child labor by RA 9231 (2003). Items state the current rule.
+11. **RA 11131, Sec. 22(e)** says six years of non-renewal; the IRR adds "or two consecutive renewal periods". No item tests it.
+
+### Weak or secondary sources
+
+- Theories rest on the KPU open textbook, OpenStax and Wikipedia; Goring, Hooton, Sheldon, Dugdale, Goddard, Sutherland's and Shaw and McKay's books were not opened.
+- Cohen's subculture, Akers, Sykes and Matza, Agnew, Hirschi, Reckless, Tannenbaum, Sampson and Hindelang's lifestyle theory are stated from standard textbook accounts; only some were read in the sources above.
+- Research ethics points (assent, anonymity, fabrication versus falsification) follow standard research ethics texts; the Belmont Report page would not open.
+
+### Least sure
+
+- crim-050 (limit-setting advice for personality disorder is standard practice, not read in a named manual).
+- crim-059 (categories from an abstract), crim-081 and 082 (old oath form).
+- crim-149 (the manual says one Incident Commander and negotiators under them; "orders pass through" is our wording).
+- crim-154 (escalation table), crim-160 (ICS function descriptions are standard ICS, the manual only names them).
+- crim-196 (recusal is good practice; no rule opened).
