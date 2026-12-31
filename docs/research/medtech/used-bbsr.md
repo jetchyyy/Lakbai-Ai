@@ -220,3 +220,23 @@
 - bbsr-218: Anti-CCP higher specificity (~95%) for rheumatoid arthritis than RF
 - bbsr-219: Anticentromere ANA pattern on HEp-2 associated with limited systemic sclerosis (CREST)
 - bbsr-220: Elevated anti-dsDNA with falling C3/C4 indicates active SLE nephritis flare
+- bbsr-221: c-ANCA (anti-PR3) in granulomatosis with polyangiitis (GPA)
+- bbsr-222: PCR annealing step (50-65C) allows primer hybridization
+- bbsr-223: Reverse transcriptase converts viral RNA to cDNA in RT-qPCR
+- bbsr-224: Unidirectional PCR workflow and dUTP/UNG prevent amplicon carryover
+- bbsr-225: TaqMan probe 5'-to-3' exonuclease cleavage separates reporter and quencher
+- bbsr-226: Lower qPCR Ct value indicates higher initial viral RNA concentration
+- bbsr-227: Failed internal control invalidates negative multiplex PCR result
+- bbsr-228: Daily reagent QC grid (Anti-D 2+ with D-negative rr control fails QC)
+- bbsr-229: Daily AHG QC grid (0 with weak IgG-sensitized cells and check cells)
+- bbsr-230: Levey-Jennings plot showing Westgard 1_3s rejection rule on Run 7
+- bbsr-231: Failed ELISA positive control requires rejecting entire run
+- bbsr-232: Wrong Blood in Tube (WBIT) ABO/Rh discrepancy grid requiring re-draw
+- bbsr-233: MSBOS and Type & Screen to reduce elevated crossmatch-to-transfusion (C:T) ratio
+- bbsr-234: Documented root-cause analysis and CAPA for proficiency testing transcription error
+- bbsr-235: Preanalytical QA indicator (rejected hemolyzed/mislabeled specimens)
+- bbsr-236: Centrifuge tube breakage (keep lid closed, wait for aerosols to settle)
+- bbsr-237: 0.5% (1:10) freshly diluted bleach for blood spill decontamination
+- bbsr-238: DOH HCWM4 (2020) uncapped sharps directly into puncture-proof yellow container
+- bbsr-239: Standard (Universal) Precautions for all human blood and body fluids
+- bbsr-240: Class II Biosafety Cabinet for aerosol-generating BSL-2 procedures
