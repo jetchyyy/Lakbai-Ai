@@ -1,0 +1,22 @@
+# Mock Board 1 CORA ideas used (one line per item)
+
+- cora-b01-001: post-release plan lacking follow-up
+- cora-b01-002: Crofton and the Irish system
+- cora-b01-003: perfected appeal bars probation
+- cora-b01-004: commitment refused without information
+- cora-b01-005: passive refusal: persuasion then least force
+- cora-b01-006: probation period for fine with subsidiary imprisonment
+- cora-b01-007: prescription of reclusion temporal
+- cora-b01-008: absolute pardon leaves civil indemnity
+- cora-b01-009: appellant in jail is still a detainee
+- cora-b01-010: probation discharge versus parole final release
+- cora-b01-011: order denying probation not appealable
+- cora-b01-012: maximum not over one year: no parole
+- cora-b01-013: liberty pending probation investigation
+- cora-b01-014: work release versus furlough and halfway house
+- cora-b01-015: elderly PDL minimum security
+- cora-b01-016: incapacitation: cannot offend while confined
+- cora-b01-017: TC expulsion of a detainee needs court order
+- cora-b01-018: recidivist goes to maximum security
+- cora-b01-019: recidivist not barred from parole
+- cora-b01-020: values reflection is intellectual-spiritual
