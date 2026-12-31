@@ -1,0 +1,22 @@
+# Used ideas: BBSR (Blood Banking and Serology)
+
+- bbsr-001: A allele transferase adds N-acetyl-D-galactosamine in alpha-1,3 linkage to H antigen
+- bbsr-002: AB x O parents yield AO (A) or BO (B) offspring only
+- bbsr-003: Group O serum contains IgG anti-A,B capable of crossing the placenta
+- bbsr-004: Routine ABO/Rh blood bank grid (Group B, RhD positive)
+- bbsr-005: ABO reverse typing read macroscopically after immediate spin
+- bbsr-006: Cord blood ABO typing (newborn reverse typing expected negative)
+- bbsr-007: Subgroup A2 with anti-A1 using Dolichos biflorus lectin grid
+- bbsr-008: Ulex europaeus lectin (anti-H) for weak A subgroup detection
+- bbsr-009: Bombay (Oh) phenotype grid (negative Anti-H, 4+ O cells)
+- bbsr-010: A2B with anti-A1 ABO discrepancy grid
+- bbsr-011: Acquired B phenomenon in colon carcinoma ABO discrepancy grid
+- bbsr-012: Rouleaux ABO discrepancy resolved by saline replacement grid
+- bbsr-013: Mixed-field ABO forward typing in Group A patient transfused with Group O RBCs
+- bbsr-014: RHD and RHCE genes on chromosome 1 encode Rh antigens
+- bbsr-015: Rh antibodies are IgG, react at 37C/AHG, cause extravascular hemolysis
+- bbsr-016: Rhnull phenotype associated with stomatocytosis and compensated hemolytic anemia
+- bbsr-017: Weak D (quantitative) vs partial D (qualitative missing epitopes)
+- bbsr-018: Anti-G mimicking combined anti-D + anti-C reactivity
+- bbsr-019: Invalid high-protein Anti-D with positive Rh control grid
+- bbsr-020: Donor weak D positive at AHG with valid check cells on control grid
