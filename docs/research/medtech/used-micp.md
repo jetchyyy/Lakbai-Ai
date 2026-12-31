@@ -200,3 +200,23 @@
 - micp-198: Taenia saginata gravid proglottid (>13, typically 15-20 lateral uterine branches)
 - micp-199: Three-specimen cestode egg microscopy identifying Taenia species
 - micp-200: Diphyllobothrium latum vitamin B12 deficiency, rosette uterus, operculated egg
+- micp-201: Two-specimen cestode egg microscopy (Hymenolepis nana vs Diphyllobothrium latum)
+- micp-202: Dipylidium caninum bilateral genital pores and egg packets (5-30 eggs)
+- micp-203: Entamoeba histolytica quadrinucleate cyst infective; trophozoite/cyst diagnostic
+- micp-204: Anopheles minimus var. flavirostris primary malaria vector in Philippines
+- micp-205: Plasmodium vivax and Plasmodium ovale hepatic hypnozoites cause relapse
+- micp-206: Naegleria fowleri warm freshwater swimming PAM via olfactory neuroepithelium
+- micp-207: Trichomonas vaginalis trophozoite-only STI with jerky motility on wet mount
+- micp-208: Cryptosporidium 4-6 um round acid-fast oocysts with 4 sporozoites in HIV diarrhea
+- micp-209: Balantidium coli ciliated trophozoite with kidney-bean macronucleus (swine contact)
+- micp-210: Toxoplasma gondii acute maternal tachyzoite parasitemia crosses placenta
+- micp-211: Plasmodium knowlesi 24-h quotidian fever in Palawan macaque habitat
+- micp-212: Giardia duodenalis pear-shaped binucleate trophozoite with falling-leaf motility
+- micp-213: Erythrophagocytosis pathognomonic for Entamoeba histolytica vs E. dispar
+- micp-214: Plasmodium falciparum crescentic gametocytes, double-dot rings, applique forms
+- micp-215: Entamoeba coli 8-nucleated cyst with splintered chromatoidal bars
+- micp-216: Iodamoeba buetschlii uninucleate cyst with large iodine-staining glycogen vacuole
+- micp-217: Plasmodium vivax (amoeboid, 12-24 merozoites) vs P. ovale (fimbriated RBCs, 8 merozoites)
+- micp-218: Babesia Maltese cross tetrads without pigment vs P. falciparum
+- micp-219: Dientamoeba fragilis binucleate fragmented karyosome requiring trichrome stain
+- micp-220: Cyclospora cayetanensis 8-10 um variably acid-fast oocyst with UV blue autofluorescence
