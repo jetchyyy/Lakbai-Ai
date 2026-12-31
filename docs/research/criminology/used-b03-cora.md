@@ -1,0 +1,22 @@
+# Mock Board 3 CORA ideas used (one line per item)
+
+- cora-b03-001: health report must be in the individual treatment file (Mandela 92)
+- cora-b03-002: lex talionis in the Code of Hammurabi
+- cora-b03-003: denunciation as a purpose of sentencing
+- cora-b03-004: parolee's local travel of 30 days or less: Chief Probation and Parole Officer
+- cora-b03-005: probationer moves: control transfers to executive judge of new place
+- cora-b03-006: telephone privilege: one monitored call a month, five minutes
+- cora-b03-007: order of payment of pecuniary liabilities: reparation first
+- cora-b03-008: three-fold rule ceiling of forty years
+- cora-b03-009: privilege system to encourage good conduct (Mandela 95)
+- cora-b03-010: successive service follows order of severity
+- cora-b03-011: lateral entry: chaplain appointed jail senior inspector
+- cora-b03-012: prison industry profit must not override vocational training (Mandela 99)
+- cora-b03-013: legal consultation within sight but not hearing
+- cora-b03-014: court may let probationer's lawyer inspect the PSI report
+- cora-b03-015: definition of carpeta
+- cora-b03-016: lost prison key: alert shift commander at once
+- cora-b03-017: working hours must leave a weekly rest day and time for education
+- cora-b03-018: former PDL reacquires vote five years after service (RA 8189)
+- cora-b03-019: GCTA computation across year 5 to 6: 576 days
+- cora-b03-020: absolute pardon petition needs affidavits of two community members
