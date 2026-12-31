@@ -171,3 +171,32 @@
 - cdin-169 gambling: bettor liability
 - cdin-170 jueteng list possession
 - cdin-171 alcohol overdose danger with sedatives
+- cdin-172 deliver definition
+- cdin-173 screening vs confirmatory
+- cdin-174 stimulant signs: meth
+- cdin-175 opioid signs
+- cdin-176 cannabis signs
+- cdin-177 MDMA hazard overheating
+- cdin-178 inhalant signs
+- cdin-179 route: smoking meth paraphernalia legal
+- cdin-180 dependence WHO definition
+- cdin-181 voluntary submission exemption
+- cdin-182 trading definition electronic
+- cdin-183 administer
+- cdin-184 chain of custody definition
+- cdin-185 four links
+- cdin-186 marking why
+- cdin-187 witnesses after RA 10640
+- cdin-188 place of inventory warrantless
+- cdin-189 search warrant place inventory
+- cdin-190 24 hours lab
+- cdin-191 saving clause requirements
+- cdin-192 earnest efforts
+- cdin-193 buy-bust witnesses at or near
+- cdin-194 analyzing: gap in link investigator to chemist
+- cdin-195 analyzing: buy-bust from seizure with late marking
+- cdin-196 possession at party max
+- cdin-197 maintaining den vs visitor
+- cdin-198 planting evidence
+- cdin-199 probation not for pushers
+- cdin-200 cultivation any quantity
