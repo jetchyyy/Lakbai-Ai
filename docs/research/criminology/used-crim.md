@@ -1,0 +1,22 @@
+# CRIM practice items: one idea each
+
+- crim-001: classical school: certainty and promptness rest on rational calculation
+- crim-002: neo-classical adjustment for age and mental state
+- crim-003: positivism studies the offender
+- crim-004: Garofalo natural crime
+- crim-005: mala prohibita example: expired registration
+- crim-006: consensus view identification
+- crim-007: conflict view: ordinance serving store owners
+- crim-008: deviance versus crime
+- crim-009: Conklin professional robber
+- crim-010: Conklin opportunist robber
+- crim-011: Conklin addict robber
+- crim-012: white-collar crime: bank officer
+- crim-013: habitual versus occasional offender
+- crim-014: victimless crime basis
+- crim-015: scope of practice: questioned document specialist
+- crim-016: privilege: civil service eligibility
+- crim-017: lateral entry preference
+- crim-018: career: private detective agency
+- crim-019: teaching as practice
+- crim-020: research practice clause
