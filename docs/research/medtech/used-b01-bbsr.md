@@ -40,3 +40,23 @@
 - bbsr-b01-038: Post-donation donor instructions (fluids, no heavy lifting, illness callback)
 - bbsr-b01-039: IgD transmembrane antigen receptor on naive mature B cells alongside monomeric IgM
 - bbsr-b01-040: Prozone effect (antibody excess) in low serum dilutions (1:2, 1:4) resolved by dilution
+- bbsr-b01-041: Post-transfusion purpura (PTP: anti-HPA-1a destroying donor and autologous platelets 5-12d post-tx)
+- bbsr-b01-042: Rh antigen immunogenicity order (c second most immunogenic after D: D > c > E > C > e)
+- bbsr-b01-043: Concentric outward donor arm skin antisepsis and complete air-drying before phlebotomy
+- bbsr-b01-044: Rejecting entire IFA ANA run when negative control shows 2+ nuclear fluorescence
+- bbsr-b01-045: BloodBankGrid — Antibody identification panel (Anti-c, 6 cells + AC, E/K/Fya excluded)
+- bbsr-b01-046: IgG2 subclass deficiency causing recurrent encapsulated bacterial sinopulmonary infections
+- bbsr-b01-047: TACO (cardiogenic pulmonary edema, hypertension, JVD, markedly elevated BNP)
+- bbsr-b01-048: Rh antigens as nonglycosylated 12-pass transmembrane proteins enhanced by ficin/papain
+- bbsr-b01-049: Anti-Lua (Lutheran) classic loose shiny mixed-field agglutinates
+- bbsr-b01-050: BloodBankGrid — Cold autoantibody (anti-I) ABO discrepancy resolved by cold autoadsorption/prewarming
+- bbsr-b01-051: AABB prestorage leukoreduction standard (<5.0 x 10^6 residual WBCs per unit)
+- bbsr-b01-052: Neutralizing anti-Lea with soluble Lewis substance to unmask underlying IgG alloantibody
+- bbsr-b01-053: Coccidioides IgG complement fixation (CF) titer >=1:16 correlating with dissemination
+- bbsr-b01-054: Past resolved EBV serology (VCA-IgM-, VCA-IgG+, EBNA-1 IgG+) ruling out acute IM
+- bbsr-b01-055: Acid/glycine-HCl elution recovering bound IgG from DAT+ RBCs in delayed reaction
+- bbsr-b01-056: Anti-thyroglobulin autoantibodies causing falsely low immunometric thyroglobulin results
+- bbsr-b01-057: Kernicterus (unconjugated bilirubin crossing neonatal BBB into basal ganglia in severe HDFN)
+- bbsr-b01-058: Western blot principle (SDS-PAGE MW separation, electrotransfer to membrane, serum probe)
+- bbsr-b01-059: Alternative complement pathway C3 convertase (C3bBb) stabilized by properdin
+- bbsr-b01-060: CDC HIV algorithm false-positive 4th-gen screen (nonreactive diff + undetectable HIV-1 RNA = negative)
