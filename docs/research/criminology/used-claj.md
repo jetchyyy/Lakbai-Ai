@@ -123,3 +123,18 @@
 - claj-121 delivering prisoners from jail
 - claj-122 direct bribery: refrain from duty
 - claj-123 qualified bribery
+- claj-124 slander by deed: act dishonoring
+- claj-125 intriguing against honor: gossip with unnamed source
+- claj-126 libel definition elements applied (public and malicious imputation)
+- claj-127 adultery: married woman and man knowing
+- claj-128 concubinage: cohabits elsewhere
+- claj-129 concubinage: single act not enough
+- claj-130 adultery complaint: must include both guilty parties
+- claj-131 adultery complaint barred by consent or pardon
+- claj-132 qualified seduction: teacher and 17-year-old
+- claj-133 simple seduction: deceit and 17
+- claj-134 qualified seduction of sister any age
+- claj-135 forcible abduction
+- claj-136 bigamy elements: second marriage while first subsisting
+- claj-137 bigamy: presumptive death requires judicial declaration
+- claj-138 complaint for seduction: who may file
