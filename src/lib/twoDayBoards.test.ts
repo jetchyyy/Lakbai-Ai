@@ -99,4 +99,19 @@ describe('three-day boards (Criminology)', () => {
     expect(note([80, 80, 80, 80, 80, 80])).toBeNull();
     expect(note([60, 60, 60, 60, 60, 50])).toBeNull();
   });
+
+  it('has every paper of each published board at the official size, with unique ids', async () => {
+    const seen = new Set<string>();
+    for (const board of availableTwoDayBoards('crim')) {
+      for (const paper of boards.papers) {
+        const items = await loadTwoDayPaper('crim', board, paper);
+        expect(items, `${board} ${paper}`).toHaveLength(boards.items(paper));
+        for (const q of items) {
+          expect(seen.has(q.id), q.id).toBe(false);
+          seen.add(q.id);
+        }
+      }
+    }
+    expect(availableTwoDayBoards('crim')).toContain(1);
+  });
 });

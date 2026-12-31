@@ -97,6 +97,6 @@
 - cora-b01-095: substandard penal facilities dealt with by law
 - cora-b01-096: month 24 versus month 30 brackets
 - cora-b01-097: after-care eighteen months for exemption
-- cora-b01-098: prescription of light penalties (1 year)
+- cora-b01-098: effect of commutation, substitution of the sentence (Art. 96)
 - cora-b01-099: not rehabilitated after second commitment
 - cora-b01-100: credit against thirty years for reclusion perpetua

@@ -128,6 +128,7 @@ Agents: at most 10 for the whole job, medium effort, below Opus: 1 for research,
 | All six banks built into `src/data` | 2026-12-31 | used in the app as a signed-in student (mock data), desktop and phone, no errors |
 | Board 1, Day 1 (`CLAJ`, `LEAD`), 200 | 2026-12-31 | blind check: 198 of 200 agreed, 18 items changed (2 rewritten because they repeated practice ideas) |
 | Board 1, Day 2 (`CDIN`, `FSCI`), 200, 16 drawings | 2026-12-31 | blind check: 199 of 200 agreed (key right on the miss), 17 items changed, 4 of them rewritten as repeats; `cdin-b01-006` rewritten again by the orchestrator |
-| Board 1, Day 3 (`CRIM`, `CORA`), 200 | 2026-12-31 | being checked |
+| Board 1, Day 3 (`CRIM`, `CORA`), 200 | 2026-12-31 | blind check: 196 of 200 agreed (key right on all four), 14 items changed, 5 of them rewritten as repeats; `cora-b01-098` rewritten again by the orchestrator |
+| **Board 1 built and sat in the app** | 2026-12-31 | full paper clicked through; pass, deferred and fail results right; free for every student |
 | Board 2, Day 1 (`CLAJ`, `LEAD`) | being written | |
 | Board 2, Days 2-3; Board 3 | | |
