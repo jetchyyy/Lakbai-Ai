@@ -40,3 +40,23 @@
 - lead-b01-038: bayanihan vs mob punishment
 - lead-b01-039: Theory X assumption
 - lead-b01-040: unidentified visitor: courteous verification
+- lead-b01-041: Mintzberg leader role: coaching
+- lead-b01-042: full public disclosure policy
+- lead-b01-043: top managers: long-range
+- lead-b01-044: rational model: evaluate after implementing
+- lead-b01-045: active soldier appointed to civilian post
+- lead-b01-046: warrantless arrest: inform authority and cause
+- lead-b01-047: rule as standing plan
+- lead-b01-048: Herzberg motivators
+- lead-b01-049: distance decay
+- lead-b01-050: solid wall: access gained, surveillance lost
+- lead-b01-051: search: detailed receipt
+- lead-b01-052: NBI: threat against Senate President
+- lead-b01-053: overlay street lights with robbery points
+- lead-b01-054: confirmation bias
+- lead-b01-055: trim hedges: natural surveillance
+- lead-b01-056: civil service may be required (Art II Sec 4)
+- lead-b01-057: BI enforces alien laws
+- lead-b01-058: Michigan employee-centered
+- lead-b01-059: deployment vs employment
+- lead-b01-060: SARA analysis step
