@@ -1,0 +1,22 @@
+# Mock Board 3 CDIN ideas used (one line per item)
+
+- cdin-b03-001: Safe Spaces Act covers a subordinate harassing a superior
+- cdin-b03-002: territorial police station investigates unless higher authority directs
+- cdin-b03-003: breaking in to serve a search warrant without notice of authority and purpose
+- cdin-b03-004: disengagement in the accident sequence
+- cdin-b03-005: preliminary fire scene assessment from least to most damaged
+- cdin-b03-006: ketamine dissociative effects
+- cdin-b03-007: approach lane and path for a left turn
+- cdin-b03-008: paper bags over a decedent's hands before transport
+- cdin-b03-009: offer of compromise as implied admission in a criminal case
+- cdin-b03-010: civil liability under state of necessity
+- cdin-b03-011: agency rule not filed with UP Law Center cannot yet bind
+- cdin-b03-012: source motives: vanity versus repentance
+- cdin-b03-013: destroying preserved data after the period expires
+- cdin-b03-014: floor burned more deeply than the ceiling
+- cdin-b03-015: theft by using fruits of maliciously damaged property
+- cdin-b03-016: consent decree in environmental pre-trial
+- cdin-b03-017: ordering a system administrator to help in a computer data search
+- cdin-b03-018: fake prescription by an unlicensed person
+- cdin-b03-019: late application to hold initiation rites
+- cdin-b03-020: depression on stopping anabolic steroids
