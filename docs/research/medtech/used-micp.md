@@ -220,3 +220,23 @@
 - micp-218: Babesia Maltese cross tetrads without pigment vs P. falciparum
 - micp-219: Dientamoeba fragilis binucleate fragmented karyosome requiring trichrome stain
 - micp-220: Cyclospora cayetanensis 8-10 um variably acid-fast oocyst with UV blue autofluorescence
+- micp-221: Microsporidia (1.5-2.5 um) trichrome polar tubule belt and Calcofluor White fluorescence
+- micp-222: Direct fecal smear saline (trophozoite motility) vs iodine (cyst nuclei/glycogen)
+- micp-223: PVA fixative for permanent trichrome/iron-hematoxylin staining vs formalin
+- micp-224: Glycerol clearing agent in Kato-Katz cellophane solution
+- micp-225: 41.7 mg WHO Kato-Katz template multiplier x24 for eggs per gram (EPG)
+- micp-226: WHO Kato-Katz heavy intensity threshold for Ascaris lumbricoides (>=50,000 EPG)
+- micp-227: WHO thick-smear malaria parasite density formula against 200 WBCs (8,000/uL)
+- micp-228: Ethyl acetate dissolves fecal fats/debris in Ritchie sedimentation concentration
+- micp-229: Zinc sulfate flotation (sp. gr. 1.18-1.20) misses heavy schistosome/operculated eggs
+- micp-230: Entero-Test (string test) or duodenal aspirate for Giardia/Strongyloides
+- micp-231: Midday (10 AM - 2 PM) terminal urine after exercise for Schistosoma haematobium
+- micp-232: Pre-O&P patient instructions (avoid barium/bismuth/oil/antacids, urine/water)
+- micp-233: Early-morning perianal clear tape swab before bathing/stool for Enterobius
+- micp-234: Known protozoan control slide QC for trichrome staining
+- micp-235: Kato-Katz >60 min delay over-clears and collapses hookworm eggs
+- micp-236: Ocular micrometer calibration against stage micrometer for species sizing
+- micp-237: Low zinc sulfate specific gravity (1.12) causes false-negative flotation
+- micp-238: Buffered water pH 7.0-7.2 for Giemsa malaria blood smears
+- micp-239: Unpreserved liquid stool >30 min old rejected for trophozoite disintegration
+- micp-240: Parasitology QA via EQA proficiency testing and blinded slide cross-checking
