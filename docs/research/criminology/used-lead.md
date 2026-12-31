@@ -36,3 +36,28 @@
 - lead-034: badge exchange system
 - lead-035: defense in depth analysis
 - lead-036: territoriality vs surveillance analysis
+- lead-037: PATROL acronym
+- lead-038: PATROL vision statement core
+- lead-039: PATROL philosophy
+- lead-040: scorecard top perspective
+- lead-041: Performance Governance System basis
+- lead-042: standing plan example policy/procedure
+- lead-043: strategic vs operational
+- lead-044: contingency plan purpose
+- lead-045: planning first step objective
+- lead-046: plan vs budget relationship / feasibility
+- lead-047: control follows planning
+- lead-048: pre-operational clearance
+- lead-049: warning shots prohibited
+- lead-050: verbal warning content
+- lead-051: coordination with territorial police
+- lead-052: fire operation BFP evaluation clearance
+- lead-053: response to call approach
+- lead-054: patrol response priority aid injured
+- lead-055: patrol plan details
+- lead-056: PDEA lead; coordination before anti-drug
+- lead-057: PCG board and inspect in fisheries assist
+- lead-058: NBI clearinghouse and subpoena
+- lead-059: BI notice and hearing deportation
+- lead-060: rally permit requirement and police distance
+- lead-061: dispersal warning when violence
