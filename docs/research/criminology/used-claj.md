@@ -218,3 +218,13 @@
 - claj-216 anonymous tip alone
 - claj-217 search before arrest reversed
 - claj-218 warrant: 10-day validity
+- claj-219 where to institute when PI required
+- claj-220 DC028 summary vs expedited PI
+- claj-221 inquest waiver of Art 125
+- claj-222 KP: penalty exceeds 1 year excluded
+- claj-223 KP: government party excluded
+- claj-224 KP: parties in different cities
+- claj-225 KP: repudiation of settlement
+- claj-226 KP: filing suspends prescription not beyond 60 days
+- claj-227 inquest only for lawful warrantless arrest; otherwise release / regular PI
+- claj-228 judge's options: dismiss or issue warrant within 10 days
