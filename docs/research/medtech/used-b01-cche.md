@@ -1,0 +1,22 @@
+# Used ideas: b01-cche (Mock Board 1 — Clinical Chemistry)
+
+- cche-b01-001: CETP heteroexchange of cholesteryl esters from HDL to VLDL/LDL for triglycerides
+- cche-b01-002: Immediate reporting, incident documentation, and PEP evaluation after needlestick
+- cche-b01-003: SAMHSA urine temperature check (32-38 C within 4 minutes) for drug testing
+- cche-b01-004: Digoxin TDM delayed sampling (6-8 hours post-dose) due to slow tissue distribution
+- cche-b01-005: Enzymatic GLDH plasma ammonia assay measuring NADPH oxidation at 340 nm
+- cche-b01-006: Transferrin upregulation accounting for elevated TIBC in iron-deficiency anemia
+- cche-b01-007: IUBMB EC 3 Hydrolases classification (amylase, lipase, ALP)
+- cche-b01-008: Glycogen phosphorylase phosphorolytic cleavage of alpha-1,4 bonds to G1P
+- cche-b01-009: Spontaneous pNPP hydrolysis to p-nitrophenol causing high 405 nm reagent blank
+- cche-b01-010: Daily two-level IQC spanning normal and abnormal clinical decision limits
+- cche-b01-011: Biuret insensitivity (<1 g/dL) requiring dye-binding/turbidimetric assay for CSF protein
+- cche-b01-012: DOH HCWM 4th ed. (2020) 24-hour refrigeration rule for uncollected pathological waste
+- cche-b01-013: Centrifuge tube breakage protocol (stop, settle, open sealed cups in BSC)
+- cche-b01-014: Atrial natriuretic peptide (ANP) promoting natriuresis and inhibiting aldosterone
+- cche-b01-015: Pancreatic delta-cell somatostatin inhibiting both insulin and glucagon
+- cche-b01-016: Pareto chart ranking specimen rejection causes by frequency and cumulative %
+- cche-b01-017: Positive nitrogen balance in pregnancy and active childhood growth
+- cche-b01-018: Insulinoma (hypoglycemia, elevated insulin and C-peptide, negative sulfonylurea)
+- cche-b01-019: NIST neutral-density glass filters verifying photometric accuracy and linearity
+- cche-b01-020: Subclinical hypothyroidism table chart (high TSH, normal FT4, positive anti-TPO)
