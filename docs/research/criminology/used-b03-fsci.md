@@ -20,3 +20,23 @@
 - fsci-b03-018: which ridges enter a ridge count
 - fsci-b03-019: baseline habit in comparison
 - fsci-b03-020: histogram clipped at the right means overexposure
+- fsci-b03-021: tracer usually cannot be identified from the traced writing
+- fsci-b03-022: viewfinder parallax at close range
+- fsci-b03-023: meaning of sensitivity in lie detection
+- fsci-b03-024: note fails magnifier and ultraviolet checks
+- fsci-b03-025: diffraction softening at small apertures
+- fsci-b03-026: ND filter for a long daylight exposure
+- fsci-b03-027: retrieve clothing quickly to keep transferred fibers
+- fsci-b03-028: S-type core is not a double loop
+- fsci-b03-029: meaning of ground truth
+- fsci-b03-030: known print viewed before analyzing the latent
+- fsci-b03-031: shotshell cases, wads and pellets handling
+- fsci-b03-032: choose the test with fewer false positives
+- fsci-b03-033: chronograph measures bullet speed
+- fsci-b03-034: onset latency definition
+- fsci-b03-035: aperture priority to control depth of field
+- fsci-b03-036: urine window 120 hours, blood 24 hours
+- fsci-b03-037: bracketing when exposure is uncertain
+- fsci-b03-038: smoothing wrinkled skin of a water-soaked body
+- fsci-b03-039: which drawn part bears the headstamp
+- fsci-b03-040: vitamin K for coumarin anticoagulant bleeding
