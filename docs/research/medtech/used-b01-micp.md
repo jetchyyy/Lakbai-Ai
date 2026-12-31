@@ -1,0 +1,82 @@
+# Used ideas: MICP Mock Board 1 (b01-micp)
+
+- micp-b01-001: Pyrazinamide MGIT 960 AST requires acidified broth (pH 5.9-6.0)
+- micp-b01-002: Corneal scraping bedside C-streak inoculation onto cycloheximide-free SDA
+- micp-b01-003: Middlebrook 7H10/7H11 clear agar enables earlier microcolony detection (10-14 days) than LJ
+- micp-b01-004: Eikenella corrodens pitting colonies with bleach odor from human bite wound
+- micp-b01-005: Echinococcus granulosus human hydatid disease from ingesting eggs in dog feces
+- micp-b01-006: Endolimax nana oval 4-nucleated cyst with blot-like karyosome and no peripheral chromatin
+- micp-b01-007: Carbol fuchsin counterstain (0.3%) for faint Campylobacter jejuni seagull-wing rods
+- micp-b01-008: Acinetobacter baumannii resisting decolorization in blood culture Gram stain mimicking GPC
+- micp-b01-009: Chart table identifying Serratia marcescens (DNase+, VP+, ONPG+, LDC+, ODC+, ADH-)
+- micp-b01-010: PYR and 6.5% NaCl separate Enterococcus faecalis from Streptococcus gallolyticus (S. bovis)
+- micp-b01-011: Urease and in vitro hair perforation test separate Trichophyton mentagrophytes from T. rubrum
+- micp-b01-012: Heat-reactivating poisoned palladium catalyst pellets at 160C for 2 h in anaerobic jar
+- micp-b01-013: Hepatitis B virus partially dsDNA genome replicating via RNA intermediate with reverse transcriptase
+- micp-b01-014: Adult blood culture volume (20-30 mL per set) as critical QA factor for sensitivity
+- micp-b01-015: Aspergillus fumigatus airborne conidia from hospital renovation causing invasive aspergillosis in neutropenia
+- micp-b01-016: Microscopy figure of hookworm egg asking for microcytic hypochromic iron-deficiency anemia
+- micp-b01-017: Acanthamoeba castellanii keratitis in soft contact lens wearer rinsing with tap water
+- micp-b01-018: Long-term viral culture storage (>48-72 h) at -70C rather than -20C
+- micp-b01-019: Chart table identifying Aeromonas hydrophila (beta-hemolytic, TCBS-, CIN bull's-eye, 0% NaCl+)
+- micp-b01-020: Hektoen Enteric agar colony appearance of Shigella (blue-green, no black center) vs E. coli (salmon-pink/orange)
+- micp-b01-021: Mycoplasma hominis fried-egg colonies on SP4 agar, arginine-positive, glucose-negative
+- micp-b01-022: CLSI M100 S. pneumoniae 1-ug oxacillin <=19 mm screen requires quantitative penicillin MIC
+- micp-b01-023: Erysipelothrix rhusiopathiae catalase-negative, H2S+, vancomycin-resistant GPB from fish spine puncture
+- micp-b01-024: Corynebacterium diphtheriae gray-black colonies with brown halos on CTBA/Tinsdale agar
+- micp-b01-025: Brucella slow-growing coccobacilli, rapid urease+, BSL-3 BSC containment
+- micp-b01-026: 150-ug O/129 susceptibility and positive string test separate Vibrio from Aeromonas
+- micp-b01-027: Fusobacterium nucleatum pointed-end GNR, indole+, K/C susceptible, V resistant
+- micp-b01-028: Nitrocefin beta-lactamase QC pair (S. aureus ATCC 29213 + and ATCC 25923 -)
+- micp-b01-029: Mueller-Hinton agar final pH (7.2-7.4) verified at 25C after gelling
+- micp-b01-030: Chilomastix mesnili lemon-shaped cyst with hyaline knob and shepherd's crook fibril
+- micp-b01-031: Plasmodium malariae late recurrence from persistent erythrocytic recrudescence (no hypnozoites)
+- micp-b01-032: Strongyloides stercoralis internal autoinfection driving corticosteroid hyperinfection
+- micp-b01-033: LAMP isothermal amplification (60-65C) using Bst DNA polymerase with strand displacement
+- micp-b01-034: Sheather's sucrose flotation (sp. gr. 1.27) for coccidian oocysts
+- micp-b01-035: Three stool specimens on alternate days over up to 10 days for intermittent protozoan shedding
+- micp-b01-036: Schistosoma japonicum fork-tailed cercariae penetrating intact human skin
+- micp-b01-037: Actinomyces israelii sulfur granules, branching GPB, 1% H2SO4 non-acid-fast, anaerobic
+- micp-b01-038: Francisella tularensis cysteine-requiring BSL-3 coccobacillus growing on BCYE
+- micp-b01-039: Suprapubic bladder aspirate plated with 0.01 mL calibrated loop for low-count sensitivity
+- micp-b01-040: Activated charcoal in BCYE and Regan-Lowe adsorbs toxic fatty acids and free radicals
+- micp-b01-041: DOH HCWM4 poorly segregated infectious slide in black bin never re-sorted, treated as infectious sharps
+- micp-b01-042: Microscopy figure of Taenia egg asking for T. solium proglottid 7-13 lateral uterine branches
+- micp-b01-043: Microscopy figure of S. mansoni egg asking for Biomphalaria snail intermediate host
+- micp-b01-044: Kato-Katz glycerol clearing + malachite green contrast in 24-hour soaked cellophane strips
+- micp-b01-045: Voges-Proskauer detects acetoin using 5% alpha-naphthol and 40% KOH
+- micp-b01-046: Aerotolerance testing (anaerobic BAP vs CO2 chocolate agar) confirms obligate anaerobes
+- micp-b01-047: Direct fluorescent antibody (dFA) on postmortem brain tissue as gold standard for rabies
+- micp-b01-048: SYBR Green qPCR melt-curve analysis distinguishing 83C amplicon from 71.5C NTC primer-dimer
+- micp-b01-049: RA 10173 & PRB Res. 72 s. 2022 prohibit releasing patient AFB/HIV results to employer without consent
+- micp-b01-050: Toxocara canis visceral larva migrans has negative stool O&P (larvae do not mature in humans)
+- micp-b01-051: Beta-lactam disk cartridge left without desiccant loses potency via moisture hydrolysis
+- micp-b01-052: Loa loa diurnal sheathed microfilaria with continuous nuclei to the tail tip
+- micp-b01-053: 68C heat-stable catalase test (M. tuberculosis negative vs rapid growers positive)
+- micp-b01-054: CLSI M11 disk diffusion not recommended for obligate anaerobes due to variable slow growth
+- micp-b01-055: Delayed room-temp sputum transport (>2 h) overgrows oral flora and kills S. pneumoniae/H. influenzae
+- micp-b01-056: Early-morning deep-cough sputum (plus stool) for Paragonimus westermani eggs
+- micp-b01-057: Triatomine (reduviid) bug stercorarian fecal transmission of Trypanosoma cruzi
+- micp-b01-058: PIDSR prompt notification and RITM referral for Vibrio cholerae O1 cluster
+- micp-b01-059: Diphyllobothrium latum spatulate scolex with two bothria and broader-than-long rosette proglottids
+- micp-b01-060: Quantitative BAL culture >=10^4 CFU/mL threshold (25 colonies on 0.001 mL loop)
+- micp-b01-061: White unscented paraffin candle in candle jar (3% CO2) avoids toxic volatiles of scented/colored candles
+- micp-b01-062: ALA porphyrin test (brick-red UV fluorescence) separates H. parainfluenzae (+) from H. influenzae (-)
+- micp-b01-063: 16S rRNA gene sequencing uses conserved primer regions flanking hypervariable species-specific regions
+- micp-b01-064: Columbia CNA agar colistin + nalidixic acid suppress Gram-negative bacilli for Gram-positive cocci
+- micp-b01-065: Unpreserved watery stool (5-10 mL) at 2-8C for enterovirus/norovirus RT-PCR (avoid formalin/PVA)
+- micp-b01-066: Methyl Red test detects mixed-acid fermentation maintaining pH <=4.4 (E. coli)
+- micp-b01-067: Superficial wound swab misses deep tissue obligate anaerobes due to surface colonizers and oxygen exposure
+- micp-b01-068: 2% chlorhexidine gluconate in 70% isopropyl alcohol with complete air-drying lowers blood culture contamination
+- micp-b01-069: Calcium alginate swabs on aluminum shafts inactivate enveloped HSV and inhibit PCR polymerase
+- micp-b01-070: Bunsen burners prohibited inside Class II BSC because heat disrupts laminar airflow and risks HEPA damage
+- micp-b01-071: Early-morning deep-cough sputum after plain water rinse maximizes AFB yield
+- micp-b01-072: Chart table of viral culture profile identifying Adenovirus (HEp-2/A549 grape-like clusters, hemadsorption-)
+- micp-b01-073: Phenylalanine deaminase (PAD) green slant with 10% FeCl3 for Proteus-Providencia-Morganella
+- micp-b01-074: Pediatric gastric aspirate for TB neutralized immediately with sodium carbonate/bicarbonate buffer
+- micp-b01-075: Sodium thiosulfate in potable water sampling bottles neutralizes residual chlorine
+- micp-b01-076: CLSI M100 Enterococcus intrinsic resistance to cephalosporins and TMP-SMX (suppress/report resistant)
+- micp-b01-077: Schaeffer-Fulton endospore stain yields green endospores and pink-red vegetative cells
+- micp-b01-078: Thin Mueller-Hinton agar (<3 mm vs 4 mm standard) produces falsely large zones (false susceptibility)
+- micp-b01-079: Microscopy figure comparing Enterobius (4-6 h embryonation on skin) vs fertilized Ascaris (soil maturation)
+- micp-b01-080: Campy-BAP/Skirrow agar at 42C microaerophilic for 48 h in routine stool culture for C. jejuni
