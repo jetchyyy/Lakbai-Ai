@@ -130,3 +130,33 @@
 - crim-128: female children in institution
 - crim-129: after-care six months
 - crim-130: options at 18 during suspension
+- crim-131: mediation definition
+- crim-132: arbitration definition
+- crim-133: early neutral evaluation non-binding
+- crim-134: ADR excluded matters
+- crim-135: barangay conciliation precondition
+- crim-136: venue for real property
+- crim-137: pangkat after mediation fails
+- crim-138: appearance without counsel
+- crim-139: repudiation for intimidation
+- crim-140: direct to court when detained
+- crim-141: hostage first responder duty
+- crim-142: clearance to talk to hostage-taker
+- crim-143: when tactical assault is justified
+- crim-144: treat bomb threat as serious
+- crim-145: never handle suspect device
+- crim-146: secondary device after blast
+- crim-147: presence in domestic calls
+- crim-148: arrest and protect at domestic disturbance
+- crim-149: unity of command
+- crim-150: negotiate after stabilizing
+- crim-151: two types of critical incidents
+- crim-152: 5 Ps of crisis management
+- crim-153: diplomat abduction classification
+- crim-154: escalation to province
+- crim-155: transfer of command briefing
+- crim-156: pre-disaster stage
+- crim-157: post-disaster stage
+- crim-158: alert level high
+- crim-159: CMC head designates IC
+- crim-160: ICS operations function
