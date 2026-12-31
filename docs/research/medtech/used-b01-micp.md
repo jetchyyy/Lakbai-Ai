@@ -1,0 +1,22 @@
+# Used ideas: MICP Mock Board 1 (b01-micp)
+
+- micp-b01-001: Pyrazinamide MGIT 960 AST requires acidified broth (pH 5.9-6.0)
+- micp-b01-002: Corneal scraping bedside C-streak inoculation onto cycloheximide-free SDA
+- micp-b01-003: Middlebrook 7H10/7H11 clear agar enables earlier microcolony detection (10-14 days) than LJ
+- micp-b01-004: Eikenella corrodens pitting colonies with bleach odor from human bite wound
+- micp-b01-005: Echinococcus granulosus human hydatid disease from ingesting eggs in dog feces
+- micp-b01-006: Endolimax nana oval 4-nucleated cyst with blot-like karyosome and no peripheral chromatin
+- micp-b01-007: Carbol fuchsin counterstain (0.3%) for faint Campylobacter jejuni seagull-wing rods
+- micp-b01-008: Acinetobacter baumannii resisting decolorization in blood culture Gram stain mimicking GPC
+- micp-b01-009: Chart table identifying Serratia marcescens (DNase+, VP+, ONPG+, LDC+, ODC+, ADH-)
+- micp-b01-010: PYR and 6.5% NaCl separate Enterococcus faecalis from Streptococcus gallolyticus (S. bovis)
+- micp-b01-011: Urease and in vitro hair perforation test separate Trichophyton mentagrophytes from T. rubrum
+- micp-b01-012: Heat-reactivating poisoned palladium catalyst pellets at 160C for 2 h in anaerobic jar
+- micp-b01-013: Hepatitis B virus partially dsDNA genome replicating via RNA intermediate with reverse transcriptase
+- micp-b01-014: Adult blood culture volume (20-30 mL per set) as critical QA factor for sensitivity
+- micp-b01-015: Aspergillus fumigatus airborne conidia from hospital renovation causing invasive aspergillosis in neutropenia
+- micp-b01-016: Microscopy figure of hookworm egg asking for microcytic hypochromic iron-deficiency anemia
+- micp-b01-017: Acanthamoeba castellanii keratitis in soft contact lens wearer rinsing with tap water
+- micp-b01-018: Long-term viral culture storage (>48-72 h) at -70C rather than -20C
+- micp-b01-019: Chart table identifying Aeromonas hydrophila (beta-hemolytic, TCBS-, CIN bull's-eye, 0% NaCl+)
+- micp-b01-020: Hektoen Enteric agar colony appearance of Shigella (blue-green, no black center) vs E. coli (salmon-pink/orange)
