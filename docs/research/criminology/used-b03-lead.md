@@ -1,0 +1,22 @@
+# Mock Board 3 LEAD ideas used (one line per item)
+
+- lead-b03-001: proportionate recruitment of soldiers from provinces and cities
+- lead-b03-002: deportation arrest on the Commissioner's warrant
+- lead-b03-003: directing element: daily instructions to team
+- lead-b03-004: comparing measured response time against the target
+- lead-b03-005: unrealistic standard: revise it rather than punish
+- lead-b03-006: analysis paralysis in a committee
+- lead-b03-007: policy: symbols express sovereignty and solidarity
+- lead-b03-008: anthem at ceremonies in original lyrics and march tempo
+- lead-b03-009: PCG inspects merchant ships
+- lead-b03-010: delay shorter than response time
+- lead-b03-011: problem triangle: weak place manager at repeat bar
+- lead-b03-012: point-in-polygon counts converted to rates for barangays
+- lead-b03-013: flag may not be displayed under a picture
+- lead-b03-014: flag as vehicle pennant prohibited
+- lead-b03-015: elongated standard deviational ellipse: direction of spread
+- lead-b03-016: add pedestrian and vendor activity to watch a blind corner
+- lead-b03-017: coercive compliance fades without surveillance: use expert and referent power
+- lead-b03-018: before-after evaluation with a control footbridge
+- lead-b03-019: lawyer visit to arrested person at any hour
+- lead-b03-020: SMART objectives criteria
