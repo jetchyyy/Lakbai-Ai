@@ -80,3 +80,23 @@
 - crim-b01-078: no handcuffs on a calm child
 - crim-b01-079: battered woman syndrome effect
 - crim-b01-080: store burglarized twice
+- crim-b01-081: choosing a theoretical framework for a high-delinquency district
+- crim-b01-082: domestic call: escort and remove belongings
+- crim-b01-083: picking the community risk factor from a survey
+- crim-b01-084: help desk favors acquaintance over vendor
+- crim-b01-085: neglected parking building: maintenance
+- crim-b01-086: after surrender: processing and debriefing venue
+- crim-b01-087: edge between village and market
+- crim-b01-088: gendered pathways of girls
+- crim-b01-089: grounded theory for desistance
+- crim-b01-090: crime rate per 100,000
+- crim-b01-091: diversion for victimless offense
+- crim-b01-092: child and parents refuse diversion
+- crim-b01-093: dangerous intoxication in custody
+- crim-b01-094: court-level diversion before arraignment
+- crim-b01-095: benefactor asks to soften findings
+- crim-b01-096: pilot test internal consistency
+- crim-b01-097: school decline before joining peers
+- crim-b01-098: unconditional positive regard
+- crim-b01-099: IQ works through school performance
+- crim-b01-100: qualitative research described
