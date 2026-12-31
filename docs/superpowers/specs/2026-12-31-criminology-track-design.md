@@ -134,5 +134,5 @@ Agents: at most 10 for the whole job, medium effort, below Opus: 1 for research,
 | Board 2, Day 2 (`CDIN`, `FSCI`), 200, 14 drawings | 2026-12-31 | blind check: 200 of 200 agreed, 15 items changed; `fsci-b02-005` rewritten and `fsci-b02-066` restored by the orchestrator |
 | Board 2, Day 3 (`CRIM`, `CORA`), 200 | 2026-12-31 | 2026-12-31: blind picks agreed on 199 of 200, key right on the miss; 15 changed, 2 of those rewritten again by the orchestrator |
 | Board 3, Day 1 (`CLAJ`, `LEAD`), 200 | 2026-12-31 | 2026-12-31: blind picks agreed on 200 of 200; the orchestrator changed 4 before and 5 after the check |
-| Board 3, Day 2 (`CDIN`, `FSCI`) | being written | |
-| Board 3, Day 3 (`CRIM`, `CORA`) | | |
+| Board 3, Day 2 (`CDIN`, `FSCI`), 200 | 2026-12-31 | being checked |
+| Board 3, Day 3 (`CRIM`, `CORA`) | being written | |

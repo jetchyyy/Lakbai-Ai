@@ -1040,3 +1040,6 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-CIVPRO-7-4** [C] Verification attests allegations true from personal knowledge or authentic documents, no harassment or delay, evidentiary support. 2019 Rules of Civil Procedure, Rule 7, Sec. 4.
 - **B3-ROC-130-29** [C] A party's rights are not prejudiced by another's act, declaration or omission, save as the Rules provide. Rule 130, Sec. 29.
 - **B3-EV-22b** [C] Standards for comparison: admitted or treated as genuine by the party against whom offered, or proved genuine to the judge. Rule 132, Sec. 22.
+- **EV-PRIVIES** [C] A former owner's act or declaration about the property, made while holding title, is evidence against one who derives title from him or her. Rule 130, Sec. 32.
+- **EV-SIMILAR** [C] Similar acts do not prove one did the same thing at another time, but may prove intent, knowledge, identity, plan, system, scheme, habit and the like. Rule 130, Sec. 35.
+- **TIP-ATTEMPT-CHILD** [C] Attempted trafficking includes facilitating the travel of a child alone to a foreign country without valid reason and without DSWD clearance or a parent's written permit. RA 9208, Sec. 4-A (RA 10364). RA 11862 (read 2026-12-31) does not amend Secs. 4-A or 12.

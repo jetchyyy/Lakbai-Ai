@@ -8,7 +8,7 @@
 - cdin-b03-006: ketamine dissociative effects
 - cdin-b03-007: approach lane and path for a left turn
 - cdin-b03-008: paper bags over a decedent's hands before transport
-- cdin-b03-009: offer of compromise as implied admission in a criminal case
+- cdin-b03-009: admission by a former owner while holding title binds the buyer (privies)
 - cdin-b03-010: civil liability under state of necessity
 - cdin-b03-011: agency rule not filed with UP Law Center cannot yet bind
 - cdin-b03-012: source motives: vanity versus repentance
@@ -37,7 +37,7 @@
 - cdin-b03-035: pre-discharge alarm for gas flooding systems
 - cdin-b03-036: elevator shaft chimney effect
 - cdin-b03-037: LTO deputizing other enforcers for drunk driving law
-- cdin-b03-038: requirements for conviction on circumstantial evidence
+- cdin-b03-038: similar acts may show identity or plan, not mere tendency (Sec. 35)
 - cdin-b03-039: source directing the investigation
 - cdin-b03-040: psychedelic effects from a plant product
 - cdin-b03-041: alumnus concealing hazing evidence afterwards
@@ -68,7 +68,7 @@
 - cdin-b03-066: cyber-squatting versus other data offenses
 - cdin-b03-067: disposal of the representative sample after judgment
 - cdin-b03-068: owner's defense against confiscating a burned building
-- cdin-b03-069: withdrawn plea of guilty is inadmissible
+- cdin-b03-069: confession to an offense necessarily included in the charge (Sec. 34)
 - cdin-b03-070: defining illegal interception
 - cdin-b03-071: notice and challenge after interception
 - cdin-b03-072: lab result must be certified under oath
@@ -83,7 +83,7 @@
 - cdin-b03-081: what a verification attests
 - cdin-b03-082: naming an accused by nickname when the true name is unknown
 - cdin-b03-083: officer who fails to testify in a drug case
-- cdin-b03-084: trafficked person not punished for acts caused by trafficking
+- cdin-b03-084: attempted trafficking: facilitating travel of a child alone without DSWD clearance or parental permit
 - cdin-b03-085: red flag on a projecting load
 - cdin-b03-086: interviewing first-in firefighters
 - cdin-b03-087: receipt when the searched house is empty
