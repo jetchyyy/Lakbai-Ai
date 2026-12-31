@@ -92,6 +92,22 @@ def hema_156():
     return plt_oif * factor
 
 
+def hema_162():
+    wbc, segs, bands = 6.5, 52, 8
+    return wbc * (segs + bands) / 100
+
+
+def hema_163():
+    wbc, lymphs = 12.0, 65
+    return wbc * lymphs / 100
+
+
+def hema_164():
+    mcv, rbc = 64.0, 5.60
+    return mcv / rbc
+
+
+
 
 
 

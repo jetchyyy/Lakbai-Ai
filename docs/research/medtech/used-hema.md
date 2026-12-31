@@ -160,3 +160,23 @@
 - hema-158: Chart figure — megaloblastic anemia pancytopenia, high MCV, hypersegmented neutrophils
 - hema-159: Saline wet prep dispersing rouleaux stacks while true agglutinates persist
 - hema-160: Congenital Pelger-Huet anomaly vs acquired pseudo-Pelger-Huet in MDS
+- hema-161: Microscopy figure — sickle cell (drepanocyte) in vaso-occlusive crisis
+- hema-162: Absolute neutrophil count (ANC) calculation including segs + bands
+- hema-163: Absolute lymphocyte count (ALC) calculation
+- hema-164: Mentzer index (MCV/RBC) calculation favoring thalassemia trait (<13)
+- hema-165: Bimodal RBC volume histogram in transfused iron deficiency anemia
+- hema-166: Platelet histogram failing to return to baseline at 20 fL (giant platelets/microcytes)
+- hema-167: Chart figure — beta-thalassemia minor CBC (low MCV, high-normal RBC, normal RDW)
+- hema-168: Chart figure — thrombotic microangiopathy (TTP/HUS: schistocytes, low plt, DAT-)
+- hema-169: Direct antiglobulin test (DAT) distinguishing warm AIHA from hereditary spherocytosis
+- hema-170: Reactive Downey type II lymphocytes vs ALL lymphoblasts
+- hema-171: Polycythemia vera (low EPO, JAK2+, panmyelosis) vs secondary erythrocytosis (high EPO)
+- hema-172: Initial anemia work-up (CBC with indices, reticulocyte count, peripheral smear)
+- hema-173: Delaying quantitative G6PD assay after acute hemolytic crisis due to reticulocyte elevation
+- hema-174: Intravascular hemolysis panel (undetectable haptoglobin, hemoglobinuria, hemosiderinuria)
+- hema-175: Alpha-thalassemia trait (normal Hb A2) vs beta-thalassemia minor (elevated Hb A2)
+- hema-176: Elevated methylmalonic acid (MMA) + homocysteine confirming vitamin B12 deficiency
+- hema-177: Aplastic anemia (pancytopenia, reticulocytopenia, hypocellular fatty marrow)
+- hema-178: Sideroblastic anemia (dimorphic smear, Pappenheimer bodies, >=15% ring sideroblasts)
+- hema-179: Acute leukemia work-up (marrow blasts, flow cytometry, cytogenetics/molecular)
+- hema-180: EBV infectious mononucleosis (>=50% lymphs, >=10% Downey cells, positive heterophile)
