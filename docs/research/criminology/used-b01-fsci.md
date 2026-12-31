@@ -40,3 +40,23 @@
 - fsci-b01-038: overall views taken at eye level from several sides
 - fsci-b01-039: false negative definition
 - fsci-b01-040: drawing: suppression in breathing
+- fsci-b01-041: drawing: reactions on every question do not support an opinion
+- fsci-b01-042: open one stop to correct one stop of underexposure
+- fsci-b01-043: bleach for a blood spill
+- fsci-b01-044: polygraph accuracy above chance but imperfect
+- fsci-b01-045: drawing: propellant powder of a cartridge
+- fsci-b01-046: number of primary classification combinations
+- fsci-b01-047: no plastic packaging for firearms
+- fsci-b01-048: low color temperature is reddish
+- fsci-b01-049: drawing: whorl on the left thumb contribution to primary
+- fsci-b01-050: drawing: left index loop opening right is radial
+- fsci-b01-051: single flash cannot light the far end of a long room
+- fsci-b01-052: drawing: blood pressure baseline rise
+- fsci-b01-053: patching a stroke in a simulated signature
+- fsci-b01-054: compelled blood sample is not self-incrimination
+- fsci-b01-055: weight of expert testimony
+- fsci-b01-056: ancient document age
+- fsci-b01-057: drawing: the rim gripped by the extractor
+- fsci-b01-058: drawing: exclusion by number of lands
+- fsci-b01-059: drawing: double loop whorl type
+- fsci-b01-060: red filter darkens blue sky in black and white
