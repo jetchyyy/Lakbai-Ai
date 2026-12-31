@@ -1,0 +1,28 @@
+# CDIN ideas already used (one line per item)
+
+- cdin-001 three-fold aim of investigation
+- cdin-002 cardinal point 'how'
+- cdin-003 instrumentation as a tool
+- cdin-004 modus operandi file as information tool
+- cdin-005 phase I means of identifying
+- cdin-006 phase III proving guilt: corpus delicti/association
+- cdin-007 associative evidence concept
+- cdin-008 principle: purpose of investigator's notebook
+- cdin-009 intelligence vs raw information
+- cdin-010 principle need-to-know
+- cdin-011 analyzing: which tool is failing (interview vs instrumentation vs info)
+- cdin-012 analyzing: entrapment vs instigation
+- cdin-013 analyzing: separate blotter for CICL/VAWC vs ordinary
+- cdin-014 surveillance type: stakeout
+- cdin-015 close surveillance choice
+- cdin-016 surveillance log purpose
+- cdin-017 walk-in informant handling
+- cdin-018 intelligence cycle: dissemination step
+- cdin-019 admiralty rating applied B-2 style
+- cdin-020 classification: Top Secret level
+- cdin-021 classification not used for non-security embarrassment
+- cdin-022 loose vs close combined decision
+- cdin-023 ABC method advantage
+- cdin-024 informant: unreliable source but corroborated detail
+- cdin-025 wiretap idea: informant records talk
+- cdin-026 classification/communication of secret: transmission
