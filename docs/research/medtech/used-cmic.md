@@ -1,0 +1,122 @@
+# Used ideas: CMIC (Clinical Microscopy)
+
+- cmic-001: Proximal convoluted tubule obligatory reabsorption of glucose, amino acids, 65% water/Na
+- cmic-002: Glomerular basement membrane negative charge repelling albumin
+- cmic-003: Urea as ~50% of dissolved urine solids
+- cmic-004: Urea and creatinine elevation confirming abdominal drain fluid is urine
+- cmic-005: BSA-corrected creatinine clearance calculation
+- cmic-006: Refractometer specific gravity correction for glucose and protein
+- cmic-007: Urochrome as primary pigment for normal yellow urine
+- cmic-008: Sweet fruity urine odor from ketone bodies in DKA
+- cmic-009: Amorphous phosphates in alkaline urine dissolving in 2% acetic acid without effervescence
+- cmic-010: Refractometer principle (refractive index proportional to dissolved solids)
+- cmic-011: Harmonic oscillation densitometry principle (U-tube resonant frequency)
+- cmic-012: Urinalysis chart — dark amber urine with yellow foam and 3+ bilirubin (conjugated bilirubinuria)
+- cmic-013: Urinometer calibration bias correction in distilled water
+- cmic-014: Blondheim ammonium sulfate precipitation test distinguishing hemoglobin from myoglobin
+- cmic-015: Urinalysis chart — refractometer SG >1.035 vs strip SG 1.010 from radiographic contrast dye
+- cmic-016: Isosthenuria (fixed SG 1.010) across serial specimens indicating loss of tubular concentrating/diluting ability
+- cmic-017: Protein reagent strip pad principle (protein error of indicators at pH 3.0)
+- cmic-018: Glucose reagent strip pad principle (glucose oxidase-peroxidase double sequential reaction)
+- cmic-019: Ketone nitroprusside pad failing to detect beta-hydroxybutyric acid
+- cmic-020: Negative nitrite pad with Gram-positive cystitis lacking nitrate reductase
+- cmic-021: Speckled blood pad pattern from intact RBCs lysing on pad
+- cmic-022: Prehepatic hemolytic jaundice (negative urine bilirubin, markedly elevated urobilinogen)
+- cmic-023: Chart — Neonatal galactosemia (negative glucose oxidase, positive Clinitest copper reduction)
+- cmic-024: Chart — Bence Jones proteinuria (trace strip protein vs 3+ SSA precipitation)
+- cmic-025: Ascorbic acid causing false-negative blood and glucose on reagent strip
+- cmic-026: Highly alkaline urine pH 9.0 causing false-positive strip protein with negative SSA
+- cmic-027: Ictotest confirmatory tablet when phenazopyridine masks reagent strip bilirubin pad
+- cmic-028: Fresh light-protected urine required after room-temp light exposure oxidizes bilirubin/urobilinogen
+- cmic-029: Microscopy — Cystine hexagonal crystal in acidic urine (cystinuria)
+- cmic-030: Microscopy — Triple phosphate coffin-lid crystal in alkaline urine soluble in acetic acid
+- cmic-031: Microscopy — Leucine yellow-brown radial spheroid crystal in hepatic failure
+- cmic-032: Microscopy — Waxy cast (high refractive index, blunt ends, cracks, extreme stasis)
+- cmic-033: Microscopy — RBC cast in post-streptococcal glomerulonephritis
+- cmic-034: Microscopy — Fatty cast in nephrotic syndrome (Maltese cross, 4+ proteinuria)
+- cmic-035: Starch granules polarizing as Maltese cross without Sudan III lipid staining
+- cmic-036: Diaper/cotton fibers (flat, dark edges, birefringent) vs waxy casts
+- cmic-037: Sternheimer-Malbin supravital stain (crystal violet + safranin O) for urine sediment
+- cmic-038: Prussian blue stain confirming hemosiderin granules in renal tubular epithelial cells
+- cmic-039: Positive leukocyte esterase with 0-1 WBCs/hpf due to lysis in hypotonic alkaline urine
+- cmic-040: Yeast cells mimicking RBCs (blood negative, insoluble in 2% acetic acid, budding)
+- cmic-041: Positive nitrite + bacteria with negative LE from room-temp bacterial overgrowth
+- cmic-042: Post-marathon hyaline/finely granular casts -> repeat rested first-morning specimen
+- cmic-043: Chart — pH 8.5, nitrite+, LE 2+, triple phosphate/ammonium biurate (Proteus urease)
+- cmic-044: 12-hour Addis cast count calculation
+- cmic-045: Calcium oxalate/phosphate as ~75% of renal calculi (radio-opaque)
+- cmic-046: Staghorn calculi (struvite/triple phosphate) from urease-producing UTI
+- cmic-047: WBC casts localizing UTI to renal parenchyma (acute pyelonephritis vs cystitis)
+- cmic-048: Aminoglycoside-induced acute tubular necrosis (RTE cells, RTE casts, muddy brown casts)
+- cmic-049: Ferric chloride test for PKU (permanent blue-green color)
+- cmic-050: Brand's cyanide-nitroprusside test for cystinuria (red-purple color)
+- cmic-051: Pale, bulky, greasy, floating stools indicating steatorrhea/malabsorption
+- cmic-052: Melena from upper GI bleeding (gastric acid/bacteria converting Hb to hematin)
+- cmic-053: gFOBT dietary restriction (red meat myoglobin and plant peroxidases cause false positives)
+- cmic-054: Apt test (1% NaOH turns maternal HbA yellow-brown; fetal HbF stays pink)
+- cmic-055: Heated acetic acid + Sudan III showing split fats (intestinal malabsorption vs pancreatic)
+- cmic-056: Methylene blue fecal leukocytes indicating invasive bacterial diarrhea
+- cmic-057: CSF uniform blood, no clot, xanthochromic supernatant indicating subarachnoid hemorrhage
+- cmic-058: CSF web-like pellicle after 4C refrigeration in tuberculous meningitis
+- cmic-059: Paired blood glucose 30-60 min before LP for slow CSF glucose equilibration
+- cmic-060: CSF oligoclonal IgG bands absent from serum in multiple sclerosis
+- cmic-061: CSF lactate >35 mg/dL supporting bacterial/TB/fungal meningitis independent of blood lactate
+- cmic-062: CSF WBC hemocytometer calculation (1:2 dilution, 10 squares)
+- cmic-063: India ink CSF wet mount clear halo around budding yeast (Cryptococcus neoformans)
+- cmic-064: Chart — CSF panel (WBC 1,850, 88% PMN, glucose 18, protein 240, lactate 48 -> bacterial meningitis)
+- cmic-065: Delayed semen liquefaction (>60 min) indicating prostatic proteolytic enzyme deficiency
+- cmic-066: WHO 6th ed. low semen volume (<1.4 mL), acidic pH (<7.2), absent fructose -> ejaculatory duct obstruction
+- cmic-067: Resorcinol test for seminal fructose assessing seminal vesicle function
+- cmic-068: Neutral alpha-glucosidase in seminal plasma assessing epididymal patency
+- cmic-069: MAR test >=50% motile sperm coated indicating antisperm antibodies
+- cmic-070: Sperm concentration hemocytometer calculation (1:20 dilution, 0.02 uL)
+- cmic-071: Eosin-nigrosin vitality stain (unstained = viable intact membrane; WHO 6th ed. >=54%)
+- cmic-072: Endtz ortho-toluidine peroxidase stain distinguishing WBCs from immature germ cells
+- cmic-073: Chart — Semen WHO 6th ed. asthenozoospermia (18% motility) with intact vitality (72%)
+- cmic-074: Dark green amniotic fluid indicating meconium passage / fetal distress
+- cmic-075: Light exposure falsely decreasing amniotic fluid bilirubin delta A450
+- cmic-076: Phosphatidylglycerol (PG) remaining reliable in blood/meconium-contaminated amniotic fluid
+- cmic-077: Fern test on vaginal fluid confirming ruptured membranes (amniotic fluid)
+- cmic-078: Friable synovial mucin clot (Ropes test) indicating hyaluronate depolymerization in inflammatory/septic arthritis
+- cmic-079: Serum-synovial glucose difference >40 mg/dL supporting septic arthritis
+- cmic-080: Polarized synovial microscopy (needle-shaped negatively birefringent MSU crystals in gout)
+- cmic-081: Ragocytes (RA cells) — neutrophils with phagocytized immune complexes in rheumatoid arthritis
+- cmic-082: Chylous pleural effusion (milky after centrifugation, TG >110 mg/dL, chylomicrons, Sudan III+)
+- cmic-083: Hemothorax vs traumatic thoracentesis (pleural Hct >50% of peripheral blood Hct)
+- cmic-084: Light's criteria transudate (meets none of the three exudate criteria)
+- cmic-085: Serum-ascites albumin gradient (SAAG >=1.1 g/dL) indicating portal hypertension
+- cmic-086: Chart — Pleural fluid Light's criteria exudate + low pH 7.10 + low glucose 35 (empyema)
+- cmic-087: Adenocarcinoma morulae (high N:C, nuclear molding) vs reactive mesothelial cells
+- cmic-088: Pleural fluid eosinophilia (>=10%) from air or blood in pleural space (pneumo/hemothorax)
+- cmic-089: Midstream clean-catch urine collection instructions (front-to-back, discard initial stream)
+- cmic-090: 24-hour urine collection timing (discard start void, save all through end void)
+- cmic-091: First-morning urine specimen optimal for orthostatic proteinuria, hCG, and casts
+- cmic-092: 2:00-4:00 PM afternoon urine specimen optimal for urobilinogen peak
+- cmic-093: Boric acid (gray-top) preservative for urine culture transport at room temperature
+- cmic-094: 6N HCl acidification (<pH 3.0) + refrigeration for 24-hour catecholamines/VMA
+- cmic-095: Three-tube CSF distribution (Tube 3 to hematology for cell count/differential)
+- cmic-096: Avoiding powdered EDTA/lithium heparin for synovial crystal exam (crystal artifact)
+- cmic-097: Immediate CSF cell count (lysis) and avoiding refrigeration for cold-sensitive Neisseria/Haemophilus
+- cmic-098: Refrigeration at 2-8C precipitating amorphous urates/phosphates
+- cmic-099: Equilibrating refrigerated urine to 20-25C before dipstick (slow enzyme kinetics if cold)
+- cmic-100: Semen off-site transport at 20-37C delivered within 1 hour
+- cmic-101: Rejecting urine with label on lid only and mismatched hospital number
+- cmic-102: Rejecting urine contaminated with fecal material and toilet tissue
+- cmic-103: Phase-contrast microscopy for unstained hyaline casts, mucus, Trichomonas
+- cmic-104: Polarized light microscopy with red compensator for oval fat bodies and synovial crystals
+- cmic-105: Dark-field microscopy principle (opaque stop, scattered light) for spirochetes
+- cmic-106: Automated reagent strip reader principle (reflectance photometry)
+- cmic-107: Automated sediment fluorescence flow cytometry SSC measuring internal complexity/granularity
+- cmic-108: Cytocentrifuge concentrating small-volume body fluid cells into monolayer
+- cmic-109: Freezing-point depression osmometer preferred over vapor-pressure for volatile alcohols
+- cmic-110: Refractometer QC with distilled water (1.000) and 5% NaCl (1.022)
+- cmic-111: DOH HCWM4 yellow container/liner for infectious urine cups and pipettes
+- cmic-112: Immediate 15-minute eyewash irrigation after 6N HCl eye splash
+- cmic-113: Capped tubes and waiting for complete rotor stop to prevent centrifuge aerosols
+- cmic-114: Biological spill cleanup with 10% bleach (0.5% NaOCl) for 10-15 min and yellow biohazard bag
+- cmic-115: Daily + new-bottle positive/negative liquid QC and room-temp desiccant storage for reagent strips
+- cmic-116: Blotting reagent strip edge to prevent chemical runover between adjacent pads
+- cmic-117: DOH AO 2021-0037 max 3-month equipment-breakdown referral to another DOH-licensed lab
+- cmic-118: Cleaning 100x oil-immersion objective with lens paper and approved lens cleaner (no xylene)
+- cmic-119: Centrifuge preventive maintenance using tachometer for RPM and stopwatch for timer
+- cmic-120: Daily flow-cell rinse and optical background check on automated urine analyzer
