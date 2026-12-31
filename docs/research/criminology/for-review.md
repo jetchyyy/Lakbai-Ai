@@ -122,3 +122,25 @@ Open points on 2026-12-31 for `lead-a`. A licensed examiner should settle these.
 ### Least sure
 
 - lead-048 to 055 (superseded 2013 manual), lead-040 (strategy map order, from a training deck), lead-140 (model version), lead-034 (FM's badge systems; reviewers may not use the term), lead-176 and lead-180 (judgment-type decision items).
+
+## CORA
+
+Open points on 2026-12-31 for `cora-a`. A licensed examiner should settle these.
+
+### Law changes that differ from older reviewers
+
+1. **Probation (RA 10707, 2015):** apply within the appeal period; may apply after a penalty is lowered on appeal; prior-conviction bar is more than six months and one day and/or a fine above ₱1,000; national security (not "security of the State"); discharge totally extinguishes liability; VPAs replace probation aides.
+2. **GCTA:** 20/23/25/30 days (RA 10592), retroactive (De Lima, 2019); convicted PDL including recidivists and heinous-crime convicts may earn it (Guinto, 2024). The December 2024 amended IRR was not opened; its text on study allowance and loyalty for excluded classes is unconfirmed, so no item gives TASTM or loyalty allowance to a heinous-crime convict.
+3. **Parole:** BPP Resolution 24-4-10 (2010) adds reclusion perpetua, terrorism, plunder and transnational crimes to the disqualifications. Older reviewers quote only Act 4103, Sec. 2.
+
+### Weak or secondary sources
+
+- BJMP Comprehensive Operations Manual 2015 and the BJMP TCMP Manual were read from reproductions (bjmp.gov.ph refused). A newer edition may exist.
+- BPP Revised Rules (2002) read from a reproduction; the BPP's 2006 manual and any resolution after 2010 (elderly thresholds of 65 or 70 appear in news) were not opened.
+- PPA pages and the 2016 IRR of PD 968 refused; PPA programs rest on UNAFEI papers. IRR of RA 10575 not opened.
+- Penology history: an open textbook (Wymore and Raber, LibreTexts) and Wikipedia pages (Howard, Panopticon, Maconochie, Crofton, Sykes, Goffman). Clemmer's book was not opened.
+- BuCor Manual 2024 allows a disciplinary cell up to two months, which conflicts with the Mandela Rules' 15-day limit. No item tests a BuCor cell duration.
+
+### Least sure
+
+- cora-022 and cora-025 (BJMP sanctions; reproduction), cora-031 (BuCor classification "on sentence alone"), cora-052 (reading "more than six months and one day"), cora-078 (Indeterminate Sentence computation), cora-090 (scope of Guinto; DOJ/DILG rules after it not opened), cora-092 (immediate release with a lesser included offense is our application of Art. 29), cora-103 and cora-107 (TCMP manual wording).
