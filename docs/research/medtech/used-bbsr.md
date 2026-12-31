@@ -20,3 +20,23 @@
 - bbsr-018: Anti-G mimicking combined anti-D + anti-C reactivity
 - bbsr-019: Invalid high-protein Anti-D with positive Rh control grid
 - bbsr-020: Donor weak D positive at AHG with valid check cells on control grid
+- bbsr-021: Weak D in pregnant patient treated as RhD negative for RhIG unless genotyped (AABB)
+- bbsr-022: Rh phenotyping grid (Dccee -> R0r most probable genotype)
+- bbsr-023: Saline-suspended RBCs in monoclonal Anti-D avoid rouleaux false positives
+- bbsr-024: Invalid weak D negative when check cells (CC) are 0 on Anti-D tube grid
+- bbsr-025: Invalid weak D in positive DAT when Rh control is 3+ at AHG grid
+- bbsr-026: Ficin/papain destroy Duffy (Fya, Fyb) and MNS (M, N, S) antigens
+- bbsr-027: Lewis antigens are plasma glycolipids passively adsorbed onto RBCs
+- bbsr-028: Anti-Jka rapid titer drop and delayed hemolytic transfusion reactions
+- bbsr-029: Anti-K (KEL1) suppresses fetal erythropoiesis in severe HDFN
+- bbsr-030: Autoanti-I in Mycoplasma pneumoniae reacts with adult cells, not cord cells
+- bbsr-031: Biphasic Donath-Landsteiner anti-P binds at 4C and lyses at 37C
+- bbsr-032: Anti-M dosage (stronger with homozygous M+N- than heterozygous M+N+)
+- bbsr-033: Xga X-linked dominant inheritance explains higher frequency in females
+- bbsr-034: Cromer blood group antigens reside on DAF (CD55); null is Inab
+- bbsr-035: AABB donor hemoglobin/hematocrit cutoffs (female 12.5 g/dL, male 13.0 g/dL)
+- bbsr-036: RA 7719 requires healthy voluntary non-remunerated donors only
+- bbsr-037: AABB 8-week (56-day) minimum interval between whole blood donations
+- bbsr-038: AABB 1-month deferral after finasteride (Proscar)
+- bbsr-039: RA 11166 donor deferral, notification, counseling, and referral for HIV-reactive blood
+- bbsr-040: Aspirin 48-hour deferral for apheresis platelets but eligible for whole blood RBCs
