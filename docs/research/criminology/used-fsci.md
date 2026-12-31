@@ -80,3 +80,23 @@
 - fsci-078: telephoto compression
 - fsci-079: comparing 28 and 200 at same f-number
 - fsci-080: film speed for enlargement of tire tread
+- fsci-081: compelled blood sample is not testimonial
+- fsci-082: DNA testing order does not admit results
+- fsci-083: unaccredited DNA laboratory
+- fsci-084: what a positive paraffin test shows
+- fsci-085: meaning of a positive color test
+- fsci-086: what a Takayama test shows
+- fsci-087: test for human origin after positive presumptive
+- fsci-088: confirm a positive drug screen
+- fsci-089: packing wet bloody clothing
+- fsci-090: storing liquid whole blood
+- fsci-091: purpose of reference samples
+- fsci-092: gunshot residue collection timing
+- fsci-093: naloxone for opioid overdose
+- fsci-094: atropine for organophosphate
+- fsci-095: hydroxocobalamin for smoke cyanide
+- fsci-096: fomepizole for methanol
+- fsci-097: outline of a sound laboratory report
+- fsci-098: wording a presumptive-only result
+- fsci-099: disposal of used needle
+- fsci-100: universal precautions
