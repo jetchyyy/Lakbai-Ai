@@ -80,3 +80,23 @@
 - bbsr-078: Septic transfusion reaction from bacterially contaminated platelets
 - bbsr-079: Platelets stored at 20-24C carry highest bacterial TTI risk
 - bbsr-080: Nucleic acid testing (NAT) narrows TTI infectious window period
+- bbsr-081: Leukoreduction prevents CMV by removing latently infected WBCs
+- bbsr-082: IgG is the only immunoglobulin class crossing placenta to cause HDFN
+- bbsr-083: Routine RhIG at 28 weeks gestation and within 72 hours postpartum
+- bbsr-084: Severe RhD HDFN uncommon in first pregnancy (primary sensitization at delivery)
+- bbsr-085: ABO HDFN in firstborn Group A infant of Group O mother with spherocytes
+- bbsr-086: RhD HDFN (strong DAT, reticulocytosis, nRBCs) vs ABO HDFN
+- bbsr-087: Kleihauer-Betke RhIG vial calculation (60 mL / 30 = 2 + 1 = 3 vials)
+- bbsr-088: Cord blood DAT and eluate grid (anti-A,B reacting with A1 and B cells only)
+- bbsr-089: Methyldopa drug-independent autoantibody mechanism
+- bbsr-090: Penicillin hapten mechanism tested with penicillin-coated RBCs
+- bbsr-091: Warm AIHA profile (IgG at 37C/AHG, DAT IgG +/- C3d)
+- bbsr-092: Cold agglutinin disease DAT positive for C3d only (IgM dissociates at 37C)
+- bbsr-093: AABB criteria for immediate-spin/electronic crossmatch
+- bbsr-094: Major AHG crossmatch grid (Donor 1 compatible, Donor 2 IS, Donor 3 AHG)
+- bbsr-095: AABB 3-day (72-hour) specimen validity for recently transfused/pregnant patients
+- bbsr-096: Major crossmatch (patient serum + donor RBCs) vs minor crossmatch
+- bbsr-097: Hemolysis in crossmatch tube graded as incompatible
+- bbsr-098: First step for unexpected IS crossmatch incompatibility (re-verify ABO)
+- bbsr-099: Donor unit with positive DAT causing false-incompatible AHG crossmatch grid
+- bbsr-100: Warm autoadsorption to unmask underlying alloantibodies in WAIHA
