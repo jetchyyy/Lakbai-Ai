@@ -40,3 +40,23 @@
 - cora-b03-038: regional director appoints jail officer I, CSC attests
 - cora-b03-039: malingering: less serious violation, six months
 - cora-b03-040: staff in direct contact should not be routinely armed
+- cora-b03-041: one-escape PDL may be medium security after five years
+- cora-b03-042: penalty for officer violating RA 10592
+- cora-b03-043: released accused absent without cause may be rearrested motu proprio
+- cora-b03-044: certified mental disorder bars parole under 2002 rules
+- cora-b03-045: attrition by non-promotion after ten years
+- cora-b03-046: attrition by demotion after two years without commensurate post
+- cora-b03-047: reality therapy developed by Glasser
+- cora-b03-048: non-appealing co-accused may apply with certified copy of judgment
+- cora-b03-049: inefficiency attrition with 22 years: retired not separated
+- cora-b03-050: officer retirable within six months cannot be appointed Chief
+- cora-b03-051: recognizance indigency certified by social welfare office head
+- cora-b03-052: transfer of mentally ill PDL: health director, Director General, court informed
+- cora-b03-053: probation available for a fine-only sentence
+- cora-b03-054: San Ramon established 1870 by royal decree
+- cora-b03-055: token economy described
+- cora-b03-056: height waiver for cultural community applicants
+- cora-b03-057: arrested probationer may be admitted to bail pending violation hearing
+- cora-b03-058: TESDA course is category 2 study
+- cora-b03-059: savings withdrawal for family needs with Superintendent approval
+- cora-b03-060: GCTA computation across year 10 to 11: 660 days
