@@ -70,3 +70,33 @@
 - crim-068: safety duties to victim
 - crim-069: witness confidentiality
 - crim-070: intoxication is no defense
+- crim-071: client definition
+- crim-072: private dealings covered
+- crim-073: conflict of interest
+- crim-074: misrepresentation of experience
+- crim-075: protect profession from unqualified
+- crim-076: law enforcement codes complement
+- crim-077: colleague disrespect
+- crim-078: life-long learning
+- crim-079: forensic truth over pressure
+- crim-080: plagiarism by author
+- crim-081: oath: Constitution first
+- crim-082: oath: voluntary without reservation
+- crim-083: academe impartiality
+- crim-084: humane treatment of PDL
+- crim-085: client confidentiality
+- crim-086: reasonable fees
+- crim-087: no delegation to non-criminologist
+- crim-088: expired PIC
+- crim-089: abetting illegal practice
+- crim-090: misleading advertising
+- crim-091: use of another's card
+- crim-092: Chapter IV violations grave
+- crim-093: confidentiality vs fairness
+- crim-094: comparing Chapter IV and other violations
+- crim-095: UNCC force limit
+- crim-096: presumption of innocence in UDHR
+- crim-097: superior orders no defense to torture
+- crim-098: medical attention in custody
+- crim-099: confidentiality of police information
+- crim-100: refusing bribe and reporting
