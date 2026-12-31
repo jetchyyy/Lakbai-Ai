@@ -14,7 +14,7 @@ from engineering import SUBJECTS
 
 RESEARCH = Path(__file__).resolve().parent.parent / 'docs/research'
 EXTRA = ('competency', 'bloom')
-# PRC Board of Psychology Resolution No. 02, s. 2023.
+# PRC Board of Psychology Resolution No. 02, s. 2023; used for criminology too (its table gives Bloom levels only).
 DIFFICULTY = {'remembering': 'easy', 'understanding': 'easy', 'applying': 'medium', 'analyzing': 'hard', 'evaluating': 'hard', 'creating': 'hard'}
 
 

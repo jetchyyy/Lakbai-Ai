@@ -77,9 +77,11 @@ Ethics (Res. No. 06, s. 2025): Code of Ethics chapters 1-2, 2 items; chapter 3, 
 About half of every paper is "applying": short cases, not plain recall. The annex contradicts itself in places, so use the competency rows and not the headers:
 
 - `CORA`'s header repeats `LEAD`'s numbers. Its topic rows give 10 / 20 / 50 / 10 / 10 (remember, understand, apply, analyze, evaluate).
-- `FSCI`'s header and total row disagree (17/13/50/14/5/1 against 9/21/51/16/2/1).
+- `FSCI`'s header (17/13/50/14/5/1) is wrong. Its rows add up to its total row, 9/21/51/16/2/1.
 - `LEAD`'s total row says 20%; its weight is 15%.
 - `CRIM`'s total row is older than the 2025 Ethics change.
+
+The full table, by competency and Bloom level, is in `blueprint.json`. It was read from the PDF by script, and every row was checked to add up. Our topics group PRC's competencies: `topics.json`.
 
 ## 7. Law that may have moved since the blueprint
 

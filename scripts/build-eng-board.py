@@ -23,7 +23,7 @@ ROOT = Path(os.environ.get('CONTENT_ROOT') or SCRIPTS.parent)
 board = int(sys.argv[1])
 track = sys.argv[2] if len(sys.argv) > 2 else 'civil'
 if not track_papers(track):
-    sys.exit('track must be civil, ree, rme, mech, phle, cse or pmle')
+    sys.exit('track must be civil, ree, rme, mech, phle, cse, pmle or crim')
 tag = f'b{board:02d}'
 parts = ROOT / f'src/data/mockBoards/{track}/parts'
 papers, failed = {}, False
