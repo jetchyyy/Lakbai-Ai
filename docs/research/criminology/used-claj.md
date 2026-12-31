@@ -235,3 +235,18 @@
 - claj-233 cross-examination right of confrontation
 - claj-234 testify subject to cross-examination; choosing to testify
 - claj-235 informed of charge: cannot convict of unalleged qualifying
+- claj-236 bail definition and forms
+- claj-237 plea: refusal → not guilty entered
+- claj-238 state witness discharge operates as acquittal
+- claj-239 bail as matter of right: first-level conviction
+- claj-240 bail capital: evidence strong; prosecution burden
+- claj-241 release when detention equals maximum
+- claj-242 no bail after final judgment
+- claj-243 plea of guilty to capital offense: searching inquiry and prosecution proof
+- claj-244 continuous trial arraignment schedule detained
+- claj-245 pre-trial agreements signed by accused and counsel
+- claj-246 order of examination
+- claj-247 leading questions: hostile witness
+- claj-248 impeachment by prior inconsistent statement foundation
+- claj-249 child witness competency presumption
+- claj-250 child witness: live-link / leading questions allowed
