@@ -79,3 +79,20 @@
 - cora-077: ISL for special laws
 - cora-078: ISL computation with prision mayor
 - cora-079: certificate of final release and discharge
+- cora-080: GCTA first two years: 20 days
+- cora-081: loyalty allowance for staying
+- cora-082: granted allowances are not revoked
+- cora-083: full versus four fifths credit
+- cora-084: partial versus total extinction: conditional pardon
+- cora-085: release when detention equals maximum
+- cora-086: prescription of arresto mayor penalty
+- cora-087: computation: four fifths of 300 days
+- cora-088: computation: first-year GCTA plus study
+- cora-089: computation: loyalty one fifth versus two fifths
+- cora-090: recidivist convict may earn GCTA after Guinto
+- cora-091: retroactivity of RA 10592
+- cora-092: heinous charge: no immediate release
+- cora-093: revoking granted allowances
+- cora-094: served sentence but pending case
+- cora-095: bracket method for GCTA
+- cora-096: month-by-month grant
