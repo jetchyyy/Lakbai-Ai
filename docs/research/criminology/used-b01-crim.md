@@ -60,3 +60,23 @@
 - crim-b01-058: crediting an absent colleague's method
 - crim-b01-059: uncited paraphrase is plagiarism
 - crim-b01-060: temporary permit length
+- crim-b01-061: moral entrepreneurs
+- crim-b01-062: no device found: police inform, do not order evacuation
+- crim-b01-063: sampling interval computation
+- crim-b01-064: less grave penalty for Chapter III violation
+- crim-b01-065: aggressor injured in self-defense: solely guilty victim
+- crim-b01-066: unequal care between two clients
+- crim-b01-067: horizon scanning under Predict
+- crim-b01-068: officer favors mayor's supporters
+- crim-b01-069: doubt on age resolved for the child
+- crim-b01-070: longitudinal design recognized
+- crim-b01-071: situational offender: hospital bill
+- crim-b01-072: neglected versus dependent child
+- crim-b01-073: criminaloid case
+- crim-b01-074: what an adoption study can suggest
+- crim-b01-075: ethnography versus other qualitative designs
+- crim-b01-076: sextortion advice to an adult
+- crim-b01-077: cautious resident of high-crime block
+- crim-b01-078: no handcuffs on a calm child
+- crim-b01-079: battered woman syndrome effect
+- crim-b01-080: store burglarized twice
