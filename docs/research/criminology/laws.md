@@ -652,7 +652,7 @@ Added sources (`LP` = https://lawphil.net; rows giving only a law are at the RA 
 - **PNP-IAS** [C] Internal Affairs Service: inspections and audits, investigates complaints, summary hearings; investigates on its own motion firearm discharge, death, serious injury or human rights violation in an operation, lost or tampered evidence in police custody, serious injury of a suspect in custody, and violation of rules of engagement. RA 8551, Sec. 39. Headed by a civilian Inspector General (Sec. 40).
 - **PNP-PLEB** [C] People's Law Enforcement Board: created by the city or municipal sanggunian; central receiving entity for citizen complaints; refers within three days. RA 8551, Sec. 66.
 - **PNP-DISC** [C] Citizen's complaints go to the Chief of Police (penalty up to 15 days), the mayor (16 to 30 days) or the PLEB (over 30 days or dismissal). RA 6975, Sec. 41, as amended by RA 8551, Sec. 52.
-- **PNP-ACADEMY** [C] RA 11279/11280 transfer of the PNPA and police training to the PNP: listed only from the lawphil index, text not opened **[?]**.
+- **PNP-ACADEMY** [?] RA 11279/11280 transfer of the PNPA and police training to the PNP: listed only from the lawphil index, text not opened.
 
 ### BFP, PCG, BI, NBI, PDEA
 - **BFP-POW** [C] Prevent and suppress destructive fires (buildings, forests, land vehicles, docked ships, petroleum installations, plane crashes and others); respond to disasters and emergencies including rescue, medical and HAZMAT/CBRN; enforce the Fire Code; fire safety evaluation clearance before a building permit; investigate all causes of fires and file complaints with the prosecutor; training, fire prevention campaigns, fire laboratories. RA 11589, Sec. 3 (2021). BFP is under the DILG.
