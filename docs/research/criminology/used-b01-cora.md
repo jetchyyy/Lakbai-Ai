@@ -60,3 +60,23 @@
 - cora-b01-058: same-name detainees: verify identity
 - cora-b01-059: assistant warden chairs classification board
 - cora-b01-060: re-parole after one fourth of unexpired term
+- cora-b01-061: containment step
+- cora-b01-062: intensive program 16 hours a month
+- cora-b01-063: Tokyo Rules minimum intervention
+- cora-b01-064: investigation report privileged
+- cora-b01-065: confinement in provincial jail bars review
+- cora-b01-066: non-custodial preference for mothers
+- cora-b01-067: who does pre-parole investigation
+- cora-b01-068: restraints as punishment prohibited
+- cora-b01-069: conditional pardonee supervised by PPO
+- cora-b01-070: external relations handles release programs
+- cora-b01-071: release before completing TC phases
+- cora-b01-072: prolonged solitary over fifteen days
+- cora-b01-073: PPA ladder: immersion after primary treatment
+- cora-b01-074: detainee who stayed earns two fifths
+- cora-b01-075: post-incident debrief medical evidence
+- cora-b01-076: sedition excluded from parole
+- cora-b01-077: no double punishment
+- cora-b01-078: first officer hands over to negotiator
+- cora-b01-079: restitution for damaged property
+- cora-b01-080: release help: papers, home, work, clothing
