@@ -60,3 +60,23 @@
 - micp-058: Bacitracin (0.04 U) susceptibility and PYR positivity for Streptococcus pyogenes
 - micp-059: Kovac's reagent for indole production from tryptophan
 - micp-060: TSI K/A H2S+ interpretation (glucose-only fermentation with peptone reversion)
+- micp-061: Staphylococcus saprophyticus novobiocin resistance (<=16 mm) in young female UTI
+- micp-062: Streptococcus agalactiae CAMP-positive and hippurate-positive in neonatal CSF
+- micp-063: Streptococcus pneumoniae optochin-susceptible (>=14 mm) and bile-soluble
+- micp-064: Klebsiella aerogenes (Enterobacter aerogenes) biochemical profile table (LDC+, ODC+, motile, urease-)
+- micp-065: Morganella morganii (PAD+, H2S-, indole+, urease+, citrate-, ODC+)
+- micp-066: Neisseria meningitidis glucose + maltose oxidation in CTA sugars
+- micp-067: Enterococcus faecalis tellurite resistance and pyruvate utilization vs E. faecium
+- micp-068: Haemophilus influenzae requires both X and V factors
+- micp-069: Salmonella enterica serotype Typhi trace H2S, no gas, citrate-negative
+- micp-070: Bacillus cereus motile, beta-hemolytic, lecithinase+, penicillin-resistant
+- micp-071: Bile solubility confirmatory test for borderline optochin-zone S. pneumoniae
+- micp-072: Tube coagulase confirms S. aureus when slide coagulase (clumping factor) is negative
+- micp-073: Stenotrophomonas maltophilia non-fermenter table (oxidase-, maltose+, LDC+, DNase+, 42C-)
+- micp-074: Burkholderia pseudomallei Ashdown agar wrinkled colonies, BSL-3 aerosol risk
+- micp-075: Vibrio parahaemolyticus halophilic (6% NaCl+, 0% NaCl-) green colonies on TCBS
+- micp-076: False-negative oxidase from MacConkey agar due to acid from lactose fermentation
+- micp-077: Shigella sonnei (LDC-, indole-) vs inactive Escherichia coli
+- micp-078: CLSI M100 30-ug cefoxitin disk screen for mecA-mediated MRSA (<=21 mm R)
+- micp-079: CLSI M100 D-zone test for inducible clindamycin resistance
+- micp-080: CLSI M02/M100 Mueller-Hinton agar at 35C in ambient air for 16-18 h
