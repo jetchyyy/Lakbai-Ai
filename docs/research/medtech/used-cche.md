@@ -180,3 +180,23 @@
 - cche-178: Lipase specificity and longer 7-14 day elevation over amylase in pancreatitis
 - cche-179: L-tartrate inhibition of prostatic acid phosphatase
 - cche-180: Zero-order kinetics saturating substrate so velocity is proportional to [E]
+- cche-181: Q10 temperature rule up to 37 C and thermal denaturation above 55 C
+- cche-182: Magnesium (Mg2+) activator requirement for ALP and CK
+- cche-183: Enzyme activity (U/L) calculation from delta A/min and NADH molar absorptivity
+- cche-184: IFCC P-5'-P supplementation in AST/ALT for vitamin B6-deficient patients
+- cche-185: Bowers-McComb IFCC ALP method (pNPP in AMP buffer pH 10.3-10.4 at 405 nm)
+- cche-186: Szasz GGT method using glycylglycine acceptor at 405-410 nm
+- cche-187: Oliver-Rosalki CK method with AMP and Ap5A to inhibit adenylate kinase
+- cche-188: Continuous kinetic monitoring detecting early substrate depletion
+- cche-189: In vitro hemolysis markedly elevating LDH (150x RBC) vs minimal ALT effect
+- cche-190: Cardiac biomarker kinetics plot (CK-MB normalizing by 72h for reinfarction)
+- cche-191: Macroamylasemia (high serum amylase, normal lipase, <1% amylase clearance)
+- cche-192: Exertional rhabdomyolysis (high CK, <2.5% CK-MB index, undetectable TnI)
+- cche-193: Organophosphate poisoning depressing plasma pseudocholinesterase
+- cche-194: ALP isoenzyme heat stability at 56 C (bone most labile, placental/Regan stable)
+- cche-195: Thyroid peroxidase (TPO) catalyzing organification and MIT/DIT coupling
+- cche-196: Thyroxine-binding globulin (TBG) carrying ~70% of circulating T4
+- cche-197: Peripheral 5'-deiodinase converting T4 to high-affinity T3
+- cche-198: Third-generation TSH as sensitive initial screen for primary thyroid disease
+- cche-199: High-dose biotin interference (falsely low TSH, falsely high FT4)
+- cche-200: Pregnancy estrogen increasing TBG and total T4 with normal FT4 and TSH

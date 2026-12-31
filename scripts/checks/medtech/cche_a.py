@@ -127,3 +127,8 @@ def cche_166():
 def cche_170():
     ast, alt = 168.0, 70.0
     return ast / alt
+
+
+def cche_183():
+    da_min, v_tot, v_samp, eps, b = 0.045, 1.10, 0.10, 6.22, 1.0
+    return (da_min * v_tot * 1000.0) / (eps * b * v_samp)
