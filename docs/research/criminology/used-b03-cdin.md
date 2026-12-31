@@ -60,3 +60,23 @@
 - cdin-b03-058: environmental judgment executory pending appeal
 - cdin-b03-059: private person arrest without stating the cause
 - cdin-b03-060: non-member bystander presumption at hazing
+- cdin-b03-061: meaning of an extinguisher's numerical rating
+- cdin-b03-062: ignition without flame contact
+- cdin-b03-063: untrained worker when a fire passes the incipient stage
+- cdin-b03-064: harm specific to snorting cocaine
+- cdin-b03-065: distracted driving within 50 meters of a school
+- cdin-b03-066: cyber-squatting versus other data offenses
+- cdin-b03-067: disposal of the representative sample after judgment
+- cdin-b03-068: owner's defense against confiscating a burned building
+- cdin-b03-069: withdrawn plea of guilty is inadmissible
+- cdin-b03-070: defining illegal interception
+- cdin-b03-071: notice and challenge after interception
+- cdin-b03-072: lab result must be certified under oath
+- cdin-b03-073: MMDA single ticketing system
+- cdin-b03-074: photostat of registration certificate may be carried
+- cdin-b03-075: agent admission needs independent proof of agency
+- cdin-b03-076: plea entered if environmental accused misses arraignment
+- cdin-b03-077: report by the SOCO team leader
+- cdin-b03-078: products of complete combustion
+- cdin-b03-079: officer liability when a corporation is the fence
+- cdin-b03-080: fabric weave impression on a lead bullet

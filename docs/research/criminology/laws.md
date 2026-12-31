@@ -1001,3 +1001,15 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-ROC-113-9** [C] A private person arresting states intention and cause unless the person is committing the offense, pursued immediately after it, has escaped, flees or forcibly resists, or notice would imperil the arrest. Rule 113, Sec. 9.
 - **B3-RA9287-6** [C] A parent or one with moral ascendancy who induces a minor to commit an offense under the Act is penalized. RA 9287, Sec. 6.
 - **B3-RA4136-31** [C] Falsely representing a delinquent, revoked or suspended license or plate as valid is prohibited. RA 4136, Sec. 31.
+- **B3-RA10913-8** [C] Heavier penalty with license suspension for PUV, school bus/service or hazardous cargo drivers, and for anyone distracted-driving within 50 m of school premises. RA 10913, Sec. 8.
+- **B3-CY-SQUAT** [C] Cyber-squatting (Sec. 4(a)(6)) and illegal interception (4(a)(2)) as defined. RA 10175.
+- **B3-DRUG-21-7** [C] After judgment, the prosecutor informs the Board and asks leave to turn over the representative sample to PDEA for destruction. RA 9165, Sec. 21(7).
+- **B3-DRUG-21-3** [C] Lab results are certified under oath by the forensic laboratory examiner. RA 9165, Sec. 21(3) as amended.
+- **B3-ARSON-8** [C] The burned building and land are confiscated unless the owner proves no participation or knowledge despite due diligence. PD 1613, Sec. 8.
+- **B3-ROC-130-28b** [C] A withdrawn plea of guilty is not admissible against the accused. Rule 130, Sec. 28.
+- **B3-CW-56** [C] Interception: notice within 30 days of the return; challenge within 10 days of notice. A.M. 17-11-03-SC, Sec. 5.6.
+- **B3-RA7924-3** [C] MMDA transport and traffic management includes traffic enforcement, engineering, education and a single ticketing system. RA 7924, Sec. 3(b).
+- **B3-RA4136-15** [C] The registration certificate is carried in the car; a true copy or photostat may be carried instead. RA 4136, Sec. 15(a).
+- **B3-ROC-130-30** [C] Admission by co-partner or agent within authority binds after the relation is shown by other evidence. Rule 130, Sec. 30.
+- **B3-ENV-BAIL** [C] Bail undertaking: non-appearance at arraignment waives reading; court enters a plea of not guilty. A.M. 09-6-8-SC, Rule 14, Sec. 2.
+- **B3-PD1612-4** [C] The president, manager or officer who knows or should have known is liable when a juridical person is the fence. PD 1612, Sec. 4.
