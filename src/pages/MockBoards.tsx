@@ -332,7 +332,7 @@ const TwoDayMockBoards: React.FC<{ id: TwoDayBoardId; board?: string; paper?: st
             ? 'The mock boards are coming soon. We are still writing and checking them. Practice questions are a good place to start while you wait.'
             : undefined
         }
-        description={`${TWO_DAY_BOARD_COUNT} full ${boards.exam} mock boards. ${boards.days.map((d) => d.title.replace(':', ' covers')).join('; ')}. Finish a board to open the next one. ${boards.tiered ? 'Each board is harder than the last.' : 'All three follow the official easy, moderate and difficult mix.'}`}
+        description={`${TWO_DAY_BOARD_COUNT} full ${boards.exam} mock boards. ${boards.days.map((d) => d.title.replace(':', ' covers')).join('; ')}. Finish a board to open the next one. ${boards.tiered ? 'Each board is harder than the last.' : 'All three follow the official number of items per topic and level.'}`}
         ruleText={`You pass when your general weighted average (${boards.papers.map((p) => `${p} ${boards.weights[p]}%`).join(', ')}) is ${boards.passAverage}% or higher and no ${boards.unit} is below ${boards.passMinimum}%.`}
         progress={progress}
         papers={boards.papers}

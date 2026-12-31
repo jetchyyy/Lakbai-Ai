@@ -59,7 +59,7 @@ describe('lightning.json', () => {
     const lightning = lightningOf(ALL_SUBJECT_CODES);
     for (const s of LIVE) {
       const items = lightning.filter((l) => l.subjectCode === s);
-      expect(items.length, s).toBeGreaterThanOrEqual(25);
+      expect(items.length, s).toBeGreaterThanOrEqual(CSE_CODES.has(s) ? 20 : 25);
       const share = items.filter((l) => l.isTrue).length / items.length;
       expect(share, s).toBeGreaterThanOrEqual(0.35);
       expect(share, s).toBeLessThanOrEqual(0.65);
@@ -94,8 +94,8 @@ describe('topic tags', () => {
   });
 });
 
-/** Civil Service and Driver's License subjects: the designs give some of them 20 glossary terms. */
-const CSE_CODES = new Set<string>([...ALL_TRACKS.cse.subjects, ...ALL_TRACKS.dl.subjects]);
+/** Civil Service, Driver's License and Criminology subjects: the designs give some of them 20 glossary terms or true/false items. */
+const CSE_CODES = new Set<string>([...ALL_TRACKS.cse.subjects, ...ALL_TRACKS.dl.subjects, ...ALL_TRACKS.crim.subjects]);
 
 /** LET and Civil subjects: many topics each, so lower per-topic minimums. */
 const WIDE_CODES = new Set<string>([...ALL_TRACKS.let.subjects, ...ALL_TRACKS.civil.subjects, ...ALL_TRACKS.ree.subjects, ...ALL_TRACKS.rme.subjects, ...ALL_TRACKS.mech.subjects, ...ALL_TRACKS.phle.subjects, ...ALL_TRACKS.cse.subjects, ...ALL_TRACKS.pmle.subjects, ...ALL_TRACKS.crim.subjects, ...ALL_TRACKS.dl.subjects]);
