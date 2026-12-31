@@ -13,3 +13,7 @@
 - `crim-124`: Chose "Tertiary" intervention for a youth who has already offended to prevent re-offending; will verify RA 9344 IRR definitions of primary/secondary/tertiary.
 - `crim-147`: Chose "Barangay officials and social welfare personnel" for domestic disturbance response under PNP POP; will verify 2021 PNP POP.
 - `crim-149`: Chose "Place one Incident Commander in charge, through whom orders pass"; will find and cite source.
+
+## Batch 4 (crim-151 to crim-200)
+- `crim-154`, `crim-160`, `crim-196`: Answered from general ICS/PNP/ethics principles; will find and cite explicit sources.
+- `crim-158`: Chose "Level 3 (High)" for strong possibility within a short time under PNP alert levels; will verify exact wording in 2021 PNP POP.
