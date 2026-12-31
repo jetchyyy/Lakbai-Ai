@@ -1,0 +1,22 @@
+# Mock Board 2 CLAJ ideas used (one line per item)
+
+- claj-b02-001: NBI keeps national clearing house of criminal records
+- claj-b02-002: declaration against interest exposing to liability, offered to exculpate, needs corroboration
+- claj-b02-003: promulgation of judgment for light offense may be attended by counsel
+- claj-b02-004: impeachment by conviction: penalty over one year or moral turpitude; amnesty bars
+- claj-b02-005: marriage of offender and offended extinguishes seduction action
+- claj-b02-006: killing on occasion of earthquake is murder
+- claj-b02-007: bail filed in another court when arrested elsewhere
+- claj-b02-008: ruling on objection must be immediate
+- claj-b02-009: accessory by helping murderer escape (private person)
+- claj-b02-010: good conduct allowances partial extinction
+- claj-b02-011: release when detention reaches 30 days for destierro
+- claj-b02-012: plea of guilty with exculpatory evidence is withdrawn
+- claj-b02-013: impossible crime by inadequate means vs attempted
+- claj-b02-014: verbal insult is not unlawful aggression
+- claj-b02-015: prescription of crime runs from discovery
+- claj-b02-016: killing father-in-law is not parricide
+- claj-b02-017: admission by silence
+- claj-b02-018: Anti-Hazing Act of 2018 amends RA 8049
+- claj-b02-019: paying medical expenses not proof of liability
+- claj-b02-020: SSA prescription for offenses under Sec 11(a)
