@@ -14,8 +14,9 @@ Open points on 2026-12-31. Items avoid them unless noted. A licensed reader shou
 ## Texts not opened
 
 - DOJ DC 015 and DC 028 from an official host (doj.gov.ph refused). Inquest time limits and DC 015's scope clause are `[?]`.
-- 2022 Rules on Expedited Procedures; A.M. 21-06-08-SC (body cameras); A.M. 17-11-03-SC (cybercrime warrants); A.M. 15-06-10-SC (continuous trial periods, which may shorten Rule 116 and 119 periods).
-- Warrantless search doctrines (plain view, moving vehicle, consent, stop and frisk, checkpoint). Needed before the search items in Jurisdiction, arrest and search can go beyond arrest-based searches.
+- A.M. 17-11-03-SC (cybercrime warrants). The November 2026 amendment to the Rules on Expedited Procedures (items avoid summary procedure).
+- Read from reproductions or a non-official host, not an official one: continuous trial guidelines (A.M. 15-06-10-SC), body camera Rules 3-4 (pages 1-8 are from a scan of the signed notice), 2022 Expedited Procedures.
+- No amendment to A.M. 15-06-10-SC was searched beyond these copies.
 - RA 4661 (libel prescription), RA 4000 (complex crimes wording), later additions to Art. 152 (persons in authority).
 - Rule 102 was read from a reproduction, not an official host.
 
