@@ -80,3 +80,23 @@
 - cdin-b03-078: products of complete combustion
 - cdin-b03-079: officer liability when a corporation is the fence
 - cdin-b03-080: fabric weave impression on a lead bullet
+- cdin-b03-081: third-party complaint for indemnity
+- cdin-b03-082: naming an accused by nickname when the true name is unknown
+- cdin-b03-083: officer who fails to testify in a drug case
+- cdin-b03-084: trafficked person not punished for acts caused by trafficking
+- cdin-b03-085: red flag on a projecting load
+- cdin-b03-086: interviewing first-in firefighters
+- cdin-b03-087: receipt when the searched house is empty
+- cdin-b03-088: correcting a mistake in investigator's notes
+- cdin-b03-089: contents of a sufficient complaint
+- cdin-b03-090: observed facts versus hearsay inside an official report
+- cdin-b03-091: summoned bystander must help with a lawful arrest
+- cdin-b03-092: rapport reduces false confessions
+- cdin-b03-093: debriefing a willing source
+- cdin-b03-094: documenting resuscitation marks
+- cdin-b03-095: offer to pay medical expenses is not proof of liability
+- cdin-b03-096: vehicle owner liability for a driver's distracted driving
+- cdin-b03-097: opioid withdrawal signs
+- cdin-b03-098: refusing a water quality inspection
+- cdin-b03-099: pancreatitis from alcohol misuse
+- cdin-b03-100: presence at destruction is not an admission

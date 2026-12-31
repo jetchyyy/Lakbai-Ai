@@ -1013,3 +1013,15 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-ROC-130-30** [C] Admission by co-partner or agent within authority binds after the relation is shown by other evidence. Rule 130, Sec. 30.
 - **B3-ENV-BAIL** [C] Bail undertaking: non-appearance at arraignment waives reading; court enters a plea of not guilty. A.M. 09-6-8-SC, Rule 14, Sec. 2.
 - **B3-PD1612-4** [C] The president, manager or officer who knows or should have known is liable when a juridical person is the fence. PD 1612, Sec. 4.
+- **B3-CIVPRO-3P** [C] Third-party complaint: a defending party's claim, with leave, against a non-party for contribution, indemnity, subrogation or other relief. 2019 Rules of Civil Procedure, Rule 6, Sec. 11.
+- **B3-ROC-110** [C] A complaint or information states the accused's name (or nickname, or fictitious name with a statement that the true name is unknown), offense designation, acts or omissions, offended party, approximate date and place; the exact date only when material. Rule 110, Secs. 6, 7, 11.
+- **B3-DRUG-91** [C] A law enforcer or government employee who after notice fails or refuses without valid reason to appear as a prosecution witness in a drug case is criminally and administratively liable. RA 9165, Sec. 91.
+- **B3-TIP-17** [C] Trafficked persons are not penalized for unlawful acts resulting from being trafficked; their consent is irrelevant. RA 9208, Sec. 17, as amended by RA 10364.
+- **B3-RA4136-34I** [C] Load projecting more than 1 m beyond the bed: red flags (at least 30 cm) at each projecting end; red lights at night. RA 4136, Sec. 34(i).
+- **B3-ROC-126-11** [C] With no occupant present, the officer leaves a receipt where the property was found, before two local witnesses. Rule 126, Sec. 11.
+- **B3-EV-46** [C] Entries in official records made in duty are prima facie evidence of the facts stated. Rule 130, Sec. 46.
+- **B3-ROC-113-10** [C] An officer making a lawful arrest may orally summon persons, who assist if they can without detriment to themselves. Rule 113, Sec. 10.
+- **B3-ROC-130-28c** [C] Offers to pay or payment of medical expenses are not admissible as proof of liability. Rule 130, Sec. 28.
+- **B3-RA10913-9** [C] Owner or operator is directly and principally liable with the driver for the fine unless extraordinary diligence is proved. RA 10913, Sec. 9.
+- **B3-DRUG-21-6b** [C] Presence at destruction is not an admission of guilt. RA 9165, Sec. 21(6).
+- **B3-WATER-27K** [C] Refusing entry, inspection and monitoring is a prohibited act. RA 9275, Sec. 27(k).
