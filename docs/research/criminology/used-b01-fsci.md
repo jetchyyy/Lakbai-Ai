@@ -1,0 +1,22 @@
+# Mock Board 1 FSCI ideas used (one line per item)
+
+- fsci-b01-001: familiar-witness proof of handwriting
+- fsci-b01-002: headstamp as the source of cartridge maker and caliber markings
+- fsci-b01-003: notarized deed is a public document
+- fsci-b01-004: dispersion of white light by a prism
+- fsci-b01-005: symptomatic question about an unreviewed question
+- fsci-b01-006: marking the answer on the chart
+- fsci-b01-007: stereomicroscope for examining line quality
+- fsci-b01-008: exposure meter for checking light
+- fsci-b01-009: do not insert objects in a muzzle to lift a firearm
+- fsci-b01-010: drafting a report with an identification and an inconclusive item
+- fsci-b01-011: light leak in a film camera body
+- fsci-b01-012: comparison step in ACE-V
+- fsci-b01-013: transmitted light reveals thinned paper from erasure
+- fsci-b01-014: revolver defined by its revolving cylinder
+- fsci-b01-015: law of reflection
+- fsci-b01-016: evaluation step deciding identification
+- fsci-b01-017: spherical aberration between edge and center rays
+- fsci-b01-018: shutter controls duration of exposure
+- fsci-b01-019: cardiosphygmograph channel records relative pressure and pulse
+- fsci-b01-020: photomicrograph must be identified by a witness to be admitted
