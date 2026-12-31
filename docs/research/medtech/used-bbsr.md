@@ -60,3 +60,23 @@
 - bbsr-058: Washed RBCs for IgA-deficient patients with anti-IgA anaphylaxis
 - bbsr-059: Gamma/X-ray irradiation (25 Gy) to prevent TA-GVHD in SCID
 - bbsr-060: Prestorage leukoreduction to prevent recurrent FNHTRs
+- bbsr-061: FFP indication in cirrhosis with elevated INR/aPTT and active GI bleeding
+- bbsr-062: Granulocyte concentrate indication in neutropenic sepsis and mandatory irradiation
+- bbsr-063: Frozen deglycerolized RBCs for long-term storage of rare phenotypes and autologous units
+- bbsr-064: PRP platelet preparation (soft spin first, then hard spin on PRP)
+- bbsr-065: Cryoprecipitate preparation (thaw FFP at 1-6C, hard spin, refreeze precipitate)
+- bbsr-066: Open-system entry shortens refrigerated RBC expiration to 24 hours at 1-6C (AABB)
+- bbsr-067: Open-system pooled platelets expire in 4 hours at 20-24C (AABB)
+- bbsr-068: Sterile connecting device maintains original RBC expiration date
+- bbsr-069: Stepwise hypertonic saline washes prevent osmotic lysis during deglycerolization
+- bbsr-070: FFP must be separated and frozen within 8 hours of collection (AABB)
+- bbsr-071: TRALI (noncardiogenic pulmonary edema, normal/low BNP) vs TACO
+- bbsr-072: Mild allergic urticarial reaction (recipient IgE vs soluble donor plasma proteins)
+- bbsr-073: DHTR (hemolysis present) vs DSTR (no hemolysis)
+- bbsr-074: Acute HTR work-up grid (visual hemolysis H, post-tx DAT mf IgG/C3d)
+- bbsr-075: Three mandatory initial transfusion reaction checks (clerical, hemolysis, DAT)
+- bbsr-076: Group O recipient transfused Group A RBCs post-reaction ABO grid
+- bbsr-077: Elution of post-transfusion RBCs to identify antibody in DHTR
+- bbsr-078: Septic transfusion reaction from bacterially contaminated platelets
+- bbsr-079: Platelets stored at 20-24C carry highest bacterial TTI risk
+- bbsr-080: Nucleic acid testing (NAT) narrows TTI infectious window period
