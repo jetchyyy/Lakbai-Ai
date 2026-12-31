@@ -13,3 +13,8 @@
 ## LEAD 001–050
 - `lead-b03-019`: Stem cites "Rules of Criminal Procedure" (Rule 113 Sec. 14 says "in urgent cases, of the night"), whereas RA 7438 Sec. 2(f) says "at any hour of the day or night". Check whether Rule 113 Sec. 14's urgent-cases qualifier creates a conflict with the option.
 - `lead-b03-046`: Verify primary jurisdiction over human trafficking cases committed in airports (NBI vs BI under RA 9208 / RA 10364 / RA 11862 or IACAT rules).
+
+## LEAD 051–100
+- `lead-b03-080`: Verify minimum age of an operator of a private security agency under RA 11917 (whether still 25 years old as in RA 5487).
+- `lead-b03-084`: Verify NBI primary jurisdiction over mass-fatality identification (DVI) under RA 10867.
+- `lead-b03-087`: Verify exact statutory basis (RA 9708) for pending complaint not barring promotion.
