@@ -48,3 +48,15 @@
 - cora-046: after riot: no collective punishment
 - cora-047: suicidal disclosure: immediate care
 - cora-048: after force: aid, report, review
+- cora-049: probation deadline: appeal period
+- cora-050: probation after penalty lowered on appeal
+- cora-051: maximum more than six years disqualifies
+- cora-052: prior conviction bar
+- cora-053: drug pushing: no probation
+- cora-054: investigation report periods
+- cora-055: ground to deny: needs institutional treatment
+- cora-056: mandatory conditions
+- cora-057: modification of conditions
+- cora-058: probation period for short sentences
+- cora-059: violation: court warrant and hearing
+- cora-060: effect of final discharge
