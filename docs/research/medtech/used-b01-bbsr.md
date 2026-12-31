@@ -20,3 +20,23 @@
 - bbsr-b01-018: Brucella 2-mercaptoethanol (2-ME) agglutination titer drop indicating acute IgM infection
 - bbsr-b01-019: SPEP acute-phase inflammatory pattern (low albumin/transferrin, high alpha-1/alpha-2, no M-spike)
 - bbsr-b01-020: BloodBankGrid — Wharton's jelly cord blood contamination (2+ all forward + Rh control, DAT 0; wash 3-4x)
+- bbsr-b01-021: Fibrinogen acute-phase reactant reducing zeta potential to promote rouleaux and elevate ESR
+- bbsr-b01-022: Febrile non-hemolytic transfusion reaction (FNHTR: >=1C fever, no hemolysis, negative DAT)
+- bbsr-b01-023: RPR/VDRL nontreponemal antigen composition (cardiolipin, lecithin, cholesterol)
+- bbsr-b01-024: BloodBankGrid — Mixed-field Anti-D after Group O RhD-negative RBC transfusion to RhD+ patient
+- bbsr-b01-025: Lewis antibodies (IgM, poor fetal RBC Lewis expression) rarely causing HDFN
+- bbsr-b01-026: AABB 4-week (28-day) donor deferral after live-attenuated viral vaccine (MMR)
+- bbsr-b01-027: FUT2 (Se) secretor gene encoding alpha-1,2-fucosyltransferase in epithelial secretions
+- bbsr-b01-028: Adjuvant mechanism (antigen depot, innate danger signals, APC recruitment)
+- bbsr-b01-029: Mechanical pickup (forceps/cardboard) of blood-contaminated broken glass into yellow sharps bin
+- bbsr-b01-030: FFP replacing vitamin K-dependent Factors II, VII, IX, X in warfarin intracranial hemorrhage
+- bbsr-b01-031: Window period definition (interval from infection to earliest marker detection)
+- bbsr-b01-032: AABB frozen component (FFP/cryo) transport <= -18C in insulated container with dry ice
+- bbsr-b01-033: Transient vaccine-derived HBsAg positivity 4 days after recombinant HBV vaccine
+- bbsr-b01-034: HBV vaccine-induced immunity profile (HBsAg-, total anti-HBc-, anti-HBs >=10 mIU/mL)
+- bbsr-b01-035: TP-PA gelatin particles sensitized with purified Nichols strain Treponema pallidum antigens
+- bbsr-b01-036: Papain digestion of IgG above hinge producing two monovalent Fab and one Fc fragment
+- bbsr-b01-037: Mannose-binding lectin (MBL) initiating lectin complement pathway via MASP-1/MASP-2
+- bbsr-b01-038: Post-donation donor instructions (fluids, no heavy lifting, illness callback)
+- bbsr-b01-039: IgD transmembrane antigen receptor on naive mature B cells alongside monomeric IgM
+- bbsr-b01-040: Prozone effect (antibody excess) in low serum dilutions (1:2, 1:4) resolved by dilution
