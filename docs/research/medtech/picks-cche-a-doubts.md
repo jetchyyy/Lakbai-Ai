@@ -1,0 +1,8 @@
+# Blind-solve doubts: `cche-a`
+
+Items noted during blind solving where a second option is defensible, wording is mathematically loose, or a cited cutoff/fact conflicts with the standard:
+
+- **cche-027:** Premature NADH oxidation in the working reagent *decreases* initial absorbance at 340 nm (NADH absorbs at 340 nm, NAD+ does not), whereas the stem states an "unusually high initial reagent blank absorbance". Selected option [3] by elimination (only option pertaining to the working reagent), but the direction of absorbance change vs. NADH oxidation needs verification.
+- **cche-038:** Stem asks how `%T` changes as analyte concentration increases linearly under Beer's law. Mathematically, $A = -\log_{10}(\%T/100)$ so $\%T = 100 \times 10^{-abc}$ decreases **exponentially** with concentration, not "logarithmically". Selected "It decreases logarithmically with concentration" as the intended option, but the wording is loose.
+- **cche-085:** "Unreduced phosphomolybdate at 340 nm" — check whether the classical ammonium molybdate UV assay measures unreduced phosphomolybdate at 340 nm (it does: Daly & Ertingshausen, 340 nm), though some textbooks cite 340 nm vs 600–700 nm (reduced molybdenum blue).
+- **cche-223:** Under HHS/SAMHSA Mandatory Guidelines for Federal Workplace Drug Testing Programs, a **dilute** specimen requires creatinine $\ge 2\text{ mg/dL}$ and $< 20\text{ mg/dL}$ AND specific gravity $> 1.0010$ and $< 1.0030$ (e.g., 1.002). Here SG is `1.001` with creatinine `8 mg/dL`, which does not meet either dilute ($>1.0010$) or substituted ($\text{Cr} < 2\text{ mg/dL}$ and $\text{SG} \le 1.0010$). Selected "Dilute specimen" as the intended option, but the SG value in the stem is wrong under the guideline.
