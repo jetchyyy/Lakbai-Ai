@@ -1,0 +1,42 @@
+# Mock Board 1 CLAJ ideas used (one line per item)
+
+- claj-b01-001: grave coercion: landlord forces tenant back
+- claj-b01-002: certified copy of civil registry entry
+- claj-b01-003: live-in partner killed asleep: murder not parricide
+- claj-b01-004: lupon excluded by fine over 5,000
+- claj-b01-005: escapee arrested months later
+- claj-b01-006: bail application does not waive arrest/PI objections before plea
+- claj-b01-007: custodial statement vs private remark to neighbor
+- claj-b01-008: motion to quash after plea: defect of form waived
+- claj-b01-009: same degree: accomplice frustrated = principal attempted
+- claj-b01-010: anonymous note fails prima facie quantum
+- claj-b01-011: caregiver fails to return child: Art 270
+- claj-b01-012: brigandage punishes forming the band
+- claj-b01-013: loss of hearing = serious physical injuries
+- claj-b01-014: indirect bribery: gift by reason of office
+- claj-b01-015: NBI identification of disaster dead
+- claj-b01-016: offer of compromise: negligence exception vs intentional
+- claj-b01-017: over 70 mitigating
+- claj-b01-018: police officer helps friend escape: accessory
+- claj-b01-019: defense of stranger with resentment
+- claj-b01-020: SSA online harassment imprescriptible
+- claj-b01-021: court may stop cumulative evidence
+- claj-b01-022: Art 332 son takes from mother: civil only
+- claj-b01-023: light felony unfinished: property vs public order
+- claj-b01-024: x-ray film is documentary
+- claj-b01-025: motion to strike answer given before objection
+- claj-b01-026: hazing: house owner with knowledge
+- claj-b01-027: reiteracion definition
+- claj-b01-028: fine-only 30,000: light felony
+- claj-b01-029: amparo: substantial evidence
+- claj-b01-030: arrest by submission
+- claj-b01-031: premature marriage repealed
+- claj-b01-032: disguise by mask
+- claj-b01-033: one warrant for three offenses void
+- claj-b01-034: RA 3019 low salary grade: RTC
+- claj-b01-035: plain view fails: notebook must be opened
+- claj-b01-036: prosecution cannot call accused
+- claj-b01-037: libel by printed leaflets
+- claj-b01-038: duplicate admissible like original
+- claj-b01-039: statement offered not for truth: not hearsay
+- claj-b01-040: night service without direction: wait
