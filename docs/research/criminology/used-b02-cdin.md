@@ -60,3 +60,23 @@
 - cdin-b02-058: reply to answer
 - cdin-b02-059: definition of fire
 - cdin-b02-060: controlled delivery
+- cdin-b02-061: where fixes venue
+- cdin-b02-062: release of private crime scene
+- cdin-b02-063: prosecution must justify missing witnesses
+- cdin-b02-064: emergency call exempt from distracted driving
+- cdin-b02-065: committee on decorum and investigation
+- cdin-b02-066: collection step of intelligence cycle
+- cdin-b02-067: cut ligature opposite the knot
+- cdin-b02-068: scattered shotgun holes mean longer range
+- cdin-b02-069: frisk on a driver's signal alone
+- cdin-b02-070: testing a source with police-only facts
+- cdin-b02-071: open fire is fuel-limited
+- cdin-b02-072: court inspection and destruction of seized drugs
+- cdin-b02-073: clandestine laboratory
+- cdin-b02-074: notary needs personal appearance
+- cdin-b02-075: accident fire closed with preliminary report
+- cdin-b02-076: order of battle does not justify secret detention
+- cdin-b02-077: case conferences for coordination
+- cdin-b02-078: tampering chassis number
+- cdin-b02-079: gouge fixes area of impact
+- cdin-b02-080: acceleration mark

@@ -465,6 +465,11 @@ Read 2026-12-31. `LP` = https://lawphil.net. Rows that give only a law are at `L
 - **DPA-CONCEAL** [C] Concealing a security breach involving sensitive personal information, knowing of the duty to notify the Commission, is punished. RA 10173, Sec. 30.
 - **CY-INTERFERE** [C] Data interference: intentional or reckless alteration, damaging, deletion or deterioration of data without right, including by viruses (Sec. 4(a)(3)); system interference hinders the functioning of a computer or network (Sec. 4(a)(4)). RA 10175.
 - **CIV-REPLY** [C] All new matters alleged in the answer are deemed controverted; a reply may be filed only if the answer attaches an actionable document. 2019 amendments, Rule 6, Sec. 10.
+- **SH-7877-CODI** [C] The employer or head of office issues rules and creates a committee on decorum and investigation. RA 7877, Sec. 4.
+- **DISTRACT-EMERG** [C] Exempt: emergency calls (law enforcement, health, fire and other emergency services) and drivers of emergency vehicles on duty. RA 10913.
+- **NOTARY-PRESENT** [C] No notarial act if the signatory is not personally present or not identified. 2004 Rules on Notarial Practice (reproduction), Rule IV, Sec. 2(b).
+- **DRUG-21-4** [C] After filing, the court inspects seized drugs within 72 hours; PDEA destroys them within 24 hours after, keeping a representative sample. RA 9165, Sec. 21(4).
+- **CARNAP-TAMPER** [C] Defacing or tampering with engine or chassis serial numbers is punished. RA 10883, Sec. 14.
 - **CW-RETURN** [C] Once a forensic image exists, the person may by motion seek return of the device; see CW-SEARCH.
 
 ## FSCI
