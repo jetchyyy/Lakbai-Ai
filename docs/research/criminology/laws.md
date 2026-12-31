@@ -1025,3 +1025,5 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-RA10913-9** [C] Owner or operator is directly and principally liable with the driver for the fine unless extraordinary diligence is proved. RA 10913, Sec. 9.
 - **B3-DRUG-21-6b** [C] Presence at destruction is not an admission of guilt. RA 9165, Sec. 21(6).
 - **B3-WATER-27K** [C] Refusing entry, inspection and monitoring is a prohibited act. RA 9275, Sec. 27(k).
+- **B3-EV-19** [C] Public documents include notarized documents except last wills, and public records kept in the Philippines of private documents required by law to be entered; all other writings are private. Rule 132, Sec. 19.
+- **B3-EV-133-5** [C] Weighing expert opinion: sufficient facts or data, reliable principles and methods, reliable application. Rule 133, Sec. 5.

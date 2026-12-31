@@ -1,0 +1,22 @@
+# Mock Board 3 FSCI ideas used (one line per item)
+
+- fsci-b03-001: appendage spoils the recurve so the print is a tented arch
+- fsci-b03-002: 2x teleconverter doubles focal length and quarters light
+- fsci-b03-003: definition of hyperfocal distance
+- fsci-b03-004: positive compensation for snow scenes
+- fsci-b03-005: dating typewriting by machine changes over time
+- fsci-b03-006: public record of a required private document
+- fsci-b03-007: ridge count of a right-hand whorl used as final
+- fsci-b03-008: responses fading with repetition
+- fsci-b03-009: preference of double loop over plain whorl
+- fsci-b03-010: smaller gauge means wider bore
+- fsci-b03-011: boat tail reduces base drag
+- fsci-b03-012: report outline that lets the court weigh an expert opinion
+- fsci-b03-013: blind verification hides the first conclusion
+- fsci-b03-014: standards for a suspected fake rubber stamp
+- fsci-b03-015: double-action trigger cocks and releases
+- fsci-b03-016: flumazenil for benzodiazepines
+- fsci-b03-017: what a blank cartridge does
+- fsci-b03-018: which ridges enter a ridge count
+- fsci-b03-019: baseline habit in comparison
+- fsci-b03-020: histogram clipped at the right means overexposure
