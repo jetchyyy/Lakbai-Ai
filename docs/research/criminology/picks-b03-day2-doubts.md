@@ -11,3 +11,8 @@
 - `cdin-b03-069`: Check whether a confession admitting a lesser included offense (theft under robbery charge) is admissible as a confession under Rule 130.
 - `cdin-b03-093`: Check FM 2-22.3 exact definition of Debriefing vs Elicitation.
 - `cdin-b03-096`: Check RA 10913 Sec 9 exact rule on employer/owner/operator liability for distracted driving.
+
+## FSCI 001-050
+- `fsci-b03-007`: Check FBI Science of Fingerprints Final Classification rule for a whorl on the right little finger (left delta to core vs right delta to core).
+- `fsci-b03-031`: Check FM 3-19.13 exact rule on marking/packaging fired shotshell cases, wad, and buckshot pellets.
+- `fsci-b03-036`: Check FBI Handbook of Forensic Services collection windows for blood vs urine at 72 hours.
