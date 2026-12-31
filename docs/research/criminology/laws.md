@@ -11,12 +11,13 @@ Read 2026-12-31. `[C]` = the official or primary text was opened and read that d
 | CONST | 1987 Constitution | LP/consti/cons1987.html |
 | RPC | Act 3815, as enacted (amending laws read separately) | LP/statutes/acts/act1930/act_3815_1930.html |
 | CIVIL | RA 386, Civil Code | LP/statutes/repacts/ra1949/ra_386_1949.html |
-| RA | Republic Acts: 4200, 6975, 7160, 7438, 7610, 7659, 7691, 8353, 8369, 9165, 9262, 9263, 9344, 9346, 9514, 9745, 10071, 10158, 10159, 10173, 10575, 10592, 10630, 10655, 10660, 10951, 11053, 11313, 11362, 11479, 11576, 11589, 11596, 11648, 11862, 11926 | pattern above |
+| RA | Republic Acts: 4200, 6975, 7160, 7438, 7610, 7659, 7691, 8353, 8369, 9165, 9262, 9263, 9344, 9346, 9514, 9745, 10071, 10158, 10159, 10173, 10575, 10591, 10592, 10630, 10655, 10660, 10951, 11053, 11313, 11362, 11479, 11576, 11589, 11596, 11648, 11862, 11926 | pattern above |
 | NBI | RA 10867 (the lawphil HTML page shows another law; read the PDF scan by OCR) | LP/statutes/repacts/ra2016/pdf/ra_10867_2016.pdf |
 | BP129 | BP Blg. 129 | LP/statutes/bataspam/bp1981/bp_129_1981.html |
 | ACT3326 | Prescription of special-law offenses | LP/statutes/acts/act1926/act_3326_1926.html |
 | EO272 | Amends RPC Art. 125 | LP/executive/execord/eo1987/eo_272_1987.html |
 | PD532 | Anti-Piracy and Anti-Highway Robbery | LP/statutes/presdecs/pd1974/pd_532_1974.html |
+| PD1829 | Obstruction of Justice | LP/statutes/presdecs/pd1981/pd_1829_1981.html |
 | ROC-CRIM | Rules 110-127 (2000) | LP/courts/rules/rc_110-127_crim.html |
 | EVID | A.M. No. 19-08-15-SC, amended Rules on Evidence, in force 1 May 2020 | LP/courts/rules/am_19-08-15-sc_2019.html |
 | CHILD | A.M. No. 004-07-SC, child witness | LP/courts/supreme/am/am_004_07_sc_2000.html |
@@ -44,10 +45,10 @@ Could not open: sc.judiciary.gov.ph (HTTP 403, including the Nov 2026 amendment 
 
 ## CLAJ: criminal justice system
 
-- **PNP-S24** [C] PNP: enforce laws protecting life and property; keep peace and order; investigate and prevent crimes, arrest offenders and help prosecute them; make arrest, search and seizure under the Constitution and law; detain only for the lawful period; issue firearm and explosive licenses; supervise security agencies, guards and private detectives. RA 6975, Sec. 24 (later amendments to other sections not checked for effect on this list).
+- **PNP-S24** [C] PNP: enforce laws protecting life and property; keep peace and order; investigate and prevent crimes, arrest offenders and help prosecute them; make arrest, search and seizure under the Constitution and law; detain only for the lawful period; issue firearm and explosive licenses (continued under RA 10591, 2013, through the PNP Firearms and Explosives Office / Chief of the PNP); supervise security agencies, guards and private detectives. RA 6975, Sec. 24 (later amendments to other sections not checked for effect on this list).
 - **NBI-S5** [C] NBI has primary jurisdiction over, among others: human trafficking in airports; extrajudicial killings by state forces of media practitioners and activists; killings of justices and judges; violations of RA 10175; threats to or assaults on the President, Vice President, Senate President, Speaker and Chief Justice; transnational crimes; identifying the dead in mass-fatality incidents from natural disasters. RA 10867, Sec. 5 (2016).
 - **NBI-S4** [C] NBI also keeps a national clearing house of criminal records and a forensic and scientific research center, and may issue subpoenas through officials from Regional Director up to Director. RA 10867, Sec. 4.
-- **BFP-INV** [C] The Bureau of Fire Protection investigates all causes of fires and, if necessary, files the complaint with the city or provincial prosecutor. RA 6975, Sec. 54; restated in RA 11589 (2021).
+- **BFP-INV** [C] The Bureau of Fire Protection investigates all causes of fires and, if necessary, files the complaint with the city or provincial prosecutor. RA 6975, Sec. 54; restated in RA 11589, Sec. 3(e) (2021).
 - **PDEA-S82** [C] PDEA is the implementing arm of the Dangerous Drugs Board, responsible for enforcing the drug law. RA 9165, Sec. 82.
 - **PDEA-S84** [C] PDEA investigates violators, arrests, searches, seizes, keeps custody of seized drugs no longer needed as evidence, and runs a national drug intelligence system. RA 9165, Sec. 84.
 - **DDB-S77** [C] The Dangerous Drugs Board, under the Office of the President, is the policy-making and strategy-formulating body on drug prevention and control. RA 9165, Sec. 77.
@@ -125,6 +126,7 @@ Could not open: sc.judiciary.gov.ph (HTTP 403, including the Nov 2026 amendment 
 - **RPC-17** [C] Principals: those who take a direct part; who directly force or induce others; who cooperate by another act without which the crime would not have been accomplished. Art. 17.
 - **RPC-18** [C] Accomplices: not principals, who cooperate by previous or simultaneous acts. Art. 18.
 - **RPC-19** [C] Accessories: knowing of the crime, without having been principal or accomplice, take part after it by (1) profiting or helping offenders profit from its effects; (2) concealing or destroying the body, effects or instruments to prevent discovery; (3) harboring or helping the principal escape, if a public officer abusing functions, or if the principal is guilty of treason, parricide, murder, an attempt on the life of the Chief Executive, or is known to be habitually guilty of another crime. Art. 19.
+- **PD1829-S1C** [C] Obstruction of justice: harboring or concealing, or facilitating the escape of, any person one knows or has reasonable ground to believe or suspect has committed any offense under existing penal laws to prevent arrest, prosecution and conviction is a separate offense, even when not an accessory under RPC Art. 19(3). PD 1829, Sec. 1(c).
 - **RPC-20** [C] Accessories are exempt when related to the offender as spouse, ascendant, descendant, brother or sister, or relative by affinity in the same degrees, **except** one who profits or helps the offender profit. Art. 20.
 - **RPC-11** [C] Justifying: self-defense (unlawful aggression, reasonable necessity of the means, lack of sufficient provocation); defense of relatives (spouse, ascendants, descendants, siblings, affinity in the same degrees, consanguinity to the fourth civil degree; if provoked, the defender had no part); defense of a stranger (no revenge, resentment or evil motive); state of necessity (evil actually exists, greater than the damage done, no other practical and less harmful means); fulfillment of duty or lawful exercise of right or office; obedience to a superior's order for a lawful purpose. Art. 11.
 - **RPC-12** [C] Exempting: imbecile or insane (unless in a lucid interval); accident while doing a lawful act with due care, without fault or intent; irresistible force; uncontrollable fear of equal or greater injury; failure to act because of a lawful or insuperable cause. Art. 12. Its age paragraphs are replaced by RA 9344.
