@@ -335,10 +335,10 @@
     "category": "theory",
     "question": "A technologist inserts NIST-traceable neutral-density glass filters with certified optical densities into a spectrophotometer at 540 nm to verify photometric accuracy across the absorbance scale. What instrument property is being checked?",
     "options": [
-      "Wavelength calibration accuracy",
+      "Wavelength calibration accuracy across the UV spectrum",
       "Absorbance linearity and photometric accuracy",
-      "Bandpass spectral slit width",
-      "Cuvette pathlength uniformity"
+      "Bandpass spectral slit width of the monochromator",
+      "Cuvette optical pathlength and scratch uniformity"
     ],
     "answer": 1,
     "explanation": "Neutral-density glass filters (or potassium dichromate solutions) have known, flat absorbance values used to verify photometric accuracy and Beer-Lambert linearity across absorbance levels. Wavelength accuracy uses holmium oxide or didymium filters, bandpass is checked via narrow emission lines, and cuvette pathlength is checked by cell-blanking with matched solutions.",
@@ -388,5 +388,368 @@
         ]
       ]
     }
+  },
+  {
+    "id": "cche-b01-021",
+    "competency": "A.1.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Scientific and technical components",
+    "category": "theory",
+    "question": "A plain red-top serum tube arrives in the chemistry section 5 minutes after venipuncture and is immediately placed into the centrifuge. Which preanalytical problem is most likely to occur?",
+    "options": [
+      "Complete depletion of serum potassium by platelet activation",
+      "Photo-oxidation of conjugated bilirubin during spinning",
+      "Fibrin clot formation in the separated serum, risking probe clogs",
+      "Rapid osmotic lysis of leukocytes due to absence of gel separator"
+    ],
+    "answer": 2,
+    "explanation": "Plain red-top tubes without clot activator require 30 to 60 minutes upright at room temperature for complete clotting before centrifugation; spinning at 5 minutes leaves fibrinogen in the supernatant that later forms latent fibrin strands and clogs analyzer sample probes. Platelet activation slightly raises rather than depletes potassium, bilirubin photo-oxidation is light-driven rather than spin-time-driven, and absence of gel does not lyse leukocytes in 5 minutes.",
+    "reference": "CLSI GP44: Procedures for the Handling and Processing of Blood Specimens"
+  },
+  {
+    "id": "cche-b01-022",
+    "competency": "B.1.3",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Quality assurance and laboratory safety",
+    "category": "theory",
+    "question": "A laboratory is transitioning to a new lot of unassayed lyophilized chemistry quality control material. How should the laboratory establish the target mean and standard deviation for its Levey-Jennings charts?",
+    "options": [
+      "Run the new lot in parallel with the current QC lot across at least 20 days",
+      "Adopt the package insert mean directly and apply a fixed 5% coefficient of variation",
+      "Analyze the new lot 20 times in a single analytical run on one afternoon",
+      "Use the previous QC lot's mean and widen the SD by 10% for the first month"
+    ],
+    "answer": 0,
+    "explanation": "To capture day-to-day analytical variation (calibrations, reagent changes, operators), a new QC lot should be analyzed in parallel with the outgoing lot across at least 20 separate days (minimum 20 data points) to establish the laboratory's own mean and SD. Unassayed material has no insert range, single-run replication reflects only within-run imprecision, and reusing an old lot's mean ignores lot-to-lot concentration differences.",
+    "reference": "CLSI C24: Statistical Quality Control for Quantitative Measurement Procedures"
+  },
+  {
+    "id": "cche-b01-023",
+    "competency": "A.1.3",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Scientific and technical components",
+    "category": "theory",
+    "question": "During a neonatal heel-stick collection for electrolytes, why must the technologist wipe away the first drop of blood and avoid forcefully squeezing the heel?",
+    "options": [
+      "The first drop contains high concentrations of skin-surface sodium",
+      "Squeezing introduces interstitial tissue fluid and causes hemolysis",
+      "The first drop is enriched with platelets that consume glucose instantly",
+      "Squeezing lowers plasma chloride by driving it into red blood cells"
+    ],
+    "answer": 1,
+    "explanation": "Wiping away the first drop removes tissue thromboplastin and alcohol residue, and avoiding vigorous milking prevents interstitial fluid dilution and mechanical hemolysis that falsely elevate potassium and LDH. Skin-surface sodium is negligible after proper cleansing, platelets do not consume glucose instantly in the first drop, and squeezing does not drive chloride into erythrocytes.",
+    "reference": "CLSI GP42: Collection of Capillary Blood Specimens"
+  },
+  {
+    "id": "cche-b01-024",
+    "competency": "A.3.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Scientific and technical components",
+    "category": "problem",
+    "math": true,
+    "question": "A colored reaction product has an absorbance of $A = 0.602$ at $520\\text{ nm}$. Using $A = 2 - \\log_{10}(\\%T)$, what is the percent transmittance ($\\%T$)?",
+    "options": [
+      "$60.2\\%$",
+      "$39.8\\%$",
+      "$4.00\\%$",
+      "$25.0\\%$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A = 0.602$\nFormula: $\\log_{10}(\\%T) = 2 - A$, so $\\%T = 10^{2 - A}$\nSubstitution: $\\%T = 10^{2 - 0.602} = 10^{1.398}$\nAnswer: $25.0\\%$\n$60.2\\%$ multiplies $A$ by $100$. $39.8\\%$ computes $100(1 - A)$. $4.00\\%$ evaluates $10^{A}$ instead of $10^{2-A}$.",
+    "reference": "Bishop's Clinical Chemistry: Spectrophotometry"
+  },
+  {
+    "id": "cche-b01-025",
+    "competency": "C.2.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Water balance, electrolytes, NPN and inorganic ions",
+    "category": "theory",
+    "question": "How is creatinine handled by the human nephron, and how does this affect creatinine clearance as an estimate of glomerular filtration rate (GFR)?",
+    "options": [
+      "Freely filtered with minor proximal tubular secretion, slightly overestimating GFR",
+      "Freely filtered with 40% to 50% passive tubular reabsorption, underestimating GFR",
+      "Bound to plasma albumin and cleared solely by active distal tubular secretion",
+      "Completely reabsorbed in the loop of Henle unless serum levels exceed 3 mg/dL"
+    ],
+    "answer": 0,
+    "explanation": "Creatinine is freely filtered at the glomerulus and not reabsorbed, but about 7% to 10% undergoes active proximal tubular secretion, causing creatinine clearance to slightly overestimate true GFR (especially as GFR declines). Urea—not creatinine—shows 40% to 50% tubular reabsorption, and creatinine is neither albumin-bound nor reabsorbed in the loop of Henle.",
+    "reference": "Tietz Fundamentals of Clinical Chemistry: Nonprotein Nitrogen"
+  },
+  {
+    "id": "cche-b01-026",
+    "competency": "E.2.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Toxicology, therapeutic drug monitoring and blood gases",
+    "category": "theory",
+    "question": "A patient is scheduled for a 24-hour urine total arsenic test to investigate suspected chronic heavy-metal exposure. Which pre-collection instruction prevents a false-positive elevation?",
+    "options": [
+      "Restrict all plain water intake for 24 hours before starting collection",
+      "Collect the urine in a glass container preserved with 6 M hydrochloric acid",
+      "Avoid fish and shellfish for 48 to 72 hours prior to specimen collection",
+      "Fast from all carbohydrates overnight and discard the morning first void"
+    ],
+    "answer": 2,
+    "explanation": "Marine fish and shellfish contain high levels of non-toxic organic arsenic (arsenobetaine), which is excreted unchanged in urine and falsely elevates total arsenic unless avoided for 48 to 72 hours (or speciated). Restricting water concentrates urine without preventing dietary arsenobetaine interference, trace-metal-free plastic (not glass) is required, and carbohydrate fasting does not affect arsenic excretion.",
+    "reference": "Henry's Clinical Diagnosis and Management: Trace Elements and Toxicology"
+  },
+  {
+    "id": "cche-b01-027",
+    "competency": "C.3.4",
+    "bloom": "analyzing",
+    "difficulty": "hard",
+    "topic": "Carbohydrates, lipids and lipoproteins",
+    "category": "theory",
+    "question": "A lean 22-year-old presents with polyuria, weight loss, and diabetic ketoacidosis (serum glucose 410 mg/dL; reference 70–99 mg/dL). Fasting C-peptide is very low (0.2 ng/mL; reference 0.8–3.1 ng/mL) and serum is positive for GAD65 and IA-2 autoantibodies. Which classification fits best?",
+    "options": [
+      "Maturity-onset diabetes of the young (MODY)",
+      "Autoimmune Type 1 diabetes mellitus",
+      "Ketosis-prone Type 2 diabetes mellitus",
+      "Gestational diabetes mellitus"
+    ],
+    "answer": 1,
+    "explanation": "Markedly reduced C-peptide indicating beta-cell failure combined with positive islet autoantibodies (GAD65 and IA-2) confirms autoimmune Type 1 (Type 1A) diabetes mellitus. MODY is an autosomal dominant monogenic defect that is autoantibody-negative, ketosis-prone Type 2 diabetes lacks islet autoantibodies and typically recovers beta-cell reserve, and gestational diabetes is diagnosed during pregnancy.",
+    "reference": "ADA Standards of Care in Diabetes: Classification and Diagnosis"
+  },
+  {
+    "id": "cche-b01-028",
+    "competency": "A.3.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Scientific and technical components",
+    "category": "problem",
+    "math": true,
+    "question": "A reaction product has a molar absorptivity of $\\varepsilon = 6{,}220\\text{ L}\\cdot\\text{mol}^{-1}\\cdot\\text{cm}^{-1}$ at $340\\text{ nm}$. In a cuvette with pathlength $b = 1.00\\text{ cm}$, the measured absorbance is $0.311$. What is the concentration in $\\mu\\text{mol/L}$?",
+    "options": [
+      "$5.00\\text{ }\\mu\\text{mol/L}$",
+      "$25.0\\text{ }\\mu\\text{mol/L}$",
+      "$100\\text{ }\\mu\\text{mol/L}$",
+      "$50.0\\text{ }\\mu\\text{mol/L}$"
+    ],
+    "answer": 3,
+    "explanation": "Given: $A = 0.311$, $\\varepsilon = 6{,}220\\text{ L}\\cdot\\text{mol}^{-1}\\cdot\\text{cm}^{-1}$, $b = 1.00\\text{ cm}$\nFormula: $A = \\varepsilon b c \\implies c = \\dfrac{A}{\\varepsilon b}$\nSubstitution: $c = \\dfrac{0.311}{6{,}220 \\times 1.00} = 5.00 \\times 10^{-5}\\text{ mol/L} = 50.0\\text{ }\\mu\\text{mol/L}$\nAnswer: $50.0\\text{ }\\mu\\text{mol/L}$\n$5.00\\text{ }\\mu\\text{mol/L}$ is a 10-fold unit conversion error. $25.0\\text{ }\\mu\\text{mol/L}$ divides by $2\\text{ cm}$. $100\\text{ }\\mu\\text{mol/L}$ doubles the concentration.",
+    "reference": "Bishop's Clinical Chemistry: Spectrophotometry"
+  },
+  {
+    "id": "cche-b01-029",
+    "competency": "D.2.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Endocrine function tests",
+    "category": "theory",
+    "question": "During the luteal phase of the menstrual cycle, which hormone is secreted primarily by the corpus luteum to convert the endometrium into a secretory lining and raise basal body temperature?",
+    "options": [
+      "Follicle-stimulating hormone (FSH)",
+      "Progesterone",
+      "Prolactin",
+      "Inhibin A"
+    ],
+    "answer": 1,
+    "explanation": "Progesterone is synthesized by the corpus luteum after ovulation to induce endometrial secretory changes for implantation and produce a thermogenic rise in basal body temperature. FSH is secreted by the anterior pituitary to recruit ovarian follicles, prolactin promotes lactation, and inhibin A suppresses pituitary FSH secretion without driving endometrial secretory transformation.",
+    "reference": "Bishop's Clinical Chemistry: Gonadal Function"
+  },
+  {
+    "id": "cche-b01-030",
+    "competency": "A.2.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Scientific and technical components",
+    "category": "theory",
+    "question": "Why is a photomultiplier tube (PMT) favored over a simple barrier-layer photocell in high-sensitivity clinical spectrophotometers and fluorometers?",
+    "options": [
+      "It amplifies weak light signals via cascading secondary electron emission across dynodes",
+      "It isolates a single narrow wavelength band without requiring a prism or grating",
+      "It eliminates stray light from the sample compartment by polarizing incident beams",
+      "It operates without an external high-voltage power supply at any wavelength"
+    ],
+    "answer": 0,
+    "explanation": "A photomultiplier tube contains a photosensitive cathode and a series of dynodes at increasing positive potentials that multiply each photoelectron by secondary emission, yielding high gain and rapid response for low-light UV and fluorescence measurements. Wavelength isolation is performed by the monochromator, stray light is not removed by PMT polarization, and a PMT requires a stable high-voltage supply.",
+    "reference": "Bishop's Clinical Chemistry: Analytical Techniques and Instrumentation"
+  },
+  {
+    "id": "cche-b01-031",
+    "competency": "A.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Scientific and technical components",
+    "category": "theory",
+    "question": "An adult patient is scheduled for a 75-g oral glucose tolerance test (OGTT). Which pre-test preparation should the laboratory verify before administering the glucose load?",
+    "options": [
+      "Strict low-carbohydrate ketogenic diet for 3 days followed by a 4-hour fast",
+      "Two-hour brisk walk immediately before the fasting baseline blood draw",
+      "Unrestricted diet (>= 150 g carbohydrate/day) for 3 days and an 8- to 14-hour fast",
+      "Routine morning insulin injection 30 minutes prior to drinking the glucose solution"
+    ],
+    "answer": 2,
+    "explanation": "Standard OGTT preparation requires at least 150 g/day of dietary carbohydrate for 3 days beforehand to avoid false-positive carbohydrate-depletion intolerance, followed by an overnight fast of 8 to 14 hours and resting without smoking during the test. Carbohydrate restriction causes false glucose intolerance, vigorous exercise alters glucose uptake, and exogenous insulin distorts the glycemic response.",
+    "reference": "Tietz Fundamentals of Clinical Chemistry: Carbohydrates"
+  },
+  {
+    "id": "cche-b01-032",
+    "competency": "D.1.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Endocrine function tests",
+    "category": "theory",
+    "question": "A euthyroid patient with familial dysalbuminemic hyperthyroxinemia (FDH) has a normal TSH but repeatedly elevated Free T4 on a routine one-step analog immunoassay. Which method should be used to obtain an accurate Free T4 result?",
+    "options": [
+      "Total T4 by competitive chemiluminescent immunoassay",
+      "Thyroid-stimulating immunoglobulin bioassay",
+      "Thyroglobulin measurement by immunometric assay",
+      "Equilibrium dialysis followed by tandem mass spectrometry"
+    ],
+    "answer": 3,
+    "explanation": "Equilibrium dialysis physically separates free thyroxine from abnormal binding proteins (such as the mutated albumin in FDH) across a semipermeable membrane before quantification by LC-MS/MS, serving as the reference method for Free T4. Total T4 is elevated in FDH, TSI evaluates Graves disease, and thyroglobulin monitors differentiated thyroid cancer.",
+    "reference": "Tietz Fundamentals of Clinical Chemistry: Thyroid Function"
+  },
+  {
+    "id": "cche-b01-033",
+    "competency": "D.1.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Endocrine function tests",
+    "category": "theory",
+    "question": "A patient presents with suppressed TSH (< 0.01 mIU/L; reference 0.4–4.0 mIU/L) and elevated Free T4 (3.2 ng/dL; reference 0.8–1.8 ng/dL). Which laboratory test directly confirms Graves disease rather than subacute thyroiditis or exogenous levothyroxine intake?",
+    "options": [
+      "TSH receptor antibody (TRAb / thyroid-stimulating immunoglobulin)",
+      "Serum thyroglobulin concentration alone",
+      "Total T3-to-reverse T3 molar ratio",
+      "Urine iodine-to-creatinine spot ratio"
+    ],
+    "answer": 0,
+    "explanation": "TSH receptor antibodies (TRAb) or thyroid-stimulating immunoglobulins (TSI) directly target and stimulate the TSH receptor, confirming Graves disease and distinguishing it from destructive thyroiditis or exogenous hormone ingestion. Thyroglobulin is elevated in both Graves and thyroiditis, rT3 ratios reflect nonthyroidal illness, and urine iodine reflects dietary iodine status.",
+    "reference": "Henry's Clinical Diagnosis and Management: Thyroid Function"
+  },
+  {
+    "id": "cche-b01-034",
+    "competency": "E.1.1",
+    "bloom": "remembering",
+    "difficulty": "easy",
+    "topic": "Toxicology, therapeutic drug monitoring and blood gases",
+    "category": "theory",
+    "question": "Which illicit stimulant produces sympathomimetic toxicity (tachycardia, hypertension, mydriasis) and commonly causes false-positive urine immunoassay screens in patients taking over-the-counter pseudoephedrine?",
+    "options": [
+      "Phencyclidine (PCP)",
+      "Methamphetamine",
+      "Methadone",
+      "Secobarbital"
+    ],
+    "answer": 1,
+    "explanation": "Amphetamine and methamphetamine immunoassays frequently cross-react with structurally related sympathomimetic amines such as pseudoephedrine and ephedrine, requiring confirmatory GC-MS or LC-MS/MS testing. PCP is a dissociative anesthetic, methadone is a synthetic opioid, and secobarbital is a CNS-depressant barbiturate.",
+    "reference": "Bishop's Clinical Chemistry: Toxicology"
+  },
+  {
+    "id": "cche-b01-035",
+    "competency": "F.1.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Toxicology, therapeutic drug monitoring and blood gases",
+    "category": "theory",
+    "question": "An anxious patient with rapid, shallow breathing has the following arterial blood gas results: pH 7.54 (ref 7.35–7.45), $p\\text{CO}_2$ 25 mmHg (ref 35–45 mmHg), and $\\text{HCO}_3^-$ 21 mmol/L (ref 22–26 mmol/L). Which acid-base disorder is present?",
+    "math": true,
+    "options": [
+      "Partially compensated metabolic alkalosis",
+      "Uncompensated metabolic acidosis",
+      "Acute respiratory alkalosis",
+      "Mixed respiratory and metabolic acidosis"
+    ],
+    "answer": 2,
+    "explanation": "An elevated pH (7.54) with a decreased $p\\text{CO}_2$ (25 mmHg) indicates primary respiratory alkalosis, and a minimal drop in $\\text{HCO}_3^-$ (21 mmol/L, roughly 2 mmol/L per 10 mmHg fall in $p\\text{CO}_2$) reflects acute cellular buffering before renal compensation occurs. Metabolic alkalosis would elevate $p\\text{CO}_2$ and $\\text{HCO}_3^-$, whereas acidosis lowers pH.",
+    "reference": "Bishop's Clinical Chemistry: Blood Gases, pH, and Buffer Systems"
+  },
+  {
+    "id": "cche-b01-036",
+    "competency": "C.4.3",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Carbohydrates, lipids and lipoproteins",
+    "category": "theory",
+    "question": "Under the National Cholesterol Education Program (NCEP) Adult Treatment Panel analytical performance goals, what maximum imprecision (CV) and bias are recommended for clinical total cholesterol assays?",
+    "options": [
+      "CV <= 10.0% and bias <= +/-10.0%",
+      "CV <= 5.0% and bias <= +/-8.0%",
+      "CV <= 1.0% and bias <= +/-0.5%",
+      "CV <= 3.0% and bias <= +/-3.0%"
+    ],
+    "answer": 3,
+    "explanation": "NCEP guidelines require total cholesterol methods to achieve an analytical CV <= 3.0% and bias <= +/-3.0% (total analytical error <= 8.9%–9.0%) so patients are not misclassified across cardiovascular risk cutoffs. Tolerances of 5%–10% exceed NCEP limits and cause misclassification, while 1.0%/0.5% is unnecessarily stringent for routine analyzers.",
+    "reference": "Bishop's Clinical Chemistry: Lipids and Lipoproteins (NCEP Guidelines)"
+  },
+  {
+    "id": "cche-b01-037",
+    "competency": "E.2.1",
+    "bloom": "remembering",
+    "difficulty": "easy",
+    "topic": "Toxicology, therapeutic drug monitoring and blood gases",
+    "category": "theory",
+    "question": "Ingestion of illicitly distilled liquor contaminated with methanol causes high-anion-gap metabolic acidosis and optic nerve damage. Which toxic metabolite is directly responsible for these effects?",
+    "options": [
+      "Formic acid (formate)",
+      "Oxalic acid (oxalate)",
+      "Acetaldehyde",
+      "Isopropanol (acetone)"
+    ],
+    "answer": 0,
+    "explanation": "Methanol is oxidized by alcohol dehydrogenase to formaldehyde and then by aldehyde dehydrogenase to formic acid (formate), which inhibits cytochrome oxidase, produces severe high-anion-gap acidosis, and damages the retina and optic nerve. Oxalic acid is the nephrotoxic metabolite of ethylene glycol, acetaldehyde derives from ethanol, and acetone derives from isopropanol.",
+    "reference": "Tietz Fundamentals of Clinical Chemistry: Clinical Toxicology"
+  },
+  {
+    "id": "cche-b01-038",
+    "competency": "C.6.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Specific proteins, liver function and clinical enzymology",
+    "category": "theory",
+    "question": "A patient has an isolated elevation of alkaline phosphatase (ALP) alongside a normal gamma-glutamyltransferase (GGT), but the clinician notes chronic alcohol use could complicate GGT interpretation. Which alternative enzyme confirms hepatobiliary origin of elevated ALP without being induced by alcohol or anticonvulsants?",
+    "options": [
+      "Aspartate aminotransferase (AST)",
+      "5'-Nucleotidase (5'-NT)",
+      "Lactate dehydrogenase (LDH)",
+      "Creatine kinase (CK)"
+    ],
+    "answer": 1,
+    "explanation": "5'-Nucleotidase (5'-NT) is a hepatobiliary membrane enzyme that rises in cholestasis alongside ALP, remains normal in bone disorders, and is not induced by ethanol or enzyme-inducing drugs like phenytoin. AST and LDH lack biliary specificity, and CK reflects skeletal or cardiac muscle rather than hepatobiliary disease.",
+    "reference": "Henry's Clinical Diagnosis and Management: Evaluation of Liver Function"
+  },
+  {
+    "id": "cche-b01-039",
+    "competency": "C.2.3",
+    "bloom": "analyzing",
+    "difficulty": "hard",
+    "topic": "Water balance, electrolytes, NPN and inorganic ions",
+    "category": "theory",
+    "question": "A 6-year-old recovering from influenza develops recurrent vomiting, lethargy, and confusion after receiving aspirin. Lab results show plasma ammonia 210 umol/L (ref 11–32 umol/L), AST 340 U/L (ref 10–40 U/L), glucose 44 mg/dL (ref 70–99 mg/dL), and normal total bilirubin (0.6 mg/dL; ref 0.2–1.2 mg/dL). Which condition best explains this profile?",
+    "options": [
+      "Acute poststreptococcal glomerulonephritis",
+      "Extrahepatic biliary atresia",
+      "Reye syndrome with hepatic mitochondrial injury",
+      "Gilbert syndrome triggered by fasting"
+    ],
+    "answer": 2,
+    "explanation": "Reye syndrome classically follows salicylate use during a viral illness in children, causing acute mitochondrial dysfunction that produces marked hyperammonemia, elevated transaminases, and hypoglycemia with normal or minimally changed bilirubin. Glomerulonephritis presents with azotemia and hematuria, biliary atresia causes conjugated hyperbilirubinemia, and Gilbert syndrome causes isolated unconjugated hyperbilirubinemia.",
+    "reference": "Bishop's Clinical Chemistry: Nonprotein Nitrogen Compounds and Liver Disease"
+  },
+  {
+    "id": "cche-b01-040",
+    "competency": "C.6.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Specific proteins, liver function and clinical enzymology",
+    "category": "theory",
+    "question": "Why is the Jendrassik-Grof diazo method generally preferred over the older Malloy-Evelyn method for routine serum bilirubin determination?",
+    "options": [
+      "It uses methanol as an accelerator, avoiding all protein precipitation",
+      "It measures direct bilirubin at 340 nm without requiring diazo reagent",
+      "It reacts solely with delta bilirubin and ignores unconjugated bilirubin",
+      "It uses caffeine-sodium benzoate and resists hemoglobin and pH interference"
+    ],
+    "answer": 3,
+    "explanation": "The Jendrassik-Grof method uses caffeine-sodium benzoate as an accelerator and measures alkaline blue-green azobilirubin at 600 nm after adding ascorbic acid and tartrate, making it far less sensitive to pH shifts, protein precipitation, and hemoglobin interference than Malloy-Evelyn. Malloy-Evelyn uses methanol, diazo methods measure at 540–600 nm rather than 340 nm, and total bilirubin includes unconjugated bilirubin.",
+    "reference": "Bishop's Clinical Chemistry: Liver Function"
   }
 ]

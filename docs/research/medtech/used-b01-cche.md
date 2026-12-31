@@ -20,3 +20,23 @@
 - cche-b01-018: Insulinoma (hypoglycemia, elevated insulin and C-peptide, negative sulfonylurea)
 - cche-b01-019: NIST neutral-density glass filters verifying photometric accuracy and linearity
 - cche-b01-020: Subclinical hypothyroidism table chart (high TSH, normal FT4, positive anti-TPO)
+- cche-b01-021: Plain red-top 30-60 min clotting time before centrifugation to prevent fibrin clots
+- cche-b01-022: 20-day parallel crossover testing for new unassayed QC lot mean and SD
+- cche-b01-023: Capillary heel-stick wipe first drop and avoid milking (interstitial fluid/hemolysis)
+- cche-b01-024: Percent transmittance calculation from absorbance (A = 0.602 -> 25.0%T)
+- cche-b01-025: Creatinine glomerular filtration + ~7-10% proximal tubular secretion overestimating GFR
+- cche-b01-026: Avoiding fish/shellfish 48-72h before 24-h urine arsenic (arsenobetaine)
+- cche-b01-027: Autoimmune Type 1 DM (low C-peptide, positive GAD65 and IA-2 autoantibodies)
+- cche-b01-028: Beer-Lambert concentration in umol/L from A, molar absorptivity, and pathlength
+- cche-b01-029: Corpus luteum progesterone driving secretory endometrium and basal temp rise
+- cche-b01-030: Photomultiplier tube (PMT) cascading secondary electron amplification at dynodes
+- cche-b01-031: OGTT 3-day >=150 g/day carbohydrate diet and 8-14h overnight fast prep
+- cche-b01-032: Equilibrium dialysis + LC-MS/MS for Free T4 in familial dysalbuminemic hyperthyroxinemia
+- cche-b01-033: TRAb/TSI distinguishing Graves disease from subacute thyroiditis or exogenous T4
+- cche-b01-034: Methamphetamine sympathomimetic toxidrome and pseudoephedrine immunoassay cross-reactivity
+- cche-b01-035: Acute respiratory alkalosis ABG interpretation (pH 7.54, pCO2 25, HCO3- 21)
+- cche-b01-036: NCEP total cholesterol analytical goals (CV <= 3.0%, bias <= +/-3.0%)
+- cche-b01-037: Methanol metabolism to formic acid causing HAGMA and optic nerve toxicity
+- cche-b01-038: 5'-Nucleotidase (5'-NT) confirming hepatobiliary ALP without alcohol/drug induction
+- cche-b01-039: Reye syndrome (hyperammonemia, high AST, hypoglycemia, normal bilirubin post-aspirin)
+- cche-b01-040: Jendrassik-Grof (caffeine-sodium benzoate, 600 nm) resistance to Hb/pH vs Malloy-Evelyn
