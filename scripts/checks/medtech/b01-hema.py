@@ -19,3 +19,14 @@ def hema_b01_039():
 def hema_b01_040():
     sens, spec = 0.84, 0.92
     return sens / (1 - spec)
+
+
+def hema_b01_043():
+    fe, uibc = 40, 360
+    tibc = fe + uibc
+    return 0.70 * tibc
+
+
+def hema_b01_060():
+    a_test, a_blank, a_water = 0.420, 0.020, 0.820
+    return (a_test - a_blank) / (a_water - a_blank) * 100

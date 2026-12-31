@@ -40,3 +40,23 @@
 - hema-b01-038: Endothelial prostacyclin (PGI2) elevating platelet cAMP to inhibit aggregation
 - hema-b01-039: Calculation — Chang's percent correction for 1:1 aPTT mixing study
 - hema-b01-040: Calculation — Positive likelihood ratio (LR+) from sensitivity and specificity
+- hema-b01-041: Preanalytical rejection of clotted K2EDTA specimen (never remove clot and run)
+- hema-b01-042: Toxic granulation and Dohle bodies from accelerated marrow granulopoiesis in sepsis
+- hema-b01-043: Calculation — Estimated serum transferrin from serum iron and UIBC
+- hema-b01-044: Lyse-resistant RBCs and nRBCs causing spurious leukocytosis on impedance analyzer
+- hema-b01-045: Type 2B von Willebrand disease (mild thrombocytopenia, enhanced low-dose ristocetin aggregation)
+- hema-b01-046: Erythroid cytoplasmic color transition (royal blue -> muddy gray-blue -> salmon-pink)
+- hema-b01-047: Decreased osmotic fragility in beta-thalassemia minor target cells
+- hema-b01-048: D-dimer neoepitope specificity for Factor XIIIa-cross-linked fibrin vs primary fibrinogenolysis
+- hema-b01-049: One-stage Factor VIII:C clotting assay using Factor VIII-deficient substrate plasma
+- hema-b01-050: Microscopy figure — Basophilic stippling in pyrimidine 5'-nucleotidase deficiency
+- hema-b01-051: Three-part impedance WBC differential using controlled cytoplasmic lytic shrinkage
+- hema-b01-052: Kohler illumination setup (partly close field diaphragm, focus condenser edges)
+- hema-b01-053: Wedge smear adjustment for polycythemia (lower spreader angle ~20-25 deg, smaller drop)
+- hema-b01-054: Supravital staining (new methylene blue) precipitating rRNA in living unfixed reticulocytes
+- hema-b01-055: Terminal deoxynucleotidyl transferase (TdT) nuclear marker in ALL lymphoblasts
+- hema-b01-056: BCR::ABL1 p190 (minor) isoform predominance in Ph-positive B-ALL vs p210 in CML
+- hema-b01-057: Megakaryocyte maturation sequence (megakaryoblast -> promegakaryocyte -> granular -> mature)
+- hema-b01-058: Relative lymphocytosis from absolute neutropenia vs true absolute lymphocytosis
+- hema-b01-059: Westgard R_4s random error rule (+2.3 SD and -2.1 SD within-run spread >4 SD)
+- hema-b01-060: Calculation — Osmotic fragility percent hemolysis at 0.50% NaCl
