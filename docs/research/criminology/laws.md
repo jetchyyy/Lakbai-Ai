@@ -1027,3 +1027,6 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-WATER-27K** [C] Refusing entry, inspection and monitoring is a prohibited act. RA 9275, Sec. 27(k).
 - **B3-EV-19** [C] Public documents include notarized documents except last wills, and public records kept in the Philippines of private documents required by law to be entered; all other writings are private. Rule 132, Sec. 19.
 - **B3-EV-133-5** [C] Weighing expert opinion: sufficient facts or data, reliable principles and methods, reliable application. Rule 133, Sec. 5.
+- **B3-EV-20** [C] A private document offered as authentic is proved by anyone who saw it executed or written, among other means. Rule 132, Sec. 20.
+- **B3-EV-23** [C] Entries in public records made in duty are prima facie evidence of the facts; other public documents are evidence, even against a third person, of the fact of execution and its date. Rule 132, Sec. 23.
+- **B3-EV-24** [C] Official records of public documents are proved by official publication or a copy attested by the legal custodian or deputy. Rule 132, Sec. 24.

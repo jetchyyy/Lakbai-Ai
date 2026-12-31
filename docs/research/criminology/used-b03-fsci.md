@@ -40,3 +40,23 @@
 - fsci-b03-038: smoothing wrinkled skin of a water-soaked body
 - fsci-b03-039: which drawn part bears the headstamp
 - fsci-b03-040: vitamin K for coumarin anticoagulant bleeding
+- fsci-b03-041: semi-automatic action defined
+- fsci-b03-042: proving a private receipt through an eyewitness to its writing
+- fsci-b03-043: crop factor equivalent of a 50 mm lens
+- fsci-b03-044: spot metering for a small subject
+- fsci-b03-045: one signature per sheet in request writing
+- fsci-b03-046: exclusive versus inclusive comparison question
+- fsci-b03-047: which part supplies primer residue elements
+- fsci-b03-048: developing prints on the adhesive side of tape
+- fsci-b03-049: what a lone bullet can reveal
+- fsci-b03-050: individual marks separate same-model barrels
+- fsci-b03-051: three settings changed with equal exposure
+- fsci-b03-052: habitual features of natural writing
+- fsci-b03-053: symbols of the second subsecondary
+- fsci-b03-054: what a notarized deed proves against third persons
+- fsci-b03-055: tonic level versus phasic response
+- fsci-b03-056: side view cannot give total land count
+- fsci-b03-057: identification tests done by the laboratory examiner
+- fsci-b03-058: count of a scarred loop taken from the opposite finger
+- fsci-b03-059: which pistol parts to mark
+- fsci-b03-060: proving an official record with an attested copy
