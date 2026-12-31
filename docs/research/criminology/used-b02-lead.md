@@ -7,7 +7,7 @@
 - lead-b02-005: ningas-kugon meaning
 - lead-b02-006: budget states resources in figures
 - lead-b02-007: collaborating resolves recurring conflict
-- lead-b02-008: delivery periods by penalty: correctional 18 hours
+- lead-b02-008: torture statements usable only against the torturer
 - lead-b02-009: penalty for violating the Flag Code
 - lead-b02-010: problem-oriented policing response stage: tailor beyond arrest
 - lead-b02-011: PCG search and rescue at sea
@@ -16,7 +16,7 @@
 - lead-b02-014: delegating (able and willing) vs laissez-faire abdication
 - lead-b02-015: half-mast means halfway between top and bottom
 - lead-b02-016: limited resources mean opportunity cost
-- lead-b02-017: assisting counsel disqualification: one charged with prosecution
+- lead-b02-017: commanding officer who knew of torture and did nothing is liable as principal
 - lead-b02-018: Confidential classification: administrative embarrassment or injury to individual
 - lead-b02-019: PCG attached to DOTr / aids to navigation
 - lead-b02-020: problem-oriented policing is Herman Goldstein's
@@ -60,11 +60,11 @@
 - lead-b02-058: half-mast for governor three days
 - lead-b02-059: BP 880: no action within two working days means granted
 - lead-b02-060: problem-oriented model case
-- lead-b02-061: BP 880: police contingent 100 meters
+- lead-b02-061: extradition appeal within 10 days stays execution
 - lead-b02-062: departmentation by territory
 - lead-b02-063: impersonality of bureaucracy
 - lead-b02-064: marauder vs commuter
-- lead-b02-065: no lawyer available: no custodial investigation
+- lead-b02-065: IAS investigates serious injury of suspect in custody on its own
 - lead-b02-066: project definition single-use
 - lead-b02-067: program vs project
 - lead-b02-068: second generation CPTED community culture

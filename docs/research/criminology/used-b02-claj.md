@@ -23,14 +23,14 @@
 - claj-b02-021: mere presence without agreement is not conspiracy
 - claj-b02-022: ATA terrorism requires a purpose to intimidate or coerce
 - claj-b02-023: drug cases go to designated RTCs even if small quantity
-- claj-b02-024: search of house with occupant absent: two local witnesses
+- claj-b02-024: search warrant application outside place of crime for compelling reasons
 - claj-b02-025: court wiretap authority limited to listed crimes (theft excluded)
 - claj-b02-026: prescription runs again if proceedings unjustifiably stopped
 - claj-b02-027: BJMP holds sentenced person awaiting transfer to national penitentiary
 - claj-b02-028: direct bribery: agree to act that is not a crime
 - claj-b02-029: territoriality characteristic of criminal law
 - claj-b02-030: band aggravating (more than three armed)
-- claj-b02-031: online libel liability limited to original author
+- claj-b02-031: taking without lewd designs is not forcible abduction
 - claj-b02-032: factors in weighing preponderance: manner, intelligence, means of knowing; numbers not controlling
 - claj-b02-033: estafa by false pretense before the fraud
 - claj-b02-034: motion to suppress filed in court where action filed
@@ -39,7 +39,7 @@
 - claj-b02-037: information in the name of the People
 - claj-b02-038: objection must state grounds
 - claj-b02-039: no intention to commit so grave a wrong
-- claj-b02-040: conspiracy to commit arson is punishable
+- claj-b02-040: accessory by profiting from effects of estafa
 - claj-b02-041: indiscriminate firing by off-duty police: one degree higher
 - claj-b02-042: pre-trial matters include plea bargaining and stipulation
 - claj-b02-043: lupon: adjoining barangays in different cities may agree
