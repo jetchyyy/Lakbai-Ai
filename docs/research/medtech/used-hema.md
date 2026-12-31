@@ -180,3 +180,23 @@
 - hema-178: Sideroblastic anemia (dimorphic smear, Pappenheimer bodies, >=15% ring sideroblasts)
 - hema-179: Acute leukemia work-up (marrow blasts, flow cytometry, cytogenetics/molecular)
 - hema-180: EBV infectious mononucleosis (>=50% lymphs, >=10% Downey cells, positive heterophile)
+- hema-181: Chediak-Higashi syndrome giant fused azurophilic granules and albinism
+- hema-182: Leukocyte adhesion deficiency type 1 (LAD-1, absent CD18, neutrophilia without pus)
+- hema-183: May-Hegglin anomaly (Dohle-like inclusions + giant platelets) vs toxic sepsis
+- hema-184: AML M4Eo inv(16) CBFB::MYH11 with abnormal basophilic-granule eosinophils
+- hema-185: Waldenstrom macroglobulinemia (IgM, lymphoplasmacytic, hyperviscosity, no lytic lesions)
+- hema-186: Smear review for platelet clumping as first step in unexpected thrombocytopenia
+- hema-187: Light transmission platelet aggregometry (LTA) measuring PRP transmittance increase
+- hema-188: Chart figure — Bernard-Soulier syndrome (giant platelets, absent ristocetin without plasma correction)
+- hema-189: Chart figure — Glanzmann thrombasthenia (absent ADP/collagen/epi/AA, normal ristocetin)
+- hema-190: Heparin-induced thrombocytopenia (HIT: >50% drop, thrombosis, anti-PF4/SRA)
+- hema-191: Essential thrombocythemia (CALR+, giant platelets, splenomegaly) vs reactive thrombocytosis
+- hema-192: von Willebrand disease (low FVIII, prolonged aPTT, RIPA corrects with normal plasma)
+- hema-193: Vitamin K-dependent procoagulants (Factors II, VII, IX, X)
+- hema-194: Contact activation group (Factor XII, XI, prekallikrein, HMWK)
+- hema-195: Fibrinogen group consumed during clotting (Factors I, V, VIII, XIII)
+- hema-196: Factor XIIIa covalent cross-linking rendering fibrin clot insoluble in 5M urea
+- hema-197: Extrinsic pathway initiation by Tissue Factor + Factor VIIa + Ca2+
+- hema-198: Prothrombinase complex (Xa-Va-PL-Ca2+) cleaving prothrombin to thrombin
+- hema-199: Plasmin cleaving cross-linked fibrin into D-dimers
+- hema-200: Activated Protein C with Protein S inactivating Factors Va and VIIIa
