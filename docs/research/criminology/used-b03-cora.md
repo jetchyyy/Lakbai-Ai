@@ -62,7 +62,7 @@
 - cora-b03-060: detention credit not applied to a fine-only sentence
 - cora-b03-061: manual-service detail excludes PDL over fifty
 - cora-b03-062: suspected torture reported even without complaint (Mandela 71)
-- cora-b03-063: year-4 GCTA plus six study months: 366 days
+- cora-b03-063: escapee is excluded from release under Art. 29 when detention equals the possible maximum
 - cora-b03-064: ICCPR aim of penitentiary system: reformation and social rehabilitation
 - cora-b03-065: one unrelated prior conviction does not bar full detention credit
 - cora-b03-066: pecuniary aid for PDL injured stopping a riot

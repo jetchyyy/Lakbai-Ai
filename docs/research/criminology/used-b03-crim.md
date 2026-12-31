@@ -75,7 +75,7 @@
 - crim-b03-073: phrenology versus Lombroso
 - crim-b03-074: lupon members are persons in authority, unpaid
 - crim-b03-075: risk principle: intensive services to high-risk
-- crim-b03-076: plan a before-after comparison for a patrol scheme
+- crim-b03-076: plan for a qualitative study of a little-known experience: interviews, themes, participant check
 - crim-b03-077: Type I error in a training study
 - crim-b03-078: vishing advice: caller ID can be spoofed
 - crim-b03-079: every incident has an action plan, not always written
