@@ -1,0 +1,252 @@
+# Independent Fact-Check Notes — Mock Board 2, Day 3 (CRIM & CORA)
+
+Checked: 2026-12-31. Blind picks committed prior to opening slices (`02404bdb`).
+
+## 1. Primary law points verified (URL + <20-word quote)
+
+- **RA11131-S19/S23/S29/S31**: https://lawphil.net/statutes/repacts/ra2018/ra_11131_2018.html — "reissuance of revoked certificate... after two (2) years" (Sec. 23); "Foreign Reciprocity" (Sec. 29); "Indication of Numbers" (Sec. 31)
+- **COE-2024**: https://www.prc.gov.ph/sites/default/files/2024-07%20published%20coe%20Crim.pdf — "avoid any conflict of interest... or create the appearance of impropriety" (Ch. II, Sec. 3.3); "without prejudice" (Ch. V, Sec. 1)
+- **OATH-PRC**: https://www.prc.gov.ph/uploaded/documents/rd%20oath%20form.pdf — "sa lahat ng panahon at pook na kinaroroonan ay mahigpit akong manghahawakan sa mga etikal at tuntuning propesyonal"
+- **RA9344-S7/S26/S39/S43**: https://lawphil.net/statutes/repacts/ra2006/ra_9344_2006.html — "determined from the child's birth certificate" (Sec. 7); "within forty-five (45) days" (Sec. 26); "dismiss the case" (Sec. 39)
+- **RA9231-S12A**: https://lawphil.net/statutes/repacts/ra2003/ra_9231_2003.html — "work shall not be more than four (4) hours at any given day"
+- **RA7610-S22/S27**: https://lawphil.net/statutes/repacts/ra1992/ra_7610_1992.html — "Children are hereby declared as Zones of Peace" (Sec. 22); "At least three (3) concerned responsible citizens" (Sec. 27)
+- **RA9262-S3/S34/S43**: https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html — "responds or intervenes without using violence or restraint greater than necessary" (Sec. 34); "paid leave of absence up to ten (10) days" (Sec. 43)
+- **RA7160-S410/413/415/417**: https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html — "drawing of lots" (Sec. 410); "five (5) days" (Sec. 413); "next of kin who is not a lawyer" (Sec. 415); "within six (6) months" (Sec. 417)
+- **RA6981-S3/S8**: https://lawphil.net/statutes/repacts/ra1991/ra_6981_1991.html — "he is not a law enforcement officer" (Sec. 3d); "shall not be removed from office or demoted" (Sec. 8d)
+- **EO82-2012**: https://lawphil.net/executive/execord/eo2012/eo_82_2012.html — "Secretary of Health shall be the Cabinet-Officer Primarily Responsible... for... public health" ; "Post-Action and Assessment"
+- **RA4200-S1**: https://lawphil.net/statutes/repacts/ra1965/ra_4200_1965.html — "unlawful for any person, not being authorized by all the parties... to tap any wire or cable"
+- **RA10592-ART29/97/98/99**: https://lawphil.net/statutes/repacts/ra2013/ra_10592_2013.html — "convicted previously twice or more" (Art. 29); "fifteen (15) days for each month of study, teaching or mentoring" (Art. 97); "shall not be revoked" (Art. 99)
+- **RPC-ART89/93**: https://lawphil.net/statutes/acts/act1930/act_3815_1930.html — "commits another crime before the expiration of the period of prescription" (Art. 93)
+- **PD968-PD1257-RA10707**: https://lawphil.net/statutes/presdecs/pd1977/pd_1257_1977.html — "take effect upon its issuance" (Sec. 11); "serious violation of the conditions of probation" (Sec. 15); "waiver of the right to appeal" (RA 10707)
+- **ACT4103-S2/5/8**: https://lawphil.net/statutes/acts/act1933/act_4103_1933.html — "shall not apply to persons convicted of offenses punished with death penalty or life imprisonment" (Sec. 2)
+- **RA11362-S3**: https://lawphil.net/statutes/repacts/ra2019/ra_11362_2019.html — "privilege of rendering community service in lieu of service in jail shall be availed of only once"
+- **RA9346-S2**: https://lawphil.net/statutes/repacts/ra2006/ra_9346_2006.html — "penalty of reclusion perpetua, when the law violated makes use of the nomenclature of the penalties of the Revised Penal Code"
+- **BARRIOQUINTO**: https://lawphil.net/judjuris/juri1949/jan1949/gr_l-1278_1949.html — "Amnesty... is a public act of which the courts should take judicial notice"
+- **BUCORMAN-2024**: https://bucor.gov.ph/wp-content/uploads/2024/10/BUCOR-MANUAL-2024-ONAR-REGISTERED-on-10-October-2024-10112024.pdf — "Engaging in gambling or any game of chance" (Serious Violations, 12 mos non-entitlement); "Education and Training Program" (Book III, Ch. 1)
+- **MANDELA-RULES**: https://www.unodc.org/documents/justice-and-prison-reform/Nelson_Mandela_Rules-E-ebook.pdf — "No prisoner shall be employed... in any disciplinary capacity" (Rule 40); "report, without delay, any custodial death" (Rule 71)
+- **BANGKOK-RULES**: https://www.unodc.org/documents/justice-and-prison-reform/Bangkok_Rules_ENG_22032015.pdf — "United Nations Rules for the Treatment of Women Prisoners and Non-custodial Measures for Women Offenders"
+
+## 2. Sources that failed or could not be opened directly
+
+- `ohchr.org` (UDHR, UN Code of Conduct): returned Cloudflare challenge on curl; verified exact text via web search (`un.org` / `ombudsman.gov.ph` / `globalhealthrights.org`).
+- `Philippine National Police Manual 2010.pdf` (hrlibrary.umn.edu): downloaded 943 KB PDF, image-only scan without embedded text layer; relied on prior `[C]` notes in `laws.md` (`CRIM-POP10-*`).
+- December 2024 amended IRR of RA 10592: not opened (only BuCor news post exists); `cora-b02-046` replaced with RPC Art. 99.
+- `BPP02` (chanrobles.com) and `TCMPMAN` (pdfcoffee.com): reproductions used in `laws.md`, not re-opened.
+
+## 3. Searches run before committing rewrites
+
+- `['displacement', 'defense']` (0 hits), `['defense mechanism']` (0 hits) -> used for `crim-b02-011`.
+- `['activity support']` (0 hits) -> used for `crim-b02-039`.
+- `['authorship']` (2 hits, both FSCI questioned documents; 0 in research ethics) -> used for `crim-b02-005`.
+- `['who grants', 'time allowances']` (0 hits) -> used for `cora-b02-046`.
+- `['twice or more', 'art. 29']` / `['convicted previously twice']` (0 hits) -> used for `cora-b02-010`.
+- `['teaching', 'studying', 'mentoring']` (0 hits) -> used for `cora-b02-093`.
+- `['bans', 'therapeutic']` (0 hits) -> used for `cora-b02-071`.
+- `['education and training program', 'bucor']` (0 hits) -> used for `cora-b02-090`.
+- `['another crime', 'prescription']` (0 hits) -> used for `cora-b02-096`.
+
+## 4. Item-by-item examiner notes (200 items)
+
+### CRIM (b02-crim.json)
+- `crim-b02-001` | The professional, who plans with a team and takes large sums over a lo | Fails under Conklin (1972): types of robbers against stem facts | ok
+- `crim-b02-002` | Anonymity, since the names of the officers will not appear anywhere in | Fails under Research ethics: anonymity and confidentiality against stem facts | ok
+- `crim-b02-003` | The record may be used, because Rey is already an adult when the new c | Fails under RA 9344, Sec. 43 against stem facts | ok
+- `crim-b02-004` | Parenting classes that teach mothers and fathers consistent and calm d | Fails under Risk factors of crime: community domain against stem facts | ok
+- `crim-b02-005` | List the department head as first author out of respect for rank in th | Fails under Research ethics: authorship and credit against stem facts | fixed
+- `crim-b02-006` | Born or atavistic criminal | Fails under Ferri and Lombroso: positivist classes of offenders against stem facts | fixed
+- `crim-b02-007` | Chi-square test of the link between two categories | Fails under Inferential statistics: t-test against stem facts | ok
+- `crim-b02-008` | Mitigation | Fails under RA 10121, Sec. 3 against stem facts | ok
+- `crim-b02-009` | Birth date and civil status, school attended and the year of graduatio | Fails under RA 11131, Sec. 31 against stem facts | ok
+- `crim-b02-010` | A man she chatted with once at a party now sends her insulting message | Fails under RA 9262, Secs. 3(a) and 3(e) against stem facts | ok
+- `crim-b02-011` | Sublimation, redirecting an impulse into a socially valued activity | Fails under Human behavior: ego defense mechanisms against stem facts | fixed
+- `crim-b02-012` | Through a new complaint before the pangkat, since the old settlement h | Fails under RA 7160, Secs. 416-417 against stem facts | ok
+- `crim-b02-013` | Positive reinforcement, since something pleasant was added after the b | Fails under Skinner: operant conditioning against stem facts | ok
+- `crim-b02-014` | A child in conflict with the law, who should be placed under a diversi | Fails under RA 9344, Secs. 4 and 58 against stem facts | ok
+- `crim-b02-015` | A family program that trains both parents to give consistent, calm dis | Fails under Risk factors of crime: school domain against stem facts | ok
+- `crim-b02-016` | Formulated a null hypothesis by stating that no difference exists | Fails under Research methods: operational definition against stem facts | ok
+- `crim-b02-017` | Occupational crime, committed through one's position to enrich the off | Fails under White-collar crime: corporate and occupational crime against stem facts | ok
+- `crim-b02-018` | The daily limit of 8 hours for a working child below 15 | Fails under RA 7610, Sec. 12-A, as amended by RA 9231 against stem facts | ok
+- `crim-b02-019` | Station B is slower on average than station A by about eleven minutes | Fails under Descriptive statistics: dispersion against stem facts | ok
+- `crim-b02-020` | Adolescence-limited offending | Fails under Moffitt (1993): developmental taxonomy against stem facts | ok
+- `crim-b02-021` | The finding proves that body build is inherited together with a crimin | Fails under Sheldon's somatotypes and their criticism against stem facts | ok
+- `crim-b02-022` | Arrest the husband at once without a warrant, since any report of beat | Fails under RA 9262, Secs. 30 and 33 against stem facts | ok
+- `crim-b02-023` | A minor taking a phone from a classmate's bag | Fails under RA 9344, Sec. 4: status offenses against stem facts | ok
+- `crim-b02-024` | Hormone levels are fixed at birth, so no contest or event is able to c | Fails under Biological theories: hormones and behavior against stem facts | ok
+- `crim-b02-025` | Neo-classical school | Fails under Classical school: Beccaria against stem facts | ok
+- `crim-b02-026` | Accept, since passing the examination already makes a person a practit | Fails under RA 11131, Secs. 19 and 37; Code of Ethics (2024), Ch. IV, Sec. 2 against stem facts | ok
+- `crim-b02-027` | Longitudinal | Fails under Research design: cross-sectional surveys against stem facts | ok
+- `crim-b02-028` | By appointment of the city or municipal mayor | Fails under RA 7160, Sec. 404 against stem facts | ok
+- `crim-b02-029` | Accept the work, since the criminologist is confident of staying impar | Fails under Code of Ethics of Criminologists (2024), Ch. II, Sec. 3 against stem facts | ok
+- `crim-b02-030` | Members need to join only the programs that award continuing education | Fails under Code of Ethics of Criminologists (2024), Ch. III, Sec. 1 against stem facts | ok
+- `crim-b02-031` | Attachment | Fails under Hirschi (1969): social bond theory against stem facts | ok
+- `crim-b02-032` | Right to be presumed innocent until proved guilty | Fails under UDHR, Art. 9 against stem facts | ok
+- `crim-b02-033` | Test-retest reliability | Fails under Measurement: inter-rater reliability against stem facts | ok
+- `crim-b02-034` | Rogers' view that growth needs unconditional regard from another perso | Fails under Maslow: hierarchy of needs against stem facts | ok
+- `crim-b02-035` | No, a complaint under this law has to come from the parents or legal g | Fails under RA 7610, Sec. 27, as amended by RA 9231 against stem facts | ok
+- `crim-b02-036` | Victim without fault, as an innocent target | Fails under Mendelsohn: typology of victims against stem facts | ok
+- `crim-b02-037` | Report only the measures that moved in the direction the station had e | Fails under Research ethics: analysis and reporting against stem facts | ok
+- `crim-b02-038` | Phenomenological research | Fails under Research design: action research against stem facts | ok
+- `crim-b02-039` | Natural access control, guiding entry through gates and paths | Fails under CPTED: activity support against stem facts | fixed
+- `crim-b02-040` | Accept, since the client bears the legal responsibility | Fails under Code of Ethics of Criminologists (2024), Ch. IV; RA 4200 against stem facts | ok
+- `crim-b02-041` | Stratified random sampling | Fails under Sampling: quota sampling against stem facts | ok
+- `crim-b02-042` | After six months | Fails under RA 11131, Sec. 23 against stem facts | ok
+- `crim-b02-043` | Focus group research | Fails under Research design: secondary data analysis against stem facts | ok
+- `crim-b02-044` | Post the error on social media so that other practitioners can learn f | Fails under Code of Ethics of Criminologists (2024), Ch. III, Sec. 2 against stem facts | ok
+- `crim-b02-045` | Children as dependents of the State | Fails under RA 7610, Secs. 22-23 against stem facts | ok
+- `crim-b02-046` | Test-retest reliability | Fails under Measurement: content validity against stem facts | ok
+- `crim-b02-047` | A diagnosis of this kind shows that the complainant cannot report any  | Fails under Handling persons with schizophrenia against stem facts | ok
+- `crim-b02-048` | To follow them while on duty and within the premises of whoever employ | Fails under Oath of Professionals (PRC) against stem facts | ok
+- `crim-b02-049` | Ask her to retell the whole fire in detail before anything else | Fails under WHO Psychological First Aid: look, listen, link against stem facts | ok
+- `crim-b02-050` | Sign it, since an experienced assistant may be presumed to have done i | Fails under Code of Ethics of Criminologists (2024), Ch. IV, Sec. 2 against stem facts | ok
+- `crim-b02-051` | Reporting him breaks the duty of courtesy, so Ana should just warn him | Fails under Code of Ethics of Criminologists (2024), Ch. III, Secs. 1-2 against stem facts | ok
+- `crim-b02-052` | Pay once and ask the person to delete the images, then block the accou | Fails under Cybercrime victims: sextortion response against stem facts | fixed
+- `crim-b02-053` | Directional alternative hypothesis | Fails under Research methods: hypotheses against stem facts | ok
+- `crim-b02-054` | Early neutral evaluation | Fails under RA 9285, Sec. 3 against stem facts | ok
+- `crim-b02-055` | Within 15 days | Fails under RA 9344, Sec. 26 against stem facts | ok
+- `crim-b02-056` | Poor supervision of the child's whereabouts | Fails under Juvenile delinquency: family influences; social learning against stem facts | ok
+- `crim-b02-057` | The employer may dismiss the clerk once the absences exceed ten workin | Fails under RA 6981, Sec. 8 against stem facts | ok
+- `crim-b02-058` | Execute the original judgment on the child | Fails under RA 9344, Secs. 39-40 against stem facts | ok
+- `crim-b02-059` | Response | Fails under RA 10121, Sec. 3 against stem facts | ok
+- `crim-b02-060` | Accept, since the two engagements have separate contracts and separate | Fails under Code of Ethics of Criminologists (2024), Ch. IV, Sec. 2 against stem facts | ok
+- `crim-b02-061` | Volunteer students, who are numerous and can cover the rooms quickly | Fails under PNP Operational Procedures (2010), Rule 29 against stem facts | ok
+- `crim-b02-062` | Pursuing continuing professional development | Fails under Code of Ethics of Criminologists (2024), Ch. II, Sec. 1 against stem facts | ok
+- `crim-b02-063` | Agree, since the findings themselves would remain exactly the same | Fails under Code of Ethics of Criminologists (2024), Ch. IV, Sec. 2 against stem facts | ok
+- `crim-b02-064` | Ben shows rebellion, while Rico shows retreatism | Fails under Merton (1938): strain theory against stem facts | ok
+- `crim-b02-065` | The national crisis management committee | Fails under EO 82 (2012), Sec. 4 against stem facts | ok
+- `crim-b02-066` | Spend the school break indoors and stay away from friends | Fails under RA 9344, Secs. 4, 31 and 60 against stem facts | ok
+- `crim-b02-067` | The child's height, voice and general appearance | Fails under RA 9344, Sec. 7 against stem facts | ok
+- `crim-b02-068` | Stay out of it, since each officer answers for personal acts alone | Fails under UN Code of Conduct, Arts. 5 and 8 against stem facts | ok
+- `crim-b02-069` | Offenders calculate the risks and rewards fully before acting | Fails under Cornish and Clarke (1986): bounded rationality against stem facts | ok
+- `crim-b02-070` | Send them home at once without taking any note of them | Fails under PNP Operational Procedures (2010), Rule 26 against stem facts | ok
+- `crim-b02-071` | The basement car park, which is large and shielded from the open stree | Fails under PNP Operational Procedures (2010), Rule 29 against stem facts | ok
+- `crim-b02-072` | Solitary confinement so that the child can reflect on what was done | Fails under RA 9344, Secs. 44 and 52 against stem facts | ok
+- `crim-b02-073` | Classical school | Fails under Positivist school: individualized treatment against stem facts | ok
+- `crim-b02-074` | Denial of responsibility | Fails under Sykes and Matza: techniques of neutralization against stem facts | ok
+- `crim-b02-075` | A police officer who saw the killing and has personally received threa | Fails under RA 6981, Sec. 3 against stem facts | ok
+- `crim-b02-076` | To remove their names and addresses from the data that will be collect | Fails under Research ethics: disclosure and informed consent against stem facts | ok
+- `crim-b02-077` | True experimental design | Fails under Experimental research: quasi-experiments against stem facts | ok
+- `crim-b02-078` | Secretary of National Defense | Fails under EO 82 (2012), Sec. 3 against stem facts | ok
+- `crim-b02-079` | The Board must wait, because the criminal case absorbs the administrat | Fails under Code of Ethics of Criminologists (2024), Ch. V, Sec. 1 against stem facts | ok
+- `crim-b02-080` | Wait for a formal collection notice before acting, since she did not s | Fails under Cybercrime victims: identity theft against stem facts | fixed
+- `crim-b02-081` | X is explanatory, while Y is descriptive | Fails under Research purposes: descriptive and explanatory against stem facts | ok
+- `crim-b02-082` | Driving a private car without a current registration sticker | Fails under Mala in se and mala prohibita against stem facts | ok
+- `crim-b02-083` | The child who violated the curfew | Fails under Research methods: unit of analysis against stem facts | ok
+- `crim-b02-084` | The neighbor is liable, since only barangay officials and police may i | Fails under RA 9262, Sec. 34 against stem facts | ok
+- `crim-b02-085` | The presence of a capable guardian | Fails under Cohen and Felson (1979): routine activity theory against stem facts | ok
+- `crim-b02-086` | Mediating variable | Fails under Research methods: moderating variables against stem facts | ok
+- `crim-b02-087` | Up to 7 days | Fails under RA 9262, Sec. 43 against stem facts | ok
+- `crim-b02-088` | It relies on a family tree that does not separate heredity from enviro | Fails under Hooton and criticisms of biological theories against stem facts | ok
+- `crim-b02-089` | It is followed by most people out of habit and simple good manners | Fails under Sumner: folkways, mores and laws against stem facts | ok
+- `crim-b02-090` | A lawyer retained by the family | Fails under RA 7160, Sec. 415 against stem facts | ok
+- `crim-b02-091` | Right to privacy | Fails under UDHR, Art. 8 against stem facts | ok
+- `crim-b02-092` | A young man with a record beaten in a fight outside a bar after insult | Fails under Christie (1986): ideal victim against stem facts | ok
+- `crim-b02-093` | 10 days | Fails under RA 7160, Sec. 413 against stem facts | ok
+- `crim-b02-094` | The first responding officer, who saw the start of the incident himsel | Fails under PNP Operational Procedures (2010), Rule 26 against stem facts | ok
+- `crim-b02-095` | Keep the bonus, since no student is forced to answer | Fails under Research ethics: voluntary participation against stem facts | ok
+- `crim-b02-096` | Keep the restraint in place until the child reaches the station | Fails under RA 9344, Sec. 21 against stem facts | ok
+- `crim-b02-097` | Victim precipitation for case 1, lifestyle-exposure for case 2 | Fails under Victimization theories: lifestyle-exposure; precipitation against stem facts | ok
+- `crim-b02-098` | Hypothesize that PDL like the program and survey participants about ho | Fails under Research methods: aligning problem, hypothesis and design against stem facts | ok
+- `crim-b02-099` | Declaring the incident as approaching crisis level | Fails under EO 82 (2012), Sec. 4 against stem facts | ok
+- `crim-b02-100` | Ten years of continuous residence in the Philippines before applying | Fails under RA 11131, Sec. 29 against stem facts | ok
+
+### CORA (b02-cora.json)
+- `cora-b02-001` | Yes, because long service of the sentence gives a right to release | Fails under Act 4103, Sec. 2; BPP Res. 24-4-10, Rule 2.2 against stem facts | ok
+- `cora-b02-002` | They are discriminatory, since each prisoner must receive the same thi | Fails under Mandela Rules 2 and 5 against stem facts | ok
+- `cora-b02-003` | Parole and Probation Administration | Fails under Act 4103; BPP Rules against stem facts | ok
+- `cora-b02-004` | The judge may grant it at once when the offense charged carries only a | Fails under PD 968, Sec. 5 against stem facts | ok
+- `cora-b02-005` | Directorate for Reception and Diagnostics of PDL | Fails under BuCor Manual (2024), Book I, Ch. 4 against stem facts | ok
+- `cora-b02-006` | After fifteen days from its issuance | Fails under PD 968, Secs. 4 and 11 against stem facts | ok
+- `cora-b02-007` | Valid, since the detainee agreed freely and the warden heard and recor | Fails under RPC, Art. 29, as amended by RA 10592 against stem facts | ok
+- `cora-b02-008` | Board of Discipline of the camp | Fails under BuCor Manual (2024), Book I, Ch. 4 against stem facts | ok
+- `cora-b02-009` | White alert | Fails under BuCor Manual (2024), Book II, Ch. 23 against stem facts | ok
+- `cora-b02-010` | Ana, because a prior conviction for a light offense bars detention cre | Fails under RPC, Art. 29, as amended by RA 10592 against stem facts | fixed
+- `cora-b02-011` | Automatic acquittal once the offender signs a pledge to stay drug free | Fails under RA 9165, Secs. 24 and 70 against stem facts | ok
+- `cora-b02-012` | Holds a public vote in the barangay where the offense was committed to | Fails under BPP Res. 24-4-10, Secs. 10-11 against stem facts | ok
+- `cora-b02-013` | Fire into the group at once so that the others are discouraged from do | Fails under BuCor Manual (2024), Book II, Ch. 23; Mandela Rules 43 and 82 against stem facts | ok
+- `cora-b02-014` | She needs a master's degree to enter at any of the ranks | Fails under RA 10575, Sec. 11; BuCor Manual (2024), Book I, Ch. 5 against stem facts | ok
+- `cora-b02-015` | Admit the PDL and treat the sentence as final from then on | Fails under BuCor Manual (2024), Book II, Ch. 1 against stem facts | ok
+- `cora-b02-016` | Secretary of the Interior and Local Government | Fails under Act 4103, Sec. 3, as amended by RA 4203 against stem facts | ok
+- `cora-b02-017` | As the PDL's pocket money, which may be spent at the commissary | Fails under BuCor Manual (2024), Book II, Ch. 1 against stem facts | ok
+- `cora-b02-018` | It may be given again if the new offense is different | Fails under RPC, Art. 88a, as added by RA 11362 against stem facts | ok
+- `cora-b02-019` | If the family pays for the escorts and the PDL is allowed to stay over | Fails under BuCor Manual (2024), Book II, Ch. 6 against stem facts | ok
+- `cora-b02-020` | An internal inquiry is not permitted at all when a PDL has died inside | Fails under Mandela Rules 71-72 against stem facts | ok
+- `cora-b02-021` | One fifth of the sentence is deducted, since the PDL came back freely | Fails under RPC, Arts. 98 and 158, as amended by RA 10592 against stem facts | ok
+- `cora-b02-022` | 28 days | Fails under BuCor Manual (2024), Book II, Ch. 13 against stem facts | ok
+- `cora-b02-023` | Parole is available after twenty years of good behavior in prison | Fails under Act 4103, Sec. 2; BPP Res. 24-4-10, Rule 2.2 against stem facts | ok
+- `cora-b02-024` | A Discharge Slip from the prison's medical officer | Fails under BPP Revised Rules (2002), Secs. 44-45 against stem facts | ok
+- `cora-b02-025` | The PDL may attend once a third of the term has been served | Fails under BuCor Manual (2024), Book III, Ch. 6; Mandela Rule 104 against stem facts | ok
+- `cora-b02-026` | An encounter group of all residents led by the warden himself | Fails under BJMP TCMP Manual, Ch. II against stem facts | ok
+- `cora-b02-027` | The officer has no power over the probationer except to write a monthl | Fails under PD 968, Sec. 24, as amended by RA 10707 against stem facts | ok
+- `cora-b02-028` | Keep the PDL at the courthouse until a genuine subpoena is obtained | Fails under BuCor Manual (2024), Book II, Ch. 6 against stem facts | ok
+- `cora-b02-029` | Nothing, since courts take judicial notice of each pardon | Fails under Barrioquinto v. Fernandez, G.R. No. L-1278 against stem facts | ok
+- `cora-b02-030` | Both the prison penalty and the pecuniary liability are wiped out | Fails under RPC, Art. 89(1) against stem facts | ok
+- `cora-b02-031` | Members may stand and approach the person they are angry with | Fails under BJMP TCMP Manual, Ch. III against stem facts | ok
+- `cora-b02-032` | Yes, a refusal to follow convict rules forfeits the whole credit | Fails under RPC, Art. 29, as amended by RA 10592 against stem facts | ok
+- `cora-b02-033` | Book a hotel room and keep the PDL handcuffed to the bed overnight | Fails under BuCor Manual (2024), Book II, Ch. 6 against stem facts | ok
+- `cora-b02-034` | An officer shall stay away from religious services inside the prison | Fails under BuCor Manual (2024), Book II, Ch. 17 against stem facts | ok
+- `cora-b02-035` | The President, upon the recommendation of the Secretary of Justice | Fails under RA 10575, Sec. 12; BuCor Manual (2024), Book I, Ch. 5 against stem facts | ok
+- `cora-b02-036` | That of the Board of Pardons and Parole | Fails under BuCor Manual (2024), Book II, Ch. 20 against stem facts | fixed
+- `cora-b02-037` | Keeping each prisoner in a separate cell by night | Fails under Mandela Rule 5 against stem facts | ok
+- `cora-b02-038` | Sustain it, since the hearing is a new criminal trial of the probation | Fails under PD 968, Sec. 15, as amended by PD 1257 against stem facts | ok
+- `cora-b02-039` | Refuse even to receive the petition until the time is served | Fails under BPP Res. 24-4-10, Secs. 1-4 against stem facts | ok
+- `cora-b02-040` | Keeping the restraint on for a fixed week as a lesson to the others | Fails under Mandela Rules 47-48 against stem facts | ok
+- `cora-b02-041` | Hold the PDL past the release date until a doctor certifies that the d | Fails under BuCor Manual (2024), Book II, Ch. 21 against stem facts | ok
+- `cora-b02-042` | Within 24 hours from receipt | Fails under BuCor Manual (2024), Book II, Ch. 19 against stem facts | ok
+- `cora-b02-043` | The appeal may proceed while probation is studied | Fails under PD 968, Sec. 4, as amended by RA 10707 against stem facts | ok
+- `cora-b02-044` | Both may claim it, since neither left the place of confinement | Fails under RPC, Arts. 98 and 158, as amended by RA 10592 against stem facts | ok
+- `cora-b02-045` | Confiscate the sachets, warn the visitor and let the visit go on as pl | Fails under BuCor Manual (2024), Book II, Ch. 18; RA 9165 against stem facts | ok
+- `cora-b02-046` | The trial court that imposed the sentence, and it may revoke them for  | Fails under RPC, Art. 99, as amended by RA 10592 against stem facts | fixed
+- `cora-b02-047` | The chaplain must disclose it, being paid by the Bureau | Fails under BuCor Manual (2024), Book II, Ch. 17 against stem facts | ok
+- `cora-b02-048` | The vote of the chairman alone | Fails under BPP Revised Rules (2002), Sec. 25 against stem facts | ok
+- `cora-b02-049` | Ignore the condition, since an unfair condition binds no one | Fails under PD 968, Secs. 4, 10 and 12 against stem facts | ok
+- `cora-b02-050` | Not more than one month | Fails under BuCor Manual (2024), Book III, Ch. 6 against stem facts | ok
+- `cora-b02-051` | The PDL may see records only after the sentence has been fully served | Fails under Mandela Rule 9 against stem facts | ok
+- `cora-b02-052` | New York | Fails under Penology history: Pennsylvania system against stem facts | ok
+- `cora-b02-053` | The PDL has waited the longest among all the applicants in the same pr | Fails under BPP Revised Rules (2002), Secs. 14 and 16 against stem facts | ok
+- `cora-b02-054` | Punong Barangay of the place where probationers live | Fails under PD 968, Sec. 28, as amended by RA 10707 against stem facts | ok
+- `cora-b02-055` | Tokyo Rules | Fails under UN Bangkok Rules against stem facts | ok
+- `cora-b02-056` | The certificate shall state the prison as the place of birth in full | Fails under Mandela Rule 28 against stem facts | ok
+- `cora-b02-057` | It is forbidden permanently and Congress has no power to restore it fo | Fails under CONST, Art. III, Sec. 19; RA 9346 against stem facts | ok
+- `cora-b02-058` | It is made anyway, since the release date is near | Fails under BuCor Manual (2024), Book II, Ch. 21 against stem facts | ok
+- `cora-b02-059` | Impose a new and longer sentence on the parolee | Fails under BPP Revised Rules (2002), Secs. 38-43; Act 4103, Sec. 8 against stem facts | ok
+- `cora-b02-060` | Amnesty comes after final judgment, while pardon may be granted before | Fails under CONST, Art. VII, Sec. 19; Barrioquinto v. Fernandez against stem facts | ok
+- `cora-b02-061` | Re-entry into the community phase | Fails under BJMP TCMP Manual, Ch. I against stem facts | ok
+- `cora-b02-062` | Lito claims the loyalty allowance, Dado the allowance for teaching | Fails under RPC, Arts. 97-98, as amended by RA 10592 against stem facts | ok
+- `cora-b02-063` | Admit the visitor, since being listed and searched is sufficient | Fails under BuCor Manual (2024), Book II, Ch. 18 against stem facts | ok
+- `cora-b02-064` | Life imprisonment | Fails under RA 9346, Sec. 2 against stem facts | ok
+- `cora-b02-065` | Pull-up | Fails under BJMP TCMP Manual, Ch. II against stem facts | ok
+- `cora-b02-066` | A warrant is automatic, since a condition of probation was not exactly | Fails under PD 968, Sec. 15, as amended by PD 1257 against stem facts | ok
+- `cora-b02-067` | They are erased together with the main penalty | Fails under BPP Revised Rules (2002), Sec. 45 against stem facts | ok
+- `cora-b02-068` | Allow it with the PDL's face blurred | Fails under BuCor Manual (2024), Book II, Ch. 16 against stem facts | ok
+- `cora-b02-069` | Try PDL for disciplinary violations and impose the sanctions for each  | Fails under BuCor Manual (2024), Book II, Ch. 12 against stem facts | ok
+- `cora-b02-070` | Publish the names and photos of released persons so that neighbors can | Fails under Mandela Rules 87 and 90 against stem facts | ok
+- `cora-b02-071` | Talk to, a private friendly reminder for a minor first lapse | Fails under BJMP TCMP Manual, Ch. II against stem facts | fixed
+- `cora-b02-072` | Protection from being placed near one's home | Fails under Mandela Rule 57 against stem facts | ok
+- `cora-b02-073` | Allow, since any PDL may join a project that serves the public good | Fails under BuCor Manual (2024), Book II, Ch. 10 against stem facts | ok
+- `cora-b02-074` | Ration a cup a day to PDL who have no record of a disciplinary offense | Fails under Mandela Rules 22 and 43 against stem facts | ok
+- `cora-b02-075` | Career guidance closes it, while the exit interview offers the job sem | Fails under BuCor Manual (2024), Book III, Ch. 4 against stem facts | ok
+- `cora-b02-076` | It is allowed when the PDL are paid from the officer's own salary | Fails under Mandela Rule 97 against stem facts | ok
+- `cora-b02-077` | Treatment should stress the prisoner's exclusion from the community | Fails under Mandela Rule 88 against stem facts | ok
+- `cora-b02-078` | Untried prisoners must work, since idleness harms order in the jail | Fails under Mandela Rules 111 and 116 against stem facts | ok
+- `cora-b02-079` | Progress Report | Fails under BPP Revised Rules (2002), Secs. 38-43 against stem facts | ok
+- `cora-b02-080` | Yes, since the earlier pardon has no bearing on a new sentence | Fails under Act 4103, Sec. 2; BPP Res. 24-4-10, Rule 2.2 against stem facts | ok
+- `cora-b02-081` | A light violation, with three months of non-entitlement | Fails under BuCor Manual (2024), Book II, Ch. 20 against stem facts | fixed
+- `cora-b02-082` | The allowance is granted anyway, since the PDL attended the sessions | Fails under BuCor Manual (2024), Book III, Ch. 3 against stem facts | ok
+- `cora-b02-083` | The savings replace the release aid, so a PDL receives one or the othe | Fails under BuCor Manual (2024), Book II, Chs. 9 and 21 against stem facts | ok
+- `cora-b02-084` | Cellmates may not give statements, since they are detained persons | Fails under Mandela Rule 71 against stem facts | ok
+- `cora-b02-085` | The light class, with three months of non-entitlement | Fails under BuCor Manual (2024), Book II, Ch. 20 against stem facts | fixed
+- `cora-b02-086` | Skills and talents | Fails under BuCor Manual (2024), Book II, Ch. 3 against stem facts | ok
+- `cora-b02-087` | It is allowed when the bosses are chosen by vote of their dormitory | Fails under Mandela Rule 40 against stem facts | ok
+- `cora-b02-088` | It may be circulated if each reader signs a list of borrowers | Fails under BuCor Manual (2024), Book II, Ch. 15 against stem facts | ok
+- `cora-b02-089` | Prisoners should be placed near their homes to the extent possible | Fails under Mandela Rules 1 and 3 against stem facts | ok
+- `cora-b02-090` | Moral and Spiritual Program | Fails under BuCor Manual (2024), Book III, Ch. 1 against stem facts | fixed
+- `cora-b02-091` | It is justified when the official reports it in writing afterwards | Fails under Mandela Rule 1 against stem facts | ok
+- `cora-b02-092` | Proper, since a correct computation by a camp clerk releases the PDL | Fails under BuCor Manual (2024), Book II, Chs. 12-13 and 21 against stem facts | ok
+- `cora-b02-093` | 10 days | Fails under RPC, Art. 97, as amended by RA 10592 against stem facts | fixed
+- `cora-b02-094` | Hold the detainee until judgment, as trial is still pending | Fails under RPC, Art. 29, as amended by RA 10592 against stem facts | ok
+- `cora-b02-095` | The Incident Commander alone, on the advice of the camp's custodial of | Fails under BuCor Manual (2024), Book II, Ch. 23 against stem facts | ok
+- `cora-b02-096` | The offended party files a civil action to collect the indemnity | Fails under RPC, Art. 93 against stem facts | fixed
+- `cora-b02-097` | At least fifteen minutes | Fails under Mandela Rule 23 against stem facts | ok
+- `cora-b02-098` | Whenever he announces himself before entering | Fails under Mandela Rule 81 against stem facts | ok
+- `cora-b02-099` | 2 escorts | Fails under BuCor Manual (2024), Book II, Ch. 6 against stem facts | ok
+- `cora-b02-100` | Eligible, since half of the straight penalty counts as the minimum | Fails under BPP Res. 24-4-10, Rules 2.1-2.2 against stem facts | ok
