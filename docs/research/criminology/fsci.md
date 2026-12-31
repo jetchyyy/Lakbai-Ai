@@ -71,7 +71,7 @@ Read 2026-12-31. Law facts are in `laws.md` ("## FSCI"). Everything below was re
 - **Indented writing:** low-angle (oblique) light, then electrostatic detection device; never shade with pencil or powder.
 - **Instruments and light (FM, FBIH, WP):** stereomicroscope/magnifier, UV, infrared and IR luminescence (inks, obliterations), transmitted light (watermarks, erasures), EDD (indentations). Nondestructive first. Ink finding limits: "different" or "no difference detected".
 - **Typewriting, printers, copies:** class then individual defects; photocopier "trash marks"; original preferred over copy.
-- **Handling (FM, FBIH):** do not fold, staple or write over; paper envelope; initial inconspicuously in pencil; charred documents supported in a cotton-lined box; document examination before latent-print chemicals.
+- **Handling (FM, FBIH):** do not fold, staple or write over; paper envelope; initial inconspicuously in pencil; charred documents supported in a cotton-lined box; write on the container before enclosing the document (FBIH). **No opened source** for "document examination before latent-print chemicals": do not test the order.
 - **Counterfeit currency:** BSP features (laws: NGC-FEATURES, POLY-1000); do not return to the passer, surrender to the BSP through banks (BSP currency guide).
 
 ## Lie detection

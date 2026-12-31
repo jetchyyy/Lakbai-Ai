@@ -4,7 +4,7 @@
 - fsci-b02-002: hospital cuts garment away from bullet holes
 - fsci-b02-003: drawing: bullet receives rifling marks
 - fsci-b02-004: drawing: rimless case recognized
-- fsci-b02-005: private document: a letter
+- fsci-b02-005: label the envelope before enclosing a document (indentations)
 - fsci-b02-006: tell examinee of observation and recording
 - fsci-b02-007: handle document with tweezers or cloth gloves
 - fsci-b02-008: f/16 smaller than f/2.8
