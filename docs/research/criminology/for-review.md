@@ -159,3 +159,7 @@ Open points on 2026-12-31 for `cora-a`. A licensed examiner should settle these.
 - claj-b03-019: wounding done in furtherance of a robbery, treated under the Peralta conspiracy rule.
 - lead-b03-035, 012, 016 rest on Wikipedia or general GIS practice (broken windows, viewshed, network distance).
 - lead-b03-004, 005, 025, 041, 082, 090, 097: settled management or judgment points with no single primary text.
+
+## Parole rules edition (2026-12-31)
+- BPP Resolution 24-4-10 (2010) amends the 2006 Revised Manual of the BPP. The 2006 manual could not be opened. The 2002 Revised Rules were still quoted from the DOJ site in September 2007.
+- Eligibility, disqualification and clemency points rest on the 2010 resolution and Act 4103, not on 2002 Secs. 11 and 15. Items on supervision, travel, reports, recommitment and Board votes that rest on the 2002 rules name that edition in the stem (11 items). Do not write new items on 2002 Secs. 11, 15 or 22.
