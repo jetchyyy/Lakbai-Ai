@@ -20,3 +20,13 @@ def cmic_013():
 def cmic_044():
     count, chamber_vol, res_vol, aliquot_vol, total_vol = 27, 0.0009, 1.0, 10, 600
     return (count / chamber_vol) * (res_vol / aliquot_vol) * total_vol
+
+
+def cmic_062():
+    count, dil, vol_ul = 84, 2, 1.0
+    return (count * dil) / vol_ul
+
+
+def cmic_070():
+    count, dil, vol_ul = 64, 20, 0.02
+    return (count * dil / vol_ul) * 1000

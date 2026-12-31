@@ -60,3 +60,23 @@
 - cmic-058: CSF web-like pellicle after 4C refrigeration in tuberculous meningitis
 - cmic-059: Paired blood glucose 30-60 min before LP for slow CSF glucose equilibration
 - cmic-060: CSF oligoclonal IgG bands absent from serum in multiple sclerosis
+- cmic-061: CSF lactate >35 mg/dL supporting bacterial/TB/fungal meningitis independent of blood lactate
+- cmic-062: CSF WBC hemocytometer calculation (1:2 dilution, 10 squares)
+- cmic-063: India ink CSF wet mount clear halo around budding yeast (Cryptococcus neoformans)
+- cmic-064: Chart — CSF panel (WBC 1,850, 88% PMN, glucose 18, protein 240, lactate 48 -> bacterial meningitis)
+- cmic-065: Delayed semen liquefaction (>60 min) indicating prostatic proteolytic enzyme deficiency
+- cmic-066: WHO 6th ed. low semen volume (<1.4 mL), acidic pH (<7.2), absent fructose -> ejaculatory duct obstruction
+- cmic-067: Resorcinol test for seminal fructose assessing seminal vesicle function
+- cmic-068: Neutral alpha-glucosidase in seminal plasma assessing epididymal patency
+- cmic-069: MAR test >=50% motile sperm coated indicating antisperm antibodies
+- cmic-070: Sperm concentration hemocytometer calculation (1:20 dilution, 0.02 uL)
+- cmic-071: Eosin-nigrosin vitality stain (unstained = viable intact membrane; WHO 6th ed. >=54%)
+- cmic-072: Endtz ortho-toluidine peroxidase stain distinguishing WBCs from immature germ cells
+- cmic-073: Chart — Semen WHO 6th ed. asthenozoospermia (18% motility) with intact vitality (72%)
+- cmic-074: Dark green amniotic fluid indicating meconium passage / fetal distress
+- cmic-075: Light exposure falsely decreasing amniotic fluid bilirubin delta A450
+- cmic-076: Phosphatidylglycerol (PG) remaining reliable in blood/meconium-contaminated amniotic fluid
+- cmic-077: Fern test on vaginal fluid confirming ruptured membranes (amniotic fluid)
+- cmic-078: Friable synovial mucin clot (Ropes test) indicating hyaluronate depolymerization in inflammatory/septic arthritis
+- cmic-079: Serum-synovial glucose difference >40 mg/dL supporting septic arthritis
+- cmic-080: Polarized synovial microscopy (needle-shaped negatively birefringent MSU crystals in gout)
