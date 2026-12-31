@@ -64,3 +64,19 @@
 - fsci-062: photograph fragile evidence first
 - fsci-063: focal length rule for facial surveillance
 - fsci-064: record of camera positions
+- fsci-065: diagnosing hot spot from close flash
+- fsci-066: diagnosing whole-frame blur from camera shake
+- fsci-067: fixing shallow depth of field
+- fsci-068: comparing two equivalent exposures
+- fsci-069: reflex mirror blacks out viewfinder
+- fsci-070: lens for cramped room overview
+- fsci-071: normal lens for true perspective
+- fsci-072: macro lens for filling frame with print
+- fsci-073: image sensor function
+- fsci-074: control that changes light and depth of field together
+- fsci-075: shutter to freeze motion
+- fsci-076: leaving aperture open for surveillance
+- fsci-077: wide-angle distorting distance
+- fsci-078: telephoto compression
+- fsci-079: comparing 28 and 200 at same f-number
+- fsci-080: film speed for enlargement of tire tread
