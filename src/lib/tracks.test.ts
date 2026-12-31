@@ -348,3 +348,21 @@ describe('criminology migration', () => {
     expect(sql).not.toMatch(/grant [^;]*track_before_dl/);
   });
 });
+
+describe('medtech migration', () => {
+  const sql = Object.values(import.meta.glob<string>('../../supabase/migrations/20270103000000_medtech_track.sql', { query: '?raw', import: 'default', eager: true }))[0];
+
+  it('adds mtle and keeps the earlier licenses and flags', () => {
+    for (const t of ['nle', 'nclex', 'let', 'civil', 'ree', 'rme', 'mech', 'phle', 'cse', 'pmle', 'dl', 'crim', 'mtle']) expect(sql).toContain(`'${t}'`);
+    for (const f of ['nursing', 'nclex', 'let', 'civil', 'electrical', 'mechanical', 'pharmacy', 'civil-service', 'psychometrician', 'drivers-license', 'criminology', 'medtech']) expect(sql).toContain(`'${f}'`);
+    expect(sql).toContain("('medtech_enabled', false) on conflict");
+    for (const f of ['pharmacy', 'civil_service', 'psychometrician', 'drivers_license', 'criminology', 'medtech']) expect(sql).toContain(`can_use_${f}(old.early_access, old.role)`);
+    for (const code of ['CCHE', 'MICP', 'CMIC', 'HEMA', 'BBSR', 'HIST']) expect(sql.split(`'${code}'`)).toHaveLength(3);
+  });
+
+  it('keeps the free Driver\'s License moves', () => {
+    expect(sql).toContain("free_move := new.track = 'dl' or (old.track = 'dl' and old.track_before_dl is not null and new.track = old.track_before_dl)");
+    expect(sql).toContain('if not free_move then');
+    expect(sql).not.toMatch(/grant [^;]*track_before_dl/);
+  });
+});
