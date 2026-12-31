@@ -7,16 +7,6 @@ def cmic_005():
     return (u * v_min / p) * (1.73 / bsa)
 
 
-def cmic_006():
-    sg, glu, prot = 1.028, 2, 1
-    return sg - glu * 0.004 - prot * 0.003
-
-
-def cmic_013():
-    reading, water_bias = 1.021, 0.003
-    return reading - water_bias
-
-
 def cmic_044():
     count, chamber_vol, res_vol, aliquot_vol, total_vol = 27, 0.0009, 1.0, 10, 600
     return (count / chamber_vol) * (res_vol / aliquot_vol) * total_vol
