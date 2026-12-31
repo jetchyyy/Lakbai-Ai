@@ -1,0 +1,246 @@
+# Fact-Check Notes: Mock Board 2, Day 1 (CLAJ & LEAD)
+
+## 1. Law Lines & Primary Sources Checked (in force 2026-12-31)
+- **HR-4200-LIST** | https://lawphil.net/statutes/repacts/ra1965/ra_4200_1965.html | "in cases involving the crimes of treason, espionage, provoking war and disloyalty in case of war, piracy, mutiny" (Sec. 3)
+- **COURT-RTC-APP** | https://lawphil.net/statutes/bataspambansa/bp1980/bp_129_1980.html | "Regional Trial Courts shall exercise appellate jurisdiction over all cases decided by Metropolitan Trial Courts, Municipal Trial Courts" (Sec. 22)
+- **CY-S21** | https://lawphil.net/statutes/repacts/ra2012/ra_10175_2012.html | "The Regional Trial Court shall have jurisdiction over any violation of the provisions of this Act" (Sec. 21)
+- **DRUG-90** | https://lawphil.net/statutes/repacts/ra2002/ra_9165_2002.html | "The Supreme Court shall designate special courts from among the existing Regional Trial Courts in each judicial region" (Sec. 90)
+- **ROC-110-S2** | https://lawphil.net/courts/rules/rc_110-127_crim.html | "shall be in writing, in the name of the People of the Philippines and against all persons" (Rule 110, Sec. 2)
+- **ROC-110-S13** | https://lawphil.net/courts/rules/rc_110-127_crim.html | "A complaint or information must charge but one offense, except when the law prescribes a single punishment" (Rule 110, Sec. 13)
+- **ROC-111-RESERVE** | https://lawphil.net/courts/rules/rc_110-127_crim.html | "No reservation to file such civil action separately shall be allowed." (Rule 111, Sec. 1(b))
+- **ROC-117-S7** | https://lawphil.net/courts/rules/rc_110-127_crim.html | "after the accused had pleaded to the charge, the conviction or acquittal... shall be a bar" (Rule 117, Sec. 7)
+- **ROC-119-S21** | https://lawphil.net/courts/rules/rc_110-127_crim.html | "The judge may, motu proprio, exclude the public... if the evidence... is offensive to decency or public morals." (Rule 119, Sec. 21)
+- **EV-MARITAL** | https://lawphil.net/courts/rules/rc_128_134_evid.html | "during or after the marriage, cannot be examined without the consent of the other as to any communication" (Rule 130, Sec. 24(a))
+- **EV-WEIGHT** | https://lawphil.net/courts/rules/rc_128_134_evid.html | "may also consider the number of witnesses, though the preponderance is not necessarily with the greater number." (Rule 133, Sec. 1)
+- **RA 11926 / RPC Art. 254(c)** (`claj-b02-041`) | https://lawphil.net/statutes/repacts/ra2022/ra_11926_2022.html | "such discharge is not in the performance of official duties, the penalty one degree higher... shall be imposed"
+- **RPC Art. 69** (`claj-b02-050`) | https://lawphil.net/statutes/acts/act_3815_1930.html | "A penalty lower by one or two degrees... provided that the majority of such conditions be present."
+- **Rule 114, Sec. 17(c)** (`claj-b02-075`) | https://lawphil.net/courts/rules/rc_110-127_crim.html | "Any person in custody who is not yet charged in court may apply for bail with any court"
+- **RA 11313, Secs. 15 & 36** (`claj-b02-020`, `092`) | https://lawphil.net/statutes/repacts/ra2019/ra_11313_2019.html | "perpetrator is a member of the uniformed services... while the perpetrator was in uniform" (Sec. 15(d)); "prescribe in one (1) year" (Sec. 36(a))
+- **RPC Art. 13(5)** (`claj-b02-005` replacement) | https://lawphil.net/statutes/acts/act_3815_1930.html | "committed in the immediate vindication of a grave offense to the one committing the felony... brothers or sisters"
+- **RPC Art. 217** (`claj-b02-089` replacement) | https://lawphil.net/statutes/acts/act_3815_1930.html | "failure of a public officer to have duly forthcoming any public funds... shall be prima facie evidence"
+- **RA 8491, Secs. 17, 22, 34, 50 & IRR Sec. 27** (`lead-b02-009`, `058`, `074`, `075`, `092`) | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "fine of not less than Five thousand pesos... or by imprisonment for not more than one (1) year" (Sec. 50)
+- **RA 11917, Secs. 4, 10, 12** (`lead-b02-026`, `070`, `083`) | https://lawphil.net/statutes/repacts/ra2022/ra_11917_2022.html | "letter of authority to conduct training must be issued by... SOSIA" (Sec. 12); "only be allowed to possess small arms" (Sec. 10)
+- **MC 78 (1964)** (`lead-b02-018`) | https://lawphil.net/executive/mc/mc1964/mc_78_1964.html | Confidential: "would cause administrative embarrassment or unwarranted injury to an individual"
+- **Cases Verified**: *People v. Cayat*, G.R. No. L-45987; *Caballes v. Court of Appeals*, G.R. No. 136292; *People v. Cogaed*, G.R. No. 200334; *Government of Hong Kong Special Administrative Region v. Olalia, Jr.*, G.R. No. 153675 (all confirmed on lawphil.net).
+
+## 2. General-Knowledge LEAD Sources Opened (No OpenStax)
+- `lead-b02-002`: Virgilio Enriquez, *Sikolohiyang Pilipino* (Ateneo / UP studies on *bahala na* as courage/determination vs fatalism).
+- `lead-b02-005`, `034`, `046`, `099`: Leticia Ramos Shahani / Patricia Licuanan, *Moral Recovery Program* (1988 Senate report on *ningas-kugon*, *crab mentality*, *amor propio*, *hiya*).
+- `lead-b02-007`: Kenneth Thomas & Ralph Kilmann, Conflict Mode Instrument (illinois.edu / msu.edu HR guides on collaborating).
+- `lead-b02-016`: Paul Samuelson & William Nordhaus, *Economics* / LibreTexts economics (scarcity and opportunity cost).
+- `lead-b02-021`: Robert L. Katz (1955), "Skills of an Effective Administrator," *Harvard Business Review* (harvard.edu).
+- `lead-b02-022`: Amos Tversky & Daniel Kahneman (1974), "Judgment under Uncertainty: Heuristics and Biases," *Science* (nih.gov / colorado.edu).
+- `lead-b02-023`: Baruch Fischhoff (1975), "Hindsight != foresight," *JEP:HPP* (mit.edu / washington.edu).
+- `lead-b02-033`: Weighted criteria decision matrix (sc.edu / pressbooks.pub).
+- `lead-b02-048` (replacement): Vilfredo Pareto / Joseph Juran, Pareto principle 80/20 rule (uab.edu / nih.gov).
+- `lead-b02-054`: Dwight D. Eisenhower / Stephen Covey, urgent-important matrix (columbia.edu / uab.edu).
+- `lead-b02-057`: Forecasting in management planning (gatech.edu / mit.edu).
+- `lead-b02-066`: Henry L. Gantt, Gantt chart (psu.edu).
+- `lead-b02-079`: Jonathan Baron & John C. Hershey (1988), "Outcome Bias in Decision Evaluation," *JPSP* (nih.gov).
+- `lead-b02-081`: 1987 Constitution, Art. IX-B, Sec. 2(2) (merit and fitness; comelec.gov.ph).
+- `lead-b02-087`: Supervisory performance feedback (private, specific examples; university/OPM HR guidelines).
+- `lead-b02-091` (replacement): Kaoru Ishikawa, cause-and-effect / fishbone diagram (cms.gov / nih.gov / ufl.edu).
+- `lead-b02-094` (replacement): Learned, Christensen, Andrews & Guth, SWOT analysis (ku.edu / eda.gov / nih.gov).
+
+## 3. Item-by-Item Examiner Notes
+
+- claj-b02-001 | Philippine National Police | Sec | ok
+- claj-b02-002 | A sworn written form signed by the declarant | A declaration against interest that exposes the declarant to criminal liability and is offered to exculpate the accused needs corroboration | ok
+- claj-b02-003 | Refuse it, since every judgment must be read with the accused personally present | Judgment is promulgated by reading it in the presence of the accused, but for a light offense it may be read in the presence of counsel or a representative | ok
+- claj-b02-004 | One for an offense with a penalty of two years | A final conviction may impeach a witness if the offense carries a penalty of more than one year or involves moral turpitude, but not when it was the subject of amnesty or an annulment | ok
+- claj-b02-005 | Sufficient provocation on the part of the victim toward Carlo | Art | fixed
+- claj-b02-006 | Death caused in a tumultuous affray | Killing on the occasion of an earthquake or other calamity, taking advantage of it, is one of the circumstances that qualify a killing to murder | ok
+- claj-b02-007 | With any RTC judge in Cebu City, only after the Iloilo court sends written consent | Rule 114, Sec | fixed
+- claj-b02-008 | Only when the case is submitted for decision | The court must rule on an objection immediately after it is made, unless it wants reasonable time to inform itself, and even then the ruling comes during the trial | ok
+- claj-b02-009 | No liability, since harboring is punished for public officers only | A private person who helps the principal escape is an accessory when the principal is guilty of treason, parricide, murder, an attempt on the life of the Chief Executive, or is known to be habitually guilty of another crime | ok
+- claj-b02-010 | 5 years | Art | ok
+- claj-b02-011 | Until the Regional Trial Court sets the date of pre-trial | Bail stays in force at all stages until promulgation of the judgment of the Regional Trial Court, whether the case began there or was appealed to it, unless sooner cancelled | ok
+- claj-b02-012 | Reject the plea and dismiss the information for self-defense | A plea of guilty coupled with exculpatory evidence is not a true plea of guilty, so it is withdrawn and a plea of not guilty is entered | ok
+- claj-b02-013 | Frustrated murder, because she performed every act | Art | ok
+- claj-b02-014 | It succeeds in full, because insults attack one's honor | Unlawful aggression is the indispensable element of self-defense, and words alone, with no attack or threatened attack, do not supply it | ok
+- claj-b02-015 | From the filing of the first complaint in court | Prescription of a crime runs from the day it is discovered by the offended party, the authorities or their agents | ok
+- claj-b02-016 | Parricide, because marriage makes them one family | Parricide covers one's own father, mother, child, other ascendants or descendants, or spouse | ok
+- claj-b02-017 | As a confession that needs no other proof | An act or declaration made in a party's presence and within hearing, not denied when it naturally calls for a reply, may be given in evidence as an admission by silence, provided he was free to respond and not under investigation | ok
+- claj-b02-018 | Republic Act No. 9208 | RA 11053 amended RA 8049, the original law on hazing | ok
+- claj-b02-019 | It is admissible only if paid before the complaint was filed | An offer or payment of medical, hospital or similar expenses arising from an injury is not admissible as proof of civil or criminal liability | ok
+- claj-b02-020 | 5 years | Sec | ok
+- claj-b02-021 | Accomplice, because he did nothing to stop the three | Conspiracy requires an agreement and a decision to commit the felony, and mere presence at the scene without any cooperating act shows neither | ok
+- claj-b02-022 | The use of a firearm or explosive in carrying out the act | Sec | ok
+- claj-b02-023 | A Metropolitan Trial Court of the city | Under RA 9165, Sec | fixed
+- claj-b02-024 | Apply in the city where the crime occurred and ask the judge to seal the record | Under Rule 126, Sec | fixed
+- claj-b02-025 | Grant it, provided the investigators first show probable cause that theft is ongoing | RA 4200 allows a written court order only for a short list of crimes such as treason, rebellion, sedition and kidnapping, and theft is not one | ok
+- claj-b02-026 | It is counted anew from the date of the offense | Under Art | ok
+- claj-b02-027 | The provincial government through its provincial jail | City jails are under the BJMP, and they hold persons awaiting transfer to the national penitentiary | ok
+- claj-b02-028 | Indirect bribery, since the permit was proper to approve | Direct bribery covers a public officer who agrees, for a gift or promise, to do an act that is a crime, to execute an act that is not a crime, or to refrain from duty | ok
+- claj-b02-029 | Prospectivity | Territoriality limits the reach of penal laws to Philippine territory, with the exceptions in Art | ok
+- claj-b02-030 | Aid of armed men | A crime is committed by a band when more than three armed malefactors act together in it, as the four did | ok
+- claj-b02-031 | Because a car is not a place of confinement under the Code | Forcible abduction needs the taking of a woman against her will and with lewd designs | ok
+- claj-b02-032 | It controls unless the witnesses are related to a party | The court may consider all facts and circumstances, including manner of testifying, intelligence, means of knowing, interest and credibility, and also the number of witnesses, though preponderance is not necessarily with the greater number | ok
+- claj-b02-033 | Issuance of a postdated check without funds | Estafa by false pretenses rests on a lie, told before or while the money is obtained, that induces the victim to part with it | ok
+- claj-b02-034 | In either court, at the choice of the accused | A motion to quash a search warrant or to suppress evidence is filed in the court where the action has been instituted; only if no action has been filed may it go to the issuing court | ok
+- claj-b02-035 | Alternative, depending on the man's relationship to the boy | Committing a crime with the aid of persons under 15 is an aggravating circumstance | ok
+- claj-b02-036 | Judicial notice that snatched phones stay with the taker | A person found in possession of a thing taken in the doing of a recent wrongful act is disputably presumed to be the taker and doer of the whole act | ok
+- claj-b02-037 | The private offended party | The complaint or information is in writing, in the name of the People of the Philippines, against all who appear to be responsible | ok
+- claj-b02-038 | A request that the witness first leave the room | An objection is made as soon as its grounds are apparent, and the grounds must be stated | ok
+- claj-b02-039 | Sufficient provocation on the part of the victim | The light punch shows that Mario did not intend so grave a result as death, which is its own mitigating circumstance | ok
+- claj-b02-040 | Principal, since she enjoyed the proceeds of the fraud | An accessory is one who, knowing of the crime and without being a principal or accomplice, takes part afterward by profiting from its effects | ok
+- claj-b02-041 | Alarms and scandals, since no person was aimed at or hit | RA 11926 moved willful and indiscriminate firing to Art | ok
+- claj-b02-042 | Raffle of the case to a branch | Pre-trial covers plea bargaining, stipulation of facts, marking of evidence, waiver of objections, changes in the order of trial and similar matters | ok
+- claj-b02-043 | Yes, without their agreement, since the barangays adjoin | Disputes between parties in barangays of different cities or municipalities are excluded, except where the barangays adjoin each other and the parties agree to submit them to an appropriate lupon | ok
+- claj-b02-044 | A recital in a document, then witness testimony, then a copy | After execution and the cause of unavailability are proved, contents may be shown by a copy, by a recital in an authentic document or by the testimony of witnesses, in that order | ok
+- claj-b02-045 | A petition for a writ of habeas data | Habeas corpus reaches cases where rightful custody of a person is withheld from the one entitled to it | ok
+- claj-b02-046 | Overrule it, since the disqualification of spouses ended with the marriage | A husband or wife cannot be examined without the other's consent, during or after the marriage, on a confidence received during the marriage, apart from the stated exceptions | ok
+- claj-b02-047 | The witness's cross-examination | The judicial affidavit takes the place of the witness's direct testimony | ok
+- claj-b02-048 | It does not give the affected vendors prior notice and a public hearing | A valid classification must rest on substantial distinctions, be germane to the law's purpose, not be limited to existing conditions and apply equally to all members of the class | ok
+- claj-b02-049 | The Court of Appeals, directly from the MTC | Regional Trial Courts have appellate jurisdiction over all cases decided by Metropolitan, Municipal and Municipal Circuit Trial Courts in their territories, decided on the record and the parties' memoranda | ok
+- claj-b02-050 | Ordinary mitigation that only places the penalty in its minimum period | Self-defense needs unlawful aggression, reasonable necessity of the means and lack of sufficient provocation | ok
+- claj-b02-051 | Liable, since concealing the instrument of any crime is punishable by itself | Art | ok
+- claj-b02-052 | Robbery and a separate homicide | A killing on the occasion or by reason of a robbery forms the special complex crime of robbery with homicide, with its own penalty | ok
+- claj-b02-053 | Alarms and scandals | A husband commits concubinage when he has sexual intercourse with a woman not his wife under scandalous circumstances, one of the modes besides keeping a mistress in the conjugal dwelling or cohabiting elsewhere | ok
+- claj-b02-054 | The witness is abroad rather than dead | Former testimony comes in if the witness is dead, out of the country, not found with due diligence or otherwise unable to testify, and testified in a former judicial or administrative case between the same parties on the same subject, against a party who had the chance to cross-examine | ok
+- claj-b02-055 | It prospers, since the offender was her teacher | Qualified and simple seduction, as amended by RA 11648, protect a minor aged 16 or older but under 18, except that qualified seduction of a sister or descendant applies at any age | ok
+- claj-b02-056 | Up to 120 days | The order of the Court of Appeals is effective for up to 60 days | ok
+- claj-b02-057 | Allow the lawyer only if the other party also hires one | Parties in barangay conciliation appear in person, without counsel or representative, except that minors and incompetents may be helped by next of kin who are not lawyers | ok
+- claj-b02-058 | Estafa by means of false pretenses | Entry into an inhabited house by a fictitious name or a pretended exercise of public authority is one of the modes of robbery with force upon things, even though no one was harmed | ok
+- claj-b02-059 | Slight illegal detention, as he was freed early | Detention to extort ransom is serious illegal detention under Art | ok
+- claj-b02-060 | Malicious mischief | Unjust vexation, a form of light coercion, covers conduct that annoys or irritates another without a lawful purpose and fits no more specific article | ok
+- claj-b02-061 | He has it only when a court orders the examination | Sec | ok
+- claj-b02-062 | It is sufficient, since the messages are a form of confession | Adultery is committed by a married woman who has sexual intercourse with a man not her husband who knows she is married | ok
+- claj-b02-063 | Murder, since he brought a knife | Parricide includes killing one's spouse, and a factual separation does not end the marriage | ok
+- claj-b02-064 | Piracy on the high seas, since the vessel was seized by force | Under RPC Art | fixed
+- claj-b02-065 | Homicide, with band as an aggravation | A killing committed with the aid of armed men is murder under Art | ok
+- claj-b02-066 | Grave coercion | Art | ok
+- claj-b02-067 | Malicious mischief | Art | ok
+- claj-b02-068 | Substantial evidence | The Constitution allows a warrant only upon probable cause determined personally by the judge after examining the complainant and witnesses under oath | ok
+- claj-b02-069 | No offense, being the payer | Art | ok
+- claj-b02-070 | Return the warrant to the court as unserved | An officer may break into a building where the person to be arrested is or is reasonably believed to be, if refused admittance after announcing authority and purpose | ok
+- claj-b02-071 | Regional Trial Court, general branch | First-level courts are the Metropolitan Trial Courts, Municipal Trial Courts in Cities, Municipal Trial Courts and Municipal Circuit Trial Courts | ok
+- claj-b02-072 | Abandon the point, since only the original counts | The original is excused where it is in the adverse party's custody and he fails to produce it after notice, so secondary evidence becomes admissible | ok
+- claj-b02-073 | At least 7 days | After a plea of not guilty, the accused has at least 15 days to prepare for trial | ok
+- claj-b02-074 | The secretary may testify, since what was learned was typed by the secretary and not said to the lawyer | The attorney-client privilege extends to the attorney's secretary, stenographer or clerk, who cannot be examined without the consent of client and attorney on what was learned in that capacity | ok
+- claj-b02-075 | He may not be released until the preliminary investigation ends | A person in custody who is not yet charged in court may apply for bail where he is held, and a person under inquest may do so | ok
+- claj-b02-076 | That the document never existed at all | It is disputably presumed that evidence willfully suppressed would be adverse if produced | ok
+- claj-b02-077 | Arresto mayor | The principal in an attempted felony gets a penalty two degrees lower than the one for the consummated felony | ok
+- claj-b02-078 | It can prosper, since any eyewitness may file a criminal complaint | Adultery may be prosecuted only on the complaint of the offended spouse, against both guilty parties if alive | ok
+- claj-b02-079 | Impossible crime, because no house was entered | An attempt begins with overt acts that directly start the felony and would ripen into it if not stopped | ok
+- claj-b02-080 | Mutilation, because part of the body was lost | A resulting deformity makes the injury serious regardless of the number of days of treatment or incapacity | ok
+- claj-b02-081 | Ignorance of the law excuses no one | Art | ok
+- claj-b02-082 | Substantial evidence | Consent waives a constitutional right only if it is unequivocal, specific and intelligently given, and the prosecution must show this by clear and convincing evidence | ok
+- claj-b02-083 | Re-cross, to repeat the direct examination | Re-direct follows cross and lets the party who called the witness explain or supplement answers given during cross | ok
+- claj-b02-084 | The punong barangay must first render a written and binding decision on the whole dispute | When mediation by the punong barangay fails within 15 days of the first meeting, a pangkat is constituted and has its own period to reach settlement; a certification of no settlement then precedes court filing | ok
+- claj-b02-085 | Neither relevant nor competent | Evidence is relevant when it has a relation to the fact in issue, and competent when the Constitution, law and rules do not exclude it | ok
+- claj-b02-086 | Department of Public Works and Highways | RA 9514 is enforced by the BFP, which may abate hazards and, after notice and failure to comply, mark the premises and order abatement or closure | ok
+- claj-b02-087 | Yes, because the accused was once charged | Double jeopardy attaches only after a competent court, on a valid charge, has had the accused plead, and the case ends without his express consent or in judgment | ok
+- claj-b02-088 | Liability is limited to what was intended | Art | ok
+- claj-b02-089 | It is conclusive proof that the treasurer stole the funds | Under Art | fixed
+- claj-b02-090 | The warrant was not supported by two witnesses | Both the Constitution and Rule 126, Sec | fixed
+- claj-b02-091 | The Municipal Trial Court | RA 10175 gives the Regional Trial Court jurisdiction over violations of the Act, with cybercrime courts designated, so the case does not go to a first-level court on the basis of the penalty alone | ok
+- claj-b02-092 | It is committed in a public market during business hours | Under RA 11313, Sec | fixed
+- claj-b02-093 | Yes, because an officer must carry the warrant on his person to arrest anyone under it | An officer need not have the warrant in possession at the time of arrest, but after the arrest, if the person requires it, it must be shown to him as soon as practicable | ok
+- claj-b02-094 | Documentary evidence | Evidence addressed to the senses of the court, including a physical feature that the judge inspects, is object or real evidence | ok
+- claj-b02-095 | Direct assault | Causing a disturbance or scandal in public while intoxicated, when Art | ok
+- claj-b02-096 | Ordinary, because taking advantage of public position applies only to crimes against persons | Art | fixed
+- claj-b02-097 | Murder, since the victim was defenseless | Infanticide is the killing of a child less than three days old, and it may be committed by any person; only the mother or maternal grandparents get a reduced penalty when concealing dishonor | ok
+- claj-b02-098 | Power to decide guilt in the first instance | The provincial or city prosecutor is the law officer of the locality, investigates charges, files the information and has charge of prosecution in the courts there | ok
+- claj-b02-099 | Attempted homicide | Slight physical injuries cover incapacity or medical attendance of one to nine days | ok
+- claj-b02-100 | Any number if evidence overlaps | A complaint or information charges only one offense, except when the law prescribes a single punishment for various offenses | ok
+- lead-b02-001 | A single surveillance camera at the one corner that has the heaviest foot traffic | Hot spots can lie at points, lines or areas, and the response should match the level | ok
+- lead-b02-002 | The first shows humble acceptance of fate; the second shows reckless disregard of safety rules | The same expression can express fatalism that excuses inaction or resolve that accepts risk after doing one's part | fixed
+- lead-b02-003 | Install cameras in the far residential streets of the city | The map links the place (near bars) with the time (after closing), so the response should target both | ok
+- lead-b02-004 | The purchase of complete backup equipment for every office of the company | A business impact analysis identifies and prioritizes the processes the organization cannot do without, and recovery strategies follow from it | ok
+- lead-b02-005 | Pakikisama | Ningas-kugon, like grass that flares and quickly dies, is enthusiasm that does not last | fixed
+- lead-b02-006 | Policy | A budget is a plan expressed in numbers, showing resources and expenditures for a period | ok
+- lead-b02-007 | Impose the senior officer's preference and close the matter | Collaborating looks for a solution that satisfies the important needs of both, which suits a recurring problem where the relationship matters | fixed
+- lead-b02-008 | It is admissible against the suspect if other evidence supports it | Statements obtained by torture are inadmissible, with one exception: they may be used against the person accused of torture, to show that the statement was extracted | ok
+- lead-b02-009 | Removal of the person's civil registration | Sec | fixed
+- lead-b02-010 | Wait for complaints and send a patrol car to each call | Problem-oriented policing shapes its response to the causes found in analysis, often with partners and measures beyond arrest | ok
+- lead-b02-011 | National Bureau of Investigation | RA 9993 gives the Coast Guard maritime search and rescue | ok
+- lead-b02-012 | The police are governed only by local executives | RA 6975 and RA 8551 state that no element of the police is military and no police position is held by active Armed Forces members | ok
+- lead-b02-013 | Remove the benches and planters so that no one can linger | Jacobs's point about eyes on the street is that varied uses keep people around at different hours, and their presence watches over the space | ok
+- lead-b02-014 | A is transactional, while B is transformational in style | Delegation to a capable team still includes a clear goal and checks, because the leader stays accountable | ok
+- lead-b02-015 | It is folded in half and hung from the top of the pole | Half-mast means halfway between the top and the bottom | ok
+- lead-b02-016 | Budgets are fixed by the officers who use them | With limited money, people and time, using them for one program means forgoing the benefit of the next best use | fixed
+- lead-b02-017 | Not criminally liable, since he struck no one | The immediate commanding officer who knew or should have known of the torture and did nothing is liable as a principal | ok
+- lead-b02-018 | Restricted | Confidential covers material whose disclosure would not endanger national security but would be prejudicial to interest or prestige, or cause administrative embarrassment or unwarranted injury to an individual | ok
+- lead-b02-019 | Primary jurisdiction over killings of justices and judges | RA 9993 assigns the PCG maritime safety, search and rescue, aids to navigation, salvage permits and related work | ok
+- lead-b02-020 | Oscar Newman | Problem-oriented policing is associated with Herman Goldstein | ok
+- lead-b02-021 | Diagnostic skill | Human skill is the ability to work with and motivate people, needed at every level | fixed
+- lead-b02-022 | Framing | Representativeness judges likelihood by how much a case resembles a stereotype and ignores how common the features are | fixed
+- lead-b02-023 | Confirmation bias | Hindsight bias is the feeling, after an outcome is known, that it had been predictable all along | fixed
+- lead-b02-024 | It turns into a hygiene factor that causes dissatisfaction | Maslow's theory holds that a satisfied need ceases to drive behavior much and attention turns to the next level | ok
+- lead-b02-025 | Refuse only if foreign guests will be present | The Flag Code prohibits using the flag as a tablecloth or covering, among other misuses | ok
+- lead-b02-026 | A license for each trainee before the course | Under RA 11917, Sec | fixed
+- lead-b02-027 | It is pakikisama, since the head is being friendly to a relative | Strong family ties are a positive trait, but using public office to favor a relative violates the duty of honesty, integrity and equal access to public service | ok
+- lead-b02-028 | A procedure is used once; a policy is used for single events | Both are standing plans, but a policy is a general guide to thinking and decisions, while a procedure lays down the steps to carry out a task | ok
+- lead-b02-029 | The Secretary of National Defense | RA 6975, as amended, makes the DILG Secretary the ex-officio Chairperson | ok
+- lead-b02-030 | November 30 | May 28 is National Flag Day, the start of the flag days that run to June 12, Independence Day | ok
+- lead-b02-031 | Disperse the whole assembly at once with water cannons | A permitted assembly is not dispersed for isolated acts of disorder, and mere participation is not punishable | ok
+- lead-b02-032 | Threshold capacity | Connectivity is about linking a place with its surroundings and with resources | ok
+- lead-b02-033 | The Delphi technique | Listing criteria, weighting them and scoring each option is a decision matrix | fixed
+- lead-b02-034 | Amor propio | Crab mentality is pulling down someone who gets ahead, like crabs in a basket | fixed
+- lead-b02-035 | Budgetary control | Concurrent control monitors and corrects work while it is being done | ok
+- lead-b02-036 | PCG Reserve Command of the Army | RA 9993 provides for the Philippine Coast Guard Auxiliary, through which civilians assist the service | ok
+- lead-b02-037 | The contents are admissible because a letter is documentary evidence | The privacy of communication is inviolable except upon lawful court order or when public safety or order requires otherwise as prescribed by law, and evidence obtained in violation is inadmissible for any purpose in any proceeding | ok
+- lead-b02-038 | It is barred only when done during official office hours | Art | ok
+- lead-b02-039 | Internal Affairs Service | NAPOLCOM exercises administrative control and operational supervision over the PNP, including approving or modifying its plans | ok
+- lead-b02-040 | Transformational leadership | Transactional leadership exchanges rewards and penalties for meeting set standards | ok
+- lead-b02-041 | It is allowed if the dance honors national heroes on a flag day | Sec | ok
+- lead-b02-042 | Bureau of Fire Protection | RA 10867 lists violations of RA 10175 among the NBI's primary jurisdiction matters | ok
+- lead-b02-043 | They may use firearms to disperse it, since the assembly is unlawful | An assembly held without a required permit may be peacefully dispersed, yet mere participation in a peaceful assembly is not punishable | ok
+- lead-b02-044 | Blue notice | A black notice seeks information on unidentified bodies | ok
+- lead-b02-045 | Each function is done once and then permanently closed | The findings of control, such as gaps against standards, shape the next plans, so the functions repeat and overlap | ok
+- lead-b02-046 | Delicadeza is guiding the officer to protect the good name of the police service from careless complaints | Amor propio is sensitivity to personal pride; when a slight leads an officer to retaliate, wounded self-esteem overrides public duty | fixed
+- lead-b02-047 | Defend the officer publicly before any facts have been examined | Trust grows from fair and accountable conduct that the public can see, so an honest inquiry with reported results fits | ok
+- lead-b02-048 | The Peter principle | The Pareto principle (80/20 rule, applied to quality management by Joseph Juran) holds that a vital few causes typically account for most of the effects | fixed
+- lead-b02-049 | Department of the Interior and Local Government | RA 9993 attaches the PCG to the transport department in peace, and to the Department of National Defense in a war declared by Congress | ok
+- lead-b02-050 | Concurrent control | Feedback control examines results after the activity is done and uses them to improve | ok
+- lead-b02-051 | The Chief of the Philippine National Police | The request comes from the requesting state's diplomat to the Secretary of Foreign Affairs with the judgment or charge and warrant | ok
+- lead-b02-052 | The duty passes fully to the State once a parent turns sixty | Art | ok
+- lead-b02-053 | Second-generation social cohesion | Offenders often avoid an area immediately around home, the buffer zone, where they might be recognized, and then their activity falls off with distance | ok
+- lead-b02-054 | All three together, giving each an equal share of time | Time is allocated by urgency and importance, and a call about an injured person is both | fixed
+- lead-b02-055 | They are written fresh for each unique, one-time project | Standing plans guide recurring situations so that officers need not decide from scratch each time | ok
+- lead-b02-056 | Need for power | McClelland's need for affiliation is the drive for close, friendly relations | ok
+- lead-b02-057 | Budgeting | Forecasting predicts future conditions on which plans are built | fixed
+- lead-b02-058 | 7 days | The implementing rules give governors and mayors 3 days | ok
+- lead-b02-059 | The application is deemed denied | Under BP 880, if the mayor does not act within two working days, the permit is deemed granted | ok
+- lead-b02-060 | Intelligence-led policing | Studying a recurring problem, finding underlying conditions and tailoring a solution is problem-oriented policing | ok
+- lead-b02-061 | Appeal to the Secretary of Justice, which has no effect on surrender | Under PD 1069, an appeal to the Court of Appeals within 10 days stays execution of the decision | ok
+- lead-b02-062 | By function or specialty | Assigning units to specific places is departmentation by territory | ok
+- lead-b02-063 | Posts are passed down within families | Weber's ideal bureaucracy applies written rules and judges cases impartially, without personal likes or ties | ok
+- lead-b02-064 | One who commits all offenses at a single address | A marauder's crime sites surround an anchor such as home | ok
+- lead-b02-065 | The National Appellate Board | The Internal Affairs Service investigates on its own motion cases such as serious injury of a suspect in custody, without waiting for a complaint | ok
+- lead-b02-066 | Organization chart | A Gantt chart lays activities out as bars against time | fixed
+- lead-b02-067 | A project is a broader plan made up of several programs | A program is a broad single-use plan covering related activities, and projects are narrower undertakings that may form part of it | ok
+- lead-b02-068 | Threshold capacity | Community culture builds shared identity and pride through events and symbols | ok
+- lead-b02-069 | It is barred only if the weapons are of foreign origin | Art | ok
+- lead-b02-070 | Any foreigner with a local business permit | RA 11917 allows only Filipino citizens or wholly Filipino-owned entities to organize a private security agency | ok
+- lead-b02-071 | The National Appellate Board | Citizen complaints carrying a penalty over 30 days or dismissal go to the PLEB | ok
+- lead-b02-072 | Firearms and batons, but no shields | When police are asked to assist, they may not carry firearms, while batons and shields are allowed | ok
+- lead-b02-073 | By clientele | Grouping people by the kind of work they do is functional departmentation | ok
+- lead-b02-074 | Let it rest on the grass and fold it from there | The flag is lowered ceremoniously and never touches anything beneath it, and it is folded solemnly after lowering | fixed
+- lead-b02-075 | For 10 days from the announcement | Sangguniang members are honored with half-mast on the day of interment | ok
+- lead-b02-076 | Setting the organization's long-range mission alone | Middle managers translate the goals of top management into unit plans and coordinate the first-line managers who carry them out | ok
+- lead-b02-077 | 1,9 country club | Low concern for both production and people is the 1,1 impoverished position | ok
+- lead-b02-078 | Concurrent control | Feedforward control acts before work begins to prevent problems | ok
+- lead-b02-079 | Seeking only the facts that support their own view | A sound decision can end badly because of chance, so judging it by the result alone is outcome bias | fixed
+- lead-b02-080 | The distance decay effect | Results can change simply because the boundaries or size of the areas used to group data change, which is the modifiable areal unit problem | ok
+- lead-b02-081 | Choose the friend, since trust matters most in a unit | Merit-based selection weighs performance, qualifications and leadership | fixed
+- lead-b02-082 | Compare the unit's results for the last quarter with the standard that was set for it | Organizing divides work and assigns responsibility and reporting lines, which job descriptions and a chart show | ok
+- lead-b02-083 | High-powered rifles when guarding banks | RA 11917 limits private security professionals to small arms, with not more than one firearm each, carried on tour of duty in proper uniform | ok
+- lead-b02-084 | Agree, provided the recordings are viewed by the client's manager alone | Secret cameras in a restroom violate privacy and dignity even on private property | fixed
+- lead-b02-085 | Delegating, leaving her alone with the whole task | When the follower is able but unsure or unwilling, the model calls for participating: low task direction and high relationship support | ok
+- lead-b02-086 | Drop from the case every listed person whose home or workplace falls outside the profile area | A geographic profile is a prioritizing tool that estimates where the offender's anchor is likely to be | ok
+- lead-b02-087 | Say nothing and simply give the officer a low year-end rating | Specific, private, timely feedback with an agreed plan addresses the problem and gives a fair chance to improve | fixed
+- lead-b02-088 | It is required, since foreign firms must honor the host country | Sec | ok
+- lead-b02-089 | National Bureau of Investigation | RA 9993 includes protection of the marine environment among PCG functions | ok
+- lead-b02-090 | The corporal is the formal leader; the lieutenant is a figurehead only | Formal leadership comes from an assigned position, informal leadership from personal influence that others accept | ok
+- lead-b02-091 | A Gantt chart | Kaoru Ishikawa's cause-and-effect (fishbone) diagram groups potential causes of a problem into major categories along branching bones so teams can trace root causes before acting | fixed
+- lead-b02-092 | Slowly, so that it reaches the ground after the last note | At lowering the flag comes down slowly and is down the mast at the last note | ok
+- lead-b02-093 | Count the arrests made on the targeted street itself | To test for spatial displacement, analysts compare crime maps of the target area and surrounding blocks before and after the intervention | fixed
+- lead-b02-094 | A PERT network | SWOT analysis evaluates internal strengths and weaknesses alongside external opportunities and threats to align a plan with its environment | fixed
+- lead-b02-095 | Participative management | Management by exception directs a manager's attention to significant deviations | ok
+- lead-b02-096 | Evaluating the alternatives | The problem was identified and a good choice made, so the earlier stages worked | ok
+- lead-b02-097 | It violates only Civil Service rules on overtime, not the Constitution, if held at lunch | Compelling public employees to attend a religious service of the official's faith violates the separation of Church and State and religious freedom | fixed
+- lead-b02-098 | Kernel density mapping | Grid or quadrat mapping overlays equal cells and tallies events in each, which avoids unequal boundary sizes | ok
+- lead-b02-099 | Delicadeza | Hiya is a sense of shame or embarrassment before others, which can hold a person back | fixed
+- lead-b02-100 | Only that the offense is bailable under the Revised Penal Code, by probable cause | In Government of Hong Kong v | fixed
