@@ -80,3 +80,23 @@
 - cche-078: Calculated serum osmolality from Na+, glucose, and BUN
 - cche-079: Anion gap without potassium calculation
 - cche-080: Katz hyperglycemia-corrected serum sodium calculation
+- cche-081: Rejection of hemolyzed serum potassium (pseudohyperkalemia)
+- cche-082: Bromide positive interference on chloride ISE (negative anion gap)
+- cche-083: K2-EDTA contamination causing near-zero Ca, low ALP, and high K+
+- cche-084: Payne's albumin-corrected total calcium calculation
+- cche-085: Ammonium molybdate UV 340 nm phosphorus assay and hemolysis avoidance
+- cche-086: EGTA masking of calcium in calmagite/xylidyl blue magnesium assay
+- cche-087: Osmolal gap table chart indicating toxic alcohol ingestion
+- cche-088: Serum/urine water balance table chart indicating SIADH
+- cche-089: Urea as major plasma NPN fraction (~45-50%) synthesized in liver
+- cche-090: Creatinine non-enzymatic formation from muscle creatine/phosphocreatine
+- cche-091: Xanthine oxidase catalyzing purine oxidation to uric acid
+- cche-092: Hepatic failure causing hyperammonemia and encephalopathy
+- cche-093: Creatinine vs BUN specificity for GFR (tubular reabsorption of urea)
+- cche-094: Urease-GLDH coupled NADH oxidation at 340 nm for BUN
+- cche-095: Jaffe reaction interference by acetoacetate and cephalosporins
+- cche-096: BUN-to-creatinine ratio calculation (45 / 1.5 = 30:1)
+- cche-097: 24-hour creatinine clearance calculation with BSA correction
+- cche-098: Direct UV uricase assay measuring decrease in absorbance at 293 nm
+- cche-099: Tobacco smoke contamination falsely elevating plasma ammonia
+- cche-100: 2021 CKD-EPI creatinine eGFR equation without race coefficient

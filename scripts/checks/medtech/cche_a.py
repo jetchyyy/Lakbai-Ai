@@ -81,3 +81,19 @@ def cche_079():
 def cche_080():
     na, glu = 128.0, 600.0
     return na + 1.6 * ((glu - 100.0) / 100.0)
+
+
+def cche_084():
+    ca, alb = 7.6, 2.0
+    return ca + 0.8 * (4.0 - alb)
+
+
+def cche_096():
+    bun, cr = 45.0, 1.5
+    return bun / cr
+
+
+def cche_097():
+    vol, u_cr, p_cr, bsa = 1440.0, 120.0, 1.2, 1.73
+    v_min = vol / 1440.0
+    return (u_cr * v_min / p_cr) * (1.73 / bsa)
