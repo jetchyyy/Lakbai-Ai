@@ -1,0 +1,242 @@
+# Used ideas: CCHE (Clinical Chemistry)
+
+- cche-001: Fasting lipid/glucose 12-hour prep with plain water allowed
+- cche-002: 24-hour urine VMA/metanephrine collection start/end voiding and dietary prep
+- cche-003: CLSI GP41 order of draw (SST, sodium heparin, K-EDTA, NaF/K-oxalate)
+- cche-004: Prolonged tourniquet stasis + fist clenching falsely elevating K+ and total Ca
+- cche-005: Light exposure causing photo-oxidation and falsely decreased neonatal bilirubin
+- cche-006: Unseparated red-top glucose glycolysis rate (~5-7% per hour at room temp)
+- cche-007: Plasma ammonia ice-water transport and prompt refrigerated centrifugation
+- cche-008: Centrifuge RCF calculation from radius (14 cm) and 3,000 rpm
+- cche-009: Monochromator role in single-beam spectrophotometer
+- cche-010: Hollow-cathode lamp resonance emission in AAS
+- cche-011: Valinomycin membrane selectivity for potassium ISE
+- cche-012: Nephelometry (angled scatter) vs turbidimetry (transmitted light)
+- cche-013: Mass analyzer (m/z separation) in LC-MS/MS
+- cche-014: Holmium oxide / didymium glass filter for wavelength accuracy
+- cche-015: Beer-Lambert calibration plot linearity limit (4.5 g/dL albumin)
+- cche-016: Troubleshooting low ISE potassium slope (protein fouling/bubbles/reference)
+- cche-017: Stray light verification using sharp-cutoff solution (NaI at 220 nm)
+- cche-018: Gravimetric pipette calibration with density correction factor
+- cche-019: Automated analyzer cuvette-check (cell-blank) purpose
+- cche-020: Post-lamp-replacement optical check, recalibration, and QC verification
+- cche-021: CLSI C3-A4 CLRW minimum resistivity (>= 10 MOhm-cm at 25 C)
+- cche-022: Sample probe carryover from high-CK specimen to following sample
+- cche-023: Worn sample syringe seal causing erratic negative bias across photometric assays
+- cche-024: Lyophilized QC reconstitution with Class A pipette and gentle swirling
+- cche-025: Lot-to-lot reagent verification with QC and parallel patient samples
+- cche-026: Light-sensitive reagent storage in amber/opaque containers
+- cche-027: High 340 nm reagent blank from premature NADH oxidation
+- cche-028: Prohibition on topping off old reagent bottles with fresh reagent
+- cche-029: Dilution factor calculation (0.25 mL serum + 0.75 mL saline)
+- cche-030: Molarity mass calculation (500 mL of 0.150 M NaCl)
+- cche-031: C1V1=C2V2 dilution from 12.0 M HCl stock
+- cche-032: Beer-Lambert unknown concentration from standard and unknown absorbances
+- cche-033: Glucose mg/dL to mmol/L SI unit conversion
+- cche-034: Normality of 2.5 M H2SO4 solution
+- cche-035: Three-step serial dilution factor calculation
+- cche-036: Ionized calcium mmol/L to mEq/L conversion
+- cche-037: Percent (v/v) ethanol dilution calculation
+- cche-038: Logarithmic decrease of %T with increasing concentration
+- cche-039: Analytical precision vs accuracy (trueness)
+- cche-040: Diagnostic specificity definition (true negatives among disease-free)
+- cche-041: Recovery study detecting proportional systematic error
+- cche-042: External quality assessment (PT) peer-group accuracy comparison
+- cche-043: Routine patient workflow handling for proficiency testing samples
+- cche-044: Coefficient of variation (%CV) calculation from sodium QC mean and SD
+- cche-045: Six Sigma metric calculation from TEa, bias, and CV
+- cche-046: Westgard 1_2s warning rule application
+- cche-047: Westgard 1_3s rejection rule for random error
+- cche-048: Westgard 2_2s across-materials systematic error violation
+- cche-049: Westgard R_4s within-run random error violation
+- cche-050: Westgard 4_1s consecutive systematic error violation
+- cche-051: Westgard 10_x consecutive same-side systematic shift
+- cche-052: Levey-Jennings plot reading identifying 2_2s violation at Run 8
+- cche-053: CLSI EP28-A3c 20-subject reference interval verification (<=2 outside)
+- cche-054: Two-level Levey-Jennings plot showing parallel systematic shift at Run 6
+- cche-055: Gradual QC trend caused by reagent deterioration or aging lamp
+- cche-056: Corrective investigation for unacceptable PT score (+3.5 SDI)
+- cche-057: Non-commutability (matrix effect) of lyophilized QC on new reagent lot
+- cche-058: Re-testing bracketed patient samples after mid-day QC failure
+- cche-059: Lean value-stream mapping to eliminate non-value-added workflow steps
+- cche-060: Ishikawa (fishbone) cause-and-effect diagram for root-cause analysis
+- cche-061: PDSA Study phase analyzing turnaround-time data against baseline
+- cche-062: Middleware delta check flagging acute K+ jump (mislabeling/hemolysis)
+- cche-063: Critical-value (K+ >= 6.5 mmol/L) immediate phone notification and read-back
+- cche-064: DOH HCWM 4th ed. (2020) brown container for chemical/pharmaceutical waste
+- cche-065: DOH HCWM 4th ed. (2020) orange liner in lead-lined container for radioactive waste
+- cche-066: 16-section Safety Data Sheet (SDS) for chemical hazard & spill info
+- cche-067: DOH HCWM 4th ed. (2020) no re-sorting of poorly segregated waste
+- cche-068: DOH HCWM 4th ed. (2020) no pouring liquid chemical waste down drain
+- cche-069: NFPA 704 red quadrant rating 4 extreme flammability
+- cche-070: Compressed gas cylinder upright securing with safety cap
+- cche-071: Class C fire extinguisher for energized electrical analyzer fire
+- cche-072: Chemical fume hood exhausted outside for volatile xylene extraction
+- cche-073: Adding concentrated acid slowly to cold water (AA rule)
+- cche-074: Immediate 15-minute eyewash flush for NaOH splash
+- cche-075: Aldosterone promoting distal Na+ reabsorption and K+/H+ excretion
+- cche-076: Increased plasma osmolality stimulating hypothalamic ADH release
+- cche-077: Pseudohyponatremia in severe hypertriglyceridemia on indirect ISE
+- cche-078: Calculated serum osmolality from Na+, glucose, and BUN
+- cche-079: Anion gap without potassium calculation
+- cche-080: Katz hyperglycemia-corrected serum sodium calculation
+- cche-081: Rejection of hemolyzed serum potassium (pseudohyperkalemia)
+- cche-082: Bromide positive interference on chloride ISE (negative anion gap)
+- cche-083: K2-EDTA contamination causing near-zero Ca, low ALP, and high K+
+- cche-084: Payne's albumin-corrected total calcium calculation
+- cche-085: Ammonium molybdate UV 340 nm phosphorus assay and hemolysis avoidance
+- cche-086: EGTA masking of calcium in calmagite/xylidyl blue magnesium assay
+- cche-087: Osmolal gap table chart indicating toxic alcohol ingestion
+- cche-088: Serum/urine water balance table chart indicating SIADH
+- cche-089: Urea as major plasma NPN fraction (~45-50%) synthesized in liver
+- cche-090: Creatinine non-enzymatic formation from muscle creatine/phosphocreatine
+- cche-091: Xanthine oxidase catalyzing purine oxidation to uric acid
+- cche-092: Hepatic failure causing hyperammonemia and encephalopathy
+- cche-093: Creatinine vs BUN specificity for GFR (tubular reabsorption of urea)
+- cche-094: Urease-GLDH coupled NADH oxidation at 340 nm for BUN
+- cche-095: Jaffe reaction interference by acetoacetate and cephalosporins
+- cche-096: BUN-to-creatinine ratio calculation (45 / 1.5 = 30:1)
+- cche-097: 24-hour creatinine clearance calculation with BSA correction
+- cche-098: Direct UV uricase assay measuring decrease in absorbance at 293 nm
+- cche-099: Tobacco smoke contamination falsely elevating plasma ammonia
+- cche-100: 2021 CKD-EPI creatinine eGFR equation without race coefficient
+- cche-101: Serum cystatin C as muscle-mass-independent GFR biomarker
+- cche-102: Berthelot phenol-hypochlorite indophenol blue urea reaction
+- cche-103: Fractional excretion of sodium (FENa) calculation
+- cche-104: Azotemia table chart correlating BUN:Cr 30:1 and FENa 0.4% to prerenal azotemia
+- cche-105: Intrinsic acute tubular necrosis (BUN:Cr 12:1, FENa >2%, isosthenuria)
+- cche-106: Tumor lysis syndrome (hyperuricemia, hyperkalemia, hyperphosphatemia, hypocalcemia)
+- cche-107: Lesch-Nyhan syndrome (HGPRT deficiency) hyperuricemia
+- cche-108: Ornithine transcarbamylase (OTC) deficiency hyperammonemia with urine orotic acid
+- cche-109: Phosphofructokinase-1 (PFK-1) as rate-limiting enzyme of glycolysis
+- cche-110: Hepatic glucose-6-phosphatase vs muscle lack for blood glucose release
+- cche-111: Cori cycle recycling muscle lactate to glucose via liver gluconeogenesis
+- cche-112: Pentose phosphate pathway generating NADPH and ribose-5-phosphate
+- cche-113: Anaerobic LDH reduction of pyruvate to regenerate NAD+
+- cche-114: Insulin GLUT4 translocation in skeletal muscle and adipose tissue
+- cche-115: Glucagon stimulation of hepatic glycogenolysis and gluconeogenesis
+- cche-116: Epinephrine rapid glycogenolysis and insulin suppression
+- cche-117: Cortisol induction of gluconeogenesis (PEPCK) and insulin resistance
+- cche-118: Growth hormone (somatotropin) insulin antagonism and lipolysis
+- cche-119: Hexokinase-G6PD resistance to reducing interferents vs glucose oxidase Trinder
+- cche-120: Sodium fluoride inhibition of enolase in gray-top tubes
+- cche-121: Fructosamine (glycated albumin) for 2-3 week glycemia in hemolytic anemia
+- cche-122: ADA same-sample confirmation (FPG >=126 and HbA1c >=6.5%)
+- cche-123: 75-g OGTT plot showing IFG (112 mg/dL) and IGT (178 mg/dL) under ADA criteria
+- cche-124: Hyperosmolar hyperglycemic state (HHS) vs DKA (pH 7.36, negative ketones)
+- cche-125: Exogenous insulin hypoglycemia (high insulin, suppressed C-peptide)
+- cche-126: Von Gierke disease (Type I GSD, glucose-6-phosphatase deficiency)
+- cche-127: Gestational diabetes mellitus (GDM) one-step 75-g OGTT (1-h >=180 mg/dL)
+- cche-128: Galactosemia (GALT deficiency, negative glucose oxidase, positive Clinitest)
+- cche-129: Apolipoprotein B-48 as structural protein of intestinal chylomicrons
+- cche-130: LCAT esterification of free cholesterol on HDL activated by Apo A-I
+- cche-131: Cholesteryl ester hydrolase role in enzymatic total cholesterol assay
+- cche-132: Endogenous free glycerol interference in non-blanked triglyceride assay
+- cche-133: Friedewald LDL-C calculation in mg/dL
+- cche-134: Non-HDL cholesterol calculation when triglycerides > 400 mg/dL
+- cche-135: Friedewald equation invalidation at triglycerides >= 400 mg/dL
+- cche-136: Standing plasma test at 4 C (creamy top layer = chylomicrons)
+- cche-137: Homogeneous direct HDL-C assay selective blocking of apoB lipoproteins
+- cche-138: Abell-Kendall CDC reference method for total cholesterol
+- cche-139: Postural hemoconcentration (~10%) requiring seated rest before lipid draw
+- cche-140: Familial hypercholesterolemia (LDLR mutation, Type IIa, tendon xanthomas)
+- cche-141: Fredrickson Type I chylomicronemia (LPL or Apo C-II deficiency)
+- cche-142: Fredrickson Type III dysbetalipoproteinemia (Apo E2/E2, beta-VLDL)
+- cche-143: Lipoprotein(a) Apo(a) homology to plasminogen impairing fibrinolysis
+- cche-144: Tangier disease (ABCA1 mutation, near-absent HDL-C, orange tonsils)
+- cche-145: Cardiometabolic table chart (high TG, low HDL-C, IFG = atherogenic dyslipidemia)
+- cche-146: Lipoprotein-X accumulation in cholestatic liver disease
+- cche-147: Immunoglobulins synthesized by plasma cells vs hepatic synthesis of other proteins
+- cche-148: Negative acute-phase reactants (albumin, prealbumin, transferrin)
+- cche-149: Prealbumin (transthyretin) 2-day half-life for short-term nutrition monitoring
+- cche-150: Haptoglobin binding free hemoglobin and dropping in intravascular hemolysis
+- cche-151: Ceruloplasmin deficiency in Wilson disease
+- cche-152: Alpha-1-antitrypsin deficiency (absent alpha-1 band, emphysema/cirrhosis)
+- cche-153: Beta-2-transferrin by IFE to confirm CSF rhinorrhea
+- cche-154: Biuret cupric ion chelation of >=2 peptide bonds at 540 nm
+- cche-155: BCG positive bias with alpha/beta globulins vs BCP specificity for albumin
+- cche-156: Albumin-to-globulin (A/G) ratio calculation
+- cche-157: SPEP at pH 8.6 (net negative charge, albumin fastest to anode)
+- cche-158: SPEP bar chart showing 44% gamma spike requiring IFE
+- cche-159: Polyclonal IgA beta-gamma bridging in hepatic cirrhosis
+- cche-160: Fibrinogen band at beta-gamma junction when plasma used instead of serum
+- cche-161: UGT1A1 conjugation of bilirubin with glucuronic acid
+- cche-162: Albumin and PT/INR as markers of hepatic synthetic capacity
+- cche-163: ALT cytoplasmic liver specificity vs widespread AST tissue distribution
+- cche-164: ALP and GGT elevation pattern in cholestasis
+- cche-165: Albumin binding preventing glomerular filtration of unconjugated bilirubin
+- cche-166: Indirect bilirubin calculation (Total - Direct)
+- cche-167: Jendrassik-Grof caffeine-sodium benzoate accelerator role
+- cche-168: Delta bilirubin (covalently albumin-bound) persisting after biliary relief
+- cche-169: Normal GGT confirming bone origin of isolated elevated ALP
+- cche-170: De Ritis (AST/ALT) ratio calculation (168 / 70 = 2.40)
+- cche-171: Factor VII 6-hour half-life causing early PT prolongation vs albumin
+- cche-172: Complete biliary obstruction urine pattern (bilirubin+, urobilinogen absent)
+- cche-173: Jaundice table chart (indirect bili, normal LFTs, high LDH, low haptoglobin = hemolysis)
+- cche-174: Gilbert syndrome fasting-triggered unconjugated hyperbilirubinemia
+- cche-175: IUBMB EC 2 Transferases classification (AST, ALT, CK, GGT)
+- cche-176: CK-MB (CK-2) myocardial isoenzyme localization
+- cche-177: LDH-1 (HHHH) fastest anodal migration and heart/RBC origin
+- cche-178: Lipase specificity and longer 7-14 day elevation over amylase in pancreatitis
+- cche-179: L-tartrate inhibition of prostatic acid phosphatase
+- cche-180: Zero-order kinetics saturating substrate so velocity is proportional to [E]
+- cche-181: Q10 temperature rule up to 37 C and thermal denaturation above 55 C
+- cche-182: Magnesium (Mg2+) activator requirement for ALP and CK
+- cche-183: Enzyme activity (U/L) calculation from delta A/min and NADH molar absorptivity
+- cche-184: IFCC P-5'-P supplementation in AST/ALT for vitamin B6-deficient patients
+- cche-185: Bowers-McComb IFCC ALP method (pNPP in AMP buffer pH 10.3-10.4 at 405 nm)
+- cche-186: Szasz GGT method using glycylglycine acceptor at 405-410 nm
+- cche-187: Oliver-Rosalki CK method with AMP and Ap5A to inhibit adenylate kinase
+- cche-188: Continuous kinetic monitoring detecting early substrate depletion
+- cche-189: In vitro hemolysis markedly elevating LDH (150x RBC) vs minimal ALT effect
+- cche-190: Cardiac biomarker kinetics plot (CK-MB normalizing by 72h for reinfarction)
+- cche-191: Macroamylasemia (high serum amylase, normal lipase, <1% amylase clearance)
+- cche-192: Exertional rhabdomyolysis (high CK, <2.5% CK-MB index, undetectable TnI)
+- cche-193: Organophosphate poisoning depressing plasma pseudocholinesterase
+- cche-194: ALP isoenzyme heat stability at 56 C (bone most labile, placental/Regan stable)
+- cche-195: Thyroid peroxidase (TPO) catalyzing organification and MIT/DIT coupling
+- cche-196: Thyroxine-binding globulin (TBG) carrying ~70% of circulating T4
+- cche-197: Peripheral 5'-deiodinase converting T4 to high-affinity T3
+- cche-198: Third-generation TSH as sensitive initial screen for primary thyroid disease
+- cche-199: High-dose biotin interference (falsely low TSH, falsely high FT4)
+- cche-200: Pregnancy estrogen increasing TBG and total T4 with normal FT4 and TSH
+- cche-201: Free/total T3 testing when TSH suppressed and free T4 normal (T3 thyrotoxicosis)
+- cche-202: Simultaneous anti-thyroglobulin antibody (TgAb) testing with thyroglobulin
+- cche-203: Thyroid panel table chart (suppressed TSH, high FT4/T3, high TRAb = Graves)
+- cche-204: Central (secondary) hypothyroidism (low FT4 with inappropriately normal TSH)
+- cche-205: Nonthyroidal illness syndrome (low T3, high rT3, normal TSH/FT4 in ICU sepsis)
+- cche-206: Mid-cycle LH surge triggering ovulation and corpus luteum formation
+- cche-207: Leydig cells synthesizing testosterone under LH stimulation
+- cche-208: Syncytiotrophoblast hCG rescuing corpus luteum progesterone in early pregnancy
+- cche-209: Primary ovarian insufficiency (high FSH/LH, low estradiol)
+- cche-210: Polycystic ovary syndrome (PCOS: high free T, low SHBG, LH:FSH > 2)
+- cche-211: Zona fasciculata as site of cortisol synthesis in adrenal cortex
+- cche-212: Cortisol circadian rhythm (06:00-08:00 peak, midnight nadir)
+- cche-213: Overnight 1-mg dexamethasone suppression test rationale (no immunoassay cross-reaction)
+- cche-214: Plasma free / urine fractionated metanephrines for pheochromocytoma
+- cche-215: Primary adrenal insufficiency (Addison: low cortisol, high ACTH, low Na, high K)
+- cche-216: 21-hydroxylase CAH (high 17-OHP, salt wasting, virilization)
+- cche-217: PTH raising serum calcium and lowering serum phosphate
+- cche-218: Humoral hypercalcemia of malignancy via PTHrP (suppressed intact PTH)
+- cche-219: Benzoylecgonine as urinary cocaine metabolite
+- cche-220: Lipophilic adipose storage prolonging urinary THC-COOH detection
+- cche-221: 6-monoacetylmorphine (6-MAM) specificity for heroin vs morphine/codeine
+- cche-222: RA 9165 Secs. 36/38 mandatory confirmatory test (GC-MS/LC-MS/MS) for court validity
+- cche-223: Urine drug screen dilute specimen criteria (creatinine <20 mg/dL, SG <1.003)
+- cche-224: Non-alcoholic antiseptic for blood ethanol collection (ADH assay)
+- cche-225: Carbon monoxide high Hb affinity (200-250x) and left-shifted O2 curve
+- cche-226: Lead inhibition of ALAD and ferrochelatase (elevated ZPP and ALA)
+- cche-227: Acetaminophen toxic CYP2E1 metabolite NAPQI depleting hepatic glutathione
+- cche-228: Multi-wavelength co-oximetry required for COHb vs pulse oximetry
+- cche-229: Trace-element-free whole blood EDTA/heparin tube for GFAAS/ICP-MS lead
+- cche-230: Trough TDM specimen timing immediately before next dose
+- cche-231: 4 to 5 elimination half-lives to reach steady state under first-order kinetics
+- cche-232: First-order gentamicin concentration decay after 3 half-lives (9 h)
+- cche-233: Free phenytoin monitoring in hypoalbuminemia (increased active free fraction)
+- cche-234: ABG air bubble raising pO2/pH and lowering pCO2
+- cche-235: Clark amperometric/polarographic O2 electrode principle
+- cche-236: Henderson-Hasselbalch arterial pH calculation from HCO3- and pCO2
+- cche-237: Winter's formula expected pCO2 in metabolic acidosis
+- cche-238: Partially compensated respiratory acidosis in COPD (pH 7.31, pCO2 60, HCO3- 30)
+- cche-239: ABG/electrolyte table chart (mixed HAGMA + respiratory alkalosis in salicylate toxicity)
+- cche-240: Partially compensated metabolic alkalosis from nasogastric suctioning
