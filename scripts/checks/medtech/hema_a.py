@@ -82,4 +82,10 @@ def hema_063():
     return (hb * 100) / hct
 
 
+def hema_121():
+    iron, tibc = 45, 450
+    return (iron / tibc) * 100
+
+
+
 

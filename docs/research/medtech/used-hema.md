@@ -120,3 +120,23 @@
 - hema-118: Methemoglobin reductase (NADH-cytochrome b5 reductase) reducing Fe3+ to Fe2+
 - hema-119: Extravascular RBC destruction recycling iron to transferrin and heme to bilirubin
 - hema-120: Elevated 2,3-BPG shifting oxygen dissociation curve right to unload O2
+- hema-121: Transferrin saturation calculation from serum iron and TIBC
+- hema-122: Chart figure — anemia of chronic inflammation iron panel (low Fe, low TIBC, normal/high ferritin)
+- hema-123: Hepcidin binding and degrading ferroportin on enterocytes and macrophages
+- hema-124: ALA synthase with vitamin B6 as rate-limiting step of heme synthesis
+- hema-125: Adult Hb A (alpha2beta2, 96-98%) globin tetramer composition
+- hema-126: Myelocyte as last mitotic stage in granulopoiesis
+- hema-127: Eosinophil bilobed nucleus and bright orange granules with major basic protein
+- hema-128: Basophil FceRI IgE receptors and water-soluble purple-black histamine granules
+- hema-129: Monocyte kidney-shaped nucleus and ground-glass blue-gray cytoplasm
+- hema-130: Natural killer (NK) cell CD16+/CD56+ innate cytotoxicity
+- hema-131: Neutrophil NADPH oxidase respiratory burst generating superoxide
+- hema-132: Beta2 integrins (CD11b/CD18) binding ICAM-1 for firm endothelial arrest
+- hema-133: Exercise-induced demargination shifting marginating neutrophils into circulating pool
+- hema-134: Corticosteroid-induced neutrophilia (reduced tissue egress, marrow release, demargination)
+- hema-135: Intravascular neutrophil half-life of 6-8 hours before tissue migration
+- hema-136: Bone marrow post-mitotic neutrophil storage pool (10-15x circulating pool)
+- hema-137: Continuous lymphocyte recirculation between blood, lymphatics, and lymphoid organs
+- hema-138: Platelet GPIIb/IIIa binding fibrinogen for aggregation
+- hema-139: Platelet dense (delta) granules storing ADP, ATP, calcium, and serotonin
+- hema-140: Platelet dense tubular system (DTS) as calcium store and COX-1 TXA2 site
