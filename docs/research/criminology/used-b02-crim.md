@@ -20,3 +20,23 @@
 - crim-b02-018: below 15: 4 hours a day
 - crim-b02-019: standard deviation comparison
 - crim-b02-020: Moffitt life-course-persistent
+- crim-b02-021: differential selection explains somatotype finding
+- crim-b02-022: stale domestic report: assist, no warrantless arrest
+- crim-b02-023: status offense example
+- crim-b02-024: testosterone direction of effect
+- crim-b02-025: classical: same penalty for same act
+- crim-b02-026: passed exam, no oath yet: may not practice
+- crim-b02-027: cross-sectional survey
+- crim-b02-028: pangkat chosen by lot
+- crim-b02-029: appearance of impropriety: side job from subject
+- crim-b02-030: take part in PRC/Board/AIPO programs
+- crim-b02-031: Hirschi commitment
+- crim-b02-032: UDHR Art. 9 arbitrary detention
+- crim-b02-033: inter-rater reliability
+- crim-b02-034: Maslow lower needs first
+- crim-b02-035: three concerned citizens may file RA 7610 complaint
+- crim-b02-036: Mendelsohn provoker, more guilty
+- crim-b02-037: report unexpected findings fully
+- crim-b02-038: action research
+- crim-b02-039: CPTED territorial reinforcement
+- crim-b02-040: client asks secret recording: refuse
