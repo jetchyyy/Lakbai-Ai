@@ -40,3 +40,23 @@
 - cmic-b01-038: Fanconi syndrome (normoglycemic glucosuria, aminoaciduria, phosphaturia, proximal RTA)
 - cmic-b01-039: Room-temp urine >2h deterioration (increased pH, decreased glucose, lysed RBCs/casts)
 - cmic-b01-040: Hansel stain (methylene blue + eosin Y) for urinary eosinophils in AIN
+- cmic-b01-041: WHO 6th ed. isolated teratozoospermia (2% normal morphology, cutoff >=4%)
+- cmic-b01-042: Blue-green urine from Pseudomonas aeruginosa pyocyanin UTI
+- cmic-b01-043: Uroerythrin pink pigment precipitating on amorphous urates ("brick dust")
+- cmic-b01-044: Freezing-point depression osmometer NaCl calibration standards and daily QC
+- cmic-b01-045: Microalbuminuria (ACR 30-300 mg/g) with negative routine protein pad in early diabetic nephropathy
+- cmic-b01-046: CSF IgG index calculation (>0.70 indicating intrathecal IgG synthesis)
+- cmic-b01-047: Pollen grains artifact (uniform thick yellow-brown textured wall) mimicking parasite ova
+- cmic-b01-048: Amorphous urates in refrigerated acidic urine dissolving at 60C
+- cmic-b01-049: Refractometer SG vs osmolality discrepancy in 4+ glucosuria (mass vs particle number)
+- cmic-b01-050: Abundant persistent white foam on shaking urine indicating heavy proteinuria
+- cmic-b01-051: Rejecting 24-hour urine with missed overnight voids and restarting collection
+- cmic-b01-052: ADH (vasopressin) inserting aquaporin-2 channels in collecting duct principal cells
+- cmic-b01-053: Seminal citric acid, zinc, and acid phosphatase as prostatic markers
+- cmic-b01-054: False-negative leukocyte esterase from high glucose (>3 g/dL), protein (>500 mg/dL), SG 1.035
+- cmic-b01-055: Microscopy — Cholesterol crystal (nephrotic syndrome, soluble in chloroform/ether)
+- cmic-b01-056: Ammonium biurate ("thorny apple") crystals in aged alkaline urine soluble in acetic acid
+- cmic-b01-057: Unheated Sudan III neutral fats + creatorrhea (striated muscle fibers) in pancreatic insufficiency
+- cmic-b01-058: Trichomonas vaginalis jerky motility in warm fresh urine with positive LE
+- cmic-b01-059: Gentle inversion mixing of urine before pouring sediment aliquot
+- cmic-b01-060: Differential interference contrast (Nomarski) 3D relief microscopy without phase halos
