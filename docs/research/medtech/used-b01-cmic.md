@@ -1,0 +1,102 @@
+# Used ideas: b01-cmic (Mock Board 1 - Clinical Microscopy)
+
+- cmic-b01-001: Pseudochylous (chyliform) pleural effusion (turbid after spin, TG <50, cholesterol >250, notched crystals)
+- cmic-b01-002: Synovial fluid lactate (>25 mg/dL, markedly elevated in non-gonococcal septic arthritis)
+- cmic-b01-003: Reagent strip specific gravity pH correction (+0.005 when pH >= 6.5)
+- cmic-b01-004: Leukocyte esterase reagent strip pad principle (indoxyl ester hydrolysis + diazonium salt -> purple)
+- cmic-b01-005: Chart — Posthepatic biliary obstruction (3+ urine bilirubin, normal 0.2 mg/dL urobilinogen)
+- cmic-b01-006: Reagent strip QC failure on new vial (hold patient results, check expiration/moisture, test fresh vial)
+- cmic-b01-007: Residual bleach oxidizing glucose and blood pads simultaneously (false-positive both)
+- cmic-b01-008: Microscopy — Uric acid crystal (acidic urine, soluble in NaOH)
+- cmic-b01-009: NEQAS/proficiency testing urine processed via routine patient workflow and staff
+- cmic-b01-010: Sudan III fat stain (orange-red triglycerides in oval fat bodies and fatty casts)
+- cmic-b01-011: Three-glass urine collection localizing chronic bacterial prostatitis (10x higher in 3rd tube)
+- cmic-b01-012: Standardized commercial urine sediment slide system (uniform chamber depth and volume)
+- cmic-b01-013: Chart — Rhabdomyolysis/myoglobinuria (3+ blood, 0-1 RBCs, clear serum, CK 18,500 U/L)
+- cmic-b01-014: Broad casts (dilated collecting ducts, extreme stasis, end-stage chronic renal failure)
+- cmic-b01-015: Amniotic fluid handling for L/S ratio (on ice, low-speed spin, refrigerate)
+- cmic-b01-016: CTAB turbidity / Berry spot test for mucopolysaccharidoses
+- cmic-b01-017: Tyrosine crystals (fine silky needles in sheaves/rosettes, acidic urine, severe liver disease)
+- cmic-b01-018: Alkaptonuria (homogentisic acid darkening urine on standing, positive Clinitest, negative glucose oxidase)
+- cmic-b01-019: Total sperm count per ejaculate calculation (1:20 dilution, 0.02 uL, 3.2 mL volume)
+- cmic-b01-020: Chyluria (milky urine clearing with ether, Sudan III+, lymphatic-urinary fistula)
+- cmic-b01-021: Bright-field Kohler illumination (centering condenser, field diaphragm for even light, low glare)
+- cmic-b01-022: Clinitest 2-drop method for pass-through phenomenon (>2 g/dL glucose)
+- cmic-b01-023: Synovial CPPD crystals (rhomboid, weakly positively birefringent, blue when parallel, pseudogout)
+- cmic-b01-024: 24-hour urine porphyrins preservation (amber bottle, sodium carbonate alkaline, light-protected)
+- cmic-b01-025: Traumatic lumbar puncture (clearing Tube 1->4, clot in Tube 1, clear colorless supernatant)
+- cmic-b01-026: Drug-induced allergic interstitial nephritis (sterile pyuria, WBC casts, >1% Hansel eosinophils)
+- cmic-b01-027: False-negative nitrite from <4-hour bladder incubation time despite Gram-negative bacteriuria
+- cmic-b01-028: Urinometer temperature correction (+0.001 per 3C above 20C calibration)
+- cmic-b01-029: Peritoneal fluid amylase (>3x serum amylase) in acute pancreatitis / ruptured pseudocyst
+- cmic-b01-030: Routine urine refrigeration at 2-8C up to 24 hours without chemical interference
+- cmic-b01-031: Nitrite reagent strip pad Greiss reaction (aromatic amine + tetrahydrobenzoquinoline -> pink)
+- cmic-b01-032: Decreased pleural fluid glucose (<60 mg/dL) in rheumatoid pleuritis, empyema, malignancy
+- cmic-b01-033: Chart — Semen WHO 6th ed. 0% motility with 68% viability (primary ciliary dyskinesia / Kartagener)
+- cmic-b01-034: Chart — CSF viral (aseptic) meningitis (clear, 120 WBC, 85% lymphs, normal glucose & lactate)
+- cmic-b01-035: Bilirubin reagent strip pad diazo coupling with conjugated bilirubin in acid -> azobilirubin
+- cmic-b01-036: Free water clearance (C_H2O = V - C_osm) calculation in water-loading study
+- cmic-b01-037: Oliguria definition (<400 mL/24 h in adults)
+- cmic-b01-038: Fanconi syndrome (normoglycemic glucosuria, aminoaciduria, phosphaturia, proximal RTA)
+- cmic-b01-039: Room-temp urine >2h deterioration (increased pH, decreased glucose, lysed RBCs/casts)
+- cmic-b01-040: Hansel stain (methylene blue + eosin Y) for urinary eosinophils in AIN
+- cmic-b01-041: WHO 6th ed. isolated teratozoospermia (2% normal morphology, cutoff >=4%)
+- cmic-b01-042: Blue-green urine from Pseudomonas aeruginosa pyocyanin UTI
+- cmic-b01-043: Uroerythrin pink pigment precipitating on amorphous urates ("brick dust")
+- cmic-b01-044: Freezing-point depression osmometer NaCl calibration standards and daily QC
+- cmic-b01-045: Microalbuminuria (ACR 30-300 mg/g) with negative routine protein pad in early diabetic nephropathy
+- cmic-b01-046: CSF IgG index calculation (>0.70 indicating intrathecal IgG synthesis)
+- cmic-b01-047: Pollen grains artifact (uniform thick yellow-brown textured wall) mimicking parasite ova
+- cmic-b01-048: Amorphous urates in refrigerated acidic urine dissolving at 60C
+- cmic-b01-049: Refractometer SG vs osmolality discrepancy in 4+ glucosuria (mass vs particle number)
+- cmic-b01-050: Abundant persistent white foam on shaking urine indicating heavy proteinuria
+- cmic-b01-051: Rejecting 24-hour urine with missed overnight voids and restarting collection
+- cmic-b01-052: ADH (vasopressin) inserting aquaporin-2 channels in collecting duct principal cells
+- cmic-b01-053: Seminal citric acid, zinc, and acid phosphatase as prostatic markers
+- cmic-b01-054: False-negative leukocyte esterase from high glucose (>3 g/dL), protein (>500 mg/dL), SG 1.035
+- cmic-b01-055: Microscopy — Cholesterol crystal (nephrotic syndrome, soluble in chloroform/ether)
+- cmic-b01-056: Ammonium biurate ("thorny apple") crystals in aged alkaline urine soluble in acetic acid
+- cmic-b01-057: Unheated Sudan III neutral fats + creatorrhea (striated muscle fibers) in pancreatic insufficiency
+- cmic-b01-058: Trichomonas vaginalis jerky motility in warm fresh urine with positive LE
+- cmic-b01-059: Gentle inversion mixing of urine before pouring sediment aliquot
+- cmic-b01-060: Differential interference contrast (Nomarski) 3D relief microscopy without phase halos
+- cmic-b01-061: Uric acid renal calculi (acidic urine, gout, radiolucent on plain X-ray)
+- cmic-b01-062: Uromodulin (Tamm-Horsfall protein) from thick ascending limb/DCT forming cast matrix
+- cmic-b01-063: Yellow-amber amniotic fluid in Rh alloimmunization (bilirubin from fetal hemolysis)
+- cmic-b01-064: Constant urinary creatinine excretion used to verify 24-h completeness & normalize spot tests
+- cmic-b01-065: Pleural fluid pH anaerobic heparinized syringe on ice
+- cmic-b01-066: Oil droplets artifact (round, varying sizes, different focal plane, negative blood)
+- cmic-b01-067: Reflectance photometer strip reader daily platform cleaning and calibration check strip
+- cmic-b01-068: Premature 30-second strip read causing false-negative leukocyte esterase (needs 2 min)
+- cmic-b01-069: Renal threshold for glucose (~160-180 mg/dL)
+- cmic-b01-070: Digital flow-cell imaging automated urine sediment analyzer (strobe camera + neural net)
+- cmic-b01-071: Microscopy — Granular cast (B) in ischemic ATN alongside RTE cells
+- cmic-b01-072: Musty/mousy urine odor in phenylketonuria (phenylacetic acid)
+- cmic-b01-073: Diabetes insipidus polyuria (SG ~1.002, negative glucose) vs diabetes mellitus
+- cmic-b01-074: Calcium oxalate monohydrate (dumbbell) crystalluria in ethylene glycol poisoning
+- cmic-b01-075: WHO 6th ed. semen hyperviscosity (>2 cm thread impairing pipetting and motility)
+- cmic-b01-076: Sulfhydryl drugs (captopril/MESNA) false-positive nitroprusside ketone pad -> confirm beta-hydroxybutyrate
+- cmic-b01-077: Lamellar body count (>=50,000/uL on platelet channel) for fetal lung maturity
+- cmic-b01-078: Paradoxical stronger urine ketone pad during DKA insulin recovery (beta-HB -> acetoacetate)
+- cmic-b01-079: iFOBT (FIT) anti-human globin specificity (no diet restriction, lower GI selective)
+- cmic-b01-080: Ascorbic acid false-negative blood pad with 15 RBCs/hpf -> report microscopic RBCs + note interference
+- cmic-b01-081: Horizontal swinging-bucket rotor (400 x g, 5 min) producing flat sediment button
+- cmic-b01-082: >2 RTE cells/hpf indicating active renal tubular injury or necrosis
+- cmic-b01-083: Postprandial alkaline tide (pH 7.8 after lunch, negative nitrite/bacteria)
+- cmic-b01-084: Chart — Acute glomerulonephritis (smoky, 2+ protein, 3+ blood, dysmorphic RBCs, RBC casts)
+- cmic-b01-085: Dysmorphic RBCs (acanthocytes) indicating glomerular vs lower tract bleeding
+- cmic-b01-086: Chart — Spontaneous bacterial peritonitis (SAAG 1.6 g/dL + ascitic PMNs 420/uL >=250)
+- cmic-b01-087: Clue cells (Gardnerella vaginalis bacterial vaginosis) contaminating urine
+- cmic-b01-088: 24-hour 5-HIAA dietary avoidance of serotonin-rich foods (bananas, pineapples, walnuts, tomatoes)
+- cmic-b01-089: Hyperemesis gravidarum starvation ketosis (3+ ketones, negative glucose)
+- cmic-b01-090: Vibrio cholerae "rice-water" watery stool with mucus flecks and no fecal leukocytes
+- cmic-b01-091: CSF glutamine (>35 mg/dL) preferred over CSF ammonia for hepatic encephalopathy / Reye syndrome
+- cmic-b01-092: DOH HCWM4 (2020) sealing/replacing yellow sharps container at 3/4 full
+- cmic-b01-093: Chart — CSF tuberculous meningitis (lymphocytic, glucose 22, protein 185, lactate 42)
+- cmic-b01-094: WHO 6th ed. elevated semen pH >8.0 with leukocytospermia in acute prostatic/vesicular infection
+- cmic-b01-095: Water-deprivation + DDAVP test distinguishing central DI (>50% osmolality rise) from nephrogenic DI
+- cmic-b01-096: First-catch (initial 10-20 mL) urine without cleansing for Chlamydia/Neisseria NAAT
+- cmic-b01-097: High squamous epithelial cells (35-40/lpf) with negative nitrite -> perineal contamination, recollect
+- cmic-b01-098: Distal (Type 1) RTA (systemic metabolic acidosis with urine pH >=6.0 and nephrocalcinosis)
+- cmic-b01-099: Uric acid from purine catabolism precipitating in acidic urine
+- cmic-b01-100: Aerosol/splash hazard from uncapping/vortexing/centrifuging unsealed body fluid tubes
