@@ -60,3 +60,23 @@
 - hema-058: Hydrodynamic focusing with sheath fluid preventing coincidence
 - hema-059: Carryover check (high sample followed by three low/blank runs)
 - hema-060: Manual peripheral smear review required for Blasts/IG suspect flag
+- hema-061: MCV calculation from Hct and RBC
+- hema-062: MCH calculation from Hb and RBC
+- hema-063: MCHC calculation from Hb and Hct
+- hema-064: Chart figure — cold agglutinin spurious MCHC/MCV resolved by 37C warming
+- hema-065: Lipemia spurious Hb/MCHC resolved by saline plasma replacement
+- hema-066: Schistocytes/microspherocytes falsely elevating impedance platelet count
+- hema-067: Cryoglobulins causing spurious leukocytosis resolved by 37C warming
+- hema-068: RDW distinguishing iron deficiency (high RDW) from beta-thalassemia trait (normal RDW)
+- hema-069: Elevated MPV in ITP reflecting large young marrow platelets
+- hema-070: Reticulocyte hemoglobin content (CHr/Ret-He) for early functional iron deficiency
+- hema-071: Elevated immature platelet fraction (IPF) signaling marrow megakaryocytic recovery
+- hema-072: MPO deficiency causing false neutropenia and elevated LUC on peroxidase analyzers
+- hema-073: Prolonged EDTA storage (>24h) swelling RBCs (high MCV, low MCHC)
+- hema-074: Severe hyperglycemia (>600 mg/dL) causing osmotic RBC swelling in isotonic diluent
+- hema-075: Automated ESR validation spanning normal, high, and anemic specimens
+- hema-076: Electromechanical clot detection bypassing icteric/lipemic optical interference
+- hema-077: New thromboplastin lot MNPT and ISI verification before clinical use
+- hema-078: Automated slide stainer buffer pH 6.4-6.8 maintenance
+- hema-079: AMR linearity/calibration verification after laser replacement
+- hema-080: Auto-verification holding high MCHC and dimorphic RBC flag for manual review

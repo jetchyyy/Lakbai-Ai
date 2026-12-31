@@ -67,3 +67,19 @@ def hema_044():
     return rbc_10_12 * 1000 * (retic_pct / 100)
 
 
+def hema_061():
+    hct, rbc = 40.5, 4.50
+    return (hct * 10) / rbc
+
+
+def hema_062():
+    hb, rbc = 9.6, 4.00
+    return (hb * 10) / rbc
+
+
+def hema_063():
+    hb, hct = 12.0, 36.0
+    return (hb * 100) / hct
+
+
+
