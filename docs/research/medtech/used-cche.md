@@ -221,8 +221,8 @@
 - cche-219: Benzoylecgonine as urinary cocaine metabolite
 - cche-220: Lipophilic adipose storage prolonging urinary THC-COOH detection
 - cche-221: 6-monoacetylmorphine (6-MAM) specificity for heroin vs morphine/codeine
-- cche-222: RA 9165 Secs. 36/38 mandatory confirmatory test (GC-MS/LC-MS/MS) for court validity
-- cche-223: Urine drug screen dilute specimen criteria (creatinine <20 mg/dL, SG <1.003)
+- cche-222: RA 9165 Sec. 36 drug test certificate 1-year validity from issue
+- cche-223: HHS/SAMHSA dilute urine specimen criteria (creatinine 2-19 mg/dL, SG >1.0010 to <1.0030)
 - cche-224: Non-alcoholic antiseptic for blood ethanol collection (ADH assay)
 - cche-225: Carbon monoxide high Hb affinity (200-250x) and left-shifted O2 curve
 - cche-226: Lead inhibition of ALAD and ferrochelatase (elevated ZPP and ALA)
