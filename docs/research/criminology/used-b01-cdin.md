@@ -60,3 +60,23 @@
 - cdin-b01-058: enforcement as a component of traffic management
 - cdin-b01-059: photograph and sketch the fire scene before debris is moved
 - cdin-b01-060: motor vehicle mortgages recorded with the land transportation office
+- cdin-b01-061: parking within six metres of an intersection
+- cdin-b01-062: keeping and selling found property is theft
+- cdin-b01-063: cardinal point why: motive
+- cdin-b01-064: summary of information versus spot report
+- cdin-b01-065: aim still unmet when only an uncounselled admission exists
+- cdin-b01-066: forensic report belongs in the case folder
+- cdin-b01-067: jeepney driver lewd remarks are qualified Safe Spaces harassment
+- cdin-b01-068: planning and direction failure: irrelevant data piling up
+- cdin-b01-069: only the Supreme Court may enjoin environmental enforcement
+- cdin-b01-070: possession governs when arrested person also tests positive for use
+- cdin-b01-071: each handler of an exhibit testifies how it was received and passed on
+- cdin-b01-072: arrest warrant not executed within ten days must be reported
+- cdin-b01-073: combustible liquid definition under the Fire Code
+- cdin-b01-074: extrajudicial confession must be corroborated by corpus delicti
+- cdin-b01-075: skip skid from a bouncing locked wheel
+- cdin-b01-076: consent is no defense to hazing
+- cdin-b01-077: vehicle already in the intersection has right of way over approaching vehicle
+- cdin-b01-078: engineering remedy for a blind-corner collision cluster
+- cdin-b01-079: a screening-test positive alone does not establish use
+- cdin-b01-080: information: accusation subscribed by the prosecutor
