@@ -96,3 +96,27 @@
 - cora-094: served sentence but pending case
 - cora-095: bracket method for GCTA
 - cora-096: month-by-month grant
+- cora-097: Morning Meeting identified
+- cora-098: TC cardinal rule
+- cora-099: community as method
+- cora-100: static group identified
+- cora-101: encounter group purpose
+- cora-102: talk to versus pull-up
+- cora-103: purpose of TC hierarchy
+- cora-104: talk to applied
+- cora-105: dealt with for second offense
+- cora-106: general meeting for repeated cardinal breach
+- cora-107: learning experience limits
+- cora-108: orientation phase
+- cora-109: PPA ladderized TC phases
+- cora-110: PPA restorative dialogue
+- cora-111: volunteer probation assistant
+- cora-112: BuCor mandatory program
+- cora-113: monthly certificate for study allowance
+- cora-114: no ban on child visits as discipline
+- cora-115: voluntary submission: six months minimum
+- cora-116: exemption barred by prior offense
+- cora-117: pre-release versus post-release
+- cora-118: absolute pardon silent on suffrage
+- cora-119: release plan under Mandela Rules
+- cora-120: parole treatment plan
