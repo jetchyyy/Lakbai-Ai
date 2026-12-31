@@ -1,0 +1,22 @@
+# Mock Board 3 CLAJ ideas used (one line per item)
+
+- claj-b03-001: privileged private communication: complaint to a principal, malice not presumed
+- claj-b03-002: single indivisible penalty unaffected by two ordinary mitigating circumstances
+- claj-b03-003: withdrawn plea of guilty not admissible against the accused
+- claj-b03-004: variance rule: charge frustrated, proof attempted, convict of included offense
+- claj-b03-005: extensive vehicle search on officer's own sight and smell at a checkpoint
+- claj-b03-006: amparo after criminal action is filed: relief by motion, no separate petition
+- claj-b03-007: quantum for bail of a potential extraditee: clear and convincing
+- claj-b03-008: good conduct time allowance as partial extinction
+- claj-b03-009: murder by means to weaken the defense: victim deliberately made drunk
+- claj-b03-010: delaying release of a detention prisoner despite court order
+- claj-b03-011: insuperable cause exempts failure to deliver a suspect on time
+- claj-b03-012: factor in fixing bail: probability of appearing
+- claj-b03-013: light offense of slight physical injuries prescribes in two months
+- claj-b03-014: admissibility versus weight of testimony
+- claj-b03-015: serious disobedience without force is not direct assault
+- claj-b03-016: DOJ quantum also requires admissible, credible, preservable evidence
+- claj-b03-017: co-accused confession after arrest not admissible against the other
+- claj-b03-018: general warrant: all records relating to illegal activities
+- claj-b03-019: conspirators answer for wounding done in furtherance of robbery
+- claj-b03-020: recall of witness needs leave of court
