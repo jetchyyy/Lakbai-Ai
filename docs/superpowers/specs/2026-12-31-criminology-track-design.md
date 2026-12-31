@@ -124,5 +124,6 @@ Agents: at most 10 for the whole job, medium effort, below Opus: 1 for research,
 | `FSCI` practice, 200 + study files, 25 drawings used | 2026-12-31 | blind check: 198 of 200 agreed (key right on both misses), 6 items changed; 27 of 28 law lines reopened, 1 downgraded |
 | `CRIM` practice, 200 + study files | 2026-12-31 | blind check: 200 of 200 agreed, 14 items changed; 41 law lines reopened; ethics items compared with the 2024 Code by the orchestrator. To do with the `CORA` job: re-source or replace `crim-141` to `crim-160` and the study cards that cite the 2021 PNP manual (its pages are marked Restricted) |
 | `LEAD` practice, 180 + study files | 2026-12-31 | blind check: 180 of 180 agreed, 21 items changed; 44 law lines reopened |
-| `CORA` | being written | |
-| Boards 1-3 | | |
+| `CORA` practice, 120 + study files; `crim-141` to `160` re-sourced | 2026-12-31 | being checked |
+| Board 1, Day 1 (`CLAJ`, `LEAD`) | being written | |
+| Board 1, Days 2-3; Boards 2-3 | | |
