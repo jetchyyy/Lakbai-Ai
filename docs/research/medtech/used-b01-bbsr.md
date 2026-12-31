@@ -60,3 +60,23 @@
 - bbsr-b01-058: Western blot principle (SDS-PAGE MW separation, electrotransfer to membrane, serum probe)
 - bbsr-b01-059: Alternative complement pathway C3 convertase (C3bBb) stabilized by properdin
 - bbsr-b01-060: CDC HIV algorithm false-positive 4th-gen screen (nonreactive diff + undetectable HIV-1 RNA = negative)
+- bbsr-b01-061: PEG antibody identification read strictly at AHG with monospecific anti-IgG (avoid IS/37C reading)
+- bbsr-b01-062: AABB donor oral temperature cutoff <=37.5C (temporary deferral for 37.9C + sore throat)
+- bbsr-b01-063: BloodBankGrid — Daily ABO reagent QC failure on B cells (quarantine vial, open new vial)
+- bbsr-b01-064: Type I interferons (IFN-alpha/beta) inducing antiviral state and upregulating MHC Class I
+- bbsr-b01-065: BloodBankGrid — Major crossmatch for anti-Jkb patient (dosage on heterozygous Donor 3, invalid CC on Donor 4)
+- bbsr-b01-066: AABB reissue rule (>10C RBC unit quarantine and discard, never reissue)
+- bbsr-b01-067: Anti-P1 IgM cold antibody in P2 individuals neutralized by soluble P1 substance
+- bbsr-b01-068: Th17 IL-17 deficiency in STAT3 hyper-IgE syndrome causing mucocutaneous candidiasis
+- bbsr-b01-069: MHC Class II (HLA-DP, -DQ, -DR) on APCs presenting exogenous peptides to CD4+ T cells
+- bbsr-b01-070: CSF FTA-ABS high sensitivity to exclude neurosyphilis when CSF-VDRL is nonreactive
+- bbsr-b01-071: Concurrent total serum IgA measurement with anti-tTG IgA to detect selective IgA deficiency
+- bbsr-b01-072: Mandatory latent TB screening (IGRA/TST) before anti-TNF-alpha therapy (granuloma integrity)
+- bbsr-b01-073: Gentle tilting/rolling over optical aid to resuspend tube ABO/Rh buttons without dispersing weak agglutinates
+- bbsr-b01-074: CPDA-1 sodium citrate (chelates Ca2+) and dextrose (fuels RBC glycolysis/ATP) roles
+- bbsr-b01-075: Type IV delayed-type hypersensitivity (PPD 48-72h induration via CD4+ Th1 and macrophages)
+- bbsr-b01-076: Closed-cartridge multiplex syndromic PCR panel detecting bacterial/viral/yeast targets in ~1 hour
+- bbsr-b01-077: Standardized 2-5% RBC saline suspension maintaining optimal antigen-antibody ratio in tube typing
+- bbsr-b01-078: BloodBankGrid — Rh phenotyping D+C+E+c+e+ corresponding to probable genotype R1R2 (DCe/DcE)
+- bbsr-b01-079: Immediate-spin/RT-only reactivity suggesting IgM cold-reactive antibodies (anti-M, -P1, -I)
+- bbsr-b01-080: Delayed post-donation vasovagal dizziness (lay supine, elevate legs, loosen clothing, monitor vitals)
