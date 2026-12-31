@@ -60,3 +60,23 @@
 - hist-058: Hydrogen peroxide quenches endogenous peroxidase before HRP-DAB IHC
 - hist-059: Negative tumor and internal control in IHC points to omitted HIER or antibody
 - hist-060: Congo red apple-green birefringence under polarized light confirms amyloid
+- hist-061: 95% ethanol as standard wet fixative for conventional Pap smears
+- hist-062: Carbowax coating fixative forms protective film to prevent air-drying
+- hist-063: Short-term 2-8 C refrigeration for fresh body cavity effusions
+- hist-064: Mild lysing wash (Carnoy's/acetic-alcohol) for bloody cytology effusions
+- hist-065: Cell block enables paraffin embedding, serial sections, and IHC panels
+- hist-066: Pick-and-smear selects bloody/gray-white mucoid flecks from sputum
+- hist-067: Liquid-based cytology deposits uniform monolayer with less blood/mucus
+- hist-068: Filtration-transfer vs density-gradient centrifugation in automated LBC
+- hist-069: Air-drying artifact from delayed wet fixation causes swollen pale nuclei
+- hist-070: Cytospin edge crowding/rupture from misaligned filter card or excess speed
+- hist-071: Pap stain OG-6 (keratinized orange) vs EA (pink/blue-green non-keratinized)
+- hist-072: Filtering stains and cleaning baths prevents cytologic floaters
+- hist-073: Pre-analytical QMS covers accessioning and patient ID verification
+- hist-074: Document control removes obsolete SOPs and archives marked historical copy
+- hist-075: Failed AFB positive control requires holding patient slide and repeating run
+- hist-076: Daily temperature logging for paraffin baths, ovens, water baths, cryostats
+- hist-077: EQA/proficiency testing benchmarks staining accuracy against peers
+- hist-078: CAPA for H&E floaters (clean water bath, filter stains, wipe forceps)
+- hist-079: RA 5527 Sec. 17 (PD 498) 10% weight for Histopathologic Techniques & Laws
+- hist-080: RA 5527 Sec. 19 12-month refresher course after 3 MTLE failures
