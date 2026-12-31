@@ -135,3 +135,16 @@
 - lead-133: expectancy theory case
 - lead-134: equity theory case
 - lead-135: Mayo Hawthorne case
+- lead-136: first-line manager identification
+- lead-137: conceptual skill definition
+- lead-138: laissez-faire style
+- lead-139: transformational definition
+- lead-140: situational: selling vs telling
+- lead-141: grid 9,1 vs 1,9
+- lead-142: Ohio State consideration vs structure
+- lead-143: contingency Fiedler situation
+- lead-144: evaluate autocratic in emergency
+- lead-145: evaluate democratic with experts
+- lead-146: evaluate reward system integrity
+- lead-147: evaluate MBO implementation
+- lead-148: evaluate leader qualities trait
