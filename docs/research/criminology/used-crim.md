@@ -160,3 +160,43 @@
 - crim-158: alert level high
 - crim-159: CMC head designates IC
 - crim-160: ICS operations function
+- crim-161: descriptive design
+- crim-162: correlational design
+- crim-163: phenomenology definition
+- crim-164: case study definition
+- crim-165: negative correlation meaning
+- crim-166: correlation not causation
+- crim-167: design choice: lived experience
+- crim-168: descriptive survey proportion
+- crim-169: case vs phenomenology
+- crim-170: third-variable confound
+- crim-171: probability sampling
+- crim-172: test-retest reliability
+- crim-173: reliable but not valid
+- crim-174: stratified sampling
+- crim-175: mean and median with outlier
+- crim-176: median resists outliers
+- crim-177: null hypothesis
+- crim-178: independent variable
+- crim-179: researchable question
+- crim-180: IPO conceptual framework
+- crim-181: synthesis and gap
+- crim-182: directional hypothesis
+- crim-183: dependent variable
+- crim-184: testable hypothesis
+- crim-185: design with comparison group
+- crim-186: aligned research plan
+- crim-187: informed consent
+- crim-188: anonymity vs confidentiality
+- crim-189: fabrication vs falsification
+- crim-190: PDL research safeguards
+- crim-191: consent and assent
+- crim-192: right to withdraw
+- crim-193: confidentiality through identifiers
+- crim-194: data privacy in research
+- crim-195: funder pressure
+- crim-196: risk minimization and support
+- crim-197: p-value decision
+- crim-198: percentage computation
+- crim-199: nonsignificant correlation
+- crim-200: over-generalization
