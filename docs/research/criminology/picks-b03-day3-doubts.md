@@ -20,3 +20,10 @@
 - `cora-b03-032`, `cora-b03-039`, `cora-b03-041`: Verify exact BuCor Manual 2024 terms and years (8 vs 5 years for escapees).
 - `cora-b03-042`: Verify RA 10592 penalty for officers who fail/refuse to implement GCTA.
 - `cora-b03-050`: Verify RA 9263 rule on appointment of BJMP Chief within 6 months of compulsory retirement.
+
+## CORA batch 2 (051-100)
+- `cora-b03-052`, `cora-b03-058`, `cora-b03-061`, `cora-b03-066`, `cora-b03-067`, `cora-b03-071`, `cora-b03-073`, `cora-b03-090`, `cora-b03-093`: Verify exact BuCor Manual 2024 rules, numbers, and office names.
+- `cora-b03-053`: Verify PD 968 / SC jurisprudence on probation for fine-only sentences.
+- `cora-b03-063`: Verify RPC Art 29 as amended by RA 10592 on whether postponement by accused excludes immediate release or just deducts from period.
+- `cora-b03-068`: Verify RA 9263 Sec 7 on city jail > 1,000 inmates warden rank/qualifications.
+- `cora-b03-098`: Verify Tokyo Rules exact rule on judicial/independent review of parole, work release, and pardon.
