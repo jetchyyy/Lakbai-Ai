@@ -40,3 +40,27 @@
 - fsci-038: ACE-V verification
 - fsci-039: insufficient latent detail gives inconclusive
 - fsci-040: exclusion on first level detail
+- fsci-041: unit of color temperature
+- fsci-042: refraction defined
+- fsci-043: naming the inverse square law
+- fsci-044: visible wavelength range
+- fsci-045: doubling flash distance
+- fsci-046: red filter lightens red on black and white
+- fsci-047: meaning of a higher guide number
+- fsci-048: depth of field definition
+- fsci-049: cause of color fringing
+- fsci-050: why oblique light reveals impressions
+- fsci-051: glare from direct flash on flat surface
+- fsci-052: purpose of polarizing filter
+- fsci-053: equivalent aperture after faster shutter
+- fsci-054: equivalent shutter after smaller aperture
+- fsci-055: shutter after raising ISO
+- fsci-056: single change that increases depth of field
+- fsci-057: slowest handheld shutter for 200 mm
+- fsci-058: order of evidence photographs
+- fsci-059: scale photographed second
+- fsci-060: lighting for footwear impression
+- fsci-061: camera back parallel to latent print
+- fsci-062: photograph fragile evidence first
+- fsci-063: focal length rule for facial surveillance
+- fsci-064: record of camera positions
