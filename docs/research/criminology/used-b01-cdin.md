@@ -1,0 +1,22 @@
+# Mock Board 1 CDIN ideas used (one line per item)
+
+- cdin-b01-001: money laundering through resale of property bought with ransom
+- cdin-b01-002: separating source reliability from information credibility in a rating
+- cdin-b01-003: recognizing sedative or depressant presentation and life risk
+- cdin-b01-004: inventory witnesses: media and prosecutor present but no elected official
+- cdin-b01-005: tools of investigation: records check as information
+- cdin-b01-006: device already in lawful custody needs a warrant to examine
+- cdin-b01-007: illegal numbers game collector role under RA 9287
+- cdin-b01-008: flashing yellow light meaning
+- cdin-b01-009: Safe Spaces Act online harassment complaint channel
+- cdin-b01-010: custodial investigation begins with an invitation
+- cdin-b01-011: conduction of heat through a metal beam to ignite material in another room
+- cdin-b01-012: deep charring at one spot is not proof of origin after flashover
+- cdin-b01-013: declaration against interest versus admission and confession
+- cdin-b01-014: hazing death: witness who was present but reported it promptly
+- cdin-b01-015: alcohol tolerance versus withdrawal and dependence features
+- cdin-b01-016: loose surveillance broken off when the subject seems alert
+- cdin-b01-017: qualified theft by a household helper with access
+- cdin-b01-018: side skid definition versus critical speed scuff
+- cdin-b01-019: filing fees for environmental citizen suit are deferred
+- cdin-b01-020: distracted driving: pulled over to the roadside is not covered
