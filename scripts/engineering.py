@@ -45,6 +45,12 @@ SUBJECTS = {
     'FSCI': dict(field='criminology', track='crim', size=100, least=(200, 55, 30, 30), problems=0.0, figures=0.12),
     'CRIM': dict(field='criminology', track='crim', size=100, least=(200, 40, 25, 25), problems=0.0, figures=0.0),
     'CORA': dict(field='criminology', track='crim', size=100, least=(120, 30, 20, 20), problems=0.0, figures=0.0),
+    'CCHE': dict(field='medtech', track='mtle', size=100, least=(240, 60, 30, 30), problems=0.1, figures=0.03),
+    'MICP': dict(field='medtech', track='mtle', size=100, least=(240, 60, 30, 30), problems=0.0, figures=0.05),
+    'CMIC': dict(field='medtech', track='mtle', size=100, least=(120, 30, 20, 20), problems=0.0, figures=0.1),
+    'HEMA': dict(field='medtech', track='mtle', size=100, least=(240, 60, 30, 30), problems=0.08, figures=0.08),
+    'BBSR': dict(field='medtech', track='mtle', size=100, least=(240, 60, 30, 30), problems=0.0, figures=0.12),
+    'HIST': dict(field='medtech', track='mtle', size=100, least=(120, 30, 20, 20), problems=0.0, figures=0.0),
 }
 FIGURES = {
     'beam', 'truss', 'frame', 'section', 'connection', 'wall', 'soil', 'hydraulic', 'survey', 'plot', 'picture',
@@ -54,6 +60,7 @@ FIGURES = {
     'chart', 'pattern',
     'road', 'signal',
     'forensic',
+    'microscopy', 'bloodBankGrid',
 }
 
 

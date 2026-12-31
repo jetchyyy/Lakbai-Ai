@@ -1,6 +1,6 @@
 # Medical Technologist (`mtle`) track: design and plan
 
-Date: 2027-01-01. Status: proposed. Exam facts, sources and blueprint: [overview.md](file:///Users/jetchmerald/.t3/worktrees/cplace-reviewer/t3-a8941f49-94ba5ab12f55253a/docs/research/medtech/overview.md).
+Date: 2027-01-01. Status: approved 2027-01-01, being built. Exam facts, sources and blueprint: [overview.md](../../research/medtech/overview.md).
 
 ## 1. Why
 
@@ -39,7 +39,7 @@ Can go live on its own, before anything else is approved. **No migration needed*
 
 - Track `mtle`, shown as "Medical Technology" and "MTLE". Flag `medtech_enabled`, early access `medtech`.
 - `calculator: 'scientific'` (recommended default; PRC Res. No. 1809-2024 allows non-programmable scientific calculators for pH/log/Henderson-Hasselbalch).
-- `splitsQuestionTypes`: `true` (default; `CCHE` and `HEMA` include calculation items, `math: true` where LaTeX is needed).
+- `splitsQuestionTypes: false`: only `CCHE` and `HEMA` have calculation items, so the filter would leave most topics empty.
 - **Mock boards:** 3 boards of 600 items over 2 days (3 papers/day). Board 1 free, Boards 2–3 Pro, each opens after the last. Follows the official 30/50/20 difficulty mix (`tiered: false`).
 - **What shared code already supports vs gaps:**
   - `src/lib/twoDayBoards.ts` already supports 2 days, 3 papers/day, unequal weights (`20/20/10/20/20/10`), 100-item papers, 120-min timers, and `minPaper: 50`.
@@ -116,3 +116,15 @@ Quota is limited: run **at most 1–2 agents at a time**, and **commit every 20 
 | Calculator mode (`basic` vs `scientific`) | **Default:** `'scientific'` (PRC Res. No. 1809-2024 permits non-programmable scientific calculators; needed for pH/log). |
 | RA 5527 Sec. 19 60%-weight failure bar ambiguity | **Default:** `< 50%` fails immediately; `PassCalculator.tsx` and `resultNote` also warn if `>= 60%` of weights are `< 75%`. |
 | Quota exhaustion mid-batch | Commit every 20 items; run 1–2 agents at a time; never start a new agent before the prior batch is committed. |
+
+## 9. Lead's decisions (2027-01-01)
+
+- Plan approved. All 292 blueprint rows were matched by script to Annex A; the program, 2027 dates, RA 5527 Sec. 19 and the 70% technician rule (PD 498) were read again at the source.
+- "Failed" in the 60%-by-weight rule is not defined by the law. The calculator and result page show it as a caution, never as a sure fail.
+- `laws.md` is written and checked before any `HIST` item.
+- Antigravity does the writing and checking, at most two agents at once. A checker never checks its own writing.
+
+## 10. Progress
+
+| Part | Written | Checked |
+|---|---|---|
