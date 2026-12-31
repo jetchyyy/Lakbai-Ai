@@ -20,3 +20,23 @@
 - hist-018: Slow formalin penetration in unsliced thick liver wedge causing central autolysis
 - hist-019: Mercuric chloride pigment removal with alcoholic iodine + sodium thiosulfate
 - hist-020: EDTA chelating decalcification preserves nuclear staining and IHC epitopes
+- hist-021: Calcium oxalate endpoint test precipitate indicates incomplete decalcification
+- hist-022: Inadequate fixative-to-tissue volume ratio causing drying and uneven fixation
+- hist-023: Ethanol instead of 10% NBF causes shrinkage and altered IHC immunoreactivity
+- hist-024: Acid decalcification before fixation swells and hydrolyzes unfixed proteins
+- hist-025: Purpose of dehydration (remove water so clearing agent is miscible)
+- hist-026: Xylene miscible with both absolute ethanol and molten paraffin
+- hist-027: Skin biopsy embedded on edge to show epidermis, dermis, subcutis
+- hist-028: Graded alcohols prevent osmotic currents and severe shrinkage
+- hist-029: Paraffin infiltration replaces clearing agent and supports tissue
+- hist-030: Water bath kept below paraffin melting point to flatten without dispersing
+- hist-031: Tubular structures embedded upright for transverse cross-section
+- hist-032: Cloudy xylene indicates water carryover from incomplete dehydration
+- hist-033: Mushy shrinking tissue and curling ribbon from incomplete clearing/infiltration
+- hist-034: Chatter/venetian-blind artifact from loose blade/chuck or wrong clearance angle
+- hist-035: Lengthwise scratch/split from nicked blade edge or hard grit
+- hist-036: Brittle crumbling leiomyoma from prolonged xylene or overheated paraffin
+- hist-037: Vacuum during paraffin infiltration removes air/residual solvent
+- hist-038: Closed fluid-transfer processor keeps tissues in retort while pumping fluids
+- hist-039: Agitation prevents reagent stagnation in automated processors
+- hist-040: Checking reagent fill levels prevents top cassettes from drying out
