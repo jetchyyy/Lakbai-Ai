@@ -80,3 +80,23 @@
 - crim-b02-078: EO 82 Health for public health threats
 - crim-b02-079: administrative liability separate from criminal
 - crim-b02-080: identity theft loan advice
+- crim-b02-081: descriptive versus explanatory purpose
+- crim-b02-082: mala in se example (killing for a fee)
+- crim-b02-083: unit of analysis: barangay
+- crim-b02-084: neighbor's lawful intervention not liable
+- crim-b02-085: marking lowers target suitability
+- crim-b02-086: moderating variable
+- crim-b02-087: RA 9262 ten days paid leave
+- crim-b02-088: circular reasoning in inferiority claim
+- crim-b02-089: law is formally enforced by the State
+- crim-b02-090: minor helped by next of kin at barangay
+- crim-b02-091: UDHR effective remedy
+- crim-b02-092: Christie ideal victim
+- crim-b02-093: repudiate arbitration agreement in 5 days
+- crim-b02-094: who speaks at hostage incident
+- crim-b02-095: bonus points: offer alternative task
+- crim-b02-096: record restraint used on a child and why
+- crim-b02-097: lifestyle exposure versus precipitation
+- crim-b02-098: design a study of an anger program
+- crim-b02-099: EO 82 post-action reports
+- crim-b02-100: foreign practice needs reciprocity
