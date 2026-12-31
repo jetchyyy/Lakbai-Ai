@@ -109,3 +109,6 @@ Secure the scene; document and photograph the screen and connections; note power
 - Manual strangulation is normally homicide: hands relax at loss of consciousness (FM319 ch. 12).
 - Class II standpipe: small hose for incipient stage fires; Class III: also for trained users at advanced stages (CFR).
 - Common investigation oversight "failure to prosecute": investigator absent at trial by retirement or transfer; remedy proper turnover before clearance (CIM 1.8).
+- Tactical interrogation report: interrogator's report on a subject's personal, educational, professional background, criminal activities and associates, armaments, plans (CIM definitions).
+- Arson preliminary report may conclude an accident case; final report includes weather, wind direction and strength (CIM).
+- Source motives: fear, revenge, mercenary, vanity, perverseness, repentance; fearful source may be told cooperation will be brought to attention of authority, no promises (FM319 ch. 28).

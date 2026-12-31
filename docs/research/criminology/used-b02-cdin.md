@@ -80,3 +80,23 @@
 - cdin-b02-078: tampering chassis number
 - cdin-b02-079: gouge fixes area of impact
 - cdin-b02-080: acceleration mark
+- cdin-b02-081: tactical interrogation report
+- cdin-b02-082: BFP investigates fire causes
+- cdin-b02-083: child left alone in vehicle
+- cdin-b02-084: paid family driver needs professional license
+- cdin-b02-085: administrative order
+- cdin-b02-086: cross-claim
+- cdin-b02-087: distant locked car not incident to arrest
+- cdin-b02-088: persistent invitation after refusals: vexation
+- cdin-b02-089: wind in arson final report
+- cdin-b02-090: heat flows hotter to cooler
+- cdin-b02-091: no promises to a fearful source
+- cdin-b02-092: overtaken driver gives way
+- cdin-b02-093: circumstantial identification
+- cdin-b02-094: local board classifies highways and signs
+- cdin-b02-095: after-operation report contents for a planned raid
+- cdin-b02-096: drug syndicate of three
+- cdin-b02-097: encargado role
+- cdin-b02-098: three-issuance package: proclamation, AO, special order
+- cdin-b02-099: prior identification is not hearsay
+- cdin-b02-100: buyer of trafficked person liable

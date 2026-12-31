@@ -470,6 +470,11 @@ Read 2026-12-31. `LP` = https://lawphil.net. Rows that give only a law are at `L
 - **NOTARY-PRESENT** [C] No notarial act if the signatory is not personally present or not identified. 2004 Rules on Notarial Practice (reproduction), Rule IV, Sec. 2(b).
 - **DRUG-21-4** [C] After filing, the court inspects seized drugs within 72 hours; PDEA destroys them within 24 hours after, keeping a representative sample. RA 9165, Sec. 21(4).
 - **CARNAP-TAMPER** [C] Defacing or tampering with engine or chassis serial numbers is punished. RA 10883, Sec. 14.
+- **TIP-S11** [C] Any person who buys or engages the services of a trafficked person for prostitution is penalized (higher when the victim is a child). RA 9208, Sec. 11, as amended by RA 10364.
+- **HAZ-VEX** [C] Forcing or vexing a person to join is punished; persistent invitation to one who twice refused is prima facie evidence of vexation. RA 8049, Sec. 14(e), as amended by RA 11053.
+- **LTO-PRO** [C] "Professional driver": every driver hired or paid for driving, whether for private use or for hire; one driving own vehicle for hire is also professional. RA 4136, Sec. 3(e).
+- **LTO-ROADS** [C] Provincial board, municipal board or city council classifies public highways and provides signs, subject to approval; overtaken driver gives way on signal and does not speed up (Sec. 40). RA 4136, Sec. 38.
+- **CIV-CROSS** [C] Cross-claim: a claim by one party against a co-party arising from the same transaction or occurrence. Rules of Civil Procedure (2019), Rule 6, Sec. 8.
 - **CW-RETURN** [C] Once a forensic image exists, the person may by motion seek return of the device; see CW-SEARCH.
 
 ## FSCI
