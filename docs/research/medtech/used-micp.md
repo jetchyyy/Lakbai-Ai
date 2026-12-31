@@ -160,3 +160,23 @@
 - micp-158: In-house 5% sheep blood agar sterility (35C 24-48h) and S. pyogenes/S. pneumoniae QC
 - micp-159: Proficiency testing (EQA) specimens tested identically to routine patient samples
 - micp-160: Blood culture contamination rate QA metric (<3% benchmark)
+- micp-161: Critical value phone notification for positive blood culture Gram stain
+- micp-162: CLSI M39 cumulative antibiogram includes first isolate per patient per period
+- micp-163: PRB Res. 72 s. 2022 Art. III Sec. 6 quarantine of failed rapid antigen kit lot
+- micp-164: DOH HCWM4 Sec. 7.2.1.B point-of-generation disinfection of highly infectious cultures
+- micp-165: BSL-3 / negative-pressure BSC containment for Mycobacterium tuberculosis culture
+- micp-166: Centrifuge tube breakage protocol (30 min lid closed aerosol settling)
+- micp-167: Class II Biosafety Cabinet protects personnel, environment, and product
+- micp-168: DOH HCWM4 Table 4 brown container for chemical/pharmaceutical waste
+- micp-169: Philippine soil-transmitted helminths triad (Ascaris, Trichuris, hookworms)
+- micp-170: Embryonated egg infective stage for Ascaris lumbricoides and Trichuris trichiura
+- micp-171: Filariform L3 skin penetration for hookworms and Strongyloides stercoralis
+- micp-172: Capillaria philippinensis from raw freshwater fish causing protein-losing enteropathy
+- micp-173: Aedes poecilus and Culex quinquefasciatus vectors of W. bancrofti in Philippines
+- micp-174: Nocturnal periodicity (10 PM - 2 AM) for Philippine W. bancrofti/B. malayi smears
+- micp-175: Angiostrongylus cantonensis eosinophilic meningitis from freshwater snails (golden kuhol)
+- micp-176: Enterobius vermicularis Scotch tape perianal swab collected early morning
+- micp-177: Trichinella spiralis infective encysted nurse-cell larvae in pork muscle
+- micp-178: Microscopy figure of Trichuris trichiura barrel-shaped egg with bipolar plugs
+- micp-179: Strongyloides stercoralis L1 (short buccal cavity, prominent genital primordium) vs hookworm
+- micp-180: Four-specimen microscopy figure identifying fertilized Ascaris lumbricoides egg
