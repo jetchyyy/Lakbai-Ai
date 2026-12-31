@@ -1,0 +1,22 @@
+# Mock Board 2 CDIN ideas used (one line per item)
+
+- cdin-b02-001: manual strangulation is normally homicide: grip relaxes
+- cdin-b02-002: cocaine is a stimulant
+- cdin-b02-003: hazing: faculty adviser present who fails to act
+- cdin-b02-004: comparing two flash points against room temperature
+- cdin-b02-005: gap skid
+- cdin-b02-006: guide or informative signs
+- cdin-b02-007: PDEA has custody of seized drugs
+- cdin-b02-008: custodian cannot account for seized drug (Sec 27)
+- cdin-b02-009: classification of a mixed file
+- cdin-b02-010: motion to return device after imaging
+- cdin-b02-011: Class II standpipe
+- cdin-b02-012: no overtaking at railway crossing
+- cdin-b02-013: motion to dismiss prohibited in environmental civil case
+- cdin-b02-014: fire wall as passive compartmentation
+- cdin-b02-015: covered transaction over P500,000
+- cdin-b02-016: foam for burning gasoline
+- cdin-b02-017: which cyber courts issue warrants enforceable abroad
+- cdin-b02-018: oversight: investigator absent at trial
+- cdin-b02-019: tipping off a client about an STR
+- cdin-b02-020: commission agent: estafa by juridical possession

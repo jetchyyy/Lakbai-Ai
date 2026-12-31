@@ -457,6 +457,12 @@ Read 2026-12-31. `LP` = https://lawphil.net. Rows that give only a law are at `L
 - **ENV-PRECAUTION** [C] Precautionary principle: where full scientific certainty of a causal link is lacking, the court applies it; the right to a balanced and healthful ecology gets the benefit of the doubt. Rule 20.
 - **ENV-PHOTO** [C] Photographs and videos of wildlife, forest products or minerals are admissible when authenticated by the taker, one present, or another competent to testify on accuracy. Rule 21.
 
+## CDIN: added for Mock Board 2 (read 2026-12-31 on lawphil.net, same URL pattern)
+
+- **HAZ-S14-PEN** [C] Also liable under Sec. 14: the adviser present who fails to prevent the hazing or report it when this can be done without peril; parents of a member whose home is used, with actual knowledge and no action (same proviso). RA 11053.
+- **MC78-FILE** [C] The overall classification of a file or group of physically connected documents is at least as high as its highest classified document; parts may carry different classifications. MC 78 (1964), rules on marking.
+- **CW-RETURN** [C] Once a forensic image exists, the person may by motion seek return of the device; see CW-SEARCH.
+
 ## FSCI
 
 Read 2026-12-31. `LP` = https://lawphil.net. FSCI items also use these lines: EV-OBJECT, EV-DOC, EV-ORIGINAL, EV-DOCCLASS, EV-OPINION, EV-133, HR-SELF-SCOPE, DRUG-36, DRUG-38.
