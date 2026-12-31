@@ -127,6 +127,6 @@ Agents: at most 10 for the whole job, medium effort, below Opus: 1 for research,
 | `CORA` practice, 120 + study files; `crim-141` to `160` re-sourced | 2026-12-31 | blind check: 139 of 140 agreed (key right on the miss), 8 items changed; 79 law lines reopened |
 | All six banks built into `src/data` | 2026-12-31 | used in the app as a signed-in student (mock data), desktop and phone, no errors |
 | Board 1, Day 1 (`CLAJ`, `LEAD`), 200 | 2026-12-31 | blind check: 198 of 200 agreed, 18 items changed (2 rewritten because they repeated practice ideas) |
-| Board 1, Day 2 (`CDIN`, `FSCI`), 200, 16 drawings | 2026-12-31 | being checked |
+| Board 1, Day 2 (`CDIN`, `FSCI`), 200, 16 drawings | 2026-12-31 | blind check: 199 of 200 agreed (key right on the miss), 17 items changed, 4 of them rewritten as repeats; `cdin-b01-006` rewritten again by the orchestrator |
 | Board 1, Day 3 (`CRIM`, `CORA`) | being written | |
 | Boards 2-3 | | |

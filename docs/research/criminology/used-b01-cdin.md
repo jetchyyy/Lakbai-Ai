@@ -5,7 +5,7 @@
 - cdin-b01-003: recognizing sedative or depressant presentation and life risk
 - cdin-b01-004: inventory witnesses: media and prosecutor present but no elected official
 - cdin-b01-005: tools of investigation: records check as information
-- cdin-b01-006: device already in lawful custody needs a warrant to examine
+- cdin-b01-006: seized computer data is deposited with the issuing court
 - cdin-b01-007: illegal numbers game collector role under RA 9287
 - cdin-b01-008: flashing yellow light meaning
 - cdin-b01-009: Safe Spaces Act online harassment complaint channel
