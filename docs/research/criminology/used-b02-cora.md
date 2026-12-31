@@ -45,7 +45,7 @@
 - cora-b02-043: applying for probation waives appeal
 - cora-b02-044: mutiny participant gets no loyalty allowance
 - cora-b02-045: visitor with drugs: deny, arrest, inventory
-- cora-b02-046: lost GCTA restored after penalty served
+- cora-b02-046: civil liability survives service of sentence (Art. 113)
 - cora-b02-047: chaplain's privileged communication
 - cora-b02-048: Board acts by majority
 - cora-b02-049: modify unduly restrictive probation condition
@@ -92,7 +92,7 @@
 - cora-b02-090: therapeutic community under behavior modification
 - cora-b02-091: no justification for torture
 - cora-b02-092: release needs committee evaluation and approval
-- cora-b02-093: 48 hours to surrender for loyalty allowance
+- cora-b02-093: light offenses prescribe in two months (Art. 90)
 - cora-b02-094: possible maximum reached counting GCTA: release
 - cora-b02-095: who lowers the alert level
 - cora-b02-096: prescription of penalty starts at evasion
