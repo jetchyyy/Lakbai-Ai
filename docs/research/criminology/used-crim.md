@@ -20,3 +20,23 @@
 - crim-018: career: private detective agency
 - crim-019: teaching as practice
 - crim-020: research practice clause
+- crim-021: Goring refutes Lombroso
+- crim-022: somatotype mesomorph and criticism
+- crim-023: Jukes versus Kallikaks
+- crim-024: MAOA gene-environment interaction
+- crim-025: serotonin and impulsive aggression
+- crim-026: twin study confound
+- crim-027: rational choice: motorcycle
+- crim-028: CPTED natural surveillance
+- crim-029: crime pattern vs routine activity
+- crim-030: broken windows sequence
+- crim-031: routine activity guardian element
+- crim-032: broken windows criticism
+- crim-033: risk factor domains
+- crim-034: school and peer risk
+- crim-035: protective factor: watchful adults
+- crim-036: risk is probability not destiny
+- crim-037: differential association: pickpocketing
+- crim-038: Shaw and McKay zone in transition
+- crim-039: labeling secondary deviance vs primary
+- crim-040: Merton ritualism
