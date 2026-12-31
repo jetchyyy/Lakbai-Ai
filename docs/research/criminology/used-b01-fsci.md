@@ -80,3 +80,23 @@
 - fsci-b01-078: identifying marks let exhibit be recognized in court
 - fsci-b01-079: chelation for lead poisoning
 - fsci-b01-080: Purkinje nine pattern types
+- fsci-b01-081: picking up cases before photographing loses their positions
+- fsci-b01-082: Will West case shows anthropometry weakness
+- fsci-b01-083: relief reaction after a series of relevant questions
+- fsci-b01-084: photographs do not replace sketches and notes
+- fsci-b01-085: roll fingers from awkward to comfortable
+- fsci-b01-086: grain from high ISO rather than focus error
+- fsci-b01-087: powder and adhesive labels for a deceased person
+- fsci-b01-088: two breathing sensors for chest and abdomen
+- fsci-b01-089: extraction pulls case from chamber
+- fsci-b01-090: Backster zone comparison technique
+- fsci-b01-091: photograph rather than powder a greasy print
+- fsci-b01-092: photograph impression before casting
+- fsci-b01-093: flash guide number: aperture at a given distance
+- fsci-b01-094: disguise as deliberate change of own writing
+- fsci-b01-095: comparison microscope developers
+- fsci-b01-096: blank negatives point to no exposure
+- fsci-b01-097: contemporaneous standards around the date
+- fsci-b01-098: secondary written as right over left index capitals
+- fsci-b01-099: negative paraffin result does not exclude firing
+- fsci-b01-100: drug tests done by government or DOH-accredited labs
