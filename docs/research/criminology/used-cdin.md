@@ -200,3 +200,28 @@
 - cdin-198 planting evidence
 - cdin-199 probation not for pushers
 - cdin-200 cultivation any quantity
+- cdin-201 jurat meaning
+- cdin-202 affidavit: personal knowledge content
+- cdin-203 pleading definition
+- cdin-204 police blotter purpose
+- cdin-205 complaint vs blotter entry distinction
+- cdin-206 blotter correction practice? use: blotter CICL entry
+- cdin-207 apply 5W1H entry
+- cdin-208 affidavit of arrest timing
+- cdin-209 sworn statement Q-and-A
+- cdin-210 joint affidavit personal knowledge
+- cdin-211 spot report when
+- cdin-212 progress report
+- cdin-213 final report
+- cdin-214 after operation report
+- cdin-215 case folder contents order
+- cdin-216 analyzing spot vs progress
+- cdin-217 analyzing opinion in report
+- cdin-218 analyzing chronology
+- cdin-219 analyzing hearsay in report sourcing
+- cdin-220 analyzing blotter vs sworn statement legal weight
+- cdin-221 evaluating memo vs special order choice
+- cdin-222 evaluating order by commander in chief
+- cdin-223 evaluating memorandum order vs EO
+- cdin-224 creating case report plan
+- cdin-225 creating memo order for patrol change
