@@ -50,3 +50,28 @@
 - claj-048 spontaneous desistance
 - claj-049 impossible crime: shots into empty bed
 - claj-050 which participants get one degree lower
+- claj-051 self-defense: aggression ended, then retaliation
+- claj-052 defense of relative: provocation by the relative, defender had no part
+- claj-053 state of necessity: damage to another's property to avoid greater harm; civil liability
+- claj-054 obedience to an unlawful order
+- claj-055 insanity: lucid interval
+- claj-056 accident while performing a lawful act with due care
+- claj-057 irresistible force vs uncontrollable fear
+- claj-058 uncontrollable fear: threat to life
+- claj-059 age: above 15 below 18 without discernment
+- claj-060 voluntary surrender mitigating
+- claj-061 plea of guilty after prosecution began presenting evidence
+- claj-062 treachery vs abuse of superior strength
+- claj-063 dwelling aggravating without provocation
+- claj-064 intoxication alternative circumstance
+- claj-065 battered woman syndrome
+- claj-066 death of convict after final judgment: pecuniary liability survives
+- claj-067 service of sentence extinguishes
+- claj-068 amnesty extinguishes penalty and all effects
+- claj-069 pardon by offended party does not extinguish criminal action
+- claj-070 partial extinction: commutation
+- claj-071 prescription of oral defamation 6 months
+- claj-072 prescription interrupted by filing with prosecutor
+- claj-073 period does not run while offender abroad
+- claj-074 prescription of penalty starts from evasion of service
+- claj-075 absolute pardon vs amnesty distinction / pardon needs final conviction
