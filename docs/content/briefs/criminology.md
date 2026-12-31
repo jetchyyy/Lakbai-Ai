@@ -10,7 +10,7 @@ Goal: someone who masters these items is ready for the PRC Criminologist Licensu
 ## Law first
 `laws.md` is the only source for legal facts in items. Build it before writing.
 - One line per rule: an id (`RPC-248`, `RA9165-S21`, `ROC-126-S5`), the rule in your own words, the latest amendment that touches it, and a tag. `[C]` = you opened and read the official or primary text on the date noted. `[?]` = not confirmed. **Never tag from memory or from a search summary.**
-- Sources: lawphil.net, elibrary.judiciary.gov.ph, officialgazette.gov.ph, sc.judiciary.gov.ph, prc.gov.ph, doj.gov.ph and agency sites. Reviewer sites and forums are leads, never proof. Put the URLs in a table at the top.
+- Sources: lawphil.net, elibrary.judiciary.gov.ph, officialgazette.gov.ph, sc.judiciary.gov.ph, prc.gov.ph, doj.gov.ph and agency sites. Reviewer sites and forums are leads, never proof. Do not open OpenStax (its pages ask that the text not be fed to AI systems) or any source marked restricted or internal. Put the URLs in a table at the top.
 - For every law, look for a later amendment, repeal or Supreme Court ruling. Start with the list in `overview.md` section 7. Also check whether new Rules of Criminal Procedure or Evidence have taken effect.
 - **Items use `[C]` facts only.** Where PRC's blueprint names an old rule, test the current one and say in the explanation what changed. If a rule changed so recently that the exam may still use the old one, avoid the point and list it in `for-review.md`.
 
