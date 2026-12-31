@@ -80,3 +80,23 @@
 - cche-b01-078: Primary biliary cholangitis (elevated ALP/GGT, elevated IgM, positive AMA)
 - cche-b01-079: Late-night salivary cortisol screening for loss of nocturnal nadir in Cushing syndrome
 - cche-b01-080: Nephrotic syndrome SPEP pattern (low albumin, low gamma, prominent elevated alpha-2 band)
+- cche-b01-081: Anion gap with potassium calculation from Na+, K+, Cl-, and HCO3-
+- cche-b01-082: Cotlove coulometric-amperometric chloridometry generating Ag+ at constant rate
+- cche-b01-083: Beta-hydroxybutyrate enzymatic assay vs nitroprusside test missing it in DKA
+- cche-b01-084: Secondary (hypogonadotropic) hypogonadism (low testosterone with low/normal LH and FSH)
+- cche-b01-085: CK-MB relative index (%) calculation from CK-MB mass and total CK
+- cche-b01-086: Hepatic phase I (CYP450) and phase II (conjugation) xenobiotic detoxification
+- cche-b01-087: Beer-Lambert calibration plot requiring 1:2 dilution for A = 0.76 in non-linear plateau
+- cche-b01-088: Preventive maintenance of water bath (37.0 C) and ISE/sample probes against salt buildup
+- cche-b01-089: Pre-existing plasma ammonia falsely elevating unblanked urease BUN assays
+- cche-b01-090: Avoiding venipuncture above active IV infusion site (CLSI GP41 opposite arm or distal/pause)
+- cche-b01-091: Electrochemiluminescence immunoassay (ECLIA) using Ru(bpy)3(2+) and TPA coreactant
+- cche-b01-092: Ultracentrifugation (beta-quantification) density separation of VLDL, LDL, and HDL
+- cche-b01-093: C-reactive protein (CRP) IL-6-driven acute-phase reactant activating classical complement
+- cche-b01-094: Analytical measurement range (AMR) vs clinically reportable range (CRR) via dilution
+- cche-b01-095: Observed total error (TE_obs = |Bias| + 2 * CV) calculation
+- cche-b01-096: Direct ISE avoiding hyperproteinemic pseudohyponatremia seen on indirect ISE
+- cche-b01-097: EDTA/citrate/oxalate chelating Ca2+ cofactor and falsely lowering amylase activity
+- cche-b01-098: Macro-AST (AST-Ig complex) confirmed by polyethylene glycol (PEG) precipitation
+- cche-b01-099: Serum total bile acids as sensitive marker for intrahepatic cholestasis of pregnancy
+- cche-b01-100: Caraway phosphotungstic acid uric acid method non-specificity for reducing interferents

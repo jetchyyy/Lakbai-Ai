@@ -35,3 +35,18 @@ def cche_b01_069():
 def cche_b01_071():
     bun, mw_urea, mw_2n = 28.0, 60.06, 2.0 * 14.01
     return bun * (mw_urea / mw_2n)
+
+
+def cche_b01_081():
+    na, k, cl, hco3 = 140.0, 4.6, 102.0, 16.0
+    return (na + k) - (cl + hco3)
+
+
+def cche_b01_085():
+    ck_mb, total_ck = 42.0, 350.0
+    return (ck_mb / total_ck) * 100.0
+
+
+def cche_b01_095():
+    bias, cv = 1.8, 2.2
+    return abs(bias) + 2.0 * cv
