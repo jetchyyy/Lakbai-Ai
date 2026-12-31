@@ -120,5 +120,6 @@ Agents: at most 10 for the whole job, medium effort, below Opus: 1 for research,
 | App side, migration `20270102000000` | 2026-12-31 | tested on a local Postgres; not run on the live database |
 | Forensic drawings | 2026-12-31 | by eye, light and dark |
 | `CLAJ` practice, 250 + study files | 2026-12-31 | blind check: 249 of 250 agreed, 25 items changed |
-| `CDIN` | being written | |
-| `LEAD`, `FSCI`, `CRIM`, `CORA`, boards 1-3 | | |
+| `CDIN` practice, 250 + study files | 2026-12-31 | being checked |
+| `FSCI` | being written | |
+| `CRIM`, `LEAD`, `CORA`, boards 1-3 | | |

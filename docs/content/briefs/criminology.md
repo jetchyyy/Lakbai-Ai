@@ -31,7 +31,7 @@ A definition question is never `applying` or higher. Difficult means more reason
 - **Never teach how to commit or hide a crime.** No drug or explosive making, no ways to defeat forensics, polygraphs or security. Test recognition, procedure and law.
 - **Fair:** no crime or trait tied to a region, religion, tribe, gender or income. Lombroso and similar theories are history, taught with their criticism. Use invented Filipino names. No real suspects, victims, officials or ongoing cases; cite Supreme Court cases only for doctrine and only if `[C]`.
 - Say PDL (persons deprived of liberty), CICL and current agency names.
-- **Wrong options must tempt:** each is a real confusion, and the explanation names it. No straw men, and no planted "only", "always", "regardless".
+- **Wrong options must tempt:** each is a real confusion, and the explanation names it. At least two per item must be ones a half-prepared student could really pick (a neighboring term, a near-miss period, the right step at the wrong time). Nothing absurd on its face. No straw men, and no planted "only", "always", "regardless".
 - **Never point to an option by letter or place**; the app shuffles them.
 - **Explanation:** why the key is right, then why each wrong option is wrong. Plain English, 2 to 6 sentences.
 - **`reference`:** the law and section, or author and topic: `RPC, Art. 248`, `RA 9165, Sec. 21 (as amended by RA 10640)`, `Henry system: ridge patterns`. No internal ids or page numbers.
