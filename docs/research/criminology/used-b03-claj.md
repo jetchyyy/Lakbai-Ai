@@ -7,7 +7,7 @@
 - claj-b03-005: extensive vehicle search on officer's own sight and smell at a checkpoint
 - claj-b03-006: amparo after criminal action is filed: relief by motion, no separate petition
 - claj-b03-007: quantum for bail of a potential extraditee: clear and convincing
-- claj-b03-008: good conduct time allowance as partial extinction
+- claj-b03-008: death of the offended party does not extinguish criminal liability
 - claj-b03-009: murder by means to weaken the defense: victim deliberately made drunk
 - claj-b03-010: delaying release of a detention prisoner despite court order
 - claj-b03-011: insuperable cause exempts failure to deliver a suspect on time
@@ -53,7 +53,7 @@
 - claj-b03-051: torture statement admissible against the alleged torturers
 - claj-b03-052: hazing may not be a condition of employment
 - claj-b03-053: accused may defend in person if able to protect own rights
-- claj-b03-054: BFP files the fire complaint with the prosecutor
+- claj-b03-054: PNP function: help prosecute offenders
 - claj-b03-055: theft of coconuts from a plantation is qualified
 - claj-b03-056: fake police detaining one day is serious illegal detention
 - claj-b03-057: privileged incomplete self-defense applied first, then surrender to period
@@ -63,7 +63,7 @@
 - claj-b03-061: cannot impeach by a particular wrongful act like an unpaid loan
 - claj-b03-062: downgrading amendment before plea needs motion, notice, leave
 - claj-b03-063: no agreement: each attacker liable only for own acts
-- claj-b03-064: NBI keeps national clearing house of criminal records
+- claj-b03-064: Dangerous Drugs Board as policy-making body
 - claj-b03-065: RTC takes criminal cases not assigned to another court
 - claj-b03-066: definition of prima facie evidence
 - claj-b03-067: later declaration of nullity of first marriage does not erase bigamy
@@ -80,14 +80,14 @@
 - claj-b03-078: school authorities who allow hazing liable as accomplices
 - claj-b03-079: fugitives from justice held in city or district jails
 - claj-b03-080: BP 22: no reservation of separate civil action
-- claj-b03-081: crime punishable by reclusion temporal prescribes in 20 years
+- claj-b03-081: reprieve postpones execution, no extinction
 - claj-b03-082: extraterritorial application: Philippine airship
 - claj-b03-083: unnecessary severity in executing a valid search warrant
 - claj-b03-084: notification duty after ATC-authorized custody
 - claj-b03-085: evidence considered only for the offered purpose
 - claj-b03-086: conditional examination of a sick defense witness
 - claj-b03-087: trafficked person not penalized for acts ordered by trafficker
-- claj-b03-088: viewing a large machine is object evidence
+- claj-b03-088: demonstration by gestures while testifying is testimonial
 - claj-b03-089: continuing offense of rebellion justifies warrantless arrest
 - claj-b03-090: truth as defense for imputation about public employee's duties
 - claj-b03-091: trafficking prescription period for ordinary case

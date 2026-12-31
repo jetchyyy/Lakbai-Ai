@@ -11,11 +11,11 @@
 - lead-b03-009: PCG inspects merchant ships
 - lead-b03-010: delay shorter than response time
 - lead-b03-011: problem triangle: weak place manager at repeat bar
-- lead-b03-012: point-in-polygon counts converted to rates for barangays
+- lead-b03-012: viewshed analysis for visibility from windows
 - lead-b03-013: flag may not be displayed under a picture
 - lead-b03-014: flag as vehicle pennant prohibited
 - lead-b03-015: elongated standard deviational ellipse: direction of spread
-- lead-b03-016: add pedestrian and vendor activity to watch a blind corner
+- lead-b03-016: network distance rather than straight line for walking access
 - lead-b03-017: coercive compliance fades without surveillance: use expert and referent power
 - lead-b03-018: before-after evaluation with a control footbridge
 - lead-b03-019: lawyer visit to arrested person at any hour
@@ -24,7 +24,7 @@
 - lead-b03-022: PCG issues salvage permits
 - lead-b03-023: compare fear-of-crime layer with recorded crime layer
 - lead-b03-024: isoline map of equal crime density
-- lead-b03-025: multicultural plan: consult, train, apply law equally
+- lead-b03-025: respectful search of a religious headscarf by same-sex officer in private
 - lead-b03-026: decision tree with probabilities and payoffs
 - lead-b03-027: symbolic versus civic patriotism (tax evasion, flag display)
 - lead-b03-028: training belongs to the learning and growth perspective
@@ -59,7 +59,7 @@
 - lead-b03-057: exclusion area: entry gives direct access to evidence
 - lead-b03-058: political dynasty ban needs implementing law
 - lead-b03-059: trait theory (selection) versus behavioral theory (training)
-- lead-b03-060: PCG assists immigration enforcement at sea
+- lead-b03-060: BFP fire prevention training for households
 - lead-b03-061: objective versus broad goal
 - lead-b03-062: K9 handler counts as private security professional
 - lead-b03-063: sports foster self-discipline and teamwork
@@ -78,7 +78,7 @@
 - lead-b03-076: complaint with 16-30 day penalty goes to mayor
 - lead-b03-077: BFP enforces the Fire Code at a theater
 - lead-b03-078: remove entrapment recesses along an alley
-- lead-b03-079: police drug case transferred to PDEA
+- lead-b03-079: arrest restraint limited to what detention needs
 - lead-b03-080: operator of security agency at least 25
 - lead-b03-081: flag not displayed in places of frivolity
 - lead-b03-082: purpose of planning: direction, less uncertainty

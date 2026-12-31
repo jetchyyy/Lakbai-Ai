@@ -84,3 +84,4 @@ Read 2026-12-31. Legal facts come from `laws.md` (section LEAD). Non-law facts c
 - RA 8491 and WIKI3 points used in items 041-060: group decisions bring more information but take longer; charismatic leadership; pre-mortem (imagine failure before acting) vs post-mortem.
 - FM330 paras. 9-19 to 9-26 (guard training): needs differ by person; newly assigned guards get special post instructions, ideally first working with an experienced person; duties in emergencies are part of basic training.
 - Settled management points used in items 081-100: expected value of an option is probability times payoff summed (decision under risk); consensus means all can accept and support, majority vote only needs more than half.
+| WIKI3b | Wikipedia: Viewshed analysis, Viewshed (area visible from a location, line of sight); Broken windows theory (Wilson and Kelling, 1982: policing minor disorder) | https://en.wikipedia.org |
