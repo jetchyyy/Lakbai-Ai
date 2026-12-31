@@ -1,0 +1,22 @@
+# Mock Board 1 CRIM ideas used (one line per item)
+
+- crim-b01-001: Conklin alcoholic robber
+- crim-b01-002: intervening variable in a patrol-fear-market chain
+- crim-b01-003: theoretical versus conceptual framework
+- crim-b01-004: warm family but no monitoring of night whereabouts
+- crim-b01-005: three negative views after setbacks: cognitive triad
+- crim-b01-006: competence: fingerprint specialist offered a signature case
+- crim-b01-007: Sumner folkways versus mores
+- crim-b01-008: superior surveys own subordinates in formation
+- crim-b01-009: oath pledge: legal orders only
+- crim-b01-010: weighted mean of a five-point rating
+- crim-b01-011: BPO cannot give removal and support; go to court
+- crim-b01-012: state witness refused: appears most guilty
+- crim-b01-013: suspected device found: 300 m and no radio transmission
+- crim-b01-014: identify and warn before firing
+- crim-b01-015: commitment time credited to CICL sentence
+- crim-b01-016: two citizens file protection order
+- crim-b01-017: mediator cannot testify after failed mediation
+- crim-b01-018: match intervention to the family discipline risk
+- crim-b01-019: mini-trial recognized
+- crim-b01-020: Agnew strain from loss and bullying
