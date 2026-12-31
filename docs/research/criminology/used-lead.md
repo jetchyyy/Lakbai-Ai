@@ -77,3 +77,16 @@
 - lead-075: kernel density surface
 - lead-076: repeat place vs repeat victim
 - lead-077: correlation from spatial regression
+- lead-078: choose rates over counts (chart)
+- lead-079: small area rate caution
+- lead-080: hot spot at point response
+- lead-081: line hot spot
+- lead-082: temporal analysis with map
+- lead-083: geocoding quality
+- lead-084: buffer around school
+- lead-085: nearest neighbour index test clustering
+- lead-086: CPTED natural surveillance design case
+- lead-087: CPTED access control
+- lead-088: CPTED image maintenance
+- lead-089: second generation CPTED social cohesion
+- lead-090: GIS overlay layers
